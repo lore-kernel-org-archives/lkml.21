@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904742;
-	b=DZA0jHMIfPBB/SE3GQJ+cPcJag4EkE9B4RCfMyVrNlnfHge+9VlUPpu1DR+kaCkPKz4b
-	 MwWE/Skhew2sB7vnmQhtCRxjEDTmZqBSYUo/mqlozQystKCiEqgou7DkIAKxyB4/0BqbN
-	 CCSPkvJ7TacYuoixPtwTvVjWrOZr8ZX8xktCVJ5QCa9aALbdMfy/CgOebIXXbq4LsQDj9
-	 coClVKwmZP4M2VvzVCJ6HDc7/+P6blVKzfHtGgzuVFHVrbh3NYDNSfBSfdHfEVnElpJ2k
-	 2qj0fQxZo9XKIA00uxFL2+TwPo1xmjJboWnmlSyfiCQJ2DWdLDAN06Q2qEQjafX3jPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904742;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-	b=SGF98+sV6e8WmTlWTfU+bQg9ODevfw5sEp0/ZNjtnWJj4x5uE0P4G4hzNWkqrZWiy783
-	 gCNRGxdbGlXfyG/EKv+Xk/CHrxgK12fFsH9H9z/Q7jCD9oudV/QWfZDdkB1FOxG5jUz0y
-	 h9sg4a5e3EfyXqurr2g7Moz76/TIixg1aHc9rmHBo2cXwSkPNaGD0Ot+BXC8tYtTPyKeN
-	 jLCEU2E6RGNf/gO/o+v4V3vTdfzBeU2vXCbJ9Ap6Dg9p5+iaPg2JvzenufKE7sIeQpiL1
-	 5pLLA1o9pCAzB3yHdE/vsDQ96qSMG4oy6Uxvx2ZQ56zH/0JFWZhvLAZHrZQe8bPGodA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CoQ2RHx4;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796904747;
+	b=omCiozVd3lZlsGmHzQo5wdYaf0ae1cmn1ZSxyNeaxMU6PCs1RWSDpQ0RndzNhLv84vCj
+	 F7rDlORnc2agtgVcANNNPIcy250BE3m+z1wDidOEC0caXadsrA/NaUZUXUIYw8Jce0WCC
+	 PPLnK+T3l8wM1xVZw2q9T0KczAC1dfGH1XetlebYvxMIeIPboJG8OJ9hLeuPKXMe/Ukq5
+	 /wb8ocEVdUQrfwLEQEh8YYcaa88tbj4z2cyyE8tZk5CV5ANJpKy3hW0W6OZMpIQPANOAm
+	 hUYy2uErqhvhAo/t5+BgP64OnHfzeHNfbnD05gTbI+r1NZeszgD9RhAxIyhd96GSw2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904747;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=p7zMu+QEJMupEPVzYWVEWe089H4tBHIdwYRtGyYT8Yo=;
+	b=yUoIzSVe1VFQ7RptpkM58SDVOV3HabRaBH6T4fsaniaw0ZCFoUUFfuKMxmy1HNaNljIP
+	 +zK5xfs6bUhgJVdWhtzAiWvSCiaEv9fm8kb6tiaN9jdhE16taRWZqcBWTW7w2FrM7HgDr
+	 utuuGiOlGDcoBGHOBcrTIjtXbbgUF7KK1RB7LvfK4mc+hU6cebOCMw7g0vex4OVUv+999
+	 wBvY63MgEO/Srz/U8qxulgUbc7m2ydnbteVMdT+i8h9R+YlRmnNh4PW8aBwvZnn0XV3/V
+	 nK3ggaR6soZik1On5hkegVUJOlmEAg4IOXXvJe5AKcWFkWlCoDxtW1Cb4RgD5r5gCjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw4LVC3j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591F7606A31D;
+	Thu, 10 Dec 2026 12:12:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lw4LVC3j
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796904747;
+	b=mk5D1FroPjhrmTTs+cPaSwlu71Yr+CQxkFK3Ga8ziZa96gc/t69I8M9i4v7yYEM6guU3
+	 d8pUSELgP9+tsh42AC/6vZPCNEP7gUD8X68OMAG1XpVxcC4/rhsJ6cD1MsX0ZjMcpuL0M
+	 Ri+VH3qJJkVPZKFjmitN4Kdku419uIHmieMp2Zltit9fAlnTQHMpUV43gsnw8glhED7lP
+	 qYAUNvbd9+VH43375v99HPf2GTwBOSnoIr9a2pW8UQOWZEtS5Sx/7U9QPRJYHChHa0UxI
+	 B24KoEYvpfGYMw9Oh91cEZpZ+O106bA5mqeKduBP5rPaqojBpB9oJNuOLi/BLoUfbeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796904747;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=p7zMu+QEJMupEPVzYWVEWe089H4tBHIdwYRtGyYT8Yo=;
+	b=dj0HCHBNU3iurUWbxR7GoLcxcUB0O7k9Dez/Y5LYShnMcCDzGVq8jpwLytpoLh6bITXL
+	 sbUVF1/AIUMJVBcJXKwEeHS7m05Py7rD5yl4psl4wT5Pc6V+epR0tr7ACHc3hw65yGbui
+	 B23wG+1MI6jTnldhFRmJH2RojoTadv977YeT8Y5cKtl9NDyIi0rftE/H5naD0eAgaBs83
+	 gwzvkDBlzjkauYaqI9xZnj43laKEZOsg2bwcgYHhFdlqsG3lxAx8lAmpq5YkZ5DKx0IwV
+	 tw4g+dllqBMoK4Xp8fK32UYgUpRQcNyiUXDMzEkpXeRBo6d/I0HC/H0ztK9TcsI6qMA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4DB606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:12:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4DB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CoQ2RHx4
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1897021easo310757a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:12:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796904741; x=1797509541; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-        b=CoQ2RHx4V1+ndEs7uMvolLzBufFXiU08vhAisYc9JutB0FdwNOjRnguXVHLgUvlIHO
-         L+zgBieI1W78q7LwaVkfDjC7loE7XDKSdraM9iWeKJQ9IUv7qu5kX+Ben3YXoJ+EpsZM
-         euY8W+Di/BxllaBuLljiXBsIIh79Gwdd3SmoS0E7LIPpU0NqClFt/yPlkb8Bdfp0lZXq
-         Qhbg5+w62jg6JIYE2ncZoFbg/5tR68o/eGx5lUBkQmuC+5tFSA2//Ov1wqC2OW6uC6AV
-         gQxmrfDgAnt61ukI+Q1lF09UAPk3GEjc5JbrM/nzKGCB85jpqiLaZaG6uIPyoiR2pQeO
-         ym2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904741; x=1797509541;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-        b=fqAKanrayTsDb9FomznVg7GJV2bLKbGOffPy01E3UWSJU275S1w6vGQ924KDhlpwnC
-         gUhV/W4twlLWtd7JtWTAHr615Y5IuJ9Q6GYt8r+HBlBbmnuBEGUMbrbSuaXZ0etrAmg1
-         kQgvbfCL0I3A67VTE+Lc412CHr59TIIQE0Mn2HALqQqII1RmvrtcJRC76SRVFCx/bDdH
-         t/AWEamVGQQt2EtC301P3Al4ujfHAhEzkqSZTxLi0RFdXEeEWw+SR2kiTKzF4+kDhqw6
-         oDEiqhOc95X5sVJJxK+I59b5TSgdaMr4exK5s8OyFKEv+xFRdoXrGQEzEkl0Okxh/vVX
-         /yeA==
-X-Forwarded-Encrypted: i=1; AL+hErFrGeLryx67hKRiH5n1MZvF8r6/biY/m1fNwc62emFOFwnWuPEUhE/tgfOo260NHScF0D7VZ9nj076eLTE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95cO2nAvt3CBDw38QTemTNPboV6POykXaw7ppw5KevV3yqcX/Z
-	lg8QcbHyTtNYu+GZKWracCcNe4LlchIPghhjoM628r6shMOeIdx15FXH
-X-Gm-Gg: AZFdTZckJWAI3gOrjy4diHC6GGN5ORKRRQGigAk8Br+gPV/j+l7IOnXWlKcbFmRz5tV
-	gz4w6SFW7Dn0U31YCkQNaeHa6pCqHezKfInMr0DPiBQ+jly51DGPX4rjVOXgF7zJhP1U1DbkdmH
-	VoKFNd09QVNZgGMLccAuBSg9zqbZvMtK065vOtHR3xHI0QKDv/0QMhMVJuGCi6bg/OS7eNT65Lk
-	WpSCrpqSFxF/mZzc3q1ii3J3yECWENQ5RzcxyS6RBJodt1avM+cL5OlNm1vTCENhsEEo/K1/cC1
-	btRdezJpz0CchK/TclNsKwzOmO7fBb2dxm4O1KsX9/TAoYP87V33gsZyC6rjte/HfBzCOHT+jLm
-	ZTEht61tJrhqtktulwcLtu20lydmUmftItC0SF1JeALrJ28gs/fkAxmIwAqsSJ7xJLqaadfCyjp
-	qvz28QETyVLAsphA+lrXABPNL54sBnwsWfrk1C7ioh+LKo6ewzrQhq2/sSwCE+fnBbfpJW6DSkn
-	Vdlc7HUS6gpUMqsQM4eEDa2JEl6n/eTNVsmKNiWto9zMR2s/Zx94z0EE3ZmyjCL1AErNjqxzGtB
-	HXMWIR9TNi4cDkAlQmisksCRx9my2977neJvaYkWJIi0FvqqLzYsRg/f8zE+t+OlyE3LnY+SiZC
-	8rzUndw==
-X-Received: by 2002:a05:6a20:e20f:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-41c5b0ed859mr6145503637.36.1796904741406;
-        Thu, 10 Dec 2026 04:12:21 -0800 (PST)
-Received: from [172.19.1.42] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174734da3sm3457770a12.19.2026.12.10.04.12.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:12:20 -0800 (PST)
-Message-ID: <ba88e05c-32d7-486c-a354-f53f5cc99f77@gmail.com>
-Date: Thu, 10 Dec 2026 20:12:16 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 86F511F00A11;
+	Thu, 10 Dec 2026 12:12:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904747;
+	bh=p7zMu+QEJMupEPVzYWVEWe089H4tBHIdwYRtGyYT8Yo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lw4LVC3jzWuau7UirJfqkNnCGrCvP87z+Ic5RJ26fLCT8PlkOr6/sbkDcHeDhRGYU
+	 64ukCVLKbqIYw8z3YVPps3lij4kI8SV/ZnENeKaYXCG/8kfHqOrA5MW+AFZYgy5AMX
+	 JMV2GN23L0stU3eWBrliGkGg1cqwbhW+bvJxj2QrtBJ0SKJeGgI6tA5Gh/XeHiVyRO
+	 b7NnW1AuvFPpTjXZwDiU3FJPH4rWvoorBm+T1H4Nhd3oZ9kCacpakZRr7AQC/SqLqG
+	 cdG6SxlFGUOzreHD6Ugu3Lsxa08gKQ3VXhlArL674xEpq7szlveLE/FTqN1ypW7jma
+	 zgk+Ev1ALby5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D7E8D51FFC;
+	Thu, 10 Dec 2026 12:12:25 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 12:12:25 +0000
+Subject: [PATCH] fbdev: omapfb: lcd_mipid: Fix leaks of md and the reset
+ GPIO
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,48 +83,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/3] iio: adc: Add Nuvoton MA35D1 EADC driver
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- chernyakin.victor.j@outlook.com, cwweng@nuvoton.com
-References: <20261117082832.1551574-1-cwweng.linux@gmail.com>
- <20261117082832.1551574-4-cwweng.linux@gmail.com>
- <20261122030647.70b41b61@jic23-hlaptop>
- <c88fd429-025a-406d-ad80-ec464db7d1cd@gmail.com>
- <20261129001728.41b338e1@jic23-hlaptop>
-Content-Language: en-US
-From: Chi-Wen Weng <cwweng.linux@gmail.com>
-In-Reply-To: <20261129001728.41b338e1@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-lcd-mipid-v1-1-a4aab16c4280@gmail.com>
+X-B4-Tracking: v=1; b=H4sIACiXGmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MD3ZzkFN3czILMFF0jY0sLEwNDo5QUi0QloPqCotS0zAqwWdGxEH5
+ xaVJWanIJyACl2loA6iGlZW0AAAA=
+X-Change-ID: 20261210-lcd-mipid-23984012dd8a
+To: deller@gmx.de
+Cc: linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796904744; l=2104;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=Mp96th30mjPncMwbZj8iI4n2pKaPzARNPFyI8z0Qsqs=;
+ b=xzKq9tShTd9vATgEatq0gNNIGXoAXCa5Hn0eHkpuLN0Qi1LLKnyD/E+lOB3chQca6/TYEU5/x
+ KgN43TuyQXwCr+BSsd0AOwv4YrWVPY5VYNkYcWQxJfPcsXM4L1OM5la
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
+
+From: Suyuan Wang <stevewong@hust.edu.cn>
+
+mipid_spi_probe() allocates md and then gets the reset GPIO. If
+gpiod_get() fails, for example with -EPROBE_DEFER, the function returns
+without freeing md.
+
+The reset GPIO itself is also never released. It is not put when
+mipid_detect() fails, and mipid_spi_remove() frees md without putting
+it.
+
+Free md when gpiod_get() fails, and put the reset GPIO on the
+mipid_detect() error path and in remove.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 767d83361aaa ("Input: ads7846 - Convert to use software nodes")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Compile tested on arm (W=1). I don't have the hardware.
+---
+ drivers/video/fbdev/omap/lcd_mipid.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/video/fbdev/omap/lcd_mipid.c b/drivers/video/fbdev/omap/lcd_mipid.c
+index 72c2a56943c2..cd130a333f66 100644
+--- a/drivers/video/fbdev/omap/lcd_mipid.c
++++ b/drivers/video/fbdev/omap/lcd_mipid.c
+@@ -560,9 +560,11 @@ static int mipid_spi_probe(struct spi_device *spi)
+ 
+ 	/* This will de-assert RESET if active */
+ 	md->reset = gpiod_get(&spi->dev, "reset", GPIOD_OUT_LOW);
+-	if (IS_ERR(md->reset))
+-		return dev_err_probe(&spi->dev, PTR_ERR(md->reset),
+-				     "no reset GPIO line\n");
++	if (IS_ERR(md->reset)) {
++		r = dev_err_probe(&spi->dev, PTR_ERR(md->reset),
++				  "no reset GPIO line\n");
++		goto free_md;
++	}
+ 
+ 	spi->mode = SPI_MODE_0;
+ 	md->spi = spi;
+@@ -571,12 +573,14 @@ static int mipid_spi_probe(struct spi_device *spi)
+ 
+ 	r = mipid_detect(md);
+ 	if (r < 0)
+-		goto free_md;
++		goto put_reset;
+ 
+ 	omapfb_register_panel(&md->panel);
+ 
+ 	return 0;
+ 
++put_reset:
++	gpiod_put(md->reset);
+ free_md:
+ 	kfree(md);
+ 	return r;
+@@ -589,6 +593,7 @@ static void mipid_spi_remove(struct spi_device *spi)
+ 	/* Asserts RESET */
+ 	gpiod_set_value(md->reset, 1);
+ 	mipid_disable(&md->panel);
++	gpiod_put(md->reset);
+ 	kfree(md);
+ }
+ 
 
 
 
-Jonathan Cameron 於 2026/11/29 上午 08:17 寫道:
->> Would it make sense to initialize pf->irq to 0 in iio_alloc_pollfunc()
->> and clear it on the attach error paths?
-> 
-> Perfect. I'd written exactly that above before reading down to here.
-> 
-> Thanks,
-> 
-> Jonathan
-> 
 
-Hi Jonathan,
-
-I've sent a separate patch to initialize pf->irq to zero in
-iio_alloc_pollfunc() [1].
-
-I'll leave the attach error path for a separate fix and keep the
-iio_buffer_enabled() checks in the EADC driver for now.
-
-Thanks,
-Chi-Wen
-
-[1] 
-<https://lore.kernel.org/linux-iio/20261210114936.2437932-1-cwweng.linux@gmail.com/>
