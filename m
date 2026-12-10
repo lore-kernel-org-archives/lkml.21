@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915852;
-	b=N12hprhEaTNQjRfEg17iZdXd3kZGwkpfhNnEdJNK2DTGBKtXMLdtZyrBXKWXO4pmk9/Y
-	 yWeYVeSrp7Lww7K2aqugZowVR6RkwWgnlfzW0chZKj8D7hXCQ81nM08/XmFArdsOYGyDo
-	 uX4fUD9HbeSMMagFP5zkQwX1DRUpuwQYHQnRvU3+ETFsUJaNLcWgR9pfQVRWc9CV0WkAL
-	 pc8vOvTAuTKaXxLQo/iP2wv++owMOeZS5okjlOnojjtA085X5Xn9SI4jxxKJ+K4rhHWvR
-	 aETxprAsz+3M0ZXysduf213yEoaT3yr41jat4zq/ZDRPcK8tkNa4U1qInEIogGLCtpw==
+	t=1796915853;
+	b=gt5Ljel4mOqUki2REKuZfrpmVKcsJxiZ4GEzWRghhkTrHtIRG0HhvkmyEVJMr7KXXxC2
+	 Si09urV4rGYPuZpmA9JatHgr/gbseOCcFMZTsbyJPzb+xEwNugzNvRcM7vlHs8gCO/I65
+	 6rU7MJA6Hdp9XmNvP5S+SCY4/kKrta0Cjr9VVaPta8w1YoS8skzwN32GXWgn6pTzzKZUc
+	 THCbzDUzh1jIyG+sS2h/dbuOibTc/RbU52i/Nw6Tpo+evyU0JwezJVGB8yd/wVu/bwMzD
+	 ALNXxjNrP1/J0dQ1W9TQWjeVgsXeVf40AtkLRYyHLYC43CGWVh3g1KqTn0qIe2MZW8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915852;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=5qHDvLGFFGG4pAP91CXWmW0ZnDnc6gtj0Dv18hkfFcg=;
-	b=CLHnUDDdUEMmUv7F/4QMIJL86+p5QzqvbC3K797x1Q6RFBKt070FlQXibkFt5XyTZLfV
-	 DgW1MaRkv6xQ+eHQS64n+fZVL5e/Dsj445U9CyEt3qvZWJjvBxlKKfVMdRFEO2X12z0lQ
-	 YnDmz0MHF4x9lMvok9jd4b34LUB6sw5KbTmYfRxLnPJ42ljs73L/uT+nmGs+JNbfDR7lS
-	 d1Rjm1/bGUdZ0I2xieLdHKRuzgQDtSsUNnL435djCaKAXlK3tj63TwMe98x/zSp3uxy31
-	 50L66aMcBMyJfOHPvf4XCT8UV6wSmI8h9H/heHLiTjwcUzV7KHbAEJNbGiXAhBTiULg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915853;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=F1tLglFTa+m+qeSaJHW597YSGejL8wI0oNCapwTTrMQ=;
+	b=D8lkQoSFDVU2i9X9qlvwGrlQieYWCJqMIzgENmBPtiFhHtaYCehUhzW0PI8+S5GXbMtm
+	 ELTaWBfN0XKPh0usVf/4LwX90E8nkRIwWP4Y/w8UQJwr9bYfJNnzdfamRZiHzUHoahuM3
+	 D94lJ6fp65Q7Dv7y9Wc7K4ZBS9hn+mkQsnr81GfCy/A6AEAH2sgwXPZ/RhgC7kvy/uP+C
+	 ReVTz2b3c/hjsEMdPVYbnfUEMbC2mWF/ippVIqiDr5/so4o/XH5jBWDqz5ormViyOkMoc
+	 M4/ES8uo2p3xV21cMEufos8x8NTrL3n9ypKVhE2XwLVHLdF8npqCShnp0GYEroxa3xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=czL1Wqo3;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVBa8Xpz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1827E606A690;
-	Thu, 10 Dec 2026 15:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1827E606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A97606A6B1;
+	Thu, 10 Dec 2026 15:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=czL1Wqo3
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7079acb8e;
-	Thu, 10 Dec 2026 23:17:21 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: jinpu.wang@cloud.ionos.com
-Cc: james.bottomley@hansenpartnership.com,
-	mkp@kernel.org,
-	viswas.g@microchip.com,
-	ruksar.devadi@microchip.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: pm80xx: Fix potential resource leaks on CCB setup failure
-Date: Thu, 10 Dec 2026 23:17:20 +0800
-Message-ID: <20261210151720.428976-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVBa8Xpz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B65A1F00A10;
+	Thu, 10 Dec 2026 15:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915852;
+	bh=F1tLglFTa+m+qeSaJHW597YSGejL8wI0oNCapwTTrMQ=;
+	h=Date:From:To:Cc:Subject;
+	b=lVBa8Xpzzgm9HBcVdBhM7ScNP6fEzXLsHJkV9wFCnsSo0K4lYoo/G8cI3GkAO0kvX
+	 Pe4AoFHVoTM7+3wk/wYIetJC7UQS9MgNojqpno3EYpEVJei27dMQlFjE+ni73+pAb7
+	 sxM7JWBnsoxEuQXMqn9zRu4vsEKrIOZVsW1lHA2COXI1sKEiz8JAdAr1MqyVcr77Uj
+	 tccJPxLu9IgXttlFT/zsrEQRcv+aqfRjaPczs7skpLgWOtrfj3le0oBQRtYJexktI1
+	 2xM4E+FYRgawN7z++rGZhBJTkUWd2EATVtEfbtLgFWyap5DNz/kraGCFZUD/KVbsT5
+	 jqK/qdVMSRzcg==
+Date: Thu, 10 Dec 2026 15:17:29 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Helge Deller <deller@gmx.de>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Mikhail Rudenko <xyzzy@yandex-team.ru>
+Subject: linux-next: manual merge of the efi tree with the fbdev tree
+Message-ID: <axrCiQ5R1gyLI4RT@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,123 +57,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26087c8f303a1kunm33fed4319a561
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQhlNVh5MGUsaTEJNTh4aSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=czL1Wqo30XBXROzcyUmgG2H4lQj67t2BkiR0UWEl+FgXPvGmEevZGr2/ly6mAEWmzSjMBwyA3evRT0vqRnMmGEvD9xxWJPzNzx1AsLGX3MKtx/vA5ZFqgOa40qybGN4etBK2d60aRpiC1vmF65igVPk/WnOUpNUlNNgSxbF/x2o=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=5qHDvLGFFGG4pAP91CXWmW0ZnDnc6gtj0Dv18hkfFcg=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="41hBlgc9PCrqxUDr"
+Content-Disposition: inline
 
-CCB initialization errors return directly from probe, bypassing HBA
-cleanup. Later probe errors do run pm8001_free(), but that helper
-omits the CCB array and its PRD buffers.
 
-Move CCB and device storage cleanup into the common destructor and
-allow partially allocated CCB arrays. Route CCB setup errors through
-probe rollback, stopping interrupts and tasklets before freeing the
-HBA, and release the SAS PHY and port arrays.
+--41hBlgc9PCrqxUDr
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This issue was found by our static analysis tool under development.
+Hi all,
 
-Fixes: 5a141315ed7c ("scsi: pm80xx: Increase the number of outstanding I/O supported to 1024")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/scsi/pm8001/pm8001_init.c | 35 ++++++++++++++++++-------------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+Today's linux-next merge of the efi tree got conflicts in:
 
-diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
-index 5af81c73a8f8..d709855e7665 100644
---- a/drivers/scsi/pm8001/pm8001_init.c
-+++ b/drivers/scsi/pm8001/pm8001_init.c
-@@ -198,6 +198,19 @@ static void pm8001_free(struct pm8001_hba_info *pm8001_ha)
- 	}
- 	PM8001_CHIP_DISP->chip_iounmap(pm8001_ha);
- 	flush_workqueue(pm8001_wq);
-+	if (pm8001_ha->ccb_info) {
-+		size_t prd_size = sizeof(struct pm8001_prd) * PM8001_MAX_DMA_SG;
-+
-+		for (i = 0; i < pm8001_ha->ccb_count; i++) {
-+			struct pm8001_ccb_info *ccb = &pm8001_ha->ccb_info[i];
-+
-+			if (ccb->buf_prd)
-+				dma_free_coherent(&pm8001_ha->pdev->dev, prd_size,
-+						  ccb->buf_prd, ccb->ccb_dma_handle);
-+		}
-+		kfree(pm8001_ha->ccb_info);
-+	}
-+	kfree(pm8001_ha->devices);
- 	bitmap_free(pm8001_ha->rsvd_tags);
- 	kfree(pm8001_ha);
- }
-@@ -1178,7 +1191,7 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- 
- 	rc = pm8001_init_ccb_tag(pm8001_ha);
- 	if (rc)
--		goto err_out_enable;
-+		goto err_out_ha_free;
- 
- 
- 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
-@@ -1228,7 +1241,13 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- err_out_shost:
- 	scsi_remove_host(pm8001_ha->shost);
- err_out_ha_free:
-+	PM8001_CHIP_DISP->interrupt_disable(pm8001_ha, 0xFF);
-+	PM8001_CHIP_DISP->chip_soft_rst(pm8001_ha);
-+	pm8001_free_irq(pm8001_ha);
-+	pm8001_kill_tasklet(pm8001_ha);
- 	pm8001_free(pm8001_ha);
-+	kfree(sha->sas_phy);
-+	kfree(sha->sas_port);
- err_out_free:
- 	kfree(sha);
- err_out_free_host:
-@@ -1268,7 +1287,7 @@ static int pm8001_init_ccb_tag(struct pm8001_hba_info *pm8001_ha)
- 	if (!pm8001_ha->ccb_info) {
- 		pm8001_dbg(pm8001_ha, FAIL,
- 			   "Unable to allocate memory for ccb\n");
--		goto err_out_noccb;
-+		goto err_out;
- 	}
- 	for (i = 0; i < ccb_count; i++) {
- 		pm8001_ha->ccb_info[i].buf_prd = dma_alloc_coherent(dev,
-@@ -1287,8 +1306,6 @@ static int pm8001_init_ccb_tag(struct pm8001_hba_info *pm8001_ha)
- 
- 	return 0;
- 
--err_out_noccb:
--	kfree(pm8001_ha->devices);
- err_out:
- 	return -ENOMEM;
- }
-@@ -1297,7 +1314,6 @@ static void pm8001_pci_remove(struct pci_dev *pdev)
- {
- 	struct sas_ha_struct *sha = pci_get_drvdata(pdev);
- 	struct pm8001_hba_info *pm8001_ha = sha->lldd_ha;
--	int i;
- 
- 	sas_unregister_ha(sha);
- 	sas_remove_host(pm8001_ha->shost);
-@@ -1309,15 +1325,6 @@ static void pm8001_pci_remove(struct pci_dev *pdev)
- 	pm8001_kill_tasklet(pm8001_ha);
- 	scsi_host_put(pm8001_ha->shost);
- 
--	for (i = 0; i < pm8001_ha->ccb_count; i++) {
--		dma_free_coherent(&pm8001_ha->pdev->dev,
--			sizeof(struct pm8001_prd) * PM8001_MAX_DMA_SG,
--			pm8001_ha->ccb_info[i].buf_prd,
--			pm8001_ha->ccb_info[i].ccb_dma_handle);
--	}
--	kfree(pm8001_ha->ccb_info);
--	kfree(pm8001_ha->devices);
--
- 	pm8001_free(pm8001_ha);
- 	kfree(sha->sas_phy);
- 	kfree(sha->sas_port);
+  drivers/firmware/efi/earlycon.c
+  include/linux/efi.h
 
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+between commit:
+
+  bdf5b55387ed3 ("video: aperture: hand off EFI earlycon on aperture ackqui=
+sition")
+
+=66rom the fbdev tree and commit:
+
+  b95189484f932 ("Revert "efi: earlycon: Reprobe after parsing config table=
+s"")
+
+=66rom the efi tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc drivers/firmware/efi/earlycon.c
+index 9d65777d225e1,997f69ce46cbf..0000000000000
+--- a/drivers/firmware/efi/earlycon.c
++++ b/drivers/firmware/efi/earlycon.c
+@@@ -229,37 -216,6 +229,25 @@@ efi_earlycon_write(struct console *con
+  	}
+  }
+ =20
+- static bool __initdata fb_probed;
+-=20
+ +static void __init efi_earlycon_parse_options(const char *opt)
+ +{
+- 	/* Reprobe has no options; retain those parsed on the first attempt. */
+- 	if (!opt)
+- 		return;
+-=20
+ +	fb_wb =3D false;
+ +	fb_handoff =3D false;
+ +
+- 	while (*opt) {
+++	while (opt && *opt) {
+ +		size_t len =3D strcspn(opt, ",");
+ +
+ +		if (len =3D=3D 3 && !strncmp(opt, "ram", len))
+ +			fb_wb =3D true;
+ +		else if (len =3D=3D 7 && !strncmp(opt, "handoff", len))
+ +			fb_handoff =3D true;
+ +
+ +		opt +=3D len;
+ +		if (*opt)
+ +			opt++;
+ +	}
+ +}
+ +
+- void __init efi_earlycon_reprobe(void)
+- {
+- 	if (fb_probed)
+- 		setup_earlycon("efifb");
+- }
+-=20
+  static int __init efi_earlycon_setup(struct earlycon_device *device,
+  				     const char *opt)
+  {
+@@@ -278,6 -230,8 +262,8 @@@
+  	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
+  		fb_base |=3D (u64)si->ext_lfb_base << 32;
+ =20
+ -	fb_wb =3D opt && !strcmp(opt, "ram");
+++	efi_earlycon_parse_options(opt);
++=20
+  	xres =3D si->lfb_width;
+  	yres =3D si->lfb_height;
+ =20
+diff --cc include/linux/efi.h
+index 795a7bbeb6fb2,3ac5befcfbc05..0000000000000
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@@ -719,14 -719,6 +719,13 @@@ efi_guid_to_str(const efi_guid_t *guid
+  }
+ =20
+  extern void efi_init (void);
+- extern void efi_earlycon_reprobe(void);
+ +#ifdef CONFIG_EFI_EARLYCON
+ +void efi_earlycon_unregister(void);
+ +#else
+ +static inline void efi_earlycon_unregister(void)
+ +{
+ +}
+ +#endif
+  #ifdef CONFIG_EFI
+  extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode,=
+ if possible */
+  #else
+
+--41hBlgc9PCrqxUDr
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsawogACgkQJNaLcl1U
+h9C2Ogf7BgCNloiT23u2ZtrrbsLG0YMNYY86dwORvnZVEzYWGL3Zf9iC+UQJaFLK
+BbDoqMXpRt1xgJGvKZGYSmT+QiU6vPVZaJrSK/O1CDRiVYqOdT3rx+qnA33jEN3Y
+LwqWYZXiyY+9GHoW1ogzA2N2mVxT2jh9L2skFZYq3B2TJAcu4NbBzqvdeV/FIMsN
+JGx7mKDQM1nluB2lQ23NkHZZ5lrx0C8QHn6CUxhWXibazyDe+r1QtI7noKNQrKCo
+uk08dkOBXcRHh4lVlx7BuStrjYnbZsBzWPfuBuXDcCjN7Wz2hjhLI6cOgS44kwWm
+clFJhV9BPgLJoYQ0iLutV5NyxVTVjQ==
+=EFB3
+-----END PGP SIGNATURE-----
+
+--41hBlgc9PCrqxUDr--
