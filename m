@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872276;
-	b=aAlYyo2qXhC3cf8q/hkY68F5Hbq6KjCXm80DolNrRQ8bJPkUp66ZgwawdZyoLQIivlL3
-	 sXPEuhBug5IHMKaz5qcm8Fe7r2kjZOJiaGtohufkzUS2O1RW1kl23pX+B5/mUKUp/Lw1H
-	 b/oUElSWzd1J0HnTMk+75vzCt64P9H4jr8t3hqBmRse/8UBBSyuGlnN/XChZ5m+eU1YMf
-	 Lqy9137qyuMAv9WZWI5Kcd0JNM8iMmPHCdfj59C6RwXq/LoyOkaUgX2jqTCtoytBzbJ1l
-	 OpxH6OrDuE4OBjRBeVBfHi+aDSyO6voOYA6/sSG/v5/i1cpCO4leRrB9KW2FoznTlIw==
+	t=1796872277;
+	b=ME0zvmizaMvYAFByx/LkGTxxi3bL82ll60abdX/VX5f7zUJn9uWhgXO5M+iVjaKlkFs2
+	 4srdBXMmOxVFlWd4T6d14TUITVA7x/dOAaIhYFoIsC6lLQaP+MUCNpSdB3m4c2Pqn6Vjl
+	 S8z9CX7KGDhJJ3NNRafN5F+BMFhKKQnxqLNzRUBHtjspovry5ArLTjoT8me5S7BvzImxt
+	 HE5NqFg7iFfdloXDfWsbuEBnmwH63fVo9Ox9tO0IVInOGSv38vjWrBjsFFY5Ls9Kpokq3
+	 Yv/01ARbZl6VmPsTKMeBc5qNSmspR8cwmcq1XyVoIfph1ykKa36lQPKe5bWhCCr9eEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KQPigDiIRBFAwYl7ddlEBdosoGDj5acivuuvUALMp1o=;
-	b=5iDFV5y3up9QlEZwuCaRYXZcf2rWqPYCNb8s5RX/n8Y/HimI/DSsW4SGuYpvCLgPz92+
-	 U8LJLMVm9EsAmtz5jE+I0vnnL+E+RFjDpV03sEZvsJEDBfqWThEl+dfgRreFxhaIJhqZG
-	 KubJUkHcYHi80ut2b3an2PmDaNJt/x9h8dkxPebFbWZUwdcJkuVy873XsKasqau+hWWZe
-	 xxcHQzgBju+Cc8EPuO0XHMSMIlP0b8j3gi1gVQuIK7WmZIuwskXP5AG0DYMADd8F9kdpZ
-	 uUePLx+3OSEOIyEEFEF2UkP2hnRwHtLBwkGILWWhlaHZG1ziQvSUMS4SXVzzG0AvilA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GS5e3B2LGDyvdwLE9DHcenvWqNxU0oiUP66kcF4CVU0=;
+	b=spsLmjbxARuZVVyM2w0Xh4drDmRwudohO0PbmQbeyTvgBugCtfyqeY996ntaiffQavgr
+	 J5NvGEfuTzMAh3BfvxFVXg3MQZblH+9bVsl6a3fm6ceZvfnsKeUpU26e9SNEiOdIsb/3X
+	 14G/zIOPU52EYmTgIoGv465e4fxswj7kIAQqri3lYZZl0VMZX/3Z5Vh0rrL4KfBaUUbv8
+	 fC3AsCsTSobrLYCdOCFxsy+aJHsOaHwD98WLwz6dG/ouhQFlicyY3jCa9/K8wSALuGxgg
+	 bNQQQo6Mb7L6oY1Y8zcXcDwqMdhyWmye/nP2hFebsQ5hm52oePwhnV3Y7OZbN1Ij2Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJ4z7qZj;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oODc8ltw;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722A8606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 722A8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A0A606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A0A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VJ4z7qZj
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso12009165e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:11:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oODc8ltw
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso12009235e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:11:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796872275; x=1797477075; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KQPigDiIRBFAwYl7ddlEBdosoGDj5acivuuvUALMp1o=;
-        b=VJ4z7qZjmzfjrWm8Y2ME1UzQpH5zhW9SnR1kq3tDcPciUARZRu0KZX4saNF60LDwto
-         iMarM1G377+Kx5nmzlChBnMQro0weToZoygfRTolxUitOOZJYrwttg5kT236j+WiuZz8
-         AeijZfEijP5KLonqNXC22F98oARKKgiTG9H0L6fd5G4TqdCJrgaa7lWHfKDh3yRfoQ6k
-         7+IjUD/CCFeflIW5Rf3Aq/ITOnq0rNTlqNjZ/jQCm5TpLj9VsBSDs1R9XHFh9koPtu7w
-         3snyMsyrvyxrkdMom9ix2/ZTJWWWHv4R9z5y+thdqvv5s+LNj8DOUz9YQ0YXECsyxtHo
-         07pA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796872275; x=1797477075;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796872276; x=1797477076; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KQPigDiIRBFAwYl7ddlEBdosoGDj5acivuuvUALMp1o=;
-        b=kkstz+YTeb7KLHg07m77YRI6zhLjZonnVqDyln94LaM3GjKwoMMw+IdgGLmGbsc6Pp
-         CMDC1eGHjH6Xj25d+Is81fd7+1YXsivqvYkMOJyX7ZQXN5Vn6PmfzlJgkye/GfBj3Nt5
-         crRjdHVhYrrBObmg5CmfmOAkIfqlmKElfpiuMVNDFRdOn2d0mecyBn8B6kHGLQVBvSLa
-         323jgfZd6R1RBFTQ/dqGLMTfwrbgxB21HPPs/MjFJgQqJ5Q70apzlloQ3ZJhMyLINV0H
-         /4UxY5v7ldY7srxDvh6TmLbJVumdYiSwA5X0DSIK48B701dr4yxKIySS+8pKp/S2ihCq
-         njkg==
-X-Forwarded-Encrypted: i=1; AL+hErGyUU6Yn9Z/fjLlU4JeR9XtA/RbZgCZGam8SFrk7bQOdqHwFgwe0cFzC7Cs92iO52SOdDDiuAiaTa6RuZk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sbGg1PHgCA0UFc/8Uf54kWkzRqhAjG0Flvtg7vqYL1pDMwEz0
-	6/Wua3Xxf7JGK1Uu159P0rf70VDua3/CpNztEuVVLCW6RErg79H2mniO
-X-Gm-Gg: AZFdTZdKKVZzmh6H0LUPZt0jCco5VdTEJVnodeXDRy7N6JgzJrnw0dL3+TV8kAwwb8M
-	PUXjJBqVqrTFY87Ca7nRHepswhZTYAy9Hc2ny1vyoxJ014OvpGX4dPjpZYDZCQFODwz/FJwAngZ
-	BEAV/E7KvS8NwjKX6HhWY3hrqlY+CvzfFXwC0RAkm7HSplZoH6bcJIOXywsKscDkiDnt93Kb4sO
-	fky6mt858LhAs0RrLpN/lg7qdvX8LCFfXHflxEfE9CK29duV4iQSM0wSLiko3EdkugDZIwB3Up5
-	f/GRKvIjQfuaz2dmohP9Wds2jtSmiNNWBonNkuWMqbukXiXjsX0ZUiC6d/jGJXU7wUNebY+y7Fl
-	9l0yKxvxSXuBO+e7nsjBYQTnEOcrAanl9CF4lLwS5wZQ37QrprHaklOj92E+kuvtjgEGGpjqUvc
-	BT+RwEQrQcUthcEIORRCHytMktg4xXcm3HBTpvrWN0CCc3nN10zxJisLUT0swkC4wT0zvhvBgSm
-	dYGnS4tN4pmSdqb1655v5CnPLMoroTNvqGJZwVyhqZR8yKQ6utYRdV8M8/pTzmiXtVlZTGQWoeM
-	AH9zW6I0W8G9RBb9KqMDVLSetrHJVIHAhjRtZ6S6unHdgZ8lZN6F2/4zBY4g5expJHoYTDCAqyu
-	RtkHfjhk3v8uh9MVxSybpeG4u3jI8uribbbajlvCTWnPxWjOwB5xaaGVtG7kMCnhoz48o3nfIob
-	5ICDZfqZyyes8M
-X-Received: by 2002:a05:600c:6385:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bc0ece5bcbmr74002765e9.3.1796872274611;
-        Wed, 09 Dec 2026 19:11:14 -0800 (PST)
+        bh=GS5e3B2LGDyvdwLE9DHcenvWqNxU0oiUP66kcF4CVU0=;
+        b=oODc8ltwb/+tjPj2DXDppsVSo++TaeER00gCT4A+fyciTRC9L1L36RLcIkRh2QM1gQ
+         5y2+QVYPjlmC6h6VX7tALLmDYwjj7dBc3RuCK+UqAdywqUq0SRPBtF7ONSsv04QTTytk
+         aErsCdbyThkfN867xA7Lo7y+GIlGiQdTYVWoIEZYaDhUUB7QFfONvMx5wkUV0GDyEW7Z
+         VtfqvGjbxkOyVazEgr0Up0U4WcSD1ma3Kcaent6MQePtgLhc679YmuqCb34fjLbU4uCU
+         rML4OS61ZyLK5c1Ph/eT96sANqSuSAr9FRO+0BOOjJtcWpal5mS+3113Nh0u+95MEfAC
+         Nv3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796872276; x=1797477076;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GS5e3B2LGDyvdwLE9DHcenvWqNxU0oiUP66kcF4CVU0=;
+        b=gYQtVck16v9puktMpv0TZcd9gKweeJ3eAeUghF6TBRvxio3wd+0SNSaZB5M6rUcb7E
+         5eq5qq4fbGiJuI+OpzPwJtxifhSWQHrzpychfGf2ZLFUXKfdve5kqe6m9kaUouB3asm7
+         APKvhaUBNiqcmcwP31hpsuhUEBz5eceTrs3q4GAxcxetDUCS2YpuzvZKkZz7lw1NKZ4Z
+         y4Waaem2B/iTAHko9fjpxpcMDXN7wT6LQWer4Iea78kkiWrfTR8uVIoMRPez+bEDc2I1
+         dp7UkpLUBhPI0xGW4XeYuA6wWWV9SgF80atgUJ4qBETcjZhsGVsYYtvDdkNbYJQLxu53
+         JCsQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3JkhgCI+HMbQkA5bCZOJMOgpLPqdxG6mCXhxZYCK/Sywgc0WAy3c8XWynAqfZHOv4tDJXePbk8YgjccY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bXgLOOfaaUBLWPmH+0HWp0f6yg85nyL3eqOP1nwKQrtDDU2z3
+	afhJ56dL36ZQhs4TXBnb8SZRgS+XA2roxqAVHGpSDifXXwi6chUg8jCm
+X-Gm-Gg: AZFdTZfl3G65oMqsvMm/8/XQ8Z2wV0FAbpw4BJTYsIz2pZoApgpN8G14zHQGgzFvoJ8
+	rU+DavwJUPehG+wJS5NqaZprkXEznUNBK8XCCFv8BQlOQnLEFD6gAw5DTpYZbmkBHvn8zPqwkjX
+	zzEolGTpcDjgsYOD92aYXThLIssB+3w7EHYd57psw7zbgzdWo1h+3wkPoCNEtznMVzXtvZBKnk2
+	DK10jfC2Xn1O2NgoVcxoiNmCd80x72ZbUbpGOXXk8cz5rLpy7l8C8MqjCvRt1EKFWdQ2bgosSHX
+	7I7wmUIMWUlkGg+JQE+jpeulJv/mVKFGs/u+o4oS96/arrnKn8MLBASgsEv4X83wKw4ptu3z29v
+	roDkVTtsCbCFyxjSYp1+2Dl8aHtg31CyJiVo+KrjTxG2p4zp6iBMotp44o96GZoI2cPuamU7NqX
+	x2W+EcZQABlA2LHCwJTqBTfSqeeQk9W0kuwnb/flvMChw+Qxvd2vNwueF8VTnXFIw+50r1EaQRR
+	0RmzSz/gsllq5joHRkqwOA8NTgc5ZaS70FZ6ZLq7wiCCobScaS8dp7uedjZu4p+iyplYsXC7m8z
+	vHG8nxoiIpUFKNCG7tR3DO2MlUMTDSqL9MvS0FvcG8i334PJmPat8TYeSKsWZ8Rx51evzHIYYbz
+	/86ZzGgg5CTZ9RaLB30fkTK7MHMqSgQDquxX8O/5RnamdOvOcYjJTAazmcwLO0W+Pe6IzYSQPoo
+	aoB5iaknIRXsV2
+X-Received: by 2002:a05:600c:3506:b0:4a5:26b8:4507 with SMTP id 5b1f17b1804b1-4bc0ed516e3mr89548175e9.21.1796872275757;
+        Wed, 09 Dec 2026 19:11:15 -0800 (PST)
 Received: from localhost.localdomain ([31.223.101.75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a12c1f6sm30152825e9.0.2026.12.09.19.11.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a12c1f6sm30152825e9.0.2026.12.09.19.11.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:11:14 -0800 (PST)
+        Wed, 09 Dec 2026 19:11:15 -0800 (PST)
 From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 To: Jon Mason <jdmason@kudzu.us>,
 	Dave Jiang <dave.jiang@intel.com>,
@@ -88,10 +89,12 @@ Cc: Koichiro Den <den@valinux.co.jp>,
 	Frank Li <Frank.Li@kernel.org>,
 	ntb@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/3] NTB: ntb_transport: Lost link-up after a late link cleanup
-Date: Thu, 10 Dec 2026 06:11:01 +0300
-Message-Id: <20261210031104.2544-1-kaynak.oguzhan0@gmail.com>
+Subject: [PATCH v2 1/3] NTB: ntb_transport: Handle link events in one work item
+Date: Thu, 10 Dec 2026 06:11:02 +0300
+Message-Id: <20261210031104.2544-2-kaynak.oguzhan0@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210031104.2544-1-kaynak.oguzhan0@gmail.com>
+References: <20261210031104.2544-1-kaynak.oguzhan0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,131 +106,232 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntb_transport can stay link-down after both sides have loaded it. A
-link-down's cleanup that runs after the next link-up's setup cancels or
-tears down the new link, or clears the scratchpads the peer has just
-written [1]. And the scratchpad handshake has no ack: if the peer
-clears its scratchpads after it has read ours, for example on a
-link-down it sees later than we do, it waits for our info and we never
-write it again.
+From: Dave Jiang <dave.jiang@intel.com>
 
-This series follows Dave Jiang's approach from the RFC thread [2].
-Patches 1 and 2 are the first two patches of his ntb-linkup-poc branch
-[3], unchanged and with him as author, as he offered:
+ntb_transport_event_callback() queues link_cleanup on a link-down and
+link_work on a link-up. They are separate work items, so they can run in
+either order. A cleanup that runs late cancels the pending link_work,
+because link_is_up is still false, and nothing queues it again. Or it
+tears down the link that link_work has just set up.
 
-1/3 handles link-up and link-down in one work item, so a teardown
-always runs before the next setup, and clears the scratchpads on the
-link-down event itself and at probe. On a link event while the link is
-up, it reads back the VERSION we wrote into the peer's scratchpad and
-sets the link up again if the peer has cleared it.
+A late cleanup also clears the scratchpads after the peer has written
+them for the next link-up, and the peer stops writing once it has read
+ours. Either way the transport link stays down until the next link
+event. It happens when ntb_transport probes shortly before the peer
+enables its link.
 
-2/3 repeats that check once a second while the link is up, so a peer
-that started a new handshake is noticed without a link event.
+Handle both directions in link_work. The event callback records a
+link-down in a flag and always queues link_work. link_work tears the link
+down first when the flag is set, then sets it up if the hardware link is
+up. A work item never runs on two CPUs at once, so the teardown always
+comes first and nothing has to cancel link_work.
 
-Koichiro Den had also thought about a single link worker [4].
+Clear the scratchpads in the event callback, on the link-down itself,
+before the peer can write them for the next link-up. ntb_spad_write() is
+an MMIO or memory store on every driver with scratchpads, so this is
+safe in the callback. Also clear them in probe before the link is
+enabled, for values left by an earlier user of the device.
 
-3/3 is mine, on top of 2/3. 2/3 turns the check on or off at setup
-from one read-back of VERSION, but a mismatch there can also be the
-peer clearing its scratchpads at that moment. 3/3 retries the setup a
-few times for each link before it goes on without the check, and keeps
-the check on once a read-back has matched. It also arms the 1 s timer
-only when the check is on and rounds it, as 2/3 suggests.
+The old link_work ran the whole setup again on every link-up event. That
+is what recovered a side that missed a link-down the peer saw.
 
-I left out the third patch of the branch, which stops link_work on the
-probe error path after ntb_bus_init(). ntb_bus_init() always returns 0
-today, so that path is not taken; the patch would matter if it could
-fail.
+Keep that recovery without resetting a live link. On an event while the
+link is up, read back the VERSION we wrote into the peer's scratchpad.
+The peer clears it only when it starts a new handshake. If it is gone,
+tear down, drop the peer's stale VERSION and QP_LINKS, and set up again.
 
-Limits: the check needs a peer scratchpad read that returns what we
-wrote. The in-tree drivers with scratchpads (amd, epf, intel, switchtec,
-pci-epf-vntb) all implement peer_spad_read. Where the read-back does
-not match, the link comes up without the check, and a side that missed
-a link-down stays down until it sees a link-down event or ntb_transport
-is reloaded. The check costs one peer scratchpad read per second while
-the link is up.
+Tested on two KVM guests joined by an emulated NTB device (qemu-ntb).
+With a test-only 200 ms delay of the link-down teardown to force the
+order, the link came up in 50 of 50 rounds, against 39 of 50 before.
 
-Changes since the RFC [1]:
-- The RFC's approach (ordering the cleanup and link works, keeping the
-  scratchpads in a cleanup before the first link-up) is replaced by
-  Dave's single link work and VERSION check, as discussed in [2].
-- The RFC's retry on a zero peer MW size is dropped.
+With the device dropping one end's link-down events, a load/unload churn
+test passed 20 of 20 rounds. Without the VERSION read-back, that end
+stayed down in the first round.
 
-This applies on top of Koichiro Den's "[PATCH v4 00/15] NTB:
-ntb_transport: Miscellaneous fixes" [5].
+Fixes: 7b4f2d3c3b82 ("NTB: No sleeping in interrupt context")
+Reported-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Link: https://lore.kernel.org/r/20261206070959.8519-1-kaynak.oguzhan0@gmail.com/
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+---
+ drivers/ntb/ntb_transport.c | 104 +++++++++++++++++++++++++-----------
+ 1 file changed, 74 insertions(+), 30 deletions(-)
 
-Tested on two KVM guests joined by an emulated NTB device (qemu-ntb
-[6]) with KASAN, lockdep and DEBUG_ATOMIC_SLEEP, not on NTB hardware.
-The forced-order runs add the test-only test_cleanup_delay_ms patch
-from Dave's branch, which delays the link-down teardown by 200 ms; it
-is not part of this series. The link must come up within 10 s after
-the second side loads:
-
-                                       v4 series     + this series
-  teardown delayed 200 ms              90 of 100     100 of 100
-  same, device link dwell off          41 of 50       50 of 50
-
-With one end's link-down events dropped by the device, that end has to
-notice the peer's new handshake by the check:
-- load/unload churn: 30 of 30 rounds;
-- peer VM stopped under load and continued, no reload: the link was
-  back in 10 of 10 rounds, within 100 ms of the peer going on.
-That end logged "peer reset the link" once per round. The v4 series
-passes these as well, by running the setup again on every link-up
-event.
-
-Also passed with this series:
-- 4 busy CPUs while loading (100 rounds), device link dwell off (50);
-- an old link info set in both ends' scratchpads before the peer's
-  driver loads (10);
-- a peer running the v4 series without this one (20);
-- 5 minutes idle: the check ran once a second on each end and reset
-  nothing.
-And with a remote_rx_info fix that I am posting separately applied as
-well: link state delayed 50 and 300 ms on one end, link events delayed
-50 ms, use_dma=1, use_msi=1, ntb_perf run before each load, unbind and
-peer VM stops under load, and the v4 series on the peer both ways.
-With the check forced off, the forced-order runs still passed, and a
-dropped link-down left that end down, as described above.
-
-Tests of the read-back on NTB hardware would help a lot.
-
-AI (Claude) was used to write 3/3, and to write and run the tests; I
-reviewed the code and checked the results.
-
-[1] https://lore.kernel.org/r/20261206070959.8519-1-kaynak.oguzhan0@gmail.com/
-[2] https://lore.kernel.org/r/568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com/
-[3] https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/log/?h=ntb-linkup-poc
-[4] https://lore.kernel.org/r/i3b4kyeuwyjssav2kne5uhxmltwl2bmug2weyfaujxtrwlkuox@ms6ozb55tmz5/
-[5] https://lore.kernel.org/r/20261127020533.2481725-1-den@valinux.co.jp/
-[6] https://github.com/oguzhankynk/qemu-ntb
-
-Dave Jiang (2):
-  NTB: ntb_transport: Handle link events in one work item
-  NTB: ntb_transport: Check that the peer still holds our link info
-
-Oguzhan KAYNAK (1):
-  NTB: ntb_transport: Do not turn the peer check off on one mismatch
-
- drivers/ntb/ntb_transport.c | 141 +++++++++++++++++++++++++++++-------
- 1 file changed, 113 insertions(+), 28 deletions(-)
-
-
-base-commit: 0aa2e6bc39f17e1199345aaf21278e3ea25e6036
-prerequisite-patch-id: b954941a7a66ae77636ddc401305db31689138c9
-prerequisite-patch-id: e6ed5be0fbead6a3c00bbc42153eabcaf42d11fb
-prerequisite-patch-id: 3f510b83fbf9240c64ea6115de25ac8ef8642529
-prerequisite-patch-id: 8a4e919a25055c8f3bbed01def07b5bfbbcc25fb
-prerequisite-patch-id: 4145d6956e9f03f3c425f093b68f6b617290302b
-prerequisite-patch-id: a83d11a915d2edd5ee5ffb82f7656cda47161545
-prerequisite-patch-id: 06ff83ea4246b902816f01268849e6f5edc7cf64
-prerequisite-patch-id: 1add4889fcfc25e4e111c0103ca947ad301e2e4c
-prerequisite-patch-id: cdfac2a4b47b92c9b5c454dbd047577284190c94
-prerequisite-patch-id: 1bafe7eb5b5db9a3fe355162d6ac30d3cc77507e
-prerequisite-patch-id: 050f5390a0004e80e56187512162195e657dda36
-prerequisite-patch-id: 369b25058434db698967792ac21df54d0f6a4dd3
-prerequisite-patch-id: 91c68f035371cd778436877a73afba71e07ae881
-prerequisite-patch-id: 8e043b113b4d5538a30c4df4babc1d70ba227474
-prerequisite-patch-id: bd22304fa63b345a852032f369fa98bc19e7b2ab
+diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
+index 3cf2d778b..40d1fdf36 100644
+--- a/drivers/ntb/ntb_transport.c
++++ b/drivers/ntb/ntb_transport.c
+@@ -253,8 +253,9 @@ struct ntb_transport_ctx {
+ 	u64 msi_db_mask;
+ 
+ 	atomic_t link_is_up;
++	/* NT_LINK_DOWN: set by a link-down event, cleared by link_work */
++	unsigned long link_flags;
+ 	struct delayed_work link_work;
+-	struct work_struct link_cleanup;
+ 
+ 	struct dentry *debugfs_node_dir;
+ 
+@@ -292,6 +293,8 @@ enum {
+ #define NTB_QP_DEF_NUM_ENTRIES	100
+ #define NTB_LINK_DOWN_TIMEOUT	10
+ 
++#define NT_LINK_DOWN		0
++
+ static void ntb_transport_rxc_db(unsigned long data);
+ static const struct ntb_ctx_ops ntb_transport_ops;
+ static struct ntb_client ntb_transport_client;
+@@ -1016,16 +1019,27 @@ static void ntb_qp_link_down(struct ntb_transport_qp *qp)
+ 	schedule_work(&qp->link_cleanup);
+ }
+ 
+-static void ntb_transport_link_cleanup(struct ntb_transport_ctx *nt)
++/*
++ * The scratchpad registers keep the values if the remote side goes down,
++ * blast them to give them a sane value the next time they are accessed.
++ * Called from the link event callback, so it must not sleep.
++ */
++static void ntb_transport_clear_spads(struct ntb_transport_ctx *nt)
+ {
+-	struct ntb_transport_qp *qp;
+-	u64 qp_bitmap_alloc;
+ 	unsigned int i, count;
+ 
+-	if (!atomic_read(&nt->link_is_up))
+-		cancel_delayed_work_sync(&nt->link_work);
++	count = ntb_spad_count(nt->ndev);
++	for (i = 0; i < count; i++)
++		ntb_spad_write(nt->ndev, i, 0);
++}
+ 
+-	guard(mutex)(&nt->link_event_lock);
++static void ntb_transport_link_teardown(struct ntb_transport_ctx *nt)
++{
++	struct ntb_transport_qp *qp;
++	u64 qp_bitmap_alloc;
++	unsigned int i;
++
++	lockdep_assert_held(&nt->link_event_lock);
+ 
+ 	atomic_set(&nt->link_is_up, false);
+ 
+@@ -1042,32 +1056,22 @@ static void ntb_transport_link_cleanup(struct ntb_transport_ctx *nt)
+ 
+ 	for (i = 0; i < nt->mw_count; i++)
+ 		ntb_free_mw(nt, i);
+-
+-	/* The scratchpad registers keep the values if the remote side
+-	 * goes down, blast them now to give them a sane value the next
+-	 * time they are accessed
+-	 */
+-	count = ntb_spad_count(nt->ndev);
+-	for (i = 0; i < count; i++)
+-		ntb_spad_write(nt->ndev, i, 0);
+-}
+-
+-static void ntb_transport_link_cleanup_work(struct work_struct *work)
+-{
+-	struct ntb_transport_ctx *nt =
+-		container_of(work, struct ntb_transport_ctx, link_cleanup);
+-
+-	ntb_transport_link_cleanup(nt);
+ }
+ 
++/*
++ * Clear the scratchpads on the link-down event itself, not in the work: a
++ * late clear can wipe what the peer writes for the next link-up, and the
++ * peer does not write again once it has read ours.
++ */
+ static void ntb_transport_event_callback(void *data)
+ {
+ 	struct ntb_transport_ctx *nt = data;
+ 
+-	if (ntb_link_is_up(nt->ndev, NULL, NULL) == 1)
+-		schedule_delayed_work(&nt->link_work, 0);
+-	else
+-		schedule_work(&nt->link_cleanup);
++	if (ntb_link_is_up(nt->ndev, NULL, NULL) != 1) {
++		ntb_transport_clear_spads(nt);
++		set_bit(NT_LINK_DOWN, &nt->link_flags);
++	}
++	mod_delayed_work(system_percpu_wq, &nt->link_work, 0);
+ }
+ 
+ static void ntb_transport_link_work(struct work_struct *work)
+@@ -1082,6 +1086,38 @@ static void ntb_transport_link_work(struct work_struct *work)
+ 
+ 	guard(mutex)(&nt->link_event_lock);
+ 
++	/*
++	 * One work item handles both directions, so a link-down's teardown
++	 * always runs before the next link-up's setup.
++	 */
++	if (test_and_clear_bit(NT_LINK_DOWN, &nt->link_flags))
++		ntb_transport_link_teardown(nt);
++
++	if (ntb_link_is_up(ndev, NULL, NULL) != 1)
++		return;
++
++	/*
++	 * An event while the link is up. We may have missed a link-down the
++	 * peer saw: it then cleared its scratchpads, including the VERSION we
++	 * wrote, and waits for us to write them again. Otherwise leave the
++	 * live link alone.
++	 */
++	if (atomic_read(&nt->link_is_up)) {
++		if (ntb_peer_spad_read(ndev, PIDX, VERSION) ==
++		    NTB_TRANSPORT_VERSION)
++			return;
++		dev_info(&pdev->dev, "peer reset the link, setting it up again\n");
++		ntb_transport_link_teardown(nt);
++		/*
++		 * Drop what the peer wrote before its reset. VERSION is
++		 * enough for the link info: the peer rewrites the rest on
++		 * every try and writes VERSION last. It sets QP_LINKS bits
++		 * only after it has read the VERSION we write below.
++		 */
++		ntb_spad_write(ndev, VERSION, 0);
++		ntb_spad_write(ndev, QP_LINKS, 0);
++	}
++
+ 	/* send the local info, in the opposite order of the way we read it */
+ 
+ 	if (nt->use_msi) {
+@@ -1443,7 +1479,13 @@ static int ntb_transport_probe(struct ntb_client *self, struct ntb_dev *ndev)
+ 
+ 	mutex_init(&nt->link_event_lock);
+ 	INIT_DELAYED_WORK(&nt->link_work, ntb_transport_link_work);
+-	INIT_WORK(&nt->link_cleanup, ntb_transport_link_cleanup_work);
++
++	/*
++	 * Clear values left by an earlier user of the device before the link
++	 * is enabled; the link event below clears them only if the link is
++	 * down.
++	 */
++	ntb_transport_clear_spads(nt);
+ 
+ 	rc = ntb_set_ctx(ndev, nt, &ntb_transport_ops);
+ 	if (rc)
+@@ -1487,7 +1529,6 @@ static void ntb_transport_free(struct ntb_client *self, struct ntb_dev *ndev)
+ 
+ 	/* Stop transport work before clients release their QPs. */
+ 	disable_delayed_work_sync(&nt->link_work);
+-	disable_work_sync(&nt->link_cleanup);
+ 
+ 	ntb_bus_remove(nt);
+ 
+@@ -1500,7 +1541,10 @@ static void ntb_transport_free(struct ntb_client *self, struct ntb_dev *ndev)
+ 			ntb_transport_free_queue(qp);
+ 	}
+ 
+-	ntb_transport_link_cleanup(nt);
++	scoped_guard(mutex, &nt->link_event_lock) {
++		ntb_transport_link_teardown(nt);
++		ntb_transport_clear_spads(nt);
++	}
+ 	ntb_link_disable(ndev);
+ 	ntb_clear_ctx(ndev);
+ 
 -- 
 2.34.1
 
