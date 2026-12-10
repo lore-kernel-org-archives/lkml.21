@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898445;
-	b=zLLoymLvHGVnClJ9HKTa2xXzPPXkmbcsCY6hVN8x5MHjqaMA2BAhJXJTDwFVsSregWfA
-	 si9nl7gjTpSgJZMV8128r95pCTebCy+VD58U3O4PeM6UNq7ablwps0TLXTbNMKTwFMtP8
-	 /q1dKQBsUMT1iloilr1d+2C+f+oYqMikBM4e7UrmPAGKaCz55CSG7+D44bS8CmH/0CWXj
-	 pj3pXNvprLwrBTZrruzhNh5AFzHTWi2JeIvoIHgK95e+Irx5X6E4j/vzLlKT6/W3ON1al
-	 UU3EV8HF5zVOHYsVuvqeLkuHi4OWGEe84fX8MABc3C/a4LL+L+9NtsYtzrne/AD2kzg==
+	t=1796898477;
+	b=xVK02LSQvi0FTNKt4Mp2SEBjUVoGq+Nf0frJvrZzETp85pLtUvVNakK/O0m1iNiyHBjs
+	 CHoMV1PHrG3ZQbXHy42+C+aa31N8kRbReo5Or/sM8URnMZS0O2ZonZF3xT4m3URWnw3u0
+	 GrGlA1e0ReoNeG0DydbauSTMxmODrUec6obHuPIkqf1TJbUiBwxRO3mp9ATVOi2WpXS9c
+	 dK3+AjnNOYCousxCo/5lqU43DQdlaAyBMBvBEXtPDuexoF+QymSLtO+sB85BLkuyZqL30
+	 gx4JbGg72UnaJMY00VpGCocFqQiOodXNz6d4iuHR6M4h5Wf0CAwiOQnQ5ar2JO5FyDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898445;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Va1LrMt/FOK+z4IEBdQY7nrnG/0gBRthyt+Cuu+YE3g=;
-	b=m0Lyxi+lpxsBep+4YnMfAEU6kvOgT7E6A5F3v9YpEVKTmSMDo8A1tJrxzhA3omYotka2
-	 nCkLF6Iev7j/mR3MIsvdX3vjK8s2Ipk2CzHlaVYqulV+fFcp3Tnw6qOHMA/hLP+igguXM
-	 DQ1azB+xQdwXUVuq5S89wKrmnnkXYlk3IQteXjk2Sp0CsOobKEx5/39kJXE5waiO6iLaI
-	 Kuo2LRLYjEfTlC2ceu1935kDho/APHdLAIWKzSTsGrI+oTT5xqdyN1Equ7YaYtCGwFdm8
-	 Py8I/pzlcRbOIQ4dtOoQhWAn4ccK73l2QHvawiAlUtC75+yikXJ8CE/8owe9AO3NVtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898477;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MAGuNmIGBSAXBuw8Y7TN0jdJF7cFI43q9U1voENAgFc=;
+	b=vViFa4asYaf5VqbuQMfAEYcVVg1OI6KS1VzICYOklPSsJ5490n6/qQMV2T2wUjJexhzO
+	 GSjuTASQ0PKCpFtOOpeNK5PDrLFgUBbUMxo+b/6iWzmREipvbuhoRTZtHSKf6dg3CKzeM
+	 H4/Bc9D/HQkncxzPgAK4pEB6jTLPMVCcuKoz8qOkSAtlPI7S/1/74nZQh8x8RFDErmq0U
+	 qT4LBnmgq6ASM9ufdfm21d0PTvFLgQJ98FmuUwNrg50g9UAJkgZYRR7EOlgACNMyLFnS4
+	 nFLCwZd69TIZUldmEViYKPOLNR8GNIQV/Nbh1b6C+zauk67J9PbauaNsH7r0c0s/UYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=AC3XNUOP;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUBloiYg;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82456606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:27:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82456606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42409606A31D;
+	Thu, 10 Dec 2026 10:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42409606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=AC3XNUOP
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce14e15a4b4so856226a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:27:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUBloiYg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1796898445; x=1797503245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Va1LrMt/FOK+z4IEBdQY7nrnG/0gBRthyt+Cuu+YE3g=;
-        b=AC3XNUOP5htUDFUx/DtuvfL9JKyoELFhnix5ylHqB1A4Pzl27JdcFRTHazpdJE3FJI
-         HVBXsLwtWSF40D6dUG9oplRl2KCxKkgTQtR+L5KkoPy3HgghI/BFwlqfXitHPbhKIIeF
-         Z8jIM3f1h9Qqe0CNziY35QCLtTLfSAQ1l/0+I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898445; x=1797503245;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Va1LrMt/FOK+z4IEBdQY7nrnG/0gBRthyt+Cuu+YE3g=;
-        b=06J59AZttFhJDMYxgHvYeZ+kmZ8P7IQDQbg7Q4AoWv9G2wILSMWhoFDUsplGTZZNOr
-         XzdG3Cvs9LHtODnKsRXnhaLsF38FPrK1okbbSW1s/Rac6yNvO0vj+1v8m9Yc6oD+j3xa
-         LrlzRJDQqZwSazru67CGKKil5OXKwVNAVQnfoyOrOWZWb8A9Bh0EWIqlJUxrlRC2u+xy
-         F16eJ8X/YDNZweTbkACSlv7IC8wRzufudLl+sNBsRdNBIbMu/yWg7sTuszjpysAhGKyb
-         lStxDIyAqrEHvnADBicbPmDVpexy0UxAR/nlkpYVoiqbjhD6o2+Q8/YOAQidvxoewf4S
-         s7dw==
-X-Forwarded-Encrypted: i=1; AL+hErHvd9HJ80VoLglugZGOhC8/fM+82yKJfj1Jt19HXAgF9HRyiby4p2QGwIB4Kk4qZ3MNuNjR6/+wGIJfjzk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH29yN+S07p1eA94/syc4/7sWhaeucqQMNi4rHCRakiitcePxeQ
-	Al5lsQK7DLp1TQo0j7ELBemAQruDX8Neo+q2w1MtqysHBpWywliCsP2X9BLKlp4HV6g=
-X-Gm-Gg: AZFdTZcJ6hdI7F9ftAn5gccldJ2IgHT78zG708n70z27YvjhFtDiWsBQjW/LmpMl2ZA
-	9qwE14JoSRDqZ5Gt/u4e9hE1gssmxgkmxicsMuDp41jKkZdqzm/7K5NGs4R3ylO/1u7IaMjJPSg
-	Vn2PEs9bHJDWwnRGMJLqXkYxEhy0L4wgVMEgqMx84h6ute45yCXJV2o+DZugYWNGX1Jg02fdNn3
-	kaGqsbgvtRxic2kMacfsyQIkBDQkU5KS5TAM/KZdZfvny2DSJFcw7viDXypohwCstrlKh887jH9
-	A40WYYm5TrlJlxsyDmCv1YPZ+A0XkSJXC/xSI22r1lBolEQFoLre4OCl6nMwyM835UbdCNBErRK
-	kNIt/VUjw+xVQXXLrC70219j6e8ryDy7rZyrJ8VvDo0TYWzF97lb5OXSHr13S8TClFYHt5Rn/TF
-	u+Poe5q2zobaYnpv7qJaKWXHp6FYsKxOaobt0FfpXDNu6cuv0A3kPFqA/H/H/AHgEjWKv7xzl26
-	CaaosS4/elka/zwrzfjl8pfaa6WScN/1FllAGUyl5icLf/CLv6YM/+I7H+pdz6mtRYYH9EGRlvj
-	XlCDyTHaEkMa7Bvxw0Vy8+xiHcJMcKGz+vE/tE4zPzK6HrLQgGa/Cs/Li+/AUf0xSPCKW9E=
-X-Received: by 2002:a17:90a:709:b0:3a8:a98c:ea07 with SMTP id 98e67ed59e1d1-3b86f370f91mr3714486a91.13.1796898444930;
-        Thu, 10 Dec 2026 02:27:24 -0800 (PST)
-Received: from shiro (p1780023-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.207.120.23])
-        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b89d35857csm3472449a91.3.2026.12.10.02.27.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:27:24 -0800 (PST)
-From: Daniel Palmer <daniel@0x0f.com>
-To: geert@linux-m68k.org
-Cc: gerg@linux-m68k.org,
-	linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org,
-	Daniel Palmer <daniel@0x0f.com>,
-	Paolo Pisati <p.pisati@gmail.com>
-Subject: [PATCH v2 4/4] m68k: show the 68060's PCR in /proc/cpuinfo
-Date: Thu, 10 Dec 2026 19:26:44 +0900
-Message-ID: <20261210102644.3643649-5-daniel@0x0f.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210102644.3643649-1-daniel@0x0f.com>
-References: <20261210102644.3643649-1-daniel@0x0f.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796898477; x=1828434477;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=MAGuNmIGBSAXBuw8Y7TN0jdJF7cFI43q9U1voENAgFc=;
+  b=UUBloiYg+i2NOWtKOoG2g5A6U3S/8x6anaZ43e8Z5rQ8gHfKi7daSgHa
+   jQvP7esSTYpePoudF/OPllb2jdZwyVdeq5M/TxryWsi29HFFKYDdnKF6z
+   88jEXKDwEiug8Cp9qDfrDvJNn4+nvNLwloc0TLjYVq7S8uUQ/ou3/vYir
+   yYWvMqSU0tuifDRefDXjiH6nRVSu0eAM/MJfynKwjUWAJSMe1S9VSetJ0
+   e4hfR60XGH7eaZ16WMG/Je2uBo5pTjJIIY3eeNbOPL+s1KirgeCwEOhTX
+   1cuxHkHxRL3+u68+L8eb5ZsIg1FWjGbDkgQbuGjK9hXSR8IhtbTBg9H55
+   Q==;
+X-CSE-ConnectionGUID: P0bVMO+HT0qT3l+RrqkwJg==
+X-CSE-MsgGUID: 9bVmFriUSZ+LQ/NMrxE70A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5764018"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5764018"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:27:56 -0800
+X-CSE-ConnectionGUID: uZNEc6P9RSaRywrhI2VeiA==
+X-CSE-MsgGUID: lVbHfq/aRgWzoPs7Rm8o3Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17284250"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:27:52 -0800
+Message-ID: <698e7497-e265-4350-8a10-f4b3332a1e01@intel.com>
+Date: Thu, 10 Dec 2026 18:27:48 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,50 +72,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+ kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+ adrian.hunter@intel.com, kishen.maloor@intel.com,
+ tony.lindgren@linux.intel.com, peter.fang@intel.com,
+ baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
+ artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add the revision information etc from the PCR to /proc/cpuinfo.
-This is useful to confirm the 68060 you have is actually the
-revision written on the chip.
+On 12/2/2026 12:43 PM, Xu Yilun wrote:
+> TDH.SYS.CONFIG is currently not wrapped in a SEAMCALL wrapper because it
+> is not exposed to external callers (such as KVM), also because the
+> level of TDX ABI details needed to perform the call is low enough to
+> flow well with the calling code.
+> 
+> But as more configurations are being added to this SEAMCALL leaf, more
+> ABI details are leaked into the surrounding caller code, which decreases
+> the readability of the caller logic. The first case is that the Dynamic
+> PAMT (DPAMT) change [1] tweaks the R8 argument based on whether DPAMT is
+> supported by the loaded TDX module.
+> 
+> A follow-up case comes as the TDX architecture has introduced a new
+> variant of TDH.SYS.CONFIG by adding a new leaf version for it. 
 
-My Amiga A4000 with a full 68060, revision 6 looks like this:
+> The host
+> must select the version to call based on what new features are supported
+> by the loaded TDX module.
 
-  CPU:		68060
-  MMU:		68060
-  FPU:		68060
-  Clocking:	49.3MHz
-  BogoMips:	98.71
-  Calibration:	493568 loops
-  PCR:		0x04300601 (ID 0x0430, revision 6, superscalar)
+I think this statement is incorrect. The leaf version is selected based on what
+features the kernel wants to enable not what new features are supported by the
+TDX module.
 
-Tested-by: Paolo Pisati <p.pisati@gmail.com>
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
----
- arch/m68k/kernel/setup_mm.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Otherwise, the patch looks good to me.
 
-diff --git a/arch/m68k/kernel/setup_mm.c b/arch/m68k/kernel/setup_mm.c
-index 41b595256ad1..8460328cbace 100644
---- a/arch/m68k/kernel/setup_mm.c
-+++ b/arch/m68k/kernel/setup_mm.c
-@@ -451,6 +451,17 @@ static int show_cpuinfo(struct seq_file *m, void *v)
- 		   clockfreq/1000000,(clockfreq/100000)%10,
- 		   loops_per_jiffy/(500000/HZ),(loops_per_jiffy/(5000/HZ))%100,
- 		   loops_per_jiffy);
-+	if (CPU_IS_060) {
-+		u32 pcr = m68060_get_pcr();
-+		u32 id = FIELD_GET(M68060_PCR_ID, pcr);
-+		u32 rev = FIELD_GET(M68060_PCR_REVISION, pcr);
-+
-+		seq_printf(m, "PCR:\t\t0x%08x (ID 0x%04x%s, revision %u%s%s)\n",
-+			   pcr, id, id == M68060_PCR_ID_68LC060 ? " LC/EC" : "",
-+			   rev,
-+			   pcr & M68060_PCR_ESS ? ", superscalar" : "",
-+			   pcr & M68060_PCR_I14 ? ", I14 workaround" : "");
-+	}
- 	return 0;
- }
- 
--- 
-2.55.0
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 
+> Before the version selection makes the caller logic even messier, move
+> the register ABI operations into a wrapper.
+> 
+> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+> Link: https://lore.kernel.org/all/20260904215841.303070-10-rick.p.edgecombe@intel.com/ # [1]
