@@ -1,111 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935015;
-	b=H69+kaYNzC11UhafEegbEYzIXuW3vKUZPt55dBm2t83f+lx11ytYsSXJMrISWMb80OmX
-	 ARGPxQwn+Zs+1kxHE9UlpBGf+W48OOqeZtbseXIftEWr1R2CCu7sKjylhWPFypBMh/Pvo
-	 L9MSadJii1KQxj8rbymzalW/KJkvCvhpzK+GboaTVUlL6QIMx/0diJHm7GuzIgNhi+8N6
-	 qOQ0tvZKuLUr1UpJl61e98VD/3H9Kf/cSsuogxxFYltXyJBbr2T5ze8eYyNcEst6iml5j
-	 uCyeXOIMnYxZnibgqNkPWy64unSPMhGf53ic7/VjMvDPSdJE5sGN3mExxft3r+kEuAA==
+	t=1796935030;
+	b=DnzNyRA1+Aqtv9gSQ0a8MwJyCJiBX+4mqVn2NW+u+9sGL/pWGDysbeL2nKOt5JZ4vjrw
+	 my5mrGUHx+as61ZzMu/L9YSN0RGjJCgMj4RU9IJNCzD8SBH8ZJtVZxliOkzGqfKJg227x
+	 m755fE1/6cpG56pAkuvLLKdksxk4ff9M0UuwEnnTI5DDTJu1AnypFq9xhMaa8YXZqF9l9
+	 P4fiwYpA/Sdgb6YE0AYh/44qgRyWF435JU3Q/OYFJsBkdcAmYJ3u9vn/o9IG871BYTLEg
+	 Z0abUcbcTUw3AxQ0c3kQLdyp4jJTYNzcxG5hBQFHhAnbbfCAv6lh53xsYSnuZGPLJ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935015;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-	b=U3bnOWsI+Cm0k/5/ZAJHTUNsrJTXMjdjEkOznj71Ck5lqDUsLycDYeR3Wa3rfOFOjPfv
-	 1FErRjDVtVQIPeRvR9emIbuapXKD2iQ4qbd40/ilCHG6Fic9TeUq6GzTrFmCanE5MXbx3
-	 VSXOvNk45R/+6l0QNC+KA1Z3g+VxA7dw6GGEogdHMcW43yeLR2FGwdnenXR/RLOxImT6B
-	 XMqhYtaeeqvFWYYtlXzEp8SyCs0B0N3Zag4gEk/tTDlObtvxEZLaODwiGRaltQn+eX0aC
-	 lKCQEsYkYRvxbJEUpOsVAcuKTQBYamVQik5ZYLShTRnqJX0zufNgGjo8Lb4sJe7LJIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
+	b=bGC8W3S6DZQGFoyvDQ8BlkdAjDXlG1XuuDFiWTjfFvWxdTmLQ45z51N6TqInSU4WPIWI
+	 ac1t3e1Vn4CYPxROikDtO+2zHiHBSdu27A2R/iYjMMO1r3a3MyemPzh00rNejDGN30L3d
+	 +kkbKdiVmp6BOQSwa8vXUNyETb+VqvP/hRWyad73fXgyouKraas8Dc/it/LUfOohKtzk/
+	 CW2iszZYSIT4d6Rj02l7CCEmOVoq0TMUPYeqhk855qkVGko5US/J0u2xqXKhEpUGjnp2E
+	 O+edQInxXiEw8mG45eq0N7FH9iC4YZgDwOPJPQ5wnqkbxo8UClQMsC/2xfe8TvCkLXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="BPG/lFRz";
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D4D606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D4D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 45C30606A31A;
+	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BPG/lFRz
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc758830601so193592a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:36:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796935014; x=1797539814; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-        b=BPG/lFRzItkAYHomddB51TVhO119+tBIIS0ZzipIFuqz/RMPeoLsnS8qe5bSbdho/j
-         sRrZSAskQCG8ziCzpIhYQD0uKzFSP5QzoeRTpxgrY4grnPALsim0KmY7YGGsD3bGPSC7
-         EdrwmL3/MIPpLBM9cPb3I0GE6aP/90wOVgIrTK+EQ2n3VBY7uvPS4OtlxHyyxPVt7+tI
-         luDMVU7bbWKCytkq/5Cl5a9HD/40nDPqW6CLQQswzGkvK62E5F8ge6rtV2LswfFAq0ES
-         g9QUXg/5O6mD0bS0vFf1dZUtOgynADOTfXDxqjWqLhpMPW18OOMPAU7TDmh9Y8/XJKOR
-         bwLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796935014; x=1797539814;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-        b=Ia2GlNolaRF/IjvAHLyErnCOopDwT18Ukkgj+vbSFgPat2LtGRT2YrShKHW+JMrISf
-         lkb03ZpYHIHNE9qPuYDJKFSNf6pySGjETj2pmLrATU1yQsqsZcETOzL8NRic45S+W1cS
-         DmHeo7MK1h1tD4M3rjQpkiZQc5hvgU5Xp6lnbge8V1lOaz/jL0SNq8r7YJQhJBq6aOE4
-         rHYEdx5u9MkvgcAPyLNA2lObj0pvsyB8LGpsxaYbO5K+eV8eo3AQ6fu7K8d4HxURly0V
-         EXlaiic8uCnp8iXUwne0IeGz2vXH/YGnpXwEjH1959972euQR8NN6WWny/D0ztP9IF7i
-         bDjg==
-X-Forwarded-Encrypted: i=1; AL+hErGwuVGEDJ7DaTTUh/fGgI7dkBFtIiZnHiH4CMTQNuAXrpdvA6wavyS6qVhyE3ecRSuci3kfvoTWM9hYRyA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wS9lpIXFaVI66BQJVDnk1vz1lhxPGD9eqcZ8ABDwkfKmLhiWd
-	Gzi40NqrlLuuQFCMIZwILkitToC1BhxGzzAPThsKZMzTzkuGxCET5aY22I4Jdsldw/8=
-X-Gm-Gg: AZFdTZcmLLo9jwTesBPkcgzePB0jNiOhjvBRSknzT0GjHKOS3JZ+7l1yYWMp4LVJurZ
-	6SSPkG9nSU+SdNHNB6EGu8sOfyKp+7b12ZumP/Wivzm1EA4gWbfoi/46+I2df5HfrksM4X87wI8
-	iCeUDdJwLqfvvth4WpJMB6FmAaGRpd+N1qNBMpkkax/dxHm1kdvqcEfqqpg7rjuVi3XC4j7q4Z3
-	RGB9epsHuCxdluhFp9e2f/s71fi0XiGTIjemT7IzkK6gaqB8gBHot797F4PFoI8ePOhQs93ZNzz
-	uZXMlqFYzVRlgqbVqek+a0gNKmrynE6bbRWuDty4zmIdHvEZfd7ddEcck585CW1FFzxJbnBjCM0
-	0hM3eBqV1T2wKeipx4m5nPWlwAkL6Ya8dWOMXDrqEOwVJ4Fq8Lpq5UGK+decQCFym1+R0tDqLEU
-	CD3KkOxr7TY1RI9ladPkvRfqrUckwjs2g2dkBXuEP7EE33cz1Y58fYi18fJEsGbjcaVQPgcU7Fh
-	vXZDAPoG0BEqo4SQv8S5y66+TcW2wG7+ZUJ6iU3OanraL5OLLraV4/c3dI8nbO95z+7Du5k2RS6
-	CF4emD+Tbp4POEtH6dOgEySxlQ==
-X-Received: by 2002:a05:6a20:c903:b0:400:3d5a:46c3 with SMTP id adf61e73a8af0-41f336cdbe8mr375392637.70.1796935014126;
-        Thu, 10 Dec 2026 12:36:54 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce195be3b29sm98336a12.3.2026.12.10.12.36.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:36:53 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 087761F00936;
+	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935029;
+	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AL+n+zKiiHOH2RDvhl4yHd1bl7lyqcbM/l2be7Pg2xSQyz2eC+DDp6PmlwTfOkQ3t
+	 1rGeWP/v0VKJcgr2gCnTyeZPN50AJx+qg4CKFAw0uAzJ5E1q292RpvmKkF4gjuMkiE
+	 ke3h9QqozLY1pCA3VpBHEhSD4PZ17UFFaMM0hk+z3vse8A9O0fhiw5w7LWGxfGzm2u
+	 aJTSSnf59sXlj1PVASXd+nn49K239lngyjwAN90lS72xvMFP8W+9ZXq4AQ5eF6uZi4
+	 Gqyh2vTQ+dEVlT12vFZrJJf4axfeW/XkTZKAjOvWeTSDdoNKD0ptiNjpUGcTM6wJkP
+	 aFtI5HdwiZbVQ==
+Date: Thu, 10 Dec 2026 22:37:05 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Yao Zi <me@ziyao.cc>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH 0/5] riscv: kexec: fix kexec_file with CMA-backed segments
-In-Reply-To: <7ho6asnbpj.fsf@baylibre.com>
-References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
-	<7ho6asnbpj.fsf@baylibre.com>
-X-Rvlab-Draft: True
-Date: Thu, 10 Dec 2026 12:36:53 -0800
-Message-ID: <7hik10na8q.fsf@baylibre.com>
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axsNca3_e5hoHtJq@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <axirN3FwHMSZ1AYN@kernel.org>
+ <axit_jH7TaDSkzkE@kernel.org>
+ <axiyJGxQSObSNuj7@kernel.org>
+ <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,32 +119,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
 
-Kevin Hilman <khilman@baylibre.com> writes:
+On Thu, Dec 10, 2026 at 01:08:59PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/9/26 02:43, Jarkko Sakkinen wrote:
+> > On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
+> >> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
+> >>>
+> >>> I can promise to provide 8 month window for as critical issues as this.
+> >>> This was the max wait-window.
+> >>>
+> >>> To have longer windows I would have to stop thinking or reading about
+> >>> anything. For me this was more like a frustrating itch than anything
+> >>> else.
+> >>>
+> >>> I would assume that it is very common sense to think kernel having two
+> >>> tracks for process containment:
+> >>>
+> >>> 1. A faster track to provide tools that are considered but do not
+> >>>    require anything massive for kernel that it already dos not have.
+> >>> 2. A slower track focused on making the management of containers better
+> >>>    and more secure. The faster track should aim not to cause any
+> >>>    bottelenecks over here.
+> >>>
+> >>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
+> >>> time I've looked Chromium's source code was 2011. Trace derived
+> >>> sequence diagrams for anything I put this on hard to not get in
+> >>> balance. They look boringly same.
+> >>>
+> >>> This tells me that give it to bot and they can mass patch like hell.
+> >>
+> >> Try it with an agent harness. If you do use my tree over patch set for
+> >> up to date version, which is just bug fixes because uAPI is good.
+> > 
+> > Cells is neither enforced to use this. My Cells example was to
+> > only so what is imaginable rather than what I think it should
+> > be.
+> > 
+> > There are two possible futures here:
+> > 
+> > A. Cells would use runs.
+> > B. Calls would not use runs.
+> > 
+> > In the future B, it would be quite likely that Cells ought to be
+> > for more data center centric use cases and fbrun() at the other
+> > end. Nothing wrong in that.
+> > 
+> > Cells is not designed for what fbrun() is good at, and that goes
+> > in the both ways.
+> 
+> I suggest to stop talking to yourself on the mailing list.
+> 
+> It annoys people.
+> 
+> To the point that I will put you on my spamlist if this continues.
 
-[...]
+I answered to Christian what I'll do with this but here's the
+summary because I can give you heads up how this will continue:
 
-> A SiFive HiFive Unleashed A00 still hangs the same way with the series
-> when built with clang, but works with GCC, and also works with the
-> clang-built kernel when its purgatory.ro is swapped for the GCC-built
-> one.  So there's something else in the clang-built purgatory that the
-> FU540 doesn't like; still looking into that one.
+1. Improve the test. I'm developing concurrent artificial runs,
+   improving failing case recovery, as I want to simulate also
+   that instead of collapse on assertion.
+   
+   I also want to add Cells into this over time.
+2. I'll fix the bugs that come along. One fix was sent, due
+   investigation of succesful run tho but it's a start.
+3. That will as a side-effect likely mature this feature; or
+   alternatively drive into conclusion that it's a no-go.
+4. The main cornern is not good, enterprise use of namespaces.
+   It's the large mass of myriadic, i.e. not high standards,
+   use of namespaces, which is progressively cheaper to
+   exploit.
 
-Correction: it's not a hang.  The clang-built purgatory on the HiFive
-Unleashed is just very slow: verifying the sha256 of the ~42 MB of
-segments takes about 3.5 minutes, vs. under 15 seconds with a
-GCC-built purgatory
+This is "v13" of the patch set series. which leads to some mainline
+bug fixes at worst at the other end of the spectrum, up to to subset of
+characteristics making sense for the mainline.
 
-It looked like a hang because my boot test was only waiting 60 sec.
-With a longer timeout, kexec_file works there too with patches 1-4, so
-add the SiFive HiFive Unleashed A00 to the list of boards tested.
+It's good to maintain the branch, since feature is not huge, and do
+generally useful QA work around the topic, and also as it is based on
+non-conflicting choices with Cells, and can be compiled into same
+kernel (by tweaking only syscall numbers and cosmetic stuff).
+I.e., four test targets for edge cases.
 
-The slowness is unrelated to this series.
+Just heads up for the spamlist decision but this is how it will
+go in the foreseeable future. In the process I learned a lot abot
+Cell's implementation and I'd hope to see some integrations for
+it but that's not my treat but I'm looking forward to try it
+out.
 
-Why the clang-built sha256 is so slow on the FU540 needs further
-investigation.
-
-Kevin
-
-
+Br, Jarkko
