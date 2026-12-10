@@ -1,73 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913678;
-	b=aP3uYTgsQCfLmnneVAPiTgug78gb+pb0/yoqwn6SSo+iCmaaFYJHwq9t68MRCmfSB5wV
-	 iVxwEUPhdgZ601jGA7G/Uaelv2ezwTGovgSPri3t+D9GGqoNu3UYxigHUg3t5lCMTSdnQ
-	 NEYu+wk5rZHg/OwvhiPGJicp0ZCstgH1B5shYh6m+OUZCMSv0Bt+Nwmzs5wYvpRJsz+zL
-	 LpAGjlw+HM5zh7SCQRhU2pI8+NaYElnmrwdxd+DoixT+Nz5gg87u0cKNcPL48sQ0+YcJy
-	 81RLYdEo+WwK/NbAAOR1pofdTEK6Lnh0GUxnivhEvLZ1A8qNXoWPqP0mAx1tUONyTIw==
+	t=1796913720;
+	b=zvTygMLtA+JiKIxEwk09WuL/H5Wn8qnM6B2URzR8/721ezMhqDfRcWP/asYnnWmU51vc
+	 7JN26DcjKYwV53fg5kMg7F43BK3hjMCXtr1x86MMVEtbBSXOhNnnn/K0VLVG07u1Fvgy2
+	 xkgOQa1/baLhy5MgHlmYtUMBtO/oC3ewkhZgaxt8gkhLfxwdvoXbbbcyAAd1RPCGgrT+F
+	 cpEvVhEVjKjRr/OvUqLUZ+TCxlWaQALVuV1qCeqDL7nxlGJRr1JEVoyFRHdZmbM9j1viA
+	 vqHly40RYPyiS743Cx0iLvfQyX3J5qpZjMi7SvJc6NNUq/uC//i4zvPHLX/WTxc6J7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913678;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=a843o/Db9IuEPboBp/q43YHWgnWIUoMzgp37NaFTmAM=;
-	b=j0vyPRQMaBLi5xWHRRvDaiUdcaEiTat8pDKA3fauTfIz81/byg1QoW6T2VzMpS8bfPup
-	 lDw58xw+N71psob0j9SRjpL2SHVDAfTO08ZEscYu0pieI3jmbcmTSNsgQ5V8D0eZDC14h
-	 eHp4tdeoT/Er0kwOMkg2Mh4XT10P2NTvVxkPbb+6Ac9syfCof+/mz7RBJIkKe9cmN6X4J
-	 ZuM8sh1UZVjdT46cXe787kaIsHSCoTX/6X2Ipv3taFs2LwWYlLHViCRKfhV6ubeFRgXzM
-	 MEQCGv/k5okpMMOc9CbUXV0ky67V53XidCcMHLpWJ0W5XpU0v4Rr4MLTqxIs5NIhNmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913720;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=C4h7pUf9LX3sfQ0LsoegjE9+pX9neZwP2J6Ux0nGQsA=;
+	b=dATn06UJE2/2VlD+npcdpv/xVZ/NM0ffSePIxfG99FRHRqjSYQIIBLbWWltmaed+Sxl4
+	 q3lZRLXUNq7pUecNCwBaqKhG6mFmxw4tUJqbNGDDH51R3V4WQzLg53imllYGbKSToxkEv
+	 rWm4xHkIVEI+4gLRS1gjzlLWtdBnCyTQcWgLAxUxGu42V78iKmRRCE82AL/E5qwTNwkhi
+	 NfUCGuD3iZBYvjPH65aExJoVMsqBV5av0PJcrsjT6SaGqOvDOww1SzOff0ftsuy/hNcK/
+	 q4oNIADvYukqnrJ/q0LYxRszBBBSQdvUkyQqXxyXLGmj2nCJG1DlZiDhpE9VW93aQoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7cBcED2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="U/5RE+wV";
+	arc=none smtp.remote-ip=95.215.58.189
+Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B3A606A330;
-	Thu, 10 Dec 2026 14:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04491606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04491606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7cBcED2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989E1F00A11;
-	Thu, 10 Dec 2026 14:41:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913677;
-	bh=a843o/Db9IuEPboBp/q43YHWgnWIUoMzgp37NaFTmAM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X7cBcED2tdlGQV9D+J4WQd1R7assVYEZ0E7YfFE1trhQbCi2yPYzzRaOGKZFVl7Lc
-	 k9zg3PSs47f5Fkb7+aq7U0Bvr92nj4CZTHcqy4PP14/hSg6jb4cNyvna4vSQp6JTIV
-	 H59nqM1Iel/Btt2PmH0SrHpOssDaYGXDrf1dmo0B9/2QZ2HNTidCEmsSs0oUA3CqmZ
-	 alUmLStKZOJzu9E5czp1kpF8l8WJpCQFxscaemCOcCB2uEN4T/ns40XMiGSAuCdRa+
-	 cl1/hOkE4nm5yF3ZnCMJ6lCarKE/PTeBXgJtYaCZogvWhTCmnhDFaWmFZVJaNDjGxZ
-	 t75UU2rNrbptQ==
-Date: Thu, 10 Dec 2026 15:41:09 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Rob Herring <robh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jon Mason <jdmason@kudzu.us>, Myron Stowe <myron.stowe@redhat.com>,
-	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
-	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 0/3] PCI: Fix and improve default MPS configuration
-Message-ID: <axq6BWk814mtTPnc@ryzen>
-References: <20261020122854.1500883-5-cassel@kernel.org>
- <20261208225931.GA1607305@bhelgaas>
- <axnH22GOkRUYQY2C@ryzen>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U/5RE+wV
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GbDWi8JKBq5RYtueLBQUFn9b6sEoXzjcnItEnQdzoUU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796913716; v=1; x=1797518516;
+ b=U/5RE+wVJZn9JEAM+VIrCLadX1Zh7ER7wnrQEZJqMMPM0fyeIBDOeNcLlOlkk31PzdAnkTri
+ gGbZJy85pO5aQV8OAUB/4PMeor+p7EQd7t3ZV/y95ygR/TNJUjx1qmEAbsE1f+dkMsjLXYQUvqF
+ Ovp57IOYjlX1rEsHh+OtyUIw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 35ee7b223c262e06;
+	Thu, 10 Dec 2026 14:41:56 +0000
+X-Mizu-Trace-ID: 35ee7b223c262e06
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	Fuad Tabba <tabba@google.com>
+Subject: [PATCH] KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
+Date: Thu, 10 Dec 2026 14:41:52 +0000
+Message-ID: <20261210144152.3588019-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,44 +75,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axnH22GOkRUYQY2C@ryzen>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 10:27:55PM +0100, Niklas Cassel wrote:
-> On Tue, Dec 08, 2026 at 04:59:31PM -0600, Bjorn Helgaas wrote:
-> > On Tue, Oct 20, 2026 at 02:28:54PM +0200, Niklas Cassel wrote:
-> 
-> (snip)
-> 
-> > > Hans Zhang (2):
-> > >   PCI: Match the hierarchy's MPS to a device's MPSS as necessary
-> > >   PCI: meson: Remove redundant MPS configuration
-> > > 
-> > > Niklas Cassel (1):
-> > >   PCI: Configure Root Port MPS after scanning its hierarchy
-> > > 
-> > >  drivers/pci/controller/dwc/pci-meson.c |  27 +---
-> > >  drivers/pci/probe.c                    | 194 ++++++++++++++++++++++++-
-> > >  drivers/pci/quirks.c                   |   3 +-
-> > >  3 files changed, 195 insertions(+), 29 deletions(-)
-> > 
-> > I put these on pci/mps for now for v7.5, pending possible tweaks to
-> > the meson commit log, thank you!
-> 
-> Thank you Bjorn.
-> 
-> Please also consider these patches for the pci/mps branch:
-> https://lore.kernel.org/linux-pci/20261013195307.181647-2-cassel@kernel.org/
+KVM's walk of an L1 guest's stage-2 tables returns 1 for a fault. An
+invalid VTCR_EL2.SL0, an out of range T0SZ and a descriptor that KVM
+can't read return -EFAULT instead. For those, KVM never retires an
+AT S12E{0,1}{R,W}, so the guest executes it forever, and on an L2 abort
+KVM injects a fault into L1 and then returns -EFAULT from KVM_RUN. KVM
+also WARNs each time check_base_s2_limits() fails, and the T0SZ range
+check leaves the syndrome at 0, an Address size fault.
 
-Thanks for applying this!
+Return 1 for all three and drop the WARN. Set a stage-2 level 0
+Translation fault for an invalid SL0 (AArch64_S2InvalidSL(),
+AArch64_S2InconsistentSL()) and for an out of range T0SZ, which KVM
+doesn't clamp (AArch64_S2TxSZFaults()). A failed descriptor read keeps
+its external abort syndrome, as a failed descriptor update does.
 
+Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
 
-> https://lore.kernel.org/linux-pci/20261209212528.3968087-2-cassel@kernel.org/
+Notes:
+    Lorenzo hit the WARN from an L1 guest and asked for its fix to be
+    sent ahead of the rest of the series [1]. I've squashed it with
+    the two patches that followed it, since all three fix the same
+    bug. The remaining fixes from that series will follow as their own
+    series.
+    
+    Tested on QEMU: npVM and pVM boots. With kvm-arm.mode=nested,
+    AT S12E1R with an invalid VTCR_EL2.SL0 reports the fault in PAR_EL1,
+    and an L2 load through a stage-2 table that KVM can't read no longer
+    fails KVM_RUN.
+    
+    Based on Linux 7.4-rc3 (aebb727447640).
+    
+    [1] https://lore.kernel.org/all/axlmAlb8ILqZKDph@gremlin/
 
-Sashiko had comments on this, so I sent a V2 here:
-https://lore.kernel.org/linux-pci/20261209221400.3997277-2-cassel@kernel.org/
+ arch/arm64/kvm/nested.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 4d83281a7a28b..5c3c9e9d19c66 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -286,13 +286,10 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+ 
+ 	stride = wi->pgshift - 3;
+ 	input_size = get_ia_size(wi);
+-	if (input_size > 48 || input_size < 25)
+-		return -EFAULT;
+-
+-	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
+-	if (WARN_ON(ret)) {
++	if (input_size > 48 || input_size < 25 ||
++	    check_base_s2_limits(vcpu, wi, level, input_size, stride)) {
+ 		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
+-		return ret;
++		return 1;
+ 	}
+ 
+ 	base_lower_bound = 3 + input_size - ((3 - level) * stride +
+@@ -318,7 +315,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
+ 		ret = read_guest_s2_desc(vcpu, paddr, &desc, wi);
+ 		if (ret < 0) {
+ 			out->esr = ESR_ELx_FSC_SEA_TTW(level);
+-			return ret;
++			return 1;
+ 		}
+ 
+ 		new_desc = desc;
 
-Kind regards,
-Niklas
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
+
