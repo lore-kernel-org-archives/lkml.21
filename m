@@ -1,118 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925736;
-	b=kBENCxkTT1r5FUxhSzMLYCtE8rNlgyml5LCe7FTU08kYNpZ7iY2hXfH8l9H4PRVAJQVb
-	 vlVD7Jm5lkTQ27fF9VEfM3K3lLGSkG3aKFwVsvJJkyw95z8kUqB79y7nqoLqaiGenIiza
-	 uAJy8ODCybRMhaO0OIbjAscDXTKx13cP12vvf7XG10p19dbxlz9YFG1gwKzLDrDjGpMpm
-	 GY6GgwS/LQ8vWb3jlXbbNz9Q7mSxoP3d+Eu6uoH/S3JIcLHcE2nL/GrKO9hBU7EcNSFa/
-	 tjuNSHHxi0S6Zci7lLRyWmmjMgBvErMcLV7IDnuwq8xAlUuvHRC0mUbLp7/0N7Yhjqw==
+	t=1796925768;
+	b=3NLoM1HwIQNMcZUCBOgDe26acld5G79thRUw/Vj7qfvdoTJ5aaB88tnqFUfw096pjhkL
+	 d/Bj6y8fAj5t5yHuZaYimym4urdnDywy5D9MyJEi7Ys8CT2XWJn43hlyVHBfEh5bmdbm8
+	 kXtDFLA8B6Jj/ZaY27Da/RgKG/ExaPFybC/n6+cMp3uhJn2oaT0rd4Y7TD96+2oRk+e5d
+	 Ifcpy6n1EATLEYryWYN+j6dq9b8dICN+Lq6ufZcue8mbLNteo3OpA8jhh2+9IwP9sI8hh
+	 Bgu5h3qJBmbAxl8GjKpUsdyCsoGwHPDunspTya+5A657Db5YpoIzWpaXpbsEszb2V+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925736;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=oMbPH+P3VOt7jx9b3bv2Gfy5MgNMbG5zGzTDsQ76I4Y=;
-	b=uPYOIplxZicvj5VADtvJ51OxnToe4ZyZq0ucjTFBNPivLylQ+Lu+Fep27mR9qFTm/+7Y
-	 wewALKfPyBuO2Fn3vcRIDmHaADD4a/sx0CMJTWpJAMc3NGLiQYR7oAnyFZU4/aS4RMupo
-	 lwG4FsVnSX3gAIHzxrtgQIAr4G0zOa9DAE+46bRgm3/ZG4ZsC29huOggVBn3ty3a0pw5J
-	 UL0UMN9bGSuqEqlkad0UP+Sg4Tgs9XRLVjLJwDy0w+QsCzhJzHwefz43Hbhrr53I6YMHO
-	 4BOlfUkgmUbSmutn6pfZ4u1reG/QMOXGpVsQ/i5qhANBYoMza11L9syL/Nr1zuRvYbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925768;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=u6YA55I58rBgiv2REE2uXrKZeWX4RjmaBtswxh/10u0=;
+	b=SgKWWzjxmqqSOYe6vnkL4hDJK0VUq8BViHs4NKPDn6dDXXDJyTBrG0JJ2BtcaOwIMyDD
+	 Ylwi9U/PGccmcBBZHe01JjqxAbyRftMg0VIzQQwNETGdGDu3YYzL+zsRRkd+5aFLM8zxM
+	 hfsEQWTRf8OOdMT9IYpM877u8dgEvxhyjL0eB0We3TaGJk0CQhDMFbSOeNAcZh1prSN46
+	 4jUe/0BbqkZ9i64nzUNpedxkc8b5FL3Sbgbe/v75JTUrlwySeZt/vN61x5qqT/nZV8TRM
+	 VA/r0xIdi7SLbgt6pyOqKXGnTbItpeVA3g8XGz5c+vw95xnq+7HPq6xxlD8Z2vqdiVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ZtN2nbX+;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QA1iSwEO;
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878DB606A31A;
-	Thu, 10 Dec 2026 18:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38668606A31A;
+	Thu, 10 Dec 2026 18:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38668606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ZtN2nbX+
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id DE10D40E0277;
-	Thu, 10 Dec 2026 18:02:12 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id eNwFUhqA_iL7; Thu, 10 Dec 2026 18:02:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796925731; bh=oMbPH+P3VOt7jx9b3bv2Gfy5MgNMbG5zGzTDsQ76I4Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ZtN2nbX+qj6juXMnrKpK6qdVN/IR9AaOXHJHbIoWgUEJazRUIStEqFkle3mCOk5Eh
-	 cM5SSL2D74PcVp8FkmC54wuH4cdfkx789a4GdOkZ0YM3HqJ1B93VBuKJCpd7f6KC5D
-	 eGk8o+Il9t0rk3+z4uZw+YjeSFcVXdsvLmN7STzN83+EXIdn88Dpe4geZYGAGnhkF5
-	 RLtKgLjhx5LcdWromBNCKDWfQY778P0T+E4fH8TOqu+rYLCEsqYpAZncinY2SSeksL
-	 NeDB1NcsczgLDRri5SQqGFpCBaZAhXZQzYeN6jPdF9UfM7cYFJ6zPuEBtQTMKAMvU8
-	 8kA/u76EeqHM42xmbtwVEM03VSYvLcMvQ2HMrnUnzjBqiNrKXjDhTbHErVwUPvZvK0
-	 K/UrxauWKs4x/FMA8extoxrrP1tKZlD6Gn2MzKC7+idMd9FzKQA4v4RJBCC+s7Ihce
-	 97QP5RjgdI6NoVHCgqMO8Rg7nSyIdc+mej63Pln3lR5fiypfYCS5rc+uv/9SOzEp5E
-	 BlL/+vIBihg9plzglUV1aV3uFWtXcxtVw4bUa46FpBfkFO6gy10wGTDqjez1wPbE3H
-	 R1G6GfVkMC+tiHyhH9SrFel+O3IQqzTktr55GieJRUCEX4iNB/OMcI5xtS7AQshRkj
-	 HXrWiF6aC8jpEhrVMh1WKod0=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DC0CD40E01D2;
-	Thu, 10 Dec 2026 18:01:08 +0000 (UTC)
-Date: Thu, 10 Dec 2026 10:01:05 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QA1iSwEO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796925757; bh=u6YA55I58rBgiv2REE2uXrKZeWX4RjmaBtswxh/10u0=;
+	h=From:To:Cc:Subject:Date;
+	b=QA1iSwEOlMR2hkhyYLtKgd6XPpMVqhPYSsn8xDSmmJUxMLZcTYBnIJQ+/xw1A/syl
+	 3z0IcT0i7fJUL3so9thexw4afyGbawVpKJakTS0JqZYSUUDqvNwlGaWTBLhOWeWmNZ
+	 Zu22hDwN46SYbB+XZLfc0dsRT5iO9W0ASZWUVZ3s=
+Received: from aosc-gaokun3.lan ([113.200.136.234])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id A232A30; Fri, 11 Dec 2026 02:02:34 +0800
+X-QQ-mid: xmsmtpt1796925754tk0swh73r
+Message-ID: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
+X-QQ-XMAILINFO: M2SvzgchpLqfMcucQ6CBZCxuaWTVR9jiL3wi8xx+05vg4oeDio+T2Piq0OoY37
+	 L+M+mkcZOtkF9t2XLOGaQTRbssNaOMtizKCwrr7NvBK56sq4kN+m4pAegLw6F+REf0XpZ9F3ETIt
+	 Reh4BS3xW5/5I+ZxvR3Yr4swpG7VZ5XuljI4PgVaIMQ9f9GkDjN5QEVS0jzDQrQngJ122neoCutq
+	 M4aNKLYvwHd2dGhAaPhjnz/4iCcl/A+ZQ9FCnj4laKGSQYrGkhvTLbkuxXtjQCpjetxwjNuujVkn
+	 Cx3YecGPR5ae1KICQgijXthoDRcQ4b2n5Kp83iYcG43OLI58R+T/CvvOtQHeerMDCI7Z/Me+ohRP
+	 Dry34sa3ql3yxMZ3iFikPn8ciVJAADcSl8C6Tp374eWei03BdMm0ieldAgYe8UWfxSYAAPDKB/oO
+	 aNTL5z4nFuz5h1USpYLLo3eih7GClBt8FrzpP6Xg7Fnn4zfwVKM+pFPaOw9MgUrx2N7CDtvpKHyA
+	 D9kkk5bMe9Y70ECLys0FsSd1QcQK+VjPtI0qS9LDQ+MJ6yM8ZWJYd0jga58/WOP2ZA1HkCk7c2Be
+	 5Kw0yT1iYDKwmXpV8NMmHAkhLedxKuMRaiGvwsOSegCHp4snbJTEiev1Newo/GKW/DVjv6ZftPD0
+	 CNSz7Szoh1S32XNjROjAdyjikOyq4B9czF94gECQr8rOI04Y4O7hiKIwjcKnB1xm1ZFTmHAowyID
+	 gRZDCkG8TdwWRGSLVL0I8yOGlgZfN7/MQE6p2M3ikQBmqJHc51Y1NU/nDL8pph5Ijom4r/A4f5nF
+	 24HVoNu9bfoyVwBvwr1N31O7VO92NgrSZuP4AObUe8HUkojskhOZMd0ZLT2P3dwZ/OYW8I4r8mAl
+	 IgeNQSzumUe0wakIEcBRhZAFCe9GEttfgv0saEvIe9nC0U3v1lD1hOj9J/OUXFCJcVANqVy93RpB
+	 rBsRDUgOrtLNoWay2E7lc6hO25aQUtsl6UUWompnWOWW3mkJNLqsyotdw+9r8knEN5gG/iOjqY6X
+	 5ZJArqLtATOAPvZRM5pJlTfDtjMm4DUmQc5KRJ0ZcCvEjyRAXSOZv1YRX1bnoYjta9TXEOx1PVSv
+	 AoAiQLSYirTvHNodwlyWogQBK1W9/7SnabkHqz
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Gray David <3059305632@qq.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Xilin Wu <sophon@radxa.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
+Date: Fri, 11 Dec 2026 02:02:34 +0800
+X-OQ-MSGID: <20261210180234.14697-1-3059305632@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,18 +84,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axqUSAgGO8BFUKu3@gremlin>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 12:01:59PM +0000, Lorenzo Stoakes (ARM) wrote:
-> But to be fair, Chris has been doing review :)
+On Qualcomm SC8280XP (Hexagon v68 CDSP, firmware
+CDSP.HT.2.6-00722-MAKENA-1 on Huawei MateBook E Go), the CDSP QuRT
+kernel (qurt_mapping_create) rejects 32-bit IOVAs in the top 256 MiB
+window (>= 0xf0000000) as well as below 0x80000000, returning
+AEE_EQURTMEMMAPCREATE (0x8000054d):
 
-I don't mean Chris only - I'm hoping others will read it too and realize that
-the current situation is simply impossible to keep long-term.
+adsprpc:CDSP:fastrpc_loader.c: mapping_create failed for addr: 0x2ff800000
 
+Because of_dma_configure() and fastrpc_cb_init() configure a full 32-bit
+DMA mask (0xffffffff), iommu-dma allocates top-down starting at
+0xff800000, causing every CDSP user PD creation
+(FASTRPC_IOCTL_INIT_CREATE) to fail out of the box.
+
+A reserved-memory iommu-addresses region cannot express this constraint
+on existing SC8280XP DTBs since the fastrpc node has #size-cells = <0>.
+
+Add an optional dma_limit_cdsp field to struct fastrpc_soc_data and
+configure both streaming and coherent DMA masks via
+dma_set_mask_and_coherent(dev, 0xefffffff) for SC8280XP CDSP compute
+context banks. This keeps top-down iommu-dma IOVA allocations below
+0xf0000000 (within the valid 0x80000000..0xefffffff window).
+
+Match SC8280XP via of_machine_is_compatible("qcom,sc8280xp") in
+fastrpc_rpmsg_probe() when using default_soc_data so existing SC8280XP
+DTBs work without requiring a new DT compatible.
+
+Tested on Huawei MateBook E Go (SC8280XP) with fastrpc_test and ONNX
+Runtime QNN HTP v68 inference.
+
+Analysis and patch drafting were assisted by AI; all changes were
+reviewed and tested on hardware by the author.
+
+Signed-off-by: Gray David <3059305632@qq.com>
+---
+ drivers/misc/fastrpc.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index ea0adc8..0b3c12b 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -306,6 +306,7 @@ struct fastrpc_session_ctx {
+ };
+ 
+ struct fastrpc_soc_data {
++	u64 dma_limit_cdsp;
+ 	u32 sid_pos;
+ 	u32 dma_addr_bits_cdsp;
+ 	u32 dma_addr_bits_default;
+@@ -2495,6 +2496,17 @@ static int fastrpc_cb_init(struct platform_device *pdev)
+ 		dma_bits = cctx->soc_data->dma_addr_bits_cdsp;
+ 
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
++	if (cctx->domain_id == CDSP_DOMAIN_ID && cctx->soc_data->dma_limit_cdsp) {
++		rc = dma_set_mask_and_coherent(dev,
++					       cctx->soc_data->dma_limit_cdsp);
++		if (rc) {
++			dev_err(dev, "DMA limit %#llx setup failed\n",
++				cctx->soc_data->dma_limit_cdsp);
++			return rc;
++		}
++		return 0;
++	}
++
+ 	rc = dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
+ 	if (rc) {
+ 		dev_err(dev, "%u-bit DMA enable failed\n", dma_bits);
+@@ -2627,6 +2639,17 @@ static const struct fastrpc_soc_data kaanapali_soc_data = {
+ 	.poll_mode_supported = true,
+ };
+ 
++/*
++ * SC8280XP CDSP QuRT (qurt_mapping_create) rejects 32-bit IOVAs in the top
++ * 256 MiB window (>= 0xf0000000) with AEE_EQURTMEMMAPCREATE.
++ */
++static const struct fastrpc_soc_data sc8280xp_soc_data = {
++	.sid_pos = 32,
++	.dma_addr_bits_cdsp = 32,
++	.dma_addr_bits_default = 32,
++	.dma_limit_cdsp = 0xefffffff,
++};
++
+ static const struct fastrpc_soc_data default_soc_data = {
+ 	.sid_pos = 32,
+ 	.dma_addr_bits_cdsp = 32,
+@@ -2730,6 +2753,9 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 	unsigned long flags;
+ 
+ 	soc_data = device_get_match_data(rdev);
++	if (soc_data == &default_soc_data &&
++	    of_machine_is_compatible("qcom,sc8280xp"))
++		soc_data = &sc8280xp_soc_data;
+ 
+ 	err = of_property_read_string(rdev->of_node, "label", &domain);
+ 	if (err) {
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
 -- 
-Regards/Gruss,
-    Boris.
+2.56.1
 
-https://people.kernel.org/tglx/notes-about-netiquette
