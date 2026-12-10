@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888977;
-	b=GfnmK1hBPatLd0gN07uv4YjU+3EoqU0IhPXrX3I4HxJV0JOCrrTy+YXiHUUE/qRM2w1k
-	 5KbieoMpuGr1sVi7jBRmVTJr672kTn+BMn88xSfCWtpPBYI3+BjhB1L01ruTNyxGJuPWV
-	 6LjKo87PL8ySC6zpgvoN++ijO/eurrtqEUgEHNDvasCGcrNnngB+DbuC29I9rcf8CKooH
-	 ehIpVB71p+UnQD78TJN9wIuXQ/NPWfzvJkFRgFyGTPP4Iuo5IxUF+MEkzHytEBVTef3o1
-	 o4y48lijq78gSEznS5zpeldMM0enPCXWnhh2VMph38vcgSv6joWhCLThwhQtBuX2mNg==
+	t=1796888978;
+	b=A0lZ4Jk5jmuIV3ulrMH0ouhLifImjICfweqK9s2EbNKPpc3YyLezfdw2UuoflYLes5iL
+	 e/3eO4u2f9dUu3ZhPPOr/ixEEQX8aU94TxpmlhZZWEZmFCda/yQ4Z8beDG/qtXXXtJ6v0
+	 9QO79MfSa9ykD2qV+EPVcMo57UJ7oRXY8ubAmcyRjLGjh51sERXO4GrxhB0TAcbZQKDaJ
+	 Io15cl5DCSgokhStxTgqm7TyebpYDJCVA2Iz+4G4FSTBCN6k6YbrpD+ym7r2MbWYz2yPB
+	 lOqEe9ZUpOztzPe1FniPfqSFSDkoO+t32Ba86YqbqJkOF79Adk/hWT+Q1mL9Is+VjsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4txKLJmPCvTiLGKgQ425yp+G8oItCdMkZAEv8c/9+jM=;
-	b=xymeQ1pf4IpQOMNiJbTnjwKM5DSO+QdzNTZA9+/NRrKl+etYegjLhISGeyDi9nTCBVgV
-	 ktbsiUEQ5IkiFd5pr+dQvYZX8ToxDu114CnUICndfUxg0+VNGvSbkNCfOdUu1RAzAr6Cs
-	 eKksj3BZJLJrYCnpp57dvBvrSeXedCSIl90rYFsf0Py0UGC0cSgXmIDUNBUdR1lWGShYU
-	 tKvf5H2gmU1HS9tE+vTgLt7z+Vt4muLWy3Am20Jt5JSy1kldBT2UzO0fbw9Sl1xDSh5Bi
-	 ET+Dhv3AMMLXTbwxa5wO3wagJNy5pAdg3GHqs6qoRQwFo22C0xzQ8CmeF0/bN0CXU4Q==
+	bh=vvTmT4CVp+oewmH3B50ejsV7XVTyIxeociZjtaJqwM8=;
+	b=uUdByxwHV8EzfndlnvWIH1lVczn986HlMlTcWm7u+NrIdNY5bcQlHy9D+8YvUEBbVmrV
+	 9Ds38LHhZJClUiSmp5bsQ4GAoAYiwx/GHtb9wOQUvwnUQiSXBm5P58tFZu8r3Vo50cP6j
+	 kDCwktSy/cavae7mwUlEgTA6mo0x2I8bB7P+qhstgLggbUcnHUacfW33gp3jornAUk7pV
+	 za1EokAvFpgMzy7vSj+2CoAsnPsL6VhBLmB/LMK7WlLSS47cs45XEemXfSXLBH+p+S6nA
+	 qLeFDHX6b+djLQRnZuZFIzVCgeIma+/Hl6mFKS7kipoN92SWOtbrHFDjCWFtqqCUu5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIVTyFN1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5H25LbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5FF60A5BCE;
-	Thu, 10 Dec 2026 07:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD49F60A5BEB;
+	Thu, 10 Dec 2026 07:49:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIVTyFN1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7061F00ACB;
-	Thu, 10 Dec 2026 07:49:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5H25LbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DDBC1F00ADB;
+	Thu, 10 Dec 2026 07:49:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888977;
-	bh=4txKLJmPCvTiLGKgQ425yp+G8oItCdMkZAEv8c/9+jM=;
+	s=k20260515; t=1796888978;
+	bh=vvTmT4CVp+oewmH3B50ejsV7XVTyIxeociZjtaJqwM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GIVTyFN1LeW7y/sP0fs6P2pvnvKaQGNQDIoB4wyv/8jQhOZwLDT+K7QcHSXNIMeyT
-	 +k7uQCk6/yp2KkBnWLf1Ev3Rov/dD7/+BHkrBbR0Q4ZAJ4WVtwNgXx90AIYZJKSLOv
-	 FiUxShRbrmywn5QF8LOVGebOljbTBqk2vn/Ink8cOdUPVCj55HE7VQJuQevfkP3kwH
-	 G/E/Xm4LdmRQFGUIKgY3BmH3ZTqPmo9w7TWhTCKjk7bxv/cULJMw4wu/iEHn5BQ86P
-	 gpB4FQKp32Ar8Ybt8eYAKEmt8/Jzw4RkRgvGG0rvk7FNlIHbvX32LxIjP44+QDrhYM
-	 xvIoNC1xE7KUw==
+	b=F5H25LbHpQEEzfaXw652KoSxOS4hRwXSVfq807deuqjHO98gY/O9EvBaV95u5QCRU
+	 AGb2XlgOf0yw4H5ioIaHvUTUQjEQ20+mSQSoDc6P/Ob4piiTTrnqekcohUHcRnCNRO
+	 uroC5RaJEsGdiQX68O6VBPlzUehEWg7iuodEHIVV8H4msDFxIse7UpRwHHuhp9BtPD
+	 baLE7lLln/RNgRVDKKb5/mh4CIbxoxVdt/6Y43LRP+8yho5kEoeHptBhCFZ2FdRaSr
+	 DtRfH4UMGE5RCtEVXlaQG6y+AX4vLlVeMeXF/PboZJuQhjX9UMKaOn6F53cR9TBbxZ
+	 C37xSVA/Axdtw==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 16/26] perf dso: Pass binary type to dso__data_write_cache_*()
-Date: Wed,  9 Dec 2026 23:49:16 -0800
-Message-ID: <20261210074926.84472-17-namhyung@kernel.org>
+Subject: [PATCH v2 18/26] perf dso: Reuse resolved binary_type in unwind and intel-pt
+Date: Wed,  9 Dec 2026 23:49:18 -0800
+Message-ID: <20261210074926.84472-19-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,145 +67,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an enum dso_binary_type parameter to dso__data_write_cache_offs()
-and dso__data_write_cache_addr() instead of assuming
-dso__find_binary_type(dso), and update the caller in machine.c.
+In __libunwind__find_proc_info(), resolve binary_type once via
+dso__find_binary_type() and pass it to read_unwind_spec_eh_frame(),
+unwind_spec_ehframe(), and read_unwind_spec_debug_frame() instead of
+calling dso__find_binary_type() repeatedly or reading binary_type
+locklessly from bitfields.
+
+In intel_pt_cache_size(), intel_pt_cache_add() runs after map__load()
+and dso__find_binary_type() have resolved binary_type, so use the
+lockless dso__binary_type() accessor directly instead of
+dso__find_binary_type() which requires locking.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/util/dso.c     | 15 ++++++++++-----
- tools/perf/util/dso.h     | 22 +++++++++++++---------
- tools/perf/util/machine.c |  1 +
- 3 files changed, 24 insertions(+), 14 deletions(-)
+ tools/perf/util/intel-pt.c         |  3 ++-
+ tools/perf/util/unwind-libunwind.c | 27 +++++++++++++++++----------
+ 2 files changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index a1db36d5bc31a0ec..5e25eb8f06ad06f4 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1845,6 +1845,7 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
-  * dso__data_write_cache_offs - Write data to dso data cache at file offset
-  * @dso: dso object
-  * @machine: machine object
-+ * @type: binary type of DSO data file
-  * @offset: file offset
-  * @data: buffer to write
-  * @size: size of the @data buffer
-@@ -1852,19 +1853,22 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
-  * Write into the dso file data cache, but do not change the file itself.
-  */
- ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
--				   u64 offset, const u8 *data_in, ssize_t size)
-+				   enum dso_binary_type type, u64 offset,
-+				   const u8 *data_in, ssize_t size)
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index a7da72f79563786f..44ab9eb7e489b960 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -585,7 +585,8 @@ static unsigned int intel_pt_cache_size(struct dso *dso,
  {
- 	u8 *data = (u8 *)data_in; /* cast away const to use same fns for r/w */
+ 	off_t size;
  
--	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
-+	return data_read_write_offset(dso, machine, type,
- 				      offset, data, size, false);
+-	size = dso__data_size(dso, machine, dso__find_binary_type(dso));
++	/* intel_pt_cache_add() runs after map__load() and dso__find_binary_type(). */
++	size = dso__data_size(dso, machine, dso__binary_type(dso));
+ 	size /= intel_pt_cache_divisor();
+ 	if (size < 1000)
+ 		return 10;
+diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
+index e936414d69053b6d..0ae53efab1d80f45 100644
+--- a/tools/perf/util/unwind-libunwind.c
++++ b/tools/perf/util/unwind-libunwind.c
+@@ -150,7 +150,8 @@ static u64 elf_base_address(int fd)
  }
  
- /**
-  * dso__data_write_cache_addr - Write data to dso data cache at dso address
-  * @dso: dso object
-+ * @map: map object
-  * @machine: machine object
-- * @add: virtual memory address
-+ * @type: binary type of DSO data file
-+ * @addr: virtual memory address
-  * @data: buffer to write
-  * @size: size of the @data buffer
-  *
-@@ -1872,12 +1876,13 @@ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
-  * the file itself.
-  */
- ssize_t dso__data_write_cache_addr(struct dso *dso, struct map *map,
--				   struct machine *machine, u64 addr,
-+				   struct machine *machine,
-+				   enum dso_binary_type type, u64 addr,
- 				   const u8 *data, ssize_t size)
+ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
+-			       u64 offset, u64 *table_data_offset, u64 *fde_count)
++			       enum dso_binary_type type, u64 offset,
++			       u64 *table_data_offset, u64 *fde_count)
  {
- 	u64 offset = map__map_ip(map, addr);
+ 	struct eh_frame_hdr {
+ 		unsigned char version;
+@@ -181,7 +182,7 @@ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
+ 	u8 *end = (u8 *) &hdr.data;
+ 	ssize_t r;
  
--	return dso__data_write_cache_offs(dso, machine, offset, data, size);
-+	return dso__data_write_cache_offs(dso, machine, type, offset, data, size);
+-	r = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++	r = dso__data_read_offset(dso, machine, type,
+ 				  offset, (u8 *) &hdr, sizeof(hdr));
+ 	if (r != sizeof(hdr))
+ 		return -EINVAL;
+@@ -236,6 +237,7 @@ static int elf_section_address_and_offset(int fd, const char *name, u64 *address
  }
  
- struct map *dso__new_map(const char *name)
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 2fbd2338ac0c87e2..2385d6482a266b1d 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -909,33 +909,35 @@ void dso__set_module_info(struct dso *dso, struct kmod_path *m,
-  * The dso__data* interface allows caching of opened file descriptors
-  * to speed up the dso data accesses. The idea is to leave the file
-  * descriptor opened ideally for the whole life of the dso object.
-+ * Each binary type maintains its own file descriptor and data cache.
-  *
-  * The current usage of the dso__data_* interface is as follows:
-  *
-  * Get DSO's fd:
-  *   int fd;
-- *   if (dso__data_get_fd(dso, machine, &fd)) {
-+ *   if (dso__data_get_fd(dso, machine, type, &fd)) {
-  *       USE 'fd' SOMEHOW
-  *       dso__data_put_fd(dso);
-  *   }
-  *
-  * Read DSO's data:
-- *   n = dso__data_read_offset(dso_0, &machine, 0, buf, BUFSIZE);
-- *   n = dso__data_read_addr(dso_0, &machine, 0, buf, BUFSIZE);
-+ *   n = dso__data_read_offset(dso_0, &machine, type, 0, buf, BUFSIZE);
-+ *   n = dso__data_read_addr(dso_0, map, &machine, type, 0, buf, BUFSIZE);
-  *
-  * Eventually close DSO's fd:
-  *   dso__data_close(dso);
-  *
-  * It is not necessary to close the DSO object data file. Each time new
-  * DSO data file is opened, the limit (RLIMIT_NOFILE/2) is checked. Once
-- * it is crossed, the oldest opened DSO object is closed.
-+ * it is crossed, all associated fds of the oldest opened DSO object
-+ * are closed.
-  *
-- * The dso__delete function calls close_dso function to ensure the
-- * data file descriptor gets closed/unmapped before the dso object
-+ * The dso__delete function calls close_dso function to ensure all
-+ * data file descriptors get closed/unmapped before the dso object
-  * is freed.
-  *
-  * TODO
--*/
-+ */
- bool dso__data_is_open(struct dso *dso, enum dso_binary_type type);
- bool dso__data_get_fd(struct dso *dso, struct machine *machine,
- 		      enum dso_binary_type type, int *fd)
-@@ -968,9 +970,11 @@ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by);
- enum dso_data_status dso__data_status(struct dso *dso,
- 				      enum dso_binary_type type);
- ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
--				   u64 offset, const u8 *data, ssize_t size);
-+				   enum dso_binary_type type, u64 offset,
-+				   const u8 *data, ssize_t size);
- ssize_t dso__data_write_cache_addr(struct dso *dso, struct map *map,
--				   struct machine *machine, u64 addr,
-+				   struct machine *machine,
-+				   enum dso_binary_type type, u64 addr,
- 				   const u8 *data, ssize_t size);
+ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
++				     enum dso_binary_type type,
+ 				     u64 *table_data, u64 *segbase,
+ 				     u64 *fde_count)
+ {
+@@ -246,7 +248,7 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
+ 	int ret, fd;
  
- struct map *dso__new_map(const char *name);
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 969f7f64f37d9b61..a3efcae78a8c6f9c 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -917,6 +917,7 @@ int machine__process_text_poke(struct machine *machine, union perf_event *event,
- 		 */
- 		map__load(map);
- 		ret = dso__data_write_cache_addr(dso, map, machine,
-+						 dso__find_binary_type(dso),
- 						 event->text_poke.addr,
- 						 new_bytes,
- 						 event->text_poke.new_len);
+ 	if (dso__data(dso)->eh_frame_hdr_offset == 0) {
+-		if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd))
++		if (!dso__data_get_fd(dso, ui->machine, type, &fd))
+ 			return -EINVAL;
+ 
+ 		/* Check the .eh_frame section for unwinding info */
+@@ -264,8 +266,9 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
+ 	args.base_addr -= dso__data(dso)->elf_base_addr;
+ 	/* Address of .eh_frame_hdr */
+ 	*segbase = args.base_addr + dso__data(dso)->eh_frame_hdr_addr;
+-	ret = unwind_spec_ehframe(dso, ui->machine, dso__data(dso)->eh_frame_hdr_offset,
+-				   table_data, fde_count);
++	ret = unwind_spec_ehframe(dso, ui->machine, type,
++				  dso__data(dso)->eh_frame_hdr_offset,
++				  table_data, fde_count);
+ 	if (ret)
+ 		return ret;
+ 	/* binary_search_table offset plus .eh_frame_hdr address */
+@@ -284,7 +287,8 @@ static u64 elf_section_offset(int fd, const char *name)
+ }
+ 
+ static int read_unwind_spec_debug_frame(struct dso *dso,
+-					struct machine *machine, u64 *offset)
++					struct machine *machine,
++					enum dso_binary_type type, u64 *offset)
+ {
+ 	int fd;
+ 	u64 ofs = dso__data(dso)->debug_frame_offset;
+@@ -296,7 +300,7 @@ static int read_unwind_spec_debug_frame(struct dso *dso,
+ 	 *    has to be pointed by symsrc_filename
+ 	 */
+ 	if (ofs == 0) {
+-		if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
++		if (dso__data_get_fd(dso, machine, type, &fd)) {
+ 			ofs = elf_section_offset(fd, ".debug_frame");
+ 			dso__data_put_fd(dso);
+ 		}
+@@ -402,6 +406,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 	struct unwind_info *ui = arg;
+ 	struct map *map;
+ 	struct dso *dso;
++	enum dso_binary_type type;
+ 	u64 table_data, segbase, fde_count;
+ 	int ret = -EINVAL;
+ 
+@@ -417,8 +422,10 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 
+ 	pr_debug3("unwind: find_proc_info dso %s\n", dso__name(dso));
+ 
++	type = dso__find_binary_type(dso);
++
+ 	/* Check the .eh_frame section for unwinding info */
+-	if (!read_unwind_spec_eh_frame(dso, ui, &table_data, &segbase, &fde_count)) {
++	if (!read_unwind_spec_eh_frame(dso, ui, type, &table_data, &segbase, &fde_count)) {
+ 		struct table_entry {
+ 			u32 start_ip_offset;
+ 			u32 fde_offset;
+@@ -436,14 +443,14 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 	}
+ 
+ 	/* Check the .debug_frame section for unwinding info */
+-	if (ret < 0 && !read_unwind_spec_debug_frame(dso, ui->machine, &segbase)) {
++	if (ret < 0 && !read_unwind_spec_debug_frame(dso, ui->machine, type, &segbase)) {
+ 		int fd;
+ 		u64 start = map__start(map);
+ 		u64 base = start;
+ 		const char *symfile;
+ 		struct libarch_unwind__dyn_info di = {};
+ 
+-		if (dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd)) {
++		if (dso__data_get_fd(dso, ui->machine, type, &fd)) {
+ 			if (elf_is_exec(fd, dso__name(dso)))
+ 				base = 0;
+ 			dso__data_put_fd(dso);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
