@@ -1,62 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937222;
-	b=XbZGJdf5YSi00ZSJte8udg7uWcHVnXXmrxgMJgP5Ab9xnuGcNwAmuk3w4FE7GdqQmDg/
-	 nMwHHSyS9GBaZ3gZelwn/CWnhh+oyehjTVxCNxzXSE7fEcC02FUKmzJ71ZpbF5y/MeuWr
-	 3IXe22pkDFVD0VGrrXEGJimTvYXk4ovUWPg83aKPyyIRTB7ce02paxi+Xg9zarDmOznSi
-	 c1KPEYm6xCcr+/hmg5lm2HxNE2eVSqoS5wIRzu8WD4ZzQYk9hPvIW2yoVHX0DCA11e4DE
-	 9SjaENFzqylp3myjiExlr9nW2/WRG4e69dlh8uQzw7iZFals0TSKJ4ya1zMsvHX7tLA==
+	t=1796937244;
+	b=fAupfFPX1OqPzBCbEc4/rh1wI0CJ7tlsaGsV88U6rec064/w8ObqZaiRa1khTvPfPD7i
+	 lqMw29YjAGI1AYfhBpODfva8c93Ebb8CBhrDETq+rnaLHwDcRE9f+TpY3Ssaq4vjFl+rT
+	 0cum7bf31VXBMCaPfjXBYaFDq23SaGm51bQ65rNXB4PdI6CA30hZFrh94Jjg8ldS5iIZa
+	 vGq7Va8z10jMPuZr+CDAr2Tk7+ZkhezxGaUaAVFw8hTDeR8Q2keCyJ6/TAw6Aj2h4VyW+
+	 dsUTQpXs97l7DmtzrT7O/V/fh6QciFfzhNuIDiVomDCqEPTNzVJi3/Te+OFmstfqQJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937222;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
-	b=gtihzmaCPlRc3S51BgHChTCCt64VRSRzxO+c9gZXgPWdy2im0BXWe8IQyp6fS8EXxrXw
-	 hwIGOJO3ALjPdgvi87LACzBeFcIN4KAz9ZEngTxE0Zv+DwzujAeY/+0R4D66E+4z79bqe
-	 LlB6kiS+x4rXB+ySuj3fphTJfa1JC86j6pVv0AgRcE248PjgFG8aw2rO9za/gmwyfGGgs
-	 e2wyyjkbUHjsCVs7bvqhZzHtWbJqE1QH1L4nf4Zf9D6weslZvY7H4qhpQXNlqCAkj7G9k
-	 ekDr6lWmcOH+dZxwO0QS6Y95W7R6WbkRpEsAVomswKPiLzI69FPO1P7XdsqBogx+Dag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937244;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=WvrdbEdRJNRS2pY0kOlYbW+do9vV46lMA1sx20+bFSg=;
+	b=Uy2zrtj94Kd85q3Qlz/HZh5fg2zzRukhexAWgH6mSc41PZa4uHpWv8cHSbTac8+QGIwZ
+	 AEJmknLf2HoPJXxOF/yLDC9dErjTok94eRrIKJ0Md4f0i3GrGMJRgBsVHn4l6VojVsYC2
+	 eWYZp3+LD+u6oDj381MvysBnuU1Tr+ZHWxF0MSg1FBVAWv9fmLHsPqVXwuzrnawgiP4jX
+	 qKSuLWtC6Z/yJWkVuCziN24hr7LFGSmsfXd2ybWmBAyZ/F7GFtJgStaYc+NrXghkQfJq7
+	 U9zhfsjSA2txZbgc4ZJlnbl+ge8GcxLT9x6GUWT+Dykjb1IxvMLLIBXjO1bWS7LDxAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ejvuoxwT;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="HL/Tiace";
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8800A606A33B;
-	Thu, 10 Dec 2026 21:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B641606A31A;
+	Thu, 10 Dec 2026 21:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B641606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9846C1F0092B;
-	Thu, 10 Dec 2026 21:13:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937222;
-	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=b7VXjGjiOhpkpz526mClOWa3Nwjra1WZqbMmUDSlcHAUWlsgzHoq2pBT0n7HITjgn
-	 vjzYcw+ffS9/MVEuCGmT6aIkLN+KQuO/bSqcG/YcWBANR4g/wFqWeMnVCL2mKtlMCC
-	 lrC6bPWYlEGKGodO25/mRw3kO8S0jFSv5HoWctGmfeX0nHuaZ/CToNDxQq0qWvbdBF
-	 ClPC0fGQ++XjlsdYVRShLxfiYg6eWDgtC62q9xNHXA0niR+JmBqYMVGgDxAYkgmnO+
-	 uhwKzj1KhKwNnwfUpMjGQ7jY0BNtJlRKc9OECIoclbfsOgamvXa6rDMkZLULbHmo4s
-	 fywe5sQ8dybuw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Ghennadi Procopciuc via B4 Relay
- <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Frank Li
- <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, Sascha Hauer
- <s.hauer@pengutronix.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
- ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, NXP S32 Linux Team
- <s32@nxp.com>, linux-kernel@vger.kernel.org, Pengutronix Kernel Team
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
- linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
- devicetree@vger.kernel.org, imx@lists.linux.dev
-Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
- <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-Date: Thu, 10 Dec 2026 22:13:39 +0100
-Message-ID: <87ecbohm9o.ffs@fw13>
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ejvuoxwT;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=HL/Tiace
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=WvrdbEdRJNRS2pY0kOlYbW+
+	do9vV46lMA1sx20+bFSg=; b=ejvuoxwTgVcZfSoSPgHmiMAukxTnV7Q6IR+i4w+aDpGdMFqjRe
+	SmXgkcsDXKc2v5LdG33rX8RsRh1CAkdTr2BA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=WvrdbEdRJNRS2pY0kOlYbW+
+	do9vV46lMA1sx20+bFSg=; b=HL/TiaceFOBUXIm7aLRmnfd+j+B8eHPzyg6IoZ5xa9YkLZKnCT
+	G0aRDw0ujnSvSpLODQsxnHeO6YxCoS1dM1Z/N+6azOsVazsUJJlwCwMnyU45EWs1ZdFqFXpuVOu
+	mkfuK0aKKsE/6jq69wmFEFsqUz/TA1qFvWNbZp7iR1p/Be4fUvrbBM4bWlf3mcSYhYLR9ikp+P3
+	oIOW1AMTicqxZizycwkfhTyTltzOqcb2CUNIl1lHqC6719/UEFgHrQlNpSROuxHdSRjna/2NTij
+	Vyg5LMR5eR3RcR1K17AcqaktNt8m7lD92469zvqZT1xSzpoOJ3KiCcdogfCrUCqwZ+Q==;
+Message-Instance: m=1; h=sha256:6Wf05uiWLrLIGkzPVDJwItbshrzMhWHJVtGCnQlB
+	lt0=:CDbsYECVPhUuJ55dCsrySAJarlEPNSwsoFMsGKMpsy0=;
+DKIM2-Signature: i=1; m=1; t=1796937191; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHJkdW5sYXBA
+	aW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,
+	PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQu
+	b3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHJpY2hh
+	cmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRpLmNvbT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5v
+	cmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtl
+	cm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	v2-ed25519-20261206:ed25519-sha256:INcN2Q3++LdJ3r0jbq0jpVLcAsJvyp5SmHAHWSZ5
+	nUJ4fTAST8lJlzoZCS9M66CmjTnk08wiGOa8q9RM3QXaDw==|v2-mldsa44-20261206:
+	mldsa44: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|
+	v2-rsa-20261206:rsa-sha256:LGzLkPVh9mFrXAXPWP+coJQopHzWFzkDxNhhEwk3UXiu0LRv
+	viPCZvtxMh/+wxh44RNkwB6zpaJ/LyV/u+/8xE2TZMnbgCzs70Ms0oTwd3S1oD5LQ3i4/cRs
+	cGFWK9eZEwDfr/jEc2/QZRgf1onJd6FmL8zhjvVyv4xo8c2serOKecQX3+pY5cMtRJoih998
+	vVHDyep5TgJEJDz+dVhW43shmMKLYCQGzsGyqqhmQpExjGuadKSjNshAF197meCdBAoaCfc2
+	dtlzs3k5oH6yxdYxzgJPrgMe1numOX9OnciM+i8VIpebMiO7Vtnj4iVBPTq3u/C7K9yvE+0M
+	WCuihw==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Date: Fri, 11 Dec 2026 00:13:06 +0300
+Subject: [PATCH v3 1/3] dmaengine: bam_dma: move the control-word flag into
+ a vendor range
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,133 +123,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-qcom-bam-dma-immediate-v3-1-16e37f15a672@mainlining.org>
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Nickolay Goppen <setotau@mainlining.org>, dmaengine@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937189; l=4250;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=CDbsYECVPhUuJ55dCsrySAJarlEPNSwsoFMsGKMpsy0=;
+ b=sCfa70TRPWrIeKGKNmskG1lc6KJAfOdN+PINxg6T1Hej59KvEKJRohMpf9LwK/X5FKKLqTlg8
+ WOJpNmMdXwaBJjJQFpPfLQMe2l4xpXlGZyULLKahUlhekrdWVJ98GU7
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
-> +/* The hwirq numbering shown at the top of the file. */
-> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
-> +					 irq_hw_number_t hwirq)
+The bam_dma driver takes preparation flags telling it that the buffers
+passed to the DMA engine API carry control words - BAM command elements
+used for register reads and writes - instead of data to move.  This is
+currently signalled with the generic DMA_PREP_CMD flag, which has a
+single user in the tree (the qpic NAND driver), forcing the whole
+dmaengine API to be aware of a Qualcomm-specific concept.
 
-You have 100 characters as I told you before. So please get rid of
-unnecessary line breaks.
+Add DMA_PREP_VENDOR to enum dma_ctrl_flags to mark the start of the bit
+range reserved for vendor-specific preparation flags, and define the bam
+flag there as BAM_DMA_PREP_CMD in the driver-private header
+include/linux/dma/qcom_bam_dma.h, following the approach used by mxs-dma
+(see include/linux/dma/mxs-dma.h): private control flags are passed
+through dmaengine_prep_slave_sg(), which forwards them unchanged, and
+are interpreted by the controller driver only.
 
-Not that I care much, but making these tiny helpers static instead of at
-least static inline encourages certain compilers to keep them out of line.
+Accept both DMA_PREP_CMD and BAM_DMA_PREP_CMD for now: the qpic NAND
+driver is switched to the new flag next, and the generic flag is dropped
+after that.
 
-> +/*
-> + * Every vector has a channel of its own, so the interrupt enable of the
-> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
+No functional change.
 
-Confused: Interrupt enable masks the vector?
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+ drivers/dma/qcom/bam_dma.c       |  3 ++-
+ include/linux/dma/qcom_bam_dma.h | 13 +++++++++++++
+ include/linux/dmaengine.h        |  7 +++++++
+ 3 files changed, 22 insertions(+), 1 deletion(-)
 
-> +static void mru_msi_handler(struct irq_desc *desc)
-> +{
-> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct mru_msi *msi = frame->msi;
-> +	bool pending = false;
-> +	unsigned int chan;
-> +
-> +	chained_irq_enter(chip, desc);
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index e62e411dc8f8..470a6c1e555f 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -28,6 +28,7 @@
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
++#include <linux/dma/qcom_bam_dma.h>
+ #include <linux/dmaengine.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -712,7 +713,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
+ 		unsigned int curr_offset = 0;
+ 
+ 		do {
+-			if (flags & DMA_PREP_CMD)
++			if (flags & (DMA_PREP_CMD | BAM_DMA_PREP_CMD))
+ 				desc->flags |= cpu_to_le16(DESC_FLAG_CMD);
+ 
+ 			desc->addr = cpu_to_le32(sg_dma_address(sg) +
+diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
+index d9d07a9ab313..97e136a8d59a 100644
+--- a/include/linux/dma/qcom_bam_dma.h
++++ b/include/linux/dma/qcom_bam_dma.h
+@@ -7,6 +7,8 @@
+ #define _QCOM_BAM_DMA_H
+ 
+ #include <asm/byteorder.h>
++#include <linux/bits.h>
++#include <linux/dmaengine.h>
+ 
+ /*
+  * This data type corresponds to the native Command Element
+@@ -79,4 +81,15 @@ bam_prep_ce(struct bam_cmd_element *bam_ce, u32 addr,
+ {
+ 	bam_prep_ce_le32(bam_ce, addr, cmd, cpu_to_le32(data));
+ }
++
++/*
++ * The BAM DMA engine, like the mxs DMA engine (see include/linux/dma/
++ * mxs-dma.h), can pass control words to a peripheral instead of moving
++ * data.  These control-word preparation flags are private to the bam_dma
++ * driver: clients pass them to dmaengine_prep_slave_sg(), which forwards
++ * them unchanged, and only the bam_dma driver interprets them.  They are
++ * defined starting from DMA_PREP_VENDOR, the bit at which the generic API
++ * reserves space for controller-specific preparation flags.
++ */
++#define BAM_DMA_PREP_CMD	DMA_PREP_VENDOR
+ #endif
+diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
+index 805668fbe437..74166a8bb289 100644
+--- a/include/linux/dmaengine.h
++++ b/include/linux/dmaengine.h
+@@ -200,6 +200,11 @@ struct dma_vec {
+  *  transaction is marked with DMA_PREP_REPEAT will cause the new transaction
+  *  to never be processed and stay in the issued queue forever. The flag is
+  *  ignored if the previous transaction is not a repeated transaction.
++ * @DMA_PREP_VENDOR: marks the start of the bit range reserved for
++ *  vendor-specific preparation flags.  A controller driver that needs
++ *  flags interpreted only by itself should define them in its own header,
++ *  starting from this bit; they are passed through
++ *  dmaengine_prep_slave_sg() and friends like the generic flags.
+  */
+ enum dma_ctrl_flags {
+ 	DMA_PREP_INTERRUPT = (1 << 0),
+@@ -212,6 +217,8 @@ enum dma_ctrl_flags {
+ 	DMA_PREP_CMD = (1 << 7),
+ 	DMA_PREP_REPEAT = (1 << 8),
+ 	DMA_PREP_LOAD_EOT = (1 << 9),
++
++	DMA_PREP_VENDOR = (1 << 24),
+ };
+ 
+ /**
 
-As I said before:  guard_chained_irq()
-
-If at all. Carefully read:
-
-    https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
-
-> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
-> +			      struct device_node *np)
-> +{
-> +	struct device *dev = msi->dev;
-> +	void __iomem *base;
-> +	struct resource res;
-
-I gave you a link to the coding style document. 
-
-> +	unsigned int chan;
-> +	struct clk *clk;
-> +	int ret;
-> +
-> +	frame->irq = of_irq_get(np, 0);
-> +	if (frame->irq <= 0)
-> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
-> +				     "%pOF: cannot get the interrupt\n", np);
-
-No?
-
-> +static int mru_msi_create_domain(struct mru_msi *msi)
-> +{
-> +	struct irq_domain_info info = {
-> +		.fwnode		= dev_fwnode(msi->dev),
-> +		.size		= msi->nvectors,
-> +		.ops		= &mru_msi_domain_ops,
-> +		.host_data	= msi,
-> +	};
-> +
-> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
-> +	if (!msi->domain)
-> +		return dev_err_probe(msi->dev, -ENOMEM,
-> +				     "failed to create the MSI parent domain\n");
-> +
-> +	return 0;
-> +}
-> +
-> +static int mru_msi_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	unsigned int nframes, i = 0;
-> +	struct mru_msi *msi;
-> +	int ret;
-> +
-> +	nframes = of_get_available_child_count(dev->of_node);
-> +	if (!nframes)
-> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
-> +
-> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
-> +	if (!msi)
-> +		return -ENOMEM;
-> +
-> +	msi->dev = dev;
-> +	msi->nframes = nframes;
-> +	msi->nvectors = nframes * MRU_NUM_CHANS;
-> +
-> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
-> +	if (!msi->used)
-> +		return -ENOMEM;
-> +
-> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
-> +		msi->frames[i].index = i;
-> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
-> +		if (ret)
-> +			return ret;
-> +
-> +		i++;
-> +	}
-> +
-> +	ret = mru_msi_create_domain(msi);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The handlers use the domain, so they are installed last. */
-> +	for (i = 0; i < nframes; i++) {
-> +		struct mru_frame *frame = &msi->frames[i];
-> +		unsigned int cpu;
-> +
-> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
-> +						 frame);
-> +
-> +		if (IS_ENABLED(CONFIG_SMP)) {
-> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
-> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
-> +			if (ret)
-> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
-> +					 i, ret);
-> +		}
-> +	}
-
-This ordering is broken. The domain is published and interrupts can be
-requested and enabled _before_ you establish the demux handler. So an
-edge interrupt in the underlying frame->interrupt can be lost.
-
+-- 
+2.56.1
 
