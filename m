@@ -1,47 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897916;
-	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
-	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
-	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
-	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
-	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
+	t=1796897940;
+	b=R/5h2xTnjnUeFQn6eSbMyT/DtjPhhJcB7lq7FnRSA1SFV5Eff77toox2ozGad9xYPrTO
+	 u96nWg7AMlXaT+2R5QvdgiXED0r4eSaPLcYUuDvmFbcUJKVIOIxc1a3PJu/83QVu/3DAt
+	 2yHcq6WNQzOL5pphMG/MRg4P4+kP66ToIMCv2TNgPaI0uxfUxcgdg0IGsFDKFQNw/+1+G
+	 IDRcchrl7OL2/Vc4BbNmNEHo/2znIE/dcfb9bkTnwqP5T0+M8y3lJ7bFJj/D6tU6izGVa
+	 ZpKWjnx9cuAppq+nxj21MuhdAc5c5nRB4DL9Y4IcQLdO1babmp/N83wjXYEclWjTL3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
-	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
-	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
-	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
-	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
-	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897940;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BiqbXlxN/CszrsdSlkkAWHTnjxdPggT4UAOctZOn5dQ=;
+	b=1asHyI+q/CkuwCK0QBzQURJpwIGfXbhf9XY7bXWxPnv7qqkpFQYKu+M1e//O0L/dc+GB
+	 5mn/h94TS2iz2Yys+9SQHuddzAcgaDEEKlE/SuvDB56oFG2jttltppdMlBYbOEU/20Hw0
+	 +j/iJmLe3xYa3sn+HHbhBLoj+sAqPJbKur7jB94otHq/XvP8SEq1qg6pZwRqBet2WG/EW
+	 kZhBnNRggeilqzRbv4VtxzVKoZnQHFYzsc3QZeInRJJNrO5qV1thy3Rn3Zrw/2XWxQmcC
+	 2NIKC9IjXKVH7vlBtA2clAQft3/+pWEyNHOndXhB0rKMzs5cF11sayExmbMaHIGnRCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evooKClg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
-	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8527B606A33B;
+	Thu, 10 Dec 2026 10:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
-	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evooKClg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1939C1F0092B;
+	Thu, 10 Dec 2026 10:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897916;
-	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
-	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
-	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
-	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
-	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
-	 nI0YkPnXwvFkg==
-Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
-Date: Thu, 10 Dec 2026 10:18:26 +0000
+	s=k20260515; t=1796897940;
+	bh=BiqbXlxN/CszrsdSlkkAWHTnjxdPggT4UAOctZOn5dQ=;
+	h=From:To:Cc:Subject:Date;
+	b=evooKClgPW+tAu4+5CBpZaQRdpkHXQWZSa6Xwlcqlyg0464jKWbsQCWfnH3ySVPPd
+	 pADeRSZVCA/LjnjBrkPohKggu29PlkjkfIrZMSXFhNelv56QbxMYrtxGt5TI1w2PAD
+	 2qWUXk2iMVbgiM2A3rBWxsaP4fGXT8S1FHVXQjSQ5JcPRZ5qT45iPhF96XXiynfXcH
+	 quNvytz64E9mZu88T5A/Oik4hf8n5brmEqEyC0/jbJar6Hvm8hxylFZCapB3kZtBt+
+	 vXavNnfVo4hc22BOOaf0Zb9pKeRFtBl9WV8miHha09FpGpcTMtMjLdyo1ctUTEBjgX
+	 OIZc9tdA6cqGQ==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xbbEn-00000008ZZD-2OMa;
+	Thu, 10 Dec 2026 11:18:57 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>,
+	security@kernel.org
+Cc: Willy Tarreau <w@1wt.eu>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH] docs: security-bugs: add key points section
+Date: Thu, 10 Dec 2026 11:17:55 +0100
+Message-ID: <20261210101755.2043272-1-johan@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,83 +67,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
- BTF
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
- <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
- <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
- <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
->>> Let's put the VARs into .BTF.inline instead.
->>
->> two different data sets for two different use cases, is it really a
->> good idea to lump them together? I'm trying to understand what's the
->> really disadvantage to separate vmlinux.global set of BTFs, and I
->> don't see much. why not?
-> 
-> In my mind BTF for inline and for globals is for user space debuggers
-> or in case of inline for libbpf re: Jiri's series.
-> 
-> The kernel doesn't use them.
-> So I don't buy size concern of combining two together.
-> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
-> 
-> Also if we start forking such inline vs global now it won't scale.
-> resolve_btfid, sysfs, build system even packaing would need
-> to be aware of such things.
-> Then CI test matrix and kconfig multipliers
-> I'd rather rename vmlinux.inline to .extra of whatever name
-> and keep adding all future things to it.
-> 
+Add an introductory key points (tl;dr) section to highlight some
+important but commonly overlooked instructions when reporting potential
+security issues.
 
-That works for me; probably best to do it soon before tooling
-starts to make use of it with current name. We'd need to do it
-for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
->>> Also drop DATASECs. kallsyms has the addresses.
->>> Without the offsets there is nothing to dedup, nothing overlaps, and
->>> kallsyms can stay where it is.
->>
->> for static globals name is not unique, so having offset/address would
->> allow to disambiguate them, no?
-> 
-> idead of encoding file/CU in BTF makes sense to me.
-> 
-> I mainly didn't like datasec because of dedup special cases.
-> If you feel dedup concerns are overblown, then sure.
-> 
-> but vmlinux.global, vmlinux.macros (I'd love if we could store
-> #defines into BTF somehow), and all other future BTF extensions
-> for debugging and for userspace should go into one.
+Acked-by: Willy Tarreau <w@1wt.eu>
+Signed-off-by: Johan Hovold <johan@kernel.org>
+---
+ Documentation/process/security-bugs.rst | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-macros would be great; especially great would be if we could
-convert numeric strings into numeric enum values and get CO-RE 
-support (as we have done manually in many cases).
+diff --git a/Documentation/process/security-bugs.rst b/Documentation/process/security-bugs.rst
+index bbdf39d4bd3b..cec8def3f013 100644
+--- a/Documentation/process/security-bugs.rst
++++ b/Documentation/process/security-bugs.rst
+@@ -8,6 +8,17 @@ like to know when a security bug is found so that it can be fixed and
+ disclosed as quickly as possible. If you are a maintainer and received
+ a report, there is a section dedicated to you below.
+ 
++Key points (tl;dr)
++------------------
++* Always verify findings against Documentation/process/threat-model.rst
++* Always verify findings against mainline (or latest kernel.org stable)
++* Always include a properly formatted patch with LLM-assisted reports
++* Always send reports in plain text
++* Always CC maintainers
++* Never send exploit information to a public list
++* Never CC the security team when sending messages to a public list
++* Make sure to read the rest of this document
++
+ What qualifies as a security bug
+ --------------------------------
+ 
+-- 
+2.56.1
+
