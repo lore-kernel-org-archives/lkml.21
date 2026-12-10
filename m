@@ -1,58 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891593;
-	b=ZPn4TzbkVPxAWnmcQsWAp6VlqfBGF+tnkr7dxk/P+E7f6kFxr6sZpZ+mAOuvSUAjJ4XI
-	 /DlOsnIiPDnFpAzzyQ1zcq+zQDyyS4djtTjZLLw7meoak5hGp0pBp5k0VtveXysPy+c6n
-	 TscjbCopHOZG/iRNiy7rg/qcYjny0egX3yxvkBX3QiPnmgnXnTNWMxp0M5UdkmYjIqMDH
-	 fkKpwVA7U7G2SYl8eNfu70YrX7VQgLyMtE9SuXKU3Y9zvsrkHwPtRvC0KsyYoNT2zLCvb
-	 tO+ybKXYERh/8ssKDrQ0wponGjRdPhz6kxz1BBmxBZ6bltQARcOa/P3aaiFCuJ8/KCA==
+	t=1796891658;
+	b=L6P56noP4e/U1CxPmjJgD/0njmKXOdSLiMij1dAoaqqeHlDb5jPwfDK97N2aYC2t+0sc
+	 jJCLKFT5ZXNm8+uEIVgrRl4k2CFtI0l/Cm/Qi7u6Fbd7AoGqf3I9f6s3NLpEEZV1B+k5i
+	 y5TUhMUyMXyJybhJ2B1dsUD0aE3uT90L4/LsRC5g05GV2qs5/6S1VVfg6lrDLKWi4JzbQ
+	 fFp6vYWcjESFPY6dAF6fgoNg35lLIvzhETq4q70kgXUWNbk+fXLsVgtJRxB1jt0gtxk3m
+	 2LnlX6kAlnqIgetz3l52rBrqr1zMN4RdsxHVK0kcQZfPAc17WSLOv7R5QgcKhZfL51g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891593;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4Yf5IAGpwDY6WoWRNXbzOF9fBjwVkoKTRCiGbSW5W7I=;
-	b=Jjmrmir6bQR4fVDS2fV6/HBMVjp7683FLG37aCZg61ULl7u9AWApMRTyEPxGJlfITQbM
-	 Lqxuq31fREDmzTC4QQgElr9GbFjRsZ0MarMh+cdldtl7jlDJe8/S2f/joLp+z7JjV7eaW
-	 KtABzGkAEDs+Ay71fa64w2qzPAzSaTdEBU2FvaEYHGbusLI2T5dg1C2M8BDdkxJbWheQ+
-	 rbJplPONCXV5AABXWNQ5U6tOeawRMNUSmMhjEwbHT+9fZxocV1f9cz0oIIF3ZcFfcPf7R
-	 9fbzRcpWfuwPGzd+X0LT+F94BYpkxVS6bt9PXPL5vR33cjNP58HmRraUFP1Pl/4dFFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891658;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=Zy7wCdzvJD2fxfZUlIhLvjnUlgTYpHq4g97S01VqlwA=;
+	b=V6DlzhpP9yhXxPad9ysTRt/7fX1jKhukcdX/7xk+g2XTvkesScG9noMxS+YqmcKaB6H4
+	 ITdIxKoGiHqoAuq/pJ0VTfYd/izNY8S8jhjTpoTqgfqEQfkqW56aIqXO1pSv6LzdsEf5Z
+	 C8vECIhonbah7PtrFI5mFWMjVGRlqv2OzjFGTgaqmTZ5jPXPEsZ/sbKtF9oloAyq50/ok
+	 yioAj+zIzfzY7dHcNLKSqzoGXtNSe0QD84OUf4DMMNDA3YQDtGc4D6mD/N46/C9P+ygOK
+	 8K6RPL/DguSv9JjKwSlUuFVo5C20kimpiI6nL2/FOCBMAUENBjKWyoqmw+DJ+U/FeKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ID+owkLz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFiK+FyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E0A606A327;
-	Thu, 10 Dec 2026 08:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677B3606A31A;
+	Thu, 10 Dec 2026 08:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ID+owkLz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607E71F0092B;
-	Thu, 10 Dec 2026 08:33:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFiK+FyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC95C1F0092B;
+	Thu, 10 Dec 2026 08:34:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891593;
-	bh=4Yf5IAGpwDY6WoWRNXbzOF9fBjwVkoKTRCiGbSW5W7I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ID+owkLzJoHqkJ74bjXe0sXUDnquWSdiZLfDNVz0zzxK4v8/086NSHPSiXguajP/J
-	 f7G9f04cmK7KzK8vKStPObYgPxqg5m6Un+LqNcxvtJQQwzK5ffCZeGkNdCkC+2sth0
-	 FxhQ5CYWQkk7sDVf84JEDbO0P1sv36iCRQyUn4ra4f+jbIKab8hSJRc2IppiDjKgOw
-	 cu5PyyTzy3gvO1ghlutJ7q5B1Iae/o5UtKHDLtbByhG5LSDGijQ+cycG6tNgy7tWq+
-	 oJkluUew9txkXo+KWOxAUkNcwv/wo/i0oZj3yRbzAE0e2ppWU/IHBQfz/UVS5Pnycj
-	 6+1Y2Tju5ChrQ==
-Date: Thu, 10 Dec 2026 09:33:09 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Mathias Nyman <mathias.nyman@intel.com>, kernel@collabora.com, 
-	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: usb: mtu3: Add support for MT8189 SoC
-Message-ID: <20261210-fine-mutant-stoat-7e0cfe@quoll>
-References: <20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com>
- <20261203-mt8189-add-usb-support-v2-1-9021c5fe2acc@collabora.com>
+	s=k20260515; t=1796891658;
+	bh=Zy7wCdzvJD2fxfZUlIhLvjnUlgTYpHq4g97S01VqlwA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WFiK+FyG7NwY6/zILU6g8Y05/MOk9oBpQgIpw2lscp/TrkKx+JQOz8gI8Vvx89llU
+	 T4Ps5M0notDJIUUNwf1AcPX2b49dbmvimY47At07905h2ECBAdXnxZJgVxIWirqQi1
+	 tBhNAotp8RHqi56AUM8O8/iLPAdydODEI6ZzEl0j3ogridO9iR2AKGjHTp3PeEOoDU
+	 D3u7P9l3qLQrqNFPxj5NF6mb5VXUOuo2Roisg+wo7Y7EuYJRhonwD8LYg1RiwglZJP
+	 fKI41or7mi1abPqHpblGSweuC3xg34dvjBjLXSgJBxVVji8tWUDb8MtztLS0u0VlTR
+	 nQa3bxJWwekzg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Nicolin Chen <nicolinc@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	rafael@kernel.org, Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
+ devices
+In-Reply-To: <20261209162338.GA1712763@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <050d74a00fe87c1c7654479de43a3ef89f1ee20a.1796069375.git.nicolinc@nvidia.com>
+ <yq5awlpisa1x.fsf@kernel.org> <20261209162338.GA1712763@nvidia.com>
+Date: Thu, 10 Dec 2026 14:04:09 +0530
+Message-ID: <yq5atsklsfem.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,16 +74,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203-mt8189-add-usb-support-v2-1-9021c5fe2acc@collabora.com>
+Content-Type: text/plain
 
-On Thu, Dec 03, 2026 at 02:37:24PM +0100, Louis-Alexis Eyraud wrote:
-> Of the five USB controllers present on the MediaTek MT8189 SoC, only
-> one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
+Jason Gunthorpe <jgg@nvidia.com> writes:
 
-Mention the fix for enum, please.
+> On Wed, Dec 09, 2026 at 09:47:30PM +0530, Aneesh Kumar K.V wrote:
+>> Nicolin Chen <nicolinc@nvidia.com> writes:
+>> 
 
-Best regards,
-Krzysztof
+ [ ... 22 lines skipped ... ] 
 
+>> bool force_dma_unencrypted(struct device *dev)
+>> {
+>>         if (dev_dma_cc_private(dev))
+>> 		return false;
+>> 
+>> 	return is_realm_world() || is_protected_kvm_guest();
+>> }
+>
+> force_dma_unencrypted is badly named, it is an arch hook, it should be
+> arch_(). Arch hooks are to implement arch overrides, not common
+> code. We should not open code the same thing into every arch hook.
+>
+
+Should we then rename force_dma_unencrypted() to
+arch_dma_requires_unencrypted(dev)?
+
+-aneesh
