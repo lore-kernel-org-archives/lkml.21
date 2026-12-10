@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901453;
-	b=RaWMFPj6kHfWcMy/fzXbQCuCq0BeEpgwMVD/c9QeGxtyWu4+hF3IHJkbKxZd6Wz+yjPo
-	 Zl6ojRgM7BvnL/sHYxvGbmBto89Lig7+zBmP5GQvH+L+ER+iXJZu0qDpgGoxKhl2aVCBb
-	 waTtg80l0mxh2W+VJXNlcaotE8MBIyvqXNXjfFr+4E1bypCjiqOtoWUyy4100jARhqlOY
-	 Y8zoRByHY8HRDXTIEYh60SyQGQL2nySFCpCFzcF8xX00303Ahfhv8HW8UewbuliV6+QMQ
-	 dbS6zu4fT8Ti27YbMZ9duKtRxOIyeHJ1RjAMnCi+KJuGCv2ye9wcBiRkPpTFQd3DRIg==
+	t=1796901500;
+	b=yM4/VC4xGuLQhJCpax9BzMrMXMOcM4tiHxXTGplzY9Fi44Trk4dFvqFIcnJ9pe1VMoiQ
+	 4zjTqoq/BOC4B2YTpN21u242Lhq+eHB/GngIUC/60EzWDHfZg8bgVA+AylO9cQCEC07CK
+	 41Usx5aiXB3FwB32Pycw8d6jrowtSFjPEaSqR0pvH4C5PIeDrMMBaXXeHcpN2GCj3AdV1
+	 ljRCz42HNxx0t0GxT+arIDQoX/fHSPNqcD7heOkwiuvoU0mKzhoxHnB6z+k+MwAbNLc2I
+	 9tM+mDBoc+noKG6TkB1gt4c9hM9U1scl9cMz2i2J3Ht/IEaAnU0djdwbgC5C/t8CjGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PeCW4ugMZ+wLAmke3iU3Tvg2WOwwk36flH1LO++S7dA=;
-	b=45V+GdP5tvL3EkZKa0BUrZrNbpyzOKdanm4Wp+LsVdUjM6077+St/KdWOh9VWDd7DtCY
-	 ilHHpEqBblJxUJ71DNvLJEVq9EuUGM+WCobzjBr567Jttc4iR8ysnyxWhbqkBgxM9MdpC
-	 xh6I/seB2K0uy69Ugkn2Ob6hGk5f7BCZDJDvU57Nrz07niPmIB7rysF8A6Cc4FnZYMwtK
-	 NEjxiAdMUPyfbI0g2A3lF8RbhNtoIV9ez169FPsNhCPxfLq1DA0aTGinzcZSo5Lcguy+s
-	 yWXs8YXSG6JCS7SfFYOUIRTtawwY3GuE91bf254i79QvYNsUibw8qn8MrZLtpiHdwWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901500;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wVeSbk0gYyUu15cVU13oO09nzPb9Y130EepXkvrPz9E=;
+	b=19HfjhXLRBKM97s62w0kr7Bh3ALAyquIP0tr99ye+o3fDCfJuWtMN99AYiHZ3Y6+1x1Z
+	 lFjtfB84kF2wl/UuHMI6xnINS7dJo/ESXUY7ycOLwZHkM+wZ/JS28PbJJYlu1UUpp7AAr
+	 Sw7/BUklfzsVWmbw0Y0w2BpPA9Y9IUfz4E7NxqjU6H2H0UsCDRfQYKqfKcPQfpBsAhDkm
+	 969/GPREJh3WverjWKKnQ9BKarneKMkxxbiaS6WtkpFTxOmgmiZfo1ghDG6K75awILcMp
+	 k45ba1yRzO1l4ZOQGkjduZmOvWj3t7+ObRNMktahpqEzMyr/ZU1Ru+E+/9dkumP6eIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=I4WvxIbZ;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FFQ744Gi;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E1E606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6E1E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1486606A31A;
+	Thu, 10 Dec 2026 11:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1486606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=I4WvxIbZ
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a32576da88so1213807f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:17:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796901451; x=1797506251; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PeCW4ugMZ+wLAmke3iU3Tvg2WOwwk36flH1LO++S7dA=;
-        b=I4WvxIbZEx1z57u5FG5qmedABQ0WTiMDLQVvNeFjlJqzMFeX5EqLXu2Flar4G6a8Sh
-         juGCPMwm3P0IvoY/kMKKGXDR7dSGLsbPskgqctbiadWvd1kwXj4xSHA0TUhu7lkEcOpT
-         KHBDLXvkIRY9VJqDK5ouoV0E5yzrHWn8yZnscvPA36ut5Qer4iTC+TbPc1Tn9gpu+/Zd
-         AnTWa+EjIqbzZ1HcrlKqkF/SN4Ll9salfDfn6G8cNlfWR7yOTPO9L8NB2UzXiuHUVPFn
-         3tU/ZOlZdsLIdSEZV5yy9DH2UO++wNfjGrBBoachO0DRH6gVzC1Q4gagODn6ERaV1T43
-         zt5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901451; x=1797506251;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PeCW4ugMZ+wLAmke3iU3Tvg2WOwwk36flH1LO++S7dA=;
-        b=LjmRBqqN1hR3KDxWzjoaPhe0GKVJeGGhXX1DXQhHWGH2XOEfMXNH9cFVdtS/I7mJtj
-         TEe8TR3aTdfWiY31k1GHC1Ms/m9z6vzOdN0FAIrQXzjzHm2HBsk9/pbJ8jHTPaKHYYZv
-         B+HEIRBtIXDqRLv0UNwAmLm2lrPuFmcmwRwZ5KDeDbSEGo9vbvs8ceM2sRqogvCBraAc
-         5WYaQ4QQTltyCHTp5uHQzw3oXCsdk6j4Ml1WaMnTbQeiNkjRlG/iJh/gVwY/YLkuzTKE
-         skyLy3ZAaX3atY3XwURok07uIDzg691H5Rn9TNkw83jH7B043vOYrT95Izf3KXqsdBu9
-         HK9A==
-X-Forwarded-Encrypted: i=1; AL+hErGPgq9vAKEYaxJR3s4tqRB6or7K4eBPmNdhT31L25ca71tGLP7qK+S0A4X9PF7i26VX9dxjVWCEo3zVP70=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QBdLEdWIP8aq/ksAgac1W6sMb+At1WHl6FqzwHYKO8Lks4qRn
-	toZOVbmovo70ek/Jt/y3CjIRMj5CpNjbb6zPKRK47y8S3KYzYVN7WwLUqgwA6i90MH4=
-X-Gm-Gg: AZFdTZc5usXFKE3ZvfIfRNcM55GKMbhL+aCJTgjYz11J09+GYRkWmBQrYVVYRX/9msC
-	lDhenJjBA0y7jjJEfZrz2Mp5itP6W2dr/QZBIEtZDRk+zCrQhdGEz00+fD5VbrKzaY0FXrg0Cwz
-	gRwgw9D83cKy+L1DEdRHOLkheJsQYDcgSIUvaeB+97pswaN3b0thi0mpCTBkwhglVBfBE/iXwiC
-	SN9MWffHQlENR9MrUNPlKhzgkbbQ35DuAMrjfQfJKYrRQEh+CooK9Qotda2Nej6JB2ry2f65NQi
-	t/RMW3mFwDt5G55tjek8+2qjIiUPumVxYT7agu3vodHSML47q8ACE9TUDfeZ8Kd3+QZIvD90IHM
-	ukw2mDLWnWHXSpkAjvN7nKbK3TYm2axu7ST2XF36noGH1vakKWbsELTkZVemMdgFLh586gVKq2t
-	qApkPrbS7zvX01rR6ls2uR3cVotjnQ1S/9wY2vGwzBxjffvtxCWIeTSihJON6lGrGkHFvQq2h2K
-	Pbr67eEH++dEMO7HQbMtVLOXm4RlXzqDLNDK7UYqLYo1Q5Ihiz/AUq2PTc25ljd2Ff+RkPkwUfy
-	S/mLDWj/6XX1ZZ+WDlS3iQ==
-X-Received: by 2002:a05:600c:a088:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bc0ed372d9mr104027285e9.27.1796901451167;
-        Thu, 10 Dec 2026 03:17:31 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b1db1fesm59462515e9.0.2026.12.10.03.17.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:17:30 -0800 (PST)
-Date: Thu, 10 Dec 2026 12:17:28 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Safocl Stollmannovic <safocl88@gmail.com>
-Cc: John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org, printk@lists.linux.dev
-Subject: Re: [PATCH v3 11/14] printk: fix duplicate extern declarations
-Message-ID: <axqKSCgSGVP_X6ir@pathway>
-References: <20261114165612.368785-1-safocl88@gmail.com>
- <20261114165612.368785-12-safocl88@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FFQ744Gi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796901499; x=1828437499;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bv1dF6soJbOT7vzrYT8vVntHtSFIXfa6NhpJ91aKCRw=;
+  b=FFQ744GiXSlBWR1Z0UAL4Hs8mPfIc2CXHpTmBcFKeOIhAWWS9mJJkXTw
+   XA8LIBepQEJ3uMcse+m5BDzjdnOUhczSTJg66/Pmf/e6H+7KBh3vd/wqg
+   9b/F7T5p8fA28ImkZ16nuTxiJ4cX5G0xwPv+yyCKpv1EloW60blbGmF5W
+   8C4P5Mqhm/3JxAtisSG7dtM0lI8SStiX3V74ukN2VmTpxJXbwKCAWOzR4
+   UNTMq4LSIYYDUhiZUb73hMA24oetBlOTT3bvsb05q6hoO277yuyLfnvSj
+   zvfmyeWwurDZzhVP23t2NbbEUjMOlkJ75uk21sWkElwzZXR2o0BjqFrll
+   w==;
+X-CSE-ConnectionGUID: hwhVZBXTQKCGvDGy2FHJjA==
+X-CSE-MsgGUID: +aFG7BPCTt28MtKQQ+JZvg==
+X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
+   d="scan'208";a="234740111"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:18:18 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 04:18:18 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 04:18:15 -0700
+Date: Thu, 10 Dec 2026 12:18:14 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, <g@DEN-DL-M70577>
+CC: <netdev@vger.kernel.org>, <s-vadapalli@ti.com>, <rogerq@kernel.org>,
+	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <r-gunasekaran@ti.com>,
+	<linux-omap@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] net: ethernet: ti: davinci_mdio: Fix potential MDIO
+ bus leak on probe failure
+Message-ID: <20261210111814.zu7ev5jledxyokx7@DEN-DL-M70577>
+References: <20261208105718.2841615-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,25 +81,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261114165612.368785-12-safocl88@gmail.com>
+In-Reply-To: <20261208105718.2841615-1-liguangshuo@mail.sdu.edu.cn>
 
-On Sat 2026-11-14 20:55:51, Safocl Stollmannovic wrote:
-> Compiling a kernel module with a C++ compiler results in a "duplicate
-> extern specifier" error.
-> This occurs because the code contains `extern asmlinkage`, and `asmlinkage`
-> expands to `extern C` when processed by a C++ compiler.
-> Since the code already contains sections that respond to a C++ compiler,
-> I believe it is a perfectly valid approach to gradually move toward a state
-> where kernel modules can be compiled by a C++ compiler without any issues.
-> The `extern` specifier must be removed.
+> In manual mode, alloc_mdio_bitbang() allocates the bus and takes a
+> module reference. If of_mdiobus_register() fails, the error path
+> disables runtime PM and returns without freeing the bus. Earlier
+> probe failures after allocation can also leak it.
 > 
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=222257
-> Signed-off-by: Safocl Stollmannovic <safocl88@gmail.com>
+> Manage the bitbang bus with a cleanup action so probe failure and
+> normal removal both release it.
+> 
+> This issue was found by our static analysis tool under development.
+> Table VII of the APISpecGen paper previously reported the same leak.
+> 
+> I checked the error path in the source and built davinci_mdio.o on arm64
+> with W=1 under allyesconfig and allmodconfig. I did not trigger the
+> failure on hardware or run networking selftests.
+> 
+> Fixes: d04807b80691 ("net: ethernet: ti: davinci_mdio: Add workaround for errata i2329")
+> Link: https://www.ndss-symposium.org/wp-content/uploads/2025-2001-paper.pdf#page=16
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/net/ethernet/ti/davinci_mdio.c | 18 ++++++++++++------
+>  1 file changed, 12 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/ti/davinci_mdio.c b/drivers/net/ethernet/ti/davinci_mdio.c
+> index c413887657e9..9215a7d09f98 100644
+> --- a/drivers/net/ethernet/ti/davinci_mdio.c
+> +++ b/drivers/net/ethernet/ti/davinci_mdio.c
+> @@ -534,6 +534,11 @@ static const struct mdiobb_ops davinci_mdiobb_ops = {
+>  	.get_mdio_data = davinci_get_mdio_data,
+>  };
+>  
+> +static void davinci_mdio_free_bitbang(void *bus)
+> +{
+> +	free_mdio_bitbang(bus);
+> +}
+> +
+>  static int davinci_mdio_probe(struct platform_device *pdev)
+>  {
+>  	struct mdio_platform_data *pdata = dev_get_platdata(&pdev->dev);
+> @@ -573,6 +578,12 @@ static int davinci_mdio_probe(struct platform_device *pdev)
+>  		return -ENOMEM;
+>  	}
+>  
+> +	if (data->manual_mode) {
+> +		ret = devm_add_action_or_reset(dev, davinci_mdio_free_bitbang, data->bus);
 
-JFYI, this patch has been committed into printk/linux.git,
-branch for-7.5-trivial.
+Looks like this file sticks to <80 chars - maybe this change should too.
 
-Best Regards,
-Petr
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
+>  		const struct davinci_mdio_of_param *of_mdio_data;
+>  
+> @@ -662,12 +673,7 @@ static void davinci_mdio_remove(struct platform_device *pdev)
+>  {
+>  	struct davinci_mdio_data *data = platform_get_drvdata(pdev);
+>  
+> -	if (data->bus) {
+> -		mdiobus_unregister(data->bus);
+> -
+> -		if (data->manual_mode)
+> -			free_mdio_bitbang(data->bus);
+> -	}
+> +	mdiobus_unregister(data->bus);
+>  
+>  	pm_runtime_dont_use_autosuspend(&pdev->dev);
+>  	pm_runtime_disable(&pdev->dev);
+> 
+> base-commit: d7125270506fc835861b11c289d2202fea9fc777
+
+
+
