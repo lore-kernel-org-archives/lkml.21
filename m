@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884835;
-	b=vXHqgifJZxjwGtSJQtxIXBQIUS9BXFdx1iK0VLVZ9D7RJZhLR+bo4IbTu+Rv3GQXT0Ur
-	 QeqsqsaO7bNDRQlp1B5nhIPLlgKimmM2DNO2Fx+997ZXk1eS+PUGNnC1ozn/eBqLBJo+K
-	 HAa77OhQQBxmeFrA11N7xx2dj8aTT0Nbk/0X3aBBfthEQuTW1VL3X/Kmf6eUUQIhv8J4q
-	 VOT4PgTj9VgPzTf6IY+DXQDKjppQ5oWmyL8QyNR71WT1QBCAuIACS1doLzK6RareJYoFX
-	 YtPFO9yfG/O076hGCpQ0k3EZ3OfvOXWCrjF5zITYN65J076F9aA3BayOI8dnbcqb10A==
+	t=1796884829;
+	b=HmZuoyHlO0DhGnGuO5QM+I04O7fsTg3QMvuAKDpcZ54zgxAe0JStl2V9RNoNfm7FN6YN
+	 sNvBzl9EuZ5FjqkPf6sZdiFkPY8htN/VNoJEDe8EXqDFqpB/tJPRJfAqiLaOLZwk/8qBI
+	 eqKMu/VwFXkfvFatXQAK35HXTuQiO/hwnTbvaymEm2+E02X0sZgFMUIRN+sEWJHiCLtkW
+	 uNDGuCEeoB0nsb7DWHomkBgub9ZbRBbgVD9+XhGXhSDsOihUFw1R862i96sE3nQwhK7P9
+	 8Kojn+NgoAzUTzDPmVVysbcFyaCYV8WUQ26zGz5ygfAYJa1f8//OwtljyxNbxrpiWSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JSSXzEtfQGJXq5a9oQmgV77pYyo6kafCPez575gQotI=;
-	b=vqlobSx23F9ii0EiWjBRuDrYsZT7gVSteLhpEs67lnYeoS2K8h9W7UBxp589a8dn3Q8L
-	 eUZTOEej4cqVR9IlvCxWTEermXtDlYpNoHr8I2LrfxQmZsCybaUWsUrTAipQIWtOtA0EC
-	 JuJW8TTJnCaCYzQS7/qBxqsXy0hUr3Ys2fAkJ20+LHYKM47d1ZeJT8vk1PHeLI/qRgs56
-	 YI+2uTKEJ3TqEHK5gZ9DfzIghlt9aNT+NmzpcOCoMsv22k+RLdjUenpBNI3z5mju5aj/S
-	 GB1mcizkH31/JX1tIt51YdMAlEhAUFUVZkAwKQ/MuAiywg7IYs1SQJ4x8TyDEFA25iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884829;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Acll7W4Pj5/FF6Gmy93ZRQKchduErGeVC1cW8OSKi7w=;
+	b=2oszNi1DumFjSURXsJi/kQ4rPXosyV/inEJw8z/NA0KmENP/lDeVH6SR1N8wNTIqMK9l
+	 rLK1wFLAp0kORQJp7zzYQDjgKrv+dm4e/Uedwg1O1djLABs6m1EjCms6UVnDcFbsoSMHr
+	 Mf3oeEiuXKFOPSiyUmEsFdU/4VriGDHnOnobTydS+t+ew9tJr4Mo5w/v3Mrt0olbZTrNA
+	 LYVycPTnIvjvTb+GFOxUV5CNOrPtr3NIEBarTZNL8lrlNu++b5s5qtSJIvsgYtLdTqsTS
+	 3zdgex5RjiCj3dI+NmZAgfUgeVpUqW0cIog/5mKPbIGdMuqPS962Q6PARNJi66Lu2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvZ1vaoq;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX37jkfM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50860606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50860606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF287606A338;
+	Thu, 10 Dec 2026 06:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvZ1vaoq
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso2965671fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 22:40:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796884832; x=1797489632; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JSSXzEtfQGJXq5a9oQmgV77pYyo6kafCPez575gQotI=;
-        b=gvZ1vaoqpwfNQIhygZ/8MNAEBAMgy9JS6fJw2mnh/0EQiu5gZT/Y2g0Fj3eV7lrJJj
-         XUJs1FDuebZFqojjpWQ7Dg0bobkWum1LypjwIkcPvhkikJjiYRQzKsFutNHDMTxhT/tw
-         +RXbZqIMsEVNdRIuN98EedrGmTDIlojO6gOA5ilIdfpZuphuZ14Fq0JuZDy/NdPHflmc
-         WHRCF0V2bu/DPYBLq3NMvvsblmdzBzQIgUr74Mxq1EnzaLkoaQp7PRkeX3m7LwZaOlQ+
-         UTdsKMhVrkLHYHRUV4vDuKvlzIhGItFMHDWDUbYA3N87MPCz0u5Rp8rvF68DauESx6co
-         YchQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796884832; x=1797489632;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JSSXzEtfQGJXq5a9oQmgV77pYyo6kafCPez575gQotI=;
-        b=RnVvdrkNXPEvgsUcpSDNF0Wj11HWvyFQjQKd90GCfQtkMaHfAeHTrte0YZStd8RVVj
-         a3ARrA7uEV7uW7RRXkMR022vYlkdO1oMM0w6Me9NSsKLYfHFYXd8ZBISp4MpLnEfbTBr
-         ePteX9fH3h6Sk0/oYcp7r6b4Ou34AOVb5/vfgETB2Kn2MUwQRI47YMX8QtihSi9n5VMo
-         6//JL1WVIhpymeBhMZ/dwq5zaj4lQAk3/WJ8X2stmeOlqDFqu0hDAhythnvUr4DDq0yO
-         e9Kyal+MEO8yBe2qyE6FebWOA0ZRlu2kfSLB2DK63lZOWRbHQ/tJR60SpzHnVJHI//5s
-         d7iw==
-X-Forwarded-Encrypted: i=1; AL+hErFI9N2Dt/QZwYtuv/2LSlZ+lLv8xJKWvSWCtUcUP/mZD//h9zY/AB24nLo7BvUpmBMIe1R9703gLCCkygo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyvC0qypRcf+n6wWN5wPsaFHUNjZmXfSk+j9vIrToefrATTHMc
-	gTGzpstFWyWMksZElXpsugMk0a74rOVOmVAo2D25HCxHFvKKn+QTmVbO
-X-Gm-Gg: AZFdTZeAADVNweVtDEWbPk4Mwzuh2FtPmKxMA0TKkdlLWO52uOCKKIZgNBZ57ws3yGj
-	44XdGni1P7lXLI1hQhtANZ3rN/1EO5AH1QbcVdo+Ww7VYbfmtjGZQBGQtKJLrSKYjUIRbNwX1ht
-	xRkse4AQ0lWfGsG3DLvnMstNcsXZhJ4uTwOj7IURjYjUbRYvr1xgVXtEMkOiFNFJwax/Z88y3W0
-	34O0yf5Y+LjgKl89IGT6z0455vIE4xfvAQ31I6VxFy4uEkulOeBT7s41K/Dm4xEm+ujKfCd4jlB
-	N7cJEb230taLqZ7zKFvhYDahR0WwHqYk50krQOoZP9wpTfV8EiDjpxbwYXIJYDcrFJdbmHXxaQV
-	n4SJ3pHsDfZv1m8tY6oxuLHBijAWYj/RtE7phfVnC/FY5B3zNA17+Hfh+zz1XugQhK+kf/zwvAP
-	3GgeueJq0MzLewZ5XYjsmMbkR5jwoJ5jxxiDS0WRCMHrqex5AGqyFHLU7T7H/w9OABhOGTmRLCs
-	lcU+9NHP9daYhfkjwNFPLrzBsYfMJ06DnQtVNe4xZ859grjST48L0vqteLXe2zrL+NnTAQmxhqO
-	UgUBQ5gGO8akZOd0WDDrgHFlTWs9TrMKYYvFadP/JmoVCEjRae9JCNfAV1QwGrkLa2CgF30QWMh
-	DiwdRZM9BHZo=
-X-Received: by 2002:a05:6512:39c9:b0:5c3:abc3:305f with SMTP id 2adb3069b0e04-5c3b4a7199cmr1266664e87.9.1796884832130;
-        Wed, 09 Dec 2026 22:40:32 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b459630bsm1052120e87.15.2026.12.09.22.40.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 22:40:31 -0800 (PST)
-Message-ID: <328308de-a7f8-41db-8d02-ecaf137c5633@gmail.com>
-Date: Thu, 10 Dec 2026 08:40:30 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX37jkfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DEE1F0092B;
+	Thu, 10 Dec 2026 06:40:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796884829;
+	bh=Acll7W4Pj5/FF6Gmy93ZRQKchduErGeVC1cW8OSKi7w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AX37jkfMp+sKLCNfNaY6tV7nMn4NjzbXDiiKk96TTZJWMI/+Uti+E/sg0J1bLmUnl
+	 boM4W6NlvvLtyycq4PEnPrnvctxD/3tQ+pTsllp02rqy8sY7P3pxYX+8fTEL0zNT9d
+	 r1wz6IF06hMTBXrjmwvMtF7vjACulmCvzSIUs91AQuKv0JXarSAQICItagBVgAeHw5
+	 huk6SL1aUvpX77ylLuYSqTc0nVzJEk5BbtW4pOspvaDIYC11vd2uqdisgpdiSqSI7i
+	 cEi20oGh3ce3DvyWLCmj736uLrg3z4piQa7/ImH8j/p3LIxzci3NNolxd842r6OBfe
+	 d8yGwW8AFL7tA==
+Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit
+ to cover ERSPAN and keyed ip6gretap
+From: netdev-bot+sashiko@kernel.org
+To: littlesmilingcloud@gmail.com
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
+ willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
+ mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 06:40:28 +0000
+Message-ID: <179688482825.3148.4206522565918019949@kernel.org>
+In-Reply-To: <20261208033824.215908-6-littlesmilingcloud@gmail.com>
+References: <20261208033824.215908-6-littlesmilingcloud@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,171 +66,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-To: robertijtsma@gmail.com, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@intel.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
- <20261209-iio-tcs3430-v7-2-f38e5faac109@gmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261209-iio-tcs3430-v7-2-f38e5faac109@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 09/12/2026 20:52, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
-> 
-> Add an IIO driver for the ams OSRAM TCS3430 ambient light and CIE 1931
-> XYZ tristimulus color sensor (found at I2C address 0x39 on devices such
-> as the Microsoft Surface Pro X).
-> 
-> Unlike the older TAOS RGBC drivers (tcs3414, tcs3472) that use the 0x80
-> COMMAND-bit SMBus protocol and RGBC channels, and unlike the banked
-> MAZeT/JENCOLOR as73211 driver, the TCS3430 uses ams's direct-addressed
-> 0x80..0xdd register map and exposes Z, Y, IR1, and X tristimulus channels.
-> 
-> The driver exposes:
-> - Illuminance (photopic Y channel) with lux/count scale
-> - Modified intensity channels for CIE 1931 X, Y, Z, and IR1 with
->    per-channel (nW/m^2)/count scales derived from datasheet Figure 8
-> - Per-channel scale and shared integration time controls via the IIO GTS
->    helper across 1x/4x/16x/64x/128x gain and 50.04/100.08/200.16/400.32 ms
->    integration time settings
-> - Regulator management and system sleep suspend/resume support
-> 
-> Tested on Microsoft Surface Pro X SQ2 (SC8180X).
-> 
-> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-...
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-> +
-> +#define TCS3430_REG_ENABLE		0x80
-> +#define   TCS3430_ENABLE_PON		BIT(0)
-> +#define   TCS3430_ENABLE_AEN		BIT(1)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-By the way, I forgot to say that I don't think I have seen this kind of 
-indenting the masks related to a register before. I've often thought 
-what would be a good way to denote which defines are related to a given 
-register. Nice! I like this!
+- [Medium] This patch changes the selftest's exit-code contract, and the
+  commit message does not mention it.
+- [Low] The commit message body contains series-revision and review-round
+  material that will mean nothing in permanent git history: "passed on…
+- [Low] The IPv4 ERSPAN variant (tos_ttl=cos) configures the erspan
+  device with a fixed outer `tos 0x20 ttl 64` (setup(), lines 108-111).
+- [Low] check_cos() reads the capture with a plain command-substitution
+  assignment, `match=$(tcpdump -nr "$pcap" "${ip}[$offset] >> 5 = $cos"…
 
-> +#define TCS3430_REG_ATIME		0x81
-> +#define TCS3430_REG_CFG1		0x90
-> +#define   TCS3430_CFG1_AGAIN_MASK	GENMASK(1, 0)
-> +#define TCS3430_REG_ID			0x92
-> +#define   TCS3430_ID_MASK		GENMASK(7, 2)
-> +#define   TCS3430_ID_VAL		0xdc
-> +#define TCS3430_REG_CH0DATAL		0x94
-> +#define TCS3430_REG_CH1DATAL		0x96
-> +#define TCS3430_REG_CH2DATAL		0x98
-> +#define TCS3430_REG_CH3DATAL		0x9a
-> +#define TCS3430_REG_CH3DATAH		0x9b
-> +#define TCS3430_REG_CFG2		0x9f
-> +#define   TCS3430_CFG2_DEFAULT		0x04
-> +#define   TCS3430_CFG2_HGAIN		BIT(4)
-> +#define TCS3430_REG_CFG3		0xab
-> +#define   TCS3430_CFG3_DEFAULT		0x0c
-> +#define TCS3430_REG_INTENAB		0xdd
-> +
-> +#define TCS3430_DEFAULT_GAIN_SEL	2	/* 16x */
-> +#define TCS3430_DEFAULT_ATIME_SEL	71	/* 72 * 2.78 ms = 200.16 ms */
-> +
+--
 
-...
+selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
 
-> +};
-> +
-> +struct tcs3430_data {
-> +	struct regmap *regmap;
-> +	struct iio_gts gts[TCS3430_NUM_CHANS];
-> +	/* Protects device configuration across multi-register updates */
-> +	struct mutex lock;
-> +	/*
-> +	 * Current gain and integration time selectors. The regmap is not
-> +	 * cached,
+This commit extends l2_tos_ttl_inherit.sh to cover keyed ip6gretap and
+ERSPAN v1/v2 over IPv4 and IPv6. It checks outer TOS/TTL inheritance and
+the ERSPAN COS. It also rewrites the capture logic to build tcpdump
+filters from the headers in each case, and saves the packet to a pcap
+file for inspection.
 
-Oh, I missed this during my initial review! Obvious question is if the 
-cache was beneficial? Oh well, I suppose cache can be added later if needed.
+Link: https://lore.kernel.org/netdev/10c07f01-a7dc-452b-be1c-025a8ba28936@westermo.com/
 
-Thanks for adding this comment.
+> The existing 72 cases passed on the tested base (3a3cf3118f1f) and
+> with v8. On that base the new cases reported two inheritance failures
+> on keyed ip6gretap, four inheritance failures on ip6erspan, and four
+> COS failures for each outer family when the inner family differed. All
+> 28 new checks passed with v8. On net-next d61ae230f2f0, the
+> base passed 86/100 and the full v9 series passed 100/100.
 
-> +	u8 gain_sel;
-> +	u8 atime;
-> +};
-> +
+[Severity: Low]
 
-...
+This isn't a bug, but the v8 and v9 references won't mean anything once
+this is in git history. Could the version-specific test results go below
+the --- line or into the cover letter?
 
-> +
-> +static int tcs3430_apply_gain(struct tcs3430_data *data, u8 gain_sel)
+The changelog also doesn't say which kernel changes the new checks need
+in order to pass. These are the earlier patches in this series:
+
+  erspan: take the COS from the mirrored frame, not from the tunnel family
+  ip6_gre: classify the inner packet once on transmit
+  ip6_gre: use the inner protocol for ip6erspan xmit and the MTU floor
+
+Could those be named? Someone backporting only this selftest would then
+know why 14 of the 100 checks fail without them.
+
+> diff --git a/tools/testing/selftests/net/l2_tos_ttl_inherit.sh b/tools/testing/selftests/net/l2_tos_ttl_inherit.sh
+> index f11756e7df2f9..64afc91531153 100755
+> --- a/tools/testing/selftests/net/l2_tos_ttl_inherit.sh
+> +++ b/tools/testing/selftests/net/l2_tos_ttl_inherit.sh
+
+[ ... ]
+
+> @@ -104,6 +121,7 @@ setup() {
+>  	# Create netns NS0 and NS1 and connect them with a veth pair
+>  	ip netns add "${NS0}"
+>  	ip netns add "${NS1}"
+> +	ERR=1
+>  	ip link add name veth0 netns "${NS0}" type veth \
+>  		peer name veth1 netns "${NS1}"
+
+[ ... ]
+
+> @@ -111,53 +129,57 @@ setup() {
+
+[ ... ]
+
+> +	if ! error=$(add_tunnel "$NS0" tep0 "$kind" "$addr1" "$addr2" "$@" 2>&1); then
+> +		case "$type" in
+> +		gre-key|erspan1|erspan2)
+> +			case "$error" in
+> +			*"not supported"*|*"Unknown device type"*|*"is unknown"*)
+> +				skip_variant=true
+> +				printf '   SKIP │ %s\n' "$error"
+> +				return
+> +				;;
+> +			esac
+> +			;;
+> +		esac
+> +		echo "$error" >&2
+> +		exit 1
+>  	fi
+> +	add_tunnel "$NS1" tep1 "$kind" "$addr2" "$addr1" "$@"
+
+[Severity: Medium]
+
+Does this change the exit code when the environment lacks a needed
+driver?
+
+Before this patch, ERR=4 was set once at the top of the script and only
+overwritten after all the loops. A set -e abort in setup(), or a SIGINT
+through interrupted(), therefore exited with 4 (skip). setup() now sets
+ERR=1 right after ip netns add, so those same paths exit with 1 (fail).
+That includes Ctrl-C.
+
+The new skip handling after add_tunnel() only covers gre-key, erspan1
+and erspan2. For gre, vxlan and geneve, a "not supported" or "Unknown
+device type" error falls through to exit 1.
+
+The only module guard for the existing cases is in the main loop:
+
+	if ! modprobe "$type" 2>/dev/null; then
+
+For type=gre this loads gre.ko, the GRE demux (gre-y := gre_demux.o). It
+does not load ip_gre or ip6_gre.
+
+Take a kernel with CONFIG_NET_IPGRE_DEMUX but with CONFIG_NET_IPGRE=n or
+CONFIG_IPV6_GRE=n. Wouldn't gretap or ip6gretap creation fail here and
+exit 1, so that none of the later vxlan, geneve and ERSPAN cases run?
+
+The same seems to apply to a missing veth or 8021q driver, and to
+CONFIG_IPV6=n for the outer=6 address setup.
+tools/testing/selftests/net/config enables all of these, so standard
+netdev CI should not hit this. Partial-config kernels would.
+
+The final block also changes:
+
+	if $failed; then
+		ERR=1
+	elif $tested; then
+		ERR=0
+	else
+		ERR=4
+	fi
+
+A run where no case executed now reports skip instead of pass. That may
+be an improvement. Could the commit message mention these exit-code
+changes?
+
+[ ... ]
+
+> @@ -189,6 +211,91 @@ setup() {
+
+[ ... ]
+
+> +# Query the same captured request even when its COS differs from the expected one.
+> +check_cos()
 > +{
-> +	struct regmap *map = data->regmap;
-> +	int ret;
-> +
-> +	/* 128x is AGAIN = 64x plus HGAIN, which is only valid at AGAIN = 64x */
-> +	if (gain_sel == 4) {
-> +		ret = regmap_write(map, TCS3430_REG_CFG1,
-> +				   FIELD_PREP(TCS3430_CFG1_AGAIN_MASK, 3));
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = regmap_write(map, TCS3430_REG_CFG2,
-> +				   TCS3430_CFG2_DEFAULT | TCS3430_CFG2_HGAIN);
-> +		if (ret) {
-> +			if (data->gain_sel < 3)
-> +				regmap_write(map, TCS3430_REG_CFG1,
-> +					     FIELD_PREP(TCS3430_CFG1_AGAIN_MASK,
-> +							data->gain_sel));
-> +			return ret;
-> +		}
-> +	} else {
-> +		/* Clear HGAIN before AGAIN can drop below 64x */
-> +		ret = regmap_write(map, TCS3430_REG_CFG2, TCS3430_CFG2_DEFAULT);
-> +		if (ret)
-> +			return ret;
+> +	local outer=$1 ip=ip offset=30 cos match
+> +	if [ "$outer" = 6 ]; then
+> +		ip=ip6
+> +		offset=50
+> +	fi
+> +	# Outer IP (20 or 40), GRE with sequence (8), third ERSPAN byte.
+> +	# Try the expected value first; decode other values for the failure message.
+> +	for cos in 5 0 1 2 3 4 6 7; do
+> +		match=$(tcpdump -nr "$pcap" "${ip}[$offset] >> 5 = $cos" 2>/dev/null)
 
-nit: If this for some reason gets delayed to the next cycle, and if you 
-need to re-spin, please consider using the regmap_clear_bits() to make 
-this more obvious. (With no regmap cache it probably causes an extra 
-transaction on bus though. I still doubt setting gain is performance 
-critical? Unless there is something I don't see here - which is quite 
-often the case. :) )
+[Severity: Low]
 
-> +
-> +		ret = regmap_write(map, TCS3430_REG_CFG1,
-> +				   FIELD_PREP(TCS3430_CFG1_AGAIN_MASK, gain_sel));
-> +		if (ret) {
-> +			if (data->gain_sel == 4)
-> +				regmap_write(map, TCS3430_REG_CFG2,
-> +					     TCS3430_CFG2_DEFAULT |
-> +					     TCS3430_CFG2_HGAIN);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	data->gain_sel = gain_sel;
-> +
-> +	return 0;
-> +}
+Can a tcpdump read failure here abort the whole script?
 
-All in all, this driver looks very good to me.
+set -e is active, and check_cos() is called as a plain command. An
+assignment-only command takes the exit status of its command
+substitution. If tcpdump -r exits non-zero, the script exits with ERR=1
+from inside check_cos(). The table is left unfinished and the remaining
+cases don't run.
 
-Yours,
-	-- Matti
+The non-COS path in verify() reads the same capture through a pipeline:
+
+	out=$(tcpdump -n -v -r "$pcap" 2>/dev/null | head -n 1)
+
+There the exit status comes from head, so the same failure gives an
+empty result and a "FAIL" row. Should the two reads handle errors the
+same way, for example with match=$(...) || true?
+
+Whether this triggers depends on the environment. One case could be a
+confined tcpdump, such as an AppArmor profile that won't let it open the
+mktemp path. I could not confirm that from the tree.
+
+> +		if [ -n "$match" ]; then
+> +			if [ "$cos" = 5 ]; then
+
+[ ... ]
+
+> @@ -207,143 +314,34 @@ verify() {
+
+[ ... ]
+
+> +	if [ "$tos_ttl" = cos ]; then
+> +		check_cos "$outer"
+> +		return
+> +	fi
+
+[Severity: Low]
+
+setup() gives the IPv4 ERSPAN cos variant a fixed outer TOS. The aim is
+to tell an inner-derived COS apart from an outer-derived one:
+
+	if [ "$tos_ttl" = "cos" ]; then
+		# The COS must follow the inner DS field even with fixed outer TOS.
+		test_tos=0x20
+		test_ttl=64
+	fi
+
+This path returns right after check_cos(), so the captured outer header
+is never checked for TOS 0x20 and TTL 64. Suppose the fixed TOS were not
+applied and the outer TOS ended up as 0xb8. A COS taken from the outer
+header would then also be 5. Wouldn't check_cos() still print "COS 5 OK"?
+
+The new main loop also runs only one mode per outer family:
+
+		tos_ttl=inherit
+		[ "$outer" = 6 ] || tos_ttl=cos
+		skip_variant=false
+		for inner in 4 6; do
+
+As a result:
+
+  IPv4 ERSPAN outer TOS/TTL inheritance is never exercised.
+  IPv6 ERSPAN with a fixed tclass is never exercised.
+  In the IPv6 runs the outer TC equals the inner DS (0xb8), so the COS
+  check can't tell inner from outer there either.
+  None of the new types sends the ARP ('other') payload.
+
+This covers less than the header comment says. The comment has "Check
+outer TOS and TTL, and the COS in the ERSPAN header", and it keeps the
+existing lines about 'other'(ARP) payloads and forced outer fields.
+Could the cos variant also check the fixed outer fields, or could the
+header comment be narrowed?
+
+> +	out=$(tcpdump -n -v -r "$pcap" 2>/dev/null | head -n 1)
+
+[ ... ]
 
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208033824.215908-1-littlesmilingcloud%40gmail.com
