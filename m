@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901935;
-	b=SzPwlS9KN9eLHDD5Tvo1+qVgYt4jTd6yscpr9NSHvViuh3pQ/QjQboVVwHiyY6V4BPGG
-	 UeZKpaAa74DdorByCPwkscKQ77EvMhSlmwUfIClbZgd7CL3nUQCvnUqCRpHqeWWPVaola
-	 sspHMvf5yq6Sh9Ai+5boZw8dEwqeSxXvTaxUakyYxQ4X6FdRlZ6UVPb90D0yG4Jt64Mwz
-	 rjORN3oxGMcRxSgMJZTW2g2jrC6ZG7B42MxMAABQchUp0plYifR78tJVTE77VHIf1Bd+o
-	 to9uU5pK7gQGEOQpgAUa1Mgg4o+DQtiaiU9dcc893vmJANiF7XhBlaVSMMsHeWCMYtA==
+	t=1796901975;
+	b=gchlrrLmMZ+t8TPBaXFSt1u93sS2afnya6NyUMuEu7Iv+amYRZKwdYU1ffYMakewRZnL
+	 2+RoKraRjw14kof7GLQS3d2cafgCSMF7qp/LPaConjlcldY9m23gpTWVrmtZTbmsm2l26
+	 zTkBNHa+yleHGRFbwFNL11n9EcDvrtsIIs8Fmcn7MLO8nyD5hTduftTYBU+iKsFdF2uah
+	 /wgieLCiPbc8kYg24v853CWRrdkPC4MjRwm6QeMgm92BHYsffmsf+FoFgLM/fKIrrWM/l
+	 ePpm7g2d0xGIu99KdcpiJ79ZNguEQND0qyZekrpDEIucN6hJ7G4n4rJfmezbassoT6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901935;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u1VUZ+dnd4FpRx6Usvg5C3PXPrrI3Sn4DWbaY7WLW14=;
-	b=GmM5FgqGIGxMJUewbiPw70x4iCLTkSnAvd0g52bz2H89m25K3YJQ9V1Vf6hWzzHy7OK+
-	 vumTIX8dIt38T0gyzKUEa+V38qBDprdrP675SwcXGrpFeS3BQ1ufkAVuG7SB343ld9f0n
-	 lIobOz9EKE99liUGJMZ8Fn56J+vowY3R7TAJW8/0Vm9g+Lnea3j2ZFoR3fUZ1MVF9eraQ
-	 bBQVjt7AvAPN8ZaGNbEfvB4SpVDQta4syvTMwjqaODNyU01qZHWnV6gr2DGZg4jxn01u5
-	 osT4d28wgOcBY3MmGmv+5/WjvTVzNXSW6OT8aMHzDtOrVDCAniK5AERflra62YuYdlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4dVmgcqePnYXqHpkwSykvTH2t/Zpc5QOvOwOYLUwYgo=;
+	b=BrRQ/UoHLs6Vp1nJODT+H9In5mB9jhZkILEa7/UnArdCt9IAUWEHd/iZbJeMOthsUHSW
+	 yijuJrEKB87tCj8RrLwvb9eChNx+1/iR9slMO/WT9swjlqTXTtxAdbB7OWMfHNkPUIOeY
+	 f7UvJpLFydW6XDi/8ZBuE6LDgu7gc8RelEuOUqVyhHtyV5ue6AE53HsvyIomx7C+fQdme
+	 O8J4RkRW4hKPat7Xm9AFZQqh5uSYyRn991a6+G5jJHCuRaDQOnD7s0boJAtjEM0TN+Mm1
+	 +3GQucIWDs0B3CDRh0oHf4bo+1uK2v2i7rEjzNrjKyypMeivDluT0pQ6WytnMwvpSXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk7Yeemx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zN+FiQbM;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B59606A338;
-	Thu, 10 Dec 2026 11:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62F2606A334
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62F2606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk7Yeemx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A160E1F0092B;
-	Thu, 10 Dec 2026 11:25:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901935;
-	bh=u1VUZ+dnd4FpRx6Usvg5C3PXPrrI3Sn4DWbaY7WLW14=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fk7Yeemxs6QwCZlBGnCVMYl10WyOboVGd40USKJoT5hQ977Q3IGi1zD8Jr50dubBu
-	 Kg+yX+1O/XAlizk/St+0pcabmgaahxHr9Zkq69sq7BjK/q4UvyUOoOHLnjV4KzJ3jQ
-	 Q3Te8gsuLip6PQllnB1CZTWrvIJ8bXga5MVHu/05PHZWZNx8OSH2xIHG+i9IHzofco
-	 6ZWi5PJMUU5k6WuvLFiL3kkLtC57yQtpDEZYPtpGXioaSGNMrQvqmQ1u227PF9FiCv
-	 f53HzBRr8jpc0OjhrEgXW5uga0BjLfOb1sq1lCbSCwiUH3mutYTXDiEXv5FT00eAYZ
-	 5K2dSLGwLeDOA==
-Subject: Re: [PATCH net 2/2] selftests: net: add VLAN over macsec MTU test
-From: netdev-bot+sashiko@kernel.org
-To: xiaolinkui@126.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Thu, 10 Dec 2026 11:25:34 +0000
-Message-ID: <179690193419.3148.11564663219429742321@kernel.org>
-In-Reply-To: <20261207082050.1768398-3-xiaolinkui@126.com>
-References: <20261207082050.1768398-3-xiaolinkui@126.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zN+FiQbM
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso3892970eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:26:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796901974; x=1797506774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4dVmgcqePnYXqHpkwSykvTH2t/Zpc5QOvOwOYLUwYgo=;
+        b=zN+FiQbMlr6QOxFrbQG6wHxv39Kaqx3ZkNJpAklS2clpeSzFFBxN3f6jrenN/+bJhf
+         zRy7NthCSpRYIsfUY0/8tCcEygEpb3b6f+0/QVJs3Beem+iGxEs2+oQzW3Y1MiowElVA
+         nDkUWRCyuw3IETA5Hqg9XlPOogBjHSQN46tkd6ThIEJup3jXk4rwZ7yZZvQIt2zlXLX/
+         etgYRzczidm9wQukGY9oIulTRdHvAIuoDbzvo1Q2bG1czMsxYKw8ShGPwI6ZwN3Hz1eB
+         m+2Wu4xTkYfmSJ0OEp5cn2Du34TrI0if2+gsJdb2kON+yPCcSYb1SMzPBjUWxMpJttJS
+         iFEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901974; x=1797506774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4dVmgcqePnYXqHpkwSykvTH2t/Zpc5QOvOwOYLUwYgo=;
+        b=vmZdYqgHfPetpQZEU/mRsiQTnftb8LUvhjAJqnfMvt1IkL+JukAOxIaNXnNVmUlEyZ
+         Rv+edSucOmcMvf+837b6NgxhDrBh5Pbq5OxxxJtWuTwR60uxDhNdWTj3IsvvC7QV9rzx
+         r0kVvR5FJ3jwwwgvq4Yc290H6KflRo3fsYzjgWLusnZhLytDZ0WumMcW49Yh/BP722AH
+         GLB+VbRiavjtO95Kkkfb0gDHwnlIOLwiyXX0HSm0FdmW42LiJuIvpH/hO84EJg9OBStm
+         LM6cIfUYeX6bHdCxWAv6v/7XQcq11ydE18XWNmqIwKrPdpFlcqhm61PMesv8KPSw75h2
+         ZEug==
+X-Forwarded-Encrypted: i=1; AL+hErGaqZFVkll6xojhJhuMgWB1SlrZ1RE2DC/gwK+dsCktP7GknOlLiZo8xqIQRRB8vH2M1meFi2Radc7s5EM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgImv0/Qs3IaaLiXR1wEIAik+c915yUVDaZhszC5Oie2RBEKzh
+	U8nn8STnDg7xlqr4t/ZosDkZiraQiuttTfCw3PhEq23stqT9ClLmL4ja
+X-Gm-Gg: AZFdTZe2khcEfoPY+cTILWQqJslXLQq5Lw/q8LdLoZap1pZjzgRX1j1+4aFw5nlGvnH
+	PSQBE9ulGT6CrL1fW5kNAdFcvIdhi/+5bSjGG+eRW9j+XJUpnBZ5eEaqG1a/hizBB2++th0a2nZ
+	DFbxe020mAMJyVxI7p5i2L6m8QmfPRSG7U5EbFSlRyN3fonDnS/8pDH3slFfiPFnCCMePqL2bov
+	rxBS5mvyFF1UMCJ+C8PQ0Bt/bsHDI4AaDWXlDZEJx/eWdKEzfFZRzpjBgAob1k9qNpr4KkX0AO0
+	3jAhmR/FLiE+WOntoZrX/k0aoYL1UabrgLlGUqhuFGi4P1nLDuXgxUE8rvLK5YaU3Rnz2FTXbf8
+	5+E3baKVJzGLGQlagGarr2e/dY/DCovko2kGTSjSboJCwilcvXKKHilDSHuT1zLdRKrsna1HkH4
+	SkqSmG8vxFR1eajjRNxW2Cr2vfNDjdBcqum5KUgGly0feTo6ujoXzY+JhkJJ39CJaT8t31zozjG
+	LfU5g/Y1iJBZ69EDqMX5c6FyXRj1dRnLISX2ByGtnKGuFKOnNlFChHH98dhkOpRXukmFqBPWMZm
+	ilaKZ2TRffG/P80Tmk+GBoCEKrZk6r+KBaaIW2C2C8DBJcNtxrrzl+evJzAUkTiTyVsdRk5tEow
+	3m48xfYfn5HE8w0jwYtvN0PHY4smag8wt4wb6f4fiBdClksAJ
+X-Received: by 2002:a05:7301:618b:10b0:386:cef4:1ffc with SMTP id 5a478bee46e88-389bc56039dmr4758346eec.12.1796901973939;
+        Thu, 10 Dec 2026 03:26:13 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm16600683eec.0.2026.12.10.03.26.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:26:13 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	devicetree@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/3] phy: sun4i-usb: A733 USB PHY binding and OTG bus clock
+Date: Thu, 10 Dec 2026 08:25:54 -0300
+Message-ID: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,192 +108,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+The A733 PHY0 control registers are behind CLK_BUS_OTG. Alastair
+confirmed that accesses to those registers require the gate to be
+enabled. Following Rob's review [1], patch 1 requires a third "bus"
+clock for the A733 compatible. Patch 3 enables that clock for PHY0
+from phy_init to phy_exit.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+In v3 the A733 compatible kept the D1 fallback. Krzysztof asked [3]
+whether the device works correctly when bound by the D1 compatible. It
+doesn't reliably: the A733 shares the D1 register layout, but I saw
+intermittent USB1 enumeration failures with the D1 reset/SIDDQ order,
+and PHY0 needs the OTG bus gate to reach its control registers. v4
+drops the fallback. Patches 2 and 3 are unchanged from v3.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I tested USB1 on a Cubie A7Z using two lab kernel configurations,
+alternating six warm boots of each. The previous configuration was
+the stable lab kernel, which uses the D1 PHY setup with a local SIDDQ
+fix and local PHY tuning. It is not the v2 series as posted, so it
+isn't evidence about the unmodified D1 code. The new one used the A733
+configuration with the v3 driver changes, adapted to the lab kernel.
+The onboard AIC8800 enumerated at 480 Mbps in all 12 boots, and
+bus-otg remained disabled. No cold boots were performed.
 
-- [Medium] The fix in this series ("vlan: fix MTU propagation over
-  macsec") saturates the VLAN-over-macsec limit at 0 'to avoid the…
-- [Medium] mtu_shrink_below_vlan_hlen() relies on a fixed `sleep 0.5`
-  (line 99) for the deferred VLAN MTU work to run before its negative…
-- [Low] The commit message gets the unpatched behaviour wrong for the
-  first test case.
-- [Low] Neither test case checks that its setup actually happened before
-  asserting the result, so either can pass without exercising its…
+These tests used a lab-only DT, not the exact upstream DTSI. It has
+an additional pmu1_clk in the USB PHY node, which isn't in the upstream
+binding, local PHY tuning, and it still lists the D1 compatible after
+the A733 one. The driver matches the A733 entry either way, but the
+A733 compatible alone, as in this series, was not booted. With the
+required "bus" clock removed from the test DT, the PHY probe failed
+with -ENOENT, as expected. The USB1 EHCI and OHCI controllers stayed
+in devices_deferred because their PHY supplier never registered.
 
---
+PHY0 was not exercised on hardware. The PHY0 clock handling has
+been reviewed and compiled, but not tested on the board.
 
-selftests: net: add VLAN over macsec MTU test
+The binding passes dt_binding_check, and the driver builds with
+W=1 without warnings. The schema rejects the A733 compatible with the
+D1 fallback and the A733 without the "bus" clock, and the D1, A64,
+A100 and A523 forms still validate. Alastair's A733 USB DTSI [4]
+already uses the A733 compatible alone with the three clocks, and the
+A7Z and A7S DTBs built from it pass dtbs_check against the USB PHY
+binding.
 
-This adds vlan_macsec_mtu.sh, a selftest for VLAN-over-macsec MTU
-propagation, and registers it in TEST_PROGS. The first case shrinks the
-dummy lower device MTU and expects the VLAN MTU to be clamped to
-macsec_mtu - 4. The second case shrinks the macsec MTU below VLAN_HLEN and
-expects the VLAN MTU to stay unchanged.
+While reviewing the PHY0 clock lifetime, I found a pre-existing race
+between the detect work and phy_exit(). I sent a separate fix for it
+[2]. The patches apply in either order, but taking the detect work fix
+first avoids late register accesses after the OTG clock is disabled.
 
-> deferred work to run before checking the VLAN MTU is unchanged. Without
-> the fix the VLAN MTU is clamped to the macsec MTU, so both cases fail on
-> an unpatched kernel.
+Changes in v4:
+- Drop the D1 fallback from the A733 compatible, and explain in the
+  commit message why sharing the D1 register layout doesn't make the
+  two compatible (Krzysztof).
+- Patches 2 and 3 are unchanged.
 
-[Severity: Low]
-Is this accurate for the mtu_shrink case? With lower0 at 1400, macsec0
-drops to 1368. The unpatched vlan_dev_work() then calls
-netif_set_mtu(vlandev, 1368), and vlan_dev_change_mtu() rejects it because
-max_mtu becomes 1368 - VLAN_HLEN = 1364:
+v3: https://lore.kernel.org/r/20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com
+v2: https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
+[1] https://lore.kernel.org/r/20261207203810.GA3287559-robh@kernel.org
+[2] https://lore.kernel.org/r/20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com
+[3] https://lore.kernel.org/r/20261210-gleeful-cockatrice-from-sirius-cc326a@quoll
+[4] https://lore.kernel.org/r/20261130011623.3475209-6-alastair@d-silva.org
 
-net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
-	...
-	if (netif_reduces_vlan_mtu(real_dev))
-		max_mtu -= VLAN_HLEN;
-	if (max_mtu < new_mtu)
-		return -ERANGE;
-	...
-}
+Vinicius Pedrosa (3):
+  dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
+  phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
+  phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
 
-That error was ignored, so vlan10 stays at 1464. It is not clamped to the
-macsec MTU. Only mtu_shrink_below_vlan_hlen ends with the VLAN MTU equal to
-the macsec MTU: 2 - 4 wraps as unsigned, the check passes, and vlan10
-becomes 2.
+ .../phy/allwinner,sun50i-a64-usb-phy.yaml     | 24 ++++++++++
+ drivers/phy/allwinner/phy-sun4i-usb.c         | 46 +++++++++++++++++--
+ 2 files changed, 65 insertions(+), 5 deletions(-)
 
-The companion patch "vlan: fix MTU propagation over macsec" describes the
-first case as "macsec0 clamps to 1368, vlan10 stays at 1464 instead of
-1364", so the two commit messages disagree.
-
-Both cases do still fail on an unpatched kernel. Could the description of
-the first case be corrected?
-
-> diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-> new file mode 100755
-> index 0000000000000..9c0b66454f5ea
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-> @@ -0,0 +1,113 @@
-
-[ ... ]
-
-> +mtu_shrink_below_vlan_hlen()
-> +{
-> +	local overhead vlan_mtu before
-> +
-> +	RET=0
-> +	create_stack
-> +
-> +	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
-> +	# no room is left for the VLAN header and there is no meaningful
-> +	# clamp target, so the VLAN MTU must be left alone. Without the fix
-> +	# the limit subtraction underflows and the VLAN MTU is clamped to
-> +	# the macsec MTU instead.
-
-[Severity: Medium]
-The companion fix saturates the limit at 0 in vlan_device_event() and
-vlan_dev_work():
-
-	max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
-
-The other two places that compute the same limit still subtract without
-saturating. One is vlan_dev_change_mtu(), quoted above, which wraps to
-0xfffffffe when the macsec MTU is below 4. The other is vlan_newlink():
-
-net/8021q/vlan_netlink.c:vlan_newlink() {
-	...
-	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
-						     real_dev->mtu;
-	if (!tb[IFLA_MTU])
-		dev->mtu = max_mtu;
-	else if (dev->mtu > max_mtu)
-		return -EINVAL;
-	...
-}
-
-With macsec0 at MTU 2, wouldn't "ip link set vlan10 mtu 65535" succeed?
-dev_validate_mtu() only checks against the VLAN's own max_mtu of
-ETH_MAX_MTU.
-
-Similarly, creating a new VLAN on macsec0 without IFLA_MTU would store
-0xfffffffe in dev->mtu, and register_netdevice() does not re-check it.
-With IFLA_MTU, the dev->mtu > max_mtu check can never reject.
-
-The fix's commit message says vlan_newlink() and vlan_dev_change_mtu()
-already enforce this limit, and that the new code mirrors
-vlan_dev_change_mtu(). That does not seem to hold when the macsec MTU is
-below VLAN_HLEN.
-
-This test only exercises the notifier and deferred work path. It passes
-while the same wrap is still reachable through ip link set and ip link add
-on top of macsec0. Should those two sites be saturated as well, and should
-the test cover them?
-
-> +	before=$(mtu_get vlan10)
-> +	overhead=$((1500 - $(mtu_get macsec0)))
-> +	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
-> +
-> +	# The clamp runs in deferred work. Wait for the macsec MTU to reach
-> +	# the sub-VLAN_HLEN target so the VLAN work has been scheduled, then
-> +	# give it a moment to run before checking the VLAN MTU was left alone.
-> +	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-> +	sleep 0.5
-
-[Severity: Medium]
-Is sleep 0.5 enough to make this check reliable? The busywait on macsec0
-does not synchronize with the VLAN work.
-
-ip link set dev lower0 mtu runs under rtnl. macsec_notify() calls
-dev_set_mtu() on macsec0 synchronously, and vlan_device_event() only
-schedules the work:
-
-	netdev_work_sched(vlandev, VLAN_WORK_MTU);
-
-So macsec0 is already at 2 when ip returns, and the busywait succeeds on
-its first poll.
-
-The VLAN work then runs later from the single global netdev_work item
-queued by schedule_work(). netdev_work_proc() takes rtnl_lock through
-netdev_lock_ops_compat() before calling vlan_dev_work(). Under rtnl
-contention, such as net selftests running in parallel in CI, or with a
-busy system_wq on a debug kernel, this could take longer than 500 ms.
-
-The assertion is negative. An unpatched or regressed kernel whose work has
-not run yet would still read the old MTU and report OK.
-
-The commit message says the test "waits for the macsec MTU to settle and
-the deferred work to run", but nothing here waits for the deferred work.
-Can this case falsely pass on the kernel it is meant to catch?
-
-> +
-> +	vlan_mtu=$(mtu_get vlan10)
-> +
-> +	((vlan_mtu == before))
-> +	check_err $? "vlan10 mtu $vlan_mtu, expected unchanged $before"
-
-[Severity: Low]
-Can this pass without the sub-VLAN_HLEN state ever being reached? The exit
-status of ip -n "$NS" link set dev lower0 mtu $((overhead + 2)) is
-discarded, and so is the result of the busywait on macsec0.
-
-If macsec0 never reaches MTU 2, no clamp work runs and vlan10 keeps its
-MTU. After a busywait timeout, this would report OK even on an unpatched
-kernel.
-
-mtu_shrink() has a similar gap:
-
-	macsec_mtu=$(mtu_get macsec0)
-	expected=$((macsec_mtu - 4))
-
-If macsec0 did not shrink, expected is 1468 - 4 = 1464. That is vlan10's
-initial MTU, so the busywait succeeds immediately and the clamp is never
-tested.
-
-This does not trigger today: dummy and macsec both have a min_mtu of 0, and
-macsec_notify() updates macsec0 synchronously. Would it make sense to
-call check_err on these setup steps anyway?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207082050.1768398-1-xiaolinkui%40126.com
+base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
