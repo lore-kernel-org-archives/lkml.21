@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929251;
-	b=4Z2++LvBSK/Oebh/Si02PedT0mWFeHg4Sgp1eiELuImY4BAN1hKhb9oXuKSQtbFH/e3j
-	 51TNlhC+Xesz+aT0M96oH+Jsm9jE7JqgaviDL1i+ji7rgvvTp8h45io42hp2ruVF+1UCe
-	 6EkJmH5DlaADBdFQx/WlAnKjMEg7iXHkvXSXg17b9F4NekveCm3076jZBunEmhCJtS31G
-	 feiIi6WB9d4m7KijIXlAANDNtGIjcv4+chcgAcIxFF3oANJR2FT5u71F06VuVlqkGmzNV
-	 OJjLNy8KjDxIQKI33eRKKMIcp2NpUVSB4py+OP6O3u57+GPmIe8+WLdFnsv8ht69ezw==
+	t=1796929298;
+	b=VF2loY7mSO/Uyy/JxdHP8/ZrQx05gsYFER6B+WATYDxS3wZ3/+HxOcthvj2Jm7EyODPJ
+	 4Y2KLL6oGw9KEWSAzLJhilU5FB0q25pujhk86Gk6pTUKl0rAUxBDJug+rsK5sxT0DfDHT
+	 ToFzz5Zvf6p0dh6ZTvRAcLZwkxyVWzXMVspiwx9y0pZRzGDp1hKLi4zf+sgx9KL3JFUUC
+	 i/CS+kYeLwxC9/6AjqifkelVNh3vcxE5W9G3dEp35amMTDDPJlHintlcYIXX5pooN5RKw
+	 Op4cxLpB0SS90I/SVB1UeJo/Lb7Chzq9ZdQy4akomvrwjvCqtp6fx31sEBNdAocdJmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929251;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=PiIXDZJsrflf3R5mJqqr4nk8bwtNg8+c2MmF8o9e/Tk=;
-	b=v1BOUVx8VTWADqpNkTCHQTMUbbPlMoa1evZxM+l7z2G/fuJ0dPCCW67/y58HGqKMmPLH
-	 asrkZnaEhQasbKN1aDVlPeyGnZqSIlX41hQ1qFV4rjaGpAXxRrxZIYZUj0EPtIoh1r/2b
-	 qs6ah65VVIgCQ07S2XD3MD+yH618Z5ZMw+lYFxWC+HatpVYBUQVVO9TOKYY0GkByXliYa
-	 abev7/ON8c94zcqWHry4H0GfwXxBjS7KCeIU4vflEAju7/Dz8ZMfPWvdqDglKTjC24sdH
-	 ZuQxkuIFDEFbed1kCw/C1HrU2WNyKwlbLcavsKZo9OqB4qwcNb30NqOhDyvyYWP0BpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929298;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yud8t7zPy2WglVMJQ45bO5DqXuaawF1+wfZEivPoACo=;
+	b=nu6hNWm8cT/JVYqnpgo7SszqJ/bHXYatL8DNerpbYv8V6y+/vs/9kjNMQJPdPDFK14Qo
+	 hU+c2YPhmhh6H7xWUgtDwXkzPjlfA9SZbqFwXZwM6ZnNqXm5PlUA2Tj1NhS8Ygipc4efT
+	 kje+xEWxpt+kLG6I9dxn6pieviy9h6Z1T90UrqiDoaoU3KqDRiEvBZ+FJYM9b2DPtFQV2
+	 AJTy8AF1DsNr7KLL/GdWdpkdeQtcmQZvuu4rzww4OE7JiyLhXJouyUQby+HGLCKeaPtcE
+	 yGikZYskd8ayiXfpidWL7/q+eXIyWRYeejWLh8l2npt1G76kNnfJiJ1FGPX6dZE0oUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=CW3pFcZg;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etG1Cjos;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF369606A31A;
-	Thu, 10 Dec 2026 19:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF369606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E308C606A31A;
+	Thu, 10 Dec 2026 19:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=CW3pFcZg
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id CF8DEFCE37;
-	Thu, 10 Dec 2026 19:00:48 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id P1tki8DN5H72; Thu, 10 Dec 2026 19:00:46 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net BB7F7FCE11
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1796929246;
-	bh=PiIXDZJsrflf3R5mJqqr4nk8bwtNg8+c2MmF8o9e/Tk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CW3pFcZg4AWdmDVDQ3wodOT3JK/3OaMLsQOTebCcXk7yJc0ZdpH+0eP2GW7rElJYC
-	 ihOewQeuYfeVG2rkHAyNHgB9Y9pgx+ZpGebrOQqXmYmwBUS7klNhksIemdsJPpzGJC
-	 QyeivJfmr+VhyDT/Aq21CXTk18J+QxUevAdWIBaBYI1JACdQxKk5xozAG8pZyqpHb5
-	 YPhZwVfAVN481WyZpiwQSkEaY2qC76O1l6huYnoaAXxzO1iXf7N+OLR4Ns6rIErq0+
-	 Rd9ka/PyHBrb6cnNZfV3+pvcjEk2X6tQtFOijaDY578NQEQVhjL3Xq2+hggwuqwwbU
-	 /KF+y34jfaN8Q==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH 4/5] platform/x86: huawei-wmi: add hwmon fan speed sensors
-Date: Thu, 10 Dec 2026 21:57:40 +0300
-Message-ID: <20261210185741.22939-2-mfthesun@vivaldi.net>
-In-Reply-To: <20261210185741.22939-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
- <20261210185741.22939-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etG1Cjos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DAB31F0092B;
+	Thu, 10 Dec 2026 19:01:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929297;
+	bh=yud8t7zPy2WglVMJQ45bO5DqXuaawF1+wfZEivPoACo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=etG1CjosDPau0aZ4UvyjoA5mwtw6YdsF4OhHW/Giud3eHW+6k5AtC+718MYCEm5/y
+	 hiuA3GTYNnBQgTJgWcDHqQ9rOuM8Pn/hPTvmhuAq6y1xxAlRaqSwRX6sPc5rivxI1/
+	 Ninzf+sgpx137dBQL8hWAlWPW/hnUK0RGXru3xRt7jwHEiugRxZqTWwg/yJ3Bo/QTP
+	 XgF82c1pzlE8j9ltY1QO/AyoXpOD6qJTfTU6gnZ+CTNK0o7AcNgdi04/wp4isAg5ei
+	 tw77ytinWtwqNhws20+ITl4SX+DXGs54oIUDOc7N83FJlChjYNrN2SNLIGSC0zpqS+
+	 ccweGjHCqvl7A==
+Date: Thu, 10 Dec 2026 19:01:33 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: tglx@kernel.org, radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, p.zabel@pengutronix.de,
+	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+	danielt@kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Daniel Thompson <daniel@riscstar.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: interrupt-controller: introduce
+ toshiba,tc9564-msigen.yaml
+Message-ID: <20261210-amigo-deviant-aef5ed4216e6@spud>
+References: <20261209202354.2239914-1-elder@riscstar.com>
+ <20261209202354.2239914-2-elder@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,152 +60,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="srft6kdbS8lGXGaz"
+Content-Disposition: inline
+In-Reply-To: <20261209202354.2239914-2-elder@riscstar.com>
 
-On HONOR MagicBook laptops that expose the ACPI \GFNS method (such as
-MagicBook Pro 16 DRA-XX), fan speeds in RPM can be read via HWMI command
-0x0802 with the fan index in bits [23:16].
+--srft6kdbS8lGXGaz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Register a read-only hwmon device ("huawei_wmi") with fan1_input and
-fan2_input when \GFNS is present. Occasional torn EC reads above
-8000 RPM are retried once and otherwise reported as -EAGAIN.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+--srft6kdbS8lGXGaz
+Content-Type: application/pgp-signature; name=signature.asc
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/Kconfig      |  1 +
- drivers/platform/x86/huawei-wmi.c | 85 +++++++++++++++++++++++++++++++
- 2 files changed, 86 insertions(+)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 78e39cafe..4e563c4be 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -21,6 +21,7 @@ config HUAWEI_WMI
- 	depends on ACPI_BATTERY
- 	depends on ACPI_EC
- 	depends on ACPI_WMI
-+	depends on HWMON || HWMON = n
- 	depends on INPUT
- 	select INPUT_SPARSEKMAP
- 	select LEDS_CLASS
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 48db6e19b..20a3b8d1e 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -10,6 +10,7 @@
- #include <linux/debugfs.h>
- #include <linux/delay.h>
- #include <linux/dmi.h>
-+#include <linux/hwmon.h>
- #include <linux/input.h>
- #include <linux/input/sparse-keymap.h>
- #include <linux/leds.h>
-@@ -38,6 +39,7 @@ enum {
- 	BATTERY_THRESH_SET		= 0x00001003, /* \SBTT */
- 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
-+	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
- 	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
- 	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
-@@ -1093,6 +1095,88 @@ static void huawei_wmi_input_exit(struct device *dev, const char *guid)
- 	wmi_remove_notify_handler(guid);
- }
- 
-+/* hwmon fan sensors (\GFNS / 0x0802) */
-+
-+static int huawei_wmi_fan_read_rpm(int channel, long *val)
-+{
-+	u8 ret[0x100] = { 0 };
-+	u64 cmd = FAN_SPEED_GET | ((u64)channel << 16);
-+	int err, rpm;
-+
-+	err = huawei_wmi_cmd(cmd, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	rpm = ret[1] | (ret[2] << 8);
-+	if (rpm > 8000) {
-+		fsleep(5000);
-+		err = huawei_wmi_cmd(cmd, ret, sizeof(ret));
-+		if (err)
-+			return err;
-+
-+		rpm = ret[1] | (ret[2] << 8);
-+		if (rpm > 8000)
-+			return -EAGAIN;
-+	}
-+
-+	*val = rpm;
-+	return 0;
-+}
-+
-+static umode_t huawei_wmi_hwmon_is_visible(const void *drvdata,
-+					   enum hwmon_sensor_types type,
-+					   u32 attr, int channel)
-+{
-+	if (type == hwmon_fan && attr == hwmon_fan_input)
-+		return 0444;
-+
-+	return 0;
-+}
-+
-+static int huawei_wmi_hwmon_read(struct device *dev,
-+				 enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
-+{
-+	if (type == hwmon_fan && attr == hwmon_fan_input)
-+		return huawei_wmi_fan_read_rpm(channel, val);
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static const struct hwmon_ops huawei_wmi_hwmon_ops = {
-+	.is_visible = huawei_wmi_hwmon_is_visible,
-+	.read = huawei_wmi_hwmon_read,
-+};
-+
-+static const struct hwmon_channel_info * const huawei_wmi_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info huawei_wmi_hwmon_chip_info = {
-+	.ops = &huawei_wmi_hwmon_ops,
-+	.info = huawei_wmi_hwmon_info,
-+};
-+
-+static void huawei_wmi_hwmon_setup(struct device *dev)
-+{
-+	struct device *hwmon;
-+
-+	if (!IS_REACHABLE(CONFIG_HWMON))
-+		return;
-+
-+	if (!acpi_has_method(NULL, "\\GFNS"))
-+		return;
-+
-+	hwmon = devm_hwmon_device_register_with_info(dev, "huawei_wmi",
-+						     huawei_wmi,
-+						     &huawei_wmi_hwmon_chip_info,
-+						     NULL);
-+	if (IS_ERR(hwmon))
-+		dev_warn(dev, "Failed to register hwmon device: %ld\n",
-+			 PTR_ERR(hwmon));
-+}
-+
- /* Huawei driver */
- 
- static const struct wmi_device_id huawei_wmi_events_id_table[] = {
-@@ -1127,6 +1211,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 		huawei_wmi_leds_setup(&pdev->dev);
- 		huawei_wmi_fn_lock_setup(&pdev->dev);
- 		huawei_wmi_battery_setup(&pdev->dev);
-+		huawei_wmi_hwmon_setup(&pdev->dev);
- 		huawei_wmi_debugfs_setup(&pdev->dev);
- 	}
- 
--- 
-2.53.0
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr3DQAKCRB4tDGHoIJi
+0i46AP41shgEeWq0ajjw1Ub3FYHdhOkgbnzCnrm81TZxk9/7ogEA3FMbDhWhUjZw
+f6XGITq5IxG3mgS84QgI0qMJZisAxwk=
+=vOYK
+-----END PGP SIGNATURE-----
 
+--srft6kdbS8lGXGaz--
