@@ -1,80 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796887652;
-	b=4wD7OZOviuXEkm+1LEyEO+5uTOTmVjt8HH1dCPn6Mo0UynSeACpwtqVdc6sT1he+kAKV
-	 3fFhzfi/j3aA4I8HhWjXPSkv5Ga7eDOtDfZzNPlOgQXxTAFzZOpAg0+TWkfPTjbE6SfJL
-	 xKae/e5f6++XB0XPlCqXV9yMLUtsj6LWOxMDCfpwOZ1OeHlzNPDatB1Q4/FPsyfaFXeAi
-	 9W/tXEhVOrBA0xLMs5WMclxM7x4BaNSukBZkcP2sPb20SKBvZhalFSEWMcj296zCPM+6z
-	 lJVxhzPm6rzmlpNwwCllijqN8s5A/hFzNQnghpS8eGDRrWSawuCq18QZbUQysxYNsWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887652;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=TBFpwjWFoKRz+TTzAN4qpy+a/tJCnN0jpHQ6lCyJgZw=;
-	b=hJwxcxKLtm/ZF7NCIg+LMNV08/mMqv7WSyksmxHuL8Y3ByRo5b8EBULhYx+GoIPb7X1Q
-	 NwtrESP7/d14Z9BWi5+0GvCJwVsKws+I0iaIN4VoZhgtKCHIm1X6yGg5tmjirva274EBw
-	 /AweW67eh8jVM7XDNx5SrUbxoDI7w+Nh62wgb6635eOkGrfEoYDq3A4554o/4kN0u3g3J
-	 O/npCmHZsbkWD0pFfa+ORxBbPz/3KEpP/8ne+E6jBeqTvcKaMn56bY84fIJbrFd1W/yzX
-	 cGFhd1DCc9H0xrgI83bX3nrNHjX+8pgQFssqV66P7u1IP6MsN+Ga9xRnbDLbGakohaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T3Yo/BQ7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796887736;
+	b=Cz7DJWK0MqANRRcvlsh7dhDCeBalXJcDZAckRRlIk95lFz44SyOfifyGgGENFUjqeIaU
+	 4MQe5tuES4nkgrJqINg0syOvkOHQxPKc0iQF84dyTNwGhzTMMYYrv+SUR5nOjzU9srmgc
+	 aYhy8zXGnQbJvxCdUiWjPhd5hMjCbUtNKhvSIdC4WD3yz7xL9rf8nMAgoGe6Vb1MSB3oy
+	 Sll56Y38n+NrE4z1KWFFUHErzo6hbGeNPD2yu8KcseUwr8YLuBMtPmT1GGFiVCw+dEzPv
+	 vAJGYjqRkJq5cD1VE0Bkmc9FodLvQDTzJHZlcu53XhQgypUKbWcLxK0/ftQFFh4Vcyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887736;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=cSc3o1++Ry44+Wq908ndKNDeRDDCEqP10ebN0NgCDTw=;
+	b=tw69v77TWDxnslKRRb9kAWTIhnz6Tz33zWpVphdsrQ8AynlhwMchbtfWEbJChIdTzHfP
+	 4hcjbjCJGs7FVGHMorog/ORz+84VWmonPyJ8k6Io0DNHBOSfx5ZV2yjB3k9MHxPKLfcvL
+	 W1SggzNIDLEftnCzyoPRXcXL+LBpJpsyONJf8SdIbXMd8YhsAkYgbUcqdDJFz8OC1psbc
+	 8upvQwA8hZb+YbsamgtO7ZoliwXRhmFxhBsp0gSs4yk4WZO9yA35OVD4nDjhkdB1UAXpg
+	 KEyDt/K6zeQKSpnEhfc7nMnQewMZfjSgAJG9pRSViaPBFsGTXbd3GArrhlj3yIRT6hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZJB2AK67;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199D2606A327;
-	Thu, 10 Dec 2026 07:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF37606A325;
+	Thu, 10 Dec 2026 07:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF37606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3Yo/BQ7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796887651;
-	b=HlGl3zJ/mz7cITRDQLX8nxh/dEufAu6T8vZo7zdfWSEDrQtsddw1RjARkdxOhO0846wl
-	 s7cgI+Ud8GobKjYPjCNRCdX3yW3xNjVkps8Gvqs3KP6qlQArW0LpzXp3VRcZ8td9lPyhx
-	 2oJvAwdOGKF6pXfPBU9gvN3LiYyNQCY7wyUP7sMEZkI2ophLAQR5+8rKrGDUOLVmlyQiZ
-	 oq8u3/+PSa/C1LYTSkdvZP1f6x577qKtR1Xp3MYkLfrhV61ijeJzLsGG5GJJULKLxYks4
-	 q3l+d4qfhX4sGbI1x8s86q2UxUQBhukxsvx840tXNrpdRkkyYbQ/ZhaTwzrKZUyEVTw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796887651;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=TBFpwjWFoKRz+TTzAN4qpy+a/tJCnN0jpHQ6lCyJgZw=;
-	b=u2c7/aRO+/RSomTGO02DbMv6P5pfhMM7K2TtAOVTlkgcN5MHa+B1jU0b4rGTTyzZp4GM
-	 IpqPwXbdB4AR1IB4PX4uE1h8/vT/4suptGf3g8/gzyyhwdGDEGcLuUFN75vhZpcv9Ewvd
-	 nZ8aKabr28f7aD5oQvgKJFh4CuUsrpsmHRf620pd082ousj50z7oPqBMveuGBOYpY5/Tk
-	 alYPphaorWAZCT6TXv5QvfdLozOFyQScVnWu9PCdGNzOGw1Aw0Wi6Dy6qdLXiN+pffIeJ
-	 4oULtDza2uwMhi/H8Ds/p0qfEn3JQkjtN2tusNNW+Xy3E1n8fS+fBV8jcRUuiu0E3iQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 383B31F0092B;
-	Thu, 10 Dec 2026 07:27:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796887651;
-	bh=TBFpwjWFoKRz+TTzAN4qpy+a/tJCnN0jpHQ6lCyJgZw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=T3Yo/BQ75lXADSCl9NI9PsT78ORbRNFX8/UfFu3PJc8KBzCrmYELGTM8Iaes7bJGr
-	 QovSg6Inh1FXdsfgqE0F8RYOoRnS/WQxiPjTfWLDLwwKq21bIsPV1L/FBUwol8Jzd4
-	 OFT2HulWd0DumFugF5pVzieVhLaDDGC3PQKLY8UTXGBkuqV8629ij7YzXOO1D5RCEI
-	 3LXpBiXymlIrH4gXle9dXBltg0WqG5D8tLAW3t7BagMyUKtaHPviUDouiV7N0CA1le
-	 I3QSMxbrFB3Sv6iOrD6sNWacHcNUR63BgzDs2cKyY5fPRjPoW3kFp/nCCY05wdCO2c
-	 x158ud9SELqDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F08351E50;
-	Thu, 10 Dec 2026 07:27:30 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v3 0/3] ceph: don't let a mapped write overwrite other
- clients' writes
-Date: Thu, 10 Dec 2026 08:27:25 +0100
-Message-Id: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZJB2AK67
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796887737; x=1828423737;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=cSc3o1++Ry44+Wq908ndKNDeRDDCEqP10ebN0NgCDTw=;
+  b=ZJB2AK674l1Q2hrUtNL+IT+/mVo+wBQEZcoDuuSKH6OJTBHDdXoImbSx
+   Z7eosDUmceB2W9M6AWEKaBSBTFmDcMOtkYDcmXmHUYlaAY4A1UB9DlUXY
+   JgDX2SzwXHKPOq/u+9fvTMv5Pzz5QxHNKWoG8BBnssA/30X3Hy1/3jqzx
+   6ceggJ61GXqJrDUWCGuGwJTJ2aweb56eI3hmj2WSQ7PAArtY5rSun69jx
+   Q3EvuvIOiYLuMX1q++XxPmYzStBLiCR4yCM5DSWNdvAFmpDSOhMBwhJoU
+   abEZUUsg1DD2pDPDuE2Jqa2gfuPG8fLjJ4rlfeZle8XqieZJuG3NUKd3b
+   g==;
+X-CSE-ConnectionGUID: aaZer0osQB++dOMI/5J2kQ==
+X-CSE-MsgGUID: JzqycrLISdO6+GQTqojNMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5770556"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5770556"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 23:28:55 -0800
+X-CSE-ConnectionGUID: 6dL+ZjfhQKShTV6km+qb8g==
+X-CSE-MsgGUID: 5Y/g6ktmTC+jkh32HJSxnA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15304949"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa008.jf.intel.com with ESMTP; 09 Dec 2026 23:28:51 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id BF71F99; Thu, 10 Dec 2026 08:28:49 +0100 (CET)
+Date: Thu, 10 Dec 2026 08:28:49 +0100
+From: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
+To: Chunfeng Yun =?utf-8?B?KOS6keaYpeWzsCk=?= <Chunfeng.Yun@mediatek.com>
+Cc: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"westeri@kernel.org" <westeri@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"andreas.noever@gmail.com" <andreas.noever@gmail.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 04/14] thunderbolt: Encapsulate router device type
+ checks in switch.c
+Message-ID: <20261210072849.GO210128@black.igk.intel.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
+ <20261209060341.GA210128@black.igk.intel.com>
+ <bd64cbecfe17d1db8440445426681edc36fd9310.camel@mediatek.com>
+ <20261209083054.GJ210128@black.igk.intel.com>
+ <bc1ab802ab6ef1d9a6f394cc1f7c189d21dbcd3e.camel@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,124 +96,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNyw6CMBQFf4V0bQ1tebryP4yL9nKRGqGkxSoh/
- LstbtgYl5OcM7MQh1ajI6dkIRa9dtoMAcQhIdDJ4YZUN4EJT3nBeJpRwLGjfS9HOhhqPNqX1RN
- SlSnVNgx5A0DCebTY6vcmvly/7J7qjjBFW1x02k3GzlvZs7j7G/GMplRwUVS1ErXk9RkeszNHM
- D2JEc/3mvynhgcN5CWWlVJMNmyvWdf1A6i64cQVAQAA
-X-Change-ID: 20261204-ceph-mmap-no-overwrite-b4bbfd1e2dcc
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796887648; l=4933;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=d5nMvb6Nn0rf7pQEiEjdKjJgK/yohcwSJ8HxNSl2fXM=;
- b=dtTJGNFaYd4alYJYZ4yXedxM2o8zRqc2tiXzQLf1zGk3mJ/yDlFD+Ryo+YvXuFNMqtYmP29ah
- bixfXInZ531DT7iZM/M/T92ibTt0S8M68/PO95RQJYP3ZMFydu3nd79
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bc1ab802ab6ef1d9a6f394cc1f7c189d21dbcd3e.camel@mediatek.com>
 
-Alex pointed out in his review of "ceph: only check the caps of a clean
-file early after its last close" that a MAP_SHARED store on a client
-holding Fw but neither Fb nor Fc (the file in MIX) dirties the whole
-folio, so its writeback can overwrite a write another client has
-completed.  This happens without that patch as well; this series fixes
-it.
+On Thu, Dec 10, 2026 at 07:21:31AM +0000, Chunfeng Yun (云春峰) wrote:
+> On 三, 2026-12-09 at 09:30 +0100, mika.westerberg@linux.intel.com wrote:
+> > On Wed, Dec 09, 2026 at 08:11:52AM +0000, Chunfeng Yun (云春峰) wrote:
+> > > Hi,
+> > > 
+> > > On 三, 2026-12-09 at 07:03 +0100, Mika Westerberg wrote:
+> > > > > 
+> > > > > 
+> > > > > --- a/drivers/thunderbolt/switch.c
+> > > > > +++ b/drivers/thunderbolt/switch.c
+> > > > > @@ -2397,6 +2397,20 @@ const struct device_type tb_switch_type
+> > > > > = {
+> > > > >  	.pm = &tb_switch_pm_ops,
+> > > > >  };
+> > > > >  
+> > > > > +/**
+> > > > > + * tb_to_switch() - Return a router pointer from a device
+> > > > > + * @dev: Device to check
+> > > > > + *
+> > > > > + * Return: Pointer to &struct tb_switch if @dev is a router,
+> > > > > %NULL
+> > > > > otherwise.
+> > > > > + */
+> > > > > +struct tb_switch *tb_to_switch(const struct device *dev)
+> > > > 
+> > > > This should be without const because we return non-const pointer.
+> > > 
+> > > There is build warning when remove const:
+> > > 
+> > > switch.c: In function 'tb_switch_uevent':
+> > > switch.c:2331:45: warning: passing argument 1 of 'tb_to_switch'
+> > > discards 'const' qualifier from pointer target type [-Wdiscarded-
+> > > qualifiers]
+> > >  2331 |         struct tb_switch *sw = tb_to_switch(dev);
+> > >       |                                             ^~~
+> > > 
+> > > will leave it unchanged.
+> > 
+> > Or I would prefer to do the change and then in this single place use
+> > container_of_const()?
+> Seems itself also causes build warning:
+> 
+> drivers/thunderbolt/switch.c: In function 'tb_to_switch':
+> include/linux/container_of.h:36:42: warning: return discards 'const'
+> qualifier from pointer target type [-Wdiscarded-qualifiers]
+>    36 |                 const typeof(*(ptr)) *: ((const type
+> *)container_of(ptr, type, member)),\
+>       |                                        
+> ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> drivers/thunderbolt/switch.c:2416:24: note: in expansion of macro
+> 'container_of_const'
+>  2416 |                 return container_of_const(dev, struct
+> tb_switch, dev);
+>       |                        ^~~~~~~~~~~~~~~~~~
 
-Patch 1 fixes writepages going past wbc->nr_to_write, which the per
-object writeback of patch 3 made visible.  Patch 2 adds the CMPEXT OSD
-op to libceph.  Patch 3 keeps a copy of a folio dirtied that way, and
-writes back only the bytes this client changed: as WRITE ops of just
-the changed ranges when they are few, or else as whole runs of folios
-behind a CMPEXT of the copy, which falls back to the changed ranges
-when another client wrote there meanwhile.
-
-Testing, on a vstart cluster with three kernel mounts of one fs (A, B
-and C), on KASAN + lockdep and release kernels, no splats:
-- B stores through a shared mapping while C pwrite()s disjoint bytes of
-  the same pages: before, C's bytes were lost; now none are.
-- B and C store through shared mappings and A pwrite()s, each into its
-  own 64-byte stripes, for 30s: every byte is its owner's last write.
-- After B's own writeback, B's mapping shows what C wrote afterwards,
-  and B's next store does not undo it.
-- fsx with a second client holding the file open for writing.
-- Fault injection: busy folios, allocation failures, refused and lost
-  compares, a page pinned by O_DIRECT during writeback.
-
-Only a client storing through a mapping while the file is in MIX pays
-for it.
-
-Link to the patch Alex reviewed: https://patch.msgid.link/20261201-ceph-cap-idle-release-clean-only-v1-1-f4bb68a744db@clyso.com
-
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-Changes in v3:
-- New patch 1: stop writepages once nr_to_write is used up, which
-  ceph_process_folio_batch() broke; with per-object writeback one
-  flusher call otherwise wrote a whole 64 MiB mapping.
-- Patch 3, from Alex's review:
-  - a folio busy while kept folios are gathered is waited for after
-    those are sent, not skipped, so fdatasync() no longer returns with
-    it dirty;
-  - -ENOMEM (and -ERESTARTSYS) of the kept folios' writeback, which
-    redirties them, is returned from ->writepages, so a WB_SYNC_ALL
-    writeback retries them;
-  - clear ->base of a lazy I/O dirty range;
-  - a kept folio written back on its own is dropped from the page cache
-    without Fc too, and a write fault that wrote back a folio of an older
-    snap context faults the current data in again.
-- Patch 3: zero the kept copy where a punched hole or a truncate zeroes
-  the folio, or those zeros went over another client's later write.
-- Patch 3: take what a request wrote into the copy, so a folio whose
-  changes are all out is done even if another request failed, and a
-  retry resends only what is not out.
-- Patch 3: a page pinned by GUP (O_DIRECT read into the mapping) may be
-  written without the folio lock: the copy takes only what was sent,
-  and such a folio stays dirty with its copy until it is unpinned;
-  before, the DMA'd bytes were lost, or the folio went out whole.
-- Patch 3: gather kept folios across folio batches and objects (up to
-  4 MiB), the requests of all objects in flight at once: v2 wrote a
-  large mapping back about 20 times slower than without the patch, and
-  random stores over 64 objects are now 2.5 times faster than with one
-  object per round trip.
-- Patch 3: charge the kept copies to the memory cgroup.
-- Patch 3: a -ENOMEM in the write fault is VM_FAULT_OOM, not SIGBUS.
-- Link to v2: https://patch.msgid.link/20261205-ceph-mmap-no-overwrite-v2-0-c57e78bb1ad1@clyso.com
-
-Changes in v2:
-- Patch 2: move the diff run arrays of ceph_write_kept() off the stack,
-  into a scratch buffer embedded in the heap-allocated merge batch (or
-  allocated for a lone folio), fixing a -Wframe-larger-than warning on
-  32-bit arm (1456 -> 568 bytes with KASAN), reported by the kernel test
-  robot: https://lore.kernel.org/oe-kbuild-all/20261204215859.a5U1Zloy-lkp@intel.com/
-- Link to v1: https://patch.msgid.link/20261204-ceph-mmap-no-overwrite-v1-0-323689b39a29@clyso.com
-
----
-Xiubo Li (3):
-      ceph: stop writepages once nr_to_write is used up again
-      libceph: add the CMPEXT OSD op
-      ceph: don't let a mapped write overwrite other clients' writes
-
- fs/ceph/addr.c             | 1128 +++++++++++++++++++++++++++++++++++++++++---
- fs/ceph/file.c             |    1 +
- fs/ceph/inode.c            |    1 +
- fs/ceph/super.h            |    2 +
- include/linux/ceph/rados.h |    1 +
- net/ceph/osd_client.c      |   10 +-
- 6 files changed, 1088 insertions(+), 55 deletions(-)
----
-base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
-change-id: 20261204-ceph-mmap-no-overwrite-b4bbfd1e2dcc
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
-
+I mean do the container_of_const() in tb_switch_uevent(), don't call
+tb_to_switch_there() then make tb_to_switch() take non-const pointer. Make
+sense?
