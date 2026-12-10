@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796898593;
-	b=xgXGOrTysl3qvR+0v7n6LoGJsZ/D6md8V23bPOW0o7IKU85CGxuv7evHfK9XlleRyCyi
-	 zEiFJ9PXxaAeprY7Z3w4ZWWFDjTT6A76PYpe6fNoxVr4mqWcr2/2csfXv/TwXP9fVKrrh
-	 c+GadQc2wcBofsI8nGdWVLlwkHbWCj7JjNDDGXThWFgoqMzohW2+oaKpfy+F9BQv2cOqp
-	 aCMYUKieTvr2LzBwLoa34FpAhXfarJqlyqNkWukMj5MgQhrHNQJ7MsUYf+9dIShx8Vh/5
-	 yiSTzSDBO7rNTGhoGG7gUTj0Dr33mcSxJn8skYEpVyvUYkWNagMKl6v8U+x1zY36EHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898593;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796898623;
+	b=uGB0umoz0gAeQa3FSQiNiCFFIJPjqnr+EwnrO0Hqgbb8NVGTYvv305/CEBVKBf2Juqjc
+	 zmjFJ+X73I65VvbMtl4HUtbcVRWxK0e3zdmX51pIekOf4MAw75gsAUkLEgu0Kv6t6Yfv7
+	 p6VVDGYmXyZJSIbjHAFo1hFU8mp0YfWxDiAWooVGtSFOZCl1yUFPW5FsdNvocFm9fWe17
+	 woT8Qf2OhU41GV75KZwZc9VO0nB55JcN46v5HX5XfDACVwKTq4zadk2RlyqtxhXd0diLn
+	 dIhqg9r2RIvgLTwC9QKDFqn0rJ8h8fUJoy39Ogjy8epEgUZpEDFy8LzoRcrf30P/jmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
-	b=3vNMoVHkaF2lnN+X/nWylR1qAS9dU7viSdG78puxTPCnUZHhMGP4RgA+D8hzqe3w83pC
-	 X0EAGHjAAYFDW6UjLd3ym5msMegDG4K4bz7evHnII0hy6zX5feqyOO2IYoMgSCZ3aCd9n
-	 Re7X+QsT0R25KTVxsbU7WRpQJP8gFgnCsinLyCyX862Pm2OBBkS8vmod6n4QLuPmU9lFD
-	 8N/4XagutIXKi+PI5Y6+/c1CHUxLBEzhW38FfyWkqV2veGj8wxy4PYwc1FBjn0B7P/Cf0
-	 70VJCj0H6scZn8AnvZt76yurVF+dbl3VHuyoqisqpUO7DhF/vX92iKAugl6DH8pxU1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=x3pP77o4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.41
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mz3Pdr1GEFFDc5qlO7h7RSuYA9+5n3I+8Wp2pmAmcyE=;
+	b=BzFceeOo0eF71XoQI6BNn0nkf921Thwe4DCFfObFHDabC1D6Q5FIMIzPEKGaS1w8mDOo
+	 8EAZQJgLZWBLOlbw/x+u8TGlRQAoCOBk4Ec7nWErqnZkvg44Bnq2DVzmVh24uaSaZTIdD
+	 lSW7fqzv1MjRrW1eeVPS12768EUpFbIJCTVOnspA0yZnzJActhjTyHcriGX5h8qqBOoDu
+	 643c4J9NpiT9xooTn8yvfdLIs62uSdHZzp0VPnFBhK4YjTpdyYYsilK31IZxcufqHVcJx
+	 xolhpZIGXQNULu4fxU6LAnVkz9CsWvKDp0rkmj1iYtb2csQCZOwznmWjpov+DqnPD4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MOXWxM57;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05E8606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05E8606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816D1606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:30:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816D1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=x3pP77o4
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-99e1babd683so213476241.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:29:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796898591; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gl367hs2n618Z1R39i2ZoPL6+hdR7TWFnVhzFgXXIZi/1AG1KTDqG3EYLP2HnMlfYA
-         TRXJdq9FWZWdnbVSOdq3A8E69nN1+LPvtY3BPzu5BeQboRTwWgZvfSrw2UTjeTWMuhpe
-         UopvraOmlFUisYvK6K7tb5b+ZCJ0Tvvwy4eWtJVcNU2ikRDdUDqT1WoqzRAZWMDYDq0b
-         Uyb2JwAuReGFQgajwT9Kkbus5llGHz5DvM+jBw7BM2FdBVhL4qg2kDnoivbeDrqCNqrT
-         1/Z7lP6q9PdJuelXs8sZj6cYFulnXTxB3xAa7yhYB+Zp6M2h+JI9ZIVAI82eV7tZ3Nqk
-         2XLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
-        fh=XZyx89lyNCIrum4OUcZkgRInYSuy/sbTWWuKlE7cohU=;
-        b=b692Ta5ONBfTc69kkVNq1imT6tQH/+tlFbDM5Vyy9AjYD1xzp+FmhEWzkrGf1WuL5R
-         4SDWoZvq+49zonZSYizRUXASwihz9TiYjmqBqTr1cAypX0RCtDt1M9ovTproDibMYIbi
-         Bw4v1UYmGIzjmErtgmFIoIpiNqO2VKV3jP2URmIX2dpfG/qOuAL1R9oUS9qQsLMk8uqg
-         B9JsXSjNg3xtElBvp80HzpnO8LiTlhRyaZi4RPOVlDe/MY0NwHiDrv3XJKa1SDDYlQFg
-         Ub/E3+8fG8nv4rYSfiXwd1neK7nNSh/4g+saBS5M9KMBILX9TbYrwcPUlQ3AErvtqqIU
-         XTog==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MOXWxM57
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so12167425e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:30:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=scylladb.com; s=google; t=1796898591; x=1797503391; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796898621; x=1797503421; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
-        b=x3pP77o4rp6nATuPJQdrj9Z70r2F/ViYu9sKzGYTelPcV5zS5+mwVpN++oDeFo83Ir
-         lWYn0f1J+68UeUX10aPLBfOcPjzhnovtBpgAFH85bfMql0lEzef4QmvRn5b5Is4VW/JK
-         LmIjZhm5Hjb3T6fwN187utEPgZTamMysidfVA5hsZBMrcjsLncxj3mHgdHTNFIS4FmpL
-         zw5LzQTN7zx96+SRVLNnx7XiRvLcLn9hqqo6Hu3uFwWcf+GoHhc9I08N52sm2OrTD5hQ
-         xR146W2xYI6uq+kDT5AaiVumOynVXnxyNoyhoP+SXN0Bv+fzz+C49Yasku4K4nUv3AJX
-         I7Bg==
+        bh=mz3Pdr1GEFFDc5qlO7h7RSuYA9+5n3I+8Wp2pmAmcyE=;
+        b=MOXWxM57YoK1ZdAyhbBTfqwVcrAJa/ZnnMDj/i7VX0NbbnwI5WmefSquprYg21S1Q4
+         A655VU36gaY8zVaZPwdM5tw9lxwMgXm6V8qs8tTnlk4iVJCu9qJZ+JpA1u+hzTZmRXJ3
+         I6pIvoKJijLU96RIfHP/kDKqJBUyP9oiGvUWP8KQBwt+lBpdc3p3LE04ZyA3PtoSaLRP
+         2har5Hv/WMYqwNYLLrA14wVkkjKlQOIkS6RDrei2n5BiM3IEnNm5QsJSdSLWILZJQaQU
+         hAtXngAo+uyPq8CRyA7vwXSuuPUvOgLQ5BelIuccYUUi3mxmVSSZcIruISkkzStElm2j
+         YB7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898591; x=1797503391;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796898621; x=1797503421;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
-        b=eW9BmiLopIRzZGYe7kGZ5/HoTMykrrNo7DlVza2jJa4KVRgtt/bDGOAar3ug1RDRNc
-         SjKMgmWG8cvnWq96EOBl7/jg2An9YvCbrqRvdPlyOxjfS6zexKPHoxdi7Z/u/53FlTAv
-         lW9+7xnVBohtZ4jzWPuknfjQSviib779JsuUFJdZAvA/j0wYsAXrhUHh1Fqp5xmO58BE
-         aVm1MT3DZYa5yb4e3g+u5vfcDXhVRZXJfhIkAQHA/qqNgAB7WQ8xfkVXkoyAMhUTAlPl
-         QoivZGkcv73hVm2UcJdqoIYQlxC6iqWRlUNwXycWOQ2zRd08TB2O3Q9kFh52zs+bPO0j
-         bIXA==
-X-Forwarded-Encrypted: i=1; AL+hErHJoff+RAt+k5Lj+SsGxN8gvWIg06vqFs7VkG0abny22wkR6u6uY8xNQVMaMKORhWWNTr4H4MCnHYOxEYI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHm2m0ze48ytsRA0DbN/Wq5kZjvD+Hsz4IF5mpoWpFaAFJyeYdQ
-	eJusuWeK9QMFmHapPmwMfj+ZqViIRMFrIjYtFKO85PraYtsiu7F5EqFDEW8VPPnYP4aSFwvlZ73
-	NTIGCQEJ2I06/MFzdWwAuhbivB/fynfqcKvriw38gcw==
-X-Gm-Gg: AZFdTZeBiJWJ7oMl3wvSm3NmR+p/VdhEw5SNeYQ2RwIYfLhhP5Iw3ZSeQo4paOte67e
-	qnNMIxvnMSveUt9QK0kBowDNlGB2cncL7e/Xlq4WfcrRe3kZugCI5bKjq4UAZyTnhwcOUTlhv1f
-	TP4Z8RRhcNFuxxeyQcWoQ5K3ssC681VeGgBQjisalgcUzDlly3GjZqTaOG5h3GZzjKpSRNvXXXB
-	oSSlk1uIPmxNt2f7FfY5m1qRFyqw+8TpYuYp1yRtddP2HbVnqA7cLZeZ8vvh1322NwQskdMYcvh
-	m5to2q2cPle/9fO+nlZdVYnjlLpIxicoj5HIo/7VIY2Uik8P8YK0g588BisbABWMO8QIS42+J1C
-	uh/JMT7P/gJMmOXwMK6udTCJH/1hniMa83Dr14EXkggZQMxunsJixgSp+5QZj3JKrKB3OwnilQX
-	FjB44sw5HHFA==
-X-Received: by 2002:a05:6102:604c:b0:79e:373e:8216 with SMTP id
- ada2fe7eead31-7db488720cdmr2713409137.0.1796898591662; Thu, 10 Dec 2026
- 02:29:51 -0800 (PST)
+        bh=mz3Pdr1GEFFDc5qlO7h7RSuYA9+5n3I+8Wp2pmAmcyE=;
+        b=Y9D9jaSCu3nAqWqT6ryaAaqIi35upzXrDEf+e8nQA4PGAdTVztmu8tjTf/G/bnmJyB
+         OGyQef2BDVT6PpJKaPIew8us3zScF/GMKnKvPhUnq866l8ymzVHvFu8Q+XwBFvndyyxI
+         q893wVgQRBFzhPbJCkbSYadmtYzY0rmjEn3+tWGCg08clHLul6z7EaO/d8Kn1Q/yoKoF
+         KW6lDukTikuAfo466/t0HqoIFxYCOJBHGrVgzMMcefWDf+HaVZ5SZ3BKvYxYnf4rrQ52
+         W7RZGk0pZjKHAUiajxIOOcI6HbjtfcsUFxq+8JPCrK1mBIl3rDR0zb411LQFyn/Q2j8b
+         dvkA==
+X-Forwarded-Encrypted: i=1; AL+hErEx0nJtOZh6p+mM75uLCCvZKErWB5x9TNhSmgaK5D8uh56iA8ngB7urQINA2iRuWDKV1s1Bo4caRoRfeio=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9I/iQG9o05WRXmASXipH08ukzGsp+JFH5xHyf5VQq+LDMnFN6g
+	Ceu6pDEgp/TRdqDb2EoFPKj6tylqvTUESIcd4NcBPM2BBl3TzKxEd9J2
+X-Gm-Gg: AZFdTZeedwlJuBTKup9NGMYjfE2wICb2bUN5S2o736FC1wscA8RvW1NwcmRoAX2sMBS
+	cnEBsBCv5sXhjh4Kv+f0V0N6397GMbjZ53JDYi0E4hHTz+JGToYobG7vvr+ixJ+wwzxTi3GCWgU
+	ZpT8xFTFagY8gvBlm0eNzKm3N8c7lkjMbSNG1RJ5hz1WaSdbSkuPVreLwdhDmuUA50r3Ndw0sJv
+	FyzX2fikI3JnBNuDmIOcAccttOdfMCH2JBhySnmo0triR6DerNhYfkgNSLnn9jfU8HyVY9fHeNU
+	4wCHcAJBLlJreMDzGoC7ndFDEL8ORlP5L2Qxg9hty4HqxcnKwBRR5CeAU0tEQH7Ag+Nr0mdV7CM
+	9Sc6BaKceaeb4ryBCVAmhgdNqP12rBWLBmirINu/0Fis8Lk2vOH4jf5yOz3UcKZgnZM01sqhNvv
+	IxZ7HUq6dx92cra0a9p52qH6ShoUVSfjWT+3hfWhv5ju37qSrO7RDJ+BqFc58G39K6Aq+JAVv5g
+	Fd9msgfNwaa4kwzODdRf5GSTGa0KXjK9QQaOw8RN3c+S79mNVo9wEXvoAAegI78iVl0BQYScwfb
+	ygzXoQUrlhrpHrJl/GKlBTNwmV1VnVytN/XlXF8e9k3ePekFQ55dP1TTAN7RkmVoXyHMPPAkGom
+	PLwLR4N2C7Qs=
+X-Received: by 2002:a05:600c:1da9:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bc0ed27661mr105503585e9.23.1796898620850;
+        Thu, 10 Dec 2026 02:30:20 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a9041eesm36230825e9.0.2026.12.10.02.30.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:30:20 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:30:19 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: wen.yang@linux.dev
+Cc: Joel Granados <joel.granados@kernel.org>, Kees Cook <kees@kernel.org>,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6/6] scripts/coccinelle: add check for ctl_table context
+ in extra1/extra2
+Message-ID: <20261210103019.402fd306@pumpkin>
+In-Reply-To: <ec70e8d14112e603d61928db2b0c7a8c65290f72.1796838508.git.wen.yang@linux.dev>
+References: <cover.1796838508.git.wen.yang@linux.dev>
+	<ec70e8d14112e603d61928db2b0c7a8c65290f72.1796838508.git.wen.yang@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,72 +101,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
- <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com> <axoQRC56lORtFIO3@chrisdown.name>
-In-Reply-To: <axoQRC56lORtFIO3@chrisdown.name>
-From: Avi Kivity <avi@scylladb.com>
-Date: Thu, 10 Dec 2026 12:29:40 +0200
-X-Gm-Features: Aa3M54qN3Tstp3qRunNy1hl6Ou61XqeUkKQNvxdJGbYF_NbjylcLgylRjAhf9Zc
-Message-ID: <CAF950WKMTpNP7avSL5atBUHw5civm0erp=viMsQCAzRkpXMX0A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] kho: allow disabling KHO at runtime
-To: Chris Down <chris@chrisdown.name>
-Cc: linux-mm@kvack.org, kexec@lists.infradead.org, 
-	Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 4:36=E2=80=AFAM Chris Down <chris@chrisdown.name> w=
-rote:
->
-> Hi Avi,
->
-> This doesn't apply to the liveupdate tree, since 19640f652acd ("kho: use
-> acronym for KHO .c files") renamed kexec_handover.c to kho_core.c there.
-> Could you rebase for v3?
->
+On Thu, 10 Dec 2026 02:10:49 +0800
+wen.yang@linux.dev wrote:
 
-Rebased.
+> From: Wen Yang <wen.yang@linux.dev>
+> 
+> Add a context mode script that reports struct ctl_table users keeping
+> handler context in extra1 or extra2. It reports only forms that cannot
+> be a range limit:
 
-> Avi Kivity writes:
-> >+      for (i =3D 0; i < cnt; i++) {
-> >+              unsigned long start =3D PHYS_PFN(kho_bootmem[i].addr);
-> >+              unsigned long end =3D start + PHYS_PFN(kho_bootmem[i].siz=
-e);
-> >+
-> >+              release_cma_pageblocks(start, end);
-> >+      }
->
-> 13bc8f5913b1 ("kho: count bootmem in CmaTotal") in that tree adds bootmem
-> to totalcma_pages, so this needs to take it back out.
+Is there any need to commit this?
+Once your conversions are complete it won't be needed again.
 
+David
 
+> 
+>  - reads that yield a struct pointer or an index
+>  - writes of an identifier or of a call result
+>  - initializers of the form &array[i], in files that already read
+>    context, as an address in an initializer can also be a range limit
+> 
+> Reads that are passed on or stored in a void pointer, and writes of an
+> address, are not reported for the same reason.
+> 
+> Suggested-by: Joel Granados <joel.granados@kernel.org>
+> Signed-off-by: Wen Yang <wen.yang@linux.dev>
+> ---
+>  .../api/sysctl/sysctl_priv_context.cocci      | 117 ++++++++++++++++++
+>  1 file changed, 117 insertions(+)
+>  create mode 100644 scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
+> 
+> diff --git a/scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci b/scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
+> new file mode 100644
+> index 000000000000..6e3bd4dbcdde
+> --- /dev/null
+> +++ b/scripts/coccinelle/api/sysctl/sysctl_priv_context.cocci
+> @@ -0,0 +1,117 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/// Find struct ctl_table users that keep handler context in extra1/extra2
+> +/// instead of priv.  Context and range limits share these fields, so the
+> +/// reads and writes of one table must be converted together.
+> +///
+> +/// Only forms that cannot be a range limit are reported: reads that yield a
+> +/// struct pointer or an index, and writes of an identifier or a call result.
+> +/// Initializers are checked only in files that already read context, as an
+> +/// address in an initializer can also be a range limit.
+> +///
+> +// Confidence: Moderate
+> +// Options: --no-includes --include-headers
+> +// Keywords: sysctl, ctl_table, extra1, extra2, priv
+> +//
+> +// Usage: make coccicheck MODE=context COCCI=<absolute path of this script>
+> +
+> +virtual context
+> +
+> +@read_cast depends on context@
+> +const struct ctl_table *C;
+> +identifier S;
+> +@@
+> +
+> +(
+> +* (struct S *)C->extra1
+> +|
+> +* (struct S *)C->extra2
+> +|
+> +* (unsigned long)C->extra1
+> +|
+> +* (unsigned long)C->extra2
+> +)
+> +
+> +@read_decl depends on context@
+> +const struct ctl_table *C;
+> +identifier S, v;
+> +@@
+> +
+> +(
+> +* struct S *v = C->extra1;
+> +|
+> +* struct S *v = C->extra2;
+> +)
+> +
+> +@write_idx depends on context@
+> +expression E, i;
+> +identifier V !~ "^SYSCTL_";
+> +@@
+> +
+> +(
+> +* E[i].extra1 = V;
+> +|
+> +* E[i].extra2 = V;
+> +)
+> +
+> +@write_call depends on context@
+> +expression E, i;
+> +identifier fn;
+> +@@
+> +
+> +(
+> +* E[i].extra1 = fn(...);
+> +|
+> +* E[i].extra2 = fn(...);
+> +)
+> +
+> +@write_ptr depends on context@
+> +struct ctl_table *C;
+> +identifier V !~ "^SYSCTL_";
+> +@@
+> +
+> +(
+> +* C->extra1 = V;
+> +|
+> +* C->extra2 = V;
+> +)
+> +
+> +@write_val depends on context@
+> +struct ctl_table T;
+> +identifier V !~ "^SYSCTL_";
+> +@@
+> +
+> +(
+> +* T.extra1 = V;
+> +|
+> +* T.extra2 = V;
+> +)
+> +
+> +@init1 depends on read_cast || read_decl@
+> +identifier T;
+> +expression A, i;
+> +@@
+> +
+> +struct ctl_table T[] = {
+> +	...,
+> +	{
+> +		...,
+> +*		.extra1 = &A[i],
+> +		...
+> +	},
+> +	...
+> +};
+> +
+> +@init2 depends on read_cast || read_decl@
+> +identifier T;
+> +expression A, i;
+> +@@
+> +
+> +struct ctl_table T[] = {
+> +	...,
+> +	{
+> +		...,
+> +*		.extra2 = &A[i],
+> +		...
+> +	},
+> +	...
+> +};
 
->
-> >+      if (is_kho_boot()) {
-> >+              err =3D -EOPNOTSUPP;
-> >+              goto out_unlock;
-> >+      }
->
-> While KHO is on, kho_fill_kimage() gives every kexec_file_load() image
-> the KHO FDT, and kexec-tools uses kexec_file_load() by default. So after
-> any kexec reboot, this always fails.
->
-> d5c7c18635fc ("kho: count bootmem in zoneinfo's cma after a KHO kexec")
-> already fixes the zone->cma_pages part. It looks like skipping the chunks
-> that intersect a CMA area would cover the rest, no?
-
-
-Will be in v3.
-
->
-> Thanks,
->
-> Chris
