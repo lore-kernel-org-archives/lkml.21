@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871439;
-	b=o80BW/0/WznzUqZRx1Ik7LX0p5oaYtQlkG5PKlLNYyaiFGkHO8dmhJIgQ4N3Z8suBUAG
-	 oyhL+YosC9u+vlvD0dqSzj0jWEvk3bwgzERjreSv2ZqkEFluIy8m0JpVH48c31U0RdOo1
-	 qGYe9azhNZXUoL3jObEqa9A2RFX2Fzt5RsFmPk8Fp1OxQ1CMPOyDRUSPi7kE23sen2a2c
-	 wMWA2NiWWOnUhhE0PeLxKkFK/8J3cNRq76Xtogj9Yvd7nC6LXAeqg5xsLmawlr+szccUc
-	 46VWXzEAbQjz7TiEoUtDJIV+dYJ96SpgTBsYD0pK79m1qivNbEcvBcBVxJwalSxgeEw==
+	t=1796871543;
+	b=tbb07bsvmg707Yw8xAoIPPgvEfzeLhPR8L6SuINPK6Olu4VusjDUN4whRGjXwxAygGrK
+	 nj0gnElHprGn8Sb5A8PQSCBdSWOyMRZgVDNntnZ/lb5nAYjon8Zy8ib1XO9wJH5yZg+Kc
+	 XNi3drZ0Od2Bw3uDCoW49f3dKyMKSyrTWBJG7dcshohgIyd9R/SiRwtY7m5rSlv6UEev9
+	 cIhVgM8/hEFnV3lmJosmzLFMKVAHYCV8HwO/U+KUHrvVaiayvOhcHf6qd0GLQqQ7YKk2a
+	 wgIGbWY2WJ+mgiWsRveb80+EyLArTgUJTe9h96gOM2lbBL1QLSPJmox331O/n3NHspw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871439;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KlwP58Me0vOVi05Sewhj0nPpBzhFOYr9XmCvVDbmaEo=;
-	b=i2QRAmmfIRuDadz9dzbvfbraQ3OyjgxlwqWzOT04gn5QWB/hGaofL7A5J/+ZBmlET5rY
-	 mfqqOD9/7rCzlr8lGlD2yloU8+qP3jkrri7MAwOfuikdorZV5So3MukvdbZj03eJ9N1oq
-	 Rs7vC/rfB+5vzQNCmMTN2zE5ztdb0yeZBMYx1TiqkPCpvfCqW/sgFmmjmvoZC+5bwFvpo
-	 z3ylSbzoj17744AkoEM7uyHARYvu55kGqPtGV7IiPe3hMFM3ieCWomVoiSmA77TWiI04T
-	 zpNe9hd3cytgVkSVZ22TxaakGFg8JtcRvRzmua6AvnGhceX/anU4CAmvno8ILsTjktg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871543;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=I6cw2k1sKUp/mlKtsEtHM0zmRQpXqGbQZp0YUyNbqVk=;
+	b=huDQRYdoyosSUCrmGi5fHdYXXR/8H72cQ1vijiCbWXzg8REZGjDt575jKZkZhtcvja0n
+	 EiUQp1yvCvYCIWvXLtAIlz8kcxFghpUv3fEOiUbjo7WNWdOM0VGzvr1A6yjEDpbxhVc72
+	 sv7YM4S8eX+kYtu0P5PryYFapqZ6LRSF/Wp321/aZ1z6bqZ7a9tJpn3QXWFFVSJLQ7Wi5
+	 igBb7BrZZxjOIWjbTeKxVzhuwuj20ytiaezIUOARxbdg27UgF3TZgDboVeTMtiIkAj9cS
+	 07zBunCDnl84W+oJ8aBFJUv15nZewsxmE+3qo3cvESD69J4LVpcswp4yUgkNgQi3Vdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBaQEPBk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzbMleXe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D57606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A53606A31A;
+	Thu, 10 Dec 2026 02:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBaQEPBk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C541F00A04;
-	Thu, 10 Dec 2026 02:57:17 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzbMleXe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840CA1F0092B;
+	Thu, 10 Dec 2026 02:59:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871438;
-	bh=KlwP58Me0vOVi05Sewhj0nPpBzhFOYr9XmCvVDbmaEo=;
-	h=From:To:Cc:Subject:Date;
-	b=iBaQEPBkwkNrRTSLqf1n6WgGgalqENFUSCOCUvHWQpIL/NgaYiDZl6O/HDnlCYqhb
-	 pgbxH6ZbShk/juRlWCKxFJ5k5FX5rY+8ANlza9CpwcR/CSqXEj71dpD8JbaBblMUkt
-	 2qBdiCAbVmqVi9DsulKgk1Oivdzb/KnNTcIj+lLnJolowkbSFbQn5ydI5z5DiFcAG/
-	 AfOdu79ymcQg3sIholfht7S1c5YmOyghuoxA7QMC6oSI4PqPuOfyryLhi4Gve2rfxO
-	 bHHU3qrGG+i1fQcCFuXoqteqV7H2ARvQ8bj5Q6gZGYNXiYTIT8CUvjTK0iiOwk2qP9
-	 t9shd97BeQm3w==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>
-Subject: [PATCH] f2fs: drop obsolete f2fs_compress_aops
-Date: Thu, 10 Dec 2026 10:57:11 +0800
-Message-ID: <20261210025711.2901842-1-chao@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	s=k20260515; t=1796871543;
+	bh=I6cw2k1sKUp/mlKtsEtHM0zmRQpXqGbQZp0YUyNbqVk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=FzbMleXeMiPr+7ghRQXBWpOiZgGXxRr24UBGd675Yz8soJAL8LOxH1NJ2pBG7/Lp9
+	 NYhnMMnXBdKb7uiNJkH5Yj8JZUi1PvFdPss0Ntj8H/apALElmwj5MHpZSyU6NF3KjY
+	 tLOoO8gTxSIFWeq0zRuwxH0o3qg1ODeKldxs4+gjkBNswZYU0Td+lSYgNMjdrJUIt0
+	 v3QAUTO1n0/dq5PtnmGgqTYbckgS5Br9L3gQgGMvds+maSrA7eWs5/38AKaTRcNVfA
+	 uM1OMROb63U9zHAKw4dnxJz+QHB1VAVorI64QdbPzvh/IbKtQIo6iSAzY4iCA8n0Xx
+	 GBc7so3K++S3Q==
+Date: Thu, 10 Dec 2026 02:58:56 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: LeVraiArdox <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/5] HID: hid-sensor-hub: Fix pending buffer race and
+ unaligned access
+Message-ID: <20261210025856.719953d7@jic23-hlaptop>
+In-Reply-To: <20261209185634.144123-2-ardox@axos-project.com>
+References: <20261209185634.144123-1-ardox@axos-project.com>
+	<20261209185634.144123-2-ardox@axos-project.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,33 +63,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Chao Yu <chao@kernel.org>
+On Wed,  9 Dec 2026 19:56:30 +0100
+LeVraiArdox <ardox@axos-project.com> wrote:
 
-Commit 6a78d0488116 ("f2fs: cache: use compress cache") has dropped
-f2fs_compress_aops definition, let's remove obsolete declaration.
+> In sensor_hub_input_attr_get_raw_value(), hsdev->pending.raw_data and
+> hsdev->pending.raw_size are read and freed without holding data->lock,
+> racing against concurrent input reports in sensor_hub_raw_event().
+> Additionally, dereferencing raw_data directly as u16/s16/u32 assumes
+> natural alignment on a kmalloc'd byte stream.
 
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- fs/f2fs/inode.c | 4 ----
- 1 file changed, 4 deletions(-)
+That needs more information.  For example if the pointer is always to
+the start of a kmalloc'd data then ARCH_KMALLOC_MINALIGN sets the alignment
+and the smallest that is will be 8 bytes.  So how can it end up not
+aligned enough for the usage below?   
 
-diff --git a/fs/f2fs/inode.c b/fs/f2fs/inode.c
-index e69e76fc4db6..ec34da863202 100644
---- a/fs/f2fs/inode.c
-+++ b/fs/f2fs/inode.c
-@@ -21,10 +21,6 @@
- 
- #include <trace/events/f2fs.h>
- 
--#ifdef CONFIG_F2FS_FS_COMPRESSION
--extern const struct address_space_operations f2fs_compress_aops;
--#endif
--
- #define NUM_PREALLOC_EVICT_INODE_WORK 8
- 
- static struct kmem_cache *evict_inode_work_cache;
--- 
-2.49.0
+> 
+> Snapshot and clear the pending buffer pointers under data->lock before
+> freeing, protect pending.status clearing in
+> sensor_hub_input_attr_read_values(), and use get_unaligned_le16() /
+> get_unaligned_le32() to decode multi-byte values safely.
+> 
+> Signed-off-by: LeVraiArdox <ardox@axos-project.com>
+Srinivas already addressed one of them, but I'll add some general comments.
+
+1. Missing Fixes tags. 
+2. Two issues == two patches.
+
+
+> ---
+>  drivers/hid/hid-sensor-hub.c | 55 +++++++++++++++++++++++-------------
+>  1 file changed, 35 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index 6470a290e..1905c1dda 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -12,6 +12,7 @@
+>  #include <linux/list.h>
+>  #include <linux/hid-sensor-ids.h>
+>  #include <linux/hid-sensor-hub.h>
+> +#include <linux/unaligned.h>
+>  #include "hid-ids.h"
+>  
+>  #define HID_SENSOR_HUB_ENUM_QUIRK	0x01
+> @@ -335,7 +336,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
+>  		else if (cycles < 0)
+>  			ret = cycles;
+>  
+> +		spin_lock_irqsave(&data->lock, flags);
+>  		hsdev->pending.status = false;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+>  	}
+>  	mutex_unlock(hsdev->mutex_ptr);
+>  
+> @@ -375,29 +378,41 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
+>  	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
+>  	mutex_unlock(&data->mutex);
+>  	if (flag == SENSOR_HUB_SYNC) {
+> +		u8 *raw_buf;
+> +		int raw_sz;
+> +
+>  		wait_for_completion_interruptible_timeout(
+>  						&hsdev->pending.ready, HZ*5);
+> -		switch (hsdev->pending.raw_size) {
+> -		case 1:
+> -			if (is_signed)
+> -				ret_val = *(s8 *)hsdev->pending.raw_data;
+> -			else
+> -				ret_val = *(u8 *)hsdev->pending.raw_data;
+> -			break;
+> -		case 2:
+> -			if (is_signed)
+> -				ret_val = *(s16 *)hsdev->pending.raw_data;
+> -			else
+> -				ret_val = *(u16 *)hsdev->pending.raw_data;
+> -			break;
+> -		case 4:
+> -			ret_val = *(u32 *)hsdev->pending.raw_data;
+> -			break;
+> -		default:
+> -			ret_val = 0;
+> -		}
+> -		kfree(hsdev->pending.raw_data);
+> +		spin_lock_irqsave(&data->lock, flags);
+> +		raw_buf = hsdev->pending.raw_data;
+> +		raw_sz = hsdev->pending.raw_size;
+> +		hsdev->pending.raw_data = NULL;
+> +		hsdev->pending.raw_size = 0;
+>  		hsdev->pending.status = false;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> +
+> +		if (raw_buf) {
+> +			switch (raw_sz) {
+> +			case 1:
+> +				if (is_signed)
+> +					ret_val = *(s8 *)raw_buf;
+> +				else
+> +					ret_val = *(u8 *)raw_buf;
+> +				break;
+> +			case 2:
+> +				if (is_signed)
+> +					ret_val = (s16)get_unaligned_le16(raw_buf);
+> +				else
+> +					ret_val = get_unaligned_le16(raw_buf);
+> +				break;
+> +			case 4:
+> +				ret_val = get_unaligned_le32(raw_buf);
+> +				break;
+> +			default:
+> +				ret_val = 0;
+> +			}
+> +			kfree(raw_buf);
+> +		}
+>  	}
+>  	mutex_unlock(hsdev->mutex_ptr);
+>  
 
