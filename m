@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888980;
-	b=0ijWKS9HPs31nvdU/bsL3YxUcOBwpzYlo+AXZ2rA7ab4ckXvKInwgEr1zYmWXgmZ2vb6
-	 OLHBruMzNN+0SfOXIhDw/EPPwHVDuf9iveacmVoZdzkPE2Uk2JIyG9QrncfYH3DBq+IPw
-	 RKmSgJga5orO/8cyNwUnvD2TZZdXUg/xocXgA3ncwaDscXZL+fpg044qB6OgsFRfcfcf9
-	 4eecP4WvMZKGEB7F4qbHVveA9nAH61O8q3t92saeQvRv3iqXawceppKT7zwBw9xLG/76k
-	 mnvFNXZ8wcvIYEmxQkGFa/+5sceGJ0vdxFUC+SC+k+TmZDXUDkFAMRYRi+vt3E8ZM3A==
+	t=1796888976;
+	b=hfAj047XvZLfYUHgqgcUNU+PkcAnDy+vuGuXgVCGazaEFzgVTUI3vCjNwOIH9sD3H8UG
+	 KlxOyJVB5yW0KPaLqmuHCH1qzFcD3sPsaes02krn8beYNsz0yq6rpy+mV/1xB+eMXBbIN
+	 GdFvWph2nN11Qagx/Tdwy2gY8ffZL8GP7kXasGiYJ1I/XSOUDN/S8esXRO+oiIx9X3Oup
+	 LaOEYH2GdnUEyLWZay0xcfRV9zm+mI7mFu+YcvyJYNFe8ZwL4BJRSgadXoFlWSOjLYZpy
+	 s78F4V60pDVI49UOBHLyVvJNP7TgqQ8Eo7ifS7ecQXeKphDlE2LwawMmS+ICECePnyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0J3XS6v5techYkYfvWzKMCPxP+KivozAOHVsiKkN1LQ=;
-	b=ziVeFG1ztHrCgBCGOaWO17kMHDcj0a2qoIL1t7o5CU5U7+cPb+cRDTHrXuzZuQPFh9c5
-	 BL1LC5Kgg++thxtFKoKzyRMu0xBooVqOlI0w+A7RcH483LJmTHMl4Xx70kU+erQBKHfxH
-	 /3r6Og8Mr63ynW5taUVFpOyhT7YWIIwvOgkqSt+4Z3mKiXuT8evUVvIOC+yQBI9nzfBjS
-	 nv7hHnzRi14rgFcHSGOIoBuwkcOvlnKQRU21yblprxyjiGZ5xtaWrzjyMAh3MFvsXeTP6
-	 vhw9n8s01zO3Ws4FPRuy3BthC9f40zwCHtbDLk6tG3POEK/OMqO+svgstAZeWPZ7koA==
+	bh=m9pCIWeuleSW8ISVSlI+Nx3ZAde3WcRxrsLXQU8AwgE=;
+	b=nkvTGJ9wstTlfOgIXwPVfK0mv6VrDhS4R5TEU1dXMc2lOlQH2rlOK7Q9KznIS+a1KTmt
+	 kMfAtEzGM89xTx+MAhGg0a5J38pe0vVav9Mi/Jwq4Zlo1oF+0XBqm4nD6tZNYAu1Mcw9U
+	 3XB6mEfbM1NDggt+UjsQpsADPrm/dkqZD6f6UV6E11VEiEvXIvg590dNcXC9CjQXKWkSA
+	 zuYnTSpPdyXCw0LyCvmeZ0Zf6Vg0gwzOoR50LqEz1cdf6RORUZS7fETLrgPYoLDAHB/ZM
+	 Btg9wAi6iMWGI4lmKsgcSE9yI4cYn8PTmsgTxqUK0F2Oq4WRVX/46UACNiijC3exrMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+lCAYWm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gggtoYtH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678F460A2605;
-	Thu, 10 Dec 2026 07:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A5C60A3832;
+	Thu, 10 Dec 2026 07:49:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+lCAYWm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72E21F00A07;
-	Thu, 10 Dec 2026 07:49:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gggtoYtH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B91F00AD5;
+	Thu, 10 Dec 2026 07:49:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888980;
-	bh=0J3XS6v5techYkYfvWzKMCPxP+KivozAOHVsiKkN1LQ=;
+	s=k20260515; t=1796888976;
+	bh=m9pCIWeuleSW8ISVSlI+Nx3ZAde3WcRxrsLXQU8AwgE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q+lCAYWmAl4Vm+y1HiT86DJGjqiTSks+cyPGVGxZCN2PYHQsKt49YmallPpSb1d+s
-	 Kb7l1nW5uXwRAY1IzQ6awx7RlBRMn7ybLrP+Ypglq+jWK3ZN7lLPiggCHGsNT8EFHl
-	 f59KLFuL3jvcIRKs7XEULYp6HmEzpru8pKr5QAv7pSeS95T7kar8Mw8/+vXbRxuSeB
-	 Mdo5nu2ckKh9yZZwBEOwaCwtneK3zdB4TtyCbBji8wxhCpEFB1RqSwOSATY3poH/SL
-	 wZxvIkEIDCK36yNg5/r6AgO+zsUWlYx9K5Us+EECf8FY0xxO7i2p+bxgWyPxre2fTw
-	 K9zRRTH8GwlsA==
+	b=gggtoYtHX8+mBFoYqnjrQOAVCJKHK5lT23WJS12Yc/I7w1SEE9nhyTaB3J146X+Qs
+	 8KrAg6r6iMIM4KWk/TP0+9UfikF3r2RaFhzqs8vUBi7Nj4bs7N60F6dboksy97/IE3
+	 ToJW4FJU1wNarEROqD7uEC1MELezxKbYNU/b+ixXV/FLYzs9xZjRfCt6sBDEHlxW4k
+	 bfo42LAW2uGMjqDFQIr7NxTTQlyxb9gfmSYAaYFmxPgoUuh+bcJMfICbGZ7xtdNuoY
+	 iPm5bzHu8JDX4fRTKVjAiZJzNs4Lbb4xk+LaNobGLPWELgiJ3vgwy9tnVS45wsDA3+
+	 IgEel8aUTSKqg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 21/26] perf dso: Order dso__lock() before dso__data_open_lock
-Date: Wed,  9 Dec 2026 23:49:21 -0800
-Message-ID: <20261210074926.84472-22-namhyung@kernel.org>
+Subject: [PATCH v2 14/26] perf dso: Pass binary type to dso__data_read_offset()
+Date: Wed,  9 Dec 2026 23:49:14 -0800
+Message-ID: <20261210074926.84472-15-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,267 +67,299 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Previously, dso__data_open_lock was held while acquiring dso__lock(dso)
-in __open_dso(), open_dso(), and __dso__find_binary_type(), which
-prevented callers holding dso__lock(dso) from using the DSO data cache
-without risking a lock-order inversion.
-
-Resolve the filename and take a reference on dso__nsinfo(dso) under
-dso__lock(dso) after temporarily dropping dso__data_open_lock in
-try_to_open_dso(), then re-check entry->status and entry->fd after
-re-acquiring dso__data_open_lock before opening.  Also narrow
-dso__data_open_lock in __dso__find_binary_type() to only guard
-close_first_dso() on EMFILE retries, and guard the fallback NOT_FOUND
-write with dso__bintype_searched() so a concurrent lookup result is not
-overwritten.
+Add an enum dso_binary_type parameter to dso__data_read_offset() instead
+of assuming dso__find_binary_type(dso), and update existing callers to
+resolve and pass the binary type (after map__load() where applicable).
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/util/dso.c | 159 ++++++++++++++++++++++++++++--------------
- 1 file changed, 106 insertions(+), 53 deletions(-)
+ tools/perf/builtin-script.c        |  4 ++--
+ tools/perf/tests/code-reading.c    |  1 +
+ tools/perf/tests/dso-data.c        | 14 +++++++++-----
+ tools/perf/tests/namespaces.c      |  3 ++-
+ tools/perf/util/cs-etm.c           |  3 ++-
+ tools/perf/util/disasm.c           |  7 ++++---
+ tools/perf/util/dlfilter.c         |  4 +++-
+ tools/perf/util/dso.c              |  7 +++++--
+ tools/perf/util/dso.h              |  1 +
+ tools/perf/util/intel-pt.c         | 13 +++++++++----
+ tools/perf/util/thread.c           |  3 ++-
+ tools/perf/util/unwind-libunwind.c |  3 ++-
+ 12 files changed, 42 insertions(+), 21 deletions(-)
 
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 0cb78630fe2e1d59..6877a0621216a85b 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -1229,8 +1229,8 @@ static int grab_bb(u8 *buffer, u64 start, u64 end,
+ 	map__load(al.map);
+ 
+ 	offset = map__map_ip(al.map, start);
+-	len = dso__data_read_offset(dso, machine, offset, (u8 *)buffer,
+-				    end - start + MAXINSN);
++	len = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++				    offset, (u8 *)buffer, end - start + MAXINSN);
+ 
+ 	*is64bit = dso__is_64_bit(dso);
+ 	if (len <= 0)
+diff --git a/tools/perf/tests/code-reading.c b/tools/perf/tests/code-reading.c
+index 7b80c4ab691687b7..3dabc0b77d05e506 100644
+--- a/tools/perf/tests/code-reading.c
++++ b/tools/perf/tests/code-reading.c
+@@ -445,6 +445,7 @@ static int read_object_code(u64 addr, size_t len, u8 cpumode,
+ 
+ 	/* Read the object code using perf */
+ 	ret_len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
++					dso__find_binary_type(dso),
+ 					al.addr, buf1, len);
+ 	if (ret_len != len) {
+ 		pr_debug("dso__data_read_offset failed\n");
+diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
+index ad0fb5a904c36fa5..5f1f379abc144255 100644
+--- a/tools/perf/tests/dso-data.c
++++ b/tools/perf/tests/dso-data.c
+@@ -155,8 +155,9 @@ static int test__dso_data(struct test_suite *test __maybe_unused, int subtest __
+ 		u8 buf[10];
+ 
+ 		memset(buf, 0, 10);
+-		size = dso__data_read_offset(dso, &machine, data->offset,
+-				     buf, 10);
++		size = dso__data_read_offset(dso, &machine,
++					     dso__find_binary_type(dso),
++					     data->offset, buf, 10);
+ 
+ 		TEST_ASSERT_VAL("Wrong size", size == data->size);
+ 		TEST_ASSERT_VAL("Wrong data", !memcmp(buf, data->data, 10));
+@@ -174,8 +175,9 @@ static int test__dso_data(struct test_suite *test __maybe_unused, int subtest __
+ 		/* First iteration to fill caches, second one to read them. */
+ 		for (c = 0; c < 2; c++) {
+ 			memset(buf, 0, TEST_FILE_SIZE);
+-			size = dso__data_read_offset(dso, &machine, 10,
+-						     buf, TEST_FILE_SIZE);
++			size = dso__data_read_offset(dso, &machine,
++						     dso__find_binary_type(dso),
++						     10, buf, TEST_FILE_SIZE);
+ 
+ 			TEST_ASSERT_VAL("Wrong size",
+ 				size == (TEST_FILE_SIZE - 10));
+@@ -291,7 +293,9 @@ static int test__dso_data_cache(struct test_suite *test __maybe_unused, int subt
+ 			u8 buf[BUFSIZE];
+ 			ssize_t n;
+ 
+-			n = dso__data_read_offset(dso, &machine, 0, buf, BUFSIZE);
++			n = dso__data_read_offset(dso, &machine,
++						  dso__find_binary_type(dso),
++						  0, buf, BUFSIZE);
+ 			TEST_ASSERT_VAL("failed to read dso", n == BUFSIZE);
+ 		}
+ 	}
+diff --git a/tools/perf/tests/namespaces.c b/tools/perf/tests/namespaces.c
+index 48ad2f836b361f03..63feb661366f3e92 100644
+--- a/tools/perf/tests/namespaces.c
++++ b/tools/perf/tests/namespaces.c
+@@ -1004,7 +1004,8 @@ static int run_mountns_and_chroot_tests(void)
+ 	dso__set_binary_type(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
+ 	dso__set_bintype_searched(dso);
+ #endif
+-	if (dso__data_read_offset(dso, &machine, 0, magic, sizeof(magic)) != sizeof(magic) ||
++	if (dso__data_read_offset(dso, &machine, dso__find_binary_type(dso),
++				  0, magic, sizeof(magic)) != sizeof(magic) ||
+ 	    memcmp(magic, "\x7f" "ELF", 4) != 0) {
+ 		pr_debug("failed to read ELF header from binary inside mountns\n");
+ 		dso__data_close(dso);
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index ebe69e107777236b..1b95f895c73a9bd2 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -1206,7 +1206,8 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
+ 	map__load(al.map);
+ 
+ 	len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
+-				    offset, buffer, size);
++				    dso__find_binary_type(dso), offset,
++				    buffer, size);
+ 
+ 	if (len <= 0) {
+ 		ui__warning_once("CS ETM Trace: Missing DSO. Use 'perf archive' or debuginfod to export data from the traced system.\n"
+diff --git a/tools/perf/util/disasm.c b/tools/perf/util/disasm.c
+index 724e819f93201b74..11ef130f808431fb 100644
+--- a/tools/perf/util/disasm.c
++++ b/tools/perf/util/disasm.c
+@@ -1215,7 +1215,8 @@ int symbol__strerror_disassemble(struct map_symbol *ms, int errnum, char *buf, s
+ }
+ 
+ static int symbol__disassemble_raw(char *filename, struct symbol *sym,
+-					struct annotate_args *args)
++				   enum dso_binary_type dbt,
++				   struct annotate_args *args)
+ {
+ 	struct annotation *notes = symbol__annotation(sym);
+ 	struct map *map = args->ms->map;
+@@ -1240,7 +1241,7 @@ static int symbol__disassemble_raw(char *filename, struct symbol *sym,
+ 	if (buf == NULL)
+ 		goto err;
+ 
+-	count = dso__data_read_offset(dso, NULL, sym->start, buf, len);
++	count = dso__data_read_offset(dso, NULL, dbt, sym->start, buf, len);
+ 
+ 	line = (u32 *)buf;
+ 
+@@ -1586,7 +1587,7 @@ int symbol__disassemble(struct symbol *sym, struct annotate_args *args)
+ 		extern const char *sort_order;
+ 
+ 		if (sort_order && !strstr(sort_order, "sym")) {
+-			err = symbol__disassemble_raw(symfs_filename, sym, args);
++			err = symbol__disassemble_raw(symfs_filename, sym, dbt, args);
+ 			if (err == 0)
+ 				goto out_remove_tmp;
+ 
+diff --git a/tools/perf/util/dlfilter.c b/tools/perf/util/dlfilter.c
+index 7e179d1d84d78358..c702b28377ec7f0e 100644
+--- a/tools/perf/util/dlfilter.c
++++ b/tools/perf/util/dlfilter.c
+@@ -285,12 +285,14 @@ static struct perf_event_attr *dlfilter__attr(void *ctx)
+ 
+ static __s32 code_read(__u64 ip, struct map *map, struct machine *machine, void *buf, __u32 len)
+ {
++	struct dso *dso = map__dso(map);
+ 	u64 offset = map__map_ip(map, ip);
+ 
+ 	if (ip + len >= map__end(map))
+ 		len = map__end(map) - ip;
+ 
+-	return dso__data_read_offset(map__dso(map), machine, offset, buf, len);
++	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++				     offset, buf, len);
+ }
+ 
+ static __s32 dlfilter__object_code(void *ctx, __u64 ip, void *buf, __u32 len)
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 5aa9c99cf8260244..0cc20f9dbba2994c 100644
+index 99efe5e2a45ee1db..3994a8d360a001a8 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -694,8 +694,9 @@ static char *__dso__get_filename(struct dso *dso, const char *root_dir,
- 			/*
- 			 * Use a standard errno value, not the negative custom
- 			 * DSO_LOAD_ERRNO stored in dso__load_errno(dso):
--			 * __open_dso() computes fd = -errno, so a negative
--			 * errno produces a positive fd that looks valid.
-+			 * dso__prepare_open_locked() computes err = -errno, so
-+			 * a negative errno produces a positive fd that looks
-+			 * valid.
- 			 */
- 			errno = EIO;
- 			goto out;
-@@ -742,59 +743,82 @@ void dso__put_filename(struct dso *dso __maybe_unused, char *filename, bool deco
- 	free(filename);
+@@ -1659,6 +1659,7 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+  * dso__data_read_offset - Read data from dso file offset
+  * @dso: dso object
+  * @machine: machine object
++ * @type: binary type of DSO data file
+  * @offset: file offset
+  * @data: buffer to store data
+  * @size: size of the @data buffer
+@@ -1667,9 +1668,10 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
+  * dso data file and use cached_read to get the data.
+  */
+ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
++			      enum dso_binary_type type,
+ 			      u64 offset, u8 *data, ssize_t size)
+ {
+-	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
++	return data_read_write_offset(dso, machine, type,
+ 				      offset, data, size, true);
  }
  
--static int __open_dso(struct dso *dso, struct machine *machine,
--		      enum dso_binary_type type)
--	__must_hold(&dso__data_open_lock)
--{
--	int fd = -EINVAL;
-+struct dso_open_path {
- 	char *name;
--	bool decomp = false;
-+	struct nsinfo *nsi;
-+	bool decomp;
-+	int err;
-+};
+@@ -1833,7 +1835,8 @@ ssize_t dso__data_read_addr(struct dso *dso, struct map *map,
+ {
+ 	u64 offset = map__map_ip(map, addr);
  
--	mutex_lock(dso__lock(dso));
-+static void dso__prepare_open_locked(struct dso *dso, struct machine *machine,
-+				     enum dso_binary_type type,
-+				     struct dso_open_path *path)
-+	__must_hold(dso__lock(dso))
-+{
-+	struct nscookie nsc;
-+	bool nsenter = dso_binary_type__needs_ns(type);
- 
-+	path->nsi = nsenter ? nsinfo__get(dso__nsinfo(dso)) : NULL;
-+	path->decomp = false;
-+	path->err = 0;
-+
-+	if (path->nsi)
-+		nsinfo__mountns_enter(path->nsi, &nsc);
- 	errno = 0;
--	name = dso__get_filename(dso, machine ? machine->root_dir : "", &decomp,
--				 type);
--	if (name) {
--		fd = do_open(name);
--	} else {
--		if (errno == 0)
--			errno = ENOENT;
--		fd = -errno;
--	}
-+	path->name = dso__get_filename(dso, machine ? machine->root_dir : "",
-+				       &path->decomp, type);
-+	if (!path->name)
-+		path->err = errno ? -errno : -ENOENT;
-+	if (path->nsi)
-+		nsinfo__mountns_exit(&nsc);
-+}
- 
--	dso__put_filename(dso, name, decomp);
--	mutex_unlock(dso__lock(dso));
--	return fd;
-+static void cleanup_open_path(struct dso *dso, struct dso_open_path *path)
-+{
-+	struct nscookie nsc;
-+	bool nsenter = path->decomp && path->nsi != NULL;
-+
-+	if (nsenter)
-+		nsinfo__mountns_enter(path->nsi, &nsc);
-+	dso__put_filename(dso, path->name, path->decomp);
-+	if (nsenter)
-+		nsinfo__mountns_exit(&nsc);
-+	nsinfo__zput(path->nsi);
-+	path->name = NULL;
-+	path->decomp = false;
+-	return dso__data_read_offset(dso, machine, offset, data, size);
++	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++				     offset, data, size);
  }
- 
- static void check_data_close(struct dso_data_entry *keep);
  
  /**
-- * open_dso - Open DSO data file
-+ * open_dso_path - Open DSO data file from a resolved path
-  * @dso: dso object
-- * @machine: machine object
-  * @entry: DSO data entry for the target binary type
-+ * @path: pre-resolved filename and mount namespace snapshot
-  *
-- * Open @dso's data file descriptor and updates
-+ * Open @dso's data file descriptor and update the
-  * list/count of open DSO objects.
-  */
--static int open_dso(struct dso *dso, struct machine *machine,
--		    struct dso_data_entry *entry)
-+static int open_dso_path(struct dso *dso, struct dso_data_entry *entry,
-+			 struct dso_open_path *path)
- 	__must_hold(&dso__data_open_lock)
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 3ea5a681748827d1..cd7055cb65aab958 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -947,6 +947,7 @@ void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 siz
+ off_t dso__data_size(struct dso *dso, struct machine *machine,
+ 		     enum dso_binary_type type);
+ ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
++			      enum dso_binary_type type,
+ 			      u64 offset, u8 *data, ssize_t size);
+ uint16_t dso__read_e_machine_endian(struct dso *optional_dso, int fd, uint32_t *e_flags,
+ 				    bool *is_big_endian);
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index 3791ce5ec23dc464..a7da72f79563786f 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -730,12 +730,14 @@ static inline bool intel_pt_jmp_16(struct intel_pt_insn *intel_pt_insn)
+ #define PTWRITE_MAGIC		"\x0f\x0bperf,ptwrite  "
+ #define PTWRITE_MAGIC_LEN	16
+ 
+-static bool intel_pt_emulated_ptwrite(struct dso *dso, struct machine *machine, u64 offset)
++static bool intel_pt_emulated_ptwrite(struct dso *dso, struct machine *machine,
++				      enum dso_binary_type type, u64 offset)
  {
--	int fd;
- 	struct nscookie nsc;
--	bool nsenter = dso_binary_type__needs_ns(entry->type);
-+	bool nsenter = path->nsi != NULL;
-+	int fd;
+ 	unsigned char buf[PTWRITE_MAGIC_LEN];
+ 	ssize_t len;
  
--	if (nsenter) {
--		mutex_lock(dso__lock(dso));
--		nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
--		mutex_unlock(dso__lock(dso));
--	}
--	fd = __open_dso(dso, machine, entry->type);
-+	if (nsenter)
-+		nsinfo__mountns_enter(path->nsi, &nsc);
-+	if (path->name)
-+		fd = do_open(path->name);
-+	else
-+		fd = path->err;
-+	dso__put_filename(dso, path->name, path->decomp);
- 	if (nsenter)
- 		nsinfo__mountns_exit(&nsc);
-+	nsinfo__zput(path->nsi);
-+	path->name = NULL;
-+	path->decomp = false;
+-	len = dso__data_read_offset(dso, machine, offset, buf, PTWRITE_MAGIC_LEN);
++	len = dso__data_read_offset(dso, machine, type,
++				    offset, buf, PTWRITE_MAGIC_LEN);
+ 	if (len == PTWRITE_MAGIC_LEN && !memcmp(buf, PTWRITE_MAGIC, PTWRITE_MAGIC_LEN)) {
+ 		intel_pt_log("Emulated ptwrite signature found\n");
+ 		return true;
+@@ -810,6 +812,7 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
  
- 	if (fd >= 0) {
- 		entry->fd = fd;
-@@ -1037,7 +1061,6 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 	while (1) {
+ 		struct dso *dso;
++		enum dso_binary_type type;
  
- #define FIND_MAX_RETRY  3
- static int __dso__find_binary_type(struct dso *dso)
--	__must_hold(&dso__data_open_lock)
- {
- 	int ret;
- 	int retry = 0;
-@@ -1048,17 +1071,22 @@ static int __dso__find_binary_type(struct dso *dso)
- 	mutex_unlock(dso__lock(dso));
+ 		if (!thread__find_map(thread, cpumode, *ip, &al) || !map__dso(al.map)) {
+ 			if (al.map)
+@@ -856,10 +859,11 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
+ 		/* Load maps to ensure dso->is_64_bit has been updated */
+ 		map__load(al.map);
  
- 	if (ret == -1 && retry++ < FIND_MAX_RETRY) {
-+		mutex_lock(&dso__data_open_lock);
- 		if (dso__data_open_cnt) {
- 			close_first_dso(NULL);
-+			mutex_unlock(&dso__data_open_lock);
- 			goto again;
- 		}
-+		mutex_unlock(&dso__data_open_lock);
- 	}
++		type = dso__find_binary_type(dso);
+ 		x86_64 = dso__is_64_bit(dso);
  
- 	if (ret == -1) {
- 		mutex_lock(dso__lock(dso));
--		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
--		ret = DSO_BINARY_TYPE__NOT_FOUND;
--		dso__set_bintype_searched(dso);
-+		if (!dso__bintype_searched(dso)) {
-+			dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-+			dso__set_bintype_searched(dso);
-+		}
-+		ret = dso__binary_type(dso);
- 		mutex_unlock(dso__lock(dso));
- 	}
+ 		while (1) {
+-			len = dso__data_read_offset(dso, machine,
++			len = dso__data_read_offset(dso, machine, type,
+ 						    offset, buf,
+ 						    INTEL_PT_INSN_BUF_SZ);
+ 			if (len <= 0) {
+@@ -888,7 +892,8 @@ static int intel_pt_walk_next_insn(struct intel_pt_insn *intel_pt_insn,
+ 					goto out;
+ 				/* Check for emulated ptwrite */
+ 				offs = offset + intel_pt_insn->length;
+-				eptw = intel_pt_emulated_ptwrite(dso, machine, offs);
++				eptw = intel_pt_emulated_ptwrite(dso, machine,
++								 type, offs);
+ 				intel_pt_insn->emulated_ptwrite = eptw;
+ 				goto out;
+ 			}
+diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
+index 59d16963510802d3..6df2bf24994eb953 100644
+--- a/tools/perf/util/thread.c
++++ b/tools/perf/util/thread.c
+@@ -698,7 +698,8 @@ int thread__memcpy(struct thread *thread, struct machine *machine,
  
-@@ -1068,29 +1096,16 @@ static int __dso__find_binary_type(struct dso *dso)
+ 	addr_location__exit(&al);
  
- enum dso_binary_type dso__find_binary_type(struct dso *dso)
- {
--	int ret;
--
- 	if (dso__bintype_searched(dso))
- 		return dso__binary_type(dso);
- 
--	mutex_lock(&dso__data_open_lock);
--	ret = __dso__find_binary_type(dso);
--	mutex_unlock(&dso__data_open_lock);
--
--	return ret;
-+	return __dso__find_binary_type(dso);
+-	return dso__data_read_offset(dso, machine, offset, buf, len);
++	return dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++				     offset, buf, len);
  }
  
--static int try_to_open_dso(struct dso *dso, struct machine *machine,
--			   struct dso_data_entry *entry)
--	__must_hold(&dso__data_open_lock)
-+static int set_open_status(struct dso *dso, struct dso_data_entry *entry, int fd)
- {
--	int fd;
- 	enum dso_data_status status;
+ void thread__free_stitch_list(struct thread *thread)
+diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
+index 35de6b5780f6f8af..ed1a5c89ff707fc4 100644
+--- a/tools/perf/util/unwind-libunwind.c
++++ b/tools/perf/util/unwind-libunwind.c
+@@ -181,7 +181,8 @@ static int unwind_spec_ehframe(struct dso *dso, struct machine *machine,
+ 	u8 *end = (u8 *) &hdr.data;
+ 	ssize_t r;
  
--	if (entry->fd >= 0)
--		return 0;
--
--	fd = open_dso(dso, machine, entry);
- 	if (fd >= 0)
- 		status = DSO_DATA_STATUS_OK;
- 	else if (fd == -EMFILE)
-@@ -1105,6 +1120,44 @@ static int try_to_open_dso(struct dso *dso, struct machine *machine,
- 	return fd >= 0 ? 0 : fd;
- }
+-	r = dso__data_read_offset(dso, machine, offset, (u8 *) &hdr, sizeof(hdr));
++	r = dso__data_read_offset(dso, machine, dso__find_binary_type(dso),
++				  offset, (u8 *) &hdr, sizeof(hdr));
+ 	if (r != sizeof(hdr))
+ 		return -EINVAL;
  
-+static int try_to_open_dso(struct dso *dso, struct machine *machine,
-+			   struct dso_data_entry *entry)
-+	__must_hold(&dso__data_open_lock)
-+{
-+	struct dso_open_path path;
-+	enum dso_data_status status;
-+	int fd;
-+
-+	if (entry->fd >= 0)
-+		return 0;
-+
-+	/*
-+	 * Keep lock ordering as dso__lock() -> dso__data_open_lock.
-+	 * Drop dso__data_open_lock while resolving the filename under
-+	 * dso__lock(), then re-check status and fd after re-acquiring it.
-+	 */
-+	mutex_unlock(&dso__data_open_lock);
-+	mutex_lock(dso__lock(dso));
-+	dso__prepare_open_locked(dso, machine, entry->type, &path);
-+	mutex_unlock(dso__lock(dso));
-+	mutex_lock(&dso__data_open_lock);
-+
-+	down_read(&dso__data(dso)->lock);
-+	status = entry->status;
-+	up_read(&dso__data(dso)->lock);
-+	if (status == DSO_DATA_STATUS_ERROR) {
-+		cleanup_open_path(dso, &path);
-+		return -1;
-+	}
-+	if (entry->fd >= 0) {
-+		cleanup_open_path(dso, &path);
-+		return 0;
-+	}
-+
-+	fd = open_dso_path(dso, entry, &path);
-+	return set_open_status(dso, entry, fd);
-+}
-+
- bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
- {
- 	struct dso_data_entry *entry;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
