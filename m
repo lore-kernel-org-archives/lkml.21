@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929159;
-	b=NYlFyGsym6DxOkLrw/BpcuOALix+d/QHgkE9n1Zbgli3bFRyn/bl+XTpTiuxVhTTzk1r
-	 ywbD7VhX+WLRlm8/Ujy/FzDsR/kgNe22cDRCZ98blCALE2pRsYJki8/FHe6LtAA4v/k56
-	 SE7ztuLG2JenNp0B4zEf1vVBnNzGSrKefr//spzsLRZbtxjFgFhpwNPhLwyyov7e++yga
-	 JyRXDlyXQ9OMaQvaFh+PU3kIraYURX7XwDZXPXIRZgFkIYLJBrpHEoREQef1TUQHNOYgS
-	 tIQM7aE0fg6Jg9v59rvpD5STu27y0oN/+HOamzGWnEg5pT+ng5kH+tdovE0S/XeqSCg==
+	t=1796929156;
+	b=bG5JT9+whCzCeAT7Amq7WVnAwaDlddP3XVHnvJyu5TKLOgE2x3JZ+qFgMqEgxwepbi3t
+	 C1bunKa0G4UQHDyb6h+eVkhugSdpcplght9e0LuYCzu7R4hWNWP0QjoH/DI1IUjTtSARz
+	 iVpYpDGnE5DVpsFKudTIHaukg8xdmyQTs7bSZlsT8eOuyY1XajZtsfcKt60N2ufoJ7O5D
+	 DlFJpK0Bxho0qMf1YeFCtrT5DpI1Q8iPW2Lz8hK1/81zyFYTDer1j4jTsHLo+2v4SyDxV
+	 Qy36jws3bBjEs6rAyQcrURhnE2Hmrs3zYmV1SqRW21wg1IPGZT1SFem2Qh5Yh8QtHGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929156;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=T7za3w7pdRemGv7VWH6XyQRlRMWSUX+aFoDi5cCTjVk=;
-	b=IMGieFmt5Sbq79f44A9KPUszE3ZkzSmCdZ8mQXeKUAo/EEXtqKbpXlSafhEAshxK/32g
-	 2IHvTEBLbizeUjFU8gpgro5toW/9YAMQyG/+/42D4hc9k8AFTzplYmUxwEM+TuXKyLK1H
-	 6H4URvFr7xc03AYwkqC2IcYX8J0H2Z/lIfHYeLiU6Zvg881lNmODI4QkvUf/9xtzf5osm
-	 zMIP+u0grfOU1lDUHSlWQX9s1rUknAedgG3ZGNKA1VWtAWkA7lAgi1IPWgtuf0tc+zsBA
-	 FiapmBy06Rgnfk87tqCcveLx3Inf9MBPsFCZQdBh1Wsw2UHezigPAx7hfIV6lMm8bvg==
+	bh=uco1DAdJ9RT1MQJq2kPTLQGXNJjFZYaWku78qTfjewk=;
+	b=g+W5x84QoUCegMqXtVeukMBcwTXFwy1IuHbXpSluiJdbEJDWyetUbJhKkpexZGgyUYB/
+	 LlJZDiC0Z7GPfyVNDYi69XUvah0MDHLChR5HbQZT/QEYz5suNvQnAXF4T3PafPkOWmQLY
+	 3m0LLXImMdoUO3E/bJBu5mz5NX3UsCT0Pl71sYIEWfkyuLjgBtDWKOGXoZs8I5ghI2maA
+	 R2uBP1mu2v3qTnqOtp4oDcpvVt8gX6CsymAmBlzsywQ1jVmS4EFEG+jEqrMRssLQmjgCb
+	 cn5rLW3R6PeV52VswW2TWsRLyZn1mAR+VVlCF6zlDIhMhV5DvlutkvUQU6ta3zF/SyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjS6sDOh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1W5GUvW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89CE606A681;
-	Thu, 10 Dec 2026 18:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FBE606A31D;
+	Thu, 10 Dec 2026 18:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjS6sDOh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3E281F00A06;
-	Thu, 10 Dec 2026 18:59:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1W5GUvW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7C51F00936;
+	Thu, 10 Dec 2026 18:59:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929159;
-	bh=T7za3w7pdRemGv7VWH6XyQRlRMWSUX+aFoDi5cCTjVk=;
+	s=k20260515; t=1796929156;
+	bh=uco1DAdJ9RT1MQJq2kPTLQGXNJjFZYaWku78qTfjewk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VjS6sDOhWYdn9nMHFxQNG4UdrrfXFGv36vVvj+zGBNCfb17vjPFbhKIe9tT3OtKNy
-	 FN1zRePw0ZRjuPDVjtSgKHEqEZ53AsbLBPoE7Z9XmIWTcPn9HfmEMNQ1+WgHo6cxyc
-	 32Ndf4R9Un+61EhpMvIs1kkgxszGR8tFtXhrAdNApJcY4tAGrFjmQzmFF0FJoodyFe
-	 cjKzxD5Ce/G8Vi/5js95w5ubspNx88ABNnNsiHPmpH32Vt3Fbqe39aX/0gesYmDUbB
-	 Y3we5j2Ajd+S0YU+BSqGyXepxVI55rGstVGEmRds5R7xLIasvx4/adULrJiJh/b11Q
-	 CUmxLtUaIveHQ==
-Subject:
- Re: [PATCH net-next v3 3/4] selftests: drv-net: add a kperf stream test
+	b=n1W5GUvW9zIBne994RjcJRHfxLozDbUvA3E6hR2VXa6ALl2qLgPAFz2LefTmzg/9u
+	 ibg9Mi0oSS6Pc2Ghx1NZ/eAG19RUFsTv83tyFx6fLxS2cGkgOCFJnunZ4siKs19pEH
+	 GjJqfEjbEMrCpnOsuYUsLLtwln/Y2flo6C9XAMQJq6XjsAixIXTsN2qnJEyB0KuyxQ
+	 ZxEs5u3fBalkUeSWf3BgZpxfw5HlJ9RVFZuPax5vDoZNUEp+6DmUuEXkwUaBjmUniQ
+	 MKgWSEGQGUiJlNGiPfdnNYYSIpTy2MQnvujpDtu2ykAPZfgeXZxYCjPT6HRO1d2tPH
+	 15c0xOdHff/vg==
+Subject: Re: [PATCH net-next v3 1/4] selftests: drv-net: kperf: support
+ request-response tests
 From: netdev-bot+sashiko@kernel.org
 To: sdf.kernel@gmail.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
  edumazet@kernel.org, shuah@kernel.org, bjorn@kernel.org, sdf@fomichev.me,
  maciej.fijalkowski@intel.com, willemb@google.com,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 18:59:18 +0000
-Message-ID: <179692915830.3148.12972002411017306105@kernel.org>
-In-Reply-To: <20261209172046.715934-4-sdf.kernel@gmail.com>
-References: <20261209172046.715934-4-sdf.kernel@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 18:59:15 +0000
+Message-ID: <179692915545.3148.14060264434580118600@kernel.org>
+In-Reply-To: <20261209172046.715934-2-sdf.kernel@gmail.com>
+References: <20261209172046.715934-2-sdf.kernel@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,135 +66,112 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The "zerocopy" variant of tcp() in
-  tools/testing/selftests/drivers/net/perf/stream.py passes "--zerocopy-…
-- [Low] The commit message says stream.py runs "with the same settings as
-  devmem.py otherwise" (other than the single connection).
+- [Low] KperfRunner.parse() checks only the throughput values.
+- [Low] The commit message and the new KperfResult docstring explain the
+  single-connection limit with garbled wording.
 
 --
 
-selftests: drv-net: add a kperf stream test
+selftests: drv-net: kperf: support request-response tests
 
-This adds stream.py, which uses kperf to measure the throughput of one TCP
-connection. It has a copy variant and a zerocopy variant, which uses
-MSG_ZEROCOPY on the sender and TCP_ZEROCOPY_RECEIVE on the receiver. kperf
-pins the application a few CPUs away from the flow's interrupts.
+This commit makes KperfResult also report the request-response
+transaction rate. When --time-stats 2 is used, it also reports the latency
+percentiles and the maximum seen by the source side. KperfRunner.parse()
+collects these from the Source section and keeps the first value of each
+metric.
 
-> diff --git a/tools/testing/selftests/drivers/net/perf/stream.py b/tools/testing/selftests/drivers/net/perf/stream.py
-> new file mode 100755
-> index 0000000000000..14afb2667fcc8
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/perf/stream.py
-> @@ -0,0 +1,40 @@
+> diff --git a/tools/testing/selftests/drivers/net/lib/py/kperf.py b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+> index 8ee8c5ba2ff7b..3092d3c56b7f7 100644
+> --- a/tools/testing/selftests/drivers/net/lib/py/kperf.py
+> +++ b/tools/testing/selftests/drivers/net/lib/py/kperf.py
 
 [ ... ]
 
-> +@ksft_variants([
-> +    KsftNamedVariant("copy", []),
-> +    KsftNamedVariant("zerocopy", ["--msg-zerocopy", "--zerocopy-rx"]),
-
-[Severity: Medium]
-On a default NIC configuration, does the zerocopy variant actually
-exercise the TCP_ZEROCOPY_RECEIVE mapping path?
-
-The receive side maps a fragment only if it is exactly one page and
-page aligned:
-
-net/ipv4/tcp.c:can_map_frag() {
-	...
-	if (skb_frag_size(frag) != PAGE_SIZE || skb_frag_off(frag))
-		return false;
-	...
-}
-
-tcp() does not enable tcp-data-split, set hds-thresh, enable rx-gro-hw or
-raise the MTU. NetDrvEpEnv does none of this either.
-
-On a 1500 byte MTU link without header-data split, the payload fragments
-are roughly MSS sized. can_map_frag() would reject every one of them, so
-all the data would go through the copy fallback.
-
-devmem.py in the same directory sets this up before it runs kperf:
-
-tools/testing/selftests/drivers/net/perf/devmem.py:kperf() {
-    _enable_hw_gro(cfg)
-    ...
-        "tcp-data-split": "enabled",
-    ...
-        config["hds-thresh"] = 0
-    ...
-}
-
-Nothing checks whether any data was mapped, either. The only output is:
-
-    ksft_metric("throughput", result.target_throughput, goal="higher")
-
-and ksft_metric() does not affect the test result.
-
-kperf could handle this in one of two ways:
-
-  - It silently copies when nothing maps. Then tcp.zerocopy reports copy
-    receive throughput. A regression that stopped mapping entirely, such
-    as a stricter can_map_frag(), would go unnoticed.
-  - It treats "nothing mapped" as an error. Then the variant fails on
-    default setups.
-
-Should the test set up header-data split and HW-GRO the way devmem.py
-does? Or should it at least check that zero-copy receive happened?
-
-The later "selftests: drv-net: remove the iperf performance test" patch
-in this series leaves stream.py unchanged, so this issue remains at the
-end of the series.
-
-> +])
-> +def tcp(cfg, mode_args) -> None:
-> +    """Measure the throughput of one TCP connection."""
-> +    stream_args = [
-> +        "--time", "15",
-> +        "--num-connections", "1",
-> +        "--read-size", str(64 << 20),
-> +        "--write-size", str(64 << 20),
-> +        "--pin-off", "4",
-> +        "--validate", "no",
-> +        *mode_args,
-> +    ]
+> @@ -13,14 +15,29 @@ from lib.py import cmd, ksft_pr, rand_port, wait_port_listen
+>  
+>  _SECTION_RE = re.compile(r"==\s+(Source|Target)\b")
+>  _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
+> +_RPS_RE = re.compile(r"\b([0-9]+(?:\.[0-9]+)?) RPS\b")
+> +_LAT_RE = re.compile(
+> +    r"\b(p25|p50|p90|p99|p999|p9999|max):([0-9]+(?:\.[0-9]+)?)us\b")
+>  
+>  
+>  @dataclass
+>  class KperfResult:
+> -    """Aggregate throughput (Gbps) of both endpoints."""
+> +    """Aggregate throughput (Gbps) of both endpoints. Request-response tests
+> +    also tell the rate (per second) of the source, which sends the requests,
+> +    and with --time-stats 2 its latencies (usec). They should run one
+> +    connection: of more, the first value kperf reports for each is kept.
 
 [Severity: Low]
-The commit message says:
+This isn't a bug, but "of more" looks like a typo for "if more" (or "with
+more connections"). The same wording is in the commit message:
 
-    Add stream.py, which measures the throughput of one TCP connection with
-    kperf, with the same settings as devmem.py otherwise
+  Request-response tests should run one connection; of more,
+  the first value kperf reports for each metric is kept.
 
-Is that accurate? devmem.py's kperf() also does the following, and
-tcp() here does none of it:
+> +    """
 
-  - enables rx-gro-hw via _enable_hw_gro()
-  - sets tcp-data-split=enabled and hds-thresh=0 via ethnl.rings_set()
-  - passes "--num-rx-queues", "4" to kperf, which reprograms the RSS table
+[ ... ]
 
-The two tests therefore run with different NIC configurations, and their
-numbers can't be compared directly.
+> @@ -149,9 +167,20 @@ class KperfRunner:
+>                  if (section, direction) in (("Source", "Tx"),
+>                                               ("Target", "Rx")):
+>                      throughput[section].append(float(value))
+> +            if section != "Source":
+> +                continue
+> +
+> +            # Request-response tests run one connection, keep the first
+> +            # value kperf reports for each metric
+> +            match = _RPS_RE.search(line)
+> +            if match:
+> +                rr.setdefault("rate", float(match.group(1)))
+> +            for name, value in _LAT_RE.findall(line):
+> +                key = "lat_max" if name == "max" else name
+> +                rr.setdefault(key, float(value))
+>  
+>          if not all(throughput.values()):
+>              raise ValueError("incomplete kperf result")
+>  
+>          return KperfResult(sum(throughput["Source"]),
+> -                           sum(throughput["Target"]), **rr)
+> +                           sum(throughput["Target"]), **rr)
 
-The commit message also says:
+[Severity: Low]
+Should KperfRunner.parse() also check the request-response metrics?
 
-    One connection is bound by the CPU rather than the line rate
+When throughput is missing, parse() raises ValueError("incomplete kperf
+result"). Nothing in rr is checked. If the Source section has no " RPS"
+or "pNN:<num>us" tokens, KperfResult is still built and rate and
+p25..lat_max stay None.
 
-The test does not enforce or check this. On a 10G or 25G link, couldn't
-one pinned stream saturate the link? The metric would then follow the
-line rate rather than the cost of the stack and the driver.
+The new regexes are also stricter than _RATE_RE:
 
-Could the commit message be reworded to match what the test does?
+  _RPS_RE = re.compile(r"\b([0-9]+(?:\.[0-9]+)?) RPS\b")
+
+This accepts exactly one literal space and no unit prefix, while
+_RATE_RE uses \s* and \s+. Also, _LAT_RE keeps the first "max:<num>us"
+it finds on any Source line. That may not be the latency maximum if
+another microsecond max statistic is printed in that section.
+
+The only user in the series is _report() in perf/rr.py, added in
+"selftests: drv-net: add a closed-loop request-response test":
+
+  ksft_metric("rate", result.rate, goal="higher")
+
+ksft_metric() prints None as "value":null and does not fail. So a parse
+miss would show up as a null metric while the test still passes. A
+missing throughput, by contrast, fails the test.
+
+Could parse() raise when a request-response run produces no rate (or no
+latencies with --time-stats 2), the same way it does for throughput?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209172046.715934-1-sdf.kernel%40gmail.com
