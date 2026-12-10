@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908265;
-	b=RmIJMXvepqddpXo9rxTQZMoSc+l/+IYyo93nYw8GIZaYbFJMAR+NCrbeEJWpnPIWqejJ
-	 2XXV0XC1631EKUPxRHFaH+5hepL+pnB1D8p5sj1xQKsb5aN8xQ5tR8e6WgyAEaVd7eTzA
-	 BNpnYwwABzgtKDdaZe5P8/OCgV1UzpWu3frutztayy8hwECEwDYaiTEuuPKG53/TLvRN9
-	 waWDiDV39X6p7JEw8iXb1TuEZIwLlJPWc6JxQCh9udjOimKVKZP283XWW0DT9XyWagB7P
-	 1x5cPwIlmWRl7mor/USoF/XKNugWu9tO/OAEf0eSEfim4gCWHX2+YfGQo0+tEH+7S1w==
+	t=1796908279;
+	b=vrhESiALFt0TK8ZU3NALanNEY5Gh+LufgCtC4S7dXvuRdlpTmlZZrGKxQ9QydU3aEpPS
+	 CVlguC4hv3nbRZLpVwcyxdpHOLIgDbYK0EMT3h9iXWOTtInDpe762cfDToJfPVWWrRqjt
+	 9Anoo6UgdvI1gd1iPiOb3j/clVdzV0ropIc2aXDNeGmeNpFM/IM/ZG63ZJJUQ7VpIRHrT
+	 AZKVyDWIfDknPSvsLghJ+5NWX3RHyjWSXuQeZyXfwLxmREgxezn2jxiqjj1UDGyhUEnx6
+	 L1im65eG5O/V0ujvKXcQwYNeCjLltBsU8ZPad3drA6ZZrXRJAXLyFRKhhx6MmI/isEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908265;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xV61ugOtqrs2sETfmrQO/W6IL3Ec4/WctUoNzQ0Rsyk=;
-	b=jLZfuLjX+BGvt53yh4xQ7uUlA/91p7DQNaAiePMvdj/uc1caBKpmssViPSyQzGm2GcZL
-	 j/6WRicpDsHJDFIYk2mlx0FExMx+pT+1jnoYvd6NNCw5qFX0t8jNoh527yFA1fS8dfRPD
-	 luLXRZgT9NxaGLmPOOaqtSgYdBxwuvuFtmJByKP375RVsb7jNN2odItqjnN4KQ3TyYhRJ
-	 HxdeFcWSA5RKKT5SRBpCv0gq6d5XOcVAsSqH26b2t+iABVk5Vf/3l1UtVMRjetFAkxD/9
-	 k50p42Fkc65X8baMhGK61YqcEURmd87ucR5Eq1O5YFEK1DqRBUV88ErOxDNboYKTFEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908279;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wI+KDn80Xc9ZeJvO3hAAFLm1WyoBIF8PZw8vspO3t+w=;
+	b=LSt2k4opxl3YZuZTKczEWacIbWz7A3KZQBWnoAtdCwgBkp+7NYpMuc5cGBw6ADYE1CP2
+	 KmGWFrVF2vqEMl+gXCtav+ZLP4jbrlwQ49skjsuhaXuOQ0/fsUYEr5lXpfphgI0ZHYZgM
+	 TyQOBuag9bUk8UCCQvZBK2J0CtJNisyy3BFAfCL4gW2lmoaDLDYCuyvdiIo/1qbCiCYy8
+	 /TDIUqSwbRPtnkW20EfnXSLg7Y6ewqsETVUcwUxTIcLvM7NhMC9qggcJ7qRkSDGPfviEV
+	 uqGyHPmgpf+u587dfjjQJ1DrYPwufio0gpCVArHTgFIXUf0gLmfR+ypS6MHWbM7/FPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KqypTjrY;
-	arc=none smtp.remote-ip=91.218.175.16
-Received: from mta0.migadu.com (out-16.mta0.migadu.com [91.218.175.16])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzYqLqWW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082A9606A68A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082A9606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B44D606A682
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:11:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KqypTjrY
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SZrN+sGT+mDO2/Dxm4K/GYwNJq8fIpWpwkVK/Zp6dKs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796908263; v=1; x=1797513063;
- b=KqypTjrYdSmwsRCZN1YJJCgH/iOANY5AWuV9GKXnZYVUItNVfIU93MbjY3UnIqBB/7yxjkub
- M4XJiKZWWcRSql6EpjEMjRiP1w321rGxzidWF5TZNXukgbOx0OdjBKblpZlXFsx9+t2cTtTBUvO
- Ig0tVSlVYB8EHljJOr3iIljU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ad28f2cf6ae34746;
-	Thu, 10 Dec 2026 13:11:02 +0000
-X-Mizu-Trace-ID: ad28f2cf6ae34746
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <96815dd4-0825-4d0f-a737-e1cee717e0d7@linux.dev>
-Date: Thu, 10 Dec 2026 13:10:59 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzYqLqWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8531F00A04
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908279;
+	bh=wI+KDn80Xc9ZeJvO3hAAFLm1WyoBIF8PZw8vspO3t+w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FzYqLqWWXSJ9zW01f4UGJTXCQzOZGB/hpKaNUHcxuFrjD7Ld5z7cCJEPoNFFlRqta
+	 6skFlrjaXKMlrxyHGQ6zjE3nUx/pO2pbLb0obUGiY/Co82IWpC40t8yHXKT77excx9
+	 UNU/nOHDXoc6e6QVf79QzNpUF21Sbq+sR+si+qqlHIQ8hb90rEKDikMrSW0PpoiNQN
+	 6SN3y/hOb/XFizvMAToFDWTEK2a6+VNLKCQIaMhCg79IfWp4a4uYYOQnXMcJqlznbi
+	 wW8+S4e2z6YDiurSqRt/nmNyA4kB+pk+qD0CoWPw9I29fQW7a6q6po+GkI/y3PwqCT
+	 X0A6dSp32SWlA==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so19399351fa.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:11:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGWiKYNMANJF+jHjYmzSW9g4GRK+hHkKG8by0SME44N6ANSsPhKXWIu2paG9i5+iiXj9MVR5mcNZw+AjVQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1X5KbIzp2RinPH09XCxn72Cr3Whrpz8y62kA8fQDDIopdH3Xh
+	v1rM0c+Mg5d8cbkESdmjMkS/j7pMg2hDcfB6Zo7Dl5HVeqbmknd9/nZGWrQlfRiSqWWPTeFWwMi
+	XcCwUXZfWOPnmo0H6fIBJ5guKkZ78A9A=
+X-Received: by 2002:a05:6512:308e:b0:5c3:3b2f:dc6c with SMTP id
+ 2adb3069b0e04-5c3b4b33d69mr1721221e87.16.1796908277776; Thu, 10 Dec 2026
+ 05:11:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,83 +59,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC net-next 1/3] ptp: add shared-memory mmap for physical PHC
-To: Zxyan Zhu <zxyan0222@gmail.com>,
- Richard Cochran <richardcochran@gmail.com>, Thomas Gleixner
- <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- Jonathan Corbet <corbet@lwn.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Russell King <rmk+kernel@armlinux.org.uk>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Huacai Chen <chenhuacai@kernel.org>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
- <20261210123421.2340826-2-zxyan0222@gmail.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210123421.2340826-2-zxyan0222@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 14:11:06 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnrzzQrZ-7gNKwnWk8ZxG99Bw8u7+1MzN4miCc_j21qVA@mail.gmail.com>
+X-Gm-Features: Aa3M54rKylDFKWp7pR8my9LGaXqycB0-8QD-L7E199g-2EOyYqd_q844mCyzsW8
+Message-ID: <CAD++jLnrzzQrZ-7gNKwnWk8ZxG99Bw8u7+1MzN4miCc_j21qVA@mail.gmail.com>
+Subject: Re: [PATCH 0/4] pinctrl: mediatek: Add pin configuration and EINT
+ support for MT6797
+To: bengris32@protonmail.ch
+Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 10/12/2026 12:34, Zxyan Zhu wrote:
+On Wed, Dec 2, 2026 at 5:47=E2=80=AFPM Ben Grisdale via B4 Relay
+<devnull+bengris32.protonmail.ch@kernel.org> wrote:
 
-[...]
+> This patch series completes the original MT6797 pinctrl driver submitted
+> back in 2018 from Linaro [1] by adding full support for pin configuration=
+:
+> pull, drive strength, input enable, Schmitt trigger and slew rate, along
+> with External Interrupt (EINT) support.
+>
+> Existing DTs that do not provide the "eint" register base and interrupts
+> are handled by Lee Jones' recently applied Paris fixes [2] [3].
+>
+> The associated device tree updates (adding EINT registers and interrupt)
+> will be submitted in a later series that includes many fixups for the
+> existing MT6797 device tree.
+>
+> This series has been tested on a 96boards Helio X20 development board.
+>
+> Link: https://lore.kernel.org/linux-mediatek/20181107174844.5381-1-maniva=
+nnan.sadhasivam@linaro.org [1]
+> Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-6-lee=
+@kernel.org [2]
+> Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-5-lee=
+@kernel.org [3]
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 
-> +static void ptp_mmap_refresh(struct ptp_mmap *m)
-> +{
-> +	struct system_device_crosststamp xtstamp = { };
-> +	struct phc_mmap_abi *abi = m->abi;
-> +	struct timespec64 ts;
-> +	u32 seq;
-> +	int ret;
-> +
-> +	if (!abi || !m->ptp->info->getcrosststamp)
-> +		return;
-> +
-> +	ret = m->ptp->info->getcrosststamp(m->ptp->info, &xtstamp);
-> +	if (ret) {
-> +		WRITE_ONCE(abi->clock_status, PHC_MMAP_STATUS_UNKNOWN);
-> +		return;
-> +	}
-> +
-> +	ts = ktime_to_timespec64(xtstamp.device);
-> +
-> +	/* seqlock write: even -> odd (update in progress) -> even */
-> +	seq = le32_to_cpu(READ_ONCE(abi->seq_count)) + 1;
+Proper ACKs and Tested-by arrived so patches applied.
 
-there is seqlock_t backed by any locking primitive, TAL on it
+Thanks Ben!
 
-> +	WRITE_ONCE(abi->seq_count, cpu_to_le32(seq));
-> +	smp_wmb();	/* publish seq_count before the data below */
-> +
-> +	WRITE_ONCE(abi->counter_value, cpu_to_le64(xtstamp.sys_counter.cycles));
-> +	WRITE_ONCE(abi->time_sec, cpu_to_le64(ts.tv_sec));
-> +	WRITE_ONCE(abi->time_frac_sec,
-> +		   cpu_to_le64(mul_u64_u64_div_u64(ts.tv_nsec, 1ULL << 63,
-> +						   NSEC_PER_SEC) << 1));
-> +	WRITE_ONCE(abi->clock_status, PHC_MMAP_STATUS_SYNCHRONIZED);
-> +	smp_wmb();	/* publish the data before clearing seq_count */
-> +	WRITE_ONCE(abi->seq_count, cpu_to_le32(seq + 1));
-> +}
-> +
-> +static enum hrtimer_restart ptp_mmap_tick(struct hrtimer *t)
-> +{
-> +	struct ptp_mmap *m = container_of(t, struct ptp_mmap, timer);
-> +
-> +	ptp_mmap_refresh(m);
-> +	hrtimer_forward_now(t, ms_to_ktime(ptp_mmap_period_ms));
-> +
-> +	return HRTIMER_RESTART;
-> +}
-> +
+Yours,
+Linus Walleij
