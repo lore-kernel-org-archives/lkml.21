@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906196;
-	b=lC962Se6V7gjIEAyP1MVp6yasr81ilqy4Hfi8adQMl2I/Iv8lf0a1DK6V9iQO1Vplwty
-	 KKb/slvpXWANC3EqoXhCzy8jKu9TNmz+tZLk+AZuD/927bmGSvPHEsx1jAlFdkP6F9UVz
-	 ebAKn4G3BEwfighLB9MsccCUKFfdTwiwz4WIvsSJcWoOidOzcA09rt6Rit/Y2UYq2y7bi
-	 c+2VuraPMnBREhhmf6IdufbMFoSnhHfugnoZyj9190Eu1jUskin8wbhZRQbcYWzeopdiH
-	 V8z86DfxM0C+sfYNIucdyMES0o8MbxpAgFmk2tjWNZoPFvkVqiwDk1vAibwFMprxuiA==
+	t=1796906192;
+	b=Op59vLXWf2k0NYhElddXknwq7b6lcw+ixPXcKIwrcogbVeGaD8i6D+x6D0LH/OzjBTqr
+	 TSGvvod91EJydj9bcdUs2zOvo2ER9+sz85278tHkG3Nbj6dLJuw0hgpCm5x9k+1dH0UCW
+	 k+pq2s0uU6aQVuia72Fu3h4u51OGwuyxc1ocnTmHeX+oiPEvw5FjYzhyVo6pZJnCzLrod
+	 CLLY5+2UhVex12co5dto9GWxL5/Mpb6HCPk0EO5THoQlYMCd4A/QD1HgHYS6gCMflNEXi
+	 68VG8N/O3MJOBLnK+GBtp6lMJQU95FeaOJMA0IOU2dAn3iNyVbPEO/XIILYUVmBXulA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906196;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=gr7/xBqYtw/G2qe+t+XvOUxfkE3/Gkr5/HkhLpO6RB8=;
-	b=1rtHGjLIPS3OD7d4vdtNRgpLPgmKIs5+4SCycUU9JD9sKl/yvLTVnd/vGX0au868E/kF
-	 V+FYrGMURmNH48pS2rha3bXvkn8a2CfYu0sKO8pYehYJN5DVElTJYaoQJc0eFrj+ttiEU
-	 vqkU7BCM1cbUMOhp+ohurK4GkAEprvTSnVLmbaF2DifvF1dF1/4U8n9QGLUqyAEVkrmSn
-	 ffVewXd+C/L+9sp+9Fk2zR6DardENP9aOGniBbl9DO4jR2C5Mjvh+7sG7NGQQXyDkaa1z
-	 miwd0S6Dfq1ZUZHPxZXmQcB+QXq3QtGC9logHu/yjaaEch2bDXRp2fCcXZq0+YBThVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906192;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8ZLLa5ljtKZvrrBmwsrpJxn/BV9mkPRQCqTHyXs+q7k=;
+	b=13jQ6KVvHgEaPq6AnVTuoULODF7/swhUyGH9U1ZLDRhsx2eomRwc6x1SvvoaC0GhHBn4
+	 nu/noEdIIbNewKiRLi2zz/CE+baYUkSPVYhM8lyekWdMuj5QUaOV+0R/TjCMdBrYUDMJ8
+	 SPel/6HPrh5+baTZQhB/dAbUmdlTJ3YijQSWPMYsnixmeqMLY7YD5SZqOxW8Kzn1EQ+bu
+	 u97QcQoBEK4K4Tvv2TNEGoSazr6H+6eTjt+uKvBafLylCnUs5uY6xYgdOhwbqlKQOmJS0
+	 XWnODl2+qiH5zSmTuaPE9hjjRJ8ovYvtVM9kVL9TLiuJrJfRCfqgd49ybCdGRvXQJGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=qkn335Eo;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guktm39g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5074D606A335
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5074D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92569606A31D;
+	Thu, 10 Dec 2026 12:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=qkn335Eo
-DKIM2-Signature:  i=1; m=1; t=1796906193;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:jK3poi2bGac7yTxSaCirwmu+9iJB
-   VQHpOHvm2ZsQbVXQb76l2Fm8KMlx6mnzJEqlXHwPgyvu/RrzYAYVrWB1IbxPFo0mdfy4tjRHbsH
-   6W9mEJ0Fv0utL3R7mLsTta1YCYU1WwQOPgvEB50/N87YAzM5wL1fW9XPG60S+U1JVoH64SqV8pp
-   w8KYDfYZ7qA19IUesWdz+oS7Il6HOet4EX3bmRl/yR3Xv+7Tq2SNR3m/T0pBdJlqmBZQ8JcrBxL
-   QYUqXfE3y40XOT+KlvVHGyOwZCMQS/R8RsB6NM229aYMSJcyXC6RvE0CUjmtCaY+OtYL67ctlqW
-   1JCa1eAgd2SUxg==;
-Message-Instance:  m=1;
- h=sha256:
-   HhP6kFXvVXccJ7vFvNcYW49gO+PMC3wyU3VQl4ZWJcw=:
-   gr7/xBqYtw/G2qe+t+XvOUxfkE3/Gkr5/HkhLpO6RB8=,
-  sha512:
-   jqF/5ichSeIsf4P644qKOmgrCtmks0giqplNAQXbpXzXXyvPsEPXdk+6+EfCOqcA86EoMSCIKe836xR4h4B2Uw==:
-   8DyH9bOShLzq9aW2cFunW3MpMWwzvSUuTHwWzOcGg0buy+1MMU5MZArRbZxcxRxcACNQu4LhOIjKwXfpveujEg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796906101; x=1797510901; i=markus.elfring@web.de;
-	bh=gr7/xBqYtw/G2qe+t+XvOUxfkE3/Gkr5/HkhLpO6RB8=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=qkn335Eo9CwH/HQpUHlvpCOhgOuk1hBcFXPJNb7HLYW/nUzVn2d4nHM4XQYqVJYR
-	 H3eaNxRccNMNR8aOpDGdkvjWQ74F676Ew0jUfyCj1wpl5bUQlBq8hdJRBJf4/ii/O
-	 7amH+7QmGGsgX4m3Fv+GTSDvh/lIvqtCwsV8cV1WuvI/DtZj2RDZqWSlVjzW/TpeT
-	 YF1f6K34SsYGIlKSja4CMoZhfzqptg3WTxVrpK/LF0HWLV/+h0INK3zyexT4RGwqg
-	 0nb8QuY4KCZFkGIoZVcvECiG5n/al36u8JUS+SyN/+afEQQdnwNgjfSjFo4RN9cAH
-	 A9vPnLhX1wtf3zRLdQ==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mmhnu-1yK4mZ13m2-00huLq; Thu, 10
- Dec 2026 13:35:01 +0100
-Message-ID: <96f31a16-efc6-4e14-9ebb-2b05d41be4bd@web.de>
-Date: Thu, 10 Dec 2026 13:34:58 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guktm39g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119CE1F00A1B;
+	Thu, 10 Dec 2026 12:36:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906192;
+	bh=8ZLLa5ljtKZvrrBmwsrpJxn/BV9mkPRQCqTHyXs+q7k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=guktm39gNiF5m5f8QW4xVxS7f/7QNTtaU7QAjt9INdURB/9tI3etJNOoX14eWQ3iV
+	 e2HtH9LMb2c4uv9wYzOECZsNQcfOLNWZwVTZa6pi9OfC/I++oXfTCbBm2YvsxTmJao
+	 Lrt5Ed58HRY+kh7YtDgqFmuivKOZ6w5+jXSUPlLsmgFoGH5M2AsB9AiMOxuVN0/Tkf
+	 +qsTwygFzKIBdMnPpXZ5Mvpwm6X56qK6jccZhdE44CvFGgf85tL+ZbJBSpt0ewals8
+	 2phN6Au8lVpW8c+IuB6nEuBPKkwtCkuHqFoguUz8YeTa7aWP7iJr+ZvNjhDrg1KA5V
+	 NYAgd9YjIx8Tg==
+Date: Thu, 10 Dec 2026 14:36:23 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, "H . Peter Anvin" <hpa@zytor.com>,
+	x86@kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>, chengyang.chou@mediatek.com,
+	Tejun Heo <tj@kernel.org>
+Subject: Re: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
+Message-ID: <axqcx1HFyYDxhN_R@kernel.org>
+References: <20261209153749.15475-1-yphbchou0911@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,148 +65,248 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Fabio Estevam <festevam@gmail.com>, mfd@lists.linux.dev,
- imx@lists.linux.dev, Lee Jones <lee@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andy@kernel.org>,
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
- Frank Li <Frank.Li@nxp.com>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261209172634.330445-2-festevam@gmail.com>
-Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to devm_clk_get_enabled()
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:vXCCiCdM+N9TlOWpgcExgvxiWVfj0nbtmGRRN38kBB6WOwnK/ZG
- eSUG7t2p7jCqWdRqJ/RLHpc3SID06z5T1DTCT5KaA7f428UgH+zE0UwuHtMVFBCbpN3oEOx
- vcnt2b3FstraQT/zDP0GlYh7bRaJ1wlOPv4JEmx5b3wRrHrptLjiqjkqfAR68r5oQj3mAOy
- 9285ThQLxusmFGW9NeVow==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:T+7yfO+J0l4=;ZtNNedxaGVojPwY/g9IQp4fB4Hh
- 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
- Fu8L2yszp7VMpfvuaAoBL1Nw/b+Dy30mG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209153749.15475-1-yphbchou0911@gmail.com>
 
+Hi,
 
-> The LRADC clock is acquired with a managed helper but enabled and
-> disabled manually.
->=20
-> Acquire the LRADC clock with devm_clk_get_enabled() instead of a bare
-> devm_clk_get() followed by a manual clk_prepare_enable(), so it is
-> prepared/enabled for the device lifetime and released on unbind.
->=20
-> This conversion makes the code simpler.
+Andrea replied to a previous version of this patch:
 
+https://lore.kernel.org/all/axl4ShrTL0u6GhJg@gpd4
 
-Is it still required to store the clock pointer within the data structure?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/mfd/mxs-lra=
-dc.h#L150-L164
+Let's continue the discussion there.
 
-Would a local variable become sufficient after the proposed source code tr=
-ansformation?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/mfd/mxs-lradc.c#L=
-126-L231
+On Wed, Dec 09, 2026 at 11:37:22PM +0800, Cheng-Yang Chou wrote:
+> With numa=fake, numa_add_cpu() sets a CPU in cpumask_of_node() of every
+> emulated node on its physical node, while cpu_to_node() returns only
+> one of them. On a Raspberry Pi 5, whose firmware adds numa=fake=8 so
+> that memory can be interleaved across the emulated nodes, all eight
+> nodes list CPUs 0-3 and have N_CPU set, but cpu_to_node() is 0 for
+> every CPU.
+> 
+> No real topology puts a CPU in more than one node, and code that walks
+> N_CPU or cpumask_of_node() expects them to agree with cpu_to_node().
+> For example, sched_ext tracks idle CPUs by cpu_to_node(), so the seven
+> other nodes can never have an idle CPU even though N_CPU says they
+> have CPUs.
+> 
+> Set a CPU only in the cpumask of its own node, the same as without
+> emulation, and drop the code this leaves unused.
+> 
+> On that rpi5, node 0 now lists CPUs 0-3, nodes 1-7 list none and has_cpu
+> is 0, while the interleave policy the rpi5 kernel sets still spreads
+> memory over all eight nodes.
+> 
+> This changes what numa=fake looks like. Each CPU is only listed in the
+> node cpu_to_node() returns, and the other emulated nodes become
+> memory-only nodes. Their cpulist in sysfs is empty, they are no longer
+> in N_CPU or /sys/devices/system/node/has_cpu, and binding tasks to them
+> by CPU, with "numactl --cpunodebind=N", no longer works.
+> 
+> Suggested-by: Tejun Heo <tj@kernel.org>
+> Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
+> ---
+> Changes in v3:
+> - Spell out what changes for numa=fake users. (Mike)
+> - Rebase on memblock/for-next. Drop Patch 2 of v2, which is merged.
+> - Link to v2:
+>   https://lore.kernel.org/all/20261201091829.16311-1-yphbchou0911@gmail.com/
+> 
+>  arch/x86/mm/numa.c         |  4 ---
+>  include/asm-generic/numa.h |  4 ---
+>  mm/arch_numa.c             | 26 ---------------
+>  mm/numa_emulation.c        | 67 ++------------------------------------
+>  4 files changed, 3 insertions(+), 98 deletions(-)
+> 
+> diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
+> index ced66e68a68e..55d0fe9cd0b2 100644
+> --- a/arch/x86/mm/numa.c
+> +++ b/arch/x86/mm/numa.c
+> @@ -323,7 +323,6 @@ void __init init_cpu_to_node(void)
+>  
+>  #ifndef CONFIG_DEBUG_PER_CPU_MAPS
+>  
+> -# ifndef CONFIG_NUMA_EMU
+>  void numa_add_cpu(unsigned int cpu)
+>  {
+>  	cpumask_set_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
+> @@ -333,7 +332,6 @@ void numa_remove_cpu(unsigned int cpu)
+>  {
+>  	cpumask_clear_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
+>  }
+> -# endif	/* !CONFIG_NUMA_EMU */
+>  
+>  #else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
+>  
+> @@ -393,7 +391,6 @@ void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
+>  	return;
+>  }
+>  
+> -# ifndef CONFIG_NUMA_EMU
+>  static void numa_set_cpumask(int cpu, bool enable)
+>  {
+>  	debug_cpumask_set_cpu(cpu, early_cpu_to_node(cpu), enable);
+> @@ -408,7 +405,6 @@ void numa_remove_cpu(unsigned int cpu)
+>  {
+>  	numa_set_cpumask(cpu, false);
+>  }
+> -# endif	/* !CONFIG_NUMA_EMU */
+>  
+>  /*
+>   * Returns a pointer to the bitmask of CPUs on Node 'node'.
+> diff --git a/include/asm-generic/numa.h b/include/asm-generic/numa.h
+> index e063d6487f66..f7397c158860 100644
+> --- a/include/asm-generic/numa.h
+> +++ b/include/asm-generic/numa.h
+> @@ -49,8 +49,4 @@ static inline int early_cpu_to_node(int cpu) { return 0; }
+>  
+>  #endif	/* CONFIG_NUMA */
+>  
+> -#ifdef CONFIG_NUMA_EMU
+> -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable);
+> -#endif
+> -
+>  #endif	/* __ASM_GENERIC_NUMA_H */
+> diff --git a/mm/arch_numa.c b/mm/arch_numa.c
+> index 940e6d5f0023..0388b50bad63 100644
+> --- a/mm/arch_numa.c
+> +++ b/mm/arch_numa.c
+> @@ -59,7 +59,6 @@ EXPORT_SYMBOL(cpumask_of_node);
+>  
+>  #endif
+>  
+> -#ifndef CONFIG_NUMA_EMU
+>  static void numa_update_cpu(unsigned int cpu, bool remove)
+>  {
+>  	int nid = cpu_to_node(cpu);
+> @@ -82,7 +81,6 @@ void numa_remove_cpu(unsigned int cpu)
+>  {
+>  	numa_update_cpu(cpu, true);
+>  }
+> -#endif
+>  
+>  void numa_clear_node(unsigned int cpu)
+>  {
+> @@ -332,28 +330,4 @@ u64 __init numa_emu_dma_end(void)
+>  {
+>  	return memblock_start_of_DRAM() + SZ_4G;
+>  }
+> -
+> -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
+> -{
+> -	struct cpumask *mask;
+> -
+> -	if (node == NUMA_NO_NODE)
+> -		return;
+> -
+> -	mask = node_to_cpumask_map[node];
+> -	if (!cpumask_available(mask)) {
+> -		pr_err("node_to_cpumask_map[%i] NULL\n", node);
+> -		dump_stack();
+> -		return;
+> -	}
+> -
+> -	if (enable)
+> -		cpumask_set_cpu(cpu, mask);
+> -	else
+> -		cpumask_clear_cpu(cpu, mask);
+> -
+> -	pr_debug("%s cpu %d node %d: mask now %*pbl\n",
+> -		 enable ? "numa_add_cpu" : "numa_remove_cpu",
+> -		 cpu, node, cpumask_pr_args(mask));
+> -}
+>  #endif /* CONFIG_NUMA_EMU */
+> diff --git a/mm/numa_emulation.c b/mm/numa_emulation.c
+> index d79b5e42b541..c0094808285f 100644
+> --- a/mm/numa_emulation.c
+> +++ b/mm/numa_emulation.c
+> @@ -366,10 +366,10 @@ static int __init setup_emu2phys_nid(int *dfl_phys_nid)
+>   *   are mapped to physical nodes and match the actual distances.
+>   *
+>   * - emu_nid_to_phys[] reflects how emulated nodes are mapped to physical
+> - *   nodes.  This is used by numa_add_cpu() and numa_remove_cpu().
+> + *   nodes.
+>   *
+> - * If emulation is not enabled or fails, emu_nid_to_phys[] is filled with
+> - * identity mapping and no other modification is made.
+> + * If emulation is not enabled or fails, the NUMA configuration is left
+> + * unchanged.
+>   */
+>  void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
+>  {
+> @@ -548,65 +548,4 @@ void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
+>  no_emu:
+>  	memblock_free(phys_dist, phys_size);
+>  	numa_nodes_parsed = physnode_mask;
+> -	/* No emulation.  Build identity emu_nid_to_phys[] for numa_add_cpu() */
+> -	for (i = 0; i < ARRAY_SIZE(emu_nid_to_phys); i++)
+> -		emu_nid_to_phys[i] = i;
+>  }
+> -
+> -#ifndef CONFIG_DEBUG_PER_CPU_MAPS
+> -void numa_add_cpu(unsigned int cpu)
+> -{
+> -	int physnid, nid;
+> -
+> -	nid = early_cpu_to_node(cpu);
+> -	BUG_ON(nid == NUMA_NO_NODE || !node_online(nid));
+> -
+> -	physnid = emu_nid_to_phys[nid];
+> -
+> -	/*
+> -	 * Map the cpu to each emulated node that is allocated on the physical
+> -	 * node of the cpu's apic id.
+> -	 */
+> -	for_each_online_node(nid)
+> -		if (emu_nid_to_phys[nid] == physnid)
+> -			cpumask_set_cpu(cpu, node_to_cpumask_map[nid]);
+> -}
+> -
+> -void numa_remove_cpu(unsigned int cpu)
+> -{
+> -	int i;
+> -
+> -	for_each_online_node(i)
+> -		cpumask_clear_cpu(cpu, node_to_cpumask_map[i]);
+> -}
+> -#else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
+> -static void numa_set_cpumask(unsigned int cpu, bool enable)
+> -{
+> -	int nid, physnid;
+> -
+> -	nid = early_cpu_to_node(cpu);
+> -	if (nid == NUMA_NO_NODE) {
+> -		/* early_cpu_to_node() already emits a warning and trace */
+> -		return;
+> -	}
+> -
+> -	physnid = emu_nid_to_phys[nid];
+> -
+> -	for_each_online_node(nid) {
+> -		if (emu_nid_to_phys[nid] != physnid)
+> -			continue;
+> -
+> -		debug_cpumask_set_cpu(cpu, nid, enable);
+> -	}
+> -}
+> -
+> -void numa_add_cpu(unsigned int cpu)
+> -{
+> -	numa_set_cpumask(cpu, true);
+> -}
+> -
+> -void numa_remove_cpu(unsigned int cpu)
+> -{
+> -	numa_set_cpumask(cpu, false);
+> -}
+> -#endif	/* !CONFIG_DEBUG_PER_CPU_MAPS */
+> 
+> base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
+> -- 
+> 2.56.0
+> 
 
-Regards,
-Markus
+-- 
+Sincerely yours,
+Mike.
