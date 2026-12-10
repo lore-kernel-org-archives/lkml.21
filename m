@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917276;
-	b=ij1Eb0SOO1JSscrsTryraw3tCewskXaLovTotPzcpP2N6dkOGsnbXsJX6S4TGcIaOk9N
-	 LW2VK6k7QStk2sQsQm5rp0VXNwp7C2l+V03YLZ7Xtv9b5KxDykjidcz2xoHTcT7nNutm5
-	 fTwF6TBq23OK8iDWNGV3V0twXkEu760SOoFaHMJKRCnY0DMR2z73BGKK7Fiz72/C+klOy
-	 dVlKYZjnieK4UD3ycUWoHaA5ihddTw4Nnlpn3dsoU+BGIj8TSxmROoU1jaJmuzzkubJNl
-	 pvxoWqyAyHR8KRoGX/cuYijt2tBInEQhO+X/beC3dBw2iiCdV1nmJKp0btj1RnrSZtg==
+	t=1796917278;
+	b=PK+Mdp/2Xj3s+y3hTQ+IyVJvuSKwBG/k8dSp4+RuYnMPGja+lpDUgG8Pcc5a4+41pSW3
+	 AvgZeq9UILtVwDMIuz7hxTn3JKDqG04ODx6y+FQcZ8RcBXTyOkwDRLIzt9Fz0MW9ybsUX
+	 PAv27kUeBeJEonGqmwtW+eeODPxs9MFb7BPGorKn1Fz2t751K01EkHMGbIV2XguT5HtDY
+	 jNA6P7XPXt3oRtLBC389z9iuirGFaFYNqYNbrN24TSWiuFyow07a2gBG2FQ3l0NxGUypV
+	 kGXK7DPvQh0H3gsjTvn7USDytthpDb0FRUlwey+equQ7zgSGvnK+1EyUHDfWPc5/JjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917276;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
-	 In-Reply-To;
-	bh=ILLg45h9kB41LrJNaGePKH+TZmWYcsdlXNDAHhT35Gs=;
-	b=SNzhecocDzwISqnpOMvyRWAiL+zZry0cnIVs79bjCUx/69Q87tlkOHpVXUbbrrSe3vn2
-	 12w5Z/vNTfmf/7r19kH2+0Bpio3V7gl6QL5snh4Z5yywqa/eKkqDtrnuG19f9QJB2wavI
-	 Wslw1/R2wBrO08SZKJsgUP7w97vgKlVKt0Ms9Qc98fpSBqBXtSmWMVKYjbRwpW1LPHc/k
-	 ASlkp0qyKzKIGrCr7mNneB3NJUMmx1ZxkA19wIGuFVSC5am0GBoeCE2q4SyjdNlm6c5Z7
-	 hrCdjxIOE1KuIPyY4U7fSWpAxRB1jS1B9BNSIY5kD4hKdNUsgCthIC30UYBm5dzlscA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
+	b=F1QWQdfE87J2vlD4P5cEnQZnAC2b1/o0sH0xuFd4ECw8JnthVEVZpg4uPlj3Qa2plJBY
+	 wjTradLJ0m7UGRYGskFZP09mQdtR0+POFLbOcdPjP2AZD3i216d5NZBselyBR5mSeEzV/
+	 8PT0qCqYcflrK/BvIZRpejvoHCJ3Jm7mhXM6TW1HetfRJ23k9n0IHLCPDrX70XIystQPy
+	 zJ3fetPgvF+s6w0T1l3ue7+bNYO3svPUkNkDae/cU8Gjf+POnw8MY2D7d62e2/zYSqTHb
+	 ciw+/JWc4hG2BGhNbQ8g76i4IMG5Iya8XF+40SG8CKffkVmR4+EPl7q48rnj+sqEGOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqC7aKfG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeJevRMF;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7C8606A31D;
-	Thu, 10 Dec 2026 15:41:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B904D606A686
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B904D606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqC7aKfG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EA1A1F0092B;
-	Thu, 10 Dec 2026 15:41:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917275;
-	bh=ILLg45h9kB41LrJNaGePKH+TZmWYcsdlXNDAHhT35Gs=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=jqC7aKfGtkCnom/5serZLh3OWaGgBMw7NkfnZy2LTtlcbgH0CLoofh//2bNpfs/Un
-	 4+S83WeYLrSAHFE+yo5fl3jZbXHJ1nSj3FVbX+J0PFS6edQhzzyN7TRHDgl0B8Yy1n
-	 MHBJmGiE0ZPGFTRH24tJ82MIo4cgdHd+mq0sqEIKAdk3+jLgldAaIDRjrl7PLtFcRE
-	 LD9so91yPHxI53IOW1sEqKtHy+WA5FJR8Z6DL3eDOE775ktXhk5a96T9E2RF0GaPIz
-	 zUwiuP/GPPTyucN4L6bQHC1LskX8SQCtPvMg8NvYqXZ6yVIPDFJCMFoFA5iMw8RgWL
-	 v62+uM+pftmFA==
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeJevRMF
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-389b2887035so932152eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:41:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796917277; x=1797522077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
+        b=SeJevRMFJov1s6dvpb5s6e9K++WwzU2WSig4jrmTabBkFQrJUpvkeiQC4RFH8wqKFC
+         VQxj2izGLpSSQkf/zrMbh8Y1zz2o0he7c98qCFfoTJ5dnFwH15rd6vgkpkEc1JZIZUny
+         fAZxliqfSDxfhRsZ0/jpD5QEw8R4eLNTNM0ADJLX7rL0x8r8d4u3C/cvtVsSFKlNW71U
+         G6LbXKR3GoWOPWmaXm9itNOuGmow3uVpinVX9ZIfWsRLKd12zzLFn/8pUjkvg2WTJQuA
+         wqJc17Ji/EbT/2iPu6tRGeLBflf43K5ZVMtmR3kokq8+pzPq8QBB0xHFzZbNpgM6OU20
+         KcZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796917277; x=1797522077;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
+        b=wuiK8d/A8CtfJxSf5gI9sUw3Tz+uYPmW+2srMpN2Nnim5L2O824rM20TBVH9CHt2G6
+         /vJbdGRdQYWEwMBFKUW2irl3aZl4jyeiRa7dqLwIvi2X5P0NwLoH8o0CsLGvKrG46oha
+         D2DPXdScznX7JCD4I5vpg/3yAWxnD+WSF8Is9ZgRVIc5lbIjA3QeYliCrWO6+9Wr+w+q
+         a27MmwEVKTtu6JboqhFgOIws49+MgoTJfEKtJwBHXB2lfvNN/ghmp/3+Zc8cJLtIRhpA
+         K+CaUVzWochcbKI4olSatF/ZH0u27xGlAhzeXa5mHhrHdwB2PiAerp3k15JFPYuZybMh
+         vYAw==
+X-Forwarded-Encrypted: i=1; AL+hErGObxO9rLSi1Z5Tk5MXeel1urGDwVJpcYiuWDzfYUYDwJxPm3BcHUnhC4b0nLjzzwqZ0btSak/8KUiPjdE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqRzMLBa5fXSkXF6NR/ezqr3CaHwH2sntwE+4jc6BYa3+BmghN
+	01ouPShjDoOn8q9xiNX1zMCuyjrwT3rTQRwYjh1sWwDDUXKIFUYhgZkUhhGD4//dapg=
+X-Gm-Gg: AZFdTZdQHuW+9OjG+7sZPDolKTYRcYGzSMeht5BTgS+i5Km/wM516HrerxpXsfLtzJn
+	+lJmuA7q3uaq2BlWhQul/wfGJeKGm9wtjnjfyGnsegZY6aGoyLolKqCZDlwe5r9v8kmOcYX886a
+	XRsO2vOEr95BuvSV6soROVfQyQF78ITG+aw1Z03Xoo7T/zNyzrw3cAH7RT9qnWqG2yv1gdypW98
+	GuBd7jzHuhYC8yHJR1zFCSrKbPkSC6+wUbEfbd1Xy1aQ9nwiQCDrKZLbPLo8hM+KfqCemyg+dYy
+	U0PEkpCWnfZuSQ6/dNV7nQg3Tctu1ted9Qp0Qo6ymf26TnNx2AzwaaVwVMXp/VqxEF6X5taT8Qf
+	TU3ExrGUWXo5s9jykpOBOMS/1tDyl/CQGb1RXakcRVM8PIVsHRzDliPytiGHxwT8EHFIjEBN2gy
+	qKvQe6E6yNCHhfXoCjMDMv+bPVgW3WWNL3Ck10W3hBfzSmwhOaeG/q1jLO2uZCMhYubHX8zJdgb
+	CXcQf7CvOeD0E1Y3/09rt/h/55d8itZaW8O0Qb22nwy68H4jqSsHZGCwWC8TikfZ9JKGwpJze4L
+	z7YGW69niW8b3VtO40Eb5yPE9/DZk/h/JGieaPZXU8PmF85gRjOmr3vNsPetJ6tItDqWKDx97M6
+	tiVVCvMsLpZmETBd90fwIGXJGiqxeVI5TbZOmEqkCTA1mIiUP
+X-Received: by 2002:a05:7301:f81:b0:387:4ed9:405f with SMTP id 5a478bee46e88-389bc59e477mr5732513eec.24.1796917276876;
+        Thu, 10 Dec 2026 07:41:16 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm40756459eec.3.2026.12.10.07.41.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:41:16 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, 
+ Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+Subject: Re: [PATCH] virtio_blk: restore the cache mode after a device
+ reset
+Message-Id: <179691727596.31811.15291118812720341325.b4-ty@b4>
+Date: Thu, 10 Dec 2026 08:41:15 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,73 +104,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:41:12 +0100
-Message-Id: <DNH60F4TZ6TI.3OX2QI54XIKY1@kernel.org>
-To: "Mark Brown" <broonie@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: linux-next: manual merge of the drm-tip tree with the drm tree
-Cc: "Raphael Gallais-Pou" <raphael.gallais-pou@foss.st.com>, "Dave Airlie"
- <airlied@redhat.com>, "DRI" <dri-devel@lists.freedesktop.org>, "Linux
- Kernel Mailing List" <linux-kernel@vger.kernel.org>, "Linux Next Mailing
- List" <linux-next@vger.kernel.org>, "Pengpeng Hou" <hppiscas@163.com>,
- "Alex Deucher" <alexander.deucher@amd.com>
-References: <axq3MliwtNjjHPNt@sirena.org.uk>
- <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
- <b160bcb0-0e96-4143-aeb6-3819f9862558@sirena.org.uk>
-In-Reply-To: <b160bcb0-0e96-4143-aeb6-3819f9862558@sirena.org.uk>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-(Cc: Alex)
 
-On Thu Dec 10, 2026 at 3:56 PM CET, Mark Brown wrote:
-> On Thu, Dec 10, 2026 at 03:51:17PM +0100, Raphael Gallais-Pou wrote:
->> On 12/10/26 15:29, Mark Brown wrote:
->
->> > from the drm-tip tree.  This went wose than I'd hoped, I think I might
->> > merge drm-tip before drm tomorrow, that seems more likely to DTRT.
->
->> I'm truly sorry for this trouble.
->> I don't recall having merge conflict when I push onto drm-misc-fixes ear=
-lier
->> this week, which is odd considering your conflict.
->
->> If there anything that I can do to help ?
->
-> This should all be sorted out by the transition to the drm-tip tree once
-> that's completed I think, it just looks like a typical noisy DRM conflict=
-.
+On Thu, 10 Dec 2026 02:32:39 -0800, Haishuang Yan wrote:
+> Writing to cache_type changes the wce config field of the device. The
+> reset on suspend or PCI function reset reverts it, but the queue limits
+> keep the mode the user set. After "write through" is set on a device that
+> defaults to writeback, the device is back in writeback mode on resume
+> while the block layer still sends no flushes, so fsync() returns success
+> for data that may only be in the host cache.
+> 
+> [...]
 
-Ok, so this is an interesting one. In your previous reply [1] in the other
-thread you mentioned:
+Applied, thanks!
 
-	drm-tip is actually just after drm currently but I expect it'll work out
-	until drm gets dropped.
+[1/1] virtio_blk: restore the cache mode after a device reset
+      commit: fe225321b902907bc112577b33b0defd255844f2
 
-Considering this, I can reconstruct this conflict.  The actual conflict is
-between drm-fixes and drm.  drm-tip already has a resolution for this.
+Best regards,
+-- 
+Jens Axboe
 
-Now, since you merge drm-tip *after* drm, you already have your own resolut=
-ion
-of the conflict, and since your resolution and the resolution in drm-tip di=
-ffer,
-you get this conflict.
 
-If you move drm-tip before drm (or just remove drm; Dave please ACK) you
-shouldn't see any conflict for this at all.
 
-That said, I'm not entirely sure the resolution in drm-tip is correct.
-
-@Alex: To me it looks like Mark's resolution is correct, can you please dou=
-ble
-check the resolution in drm-tip? If I got this right, it should be commit
-dab95b94f727 ("2026y-11m-25d-14h-36m-36s UTC: drm-tip rerere cache update")=
- that
-carries your resolution.
-
-Thanks,
-Danilo
-
-[1] https://lore.kernel.org/dri-devel/2f2a886e-4d28-40ee-aa21-163425a73bb9@=
-sirena.org.uk/
