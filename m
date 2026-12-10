@@ -1,112 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898730;
-	b=E9e9PC7cZ/i/vSdt585Z88QQGEuO2x3ete31hk5Zj1DrUaAirPAuq+8n3pnOEioJt0vj
-	 ly7IsMOnThFq41iJm1XM+l5JB+zedsnmPd/HEPSyFyeUHHq+GpNv5anoXB3mUREqKJAdG
-	 XWy6QYtukVo0AUBjXV9KIVVIjmoV0KALkkAiMnewYnCg5V1Pr3L9e5eiyN47w9wfgAkTv
-	 uxt0hUw18IYq13RGkW9mNMMWI65lVTzUAZ5iJplLo/TgYqSg4Lt6D2FSfvkjwwmjYo3C5
-	 O3sHgRgUNlXiXpeAi0iLqw0k369sje8C6r3Bthl+9oEKPnSa+iV2RoHL6ag3Fdzm+Jw==
+	t=1796898786;
+	b=dDze55vRZLjpdHR0q3fZJwBO+0xxrXu5JD6i5ulipsQTlPlEgZAHQpfuLF7/pE3kYo34
+	 wHhutya2qaBcGQwAqT6gPBdB79QsZtntF8Cr9KPzzRXukmGAxT7ScGcTnGykjGeRMgrR0
+	 my5wt0niGeBDj0mhYU9XKG6pqOjYukwjitXTHrdKc37FlzRlZbbp9btlS0sCRbpR4j4W8
+	 Ebc+oDyjPuBMUCPf3FnslJVs/U3TGUUG/7+UrDbz9seb1TmjO0WMdjX6pUlPSxSR+802K
+	 JOuPU2tORT688PgdJblbyC/TYhzJ1O+HrPFpUizQ9dGxoGkLjOVtS0Xfst2cP2aW9Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898730;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TfXd9L3I8rMRzg2BCJL3y1EDsTYFDbV6+F3AchP1YUg=;
-	b=kgSUUztGm5VX9JPdYBWGI5nWqiLfb45CoB9DuC6jDp5PX0hJ81hg4HYrxj4/Lq5gCXPd
-	 fI0IXDVScM3DozJzWizvAZ/S+4aAcebujgmlfnY97WDEM9JXRi7NJslWpGqBOaI0O1kbg
-	 mHzZ1uECCn6BOapa7qatjCfEg8QIL5Rr0Zth0bVTMoF7E4f40L1NSkKe71U8tPCj7J+xJ
-	 u3v/fIZuD46poTjKV/diB46NELA0LS1GS5RmAUaSuvRoGd7FFpoHsPyVTAvmYgv3Kxqqs
-	 fSmpp7Dvh+U3yPZg6XWuBIWCa9O6Q/wWB7StTYnX9oiE4eTUJ41OtUnDidiMOCPh/OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898786;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Dnn1WQqjIRG9nQIBFUfKUh65SMcDvMSJXs2vLbisM5Y=;
+	b=tEhQOcbBuyeKIOfWr8ZJ/hAcGIApNdeYcXh/2FMw5yTZJ28AVVhFz2S6QKciJ8x0TgST
+	 nFl3yx77KsFN3zyfGLIJyvQZ7rA0a3P/Q0nFvfB7LuelXBsskFKMw5jJIAWHqA8usYab3
+	 055m3BfWs7E2uMFE2zPMJ8mNtWVybyqKubR3xS6w2pWVweMeqCWWFEGRTvmzaobhZJyRj
+	 5bh0m3xPc/+v7KVY+fA/o92x33lGtlQ3v7J3oW/u5Kx+N1mUzdaaWN1XFaWDa0s2eCM0L
+	 OXnPifKVtOmuv4aFPIn3eWfPGUfwg4jHOSF09ofZcsTwDt/5Q/VpbJ+GaUKmn6f9FHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FsVZ3E0D;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KnuzuByN;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3A3606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F3A3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="bOiLFdr/";
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C013E606A325;
+	Thu, 10 Dec 2026 10:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C013E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FsVZ3E0D;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KnuzuByN
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7SHsM3900732
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:32:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	TfXd9L3I8rMRzg2BCJL3y1EDsTYFDbV6+F3AchP1YUg=; b=FsVZ3E0DLjilbb2M
-	4dvTXADUVA/V5ZALucIoNSVb9R3SCutm7oqN20IfP1tnEJK3zQ2iIlyKV4fVG9sE
-	xqWeFrCMkzgG2amEX0GKYuhB0JunhNUv/IdgcdAlWjH3LYiV/8XsWv3VCLivmbCu
-	31sIRQmZRh7v8XwREOuf3rpXASaFU6+6nBxUxXHhVSovwITs0bkmbEuqLPcm09e4
-	sNZNq9IgJVb07KUE/CFrHw3PSHSwvuYtXm2me1yGScoDIK0ixYrYIklRX+G83RZ/
-	KIiByhGNe0QaayLkr7xueFQxlNyrEEx0P+YIcNTsZ7zkPaCVa1W/3HT3UiY1kQIk
-	7JM6qQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqqjgpmn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:32:08 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0a5868265so18446065ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:32:08 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=bOiLFdr/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796898727; x=1797503527; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TfXd9L3I8rMRzg2BCJL3y1EDsTYFDbV6+F3AchP1YUg=;
-        b=KnuzuByNyUT4GnhBFR5UcIf4Gwllu1xvrjcCx28FHRVlCV7XMGIwJ5Bz0jegi3SnBG
-         f+mzFJrz8y1ZBMYxOvFkKLzhcD16IPSP39JQetOgztB0PIOHSin1mPogsxO7SOz3dYsx
-         Cu94VlmIc6Gr/M+7eyFdaTXUOgVMIXNHE7GYbCy1YBjhQ9tYnl2b+vRYS8ak6u02jR0O
-         GHckZRHKof0JYbf/RCL2luzKPnaVrfsmk5vQgOZ6Vv4nhPVLEYl2wVLdg512v7Bql/oV
-         p6Rnsa5qHInOWe6mNW3rIKirnCljervglNdOOUeLVIH9VxM7x0jdzMuzqcuIRzAsgeSF
-         5dDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898727; x=1797503527;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TfXd9L3I8rMRzg2BCJL3y1EDsTYFDbV6+F3AchP1YUg=;
-        b=w2cP4PNdqveu94AVVj0c7ufBENJwLC42Mmo3pZwyOzbonbrVJGZeZP93IDLVjUf65w
-         yipQk8pMh0Yp+7a6WGLFN7Zm0nYdAXyT5UDkfKVFmVo6KO5Fc2MN0vOrRIcOOc+s9AGS
-         /1OfVcJhf7eAXxPW0/fQ4+9WNUrzwuu8p27D6wDeG8FxwBfiFdgLInbE4eIkSkmakaHX
-         RQkYV2YzGyjfZ+OUNMKYBpZ1t3W6YXIoaopPFThrksBcHmMX0czWFP9EcnAtNb+Z68QP
-         /K9hVN0+Rz+hI8sodSufIl9hnpTsKYRgoDRF0yHZ/OdfRVK7e4705/eeXmKQWitkYwn4
-         XKBw==
-X-Forwarded-Encrypted: i=1; AL+hErHAeGMwm4VyRpDGAY9d3pDLIOWHA+Pv2rdFzNWHWCejiIwLyBVkMvIInX5VgKgA4yAp3TgeefwfokOOrPg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3M1WFXqB/bCGi84qdUCehCz+G9dk94mo5BuyMmmoZcl2Co7hI
-	4vI7vU29plFwOvD/GllL3zjk9e9cEidW6hXYUleiFEQUY3bAR1095A8tzRqLGwcd3i28uWmm+ZU
-	LkHuXVfL14iPKmISe5FWn8sBxn6LXWBOvAcYZ8bHp+c3kZa5ywMuRsLcVci7ao52wMJE=
-X-Gm-Gg: AZFdTZf2tng8dpWGI0j4uiszF1H2EyIQ//QWr0Btk0zsKLfwk33Q7E1PtcWpQAK+Hta
-	AhuSihqNh1mr7Fku5jXSUXUO0nN4/Rszh/tUdTRMgm3dXSFRBsQSed68YNaP02UJTuKKwcSeyL6
-	kgvXMUF62CuxhvoUOlTpf1B+Fu9xcmZKQ46aWRL5yMOQ4urQBULS5iXSkNEnv9SSW2ZepaVRU9k
-	UHz5TaLsNDKubWq1538nq3e3dB4zNVEG5huAgiM62hFVp+w4mQPC46LGhk2lgX2CXunXKNcaKsh
-	YK3kOw5IyplyaOnXa07nNqZmHt3QSKvPTKUlkDgd79nso3qItMgP9a9C499yS9O6W9W1Z8jLnjX
-	U1WPA5xlvfna4u1GshTYT4wFwb50nX5IKALk99OKUi7nsBMqIaCBJaPltdiaFtXsbkKOzmi+va1
-	Tj
-X-Received: by 2002:a17:902:d546:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f42c536593mr56941615ad.31.1796898727554;
-        Thu, 10 Dec 2026 02:32:07 -0800 (PST)
-X-Received: by 2002:a17:902:d546:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f42c536593mr56941335ad.31.1796898727053;
-        Thu, 10 Dec 2026 02:32:07 -0800 (PST)
-Received: from [10.239.154.157] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3e0a30sm36925525ad.53.2026.12.10.02.32.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:32:06 -0800 (PST)
-Message-ID: <d0e8fa85-69df-42e9-8db4-42d50c6cda85@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 18:32:00 +0800
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=bOiLFdr/kQvckcEF+vMQ0J+n/c6Azrm4u32aT7xmNSgxdDeYeY6sFAw7dJlfEFvVkHy+eHmyoXCv1
+	 z73QgMyVPpZ0/xvj7Csdr/Q0dDj5wtOCSmNlxeljdO/1ag27xYfU9KnPhwq2epk9XQ/8AYPW4ULm0R
+	 Nh/X/gIcvFmWQtJI=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1a7fd7195-a7f0a;
+	Thu, 10 Dec 2026 18:32:55 +0800 (CST)
+X-RM-TRANSID:2ee36b1a7fd7195-a7f0a
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b1a7fcae25-0a920;
+	Thu, 10 Dec 2026 18:32:54 +0800 (CST)
+X-RM-TRANSID:2eea6b1a7fcae25-0a920
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] virtio_blk: restore the cache mode after a device reset
+Date: Thu, 10 Dec 2026 02:32:39 -0800
+Message-ID: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,78 +75,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] soc: qcom: pmic_glink: Add GIO pmic_glink instance
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
-        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-        Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
-References: <20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com>
- <20261118-gio-framework-rtc-driver-2026-10-12-v3-2-52d78a8f43ee@oss.qualcomm.com>
- <7355bb85-1219-4f0a-89d4-a656e0046ad1@oss.qualcomm.com>
-Content-Language: en-US
-From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-In-Reply-To: <7355bb85-1219-4f0a-89d4-a656e0046ad1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: BJY3cPY6in9LvtEi0rZi3EOuVdb2uIjY
-X-Proofpoint-ORIG-GUID: BJY3cPY6in9LvtEi0rZi3EOuVdb2uIjY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MSBTYWx0ZWRfXxHSoGcydRbCk
- oELI5EzH5YSIqnxCxT5aI6Ni18cBDlonqFGYmKzoCukvEmwh6bfOWll/n7cE8QWFqio+U/n5Fef
- 5GX8sfx+UsaI+b86pIBH2Vq3rKv109Y=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MSBTYWx0ZWRfX6RFmhTKJ3K0J
- RgRDL9eU6UClzPNwDCa9AhWxV4+KRv2iVDWu8yRPOrIERMGTx3MIMTdv3RMJkgRslko3LblF4K8
- DZKaK+EaMJcDEfgHLgJAAA0WrlnfxLo8/WpSzs0jN2jBb/uGsY+ctyjEyXdOfBvHcmapFcm+1qd
- Kq2iTd8nDQaooYIaDggzAwRa9QB1QvL/8BOlgvim3sO/cz6nRr54vzUFWcPMIxylI0Jc0XQTlSF
- pdUJq5W0m9GUfDsHH7qKMp6FpDVBiO8NkQhUjiGe/uB2FJO8NL9i13dZTu1sWCuLXj28d2GuNWp
- aFbiG+eLbn7C00hAioqt/YtozZij/VD4aUrcllKJio0W2XeF7X1H3vWbiHOIa8Tu34RnkRRPbyn
- aO5xBFuV734pgOzlyVLlHonIrLwDcwhvYOvXOxrc2c2urvtglspevFAtc7u4sjb7QtRiWQQwKdt
- bB52Uk5ngeURV0jhvfg==
-X-Authority-Analysis: v=2.4 cv=aqsnmiZV c=1 sm=1 tr=0 ts=6b1a7fa8 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=-QaCX00PdDTNXrwGeXoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 impostorscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100041
+
+Writing to cache_type changes the wce config field of the device. The
+reset on suspend or PCI function reset reverts it, but the queue limits
+keep the mode the user set. After "write through" is set on a device that
+defaults to writeback, the device is back in writeback mode on resume
+while the block layer still sends no flushes, so fsync() returns success
+for data that may only be in the host cache.
+
+Write the mode from the queue limits back to the device before the queue
+is restarted.
+
+Found by code review. Tested in QEMU with s2idle and function reset:
+before, a write and fsync() after resume reached a writeback device with
+no flush; after, the device is in the mode set through cache_type.
+
+Fixes: cd5d503862b0 ("virtio-blk: allow toggling host cache between writeback and writethrough")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+Tested on arm64 (TCG) only. Hibernation was not tested.
+
+The issue was found with the help of an AI coding assistant.
+
+ drivers/block/virtio_blk.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 2b462005cdb6..8468c3f55f52 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -1688,14 +1688,20 @@ static int virtblk_freeze_priv(struct virtio_device *vdev)
+ static int virtblk_restore_priv(struct virtio_device *vdev)
+ {
+ 	struct virtio_blk *vblk = vdev->priv;
++	struct request_queue *q = vblk->disk->queue;
+ 	int ret;
+ 
+ 	ret = init_vq(vdev->priv);
+ 	if (ret)
+ 		return ret;
+ 
++	/* The reset reverted the cache mode set through cache_type. */
++	if (virtio_has_feature(vdev, VIRTIO_BLK_F_CONFIG_WCE))
++		virtio_cwrite8(vdev, offsetof(struct virtio_blk_config, wce),
++			       !!(q->limits.features & BLK_FEAT_WRITE_CACHE));
++
+ 	virtio_device_ready(vdev);
+-	blk_mq_unquiesce_queue(vblk->disk->queue);
++	blk_mq_unquiesce_queue(q);
+ 
+ 	return 0;
+ }
+
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+-- 
+2.43.0
 
 
 
-On 12/3/2026 9:01 PM, Konrad Dybcio wrote:
->> +static bool pmic_glink_gio_handle_alert(struct pmic_gio_device *gio,
->> +					u8 peripheral_id, u8 alert_id,
->> +					const void *payload)
->> +{
->> +	dev_dbg(gio->dev,
->> +		"GIO alert: peripheral_id=0x%02x alert_id=0x%02x payload=%*ph\n",
->> +		peripheral_id, alert_id, PMIC_GIO_ALERT_PAYLOAD_SIZE, payload);
->> +
->> +	return false;
->> +}
-> If this isn't going to be more useful, we can just move this print to
-> the caller of >handle_alert()
-
-At this point, it has only added a debug print. The IRQ handlers in each
-consumer driver are expected to handle the alerts respectively. I wasn’t
-sure whether any alert messages would need preprocessing before dispatch
-them in future, so I added this default handler, which returns false by
-default, to add the debug prints and allow to dispatch the alerts
-through the IRQ system.
-
-I expect I can keep it if there are no strong concerns.
-
-Thanks
-Fenglin
