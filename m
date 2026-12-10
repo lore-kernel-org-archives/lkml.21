@@ -1,60 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940414;
-	b=c1y9S04cslZDu8Afa7R9t2gUylNAgpM+QBFC82jJVOhCfUBJFkMSfYzqCJ3wcNbcFXbv
-	 VMWbsMre2+ZJqGZlXbB8e/65zeUYO67QXc6xpNqa5xaLw+EsBgEOWVwTFl+GN2KBkEuoi
-	 yG4ZbV6QwKIExkxL0gl81EgdSnc9Fpr94UoPdJedywu0C+VGvXAZ3OHb797b2tplsNrXy
-	 vaCp7cK5rp2gQqCrD4AgwpcHRGzAnXo24Smg2/7Wn1fEGtHpW6a5/c6/MMQZKZq7FknqT
-	 8C8LcSAxniGsVsnnAW0y/UEYyc+RwMXuQjitp9A2U7ebVIhe2DwvYKf8ZxAzw9fF4ww==
+	t=1796940621;
+	b=UCjp+A2Lu6rzJ8oUojEMsnh1Ju0ou1loQS63KuPo0/BqZnudwi23JsgIoLZKmxRDNPfo
+	 wubTVzpMFoBrUSSvkWMdipktDvefb9cBaobj3ASHT/Zq5WU2lYFKPeudBZI2k2pSYHv2A
+	 MeKw4X7bK6gnSp0mTA1BDunq9bzL/HQxdCgoRLyUqCZV600OM5VAjTQyII2M77QrK9kVl
+	 7k147ZrfoxzTVZjSS1lVFO7sAYkUDb0Ww+AL/JUSrpERyLJsA1X6pDNy4S8/cozQ3u5zB
+	 xm2S9XvRRjhE6gvbneAYgxMQcgcKAvVuumtKIzBDUkKk9CnClPugemTUYMHIFDyldYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940414;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
-	b=utGGBo3W+8ATYDa8kNKr5ay6ZsGR6VsXHMub57S6qAe/w4y5vDlNs+51XVgvptSQ9C/b
-	 YbevXsiZiA/XRWJMmtSrNB+TBqBzK0QZU4ZEutN1NWd002AMYx71u+E0vCUuGPKvY+V/7
-	 rU6/k/CvWt67z2Oo+VQL4/pU51t5G4mKgOSNxVbcTChUqLY+Lcz+gMYuLvVrNIB0F1VMX
-	 w48V43QQlRk+/+6HI0DaACqYjukzlxCpBi39VlXRE9y0ti5Gt9MQqygr7UfY2t7r9SpRo
-	 /IKjvzKvpebaZ/iz3jwfRiPPONKF/wNqB2B561kiYmOr17WtBuQ+hqf+hTa+Bi8cquQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=KdWo5YzTkRhN9ZtEm6+E62M0XRGZid6LMxS7JKU5c8I=;
+	b=XPabo6JXbCYHdzW/7TOv+r8ZiYmYU95Gfvz9PLLV8+kaZJIfLhyVco8SLuO4e5nRqSts
+	 +SRt2/i0xVk8MSyLPiLJ6FUjwHrvKhTD06H2Y6blDlGr5xxm2DRiaKBcNeizIZJ0wN1Yt
+	 F7lmw/Kahf8H89517FQu0u8kcPQAgpjyHvjbQns/VGyhBQdrmu17zsxI4a133mT7KMBfN
+	 rdsLebrtpMYPPDuEsCMKvPbfFYFhDxi7nnGwGU3xv7vsioNKhwUqR3VF7nnK1Bk30azf/
+	 z5SoFDEmdj/rAixTXwkc05cPffmE58x0t54U/qIiHRwPxbI1KZpcabB+YilRUnByCjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G3BBF8BP;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA853606A31A;
-	Thu, 10 Dec 2026 22:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2E2606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A541F0092B;
-	Thu, 10 Dec 2026 22:06:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796940414;
-	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=WdPyjhr0C8agDdyX9Kpswb9JyEpSK1oPGJMVRGEwNgLmsr7lBrhheByMlsR2e0CvO
-	 +VJEwObVVMbTQoTqRg3nZA05lVeGHEJJLW0tUrTBPZHy/4NzIligsgzUjaJfiOkBgg
-	 2BXxZ8UZ96oagBDKjfFf91ZfdXde+ZuDE13SfUJFkQTbBuVi3lqhU9uU0CNIcXuolb
-	 Rl3CCx+0k/HM5z5aSuItgLzWU1Jxv64jrEVg/FTSF6MUiTixo6GiXjhi1jgG8Drjxl
-	 urH7R2SZN6mHkoOLZ8XDuMtROKTF+TnTVxyYi5YII/joPuialR7XT1c1ltn/uee0vE
-	 f2ALrgJKn21rw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, kees@kernel.org,
- gustavoars@kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
- kernel@collabora.com
-Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp
- Interrupt Crossbar
-In-Reply-To: <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
-References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
- <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
-Date: Thu, 10 Dec 2026 23:06:51 +0100
-Message-ID: <87bj6shjt0.ffs@fw13>
+	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G3BBF8BP
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4d07494b0so622227b3.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:10:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796940620; x=1797545420; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KdWo5YzTkRhN9ZtEm6+E62M0XRGZid6LMxS7JKU5c8I=;
+        b=G3BBF8BPjv34MXEc5daKhQqVKg3YU1PUOVd0ay5XLvUvswl7hGMkjreQQ9LScAU3sh
+         WdJFdY1lnTbGWS3ZYvVcHSm19Er/v7XKyck+FvrSrPMq/bg3ajAhWxtSiqA/vSmmpqcM
+         PRcgElrgZz8Irozxf76vk4nW38Q58ztXYzwAon+v9maTT0f6u1AhVVHNDuGnHKxSZ5KC
+         dZfYXw8JwCg2muaoeB9hByDKF5eia66KfPgBlxau6oj1JkNERqXDwfsbqaOhwCBMN9Wg
+         vMI4yDSyxngtQLq98/37WsSGgAWxvvgp5mID5JeXuoR5NQGiasqtrhv4yfjB/2AQmeEN
+         aQJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796940620; x=1797545420;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KdWo5YzTkRhN9ZtEm6+E62M0XRGZid6LMxS7JKU5c8I=;
+        b=COYFyFFti4E5Iud70KVQzxLGp7aMWQEiQSfHoZcMWGmhihNzwePUOcquiSO7gBXq+x
+         vhyy/PZnwP4L4Ib1FsV4dqhsDfzz37nT95DoI8QoBUKFT/hwlTkZ8ZpHl6tnHVA2ReI0
+         ls5/psDhD8fjDatmuNgoMQbxnjLvUlh9ekqeXkH1TNpiwKdghkC5K6moTLl+7W3peJPW
+         tW30quffG8HgeA4eacWk9tqG3ql1Nymf5ig8c9Edm8eHin8axUOra3Vem2Rbem+hlYH/
+         CQdNxFPHEJsOvYEDbrbltmBaLqN6t6ebvbegSCE+b5WV+RxkloQZdCaZ5QJ7WLxnerjN
+         igPA==
+X-Forwarded-Encrypted: i=1; AL+hErHcjhOm+AUpdtHaYocXn2/0N9/FJeGAnMhw0936zbR5r2j4Dh05eDNzVle2wZOgV1GB7v7tK5MEPxuoZYY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QXLEAryoym7uqzmnuNwsDlpEJAkY7nshBo/b9fL4xqT4DqbKb
+	ZKHgrqbxNx0t0sGzizJlG136tccx0Dz2kSy/CGQiCL3fEvSSYGQHgv6DMNGgCCiptqU=
+X-Gm-Gg: AZFdTZfGmmtpWU/NGewYChpfq9UHXfsG8szeosxDY6tT9u+p39n1smCspjLnWVqk+n+
+	CZzQJnB3YGqGorxmt40919ITjWhEskN1R0GEHQXgrMVYg9di9RWy7mlWEq3jJ2QspIHlLdhOvC5
+	LLNLyDOK7MppoBIjjD+IMM6gJ8H0/v7aI3z9ebVFIxsjNZ6GPHjf8ha0PujXbnQn3L5SKSHrG6D
+	wiYNqVi30bpkYrnxaWgjwn6Ynt4bXwajDmLbsRi1IzLeWX5RfvDRzMnvwFk6Grl8mVXTtcEUCF8
+	DBeNa5CxO0lxsY+DueAz/m7Cxe81W4Rmc+8Kz+b9C3yw7ppCBh+W42dzjTx5nFeMdjL3pLI2ai8
+	W+4O1ZI8ORb4t5XrLbL/4KvhNsXty2BadQvghltYvj3pR2s1aGbmfZTsLlXIV++gbapI7SVhS6g
+	dyQ9InXP+UY0fu8ptKZAb88Mh4DDDdMTXQWfj4VD84Goi42C1yGeEKACz6fgLIsmrgxS2EG/2N2
+	uQk1K6gNVcu21mrn+5fpzTLwvGMpjPnq14bUsJi+0UbddLc2n0wbZqxDE7r1fXk3Sxpt3MsdWX2
+	fvHjHtx7k+WwMjG2riWduvEjsRYIZZg9qYHP4LNEHgrggTCNXVZvHyt/PAKV32H7o+NReFFrL52
+	3UPWXii2/4bM2aw27rkmg1rOH9jAywaTEqkxXe54qV/kdKqc3pNEEAIJaDxdbCH7PUNiQBFITai
+	KqQvoMgh9Pi2S8UTT2wywh
+X-Received: by 2002:a05:690c:d94:b0:8b3:4729:aa00 with SMTP id 00721157ae682-8b7608ba181mr1165857b3.18.1796940619586;
+        Thu, 10 Dec 2026 14:10:19 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:83bb:3d9c:7968:6970? ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb683bcsm1978207b3.7.2026.12.10.14.10.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 14:10:18 -0800 (PST)
+Message-ID: <7f6a326a84a3199aeaa912788e45007ad106480f.camel@dubeyko.com>
+Subject: Re: [PATCH v5 1/2] hfsplus: check the parent lookup after a node
+ split
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew Morton
+	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 14:10:17 -0800
+In-Reply-To: <a349245bf886fed7e587c5117ce3b390b683560a.1796890047.git.kyuwon.cho@skku.edu>
+References: <cover.1796890047.git.kyuwon.cho@skku.edu>
+	 <a349245bf886fed7e587c5117ce3b390b683560a.1796890047.git.kyuwon.cho@skku.edu>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
+ zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
+ ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
+ V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
+ jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
+ dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
+ ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
+ fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
+ p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
+ tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
+ 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
+ ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
+ EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
+ nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
+ p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
+ pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
+ D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
+ VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
+ GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
+ lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
+ Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
+ mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
+ La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
+ jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
+ 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
+ 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
+ sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
+ x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
+ xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
+ D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
+ JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,186 +139,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
 
-On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
-> +/**
-> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
-> + * @hw_src_id: Identifier of the routed Hardware Interrupt
-> + * @in_use:    Tracks whether this slot is used
-> + */
-> +struct irq_mtk_vdisp_slot {
-> +	u8 hw_src_id;
-> +	bool in_use;
-> +};
-
-Please read and follow:
-
-       https://docs.kernel.org/process/maintainer-tip.html
-
-> +/**
-> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
-> + * @vdisp: Main driver structure
-> + *
-> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
-> + */
-> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
-> +{
-> +	int i;
+On Thu, 2026-12-10 at 17:08 +0900, Kyuwon Cho wrote:
+> hfs_brec_insert() and hfs_brec_update_parent() look up the parent of
+> a
+> newly split node with hfs_bnode_find() and pass the result to
+> __hfs_brec_find() without checking it for an error pointer.
+>=20
+> Return the error instead, and leave fd->bnode on a node the caller
+> holds: hfs_brec_insert() puts the old node only after the lookup
+> succeeded, and hfs_brec_update_parent() resets fd->bnode to the node
+> it
+> holds, as on its other exits.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> =C2=A0fs/hfsplus/brec.c | 17 +++++++++++++++--
+> =C2=A01 file changed, 15 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+> index c56ca7a852b1..a6d890a6399e 100644
+> --- a/fs/hfsplus/brec.c
+> +++ b/fs/hfsplus/brec.c
+> @@ -154,12 +154,19 @@ int hfs_brec_insert(struct hfs_find_data *fd,
+> void *entry, u32 entry_len)
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	if (new_node) {
+> -		hfs_bnode_put(fd->bnode);
+> +		struct hfs_bnode *parent;
 > +
-> +	for (i = 0; i < vdisp->num_slots; i++) {
-
-        for (int i = 0; ....
-
-> +		if (!vdisp->slots[i].in_use)
-> +			return i;
-> +	}
-
-> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
-> +				      unsigned int nr_irqs, void *arg)
-> +{
-> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
-> +	struct device *dev = vdisp->dev;
-> +	struct irq_fwspec *fwspec = arg;
-> +	struct irq_fwspec parent_fwspec;
-> +	unsigned long hw_src_id;
-> +	unsigned int gic_irq;
-> +	unsigned int type;
-> +	int slot_idx, ret;
-> +
-> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
-> +	if (ret) {
-> +		dev_err(dev, "IRQ Translate failed\n");
-> +		return ret;
-> +	}
-> +
-> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
-> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
-> +		return -EINVAL;
-> +	}
-> +
-> +	scoped_guard(raw_spinlock, &vdisp->lock) {
-> +		/* Find a free slot in the crossbar... */
-> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
-> +		if (slot_idx < 0) {
-> +			dev_err(dev, "All IRQ slots are full!\n");
-> +			return slot_idx;
+> =C2=A0		if (!new_node->parent) {
+> =C2=A0			hfs_btree_inc_height(tree);
+> =C2=A0			new_node->parent =3D tree->root;
+> =C2=A0		}
+> -		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
+> +		parent =3D hfs_bnode_find(tree, new_node->parent);
+> +		if (IS_ERR(parent)) {
+> +			hfs_bnode_put(new_node);
+> +			return PTR_ERR(parent);
 > +		}
-
-That slot search does not require locking. The core code serializes all
-allocations through domain->root->mutex.
-
-> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
-> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
-> +
-> +		/* ...and finally keep track of what gets allocated. */
-> +		vdisp->slots[slot_idx].in_use = true;
-> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
-> +	}
-> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
-> +
-> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
-> +
-> +	/* Crossbar successfully set to route the interrupt, wire it up! */
-> +	parent_fwspec.fwnode = domain->parent->fwnode;
-> +	parent_fwspec.param_count = 3;
-> +	parent_fwspec.param[0] = GIC_SPI;
-> +	parent_fwspec.param[1] = gic_irq;
-> +	parent_fwspec.param[2] = type;
-> +
-> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
-> +					    &mtk_vdisp_irqchip, vdisp);
-
-Setting hw_src_id as the hw_irq number at this domain level is
-wrong. The source ID is provided by the caller, but the "hw_irq" at this
-domain level is the slot index which is used to set up the routing
-entry. That's what this domain is about, no?
-
-> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
-> +				      unsigned int virq, unsigned int nr_irqs)
-> +{
-> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
-> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
-> +	unsigned long hw_src_id = data->hwirq;
-> +	int i;
-> +
-> +	scoped_guard(raw_spinlock, &vdisp->lock) {
-> +		for (i = 0; i < vdisp->num_slots; i++) {
-> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
-> +				continue;
-
-If you use the slot ID above then you can spare this walk because you
-have the index ready.
-
-> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
-> +		bool anything_in_use = false;
-> +		u32 val = 0;
-> +		int j;
-> +
-> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
-> +		     j++, slot_idx++) {
-
-So this happily keeps going through num_regs even when the second
-condition is false. 
-
-> +			u8 src_id = 0;
-> +
-> +			if (mtk_vdisp->slots[slot_idx].in_use) {
-> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
-> +				anything_in_use = true;
-> +			}
-> +
-> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
+> +		hfs_bnode_put(fd->bnode);
+> +		fd->bnode =3D parent;
+> =C2=A0
+> =C2=A0		/* create index data entry */
+> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
+> @@ -466,6 +473,12 @@ static int hfs_brec_update_parent(struct
+> hfs_find_data *fd)
+> =C2=A0			new_node->parent =3D tree->root;
+> =C2=A0		}
+> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
+> +		if (IS_ERR(fd->bnode)) {
+> +			res =3D PTR_ERR(fd->bnode);
+> +			hfs_bnode_put(new_node);
+> +			fd->bnode =3D node;
+> +			return res;
 > +		}
-> +
-> +		if (anything_in_use)
-> +			writel(val, mtk_vdisp->base +
-> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
+> =C2=A0		/* create index key and entry */
+> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
+> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
+> >key_capacity);
 
-That code makes my eyes bleed.
+Looks good.
 
-> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
-> +				      const struct irq_mtk_vdisp_pdata *hwdata)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct irq_mtk_vdisp *vdisp;
-> +	struct irq_domain *domain;
-> +	unsigned int slot_num = 0;
-> +	int i, ret;
-> +
-> +	/*
-> +	 * Find the parent domain for creating the hierarchy later: this is
-> +	 * done before allocating the vdisp structure to avoid continuously
-> +	 * allocating and freeing, as that's practically the only thing that
-> +	 * is more likely to fail in here.
-> +	 */
-> +	domain = irq_find_host(parent);
-> +	if (!domain)
-> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
-
-Above you have a very elaborate 'anything_in_use' and here you use the
-most neutral name 'domain', which made me blink when looking at this:
-
-> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
-> +						    &irq_mtk_vdisp_domain_ops, vdisp);
-
-It's correct code, but intuitive is something different.
-
-> +	if (!vdisp->domain)
-> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
-> +
-> +	register_syscore(&irq_mtk_vdisp_syscore);
-> +
-> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
-> +	if (ret)
-> +		return ret;
-
-That ordering of register_syscore is clearly not intuitive either.
-
-Use devm_irq_domain_instantiate() and you can provide init()/exit()
-callbacks for the domain in irq_domain_info() and stick the syscore
-handling into them.
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
 Thanks,
-
-        tglx
+Slava.
