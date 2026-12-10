@@ -1,114 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868031;
-	b=BX/I84VdCv3p+2Xg4vMgOlQoew0RxMb7D8BLBOGTyuUHkQlMSZ5DngU8l6cXc6t/colg
-	 THWRkH49sWX940xofYwTZGmh9mvRm5PlojaCLBv9GQBVEoa4PbIWy0pXQyXV4i5aSe7RV
-	 c8UHhN5LyR7ZXUbtsQOp6flFIUoUqdJmnU04QL9jj8+6/+Ia990mfAOvhSXy3tzLgytSP
-	 lXxFYAHvwH8+6dxNYiJI/QUbGqCJWtj580GK6geRt1IfZk/Ld0MYYixNTTc/Kf59wCuV8
-	 g+BxDQglxocSSRLU7kDAY+1PZtqcB14MJEo7YOJGpPqH1bTMN9RsXqiDxyno9dA4rLA==
+	t=1796868230;
+	b=YasRmVxjMXFN9s0EB3IVr38gTHQQXcmURpSej2ezYqSBV6nrkv9+eMi91wMJ2eT8vKwE
+	 bIAU4KWnzD5jNx1Uyex3xIqjQWOdIzt6Vn2t4+VIrLkLQ8UnGvc5+3X7lAR/I045Js5Ig
+	 4BzvLCRt34w/mnknttlpUeLwOQ+VNTlxso9Y8IQ9MLf5aFZ6E851X4uOU3cNCbFt0iZX6
+	 P7FWyT9weuTw6yw5ug5o9nkMVAfp1Co03FtBqmiaP+Pr7ocQ3sJyI05L/LYrR9o1Bo2sy
+	 8PQKvwYz8x4CLqO+bNoaJcHhB49qVEXyVc+cekwuMz9MNaXlNMvLX9/uwcDFxSModZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868031;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
-	b=VoZjsDf7DHhfDvUyoXhjaSWTpEN3tCLd1x/iRE8XKc0fpZqt+6sZJZ6bi5+tFf/R1uqt
-	 7PJyj22gITP2csQi/QXHe7jevER60w83tSMgndv5nLtPlzj8MHvX6O4djYGDAWgQj8eoK
-	 iXO/4luoyxg520VRUtOVKT1UEPnVomMFqA1slHttFWMiO0jZwHhhkzA0oZgfuec46jBPO
-	 a9VBFWM9EyoA4QL8OJnxXyFQptEMW3xJFma6CE714meYwT0NDEZBBn8OhziGZWVMP+hCh
-	 iScVarM17q6Y3K9WiH8xbSQuMfVgC0zGuUoiYtwpe2ZihtolsL3NmN1kp8044PWt2tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BZ2Fkv+qTVgVrUH3M80IEiS3gzQIqzGsbakEsmqzCZ8=;
+	b=5KqLMBLe4MM9punaTP5nPq9euh0eGzczz9I4x6iAAlCJR1q7Vea5hot0Yi9iGig5WU8k
+	 0akU0eTU1ywo3DI7k1cGIydQfDbP3IxwYTdYUUoPfzmL5EHujt4jgrybcV5Z0avY9ydmT
+	 k3rd0QPg6p3J6pBU9F0Vmax73Xegq7nqz9PMk68IBLkk20ev4ifh56bBb+dmZOCPqliPj
+	 Ca7RWA0qXMyOfWZj121bIi+B1dCeXt2H3XJ8A9/Kdm7bmFD1akDHJc3rNd6gte4+JlkKB
+	 L5v42LzMBch9PK4rCoPaJvhY3COlDBzv0L7CjNSMgTJ6S7C4qAI/7sPeJv+Cpo2rO+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="Omj/fguL";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRgsXzYQ;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D449606A31A;
-	Thu, 10 Dec 2026 02:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D449606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924B0606A31A;
+	Thu, 10 Dec 2026 02:03:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Omj/fguL
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 901AF40E0277;
-	Thu, 10 Dec 2026 02:00:28 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 0juKjuGwRfWv; Thu, 10 Dec 2026 02:00:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796868025; bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Omj/fguL4g3HB7rfkEjLZ500yaH9oHhjMY7aEOinLdBFzxVa9wFYs5edWzztVZ37G
-	 75z2IbTLzCsw9jly2OZLAnLnah1P5lXGOnD4RnANrXI6Gz44dtRNSC7miijG/J8ZOz
-	 FAi4rUGmawIDK+J2SdjTKhAuTx1UKYZwQk7G+AFPKI9qMw/fKdzBw8Z1eLiQkrn/u5
-	 +15sH9CaMamP92Jl8AQG+WWJHErH1pSo8BlgzxQRIhkCzWDDSpmO0uyPxUrNBqwRtt
-	 r0mDIfi4OBwHxyc39xNWs+hcx9F6+pEyAONsyLggS+4uKUvh6DTwcIWt1UeZvdiicY
-	 TTIZWpUX2ANfp7PDtaghpRYEP+tSPGADZD0ifLMVeIJ3XXeL2BDPTIz0UhEF+wrM6a
-	 ANFf4chWGI6T4Yk2xD1dYhAe7qDPfjh+JZb+1vhPsIGGQUNwczUT1SBp0tTWmscf7h
-	 7TlYtPHy7uIAQiyVj+YEKfATuBUMqlU/O4VZyGN1+NYaksKx/XMHeGb3gS8xH+WF1Q
-	 4oGRR8Uvu9x5oQ/0VfPf1RPEGrouCV6iK2IqlAzN8F4i6UpJEiWUlySNSq4y6pwk1o
-	 ShzpsTzX66kshJqImIoTqhOowKGr4nwXuUJbXT+cesf4McjlRxS5k2aNnNCgeHtECr
-	 MzMRDA8x6OrRXdVqBZgcVlmI=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id AB51B40E026E;
-	Thu, 10 Dec 2026 01:59:23 +0000 (UTC)
-Date: Wed, 9 Dec 2026 17:59:21 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRgsXzYQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796868230; x=1828404230;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=BZ2Fkv+qTVgVrUH3M80IEiS3gzQIqzGsbakEsmqzCZ8=;
+  b=nRgsXzYQOK8E6022bT7BhEwx/2bD5z9dtcY9ZcMIaGvLaad/QEHi//7e
+   f+zzarynA/8MlhS1UbMBzsDy8294/lwKqdwjqjn5WYlcqPTEeLa+/pPLx
+   lXz6XRGk9E0ZBWnDoAJ6bg5PADuOJ8tThayZfyL4n7FpcA4deNZhyQPUD
+   wos81beIBHzfSznNKB40B9bOGnSjxvgKvENuFb2MfMTyf/pDSyRm2ASYL
+   T8+pQd5OTTPGICUGy2P5ZCnnpVfsk5A+a709SP/zgoqq8tm8bxfax4PPK
+   e5cT38ugNyJhh7Yi6VxlZmzBtOwGL8ZQHu7Ca5VTtiJn+Bw6vhubob7QM
+   w==;
+X-CSE-ConnectionGUID: sbWsI96vSGyLNxmEG1JBOw==
+X-CSE-MsgGUID: UwyQ03tQSLKv1YFyyqzrOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5759045"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5759045"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:03:49 -0800
+X-CSE-ConnectionGUID: fPM6STNhTYyDksY+QQLtZw==
+X-CSE-MsgGUID: 5FZmpklvTUyOs/DOa0JMJw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15412954"
+Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.157.15]) ([10.246.157.15])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:03:48 -0800
+Message-ID: <02eaf71c-129e-413c-ba1d-058af1454233@linux.intel.com>
+Date: Wed, 9 Dec 2026 18:03:47 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,50 +72,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209203133.6942f991@robin>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] platform/x86/intel/pmc: Add Sunrise Point-H support
+To: Daniel Betz <dnlbtz@gmail.com>,
+ Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Angel Lindo <angellindo@gmail.com>
+References: <20261208213810.562280-1-dnlbtz@gmail.com>
+Content-Language: en-US
+From: Xi Pardee <xi.pardee@linux.intel.com>
+In-Reply-To: <20261208213810.562280-1-dnlbtz@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 08:31:33PM -0500, Steven Rostedt wrote:
-> I swear with the age of AI and Sashiko reviews, the new policy is wait
-> for a minimum of one hour before resubmitting. But there's no more
-> "pinging reviewers" as you just need to wait a few minutes for the next
-> Sashiko review! After it comes in, you just submit the next series to
-> get the next update from Sashiko. :-p
-> 
-> When I was training for nationals in karate competition for doing kata,
-> my Sensei would make it a point to only correct 3 things in my
-> performance. After I fixed them, he would give me another 3 things to
-> fix.
+Thanks Daniel and Angel for sorting this out, and for the thorough 
+testing. This addresses my earlier comments.
 
-That's because he didn't want to discourage you too much for you to give up
-too quickly. Your Sensei sounds like a wise teacher who knows how to work
-people just the right amount... not that you would give up, the way I know
-you. :-P
+Reviewed-by: Xi Pardee xi.pardee@linux.intel.com
 
-> I feel like Sashiko is doing exactly that. It gives you 3 things
-> to correct and after you fixed them, it will give you another 3 things
-> to correct, even though they could have been corrected from the first
-> version!
-
-People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-yeah, it does find a lot of sh*t but sometimes it is just way off.
-
-No matter what, the only thing that holds true is that a human needs to look
-over. So yeah, it sure does help with review but at the end, one needs to
-review the review. I am sorry but this is the experience I'm making in recent
-months.
-
-Because even if it says "all good", it still doesn't have the creative
-thinking to actually even question a patch and say: why are you even doing
-this?!? This is a totally stupid thing to do, you should do it this way
-instead, or, no, don't bother doing this at all, this is not going to happen.
-
-Unless we decide to relinquish control and we all can go shopping and let AI
-do everything. I pity the humans who would do that...
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+On 12/8/2026 1:38 PM, Daniel Betz wrote:
+> From: Angel Lindo <angellindo@gmail.com>
+>
+> spt_core_init() decides between the Sunrise Point and Cannon Point
+> register maps by looking for the Sunrise Point PMC PCI device, but only
+> the SPT-LP ID (0x9d21) is listed. On Skylake-H/Kaby Lake-H systems with
+> a Sunrise Point-H PCH (PMC 8086:a121), pci_dev_present() fails and the
+> driver takes the Coffee Lake path, using cnp_pmc_dev. That map does not
+> describe this PCH, so the debugfs output is wrong.
+>
+> Seen on a MacBookPro14,3 (i7-7820HQ, PCH-H, PMC 8086:a121). With the
+> stock driver, ltr_show lists Cannon Point IP names (SOUTHPORT_A, CNV,
+> EVA, ...) and every entry reads RAW 0xffffffff. I was debugging why
+> the package never goes deeper than PC3 on this machine, and without a
+> working PMC map there is no way to see which PCH IP blocks it.
+>
+> Add the SPT-H PMC ID to spt_pmc_pci_id[] so these systems use the
+> Sunrise Point map.
+>
+> The PFEAR map is reused from SPT-LP as is. SPT-H has two more PCIe
+> controllers (SPD and SPE) which spt_pfear_map does not cover, so
+> pch_ip_power_gating_status is incomplete for them. Bits 13 and 21 are
+> RSVD in the SPT map but SPD/SPE in the Cannon Point map; without
+> documentation for PCH-H the map is left unchanged.
+>
+> Tested on MacBookPro14,3 (Apple firmware 529.140.2.0.0), kernel 7.2.5,
+> with the module built with this ID:
+> - ltr_show lists the Sunrise Point IP names, and the values match a
+>    direct read of the PWRMBASE registers through /dev/mem bit for bit.
+> - pch_ip_power_gating_status follows device state: LPSS reads On while
+>    the Bluetooth UART (00:1e.0) is bound and turns Off once it is
+>    unbound and the UART enters D3hot.
+> - No warnings on load.
+> - slp_s0_residency_usec reads 0 on this machine.
+>
+> Also tested on a second MacBookPro14,3, kernel 7.3.6: ltr_show,
+> pch_ip_power_gating_status and slp_s0_residency_usec match the
+> PWRMBASE registers read through /dev/mem; ltr_ignore and ltr_restore
+> set and clear the IP's bit in LTR_IGNORE at 0x30c; after a hibernation
+> the module is still loaded and LTR_IGNORE reads as before it.
+>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Angel Lindo <angellindo@gmail.com>
+> [Daniel: dropped the Fixes tag, stated that the PFEAR map does not
+>   cover SPD and SPE, added the tests on a second machine]
+> Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
+> ---
+> Changes in v2 (Daniel Betz):
+> - Dropped the Fixes tag.
+> - Stated that the PFEAR map does not cover SPD and SPE.
+> - Added the tests on a second MacBookPro14,3.
+>
+> I sent a patch for the same bug on 2026-12-05 without having seen
+> Angel's v1, and Xi asked us to coordinate. Since Angel's v1 got its
+> review on 2026-11-16 and no v2 yet, this is his patch with Xi's
+> comments applied, Angel kept as author. This replaces my patch. Its
+> Union Point ID (0xa2a1) is left out until someone can test it on a
+> 200 series system. Angel, if you would rather send v2 yourself, say
+> so and I'll withdraw this one.
+>
+> v1 (Angel): https://lore.kernel.org/all/20261005-intel-pmc-spt-h-v1-1-78c98e4f4620@gmail.com/
+> my patch: https://lore.kernel.org/all/CAH5ZuK96PB4dwHxHLKGA8xxL9tT_0Jr3=LuVfjWpVXK+Y_gV2Q@mail.gmail.com/
+>
+>   drivers/platform/x86/intel/pmc/core.h | 1 +
+>   drivers/platform/x86/intel/pmc/spt.c  | 1 +
+>   2 files changed, 2 insertions(+)
+>
+> diff --git a/drivers/platform/x86/intel/pmc/core.h b/drivers/platform/x86/intel/pmc/core.h
+> index e55164e58..7d3c4318c 100644
+> --- a/drivers/platform/x86/intel/pmc/core.h
+> +++ b/drivers/platform/x86/intel/pmc/core.h
+> @@ -36,6 +36,7 @@ DEFINE_FREE(pmc_acpi_free, void *, if (_T) ACPI_FREE(_T))
+>   
+>   /* Sunrise Point Power Management Controller PCI Device ID */
+>   #define SPT_PMC_PCI_DEVICE_ID			0x9d21
+> +#define SPT_H_PMC_PCI_DEVICE_ID			0xa121
+>   #define SPT_PMC_BASE_ADDR_OFFSET		0x48
+>   #define SPT_PMC_SLP_S0_RES_COUNTER_OFFSET	0x13c
+>   #define SPT_PMC_PM_CFG_OFFSET			0x18
+> diff --git a/drivers/platform/x86/intel/pmc/spt.c b/drivers/platform/x86/intel/pmc/spt.c
+> index b50534aa2..5c4b8d536 100644
+> --- a/drivers/platform/x86/intel/pmc/spt.c
+> +++ b/drivers/platform/x86/intel/pmc/spt.c
+> @@ -138,6 +138,7 @@ static const struct pmc_reg_map spt_reg_map = {
+>   
+>   static const struct pci_device_id spt_pmc_pci_id[] = {
+>   	{ PCI_VDEVICE(INTEL, SPT_PMC_PCI_DEVICE_ID) },
+> +	{ PCI_VDEVICE(INTEL, SPT_H_PMC_PCI_DEVICE_ID) },
+>   	{ }
+>   };
+>   
