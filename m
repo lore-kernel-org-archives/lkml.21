@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915841;
-	b=JGKLCUxkcsDguvLViGUYwyyOEVu9W0PEwqRx3bzw4+pkOpbImhIjgwZQ063kLApIxZgU
-	 0DVdSlA957nfNiLuEhVg9oM148PGNw2H7kfP6fiwWT2MY+zMZo1Aj3tz5a0VkzXDl2XEM
-	 RVODchLcQha7+tMBtzjobsTOueNd7h5I9ce3nicSMB2Ssm3aaTcZIgkvpcsv5jNQS+XAW
-	 rYKYbJqpmY5UME+5F+mtxex+nt9lLdX7EWtr+DRv72Fbravn1n/f2PXldwzwEcx0pUc+o
-	 +TTr1uCuWKEee/ZhijFSzUOI2RtHqOWWoghbkgnMC6E/uXdglt6q81QC7yc5AmsrZJg==
+	t=1796915844;
+	b=yWZxREubZwauyjZQUW9qC9eyspgnn1Vj3tFjeHF7FbMZDbKJQ5HrW5SmTrPN3XfKhEW5
+	 HlrlGB3AGjO2Aei3xhXVFPUCrct0Ug8M0DneSKJLFrp/37Mf5hQMRxYuUlMgP8xobTx5T
+	 2dTVlzK9g2OaLhWReWwBUDXyyjNEwoxd6xMfmY83FKkvzr0/igZQWQkMte9GMQFA06DZh
+	 uDH5He8f7RQpooQxkRtbTAekAH297Hm/mXmpnJggJgjDuZDRVQ/raCoAYfC/NRbecv6uK
+	 lJDXFnK9DggTybSzrjdn0v5/itaPRD56R56beQUvM7Is/AcCHhKooc1wX0XRh4JX98Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915844;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=LGfDqvPWlIk7hLY4lSGMvz/1nrdz/u2HIE+BiXl3GBg=;
-	b=g5+uvtOdvNcVWAWUu8QIKfvMxI1m11XUS9cDuB8NJkHLdA1yUSMOnjJQNng2pWPmv2Eb
-	 B/mdp6sXLzMq3d7G6lAZvN/W+66Oq0iJj0UBmudGHkUSQ4KLLRTTYisiLK3FbCL7OyeX+
-	 sfCeI2+lXNK6PkXDXzhOGxa+92inX5jB4P6xZG7unwUgoy2pUkO9tCs6iGELS5U72/CS2
-	 0pIvMBgoll8ZGtB6RLojsMi3ESgQjpids5rsALqWEHgWhQoqgvMM/xWBC1oHPMinFzgAj
-	 gGTgWsLLP2BGDv1URe9bhBcbYHPmbxAmlBQ+c21mqC+dr00v/2v9cBiPn80JPesjtFQ==
+	bh=62zM/8ZSYRUj1xBKWtin7kW+A3vcicRhmLQXyIgS6+A=;
+	b=Ha5qcLrFmaHBhYeXzJ26faFgRmWj7P0Vx3G7vc4y4Hb2c/m/iU+iyEMIRuFfhOVQb1yt
+	 TqwV2RPeVBZj2xtr3X7IasSKiBN2LdMHUfTtrT+GkbrX9bt13jFMxnorhHrGLZMhB5fhM
+	 M8YksahDLZAOlwZsJM6kQHvfAWWCnsFm8i7OMJXEgxWVtMMhfiZNaJ53kGgbjwK2MhWr0
+	 efnJco4PDaLT2yXU1U8iQsaZ8xAkFizP6iibbrTGz1wxdoeVuyVEmRo2sqTP+etvisjGh
+	 7ncbBhMEJzBXrOxd0qFtg6FvDi9XtRt1rJdXlA6TgELUTV0zRivPfeoi4vqloH09QHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GCaBbX+z;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=V0dp1NWz;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08932606A31A;
-	Thu, 10 Dec 2026 15:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08932606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637B1606A336;
+	Thu, 10 Dec 2026 15:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 637B1606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GCaBbX+z
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=V0dp1NWz
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7079abda6;
-	Thu, 10 Dec 2026 23:17:13 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7079a9b2f;
+	Thu, 10 Dec 2026 23:17:18 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: ram.vegesna@broadcom.com
-Cc: james.bottomley@hansenpartnership.com,
+To: kashyap.desai@broadcom.com
+Cc: sumit.saxena@broadcom.com,
+	shivasharan.srikanteshwara@broadcom.com,
+	chandrakanth.patil@broadcom.com,
+	james.bottomley@hansenpartnership.com,
 	mkp@kernel.org,
-	hare@suse.de,
-	dwagner@suse.de,
-	jsmart2021@gmail.com,
+	thenzl@redhat.com,
+	sasikumar.pc@broadcom.com,
+	megaraidlinux.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: efct: Fix potential request tag pool leak during initialization
-Date: Thu, 10 Dec 2026 23:17:12 +0800
-Message-ID: <20261210151712.428676-1-liguangshuo@mail.sdu.edu.cn>
+	linux-kernel@vger.kernel.org,
+	shuwang@redhat.com
+Subject: [PATCH] scsi: megaraid_sas: Fix potential double free after command allocation failure
+Date: Thu, 10 Dec 2026 23:17:17 +0800
+Message-ID: <20261210151717.428861-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -60,74 +63,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26087a9be03a1kunm2a9633e19a54b
+X-HM-Tid: 0aa26087bcf003a1kunmc8e1c74b9a55a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHxlMVklCTUpJGEhKTkkZQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSRkdVkwYGE0aTUoZTEMdQ1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
 	NDVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=GCaBbX+zsz3dLVEReWaCb5wHyedlFlXi3KAMT1y/PxDvcBD5zleAfH0fSd0brSmI1AaBX6tViJOO+Mm666A4TwOqEYEUS84GfMV6YmIFoQw/CgAzYxwqW9iIDaLgfq+IFUJS38iLKc2CwAjVUVZxEHrgNsYJhs78NXwvTOQBIY0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=LGfDqvPWlIk7hLY4lSGMvz/1nrdz/u2HIE+BiXl3GBg=;
+	b=V0dp1NWzGSaOYzN6oKgWjR7LkUJ0nZiNXVhvp5CDE0GHqz+7tGa2FRESQdywY2N/5V8w4MO+k5e3736+wNY351AicYfHobx0ZKIEMwxVRZbnwDfppjxnDTrrBIC2T2hNxa7Uop0ztopSiSCEOc9BqlfSeylWqjIu7N9Va7Y6JGg=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=62zM/8ZSYRUj1xBKWtin7kW+A3vcicRhmLQXyIgS6+A=;
 	h=date:mime-version:subject:message-id:from;
 
-After creating the request tag pool, IO setup, IO initialization or
-loop-map allocation may fail. These returns bypass the pool teardown,
-and transport initialization does not call hardware teardown on them.
+Command allocation rollback frees cmd_list but leaves the pointer set.
+The caller subsequently runs megasas_free_cmds_fusion(), which walks
+and frees the same array.
 
-Release the request tag pool before returning these errors.
+Clear cmd_list after the local rollback.
 
 This issue was found by our static analysis tool under development.
 
-Fixes: 4df84e846624 ("scsi: elx: efct: Driver initialization routines")
+Fixes: 70c54e210ee9 ("scsi: megaraid_sas: fix memleak in megasas_alloc_cmdlist_fusion")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- drivers/scsi/elx/efct/efct_hw.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/scsi/megaraid/megaraid_sas_fusion.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/scsi/elx/efct/efct_hw.c b/drivers/scsi/elx/efct/efct_hw.c
-index b79c6a7ea791..eb2fcd7ad1b1 100644
---- a/drivers/scsi/elx/efct/efct_hw.c
-+++ b/drivers/scsi/elx/efct/efct_hw.c
-@@ -1051,21 +1051,23 @@ efct_hw_init(struct efct_hw *hw)
- 	rc = efct_hw_setup_io(hw);
- 	if (rc) {
- 		efc_log_err(hw->os, "IO allocation failure\n");
--		return rc;
-+		goto free_reqtag_pool;
- 	}
- 
- 	rc = efct_hw_init_io(hw);
- 	if (rc) {
- 		efc_log_err(hw->os, "IO initialization failure\n");
--		return rc;
-+		goto free_reqtag_pool;
- 	}
- 
- 	dma = &hw->loop_map;
- 	dma->size = SLI4_MIN_LOOP_MAP_BYTES;
- 	dma->virt = dma_alloc_coherent(&hw->os->pci->dev, dma->size, &dma->phys,
- 				       GFP_KERNEL);
--	if (!dma->virt)
--		return -EIO;
-+	if (!dma->virt) {
-+		rc = -EIO;
-+		goto free_reqtag_pool;
-+	}
- 
- 	/*
- 	 * Arming the EQ allows (e.g.) interrupts when CQ completions write EQ
-@@ -1114,6 +1116,10 @@ efct_hw_init(struct efct_hw *hw)
- 	atomic_set(&hw->send_frame_seq_id, 0);
- 
- 	return 0;
-+
-+free_reqtag_pool:
-+	efct_hw_reqtag_pool_free(hw);
-+	return rc;
- }
- 
- int
+diff --git a/drivers/scsi/megaraid/megaraid_sas_fusion.c b/drivers/scsi/megaraid/megaraid_sas_fusion.c
+index 056cbe50e19e..5fc79b9c2976 100644
+--- a/drivers/scsi/megaraid/megaraid_sas_fusion.c
++++ b/drivers/scsi/megaraid/megaraid_sas_fusion.c
+@@ -611,6 +611,7 @@ megasas_alloc_cmdlist_fusion(struct megasas_instance *instance)
+ 			for (j = 0; j < i; j++)
+ 				kfree(fusion->cmd_list[j]);
+ 			kfree(fusion->cmd_list);
++			fusion->cmd_list = NULL;
+ 			dev_err(&instance->pdev->dev,
+ 				"Failed from %s %d\n",  __func__, __LINE__);
+ 			return -ENOMEM;
 
 base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
 -- 
