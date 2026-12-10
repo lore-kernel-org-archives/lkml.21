@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894257;
-	b=e1dpkirlvwqdhBV/jBH8ZZsvMCXWLRk3eMVj9Cf2vQLBqmW9gD92zlVPRFCNVwgzeAkk
-	 sdB7/MQ4Rq+5b/0oG6AUxqLtbMeKD647nyiuK20pYY1GPet1v0Yz0tonRHOMq/QH9RnAO
-	 UkC5IRFeCoarNvRLraZdIaPA5Gr/FWHW2rBZwNRw0kYspXdbwYJbVVVeIgX2YkAoKcrhy
-	 5GlhvquObX3f2+LlvSxyJ7K9kdHWBk6YPiky85sIbqmhmQR0udV+zl+haNgfvoJt/iyRZ
-	 O2yLkixmBhPvA1g606bfuH2daOajm35YcEKxp3kHNFwfHi3aQeVgSPOOKos9QGOGZ2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894257;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796894266;
+	b=N8SKMq31nPU5KRtrm9K65/bebubQyb0dGxRuTjF64T4GDlW5h+PBs3xgGvSNh2UX89Xa
+	 A4LgH3t2c6TpuIwdbkF3XWviivQvTKq+VTYye9dQfKgP0QAB5TrDtwjBAQlnZY/JF9A/+
+	 0cYBKziVO2nQpaUjVJ4d1/0MFqWEOdBQLOyyH2kRTE908vQF5AD4tne6ACxKHajmbY2Kh
+	 6F/x6Z+RVbi9WldM8DOzcKCMJQnrknpcJxWFIWbJTUaIiIEgG0Mn9IJ9ygeUiSNwUcwxI
+	 Dbn2g9Y5B7gW2gUJS9+cy2NJnMhG9Z4VszAGPslUZgL+obQb3p2yJPP9nNKUApXfd+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894266;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iXis4fxEItnSH/lyL6SNUDz2Gol1016V2ZVpgBOXcEw=;
-	b=J22q4Lvb+jaqaNLZzfsIKQulWVFQ2kwM8qQ3OFtc1IDDeYR+xvb7yYhd+59JibpOz+bp
-	 k8PLU7zCixYv5u/H6Yzgjhph01yhO45YSnDh/RDOrdBnTAZTCZFcku93vrkaZh4Zhdf7z
-	 hM0rKNXjjlDPhhWNALXtWOWlq+RQBs0u0sQOd0C7RVm21z1sVo/apgsbLWSTJ7M+yoBQz
-	 sYHIojTViuXa0x90RDKsvWEqtZzU6kCa57SBUL3k0APBLYyv8I10tgYhnYnRidRegAuOi
-	 VlMDqjII7+Qy4OOUUwUBL1jto7zUwY2qROTsQ2+0n2/9vAlOr/BGjIBO3NhNFbySyUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=p5Hnku+s;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+	b=fwAY2dxPAdf4lBj0nqBNLFbO3F3r4quLXJTK7vu7xRyHmO/gvEdCCnPJxAdECIA3Nqul
+	 0qqfUlfJY/oWIRsup3Bt4dFiS9p6csP/DoSnlmsAb3kKa8y1j1ZX+msN9GZceS6Uy24+5
+	 mNuSitB/MEEfY02asOtW+bGSD83VNMv/VyU0OIW3zfZv4zrz+2WulYcEZkOLsiqf3auf1
+	 sQlQKGCrENC4tsxCPr53N9VqV+0UMRyyBXWkbtAoBnwaWvNrnF3YuU+XxzNd9jYFN9bpg
+	 iFM1TqDgMiswh98BsipM348Yqc9hChR0ODXk7pg2Wx2T25Naahmum7HGbYtFRDhqacg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl+sVA5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.137
+Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D15A606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D15A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C427F606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C427F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=p5Hnku+s
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so3770999eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:17:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ukl+sVA5
+Received: by mail-yx2-f9.google.com with SMTP id 956f58d0204a3-67c23293d12so731052d50.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:17:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796894265; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hSzP/blITaX77TpL3ZVebnyA9RLviFeBe1/kjz99U6qkxT0jnmh/fYTslUwgrHVrQY
+         2Xcs59WsjkKybIOk6ffMIKrGgLOtztVqp4EbaIU3DgsJUC+mwTkMnR8S24v+SYicotck
+         mOoOq9KQdBhJKuRgCjfB0/ZhLU5m1al+hXckeQZBrm1GpCwBaq+pHo2uVdqvY1hVxEjF
+         dHINdwwiisBHNhUIvR7QaROaF1629VqVpixmnmE8X2/TMs+o9SZhjieIrjq0GuixvvGF
+         IuQiRS0OdO9RGNEyGnGpwB5+GvueEiO1bl2sbq+I2TypwvFrWzSORN/Y+2kUVCir1qNE
+         tmlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+        fh=1LmtQpEabduz83CPc0lMFJuYzRhV1sLtAWGajYwaxME=;
+        b=p99ccQFPbM1DciO+7HDWx+Ho15kqL5KHPQ2yVxIAY6Lknw9XowSS6G2U6ZyBLNgnj3
+         lRmfVMcSuoDcpecTlGq9JlIbviIIcrUmbsoDiETkh6RUmNuFvj8rE3FBcGn26DAjGuhR
+         Ia/raASBnz3b6Yw6+x0qJhhA9nV/EFSi5r0TIjCa+EPpRnhqvZD4lk+YZwXd7e6zYCsq
+         vrPjCPIxEYX9t3MqAgWoPBvdVT2OPls6aABBZYfvvrMZSMNNGDkYQPLV8KZI4qkWq8+F
+         vrdj/YUYMFr9ejK3I0u+JSDH6mC3Q4VUQm209+Ezw+UuXgGHKHaNZnFrrJiz8EooblMu
+         IfFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796894256; x=1797499056; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iXis4fxEItnSH/lyL6SNUDz2Gol1016V2ZVpgBOXcEw=;
-        b=p5Hnku+sXc8g0EErZyr2X3avUm/GJsRRklGgvJlaFBUDEF/7GdHj7JlrcRwtitk0oq
-         7I1tX/rNQTF9BrdUe1d/dewrRXn+t1FXF6GZhbA8VQpSb5sna/Z5SH+qdzxFiGzpY09i
-         LE9rm7ZjZH2PNy7ItsUwtUUNIMGAhRMOfe4tbapxb2EC2iWXlIkVyvPvI7u7zr98hbq2
-         CyPo4PeMGEZTRwXmOYMlg0i9oAvUwFE+l/I0Sjva34aSJ/mOnVp0idpiBjDh280weXbZ
-         c4rzURLxZjUe4JqBb0X7icOS8aYgLoU+CfhdqJmSeaKAmqjHN4sHLZ8CUorKm8gUEOJb
-         br8Q==
+        d=gmail.com; s=20260707; t=1796894265; x=1797499065; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+        b=ukl+sVA5IwM06tmYVWfp88QkpgSUrwbH5FbguyDYjGd3kSD+rRcLl9t/FlLMG9JOxB
+         WvFAT/sAKW0p7anZ+cmAC9BRNEPau4C44aHmhAZJn1711SeFJ8bf/ZjM0i8pXI83CB5X
+         rvnhsAdCzD6tjwDimWOarweZBTaJhkO4CcSHqtao3zKlmr815P0VCtiscW+JYNlWGcUm
+         D/+GnW0cAXTAwrlnKJ1ftKT4sDVUcPjHmKIOkgAF0oWb3nwka+2fBrflCf33/XDFNmlA
+         ZRdubDVqSnwrJS+IzSniCNROXlXbEeTgNvxxwggB3i+olsTc8KfxKCgzjyLG/87YF9hk
+         mIhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894256; x=1797499056;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iXis4fxEItnSH/lyL6SNUDz2Gol1016V2ZVpgBOXcEw=;
-        b=qpwTOfWLdlDd3DnN+NTQ9W7CdXswiksqyQfmg5eX4f2x6nTiqvGYs2JbfTV+wAuPb/
-         p6OsKT/MuqmDdc7l5MEJpe7nHFlI0xu1NH2B9YjASNTTTVbEmkNykdcTIeUP9fFNgsnm
-         +QK+Cnmc481VoeWOZUNjlAopO0UXy9o55K+JFH6DakrL0BrlPTSTh3hVbQUs6oHrkuKg
-         bfcs4RFbrQ0k5uizcvqWZcyQCyvvYJQRap8RMTLr1NLBSVvQhTeop4U9uMNZjluElUhl
-         X4A9ZVRe0KiURYr0OQviUPPv0wNOt8MojjwP4S0zA2vT5XiyJ9VQSlhmGs6v9uZ7zBML
-         Vk6w==
-X-Forwarded-Encrypted: i=1; AL+hErGO24tbZ58Zfv+vOwTIjpmS1NSU05EW+Uf01YvM7vRgk8c5Q6NZMOVZr9R6jbjAWTKov7KazcDFCp/OIgE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEljtFnPlnEhkYnZ6MAwv6+dW8m0AUXws4PB+Z+xbDoqhy9cing
-	IzSCj5zlmMLl9jIrqdfZnC+JNH1l9K81J1zeV2eiph7VkLSWEZdhyvL6Fzl5HIuLGTw=
-X-Gm-Gg: AZFdTZdWeRdduAmvqeVUl+QILrvSwJY2S1Q6J1+c9v0T/rL+3cBQNb2RqDSuthKKj9I
-	5/3Y5s3Wrfr0VyP0o2lzBKrVTZUMLaKkHwfWw2YoQ6MoKUEzyKD0l5oetln/UqFma+04lGyQRSm
-	NSkRUFLKprl0LuNZzTvVNIDgqEAIfK0ciTf7ZdDoX2ddM3QoDITTAALcDvfQDvdh1t7lnEftClL
-	4Amrj0S81Q/vG04HV2eX/jtqq8+eiq3vDZZhKiYhnrcQhSBz3e/qzep1YEz8+y3LEul3vLu0QNK
-	Lyl4TmkO3fnNZnUGTmoGxt9lhme1oL0rS0f5vflS/Owd5GohjNvxfRSxbNS77DeUHXWoquw2uP7
-	+r5AOEismL2cobljvV7N52iCHaDRMULC2/4+Ox4J72CxKfwrHmw33sv3qwaeHo0QeCxGGtVsuzx
-	wHUiabKrVth3+YxuAFjhu+8HUnALEOmP0/9iOQOOIVf2UUBStd3+f9KCkugEaFSfy4QMh8gxRQY
-	9iwsExf12Csz0JFsgXGF9RNxmPeSJrZeA/ZqV6bBoxEltsC1L313edqfaQXrjWyaZEUNWhUcEXi
-	2DDZl2Z4+HgwloxxbKg6Jvj16aBYNxFhehluGazPQ12XkCYcjVM6wICKdDeXGNc7f4l14bytM/3
-	P3EvHm/1u+v5pPoTvM/FfnIbbOfcV
-X-Received: by 2002:a05:7301:1b:b0:35d:4185:5395 with SMTP id 5a478bee46e88-389bc52324cmr5348653eec.16.1796894255482;
-        Thu, 10 Dec 2026 01:17:35 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm15643309eec.24.2026.12.10.01.17.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:17:34 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: Taehee Yoo <ap420073@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH net-next v6 1/3] amt: make the A-B source walk linear
-Date: Thu, 10 Dec 2026 09:17:30 +0000
-Message-ID: <20261210091732.4091243-2-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210091732.4091243-1-omar@blockcast.net>
-References: <20261210091732.4091243-1-omar@blockcast.net>
+        d=1e100.net; s=20260707; t=1796894265; x=1797499065;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Px9QudVZst1gdPjJboEbuwX2/cAvjuq6HZt3XP4xvr0=;
+        b=PNlBHmM4AOUEuuCrXxDPigfy6+QrqEfwiIhtZRoFUQaB0qv9PCXv5qfT+C6ETTCkfc
+         +fei3omcBNUucMTKjwL4BLl7LZbcMxU2JwI8h8LGiMQQeDZkcP9LnNO9Jc+OjD1ltDnA
+         F51XdzYPzgmUyCwUHvn+xHcBLDeI2W4JccHwPF906Ve84/xNwB/Iw3G1Lv+r3IjzQwDb
+         G0d7V90q/xyKWgDo3eYUXdVj88dZVqpB1ciRU7sDXT4anpndB+bRUsRO+SsaMfKsDA5c
+         gZQV2mI86vHMH45TwbMGn3BWj1/gLMSN5YBGeL1JgL/im4wLsJxof5OW8lSdjBNaYfQu
+         2F0g==
+X-Forwarded-Encrypted: i=1; AL+hErE7SDAhE1pgHbrMynoN2b1skH+IPLmYr71rL6YUpP8wYWW0acF4Lz32kp15Es4BcORwSK8SQ2QyudgCy60=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//A1PGsnoAKJeINs0V36yQu3wjyxcOmUv35YGj2MQnVVJ3AEQF
+	K+sk/9zjuXK1WDE+DfZkpY0pRk2vjLexz2xM3o2t7xDNRQPi099D8GU97/OIk/MoHRwvYldbNqh
+	eeuAZ19ywoxD0Tzc93O9FyWoWVQafjRE=
+X-Gm-Gg: AZFdTZdiX9a/MyaHcW0wOubuTMpAAOFDLbClDxBFaGCQ2DdSOCYs2ZhO3p7bDtNQCXb
+	e6DH1jjfq86tdxe+5csZzIfQdXV4sWujSF4x0790Hqc4VV8rrPqB76F87NvueODLMfwcyU6MG8z
+	kGXdTG63nGuZP2snG/hsRevRrx0xl9t/ymBMOzuU/tfpuNFEYIMG//TAPAG19XkzaIMBPqeqN5C
+	PNP2zpc2Sioz1mdOevgbRV4txyll7SdeEeQH67CParx6We+hixCmLWvlllNGQ5NrWLK2eHKOUiB
+	MfSTOfyqiMQJjKPC7/OAnETHkA0JAj4PdWnPoKTufMLruFJbyw+bdUXL/fxzk/AaeW0Y2Saxgtq
+	+LkvpRj6QP8Uqd4SUbLiDWhMda/0G2dgMRtL1
+X-Received: by 2002:a05:690e:4188:b0:67e:98f7:212 with SMTP id
+ 956f58d0204a3-6802db33410mr2317430d50.64.1796894264837; Thu, 10 Dec 2026
+ 01:17:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,103 +104,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210025131.3401706-1-l1za0.sec@gmail.com> <kkiubixoelbfcwdtx3eufrjqax55xdg4xtfqjsi6ntcuesu6du@pc7ilg4cusd7>
+In-Reply-To: <kkiubixoelbfcwdtx3eufrjqax55xdg4xtfqjsi6ntcuesu6du@pc7ilg4cusd7>
+From: Li Zao <l1za0.sec@gmail.com>
+Date: Thu, 10 Dec 2026 17:17:32 +0800
+X-Gm-Features: Aa3M54odccZiMc8nB1yjWUmT-Gf-s7MSH8Z0zrw-Cfm4xmDw16Ks47MQxvBWnKE
+Message-ID: <CAAwbnpc9HbX9uh8AVpnBg44ARwavfEqeGpwfxMmF1pKsz2p=pQ@mail.gmail.com>
+Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Kent Gibson <warthog618@gmail.com>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-amt_lookup_act_srcs() computes A-B, the sources of a group that a
-received record does not name, by comparing every source in the group
-with every source in the record. That runs under tunnel->lock in
-softirq and only the packet length bounds the record, so one Membership
-Update can already cost |A| * |B| address compares at the 128-source
-default.
+On Thu, Dec 10, 2026 at 4:30=E2=80=AFPM Bartosz Golaszewski <brgl@kernel.or=
+g> wrote:
+> As per my b4 response: I already applied it. When resending: either bump
+> the patch version and include the changelog or use the [PATCH RESEND]
+> tag.
+>
+> Thanks,
+> Bartosz
 
-Mark the group's sources that the record names with one hash lookup per
-record source, then act on the unmarked ones in one pass over the group,
-clearing the marks as it goes. The cost becomes O(|A| + |B|) and the
-result is unchanged: a marked source is skipped whatever its filter
-state, as the pairwise compare skipped it.
+Thanks for the clarification. I'll keep that in mind for future resends.
 
-Found by review (Sashiko, on the limits patch); not seen at runtime.
-
-Assisted-by: LLM
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
----
- drivers/net/amt.c | 43 ++++++++++++++++++++++---------------------
- include/net/amt.h |  2 ++
- 2 files changed, 24 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index b145ed3ca..79d68bcc7 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -1649,7 +1649,7 @@ static void amt_lookup_act_srcs(struct amt_tunnel_list *tunnel,
- 	union amt_addr src = {0,};
- 	struct hlist_node *t;
- 	u16 nsrcs;
--	int i, j;
-+	int i;
- 
- 	if (!v6) {
- 		igmp_grec = grec;
-@@ -1705,28 +1705,29 @@ static void amt_lookup_act_srcs(struct amt_tunnel_list *tunnel,
- 		}
- 		break;
- 	case AMT_OPS_SUB:
--		/* A-B */
--		for (i = 0; i < amt->hash_buckets; i++) {
--			hlist_for_each_entry_safe(snode, t, &gnode->sources[i],
--						  node) {
--				if (!amt_status_filter(snode, filter))
--					continue;
--				for (j = 0; j < nsrcs; j++) {
--					if (!v6)
--						src.ip4 = igmp_grec->grec_src[j];
-+		/* A-B: mark every source of A that B names, then act on the
-+		 * unmarked ones in a single pass over the group, clearing the
-+		 * marks as we go.  This is O(|A| + |B|) rather than |A| * |B|.
-+		 */
-+		for (i = 0; i < nsrcs; i++) {
-+			if (!v6)
-+				src.ip4 = igmp_grec->grec_src[i];
- #if IS_ENABLED(CONFIG_IPV6)
--					else
--						memcpy(&src.ip6,
--						       &mld_grec->grec_src[j],
--						       sizeof(struct in6_addr));
-+			else
-+				memcpy(&src.ip6, &mld_grec->grec_src[i],
-+				       sizeof(struct in6_addr));
- #endif
--					if (amt_addr_equal(&snode->source_addr,
--							   &src))
--						goto out_sub;
--				}
--				amt_act_src(tunnel, gnode, snode, act);
--				continue;
--out_sub:;
-+			snode = amt_lookup_src(tunnel, gnode, AMT_FILTER_ALL,
-+					       &src);
-+			if (snode)
-+				snode->sub_mark = true;
-+		}
-+		for (i = 0; i < amt->hash_buckets; i++) {
-+			hlist_for_each_entry(snode, &gnode->sources[i], node) {
-+				if (snode->sub_mark)
-+					snode->sub_mark = false;
-+				else if (amt_status_filter(snode, filter))
-+					amt_act_src(tunnel, gnode, snode, act);
- 			}
- 		}
- 		break;
-diff --git a/include/net/amt.h b/include/net/amt.h
-index 9ba097127..f36efcdd9 100644
---- a/include/net/amt.h
-+++ b/include/net/amt.h
-@@ -287,6 +287,8 @@ struct amt_source_node {
- 	struct delayed_work     source_timer;
- 	union amt_addr		source_addr;
- 	enum amt_source_status	status;
-+	/* Scratch mark for the A-B source walk, under tunnel_list->lock. */
-+	bool			sub_mark;
- #define AMT_SOURCE_OLD	0
- #define AMT_SOURCE_NEW	1
- 	u8			flags;
+Best regards,
+Haocheng
