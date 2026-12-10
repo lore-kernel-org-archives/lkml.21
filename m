@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905382;
-	b=LBP/wb/Scq8iVhPFQFiN/Jt8MSRhoMwi7zeSl7C8JZhE4hWI0Wsx0shCTAPEhV5CTaTp
-	 QDfRbPjQmQ6CJ18fRwMddFUohkrhkZHBk1xwkVivpfVAj/uOYFQWiIh/1je0fgH/EVWYk
-	 xOOgW+iMX/tPnh+SdX991n//Dh2Z7fwM/epMyDAcMZAm8QkbDC4HIW01DBLNmWVfIbtFH
-	 Ls72GNSmDcSn/LBiXTSxJNUs5aWMJjJEqHWUzXwuyOYwMzHcAHVZ/v+8+1SV5I7qXdCct
-	 r9zdWtcfwv0jTF9S+05rLNohJ6rCZvYnmpXxQWVWQjdtIZ1Y+E5HGwYLtMc4YiTTQiw==
+	t=1796905388;
+	b=vGklEBXtDX1mNAy9ZJ5EijhJe6yZldxOJQhEnjz2iTUuDX/DxINBOyO2YQyXrcEHzxCg
+	 3rGcQLR6ejLtfX7hG3TH8SB/Thr3vgO+xTzUxnaCFlW2JedY5fJQSE28bbv3Ov3nDQQgS
+	 HdMn+bLNPLfATFzED2A1dfvK2RIH4C5VG8ViVN6LpnDYsP8gmBqrj86SG4+fnjIJv5jfu
+	 MCcY4pX3HPOSX0OkAmwDzKgN6pXmf2GEvKiZkwdPy0s3TzjczLzoJ29nEk2tG1Wl9GU64
+	 aJbQ76QmRSa6KwKR6SV70yESt/cFUo82/r0a/bq9Ib+3m4dh4R7q+xVAebkNb9/RpXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905382;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Y9PYBXRAYfjqSHG6CajS85ytmN3D+EAwdf799L22veI=;
-	b=iGqKuyec1BdnwQTvu+pXcUz6l//zPk8qgscT/ffxHl3PUy6db5dqpXnPkv7LekS8T4iD
-	 j/iTwFDoPwhay4niqJc+rOk84eJv2cN4/JLGv704NBq0SfyT7CVhE57dvtOBoI01xNhZf
-	 t5hrwDhE+FTO4QYP1CjzOw6QGojXPg21d+LDYyBj9X8IFPCIuZ1pBzFNm1dm8OoLQ4i5x
-	 VHtGEIb0IwEGhN0pK3smt6Z1YyvXBfmJB81edobssUOqakX0TT7iwQ623m5IIMlEyBTq0
-	 0S7m/1tBUZ9burWimLO7fpfp/345tx5qblrq2ovIOycQzV/NoSCYZks2cibKk/wyRGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905388;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pk+3V76atUleYL4PvFG1xGa8X28mRJ+QBboAKvz8/hw=;
+	b=n3ozMMDf4sfkPYvrmwEZRyTfpkbU/UfuDRRr+hB/ZOVIwDdFf0kuBPNpLjEs9VzCwayU
+	 nPZGb51pwR30MJRN2ak0u+6P/+9sz3MURCXpHOOJ5TcsQCgiY2S0vvCTm+ka3lFq+b6WC
+	 4CPdHuEcXkBq6apLIH7cpbmWpzqTwT3i9R6g1R4XusLg+YWI0ratVdPwB+MqFzBP4dou3
+	 37YuARzwlQEvEgQ5EJOFB9b0A6BpEnhoATOnXzAvzRnPGhpf5p9vf+btud78nB8CZUi7n
+	 G1cfiKgy+mZBodULxMDC45GpRLc+Vo+jqYFVSV4qyos/TiRPQiLTXK07XUJeLwGcFDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYM6hFEg;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=EY9+Ev6T;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8BF606A31D;
-	Thu, 10 Dec 2026 12:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8BF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11984606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11984606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYM6hFEg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796905382; x=1828441382;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=Y9PYBXRAYfjqSHG6CajS85ytmN3D+EAwdf799L22veI=;
-  b=eYM6hFEgLH501cJ7afi2341mk3mDIJwefISUES6O1+Br/LxpKJI8sZux
-   BpHAhGMZxHcRRQXQyblNjknjOkVISrap+RbpPw5yI/G5uv0YnKD6iNL8k
-   AyNfXpZZvwiCO00hx2MKUKkIY/fPP/xW2TpBMtcEGV1kAiDpekJS8cEqU
-   8i4xfAkmKHX9GrV6KU4PrcPHlJaSPPr2dML/pxPUeaxMq2ugXHp0C6nxP
-   TBuZczH2q4kkHMWSHSdiKhNWQOZNI9uPOalkL7C0YDp1Y+RlL+lEFdmla
-   vbjDdd9l2IJFYcdKveH7UM+Ww4qXLcRVUIBWIkoAYeu4jMbdxu1af8hgJ
-   w==;
-X-CSE-ConnectionGUID: jJFlbYMDQSS/8y6aK5JEdw==
-X-CSE-MsgGUID: 3yMIQNWmSCSSYnT4bshvHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5884618"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5884618"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:02 -0800
-X-CSE-ConnectionGUID: ENHnyfJYQfO0EPK4WW+gFA==
-X-CSE-MsgGUID: W5sk9OzBTI6LP6olo8hhUQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15467088"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:00 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Ondrej Zary <linux@zary.sk>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261204201748.3203542-1-linux@zary.sk>
-References: <20261204201748.3203542-1-linux@zary.sk>
-Subject: Re: [PATCH v5] Introduce Synology x86 NAS LEDs driver
-Message-Id: <179690537488.7055.13356194653120133480.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:22:54 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=EY9+Ev6T
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id F2537240107
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:23:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796905384;
+	bh=pk+3V76atUleYL4PvFG1xGa8X28mRJ+QBboAKvz8/hw=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=EY9+Ev6TT2h5fwcr63RsCqO2QQGczH4kfFHFnP2EDWRZMOT2laxej1J/K5QmmIdkQ
+	 ChGZzfMfsAii3sHjk52/z7LpYZ/+AsN25aXfDSoateZSI8/yf7Pmq4IYKOH3FpPYPL
+	 NSk9p9XD9e/Au26PjP7E6tl6KmOLueN+KJjhAzwtDy+E7INt34uCiG5xuo0XXbGvPw
+	 OV3WK1MD7udYR74cIWuj3E6HMHdYa1kvQT5BhG/t1L91JBQw+FR70bk47ooWP2bHyK
+	 ccQWj/f6Go5OeE8vetI5uwfdUGhISbIryVg5jP1JhzEccMlPDPD3ylUjGbNmh7COnS
+	 sB4VhmVgT+jhQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jlX0j5Zrfz9rxS;
+	Thu, 10 Dec 2026 13:23:01 +0100 (CET)
+Date: Thu, 10 Dec 2026 12:23:04 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Laurence Oberman <loberman@redhat.com>
+CC: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
+ regressions@lists.linux.dev
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_iommu/vt-d=3A_Disable_superpages_?=
+ =?US-ASCII?Q?on_Haswell_when_integrated_graphics_is_enabled?=
+In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+Message-ID: <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,36 +78,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 04 Dec 2026 21:16:15 +0100, Ondrej Zary wrote:
+Am 09=2E12=2E2026 18:25 schrieb Laurence Oberman:
+> Hi Tobias,
+>=20
+> Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
+>=20
+> Nice simplification using INTEL_HSW_IDS=2E
+Dear Laurence, dear all,
 
-> Add platform driver for Synology x86-based NAS devices to support HDD LEDs
-> controlled by ICH9 GPIO pins.
-> 
-> Only DS411+II is supported for now (DS411+ should be the same except CPU).
-> 
-> Buttons and other LEDs are not supported by this driver because they're
-> controlled by a PIC MCU (connected through serial port).
-> 
-> [...]
+thanks=2E The Sashiko AI review is really cool=2E It suggested me to doubl=
+e check whether this many PCI fixups were needed, because they were expensi=
+ve=2E Knowing this simplification, I can see how some of the other quirks c=
+ould have been implemented differently, although they may have been in plac=
+e for a long time=2E
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+In any case V4 has passed the Sahiko AI review=2E Do we still need someone=
+ else to test the patch and add their Tested-by tag?
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
-
-The list of commits applied:
-[1/1] Introduce Synology x86 NAS LEDs driver
-      commit: e95e1cf171533e5578bbcbdab9b2e1f6eb631345
-
---
- i.
-
+Best regards,=20
+Tobias Laas
+> Regards,
+> Laurence
