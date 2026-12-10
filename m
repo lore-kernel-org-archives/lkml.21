@@ -1,107 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871928;
-	b=GSRyjQ2Ql/aaS6EIKRktzr/sUnrCuTFfMEtIET3GUuUCf40/4qixbvrazXlX9q6iTp1E
-	 89NvMF2dzPWoTACQ+fsx6Isqd39eTiydtDIwNoCVOU3wDMC2b2F3EFugg+efzSQaTIrW3
-	 9eUlEeGx3CxtO8f2lvk4Nw5K0e2EMccXA/3LFrJrhpZtLabvStQvJqbXqa5s9H1UA8UuU
-	 KePGgToE3TpPVISwf51QUssI81uiE0CrKhUgOI0B+qgnRKxM+1bkwVRX9fbKEebM9Uk0i
-	 j4lKz5/GekashwEwATo3NZ1XK844H8nNWXrs0ajYWDffUgHbnjWavYP12+P+qH19jog==
+	t=1796871995;
+	b=fRIWdVqztYFWIYMQBGAY0N0qKfGu2qzQyqpXzovtpqSHExjF6L5XVNVQ7VKxN4aflunm
+	 nE8us+gxIt8BEs0hNxl9ubIgY0jIsQqdI9im1fLAiO6TxDrdKZY3Pw/ySs7VEqDcoYFyv
+	 Ycs3c/JYs0wZi/6l7dR5vxD9CjGFPgdccdq8U5Kv3RPY3kgKQXj72GVQm1VOOFT/O0A+d
+	 VtxT2gSN7mNhk/qUMlpW+JMXAGfA5WRnlze/Vkw0Y0DXDsuILbJIJCJjqfoEshyHP7r7w
+	 BvW5Vt8FRCncMP7XDqa46UyMimddlH2o1GIHhg4kLLsogoNHZEZwn47PRjsek1+vR6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
-	b=Uc4R8JnjkJKtmh/5CssnLn3muZ5jUwrkj//szmDweIy2hECV9xDXORQfIZ24PQQYsV+g
-	 XRKm91RV82RWhf1RLEo5PAGgWHVniEjkusPI504EWMLpLgwRCCf36fFDCeD22LnzoLUW+
-	 0hn0closxtz+Um+GrQSAdCme1P5pvO1fzb3iiQqNq5DWo4SgEvSosoMft+ikb0UxrPzXA
-	 s6ar6BipODlSKrjThQ854Ck1oP6yndg0WSRdNGbqdHOUEDmz9HyHeVtt4ApQg0ZYnXz7w
-	 WlWhaJ3jf+0oY/Qq+eXRB1FvAAg6iEc4pgLdMxH+Aoe0NxkqTDhDFEo0N00YxxPI44g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871995;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0v0IOdf02PHJ5dkO4O1NBfke0js4fY7SqgA/XoWoKh0=;
+	b=uq5Ivuo114ss4b/qokpYG+F/R1aLWyLIRTfa/xVxeAkrBUGROqIz3cg2EjvyLxIZ58Cm
+	 pKp191a6Cb7VdA2zUoIg+wkm0oruw8gmeV91tdQDj+5rIK94/Sqz88gIGHgBuwaTXpBxs
+	 NpGBne9vsRzJQAdX+Cxnacn8ASF7JyaAbq6eNzMu3lKHXCwBP0PlIk/6keWX8DVfEWpAf
+	 K+GbMOuBjvs7Ogf3l5OOOY3tJwEaMYyM3tqmjbIfIGZmicJd/7P88N6/VwjAUmlVPYJSO
+	 q7hOR+bbtaVRjFo5N4iSaRJTyd9m5cYsJO2SSE+QQlcidolOquR4QuQd4RaIMpPs+4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+lQZSe8;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwEEKpI3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6D6606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B6D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A72606A31D;
+	Thu, 10 Dec 2026 03:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+lQZSe8
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f04e3bf46dso1800675ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:05:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796871927; x=1797476727; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
-        b=e+lQZSe8h6a1Xvm+cJTKoH9TgluXQfwr9bzfLj0DEo4OLwAJ1VLFfF724GVEcP+9v4
-         sKNI6/Ps6mKN1RGPqu5q5qpkGuoQFk11Wy1QentFywlIraAGIep17uImqva8iGsKEne8
-         5Wm65N6+SqOz5dsdGzkpYwK7l2zu9MTDxRCvqkL11+dYpHIrH3aXq/SMBw6oTeJXCmaj
-         +6T6/OwvXYw5sINPaCWnZQmsaJJoZt5YvU6bmVPcQgiStdhmhate6BbBI0q1kTuxnl7I
-         tOsEDcriwRmPjC5mp4vOIo8vBfVvQpGMAPp/ZRoC3eIyeqQUKmZ3VE7Qn1li0dd9l8dD
-         JDhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796871927; x=1797476727;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
-        b=x1Kn65WWBsWApmW+NfaMpiNZNXJqmx9N52Pm+0oCGUwkHAXJWri9b9MBO/N1N3Gl10
-         /dvwVCTpwW78vZM6qD8UM3CfVWSERua89BKxDJdiSn1v/3DhNBJAWbJyrDJT3uUcvYK2
-         L58tJ6Kr1fcGbFG8WNngG3zvMUXERYMkQBalfsjjt4vC8uMREzhBeF8Dn59JLji6R9Ni
-         FUgMhOWV/CEQSYxP6bHs+O3hLgvq6+kSnJCENxgeJJ3zXH9fNWohDJr5xtJU3UjU5GQ0
-         f6LV2P2Ao6n7rXEmPbuTHiKnKf0oCVF/bI6eZ2OL5/AGS8bEx/vYsNOB727tbI9BaqdK
-         axtA==
-X-Forwarded-Encrypted: i=1; AL+hErE2S1f93Mj8+FLn5hzT8Efa48HP/I8H2yUlJB3cI46ZUu2qs4CEBVi7sdRq3Tt8YHldT4QvY7UvLEPb8Bc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECyQW2c++dUb5dYW1dhxrXL8xQOmfq28+ed/JJm0qusuAYRKqn
-	tK0rj6nKvAga79vWTAb9DGzDWi6nRIQ53RJiRMfo6Lqq35Scl+60Y07h
-X-Gm-Gg: AZFdTZedT1PhHlX+YrPJL/XPDHuGXfrLGGH4pvJHpTlXRjJ89HOx0OJSgSz672SVt/j
-	CeGg9+B23zD1k997kpwiPmahvKXVuXr15KwO1TyiB7/bFynjXr/lWKkshFlri7SatLphokIks5z
-	uVRxZjEAgo1ZPPPJBsLovHr+RGHtF8ZrCt7UTQxwpeHKcxIKVmfh2jMYLAzhVKAesd2NEaj1gCi
-	vYi1Lguj95SlZLebox0kvR5sX6nHUHSjzhwo8CD9TQYK5m8bHiW7iCPzHshkv+o7qidPe6X1Ifv
-	qBi6L41XHfSFTwyFJ5DjNPuL/OkPGq5BtVhvC9l4AmdAgF3s9Ywgido5XjPHB6EA2vnHGjuh9b3
-	PfhsguWal3BQc3Cm0bJIuOCr0otYK0OhsWHKE76aAsdxmx95GXQLLBnDRt9yBbqQhUhUyC+g1nz
-	pnmSNzDWLwIr4aS2Ws8mkQqzd3f5Pbq7P4Ah6VFqGZGCzqeCB2K76UQZwmK7GnPUCKDYB8bweHu
-	+ZvHGlZcMxnRUuDJGPgBpMKybDfyS1U9sR75iEboXq7DVZQ35Gy3FWVHJcpdZcMpp6KGcTiSWp+
-	idAm10Y/Cha37DKJybIgT61ROQGY7NPZwV9Cv6rpxn2ze9+C0kzqFK3rX8CuiBWQBRTU/oB3diO
-	YY6nwwrqxXBgq5NYuq9HEeV0Ex1rKRQYAaQ==
-X-Received: by 2002:a17:903:190d:b0:2ed:ebc:460f with SMTP id d9443c01a7336-2f42c42ad0emr54399495ad.33.1796871927337;
-        Wed, 09 Dec 2026 19:05:27 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c555bsm28371365ad.28.2026.12.09.19.05.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 19:05:26 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 03:05:26 +0000
-Message-Id: <DNGPXR3AYFTK.2L9X9P3QCSQC7@gmail.com>
-Subject: Re: [PATCH bpf-next v4 0/7] bpf, fork: fix use-after-frees on task
- pointers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
- <oleg@redhat.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, "Rik van Riel"
- <riel@surriel.com>, <amd-gfx@lists.freedesktop.org>,
- <akpm@linux-foundation.org>, <peterz@infradead.org>, <mingo@redhat.com>,
- <kees@kernel.org>, <tj@kernel.org>, <bsingharora@gmail.com>,
- <eddyz87@gmail.com>, <memxor@gmail.com>, <yonghong.song@linux.dev>,
- <martin.lau@linux.dev>, <song@kernel.org>, <jolsa@kernel.org>,
- <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
- <jason.wessel@windriver.com>, <danielt@kernel.org>,
- <dianders@chromium.org>, <kgdb-bugreport@lists.sourceforge.net>,
- <sched-ext@lists.linux.dev>, <linux-mm@kvack.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwEEKpI3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DBF1F0092B;
+	Thu, 10 Dec 2026 03:06:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796871995;
+	bh=0v0IOdf02PHJ5dkO4O1NBfke0js4fY7SqgA/XoWoKh0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jwEEKpI3xlnT/pRFCBs5G5fx5dhGyUC+GblRS0RjMZNvcUxOhMAtAUs14LRvx0oiT
+	 i0jeQ+OheFU5Xzxd30U1ZB0j1txrTeoRzrHYwrPEIFw1Yu2CnA+vXvH6CdQPJSBjFK
+	 QJyC/qXFxuRQJ3ZiqQajJ43A+kHgjEuSPuK//6ULh9R3pvmv1xG2ZpW/wCE9nplGtv
+	 bSJOwYBPeHGAHthjrtRqbQh9asZdNOBKTju2B3Y54r7ZjVnS2iYkM9tWkQLUWUxpLx
+	 xwb5+0p5qjlIHdh66Qm6NQAZivQsmrcDKUD0FXdyKMZPtEKdKuyr4kC4v74uke/Bot
+	 /jsECLm1tkU5A==
+Date: Thu, 10 Dec 2026 03:06:27 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: LeVraiArdox <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/5] iio: light: hid-sensor-prox: Validate logical
+ bounds and handle signedness
+Message-ID: <20261210030627.0c65b703@jic23-hlaptop>
+In-Reply-To: <20261209185634.144123-5-ardox@axos-project.com>
+References: <20261209185634.144123-1-ardox@axos-project.com>
+	<20261209185634.144123-5-ardox@axos-project.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,14 +63,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 01:27 PM Chris Mason <mason@kernel.org> wrote:
-> - Patch 1: BPF thread walks.
-> - Patch 2: idle tasks, which never get a new parent.
-> - Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
-> - Patch 6: bpf_task_real_parent().  For idle tasks, it needs patch 2.
-> - Patch 7: a selftest for patch 6.
+On Wed,  9 Dec 2026 19:56:33 +0100
+LeVraiArdox <ardox@axos-project.com> wrote:
 
-Applied patches 1, 6 and 7 to bpf-next.
-No idea who can land the rest.
-
+> Proximity and human presence sensors can report out-of-range NullState
+> sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
+> is uninitialized, and may declare either signed or unsigned logical
+> ranges.
+What do we report on the IIO read_raw / buffers for those 'no target'
+cases?
