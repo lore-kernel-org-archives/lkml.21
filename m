@@ -1,93 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916904;
-	b=Mtb+4kSruCErPD2ZrA1oNG3qAcZguX2jOjmVGXMaK/j0y6Pms51BLt3b+LvCZWJbEmmB
-	 m8Ei+SxsAQSA02pBjbKhya158pXk4h33q5475drucA1jmyRnIll/RuVeyErLNh6z1abfl
-	 bOJQJ9ehh31IXUGdfW75SE23zvYjERbY3bPJ9fL5Qk67blbrAuphqn8cwMD9UJG11lVSA
-	 GnPXLUFlk/ortvBKnkXqR29CstD50u05WXgfBFZguPjFzGAGNPSxCTxHHv0IB4tRkTkmq
-	 iAfuyuvraluAQOSUYlUiykWNFn+4psf1HMLq4v++F2w6KeNwpnVBQErT0YjwD/U6akg==
+	t=1796916951;
+	b=2gF6LmZq63R0/hYgL6YsYh2EuUYrCEaZ+YRpunvNbSzz3x+xjRhUkNvfy0Aji11azkqd
+	 cz50rdjC29O5pGD+o9+gJd044IzfXorPe5v85DY6n5GIaddMO86jVQkw/HYoc0qVytPcS
+	 Ccs5wQdHLn4+UI4+Oe5rLIwyYftkc0/e5sQSpvWATaCMPZRXxChscnbdm5tjUK7nNg3Hz
+	 MhL5A6WfKr6mY0J77d3WPl89s3Y+PicmeIWUhw9XMwQWms1czOCwffMtG07MupHHcD5iu
+	 3QpvriH0VuSLwz8hV2IzemyrQOBc8hBUMraSDZDfNLuDGvc+MF/W01xMDzZHo6cegmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916904;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=ZnsGEk7hWg3pxVArXTDVCOSGGVZgSHDlUljzPQPjvIE=;
-	b=tymeGjLiIKK4fYyCrTtj2T34b6GglNDMQtrouANIaCa0G+w7wepR20osa3EwAFl4acbA
-	 Het0fFe01iCo2G0BJgKgDjFuIUoDnOpiwv7FHZVy4MahqqmTHNQZkgmSddSiNZoolbc3X
-	 vs7XLrAJwkPqFbn9GKHygqRvrh9kj/ZleOmP+m0Du3gYwzXQkEj7SmgmyrOm5AG6hsFNo
-	 YfgWdF8d2mkaNBotLIuIqT0rYb6R165GxNWZa7hG8SVuEq/pG9F07S2KbgkwC1IG+xWgf
-	 FnySwxnN1leO3bs4okfEws6M7UKGbgZqua2Qw1RELCfxzh04vj6da/2eNtbvmZqZ4aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916951;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CVpsXyHxQibrlBv4aqCE2y2/VsvUoXq+emvZpCM+5q4=;
+	b=NNiURLYfcBzLDZJAbdzl6fuDwFGYZW+LkoTYdaEJ+73BIkSvwCkB4b0nwBIQ1mlis+qR
+	 s/5b+PNbceFSDJr7dw5Z8TxiKXF59ceUJwKx8iMeRC+FP/C145UCggdA1LAIQVeDcIZa7
+	 zxP2dGS6RY+WQyTuYVgQkqV8XASwlOVeSG7H53kJc6dFQ+D++AlBUd0o2Rkwmg0ZCswH6
+	 eePIg52QX5jXcD41xywgo/XOb7q2fvdKAvf+5FqK0D1Kqjuzv3Of+4REDFeajQY5Gbr51
+	 megwA8UdZXKL7i2bm3L7dL1HTIq1EnkDpSgR90dPgNnbQtZeHkMHq2t83ZPdFVt0W5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ja+Jgu96;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="snkB/Tez";
+	arc=none smtp.remote-ip=91.218.175.158
+Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FBB606A325;
-	Thu, 10 Dec 2026 15:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1FBB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D86606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D86606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ja+Jgu96
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jlcGD1JNXz9sT5;
-	Thu, 10 Dec 2026 16:35:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916900;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZnsGEk7hWg3pxVArXTDVCOSGGVZgSHDlUljzPQPjvIE=;
-	b=ja+Jgu96M3v88vHLXHUW9S/1ZN8llzu794z7pG+oWo8f5rGlj7rFzj8ttnQdM+G1HnF0wV
-	lzyZq3BSv8sdLj5L6n8syAkJrwgUzSLm3D5Jsqdr63Hy94VhD+n96N6b6xYv9YhrRrlb1U
-	0cQmn+qPQHnOpAVhJOGC0m3TVXcmh7OvZNBStK8QVKUYRFl9XRROocc4enjHxXCTWK9IVT
-	1rd70gVw/u+1iYa4kOT2ddlZl/OCQRsDgrN6IXgNwSGtkqzjm1qRZUhsXi7vKsDN+7hqXb
-	bOAv8yVyhWWvAs3XxvNQTd31mIxddrLvdqes2z4Un/FqlmIh9pzwnPTUTe319w==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=snkB/Tez
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+jkNuSqTPGHZ6cgvZWS5+yylrb0tkGs66B/Bw+VUHWk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796916948; v=1; x=1797521748;
+ b=snkB/TezXX/iUp0+qyBzdCVSbGD/k+LTRCzKTRKYxRjvwhHJpWJpmW1Wu8q8Yw3RfEfdSdIW
+ 77w693azv36dS4d9TJKvMMln3W69WrXEd0lubQ9BTBBESqtBjNAJCwLDEylEPptMvFDV+i1tCgi
+ 0LR6gYwUI0QaYpEgBOooyS3w=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bea257af1a84397b;
+	Thu, 10 Dec 2026 15:35:48 +0000
+X-Mizu-Trace-ID: bea257af1a84397b
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org
+Cc: kernel@xen0n.name,
+	xry111@xry111.site,
+	guodongtai@kylinos.cn,
+	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v8 4/6] igb: keep the stack's Rx queues that still have an XSK pool
-Date: Thu, 10 Dec 2026 16:34:46 +0100
-Message-ID: <20261210153450.1913294-5-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
-References: <20261210153450.1913294-1-antonio@mandelbit.com>
+Subject: [PATCH] LoongArch: Fix PCALA64 relocations that cross a page in modules
+Date: Thu, 10 Dec 2026 07:35:35 -0800
+Message-ID: <20261210153535.45227-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,104 +68,330 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcGD1JNXz9sT5
 
-When igb lowers its queue counts by itself, after a fallback from MSI-X
-to MSI on resume or when enabling VFs, xsk_get_pool_from_qid() doesn't
-find the pool of a socket bound to a removed queue anymore. Disabling
-it then fails ("Failed to disable zero-copy!") and the pool's DMA
-mappings are never unmapped.
+From: George Guo <guodongtai@kylinos.cn>
 
-ethtool refuses to remove a queue that still has an XSK pool, but igb
-can't refuse a VF enable or a resume fallback. Keep the real Rx queue
-count up to the highest queue that still has a zero-copy XSK pool
-instead, so that the pool can still be disabled, and lower it at the
-next open. Copy mode pools don't need the driver to be disabled. The
-Tx count follows the device: an XSK pool is always bound to both an Rx
-and a Tx queue, and the lookup finds it through the Rx one.
+The extreme code model builds an address with
 
-Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket,
-bound to queue 2 when enabling a VF, and to queue 1 across a runtime
-resume forced to use MSI with a single queue (with a test hook): closing
-it warned and leaked before, not anymore.
+  pcalau12i  rd, %pc_hi20(sym)
+  addi.d     rt, $zero, %pc_lo12(sym)
+  lu32i.d    rt, %pc64_lo20(sym)
+  lu52i.d    rt, rt, %pc64_hi12(sym)
 
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
-Cc: stable@vger.kernel.org # 6.14+
-Reported-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Modules use it for per-CPU variables.
+
+The psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
+relative to the page of the pcalau12i, as lld and BFD do, but
+apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
+When the sequence crosses a page boundary and the 32-bit offset to the
+symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
+that are off by one, and the sequence silently addresses the wrong
+memory.
+
+The psABI requires the four instructions to be adjacent, so the
+pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
+Use its address for these two relocations.
+
+Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
+Cc: stable@vger.kernel.org
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
-v8: the comment in __igb_open() mentions the kept Rx queues (Sashiko)
-v7: no changes
-v6: only zero-copy pools keep a queue: copy mode pools don't need the
-driver to be disabled (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Janis)
+Tested on a LoongArch machine with the module below. Each case puts the
+sequence at an offset in its own page, so that the page boundary falls
+after the lu32i.d (4084), the addi.d (4088) or the pcalau12i (4092);
+at 4076 nothing crosses. The lo20 and hi12 cases target their own page
+plus an addend that makes the 32-bit page offset wrap, so an unfixed
+loader always gets them wrong. The sym cases target jiffies in the
+kernel image. The module fails to load if any case is wrong.
 
- drivers/net/ethernet/intel/igb/igb_main.c | 35 ++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+Without this patch:
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 3a794a8..94c8b83 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -4129,6 +4129,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
- 	return 0;
- }
- 
-+/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
-+ * refuse when it lowers its queue counts by itself, so keep the stack's Rx
-+ * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
-+ * count once it's gone, at the next open.
-+ */
-+static int igb_set_real_num_queues(struct igb_adapter *adapter)
-+{
-+	struct net_device *netdev = adapter->netdev;
-+	unsigned int rxq = adapter->num_rx_queues;
-+	struct xsk_buff_pool *pool;
-+	unsigned int i;
-+
-+	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
-+		pool = xsk_get_pool_from_qid(netdev, i - 1);
-+		if (pool && pool->umem->zc) {
-+			rxq = i;
-+			break;
-+		}
-+	}
-+
-+	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
-+}
-+
- static void igb_link_queue_napis(struct igb_adapter *adapter)
+  pcala64_lo20_4076  at page+4076: got ffff8000827a8100 expect ffff8000827a8100  PASS
+  pcala64_lo20_4084  at page+4084: got ffff8000827aa100 expect ffff8000827aa100  PASS
+  pcala64_lo20_4088  at page+4088: got ffff7fff827ac100 expect ffff8000827ac100  FAIL (loader not fixed?)
+  pcala64_lo20_4092  at page+4092: got ffff7fff827ae100 expect ffff8000827ae100  FAIL (loader not fixed?)
+  pcala64_hi12_4076  at page+4076: got 000f7fff827b0100 expect 000f7fff827b0100  PASS
+  pcala64_hi12_4084  at page+4084: got ffff7fff827b2100 expect 000f7fff827b2100  FAIL (loader not fixed?)
+  pcala64_hi12_4088  at page+4088: got 000f7ffe827b4100 expect 000f7fff827b4100  FAIL (loader not fixed?)
+  pcala64_hi12_4092  at page+4092: got 000f7ffe827b6100 expect 000f7fff827b6100  FAIL (loader not fixed?)
+  pcala64_sym_4076   at page+4076: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  pcala64_sym_4084   at page+4084: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  pcala64_sym_4088   at page+4088: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  pcala64_sym_4092   at page+4092: got 90000000032e19c0 expect 90000000032e19c0  PASS
+  7/12 passed
+
+With this patch:
+
+  pcala64_lo20_4076  at page+4076: got ffff800082798100 expect ffff800082798100  PASS
+  pcala64_lo20_4084  at page+4084: got ffff80008279a100 expect ffff80008279a100  PASS
+  pcala64_lo20_4088  at page+4088: got ffff80008279c100 expect ffff80008279c100  PASS
+  pcala64_lo20_4092  at page+4092: got ffff80008279e100 expect ffff80008279e100  PASS
+  pcala64_hi12_4076  at page+4076: got 000f7fff827a0100 expect 000f7fff827a0100  PASS
+  pcala64_hi12_4084  at page+4084: got 000f7fff827a2100 expect 000f7fff827a2100  PASS
+  pcala64_hi12_4088  at page+4088: got 000f7fff827a4100 expect 000f7fff827a4100  PASS
+  pcala64_hi12_4092  at page+4092: got 000f7fff827a6100 expect 000f7fff827a6100  PASS
+  pcala64_sym_4076   at page+4076: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  pcala64_sym_4084   at page+4084: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  pcala64_sym_4088   at page+4088: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  pcala64_sym_4092   at page+4092: got 90000000036e19c0 expect 90000000036e19c0  PASS
+  12/12 passed
+
+The test module:
+
+==> Makefile <==
+# SPDX-License-Identifier: GPL-2.0
+obj-m := pcala64_test.o
+pcala64_test-y := pcala64_main.o pcala64_cases.o
+
+# Hand-placed sequences with nop padding, not real functions: keep objtool out.
+OBJECT_FILES_NON_STANDARD_pcala64_cases.o := y
+
+KDIR ?= /lib/modules/$(shell uname -r)/build
+
+all:
+	$(MAKE) -C $(KDIR) M=$(CURDIR) modules
+
+clean:
+	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
+
+==> pcala64.h <==
+/* SPDX-License-Identifier: GPL-2.0 */
+#ifndef PCALA64_H
+#define PCALA64_H
+
+/*
+ * Addends for the CASE_SELF targets, relative to the case's own page.
+ * Both put the target page exactly 2 GiB (mod 4 GiB) from the pcalau12i's
+ * page, where the 32-bit page offset wraps.  A_LO20 makes the wrong anchor
+ * show in lu32i.d, A_HI12 in lu52i.d.  Shared by the .S and the .c file.
+ */
+#define A_LO20	0x0000000080000100
+#define A_HI12	0x000fffff80000100
+
+#endif
+
+==> pcala64_cases.S <==
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Each case is one 4-instruction PC-relative sequence
+ *
+ *	pcalau12i  $t0, %pc_hi20(target)
+ *	addi.d     $t1, $zero, %pc_lo12(target)
+ *	lu32i.d    $t1, %pc64_lo20(target)
+ *	lu52i.d    $t1, $t1, %pc64_hi12(target)
+ *	add.d      $a0, $t0, $t1
+ *
+ * placed at a chosen offset in its own 4 KiB page, so that the page
+ * boundary falls between chosen instructions:
+ *
+ *	pos 4076  nothing crosses
+ *	pos 4084  only lu52i.d is on the next page   (HI12 crosses)
+ *	pos 4088  lu32i.d and lu52i.d are            (LO20 + HI12 cross)
+ *	pos 4092  everything after pcalau12i is      (LO20 + HI12 cross)
+ *
+ * The function returns the address the sequence computes.
+ *
+ * CASE_SELF targets <its own page> + addend.  The addend is picked so the
+ * page offset from the pcalau12i to the target is exactly -2 GiB in 32 bits,
+ * so a loader that takes PCALA64_LO20/HI12 from the wrong page gets them
+ * wrong every time, wherever the module lands.  The target is never
+ * dereferenced, only computed.
+ *
+ * CASE_SYM targets a real kernel symbol (module -> DMW, the livepatch case).
+ */
+#include "pcala64.h"
+
+	.section .text.pcala64_cases, "ax"
+	.balign 4096
+
+.macro PCALA64_SEQ target
+	pcalau12i	$t0, %pc_hi20(\target)
+	addi.d		$t1, $zero, %pc_lo12(\target)
+	lu32i.d		$t1, %pc64_lo20(\target)
+	lu52i.d		$t1, $t1, %pc64_hi12(\target)
+	add.d		$a0, $t0, $t1
+	jr		$ra
+.endm
+
+.macro PAD_TO pos
+	.rept (\pos) / 4
+	nop
+	.endr
+.endm
+
+.macro CASE_SELF name, pos, addend
+	.balign 4096
+	.globl \name\()_page
+\name\()_page:
+	PAD_TO \pos
+	.globl \name
+\name:
+	PCALA64_SEQ "\name\()_page + \addend"
+	.balign 4096
+.endm
+
+.macro CASE_SYM name, pos, sym
+	.balign 4096
+	.globl \name\()_page
+\name\()_page:
+	PAD_TO \pos
+	.globl \name
+\name:
+	PCALA64_SEQ \sym
+	.balign 4096
+.endm
+
+	CASE_SELF pcala64_lo20_4076, 4076, A_LO20
+	CASE_SELF pcala64_lo20_4084, 4084, A_LO20
+	CASE_SELF pcala64_lo20_4088, 4088, A_LO20
+	CASE_SELF pcala64_lo20_4092, 4092, A_LO20
+
+	CASE_SELF pcala64_hi12_4076, 4076, A_HI12
+	CASE_SELF pcala64_hi12_4084, 4084, A_HI12
+	CASE_SELF pcala64_hi12_4088, 4088, A_HI12
+	CASE_SELF pcala64_hi12_4092, 4092, A_HI12
+
+	CASE_SYM  pcala64_sym_4076, 4076, jiffies
+	CASE_SYM  pcala64_sym_4084, 4084, jiffies
+	CASE_SYM  pcala64_sym_4088, 4088, jiffies
+	CASE_SYM  pcala64_sym_4092, 4092, jiffies
+
+==> pcala64_main.c <==
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Check the LoongArch module loader's handling of R_LARCH_PCALA64_LO20 and
+ * R_LARCH_PCALA64_HI12 when the 4-instruction sequence crosses a page.
+ * The sequences are in pcala64_cases.S.
+ *
+ * Loading fails with -EINVAL if any case computes the wrong address, so
+ *
+ *	insmod pcala64_test.ko && rmmod pcala64_test
+ *
+ * succeeds only on a fixed kernel.  dmesg has a line per case.
+ */
+#include <linux/jiffies.h>
+#include <linux/kernel.h>
+#include <linux/module.h>
+#include "pcala64.h"
+
+#define CASE(name)							\
+	extern unsigned long name(void);				\
+	extern char name##_page[]
+
+CASE(pcala64_lo20_4076); CASE(pcala64_lo20_4084);
+CASE(pcala64_lo20_4088); CASE(pcala64_lo20_4092);
+CASE(pcala64_hi12_4076); CASE(pcala64_hi12_4084);
+CASE(pcala64_hi12_4088); CASE(pcala64_hi12_4092);
+CASE(pcala64_sym_4076);  CASE(pcala64_sym_4084);
+CASE(pcala64_sym_4088);  CASE(pcala64_sym_4092);
+
+struct pcala64_case {
+	const char *name;
+	unsigned long (*fn)(void);
+	unsigned long expect;
+	bool fails_unfixed;	/* expected to fail without the loader fix */
+};
+
+#define SELF(name, addend, bad)						\
+	{ #name, name, (unsigned long)name##_page + (addend), bad }
+#define SYM(name)							\
+	{ #name, name, (unsigned long)&jiffies, false }
+
+static int __init pcala64_test_init(void)
+{
+	const struct pcala64_case cases[] = {
+		SELF(pcala64_lo20_4076, A_LO20, false),
+		SELF(pcala64_lo20_4084, A_LO20, false),
+		SELF(pcala64_lo20_4088, A_LO20, true),
+		SELF(pcala64_lo20_4092, A_LO20, true),
+		SELF(pcala64_hi12_4076, A_HI12, false),
+		SELF(pcala64_hi12_4084, A_HI12, true),
+		SELF(pcala64_hi12_4088, A_HI12, true),
+		SELF(pcala64_hi12_4092, A_HI12, true),
+		SYM(pcala64_sym_4076),
+		SYM(pcala64_sym_4084),
+		SYM(pcala64_sym_4088),
+		SYM(pcala64_sym_4092),
+	};
+	int i, failed = 0;
+
+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+		const struct pcala64_case *c = &cases[i];
+		unsigned long got = c->fn();
+		bool ok = got == c->expect;
+
+		pr_info("%-18s at page+%4lu: got %016lx expect %016lx  %s%s\n",
+			c->name, (unsigned long)c->fn & 0xfff, got, c->expect,
+			ok ? "PASS" : "FAIL",
+			!ok && c->fails_unfixed ? " (loader not fixed?)" : "");
+		if (!ok)
+			failed++;
+	}
+
+	pr_info("%d/%zu passed\n", (int)ARRAY_SIZE(cases) - failed,
+		ARRAY_SIZE(cases));
+
+	return failed ? -EINVAL : 0;
+}
+
+static void __exit pcala64_test_exit(void)
+{
+}
+
+module_init(pcala64_test_init);
+module_exit(pcala64_test_exit);
+MODULE_DESCRIPTION("LoongArch PCALA64 module relocation test");
+MODULE_LICENSE("GPL");
+
+ arch/loongarch/kernel/module.c | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/arch/loongarch/kernel/module.c b/arch/loongarch/kernel/module.c
+index 7d4d571ee55e..e2fad6611e0a 100644
+--- a/arch/loongarch/kernel/module.c
++++ b/arch/loongarch/kernel/module.c
+@@ -356,12 +356,35 @@ static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
+ 			long *rela_stack, size_t *rela_stack_top, unsigned int type)
  {
- 	int i;
-@@ -4151,9 +4174,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
- 	pm_runtime_get_sync(&adapter->pdev->dev);
- 	if (!test_bit(__IGB_DOWN, &adapter->state) &&
- 	    netif_running(adapter->netdev)) {
--		if (netif_set_real_num_queues(adapter->netdev,
--					      adapter->num_tx_queues,
--					      adapter->num_rx_queues))
-+		if (igb_set_real_num_queues(adapter))
- 			netdev_err(adapter->netdev,
- 				   "error setting real queue count\n");
- 		igb_link_queue_napis(adapter);
-@@ -4220,12 +4241,12 @@ static int __igb_open(struct net_device *netdev, bool resuming,
- 	if (err)
- 		goto err_req_irq;
+ 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
++	Elf_Addr pc = (Elf_Addr)location;
++	s32 offset_hi20;
++#ifdef CONFIG_64BIT
++	Elf_Addr anchor;
++	ptrdiff_t offset_rem;
++
++	/*
++	 * In the 64-bit sequence
++	 *
++	 *	pcalau12i  rd, %pc_hi20(sym)
++	 *	addi.d     rt, $zero, %pc_lo12(sym)
++	 *	lu32i.d    rt, %pc64_lo20(sym)
++	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
++	 *
++	 * the upper bits are relative to the page of the pcalau12i, not of
++	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
++	 * boundary, so compute them from the pcalau12i.
++	 */
++	if (type == R_LARCH_PCALA64_LO20)
++		pc -= 8;
++	else if (type == R_LARCH_PCALA64_HI12)
++		pc -= 12;
++#endif
++
+ 	/* Use s32 for a sign-extension deliberately. */
+-	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
+-			  (void *)((Elf_Addr)location & ~0xfff);
++	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
+ #ifdef CONFIG_64BIT
+-	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
+-	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
++	anchor = (pc & ~0xfff) + offset_hi20;
++	offset_rem = (void *)v - (void *)anchor;
+ #endif
  
--	/* Notify the stack of the actual queue counts. This needs RTNL: on
--	 * runtime resume igb_rtnl_resume_task() does it.
-+	/* Notify the stack of the queue counts, keeping Rx queues that still
-+	 * have an XSK pool. This needs RTNL: on runtime resume
-+	 * igb_rtnl_resume_task() does it.
- 	 */
- 	if (rtnl_held) {
--		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
--						adapter->num_rx_queues);
-+		err = igb_set_real_num_queues(adapter);
- 		if (err)
- 			goto err_set_queues;
- 	}
+ 	switch (type) {
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 -- 
-2.56.1
+2.53.0
 
