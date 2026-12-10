@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796887652;
-	b=z6c956PuD9NLTJbiRb3U+10vL+dmBc21tLt8dHvd9sVgU76l8rTkIDS1LtdEdAxBYUxK
-	 HUAOJ2CeFpy/pg7LgAQuOiRtwyle/y5fhDJT7E/8wlG0qO7M9KKUlZoz8ommQEKEYmgHg
-	 T4W4q08gt0Tx0Ocd7MHXiy2MimfZN+iiLAg3vuYPH99A539ybRF0EgkoTkn8TKPZsH/DO
-	 BSlqbsP4PP/5mybmuyg1aNjveVBl+mKMa5cM8uC4pCf06Y86j18/dWl9O99fgviiq9V6f
-	 B4QAPLmwewNyj5ZeDgptaIQ7Je/p5QkiU4ue/Y0Tuiuvr8Fl5+7Wzpjk9rXMGPqC/xw==
+	b=H4VYDZHnH2RnS/MkpwGmpXPdmPq+/+lbtFewuWB7SCAIOOZAj6MaiXyvrmQWIs67E3xh
+	 rTIJysdfsOQ+Z1oP+2EyyquilrasmHkTQz79F09TaXeQeV0TVs1iOVW/6vyGWRMUwE7yx
+	 3vMq8njHzWQFCf3C1mP7/ZcWWHtoFlkjOUmH2xTEXAXC+vJVV+R7OrDFUncgSKwlsbied
+	 Ewy3UtgwM+oZUWSBFcLVH7XTCXg/mw8IcfMkDEIGXMgDTgwjv4hRXqJmMHBt5ShCGq9pQ
+	 gPko0SIGDB5pVklzr+e3JHXF+H+2SC0izxEYz1LTS9cccJfrRUG5wCi6nFqvHcXDniA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796887652;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OM7grtyAm1I12uAKKQ0hVhDJw9dOU5Af458HD012G4E=;
-	b=OPZYM6bn6gdNN6BRuWQ7O2lqQnoVF0o2tmh1iR4em3b+LAXEPj6nZNFBt4ZWjNfs/moH
-	 xcn4sTSjk1Vn9Xr6zD85EXvEFGuB1SB0G+bFDLIU2JA8QIeQSrdykDYElDm45vYMfksIe
-	 N9j+TgWVkTD9LgGwJWQRhS4ndXWq9vWoI8VmubGToWM+QNPcyBfsikRh10Hjk/hudQaki
-	 6lOL1wExHxGwgzA0M3liy7CypgJU2ed4S5FtTi+D2UFtoRQRbVS1Sy8oEyLVnfPjEzszf
-	 J6EYTbpVTn7K84HekZ9gGfWwuBPYe7wlLWvbeZjhH6/hxXuVNucCar90DqjzrZ0pEjw==
+	bh=Y/L9f6aVME2xq6f4oi1qII07OHr+od3WfvCp62Y0Kw8=;
+	b=c+fh2i3q8RbWiuOxStjRce8lIMDgJb9JJAFD2LX1W0oz7YU2VgWCUmg+DdbVHmi+he1J
+	 0Ec1S5q1TrJVgF9FP0vb1SCkw86xvfncYIKYiVsE7nnBQ1fITOcvjgymyVdEYGYKfwlFu
+	 Q7bD+ZaQIJLL/AkriURoTifAB2JIKts8XfU9f7C77B8a4VLfzcFvXdWwXyMSeLtZdqw5Z
+	 koXETw4S0bubXj8JNJA0GRYNosVNbawyV2gtN9KGgjKO5i4e4ksm//e2MCFeouJ/GiQl5
+	 rk7klV+Z2XUUqWCyEr08TtOc2vOvft/tyHB4gzIyiwNGfFTlTJYXBpPYJkl7SWFaX3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsoUhX2+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4ifYakh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6005606A31D;
-	Thu, 10 Dec 2026 07:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C0A606A336;
+	Thu, 10 Dec 2026 07:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsoUhX2+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4ifYakh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796887651;
-	b=2WQO+GIYvi81m/Z+1bJ5DsperGNh4eeZNMZwBMY/1YuMFl4OSZpugpbXSmx8w7n7qxSd
-	 TY5Yb+wyEuqeGAr//oy17JwefNq0lBMa0wt434DWuW092Jzp+JeSlZEFYR2pcN35WNkc0
-	 vaf+yoYN4OltCC97+MA3OSPxVPcqip+OpC/dqdJNZ/9LPempeevanOXQ1nHzloQz0dsJz
-	 0IldRz69vRwpic3Bz8o+BqmLl2Es6QRNB+H8UEfkyceiUofmzFRGhd6PLSq1SKRnInMQO
-	 1XaUDgB4laUg0ABy6aCds1fYSmU1/M79f9WPAnxT7nNrvRqLxp0ncjkb7mn4anB2Cag==
+	t=1796887652;
+	b=0vlfd1GcUqUYDrngy2+vHw35ZOTkMZfhXXAcQ8aTAy+5gJJasjuV/gtTs0HgxYPLzmcN
+	 xVHg6bMRtt6sbs5QQbxsWnXqz7l5uV8sHP9K5P0Xp7n5PVx5KpM7TX8ABftI+YZQNcdAe
+	 mVNjjUSBfdhjU7yQyYi8117XYf878bd/N2PJ0VqaSI8SGfgHjAUlUTJAlwMScEq6YVrI3
+	 yJCyS5lQMXVmO51epawZPxGn4FoAUNaDw8cB9gL/SifYL1CTANu2XffAIXJ0Ht9iEqhlr
+	 q0wA/G281Sc5lj7u8augpY0VGAEMKY7eIUiMTphvnGpQJ53dxrOB2d+fVjqLvSzenBg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796887651;
+	c=relaxed/relaxed; t=1796887652;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OM7grtyAm1I12uAKKQ0hVhDJw9dOU5Af458HD012G4E=;
-	b=WxjZUAAkz8ApDmiiyVn462iR5IckHQxG+JkdWuS1v++l3/hjowGOrw9nDrpCAWoFC7sB
-	 8NGhUt0oCzp5UN6bAweudGJPPjARiuDBhYQZpI7ZhZrSmHETcNQXS50KgHlyzihSBw1Ov
-	 k5zRC8al+voPmEjJndOUoi0X66jMa8mfCxSeLQG8PtK9GEIwC/VjS1m6IloyBkcXzah4w
-	 ma+csztpSNQLOXGgZeJhwahuzDFma2zZjqz793kZJ8EvVhCoWUaIQJRFmHepQwKre2LAQ
-	 LZoNUwQIbO5iRwNnaaHwonLXWQP4o/hG5NNDkoceHGd7rSvu7M0CcKLs/xc0QA6SNvA==
+	bh=Y/L9f6aVME2xq6f4oi1qII07OHr+od3WfvCp62Y0Kw8=;
+	b=PvPw7RQViSTYWYZButTFm97dkgD9HcEGGGfQoJybrjaXYYzIWFPEL7vdtlliG60z3o+n
+	 CKf+1v2LW5OCxGEx7saH4uvYSFhKojCsvcqSENBX57rLZDJrpxLS5EyrUke0+FE2c7mVF
+	 DjRUjSM+VLEjSWvMQ3m28XE9BVt4BDHPZizs1g5uPEhqfhdw4E+zJvd0GZ0PEAw/gkFhy
+	 7FI45eYq8IEbkgeoYZ5SzGjHB9pIDikGXTjpY+S9/c8rkMbFBeScGpQ2nK7VopyH34Yi+
+	 PU9OU+MSC6QV+KdWadTKevRkxu2twLIZOfEkqbfyN/7zrm8KzXWSq5yHLEzFgc1uNZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DCA61F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 71A1B1F00A04;
 	Thu, 10 Dec 2026 07:27:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796887651;
-	bh=OM7grtyAm1I12uAKKQ0hVhDJw9dOU5Af458HD012G4E=;
+	s=k20260515; t=1796887652;
+	bh=Y/L9f6aVME2xq6f4oi1qII07OHr+od3WfvCp62Y0Kw8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jsoUhX2+NENNFpEyCa/gEntNObYCg/xIugF1zg7Jj2pA6yVqf4Unyxyt1S35oWfCJ
-	 Tge77xCQ/mDm1Y+33D7PvHYSbKfo2Ea4TdMptCnlCIBBmWR7t64ufYGqx89MU55Jja
-	 D1A7r0AL8eKG9rEfwdw6o9SApLoQbKvkQAe1XhfJTwgmf2i1h17Ic2n7FZVb9OmlIB
-	 u482cbaL4i0iMinDg4ybpX5xv8x8w8hUWxi7b7HIlu4c506uLrnvkyiSRDuFkdpmWp
-	 CuxkDt56qsPBmhSS/IUoy0Ig+FUwnDrnyobV605z05SJsbiroiUuK1PvJTaNWuZSfS
-	 hCKiu0iH/sZyA==
+	b=k4ifYakhiTdOwlnuDRiI8SsCo3UAykHu1zS7t4kF9nAqbPLQ0P05yXfrNOkoVIzhV
+	 dTFQsKl7Tw49esmohtEo5U9TwsvCNQUE5nJgm2RvRUgBGZ44w3n2feGdnuVhx4ld76
+	 J7cqOPEgajsyQU9N20MPLTfwi1FACOzmCDhH1lCeadm843GnrV2OyM/AWGIzVFFFst
+	 aD7ZMlqssN5GxBJ5ZtOwo6i4mUEJEOtzphPn6YzlJV1+WNYveneKYTntDFC0irYTgy
+	 f5nBEmMat+y+9XlU6lgrIu7OQXi7tM+4NjWl9DaelHLj6tJYyzvSC7cwBNcxWZYcHD
+	 UCyuxF3dJvUWQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF0F251E4B;
+	by lkml.kernel.org (Postfix) with ESMTP id F29A151E54;
 	Thu, 10 Dec 2026 07:27:30 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 10 Dec 2026 08:27:26 +0100
-Subject: [PATCH v3 1/3] ceph: stop writepages once nr_to_write is used up
- again
+Date: Thu, 10 Dec 2026 08:27:27 +0100
+Subject: [PATCH v3 2/3] libceph: add the CMPEXT OSD op
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-ceph-mmap-no-overwrite-v3-1-260336a2ba7d@clyso.com>
+Message-Id: <20261210-ceph-mmap-no-overwrite-v3-2-260336a2ba7d@clyso.com>
 References: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
 In-Reply-To: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796887648; l=2014;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796887648; l=3606;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=86ydf6pKFgU5BD1mPwQRpo/xXbb/vNv8BA+ifYsB+vs=;
- b=Ds2HAzSdGdB7Pv4fOByUu87LmSGn3RmE92JS1HqdISSu6YC3dABGQ/xr35hj38UeNY/0KY1gA
- 2m7ZwDVBpFgCNbJzIcBYRnPje7dWcZ4+1YWnOjLeKkVz7Q48NYmt7uV
+ bh=xJ9DkqwzNjc0TxydwU313Ilbe3fQ1x5I1l1n4WlXggo=;
+ b=md+jQ0tR5dtATBXIqoU9BsbuMPxl1mmzijIGifr6dpbiv9xvPhYVcAxLCii8Xv8czcpha9/tb
+ 8TbR9W5e+bnDCpmoQK6wKOoslgh9fvBdqSL2u98YsL8jrjCjg3qujeX
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,53 +106,87 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-has_writeback_done() has returned "done && index > end" since writepages
-was split into helpers, while the loop it replaced ran on "!done &&
-index <= end".  So setting ->done when wbc->nr_to_write is used up no
-longer stops a WB_SYNC_NONE writeback: it goes on to the end of the
-range, whatever chunk the flusher asked for, and holds up the
-writeback of the other inodes of the bdi meanwhile.
+CMPEXT compares an extent of an object with the data it carries and
+fails, with -MAX_ERRNO - <offset of the first mismatch>, if they differ.
+Bytes beyond the end of the object compare as zeros.  Placed before a
+WRITE in the same request, it makes that write conditional: the OSD
+applies the request as a whole or not at all.
 
-Stop when either holds, as before.
+Add the op code, and let osd_req_op_extent_init() set it up as an
+extent op whose data goes out with the request, like a WRITE.
 
-Seen with the next patches of this series, whose writeback of folios
-stored to through a mapping in MIX is per object: B dirties one byte in
-each page of a 64 MiB file through a mapping while C has it open for
-writing, and the flusher writes it back (KASAN + lockdep kernel,
-writeback_single_inode trace events):
-
-  |                  | Calls | Asked/call | Written/call |
-  |------------------|-------|------------|--------------|
-  | Without this fix |     1 |      13312 |        16384 |
-  | With it          |    16 |       1024 |   about 1054 |
-
-(Calls of ->writepages; pages asked for in wbc->nr_to_write and written
-per call.  The chunk asked for is the flusher's, from its bandwidth
-estimate.)
-
-Plain writeback sends up to wsize per request and stops after such a
-request anyway, so there one call wrote about 25K pages with or without
-the fix, for a 256 MiB file and 13312 pages asked.
-
-Fixes: ce80b76dd327 ("ceph: introduce ceph_process_folio_batch() method")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/addr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/ceph/rados.h |  1 +
+ net/ceph/osd_client.c      | 10 ++++++++--
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index de3431f28ba9..7c367f79782b 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1474,7 +1474,7 @@ int ceph_define_writeback_range(struct address_space *mapping,
- static inline
- bool has_writeback_done(struct ceph_writeback_ctl *ceph_wbc)
- {
--	return ceph_wbc->done && ceph_wbc->index > ceph_wbc->end;
-+	return ceph_wbc->done || ceph_wbc->index > ceph_wbc->end;
- }
+diff --git a/include/linux/ceph/rados.h b/include/linux/ceph/rados.h
+index 5b5c33845301..697e98270108 100644
+--- a/include/linux/ceph/rados.h
++++ b/include/linux/ceph/rados.h
+@@ -268,6 +268,7 @@ extern const char *ceph_osd_state_name(int s);
+ 	f(UNDIRTY,	__CEPH_OSD_OP(WR, DATA, 28),	"undirty")	    \
+ 	f(ISDIRTY,	__CEPH_OSD_OP(RD, DATA, 29),	"isdirty")	    \
+ 	f(COPY_GET,	__CEPH_OSD_OP(RD, DATA, 30),	"copy-get")	    \
++	f(CMPEXT,	__CEPH_OSD_OP(RD, DATA, 32),	"cmpext")	    \
+ 	f(CACHE_FLUSH,	__CEPH_OSD_OP(CACHE, DATA, 31),	"cache-flush")	    \
+ 	f(CACHE_EVICT,	__CEPH_OSD_OP(CACHE, DATA, 32),	"cache-evict")	    \
+ 	f(CACHE_TRY_FLUSH, __CEPH_OSD_OP(CACHE, DATA, 33), "cache-try-flush") \
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 22a793a4bdc8..ffbb0adb8924 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -383,6 +383,7 @@ static void osd_req_op_data_release(struct ceph_osd_request *osd_req,
+ 	case CEPH_OSD_OP_SPARSE_READ:
+ 	case CEPH_OSD_OP_WRITE:
+ 	case CEPH_OSD_OP_WRITEFULL:
++	case CEPH_OSD_OP_CMPEXT:
+ 		kfree(op->extent.sparse_ext);
+ 		ceph_osd_data_release(&op->extent.osd_data);
+ 		break;
+@@ -665,6 +666,7 @@ static void get_num_data_items(struct ceph_osd_request *req,
+ 		/* request */
+ 		case CEPH_OSD_OP_WRITE:
+ 		case CEPH_OSD_OP_WRITEFULL:
++		case CEPH_OSD_OP_CMPEXT:
+ 		case CEPH_OSD_OP_SETXATTR:
+ 		case CEPH_OSD_OP_CMPXATTR:
+ 		case CEPH_OSD_OP_NOTIFY_ACK:
+@@ -745,13 +747,15 @@ void osd_req_op_extent_init(struct ceph_osd_request *osd_req,
  
- static inline
+ 	BUG_ON(opcode != CEPH_OSD_OP_READ && opcode != CEPH_OSD_OP_WRITE &&
+ 	       opcode != CEPH_OSD_OP_WRITEFULL && opcode != CEPH_OSD_OP_ZERO &&
+-	       opcode != CEPH_OSD_OP_TRUNCATE && opcode != CEPH_OSD_OP_SPARSE_READ);
++	       opcode != CEPH_OSD_OP_TRUNCATE && opcode != CEPH_OSD_OP_SPARSE_READ &&
++	       opcode != CEPH_OSD_OP_CMPEXT);
+ 
+ 	op->extent.offset = offset;
+ 	op->extent.length = length;
+ 	op->extent.truncate_size = truncate_size;
+ 	op->extent.truncate_seq = truncate_seq;
+-	if (opcode == CEPH_OSD_OP_WRITE || opcode == CEPH_OSD_OP_WRITEFULL)
++	if (opcode == CEPH_OSD_OP_WRITE || opcode == CEPH_OSD_OP_WRITEFULL ||
++	    opcode == CEPH_OSD_OP_CMPEXT)
+ 		payload_len += length;
+ 
+ 	op->indata_len = payload_len;
+@@ -977,6 +981,7 @@ static u32 osd_req_encode_op(struct ceph_osd_op *dst,
+ 	case CEPH_OSD_OP_WRITEFULL:
+ 	case CEPH_OSD_OP_ZERO:
+ 	case CEPH_OSD_OP_TRUNCATE:
++	case CEPH_OSD_OP_CMPEXT:
+ 		dst->extent.offset = cpu_to_le64(src->extent.offset);
+ 		dst->extent.length = cpu_to_le64(src->extent.length);
+ 		dst->extent.truncate_size =
+@@ -2057,6 +2062,7 @@ static void setup_request_data(struct ceph_osd_request *req)
+ 		/* request */
+ 		case CEPH_OSD_OP_WRITE:
+ 		case CEPH_OSD_OP_WRITEFULL:
++		case CEPH_OSD_OP_CMPEXT:
+ 			WARN_ON(op->indata_len != op->extent.length);
+ 			ceph_osdc_msg_data_add(request_msg,
+ 					       &op->extent.osd_data);
 
 -- 
 2.53.0
