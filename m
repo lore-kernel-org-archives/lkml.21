@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925571;
-	b=0Zox4jAMg0Sg2KeA0W5Dxk+Zu/iO3ruJtRzskTllC9f3y+C3gT41+TOhiq2ZqzOZhL53
-	 AtsVXSmLrcmiG3Vb9EJ5xvDt9b59jebriwZXtmcxlW6pzgNUaQWLimBzXBTp82NO2vS5Z
-	 GQElbID3rqT3qoNFMbiz4x+g3fDRhFEh/ZvLoiXieuW4iu3R34ZuP1DACELfDxa7mXUCX
-	 NIOEXRF1v7UnD3EMpZQoUvsqyqz5MIOqzQI/wgjle9/dbeM+F5LKSLgMnmHIvzt/sEAuN
-	 eWSrCpfchZI5Hc8fh7ZYvIinkXQXExAPz+aXjl/b95frEt4MMoXXgUFR39RqzOiMq5w==
+	t=1796925568;
+	b=kuvlrdhzn7yz1/GlN1rk4hbYGq5LrF8QIyW3Mk7K7klgWTm8sUtm1OsP6KEd0acTDxdw
+	 7bB907u4Ys3xUY+ad0is1eqbKhO396JQe2WZ5pyQ8ToAmUG1BxuLAs8Bx+RF+lajzhNJM
+	 Qn1fWxTgrVzYv4AFVNmqyKSpvGlG+1EsJBJ4pHxGyGslXcma7mx/N5cNoKEGvgoAV06iF
+	 tThhTNtPXCC1Dy4J0dzEqLCJYtGzoc8Dz+9D3d7CE8L2AqLPiFKQfZTpUB+yqbqmQSxW3
+	 2EylVS/lYidJHLDHfsyScFNiGTQaqe0ofZC+EQX7cjxLqlZujpptmQIrlqGmfbDNo7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925568;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pZ05LpfV9fDnI0Lxj3V32/od5bKX2tOPgC9F8w/HcY4=;
-	b=xiSS0mmEBBqYJDSqGA5y3ozJd2kQj8q8YypS+xYm5Ruu4+JvHNwVFweAIOCjo40Nfg2u
-	 gCqmaBM5NfWLF+1rh+3hgDIVURZvp4Vv9g4+R0cR7pdkDgXJeaIzcndDfoyx0J2CDPFDa
-	 hjLLplu8aeodBUme2kCBTclm+3ukkr6wMyplb/e+s4VMHYl4+Z/KBs+GCrGSowzZJ2onW
-	 Y8/xRcj+pgwFZePTdrHk5opyGfR5e6g8zogaNHeFhHlPxem8TTU6Ltdcgh1utpf36Xp51
-	 xu6Bw4nvmaTqUHuBb+r3bSg71XukEAC1f0KI0AnLSD/lUX6wW3ZNdGzRXgfFxNPjaJA==
+	bh=wo+5f3BXAVBxZMcjTe0s6i+ezTAPZKCcmm/e2INbBXY=;
+	b=mY6tDqhbY8LbnogSQZeFTjf1JokMHOiJQn+FIpCQA5MnP8z6g5XHgXCCSgcmh1kAuxYP
+	 I2/Vl9knMlc2l66v+GIUaTXcXx6rtfsmvFyuBny0wyCNjGWd7Fdf5SyCgtYRE5oR33L5K
+	 kgJzgnrZBc4tvPmHAohnhcXNlG717wGzBtI4t1Z8fnKzklfYR0bHqs0WlW1I/9WZoquVe
+	 KPcnEWqgzPapIq7TzFTvXd4YJDy3GuPzTWW9gGjqw3PziiHND6XqJ5Qr5gQsWDqEFrdLo
+	 yeOTUxQA0bfUYo9pVrT3POdDOFCn8nu/HjLHo0OOhqRUrTapRRet9mQ+j3gb/S1h8Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KnJTpVmo;
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9IpG9jk;
+	arc=none smtp.remote-ip=95.215.58.201
+Received: from mta1.migadu.com (out-201.mta1.migadu.com [95.215.58.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB375606A6AF
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB375606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7182160A262D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7182160A262D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KnJTpVmo
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9IpG9jk
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1b8/3/0jvsybzowRXI3hsih4nqFOMrKgQDDtbPQwI4A=;
+DKIM-Signature: a=rsa-sha256; bh=ilnyOtUgpu3dxhTBTdJzFK9jsihLhyleyPyVmLgOlUI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796925568; v=1; x=1797530368;
- b=KnJTpVmokS4GGPYM5esO5zcPdsXFrg9zLqwSo74j3Nl4JJWVgjeA4K8cdxzCcKVYDjonIW6t
- B/e7WfQXlaby6o5WsgpKeRQYmkW8X0d17HjDW7I1mWDadgAP27qO7XNcy/kwGaOhFGhkmOt8FQl
- E0/7ArAMJpuVw3R4VTW6fpGU=
+ t=1796925565; v=1; x=1797530365;
+ b=T9IpG9jkDHozGgNWnoxXtYREXsTcPEL45M3rDE1a9HsVXJY5qEoEsTv3Nj93oG3XXQ3yrR/9
+ pSBHV5CvvpdLvAqYpG0sDVk4mWBUIKQlXnak/5zlS0MqQh3oxU504wIzFD70KemG6W2RhFjiEax
+ o5Iz0jbi251Aq5xkBw3cueCM=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e2abd3549a5e44e1;
-	Thu, 10 Dec 2026 17:59:17 +0000
-X-Mizu-Trace-ID: e2abd3549a5e44e1
+Received: by smtp.migadu.com with ESMTPS id 9fd7754a17fd5492;
+	Thu, 10 Dec 2026 17:59:16 +0000
+X-Mizu-Trace-ID: 9fd7754a17fd5492
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 12/19] HID: asus: add support for turbo buttons
-Date: Thu, 10 Dec 2026 17:58:51 +0000
-Message-ID: <20261210175858.68422-13-denis.benato@linux.dev>
+Subject: [PATCH v17 11/19] HID: asus: add support for gamepad mode
+Date: Thu, 10 Dec 2026 17:58:50 +0000
+Message-ID: <20261210175858.68422-12-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
@@ -85,440 +85,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ROG ally devices supports a feature called turbo buttons that allows
-the user to quickly toggle button state by keeping a button pressed,
-therefore allow userspace to configure the feature by exposing
-relevant sysfs attributes.
+ROG Ally devices can emulate either a mouse+keyboard (desktop mode)
+or an gamepad device (xbox360 controller in ROG ally and a custom
+DInput device on newer models): add support for switching the current
+controller mode via the gamepad_mode sysfs property.
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
-Signed-off-by: Khamunetri Clark <khamunetriclark@gmail.com>
+Also list available models with gamepad_mode_index to align with
+other handheld drivers.
+
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
-Signed-off-by: Jonathan LoBue <jlobue10@gmail.com>
+Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 351 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 351 insertions(+)
+ drivers/hid/hid-asus.c | 130 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 129 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 8a5bf80e920f..2dbd25539e7a 100644
+index e55aaf96ba76..8a5bf80e920f 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -242,6 +242,8 @@ struct ally_ff_report {
- 	struct ally_ff_data ff;
- } __packed;
- 
-+struct ally_btn_sysfs_entry;
-+
- struct ally_intf {
- 	struct hid_device *hdev;
- 	/* HID-core evdev of this interface. Reports for it land here. */
-@@ -258,6 +260,7 @@ struct ally_intf {
- 	 */
- 	bool sysfs_live;
- 	bool cal_sysfs_live;
-+	struct ally_btn_sysfs_entry *button_entries;
- 	struct {
- 		/* Guards live, update, and packet. */
- 		spinlock_t lock;
-@@ -893,6 +896,80 @@ struct ally_joystick_resp_curve {
- 	struct ally_joystick_resp_curve_param entry_4;
- } __packed;
- 
-+enum ally_button_id {
-+	ALLY_BTN_A,
-+	ALLY_BTN_B,
-+	ALLY_BTN_X,
-+	ALLY_BTN_Y,
-+	ALLY_BTN_LB,
-+	ALLY_BTN_RB,
-+	ALLY_BTN_DU,
-+	ALLY_BTN_DD,
-+	ALLY_BTN_DL,
-+	ALLY_BTN_DR,
-+	ALLY_BTN_J0B,
-+	ALLY_BTN_J1B,
-+	ALLY_BTN_MENU,
-+	ALLY_BTN_VIEW,
-+	ALLY_BTN_M1,
-+	ALLY_BTN_M2,
-+	ALLY_BTN_MAX
-+};
-+
-+static const char *const ally_button_names[ALLY_BTN_MAX] = {
-+	[ALLY_BTN_A] = "btn_a",
-+	[ALLY_BTN_B] = "btn_b",
-+	[ALLY_BTN_X] = "btn_x",
-+	[ALLY_BTN_Y] = "btn_y",
-+	[ALLY_BTN_LB] = "btn_lb",
-+	[ALLY_BTN_RB] = "btn_rb",
-+	[ALLY_BTN_DU] = "dpad_up",
-+	[ALLY_BTN_DD] = "dpad_down",
-+	[ALLY_BTN_DL] = "dpad_left",
-+	[ALLY_BTN_DR] = "dpad_right",
-+	[ALLY_BTN_J0B] = "btn_l3",
-+	[ALLY_BTN_J1B] = "btn_r3",
-+	[ALLY_BTN_MENU] = "btn_menu",
-+	[ALLY_BTN_VIEW] = "btn_view",
-+	[ALLY_BTN_M1] = "btn_m1",
-+	[ALLY_BTN_M2] = "btn_m2",
-+};
-+
-+struct ally_btn_turbo_params {
-+	u8 turbo;
-+	u8 toggle;
-+} __packed;
-+
-+#define ALLY_TURBO_PERIOD_MAX 20
-+
-+/* Payload order. Not the same order as enum ally_button_id. */
-+struct ally_turbo_config {
-+	struct ally_btn_turbo_params btn_du;
-+	struct ally_btn_turbo_params btn_dd;
-+	struct ally_btn_turbo_params btn_dl;
-+	struct ally_btn_turbo_params btn_dr;
-+	struct ally_btn_turbo_params btn_j0b;
-+	struct ally_btn_turbo_params btn_j1b;
-+	struct ally_btn_turbo_params btn_lb;
-+	struct ally_btn_turbo_params btn_rb;
-+	struct ally_btn_turbo_params btn_a;
-+	struct ally_btn_turbo_params btn_b;
-+	struct ally_btn_turbo_params btn_x;
-+	struct ally_btn_turbo_params btn_y;
-+	struct ally_btn_turbo_params btn_view;
-+	struct ally_btn_turbo_params btn_menu;
-+	struct ally_btn_turbo_params btn_m2;
-+	struct ally_btn_turbo_params btn_m1;
-+};
-+
-+struct ally_btn_sysfs_entry {
-+	struct attribute_group group;
-+	struct attribute *attrs[5];
-+	enum ally_button_id btn;
-+	struct device_attribute attr_turbo_period;
-+	struct device_attribute attr_toggle_period;
-+};
-+
- /*
-  * Settings that must survive the controller powering off and coming back.
-  * No device or input pointers live here: every transfer uses the interface
-@@ -940,6 +1017,8 @@ static struct ally_prefs {
- 
- 	struct ally_joystick_resp_curve left_curve;
- 	struct ally_joystick_resp_curve right_curve;
-+
-+	struct ally_turbo_config turbo;
- } ally_prefs = {
- 	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
- };
-@@ -2165,8 +2244,261 @@ static const struct attribute_group ally_attr_groups[] = {
- 	},
+@@ -493,6 +493,20 @@ enum ally_command_codes {
+ 	CMD_SET_ANTI_DEADZONE           = 0x18,
  };
  
-+static struct ally_btn_turbo_params *ally_btn_table[ALLY_BTN_MAX] = {
-+	[ALLY_BTN_A] = &ally_prefs.turbo.btn_a,
-+	[ALLY_BTN_B] = &ally_prefs.turbo.btn_b,
-+	[ALLY_BTN_X] = &ally_prefs.turbo.btn_x,
-+	[ALLY_BTN_Y] = &ally_prefs.turbo.btn_y,
-+	[ALLY_BTN_LB] = &ally_prefs.turbo.btn_lb,
-+	[ALLY_BTN_RB] = &ally_prefs.turbo.btn_rb,
-+	[ALLY_BTN_DU] = &ally_prefs.turbo.btn_du,
-+	[ALLY_BTN_DD] = &ally_prefs.turbo.btn_dd,
-+	[ALLY_BTN_DL] = &ally_prefs.turbo.btn_dl,
-+	[ALLY_BTN_DR] = &ally_prefs.turbo.btn_dr,
-+	[ALLY_BTN_J0B] = &ally_prefs.turbo.btn_j0b,
-+	[ALLY_BTN_J1B] = &ally_prefs.turbo.btn_j1b,
-+	[ALLY_BTN_MENU] = &ally_prefs.turbo.btn_menu,
-+	[ALLY_BTN_VIEW] = &ally_prefs.turbo.btn_view,
-+	[ALLY_BTN_M1] = &ally_prefs.turbo.btn_m1,
-+	[ALLY_BTN_M2] = &ally_prefs.turbo.btn_m2,
++enum ally_gamepad_mode_index {
++	ALLY_GAMEPAD_MODE_GAMEPAD = 0x01,
++	ALLY_GAMEPAD_MODE_KEYBOARD = 0x02,
 +};
 +
-+static struct ally_btn_turbo_params *ally_btn_param(enum ally_button_id btn)
-+{
-+	if (btn >= ALLY_BTN_MAX)
-+		return NULL;
++static const char *const ally_gamepad_mode_text[] = {
++	"gamepad", "desktop"
++};
 +
-+	return ally_btn_table[btn];
-+}
++static const u8 ally_gamepad_mode_value[] = {
++	ALLY_GAMEPAD_MODE_GAMEPAD,
++	ALLY_GAMEPAD_MODE_KEYBOARD
++};
 +
+ /* Rumble magnitudes use the hardware's 0..100 intensity range. */
+ #define ALLY_FF_MAX_INTENSITY 100
+ 
+@@ -1409,6 +1423,112 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
+ static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
+ 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
+ 
 +/**
-+ * ally_set_turbo_params() - Set the turbo parameters
-+ * @hdev: The HID device to send the packet to.
++ * ally_set_gamepad_mode() - Set the gamepad operating mode
++ * @hdev: HID device the command packet is sent on
++ * @mode: %ALLY_GAMEPAD_MODE_GAMEPAD or %ALLY_GAMEPAD_MODE_KEYBOARD
 + *
 + * Context: Caller holds ally_prefs.lock.
-+ *
-+ * Return: 0 on success, negative error code on failure.
++ * Return: 0 on success, negative errno on failure.
 + */
-+static int ally_set_turbo_params(struct hid_device *hdev)
++static int ally_set_gamepad_mode(struct hid_device *hdev, u8 mode)
 +{
-+	struct ally_turbo_config *turbo = &ally_prefs.turbo;
++	const u8 payload[] = { mode };
 +	size_t buf_len;
 +	int ret;
 +
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_TURBO_PARAMS,
-+					       (const u8 *)turbo, sizeof(*turbo),
-+					       &buf_len);
++	if (mode < ALLY_GAMEPAD_MODE_GAMEPAD || mode > ALLY_GAMEPAD_MODE_KEYBOARD) {
++		hid_err(hdev, "Invalid gamepad mode: %u\n", mode);
++		return -EINVAL;
++	}
 +
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_GAMEPAD_MODE,
++					       payload, sizeof(payload),
++					       &buf_len);
 +	if (!buf)
 +		return -ENOMEM;
 +
 +	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
 +	if (ret < 0) {
-+		hid_err(hdev, "Failed to set turbo parameters: %d\n", ret);
++		hid_err(hdev, "Failed to set gamepad mode: %d\n", ret);
 +		return ret;
 +	}
 +
 +	return 0;
 +}
 +
-+/* Which per-button period a sysfs attribute operates on. */
-+enum ally_btn_period {
-+	ALLY_TURBO_PERIOD,
-+	ALLY_TOGGLE_PERIOD,
-+};
-+
-+static u8 *ally_btn_period_field(struct ally_btn_turbo_params *params,
-+				 enum ally_btn_period which)
++static ssize_t gamepad_mode_show(struct device *dev, struct device_attribute *attr,
++				 char *buf)
 +{
-+	return which == ALLY_TURBO_PERIOD ? &params->turbo : &params->toggle;
-+}
++	u8 mode_byte;
++	int i;
 +
-+static ssize_t ally_btn_period_show(struct ally_btn_sysfs_entry *entry, char *buf,
-+				    enum ally_btn_period which)
-+{
-+	struct ally_btn_turbo_params *params;
-+	u8 value;
++	guard(mutex)(&ally_prefs.lock);
 +
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.turbo_support)
-+			return -EOPNOTSUPP;
-+
-+		params = ally_btn_param(entry->btn);
-+		if (!params)
-+			return -ENODEV;
-+
-+		/*
-+		 * Snapshot the field while holding the lock: the store
-+		 * writes it in-place before the feature report transfer
-+		 * and rolls it back on failure, so reading it unlocked
-+		 * could observe a value that never took effect.
-+		 */
-+		value = *ally_btn_period_field(params, which);
++	mode_byte = ally_prefs.gamepad_mode;
++	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_value); i++) {
++		if (ally_gamepad_mode_value[i] == mode_byte)
++			return sysfs_emit(buf, "%s\n", ally_gamepad_mode_text[i]);
 +	}
 +
-+	return sysfs_emit(buf, "%hhu\n", value);
++	/*
++	 * The recorded mode only comes from the table above: an unknown
++	 * byte means memory corruption, not a userspace-visible value.
++	 */
++	return -EIO;
 +}
 +
-+static ssize_t ally_btn_period_store(struct device *dev,
-+				     struct ally_btn_sysfs_entry *entry,
-+				     const char *buf, size_t count,
-+				     enum ally_btn_period which, u8 max,
-+				     const char *name)
++static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *attr,
++				  const char *buf, size_t count)
 +{
 +	struct hid_device *hdev = to_hid_device(dev);
-+	struct ally_btn_turbo_params *params;
-+	u8 old_value, value, *field;
-+	int ret;
++	u8 mode_byte;
++	int mode, ret;
 +
-+	ret = kstrtou8(buf, 10, &value);
-+	if (ret)
-+		return ret;
-+	if (value > max)
-+		return -EINVAL;
++	mode = sysfs_match_string(ally_gamepad_mode_text, buf);
++	if (mode < 0)
++		return mode;
++
++	/* The text index maps to the byte the MCU accepts. */
++	mode_byte = ally_gamepad_mode_value[mode];
 +
 +	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.turbo_support)
-+			return -EOPNOTSUPP;
-+
-+		params = ally_btn_param(entry->btn);
-+		if (!params)
-+			return -ENODEV;
-+
-+		field = ally_btn_period_field(params, which);
-+		old_value = *field;
-+		*field = value;
-+
-+		ret = ally_set_turbo_params(hdev);
-+		if (ret) {
-+			*field = old_value;
++		ret = ally_set_gamepad_mode(hdev, mode_byte);
++		if (ret < 0)
 +			return ret;
-+		}
++
++		ally_prefs.gamepad_mode = mode_byte;
 +	}
 +
-+	sysfs_notify(&dev->kobj, entry->group.name, name);
++	hid_dbg(hdev, "Set gamepad mode to %s\n", ally_gamepad_mode_text[mode]);
++	sysfs_notify(&dev->kobj, NULL, "gamepad_mode");
 +
 +	return count;
 +}
 +
-+/* Generates btn_<kind>_period_{show,store,range_show}. */
-+#define ALLY_BTN_PERIOD_FUNCS(kind, KIND, max)						\
-+static ssize_t btn_##kind##_period_show(struct device *dev,				\
-+					struct device_attribute *attr, char *buf)	\
-+{											\
-+	struct ally_btn_sysfs_entry *entry = container_of(attr,				\
-+		struct ally_btn_sysfs_entry, attr_##kind##_period);			\
-+											\
-+	return ally_btn_period_show(entry, buf, ALLY_##KIND##_PERIOD);			\
-+}											\
-+											\
-+static ssize_t btn_##kind##_period_store(struct device *dev,				\
-+					 struct device_attribute *attr,			\
-+					 const char *buf, size_t count)			\
-+{											\
-+	struct ally_btn_sysfs_entry *entry = container_of(attr,				\
-+		struct ally_btn_sysfs_entry, attr_##kind##_period);			\
-+											\
-+	return ally_btn_period_store(dev, entry, buf, count, ALLY_##KIND##_PERIOD,	\
-+				     max, #kind "_period");				\
-+}											\
-+											\
-+static ssize_t btn_##kind##_period_range_show(struct device *dev,			\
-+					      struct device_attribute *attr,		\
-+					      char *buf)				\
-+{											\
-+	return sysfs_emit(buf, "%u %u\n", 0, (unsigned int)(max));			\
-+}
-+
-+ALLY_BTN_PERIOD_FUNCS(turbo,  TURBO,  ALLY_TURBO_PERIOD_MAX)
-+ALLY_BTN_PERIOD_FUNCS(toggle, TOGGLE, U8_MAX)
-+
-+static struct device_attribute dev_attr_btn_turbo_period_range =
-+	__ATTR(turbo_period_range, 0444, btn_turbo_period_range_show, NULL);
-+
-+static struct device_attribute dev_attr_btn_toggle_period_range =
-+	__ATTR(toggle_period_range, 0444, btn_toggle_period_range_show, NULL);
-+
-+static void ally_btn_turbo_init_attrs(struct ally_btn_sysfs_entry *entry)
++static ssize_t gamepad_mode_index_show(struct device *dev,
++					   struct device_attribute *attr, char *buf)
 +{
-+	sysfs_attr_init(&entry->attr_turbo_period.attr);
-+	entry->attr_turbo_period.attr.name = "turbo_period";
-+	entry->attr_turbo_period.attr.mode = 0644;
-+	entry->attr_turbo_period.show = btn_turbo_period_show;
-+	entry->attr_turbo_period.store = btn_turbo_period_store;
-+
-+	sysfs_attr_init(&entry->attr_toggle_period.attr);
-+	entry->attr_toggle_period.attr.name = "toggle_period";
-+	entry->attr_toggle_period.attr.mode = 0644;
-+	entry->attr_toggle_period.show = btn_toggle_period_show;
-+	entry->attr_toggle_period.store = btn_toggle_period_store;
-+
-+	entry->attrs[0] = &entry->attr_turbo_period.attr;
-+	entry->attrs[1] = &entry->attr_toggle_period.attr;
-+	entry->attrs[2] = &dev_attr_btn_turbo_period_range.attr;
-+	entry->attrs[3] = &dev_attr_btn_toggle_period_range.attr;
-+	entry->attrs[4] = NULL;
-+}
-+
-+static struct ally_btn_sysfs_entry *ally_create_button_attributes(struct hid_device *hdev)
-+{
-+	int i, ret;
-+
-+	scoped_guard(mutex, &ally_prefs.lock)
-+		if (!ally_prefs.turbo_support)
-+			return NULL;
-+
-+	struct ally_btn_sysfs_entry *entries __free(kfree) = kzalloc_objs(*entries, ALLY_BTN_MAX);
-+	if (!entries)
-+		return ERR_PTR(-ENOMEM);
-+
-+	for (i = 0; i < ALLY_BTN_MAX; i++) {
-+		entries[i].btn = i;
-+
-+		if (!ally_btn_param(i)) {
-+			hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
-+			ret = -EINVAL;
-+			goto ally_btn_err_cleanup;
-+		}
-+
-+		ally_btn_turbo_init_attrs(&entries[i]);
-+		entries[i].group.name = ally_button_names[i];
-+		entries[i].group.attrs = entries[i].attrs;
-+
-+		ret = sysfs_create_group(&hdev->dev.kobj, &entries[i].group);
-+		if (ret < 0) {
-+			hid_err(hdev, "Failed to create sysfs group for %s: %d\n",
-+				ally_button_names[i], ret);
-+			goto ally_btn_err_cleanup;
-+		}
-+	}
-+
-+	return no_free_ptr(entries);
-+
-+ally_btn_err_cleanup:
-+	while (i--)
-+		sysfs_remove_group(&hdev->dev.kobj, &entries[i].group);
-+
-+	return ERR_PTR(ret);
-+}
-+
-+static void ally_remove_button_attributes(struct hid_device *hdev,
-+					  struct ally_btn_sysfs_entry *entries)
-+{
++	ssize_t len = 0;
 +	int i;
 +
-+	if (!entries)
-+		return;
++	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_text); i++) {
++		if (!ally_gamepad_mode_text[i] || ally_gamepad_mode_text[i][0] == '\0')
++			continue;
 +
-+	for (i = 0; i < ALLY_BTN_MAX; i++) {
-+		sysfs_remove_group(&hdev->dev.kobj, &entries[i].group);
++		len += sysfs_emit_at(buf, len, "%s ", ally_gamepad_mode_text[i]);
 +	}
 +
-+	kfree(entries);
++	/* Replace the last space with a newline. */
++	if (len > 0)
++		buf[len - 1] = '\n';
++
++	return len;
 +}
 +
- static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- {
-+	struct ally_btn_sysfs_entry *entries = NULL;
- 	bool cal_live = false;
- 	int ret, i, cal_n = 0;
- 
-@@ -2227,7 +2559,15 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- 		}
- 	}
- 
-+	entries = ally_create_button_attributes(hdev);
-+	if (IS_ERR(entries)) {
-+		ret = PTR_ERR(entries);
-+		hid_err(hdev, "Failed to create button attributes: %d\n", ret);
-+		goto err_cal_groups;
-+	}
++static DEVICE_ATTR_RW(gamepad_mode);
++static DEVICE_ATTR_RO(gamepad_mode_index);
 +
+ /**
+  * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
+  * @hdev: HID device the packet is sent on
+@@ -2026,6 +2146,8 @@ static const struct attribute_group *const ally_cal_attr_groups[] = {
+ 
+ static struct attribute *ally_config_attrs[] = {
+ 	&dev_attr_xbox_controller.attr,
++	&dev_attr_gamepad_mode.attr,
++	&dev_attr_gamepad_mode_index.attr,
+ 	NULL
+ };
+ 
+@@ -2061,7 +2183,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ 
  	scoped_guard(mutex, &ally_prefs.lock) {
-+		intf->button_entries = entries;
- 		intf->cal_sysfs_live = cal_live;
- 		intf->sysfs_live = true;
- 	}
-@@ -2246,6 +2586,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- 
- static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
- {
-+	struct ally_btn_sysfs_entry *entries;
- 	bool cal_live;
- 	int i;
- 
-@@ -2260,10 +2601,14 @@ static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
- 			return;
- 
- 		intf->sysfs_live = false;
-+		entries = intf->button_entries;
-+		intf->button_entries = NULL;
- 		cal_live = intf->cal_sysfs_live;
- 		intf->cal_sysfs_live = false;
+ 		if (!ally_prefs.initialized) {
+-			ally_prefs.gamepad_mode = 0x01;
++			ally_prefs.gamepad_mode = ALLY_GAMEPAD_MODE_GAMEPAD;
+ 			ally_prefs.xbox_controller_enabled = true;
+ 			ally_prefs.initialized = true;
+ 		}
+@@ -2495,6 +2617,12 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+ 			hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
  	}
  
-+	ally_remove_button_attributes(hdev, entries);
-+
- 	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++)
- 		sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
- 
-@@ -2623,6 +2968,12 @@ static int hid_asus_ally_init(struct hid_device *hdev)
- 			hid_warn(hdev, "Failed to restore gamepad mode: %d\n", ret);
- 	}
- 
-+	if (ally_prefs.initialized && ally_prefs.turbo_support) {
-+		ret = ally_set_turbo_params(hdev);
++	if (ally_prefs.initialized) {
++		ret = ally_set_gamepad_mode(hdev, ally_prefs.gamepad_mode);
 +		if (ret < 0)
-+			hid_warn(hdev, "Failed to restore turbo parameters: %d\n", ret);
++			hid_warn(hdev, "Failed to restore gamepad mode: %d\n", ret);
 +	}
 +
  	return 0;
