@@ -1,49 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921015;
-	b=18jIz+a9zSjI4TGQ963FfrAd+ZvrYwUgh1n6sSYjjCXQZeu0OmnZwQC8DGdhtFs0ZzGc
-	 isW1pn9rWyxOBr/OjNHaPOPO6qhP4K7EUJVSEZQGAJV1ZJZPYKTYNQuf9vpdU3CCL78X0
-	 9rvmHQ5pOA2rw35wMnx4smSfpG6pYMsbKPgg8IRPsvOBl+Q4vreraRNqXgg39TayUzK0z
-	 KMs5t5eGFoek4AOUdokKDmlMn4plc2s4K7uU/oJZW94IZq42TshCIZOa/F/1nMr+zpYF8
-	 6vv0q+RBaUSk+xQSjvQ/TG6QxmXXkxH/ED9fVt5cHU1dMa8RvRuz677Jj4RFzhQ8aaw==
+	t=1796921028;
+	b=OtXlCOY++XCRqzvRwIwqdavfTlmotq9bS2PiBnlHCZcWs9Ts5d95hkDyglOPYPw4kKuz
+	 sGvziAOhZF2ZuYe+nhdvQKv4d81C/5sZINpgdUvopU9rqY+jLAbbFDS4Ftl4NhW3fvV3X
+	 spiLPAM83H8KoZOUFq1KzAkh8XRaiMhvDykUz0Z0hOMQQwApgzv6ZEWu5FXuSCazELsGI
+	 Y7y2Nabr8xwHzhfqTk1h9p0R3WO76u/u2xjM5tlEwOvNCYIPX2x6tMTijxwHjQpKhXgc3
+	 3aJtXbKQBkRdAvBBD6+UkbOa1AjwbUR+8111Sz3NyhwL7NaJ5k1Zi5JxPK27i3RX8XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921015;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ItopwLFEZG+jXl84RRUQ352OaZA7a8spJVBdE75gzds=;
-	b=a5rrEqVMU/EZwSBVvqtuTJbBEIZzhHwXRJza4HUueTKcY7ic92s6MJtN7kNwm4/neaQa
-	 X6XljOH18ara2xxSNASj1GH83UmVb+QEWz1vD31fYHee7veZJzZWzcgqMrOOd9MMFWn7e
-	 7q7s2+baaEY79KMC4c+yLfSzzazjYMUkHMk/hDW3iRXo0O5jCJFz6oxowWlpHIzrAwlwy
-	 ClnPh9dasOY+8SNslby1l/jzpuXPJuG1v3FYOMuxARoUMTmk6bo5osNuMqzMbFw/HTeJk
-	 Z7raCJDTG6eOsSfaNcJE2BwADopoC6fPNWYEtO3ITUOxzIt/56i9vgyTF7Vt294jEXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921028;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=V9LYOzavyd/Zyqk6VpeATBbwwB3HvVPhjVGe/k1nO8g=;
+	b=IbN6CYieuEb563mrZ81x0fVh0/WKwknPfXUaQi59P8d86Q8XS5ZChNqDblcl83YlD3S8
+	 j6riatptodHav0nhOJoGmgx7+YWIeYBZsSfTuEdBUbYitk3xTCXTXXnRcE7Gjc89SR0Jz
+	 5Ozi6X465sSyYiKAmb356V8mdF/Si9cJNgf0QDG6m6fPQTm1CkmcjJt0G+2sqALn9Fm40
+	 kjcSdc2yiya0UJ28YcgQNgzXQvyXbauzvYVyPZq6jP5/QG01+yqbi1b3NBlEewuT2BXEM
+	 rNQL/WAGdK1FKb9924ekiWurV+T9Z46JPNbwf/BvInGLFZ1bc2Fz+pT7+592B8ZUBeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VmvO9DS8;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4087606A334;
-	Thu, 10 Dec 2026 16:43:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4087606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="WjF/J31+";
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F65606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F65606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VmvO9DS8
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 211CA143D;
-	Thu, 10 Dec 2026 08:43:31 -0800 (PST)
-Received: from [10.0.129.60] (e122027.cambridge.arm.com [10.0.129.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9DA113F632;
-	Thu, 10 Dec 2026 08:43:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796921013; bh=cMQDv17v1uMJslAaiqwhYmuA7OwFHbYp0yg1KCzBAxc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VmvO9DS8JTUPn+cGdad5LY6H3RNAZEhqm6FP0xDSIUGPlI6ToBN1ZS3W0NICDdZrf
-	 lG1tBGa0SlRLPmxhgUAOAeQMJnqYPhp8S84U30R32x5Dhw+vLcUtYfgFKG3GwGF+7h
-	 6hVQ31gN8pfRTTn25t7Hg88aWoDjP8dbMAJ3nsOw=
-Message-ID: <c3552d04-e2db-4a9a-b56e-82523a10140f@arm.com>
-Date: Thu, 10 Dec 2026 16:43:26 +0000
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WjF/J31+
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0426a65e0so14542865ad.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:43:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796921026; x=1797525826; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V9LYOzavyd/Zyqk6VpeATBbwwB3HvVPhjVGe/k1nO8g=;
+        b=WjF/J31+t5Yas9An+mWF+mco6yrrVRflCex9uTah/018HUFptoJo0rh/GPYerffSn6
+         pIwZZXoxNHlcbUPpmImw8TzZfz78S5x9ynqb1ZaEApsSC8+HPC70YUxlsliFh39BCVwH
+         1naIC54A1hj9SKYmZ6G837JgUdw4qUFltIs0EjzjjitIWoj0t/Q+OdUB3r4U0QXcdZ2z
+         pvudJP85ZdCAtZxMbGZ0THwENYPgRHfP39XvGhb6aETtfFDMEvmBwcBIzNsZ+QHObtlo
+         17UCVxd3VcV/3Y+wXgUEj2SZKTx9irzqirsvLiPDKX5q4fUWqCh7m9+j81p2kA2BMpHH
+         rFxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921026; x=1797525826;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V9LYOzavyd/Zyqk6VpeATBbwwB3HvVPhjVGe/k1nO8g=;
+        b=nKDn+hIxxITn9A70ivXbcU1jAmn0xP9ncdh/VFG3oaJRkR2ro1b7bgzdBIR7/NUDqT
+         lByxDJeYdQIYm98yo6A9I4niY0l+sg6MNn+F1OIMnfxhafR4rHmhpbqgSaUERMkPwo5a
+         /orkTbBFwikm+EOlhsP0TVwSAo49PuMAjl5uQg9MbGZq8ZEkTg0VUKQ3KoDHfJvTgRrM
+         O/RyuO3bVr+CG40rTfiWAft7l395xAnO0ZsgMLUZUvBW8/LGah0mrh8YV64Qkvh19JC9
+         xr4+SWsYTUacLpVoLRWRx292Tf1DhWAh+Mw5S0Axh2Bj688gQjfgJTYHkRrdPWy5MYjV
+         H5UA==
+X-Forwarded-Encrypted: i=1; AL+hErH8mNERobeQboRv8r4GTlQTKDefB+D2s19C3yFbbhDReOBaTbhHGGWlqEc9VAB6LZVSF8/6my+gXABviw8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVJbfeZ3P0EagDTGIMcmzIPjjFs5GT1Ioye7m6d62fsiD84uyW
+	WifUbyPAIWQhm84tdjANiBFzOffQKIm7B0QpzEe0uey8/tt4ihFiNtKcRIbwNIdAK3w=
+X-Gm-Gg: AZFdTZcBMENk0fPLZUrf3fV1wfbhmLC/8oaS+3eBwdlIsW9siJP9SOw69FDADyd5m2F
+	Aan8/fm43cyw6pmylgnqaJrX23nztdVkiyuTjqhN/y/4pak5HQcIKDPG3kwntNg1Qjct+qrCqoE
+	IQScZNa/A0S5o2e9pQLZRkFiffjhJj2MmZlvI/+bIHxxla/n9tEUZpa4FRqMuq4Lq60HIqRzN7K
+	MFwK1gOVI/wA9bvUiF8EUtur4o2Ltn1pcVSojf8mRuBfmQBk/8euVh03MAfZDu8KFA/r9XB4HqC
+	FoSRCrvXYqn80dIhqLyv7hr+ZK/FgbwwQ8DN64Ow1DX3g9Ip+Mqd0zUM5ncR22TXEzUxre57wcO
+	T+b17msDnV4Q6P1QT4XqnC012oKiSKy+Y06XLehgcyv2LAn30+hwnr79vausUYfsSRkmD94wIPp
+	V1jjb072eoxoRx9jyxQyzrX49j2sbaXsCKnUZdWPaCqOTJ9mwOr7PPPSIQzGnlCBQCibyUlw1Ls
+	SOG6pEW/fheL5UA02q7232Y7at7PKXaVKDJDrXGxiwzMM2Ah5NITLtD55sADMdhAjbKxu2BOMUr
+	RIKWAyY3vcyYr6EbhPAQP9BD2h4dDBOv
+X-Received: by 2002:a17:902:d48f:b0:2f3:fd5a:8d3 with SMTP id d9443c01a7336-2f42c576c49mr64410805ad.67.1796921026254;
+        Thu, 10 Dec 2026 08:43:46 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:92bb:9c44:398c:65a1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3fc1fasm42681245ad.68.2026.12.10.08.43.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:43:45 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:43:42 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Jens Wiklander <jenswi@kernel.org>,
+	op-tee@lists.trustedfirmware.org
+Subject: Re: [PATCH v23 0/6] Introduction of a remoteproc tee to load signed
+ firmware
+Message-ID: <axrWvrAW_Gxg1t1D@p14s>
+References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,371 +107,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
-To: Lokanadha M R <lokanadha.r@oss.qualcomm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-7-steven.price@arm.com>
- <dcf9220e-5893-4e15-bee2-74a5bfac63eb@oss.qualcomm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <dcf9220e-5893-4e15-bee2-74a5bfac63eb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
 
-On 10/12/2026 11:05, Lokanadha M R wrote:
-> 
-> 
-> On 04-12-2026 17:27, Steven Price wrote:
->> The RMM owns the stage 2 page tables for a realm, and KVM must request
->> that the RMM creates/destroys entries as necessary. The physical pages
->> to store the page tables are delegated to the realm as required, and can
->> be undelegated when no longer used.
->>
->> Creating new RTTs is the easy part, destroying them is a little more
->> tricky. The result of realm_rtt_destroy() can be used to effectively
->> walk the tree and destroy the entries (undelegating pages that were
->> given to the realm).
->>
->> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
->> the protected IPA half, then use REALM_TERMINATE to move the Realm to
->> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
->> entries are not live and need no explicit unmap. Undelegate the root
->> RTTs only after the RD has gone away.
->>
->> Signed-off-by: Steven Price <steven.price@arm.com>
->>
->> ---
->> Changes since v5:
->> - Place RTT teardown after the mapping helpers it calls. Use the
->>    Realm unmap helper directly during destruction.
->>
->> Changes since v4:
->> - Clarify Realm liveness and drop the stale start-level explanation.
->> - Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
->>    only private mappings during teardown.
->>
->> Changes since v3:
->> - Match VTCR's minimum of two stage-2 levels for Realm RTTs.
->> - Use explicit config_lock cleanup in Realm destruction.
->>
->> Changes since v2:
->> - Use the actual stage-2 start level and correct the RTT skip
->>    granularity. Free SRO state on final teardown errors.
->>
->> Changes since v1:
->> - Tear down created Realms in both NEW and ACTIVE states. Fix the
->>    RTT start level, page accounting on failed undelegation, and
->>    handling of RTT granules returned by RMI.
->> ---
->>   arch/arm64/include/asm/kvm_rmi.h |   3 +
->>   arch/arm64/kvm/mmu.c             |  17 +++-
->>   arch/arm64/kvm/rmi.c             | 164 +++++++++++++++++++++++++++++++
->>   3 files changed, 183 insertions(+), 1 deletion(-)
->>
->> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/
->> asm/kvm_rmi.h
->> index 8d23d542bdd0..d23ec620195b 100644
->> --- a/arch/arm64/include/asm/kvm_rmi.h
->> +++ b/arch/arm64/include/asm/kvm_rmi.h
->> @@ -58,6 +58,7 @@ enum realm_state {
->>    * @state: The lifetime state machine for the realm
->>    * @ia_bits: Number of valid Input Address bits in the IPA
->>    * @start_level: Starting level of the Realm Translation Table
->> + * @stage2_unmapped: The Realm's protected stage-2 mappings have been
->> removed
->>    */
->>   struct realm {
->>       phys_addr_t rd_phys;
->> @@ -72,12 +73,14 @@ struct realm {
->>       enum realm_state state;
->>       unsigned int ia_bits;
->>       int start_level;
->> +    bool stage2_unmapped;
->>   };
->>     u32 kvm_rmm_ipa_limit(void);
->>     int kvm_init_realm(struct kvm *kvm);
->>   void kvm_destroy_realm(struct kvm *kvm);
->> +void kvm_realm_unmap_stage2_all(struct kvm *kvm);
->>     enum kvm_gfn_range_filter;
->>   diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 5e34555d4fa6..37adc20f0042 100644
->> --- a/arch/arm64/kvm/mmu.c
->> +++ b/arch/arm64/kvm/mmu.c
->> @@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct
->> kvm_s2_mmu *mmu, unsigned long t
->>       return err;
->>   }
->>   +static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
->> +{
->> +    struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
->> +
->> +    guard(mutex)(&kvm->arch.config_lock);
->> +    if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
->> +        kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
->> +        kvm_set_realm_state(kvm, REALM_STATE_DYING);
->> +        kvm_realm_unmap_stage2_all(kvm);
->> +    }
->> +}
->> +
-> 
-> A question about the teardown flow here.
-> 
-> Could REALM_STATE_DEAD be handled in kvm_realm_uninit_stage2()?
-> If so, could the kvm_realm_unmap_stage2_all() call then be removed
-> from kvm_destroy_realm()?
-> 
-> Since kvm_destroy_realm() currently runs after kvm_uninit_stage2_mmu(),
-> I was wondering whether the additional unmap is needed for a specific
-> state.
+This set doesn't apply to rproc-next.
 
-I think you're right we could drop the kvm_realm_unmap_stage2_all() call
-from kvm_destroy_realm() by doing it in kvm_realm_uninit_stage2()
-instead (for the DEAD state too).
 
-As I mentioned to Kohei[1] the DYING/DEAD states are not really
-functionally different but setting the state to DYING in
-kvm_realm_uninit_stage2() is a bit weird if we're already in state DEAD
-- hence the conditional. But moving the kvm_realm_unmap_stage2_all()
-call out of the 'if' should work and removes the requirement to do it in
-kvm_destroy_realm().
-
-Thanks,
-Steve
-
-[1] https://lore.kernel.org/r/18b7e6a5-00c3-4ebc-a336-4005ca8a227f@arm.com
-
->>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
->>   {
->> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
->> +    if (kvm_realm_is_created(kvm))
->> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
->> +    else
->> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
->>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
->>   }
->>   diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index ee16f5364b9a..f176ea9184d7 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -102,6 +102,30 @@ static long realm_rtt_create(struct realm *realm,
->>       return rmi_rtt_create(realm->rd_phys, phys, addr, level);
->>   }
->>   +/*
->> + * realm_rtt_destroy - Destroy an RTT at @level for @addr.
->> + *
->> + * Returns - Result of the RMI_RTT_DESTROY call, and:
->> + * @rtt_granule:    RTT granule, if the RTT was destroyed.
->> + * @next_addr:        IPA corresponding to the next possible valid
->> entry we
->> + *            can target
->> + */
->> +static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
->> +                  int level, phys_addr_t *rtt_granule,
->> +                  unsigned long *next_addr)
->> +{
->> +    unsigned long out_rtt;
->> +    long ret;
->> +
->> +    ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
->> +                  &out_rtt, next_addr);
->> +
->> +    if (ret == RMI_SUCCESS)
->> +        *rtt_granule = out_rtt;
->> +
->> +    return ret;
->> +}
->> +
->>   static int realm_create_rtt_levels(struct realm *realm,
->>                      unsigned long ipa,
->>                      int level,
->> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm
->> *realm,
->>       return ret;
->>   }
->>   +static int realm_destroy_rtt_level(struct realm *realm, int level,
->> +                   unsigned long start, unsigned long end)
->> +{
->> +    ssize_t map_size;
->> +    unsigned long addr, next_addr;
->> +
->> +    if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->> +        return -EINVAL;
->> +
->> +    map_size = kvm_granule_size(level - 1);
->> +    if (WARN_ON(!IS_ALIGNED(start, map_size)))
->> +        return -EINVAL;
->> +
->> +    for (addr = start; addr < end; addr = next_addr) {
->> +        phys_addr_t rtt_granule;
->> +        long ret;
->> +        unsigned long align_addr = ALIGN(addr, map_size);
->> +
->> +        next_addr = ALIGN(addr + 1, map_size);
->> +
->> +        if (next_addr > end || align_addr != addr) {
->> +            /*
->> +             * The target range is smaller than what this level
->> +             * covers, recurse deeper.
->> +             */
->> +            ret = realm_destroy_rtt_level(realm,
->> +                              level + 1,
->> +                              addr,
->> +                              min(next_addr, end));
->> +            if (ret)
->> +                return ret;
->> +            continue;
->> +        }
->> +
->> +        ret = realm_rtt_destroy(realm, addr, level,
->> +                    &rtt_granule, &next_addr);
->> +        if (ret < 0)
->> +            return ret;
->> +
->> +        switch (RMI_RESULT_STATUS(ret)) {
->> +        case RMI_SUCCESS:
->> +            free_rtt(rtt_granule);
->> +            break;
->> +        case RMI_ERROR_RTT:
->> +            if (next_addr > addr) {
->> +                /* Missing RTT, skip */
->> +                break;
->> +            }
->> +            /*
->> +             * We destroy the RTT range for the full IPA
->> +             * space, after everything is unmapped. Also we
->> +             * descend down only if we cannot destroy a
->> +             * top level RTT. Thus RMM must be able to walk
->> +             * to the requested level. e.g., a block mapping
->> +             * exists at L1 or L2.
->> +             */
->> +            if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->> +                return -EBUSY;
->> +            if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
->> +                return -EBUSY;
->> +
->> +            /*
->> +             * The table has active entries in it, recurse deeper
->> +             * and destroy the RTTs.
->> +             */
->> +            next_addr = ALIGN(addr + 1, map_size);
->> +            ret = realm_destroy_rtt_level(realm,
->> +                              level + 1,
->> +                              addr,
->> +                              next_addr);
->> +            if (ret)
->> +                return ret;
->> +            /*
->> +             * Now that the child RTTs are destroyed,
->> +             * retry at this level.
->> +             */
->> +            next_addr = addr;
->> +            break;
->> +        default:
->> +            WARN_ON(1);
->> +            return -ENXIO;
->> +        }
->> +    }
->> +
->> +    return 0;
->> +}
->> +
->> +static int realm_destroy_rtts(struct kvm *kvm)
->> +{
->> +    struct realm *realm = &kvm->arch.realm;
->> +    unsigned int ia_bits = realm->ia_bits;
->> +
->> +    lockdep_assert_held(&kvm->arch.config_lock);
->> +    if (WARN_ON_ONCE(!realm->stage2_unmapped))
->> +        return -EINVAL;
->> +
->> +    /* Root RTTs remain until after the RD has been destroyed. */
->> +    return realm_destroy_rtt_level(realm, realm->start_level + 1,
->> +                       0, 1UL << ia_bits);
->> +}
->> +
->> +void kvm_realm_unmap_stage2_all(struct kvm *kvm)
->> +{
->> +    struct realm *realm = &kvm->arch.realm;
->> +
->> +    lockdep_assert_held(&kvm->arch.config_lock);
->> +
->> +    if (realm->stage2_unmapped)
->> +        return;
->> +
->> +    write_lock(&kvm->mmu_lock);
->> +    kvm_realm_unmap_range_filter(kvm, 0,
->> +                     BIT(realm->ia_bits - 1), true,
->> +                     KVM_FILTER_PRIVATE);
->> +    write_unlock(&kvm->mmu_lock);
->> +
->> +    realm->stage2_unmapped = true;
->> +}
->> +
->>   static int realm_unmap_cache_topup(struct kvm *kvm,
->>                      struct kvm_mmu_memory_cache *mc,
->>                      unsigned int needed, bool *lock_dropped)
->> @@ -352,14 +495,32 @@ void kvm_destroy_realm(struct kvm *kvm)
->>       struct realm *realm = &kvm->arch.realm;
->>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
->>   +    /*
->> +     * Serialize final Realm destruction with Realm creation and
->> stage-2 unmapping,
->> +     * which also access Realm state under config_lock.
->> +     */
->> +    guard(mutex)(&kvm->arch.config_lock);
->> +
->>       if (!kvm_realm_is_created(kvm))
->>           goto out_free_sro;
->>         kvm_set_realm_state(kvm, REALM_STATE_DYING);
->>   +    /*
->> +     * REALM_DESTROY requires the realm to be non-live: all RECs must
->> have
->> +     * been destroyed and the root RTTs must be empty. Unmap
->> protected IPAs
->> +     * and destroy any non-root RTTs before tearing down the RD. The
->> root
->> +     * RTT pages are still owned by the RMM at this point, so keep
->> the KVM
->> +     * pgtable alive until after REALM_DESTROY and undelegation.
->> +     */
->> +    kvm_realm_unmap_stage2_all(kvm);
->> +
->>       if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
->>           goto out_free_sro;
->>   +    if (WARN_ON(realm_destroy_rtts(kvm)))
->> +        goto out_free_sro;
->> +
->>       if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
->>           goto out_free_sro;
->>       rmi_free_delegated_page(realm->rd_phys);
->> @@ -370,6 +531,9 @@ void kvm_destroy_realm(struct kvm *kvm)
->>         kvm_set_realm_state(kvm, REALM_STATE_DEAD);
->>   +    /* Now that the realm is destroyed, free the entry-level RTTs. */
->> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
->> +
->>   out_free_sro:
->>       kfree(realm->sro);
->>       realm->sro = NULL;
+On Wed, Dec 02, 2026 at 03:48:16PM +0100, Arnaud Pouliquen wrote:
+> Main updates from version V22[1]:
+> --------------------------------
+>   
+> This version drops the devicetree node describing the OP-TEE remoteproc
+> Trusted Application (remoteproc-tee.yaml and its
+> "80a4c275-0a47-4905-8285-1486a9771a08" compatible). The Trusted
+> Application is a firmware service, discovered on the TEE bus by its
+> UUID, so it does not need to be described in the devicetree.
 > 
+> The st,rproc-tee property now references the OP-TEE firmware node
+> itself, followed by the remote processor identifier assigned by the
+> secure firmware.
 > 
-> Best Regards,
-> Lokanadha M R
-
+> The mode is selected per remote processor: a remote processor without
+> st,rproc-tee is still controlled directly by Linux, so both modes can
+> coexist on a platform with several coprocessors (stm32mp2x).
+> 
+> As a consequence, this version:
+> - drops "dt-bindings: firmware: Add TEE remoteproc service binding";
+> - updates st,stm32-rproc.yaml: st,rproc-tee references the
+>   linaro,optee-tz node, st,syscfg-tz is forbidden in TEE mode, and the
+>   example no longer defines a firmware node;
+> - updates remoteproc_tee.c: the TEE client device no longer gets a DT
+>   node, and rproc_tee_register() checks that the phandle targets a
+>   linaro,optee-tz node.
+> 
+> It also addresses Sashiko review findings on v22:
+> - remoteproc_tee: fix a deadlock between rproc_tee_register() and the
+>   auto-boot work, make the teardown paths uninterruptible, always call
+>   rproc_del() in rproc_tee_unregister(), handle the removal of the TEE
+>   backend while remote processors are registered, and validate the
+>   resource table address and size returned by the TEE;
+> - remoteproc_tee: REMOTEPROC_TEE is now a tristate, to avoid link
+>   errors when OPTEE is built as a module;
+> - rproc_pa_to_va(): use a phys_addr_t offset to avoid truncation with
+>   LPAE;
+> - stm32_rproc: parse st,rproc-tee once, fail instead of deferring
+>   forever when the OP-TEE node is disabled, and keep the original
+>   remove ordering.
+> 
+> More details are available in each patch commit message.
+> 
+> Main updates from version V21[2]:
+> --------------------------------
+> This version removes the st,stm32mp1-m4-tee compatibility string,
+> which no longer seems to be accepted by the Devicetree maintainers.
+> As a consequence, the stm32-rproc-tee driver, introduced to simplify
+> the code, is removed. The STM32 integration reuses the existing
+> stm32_rproc driver implemented in V19.
+> 
+> Main updates from version V20[3]:
+> --------------------------------
+> To address Rob's concern on v20 concerning resource declaration under
+> the tee node, the child-parent hierarchy was replaced by a phandle.
+> 
+> Main updates from version V19[4]:
+> --------------------------------
+> Introduction of a dedicated stm32_rproc_tee.c driver and of the
+> remoteproc-tee.yaml and st,stm32-rproc-tee.yaml bindings (both dropped
+> since).
+> 
+> [1] https://lore.kernel.org/linux-remoteproc/20260414152904.1679724-1-arnaud.pouliquen@foss.st.com/
+> [2] https://lore.kernel.org/linux-remoteproc/20260317180329.1207625-1-arnaud.pouliquen@foss.st.com/
+> [3] https://lore.kernel.org/linux-remoteproc/20251217153917.3998544-1-arnaud.pouliquen@foss.st.com/
+> [4] https://lore.kernel.org/linux-remoteproc/20250625094028.758016-1-arnaud.pouliquen@foss.st.com/
+> 
+> Tested-on:
+> ---------
+> commit b6a9fa34ce41 ("Linux 7.4-rc4"), STM32MP157C-DK2 with an OP-TEE
+> build providing the remoteproc Trusted Application.
+> 
+> Description of the feature:
+> --------------------------
+> This series proposes the implementation of a remoteproc tee driver to
+> communicate with a TEE trusted application responsible for authenticating
+> and loading the remoteproc firmware image in an Arm secure context.
+> 
+> 1) Principle:
+> 
+> The remoteproc tee driver provides services to communicate with the OP-TEE
+> trusted application running on the Trusted Execution Context (TEE).
+> The trusted application in TEE manages the remote processor lifecycle:
+> 
+> - authenticating and loading firmware images,
+> - isolating and securing the remote processor memories,
+> - supporting multi-firmware (e.g., TF-M + Zephyr on a Cortex-M33),
+> - managing the start and stop of the firmware by the TEE.
+> 
+> 2) Format of the signed image:
+> 
+> Refer to:
+> https://github.com/OP-TEE/optee_os/blob/master/ta/remoteproc/src/remoteproc_core.c#L18-L57
+> 
+> 3) OP-TEE trusted application API:
+> 
+> Refer to:
+> https://github.com/OP-TEE/optee_os/blob/master/ta/remoteproc/include/ta_remoteproc.h
+> 
+> 4) OP-TEE signature script
+> 
+> Refer to:
+> https://github.com/OP-TEE/optee_os/blob/master/scripts/sign_rproc_fw.py
+> 
+> Example of usage:
+> sign_rproc_fw.py --in <fw1.elf> --in <fw2.elf> --out <signed_fw.sign> --key ${OP-TEE_PATH}/keys/default.pem
+> 
+> 5) Impact on User space Application
+> 
+> No sysfs impact. The user only needs to provide the signed firmware image
+> instead of the ELF image.
+> 
+> For more information about the implementation, a presentation is available here
+> (note that the format of the signed image has evolved between the presentation
+> and the integration in OP-TEE).
+> 
+> https://resources.linaro.org/en/resource/6c5bGvZwUAjX56fvxthxds
+> 
+> ---
+> Arnaud Pouliquen (6):
+>       dt-bindings: remoteproc: st,stm32-rproc: Add st,rproc-tee
+>       remoteproc: core: Introduce rproc_pa_to_va helper
+>       remoteproc: Introduce optional release_fw operation
+>       remoteproc: Add TEE support
+>       remoteproc: stm32: Create sub-functions to request shutdown and release
+>       remoteproc: stm32: add OP-TEE backend support
+> 
+>  .../bindings/remoteproc/st,stm32-rproc.yaml        |  50 +-
+>  drivers/remoteproc/Kconfig                         |  11 +
+>  drivers/remoteproc/Makefile                        |   1 +
+>  drivers/remoteproc/remoteproc_core.c               |  56 ++
+>  drivers/remoteproc/remoteproc_internal.h           |   6 +
+>  drivers/remoteproc/remoteproc_tee.c                | 773 +++++++++++++++++++++
+>  drivers/remoteproc/stm32_rproc.c                   | 252 ++++---
+>  include/linux/remoteproc.h                         |   6 +
+>  include/linux/remoteproc_tee.h                     |  88 +++
+>  9 files changed, 1153 insertions(+), 90 deletions(-)
+> ---
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> change-id: 20261202-rproc_tee_v23-b4-8e4faa0aa281
+> 
+> Best regards,
+> -- 
+> Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> 
