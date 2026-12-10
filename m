@@ -1,84 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796933280;
-	b=XS7bCKNOLu9IJlmH1+vr7iqGTBwBrhahM2W+FxUkxFHHPbrvXQkT8YOx6xA6VgylnYiB
-	 XOB09AdTnP6KXCqhHcrjslVe6wv7e1duC6qa7hTX9ArHbBfJe3DYSfWdB+ONJ12tnzeyD
-	 Yi4A5YYODIUCFErovYtICX62UKFHm2A4nsTU5OyM5TrwZGeELwl7KXaetFUAMUUMP7xrH
-	 RcXb0IhKXRSVIMEqDU5VKVxTubZ6IANheBo2rxRJIhwxBtuht2EbA74YkUEuvZYOBVEsi
-	 8nVPVxH6LZFDk08ESQJoweO9Nhx9VfsvmyUVBprTFmCCPJEi5UGj7P2S35o+StCPSkg==
+	b=FosZ6mHwpJ3RyMgVKxaJ6BDTr66CPu8pRmM6zt53cOGLjQ1Z4Xolt8yVaSlybCuAHawD
+	 T24XP7zUxS8CZXTP7nu3Ehdxn/IEeaef4dsgCvR3xXd2uy6Yatq/A6fE3JZPPrrgI5iRe
+	 bxnSLZoHDbbmuAm0CtLXSdhCNVMGoKIGqTFvFg6Q9FGXEhwfTBra8J1xEvSmITm22XqRK
+	 ozBfanR8NWH1Xxqtz6gn9363usN9VpON9xa48SAE3GbljjpKe2r5NtxoPWyOhHSOTq67h
+	 LrrjSsw04A3rl0JXQJCV3yb+7YKxalbZ7PY/1MZhiAvUl3wftzrCBc0E06UzDXS3oBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796933280;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rWdJVPvUyXiCuz/GFiBI5a9HLeEnhO5S5tLEYWatVnM=;
-	b=kC9AWOJEM2NU+7FfiIu43AWFIHIX+DC+/8eS4u/7uTiWoQ/iQCOinYhxRoW25F9Q+gWa
-	 9xKV30jgIsNa+4+N8oMLWNHYcIq+XSCFp3QvDDeTTTIpezzSbHqahsLRTJLDpuAXWwfbO
-	 pvgWcsG793I52ky+EFlNPWVrpLQ2i0iTLDjJHKAURuaB+Tv1lrwLuewMKMEFmTFAXnlj0
-	 GY2LEqpX/7Z/4OesP1xFfblyqx3uRsanQQ2/4SNS0i3nLTgj9VB/GeLnFLTUMmZSdQSih
-	 Xs0vmyX9IQ1A9g+2SAlxb+TdbkERwndyO7EBuSYrPdQipnj89CN7zcLgfrDdd6UpvVw==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=B1Famu2Tqd7YWGk29AT9pv2L/CQPFKsoMmAWxIvsb0w=;
+	b=5gT9GgdLFIFfkaCW2YWPfKeqDmeR4ZBXI+idA6dALEFXMH3W0q23Myv+AWEXJfktxhK+
+	 PZNvzAlgtKSuPCsiuWF1CTOkISJlOc/5gQyUx2CAvczbQ31+pB9q8oEk9I96nWNhjKgs4
+	 oNlMAir1Hu5DiR4u0H1mh5AbzflWfGluFDbnLT1b82j2UbTw+xgjNCnziTDOAku8HlGq6
+	 4TzsHsr+0oYkwifmxGBIIn6wxE++rHR5NOEsA83nJsJ0K7IbC6/JHARpzdolDjZgGXZ53
+	 8PkYiGas2wxKjahfLqkt50O2/ePsrTO0eRriwo0jj/FzKfN+ZyfrAepKbnr3e510T3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRjKIR3C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbgHpDcL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FF6606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04D7606A339;
+	Thu, 10 Dec 2026 20:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRjKIR3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D66B41F0092B;
-	Thu, 10 Dec 2026 20:07:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbgHpDcL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AC01F00936;
+	Thu, 10 Dec 2026 20:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796933280;
-	bh=rWdJVPvUyXiCuz/GFiBI5a9HLeEnhO5S5tLEYWatVnM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PRjKIR3Cbt3iLt4m4MjVFPPu0uHzQp1Cy6dXIB95S96SaIUxucJlCKU3dNCYeHg/9
-	 XRtAxli/ZtzH40N/ToORvKVuXggHvJtPchJVhlykqKyEJhvH/nRmxjXjBVjMFYlT3R
-	 RHyHK/5zguOs/epzgNte2ZxZm0/+Wc3DtqnR8p1447+GuAdkxSTw/EN0grryETPbc3
-	 2Jlc/APHBU0JhJN2lVtuCXNDadB1tu5wUEzNSUaqwAn8ZfHbo2mS8hIiIOnt6CielQ
-	 7uuYjCdXErMMcVyes6xWEc6+yRV+lAApjgxq8Kmt8VPx3nners1YJzu2BhOEqikLwh
-	 Z73Q3woP5pt0Q==
-Date: Thu, 10 Dec 2026 20:07:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, David Rientjes <rientjes@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-Message-ID: <axsEwETpY0lorZSe@gremlin>
-References: <axHNXbFRzigP0e5I@linux.dev>
- <axcDUOjhaLGK3-0c@gremlin>
- <7ia4cxrcizu4.fsf@castle.c.googlers.com>
- <axrj5JJbBDtYRdjU@tiehlicka>
- <axrlo3Bt1EnMX7gN@gremlin>
- <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
- <axr09x_uHPbyGMqF@gremlin>
- <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
- <6b61a4e0-40eb-49b7-9473-2e067111adb3@kernel.org>
- <CAO9r8zMUDJxtSR08ZmXS1QFnP_NPhkoORXnTaRsx0nWwfHGb1w@mail.gmail.com>
+	bh=B1Famu2Tqd7YWGk29AT9pv2L/CQPFKsoMmAWxIvsb0w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bbgHpDcLZh2UmyYvV1FA0mKdCpemU5eeGNe77LBFErtoa+QXebmpVE7tou2p0Mkpp
+	 3CENbGMPJg4PB9OsexFx7jZaN6SmXl34A+hyhl9iEHkb0o/8JKUanXGkBUFb1ADEiW
+	 wzPm65ho/h4SY4FL36jcLgK0Y7tPqHjrXv6n98IBsXY+TpaHN6OINpmj3QE69bcO+h
+	 h1l0EgK4N/nTrL1MOugOyKxWFVMGwRGDArll+/hhJ8KNYRq7zAG8D77s3bX/+en+yu
+	 1hlrmfPl5C+dsxMijsy2KBYVUuctYUinMTRcGdfKHEnrv77yl/MGculfuJnjN3B4eV
+	 emj2DwcwXbEIw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Sanjay R Mehta <sanju.mehta@amd.com>,
+	Gary R Hook <gary.hook@amd.com>,
+	dmaengine@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [RESEND v2 04/11] dmaengine: ptdma: Unmap descriptor in pt_do_cleanup()
+Date: Thu, 10 Dec 2026 20:06:06 +0000
+Message-ID: <20261210200719.3541000-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
+References: <20261210200719.3541000-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,35 +65,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAO9r8zMUDJxtSR08ZmXS1QFnP_NPhkoORXnTaRsx0nWwfHGb1w@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:57:03AM -0800, Yosry Ahmed wrote:
-> Some comments on the series made it seem like this was a data-driven
-> decision that was kinda already made, not a discussion. Maybe I
-> misread the room :)
+When descriptors are freed on abort via vchan_dma_desc_free_list(),
+pt_do_cleanup() frees the descriptor without calling
+dma_descriptor_unmap(), leaking any attached dmaengine_unmap_data and
+DMA mappings.
 
-I conceded a methodology change as a result of discussion in reply to you
-earlier in the thread, so clearly there is discussion to be had here :)
+Call dma_descriptor_unmap(&vd->tx) in pt_do_cleanup() before freeing the
+descriptor.
 
-I think any attempt to make changes like this is liable to cause unintended
-misinterpretation and I'm sorry for any upset or perceived disrespect, as
-I've been at pains to point out, that was not what was intended, at all.
+Fixes: b0b4a6b10577 ("dmaengine: ptdma: register PTDMA controller as a DMA resource")
+Closes: https://sashiko.dev/#/bug/linux-58b8113b-167a-4398-9be2-c2f3cbf73358
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/dma/amd/ptdma/ptdma-dmaengine.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Personally, as always with everything I have done for mm, I am doing it to
-serve the community, even when they are difficult or painful things.
+diff --git a/drivers/dma/amd/ptdma/ptdma-dmaengine.c b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+index dc6ce4a3afa9..8e2bb6868158 100644
+--- a/drivers/dma/amd/ptdma/ptdma-dmaengine.c
++++ b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+@@ -91,6 +91,7 @@ static void pt_do_cleanup(struct virt_dma_desc *vd)
+ 	struct pt_dma_desc *desc = to_pt_desc(vd);
+ 	struct pt_device *pt = desc->pt;
+ 
++	dma_descriptor_unmap(&vd->tx);
+ 	kmem_cache_free(pt->dma_desc_cache, desc);
+ }
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-Having said that, I apologise if the approach was perceived to be incorrect
-or disrespectful.
-
-I outlined the reasons why I felt this was the most sensible way of doing
-what was best for everybody else, but I am only human, so perhaps the
-reasoning was flawed.
-
-The hope overall was to keep MAINTAINERS up to date and to encourage
-engagement and to maintain the vibrant and excellent community we have in
-mm.
-
---
-Cheers, Lorenzo
