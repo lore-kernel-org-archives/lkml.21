@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903213;
-	b=vkPStey3oZ/pkcM+xBgE99/+K94HiyYG7KFznT409f1t0mgWUE5HapN6GR0UtzZqwTbQ
-	 vyHFHjpq2PCIClbRKIOjz7gbig8h9U12aY+xrAfv4PYpE/1HC8uEHF5K0kP0CE79kX8O/
-	 M6yjEQpVShUz0pD96bYtg1w2WP8FkkPpm5THmMhAqxjNI8F+RcpaSiH+uaZBSxAZqDE5B
-	 8u8dqEZIXna6cUbxM6QkCfYLvrsMxBMTJiZzB+LmjE/pq83YdoVSMw8G9aBLJT5kcjC1S
-	 1FgBl1F2efPKOvACHDOLdobioiu5DAU4pm8Nkm00XnvpdIMYvLWJvnwd8pprtMj4TzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903213;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1eeXoeAiknCBbSeV6HwCgnCkjT7Sr7RyGDsF/0r2vuM=;
-	b=ES4vn+kiuvrYPrIw5imr8HAYQ1c1AULJL9SE8ERXNmg8xxLFN8DCNuGN4z9ynDQ76kW4
-	 9abem+Ja/ky/hHsXdvDDUMAgZ66jwiEE6a1w6rra5qEz/of9vT2g5NMnSN9R/E1lO3RUY
-	 vLblcWpa8wIcnI42lXaTP4Fby2hFsTwXxERBdkLfC8i2JKZtoyV3RP8gsV5RFvOzUKAnx
-	 AkRruFH+DaV7dfk0kZVX8IwB4HdBME7bIPi7pcDQO3ArhcRRX0y//g2vuDPis/1aMSsvs
-	 qrZ3hjQ21QXAHT3Khv3yqX3QemQOFcS8rRTbgegAtD8yqo3O65GGC4Ma2vR8wo2AxSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FUcNcfWM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.58
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012058.outbound.protection.outlook.com [52.101.48.58])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903227;
+	b=M3RKxLps4C4AgvfBVctgA12myzmkr54cAnbSc7/WFAgsg8ewH0lqdzS+Npm/ViugAe47
+	 Hec8rUVCJ8Hmo7kFrU8ZCT+JHaXr2huDTvR5KG/Hf9O/J6oW2ljIyd68O1MNDUuK2m3ib
+	 qwlkszy0DkDemWdJH0OsPdOgnos58MHBBq0kO7TlU1HLWyNC3Nsk5Kl8Qy0RUN6bYrNCE
+	 q3UjpyajrMDp3vp6WI5HAisVv3l7f9easbLUS+D0gfdojTNzwMjz3Xp/vNhQnbgy4R8QV
+	 my5NPgFgy81+XzhRq4je/xW6yiJQ2KVmES0Dpzh35zO37d+H9KvxvwxdtVS4gZTEAFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903227;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IqkslKw42hxKqq/GWXykNRkW/2jiEfVX86xxybzLtVE=;
+	b=1//HyqR0vmpErMc/kBoUqz6zV0l7XvP/N9kjnpuB4BnBuguCzmo7yiPUPgagfUANzzdb
+	 nWYsqXFZNHr7z0mOntXBLGcsVNhQU3ANaZYcCam5AcPzrR3CktmeCD69AGuII9j/VYO6o
+	 OZNeZTlyRVGrnF3QORzy2cVfCYNy0eYOxe3HkbdI02dGSPhwe/IICUH1pEq+dQgLUY0KR
+	 wfMzB69M/vxpgN7jtXNQ5pNXAurb56dmXXrV2pPujGsKV4q6hkLBqZtVhaDjlctC5lAK4
+	 1gbLqPRTrhBbOaZAqoqjPUJtc+ooSNj7KJ9I8EbWVlANAB48APmoW+SqaL/gRDXCbag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThYxMEfU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC132606A31D;
-	Thu, 10 Dec 2026 11:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC132606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B01606A31A;
+	Thu, 10 Dec 2026 11:47:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FUcNcfWM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Nk+yPAe4nxqocdB6Ie+xoTXK9GnCKDHdT2ZOH9BJK912xykGEe5g/jKdQJyVaTLguWGJTT4W+hu+GNO391X1UEH1HP5FW/6kByDlC6XJGWAJJAJrtujUvahq9Rw8FLUtjXMtu+fdODjvjM5q45gF1KCn1FlvYT7yi3F8V35yewP50VlK5VdafQ2Cp9K4Zlqr8ln+HXSrgRVoYAChC7CDQ9VbQ7Uo86NNRVfGdAhqWnYIssuE0Z/5lzhoYysREKfSgZrlNNrSJ0qwVptWx3aLtvWY4DfSpGq64a/Z69gREzL58wfuqXk55RjdNtRGF6At0JXnqvzSRmH+RLBd9+Z1vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1eeXoeAiknCBbSeV6HwCgnCkjT7Sr7RyGDsF/0r2vuM=;
- b=agbncQ95z/cYqg05OOoV6dne9N68KE77gVfRebAFR7TQV/Y3C1S4gor16RsLI8ZbWZAXQ/Zl6MtBdhVYkNY+fWeUvGRug9HDn5nOdwgfO6Hmm6BcZnL2LkqUcehFVWRDYlS6o58RBSa4tUNFEQjQO6/knjW3+Wvbnkd+WPIdPGz/8y9qwxE86daHFrRF41dwF1UCIGMWJaD4ccsDnmddgHUjnOXjZoCS1VTucl+UaAmZqI9OX/RUSE0uXSPmcNVN97FeQY1Jii/0j+AbvlPnQpx7NmmtQnw/t/0KEP9qnH+GYsKXLmMZbklWSwOTNQ3LlClXWvHc4z5zk8OQ1H9igQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1eeXoeAiknCBbSeV6HwCgnCkjT7Sr7RyGDsF/0r2vuM=;
- b=FUcNcfWMZsnIxeStctaxWmGmhvd7MmcgHfos/NAWSczAmxILM+IwTSfy5DPsYDBHUu4uUU2YtOtnYFd5OicStIO2kNbXP67jODsLnodASOmYBidOhuQymsdDiELB9uilkm0v7dfLl33xrJm3VECXcxahAMzNLWM3vNzD+3jaEj83Bzdj8hn97bpZLMdzn0aSOqzjoWuYNAspsU9XF/4+WNNcQN/05rxCuRQL18Im6NWO+unLKIkD5taxpzXmMndtqab2i6Lqiq1NmWAWjxywwvNQkIG4Jh4Nzj9V1G26UeBTo5O5MQ+bBoOPyRGvg1SYYFE5fNBcPf1Kj+dVzT0f1w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA1PR12MB9467.namprd12.prod.outlook.com (2603:10b6:208:594::5)
- by SJ0PR12MB6966.namprd12.prod.outlook.com (2603:10b6:a03:449::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 11:46:47 +0000
-Received: from IA1PR12MB9467.namprd12.prod.outlook.com
- ([fe80::9ff0:444f:902f:d537]) by IA1PR12MB9467.namprd12.prod.outlook.com
- ([fe80::9ff0:444f:902f:d537%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 11:46:47 +0000
-Message-ID: <c6a4cf3c-e577-4a36-94d0-e782b1f85212@nvidia.com>
-Date: Thu, 10 Dec 2026 17:16:40 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] dmaengine: tegra210-adma: Add Tegra268 support
-To: Sheetal <sheetal@nvidia.com>, vkoul@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Frank.Li@kernel.org, ldewangan@nvidia.com, jonathanh@nvidia.com,
- thierry.reding@kernel.org, mkumard@nvidia.com, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261120050254.1343679-1-sheetal@nvidia.com>
-Content-Language: en-US
-From: Sameer Pujar <spujar@nvidia.com>
-In-Reply-To: <20261120050254.1343679-1-sheetal@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PN5PR01CA0049.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:264::11) To IA1PR12MB9467.namprd12.prod.outlook.com
- (2603:10b6:208:594::5)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThYxMEfU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E4B1F0092B;
+	Thu, 10 Dec 2026 11:47:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903227;
+	bh=IqkslKw42hxKqq/GWXykNRkW/2jiEfVX86xxybzLtVE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ThYxMEfUph4CUTgi6xX+c5ku3nr0ThNHNuX0plmjHqVmuejdo5EVeXQ2TNik8cXh1
+	 1O9lVBTPPILDezlGzqIvboHGlH6fg73FDXKqLAY03LCnrCjbYNMaVA+/QYkmGe6JYi
+	 s2ztmNSMpozbC7Kp7S8gtLPJEqY279+59XOAnCdapqQBsLUufYN3yfiyvJxv6qr6B7
+	 oMP2ae6gSfVSx/e72CJZ2dPLrP+B4Rmg4J2s9ypI14CoK4uCywEu2aWzsyMXFozlJG
+	 p88/5a/DflqL993b8Ix006wvd+LRf3z/Mm56GYncfOsQTNSB5tfow90TPE4xOFR75g
+	 a1Ii4XJQhRChQ==
+Message-ID: <a1ed19ba-83e6-40be-8937-eee39941a634@kernel.org>
+Date: Thu, 10 Dec 2026 12:46:59 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,96 +51,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR12MB9467:EE_|SJ0PR12MB6966:EE_
-X-MS-Office365-Filtering-Correlation-Id: b3ba78d3-a363-4681-103b-08df56b3455b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261022105027099003|261102123227099003|261022075727099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	vsuPYhRRCJc9OT2B1vc42kPDMEMYM3GOIPwYqS0otjC/YAUjyCViS9WyF6UWuqDBhDOAdB6VQFYEPmcyiu/d1vUEvpXKm8LiGJg1Fn8+FmSrJCZtoUH7RdUNNa7zCEngEpwa/8rY341Bxvr1Hxo+Lnmh0ubQOmbw4idkkGdOtnciPo3RDiyOHmDAQlaIoNMk6rT3GWDgo4OUAldeCfHuTMuxcwUytQjXsy3mt5ija4TuUYbnc/41jmIE3En2+6lQpUlz9hFRdBHZ9IAz7TUKZ2D1pcAVRpNCrfXbo0bFmBy7J3KQr4xjTdrkwdPmNj4A/hIvTcfAqm08e2/El8PUPMAd4NsdBYYcNG3/X2JziVgPE94P6zGiC4AYwNBgAofMz5RLvOAiGUToprQl4KHXX3/Ba6hXbEBgX/gkE6rV20r6vcUaT8W+cu0Q/1jYDnNeOkmAfpNU3D86325ucFjxk64CPZleRwxup6UA2gwsnJLT+4Bojcf7qnT2gPWIIm3H9vlAsig3ZThQhMSd5uyYC9Fz1K5U3/phbqbXuh31bEbgMXGX6yZrpV2b1rXafWhQKLpiQGsJ6tXqOHxSEv5NVyydorf27NuwrTIQveN22RaXhZyIddhJk1LTIWaAlerWt1Fo4W923vUMDpvtXU9/ekaZCK4tQbmVgiVxQNNHK6c=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9467.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261022105027099003)(261102123227099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N1gra2NxQnBpZnBMcG03R1hvV3NpMU5FMmkyL1JlOVJMY1ZvR3hER2U4ZTUw?=
- =?utf-8?B?NDhUaFVzVGZ1UXlFZDYrVUFZaHNZU2V5T1VzazJwMk0yT2pMV3NKdHhWNDlt?=
- =?utf-8?B?dXhjenVTVFBVRUcrYWFmTVVhMmtRZzkyaldBZGNVYXpCSHNIZ3pjR3RseDE5?=
- =?utf-8?B?QXpLSmVkSUdDNU1jMDRSaE9NUjVIK3VUY2FqQ2FpNnR1Y2M3dUNNd1doaWk4?=
- =?utf-8?B?S1BwWUROSEUyZ2dxSWpnbTNHaXhOTFFjMmsyUk5KT0tmU1pwcDdjRjIzYUVB?=
- =?utf-8?B?bkVRZVRHa3pvZEFxekFMd2NSWXVnTFBYSTdsU2dlUjBKeFh6RWlEaVI3NWdI?=
- =?utf-8?B?WVRiOHNTbGpHT0xwNTZ2UzE2b0g4dWF5VWRiRlorUWVXOEJadFFXbzc1MjFL?=
- =?utf-8?B?MzdmR3ExbktEUFhnRkJVUkRZdU9BL296cXp1WjlMUlpLWUlnNzhUaWZybjky?=
- =?utf-8?B?Y3lSUTdabmxwaHk5ZXhMSXc2TXZyNFJsVEliQXVvaHE3ZVB4OG40TE1abTJJ?=
- =?utf-8?B?SEt1ZGtuc1J4TVI0blN5OEY2TkYvKzhHMWl6eGR5RFBsWmZzanpkQ3c3TjBJ?=
- =?utf-8?B?V212UzVGdTBNbE9nNUtNNStjU0dzakhzb3U1aTdZRit5eEppWG5pYkZSN25u?=
- =?utf-8?B?QUgzTzJqbzMrWnF1VzNTWjNEOXhnSFhCb0lnM0I5bGxGK2Jwemx3ejVpQlBu?=
- =?utf-8?B?WHRtUGhMRjZOU09NMHhZeXgxcFZCRjFST1FQV3NVMXRuVHZES3BERW9yVmdN?=
- =?utf-8?B?N3dscDRWOVJqanp1ZDdCdHJwWU9zaHUyTkUvM3NtQnhqK2RFMHBRNjRUSHdq?=
- =?utf-8?B?cFFUSXhyMFdDU3B5ekxSRHJLdjMrM0ZvaHNGQ0gyQlRrZlBFM1pIUXhUbEQ2?=
- =?utf-8?B?VjYrWjFVWUQ3ZXlXbHBReit6Mk9mWmtQU05neTR4cHI0amROTURHbXdLa00y?=
- =?utf-8?B?VnJrQzkxUHNnN0RCSnc5cWhSYzBhSGhxOUR0VEdzcFZXYlFsV2tHZXg3L2Vn?=
- =?utf-8?B?WG9LVjhXT0ZZcWNQcmtvVmZOcUF3M2J4Vm80RURtbWZWbTNyZVp1RHIzUWtp?=
- =?utf-8?B?K2UxaEdoeEQvMlpwT1JHRWptUGo4SDdmWHpBSXV6anRxSllBUzVnbUlmV3lo?=
- =?utf-8?B?eDFwcW5OSkxpN2VjNjgzZ2xjQmRzQ3FuWEhmc203a1lUU0xkWEVHZG16d3hK?=
- =?utf-8?B?S3VDSEMvRHVNaUtaektJeCszeTlEWEZGZWVyeVB1U3RVTGg5NmNpbjZmc2ts?=
- =?utf-8?B?YjBGRjdTcXl2Qzcva2x4Q1hScmxTcHBiQUhsVjdEbW0wYlNYR010Q2JuR1Ex?=
- =?utf-8?B?OG9oTmorc21jbXVRUWIvWE5teURaQklYQkhWT2JqN0JreW04MERTem9pNGpX?=
- =?utf-8?B?YmFKNWFaektTM05aZG56NGhoNzFVN010NVgzVmdJblJVSVNvc1hGUVlTaDBV?=
- =?utf-8?B?VHVoTitRK21ONWc0U0ZEdzRlQmQ1UmRKcC9uWFdHODZUeFJxSUI2T3ExS3Js?=
- =?utf-8?B?b0NLSDNVc3BGVDF2SjZXUXNSKzdPOElXbUxWeDFNSFgrRkd4YitEdzBvTUVU?=
- =?utf-8?B?UkdmTTNUb2lubExjaURpR2dBbTlPcWlvMU92aWtQKzk5alhjREF3cGFVdC9B?=
- =?utf-8?B?OFUzS1ZVYWZZYWZFaFRoQWY3Q011Vk1id3BndExHMExjNkFtWEtsL2wrZ0ZF?=
- =?utf-8?B?TmJtUW5SWm9jYjNsY2xXQUxkUTA1Q3hUUzFPL011Z0Ezd0JKcGNqY0FuM1Nl?=
- =?utf-8?B?d2VJQTJBaDl4Kzg3QWVmcnhWUk5KSVVGRjVSZVhsUFNua1BpcitJcW5MdzQz?=
- =?utf-8?B?MENTUWVUbjVoZ3hXV3ArcHF6ZTEvSTZTNkE2aXA0dWUyVEFEWm0rbk13V0tp?=
- =?utf-8?B?TVR2U3F6L3Bwd3NHOWEvUmlUbWFSZG1qNW15MjlVSEhOVUhZU096ek16UUpP?=
- =?utf-8?B?MVpwckhrOVNUOGlmQ1VudnFsUjQwYkFwVUVRM21sbTFjWTdiSHlaU2NWaEgx?=
- =?utf-8?B?aXowQnNnSUs0YTcyK1dEd0NWMERBa0xsaXR3V1dvWnN4YjlzYkw5SDB5TExL?=
- =?utf-8?B?TG03cUpjdHRiTW5tR1JneUFZTStwOFBDVlVJK1Y2d1ljdS9FclltVjZlZ0lz?=
- =?utf-8?B?RU5ieUp0N1NzeVp6UGpVMUNteitnTDBzMlRLbjdHZ1NmdjRxbGY3VWxKMG5l?=
- =?utf-8?B?cmsyWnE0YXkxRGZNY0xaMTBSUjVaMnJ4Nno3aEJuN0FkZUs3bk0rUHZqOFQz?=
- =?utf-8?B?ajB5dE85M0pSRE80TTdxTk41U2pEOVNxSEpJaE9PZ25hM0NiSXBGOURHcG9W?=
- =?utf-8?B?alBlZFE1N1JHakFLSkJjTHhzSEJMdlpxRSsrclUzWHp4S25qSnpkUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b3ba78d3-a363-4681-103b-08df56b3455b
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9467.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:46:47.4839
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: due5r366ddU0oh5fWaTJGqciSAO+5we06b5D+cw79PJLtCpL4UuPKBUygDSxRuVu8GNEpzGngXTeCo1UO4rO1g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6966
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel
+ command line
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: hughd@google.com, ziy@nvidia.com, liam@infradead.org,
+ nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com,
+ baohua@kernel.org, lance.yang@linux.dev, usama.arif@linux.dev,
+ kas@kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
+ <axmNiIUpdt0W8bao@gremlin>
+ <2ce41558-c8a1-490f-b1ea-fe8aa4901279@linux.alibaba.com>
+ <axqN6ZniqCtgcmIL@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axqN6ZniqCtgcmIL@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/10/26 12:41, Lorenzo Stoakes (ARM) wrote:
+> On Thu, Dec 10, 2026 at 01:36:39PM +0800, Baolin Wang wrote:
+>>
+>>
+>> On 12/10/26 1:43 AM, Lorenzo Stoakes (ARM) wrote:
+>>>
+>>> Thanks :)
+>>>
+>>> The clanker points out that this was already all totally broken anyway. So if
+>>> somebody sets transparent_hugepage_shmem=deny that's parsed in:
+>>>
+>>> start_kernel()
+>>>    -> parse_args()
+>>>      -> __setup()
+>>>
+>>> Which happens before:
+>>>
+>>> vfs_caches_init()
+>>>    -> mnt_init()
+>>>      -> shmem_init()
+>>>
+>>> Which does:
+>>>
+>>> 	if (has_transparent_hugepage() && shmem_huge > SHMEM_HUGE_DENY)
+>>> 		SHMEM_SB(shm_mnt->mnt_sb)->huge = shmem_huge;
+>>> 	else
+>>> 		shmem_huge = SHMEM_HUGE_NEVER; /* just in case it was patched */
+>>>
+>>> So transparent_hugepage_shmem=deny would just end up as never before. Which is fun :)
+>>>
+>>> For force shmem_parse_huge() does:
+>>>
+>>> 	if (huge == SHMEM_HUGE_FORCE &&
+>>> 		huge_shmem_orders_inherit != BIT(HPAGE_PMD_ORDER))
+>>> 		return -EINVAL;
+>>>
+>>> And huge_shmem_orders_inherit is still zero there unless thp_shmem= set it
+>>> somewhere previously.
+>>
+>> Yes, before my patch, 'transparent_hugepage_shmem=force' could not be parsed
+>> either.
+>>> I think probably worth mentioning that this was already totally broken here?
+>>
+>> Good point. Will metion this.
+>>
+>>> But now we have an issue in that transparent_hugepage_shmem=deny previously
+>>> would set shmem to never, but now it sets it to SHMEM_HUGE_DEFAULT, which could
+>>> be set to e.g. always if CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_ALWAYS is set.
+>>>
+>>> I wonder in general whether it's worth having a shmem_parse_huge() failure
+>>> fallback to 'never' rather than to the default?
+>>
+>> Sigh, there is always some contradiction here. Before my patch, parsing
+>> 'transparent_hugepage_shmem=force' failed and it will fallback to the
+>> default.
+> 
+> Yeah I know, it's a real pain :) sorry, I really appreciate your change
+> here, but obviously the kernel makes everything tricky especially when it
+> comes to THP which is riddled with all sorts of weird legacy stuff...
+> 
+>>
+>> Moreover, as you said, both 'force' and 'deny' were broken before, so I
+>> think the semantics of falling back to the default on a parse failure sound
+>> reasonable.
+> 
+> I think better to go to 'never' AND fail the parse rather than the default
+> mode.
+> 
+> I think arguably you should set to 'never' on parse fail _in general_
+> actually. If you can't tell what the user wants, disable seems sensible to
+> me.
+> 
+> Thanks again for the patch :) I think if you tweak it a bit it's all good.
 
+Ok, I'll wait for a respin.
 
-On 20-11-2026 10:32, Sheetal wrote:
-> Tegra268 reuses the Tegra264 ADMA register layout but has ten DMA
-> channels, five request IDs, six pages and a different uniform FIFO size.
-> Add its binding and SoC data, and derive the shared page configuration
-> masks from these limits.
-> 
-> Make the Tegra264 FIFO size explicit first so Tegra268 can select its
-> FIFO size without changing the existing devices' FIFO programming.
-> 
-> Changes in v2:
-> - Retain the explicit Tegra264 sreq_index_offset initializer to
->    address the review comment by Frank Li.
-> 
-> Anupama Kunkulagunta (2):
->    dt-bindings: dma: nvidia,tegra210-adma: Add Tegra268 support
->    dmaengine: tegra210-adma: Add Tegra268 support
-> 
-> Sheetal (1):
->    dmaengine: tegra210-adma: Make Tegra264 FIFO size explicit
-> 
->   .../bindings/dma/nvidia,tegra210-adma.yaml    | 13 ++++
->   drivers/dma/tegra210-adma.c                   | 72 +++++++++++++++----
->   2 files changed, 73 insertions(+), 12 deletions(-)
-> 
+-- 
+Cheers,
 
-
-Reviewed-by: Sameer Pujar <spujar@nvidia.com>
+David
