@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.134
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918400;
-	b=A/o+fDjmnJW4Dp192jjT1pQTPP688wN4XrNQAw5Lv/WfNAbSyZ0aDZXU6om0JILo7iRA
-	 be6S2CG2WpFlu7Yfx22X09Vp5b0Gx86e0CHKKblFe1WymTmBjJOXOV7AOEhJ5nzCW6ssT
-	 QHZVC4AGMybFmtDpkIT2O+tcWqH0Q2ZljO3LtWEKGClDQt3/bNL+hGrWkW1LafUoYsxxx
-	 73GAEHJGLofuvWthSeHCBggCdSRLgvlbUV23cwlTDKIIBpN749ahE+6JTIhAFp7L774+8
-	 R+OOeXHx3p+CNRPCTKSNI0d4TFUOABGm7EohOht0l4qUB53a28qpIaUJ8uZRnSyzSGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918400;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sgrDq6nq6e/5d1IJkiZ9H4Zt6Nr6aoJSATn2tzqtLe8=;
-	b=iPT4Y7CtELhU+bW6+oSOTbnwDIdVyuRlQIrD4tEV8z0k95IPCjCauwa4XTJhXsSWzrbc
-	 4J/4kbxrbaWqpF8D99ixGX01bUnnp2aSmtR/TJUAIOJuUXISUMQT9O/VnfZ+iPMLzcyE2
-	 6LYFzc7W2el472cICZpPL6NvCNw3tThQ6rKh77lxfFfLo6SfxZVMIpuwfxOfg/M1qURLt
-	 x1zRoiSHRBzA+LVeMgluD/AWXkf9asrqmx/U582s0wbRqtwNLdRLlypQybgKn0vVb7igC
-	 2rFQ+2u+7jsy6NV/FOD2ssdKBqoi7eNlHSfDk0J02Z/lFO70kuctO3q1GIH67egRQ5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDz6aZcU;
-	arc=none smtp.remote-ip=91.218.175.134
-Received: from mta0.migadu.com (out-134.mta0.migadu.com [91.218.175.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796918408;
+	b=mlmMqPzzD4XA61XNZwBeNZAAFa6yQdwBUY9QLZzQr7B1sPSnhF4QKtjl1kQT8z5RLFk0
+	 rMPZhC6h7F203TMGjyO3ahyqaoiBd9an0HBxb+PPlVoznq+42UkWmwlpQ/LZJq9pbV53W
+	 KfA/FLLKU4yjEXpkp/3D7k5TaOgyPWzgV+kMH9Bos+hW8OKtAUplScvKdc5FEeMq0anuu
+	 3MYDqo0fNYq+KB/CaClfKLUCssKKpF6WueDaFGRL9zzSuQmzZ8kpRWWD/FBgT9B90c/K3
+	 /lPPSgUkq95axQ5haF7UBFjC7ObnDDg8VTMIpFlIs5UMXRRu0y78+K5I9r14jqfXB3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918408;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=R8dABt1iAAkVqlsjKbdIZSI8yUmpg3uUacYm6OtprFQ=;
+	b=AvgM4NV9eWHa/fVggJyuNy6tSAQvyHehV3my5YyrkDn4UAZFgSwLeGTTipI2NOlLwu8c
+	 xqGirt8aOXWrHdZ+nBvMIs11Iw0uI53S/DFjSKct8XTLmh84xvQYeQR9dMJbd5Hd5s3Ml
+	 uBc3AbWbwO3OAMlA11+jBKLjX8Iod//2OVfXXSGGS/N+CMneklqg4xy5HfXKNfpFA3jEc
+	 UPYhQA7RIGB63d2CC0lByeY2Rh7vI5ICNTrHq+x9psY3C5PpVsq70u9u0OVcaqD3aRHrL
+	 OvFJUY9XjD3fShUqmQRsqcJNrvni40SRp2aiFvCdieZ3OOgrVgkqgqy69iez1LLOlXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oMkL/awH";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EDF606A68D;
+	Thu, 10 Dec 2026 16:00:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMkL/awH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796918408;
+	b=qirllMyRWck/YMn7TWe2IRVSkDqnasxnnjInAsE2CrYow8is9j3oS6//BQZ26olAAl0S
+	 vQ6DrDOVeuPIX/kpsT3q0kw0OOmcVdQeSgS0xeByACTQWfloUA5WW1wlPJ/DsZdgn/Cz9
+	 Sue9STfSSXPLfK4CieUxiNDG2zgB5krHughfI8bOYTz46uLhXGrf7h5Fl7xxEr/ubvj36
+	 GLbgmDC+dcwA99n07bFos/+j5wF1T1dY2NEXd2+VgMNNz51KMM93zjgF7XL0mjCjI8+gP
+	 tmzUbyY+adNguDE6EZA9fNnEx6pDhVbxz+A61fM7fT5eYdOS9zfM2hU9OhiqUIHbblw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796918408;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=R8dABt1iAAkVqlsjKbdIZSI8yUmpg3uUacYm6OtprFQ=;
+	b=lvkNjZmMqhuYkBpAblWbJMPKtI31cxeodMZ3NN/GHkGA8xT0Xa/ECcZHCBz69Suv3aJb
+	 bVSBnbJqnkQEkXoWmZFSIE8+CVYyBPMGXfZIfJMiV195Mv369G9gPVWfozDFRZfm5zmh0
+	 mVf1Q+a+oUcsNJ0DyqjXhTkUN4PPhQXaMivs+hh08FredCG+yRI+ZUp3sZ0lijZT//KUp
+	 zdDioRR/mJXOgtzl4+Jdavv4onNDujo4GbHd+bQ1ySm4IhjOl6rTioglQ+FYxLcV7Rt8b
+	 vRyxr7sEWcDfVhr/YEhA3YX7Pe3teiibw6zDZFwC40y9bFQBQpDvAdp+8BoMVxV2leg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42830606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42830606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDz6aZcU
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1+hEV+j9iQeU1bjWThxMqGBMr5Lnz0BAFRf+q/hMdyE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796918397; v=1; x=1797523197;
- b=pDz6aZcUJ1BMNw0KrfMyqxOOdJ/92a9OGJGaTX91NF87mQoGDijYpP2Q8JRP4tWTdkNfDZ+4
- nHrIfsNxsFphxG4cYqW2UCDJ3u5WFzaVJtDwaBoZMFf5yViwrSFygwlWa/QMd0wpg4gzBeAhZL3
- NsGrnBMHUSUPC8iLyRLRZeH8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a56a615717f1bf3e;
-	Thu, 10 Dec 2026 15:59:57 +0000
-X-Mizu-Trace-ID: a56a615717f1bf3e
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 15:59:56 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: linuxsatellite@gmail.com
-CC: akpm@linux-foundation.org, axboe@kernel.dk, kerneljasonxing@gmail.com,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] relay: set buf->cpu before relay_open_buf() can fail
-In-Reply-To: <20261209.relay-buf-cpu-v1@kernel-lab>
-Message-ID: <C6929BC3-C977-4B5D-9CCC-AD03DF614BC3@linux.dev>
+	by smtp.kernel.org (Postfix) with ESMTPS id B70821F00A04;
+	Thu, 10 Dec 2026 16:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918408;
+	bh=R8dABt1iAAkVqlsjKbdIZSI8yUmpg3uUacYm6OtprFQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=oMkL/awHhkSSWcolLLKvSuNzzjK7H9q4rZ84WpPrwnQ5+OUDVDAirMly/cPsPLinx
+	 pc2Sag3XWgIz4FcS/WbJ7WKhnJWDRD7E8M5LWJOn/t5xxbyXPk5T6b5Y0S+0YhFt2Q
+	 njKUHUcvhXmofQVdDbPoLTl3oDZf+jV0Jg3kRZluiqhzNaCpf0z5yb9xl8jrI5DpHU
+	 3/GFs/paCcWnmLh3kinbTkFGfb12hvH0MC1dtotSMOnmCaK417mZqfl/agHSynK8BQ
+	 dhn64CGdYmgWABeG0E7W4n5zlrDG0QEqqZnkU/9BjnoEa/NsV6bgLpRyVrdnY6edIH
+	 xRgm641VzxduQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 308E652164;
+	Thu, 10 Dec 2026 16:00:05 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next v3 0/3] net: ethernet: mtk_eth_soc: add
+ support for the MT7620A/N frame engine
+Date: Thu, 10 Dec 2026 16:00:04 +0000
+Message-Id: <20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,94 +84,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OwW7CMBBEfwX53AXbcZykJySkfgBX1INjb4hR4
+ 4DtRlQo/44dJMSNHmd29s3cSEBvMZDP1Y14nGywo0ui+FgR3St3RLAmacIpl4zTGoZYSU4BY4/
+ eYQTfaXgea1VXtCiFxKYkCXH22Nnrgj+Q/dcue/nJ4TWS70cg/LYn1DGX5HOrAkLrldN9th51m
+ w4hRT1ewrMsh3sb4uj/lvUTW1r+N3RiQEGIVvCSGYnSbI+Dsj9rPQ7Lrom/wpo3MJ5gWDGhWV0
+ WxlSvsHme71Pfc+dlAQAA
+X-Change-ID: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796918404; l=4627;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=ZY6ByqjdsO3veNWMTkZjxSkQvgTPfqTmwkm8ZKJ5iLY=;
+ b=2jiqgRzIBiOSSNfrhRiWfXtagIj3iTBz+ToCnP9qZ4ThPhwQ0ME5NtBE9/Z+iqLsiPQQbCX/S
+ yDQcX59GEInD0/YSLPhie92G0gmC8+Kot5swO6tR7Fif2mxvqtzfisp
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
 
-On 9 December 2026 20:45:46 GMT, "Björn Bärtschi"
-<linuxsatellite@gmail.com> wrote:
->relay_open_buf() only sets buf->cpu once the buffer file has been
->created. If creating the file fails, the error path calls
->relay_destroy_buf(), which clears chan->buf[buf->cpu] - with buf->cpu
->still 0 from the zeroed allocation. When this happens for CPU 1 or later
->during relay_open(), it wipes the pointer to the CPU 0 buffer that was
->already set up. The free_bufs loop in relay_open() then skips CPU 0, so
->that buffer and its file are leaked.
->
->For blktrace this leaves debugfs block/<disk>/trace0 behind after a
->failed BLKTRACESETUP, and every later setup on that disk fails with -EIO
->because "trace0" already exists, until reboot.
->
->The same error path is reached from relay_prepare_cpu() when a CPU comes
->online. There it clears the CPU 0 slot of a channel that is in use, and
->the next relay_reserve() on CPU 0 dereferences NULL. With blktrace set up
->while CPU 1 was offline, a failed allocation while onlining CPU 1 followed
->by BLKTRACESTART crashes in relay_blktrace_event():
->
->  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
->  RIP: 0010:relay_blktrace_event+0x153/0xc50
->  Call Trace:
->   trace_note
->   blk_trace_startstop
->   blk_trace_ioctl
->
->Set buf->cpu right after the buffer is allocated, so the error path only
->clears the slot of the CPU being set up, which is still empty.
->
->Tested in QEMU (2 CPUs, KASAN) with fail-nth fault injection, stepping
->through every allocation: on BLKTRACESETUP, before the change a failed
->kasprintf() for the "trace1" file name leaves trace0 behind and the next
->setup returns -EIO; on onlining CPU 1 with a channel open, the kernel
->crashes as above. After the change no file is left behind, and all
->failed CPU onlines, including those failing inside relay_open_buf(),
->followed by tracing on CPU 0 complete without a crash.
->
->Triage, the reproducers, the patch and this changelog were done with an
->AI coding assistant (Claude Opus 5.5). I reviewed the change and re-ran
->the tests above.
+The MT7620A and MT7620N use legacy PDMA descriptors and a single MAC
+connected to the integrated switch. The switch owns the MDIO bus.
+This series describes the frame engine in DT, adds support to
+mtk_eth_soc and reports CPU GDM1 errors and good frame counts. The
+conduit uses software traffic counters. TX checksum, segmentation,
+switch tagging and PPE are separate work.
 
-why not just do under --- ???
+The series applies to the mt7620/fe-prereqs-20261208 branch at:
 
->
->Fixes: 23c887522e91 ("[PATCH] Relay: add CPU hotplug support")
+  https://github.com/dormancygrace/net-next.git
 
-/Shrug
+That branch starts at net-next 32f501970f1d. It includes Ho Jie Feng's
+PDMA index reset and clock mask fixes (patches 1 and 7 of the RT3883
+series [1]), the two PDMA TX fixes now in net v2 [2], and three local
+changes for RX checksum toggling, probe cleanup and MAC removal. Alex
+Guo has posted a fix for the overlapping probe cleanup path [3].
+These prerequisites are available on the branch for testing.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+On a ZBT WE826-T2 (MT7620A rev 2 ECO 6), the CPU GDM1 destination
+read as 7 immediately after an FE reset. Setting just bits 2:0 to 7
+stopped unicast, broadcast and multicast delivery. Setting them back
+to zero restored all three. No other destination fields were needed.
+
+The Ethernet binding and the WE826-T2 DTB passed schema validation.
+The driver object builds with W=1 and KCFLAGS=-Werror on little-endian
+MIPS, arm64, x86 allmodconfig and x86 allyesconfig. On the board,
+the DSA user ports passed traffic with RX checksum off and on. Closing
+and reopening the conduit preserved statistics. Both ports then passed
+traffic again. Valid UDP checksums were accepted and bad checksums
+advanced both the hardware and link error counts. The FE also rebound
+with the conduit up and down. An instrumented build exercised probe
+unwind and a retry after reset deassertion failed. Runtime coverage is
+limited to MT7620A ECO 6.
+
+OpenAI Codex (GPT-6) assisted with the binding, driver and statistics
+changes. It was used to check review comments against the submitted
+base, prepare the edits and run builds and board tests.
+
+[1] https://patchwork.kernel.org/series/1233007/
+[2] https://patchwork.kernel.org/series/1237192/
+[3] https://patchwork.kernel.org/series/1234587/
+
+---
+Changes in v3:
+- Constrain the interrupt name and rule out unrelated MT7620 resources.
+- Use the integrated-switch phylink ops and avoid the NETSYS status
+  register on RX. Use the zero-initialized PDMA TX destination.
+- Balance clocks and runtime PM on probe failure. Preserve DMA mappings
+  until reset succeeds and program the three-bit GDMA1 destination.
+- Use standard link and MAC statistics. Keep only the checksum error
+  count private and serve statistics readers from the cached totals.
+- Link to v2: https://patch.msgid.link/20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com
+
+Changes in v2:
+- Use maxItems: 1 for MT7620 reset-names. The common list already
+  specifies "fe" in the first position (Conor Dooley).
+- Shorten two comments and wrap the maximum RX length call to address
+  the netdev checkpatch warnings.
+- Link to v1: https://patch.msgid.link/20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com
+
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Matthias Brugger <matthias.bgg@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Felix Fietkau <nbd@nbd.name>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+
+---
+Gleb Pesin (3):
+      dt-bindings: net: mediatek,net: add the MT7620 frame engine
+      net: ethernet: mtk_eth_soc: add the MT7620A/N frame engine
+      net: ethernet: mtk_eth_soc: report MT7620 CPU GDM1 statistics
+
+ .../devicetree/bindings/net/mediatek,net.yaml      |  55 ++-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c        | 380 +++++++++++++++++++--
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h        |   9 +
+ 3 files changed, 417 insertions(+), 27 deletions(-)
+---
+base-commit: 16442823c8cff3db0768358c89d0f44bff5f2ea5
+change-id: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
 
 
->Signed-off-by: Björn Bärtschi <linuxsatellite@gmail.com>
->---
->Found while testing error paths of blktrace setup [1]. Both
->reproducers (fail-nth based, the second one needs CPU hotplug) are small
->C programs; they follow in a reply to this mail.
->
->[1]
->https://lore.kernel.org/all/20261203194013.1458370-1-linuxsatellite@gmail.com/
->
-> kernel/relay.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
->
->diff --git a/kernel/relay.c b/kernel/relay.c
->index 62b059ff2759..c8b6b8a9403a 100644
->--- a/kernel/relay.c
->+++ b/kernel/relay.c
->@@ -388,6 +388,7 @@ static struct rchan_buf *relay_open_buf(struct rchan *chan, unsigned int cpu)
-> 	buf = relay_create_buf(chan);
-> 	if (!buf)
-> 		return NULL;
->+	buf->cpu = cpu;
-> 
-> 	if (chan->has_base_filename) {
-> 		dentry = relay_create_buf_file(chan, buf, cpu);
->@@ -403,7 +404,6 @@ static struct rchan_buf *relay_open_buf(struct rchan *chan, unsigned int cpu)
-> 			goto free_buf;
-> 	}
-> 
->- 	buf->cpu = cpu;
->  	__relay_reset(buf, 1);
-> 
->  	if(chan->is_global) {
->
-
---- Thanks!
