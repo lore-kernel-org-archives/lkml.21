@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941662;
-	b=lC9u0I+FaogqZUg8wu7RGKBjxEKswvs2hHuLEpPWAxPvjroWW6nib04JA9nQubLessPV
-	 1y+eZ8EqDbMTQn2IgApqHba1D7aY7e94+QA/eleCeu6yRpQwmSNNJ4XlRXMc/NWbF2qwi
-	 /BxZ+GjHZ/qFx06/Noa+2SNh8i+Jzybzjq5xtZxGxTxxi2PUcoSj6E+j/zFlexh6yYRWk
-	 /uQ/AxvIsDz9FItLVy0Lg6ADnVZXuB7p/hPCzMLBS4zxlHZ+oA3dsqRWbG7Nej7A9oHU+
-	 SytSLjyhI4/AOZWijeBkF83iNzn2LN6e5L3fU6NY9/0SExLE3HN0RbLfBl8s/OoYb/A==
+	t=1796941710;
+	b=G+mIENbOCEFaDJr/g6V9GR7SlcobNbMLRgi+8nor7OH5wuKLMvM7zR5xA/ss01mf2kH8
+	 FZaAEOF8UENqRt+xiy5m9p6y7wSPmZ5rvo6w8K2eYCyRjLkgXdJ0qUd8czLJIs5sXJGlQ
+	 P1B8KnSdjTEcEP0iRLbEhNBKhFXrQ28HhD2pcBFz1reTq/iVj39hD/WfX6giMKO0wSbfj
+	 TM+NIXFcyOSVoc8tQx2cwhJ7OGxKGhGglGQe26WaNASqxZPZYV1Pa7X7ytIMn6aXcL8IB
+	 W5uZbgahugPOzB8WEcygBKkZSsIwpCfacY/Hp8SquP3r69WofMaS0HpeYJU0ylYH4OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941662;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cIB5JXwNCNnjYNw0sgBNgXmP4S/Q7YZ4BrZ6+YlZyzY=;
-	b=JvQuuTnipBO+fDw8CqkyYnBQ3IGffbs42f0+2UD3JrI6jUJECCbxHuFiTrpeBCt/oQg6
-	 rAayv+Jmj//g8S63VVkAS3+TuV9yVKP9yGQkB/wLaidBoxx+15zpQCmgs44RiYF+zFJJt
-	 YYiznXiPipvjYyVzHQLn+vYISW3cLzEjKVYJb7uDJSB95GvySp+1XmoBEi7CvnJZGC/le
-	 m5pn2UkmvOGYA5rPT8A0BHnw9khoyDLLWQz4xdms+sO31H8MVwfDxBRI7Hf/fONvx54aW
-	 NFe7Spr06WSuMQxcDOweOaXMdRg1zELKyJJHc5OoOtJDXCWOtOIcYoJJJEXGySumASw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941710;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ST9lGU1zQlcXhSNnmJpVOcyPtjIOvbRMQOKp2cIJBbk=;
+	b=mNmowwpOmj0C+Tw5dz280rR1fzQiJbflzQeq+o7eqnfKScQv4nSVO0g98ecZgnRU8SXn
+	 wVf+iOPTl6kAd5+OebeiP1EOkOqFSaaayW5C0/V2dXXf7/rhq9GfNtaR6v56/zYdNBegy
+	 a6VNEo5vieK0W3E6Ucn1BMCESf10SC6cOt8RuBCxRQ9UVnQzhklzfN0AGHlHeqXuL3ZmQ
+	 nsI4wnmQsbhmTFupnBHL5otCHNJCebNrVgCjswnRsqcShfSSPNVjA4q4GzTBEH4GZYQ8b
+	 Ke3C141wSEedl2iacSGhw5x48rRWBJvKNwRK/op2oEDn2VppSoVlV2kmnY2NoMjIh+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nz56ur+Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b="o/Ts1u96";
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182A2606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05156606A327;
+	Thu, 10 Dec 2026 22:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05156606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nz56ur+Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC2F1F00A1A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:27:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941661;
-	bh=cIB5JXwNCNnjYNw0sgBNgXmP4S/Q7YZ4BrZ6+YlZyzY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nz56ur+YObzOmK+NpvC2yTFNcLWt+oIf661jLqFeyE69w4oYpXKSyAlpXgDgcA2DL
-	 8y0DP8C0TEjZgQmUyGyWvYfk7Miu7rjHHjB88J2BdpeUuiTS8fg+rgfdPp0G7UYzEb
-	 AAGYz4576f4YCEY9MkQsoKKkwTY5DOyWhQkDevt1SyEbPsJkRzHCry1O/dRlAH76Yo
-	 fYtyb1/vnr5oERaFfsQmMJKC2JPYieRTtdMWCkGzQGweikCgqGeUOpMAMRnjXKFBE1
-	 +q9lV8fOLy+Fcfsk4vftfEK50j5ENgJZF3s30S1VAADOrSV/JvbiUVHIRng39MV9bc
-	 x2rUAHZ4OWj5w==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94959217274so33766185a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:27:41 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6gr+wIoFVgdWdhWnQqEFLYsPu4QQGowcUeE8wfgTlzcWTLBQDq6fx6eQfGxKNSxqWNbOCC1BBdIOCyqY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Id6DWodlKiWE49InK1DBQecwvcpmXyxJjOR6D4AiAs9YQilU8
-	6D1Ax9x/tu8a3bipXy5sdkpvTntwcgI7YTnmJVhjShoCL8vuKgUTCkteFk0yHxB3pNAJbEbsB9E
-	iLg8oQDkmGpEnDrY7Rnh59PszaFAEpUU=
-X-Received: by 2002:a05:620a:3725:b0:949:6d95:f63d with SMTP id
- af79cd13be357-94ae6df5ef1mr88859085a.25.1796941660985; Thu, 10 Dec 2026
- 14:27:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=o/Ts1u96
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796941700;
+	bh=PzO9NTZWu6gK6F4JuK56bWLfRRMRb103wCHelB+OD3U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=o/Ts1u96vnXWmQ0D07gH0+nh92z5vEnYlWPbRyWIAhwbT6QAyf3L0GVx9z18VrqpO
+	 faikoDZ5bfIVd+MOopY15QdUmeAJsdQqRRXXct8V48eOXydE5ZMaUm0wFHuG4jj9Wd
+	 jBcRChJ1nnYKWdajfPTRo5qTd8bDnrrRT+Ju3MTo=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Thu, 10 Dec 2026 23:28:15 +0100
+Subject: [PATCH 2/2] pidfs: Add assertions about historical versions of
+ struct pidfd_info
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,57 +53,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143133.4163015-1-liuxiang.277@bytedance.com> <20261209143356.4174114-1-liuxiang.277@bytedance.com>
-In-Reply-To: <20261209143356.4174114-1-liuxiang.277@bytedance.com>
-From: Barry Song <baohua@kernel.org>
-Date: Fri, 11 Dec 2026 06:27:29 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yBw1x3F4CeM5Lj7c_VP3YSq+g8hEgrxf3t_kRHDnBGvg@mail.gmail.com>
-X-Gm-Features: Aa3M54ppHQxiQNHN5kTKOVeTm7d-GmSBOvYRWdyDeFArUPqBbKywPRC2ZK83CGA
-Message-ID: <CAGsJ_4yBw1x3F4CeM5Lj7c_VP3YSq+g8hEgrxf3t_kRHDnBGvg@mail.gmail.com>
-Subject: Re: [PATCH 3/3] mm/mglru: clean up redundant set_initial_priority()
- and max_zone
-To: Xiang Liu <liuxiang.277@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
-	Bo Zhang <zhangbo56@xiaomi.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Yu Zhao <yuzhao@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261210-pidfd_info-assert-v1-2-ec2389ca24a2@weissschuh.net>
+References: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
+In-Reply-To: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Emanuele Rocca <emanuele.rocca@arm.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796941700; l=1465;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=PzO9NTZWu6gK6F4JuK56bWLfRRMRb103wCHelB+OD3U=;
+ b=zPw6N0/iPi5BtQggVMss+Zf5Jurp/OZ1V56f8WiBIfPrjj4k88UUp6wO/5Mf1JHfuwAZvqJQg
+ Yvxrr6Xa7keAQ92StDYIz6ZU0xQDptdCeuW4MDRtwyhuDSkAZ1Pal3A
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-On Wed, Dec 9, 2026 at 10:34=E2=80=AFPM Xiang Liu <liuxiang.277@bytedance.c=
-om> wrote:
->
-> Now that lru_gen_age_node() checks the summed expired evictable size
-> against the priority-independent MIN_LRU_BATCH threshold instead of
-> calling lruvec_is_sizable(), two pieces of code are no longer needed:
->
-> 1. set_initial_priority(pgdat, sc) in lru_gen_age_node(): commit
->    30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
->    added this call so that lruvec_is_sizable() would see an adjusted
->    sc->priority on the first pass.  In practice it was already a no-op
->    on the first pass because balance_pgdat() calls kswapd_age_node()
->    before kswapd_shrink_node() initializes sc->nr_to_reclaim (leaving
->    sc->nr_to_reclaim < MIN_LRU_BATCH).  With lru_gen_age_node() no
->    longer reading sc->priority, drop the redundant call;
->    lru_gen_shrink_node() still calls set_initial_priority() before
->    shrinking.
->
-> 2. The max_zone parameter of lruvec_is_sizable(): shrink_one() is now
->    its sole caller and always passes sc->reclaim_idx + 1.  Drop the
->    parameter and pass sc->reclaim_idx + 1 directly inside
->    lruvec_is_sizable().
->
-> No functional change intended.
->
-> Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
-> ---
+The compatibility machinery around struct pidfd_info only allows the
+addition of new fields at the end of the struct. Any changes in the
+middle of the struct will result in garbage data in the fields after
+the change. Currently this is not enforced in code.
 
-This one looks fine, but I guess you'll need to rebase it once
-you revise patch 2. I'd suggest swapping patches 2 and 3 to
-avoid unnecessary churn.
+The invariant was broken before in commit 701f7f4fbabb ("pidfds: add
+coredump_code field to pidfd_info"), breaking the supported_mask field.
 
-Thanks,
-Barry
+Add more assertions which will catch such illegal modifications.
+
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+
+---
+I don't have an affected program and as nobody else seems to have
+complained. The code should probably stay as it is.
+---
+ fs/pidfs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index e2896dceef75..65399fc713c8 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -369,6 +369,10 @@ static bool pidfs_task_owns_pid(struct task_struct *task, struct pid *pid)
+ }
+ 
+ static_assert(sizeof(struct pidfd_info) == PIDFD_INFO_SIZE_VER3);
++static_assert(offsetofend(struct pidfd_info, exit_code)		== PIDFD_INFO_SIZE_VER0);
++static_assert(offsetofend(struct pidfd_info, coredump_signal)	== PIDFD_INFO_SIZE_VER1);
++static_assert(offsetofend(struct pidfd_info, coredump_pad)	== PIDFD_INFO_SIZE_VER2);
++static_assert(offsetofend(struct pidfd_info, supported_mask)	== PIDFD_INFO_SIZE_VER3);
+ 
+ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
+ {
+
+-- 
+2.56.1
+
