@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924957;
-	b=ejby61y1wK659YSLubGeNdSRo01kfO7nKmOfs/pCHqFWH/0L33XJa3yYufw0qJB1qO4L
-	 T7ZgxaOeQQ3ezWT61Pnd8GOWGEVRk5KrUQcoiP00kVFxZVjfEI5To28BidwDzsa9ViSfv
-	 X3AShVKoSR1xndy3ipVdpWPUatpIh9yzAX6NpRdpILczbfaFYxWqYgE8eZ0vnd9wyJwI1
-	 N5wlFyrBlr5IPwu99fUN0xiMmiQk2b7ZgDjBjEz855yPJ1zjScuNgjPZT8BK3h9QpXqXJ
-	 tv7cscWlhCdokeB21ezUHLZoQf6oU1t4SVE7IpGaepL7CNTmI+HUbfpnWToxs4nBOHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924957;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=CUAxGy3GmWuRjvnOP8zIlCanNFVzprRHuSPTDOebn7Y=;
-	b=PY2JRhCUzoc9FvzOZejRkr2wkWUHiwFtwnsJG4GGdhXSDetxaP9OdwuGaaKC8s3ma5HK
-	 aXZ7eJvhgj5ZZ/mX4S1fapf4lnB/722J9HDRA/KBxr9i/tn6UYba70Kr1MXwbGZLGBDKI
-	 cx01MzGjWtGdY4F41efESIKjy7AjrvGnEyhy7GZIUYX8NUqStR5TjR9ws3z2ksf8cJukX
-	 WCxKxblh3EP3V+e04WbeFdN9sh7e/X1uv/L5w9cFNF0H7foWevMCgp4xNhcFOHGlG4p+d
-	 KLxaExQdzBLQgbkJ6IKKdefD8BbWrL8v3b0E6beO8rhoEsYjQhOEBiPLOoppt7w1Seg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZETuEvP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796925100;
+	b=qDdf7e8KK8nZJAXMe9p4Io9o2MzW30Skd5gjIT9fge7vm0u6hbg5qYUIGnOXI/8jSmIC
+	 SlzpUGG8RitG0xDfCvwVwlmDuchX0iPgu9hov18E7ViZkyCtzGaciqoezafT+SqnI1gS7
+	 D1bprQepvqDdiOpQrwBZj0om8etvTXJezkukU7IX4xdLDBVOCz/v7CjiHoNCZ4cxYG61A
+	 sQ3hDFiZv92Bgx7n9eP7OI6ly8h+Pr+WN2QTS3wPGHOiz4lxQ8NixgrdThmzJ7L5+hkMH
+	 jeZNabNlz/d+E44zeaxdbj7qNBjXPofhl50k4aYW7Nk6COaQNgyhuU0Qy8XEp+G1AbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D/J2KZY5RA9u65OZseML6eCIc1WkkJVGzmUYbIxXSVE=;
+	b=YlPKReI8An3/pI0RuMFF8WYRPVNo2YCH6WWuGHPhT43vtSqLCA/tW/EVo1ysrjhzGh/2
+	 2qjpEAHo94MD5K8IsdVZ99qdIenLMSQDP/7SsGcJUVphlj5EijjVHC+AnBxDB16q5xicG
+	 zdG7oalYJ0LlM2L5LbzJyuAg3foqDzBSWhVY7u0uro5HY8zITZXe4Vx8ACuva8Q4kRnJ3
+	 ahfK4dXFBaXRZxr8PGl8iR7myEZb5n1H6dEKMSrLCNkwvTLYJVC/83yaxxxNnoJTCCvs4
+	 +6ME953edv81FSU7mjChK63Z3YpERzbyLNtuz7AaN3tpYsfbRxOK4VUkaQaQPnf7nSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hCakoyNH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52F8606A31A;
-	Thu, 10 Dec 2026 17:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DD9606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75DD9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZETuEvP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2761F0092B;
-	Thu, 10 Dec 2026 17:49:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924957;
-	bh=CUAxGy3GmWuRjvnOP8zIlCanNFVzprRHuSPTDOebn7Y=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=bZETuEvPLNQaqVszyhGr1OKucvf5PqhXCZ5HnSDKw7Z0aUdM7aqWnFxzhmfmLwlXX
-	 goW6ZMbCObrJGlJWYBR4JesOz5p46EH0S+skmcnc3vlnMiU3BwSjjll3QyJqygBMxZ
-	 40kaD1tVRfTueZtpv399O60Icjux1SSsmkadcL5qgsn5ktfXs8J89Gzpop3CQVUbxh
-	 J6CnD4jR3CEu8IPPgcjJEyb7+AHSpI9T1crEEiXEqDpNEwDzhmOvHEGwLpLN5kRlaE
-	 WDflsS8+hoAlN9fU6/EhAHKrYpPCwwfCXQ2vptTpPC5pxo0C3dqxaMMRXMvEo7uqQ1
-	 5vXC4i8UrhvsQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 07F54198003A;
-	Thu, 10 Dec 2026 12:49:15 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:49:15 -0500
-X-ME-Sender: <xms:F-Yaa-ZduZG9aqereVWo_QFEw2ozoAUVWfE4Yr02i636RXw5Tu01KQ>
-    <xme:F-Yaa8Ny4HW6JDLz4eTH9znFUaKX1HPjlIk4D6eUqCCzmJrsRJQtYVuFZVqAUu7Tq
-    naZ89SRsBT_6f35dSnRb3LMd3PWHx42uvUG5bM5rP05mMu1WsIVZJdd>
-X-ME-Proxy-Cause: dmFkZTFKhrSy0KXMwYHOLritgXjHYRTwI5jOcNxfifSgHghk188Re3IIff62WwRkj0SCMa
-    QbIO7EtvOq5G76UeIjxJRlepQnFWnh1RZNcGZKkwnueHTZPLpLMNo1oWsbe+ezISnT1JB6
-    JtNBcXhrMIMvkrFPc/Lwemp8fknKHhOpjtktEhgCrW6US/vsRVPnA+NgN9M/nfWY8F1Loq
-    GsCDKWC7JEdrl+zQsYuegtDy445Q7od3ps4UWpi/ADkL91ZBLU5RSyTCXOZcQLPnM1EZeP
-    X/e7ag8w0Nlg2HsVuBqRsS6jBeqieBLjfeY7xYnJgP1RwOZFLPuk5PWqZPfnYRklpSDoCG
-    jgscHWre5poBypR/B8Q7VUkjLK2Q9NNaSoMspenTxmXEiKocb0igySTPNE2RzOVXVv9MbD
-    Fs7ZZ6qF5rmoMKNlhoHPenahfrWgbqM2hACAA/aFCY0YfXnRhwQ3qhX6msLLKjdJtn0Pe4
-    teXfWhHMR0X6uPmbvqvIq7vyhCnuG8RE40K3nLykMyN8Ow/Ou0kWIweltXvQyZErsRUYtk
-    TiXi70WqlEeVrbd4Sou0Zl2aD2zrrgCuPHVOro+slyLQ0h2W0DtbHfT5LDHq06IMjW5vkd
-    Hctf45t99rPMh4XAz+Vz3SYCLSaEAuoMmmCZ8i/r6vlGOGAe4dzlIIGm6zxw
-X-ME-Proxy: <xmx:GuYaa_7cA5koZRVzRAR3XEYHAH9KZBUr6NNwM0jotx_wnNtBEtYMiA>
-    <xmx:G-YaawybXHn6Kc7CYliyEb6GiAQh1n1x_2JjHK2FgJlU13OBfWoYlA>
-    <xmx:G-Yaax-z3j_iouo6NjUk-IUKJNF6RFpbqdQGIzlL5T-uxT_g2QrJMA>
-    <xmx:G-Yaa0EIx5zvzdmZOv7McmKrDc_LwHuLoZ7au-8XrHBwAlxyK4dPFA>
-    <xmx:G-Yaa7CigAfAsSO4UFdKGDSH_9SZ0dWZiJaGqNvTy66ZlNsIA3qM4y39>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 76202F80093; Thu, 10 Dec 2026 12:49:11 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hCakoyNH
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4b51fa0610cso53279fac.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:51:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796925099; cv=none;
+        d=google.com; s=arc-20260327;
+        b=npk8r9ehPbjYmdHAK8qRKbzkBt0bSBSNtTK5uZCqNl+LvKh7axM1yNLJrWv0HK8NJe
+         6KSXjvqPxiEjU9KA9MxInMftLHNLIm6HtcB56IqnHwlGSCS6+xRllkDWaKgstAd7DuP0
+         NBbxoD4l0mtJLrJexK4ywtSCfOmNavvh579xd6KmW6LZb9yQhnfT82xS2aFaEcMyKqG+
+         LpRk8RRCtxurVgZOTWe7oS8uPJubJ0efLbdE1kE9ptyyGROUfZ506BPYtx+/cvp5lder
+         hivpliM4M72MfHc0whx6OrLy73P4J6nx/N742BWXALiVjJzAZxa2p+2uyxeDNafmpTmP
+         48Vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=D/J2KZY5RA9u65OZseML6eCIc1WkkJVGzmUYbIxXSVE=;
+        fh=mwb8JgYxcmz2/q3rTTSIES+9FfBqK3eGQsqG8tn0bdA=;
+        b=p+920rwINe3TKnwnjjaQS3Y4C2ZfEAj1lUsO3jr9lOhN+Jtaxxg8nCuPR6l1gMm8QY
+         oQ7FylDLh5o1gQIIPPN6kWZUJZv0lcs6N83QN7QRc6aSs0D7NajFfyXyvD4NiBajy1Sw
+         LAqTs7BznVTqvBHXVMWAi6SptU3dgLxkleeChCX5FbT2EJwdV1wmnbNNyQOtjvxsToHa
+         r7LqCrNvxYxzh5tZeXBA+Xd0RZEaQecOecTYtUV+W1zITgiLP0IjjU30JeQP1/GfK+HT
+         IeBPEHvZwD6n9rKb1/eflTUvUj9LrP9c1j5u9qNqX3C6FgpUxjt9uVsZ/YUc74/XwaOz
+         Nozg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796925099; x=1797529899; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D/J2KZY5RA9u65OZseML6eCIc1WkkJVGzmUYbIxXSVE=;
+        b=hCakoyNHDXHxqxBtdxvM2fFrnqx5x7ma+Y4MAyRtsAxuPDXkaF6UA0NWJAka0GLOXQ
+         B7gLOEMAcGu4U/DY5zI74R/AxBqOEtsActBZ6M03yvf6QPLaC81wm5l93UqBUo22GqhX
+         IzusXmPXf3EV1GRYpoZ3eUp3EnCZe4IAkaE95FVsmgRbEv/bsc0zq8sARZ5bmYrieRlE
+         jAaWwZkBsHY3wN8xBru0WKHYFVZJmXrlimcB3Oj0ARjryOHxgfle+EpllPkF0C5jbon7
+         ydeyvBtpcno9Ve/7LN5wC6BN+i084RZBPV3J+EkefADBiV4ac/yNUPS/qen3Ykms/xdV
+         MoBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796925099; x=1797529899;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D/J2KZY5RA9u65OZseML6eCIc1WkkJVGzmUYbIxXSVE=;
+        b=ZatkMtbltf6yx+I/dfrclGrQeBAMkmjlTpN7MRr/YNCONwbrx/XDHkPO2stAozYh8Y
+         zlyrkfLSYNL5Sih/UjDubzOaTjDvo3if94Vxx0lQ52NSseiQJOrlInsVrii4ENcBvB/n
+         7zCmsMrXR0b43pnDpVESn/IcIAcVFDJ0hGKN3+ari/sk494WaT8np0foJ4Q6DWuqRJbB
+         ugc+dt1WOtptiwlWEiwsYi+q0P5io0OPK+r1JmDyxl0G0DutIVtiuvB97bRYK6f6zQif
+         h+fFofL8F6/7Aiu47lGIwR4CFO0RX+7kO9M9/LWP0Ks1Y0noHmm2U9y49i0tsaWYqlFy
+         lt2g==
+X-Forwarded-Encrypted: i=1; AL+hErG+3H3UXZly4lZ1ucyhSYxEZNSntxHX/R8Dz24hCmaLxjpDjwgZ4lWj8f2Tg1y1Rm0tObmbws+KBwpU42U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pCON05iJmvwfzzfZszKV6voR0VsQoQka+h+nCKSFFjNvqA+vc
+	9/usVxilBWFFNKgetU8frXVqNe/4flHql+ur82BMO/lwDgX+rWjzGY10dlyoGKZcwE5vCcER90t
+	vQUlNjZ3e4x5SEuk4uFt1TUAVXymfu3A=
+X-Gm-Gg: AZFdTZcXpcrLvqLHWdAhRk+Z8dSjvE2I902SfyUjrVgtXxiiQ2hP8wGo9+WsTl7wSUH
+	BA+lZyYDJTQI5lP5qA66hy6zk8owZxDxQ+nhXWM5Zf/7+n1Z01vPdz3ZfUXwKESXF+bBa4ZWFYV
+	+iYEI8oB09DTiEPE6vEfVJo0px+9VQu0MQ9Nfs+nKrc4o2bDW6M4OPGQaP0+ljDRsuLDsMTlnMi
+	a096zwh7Qtm1mCvfIoypP9PdhOU+0a+oFL5Ff9bQrZEFTpIL3+ghWpDkzGOV1BTB3p7biU91ftJ
+	O0Dqy1LWh03FJeSsphlhesA/gZma6wALFrO/oD1Bmea76jL92g2w4rFNnp41nRGLTLIfuJYv/7t
+	S2udX9TYTdP+VsgmLYwngyM+xt+740OGWcLvseKIwrhSyF2A4l/mG
+X-Received: by 2002:a05:6808:13d2:b0:4ea:fd9:6979 with SMTP id
+ 5614622812f47-57fc60f2f5cmr19315b6e.3.1796925099154; Thu, 10 Dec 2026
+ 09:51:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,47 +104,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:48:50 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Mikhail Rudenko" <xyzzy@yandex-team.ru>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>,
- "Javier Martinez Canillas" <javierm@redhat.com>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>,
- "Maxime Ripard" <mripard@kernel.org>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Peter Jones" <pjones@redhat.com>,
- "Helge Deller" <deller@gmx.de>, "Hans de Goede" <hansg@kernel.org>,
- "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-doc@vger.kernel.org
-Message-Id: <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
-In-Reply-To: <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
-Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on aperture
- ackquisition
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <cover.1796594604.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796594604.git.chris@chrisdown.name>
+From: Gustavo Luiz Duarte <gustavold@gmail.com>
+Date: Thu, 10 Dec 2026 17:51:27 +0000
+X-Gm-Features: Aa3M54qN45U8M4rYnEvqatgOsQp0trh8-484oJ2DYsDJBrhQk0dnT_xMbxMJICA
+Message-ID: <CAGSyskUR+=gPYDjQUj8bUM68_D6Wzd4p9x7yoVCo1R323LEJpw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] netconsole: give the console of each target a
+ unique name
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-kselftest@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com, 
+	john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On Thu, 10 Dec 2026, at 18:41, Mikhail Rudenko wrote:
-> With keep_bootcon, EFI earlycon can keep writing to the firmware
-> framebuffer while a graphics driver takes over. Add a handoff option
-> that unregisters it after framebuffer/drm device successfully acquires
-> its aperture or when a conflicting-device removal helper is
-> called. The option opt-in, default behavior is preserved.
+On Sun, Dec 6, 2026 at 5:17=E2=80=AFPM Chris Down <chris@chrisdown.name> wr=
+ote:
 >
-> When handoff option is effective, unregister the EFI earlycon when a
-> graphics device driver ackquires aperture (unless it was unregistered
-> earlier).
+> 0d97bae9abbe ("netconsole: register one console per target") calls the
+> console of a target netcons_<target name>, but only 15 characters of
+> that fit and a target made through configfs always has index 0, so
+> targets whose names start with the same seven characters all register
+> a console with the same name and index. At the moment that only means
+> that /proc/consoles can't tell them apart, but with the per-console
+> loglevel series [0] applied on top, the second such target fails to get
+> its directory in /sys/class/console, and the replay trigger planned for
+> netconsole [1] would go by the same names.
 >
+> Patch 1 gives a new target the lowest index which no other target with
+> the same console name has. Two such targets then become, say,
+> netcons_target_0 and netcons_target_1, and a target with a short name
+> like foo is still netcons_foo0.
 
-Why would we ever want non-handoff behavior? Shouldn't we just do this
-by default?
+This looks like a lot of machinery just to name the console of a target,
+and I wonder if we need the target name in the console name at all.
 
-(note that this is a question, not an invitation to respin the series
-with that change without any discussion whatsoever)
+There is already a mismatch between the two: a console name is capped
+at 15 characters while a target name is not, so the console name can
+only ever carry a truncated hint of the target.
 
+What if console names were a fixed prefix plus an ID instead? A single
+IDA shared by all netconsole targets, configfs and cmdline alike, would
+give us netcons_0, netcons_1, and so on. They would be unique by
+construction, with no need to walk the target lists or take extra locks
+when a target is created.
+
+The target name would then stay a configfs concept and not leak into
+the console and printk side. If users need to map a target to its
+console, we could expose the ID, or the full console name, as a
+read-only attribute in the target directory.
+
+Gustavo
