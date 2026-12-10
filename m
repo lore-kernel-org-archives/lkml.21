@@ -1,88 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920745;
-	b=HbzbqUza6IJvwbB2PKVsEzgGlBWTMjnurKK0lbGfZTfMYVHmXmxJaQbV6jW5o7b1hYOS
-	 qwS8GvEYnBYXp6bUj22yGGSUyFKqDHxm7VETZ6OMVhzpoU8fHC0bVuBAhcPWfP9Ro9Ehl
-	 wWCDtyWyhyCLXP/ZZyNCnvnD9ZJsw3ElN2OaMHOdxvaduWAPRFLavyA6TxVBhEBPg7tYJ
-	 ZrY8orI2/dEezCIapyTXIRXBmbC2GTVElBcE6rdM5q5dW7kOgpoRkWUf4rw0uLOjDMiJc
-	 K3+Zx76Lx12cdBemUFvGpgjb1tdrCxBUyomMBQQFeJFYzsbBjfzTcDwPYU0dC/oaQIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
-	b=piYtdbPuFfnizMR/KewnYc/AzAR2Tkb+h4MWdWAd4BeGUa3oftRfz21etIUy+Q9+v0Bs
-	 pKJO+YaZoZBWTXmaIpWhjFrQYatkRw8gjl26iophdNfSZt5gfb0FE9gUbKKvRdPs8yeeE
-	 FGalNR4iBnC2Mqp+aGhZo41XVVcWftKYUlbs65Z0O3S/Qm9DQdn0RiIjnFNPd47teaLkI
-	 vriaCIRUK9XIYukajwVAKDzB+eQ5X96IaiXfJ0DwlK852loswk6ldmXNxChQoGoYyP84y
-	 cgF6CbKxS24B8hxO6d3SqDgybPAQ/X5oVk19QRQMMId3ipJyI/c1I9wRAytxdjrF75Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=docker.com;
-	spf=pass smtp.mailfrom=docker.com;
-	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bMTY+XPd;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796920775;
+	b=kKnI/WAXiL+BRHqUxhxdMp4CZEDv5ZgJnRDNCM1fUcqGg0B9uzespOEvf95hBfwqW6h3
+	 es2PoEzSTOORbshPulFe0QdWicFyqhSdhqYcb2nOwgeMAzGBfJMxN2GHCZe5khCzORtKb
+	 t2Uqt+niHgWO8M61mbIk3LiZa7mcHJdqKap3WFuyrJOTF/fDQ6/SEE4LO6C8KwLDOTm65
+	 nX5LcRYTeAHaS7EVDZB8IetrnNC9Y46XFdHv59jgAB5KpkzJ+n8ZeFyVGXbzV1kHP5xVD
+	 JfM0lhCQlOwiyUtZtUekew/cPvwIEqjvvxd5T+3eAgMqm0r1PtR77tQfR8V554yDuZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920775;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
+	b=FpuKEWtxt0srSwFPy6LaybwrzHAg1sf9DnwPelW4KcdXNcJoiugr+lZbWWAl3IsXTEGe
+	 XQ6EeNKBKtm5XkASLwD9dQQ1ktQvIpAHl3VQ/NVfXxN1RiDpxY/w6bSAg+9Z+fR0jeXvE
+	 zXJ0CRDwLwyK3nL2teZHKWpfJ+pDl51veM4oPHbad2V8e0QaPEQYs/JqahjYBvgEChzCD
+	 ehbO1llAUa/ZmAytjahNOssLossHEYaiNhsntcX/kmcuoSWOcECJITUQ29ZLGePo3/zlP
+	 tx/XB/jiWfLLoESK3GLsqHM9KHqzDF/cn7FP7xd9LGbwPCs/iyj6mbxKIbnUj4DQZLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Yt0V2hss;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE744606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE744606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B79606A31A;
+	Thu, 10 Dec 2026 16:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B79606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bMTY+XPd
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso662687a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:39:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1796920744; x=1797525544; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
-        b=bMTY+XPd01KoOjQ8/WQRf93Cj4+Vt2sW3pk8DZtAi/p1IselhgRO8y8ECCUJ5GlZDn
-         /VC3yMSg+7ySRJfEZdZK5DqGFkvQuknMES2N1pfYJro8vHkuhKlkEj4zyYq74sdBI0uq
-         VtVYUqulnN17jD/o24db5m1tLC5zI4QpuA9JlRmyt56NrtBOLezz+WDiXL1qhKNDR5F7
-         K/nenBrhG5xxwQKtktR/FrquvD5H8tzexJPIgj2CPpwiH5vTwP1SqaweEdGB4AdNQvYz
-         O8sZZ2AUR3oX0f1akOusw+lY1eqwynwX/PyX4avGQ99PczG4Ilf+NDh9n63KI/F46kkk
-         z+Mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920744; x=1797525544;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
-        b=120xWu7ZI/0cAkIUnzLjzvpu+Y3ediIJ17OBS+DcrbC10lUuVqbIlymwIagOun/NiY
-         TvNJhiovjFbKnlXGV77DKx7npfvb1hyALbDdP89dyqKVME0o5B8BNi5fPeSJ1CQ2/UaM
-         rDhC0O27DRRuuEy5nLQzAB9H4PGwEFAjBtNdgX9Ir89m5W7q8ZqvtRciC+5Py/kUUjE9
-         2KtQ5+z3jgGX8DwQ7Tn4Oxt2m1vu7fBNkJqGjIK0GV9oAw5ySoptJqe+UgB+ClKeWpHz
-         y3hL9v3joEUzSWwyVotJkeO5gDMXdToLhLoquDpLvg+rFkiPOnVKsoIqn3P0wXluIMqk
-         ixUg==
-X-Gm-Message-State: APuU4Z+3+KdmM0SO5hJIk1QFp/wj0ooqXnNoXFlvGJLvdz2vCKzkQvhs
-	F6KWWEoH8WDWXo2dWqyjfMzCBdWHnIH84EjCk0MVtsX3jyJrUej1DyVT9zsIxQm3u54=
-X-Gm-Gg: AZFdTZc/l2cRG3TxT1i+idRKvQ9PiTaBDYUvE16YF1afyo0AzLSA2ezPODj/g3vyApY
-	DDTyLL9GxvQjRRk4GJCVTrZKzPIhWJm5U1UAPr3Al4a+4kSUflgVUeOZHKc42p2FZoeTZS/5bld
-	mY8kJ4JKOpr1PIK4DD911lXhlhb5HyF7KGOv5JrnzNC1haGhrEyFjhWhYvMWgMkr3VUxJp46flc
-	/En5dJR9V+5tDx7DJPePBDKD0vqe7GSC7k+e2Hi3L09Yyq3lN0MjQFisFJszqT8ciXHJN6z12hg
-	gfmBVZnaKYFf2GG5VpGDUNxqOL1D3Z7P1J5zRWcDswp5/AV36JgqDyHjF94qOr82iolBh2wyeEB
-	n2NHAszp9SzvdKDue/i5yONoljHBm5eWLPLnk2jsdNh4tVP2R3twTWTds1758KdxLWvaKSTWlG7
-	DfeipsQf2bGR88q3uV8qDVDFJujYJp/IPwvGEK3er6Y+/0+Wa52DNk3c7gtOqc0LqW5GqfhLpJQ
-	5M7DemRMDi1AaZgK5gQMrk7PietpdtMMyLxMyqXmSy0N3P+MRFzhLqQzusJRyVqKLS/GgqZku6X
-	ZOO9FooyEyCqGysdnhX+vbX6cTIWi0Eeo5MIEA==
-X-Received: by 2002:a05:6a21:e08a:b0:3f9:563:a646 with SMTP id adf61e73a8af0-41dace8ce0cmr2864609637.2.1796920744251;
-        Thu, 10 Dec 2026 08:39:04 -0800 (PST)
-Received: from F7R9GP321C ([65.152.133.111])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm3903650a12.29.2026.12.10.08.39.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 08:39:03 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH 1/2] erofs: open extra devices when parsing mount options
-Date: Thu, 10 Dec 2026 08:38:57 -0800
-Message-ID: <20261210163858.67419-1-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Yt0V2hss
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8942920013F;
+	Thu, 10 Dec 2026 17:39:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796920767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
+	b=Yt0V2hssflOvmZYCavY433DbRpFDMtZW0YAsPpLOphGcW5zrzwn3H0Xv1Z5abXwDyV4z3C
+	sso0rw4o3rmLeLVpTSaB/D1obQ2BiLqv09CK1NsLVv8c9mZ5G13x22pWkfJYYPAxDZs/wf
+	ug5V7z0YrMq9X3W0gVZ5JSi/hE4TQ1k7DVRkeuu5+5OR1s/SsF6LKlkyoRXbXNM7Qq8F6C
+	aNBntI7QiAh3MwmXm6ansO0VePi9XYsOws6iIspye0LZomrx07x0YgBayc9fe6/pkgoA85
+	rHD0KXsnWJwKO/y324tBpiD9iWXPBPK6AAxLtl0WXM9z5CD70WTL34675WWodQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796920767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
+	b=fn9ispQbnNbUnPQlzSIPRscIwHr4/VYbHeUVvpRDm7jkcGdZmIJIvdFVLEOeKOXTYq15zp
+	3JelAYs7ILzPQpbw4r3qfm2fbDw1IIcUEPQ/AOscJKjEDRC1iH4/F43Wh321fmuEeubl2Y
+	FYYNyyk5EFgtt5g3sFK3xVyl3Us90M30rm77nXeGCfmFhfO0KItdmL6LTz9QfRs1c7Ojyl
+	nfIipo0wDSJmJgLNV05o92NxpPnpG4k8Nj+1Oa+I1SbqwzY0+v76/LSYiGP8XlS2OJJ/HX
+	cKMXxH1xLU7fpe0mHKq74HbpEXp1VXdSMIlRr8wppoCAAT6QixNhacFE5ENbIQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796920767; a=rsa-sha256;
+	cv=none;
+	b=fwAnVmzgtSp5tu0owuGXJhpFP5gsPde4YUS6Qvyi+vtr9bOoP77xG3oJwgBtLzB/9da13y
+	makcioecb2ezKzMQQtmzAvYue8XnLLugoNNbFSiv22nDFpCFDoufcpBmxNP4GpFeqfg0Lc
+	qBq3DQnfSse+CLwnoijtauItXiCbK186cp2U1jYaznIhIPlgkIW3v8KUV5EmT2d2PHVKyB
+	LScDmK2DiWeNWJ3z+nh2hoAAZz3D7WgdeNlUhAU3m+Oaw06lII0L+emmDyv0rG22h/WLB9
+	dhUeiWdIlw6JOuVQkgphw1lmQ66fEDGbCnN6nMh8DY5Zs+r/TOpWv9WlCnnNTQ==
+Message-ID: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset
+ handles only on success
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
+  Vignesh Raghavendra	 <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
+ Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli	
+ <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, Andrzej Hajda	
+ <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Robert Foss <rfoss@kernel.org>, Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Jonas Karlman	 <jonas@kwiboo.se>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli	
+ <luca.ceresoli@bootlin.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Vinod Koul	 <vkoul@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Swapnil Jakhade	 <sjakhade@cadence.com>,
+ Milind Parab <mparab@cadence.com>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, Thomas
+ Richard <thomas.richard@bootlin.com>, Gregory CLEMENT
+ <gregory.clement@bootlin.com>,  =?ISO-8859-1?Q?Th=E9o?= Lebrun	
+ <theo.lebrun@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-phy@lists.infradead.org
+Date: Thu, 10 Dec 2026 17:39:27 +0100
+In-Reply-To: <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+	 <20261210-phy-cadence-torrent-ng-v3-12-2ccdd4be45dd@bootlin.com>
+	 <0174bdcc48395c8365acaebda66e65ce240dcb8f.camel@pengutronix.de>
+	 <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,177 +116,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Open device= paths in erofs_fc_parse_param() and keep the files directly
-in erofs_device_info. This removes dif->path and avoids retaining
-pathnames for the lifetime of the mount.
+On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
+> On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
+> > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
+> > > Retrieve clock and reset handles into local variables in tp_of_get_cl=
+k()
+> > > and tp_of_get_reset(), and store them in tp_data only after a success=
+ful
+> > > lookup. A failed lookup then leaves the corresponding zero-initialize=
+d
+> > > field NULL instead of storing an error pointer, simplifying subsequen=
+t
+> > > error handling.
+> > >=20
+> > > No functional change intended.
+> > >=20
+> > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+> > > ---
+> > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++----=
+----------
+> > >  1 file changed, 23 insertions(+), 19 deletions(-)
+> > >=20
+> > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/=
+cadence/phy-cadence-torrent.c
+> > > index 05ebed86c5db..62fc47e15de7 100644
+> > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *tp=
+_data)
+> > >  static int tp_of_get_reset(struct tp_data *tp_data)
+> > >  {
+> > >  	struct device *dev =3D tp_data->dev;
+> > > +	struct reset_control *rst;
+> > > =20
+> > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(dev,=
+ 0);
+> > > -	if (IS_ERR(tp_data->phy_rst)) {
+> > > -		dev_err(dev, "%s: failed to get reset\n",
+> > > -			dev->of_node->full_name);
+> > > -		return PTR_ERR(tp_data->phy_rst);
+> > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
+> >=20
+> > Is there a reason this reset control is not requested by its name
+> > "torrent_reset"?
+>=20
+> Hello, yes, it is simply for compatibility reasons. In most device
+> trees, the reset has no name since it is the only reset. Only the device
+> trees with "torrent_reset" and "torrent_apb" resets have names specified.
 
-For block-backed mounts, claim and register each block device once the
-superblock is available. Check that the claimed device matches the
-opened file. Distinguish claimed files by their block-device inode so
-partial mount cleanup releases each file correctly.
+Makes sense, thanks. Could you replace this with:
 
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
----
- fs/erofs/internal.h |  1 -
- fs/erofs/super.c    | 71 +++++++++++++++++++++++----------------------
- 2 files changed, 36 insertions(+), 36 deletions(-)
+	rst =3D devm_reset_control_get_exclusive(dev, NULL);
 
-diff --git a/fs/erofs/internal.h b/fs/erofs/internal.h
-index c16dfa752cf9..d05d1a224854 100644
---- a/fs/erofs/internal.h
-+++ b/fs/erofs/internal.h
-@@ -42,7 +42,6 @@ typedef u64 erofs_off_t;
- typedef u64 erofs_blk_t;
- 
- struct erofs_device_info {
--	char *path;
- 	struct file *file;
- 	struct dax_device *dax_dev;
- 	u64 fsoff, dax_part_off;
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index a55f553b24c5..1b02e7c1cc4c 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -137,8 +137,8 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 			     struct erofs_device_info *dif, erofs_off_t *pos)
- {
- 	struct erofs_sb_info *sbi = EROFS_SB(sb);
-+	struct file *file = dif->file;
- 	struct erofs_deviceslot *dis;
--	struct file *file;
- 	bool _48bit;
- 
- 	dis = erofs_read_metabuf(buf, sb, *pos, false);
-@@ -146,34 +146,36 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 		return PTR_ERR(dis);
- 
- 	if (!sbi->devs->flatdev) {
--		file = erofs_is_fileio_mode(sbi) ?
--				filp_open(dif->path, O_RDONLY | O_LARGEFILE, 0) :
--				fs_bdev_file_open_by_path(dif->path,
--						BLK_OPEN_READ, sb->s_type, sb);
--		if (IS_ERR(file)) {
--			if (file == ERR_PTR(-ENOTBLK))
--				return -EINVAL;
--			return PTR_ERR(file);
--		}
--
- 		if (!erofs_is_fileio_mode(sbi)) {
--			dif->dax_dev = fs_dax_get_by_bdev(file_bdev(file),
-+			struct block_device *bdev;
-+
-+			if (!S_ISBLK(file_inode(file)->i_mode))
-+				return -EINVAL;
-+			bdev = file_bdev(file);
-+			file = fs_bdev_file_open_by_dev(bdev->bd_dev,
-+						BLK_OPEN_READ, sb->s_type, sb);
-+			if (IS_ERR(file))
-+				return PTR_ERR(file);
-+			if (file_bdev(file) != bdev) {
-+				fs_bdev_file_release(file, sb);
-+				return -ENXIO;
-+			}
-+			fput(dif->file);
-+			dif->file = file;
-+			dif->dax_dev = fs_dax_get_by_bdev(bdev,
- 					&dif->dax_part_off, NULL, NULL);
- 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
--			fput(file);
- 			return -EINVAL;
- 		} else if (erofs_is_stacked_file(file)) {
--			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
--				  dif->path);
--			fput(file);
-+			erofs_err(sb, "%pD: file-backed devices cannot be on stacked fses",
-+				  file);
- 			return -EINVAL;
- 		}
- 		if (!dif->dax_dev && test_opt(&sbi->opt, DAX_ALWAYS)) {
--			erofs_info(sb, "DAX unsupported by %s. Turning off DAX.",
--				   dif->path);
-+			erofs_info(sb, "DAX unsupported by %pD. Turning off DAX.",
-+				   file);
- 			clear_opt(&sbi->opt, DAX_ALWAYS);
- 		}
--		dif->file = file;
- 	}
- 
- 	_48bit = erofs_sb_has_48bit(sbi);
-@@ -489,6 +491,7 @@ static int erofs_fc_parse_param(struct fs_context *fc,
- 	struct erofs_sb_info *sbi = fc->s_fs_info;
- 	struct fs_parse_result result;
- 	struct erofs_device_info *dif;
-+	struct file *file __free(fput) = NULL;
- 	int opt, ret;
- 
- 	opt = fs_parse(fc, erofs_fs_parameters, param, &result);
-@@ -527,22 +530,22 @@ static int erofs_fc_parse_param(struct fs_context *fc,
- 			return -EINVAL;
- 		break;
- 	case Opt_device:
-+		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
-+			break;
-+		file = filp_open(param->string, O_RDONLY | O_LARGEFILE, 0);
-+		if (IS_ERR(file))
-+			return PTR_ERR(file);
- 		dif = kzalloc_obj(*dif);
- 		if (!dif)
- 			return -ENOMEM;
--		dif->path = kstrdup(param->string, GFP_KERNEL);
--		if (!dif->path) {
--			kfree(dif);
--			return -ENOMEM;
--		}
- 		down_write(&sbi->devs->rwsem);
- 		ret = idr_alloc(&sbi->devs->tree, dif, 0, 0, GFP_KERNEL);
- 		up_write(&sbi->devs->rwsem);
- 		if (ret < 0) {
--			kfree(dif->path);
- 			kfree(dif);
- 			return ret;
- 		}
-+		dif->file = no_free_ptr(file);
- 		++sbi->devs->extra_devices;
- 		break;
- 	case Opt_domain_id:
-@@ -922,15 +925,17 @@ static int erofs_release_device_info(int id, void *ptr, void *data)
- {
- 	struct super_block *sb = data;
- 	struct erofs_device_info *dif = ptr;
-+	struct file *file = dif->file;
- 
- 	fs_put_dax(dif->dax_dev, NULL);
--	if (dif->file) {
--		if (S_ISBLK(file_inode(dif->file)->i_mode))
--			fs_bdev_file_release(dif->file, sb);
-+	if (file) {
-+		/* Claimed files use the block-device inode directly. */
-+		if (S_ISBLK(file_inode(file)->i_mode) &&
-+		    file_inode(file) == file->f_mapping->host)
-+			fs_bdev_file_release(file, sb);
- 		else
--			fput(dif->file);
-+			fput(file);
- 	}
--	kfree(dif->path);
- 	kfree(dif);
- 	return 0;
- }
-@@ -959,11 +964,7 @@ static void erofs_fc_free(struct fs_context *fc)
- {
- 	struct erofs_sb_info *sbi = fc->s_fs_info;
- 
--	/*
--	 * Freed here only if an error occurs before the sb is set up; at that
--	 * point no block-backed device has been claimed (that happens in
--	 * fill_super), so the NULL sb never reaches fs_bdev_file_release().
--	 */
-+	/* Devices owned by the mount context have no superblock registration. */
- 	if (sbi)
- 		erofs_sb_free(sbi, NULL);
- }
--- 
-2.54.0 (Apple Git-157)
+? It maps to the same call:
 
+	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
+
+I'd like to remove the _by_index() API once all users are moved away
+from it.
+
+regards
+Philipp
