@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901894;
-	b=rb6BJqbvI34V0G4cH/QT1utg9y0KIWzbbeZjogKEUludlkGKMMrpBTCH/0y3dNzxIbui
-	 1clQz1c9rWfahfZKRS1AQ0WTE+Klt7g/SN0y/I06Qgc3Mrc92w3phjgUQf26NgSjfgEO5
-	 Wrw9jJElvhC1rGbt9A5tnmsE9+glehg5P3GRLCCG45SNkjAwiTxTXS8zm6lr6EG+hWfAp
-	 Jr2INc2a1MZcdu+1bw4DsBGm+mSYubzzdgX1pWWSsW5x3B0wNQaBcD1WlvkvPST66p/Wu
-	 RD/IOMm7AQNpdPDwhgAvzBHPW0Zh0wHMX7i1ADDNRRz5Z+CxXMF8Cp5dhU8CWaLuHuw==
+	t=1796901934;
+	b=lgf5PtSvdxrp5Wb6vRFsZ9X1ghy4cL4HA0FU6Ecn/SQLc5VvFFYV9saaWIdJQSFKKkxm
+	 t2RJEJaGLlRFaZwUnn5Yk5I7lx+aKNd+lcTK2tTpLmW7aY6Ae8qYl+ap/vxWDVhJdeGpy
+	 etOVE8agfWcvSQg/JkkV/9y8MDKLJXZ2EruJGsEngtyR/9oztnNgLwuevVYmgLLiF4jIP
+	 JeuPDwVGGGzs4zsq5MFcYhFIMKsREi549WHNFOU12upLKMww+cdzrRhEQLhHfdSXz9wlG
+	 MQ6hkPLrO49MReEVTtawOedqJqA+d36Jw9ECf+NJ2WNEEEiJKaLqK8jQFbQYfF0e2IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901894;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=azZmDsH5RVCSu71H1cg5Xi8E5KNJUS1LBecpLXXCjM4=;
-	b=BGXYHPnLNo4CuKb2gIf2V4x+UDkVij/2AkFJmMdsdI0glRdk19CYuDDgbb6HHzYKdELd
-	 cuZl8JGYSVQtSfGSdeVssq45UQ9a979MUDQYnnOr5eG1DfF06BrtISCJaRIOSrPJjresr
-	 mB7LOpZyihT43MVVokR9bQH2cCE7J9UErkTyreLH+mfDh1n0/yrCg7a4Gc/EiHHVmChVC
-	 Ujh8lkKVjR4v2GfwrcXYll8DNwamCMmNN0RE+KBumYezv0lfUeVKZXG0clPb6nOpMHrrX
-	 5CZss5klOV8dpmyLjnlpv1icIjFRNjOOt9Mm0Jy9Qq+3rZHyvoRCeNKuY1WTuN4fyyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901934;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2qutrOj4qgqcQkf3a16inwvQxj0OEr1m/rZ6GR/GhSM=;
+	b=nP4C068AJ1lzBRDxqwIa2pOhIBkTjmWOSUUe8y/inK6Qj+oemE2FYKoZ7ZIbLSP68FCY
+	 +prOj1640dfSlftgeeWTYb38fXaew+l9up4+xWuwC9jDcUQ3PaS5ptWwEECIyoEU9WUUG
+	 Q3L9lhbWvU83ZnSVMU6voLYbsm5wtCvqaTrBmhkzvDCsRuQLUw+DaW+RJsffh5nt72ANf
+	 6JidInMdGwuxa/NaMQuJS2Xa3/i7DnmJPh4ZqeGciYfIrScQq+J98mNrRTFc7ema86ISZ
+	 EFjkqWI2vdZC5ib6vLPwJH2WDWFNxZRuBaGjkxuNi5cTMErbv+ggMMoNtW+DsemzoBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="g/hChw1P";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqNVGYcP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF152606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:24:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF152606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDAC606A31A;
+	Thu, 10 Dec 2026 11:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g/hChw1P
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA65kN84145438;
-	Thu, 10 Dec 2026 11:24:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=azZmDs
-	H5RVCSu71H1cg5Xi8E5KNJUS1LBecpLXXCjM4=; b=g/hChw1PVxK0HS7c19aLdN
-	hNT/HYLqV2YhShn0zq72EkdL4mzy9Bys1zAh3/dcCjckTYizhUO1cpOif4EUBtzS
-	O9uTANCG+T53VjxEKYUXsuovoNsG/BzdjOG4v/XSwdDVSbiX2CTNucB3qjKsWW1U
-	BVg4HZbR6QJ5L2S8JIf2QvutZJPxyGXNaJCVL6CE1uG8Hj/oMNjr9xWypb6NPdtM
-	VqNtSUi9w0VhC9zXnRCBexlqVZYAe3bVceHsaYGdutN9njl5YYyDBb1ZrHSkdV/J
-	lbT1BZIOdMWBCe9A2cWq0rDPCB1kvkRLZ9H6MA3zvaDCV1OHW9WtvMXa2Qpy4+/A
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab48u6p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:24:32 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAnhaB2877009;
-	Thu, 10 Dec 2026 11:24:31 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxg2y0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:24:31 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABOUUs62062972
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 11:24:31 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C639C58056;
-	Thu, 10 Dec 2026 11:24:30 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 540385804E;
-	Thu, 10 Dec 2026 11:24:28 +0000 (GMT)
-Received: from [9.123.7.57] (unknown [9.123.7.57])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 11:24:27 +0000 (GMT)
-Message-ID: <99f517d3-d853-4383-a055-ef2af1f27ae3@linux.ibm.com>
-Date: Thu, 10 Dec 2026 16:54:25 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqNVGYcP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB221F0092B;
+	Thu, 10 Dec 2026 11:25:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901934;
+	bh=2qutrOj4qgqcQkf3a16inwvQxj0OEr1m/rZ6GR/GhSM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iqNVGYcPd66EJaX5Mr7UJQxO6/3aRDSaBScgLo6eYIT3jma2yv+zEqWty45TG8LbN
+	 uIyZlTAUAK67RQYNFlu1Gw89ZJVWd52kj8oxLGKWuBHCAFKDCEtjPEyiSFPsrUvnw7
+	 yIurnFwg6ir0g4RWXdBytZKHv6Nyvv8aOQ4utVrrWVsB7JMv/v7YyUWOk+VkXYMK5e
+	 vRRkBUkv/YlbE5DfNjjKgt3m9rU6frGEP/dVuL3sIz+kMhi09pBKfg7MjYbeZK2F6z
+	 87KFRzpZFtUroJRsgiP/YFDbT1vUS+qFOmVSW+eFnuwCJY0U2byx1t0J0H28oVo4wg
+	 H/l66vDRmbpzA==
+Subject: Re: [PATCH net 1/2] vlan: fix MTU propagation over macsec
+From: netdev-bot+sashiko@kernel.org
+To: xiaolinkui@126.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
+ netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
+Date: Thu, 10 Dec 2026 11:25:32 +0000
+Message-ID: <179690193271.3148.7137054189173343652@kernel.org>
+In-Reply-To: <20261207082050.1768398-2-xiaolinkui@126.com>
+References: <20261207082050.1768398-2-xiaolinkui@126.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,83 +63,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvmet: fix passthru reference lifecycle and locking
- races
-To: luob87709@gmail.com, Christoph Hellwig <hch@lst.de>,
-        Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261210073525.486-1-luob87709@gmail.com>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261210073525.486-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX4KAlcjPvrGlj
- T/EWGf65g6TvMJIY9PpWOMr4pp9F8lWwaAh2phJWNSQ/ULTAdKCJqqyyzHxRLISEXT+t2d57tJw
- wl7xIrNbLBJfPHrKsO9SNLtqb+xMSEtWv/nr5m8eE+ZXj2pkT7+QhgCykZeoVVQ5vtnbJDT1NzP
- mudqaRFVnz4QtYQJC8NNoaQ65Qn8oFJgHSbP1dwM3d3YC/mxx+ayTk0Rmd7guub51fP7USEtpfl
- 49165kExTQ3u8LxNC+8emcaZR2VwNi8fUm9Im1NYf2VyjJBMRds3Tp2qd4JdmyqVOYcuj1+JSRk
- p3s+hoo6q/EO3qSjHqrBwybFO9QDEia9/pk0TJbfP1c7tOfHtAVzdUexW2h1ynB0VFKi+RjOGCn
- EYDi4IuFcL9sbSV63LfdZAq9FNy5gqoG+7lUnTTDkbswntvg2+IVVzV2YwhUSNQ0uR+JSqiDEJi
- tB0a/4WeM1zwAWKVOnA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX/gNK8dB6eBQs
- latxF1kkxJ48KJiLGIRJ8KVBQt4mLS5Rcqq2ck0x2a97UhoWrlt/3+Cw15+ZlAUdrJ1F7u286Ja
- RSuhGl9h8UCzFwnkJnZ6Mcxd+eTiMeM=
-X-Proofpoint-GUID: 9mS4FqZ-sd4QUsQ_bj0epRfPdZHUFHhC
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1a8bf0 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=BUMb52gePN_KOZIqIyoA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: dzZJGtxqWLcbnT9V_yx_KmTlS9xVeUvU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100043
 
-On 12/10/26 1:05 PM, Bin Luo via B4 Relay wrote:
-> @@ -817,39 +817,61 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
->   u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
->   static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
->   {
-> -	return subsys->passthru &&
-> -		test_bit(NVMET_PASSTHRU_ENABLED, &subsys->passthru->flags);
-> +	struct nvmet_passthru *passthru = READ_ONCE(subsys->passthru);
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch saturates `mtu - VLAN_HLEN` at 0 only in the two new
+  auto-shrink sites (vlan_device_event NETDEV_CHANGEMTU and…
+- [Medium] The new check `if (max_mtu && vlandev->mtu > max_mtu)` in
+  vlan_dev_work() (net/8021q/vlan_dev.c:1106) applies to every lower…
+- [Medium] vlan: unratelimited netdev_warn() in vlan_dev_work() enables
+  log flooding
+- [Low] vlan: duplicated max_mtu calculation in vlan_device_event() and
+  vlan_dev_work()
+
+--
+
+vlan: fix MTU propagation over macsec
+
+This commit changes the NETDEV_CHANGEMTU handler in vlan_device_event()
+and the VLAN_WORK_MTU handling in vlan_dev_work(). When the lower device
+is macsec, the automatic MTU shrink now clamps to real_dev->mtu -
+VLAN_HLEN. The subtraction saturates at 0, the clamp is skipped when the
+result is 0, and a warning is printed if netif_set_mtu() fails.
+
+> diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
+> index ec9a7cc8afc74..5eba03831ce3a 100644
+> --- a/net/8021q/vlan.c
+> +++ b/net/8021q/vlan.c
+> @@ -415,14 +415,20 @@ static int vlan_device_event(struct notifier_block *unused, unsigned long event,
+>  		}
+>  		break;
+>  
+> -	case NETDEV_CHANGEMTU:
+> +	case NETDEV_CHANGEMTU: {
+> +		unsigned int max_mtu = dev->mtu;
 > +
+> +		if (netif_reduces_vlan_mtu(dev))
+> +			max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
 
-As subsys->passthru is now published using smp_store_release(),
-I think, we should pair the above subsys->passthru read using
-smp_load_acquire() to make the publication contract explicit
-and consistent.
+[Severity: Low]
+This saturating limit is now open-coded twice, here and in
+vlan_dev_work(). vlan_dev_change_mtu() and vlan_newlink() each have
+their own non-saturating copy of the same limit.
 
-[...]
+That makes four places computing the largest MTU a VLAN may use over
+real_dev. They already disagree on what happens when real_dev->mtu is
+at or below VLAN_HLEN.
 
->   
->   static inline bool nvmet_get_passthru_ref(struct nvmet_req *req)
->   {
-> -	if (!percpu_ref_tryget_live(&nvmet_req_subsys(req)->passthru->ref))
-> -		return false;
-> -
-> -	req->p.ref_held = true;
-> -	return true;
-> +	struct nvmet_passthru *passthru;
-> +	bool ret = false;
+Would it make sense to add one small inline helper in
+net/8021q/vlan.h, something like vlan_max_mtu(real_dev), that does the
+netif_reduces_vlan_mtu() check and the saturating subtraction? All four
+callers could then use it. That removes the duplication this patch adds
+and stops the enforcement paths from drifting apart again.
+
+[Severity: Medium]
+
+The commit message says this is "mirroring vlan_dev_change_mtu()", and that
+"vlan_newlink() and vlan_dev_change_mtu() enforce this limit". Neither of
+those functions saturates the subtraction, though:
+
+net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
+	unsigned int max_mtu = real_dev->mtu;
+
+	if (netif_reduces_vlan_mtu(real_dev))
+		max_mtu -= VLAN_HLEN;
+	if (max_mtu < new_mtu)
+		return -ERANGE;
+	...
+}
+
+net/8021q/vlan_netlink.c:vlan_newlink() {
+	...
+	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+						     real_dev->mtu;
+	if (!tb[IFLA_MTU])
+		dev->mtu = max_mtu;
+	else if (dev->mtu > max_mtu)
+		return -EINVAL;
+	...
+}
+
+macsec_setup() sets min_mtu = 0 and macsec_change_mtu() only checks the
+upper bound, so "ip link set macsec0 mtu 2" is accepted. Wouldn't both
+sites then wrap to about UINT_MAX?
+
+For example:
+
+  ip link set macsec0 mtu 2
+  ip link add link macsec0 name v type vlan id 10
+
+Here v would get an MTU of about 0xfffffffe. That is above its own max_mtu
+of ETH_MAX_MTU, and register_netdevice() does not validate it. With an
+existing vlan10 over macsec0 at MTU 2, "ip link set vlan10 mtu 9000" would
+also get past the -ERANGE check.
+
+The new code also affects this state. vlan_device_event() computes
+max_mtu = 0 and schedules VLAN_WORK_MTU, but vlan_dev_work() skips because
+of the "max_mtu &&" check. Before this patch, a later lower MTU change
+would have clamped the wrapped MTU. Now the wrapped MTU stays until the
+macsec MTU goes back above VLAN_HLEN.
+
+The wrapping lines come from 18d3df3eab23, the commit in the Fixes: tag.
+This commit message relies on vlan_newlink() and vlan_dev_change_mtu()
+enforcing the limit. Should those two sites get the same saturation, so
+that all four places compute the limit the same way?
+
+[ ... ]
+
+> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+> index 401ae08f16f47..640bdcef938bf 100644
+> --- a/net/8021q/vlan_dev.c
+> +++ b/net/8021q/vlan_dev.c
+> @@ -1096,8 +1096,21 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
+>  		}
+>  	}
+>  
+> -	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+> -		netif_set_mtu(vlandev, real_dev->mtu);
+> +	if (events & VLAN_WORK_MTU) {
+> +		unsigned int max_mtu = real_dev->mtu;
+> +		int err;
 > +
-> +	rcu_read_lock();
-> +	passthru = READ_ONCE(nvmet_req_subsys(req)->passthru);
+> +		if (netif_reduces_vlan_mtu(real_dev))
+> +			max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
+> +
+> +		if (max_mtu && vlandev->mtu > max_mtu) {
 
-I think here as well, should we should use smp_load_acquire() while
-accessing susbys->passtrhu?
+[Severity: Medium]
 
-Otherwise, changes look good to me.
+The "max_mtu &&" check applies to every lower device, not just macsec. For
+a non-macsec lower device, max_mtu is simply real_dev->mtu, so a lower MTU
+of 0 now skips the clamp. Is that intended?
 
-Thanks,
---Nilay
+The old code would call netif_set_mtu(vlandev, 0) here. That succeeds
+because vlan_setup() sets min_mtu = 0 and vlan_dev_change_mtu() accepts 0.
+
+Non-macsec devices can reach an MTU of 0. dummy_setup() sets min_mtu = 0
+and max_mtu = 0, and VLAN devices (QinQ) also have min_mtu = 0. So after:
+
+  ip link set dummy0 mtu 0
+
+a VLAN on top of dummy0 now stays at 1500. That is above anything its own
+vlan_dev_change_mtu() would accept for that lower device. Because the VLAN
+is not shrunk below the IPv4/IPv6 minimum, it also keeps its inet
+configuration.
+
+In this case vlan_device_event() still schedules VLAN_WORK_MTU, because
+vlandev->mtu > 0, and then the work does nothing.
+
+Should the zero skip be limited to the netif_reduces_vlan_mtu() case
+described in the commit message?
+
+Also, the comment in net/8021q/vlan.h:
+
+	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
+
+no longer matches what the work does.
+
+> +			err = netif_set_mtu(vlandev, max_mtu);
+> +			if (err)
+> +				netdev_warn(vlandev,
+> +					    "failed to clamp MTU to %u: %pe\n",
+> +					    max_mtu, ERR_PTR(err));
+> +		}
+> +	}
+
+[Severity: Medium]
+This warning is not ratelimited, and userspace can make
+netif_set_mtu() fail here over and over.
+
+One way: dummy_setup() sets max_mtu = 0, so dummy0 accepts an MTU of
+100000. A VLAN created on it without IFLA_MTU gets dev->mtu = 100000
+from vlan_newlink(). That value is never checked against the VLAN's
+own max_mtu of ETH_MAX_MTU.
+
+After that, every MTU change on dummy0 below 100000 schedules
+VLAN_WORK_MTU. Each time, netif_set_mtu() fails in dev_validate_mtu()
+with -EINVAL and this warning fires again.
+
+Another way: a VLAN enslaved to a team device. team_device_event()
+returns NOTIFY_BAD for NETDEV_PRECHANGEMTU unless
+port_mtu_change_allowed is set, so the clamp fails with -EPERM every
+time.
+
+vlan_device_event() schedules the work for every VLAN in the group. A
+single MTU change on the lower device can therefore print one line per
+VLAN, which can be thousands.
+
+All of this is reachable with CAP_NET_ADMIN in an unprivileged user
+namespace. vlan_dev_work() runs under RTNL, so with a slow serial or
+netconsole the printing can stall RTNL for the whole host.
+
+netif_set_mtu() already reports its own extack message through
+net_err_ratelimited(). In the dev_validate_mtu() case that already
+explains the failure. Should this use a ratelimited variant as well,
+for example net_warn_ratelimited()? Or is the extra warning needed at
+all when netif_set_mtu() already reports the reason?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207082050.1768398-1-xiaolinkui%40126.com
