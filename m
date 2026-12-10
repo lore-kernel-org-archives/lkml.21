@@ -1,52 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889653;
-	b=r/7AlKO+lJI8ppKiRhNQUaZaM46QcJJf5x+sfg9tNx1rxaKE2EKStMK0LPSQBDUlQ2A2
-	 qXXm6yBPf7QCgrt+l+5KNAB3ZYfEJ6LuzBlD+5Tqr9SJtFODUVqYgZIAQu/co7pIKUSgo
-	 +AK+/LzZBLUPl9Nh1ke1sPyqiAgxYwF4D98RGSy7jCXiym2IEVhwMCdoqKCiFMarlHT7+
-	 6dG67VhIRSNI1kjlFchskP0VoI600kfbvPfJV0HJMGEeoCGlOi4eaFUaZEYGOSi4tvJmB
-	 sIgJI0i/XbGXhUqFsj9LnGT8Cnc2BlGq6Dt24h0M9Q8aabvIzossjZgaCH5gjXYJh1Q==
+	t=1796889680;
+	b=1lkArY2wQze7Z3+JWevuskf+QRJ69acboBT/jE8WfzDvm0/j8GSOngcmTZr1dV2g5AOE
+	 W5thQ0NiD4R5tpapQFqD+3oi7GVYabUyOiFYZunK3voQMSNKIElqvyf0AF1jPtsPTCJtO
+	 FUbN/QE8SruQSrdffb2wQ0zHfgwP0hAe5qVbnqoR2tPv48YwZy4IfBLTuVquGzvfYQfCP
+	 OttD3j9jngQiOh+jA3yjzvHHNAIcMutarU3v3K+4B0AN4h2dZPoWp6xUQBTLjzAkYyLyI
+	 q/d8ARnoIWvLj+ls9Yro1jAe5BYBuRZeETJXAurnWw380tc4ipJXh8ca9rnyZSZeCaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889653;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=8GA8QdItYEdK1/ye0+dr0BWXp0WgaTMifMNQWONLd6E=;
-	b=AoQOPN6YF4KdlfXL2DlUEnK0Su28aQ74Y+vjoOJuylF+3pmr+b3HhCQL42efS+K0MpoI
-	 v94bv+HFBoL2vXZ1RFwdIbwyed8AB3w63o/EYRoan4By180JhnajF26IygiDIR8qz4tbT
-	 eBX40Fxf4nN9mUsnrfZxkGjvMtHKmLef7hDq78Btq6/yBjXEmYsZiOVX/E/rEVwbqD8Ip
-	 z1VsN3uW0w1LVEYOw1Qy/zSCPbulP4t0rUsDN68UAHPqK5lDWltxdn8IZlvNXdbZcrij/
-	 jV6ZRgXLhaADvP3b1HX6t19axrLm826rSuihfjk/pAhgxqViDyjSneToSGohj+ZWmuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889680;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=RKHnP5iFDaW2iqnCGX23Ypv5XxdOwRfuKIoB1BKa1Hg=;
+	b=pmG28IwtAXIJFPacnh9jEVAdAMCUz5RHSSNByo0iODHA8f+Hv7GTDR3HJkLEUm1wYHCW
+	 8uuzrLE01FGXGxW3p7Mo0K4AOvSsmgxXEIg/SlQlxc9IsvKQ7XGbF9e+h9hI5NWlEto4Y
+	 tl6/W2xcWngJXKssifwkKlt3TAbnPGXNvJizvWp8Kk9wEKxYb1XqXAjwCE5phO1VvmTNC
+	 CljuksUuDoIw1YR6wvL7VlQQrbP/wHWCfs9W0POudZRGYuOhslQOVhG3xL6KAiv4JHzZM
+	 0ZiH2y/inCACo5mxwOAiZEAF2ycpAyoPb/hx5J9KdY8tANcVXBwa5KJUbSpLGGl6ilw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=E7V3I2wG;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AlS4GTS8;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85D0606A31D;
-	Thu, 10 Dec 2026 08:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85D0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6001D606A31A;
+	Thu, 10 Dec 2026 08:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6001D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=E7V3I2wG
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d2c106;
-	Thu, 10 Dec 2026 16:00:47 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Hans Verkuil <hverkuil@kernel.org>
-Subject: [PATCH] media: vpif_display: free channel objects after the IRQ is freed
-Date: Thu, 10 Dec 2026 16:00:43 +0800
-Message-ID: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AlS4GTS8
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6iBTl4141887;
+	Thu, 10 Dec 2026 08:01:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=RKHnP5
+	iFDaW2iqnCGX23Ypv5XxdOwRfuKIoB1BKa1Hg=; b=AlS4GTS8f/qPWw46YAfnOY
+	ijMjTa5vyAO8w46H2ZiIs98XpoFuzfYBJKFWqOaBZ01xdCj0bHCx5FmI9dQWQuxo
+	YKjG7jHpRvVCpoz7exXQKkmDaWqbG+qcuJU+0TPFIP9b81FDfBomsolfA/pmSd2W
+	JhPPuvMf0ZAml+Yh8tMtgdT3UIpiUf+GOYIVFKiawaFCPcuBu1l2bRgLebP2NetP
+	ZRxnKx7TG5MZqqadALTIqLFS50tmlKPDf/aM1Z1foEoZO9PaPPWoAVMAeRJo3Vxq
+	8N/RwVOKCGKsi/PUxiM4a8eZ5cD1NSl1JD1XFtLNfagcpBMWAKVPZD8EC1zFCX3g
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab482u8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 08:01:09 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6ofxs656065;
+	Thu, 10 Dec 2026 08:01:08 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84p805-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 08:01:08 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA815sc31785530
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 08:01:05 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B4CFD58059;
+	Thu, 10 Dec 2026 08:01:05 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D06DC5805B;
+	Thu, 10 Dec 2026 08:00:57 +0000 (GMT)
+Received: from [9.123.7.33] (unknown [9.123.7.33])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 08:00:57 +0000 (GMT)
+Message-ID: <f8a84a43-2446-44ca-9e41-43734af51b5b@linux.ibm.com>
+Date: Thu, 10 Dec 2026 13:30:56 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,181 +86,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ef817b003a1kunm76ba306c82dcb
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHU4fVktMHk1CShlNHU0ZTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=E7V3I2wGnPMLSMMSom5/WjGCSuU/tMH9stvl8vM2ipUzCVhX2K7UeyHO7mvUQ9u9vRP5pY1UwDGKg5MRcQu1AyNb1AZTarFZ/m5rPirigbzSmC6soURtgUDsTBWOMU2+sn9G0Wk2RSveo24m+DUOSsTnkKt66yhHv7Nip0f9yvM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=8GA8QdItYEdK1/ye0+dr0BWXp0WgaTMifMNQWONLd6E=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v9 2/6] net/smc: bound the receive length to the RMB
+To: Bryam Vargas <hexlabsecurity@proton.me>, netdev-bot+sashiko@kernel.org
+Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        "David S . Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>,
+        "D . Wythe" <alibuda@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>,
+        Ursula Braun
+ <ubraun@linux.ibm.com>,
+        Wenjia Zhang <wenjia@linux.ibm.com>,
+        Stefan Raspl <raspl@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        linux-rdma@vger.kernel.org, netdev@vger.kernel.org
+References: <20261112-b4-disp-0287c16e-v9-2-e5e8fa688177@proton.me>
+ <179483403531.3136.8089060655556532664@kernel.org>
+ <20261128144844.1385070-1-hexlabsecurity@proton.me>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261128144844.1385070-1-hexlabsecurity@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMSBTYWx0ZWRfXzbBdkuWIxdK9
+ 2SZ5d0BxXIuX7P3334BfbqeVGBPCcl9h8gVHgAqc099UKKz3z6I3u57aq2ZTAzibE0A/JwcK65f
+ 2ccqd2+x7WF1EM5rEHXtRle7H+4c/w6m1lHitdZR8znPJonT/oVZc5avhhKHJgYgNZ9nvUhXKEK
+ GuOzQ83g4jjTlkyxixfQ9DQRPW2K5K1LRKgQM3zzWNM0r0DKpjw7iYhYqScFC5AwS2GzHF1uWN3
+ obfuXlN/FWjy2GvZr3Um+ncZ4SWlzzkih/AnySHaLzUVLLpQXkoPl2rPqscsFXiWJjgxlyCc3EC
+ HUHeIYksIE2w6UdI5zYajLSk52Nn4XIegRrvvb/+Ay4neYdCagqjb7GTqP51rLSt2zAS2jScu8L
+ bGiPf+7gf/LzqHPcQAkuJPM5AtcvlT0Xv0z5LK/+3xjzK/GLokI3P70ag4XuRFlLpK210jkh+ek
+ DK/wiVTcGeOVeDUrdyg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMSBTYWx0ZWRfX0yaEn8UM+VUG
+ +FvaapHrfxK7KzL3nm+IVU8JseioZZvOf0eIZrDRIpAOeNe5BQmMw+DUNRMt8gQdhrT+iv3+joo
+ 6ENl7TN9YxL2FkK5yB0EBYpgv2WNS0A=
+X-Proofpoint-GUID: z_Jbco2IuZVs4qkWE1s3MHsdwHP61Z5u
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1a5c45 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=SRrdq9N9AAAA:8 a=VnNF1IyMAAAA:8 a=g0I8h13miWKgdk0G1GAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: iJe2RAfbM_4aafY1iEn-ekc6zQom2u7P
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100031
 
-vpif_probe() registers vpif_channel_isr() with devm_request_irq(),
-passing &vpif_obj.dev[res_idx]->channel_id as the dev_id cookie.
-That pointer points into a struct channel_obj allocated with
-kzalloc_obj() by initialize_vpif() and freed by free_vpif_objs(),
-which kfree()s every vpif_obj.dev[i].
 
-vpif_remove() calls free_vpif_objs() before returning, and the probe
-error path does the same at the vpif_free label.  The devm-allocated
-IRQ action is only released afterwards, when the driver core runs
-devres_release_all() -> free_irq().  With CONFIG_DEBUG_SHIRQ enabled,
-free_irq() invokes the handler once with the dev_id cookie, so
-vpif_channel_isr() reads *(int *)dev_id from memory that
-free_vpif_objs() has already freed.  Every driver unbind takes this
-path; with KASAN it reports a slab-use-after-free:
+On 28/11/26 8:18 pm, Bryam Vargas wrote:
+> On Mon, 16 Nov 2026 13:00:35 +0000, netdev-bot+sashiko@kernel.org wrote:
+>> - [High] The patch relies on spliced bytes being counted exactly once: in
+>>    bytes_to_rcv until they are handed to the pipe, then in splice_pending...
+> Both cases hold by inspection and neither is new: the review of v8 [1]
+> described both. They are the error exit of the chunk loop in
+> smc_rx_recvmsg() and the debit after the loop; 2/6 changes only the
+> comment on that debit. The failed second chunk dates from 9014db202cb7;
+> the short count needs a vmalloc'ed RMB, so b8d199451c99.
+>
+> The bound doesn't rely on the single count: min(bytes_to_rcv, rmb_len -
+> splice_pending) keeps the read that follows either case inside the RMB,
+> double count included (by inspection). The commit message says the
+> splice_pending change is only for a reader that runs between the cursor
+> update and the drop in smc_rx_pipe_buf_release(), and the changelog in
+> the cover says the failed second chunk is a different bug, not fixed
+> here.
+>
+> What goes wrong after that is the same as on unpatched. After case 1
+> the read returns stale bytes from past the producer cursor and cons
+> ends past it; I haven't worked out what the peer's writes do then.
+> After case 2 splice() has reported bytes the pipe never got, and the rx
+> window the peer sees stays short by that many.
+>
+> Hidayath Khan's "net/smc: do not credit bytes that splice() did not
+> take" [2] covers this accounting: the patch handles the short count,
+> your case 2, and its review raised the failed second chunk, case 1,
+> which Hidayath agreed to fix in v2. The same review raised the
+> splice_pending drop that 2/6 moves; his reply announced a separate
+> patch for it.
+>
+>> Pre-existing issues:
+>> - [High] This problem wasn't introduced by this patch, but spliced pipe
+>>    buffers keep pointing into an RMB that has already been handed back...
+> By inspection, yes: nothing holds the RMB slot while a pipe buffer
+> points into it, and smc_conn_free() doesn't look at splice_pending.
+I'm working on this one. The fix I have in mind is the one Dust Li
+suggested when we discussed his lifetime model in September [1]:
+give the buffer descriptor a kref, so a slot goes back to the pool
+only after the last user -- the connection, a splice pipe buffer,
+an in-flight reader -- has dropped its reference.
 
-  BUG: KASAN: slab-use-after-free in vpif_channel_isr [vpif_display]
-  Read of size 4 at addr ffff8880090206b8 by task rmmod/86
-  Call Trace:
-    vpif_channel_isr [vpif_display]
-    free_irq
-    release_nodes
-    devres_release_all
-    device_unbind_cleanup
-    device_release_driver_internal
-    driver_detach
-    bus_remove_driver
-  Freed by task 86:
-    kfree
-    vpif_remove [vpif_display]
+I'll send it as an RFC first.
 
-Fix this by allocating the channel objects with
-devm_kzalloc_obj() in initialize_vpif() instead of kzalloc_obj(),
-so they are released from the same devres list as the IRQ, and by
-dropping free_vpif_objs() and the vpif_free label.  Device-managed
-resources are released in reverse order of registration, so
-free_irq() -- including its DEBUG_SHIRQ synthetic callback -- now
-runs before the channel objects are freed.  The success path is
-unchanged.
+[1] https://lore.kernel.org/all/aqGEJRP_hZotdoNu@linux.alibaba.com/
 
-Fixes: 9c63e01e2b67 ("[media] media: davinci: vpif_display: Convert to devm_* api")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on a debug kernel
-config with CONFIG_KASAN, CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING,
-CONFIG_DEBUG_OBJECTS_TIMERS and CONFIG_DEBUG_OBJECTS_WORK enabled.
-vpif.ko and vpif_display.ko were built unmodified out of tree against
-that tree; a stub module registers a vpif_display platform device with
-platform_data (subdev_count=0) and an IRQ resource so that probe
-succeeds, and another stub module plus a reserved memory page
-(memmap=4K$0x10000000) provides the vpif.ko register window.  The
-free_irq() DEBUG_SHIRQ synthetic callback is synchronous in the rmmod
-thread.  Before the patch, rmmod hit the KASAN slab-use-after-free
-below in 3 out of 3 runs.  With the patched module and an identical
-test setup, probe and rmmod complete and no KASAN or other warning
-appears in 1 out of 1 runs.
-scripts/checkpatch.pl --strict reports no errors or warnings for this
-patch, and the patched module builds and loads.
-
-A reproducer is available privately on request.
-
-[    6.677860] BUG: KASAN: slab-use-after-free in vpif_channel_isr+0x1e/0x330 [vpif_display]
-[    6.677866] Read of size 4 at addr ffff8880090206b8 by task rmmod/86
-	...
-[    6.677877] Call Trace:
-[    6.677916]  vpif_channel_isr+0x1e/0x330 [vpif_display]
-[    6.677920]  free_irq+0x350/0x4c0
-[    6.677926]  release_nodes+0x5a/0x90
-[    6.677930]  devres_release_all+0xec/0x140
-[    6.677942]  device_unbind_cleanup+0x4d/0x120
-[    6.677945]  device_release_driver_internal+0x25a/0x2f0
-[    6.677949]  driver_detach+0x80/0xf0
-[    6.677953]  bus_remove_driver+0xa8/0x110
-[    6.677956]  __do_sys_delete_module+0x25e/0x3b0
-	...
-[    6.678075] Freed by task 86:
-[    6.678084]  kfree+0x324/0x510
-[    6.678086]  vpif_remove+0x45/0x60 [vpif_display]
----
- .../media/platform/ti/davinci/vpif_display.c  | 34 ++++---------------
- 1 file changed, 7 insertions(+), 27 deletions(-)
-
-diff --git a/drivers/media/platform/ti/davinci/vpif_display.c b/drivers/media/platform/ti/davinci/vpif_display.c
-index 8bea1de6ccc8..22b4ad8a4370 100644
---- a/drivers/media/platform/ti/davinci/vpif_display.c
-+++ b/drivers/media/platform/ti/davinci/vpif_display.c
-@@ -1081,37 +1081,20 @@ static const struct v4l2_file_operations vpif_fops = {
- };
- 
- /*Configure the channels, buffer sizei, request irq */
--static int initialize_vpif(void)
-+static int initialize_vpif(struct device *dev)
- {
--	int free_channel_objects_index;
--	int err, i, j;
-+	int i;
- 
- 	/* Allocate memory for six channel objects */
- 	for (i = 0; i < VPIF_DISPLAY_MAX_DEVICES; i++) {
- 		vpif_obj.dev[i] =
--		    kzalloc_obj(struct channel_obj);
-+			devm_kzalloc_obj(dev, struct channel_obj);
- 		/* If memory allocation fails, return error */
--		if (!vpif_obj.dev[i]) {
--			free_channel_objects_index = i;
--			err = -ENOMEM;
--			goto vpif_init_free_channel_objects;
--		}
-+		if (!vpif_obj.dev[i])
-+			return -ENOMEM;
- 	}
- 
- 	return 0;
--
--vpif_init_free_channel_objects:
--	for (j = 0; j < free_channel_objects_index; j++)
--		kfree(vpif_obj.dev[j]);
--	return err;
--}
--
--static void free_vpif_objs(void)
--{
--	int i;
--
--	for (i = 0; i < VPIF_DISPLAY_MAX_DEVICES; i++)
--		kfree(vpif_obj.dev[i]);
- }
- 
- static int vpif_probe_complete(void)
-@@ -1228,7 +1211,7 @@ static int vpif_probe(struct platform_device *pdev)
- 	}
- 
- 	vpif_dev = &pdev->dev;
--	err = initialize_vpif();
-+	err = initialize_vpif(vpif_dev);
- 
- 	if (err) {
- 		v4l2_err(vpif_dev->driver, "Error initializing vpif\n");
-@@ -1238,7 +1221,7 @@ static int vpif_probe(struct platform_device *pdev)
- 	err = v4l2_device_register(vpif_dev, &vpif_obj.v4l2_dev);
- 	if (err) {
- 		v4l2_err(vpif_dev->driver, "Error registering v4l2 device\n");
--		goto vpif_free;
-+		return err;
- 	}
- 
- 	do {
-@@ -1298,8 +1281,6 @@ probe_subdev_out:
- 	kfree(vpif_obj.sd);
- vpif_unregister:
- 	v4l2_device_unregister(&vpif_obj.v4l2_dev);
--vpif_free:
--	free_vpif_objs();
- 
- 	return err;
- }
-@@ -1322,7 +1303,6 @@ static void vpif_remove(struct platform_device *device)
- 		/* Unregister video device */
- 		video_unregister_device(&ch->video_dev);
- 	}
--	free_vpif_objs();
- }
- 
- #ifdef CONFIG_PM_SLEEP
--- 
-2.43.0
-
+Thanks,
+Hidayath
+> The conn->freed test isn't from this series, and 2/6 only moves the
+> splice_pending drop that follows it.
+>
+> [1] https://lore.kernel.org/all/179364387064.3131.5492897013975868107@kernel.org/
+> [2] https://lore.kernel.org/all/20260820085543.967490-1-hidayath@linux.ibm.com/
+>
+> Thanks,
+> Bryam
