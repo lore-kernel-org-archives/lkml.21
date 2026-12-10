@@ -1,71 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934113;
-	b=JXCt5I3km0ca1CieH9C+sXf8dxq/c/zsIgLEfdKwEitC8RIDQU6xYowCSgyY7tcW+vRo
-	 iBRjm6LIgpJI5JwxYU/+FbXmO5sHdU/kCoYRbIr6kQCbykUPaVMUv7xOv9KazrCVb4kMO
-	 5Px0JN1XAVXQ2Uwg+4MWkmjGoWjkCD2uUs0jE7vR9YJo/JY2pE98sUND3NtAQ9b3sYo54
-	 zzxJUtsOhK54iqtqAzlVDySqhmHuD9WaVsgW9HuxX59Ip5h1Bnpa758N0Hfg1EmZNLqTb
-	 kll4pcwk0s94gatV3Hs6gi0FqXaD8AqQVhSWqhLak1zAlLyqbGReBqlb6x7iAgM1wSg==
+	t=1796934151;
+	b=zOaHibCgfVeNLBXf/aQHPzolUjNWlZuSgm8PKnrFkfeFBFG92vN0haupD+JG1F5FIi3+
+	 12dI6PiD+jDwY31WRCW0pHOwPm9+zNI4v8GBqvtvaHpWAdcuw6hrx6XpHLC10txdMBrYm
+	 trZIAKv5BwMsseOWrWxalddA00ykApszC6pS54xqpjinWlCOG9kxCX/XuAe97ZvksdDH1
+	 9FaaVSN3bo8Ovh5JGdd1TXhwg/M1+lkwOpJlcdk0mZSGRh9JNxyiDl/VHzSfQhWnKcKzy
+	 AkT47NmKLD6Ffp8+k/EsWNlCsYRd8mecz8sAwQYWqMnqvzdIzU+aLxWuD2O38+dpZDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934113;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9CHmBz4QHfuPy2yhNtcAbYXVwTcIctgQabIliUER8Hk=;
-	b=AYwcqFEQ+7Exye/kc+z2pUqaNfr7sUwn6CYDRyOJpppMzcaqD+GHricUCaZEkJGH7XLO
-	 xt/lKEz2MsGJFPwyaW6rfcJHw3XL7uOyq1j9HedE0raoP5W9BRklb5xX5G/h2F3up5gMX
-	 r1p2hZV4mvfHlJZ6TXSIJVRZqw7SZySRxjtDfQAkIPUvNr5n62FvSxItpaOGrfNrAsk//
-	 lMBFMYmymbj6d1hlO2+fynMS/ps/U2HTLZSHyaVvpNS8r9xPxoCnACJPB5x4T8VnOFzZQ
-	 1MNknGSs0noNhxc3Ib62k85AZ3h3TRlntjFNTKcijvabEiBXXgB3ZrQ9PXJwvSZmCdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934151;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=APBXFebgZmoBfiJJgo5bzIab7ycJKOCqhg0TObdmLYg=;
+	b=t9VzMcrT21Dn5USbEjvlYpLRv7f25uveCZHGqrBMVbJqsziUyB2zVDwSqamGUYoY69QU
+	 vwj2mK5t0ywSX1pazh+4OCBz09UVsPHOlXruUd6BW6yGsZw7IB7AdXkestpa/jDjQkBos
+	 DRtoAUdVGMFxTLxl7cKwYVj/hUkZ9ZM3X3f17jbGq0TgSYshmHVfM1ubVI+FgXR2vuSMx
+	 dT2vDD6+upWW+6yC+SMo8MCracuxdAt0sOVsBDMI70s4vnqAmk8uWEWgRJB/uuh9rD40b
+	 qiKYydb8HXzR76qZ4E9PfVu+A8tauldEwlhmFegt/VbvM/+f31qcDcJBrgC+wBmWUNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQQ4akKm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BD5606A31A;
-	Thu, 10 Dec 2026 20:21:52 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NPaFY1Aj;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F05EE606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05EE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQQ4akKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921D11F0092B;
-	Thu, 10 Dec 2026 20:21:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934112;
-	bh=9CHmBz4QHfuPy2yhNtcAbYXVwTcIctgQabIliUER8Hk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQQ4akKmd21YBMUNoBOfusBMJ28mlKPZMtK20IuRDmd49/P9HcnDOVQeILO4x1hps
-	 HqficHHqalLsnqMK5AAzo8yCghA62mDElQuxlRDOc1d5sgjIHc+kR9/M3gnJKbs+gr
-	 4DAxr9yQSECj8JqT804qYMirki7q5FbnUhgfQDjLjO11h0s/hIt/EHcPe5cNMVWWTy
-	 Enwx8rhTshUIGwy6PgcGB4b0cAJeXPg+Odf6RurXl7NiSrPN7NmBj9mkoqjjgxQK9s
-	 l5x7gtcJy/bbngh5ByqZuvzhvFNctDinpJsfXQ8e4GP7+qthFZi8EY1CD4l7NVIOyt
-	 wV+txVJ8Njedg==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.18 000/588] 6.18.68-rc1 review
-Date: Thu, 10 Dec 2026 21:21:39 +0100
-Message-ID: <20261210202139.47275-1-ojeda@kernel.org>
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NPaFY1Aj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF8C81476;
+	Thu, 10 Dec 2026 12:22:26 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7480D3F632;
+	Thu, 10 Dec 2026 12:22:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796934149; bh=7Y/x2Bff1YwMMWA9PLivOoqvaVWRO1jSEQMbKruCmjo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NPaFY1AjGmkBVMQQWuFrVNHeTE0h2X2qwgD7f+/lzEUMXHaM5+Pzf/Lu4ikSxTCGe
+	 9NATmYY35A9RGj531juVBQsHTbHq1GEmc8P7otKNmzVzoQtRU5ASxL+im5EhNQJac2
+	 lj8GtsXUWeOPEHVouhv7oFHt0ECrx6OhJvUPNP5c=
+Date: Thu, 10 Dec 2026 20:22:25 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Carl Worth <carl@os.amperecomputing.com>,
+	Linu Cherian <linu.cherian@arm.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH 0/2] arm64: mm: Fix a TLBI operand and a TTBR1 write in
+ the KPTI nG rewrite
+Message-ID: <axsKAb_DzqUgaeOm@e129823.arm.com>
+References: <20261203132517.428942-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,28 +70,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203132517.428942-1-fuad.tabba@linux.dev>
 
-On Thu, 10 Dec 2026 14:31:12 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 588 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sat, 12 Dec 2026 13:39:23 +0000.
-> Anything received after that time might be too late.
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-Boot-tested under QEMU for Rust arm64 and riscv64; built-tested for
-loongarch64 and arm32:
+> Hi folks,
+> 
+> This series fixes a TLBI operand and a TTBR1_EL1 write in
+> idmap_kpti_install_ng_mappings(). Both came up while I was working on
+> the ISB fix to the same code [1].
+> 
+> The first masks the TLBI operand in kpti_map_pgtbl(). Its upper bits
+> hold a wrong TTL hint on 4K and 16K kernels, which can leave kernel
+> mappings global. I couldn't find a CPU with FEAT_TTL that requires
+> KPTI, so hitting this takes kpti=on. The Falkor workaround in
+> tramp_map_kernel has the same unmasked operand. I left it alone, as
+> AFAICT the CPUs with that erratum predate FEAT_TTL.
+> 
+> The second converts the temporary pgd's address before writing it to
+> TTBR1_EL1, which changes the value only for tables above 2^48 on a
+> 52-bit PA kernel.
+> 
+> Both bugs were introduced by commit 47546a1912fc4 ("arm64: mm: install
+> KPTI nG mappings with MMU enabled"). I left out the Fixes: tags, as I
+> don't think either is worth a backport.
+> 
+> Tested on QEMU (4K, and 64K with 52-bit PA) and on FVP, with "nokaslr
+> kpti=on". The second bug reproduces on QEMU with RAM placed at 2^48.
+> Without the patch the boot hangs, and with it the kernel boots. I
+> couldn't reproduce the first, as QEMU ignores the TTL hint and on FVP
+> the patch doesn't change which mappings end up global.
+> 
+> Based on Linux 7.4-rc1 (6628e7d4c6b25; also applies to arm64
+> for-next/fixes a7e632493acf3).
+> 
+> Cheers,
+> /fuad
+> 
+> [1] https://lore.kernel.org/all/20261120121638.194154-1-fuad.tabba@linux.dev/
+> 
+> Fuad Tabba (2):
+>   arm64: mm: Mask the TLBI operand in kpti_map_pgtbl()
+>   arm64: mm: Convert the temporary KPTI pgd address for TTBR1_EL1
+> 
+>  arch/arm64/mm/proc.S | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.47.3
+> 
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
-
-x86_64 fails to build in all my configs with the `fs/nfs/nfs4proc.c`
-error others reported (they have `CONFIG_NFS_V4=y` without
-`CONFIG_NFS_V4_1`).
-
-Thanks!
-
-Cheers,
-Miguel
+-- 
+Sincerely,
+Yeoreum Yun
