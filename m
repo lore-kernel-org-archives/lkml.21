@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912504;
-	b=EKldIF7PxC+7bQ9YkYMRvFor1nC7uFnMQ+ttLKXFlKY+6HPPM9eOvRA5pgaG+64faKWf
-	 szZTqsTqyB3GYCYECmkQpMRphd+wlCE7h9RHrgvTvhg9zaUPHyZKER73OKmrgRwuVpxjf
-	 7FPeIiGzp7aIYlxv6GDoNDMTWZnZZjf8Pbs7ZK0Vy3EOzrDWlWffF5vSoczLH5Jo65bYX
-	 unpvr+2eCKr919D16t9mOaQw96UinpJP7JENNc2JOCRzYu0XENnaDfOEiCcD62/UoqIqj
-	 I2Gml2vIhSyCLbvFDOQLD/6S0B/sjiW2XwP31KuC2DEi7s7BwDwVAQSFHXhXClxdgrA==
+	t=1796912495;
+	b=Fn5YIzGqGgQCmyCgLsE6S25jtHZNzhV9gb7YKrRzcFJ5DWMquaEK+H9CyJC5nloJ0F0i
+	 laBRZxMRvKa+na9cgfOuPN+Rl1FWC6v23irFdzc5OPYL8eSGggF/uRsRd7XeYZaMQ1Lyg
+	 MusB2VXmTJK4mkoVTYPsocVpY7ZV7ZMtzq4x4BZQA8ePRKAuIsYDXhJMfKtKedcllKXpg
+	 RDoYkiTkYX5QAgdCzn4r0rOh+tJgs7GocSscVXXRoQtS3HFL8OQXae4ldU6L4NB1Nq8P6
+	 JMzeqKM/IrR7ftJ+wof78v5ZdIbIb4htkewC3uF5uQLbh5AUhaMUjIC6HNTHAYmbjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912504;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
-	b=rL++y8wYkjF47npWpVB9doS4GcqLJt3XSGyL8H1PWG2a3KjOOje6sFCj14qddsGWEhf9
-	 0XqDqVWIAYv1RaS1FoZyvZnmMUXUbGqjuvJsUN+kaBpiOrACTDfaDc6/R2hfB1/kvNchP
-	 VaPhm5TH9PX7AyLBHqg3yXgxOaT+xiEIKGDpVsI2zcThrqozRQ0acfDW3F2o59v62W/vG
-	 htjIfTLuq83YrBbk4jfM0piy45JiRI69OwyzvjPMwJGkx1yAlRj0kmMuo/hSF49kkpNr8
-	 t6Xr5LXrErzMeOIqdyMTIbJNW6Pnzcxhq8ttycUoCvNAYkJaQ9P+qghdEv7C+u1NRkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912495;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jGcS4blkE2E1I1xiX49hQDI/EJr8GGo+Mr4VzK0YT/4=;
+	b=330lqYSru6pN2uvYXg1xZRfYQz4WNjXYbVcXy1bP47H/6OzEjB6uYAA/G3QyXJ9TxTGA
+	 5yLFBNFTGKhyriyzmhZtDOmTZuhdyWjVAmtMHlvA19BLNkzAfFYyMxL1RTOrcg+RiHah/
+	 IEsN+tatChyLu/SBjj7pFz/D1XoMqoawAxyf3zFFjUgfiqZNgLlgnT9c+TnItw9ZcNwva
+	 XV90FXUU68J4BqZQyq+ADJa1m3R3/EOQevdg8CjNafdFGMefQ5zJ6ORCKbolRkDgJSORu
+	 1a1BDEDhyVYguIzTWKHMt59a50jwMpgSlgH7dbeBkLPo3zcknszWdcCsH4w5y6amzzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h38ufoDH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D198606A339
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D198606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F26606A693;
+	Thu, 10 Dec 2026 14:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so4299721eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:21:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796912503; x=1797517303; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
-        b=SDLyQB0AZl8NhqEVydNWjgwhQ/74Grn52PLjwrw9F1Au+i+bIK0KEKSJ6Xf1aRMiFA
-         dJc6hah+7XWWZ+S6OQZSUVlIHbx1tTqgZJPfoTG/QJtGZHbEO5Z8rz+t6o2ZJ7PKnkR7
-         TFmb5u7DbSxztT1fGC/j28qj9qJ9BB9OnwjrUM/A7VdCbtzTxmo4fl1wQRm7p3q1ehXs
-         MoGGcmCX4QDfCYHzJkS6cqiVLVrRx1tswKvq1d+KG6AOgu7nycdtdVHNeHBaR28IrN2R
-         KIdANYr2bE55fRPJVFH6dONC5sMF33+3HcFprqt0froPCO0eTxLPAGcmuihCovzy5izP
-         y27Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912503; x=1797517303;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
-        b=mwKJa1o+JWh+zWbPHD9EKYelcfftKbdlIXT90qLpfqHelAdoEWlYyDnMBW+JKnotyY
-         iiuH2mLscpYbmVyMhNbMXf1G/95fC5H/iy9RMSPNFKiP3U2aF5v0nkZEXyCjVNJTkI5y
-         KslSITH1r+fhn7BfexNnSWqljV3JkAmBEp6GO6N4LzjDcrHIp7P0yKh5hO02ozn+4kwa
-         s/4Rlg3yF49S+B5B+yClEeKyWJETQqsQfO6ZiMoUEg4aWcO53lT19Jg6bati1hVI7ZJf
-         gcrU5Z1Sou52oZHo/c7o9EW5h6mb/fEvVmGtNlOM4bW80wlI11L6kAdEIvpdEOH4SIv2
-         BF6A==
-X-Forwarded-Encrypted: i=1; AL+hErFLr0Kz6XN9ECGfN23BC78Ym0b/HAWcQfEm8sdC/3U4FdKQimFSSpz5rJyim/3L9E/8Fg0H0HYCwQUf50c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUICcJVPBLj9GwwECeD0Oe0Kh3kq2yA10K5cY/2/snEx/tWK3w
-	SaiyIrf1+FJrj63qKv12BiJOky2W28ZnrvFFBYu0gyYP83JNA4NGkyn0IN76SZ0Ed+BX7lveQAW
-	9g5aS/P0=
-X-Gm-Gg: AZFdTZcnfU04+EiNZ1/Te/Gdj+3ctPCnMSz0asM1OfQDHifOAsg605x+Oh7XAwvpNjj
-	fn8+D2ROPuhDmI34dDD/eocV2YV/baSAcE7oXKVIxjrsKGZQsO1qWJJYH/jBsBWOjdZ5fGwe3wy
-	X8tFxzBdjSDUHGoXeRDhpnyxWSq7WtfeWIpAQB0kM9u/dkrTWFdoDQ9RHNmYsWeNG4Yc01LNEXM
-	E4j4ObmoWdOopVl0TzdCSowE5KCGis5YCXC8CZ5WsMMwM4N9QMHvM3ee9amTLj4NEtOyDmys19E
-	1u5ds6OnkfaU+2xqU/0i4VTcpCr/7RcafJlaogOPNAb90X7FhE98CxtGQbnCGdDxv/0d+eH4dop
-	ClemjlOKJYj9rHFL8xn7G47y/NIwJmEuiKjzmHyt0rfaKafcCJr9UC3PimNVhN5O2/Qru6+3wfo
-	AnHHbTaaFFYmMZodYW6qosh1GyXD5JRaJo/joboPCEvUqnPELbgdsSKqJhpsDnGixtwKQaIjenr
-	e2NDgC8W41Oe7Q/O5UeKvyQVyGuP0yHgjL/SK1R2RpJ6bOeRHV7uekJmEYfDBpFzu90GM0R7vRH
-	O7XMjQkCCKnSVtbL701OpsrwTtMFPS9cnDMyBKb65nuathuZ0R+yna+vwrlQlHUP3/xcyh3q0ek
-	uRGj1DGkI2kcFfTDUG7+PasV5y5yeeaCOFOls5uPJ8F9P6WRB
-X-Received: by 2002:a05:693c:87d1:10b0:387:5117:e0 with SMTP id 5a478bee46e88-389bc549de6mr6013005eec.7.1796912503358;
-        Thu, 10 Dec 2026 06:21:43 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20297806eec.21.2026.12.10.06.21.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:21:42 -0800 (PST)
-Message-ID: <22252011-59a1-4270-a06c-05a3cc3dcdd5@kernel.dk>
-Date: Thu, 10 Dec 2026 07:21:42 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h38ufoDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251301F00AC8;
+	Thu, 10 Dec 2026 14:21:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912494;
+	bh=jGcS4blkE2E1I1xiX49hQDI/EJr8GGo+Mr4VzK0YT/4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=h38ufoDH0pQgcPnOa2i5Y3Bd4+gdFpgn+Ou3ekSmjIGI5Og2dCqLt8o2IUJeK8/K7
+	 M48h9WVPhd7VsRwHQSJjNGDm4/2Zl1K8PfWEQPslKo/wKxe+HTLAto9s1wDtWk3Dii
+	 DgPjsgrlFAjnKcmeOhZi3arfxu2r1qPh5IkvmQkfcCxR31D61hMeyv6WHAnNPEv/1W
+	 P4NBQXJjAiZPE3xLg2oK2Y3J0dT6qbwd3jw6a7TuCV6jLIkfl5sVT5o11IfXAYopQb
+	 qE6Kz2cbQEMdfObm5dNBU09ohkQd0QoGxR34yn4uf2mnC5VSrHt8qR0XlS2OOhMyqw
+	 Wx+CTXjrdSKMA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v2 5/9] mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
+Date: Thu, 10 Dec 2026 14:20:27 +0000
+Message-ID: <20261210142101.2525555-6-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,37 +65,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
- QS, stalling RCU Tasks grace periods
-To: Silviu Daniel <silwhat96@gmail.com>
-Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
- rostedt@goodmis.org, linux-kernel@vger.kernel.org
-References: <20261208141559.4153-1-silwhat96@gmail.com>
- <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
- <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 6:20 AM, Silviu Daniel wrote:
-> Applied on top of v7.4-rc6, same box and reproducer as before.
-> 
-> Without the patch: rcu_tasks stall with iou-sqp as the only holdout, nvcsw 0/0.
-> 
-> With the patch: no rcu_tasks stall over 300 s, bpftrace attaches and
-> exits in ~4 s. The SQPOLL thread still runs at 100% on CPU 31 with 0
-> voluntary context switches, as expected. No throughput regression seen
-> in this (rough) fio test.
-> 
-> This seems to be the correct solution, as expected.
+qcom_ipcc_probe() registers qcom_ipcc_irq_fn() using devm_request_irq(),
+but qcom_ipcc_remove() manually removes ipcc->irq_domain before devres
+frees the interrupt.  If an interrupt fires during unbind,
+qcom_ipcc_irq_fn() dereferences the freed IRQ domain.
 
-Thanks for testing, sent out and queued for 7.4
+Register irq_domain_remove() via devm_add_action_or_reset() immediately
+after irq_domain_create_tree() and drop qcom_ipcc_remove() so devres
+tears down the IRQ, mailbox controller, and IRQ domain in strict reverse
+order.
 
+Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
+Closes: https://sashiko.dev/#/bug/linux-f9f9c7a3-ce00-42b7-9a78-843c2f3712eb
+Cc: stable@vger.kernel.org
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v1 => v2:
+ - Collect Reviewed-by tag from Konrad Dybcio
+ drivers/mailbox/qcom-ipcc.c | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index 19fea341bd12..7481f88527d2 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -287,6 +287,11 @@ static int qcom_ipcc_pm_resume(struct device *dev)
+ 	return 0;
+ }
+ 
++static void qcom_ipcc_irq_domain_remove(void *data)
++{
++	irq_domain_remove(data);
++}
++
+ static int qcom_ipcc_probe(struct platform_device *pdev)
+ {
+ 	struct qcom_ipcc *ipcc;
+@@ -324,31 +329,23 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
+ 	if (!ipcc->irq_domain)
+ 		return -ENOMEM;
+ 
++	ret = devm_add_action_or_reset(&pdev->dev, qcom_ipcc_irq_domain_remove, ipcc->irq_domain);
++	if (ret)
++		return ret;
++
+ 	ret = qcom_ipcc_setup_mbox(ipcc, pdev->dev.of_node);
+ 	if (ret)
+-		goto err_mbox;
++		return ret;
+ 
+ 	ret = devm_request_irq(&pdev->dev, ipcc->irq, qcom_ipcc_irq_fn,
+ 			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND |
+ 			       IRQF_NO_THREAD, dev_name(&pdev->dev), ipcc);
+ 	if (ret < 0)
+-		goto err_mbox;
++		return ret;
+ 
+ 	platform_set_drvdata(pdev, ipcc);
+ 
+ 	return 0;
+-
+-err_mbox:
+-	irq_domain_remove(ipcc->irq_domain);
+-
+-	return ret;
+-}
+-
+-static void qcom_ipcc_remove(struct platform_device *pdev)
+-{
+-	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
+-
+-	irq_domain_remove(ipcc->irq_domain);
+ }
+ 
+ static const struct of_device_id qcom_ipcc_of_match[] = {
+@@ -363,7 +360,6 @@ static const struct dev_pm_ops qcom_ipcc_dev_pm_ops = {
+ 
+ static struct platform_driver qcom_ipcc_driver = {
+ 	.probe = qcom_ipcc_probe,
+-	.remove = qcom_ipcc_remove,
+ 	.driver = {
+ 		.name = "qcom-ipcc",
+ 		.of_match_table = qcom_ipcc_of_match,
 -- 
-Jens Axboe
+2.56.1.987.g2ec0ab4260-goog
 
