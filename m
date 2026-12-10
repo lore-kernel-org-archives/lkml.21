@@ -1,106 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796900992;
-	b=gxVyDCvILT5GLwt3bUqw0ViKlXS+x5EAVVSmchUU6zmxISVhQCG670yk5r6I1i10bmWs
-	 ELhOtsHVYUDf9rl2ntH/3jMZUn3zuK9q0a/aXBotT5pUAEJQDt5zVp3Ge3AtdkssSzXi9
-	 /06NsSUFSystjZjzdlVQjc5IPs4wMVeczOJ4vJZZtflJz9I1ZZHYA2eQ9bfE4NI4x2jad
-	 U5zPl/LwlaKMue1qdCPRIaIzusbcH7u2t49gyvta127CpPE+sOv0QVXCNSpkCd6Z/Z6si
-	 OfpF/UiprY1mExV1qM9W/9WZv23i9KBAUg9cFjEHwUKc3bsFaNcmJviRmnirqzlrKIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900992;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796901073;
+	b=2i3ZOgzKYiyw8J+zcsoiGbGoUSOU7HKA/TqLEd9CEG/D7/I0CCKStx0Q+jTfEv301CRc
+	 0aTe5yMzpFnG+AD7/ACo7YdthBS4d5jz9laUngvfNx5W6Eug4cKbGNuA6EbDLVX1O0R1o
+	 Uc2miYocq1LmoFImn6alf3bblG7acxKwvlQWg+Duv/ztyk9WD9DfZzDS8k+wgtekrRZNk
+	 5fRuJ8WY44IdmmjykYqpSC9fUX8LzdbAMS87X8Vl66RtUXbwnD9oeS3PCHwRTypsNKu3L
+	 o+WMVv8n5DRw0yXIvwhyqYqDZR36v/vsWqH9toP1br0ziQt0Vp8sWI0pcyatPh6EtHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-	b=FXtHkkfpsnZl/Xqpjh7ryJqYnDHXQVdrMYA93RbVSLpPuyKk2K52DlDd4mG/ed/s5GeW
-	 5bFNuadmXemjekkPtvbGP1jOfl9C/YK+fbgUTOI7nL77J9DYhRxOYi95ioiHBlCdzQ+cM
-	 JLIQJCh1WS7hVWzEXeH5H+/sg2I387rcuCRJGt3nN4UQQ4/THhpFHxQZdg3qGz9ornxNw
-	 lWWrU0McF2xh7frnc14GTtEBahGh1kjEqKigxB4oXUq3oDvTtKL/PA444OcK2MQTzt7z1
-	 k6U2HvdhVqUduBOgM4ZfRccJxBe5rsciFqZPo0XZw+MAzRLvUKXDFkhI6oN7MqA7IUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UUH1qW9A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=77WBbeNxPSZLfGEW7vsgXX/PqES9lRKpbmPXiAzvqxk=;
+	b=Haon8zY0IyNIwpFhwY2fnoUbgL280XqeWJakXHuG/5+AY6dwYjZGJHmMjP3nz7ukbb4i
+	 /Eio51Pi+PuYyiPyqunu2z2ITc/ae4yRvmsHzEPZ7NLRRI2UFY8Q4cNpRrcu1FYfD5VWU
+	 gmt9xBLAx5nBHTV926cppC2I8c2b3jNzfRxDB6U/2xHnh+F38axUH1D7wKxtqJHwaKKn6
+	 Nb/fJCmYEzNO3+azMtlAQ9jE6xs8847lVts6cJK+yc1SazWSGNF+I1wLQ2+PYrFd/6yCs
+	 b3CDpjQ3cniNE+IQUjtNESEMqMqUQ5bNOTk9v6All4cBaQYcZ0WSch6dblCvAS1QyLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AAgEs097;
+	arc=none smtp.remote-ip=209.85.167.72
+Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com [209.85.167.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BE2606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BE2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D8B606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UUH1qW9A
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5235be7be9so279821666b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:09:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796900990; cv=none;
-        d=google.com; s=arc-20260327;
-        b=O+bNdCGH8b8tr88hS3kY8iMXEyG4mKrDWzqUwOE1RN8UnXalOq/sIFS93Ww41kcdIw
-         2P3i6NfJT270Yx3EjOBPfDmW7vdhqMEH7wYU4ylzkwUZO0KoX5UaHSjrXsd58o0/84zG
-         uMhUtgrI6ndYpJP6fhAwvu89PEOiidJCMbfZvvM/B8/8UqbVbGTF8Lap4rAFFY+rCawE
-         Tjnj3v44+rLUR/hcpyA31h4168WwZbnfytKr6HEZgMwy7bVpt6AZKzBm4lK7gRulHk3D
-         J+Wk/uXl3ulWCFSvkORyRB6NDbCKHDAggpHwPyrNQrkNCNCGEXy60Fn4xeJP11Sueolx
-         kepA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-        fh=Gm6Cc2e5lVIjuHxf5GpekoovnGsYBZyA7PAR2uyGehg=;
-        b=L8z71JKt6x63cwzTsm9RZ0BEDPID1csenR1FZoUv6MqGVPnlrw9yHBdOkBGtcUqjis
-         gb6vkzFVRc8JVjF6fVecUDWiiTLp8biNEROQe1m9Oy3IVRB08E20nEAsQmMxTY7kopkJ
-         2Cww6+1ORtT47HGeqWW49qG0hL5GNjg+/DNu1+kYg/PNsN4zy4DU0wzbwhHCHewwkiKR
-         cpgtuRrZ+m4HDBlPCHEHnCkE6v+HYMZQ1T9xjeZToisfJuYL9HJGpQyQ33g8Odlo8ezN
-         1Cibm4TTiyvp9xZEFnNT7TmwavLIrfSHi7xh0HcgL0PfWFjPVE55mxdAx5QfxdYnss0l
-         sHoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AAgEs097
+Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c3512a44d2so893436e87.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796900990; x=1797505790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-        b=UUH1qW9AFmqQjFMxYJzcIJO86Khwn8Dy54Jt3QrV860qmAPsvhJrYchlVEQLKfRFpG
-         9QdGCnH1+nIMP+g+Wvh9M6wNZUYKhPv4JoCSpqUCaOoXqs/8Nv4h1Id3THn/iI8Nwih2
-         /SXamyhgYrIERlt7flkt79/nPn/s8zCR4ewo6SrJ+CRsA/k7vUMWNWYoHdvdFbFS9cMK
-         C54Mdl0DQlKwRWV9x01waaFVmKLtRtqZdULoapeOxaFE2+Yp8ukSe/IzDR4wmn52K6wC
-         /SWJjrK4uoLUOfivaRFsnP7yE+AvX4gOzmvvBkaaWOK6QUkVxYyPXfyEjpGGHXySbhdc
-         snFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900990; x=1797505790;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796901071; x=1797505871; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-        b=yNziur16FiwXVrb9VAATl861gDjUfBnek9RxoPSU/Ynl95AAOv4gEyjR2Fn8PNUlNl
-         eQft3yInibyxy4TEI8FSNjJcNHr9meB5hfTjERVPsfD4o+3D+aMDerOmtgEwiLWkWJNU
-         EqF2iNg9z144CsGGL36YtKTcfDjT4OWeoT28NxLRJkBWtX8GPwUXqgEG+BlLso3Q0X9f
-         OSuSbO1fsrSS6SgoJzCfgwh3YcsfZDyPT18ouTIUHmu3tednmN5YSK7zKZ1ptvVhO7CQ
-         4uUkN77HnmsOiOYY5sKVRS6r7poREOauwTuJe/rZHAfvHCDBMS+dFPx79tsA/q1vSQf9
-         /Qbg==
-X-Forwarded-Encrypted: i=1; AL+hErH8SJ9IUkz4bW5Mt68MDodan+GQwqRgml9maNlDJwbYdrkwMxIt2FzZ+3EqzqRaU0kNBEqWG6eOoizNgtI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4c0z56/wdRSUfb9zZKIwShD+JIjcr69tG+RCZeb9BM5+g7PdP
-	oNTQ10QBq2cbH0JyD1cR9fZ1r6tlwC5kO7MTPJQObwjKr6UgdQbvHjP8l6amXPzEi0sGJMmxW1s
-	z2whDJdRZ41YdsbW10Dlj3LVs6VmpgUKuBhhZ
-X-Gm-Gg: AZFdTZdlkj/CRdSmaP5TR0ra0iEwiRsL85gMv7zbo/7V0amyQ9je4dgL2nR8Zv1ar7a
-	wcqHE/sqTkJqdqH4TveGw6n8xyxu5yrGVN+3H1dWMn3sinNi8ANj7WOLBfU9FATghH1RTr0Hb/7
-	FUm99+EU/6NdePJmLC+OSAsjTUQ1u1itWicEApVVjc/yGS4iuoKKFD3jzPnfmXRV38pGghGpFKm
-	dRjEdibglgJ92572as0P989jvOBSQTRU+dPyS+STnc7YSYzrkt1rsVOm3DmBk3X7Bm4lCaJQna5
-	xsKkBEkVBN5hj8J85J4ksPoqbS9rkbwtQjQV4R/Q3VwrOHs4siL3xPQLu+REnRNCL+A/ZXBxHvB
-	FWBQnQps9Y7kbpR9igxAXXhATQqbrTKJkPzCW
-X-Received: by 2002:a17:907:b043:20b0:c51:982e:28be with SMTP id
- a640c23a62f3a-c55963df8bemr346389866b.26.1796900990001; Thu, 10 Dec 2026
- 03:09:50 -0800 (PST)
-Received: from 801862187583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 10 Dec 2026 06:09:48 -0500
-From: German Pacenza <germanp1982@gmail.com>
-In-Reply-To: <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info> <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+        bh=77WBbeNxPSZLfGEW7vsgXX/PqES9lRKpbmPXiAzvqxk=;
+        b=AAgEs097Sj+S74h6yIBJQ8yH07lRkX7LdsGB9IetxP1NHMsZRudf5geSMV5fTok0SC
+         nwns+ohXUDlUvsSGC9pYcr4l63senBsHF/gaa+ha99P41A87o7pueIelsYFaGEPtYqPb
+         Lth+EVxcxdTuM7cCgzX8TMQ+1xfbwB2Ug6hgpIvcExGs3Znh8izsvTugmRdSDpIT6nyb
+         gYsj1nX3rkXkfJ+TBgEQHvQVp7LmluD2A6QwSyHMrfiuHHK5sDmIOh7jTrQJIK7Efdcy
+         6+NyDrLojZhnlTsrsU8YSD0pSEwLDDurhx5KUD+pdSuu7oJEA9zlbWXhxRGT98m60Qfy
+         pxnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901071; x=1797505871;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=77WBbeNxPSZLfGEW7vsgXX/PqES9lRKpbmPXiAzvqxk=;
+        b=SeJAem4rTOm7vby5G34zPuL4rnAw5Bo+pmOVZNtq4ffU3XialVIiaP0dW42yIVcjKY
+         V3GYFItT+NGJsEytJgwXPPFSAHYpESgYwVTifubyrE9shUSFI+tqPcO1Bkh+dHz2DHQ4
+         hADc5pz7qvgYyWDrj2Qg4geF6lk7UNjz/vcUupne1Edg4a0HGUBaJkQKLNUBN8lJRKXE
+         C6Hgf5X3h0lDzVP1ILSVPr4HdaQQAzCXvmGuY3Xaf6wLsmg5mfexP7IxgVPCNjl+T7D8
+         8Gg7V95SYrvyNJJL0v6hHf4BWFdmanINf/u9agjydrqbMT5yf5upzdsz1rfKgN14Vxaf
+         z5Fg==
+X-Forwarded-Encrypted: i=1; AL+hErFkdcKDOs2waTUiCNxs3igHCLzu6F7sU5JzuNn25e5JS/vek4EgvVxvZ4rv8ffQXbhheCJKzzfN0F2+hDM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2HBbfhKJLCyG/z1EFUpRqmVKVtIer91dEpJL0zOD1rmrChka/
+	q/2OunUULHQcK1NHUMIjm6L6dYsTgPqIXbeDUr4us00Do3ZzgaHC3zQvhlMV4RtOBdCnLZnAuDQ
+	Zks7NY6s4qw==
+X-Received: from lfpm11.prod.google.com ([2002:ac2:4acb:0:b0:5c3:1975:229d])
+ (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3193:b0:5c3:a59e:5f9c
+ with SMTP id 2adb3069b0e04-5c3b4b33d53mr1298826e87.20.1796901070912; Thu, 10
+ Dec 2026 03:11:10 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:11:06 +0000
+In-Reply-To: <axk87KPkjKPdnHep@tzungbi-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,63 +78,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:09:48 -0500
-X-Gm-Features: Aa3M54q2rmIw3JYdNBL2lL1COlzivEQlRm5--a2_z6WtZuv760TsyY-3upWUdd8
-Message-ID: <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: Joshua Crofts <crofts@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
-	regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>
+Mime-Version: 1.0
+References: <20261208115556.3427527-1-dbalint@google.com> <20261208115556.3427527-2-dbalint@google.com>
+ <axk87KPkjKPdnHep@tzungbi-laptop>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210111106.1332754-1-dbalint@google.com>
+Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
+From: Daniel Balint <dbalint@google.com>
+To: Tzung-Bi Shih <tzungbi@kernel.org>, Jonathan Cameron <jic23@kernel.org>
+Cc: Daniel Balint <dbalint@google.com>, Lee Jones <lee@kernel.org>, 
+	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
+	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Joshua Crofts <crofts@kernel.org> writes:
-
-> Hello German, thanks for bisecting,
+On Wed, Dec 09, 2026 at 07:35:08PM +0800, Tzung-Bi Shih wrote:
+> The patch looks good to me, but Sashiko raised [1] a few issues worth
+> addressing:
 >
-> Any chance you could send the PipeWire messages from dmesg during boot?
+> - [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt subsequent
+>   latches
+>   - I'm not sure there is a good way to prevent delayed MKBP events from
+>     corrupting subsequent latches given the current protocol.
+>   - Skipping in cros_ec_pwrmon_notify() when queued_during_suspend is a way
+>     to handle the suspend/resume case.
+>
+> - [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
+>   wakeups
+>   - Avoid treating EC_MKBP_EVENT_PWRMON as a wakeup source.
+>
+> - [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
+>   EC suspend
+>   - Stop latching during system suspend.
+>
+> - [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
+>   snapshot
+>   - Check received < st->num_channels instead of !ret, in case the last
+>     event arrives right at the timeout.
 
-Hi, there are no pipewire/wireplumber messages in dmesg.
-According to the clanker:
+Hi Tzung-Bi and Jonathan,
 
- The ~9.7-second delay reproduced cleanly on restart (07:29:39.398 =E2=86=
-=92
-07:29:49.155). Rather than a single 10-second hang, every ALSA PCM
-open (spa.alsa: pa_alsa_open_by_device_string and spa_alsa_open) is
-taking ~205=E2=80=93220 ms each:
+Sashiko findings have some relevance, mostly when it comes to
+userspace triggers tied to suspend events, which we don't implement yet,
+but plan to. Since for both of you the driver looks good, should I
+address these findings in a separate follow-up series and apply v4
+as-is, or would you prefer these folded into a v5?
 
- - WirePlumber probes ~40+ ALSA device strings (surround21:0,
-surround40:0, surround41:0, surround50:0, surround51:0, surround71:0,
-front:0, iec958:0, a52:0, hw:0,0, hw:0,1, hw:0,2, etc.), each taking
-~210 ms (~9.5s total).
- - PipeWire also hits the same ~210 ms delay on each spa_alsa_open
-call (front:0 playback/capture).
+I was planning to send a dedicated suspend/resume-related follow-up at a
+later date after the initial driver lands. This would keep the initial
+series focused while cleanly covering wakeup filtering,
+queued_during_suspend handling, device PM ops separately, and let us
+test our userspace pre-suspend latch flow end-to-end.
 
-This is extracted from the wireplumber logs:
-Dec 10 07:29:42.930873 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-mixer.c:5180:pa_alsa_profile_set_probe]: Looking at profile
-output:analog-stereo
-Dec 10 07:29:42.930894 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-mixer.c:5189:pa_alsa_profile_set_probe]: Checking for playback
-on Analog Stereo (analog-stereo)
-Dec 10 07:29:42.930910 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-util.c:714:pa_alsa_open_by_device_string]: Trying front:0 with
-SND_PCM_NO_AUTO_FORMAT ...
-Dec 10 07:29:43.146097 KRONOS wireplumber[3615]: I spa.alsa
-[alsa-util.c:724:pa_alsa_open_by_device_string]: ALSA device open
-'front:0' playback: 0x55b99fa6a510
-Dec 10 07:29:43.146295 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-util.c:327:pa_alsa_set_hw_params]: Maximum hw buffer size is
-21845 ms
-Dec 10 07:29:43.158642 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-util.c:341:pa_alsa_set_hw_params]: Set buffer size first (to
-4800 samples), period size second (to 1200 samples).
-Dec 10 07:29:43.158684 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-mixer.c:5237:pa_alsa_profile_set_probe]: Profile
-output:analog-stereo supported.
-
-
---=20
-German Pacenza
+Thanks,
+Daniel
