@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934824;
-	b=sj+Kcj0xoPd+/gJl7IfGXhNMaCrc7qbUHrOPwWaQqBruDwJzFOJCE4VO7vIh5xz9BF4i
-	 C4hLqPL78gVR5rUPQNhOlwLTFhdDYDHPr5nOfcvYGxVixfysuG7ycpdChvee/HcUtU2Nm
-	 JtCqsGQceCug8hUKTbyKC54o5lMpotEEI2dNiaTyj6gj+hf1nXT4z/oqJCbT0RHNSuEPD
-	 mQB/YeNUskGaVLoNOWjxj9xkOKts6yMieoRaqmudjDD0dL9Mm/N8oLx36Q9/btiC+iWgQ
-	 HyJq1sKAglTpLGNOemL1I6O1yEHUXlZhwIm8JdNaYny13CF3Ch6nUF8WwK6Gd7COOcA==
+	t=1796934854;
+	b=0Op4BP/6wFh74MMH5bzExZKt7vD+RH7OE5hfQohOFmwK0QuRWe0ysKDe101HwmYzHUu5
+	 m2dodnxC0+Z5fxsDrdg826NWC3GnNb6TDXV3ytEXpb0pv5og/b0P7NCRTEmOdlAhKbnjW
+	 4X+LnFqncJ7QGgNCq9NCy2zIyVQCjD3RMZnEL1UFPVKMFMeO2KVCRbUXSnpVuHvkgP9Mc
+	 TE7+VlU6r6J8B4hcK7aPeBiqyuMjzIYAwR1nJ/7PGqwK8JSOS4CkbhMBOmOI3aEvtLWzL
+	 ApwQqCTk+p3BqV9xl3X0QosFde3dJ6fQMziIO/ipdRiqGE0MA0UkeES6s57rKlPYdYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934824;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=B0dBlSbVmslcf7Ycw4WBZR5WmZcObhqd3E8owL2ViRM=;
-	b=Vd4Ez681LUMZ8MP1eIKp4bJEjkF3Wy6vDqzPLSBMke2qonkxgc9XGQaCL1KDvWv/h9Ce
-	 9rGgZk+EjBApLq9gMASnnCtIDLPdPGf2ynm9JqbpXDY9MlCpTtI1Bkg7IGn1SHZnxSSHb
-	 v2tlDrUfZUJijdtjC78ErInlP+p7mFwIWiCNXYOtCuNpankt+vB7uIURw8aOYjbuI4LWs
-	 BQ+xlVtXPJgwjM+GAs+VsiWtDDEEH23MYOoML3A1qF7O86K0NlccR+dXtgfB3u2m8xFOi
-	 srJx6BMZdXSxM132U8vo5OFGCTsRIIidHjR2g19PF6/uR4BgLIOXGNJG5imG19QsHYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934854;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gPiLggWy+o8u978Y3IJ1r8fYLAhY2DTdOyCejncKhqA=;
+	b=1F+lxDypBLqVEebQWHP6bgCbZW/KfcXueRHLPViaJc9NcznmzWcSCd1iaVYfIxNabfhx
+	 /oPZiMWa6turpO5EHriG+kUt51+jnK0JkjILu0U+g+umwI2M4dWx6ELk13Wx8m8Yv5psV
+	 ONoPN1w/+W+fRFBhvU7DMdbRwwLJMz22V6t0G3uFdND6P9KgC2cc4p43VLTrznqdOrPnP
+	 +5Jm1Il+EO5yRuH5Yvp13VEiT/xOPNE859Vt8urhFefxadELUunARxcerDOz2noGD06dr
+	 dob0DtHt/+cXggH5tIj+28a/+hL5qg5q/ivKs4m1ezFJZleAqeTcUO06691hy0CAdxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="iS/hvqUA";
-	arc=none smtp.remote-ip=95.215.58.142
-Received: from mta1.migadu.com (out-142.mta1.migadu.com [95.215.58.142])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDJhuXtf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27ABA606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27ABA606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FA8606A327;
+	Thu, 10 Dec 2026 20:34:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iS/hvqUA
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Pg/lGADdaa/kA3+BttxEm3L5rWAOAZKK35A1EBo3aiw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796934821; v=1; x=1797539621;
- b=iS/hvqUA1QRsTmFWsg0PxJcGCEFmmcXBnqQkX+Np9BJfeuT5A3h035sYNePvqCq+jIzTwGfy
- 8qcmNOU+pILHr3p4RYD5KhHVfVLpxRP3v4jLyb3N1DSpuvjFL7ziuO8cqWDXFYqiTVDwY1v8ZWq
- eWp0SzvrykmxeFukBA+VxP5I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2faae25c7202e50d;
-	Thu, 10 Dec 2026 20:33:41 +0000
-X-Mizu-Trace-ID: 2faae25c7202e50d
-X-Migadu-Flow: FLOW_OUT
-From: Ihor Solodrai <ihor.solodrai@linux.dev>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Alan Maguire <alan.maguire@oracle.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	bpf@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDJhuXtf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525331F0092B;
+	Thu, 10 Dec 2026 20:34:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796934853;
+	bh=gPiLggWy+o8u978Y3IJ1r8fYLAhY2DTdOyCejncKhqA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bDJhuXtf9t8hrjGHo0lUmUPwcnSn00yHU2pO7phfCBwt54vZFA61r8Nx6bpEQ0GRA
+	 C40N8YSY0pvJeqi5GA9ZBL1Wul6M+4v/WGqDZX0BF3gmBaWkPyK3wUNFFsGz0XCFCj
+	 CWiL238wYot6hxR8cYt5H/KQ3tVu/hSf8l7+Z9MiUvgvs0bTkvFkPAoT4O9a8j/gNm
+	 mNdWJoYRx5+eYNKkunQk13PQMGktBvf0Uap6ZMtUucoefOVafUbm91md2VtjwsWnqJ
+	 PGB7lzMUKzM+W3erk8dX8MQIUCSqZwLC+O/GHb1yoe9BKH8UXqYzcTX6Jergd5UEOj
+	 1C5ESz8WG8l+Q==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
 	linux-kernel@vger.kernel.org,
-	sched-ext@lists.linux.dev
-Subject: [PATCH bpf-next v4 6/6] docs/bpf: Describe how to change a kfunc's prototype
-Date: Thu, 10 Dec 2026 13:32:57 -0700
-Message-ID: <20261210203257.11814-7-ihor.solodrai@linux.dev>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210203257.11814-1-ihor.solodrai@linux.dev>
-References: <20261210203257.11814-1-ihor.solodrai@linux.dev>
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org
+Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
+Date: Thu, 10 Dec 2026 21:33:58 +0100
+Message-ID: <20261210203358.48073-1-ojeda@kernel.org>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,128 +76,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a section on changing a kfunc's prototype to the kfunc lifecycle
-expectations. libbpf now binds a ___-suffixed kfunc by prototype.
-resolve_btfids rejects kfuncs that libbpf can't tell apart. So kernel
-developers can keep BPF programs built against an old prototype
-loading, if they follow the rules in this section.
+On Thu, 10 Dec 2026 14:33:23 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 6.1.195 release.
+> There are 443 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
+> Anything received after that time might be too late.
 
-Signed-off-by: Ihor Solodrai <ihor.solodrai@linux.dev>
----
- Documentation/bpf/kfuncs.rst | 100 +++++++++++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
+x86_64 fails to build in all my configs with the `fs/nfs/nfs4proc.c`
+error others reported (they have `CONFIG_NFS_V4=y` without
+`CONFIG_NFS_V4_1`).
 
-diff --git a/Documentation/bpf/kfuncs.rst b/Documentation/bpf/kfuncs.rst
-index ab29552cddd7..414553bfbab2 100644
---- a/Documentation/bpf/kfuncs.rst
-+++ b/Documentation/bpf/kfuncs.rst
-@@ -801,6 +801,106 @@ procedure is followed for removal:
- 3. After the deprecation period the kfunc will be removed. At this point, BPF
-    programs calling the kfunc will be rejected by the verifier.
- 
-+3.2 Changing a kfunc's prototype
-+--------------------------------
-+
-+libbpf drops the last ``___suffix`` from the name of a kfunc declared in a BPF
-+program and from the names of functions in kernel and module BTF, as it does
-+for CO-RE type names. Among the functions with the same remaining name, it
-+binds the one with a prototype that matches the declaration. It searches module
-+BTF only if vmlinux has no function with that name, so a module can't add a
-+variant of a vmlinux kfunc. Types are compared kind by kind, and structs and
-+unions by name only:
-+
-+.. code-block:: c
-+
-+	typedef struct task_struct task_t;
-+
-+	/* these match */
-+	int bpf_foo(struct task_struct *p, u32 flags);
-+	int bpf_foo(const task_t *p, u64 flags);
-+	int bpf_foo(struct task_struct___local *p, int flags);
-+
-+	/* none of these match the ones above */
-+	int bpf_foo(struct file *p, u32 flags);
-+	int bpf_foo(struct task_struct *p);
-+	void bpf_foo(struct task_struct *p, u32 flags);
-+
-+If the old and new prototypes match, change the kfunc in place. Otherwise the
-+new prototype keeps the name. The old one stays available as ``<name>___v1``
-+for a deprecation period (``___v2`` for the next change, and so on). It is
-+usually a thin wrapper registered with the same flags:
-+
-+.. code-block:: c
-+
-+	__bpf_kfunc int bpf_foo(struct task_struct *p, u64 flags)
-+	{
-+		...
-+	}
-+
-+	/* bpf_foo() before flags was added */
-+	__bpf_kfunc int bpf_foo___v1(struct task_struct *p)
-+	{
-+		return bpf_foo(p, 0);
-+	}
-+
-+	BTF_ID_FLAGS(func, bpf_foo, KF_RCU)
-+	BTF_ID_FLAGS(func, bpf_foo___v1, KF_RCU)
-+
-+BPF programs built against either prototype then load:
-+
-+.. code-block:: c
-+
-+	/* built against the old prototype: binds bpf_foo___v1 */
-+	extern int bpf_foo(struct task_struct *p) __ksym;
-+
-+	/* built against the new prototype: binds bpf_foo */
-+	extern int bpf_foo(struct task_struct *p, u64 flags) __ksym;
-+
-+	/* the suffix doesn't select a kfunc: both bind bpf_foo___v1 */
-+	extern int bpf_foo___v1(struct task_struct *p) __ksym;
-+	extern int bpf_foo___local(struct task_struct *p) __ksym;
-+
-+	/* a stacked suffix binds nothing */
-+	extern int bpf_foo___v1___local(struct task_struct *p) __ksym;
-+
-+Only libbpf 1.9 and later look for ``bpf_foo___v1`` when resolving ``bpf_foo``.
-+Older libbpf and light skeletons see only ``bpf_foo``, as after an in-place
-+change.
-+
-+If two kfunc names differ only in the ``___`` suffix, their prototypes must not
-+match, not even for aliases. libbpf can't tell them apart. It fails to load a
-+program that declares either one, even as ``__weak``. For example, this widens
-+an offset to 64 bits and keeps the old prototype as ``bpf_bar___v1``:
-+
-+.. code-block:: c
-+
-+	__bpf_kfunc int bpf_bar(const struct bpf_dynptr *p, u64 offset);
-+
-+	/* bpf_bar() before offset was widened */
-+	__bpf_kfunc int bpf_bar___v1(const struct bpf_dynptr *p, u32 offset);
-+
-+``resolve_btfids`` rejects it::
-+
-+	ERROR: resolve_btfids: kfuncs bpf_bar and bpf_bar___v1 have matching prototypes
-+
-+Widening keeps the prototype matching, so do it in place instead. Drop
-+``bpf_bar___v1``. Programs built against the old prototype then bind
-+``bpf_bar``. ``resolve_btfids`` checks registered kfuncs within vmlinux or one
-+module. libbpf catches matches between modules when loading the program.
-+
-+Give the new prototype a name outside the family, not ``<name>___*``, if:
-+
-+- programs loaded by older libbpf or light skeletons must keep working, or
-+- the prototypes match but the change breaks callers, e.g. two integer
-+  parameters swap places.
-+
-+Older libbpf resolves ``bpf_foo___v1`` only from a declaration with a stacked
-+suffix, such as ``bpf_foo___v1___compat``, and light skeletons only from
-+``bpf_foo___v1`` itself. Don't rename a ``<name>___vN`` kfunc while programs
-+declaring it that way are in use. libbpf 1.9 and later bind by prototype, so a
-+rename doesn't affect them.
-+
- 4. Core kfuncs
- ==============
- 
--- 
-2.56.0
+Thanks!
 
+Cheers,
+Miguel
