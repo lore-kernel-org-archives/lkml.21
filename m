@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918862;
-	b=iJS/pw/E40LapHB3RO1WedslHZUp+1+GxZmPi/vADRR5arpCfwSAgGrfhMc8U+rYhQjN
-	 YauoVmJqfbNR+kkotv/U0Hunggs/islU3wwi+lGdbf/wLlpFKMsCxWnFNfej55/0oezMi
-	 QGViH5VCeugAgBftdBSasaoQ6KFe/EhqxctcZ9xLAe7MblYPhjfqZYhHmfnw8CvSQWkLE
-	 NQR2ZJeKJXP2nNf1+sa98ZG/6p2luawDd9wH1PTMrVBwjiDkC6ii5oBhuLTwluVcjRGUK
-	 NS1Ju8WWV7fBnZxPR8CLy+K6OudLTRylwHjFENvK3OAb9VM28omyUR4C1VSbC2Ztk4g==
+	t=1796918867;
+	b=LJXC9GO14KRIACERv3H1ntLw0Od6MjBPQISGdVICQnwA5Zw0bY5E5Rqa1Jg/ebtyVkJJ
+	 dQa2clJLTEIW529YRYuvzXMtCs3Mui47llIAsseXiqYVZrzmITufrJOL5s1+3hF10BVmU
+	 NJjuvyWe1EWsrPNb7goCt4/572ff4QF1yfXYwEwnxrRLX/ekYAGS4gfPAtYk40MvyhDrh
+	 9OSed2YnTf43UhQH1rw/XFIxtlY+3/fKnZ5vq1ShE+ay3Muusx0KjMZQxld6MNlt4g8ti
+	 viyjebul8xQJrv2Rmp4LMqitoQTyAcEue9EYd9BmI3JtHkp4kfxRYfi8xYjhsEk1ctQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918862;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9rc0ME9cDFqbL3sRww4Fk7YppNEN2igrjoA6Z1Vzlvk=;
-	b=seR9UoVscaBQ5beMpbif5rPlRtw7UJqqhepERSJQb3xbj1KwxX8dsFbhWGW/rARv6wRI
-	 3gExqD88ZmVVivrFNrf6hfQK8KHo5bixiOZNjAEqB62D+AKFlPucZZWLGLwIt2lHOWJsi
-	 Ozw7qp5u0Ls/abazZpIlJOqBfycOwmAurAhGUZ9YTiQsmdEAtFST+YgvFaqDAKSgCfLND
-	 501YrSq3l3EtBSrQiyQOBSIUV0bBpCX2loB/KqoA+31MXYMIqYn9eRAYLhAltzsT3TWh1
-	 rh6CBpvJdapXnj7o/EUD429z/a9h5cxH/NUgwHPRrSuH0kIIAg0rOb67bd3wu/DUuew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918867;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version;
+	bh=AAEa4IRu3giTkDRlS117Qm5W7LjZfJxq5dJ3wmxehZQ=;
+	b=PEcm1K3BhfWNkbpSW0p+X+er566Px5AvIk1XllV6Z0oMHglZ6kMPu++UWCwkt7JvLuIe
+	 zjVepBD1oEGLU9C1mYATniS3SJ4sKDVaFHuvCplzb8LFVfkVoc2PQ30V80i0szW2AMm1f
+	 v/6lAJuMNQAg+dNQ55MAeoQh/knWnDoY5npSMB49XsZjsvSRSnm7ypMJi+KccR3KoKK0I
+	 Sf/WwCqxtnTHNxXfSKTNVPP75q4zryXh2SpEOOCN+bAcIhBYzvNjUnX0oiGVivkbvBLOl
+	 e8QsT4dYUaOKL52UEz4C8N1IOw2QZNPLEuyA4vXdKN031dlTxGDstFLXDfesUPN7xKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=XgGunPTR;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=CR5B2KHM;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F59606A325;
-	Thu, 10 Dec 2026 16:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F59606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26597606A31D;
+	Thu, 10 Dec 2026 16:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26597606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=XgGunPTR
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 2A18B53403FF;
-	Thu, 10 Dec 2026 17:07:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796918859;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=9rc0ME9cDFqbL3sRww4Fk7YppNEN2igrjoA6Z1Vzlvk=;
-	b=XgGunPTRzwDZbW0CbwbFkWSEwqmkqf7GpUNy+VB5bs2m1plsiEH/Z3DNMqISZONCWKCcp5
-	0+KtcfilzEI2ufvIUyiLlRslM6jqpxKrJOdSO24o/gpBocao2vvuf6GwMT9PG6JhLujhyO
-	DQZMKmMhPtyTmDynWZoMDxeH6rPGEhc=
-Message-ID: <f6207128-6cfe-464d-a2d5-5af42ad24e3f@ixit.cz>
-Date: Thu, 10 Dec 2026 17:07:38 +0100
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=CR5B2KHM
+Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAFr7g009814;
+	Thu, 10 Dec 2026 08:07:46 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=AAEa4IRu3giTkDRlS117Qm5
+	W7LjZfJxq5dJ3wmxehZQ=; b=CR5B2KHMMesjFPmeqgYugOnmxJkD8jUCpbtV7hk
+	Yr9V1c8wNKM5fbzckcisCWTFrfJv+jTana0B78qUgILa+oTQN011jFlJDZ2g3jmg
+	tS544U4+F9+3O4HFAKY2JFAmlfeB2mjsLAHzYoA6WPha6jykryc1VXHvqGK2D11Q
+	OtuaGNkX+beDAVwRQC/76RpZ/NcznRSdzbOQOfK53cFzwJmJgGCvC8r/fDf0XoV+
+	yNxEOliuhT8wddR2yuCpB7nOuW1njjKCdyiVY7D08fL3JHdolHUXSSn22VGKxJuW
+	/n+ga/D2pcQhBSGWGV7WyNlA/S7SvhArRIT13j7TZQcoxtw==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jft5usd1s-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 08:07:45 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Thu, 10 Dec 2026 08:07:14 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 08:07:14 -0800
+Received: from nitinsj-apex-workbox.marvell.com (unknown [10.28.40.177])
+	by maili.marvell.com (Postfix) with ESMTP id 9989B3F70BB;
+	Thu, 10 Dec 2026 08:07:12 -0800 (PST)
+From: <nshettyj@marvell.com>
+To: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: Nitin Shetty J <nshettyj@marvell.com>
+Subject: [PATCH net v6 0/4] octeontx2-af: Fix BPID handling in NIX backpressure enable/disable
+Date: Thu, 10 Dec 2026 21:37:07 +0530
+Message-ID: <20261210160712.2112829-1-nshettyj@marvell.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,152 +77,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
- compatibles
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
- <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
- <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
- <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
- <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
- <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
- <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
- <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
- <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NCBTYWx0ZWRfX/45/b4wg+OYf
+ bmYg+xIKnWLtzREgY0vlTIcaPCvc+BhhfaAB+390u2X3sXv9mARVY4eCmDxZKrbq5gF9Hmmm6DT
+ lN5fIqNbtDai0AQgAl9Mm5w//o2aUhskueWD2z9tdf93zU4g+/HpBy4HyCfHT/qdAb66yNxtDdz
+ 3pE1bX9aC48+3tFvSVU/baOyyxRf+8n51H7rNxS9S/vtfRUXX//FzE19qB6GTZCS8mT75HM54Y4
+ lkNPpni6Jx+pwfZTOXxn0fxnMqIihGf+5XO5sHKl8PzTdKxUZ7SowHDHsh0b0z8dRqmFKLgsUNb
+ p9zgFcWgTLprwNRvxoVYneRryDF+hWOOa1FZqn79RDVGwPFllEgFtH6f7sEogGP1IoYDhi0epgk
+ +9V7Pa4cQ80I2T3oC69Vdypb1jKiaDUMDuSrrf+41ltDwD0mAS4E8tZIh+5HNDI4yMyTR71CsNo
+ y8Tgzubhpq7D9x3+btw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NCBTYWx0ZWRfX1l/uR1SIVnxx
+ Neylg8ze7gp62LAFDC4WfihzOSIqby5sy8iV9O2kgfrmhTsC17gXoC+4DS801W5f8hz7cNcKpWn
+ KvDVFjLzwGaB0K6+5geTMdKJ6UZdI7I=
+X-Proofpoint-GUID: Mf86hX1tBHC21c4qSP0iNEn-vXyNK1An
+X-Proofpoint-ORIG-GUID: Mf86hX1tBHC21c4qSP0iNEn-vXyNK1An
+X-Authority-Analysis: v=2.4 cv=RpdQvymK c=1 sm=1 tr=0 ts=6b1ace51 cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=qit2iCtTFQkLgVSMPQTB:22 a=VwQbUJbxAAAA:8 a=M5GUcnROAAAA:8
+ a=HFNB8qcpI7WvX6FMGkoA:9 a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On 10/12/2026 16:37, Konrad Dybcio wrote:
-> On 12/9/26 10:53 PM, David Heidelberg wrote:
->> On 09/12/2026 15:13, Konrad Dybcio wrote:
->>> On 11/25/26 8:38 PM, David Heidelberg wrote:
->>>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
->>>>> On 17/09/2026 12:25, David Heidelberg wrote:
->>>
->>> [...]
->>>
->>>> The change would be such as:
->>>>
->>>>          - description: Xiaomi Mi 8 family
->>>>            items:
->>>>              - enum:
->>>>                  - xiaomi,dipper
->>>>                  - xiaomi,equuleus
->>>>                  - xiaomi,ursa
->>>> -          - const: xiaomi,dipper-common
->>>> +          - const: xiaomi,mi8-family
->>>>              - const: qcom,sdm845
->>>>
->>>>
->>>> The files like (because the dipper doesn't imply shared base):
->>>>
->>>> -#include "sdm845-xiaomi-dipper-common.dtsi"
->>>> +#include "sdm845-xiaomi-mi8-common.dtsi"
->>>>
->>>> firmwares would be:
->>>>
->>>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
->>>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
->>>>
->>>> but for specific devices inside dipper/equuleus/ursa.
->>>>
->>>> Would be that reasonable from your POV?
->>>
->>> Why do you need to show this lineage in the compatible string in
->>> the first place?
->>
->> Heya,
->>
->> I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) is here to relief userspace from listing 3 codenames for almost identical phones (maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
-> 
-> But one of them has a 3D IR camera, and others don't
-> 
-> What if one of them has a different fancy-tune of haptics, firmware
-> interaction etc.?
+From: Nitin Shetty J <nshettyj@marvell.com>
 
-Not saying impossible, it depends I guess. I'm fine with adding the middle 
-compatible only when explicitly needed for something.
+For LBK interfaces, nix_bp_enable() allocates a BPID from the shared
+free pool on every call to rvu_nix_get_bpid(), including one call after
+the last channel is programmed whose result is never used, so every
+NIX_BP_ENABLE request leaks one BPID. While fixing this, several
+related problems in nix_bp_enable() and nix_bp_disable() were found.
 
-> 
-> I think it's a pointless exercise to be frank
-> 
->> The facts:
->> 1. all sdm845 using Android codenames (thus introduce one or two different doesn't make that much sense IMHO)
->> 2. I would prefer product market names (thou maybe for new generations of devices? but only when it will be enforced for the majority of devices)
-> 
-> I think codenames make more sense for the individual devices. As
-> stated above, I also think that the family codename is an
-> attractively-looking tech debt
-> 
-> i.e. I would just expect:
-> 
-> - enum:
->      - xiaomi,dipper
->      - xiaomi,equuleus
->      - xiaomi,ursa
-> - const: qcom,sdm845
+This series fixes them as independent patches, each with its own
+subject and Fixes tag, so that they can be reviewed and backported
+separately:
 
-I'm fine with that.
+Patch 1 checks the result of the NIX block lookup in nix_bp_enable().
+Patch 2 fixes an endless loop in the mailbox handlers when the u16
+        channel number wraps past 0xFFFF.
+Patch 3 validates the requested channel range against the channels
+        owned by the function.
+Patch 4 fixes the BPID leak, the out-of-bounds __clear_bit() in
+        nix_bp_disable() and the release of BPIDs that a channel does
+        not hold.
 
-So I would propose the main (shared) firmware folder would be Xiaomi/dipper in 
-that case as usual? I guess people would expect it's going to be.
+The code changes are validated on CN10K silicon.
 
-David>
-> Konrad
+Changes in v6:
+- Split the single v5 patch into four patches, as requested in the
+  review of v5:
+  https://patchwork.kernel.org/project/netdevbpf/patch/20261207035221.1170815-1-nshettyj@marvell.com/
+- Patch 4: release a BPID in nix_bp_disable() only if backpressure
+  was enabled on the channel (BIT(16) set in NIX_AF_RX_CHANX_CFG), so
+  a redundant disable cannot free a BPID that is in use by another
+  channel
+- Patch 4: retitled to cover BPID allocation and release, and dropped
+  the reference to FLR reclaiming BPIDs from the commit message
+
+Rakesh Kudurumalla (4):
+  octeontx2-af: Check NIX block lookup in nix_bp_enable()
+  octeontx2-af: Fix channel loop wrap in NIX backpressure handlers
+  octeontx2-af: Validate channel range in NIX backpressure requests
+  octeontx2-af: Fix BPID allocation and release in NIX backpressure
+
+ .../ethernet/marvell/octeontx2/af/rvu_nix.c   | 172 ++++++++++++------
+ 1 file changed, 120 insertions(+), 52 deletions(-)
+
+
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+-- 
+2.53.0
 
