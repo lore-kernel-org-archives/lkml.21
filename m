@@ -1,100 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935031;
-	b=GqswZPgXQoHlv2kEM4/gM6U8r70scZezEcZN210Tsc8/hX7aYmXKaKhOskSPwkBwuobF
-	 0JILVu8evik0n3+59fMSVbYeRSp9IeOYAKH56CQOCHHUXi33Ub+gTHYv4ZJ/0iVItoXqS
-	 URChr4hrOqIRKqW31ESAfbUj4FC9pIP4jMyY3MbWs2qS6/Gx1HXSH8BzyOac3dnfn6pZD
-	 WZ75SUlkK/mpUfPAJE/FukVH+h4r47KyG73IHLxVsCIhklZDSCeOCAbINV3Npr+4Aajaz
-	 oka4Wz0cAkcBsxFqD1n1RJhnDKSh2Kkx/COfwvjTpRj+egzbj7tePSNWp8t7wAtyeug==
+	t=1796935030;
+	b=TmQ6vVzfn5gti2cCX7csLG+eUrbznFrtiU1od7g0y+63rBTFijz/O9VmCf6gsvJ9enda
+	 AOXPE4vlG8D5pvgzFq0caIstCwCxWBXYXC8Vnble7mAF0aPTJkUfz6THxv/VHvRvCeLmR
+	 Jn/rziiuaqGSTNrbKowe8+dXY/PM49L5dqUSuxYpyD6WKfpypR5t1vEMj1rPghxFwAFhL
+	 zbDweTDO+ON0Eum7T9EIluqTMZmc+cZtsgkfb6ryso+ZOZQ8LNrFR4vl12Sg9Rk6U0hcb
+	 C2ZjXvH7Yb2Vq+U8yh6Fs19zSdJcC78ZIDEK+HYSvWX3TvKDEKbxNc5u6z9zbJvdHbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935031;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
-	b=qa5Q2lHCPcFZp2Xr9/Vt0a9/C1KpRIvCACiF6z2QyXVTTSWOfef32/oQvirPq9zQ6fLZ
-	 61wa5cIRksGSa67c2houEIUe/Ev9FJRxtk/d1Gg2L4ekDiDGJo65A/log5Jr7MDvzfFks
-	 q7Xq34yFvzqj30UVf8cs2uJQ/J9wNjjkLD/sUat+GBDEz392jruZ8dSA78dg7EAJ/vKxH
-	 lITlhQtayziqV1E1gGX4ZLz+Ooocb1gCT5wR5x2abm2ofU3rG0EPKSzKWlUzzXW/cqnpJ
-	 dXeM9uWdd4fh18VTKrjHGPDMjMsSrvWLxmDnENdmcnVc0FambEs4EDLahexj79BneAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	b=NPwh/tPfs8BE0ZxEPENZ1D/9t/cYzbojpMz6SBoTOsXFy44IPwlE04CG8s5lYAZjqdi/
+	 U5/397xbWHC4li2/KdReA3xXusbpFZLS1OXSt4Z5PZAwUBF6WmINpUch3xHhobK9kg6hA
+	 7EyAiPUD6/jIxEw1VVHLvFo+gGIFwwBfhbMKRx+PVGbHpcHLMJ+WNDIJG6miSn7Cta/aA
+	 XlxMuEtrnwaoHwsJQ7qbS3RRCpizWuIZbmT2jmYNKMa7XIbNqGoEJeSmInOU7XttFpBIB
+	 r3atfnD71Si2NKX+n3zfiwANxNT13Xh7IJBZu0U+Xuh3iGhnYeZrkn2w894S3M8y+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="FvPGK/IG";
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l2/qmGIU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECA3606A692
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:37:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ECA3606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF30606A33C;
+	Thu, 10 Dec 2026 20:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=FvPGK/IG
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4c2da74c0so1859497b3.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:37:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796935030; x=1797539830; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
-        b=FvPGK/IG1lk+OW5801H3LhKhtfx59q6fEMWzPen4v++Hxj8cMyUcps9n2KSNMSIre8
-         KEwchRPMOp7ifLhxVSVcaLcL2vfaXhJsYgU333dAVAB3q8a74dgBZdnflBBAP8qxBZC0
-         lnCD4bIasIFo5rBaQhW5QyUQ3wWOlhB1bw4bA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796935030; x=1797539830;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
-        b=O2jEuWowYA272pcK7t3q7MWRK9hqKRvMwRea6cyjp1UxSGnMUShGJAxZN007zIfnHQ
-         AvDYPmSzVNyw5Ic6bdrUFrCDJqOF/Jla8pBG3XfIsxHHcJhN7lBiR/OvwX+zpErN2+62
-         tNsL6VDAgddI6MT4UKK1oZfkLc6zFkTt1OR+DrxNU9Yd3MuP6plEPnRMNfazwd9n9stU
-         L5U2F7Z46mlg9vwBZN9GPfo2uSEvGf48IddCK+mOVO8SW94kPk2tHqeCueGrXL0xY1ja
-         aF2/eWZOo1C1W3zdBOVXHeuWeVkeQ/ULNmpmqP0Tb4BUHS2W5Hu3pmvuJarznev/AKRK
-         6otg==
-X-Forwarded-Encrypted: i=1; AL+hErGWF2qFCpIi9uwMmByPNQ6nDHfPli/q0B0EzTiYU/wCqknvP8qu61mT7pSW0+uMptbkxJFCuphLuRIhkXA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BZ5SQIOTq2z5kLVWfTErfvnUCApLVX8JAF81aV0klcBUravAl
-	fiRZ+KKaBZF1VAWF2Pj8vWE1ZcrSSiLTq5QWkDMtTU80SD8s1Kfg4BrSB1tTSsOPPp8=
-X-Gm-Gg: AZFdTZdkYk99hDDdpv497AvIQI9hq9jiLT/BtKCEUP71v2Iu+u7huU4/RHySDxP6IBh
-	GhRkeWazepWVnXgtx24t7uyon3C/dz+eCaRYuiYmJFSbWQi3OiJWzy5zYI41COZipBBAsdbLSMr
-	x2PHIQWEfrgrUGDwI3Nyu2rFjpmwtuzvCh2IpO487rEF8LPjwBeaoyA7KljqWiC+F4ZMEeOg49g
-	xZDxbP/Xk0aVbvTQGysDi1euvNORgqNNy2nESn++tfr8ddg4dO8SRKvm92VkGyVvn2OYSkvEYBg
-	ody6XyJ/kMnNJw5VHjJli+erSURQeUiP4vmZDn+lXukvcMpall/Pk5L1Erc+7l1aMlWU/KrpZpQ
-	1XYigAolcLlYv1nIvfD/1YCDrbzzUfnY+1YUpjcu1diWFa1AzmFgmJIpMRyrh6QhKX10swIby5e
-	mN3rxioCZ9Vz/ZEsDyPZ30Rj6SGHaMwyaubjTLlM1z3pR8Z6yBQMPMMFHEBViAjQrC1k0dLNl17
-	krMGZnN0s4dQHD1bnI0G09vmuPvI1m1JnAULggz8LKwnTSLaV8bkrHbvYzqWS3MoUjAQmj4rCcQ
-	zgJXbCvq3OZc/pvclexFzU5MTAQvb4mNy7OStq76OQXkY1yLF8JNTx1DzNeXJP6vZOVHPmY7KqG
-	tnK9bS0SdDLMNm/jUmTRqo3Ai+yvqzKLfNZ/hJuygGWGnIvMH0tl17jls78NhIlcdEM3IP308Mk
-	iJXQ/Pvqe5DxiYbpjUpW9i+8ARMBWGHs04ADzne30U3D64dP0hwhnCy6KWGBtKms3iFKx4auFEq
-	M0piD1wbKUNUL7RLk4=
-X-Received: by 2002:a05:690c:e154:b0:8b4:ce75:d141 with SMTP id 00721157ae682-8b75eb16cacmr730227b3.57.1796935029914;
-        Thu, 10 Dec 2026 12:37:09 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebc71adsm948337b3.29.2026.12.10.12.37.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:37:08 -0800 (PST)
-Date: Thu, 10 Dec 2026 15:37:07 -0500
-Message-ID: <c290893412df36aae1ce31d2abc0e9cbefaf0f1e.1796934988.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] kho: docs: note that early allocations use memory without
- preservations
-To: Jonathan Corbet <corbet@lwn.net>,
-    Mike Rapoport <rppt@kernel.org>,
-    Pasha Tatashin <tatashin@kernel.org>,
-    Pratyush Yadav <pratyush@kernel.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Alexander Graf <graf@amazon.com>,
-    linux-doc@vger.kernel.org,
-    kexec@lists.infradead.org,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2/qmGIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA751F0092B;
+	Thu, 10 Dec 2026 20:37:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935030;
+	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=l2/qmGIUt1owaKE7+AacCmb/S09J3bAEdjF0BKlU8dBRPM8+re5c6Ut3hDmajbYgU
+	 m9RnPcDqPvGoj3feAjr+pKiGBf2h/f7P37oQu95I/eST/1WCfON0odjTlHCF11OUxg
+	 7/+BZIBEuUPFlpYSclwQBrpPFKZltmCOq9yuVJKr17AC4VmZVdUCLj6mg/H0MVpOXD
+	 c3Je9Lhx0Wt+3ihE5GzyHYoOr4sY8VVS9vN1WIkWQdyzl6sfFN0lxjE8Y35g2UBRQy
+	 rT2Q6uQPPm3LyW7T/A5u2Al2yu7S9+QRT0uBIue/DFfi+d5QW5ha7G1qR6JPisUcBA
+	 Xl4k9EaJJNdjw==
+Subject: Re: [PATCH net-next V5 2/7] net/mlx5e: psp: Handle HW-decapsulated RX
+ PSP packets
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
+Date: Thu, 10 Dec 2026 20:37:08 +0000
+Message-ID: <179693502833.3148.10168524686462070675@kernel.org>
+In-Reply-To: <20261207203614.1309090-3-tariqt@nvidia.com>
+References: <20261207203614.1309090-3-tariqt@nvidia.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,68 +70,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-The boot memory regions section says that after kexec the new kernel
-only allocates from bootmem until the page allocator is up. That stopped
-being true with commit 14773e2aa4c5 ("kho: extend scratch"). Once
-kho_discover_noprsrv() has marked each 1 GiB block with no preserved
-memory MEMBLOCK_KHO_NOPRSRV, memblock allocates from those blocks as
-well as from bootmem. HugeTLB pages that memblock allocates at boot are
-kept out of bootmem altogether, and since commit fdd843f2be1a ("kho:
-exclude hugetlb memory from scratch size calculation") they are not
-counted when sizing it.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
-This is based on the liveupdate tree's next branch, since it needs
-8bf088cb4aa5 ("kho: docs: update description of bootmem regions") from
-liveupdate-7.5, which mainline doesn't have yet.
+Low priority / nit picks for your consideration:
 
- Documentation/core-api/kho/index.rst | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+- [Low] This patch adds a consumer for a new CQE contract in
+  mlx5e_psp_offload_handle_rx_skb() (psp_rxtx.c), helpers in psp_rxtx.h,…
 
-diff --git a/Documentation/core-api/kho/index.rst b/Documentation/core-api/kho/index.rst
-index b09547e10ba2..92860ed1bdd2 100644
---- a/Documentation/core-api/kho/index.rst
-+++ b/Documentation/core-api/kho/index.rst
-@@ -47,8 +47,8 @@ Boot Memory Regions
- 
- To boot into kexec, we need to have a physically contiguous memory range that
- contains no handed over memory. Kexec then places the target kernel and initrd
--into that region. The new kernel exclusively uses this region for memory
--allocations before during boot up to the initialization of the page allocator.
-+into that region. The new kernel uses this region for memory allocations
-+during boot up to the initialization of the page allocator.
- 
- We guarantee that we always have such regions through the boot memory regions:
- On first boot KHO allocates several physically contiguous memory regions. Since
-@@ -63,9 +63,19 @@ Regions that would be empty are not allocated. For example, there is no low
- memory region when ``ARCH_LOW_ADDRESS_LIMIT`` covers all memory, and there is
- no global region when ``CONFIG_NUMA`` is disabled.
- 
-+The boot memory regions are not the only memory that early allocations can use
-+after kexec. Right after ``setup_arch()``, the new kernel finds every 1 GiB
-+block that holds no preserved memory and marks it ``MEMBLOCK_KHO_NOPRSRV``.
-+From then on, memblock allocates from these blocks as well as from the boot
-+memory regions. HugeTLB pages that memblock allocates during boot only come from
-+these blocks and never from the boot memory regions, because they can be
-+preserved. Allocations made from ``setup_arch()``, such as the area reserved for
-+``cma=``, happen before this and can only use the boot memory regions.
-+
- By default, the size of the boot memory regions is calculated based on the
--amount of memory allocated during boot. The ``kho_bootmem`` kernel command line
--option may be used to explicitly define the size of the boot memory regions.
-+amount of memory allocated during boot, not counting those HugeTLB pages. The
-+``kho_bootmem`` kernel command line option may be used to explicitly define the
-+size of the boot memory regions.
- 
- The boot memory regions are declared as CMA when the page allocator is
- initialized so that their memory can be used during system lifetime. CMA gives
+Pre-existing issues:
+- [Medium] In mlx5e_handle_csum() (en_rx.c), a non-decapsulated PSP
+  packet (proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP) is counted twice.
 
-base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
+--
+
+net/mlx5e: psp: Handle HW-decapsulated RX PSP packets
+
+This commit adds a new flow tag proto value for PSP packets that the
+hardware has decapsulated, along with helpers that read the PSP version
+from the flow tag and the SPI from cqe->ft_metadata.
+mlx5e_psp_offload_handle_rx_skb() builds the PSP skb extension from the
+CQE for decapsulated packets, and falls back to psp_dev_rcv() for all
+other packets. mlx5e_handle_csum() now lets decapsulated PSP packets use
+CHECKSUM_COMPLETE.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> index 348fd7a962615..58143f1c48620 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> @@ -118,12 +118,28 @@ bool mlx5e_psp_offload_handle_rx_skb(struct net_device *netdev, struct sk_buff *
+>  {
+>  	struct mlx5e_priv *priv = netdev_priv(netdev);
+>  	u16 dev_id = priv->psp->psd->id;
+> -	bool strip_icv = true;
+> -	u8 generation = 0;
+> +	struct psp_skb_ext *pse;
+> +
+> +	if (likely(mlx5e_psp_is_decap(cqe))) {
+
+[Severity: Low]
+Can mlx5e_psp_is_decap() return true at this point in the series?
+
+At this commit the only PSP flow tag producer is
+accel_psp_fs_rx_decrypt_ft_create() in psp.c, and it only emits the old
+proto value:
+
+    spec->flow_context.flow_tag = FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK, MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
+
+Nothing sets MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP or the version bits yet,
+and nothing copies the SPI into reg_b/ft_metadata. Until then this branch
+is never taken, so the likely() hint is backwards. The relaxed check in
+mlx5e_handle_csum() also has no effect yet.
+
+It looks like the later commit "net/mlx5e: psp: Decapsulate RX PSP
+packets in HW" fills this gap. It adds the decap rules that set
+PROTO_PSP_DECAP with the version, attaches the
+MLX5_REFORMAT_TYPE_REMOVE_PSP_TRANSPORT reformat, and copies the SPI into
+METADATA_REG_B. So the new code stays unused until then rather than doing
+anything wrong.
+
+Would it help to say in the commit message that the producer side comes
+in a later patch?
+
+> +		/* UDP + PSP headers and PSP trailer were removed by HW.
+> +		 * Construct the PSP extension from CQE metadata.
+> +		 */
+> +		pse = skb_ext_add(skb, SKB_EXT_PSP);
+> +		if (unlikely(!pse))
+> +			goto drop;
+> +
+> +		pse->spi = mlx5e_psp_get_spi(cqe);
+> +		pse->version = mlx5e_psp_get_version(cqe);
+> +		pse->dev_id = dev_id;
+> +		pse->generation = 0;
+> +		goto success;
+> +	}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 1586cb2404c01..6362a4e352232 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -1405,10 +1405,10 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
+>  		skb->ip_summed = CHECKSUM_COMPLETE;
+>  		skb->csum = csum_unfold((__force __sum16)cqe->check_sum);
+>  
+> -		if (unlikely(mlx5e_psp_is_rx_flow(cqe))) {
+> -			/* TBD: PSP csum complete corrections for now chose csum_unnecessary path */
+> +		/* PSP headers stripped in SW so CQE csum no longer applies. */
+> +		if (unlikely(mlx5e_psp_is_rx_flow(cqe) &&
+> +			     !mlx5e_psp_is_decap(cqe)))
+>  			goto csum_unnecessary;
+
+[Severity: Medium]
+This issue is pre-existing and was not introduced by this patch, but are
+non-decapsulated PSP packets counted twice in the per-RQ checksum stats?
+
+Just above this hunk, mlx5e_handle_csum() does:
+
+    stats->csum_complete++;
+    skb->ip_summed = CHECKSUM_COMPLETE;
+
+Then, for a packet tagged MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, the goto lands
+in csum_unnecessary. That path increments csum_unnecessary or
+csum_unnecessary_inner, or falls through to csum_none. The packet ends up
+as CHECKSUM_UNNECESSARY or CHECKSUM_NONE but also stays counted in
+csum_complete.
+
+The baseline code had the same ordering. This patch narrows the condition,
+so decapsulated packets are no longer affected. Non-decapsulated PSP
+packets are still counted twice.
+
+Should the csum_complete increment move below this check, or be undone
+before the goto?
+
+>  
+>  		if (test_bit(MLX5E_RQ_STATE_CSUM_FULL, &rq->state))
+>  			return; /* CQE csum covers all received bytes */
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
