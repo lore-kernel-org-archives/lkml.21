@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897397;
-	b=ifTmNC5aJBKpHxUfoB2E65ZPIGkMLQvXj/VhkhnvOb4lGXM8QbprfC5ael2ravzQn0Ln
-	 oWSgqupEC6YQ4D4dL13E3BD7Q5j/g2i7R8nKy/UTPpqiemABgjut8Cvvqhv0aTJdq86oD
-	 VjHqLkd9ub8S3FrsMl9UW8Z2IaZ0vN/cc7cehH6I/3Iqxa0c8jG7dWQN+CYd93X9ooU8y
-	 Ay4yCA8TJStTJolkAkEg5K6ydze6PhQixcGr5ygk+ZDhGbwp4CMKXC1xfo7mwaYZ2atia
-	 tU5F+Fb2YebH/LLGHllc+j+Qq+jOJNc7u5VcgiHb91ehXwsS3r2ryTDCwXcF3FSUEKg==
+	t=1796897421;
+	b=bvo0GFdQlTDxipBYUX3xV6YTWSEjG6wn5wF1dqcz3sELosJjEkEsgM1Gy64CF2g4pWd6
+	 75/08+xd1lXcrewd+4hhU2ow0LbLLSfLiYQ1IRTCRbQdCP9gNX6egZoRGVTW0kaKZ7OA0
+	 63SHJAUvstcJA64K+7PqDNP3Ca0Cz0RTVSvWKIHxuQBswnADKYs6LX/vtRvRZrRjtXHOB
+	 RIL+A9RA2yw6KsUQsMZRXJAVubFHXX3Y/P4E+nhtr93j11ixYo75GeJRSG35FIyI4inow
+	 yZe5kvnQVh43hbQpm7gyTY+JGlQzl6llyLF4/3r57VxcJuXvN+zh0/Yu+rNhtzmEBmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897397;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=y8xESV0DgB0DDciCuuWKiKTMUMBEkBfgFeRu35TZD/o=;
-	b=qgnkhxwB5QWjbX8a1a4XNwtg1w8QH5EWKRmLjKlmy9dUzhW9bULgyja00MmwnTOGqAZY
-	 J/kMHWrw6hwaF8rxopW4+cec6rzkVUS21gQSzTgRJexba+HNiw2UGim6YxRM0UZMyrl/j
-	 IC8KeMHxWJ9HAM5nmVIzONIuqWMSml61fN+RKJObuxjzpgKZPYx0oyxYcLWdo30S139BY
-	 1YH+oPIFUqArsmM+/wcgRE1I2IWYLBo9bNTL2lhRwhvqfxgIZLUvBK3n+EUba2FZGX7ZI
-	 vQEuAAA1phD4WdUffP/b2h4A21/1WNCESk4HinKY4CR2yVevpbQbriwTP7IaA/mPMsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RTYM7a3atQtYl0hSXPLLSDl2eLjGAiLb6xNrzGfQSj8=;
+	b=uoxFslGKxIHN/z+rBn3xZNV3xB27zoVVGJURotSi4fCAquhprmE40W233uKJa6j7Vaxr
+	 +zdimBhTWMze6AODhaCQ+rYpZlvfWaPXvvFN9FSj2Ho3XjKz4ilWO5a6SK1RgSIZ6JKCV
+	 uIUvU/A7Ti/aEDsA3jNCYlmml4ms4DVtlxTEDenH9ZDVALw2AJv+0AWK/XYgqQSXf3ZVK
+	 TLPvqLdgiCeVXlmln22eYRuqJa7CDRT6yYLOW6GXOFWXaQJwJ5504SMy3eTZcMFEQ521C
+	 hI+6W4q9S3eOzeeBpyVbeKocx2AMU/EOi9uESxuynaiJ9py12yStONjaYj76QSoJ7eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MV/BYGLE";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IsHy7T84;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD93E606A6A3;
-	Thu, 10 Dec 2026 10:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456E2606A693
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456E2606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MV/BYGLE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7841F00936;
-	Thu, 10 Dec 2026 10:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897397;
-	bh=y8xESV0DgB0DDciCuuWKiKTMUMBEkBfgFeRu35TZD/o=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=MV/BYGLEn6+chzWh1mDeg0t82AsAvVTAtsf4N6HmYIYwCZ0Ff/VpmOG22Qz6pDGzQ
-	 +G3pkrCOYcvIsmhnAN69jChBxBAaHuLYbA2p4r2MroE3b8LxgRpZzHQkoLzVwISrr8
-	 xXls1eBcHCU61bizh5Qv3tLAoj/fh4TDI/vT1yztNfLx/EF59ZZfNAAwG+4mAAfCcH
-	 biP73IYK6I6FObfbk6jus1FwEVIGWTnOmZprk1wcPWCFfTIvLZM7EMy9yuoQbaoQgM
-	 JZzqlGLZKTGSmqwedCijepHQxZy4twF+gY/2b88yZeQSL+UZ6zCu3ARNXmHHv2V0Xb
-	 nCPLEfv9g0Xig==
-From: Christian Brauner <brauner@kernel.org>
-To: Mateusz Guzik <mjguzik@gmail.com>
-Cc: viro@zeniv.linux.org.uk, jack@suse.cz, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, kernel test robot <lkp@intel.com>
-In-Reply-To: <20261206214429.50817-1-mjguzik@gmail.com>
-References: <20261206214429.50817-1-mjguzik@gmail.com>
-Subject: Re: [PATCH] fs: fix sparse warnings in fs/filesystems.c
-Message-Id: <20261210-chorgesang-einnimmt-blenden-0497b8e2cda9@brauner>
-Date: Thu, 10 Dec 2026 11:09:54 +0100
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IsHy7T84
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so453233f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:10:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796897419; x=1797502219; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RTYM7a3atQtYl0hSXPLLSDl2eLjGAiLb6xNrzGfQSj8=;
+        b=IsHy7T840YursS1dSUFh3PeLw6rGBNFrYUbJWFSHzhIgwn/1ARA3KHV+W0OjMSlRQ8
+         dk4p04/fAGfQW8nSoZJWHQ8gM8BVx2S51Hjjd/u6P1rfzH03v9LwaUcHL1tLPPXJP6lr
+         i50eosHD83UPkTu/REBNGarvohXVZTkfGrDJgItcmsx6fu/0ow9zTiGC2mHR6erXPyDa
+         zeuAct89jMVdd72eqrwe9phg1tKAC/sDbMDO066TBckzVltKKeXlZEix2xGwiAfIYnyZ
+         NYGdsi2C4nfmwbrjZRw3RVlEcdJyCMq/TfFRGlIwOEcU6d02WsNqrFIUlYSHgZcSLYVI
+         7GbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897419; x=1797502219;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RTYM7a3atQtYl0hSXPLLSDl2eLjGAiLb6xNrzGfQSj8=;
+        b=ZSGGS/AMKtEoOBMTI5X4+Ruc4d2KRqciw9VV0gGqW2lDKe5pCZGu9hA0zvoub54ZIH
+         ZjUWKFFVqKq9sh/PwCbYszsb8PfVaxEdAeHK80cR26bnKGNOeMbmfxMVtceweOSMS/ZR
+         aSgqOC5dcZXPnSkRTNSauCsKlGBIHKOMABd7osKSDTX5gQDyGvo3dHlfdyg5XaIrnfLW
+         CUEPTRkJXfL3oCgK9/Crt/tL5KPsZ5d41jGHf0U4wvwQ+tnDtwlFHQ7PbJ+kKaHVGJAS
+         xDm4J7zUfrEE3p3vSurmH7qLA6OiWoJDiJ2gBzKFKslXa0H0vX4x4cEV4bukbJCfy0Ot
+         Sa6A==
+X-Forwarded-Encrypted: i=1; AL+hErFZ+fhnIP5aJSjtKY7x+nJDd6UWeAtYlG4+zUC9fM/6ogSXlw39PjNKHHYRa2Quly4blvUdpdrcwo15Uqw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+r2sEbECeSwGBLh6/kqJwMF6Ebpty2QU6oI9Lt/MwWlCTR8+vO
+	gIdQ7JLjmuQKFhQCNQ4yxMEERW6gPTiT/IVVhAr4zmDuithuynmbXRxusFoeZsfx7N8=
+X-Gm-Gg: AZFdTZf+ypCM7jBQF5aEeb/SCEpNEDgnMzx6DioVequjqw0pHXqU+hPMf3oN/Az6El3
+	I3LhQXIZ0fBYfamWLgFHiwZ51B9nSBGl08A6ExccbmVTaOrztQeW2FScwiO89HBxp0iRS+5iDEW
+	SDqO91Gc+b5l9goeAxeDtYUxYrzl5l1QEYdTzTtP7m6n5ESDGHm0jV119w6veyYRFbLqoG44l2P
+	DGJztFJrgffWpc6DjR5YCvglYqOXXdrlrhhBiUXhMgtEKo4QSuwDgApL97RRvSJAJUojlEp+EMS
+	Tu2waSdoYRfM+KOtHqDL2tOswPnKPnzH4Vv2g+mJ09/7uuqsG3WmrNV++TwarMW/uhBNAKR/v1E
+	c7RUV9JMc3kHzAvgwEuJeJM+Okrt+qi8l6anCropd9SnOIHbk7V6UFZul+CnB7pYXNFCbLHQioJ
+	MFsKA/4KHBNi1V15wVdLXHUeBx8FB+Pfwxk5EYAnFgmEtdEcyH70Ae+cIRCDfrCUu1jkUqYoxMI
+	pc51zsaoQ3f3QcXSWntEkTgV2knNtrGSDlL8P3Ge0ho8lIHxDgDKU3hGM1a8QwU2iMx/wsu6oTP
+	vIEy5dpXWwafI5BehXBE
+X-Received: by 2002:a05:600c:6216:b0:4bc:237b:f2aa with SMTP id 5b1f17b1804b1-4bc237bf432mr7688825e9.11.1796897418665;
+        Thu, 10 Dec 2026 02:10:18 -0800 (PST)
+Received: from pathway ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a00f463sm52997575e9.4.2026.12.10.02.10.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:10:18 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:10:16 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+Message-ID: <axp6iFnyFgADDT9J@pathway>
+References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,29 +101,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
 
-On Sun, 06 Dec 2026 22:44:28 +0100, Mateusz Guzik wrote:
+On Wed 2026-12-09 16:26:48, Chris Down wrote:
+> Since commit c83a20662dd0 ("proc: Add nbcon support for
+> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
+> console, but the table in proc.rst was never updated. Let's do so.
 > 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
+Looks good to me:
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+Reviewed-by: Petr Mladek <pmladek@suse.com>
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[1/1] fs: fix sparse warnings in fs/filesystems.c
-      https://git.kernel.org/vfs/vfs/c/7e9bde26ec0d
-
+Best Regards,
+Petr
