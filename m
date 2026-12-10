@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868723;
-	b=ibw+n3UVr4TZZ1D4pjSB8QX2LN36GgUCSS3/gs7AhxByMCtff68VCiMlH2Q1WYJibac+
-	 le95vmNSw3st6FjdT934EPWcCDu4v4VrGV6VNrbadWjOHxclerYSGQ9n12VzC8O345mzW
-	 aftxt1/bLzlY4pXdk63dwxFEUf1wb5hADrrxLF88PuFcE1J5qV80KWrHNC8k5Ba6CMzWO
-	 T/TaP84hMXDU2dzsIn7CwFdqXNGaApebGvuf+KFfmQCcVXwvvFZNuhCIO8stV1Jlv4lGE
-	 /or1re2NlBCH27kwKekLbcgkCVU5T9Y+Zddd3KME1ihKiOdCOqfPsFl8cMvtFNGXuXQ==
+	t=1796868733;
+	b=IRHB9ubR6wQNCFUMI9oDkAhAdUeMLsB1pct2vwTOHM4ZtBYd65OwmwtX04Ob2OzbwOVN
+	 izU9y00z2Fr5omPX4PlTXU+FCydO0Azq5vuzHiwZIAwyIG3yaNBPn/mREeGALDYBtOo+a
+	 WdLmk+12kN0nE+7KMzJDD0M7+noWUenbjYOvhkZuRTGkJodGpenpjnYAk/Crdj9HcAjt9
+	 3ZgEhyEHKutLmJPcF9GG9AlNwMhC+TcFkbmHlUq8Gh5hFIiEfQ6aE4iWKO6tfOtKuE2v/
+	 wbsIuWdRq4tb+/awKvCRVaFCZYdYwWUC7FpNTW5maAWUYU/IMY9SNSKhWgmDMbr38Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868723;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=rvy3t0LuDW8AdXrz+wW/j9G4WLqeIwQ2CHEUeUOtVl51eaCyKMA0xRAK0J+uT+268S1q
-	 RaAMVRinC3T5923t4PPzH9LSbYwtaJs1fz8Sbn1lAys/sw0VAUrTtImHjERJuAEUU02wK
-	 aT/sXK3knQQToOuRsFjJRSOxwJ/AjSbZ0p1wcjgQDRN60etl121Oz5kdXvNWgJ1Toj6YS
-	 mRYI/3RymlHqDPOhDKP6iqohWKQMdbqjDlyDSunf/qSeqShzJUM/ncFleXFarfi+hLRhO
-	 sR7J1aLO6MQnx6BaH0lFT1pCrU0LGjJIGCQ9FNShTmcKrucn87+vVIaPmtbPt45JCuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868733;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=f1Bz9CAIZDcCc40ewmHeWYoLTc0r4RMWZTuSk0kTctM=;
+	b=wvk0ptk0O71ZUD+ZwcXXizkBEQ8sVyguauRp1EI9r6Vs79B/6GGZ+4LQyvwVyt6ufj2q
+	 rPo+6I/r6rClktvT01ikzqWokukI8blOKfuAVoOmsQV6ZaHiwTat/eXO2DsmN84Taw/Rn
+	 mHRDyw0g5SZ/Me0NxS2BBzb9FCAmQQDrqktUg8K5gkpTOcWDnDVrOn86Gx6Cq+g40p0vO
+	 FKoiAhv/xB1HZAuInZ2caZ+iBbUh7lhhz6F6Vz8Elai3LAY6ylg6zB93ghIvJN9Zk1Pv1
+	 4ODLN60b+IolfBFPxvUZLDSVqitjFMyiTeH7gqj/baPhDGMJ+gh/haq4k2JMgdlFwuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luvsG1pN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAfdGpeB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8C4606A31A;
-	Thu, 10 Dec 2026 02:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B782C606A325;
+	Thu, 10 Dec 2026 02:12:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luvsG1pN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E865F1F00936;
-	Thu, 10 Dec 2026 02:12:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAfdGpeB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764A41F00936;
+	Thu, 10 Dec 2026 02:12:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868723;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=luvsG1pNewnMM5vEgN5+nKcpbZqLc4a3Sz+xDfvdsJuzLEDkzKJ18iHrEDDuIJ+Zc
-	 nS9RhLIoirnHpCdEgceMx5TwhXk4ed52R86uKlf3jXsl4r/RxN8PxUCJUXhy3aljwm
-	 imsX4SgVdN8LJVDxJoPZbNZmD4EJJlFsqOg17PPWqCnwAvBvH3PZNitjmmyjz4KMGh
-	 ZH0UR+LjadthfRAxpqTi4Mum5hrgQzgkthrNDv1tWGGE/C/DbXykEpIdn9TFtjBh2a
-	 KsUOiAS09dk25F2l+6aZVz5v2EP1U3HysRpFyxD9/O7ddwp4MqWLo7usrIUjH7wx12
-	 tTXqbUMGBszfg==
-From: netdev-bot+sinfo@kernel.org
-To: javen <javen_xu@realsil.com.cn>
-Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v1] r8169: use new Tx descriptor format for TSO
- on RTL8127A
-Date: Thu, 10 Dec 2026 02:12:02 +0000
-Message-ID: <179686872246.3307.6910801047594673669@kernel.org>
-In-Reply-To: <20261210020726.607-1-javen_xu@realsil.com.cn>
-References: <20261210020726.607-1-javen_xu@realsil.com.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796868733;
+	bh=f1Bz9CAIZDcCc40ewmHeWYoLTc0r4RMWZTuSk0kTctM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kAfdGpeBvV1W1UQ+miI0AUN2vZUr7Hidb2ODKfj4TgVIY6WKNasmPnTgcT/8x2sA7
+	 7z67wtmxGiRGVENi8j138lUn5sK2nySPkg92PznJ+Hiy+QmkcZVH/+zUWs4mJgM2yG
+	 fUUoN/FkH7CzbvJNdbqlbSf2WVV6wfkwBt1onZJEFDrIDzY0w27f4Acl84xBTuSgD/
+	 A2NMiwkb1DXo2j5ZZVFmIhNuvfnxJqfyY5sSLTJWe4lwl05OxW75spWoaLCDVZbE9S
+	 2GyYeNvq2wDQv68kaVAaDgh/mWeYmNnzQLcd8WeKYO6Vi+0j/1sv4FOO9ktyyxmH0y
+	 J1icodGu/+znQ==
+Date: Thu, 10 Dec 2026 07:42:06 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Alex Elder <elder@riscstar.com>
+Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+Message-ID: <axoKN-bLfnp7kWyM@debian>
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <axehCAXfsI3j_eNP@debian>
+ <82563915-b13d-4846-85b7-34ff42833790@riscstar.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,26 +61,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <82563915-b13d-4846-85b7-34ff42833790@riscstar.com>
 
-Hi!
+On Wed, Dec 09, 2026 at 10:25:38AM -0600, Alex Elder wrote:
+> On 12/8/26 12:18 AM, Manivannan Sadhasivam wrote:
+> > On Thu, Nov 05, 2026 at 03:24:10PM -0600, Alex Elder wrote:
+> > > This series fixes a bug in PCI devicetree handling code.
+> > > 
+> > > If a PCI endpoint function is represented in devicetree, and it
+> > > implements a PCI endpoint bus, its ranges property must be created
+> > > dynamically.  This is because the PCI function's BAR addresses are
+> > > assigned during PCI enumeration, and a static ranges property cannot
+> > > assume a particular static BAR address matches what was assigned.
+> > > 
+> > > The solution is to dynamically generate a ranges property for PCI
+> > > functions defined in devicetree that implement a PCI endpoint bus.
+> > 
+> > Irrespective of the binding comment I made, this series looks good to me.
+> > So FWIW,
+> 
+> And irrespective of Rob's comment, I will be updating the
+> binding to remove those double-spaces.  I'm going to send
+> a new version of this shortly.
+> 
+> If we can agree to defer updating "pci-ep-bus.yaml" (and/or
+> another file under Documentation maybe), I hope this series
+> is close to acceptable.
+> 
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Fine with me.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+- Mani
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+மணிவண்ணன் சதாசிவம்
