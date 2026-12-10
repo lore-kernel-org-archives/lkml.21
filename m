@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871543;
-	b=tbb07bsvmg707Yw8xAoIPPgvEfzeLhPR8L6SuINPK6Olu4VusjDUN4whRGjXwxAygGrK
-	 nj0gnElHprGn8Sb5A8PQSCBdSWOyMRZgVDNntnZ/lb5nAYjon8Zy8ib1XO9wJH5yZg+Kc
-	 XNi3drZ0Od2Bw3uDCoW49f3dKyMKSyrTWBJG7dcshohgIyd9R/SiRwtY7m5rSlv6UEev9
-	 cIhVgM8/hEFnV3lmJosmzLFMKVAHYCV8HwO/U+KUHrvVaiayvOhcHf6qd0GLQqQ7YKk2a
-	 wgIGbWY2WJ+mgiWsRveb80+EyLArTgUJTe9h96gOM2lbBL1QLSPJmox331O/n3NHspw==
+	t=1796871609;
+	b=npfn6hokxtybATjtU7JwQ/8tnj/KlWwuILw3gakShdwzbo9F8aUhgddWOIo7a7KfNOY8
+	 Qr5CCemJaPIDAy5HNjUZphIMO/pjXwwpVS3W09V9LoqMqOXw7D7DgkOcnpjqce/cYf5xW
+	 NPIHOLrAiqwydR3OWjGDIUY5cKo/8Qf8+ef1Btii/UZ6nygFkdR/2xfmBTiMveZji1LT7
+	 RZLn0tp6MBoG/mWMuHOwG2OLFqOnVQpCrlPeCDsZVloYEyiBL2kn3zHJ3gQfV7cC028rO
+	 /s3sAF9Oy/LvDB3y3e1BwHPFt0jDI2UDiPyvh1uB9EZ3XaqKtKKmVXcCfnc5Xq03lIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871543;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I6cw2k1sKUp/mlKtsEtHM0zmRQpXqGbQZp0YUyNbqVk=;
-	b=huDQRYdoyosSUCrmGi5fHdYXXR/8H72cQ1vijiCbWXzg8REZGjDt575jKZkZhtcvja0n
-	 EiUQp1yvCvYCIWvXLtAIlz8kcxFghpUv3fEOiUbjo7WNWdOM0VGzvr1A6yjEDpbxhVc72
-	 sv7YM4S8eX+kYtu0P5PryYFapqZ6LRSF/Wp321/aZ1z6bqZ7a9tJpn3QXWFFVSJLQ7Wi5
-	 igBb7BrZZxjOIWjbTeKxVzhuwuj20ytiaezIUOARxbdg27UgF3TZgDboVeTMtiIkAj9cS
-	 07zBunCDnl84W+oJ8aBFJUv15nZewsxmE+3qo3cvESD69J4LVpcswp4yUgkNgQi3Vdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871609;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=CEKpgDO8m1FnXd2WR92KYc3OuZz++TG/+KNPF29uDSc=;
+	b=MX2dnfJePxzNaD2eIkgt0HQrA2VbSzq2NLnPUjhbr+A6DuOpaLlJQey5dAmb3B1NWwmo
+	 pm4HX2CwWzoKi52Iw4EsuKzbP1XDk1YiT6w8n9fMpq145Ap/C9upkHg/TQb/K0OP77PIL
+	 bgWmgl2WhrAZlQS19Vrtw9RConiLUtXgZi7QLTF2KKNzS09ODHZ84D2YeX4lkDmBkR6mP
+	 ZCTAh7dQobbGymKUUuHWNsNS8yUT9iPuQiYlPtBs/Xt6SCkGjS0XPe/z+VBUiBE4ioyGv
+	 JGjgsB59XQ1u7zFEpmTMCAod/wDDwqje7bHFL3xkE6UgCJPWbMRdMEEJH/nxQcQ/NYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzbMleXe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ck/8vjcG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A53606A31A;
-	Thu, 10 Dec 2026 02:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16740606A31A;
+	Thu, 10 Dec 2026 03:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzbMleXe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840CA1F0092B;
-	Thu, 10 Dec 2026 02:59:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck/8vjcG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A288B1F0092B;
+	Thu, 10 Dec 2026 03:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871543;
-	bh=I6cw2k1sKUp/mlKtsEtHM0zmRQpXqGbQZp0YUyNbqVk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FzbMleXeMiPr+7ghRQXBWpOiZgGXxRr24UBGd675Yz8soJAL8LOxH1NJ2pBG7/Lp9
-	 NYhnMMnXBdKb7uiNJkH5Yj8JZUi1PvFdPss0Ntj8H/apALElmwj5MHpZSyU6NF3KjY
-	 tLOoO8gTxSIFWeq0zRuwxH0o3qg1ODeKldxs4+gjkBNswZYU0Td+lSYgNMjdrJUIt0
-	 v3QAUTO1n0/dq5PtnmGgqTYbckgS5Br9L3gQgGMvds+maSrA7eWs5/38AKaTRcNVfA
-	 uM1OMROb63U9zHAKw4dnxJz+QHB1VAVorI64QdbPzvh/IbKtQIo6iSAzY4iCA8n0Xx
-	 GBc7so3K++S3Q==
-Date: Thu, 10 Dec 2026 02:58:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: LeVraiArdox <ardox@axos-project.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/5] HID: hid-sensor-hub: Fix pending buffer race and
- unaligned access
-Message-ID: <20261210025856.719953d7@jic23-hlaptop>
-In-Reply-To: <20261209185634.144123-2-ardox@axos-project.com>
-References: <20261209185634.144123-1-ardox@axos-project.com>
-	<20261209185634.144123-2-ardox@axos-project.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796871608;
+	bh=CEKpgDO8m1FnXd2WR92KYc3OuZz++TG/+KNPF29uDSc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Ck/8vjcGwwxfoUpQSApCgExE0E9ekIEWxo0BdX6OQj8cR0bn4M39jbWUMeaunJdWS
+	 32tzw7e19h5RlNGBj4KIa8hob3LfMSvgluyuv4boSwuw+76adlvjcx8tFdTZDG5nHf
+	 lutLneWnWJHKLlHvzuOwZmZl0357wthFaK++K9BxLTrxRa1U5eCwom8P1XwqzjCGM8
+	 pkQsoxK0RN0t8lfv18zo5TFFwK91hIYDkXiDpSbvEnT6geT8QsBS1H23EjTKKafft2
+	 MHcJPnxF5D7wbbITEcNCPewC44JxE6vGFg7bYECiAMuSUix1ZwZIFc0EsMVxNcnDov
+	 7ZbSn6WsxXtHQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D52380AADC;
+	Thu, 10 Dec 2026 03:00:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,122 +53,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v7 0/6] seg6: add End.X PSP flavor support and
+ selftests
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179687160739.2786819.3925300199587570861.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 03:00:07 +0000
+References: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
+In-Reply-To: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: andrea.mayer@uniroma2.it, andrea@common-net.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
 
-On Wed,  9 Dec 2026 19:56:30 +0100
-LeVraiArdox <ardox@axos-project.com> wrote:
+Hello:
 
-> In sensor_hub_input_attr_get_raw_value(), hsdev->pending.raw_data and
-> hsdev->pending.raw_size are read and freed without holding data->lock,
-> racing against concurrent input reports in sensor_hub_raw_event().
-> Additionally, dereferencing raw_data directly as u16/s16/u32 assumes
-> natural alignment on a kmalloc'd byte stream.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-That needs more information.  For example if the pointer is always to
-the start of a kmalloc'd data then ARCH_KMALLOC_MINALIGN sets the alignment
-and the smallest that is will be 8 bytes.  So how can it end up not
-aligned enough for the usage below?   
-
+On Mon, 07 Dec 2026 09:25:10 +0800 you wrote:
+> This series adds End.X PSP flavor handling in seg6local and extends the
+> SRv6 selftests to cover it.
 > 
-> Snapshot and clear the pending buffer pointers under data->lock before
-> freeing, protect pending.status clearing in
-> sensor_hub_input_attr_read_values(), and use get_unaligned_le16() /
-> get_unaligned_le32() to decode multi-byte values safely.
+> Patch 1 splits the final forwarding step out of end_flv8986_core() so
+> RFC8986 flavor logic can be reused outside the End path.
 > 
-> Signed-off-by: LeVraiArdox <ardox@axos-project.com>
-Srinivas already addressed one of them, but I'll add some general comments.
-
-1. Missing Fixes tags. 
-2. Two issues == two patches.
-
-
-> ---
->  drivers/hid/hid-sensor-hub.c | 55 +++++++++++++++++++++++-------------
->  1 file changed, 35 insertions(+), 20 deletions(-)
+> Patch 2 uses that to add End.X PSP support through the same
+> end_flv8986_core() path.
 > 
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-> index 6470a290e..1905c1dda 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -12,6 +12,7 @@
->  #include <linux/list.h>
->  #include <linux/hid-sensor-ids.h>
->  #include <linux/hid-sensor-hub.h>
-> +#include <linux/unaligned.h>
->  #include "hid-ids.h"
->  
->  #define HID_SENSOR_HUB_ENUM_QUIRK	0x01
-> @@ -335,7 +336,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
->  		else if (cycles < 0)
->  			ret = cycles;
->  
-> +		spin_lock_irqsave(&data->lock, flags);
->  		hsdev->pending.status = false;
-> +		spin_unlock_irqrestore(&data->lock, flags);
->  	}
->  	mutex_unlock(hsdev->mutex_ptr);
->  
-> @@ -375,29 +378,41 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
->  	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
->  	mutex_unlock(&data->mutex);
->  	if (flag == SENSOR_HUB_SYNC) {
-> +		u8 *raw_buf;
-> +		int raw_sz;
-> +
->  		wait_for_completion_interruptible_timeout(
->  						&hsdev->pending.ready, HZ*5);
-> -		switch (hsdev->pending.raw_size) {
-> -		case 1:
-> -			if (is_signed)
-> -				ret_val = *(s8 *)hsdev->pending.raw_data;
-> -			else
-> -				ret_val = *(u8 *)hsdev->pending.raw_data;
-> -			break;
-> -		case 2:
-> -			if (is_signed)
-> -				ret_val = *(s16 *)hsdev->pending.raw_data;
-> -			else
-> -				ret_val = *(u16 *)hsdev->pending.raw_data;
-> -			break;
-> -		case 4:
-> -			ret_val = *(u32 *)hsdev->pending.raw_data;
-> -			break;
-> -		default:
-> -			ret_val = 0;
-> -		}
-> -		kfree(hsdev->pending.raw_data);
-> +		spin_lock_irqsave(&data->lock, flags);
-> +		raw_buf = hsdev->pending.raw_data;
-> +		raw_sz = hsdev->pending.raw_size;
-> +		hsdev->pending.raw_data = NULL;
-> +		hsdev->pending.raw_size = 0;
->  		hsdev->pending.status = false;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> +
-> +		if (raw_buf) {
-> +			switch (raw_sz) {
-> +			case 1:
-> +				if (is_signed)
-> +					ret_val = *(s8 *)raw_buf;
-> +				else
-> +					ret_val = *(u8 *)raw_buf;
-> +				break;
-> +			case 2:
-> +				if (is_signed)
-> +					ret_val = (s16)get_unaligned_le16(raw_buf);
-> +				else
-> +					ret_val = get_unaligned_le16(raw_buf);
-> +				break;
-> +			case 4:
-> +				ret_val = get_unaligned_le32(raw_buf);
-> +				break;
-> +			default:
-> +				ret_val = 0;
-> +			}
-> +			kfree(raw_buf);
-> +		}
->  	}
->  	mutex_unlock(hsdev->mutex_ptr);
->  
+> [...]
+
+Here is the summary with links:
+  - [net-next,v7,1/6] seg6: split final End process out of flavor processing
+    https://git.kernel.org/netdev/net-next/c/271cff32fdb8
+  - [net-next,v7,2/6] seg6: add RFC8986 flavor support for End.X
+    https://git.kernel.org/netdev/net-next/c/5bbf4a9ce3aa
+  - [net-next,v7,3/6] selftests: seg6: move SRv6 End PSP setup into its own helper
+    https://git.kernel.org/netdev/net-next/c/e5b8bdef4a42
+  - [net-next,v7,4/6] selftests: seg6: explicit cleanup for SRv6 End PSP test
+    https://git.kernel.org/netdev/net-next/c/530fefa0a0e2
+  - [net-next,v7,5/6] selftests: seg6: verify PSP flavor on the installed probe route
+    https://git.kernel.org/netdev/net-next/c/563f27592a8a
+  - [net-next,v7,6/6] selftests: seg6: add PSP flavor testing for SRv6 End.X
+    https://git.kernel.org/netdev/net-next/c/35865aa45ea4
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
