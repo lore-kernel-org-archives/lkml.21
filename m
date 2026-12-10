@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914056;
-	b=f9fZmyJvpYNRAx+RbRMBbVe0C1qVFI8A4nTSOu+hsMlkaqO5WWN0SBQ4BX5qSIYEhJdh
-	 89VsZi8t2xCPpIXjsKaso+x8OsazSd3sybfigfk6dh3FcS2q4fwaQOK/3W064B7aVx48e
-	 V8qxIMXUAYXPdx/Jas4wi8NSvH1pFIrkRA2SSHCeINfUQprtYbm+6Ra2W7ji2/AQDf/4R
-	 0F8KXStEjPlA+OiXRf1s3Bt9MTj9Ee22JALK6wDOzBVgCmBWX3Cyn/odPr85WB/crAcgR
-	 uEG1a40thX3a4p6XWvE1MnfnJbAcVxHcOOrBymKMUvEFQmWxjvm+wuT8FPPfsQfUJ4g==
+	t=1796914057;
+	b=hdV4UVjskoAfkJTM2Nk9SqmFrCX4mcDOcs0kAhy089FI9YsAEl/p9YogklsBf5zA4kyf
+	 PCm8/JS9fY/OoI7Ka+oV12/hk2/RKfZTHE6ZkJGBBzz+jnaqHEGaMlMA0F0id/QwoDgRT
+	 E6jCXPpXvhPc/FTc+WSn7VjlKtZsiSXoFUR90OSWMAKauLVBCKbr1I0/uPJ/zqlBOPhkj
+	 M3MHCG4jKV1sVCD+XMl8xy3HHFMQtjJUIe2fp/WPlx0hW47el9akzNXZ49bdEtGW/Ph37
+	 g3cD1kVQGbm0nivlwxZnEXVIHhSblRAVETFK8tR6ZwGdcRcAxBWS4QTKY6Pzd8IamKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914056;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=19nmua7a4OfOlWFKvsAohIDpH/KxIhpbk6exXibNgzs=;
-	b=KEJPo32+KDdz1dmvzc+UBgPVQAlhOD1rl+P8IeZeCeSGHB+/KfNK4PBtZ/y/BXp5R5Cl
-	 XTiHKm/vl0Rv+OSXohu56g3CX9hj0xx23SabEEHrFAYfIzoTnxvRiy8RRQhl5osgDxrGX
-	 7OAq9C0phEbd4rMuXJcWPcI4uBqAfD61rPNCBx3O2R64De3S/ERszbG4lpW3HObnyMLDv
-	 uxRachn2FQ2FqzWL4c01DbjjwQj2CzrfaBhr4xTG0KIbhVrTw6ftA71wU67rSZke/sr63
-	 IJsASlIpsFozv76znmoXP4Eq6e+95FFYYQHIpvvaVyX9y2fwmE+uvTD8TFytx2k+w6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914057;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nJChafmnsT+Uhes8RWicesFFjXS8HuqEG9ZU8n3ikDE=;
+	b=wDGHP40aEFqJfyel0dpkivsQ7K1rkiP1el3jUeUboxsEfasTPohtP304tiHAXnUF8HqD
+	 QDkFDiwEQxmrOAzq0Rq6GWKzS4vWgBn5fVNamGSzpUWa9yW+FKY6L5ccLqlQnlUkX4b0l
+	 x0ue4n0jjjFxT1yDkFlgslx41ZlkMIdtN3FRR+YuxfkzoCXDNL69Pq3jKGZ/DxhHGmp8h
+	 1516bDLKDjFwRWSx7dHIAsGUD/0X8ZO4IBJc+o+aS2p+Ta3kTv8yagkhaxPDWU1+B3YIx
+	 GpypAdiHUMQq/0XsDINWrenRMCiDG9eAokk2j63YDB6vNTCDpi8Z2W/xbX3Pj/zamYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtvU2fKX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSqOPjvb;
+	arc=none smtp.remote-ip=74.125.82.65
+Received: from mail-dl1-f65.google.com (mail-dl1-f65.google.com [74.125.82.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829D1606A33F;
-	Thu, 10 Dec 2026 14:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A91606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A91606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtvU2fKX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A03581F00A04;
-	Thu, 10 Dec 2026 14:47:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914056;
-	bh=19nmua7a4OfOlWFKvsAohIDpH/KxIhpbk6exXibNgzs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=CtvU2fKX4I2+YD1/EeTxG1ClFvecKppa3nlJ1xmvXWsb9hhv/OwvGYIs8l7LLKlky
-	 Ye27JRM9pmD5qZvzuTX/8/+hWlkEJi3wxEjcNj3ZSuhlbhFgS/bTH4PUaNjh4rdOFr
-	 YLLqn5/rNPsJ7wRAkJTpweChJh7Hfq228PP7b6ED/rTkImOauWUF/W/d/ckVNT2VIv
-	 zykEN2YKUsfjkXo3AUW2u9jqO/mfZx4faZmCw3v6YRUYHBB4Vwi8ZDf0SZMwD1coRo
-	 u1bmBCP6Rit/UiumEjSXryfuKnsXWXG6X9hAB1oy4Wd3DSYy3bcoI/L+GLOI7vfZ4B
-	 vhVYdKOyHD3UA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Alex Elder <elder@riscstar.com>, radu@rendec.net, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- danielt@kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] irqchip: introduce TC9564 SoC MSIGEN support
-In-Reply-To: <20261209202354.2239914-3-elder@riscstar.com>
-References: <20261209202354.2239914-1-elder@riscstar.com>
- <20261209202354.2239914-3-elder@riscstar.com>
-Date: Thu, 10 Dec 2026 15:47:33 +0100
-Message-ID: <87bj6ti456.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSqOPjvb
+Received: by mail-dl1-f65.google.com with SMTP id a92af1059eb24-1b5cd9b3131so297425c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:47:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796914056; x=1797518856; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nJChafmnsT+Uhes8RWicesFFjXS8HuqEG9ZU8n3ikDE=;
+        b=CSqOPjvb+atMjAtbSBjAB3T0I08R54EPddutZViHYDoURyc6g870Dg7AZb9ECaGMNK
+         X1jRhgAhqoODOr7HHufgChm1n0BpnGEpYzVYjnOAZCSntHzpw2ncLVzpmCwLKN1Pqzht
+         LYOPf22hSSQMo1mjZ4E08Vp8XNv6dX/SB6vi7FvMqhW1oFvdd6RcMY+1Ngpk1rBDh+w+
+         vPOGlSOo+GIa2IrDDXCUpm3W47dDPJRsSFZpX8fcJxU0aOcMxfxCsHR89GJnsi7jdG7X
+         /A7qIKZZawF5p2DlvC6V4Qvp1ShPDXmaf1PXT322b79TjNg01z5RiDJSY82DO9/Dpayl
+         ThBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914056; x=1797518856;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nJChafmnsT+Uhes8RWicesFFjXS8HuqEG9ZU8n3ikDE=;
+        b=2OOFhZq3GtMuO+9LHmzQctDNre6p+sIhmXqguaMtx+Gwoi13Cq3p8PIjGpEnUcVS37
+         4uNVJgBfWzS7ZVOkh4syDWHy+cfKZM2INTgiFq1JMXG3FPiiACR0cvNgnuLWrUhdv85b
+         20ltNwdMzISWkz8EO4ZgF0KFSscTzXpUorLom4sBcNIdyOjxgE7aECy1bLZevhl2fb+7
+         VSIP72kZGyR81kpBGzc/xIKPiJSo009/G2gxvOy4LfnzzqQ9RAqm/NUaxD8Kr0mXGj/x
+         sVssKzjiYJ5YPMEUFI1/nM76c7zRf/BCLnmATk4zTWPnTx6eIbQdJhscbSwKPYuS2/mo
+         ussg==
+X-Forwarded-Encrypted: i=1; AL+hErEL7EU71mCdL2/Y+g2DLQm+673UBqof6AeraEdA3fszWOcYl+gvp1qVSP3AkDnZkhIDLuOhqbYSAhE9yyg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//pJ5W4Gc1HoOg17exVCc01x5IrERQ7KjgdubEmzr5GxL5WjYX
+	L2wQHqLnw2NkpfWoFDapkrXrfi5qVchR1ZH9Dr7Vf863ZVENQp/P4piE
+X-Gm-Gg: AZFdTZe9o6DvWKV9KUD5tLLApa+HiZ55FDY5PedakVvnak3dqS9XJ0WBNT5nGzV1Bxn
+	sLYXbGtwRhhCUEsa7fNfvBq/9zZyM9YjepH47gqitcqsTyq6sK7moXKzQUD83RoPmaUYj9XL6T2
+	vEipaKLpTEY/oBEPTItJAKO7bNna6diEDlahugGgdylU8qBmNW8KuLCXZ8KwvjoZ57EvRIn0J22
+	hbajxMhuCnyA8XQITVTmatrdX6035K2fihbf1KEfiPXcoilmqoCY0wbFhJwGeFbWMJWwd3MjxiP
+	RfJ/xSKcsHDcXUvF6gvYrpOyVEtQr828kLyHIs2FRHEoVfEkA08+8HI6/tSnLvaYph0rFI3NL0t
+	1eeNjeKuZXDXOzX60C+fQtJJ3hbuZYCLDci/jdLhuordVsdHTzopvzZ8yAgyFn6TyKM68/sXdRi
+	757/cBqcbo4G9sXAHcNwdLZ/0y/niKBWvijCZsgM59NBuON8cKp4mm70lAKa0Vvo7mLOSd+MBeJ
+	qbAVpteIhYAYwBXlGTzV4/GG+AOdTHoo4RYlWdzs+cNq+OUFUlL5dB/7qq+6j4q6hYLG59/5Ix+
+	rTc/xQp3k6c/tupFLbq3Rn9XFw==
+X-Received: by 2002:a05:7022:b14a:20b0:1b2:6d4d:9d8a with SMTP id a92af1059eb24-1b606df1d9dmr2397616c88.2.1796914056030;
+        Thu, 10 Dec 2026 06:47:36 -0800 (PST)
+Received: from MS-A2.. ([38.103.200.64])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm17863612c88.14.2026.12.10.06.47.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:47:35 -0800 (PST)
+From: liruijian <li.richking@gmail.com>
+To: akpm@linux-foundation.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] fixp-arith: Keep the 16-bit negative peak in range
+Date: Thu, 10 Dec 2026 22:47:27 +0800
+Message-ID: <20261210144727.1265192-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,293 +97,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09 2026 at 14:23, Alex Elder wrote:
+At -90 degrees fixp_sin32() returns -0x7fffffff. Shifting this
+right by 16 gives -32768, one below the documented lower bound for
+fixp_sin16(). The cosine has the same problem at 180 degrees.
 
-> +static void tc9564_msigen_irq_handler(struct irq_desc *desc)
-> +{
-> +	struct irq_domain *irq_domain = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct irq_chip_generic *gc;
-> +	unsigned long status;
-> +	unsigned long hwirq;
-> +
-> +	gc = irq_get_domain_generic_chip(irq_domain, 0);
-> +
-> +	guard_chained_irq(chip, desc);
-> +
-> +	status = irq_reg_readl(gc, MSIGEN_INT_STS_OFFSET);
-> +	for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
-> +		generic_handle_demux_domain_irq(irq_domain, hwirq);
-> +
-> +	/*
-> +	 * Unmask the MSI vector.  If any interrupts are still asserted
-> +	 * then this will cause the MSI to be regenerated.
-> +	 */
-> +	irq_reg_writel(gc, MSI_MASK_VALUE, MSIGEN_MSI_MASK_CLR_OFFSET);
+Ian Rogers reported that negating this cosine in ff-memless and
+passing it to an s16 parameter reverses the force direction. His
+patch widens the driver's multiply helper. Even with that change,
+fixp_sin16() and fixp_cos16() still return -32768 at their negative
+peaks, outside the range specified in <linux/fixp-arith.h>.
 
-This unmask comment is confusing vs. actual mask()/unmask(). That's more
-an EOI to the MSIGEN hardware, no?
+Limit the shifted sine to -32767 and use the same conversion for
+cosine. This preserves the existing rounding at all other integer
+angles. Cover both negative peaks, positive peaks, zeros and angles
+beside the negative sine peak with KUnit.
 
-> +
-> +static void tc9564_msigen_irq_domain_exit(struct irq_domain *irq_domain)
-> +{
-> +	struct tc9564_msigen *msigen = irq_domain->host_data;
-> +	unsigned int irq = msigen->irq;
-> +
-> +	irq_set_chained_handler_and_data(irq, NULL, NULL);
-> +	synchronize_irq(irq);
+OpenAI Codex helped develop the patch and tests, run the QEMU checks
+and prepare this message. Claude assisted with code review.
 
-This synchronize_irq() is a NOOP and therefore wishful thinking.
-
-  1) chained handlers do not modify IRQD_INPROGRESS
-
-  2) The irq_get_chip_state() callback is only valid for SGI/PPI
-     interrupts but not for LPIs and PCI/MSI interrupts are mapped to
-     LPI.
-
-Aside of that the whole thing is racy as hell. The teardown order is the
-reverse order of setup:
-
-        domain_remove()
-               domain->exit()
-               gc->exit()
-        pci_free_irq_vectors()
-
-Domain exit runs first. It sets the data and the handler to NULL on an
-interrupt, which is still allocated in the PCI device. It has zero
-synchronization mechanism.
-
-Ergo you can run into the following situation:
-
-CPU0                                CPU1
-domain_remove()                     
-  domain->exit()                    interrupt()
-    set_chained_handler()		desc = resolve_desc(irq);
-      lock(desc)			desc->handler(desc)
-      	desc->handler->data = NULL;
-                                          dom = irq_desc_get_handler_data(desc);
-                                          gc = get_gc(dom)
-                                             -> NULL pointer dereference
-
-There is more damage here:
-
-CPU0                                CPU1
-domain_remove()                     
-  domain->exit()                    interrupt()
-    set_chained_handler()		desc = resolve_desc(irq);
-      lock(desc)			desc->handler(desc)
-                                          chip = get_chip(desc);
-      if (!handler)                         chained_enter()
-         mask_ack()                            chip->ack()
-
-which violates the guarantees of the interrupt core code that the low
-level chip callbacks are serialized by desc->lock.
-
-TBH. The whole chained handler thing is a historical design mistake and
-we should have eliminated that long ago. Emphasis on should.
-
-The initial idea was to avoid the overhead of the regular flow handlers
-for low level entry interrupts.
-
-That "overhead" was not really quantified and back in the days when this
-was invented the systems were UP and those handlers were never torn down.
-
-With SMP and modular users this became a "works by chance" mechanism:
-
-  It relies on the assumption that such interrupts cannot be raised
-  again while the handler is running thereby preventing handler
-  concurrency.
-
-  That's not true by design. Depending on the underlying
-  architecture/subarchitecture implementation details the interrupt can
-  be raised on more than one CPU.
-
-  Up to 4.15 x86 supported multi CPU affinities which means that with
-  edge type interrupts (like MSI) the device can raise another interrupt
-  _before_ the first one is handled. If the routing picks a different
-  CPU than the one which handles the first the second CPU will run the
-  handler in parallel. There is a reason why regular handlers have the
-  IRQD_INPROGESS protection.
-
-  So yes, this "works" because of decisions which were made for
-  completely different reasons and that's nothing drivers can rely on.
-
-  Neither does it eliminate the issues I outlined above.
-
-Now let's look at the actual up and down sides of chained handlers:
-
-    UP			DOWN          
-
-    "Faster"		No synchronization
-    			Requires very careful shutdown instead of
-                        relying on the core infrastructure
-                        Prevents runaway interrupt detection
-                        No exposure in /proc/irq/
-                        No affinity control
-                        No statistics in /proc/interrupts
-
-The "Faster" argument is a strawman IMO. It might have made a difference
-back in the days of ARM32 UP systems running with 40MHz, but today and
-especially with your handler?
-
-The spared "overhead" is a mostly uncontended locking of the descriptor
-lock and a couple of sanity checks which are completely in the noise
-compared to the MMIO access over PCIe to read the cause register and the
-final MMIO EOI write. So I doubt you can even measure it.
-
-Sure we could make that chained thing more "robust", but then the
-"Faster" advantage will be even more diminished while many of the other
-down sides still persist.
-
-So something like the incomplete and uncompiled below should just work
-and cure all of the above.
-
-I hacked this up just to see how that works because after thinking about
-this I need to actually look at the other existing instances of modular
-drivers using chained handlers.
-
-Thanks,
-
-        tglx
+Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
+Link: https://lore.kernel.org/all/20261119170443.1513294-1-irogers@google.com/
+Signed-off-by: liruijian <li.richking@gmail.com>
 ---
- drivers/irqchip/irq-tc9564-msigen.c |   79 +++++++++++++++++-------------------
- 1 file changed, 38 insertions(+), 41 deletions(-)
+Tested on next-20261208 with GCC 13.3.0 and QEMU 8.2.2, x86_64 TCG.
+The test-only kernel passed three cases and failed the negative-peak
+case on both assertions. All four cases passed with the fix.
 
---- a/drivers/irqchip/irq-tc9564-msigen.c
-+++ b/drivers/irqchip/irq-tc9564-msigen.c
-@@ -45,8 +45,10 @@
-  * @irq:	IRQ number for MSIGEN
-  */
- struct tc9564_msigen {
--	void __iomem	*ioaddr;
--	unsigned int	irq;
-+	void __iomem		*ioaddr;
-+	struct irq_domain	*irq_domain;
-+	struct pci_dev		*pci_dev;
-+	unsigned int		irq;
- };
+To run the suite from the patched tree with QEMU installed:
+
+  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
+    --kconfig_add CONFIG_RUNTIME_TESTING_MENU=y \
+    --kconfig_add CONFIG_FIXP_ARITH_KUNIT_TEST=y 'fixp-arith'
+
+ include/linux/fixp-arith.h        |  9 ++++--
+ lib/Kconfig.debug                 | 12 ++++++++
+ lib/math/tests/Makefile           |  1 +
+ lib/math/tests/fixp_arith_kunit.c | 46 +++++++++++++++++++++++++++++++
+ 4 files changed, 66 insertions(+), 2 deletions(-)
+ create mode 100644 lib/math/tests/fixp_arith_kunit.c
+
+diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
+index 4d4f4a7d4749..c42087698192 100644
+--- a/include/linux/fixp-arith.h
++++ b/include/linux/fixp-arith.h
+@@ -4,6 +4,7 @@
  
- #ifdef CONFIG_SMP
-@@ -79,44 +81,53 @@ static void tc9564_msigen_irq_chip_exit(
- 	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
- }
- 
--static void tc9564_msigen_irq_handler(struct irq_desc *desc)
-+static irqreturn_t tc9564_msigen_irq_handler(int irq, void *data)
- {
--	struct irq_domain *irq_domain = irq_desc_get_handler_data(desc);
--	struct irq_chip *chip = irq_desc_get_chip(desc);
--	struct irq_chip_generic *gc;
-+	struct tc9564_msigen *msigen = data;
-+	irqreturn_t ret = IRQ_NONE;
- 	unsigned long status;
--	unsigned long hwirq;
- 
--	gc = irq_get_domain_generic_chip(irq_domain, 0);
--
--	guard_chained_irq(chip, desc);
--
--	status = irq_reg_readl(gc, MSIGEN_INT_STS_OFFSET);
--	for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
--		generic_handle_demux_domain_irq(irq_domain, hwirq);
-+	status = readl(msigen->ioaddr + MSIGEN_INT_STS_OFFSET);
-+	// CHECKME: Does !status even need the EOI below?
-+	if (status) {
-+		struct irq_domain *irq_domain = msigen->irq_domain;
-+		unsigned long hwirq;
-+
-+		for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
-+			generic_handle_demux_domain_irq(irq_domain, hwirq);
-+		ret = IRQ_HANDLED;
-+	}
- 
- 	/*
--	 * Unmask the MSI vector.  If any interrupts are still asserted
--	 * then this will cause the MSI to be regenerated.
-+	 * EOI the MSIGEN chip. If any interrupts are still asserted then this
-+	 * will cause the MSI to be regenerated.
- 	 */
--	irq_reg_writel(gc, MSI_MASK_VALUE, MSIGEN_MSI_MASK_CLR_OFFSET);
-+	writel(MSI_MASK_VALUE, msigen->ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
-+	return ret;
- }
- 
- static int tc9564_msigen_irq_domain_init(struct irq_domain *irq_domain)
- {
- 	struct tc9564_msigen *msigen = irq_domain->host_data;
-+	int ret;
- 
--	irq_set_chained_handler_and_data(msigen->irq, tc9564_msigen_irq_handler, irq_domain);
--	return 0;
-+	ret = pci_alloc_irq_vectors(msigen->pci_dev, 1, 1, PCI_IRQ_MSI);
-+	if (ret < 0)
-+		return ret;
-+
-+	msigen->irq = pci_irq_vector(pci_dev, 0);
-+	ret = request_irq(msigen->irq, tc9564_msigen_irq_handler, IRQF_NO_THREAD, msigen);
-+	if (ret < 0)
-+		pci_free_irq_vectors(msigen->pci_dev);
-+	return ret;
- }
- 
- static void tc9564_msigen_irq_domain_exit(struct irq_domain *irq_domain)
- {
- 	struct tc9564_msigen *msigen = irq_domain->host_data;
--	unsigned int irq = msigen->irq;
- 
--	irq_set_chained_handler_and_data(irq, NULL, NULL);
--	synchronize_irq(irq);
-+	free_irq(msigen->irq);
-+	pci_free_irq_vectors(msigen->pci_dev);
- }
+ #include <linux/bug.h>
+ #include <linux/math64.h>
++#include <linux/minmax.h>
  
  /*
-@@ -142,11 +153,6 @@ static struct pci_dev *tc9564_msigen_fin
- 	return ERR_PTR(-ENXIO);
- }
+  * Simplistic fixed-point arithmetics.
+@@ -86,8 +87,12 @@ static inline s32 fixp_sin32(int degrees)
+  * The returned value ranges from -0x7fff to 0x7fff
+  */
  
--static void tc9564_msigen_free_irq_vectors(void *pci_dev)
--{
--	pci_free_irq_vectors(pci_dev);
--}
--
- static int tc9564_msigen_probe(struct platform_device *pdev)
- {
- 	struct irq_domain_chip_generic_info dgc_info = {
-@@ -173,7 +179,6 @@ static int tc9564_msigen_probe(struct pl
- 	struct reset_control *reset;
- 	struct pci_dev *pci_dev;
- 	struct clk *clk;
--	int ret;
+-#define fixp_sin16(v) (fixp_sin32(v) >> 16)
+-#define fixp_cos16(v) (fixp_cos32(v) >> 16)
++static inline s32 fixp_sin16(int degrees)
++{
++	return max(fixp_sin32(degrees) >> 16, -0x7fff);
++}
++
++#define fixp_cos16(v) fixp_sin16((v) + 90)
  
- 	pci_dev = tc9564_msigen_find_pci_dev(dev);
- 	if (IS_ERR(pci_dev))
-@@ -195,21 +200,13 @@ static int tc9564_msigen_probe(struct pl
- 	if (IS_ERR(reset))
- 		return dev_err_probe(dev, PTR_ERR(reset), "failed to get/deassert reset\n");
+ /**
+  * fixp_sin32_rad() - calculates the sin of an angle in radians
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 5db38ce48e83..da1f18cbe9d4 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -3616,6 +3616,18 @@ config INT_LOG_KUNIT_TEST
  
--	ret = pci_alloc_irq_vectors(pci_dev, 1, 1, PCI_IRQ_MSI);
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "failed to alloc irq vector\n");
--
--	ret = devm_add_action_or_reset(dev, tc9564_msigen_free_irq_vectors, pci_dev);
--	if (ret)
--		return ret;
--
--	msigen->irq = pci_irq_vector(pci_dev, 0);
-+	msigen->pci_dev = pci_dev;
-+	msigen->dev = dev;
- 	info.host_data = msigen;
+           If unsure, say N
  
--	irq_domain = devm_irq_domain_instantiate(dev, &info);
--	if (IS_ERR(irq_domain))
--		return dev_err_probe(dev, PTR_ERR(irq_domain),
--				     "failed to instantiate IRQ domain\n");
-+	msigen->irq_domain = devm_irq_domain_instantiate(dev, &info);
-+	if (IS_ERR(msigen->irq_domain))
-+		return dev_err_probe(dev, PTR_ERR(irq_domain), "failed to instantiate IRQ domain\n");
++config FIXP_ARITH_KUNIT_TEST
++	tristate "Fixed-point trigonometry test" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
++	help
++	  Build the KUnit tests for the 16-bit fixed-point sine and
++	  cosine helpers in <linux/fixp-arith.h>. The tests check the
++	  zero crossings and the documented limits at the positive and
++	  negative peaks. They can run without any input device.
++
++	  If unsure, say N.
++
+ config GCD_KUNIT_TEST
+ 	tristate "Greatest common divisor test" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
+diff --git a/lib/math/tests/Makefile b/lib/math/tests/Makefile
+index 85e1ad59f29d..7c6bcd7c0ec0 100644
+--- a/lib/math/tests/Makefile
++++ b/lib/math/tests/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
  
- 	return 0;
- }
++obj-$(CONFIG_FIXP_ARITH_KUNIT_TEST)	+= fixp_arith_kunit.o
+ obj-$(CONFIG_GCD_KUNIT_TEST)		+= gcd_kunit.o
+ obj-$(CONFIG_INT_LOG_KUNIT_TEST)	+= int_log_kunit.o
+ obj-$(CONFIG_INT_POW_KUNIT_TEST)	+= int_pow_kunit.o
+diff --git a/lib/math/tests/fixp_arith_kunit.c b/lib/math/tests/fixp_arith_kunit.c
+new file mode 100644
+index 000000000000..1e5f13e08763
+--- /dev/null
++++ b/lib/math/tests/fixp_arith_kunit.c
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include <kunit/test.h>
++#include <linux/fixp-arith.h>
++
++static void fixp_negative_peak_test(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, fixp_sin16(-90), -32767);
++	KUNIT_EXPECT_EQ(test, fixp_cos16(180), -32767);
++}
++
++static void fixp_positive_peak_test(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, fixp_sin16(90), 32767);
++	KUNIT_EXPECT_EQ(test, fixp_cos16(0), 32767);
++}
++
++static void fixp_zero_test(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, fixp_sin16(180), 0);
++	KUNIT_EXPECT_EQ(test, fixp_cos16(90), 0);
++}
++
++static void fixp_near_peak_test(struct kunit *test)
++{
++	KUNIT_EXPECT_GT(test, fixp_sin16(-91), -32767);
++	KUNIT_EXPECT_GT(test, fixp_sin16(-89), -32767);
++}
++
++static struct kunit_case fixp_arith_cases[] = {
++	KUNIT_CASE(fixp_negative_peak_test),
++	KUNIT_CASE(fixp_positive_peak_test),
++	KUNIT_CASE(fixp_zero_test),
++	KUNIT_CASE(fixp_near_peak_test),
++	{}
++};
++
++static struct kunit_suite fixp_arith_suite = {
++	.name = "fixp-arith",
++	.test_cases = fixp_arith_cases,
++};
++
++kunit_test_suite(fixp_arith_suite);
++
++MODULE_DESCRIPTION("Tests for fixed-point trigonometry");
++MODULE_LICENSE("GPL");
