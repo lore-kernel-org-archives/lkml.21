@@ -1,109 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.56
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796928716;
-	b=W16PZzlvFaxCaj1i3PI27LxCdZ8HKSrmF/WIvr0rtmXh/tgQyp9cfE1/tIt2+kfM7mBN
-	 4GmZaOvws8BJMOkWWoZpuMos8twaC3kJTWMlsyrqM5d23xQ0rvPawNS8rVuc4fbnxPBj/
-	 UVW6eIobAbwDM2nouWgvmsd3/5cmDZZ/t8upvYV4ZQ2N0bOi/Q52judsL5QsQUVoAfbLd
-	 GOZrSOVxCSTIpUf+6PGDUlhs0VIukBBCDovJ1u3TP5zuKGr/41CPnuRO+NLvaD0nnC4UQ
-	 XJ8+CjDnGh02KbsSDs4mvK/lZxByw/3DRyAIMSo5lKjv5RfkRQgDIipSHo0rFpb8ZiA==
+	t=1796928737;
+	b=JYjj3dvy4J0BpEHLBinORPoEHQ0LpHT25Oe1jHrV8RodTlmVrj8zUhbNm342Okekx217
+	 FBTV7sSbSNKZi13nT34GXkvmxjbHK0Xt2KxVoftzjJzu7LAVCun//h5hyq24FGfxP/ikX
+	 vVY9bGHNMd+t0cTInDtP7ZV3bnHXLlYWQ1zPMMY87MMVhEL6JWoOC0184MV7AytQ865Gx
+	 1jixPvyaDX6Dav0cZVmp2SDyFsApNFHRSOTfTQdC4PTRlO4wbd1FRxt9A+499cNk2pB4v
+	 iMRPQAal5sgE512wNrDJMJOUOOtoIbF3tR0PwGMvGawBd/DZqJWoS/m3+KjwwTqpJvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928716;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928737;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KeLAVOberaYQy8ix7R60frjEgq4QlCl2dytMRD7FKdA=;
-	b=Kukf8KwIK7Ju8jFdIGaR//0W2O6cIWDmCtL5/G+oah5HhibyL0junAg065uM0jgnqDwv
-	 kEPEGxsx2e2yxACDsQtnhkFSZqOwahaXzQUzfhp3NLMn6qxrAYnGf74aC17nw8IQR9fHE
-	 c1YlV/j19Cj+jLtGW7CEQb/FwaGRtRVXrTlz13hVf+x4hke7s4ysn9x6unfS1CG1uF0ee
-	 GVW5g/CVRBE3ga+gj32TLJ18XPqinhxyEXSNTqFhkX7DBfMJySkORVQPsKvZirIRAzkID
-	 H3UrblQX86pgCSFCB3PQVwH8eaDxBh11wfzuIrUIIYvKg8nAONYguwvbX3rSEw16NYQ==
+	bh=igyMWVQaE0z9SOf6j/ASgAL7IDkzAOe6HF9eD2C8C7E=;
+	b=VtDnAuevrqu3686VBUto6SGbtR4GNbyiFGIPZBBhhMU4lxxK6+mVWwxmQjN0yKIV/rMi
+	 jZB0rIEW5nS42XkQDB1vl80gUOC1FyMRS0E7W7wvtWa7S11HRyow2YKYOmXdT73ox6A2j
+	 p1VNiKMHjaWZrDaFe188AvCI5z8eB+8Rq/eXSiW4CWW2j+SJpRKDxQG6dc6Hc776ACRDz
+	 ktsPSLj3fe+nBGjzxySb4Er0XRre+znxR90LSYX265l4dJzZ5C4Tjm/ejfpOHgw5fELdf
+	 3BGdyvb8svv2iYF65wsQCFh8dnin0195QB8KJNBFe6VeLyOkCZ+pNN9ffPubGQZGMfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="ztVACIW/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.56
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012056.outbound.protection.outlook.com [52.101.48.56])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=aALRBZNf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.43
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19010043.outbound.protection.outlook.com [52.103.7.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D4A606A31A;
-	Thu, 10 Dec 2026 18:51:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77989606A31A;
+	Thu, 10 Dec 2026 18:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77989606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ztVACIW/
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=aALRBZNf
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H8i2SpwaN2E17IkWIxAMlF2hjhNwODa9yjHjlNgHgPg+ICWRceQesScw1/TVEoH3RVQpwUy8OXd9j4ZH9O2ya+sKKg6X9OMOEQPb6ySBFrYzY8kDj5fUB0Rn+L3IWgy0AUOCPB3VVYAkjW95amv7ObqHn6yP2oIIfDkFfGoxX9p6I2udgJ8tQYq+mAr7wqChdVymYze+cQl1wAzTYGI6bzcnGCVMHwQ3vZ/Tq6Yn9vJMlitKd7ZU73ZR49+UP+0e+tR1Vd+iBdThAwC3Ms5bNdEH/670vBFEBSm5UhIAXOy3N/j5+6WJ6Ynpd790H4j7/MD0NgJncZPD1GNUJkuAZg==
+ b=WcfmMVrnHQbhlGf5lrX61QigtaWxhLinc1pgtkecTefBeG/FF56ygdvETJrg/w3Q8pNZ6jv9eCfGLomF1LneP6ynCzzpXE1jIPax07XrzI21/mmXCfebh2tjPhJvgstx+NCPVXD6efypYFTQtiEWr7lQnL6QsF3RhZbEDpAhbUA57qz3buNYMzDTNAJy2ozHkAqzAZPvjxLNUEp/R4NIC7nmv6uBXTyiiYOrlmKJ1nWRLC3tJIfM0tf7t9Wcln7UYTI3X5/fP6cB42n26a+TzVsipnoCef9etqyZ46QDSKp+BBwkHnYeYxvJCBlAt8m9PK91cQ8Wai/qootcLnB2mw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KeLAVOberaYQy8ix7R60frjEgq4QlCl2dytMRD7FKdA=;
- b=c2PSBNTuAm/ms8DIZVG4cZV0cbZxY3zhrbwwpAxFMNiFpmuLqelVZ9CouAIBC57xd2MB17cMqne82r7soFW9Rt+Va6+/Sfh8b9F7ZhsTQCsMFay2UVbM9xIji+5iFJr11V0w1a6rwzgT8/vjFzO9DvYhUtTzNYg3UFjZ+/2o+StqXkZHdQednmB8H9Xvr5FdUsTul41ObtshAFvN+QPlmdCG6/zvV/dLiQ+LfbiJalBsBTno/hQQXKfdcMz0R1LBngd82OrcMwkEpxK71AQSLtfsVLCepX4grD19MMApPMWdhqFKXn7DgXlZb9kbr9Snqg+ybu+mv68DzRi12/vLow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ bh=igyMWVQaE0z9SOf6j/ASgAL7IDkzAOe6HF9eD2C8C7E=;
+ b=XvFYNsGWvjgncYX/r7zqpkeOE5uogGApFwl2o/0Y63o9hv4pTfSFxwEAcuQtWR3QW4yC5VHD11NW9FMToQJ84VGAZGGYZpMpDfRw7zd4iGtxHWvdPaA7ZzX7BwdrYn/v3wUqCiwvmEFWCymJDvpHcMt5nYYcbfRKWheE66i2wqjpVYkd0dk4sduWHjoBsK79Whg+xRt6YW3WLAyannXyIWzeBDFEgRMZs0Zo+r7VMftjfchclh27ykV/y/hbcHB8+4UnxvEyLP/E2Xm9HKM61oKh5+4dY+dP/rYBt7VaN5OH7p8lV/lMrADQzSleEHxpDZdqKADI/yuNmCK/0tlNow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KeLAVOberaYQy8ix7R60frjEgq4QlCl2dytMRD7FKdA=;
- b=ztVACIW/C8z2NEM1p0T5a9/ojiYlVrt2ylSSKoL+GEPOv850gnGjXJdKVUrr+60NIJrhzFre2xzOfo6asnfH4bfnOVtk9iiiB+VQEHwCLZU/1iQVYyH8uMW/mjZwPlmN7gNPKUjgVpC89Nf08MYKcnFzTCSuMV9Bj76wbOJDxPo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by SN7PR12MB7107.namprd12.prod.outlook.com (2603:10b6:806:2a2::16) with
+ bh=igyMWVQaE0z9SOf6j/ASgAL7IDkzAOe6HF9eD2C8C7E=;
+ b=aALRBZNfDNLuvfcyZupA2JajbVDDUbfSl5QbHMOgpS0tSazlI/ZS6LqVMOi6+7S36zIkNRvZVVPmCDraQDD1l8J/xSkUQuVcUYQ3hxsTa0k5QbGuhe5z2x44RYGU0V3diP1cu9T6Du7jmPetPTTUnCumsLiLsSJS60E9wvzdBsxtFZ66hxYG6yj+6z8b447k1x57SU13NjX/7cHHqQd6qGIGK4+jDTkopyuJuIZ5jA0nrN47qiLXGZmuGLOcQovzls1Yk+IQxgUaUNIXw6UTG3RhmUd6MpBP1th/OmqYlbyQvxp9p0jcU4MhBOsekZKG9esBOw/l96h/F2PJwzp6YA==
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
+ by LVUPR02MB11491.namprd02.prod.outlook.com (2603:10b6:408:39b::18) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 18:51:46 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 18:51:46 +0000
-Message-ID: <b0c18d15-fee0-4d9b-94c7-be7c0c273677@amd.com>
-Date: Thu, 10 Dec 2026 12:51:42 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 07/19] fs/resctrl: Introduce
- resctrl_set_kmode_support() to register supported modes
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
- Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <e56839aa69cb287fb92a814403ac9b88ee35c6f0.1794437052.git.babu.moger@amd.com>
- <1552a999-ed6d-459a-ada4-635dd90dfcad@intel.com>
- <57a546ec-dee0-48a0-9f9e-74bb9c8bd979@amd.com>
- <ce77939e-8606-4050-b5e5-3d00e187c327@intel.com>
+ 2026 18:52:14 +0000
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 18:52:14 +0000
+From: Michael Kelley <mhklinux@outlook.com>
+To: Mukesh R <mrathor@linux.microsoft.com>, "linux-hyperv@vger.kernel.org"
+	<linux-hyperv@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+CC: "haiyangz@microsoft.com" <haiyangz@microsoft.com>, "wei.liu@kernel.org"
+	<wei.liu@kernel.org>, "decui@microsoft.com" <decui@microsoft.com>
+Subject: RE: [PATCH V1] mshv: Do not map mmio in map user memory ioctl
+Thread-Topic: [PATCH V1] mshv: Do not map mmio in map user memory ioctl
+Thread-Index: AQHdh4ZiNq5uQ1R3A0i9IxIRPL3NOLdWnXtQ
+Date: Thu, 10 Dec 2026 18:52:14 +0000
+Message-ID:
+ <MN2PR02MB686394EBF7360D5DFA476FB2D4542@MN2PR02MB6863.namprd02.prod.outlook.com>
+References: <20261209023818.427268-1-mrathor@linux.microsoft.com>
+In-Reply-To: <20261209023818.427268-1-mrathor@linux.microsoft.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <ce77939e-8606-4050-b5e5-3d00e187c327@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SA0PR12CA0020.namprd12.prod.outlook.com
- (2603:10b6:806:6f::25) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|LVUPR02MB11491:EE_
+x-ms-office365-filtering-correlation-id: d3851233-7294-4d91-8664-08df56eeb4e6
+x-ms-exchange-slblob-mailprops:
+ 02NmSoc12Dcj/mAxI/NGvzdUkjNASRo/vUaNmTVQ6Kia9GTYv1VfLZIc5B36qLWo8JlKw9DziXkPFiP1cWcj9KzShYYYGFkGQXI4nIFVXBD3NGkR1yNcXYtYhzDmgejPHEEC2skysSnd/lzjlOXvQJ19svklzI9DHXv0mQXv9UGYIs+2gdH3f1tWaZIaUs2wgMEFpObrZdhD8+t1+uMGLcHmRumlXtqrbWBRTEOGE8FXNEG8VbtOx1tMo0TNzVGaMiVlRpXXuvqIgjmwAzEsipFPyUukiaCPKuVCtJLtZFBHnX/SqZBMj+B+6vxo+YtJ5lEzNA6Q8NbJgPiC+pZWVkSEGL9EeoFkqrrv0IvDkmDSa80KyEk8+OkP3Jd/Q9p/04op7EDBjOmIsNd9EfeG/kc3NPhcexZ+v2nXFSGgVHpPcmG2tBUSAqvJXVwChF8lCsYh8/zPwiqYrZtVcIwT12iUVZq8chQwkdWVGwxY2sOXYZAeVMMkYwOQGwECUh5J19UJJmvfnjflrZQiPYr9pY/8tPmMvhArdmDYDN2ZLR8+t6A1irGIlnu0z2xJKyr+Kr9LRu7zKvWiyy7Jt1qnA6MOceagT6GTRyoxc94SL+sl3TvZ0ICQdoWEfpQvCazbal6Pt/njLTmgVYTQphhrX0zH7iB2oL/32arRyaEa1wLaXuQwXV1E6wGbep3TwKQQePUaG+I7OdduHRPgPr9KRpqEynJlcPvZADfC9BIGlp+kR7jsIrs7KiuA4h+NI0+o
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|15080799012|24021099003|37011999003|19110799012|31061999003|8060799015|8062599012|25010399006|41001999006|13091999003|51005399006|40105399003|3412199025|102099032|440099028;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?w4XxhNPY5ANJzBa0C13EYT+0Mhs6jOl7axxBTdqzTytPcqrrWWnPia+k2okB?=
+ =?us-ascii?Q?YXMwajmjfk8iCSOsSXLecXb2apasvuX0zLe8GXwYdQ/yIXkdOYAurMC2LTsX?=
+ =?us-ascii?Q?LeoxjPDgqR7bNT/GMPApCDXKD0opUf/VjPvFAVsFhVfdEg7LTR/Gq+/pWu5E?=
+ =?us-ascii?Q?NGKXNq5MawMq9A5q7hAaz5GOhUtNit6hqQ+nGhuMnzYv5jL+iK1JTE7bxAJz?=
+ =?us-ascii?Q?lN55heVbJH7jqTjaFoTnWPBNoVQpyZ/l33uJd2Peufyo49hbU9xA+ysm3QcL?=
+ =?us-ascii?Q?KnnbeT0qsd3PjQFjv1OoYDVBnNUklvTuwi7CTXyAauAJoOuIXYDhEx8q/kBa?=
+ =?us-ascii?Q?5RpCrLkzW7tfIgjzBwAUI/Ovg63JW3BHqy2EXXKX2GBA6u9oZpud7VJg7Plb?=
+ =?us-ascii?Q?GI+8QFYBBZNhLdb+Sdh/r947jF63rQ5qqScapBj/Ek2sJc9ZhyXavw0M0a00?=
+ =?us-ascii?Q?eaUQStCeclVdldiGAG3UuOKdijOJKBznZzHYwpBfv7ku31vxOXiz+lMb7j1S?=
+ =?us-ascii?Q?ZDF4vsbLnItz8UN8jKSln4vDPZ5pmubQrHcmkLTyH+RTtm0elHX7kwqJJgDJ?=
+ =?us-ascii?Q?FnY1YUTEaRNjh1COY5BBn76A8pQ9B3SaVkzYX2Y0H67DTGxs2EUff3aJNa+j?=
+ =?us-ascii?Q?J6WYMRz45SvXi4wN6XgWs4s8RuoGUHCI/1r/3TgsmbQdy+Nyj8sIqQiQFSEK?=
+ =?us-ascii?Q?BBC2DFLfADLjGxKmx567K0YER60VvohEbooUia084+vsij9u4vPeh/2f9wfn?=
+ =?us-ascii?Q?/J15M6odJtbG6MMukyxs+Choz7ZcXJSJeqYEwDNUoKszS0T7FkwokEEyHZYg?=
+ =?us-ascii?Q?BpOPqn9cH2COnYhSiok0tr2c8fvg0pJJqYtkidaXyRiTqwuEtqqEpVJVUjbI?=
+ =?us-ascii?Q?bwBGvBvco07uB7ec9D4cEyke6g662RBNcQVCYE71woDqZTNz7rCRl7Qv3jl2?=
+ =?us-ascii?Q?hl6FqNNhbSnMD8H0CnzPOd+rBzwl0GDU7oQHk1r+FTGEHVhDsiL+wqVLDuRg?=
+ =?us-ascii?Q?PDFDJMevptx01xmdRC6GrLkylm0Mw1vnJ1oAfXkbwAIljDw=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?Dh2iS8bS94DNyc0yBnPKWkV4MmgkgEjoUlkGAF0fXA2kIA3eVjm2sO7CCdUt?=
+ =?us-ascii?Q?F7dR+IopeFSHCfAKEhlYmEVMHlUQopiKqnlXtTngVKJ5FGgSuVn2wiK42Ex9?=
+ =?us-ascii?Q?Hq7f8pFDEZflPOMRZMGmVjfY5b8FzSAakb7av9fbPasRpLWOJ6bUCGGt9y45?=
+ =?us-ascii?Q?/lZjMSBr0OcL4x7+dYkFAIvqBkFC1DEjJR83dUaVwSrcYH+tnLE9I4d0r8g7?=
+ =?us-ascii?Q?7NIQ7WLjcgIkc2B0PyYGbv8FLts85pBrjuaDhzwYake6mnqXzLp5RDgM3k+i?=
+ =?us-ascii?Q?oJYfTlSl4FENVbqlWjtk4a3Pi0xzZ7RYXVbGMlD+yy9l8G0oiz5FlHCTZEOc?=
+ =?us-ascii?Q?kIHEOpes6DGHQkNfpv5HXu2+nBx/q0273o7JS9HC+X/Nu83KaBkHVbQPs5x2?=
+ =?us-ascii?Q?NaCWeaT+vDnsPoWW9NikdmgwuRPUeTioXph1cRrldpTkgmL0T1sBlFygkkWw?=
+ =?us-ascii?Q?h0L8N7Rk2bEvSzo4k8x+aIavB4jLUUurhevMg+yVq1KtIRuzzbmwIP5mnvyi?=
+ =?us-ascii?Q?8QFABJ7Cs9eQy066DERvYuGMGCiZzwkrAsyY64mXhqM+B6UfjmU/XVHX0xxS?=
+ =?us-ascii?Q?d/JJlyD7+9FqRtNwHY0VdhBlQpxfbmuNzRM4zyTJehxP6vvpUVGwWhCgwqBS?=
+ =?us-ascii?Q?c8iFBZwC1XsBXGZO8d0aHOoGotl6GKuszz7sqpxXSD12Wfo0ta7QF065UwAc?=
+ =?us-ascii?Q?LCysHMQtqx5bhiin8LgbcIBOprfemAsdvZ4w0tWDafdZaJB7Wd7nQF7lFYVl?=
+ =?us-ascii?Q?hfDr+Lyo5xbY9Y5Ib7zIAt9czJfPZIRDulQc68d/fR4F6elD0JW1uOlRgibZ?=
+ =?us-ascii?Q?OL2hY/WfT3pueSp8MqgR+j8uMmDzrS3cWcRmLNkcSEiD2CAsXnTX0nwIR/cd?=
+ =?us-ascii?Q?HFAuQReNvJz/OMLFnSbv9nv+a6nL3JVj2K+g2h6YU4Q4y6HD4brA50ZdZMnv?=
+ =?us-ascii?Q?adW7W0AaGPfjsDyI31hB5ejg+UWREXy04xjCaQ6Zsl7GAO5MKLH7xKaz4GVM?=
+ =?us-ascii?Q?KGMCoPxxhdOu32Uxj7kWaCSXCnQoGQujimP68UExvirSq+l6Zzu4nxo0hlMH?=
+ =?us-ascii?Q?PDQTpNsbJAm+PwaXGMmhdcohFkDnQ2+e8d5xSv4GbmNLs68j9j0xFAWv89Ve?=
+ =?us-ascii?Q?1MI3cXhETY6Zi+w7uZf3KNmZgb7vmJFCe8KirZ3EBQ4vb75jcwi+9LiZKDbr?=
+ =?us-ascii?Q?mta14PmsHXNuOoFTz+6Da0jSnbxr5LF39XVIo3WMqTUH+yxiNas/Q2EbQqaa?=
+ =?us-ascii?Q?TE5h7fiurPsdsMjHfStAHqyzRcKSH5ZMzy56IuYgzrmYhnaNZnN489BtHa5+?=
+ =?us-ascii?Q?fexV7eStrMCNDP8TAKgHY0poNCjG5rFSI2EUR35/w6rDY4HyxFaI+QNS/J6r?=
+ =?us-ascii?Q?qF5Y/Y0=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,162 +152,208 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SN7PR12MB7107:EE_
-X-MS-Office365-Filtering-Correlation-Id: 586b1cb8-7586-4b4f-f6d5-08df56eea3c0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261026121527099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|6133799003|4143699003|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	u2tUTGRo5/ORJLAga6nmtrLyNFtdoCg5OSMVLnwohwuetueTySWVVIAmUfZdFJrO9dS0LciW8kOdeJO3yUd2BhvB1hTQCT5I2077pNqap1DOidbRoWWlfhqwgAp/YkvXED1NBgiH51ZLl2vmopoV8FBICKd00pH0YxOpkXnz7V2cefcPF3d6pyWl/tAY0W/Qh1kUOQwT+CA2mGQupYbpJfU+zlEie+m3gWSmv3gQB9sDuIXiynF7leoG7qzksyEa/rUfE4n2GHj9m/14Tzf7EsLZs0atK8ZLYvc6shIwjLgKjeYtePMt732Z/d7ljlLbHCT2nHEtGiUxW5XF2b1LiBOE9XB4xzfBIycb4vFI3Q3tn/ogM68e4EFHoBUNyGT9uY9Yc8IvIkMoFIUCj2zedXcV6u4yHZMbNllOLafsqcQBuokBWvasRMZeRiJzORwSIBStXOxG8rVixQy0o+CUPUc7wIhSiLUqLDsZo3RFBP2kabesMy1WaqcKxFdImYY4g3dg3qPS3WGGBPjN2ANdlpMUlBBxgcXp2hicndNvMCBXGNrFQjXZENsP4ej6S3mL5D88YprbbKrgHmwoLLcGuTWqjra/TdhK+hQ2dyJEX9UxzyMKJPSSw0BvpGBlZ6EyFpjxevHoeBkzj5ljXNe8AC7wGbs7tfVGdxyaAtmRzK8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SGRwQkpWcHY5SXRuY3hneGlzUmZWU2Q1V2ZGL0U3VUhjUk1nTkZtUUtNZzZx?=
- =?utf-8?B?cFVsNnZQc2p6R3VDcUZRdlVmVjVzbzVSb200Tk5hb0pNV0FlMitjcTllMGFa?=
- =?utf-8?B?VjRoYmJ4SVZRRFI1ai9NeExkNnhVOFMrRzhPQ3EwUGttTzMrT09TMFVmeEZE?=
- =?utf-8?B?QnlpWmRuN3JWVWo2ckV5YWpMWlNmUTVtc3NHT2tuaFRLUjNRVHFSK1RVQm5q?=
- =?utf-8?B?OFBnT2Y1VGtJdTEzKzlycW15MjZPRmkwdHE0ZFhySmhnWVc2MEFRdjlHeWtr?=
- =?utf-8?B?aVdaQkx4OUNSVWpmdmNIeEErNFJRVG85K0haTWJjM0VEWlZWWEdlU25EOE8w?=
- =?utf-8?B?dTQwSnEwL1dyRFAwaTNyRHZMb0NSSVVWMzNKQjFZOTEvNHc2Y09hUmFKaGhK?=
- =?utf-8?B?MUxIWmZKSWRpYW9VQ1dXeTJzTFFFL0JINS9BME8vV2NOMTZGaHRhMFBpdjdQ?=
- =?utf-8?B?eHF1b0p4amFGaGxPMlJPRUNhOE9Ha0VWS0VvckdIU201YzNUYmtOWDhqQVNP?=
- =?utf-8?B?R1paMjZIbFptaFhSeCtJZGo0anRQUlI2SkRydzBCc0JXR1luS3N5bUh4RWtw?=
- =?utf-8?B?YWZpTEF3VTlPK3hDbkRuRVVkTi9SQjZkWUFwVUROUmJiNjFMSXlYQ0syS1RP?=
- =?utf-8?B?NDFYMjF4WklHdnhnRU5xNnQwM0dkbHZ4L1R0SkRVUjExQXF3UkQ1VW5QREtO?=
- =?utf-8?B?YjRjaS8xYnpEenk4WFhZUFdnUllhQzUyQXdZZ09HbHRQK3BCeGt0a1cwM2g5?=
- =?utf-8?B?YjdUaml2b2ZmYkhwcHB0dnJpcEUrVzNxR2Z6L0wwKzJ1WVZZZFIycUthM3kx?=
- =?utf-8?B?MkFxdHc4bDJrY1c1UGFxZjdab1ZzVEhYTEd1OUlDd1Vrc01sL0l5by8wWndY?=
- =?utf-8?B?R3U2a3NJMXlpTUhmSTBtVjZMaVZGQjVmRkg1c3F0SEoxSHozU3RmRERkd21O?=
- =?utf-8?B?RWxraWFRTWlWYUxnbkk2L3ZScVNidzFNaUFIUjMzNWsyVnltRlNuNHVFbmhw?=
- =?utf-8?B?WmxkSWFpdFN1aDYxRE1oV09YL201UUdVV3cxNnFVYUhNWHJrMktVendoWUJT?=
- =?utf-8?B?SnV6MnIyRnRYWGh0WnFZc2lVS09sckNCRFlESzlqTkpXaERuUEwrYzFsSVVE?=
- =?utf-8?B?d3E4OTZNSTE2YkdIZjRrVWNvQ3FqN1hHb1JYR1ZLdVMxaXlmV0hhUHhLOXpF?=
- =?utf-8?B?enFFcktpWGRudmdNT2FjUWFBMDNiV1A4OXd5NjF4OWxLM2psVHlReFkrR3Ew?=
- =?utf-8?B?U1dpL0d6TnJ1b2h5dFIxc2Z1WHRpQ3E4ZHBHT0FmRmdZNU1zbnN0bFlYU3pZ?=
- =?utf-8?B?U2ZaUjd5aGJ6aGJQQTVjRWgwSUY5ZHZzNjg3SWVFaUxZVHhDMWFsRXl1SjFh?=
- =?utf-8?B?V2pObmt4OVIzM3puaGtXTUR4VlpmaHZYMk9Na1RHNVRFTk1PNCtWbnFhM1Rm?=
- =?utf-8?B?UzI1NU1rbmZlelViMjExQ1ExaWdLdUp3M05zT1JWUnhvTnFhZWpyamgxZVBH?=
- =?utf-8?B?UzJIejZ3VDVBQXhjQmRlczFrZlQvOEJDVy94eFpReFd1Rkw4dVpiU2VHbTRa?=
- =?utf-8?B?UDY4VnFvM2lycXJkOU8vcUhMbjNNTVI5QmlmMkUweTRUMGloZ3lHVGNwMSto?=
- =?utf-8?B?YUlkK2dJSW54MWJoYUZ3RWxaT2F4VndraTlDZEdKc1dnMS85Vm8yTlh4dmRQ?=
- =?utf-8?B?cnB0QzdoOFM1Rkh3UEhDYmJwWGpiZEFHcWdnNzZOSFdlaG1MQUVqUUVsU3hQ?=
- =?utf-8?B?REdwVnpZbTFWZ0FBcFFBSFU0NXZISDJsb0Q4a211RndHRHBLK2piZ21tS3VE?=
- =?utf-8?B?VkV1VzVPRm1MeFhIajI1T0ZBZERETFp0Q2JRN1NNN282Uk4xZ2VQVkZUcG4v?=
- =?utf-8?B?OXRrVkN5VHRERWRNejMxdGdTOER1bVJtdzViNVR2eUhtN3ZpOXhyNDRXTU40?=
- =?utf-8?B?Rkw0T1ptWlZ1bW5zemQwck5kZUN6Y1Bxbk4vZ0prb0tMY1RQVit3UFM1eWJ2?=
- =?utf-8?B?aEhDcmJEaUlrMVdjTlFCRXNsczM5Qmw2QWVmR0hRdnl2aXd0L1lhcnRQL3Rr?=
- =?utf-8?B?ZG1tcWxmUFg3eGpGeTJRc0Q0TFlBK25abkFUd2lyYmZFZ1UxeStGY2dSVlN3?=
- =?utf-8?B?MmlXZWZ1M1BkNXUzOS9nYkI1TXROM1FQejJVVjNCa0h5TXprNUpGRUF2WE1Q?=
- =?utf-8?B?N0x1R2dILzFkS2FWZERnMys0dVpkbmdLZXhKQnFXcEQyTVVmVFA5S1EwVHdC?=
- =?utf-8?B?c3ZNVjBjc0hPclhLcyszblR3a2NYem9lK2pEOHpDN0N1N1J4U2NDc1g3VWs2?=
- =?utf-8?Q?S7CCXfMsAD5SxI0yoR?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 586b1cb8-7586-4b4f-f6d5-08df56eea3c0
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 18:51:46.1661
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: d3851233-7294-4d91-8664-08df56eeb4e6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 18:52:14.6537
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VkdKwzKoXp7fzD8vESrYZrOAeXg0FqpMnuWseFBv9KyICJeOPSXDHcMRsqHsa6J0
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7107
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVUPR02MB11491
 
-Hi Reinette,
+From: Mukesh R <mrathor@linux.microsoft.com> Sent: Tuesday, December 8, 202=
+6 6:38 PM
+>=20
+> Currently, mshv_map_user_memory() snoops into vma to get the mmio pfn
+> via vm_pgoff. This is not ok as no driver is allowed to snoop into the
+> vm_pgoff outside VFIO, and moreover, VFIO doesn't store the pfn there
+> anymore. So, if a malicous VMM calls this ioctl after somehow mapping
+> the PCI bars, system will crash. This code accidentally got checked in
+> during the big initial checkin. Remove it. Upcoming patches to add pci
+> passthru support on mshv using iommufd will add support for mmio mappings
+> on demand, so leave the create region logic in place.
+>=20
+> Fixes: 621191d709b1 ("Drivers: hv: Introduce mshv_root module to expose /=
+dev/mshv to VMMs")
+> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
 
-On 12/8/2026 11:28 AM, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 12/4/26 10:18 AM, Moger, Babu wrote:
->> Hi Reinette,
->>
->> On 12/1/2026 10:52 PM, Reinette Chatre wrote:
->>> Hi Babu,
->>>
->>> On 11/11/26 2:44 PM, Babu Moger wrote:
->>>> Architectures may support different kernel modes that need to be exposed to
->>>> user space via resctrl filesystem.
->>>>
->>>> Initialize the resctrl_kmode data structure and add
->>>
->>> Could this please motivate why it is initialized with the particular values?
->>> On its own it is a contradiction since this simultaneously state that it allows
->>> an architecture to register supported modes but then proceeds to hardcode a
->>> supported mode. Apart from the supported mode there is also the other hardcoded
->>> values without any explanation.
->>
->> How about?
->>
->> fs/resctrl: Introduce resctrl_set_kmode_support() to register supported modes
->>
->> Architectures may support different kernel modes that need to be exposed to user space via resctrl filesystem.
->>
->> Introduce the resctrl_kmode data structure that tracks the supported kernel modes and the configuration of the active mode, and add
-> 
-> Unless some more changes are planned I believe "Introduce the resctrl_kmode data structure.."
-> is what the previous patch does?
+Sashiko seems to have a valid point about unhandled GPA intercepts.
+Other than that,
 
-Yes. That was previous patch.
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
 
-> 
->> resctrl_set_kmode_support() to allow an architecture to register the modes it supports.
->>
->> resctrl_kmode is statically initialized with the state resctrl starts with before any architecture registers support:
-> 
-> Needs imperative.
+> ---
+>=20
+> V1:
+>  - Reword commit log message, and add Fixes: tag.
+>  - Remove unused mmio_spa parameter from hv_do_map_gpa_hcall()
+>  - Nit code changes.
+>=20
+>  drivers/hv/mshv_root.h         |  1 -
+>  drivers/hv/mshv_root_hv_call.c | 26 +++-----------------------
+>  drivers/hv/mshv_root_main.c    | 27 ++++++++++-----------------
+>  3 files changed, 13 insertions(+), 41 deletions(-)
+>=20
+> diff --git a/drivers/hv/mshv_root.h b/drivers/hv/mshv_root.h
+> index 1f086dcb7aa1..6a5e7339f804 100644
+> --- a/drivers/hv/mshv_root.h
+> +++ b/drivers/hv/mshv_root.h
+> @@ -281,7 +281,6 @@ int hv_call_create_partition(u64 flags,
+>  int hv_call_initialize_partition(u64 partition_id);
+>  int hv_call_finalize_partition(u64 partition_id);
+>  int hv_call_delete_partition(u64 partition_id);
+> -int hv_call_map_mmio_pages(u64 partition_id, u64 gfn, u64 mmio_spa, u64 =
+numpgs);
+>  int hv_call_map_gpa_pages(u64 partition_id, u64 gpa_target, u64 page_cou=
+nt,
+>  			  u32 flags, struct page **pages);
+>  int hv_call_unmap_gpa_pages(u64 partition_id, u64 gpa_target, u64 page_c=
+ount,
+> diff --git a/drivers/hv/mshv_root_hv_call.c b/drivers/hv/mshv_root_hv_cal=
+l.c
+> index e761addda50e..f627011c632b 100644
+> --- a/drivers/hv/mshv_root_hv_call.c
+> +++ b/drivers/hv/mshv_root_hv_call.c
+> @@ -183,7 +183,7 @@ int hv_call_delete_partition(u64 partition_id)
+>=20
+>  /* Ask the hypervisor to map guest ram pages or the guest mmio space */
+>  static int hv_do_map_gpa_hcall(u64 partition_id, u64 gfn, u64 page_struc=
+t_count,
+> -			       u32 flags, struct page **pages, u64 mmio_spa)
+> +			       u32 flags, struct page **pages)
+>  {
+>  	struct hv_input_map_gpa_pages *input_page;
+>  	u64 status, *pfnlist;
+> @@ -191,13 +191,10 @@ static int hv_do_map_gpa_hcall(u64 partition_id, u6=
+4 gfn,
+> u64 page_struct_count,
+>  	int ret =3D 0, done =3D 0;
+>  	u64 page_count =3D page_struct_count;
+>=20
+> -	if (page_count =3D=3D 0 || (pages && mmio_spa))
+> +	if (page_count =3D=3D 0)
+>  		return -EINVAL;
+>=20
+>  	if (flags & HV_MAP_GPA_LARGE_PAGE) {
+> -		if (mmio_spa)
+> -			return -EINVAL;
+> -
+>  		if (!HV_PAGE_COUNT_2M_ALIGNED(page_count))
+>  			return -EINVAL;
+>=20
+> @@ -228,8 +225,6 @@ static int hv_do_map_gpa_hcall(u64 partition_id, u64 =
+gfn, u64
+> page_struct_count,
+>  					break;
+>  				}
+>  				pfnlist[i] =3D page_to_pfn(pages[index]);
+> -			} else {
+> -				pfnlist[i] =3D mmio_spa + done + i;
+>  			}
+>  		if (ret)
+>  			break;
+> @@ -269,22 +264,7 @@ int hv_call_map_gpa_pages(u64 partition_id, u64 gpa_=
+target,
+> u64 page_count,
+>  			  u32 flags, struct page **pages)
+>  {
+>  	return hv_do_map_gpa_hcall(partition_id, gpa_target, page_count,
+> -				   flags, pages, 0);
+> -}
+> -
+> -/* Ask the hypervisor to map guest mmio space */
+> -int hv_call_map_mmio_pages(u64 partition_id, u64 gfn, u64 mmio_spa, u64 =
+numpgs)
+> -{
+> -	int i;
+> -	u32 flags =3D HV_MAP_GPA_READABLE | HV_MAP_GPA_WRITABLE |
+> -		    HV_MAP_GPA_NOT_CACHED;
+> -
+> -	for (i =3D 0; i < numpgs; i++)
+> -		if (page_is_ram(mmio_spa + i))
+> -			return -EINVAL;
+> -
+> -	return hv_do_map_gpa_hcall(partition_id, gfn, numpgs, flags, NULL,
+> -				   mmio_spa);
+> +				   flags, pages);
+>  }
+>=20
+>  int hv_call_unmap_gpa_pages(u64 partition_id, u64 gfn, u64 page_count_4k=
+,
+> diff --git a/drivers/hv/mshv_root_main.c b/drivers/hv/mshv_root_main.c
+> index cc2cfce2aefd..f2ecf8aa9341 100644
+> --- a/drivers/hv/mshv_root_main.c
+> +++ b/drivers/hv/mshv_root_main.c
+> @@ -1345,16 +1345,8 @@ static int mshv_prepare_pinned_region(struct
+> mshv_mem_region *region)
+>  }
+>=20
+>  /*
+> - * This maps two things: guest RAM and for pci passthru mmio space.
+> - *
+> - * mmio:
+> - *  - vfio overloads vm_pgoff to store the mmio start pfn/spa.
+> - *  - Two things need to happen for mapping mmio range:
+> - *	1. mapped in the uaddr so VMM can access it.
+> - *	2. mapped in the hwpt (gfn <-> mmio phys addr) so guest can access it=
+.
+> - *
+> - *   This function takes care of the second. The first one is managed by=
+ vfio,
+> - *   and hence is taken care of via vfio_pci_mmap_fault().
+> + * This is called for both user ram and mmio space. The mmio space is no=
+t
+> + * mapped here, that should happen later during intercept on demand.
+>   */
+>  static long
+>  mshv_map_user_memory(struct mshv_partition *partition,
+> @@ -1363,7 +1355,7 @@ mshv_map_user_memory(struct mshv_partition *partiti=
+on,
+>  	struct mshv_mem_region *region;
+>  	struct vm_area_struct *vma;
+>  	bool is_mmio;
+> -	ulong mmio_pfn;
+> +	size_t vma_sz;
+>  	long ret;
+>=20
+>  	if (mem->flags & BIT(MSHV_SET_MEM_BIT_UNMAP) ||
+> @@ -1372,13 +1364,18 @@ mshv_map_user_memory(struct mshv_partition
+> *partition,
+>=20
+>  	mmap_read_lock(current->mm);
+>  	vma =3D vma_lookup(current->mm, mem->userspace_addr);
+> -	is_mmio =3D vma ? !!(vma->vm_flags & (VM_IO | VM_PFNMAP)) : 0;
+> -	mmio_pfn =3D is_mmio ? vma->vm_pgoff : 0;
+> +	is_mmio =3D vma ? !!(vma->vm_flags & (VM_IO | VM_PFNMAP)) : false;
+> +	if (is_mmio)
+> +		vma_sz =3D vma->vm_end - mem->userspace_addr;
+>  	mmap_read_unlock(current->mm);
+>=20
+>  	if (!vma)
+>  		return -EINVAL;
+>=20
+> +	/* Upon mmio intercept, entire region will be mapped */
+> +	if (is_mmio && mem->size > vma_sz)
+> +		return -EPERM;
+> +
+>  	ret =3D mshv_partition_create_region(partition, mem, &region,
+>  					   is_mmio);
+>  	if (ret)
+> @@ -1400,10 +1397,6 @@ mshv_map_user_memory(struct mshv_partition *partit=
+ion,
+>  					    HV_MAP_GPA_NO_ACCESS, NULL);
+>  		break;
+>  	case MSHV_REGION_TYPE_MMIO:
+> -		ret =3D hv_call_map_mmio_pages(partition->pt_id,
+> -					     region->start_gfn,
+> -					     mmio_pfn,
+> -					     region->nr_pages);
+>  		break;
+>  	}
+>=20
+> --
+> 2.51.2.vfs.0.1
 
-ack.
-
-> 
->>
->> - RESCTRL_INHERIT_USER, where kernel work uses the CLOSID and RMID of the user task, is how every architecture behaves without kernel mode
->> support. It is thus always supported and active until the user selects
->> another mode.
->>
->> - ctrl and mon are the defaults user space sees for the parameters of
->> RESCTRL_GLOBAL_ENABLE_PER_CPU: the CLOSID and RMID of the backing group
->> are assigned to kernel work. They only take effect once that mode is
->> selected.
-> 
-> Please use consistent terminology: selected -> activated.
-
-ack.
-
-> 
->>
->> - rdtgrp is the group that backs RESCTRL_GLOBAL_ENABLE_PER_CPU. It always points to a valid group, the default resource group until the user selects another one.
-> 
-> "until the user selects another one" does not match implementation (it
-> reads as permanent) or terminology (select vs activate).
-> 
-> An example that addresses the comments, please improve:
-> 
->    Architectures may support different kernel modes that need to be exposed
->    to user space via the resctrl filesystem. resctrl needs to track which
->    kernel modes are supported and the configuration of the active mode.
-> 
->    Add the kernel mode configuration and resctrl_set_kmode_support() for an
->    architecture to register the kernel modes it supports. Initialize the
->    configuration to describe a system on which no kernel mode is activated:
-> 
->    - Mark RESCTRL_INHERIT_USER as supported and active. Kernel work using the
->      CLOSID and RMID of the user task is how every system behaves without
->      kernel mode support. This mode needs no registration and is active
->      until user space activates another mode.
-> 
->    - Set the parameters of RESCTRL_GLOBAL_ENABLE_PER_CPU to their defaults:
->      kernel work is assigned the CLOSID and RMID of the backing resource
->      group, and the backing resource group is the default resource group.
->      User space sees these values while the mode is not active, and they are
->      used if the mode is activated without new values. They take effect only
->      after an architecture registers support for the mode and user space activates
->      it. resctrl ignores the default of a parameter that the system does not
->      support.
-> 
-
-Looks good.
-Thank you
-Babu
