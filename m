@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891771;
-	b=IsGL3I9Sqyh16hgEcbGo9ywQ4aRYe1JsQpHf06+mb5DlarNyTeMGiRzFBcJQ5icgkOvW
-	 sNCs6Bw6Z/Jw+3pbb4u5rpPCBuENxdPGdPAwC8mDEUl6vZvU6K5db9JIP7HcS5t5HTXyU
-	 G+1o1DHuJufT0A6c+uq9jfU+9sqJpUYubZaDGe0Yo7WXYFwrBO4OPxi9o6SRFtXttvIcc
-	 NSuGoKIVK4b54iInZR/AmykPNqSG3H60wqdhghB4cyLftIOo15XxmyH39tOqwWqG2D7a/
-	 sLkN9OQwSysSnciMT3b9teTqUzMzJzhpXPA5MQ/gZuV+3rv1E5ZQNDEss5fMV9ASkIQ==
+	t=1796891767;
+	b=04G13TlfnTxv0oFSvN6JC4wbOxAt5iIWAJHzRwAIQEj81Xy/iqn57uWtrtD0trwT5S+W
+	 RpHyG63M1rfZfe9vDz89eqMt2Q7C9OZDzqmErIQrmKu2xc8hz86m/Fu+AxRrAdQIxwbWd
+	 w/hHrU/ctlOoaU7Lvju0JzxdsUvuXF1PTgseZx9yQAExpoLk93oUGUxA33XfCOi/B5CFK
+	 saTDUpWldXUx9FxzmALjOwreZRXLAA8fXJjEE2R7sNM3v+IO106ovNhDgqIi2GzBSTAn6
+	 Rpnuqo8Xb1j5GJ0PIEc+QzO+l6mTHcvqJSHxOL3JUc1BG443xMhjLoHCwcH6fTtP0Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891767;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FMf+QBrYJzR8/F2hXNb9T2eeRgdhQKELE3mm35JI39Y=;
-	b=2ECiX+vHEltCHBho/ghoXdfVaZLMiAVWql20pOPke6ZxzNaMdupbxIfFIiM4/9F3KDdo
-	 goOsEjbujwWdnrDykTCZBQjFmMig5yooaf3N2UdkPPP54IMqRuBvPCovCZM47oxKcn6nv
-	 uqpS6+0G0brkXrwR0/TbyvQ6uO8BQ9LkwPv2OkODzskKETSdC7T6L5F3OHxU1lJKdZuSS
-	 6KIs1IXO4oJXcMMG5hnXvJ9aQ+kl1WYU/Bt7bNq6NXwJ6r9o1Lhbbua2JLmTlOhr7SqGl
-	 J6uGqJkOHT6502YraiX6JUaxJxfC4pbVp8N0tEur5r7P8OX1frDRf6PUY/ZMBOG1aZQ==
+	bh=hV7BdXQRjb4eMzLATyiMBB1Rl96CIQrDUnjxiRk6XvU=;
+	b=D/IhUCnzNoSNg6vMCIHd13RFLROsdGrxNHGzRwzF5KzPMluaePG4aajk0AvR4yd6+nDR
+	 b/PaMGyfpZ2GKMOQniycDN11Bm9EgIZoLX1gEwIqI5KZ6JXwztPajv0y2mF/jq1u18m5J
+	 5lN3L8SyTdnIrQJMA8HGBh17sYWOEPlTUFpyk27Is50eJKaDDtYHVaa1ZZ43VHyb3jkab
+	 z92Cwza7XrEUwB7W4uX5HFAkqwKKpzKmoYpqU6qG4FJ7zhwRuOpW/YDmI23dzfrdGTYZc
+	 Oh3CHtu8x9Ta7iXzhRndnljU9lkotG83AIL9me0NaFmYj5QSaPwPPAl7rnTzY0tysrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sFXRyJs8;
-	arc=none smtp.remote-ip=95.215.58.185
-Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gaNEqFb2;
+	arc=none smtp.remote-ip=95.215.58.169
+Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7338B606A6A5
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7338B606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A9B606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A9B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sFXRyJs8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gaNEqFb2
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CxaWY6YKF5LsW7JPdVQMcyCu8e9gLaWeX/QAQgPNBsw=;
+DKIM-Signature: a=rsa-sha256; bh=0V5K6pqrzWB3wl7Fp+h5Yy49Ak6/VyIOq0GDEif5wwM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891768; v=1; x=1797496568;
- b=sFXRyJs8ZwFu6zQwRD0dkpmJ8v/rpO1JMcGtV0X4uVirLY7Vp+OsnIgo4LQpOINmARdyWcNF
- Zs0y3EeuViJM8Kl2CgcuqmjHiiOOVWprvl1ewVbrXRB5JomupC8kRvZmnBS4s4gxpQUnZHdmFIM
- HBfuYg0oOv76GX0Il6ebqgb0=
+ t=1796891764; v=1; x=1797496564;
+ b=gaNEqFb2dBGG3SWM4EG+0XqbQncdY0PehHR8lbagOGm2/gpXMqg+h1RxTdXpDJO1iavA84sO
+ gYx4mFam57rzi9RbobWGo4hq9xAz3Pj4YxG1GndjgAihcsEivlpdCKgb7I/MIEiAdFk1c0t1q2m
+ 1VeiVpfsaF0UeHJtFDzqHxeg=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f3f9416601b68ed4;
-	Thu, 10 Dec 2026 08:36:08 +0000
-X-Mizu-Trace-ID: f3f9416601b68ed4
+Received: by smtp.migadu.com with ESMTPS id 43ae19903204b19a;
+	Thu, 10 Dec 2026 08:36:04 +0000
+X-Mizu-Trace-ID: 43ae19903204b19a
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 07/18] KVM: arm64: selftests: Add pkvm_host_abi host-interface test
-Date: Thu, 10 Dec 2026 08:35:02 +0000
-Message-ID: <20261210083513.2257593-8-fuad.tabba@linux.dev>
+Subject: [PATCH v3 05/18] KVM: arm64: selftests: Add protected-VM boot trampoline
+Date: Thu, 10 Dec 2026 08:35:00 +0000
+Message-ID: <20261210083513.2257593-6-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,476 +86,158 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KVM rejects the ioctls that would read or change a protected vCPU's
-state, most of them only once the vCPU has run. A protected VM also gets
-only the capabilities and vCPU features pKVM supports.
+From: Will Deacon <will@kernel.org>
 
-Test what the KVM interface allows and rejects for a protected VM,
-before and after the first run, and that its memory is accounted as
-locked until the VM is freed.
+EL2 resets a protected vCPU's registers before its first run, except
+the PC and X0 the host set, so the registers the selftest library sets
+up never reach the guest.
 
+Boot a protected guest through a trampoline that restores them from a
+block X0 points to, enables the MMU and branches to the guest's entry
+point.
+
+Signed-off-by: Will Deacon <will@kernel.org>
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
+Reviewed-by: Joey Gouly <joey.gouly@arm.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_host_abi.c       | 435 ++++++++++++++++++
- 2 files changed, 436 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
+ tools/testing/selftests/kvm/Makefile.kvm      |  1 +
+ .../selftests/kvm/include/arm64/pkvm.h        | 49 ++++++++++++++++
+ .../selftests/kvm/lib/arm64/pvm-entry.S       | 56 +++++++++++++++++++
+ 3 files changed, 106 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index afc79f219d7b0..597fd2a2c5be9 100644
+index 283c59d7649c6..fa6f4ed63b2c9 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -190,6 +190,7 @@ TEST_GEN_PROGS_arm64 += arm64/nv_pre_fault_memory_test
- TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
- TEST_GEN_PROGS_arm64 += arm64/psci_test
- TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_host_abi.c b/tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
+@@ -35,6 +35,7 @@ LIBKVM_arm64 += lib/arm64/gic_v3.c
+ LIBKVM_arm64 += lib/arm64/gic_v3_its.c
+ LIBKVM_arm64 += lib/arm64/handlers.S
+ LIBKVM_arm64 += lib/arm64/processor.c
++LIBKVM_arm64 += lib/arm64/pvm-entry.S
+ LIBKVM_arm64 += lib/arm64/spinlock.c
+ LIBKVM_arm64 += lib/arm64/ucall.c
+ LIBKVM_arm64 += lib/arm64/vgic.c
+diff --git a/tools/testing/selftests/kvm/include/arm64/pkvm.h b/tools/testing/selftests/kvm/include/arm64/pkvm.h
 new file mode 100644
-index 0000000000000..514ecb7254f98
+index 0000000000000..29600342eca13
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
-@@ -0,0 +1,435 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/tools/testing/selftests/kvm/include/arm64/pkvm.h
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * pkvm_host_abi - what the host's KVM interface allows a protected VM.
-+ *
 + * Copyright (C) 2025 Google LLC
-+ * Author: Fuad Tabba <fuad.tabba@linux.dev>
++ * Author: Will Deacon <will@kernel.org>
 + */
 +
-+#include <errno.h>
-+#include <sys/mman.h>
++#ifndef SELFTEST_KVM_ARM64_PKVM_H
++#define SELFTEST_KVM_ARM64_PKVM_H
 +
-+#include <linux/bits.h>
-+#include <linux/psci.h>
++#ifndef __ASSEMBLER__
++/*
++ * Register state the boot trampoline (pvm-entry.S) restores. Only PC and X0
++ * survive to a protected guest's first run, so X0 points at this block.
++ */
++struct pvm_boot_args {
++	u64	jump_tgt;
 +
-+#include "kvm_util.h"
-+#include "pkvm.h"
-+#include "processor.h"
-+#include "test_util.h"
++	u64	regs[8];
++	u64	cpacr_el1;
++	u64	sctlr_el1;
++	u64	tcr_el1;
++	u64	mair_el1;
++	u64	ttbr0_el1;
++	u64	vbar_el1;
 +
-+#define TEST_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define TEST_GPA	BIT_ULL(30)
-+#define TEST_PAGES	16
-+
-+/* Every probe sets PSCI_0_2, so that VCPU_INIT fails only on the feature under test. */
-+#define PVM_INIT_FEATURES	BIT(KVM_ARM_VCPU_PSCI_0_2)
-+
-+#define CAP(c)	{ KVM_CAP_##c, "KVM_CAP_" #c }
-+
-+/* Caps a protected VM has on any pKVM host. */
-+static const struct {
-+	long cap;
-+	const char *name;
-+} allowed_caps[] = {
-+	CAP(ONE_REG),
-+	CAP(ARM_PSCI),
-+	CAP(ARM_PSCI_0_2),
-+	CAP(NR_VCPUS),
-+	CAP(MAX_VCPUS),
-+	CAP(MAX_VCPU_ID),
-+	CAP(ARM_VM_IPA_SIZE),
-+	CAP(MP_STATE),
-+	CAP(VCPU_EVENTS),
-+	CAP(VCPU_ATTRIBUTES),
-+	CAP(IMMEDIATE_EXIT),
-+	CAP(IOEVENTFD),
-+	CAP(IRQFD_RESAMPLE),
-+	CAP(ARM_IRQ_LINE_LAYOUT_2),
++	u64	tpidr_el1;
++	u64	sp_el1;
 +};
-+
-+static u64 test_size;
-+
-+static void guest_finalize(void)
-+{
-+	pkvm_guest_init();
-+	GUEST_DONE();
-+}
-+
-+/* One write per MIN_PAGE_SIZE faults in every page of the test memslot. */
-+static void guest_touch_memory(void)
-+{
-+	volatile u64 *end = (u64 *)(TEST_GPA + test_size);
-+	volatile u64 *p;
-+
-+	pkvm_guest_init();
-+
-+	for (p = (u64 *)TEST_GPA; p < end; p += MIN_PAGE_SIZE / sizeof(*p))
-+		*p = 1;
-+
-+	GUEST_DONE();
-+}
-+
-+static struct kvm_vcpu *create_uninitialized_vcpu(struct kvm_vm **vm_out)
-+{
-+	struct vm_shape shape = VM_SHAPE_DEFAULT;
-+
-+	shape.type = KVM_VM_TYPE_ARM_PROTECTED;
-+	*vm_out = __vm_create(shape, 1, 0);
-+	return __vm_vcpu_add(*vm_out, 0);
-+}
-+
-+/* The errno of KVM_ARM_VCPU_INIT with @features on a protected vCPU, or 0. */
-+static int vcpu_init_errno(u32 features)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int err;
-+
-+	vcpu = create_uninitialized_vcpu(&vm);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= features;
-+
-+	err = __vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init) ? errno : 0;
-+
-+	kvm_vm_free(vm);
-+	return err;
-+}
-+
-+static void assert_feature_accepted(u32 feature, const char *name)
-+{
-+	int err = vcpu_init_errno(PVM_INIT_FEATURES | feature);
-+
-+	TEST_ASSERT(!err, "%s on a protected vCPU: errno %d", name, err);
-+	ksft_test_result_pass("%s accepted at VCPU_INIT\n", name);
-+}
-+
-+static void assert_feature_rejected(u32 feature, const char *name)
-+{
-+	int err = vcpu_init_errno(PVM_INIT_FEATURES | feature);
-+
-+	TEST_ASSERT(err == EINVAL, "%s on a protected vCPU: errno %d", name, err);
-+	ksft_test_result_pass("%s rejected at VCPU_INIT\n", name);
-+}
-+
-+static void test_vcpu_init_conditional_features(void)
-+{
-+	int err = vcpu_init_errno(0);
-+
-+	TEST_ASSERT(err == EINVAL, "no PSCI_0_2 on a protected vCPU: errno %d", err);
-+	assert_feature_accepted(BIT(KVM_ARM_VCPU_PSCI_0_2), "PSCI_0_2");
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_PMU_V3))
-+		assert_feature_rejected(BIT(KVM_ARM_VCPU_PMU_V3), "PMU_V3");
-+	else
-+		ksft_test_result_skip("PMU_V3 rejected at VCPU_INIT: PMUv3 unavailable\n");
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_SVE))
-+		assert_feature_accepted(BIT(KVM_ARM_VCPU_SVE), "SVE");
-+	else
-+		ksft_test_result_skip("SVE accepted at VCPU_INIT: SVE unavailable\n");
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_PTRAUTH_ADDRESS) && kvm_has_cap(KVM_CAP_ARM_PTRAUTH_GENERIC))
-+		assert_feature_accepted(BIT(KVM_ARM_VCPU_PTRAUTH_ADDRESS) |
-+					BIT(KVM_ARM_VCPU_PTRAUTH_GENERIC), "PtrAuth");
-+	else
-+		ksft_test_result_skip("PtrAuth accepted at VCPU_INIT: PtrAuth unavailable\n");
-+}
-+
-+static void test_vcpu_init_repeated(void)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vcpu = create_uninitialized_vcpu(&vm);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= PVM_INIT_FEATURES;
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+	kvm_vm_free(vm);
-+
-+	ksft_test_result_pass("VCPU_INIT repeated before the first run\n");
-+}
-+
-+static void assert_ext(struct kvm_vm *vm, long ext, bool want_nonzero, const char *name)
-+{
-+	int r = vm_check_cap(vm, ext);
-+
-+	if (want_nonzero)
-+		TEST_ASSERT(r > 0, "%s: expected nonzero, got %d", name, r);
-+	else
-+		TEST_ASSERT(r == 0, "%s: expected 0, got %d", name, r);
-+}
-+
-+static void test_caps(void)
-+{
-+	struct kvm_vm *vm = vm_create_barebones_type(KVM_VM_TYPE_ARM_PROTECTED);
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(allowed_caps); i++) {
-+		assert_ext(vm, allowed_caps[i].cap, true, allowed_caps[i].name);
-+		ksft_test_result_pass("%s allowed\n", allowed_caps[i].name);
-+	}
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_PTRAUTH_ADDRESS) && kvm_has_cap(KVM_CAP_ARM_PTRAUTH_GENERIC)) {
-+		assert_ext(vm, KVM_CAP_ARM_PTRAUTH_ADDRESS, true, "KVM_CAP_ARM_PTRAUTH_ADDRESS");
-+		assert_ext(vm, KVM_CAP_ARM_PTRAUTH_GENERIC, true, "KVM_CAP_ARM_PTRAUTH_GENERIC");
-+		ksft_test_result_pass("KVM_CAP_ARM_PTRAUTH_* allowed\n");
-+	} else {
-+		ksft_test_result_skip("KVM_CAP_ARM_PTRAUTH_* allowed: PtrAuth unavailable\n");
-+	}
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_SVE)) {
-+		assert_ext(vm, KVM_CAP_ARM_SVE, true, "KVM_CAP_ARM_SVE");
-+		ksft_test_result_pass("KVM_CAP_ARM_SVE allowed\n");
-+	} else {
-+		ksft_test_result_skip("KVM_CAP_ARM_SVE allowed: SVE unavailable\n");
-+	}
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_PMU_V3)) {
-+		assert_ext(vm, KVM_CAP_ARM_PMU_V3, false, "KVM_CAP_ARM_PMU_V3");
-+		ksft_test_result_pass("KVM_CAP_ARM_PMU_V3 blocked\n");
-+	} else {
-+		ksft_test_result_skip("KVM_CAP_ARM_PMU_V3 blocked: PMUv3 unavailable\n");
-+	}
-+
-+	assert_ext(vm, KVM_CAP_READONLY_MEM, false, "KVM_CAP_READONLY_MEM");
-+	ksft_test_result_pass("KVM_CAP_READONLY_MEM blocked\n");
-+
-+	assert_ext(vm, KVM_CAP_SET_GUEST_DEBUG, false, "KVM_CAP_SET_GUEST_DEBUG");
-+	ksft_test_result_pass("KVM_CAP_SET_GUEST_DEBUG blocked\n");
-+
-+	assert_ext(vm, KVM_CAP_ARM_INJECT_EXT_DABT, false, "KVM_CAP_ARM_INJECT_EXT_DABT");
-+	ksft_test_result_pass("KVM_CAP_ARM_INJECT_EXT_DABT blocked\n");
-+
-+	assert_ext(vm, KVM_CAP_ARM_MTE, false, "KVM_CAP_ARM_MTE");
-+	ksft_test_result_pass("KVM_CAP_ARM_MTE blocked\n");
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* A VM ioctl fails with EINVAL when its capability isn't given to a protected VM. */
-+static void test_vm_ioctls_rejected(void)
-+{
-+	struct kvm_vm *vm = vm_create_barebones_type(KVM_VM_TYPE_ARM_PROTECTED);
-+	struct kvm_arm_counter_offset offset = {};
-+	struct reg_mask_range range = {};
-+	int ret;
-+
-+	ret = __kvm_has_device_attr(vm->fd, KVM_ARM_VM_SMCCC_CTRL, KVM_ARM_VM_SMCCC_FILTER);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL, "SMCCC_CTRL: rc %d errno %d", ret, errno);
-+	ret = __vm_ioctl(vm, KVM_ARM_SET_COUNTER_OFFSET, &offset);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL, "SET_COUNTER_OFFSET: rc %d errno %d", ret, errno);
-+	ret = __vm_ioctl(vm, KVM_ARM_GET_REG_WRITABLE_MASKS, &range);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL, "GET_REG_WRITABLE_MASKS: rc %d errno %d",
-+		    ret, errno);
-+
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("VM ioctls without their capability rejected\n");
-+}
-+
-+/* The host allows every ONE_REG until a protected vCPU's first KVM_RUN. */
-+static void test_one_reg_gate(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u64 val;
-+	int ret;
-+
-+	vm = pkvm_vm_create(1, 0, &vcpu);
-+
-+	/*
-+	 * pkvm_vcpu_setup_boot() snapshots regs[0..7] and SCTLR_EL1 for the
-+	 * trampoline, so write back SCTLR_EL1 unchanged and probe regs[10].
-+	 */
-+	ret = __vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1), &val);
-+	TEST_ASSERT_EQ(ret, 0);
-+	ret = __vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1), val);
-+	TEST_ASSERT_EQ(ret, 0);
-+	ret = __vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc), &val);
-+	TEST_ASSERT_EQ(ret, 0);
-+	ret = __vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.regs[10]), 0x1234);
-+	TEST_ASSERT_EQ(ret, 0);
-+
-+	pkvm_vcpu_setup_boot(vcpu, guest_finalize);
-+	pkvm_run_loop(vcpu, NULL);
-+
-+	ret = __vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1), 0);
-+	TEST_ASSERT(ret == -1 && errno == EPERM, "non-CORE post-run: rc %d errno %d", ret, errno);
-+	ret = __vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1), &val);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "non-CORE get post-run: rc %d errno %d", ret, errno);
-+
-+	ret = __vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc), &val);
-+	TEST_ASSERT(ret == -1 && errno == EPERM, "CORE pc post-run: rc %d errno %d", ret, errno);
-+	ret = __vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.regs[4]), 0);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "CORE regs[4] post-run: rc %d errno %d", ret, errno);
-+	ksft_test_result_pass("ONE_REG gate\n");
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_vcpu_ioctl_gates(void)
-+{
-+	struct kvm_guest_debug dbg = { .control = KVM_GUESTDBG_ENABLE };
-+	struct kvm_vcpu_events events = {};
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	u64 ipa = TEST_GPA;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = pkvm_vm_create(1, 0, &vcpu);
-+
-+	ret = __vcpu_ioctl(vcpu, KVM_SET_GUEST_DEBUG, &dbg);
-+	TEST_ASSERT(ret == -1 && errno == EPERM, "pre-run SET_GUEST_DEBUG: rc %d errno %d",
-+		    ret, errno);
-+	/* EL2 implements PSCI 1.1, so the host can't set an older version. */
-+	ret = __vcpu_set_reg(vcpu, KVM_REG_ARM_PSCI_VERSION, PSCI_VERSION(1, 0));
-+	TEST_ASSERT(ret == -1 && errno == EINVAL, "PSCI_VERSION 1.0: rc %d errno %d", ret, errno);
-+	vcpu_set_reg(vcpu, KVM_REG_ARM_PSCI_VERSION, PSCI_VERSION(1, 1));
-+	ksft_test_result_pass("pre-run: SET_GUEST_DEBUG refused, PSCI_VERSION 1.1 at least\n");
-+
-+	pkvm_vcpu_setup_boot(vcpu, guest_finalize);
-+	pkvm_run_loop(vcpu, NULL);
-+
-+	ret = __vcpu_ioctl(vcpu, KVM_SET_GUEST_DEBUG, &dbg);
-+	TEST_ASSERT(ret == -1 && errno == EPERM, "post-run SET_GUEST_DEBUG: rc %d errno %d",
-+		    ret, errno);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= PVM_INIT_FEATURES;
-+	ret = __vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+	TEST_ASSERT(ret == -1 && errno == EPERM, "post-run VCPU_INIT: rc %d errno %d", ret, errno);
-+
-+	events.exception.ext_dabt_pending = 1;
-+	ret = __vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+	TEST_ASSERT(ret == -1 && errno == EPERM, "ext_dabt_pending: rc %d errno %d", ret, errno);
-+	events.exception.ext_dabt_pending = 0;
-+	events.exception.serror_pending = 1;
-+	vcpu_events_set(vcpu, &events);
-+	memset(&events, 0, sizeof(events));
-+	vcpu_events_get(vcpu, &events);
-+	TEST_ASSERT(events.exception.serror_pending, "post-run SError not read back");
-+
-+	ret = __vcpu_has_device_attr(vcpu, KVM_ARM_VCPU_PVTIME_CTRL, KVM_ARM_VCPU_PVTIME_IPA);
-+	TEST_ASSERT(ret == -1 && errno == ENXIO, "HAS PVTIME_IPA: rc %d errno %d", ret, errno);
-+	ret = __vcpu_device_attr_get(vcpu, KVM_ARM_VCPU_PVTIME_CTRL, KVM_ARM_VCPU_PVTIME_IPA, &ipa);
-+	TEST_ASSERT(ret == -1 && errno == ENXIO, "GET PVTIME_IPA: rc %d errno %d", ret, errno);
-+	ret = __vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PVTIME_CTRL, KVM_ARM_VCPU_PVTIME_IPA, &ipa);
-+	TEST_ASSERT(ret == -1 && errno == ENXIO, "SET PVTIME_IPA: rc %d errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("post-run: debug, VCPU_INIT, abort injection and PVTIME refused\n");
-+}
-+
-+/* GET_REG_LIST is gated on VCPU_INIT and SVE finalization. */
-+static void test_get_reg_list_gate(void)
-+{
-+	struct kvm_reg_list reg_list = { .n = 0 };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vcpu = create_uninitialized_vcpu(&vm);
-+	ret = __vcpu_ioctl(vcpu, KVM_GET_REG_LIST, &reg_list);
-+	TEST_ASSERT(ret == -1 && errno == ENOEXEC, "uninitialized: rc %d errno %d", ret, errno);
-+	kvm_vm_free(vm);
-+
-+	vm = pkvm_vm_create(1, 0, &vcpu);
-+	free(vcpu_get_reg_list(vcpu));
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("GET_REG_LIST gate\n");
-+
-+	if (kvm_has_cap(KVM_CAP_ARM_SVE)) {
-+		vm = pkvm_vm_create(1, BIT(KVM_ARM_VCPU_SVE), &vcpu);
-+		ret = __vcpu_ioctl(vcpu, KVM_GET_REG_LIST, &reg_list);
-+		TEST_ASSERT(ret == -1 && errno == EPERM,
-+			    "SVE not finalized: rc %d errno %d", ret, errno);
-+		kvm_vm_free(vm);
-+		ksft_test_result_pass("GET_REG_LIST on an unfinalized SVE vCPU\n");
-+	} else {
-+		ksft_test_result_skip("GET_REG_LIST on an unfinalized SVE vCPU: SVE unavailable\n");
-+	}
-+}
-+
-+static void test_memslot_flags_rejected(void)
-+{
-+	size_t size = getpagesize();
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	void *hva;
-+	int ret;
-+
-+	vm = pkvm_vm_create(1, 0, &vcpu);
-+
-+	hva = kvm_mmap(size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1);
-+
-+	ret = __vm_set_user_memory_region2(vm, TEST_MEMSLOT, KVM_MEM_READONLY, TEST_GPA,
-+					   size, hva, -1, 0);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "read-only memslot on a protected VM: rc %d errno %d", ret, errno);
-+	ksft_test_result_pass("read-only memslot rejected at creation\n");
-+
-+	ret = __vm_set_user_memory_region2(vm, TEST_MEMSLOT, KVM_MEM_LOG_DIRTY_PAGES, TEST_GPA,
-+					   size, hva, -1, 0);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "dirty-logging memslot on a protected VM: rc %d errno %d", ret, errno);
-+
-+	vm_set_user_memory_region2(vm, TEST_MEMSLOT, 0, TEST_GPA, size, hva, -1, 0);
-+	ret = __vm_set_user_memory_region2(vm, TEST_MEMSLOT, KVM_MEM_LOG_DIRTY_PAGES, TEST_GPA,
-+					   size, hva, -1, 0);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "dirty logging enabled on a protected VM: rc %d errno %d", ret, errno);
-+	ksft_test_result_pass("dirty logging rejected at creation and when enabled\n");
-+
-+	kvm_munmap(hva, size);
-+	kvm_vm_free(vm);
-+}
-+
-+/* The host pins and accounts a protected VM's memory until the VM is freed. */
-+static void test_memory_locked(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	size_t locked;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_touch_memory);
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA, TEST_MEMSLOT,
-+				    TEST_PAGES, 0);
-+	virt_map(vm, TEST_GPA, TEST_GPA, TEST_PAGES);
-+	write_guest_global(vm, test_size, TEST_PAGES * vm->page_size);
-+
-+	pkvm_run_loop(vcpu, NULL);
-+	locked = pkvm_host_locked_vm();
-+	/* The guest has also shared the ucall pool. */
-+	TEST_ASSERT(locked > (TEST_PAGES + ucall_nr_pages_required(vm->page_size)) * vm->page_size,
-+		    "guest memory not locked while the VM is alive: %zu bytes", locked);
-+
-+	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("memory locked while running\n");
-+}
-+
-+int main(void)
-+{
-+	TEST_REQUIRE(pkvm_supported());
-+
-+	ksft_print_header();
-+	ksft_set_plan(ARRAY_SIZE(allowed_caps) + 22);
-+
-+	assert_feature_rejected(BIT(KVM_ARM_VCPU_EL1_32BIT), "EL1_32BIT");
-+	test_vcpu_init_conditional_features();
-+	test_vcpu_init_repeated();
-+	test_caps();
-+	test_vm_ioctls_rejected();
-+	test_one_reg_gate();
-+	test_vcpu_ioctl_gates();
-+	test_get_reg_list_gate();
-+	test_memslot_flags_rejected();
-+	test_memory_locked();
-+
-+	ksft_finished();
-+}
++#endif
++
++#define PVM_BOOT_ARGS_OFF_JUMP_TGT	0
++#define PVM_BOOT_ARGS_OFF_X0		(PVM_BOOT_ARGS_OFF_JUMP_TGT + 8)
++#define PVM_BOOT_ARGS_OFF_X1		(PVM_BOOT_ARGS_OFF_X0 + 8)
++#define PVM_BOOT_ARGS_OFF_X2		(PVM_BOOT_ARGS_OFF_X1 + 8)
++#define PVM_BOOT_ARGS_OFF_X3		(PVM_BOOT_ARGS_OFF_X2 + 8)
++#define PVM_BOOT_ARGS_OFF_X4		(PVM_BOOT_ARGS_OFF_X3 + 8)
++#define PVM_BOOT_ARGS_OFF_X5		(PVM_BOOT_ARGS_OFF_X4 + 8)
++#define PVM_BOOT_ARGS_OFF_X6		(PVM_BOOT_ARGS_OFF_X5 + 8)
++#define PVM_BOOT_ARGS_OFF_X7		(PVM_BOOT_ARGS_OFF_X6 + 8)
++#define PVM_BOOT_ARGS_OFF_CPACR_EL1	(PVM_BOOT_ARGS_OFF_X7 + 8)
++#define PVM_BOOT_ARGS_OFF_SCTLR_EL1	(PVM_BOOT_ARGS_OFF_CPACR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_TCR_EL1	(PVM_BOOT_ARGS_OFF_SCTLR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_MAIR_EL1	(PVM_BOOT_ARGS_OFF_TCR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_TTBR0_EL1	(PVM_BOOT_ARGS_OFF_MAIR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_VBAR_EL1	(PVM_BOOT_ARGS_OFF_TTBR0_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_TPIDR_EL1	(PVM_BOOT_ARGS_OFF_VBAR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_SP_EL1	(PVM_BOOT_ARGS_OFF_TPIDR_EL1 + 8)
++
++#endif /* SELFTEST_KVM_ARM64_PKVM_H */
+diff --git a/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S b/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+new file mode 100644
+index 0000000000000..3785296fc0e4d
+--- /dev/null
++++ b/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+@@ -0,0 +1,56 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025 Google LLC
++ * Author: Will Deacon <will@kernel.org>
++ */
++
++#include "pkvm.h"
++
++	.text
++	.balign 16
++	.globl	pvm_entry_start
++pvm_entry_start:
++	mov	x30, x0
++
++	ldr	x0, [x30, #PVM_BOOT_ARGS_OFF_X0]
++	ldr	x1, [x30, #PVM_BOOT_ARGS_OFF_X1]
++	ldr	x2, [x30, #PVM_BOOT_ARGS_OFF_X2]
++	ldr	x3, [x30, #PVM_BOOT_ARGS_OFF_X3]
++	ldr	x4, [x30, #PVM_BOOT_ARGS_OFF_X4]
++	ldr	x5, [x30, #PVM_BOOT_ARGS_OFF_X5]
++	ldr	x6, [x30, #PVM_BOOT_ARGS_OFF_X6]
++	ldr	x7, [x30, #PVM_BOOT_ARGS_OFF_X7]
++
++	ldr	x8, [x30, #PVM_BOOT_ARGS_OFF_JUMP_TGT]
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_CPACR_EL1]
++	msr	cpacr_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TCR_EL1]
++	msr	tcr_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_MAIR_EL1]
++	msr	mair_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TTBR0_EL1]
++	msr	ttbr0_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_VBAR_EL1]
++	msr	vbar_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TPIDR_EL1]
++	msr	tpidr_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_SP_EL1]
++	mov	sp, x9
++
++	tlbi	vmalle1
++	dsb	nsh
++	isb
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_SCTLR_EL1]
++	msr	sctlr_el1, x9
++	isb
++
++	br	x8
++	.globl	pvm_entry_end
++pvm_entry_end:
 -- 
 2.47.3
 
