@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871131;
-	b=dPEcAUIByu2KmGsF/Sl0mHEkSOPgngKFQO9srA4ISy0KXvIX2nu/XwmKAeZ0EZY6ji8X
-	 iEndHZKLpMJwrcHNZsWFBvr47mtW2oeo13ZWojty0sUhtGi+9X9ujsdlrU79wFWRP60yQ
-	 /OwCCR7duzUs6wPChGcecfVDLiDPDx+FfOIsyw2ZX9X/8WsIEx/MXuv8z7688ORRzUcia
-	 EJIAtTEGDxZpeVCMjhn16bt2VNP5/wXFqJDUkhxnUxI7W+uf3rsSKxVzKVGwF/Fjv5wOO
-	 IHc6acGVasagz8n60tfjbr5cPChrPJs9W6J7jclLuXBeQIv4fda9HghhSVyhKG1BIfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
-	b=vOP4Dep21eiUYYvdO1wRmHj1QBNVw+eddDrwXbHQK9kV3fIub299rmfeixceu4A6lkj4
-	 pV2FHeS7qvFE/xVqEKAW0c54PgoFedYLS0DTkOhAM8psuC0zbP++UjZDiNRrgcjIopMbt
-	 zyUlw3VgwHl6W6Q9zyU6Sp2krinv52Jv0YaRsMnO8jZ0p2wgB43FNPTbOL/Qz8oBPyHrJ
-	 BcYFbH+PqbGHdswiobNp1qRR17UC60X2dn8XXSC5PZYT0TfXZ9eoDDtTsatlrcnkoUTnp
-	 5PyDiXxcle4kC8ne5Ge7/k1/gbpTuYwHfbUd/TmMmQL7urX5Mm/YxdQAKZYx249RmTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kewoKh5U;
-	arc=none smtp.remote-ip=74.125.227.128
-Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796871240;
+	b=DtVafxaS2fGtpUxDqkFGXwwzyUehIcQRWqLVqRRdK6HKuEt4mKRfceic7JInDuklaIeP
+	 5oOR28w4boX8YJF7ysp+R2jD+B9K+TJuixU5AICAaw+sd8sWuQXO2QM5gr5yyhK7SeOh0
+	 1T7CGq0ykrICo/Vjpat0Q58J4Q5RlzHADL0FXnG57TvQfMIbGLOLCIyhtQjvT3MSoItjd
+	 OUhX+szxJSVjG1wzxNuaTCemUfnqRJWnYXcJSyQaYWp+XGkIWVDDnWAixuDCE4h+HKvi6
+	 xCl7s08xIW5BJG5LHmJP41GokXCJae7lYWQQQSbEsVuAJaTnUKOu6K8aW2s38UNkQjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871240;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
+	b=Y9QFKhA+F+CHNU5vbqiTRaLa5Tr/epMa2nbuukI3d5VHjHKBdj/KEY1AxHOzgu3nfOmN
+	 dhesdStlotGowWGs3BMfpk29fthCqVqkMVTh5U8tRPnczfyasXFHACulzmCezc8BjLvOT
+	 rE+3hy21oc7+xZe96/+kyZi97B/TrUtCE3ehPUwmOL1wdD5+SWgmPfpBfUa/SkaLYz/hy
+	 blGCwfGxNpp8KEFG0lVAx4hNP/H0pYZUc1bsExXg/O9Q/wkq06bXRMG/252nk3KnHziSr
+	 a05AeyVt9UMX9UgZNd8VKr4WsI5mWbcXVHo8Gcx7OrBovwofunKB8XTK8akHnHaP1YQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=u+jZT0CI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011014.outbound.protection.outlook.com [52.101.70.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A582C606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A582C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F37606A31A;
+	Thu, 10 Dec 2026 02:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F37606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kewoKh5U
-Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b094d5f1b4so310069a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796871130; x=1797475930; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
-        b=kewoKh5UviC8s61smwQC7W6T3zRBO8ihFnzOmY1aPjD1q9sCc6uGQjFc+lZqdBeBeB
-         hgpKla/gHh2xGm8kbF/G0rHHS+WfydYHxIrjb4NzkBnI5IpPfQsZe0pTV4DoAiz9qxBc
-         BP7vCF/ncVXY6bVbvE5KHvpe130C01jsOsktu8L3Vvq/tOGbKg9rxJaPdWZIzvMH1wFP
-         Eq9F4XvggmrTC4dJJnp5HR4hikS/OAO4eVncnbwX3nhjrJWDEECGoua8aVgAZQNnOA3x
-         Ku3aGHJ3MKVQrR1I1w6myzywiDU6M1O8qJT1yLi8IRWSCcrywq2mgzoWCjYaMaLFe1F+
-         Y10A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796871130; x=1797475930;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8UXmhjzmrSz9c7UGZC3PvW2Va1zzLFwfvXp87xtgrDI=;
-        b=GhN6nURFwgztVraQ2dKZPySUnP/r71RU5GWEm1ugG5SaaaV0Bj1f+TxCDpS13L2cnl
-         wz9+uaqAysPMZ7yUOEiYL7ssbbU7v9ACJEkmxCN6iKxE+OtwIn0g9QPqATotNIk+UnwO
-         KQzHNnVHeZ+bHNjsUZpKQm18Mw5PFqUTUO1/3mNiBkfiLaC0AXQrc2fMjKQ3nNUb/6dX
-         jEV9ZXe16f8j4LIuUcfNg6GauSYkPCaEeeD+/Sf8mi+8BeYFBjtY4L9w+wMQ001LC4iA
-         GnKGNDoZ3uMII6iFvc12HS5ZCMxexC4PFcvaEduJ8CWQ5QD4A3Dem+2ge2cfn7vjZQ/P
-         AWKQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4P3h5XA3XYWM9zxyecXOEOOfjON9Ez/d4ac5xWo3ZXhC0Cwf+ZqwqN7VK6Qi4e6jS2HfYwP+UKj265z4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZonDAvEEz9ohWvHH44CB9tCWYsl+avWueQhPRIezQGnsTT+Qh
-	6LP9eL9Y21RG0aV5oIdtV3oxjE99ZJoMsLE5gVSIMOCF/94CY6nMx1e7
-X-Gm-Gg: AZFdTZdb4oI/nHXdP/i0XJFUbK2+GTOU4mnzjKOmndNJuKnAcSY+FFKN4HQxkxDEXH3
-	OYV5pm8HwHYUKoZ9Vuh3cb5/ITg7rgAtoJ0IoTc42cl4Du6rXICwZnvODHIGganzOo8EjG278pz
-	wfTak/+K7hDNKVikv+/dnyS/Zkkbh9d0oLkzCzHnVnwc5oU8ElEIYBJVTwhX0hYXH5Lun34Gugi
-	mKMmFRKs0AB0sp8SF4p69D3iXYDrL6gVUaiyr+i1CJ8BIoLXY97k+ertH3ZMfYiPSvCbbgsyp/s
-	cS2LyRlcSw4JJv5qum2PtkEXXyjSg89R/9IwAuUsiK6aJ3BpZvTyXj51tRokP80TFe9L99xqIhN
-	1hMBVhTnpX9X5zkYDDBzr0Yd/R6fnYBPRYSEWZSWFQTCOPGiJCeDSt5wc7D5evikqtn5eeTjCzP
-	7E06JEiYNngu3tmyhiuDtN/WqZw+Oqvqt7aRn6J6k3t1FUw1/1280vPJeKXFzzB6030H24+2PpJ
-	Zr9Uw7CKjraDP8aIHa+yAEywCrDgV2CxXk+nX8zxND3fDwiLT1oFDmeU0N7+7UlS8pd/VNzDFXI
-	NKX5tZrx4agMeWrFeAtN7bz5FSugRqL5bfjVlA==
-X-Received: by 2002:a17:90a:d647:b0:3b4:574:3bd6 with SMTP id 98e67ed59e1d1-3b86f396b6dmr5145407a91.66.1796871129924;
-        Wed, 09 Dec 2026 18:52:09 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f9436f2sm666268a91.4.2026.12.09.18.52.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:52:09 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: Bartosz Golaszewski <brgl@kernel.org>,
-	Kent Gibson <warthog618@gmail.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
-Date: Thu, 10 Dec 2026 10:51:31 +0800
-Message-Id: <20261210025131.3401706-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=u+jZT0CI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uD4QiU9q+ZPeNfv+5j72OuDwqB/w758n6GEh2nGFIsWFLxwLwA5l+g1Jwl0L+8r9jZeZFSG84lOr4yrdvthidwseNoljD8HtNYPb90N7D6fFLTpZa6KHjPkKvkTH4NIn0FK1i46WjtvrGhfENriI1tB/JRG3q3QTx188IO3Ds1TTVpvKNtZxVTge11WpPhXxViQai/riflr08rJTIq4P8QCiRpczK4x9tJtv4Vq/NZsNHFiPcELPGVeUpjYHrctBuyjA9zPp51hTzCMSk+Mnih3cU7VL72nzZPAcxTHly1eRko9OUVnMA5ZbppEVa1P0ugXd0Ert9gbcug7EmreKeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
+ b=prGNHkzwqKfMCKqe4J5P/zj5QECQnh6QJx72iy/wv9rs42Lrbho4AG4jHzN63sIv0j6EI1AwJBRa8E2716g4Pcws2kk2rQ1MJsP+OI5bEFIoynmbNkF58d15u4qxl0PiosEi9/UCB6iMbNHCGkBu003Nsea186h1eMF0tpX2V40hX7rFKxbTloGAKyzVYu9WVKz7Mf/bCczIkpjTQzraPl/CShI4Tlih0V488oM1JSNNdi3Vs9D7jQqzaauaxCefZ7iYBTCyoIGdD0ZO6iVN+5z3Y/PvT4uSkgMGVrbx3kzY3lk5YGAdG2MSzl1bmIcFgfmzleJQQL/+8Tcl57TmZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
+ b=u+jZT0CIck3ghyHjfLX32L9uCW8fvnuEuXbjVnThEOqUAh11QnWpKg5LyVKsTz99o6RxZ0OBe8fe+EMpXda43HTDlgIYiG2OzO0dHzOXv1GErv10h4tXZs3+Yll2OeSy5/T8MYu2/vmuL4CY3iFI/VbM5znre9uKG8J59MO72/p+hP3l1zPUR3QuxsmNnBtz17NsKUj7AuAi2bPJaNbfp2eqnc9NVa8YNXMJrePGq/CcAvKpjXhF+16g1Jfy1WxJsQzSaHjHbq6GSB4u3Ss+OUBBCvUNjXdbZMoPu0COyf/1r3uAyMJk5kBd0L0mhbRdTSkTYpmT7rQLsSQQMDE/Fg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA4PR04MB7694.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 02:53:55 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 02:53:55 +0000
+Date: Wed, 9 Dec 2026 20:53:45 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux@yoavmoshe.com
+Subject: Re: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
+ clock source
+Message-ID: <axoUOfm44WEhGAwr@SMW015318>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+ <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+X-ClientProxiedBy: CPH1EPF00000544.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::650) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,49 +105,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB7694:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b142e8df-7269-4ad1-a1ee-7493c81d1808
+request-id: e64868c0-36d2-445d-6899-08df5668d456
+X-MS-Office365-Filtering-Correlation-Id: e64868c0-36d2-445d-6899-08df5668d456
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|1800799024|23010399003|7416014|376014|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	YVjpYhAbhgUQbFNeq1k+w73BiYWchjGQAoFbiZ/7wwodmbPR1KdkCbu19Qjf+sT2jlslJN8ZDgM9gqtVzTZnr+XFDjeza3bYw5AIrA7Lf5XNMy5v5s1iMib0Nk7QAMpB1E1DgdcyM3p9gJsc9xIoz7pliZtcgphrxbbtX0ll1P4ayG29fcpr5kVTWSODhD8xrTdbWr85B/Ok/sX9PApInYsJjzauua/L3L5lFCm6akqYxUaaHbKvwY5GehTxx1LPGImTHiqdhrCMuOSBNx/QhkIAY3YUBqBQAF/Nbd/AKTOyPXHtQjnDsFH8JrUIzciKG4BWj0jXTjpJnb4Onm1MM4W4NjK+lF3q734JU8PmU4tLc2vSSrz1StS0G1zrJJDvP9Sj03wdyCzipuK6hhiMcwrDEbsZO2iPjQxicBajOphQMT6Ja2y6Z17/bR/gI8GDVX6e4I/sE15yePYygJqnccKt0IYPaCC7Z1Q1bvmFL4K0sBwQ/4lvgm6TDzguWlCZAESrFhvipQlSKqhqDmMWgo0zlEzfbMm1GcFENVh0JerW7+kuDFHsG9SZO+YDzLmCMXeUaQs5hi7aH4ylkv3ZhGUpghY9bne7y3kTYeqyjkxHE4sGP6iIlKpE5e+vfVqr3KVxV1+QrEa5ji7boff5Ej5b5KvXksYu32PStVrqIDE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(7416014)(376014)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qYJ6nUoR1sseiE/Sh8ZKVR/ZNX25IvUwZlcPIj4opGnpgKA2HWg/EFaz7YgY?=
+ =?us-ascii?Q?nu4m3YijWI7o4+5v/uvwmm7ssa84kyvaJ426hOO578Uyxx4TvE/a6XM+yuWv?=
+ =?us-ascii?Q?ukIPlNPptI9mIZFJ93K7sryTEPWNXn+u87PIqHHk6HvcsGGb4wZbt7OMNLVQ?=
+ =?us-ascii?Q?Xue61QmE3eig8cY7svpez5X2FWjg0jKrhWQ1D3KYQ4h0siPtNMl7kQ7C7/rS?=
+ =?us-ascii?Q?y3ZiYLcX6cCKXSka4yW/DjAh3iepOskiksguac6xpjVaiewIOHCUIbcF8wx5?=
+ =?us-ascii?Q?kFDWbQFBU3DQFnLcABEcS4IpzigwN3BdCRmIHtSC3c9T/arcoDdJYOI4sRsB?=
+ =?us-ascii?Q?x7yoiOZa8wYZZtRlBZLh7C53cD9yj4ih4G/VenjTNJ5W1j5XjQe8BKeLv4tk?=
+ =?us-ascii?Q?/+I2Aga83OSyXriC5yXUQ2Q94MY0aacvOKS51XRauxXTauvDQuNDXQnoPTl6?=
+ =?us-ascii?Q?EhzRTG6N7zYu5RJ/lYRhXHNUW+dQkFiOKGG09FooiZ6BuXRuhv/F48eN4JN1?=
+ =?us-ascii?Q?jTKDHLTLcO4VDkLVKbR4PzWSfuJssL/lPvULcS3/jpsJBoiRZufeaxOTD+ne?=
+ =?us-ascii?Q?mVlsezu4RQHYZA1ehSuYnPeEDRJYlH0sSYxVh05sJ7mkmZICfASAxll70pdn?=
+ =?us-ascii?Q?pSM+THG78Z60S0yUoEI+cPUZrrP8ljp1ly/PzBFsSjevAoaArPu7HJBodvnZ?=
+ =?us-ascii?Q?p604VY6ZJQ/wSz9gTIZ5JKZBVZO9W0xY4hmSzDo/CBApJfXM0EsK7G7RXKSl?=
+ =?us-ascii?Q?7sLBHwzPIDIYYEsBOatcdPaCm5A/4Pe+vzxwXX76lWAEy0zINACUOM/LlSog?=
+ =?us-ascii?Q?5I2AGYtGHwg4rYT4W05X9ZluQIZbeduEGDt4mXqD9ixhbQikqvdYd5eqyF9F?=
+ =?us-ascii?Q?5+na9mRkY8Au/+JsON8GqPPDo1qaZ/muddG8MmNv7LbNCxmPnNyZWyt/BTNv?=
+ =?us-ascii?Q?luqP+hEaVuNzwTViMLVBkGg9VWVzbFsHsTlRYWKJf8P3eg8KIijZRdOzbAOv?=
+ =?us-ascii?Q?Auz+bOeYVZw/jvvSJbP02vOH84M6tket6rH044hoozG76gYXMH5t8w/gJRcN?=
+ =?us-ascii?Q?d6+Uj01uFnoxvJenmDVpcNmvOkiRkk/3PrJ3XfY5XA+Sin8tCZrxPVtaP7ov?=
+ =?us-ascii?Q?fZD7an53FH2d7BJowylv+ld3mkri21y8TPkCiyYTD+/zgT9DbBt1cdsxjcnN?=
+ =?us-ascii?Q?eB5yeyETP8Kpsb3dhpqRfAlj35ZhieYUnNmh3Ym2bfPquyiRDvRcrh8+MSWv?=
+ =?us-ascii?Q?gy3F1F9Dbcvniy5OFsNFPylDSxz1NF9NgRDyr7XAFmseAo0Ri4EISNijHN35?=
+ =?us-ascii?Q?xpou/ec3UYNQc8xWlqR+fDSqwpqMopIDpwIYlZTxUMhV5LV1OIBogOBThRnT?=
+ =?us-ascii?Q?RhzdYxkVQ8BoZdDWfiCIDldOZUiQ+mNJXvzCL4khCjYwg2+yhYqjZWSw8FOG?=
+ =?us-ascii?Q?If2Au6ZNhUekpKjuY6xfTpvNIVBhftoAx/8Y+glRcLvEynp3ZOQ7JSC1m2is?=
+ =?us-ascii?Q?PzLlSaxC+r5+dv6rBLatzT7VAmYMSSrUCnHjAA9yT81i05Jo22eixvuUg0Ng?=
+ =?us-ascii?Q?ougnOtjiFmtyOFYbsvOdOGO8ssRFj5t8fyh9y4A63QSom10uVA7iasPw0a6g?=
+ =?us-ascii?Q?PAdxNzVTog+SEeo5GvpSCybApBFH1PINiCqZtSRJ4wX0IcY296DkikU26Xjh?=
+ =?us-ascii?Q?YkKljejxHVF20sVITF0ChImoErIF+I/47o80OR8/a/GXwylbwiHL9zR8KfrZ?=
+ =?us-ascii?Q?YVIE3NZX7+8nkh/OgBD/dEBUr/s+/n//fL/bPGVMiHOfrlgrnRAP?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e64868c0-36d2-445d-6899-08df5668d456
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:53:55.1321
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HzUP1Wkcilgq8DWFG0HN52uMdKRm3RgzauDvHWirjb3Pz2XXVl6cWpINR1yqx/ayR/nYV5xO4NegsLgqJ+CQ+64Pc9gHAEhzscjsP1jeFKSwH0wNSvZaX4bG4P8Xser1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7694
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+On Wed, Dec 09, 2026 at 09:53:50PM +0100, Andreas Kemnade wrote:
+> To avoid depending on PLL infrastructure for timekeeping, prepare for
+> using the 32K clock by configuring the clock source accordingly.
+>
+> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> ---
+>  drivers/clocksource/timer-imx-gpt.c | 31 ++++++++++++++++++++++++++-----
+>  1 file changed, 26 insertions(+), 5 deletions(-)
+>
+> diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
+> index 9637bc3551eb3..c0629e87cba5b 100644
+> --- a/drivers/clocksource/timer-imx-gpt.c
+> +++ b/drivers/clocksource/timer-imx-gpt.c
+> @@ -31,6 +31,11 @@ enum imx_gpt_type {
+>  	GPT_TYPE_IMX6DL,	/* i.MX6DL/SX/SL */
+>  };
+>
+> +enum imx_gpt_clksrc {
+> +	GPT_SRC_PER,
+> +	GPT_SRC_32K
+> +};
+> +
+>  /* defines common for all i.MX */
+>  #define MXC_TCTL		0x00
+>  #define MXC_TCTL_TEN		(1 << 0) /* Enable module */
+> @@ -50,8 +55,10 @@ enum imx_gpt_type {
+>
+>  /* MX31, MX35, MX25, MX5, MX6 */
+>  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
+> +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
+>  #define V2_TCTL_CLK_IPG		(1 << 6)
+>  #define V2_TCTL_CLK_PER		(2 << 6)
+> +#define V2_TCTL_CLK_32K		(4 << 6)
+>  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
+>  #define V2_TCTL_FRR		(1 << 9)
+>  #define V2_TCTL_24MEN		(1 << 10)
+> @@ -71,6 +78,7 @@ struct imx_timer {
+>  	struct clk *clk_per;
+>  	struct clk *clk_ipg;
+>  	const struct imx_gpt_data *gpt;
+> +	enum imx_gpt_clksrc clksrc;
+>  	struct clock_event_device ced;
+>  };
+>
+> @@ -272,6 +280,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+>  {
+>  	struct clock_event_device *ced = &imxtm->ced;
+>  	int ret;
+> +	unsigned long rate = clk_get_rate(imxtm->clk_per);
+>
+>  	ced->name = "mxc_timer1";
+>  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
+> @@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+>  	if (ret)
+>  		return ret;
+>
+> -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
+> -					0xff, 0xfffffffe);
+> +	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0xfffffffe);
+>
+>  	return 0;
+>  }
+> @@ -320,14 +328,19 @@ static void imx6dl_gpt_setup_tctl(struct imx_timer *imxtm)
+>  	u32 tctl_val;
+>
+>  	tctl_val = V2_TCTL_FRR | V2_TCTL_WAITEN | MXC_TCTL_TEN;
+> -	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8) {
+> +	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8)  {
+>  		tctl_val |= V2_TCTL_CLK_OSC_DIV8;
+>  		/* 24 / 8 = 3 MHz */
+>  		writel_relaxed(7 << V2_TPRER_PRE24M, imxtm->base + MXC_TPRER);
+>  		tctl_val |= V2_TCTL_24MEN;
+> -	} else {
+> +	} else if (imxtm->clksrc == GPT_SRC_32K)
 
-Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
-user-space in error path") made gpio_desc_to_lineinfo() return an error
-when the GPIO chip guard cannot be acquired, introducing a new error
-path in lineinfo_changed_notify().
+Need { } for "else if" above if have {}
 
-This error path can be reached when a watched line changes state while
-its GPIO chip is being removed. The state-change path may decide to
-emit a notification while the chip is still present, but before
-gpio_desc_to_lineinfo() enters its own SRCU read-side critical section,
-gpiochip_remove() may clear gdev->chip. The newly acquired chip guard
-then observes a NULL chip and gpio_desc_to_lineinfo() returns -ENODEV.
-Driver unbind, hot-unplug, or device-tree overlay removal can create
-this race with line request, release, or configuration changes.
+Frank
 
-At this point lineinfo_changed_notify() drops the file reference and
-returns, but it neither frees the newly allocated notification context
-nor queues the work that normally takes ownership of and frees it.
-
-Free the context before returning to avoid leaking it whenever the race 
-is hit.
-
-Fixes: 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to user-space in error path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
- drivers/gpio/gpiolib-cdev.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index 5d53bfcdf726..1146198415f8 100644
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -2535,6 +2535,7 @@ static int lineinfo_changed_notify(struct notifier_block *nb,
- 	ret = gpio_desc_to_lineinfo(desc, &ctx->chg.info, true);
- 	if (ret) {
- 		fput(fp);
-+		kfree(ctx);
- 		return NOTIFY_DONE;
- 	}
- 
--- 
-2.43.0
+> +		/*
+> +		 * if powered by that always on clock, it is feasible to let
+> +		 * it run in stop mode, too, allowing lower idle states
+> +		 */
+> +		tctl_val |= V2_TCTL_CLK_32K | V2_TCTL_STOPEN;
+> +	else
+>  		tctl_val |= V2_TCTL_CLK_PER;
+> -	}
+>
+>  	writel_relaxed(tctl_val, imxtm->base + MXC_TCTL);
+>  }
+> @@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_node *np,  enum imx_gpt_type t
+>  	if (IS_ERR(imxtm->clk_per))
+>  		imxtm->clk_per = of_clk_get_by_name(np, "per");
+>
+> +	if (!IS_ERR(imxtm->clk_per)) {
+> +		imxtm->clksrc = GPT_SRC_PER;
+> +	} else {
+> +		imxtm->clk_per = of_clk_get_by_name(np, "32k");
+> +		if (!IS_ERR(imxtm->clk_per))
+> +			imxtm->clksrc = GPT_SRC_32K;
+> +	}
+> +
+>  	imxtm->type = type;
+>
+>  	ret = _mxc_timer_init(imxtm);
+>
+> --
+> 2.47.3
+>
+>
