@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921474;
-	b=HCIuoVXcf8LF3XGzMuzUDuBQpA1CDb/xoyOPMW7trwuCBjpfiqiRSMrQnDyJVeJ74NHu
-	 IUdB2yYjZyQvjWXyVsRGzncZyd7sA2fJYLPpYu8880bQBLWqNGHRZsg+H0ZT0SjbE5BUh
-	 gn/iMcsKbx067kGyBWO7JGXqWr7pg9+yySKMO7iurM1w0bXo+ujSa6zLsaST4xtl9OTRR
-	 EdozKzX3dITdZOrZoCadH5DWKQXl+hU1rtV/3J3VPY78doakrDBnEqtNORCsGrtdGsbII
-	 a+FaqiqBXYJ9w6D+yrRCat3knBRZHlo/nEXdnzAbNmiRfC7C3hB0TwsD2buKshd3xgQ==
+	t=1796921497;
+	b=spUn3ImwI42NzDAhjzxq/KgnkdxsP87B+HP0EX6OwDl23nAaM3ykuqN+XShQQL+uxLlu
+	 syKGNX+0breukQzhWkaQ6nONNKjLLxLatLl+sfR9Wg5TnVfO58ttWMUcUedFZGPYjSZDZ
+	 budi7WU9ZdbeXuzr+dWQrPoeoA3nEixYU8Xqxtn/XXgxV8u9fBWVo7XKRpZJdJ1JhEdll
+	 sLwiArWSTixrmNDDR/mFE6GP5z0yWHmGt0qLd7Rer6YO4XU1vOgu1qST+4iTI5WchbITx
+	 7w0JF5oYdczhmap3AvMAdBVYn6wp4bknqNpjKxu3nR9c0J9e6YqZFsqZSdaCYhHRh0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=5CAd308207rzool7aA7z8VclOQXN50kCzoEMtGms5NM=;
-	b=d+/JSx9dXWh08dOI89Lgs/Uzk2mvv2Og0OghrYga21N98sYLdh/s3du0opref5S17GVL
-	 tk7qv3j1Br09DyIALzJX79F2unPQNboSM0YtqXmfG74bGNud0xGn1YNVPHBcHUXyeZg4x
-	 JWykiUETRHafPdPpfDKl5wtnT4hJ7v2I9AsQE7uh11TSaI1SOia+JEhYcX9iJF/YaodBH
-	 NzN9PkBRojYU7KNMvYQNpbYF4HGyQibMStw/7lF4RM+w7tsLAmcA90pM3edhM7pX0jjjn
-	 13iH71QhnKJV27eiufY/SeBDueUHEg/f6dcjfUDZfBj5hqIfWivj0nJ+luIiRuXEBDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921497;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=Opvf+ZLvcqgKD0VNl5b+WVkqg8MkO6ZcjsJJgoaEc1s=;
+	b=xs+bB22Kpf42dM5X9cnaM3SRwQCWdFuoX/XBHz4bGvvOsETeCkjnPVoSo25Ix73IHEj+
+	 7xvyEDnCbMw14WMmeP9yeIwt+mjNf7KIJkDD2k3BgxP2rkogLzGzQQPIb8hOqRNBjyqAa
+	 9rn4gE5WrdPK8LlWA8rmAe3CO6hA1RH1K06voM8g8bXo0CBSli0wluwyUZHkmjCR1SiQ5
+	 RIrcpdoiWPKse064C/cdsj9bjm+/dP8kJATxx/DhCC7C16XgBB2a8FIKlW+JS7xceiiHv
+	 jZk5r17nZ4hgyIkOiMX6VzgRsilteoSUr3yWEWVOke70v4Rqt/0+S3eti6ZIXLJ53Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="TPsd/+6u";
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaJp2LBG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F490606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:51:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F490606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E430606A31D;
+	Thu, 10 Dec 2026 16:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TPsd/+6u
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce16011b004so1143294a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:51:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796921474; x=1797526274; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5CAd308207rzool7aA7z8VclOQXN50kCzoEMtGms5NM=;
-        b=TPsd/+6u/Jf3acILv6YRB+iW3mVVAkIevIuscpTwhz5ARwuaVL+NVxgNrzCOJ0l+a5
-         HzqqE09ZpyuNw0Sl7s30seeGHmGrZdipAroyaPrraDd0J8sorWdgATtq8ofuhdMGU/kI
-         +/EpL5EkDXDHRwrNXJbQm7CiUDqAW48rptiuLbkiS7n8NgP5rXCYDSUMOS/CskCS+65P
-         hwVCicbojkeoz14euWQz6R0BO2/dSF31sqrfXi+kIW+Ic9oG5uU6AP6JWILZbw3X4ITE
-         z4dFAC5vUMO+Y44pFBeBl0mUY5GG5YI2w9M5jJWK6kOFtGWX/DRQeR/oXYLNY9hDiCIO
-         TWYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921474; x=1797526274;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5CAd308207rzool7aA7z8VclOQXN50kCzoEMtGms5NM=;
-        b=r2Q32HcosGSieuuvciqD9Lwkxc+bGGhGm2CUyjpY0pkywdJCP6kPGNFHSVoZXQ1ASZ
-         5daMLU+9KJcpRH3oEtlqignYeRAMThC8XaTSSCf5G5n7qhjT0klAXv9/tLMTK2nrFpP+
-         U04Qj4s3wTWZpal1YPnoPdiOYxMVZlhPfLdqMyFqLNGqKiAbtZQhaT7jt1WU5NAQdXEQ
-         5KVw4SQ3w722f7WeENSlyL8lVLPq/o3tE1bD2v4BjLBcONa7m3+Asp1VfWl0luOlOi1L
-         nbLMWTFXc3IhzlyO9IiIWe4Hqm5wt1hC8/AKECyaz2oH+c8Rxen273JjJgIyaw8enrlo
-         gxmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbjt8ul/lQYI/l/Wguy5TCupH26yTNE8x4nW62homcQ6m0ssSSZa1jFDN6YnEJ/KC0e32HQ1YAXgS5K58=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DKjSdnvGDG3FT0uUrFhcaeDtg/O+Sp7tNb+QlUvpdSHIOm343
-	YY8+wlrSvfcisU03HDxB0v0bw4mcziSZ+KMovLC9Y27F95mdxUnJIEDfy3UmQYkMftd1kfju+yX
-	WDeFHHn9kNBomYntOIdZv64mSZQwOacEoPA==
-X-Received: from pgca11-n2.prod.google.com ([2002:a05:6a02:638b:20b0:ce1:754c:5d07])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:3282:b0:40a:4e99:5aae with SMTP id adf61e73a8af0-41db15d3572mr2695685637.27.1796921473300;
- Thu, 10 Dec 2026 08:51:13 -0800 (PST)
-Date: Thu, 10 Dec 2026 16:51:12 +0000
-In-Reply-To: <20261125-fix-aer-mask-override-v2-0-fb5931dc9462@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaJp2LBG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 868C61F00A04;
+	Thu, 10 Dec 2026 16:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921497;
+	bh=Opvf+ZLvcqgKD0VNl5b+WVkqg8MkO6ZcjsJJgoaEc1s=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=IaJp2LBGEsedluRskknS6jBDPcyL/wCS2vl5dkzVZcKT12VkCepnbzUdoT8DU/w47
+	 4Wo3MtjJhBDRGCJkuPhkZge9ES+AfTFetTFXElnWB2QzcUP4RUybMggsNkNHE6UHhx
+	 cc0E2njZpXI/qHkryqy3O80bgeAVI5GKebDDqQPu48HYmwnOmAuPhh9/wN1cflLHSX
+	 H+m4mbxczgGRcEN8ZSApRTyHhfpJLdOJ4C6FtHq6ZPb6RkJCYjXhiGkdbyT4fQ0WkH
+	 EV0fCWi87xrHqSSEdWe8bwEC4TWkixe+7q8MYEInUjOH1Rbuihcrl4SFakhDBj78wk
+	 3ZfuCtkJhxL2g==
+From: Thomas Gleixner <tglx@kernel.org>
+To: ShanShanZhang <shanshanzhang711@gmail.com>, linux-kernel@vger.kernel.org
+Cc: Radu Rendec <radu@rendec.net>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven
+ Rostedt <rostedt@goodmis.org>, Paul Burton <paulburton@kernel.org>, Marc
+ Zyngier <maz@kernel.org>, Paul Cercueil <paul@crapouillou.net>,
+ linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v3] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
+In-Reply-To: <20261210071417.370348-1-shanshanzhang711@gmail.com>
+References: <87ecbqi0cl.ffs@fw13>
+ <20261210071417.370348-1-shanshanzhang711@gmail.com>
+Date: Thu, 10 Dec 2026 17:51:34 +0100
+Message-ID: <8733s5hyeh.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,30 +60,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261125-fix-aer-mask-override-v2-0-fb5931dc9462@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210165112.3373872-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2 0/2] PCI/AER: Fix and document aer_inject's aer_mask_override
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: helgaas@kernel.org, lukas@wunner.de, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, ilpo.jarvinen@linux.intel.com, 
-	dave.jiang@intel.com, prarit@redhat.com, ying.huang@linux.alibaba.com, 
-	terry.bowman@amd.com, corbet@lwn.net, jic23@kernel.org, 
-	danielmaraboo@gmail.com, linux-doc@vger.kernel.org, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Hi Bjorn,
+On Thu, Dec 10 2026 at 15:14, ShanShanZhang wrote:
+> The TCU IRQ cascade handler runs under the parent IRQ descriptor lock,
+> and the generic irq_chip callbacks run under the generic chip raw
+> spinlock. They currently access the TCU registers through a regmap
+> returned by device_node_to_regmap().
+>
+> The TCU device node is shared with other drivers, so this regmap may
+> already have been created as a generic syscon regmap backed by
+> spinlock_t, which sleeps under PREEMPT_RT. Map the TCU registers
+> directly and use the generic chip MMIO accessors instead. This avoids
+> the sleeping lock access and does not create or register a second
+> regmap for the shared node.
+>
+> Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> ---
+> Changes in v3:
+> - Use the proper irqchip/ingenic-tcu subject prefix.
+> - Capitalize the subject description per tip-tree rules.
 
-Gentle ping on v2 of this 2-patch series, which incorporates the shorter
-Patch 1/2 commit description, the blank line in aer_inj_read_config(),
-and Daniel's example update in Patch 2/2.
+You forgot to add:
 
-Both patches still apply cleanly on top of pci/aer and pci/next, and
-passed Sashiko review with no issues.  Please let me know if anything
-else is needed to queue these for the next cycle.
+  - Ignore the shashiko review findings on V1
 
-Thanks,
-Priyank
