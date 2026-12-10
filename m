@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796890803;
-	b=PW2KzOxDgA+c1dALt0O+sfD8PwW2GvUTJ0+8TQMwDsyNJL+iNXW+1g/clkYnQmOkIv/8
-	 0GrUN7cUH7p0hZiJrTsc2lTf7aDySUhfDLPLcke/6qbnSWHSUplow9g2vzlx8N8lGVuBy
-	 xSyPAYkvhZ16wa98iklxfkSRjgKboKY6XveRu2sO7oxu46sCNAk1BaIhr6FXCmfP2rBNE
-	 GONSl/SoKNWVXb86o6/WJKQCXHknR3NtgrEScaBkYmgdEHqAmAg3WUcmrMgAp6yXBXIek
-	 tuqgcZPnY4tVj+sZmO6mYHjhSiCC3O/jKgqyf6nJYSjH6nKMapfA3DG31K7jWd3gPpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-	b=jlJPMmDsjoiACHkIQ/S6fCiEWMwRKGLmcMTgdW4I03lyz20lkYctatvVMEwRLPyedS+A
-	 XwG/qaCaG5W6Lul8LLLyzt/kLCO2+JiqGkoA8cDM/2e8cWwArRcbii47o8yXrvKYXM8Pv
-	 Tiyc99gEI9X5MF2i/vF4vnQpexv0pKCSsg0qHhUYMgadE/uolnxx/YU1XgWbowuiVb5eG
-	 OkeUm9NIrEj7OFaYC3+a9I6LanUUX7UFWsOOLLH95l8ckXHv8Wc+ckZVchFZNfCPEhELN
-	 M/jQeb1Ftnr5QXDOfDg7Om2dB88aIVnVEqsl0p2bgHDek+O/z42i1TktkOqudR/1/tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TxOF1aOf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.229
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796890818;
+	b=fy0AP0pSkzpLayEE515sSQ5ChkhyjQaSfxO52ZZqoYf8xOiQINMpLgVYXqAu//jDpTVw
+	 zfV3StS76/65E6dFYikGog5iYcQ7eMaLmrVVHat4CoBimoOwRXHNhdF/IsOdUsPOZLRW6
+	 RWbmEWI17uwi8zfa1jNZAhsdOv+pW/L14teJ9aHXXE28CPPYrU8M6uy7ggQ7+15/987f9
+	 TuK6kjhXUbYh3kJZRHBwcs6uorUS9SnIu5IrCjIJHX1Ym6XhPIgQz1SJAG3KyjC3WfFzb
+	 io+z7DuD5yyVn3NTDtAwh7ABC0sCvLtKVO42yK3IjYr7tjeNFqQdcaqSDYT+MgWfSPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890818;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=k+gOypo+oeCfUkCTswUDFMnZLwxDEeQOxXUDk/a4Wc8=;
+	b=3V26Tjz75/bMe48Enb6mbj1KDxp9aPXZetxfMPBBsX4jAQlm7Nha8LEz5zeKP59YoV4O
+	 HWeHuCHm3xzanRjL4O16QMCWjjbrJkV9pP5fF2nnuYha2huMFFT0ETCooEEqhqu2wwsEq
+	 w64XMo9br2R0IzzzKE8bANb7d3RevQXSy+2ghOQNJ1HHp61dJbufJ/4MpVoDM89P3LmZ4
+	 eEkdmA2wqMHTbFHZRhJuLduA8K1c7O+oRaMgrhQfpsou9kVAz7V7gx5y13oRGlNXzwy/J
+	 ZYAhVbN/+1fJD/Qef75KAYz2camN5DsWuR3HIJIZ/7APB+n+yazIKouagks4tFtB/lA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=XfXhUb2Z;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZmJuDIoU;
+	arc=none smtp.remote-ip=104.30.0.229
+Received: from a-ccj.cloudflare-email.net (a-ccj.cloudflare-email.net [104.30.0.229])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3AF606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B3AF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49691606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49691606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TxOF1aOf
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67be9601f31so329102d50.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:20:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796890802; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q+M+Hdrz8JDb7s189Wd6lC6XBEQoo7jkpPT+vW+JDDskJM+LJxCRHTCr1YFqnw6OZH
-         3xi9hAhJqo3LULmD2CFtea6jGQYGsoqhU5ImpvX6RGf9d+Cp8zLC8YULOSJKCWuz/Yzx
-         aK+XEltvkGwUlTeuymd7XSOvgLggKRyJhStplAy5tfpfZBla2OqUHPSJ3mq4J39rdlw1
-         mLju+DdqG4B51udlhLZ+V8ZCk/ToTdmJLA6Iqc5nVFct1uVyhp7kUV1kEwjHZROwPrxv
-         Qa8bAitnzhWpQFPEsJTiMWuCI3bttqXWgxFzvRq0vAl7liPnWYLirj75XDHJO08rYPfP
-         L3Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-        fh=KXdZJUqMdrxfwYNKfDEyMG97T+l+9tegjiOHLR7Xnlk=;
-        b=i2FhlZvIqgvnYyk9Hw8JgDn+T79TciR+XnTf8O3nmlPvQ/H1VuYRxXSO07pO21y3KS
-         oXNdElEIxKTDTLQ8K4qxSStL8MKbPFpOyvaFdC7U5N2Zxyv2HIEKFFgxquCEVt6rFw/E
-         zujXr6GBG89nw5CPX1fSVzSpzkx+GZVSk4AA1b1xOAcntjG7v2juil486siBoFJOJams
-         NthzOY5bBWpTJGB5niAsonJsOqYXd/eWGeoE17TORmzaFBiB9hUt4OTkRCsVbLNzbC8n
-         q5SH/EG7EnoJ3cBNvGZebcwopMReeIPTGqkT39jNl/0IpeS4FtkmKcakkRG2oOEOMgxN
-         d1SQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796890802; x=1797495602; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-        b=TxOF1aOfRdUTH0npWEUou5srJWRSmDQp9geCBZJrTyN+/zhWGlNZvtqKF2+L8lmCAf
-         tiuZJlDe+1YHmKZeI/cePnrkonkGLr1bJw+PTRPjPVWELYrFq8ekaIbtpWjecYmISz5A
-         r22DMbuwPKjtxd2UQVRiJayBuOF/6ufqu9q7VUdKGfPXKWBjTl+FkmDidyYovLSBdJxa
-         DehwfsmbH2V5FB5Ik6/VP8LcjNh4nzb9X12wv6dC+iievlNfo/UWumgaOXYnMBXTOrFu
-         kclmvsQleGONrM0tC5Cqqk/gCEMbSv447/ZRSqCmv+LwI1mO7jEjyoIs76/yRFgRtcut
-         YKTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890802; x=1797495602;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zq+wGUoOOnqfVkpq/ezE/D4g6SpRnloR5EU6F40lq80=;
-        b=vY7wKCG+NPAT06+I7NuxMlxt8b36QhFgWnqOvXfju0OvtrXV9sZP9uJjuiwUFYE3PI
-         Qky9CxeGLth9waX/ZOygagoQ8QtQmXdaAF8xZpucDGm6tJYwRraYQupl5FviFGJX15r4
-         IdbrIOm7sKs4WAWjxyux4K3b4BmDDoRFAOF2vhuGMUlORazOtMqbW/jNPeZ9i0MOXZB/
-         Dl97OANyvYzQailWIAXt9AJcJChkFkUgBdf6IVzhcL71Chzj2Pbul9UrJYI92tqeUGht
-         pz9QDOK0Ea9Vp0zKFJK/lG0vT+g9iFe4xI+wY5TGAjImXVM8Nynry0m50FcoNAmyBXV1
-         Iyjg==
-X-Forwarded-Encrypted: i=1; AL+hErFKMqtQ3TpgAFVTWRfyo1E1aKkCgNZnlA58lUTLEQkUwfzvjJCPmtAIdxIWKqn6Du/u1PVblEpOaf7TXRs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WjnjVL1pCCQ2IW1a/KxyebZyUUCfTVWmCJcjRW3gDiE+wsw4C
-	lKljsh2doKTF1lxXierXaJz4BEWl9lnhIOFSDR8rD1fNgoKcdmJ4aDWJF7JEUSeFLmwRClP6inx
-	964b13LaCrY7lFxm1JXLcYedrTzrgxzzyb2FvqS13
-X-Gm-Gg: AZFdTZfxHxhvJZzXjUVlKkSpUcQKg79odWPkndEuI26/Y3P5jbeAfe2qVMvOHM0jazN
-	Ut46taXAL6RSbl+ohol0htGuCLdCdToWLvrI1LuGx6N+PXuj90Fu9kX2+TcAMPqLeBHqN3CO3gp
-	0Haw5Xxoute/6uM7qShhwkg7WnMDMQYtm7Wan/Q+weemwUnZmREsR0dofRZ5qTh3faksEXadcGs
-	f/hxkVziOZOqit42M2lEeYPCUY7dFwZa6HkmQYXR7AMCnYwvC97s0P26pn+4tRFKMeKKc2l3fj+
-	OpBJaC7doBMsnEDcp9daP7r2RxEK/vQ9ZCtVzDARM///B4Iam+DRYmdH8im/MleN1+UWqOskM3d
-	KvKvSkxI/QpPGc/Olto0opkghvIOJ6SCSQk/T8gsuwzScQSpx3inf6jz0xzC2IxAaAwe5WY+Fea
-	MXjOZLj22VQZGW7+0=
-X-Received: by 2002:a05:690e:169d:b0:67d:ba83:cd29 with SMTP id
- 956f58d0204a3-6802da58581mr2072522d50.23.1796890801414; Thu, 10 Dec 2026
- 00:20:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=XfXhUb2Z;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZmJuDIoU
+DKIM2-Signature: i=1; m=1; t=1796890817; d=talkjune.com; mf=PGIxYXVqNWl0
+	cXJ5Y2VvdXljaDR3dmFpaGRneXV1cWxpdXBhdnY3aG9oZGllN25uMnlzZXFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:TlA/n9pejx3wIcz6PHUjIm3GDJlb1VB81o7GCtLx2TyzUbRly5AA
+	4tS2Z9kKtdC5BZ+zIlHOdnTUtMqugcM/z9Bl4DIESj69zjIk4tMv86TFRJDHxpggCK7+JPUp
+	VDXbQautFlZLxLGPkvN76K68egVFDciTNhKoMkA1qGWjIIqQ3HPc8T5nHSDuqpqOl7Q1gOqU
+	8fXCL8Id8auMMEm9I7UiabubZsBRu9e/L9qEIn2APqAcUMAA+6q+7I6bo3AKueYb8ko1Qber
+	4O1HvuvIoUFjOqIdqagti/FFHD6RfeWTS2rs683Bba3Vt7VaCDM3zD21QaRCcnvMfbHW1HPY
+	Hw==;
+Message-Instance: m=1; h=sha256:SyNGJPf28by0YkOCFBhVVaQPkj6BPzCCmDV0Lw92
+	aQY=:XFtWhyD/Xb+y4BcoHhB1+ipeClw+sLugSDL8JutK4yk=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796890817; x=1797495617; bh=
+	k+gOypo+oeCfUkCTswUDFMnZLwxDEeQOxXUDk/a4Wc8=; b=XfXhUb2ZJ2RqugefudTAw1gn5Mx
+	MfOtnD9WVt7RO2/S7GRE2K9vnnJhNmseFWCpXEi0qbE/O0d45191ldzFGBMuadOoOs8dDqMlod8
+	T8ng8NYn323HUN0pfFMzfj3rf2BrMcYd+Isv3EZ9sYqA1cpjaq9l5DspbVgwYs0CLb2afhr1Dwr
+	AXMX9B2ct34fGibqAwIBHi4tPwWhD7pNFN3t4/+jSxIhmT2PQxjCgpyTUfNUn9MINxCU+lkTM5v
+	Zh2dSy617RPcIjSRM956bVoEgGXSpl184ZwL23DwaIG9tA7I7lpqVbTmsINQMVEdrXhZ0EgGV6Y
+	HjnltfuIh0llWkQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796890817; x=1797495617; bh=
+	k+gOypo+oeCfUkCTswUDFMnZLwxDEeQOxXUDk/a4Wc8=; b=ZmJuDIoUCrzI6BT4OqpYwR1TfoM
+	7np8Hy2q8jv1YX95YGIsUHFgs7BZU3JVsfbX02bW+/PHbDwVW1lMkjet+XrgoCJI7K4xcX+sVQ+
+	iEKReqxBGFFsRbkxrqIVRceCf6vZ5mjo/16QxRRiric2bxBv/T0/HzxSJvNOQqGPnySPhPyILHk
+	I1CwZXL+f51euTncb4+8SHvGry8nD1rezRmITQWY+Ao419NVX0DwX9obZmO9ZD6ZlUdVNpkOYdD
+	lL0dsvVD2P/t+35vaoc1FY8nTa382XVOuvVbYlNt0FGu1ZqLmDMTvX0RS+pNm12r62pWBgNDfrp
+	bQxF593DG32g7OA==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
+Date: Thu, 10 Dec 2026 08:20:12 +0000
+Subject: [PATCH v2 0/4] RDMA/rtrs-srv: bound what a client can make the
+ server read and send
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,27 +85,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205065552.2594113-1-samagazaryan@google.com>
- <20261205065552.2594113-2-samagazaryan@google.com> <axmQX-x57jlcRsc4@lizhi-Precision-Tower-5810>
-In-Reply-To: <axmQX-x57jlcRsc4@lizhi-Precision-Tower-5810>
-From: Sam Agazaryan <samagazaryan@google.com>
-Date: Thu, 10 Dec 2026 00:19:49 -0800
-X-Gm-Features: Aa3M54pgw65SCI0wf0-7DSNJIGLNpUhHpQQhjKjKm5qcNgveR5o_573iZF04OHM
-Message-ID: <CAHreonGeqhh_C1406j-+tB5Z-mc09UCaa6eY9n-SqFVKOxaiTQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] i3c: dw: Fix IBI slot leak on oversized payload
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Frank Li <Frank.Li@nxp.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, Jeremy Kerr <jk@codeconstruct.com.au>, 
-	Joel Stanley <joel@jms.id.au>, Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, 
-	Ravindra Yashvant Shinde <ravindra.yashvant.shinde@nxp.com>, Bart Van Assche <bvanassche@acm.org>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko suggested checking the payload length before taking the slot.
-Then this path has nothing to clean up and needs no new label, and an
-oversized IBI is reported as such even when the pool is empty. I'll do
-that in v3, unless you'd rather keep the order and add the label.
+rtrs_srv_rdma_done() accepts any header offset inside a chunk, a READ
+may ask for a reply of any length up to the chunk size, the chunks are
+allocated without zeroing, and the READ header is read back from the
+chunk, which the client can still write, when the request is answered.
+A client can therefore make the server read up to 16 bytes behind a
+chunk, and send back the part of a chunk that its request did not write,
+which with init_on_alloc=3D0 holds data the pages had before.
 
-Thanks,
-Sam
+Patch 1 makes the server answer a READ from a copy of its header. Patch 2
+checks that the request header fits in the chunk. Patch 3 allocates the
+chunks zeroed. Patch 4 rejects a READ whose descriptor is longer than the
+data read. With init_on_alloc=3D1 patch 3 changes nothing; patch 4 still
+stops replies longer than the data read.
+
+Changes in v2 (v1 is
+https://lore.kernel.org/linux-rdma/ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@tal=
+kjune.com/):
+- Thanks to the Sashiko review of v1
+  (https://sashiko.dev/#/patchset/ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@talk=
+june.com),
+  which found two problems in it.
+- The checks in v1 patches 1 and 3 looked at the READ header in the
+  chunk, but the answer was built from the chunk again, and the client
+  can write the chunk while the I/O is in flight (through the MR that
+  another path of the session has on the same chunks; with
+  always_invalidate=3DN through any path). It could set sg_cnt to 1 after
+  the check and make rdma_write_sg() read a descriptor behind the chunk,
+  or grow desc[0].len after the check. New patch 1 copies sg_cnt, the
+  invalidate flag and desc[0] into struct rtrs_srv_op when the request is
+  accepted and removes rd_msg; the checks of patches 2 and 4 look at the
+  copy.
+- The two new rejections in process_read() did not close the path. With
+  always_invalidate that left the MR of the chunk invalidated with no
+  answer coming, and a descriptor longer than max_chunk_size used to
+  close the path through rdma_write_sg(). They close the path now, like
+  the check in process_io_req(). The older returns in process_read() for
+  sg_cnt > 1 and usr_len > off still do not; I left them alone as they
+  are not part of this fix, and can change them too if you prefer.
+- v1 patch 2 is unchanged and is now patch 3.
+
+Sashiko's AI reviews of other people's June patches already described
+the original defects, and I found no fix posted since. The unzeroed
+chunks and the long descriptor are in its review of Zhenhao Wan's
+"RDMA/rtrs-srv: Bound RDMA-Write length to chunk size in rdma_write_sg"
+(https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmail.com=
+),
+the header past the end of the chunk in its reviews of Aurelien
+Desbrieres' "RDMA/rtrs-srv: Fix integer underflow in process_read and
+process_write"
+(https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers.camp)
+and of Zhenhao Wan's usr_len patch
+(https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1-1-94=
+2e6414150a@gmail.com).
+
+Tested with KUnit tests that include the unmodified rtrs-srv.c and use a
+stand-in ib_device (x86_64, KASAN, init_on_alloc=3D0), on rdma for-next
+(2813277c2da4); rtrs-srv.c is the same in mainline (07aa4b02beee).
+Before the series the tests fail with KASAN reports for the header
+reads, an RDMA write built from the next page, a 131072-byte reply to a
+512-byte READ and chunks full of old data. v1 still fails the two new
+tests that rewrite the header of a request in flight (a KASAN report in
+rdma_write_sg(), and a 131072-byte reply) and the checks that the path
+is closed after a rejected request; with v2 all 12 tests pass, and
+valid requests at the end of a chunk still work. The tests write the
+chunk from the stand-in for the I/O instead of through a second path. I
+have not tested with two real paths, on RDMA hardware or with rxe, or on
+other architectures. The tests are not part of the series; I can send
+them.
+
+The IONOS "Misc patches for RTRS" series (Patchwork 1219713,
+not-applicable) also changes process_read() and rdma_write_sg(). Its 8/9,
+"Snapshot the READ request header instead of reusing it", is the same
+idea as patch 1 here, and I used its field names for struct rtrs_srv_op.
+If that series goes in first, patch 1 is not needed, and patches 2 and 4
+need a small rebase on it (they conflict in process_read()), which I can
+send.
+
+Found and written with an LLM coding assistant.
+
+Mar Dominguez (4):
+  RDMA/rtrs-srv: answer a READ from a copy of its request header
+  RDMA/rtrs-srv: check that an I/O request header fits in its chunk
+  RDMA/rtrs-srv: zero the chunks when allocating them
+  RDMA/rtrs-srv: do not send more than the read data to the client
+
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 68 +++++++++++++++++++-------
+ drivers/infiniband/ulp/rtrs/rtrs-srv.h | 10 +++-
+ 2 files changed, 58 insertions(+), 20 deletions(-)
+
+
+base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
+--=20
+2.53.0
+
+
