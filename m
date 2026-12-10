@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796941710;
-	b=k8oDfnDRV+8ysh6r0FcyckmG5NBun7YdD1ViBjtXjw1b8d4zNvvPAIg7rKLZpeEcJuGW
-	 lhQV0Ya/IT4A7lUhArfRSkWNPUvdHW+7GXD43YepbFOIADqRqj3t3VdK0EJbTZV781G2x
-	 4/SPvupPIkrkiMT5hrpKwTqiG0OPeFDTSx9Ip2Aot3MT5E2xdR4xPRB4NkNOwuXvk3vMv
-	 T4gN1TQVkW21UGkG9yq+c83g3msEvDcekvKv+StQ4Zu1y2fQrXwtXqYqLTBFZWlbTTduc
-	 OZlzx4s8pzFXj/v7k6+D7trqOZqc89pN3UbDf321ADZO9l/rXkdoC/Y3D5zSQt+waBA==
+	b=etnj7UB29+U9tbNRyuMJbQuRT/3WPnvqcBmx+F3JXd0IoP56hX5URhhNfolkqb4iLxgu
+	 faMBSQoTFNMrEVmqsNld5TsDBW1q8DETT5XDElKTbUCJQQrytQVyeDFjF9ndgV4lTuZ8o
+	 Q+cBhp0YRa6x0qf+Musev8KCSIN+H1YQapejrMpA6r56b67Pmz08n+L1m8Az0qx1eXgoQ
+	 lugmZTmKT49DS/Hxg9ZhoVscuD1eTTP0qCXX04G3cZgFQU9EvDVydCxN+NXjnfPJlqAHg
+	 e56g0ysbcTU31sCUMca9vm+5mBd4pB3MGPhQJJToiNQMuVpPzO10355Hv0fgeGECQ9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796941710;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/Q+LNAtQLc/+3DV9AVF5522uwf1LzxkmoFJ4pmFJXrk=;
-	b=Ok/jzAQlWbpFN94CjF+4YdIDSdBI6D9jXKlJk4Dp7+3l8WzjPEdZ2XAyRRrFASvML/jp
-	 Pec1AJZRTaYHFWqR8wfzDb1aT5pmq4lXr8Agt7iD83pv3uRJ36SY5TOYdOwoDH0mHwY1u
-	 yxVUbybNsWd/l5YpRYTu2ih4ZzhTswBU931NAw1wfQ2WbGEnU4ax8nAX38kyoZPS1o3D8
-	 S9p5+4FSF3D3EvZWTDEyEMgCL7oQFgDX42Dc/3C3HRCWrSmId9wmiQrJMPPpKZXaPgnuc
-	 /P6J/6Yw0S2EyHnCd87SjtDvqQxMSlcY5PQ3hh3T8Axc2gIbm5kLBRJ5YWLwEg67P2Q==
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YXzP1spwJlDZYCUHmqUTTrjpOfwIOzPUXjEFfDWOzes=;
+	b=AXNdvpj012p+wXTfdautn2gmmRMUi8j3YI1nsOT6evNE2oZgLrv17/7bPYXco6O29OKc
+	 p6oFn0S4pZvas6IXoq/YVaFy48wkWVkNYPSz1XgeKX6UWzqW9xVq6MBCGOLXBtJ5AxBOP
+	 PTm9r9LNvYFS6pMICxQEjcTVNh9j7yCZ+OqckDP/77XNLomwgvW+Kx8IzoHyO+FoDZsq9
+	 6XYggaNNDozk8H7Y+UGw5RqPEaezp9F4VKFVL0ui1h4hl/mvcrpFYJmlhV813fssYW6qj
+	 Q0sjHpkVQ9tYVyVJd701fvVj0UGFRBpfTopxFId7bqriuVEIxki0sWnkUN+ljwBJ2FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=weissschuh.net;
 	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b="P8Ld/3dh";
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=VFJnWZHP;
 	arc=none smtp.remote-ip=159.69.126.157
 Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05204606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05123606A325;
 	Thu, 10 Dec 2026 22:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05204606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05123606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=P8Ld/3dh
+	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=VFJnWZHP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
 	s=mail; t=1796941700;
-	bh=neJ8pOvNpxQVw1dO1gdgDovNcFTSnB0e+Pcy2rt9eX8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=P8Ld/3dhEm30zpcvP+17vowgQdt2wjE3Vq8EbC6dyIxNnsyXtEdIWnSeLJyRoaTgc
-	 S/88XVZPBHJvR1fdpLjRK4OFw876g5cX+pVYDRuLVY4eeZh8dHaSBJWKULMzpXkaoW
-	 D8BKyMbz4Ws3ERkYQ5tUUOm3c1vXaRzvnTDTFvnY=
+	bh=QKkwSLRYIH15tdsXrWtCZ9FTXtcxKoPl2vMeDgfXQ/U=;
+	h=From:Subject:Date:To:Cc:From;
+	b=VFJnWZHPkVZBviH0Cit7Ozmem2LXfD79ADiaYGx17CTrBi/GoftQchiqxeCCXE8H7
+	 PPnN868hmsEAvWN7ATS4Xu/YA1x7Lt5ab1sDup8lsUmTsBeqJE9aH3RKNY2aMlwABB
+	 WrB2V7x+fMYUp8uyRrUnSY1nuuUNf8cdOzGRMnBs=
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Date: Thu, 10 Dec 2026 23:28:14 +0100
-Subject: [PATCH 1/2] pidfs: Move the struct pidfd_info assertion to the
- toplevel
+Subject: [PATCH 0/2] pidfs: Add assertions about historical versions of
+ struct pidfd_info
+Date: Thu, 10 Dec 2026 23:28:13 +0100
+Message-Id: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,59 +56,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261210-pidfd_info-assert-v1-1-ec2389ca24a2@weissschuh.net>
-References: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
-In-Reply-To: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDVp6y9xFREpnTIWJR1EIu6uW
+ H6L9y5gDIQMdXJBwIOYFh+h0gSGyfgRBdlo0FKXSispVrLOduTdIgzHeBMF5plxssJSS4jdGtD
+ R+T2b9jfv/YzD9o7gvh//JG9ZdQAAAA==
+X-Change-ID: 20261210-pidfd_info-assert-5e43af07e620
 To: Alexander Viro <viro@zeniv.linux.org.uk>, 
  Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
 Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Emanuele Rocca <emanuele.rocca@arm.com>, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796941700; l=1218;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796941700; l=953;
  i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
- bh=neJ8pOvNpxQVw1dO1gdgDovNcFTSnB0e+Pcy2rt9eX8=;
- b=OJyZUlwXPxn4NnjvzcZd9x/xqnFqNf/el5YkIH7o1rzCr81T/6t1SXcW5CE7mU/qXptm3e4GK
- 8KID3IThaaqAdCEKx1IKP20mxTRs5j7PChsNOu/6erp4pK2ykzzNcaY
+ bh=QKkwSLRYIH15tdsXrWtCZ9FTXtcxKoPl2vMeDgfXQ/U=;
+ b=ywMN8JMsnTmTlTs9g7BFnTaGi708DYH8e3ztJc+SlAO0QaPiEK9zPWWp0DrrYAnBTwjwvS+0h
+ pJFj0xduWzOAa5k4FSXkB8I9Vk3RTaz6g2+yKmg82saOCYR1lJ+HRJZ
 X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
  pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-More similar assertions are about the be added. Having them all in the
-middle of the function between the variable declarations and logic makes
-the code harder to read.
+The compatibility machinery around struct pidfd_info only allow the
+addition of new fields at the end of the struct. Any changes in the
+middle of the struct will result in garbage data in the fields after
+the change.  Currently this is not enforced in code.
 
-Move the assertion out of the function as a static_assert().
+The invariant was broken before in commit 701f7f4fbabb ("pidfds: add
+coredump_code field to pidfd_info"), breaking the supported_mask field.
 
-static_assert() also provides better diagnostics.
+Add more assertions which will catch such modifications.
 
 Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 ---
- fs/pidfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thomas Weißschuh (2):
+      pidfs: Move the struct pidfd_info assertion to the toplevel
+      pidfs: Add assertions about historical versions of struct pidfd_info
 
-diff --git a/fs/pidfs.c b/fs/pidfs.c
-index 8729452293a7..e2896dceef75 100644
---- a/fs/pidfs.c
-+++ b/fs/pidfs.c
-@@ -368,6 +368,8 @@ static bool pidfs_task_owns_pid(struct task_struct *task, struct pid *pid)
- 	return pid_task(pid, PIDTYPE_PID) == task;
- }
- 
-+static_assert(sizeof(struct pidfd_info) == PIDFD_INFO_SIZE_VER3);
-+
- static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
- {
- 	struct pidfd_info __user *uinfo = (struct pidfd_info __user *)arg;
-@@ -380,8 +382,6 @@ static long pidfd_info(struct file *file, unsigned int cmd, unsigned long arg)
- 	const struct cred *c;
- 	__u64 mask;
- 
--	BUILD_BUG_ON(sizeof(struct pidfd_info) != PIDFD_INFO_SIZE_VER3);
--
- 	if (!uinfo)
- 		return -EINVAL;
- 	if (usize < PIDFD_INFO_SIZE_VER0)
+ fs/pidfs.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+---
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+change-id: 20261210-pidfd_info-assert-5e43af07e620
 
--- 
-2.56.1
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
 
