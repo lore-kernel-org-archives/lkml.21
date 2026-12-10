@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909757;
-	b=TVabFOMQVUuO7jIF8dG04On+lb1n7UlcQdeStFv05pZV9RVproOk2n0prG+UZWvfF+Mt
-	 1OzBSyp83Cja1cGgaw3yJGj0qrJ0kHetnyP9q7va6orEKmWi0qk1S/QL4sjsAKG9E1+4t
-	 F79bdIzAceJxR0qQqU9RiIAvKj3ZHkAchj8ZHSTzwv1+nNhicBz81daslrZSC3kT4U1ne
-	 RgCBn2MLerL1YM3yl+xvMEr1JXNMHFSvvw+j/DmGi8dsBmqy7Vt6WE0PCfDWSEhUoTM0f
-	 uShLx3UfUIFOi/jfirnEf4gRD1aAFNCgkLpkSsxVkUcw6xM7bDUFyI45rKZJoG2tIeg==
+	t=1796909761;
+	b=FB+H34ArxeEsjFx4Z5NAGiD0lS/ygo88rHgbRkefNw2WnIuC3C522ORZWEkqHJ8+plVa
+	 J+t702Gn30mHIpxVjHHvBZTa6yXoSO0KywiXAOby7oTqK8pWxkuSV5Fi0wTP2ciZw3L5z
+	 rfJCdeCTFkIE2L4QaJ/mvsYAA9pFd0HOzqU8H1DOKlxpDgZ/gx+LLj7hh9BuUJ3OViUWH
+	 N8LFN1Z5AO82T31g9yNxLDYKkYx+fogiTmxqwawdEAAb9A6KfprjnDl2ZUTpkhOfdXWFc
+	 BGsJHucs8shKh4je/hrQ9fVJqukAQyjPqixQ/y/WUCSx5FIk+jCCGJolO7tOPmKwasQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909761;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DjjjqqcbPQSOuq41j8WpBa1Lkb9IGDlN8icUW7F4dtc=;
-	b=Vzhsufj+eM9+MkERtFcqcuEOGJdPyoEPaZFAB66Hc4kvnictgSDE0OjRj9KuJBdF7KZP
-	 qrrzLfwjTcIAvuhYgsf16CYucH4U3G+hTqg9yx+nj5uL8N0QYuWdUflzybUNMG0YrzTp4
-	 lRSBWfh9eICgvueeIe5QqpB1l9gfKMOa0kjws1Z5E39YByPlpTSaCD4Ms0XaS+x6A6QEj
-	 Pyiw9YjBeT6zUqYVRuinKU6s52lVH7jsUwAPweka0HTEIWpplOysvV58j4sj/MMJrE2eT
-	 TlQ6cwbWpiHvG9hUCcFj4w4S2kPZkvn3xIelQ6PIMs2+Jyoc2yyunUrwVpqLEKpwaPg==
+	bh=Ztq7pCd2DxkLimGGHK2foHkwXBpDUja4oSkCCeCAMQk=;
+	b=0CR/6uLj7UVBVXiqEe+5NKyrFx8VvaL6wyY2Dt8bguJcr3A3Nt139UVXAYeouSIxrVk/
+	 N8P5FPcgwuorntGRQGPLpZBq9sk1e6LOxHAeY7LZgZYt0iymCUWzpP4EBlD9ElTLu9+hs
+	 1ueBpVrk97zb2UujHbqKofRUUWyGOQZWHH8utmbmIBwXxp60KTHbP5gsuFScjbYzMHcSr
+	 Z8i2UIAskBTtaz+8ReqD1yMcYOjffj/ncZ3beBNzMI4Qzuc999eJgp3yApoRHIIS0FUOy
+	 eoiE76zcjnNw/Kr+Pcf4fw94NX6V9J5YQYVabxXii4feyBxqiOI1UASpIDV+QSMoNPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VdgeJwtr;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YIc0XNG6;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769A9606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 769A9606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E1E606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E1E606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VdgeJwtr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YIc0XNG6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796909758; x=1828445758;
+  t=1796909761; x=1828445761;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=DjjjqqcbPQSOuq41j8WpBa1Lkb9IGDlN8icUW7F4dtc=;
-  b=VdgeJwtr30KcfaDrdAkUg2XlHhuQ7vmnq/dvcUOL8zugjLQdQkPAhXY4
-   pUdzVNb84TdQHum4q4Itq/5ukO8847ZNxdaOMY5ND9UybKfLfCLRxhCtF
-   EnUsctCyyirDflhizBR90O1Q5rxdPybHG1ZTboyzJz2pnHXvLYcE7C2h1
-   iHBkvdqX9VRTDN5TTmo8rdFaJh2YMCsE1bQ3PIBO9Kye9MK+2Hhf5BM8W
-   jULQ9QjHCiZYqQz6OIZYefRFkf6VkneZekfuwjdKho1RI5zGbPAXS6Z9D
-   CeckX4rvplTBvllkwmV/Wys3PxN/RdwLR8iUXL9bkUo9w/FoWyiocV/nv
-   Q==;
-X-CSE-ConnectionGUID: DdeA63A0R5SxlMlNJ1GEZg==
-X-CSE-MsgGUID: DgzflGNdTymMVLbsQQeC2Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891106"
+  bh=Ztq7pCd2DxkLimGGHK2foHkwXBpDUja4oSkCCeCAMQk=;
+  b=YIc0XNG6tv2ICunAZZTg0+hKrgwH+gPWDdGI/pQ4fq9+Ehgg77VqF2Iu
+   2ywp+ICwv33+TzBDMDw4TF+1ggaRDZ/ifpf3AQCP/zvLDJSmvTaMH7e43
+   gPG4vXX6/QPSDYqzuWQDo/NA2ZcywFU0D9/sY+v1Vst1Dx224HLQhmC+A
+   /j3fqFu+OVJp812oQaDL6uHMCgVk1iMEw+ydgwMysUPrpIunI4zlyJVxZ
+   sbwaWRkUIyBC0qRdmt9+vNneqKgBu7UOrzrxQ+GbN9Q75D9IFQ976VswX
+   kTswUwDTvotoUgEIk6GgD71943KkxWOD8Qsp5RC1tJpZp8ePqAH4zfImF
+   g==;
+X-CSE-ConnectionGUID: 1rQBPE+KSMGEj9554obmlQ==
+X-CSE-MsgGUID: XJrdG7LrSvSRM3EmM9PBYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891115"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5891106"
+   d="scan'208";a="5891115"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:35:57 -0800
-X-CSE-ConnectionGUID: OzpGbfpzRAWh0GyaHmx0bw==
-X-CSE-MsgGUID: 54eRY2MgR+6rSnhwuw3lGw==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:00 -0800
+X-CSE-ConnectionGUID: 7bUQhwJHQmWOsGZoFfqe4g==
+X-CSE-MsgGUID: Bx+CJ+dQRHm53IYyhGn4yg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15699209"
+   d="scan'208";a="15699234"
 Received: from chenyu-dev.sh.intel.com ([10.239.62.184])
-  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:35:54 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:35:58 -0800
 From: Chen Yu <yu.c.chen@intel.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com
@@ -75,9 +75,9 @@ Cc: tglx@kernel.org,
 	chen.yu@linux.dev,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 04/13] fs/resctrl: Return -EIO when an L3 event read hits a kernel bug
-Date: Thu, 10 Dec 2026 21:24:44 +0800
-Message-Id: <73df579d4a765813c512fd4578b4eb40e521465c.1796906740.git.yu.c.chen@intel.com>
+Subject: [PATCH v11 05/13] x86/resctrl: Require 64-bit x86 for resctrl support
+Date: Thu, 10 Dec 2026 21:24:45 +0800
+Message-Id: <5481ceb9ef8bb3db69c4d54df647b5b2adce66bd.1796906740.git.yu.c.chen@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796906740.git.yu.c.chen@intel.com>
 References: <cover.1796906740.git.yu.c.chen@intel.com>
@@ -92,46 +92,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__l3_mon_event_count() sets rr->err to -EIO when the domain header is not a
-valid L3 monitoring domain, but returns -EINVAL. __mon_event_count() does the
-same when the current CPU cannot read the event. Both are kernel internal bugs
-that the read cannot recover from. Return -EIO so the return value is
-consistent with rr->err.
+From: Tony Luck <tony.luck@intel.com>
 
-Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
+Intel Application Energy Telemetry (AET) provides event counts in 64-bit
+registers in MMIO space. For accurate results these should be read with a single
+64-bit load operation from the CPU.
+
+In preparation for the removal of the separate CONFIG_X86_CPU_RESCTRL_INTEL_AET
+configuration option, move the X86_64 dependency to X86_CPU_RESCTRL.
+
+This is in line with Dave Hansen's proposal[1] for an addition to Linux
+documentation that details reduced 32-bit x86 support.
+
+Signed-off-by: Tony Luck <tony.luck@intel.com>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Link: https://lore.kernel.org/all/c6ab0c24-8931-4f0d-9be6-23498ab4c38b@intel.com/ # [1]
 Signed-off-by: Chen Yu <yu.c.chen@intel.com>
 ---
 Changes since v10:
-- New patch. __l3_mon_event_count() and __mon_event_count() set rr->err
-  to -EIO for an invalid L3 domain header and for a CPU that cannot read
-  the event, but return -EINVAL. Return -EIO so that the return value is
-  consistent with rr->err. (Reinette Chatre)
+- Move this patch from patch 3 to patch 5. No code change.
 
- fs/resctrl/monitor.c | 4 ++--
+ arch/x86/Kconfig | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index 5bc9e4d5a2d6..ab06e8511f54 100644
---- a/fs/resctrl/monitor.c
-+++ b/fs/resctrl/monitor.c
-@@ -461,7 +461,7 @@ static int __l3_mon_event_count(struct rdtgroup *rdtgrp, struct rmid_read *rr)
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 3159852fd6b3..246c8759f9c2 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -515,7 +515,7 @@ config X86_MPPARSE
  
- 	if (!domain_header_is_valid(rr->hdr, RESCTRL_MON_DOMAIN, RDT_RESOURCE_L3)) {
- 		rr->err = -EIO;
--		return -EINVAL;
-+		return -EIO;
- 	}
- 	d = container_of(rr->hdr, struct rdt_l3_mon_domain, hdr);
+ config X86_CPU_RESCTRL
+ 	bool "x86 CPU resource control support"
+-	depends on X86 && (CPU_SUP_INTEL || CPU_SUP_AMD)
++	depends on X86_64 && (CPU_SUP_INTEL || CPU_SUP_AMD)
+ 	depends on MISC_FILESYSTEMS
+ 	select ARCH_HAS_CPU_RESCTRL
+ 	select RESCTRL_FS
+@@ -538,7 +538,7 @@ config X86_CPU_RESCTRL
  
-@@ -555,7 +555,7 @@ static int __mon_event_count(struct rdtgroup *rdtgrp, struct rmid_read *rr)
- 	case RDT_RESOURCE_L3:
- 		if (!cpu_can_read_event(rr)) {
- 			rr->err = -EIO;
--			return -EINVAL;
-+			return -EIO;
- 		}
+ config X86_CPU_RESCTRL_INTEL_AET
+ 	bool "Intel Application Energy Telemetry"
+-	depends on X86_64 && X86_CPU_RESCTRL && CPU_SUP_INTEL && INTEL_PMT_TELEMETRY=y && INTEL_TPMI=y
++	depends on X86_CPU_RESCTRL && CPU_SUP_INTEL && INTEL_PMT_TELEMETRY=y && INTEL_TPMI=y
+ 	help
+ 	  Enable per-RMID telemetry events in resctrl.
  
- 		if (rr->hdr)
 -- 
 2.25.1
 
