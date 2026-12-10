@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920697;
-	b=VIwmatpoE9DQYfdHG9sJ1M4ZQaJL/yN9LlGwKaJBK1eF/hIR/+7DwJVZEB59jCLtWK5P
-	 QrCfSTu8QJmEdxrCfomhpq5Y3QZn0VWjgdChUZF66cbNb5DFuMrovXnocBECKomMUCD4z
-	 ccAhft9FOWIPQ3NITMNdyrqM03glbjV5bhR0NWLveUU/fwJNXwFS739nHjwNKA8G7guGI
-	 9hTcNnIv4zRvIyvbrKjPtakNueLuEY9WvsVIaPHf1sLpRmQepr3iDrZmSAgDHewpdKiqY
-	 1yFXryssoHvKSyli+2o6/NPBTC0VA6KOx8BNK094BdAKZA+b68k8DWldxpuYqJFKqGQ==
+	t=1796920745;
+	b=HbzbqUza6IJvwbB2PKVsEzgGlBWTMjnurKK0lbGfZTfMYVHmXmxJaQbV6jW5o7b1hYOS
+	 qwS8GvEYnBYXp6bUj22yGGSUyFKqDHxm7VETZ6OMVhzpoU8fHC0bVuBAhcPWfP9Ro9Ehl
+	 wWCDtyWyhyCLXP/ZZyNCnvnD9ZJsw3ElN2OaMHOdxvaduWAPRFLavyA6TxVBhEBPg7tYJ
+	 ZrY8orI2/dEezCIapyTXIRXBmbC2GTVElBcE6rdM5q5dW7kOgpoRkWUf4rw0uLOjDMiJc
+	 K3+Zx76Lx12cdBemUFvGpgjb1tdrCxBUyomMBQQFeJFYzsbBjfzTcDwPYU0dC/oaQIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920697;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
-	b=q38JPChHagLdTecTlHt3fV6JYYUPrbQYg4FBtUE7OxoQciC+ErRapA3oY6DvVeaV/KU2
-	 Tx2nfMhxTdzsL+uDwvz98wUfqkj7Z1KaBffpq8XE+cOn9dU7KQiAhSzjXhBsus8TdS/1/
-	 V3RT35ZXoz3IEZWjgtW4t/8I8GtxoPObacw1e2eb89sIzzz4qsDYBJmh+ToIWWGiKshl5
-	 3GSdrCI0EYF1pYIearMJuWd+tZAkO2sw8uMHCGgEbr5ByYCyBsw2qt7lEZiI5c9u9EPwk
-	 YJdPqLN3FhFuuCatvYta1yEBhGUyoXadI2yWbO4HMk0Ux2zYjX1CGLglFbMpCqfh4gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920745;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+	b=piYtdbPuFfnizMR/KewnYc/AzAR2Tkb+h4MWdWAd4BeGUa3oftRfz21etIUy+Q9+v0Bs
+	 pKJO+YaZoZBWTXmaIpWhjFrQYatkRw8gjl26iophdNfSZt5gfb0FE9gUbKKvRdPs8yeeE
+	 FGalNR4iBnC2Mqp+aGhZo41XVVcWftKYUlbs65Z0O3S/Qm9DQdn0RiIjnFNPd47teaLkI
+	 vriaCIRUK9XIYukajwVAKDzB+eQ5X96IaiXfJ0DwlK852loswk6ldmXNxChQoGoYyP84y
+	 cgF6CbKxS24B8hxO6d3SqDgybPAQ/X5oVk19QRQMMId3ipJyI/c1I9wRAytxdjrF75Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=docker.com;
+	spf=pass smtp.mailfrom=docker.com;
+	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bMTY+XPd;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8F0606A330;
-	Thu, 10 Dec 2026 16:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8F0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE744606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE744606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa
+	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=bMTY+XPd
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso662687a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:39:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796920696; x=1828456696;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
-  b=V6iKYMwa7jun4qCW6nUMihg86J9j8qxheTzEom3c8sUT3vrLnlP5B0M0
-   AbTUZCZWWRTsNGq+zA1h/Kc8R7YH+vr2mLe4iE2cYHtxe+rynxG6sYMAy
-   k4ecU/+OyvLqvc1Bh6J7lc681E1O1KGOBWSKJta7IJF5iYUGZ8oE8sxUH
-   0QNNNbR71+cgjqrWU1ofgUZaCAdWe/Eu38IkXCf1P6xjZFwRBFSH8iox4
-   GaYqt1Fqu9dBEk96hHqfESr6aaq1jF8RdxPje+xngX7zeReSB+IqyO4rZ
-   cDwQo7DqtBURcgDwprWG2oPB6YluOTCi4usqtbeodbervS+F9nIXgLb/6
-   w==;
-X-CSE-ConnectionGUID: MH28m7pfSoKOlaIpcPfq+A==
-X-CSE-MsgGUID: QNMj4wtASlm66jZaDhhb/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5796027"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5796027"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:38:16 -0800
-X-CSE-ConnectionGUID: hOfuHSr+TOW1Heq672vjdw==
-X-CSE-MsgGUID: iGX26YNMSwKQuj7A/ELiIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15518638"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa003.fm.intel.com with ESMTP; 10 Dec 2026 08:38:12 -0800
-Date: Fri, 11 Dec 2026 00:26:07 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Kishen Maloor <kishen.maloor@intel.com>,
-	Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
+        d=docker.com; s=google; t=1796920744; x=1797525544; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+        b=bMTY+XPd01KoOjQ8/WQRf93Cj4+Vt2sW3pk8DZtAi/p1IselhgRO8y8ECCUJ5GlZDn
+         /VC3yMSg+7ySRJfEZdZK5DqGFkvQuknMES2N1pfYJro8vHkuhKlkEj4zyYq74sdBI0uq
+         VtVYUqulnN17jD/o24db5m1tLC5zI4QpuA9JlRmyt56NrtBOLezz+WDiXL1qhKNDR5F7
+         K/nenBrhG5xxwQKtktR/FrquvD5H8tzexJPIgj2CPpwiH5vTwP1SqaweEdGB4AdNQvYz
+         O8sZZ2AUR3oX0f1akOusw+lY1eqwynwX/PyX4avGQ99PczG4Ilf+NDh9n63KI/F46kkk
+         z+Mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920744; x=1797525544;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m0oebr1rpsOSK4aNYjM8LIkzkq2uAaZer6maUD4haNk=;
+        b=120xWu7ZI/0cAkIUnzLjzvpu+Y3ediIJ17OBS+DcrbC10lUuVqbIlymwIagOun/NiY
+         TvNJhiovjFbKnlXGV77DKx7npfvb1hyALbDdP89dyqKVME0o5B8BNi5fPeSJ1CQ2/UaM
+         rDhC0O27DRRuuEy5nLQzAB9H4PGwEFAjBtNdgX9Ir89m5W7q8ZqvtRciC+5Py/kUUjE9
+         2KtQ5+z3jgGX8DwQ7Tn4Oxt2m1vu7fBNkJqGjIK0GV9oAw5ySoptJqe+UgB+ClKeWpHz
+         y3hL9v3joEUzSWwyVotJkeO5gDMXdToLhLoquDpLvg+rFkiPOnVKsoIqn3P0wXluIMqk
+         ixUg==
+X-Gm-Message-State: APuU4Z+3+KdmM0SO5hJIk1QFp/wj0ooqXnNoXFlvGJLvdz2vCKzkQvhs
+	F6KWWEoH8WDWXo2dWqyjfMzCBdWHnIH84EjCk0MVtsX3jyJrUej1DyVT9zsIxQm3u54=
+X-Gm-Gg: AZFdTZc/l2cRG3TxT1i+idRKvQ9PiTaBDYUvE16YF1afyo0AzLSA2ezPODj/g3vyApY
+	DDTyLL9GxvQjRRk4GJCVTrZKzPIhWJm5U1UAPr3Al4a+4kSUflgVUeOZHKc42p2FZoeTZS/5bld
+	mY8kJ4JKOpr1PIK4DD911lXhlhb5HyF7KGOv5JrnzNC1haGhrEyFjhWhYvMWgMkr3VUxJp46flc
+	/En5dJR9V+5tDx7DJPePBDKD0vqe7GSC7k+e2Hi3L09Yyq3lN0MjQFisFJszqT8ciXHJN6z12hg
+	gfmBVZnaKYFf2GG5VpGDUNxqOL1D3Z7P1J5zRWcDswp5/AV36JgqDyHjF94qOr82iolBh2wyeEB
+	n2NHAszp9SzvdKDue/i5yONoljHBm5eWLPLnk2jsdNh4tVP2R3twTWTds1758KdxLWvaKSTWlG7
+	DfeipsQf2bGR88q3uV8qDVDFJujYJp/IPwvGEK3er6Y+/0+Wa52DNk3c7gtOqc0LqW5GqfhLpJQ
+	5M7DemRMDi1AaZgK5gQMrk7PietpdtMMyLxMyqXmSy0N3P+MRFzhLqQzusJRyVqKLS/GgqZku6X
+	ZOO9FooyEyCqGysdnhX+vbX6cTIWi0Eeo5MIEA==
+X-Received: by 2002:a05:6a21:e08a:b0:3f9:563:a646 with SMTP id adf61e73a8af0-41dace8ce0cmr2864609637.2.1796920744251;
+        Thu, 10 Dec 2026 08:39:04 -0800 (PST)
+Received: from F7R9GP321C ([65.152.133.111])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm3903650a12.29.2026.12.10.08.39.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 08:39:03 -0800 (PST)
+From: Gao Xiang <xiang.gao@docker.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: LKML <linux-kernel@vger.kernel.org>,
+	Gao Xiang <xiang.gao@docker.com>
+Subject: [PATCH 1/2] erofs: open extra devices when parsing mount options
+Date: Thu, 10 Dec 2026 08:38:57 -0800
+Message-ID: <20261210163858.67419-1-xiang.gao@docker.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,55 +92,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axiqY_n8T2XdsADs@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 05:09:55PM -0800, Peter Fang wrote:
-> On Tue, Dec 08, 2026 at 04:44:05PM +0800, Xu Yilun wrote:
-> > > +	/*
-> > > +	 * There is a 1:1 mapping between a quoting session in use and a
-> > > +	 * quoting thread in the TDX-Module. Since KVM guarantees there are at
-> > > +	 * least as many threads as logical CPUs, limit the number of sessions
-> > > +	 * to the same number to ensure there is always a free thread. Using
-> > > +	 * the module's own limit would make the ABI unpredictable.
-> > > +	 *
-> > > +	 * In a typical setup where TDs aren't oversubscribed, there is always a
-> > > +	 * free session since each TD runs at most one session at a time.
-> > > +	 * Otherwise, let userspace handle -EBUSY when sessions run out.
-> > > +	 */
-> > > +	session_id = ida_alloc_range(&tdx_quoting_ida, 0,
-> > > +				     num_present_cpus() - 1, GFP_KERNEL);
-> > > +	if (session_id == -ENOSPC)
-> > > +		session_id = -EBUSY;
-> > > +	if (session_id < 0) {
-> > > +		ret = session_id;
-> > > +		goto out_unpin_quote;
-> > > +	}
-> > > +
-> > > +	ret = tdx_quote_generate(&kvm_tdx->td, session_id, virt_to_page(report),
-> > > +				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > > +				 &quote_size, &cmd->hw_error);
-> > > +
-> > > +	ida_free(&tdx_quoting_ida, session_id);
-> > 
-> > Why does the TDX module expect the host to provide the session_id, and
-> > given that the host just picks an arbitrary value and frees it anyway,
-> > what's the point of needing/choosing the argument?
-> 
-> My mental model is that sessions are a global resource in the TDX
-> module, and the session ID points to a slot inside the module. We
-> actually discussed having the module allocate states internally or
-> having the guest provide state pages in the TDG thread [1]. But now we
-> are returning to the host-based approach so the kernel does the session
-> allocation. In theory you could have more than one session per TD but
-> it's not a common case.
+Open device= paths in erofs_fc_parse_param() and keep the files directly
+in erofs_device_info. This removes dif->path and avoids retaining
+pathnames for the lifetime of the mount.
 
-The changelog says the kernel only allow one Quote request per TD at a
-time. So I'm wondering if we really need a dedicate ida to manage the
-session_id. Why not leverage some existing TD identifier? kvm_tdx->hkid?
+For block-backed mounts, claim and register each block device once the
+superblock is available. Check that the claimed device matches the
+opened file. Distinguish claimed files by their block-device inode so
+partial mount cleanup releases each file correctly.
 
-> 
-> [1] https://lore.kernel.org/all/24a751d16ba0dc37aa7774df5739f39734cf9aca.camel@intel.com/
-> 
-> > 
+Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+---
+ fs/erofs/internal.h |  1 -
+ fs/erofs/super.c    | 71 +++++++++++++++++++++++----------------------
+ 2 files changed, 36 insertions(+), 36 deletions(-)
+
+diff --git a/fs/erofs/internal.h b/fs/erofs/internal.h
+index c16dfa752cf9..d05d1a224854 100644
+--- a/fs/erofs/internal.h
++++ b/fs/erofs/internal.h
+@@ -42,7 +42,6 @@ typedef u64 erofs_off_t;
+ typedef u64 erofs_blk_t;
+ 
+ struct erofs_device_info {
+-	char *path;
+ 	struct file *file;
+ 	struct dax_device *dax_dev;
+ 	u64 fsoff, dax_part_off;
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index a55f553b24c5..1b02e7c1cc4c 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -137,8 +137,8 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			     struct erofs_device_info *dif, erofs_off_t *pos)
+ {
+ 	struct erofs_sb_info *sbi = EROFS_SB(sb);
++	struct file *file = dif->file;
+ 	struct erofs_deviceslot *dis;
+-	struct file *file;
+ 	bool _48bit;
+ 
+ 	dis = erofs_read_metabuf(buf, sb, *pos, false);
+@@ -146,34 +146,36 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 		return PTR_ERR(dis);
+ 
+ 	if (!sbi->devs->flatdev) {
+-		file = erofs_is_fileio_mode(sbi) ?
+-				filp_open(dif->path, O_RDONLY | O_LARGEFILE, 0) :
+-				fs_bdev_file_open_by_path(dif->path,
+-						BLK_OPEN_READ, sb->s_type, sb);
+-		if (IS_ERR(file)) {
+-			if (file == ERR_PTR(-ENOTBLK))
+-				return -EINVAL;
+-			return PTR_ERR(file);
+-		}
+-
+ 		if (!erofs_is_fileio_mode(sbi)) {
+-			dif->dax_dev = fs_dax_get_by_bdev(file_bdev(file),
++			struct block_device *bdev;
++
++			if (!S_ISBLK(file_inode(file)->i_mode))
++				return -EINVAL;
++			bdev = file_bdev(file);
++			file = fs_bdev_file_open_by_dev(bdev->bd_dev,
++						BLK_OPEN_READ, sb->s_type, sb);
++			if (IS_ERR(file))
++				return PTR_ERR(file);
++			if (file_bdev(file) != bdev) {
++				fs_bdev_file_release(file, sb);
++				return -ENXIO;
++			}
++			fput(dif->file);
++			dif->file = file;
++			dif->dax_dev = fs_dax_get_by_bdev(bdev,
+ 					&dif->dax_part_off, NULL, NULL);
+ 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+-			fput(file);
+ 			return -EINVAL;
+ 		} else if (erofs_is_stacked_file(file)) {
+-			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
+-				  dif->path);
+-			fput(file);
++			erofs_err(sb, "%pD: file-backed devices cannot be on stacked fses",
++				  file);
+ 			return -EINVAL;
+ 		}
+ 		if (!dif->dax_dev && test_opt(&sbi->opt, DAX_ALWAYS)) {
+-			erofs_info(sb, "DAX unsupported by %s. Turning off DAX.",
+-				   dif->path);
++			erofs_info(sb, "DAX unsupported by %pD. Turning off DAX.",
++				   file);
+ 			clear_opt(&sbi->opt, DAX_ALWAYS);
+ 		}
+-		dif->file = file;
+ 	}
+ 
+ 	_48bit = erofs_sb_has_48bit(sbi);
+@@ -489,6 +491,7 @@ static int erofs_fc_parse_param(struct fs_context *fc,
+ 	struct erofs_sb_info *sbi = fc->s_fs_info;
+ 	struct fs_parse_result result;
+ 	struct erofs_device_info *dif;
++	struct file *file __free(fput) = NULL;
+ 	int opt, ret;
+ 
+ 	opt = fs_parse(fc, erofs_fs_parameters, param, &result);
+@@ -527,22 +530,22 @@ static int erofs_fc_parse_param(struct fs_context *fc,
+ 			return -EINVAL;
+ 		break;
+ 	case Opt_device:
++		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++			break;
++		file = filp_open(param->string, O_RDONLY | O_LARGEFILE, 0);
++		if (IS_ERR(file))
++			return PTR_ERR(file);
+ 		dif = kzalloc_obj(*dif);
+ 		if (!dif)
+ 			return -ENOMEM;
+-		dif->path = kstrdup(param->string, GFP_KERNEL);
+-		if (!dif->path) {
+-			kfree(dif);
+-			return -ENOMEM;
+-		}
+ 		down_write(&sbi->devs->rwsem);
+ 		ret = idr_alloc(&sbi->devs->tree, dif, 0, 0, GFP_KERNEL);
+ 		up_write(&sbi->devs->rwsem);
+ 		if (ret < 0) {
+-			kfree(dif->path);
+ 			kfree(dif);
+ 			return ret;
+ 		}
++		dif->file = no_free_ptr(file);
+ 		++sbi->devs->extra_devices;
+ 		break;
+ 	case Opt_domain_id:
+@@ -922,15 +925,17 @@ static int erofs_release_device_info(int id, void *ptr, void *data)
+ {
+ 	struct super_block *sb = data;
+ 	struct erofs_device_info *dif = ptr;
++	struct file *file = dif->file;
+ 
+ 	fs_put_dax(dif->dax_dev, NULL);
+-	if (dif->file) {
+-		if (S_ISBLK(file_inode(dif->file)->i_mode))
+-			fs_bdev_file_release(dif->file, sb);
++	if (file) {
++		/* Claimed files use the block-device inode directly. */
++		if (S_ISBLK(file_inode(file)->i_mode) &&
++		    file_inode(file) == file->f_mapping->host)
++			fs_bdev_file_release(file, sb);
+ 		else
+-			fput(dif->file);
++			fput(file);
+ 	}
+-	kfree(dif->path);
+ 	kfree(dif);
+ 	return 0;
+ }
+@@ -959,11 +964,7 @@ static void erofs_fc_free(struct fs_context *fc)
+ {
+ 	struct erofs_sb_info *sbi = fc->s_fs_info;
+ 
+-	/*
+-	 * Freed here only if an error occurs before the sb is set up; at that
+-	 * point no block-backed device has been claimed (that happens in
+-	 * fill_super), so the NULL sb never reaches fs_bdev_file_release().
+-	 */
++	/* Devices owned by the mount context have no superblock registration. */
+ 	if (sbi)
+ 		erofs_sb_free(sbi, NULL);
+ }
+-- 
+2.54.0 (Apple Git-157)
+
