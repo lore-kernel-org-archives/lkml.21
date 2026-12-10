@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872703;
-	b=gecjq3nSldfxm9mPHuA7gio9NN8Mps4pPZaJ/2gU0OgffQuQVz5vVIhFkiw1/K2htCz/
-	 7LuXZaS7KsYU4jNO+wGBTkFKoZ/FdtvMl320EmChpUFsa5ekxBbkAX/kAXRNx1fu6t1H0
-	 452QQPgbuIZKKNKhHEciZ26IbL3ms3K3pszSQv5n7JKdSOblS7KEgJwAyoXizEXzdsTQs
-	 a0/v8j8fTWYXizDrGyR8DMqkkLGESpl0P8Cuez0NcWLOZZ8AdrX25SniRMGTACEempl5t
-	 nskvUR02X3wCgybmK62UM15eJ6E84bpz88XnflT0u6nVJ0/gMsJXSkeiC+XU5E8YnEQ==
+	t=1796872904;
+	b=2M7egI/6cC2VD7TdNln02KphCcd7VOSggliB3ralg1vNBHAlpsNq8Ll4AJlk1clpAVPX
+	 txAwHtrIJZwmH1X4/3lL+C9fZfeI0sQ9+ptyc2MGaHRNWst8t9yaDmamxkiHnN/UVsyeh
+	 oIXkHggW390cZqhL5EkFZ8QPxWIMSSN0P76IJ1GIQWHT2Y6kAjzZ4yJuRynJQUN2xbgZ+
+	 tdwq6JL9jfFXnB7TzNfeE3uE8JXtm5YpguNDUrdetcTbTaNQUQijQW0COfA1afPIW5gqY
+	 C88NuyIrPBh8MLQPU1vPww2gA/ReQQ4eFduJAHsxHNlPze6mBjFs8OKXAWCrbhUzbtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872703;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Type:Date:Message-ID;
-	bh=S3xIv+0d5brg+fJwxQ/siM3vd3yqpzsp6DvH0L7f0HQ=;
-	b=CDb6AlAwAq3j2o6ajanI3ZCVvcrL3L5z9MdQrQEaUfcHJi/ij85C5QNsUbDTGUaCB9IQ
-	 BxZrSzqKfXfP6zx95xBUeaBi5pKAlWHbt3hb/LVkIiHuScCjavN6MO33S2q4XWjP/9jRm
-	 Pt+/ss0Ow8bm+7pUqeSMXdYQ+TkZOnMXuOG7sc+j6NmEszWxAfqF+jWEFma/WXE7GP5rW
-	 VZwxmyLWsdQEF9FlgYazIZ37rvaEcZd1lAGRIuDf0ol+1CWqDnhqwYsmN/LAnD7tlecQ7
-	 yUPk3+7WYBtlYY2PIj7jNCpAuN7TzOaJgBEKy+Fu7ugYOtE2ZGstceYd91drF/K2yXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872904;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=YbzvXjQjbwdpC+70KvP9YyIRT/URD/ZXMEEydTAv9Mw=;
+	b=XWQEAMZa4IJUKShXlMS1vUhhsdLCbj/oKzKC9Yc7vJabyzVkq8jjJ02blgUJZ6hXC+f9
+	 4S/Y4ogzbOWH8wyx2pu1W6iUQ2AVo69DjpS0opWAwYYqtYPNbqzIUWJxcW77BMa7Psfgh
+	 J1jIf2fwahBLCRK3Qoo3ZErZ89+/6Zhe6S3tir0Mz48BMzQyk48+//zgDlCDOl0jXqpex
+	 o+tjhcEYPArBEnc6xkEUwZ4uRhzE4TNLvzrnM/mQHdXNZbz5kMuH516q6FznuAretIjxz
+	 A1T7h/RmU6G6fFhqfqIiVLyxg3hZig33n2+SuccqBw2Gzosa1Ry33PZh1C1kLfRxVfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s+rmVF7T;
-	arc=none smtp.remote-ip=91.218.175.33
-Received: from mta0.migadu.com (out-33.mta0.migadu.com [91.218.175.33])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=T1w0vFzA;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA41606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA41606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4287606A31A;
+	Thu, 10 Dec 2026 03:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4287606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s+rmVF7T
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=S3xIv+0d5brg+fJwxQ/siM3vd3yqpzsp6DvH0L7f0HQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796872700; v=1; x=1797477500;
- b=s+rmVF7TK+i+hlmfi8b4wTNmoedvMEfV0DGiCXUCXPL8Daj2eojMewu8G1Q9p3CnfA6rwBM5
- 0A84SLVBcHMvLeFjXvVCoObloFXAIp2cPnktVuJGJ/HZ6XoXoijsjp7qGFy5jt/hQiYZaS3cSxN
- fFMODMuO3s3Cgg7B6ECUw/T8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 78efaf2dbbdd16e1;
-	Thu, 10 Dec 2026 03:18:19 +0000
-X-Mizu-Trace-ID: 78efaf2dbbdd16e1
-X-Migadu-Flow: FLOW_OUT
-From: Alvin Sun <alvin.sun@linux.dev>
-To: Deborah Brouwer <deborah.brouwer@collabora.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-    Alice Ryhl <aliceryhl@google.com>,
-    Daniel Almeida <daniel.almeida@collabora.com>,
-    David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Sami Tolvanen <samitolvanen@google.com>,
-    dri-devel@lists.freedesktop.org,
-    rust-for-linux@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    sunke@kylinos.cn
-Subject: Re: [PATCH v2 0/2] drm/tyr: unmap regions out-of-sync with gpuvm
-In-Reply-To: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
-References: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Date: Thu, 10 Dec 2026 03:18:19 +0000
-Message-ID: <2797b42ad7e3fd21.1796872699@smtp.migadu.com>
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=T1w0vFzA
+Received: from PC-202605011814.localdomain (unknown [58.241.16.34])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706353809;
+	Thu, 10 Dec 2026 11:21:38 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	Milo Kim <Milo.Kim@ti.com>,
+	runyu.xiao@seu.edu.cn,
+	jianhao.xu@seu.edu.cn,
+	stable@vger.kernel.org,
+	Siying Cheng <chengsiying@seu.edu.cn>,
+	Xiaohan Li <xiaohan-li@foxmail.com>
+Subject: [PATCH] mfd: lp8788: Free IRQ with the registered dev_id
+Date: Thu, 10 Dec 2026 12:21:11 +0900
+Message-Id: <20261210032111.360429-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,26 +59,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25df8874003a1kunm030d18c3726a3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSk8eVhoZSR9NSBhISUkdTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJT0pVSk1VSE9ZV1kWGg8SFR0UWUFZT0tIVUpLSEpPSE
+	xVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=T1w0vFzAUR5jOxkObk2WTfiY0BwPALRSievtZ4mttahPZedcOKuxP93M8Ht85WaKgav0lol+FRESmLfvQ1/A9tw5aGPLo1T8ZfnfDzCq7zsyK68zVQW/S4Fg/F2OLaUAyVr+z/Jsg/HfwFpSBXkC+Q7MgVhwA8MGaMM1lAvJN+c=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=YbzvXjQjbwdpC+70KvP9YyIRT/URD/ZXMEEydTAv9Mw=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, 07 Dec 2026 10:16:02 -0700 Deborah Brouwer <deborah.brouwer@collabora.com> wrote:
+lp8788_irq_init() passes the struct lp8788_irq_data pointer (irqd) as
+the dev_id cookie to request_threaded_irq() and stores it as host_data
+on the IRQ domain. However, lp8788_irq_exit() calls free_irq(lp->irq,
+lp->irqdm), passing the struct irq_domain pointer instead of irqd.
 
-> This series prepares for the introduction of the vm_bind ioctl [1]
-> by keeping track of regions that may be out of sync with
-> gpuvm and allowing these regions to be unmapped.
+Because the dev_id cookie does not match, free_irq() warns about freeing
+an already-free IRQ and leaves the threaded IRQ handler active while
+lp8788_remove() or the mfd_add_devices() error path in lp8788_probe()
+destroys the IRQ domain and devres frees irqd, regmap, and lp. A
+subsequent interrupt can then cause a use-after-free in
+lp8788_irq_handler().
 
-I tested this series on my RK3588S board, on top of my Tyr ioctl series
-rebased to drm-rust-next.
+Pass lp->irqdm->host_data (with a NULL check on lp->irqdm) to free_irq()
+so the handler is properly unregistered and synchronized before removing
+the IRQ domain.
 
-I wrote the test tool with AI assistance. It maps 8 MiB, injects one
-allocation failure into an UNMAP of the middle of that range, then unmaps
-the whole range again. Without this series the second UNMAP returns EINVAL
-and the range cannot be unmapped again; destroying the VM triggers
-io-pgtable warnings.
+Fixes: eea6b7cc53aa ("mfd: Add lp8788 mfd driver")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Siying Cheng <chengsiying@seu.edu.cn>
+Signed-off-by: Siying Cheng <chengsiying@seu.edu.cn>
+Co-developed-by: Xiaohan Li <xiaohan-li@foxmail.com>
+Signed-off-by: Xiaohan Li <xiaohan-li@foxmail.com>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ drivers/mfd/lp8788-irq.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-The branch with the test:
-https://github.com/alvinsun039/linux-torvalds/tree/tyr-mark-failed-v2-test
+diff --git a/drivers/mfd/lp8788-irq.c b/drivers/mfd/lp8788-irq.c
+index 476bda247ec5..359f4f445b0d 100644
+--- a/drivers/mfd/lp8788-irq.c
++++ b/drivers/mfd/lp8788-irq.c
+@@ -187,8 +187,9 @@ int lp8788_irq_init(struct lp8788 *lp, int irq)
+ 
+ void lp8788_irq_exit(struct lp8788 *lp)
+ {
+-	if (lp->irq)
+-		free_irq(lp->irq, lp->irqdm);
++	/* The domain's host_data holds the dev_id used to request the IRQ. */
++	if (lp->irq && lp->irqdm)
++		free_irq(lp->irq, lp->irqdm->host_data);
+ 	if (lp->irqdm)
+ 		irq_domain_remove(lp->irqdm);
+ }
+-- 
+2.34.1
 
-Tested-by: Alvin Sun <alvin.sun@linux.dev>
-
-Best regards,
-Alvin
