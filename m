@@ -1,66 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934151;
-	b=zOaHibCgfVeNLBXf/aQHPzolUjNWlZuSgm8PKnrFkfeFBFG92vN0haupD+JG1F5FIi3+
-	 12dI6PiD+jDwY31WRCW0pHOwPm9+zNI4v8GBqvtvaHpWAdcuw6hrx6XpHLC10txdMBrYm
-	 trZIAKv5BwMsseOWrWxalddA00ykApszC6pS54xqpjinWlCOG9kxCX/XuAe97ZvksdDH1
-	 9FaaVSN3bo8Ovh5JGdd1TXhwg/M1+lkwOpJlcdk0mZSGRh9JNxyiDl/VHzSfQhWnKcKzy
-	 AkT47NmKLD6Ffp8+k/EsWNlCsYRd8mecz8sAwQYWqMnqvzdIzU+aLxWuD2O38+dpZDA==
+	t=1796934222;
+	b=ZogTV8luG5mt6fQ1fMROIQDPG6Bg7Yo0EsYavDoI6182h/zZET1755UMY0KKQ2BPuSDY
+	 TIERHkQQvRuSqii2kgMBszE6JOfUraVz4D2lcIs1+EIpbclgn78YXDAv+22fKNYr6ynpv
+	 5ukTdivKPFDqLcHkjDZOT7MdXCveRhhYhEltnDeZDqJ9U9ex7coQSGvliHi/cwhseifL1
+	 CyFkEzLdbKWNUCQ3gO48Emx4QjIoXfS+JFcIBtPMkwpquikYCUvEs9KaVKAO8PtYFt8ye
+	 qwwnPhiPnDn5p2+yfCbQz044ASLb/qIvNwR4JK/VPcdddxBL4H75VJbyBkHDyuxBtEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934151;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=APBXFebgZmoBfiJJgo5bzIab7ycJKOCqhg0TObdmLYg=;
-	b=t9VzMcrT21Dn5USbEjvlYpLRv7f25uveCZHGqrBMVbJqsziUyB2zVDwSqamGUYoY69QU
-	 vwj2mK5t0ywSX1pazh+4OCBz09UVsPHOlXruUd6BW6yGsZw7IB7AdXkestpa/jDjQkBos
-	 DRtoAUdVGMFxTLxl7cKwYVj/hUkZ9ZM3X3f17jbGq0TgSYshmHVfM1ubVI+FgXR2vuSMx
-	 dT2vDD6+upWW+6yC+SMo8MCracuxdAt0sOVsBDMI70s4vnqAmk8uWEWgRJB/uuh9rD40b
-	 qiKYydb8HXzR76qZ4E9PfVu+A8tauldEwlhmFegt/VbvM/+f31qcDcJBrgC+wBmWUNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934222;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tCVpdjruAwGgqjHchQrFshaDlHA0pG9gdxhJ6TOnB/U=;
+	b=Iibp3IWRszYBxtMK41t0wJk9OPpooLGvsUcwshjfgV/qU3j0L0eGjNZdi9xh3tlwK25+
+	 kNUq4t5ypm7foYtTnmzHF4ZOXWQ/OFjYlwJNpTe9ib4oFPb8XvgmXjACWO/maAJNyDG4u
+	 zUs6L6lB328SkU2N5Eas/qcbfMgBWCeG+72UyNCoD7ftQCjC52xAmzNvorAXITZK/CIPp
+	 srlBZODGQwCadJ4Li7vFZ2mflT6DzbD2NvVxdnIVfz8DwOec9zUu8lRMPYFISnEEmkgS+
+	 vFlnWqD2IcW5WXAJDvUz8t6KTyM3Mz53WU3i1qpoiuk+rQ4MPK035aHQAQ7LrROf+zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NPaFY1Aj;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F05EE606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5pVALHb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D63F606A31D;
+	Thu, 10 Dec 2026 20:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NPaFY1Aj
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF8C81476;
-	Thu, 10 Dec 2026 12:22:26 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7480D3F632;
-	Thu, 10 Dec 2026 12:22:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796934149; bh=7Y/x2Bff1YwMMWA9PLivOoqvaVWRO1jSEQMbKruCmjo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=NPaFY1AjGmkBVMQQWuFrVNHeTE0h2X2qwgD7f+/lzEUMXHaM5+Pzf/Lu4ikSxTCGe
-	 9NATmYY35A9RGj531juVBQsHTbHq1GEmc8P7otKNmzVzoQtRU5ASxL+im5EhNQJac2
-	 lj8GtsXUWeOPEHVouhv7oFHt0ECrx6OhJvUPNP5c=
-Date: Thu, 10 Dec 2026 20:22:25 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Carl Worth <carl@os.amperecomputing.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH 0/2] arm64: mm: Fix a TLBI operand and a TTBR1 write in
- the KPTI nG rewrite
-Message-ID: <axsKAb_DzqUgaeOm@e129823.arm.com>
-References: <20261203132517.428942-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5pVALHb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6831F0092B;
+	Thu, 10 Dec 2026 20:23:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796934222;
+	bh=tCVpdjruAwGgqjHchQrFshaDlHA0pG9gdxhJ6TOnB/U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b5pVALHbq/HqLU+0H0N5L024ExGCSaZTloy8WfqXcuI4ltbG1uXXevPqTSS85POWK
+	 qerJ5vOTZyA+75XD8UYMR54EkcIfw6UMNgOpg8OltcW+OaZuMexO0Na/E8zth55XK3
+	 v7Wu6a16oMNLqzAquF0UM3xPOP9ihOvbSmMvq9mpkPGsbVMR4Ng0b87MMVmhU7eMmn
+	 ID5ChhcRkKTpDmW19llWsp7GJJoJUHrpHAv+Uaw+uk4wKo3vVTen5Rrho6XbU/1SqI
+	 pJScSZcJxpkqwxM/jVr3woY36h3DiYyTFrGhnMXH/7rGHoVpe4zqI0QdTvWYdXeF6w
+	 m49+v5HJG5V6A==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Christian Schrefl <chrisi.schrefl@gmail.com>,
+	driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] rust: devres: check that data is still valid in Devres::access()
+Date: Thu, 10 Dec 2026 21:23:36 +0100
+Message-ID: <20261210202336.2524388-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
+References: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,60 +79,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203132517.428942-1-fuad.tabba@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+On Tue, 08 Dec 2026 09:04:07 +0000, Alice Ryhl wrote:
+> [PATCH] rust: devres: check that data is still valid in Devres::access()
 
-> Hi folks,
-> 
-> This series fixes a TLBI operand and a TTBR1_EL1 write in
-> idmap_kpti_install_ng_mappings(). Both came up while I was working on
-> the ISB fix to the same code [1].
-> 
-> The first masks the TLBI operand in kpti_map_pgtbl(). Its upper bits
-> hold a wrong TTL hint on 4K and 16K kernels, which can leave kernel
-> mappings global. I couldn't find a CPU with FEAT_TTL that requires
-> KPTI, so hitting this takes kpti=on. The Falkor workaround in
-> tramp_map_kernel has the same unmasked operand. I left it alone, as
-> AFAICT the CPUs with that erratum predate FEAT_TTL.
-> 
-> The second converts the temporary pgd's address before writing it to
-> TTBR1_EL1, which changes the value only for tables above 2^48 on a
-> 52-bit PA kernel.
-> 
-> Both bugs were introduced by commit 47546a1912fc4 ("arm64: mm: install
-> KPTI nG mappings with MMU enabled"). I left out the Fixes: tags, as I
-> don't think either is worth a backport.
-> 
-> Tested on QEMU (4K, and 64K with 52-bit PA) and on FVP, with "nokaslr
-> kpti=on". The second bug reproduces on QEMU with RAM placed at 2^48.
-> Without the patch the boot hangs, and with it the kernel boots. I
-> couldn't reproduce the first, as QEMU ignores the TTL hint and on FVP
-> the patch doesn't change which mappings end up global.
-> 
-> Based on Linux 7.4-rc1 (6628e7d4c6b25; also applies to arm64
-> for-next/fixes a7e632493acf3).
-> 
-> Cheers,
-> /fuad
-> 
-> [1] https://lore.kernel.org/all/20261120121638.194154-1-fuad.tabba@linux.dev/
-> 
-> Fuad Tabba (2):
->   arm64: mm: Mask the TLBI operand in kpti_map_pgtbl()
->   arm64: mm: Convert the temporary KPTI pgd address for TTBR1_EL1
-> 
->  arch/arm64/mm/proc.S | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> -- 
-> 2.47.3
-> 
+Applied, thanks!
 
--- 
-Sincerely,
-Yeoreum Yun
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+
+[1/1] rust: devres: check that data is still valid in Devres::access()
+      commit: 6da49366be87
+
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
