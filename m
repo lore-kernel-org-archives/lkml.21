@@ -1,90 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916815;
-	b=s+bi8c2zR/hTmuh1dJGc+olllXiG95czKAv0UCmNhxq0rQKcpSanfzkqMSYedE7NYG+V
-	 bP783opoEWihHRysBohyl1SvRReq/uW18qdIXXBPUd6bTf1I9U+cI5Bz9GooEZeW9kzKs
-	 hAvVWRsNu0D2w864ltq7bib/gkbuR+UEz7O39xSSayhn7aAp+9Za2hGY8IY0o3IhsZ5ik
-	 InRN8sQoiag9ya8qxVys2T0wBkKTDQikEpiew/qDreSlEvQS4ddAVkZEh6Mw4eX0//lmd
-	 cLCfNQ/vDpANth2/R8ya4gNpMTVpkZvL9bdfyxb0A0zzu4sOhH0F6jiwEPmRJHM2MyA==
+	t=1796916831;
+	b=zYmxEhFLy/UafEJ0GoxFB3HE9MpIjpo970mbhaF9sCExsT8GWzoQFFDyXOkaiKY68p/b
+	 DWXarOXFQVEsWvfSsQB05YgIgKDCCrWtl+KkBZ/LigrYz+vk/RkfWRMzZhdCNYoJcre+h
+	 Mdz9E/J/G94JOa/Rnhu3Z7U6N3muCQZRyAPaBiAJMvQVYdLiUpHnPYC9Oo2Cw1qRUUk0j
+	 Q24Kh+uxrHYG2A7bh5JTPgXzYdd8kRMtUaaPP2U640bZJSlfhjWw3+GMhZxGoym9rRKiq
+	 HUkZR0Q6ig1VSYmuKnMdj2TRDJLxP+06ak3XEdjoRh4sv2u4d79UzJp5eGUCLy13LZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916815;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=nAVWujrxvg/0yceAz2/p9Cqvu4g5HWTz6qgaK/PJdNM=;
-	b=giGMDPYZ4jCRREmVL1rA13nmz2Peby2T8p90EiyOfmJUxdtrPNocQDGG62TPocydhwX8
-	 1h1nxrERJ4Er8CqUvNp5wyQ0thDMEjRkfyKUPuV/gkZa7q7nWGIwb0oh+Uw6KaALzzR0o
-	 93CYoQfJgf25el0WmaQ5XWFL/oLXTQVZt80njpZWvhNgApI00b6N9KcCt4GaP03qpF65g
-	 K+/MCzDc9Mlu44ONcsTgjBcRseCZERFyLFYu14NlLPsIgSsp4KkuYccEOtb588HVqdahw
-	 BBUGAnOJlcFXgdn2c3MNv916PAe0JKzF19hbGOlUjx3ESAFSewMPSEEVIigijVTnD2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916831;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QUv+JjoRqzagJK/9p4Oa7ldpYcebqwDligZMPE7krzU=;
+	b=a0FYrOvkQTByQVu/DEp3dn5MeqysGgbxhAG76LNovQ558oRmv8O0H8ZoI6eMwvdNNEJG
+	 ayDlfPXlJWrI2zJ+cL8EuKyU9Vs7Yjb+Db5wupSncAGfQzNmE11jh92KEpJbVzoRY/ibT
+	 EA60RdJzN9QoZhCJij8lJYX86zWj5BKRa//vN4vtYQOerihBlDVYt/+iMHFWIRAhiuCGd
+	 J6E1t/m2aUT5un+SxeLqXHb/uqjkTHc5xxkzDB9b+rArN3y2lsFXjyDYWOJb3Q0+ofbgP
+	 4FtTiXCaCFwdT946/KNK17fLS3qUKmTgAIjENc1hDJyp5Z+RCWnXY4EUtGtem4OLqBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qz0G+nsF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXvywMw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FA6606A31A;
-	Thu, 10 Dec 2026 15:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44FA6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D02606A31A;
+	Thu, 10 Dec 2026 15:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qz0G+nsF
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 430804E4194C;
-	Thu, 10 Dec 2026 15:33:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 11349604ED;
-	Thu, 10 Dec 2026 15:33:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 21D4911ED1302;
-	Thu, 10 Dec 2026 16:33:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796916806; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=nAVWujrxvg/0yceAz2/p9Cqvu4g5HWTz6qgaK/PJdNM=;
-	b=Qz0G+nsF+1W7KccV3/WPJ3C3Do3NrrgO0m6iM3duxgHGmwOnvdT2Pi9LgVr7a63IeirxE5
-	yH5IQwSYy1FfKEb2Ba8Cg4HfP9LKrU2I2J+Dva8QCau2Rix7mTwvHiXPsjXE0z5xmh7bmr
-	J+UiDRbmkFmWq/KWlDS2RcYBhVhfXltzWE4Z4SUZdG6uPbCclQLec+Au5rLwzZ/WqmEGjJ
-	yjN72HGo7/x+FZqhGnqK2SVRbYygfZxWCT1I9iK8hiieC2yHZ4k6szaIMu541OP4mqNyvZ
-	m8mW84TTC+7bBcBKOONkkU5vsq1425HmnZE5eBkyeYwbCx8TSTwxC/42gmLELg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject:
- Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset handles only
- on success
-Date: Thu, 10 Dec 2026 16:33:15 +0100
-Message-ID: <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
-In-Reply-To: <0174bdcc48395c8365acaebda66e65ce240dcb8f.camel@pengutronix.de>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-12-2ccdd4be45dd@bootlin.com>
- <0174bdcc48395c8365acaebda66e65ce240dcb8f.camel@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSXvywMw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51531F00A12;
+	Thu, 10 Dec 2026 15:33:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916831;
+	bh=QUv+JjoRqzagJK/9p4Oa7ldpYcebqwDligZMPE7krzU=;
+	h=From:To:Cc:Subject:Date;
+	b=PSXvywMwhHEQoYpnel6c2pX4rSzeWHxCGZHTojHcOPQtfBjYanf5Lnspvcx9bbUA0
+	 0UsI2hqc3A/FxPHQI142Ktp8JOpkGF8o6mYkzcBonu/BfK947TDLz7v4GKQK+sCKZZ
+	 NsENNWAdseKnWSADm6rpd5pv95ohGyAyUrDAzg8O8REp4VGZVSvellD8Xl1Ba8D6rc
+	 ORnpdChjWSI/I1Qv3L2eMiTt9z4F6X4vg+Zb5tfXZyoH+aO22DiE5wgvvXOkRpj4pE
+	 4lZJeWuxh579r1Z6PUWwXPdJCb9pP5jnhTRrE8KeAmGSIbDlqxpzczOCWfyu90VevA
+	 7OzJcFq7mYjvA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>, linux-arch@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v3 0/5] kprobes: Fix optprobe cooling, reuse, and enable_kprobe() when disarmed
+Date: Fri, 11 Dec 2026 00:33:48 +0900
+Message-ID: <20261210152924.65352-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,57 +55,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
-> On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
-> > Retrieve clock and reset handles into local variables in tp_of_get_clk()
-> > and tp_of_get_reset(), and store them in tp_data only after a successful
-> > lookup. A failed lookup then leaves the corresponding zero-initialized
-> > field NULL instead of storing an error pointer, simplifying subsequent
-> > error handling.
-> >=20
-> > No functional change intended.
-> >=20
-> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > ---
-> >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++------=
-=2D-------
-> >  1 file changed, 23 insertions(+), 19 deletions(-)
-> >=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 05ebed86c5db..62fc47e15de7 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *tp_d=
-ata)
-> >  static int tp_of_get_reset(struct tp_data *tp_data)
-> >  {
-> >  	struct device *dev =3D tp_data->dev;
-> > +	struct reset_control *rst;
-> > =20
-> > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(dev, 0=
-);
-> > -	if (IS_ERR(tp_data->phy_rst)) {
-> > -		dev_err(dev, "%s: failed to get reset\n",
-> > -			dev->of_node->full_name);
-> > -		return PTR_ERR(tp_data->phy_rst);
-> > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
->=20
-> Is there a reason this reset control is not requested by its name
-> "torrent_reset"?
+Hi,
 
-Hello, yes, it is simply for compatibility reasons. In most device
-trees, the reset has no name since it is the only reset. Only the device
-trees with "torrent_reset" and "torrent_apb" resets have names specified.
+This series fixes three corner-case state-transition bugs in kprobes and
+optprobe (`kernel/kprobes.c`), followed by O(1) optprobe queue-state
+tracking and inlining of dummy `arch_trampoline_kprobe()` definitions.
+These issues were found while formally modeling and verifying the
+kprobes/optprobe state machine in Lean 4.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Here is the previous version:
+ https://lore.kernel.org/all/20261209133028.65491-1-mhiramat@kernel.org/
+
+Changes in v3:
+ - Patch 2/5: guard kprobes_all_disarmed with !arch_trampoline_kprobe()
+   in do_unoptimize_kprobes() and unoptimize_kprobe(); also force
+   unoptimize/disarm in reuse_unused_kprobe() when kprobe_disabled(p)
+   && p->post_handler is set.
+ - Patch 3/5: check !kprobe_disabled(kp) before smp_rmb() and
+   READ_ONCE(kprobes_all_disarmed) && !arch_trampoline_kprobe(p) in
+   opt_pre_handler(); add NOKPROBE_SYMBOL(arch_trampoline_kprobe) on
+   x86.
+ - Add patch 5/5 to introduce CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE and
+   inline dummy arch_trampoline_kprobe() implementations.
+
+Summary of changes:
+
+1. Cool optprobes when dequeuing from `optimizing_list` in
+   `unoptimize_kprobe()`, and promote already-unused `cooling_list`
+   entries to `freeing_list` on dispatch for single-grace-period
+   reclamation.
+
+2. Fix `reuse_unused_kprobe()`, `do_unoptimize_kprobes()`, and
+   `unoptimize_kprobe()` when kprobes are globally disarmed or when the
+   reused probe cannot stay optimized, preserving PowerPC's trampoline
+   kprobe and disabled-first perf/tracefs reuse without calling
+   `arch_disarm_kprobe()` twice.
+
+3. Clear `KPROBE_FLAG_DISABLED` on the target probe (or aggregator) in
+   `enable_kprobe()` even when `kprobes_all_disarmed` is true, and guard
+   `opt_pre_handler()` with `smp_rmb()`, `READ_ONCE(kprobes_all_disarmed)`,
+   and `!arch_trampoline_kprobe(p)`.
+
+4. Track optprobe queue membership in `struct optimized_kprobe` so
+   `optprobe_queued_*()` checks are O(1) instead of scanning all
+   generation lists.
+
+5. Introduce `CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE` so architectures
+   without a kprobe-based trampoline inline `arch_trampoline_kprobe()`
+   as `return 0`.
+
+The patch 1-3 are actual bugfixes, and patch 4 and 5 are follow-up
+patches for performance. So the last 2 will not go to fixes branch.
+
+Thank you,
+
+Masami Hiramatsu (Google) (5):
+  kprobes: Cool optprobe when dequeuing from optimizing_list
+  kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
+  kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
+  kprobes: Track optprobe queue state in struct optimized_kprobe
+  kprobes: Inline dummy arch_trampoline_kprobe() implementations
+
+ arch/Kconfig                       |   6 +
+ arch/arc/Kconfig                   |   1 +
+ arch/arm/probes/kprobes/core.c     |   5 -
+ arch/arm64/kernel/probes/kprobes.c |   5 -
+ arch/csky/kernel/probes/kprobes.c  |   5 -
+ arch/loongarch/kernel/kprobes.c    |   6 -
+ arch/mips/Kconfig                  |   1 +
+ arch/parisc/Kconfig                |   1 +
+ arch/powerpc/Kconfig               |   1 +
+ arch/riscv/kernel/probes/kprobes.c |   5 -
+ arch/s390/kernel/kprobes.c         |   6 -
+ arch/sh/Kconfig                    |   1 +
+ arch/sparc/Kconfig                 |   1 +
+ arch/x86/kernel/kprobes/core.c     |   5 -
+ include/linux/kprobes.h            |  23 ++-
+ kernel/kprobes.c                   | 269 ++++++++++++++++++++---------
+ 16 files changed, 216 insertions(+), 125 deletions(-)
 
 
+base-commit: be4c8222d931dc63b69d242b843b44b46fa0b193
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
