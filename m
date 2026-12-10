@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796935985;
-	b=ADWjW/thI/TtkUa39bH3kU9E3Iy2XcXdRax3pv6ibFNv/jB5DhMremeO2iE/5VN8EXhg
-	 lsnIUx+vbNgj7Hgyq7LRfhZuppygYR84h0X0s5eRhNzd5VOszcFDvMKg7Kjs/attzOwnC
-	 nk0k3ttZghsbYYzjBmHCnB4w5oGan9GnUahL7cKzi9lClMpkEkJgQhz7+W7D/EDtWZL2w
-	 xzS2vHFH9sm9lPdoh0v/Rb3yVd05X9ZkY2xTk6Y0weSwG8bjz+rbdg5oaWshBci+990fx
-	 8nNccAce7Di395Mx+Pht2UDGlCSrBN5ML91VEOCghCCiF2zon6cgBZJketcB/SeC7Bw==
+	b=lmBmrpQJ2PobVOPBkQ7ztEgAHxhdUvnKXw7m4zTWH2NjX8Z8YtsdvaRNsJwzuWavSVtz
+	 JEo91QmFxgAojXHOJp0srkk3h5wC4asFloXV8lQX41+P12GuLqMFYsFt7riTH/V6WnJnd
+	 VQNbGfg3VSUbYuo/lBSm0eR2jcEDu5hNruu4tnXP2rF3+54bnfnp7shvForySAZhjbAzU
+	 Z0IzXubNyTQjSDNILAvS8Pk06X87vGlVqb6SZC2Ii4hDpIMRjCfcFHRQH7zFB6md2B0RX
+	 0N9uyYCxjIVjLdgYQcAh2pIIzwC9dt+ca+VEjoDSMmFGho8fD4pE3ypTLqiExFBTX1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796935985;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=wAbKFFY0aRFjxprmPNUBn32OTwc2wjivtHLsCOibTsI=;
-	b=iRtYGtSoBcXWvKlNzP+E5XYPo5Sz8I4hSvL99J78sfJlCgoSNod9tImUw/dpXWz06qBO
-	 N0neJ5ODclG3XOTos1MT6JvkeKINx8V6MBoZVB7y7yDWOY0He8VI/96NFZJpp4UxRST2g
-	 oGEpzH3MpMgfY9eg8xMizb26uLzm0F3/7h8MONS0a0A9awBFWrpvGqUUTyqJgcn4KP6e6
-	 207fPfC14SBcTDA2y4m9/aI86xDZ+LpYc7lD+9jCqhVbABhbzHXgN/KGyrPLC/wT7aq2m
-	 1BJhoiwMzawcTaUrncCzMKBCKI3h8uZsYmpNqg5rosR4wCTv3tSGLYqJ/wwP+9wF24A==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=ug7s/ndgTfk7Dlgj1Lt8+lFZQgnroV+sPAMJK01UWeQ=;
+	b=OAGvFn2Wx50nBQ/p6oZ75JyMvSaOOUc8X9gE2+VbtxhhE8g1iiLThZRusJ63/ionKfbr
+	 yIhO77clKQpA7xldBkeaCMr+RDiy0H7t/PCkb3uFzdyMquXqzd0sYdvF8z9p5U6kf8V1o
+	 +TqtLLu71yS4s0ZwjKQ8V4xrK20c+p4xlNQ8IGSQROvXhiXaboWFhw1pbL+7TM/ZA9NZn
+	 qHmymgjcjTGxpoyoagi/vJrNMNcuD1TiDv+f9Rbh2AMr+BwcmPUXK73HjWuysbBTl1BKY
+	 s7Tj2yc725jf8xe05QXor6eY8ca8x9qR/EducR/0htxy2cm6Ir/wmT1Y/vxkGmOpjog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yoxcu.de;
 	spf=pass smtp.mailfrom=yoxcu.de;
-	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=wnQ+gmyZ;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=WYNLngIQ;
 	arc=none smtp.remote-ip=194.36.144.171
 Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9A0606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98887606A325;
 	Thu, 10 Dec 2026 20:53:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D9A0606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98887606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=wnQ+gmyZ
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CF2641D87B39;
-	Thu, 10 Dec 2026 21:53:00 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=WYNLngIQ
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88F5F1D87BB2;
+	Thu, 10 Dec 2026 21:53:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
 	t=1796935982; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=wAbKFFY0aRFjxprmPNUBn32OTwc2wjivtHLsCOibTsI=;
-	b=wnQ+gmyZPMGOvkBJhfwQj4Kqq93oF6tsnWRzyhqr7QbkWcaJxG466pTIPQZ9NQHyk9T8i6
-	DuTaCbAXzcBT57SODMp2ihGVX9LrY51kSZDIsyVbgzrMHaZO74UbLQtsRaZ8DYZUdh6Hpw
-	TDPa7fp49F83+OBEfKtMsCYbC23jAVyH/zwkfkIoW318CF/w34AqthVlwz5nofcIRrK3dm
-	Y1bgGqLgqFZXpBVNS12QGmDS573zMHGDvRgaEHlYf+fvTsmw9jOtcKbX6Zj9dDa7UkCKOg
-	bI+C/9/HNe30I1vZmTZ3JBDcQs81RMfb/w3kfn30RBMd+C7AAYOnht9+2Fx08A==
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ug7s/ndgTfk7Dlgj1Lt8+lFZQgnroV+sPAMJK01UWeQ=;
+	b=WYNLngIQjNSOAnwEhMWRkAWR6+1l4/g828P1zYUzVdOgjA8vLyVkHQakHNkw1g+4QXtHCw
+	HYTTQQRMWwAau5GJzrSz7/4aDOJmgtlGrLYGQDJ1IKO+UBY2ufDxccOD2qABRQfQVuX3dj
+	75U57YymIcxqsGtFPB3Z81+ijYttIYst9LkcSLZajN7MJN+35GwLRjOytwwqNyXIA/vxV9
+	plLtD1Q6GQqEn5SDfP2SIafJ7NERZ48gsct5yQhiuVqwDvIOdhWj1pdbSKHz0Ho844HVwu
+	kf9lH2+zorwbSOUsuvH4ctjppvgX8TiJlGChJG85ey3WnwTlLMOzlrWut8RsKg==
 From: Michael Auer <mick@yoxcu.de>
 To: Jeff Johnson <jjohnson@kernel.org>,
 	Loic Poulain <loic.poulain@oss.qualcomm.com>
@@ -51,10 +52,12 @@ Cc: Shunsuke Nagashima <shunsuke@nagashi.ma>,
 	ath10k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Michael Auer <mick@yoxcu.de>
-Subject: [PATCH ath-next 0/2] wifi: ath10k: WCN3990 station disconnect fixes
-Date: Thu, 10 Dec 2026 21:52:49 +0100
-Message-ID: <20261210205251.1753951-1-mick@yoxcu.de>
+Subject: [PATCH ath-next 1/2] wifi: ath10k: wmi-tlv: complete key installation on the WMI event
+Date: Thu, 10 Dec 2026 21:52:50 +0100
+Message-ID: <20261210205251.1753951-2-mick@yoxcu.de>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210205251.1753951-1-mick@yoxcu.de>
+References: <20261210205251.1753951-1-mick@yoxcu.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,49 +70,43 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-On WCN3990, every station disconnect stalls for 3 s on the key
-removal, and afterwards the WLAN firmware keeps the modem awake until
-the next association. On a OnePlus 6 the phone then draws 100-270 mA
-in suspend instead of about 20 mA.
+ath10k_install_key() waits up to 3 s for install_key_done. Only the HTT
+security indication completes it. WCN3990 (WMI-TLV) firmware answers a
+key removal with WMI_TLV_VDEV_INSTALL_KEY_COMPLETE_EVENTID but no HTT
+security indication, so every station disconnect waits the full 3 s and
+logs:
 
-The series applies on top of Shunsuke Nagashima's "wifi: ath10k:
-WCN3990 station fixes for failed connections" v2 [1]. Patch 2 extends
-his patch 2 (VDEV_DOWN after VDEV_STOP for a station vdev that never
-came up) to every station vdev, so it replaces his was_up flag.
+  ath10k_snoc: failed to install key for vdev 0 peer ...: -110
+  wlan0: failed to remove key (0, ...) from hardware (-110)
 
-Patch 1 completes the key installation on the WMI-TLV event, so the
-key removal no longer times out. Patch 2 brings a station vdev down
-after the stop instead of before it, as Qualcomm's own driver does.
+although the firmware event arrived 1.6 ms after the command (seen with
+debug_mask WMI on a OnePlus 6, firmware WLAN.HL.2.0). The event handler
+only logged it.
 
-Tested on a OnePlus 6 (sdm845, firmware WLAN.HL.2.0.c8-00050) with [1]
-and this series backported to an sdm845-mainline 7.1-rc1 based kernel:
-normal disconnects take the vdev down once after the stop, without the
-key removal timeout. Aborted connection attempts still get the down from
-[1], Wi-Fi reconnects normally and the firmware did not crash. 20
-minutes of suspend after a disconnect: modem asleep 81 %, 18-20 mA. The
-same WMI command order has been in daily use on this phone since
-October. On ath-next the series was build tested (W=1, arm64 and
-x86_64). I could not test other chips.
+Complete install_key_done from the WMI-TLV event as well. The HTT
+indication still completes it for firmware that sends one. A second
+complete() for the same key is harmless because ath10k_install_key()
+reinitialises the completion before each command.
 
-Tool use: the analysis, the code and the commit messages were
-written with an LLM coding assistant (Claude Code). I reviewed all
-of it and tested it on my phone as described above.
+Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
 
-[1] https://lore.kernel.org/linux-wireless/20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma/
+Signed-off-by: Michael Auer <mick@yoxcu.de>
+---
+ drivers/net/wireless/ath/ath10k/wmi-tlv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Michael Auer (2):
-  wifi: ath10k: wmi-tlv: complete key installation on the WMI event
-  wifi: ath10k: stop a station vdev before taking it down
-
- drivers/net/wireless/ath/ath10k/core.h    |  2 --
- drivers/net/wireless/ath/ath10k/mac.c     | 35 +++++++++--------------
- drivers/net/wireless/ath/ath10k/wmi-tlv.c |  1 +
- 3 files changed, 15 insertions(+), 23 deletions(-)
-
-
-base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
-prerequisite-patch-id: 4dfd342fc7ee55af8144dc34edc276ef8a683b1f
-prerequisite-patch-id: 5ff7af6db7261bc57a77ad1de5498360d0e6acef
+diff --git a/drivers/net/wireless/ath/ath10k/wmi-tlv.c b/drivers/net/wireless/ath/ath10k/wmi-tlv.c
+index 01f2d1fa9d7d..36234299d116 100644
+--- a/drivers/net/wireless/ath/ath10k/wmi-tlv.c
++++ b/drivers/net/wireless/ath/ath10k/wmi-tlv.c
+@@ -756,6 +756,7 @@ static void ath10k_wmi_tlv_op_rx(struct ath10k *ar, struct sk_buff *skb)
+ 		break;
+ 	case WMI_TLV_VDEV_INSTALL_KEY_COMPLETE_EVENTID:
+ 		ath10k_wmi_event_vdev_install_key_complete(ar, skb);
++		complete(&ar->install_key_done);
+ 		break;
+ 	case WMI_TLV_SERVICE_READY_EVENTID:
+ 		ath10k_wmi_event_service_ready(ar, skb);
 -- 
 2.43.0
 
