@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936662;
-	b=kDpmRgQEBz4grjqkuWpHtkNdwHf/mIgXZrhF8NJaJAgYf47hTSUJ0spU7J2YYXXtXQ+t
-	 1r0JCAwafMLsJ/mOqdiUQqnPkWOZaP0INzi/vE+ItDVY3pUITmI3QgW2MV4QUnZeKPxH2
-	 8ZbjVIuy7vc/zqUHlRPq+B/xU7w8thaCCDuiUEKgvwZmBGObtuMiZv/G+HI3UNVu1ptu1
-	 onb/wNNz4NCuiDK+jYfgv76rPiwpiRkotsaMbs3YA5Y+ui/q56/kOITghPdBwVaHYFcbU
-	 7tbxGKkliTmN+T6gz2tIiFowRT5sJmiUiBhbSth48uTf8XaS4kcWOIUMH52jPEZ9LEg==
+	t=1796936689;
+	b=uiZ+HtGbdksM5pcrptKKQHhRtHUboPx4ho4214P6bNkEpuAOzMBhR7k8ViOib0SFcoiL
+	 AnJmUEnPuqgKYLICdfx4QtWOvj0LWt40mB0Nfrjv9oDIyi1dyhOfQcsI94WhNLexutSPX
+	 abRdKAlRD4Y6hocJ8RpTXm+FNAt2uIFdkopWsOhj1NzMNudirU7UspTSbjZXC+/DdQr+8
+	 gDuZUdeHzfEu2JIy+BAzvb3XEBcJzu2S8yXzqbwi3gF1/71uEM1MmzLhx91wt986Kaka1
+	 z3Hqdbdn8Oc+tb8Scr8GtrB84t7TV7nXy0EiQihq3bq6PFEHcUQ5YL8oEqmsqhJDRQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936662;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YiQf+Y/yBsP8+wEfJTGIuXFPRyiVsxwRFBhAhcPe0X0=;
-	b=ZwbLSbx6WFOh3xNFMAG95r88kzryOjMQgsecXfcV8FkmpgbtjIGH+B0xkIxAXzptzO4t
-	 ODZXnWxlG15Vf2rsbNXvGAOiXRmputMdK1PyWdBOOgf2e/sqEEPLQHfM+j9xKYOthV8dA
-	 3hAN9Bam46w3ea9Zl70tMOVAiwzGCk1l3ripYPsoeyp3slAlj4rMenIMacA4CA+rqI56q
-	 55bfXYjMMCFGKOUOmVM6sXrgnbKOr4GNgSUzspz6x+Evy3M74qaySiXhAWXB8FEs9szUO
-	 iL9vI371dmO3s/ic6B2W378Z0feqAUcR/2A+HVLSWNa8nSDbm5miWI8fF8bxkKmJ1Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936689;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:
+	 X-EPHeader:X-CMS-RootMailID:References;
+	bh=6FSQkmHx/f9F6xqbFM3xRSGtrJxzmXf8GGyRTviIW2E=;
+	b=DAtjGmkh8GkhBxsCItutADwjhD29fQQH1sp+gCyBdm/HWTAeMT8jpDmH0RNnSXlKF02Q
+	 PSk+eqkceIpll52LDn2ei8Ddlz0sFLDzqjljxVC18dBMvXZ+wQ7bB51Llo7RtXtBrf6aR
+	 2H883aP4VzsWjiCIGrXar2mLIQ8ghWboNst8bnvuiSJgdrluYt+9vryAcXGaMEzFoA8NV
+	 eAen1y3bRXWnBquora1K5o2qLPnvc6WLqjmp48X5rh7kv0Kih7x0m4TEuJg4FCA0M+zrX
+	 AIdp09VUtEO/CbgiPRcW3pLpB9ueLyLoHTZHOnOQtgKnlnGmAsEf2mVWCCZyIfe6ORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.46
-Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lrfMG+CC;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB7F606A325;
-	Thu, 10 Dec 2026 21:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB7F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jllXx5hp1zpTm3;
-	Fri, 11 Dec 2026 05:03:13 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id D86104055F;
-	Fri, 11 Dec 2026 05:04:17 +0800 (CST)
-Received: from [10.81.204.128] (unknown [10.81.204.128])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0Dm7Wa4ExtrczQMAA--.16261S2;
-	Thu, 10 Dec 2026 22:04:17 +0100 (CET)
-Message-ID: <2b733f25-f6f2-4b21-8925-6a26c98c4285@huaweicloud.com>
-Date: Thu, 10 Dec 2026 22:03:50 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B04606A6A6;
+	Thu, 10 Dec 2026 21:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B04606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lrfMG+CC
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210434euoutp01faeb42a03abe4e462db5aee13e5e885d~wAGKhIRja2042420424euoutp01G;
+	Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210434euoutp01faeb42a03abe4e462db5aee13e5e885d~wAGKhIRja2042420424euoutp01G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796936674;
+	bh=6FSQkmHx/f9F6xqbFM3xRSGtrJxzmXf8GGyRTviIW2E=;
+	h=From:Subject:Date:To:Cc:References:From;
+	b=lrfMG+CC4omVEjoYkYKYrn6EHLT4UvFO8AU/XRZxUrPB8/HgDQLy3xZOrCXySAzJW
+	 jSJlProW7Bu7vQow4TwCFQSxrjqs4uPYGOdIeQoKlivJAUCD6tVwkFLIOkpR/Mezlp
+	 rgv9ma4GmbrFQrwJEGHidU+ctAssmV0bRb4FrW0I=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3~wAGKEMc263131631316eucas1p1x;
+	Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210432eusmtip20060814481279b2c7f015f5a4a4113ac~wAGIDbhsc2245122451eusmtip2h;
+	Thu, 10 Dec 2026 21:04:32 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Subject: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+Date: Thu, 10 Dec 2026 22:04:24 +0100
+Message-Id: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,578 +67,451 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-To: Jan Kara <jack@suse.cz>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, mcgrof@kernel.org,
- petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com,
- atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org,
- paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <lf2zt2bdibk7dno5vapw55vxk6scvftwcwgcftdrorajgom6cx@hh4xjowhs2ak>
-Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <lf2zt2bdibk7dno5vapw55vxk6scvftwcwgcftdrorajgom6cx@hh4xjowhs2ak>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:2hC2B0Dm7Wa4ExtrczQMAA--.16261S2
-X-Coremail-Antispam: 1UD129KBjvAXoW3uFyfXryruFW8ur48GF4UJwb_yoW8Cw4xXo
-	ZYyF47Jw48KFyUZFs8CF97Ca4Uu3ZY9w1xAF4kJryUZ3W0va4UGa4DGF1DXFW3Jr18KrZ7
-	Aa48X3y5JFWUXr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUY47kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
-	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
-	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF
-	7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
-	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4
-	IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kK
-	e7AKxVWrXVW3AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
-	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Wrv_
-	Gr1UMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6x
-	kF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AK
-	xVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IU0EksDUUUUU==
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt2tgAAsC
+X-B4-Tracking: v=1; b=H4sIANgTG2sC/23O2wrCMAwG4FcZvbbSdnUernwP8aKHxBXcOtqtq
+	GPvbh2ioLsJ/CH5kpFECA4iORQjCZBcdL7NQa4KYmrVXoA6mzMRTFRszyS9PiRN0Fof6NDFPoB
+	qqNRG5AHLEA3Jm10AdLdZPZ1zrl3sfbjPRxJ/dd+e2Cx6iVNGudkiahDcSH2MqolDe1kb35CXm
+	MRH4ZxVy4rICgCTpkRmt9b8K+VXyWVZKbOiNqVGVDuB+ueXaZqeqYBBNEQBAAA=
+X-Change-ID: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
+	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
+	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
+	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
+	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
+	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>,  Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>,  Eric Biggers
+	<ebiggers@kernel.org>,  Herbert Xu <herbert@gondor.apana.org.au>,  David
+	Laight <david.laight.linux@gmail.com>,  Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,  Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=20729;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=57NA9XORqhm8ICDis2hMbcP9d+ZkkjrZkKBzfoMxXsA=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9++fLLcfbdAVvUhd965G8su7ma5Lxs598OV5OyNv
+	0r+FvnIdZSyMIhxMMiKKbKc3RhtJPmP4Wn58ce/YOawMoEMYeDiFICJRDgxMrS1mCwKNNZ6125y
+	snB+j/B03nSPVqvAyTZrfK/Hp9zKncXwPzC284uiwqFQxb2pXwzPd25u+7ExyzlSMOnGlFhmlbd
+	nmAE=
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
 
-On 12/10/2026 6:01 PM, Jan Kara wrote:
-> On Mon 07-12-26 15:53:05, Roberto Sassu wrote:
->> From: Roberto Sassu <roberto.sassu@huawei.com>
->>
->> Introduce the Integrity Digest Cache, a component that extracts a set of
->> reference digests from a file called digest list, and allows its users
->> (e.g. security modules) to query a digest among those reference digests for
->> a given inode. The Integrity Digest Cache then determines which digest list
->> to use depending on the default path plus the last component stored in the
->> trusted.digest_cache.list xattr of that inode (optional).
->>
->> Introduce the digest_cache structure, to store in a subsequent patch a set
->> of hash tables (one per algorithm and digest type) containing the reference
->> digests. For now, store the full path of the digest list the digests were
->> extracted from, a reference count, a serial number, a sequence number for
->> invalidation on global changes, and an RCU head to free the digest cache
->> after a grace period, for the lookups by serial under RCU.
->>
->> Introduce the digest_cache_mark structure, to reference the digest_cache
->> structures from the inodes, by leveraging the inode marks of fsnotify. The
->> dig_owner pointer is set if the inode is the one reference digests are
->> extracted from. The dig_mutex mutex protects its check and assignment.
->>
->> Introduce a new fsnotify group for the Integrity Digest Cache-specific
->> inode marks, and allocate it at module init. Register the fsnotify group
->> operations, and set digest_cache_free_mark() as implementation of the
->> free_mark method, to release the digest_cache reference when an inode is
->> evicted, unlinked or the filesystem is unmounted. Define the mark mask in a
->> subsequent patch.
->>
->> Introduce digest_cache_get_mark() to get a digest_cache_mark structure for
->> a given inode, and allocate it if the alloc parameter is true (the mark
->> does not pin the inode). Since there is a window between checking the mark
->> and adding it, handle the -EEXIST error when adding own mark by giving up
->> on it and by fetching the existing mark. Introduce also
->> digest_cache_put_mark() to release the returned reference.
->>
->> Allocate the digest_cache_mark structures from a dedicated kmem cache,
->> created at module init, so that their size is not rounded up to the next
->> kmalloc size, since there can be many of them (up to one per inode).
->>
->> Finally, introduce the digest_cache_ref/unref() helpers for increasing
->> and decreasing the digest_cache reference count, and
->> digest_cache_put/free() to release a reference and free the digest cache if
->> the released reference is the last. Export digest_cache_put() to the public
->> Debug API.
->>
->> digest_cache_ref/unref() and digest_cache_put() are wrappers of the same
->> functions with underscore prepended, passing the additional information
->> about the caller and line, to diagnose reference count imbalances.
->> Introduce also the digest_cache_ref_not_zero() variant, to grab a digest
->> cache reference if it is not going to be freed.
->>
->> Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
-> 
-> AFAICS this just uses fsnotify subsystem as way to attach some arbitrary
-> information you need to the inode. That looks like a hack. Why don't you
-> just have some hash table indexed say by the inode pointer where you store
-> these digest_cache structures? And you'd just need to get some notification
-> about inode being freed so that you can release your entry in the digest
-> cache but that's something that should be quite easy to arrange for...
+The in-kernel LZ4 is a fork. The decompressor was last synced with
+upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+hand. Upstream has made over 600 commits against lib/ since, and the gap
+is maintained one cherry-pick at a time.
 
-Inode eviction is not the only event the Integrity Digest Cache needs to 
-be notified about. Any change to a digest list, to a digest list 
-directory, or to the label (trusted.digest_cache.list xattr) of the file 
-being verified needs to be taken into account, to invalidate the query 
-results cached for the users of the Integrity Digest Cache (e.g. IMA). 
-fsnotify seems to fit well for this purpose.
+That has left real bugs in place: for example, the forked
+LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+input reads past its end and before the output buffer.
 
-Also, from a quick search, it seems that embedding private data in the 
-mark is what audit does, as an in-kernel user of fsnotify.
+This series vendors the upstream sources unmodified and adapts them at
+build time, so a re-sync becomes a directory copy:
 
-Thanks
+  upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+  upstream/lz4hc.c, upstream/lz4hc.h
+  lz4_deps.h                        the build environment
+  lz4_kernel_api.h                  hands the LZ4 names back
+  freestanding/                     ISO C headers -nostdinc drops
+  lz4_compress.c                    the kernel's entry points
+  lz4_decompress.c
+  lz4hc_compress.c
 
-Roberto
+Patches 1-5 prepare the fork: the pre-boot decompressor moves off
+LZ4_decompress_fast(), which then goes, and zram and f2fs size their
+streams by the library's constants and the new lz4hc_mem_compress()
+rather than sizeof(). Patch 6 imports the v1.11.1 release, and patches
+7-10 take four upstream commits merged on its dev branch since, each
+by its upstream commit ID: the in-place decompression margin erofs
+relies on, a rename of the local variable "current", and two lz4hc
+speedups for small blocks. They go at the next re-sync to a release
+that has them. Patches 11-16 add the build environment and switch the
+compressor, HC compressor and decompressor over one at a time. Patch
+17 (S. Biplab Raut) adds KUnit tests, and patch 18 gives lib/lz4 its
+first MAINTAINERS entry.
 
->> ---
->>   MAINTAINERS                  |   7 ++
->>   fs/Kconfig                   |   2 +
->>   fs/Makefile                  |   1 +
->>   fs/digest_cache/Kconfig      |  13 +++
->>   fs/digest_cache/Makefile     |   7 ++
->>   fs/digest_cache/internal.h   | 140 +++++++++++++++++++++++++++++
->>   fs/digest_cache/main.c       | 169 +++++++++++++++++++++++++++++++++++
->>   include/linux/digest_cache.h |  29 ++++++
->>   8 files changed, 368 insertions(+)
->>   create mode 100644 fs/digest_cache/Kconfig
->>   create mode 100644 fs/digest_cache/Makefile
->>   create mode 100644 fs/digest_cache/internal.h
->>   create mode 100644 fs/digest_cache/main.c
->>   create mode 100644 include/linux/digest_cache.h
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index f5ef90c79030..164a6bb12565 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -10652,6 +10652,13 @@ F:	Documentation/power/freezing-of-tasks.rst
->>   F:	include/linux/freezer.h
->>   F:	kernel/freezer.c
->>   
->> +FS: INTEGRITY DIGEST CACHE
->> +M:	Roberto Sassu <roberto.sassu@huawei.com>
->> +L:	linux-fsdevel@vger.kernel.org
->> +S:	Maintained
->> +F:	fs/digest_cache/
->> +F:	include/linux/digest_cache.h
->> +
->>   FSCRYPT: FILE SYSTEM LEVEL ENCRYPTION SUPPORT
->>   M:	Eric Biggers <ebiggers@kernel.org>
->>   M:	Theodore Y. Ts'o <tytso@mit.edu>
->> diff --git a/fs/Kconfig b/fs/Kconfig
->> index e05917adcd60..1754a3adf37a 100644
->> --- a/fs/Kconfig
->> +++ b/fs/Kconfig
->> @@ -125,6 +125,8 @@ source "fs/verity/Kconfig"
->>   
->>   source "fs/notify/Kconfig"
->>   
->> +source "fs/digest_cache/Kconfig"
->> +
->>   source "fs/quota/Kconfig"
->>   
->>   source "fs/autofs/Kconfig"
->> diff --git a/fs/Makefile b/fs/Makefile
->> index 055dfc23d82b..4d712fee2ff4 100644
->> --- a/fs/Makefile
->> +++ b/fs/Makefile
->> @@ -31,6 +31,7 @@ obj-$(CONFIG_AIO)               += aio.o
->>   obj-$(CONFIG_FS_DAX)		+= dax.o
->>   obj-$(CONFIG_FS_ENCRYPTION)	+= crypto/
->>   obj-$(CONFIG_FS_VERITY)		+= verity/
->> +obj-$(CONFIG_INTEGRITY_DIGEST_CACHE)	+= digest_cache/
->>   obj-$(CONFIG_FILE_LOCKING)      += locks.o
->>   obj-$(CONFIG_BINFMT_MISC)	+= binfmt_misc.o
->>   obj-$(CONFIG_BINFMT_MISC_BPF)	+= binfmt_misc_bpf.o
->> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
->> new file mode 100644
->> index 000000000000..6748cab485d6
->> --- /dev/null
->> +++ b/fs/digest_cache/Kconfig
->> @@ -0,0 +1,13 @@
->> +# SPDX-License-Identifier: GPL-2.0 OR MIT
->> +config INTEGRITY_DIGEST_CACHE
->> +	bool "Integrity Digest Cache"
->> +	select FSNOTIFY
->> +	help
->> +	  This option enables a new component able to maintain a per inode cache
->> +	  of reference digests extracted from digest list files. It allows its
->> +	  users to query a digest for a given inode and to make a decision upon
->> +	  the query result.
->> +
->> +	  Digests can be extracted from supported data formats (e.g. a
->> +	  TLV-based format). Support for more formats can be added through
->> +	  third-party kernel modules.
->> diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
->> new file mode 100644
->> index 000000000000..e79adb6b2b89
->> --- /dev/null
->> +++ b/fs/digest_cache/Makefile
->> @@ -0,0 +1,7 @@
->> +# SPDX-License-Identifier: GPL-2.0 OR MIT
->> +#
->> +# Makefile for building the Integrity Digest Cache.
->> +
->> +obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
->> +
->> +digest_cache-y := main.o
->> diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
->> new file mode 100644
->> index 000000000000..af61548d7a35
->> --- /dev/null
->> +++ b/fs/digest_cache/internal.h
->> @@ -0,0 +1,140 @@
->> +/* SPDX-License-Identifier: GPL-2.0 OR MIT */
->> +/*
->> + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
->> + *
->> + * Author: Roberto Sassu <roberto.sassu@huawei.com>
->> + *
->> + * Internal header of the Integrity Digest Cache.
->> + */
->> +
->> +#ifndef _DIGEST_CACHE_INTERNAL_H
->> +#define _DIGEST_CACHE_INTERNAL_H
->> +
->> +#include <linux/fsnotify_backend.h>
->> +#include <linux/digest_cache.h>
->> +
->> +/**
->> + * struct digest_cache - Digest cache
->> + * @rcu: RCU head for freeing the digest cache after the grace period
->> + * @ref_count: Number of references to the digest cache
->> + * @path_str: Path of the digest list the digest cache was created from
->> + * @serial: Serial number
->> + * @seq_num: Sequence number for global changes
->> + *
->> + * This structure represents a cache of digests extracted from a digest list.
->> + */
->> +struct digest_cache {
->> +	struct rcu_head rcu;
->> +	refcount_t ref_count;
->> +	char *path_str;
->> +	u64 serial;
->> +	u64 seq_num;
->> +};
->> +
->> +/**
->> + * struct digest_cache_mark - Digest cache pointer in the inode mark
->> + * @mark: Filesystem mark
->> + * @dig_owner: Digest cache created from this inode
->> + * @dig_mutex: Protects the other fields except for @mark
->> + *
->> + * This structure contains a reference to the created digest cache, protected
->> + * by a mutex.
->> + */
->> +struct digest_cache_mark {
->> +	struct fsnotify_mark mark;
->> +	struct digest_cache *dig_owner;
->> +	struct mutex dig_mutex;
->> +};
->> +
->> +extern struct fsnotify_group *digest_cache_group;
->> +
->> +/**
->> + * digest_cache_mark_inode - Get digest cache mark from inode
->> + * @inode_mark: Inode fsnotify mark
->> + *
->> + * This function gets the digest cache mark from the inode fsnotify mark.
->> + *
->> + * Return: The digest cache mark.
->> + */
->> +static inline struct digest_cache_mark *
->> +digest_cache_mark_inode(struct fsnotify_mark *inode_mark)
->> +{
->> +	return container_of(inode_mark, struct digest_cache_mark, mark);
->> +}
->> +
->> +/**
->> + * digest_cache_put_mark - Put digest cache mark
->> + * @dig_mark: Digest cache fsnotify mark
->> + *
->> + * Release a digest cache mark.
->> + */
->> +static inline void digest_cache_put_mark(struct digest_cache_mark *dig_mark)
->> +{
->> +	fsnotify_put_mark(&dig_mark->mark);
->> +}
->> +
->> +/**
->> + * _digest_cache_ref - Increase the digest cache reference count
->> + * @digest_cache: Digest cache
->> + * @caller: Calling function
->> + * @line: Line in the source file of the function call
->> + * @not_zero: Increment only if the counter didn't reach zero.
->> + *
->> + * This function increases the reference count of the passed digest cache.
->> + *
->> + * Return: The passed digest cache, or NULL if @not_zero is true and the
->> + *	   reference count is zero.
->> + */
->> +static inline struct digest_cache *
->> +_digest_cache_ref(struct digest_cache *digest_cache, const char *caller,
->> +		  int line, bool not_zero)
->> +{
->> +	if (not_zero) {
->> +		if (!refcount_inc_not_zero(&digest_cache->ref_count))
->> +			return NULL;
->> +	} else {
->> +		refcount_inc(&digest_cache->ref_count);
->> +	}
->> +
->> +	pr_debug("Ref (+) digest cache %s:%llu (ref count: %d, [%s:%d])\n",
->> +		 digest_cache->path_str, digest_cache->serial,
->> +		 refcount_read(&digest_cache->ref_count), caller, line);
->> +	return digest_cache;
->> +}
->> +
->> +/**
->> + * _digest_cache_unref - Decrease the digest cache reference count
->> + * @digest_cache: Digest cache
->> + * @caller: Calling function
->> + * @line: Line in the source file of the function call
->> + *
->> + * This function decreases the reference count of the passed digest cache.
->> + *
->> + * Return: The passed digest cache if ref. count becomes zero, NULL otherwise.
->> + */
->> +static inline struct digest_cache *
->> +_digest_cache_unref(struct digest_cache *digest_cache, const char *caller,
->> +		    int line)
->> +{
->> +	bool ref_is_zero;
->> +
->> +	/* Unreliable ref. count, but cannot decrement before print (UAF). */
->> +	pr_debug("Ref (-) digest cache %s:%llu (ref count: %d [%s:%d])\n",
->> +		 digest_cache->path_str, digest_cache->serial,
->> +		 refcount_read(&digest_cache->ref_count) - 1, caller, line);
->> +
->> +	ref_is_zero = refcount_dec_and_test(&digest_cache->ref_count);
->> +	return (ref_is_zero) ? digest_cache : NULL;
->> +}
->> +
->> +#define digest_cache_ref(cache) \
->> +	_digest_cache_ref(cache, __func__, __LINE__, false)
->> +#define digest_cache_ref_not_zero(cache) \
->> +	_digest_cache_ref(cache, __func__, __LINE__, true)
->> +#define digest_cache_unref(cache) _digest_cache_unref(cache, __func__, __LINE__)
->> +
->> +/* main.c */
->> +struct digest_cache_mark *digest_cache_get_mark(struct inode *inode,
->> +						bool alloc);
->> +
->> +#endif /* _DIGEST_CACHE_INTERNAL_H */
->> diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
->> new file mode 100644
->> index 000000000000..78d062b0e324
->> --- /dev/null
->> +++ b/fs/digest_cache/main.c
->> @@ -0,0 +1,169 @@
->> +// SPDX-License-Identifier: GPL-2.0 OR MIT
->> +/*
->> + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
->> + *
->> + * Author: Roberto Sassu <roberto.sassu@huawei.com>
->> + *
->> + * Implement the main code of the Integrity Digest Cache.
->> + */
->> +
->> +#define pr_fmt(fmt) "digest_cache: "fmt
->> +
->> +#include <linux/module.h>
->> +#include "internal.h"
->> +
->> +struct fsnotify_group *digest_cache_group __ro_after_init;
->> +static struct kmem_cache *digest_cache_mark_cachep __ro_after_init;
->> +
->> +/**
->> + * digest_cache_get_mark - Get/set digest cache mark
->> + * @inode: Inode the digest cache mark is obtained from/set to
->> + * @alloc: Whether or not the digest cache mark should be allocated
->> + *
->> + * This function attempts to get the Integrity Digest Cache-specific inode
->> + * fsnotify mark. If not present and @alloc is true, allocate, initialize and
->> + * add one. The reference must be released by calling fsnotify_put_mark().
->> + *
->> + * Since there is a window between getting and adding a mark, it can happen that
->> + * a mark already exists when trying to add one. In that case, put the
->> + * constructed one and use the added one. Otherwise, return the added mark.
->> + *
->> + * Return: A digest_cache_mark structure if found/allocated, NULL otherwise.
->> + */
->> +struct digest_cache_mark *digest_cache_get_mark(struct inode *inode, bool alloc)
->> +{
->> +	struct fsnotify_mark *inode_mark;
->> +	struct digest_cache_mark *dig_mark;
->> +	int ret;
->> +
->> +	if (!digest_cache_group)
->> +		return NULL;
->> +
->> +	inode_mark = fsnotify_find_inode_mark(inode, digest_cache_group);
->> +	if (inode_mark)
->> +		return digest_cache_mark_inode(inode_mark);
->> +
->> +	if (!alloc)
->> +		return NULL;
->> +
->> +	dig_mark = kmem_cache_zalloc(digest_cache_mark_cachep, GFP_KERNEL);
->> +	if (!dig_mark)
->> +		return NULL;
->> +
->> +	mutex_init(&dig_mark->dig_mutex);
->> +
->> +	fsnotify_init_mark(&dig_mark->mark, digest_cache_group);
->> +	dig_mark->mark.flags |= FSNOTIFY_MARK_FLAG_NO_IREF;
->> +
->> +	ret = fsnotify_add_inode_mark(&dig_mark->mark, inode, 0);
->> +	if (!ret)
->> +		return dig_mark;
->> +
->> +	fsnotify_put_mark(&dig_mark->mark);
->> +
->> +	if (ret != -EEXIST)
->> +		return NULL;
->> +
->> +	inode_mark = fsnotify_find_inode_mark(inode, digest_cache_group);
->> +	if (!inode_mark)
->> +		return NULL;
->> +
->> +	return digest_cache_mark_inode(inode_mark);
->> +}
->> +
->> +/**
->> + * digest_cache_free - Free all memory occupied by the digest cache
->> + * @digest_cache: Digest cache
->> + *
->> + * This function frees the memory occupied by the digest cache.
->> + */
->> +static void digest_cache_free(struct digest_cache *digest_cache)
->> +{
->> +	pr_debug("Freed digest cache %s:%llu\n", digest_cache->path_str,
->> +		 digest_cache->serial);
->> +	kfree(digest_cache->path_str);
->> +	kfree_rcu(digest_cache, rcu);
->> +}
->> +
->> +/**
->> + * _digest_cache_put - Release a digest cache reference
->> + * @digest_cache: Digest cache
->> + * @caller: Calling function
->> + * @line: Line in the source file of the function call
->> + *
->> + * This function decrements the reference count of the digest cache passed as
->> + * argument. If the reference count reaches zero, it calls digest_cache_free()
->> + * to free the digest cache.
->> + */
->> +static void _digest_cache_put(struct digest_cache *digest_cache,
->> +			      const char *caller, int line)
->> +{
->> +	struct digest_cache *to_free;
->> +
->> +	to_free = _digest_cache_unref(digest_cache, caller, line);
->> +	if (!to_free)
->> +		return;
->> +
->> +	digest_cache_free(to_free);
->> +}
->> +
->> +/**
->> + * digest_cache_put - Release a digest cache reference
->> + * @digest_cache: Digest cache
->> + *
->> + * Call _digest_cache_put() with the caller information.
->> + */
->> +void digest_cache_put(struct digest_cache *digest_cache)
->> +{
->> +	_digest_cache_put(digest_cache, __func__, __LINE__);
->> +}
->> +EXPORT_SYMBOL_GPL(digest_cache_put);
->> +
->> +/**
->> + * digest_cache_free_mark - free mark and release the digest cache reference
->> + * @inode_mark: Inode fsnotify mark
->> + *
->> + * On inode eviction/unlink/fs unmount, this function releases the reference
->> + * to the digest cache stored in the digest_cache_mark structure, and puts the
->> + * digest_cache_mark itself.
->> + */
->> +static void digest_cache_free_mark(struct fsnotify_mark *inode_mark)
->> +{
->> +	struct digest_cache_mark *dig_mark;
->> +
->> +	dig_mark = digest_cache_mark_inode(inode_mark);
->> +	mutex_destroy(&dig_mark->dig_mutex);
->> +	if (dig_mark->dig_owner)
->> +		digest_cache_put(dig_mark->dig_owner);
->> +
->> +	kmem_cache_free(digest_cache_mark_cachep, dig_mark);
->> +}
->> +
->> +static const struct fsnotify_ops digest_cache_fsnotify_ops = {
->> +	.free_mark = digest_cache_free_mark,
->> +};
->> +
->> +/**
->> + * digest_cache_do_init - Initialize the Integrity Digest Cache
->> + *
->> + * This function initializes the Integrity Digest Cache.
->> + */
->> +static int __init digest_cache_do_init(void)
->> +{
->> +	struct fsnotify_group *new_group;
->> +
->> +	digest_cache_mark_cachep = KMEM_CACHE(digest_cache_mark, SLAB_PANIC);
->> +
->> +	new_group = fsnotify_alloc_group(&digest_cache_fsnotify_ops, 0);
->> +	if (IS_ERR(new_group))
->> +		return PTR_ERR(new_group);
->> +
->> +	digest_cache_group = new_group;
->> +	return 0;
->> +}
->> +
->> +module_init(digest_cache_do_init);
->> +
->> +MODULE_AUTHOR("Roberto Sassu <roberto.sassu@huawei.com>");
->> +MODULE_DESCRIPTION("Integrity Digest Cache module for digest lookup");
->> +MODULE_LICENSE("Dual MIT/GPL");
->> diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
->> new file mode 100644
->> index 000000000000..5bf562d10c6a
->> --- /dev/null
->> +++ b/include/linux/digest_cache.h
->> @@ -0,0 +1,29 @@
->> +/* SPDX-License-Identifier: GPL-2.0 OR MIT */
->> +/*
->> + * Copyright (C) 2023-2026 Huawei Technologies Duesseldorf GmbH
->> + *
->> + * Author: Roberto Sassu <roberto.sassu@huawei.com>
->> + *
->> + * Public API of the Integrity Digest Cache.
->> + */
->> +
->> +#ifndef _LINUX_DIGEST_CACHE_H
->> +#define _LINUX_DIGEST_CACHE_H
->> +
->> +#include <linux/fs.h>
->> +#include <crypto/hash_info.h>
->> +
->> +struct digest_cache;
->> +
->> +#ifdef CONFIG_INTEGRITY_DIGEST_CACHE
->> +/* Debug API */
->> +void digest_cache_put(struct digest_cache *digest_cache);
->> +
->> +#else
->> +
->> +static inline void digest_cache_put(struct digest_cache *digest_cache)
->> +{
->> +}
->> +
->> +#endif /* CONFIG_INTEGRITY_DIGEST_CACHE */
->> +#endif /* _LINUX_DIGEST_CACHE_H */
->> -- 
->> 2.43.0
->>
+This is meant to go through Andrew's tree and is based on linux-next,
+which carries the zram rework the lz4 backends saw this cycle; patch 12
+needs acks from the boot maintainers, and patch 5 from f2fs.
+
+The exported API changes in four ways.
+
+The three stream types become incomplete. <linux/lz4.h> spelled out
+their layout for the fork's benefit, upstream headers define the same
+types and lib/decompress_unlz4.c ends up with both in one translation
+unit. Callers allocate LZ4_MEM_COMPRESS, lz4hc_mem_compress(level) or
+LZ4_MEM_DECOMPRESS bytes instead of sizeof(), as every caller but zram
+already did. Each conversion patch makes its own type incomplete so no
+step leaves the tree broken.
+
+Sixteen macros go with them: the hash geometry (LZ4_HASHLOG,
+LZ4_HASHTABLESIZE, LZ4_HASH_SIZE_U32, LZ4HC_DICTIONARY_LOGSIZE,
+LZ4HC_MAXD, LZ4HC_MAXD_MASK, LZ4HC_HASH_LOG, LZ4HC_HASHTABLESIZE,
+LZ4HC_HASH_MASK) and the sizes derived from it (LZ4_MEMORY_USAGE,
+LZ4_STREAMSIZE{,_U64}, LZ4_STREAMHCSIZE{,_SIZET},
+LZ4_STREAMDECODESIZE{,_U64}). They existed to lay out structures the
+fork defined here; none has an in-tree user outside lib/lz4.
+LZ4_compressBound() goes too: a static inline whose only caller was
+lib/decompress_unlz4.c, now using the LZ4_COMPRESSBOUND() macro.
+
+LZ4_MEM_DECOMPRESS, LZ4HC_MEM_COMPRESS_OPT, LZ4HC_OPT_MIN_CLEVEL and
+lz4hc_mem_compress() are new.
+
+LZ4_decompress_fast(), LZ4_decompress_fast_continue() and
+LZ4_decompress_fast_usingDict() go. Upstream has deprecated them since
+v1.9, and their last in-tree user, the pre-boot decompressor, now uses
+LZ4_decompress_safe().
+
+Four behaviour changes come from upstream. I have kept them rather
+than patch the vendored sources, which is the divergence this series
+removes.
+
+ - LZ4HC levels 10 to 12 select upstream's optimal parser, and levels
+   above 12 compress as 12. The fork had no optimal parser - level only
+   scaled search depth - and its levels 10-16 compressed within 0.2% of
+   its level 9, 0.05% on 4K pages. The parser's ~64K workspace follows
+   the state (LZ4_STREAMHC_EXTSIZE), so callers allocate
+   lz4hc_mem_compress(level) bytes: 64K more than LZ4HC_MEM_COMPRESS
+   from level 10 up, nothing more below. A caller that still allocates
+   LZ4HC_MEM_COMPRESS and asks for level 10 or more now writes past its
+   state; the in-tree ones allocate by lz4hc_mem_compress() or, like
+   crypto's lz4hc, compress at level 9, and patch 17's tests catch it
+   under KASAN. The parser suits data compressed once and read many
+   times. Level 12 against the fork's level 16, in independent blocks,
+   library level with the kernel's code generation flags:
+
+                       binary            kernel source
+       block      size     speed      size     speed
+          4K    -0.07%     -80%     -0.29%     -54%
+         16K    -0.10%     -80%     -0.45%     -44%
+         64K    -0.14%     -79%     -0.63%     -33%
+        256K    -0.18%     -78%     -0.73%     -21%
+
+   Level 10 is seldom worth it: on the binary from 64K up it is 1%
+   larger than level 9, in upstream's own lz4 tool too. f2fs and zram
+   get these levels as upstream has them. On a 4K page the parser makes
+   the output at most ~0.25% smaller while compressing 2-4 times
+   slower, so a zram setting of 10 or more is slower after this series
+   than before; levels 9 and below are not affected.
+
+ - erofs decompresses a pcluster in place when the slack after the
+   output is at least LZ4_DECOMPRESS_INPLACE_MARGIN(compressed size).
+   Upstream's fast decode loop copies matches in 64-byte steps since
+   v1.11.0 and needs more than v1.11.1's (compressedSize >> 8) + 32;
+   patch 7 takes upstream's + 65, which takes a 4K pcluster's margin
+   from 48 to 81 bytes.
+
+ - LZ4_decompress_safe_partial() with a zero-length target returns 0
+   rather than -1, matching upstream since 725cb0aafdf7. No in-tree
+   caller depends on it.
+
+ - The compressors require wrkmem aligned to 8 bytes. Upstream checks
+   this and LZ4_initStream() returns NULL, which upstream's own callers
+   then dereference or ignore. The entry points check the alignment
+   themselves, warn once and fail the call. Every in-tree caller uses
+   kmalloc() or vmalloc() and is already aligned; <linux/lz4.h> now
+   documents the requirement.
+
+The layout follows lib/zstd, except that LZ4 has no upstream import
+tool or deps header, so the glue lives outside the vendored files.
+
+The import is the v1.11.1 release tag, unmodified, plus the four
+upstream commits of patches 7-10:
+
+  3d5c81017890  lz4 PR #2104  enlarge LZ4_DECOMPRESS_INPLACE_MARGIN()
+  6f4ce6b867f6  lz4 PR #2112  rename local variable current to curIndex
+  e04b4e2a86fa  lz4 PR #2230  lz4hc: less pattern analysis
+  8ea12870852f  lz4 PR #2235  lz4hc: faster search without a dict
+
+v1.11.0 contains the three upstream commits v2 backported on top of
+v1.10.0, and v1.11.1 fixes LZ4_resetStreamHC() on uninitialised memory
+and turns on the fast decode loop on ppc64.
+
+checkpatch reports about 3400 errors against patch 6, and a few against
+patches 7-10: upstream's coding style, and no SPDX tags, in files kept
+verbatim.
+
+Measured in the kernel: three kernels differing only in lib/lz4, booted
+one core under KVM, each reading 1.3GB of kernel source from an LZ4
+erofs image with the page cache dropped before every pass, median of
+140 passes on an idle machine. The middle column is upstream v1.11.1
+with LZ4_FAST_DEC_LOOP=0, to separate the version bump from the decode
+loop upstream added in v1.9.0.
+
+                        erofs read, MB/s
+  erofs cluster    today   v1.11.1   + fast loop    net
+             4K     2131      2155          2356   +11%
+            64K     2602      2627          2869   +10%
+
+The same three decoders at the library level, each block decoded on
+its own as zram does a page: x86_64, the kernel's code generation flags
+(no SSE), median of 21 interleaved runs, on upstream's datagen with a
+fixed seed (byte-identical anywhere) and on a tar of kernel sources:
+
+                                 decompression, MB/s
+  corpus           block  ratio    today   v1.11.1  + fast loop   net
+  datagen -s0 -P60   4K  1.09x     4451      4446         5660   +27%
+                    16K  1.34x     3835      3825         5022   +31%
+                    64K  1.90x     4620      4651         5617   +22%
+                   256K  1.92x     6665      6767         8160   +22%
+  kernel source tar  4K  2.31x     3616      3527         4136   +14%
+                    16K  2.60x     3641      3569         4176   +15%
+                    64K  2.85x     3640      3570         4097   +13%
+                   256K  2.98x     4022      4078         4741   +18%
+
+Compression measured in zram: one core under KVM, 20 passes in each of 5
+boots per kernel, kernels interleaved, median of the per-boot ratios
+against today's kernel. The data is the anonymous memory of four
+programs started fresh (Firefox and Chrome headless on local pages, cc1
+compiling kernel/sched/core.c, Python running scripts/kernel-doc),
+same-filled pages dropped, 27-32MB each. lz4 is the same with or without
+patches 9-10:
+
+                 lz4 speed   size
+  Firefox          -0.1%   -1.47%
+  Chrome           +0.1%   -0.43%
+  gcc (cc1)        +1.2%   -0.43%
+  Python            0.0%   -0.44%
+
+lz4hc write speed, v1.11.1 alone and with all 18 patches:
+
+                           no dictionary        16K dictionary
+                       lz4hc:3   :6     :9    lz4hc:3   :6     :9
+  Firefox  v1.11.1        -6%   -4%    -1%       -7%   -4%   -32%
+           this series    -1%   +2%   +11%       -4%   -2%    +2%
+  Chrome   v1.11.1        -6%   -3%    +2%       -6%   -3%   -32%
+           this series     0%   +3%   +10%       -4%   -1%     0%
+  cc1      v1.11.1        -6%   -3%    -2%       -6%   -3%   -34%
+           this series    -1%   +4%    +9%       -4%   -1%    -6%
+  Python   v1.11.1        -5%   -2%    -6%       -6%   -4%   -40%
+           this series    -1%   +4%    +9%       -6%    0%    -5%
+
+lz4 is within 2% of today and compresses up to 1.5% smaller; on
+synthetic data it is within 3%. lz4hc compresses up to 0.15% smaller
+on program memory. On v1.11.1 alone it is slower at most levels, up to
+40% at zram's default level 9 with a dictionary; the section at the
+end explains it. With patches 9-10 it is faster than today at levels 6
+and 9 without a dictionary, within 1% at level 3, and within 6% with a
+dictionary. On a binary and on upstream's datagen output, lz4hc with a
+dictionary stays 6-11% slower. Patches 13 and 14 have library-level
+numbers.
+
+The cost is size: lib/lz4 grows from 45K to 119K of text on x86_64,
+the compressors most (lz4 21K to 40K, lz4hc 12K to 64K). That is
+upstream code the fork never had; patches 9-10 account for 28K of
+lz4hc's, by building the hash chain search once per case.
+
+========================================================================
+Background: lz4hc on small blocks, and the upstream changes
+========================================================================
+
+This explains the v1.11.1 lz4hc numbers above and patches 9-10.
+
+The time goes to LZ4HC_InsertAndGetWiderMatch(), which every lz4hc level
+runs. Since the fork it has gained a separate maximum match length
+(upstream 502b02b44630), an external dictionary branch and the level 9+
+pattern analysis, and it now keeps more values live than x86_64 has
+registers; perf shows no extra cache or branch misses. On zram's 4K
+pages of program memory that costs 2-7% at levels 3 and 6 and, with a
+dictionary, about a third at level 9.
+
+I reported this upstream with measurements and two pull requests,
+
+ 1. https://github.com/lz4/lz4/pull/2230 (merged, e04b4e2a86fa)
+    Pattern analysis is compiled out of levels 3-8, and at levels 9-10
+    runs only for long runs of a repeated value. Same output at levels
+    3-8.
+ 2. https://github.com/lz4/lz4/pull/2235 (merged, 8ea12870852f)
+    Builds the hash chain search a second time without the external
+    dictionary branch, for input without a dictionary, and checks the
+    maximum match length on pointers the search already holds. Same
+    output.
+
+Both are in upstream's dev branch but not in a release yet, so patches
+9 and 10 take them by commit ID. zram write speed against today's
+kernel, same setup as above, plus four synthetic inputs; the v1.11.1
+rows here and above are from a run the day before:
+
+                           no dictionary        16K dictionary
+                       lz4hc:3   :6     :9    lz4hc:3   :6     :9
+  binary   v1.11.1        -7%   -6%   -12%       -7%   -6%   -24%
+           + 1            -6%   -4%    -6%       -5%   -5%    -5%
+           + 1 + 2        -2%    0%    -2%       -6%   -6%    -6%
+  kernel   v1.11.1        -6%   -3%    +1%       -6%   -3%    -7%
+  source   + 1            -3%   -1%    +5%       -2%    0%    +4%
+           + 1 + 2        -1%   +2%    +8%       -5%    0%    +4%
+  datagen  v1.11.1       -14%  -14%   -14%      -12%  -11%   -11%
+           + 1            -8%   -8%   -12%       -8%   -7%    -9%
+           + 1 + 2        -3%   -4%     0%      -10%   -9%   -11%
+  byte     v1.11.1        -2%   -1%  +186%       -1%   +1%  +259%
+  runs     + 1            -2%    0%  +186%       -1%   -2%  +259%
+           + 1 + 2        -2%    0%  +186%       -1%   +1%  +257%
+
+With a dictionary, 2 leaves the dictionary search as it was but
+makes it about 2% slower at level 3 than with 1 alone: gcc inlines
+both copies of the search into one function, which grows from 28K
+to 47K. Keeping the dictionary copy out of line makes it about 2%
+faster than with 1 alone at levels 3 and 6, and I have offered that
+upstream.
+
+---
+Changes in v4:
+- Drop v3's patch 13, which had zram compress lz4hc levels above 9 as
+  level 9: zram passes the levels through (Sergey)
+- Drop v3's patches 16-18, which took the unmerged lz4 PRs #2216 and
+  #2217 (Sergey). Upstream reworked them into #2230 and #2235, merged
+  on its dev branch; new patches 9 and 10 take those by commit ID
+- New patches 7 and 8 take upstream's in-place margin fix (#2104) and
+  its rename of "current" (#2112) by commit ID (Gao Xiang, Juhyung
+  Park). The decompressor switch no longer overrides
+  LZ4_DECOMPRESS_INPLACE_MARGIN, and the build environment no longer
+  saves and restores the current macro for arc
+- Remeasure zram, and patch 14's library-level lz4hc numbers, with
+  the upstream commits; drop the section on the unmerged PRs
+- Link to v3: https://lore.kernel.org/r/20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com
+
+Changes in v3:
+- Rebase on linux-next (next-20261201), which carries this cycle's
+  rework of zram's lz4 backends (Sergey)
+- Patch 8 also covers alpha's new pre-boot decompressor stub
+- Import upstream v1.11.1 instead of v1.10.0; the three backports are
+  in the release, so patches 5-7 of v2 go
+- Drop v2's patch 3: linux-next's zram resets the lz4hc dictionary
+  stream once in setup_params (Sergey)
+- New patch 4 has zram size its streams by LZ4_MEM_COMPRESS and
+  lz4hc_mem_compress(), so the lib/lz4 patches no longer touch
+  drivers/block/zram (Sergey)
+- Keep LZ4HC levels 10-12 as upstream has them rather than clamping
+  them to 9: new patch 3 adds lz4hc_mem_compress(), patches 4 and new 5
+  have zram and f2fs size their lz4hc states by it
+- New patch 13: zram compresses lz4hc levels above 9 as level 9, since
+  on a page the optimal parser takes 2-5 times as long for under 0.3%
+  smaller output
+- New patch 14: KUnit tests for lib/lz4 (S. Biplab Raut), with the HC
+  level test sizing its work memory by lz4hc_mem_compress()
+- Fold the in-place margin into the decompressor switch (Gao Xiang),
+  and widen it to upstream dev's (compressedSize >> 8) + 65 (lz4 PR
+  #2104) for v1.11's 64-byte match copies; +65 is upstream's bound,
+  where an earlier reply in the v2 thread said +68
+- Patch 1 decodes with LZ4_decompress_safe() rather than the partial
+  variant, and rejects an image that ends before its stated size
+- Restore the current macro after the vendored sources: fixes the arc
+  allmodconfig build (kernel test robot)
+- Predefine LZ4_FORCE_NOINLINE, new in v1.11, which the kernel's
+  noinline macro otherwise expands inside
+- Remeasure everything with v1.11.1
+- Measure compression in zram; explain the lz4hc slowdown on small
+  blocks and the upstream changes that would fix it, in a separate
+  section at the end
+- New patches 16-18, optional and last: take the two lz4hc changes
+  filed upstream as lz4 pull requests #2216 and #2217, and leave out
+  pattern analysis, so lz4hc in zram is faster than today at levels 6
+  and 9 on program memory instead of slower
+- Link to v2: https://lore.kernel.org/r/20261106-lz4-vendor-upstream-v2-0-ee04c3f0d7dc@samsung.com
+
+Changes in v2:
+- Drop the RFC prefix
+- New patches 1-2: move the pre-boot decompressor to
+  LZ4_decompress_safe_partial() and remove LZ4_decompress_fast() and its
+  variants from the fork, ahead of the import (Sergey)
+- New patch 3: zram's lz4hc backend resets its stream once, not per page
+- New patches 6-7: backport upstream's arm64 fast decode loop (Sergey)
+  and its match length limit fix
+- New patch 12: widen LZ4_DECOMPRESS_INPLACE_MARGIN for the fast decode
+  loop
+- Compressor entry points check wrkmem alignment, warn and fail (Sergey)
+- Patch 13 names the upstream counterpart of each retired local patch
+  (Sergey)
+- MAINTAINERS: also cover lib/decompress_unlz4.c and
+  include/linux/decompress/unlz4.h (Eric)
+- Remeasure erofs reads with more runs on an idle machine
+- Link to v1: https://lore.kernel.org/r/20260925-lz4-vendor-upstream-v1-0-1c7ffbe21c4b@samsung.com
+
+---
+Michal Wilczynski (17):
+      lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+      lib/lz4: remove LZ4_decompress_fast() and its variants
+      lib/lz4: add lz4hc_mem_compress()
+      zram: lz4/lz4hc: size the streams by the library's constants
+      f2fs: size the lz4hc context by the compression level
+      lib/lz4: import upstream LZ4 sources verbatim
+      lib/lz4: take upstream's larger in-place decompression margin
+      lib/lz4: take upstream's rename of the local variable current
+      lib/lz4: take upstream's lz4hc pattern analysis rework
+      lib/lz4: take upstream's lz4hc hash chain search without a dictionary
+      lib/lz4: add the build environment for the vendored sources
+      arch: boot: put the LZ4 freestanding headers on the decompressor path
+      lib/lz4: switch the compressor to the vendored sources
+      lib/lz4: switch the HC compressor to the vendored sources
+      lib/lz4: switch the decompressor to the vendored sources
+      lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+      MAINTAINERS: add an entry for the LZ4 compression library
+
+S. Biplab Raut (1):
+      lib/lz4: add KUnit tests for compression and decompression
+
+ Documentation/filesystems/f2fs.rst   |    2 +
+ MAINTAINERS                          |   10 +
+ arch/alpha/boot/compressed/Makefile  |    3 +
+ arch/arm/boot/compressed/Makefile    |    3 +
+ arch/mips/boot/compressed/Makefile   |    4 +
+ arch/parisc/boot/compressed/Makefile |    3 +
+ arch/s390/boot/Makefile              |    3 +
+ arch/x86/boot/compressed/Makefile    |    3 +
+ drivers/block/zram/backend_lz4.c     |    6 +-
+ drivers/block/zram/backend_lz4hc.c   |   13 +-
+ fs/f2fs/compress.c                   |    2 +-
+ include/linux/lz4.h                  |  261 +--
+ lib/Kconfig                          |   15 +
+ lib/decompress_unlz4.c               |   22 +-
+ lib/lz4/.kunitconfig                 |    5 +
+ lib/lz4/Makefile                     |   17 +-
+ lib/lz4/freestanding/limits.h        |   14 +
+ lib/lz4/freestanding/stddef.h        |   15 +
+ lib/lz4/freestanding/stdint.h        |   14 +
+ lib/lz4/freestanding/string.h        |   14 +
+ lib/lz4/lz4_compress.c               |  946 +----------
+ lib/lz4/lz4_decompress.c             |  724 +--------
+ lib/lz4/lz4_deps.h                   |  119 ++
+ lib/lz4/lz4_kernel_api.h             |   34 +
+ lib/lz4/lz4defs.h                    |  247 ---
+ lib/lz4/lz4hc_compress.c             |  799 +--------
+ lib/lz4/tests/Makefile               |    2 +
+ lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
+ lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
+ lib/lz4/upstream/lz4.h               |  873 ++++++++++
+ lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
+ lib/lz4/upstream/lz4hc.h             |  402 +++++
+ 32 files changed, 8038 insertions(+), 2752 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
 
