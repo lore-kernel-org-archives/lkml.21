@@ -1,75 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923553;
-	b=lP5oV94rxcCYLsJ60/KFZlNqAGamQkOnTy2Bmzv0olviuCYSIopofJy5vjMqQ7irgn3p
-	 TFO+Sjb5yRSzoe0c5tv1jUFsdoEbheTcKo/mUS31R+1fqpL9bpbU0iIIgMiKgZveNxR/t
-	 LmBjhQrcL7cfDDe9Bm2icIyPB6a01dkUj6Mkaf8xeW4sSO9LdAOvfSm3++EG40w/e2aBH
-	 Z3+aThPlHPmwB/m9E+vGIDMbN/ZlLLWcrv9WxbK/H/Bu7YItRH+inj9iOmA7hoD0cG9XK
-	 KRZgdn6cPE484TJT7sIb9dqGQDDtbQAhST6tB/GKGESGfy/bqgDS7nmNjFdkhtq201w==
+	t=1796923555;
+	b=Jn4pa29FvmGOjuJGvnY36x81yYaNuvH5iQ2Uryir3bJTv8nRQCEj7X8scDt5ZrCLC9Nw
+	 rU7T38pViDYmJz6g111tOmiRiPgljX7koSU0ONeNyQoelOa7DGggXU5MQ2M75xL0pUp1z
+	 P+eZ9feDTeSr8hQNbsta6FKi159R1Uafy5uOyGfeysa9aFhUw0Fp8hPWXd+vB/xArQSTv
+	 612z9Qcjn8uO6ry1sR2bxfQ65neEPNgAkxUpo32hI8u94rrtg/GLPytqSoFZZzzSE5JyM
+	 wcETeOuSwlWqqY1S5t3IMvtwGjrh745lc1ktvE5w2JjRKa6DQGRqLlPi4eYBne4ue2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923555;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=XjiSRR4Mdi62KY5CXcvJeTRvIt4eztw5MhiYy11pNGo=;
-	b=t2vdU5xOGMrYpfto3No9pcz82Dzn8C9le8tSH1PyGjf0pOedFHAC7pD+aCjrcQk7O0In
-	 J6TABc6abaa8xDt7ADm1/PuWQUP2topk6sVKtW2PxozlWrfxfjCLVX2jaDRQ/xFxWkLzN
-	 LUYAE5sOcaJ0Kr1nrz9jDOB7GnQsajwxFkSs++ppwHZIFNPjWmGas1fKM4fYMUQVUCR/t
-	 nJ4KlzJWtVeDAImk7OiKiACwX8TwGc0DKtu1UOmuU9blioc6uGu0Y+uoh3gxDfb7J4n9n
-	 sQCWKsNpRANEpvudFDap/EydpD7BWmyrFqQciFyPFsqMmRdG2jEtAaTjLPtCitH1JEg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
+	b=3/8cSWWgsxGDPAj/KUwT86KBPxmOfMVcd5bJz/nRH5fYTlogOqrs4+bOuwrH+AqUajtc
+	 d10OLRW6xqGcfwlN/ABCpUt2XGk69F6AfsmVaJEvbJGUFGa0omnR1BhZj8+PArYcKsZig
+	 cmmTdG0KBO1OUNxabbwPK2x+CMJ/tvIC21awVGqLOGNRyBDEF75EV8cBTj1Auf42R2inh
+	 vfC4j5CT9oGwvsq+t4VirmYy94+973px6gEHIazwtDEwhR2TR87TvzTHUz4LBBEKg7nNF
+	 xPTPAlxUILTzxGnLrNUFO/4iMienk5+hEwJwxK9fDq2mbXUSGNax1VCqQUiA4Uungqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMWI3By;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G+qhMWkV;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD15606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD15606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54764606A33E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54764606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMWI3By
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4cbf700ddccso62741b6e.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G+qhMWkV
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so781326f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:25:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796923552; x=1797528352; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XjiSRR4Mdi62KY5CXcvJeTRvIt4eztw5MhiYy11pNGo=;
-        b=UNMWI3ByF/eUV4WnqxhubWglLx85J5jKyZeQdxDwEHX2EMcVP8SvL8cfQZCD+/GzL4
-         ez/SolKXB3BG4eGb6OGcBJFsZADnsyPSJSJ7tnezR0VwHd9cRerTgHUr1Z7ggqZrkTvo
-         WZb6DGJuSYnJ2LPcQL9CpL5Y9mR0pLObpNATVajgwijHBFxk/kV+ZwIBmLBjBCv//nzg
-         UC8YS7TT8safM6LdS7UeHAG776MY9IzS5r1er9Q1XL11PQmRti4EgajWZ58MfIyxnnZ1
-         rTGgdh9oBF/jmURK9m7xfFX/9s05V54gDTebos58gL/Ae9VinFAFKqoHLiHlN4XZPxCR
-         kRBQ==
+        d=suse.com; s=google; t=1796923554; x=1797528354; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
+        b=G+qhMWkV5kA9dZzHtJik/lR4z75AtAVVECLgLyc6PzBWEyc7MMzRh0wHggctMnnJfE
+         yIuLT2yxA+NGHTaibA20m5OfhcUg0AOzGmCbUdTrubu9a4jasq3BFbJRk6JOWCqgy9sk
+         jpTCK2/huOxawIdzwTu6GceUwscUpX0aOOLEdU+A5CuaLUGQerCyjV1AxQ6Im6XE255U
+         SVJPLZWdMju86VsDEzCNHYPT7xYMHDtay6yaY09B3XgZ5oECZbZfpCFN0zM+oqL2uuIT
+         tQNDjlqSoorg/aMpTlXFN4uKBCGnWFHjSprf9X8s2S979QWrjHhEloahbCwxPp8lxyuM
+         fPIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923552; x=1797528352;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XjiSRR4Mdi62KY5CXcvJeTRvIt4eztw5MhiYy11pNGo=;
-        b=FPiZ1K6UnbmS6L0iEe8iAiqPMuQHg39HZPy9KuBttU37jnDJO9tv9ra/FgFkbwD6ME
-         UrDdfmtf1bhiDbuPxcnDH2blgXBHuiywVz0XymI5g+kZP1/x+yTd4NlE+i1Lj0wD1Tho
-         9lkeRqFXs99vnoEvnGC1TeSy2TfSkr0n6pxbZYNa2lmmbLF44jQasGu0JXncLwvxMKMK
-         5jHFhqWeMFNeEC/A/j4+Dx8P9H/Xi2lzs+oF3haRjwI7MArXR/pnCMsB3puMlcGp+C+P
-         L1rYs+WxeCzakvOuE4PYpXsyOPwZsCvC3cJ2AFLMlY6wqe7A4ejaF+20wuuTlFpPRUDU
-         a9BA==
-X-Forwarded-Encrypted: i=1; AL+hErHlFUmBQU5mLg0c6LLFz5VG5yURvMoYRgIf/kVYz2ftF9i96WkU+Z8dr+Qfs2jlIAXmoFjfM7lOJ2eumhg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91D6o+5gw/ZlzVm7xlLYWPdcxq187qJBwBKRcS+eRayCgnd0ND
-	4Tx5Z+8DKwntS9kPkk24m7W1SfZ3kRo9edlgbcd0zr1O+14gKKs5hkhCF7apbioehKuX7XJEayw
-	TqmP3q2bUpZiSMQPqEPejw6RZM06J3J+Z4w==
-X-Received: from jacnm29.prod.google.com ([2002:a05:6638:e2dd:b0:624:4228:1418])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:178a:b0:57e:c958:59a0 with SMTP id 5614622812f47-57f93f4ff40mr6418906b6e.46.1796923552291;
- Thu, 10 Dec 2026 09:25:52 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:25:51 +0000
-In-Reply-To: <20261210123117.53988-1-jorge.barnaby@gmail.com>
+        d=1e100.net; s=20260707; t=1796923554; x=1797528354;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jrOghI25VUCYWH5z+9+wRV6Luto2hvkr7qnlM9tDwNM=;
+        b=WEQ2pjry67rzA9XFtcawxd9Esnsbqf9QaStu2Jy7WpetbVMQB0FFNUvPScd203IQQM
+         CoytbqN+TzOQP7tjWUH12l2SyTLJzcU2+vmRBAYPsx0TSC/t10aOj/8q6IwURM+dX5dL
+         BtlXv29BMZOzV5Quz4T1W+yX5yW0zpzcg8tsnzIQLru+1htXjd8TE7umpLwH5c+aiIMO
+         4fzcvY2OLFXvMqDEO15mgcfyXR8acM6EkfVrtyS/gpmIF9oH3iHKl+IDJADci0dEJiOF
+         sud+OtgZnhuHQuH22JkqRt/qHSCn8uaDMNyVpkByhU/asd3Gs6Gt18knGU58nud2S+Xd
+         QJZw==
+X-Forwarded-Encrypted: i=1; AL+hErEHtbziRbQ2la2EA7B7/NmJCDb7gTHM3s3bm0FVsYtZ9uQGKQU+pH3wu7nGpixjeHRBF87DzT9aPqt+8mA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3doeZ5phpeRcUIyRdElxvh6dYy8V2+U6xDWFpyTeULBC4HOy8
+	OealDSV2aWtuEWsrNwHv3JM2nNCeHTwlGBYf92j9wu/zUqLooC6QjEhvlK+n1hBnzDc=
+X-Gm-Gg: AZFdTZdFeS5p9VOLfjODOowSg7pBZuGdBPzpHvLChlfBiEwQ6/zbk/HR9yhpEP+9lMC
+	Ni5wdBqWKky0hEkvGlqXIzFXwBMuYcFVCRC4/3UalEntvwNl4yB9j9S7bvUyGRdryUo3IBWHUQ8
+	1pXOMGTE3aJVkfgJrmEqfenyHEbtyEA2XZuQzpxHQnsgrLgYKG0CY+hpjguXfrUpOY6b3oT0XAt
+	KteyQf4arvtI6j/4g/J/AXjcDfzqw+9lX/BYwK6cnPsV/6JcxxlFyBXLZY1cP1BTMZMnOAx6AKZ
+	S446l1oOdl48ogXgJjYBtIcz1QvIDHFHZMgLCapAeJ6YOOzr+0Rq2KBpX0o2rHgaP/uS4tVEfP5
+	WoSctUVZ4CcAhO+K2mYrAO7uyu9T168U0WQqn+alGURBjgZGTnU6jzUqPVVuom0khm+1C1f6xKW
+	pEZ+AE+voa4BBBpQQWafRWCYAq3WH74qjV1iDJG75iAakl7FPUIABhttQIPR3sgThmFKZjfsVJg
+	J1aV4VoDqsNmlSFAtN3Z7/R6qdcYvR7es4OV14M6HfU6p2cHKYNoQsAjmAxT1Z1QcLbJYFa66B/
+	10zfceA+kjr4++LlV/vGslD9GOgH
+X-Received: by 2002:a05:6000:298d:10b0:4d0:6857:b96a with SMTP id ffacd0b85a97d-4e047fecc57mr9185813f8f.16.1796923553748;
+        Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5b8bsm14916852f8f.9.2026.12.10.09.25.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:25:53 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 18:29:56 +0100
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Cc: linusw@kernel.org, florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com, daniel@dragonzap.com,
+	andrea.porta@suse.com, iivanov@suse.de, phil@raspberrypi.com,
+	linux-gpio@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the GPIO and
+ RIO regmaps
+Message-ID: <axrhlJF_lA8KGaj-@apocalypse>
+References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
+ <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,85 +102,62 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210122521.17130-1-jorge.barnaby@gmail.com> <20261210123117.53988-1-jorge.barnaby@gmail.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210172551.3450634-1-rathodpriyank@google.com>
-Subject: Re: [PATCH 1/1] PCI/ASPM: Release a bridge's link state when the
- bridge is removed
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Jorge Barnaby <jorge.barnaby@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Daniel Stodden <dns@arista.com>, Krzysztof Wilczynski <kwilczynski@kernel.org>, 
-	Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
 
-On Thu, 10 Dec 2026 07:31:17 -0500, Jorge Barnaby wrote:
-> Reap the bridge's own link state in pci_remove_bus_device(), after its
-> children are gone and before its bus is released.  At that point the
-> bridge is still valid, so the link state cannot outlive its pdev however
-> it was left behind; log it, because reaching the hook means the normal
-> function-0 path missed it.
+Hi,
 
-A few observations on this approach:
+On 08:59 Thu 10 Dec     , Xiaolei Wang wrote:
+> Not all rp1 register accesses are made from sleepable context.
+> irq_set_type() runs with the irq descriptor's raw spinlock held and the
+> driver also takes its own raw spinlock around the register writes. On
+> top of that the GPIO chip is declared non-sleeping (.can_sleep = false),
+> so ->get(), ->set() and ->get_direction() may be called from atomic
+> context as well; they access the RIO registers through
+> rp1_get_value()/rp1_set_value()/rp1_get_dir()/rp1_set_dir().
+> 
+> Both regmaps are created with the default spinlock_t, which becomes a
+> sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
+> contexts triggers "sleeping function called from invalid context".
+> 
+> Switch both to raw spinlocks so the locks match the contexts the
+> registers are accessed from.
+> 
+> Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 
-1) Surviving hotplug bridges are not covered:
+Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
 
-   Hotplug teardown (e.g., pciehp_unconfigure_device(), shpchp, acpiphp,
-   or sysfs removal of child devices) calls pci_stop_and_remove_bus_device()
-   on the devices below ctrl->pcie->port->subordinate, not on the Root
-   Port or Switch Downstream Port itself.  Because pci_remove_bus_device()
-   does not run for a surviving bridge, any link state left behind there
-   will still remain on link_list with an empty subordinate bus and a
-   freed link->downstream.  That would crash on a subsequent policy write
-   (pcie_aspm_set_policy() -> pcie_config_aspm_link() dereferences
-   link->downstream) and silently block ASPM/ClockPM initialization on the
-   next hot-add (pcie_aspm_init_link_state() exits early when
-   pdev->link_state is non-NULL).
+Many thanks,
+Andrea
 
-2) Would handling the empty-bus fallback directly in
-   pcie_aspm_exit_link_state() cover both cases?
-
-   In pci_destroy_dev(), list_del(&dev->bus_list) already runs before
-   pcie_aspm_exit_link_state(dev).  So when the last device on
-   parent->subordinate is destroyed, list_empty(&parent->subordinate->devices)
-   is true.  Checking:
-
-     if (pdev != link->downstream && !list_empty(&parent->subordinate->devices))
-         goto out;
-
-   keeps the protection from commit cbf937dcadfd ("PCI/ASPM: Fix link
-   state exit during switch upstream function removal") while function 0
-   is still present, reaps leftover link states on both removed bridges
-   and surviving hotplug bridges, and lets you log when the empty-bus
-   fallback is taken (gating pcie_config_aspm_link(link, 0) on
-   pdev == link->downstream so a stale link->downstream is never
-   dereferenced).
-
-3) Two smaller notes:
-
-   - Unlike pcie_aspm_exit_link_state(), pcie_aspm_remove_bridge() omits
-     pcie_config_aspm_link(link, 0) (unsafe if link->downstream is stale),
-     so hardware ASPM/L1SS remains enabled if the bridge was removed via
-     sysfs and later rescanned.
-
-   - In pci_remove_bus_device(), &bus->devices is walked in forward
-     order.  If an MFD on that bus ever had function 0 removed while a
-     sibling function was itself a bridge, freeing parent_link when
-     function 0 is destroyed leaves the sibling bridge's link->parent and
-     link->root dangling when pcie_update_aspm_capable(root) /
-     pcie_config_aspm_path(parent_link) runs afterward (pre-existing in
-     pcie_aspm_exit_link_state() too, and mirrored here).
-
-   - For the two candidate root causes mentioned in [PATCH 0/1]: on
-     baremetal, pci_scan_slot() stops if function 0 is missing unless
-     hypervisor_isolated_pci_functions() is true, and
-     pci_scan_single_device() reuses an existing pci_dev via
-     pci_get_slot(), so neither seems likely on a MacPro6,1.
-
-   - checkpatch --strict warns about the missing Fixes: tag alongside
-     Cc: stable@vger.kernel.org (likely cbf937dcadfd).
-
-Thanks,
-Priyank
+> ---
+>  drivers/pinctrl/pinctrl-rp1.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
+> index dd0e85c2ca33..1cc037e38eb4 100644
+> --- a/drivers/pinctrl/pinctrl-rp1.c
+> +++ b/drivers/pinctrl/pinctrl-rp1.c
+> @@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
+>  	.rd_table = &rp1_gpio_reg_table,
+>  	.name = "rp1-gpio",
+>  	.max_register = 0xb11c,
+> +	.use_raw_spinlock = true,
+>  };
+>  
+>  static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
+> @@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
+>  	.rd_table = &rp1_rio_reg_table,
+>  	.name = "rp1-rio",
+>  	.max_register = 0xb004,
+> +	.use_raw_spinlock = true,
+>  };
+>  
+>  static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
+> -- 
+> 2.34.1
+> 
