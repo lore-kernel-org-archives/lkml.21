@@ -1,80 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796896969;
-	b=WbWxPx1BDfwYWpojHgnPfjli5XruCw7YltZth50PtyUEmD5Qe1wYEMe4oPNQ7dyfGsCR
-	 X2RoPoq9LSf0nz2xtBWyt0UZHGQbJ7dSVxN7OpTMrBcQJn+I0nbAdn4bz2GvTNY5FUQs/
-	 h1fqes7npGKG91rs9AiPSMr6EpDrv9ZPeMXx8SENRg5lmZevqT2BwxemHmRIjpslUUYHC
-	 sAerJf1KvClMtgwhhW8CJupH55GLwhcmYTq8AbbqLH7heRzwAnypIPycZJHZ4PeCxwaZe
-	 +/5VUM9wtGJjxD/YJT7aqXjq1Oi1M91V8Nd8O9/QcvVz/Wka4+v9r/ONvZoi2XxZ0hw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896969;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 In-Reply-To:References:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=Z/E8eBy00ozoBTl1x+O9nG63z2U/ucHleaGbGcg/0ZY=;
-	b=ITdArv05UFFUi1oILPxbULUO7h01ZatjhvBmqbua7Iyo6Lbp8qZCiGZEMrzKPGp7I1nT
-	 6mbfsTEf/qUr4xH/nvigle6IAGRusmuEV4HwkF5CswNc21H9otxcxPOi0jn035m2s6hn3
-	 opQNWDaECYEnn6KTNtw9mXXckSLKf3cTCSoKom3c3eurkLp+h+Nlhoy8UhNgF19pg9eBH
-	 p7QNg341LPQ7dSQ21mFHQGRlaU2k7+vOglAKYuKBkJ7plIMM2526dskDMqv8LWspdcUMm
-	 iv3LwtyIfY//98n34+hxMWQZMGQO3IslkLm4ftLQypXKQYqr/rA0Tky9yNk5m6kQ2pA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMv49OSY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF92060A383D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:02:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMv49OSY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796896969;
-	b=HG0njFB4++2ExwXowI24Fipa0i/2kll5t6nWu1UWaIGK8qbnhNGAqu9OvLlQs39jTj2z
-	 yl+JUkGpvgMFcFjf4cBqSp6Rfe+5CLVc1mTwMj+611sa7q+hCxlzQN6Oodr8NrlCQHLU7
-	 W1AotENZ6+UH0TI/ef33qBGEhwZZ7AQiISHnnsG68evJaOdQs5dPuMsaR+JER5mAnj5Zb
-	 bclP+GU+ycgTQhAhBfQwEDgVp8ijWbSScItR5I02yRxk8UOoIov3GHiDc52Qp+lGYk2wA
-	 ggv8Gi+BfVWenrBeanoNLFTUVuPffxnxmixSu0rzhzTL2y0ppZyO8C2I0NAvjEY7ktA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796896969;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:In-Reply-To:
-	 References:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z/E8eBy00ozoBTl1x+O9nG63z2U/ucHleaGbGcg/0ZY=;
-	b=MWIPRIfKikh8SLh2BeRoYT/SVpuaX7p+1031uQ/VmVf/bH5Gngep14MUifKE+2wFWnnS
-	 gDcYqXzuFB9rLL16ERNDHopPQ/Ml2G2sH7BraLv8DX3ONxUxjtmOcp/30bN/HBNdj1+34
-	 baVwW9mJA5eJBkoAL3WZKMOnmEvYDZ1QTALfyncyTmkYIIdzOA169O1CtteRvokiPcCQU
-	 g/qMQRVeyRsaSKxt/94dmiZaKYmsQIU7sPtEnFmkGLCVAlmRI9QMOf53UqRFEsGpcG3Vi
-	 CtRGLxuWvnOiNKIAPoqDXCjL0h70lzikveY89Czp6BCjgGbML7BxpSh3cIEusV+9/ZQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796896971;
+	b=OKBxtTB9SMOELENdyzv9U6Om6IhbG2lukMOyRBxoVplMTqlqGcBfw4BnGOwkxr/R0w5i
+	 0DXbuXrykW3+jAvJJtUbiHxj6NGAkmSCEVuwFHmyGFaxetf+N7K01a8HxexZK1tQomjWd
+	 aifFt2neoXtrjewji/BWxJza/nXyNxvgMVR+MZbu2vxKc4U/ad0NmcSNONcYMq0X6RlUo
+	 5WfPVCnqFexPXX/nM0dzw95f044mqilaxZFtRkVlUX2UG3up1j5K+p2O7s/ZrRAuCUVTm
+	 q+nGqKS8DVpoU3Y2CHaXJJlnmoprDgWDf+2BrccNYdwT315OWv/mj6okYhfCyskVy9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896971;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=9HIYR/um/E1S6qqIMU96CI1xCHDwsvZX/qUV8v9U+Vs=;
+	b=yDGjJd2j6y/+a1ev6ANPjP0DLqa3kNcootnTdIpdmdQaWpFQdxIwcsIWnv9hrp0bbLtX
+	 evk6Q04YC3AR7PO8z1nIl6YHmTqptDqC7weBXqfm95MfqJlIFiWQPJDY1+Lb4Nf2zRm0k
+	 7HAWtrnHdCRz9yOtclxPzpv6ZBT/Xz16ZBHhtaULwZTYgnJ42tady8JcSLTnn2dgCNwTv
+	 GltN05bBDpz0d2YZD7un1nTaZgF79F7QFRmKb1Be7Mtcb9IRIYG3qlQIJMfdrP2KZv6T6
+	 whSL/TM4+R7faNgTDuvFqPFKnc+n9+l4Vtbhf0kddqW+J8V9/TY53iEi3YOh8sKcTPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A26251F00A06;
-	Thu, 10 Dec 2026 10:02:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896969;
-	bh=Z/E8eBy00ozoBTl1x+O9nG63z2U/ucHleaGbGcg/0ZY=;
-	h=From:Date:Subject:To:Cc:In-Reply-To:References:Reply-To;
-	b=QMv49OSYSMh0FNWtrjLBXrc8/iflta0wUdqlN+3bG4KknvjUnaL6nWR2MPs/NPFLt
-	 1xBcYokxNXZKZNoWDWUxORzyuec14xu83U/oDckIyrraOSPdbq1fGCyHlV/W+T7n/+
-	 OggMZX8WWtzS+zL44cPCJyrdu/IkHJoB0rSVaSUWQ2EZctczv8FHMRrIP8e7p7Njhz
-	 sOBg0wDjbt2N++V6He0x/rwM6AY9+V7xk23Xesi4gbCoZQsC5xctpE8sOdBbvJswWC
-	 4SCKRjdalEDbcKr2d29LosGTypTr5eexWtTHBpiFbPYi8lqnsJfeuNlfivGtYJ023m
-	 tGsH7tgJMgGOA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F2B7B51EDB;
-	Thu, 10 Dec 2026 10:02:47 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Thu, 10 Dec 2026 05:02:47 -0500
-Subject: [PATCH v2] drm/amd/pm: keep smu8 sclk level lookups within the
- table
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A78606A6B6;
+	Thu, 10 Dec 2026 10:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A78606A6B6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0fZC065770
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 18:00:41 +0800 (+08)
+	(envelope-from randolph@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
+ (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
+ 2026 18:00:41 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
+ 2026 18:00:40 +0800
+From: Randolph Lin <randolph@andestech.com>
+To: Conor Dooley <conor@kernel.org>
+CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+        Geert Uytterhoeven
+	<geert+renesas@glider.be>,
+        Magnus Damm <magnus.damm@gmail.com>,
+        Lad Prabhakar
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
+        Randolph Lin
+	<randolph.sklin@gmail.com>,
+        <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>,
+        <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        Mina Hui-Min Chou <minachou@andestech.com>,
+        Randolph Lin <randolph@andestech.com>
+Subject: [PATCH v3 12/16] MAINTAINERS: Add maintainer for Andes cache driver
+Date: Thu, 10 Dec 2026 18:00:04 +0800
+Message-ID: <20261210100008.3628967-13-randolph@andestech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
+References: <20261210100008.3628967-1-randolph@andestech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,98 +76,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBCFr0Jm7Zi2/AiuvIdhoWUqFaSkQ4mGc
- HcLHsDl9/Le+xZg8pYYzskCnmbL1g0R1CEB3d6GB6FtIoMSqpBK5MivUCLrvsPeuS6MaOwbTZo
- boaqsKk8EcTp6ivF+e61/zOH+JD1tX1ujtTw5/9m9s9x6fxSzRIkki6jSlKWZvtDE4UhNgHpd1
- y+H8I9kyQAAAA==
-X-Change-ID: 20261205-smu8-sclk-lookup-fix-f35f0294987e
-To: Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-In-Reply-To: <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
-References: <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796896967; l=2590;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=OfqXx2vAjBapF8+1aP1skUfaUMXzDhH5ZG6E+CFbmN0=;
- b=8611WZjRtFnDBZJTwd6UwzjxFhYNHG/e9Sb/r8DgBFCXwNgRoC7hXdrOxoIhOqRcHR40H1Dr3
- UIgBAJzaHI2DJGymArQQGzW6nXxZkqs6N8fe3A70XdfGv4BpJQ5Zmfl
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Reply-To: hornejd@etsu.edu
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6BAA0fZC065770
 
-From: Joshua Horne <hornejd@etsu.edu>
+From: Mina Hui-Min Chou <minachou@andestech.com>
 
-smu8_get_sclk_level() returns the table size for a minimum clock above
-the highest level and -1 for a maximum clock below the lowest level,
-and the callers send that to the SMU as the level index.
+Add an entry for the Andes cache driver and its binding.
 
-This happens each time DPM is started, at every driver load and resume:
-smu8_program_bootup_state() looks up the boot engine clock from the
-IntegratedSystemInfo table, which can be below the lowest graphics
-level (200 MHz vs. 300 MHz on an A10-8700P), so
-PPSMC_MSG_SetSclkSoftMax is sent with 0xffffffff. Applying the
-performance level sends a valid limit right after, which hides it.
-
-Select the nearest level instead.
-
-Fixes: bdecc20a986b ("drm/amd/powerplay: add Carrizo dpm support")
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
+Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+[randolph@andestech.com: add the linux-riscv list and cache.h]
+Co-developed-by: Randolph Lin <randolph@andestech.com>
+Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
-v1 was patch 1/5 of the smu8 overdrive series [1] and was then sent on
-its own.
+ MAINTAINERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-v1 was tested as part of that series on an A10-8700P (ASUS X555DA),
-and v2 with v4 of the series. On that machine, after a resume, 6.18
-sends SetSclkSoftMax with level 0xffffffff for the 200 MHz bootup
-clock; with v2 it sends level 0.
-
-I used an AI coding assistant (Claude Code) while working on this. It
-found the bug, wrote the change and a draft of the changelog, and wrote
-and ran the test scripts. I reviewed the change and the changelog, ran
-the tests on my hardware, and I am responsible for the patch.
-
-Changes in v2:
-- Use clamp_t() instead of casting the table size for clamp() (Timur)
-- Drop the comment that restated the clamp
-- Drop the sentence on the display's minimum engine clock: DC already
-  rounds it up to a table level (Timur)
-- Say that the bootup lookup also runs at resume
-- Link to v1: https://patch.msgid.link/20261205-smu8-sclk-lookup-fix-v1-1-e16f35ce434c@etsu.edu
-
-[1] https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
----
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-index 5a3f697a37a2..5f0e79b32dfc 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-@@ -123,7 +123,7 @@ static uint32_t smu8_get_sclk_level(struct pp_hwmgr *hwmgr,
- 	default:
- 		break;
- 	}
--	return i;
-+	return clamp_t(int, i, 0, table->count - 1);
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..3a189d883a01 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2053,6 +2053,15 @@ S:	Supported
+ F:	Documentation/devicetree/bindings/watchdog/andestech,ae350-wdt.yaml
+ F:	drivers/watchdog/atcwdt200_wdt.c
  
- static uint32_t smu8_get_uvd_level(struct pp_hwmgr *hwmgr,
-
----
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
-change-id: 20261205-smu8-sclk-lookup-fix-f35f0294987e
-
-
++ANDES CACHE DRIVER
++M:	Mina Hui-Min Chou <minachou@andestech.com>
++L:	linux-riscv@lists.infradead.org
++S:	Supported
++F:	Documentation/devicetree/bindings/cache/andestech,ax45mp-cache.yaml
++F:	drivers/cache/andes_llcache.c
++F:	include/linux/soc/andes/cache.h
++F:	include/linux/soc/andes/csr.h
++
+ ANDROID DRIVERS
+ M:	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+ M:	Arve Hjønnevåg <arve@android.com>
+-- 
+2.34.1
 
