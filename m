@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928881;
-	b=rWvUa0PHux+pEQkNq11XrqUuXsH6xpQuoz/b5XUisRhs1ttrdycLCNE1emC0Wt2Md6lT
-	 A09+JERnJsabeWGdrrx5PSCl+SX8ajWdtEiFzqclhNi4IoDQwqbsCoYIPZsw1d+SG0+Km
-	 qq9Ulv2lB5731Nc5WF0Igql1p5SnfSj53ZNvbCCB8Q4J8Layi/EUkGVzmlAvLJEwgCmnk
-	 QO4z/HGNzsbMxPFIlt5/smJAhjSysDSFJNeJTIBT5aZvd0PrdLNdTaddxPrXqMyqDTmri
-	 YwibtZBgUvC/gtYZfOZ2QG16/bi52/uniaZgfzA1logTnbWyA8U4uGKmrF4RI70+eyw==
+	t=1796928953;
+	b=bGKEBQQY1kSUhZbVlI0YSMfTFOHZuq/C+b3ZIyxyQBbwN2COc21HNx1S1i9HHMlMurBy
+	 Z3qqJJmpj2sWIwmegsteuzgB81BMtWA9iDo20xfKF9UHQEpoAefnHfjGqv2Fn43XXFcbt
+	 RRn4nNdkkSydWKY+JS4n06eu5FehrijNgywNOckeenEEVsa+TyNjutMV59z+J9wUOk946
+	 lHIqWn/e8WIbVv23d8M1URsxM1mls9LVpm/vY9W8f5fqAG/soWNlhe7oTaA54YFv9YiCn
+	 ZHrlnRvXothFn584/4Yyoa87kONvsySxlhnskJJsWO2vsTrZI88XsXZfOOWLvJXKwxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928881;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
-	b=McGFOrzKBf2qk6d8SER+zweIhGFj+sKBNrCKKurm+HNebAxLtyy+vXyU2OKom4z0hGGd
-	 BFh66dZloL7I4+vHIpOfrfsYP/bcR7TS+LElrRIi4miks5YpZOXnPi3eYUcP/H4hHFcco
-	 jpsOZWF8JQjaf2LdKIv+N91wEMqRuS6kAXePuWKocqpgUsShE2B4drBkm6P+FFfTTynbM
-	 cR4h3yIqEx8ITj0m/OdFxBVu+At02iM0+LN8ZmBP6V9uwoayixp3fkzbnU01kM9Im9hab
-	 ZQu6V7pbu0HBUzGSN+0py+6HXjNmEUqbE7KJKW2kkaGKVEB/OFotRWRhqnFRg7izR4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928953;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
+	b=XlnrUc6eTxlBulFLuRfAGWH8cjgVyM2Jp/VZhAOLYCojUx1G1LeQBkw/fQvoKW+EsTxz
+	 HTbZ025MrrDy5wS8C52px9qqB9g3N98gDC0v9gcIGoFjfXfNA2H6El6NOVU/vcMQE9ZIP
+	 hciSWCd3v3MofQtfFw9xtaR1gGkKU/FWLASb40mDNd5+yTQVpouYf7Z4fTz10qhzUm8UW
+	 Ct9O/lSebvvt+TtEguBy8dnMJr1TOv8S14a3rxJ/fsCgZTSsAyYJsRNAJiu383yCn40kB
+	 9pmZiGV/t518ethmBHXb7iWNwXunIgtnyokmw22b+2L1wfJMsUCigQ9d1bN+9UrX3uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFi5hrp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43648606A31A;
-	Thu, 10 Dec 2026 18:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4817C606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:55:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3431F0092B;
-	Thu, 10 Dec 2026 18:54:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFi5hrp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68D01F00A04
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:55:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928880;
-	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=maqrMVaF3XO9wZfz0UEz/G1jLWRMgiEG7Pqe3vX7tO/8FOoBef2vCTazaB8YWgJBh
-	 EjzqjAadozO2Ivc5+5l2G34zyP6yXaY69RQiNvDCtYYUF+kqsuNThn6N4WIAz3zLPb
-	 6nUUYsJjhVU761m8oEGY8r7MZyYSDYehpEBmZY8a8eS7yzDaQDRePRLYrwUpJmLOrr
-	 AXI1jjTVAx3ysOjy0z10RzN1T79F677gk+J/hbbRRKIKrJysn/aJABTlLjGGRrtiCq
-	 EtiVLzjA8fgzt+Ipeua5wA+mBUWf6F4VjkBuRWoPgs/vSW9tbKjkMQu2sv2JdKhykl
-	 F13Ih+e7lx8qA==
-Date: Thu, 10 Dec 2026 18:54:36 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
-Message-ID: <20261210-aviation-catcall-6e911dcccdd3@spud>
-References: <20261210082710.7-1-emfox@debian.org>
- <20261210082710.7-2-emfox@debian.org>
+	s=k20260515; t=1796928952;
+	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WzFi5hrpU6EOOKAvGZAuL+Vbjah/siV4q9ekMICGiYdjn9j8QfjCsZ1ZZ+NWKmygl
+	 8ihZ+sR7isYXfvrWji2L8YgXMj7JedX84ECxCSY/IXaQkIL35u2G18ZC1sFea5K2RE
+	 4emB8PzF8DwdrlIV2mpGCALzLlcykBGW9Ua6W5gF5ZSLsxZ1yWo6JhxakrMKH5e/Mf
+	 +MFZP05CvLp8mS86mOoE9zVOW/Qxx0AiqS2jmbQEUNwSTBdnjNtV+30KBQrbeMLVec
+	 8XoOTVM24WTwjIy46pLcclEVDH2yI0TixXjlXcZB9vpsoZ7DIOp6t+GUqfJ7YGQNdV
+	 grfs5j3Y6GAvA==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so29500366b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:55:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF5Q1yiClcmJ+QiDSNA2PVluOyzMs0Rle9JRGesRfTfg1jAn9DjYzyxGrH2LiG2vNNKCG29IwzknvdK/mw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHU3KLrCapsrsPxDgWdKqwyAT4LEBIGCOenGUH9P/redgtfHy1p
+	y0Zccr2HXqWq4tg9w87tM3SwNbBAl2WavtBsHXtIYrfBE+IhO3qAzq2L1i15hzjnr30xCMn9UW2
+	A8zOh1HpF+DBqSUAlfwf3AOWp5nXYKiU=
+X-Received: by 2002:a17:907:d1a:b0:c55:8c17:379c with SMTP id
+ a640c23a62f3a-c55d0cfdcd4mr13565166b.2.1796928951922; Thu, 10 Dec 2026
+ 10:55:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,152 +59,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Yr3tf83WmYOnmqGd"
-Content-Disposition: inline
-In-Reply-To: <20261210082710.7-2-emfox@debian.org>
-
---Yr3tf83WmYOnmqGd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
+ <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
+ <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal> <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
+ <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
+In-Reply-To: <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 10:55:39 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r9mP73ucME0kDc2AEsOiMBj8OUfcHzeV3_lyM1YKEJp3wDL3NTatp5Jk8
+Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 04:27:09PM +0800, Emfox Zhou wrote:
-> The eMMC PLL on the MStar M7642 (MediaTek MT9652) has no continuous
-> frequency control: it is programmed from a table of sixteen enumerated
-> settings, each an integer part, a 16-bit fractional part and a post
-> divider.
->=20
-> The gate is not part of the PLL block but lives in CLKGEN0, hence the two
-> register ranges.
->=20
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
->  .../bindings/clock/mstar,m7642-emmc-pll.yaml  | 71 +++++++++++++++++++
->  MAINTAINERS                                   |  1 +
->  2 files changed, 72 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/clock/mstar,m7642-e=
-mmc-pll.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll=
-=2Eyaml b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
-> new file mode 100644
-> index 000000000000..03da95b40ba7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
-> @@ -0,0 +1,71 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/mstar,m7642-emmc-pll.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: MStar M7642 eMMC PLL
-> +
-> +maintainers:
-> +  - Emfox Zhou <emfox@debian.org>
-> +
-> +description: |
-> +  The eMMC PLL on the MStar M7642 (sold by MediaTek as the MT9652).
-> +
-> +  The block has no continuous frequency control: it is programmed from a
-> +  table of enumerated settings, each an integer part, a 16-bit fractional
-> +  part and a post divider.  Only the rates present in that table are
-> +  accepted by the driver.
-> +
-> +properties:
-> +  compatible:
-> +    const: mstar,m7642-emmc-pll
-> +
-> +  reg:
-> +    items:
-> +      - description: eMMC PLL programming registers
-> +      - description: clock gate for the eMMC PLL in CLKGEN0
-> +
-> +  reg-names:
-> +    items:
-> +      - const: pll
-> +      - const: gate
-> +
-> +  clocks:
-> +    items:
-> +      - description: reference oscillator the PLL multiplies
-> +
-> +  clock-names:
-> +    items:
-> +      - const: ref
-> +
-> +  "#clock-cells":
-> +    const: 0
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - clocks
-> +  - clock-names
-> +  - "#clock-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    xtal: oscillator {
-> +        compatible =3D "fixed-clock";
-> +        #clock-cells =3D <0>;
-> +        clock-frequency =3D <12000000>;
-> +    };
+On Thu, Dec 10, 2026 at 10:47=E2=80=AFAM Sean Christopherson <seanjc@google=
+.com> wrote:
+>
+> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
+> > On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@goo=
+gle.com> wrote:
+> > > > at me for how awful I am for clearing sev_vmcbs[] redundantly for
+> > > > every single vCPU being destroyed. I thought about it for a bit, an=
+d
+> > > > naturally made the decision that you wouldn't agree with (as usual)=
+.
+> > > >
+> > > > It is an optimization, but it fixes a "regression" introduced by th=
+is
+> > > > patch, which is why I didn't add it separately. Previously
+> > > > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid]=
+ on
+> > > > all pCPUs.
+> > >
+> > > > Now, it's called on every vCPU destruction
+> > >
+> > > Why?  I don't understand why the fix isn't:
+> >
+> > I think there's a window where the VMCB is freed but sev_vmcbs[]
+> > didn't clear the pointer yet, and if the freed page is re-allocated as
+> > a VMCB it can miss an ASID flush in the meantime. This can only happen
+> > if the ASID is the same, so potentially with mirroring or something
+> > like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
+> > VM#2 is being mirrored again? I don't understand SEV enough to know
+> > what is possible. I do it on vCPU freed because that's when the VMCB
+> > is freed and can be reused.
+> >
+> > New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
+> > and new migrations should be handled by the new call in
+> > sev_migrate_from(). So maybe it's safe to just do it once in
+> > sev_vm_destroy().
+>
+> Oh.  I see.  The issue is that mirror VMs don't own the ASID and so the A=
+SID
+> (owned by the VM  being mirrored) can outlive vCPUs.  The flaw with hooki=
+ng
+> .vm_destroy() is that it runs after vCPUs are destroyed.
+>
+> Hook .vm_pre_destroy() and nuke the ASID there, problem solved.
 
-Please drop the provider node, the tooling will falsify one for you.
-
-> +
-> +    emmc-pll@1f247e00 {
-> +        compatible =3D "mstar,m7642-emmc-pll";
-> +        reg =3D <0x1f247e00 0x100>, <0x1f201790 0x4>;
-
-This looks wrong, probably the "gate" register region should actually be
-a reference to some other syscon.
-
-Additionally, perhaps the whole model here is wrong and instead of
-having one clock, you actually have two: the pll itself and the gate.
-
-Given the name of the region the gate is in, I find that to be probable.
-
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
-> +        reg-names =3D "pll", "gate";
-> +        clocks =3D <&xtal>;
-> +        clock-names =3D "ref";
-> +        #clock-cells =3D <0>;
-> +    };
-> +...
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 2f49dfb82fa2..4cc274b02d8b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3328,6 +3328,7 @@ S:	Maintained
->  W:	http://linux-chenxing.org/
->  T:	git https://github.com/linux-chenxing/linux.git
->  F:	Documentation/devicetree/bindings/arm/mstar/*
-> +F:	Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
->  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
->  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
->  F:	arch/arm/boot/dts/sigmastar/
->=20
-> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-
---Yr3tf83WmYOnmqGd
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr1bAAKCRB4tDGHoIJi
-0kC8AQDwp8ijFWsBwCGzfsKqcsnhnPRxIc4v64b5/B1FBz8RSgEAlgIa15WeD+WR
-DMCPXLxKV7aog6vchjA4d+VUVRsVRwc=
-=Zwbb
------END PGP SIGNATURE-----
-
---Yr3tf83WmYOnmqGd--
+I didn't know we had that, that's neat. I had convinced myself that
+it's fine to leave them dangling between vCPU destruction and VM
+destruction, but this much better. Thanks!
