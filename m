@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906192;
-	b=Op59vLXWf2k0NYhElddXknwq7b6lcw+ixPXcKIwrcogbVeGaD8i6D+x6D0LH/OzjBTqr
-	 TSGvvod91EJydj9bcdUs2zOvo2ER9+sz85278tHkG3Nbj6dLJuw0hgpCm5x9k+1dH0UCW
-	 k+pq2s0uU6aQVuia72Fu3h4u51OGwuyxc1ocnTmHeX+oiPEvw5FjYzhyVo6pZJnCzLrod
-	 CLLY5+2UhVex12co5dto9GWxL5/Mpb6HCPk0EO5THoQlYMCd4A/QD1HgHYS6gCMflNEXi
-	 68VG8N/O3MJOBLnK+GBtp6lMJQU95FeaOJMA0IOU2dAn3iNyVbPEO/XIILYUVmBXulA==
+	t=1796906293;
+	b=e4JvbDc3nIm6DonvbcXZs1e1bkPZSjstGNzChNuTCBVKbMVlxL6PMUJ1nmMVpAWWVupb
+	 J1WHkh/80KMMFAvQd0a0jJoKWFdX2P2PnC0IL0MBy2+kj4STe4ZI63f+1TE+evBSOXAuf
+	 0cl5L2uZSrnqrwiriZ5l/mbvxqO2zmFKshbfNoUyeR7MlhoTj/yvTfgD5GUAR77mrG43D
+	 VaHHt81PYwRJACtfHcqy9fGrYJJ5bPjjPlEk2CBmQCf6IxcvmRRmU9owFYLA+/oYTZ4bg
+	 SavspDz/My3/2wEwVmk+1WhquR16GujMUGVf3UQXmElT2kOk27joFBOHUYeRTiO3reQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906192;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8ZLLa5ljtKZvrrBmwsrpJxn/BV9mkPRQCqTHyXs+q7k=;
-	b=13jQ6KVvHgEaPq6AnVTuoULODF7/swhUyGH9U1ZLDRhsx2eomRwc6x1SvvoaC0GhHBn4
-	 nu/noEdIIbNewKiRLi2zz/CE+baYUkSPVYhM8lyekWdMuj5QUaOV+0R/TjCMdBrYUDMJ8
-	 SPel/6HPrh5+baTZQhB/dAbUmdlTJ3YijQSWPMYsnixmeqMLY7YD5SZqOxW8Kzn1EQ+bu
-	 u97QcQoBEK4K4Tvv2TNEGoSazr6H+6eTjt+uKvBafLylCnUs5uY6xYgdOhwbqlKQOmJS0
-	 XWnODl2+qiH5zSmTuaPE9hjjRJ8ovYvtVM9kVL9TLiuJrJfRCfqgd49ybCdGRvXQJGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Content-Language:To:
+	 Cc:From:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=uKP5pUvv/1nKGWjyTipbbiVxdhrMZXA4vydWqCgfgOo=;
+	b=gW1pDOPDIM0nNyo7soxFEIpG+LKC+4A15xKXI3RAYEKeCUaaMWZVv2kH50qj8z65JdrB
+	 x+98OtnZqZd9q+6Im6gVSIy2GJe1alQa7O4D5YpvnK/oY3SVax1J3CHP8CEHDVRuM/oyv
+	 fLmDhX12SeveDhW84d0oEvXRs+OtcQV5Wo5gOhIe56vHZhREwpqK7wrM4RKwgJOXLIQki
+	 MknjdUZY930OgJuNBt8+BU6wRMFseQPxffega8gBJ+yxJWYAmocwWNzwEP4+k+d/p0buL
+	 qYUnpadpu6gPMnEQjxKdV3CE5p1eMRaxOcG57G4L+O4vSkYFqPHnsv+TGc3a686Ve9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guktm39g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kse2hRkx;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92569606A31D;
-	Thu, 10 Dec 2026 12:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203F1606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guktm39g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119CE1F00A1B;
-	Thu, 10 Dec 2026 12:36:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906192;
-	bh=8ZLLa5ljtKZvrrBmwsrpJxn/BV9mkPRQCqTHyXs+q7k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=guktm39gNiF5m5f8QW4xVxS7f/7QNTtaU7QAjt9INdURB/9tI3etJNOoX14eWQ3iV
-	 e2HtH9LMb2c4uv9wYzOECZsNQcfOLNWZwVTZa6pi9OfC/I++oXfTCbBm2YvsxTmJao
-	 Lrt5Ed58HRY+kh7YtDgqFmuivKOZ6w5+jXSUPlLsmgFoGH5M2AsB9AiMOxuVN0/Tkf
-	 +qsTwygFzKIBdMnPpXZ5Mvpwm6X56qK6jccZhdE44CvFGgf85tL+ZbJBSpt0ewals8
-	 2phN6Au8lVpW8c+IuB6nEuBPKkwtCkuHqFoguUz8YeTa7aWP7iJr+ZvNjhDrg1KA5V
-	 NYAgd9YjIx8Tg==
-Date: Thu, 10 Dec 2026 14:36:23 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Cheng-Yang Chou <yphbchou0911@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, "H . Peter Anvin" <hpa@zytor.com>,
-	x86@kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>, chengyang.chou@mediatek.com,
-	Tejun Heo <tj@kernel.org>
-Subject: Re: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
-Message-ID: <axqcx1HFyYDxhN_R@kernel.org>
-References: <20261209153749.15475-1-yphbchou0911@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kse2hRkx
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc751eddf25so1395530a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:38:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796906292; x=1797511092; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:reply-to:user-agent:mime-version:date:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uKP5pUvv/1nKGWjyTipbbiVxdhrMZXA4vydWqCgfgOo=;
+        b=kse2hRkx1pYj8QSHmM5mYpXBkHkWo8WuKEwiZLSbx0VVlbQp/N7C1nQkmixyoBcEGJ
+         jmv2fZq7KjPGtN9151J/DAx2AIjanOnbd+JKwVVFVXqtg6fxfZTUdF9ecRTtrDsAnw8W
+         l71IcKD1OYOYp8P4H0znwizXFfdlHmCz0oCDg951f6EyPvvU6vtWd17G2VqQE9hEC0zR
+         WCvjX/fHmJ9WE0hdAuv6Q8ONho5/+rDDI0lb+y+nF5x/EB14Pjs63p5cG0AqpV+evz0r
+         l9NwS7ePb59IYXYxMSW1rCDkUTSZ4F+QCyaUzMePbXa5iSyrTcVb0jeWZF0r7DxBy5zQ
+         YjsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796906292; x=1797511092;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:reply-to:user-agent:mime-version:date:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uKP5pUvv/1nKGWjyTipbbiVxdhrMZXA4vydWqCgfgOo=;
+        b=j0iaiZXtS0oJCEZKqEVJpY4yuj1KaIa3/hXbZNIZ6yQbKvEXkD0jRavrra5+80PMql
+         25Xg8IzBfXiL6JhhUIzIKhlZg0MVC6j88CQKl9An1peNYLEIga3yBWgRja2b/LmopqGZ
+         +UWSnrbRimJC+LbpbkwY5Qy67ldfsYN9kYuvPgI217FKfohVaFcGi3HqRiRWV1kZdioU
+         ageDN2DZ1Mu8E1DS5315CdYU2xNIgNdq1zLgkqSgdfxmoyLFWb+SvX759nsEBfrMMsc2
+         PqAexeZRMarHMz2yiyO3W9hFFmGKkfJOyex4F+QCBILv8YTO72Y/tbbmjieZVqUlADpy
+         iFWA==
+X-Forwarded-Encrypted: i=1; AL+hErE9xb7+w7+LMHEbNyxnd/jdvhFYy8Dyth34DgPiIgJSHrFyPsQm/bQ9P9TurZIuze6tQE4d15/FVUFTXL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWsromTQegEEkAkavf+zxNUNWwfDppqAJiyMLYtZ0jOrBjUsQ0
+	BDyWuPOiNa2C5VA4HDm3LFL+roAbLmhbGITCTDBQGMR1OXuymgD1g87h
+X-Gm-Gg: AZFdTZfB1hLTVaRvIA06zOXjzZsTZi6Elx3I5aMw5jdqj3pcVpozjmAo4pvOaLGkhj3
+	pLgQgLXNswJcnvO4y+wAms4O/vig19OzFUqTa9POlMclmOA59M4e5whcqmCef1pOpzLcT2J6tBp
+	VXOmiTRrO+vHfTpDaDzycy1m0tXLc7klI40g+f6nsWFqyzE50kofhmULU0b1+Yx4Yn5tRVpU5lf
+	5Ow0HdSGK4+OMQ0KJvYajRjHxzmnNXlOO9VIdBKLhftl2pcFLhUiECK7COQ0tzCE+3zsQahQWgg
+	C2Pfs0j1wWzPKlLnWQa992qaBm5F7XmWZA9UxhQlhyIbNIP8BE0/9HJD68kt87o2mZ/spLyTEM4
+	80BA47Y95qEBf0D5/ZAMIM2U3OrQ4aEijCjqvNVnWMLvBOSnfmgsdmO4Icrsm8f7AU2x9vAeesx
+	3mSk5D7rr5zA9Q+fFGCgT5PSeDW80+U79fNCHLt3/+WSOvk5Ry24UVcjE3Z8+X0FctkryVbUHDI
+	+6bHdv25Ymjm+RzyHloRGINaXHlysHnb/qMQDQwH3WjqwaeffNQ01QEL7fouvCh6Ls9OSABGhid
+	iiKPfW3RQSFpc0WK5uusglZtxa2s1FP0fKfgOBjbk/KXMJXDst3JPqlAXoIz6PJfRxAhdA7E5bS
+	kq1+wAP3x161FJ4U=
+X-Received: by 2002:a17:90b:528f:b0:3b0:9e42:b67c with SMTP id 98e67ed59e1d1-3b86f5575abmr6087691a91.61.1796906292427;
+        Thu, 10 Dec 2026 04:38:12 -0800 (PST)
+Received: from [192.168.35.163] ([218.50.238.131])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a0543f16sm3407716a91.9.2026.12.10.04.38.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 04:38:11 -0800 (PST)
+Message-ID: <a8c6da3b-3bf1-4510-a322-a79e53347138@gmail.com>
+Date: Thu, 10 Dec 2026 21:38:10 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,248 +91,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209153749.15475-1-yphbchou0911@gmail.com>
+User-Agent: Mozilla Thunderbird
+Reply-To: chanwoo@kernel.org
+Content-Language: ko
+To: gregkh@linuxfoundation.org
+Cc: Chanwoo Choi <cw00.choi@samsung.com>,
+ open list <linux-kernel@vger.kernel.org>, chanwoo@kernel.org
+From: Chanwoo Choi <cwchoi00@gmail.com>
+Subject: [GIT PULL] extcon next for 7.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Dear Greg,
 
-Andrea replied to a previous version of this patch:
+This is extcon-next pull request for v7.5. I add detailed description of
+this pull request on below. Please pull extcon with following updates.
 
-https://lore.kernel.org/all/axl4ShrTL0u6GhJg@gpd4
+Best Regards,
+Chanwoo Choi
 
-Let's continue the discussion there.
 
-On Wed, Dec 09, 2026 at 11:37:22PM +0800, Cheng-Yang Chou wrote:
-> With numa=fake, numa_add_cpu() sets a CPU in cpumask_of_node() of every
-> emulated node on its physical node, while cpu_to_node() returns only
-> one of them. On a Raspberry Pi 5, whose firmware adds numa=fake=8 so
-> that memory can be interleaved across the emulated nodes, all eight
-> nodes list CPUs 0-3 and have N_CPU set, but cpu_to_node() is 0 for
-> every CPU.
-> 
-> No real topology puts a CPU in more than one node, and code that walks
-> N_CPU or cpumask_of_node() expects them to agree with cpu_to_node().
-> For example, sched_ext tracks idle CPUs by cpu_to_node(), so the seven
-> other nodes can never have an idle CPU even though N_CPU says they
-> have CPUs.
-> 
-> Set a CPU only in the cpumask of its own node, the same as without
-> emulation, and drop the code this leaves unused.
-> 
-> On that rpi5, node 0 now lists CPUs 0-3, nodes 1-7 list none and has_cpu
-> is 0, while the interleave policy the rpi5 kernel sets still spreads
-> memory over all eight nodes.
-> 
-> This changes what numa=fake looks like. Each CPU is only listed in the
-> node cpu_to_node() returns, and the other emulated nodes become
-> memory-only nodes. Their cpulist in sysfs is empty, they are no longer
-> in N_CPU or /sys/devices/system/node/has_cpu, and binding tasks to them
-> by CPU, with "numactl --cpunodebind=N", no longer works.
-> 
-> Suggested-by: Tejun Heo <tj@kernel.org>
-> Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
-> ---
-> Changes in v3:
-> - Spell out what changes for numa=fake users. (Mike)
-> - Rebase on memblock/for-next. Drop Patch 2 of v2, which is merged.
-> - Link to v2:
->   https://lore.kernel.org/all/20261201091829.16311-1-yphbchou0911@gmail.com/
-> 
->  arch/x86/mm/numa.c         |  4 ---
->  include/asm-generic/numa.h |  4 ---
->  mm/arch_numa.c             | 26 ---------------
->  mm/numa_emulation.c        | 67 ++------------------------------------
->  4 files changed, 3 insertions(+), 98 deletions(-)
-> 
-> diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
-> index ced66e68a68e..55d0fe9cd0b2 100644
-> --- a/arch/x86/mm/numa.c
-> +++ b/arch/x86/mm/numa.c
-> @@ -323,7 +323,6 @@ void __init init_cpu_to_node(void)
->  
->  #ifndef CONFIG_DEBUG_PER_CPU_MAPS
->  
-> -# ifndef CONFIG_NUMA_EMU
->  void numa_add_cpu(unsigned int cpu)
->  {
->  	cpumask_set_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
-> @@ -333,7 +332,6 @@ void numa_remove_cpu(unsigned int cpu)
->  {
->  	cpumask_clear_cpu(cpu, node_to_cpumask_map[early_cpu_to_node(cpu)]);
->  }
-> -# endif	/* !CONFIG_NUMA_EMU */
->  
->  #else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
->  
-> @@ -393,7 +391,6 @@ void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
->  	return;
->  }
->  
-> -# ifndef CONFIG_NUMA_EMU
->  static void numa_set_cpumask(int cpu, bool enable)
->  {
->  	debug_cpumask_set_cpu(cpu, early_cpu_to_node(cpu), enable);
-> @@ -408,7 +405,6 @@ void numa_remove_cpu(unsigned int cpu)
->  {
->  	numa_set_cpumask(cpu, false);
->  }
-> -# endif	/* !CONFIG_NUMA_EMU */
->  
->  /*
->   * Returns a pointer to the bitmask of CPUs on Node 'node'.
-> diff --git a/include/asm-generic/numa.h b/include/asm-generic/numa.h
-> index e063d6487f66..f7397c158860 100644
-> --- a/include/asm-generic/numa.h
-> +++ b/include/asm-generic/numa.h
-> @@ -49,8 +49,4 @@ static inline int early_cpu_to_node(int cpu) { return 0; }
->  
->  #endif	/* CONFIG_NUMA */
->  
-> -#ifdef CONFIG_NUMA_EMU
-> -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable);
-> -#endif
-> -
->  #endif	/* __ASM_GENERIC_NUMA_H */
-> diff --git a/mm/arch_numa.c b/mm/arch_numa.c
-> index 940e6d5f0023..0388b50bad63 100644
-> --- a/mm/arch_numa.c
-> +++ b/mm/arch_numa.c
-> @@ -59,7 +59,6 @@ EXPORT_SYMBOL(cpumask_of_node);
->  
->  #endif
->  
-> -#ifndef CONFIG_NUMA_EMU
->  static void numa_update_cpu(unsigned int cpu, bool remove)
->  {
->  	int nid = cpu_to_node(cpu);
-> @@ -82,7 +81,6 @@ void numa_remove_cpu(unsigned int cpu)
->  {
->  	numa_update_cpu(cpu, true);
->  }
-> -#endif
->  
->  void numa_clear_node(unsigned int cpu)
->  {
-> @@ -332,28 +330,4 @@ u64 __init numa_emu_dma_end(void)
->  {
->  	return memblock_start_of_DRAM() + SZ_4G;
->  }
-> -
-> -void debug_cpumask_set_cpu(unsigned int cpu, int node, bool enable)
-> -{
-> -	struct cpumask *mask;
-> -
-> -	if (node == NUMA_NO_NODE)
-> -		return;
-> -
-> -	mask = node_to_cpumask_map[node];
-> -	if (!cpumask_available(mask)) {
-> -		pr_err("node_to_cpumask_map[%i] NULL\n", node);
-> -		dump_stack();
-> -		return;
-> -	}
-> -
-> -	if (enable)
-> -		cpumask_set_cpu(cpu, mask);
-> -	else
-> -		cpumask_clear_cpu(cpu, mask);
-> -
-> -	pr_debug("%s cpu %d node %d: mask now %*pbl\n",
-> -		 enable ? "numa_add_cpu" : "numa_remove_cpu",
-> -		 cpu, node, cpumask_pr_args(mask));
-> -}
->  #endif /* CONFIG_NUMA_EMU */
-> diff --git a/mm/numa_emulation.c b/mm/numa_emulation.c
-> index d79b5e42b541..c0094808285f 100644
-> --- a/mm/numa_emulation.c
-> +++ b/mm/numa_emulation.c
-> @@ -366,10 +366,10 @@ static int __init setup_emu2phys_nid(int *dfl_phys_nid)
->   *   are mapped to physical nodes and match the actual distances.
->   *
->   * - emu_nid_to_phys[] reflects how emulated nodes are mapped to physical
-> - *   nodes.  This is used by numa_add_cpu() and numa_remove_cpu().
-> + *   nodes.
->   *
-> - * If emulation is not enabled or fails, emu_nid_to_phys[] is filled with
-> - * identity mapping and no other modification is made.
-> + * If emulation is not enabled or fails, the NUMA configuration is left
-> + * unchanged.
->   */
->  void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
->  {
-> @@ -548,65 +548,4 @@ void __init numa_emulation(struct numa_meminfo *numa_meminfo, int numa_dist_cnt)
->  no_emu:
->  	memblock_free(phys_dist, phys_size);
->  	numa_nodes_parsed = physnode_mask;
-> -	/* No emulation.  Build identity emu_nid_to_phys[] for numa_add_cpu() */
-> -	for (i = 0; i < ARRAY_SIZE(emu_nid_to_phys); i++)
-> -		emu_nid_to_phys[i] = i;
->  }
-> -
-> -#ifndef CONFIG_DEBUG_PER_CPU_MAPS
-> -void numa_add_cpu(unsigned int cpu)
-> -{
-> -	int physnid, nid;
-> -
-> -	nid = early_cpu_to_node(cpu);
-> -	BUG_ON(nid == NUMA_NO_NODE || !node_online(nid));
-> -
-> -	physnid = emu_nid_to_phys[nid];
-> -
-> -	/*
-> -	 * Map the cpu to each emulated node that is allocated on the physical
-> -	 * node of the cpu's apic id.
-> -	 */
-> -	for_each_online_node(nid)
-> -		if (emu_nid_to_phys[nid] == physnid)
-> -			cpumask_set_cpu(cpu, node_to_cpumask_map[nid]);
-> -}
-> -
-> -void numa_remove_cpu(unsigned int cpu)
-> -{
-> -	int i;
-> -
-> -	for_each_online_node(i)
-> -		cpumask_clear_cpu(cpu, node_to_cpumask_map[i]);
-> -}
-> -#else	/* !CONFIG_DEBUG_PER_CPU_MAPS */
-> -static void numa_set_cpumask(unsigned int cpu, bool enable)
-> -{
-> -	int nid, physnid;
-> -
-> -	nid = early_cpu_to_node(cpu);
-> -	if (nid == NUMA_NO_NODE) {
-> -		/* early_cpu_to_node() already emits a warning and trace */
-> -		return;
-> -	}
-> -
-> -	physnid = emu_nid_to_phys[nid];
-> -
-> -	for_each_online_node(nid) {
-> -		if (emu_nid_to_phys[nid] != physnid)
-> -			continue;
-> -
-> -		debug_cpumask_set_cpu(cpu, nid, enable);
-> -	}
-> -}
-> -
-> -void numa_add_cpu(unsigned int cpu)
-> -{
-> -	numa_set_cpumask(cpu, true);
-> -}
-> -
-> -void numa_remove_cpu(unsigned int cpu)
-> -{
-> -	numa_set_cpumask(cpu, false);
-> -}
-> -#endif	/* !CONFIG_DEBUG_PER_CPU_MAPS */
-> 
-> base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
-> -- 
-> 2.56.0
-> 
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
--- 
-Sincerely yours,
-Mike.
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/chanwoo/extcon.git tags/extcon-next-for-7.5
+
+for you to fetch changes up to 42a695c36d357c437ecfdd2e6e82b14a056d4c7b:
+
+  dt-bindings: extcon: ptn5150: Document CON_DET enable (2026-12-08 10:48:29 +0900)
+
+
+----------------------------------------------------------------
+Update extcon next for v7.5
+
+Detailed description for this pull request:
+- Update NXP PTN5150 extcon driver and dt-binding document
+ : Fix fwnode reference leak of "connector" child node in probe
+   by using __free(fwnode_handle)
+ : Avoid IRQ vs probe race by requesting IRQ at the end of probe
+   sequence and drop the mutex which is no longer needed
+ : Make CON_DET configurable via "nxp,con-det-enable" property
+   which selects whether the CON_DET signal is output on Pin 5
+
+- Fix IRQ request and release on rtk-type-c driver
+ : Request IRQ after initializing the data used by IRQ handler,
+   check the result and release it with devm_free_irq() to prevent
+   double free on unbind
+
+- Convert max77843 driver to module_platform_driver()
+ : Register the driver at module_init level instead of subsys_initcall
+   because it isn't needed for early boot, and unregister it on exit
+
+- Use named initializers for arrays of i2c_device_id/platform_device_id
+ : fsa9480, lc824206xa, max14526, ptn5150, sm5502 and max14577 drivers
+ : Drop unused driver data on rt8973 driver
+
+- Add SGMICRO SGM7220 compatible to usbc-tusb320 dt-binding document
+ : SGM7220 is register-compatible with TI TUSB320, so "sgmicro,sgm7220"
+   uses "ti,tusb320" as the fallback compatible
+
+----------------------------------------------------------------
+Alexander Sverdlin (1):
+      extcon: ptn5150: Avoid IRQ vs probe race and drop mutex
+
+Brian Masney (1):
+      extcon: max77843: convert to module_platform_driver()
+
+Jun Yan (1):
+      dt-bindings: extcon: tusb320: add SGM7220 fallback compatible
+
+Marek Vasut (2):
+      extcon: ptn5150: Make CON_DET configurable
+      dt-bindings: extcon: ptn5150: Document CON_DET enable
+
+Miles Krause (1):
+      extcon: ptn5150: fix fwnode reference leak in ptn5150_i2c_probe()
+
+Thomas Fourier (1):
+      extcon: rtk-type-c: fix IRQ request and release
+
+Uwe Kleine-König (The Capable Hub) (3):
+      extcon: max14577: Use named initializers for the platform_device_id array
+      extcon: rt8973: Drop unused driver data
+      extcon: Use named initializers for arrays of i2c_device_data
+
+ .../devicetree/bindings/extcon/extcon-ptn5150.yaml |  5 +++
+ .../bindings/extcon/extcon-usbc-tusb320.yaml       | 10 +++--
+ drivers/extcon/extcon-fsa9480.c                    |  4 +-
+ drivers/extcon/extcon-lc824206xa.c                 |  2 +-
+ drivers/extcon/extcon-max14526.c                   |  2 +-
+ drivers/extcon/extcon-max14577.c                   |  4 +-
+ drivers/extcon/extcon-max77843.c                   |  6 +--
+ drivers/extcon/extcon-ptn5150.c                    | 52 +++++++++-------------
+ drivers/extcon/extcon-rt8973a.c                    |  2 +-
+ drivers/extcon/extcon-rt8973a.h                    |  4 --
+ drivers/extcon/extcon-rtk-type-c.c                 | 12 +++--
+ drivers/extcon/extcon-sm5502.c                     |  6 +--
+ 12 files changed, 53 insertions(+), 56 deletions(-)
