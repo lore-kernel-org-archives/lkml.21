@@ -1,71 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796862259;
-	b=X8vkV+MV7VrDh7drb/oSd0Sf9airv2xr0piJn64W4y1f88FN3yVMY43KkOip+58zanRU
-	 ZQ0icDPwG+ec2SgVnjtbucMuQ77PX/j5VNcdlOzmoKyAOtfFsH6CMgNLjJ0XXqUFGnRA6
-	 NOwvJLYJ07YzZKQoZf3PdnQzuwixHLMDRAmH3A2R0sBzTXzetnulx7UMbTurEsSrgV+Yn
-	 FwTWit7EF+HJSxT/l3iBe1PbS/xe9X5sfpXxUJqBsBiZE4yIQsh84XJ9XwIy34OS/13LU
-	 vfcbp7mro1mR5E9dNO+AG6Fq4Pe0oOehnIUPMFpTbbceWwFkUi+F5MBCZAvTjDN9t5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862259;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G8pcMt1AKBZacAK2ppfdDiA4a/+H6iwCMfj861DumTM=;
-	b=nbxldQkpgyu2JfEWmDtZO9pDNc+FH8TZvkbpd5lkEPuispn8EIUoBTaGnM0j4KOJG6rQ
-	 L8RZdWpxoA+jF1ffzR89sE3k/LhocEKM3LA8Zdkukcfle0iJYbiHWnAZHuiKOjAx4oqKr
-	 A/Ifac1kgynQDyjzFDnfoWkuGCcLrloGl+hDVU3dXTwHDmEUCtWnwC4ZCPLQ5NEOQ0GHa
-	 MqXBS7p87kY8GliW2v3VH5ERBq7+rFGJZ4kzExNWtSYtoQ+vElBbzFppqWklgvMGg4QYi
-	 xQeOVxZlZwnSWpKkjAUDHxN8o76FCo7opAEBRpWB+ENHkJAYgU4caLe0gVQoSPx7Bqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=BOP+XHyB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796862273;
+	b=3SqeEa+HXYKG+LBAIAGP0ZvXrVdCKBVyHuRisWuDbYGB0qn6yXq+0kXZxYuliUxWFSOv
+	 4TnixMqGLkp8L2cIytHk8eva5Oq+IBnZCIpBzR3LclbcMvmeCr0CY/k5cG1x2M+dEVdpt
+	 kFkPMovOyQJTjUOCKP26Smyt+Lh7fRc7SNBsGk6bkgwFQW8LKLdZJPWDh9zTtf15loJ6F
+	 PzZhHMrojTsiQhDQdRcDRFxHncgS/RR4G3qmaJUUc0GLq/9mAC11bmfkxWLnUIZqlSp6n
+	 /u3YfAJChmuAUQcgKTwpPChnj1NGU5sFYwCMOg2zsdlJd7hPeFbtchRWsylq/Hj0H2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862273;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=veRHEX2rWGxOG5Gq08h23e1mcydedp/BgEyvq+xPLh4=;
+	b=2DvZWjTE5TzpA52zImBoV8AbryygIOu+Tk/1ESQl4fJBOaPsU714ZxTkcS/eaId0eFVB
+	 YbRQtLkFYpaZlYIBukFbAAaZD3FUbqt5n6Q3VVQjOXmfdmjk0aUNUX6GL9djl/ZvAu3YE
+	 B2H/x8TBT349XfUbsmrUysTEIaZx/pGDPQEy+JoS4ouMhG1FPhJupz9FDWQ3r7qPCJ8LH
+	 nxwmgXi3WsY0CvfC/ofWVxELNtuW1rmyfiX7aXFbRUry2dMpFyimjUjiHl+dhw7u/fjCu
+	 Fj+oj3AkD8LOvCDH9f6pK4roxp4o1VXsJHGFF8WuM/1xulsf700+lbr/x0M+8TUwxog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2Lit3Nl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F2AE606A31A;
-	Thu, 10 Dec 2026 00:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F2AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DD2606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=BOP+XHyB
-ARC-Seal: i=1; a=rsa-sha256; t=1796862228; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=SpRUCAqcGlPRx4dJMAdnOZ71Wo9H+uCY+pU/DmwfP1rGym703+nv0PimaJ/emGbo9Hd1AwLFzArV1af/ajrS4qLh+wZekfcdO29X06qprvnz89vNkD4q2o/sv8CguCia2znVV8ZAeek7yl1fbAFQf5xNnzJL3TodWk4Bc5EGQag=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796862228; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=G8pcMt1AKBZacAK2ppfdDiA4a/+H6iwCMfj861DumTM=; 
-	b=Kdx9t4S4j4j9acwqrvvvqEFUIrswmKuKoLIQCYbWrDdpjdRYOg/hkxhZ8yYUe0Fa6TcPuWPzfrG1vQhwwShfq4vkoawC1cgobDZOvxpjnXAfC6hEGYHYOl3GPXPEwgDu9o7E2sCCBoJav9Ml+hOSQQE8qJhSu2godmNPSCyl4gQ=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=BOP+XHyBxU6kab+PWfOPsbDUvvpcx+cqmvXCQP+mwrcJ2cUak8xDKxldWG7Q0FqPBG0oXcEd7xyN915QRTycemvHfVjpCZetBMtHz2iFYRVAkP4CiC+A716RW6SrmwaoMhY98BUUr8FfsrJnjCKruS0DfMZC28eH6P+fadpPnnc=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=G8pcMt1AKBZacAK2ppfdDiA4a/+H6iwCMfj861DumTM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1796862225641864.8776258160626;
-	Thu, 10 Dec 2026 01:23:45 +0100 (CET)
-Date: Thu, 10 Dec 2026 02:23:41 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Igor Velkov <iav@iav.lv>
-Subject: Re: [PATCH 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <20261210-re-mani-meson-pd-1@iav.lv>
-In-Reply-To: <179682183969.82809.15287481215543039766.b4-reply@b4>
-References: <20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv>
- <20261114-b4-pci-meson-suspend-v1-2-be3d04a13304@iav.lv>
- <179682183969.82809.15287481215543039766.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2Lit3Nl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586341F00A04
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:24:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862273;
+	bh=veRHEX2rWGxOG5Gq08h23e1mcydedp/BgEyvq+xPLh4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=A2Lit3Nl6unDZql50ZZHkBXRRyIzA4dni1GV5Fk+DI7QW0Qsx2pOpH6VX64fNjLgt
+	 dtllk6hr+firjxuvXehMcViw5K38TmXPyKynCvM8YbU8QomouFa5w19u2YX9syzdhw
+	 4jkEdjuMb4JA6i+xrCZSTV7cVzZskaA5HkpRjwGRYtEIU7/sEB9n+3G5W7GKIBI500
+	 Iq5Al77Gp25HdOz1Au/Afqp3a/EZmetVLPKEb8U6u5XRi/pUlbeVqUMoFYIJY617x4
+	 RrErJih/sd82ctkemISANsNC/ygVajjMBJkHgW3jUPaYo1fr2HVJ+e4OoadkctkUOe
+	 dYx/2x78M2IoQ==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c553eed3da8so189875866b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:24:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErExpg++2od2ea/I+zWEOXGz86vJe5ISiJChUaYrEJVEh+NlfuCalds2SIpXRBNiudMwiqT2XLq4sh7JepY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+TcjG9F1WW2Lgwh5RTWhjqGiw7UKUMpOLrA9/yxaOAyvnQfuD
+	t+fkJWh3HWOz3vOfiQCXYDFbSDC0SqJGojyG3zi2L8v5Bo0ygIF3DflkfSllgkZD7Mdj1gVPDPK
+	nt55XJknPXYzWCQRmGpYJ65asIFkTzdA=
+X-Received: by 2002:a17:907:7b8b:b0:c55:a843:44f0 with SMTP id
+ a640c23a62f3a-c55a8435330mr93697966b.25.1796862272332; Wed, 09 Dec 2026
+ 16:24:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,22 +59,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261209194716.661271-1-yosry@kernel.org> <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
+In-Reply-To: <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 9 Dec 2026 16:24:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
+X-Gm-Features: Aa3M54psGxG78zKJW6bqHZS1LfOYh1uDEfuH1lCZASiFgfjqJ1tcE4XqgG9dCuM
+Message-ID: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
+Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Chris Mason <mason@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 09 Dec 2026 18:40:39 +0530, Manivannan Sadhasivam wrote:
-> This dance is not needed with this patch:
-> https://lore.kernel.org/linux-pci/20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com/
+On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
+>
+> On Thu, Dec 10, 2026 at 2:47=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wr=
+ote:
+>
+> (+Alex, who did a lot of solid work on zswap shrinker these days).
+>
+> >
+> > Zswap writeback allocates a folio in the swap cache, decompresses the
+> > previously stored page into it, and then writes it out to the backing
+> > swap device. The allocated folio is charged to the memory cgroup that
+> > the page was originally swapped out from.
+> >
+> > As the folio allocation uses GFP_KERNEL, the allocation can trigger the
+> > OOM killer if reclaim fails. This could lead to an idle cgroup getting
+> > an OOM kill somewhat randomly due to a task in a different cgroup
+> > invoking zswap writeback. This is possible in the limit-based writeback
+> > worker as well as non-reclaim shrinker paths like drop_caches, which
+> > unlike normal reclaim do not run with PF_MEMALLOC and therefore do not
+> > force the cgroup charge.
+> >
+> > Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
+> > writeback path, similar to readahead_gfp_mask(), to avoid invoking the
+> > OOM killer. To avoid the LRU walk hammering on memory cgroups that hit
+> > their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk o=
+n
+> > -ENOMEM.
+> >
+> > zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
+> > entry was already invalidated, which would unnecessarily halt the LRU
+> > walk. Return -ENOENT instead.
+> >
+> > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiat=
+ion")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: Chris Mason <mason@kernel.org>
+> > Suggested-by: Nhat Pham <nphamcs@gmail.com>
+> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+>
+> Mostly LGTM. I wonder though, if we should only change this kernel
+> flag for the background shrinker. The other zswap writeback mechanisms
+> already happen in PF_MEMALLOC context and would not get OOMs here?
 
-Agreed, v2 drops the flag and goes on top of your patch.
+I don't think it matters much. For memcg charging, PF_MEMALLOC is
+checked before __GFP_NORETRY anyway.
 
-> Why does the driver need to care if the power-domain is present or not? It can
-> invoke suspend/resume without it too.
+In the page allocator, the only difference I can spot is this:
 
-It can, but I can only test SM1 (ODROID-HC4). The other boards with PCIe
-enabled are all G12B (Khadas VIM3, Banana Pi M2S/CM4, MNT Reform 2); I have
-none of them, and without the check they would enter L2 and power the PHY
-off in suspend untested. A device allowed to wake the system from D3cold
-would then be left without a wake path: the meson binding has no WAKE#
-line. If someone with such a board can test it, I'll drop the check;
-otherwise I'd keep the change to what I can run.
+          /* Caller is not willing to reclaim, we can't balance anything */
+          if (!can_direct_reclaim) {
+                  /*
+                   * Reclaim/compaction cannot run, so defrag_mode's strate=
+gy
+                   * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. All=
+ow
+                   * fallbacks rather than failing the allocation outright.
+                   * Not for __GFP_NORETRY: those have a cheap lower order
+                   * fallback, so failing beats fragmenting.
+                   */
+                  if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+                      !(gfp_mask & __GFP_NORETRY) &&
+                      (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+                          alloc_flags &=3D ~ALLOC_NOFRAGMENT;
+                          goto retry;
+                  }
+                  goto nopage;
+          }
+
+Here, the difference would be that writeback allocations will no
+longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
+So if the memory is fragmented we'll prefer failing the zswap shrinker
+than fragmenting memory further (e.g. by falling back to a movable
+block). Practically, since the allocation has access to reserves, I
+don't think a fallback would actually be needed.
+
+>
+> (Might actually ended up being positive for performance, who knows -
+> just trying to reduce blast radius for safety's sake).
