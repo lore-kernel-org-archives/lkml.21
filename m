@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928041;
-	b=HIO9N+3MP7wmV/fEBICX9zxcgZqPGmqcrpbxk7HgIyVX4xPcORSv8IvGn5e29q6702gq
-	 TmPSwSV1SaJOBQ2aA9efa39wfDg3q48JRyCGLgRSWikR/1nB9vPvvfHj7BSTzO6290lKZ
-	 Ryh1tIfvT0gxGYj9jZ9d3zuuskOb1WlvT4T991oIL4m4sWPyLWj4DuZJM1vPXQO6/iNDB
-	 fwAYhG8Cvk4wbDAyP3t717bugH8svGQyymwDLJcXIQmuPULHzL+7HNkXUMidXKgY30OtQ
-	 AOqPGlvt0Sh2D8K0HkhNhTTmJ3m41zEHh9v5GyQusjrlP6HAVuTVbe8HKBizkfNsE1Q==
+	t=1796928050;
+	b=xowyTBrXnWAq5vcpuKhI/PrPHJUL/CxARCTXqWhSEVNxhpgwr2FNwL3UAdWl+jB/n5Oi
+	 ICht74tLYM0Ou8lZyCQSMveV0f70GoBU3eAk2796V/BydzEGtmjqvQ+SL1+enY1vascup
+	 bzXy9x6VoF++/KRc4ki3VpFmBnecJFbzUygA7YgcbPAHRq3phlkyWqo+RKD8RReW4i+J5
+	 Ph27YZfSmS9hqn+AyrQN//OT3BSdj6y5lCHwgU/T9/8MJpqu6Flvr1zuIYk8AcA+3oGg5
+	 An3BcrLborSnXpAE2NStQCq9HGH4Yrb7CL+giMKI2IFEVtBcmIyQp+YHNh2bsvhgh6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928050;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uZifwZt8uytyQecOfdYlcI6qxSEFd83qZ8mhDKBzRHk=;
-	b=4n16XZJtX6mxNryGeuWVofOK+y0KBInq24grQZU/u4lwKbKUsXbCVZFaaI9Y4rF9mxC6
-	 mzpomWnmdCX5sWjjr2ffmlsd4UH0UaV2iwFhDeKpOzDBzoj/nQry+2DERwszu4NK+PWYs
-	 1AZ8/4h7sZw9uxVxmfN2494iVlsuyV6dQfGHavn9tERjdXL8IFes/7up/t2Lsqha8HkZk
-	 IO6wYph4wLB7ngQeQNuR3vySM8in44CgdhtFJwV/kq/j6enO+0qD63OtiRu6efZ96uXqI
-	 cvgUJk10yWdKVJ36kTg7BUh2OU26R5YESgozP1Cmkr7YRido0428mx+FkUYkxA5RO+w==
+	bh=XJ6+WcRISqOvHsYzUtWmYoU9YF2cBki8S5fiL7bOHrU=;
+	b=kIS0+FfU+DG2kYcfszMbc9vnDs2mYEuc1yAUD+gOGPzVTyoimkJG5eAUHr/UwXbtazp5
+	 LcIFJrPos/WOoJ3afwpniV8ac7C9KB9qdtgmMuVpZuLfGwJ2iQIdjHIztH30KT40goRO/
+	 5Qm/4tKZfnDqF0khvKYiLWMH0dtTlpaTzu1eJ303TOXEftJXjC2gGYRVCXHbFRqpkv6Yn
+	 r21+WmJyF8yK2bdSsWwMri0UAyUmiB1PyZ9l2Lp/DcMo2ylkHN/o0Gq5G8W6D6ZGThZRU
+	 U42slqhlqDn0qXFGpsBuVNJFU18PeX851jSWgqUIOZUoOHFjfsyV7svEfTLMVj2+KMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eazjOKkR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTNO5Wi8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB387606A31D;
-	Thu, 10 Dec 2026 18:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AB7606A32E;
+	Thu, 10 Dec 2026 18:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eazjOKkR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C77831F00A10;
-	Thu, 10 Dec 2026 18:40:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTNO5Wi8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2F51F00A18;
+	Thu, 10 Dec 2026 18:40:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928041;
-	bh=uZifwZt8uytyQecOfdYlcI6qxSEFd83qZ8mhDKBzRHk=;
+	s=k20260515; t=1796928050;
+	bh=XJ6+WcRISqOvHsYzUtWmYoU9YF2cBki8S5fiL7bOHrU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eazjOKkR22CJ8eim3LeURDfaoX1V+fFff9+DJkmpwYO+/Jv4DTrt91Tp9zzmTByYY
-	 1DMnVVRU7M0GxhVrfGxJM5QlXq0gwJbbZm4Gx4VFaVxxSbBrlvoRZDd7PmLQnx9H6u
-	 3nqy/2QFBIVspHjOLue3QKRPJnDYDcFdBt+d0mkKiy1FjUngb1fMt3+mjY+XmuQ60x
-	 UVPTcX86B6FrvOTp24kJxJM6ZATyIB8Uae0VB3/fErS5bdsqlggp20Twwnhor6eF7R
-	 nsuCcJqjhEMXS/+SlGdbvOI105sR0O5SPv1T3ohYPsWQTHxJYu7r3315J3VwFBE59L
-	 ZEWcSWLKI4FrA==
+	b=mTNO5Wi8UEWjrPcYxLbFFOcLTbOdaLq5gzQpe5cNH4Fr+qwW3F2QT6zqkEedRhcWz
+	 f+6nBKJG1r8yf3oDXmymp2U/km53RmS9DjwDq/T1V3owHYaM4jNKQxVMdcFUTf51J2
+	 n9mJAJmrt/0PnkhRrRLhyaslG+NJG240Zo0cYvPrivbRqvW0RIpCxe829kNA4ejOiJ
+	 P0JqqbidlKY47G9iF9GANhJTVPjIHqvxGb+v2URxqdv6gvE+HSszKHP79QERsOsbHw
+	 Xyo48he5xbQfOJXnssoTVRWzP91wKik00OjlIhxtlf84/w6brmlf8dCoA4JjV9dHid
+	 Lpu7i9irDqg4g==
 From: Sasha Levin <sashal@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Sean Christopherson <seanjc@google.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Kai Huang <kai.huang@intel.com>,
-	stable@vger.kernel.org,
-	Paolo Bonzini <pbonzini@redhat.com>
-Subject: Re: [PATCH stable] KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration
-Date: Thu, 10 Dec 2026 13:40:27 -0500
-Message-ID: <2026-12-10-1-daily-reply-0003@kernel.org>
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Michael Kelley <mhkelley58@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Radek=20Marci=C5=88a?= <github.unusual340@8alias.com>
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on x86-32 PAE
+Date: Thu, 10 Dec 2026 13:40:34 -0500
+Message-ID: <2026-12-10-1-daily-reply-0010@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209124714.200120-1-pbonzini@redhat.com>
-References: <20261209124714.200120-1-pbonzini@redhat.com>
+In-Reply-To: <179685226611.7.829265824136840032.1847888462@8alias.com>
+References: <179685226611.7.829265824136840032.1847888462@8alias.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,20 +71,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ Upstream commit 355323a4dc945d0176f54c324aa44943820f932f ]
->
-> Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on
-> every attempt to pre-fault a guest page, i.e. when the page fault path
-> signals that the caller should retry.
+> Both patches are stable-only.
 
-Queued for 7.3 and 6.18, thanks.
+> To preempt DCO concerns, this really is my public GitHub identity.
 
-> Cc: stable@vger.kernel.org # 6.11.x
-
-6.12 needs more than this patch: kvm_mmu_reload() there doesn't free obsolete
-roots, since 6.12 doesn't have 20a6cff3b283 ("KVM: x86/mmu: Check and free
-obsolete roots in kvm_mmu_reload()"), and the patch needs a context rebase on
-top of that. Could you send a 6.12 backport that includes it?
+Two things are needed before these can go in. As a stable-only change,
+the series needs an Acked-by from an x86/mm maintainer. And the
+Signed-off-by has to be under an address that isn't a forwarding alias:
+Greg declined v1 over the @8alias.com sign-off, and this resend carries
+the same one.
 
 -- 
 Thanks,
