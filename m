@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915701;
-	b=5OF1OChtYFMFVu0F8KB4rmRFEtt/7Ui2xetmB+F0afakQ44ugElAJTlAw85d5EJTNHLN
-	 glIEEhbuBbZXIRfnzbfF0E4z+AZ9NTb7copHec+lONstpVIaiJPs2lyGg8CTxVQRmnZfg
-	 iiFFXIsVTfyNqWDx4+Dp5GnWtsXpgD+8bbcDZth0b7atfmW9oCZkl98hU09gqRJl3OHpl
-	 pm8DsogQXEXvumQnRhtle9SNadtwnjkNTzXTW345ok3nKmrnGK4f87Av7a/D7YrAfITsD
-	 fLJxV7wXwZFKT/P8nUSB3APC+67t5VkL5alqiegyfUJnqj2eqyjMU2WsXt8dbIyEtiQ==
+	t=1796915841;
+	b=JGKLCUxkcsDguvLViGUYwyyOEVu9W0PEwqRx3bzw4+pkOpbImhIjgwZQ063kLApIxZgU
+	 0DVdSlA957nfNiLuEhVg9oM148PGNw2H7kfP6fiwWT2MY+zMZo1Aj3tz5a0VkzXDl2XEM
+	 RVODchLcQha7+tMBtzjobsTOueNd7h5I9ce3nicSMB2Ssm3aaTcZIgkvpcsv5jNQS+XAW
+	 rYKYbJqpmY5UME+5F+mtxex+nt9lLdX7EWtr+DRv72Fbravn1n/f2PXldwzwEcx0pUc+o
+	 +TTr1uCuWKEee/ZhijFSzUOI2RtHqOWWoghbkgnMC6E/uXdglt6q81QC7yc5AmsrZJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
-	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
-	bh=EGtyjevCA3w6GRUA7a4jodAyioHl1y2GvuEMcruzt9o=;
-	b=DizXYciKPYSkHe+gw15gfnJ/Y8yP6d9SDoV3CmTGXf2/KaUIlotdbDwvw+56Yx1QNOYy
-	 aciW9DPd3yq4EuQEbP+3h0sCHVYIYrwjG//a7LNE80J0WOzgv3ZQF1a1MydVrD0f0bKZg
-	 wClx9ws1GFdVOyb8bjF1AJ+DiXVz7mbz9SoElwcejFAKnv0S2v5PeE8AgbrpIs9WMHwca
-	 gN9L00zvnkSe11Da7y24/EbC7k8a+bSn+mcDS11i0WiZN+mcnhJWYOGdYJ/gcQ6iyWcnG
-	 Hd3rofXi7YgSxWFr+rLLfuRR7p6E1T6xQxH8PanaeMSMuPR7CUNaDF8PmUBs09xTpTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915841;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=LGfDqvPWlIk7hLY4lSGMvz/1nrdz/u2HIE+BiXl3GBg=;
+	b=g5+uvtOdvNcVWAWUu8QIKfvMxI1m11XUS9cDuB8NJkHLdA1yUSMOnjJQNng2pWPmv2Eb
+	 B/mdp6sXLzMq3d7G6lAZvN/W+66Oq0iJj0UBmudGHkUSQ4KLLRTTYisiLK3FbCL7OyeX+
+	 sfCeI2+lXNK6PkXDXzhOGxa+92inX5jB4P6xZG7unwUgoy2pUkO9tCs6iGELS5U72/CS2
+	 0pIvMBgoll8ZGtB6RLojsMi3ESgQjpids5rsALqWEHgWhQoqgvMM/xWBC1oHPMinFzgAj
+	 gGTgWsLLP2BGDv1URe9bhBcbYHPmbxAmlBQ+c21mqC+dr00v/2v9cBiPn80JPesjtFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="FPS/IHv7";
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GCaBbX+z;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9832A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9832A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08932606A31A;
+	Thu, 10 Dec 2026 15:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08932606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FPS/IHv7
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1844475c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:15:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796915700; x=1797520500; darn=vger.kernel.org;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EGtyjevCA3w6GRUA7a4jodAyioHl1y2GvuEMcruzt9o=;
-        b=FPS/IHv7I5SGbolSCzUWlMeTIeSnwDWagZSO7Ib0MLzwCcUGLQf4MgQ1vsY7n3Ch5Z
-         Qtdjfn0ey8XuiVgOBFuUibJsGrtWNzp17V4a0FSgu9H+EGz5fyXoZlXQZV/MVB9o0OQ0
-         BGjWjTPHKwVMN5yg7n7WfGAzpeFeEwhAIQFTEHCETgOMpHYZEafPlwAm2QslobszE9AE
-         ZfcIJnDRchSA3IG3SI5zvvlIxyWFgZ6FTnxINdHOyOXuiUmtMF7EFrDs+NYLHZUsbgHQ
-         qdiuFauipl6nDDnYBT3pL0HWOk0xq4H6I0dg8H82zuXpX5yDKC3ZcoM3aooirAAyeFnw
-         V3uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796915700; x=1797520500;
-        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
-         :from:content-transfer-encoding:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EGtyjevCA3w6GRUA7a4jodAyioHl1y2GvuEMcruzt9o=;
-        b=PQh/ePL4atnXTJqLv5rSfhg1CXvAj4NBMDlCO4N0esalADWmGey8K0iMDJOGOFJXBE
-         YDyGSOJ69Ba9W7s64IsEyBQbuCIlaa2GnpOZKqlKy2r5FQjQc1WALpGmhwHPeMoBEQ11
-         0N0Jzd5iQTkd0JrXeD1vRb67c4P2GxtoA7yxQ4xW9klm8FA6ZDl4bxdFUyRgWTskiDX5
-         ETjk7HHAkIBYBP1zwYLop1sUF8l4ZZYTlT0ree+5zoBdPV05l7+gljkqfaFPOPzVVQwc
-         rj6nmWi8QJsqEzigfj74cxmdI9IiDAvDgUhVmSbDCCfFT0sql2n1VMHqOtn3pLiLZUZ4
-         hgDg==
-X-Forwarded-Encrypted: i=1; AL+hErEP3t9hwuZpAVn4XoC82uvVXB2jBaJbJ0WWxiYNyDS1HcDatkmd4Mh2kmScueN5yxcBLZqiprIZBTPUg/M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CR2yvP5Wic4UKoeeiurSIKiRJkd709VKXcj2UqQBENq1kS/Se
-	iYFtROopp3Ox/17xPP4jCY2GRUqE57inYHhFQkgz0M6vB27cu+3FPZh9ZNlgTiw6kg==
-X-Gm-Gg: AZFdTZeSaArHKQl0+wsnBPIpqSDQdaEiSfWqmUtDZauEYOP+0JD57gM8VpKNrn81PeU
-	o/eoNu7gD5U9W6clOKNBEwjMULI6nRkbR3tDSpIVjjV79RhUCnJTOZNsu10TMYVwsm+qsJvKoAK
-	t/i7VW+jIt8mImk0ynquV1RsWoeXjbGE2Ot28pNgLRahnhenGBN4ZAUS9G7a3Esm2DRK4YEVqpI
-	H7a4s8H2pp8NgGXQeyHF49sMDoxDp5xadXHTFwWYQchGpt0qxZp7uAhH3+h2H97ullXwGOqNJtK
-	QAr3tWILG4l2euKRKYtKuaYKzIoEQ3mJ7mYtFihZ1vcT/CyzsYjRpv+fZ1CLjR8hcNz4+vX4vbK
-	EZFGWVID3A1gkeJIX/usWTjZNrcrOPYl62/3b5x4Bfqq+9/qEQhCslSnUp905izdQm1sPXh+0WB
-	UgJANFnssaxv4xFOmnNypjpvdZOY2isNohLVGjp/vAY1kX9KmjmNfW90dCConF1TcFUw/cUbwGb
-	Dn24onhP7rYmHt6eEFWgXQac9pb55iFiBuyFDLJMzenafV43RAMwXr1FIqiCCQNU2UIfncWIQQ4
-	tVOBvueNeWWZYevNno4OKZF/3SZBnPDaYquN8UONOb9GqaL+jHrGvBxTvM6JYTw2bnsqbQ==
-X-Received: by 2002:a05:701b:4246:20b0:15d:fb47:4268 with SMTP id a92af1059eb24-1b5fe8a361emr5260446c88.21.1796915699610;
-        Thu, 10 Dec 2026 07:14:59 -0800 (PST)
-Received: from smtpclient.apple ([76.14.8.147])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66c8ffsm18680157c88.6.2026.12.10.07.14.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:14:58 -0800 (PST)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Andy Lutomirski <luto@amacapital.net>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=GCaBbX+z
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7079abda6;
+	Thu, 10 Dec 2026 23:17:13 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: ram.vegesna@broadcom.com
+Cc: james.bottomley@hansenpartnership.com,
+	mkp@kernel.org,
+	hare@suse.de,
+	dwagner@suse.de,
+	jsmart2021@gmail.com,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scsi: efct: Fix potential request tag pool leak during initialization
+Date: Thu, 10 Dec 2026 23:17:12 +0800
+Message-ID: <20261210151712.428676-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,52 +58,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
-Date: Thu, 10 Dec 2026 07:14:46 -0800
-Message-Id: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
-Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
- apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>,
- Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
- =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>,
- Linux FS Devel <linux-fsdevel@vger.kernel.org>,
- LSM List <linux-security-module@vger.kernel.org>,
- Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
- keyrings@vger.kernel.org,
- "open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
- linux-kselftest@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
-To: Christian Brauner <brauner@kernel.org>
-X-Mailer: iPhone Mail (24B156)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26087a9be03a1kunm2a9633e19a54b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHxlMVklCTUpJGEhKTkkZQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=GCaBbX+zsz3dLVEReWaCb5wHyedlFlXi3KAMT1y/PxDvcBD5zleAfH0fSd0brSmI1AaBX6tViJOO+Mm666A4TwOqEYEUS84GfMV6YmIFoQw/CgAzYxwqW9iIDaLgfq+IFUJS38iLKc2CwAjVUVZxEHrgNsYJhs78NXwvTOQBIY0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=LGfDqvPWlIk7hLY4lSGMvz/1nrdz/u2HIE+BiXl3GBg=;
+	h=date:mime-version:subject:message-id:from;
 
+After creating the request tag pool, IO setup, IO initialization or
+loop-map allocation may fail. These returns bypass the pool teardown,
+and transport initialization does not call hardware teardown on them.
 
+Release the request tag pool before returning these errors.
 
-> On Dec 10, 2026, at 6:27=E2=80=AFAM, Christian Brauner <brauner@kernel.org=
-> wrote:
->=20
-> =EF=BB=BFOn Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
->> I'm thinking that this isn't a problem (except with LSMs, and I have
->> that covered).  So I actually suggest relaxing the rule so that
->> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
->> allowed, mostly for consistency.  (I'm less comfortable with it
->> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
->> least the way I've structured it.)
->>=20
->> What do you think?
->=20
-> Yeah, that sounds totally fine. The caller owns the new user namespace.
-> Which means they have CAP_KILL over everything. So they can already
-> kill(2) whatever autokill would kill.
+This issue was found by our static analysis tool under development.
 
-I feel silly :)  I came up with a far more elaborate argument that the calle=
-r could still kill the target, but yours is much more straightforward.  I=E2=
-=80=99ll update the comments and such and send it out.
+Fixes: 4df84e846624 ("scsi: elx: efct: Driver initialization routines")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/scsi/elx/efct/efct_hw.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/scsi/elx/efct/efct_hw.c b/drivers/scsi/elx/efct/efct_hw.c
+index b79c6a7ea791..eb2fcd7ad1b1 100644
+--- a/drivers/scsi/elx/efct/efct_hw.c
++++ b/drivers/scsi/elx/efct/efct_hw.c
+@@ -1051,21 +1051,23 @@ efct_hw_init(struct efct_hw *hw)
+ 	rc = efct_hw_setup_io(hw);
+ 	if (rc) {
+ 		efc_log_err(hw->os, "IO allocation failure\n");
+-		return rc;
++		goto free_reqtag_pool;
+ 	}
+ 
+ 	rc = efct_hw_init_io(hw);
+ 	if (rc) {
+ 		efc_log_err(hw->os, "IO initialization failure\n");
+-		return rc;
++		goto free_reqtag_pool;
+ 	}
+ 
+ 	dma = &hw->loop_map;
+ 	dma->size = SLI4_MIN_LOOP_MAP_BYTES;
+ 	dma->virt = dma_alloc_coherent(&hw->os->pci->dev, dma->size, &dma->phys,
+ 				       GFP_KERNEL);
+-	if (!dma->virt)
+-		return -EIO;
++	if (!dma->virt) {
++		rc = -EIO;
++		goto free_reqtag_pool;
++	}
+ 
+ 	/*
+ 	 * Arming the EQ allows (e.g.) interrupts when CQ completions write EQ
+@@ -1114,6 +1116,10 @@ efct_hw_init(struct efct_hw *hw)
+ 	atomic_set(&hw->send_frame_seq_id, 0);
+ 
+ 	return 0;
++
++free_reqtag_pool:
++	efct_hw_reqtag_pool_free(hw);
++	return rc;
+ }
+ 
+ int
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+-- 
+2.43.0
 
