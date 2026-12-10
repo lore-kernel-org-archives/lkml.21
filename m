@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905411;
-	b=jaABoCzBqkXyI+M1ueSyzLCQqPWgmOZFr99nACFAO5ZalcSPRfHLSwmiGs1KQqa+Lcle
-	 gD0CII64gEsQ57gcmQBj8l9a6GzEMF0MEYIs/r4JH3eDs0pVbziAC81I4+/WOZMH1g/4e
-	 3pkcGobZqUsHjanrHnE+G/eiJP6i6OdcmMRU+Htt7bfBIyvBjYUlLnBfeuwJHAwBNfG4q
-	 G10rDgffVpMlx4Gs+ejdeW8IxFCmgdlEGd05lIM3BH52A2Gof5auy2+Ha1TC1zD562TjN
-	 aIDu0yzf71Setj2WAW74sl2sAmlzc8D5gcGAKTNQQke/u3JOREIaHTMrBz78q+ZNB8A==
+	t=1796905420;
+	b=iOgX8X4saS5v1Qf2Siysd92pkw9uAEC4jCwjWtZ4uthfPaOyWCcpyQPvzvIlMPhIF7AJ
+	 Vs13lhyV+5ipnAtaMQR5qxttNcJzyu1j+43fzwCGTWxud9FrwgFUHoA7hPpEEtbGIwusZ
+	 8HncACmekqWU7q8myjjRFxWNpsqcH04vrTS53Kfm0ZEW76CPjRCDsqN/SzVIVou8cl8yD
+	 keikIp+NGgmCvjwLdwrwS5GGlDsDi6/JmnSue+2EumBlThPCQq1MI+10zEQVVWuVNEaLD
+	 AmBhL8vRePTC+7It3DI9KLFkAce6+PoQMfaJfGGJleTGBO+U7p0t7TFFrx2WsCc192A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905420;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Td6zmqE0utzUVec4Txg7w1ThlsR/lErasHcHKDschWs=;
-	b=SC4+u9XR+B8HZ6rP13TJSg0AZmcC0Rib2vCuQE1mWtXgavO9JYBpm6Z1nnI+1Q/rd9FO
-	 UEZAdpWwq5oxv6FQndo9wokF2D3KtfzQbAJY72t9qdFwIhyieAj06vB/3BrsyzJ6TfvTP
-	 m2Xj1+yeOK9JiiNe1zRK93J28vPqCP67ksSGjC4G/R7rzrWVo7AEdamCBxcEKXToNPM9K
-	 vno7RLDAs36MrtzWIZJCDpD7driV/rSQFnWJI1RBL7FFcRnYCTFbgfK4OyB6jPYpnEs0K
-	 jx6NZaTf53cYa4Spqac500iWxbBh1m/SAGPN6s0uCI3LujPx8v4eBZgYg2Vpo6Xm85Q==
+	bh=gXJMkg1g6WGWuXe1BbkK3RnzrfOcXecnLhlh3+l75Bk=;
+	b=qgNh23/cqTWgNS0RNiQbpLLpkmpOLKhdNIQT5QTobJU3TjtxUGCVVCZzPLhs8VPcMJ26
+	 OQ5pfz/RCRZHZoYX2oWCoNI6kOr+lX8gbPTeU93+R7YncHHo59S+hDHqLl/eH821W7DvY
+	 sWhef7bKujMgxAcqkynQ7qHim5QwsffpGJRxE4dtnYOVYnVfHMJohEtLZcIEBVRhBeCZW
+	 iBTgAXN+N6QcjAJFtN5TaXGALDCd8TNDbX0Uu9BPFw+3I2a85Nt7mgPUmKxfSwDGcuQ3O
+	 /FKpkK+yQYr4mlAsVfIvHus+oTrExEH9FLD8wb3myW+6YjGH43A3ZRQl4F/O7NAdOIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T1ewzoTR;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtEjXo5l;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77446606A31A;
-	Thu, 10 Dec 2026 12:23:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77446606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BB8606A31A;
+	Thu, 10 Dec 2026 12:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13BB8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T1ewzoTR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtEjXo5l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796905411; x=1828441411;
+  t=1796905420; x=1828441420;
   h=from:to:cc:in-reply-to:references:subject:message-id:
    date:mime-version:content-transfer-encoding;
-  bh=Td6zmqE0utzUVec4Txg7w1ThlsR/lErasHcHKDschWs=;
-  b=T1ewzoTR4cegYIohyPErGqpGldpdr2LscRWD2MydmIQZPhm/dtDF5MQM
-   5Z21W2UoumRAgHdcEtq8Og3X1vcQy0Rp9+T6P+RwhW/kv65AJuMFKzrtL
-   pr4OrVVYS6vfTuqDyoErUooO4iEilGb/isRLnjUWuFr5FlhFRh8ybFhoZ
-   8jwOk0LPgvNZKS0M7yjexalTcSm2pMFM6dj/ik3siEp+2hTvS3B/91/y1
-   4jRJsebessGT2ugTVMZnsApZw5l4vfScBpKg9IOnBjAjsvXbfkkaogCQ7
-   uQzAC1bWvz6xJxFQuw9xLi1eTb58x7wkBOXvcx9yiNrSSZuWem3/LyGRC
+  bh=gXJMkg1g6WGWuXe1BbkK3RnzrfOcXecnLhlh3+l75Bk=;
+  b=VtEjXo5l4xlIjzeIlj2Hxc72Q4UjuIBtI9u/LB42j4f0mnnQo4PpS8N4
+   y0IhBbEfHf4aE+8TPtI/6QXStx9fI9z9dJJwXDsmdvwj9ehNqpqGJIq/Q
+   d1Rn10JAcAg6P48aSplDeJPRa/yngJhP3dWC+Ohy3QU68EKWxStFv8edb
+   JbZi4N/FkprYGGUJOM/xRyx2WToPL6kl4YSIyUo7CJbcMjEKTAbW8TZNy
+   5NqOv1/Px5oqfDm6PpfxwOJLxPuUZf9iL1a0xLgYgtliy5QGGD0x5S9A8
+   vE9mMP7QyXw+FwH70GNFoJzITwAXaU7pRYhVh9P0Ph9CNcWdnVWv7nCvQ
    Q==;
-X-CSE-ConnectionGUID: u6g3CtF8QyK1KBtbwXyvxQ==
-X-CSE-MsgGUID: O7wF6R6HTiOi6zQYJ4mzQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5821802"
+X-CSE-ConnectionGUID: EezlETAUSk6HcV4lupoOmA==
+X-CSE-MsgGUID: 4uYC8H1/RBmZUpMXo8fr4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5884690"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5821802"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:31 -0800
-X-CSE-ConnectionGUID: //U3HDFURuGMM5SfGrOYBw==
-X-CSE-MsgGUID: H8I1gJmmRnWB+7WBQs3ZeQ==
+   d="scan'208";a="5884690"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:39 -0800
+X-CSE-ConnectionGUID: MobH2C2GQxWDPT6WPg25Ag==
+X-CSE-MsgGUID: GnxyIOYXRSi2sQWkwJuPtA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15369490"
+   d="scan'208";a="15594919"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:28 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:36 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
- Haoran Wang <haoranwangsec@gmail.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>, 
- Dell.Client.Kernel@dell.com, platform-driver-x86@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <179628536137.12336.17075012915006817243@gmail.com>
-References: <179628536137.12336.17075012915006817243@gmail.com>
-Subject: Re: [PATCH v2] tools/wmi: dell-smbios-example: fix 1-byte stack
- buffer overflow in find_token()
-Message-Id: <179690540130.7055.6975218196323058203.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:23:21 +0200
+To: Maximilian Luz <luzmaximilian@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com>
+References: <20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com>
+Subject: Re: [PATCH] platform/surface: aggregator_registry: Fix Surface
+ Laptop 8th Edition compatible
+Message-Id: <179690541071.7055.14597935217044912720.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:23:30 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,15 +86,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 03 Dec 2026 16:09:21 +0800, Haoran Wang wrote:
+On Tue, 27 Oct 2026 04:29:30 -0700, Gopikrishna Garmidi wrote:
 
-> find_token() builds sysfs paths for Dell SMBIOS token files with sprintf()
-> into stack buffers sized to the formatted string length but without the
-> NUL terminator, so sprintf() writes one byte past each buffer.  The paths
-> are built from the compile-time-bounded token_sysfs literal (46 chars)
-> and a __u16 token formatted via %04x (always four hex digits), so the
-> formatted strings are 57 and 60 chars plus the NUL, a 1-byte stack OOB
-> on every invocation, regardless of whether the sysfs file exists.
+> The Surface Laptop 13.8" 8th Edition was renamed from
+> microsoft,surface-laptop-8-13in to microsoft,surface-laptop-8-13p8
+> during review of the DT bindings, after the registry entry had already
+> been applied with the old name. "13in" would also clash with the 13"
+> model, which is a different board.
+> 
+> Match the new compatible so the SAM client devices (keyboard, fan,
+> platform profile) are registered on this board.
 > 
 > [...]
 
@@ -109,8 +110,8 @@ commit introduced in the most recent cycle or is clearly a regression
 fix.
 
 The list of commits applied:
-[1/1] tools/wmi: dell-smbios-example: fix 1-byte stack buffer overflow in find_token()
-      commit: 291fdcf16a30008cb0956c3a6ecda2b61eb867f2
+[1/1] platform/surface: aggregator_registry: Fix Surface Laptop 8th Edition compatible
+      commit: d0282a166482df5314d61b35158b5fbaafedb264
 
 --
  i.
