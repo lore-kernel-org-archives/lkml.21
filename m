@@ -1,49 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892919;
-	b=vaUe5cKn8sowa1Vwv5wwN+CpaFx1tkXDbCaAJ/k85XSRZ139LwqZHCtLVaiMaFd3TeLL
-	 R+WKuxJHCDq5kS/aH9NuEacVyMulwS6AGXWchUW3MT9emEacN30GQOTkC5vH5IKygiDjc
-	 22Cr+OtS8hHpsXaaYBzVL/7KJV95/MXbL4HzRa5iTdFUWUE1TtFLbvIC5KhQACs2a9xVZ
-	 mkO6dA9mc1kF6VCYSyefGHIxePCHGRQnFAS1xwLyvk54eibt82p1EqL3WNkZJ3UvTnwGX
-	 rj5WpEwTl7996RjabRSPtAfl9wSXjPpxoS3PKi2IX3OEhBOtZRP7AKhv+O0Cj7IxG4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892919;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=l9MsUzcct7kZqbP7Vek+rkkMFZcqqF/dhiOrxD0mmDs=;
-	b=VQ1i1JZ2ezKyulyD58Dm+v57D34vWsvadJurPPYEt7SWF0xCv0h8/eVWH3UahEklDWcu
-	 s4kd9fPu+VtJRTzSjOeEJBYedmt9LmE/+vp5nGvQKs40hpzxUn5D3QTmw02hpzP8cbBXJ
-	 pWmoRMqYmWgrH9LaJs4GV3RN9SVZ+GcgkPWAnnB/xaHpXXhiSA8THZCIJGJK6cprM4F7G
-	 KsdmFak3F52rfoXaZcJQAeygNOxPBqpW7gkCAP8nEkulXHi1octng6RGZWG+cTq7Mk1LQ
-	 RR7Vc88EP7zhZRI1C1gItP+QLufwY5f7k4DZW3mfEEzR5uLE8X+Xsuzq+5H8FqBQ7Vg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JwZyzBeG;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2713A606A31A;
-	Thu, 10 Dec 2026 08:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2713A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796892937;
+	b=rJfvLz7nqixaGAm6PHUwk7CCHnqab2EdgIeL4j3Heu1mfF7Xdn8saOA2TNoe1b175AuN
+	 +E/8LGgDfazgZqrDgtTewLBRup0JNn9Rfl5DYRbCnDnMsJsETth9SCqpqJHkWYCLYdHEI
+	 p9AG9SR6oPP+/Dqie6p4XjFRKPQsdScV7W42o/KOoABgISzNRGo7O7S2RVtb3/oJuAvpZ
+	 BZWQDqDo+6zXwI1Z1h0QhE356cgn+lhotB6wT1TV3eFWwgaNe/d0Ngq6jcH5pxEW/Qmy1
+	 Dl/ugudPhczI6cOQNzXrvbIsKkLg9EmHd/GbkRTTy+bCfMMA881O6L+8NGi7DizvdHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892937;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+	b=Y0uTQ0SQk/QLTvEnl4cK97eRFpaxrFsLJE2FXXyiPC1apZYsUFY0z59uITLTYPYMD4Xf
+	 1RELvFkma7uLJkBMfq/N8iPkWTH8O0ggESims3cI/dRH1TuMDrqcRtvDhnSPXU+BAnKa7
+	 Uzy0sN7e7gMTILSOsl5DK4XTtSibh8Rl1qnrZnKotBIvkq2wWc7JdU0wdQ6PRfnSHFdZG
+	 SeaeXSbpUe7HDPAFZ/hL7FoPIaDq73Mf+TkrMuAG9YvidOw4m6lklirXGraA7op14VoTT
+	 M8VbGmHgV/T5BNQGBWoEjWuT8hxv2QC43vskXvu/jRMvG0yDGrK8HdhoAfU0dEfT40g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thingy.jp;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=UqJsm441;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F09F606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:55:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F09F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JwZyzBeG
-Received: from [10.26.7.43] (unknown [4.213.232.16])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 0204E20B7167;
-	Thu, 10 Dec 2026 00:55:09 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0204E20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796892914;
-	bh=l9MsUzcct7kZqbP7Vek+rkkMFZcqqF/dhiOrxD0mmDs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=JwZyzBeGxH3vpEvyIlrNixFovZBa71m0ql2QZe6r2F+y12n2PjWTlG4NMHSD7wxhW
-	 DHRTHEMzLcehHj2DFd6tJUOIZq66iH0sAnWdxzuD6v/cjZR8Djw/jtT0hXWiALQLdD
-	 75w7OyyA9TfAdwBzOj3IZz+6JERCnlwFBgiugraQ=
-Message-ID: <c6838696-aa91-43fe-b2b0-12c1cd5985a5@linux.microsoft.com>
-Date: Thu, 10 Dec 2026 14:25:11 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=UqJsm441
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-15ea896ddc8so510730c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:55:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796892936; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DMR1yzI1Z83/++m0uNArjh3Iyrmart+uEE3wlpfD+c2HihACXW/SB2hf5AwCoOn07q
+         3E1WpLIgEJoOeUxerEQUOnwPwLq/J0FPsd1zV4qMmkasbh8FTFtur6HvXLotWGsF9paf
+         9JlH8pCeHT1N+39g9BSzpA7xIsCUs/YEJBm7IsmfP/qg/qeSIqoQcwe60fv+Ze1+Ohkh
+         gaRo0bEf8LvtUL2NYxwlvTGLzyiYL6av4beBkvqerAposk/MhUJTR1qSzE3HUibbySLW
+         P52oF1w51oj3sTI+J5/JpIZLIImwCzd66E8W6XMNz8XmS/7q+qHgPQAAIPLwlpVpI81K
+         49kQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+        fh=gAU+i8RpRV9Y/uojmsQM2F4cZ2J3wXiQXBL+8XvN6UY=;
+        b=NNUHtgrGOOD8Uurgw9uqLdPuCQBlWq7IMB5Sc+2dWo5pODa5+0uSOmKlghBADVXJy+
+         zEUuyX6g5fMn5czfqu0GbezVAt2hWUXtmTWiV9fOdW1Vza5ht+x4V/BnhMLs5TdKt6SB
+         wTs4wiNNJn6ciVgw1d1zL45zISM5h6cM8yLy/A6avXjvE2yamzlgY/4yi23FDFBT4Yie
+         RJ/tMLrAf8sLFsVMBabHRHwSk6UOnbcvbkLpNxhogYxQou4bF5olYXbinDancDfsy+g1
+         4AgLRV/hnRtzdvCnKgnQgG8ciXVOIiTKMzQcXiwtbN6I+aKLyBwATGu6E8R8cf5t1NK5
+         1wyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thingy.jp; s=google; t=1796892936; x=1797497736; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+        b=UqJsm441QoY0PrF3CCJveffsCPAsgNITIIQ7/pT+FSAPMY1C7j9NwnYC7nUtjUHl7m
+         zeojPc4xT7bY2HifiJaD71yn8SfUQbfYL4S+8Ijv7wMpWgdD9Byanq/mDeOaaFwSCCoF
+         ZAJNRp9Kg/evH9F7KnvMgPXt2pyMa3TbGWjJE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796892936; x=1797497736;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+        b=C3VuH/Ly7UwyjdgxCYlpo44T/YN8PTaQdY+0YNZuxbES9v2lB78VW1dRXpCoY1I8W4
+         cPyvMjViFwlkE7F5qSrBz/JWfNrdfq5KbajfGiHTHLMvbP0IbYIKxLyuG5t6YbNCz0AW
+         3TCePUnRyxjoHi1z819NwQsRMPyWcmHkkyzi8NyKp2DnMa3vgz6Rxp3VTMXIV7GzHXLD
+         T9ZkWsbJyEqq6r0OVAZA66svS3wjDeVhyOb1HNH8nDQDYtms2MAxpteajfAGEpZRtPpN
+         yI9yvLpLE/VYLoHPyAgONJt1mmwbZ6MK2DjzefmlVZO483z4ioVvFz/eI4y8B0phrXUk
+         NSgw==
+X-Forwarded-Encrypted: i=1; AL+hErEy3pl+0BT5/lo3swM6p3X5AnC3nkop3+Lr1NrtPMzeY8H1eEM3hGQgkevSYttj7TreSR6pQS8cn4uBFFg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8I1rdlTgapAEbck//fDZG1vDx+rshpKmoBM2KxXpIb8Df/XkLx
+	m06XzI2i3QqMv6I/GEhqTz20ramfqLmG8EN2daJp3yuMmms7MzauuqKpN0trPpDsCgAqTS+ZJf6
+	xz5VT+mOptwBC0HNxAHQvDttEb5y7syb7VLMEA1E83Q==
+X-Gm-Gg: AZFdTZcRbx93Hd/xsKB6lvBnRUpQ2nwGKch8Nu4NgPX2GwvaWMOAXVjTdmeh4B1eyjK
+	OPHzrwZUs3XXEEFZAiiLkJ2EQKdCjmngrQLjyurjIrAwBsB4x+cmQcqpHUmoPKkBpzkBFzL0yC3
+	0ZiBEf6TRc4EXpNRxzWcvXtarfDj/A6APQsQMnwC6KdYLYbP6F+y9qephOYOgLnKCpjjizBvQeK
+	YegDWAzeNp/y1mVTB6cfIUV+akXXjO+zjEaO7FRZ3S1wMg2ttDyfGWAsLlxy+ssbuj+04ClwVa6
+	qbNQf4gB4e3STeDaP72+rzgPBVf6yTu44+8dzurnR5qzWqRucPjtuz+tPjmoBUHyob5uHELFwcF
+	yhjaqLahtkTRfaKvASeblq46M0OvQDmxNbJr8udvoB2R9V8zs4n2OGTt0auQ=
+X-Received: by 2002:a05:701b:2815:b0:1b5:5fe5:78d1 with SMTP id
+ a92af1059eb24-1b5fe8139f3mr4470019c88.11.1796892935717; Thu, 10 Dec 2026
+ 00:55:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,216 +100,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v5] net: mana: Avoid waiting on dead HWC after device
- reset
-To: netdev-bot+sashiko@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
- schakrabarti@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261126093032.816436-1-sahilchandna@linux.microsoft.com>
- <179577195250.3135.5489299451914207495@kernel.org>
-Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <179577195250.3135.5489299451914207495@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261210085155.7-1-emfox@debian.org> <20261210085155.7-3-emfox@debian.org>
+In-Reply-To: <20261210085155.7-3-emfox@debian.org>
+From: Daniel Palmer <daniel@thingy.jp>
+Date: Thu, 10 Dec 2026 17:55:24 +0900
+X-Gm-Features: Aa3M54qMshVGg8XZkrUEsfMDx7NfHCZJuW9o6B8rETvXEc8cJievi-nQPdciHWk
+Message-ID: <CAFr9PXn_ofCNYdMWqA731izLX4KmJH7i-yFSiZSxot2qRj_Jcg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
+To: Emfox Zhou <emfox@debian.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 27-11-2026 15:02, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] mana_dealloc_queues()
->   (drivers/net/ethernet/microsoft/mana/mana_en.c) used to wait up to 120…
-> - [Medium] mana_dealloc_queues() sets hwc_dead only when
->   mana_gd_dev_reset() returns 0.
-> 
-> --
-> 
-> net: mana: Avoid waiting on dead HWC after device reset
-> 
-> This patch drops the 120s sleep-based TX drain in mana_dealloc_queues().
-> It now polls each queue's CQ synchronously for about 300 ms and resets
-> the device if sends are still outstanding. A successful reset sets a new
-> hwc_dead flag, which makes mana_hwc_send_request() fail fast and skips
-> mana_fence_rqs() and the SHM teardown handshake.
-> 
->> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
->> index 95bf153c3e1a8..cf0409704b08b 100644
->> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
->> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> 
-> [ ... ]
-> 
->> @@ -3802,31 +3813,83 @@ static int mana_dealloc_queues(struct net_device *ndev)
->>  	 * to false, but it doesn't matter since mana_start_xmit() drops any
->>  	 * new packets due to apc->port_is_up being false.
->>  	 *
->> -	 * Drain all the in-flight TX packets.
->> -	 * A timeout of 120 seconds for all the queues is used.
->> -	 * This will break the while loop when h/w is not responding.
->> -	 * This value of 120 has been decided here considering max
->> -	 * number of queues.
->> +	 * Drain the in-flight TX completions for each queue. TX is already
->> +	 * stopped, so pending_sends can no longer grow. For each queue,
->> +	 * disable NAPI so it cannot run at the same time as this drain,
->> +	 * then poll its CQ for up to 300 ms. If sends are still missing,
->> +	 * the hardware is not responding: reset the device.
-> 
-> [ ... ]
-> 
->> +				tx_cq->budget = 0;
->> +				for (retry = 0; retry <= MANA_TX_DRAIN_RETRIES;
->> +				     retry++) {
->> +					do {
->> +						tx_cq->work_done = 0;
->> +						mana_poll_tx_cq(tx_cq);
->> +					} while (tx_cq->work_done);
->> +
->> +					if (!atomic_read(&txq->pending_sends) ||
->> +					    trigger_flr ||
->> +					    READ_ONCE(hwc->hwc_dead))
->> +						break;
->> +					if (retry < MANA_TX_DRAIN_RETRIES)
->> +						msleep(100);
->>  				}
-> 
-> [Severity: Medium]
-> Is 300 ms long enough to decide that the hardware is unresponsive?
-> 
-> mana_dealloc_queues() runs on every mana_detach() path, not only on
-> unload or after a hang:
-> 
->   - ndo_close
->   - mana_change_mtu()
->   - XDP install in mana_bpf.c
->   - the ethtool channel, ring and priv-flag paths
->   - mana_per_port_queue_reset_work_handler()
-> 
-> The driver itself expects TX to stall for seconds on working hardware:
-> 
-> mana_init_net_dev() {
->     ...
-> 	/* Recommended timeout based on HW FPGA re-config scenario. */
-> 	ndev->watchdog_timeo = 15 * HZ;
->     ...
-> }
-> 
-> Say a slow but working device still has completions outstanding 300 ms
-> after TX is stopped. An MTU change or ethtool -L would then go:
-> 
-> mana_detach()
->   mana_dealloc_queues()
->     mana_gd_dev_reset()   /* pcie_flr() on PCI, cdx_dev_reset() on CDX */
->     WRITE_ONCE(hwc->hwc_dead, true)
-> mana_attach()
->   -> fails with -ETIMEDOUT from mana_hwc_send_request()
-> 
-> The reset covers the whole function. Would the other vPorts and mana_ib
-> on the same gdma_context lose their HWC as well?
-> 
-> On PCI, recovery seems to depend on mana_gf_stats_work_handler() seeing
-> -ETIMEDOUT and calling mana_schedule_serv_work(gc,
-> GDMA_EQE_HWC_RESET_REQUEST). That runs a full suspend, 10 s sleep and
-> resume cycle, which also tears down RDMA.
-> 
-> mana_cdx_bus_ops has .dev_reset but no .schedule_serv_work, so
-> mana_schedule_serv_work() returns -EOPNOTSUPP there. Does that leave the
-> CDX netdev unusable until the device is unbound and rebound?
-> 
-> Nothing is logged in mana_dealloc_queues() when the reset succeeds. Also,
-> mana_need_log() now suppresses -ETIMEDOUT logging while hwc_dead is set.
-> Could these resets be hard to diagnose?
-> 
-> The commit message says the 300 ms "is not based on a hardware limit".
-> The commit being fixed, a7dfeda6fdec, picked 120 seconds as "more than
-> long enough for functional hardware to complete any sends".
-> 
-> This patch is tagged for stable. Could the commit message say that a
-> routine reconfiguration of one port can now reset the whole function?
-> 
-I am checking this internally before sending out a v6 addressing this.
-this has been established that since flr path can be called from
-multiple places some need a delay to drain CQ and verify pending_sends
-are indeed 0 before going to flr otherwise unnecessary causing FLR on a
-working device. I will address the comment in v6.
+Hi Emfox,
 
-> [ ... ]
-> 
->> +		if (trigger_flr && !READ_ONCE(hwc->hwc_dead)) {
->> +			/* Completions never arrived: the device is
->> +			 * unresponsive, so reset it. Mark the HWC dead only
->> +			 * if the reset succeeds, so that later HWC commands
->> +			 * fail fast. If it fails, the device may still access
->> +			 * memory, so the teardown commands are still posted
->> +			 * and the first one waits the full hwc_timeout.
->> +			 */
->> +			err = mana_gd_dev_reset(gd->gdma_context);
->> +			if (err) {
->> +				netdev_err(ndev, "device reset failed %d with %d pkts pending in txq %u\n",
->> +					   err, flr_pending, flr_txq_id);
->> +			} else {
->> +				WRITE_ONCE(hwc->hwc_dead, true);
->>  			}
->>  		}
-> 
-> [Severity: Medium]
-> Is it right to treat every non-zero return from mana_gd_dev_reset() as
-> meaning the device may not have been reset?
-> 
-> pcie_flr() can fail after the FLR has already been issued:
-> 
-> drivers/pci/pci.c:pcie_flr() {
->     ...
-> 	pcie_capability_set_word(dev, PCI_EXP_DEVCTL, PCI_EXP_DEVCTL_BCR_FLR);
->     ...
-> 	msleep(100);
-> 
-> 	ret = pci_dev_wait(dev, "FLR", PCIE_RESET_READY_POLL_MS);
-> done:
-> 	pci_dev_reset_iommu_done(dev);
-> 	return ret;
-> }
-> 
-> Only two failures happen before the reset starts: the -ENOTTY return
-> when pci_dev_config_accessible() is false, and a failing
-> pci_dev_reset_iommu_prepare().
-> 
-> If pci_dev_wait() times out, the function's state, including the HWC
-> queues, has already been reset, or the function is stuck in reset. In
-> that case hwc_dead stays false.
-> 
-> The driver will already have spent up to PCIE_RESET_READY_POLL_MS in
-> pci_dev_wait(). Would it then also:
-> 
->   - post MANA_CONFIG_VPORT_RX and wait the full hwc_timeout
->   - run mana_fence_rqs(), which sleeps 100 ms per RX queue on error
->   - run mana_smc_teardown_hwc() from mana_hwc_destroy_channel()
->     against a function that cannot answer
-> 
-> RTNL could then be held for well over 120 s. That is the hung-task
-> symptom this patch sets out to remove.
-> 
-> The commit message says "If the reset fails, the device may not have
-> been reset and may still access memory". Could the case where the FLR
-> was issued but the wait failed be told apart, or the device's reset
-> state be checked, so that this path also fails fast?
-> 
-I will address in commit message but the patch does not intend to change
-currently existing behaviour.
+On Thu, 10 Dec 2026 at 17:52, Emfox Zhou <emfox@debian.org> wrote:
+> + *     0x00    byte, write 1 to load the counter
+> + *     0x10    u16, timeout in ticks, low half
+> + *     0x14    u16, timeout in ticks, high half
 
-pw-bot: cr
+Looks a lot like:
+
+drivers/watchdog/msc313e_wdt.c
+The stuff we did manage to get mainlined so far is called msc313e
+because that's the chip I was working on.
+
+Thanks,
+
+Daniel
