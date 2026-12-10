@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892840;
-	b=FRr2lRBB6XATAXpKM5zu1t3tbL5k8h411FQWg6cwRBNs7Xss1c2zlp6R4XfgQ1WiAc/I
-	 TqLpeY+0acI6yMu3mcB21KMQC1hEVKK26qnaS9B8gSCZywQdyrYtWc/ydYcakTbfUjsF2
-	 WhfaorPTfMxN6fAuvtiISToC4N+bxY/Rvpjkq/tEIBdvSN4S7TzteoTvZqKDG7AWiuf8X
-	 wv8OruW5dqSWQjKzkPwDMLKdh0l+2bao7xtFmTJ6jcEip8IfgRlN2YT01ih+IPJeNXUg5
-	 DZzOUv2yTAGPhvSrW7RS3zAWkxGHtaO+3j2MztpdrSqX5L8rNsbxUmhsqquL4lYeCyg==
+	t=1796892846;
+	b=0eLH9CBVuJDV0cBflDs9rXAC73TtL6vDlcKMRNDZSu1kcY2g6oPyDOfbnbwP2fytVIz/
+	 cM3eqpjH87ThUmjHQwyhX332DWQ/T2uWYGkmNqmeO/n4DHUyYlbEaVT6c7sP97po11c/I
+	 EIWxyAPof6keJooET9Mur41siTUO3zGrc37wMVRKeR+Nqhspnx8kLla2jEMu1caBCRCoO
+	 uIIZliPhF8+bvbgSltJ3nI/f0MUAP2/vHt8FcyzCUNP2JD9CHkJOQllhD6iHp3wzYg5S0
+	 ZvAdYzBInTBLeOlxRHMaqeYLL7FN0GG+Vg6U+uU5snyBv11gb9/rveQb0/F4M9rMBoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=d0+HDK71LwstbhkhAGL7Ff+A09Qu2ZdP7vglZ+KYXuY=;
-	b=fXG1V9I1ziCkZjSsLlV5RVDbxKA38A2VqqQtmYRv1Nn+Zq/+vxIyEy74OYQxPRuc9EvO
-	 yeu+2YvPmqTObia3Km6BosZgW0BwRYym3n21HXivlzEbjTOQKlpiWJQlxJ25eKihFOoST
-	 BL2MaFyJ9ku/AgCSivLuDQgp/BONGV9Ager6yBYtinqYEr0QdXhzfRc/aKs9Nk0/5t4+U
-	 k5Rx30LDjtaVAfW/UnX1kTRrM/rQNmG0/1cF51mC3AtkTcxzz1GS16QqnOzsE8SuaMRrP
-	 ENb+EY+pQFqYwI3/LaGZX7629tAOK3Vd7YBo2B9TWHfrglY5bDDIem3MqsL3jJ0LeZQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hJXRLQFRAgd/BO1i9W/BNXANv+2ccKyBwdEWKlJ2jRE=;
+	b=USehDmQ4t1URq/Zrq1x1azc5sBe7gW6K3FFq/+W9cQn8abMkbJmhUwmqI9kj8JtV9o0z
+	 wWJB4r975H3irkCDqTcLdicd4JwZgG5f/7afmP+mvd6l6zJ11DA2MUJHHGjOHfdGRMFfx
+	 IjPfp56iCRKM2zvr0JMNshHJAUf/Etzj26vtyxrXKor/iGhzAzZsb+45362rVJWvL2HuH
+	 6/g3tKehfIQ/R9su1TMIYFIsm0wziA/uCVcXN37n0ZPjibXgSwabaE7PDSZI+FLDPaHqh
+	 L2i4b8U0sQ9CNIcKTbKN28gqz4AU0X1X0ua1HVEqsyfmvQ/pQSoVeUBmOw+/cvKXekQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUSIqhqk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ii/zIQPi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCCA606A32F;
-	Thu, 10 Dec 2026 08:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29C0606A32E;
+	Thu, 10 Dec 2026 08:54:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUSIqhqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FFA21F00A06;
-	Thu, 10 Dec 2026 08:53:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ii/zIQPi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF1741F0092B;
+	Thu, 10 Dec 2026 08:54:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892840;
-	bh=d0+HDK71LwstbhkhAGL7Ff+A09Qu2ZdP7vglZ+KYXuY=;
-	h=From:To:Cc:Subject:Date;
-	b=GUSIqhqkO0zox76N+G3Ee2Y8uwvklw1BTWAPK9XizX9xm1+jkEqRXLdJW5amLgcc8
-	 j2xTu7DVjmCcsMjo5tW4SiW1KR5FLBeJ3AcmznFahF4GBZEpILedToSY/Nu4W66cDm
-	 zGDUnuKIlkkeTvCe4XXMj2QbO8UhtzJ3YA8j4UzHnqfbNW1IltEZoOs58F2WLdktyw
-	 2skaVvJMxDu7X9INA4ibkCBuMd+fSc2QPugeEHni+60TvXQ64q2iGNS32mQPIvuYpP
-	 Mhca4IwDJKbMUw1edMK4G73uML5r1b16yhtn/9GxWFwqxqFHvq6VQOfAmYpny5+GjX
-	 eXv2OzQTHe2+w==
+	s=k20260515; t=1796892846;
+	bh=hJXRLQFRAgd/BO1i9W/BNXANv+2ccKyBwdEWKlJ2jRE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ii/zIQPiBlYaynYHTRgAt7f3xyryuUOVdgegH7RSE+DeuZ69BlVNXyr3TXAasR9ke
+	 6zvwQDE1G6tD2hq0+k0QR6c5CxvsIRAwv4PbbGKf/wdOhHFyP31ewqWSic4o6MDFBT
+	 wNVbHbYeG+4/PUp5nhL0s4uXwLfNWWZjf3L7TNXYdc/uN6pudumSTTdDOpbiF1KYa0
+	 gmR1kWMOzHj0bI30LFbOF2PgEivX+ABu6B2ZndiHp2FUkbcrsl0wSbpIvYiyTLFnFj
+	 ez3ykeokKsY77Jt49k3yuxE/Dgrk0mW3bXvnxOCS5G1AnFBhJF/NlO3LYFae18LEFK
+	 YiEoBe1A+WV0Q==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,10 +46,12 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: improve llbitmap synchronization and add core discard handling
-Date: Thu, 10 Dec 2026 16:53:31 +0800
-Message-ID: <20261210085356.413116-1-yukuai@kernel.org>
+Subject: [PATCH] md/md-llbitmap: map RAID10 recovery offsets before skipping
+Date: Thu, 10 Dec 2026 16:53:34 +0800
+Message-ID: <20261210085356.413116-4-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
+References: <20261210085356.413116-1-yukuai@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,81 +65,188 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-MD discard handling currently lives in each personality, and llbitmap
-still has synchronization gaps around recovery, reshape, and resync.
-This series moves discard and write-zeroes submission into the MD core,
-hardens llbitmap state tracking, and adds runtime conversion from the
-legacy bitmap to llbitmap.
+RAID10 recovery advances through sectors on the member devices, while
+llbitmap is indexed by array sectors. Passing the recovery cursor
+directly to llbitmap_skip_sync_blocks() can read an unrelated bit and
+skip data that still needs to be rebuilt on a replacement member.
 
-Features and improvements:
+Add an optional bitmap_sync_sector() personality callback that updates
+the device offset and data-copy cursor in place. RAID10 selects
+rebuilding members and replacements from conf->mirrors and converts
+each offset with raid10_find_virt(). RAID1 and RAID4/5/6 already supply
+bitmap offsets, so llbitmap checks those directly when the callback is
+absent.
 
-- Consolidate discard and write-zeroes handling in the MD core.
-  Patches 7 and 15-19 add ->map_sector(), active-rdev iteration, range
-  accounting, and cached discard/write-zeroes capability flags.
-  Patches 20-23 switch RAID1, near-layout RAID10, and RAID5/6 to the
-  common path and require unlimited write-zeroes-unmap support for
-  RAID5/6.
+Keep bitmap-state checks and skip-length decisions in llbitmap. Iterate
+over mapped offsets and take the minimum skip across all recovery
+targets, bounding multi-copy skips by the next RAID chunk because
+consecutive device chunks need not map to consecutive array chunks.
 
-- Add online conversion to the lockless bitmap in patch 24. Persistent
-  v1 arrays with no bitmap or the internal legacy bitmap can convert to
-  llbitmap at runtime, with crash-safe marker handling and restoration
-  of the legacy bitmap on failure.
+Signed-off-by: Yu Kuai <yukuai@fygo.io>
+---
+ drivers/md/md-llbitmap.c | 38 +++++++++++++++++++++++++++++---------
+ drivers/md/md.h          |  4 +++-
+ drivers/md/raid10.c      | 27 +++++++++++++++++++++++++++
+ 3 files changed, 59 insertions(+), 10 deletions(-)
 
-- Fix llbitmap synchronization and recovery gaps in patches 1-6. This
-  includes CleanUnwritten cleanup before skipping, resync instead of
-  lazy recovery, RAID10 offset mapping, single-disk RAID1 load
-  handling, and rerunning sync after close_sync races.
-
-- Improve reshape and resize behavior in patches 8-10. Size-only resize
-  can grow bitmap chunks, RAID5 can skip unwritten reshape ranges, and
-  RAID456 unwritten synchronization gains a selectable resync_mode.
-
-- Keep llbitmap unwritten accounting precise in patches 11-13. Dirty
-  infection becomes opt-in and sequential-only, mdstat finish time
-  reports only real remaining sync work, and check is restricted to
-  valid llbitmap states.
-
-- Make RAID5 discard correct without write zeroes in patch 14. Discard
-  completion reports success, unsupported, and failed results explicitly,
-  and bitmap state is updated conservatively for llbitmap arrays.
-
-Yu Kuai (24):
-  md/md-llbitmap: clear CleanUnwritten before skipping recovery
-  md: use resync for llbitmap data synchronization
-  md/md-llbitmap: map RAID10 recovery offsets before skipping
-  md/raid1: limit no-write-target skips to one llbitmap range
-  md/md-llbitmap: skip load state walk for single-disk RAID1
-  md/md-llbitmap: rerun sync if writes race close_sync
-  md: add array-to-rdev sector mapping callback
-  md/md-llbitmap: allow larger bitmap chunks on resize
-  md/raid5: skip llbitmap unwritten reshape ranges
-  md/md-llbitmap: add resync_mode for RAID456 unwritten sync
-  md/md-llbitmap: make dirty infection opt-in and sequential-only
-  md/md-llbitmap: report real mdstat finish time
-  md: restrict check action for llbitmap arrays
-  md/raid5: handle llbitmap discard without write zeroes
-  md: add rdev_for_each_active() helper
-  md: add md_account_bio_range() helper
-  md: cache write zeroes support
-  md: cache arrays without discard support
-  md: handle discard requests in the core
-  md/raid1: use core discard handling
-  md/raid10: use core discard handling for near layouts
-  md/raid5: use core discard handling for RAID5 and RAID6
-  md: require unlimited write zeroes unmap support
-  md/md-llbitmap: support online conversion to llbitmap
-
- drivers/md/md-bitmap.c         |   9 +-
- drivers/md/md-bitmap.h         |  32 +-
- drivers/md/md-cluster.c        |  27 +-
- drivers/md/md-llbitmap.c       | 612 ++++++++++++++++++++++++++-------
- drivers/md/md.c                | 490 +++++++++++++++++++++-----
- drivers/md/md.h                |  29 +-
- drivers/md/raid1.c             |  36 +-
- drivers/md/raid10.c            |  61 +++-
- drivers/md/raid5.c             |  99 ++++--
- include/uapi/linux/raid/md_p.h |   2 +
- 10 files changed, 1127 insertions(+), 270 deletions(-)
-
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 95514d621885..81e05ab92fd2 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1737,49 +1737,69 @@ static bool llbitmap_blocks_synced(struct mddev *mddev, sector_t offset)
+ }
+ 
+ static sector_t llbitmap_skip_sync_blocks(struct mddev *mddev, sector_t offset)
+ {
+ 	struct llbitmap *llbitmap = mddev->bitmap;
+-	unsigned long p = offset >> llbitmap->chunkshift;
+-	int blocks = llbitmap->chunksize - (offset & (llbitmap->chunksize - 1));
++	sector_t blocks = llbitmap->chunksize;
++	sector_t bitmap_offset;
++	unsigned long p;
+ 	enum llbitmap_state c;
++	int data_copy = 0;
+ 
+ 	if (offset == 0 && test_bit(MD_RECOVERY_RECOVER, &mddev->recovery))
+ 		llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1,
+ 				       BitmapActionClearUnwritten);
+ 
+-	if (p >= llbitmap->chunks)
+-		return 0;
+-	c = llbitmap_read(llbitmap, p);
+-
+ 	/*
+ 	 * Reshape progress is tracked by array metadata rather than llbitmap.
+ 	 * Skipping reshape ranges from stale bitmap state can lose data after a
+ 	 * restart before the corresponding bits are checkpointed to disk.
+ 	 */
+ 	if (test_bit(MD_RECOVERY_RESHAPE, &mddev->recovery))
+ 		return 0;
+ 
++retry:
++	bitmap_offset = offset;
++	if (mddev->pers->bitmap_sync_sector &&
++	    !mddev->pers->bitmap_sync_sector(mddev, &bitmap_offset, &data_copy))
++		goto out;
++
++	p = bitmap_offset >> llbitmap->chunkshift;
++	if (p >= llbitmap->chunks)
++		return 0;
++	c = llbitmap_read(llbitmap, p);
++	blocks = min(blocks, llbitmap->chunksize -
++			    (bitmap_offset & (llbitmap->chunksize - 1)));
++
+ 	/* always skip unwritten blocks */
+ 	if (c == BitUnwritten)
+-		return blocks;
++		goto skip;
+ 
+ 	/* Skip CleanUnwritten after recovery converted them back to Unwritten. */
+ 	if (c == BitCleanUnwritten)
+-		return blocks;
++		goto skip;
+ 
+ 	/* For degraded array, don't skip */
+ 	if (mddev->degraded)
+ 		return 0;
+ 
+ 	/* For resync also skip clean/dirty blocks */
+ 	if ((c == BitClean || c == BitDirty) &&
+ 	    test_bit(MD_RECOVERY_SYNC, &mddev->recovery) &&
+ 	    !test_bit(MD_RECOVERY_REQUESTED, &mddev->recovery))
+-		return blocks;
++		goto skip;
+ 
+ 	return 0;
++
++skip:
++	if (data_copy)
++		goto retry;
++out:
++	if (data_copy)
++		blocks = min(blocks, mddev->chunk_sectors -
++				    (offset & (mddev->chunk_sectors - 1)));
++	return blocks;
+ }
+ 
+ static bool llbitmap_start_sync(struct mddev *mddev, sector_t offset,
+ 				sector_t *blocks, bool degraded)
+ {
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index 487f276e8e0c..403496ab34b6 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -790,15 +790,17 @@ struct md_personality
+ 	 * array.
+ 	 */
+ 	void *(*takeover) (struct mddev *mddev);
+ 	/* Changes the consistency policy of an active array. */
+ 	int (*change_consistency_policy)(struct mddev *mddev, const char *buf);
+-	/* convert io ranges from array to bitmap */
++	/* Convert I/O ranges from array sectors to bitmap sectors. */
+ 	void (*bitmap_sector)(struct mddev *mddev, sector_t *offset,
+ 			      unsigned long *sectors);
+ 	void (*bitmap_sector_map)(struct mddev *mddev, sector_t *offset,
+ 				  unsigned long *sectors, bool previous);
++	bool (*bitmap_sync_sector)(struct mddev *mddev, sector_t *offset,
++				   int *data_copy);
+ 	sector_t (*bitmap_sync_size)(struct mddev *mddev, bool previous);
+ 	sector_t (*bitmap_array_sectors)(struct mddev *mddev, bool previous);
+ };
+ 
+ struct md_sysfs_entry {
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index ae2aaf88e5f0..8dadd85db00f 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -710,10 +710,36 @@ static sector_t raid10_find_virt(struct r10conf *conf, sector_t sector, int dev)
+ 	vchunk = chunk * geo->raid_disks + dev;
+ 	sector_div(vchunk, geo->near_copies);
+ 	return (vchunk << geo->chunk_shift) + offset;
+ }
+ 
++static bool raid10_bitmap_sync_sector(struct mddev *mddev, sector_t *offset,
++				      int *data_copy)
++{
++	struct r10conf *conf = mddev->private;
++
++	if (!test_bit(MD_RECOVERY_RECOVER, &mddev->recovery)) {
++		*data_copy = 0;
++		return true;
++	}
++
++	while (*data_copy < conf->geo.raid_disks) {
++		int disk = (*data_copy)++;
++		struct md_rdev *rdev = conf->mirrors[disk].rdev;
++		struct md_rdev *replacement = conf->mirrors[disk].replacement;
++
++		if ((rdev && !test_bit(Faulty, &rdev->flags) &&
++		     !test_bit(In_sync, &rdev->flags)) ||
++		    (replacement && !test_bit(Faulty, &replacement->flags))) {
++			*offset = raid10_find_virt(conf, *offset, disk);
++			return true;
++		}
++	}
++
++	return false;
++}
++
+ /*
+  * This routine returns the disk from which the requested read should
+  * be done. There is a per-array 'next expected sequential IO' sector
+  * number - if this matches on the next IO then we use the last disk.
+  * There is also a per-disk 'last know head position' sector that is
+@@ -5079,10 +5105,11 @@ static struct md_personality raid10_personality =
+ 	.takeover	= raid10_takeover,
+ 	.check_reshape	= raid10_check_reshape,
+ 	.start_reshape	= raid10_start_reshape,
+ 	.finish_reshape	= raid10_finish_reshape,
+ 	.update_reshape_pos = raid10_update_reshape_pos,
++	.bitmap_sync_sector = raid10_bitmap_sync_sector,
+ 	.bitmap_sync_size = raid10_bitmap_sync_size,
+ 	.bitmap_array_sectors = raid10_bitmap_sync_size,
+ };
+ 
+ static int __init raid10_init(void)
 -- 
 2.51.0
