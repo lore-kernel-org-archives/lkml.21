@@ -1,80 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796933674;
-	b=0N6Jf0ESOQhj/6Cq70vSBo1HHOKbjW4a5vW1BOiNp8ZIEpMiMNZLlhrR1E0hgnk8QnWH
-	 dGICAyV1aV4aoHDZBencVwUoYRX87b57pNQVCFcExkL6d6j2QEFN1SRrNDqAIeKjFDwTD
-	 ylTF7J1uNao/ZsFtvj4B8PqxBRJs7w0AijW6B+iK7ujxam0SmPrW/W1F/2irXMDCfu3s5
-	 IPAWqVMWpcq+LnVeaIT8aN34Ohq7L3VRVQl7ymsqH2eqGeRm3t17D1aYiVlLZLRZTao/B
-	 RBrt2JbiYBdc0SK4gveorrY6leCb/IrjZLPFJYYzU+17FWL1w55x+Y/XUHWLWnjYiaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933674;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=eUJ+/ueAcE5t5kxc9gXSv9YhFvycBbuT7e8El69AcJ4=;
-	b=FG7z/w4Wiyes/ZY1yyzks8/GFao1rMUrZpRhMQH5Xb5YV5c21FAez/M2nnK/Ff5K09KS
-	 nrbFphrYyWQfen+UKKvVfuBElNGeZiKi49LjEXzZB3HdkcBqmDynae38g/So3EtRCsTMm
-	 jypA9JhCVes0WhdSTc6NSCXQ4OvahBl77uLdMCj29aZcBZFOQIofiy7U0RawBcfM99DWQ
-	 UQTf4HwgvOGg2N0UBzUFNM8hjedBfRNHikbfLlk5Ugu/LPXQXRhYWU39fP8w2Qw37YtZk
-	 MY3jQmfpZ9a+B9HwkbOoBOpC+3QhKQqTmuoQ1MERm7TvmEx/MblAHLSAUeCE/GHJ84A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZN1U36U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796933822;
+	b=ku+X6WESkfovCoon0P5GBUdHz/E6iNZH7xyR8LVRbJ1ABg/azRY0ouzNSJ8XICygQoIU
+	 6byUGDmDfHpf4hHz2PuRNvMVn9kNAPXRMwJt6vyR87oCRAy6KVU2lqmbn3MCF57PXjVfS
+	 gOASIQXyzP7YVtvVlxKoCcsi51FdO6fySCeFunFVru/6HBreixnnHcqJ76Sd4g98bqy6t
+	 ulix8KpkTaYlLsY4G/rEn+13nDDX/+IVJyc413V9HnyJ2P/k+bO1UxGgJ0DDx80+6hbMZ
+	 IuDdvxy+QiBZRCjqdasAf0nrNXBttgCd3wrbZLeJ349tc9pDuiiZxZDdsAZImpKeXWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933822;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=m5n9sHS2TbREDQp2aqmduLEAQvNoIFzQBNmqTXLls3k=;
+	b=iE2PLW3Ck9Xbks38HUS0+Lto66G/x1CR+mJN9rRJXKqeltdhSzcWkkcbP+0Cqr7pFS10
+	 Yq3vkF5b0jcLPy8NrEhzCHgWGEb+vfEmdX8FAkZQC91q3yp5ZcFdXa/mJyOl0/c4ksMnC
+	 xV/1zJ/g2rUo69dGCShigKYaU/NamLrof09Bfkr5h1M6GVoC2KfZh+v7+PnNWQnkI6OKz
+	 14w6oz4jt+PPasA+6s6quvy0DfAqvybBgjar+IlqkPkfb5Ne0IQx/PluT92Q8wwYytCzJ
+	 QCbT18jk0oIxsADTHcgz3/5UIB++0XHqpPsZUFiWGjaCjqYrB3ZS3zrTQiGzsD0vERA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llk7IFWR;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF752606A31A;
-	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE73606A31A;
+	Thu, 10 Dec 2026 20:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZN1U36U
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796933674;
-	b=FyAGn98H8T0xr9pNjSKYpFkLW2bzdxl2zv08z5LCHdddUnQ5HA1WCsjcjqSnAaI+X+el
-	 07uhwxpahlnVaa6Rn6uRE5FfUk63GKom8SLZ8R25HhE+6J2YoDPXmUpd+dVh92Iux8fN+
-	 Q6jr8zjoieKO10N1/WebwSplP+gKdi+N5SPUoF7KKiEmSa0BT8s61Y/Kf4PTUOTdCiejA
-	 /WgMJ7jbVkVTuxwslpkmwlpKfyBZetMWCi31TLrRq4iNQMR/d3sEblpMX/Cz4BPH0vZbs
-	 LbsClmBO91emjekr5jQMWJymdOCev+epX0IIr4surDmBNNoKAyket7ToLHW3/rCd4IQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796933674;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eUJ+/ueAcE5t5kxc9gXSv9YhFvycBbuT7e8El69AcJ4=;
-	b=B4m4jRPHL0cLFpcRWTVezy21HhKBbQsiiN66au8Tg5aR2nJOEBx/ugH/T+KnKqTsVg1h
-	 PBM6bXHfQpFMmgcuippzSR3AjORvsS5acNSQRM5J+xtOwo4izncAj/Ky1z//K26zGKczl
-	 bGgtyeEuELO2T069+vnIC4nUfEG28kBt4UCvVntN+SxskESaL9GJUpyveq1sOrwIsKSQQ
-	 yRFhEY5LZdzfA+BTKW9aTZVhh6tVt5n7jMN4tLxhSyYiM9b8TOQ+ltkO9C96X+47foql+
-	 9vmYrowjFKjJF/obOac5O2BgE9Zdsj/fV1Wl+dyCF5bLOT5FRaM+jMdcV/k/XSM+HSg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 051E71F00936;
-	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llk7IFWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF7F1F0092B;
+	Thu, 10 Dec 2026 20:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933674;
-	bh=eUJ+/ueAcE5t5kxc9gXSv9YhFvycBbuT7e8El69AcJ4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=jZN1U36Uf8JBNTSWuQfT9CRdYoBMEXZ1EtGuvmz7kEBS/9p5EHaNw+dvE8nwGYY9B
-	 7YSIUGoQ2IBbc0H5+bHP/+tmnhIvbC3IOOTusNW+sIK5SM+8uagZAu/L53EdzrEjLQ
-	 ma7i8zmJsGYiqOOTgAIe5cJqnuSsVHP+qMXGTyyKadI68vccWXhEeTX1q8eMXCvszO
-	 uVNOzGeeHlG8pI91ngXXGoM0uNjSb7YuarnfT1GTimXMEhitAZcxOnLGha+IYeg+5r
-	 FgWZKBQyOSXq4A4FU9OjoUaTubUEkTY/fGAq5eyKxAQPiQoCNZaJ6H5oY36IzdD9Ke
-	 jnQ7cKqrQQRHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5A074522BF;
-	Thu, 10 Dec 2026 20:14:33 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v5 0/3] iommu/arm-smmu-v3: Keep the clock of the RK3588
- PCIe SMMU running
-Date: Thu, 10 Dec 2026 20:14:32 +0000
-Message-Id: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
+	s=k20260515; t=1796933821;
+	bh=m5n9sHS2TbREDQp2aqmduLEAQvNoIFzQBNmqTXLls3k=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Llk7IFWR9AeqrW+3UFUuM+hFjGMzsJuEvgAMY/jaJTRgsDZ/XkXfNZGBPtzmwmVAp
+	 SWXjMppwO8fbII9rvluiPdQnM8deS9jG7SDytv9bZEFrLE2oxI/iBWMz7jmOnE1Ryw
+	 sK2kLsfIyeyyxyf1Ekh4KIVh8OzlwJ8ieAFFqQn7i3dC33ekVTkajAwqbRZttwTY/q
+	 eTg4+4yRDaOr6KYPBNNSCkY7td7J7XAMp4oI+M9/nJGKwhSOroNWDp8P0B/EKSlaQF
+	 n1ArVdy/oWLWOxs7Vaxr0WLgvSPBdfAny/CgNwh3Ppv+q00LZ3XjB+BTMD6TYcI3pk
+	 yM89BxAoALNqw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Zxyan Zhu <zxyan0222@gmail.com>, Richard Cochran
+ <richardcochran@gmail.com>, John Stultz <jstultz@google.com>, Jonathan
+ Corbet <corbet@lwn.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime
+ Chevallier <maxime.chevallier@bootlin.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Stephen
+ Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, Maxime
+ Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Russell King <rmk+kernel@armlinux.org.uk>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Huacai Chen
+ <chenhuacai@kernel.org>, Zxyan Zhu <zxyan0222@gmail.com>
+Subject: Re: [RFC net-next 1/3] ptp: add shared-memory mmap for physical PHC
+In-Reply-To: <20261210123421.2340826-2-zxyan0222@gmail.com>
+References: <20261210123421.2340826-1-zxyan0222@gmail.com>
+ <20261210123421.2340826-2-zxyan0222@gmail.com>
+Date: Thu, 10 Dec 2026 21:16:58 +0100
+Message-ID: <87mrqchow5.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,113 +71,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNzQ7CIBAE4FcxnMV0F2yLJ9/DeGCBKsb+pCjRm
- L67oJfGxuMk8828WHCjd4HtVi82uuiD77sUtusVM2fdnRz3NmWGBZYAUPDQtnceBR+Md3ywXGM
- DWFENtm5YUsPoGv/4LB6O3xzudHHmlmdy4+zDrR+fn8sIufd/PQIveIl1DcpoKUntT632143pW
- 5bXI849Lj0mL3RVEVFJaOSvF3Mvll5krxzJRoHa4uJfzjyWSy+TN0IWBi1ZsDj30zS9Aas1NUC
- AAQAA
-X-Change-ID: 20261110-smmu-v3-pcie-pd-a2f127b81d8f
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Niklas Cassel <cassel@kernel.org>
-Cc: Pranjal Shrivastava <praan@google.com>, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>, 
- Finley Xiao <finley.xiao@rock-chips.com>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796933672; l=3338;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=LuHruAXhaxgqEqW5MKQ7aFcb5RD7nkZbEzEXbSuYKKE=;
- b=Sm6seSNsTepg+G/wz9aRTjWcpez3nmaxAHDyj5e08dij5kCcy/Wp2uLHQoFjLaKH6SM+S2rRM
- 6BcLWwepvHIAwImWx3/vYsNWl3p519ZGn79kRHyNqq/QiA4WlVr7buJ
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+Content-Type: text/plain
 
-On RK3588 boards without an enabled PCIe controller, ACLK_MMU_PCIE is
-gated as unused while arm-smmu-v3 is bound to the PCIe SMMU, and reboot
-hangs in arm_smmu_device_shutdown() until the watchdog fires.
+On Thu, Dec 10 2026 at 20:34, Zxyan Zhu wrote:
 
-Patches 1-2 are for the iommu tree, patch 3 for the Rockchip tree. The
-clock can move into the runtime PM callbacks of Pranjal Shrivastava's
-pending SMMUv3 sleep ops series once it lands.
+> Add a generic PTP-core facility that exposes a per-PHC read-only
+> miscdevice (/dev/ptp_mmapN) carrying a phc_mmap_abi page, refreshed
+> periodically via the clock's cross-timestamp callback.  Userspace maps
+> the page once and reads the PHC time without a system call,
+> interpolating the last refreshed counter/time pair via the system
+> counter (cntvct_el0 on arm64, TSC on x86).
 
-Tested on an Orange Pi 5 with the M.2 slot in SATA mode and no PCIe
-controller: ACLK_MMU_PCIE stays enabled, held by fc900000.iommu, and
-reboot is fast (no watchdog hang); 20 boots with no KASAN report. The
-resets property is unused by the driver and untested.
+This explains WHAT the patch is doing but lacks an explanation for the WHY.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+>  drivers/ptp/Makefile             |   2 +-
+>  drivers/ptp/ptp_clock.c          |   9 +
+>  drivers/ptp/ptp_mmap.c           | 317 +++++++++++++++++++++++++++++++
+>  drivers/ptp/ptp_mmap.h           |  18 ++
+>  drivers/ptp/ptp_private.h        |   3 +
+>  include/linux/ptp_clock_kernel.h |   5 +
+>  include/linux/timekeeping.h      |  17 ++
+>  include/uapi/linux/phc_mmap.h    |  32 ++++
+>  kernel/time/timekeeping.c        |   2 +
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Changes in v5:
-- Rebased on iommu/next.
-- 1/3: moved clocks and resets up, after reg (Sashiko). No other
-  change, so the tags are kept.
-- 1/3, 2/3: Reviewed-by Sebastian Reichel and Heiko Stuebner, given on
-  v4.
-- 2/3: Fixes tag added, so stable gets the driver change with the DTS.
-- Link to v4: https://patch.msgid.link/20261126-smmu-v3-pcie-pd-v4-0-c340c2dbd1d2@gmail.com
+This is not how it works. If you need extensions in the timekeeping
+code then they want to be in a seperate patch with a proper explanation
+why they are required.
 
-Changes in v4:
-- 1/3: Acked-by Rob Herring
-- 2/3: kept dev_err_probe(): the clk getters do not print, and the
-  message records the deferral reason (Sebastian Reichel)
-- 2/3, 3/3: shorter commit messages; 2/3: shorter comment
-- Rebased
-- Link to v3: https://patch.msgid.link/20261113-smmu-v3-pcie-pd-v3-0-39eb4f919529@gmail.com
+> diff --git a/include/linux/timekeeping.h b/include/linux/timekeeping.h
+> index efa9442aaeef..90c920c0ce77 100644
+> --- a/include/linux/timekeeping.h
+> +++ b/include/linux/timekeeping.h
+> @@ -288,6 +288,8 @@ static inline bool __must_check ktime_get_aux_ts64(clockid_t id, struct timespec
+>   * @cs_id:		Clocksource ID
+>   * @hw_csid:		Clocksource ID of the underlying hardware counter for derived
+>   *			clocksources which implement the read_snapshot() callback.
+> + * @mult:		Cycle to nanosecond multiplier of the monotonic clocksource
+> + * @shift:		Cycle to nanosecond divisor (power of two)
 
-Changes in v3:
-- Shortened the commit messages and the cover letter, and dropped the
-  "on SoCs where ..." part of the binding's clock description
-  (Sebastian Reichel).
-- Squashed the DTS reset patch into the clock patch (Sebastian Reichel).
-  His Reviewed-by of the clock patch is kept.
-- Dropped the description of the binding's resets property.
-- No code changes.
-- Link to v2: https://patch.msgid.link/20261112-smmu-v3-pcie-pd-v2-0-3a77bbb6b2c4@gmail.com
+No. That's a kernel internal detail.
 
-Changes in v2:
-- Moved the fix for the Tegra CMDQV reference leak on a bad
-  #iommu-cells (Sashiko AI review) to a separate patch.
-- Dropped the power-domain patches: the TRM puts MMU600_PCIE in PD_PHP,
-  which Linux does not control (Sebastian Reichel, Shawn Lin).
-- Binding: one clock instead of up to four (Sashiko, Sebastian Reichel).
-- Driver: one optional clock, got before the firmware probe so a failure
-  cannot leak the CMDQV reference (Sashiko); shorter comment (Sebastian
-  Reichel).
-- Added the reset to the binding and the DTS (Sebastian Reichel).
-- Link to v1: https://patch.msgid.link/20261110-smmu-v3-pcie-pd-v1-0-628819ca44b9@gmail.com
+>   * @clock_was_set_seq:	The sequence number of clock-was-set events
+>   * @cs_was_changed_seq:	The sequence number of clocksource change events
+>   * @valid:		True if the snapshot is valid
+> @@ -303,6 +305,8 @@ struct system_time_snapshot {
+>  	ktime_t			monoraw;
+>  	enum clocksource_ids	cs_id;
+>  	enum clocksource_ids	hw_csid;
+> +	u32			mult;
+> +	u32			shift;
+>  	u32			clock_was_set_seq;
+>  	u8			cs_was_changed_seq;
+>  	u8			valid;
+> @@ -366,6 +370,19 @@ extern int get_device_system_crosststamp(
+>   */
+>  extern void ktime_get_snapshot_id(clockid_t clock_id, struct system_time_snapshot *systime_snapshot);
+>  
+> +/* Recover the frequency of the monotonic clocksource from its cycle-to-ns
 
----
-Arun Iyengar (3):
-      dt-bindings: iommu: arm,smmu-v3: Allow a clock and a reset
-      iommu/arm-smmu-v3: Enable an optional clock
-      arm64: dts: rockchip: Add the clock and reset of the RK3588 PCIe SMMU
+This is not networking code. Use proper comments and not this network
+abomination.
 
- Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml | 8 ++++++++
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi            | 2 ++
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c              | 8 ++++++++
- 3 files changed, 18 insertions(+)
----
-base-commit: b7c5a37f96f4789a69d6d2612961a244237e2fb7
-change-id: 20261110-smmu-v3-pcie-pd-a2f127b81d8f
+> + * factors, as returned in struct system_time_snapshot.  Returns 0 if it
+> + * cannot be determined.
+> + */
+> +static inline u64 ktime_get_system_counter_freq_hz(u32 mult, u32 shift)
+> +{
+> +	if (!mult)
+> +		return 0;
+> +
+> +	/* ns = cycles * mult >> shift  =>  freq = NSEC_PER_SEC * 2^shift / mult */
+> +	return ((u64)NSEC_PER_SEC << shift) / mult;
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+That fails the link on 32bit machines.
 
+But that aside. Why do you need this approximation to begin with?
+
+A snapshot is consistent in itself and the only interesting piece of
+information is the ratio between the snapshotted clocks.
+
+Thanks,
+
+        tglx
 
