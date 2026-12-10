@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885343;
-	b=T2Zd/Qik/Igyzt6w6YQYgovuKs757Sm4tRoM9jHyN+kaifCACFha3QFRT552kdMDGHS0
-	 qy7CK8ZgZFVazFCkyvuKgP1acIFQNYXQj1LUuXPn+EQcKaeV4WhNNVxUxjNoUwXEhdIGE
-	 Cig8KATayjz0pgLA/AiSEksiwTX7+vMEQHXhwup+J7ovwaFp7jHmbGXLyMvlFtCHEM1u0
-	 Nz3ESp+caenh26BWtgi94B6fjr6X/NZM+OoVFfNW+csTQ2qWW9IksimZlHlHG1/FRN9aK
-	 PYzMs4nCyRSmxgi6yh/Y03XtLO6O6WgQtvej8cG/fO41Go6LL7PAl/MYmAfG5uTr+Rw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885343;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=DW5sRZCZTF96jVNIkWY/PLViqoSm6d6xH9/bniQ3sG8=;
-	b=qSx27jLCYWPBDw35KQGLYsbl3Mu4KNTJFHrVNFk7nY7LVZnAMG79fpO5ihU79NcwQGBL
-	 Yj5HljEXQgjsr/Nu/g9HX8Cdy6pyqQUtQI/T42sMfvuFEhaADcIBH3YJZZbAqsmZO4CNc
-	 ZYBqVvKZHTBDBQ1ksD8jY73ibcux1AJzokKvmBl7Jpm+ZWHSwyPov5QEbl6vCsqHZbJA2
-	 nJxTzoPW/ieYS5KoBRShOjYb4JKUMeJHOZd7oIzGMtRvDCFR1Rl846+hVkoF8vrW0hzic
-	 jLY5z08XsWoSUvn1stUF5SAbMZraR0eprnStBp7TXfukcrDfR64YtfxKNxjc0ouniyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ei9rCCCS;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796885364;
+	b=PyLgj5dNd0rUE4C99IpsfF24t8yBsbcOdeHwLdKvEOAdKU1y0O/eihOkiDkTi1hlhiZz
+	 KIcYgYT7vjkQOMUpGIF6qIUkYPr5uz9mxeylUJnT+H1pvHCV0X6htEZWpt9utRkO+BjrF
+	 ZL4etNNpgjJYkN5fDn0Hrmpgm00uwS6Ld90vFGc+R8DTbgmMNDU5DVq2vaV0MU5vx1aMf
+	 9bsnoRV0xKctMeGbJwPcay/bG7LUfB4V8N3G36aakJTJj8RZ82GCmJV/OcKfYuqb1hkT3
+	 s1w7sH5XXzLO29cdB8V8+felBA3xWST8GtgIoudCZgHkkJa45w/Yp+MDMLhRGstKp4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Gpwz8qqO1BYVqwXplQ9m48UwOJ70UxkWVEVCX8vwngY=;
+	b=b39bE/n6QuEh8jdafmXf94Zbt+BUQdi97bpTe1+9KLYKZAR91eLymAqr6hEibs2lEYz2
+	 tm8c86UNsrvH7WyovNTwRYoG6tKK+4Qf1JYDKqllbO/Szzc7lL2bqTwltpYU7GiLS+hFt
+	 pyDEA3p5nM/h3X0K35z3Xq3el1nYAogmugPGIU6GIylmvkTkiW1/OrKCjHWuF46N59VNy
+	 38F2xmtw/ueGKou9FwsLbY9FBBk1yNEZz1kGBo5IVHYOx8rWQuetHUJbO9ymg2qem3k2l
+	 /m4kZmV0z8z07ty/PZotSbXIg6U9YLhZAw80Q3P3Vlnx/UX+7UQgGsZTgIjOUFQ0ivw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nagashi.ma;
+	spf=pass smtp.mailfrom=nagashi.ma;
+	dkim=pass header.d=nagashi.ma header.i=@nagashi.ma header.a=rsa-sha256 header.s=ggle-ngsma header.b=CTxfQ9dv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B08606A31D;
-	Thu, 10 Dec 2026 06:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B08606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F115E606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F115E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nagashi.ma
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nagashi.ma
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ei9rCCCS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796885445;
-	bh=DW5sRZCZTF96jVNIkWY/PLViqoSm6d6xH9/bniQ3sG8=;
-	h=Date:From:To:Cc:Subject:From;
-	b=ei9rCCCSQbYXGhko81mPmJd3yl5lvVEcOsaewYbZ8cHV5tRYJcGdM3D20lf/DXVV4
-	 jiow8l5OV1L4i/glE4jUun5tqFQomYbFvMdh1LD1Q3rfozYLUbVYknvbfIRySFBihh
-	 Tx0gElkaApK9kyvNh4/attS/V3KMA/8s/8jA6GX1jhJ3xiJN6ODy4W7tQSbMAvNTau
-	 7lSSbtxmsxR/bDhQOjAXdoK6K1T0jbxGXskYl3LtSQnGkoeckNzoO1Kc0x/QHCof0a
-	 s7yTNEhtKeJTd04CFmbUdZghfSOMYU4XwLQoj3JL3VYmIu26cGhuExocnnC2XFXCT1
-	 39D/8ysOnVdKQ==
-Date: Thu, 10 Dec 2026 14:48:48 +0800
-From: Jelly Jia <jelly.jia@cixtech.com>
-To: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>, cix-kernel-upstream@cixtech.com,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>, printk@lists.linux.dev,
-	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI timeouts
- during resume
-Message-ID: <axkojoXFqfR6LI0f@ubuntu>
+	dkim=pass (2048-bit key) header.d=nagashi.ma header.i=@nagashi.ma header.a=rsa-sha256 header.s=ggle-ngsma header.b=CTxfQ9dv
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so3202064a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 22:49:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796885362; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s9tIuwzozcvtcEQGn1ATBzIJ35F1p6oodCEYbvuCZlSGI//iJFHLEnP+zqPLqwPwf0
+         7JYcklW3WPF+XkcSSq7q0CRMkZevYLqbznvSGe3Mnx9oOBV7Utmabn/KWdvxyNlHY7no
+         XO7aUJ3JVJCXToXxFoomW8JiAoWTopfERLCEHygwv+1pBoeIVu54L72UzaGYnp1aIE2H
+         ThRcfxjDjQdVzUaVzz28u+Y6FmRfoK7/Zqb3k2PyXI+iv1tSxWUOUw2jqjlFU8rpJeAx
+         uk1ZdkYMISPMVn24wqnYItqDfhaDPyP0VCWITA3Zqbn+bYervlDnnDDiGca9/h7nzOxP
+         dYKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Gpwz8qqO1BYVqwXplQ9m48UwOJ70UxkWVEVCX8vwngY=;
+        fh=BTzoNWKpiZ58i+YSSiqS580C9N11AzXrb9Hf5QDH1m4=;
+        b=Fl2Kv+p8+nc1gaOpupS1VvCdqXhK0hz8/beMlAx6+vWIMGCabX3AwwmsFy/eh/oTSP
+         ZOCwu2HxZgqUYuarVdseF01+wZ3gsspNONYyIYU0ozRHHpANRtWMx2GCIFQfE1kZvu3K
+         liQOAMA3TohCQ/etFqO+y50eL0yOgrqLCFElciPnk0ug2uw/lP2laMCaBYZl8+1S4D1l
+         JFQQ9wM/KWxBULQhmzZO1VjSxAASjI90O1pMxXMRi1rSRf5CJAqpMfkS9WFmqAKoNZ7j
+         jN+YGjCVSQ4XIDWuPQ8OmnKk71C/0XVSX6GXXB2sIVaWBTRgl1K3iDRKsgnBOh6zTTsy
+         dFsQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nagashi.ma; s=ggle-ngsma; t=1796885362; x=1797490162; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gpwz8qqO1BYVqwXplQ9m48UwOJ70UxkWVEVCX8vwngY=;
+        b=CTxfQ9dv43WwzqtDW/AXnN/eXunL28JzzfYO21bcbzZFGzA5tMczS3Pwoxv0Hdy+gH
+         aNouCD+Q1rbL4BoeOuJyp94/5tyxfPMyelwSFVrRxVF2MEtN+GlibxhsNFf9PQFyPFBE
+         mHbaPzpTJ/c7IKXFeJuMYFzHF/nA9m5M6U+SJVfmQNuDMp4oVRp+7nb/Qqe73r1r0kVR
+         U+knpxHbx+Q64YE9w7jV6ZVUngy0zhA8X7aCObfOa2p+/w6WjTxQzlOHBOFKjIpypGze
+         0EuLdn2Jum6AWJkKF84lfCA0YtbsX78qPiHz+8gxucqrHa3hBs8zTex2IGp54mxbSZlc
+         rfog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796885362; x=1797490162;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gpwz8qqO1BYVqwXplQ9m48UwOJ70UxkWVEVCX8vwngY=;
+        b=TPfjnxtc+Ytd0WAffXKlaqZieQVvV+XD9BpnT3Jj9JUXCtBBJTxxFt1Ub5hVlfeyOZ
+         XbB/uEkXzJTbSXuX+mZ8t4vxa0H8Uh9iDligZpdoGvwyiqcHSgiFxHy3KdShlgGAMo7m
+         PAJYvwf/Jq5uL7bdd3u2fICmichFsSLSqkeEe2QV7yg2gwTofj9bfpFaFgJQi3GPrqez
+         MsVPj2fnUnzIbrv47MzBuwD1b/wasq1NbofJr/Vf93/0IwjPUDC7K+kgacRSUa9a/CFu
+         TSPwEBBUgrCNnACKKy4hJHXTtUCjaJb2rSYIf30V5FcZEZeYZrSZegioaZ2ghp3Fafaq
+         r9mQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgEhxWoIVM6fLU88UmJVkyd1Fg1eej1DVJmST7m9FBqHaQ3UIrJxDIMmYlUH8ClvCoV24qdyTwsIDXSlY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYWRj/a+n9BSPChWKPJO0ORpIDjFWgOlX6Kjt4DBR1WvWwtL/e
+	neNnb+NZCapbSCy9fKo2W7U7EXRIErMZASo1Vb6qGwXzW/0FwPor+PVd4AJdDEEtygfNo7hpvSs
+	gvizUTC13fmm4PQeSfixzjFqtoZwKpugGBx9o3jfz
+X-Gm-Gg: AZFdTZfa8zCyshRqy8of1hNqQp7TzuhhVhSzQ7HKsMYmlJ7KvtdChcwZy1avY9NEB4g
+	fqTXRTttq6sD5Drr5B+gD43f7tuironFn2g1pkhO/H7Z1cCCaDc97dLkMG8cq2r3BB7cvym4QVw
+	5X5w9aflXIvfBfA2tAfCGWESeAsLWRsrVD64l0hwe/P8Yk9z7S/mj5yFnHgApBAfXxoWkZkNnyn
+	G+D8/8cXtyy4YsmARLz0oQuUEAsYGX+DD9YHWRjq4k+aYcO6d1YeYI9UDDHQSV4t8KiSFJiA6Ei
+	ROlSMnl++mEIBk532pNNJLMlPTkOD6TdnTaB0AV787Gmk7dhRCXsh6aDrN2AJ2XmF/nU5cWDSqx
+	GrkCzXocEUfzRH3j+Pyxvau1fPNRUKPO1VKdo/caTFVy/9L9didFP19ulgMt6FamZbDn9zXEQis
+	2Rb5HKFlUQP4duMIhYuPHaTCfLPUrKcWIbfeJ+RpfkdWxpqt50UT3eGV0jkFWTfCOt0QIk30doZ
+	PE=
+X-Received: by 2002:a05:6402:2788:b0:6bb:db98:d973 with SMTP id
+ 4fb4d7f45d1cf-6be65e16e77mr3303822a12.22.1796885362343; Wed, 09 Dec 2026
+ 22:49:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,99 +105,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261209-ath10k-series-v1-send-v2-0-839018ad2a94@nagashi.ma>
+In-Reply-To: <20261209-ath10k-series-v1-send-v2-0-839018ad2a94@nagashi.ma>
+From: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>
+Date: Thu, 10 Dec 2026 15:48:54 +0900
+X-Gm-Features: Aa3M54q0cRUKWqdnLXaUVLRB23b513BojLrkzyx_rokIf29WbFiC2qQKLIqPHWo
+Message-ID: <CACB3TCJDp1N9ZV20go_2LpJmmJ9FHbGRgAPw-kixC3GrpCY6nQ@mail.gmail.com>
+Subject: Re: [PATCH ath-next v2 0/2] wifi: ath10k: WCN3990 station fixes for
+ failed connections
+To: Jeff Johnson <jjohnson@kernel.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+	James Prestwood <prestwoj@gmail.com>, "Conn O'Griofa" <connogriofa@gmail.com>, 
+	Tawheed Makhdoomi <_@tawheed.cc>, Michael Auer <mick@yoxcu.de>, Fabricio Akio <fabricioakio@gmail.com>, 
+	Orel Fichman <orelmz@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+In the cover letter I wrote:
+> v2 has not run on a device: it is rebased on current ath-next and only
+> build-tested.
 
-We encounter SCMI clock request timeouts during suspend-to-RAM resume
-on CIX Sky1 arm64 with a PL011 nbcon console at 115200 bps. The kernel
-is vendor Linux 6.18.50 with both of these upstream fixes backported,
-and the issue still reproduces:
+v2 has now run on a comma four (10 December). I saw no regression.
+The run did not reach patch 1's path, and it does not show patch 2's
+effect on the ~20 s hold. Details below.
 
-  d5d399efff65 printk/nbcon: Release nbcon consoles ownership in atomic flush after each emitted record
-  9bd18e1262c0 printk/nbcon: Restore IRQ in atomic flush after each emitted record
+Setup:
+- Kernel: vamOS LD-7.2 (7.2.0-vamos-7626c37), that is Linux v7.2
+  (8d3ae59288f1) plus the 29 patches in vamOS's kernel/patches. Three
+  of them touch ath10k: the MAC address, in-order rx A-MSDU and
+  SET_KEY wait patches named in the cover letter. On top, backported
+  to 7.2: ath-next 0517d60096ee, then v2 1/2 and 2/2, all three
+  without fuzz. CONFIG_ATH10K_DEBUG and CONFIG_ATH10K_DEBUGFS on,
+  debug_mask 0x12. v1 1/3 (PMF peer flag) is not in it.
+- For comparison, the released LD-7.2 kernel the same day: the same
+  base and patches, without 0517d60096ee, v2 and the debug options.
+- comma four (SDM845, WCN3990 hw1.0) with its own board data and its
+  own wlanmdsp (WLAN.HL.2.0.c10-00459), and the stock hw1.0
+  firmware-5.bin. Where noted, the same file with mfp-support (md5sum
+  7218bcced78fedb354472ea6c6510539), loaded by unbind/bind.
+- AP: WPA3 only (SAE, MFP required), 5 GHz (channel 44 when checked
+  earlier that day). The WPA2 runs used a WPA2-PSK network.
+- The v2 boot started with country JP. After the first unbind/bind the
+  global country was 98 ("iw reg set JP" did not change it). On the
+  released kernel that morning, WPA2 throughput was 239-256 Mbit/s
+  both with JP and with 98.
 
-The issue occurs with console suspension disabled and verbose PM logs:
+Results on v2:
+- Reconnect loop (connect, ping, disconnect), time for "nmcli con up"
+  to return: SAE 100 of 100, mean 4644 ms (1890-10420); WPA2 50 of
+  50, mean 1917 ms (750-4570).
+- Wrong SAE password (time until "nmcli con up" failed), and link
+  taken down for 1 s during authentication (time of the next
+  connect). One run each, v2 vs the released kernel:
+    stock firmware-5.bin:  25.82 vs 25.93 s;  6.12 vs 6.23 s
+    with mfp-support:      25.60 vs 25.37 s;  4.85 vs 4.85 s
+- WARNING, call trace, "firmware crashed", hw restart and invalid
+  msdu_id: all 0 after the loop. WARNING, call trace and "firmware
+  crashed" were also 0 at the earlier checks (after boot, after the
+  wrong-password and link-down runs).
+- 0517d60096ee: in all 180 disassociations, a "set param 45" (TXBF)
+  line came before WMI_VDEV_DOWN. One disconnect traced by hand: set
+  param 45 value 0x0, vdev down, vdev stop.
+- Patch 2: "down (never up)" was logged 10 times, with no "firmware
+  crashed" in the boot.
+- Patch 1: "skip down (not up)" was logged 0 times. That path runs
+  only when mac80211 replays the station state on a hardware restart
+  with a connection attempt pending. No restart happened.
 
-  echo N > /sys/module/printk/parameters/console_suspend
-  echo 1 > /sys/power/pm_debug_messages
-  echo 1 > /sys/power/pm_print_times
-  echo "7 7 7 7" > /proc/sys/kernel/printk
+What this does not show: the ~20 s Auth hold that patch 2 targets did
+not appear on this AP, on either kernel. The runs above set a cloned
+MAC, so NetworkManager re-creates the vdev on each connect; they are a
+regression check only. A test that keeps the vdev (connect,
+disconnect, start a reconnect, stop it after 6 s, then reconnect at
+once and time it) gave few valid runs, because the attempt meant to
+fail often connected: 3 of 8 on v2 (2.26-2.29 s) and 1 of 8 on the
+released kernel (2.31 s), none with a hold. On v2 "down (never up)"
+did not increase during this test. So I have no before/after numbers
+for patch 2 yet.
 
-The following snapshot is from 2026-11-26 16:16:03, running
-6.18.50-cix-build-generic #261125 (built November 25). An SCMI clock
-request on CPU5 timed out at 326 ms against its 300 ms limit:
-
-  Interrupted PC: __nbcon_atomic_flush_pending_con+0xc0/0x134
-  Saved SPSR: 0x61400009, saved I-bit=0 (IRQs enabled)
-  GPIO parent INTID404: ACTIVE, 317 ms since its recorded entry
-  SCMI response INTID395: enabled=1, pending=1, active=0, routed to CPU0
-  PM response ready at the snapshot: chfree=1, cherror=0
-
-Captured CPU0 per-CPU IRQ-stack unwind (ichain, dispatch to deepest
-frame; original frame indices, stack offsets and symbol offsets):
-
-  ichain[0] (+0x3fd0): call_on_irq_stack+0x30/0x48   <- entered via call_on_irq_stack(): fp links back to the task-stack switch frame
-  ichain[1] (+0x3fc0): gic_handle_irq+0x58/0x260
-  ichain[2] (+0x3fb0): generic_handle_domain_irq+0x1c/0x28
-  ichain[3] (+0x3f70): handle_irq_desc+0x40/0x58
-  ichain[4] (+0x3f60): cdns_gpio_irq_handler+0xa0/0x138
-  ichain[5] (+0x3f50): generic_handle_domain_irq+0x1c/0x28
-  ichain[6] (+0x3f20): handle_irq_desc+0x40/0x58
-  ichain[7] (+0x3f00): handle_level_irq+0x54/0x17c
-  ichain[8] (+0x3ee0): irq_can_handle_pm+0xa4/0xf0
-  ichain[9] (+0x3eb0): irq_pm_handle_wakeup+0x44/0x54
-  ichain[10] (+0x3e10): pm_system_irq_wakeup+0xe0/0xec
-  ichain[11] (+0x3de0): _printk+0x5c/0x84
-  ichain[12] (+0x3db0): vprintk+0x28/0x34
-  ichain[13] (+0x3d30): vprintk_default+0x38/0x44
-  ichain[14] (+0x3d20): vprintk_emit+0x1c8/0x2bc
-  ichain[15] (+0x3cc0): nbcon_atomic_flush_pending+0x20/0x2c
-  ichain[16] (+0x3c50): __nbcon_atomic_flush_pending+0x144/0x154
-  ichain[17] (+0x3be0): __nbcon_atomic_flush_pending_con+0xac/0x134
-  ichain[18] (+0x3b00): nbcon_emit_next_record+0xc8/0x29c
-  ichain[19] (+0x3a70): printk_get_next_message+0x218/0x224
-  ichain[20] (+0x3a40): record_print_text+0x64/0x1a4
-  ichain[21] (+0x39b0): info_print_prefix+0xc4/0xf0
-  ichain[22] (+0x3920): sprintf+0x60/0x88
-  ichain[23] (+0x38a0): vsnprintf+0x20c/0x59c
-
-At T0 the active chain was formatting a record in vsnprintf(). These
-UART output frames were only in the unordered raw stack scan (iraw),
-not the active ichain:
-
-  iraw[+0x3b88] pl011_console_write_atomic+0x84/0x174
-  iraw[+0x3b78] uart_console_write+0x50/0x6c
-
-This captured the IRQ handler inside printk record formatting, rather
-than in PL011's fr_busy wait loop.
-
-Thus the task was interrupted with IRQs enabled, consistent with the
-per-record IRQ restore fix. The wakeup IRQ then entered printk and
-atomic console flushing with IRQs disabled. Its handler had not finished
-at the timeout snapshot, leaving the SCMI response interrupt pending
-on the same CPU.
-
-During PM, console_suspend_all() sets console_irqwork_blocked even with
-no_console_suspend, so normal nbcon output falls back to atomic flushing.
-The IRQ-side pm_pr_dbg() can flush the existing console backlog, not
-just its own message. Restoring IRQ flags between records restores the
-IRQ-disabled state of this hardirq caller.
-
-Other CPUs also generate PM logs through async_resume_noirq(). With
-!ft.nbcon_offload, nbcon_atomic_flush_pending_con() can take goto again
-to flush newly appended records as well. At 115200 bps, 8N1, a roughly
-90-byte line takes about 8 ms on the wire; about 40 such lines already
-exceed 300 ms. Repeatedly picking up new records can extend this further.
-
-Code inspection shows the same relevant PM blocking, flush-selection
-and retry logic in current mainline: console_irqwork_blocked,
-printk_get_console_flush_type(), and nbcon_atomic_flush_pending_con().
-
-Is this normal-priority PM case already known? What is the recommended
-way to avoid draining the console backlog from hardirq callers while
-retaining no_console_suspend?
+I worked this out with Claude (AI), and AI helped me write the English.
+I did the device tests myself.
 
 Thanks,
-Jelly.Jia
+Shunsuke Nagashima
