@@ -1,47 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881060;
-	b=yHnY+BRXNCVgqBlS6MRbgY/55INhTZG1eMrYs06z1WHVSAcZObrKFvxbyau4AHJDyk+f
-	 eZ6q6ddihpm3xcD9PJIZoo1YRjkym4DIEL9fBbbAjXN6uQx64+oIgOQcSYbvwcdgFISbo
-	 xyuO9zOlxzVTTzkNk9o9mgU1rFHAbwNYnCd3Lb0sCWvjT0rIGcs2/nDeix15FAXGL+4Xl
-	 A7H32MJrrg/XY4wkCS46GBb8SshXizYUeq4DrrPyHhoKB0SMdazSZum7Sh/1JAKEsP4Lo
-	 JZpdxFP2uh/MzxM/crhCLWNLSfuZQ3kujIOyt8obeQYX1E5v6qd7EtHNudXzRGkqXTw==
+	t=1796881134;
+	b=DwyLlO0FJRSBe2mF1iz5vkKkq1L5WXF2U10yAcY6u57JrNivMrolKI5RXi9DwsBxTwAi
+	 NquWXsWXq2q5dhVLRbzZKo7ki9iQLX/7uuu+TopSca8dfiZaGh+hPCXsA6Un2OTPY5H6J
+	 HNHAA/KHBI3AfXnGwqBt2iB7PKkjdeOa1h3iqP7eV/i5WCiQ992ZjfMOy2yoaUaCdX84G
+	 WxwQIZdgpsL1i3N83eRfrDT2GCeJOJ0w2M9PQS86NRjKi8klKc2WoTU8kpN59pGNyO6kS
+	 J9P15esN1ZVu3PAoNlHUJpu2veDRok7uoIoB8tlQHv4TyiNW0KRYqnK8aqyUEIUtW3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881060;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9ProfJQIDV+pyZB7D4hD40LXna7X36p194FvMaAP2FE=;
-	b=Cw8IdQB7PswkkUlPK6fAsBb9he3eEkTN+V+Epp3IpTsYHqiaTHX/O706YPpS4SmD9YgD
-	 Z7YwFqBeqkrg835Pe6ajjQM9SJUIdMIpVVC6CNmaieT+6mVo5cTsGTWJdI5TSITITFTxd
-	 ZFq+0MDcZXu5DlUgrFCOnoEP1j7Fui/sZmgHdYXVu+mGcRYHCrRJVW8swZ+BwbMsjoUdR
-	 BJNJJizvGpn0X8avfqxMopVPc9MfSzM1e6JepCbopiVV/liaF4Jjm3ByG/BaDLS0b7ugj
-	 rLxkcok/jVpgIXNbzKa9ujrez9EGCYl+JVOBWYo45v5Y1HciFhykg8CVJM96dUNuj/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881134;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aWwBpFA3KfPPWL8DaN/lgpN/Tcljfu0/35FrLviZ73g=;
+	b=pmeRnT4NcJe2/HE8u9wF2ZT8p56iZUU3EyYTjhaBpc0FMEllLLx74WOly+t2mFMIE/6s
+	 sPixP9CaDezftHvmJtTICrOn9XzYC68XcwJMHIdtSXFwLhRYpr9jZ89rvIhAdMe9EZmEQ
+	 yhFhilSuvacG5REqUXaGSvU980054MC/2YY+BE5TPQ0I/90AFoPF2yN3/DAIaDm0FvNe3
+	 OXfGN8VwXH4bRg7HQiwmqwSUdmyN+V31X9XXYhlgEYS6tn+uvyFu/NnI6cZh6K3UwGwxv
+	 fBmfDPUmKZ/A2Mbo0eznrOlcWXjQBZcAL1Pdkpdagcz9T/VQQ6Uu4seXeM1i/YreuGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCzXuZfj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=fNIqreew;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CtjFBOYG;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085D6606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:37:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270D0606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCzXuZfj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9531A1F0092B;
-	Thu, 10 Dec 2026 05:37:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796881059;
-	bh=9ProfJQIDV+pyZB7D4hD40LXna7X36p194FvMaAP2FE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jCzXuZfjU3eBe/rq7lT7vsYElsJRfv5qcb9k6A0OzD+ucmB1G1VlvIedU9Aw9+93B
-	 a0EoCUd5qZ9wZq1ggEGWISyIwJr6LemF/hiuXY/r4yZhPkEejIemKFtiE6Wv2e3Xk4
-	 m8KaC6XRqBrk/ZT3nQICHIOOjcwrCFJVgislun1nATU/cfpDpeeuN91UbUhvYhvCIt
-	 lQ4kCeV/XnCNOqGRCrb/BaEA8cF+TTyoUEdVFRGYaobNTJYmqiq28fQLWvG0CdlyfA
-	 4D3LO9sNITtiRoL3jrBFI1mZO3i5PDLXyBt+V4HOaQHa4J/1Ez3X0Jv/SDIMbupxtj
-	 q4USLU4YlhYtQ==
-Message-ID: <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
-Date: Wed, 9 Dec 2026 23:37:36 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=fNIqreew;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CtjFBOYG
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 573BBEC041C
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:38:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Thu, 10 Dec 2026 00:38:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796881133;
+	 x=1796967533; bh=aWwBpFA3KfPPWL8DaN/lgpN/Tcljfu0/35FrLviZ73g=; b=
+	fNIqreewkQxusK3hPFUAozHxy47SrXBHxXHlHKT7+2HxGz/weYvAriv0GdyCue1l
+	SDyeIzz2xmDH9TRGaJ02I+8LpUYn2ozuEGr8OXaIciP2MnkCUxc9ETj+GiD4HTY6
+	4zNTE3GsdNFskN9nHEcp2VSnNeWZRaNpF/fjtE/ehvL0fEXxcH6gsWLsD7bfVI0M
+	xXPPP85w61KLIamz8xk2sdMfHlLViSfvhHgTHRundRgg1YkW4BB8qRqtctyGoHnN
+	PU+fnU3xetzpttXL3lhiqVqk9gZBw2Yo+PSNSLjpMdQ8qLHTYS8iAROAdp4O8S2Q
+	YWTe+UyLzMAvifD3pzmSVQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796881133; x=
+	1796967533; bh=aWwBpFA3KfPPWL8DaN/lgpN/Tcljfu0/35FrLviZ73g=; b=C
+	tjFBOYGJhwBJJ2JVwiw2NV1MBDITs0bh+QUqXIG+JgNkzI2Tkhp+qema7IPDgvBN
+	oPqwpYz7f5vtXEtfRifgTwCuTs/Z3dHRaktC8YZClgC/fdyYng4qU4FhnbNtYxsj
+	o5tafVnipIiHFBo+lK0mnBJX4dIhzJ28VXWpQgwpynBjsLUxfJEHi/IKj7h93WZB
+	5A/fVhFeN8Jm3yK4tLtrV8111ZjF74ex+YZMJjBQS1xksAnVEo0xy77oEqmNjGff
+	jbkR/r4BHwzkJyJCZic1S6Cgv3h0AB4YfGUC1xKeCWwhF4d/WaDjrMYplwqq7n/+
+	WOb9o2WPGCIMmt11DV1Ug==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796881133; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:G6PsbqpvtSLy7H6WSqaLlwFWAGgvFYCKInKJKjF/utTLDxo
+	VMr3v4eQI85u15Lg7URysxmmZkP994WsS21XDJmAWx2f0p3dnQ/RQafy2HTOQlD3
+	GDSPrT8PiqEK20a9hhBwHxmuPumVQOCwzLO+jqcbGJ7v+BtZ7/P5raq9fyohk3/K
+	2ewGhgA7axPGXRA+VgagTc0IlTTwcj4JXGu9WFtAIRHO15ZdhWxvjfsafo/EljiI
+	O3701x2f6B/lDT52z1Gox6yh9srtYRN/2EoqNC9w8EXp7phKqEHQXunU2kQuQC7Q
+	Qul9udAWn3go1z5AtY/YvanZW2JcUxmG71BJ2ZA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ltLsfX/6GesbCb7NfMMN38RvpYrzGgx3b14C02LWsFA=:geTz++Aei1YHOgigCN3WLwz5ft2rvk9a0jDbz/ab/+0=;
+X-ME-Sender: <xms:7Doaa1xqtPbAHBrOU6KBDsBgKHynLufNDn5tcyEkLPh6h4UesXG3-Q>
+    <xme:7Doaa8xIJ68MrZ07pMQ4YYmXLCavrnZOhc87QWkeGGK0twNZk_G1uoohU5raV8QX-
+    8M5S4qEj0I7fl-4HRGLdeXEa81-tAhQJ22Hk9SwyEQbjhwo-PhJ7ll9>
+X-ME-Received: <xmr:7Doaa1Zd1WyE2dSe0yc9-Pcdvk5g37WgpW7TiDIYIyE4M6xI1qmQg7dY2eff4nN2kaGd0MkZyEs3EJa3lZf76rC0>
+X-ME-Proxy-Cause: dmFkZTEu0zPn5rZi6iUr7ewIvvwCTT2nlucBnWHxokLAh3UoxSd1wtOBriLBwR7z0w9dJG
+    qMDn8RLrg7O25ahvDHP6Iz8i01Q2A5+7mlbARP7moFpPEz2QeKbpSOnwF62DKw3SxaehHN
+    rUm36KrQt7hHgivSd58bvHuhxJvGF9B64I65SPi98nOFC+MtvVkd5Q+neh3M2ccIkerH/K
+    /lIPtQ8JmbHyNJAlg3z5VqshDvSoVTCYjRSiLlKF/tmXHIGL/aeMnqCHdGVOjqtZetuMlL
+    67CH+xyV2rtb5HY3QeNqUrlZQl7ABST8h3bhGxRhSrYA0D+/ijpvgCp3ihr1P0U0pXg6C2
+    z+dox8E7wvJbyOE0dWOf6fLIIjFMvsItv4UrwL/8GQbOsnxqd8Ioth+rlPRr4weEf8ruNO
+    dgf+vYOjQ7DD8wvPyPYkxNhefWMzJ/rG6Bbmzp4o+H5p07uikajTHp6AgTIYWCrW1AxaWp
+    r30rIQmRNbPczhc4KmddzwLZ3qKKTqmtJsWKt9GHE2B9K1/Qp4bY33Hl8Ouv9teKm/RtBS
+    lVVGULbhfdWfJh06zBXROyfRbzPMm11zJdbmDNNkfr5P/Nh0NwDblXG5Vl9aHBm3W9ChF0
+    GZAiBrAMX3osyDj8siFZnTyOIz6KprdVZCiTwxg6ZLHjf1KpNk0xgiok4L1g
+X-ME-Proxy: <xmx:7Doaa1kLrfepqACkphvF9Ogisc7HSb1zzoj-4MrCynp8lKMob7xJkQ>
+    <xmx:7DoaayGsmY7NuwZmkAIcChF6WjVf3uXTIwcG5yU9HS0caAGhJIajMg>
+    <xmx:7Doaa0hDo1HiFp9ybpbLLtXLPcjAypFED3eKIihHA6iMXiGx-DxyYw>
+    <xmx:7Doaa8k_Ecz7LSUyF8JR8mHhXrkjRyZJBfOtIMrwiBzq5E35q-q_0g>
+    <xmx:7Toaa4lNsefqv3xYGQZxPfsbh9LOH1tlPbOnqvA99frCPcQ8hNaJCRn1>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 00:38:46 -0500 (EST)
+Date: Thu, 10 Dec 2026 14:38:43 +0900 (JST)
+Message-Id: <20261210.143843.900962606479825664.tomo@flapping.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: engineer.jjhama@gmail.com, fujita.tomonori@gmail.com,
+ tmgross@umich.edu, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v5 1/2] rust: net: phy: take &self in methods
+ that do not need phy_device->lock
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <179683164663.3148.12229908057690348687@kernel.org>
+References: <20261207-exp-phy-rs-maybelocked-v5-1-d4aca7b67e1f@gmail.com>
+	<179683164663.3148.12229908057690348687@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,183 +133,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-To: "Lazar, Lijo" <lijo.lazar@amd.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
- <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
+On Wed, 09 Dec 2026 15:54:06 +0000
+netdev-bot+sashiko@kernel.org wrote:
 
+>>      /// Reads a PHY register.
+>> -    // This function reads a hardware register and updates the stats so takes `&mut self`.
+>> -    pub fn read<R: reg::Register>(&mut self, reg: R) -> Result<u16> {
+>> +    // The MDIO bus lock serializes the access, so this takes `&self`.
+>> +    pub fn read<R: reg::Register>(&self, reg: R) -> Result<u16> {
+>>          reg.read(self)
+>>      }
+>>  
+>>      /// Writes a PHY register.
+>> -    pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
+>> +    pub fn write<R: reg::Register>(&self, reg: R, val: u16) -> Result {
+>>          reg.write(self, val)
+>>      }
+>>  
+>>      /// Reads a paged register.
+>>      pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
+>>          let phydev = self.0.get();
+>> -        // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+>> -        // So it's just an FFI call.
+>> +        // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
+>> +        // `phy_driver`, by the type invariant of `Self`.
+>>          let ret = unsafe { bindings::phy_read_paged(phydev, page.into(), regnum.into()) };
+>>  
+>>          to_result(ret).map(|()| ret as u16)
+> 
+> [Severity: High]
+> Is the MDIO bus lock really enough here for C45 registers?
 
-On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> 
-> 
-> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
->> Userspace has no generic way to tell whether a DRM device is a
->> discrete or an integrated GPU.  A sysfs file can be read directly by
->> scripts and udev rules, while an IOCTL needs a program to open the
->> device and issue it.
->>
->> Add a gpu_type enum to struct drm_device that drivers can set before
->> registering the device, and expose it as a read-only gpu_type file on
->> the card and render nodes.  It reads "integrated" or "discrete".
->>
->> The file is only present when a driver sets the type, so a driver that
->> has not been converted does not report a wrong answer.
->>
->> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
->> ---
->>   Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
->>   drivers/gpu/drm/drm_sysfs.c               | 38 +++++++++++++++++++++ 
->> ++++++++++
->>   include/drm/drm_device.h                  | 25 ++++++++++++++++++++
->>   3 files changed, 72 insertions(+)
->>
->> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/ 
->> Documentation/ABI/testing/sysfs-class-drm
->> index d23fed5e29a74..fc28b32357293 100644
->> --- a/Documentation/ABI/testing/sysfs-class-drm
->> +++ b/Documentation/ABI/testing/sysfs-class-drm
->> @@ -6,3 +6,12 @@ Description:
->>           used to display the boot sequence.  If a display connected to
->>           the device was used to display the boot sequence the file will
->>           be present and contain "1".
->> +
->> +What:        /sys/class/drm/.../gpu_type
-> 
-> Can this be made as a generic dev_type?
-> 
-> Thanks,
-> Lijo
-> 
+[...]
 
-Yeah of course.  Where are you going with this?  I wonder is the enum 
-sufficient enough when making this generic?
+> Could C45 access stay on &mut self, for example by keeping only the
+> C22 path available from a &Device? Or is there something that keeps
+> phydev->drv stable during match_phy_device() that I am missing?
 
->> +Date:        December 2026
->> +Contact:    Linux DRI developers <dri-devel@vger.kernel.org>
->> +Description:
->> +        This file indicates whether the device is an integrated or a
->> +        discrete GPU.  It contains "integrated" or "discrete".  The
->> +        file is not present if the driver does not report the GPU
->> +        type.
->> diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
->> index 7b16d32b6ff65..5307c251981ba 100644
->> --- a/drivers/gpu/drm/drm_sysfs.c
->> +++ b/drivers/gpu/drm/drm_sysfs.c
->> @@ -543,8 +543,46 @@ static const struct attribute_group 
->> display_attr_group = {
->>       .is_visible = boot_display_visible,
->>   };
->> +static ssize_t gpu_type_show(struct device *dev, struct 
->> device_attribute *attr,
->> +                 char *buf)
->> +{
->> +    struct drm_minor *minor = dev_get_drvdata(dev);
->> +
->> +    switch (minor->dev->gpu_type) {
->> +    case DRM_GPU_INTEGRATED:
->> +        return sysfs_emit(buf, "integrated\n");
->> +    case DRM_GPU_DISCRETE:
->> +        return sysfs_emit(buf, "discrete\n");
->> +    default:
->> +        return -ENODEV;
->> +    }
->> +}
->> +static DEVICE_ATTR_RO(gpu_type);
->> +
->> +static struct attribute *gpu_type_attrs[] = {
->> +    &dev_attr_gpu_type.attr,
->> +    NULL
->> +};
->> +
->> +static umode_t gpu_type_visible(struct kobject *kobj, struct 
->> attribute *a,
->> +                int n)
->> +{
->> +    struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
->> +
->> +    if (minor->dev->gpu_type == DRM_GPU_UNKNOWN)
->> +        return 0;
->> +
->> +    return a->mode;
->> +}
->> +
->> +static const struct attribute_group gpu_type_attr_group = {
->> +    .attrs = gpu_type_attrs,
->> +    .is_visible = gpu_type_visible,
->> +};
->> +
->>   static const struct attribute_group *card_dev_groups[] = {
->>       &display_attr_group,
->> +    &gpu_type_attr_group,
->>       NULL
->>   };
->> diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
->> index 75f030d027ee4..bae2acfd51d4f 100644
->> --- a/include/drm/drm_device.h
->> +++ b/include/drm/drm_device.h
->> @@ -67,6 +67,21 @@ enum switch_power_state {
->>       DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
->>   };
->> +/**
->> + * enum drm_gpu_type - kind of GPU a &drm_device drives
->> + */
->> +enum drm_gpu_type {
->> +    /** @DRM_GPU_UNKNOWN: The driver does not report the GPU type. */
->> +    DRM_GPU_UNKNOWN = 0,
->> +    /**
->> +     * @DRM_GPU_INTEGRATED: An integrated GPU, for example an APU or SoC
->> +     * GPU sharing system memory.
->> +     */
->> +    DRM_GPU_INTEGRATED,
->> +    /** @DRM_GPU_DISCRETE: A discrete GPU. */
->> +    DRM_GPU_DISCRETE,
->> +};
->> +
->>   /**
->>    * struct drm_device - DRM device structure
->>    *
->> @@ -105,6 +120,16 @@ struct drm_device {
->>        */
->>       struct device *dma_dev;
->> +    /**
->> +     * @gpu_type:
->> +     *
->> +     * Whether the device is a discrete or an integrated GPU. Drivers 
->> that
->> +     * know should set this before calling drm_dev_register(). It is
->> +     * exposed to userspace through the "gpu_type" sysfs attribute, 
->> which
->> +     * is hidden while this is %DRM_GPU_UNKNOWN.
->> +     */
->> +    enum drm_gpu_type gpu_type;
->> +
->>       /**
->>        * @managed:
->>        *
->>
-> 
+Right, I missed that C45 access uses phydev->drv. Let's change read()
+and write() back to &mut self. No in-tree Rust driver implements
+match_phy_device(), so nothing breaks.
 
+After this series is merged, I'll add methods that match_phy_device()
+can use, together with the MDIO bus lock accessors.
