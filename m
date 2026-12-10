@@ -1,47 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891070;
-	b=k0XnLWbq57rSjtGx89pwPZu6SdtXNVEkecc+4dfPtOCosoj8JQaMALQH2SuiagRWHRzX
-	 KRcXCQkML7m7RrL+YI31CJd0SGgFRhLLpP09oRSlsEg0oRFxC0VaCHYeAKk+ZU5n+tBam
-	 wTaQAqyYOuFNOZui2jvfSr8dQMcm7i4rYdzldD2sYXqrnktkRBa9i9WIss6sB48D5Jk8Q
-	 tDQ3xmE9DkXWadxdYldTPqbqO/ER3M9F9hB/ZED7edl0xMFmFedgVH9COlXdUcIwXioyY
-	 ZoCRnYTgL5gnz/1sa3N0iJEyPwhlwv1+gmjxmna/ruDtDKP7PWVeWpwspUAEm2k8Q2w==
+	t=1796891132;
+	b=yLufjk63aE2JCVIt2aKezc/g6jdMIfi2k+DgLO49mpaaqQ779EUdypvEM+75xtt0RPph
+	 DWTfsn6ip/JxrCFD5LRRCrWRes/2RB5lJgZtkILy5PegNQTZG7+cCz058m1hCGi8U3Isi
+	 PvglAarVEA2pcYmLeA7cth1IVSAe6udRVLof3E0K6jaye/bqSDzKPvPXMGwbvZRWhuld9
+	 fhlcl7FHLPa8khKCwSNDDe57e7YpG8DURv+UcuxtSRClubN2I0or+mqrdtkbnKBHbod+G
+	 cM3pDpwuBgxyl95jf+c4kl86qzm47zOSVQ5szMEm7xytHWu9QVdKnk0KA3p2e52YqyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891070;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=sC2BFCSxmfGUVSwEs+q+sVJiVr94Yg01QAkePfhP9M8=;
-	b=uK27GISv3ref9NBHoPVph1A+yubOBIhnxdCzzrTu34tnBLc3NHdQaUS5pLJLhD7ETyky
-	 K/B7+496thzMpcC12dmUrKATesl6nfK8Ryo+1qok0LIcvsPGa0rNcrqbhsB1FJMj1sU/f
-	 59aNHu3XJmT4sAHbgLfblrr1dg47EbBazVvvyXpaS/CgKWoUVFYwTnTAdFhYap3+EDOEC
-	 op0mABeJT1PA1r/H8zRAAMnMGBS6iF1nsFGKdfa5WwwP7tjSWAKIr0UOjdoAnb05rl3lu
-	 M20kjD4Rz0BMusmwnDxf5kvaLwy5t8as+M92/KdnPepqr9evQpOmJk6b3sfLDQzMSrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891132;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aOI8I7d7WWZogFWUOyVoKrmAmioxs/w/tbmju7P5bFU=;
+	b=l8FDqmVKdYO16aUBdPUBKuiVOJCZ/fALit2oOJuUTvBNpAgKXsJMKyZaOc/CuNEUEgIZ
+	 KIdwsF8NtgJCQlyEqUu6gy5u+jcLUobcixggww/fxs4Se7fYA0AGQeoMzAy16TVE/Uepl
+	 1pTGKttphnxaxtMfOCfaNVFqdHImbczzZIATAPFvcUJ0+gsRzUyH4su9J8T5xHk883oFg
+	 b4ySgPktyq7e/g/1iPvsuJgpZtQCOfvQ32tRsAJJG5EdKLkECDh2trjGVDsqIQL8S32QA
+	 g89PWjasJgcm6fcvbM5DCGuRHgBzxQLvwgmLHhi/QU0WH7TZqSxZTkFQzJBelNy5ZlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLKcO8M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=SCU5GI0l;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=XPRIfseC;
+	arc=none smtp.remote-ip=104.30.0.68
+Received: from a-gi.cloudflare-email.net (a-gi.cloudflare-email.net [104.30.0.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC793606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:24:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F77F606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:25:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F77F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLKcO8M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38CC01F00936;
-	Thu, 10 Dec 2026 08:24:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891070;
-	bh=sC2BFCSxmfGUVSwEs+q+sVJiVr94Yg01QAkePfhP9M8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PQLKcO8M5WIJvzZhF7TvaaW7Ig7mTJ3mdxjMRD1QqbTM8woJApsLInuM2HfUb0unZ
-	 AHmkXX5SQMYw/qQhAGvSaa1CmtV5jLsQwH1ffz+shKoWznTbXCUiOe/KOEAuK/ixc6
-	 gmRpenDWsOT/GYSD8WPGzLoVJl1DLP1rJQ+AP9BxtspmnjuyRQo/yWm6yrX5TKL2J7
-	 jnGHtU5eYFodPbNd1yrQiQgUuA3KWH0DJzgAGUNytlaALj0ptSy0Pdba9BHAhSjLYV
-	 Lq5xeSC2hrF3mxJ3vMa+NqJ6Qk9afiOb6YTh9f+q6LgH7LTtk/B/pq0m+Bc2nKI1q3
-	 03pzMa2Pf01xw==
-Message-ID: <89f7aebb-c017-4589-b5a0-683bb61bcf21@kernel.org>
-Date: Thu, 10 Dec 2026 09:24:26 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=SCU5GI0l;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=XPRIfseC
+DKIM2-Signature: i=1; m=1; t=1796891131; d=talkjune.com; mf=PGIxYXVqNW1r
+	bHc0ZjZ1d2lqeHhveWtiNGk2c3l4emg0MnZqeHBmeTd3bG1teGFmYzdlZ2FAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:chZaZSj470FwINyitD96J1t6zw6kKM4kRLDAgvnKnmtOpzXPQvYt
+	Q1RmM34cJNaRerwjpR61sLjBQDMvP3YcYDsVyKFXgTohZrtyUmlMXVcpaui+pGQt5jNn85oj
+	TFiMLzhAJzEwcg70/8JzzFDLQEuL4ze7+esgy+ZO1zL4JZFQ1VmBJhypAiEEZ2ghUwenYxJQ
+	DmEI05LRAKSn9hTsuE3Oz1qJB4gV9DHr+4GgzDc4y2KaU6eq6l3SABonue47Pi6Wwy3FSL6q
+	PBoSp33KoFNF7pwOqQ9zgl9pQnZBQHUGarU/M9GMOrZZiBtLrpZlJzwIDfdxNTEXdHNnB0Yq
+	yA==;
+Message-Instance: m=1; h=sha256:+ao0GffV5cQhP+waOOHv70upFn/2WFjJeXPw0M9p
+	3ak=:b4s3A9HscJUvADXVDlvdc7lKDtNttekoIw3DNL67x0A=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796891131; x=1797495931; bh=
+	aOI8I7d7WWZogFWUOyVoKrmAmioxs/w/tbmju7P5bFU=; b=SCU5GI0l1DpJvQOnn0KOOdwHxRA
+	hCqIlHAl8bRByi/6BowQclqHxPS+aei8X+KFNBTuArxZxzzh3Nwos/d3TBUHgKHG6bJ7NenFnUS
+	RbCn/U3yolLwJr6nF/gxc50Iat2zqGMC7ebjwe6y75qDTRKeVLA3piU7Yvt3B3oVtl5KYbtRCN/
+	EX5b0cAFwOYx4nDRhI0ygdBNBu1x9WIw95+Cp1iAk+Birp3fiqGaI1G6bvILgeMgHjSR4YE6l/6
+	IFXVwt8rKIUHO15iDKeVr/7Lg1kAOiuNnR1o2DXAmVV0FPERo2peVEF5UssepMFhOYJCBTWYtND
+	qO+gVAZLYNy9Pug==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796891131; x=1797495931; bh=
+	aOI8I7d7WWZogFWUOyVoKrmAmioxs/w/tbmju7P5bFU=; b=XPRIfseCVOypdzrjufNAQAl3Nzb
+	v2HcrQbNWOjMb0+4dOUOwIll1pbHbFOKPjAWFTV41jFkAQMxIrl5CojnWZt2JHfiwHPoUACFqIz
+	P3qj3EMGBDzwds/5AmBiFpxv3cxUC11BWe/YZLFWLHsDtnuFGcWVwqWVgTMp2J9fKjKU1xhNGlv
+	iF88O3GHpAMks5oum5j6i5vm/grbxO7LN5+cm257uzi8j6Kj8SWQoDiT60KdItLbHLo2HgzgUbX
+	rgwu+V6Kl+6w+JCJbGlUou23fzBszFT6cspesSxzm8Wk8WILdqPhLl8w8/5iHD+RCt39R3zPL1c
+	fG7LK874X4Y72ng==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <9amR82Q1xrR7ue3P1hWTw28SxwSuowMS6Ke7@talkjune.com>
+Date: Thu, 10 Dec 2026 08:25:28 +0000
+Subject: [PATCH v2 2/4] RDMA/rtrs-srv: check that an I/O request header fits
+ in its chunk
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
+References: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,169 +88,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
- get_from_any_partial()
-To: "Harry Yoo (Meta)" <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexei Starovoitov <ast@kernel.org>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/8/26 23:36, Harry Yoo (Meta) wrote:
-> kmalloc_nolock() allocations may acquire a spinlock (callback_lock)
-> when checking whether a NUMA node is allowed in the cpuset:
-> 
->   kmalloc_nolock()
->   -> ___slab_alloc()
->   -> get_from_any_partial()
->   -> cpuset_zone_allowed()
->   -> cpuset_current_node_allowed()
->   -> spin_lock_irqsave(&callback_lock, flags)
-> 
-> Calling kmalloc_nolock() in the critical section protected by
-> callback_lock produces a lockdep warning:
-> 
->   WARNING: possible recursive locking detected
->   bash/125 is trying to acquire lock:
->   (callback_lock){....}-{3:3}, at: cpuset_current_node_allowed+0x8b/0x1c0
-> 
->   but task is already holding lock:
->   (callback_lock){....}-{3:3}, at: arch_rethook_trampoline+0x0/0x60
->   [...]
->   Call Trace:
->    _raw_spin_lock_irqsave+0x3f/0x70
->    cpuset_current_node_allowed+0x8b/0x1c0
->    ___slab_alloc+0x334/0x750
-> 
-> Fix this by not calling cpuset_zone_allowed() in get_from_any_partial()
-> when spinning is not allowed. kmalloc_nolock() is mostly called by BPF
-> and it does not have much to do with the task like interrupt handlers.
-> 
-> While at it, restructure the loop to avoid complicating the if
-> condition further.
-> 
-> kmalloc_nolock() can now take partial slabs from nodes outside the
-> cpuset of the current task.
-> 
-> Link: https://lore.kernel.org/linux-mm/aw7BfOwVJ0ghUIHT@minisforum
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/bug/linux-8c5a158f-912b-470d-aec0-8abe8a5d329d
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+rtrs_srv_rdma_done() takes the offset of an I/O request header in the
+chunk from the immediate data sent by the client and only checks it
+against the chunk size:
 
-Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+	if (msg_id >=3D srv->queue_depth || off >=3D max_chunk_size)
 
-> ---
->  mm/slub.c | 37 ++++++++++++++++++++-----------------
->  1 file changed, 20 insertions(+), 17 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index c0068a7e4739..300c5053241a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4075,26 +4075,29 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
->  		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
-> +			void *object;
->  
->  			n = get_node(s, zone_to_nid(zone));
-> +			if (!n)
-> +				continue;
->  
-> -			if (n && cpuset_zone_allowed(zone, gfp_flags) &&
-> -					n->nr_partial > s->min_partial) {
-> -
-> -				void *object = get_from_partial_node(s, n,
-> -								gfp_flags, ac);
-> -
-> -				if (object) {
-> -					/*
-> -					 * Don't check read_mems_allowed_retry()
-> -					 * here - if mems_allowed was updated in
-> -					 * parallel, that was a harmless race
-> -					 * between allocation and the cpuset
-> -					 * update
-> -					 */
-> -					return object;
-> -				}
-> -			}
-> +			/* Avoid acquiring callback_lock in kmalloc_nolock() */
-> +			if (allow_spin && !cpuset_zone_allowed(zone, gfp_flags))
-> +				continue;
-> +
-> +			if (n->nr_partial <= s->min_partial)
-> +				continue;
-> +
-> +			object = get_from_partial_node(s, n, gfp_flags, ac);
-> +			if (object)
-> +				/*
-> +				 * Don't check read_mems_allowed_retry()
-> +				 * here - if mems_allowed was updated in
-> +				 * parallel, that was a harmless race
-> +				 * between allocation and the cpuset
-> +				 * update.
-> +				 */
-> +				return object;
->  		}
->  	} while (allow_spin && read_mems_allowed_retry(cpuset_mems_cookie));
->  #endif	/* CONFIG_NUMA */
-> 
-> ---
-> base-commit: 57b34986b6968a1c8b76361e83f4586dbe586b18
-> change-id: 20261208-cpuset-nolock-fix-0e8795cccaaf
-> 
-> Best regards,
-> --  
-> Cheers,
-> Harry / Hyeonggon
-> 
+so the header may start in the last byte of the chunk. From there
+process_io_req() reads the 2-byte message type, process_write() the
+4-byte struct rtrs_msg_rdma_write and process_read() the 8-byte struct
+rtrs_msg_rdma_read, and for a READ with one descriptor process_read()
+copies the 16-byte desc[0] behind it. All of these reads can run past
+the end of srv->chunks[msg_id] into the page that follows it, and a
+descriptor read from there supplies the remote address, rkey and length
+of the RDMA write, or the rkey of the SEND_WITH_INV, that the server
+sends back to the client.
+
+Check that the message type fits at the offset in rtrs_srv_rdma_done(),
+that the header of that type fits in process_io_req(), and that the
+descriptor of a READ fits in process_read(), each before anything of it
+is read. A request that fails a check closes the path: with
+always_invalidate the MR of the chunk is already invalidated by the time
+process_read() runs, so no answer would follow.
+
+A KUnit test with a stand-in ib_device (x86_64, KASAN, the page after
+the chunk poisoned, hence "use-after-free") sends a request whose type
+starts in the last byte of the chunk (the kt_* frames are the test's):
+
+  BUG: KASAN: use-after-free in process_io_req+0xc8/0x830
+  Read of size 2 at addr ffff88800261ffff by task kunit_try_catch/46
+
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x3f/0x50
+   print_report+0xcd/0x620
+   kasan_report+0xd9/0x110
+   process_io_req+0xc8/0x830
+   kt_post_send+0x287/0x2f0
+   rtrs_srv_rdma_done+0x2a8/0x650
+   kt_send_io_req.constprop.0+0xbe/0x140
+   kt_hdr_tail_kasan+0x18c/0x280
+   kunit_try_run_case+0x129/0x290
+   kunit_generic_run_threadfn_adapter+0x3e/0x60
+   kthread+0x1a5/0x1f0
+   ret_from_fork+0x264/0x3a0
+   ret_from_fork_asm+0x19/0x30
+   </TASK>
+
+With the header of a READ 8 bytes before the end of the chunk, the
+RDMA write the server posts goes to remote address 0xffff888012345678
+with rkey 0xdeadbeef, values the test had put in the next page. With this
+patch both requests are rejected and the path is closed.
+
+Not tested on RDMA hardware or with rxe, and only on x86_64.
+
+Sashiko's AI reviews of two earlier rtrs-srv patches had already
+pointed out that nothing checks that the header fits in the chunk:
+
+Link: https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers=
+.camp
+Link: https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1=
+-1-942e6414150a@gmail.com
+
+Found and written with an LLM coding assistant.
+
+Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
+p/rtrs/rtrs-srv.c
+index b38f88879..100db932e 100644
+--- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
+@@ -1064,6 +1064,12 @@ static void process_read(struct rtrs_srv_con *con,
+ 			    "Processing read request failed, invalid message\n");
+ 		return;
+ 	}
++	if (struct_size(msg, desc, sg_cnt) > max_chunk_size - off) {
++		rtrs_err_rl(s,
++			    "Processing read request failed, descriptor does not fit in the chu=
+nk\n");
++		close_path(srv_path);
++		return;
++	}
+ 	if (sg_cnt)
+ 		desc =3D msg->desc[0];
+ 	usr_len =3D le16_to_cpu(msg->usr_len);
+@@ -1177,9 +1183,13 @@ static void process_io_req(struct rtrs_srv_con *con,=
+ void *msg,
+=20
+ 	switch (type) {
+ 	case RTRS_MSG_WRITE:
++		if (max_chunk_size - off < sizeof(struct rtrs_msg_rdma_write))
++			goto err_size;
+ 		process_write(con, msg, id, off);
+ 		break;
+ 	case RTRS_MSG_READ:
++		if (max_chunk_size - off < sizeof(struct rtrs_msg_rdma_read))
++			goto err_size;
+ 		process_read(con, msg, id, off);
+ 		break;
+ 	default:
+@@ -1191,6 +1201,10 @@ static void process_io_req(struct rtrs_srv_con *con,=
+ void *msg,
+=20
+ 	return;
+=20
++err_size:
++	rtrs_err(s,
++		 "Processing I/O request failed, message type 0x%02x does not fit at off=
+set %u\n",
++		 type, off);
+ err:
+ 	close_path(srv_path);
+ }
+@@ -1298,7 +1312,8 @@ static void rtrs_srv_rdma_done(struct ib_cq *cq, stru=
+ct ib_wc *wc)
+=20
+ 			msg_id =3D imm_payload >> srv_path->mem_bits;
+ 			off =3D imm_payload & ((1 << srv_path->mem_bits) - 1);
+-			if (msg_id >=3D srv->queue_depth || off >=3D max_chunk_size) {
++			if (msg_id >=3D srv->queue_depth ||
++			    off > max_chunk_size - sizeof(struct rtrs_msg_rdma_hdr)) {
+ 				rtrs_err(s, "Wrong msg_id %u, off %u\n",
+ 					  msg_id, off);
+ 				close_path(srv_path);
+--=20
+2.53.0
+
 
