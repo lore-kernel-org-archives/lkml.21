@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922464;
-	b=Vu0nZWGyALUdQdCoqgWn8mTRd6TA01vFap8Ok1ZJxpbhMs2782Ajy+wH0hX5WcyxAGFn
-	 umVT52CouTrMzjflPo3vcl+LBxa6PTn+zzMWdqd4LBpxkIVimNI8f5eakk8cXcAT7tSpW
-	 Drgu+5gmPkks1o/1avV2PjezkvPB9KjSsqfyVvPU2iYL0l6yejdYVSPcmFrUSFstiwdDC
-	 i89FDdDxR30e4y4qBRfPSGjh2PxgAYqbQt38xvpMjeu/1v7lJwx6L13t8k7ItoVOMoL/W
-	 UJbU8HiUvFwj45JHTSKUP5RytJG51H2/UfjYIsKoBokBqu29OS2hQ5+44qY1yld8PUg==
+	t=1796922465;
+	b=nlLlduGMuHMMsiIjEKsC028RjheSEbisoWQK4g+IT0TPjvzNbARpf/8fRAW4FgRYI5CL
+	 5JbVVY0zj+AgmWN8i5UCLJgnkbQ7eeaqDe/jqF+/+wpqlPvC6urNBpcGbuzxRsI8uGNft
+	 3zTJV6UXoePSt7UYOFSNzHLJMqb1Xs0Vd/0mwUhsC6tmztBcqAG130zQVcUSzLc8vtifG
+	 PjQK784UtdrxGCU8JpG3S36SUme23WkC+SHNy9Ha2TtfDrr/lLSsPde9hH2GmJ+JKnYLK
+	 waSgceWK8u20/d4to3sNwMytAss73jHMyP/tFeLf14ZWWeF77hZzWwTFbSwP1ydbjpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922465;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uY1Klq8et4iCR6AmuccXFmObhHnKjzrBmtfD3NTjrUc=;
-	b=xaxTifYNEif18UdzvBIXSKp/8TMoQ3r2fVSkUgeOkQ9pMXmZG79W75oZU866jAV1qTSZ
-	 meWZAsgL7tU+MduZO5fPsNjKDyF4asiBaaY6inLH75Smpz7m1r+PrAIGOMyg1oOwYeq5r
-	 AgJ5HeYpsJAX1YPT92FoNetGWPe/lYxNcsYbFz41X0UNZEtTnMonXNqEFHcRbL2uYzuKv
-	 XfZbwf4Jb5BtaD1xGYaWUCRWE4DdfILeehbktPFoTrExQxZL+d5KtDxGa1iLYVR/+FsbX
-	 whnE5t+Zg+ns5WUmI6FukAh31In/Tv+51LmlV7nqm6hW9G3r1+IMajDLAwC7K7A9qsw==
+	bh=jx0AjqKto9FSdueDpkEo/FyJCoipLaBVua3SNKr2W2Q=;
+	b=trmhFUY/ViWw9eM1lvMkdqv/Dsl6pHANOP5yYaBb4BnunwUB/G8KXtC1tzmdjIEXX51k
+	 0FZ0pl/eLv3bAYEw/PqNP5XufjcKehqNIwzE373pAvFJtWLSys3uxI4d6f5TyOlKWSDNR
+	 xhaa9Qlm56aB+QPULlKUHonI+UdmATn+FRfkqKYlZFyUsXxOEa9Ghcxo1YEbo++jmd+Pz
+	 3kWgrLvrBXWUCWDxkQc4zpBmsPpak146O1r5w8TJn3h0t7agEnlhGgE64isPFGcmOkOw1
+	 sETHKe2cVXbp+eRuT14Mtl3ZVhBXwiSTd/KstVJIHen2FuRqJ4zLntVNgikQvKUquHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZpL3z8H4;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ALZAaPEZ;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21236606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21236606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A4B606A339
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:07:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A4B606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZpL3z8H4
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so499105e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:07:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ALZAaPEZ
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso570355e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:07:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796922462; x=1797527262; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796922463; x=1797527263; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uY1Klq8et4iCR6AmuccXFmObhHnKjzrBmtfD3NTjrUc=;
-        b=ZpL3z8H4Gh75RlTXywGL1gdznPU+eNbp0cTXbmosoW0iU+KpyhzXUDDScClLCOs1x+
-         DrHQWjwglUm/sSwi0+3sa9CczbCrJOFjQXLmWlyx+4rCS48FzngeJAR378gq7m2S5B3h
-         fi/JEibRX8U9pdkfqxwUh7Ys1kGG0uM2to1fSygC0cByk3Cq+LxzYBeVFp2FVNh4dnhK
-         ZbJLPpc1jVtG87Ixh7qncfLdxjb7ODZQ8iVWTxDd2+BYkQvetmteSMKoHfV3AE35ICkk
-         DRCZ6HrRpvS7eMzgYMfKYeKzIKUgKJNIyVsKbHAJapDggheEjpOY4+JFgfMCMOwJnf0T
-         G66Q==
+        bh=jx0AjqKto9FSdueDpkEo/FyJCoipLaBVua3SNKr2W2Q=;
+        b=ALZAaPEZJzi/fZMMnhcmA4BIHIhT2EoVXTk1+SKUI8r2TtuFNmztitqMkHL+HicYob
+         W1qj5lCoT0LECaPCsfrDGasBgX+XTEm7I232Aw+ez/M0eKQq3ijbh4LsXi8ZEjG4h4ds
+         g0P00W28aKG4erXIJQy8rCIaJVlieZOR/NRgko4+omua8GYQTQTDpMrFNb+tsm33S3KP
+         CRWaw4x+//G3rvRJms9hH29kKtAY+G2fIDmfqnx+nW6cYayquAAekWqPUfc3FeLRxk9y
+         X7UftwIwxvqvW4ZaRv/hww48R0aQ56k6djUIZJBq3YIihigPbIRvnZ5AvcYF7vEtCpWp
+         yx5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922462; x=1797527262;
+        d=1e100.net; s=20260707; t=1796922463; x=1797527263;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uY1Klq8et4iCR6AmuccXFmObhHnKjzrBmtfD3NTjrUc=;
-        b=PxePQ9+mbg7BDDY4wrvXNY7XDTsk0PsSUnFtxDZqGVxf2tNuEArHXRxlduhmbuU3FC
-         6P2dfirB4IlxrwxPh+DYil/Wc0/5uXP/2HLEgouOdUQeBNmxflIGXqEgVE9DFzQwUeMd
-         Pt19tq56w7MFV4seoGKPOyWTxclGafuchEN0tPKZ1H2gVagYwZETwQR7Jnvqliw8pMOS
-         rYrUA+yZWe1nBbUpSCbUVntYXWuNSXGi907nPM9c7fvmojybD6dPGFSwTG2SMLwduwrz
-         yt+dm+DClWbC64bAajb2cjnIfusVSZHXOF42IpWwQaA4Y4UqhhWztY/LNnR+J/R4waL3
-         4MaQ==
-X-Gm-Message-State: APuU4Z9Ztv7Ath0GR0MJ+nrp+LixD1Y/2FGHsApGXcIVX81BmpntfiZa
-	aUfaj+cHq2k24SGhSdp4n+1e4Y0SBP3NpMLDBHMCxwHRFMJC4kWoniPGd/ht0RZDyVvlEHBfgNR
-	37XXQRkA=
-X-Gm-Gg: AZFdTZcUH7Dfdsf9Tw20NEXawmP/eoTkhG5ye2R9k4eKcYMVFOgEP7y1AXPCdyJQUX2
-	3/Lq7u2X+5ee30zMNtPzVEfSLAQU7bJWr5UqL1sS+NBO1fgh8eGImNm+RINirQZHZzDkqwvQa8m
-	3HKOsT57MJGklD+AIuzyfGZcAH7BILqdCvftL/Lto3D6oDJFedtKpZAKM6G42tStAg28V3FX8pJ
-	RL0KTErzEJIo3dqr8PhpXuc/0/9Qm6WissrGoW28Md3x8RNzK3GgR8od0uS6U5R+mHvtfrUIAyB
-	Ekf7Cph1VzzdemlHZakG6pI+SNOCKqHoUVjQMSW6HMjbLaKbI1o/fI8hunKNOrCxRsf4SlStBaZ
-	yPqpofwGm+qFkf/qtxpnySKFImzo29r8SfbMjaN9PxUiJWyle+ApSoO8Y7qkiaTP/0hScHwMYvo
-	kA6R4S/rVmyEBgOJPIyrMNGjWqvB/+6ZWzRLkNhXYoUTI+3dijCxiyyp6OvRKxAES0hEUp15N6f
-	zux2U4srYL6SLp9sRlQxam6ZPl719LtjXYQks1of11RZE4OvYFI3DX1g1wlafJrELU8tIUp+Ub2
-	BPovJbfjVHWlQX//3KiTol7f6+8aSiqDakJifxom9Qup/JzyH3Kx
-X-Received: by 2002:a05:600c:3f18:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc279a1d08mr260315e9.4.1796922462518;
-        Thu, 10 Dec 2026 09:07:42 -0800 (PST)
+        bh=jx0AjqKto9FSdueDpkEo/FyJCoipLaBVua3SNKr2W2Q=;
+        b=X47USCa3ijkpgd04LyTBDCaT94jAu2lb5U0lsej/8qwbFG0K3uGZOUnjikfBmzoW1D
+         uCvdIL/J9xghMDffqdk6mIrUMLayfpva2ChC65uebskXVqXi8exmcg5HL62/ajNAVDr2
+         j8MDLwt9iNQIRP2oEOHSo4RDcMp0mfeaKacZaTLbKHFAykrNyJ6MCYDkbAs2p4fg73TA
+         cEtWD5NxWv+0z7GHlCNLbRQ0WU6OH/Sue9cLy8qw83VAILG5OLlenypin3MZ1gYTZke/
+         I/v4/iXSB8k+axvquSTQ1z4pbEUG1FtNNst5WRxrbHZ8/bZa3HO8tmXYKerNNCtgbDw6
+         y4qg==
+X-Gm-Message-State: APuU4Z/Hbw4dE7ErDMIDDY+lNdDQGivwfBwfSQ5JVOzIa83Ajhqk6Aea
+	BpHeSms0XRu1ACnFnfD+BYXo1Sws0h/rB4S66mkY9/pwy5Cz6umGx7JpVyCbZfbDpT5Rn8B7phS
+	9tMkAyNg=
+X-Gm-Gg: AZFdTZfVZDVWoRVu3RJFC1qIdJGg0BzqZiTjR2b6zLjo/NcblaBAVDT2UTa4tw2E28A
+	uDxqV4kGainV3oU0SfiWSOFwrOEhtHqAbf+AARu4pe5r/btamTfPdcsNbpWxy3TS3d9kq7zXf7K
+	2jcssc4z6v0UrgNbpMrnvYzrKICj1q7JA/MoPBY3xJ+DqSLcu0N7unCvBJcxI8q6HGxOPcYggpv
+	1M9GpmUoOZn7SHjhPePorj3CKcu5r/oPuoZlcyizou9T3eiqD0Aidw8TK+rx27OTXWICXqV4opz
+	MjOnrvrWLvcrRX9H9ySB9zmJVbYtdweP0VPF9N+SKeKROccpbuRa9xObfOaV9JEg6a8BpPk5o8c
+	Wj4SOm/1zPogDt8Shu7LLMgnxKDPCcIvKFnWY4q8gePfv1soRWqVZuLcdhqk8YESDo2l38kScyS
+	9lSnlJVNlaY9EEsjtYc+EBO+pzCNW8Js83DPWZtNr2lfUCFjyUrbL3sXjbGJiDKRlYtpqFw4K8a
+	q0V4KDIGscBED/rrjEH0J6CcL6RXfXuzv0C7xOVJsTo+oMzbAV0XnGBlRYO+DDphdpOibVW/bNi
+	urxO0ouDU5UoRR4/uyQcpEKeH+5M00P9jGPvC8zVSlAGaZkBUhI3
+X-Received: by 2002:a05:600c:46cd:b0:4bc:8f7:5e5f with SMTP id 5b1f17b1804b1-4bc0ed5198cmr124106375e9.29.1796922463280;
+        Thu, 10 Dec 2026 09:07:43 -0800 (PST)
 Received: from localhost.localdomain ([2a00:6d43:105:c401:e307:1a37:2e76:ce91])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc20f09aa8sm29702015e9.4.2026.12.10.09.07.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc20f09aa8sm29702015e9.4.2026.12.10.09.07.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 10 Dec 2026 09:07:42 -0800 (PST)
 From: Marco Crivellari <marco.crivellari@suse.com>
@@ -87,9 +87,9 @@ Cc: Tejun Heo <tj@kernel.org>,
 	Marco Crivellari <marco.crivellari@suse.com>,
 	Michal Hocko <mhocko@suse.com>,
 	Breno Leitao <leitao@debian.org>
-Subject: [PATCH v2 1/3] workqueue: Add WQ_PREFER_PERCPU and system_prefer_percpu_wq
-Date: Thu, 10 Dec 2026 18:07:23 +0100
-Message-ID: <20261210170725.895691-2-marco.crivellari@suse.com>
+Subject: [PATCH v2 2/3] workqueue: Avoid CPUs outside wq_unbound_cpumask for WQ_PREFER_PERCPU
+Date: Thu, 10 Dec 2026 18:07:24 +0100
+Message-ID: <20261210170725.895691-3-marco.crivellari@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210170725.895691-1-marco.crivellari@suse.com>
 References: <20261210170725.895691-1-marco.crivellari@suse.com>
@@ -104,123 +104,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some per-cpu workqueue users benefit from concurrency management, but
-don't depend on running on the queueing CPU for correctness. The
-workqueue API can't express this today: these users can only use
-WQ_PERCPU, which always runs the work on the queueing CPU, even when
-that CPU is isolated.
+When a work item is queued without a specific CPU, a per-cpu workqueue
+uses the local CPU, even when that CPU is isolated or not in
+wq_unbound_cpumask. Unbound workqueues already avoid these CPUs, in
+wq_select_unbound_cpu().
 
-Add WQ_PREFER_PERCPU for them, and system_prefer_percpu_wq as the
-matching system workqueue. The flag implies WQ_PERCPU, so the workqueue
-is per-cpu and concurrency managed. It is dropped if the workqueue ends
-up unbound, e.g. with WQ_UNBOUND.
+Do the same for WQ_PREFER_PERCPU: if the local CPU isn't in
+wq_unbound_cpumask, queue the work item on the per-cpu pwq of another
+CPU in the mask. The CPU is chosen round robin among the online CPUs of
+the local NUMA node, or of the whole mask if the node has none. The
+work item stays on a per-cpu pool, so it is still concurrency managed,
+and no pwq has to change when the isolation or the mask changes.
 
-Link: https://lore.kernel.org/all/20250221112003.1dSuoGyc@linutronix.de/
+queue_work_on() with a specific CPU still uses that CPU.
+
 Suggested-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Marco Crivellari <marco.crivellari@suse.com>
 ---
- include/linux/workqueue.h | 15 ++++++++++++++-
- kernel/workqueue.c        | 15 ++++++++++++++-
- 2 files changed, 28 insertions(+), 2 deletions(-)
+ include/linux/workqueue.h |  5 ++++-
+ kernel/workqueue.c        | 25 +++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/workqueue.h b/include/linux/workqueue.h
-index 1caacdb5bc8e..9b42d9933bc4 100644
+index 9b42d9933bc4..bf98bb264f4a 100644
 --- a/include/linux/workqueue.h
 +++ b/include/linux/workqueue.h
-@@ -403,6 +403,13 @@ enum wq_flags {
- 	WQ_PERCPU		= 1 << 8, /* bound to a specific cpu */
- 	WQ_RT			= 1 << 9, /* real-time priority, invalid with WQ_PERCPU */
+@@ -406,7 +406,10 @@ enum wq_flags {
+ 	/*
+ 	 * Per-cpu and concurrency managed like WQ_PERCPU, for users which
+ 	 * benefit from concurrency management but don't depend on running on
+-	 * the queueing CPU for correctness. Implies WQ_PERCPU.
++	 * the queueing CPU for correctness. Work queued without a CPU from a
++	 * CPU outside wq_unbound_cpumask (e.g. an isolated CPU) runs on the
++	 * per-cpu pool of another CPU in the mask, preferring the same NUMA
++	 * node. queue_work_on() always uses the given CPU. Implies WQ_PERCPU.
+ 	 */
+ 	WQ_PREFER_PERCPU	= 1 << 10,
  
-+	/*
-+	 * Per-cpu and concurrency managed like WQ_PERCPU, for users which
-+	 * benefit from concurrency management but don't depend on running on
-+	 * the queueing CPU for correctness. Implies WQ_PERCPU.
-+	 */
-+	WQ_PREFER_PERCPU	= 1 << 10,
-+
- 	__WQ_DESTROYING		= 1 << 15, /* internal: workqueue is destroying */
- 	__WQ_DRAINING		= 1 << 16, /* internal: workqueue is draining */
- 	__WQ_ORDERED		= 1 << 17, /* internal: workqueue is ordered */
-@@ -459,6 +466,9 @@ enum wq_consts {
-  *
-  * system_bh[_highpri]_wq are convenience interface to softirq. BH work items
-  * are executed in the queueing CPU's BH context in the queueing order.
-+ *
-+ * system_prefer_percpu_wq is for work items which benefit from concurrency
-+ * management but don't need to run on the queueing CPU; see WQ_PREFER_PERCPU.
-  */
- extern struct workqueue_struct *system_wq; /* use system_percpu_wq, this will be removed */
- extern struct workqueue_struct *system_percpu_wq;
-@@ -472,6 +482,7 @@ extern struct workqueue_struct *system_freezable_power_efficient_wq;
- extern struct workqueue_struct *system_bh_wq;
- extern struct workqueue_struct *system_bh_highpri_wq;
- extern struct workqueue_struct *system_dfl_long_wq;
-+extern struct workqueue_struct *system_prefer_percpu_wq;
- 
- void workqueue_softirq_action(bool highpri);
- void workqueue_softirq_dead(unsigned int cpu);
-@@ -821,7 +832,9 @@ extern void __warn_flushing_systemwide_wq(void)
- 	    (__builtin_constant_p(_wq == system_power_efficient_wq) &&	\
- 	     _wq == system_power_efficient_wq) ||			\
- 	    (__builtin_constant_p(_wq == system_freezable_power_efficient_wq) && \
--	     _wq == system_freezable_power_efficient_wq))		\
-+	     _wq == system_freezable_power_efficient_wq) ||		\
-+	    (__builtin_constant_p(_wq == system_prefer_percpu_wq) &&	\
-+	     _wq == system_prefer_percpu_wq))				\
- 		__warn_flushing_systemwide_wq();			\
- 	__flush_workqueue(_wq);						\
- })
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 8649370d01e6..d533f1efbb58 100644
+index d533f1efbb58..2febaf7a4001 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -567,6 +567,8 @@ struct workqueue_struct *system_bh_highpri_wq;
- EXPORT_SYMBOL_GPL(system_bh_highpri_wq);
- struct workqueue_struct *system_dfl_long_wq __ro_after_init;
- EXPORT_SYMBOL_GPL(system_dfl_long_wq);
-+struct workqueue_struct *system_prefer_percpu_wq __ro_after_init;
-+EXPORT_SYMBOL_GPL(system_prefer_percpu_wq);
- 
- static int worker_thread(void *__worker);
- static void workqueue_sysfs_unregister(struct workqueue_struct *wq);
-@@ -6181,6 +6183,10 @@ static struct workqueue_struct *__alloc_workqueue(const char *fmt,
- 		flags |= WQ_PERCPU;
- 	}
- 
-+	/* WQ_PREFER_PERCPU starts as a per-cpu workqueue */
-+	if (flags & WQ_PREFER_PERCPU)
-+		flags |= WQ_PERCPU;
-+
- 	/*
- 	 * Default to WQ_UNBOUND if neither WQ_PERCPU nor WQ_UNBOUND is set,
- 	 * and drop WQ_PERCPU if both are. This must happen before the WQ_RT
-@@ -6205,6 +6211,10 @@ static struct workqueue_struct *__alloc_workqueue(const char *fmt,
- 	if ((flags & WQ_POWER_EFFICIENT) && wq_power_efficient)
- 		flags = (flags & ~WQ_PERCPU) | WQ_UNBOUND;
- 
-+	/* WQ_PREFER_PERCPU is meaningless on an unbound workqueue */
-+	if (flags & WQ_UNBOUND)
-+		flags &= ~WQ_PREFER_PERCPU;
-+
- 	/* allocate wq and format name */
- 	if (flags & WQ_UNBOUND)
- 		wq_size = struct_size(wq, node_nr_active, nr_node_ids + 1);
-@@ -8534,11 +8544,14 @@ void __init workqueue_init_early(void)
- 	system_bh_highpri_wq = alloc_workqueue("events_bh_highpri",
- 					       WQ_BH | WQ_HIGHPRI | WQ_PERCPU, 0);
- 	system_dfl_long_wq = alloc_workqueue("events_dfl_long", WQ_UNBOUND, WQ_MAX_ACTIVE);
-+	system_prefer_percpu_wq = alloc_workqueue("events_prefer_percpu",
-+						  WQ_PERCPU | WQ_PREFER_PERCPU, 0);
- 	BUG_ON(!system_wq || !system_percpu_wq|| !system_highpri_wq || !system_long_wq ||
- 	       !system_unbound_wq || !system_freezable_wq || !system_dfl_wq ||
- 	       !system_power_efficient_wq ||
- 	       !system_freezable_power_efficient_wq ||
--	       !system_bh_wq || !system_bh_highpri_wq || !system_dfl_long_wq);
-+	       !system_bh_wq || !system_bh_highpri_wq || !system_dfl_long_wq ||
-+	       !system_prefer_percpu_wq);
+@@ -2417,6 +2417,29 @@ static int wq_select_unbound_cpu(int cpu)
+ 	return new_cpu;
  }
  
- static void __init wq_cpu_intensive_thresh_init(void)
++/*
++ * When queueing a WQ_PREFER_PERCPU work item without a CPU, use the local CPU
++ * if it is in wq_unbound_cpumask. Otherwise, distribute among the allowed CPUs
++ * of the local NUMA node, or of the whole mask if the node has none online. The
++ * work item goes to the per-cpu pwq of the selected CPU, so it stays
++ * concurrency managed.
++ */
++static int wq_select_prefer_percpu_cpu(int cpu)
++{
++	int new_cpu;
++
++	if (likely(cpumask_test_cpu(cpu, wq_unbound_cpumask)))
++		return cpu;
++
++	new_cpu = cpumask_any_and_distribute(cpumask_of_node(cpu_to_node(cpu)),
++					     wq_unbound_cpumask);
++	if (new_cpu < nr_cpu_ids && cpu_online(new_cpu))
++		return new_cpu;
++
++	new_cpu = cpumask_any_and_distribute(wq_unbound_cpumask, cpu_online_mask);
++	return new_cpu < nr_cpu_ids ? new_cpu : cpu;
++}
++
+ static void __queue_work(int cpu, struct workqueue_struct *wq,
+ 			 struct work_struct *work)
+ {
+@@ -2470,6 +2493,8 @@ static void __queue_work(int cpu, struct workqueue_struct *wq,
+ 	if (req_cpu == WORK_CPU_UNBOUND) {
+ 		if (wq->flags & WQ_UNBOUND)
+ 			cpu = wq_select_unbound_cpu(raw_smp_processor_id());
++		else if (wq->flags & WQ_PREFER_PERCPU)
++			cpu = wq_select_prefer_percpu_cpu(raw_smp_processor_id());
+ 		else
+ 			cpu = raw_smp_processor_id();
+ 	}
 -- 
 2.56.1
 
