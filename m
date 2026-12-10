@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860737;
-	b=y1/Fk1LBYUWCautNbY9K7TzONa1KC2L2KhMcIFPML0FN/oTtayXFfkQWrZE9muUQQ+Pz
-	 frtdmOzYpoTnJKjH5RHALy4zras4U+JhFaO2ETD9V1MSwpnVLONmpWwzhtBxYBdheYlaC
-	 oaT3bERus6nFuYU4wViCqpk5xACQeN8rkQBax1BG9p3Bk1OyOxXYxHKRnBQKR/dUZBwHR
-	 zM+NrpLjeDXHd2PJrGfZSyfnbhIkAOucA5tqNqOvCXqXY55Dc5GC1JyYDxOOOHi4RaeAW
-	 xnvDd8PTRMFxAEqX9J8xHtb6en2w5avhe8tSThwYokfloXgbm7400ed7AvjX+AHpjIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860737;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mU6zos76yajNjnbJ+zjfHura5+XpG2Vui9LpPwTvi3c=;
-	b=gXz/3bFegx/USnMHXBQM3RYScCo8CCm1Q9VCEFQM3hIYvH1Es3SLBYrzvSkgyr22oG00
-	 nm2eIPp4z8CS3pFTA+zgipbqGSPP5NH1iBf4s7qYwfJv+FaanpNH/beyWhvQut6TX4vSH
-	 8VavHK8dQw3sJjE+H48Cq/HlReAxrK/eKEc2aw0ih026U7WCpAlmppWRzu+1jlPwLDpjg
-	 /fjIk4vRuxpbRLycmU/FdBHmNM82QA9Qi3aC/s4ilkvkIl1DalgX2Mc6ju68n0U56Y0z/
-	 ToCx9FwadfHQigLrRc6TAMoEV8DEDhcUVXfEfY/T8FX99rnGlHF9ED13o2YnYe6ypTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mBYxqGcs;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796860870;
+	b=w82WJYiEvpBXnV/wQT2LaLnswsm61CjEyVYMczRBZnyn0x8cDQpv7DzQc2RC00SPB7ap
+	 TcsH+mygWx2nEbgcGBS8T4HPAntoj1szZLv0GbioCQvWuFHM5WSwqYS89oF/kFJowNYeO
+	 Vl75VubYz3dO2IgHaljhw48Ea4myllV6okTffVIPUQqmVLZrbkyNlYthrU71kAZu2K8fl
+	 CdWqxI/JAkpAqzXKp1VlcV7JkLQoHlmAGvBAU98IubVNa5dVd5zyG/oHjq6OY7y6F3j45
+	 RobSk8K7t3G2Gu+C+D+m484s7JgljTyIZYDVjCSKVQUZSdRTNT4+vDVppcdhHMFYiNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860870;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m6YlyaTWhEjn9GTA4UtRsTsbteQker+N1J4iuUb9k/g=;
+	b=mnmp1fZ/FeN3pk1Z7U/0gmdXDmYDYxiGiCU3LDDueP05mXCTDGhwENDWUaYaWlJyUiLT
+	 bKSyjGo7A84antLa73UqoZsTTChAflyu7Fp37cxR8gk8PUvX+3atBlSms4+qj57wxBWxl
+	 68ppiHzHdrkE3UryNi9vXDZjW4LmSeb01fuGSVSHnAF0mXzNOE+fEBf/MC2dD53n/gRQ5
+	 DZpDQHqfRWOxkYietrGa6GklPnR7RP0UGt3fkLFmLdUCjVIVm33Z8CqWbbZq/h8ShGpzd
+	 Qs7x6/1GQhAyQTCC1sOahgvzTw0ELkBQ/nL7yUIN+vjTma/pXtRDL6Q0M8sxok01RRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhddf7tn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC112606A31A;
-	Wed,  9 Dec 2026 23:58:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC112606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C983606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mBYxqGcs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796860738; x=1828396738;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=mU6zos76yajNjnbJ+zjfHura5+XpG2Vui9LpPwTvi3c=;
-  b=mBYxqGcskOs7xgDbEaCvOv1s0Aj0urF343LnLmIUdh1VgztPA3XLjX8d
-   pHchhXWjJLCKMyjXdeymm7AA1EZZnE1StlIkEmubUV3xMtIEn0g6Mz1Tp
-   w91h1tuXmNcYH1DWesJSSTWorOfY9oc06qMBKw15mZCLxQCxuLctYjXQC
-   QM+eSe+j1a1h8DhhHbytYhD0MyW/k3X4cj75d4sMPTR6Yu5tQFPUaERhK
-   uDd04UI78mGoMeRlyRq3C22TmbB6SihDoSaMpxdJzAc2pcckMxojtSRsc
-   UbBtTucdzkKoKTkv+gTzVXxFwAquaPeNTZ7yXsAW31mWtAFIO1Uxub5Qg
-   A==;
-X-CSE-ConnectionGUID: m7Ad6OTsS/CyDGCE+I1gbQ==
-X-CSE-MsgGUID: 4LoV+CE/QDKJjPVc2huqnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5769550"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5769550"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:58:57 -0800
-X-CSE-ConnectionGUID: HEgZQi6uRlCq+gjfBjd1dg==
-X-CSE-MsgGUID: DMF4401AQ2+YI00bKubYng==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15301192"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:58:54 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org,
-	Yang Siyuan <hsyysy@163.com>
-Subject: [PATCH 1/1] PCI: Restore resource when firmware address is outside bridge windows
-Date: Thu, 10 Dec 2026 01:58:47 +0200
-Message-ID: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhddf7tn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796860869;
+	b=r14tyUGWaBmhVafTihzs4+KQ7DCyWGUsnDZ+2FM5XButEc1jDJVkejcUUKj9UJnPoNlo
+	 XHszFfBn8VRZ0FfuGv6NTH5/w2Z82UNsXikR1P8Gqatl30hPS/DFIbedkS0klFkOdT+0M
+	 3RE+XJtSmaV+ie7D4V3Z0nrqNIFT5j755GwkPpiJV3uPZdBKgUb0p5kxpcnXP71+52oVF
+	 KDqe8aZ0XdpjkBZMZANKRU4H3SkVFVAoEC4bmv8tnmdttcIES1DMZ1fz+WOoDvc9BHHoT
+	 xnoImc3cqcWwH0085XhM+yrhevvK/mU0nD4+GJC9AQGwGSKLG1dRattfVXrkvXBx4sQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796860869;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=m6YlyaTWhEjn9GTA4UtRsTsbteQker+N1J4iuUb9k/g=;
+	b=DlH+dEivuxVrf6rXlPdFBZBt7NxtTX+eJenyCOhFu/ug/iaBv6Ntx1YnGVv8CJxOOAxd
+	 mAj+Td0q3w+0m7aVuJOt5e9T9s37Bn5hzWCQY4oIp6kmTV1EMPGDdGjAaFBpJNOiWOfHw
+	 05d8118hpEcMFe/QJ+5lMQYhymZvYt+FYnUrF2PvtKzydRTTYecxqjA8w7JMi5UMO0CSk
+	 fmWM4wfRcRluvguLhv0hh8aMU5dtBArJL3H37O46gZR6H6mVSiyz39ypi/K6sbfGC278z
+	 PdmBmZLe5E9IUUbSE0lqujCgma/ZohOmVw62TTJRnC2iKl7gDqp7LwobTCThuv6MPlA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2767B1F0092B;
+	Thu, 10 Dec 2026 00:01:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796860869;
+	bh=m6YlyaTWhEjn9GTA4UtRsTsbteQker+N1J4iuUb9k/g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dhddf7tndINsIMrgbfJVoNOVzRFMTj6nZLxYcWaxq38nxTwNc3lEEVvXmZXtFyt3+
+	 NfOeyjpu3W4NkFw3g0q7a1gxR0W2BU6gzTatYfGXFVpA4h9u0eMy4IOpyMRY4W2e14
+	 u0/zuiIcyrYzkxd92WFfdSuSr/32l/qkNfmn8UL2U2qgAymlhlKmszNpW9N4/G5l3b
+	 th9BlokV3MclKyG0KLChKbfew0O/IgrpqNP/5EbilpakJUtKOuJ3BMhJgCWsyQ1jeE
+	 c+dZ3TDDxGxZns52eS8WMAvKGuhrXr9S+IlhNu2wH67D8gEnrQps972RdK/1VxgTuY
+	 YSdMPt0EbCTHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7D7A751C72;
+	Thu, 10 Dec 2026 00:01:08 +0000 (UTC)
+From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 18:01:06 -0600
+Subject: [PATCH v2] drm/panel: chipone-icna35xx: Fix picture parameter set
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,76 +82,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-icna35xx-pps-v2-1-6353f7f478c7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1XMQQrCMBBA0auUWTuSpLaxrryHuEiTSTtgmpBIK
+ ZTe3eBCcPkW/+9QKDMVuDU7ZFq5cFwq1KkBO5tlImRXDUqoXioxINvFtN22YUoFRzG63gtxJd1
+ BTVImz9t393hW+xwDvudM5jcRWun/ySpRYj9IpwcnW6LLfQqGX2cbAxzHB/IBNK+iAAAA
+X-Change-ID: 20261209-icna35xx-pps-b0bd6f008e75
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Aaron Kling <webgeek1234@gmail.com>, Teguh Sobirin <teguh@sobir.in>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796860867; l=3164;
+ i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
+ bh=gHurinFN3NR7wsRbIxbjbXzV7UCLdguSV0/YxOd1iaw=;
+ b=4f0+FBe+bHUHGEKsdMbaH+vuWcMyWjy4woX7Eo1utih8oAH+I395FRgqixUDoBnseIRg8OjqS
+ yFg6/9Xc2YiBVVTrDrIRjTqWg3L2pF4H8o73hLW2ciK642Q9DlCnXBe
+X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
+ pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
+X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
+ auth_id=342
+X-Original-From: Aaron Kling <webgeek1234@gmail.com>
+Reply-To: webgeek1234@gmail.com
+Content-Transfer-Encoding: 7bit
 
-pci_revert_fw_address() moves the resource to the firmware address and
-clears IORESOURCE_UNSET before looking for a parent resource. When the
-device is behind a bridge and no bridge window contains the firmware
-address, it returns -ENXIO and leaves the resource at the firmware
-address without IORESOURCE_UNSET, although nothing was assigned. Only
-the conflict path restores the resource.
+From: Aaron Kling <webgeek1234@gmail.com>
 
-Restore the original range and IORESOURCE_UNSET on both failure paths.
+These ddic's do not handle the standard mipi dsi command for pps.
+Instead, there are per chip vendor commands to write the packed struct
+directly to manufacturer registers.
 
-Fixes: 0e3281839742 ("PCI: Sanitise firmware BAR assignments behind a PCI-PCI bridge")
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
+Fixes: f747473a838ec ("drm/panel: Add panel driver for Chipone ICNA35XX based panels")
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
 ---
+This patch results in no change at runtime because the ddic defaults to
+the config being set by the existing mode. The issue was found while
+doing testing running the panel in a 10-bit mode. But since it is a real
+problem, better to fix it early.
+---
+Changes in v2:
+- Rebase on current linux-next
+- Link to v1: https://lore.kernel.org/r/20260727-icna35xx-pps-v1-1-691d79d13ee4@gmail.com
+---
+ drivers/gpu/drm/panel/panel-chipone-icna35xx.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-Cc: Yang Siyuan <hsyysy@163.com>
-
- drivers/pci/setup-res.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 376f09630a4a..0aed0cdca1af 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -206,6 +206,7 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
- 	struct resource *root, *conflict;
- 	resource_size_t fw_addr, start, end;
- 	const char *res_name = pci_resource_name(dev, resno);
-+	int ret;
+diff --git a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c b/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
+index 2cc16494a4cef..b2422ffc1d1c5 100644
+--- a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
++++ b/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
+@@ -69,6 +69,7 @@ static int icna3512_init_sequence(struct panel_info *pinfo)
+ {
+ 	struct mipi_dsi_multi_context dsi_ctx = { .dsi = pinfo->dsi };
+ 	struct drm_dsc_picture_parameter_set pps;
++	u8 *pps_ptr = (u8 *)&pps;
  
- 	fw_addr = pcibios_retrieve_fw_addr(dev, resno);
- 	if (!fw_addr)
-@@ -222,8 +223,10 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
- 		 * If dev is behind a bridge, accesses will only reach it
- 		 * if res is inside the relevant bridge window.
- 		 */
--		if (pci_upstream_bridge(dev))
--			return -ENXIO;
-+		if (pci_upstream_bridge(dev)) {
-+			ret = -ENXIO;
-+			goto restore;
-+		}
+ 	pinfo->dsi->mode_flags |= MIPI_DSI_MODE_LPM;
  
- 		/*
- 		 * On the root bus, assume the host bridge will forward
-@@ -240,12 +243,16 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
- 	if (conflict) {
- 		pci_info(dev, "%s %pR: conflicts with %s %pR\n", res_name, res,
- 			 conflict->name, conflict);
--		res->start = start;
--		res->end = end;
--		res->flags |= IORESOURCE_UNSET;
--		return -EBUSY;
-+		ret = -EBUSY;
-+		goto restore;
- 	}
- 	return 0;
+@@ -91,7 +92,14 @@ static int icna3512_init_sequence(struct panel_info *pinfo)
+ 	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x48, 0x20);
+ 
+ 	drm_dsc_pps_payload_pack(&pps, &pinfo->desc->dsc);
+-	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
++	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x9F, 0x01);
++	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xC6, 0x11, 0x88);
 +
-+restore:
-+	res->start = start;
-+	res->end = end;
-+	res->flags |= IORESOURCE_UNSET;
-+	return ret;
- }
++	mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC7, pps_ptr, 32);
++	mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC8, pps_ptr + 32, 32);
++	mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC9, pps_ptr + 64, 24);
++
++	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xFD, 0xA5, 0xA5);
  
- resource_size_t pci_resource_alignment(const struct pci_dev *dev,
+ 	mipi_dsi_msleep(&dsi_ctx, 20);
+ 
+@@ -104,6 +112,7 @@ static int icna3520_init_sequence(struct panel_info *pinfo)
+ {
+ 	struct mipi_dsi_multi_context dsi_ctx = { .dsi = pinfo->dsi };
+ 	struct drm_dsc_picture_parameter_set pps;
++	u8 *pps_ptr = (u8 *)&pps;
+ 
+ 	pinfo->dsi->mode_flags |= MIPI_DSI_MODE_LPM;
+ 
+@@ -133,7 +142,14 @@ static int icna3520_init_sequence(struct panel_info *pinfo)
+ 	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xB2, 0x24);
+ 
+ 	drm_dsc_pps_payload_pack(&pps, &pinfo->desc->dsc);
+-	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
++	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x9F, 0x01);
++	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xC0, 0x1A, 0x71);
++
++	mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC1, pps_ptr, 32);
++	mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC2, pps_ptr + 32, 32);
++	mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC3, pps_ptr + 64, 24);
++
++	mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xFD, 0xA5, 0xA5);
+ 
+ 	mipi_dsi_msleep(&dsi_ctx, 20);
+ 
 
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261209-icna35xx-pps-b0bd6f008e75
+
+Best regards,
 -- 
-2.47.3
+Aaron Kling <webgeek1234@gmail.com>
+
 
