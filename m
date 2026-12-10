@@ -1,100 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917458;
-	b=eNdMEXejuy4168UYHTaCcNVIG5GKpM5fnHfoXsyVs9h+34sriGji5Ntb9mRl4jzDXBwx
-	 Ta4mHLBQOsALi999B/PSICVYxRhHgzuFaIwjr3z2Z9SGRhhPG1Ghw4ZLJDhzgQsMiNyKj
-	 D7vwmdtpMU4GLeNXzjQUx0GYfzZ35nX31LYqk5/IoxMDYdvf0+0JgWvyB0TMp1Cmc77RB
-	 X9t8wMkMbBTOrfCssYDJc/pZH+DIV7vqccDm5yDCvDXvMCBPPkpg8rZpXEztlFjVNubYm
-	 6BTTkVSci/lRLh/JmtWsOFzp5S/ksHR7+G0TzEcwofVZP7CBS8fU36sz6+Bgn7nHUcw==
+	t=1796917522;
+	b=0tXOn8NR4mgyN6/oy4a2vz99MdTXW+BFWDBafW/1anIjs1vd1Q8cRguVdiieBISln/Xj
+	 SKIdUeb5sPMTGRdy5uc/VyVwEGixQRtf5hROQFM8BJJ9DiDvw/iwznRsSkagvPz0MB0k9
+	 Bm3xwzTOZy7oil1CMs51ldXExSbaOek21n/sgzYCUx9ybCyy5iP5hvy/3u/pXU+RjR8zQ
+	 TJNCw8g56dQJDNiwvJxJB+9MWrCn6IMqM+EaypZbjh7rLjUOUwq7vsw3/fPomRaIx8Jjf
+	 +AwHiRpr0UG4E7p9t+ipinwkbCDobfGNZvCol5oEa/rB9ynd8CFLe14gdcV8OF6RYwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
-	b=AF7M39rPDmPOa5NI6D6LQoHR/iWwiXOaDIaPnSeswDBlQs63FWnO3n9yUjouenVTPK9S
-	 VQkDLAjajI4eUWTV+YNiPrEml+zVzKyY3hgyQL+hpliOCxEAJNAdyEykB676n4OvgAybE
-	 ko+OOo3DczKqy1OGnLgYv2codxWFjaYxaSKn/Vp/F23BVL9IJIFrIURgTGNEZaHZSxssS
-	 qlGgB9nSoRgKM5u8CH5R055WMXKPRFGKSG8ctPDvat6zT2jmOAr8BVq8AWyWLBYqHPhhc
-	 SrHqVBkWJhBL2c+IdVzyiu2J1Oj7y0dAQF9CtnH8cjeWs0ZC8XA94zt9TZWBWw0cxQQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HWAf9y8ag0qj/+197wZD2+2RuiXn0J6bs5lgvA+I2f0=;
+	b=P2IvK+Faov9vV6yNYyAPZAeJsX8EgfEUa8gOHeVcmI7SDdOqHJVhcnqvpnCmepGhRRcL
+	 6E9MaPA+I8yn6MSt+6909AIkSk7AZeOgJByPz18jl0kWzPMLwLhyaIN6LApeYlFtcwr+n
+	 Xiz8pEsvzIQ10QoL7v+QW4n8BLb6iOz6isfwFlLP0iLAf3Gha/g0Qh8A+2WauFEIV7ZVw
+	 wIJJtLKR50Ep+DA8vwRrjq3KdsDUquhsrD6bB/ZaRT+a+Tv/sYI3SLUAkV2beTfXZTKz6
+	 u5g2ne5fMxzFl8+DnmYQHc/8c9lMWQ30Kvwll3RkokcVKuwAv47wJjZnXgAbxoZG+2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O24EQcMs;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUpYqB9R;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91F1606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91F1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD7E606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:45:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD7E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O24EQcMs
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9497a167a6aso122424785a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:44:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUpYqB9R
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0918f9e6cso10837935ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:45:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796917457; x=1797522257; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
-        b=O24EQcMs9PZlY77kyFJa0ejtJibTdW0gIYII9ewiHEy5ZX1omjn73ZheNSrcq4x3Zl
-         khTzzbWJOOLeMN4M/JapLILWjLJCrVLuRouJZ83oEOuWHfh25jx1WyL8fKr4Ef6et+RZ
-         L8Tk4KV6e2cSxfKXemg5wZtFAH1cVWm/a0UTLUOYGPbCJqiZEuX9NUSWKB+GvqO2oR/l
-         LHkJrEA6wR7uFQiluhF/4iPSxusqvpEbqmV6a9Y84cDK+RletWYFcgApHcc3FS8HJqrb
-         Y1N4dYxfsfRgaA6P85bd1lXLLsny+oOHBNqbhAWPNPUoBhrXUqM5Y693HR0AhLuRHxNS
-         3k+g==
+        d=gmail.com; s=20260707; t=1796917521; x=1797522321; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HWAf9y8ag0qj/+197wZD2+2RuiXn0J6bs5lgvA+I2f0=;
+        b=LUpYqB9RERL3dX/tw50Kn9gnquPLIWEdLYXqI5m/feOLtjuHADEyTO6urIYY9BdEtj
+         gl5WhkfIrP1CFAezPo7kQ7+CMCu0w6J/AgTy6FLBRk2Rq9eLSbPsEFFniu3K4VajHJxs
+         /hOJs5mX5Jy+mGK7QtP2sf6zGRTzXz7hykL3C2sRLi1Tk2A/GdSZZmAD3h4YYkvT3u5c
+         jwqfXR5sK3nLVDhfBQvHPDk+jNfQdoTliN+H/Q+TlrU0TlQ3JlcMW/L8mF0igaRWW2qK
+         U1wF0c7IMD5UR27f7VDLcckq0Y5NXcGx1p5x80CJIVW9/7dvL0EAevi/PYsjTghH1n0l
+         jlQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917457; x=1797522257;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
-        b=k/6Evt6jtPbqmC4VRDRcPhEziCLr2SDfv2cZiJItQs5wP0z1emuaUT04s9xX59nudM
-         qc1S0+BgntlD1vNZm8aqqxdiLGU7AV2wNbr1+7h3qKRsydtOsvj9JWbGDbCgca+sYmfw
-         LjUqdscyjLOFK9IURhDlmnhsmAXGmd6zj0RLKC6uvh+DOuBNUYNMIqvc7IDUCEFR6pg2
-         6UdreQfZaBCL4IlnZ0AyLCTAa2TKy3OKigqis8LkTqIPj5LvvOukKoPMMzAsFRILvZct
-         wbZv/MQjHamfMucqZf1L8FvVPISLgH1s7Ukl8T08ARrmW3VURZsl6hK54kOk93GUpLie
-         uCZg==
-X-Forwarded-Encrypted: i=1; AL+hErFXssZVS535P+woCf53dOAQ2JCLEMujZAsXJeKJFpWD4zR8XaJlzNooBhGj8odCOW0uNUz+37bu62+t+ag=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HMvRsWxDXKt0pxldaGYd8vHpvc12tr/ZE+sWw0LqMdbrssiWt
-	VOEciSsIYjsOU2TgO7XoVP/udU9fI9ekh2dMRx3H1kfz1J2ppqqKKCPnUclx48vQj4s=
-X-Gm-Gg: AZFdTZe+d5LScXbFHUaUpu2AsQ1VOWUmRlVLyk0uLALmGA2gYdK4AGZ9vwQZgQKJ2h4
-	osdnEzb5nBNDDB4XadhalaObyCswnWFLIYAZLcUu0PC81686+8lGgh91Tpm7pkyDrj3PRddWgqU
-	L4SIn48uz/UWXF3uCt9KtemHgRnbcYLmDx8YUVS40O8HDd5pdVRAi4aWPzSUEYq8KgYPM3kEg/u
-	MQYl7A6lJ+GMXqWPOAV1B3l4jB+yARGVBYAWu5dCPv8FFmwqIMOgmshEC4iLA4eeFaBjs4tf8E5
-	bNct3QeLfo7X3Flc7Cqvz1EM7urBcXPdcGGXQSPYGAigdRK7TCBrI98SmatFd+PvUYT2jK+7rd9
-	fF3BFy74eciSqQYAgTx/HnNSC03BknjXfHgqXbRc3kDACyVRTvlXJxFHjKC4DHYwRJb61vKP3aS
-	WgxUsraERCbuNeX9oepN6ONsBvoe461hSrglD4O2vRcL7iCjk8jRqVi4kbTzhPNwVzVfKQmmUnG
-	u2Rd+cTZWUXd7wXrBm6Z1rql2cm2RDcJG0gb13UUWPzv4F7VyUk0Da9nEU1PdX14S6O5JRqxVYm
-	GELNUxHCGSOTstThufzyEw1YmrpC0XyMGMIHa8MeDhr3+pq2M4ovUXsHGCFeeVQQ8JtDj2amjNK
-	J+IH/HFVTTQ==
-X-Received: by 2002:a05:620a:1b9b:b0:949:70c5:c0ce with SMTP id af79cd13be357-94ad2dfe83emr500251085a.19.1796917456830;
-        Thu, 10 Dec 2026 07:44:16 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43fb515sm463667485a.14.2026.12.10.07.44.16
+        d=1e100.net; s=20260707; t=1796917521; x=1797522321;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HWAf9y8ag0qj/+197wZD2+2RuiXn0J6bs5lgvA+I2f0=;
+        b=ExadjdYTuiijDE+7wksh8O0knEDc4H4DBL61qrJh2zsCF01R0fN60DxMAc499SnK0I
+         A4lU7YbNGDqOOB5WzxZM4RZAPYpc5fJbD3zjraU1pSlu9GpF8wBE+gyLfxiiCkgBhOrN
+         Q+g2zaCrOo0NdbQA+2Ir/nVDyYXwxOSm9pzEpS/jU2HHXfI3oVLddA0r++eqxtAm6vlz
+         O24Nahvq5Yb/w0qndS+xLhGBzn5DKo0Ph4dKY+mUBncsEwzv72QP/1reZTUFcF4KqhjS
+         yOjG8nuXnxabE6eyg/F0cHZeizkNpW9p0D8yGOWpfxxMwMEZ5JyVrsntWMNAWsHsL49o
+         G2Jw==
+X-Forwarded-Encrypted: i=1; AL+hErHtLU3HNUz6LL5euttSDB/nPKNl8kU7kkF9DyA38QpSJ2qWKbcxqJLrwlJnqRxoUGfnIxXy2h33z6RldvA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6N/Ui8LzZILYsecmDalBkkZNNMmUv4TK7CLjix0qAk/brEKOd
+	aU5++IkwbFf9XIlg1g6AecR0+9NX1HCMTTQNCJDt0RH6pJM1f1pJuzvz
+X-Gm-Gg: AZFdTZcl5OMH0l1aU8FAQNqGqQsku/hH+Ztpzv57jbnWbM7JiMqBn0s127e/LZRtgXk
+	lH9DZSe7redMAF7sdBjKZeOG8rw6+1ku1QO3bXEiC7dfAz/z4Jr+DcUHhasoyic2oUiM0SjpDDM
+	QOM5TC+qdbV6v+2v5pxVz2ST8YYHTyGm3jryCuuIX0apzCwGW7DoJiFx9E9uBEK1fl0oLlGYq0s
+	8ZVxmEElAnHUlV3RjyZh4OJcJFYgS9n4YWqXMA7Mo+OPjN8SIYom0ZMfCeDP9F9N8MENyFRY3Vw
+	NlaE+/s2sPgjU25Xk+MRC+l9xyTHFd1kVO2vYgAlsU5vDAds5alQwEabLnPrABheY1wt2axvGQI
+	qtadbGcaz3LW13BOjyVRM99Psmae7jeWqhwiTqupuV1I5AEEr22AKo7VNN5fkZ8jcQVlNfjRxAG
+	mgoOmIFhJCoAltAaitVArOMIUY3VijnYN8xF2bJ5OJYd3aro8I9PZK79xcxc6YruSerKHpzuTQL
+	wtnPG5cPHAB4wW3QLRGZCkuIuLvvapUczbQPGgN24xISZDC5ugCnStc3QY1ol6k7OYhhIxJBRUV
+	mAwb/cWIETt/s2b3iApP5lbXQMP0W6eVJpSybBgOLp1wdo414hu7QYtq222WZ8ulrMkfL4FmuJC
+	XnDh+jVFE+DPxt5BbEIt/2piBhoYU48zRZxU2u7iKP9Q=
+X-Received: by 2002:a17:903:190d:b0:2e9:3dd0:c7d with SMTP id d9443c01a7336-2f42c427199mr70796425ad.20.1796917520758;
+        Thu, 10 Dec 2026 07:45:20 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com (2001-b011-2019-b2f0-1113-6111-8582-7f9b.dynamic-ip6.hinet.net. [2001:b011:2019:b2f0:1113:6111:8582:7f9b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c4e59sm43375905ad.30.2026.12.10.07.45.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:44:16 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbgJb-0000000AF5A-2GVK;
-	Thu, 10 Dec 2026 11:44:15 -0400
-Date: Thu, 10 Dec 2026 11:44:15 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: mkalderon@marvell.com, leon@kernel.org, ariel.elior@marvell.com,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	ram.amrani@cavium.com, rajesh.borundia@cavium.com,
-	dledford@redhat.com
-Subject: Re: [PATCH] RDMA/qedr: Fix potential double free during PBL
- allocation
-Message-ID: <20261210154415.GC1855835@ziepe.ca>
-References: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
+        Thu, 10 Dec 2026 07:45:20 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yiwei Lin <s921975628@gmail.com>
+Subject: [PATCH 0/2] tracing: skip CALLER_ADDR lookups when no irq/preempt toggle consumer
+Date: Thu, 10 Dec 2026 23:45:03 +0800
+Message-Id: <20261210154505.50598-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,36 +109,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:17:28PM +0800, Guangshuo Li wrote:
-> A failed PBL page allocation frees earlier pages explicitly and then
-> calls qedr_free_pbl(), which frees those same non-NULL entries again.
-> 
-> Use only the common cleanup, which already skips unallocated entries.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: a7efd7773e31 ("qedr: Add support for PD,PKEY and CQ verbs")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/infiniband/hw/qedr/verbs.c | 4 ----
->  1 file changed, 4 deletions(-)
+The irq and preempt toggle hooks compute CALLER_ADDR1 / get_lock_parent_ip()
+as call arguments before the tracepoint or the irqsoff/preemptoff tracer can
+check whether it is enabled. On architectures where ftrace_return_address(n)
+is return_address(n) (arm64, arm, riscv, s390, ...) that is a stack walk on
+every IRQ or preempt toggle, even with current_tracer = nop.
 
-Lee beat you too it:
+On arm64 with FRAME_POINTER=y, IRQSOFF_TRACER=y and PREEMPT_TRACER=y
+(tracer = nop), perf showed arch_stack_walk at 10.9% of cycles under iperf3
+loopback and 8.7% under fio, almost all from trace_hardirqs_on/off via
+return_address.
 
-commit 4b3d0b1d36e7a56e6fe2275b3f282e9462cad0d2
-Author: Lee Jones <lee@kernel.org>
-Date:   Mon Dec 7 11:51:05 2026 +0000
+Patch 1 guards the irq_enable/irq_disable tracepoint and the irqsoff tracer
+with one check and evaluates CALLER_ADDR1 once inside it. Patch 2 does the
+same for the preempt toggle callers in kernel/sched/core.c and
+kernel/softirq.c.
 
-    RDMA/qedr: Fix double dma_free_coherent() in qedr_alloc_pbl_tbl()
-    
-    On DMA allocation failure in qedr_alloc_pbl_tbl(), the error path frees
-    each already-allocated PBL page without clearing pbl_table[i].va and
-    then calls qedr_free_pbl(), which frees every non-NULL pbl_table[i].va
-    entry a second time.
+Yiwei Lin (2):
+  tracing: evaluate CALLER_ADDR1 only when an irq toggle consumer is
+    enabled
+  tracing: compute get_lock_parent_ip() only when a preempt toggle
+    consumer is enabled
 
+ include/linux/ftrace.h          |  6 +++--
+ kernel/sched/core.c             |  8 +++++--
+ kernel/softirq.c                |  5 ++--
+ kernel/trace/trace.h            | 13 ++++++++++
+ kernel/trace/trace_irqsoff.c    | 16 ++++++-------
+ kernel/trace/trace_preemptirq.c | 42 ++++++++++++++++++++++++++-------
+ 6 files changed, 68 insertions(+), 22 deletions(-)
 
-Jason
+-- 
+2.34.1
+
