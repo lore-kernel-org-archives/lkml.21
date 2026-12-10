@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912954;
-	b=sRn/HQtb01I9jQwH0n4lw/8JqaGnBHCu+rHIGuyZ8Jf40JSut/WL7Ck1NTIuRCZ3TvxL
-	 DPNifpikD1rL5Eo/iIc7DIyfXyjDCBZq/wp2OReXwFYPkvmSA71VSu7zlusjLJvj1hs2u
-	 GsJoiN9D9n9gsVzqQ+dZD2EKHJnxBB51Fod+0OoZXO6EnfTRmGUgMflae2dlKS9hm76ez
-	 o9Pyc80AeOxGhvXMf3H8pQO1tjWvvszXLxdcQzJGJ+vc8AGofwrArj09mj6gqwT7BOS/D
-	 /9K8sglTSV4T1BbOv0+IlB77fIYVCDXTXbypPi4uE2IeG3U+VPDVF+bC+gyYRbInwYQ==
+	t=1796912966;
+	b=oxK00Kfs0KhF0qP++GgTzTPyxQjqyCl1Blra/NBr5ulU2JkGzdxMmxeKlAZUz5qkWurG
+	 zkpg8TyDXJ3VV7CaLFbs1k8F38AAA4+Ms/q9NZ4LwLwntfTa1g9XFcJVYOK60PvUJTfih
+	 ulvmL/XPG+t3w42G92RAGSahlhvQ+J+OtECr9WH0+htjHtg78u7AV5hNgzG5hZErxwcMh
+	 cUFE3bfTa6xna6zoTia4wdEKS5Sk9d8/QF7YKwD8siNPUVBrgO/PFjFyG3hZlDCFZaJks
+	 eb30ptLkWBplmGF+Ro/d3k85Voza87U88e/d0f8DnuRmCZNR8P7jNsn+WREaxZ5/3/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912954;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IZWx/wAklS03XfoLBextvSu1V+hQJNbqC9J9BQ1BFUg=;
-	b=GZm6+qNnxhEImYdJnmFMvnueUnZNdQhQ8/BcDd8+K8pBStUALD+b0EmXNfeY1i5qbhPX
-	 vqBKJWNRLDMtAQ9uoU27DQCiZRgh1FUeAqmY1SDZrZix3Ycdk4mb9Vm0lgyhRk03UYk6c
-	 FZ/mQm0D42WmyZL69wYuC7uG6J2ZmWQnxtGUt2TTw+7ly+hyGgfiS8REajWhhdJ/6/o9P
-	 CfT3iOW9Yz+hZOaaxT3vbwPPJCQ+i8swYJ27JK/gMl0Y9UvL74hT4rPxFOAiKfHQGV8Lf
-	 8xC9PdA87Gw55IXdL+2stmVd8zGKs0oDy15wswArFFGerSKk4R+nUxevPDhPtUtcoNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912966;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=4Cs2ZdC2/X8K6rcoMWwe71qj+a6lwmxJKccfEz4sgSU=;
+	b=e3iPDvQHZxNnf7+ZJ/LTlEXMQB+iLHbKLXjhANgEEKMz87+MPJRj4Xi2NFSNXPV6t88f
+	 V8Bzv5MbBduNANMNysIHSziwJ+EJdaxDs/yFPFMJXgd4Fp+3hZZapbrW4SSda8jW8JwJe
+	 nDjr9z7hkgpfrgk2h0jV0ltAUhipe7Uy8pZDTDYT24pZrHU1OuzdQZ28povRZqHLUm5t+
+	 vepnE/s0JEPemdkRxn1m3xGsuwI7DCxNBp7FleHGXMHnui5Tzzw045c/PyQTqj/AdTUex
+	 xMlvarFAltm8LiiS2Ixu1mlQTNmrrm67zD4GwPYrcABvqFydV2OgP9U0cwJnuRZptUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1fmmwJZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bb543qp1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78D9606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D59606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D59606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1fmmwJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40AD11F00A1B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:29:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912954;
-	bh=IZWx/wAklS03XfoLBextvSu1V+hQJNbqC9J9BQ1BFUg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=E1fmmwJZZMwdIPWrzmM734kxz2e/Ky6JoW9rd6LYM6CW7IbtIuIxdGm9A38cUvA00
-	 d93pI5e298gYd1zg/KCiLx7j3ofgT7vMsiWOXRqcQN6oNa8FhL9a1sSBTPmL6rg97x
-	 GCUXkfGaZmRZgV6VNmcP7/DJeFmmEt7ry9hjzAsODzHvSu4o5u763lGY7jfGx7vIug
-	 65AlojC0UUdBMJHAjfXFZHwn9upSNzaQX+yhf8CyPr4lBIQcIs3QNUmaoJXDlJ5SW0
-	 4QwY3+JOMFgMluBqfu+CIRVcFcVqLM7IsDIY1xmKKcIEcGEdk3Uax85hSoX/XttE8N
-	 uWGdY0P39PhPQ==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2586518e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:29:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFtJZLKB0FR21Mdn9So/lKn4hjHa7nYPJjhI8TC+uBs1hxzUbU07+GnuAwnIPlV6PJM62XrcQu5Pp3iZUY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfA2BYnMtYQgEK4mOj86XamkHnshd4GA7rmJj/vHvCTvncxYcE
-	9P1k3DL7s+7qlRi54Vb/fTAWDq5ddzrcaOn8zDLU96jXmHXNBboHQSR4ZWlyLaAiJ4Vrs3wjBRo
-	CXNi64A6JDfUF8yMIEUqlfPmRCm5jjQ4=
-X-Received: by 2002:a05:6512:2383:b0:5c3:8fd0:4b24 with SMTP id
- 2adb3069b0e04-5c3b4c3c0d0mr1671039e87.35.1796912953084; Thu, 10 Dec 2026
- 06:29:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bb543qp1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id AD8F74E41949;
+	Thu, 10 Dec 2026 14:29:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 719F9604ED;
+	Thu, 10 Dec 2026 14:29:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9DDFC11ED126E;
+	Thu, 10 Dec 2026 15:29:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796912959; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=4Cs2ZdC2/X8K6rcoMWwe71qj+a6lwmxJKccfEz4sgSU=;
+	b=bb543qp1IcyYIvwgojyDhxXyacLKWQbEBW6Wb/iMmUeNy0DE9KQjFP5bW5xX84vA1MNHV4
+	TwkmiFUGp//S9bSS0y8Zpvn8hy66cOKNEoMI70CBR2QUVkr4QjXq21y+my2pRWtTc4u3vJ
+	+3gYpRl2kPYgfsY5cTPL9xSwvFpWDckpsdRSRFzHHpsg0AIcmahIYm3dk+iNuhbxl919IH
+	SCJgOzmIVM2oDYbrBu3X7yeUztdT4uvLXt5aeG9PG9KeUdnn5ipY5MO8k43/JmyrhoL6z9
+	l3ohgEQPR/NShV+reG1ogbGi08QrsBj68g6wHe63glvU35TDAjt4cuhf9gELHA==
+Message-ID: <70ba045ced9f347729134c25c03e6614051dc757.camel@bootlin.com>
+Subject: Re: [PATCH v2 3/4] i2c: thunderx: Set DMA mask
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>,  Sunil Kovvuri Goutham	
+ <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, Shashank Gupta	
+ <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>, 
+	stable@vger.kernel.org
+Date: Thu, 10 Dec 2026 15:29:14 +0100
+In-Reply-To: <axqUL859wSaNAKJs@zenone.zhora.eu>
+References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
+	 <20261113134128.58826-4-paul.cercueil@bootlin.com>
+	 <axqUL859wSaNAKJs@zenone.zhora.eu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,47 +78,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-0-81d35c9ba246@gmail.com>
- <20261126-upboard-pinctrl-add-intc1057-intc105e-support-v3-5-81d35c9ba246@gmail.com>
- <CAD++jL=C7qZhWJRsdDiPWGKJms=x4jr-D2P4boNUdyuu75J7Ng@mail.gmail.com> <CAHp75VdRjBwW69nQToTXA-8BKGFnqNN5nTYKMisRO44AbCQA1g@mail.gmail.com>
-In-Reply-To: <CAHp75VdRjBwW69nQToTXA-8BKGFnqNN5nTYKMisRO44AbCQA1g@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:29:01 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmdqDyXgVRHNRrdLdJ8jSeUiif=6R=AcV0caUL6DpyGmw@mail.gmail.com>
-X-Gm-Features: Aa3M54rK9kHo5NfirV7uTq0epggDYPgMPr-I_3rBwEruA_rAumIlkdwHrCT3N_A
-Message-ID: <CAD++jLmdqDyXgVRHNRrdLdJ8jSeUiif=6R=AcV0caUL6DpyGmw@mail.gmail.com>
-Subject: Re: [PATCH v3 5/5] pinctrl: upboard: add device id INTC1055 &
- INTC1057 & INTC105E based UP boards support
-To: Andy Shevchenko <andy.shevchenko@gmail.com>
-Cc: Gary Wang <is0124@gmail.com>, Andy Shevchenko <andy@kernel.org>, 
-	Thomas Richard <thomas.richard@bootlin.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
-	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
-	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Dec 6, 2026 at 12:25=E2=80=AFPM Andy Shevchenko
-<andy.shevchenko@gmail.com> wrote:
-> On Sun, Dec 6, 2026 at 12:12=E2=80=AFAM Linus Walleij <linusw@kernel.org>=
- wrote:
-> > On Thu, Nov 26, 2026 at 4:10=E2=80=AFPM Gary Wang <is0124@gmail.com> wr=
-ote:
-> >
-> > > Add support "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
-> > > "UP Squared i12","UP 7000" and I2C/PWM/UART/SPI pins mapping data.
-> > >
-> > > Signed-off-by: Gary Wang <is0124@gmail.com>
-> >
-> > This is in series with Intel patches so I hope Andy can pick this one
-> > too.
->
-> I can do it, but they are not under Intel realm, it's related to
-> specific CPLD on the UP boards which are not made by Intel. TBH, I
-> prefer not to mix it, I picked up Intel stuff already, though.
+Hi Andi,
 
-OK I applied this patch 5/5 separately.
+Le jeudi 10 d=C3=A9cembre 2026 =C3=A0 13:06 +0100, Andi Shyti a =C3=A9crit=
+=C2=A0:
+> Hi Paul,
+>=20
+> On Fri, Nov 13, 2026 at 02:41:27PM +0100, Paul Cercueil wrote:
+> > From: Tanmay Jagdale <tanmay@marvell.com>
+> >=20
+> > Without it, MSI-X initialization can fail.
+>=20
+> in a world where LLMs write extremely long and unreadable commit
+> logs, this one is a blessing!
 
-Yours,
-Linus Walleij
+My way of fighting back ;)
+
+> I would still add a few more details for those who don't want to
+> dig into the code, but it's not a requirement. I'll leave that up
+> to you.
+
+We want to advertise the device's actual 48-bit addressing capability so th=
+at
+the ITS/IOMMU can allocate the doorbell IOVA in the range the hardware uses=
+,
+otherwise MSI-X setup can fail.
+
+This is also consisent with the other Cavium/OcteonTX drivers.
+
+> > Fixes: 4c21541d8da1 ("i2c: thunderx: Replace pci_enable_msix()")
+>=20
+> Is this the right commit?
+>=20
+> I'd say it should be:
+>=20
+> Fixes: 22d40209de3b ("i2c: thunderx: Add i2c driver for ThunderX SOC")
+>=20
+> If that's OK with you, I'll go ahead and apply the patch to
+> the fixes branch with the corrected Fixes: tag.
+
+Since I need to send a v3 for [2/4] already, I will add the extended info t=
+o the
+commit message and update the Fixes: tag.
+
+Cheers,
+-Paul
