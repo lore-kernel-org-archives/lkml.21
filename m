@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796932475;
-	b=BmzDTUbX9fm2zS4xYB/kSwSsGzbs4DwvALMltywyr0y7z4XAE+RGMK/E2f/dpY1qHYip
-	 xtb/sMogYSU1MLMcMIXXZyv6UKKSyWN9aqR8ZIkINtFCHAjVr2hduPmXoPJwtuzU5KxSR
-	 kwZ68RECgb8TQ4T08wPTXWbqvae5BWN2T8n23oe4SePx6Bvq2wDKqwgH3yFqIu+QljQwh
-	 F+CxDOV7nzkqbjvaKwk/LOErWCM98/5dvPaPC7RjuG6WwoKB6EFGol5JSgQ4t5gEHUDDX
-	 BbEZK7ii9U9/05d7sMyc1CflbfcLIR9RMypZOTtG7msIR4gefZdt5+OpgaV/LSb2WUQ==
+	b=4Vvd9TEWjbHBYPy7QfLe3wHsbTLz2ateNqNiKq4N7bruah2trwqNw3Od74Il6MvTvYG5
+	 wYaL5/roj/RTyBWBr1dGeriI2g0P7KDKj61rqMKUgulBwOkKppUZxUJlWfXP/g0Zz3n/x
+	 UHQbQ6oRYo175rgGTtknhnFtY/tluxwhYVXNVPW5QAzZDliQoink5wIwtUIddxRnmEaaK
+	 IL86NeA+exH01pa7nLhGP1co01CP3Q/m0Bx7vt7ua77T7A+/slO7U9SyBA74QM04K5EfL
+	 x03Dg3WQkz7fX6K9um1LE62I012XxPxtkmmuGB/7dqUBdGCgrkqyESe9zDvictcsPhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796932475;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AcQXlc93/otgFdNYTM/UPQ9KDv3HBRBPL9o8ndUg8o4=;
-	b=ekaqGPkr1OOcuS5BNdPlX3KEc2RyfcKB9kSl0+GEiCQ8tYcZYr7ecLfbr2s919TTm4HV
-	 9ze78t65bENlpLRL8zD/IP8BiCyLvhALHKXBoSaFEIV9g/XxKZ/ZF6mi6Zn8DmnyZK/ma
-	 9nOzkNs1QKBeer4cLdCjNXF+vWyNQWLsGcwLn7AoYA+2nCSXdgtkeBaXCFP4SmKVZoHiX
-	 yPYxGrsDWKlasXtAyHPp7gVyhf6+c8wvOinTsor1nwMwOqFFnB2kAlHxEfbsxHJSrGxhK
-	 zqpmK7gmTRr+jpHEscCJ3KOYKmgZ6Xs++VW5GaNd/J3WA7D2X3CF7FKcvr29anxJh3w==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
+	b=G97ERMnVXffzKa2MtGK4OxtxFVX6dPhfnuOVRymv/v2TwvBgnkGfmaBiu5Vm8tn6W8fT
+	 XZsDrl67oyqP2b9izCA6JAa3hkEV41GHj9LxyITlYlaQYKxDhJ1SQFCMF8tuceFniHjD0
+	 Svq5gzsmek9fXgUL9wzJAAgwqz4ze103wCVc+9Rlx+IK/nyMg7KQRV/5BjofCEhr0EbL9
+	 Sa9yIQGMvW5UhjDTsZ6ROGRkHNp8tTFhR+5UVafEh4F76y6FVH/8qaIcgpW02pvDsmJ3p
+	 WJfW83VJeHFnNfKG2aHa0QOFnPsOXWyMDkx6sqoqmIzuI6y8YFjiaJs1CdDSlVZE4+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD05LpZr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQgEg4Ql;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7B6606A31A;
-	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD14B606A32E;
+	Thu, 10 Dec 2026 19:54:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD05LpZr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQgEg4Ql
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796932474;
-	b=HT0cCuVZhQgAHfZ88sKwbXX4gDeUIKZE2cKhMyeb67vnQBq/JTpA26sZw8Urx/4Ec+3A
-	 Di/BsnIgwNkeSCqe7F0kTfDMpFxLH2eUfQAaBQU5IoEACvnX+c8M3gj4A64w+PVCwzlJR
-	 ViYP801ViBJYlnwipSECk+iictbCqFAizjjmT1UL2VR+Xd9HxSDYBPGHLqrvOadriRAIf
-	 3jjUGd8PbLk0lYZkRZ97F+B3fDUOqn+Lu55B6M6D/RgaN8neOkbeeZ4ptlAkzN1IIGjRo
-	 ydBAmfg9OJBQ+Yfb901MRPH8tepQzhqnt4GtoD0jsVqNJOuVoT2L1RuDdxw2UUVS5Qw==
+	t=1796932475;
+	b=XeqRldL6rmOAL01In+RnugaGjfoGZkvHdgYa4jLmtjbgQ/kDXWwOeDmxrbkH/TSwb39y
+	 o//e913g9AJf7X3sUa491BJkWS4nCwsKSt0nMJICrgzFfWirhtJ0Paf+ZKvwIREOYWPN1
+	 Yemxe6666qSoGfZxmW/K1iKZxLj4610DwATmj2HRF3jgds37IINXsTUV2foQ+GHV1gy53
+	 sm5fn46gXEzw11PT7KTwtq+vsC2a3VE8fW2O4N0dFF83YjUJW131Jq/YiRWaMvEZ2pv5M
+	 AMlg/uYYOJbMbcn2r6zNA1Bf6WxKZZSd8nCYuLLJrgHSXSUFjZZL4sPucKpgnNw+ULA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796932474;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AcQXlc93/otgFdNYTM/UPQ9KDv3HBRBPL9o8ndUg8o4=;
-	b=1po1o9SqVMYQfe5SIYV42eNedYDXTrcXaP70X5+vQ44P92hK3DTqpyecZmBDS+madi9I
-	 ocTyyQds0vYKvo9Pcrvt6O7vhIgQtWjuOBbp0PcWqke3hXV6eUEGH9+d/P1U6m0sVBKnO
-	 TJFHq27EgK1TXOyy4eJX1OJPW205EhWWR+GtkxjXb8WtHNqXRYhL7hbSBDIUBv4nZ+m99
-	 cbLOoD5Tcbzab6wLUcFzCQw8a2EHWTBk7dOfQovhLckTD9HTgKo5Wlmx+RLN+dGFAtUVe
-	 O0Z9gjfLgohJRdutwkGKM/O2tG0pkjZLKGt0I2F049kHIllJ2LC6woAPJgWW5BraadQ==
+	c=relaxed/relaxed; t=1796932475;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
+	b=nj2k9zFmXe9gzxL3tuI8shVbdF+E06nluSLBesLKz4CTJpqiVG5iFC4iLQTQ93t0WVMa
+	 i7MDhHj5SkVaqed7WOdeU3T0ZoUhNbcIWCp7r1IxfCBoZPqtMBCQL5CgjVudWbN7OU2Kt
+	 7pu1DQA5L08eodDkx5PvtgHOieFQsRqF9wsyucg1MyZh4YezvctibKTNqu2Nppy/wRaGO
+	 C5Ccw+9Uw3t44ivb7/syL0oSCvRlNCycbpBcUBeANf+Jiigrhbtcq0C9lhJR+sNprj2n0
+	 ycBGizVUWEnODExWEtn6m1s3+XB07uQi14uMR/ZJZBOgTFqg85WHDBhfZqIqKSOL35g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 146EF1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id C233C1F00A12;
 	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932474;
-	bh=AcQXlc93/otgFdNYTM/UPQ9KDv3HBRBPL9o8ndUg8o4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=KD05LpZrmN8OmyjvfSKhDpECf44/TOJJG+qjRVoLbXVto3RK3V3BuxI2g+FokKD8r
-	 QyIGBk+IucPagv/MmegMVyy19jz4phykjJIRqtfcLbzweVmDdwFZrai/QglbW14uyB
-	 u3bbCenZZlM3fiVrA7uV4gbQx+1yGthABSEaY7eAyVYDPHw1JmvRcAqqScJ3t/0mif
-	 pGEqY9o+2b4oqx+HWJgHU4WfgyaPVLparm72y6GI7vunNIg9mfgXxFwwDLL/KlufoN
-	 gqfhVcxnbb9TXiVeX6Sw8gLjxix7UmiXf1EH+WcCr5msbagtJ4j02N0MF0Gh9Ad23k
-	 y7R/xlPg1EoGQ==
+	s=k20260515; t=1796932475;
+	bh=keHTW1Fuu++zV4kfTTwxWY9jhM2Os3llv58DtBvkto8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CQgEg4QlsVsrdnYI3dbxbYwhQAbMhSYmlrTh2HkFFnMzyS8GDw1PVBdY3+wSUgPJu
+	 k3Pz9E9M1z3YQQpTY2jTwuntgtD4+gou7XzMvdjTLK6ZgSvaWYb52SULpZRicsO5+C
+	 Ue4bnj0HxjuIB/ycHIR8iNWEwNQXRWyqXUd1TNj8IVaXBGEGAccYL+jPf0WEHpwbwU
+	 UXRG3bQv+Aiuhmae5snvxCVmpA0SOApq8cN39KFo6xe9wGP3Nvt9btYQnGXHO0t5hV
+	 /vIEuG7O47YAfmnDxsU/ohtmfUswKsoNwFsTFMKjlYJus3YWLP2ATxGLnsIzSvT05p
+	 /mxoMWmlwNIrQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6BB28522A4;
-	Thu, 10 Dec 2026 19:54:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 533D8522A8;
+	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH RFC 0/3] drm/tiny: GPIO-backed parallel DBI display on the
- Securifi Almond+
-Date: Thu, 10 Dec 2026 22:54:32 +0300
-Message-Id: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
+Date: Thu, 10 Dec 2026 22:54:34 +0300
+Subject: [PATCH RFC 2/3] dt-bindings: display: Describe the Securifi
+ Almond+ LCD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,13 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2PTWoDMQxGrzJ4XYPt8ThytoUeoNuShaSRE5fMT
- +2ZUgi5e900IASfeDxJN1WlZKnq2N1Uke9c8zK3YF86xRecz6Lz2LJyxgXrrNHkNV6nZR7X617
- 1WCZ9XvOiS2KNhxidRbDBgmqCtUjKPw/5h3p/e1Wn/2Hd6VN4+9M+sSJfe1u9PVnCKpqXacrbs
- XPRIUcKsU9omGnwFql1DgZhMIdWLH3wDxVufGkXtwdMAxKFAKk3yMCOB+op8OA8W2BEAAPs1el
- +/wVuzmfkBQEAAA==
-X-Change-ID: 20261210-b4-almondplus-drm-gpio-rfc-a79921a81618
+Message-Id: <20261210-b4-almondplus-drm-gpio-rfc-v1-2-fe9a4d2abd2f@gmail.com>
+References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
+In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
@@ -100,63 +95,127 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796932472; l=2259;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796932472; l=3312;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=YkNb9T8YWzXSjdBOOZA+38o1omTVK+9J4GXYEKdEZM4=;
- b=GfDDZIxEKkNEf0wZ4v+Vo4EqDcWbcS0yEMENlmNbefqpXeOKUr4YWxMM70sfee/3i742M6C5Y
- 6SaZNaOgdnaAX1Ai4vvrHLXRqVNziE7lyF/evX7NVOQrswR5XZc3c+6
+ bh=XJmV6RAEZHWhVZeA8RhgIV/ejLsUzCPuOgqq/qLnFBc=;
+ b=AOYI/AZSwCrKNBmIDoVQ1wGAhGG0CXwLgXRZ8MYH7bt6tbANTN6PZCEQeG2E1VZTtJDToqrw2
+ +nRFPkIqBxyDfXDn/ckctI+DA6bl8PfQzumyopre8jWpnyZqGUghs8h
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Almond+ has a fixed 480x320 LCD with an ILI9488 on a parallel
-8080-style bus. Commands and parameters use the low eight data lines,
-while RGB565 pixels use all sixteen. RD remains inactive. The panel
-can use the DBI helpers for format conversion and damage transfers.
-The first patch propagates window setup failures and allows the
-command error path to run with a non-SPI transport.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-I'd appreciate feedback on whether drm/tiny and a transport local to
-the driver are the right shape for this board, particularly how to
-represent parallel DBI when the connector and controller are fixed.
-The series uses the standard GPIO consumer API. The board DTS and
-Cortina-specific transfer optimization are outside this RFC.
+Describe the 16-bit 8080-style GPIO bus, panel controls and backlight
+of the ILI9488-based 480x320 display on the Almond+ router.
 
-The board ran the GPIO driver on an earlier v7.4-rc4 integration.
-The tested path completed full-screen KMS updates and backlight
-cycling. Eight steady full-screen updates averaged 384 ms. This
-covers the board's normal GPIO timing, with no external timing
-capture at the panel connector.
-
-The devicetree schema has one dependency, the Securifi vendor prefix
-in the already-posted Cortina platform series. The driver needs no
-other patches from that series to build.
-
-Link: https://lore.kernel.org/r/20261209-cs75xx-platform-v10-1-157c730d7a41@gmail.com
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (3):
-      drm/mipi-dbi: Handle command errors on non-SPI buses
-      dt-bindings: display: Describe the Securifi Almond+ LCD
-      drm/tiny: Add a driver for the Securifi Almond+ LCD
+ .../display/panel/securifi,almondplus-panel.yaml   | 90 ++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
 
- .../display/panel/securifi,almondplus-panel.yaml   |  90 +++++
- MAINTAINERS                                        |   7 +
- drivers/gpu/drm/drm_mipi_dbi.c                     |  30 +-
- drivers/gpu/drm/tiny/Kconfig                       |  14 +
- drivers/gpu/drm/tiny/Makefile                      |   1 +
- drivers/gpu/drm/tiny/almondplus-panel.c            | 413 +++++++++++++++++++++
- include/drm/drm_mipi_dbi.h                         |   6 +-
- 7 files changed, 546 insertions(+), 15 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261210-b4-almondplus-drm-gpio-rfc-a79921a81618
-prerequisite-patch-id: 104c6fb668f30ac8c2c5b3b6c524c18caa8808c4
+diff --git a/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml b/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
+new file mode 100644
+index 000000000000..383f36d7b84e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/securifi,almondplus-panel.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Securifi Almond+ LCD panel
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The Securifi Almond+ router has a 480 by 320 ILI9488-based LCD connected
++  to the Cortina GPIO controller by a 16-bit Intel 8080 style parallel bus.
++  Command and parameter transfers use D0 through D7. Pixel transfers
++  use all 16 lines.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: securifi,almondplus-panel
++
++  backlight: true
++
++  cs-gpios:
++    description: Active-low chip select.
++    maxItems: 1
++
++  data-gpios:
++    description: Parallel data lines ordered from D0 to D15.
++    minItems: 16
++    maxItems: 16
++
++  dc-gpios:
++    description: High for data and low for commands.
++    maxItems: 1
++
++  rd-gpios:
++    description: Active-low read strobe.
++    maxItems: 1
++
++  reset-gpios: true
++
++  wr-gpios:
++    description: Active-low write strobe.
++    maxItems: 1
++
++required:
++  - compatible
++  - backlight
++  - cs-gpios
++  - data-gpios
++  - dc-gpios
++  - rd-gpios
++  - reset-gpios
++  - wr-gpios
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    panel {
++        compatible = "securifi,almondplus-panel";
++        backlight = <&backlight>;
++        cs-gpios = <&gpio4 21 GPIO_ACTIVE_LOW>;
++        data-gpios = <&gpio4 0 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 1 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 2 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 3 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 4 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 5 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 6 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 7 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 8 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 9 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 10 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 11 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 12 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 13 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 14 GPIO_ACTIVE_HIGH>,
++                     <&gpio4 15 GPIO_ACTIVE_HIGH>;
++        dc-gpios = <&gpio4 22 GPIO_ACTIVE_HIGH>;
++        rd-gpios = <&gpio4 23 GPIO_ACTIVE_LOW>;
++        reset-gpios = <&gpio4 20 GPIO_ACTIVE_LOW>;
++        wr-gpios = <&gpio4 18 GPIO_ACTIVE_LOW>;
++    };
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
