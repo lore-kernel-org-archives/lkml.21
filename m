@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893400;
-	b=TpNsINWgJEtc0vp8BSARDH1rLi2yz+hZ+9PzAMA0wOiyvaON7dOAAK1rfdrjaX5VnYeO
-	 pjAHGRASQnT8uVcmVNxu81i9NlV3Dm3ciiHJKNAKG9+9MVPVghomBiEBEIPfn/X7mQg1F
-	 4FoBIEgOHh4/mHqpY1qxjnZ+r61RWMHsTLFFbX14vUzghUcyjPdBHtI+vTR6/wG5FPEVP
-	 Y3iwx2vYXW5gN8/gYkNmUne+X//rc8Pj2y0FG6OoI0Dy15Ij76fqAPUpxTtQjJmqMOeoy
-	 q6+3wIi+pdEjxD1nkJSb42+LFwRj/wtNc76yIHnrwqH8da1SpHYFxBiMBD/+pHUh+Ow==
+	t=1796893410;
+	b=W93qU+r/9X8DRAOIQX351ztAFvSXjkX92uToPKfmSGdQNz6RJyryj4uEcTF1XVOEVdL4
+	 gN/NBJF5Awi2bPm1ypCgjeyxn2T6B6peooI10QFKRduIYP0df9S1ADncgDzbM+oCcE5Si
+	 JxGLl2VAhYfWThZsIrQ6oB2xaf5rJ9H/HnL3oNT4ITW+6wO4Byv2ZimBvnCRmayf5Fywp
+	 CQ8gTbnkUUgHRh+MQ2ZgMVZXZSM6nyKhQkBsN4rI3yzZwjgQ7P3InTfshO5AIQ2amPp5K
+	 wkEOyaAMdX7b58Rn1Xr8CtB74hYclaKjm13JJJVybbGGaA1XTQqoIYvd+JJzxcXkVGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893400;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WZSyKlALcVqYDPXlSYts+mm0ca7TzfFPrpYtnXTJy80=;
-	b=YLth09S3nKYVk6bxsFMsHfm5okRngSGlS0Mdu5qUKerWrHjrGvlSv0ZS6GrQAo155JPj
-	 Dszb8hR4vuAGW4LEWD+wdosKxLJp/OEezpcvXMu0syJqBoav61qpstamlPX3t0I5bPfLq
-	 1U7/uGqJ6legxHOTiLSJQX3oiVAnBTvTefVA3oadL5fERFTx9qDGoX5OjPN2rEzk6hZJ8
-	 XEz2n8k2/WkTzaAHeS+9jqUvq7VIkU3tOZl1UEoCHOgt5dzx7BNseJtEh/ZFIPeg0kxth
-	 ckfZ3HRAIVUMEljXRrYkmb40+gjXYS5httzo4AtlXyMzTKBuP8/LU/AYSRSEFGny3ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893410;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xO0aK7XLgKvdnELwuc8pCGdL+TvP3Eiwtnhuil16DQQ=;
+	b=njAvGhTNMUbzMOXHeNa+3UJ90QXe38F8rUAz9vSn57W2x+TV4hNinmAD+ZreVcwrBYeE
+	 jT3xOhPHQAYWi/AdbI5xSNSqboOnhPLGVpqeTjI+E2gj9+AXVofkYQMLMGSU8ltlRE5/P
+	 2Sr87me04wiLuQno78iNbk2HWJU29MHbPOvw6q5eizmyKvKLiF4BCKLtW0IItaszNZBKk
+	 qgYJ6ZzFpUnWUOg3mPlDkabSTRXWUfpGgY02W53Lj1poOk2pZJrVxr77us8TcZ+It8Ao8
+	 VaKgo3u8OeBNCfSBoXGsYFRKH4R9fUG+McYifppXxLKcZgdarWwg9c3eTzZUrocGsjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W2PdgDs0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFC27606A31A;
-	Thu, 10 Dec 2026 09:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC27606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChywECJd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC1C606A31A;
+	Thu, 10 Dec 2026 09:03:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W2PdgDs0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 430E1143D;
-	Thu, 10 Dec 2026 01:03:15 -0800 (PST)
-Received: from [10.57.18.105] (unknown [10.57.18.105])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 872103F86F;
-	Thu, 10 Dec 2026 01:03:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796893398; bh=9p3uc2w+qEDIDA+xQkF2WmJiL9EL16TKWSHj0Kd+wlo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W2PdgDs0DFmXA5XgRY6xZCKmJZ/aj9ykz5Y/4svST3XZSxtS4u/2Wr0uMb62xURx9
-	 GBfPojr6R+DMDFdJKnFfJfu/YIPRfWpBLSE1nwlVWjIAsYGUdCXSLogHLii5Tdv+6D
-	 72+kvRmSyzuR/r+6/J2cN97UdUpOi9PAWQTK5I1s=
-Message-ID: <bd4bc37c-56c4-4d9b-ad43-3ca233bb88b2@arm.com>
-Date: Thu, 10 Dec 2026 09:03:49 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChywECJd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F3F1F0092B;
+	Thu, 10 Dec 2026 09:03:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796893409;
+	bh=xO0aK7XLgKvdnELwuc8pCGdL+TvP3Eiwtnhuil16DQQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ChywECJdK+4yNgcQL+6izWmRYF53zFtD4v1rZosde1gS8UP3i+B5Foeu5jB7swAcK
+	 uyWssU7PeHw9+OutIW5DTwfKykhK1iw/TPgohzeEzReoefWpuqH3nxh79njH6Tazym
+	 UPO4EDcY0ca5X7QmPHMYZgy046z9lQaPOzIzlCJ4LPH7DQsSwlIYr6DXY8RTgT3vOe
+	 /k5PomGcYlM+eVXxALmKU1gXu+iyvxcMdydioPIPpV1aHObz8sLp7Va0cTs8FXwpz+
+	 92t8ADgWMzcy+RRoMaQ4M7BnedFZjsz3WHcykDN2wtkV9kCyGfaXe/GzB3CwjnWgGG
+	 /HKr3cBgfIoTQ==
+Date: Thu, 10 Dec 2026 10:03:26 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bhargav Joshi <j.bhargav.u@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, Mark Jackson <mpfj@newflow.co.uk>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org
+Subject: Re: [PATCH v2 2/8] dt-bindings: arm: ti: omap: add EETS PDU001 and
+ Newflow NanoBone
+Message-ID: <20261210-victorious-hyrax-from-wonderland-c610cd@quoll>
+References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
+ <20261210-ti-omap-dts-fix-v2-2-4b0904c4688b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,81 +62,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] thermal: Use dev_err_probe() for direct probe errors
-To: Sumeet Pawnikar <sumeet4linux@gmail.com>
-Cc: linux-kernel@vger.kernel.org, rafael@kernel.org, mhiramat@kernel.org,
- daniel.lezcano@kernel.org, linux-pm@vger.kernel.org,
- hayashi.kunihiko@socionext.com
-References: <20261205173151.725935-1-sumeet4linux@gmail.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <20261205173151.725935-1-sumeet4linux@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210-ti-omap-dts-fix-v2-2-4b0904c4688b@gmail.com>
 
-Hi Sumeet,
+On Thu, Dec 10, 2026 at 02:45:09AM +0530, Bhargav Joshi wrote:
+> am335x-pdu001.dts and am335x-nano.dts are in tree, but their root
+> compatible only lists the SoC compatible "ti,am33xx", so it does not
+> identify the board. Document "eets,pdu001" and
+> "newflow,am335x-nanobone".
 
-On 12/5/26 17:31, Sumeet Pawnikar wrote:
-> Replace the open-coded dev_err() and PTR_ERR() return sequences in
-> the thermal MMIO and UniPhier probe paths with dev_err_probe().
-> This preserves the original probe error while providing standardized
-> symbolic error logging and deferred-probe handling.
+So basically you "Document compatibles for existing boards foo and bar,
+which lacked the front compatible so far."
 
-Good catch.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
-> ---
->   drivers/thermal/thermal_mmio.c     | 9 +++------
->   drivers/thermal/uniphier_thermal.c | 8 +++-----
->   2 files changed, 6 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/thermal/thermal_mmio.c b/drivers/thermal/thermal_mmio.c
-> index 201b70b6be58..dcecdd27ded8 100644
-> --- a/drivers/thermal/thermal_mmio.c
-> +++ b/drivers/thermal/thermal_mmio.c
-> @@ -69,12 +69,9 @@ static int thermal_mmio_probe(struct platform_device *pdev)
->   						     0,
->   						     sensor,
->   						     &thermal_mmio_ops);
-> -	if (IS_ERR(thermal_zone)) {
-> -		dev_err(&pdev->dev,
-> -			"failed to register sensor (%ld)\n",
-> -			PTR_ERR(thermal_zone));
-> -		return PTR_ERR(thermal_zone);
-> -	}
-> +	if (IS_ERR(thermal_zone))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(thermal_zone),
-> +				     "failed to register sensor\n");
->   
->   	thermal_mmio_get_temperature(thermal_zone, &temperature);
->   	dev_info(&pdev->dev,
-> diff --git a/drivers/thermal/uniphier_thermal.c b/drivers/thermal/uniphier_thermal.c
-> index be4474729b59..43b5ba5606de 100644
-> --- a/drivers/thermal/uniphier_thermal.c
-> +++ b/drivers/thermal/uniphier_thermal.c
-> @@ -285,11 +285,9 @@ static int uniphier_tm_probe(struct platform_device *pdev)
->   	parent = of_get_parent(dev->of_node); /* parent should be syscon node */
->   	regmap = syscon_node_to_regmap(parent);
->   	of_node_put(parent);
-> -	if (IS_ERR(regmap)) {
-> -		dev_err(dev, "failed to get regmap (error %ld)\n",
-> -			PTR_ERR(regmap));
-> -		return PTR_ERR(regmap);
-> -	}
-> +	if (IS_ERR(regmap))
-> +		return dev_err_probe(dev, PTR_ERR(regmap),
-> +				     "failed to get regmap\n");
->   	tdev->regmap = regmap;
->   
->   	ret = uniphier_tm_initialize_sensor(tdev);
-
-
-Reviewed-by: Lukasz Luba <lukasz.luba@arm.com>
-
-Thanks,
-Lukasz
+Best regards,
+Krzysztof
 
