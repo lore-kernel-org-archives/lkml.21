@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872451;
-	b=uS4BndKULTr7s1WpTWsW+VYVQvo0zrFGYWP+FUyAkw0R9VoxbxtlzDK/L54ouY/2FYEO
-	 ZMHTFgMUSnP8OlrMx8bGmx3jXQikLAs1f/f9ZlUzM1Z4H1ktBdRezRemzNfFj4Zc+QSon
-	 7RtnKjq593x5uMq6GB0bGa/FmE+61zkOM60Vd7m/CFep5R+dnry7HhdChRDgZA6qaU6/I
-	 93B/dowYR8BNFyitXuhkyL2+YdgJ0gqs1JmVB/8f46tytifN1i15+7Ed/mNMYnntkkFol
-	 MynFE6ZELcxdP+GHVCm0Fr0WlUQU6c0knUl/EdFx4H5q1sJJsGfQy3kCI4/wIq12Bpg==
+	t=1796872452;
+	b=VriFjNtZI3tUeaAgq1p9bZ3Oq9Uio2usBbKCeg9N6KEnDaE3uVbEtKv3IIAtTjTGV5ib
+	 oPP6vcppLQzKBBr1c33XtUHyX1S8J+3dW2at0bLRVxHh4qljWvcDGjjFv6N79vRjHb21C
+	 f/y+CTELSMPEyFo3Gx49heWf4VdFyr0fEpfKTccDUVZ7RUUmXaTm0dd+Vf+TuwugwkjuO
+	 5R634/y3ssuyHNku+5QHswBKX7wOQ3902d6uYleUKBV+sVaEFquRSUwOCi7JE6iWT1eHN
+	 PGyTRs98q/Fv1QiN7KdXeTMCD0DWYH6ycWJWzKcXVXsXonasuz2IfLNIQTJasBS8yCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=P2FnDoi58NXI2F9jrxwvcIAWB3rd7LsYTL3JSdbkLJk=;
-	b=eKVJTrLLSSgPAEpNCwtdVx4D8J8y8IF4oDetusNpEVLTmXanWU7kljH2b27xQZTuNX5p
-	 HNBOlhZU22GcC4JgH/DVN+NDWYvAqSKXWb+5aYY2yJD+ktKCpo+pmogpJMg6NOPl6Lboy
-	 uP9eVAjIOarjDyvztgomcVKxLEv8F+wn+vG/HcLDqJDsQ4ts3oENeHvgupRTt1+UEC8f6
-	 hMw4nJ8SpUPKl3OzNCpMyApQWeWPO3IZ3n60/sHiaYuwTu4LoAgBr/9jmblgiTErolYri
-	 bbb2EnsKcD45819JOHNBGQLxPwT1nbIqvPxvTXFdWxcNs5qCgdxLoE1PnEvZmTnMKmg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZegjzbBYiDxYzsV0Hi7tSb4GpEfXpxmbaa6ogSasnng=;
+	b=eBVDcDJMU86gWJisL2cryhENU3boP/gpvQZlmIU/j6q1lySxJW/J4iEqBE0uWb+vTULy
+	 SWHnSJqdqfMOVFbfFYQ5qgp7tNpoMJIgBvcAkVMf0k7hpmA7gTubwHvjBknr9gFAtVAf1
+	 9Npa9+gv4YnHXw0h08L/eFKx3fKGnZ4xgHR8gvf6y+t+vH/foRnj9fPihVDoOQDiKBid+
+	 Xvi8AnYFV9QXKM2WT55bOdqHCzQ/nIYpjjBd2Y3F7s6s1s2L+6ZIs5BFZGqiWzTah/NRd
+	 BbXm2SIlkgex8n+5WzoMIoyeBNsmDsxoYl01mnqi6yxW511K0JzrrIzGmzYya6A6dpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=XLVXMNGi;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=tEcO4nTJ;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D21E606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:14:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D21E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4C6606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:14:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4C6606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=XLVXMNGi
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-53664b4860bso1972001cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:14:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=tEcO4nTJ
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55c48582654so16022511cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:14:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796872449; x=1797477249; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P2FnDoi58NXI2F9jrxwvcIAWB3rd7LsYTL3JSdbkLJk=;
-        b=XLVXMNGiv5ExoK9Ue39lNZ4lIQCPy1umakGsaABaYOtJJfBqmXTede5f6VYu4CqgvS
-         OIeVTPLrGp3eHyHPwfiQedV7I9iCTx90wVbS5boHYxoDphr441Kp+1RMemvxskaU6+Bc
-         1PBy6YydXlOfWpEX4wLb4VGmEcYRfC43qQ5ywYn5JoyWFI6COhEFjmZ6jeUDKAJkWi6z
-         mrQK8bZG/em2f+UATUaNwgyswI7mndNl5oCByW79qYES6T431qw4hNfgAOjJQb2DkQ5i
-         OoeCsSIQQ08UH3MdPGZrNJS+URMTYiC6c8/H1WyuBIcIU0fLJy6+aMhQdvdav/jm+S53
-         vptQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796872449; x=1797477249;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gourry.net; s=google; t=1796872451; x=1797477251; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P2FnDoi58NXI2F9jrxwvcIAWB3rd7LsYTL3JSdbkLJk=;
-        b=AE4yiJ3wJdS6XsI4yQdqohLXJLPDciPz3xtApI6LNVTQs1ZPepKmZRbZsaV+fjiV2/
-         OKTBNIst7YUOeaHIOrEt2VxyvYyr4TuxEoVQjkFzuYqtoPf1+pyog4VsttEf+bjCWIP8
-         PWeM1KtI0noTN8HU6dqO/2aSCowqr4v42cT9MIrgMud3H8zHSEQ1NyGFRhcb6QuP8tOS
-         a8D/Byr5fjRI1Cb4vV+5n3QMge/6vz7/sfbDObgDVI89XBTu0z+ot0Y8ElRjt/51njtz
-         i3wBTA5wSn3Qyy+6ivNhs8pG2SMQqVedypY9RRJeB8pGFdWBxu9ka19mQncRKreqP8eI
-         q5gQ==
-X-Gm-Message-State: APuU4Z9seD5emXrzZStdzjkAn/D64liC1RGo8j5IlVgbr+2yZn7swhE+
-	af9KqwiDWS1m19Dq9SxYerBm17r8SCfwF1FzJ/DmzrF6EaWEA5De+laGSgrTmKbf0DAKw+9osmg
-	sYiWt
-X-Gm-Gg: AZFdTZdxxZZ3p9sdI47PjlUGqPA3Fx573GLVlD4/j0+gMLJB3ezicXg0h7pNJtnZskV
-	ADqeYh1Dgu3eoJUYOlFBkdVOAMGcZcmdUDysGf1ukyyc+yw4/48uv9D7EaomswZGZPr/DHzDNlu
-	kW9zboQTAbqNhggxf+VowRMU19HmMDrtWD8fmnZgdRUSaszF0+w2gHXHRswa4eD/aHEDcg/i9we
-	6PS2MxFTvqNYVr3se1kNQPBF5t+rTDXJru1XAxsxDB2+vjoWF02Zn9vOtJ36wzDBNzpJ9bwTh2r
-	OtZdLauBpnLuAxwb4DRs/OFMhLmSl/6n3HeDA+5HLPmpkh9BSHDXWeOiTaDahVqCRR8qYdSRzWj
-	XKQgtEW4Op0NtQjjR8j0Ku78wiOvlpPttEw74kheGdadK/7BfD3ngh47O7jxng5jAgaydmgNoqI
-	pttl7lW7ceof7o1i4zmO6sYgzamRcwiwJuw0WVLWu43feBdWBxFSM9d1L+2WfHonX86NPmPx8i7
-	mFi6tWYC9AWbWOwMlI/vd63wo/kntwnUDu90m6S4lczHy0A5LIoWFQFRvbpg+B5vLpjdac3kpxY
-	WfL5ydm9xmcmsiJdIimj/YcBblBjifUhJyUkdICp/Elsn1IOnNT+MBzbvYy/Q7VruBeBVmSH5TD
-	W/R0d1NiBDU4EJWog8W01E/TGlXyf
-X-Received: by 2002:a05:622a:6114:b0:536:64fd:7b5c with SMTP id d75a77b69052e-55e7da75151mr75568501cf.58.1796872449253;
-        Wed, 09 Dec 2026 19:14:09 -0800 (PST)
+        bh=ZegjzbBYiDxYzsV0Hi7tSb4GpEfXpxmbaa6ogSasnng=;
+        b=tEcO4nTJR/Pn30e8mpWikqFDotJpXT6OUOo7wHJWYlAz5gv2waTM2SYI6OtwE7BbdN
+         IAP2gNQ/PRcbsLg3eIaHG8B7MrZ+XMIMuGPGs6eeZWNitkjhLNGlP+SRy38yxXrltQ92
+         vNAlKtUi330FL9sKVwkAA04JPDVNXLQLhBwdCCIlZa7By/TbHGTV/W2wPbWmd50cx7Sb
+         68HdvpQifwx0T5o2CpicE+LRdHDRfTSqRWBbwLdJ8Lx4HN61J3vhT7TrxjkschKdV5gQ
+         I2/gwU1MSAWhZP6YwLqZUwgWevT+3hmudUxHRQUTRRIMcCbc0QgcK9zLwMRPLViZc8Aq
+         9K7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796872451; x=1797477251;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZegjzbBYiDxYzsV0Hi7tSb4GpEfXpxmbaa6ogSasnng=;
+        b=oTw+7BI6kQQ+kah0Oeek/ZEDk1V/wng5nX9/06dnJXoUkAt0crewEk2Pb/G53QDzda
+         MX0hRShKDB8uBKiqGBIaoPYbvWbJ1YTYa7cnoe+HNbapuW3I8kN4WAvbUT7QK1su5w61
+         m0Y3veHrHhiKtzIb3sXto2i1B+kWpjKEH04fBo+TulCizIDWf4KuSWsyJnc/k9+Ezc3H
+         YTNz52I/NhbKcejpFg1NBhYs08eAE1d2wZAcMfo2MO+SlXAIiO9UPV+tksp56zbfhYiS
+         HWN6OOYQhDdPgxYNWFlk+t9/JmvZZapJIlBEM9B5bZL+/fvaE/BuZBVJh0pghVmU7XJR
+         nL8w==
+X-Gm-Message-State: APuU4Z/fjddI15A+n/HRSxptKAzzKtcaCSbyEm3ErbJxcqeIYRC0kTmj
+	DwG9lV1IoOtSqj9YiU8SZcIs9mdb3z8exQMGNDBJEmfibu0c2jQ3akG8HgX+xVkSwns=
+X-Gm-Gg: AZFdTZcfkOUB8n9jfphTdzrja8PGgGhhkwiru033mI7s/1PIsUt8W+dMhslJqrY3QLP
+	MIBSN7/YCgadFPrVIOHOPtY+1cuQk8w7GzsfSHCeiDcd9BiWKBMz1pQ1A5b5JrH8T/IULEVx2Cd
+	nymIq4T3IxvyoU7iFs09ayA5dTULP6tuJJxV7NJeuJrk0peFDDN+3OcbG26WFdFOVoLZTyt7YM1
+	RWcjD6SbS1JxRiB8kEJSHER33onBvIguUCBN8wg7vY89/u6flDGilkm/suElS4gA39gYgfu6dSh
+	iEKnoINEbXYlLJfPoiS1JJRUjCrN9fZkkerb0BWvakbpvkoqZ6LmYuHeBR0gtjrG0lKlqZUspbi
+	fHOwxD7l8Zw0qzbar5fVvp1KZ4izfr3l63VXWBz07zPvkwwzfjSAvE8TTGeCiTQZTIpXcBasivw
+	Ym4HbY0nSaKXtHDM5dUttk4AqWsLjp0cgwUUgF0GitKi31SH2TELulhXwN44x/+1NsxcVQL0DCK
+	cjYpkucVrLwIFZE7u+T4tpKDsH0IEmu+s2Y0plM0B5VSbRHkvASBtfFGUcIkNjRybZaQmEWE4Fe
+	sAN04ri1q4MYo8j5Ib+KQbvlgZdCjVbvRdfdyX3XQr2jvVphvMv4UeE+ZvuJYRqieuQ4IDuolnY
+	LQCpCsBsxgG7XYpufqjSuhC5idTta
+X-Received: by 2002:a05:622a:4a8a:b0:537:af99:ad44 with SMTP id d75a77b69052e-55e7da61663mr71521321cf.57.1796872450572;
+        Wed, 09 Dec 2026 19:14:10 -0800 (PST)
 Received: from gourry-fedora-PF4VCD3F.home.arpa (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45c701sm36947781cf.17.2026.12.09.19.14.08
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45c701sm36947781cf.17.2026.12.09.19.14.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:14:08 -0800 (PST)
+        Wed, 09 Dec 2026 19:14:10 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -90,10 +91,12 @@ Cc: linux-kernel@vger.kernel.org,
 	david@kernel.org,
 	jannh@google.com,
 	akpm@linux-foundation.org
-Subject: [PATCH v3 00/10] mm/madvise: refactor cold and pageout page table walks
-Date: Wed,  9 Dec 2026 22:13:53 -0500
-Message-ID: <20261210031403.3567263-1-gourry@gourry.net>
+Subject: [PATCH v3 01/10] mm/madvise: name the shared LRU PMD callback
+Date: Wed,  9 Dec 2026 22:13:54 -0500
+Message-ID: <20261210031403.3567263-2-gourry@gourry.net>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210031403.3567263-1-gourry@gourry.net>
+References: <20261210031403.3567263-1-gourry@gourry.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,59 +108,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-MADV_COLD and MADV_PAGEOUT share one page-walk callback that handles
-huge PMDs, PTE-mapped large folios, ordinary PTEs, folio splitting and
-deferred PAGEOUT reclaim. Its control flow makes page-table lock
-ownership and split retries hard to audit.
+The MADV_COLD and MADV_PAGEOUT page-walk callback is named after its PTE
+implementation even though it is registered as a PMD callback and serves
+both LRU operations.
 
-This series splits the callback along what each part owns, with no
-intended change in behavior:
+Rename it to madvise_lru_pmd_entry() before separating the PMD and PTE
+paths.
 
- 1-3   rename the callback, share the folio filter and LRU handling,
-       and use pmd_is_valid_softleaf()
- 4     factor the folio split and release used by both paths
- 5-6   separate the huge-PMD path
- 7-9   separate PTE-batch processing, the scan under the PTE lock, and
-       PTE lock ownership
- 10    share the mmu_gather and page-walk setup between madvise_cold()
-       and madvise_pageout()
+No functional change intended.
 
-Helpers used only by MADV_COLD and MADV_PAGEOUT take the madvise_lru_
-prefix.
-
-Testing was done in a virtme-ng guest with 4 CPUs, two NUMA nodes, a 2G
-swap disk, 16 hugetlb pages, THP set to always, CONFIG_DEBUG_VM and
-CONFIG_PROVE_LOCKING. 
-
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
+ mm/madvise.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-v3: rebase on mm/mm-new
-    patch 1 - pmd function rename conflict
-    patch 2 - VM_MAYSHARE conflict
-    both trivial, nothing substantially changed
-
-v2: https://lore.kernel.org/linux-mm/20261014183024.2075709-1-gourry@gourry.net/
-v1: https://lore.kernel.org/r/20260922235830.2350770-1-gourry@gourry.net/
-
-Tests:
-[0] https://lore.kernel.org/linux-mm/20261014175756.2035176-1-gourry@gourry.net/
-[1] https://lore.kernel.org/linux-mm/20260922235830.2350770-2-gourry@gourry.net/
-
-Gregory Price (Meta) (10):
-  mm/madvise: name the shared LRU PMD callback
-  mm/madvise: factor shared LRU folio handling
-  mm/madvise: use the PMD softleaf validity helper
-  mm/madvise: factor the cold and pageout folio split
-  mm/madvise: factor huge-PMD folio processing
-  mm/madvise: separate huge PMDs from the PTE walk
-  mm/madvise: separate PTE-batch folio processing
-  mm/madvise: separate the PTL-held PTE scan
-  mm/madvise: make cold and pageout PTE lock ownership explicit
-  mm/madvise: share cold and pageout walk setup
-
- mm/madvise.c | 452 +++++++++++++++++++++++++++++----------------------
- 1 file changed, 255 insertions(+), 197 deletions(-)
-
+diff --git a/mm/madvise.c b/mm/madvise.c
+index ff6486573e83..bbec43652cc1 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -400,9 +400,8 @@ static void madvise_pageout_prep_folio(struct folio *folio)
+ 		__folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
+ }
+ 
+-static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+-				unsigned long addr, unsigned long end,
+-				struct mm_walk *walk)
++static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
++		unsigned long end, struct mm_walk *walk)
+ {
+ 	struct madvise_walk_private *private = walk->private;
+ 	struct mmu_gather *tlb = private->tlb;
+@@ -608,7 +607,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ }
+ 
+ static const struct mm_walk_ops cold_walk_ops = {
+-	.pmd_entry = madvise_cold_or_pageout_pte_range,
++	.pmd_entry = madvise_lru_pmd_entry,
+ 	.walk_lock = PGWALK_RDLOCK,
+ };
+ 
 -- 
 2.56.1
 
