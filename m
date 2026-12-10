@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895806;
-	b=BAhE3jKdO97BSeGZ0J7sQpFFqrWhoMoH1kYzv81745IX9mP3O4jLP1yJNosMEChGWhJC
-	 zORzbuZBgXPXjf5sRR84fJVvLG+hLWm9OqWaXqgiAaAzPEic6LHrT5NaXQgS/Xvhj+Zcr
-	 jlDLHdvu8pal+J5mT5JRDfldl8RPxBQGskQnLjqB3vW85MIcsB/kgywfdUf+e0dqLiT+g
-	 ekxydfehXaekk2Znlk9bQ5BXaeE9tuX50OUxsCwZNvlAsefPkVqZR7FvVLUu5gu99lJEi
-	 lQViJdP+enjBCEAvWrkL/oL1A6mQX+bHAGdQ7P5+fdLXikBIQpTSmOFaNsminTbVS5g==
+	t=1796895851;
+	b=gnS+PKZ5IFjo+80iIqfDXSeUX6kmQXEyu5zxDwYAz9Fw3haBZR4fbZW2n3P7KXLE+NgX
+	 YSRlERmRWgfemzbH1r8vwM1doI4vjVxRtol1+pRiyhWVqy+kQNB73aqynZXuBSrHpaU5K
+	 apBeaonPGjX3skn7e6J58hZaSNhOjJj8fS4kfD9xhKaGYvIzBcenTEgaiRukZ5841gEOc
+	 IiBuyAzK0JwKQBa/iVg+zlQaUmOzXQ7UO7buVIL/tmTcHlgTkPgsPBEvbrbhAL3yLzywR
+	 PXsfpJ1pDQSPtafYhjaRx3eRaGY3oRRuQOEeTK/c3vNoliYmfMbDQZN+JLINFvB05/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895806;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=ylFKZJNZzjpMSdMbPp29+SX3iHj63oZVtix52AEDZI8=;
-	b=N4y4b692A4WgEQckJwWEXW4lSW7OrbCvaM8Um0m6Dg+SdEapUWV+BGtDdFrHefZX6mpQ
-	 2O5O+uv2YWi4Om5sI9CSp7GF/LS8qqgrpiuX6Otd2c1q85zDEkVZAgc+tcQAjgVXDb6Et
-	 qByEqQZlxeX2jso+C/Vs4E3Wr3Bwlp8Kj4UGccXZx76nXdY/zM+q1PRgqBHkn7RGTUhhw
-	 0oVNtprptxzx6qRXO6Y1ma51w95N45HthpIs03M14GPQAAkInqNL/phGOborvSc5DaoJz
-	 8Kzb3cnrtvJIKRz758YQyhpZENqWNA7Zhndia+J4IidffHhjL3VWMgIx+TDpu1VlCeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895851;
+	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=EcnuvgMLulO7P1z79e7zh3Y0NZZPvVYwvg0BvVh8BpI=;
+	b=KUq2IksQiPRf1tHGMpo3exM7mJelMQerOJH/fyXsXATYItOmOJQCA3kK6ueJvSE1jvdD
+	 ZzXFxkC5r7Uh2/cqBWSJrYzSUPMjUjKN0WEcxpgBC1AAOHGnrjjEUwV7qycQ0ZSl/amkS
+	 nj3DVfOl6PRtXcfSzCHGA54N3owA6auqCBuBnjaGlIu+Y2XyNpn8vrcA9xYbEyD4vvoJI
+	 B3Uu+gSfTZ5Mod+8vlmB6YvxZ7LNmxnIWd0wl1uo3+uVMx8lf0KQbV1Oyds56e1+5752l
+	 Hp4uLOcdgePS8Aqe2HGq+h4fk4d0EBRv3Rs7YN+wtCzsNe1QhhOCAA7xS7P1/MUkObg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JBgq8djj;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=korsgaard.com;
+	spf=pass smtp.mailfrom=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Jzv89TtS;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B58606A335;
-	Thu, 10 Dec 2026 09:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B58606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A95C606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A95C606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JBgq8djj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796895806; x=1828431806;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ylFKZJNZzjpMSdMbPp29+SX3iHj63oZVtix52AEDZI8=;
-  b=JBgq8djjOgrDpVhYTKcfra2yfZUg7+lQlaUfQvpLVHNvrWIMktWxqu9A
-   uGnBN794YrVmKsGAmT3e56cHuuh+uGnxW6LPI7V0nOiCF7Be2mVQHKGI6
-   FIH9rMaykjmLqSTd9DjRXR0GNc6sOLXlEBPI3z+HxTtjJ+0ZydHJumQ05
-   CEb+kJ15y3hRHAwRtRsg9WHqji5pPBANRJjR+u8PIwcC7+KvUZri05GqW
-   mIXyOgjChzuEgdUsqjqNGraxrZrY5H/hPiCguoDOUgfHEHgr4gC2uCXBQ
-   VKWnjM7xeu64wktdJ5PCaLkXfzZ/pObEPC4D7y7b7+EveAakDo/lCqIgH
-   A==;
-X-CSE-ConnectionGUID: QwlIIZalTYKG6lLYPRQd7A==
-X-CSE-MsgGUID: kh8Q5H8dQ+OY37Fa6b22vA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5829792"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5829792"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:43:25 -0800
-X-CSE-ConnectionGUID: yqrJNUBLS72KHR2NDwMr9g==
-X-CSE-MsgGUID: r9uafXDKRIez7wGN2GO1zg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15328600"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:43:23 -0800
-Date: Thu, 10 Dec 2026 11:43:21 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Rui Wang <wr574332525@163.com>
-Cc: ilpo.jarvinen@linux.intel.com, gregkh@linuxfoundation.org,
-	jirislaby@kernel.org, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] serial: 8250_dw: Handle fractional divisor rounding
- carry
-Message-ID: <axp0OSNx3yWxPU62@ashevche-desk.local>
-References: <20261209113600.446-1-wr574332525@163.com>
- <20261209121737.1855-1-wr574332525@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Jzv89TtS
+DKIM-Signature: a=rsa-sha256; b=Jzv89TtSdO/zomfqYNuzHu4gLeTZZktrVAwLOXtg0JpfQiAoawY/2ymR3B0aC/vqDZ8XpP63MJ8Dqnym2T03A4Q7ScQeatROsox8Y+DzexyfhcbQb8I+xUG1cW4Nvazf5gvl5C7JtYKrrj0MFf2IM1UwvBLHhsU0ElWEhXy6uy6XfpkAQkmG4GGiAQtbOwwPWq/FiMJOSeLxGnajla2KQBH/8iS4aBRMbgO4rruaCMPYHGbYi0H8jZoaT1f8SS1jIOTO89d89EmG1lKMa/XH+Nti9VYpJ3uEU5xCruE+f2NgVbKgWk95wy+1FVkuHVpQJhRa6sNG1B3kABQmgcZpEQ==; s=purelymail2; d=purelymail.com; v=1; bh=Skp2ICEkadYGaKHMedEj4v6xV9sfMCh5XUJ4ZjmaQAU=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1113601586;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Thu, 10 Dec 2026 09:42:44 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+	(envelope-from <peter@korsgaard.com>)
+	id 1xbafj-00000002nrt-1Pwq;
+	Thu, 10 Dec 2026 10:42:43 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Lee Jones <lee@kernel.org>,  Jiri Kosina <jikos@kernel.org>,  Benjamin
+ Tissoires <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?=
+ <lains@riseup.net>,  Bastien
+ Nocera <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason
+ Gerecke <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,
+  Johan Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Sasha
+ Levin <sashal@kernel.org>,  "Mario Limonciello (AMD)"
+ <superm1@kernel.org>,  Kwok Kin Ming <kenkinming2002@gmail.com>,
+  linux-input@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-usb@vger.kernel.org,  greybus-dev@lists.linaro.org,
+  linux-staging@lists.linux.dev,  bpf@vger.kernel.org,
+  stable@vger.kernel.org,  Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+In-Reply-To: <2026121009-landfall-pronounce-be9d@gregkh> (Greg Kroah-Hartman's
+	message of "Thu, 10 Dec 2026 09:54:20 +0100")
+References: <20260601083642.908433-1-lee@kernel.org>
+	<20260601083642.908433-3-lee@kernel.org>
+	<877bhhy1tg.fsf@dell.be.48ers.dk>
+	<2026121009-landfall-pronounce-be9d@gregkh>
+Date: Thu, 10 Dec 2026 10:42:43 +0100
+Message-ID: <87zeudwjxo.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,84 +77,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209121737.1855-1-wr574332525@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain
 
-On Wed, Dec 09, 2026 at 08:17:37PM +0800, Rui Wang wrote:
-> The rounded fractional divisor can equal BIT(d->dlf_size), which is
-> one greater than the largest value supported by the DLF register. The
-> driver writes this value directly to DLF without carrying into the
-> integer divisor. Since the extra bit is outside the implemented field,
-> the fractional part becomes zero while the integer part stays too low.
-> 
-> For example, with a 29.4 MHz UART clock, 921600 baud and a 6-bit DLF,
-> dw8250_get_divisor() returns an integer divisor of 1 and a fractional
-> divisor of 64.
+>>>>> "Greg" == Greg Kroah-Hartman <gregkh@linuxfoundation.org> writes:
 
-Please, provide a code (in python, in shell or in C to confirm that).
-I see no such thing with this data.
+ Hi,
+ 
+ >> What happened to this? I do not see it in linux-6.12.y yet, and without
+ >> this USB HID devices sending reports shorter than their report
+ >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
+ >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
+ >> 
+ >> Same for linux-6.6.y since v6.6.160.
 
-> The effective divisor programmed into the hardware is 1
-> instead of 2, resulting in 1837500 baud rather than 918750 baud. With a
-> 14.6304 MHz clock at the same requested baud rate, both divisor fields
-> become zero instead of programming an integer divisor of 1.
-> 
-> Carry into the integer divisor and clear the fractional part when the
-> rounded fraction reaches BIT(d->dlf_size).
-> 
-> The resulting integer divisor must also fit the 16-bit DLL/DLH latch.
-> For a 52428795 Hz clock, 50 baud and a 6-bit DLF, the integer divisor is
-> already 0xffff and the fraction rounds to 64. Carrying unconditionally
-> would produce 0x10000, which is truncated to zero when programmed into
-> DLL/DLH. Saturate an out-of-range divisor to UART_DIV_MAX and the largest
-> representable fractional value instead. This also covers integer divisors
-> that already exceed the latch width before rounding.
+ > This commit is in the 5.10.273 5.15.224 6.1.191 6.6.160 6.12.93 6.18.33
+ > 7.0.10 7.1 releases.  Odd that there are two git ids in it so did our
+ > scripts get confused somehow?
 
-Try to write the commit message yourself and squeeze it to the point.
-Better to move most technical details to the comment near to the conditionals.
+Ups, sorry about the noise. I looked by hand, and got confused by the
+fact that this commit was backported earlier (v6.12.93) than the commit
+it claims to fix (6.12.114).
 
-...
+I'll have to dig a bit further to figure out what the issue is then. I
+see that short HID reports are now dropped with:
 
->  #include <linux/property.h>
->  #include <linux/serial_8250.h>
->  #include <linux/serial_core.h>
+hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
 
-> +#include <linux/serial_reg.h>
-
-Isn't it already guaranteed by the above?
-
-...
-
->  	quot = p->uartclk / base_baud;
->  	rem = p->uartclk % base_baud;
->  	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
-> +
-
-This blank line is in a wrong place. With the added code it's better to split
-*frac assignment from the quot/rem ones.
-
-> +	if (*frac == BIT(d->dlf_size)) {
-
-The maximum rem can get is base_baud - 1. So, with that one
-frac may be equal to dlf_size. Basically anything that is
-in a range of [base_baud / 2 ..  base_baud - 1] will give
-that saturation. That's what you should explain in the commit
-message.
-
-> +		*frac = 0;
-> +		quot++;
-> +	}
-
-> +	if (quot > UART_DIV_MAX) {
-> +		quot = UART_DIV_MAX;
-> +		*frac = BIT(d->dlf_size) - 1;
-> +	}
+On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
+based).
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Bye, Peter Korsgaard
