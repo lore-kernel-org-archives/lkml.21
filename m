@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919961;
-	b=MuHS64xgkwizFc9rtrUzRMLnAY+AIHFd42m8VaI9XvT9sqNMLP5zR0/ekmJp5ps6M3xZ
-	 zMjU6AMKlLXQOMKhMZdzGjHnzWjKIjAs0mLcFi7wO1CDG9WgA0pBGd0t4Az9DvGre5Vn6
-	 sPjBjIeqPilMSjNR28XG2m0f93sKyo7fjlQWrd4oSfKwKUiNszkrBX9IW0pRHiEX5Zqda
-	 cjFP7eqaIS9yBYwDZYOW0LhhSYkTGLEW9aKisN3MrT7fy6cmfaLFoD41hk4N8hpS5BJMh
-	 RK1fUOmgR4Lg6+b91j2fke7H7gbDxqcEr+tuNJurXh6jgl6tQaOgW+GeGF3INblpGIQ==
+	t=1796919962;
+	b=qVGM/yBMG9armPANC5DRWfLxWZL2gM1wZNPHSULNF7KPSOyY/kvmQpTfAC2kA7cHt1Pf
+	 Y8grr2UOlU3iW9fnd8G4lw2gfbGUoisqJqXqxpeWi0uYQP77U0N9ZmEC8dCwihjRVfNe8
+	 qn58of8aFqJub2znKMjjCkmBQJYo/00w222WIObdARmO2/ENlcgrKNDdE7JFRlqI7hIv7
+	 Aju78QvNGm8e9kB79B3emMEDrBYtmW32DJuqvmCIJfbdJHqyXtJibdBv791Qz5IvN5Q8z
+	 y9AIuiwUIE17Px5fLUyBiI+g4I04eWJFpDLaoicA0bttIRHRLA1pgJutReCwzArlr9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=dht9B8wT9A8swn0YM+L2TzDERGXH+zegElTNoWQ6p9A=;
-	b=O5TDx+YA9L9yupUqeNX6p/xbuWJ0Q/aaALNu+XVPOEhHKv2/HUGa6pWovJy/aYh+5KwW
-	 q+Dp3BlVl4Wr8CHvAjm85mTCa9E1qOB+qOf7AkK3KEpnELBHgmCsXMIf0H+yMO62mIzQD
-	 jw9M0+4MS9V5KIIOGT8GPzgGbFrQv2vaYkrHmdjKbV2D/jOD9RNRGctkofEQgQWYELYxv
-	 FMyuDysXUNktnfzipFD9rWhPHlr/Oc5jDVg1jgvXFOK1P6+aEFOyBZOue2vL/4hV0ohyC
-	 K9TXy7/GtaLfsVqfhyys3z24jgau1IY7TdWsdaOa85q/lQDSs4xZOmkKNsHa/oKihRQ==
+	bh=yKj+lm/FXwCe4HwWyxvyWTUJhzwQt+ZyPcntR9r20l4=;
+	b=p27mplBvC6yraMkd9e93S6XSYupIM+j3yo9AVeu6wLrFCMHgeGvgsJMFO7+/DFtxe6jn
+	 topn83tqj4lIdARihigH7eqc8Ltp+kxVNNLYdbTTo8MnuAvQ0IuKhjpaspoyAxCVXVm2x
+	 MdMY07JEhA+94UwkjLh8GZylLPTqmUIXu35trlCrQJOLA+5CLMjh3MiQ0cOT+D5OP5i29
+	 8Zb+pBeN1+xfyMR2uEpk8QMew8bZ0lsmWgFdNaLFGr5aM+LvfawllwFX9KJ5EVbRWkMHa
+	 uRD3/oQpbi3C6QfB9DV2pKSodAcgd10rL2vIrszy1ozDH08dBikIKPe6wdNXEQdrQGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XTOX+wc0;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d0fWyudf;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD235606A68B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD235606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6F1606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD6F1606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XTOX+wc0
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so5133635e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d0fWyudf
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e47347279so1463222f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919959; x=1797524759; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919960; x=1797524760; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dht9B8wT9A8swn0YM+L2TzDERGXH+zegElTNoWQ6p9A=;
-        b=XTOX+wc0A5pOnuWALkANr8+ibP9hfBMQVDZTaCLCkqLPqk/KWYLZmaVpjAVbQDW7Ye
-         8v6rAveXvkA8glvx2Dj6HNqR2qJoeeQp0JXw72mnRohu8vR+9B97V01UtyASUG4TIpkb
-         tolq5aYXhrXkJjq6oi6VmE4r6olJagrZSCdo/7VMchHqJ11bvui0qY3qSmqmJTOapVGW
-         5T9ytf5KPpDJVn/2eblgOybg1x4E8gj+9RhSRwd/riebnbjH5ZEd0E8njfj89IG60s78
-         LRGTLhkP72GvL/ExgsgGUgHC0GE36mZfOBOidmICdPLzM20A/Y6x3xovIGzT6mbKIO6x
-         jNcw==
+        bh=yKj+lm/FXwCe4HwWyxvyWTUJhzwQt+ZyPcntR9r20l4=;
+        b=d0fWyudfAXDJERusbM7hat3N05GfqEAZs5lBiJ/d2M4Kprd24rIeHr6/KG41OATxQY
+         Ho1I7DwwyBuM2dZN4FrizQKDpVF+rY+vCWdJiZXZO1Y5VFnaQEWKX5nbZR/8aUC03T7/
+         JHe+C0EXSyEBIEI7Vm9OOb1URZPfuat8TjSDbi42DTWrmQgmsKQ+bIyG/wM6YTmizm4e
+         L8H53zN5okwrDBalbr5TEa48BHj4DRkZ5trZSXCyI9HKQ1G7kilVKSJEr1khq4Oz99Tc
+         RT2qYPedXdbRCJqrPxj6JeC0YaY2ea0Ncchi23Gfg/gl0SiN+5zxaobd+xN3kxBQZnbH
+         lMUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919959; x=1797524759;
+        d=1e100.net; s=20260707; t=1796919960; x=1797524760;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dht9B8wT9A8swn0YM+L2TzDERGXH+zegElTNoWQ6p9A=;
-        b=wjyfXjuSsOSz0UTQ6tthn0orE9pDX3NXOq9kUBFCyc8hYFwPWtfCxIWbDpzdGFcD7Q
-         KKI+gO14XmTCF5/V9sgQv9k+oC/MQ5eO0j/p4sl5rbZ6Z11qKcCrAOymomuCSBm7LXkC
-         VtC6N1wM2QUQkiK35kDAhUz1snq6zKZs3JrZ2oFJeyUvl3RaZb4MsO0B/z7LOvU7q20I
-         IUrH1W8um1yM/rWPDPkchdHx2jxBO9VYx9PBxCgquSVf04QObEWuQN+/R1IAS9f49Wjl
-         D4EMT93u8hILpNwd95pYcg+wzK1cD6SjvMeph033CWgOGv9/qpNyHSKafOaMaH/Xq68p
-         TfLA==
-X-Forwarded-Encrypted: i=1; AL+hErGojllasecXhHvOXBAjPj93tHL2/Gdl0exGs9Q2No0xHWJXUTqSIwkXLUNmyBCuE27PiAJjDI7EsvjmzdY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ov13t/Bhe/S5kU9WXdaCrnBUYDFvkXfoyL8BM3TuzAzLbqI0C
-	n4DfMPTh+Bfyt3MNrtAAsN5kT/bqYSkBk8wUg28hh6QU+hHlgUgAWYaRRZJtKhvjBJs=
-X-Gm-Gg: AZFdTZe0Lq6vy5CmmNYiOeKTUv6hm4YgI4cRv4RPdIX8Gredgs67gCQwsWFxVqkvhhO
-	NfSRu+1UbpinnHxiKxgu9IlnCCep6U9RacyLweaaWW+k6ZD37Jf2ZdNARSCGEKDuUmop/B0e+08
-	C2G4Fc+Y8Rh2CG6v8oWO6TM63UUb6tl15yPA4YcRKpR85xjJSq2mQ+Zx1pUZ6moCqzNR8pKPa6q
-	cVOVovhtG4wOIa0qFd/j4u2LvZeajdscCBjr1YKnHfMdNMee+MRcvf45WyPbgtQ4YfzWkCuygU4
-	XgbfHVbuq6GJ5thHUGZOo16C4yQjOIrQE9qU95IxzepfhKnz0xUWc0Z38qc+ocX01ayrvbY2oCS
-	etaSZJEOFsde1cJZ8fvyvbFCxCvT85ymIvGLuweC+/lKBVJuMdYT9tQz8oIx3DxwFUfHyglQ2LG
-	dcu8URHfNBr4I/YRuxMUEs86N4fJBA054Rs/wUBEtr1pfoLlTym7tAvE1oWRswzM/jdlbOcywYa
-	e7LiJgOnH+gPeIsa5RnBGD/XQg+fLPbhc5SF7uuodDBeNTKY5kSFk0vJq8vup6EniRua77Haf1H
-	Cm3OKgFsdSadVkCCk/oyF8a87E55+aEqKCDuegAWXZ8h/Uhynhip+A==
-X-Received: by 2002:a05:600c:6218:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bc0ed65db3mr112097165e9.32.1796919959013;
-        Thu, 10 Dec 2026 08:25:59 -0800 (PST)
+        bh=yKj+lm/FXwCe4HwWyxvyWTUJhzwQt+ZyPcntR9r20l4=;
+        b=x/H9dPR7tQ9kE37VqwdJuvEhQkP+UNyNfI7UkOOh2nyVIp93wElDDoCiyVRWMFOldm
+         ftAUS9xPLNqGeN678SEnpxgIKxh6jFuvfBeVJLa+ZRQK3sbjRfRHNGexd8JTegRlz4/f
+         4JKyJbsiocrX7xnYyCKZgnhCq08iSFt3Y+Bd2Aipdwzsi4z5FqLNz6G2anrSnCbCAZrA
+         VAIVsNl2bSkkCIeHuOEh1eCEuDu9B9C/LWG1dZMzwdAz1qI6SuHKlBlO8h//6Gso4xIH
+         Yrs69+Lj3cxQNz+cweVDh+OT/2LSXGWZtEOUBMvHmSy16y/X6t8jbb68OWdRrhDKJI6L
+         8OBA==
+X-Forwarded-Encrypted: i=1; AL+hErGi3orpEgxU0Nj4Qr2q1eYofCF5rtq+rkkBcHg9arzk+PyElUIwsiomiTXJbM1uEKMwFzTupHG4w+9ZZNo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiCE0BybiHYGPGwRc4FpIOYOQtXY4mHxqOaVp862V9oyd/kdGs
+	feJeDK5n0bUdidV1k5N5uFTg5Y0335+Cvu0vptTcSHEIThpI6kBla7C564GymENF/EA=
+X-Gm-Gg: AZFdTZdlzfJy44T6Lbe9PPs+r99udAHNMHa4z7++W+pscAMJH/iO8ETzgRnMIpk9HZc
+	j5rvKZjXHxqITTW56Gz5KTgpzDkWq9//Egn91QiiUT6JnPR/K//0B4i9D8zUkLC0bv6Pn21FR4R
+	5vBaNHh7bcTX68wC+vQK0KrNUGdJcXGnvyOrOvLCO8BE4DebYycCU9VJS8LV65ZKot/szYunySS
+	XBBftR4zeQE5xdb88KYUXrbY1KvmlVimBMLuz7bHOxeRd/LIRwrmZ/QJofUtzqrfvg2IS/kuFv6
+	zi/Wk4h/uEL7TyKqWlm9ZKRH9qZZubz1nIuzQaTVFiEGnaNorfbJYMmZ8jb+T8VzzwYlyD0l83z
+	q0cvGGKauScnO038cQKHCUNso6nzFLtqVuWx3JN1pcsZ1Mzpy73z/DygP2U/L0JuiyfYoC8+MUa
+	T8D3YeV9Aor7VtFRUCyameBRhUlZjVPQfpxR2Iey61XyC700+8yqRMO7wtD1gaSao3hlJyCqGq4
+	gLHECUc+axxJYJh+J+93ZFOn5EM9x0FP5SLTdyiyv5QlWmmnGsObuDhk1HDrEELVI+Ie6bhEFfZ
+	NFXVnLNIrwnA++wOLgpBuMaYiD1USdCV
+X-Received: by 2002:a05:6000:4411:b0:4d3:8d53:3309 with SMTP id ffacd0b85a97d-4e0483c315bmr8442616f8f.31.1796919960006;
+        Thu, 10 Dec 2026 08:26:00 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.25.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.25.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:25:58 -0800 (PST)
+        Thu, 10 Dec 2026 08:25:59 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:23 +0000
-Subject: [PATCH v2 03/35] perf cs-etm: Fix kcore argument in disassembly
- script
+Date: Thu, 10 Dec 2026 16:25:24 +0000
+Subject: [PATCH v2 04/35] perf cs-etm: Disassemble from the same kcore that
+ Perf decoded with
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-3-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-4-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,53 +107,61 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-The script documents passing perf.data/kcore_dir/kcore with -k, but
-since it was ported to the perf module it passes that path to the
-session as a vmlinux. Perf can't load kcore as a vmlinux, and setting a
-vmlinux also stops the session from using the recording's kcore_dir.
-Decoding then fails as soon as it reaches kernel code:
+When a recording was made with --kcore, Perf decodes using
+perf.data/kcore_dir/kcore, but get_dso_file_path() in the disassembly
+script ignores it and uses a vmlinux from the build-id cache or the
+standard vmlinux paths. Fix it by using the dso path when it's a kcore
+recording.
 
-  CS ETM Trace: Missing DSO. Use 'perf archive' or debuginfod to export data from the traced system.
-  CS ETM Trace: Debug data not found for address 0xffff8000803f893c in [kernel.kallsyms]
+The test already used --kcore, and now that this works automatically,
+drop the unnecessary -k from the perf script part of the test. Also
+update the script's usage documentation to remove it.
 
-The CoreSight disassembly test only greps for a branch so it can still
-pass on the few ranges that decode before the error.
-
-When -k points to a kcore, pass the kallsyms next to it to the session
-instead. Perf then loads the kcore alongside it, which is the same as
-what happens automatically with the kcore_dir. Keep using the kcore
-path for objdump.
-
-Fixes: 279b402e5143 ("perf python: Port arm-cs-trace-disasm to perf module")
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/python/arm-cs-trace-disasm.py | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ tools/perf/python/arm-cs-trace-disasm.py                      | 8 ++++++--
+ tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh | 2 +-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python/arm-cs-trace-disasm.py
-index 7cf0af5d2780..cb1c7d320095 100755
+index cb1c7d320095..fee2ca6e22c4 100755
 --- a/tools/perf/python/arm-cs-trace-disasm.py
 +++ b/tools/perf/python/arm-cs-trace-disasm.py
-@@ -381,12 +381,18 @@ class TraceDisasm:
-                 "sample": self.process_event,
-                 "itrace": self.options.itrace,
-             }
--            if self.options.vmlinux:
-+            if self.options.vmlinux and path.basename(self.options.vmlinux) == "kcore":
-+                # Perf can't load kcore as a vmlinux. Pass the kallsyms next
-+                # to it instead and Perf will use the kcore for decoding.
-+                session_kwargs["kallsyms"] = path.join(path.dirname(self.options.vmlinux),
-+                                                       "kallsyms")
-+            elif self.options.vmlinux:
-                 session_kwargs["vmlinux"] = self.options.vmlinux
-             try:
-                 self.session = perf.session(perf.data(input_file), **session_kwargs)
-             except TypeError:
-                 session_kwargs.pop("vmlinux", None)
-+                session_kwargs.pop("kallsyms", None)
-                 self.session = perf.session(perf.data(input_file), **session_kwargs)
-         except (OSError, ValueError, KeyError, RuntimeError, TypeError, AttributeError) as e:
-             print(f"Error opening session: {e}", file=sys.stderr)
+@@ -28,8 +28,9 @@ Output disassembly with objdump and auto detect vmlinux
+ Output disassembly with llvm-objdump:
+  perf script arm-cs-trace-disasm -- -d llvm-objdump-11 -k path/to/vmlinux
+ 
+-Output accurate disassembly by passing kcore to script:
+- perf script arm-cs-trace-disasm -- -d -k perf.data/kcore_dir/kcore
++Output accurate disassembly of a --kcore recording (the recorded
++kcore is used automatically):
++ perf script arm-cs-trace-disasm -- -d
+ 
+ Output only source line and symbols:
+  perf script arm-cs-trace-disasm
+@@ -105,6 +106,9 @@ def get_dso_file_path(dso_name: str, dso_build_id: str, vmlinux: Optional[str])
+             or dso_name.endswith("/vmlinux") or dso_name.endswith("/kcore")):
+         if vmlinux:
+             return vmlinux
++        # Perf already loaded the recorded kcore, use the same file
++        if dso_name.endswith("/kcore") and os.access(dso_name, os.R_OK):
++            return dso_name
+         if dso_build_id and dso_build_id != "[unknown]" and len(dso_build_id) > 2:
+             bid_candidate = os.path.join(
+                 buildid_dir, ".build-id", dso_build_id[:2], dso_build_id[2:], "elf"
+diff --git a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
+index 404317c2b96f..bd207507da30 100755
+--- a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
++++ b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
+@@ -50,7 +50,7 @@ if [ "$(id -u)" == 0 ] && [ -e /proc/kcore ]; then
+ 	echo "Testing kernel disassembly"
+ 	perf record -o ${perfdata} -e cs_etm//k --kcore -Se -m,128K -- touch $file > /dev/null 2>&1
+ 	perf script -i ${perfdata} arm-cs-trace-disasm -- \
+-		-d --stop-sample=6 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
++		-d --stop-sample=6 2> /dev/null > ${file}
+ 	grep -q -E ${branch_search} ${file}
+ 	echo "Found kernel branches"
+ else
 
 -- 
 2.43.0
