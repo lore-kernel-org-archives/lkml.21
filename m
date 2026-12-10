@@ -1,81 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890818;
-	b=fy0AP0pSkzpLayEE515sSQ5ChkhyjQaSfxO52ZZqoYf8xOiQINMpLgVYXqAu//jDpTVw
-	 zfV3StS76/65E6dFYikGog5iYcQ7eMaLmrVVHat4CoBimoOwRXHNhdF/IsOdUsPOZLRW6
-	 RWbmEWI17uwi8zfa1jNZAhsdOv+pW/L14teJ9aHXXE28CPPYrU8M6uy7ggQ7+15/987f9
-	 TuK6kjhXUbYh3kJZRHBwcs6uorUS9SnIu5IrCjIJHX1Ym6XhPIgQz1SJAG3KyjC3WfFzb
-	 io+z7DuD5yyVn3NTDtAwh7ABC0sCvLtKVO42yK3IjYr7tjeNFqQdcaqSDYT+MgWfSPg==
+	t=1796890826;
+	b=110LawKEt71ow86/6/mCPBUCzQQysFaCY2IgfkAFwxx/mXiceI7u5s7AoSFhEk7ROG1r
+	 3JRwDxX2mdRaF0m5o+iANQZ9wiXduVk1x9Pb143PbW2mrS+7ock0P0jt+yMzARlGUrnXt
+	 2C3e9pSA7sLyLTjjanKnGy3HYMFNRn4KQQ7+CfN0Oyw45jnSvmHK3+hAMPGIe8QL8219g
+	 o3JFuFFakMwgnYIv2U3q5v1BoS6s9f0m6hVTP8nZ9hCX2vksWBY9OLqi8BaLnGvHHrwIs
+	 3N7fZBJcz4Wv8BsAmuLFsjI4yk+mAT874auqXex4FTnqgFePWldYz9MmqdS3uyirMNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890818;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k+gOypo+oeCfUkCTswUDFMnZLwxDEeQOxXUDk/a4Wc8=;
-	b=3V26Tjz75/bMe48Enb6mbj1KDxp9aPXZetxfMPBBsX4jAQlm7Nha8LEz5zeKP59YoV4O
-	 HWeHuCHm3xzanRjL4O16QMCWjjbrJkV9pP5fF2nnuYha2huMFFT0ETCooEEqhqu2wwsEq
-	 w64XMo9br2R0IzzzKE8bANb7d3RevQXSy+2ghOQNJ1HHp61dJbufJ/4MpVoDM89P3LmZ4
-	 eEkdmA2wqMHTbFHZRhJuLduA8K1c7O+oRaMgrhQfpsou9kVAz7V7gx5y13oRGlNXzwy/J
-	 ZYAhVbN/+1fJD/Qef75KAYz2camN5DsWuR3HIJIZ/7APB+n+yazIKouagks4tFtB/lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890826;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=MaiRnPIr85BIWBN9Am3zek0ZGak7g/2LQhiYCsX+w2c=;
+	b=K783R7Xg5YqC6SX/gcjAg50r0ahc4VTqsVaAx21RD26rgcD1mdbBiFvgCkPRx5hUdXCP
+	 bc6IhvgcJ8hMZuJ535fKSbEzMi27BZtGIg6ecYA7vrH8pEBXSo9j+tBLr2LU1UN+BvJfK
+	 SxAHlpChkYGAUoU/zH9vdg0wvtNyM7819n244+ng3GAsq9RBB1xTMUZeXGheiJHz9opaM
+	 TQqcZ8oO7bcvGOzRzJzjwcbsSVKSUuZCEHp+tbQOZ+9IA59axr+oe0Cam8tFZphwXZtJ7
+	 0YRWp8AHnGIklOo2HP55QSlt5BpK1GokuJghk9UB/YxKqGbzRiWQtDulzscDDKc391w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=XfXhUb2Z;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZmJuDIoU;
-	arc=none smtp.remote-ip=104.30.0.229
-Received: from a-ccj.cloudflare-email.net (a-ccj.cloudflare-email.net [104.30.0.229])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0j+rQO6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49691606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49691606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3C5606A329;
+	Thu, 10 Dec 2026 08:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=XfXhUb2Z;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZmJuDIoU
-DKIM2-Signature: i=1; m=1; t=1796890817; d=talkjune.com; mf=PGIxYXVqNWl0
-	cXJ5Y2VvdXljaDR3dmFpaGRneXV1cWxpdXBhdnY3aG9oZGllN25uMnlzZXFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:TlA/n9pejx3wIcz6PHUjIm3GDJlb1VB81o7GCtLx2TyzUbRly5AA
-	4tS2Z9kKtdC5BZ+zIlHOdnTUtMqugcM/z9Bl4DIESj69zjIk4tMv86TFRJDHxpggCK7+JPUp
-	VDXbQautFlZLxLGPkvN76K68egVFDciTNhKoMkA1qGWjIIqQ3HPc8T5nHSDuqpqOl7Q1gOqU
-	8fXCL8Id8auMMEm9I7UiabubZsBRu9e/L9qEIn2APqAcUMAA+6q+7I6bo3AKueYb8ko1Qber
-	4O1HvuvIoUFjOqIdqagti/FFHD6RfeWTS2rs683Bba3Vt7VaCDM3zD21QaRCcnvMfbHW1HPY
-	Hw==;
-Message-Instance: m=1; h=sha256:SyNGJPf28by0YkOCFBhVVaQPkj6BPzCCmDV0Lw92
-	aQY=:XFtWhyD/Xb+y4BcoHhB1+ipeClw+sLugSDL8JutK4yk=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796890817; x=1797495617; bh=
-	k+gOypo+oeCfUkCTswUDFMnZLwxDEeQOxXUDk/a4Wc8=; b=XfXhUb2ZJ2RqugefudTAw1gn5Mx
-	MfOtnD9WVt7RO2/S7GRE2K9vnnJhNmseFWCpXEi0qbE/O0d45191ldzFGBMuadOoOs8dDqMlod8
-	T8ng8NYn323HUN0pfFMzfj3rf2BrMcYd+Isv3EZ9sYqA1cpjaq9l5DspbVgwYs0CLb2afhr1Dwr
-	AXMX9B2ct34fGibqAwIBHi4tPwWhD7pNFN3t4/+jSxIhmT2PQxjCgpyTUfNUn9MINxCU+lkTM5v
-	Zh2dSy617RPcIjSRM956bVoEgGXSpl184ZwL23DwaIG9tA7I7lpqVbTmsINQMVEdrXhZ0EgGV6Y
-	HjnltfuIh0llWkQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796890817; x=1797495617; bh=
-	k+gOypo+oeCfUkCTswUDFMnZLwxDEeQOxXUDk/a4Wc8=; b=ZmJuDIoUCrzI6BT4OqpYwR1TfoM
-	7np8Hy2q8jv1YX95YGIsUHFgs7BZU3JVsfbX02bW+/PHbDwVW1lMkjet+XrgoCJI7K4xcX+sVQ+
-	iEKReqxBGFFsRbkxrqIVRceCf6vZ5mjo/16QxRRiric2bxBv/T0/HzxSJvNOQqGPnySPhPyILHk
-	I1CwZXL+f51euTncb4+8SHvGry8nD1rezRmITQWY+Ao419NVX0DwX9obZmO9ZD6ZlUdVNpkOYdD
-	lL0dsvVD2P/t+35vaoc1FY8nTa382XVOuvVbYlNt0FGu1ZqLmDMTvX0RS+pNm12r62pWBgNDfrp
-	bQxF593DG32g7OA==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
-Date: Thu, 10 Dec 2026 08:20:12 +0000
-Subject: [PATCH v2 0/4] RDMA/rtrs-srv: bound what a client can make the
- server read and send
-To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0j+rQO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3255B1F00A04;
+	Thu, 10 Dec 2026 08:20:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890826;
+	bh=MaiRnPIr85BIWBN9Am3zek0ZGak7g/2LQhiYCsX+w2c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=F0j+rQO6Do0Pf8J80uJuAZDsEDCl9IkvuZZfvOdrqCNmTMaQ64HL8xwXWZ/wREXkL
+	 HTWjQp1gGLbgNwlpPRImlqpUFS23A9SEFxrhL4KXVwWMdAX2AB/0nfTMgnObMJvJMw
+	 qTc7pghu5EoGds3yLYnLGtGSZykC/QuGtzSAppQAzkybeVcz78qgeWFnbDZgmnivG4
+	 G83akVVgAZida3K1r4QWwhw8tGGcHmFuWHIBzo7JSCQjts0QJplpIvcrvwTbdMl1NG
+	 o0NqSaaM5FOS3TwmZ2di0HT70e2zhUfWNT7nG7/Mbj63NTkXAMD4b01IqLlybkpLPk
+	 mEnzSYhlg/UnQ==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: aliceryhl@google.com
+Cc: a.hindborg@kernel.org,
+	acourbot@nvidia.com,
+	bjorn3_gh@protonmail.com,
+	boqun@kernel.org,
+	boris.brezillon@collabora.com,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	deborah.brouwer@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	gary@garyguo.net,
+	iommu@lists.linux.dev,
+	joro@8bytes.org,
+	linux-kernel@vger.kernel.org,
+	lossin@kernel.org,
+	matthew.brost@intel.com,
+	ojeda@kernel.org,
+	robin.murphy@arm.com,
+	rust-for-linux@vger.kernel.org,
+	samitolvanen@google.com,
+	tamird@kernel.org,
+	thomas.hellstrom@linux.intel.com,
+	tmgross@umich.edu,
+	will@kernel.org,
+	work@onurozkan.dev
+Subject: Re: [PATCH 3/4] drm/tyr: vm: expand sub-block unmaps to 2MB boundaries on remap
+Date: Thu, 10 Dec 2026 09:20:13 +0100
+Message-ID: <20261210082013.12462-1-ojeda@kernel.org>
+In-Reply-To: <20261117-tyr-remap-2mb-v1-3-2a8efd4c8180@google.com>
+References: <20261117-tyr-remap-2mb-v1-3-2a8efd4c8180@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,101 +79,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-rtrs_srv_rdma_done() accepts any header offset inside a chunk, a READ
-may ask for a reply of any length up to the chunk size, the chunks are
-allocated without zeroing, and the READ header is read back from the
-chunk, which the client can still write, when the request is answered.
-A client can therefore make the server read up to 16 bytes behind a
-chunk, and send back the part of a chunk that its request did not write,
-which with init_on_alloc=3D0 holds data the pages had before.
+On Tue, 17 Nov 2026 19:32:20 +0000 Alice Ryhl <aliceryhl@google.com> wrote:
+>
+> +        match seat.slot() {
+> +            Some(slot) => {
+> +                let as_nr = usize::from(slot);
+> +                self.as_start_update(as_nr, region)
+> +            }
+> +            _ => Ok(()),
+> +        }
 
-Patch 1 makes the server answer a READ from a copy of its header. Patch 2
-checks that the request header fits in the chunk. Patch 3 allocates the
-chunks zeroed. Patch 4 rejects a READ whose descriptor is longer than the
-data read. With init_on_alloc=3D1 patch 3 changes nothing; patch 4 still
-stops replies longer than the data read.
+In next-20261208, for arm32, Rust 1.85.0, `CLIPPY=1` (so no MIR
+optimizations), I am seeing:
 
-Changes in v2 (v1 is
-https://lore.kernel.org/linux-rdma/ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@tal=
-kjune.com/):
-- Thanks to the Sashiko review of v1
-  (https://sashiko.dev/#/patchset/ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@talk=
-june.com),
-  which found two problems in it.
-- The checks in v1 patches 1 and 3 looked at the READ header in the
-  chunk, but the answer was built from the chunk again, and the client
-  can write the chunk while the I/O is in flight (through the MR that
-  another path of the session has on the same chunks; with
-  always_invalidate=3DN through any path). It could set sg_cnt to 1 after
-  the check and make rdma_write_sg() read a descriptor behind the chunk,
-  or grow desc[0].len after the check. New patch 1 copies sg_cnt, the
-  invalidate flag and desc[0] into struct rtrs_srv_op when the request is
-  accepted and removes rd_msg; the checks of patches 2 and 4 look at the
-  copy.
-- The two new rejections in process_read() did not close the path. With
-  always_invalidate that left the MR of the chunk invalidated with no
-  answer coming, and a descriptor longer than max_chunk_size used to
-  close the path through rdma_write_sg(). They close the path now, like
-  the check in process_io_req(). The older returns in process_read() for
-  sg_cnt > 1 and usr_len > off still do not; I left them alone as they
-  are not part of this fix, and can change them too if you prefer.
-- v1 patch 2 is unchanged and is now patch 3.
+    ld.lld: error: undefined symbol: rust_build_error
+    >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
+    >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
 
-Sashiko's AI reviews of other people's June patches already described
-the original defects, and I found no fix posted since. The unzeroed
-chunks and the long descriptor are in its review of Zhenhao Wan's
-"RDMA/rtrs-srv: Bound RDMA-Write length to chunk size in rdma_write_sg"
-(https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmail.com=
-),
-the header past the end of the chunk in its reviews of Aurelien
-Desbrieres' "RDMA/rtrs-srv: Fix integer underflow in process_read and
-process_write"
-(https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers.camp)
-and of Zhenhao Wan's usr_len patch
-(https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1-1-94=
-2e6414150a@gmail.com).
+It builds fine without `CLIPPY=1` and with Rust 1.100.1.
 
-Tested with KUnit tests that include the unmodified rtrs-srv.c and use a
-stand-in ib_device (x86_64, KASAN, init_on_alloc=3D0), on rdma for-next
-(2813277c2da4); rtrs-srv.c is the same in mainline (07aa4b02beee).
-Before the series the tests fail with KASAN reports for the header
-reads, an RDMA write built from the next page, a 131072-byte reply to a
-512-byte READ and chunks full of old data. v1 still fails the two new
-tests that rewrite the header of a request in flight (a KASAN report in
-rdma_write_sg(), and a 131072-byte reply) and the checks that the path
-is closed after a rejected request; with v2 all 12 tests pass, and
-valid requests at the end of a chunk still work. The tests write the
-chunk from the stand-in for the I/O instead of through a second path. I
-have not tested with two real paths, on RDMA hardware or with rxe, or on
-other architectures. The tests are not part of the series; I can send
-them.
+It looks like that, with a second caller, `as_start_update()` is not
+inlined anymore, and the standalone function keeps the `build_assert!`
+in `io_view_assert()` for the two `LOCKADDR` writes, i.e. the `try_at()`
+check is not enough for LLVM to remove it there.
 
-The IONOS "Misc patches for RTRS" series (Patchwork 1219713,
-not-applicable) also changes process_read() and rdma_write_sg(). Its 8/9,
-"Snapshot the READ request header instead of reusing it", is the same
-idea as patch 1 here, and I used its field names for struct rtrs_srv_op.
-If that series goes in first, patch 1 is not needed, and patches 2 and 4
-need a small rebase on it (they conflict in process_read()), which I can
-send.
+Marking `as_start_update()` with `#[inline(always)]` seems to fix it.
 
-Found and written with an LLM coding assistant.
+(And perhaps it may be a good idea to mark also the other functions that
+access registers.)
 
-Mar Dominguez (4):
-  RDMA/rtrs-srv: answer a READ from a copy of its request header
-  RDMA/rtrs-srv: check that an I/O request header fits in its chunk
-  RDMA/rtrs-srv: zero the chunks when allocating them
-  RDMA/rtrs-srv: do not send more than the read data to the client
+I hope that helps!
 
- drivers/infiniband/ulp/rtrs/rtrs-srv.c | 68 +++++++++++++++++++-------
- drivers/infiniband/ulp/rtrs/rtrs-srv.h | 10 +++-
- 2 files changed, 58 insertions(+), 20 deletions(-)
-
-
-base-commit: 2813277c2da4f8fd3d25520aa4d6191512b21f72
---=20
-2.53.0
-
-
+Cheers,
+Miguel
