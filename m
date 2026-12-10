@@ -1,85 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938983;
-	b=vM6aHiwe6k2+HG/On5F1VnLEuUNpc1yxP/tz9Ax5wIPipAw4NRi7NprswfPPjpLPUjI6
-	 fF2k9Xx4pgdoaDsUGbx8aZJpueM68+sw/5RqCgIT/AjCkw9VxEAsrgi+6l9BozFacKCq5
-	 ejqD2oW69U62D3Kdt5X0TauKpR7S8w56Wc5I0VbgvxetD3gydhhMLLfKg8fNbqIGQ1loE
-	 p+GE2UUuUbTF3joT8b7D3fbZmXTcnu+1Zbf+yzTw11G1XzOQJieMLa2AX44rJvd5TwZac
-	 6t+V0eBzLie2ZeJB/2acFK73qi9e5J56dezlgOC92RLH5lm62agxF8MuBDPAD4gWLWg==
+	t=1796939019;
+	b=5ONGyAab+5wToCvecCsYig+QBAl0eBxqbGIp/jf+3ZctwGKCUsDkk5h25H9K5tqRIDpq
+	 dNOggfrhM2fKTNxpsti2lLnOoIWXqnaJ7D6lBFsAjzfh6Fhl72UQNUQyN02d6/GXcexpY
+	 4yXtH5yarAm7XTkcd9tivipH0l1mO93AG4+zXsBKkg3vghQLCeSd0M47X4h9QBnYsRf0U
+	 AqQh0l5TtzDAFoHRiN36CV9CPl00i0Wzgow7PEq0mYdX4HgBSuFgAT9hx3XQCEU7wcBrV
+	 TLmL24Hp7CMqUyER8Ga/Y5hp8SLJMTSLDYqYCjocLnFxN26CoH48blsCjLu4tVomH+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=RsvSysB1k3GFG1pw7HD0ed7WSMRhcgvqvuLkeRB1tcs=;
-	b=awhI6w8A6NMqJb08Tz79sU/8mQhBu38jZ5Y1xjN/RtIkAwZHtvcTtYg1sVCFW0VrdvTV
-	 lCf4hTcWoWoW7xpxrlotQTlmeLVRAn5hr/veeThvVm557Fbw1WeaQ9qfG62lbAobM0syB
-	 HXQgqCsfX+1teumpbYuRedGcN87QV4gN4JmPYbsa6cPqDLOxS/92HUbyXar6aw6Wrc+T7
-	 qtOXqv2rBjeNq/xQKh3mBtkxe2fxgIY49mIuI2MZ+69HhETWN1htoD4qMDH9jz0GHMBoC
-	 CXvNA0BPM5Kd1O/ZfqnzC3VKFGWBKctB+sezbO7LRTAdTo6txR3+etyaxwf/hrpisxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939019;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	b=XYPfUCyHUvNqvO5flCFnqFktLhpwei6jqE2AiF/Xo0MrkUb+uZNHcNWqYTuNk5fCImsc
+	 fYhc9lek9CXKkBn3tCvlZ2D0S3y6+yg/RgOO/5jLNkFsLzSFnCyvMGvXN0m4dCeqdbplI
+	 9mADsA+BSC6GJSCWnGpV/o9cUThKfMt8SBkbAEToRwJz2j6Iqpwh4KMmmeh4/2fYEQXgC
+	 WjQR2N5XOPaFk8h2oPVK4dlLmfQbLvzBkwtrmduvwTL/Zy4Mmz6pxdmRm0QK6R0U0elLq
+	 m0yOzBwxntzjgn/TeToddYkZX6Qu+Gp3R9jkD1QU8PxRQbFlT6htmKq30xf5SJN/ECw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E1w76nir;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2D2606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:43:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98FA606A31D;
+	Thu, 10 Dec 2026 21:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E1w76nir
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f046b0adc0so1141645ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:43:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796938982; x=1797543782; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RsvSysB1k3GFG1pw7HD0ed7WSMRhcgvqvuLkeRB1tcs=;
-        b=E1w76niraIHn77jwoHHEnIxGhbq0I2eE1nzLCGGKgU8nP2XQI9UscJuuYVwk1IYeUr
-         BhbJJXnMQXptoznhjR2avfMLQTD756EykvPXQF5dPLvBIk2tki1cUDEHzSjr37lRM/BA
-         LdL9sMtg/qVSosV1rjRBogErazHpKuzYkWOrcGhYKI/UwLrE+xJ40DXbzNeUqwHB+sW7
-         /kvwvJOS5Ixa5Ggc2c5whSSTZhQMIhL6f4HGRtnAm7kKa9sji7sWtdume18qYrgZoTst
-         QCSNOdlricaGSciAwTw5RHeWpbsVLDGPQn88uY1P6FqT+8JYV5T9vZpsyO4zwU890R8s
-         WZkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938982; x=1797543782;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RsvSysB1k3GFG1pw7HD0ed7WSMRhcgvqvuLkeRB1tcs=;
-        b=AtSwtkoJqq28NL9DMeUT8ELladxpKdM35h20XCDX3K+ksV6Z4yCDE84bCrYpkNOKoj
-         IYMMtlOcx0QcCeB+2jQ+urjCG90XeLAgTdQEeRltJHcX9LDVfCH7+mdLo1Hingoq8c0b
-         x1JRPSrMIrIAfoDafL6DZGCr53ItQHNQLvg1wjP3y2uovONbjYbedlgEp4U02EkhSMcM
-         eLqVv4YENMFcub0R2Nr+x7a+lJEoZ8KzV0tjvtTBGV+1sGnsaDNR2qFUGGfr50Br3as/
-         hlc9OMR7MqVyzvg3CNTvIJE84LkzhRG4Zbq+oKQBdJLQezmGzWcVZ0scwHJdUgqJW3oL
-         16CA==
-X-Forwarded-Encrypted: i=1; AL+hErE+mBQxJ/TXjxFShRuOp2/WHp3DNwbhFNb+UxpGXmf92XVz6xxLZQyzP/HXVzOxZ5DLVXVu9mLLEnCMTZI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTWgInSPSsstLtt7ztKXmIWMd468/m8+Eh9jELWJj6SWz6MHr9
-	sytTPP+NPCRbPLEtoNp8TQFe/fZ03LMnAlZiKFJQPwP7DBR7zY0lcUnH5fCSCWjiDw==
-X-Gm-Gg: AZFdTZeyucgmWIRKISkEoR8gIk6HwOENIydHQXaiI4/3h59V/LXBvdaBs5E3RzK6Eod
-	/AxBi4GYHFdKfz+MKLYcU+bwT5U4ZflqwfFroM6cv3zsgL/dj4BW3J0marDhXEBkvzHZdpRDc9s
-	zqH426bJdYAGmWjZJ/OLu4Cb3m8XPTcJVW7QkjrtZjP8VIUx2hPd8of3FY3k3gHdUkhQnDsJV8W
-	dcJg5rU5BkDQIhoM2TxwTMAjDOeXnio7/LvG1ezAMH8DgDHSckko20uB5q3mnRZye43KRSHITW+
-	/b2VaCSBJ4sDW93IOKyOMlDt0z8G+49/r2bFMk7ApHHv3iimRCQ98/C3dolr8UyTc/HmfALdn1k
-	T1CBiDGIa6FZmgnpvpQXs1n8LCuRIxqpl04tOP7S4d1A31cVczxY5uYbmxAnhqrZhCtx5vU+fbl
-	KVD2vMC27O3WhHa/hHwEDM2njwi+OkUp+is+20g6uYJmaUMuhHW9vo/UftQYIILzB3QCrwwG8Bd
-	xsJmSUJEALM2dxsT8wCWhoEDynXdOfTz02na6Tt1APoEIJyzndk+CZqCbfWTxu8RjdOdQP7+CHe
-	IydWX5jiFOpSlYRP9xy54M+Wlc9zCH+AG3iF231p+oHTjSkZz0ndv2oy2QSGVr8t5GeYDZHRM5W
-	rPeNXgnRkoA==
-X-Received: by 2002:a17:90b:2f47:b0:3b8:5f5b:4cf6 with SMTP id 98e67ed59e1d1-3b8ba7f058fmr315365a91.19.1796938981590;
-        Thu, 10 Dec 2026 13:43:01 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cabc9sm180987a91.2.2026.12.10.13.43.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 13:43:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2141F00A04;
+	Thu, 10 Dec 2026 21:43:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939019;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S54hHE6mR0iXXsJAmoDQFxj2KdVY8H/MMifSvWEQNjZmtpyq3foNh4jspMEYPy2c7
+	 Kk9Jc6GmohSQOGI+UcSmQpHTcCjRNhIm9sKZjj9W8Cifo9tx5+X+hhBU250ewVOqNC
+	 WZKrMyce219a8A5UsaHd5kflpOyJxf4O7tP+vS/SnEo/JIG5BYoHIknbuFPUmQZzCt
+	 4aecQwXiZnnXGFEGJGeiLidT1UD0fqOkl0KKWtY1+Xt2kCfr0f8uAexSH9W6anKrWo
+	 wxcVkunmbJi8tYOXVrdBALD0ZoYWsawV3dJ1NzTaiyZdY0lcbvGtXnfp7YUA5DvfQr
+	 u5IXByqa2oQ+g==
+Date: Thu, 10 Dec 2026 13:43:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210214330.GA1983@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,124 +74,136 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 13:42:59 -0800
-Message-Id: <DNHDPF0LE3U4.LPD4QTS68T0T@google.com>
-Cc: "Pranjal Shrivastava" <praan@google.com>, "Danny Gonzalez"
- <digonzal@google.com>, "Bjorn Helgaas" <bhelgaas@google.com>, "Joerg
- Roedel" <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin Murphy"
- <robin.murphy@arm.com>, "Rafael J . Wysocki" <rafael@kernel.org>, "Len
- Brown" <lenb@kernel.org>, "Nicolin Chen" <nicolinc@nvidia.com>, "Lu Baolu"
- <baolu.lu@linux.intel.com>, "decot@google.com" <decot@google.com>,
- "sheenamo@google.com" <sheenamo@google.com>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "iommu@lists.linux.dev"
- <iommu@lists.linux.dev>, "linux-acpi@vger.kernel.org"
- <linux-acpi@vger.kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "skhawaja@google.com" <skhawaja@google.com>
-Subject: Re: [PATCH v3 0/2] PCI/ATS: Disable ATS when ACS TB is set upstream
-From: "David Matlack" <dmatlack@google.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>, "David Matlack"
- <dmatlack@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>
-X-Mailer: aerc 0.21.0
-References: <20261120002311.394649-1-digonzal@google.com>
- <aw2I5deMbjmUbs2G@google.com> <20261130200022.GX114472@nvidia.com>
- <CALzav=fu3gb+rZvFR3vUxL2+OTS=U-AKMPytwUg9i9qh9WD5Hw@mail.gmail.com>
- <CO1PR11MB483573877552E8BA44DAF9AE8C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-In-Reply-To: <CO1PR11MB483573877552E8BA44DAF9AE8C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 
-On Tue Dec 8, 2026 at 11:07 PM PST, Kevin Tian wrote:
->> From: David Matlack <dmatlack@google.com>
->> Sent: Wednesday, December 2, 2026 8:06 AM
->>=20
->> On Mon, Nov 30, 2026 at 12:00=E2=80=AFPM Jason Gunthorpe <jgg@nvidia.com=
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> On 12/9/2026 4:09 AM, Eric Biggers wrote:
+> > On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+> > > Digest lists are retrieved from the default path, a file or a
+> > > directory set at build time and changeable at run time through sysfs.
+> > 
+> >  From what I understand from looking at the actual users of this API in
+> > your git repo (which were not sent out for some reason)
+> 
+> I haven't sent out the use cases patch set, due to the already high number
+> of patches in this patch set, and so that people focus on the actual
+> mechanism before looking at the rest. I can post them together with the next
+> version, if you prefer.
+
+New kernel infrastructure needs to be submitted alongside its users,
+since otherwise it cannot be evaluated properly.
+
+> > this feature opens the file /etc/digest_lists at runtime through LSM
+> > hooks for file operations (e.g., bprm_check, file_mmap).
 >
->> wrote:
->> >
->> > On Mon, Nov 30, 2026 at 02:32:05PM +0000, Pranjal Shrivastava wrote:
->> > > On Fri, Nov 20, 2026 at 12:23:09AM +0000, Danny Gonzalez wrote:
->> > >
->> > > Hi Danny,
->> > >
->> > > > This series disables ATS on endpoints when an upstream bridge has =
-ACS
->> > > > Translation Blocking (PCI_ACS_TB) enabled, preventing ACS Violatio=
-ns
->> on
->> > > > translated DMA requests.
->> > > >
->> > >
->> > > +David, Sami
->> > >
->> > > I'd like to discuss a tangential problem here.
->> > >
->> > > AFAIU, today nothing checks the upstream ports' TB before enabling A=
-TS,
->> > > so once TB is set, every Translation Request and Translated TLP from=
- the
->> > > endpoint is blocked as an ACS Violation. TB can legitimately be set =
-by
->> > > firmware or by "pci=3Dconfig_acs=3D" in the current kernel, hence AT=
-S
->> > > enablement has to respect it regardless, and I agree with checking i=
-t.
->> > >
->> > > However, a case where we kexec (not Live Update) into a new kernel
->> looks
->> > > like a separate problem though: the previous kernel set TB (e.g. it
->> > > booted with pci=3Dnoats, which makes pci_std_enable_acs() set it),
->> > > and since pci_enable_acs() keeps existing bits, the next kernel inhe=
-rits
->> > > it and can't tell it apart from a firmware setting. I don't think a
->> > > plain (non Live Update) kexec should hand its ACS policy to the next
->> > > kernel.
->> > >
->> > > I'm wondering it the outgoing kernel should restore the ACS control =
-it
->> > > found at boot when shutting down for kexec? That might need
->> > > pci_enable_acs() to remember the value it found, but then the next
->> > > kernel would start from the firmware's settings, as on a cold boot.
->> >
->> > I think kexec without live update is fine to consider the predecessor
->> > kernel "firwmare" and inherent the ACS settings.. This seems so niche
->> > I wouldn't invest any code in trying to do anything about it at least.
->>=20
->> I agree with Jason. I think it's ok inherit settings across a kexec
->> when there isn't a specific override like pci=3Dnoats.
->
-> curious - how is ACS configured with live update?
+> Yes, the Integrity Digest Cache internally reads a file or enumerates the
+> entries of a directory when its users query it from their LSM hooks (e.g.
+> bprm_check_security, mmap_file and file_post_open for IMA).
+> 
+> > This seems like a very bad design choice that will cause a huge number
+> > of problems.
+> 
+> Could you please be more specific?
 
-Hi Kevin,
+There are a lot of re-entrancy and locking hazards, which your patches
+go through a lot of trouble to try to work around (not very effectively)
+using hacks like the fake digest_cache_cred, mutex_lock_nested(),
+offloading to a workqueue, and disabling the cache in hooks called with
+mmap_lock held.
 
-Devices that are preserved across a Live Update adopt the ACS controls
-that the previous kernel programmed, instead of the new kernel
-configuring ACS from scratch. This applies to preserved endpoints and to
-every bridge between them and the root port.
+The fixed path also doesn't work well with namespaces.
 
-Specifically: pci_enable_acs() returns early for preserved devices, so
-the new kernel does not apply its default ACS policy, device-specific
-ACS quirks, or command line overrides. A device keeps its adopted ACS
-controls for the lifetime of its struct pci_dev, i.e. even after it
-finishes participating in the Live Update.
+Opening files from the kernel is almost never a good idea.
 
-To make that hold across device resets, the series also saves the ACS
-Control register in pci_save_state() and writes it back in
-pci_restore_state(), rather than recomputing ACS with pci_enable_acs()
-after a reset. That change applies to all devices, not just preserved
-ones.
+> > If this feature is really needed it should work via a "push" model
+> > instead, where userspace explicitly loads this data ahead of time via a
+> > UAPI for that purpose.  That's how everything else works.
+> 
+> That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
+> the most efficient design, because it forces you to load all the digest
+> lists in memory, since you don't know which ones will be used.
+> 
+> The Integrity Digest Cache solves this problem by loading the digest lists
+> on demand, and by making them evictable at any time together with the
+> inodes.
 
-Devices that rely on device-specific quirks to enable ACS cannot be
-preserved across Live Update.
+Mutable files on a live filesystem should not be treated as an in-kernel
+security database.
 
-Devices that are not preserved are handled the same as on a regular
-kexec.
+Your Documentation/filesystems/digest_cache/performance.rst cites
+~124000 files across 1883 packages on a Fedora VM.  A flat array of
+SHA-256 digests would be under 4 MiB, which is not prohibitive.
 
-The series is here:
+If it seemed like it would take more, that is because the current
+proposal wastes a lot of memory by not just using a flat array.
 
-  https://lore.kernel.org/linux-pci/20261118223704.3286085-1-dmatlack@googl=
-e.com/
+If it needs to scale to many millions of files on low-RAM systems, then
+technically it could be optimized using Merkle tree proofs.  But really
+it seems there is no need to even go there vs. simply using a flat
+array.
 
-The patches that implement this are "PCI: Save and restore the ACS
-Control register and Egress Control Vector" and "PCI: liveupdate: Adopt
-ACS controls in incoming preserved devices".
+> > The concept of dynamically loading "parsers" via a custom in-kernel
+> > re-implementation of modprobe also seems broken.  If they are so
+> > critical that they are needed for the real modprobe to work, then they
+> > should just be built into the kernel.
+> 
+> It is not a re-implementation of modprobe. It is an alternative way to
+> call the finit_module system call, with arguments allocated by the
+> kernel rather than user space.
+
+load_parser() hardcodes
+/lib/modules/<UTS_RELEASE>/kernel/fs/digest_cache/parsers/, manually
+guesses compression suffixes based on Kconfig options, opens the .ko
+file directly from the kernel, and invokes ksys_finit_module().
+
+That is a partial in-kernel re-implementation of modprobe (and one that
+also depends on whether whichever task happened to trigger the LSM hook
+has CAP_SYS_MODULE).
+
+> At the very beginning of the boot, modprobe cannot be used, because
+> there are no digest lists yet to appraise it and its shared libraries.
+> Loading the parser module directly from the kernel solves this, since
+> the parser module is verified with its own module signature and does
+> not need a digest list.
+> 
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
+> why I left the rpm parser [2] out, and allowed it to be loaded from a
+> separate kernel module, so that Linux distributions can keep their existing
+> RPM headers.
+> 
+> In case there was a misunderstanding in the discussion, the RPM parser does
+> not unpack packages or verify signatures: it only reads the file digests and
+> their algorithm from the RPM header that user space stores as a digest list.
+> The parser is minimal (about 200 lines) and was formally verified with
+> Frama-C.
+> 
+> Beyond appraising a full Linux distribution with the rpm parser, the
+> Integrity Digest Cache enables a variety of use cases, as I explained in
+> Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope to
+> settle on a good way to support external parsers, so that we can focus more
+> on the Integrity Digest Cache benefits.
+> 
+> [1] https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
+> [2] https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
+
+As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
+module loader) to support an out-of-tree module is a non-starter.
+
+More fundamentally, package-manager formats like RPM headers do not
+belong in the kernel at all, whether in-tree or out-of-tree.  If this
+feature is added, the kernel should accept a single, simple, flat binary
+digest-list format whose parser is tiny and always built in.
+
+Converting distribution metadata into that format belongs in userspace /
+build tooling, not in the kernel.
+
+In any case, the huge positive diffstat for these patches + their users
+(including many thousands of lines of documentation, which apparently it
+needs because it's so complex) strongly indicates that it's
+substantially overengineered.
+
+- Eric
