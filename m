@@ -1,120 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796917620;
-	b=WFyWcRGtMC6mf75VgHJYbW/s4EVsEkTM1V8IULuRZSu+N2GGnk5VRKwpysILqqpMVbf1
-	 0kyaj8tOhmNzl3UDNQgfIbv2kFt1XTzOYDy37UrV7EFGst7KZeZSHpd8wnejrXMizM25e
-	 VeQhoC3g3lRh+KID7BwiMAzRl/naEkUItLxbUz6wctUx7+sVbvLqJMBWBgutMYaOh+AY4
-	 ACQQ+nRuAKb2QZrPpMjK9DvfKVHyyMz1b266/6TPIMTDXb+pR9nPb24hWsS+HjhkNELVe
-	 NtgIeA4B+BrinavZLrFM2t7ewXQlgF6bzBnUV7TowwZWhW3yZ0F32u5hdNovQCu/LEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917620;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZP/kD2JAlcyQs0f1mvRkWZOKhWUqTWgUNpLjxft4o68=;
-	b=w3yROyxni5t+5wceVgfQmxeStbz7Bp3eSaXj9e/RPEfSmbz7bQOMFPmp8AvJ7qI/Dtcm
-	 hE0AEvYa5ErdQjBDgYNDZUJwD0jkDbT+CYoBErQon5trvG3oHf5W3KnTemH3vO8gfvi1Y
-	 eZy1Qls8FpH0/ZNfMVcdHhnU6NtlfDKs6oHUZxmeS9qTSxyBijPoksGIRA8XLq9ZNTCT/
-	 8hh9lCwKyBbcveXlbn/u59MeLsCkDQ/a2pTs0Jh8jfNKygAbhqPhPr+8hmN7LtmZuFqnJ
-	 1Hm13vQZImOVEaqaP2/9L3roiIl+XN2abVDa03J9qvTf4lWTmVFtkn96asxX7Ar12bQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="W/zgtMsT";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.39
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012039.outbound.protection.outlook.com [52.101.48.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796917987;
+	b=wmRG2/MYHjjKxDP5hCfS8IbxUkiHILbhVqmjlcgo3m+wxq13yoykNm+iM5SII8IafWgH
+	 U35ln3zz0/DJK3ST3qVVX+XsYnhmKYzo91zb75B7NTnceGmfUqe2vpNURrytSPmqrs4UV
+	 PoBNJMQATMsC6vQo2mF7SQeTy1N292BlWdyoHAwpuRQRrPGMmnYUVXMdCDl4QTpm9M1JQ
+	 Tk59vH4afu+CgqDhByW+u4A5zVG+/H8IvWDuzQ3H9lEZ1Qp33Jdz6MAMFzYkPQHpqlvRj
+	 1VfTo49LpKtHp3Rxkea8KBPYp50WdtA1wx7ynaNWrDyMweWAHog4ceuya6CzwODNuWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917987;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wXs3bJV6Nlss19YNtOQrNRYOPr6/OsnA7lXRnPcluy8=;
+	b=Q6GB9Hu+bnwARdUknj1/LzFgydnceIPpeVVhvPhPa6AYNR4W1q+o9t5X1Nx3izmE9HKs
+	 EbIl75sdq2hWtx8F8Jm6+166r6L4Nco/PzLqjyu8yieRA5ODnzKRUrIi/tzIVxfCBfFPl
+	 QZLAfMPfC2h/30dmJ+dHUnjpoqX7aJHWlUSDbfk0P3RnhMjS7z0ZfjU2ORS5zUAsd60ZK
+	 CHhyIlbymZjJ3RBU31kEVUCaINkLyjxc4K7yERc0Nw8QLHPb6JYRfUyzy5n8nxYACXkHH
+	 o+ulr36XhgJwmj9Sv7vUrd1hf5plbbuZ8IogfqgQlPevy3tg89i10qwENAW7YQkdUYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=D4oOusr5;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=lklnW4b+;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DCF606A682;
-	Thu, 10 Dec 2026 15:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DCF606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1C1606A31D;
+	Thu, 10 Dec 2026 15:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W/zgtMsT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eK9BlC+bayyetygmBWVAO0Sdzps0Nmasyi53kjQVd6Ipy1JRhfL9/akrlVk4hXQ0VW5wwmoXMh2Aq5yY6ZvHGSpwhf0ZGIQBcaIEGRU3RlJegdez8RIYQdMUsl2RvMyZgGEKi+A/CEkugbR4bWj9Fby9ENf2ya7jncgHOZrQx4QxN9Arr7vs15ZJrBUYSn+xP5mXtjC6O1QAOQmqyyLdBmEk4CP2jvQRVe84eCOFu2PvGDejghY5Co4BlOUhMgXEb1Vwy+BnE1kEMzqK1hVtbbENu7chLXKoWZ4wIdiHjztbM9e92DJN7DDvyzSIuA7b3MNgxtcIBuRDrOnC02X7gA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZP/kD2JAlcyQs0f1mvRkWZOKhWUqTWgUNpLjxft4o68=;
- b=SrbMkO1sDEggMiyD9eUeuxWeofqOc6Luzqs+QIcyFVOrWPnJ9tYhMFW3AkvNn73CR1URgE2TjdbDcJy0U3L10US6qo+UuBa59qG2aOdsoLh0IRfLag58NI5VrXs/L6l5LUy/hg/U5g+67h20VgxIfGiXBDc2bMxDZB483ip3p6+OokXfhJkJRq1RY9ly9oU/QI1AuUSE1lg9OAIaI727hLGdGR/+IZ/2jF0MqV1+s733HgCjKISBNp/MeyZTVUZuC41bKfM6PS09lyFixYHzHFBuSIbovR+aUVOIa0fuwn+qwpaHq6FTyyqFfNKEnUu3Mry7w8CR3QcP1Xs1deyG/Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZP/kD2JAlcyQs0f1mvRkWZOKhWUqTWgUNpLjxft4o68=;
- b=W/zgtMsTIf5LLOw9ntBG8MupLSBo/VKuhmS8IxBmMVsoEz1I5k8OdIOx+W8/0geNybv447DkdDVb/a7ZCfIc+EZJ5VnuqOgALwL4mlqK8zEqD3cW9v8h7imHiB/hiTDD08t0+vpIppnZ/+FRMaumFWSZhYNHuwuOhTsqxXCT+p2fLYAGs1LwN9K1lkcBrnaFiwDKfCGeFT1H5n6ZFM4HXZ0Byzq6qADB/wo/g/yWQaJO4cRFbYsulJfqZ5ROg4deCv1KAqBzweG6VwUuMYnDjMWZZYEE9BmQ72jIYb8Au2B66Bm89qt59xe+XCIgblJIJHGzqrJpc4HzY/skQAHnIw==
-Received: from BN9PR03CA0775.namprd03.prod.outlook.com (2603:10b6:408:13a::30)
- by FT1PR12MB225387.namprd12.prod.outlook.com (2603:10b6:170:37::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 15:46:53 +0000
-Received: from BL4PEPF000003F0.namprd04.prod.outlook.com
- (2603:10b6:408:13a:cafe::51) by BN9PR03CA0775.outlook.office365.com
- (2603:10b6:408:13a::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 15:46:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BL4PEPF000003F0.mail.protection.outlook.com (10.167.249.4) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 15:46:53 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 07:46:28 -0800
-Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 07:46:27 -0800
-From: Simon Song <xinmengs@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
-	<yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
-	<airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
-	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
-	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
-	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
-	<ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
-	<kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
-	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
-	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
-Subject: [PATCH v6 0/7] Rust VFIO PCI support
-Date: Thu, 10 Dec 2026 07:46:01 -0800
-Message-ID: <20261210154611.2648364-1-xinmengs@nvidia.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=D4oOusr5;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=lklnW4b+
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAFjaq23536767;
+	Thu, 10 Dec 2026 10:53:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=DKIM; bh=wXs3bJV6Nlss19YN
+	tOQrNRYOPr6/OsnA7lXRnPcluy8=; b=D4oOusr5X9iymtpCm0kgphZwmE88vVKG
+	DDXo7RikrgcP6rsLGPpEe2Dgs+vrQVsnE9qFP5h7+/7tl2+nKKmebT87JfePKOcR
+	E+TnsS30NVEdgLYYuEAn1sw33HaSB4FK4sppnQf90/dw4xxyp3jUHnCzB16FR+4L
+	O1/1ZPL/PbhrCKKMAACSGhFc2WYzLTt/Bfs4LkgyW2+plKNZwLYA/2+veXhGCSDO
+	B4Xc1UZ3Ylil2wFipLrOTsXqjGbfnz2RBGRQp5ftTqm1aTlNwFw1MKtWIMT9toAG
+	H+ksQ28mkDpblWcLxpGGrGrkL7oJcbXpsxJ17SoffVr00C7gHxuApw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=wXs3bJV6Nlss19YNtOQrNRYOPr6
+	/OsnA7lXRnPcluy8=; b=lklnW4b+XKJqySgkt+sv0M3TCK3ByDWrFr95w3RU17V
+	Wn91gON8/7t8CiQq1xWkKCQ2NfiXWIs1lOt5kKXj5A7Ncx9qgChh7ovXjSS2Owf8
+	WKRTdqdDu1D1qGV308kuq41gX0mTnzb0v3IDYZHjeMCJirGP8TSv9076CseSkHAc
+	q76jAteWgD/y1F0JYXHxIg0FYAAY9dLz2K+1JXVHodXOZF5q+ELzF1UzDIH2vTvt
+	i1fRozbTVZWqIJwgKWvWWWFA+iiYq9teyNTMmzfV+Qrm6s8pBhW1l4lcwGGgLoaG
+	XDvRXzyW2T749hOFU7QndKMsnjF3aV+tgQAjsZ6ZSAA==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jfy0m00wv-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 10:53:01 -0500 (EST)
+Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BAFr0fT044152
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 10:53:00 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 10:53:00 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Thu, 10 Dec 2026 10:53:00 -0500
+Received: from HYB-e1y2fvUQ3cx ([10.66.6.191])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BAFql6c013980;
+	Thu, 10 Dec 2026 10:52:49 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Subject: [PATCH v2 00/18] iio: adc: ad4170-4: Fixes and
+ AD4171-8/AD4190-8/AD4195-8 support
+Date: Thu, 10 Dec 2026 16:52:12 +0100
+Message-ID: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,140 +93,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003F0:EE_|FT1PR12MB225387:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2db86520-4329-497b-438b-08df56d4d037
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|23010399003|1800799024|36860700016|11063799006|261009223027099003|261021123027099003|261021121427099003|13003099007|18002099003|260925021911599003|260925021311599003|260925022911599003|56012099006|261102125427099003|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022113327099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	xNACb7oWxcUf27tLLNEIQTQyntc/xqzxFCzQcrtrx4cdNr28qGuJumATCd0nNzvGNs18HDTeyHqDHE6C8t6A3izu5IKPWAP6RV2e4DlB6e+o1lD4G1bTHtbZfiH6qqZ0ZTA4MTcH0TX886t2XkFPAmlfH6U0Nd+aupv9pPyZP3vwKGqE73uDYsROGJ209G1YfiPzFdMFjVq2INFljpvDdQtOMpuF8NmQMovLE/w/CSNQmamZeufD2yC+Sn13SaUyTKQI3PkhFn/2MB01p/DRh7UymFwrnFVc8IP6uaffcv2QacNWVKBCnnoyt1xO0CsdZys7CEUMIVE6EuBPLTJXW6Gk/lFezmfczzRWOT0wYFJm9MKSJKdzc+3OcjI9csod/XsG2B6uJJz8DpVWFgHW6rICePDICI/uyyY/xYtO1Xxp+B37aM0F/ffl6bGtdl5QXIXI9BaLYul1lRrFB3eSU7V3ZVSe+tUKkfdscjkXss8KnDdBjLdYJSeY1nSM+kNjB8vfPudM29hGJY+aD3p0HmMoxeq0rhHpjy2j4zAfSzPZ1l2GcCXce5YhseiBXKEXq+Zdg7ZNEdLDYOBe/H5zOTxf708Tz7syUOcdEVrRgPGO6gLNJzSGpFnhViGExmfpL3s+k8WRQBa2RO29lZAy15QGHM/htmn1sEbg+bz7bThqLmp0Lh0/G+yHy+ERgPAYkx2vpQRp01H44UnxZ22jxg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(13003099007)(18002099003)(260925021911599003)(260925021311599003)(260925022911599003)(56012099006)(261102125427099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022113327099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7b8hV6ENrZsJP3YfYlxlUv6hafPHNi84u7D8HSnCn6P7xAg53Xz2stM6CZjAZ7JknwFafKTUKfZWF1PtXjvBCIDyL2p3uAGi7SbZYqCz7WxEhu4zwzsQvkT4bEyB8t7Irptcj+CHeThBwt5hFBXSsNIPrKevEg9SaZpBYRJdjBbh79q0F3LgmW0e6dZRMEONpaoKa4XgYtoxu5vMU+zTWRFKVcyrFfyLg3GKIomveYFL+RsBwnJ7hEdtA853QpdnRmHu5LaXdwUAPt3PYN2mZn3hkWD8++bh9kpT1ClY1gMw8lcCiZAA429zQZBVK2PfyVoXLOcAgqOmpfNdEHLP8v4QKokNaO6VCbYFYH/dVpoDTyPXa98nGJBLuEc/DvVP191fb56bzxckRbmjoxAFyvIfY8iIXbBte7zNWoHMgmdC/Wg+GdjdYHFKkUKi4nwU
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 15:46:53.4850
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2db86520-4329-497b-438b-08df56d4d037
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003F0.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB225387
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKzKGmsC/3XMQQ6DIBCF4auYWXcaQLDSVe/RuEAdlcSCgYbYG
+ O5e6r7L/yXvOyBSsBThXh0QKNlovSshLhUMi3EzoR1Lg2Ci4YLVaEbJ9Y6BVjKRUNdKyb5hkxY
+ SymkLNNn9BJ9d6cXGtw+f00/8t/6lEkeGvFW31vSKKSEfxpnVz9fBv6DLOX8BDtekia0AAAA=
+X-Change-ID: 20261203-ad419x-release-93554b60f924
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+        =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof
+ Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Ana-Maria
+ Cusco <ana-maria.cusco@analog.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
+        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796917961; l=5647;
+ i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
+ bh=VGGDCgsSzYdPwLcVHlCCQqop393xfXMlhhGxfP1zF3Q=;
+ b=sta6K6MZ7xOZ8FS25g2H6yaQHXyaDka2/VWgmVtCKJ5trU709UyT2nvMRkCoGhayg4TGiMEsd
+ bdEoq9SvflyCTWgWyWrvTqVwRhR78fba7P/aTzwFu5L5wOWcnA2TiFH
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX2lzBXD+i16Ft
+ 0sr0RyduSW7tqLx5NXoaVLLC1qxyn6Ozt3J+GTUkVL+QkkuOBLNWNkrILH+tgDj0fLP1TDcJ7bP
+ n1PmbvTG1Oq0k2CT9y+SMY7D/a38tHBY9fXbi4bVKWjyinEKrKXT
+X-Proofpoint-GUID: P80bwOd7Dp5Jqvj9MQLcMgxg-DMdL_V_
+X-Proofpoint-ORIG-GUID: P80bwOd7Dp5Jqvj9MQLcMgxg-DMdL_V_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfXyJOr4wNR1BMd
+ d+1ooitIsyoZt8HWnNJNwf2Z1BF7dMCuahqA2gZ5bWXYVU9QNuWCQ/mfWDNHQWSTWNdgGncLSfK
+ 1fUGAOm27PXuYyq7tLb8g+MbPmozB19/+SJ7zti+J9W1F143WhySryzfsZFjgOxHMUsYGX5Nt6D
+ NKwVUCq3ds0t4JENgHUhabxKe49zD001NeyX2Dq7qbH4UrXd150hCSEftUedXuccpUS3PCq/9SI
+ XqqXnjlvzLtTWIVtSZJ/V+vTCQ10pppkYGSMHWHoKGp6xBoqQSWMFYGn9SZquYZ6lckmO+uA7jp
+ 5R/3PaEY3X8tlMh99c0wDi4cFYHBAfeqhoirhZcBn0FIvS/AnaK9oIlXk+aR9wK5U4UYH+Dwy3Q
+ lhhIY8bwhscJzrCXt+WgxuOiALjbmGXHxpwC67VBt/XIUndNhIqhw4u+VXndsT/JwDbRVHTWDKI
+ Oku/x4CuhT9eJTjmWrQ==
+X-Authority-Analysis: v=2.4 cv=UZjE26SN c=1 sm=1 tr=0 ts=6b1acade cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8
+ a=VwQbUJbxAAAA:8 a=ly2ACJLroMJCjQ-4phsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 adultscore=0 phishscore=0
+ malwarescore=0 priorityscore=1501 spamscore=0 suspectscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100062
 
-This is v6 of the Rust abstractions for VFIO PCI variant drivers. v5 is
-at [1]. The NVIDIA vGPU variant driver that uses these abstractions is
-posted separately [2].
+This series fixes several issues in the existing AD4170-4 driver and
+binding. The series also adds support for the eight differential input
+AD4171-8, AD4190-8 and AD4195-8.
 
-This series is based on the next branch of the vfio tree [3] with two
-dependencies:
+Datasheets:
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4171-8.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4190-8.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4195-8.pdf
 
-* The driver-core tag pci-sriov-7.5-rc1 [4] for Rust PCI prerequisites.
-* "vfio/pci: let a variant driver report the size of a BAR" [5], needed
-  only by the last patch.
+**Device Overview:**
+The AD4171-8, AD4190-8 and AD4195-8 are 24-bit, low noise, multichannel
+precision sigma-delta ADCs with an integrated PGA, sinc3/sinc5/sinc5+avg
+digital filters, internal 16MHz oscillator, on-chip temperature sensor,
+bias voltage generator, low-side power switches and four GPIOs.
 
-Runtime PM is still not part of this series. It will follow once generic
-Rust runtime PM support [6] and PCI bus handling are available. Until
-then, vfio::pci::Registration keeps the device runtime active while it
-is registered. The two !CONFIG_PM helpers in rust/helpers/pm_runtime.c
-overlap with [6], so whichever series is applied second will need to
-resolve that overlap.
+Compared to the 4 differential input parts, they double the analog front
+end with 16 analog inputs, AIN0 to AIN15, plus a dedicated AINCOM pin,
+configurable as 8 differential or 16 single-ended/pseudo-differential
+inputs.
 
-Changes since v5 [1]:
+**Patch Summary:**
+Patches 1-15 are fixes and are placed first so they can be applied
+independently of the new device support:
+1. Restrict DAC, crystal, extra excitation current and GPIO AC
+   excitation properties to AD4170-4 in the binding.
+2. Restrict single-channel, common-mode-channel and excitation pin
+   inputs to valid codes in the binding.
+3. Allow running from the internal oscillator only in the binding.
+4. Fix the voltage bias description in the binding.
+5. Fix out-of-bounds accesses to pins_fn[].
+6. Fix voltage bias programming and the split-supply offset.
+7. Fix the output data rate on AD4190-4 and AD4195-4 (CLOCKDIV).
+8. Fix filter_fs adjustment on filter type change.
+9. Fix a lock order inversion between st->lock and IIO direct mode.
+10. Fix the sinc5 FILTER_FS range on AD4190-4 and AD4195-4.
+11. Fix an overflow in the sample rate fractional part.
+12. Do not drive XTAL2 (CLK on AD419x) when using the internal clock.
+13. Restrict current sources and GPIO AC excitation to the parts that
+    have them.
+14. Require equal chopped excitation currents.
+15. Fix the channel count with 15 external channels.
 
-* Keep self.ptr in UserSliceReader::skip() and UserSliceWriter::skip(),
-  and make as_ptr() public (Gary).
-* Add RUST_VFIO_ABSTRACTIONS and RUST_VFIO_PCI_ABSTRACTIONS Kconfig
-  options (Alex, Danilo) and VFIO DRIVER MAINTAINERS entries (Danilo).
-* Borrow open data with ForeignOwnable::borrow() (Danilo, Sashiko),
-  release DeviceBase with vfio_put_device(), and mark small helpers
-  #[inline] (Sashiko).
-* Split pci::ErsResult::from_raw() (public, documented as for PCI and
-  VFIO core code) and the pci::Device bound-driver checks into their own
-  patches (Danilo).
-* Store reg_data inline in Registration via PinInit with generic error E
-  (Gary, Danilo).
-* Keep publishing the reg_data pointer in Registration::new(): the VFIO
-  device is a separate vfio_alloc_device() allocation, so it still needs
-  the pointer (Gary [7]).
-* Replace #[cfg(CONFIG_PM)] with ScopeGuard and !CONFIG_PM helpers in
-  rust/helpers/pm_runtime.c (Gary).
-* Define the IOMMUFD callbacks as nullable bindings constants (Gary),
-  and use as_char_ptr_in_const_context() for vfio_device_ops::name
-  (Gary, Sashiko).
-* Add Operations::bar_len() as a new last patch [5].
+Patches 16-18 add the new devices:
+16. Replace ad4170_iout_pin_tbl with range checks (no functional change).
+17. Add the AD4171-8, AD4190-8 and AD4195-8 binding.
+18. Add driver support for AD4171-8, AD4190-8 and AD4195-8.
 
-[1] https://lore.kernel.org/r/20261204041727.4021092-1-xinmengs@nvidia.com
-[2] https://lore.kernel.org/r/20261204144900.286240-1-xinmengs@nvidia.com
-[3] https://github.com/awilliam/linux-vfio.git
-[4] https://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git/tag/?h=pci-sriov-7.5-rc1
-[5] https://lore.kernel.org/kvm/20261209025018.1786193-1-xinmengs@nvidia.com/
-[6] https://lore.kernel.org/r/20261124113555.2480381-1-beata.michalska@arm.com
-[7] https://lore.kernel.org/r/DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net
+**Testing:**
+The driver was hardware tested on a Raspberry Pi 4 using the
+EVAL-AD4171-8ARDZ evaluation board, on a v6.12.y kernel with the AD4170-4
+driver and this series backported.
 
-Danilo Krummrich (1):
-  rust: vfio: add PCI variant driver abstractions
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+---
+Changes in v2:
+- Clarify the clock names discussed on patch 1. AD4190-4 and AD4195-4
+  accept "ext-clk". The "xtal" option is available on AD4170-4 and,
+  with patch 17, AD4171-8.
+- Keep the input validation fix separate for backports and retain its
+  limits for four-input devices in patch 17.
+- Explain the binding-valid REFOUT case and give a voltage-bias example
+  for a floating voltage source. Order local declarations longest first
+  in the affected functions.
+- Calculate VBIAS from the signed supply midpoint for the IIO offset.
+- Use IIO_DEV_ACQUIRE_DIRECT_MODE() and mutex guards in the lock order
+  fix.
+- Move the sinc5 FILTER_FS fix before the sample-rate overflow fix.
+  Clarify the original sinc5 minimum and the 32-bit overflow, and format
+  both div_u64() calls on single lines.
+- Use explicit GPIO range checks and return invalid-pin errors within
+  the branch. Use local device pointers in the affected helpers.
+- Add AD4190 fallbacks for both AD4195 variants. Deprecate the standalone
+  AD4195-4 compatible while preserving support for existing DTs.
+- List the supported ADCs one per line in Kconfig.
+- Link to v1: https://lore.kernel.org/r/20261203-ad419x-release-v1-0-18578ab50524@analog.com
 
-Simon Song (5):
-  rust: uaccess: support bounded forward buffer traversal
-  rust: mm: add VmaRef::size() and VmaRef::pgoff()
-  rust: pci: add a conversion from pci_ers_result_t to ErsResult
-  rust: pci: add checks on the driver bound to a device
-  rust: vfio: pci: add Operations::bar_len()
+---
+Janani Sunil (18):
+      dt-bindings: iio: adc: ad4170-4: Restrict AD4170-4 only properties
+      dt-bindings: iio: adc: ad4170-4: Restrict channel inputs to valid codes
+      dt-bindings: iio: adc: ad4170-4: Allow running from the internal oscillator only
+      dt-bindings: iio: adc: ad4170-4: Fix the voltage bias description
+      iio: adc: ad4170-4: Fix out-of-bounds accesses to pins_fn[]
+      iio: adc: ad4170-4: Fix voltage bias programming and offset
+      iio: adc: ad4170-4: Fix output data rate on AD4190-4 and AD4195-4
+      iio: adc: ad4170-4: Fix filter_fs adjustment on filter type change
+      iio: adc: ad4170-4: Fix lock order inversion with IIO direct mode
+      iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS range on AD4190-4 and AD4195-4
+      iio: adc: ad4170-4: Fix overflow in sample rate fractional part
+      iio: adc: ad4170-4: Do not drive XTAL2 when using the internal clock
+      iio: adc: ad4170-4: Restrict current sources and AC excitation to supported parts
+      iio: adc: ad4170-4: Require equal chopped excitation currents
+      iio: adc: ad4170-4: Fix channel count with 15 external channels
+      iio: adc: ad4170-4: Drop ad4170_iout_pin_tbl
+      dt-bindings: iio: adc: ad4170-4: Add AD4171-8, AD4190-8 and AD4195-8
+      iio: adc: ad4170-4: Add support for AD4171-8, AD4190-8 and AD4195-8
 
-Zhi Wang (1):
-  rust: vfio: add common VFIO device handling
+ .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 208 ++++++++++++--
+ drivers/iio/adc/Kconfig                            |  10 +-
+ drivers/iio/adc/ad4170-4.c                         | 318 +++++++++++++--------
+ 3 files changed, 387 insertions(+), 149 deletions(-)
+---
+base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+change-id: 20261203-ad419x-release-93554b60f924
 
- MAINTAINERS                     |   4 +
- drivers/vfio/Kconfig            |   8 +
- drivers/vfio/pci/Kconfig        |   7 +
- rust/bindings/bindings_helper.h |   3 +
- rust/bindings/lib.rs            |  78 +++
- rust/helpers/helpers.c          |   2 +
- rust/helpers/pm_runtime.c       |  17 +
- rust/helpers/vfio.c             |  12 +
- rust/kernel/lib.rs              |   2 +
- rust/kernel/mm/virt.rs          |  14 +
- rust/kernel/pci.rs              |  43 ++
- rust/kernel/uaccess.rs          |  42 +-
- rust/kernel/vfio.rs             | 382 +++++++++++++
- rust/kernel/vfio/pci.rs         | 969 ++++++++++++++++++++++++++++++++
- 14 files changed, 1582 insertions(+), 1 deletion(-)
- create mode 100644 rust/helpers/pm_runtime.c
- create mode 100644 rust/helpers/vfio.c
- create mode 100644 rust/kernel/vfio.rs
- create mode 100644 rust/kernel/vfio/pci.rs
-
-
-base-commit: fc7e17f25a5c45af2d5b2e377d7766d5cec16e1c
-prerequisite-patch-id: 97378bf97b7d7b33063b15d291f29336f5e33af6
-prerequisite-patch-id: 18a120b285f8ab19b36c05553f440723e142762f
-prerequisite-patch-id: d6e9b7b55583e4ac23e6b32755c2caa718d1f9fc
-prerequisite-patch-id: d7b5038d55b0ef7303a9ad4cb7928a64350d67c7
-prerequisite-patch-id: e4e776f2c89d2805639698e2caaed214261bddc8
-prerequisite-patch-id: cd390362d03adb3d760e4e5ccbc124f9fd939710
-prerequisite-patch-id: 350ec30adfd0a060cf06bfd82eb1b38837a297db
-prerequisite-patch-id: 177e11ebc6134400b5d890842ea0c54131e87d83
-prerequisite-patch-id: ede40247c4907353e79f45407bb03fe30fbc3eaf
-prerequisite-patch-id: d1d04f243abf4198210768d9c3ddaeb9c35b9bba
-prerequisite-patch-id: 42d556b450160507fea8f0349dc3232a30acd2b0
-prerequisite-patch-id: 57c6b97068bca6082017a55577729d98c4894e08
-prerequisite-patch-id: bceebead1256fb5d1852dea62c6eb821dd1f97e2
-prerequisite-patch-id: 0450f07d59d7b6de69d53973bca9fcbe4000608d
-prerequisite-patch-id: 73128f0b699eb12eb3467322f0a8cfcb1b72e2f3
-prerequisite-patch-id: 17ad29218ab662e1169573363828bc254c2bc7d4
-prerequisite-patch-id: 450bc0fab21d806d2f1d3d8deb4986eeef52ebb2
-prerequisite-patch-id: e532f2ff4a444a40c40a460d9cfe6884274d8962
--- 
-2.43.7
+Best regards,
+--  
+Janani Sunil <janani.sunil@analog.com>
 
