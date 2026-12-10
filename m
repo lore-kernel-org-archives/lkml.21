@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915977;
-	b=zhh30w222d/laIeyOQ4uNtAgypTbg8BhKkTQY9IA/QHDpd88eIH6W0hk+o5BY/Uu8/fF
-	 LPHfBYPB0uOcc8OzltTSnMjQMaUC6B6W9ba7bhL5MxY3XUToj87jDXn5NY+pY4MdnTmb2
-	 PrZFhhGQwbqIv6Z0TjS7tDLNAQJxlYuAT9na78dfO2FscYIcFBVhYDpnxZFTsDcX8ZWzB
-	 EGwEkp03GpWmgd1h3BoX9MwwZ3mQ+WAhsSkZJD0dNQneqSqA6nCgZbmTYpdI78J1UvHo4
-	 DiPpzt/4LkR+DwNLOWjO0xgMASj50F5aHI6SmBXv7SGiBAkeemBi+K/Tu60AMfE/CRw==
+	t=1796915991;
+	b=Tp5cXMxUqBJQTEhvTdhpb1GzeqCJE04F35VLCRZ+rkZmbv4SdXocl1OnYkToj3N2is+u
+	 JZ0w3Id7z2WHy4mmTVvKIVoTf3DWjSlRY34XfNu42NmMANgYbiKKEBPklem5CyDT5iHCG
+	 hbsGDiMdQLF2DI0pd5HuB2jHyCYVYI1gkQPKZGjX5IEHXjaPxf0G2cs0J3Yx0w9mW2XLB
+	 KmuDLzoMnmb3Df9Eg5hTcI8lEdTR1+IjxeTKPIsYFPYqaOZ2mnMUCwBPn5E+ONgPAyKdm
+	 n8b3t5PK29Kzw50nDhrTDwHnlRHaezQGK5/TUm15v1o3jyN84Dtmpy7QNingcAY7GlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915977;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6mNyXO7eZ8eRz2gFcfX7skE0joNodXAvcQmVY6i9KBg=;
-	b=WMkqdH+vHVEkYQDR+OYft6qE3IdshN6H1uAi92bAWVkJQrGfZSizRLzFIcws/dIreD35
-	 gv4lwpSvIDo37FsIJCgqlDtcUP9HlHslLUIuc+2q7SH55pBZf8eVvlrJVJXc9c0gFMYog
-	 55v/Wu3PfXsMhSS//AxyhMVVnODL+d6hFqhwobD9zkanhuEhDp/fC3T/GWxfUoqwDv+4f
-	 qDVQ6mP9XaLkZl5Q8K0k5FH0C/K9QzeeVDo1rbOjFYxmGQYGSGo1pKycs/rRPm+NRu8+h
-	 XsYvwmqlax0XyPUKLxfdwR7EC1eIv4/3Cc/mvZPlh515cycAzQGn+ATwKomAyzDRe0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915991;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=HJTPOmPsk2x+NTTIbJss0mxRBrp9WJluedDEZJz0xic=;
+	b=PIVBlaXEVr+jwUF6qi44GJiCfhvE4U21YmdIPlDpx/X4UTKiteqXHBZUVyRIfXk0OYyQ
+	 8HGTIbolLmVqbE6Bk8wDKpyaa5iv02YpN/qH72Zj9PzGxEe15d1E0LbLeM4Y16hzqUNaR
+	 iUh+dlZTARAh5T45YzOiMYuzQLzDV1wgrOIJns0vOVSRY/XT0GiyA0nALtGDIF5SDZhbi
+	 cMHbmdPvoXUCqqakhvdIIV98iVoOsKQsoPPqMjKoI4jAI89BeV5+id+SNC1rKQGDlXRlr
+	 DR6QqTEaZlG4nIkzkcde3vuMD3xbFtZzUi894uIDraYXYUf6uHxglwykYfNEIzPfqrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMgUZgYh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEB4606A31A;
-	Thu, 10 Dec 2026 15:19:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMgUZgYh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB691F00A06;
-	Thu, 10 Dec 2026 15:19:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915977;
-	bh=6mNyXO7eZ8eRz2gFcfX7skE0joNodXAvcQmVY6i9KBg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SMgUZgYh/hqiGSqiDb20KY+aQPHwSoiq7L4PCXnoW+Maw2zpW0Jb7eKQVS/plCnZs
-	 xW9b7RnWSSZjlP01fYTdIK7mfF+cXLPTB4GDPAYlJoJTlfNSWrUjB1nZ5CAF1yenzL
-	 i9tQ8eeyGBeyNM85TymnRs5JngZ4GICoIPTYxsvNMR7g0cS42Wry+JZq90p9l5eejO
-	 dsvY/CcIOmqDP7fwdQ7Lc3QU8dGk+Rria9ugSzvM+t86l+H1B76okaH+3Hs84OX1pv
-	 bB1YYJOl5NScsJhWJba+Juo3JGQj7U067A/y4CTCLyw4YXhGurpgLVMf2o4EJw3vlG
-	 izavTP6ox58iw==
-Message-ID: <2f53e053-357c-4387-9763-a6ae03fa210e@kernel.org>
-Date: Thu, 10 Dec 2026 16:19:31 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4B7606A325;
+	Thu, 10 Dec 2026 15:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4B7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id D952068D0D; Thu, 10 Dec 2026 16:19:46 +0100 (CET)
+Date: Thu, 10 Dec 2026 16:19:46 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Daejun Park <pdaejun@gmail.com>
+Cc: Christoph Hellwig <hch@lst.de>, daejun7.park@samsung.com,
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
+	Carlos Maiolino <cem@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <dgc@kernel.org>,
+	Sergey Bashirov <sergeybashirov@gmail.com>,
+	Christian Brauner <brauner@kernel.org>, linux-nfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] exportfs, xfs, nfsd: map a whole pNFS block
+ layout in one ->map_blocks call
+Message-ID: <20261210151946.GB8698@lst.de>
+References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-2-6d85b1388739@samsung.com> <20261201082453.GD26856@lst.de> <20261208034122.19-1-pdaejun@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,64 +59,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 2/6] iio: chemical: sgp40: Add missing header files
-To: Jaakko Koivisto <jmatko@utu.fi>, Andreas Klinger <ak@it-klinger.de>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261210133756.1122466-1-jmatko@utu.fi>
- <20261210133756.1122466-3-jmatko@utu.fi>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261210133756.1122466-3-jmatko@utu.fi>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208034122.19-1-pdaejun@gmail.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 10-Dec-26 14:37, Jaakko Koivisto wrote:
-> Include missing header files to conform with include what you use
-> (IWYU) principle, and sort includes in alphabetic order. Missing
-> headers identified with the help of iwyu-tool.
+On Tue, Dec 08, 2026 at 12:41:22PM +0900, Daejun Park wrote:
 > 
-> Signed-off-by: Jaakko Koivisto <jmatko@utu.fi>
-> ---
->  drivers/iio/chemical/sgp40.c | 17 ++++++++++++++---
->  1 file changed, 14 insertions(+), 3 deletions(-)
+> No. They fail the same way without XFS_DEBUG and without this series.
+> All three end with a Size error: fstat() returns a smaller size than
+> fsx wrote. I traced generic/127, and the cause is in the Linux client.
+> Its fsx run passes over NFSv4.1 and fails over NFSv4.2. I have not
+> traced 075 and 112. Over NFSv4.2 two client issues show up in 127, one
+> after the other:
 > 
-> diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
-> index 3a239fb6847f..c9e5a9b24a00 100644
-> --- a/drivers/iio/chemical/sgp40.c
-> +++ b/drivers/iio/chemical/sgp40.c
-> @@ -29,12 +29,23 @@
->   * by writing to the out values of temp and humidityrelative.
->   */
->  
-> -#include <linux/delay.h>
-> +#include <asm/byteorder.h>
+> - Size error: with delegated mtime, nfs_getattr() starts writeback
+>   but does not wait for it. fstat() sends a LAYOUTCOMMIT for the block
+>   write that has completed, and another block write completes while
+>   that LAYOUTCOMMIT is in flight. On the reply,
+>   nfs4_layoutcommit_release() calls
+>   nfs_post_op_update_inode_force_wcc(), and i_size drops to the
+>   server's size. With Lucheng Bao's "NFSv4/pNFS: prevent i_size
+>   regression while layoutcommit is outstanding", the Size error goes
+>   away.
+> 
+> - Zeros read back: fsx then reads zeros later on. It uses
+>   RWF_DONTCACHE, so the read goes to the device, and a NONE_DATA
+>   extent from a READ layout taken before the LAYOUTCOMMIT hides the
+>   block the client just wrote. That is the case of my
+>   "pnfs/blocklayout: don't let a READ layout hide written extents".
+> 
+> With both patches on nfsd-testing without this series, the fsx run of
+> generic/127 passes twice over NFSv4.2.
 
-Ideally asm/ headers should go after the linux/ headers and grouped
-separately.
-
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/compiler_attributes.h>
-
-Don't need this one.
-
->  #include <linux/crc8.h>
-> -#include <linux/module.h>
-> -#include <linux/mutex.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device-id/i2c.h>
-> +#include <linux/device-id/of.h>
-
-Up to you if you want to include these. The majority of IIO drivers just
-rely on the specific bus header to include linux/device-id stuff.
-
-The IWYU principle is a *little* bit loose when it comes to minuscule stuff.
-
--- 
-Kind regards,
-Joshua Crofts
+Ah good.  Looks like some nfs changes regressed the block/scsilayout
+handling recently.
 
