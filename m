@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914585;
-	b=GMfBc2G5A/H3ZKl6lbVJ2cyOPNEMYFJn18d2F5lufFpQTD6lBtQWrbk5UMtzGVM3yghU
-	 dpZ1ALT0qCR4svB18YsJxtFcsF/xamnQ0UslfkdZtEl9B2goks4Q2Bpo9wSrpKcqVOYpW
-	 URJ7ilIinedCbMDM+53DC3Bu7k67szja+SuGM76ffHxqYrIAq2Q4yDeG2wVuIn9sNOcpH
-	 j7NvgSHCBtlemzqtk/ZChDephgJxefdI8JUK0UYdPB9MaTVJeqdr6q+areoLn5KdFmy7E
-	 SuMN9wgXSz6fpDZxmpE7diWZedWIH2dtvF2JiDVaa3iYcKtxYIhNfEDTOfdkKNFsLzQ==
+	t=1796914587;
+	b=C2Vf1A7KqgHxXLbD5+X9ihKi2TmJzCJ1PpDsaa11dj3bjtpeoK+LEq+PfyDNNCf3KEFA
+	 QRWFh4M7kazkk5VmJURAm0civHkQ49fhNFtcW2IJvUM/3ck15q/Rnyx2KfrD9UYVh7fka
+	 HImXwQF8CURUoE0s+znMx/tpNlz328WuizFyNwVjz8Evd0bI54R0oWbmdN2rGySPUXxgB
+	 JYJdPmhxTdQh+hPD7rv9WMFaZE0nGQnqiPcU6PjPDdnUK6wSBaA7TFA3fSSd545kv2WoG
+	 d8xQIupsX2HEcd2LI/OxbfHLVt1kbhqBQfB8X4o6CaBmTiDV0RE2m1YRC81BvtOpUQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914585;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iDlOyuAcBbfQrp6hEXI04YFGewlk4fTRHMQC6VurLzk=;
-	b=QcryuPRLKbK0wrJt4wS6x1zjdOyU0XYTa8u7Iin4CNgiTEi3cJxLxtbIe9hqKtucDETT
-	 m9YhCXy/bwm9L//ggZI0CHAQM8C5kVGNITCxJOZ3UhZIE/tx4eQCvJicGbWNyF4SR77TK
-	 /h4UYCvq4ppdmb5IL/WXfhcsvp+txXMJqupRaSM4JTT1SvsGwSnNv8ehdzeDdAl9Q+eXo
-	 I6+9wITTxZwEdlQRujBByf8r8gB0D9/WK7rVX19R1J4NKXvn1ES45Krqzh8PNvadPN4e7
-	 ZIXYm/BFGn/DoXSTHmjXfs2xplnmrxHh//l9InGMlqdWhDYVUu7ohLKpU2ztlAw4K7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914587;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=bhCWf2HFdfggV/fZ8tQAB9391Giu/O1nLgNQq2UscFQ=;
+	b=0X0u4TFuZ405uoiN2VmYnpIr6ibvfX07Wsmhi3JklpoW3ZfwGTfCSAe48TnR3VAHG7KC
+	 FaJSZhGx/3KWHV6C23fhxkZY/4GclcbRMZiShVG3uiUOYOXuSbTJYt/PaBtfg4Mfn1hfo
+	 Ff8lG4LrPEogLkq405UrzO7fX823vpnQsyf0Br3P/VH3xqe2mEiJI3TVt9P09qNg050A3
+	 VvKHABRCkzd1nA7FOIFFXOpNth31ZiJ41F/kIvmUDGYbX3a7JXRu6fJ7Awk43FMlQjLnn
+	 TZs1ilZnkupqtNktGni/r638ANr/y5UIyKoDdrV9PnFwU5NVUn9I4hrUo6Nnlw/+CrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH1QZBLJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HOzpFYKj;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56610606A325;
-	Thu, 10 Dec 2026 14:56:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFF1606A686
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFF1606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LH1QZBLJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5381F0092B;
-	Thu, 10 Dec 2026 14:56:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914585;
-	bh=iDlOyuAcBbfQrp6hEXI04YFGewlk4fTRHMQC6VurLzk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LH1QZBLJ70jP8NkX5qUEdRQPlqD9RXZFvyuoaNNUMd0Udm2O0/gelpo2wLIaGC1lG
-	 Tfu/hbeNMDPMiHrDOd/hoWbM0PNLgwqdScOflgyAjfCIFukpCS7mnYFoB443VAd4tt
-	 5jy4ZugM553BsJtNE8oFa6fPIcMGHl98iXwRV+2esK6GIaK2Vo3ibZsVsBSERvssPK
-	 uzTWh12aSdkUAJlwid6B3yqa7v4z33NbWWIT8PBfMwmezDp5/gwLiCwdNNo5uG/3pM
-	 bn2iXEjMYrxoeHuoFq+47matCmxHQv9Uj377nSVCDsXe9n22yqRNGGIEXlgcrSO7ZC
-	 lZn7eD0yw0MCQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jin Park <jinyoungp@nvidia.com>,
-	Samuel Ortiz <sameo@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 9/9] regulator: aat2870: Duplicate regulator data per device
-Date: Thu, 10 Dec 2026 14:54:24 +0000
-Message-ID: <20261210145513.2606807-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
-References: <20261210145513.2606807-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HOzpFYKj
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so18635335e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:56:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796914585; x=1797519385; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bhCWf2HFdfggV/fZ8tQAB9391Giu/O1nLgNQq2UscFQ=;
+        b=HOzpFYKjMAU1q2BJem6m/FtG5QchbNCRwbdeJn7S9ee6ujvu1GJuLC9H6hdl+PoMEY
+         VKufpCGRSWXTwn+pCiywvBNlzjFJJfCq9wkFaXac6LH31Vj5/gnmItOwd7447kJ55VoH
+         EChoWoQD1oiFlm3Y1uERNDMOTJKVlrcbXG4nFlhGtrzDcXIC/ueTiD2x5+IjG/8NWKKO
+         tRghiaPGmiEyYFC4b4dr2eArgBnZxZonutzP0u59TsAHeMa2M7cNIo2dNDzr01GP3mEX
+         +wk/tef8bhlRE+dlRo50WlVl7qwz3FlZzP1O7Cdaz+Zw7TQL0MG1evdB/qim2TRUdsG0
+         FFmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914585; x=1797519385;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bhCWf2HFdfggV/fZ8tQAB9391Giu/O1nLgNQq2UscFQ=;
+        b=Zv0QYB0rDUVWM+D2xBKg6+sco9CZ2P6qHTQKzNs3SHL4i6Kw5lZTVodOV6fDz1neSu
+         rNum0GSH+Wuo/hCHZYia2sXJdpr+BE7RvQgFo5Q4p51qOSm42pypFT/zzPPJ/hm3urPW
+         yAD3s8T+8wJG1DqUA9u8F1StrEHHurUudVFRYFITWaEeimjSffAlhq9rmnM0wvZ6Zksk
+         w9xONT38zo/R/hjzEKhclmLyqLOBDC8JktP8PBT+jGPDFOlXh3z0dWODUZ1yFWPk+KvN
+         rp/6JjzosZfQYgTxJ86ES+HwfH8mMQMMpgqxPlb+1veEUgTYPuCh6rtT7owUK8js0h5Q
+         DC2A==
+X-Forwarded-Encrypted: i=1; AL+hErFFk7GgyGsh5ybBl2sKAyWYyCoqur8Ns00Vn4i4/UHN5SjH/QQNtLKv0K01Or0f4nfLoJiAeFEkvQ1IVPE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z87PqDaGlBAL3blgxtWHUcut8tVu/3YDt8GOBgCudmNsGCHLe9J
+	1SUAX+Ztqv4M67qzp03IqrUM2wDLAr3IIJnuEKTxUNF95edg5GpGnvzII6XzIi//uuU=
+X-Gm-Gg: AZFdTZeerOY6KEll7DMFyvN0bB2KWnOHOS34lsql0CN6BqP32mlJVqi3b7Hpqio/0Lp
+	uXD+Zs5AiiU3TYGX34Vi66PGwrHMWm6OD6+idzSofPZ+wEuwVhqn6VY2FUyb9fiqU9234hFLWm1
+	aSHFGyhjf/V/WZ6Poqb+9GKFUuctCcT58VQTkFKjV/+tHgs5eeLKL0vfDm+Nbp8buO0wbnetiq0
+	rxgNaO5yumqFMxYhPxloF6S+xnKDsKEsIWJolOtHAEhwQHu1iPz8jR917P82BU8nGjKvVAUjdY+
+	xCh0LOSW5GRI/1swc/vP1YQD1laFOJcyHZPnxOJE6ylhWqGu0lIXrOLS0RcLXoirivdeqEPKh00
+	8yAM6etPJw/Ja5XFgLX1CG+nREHSsIPGRkXIbyh0zHiNGVlj+BYzFjxS+005zwYuWPllatavWCt
+	9pWqdIjQm/1og2v78XD7zad4cUL54LRu46klIW4wvqWycojCxqzCfJtwlVS/+O1KawqKnvLxakB
+	WVYN/2LBfM5gsjMLc1+A3FB+nB5w1A1sj00/YfzRzxbMnWzPSj15/Yuub9ZNlDznEppnwyaUvLI
+	PmbS5uH00f/LQWWpLrxZA0lngrYxcgB6AyFW/f/YnASgojuFR+c=
+X-Received: by 2002:a05:600c:3545:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bc0ed341a9mr117434175e9.31.1796914585179;
+        Thu, 10 Dec 2026 06:56:25 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a019dfdsm72306135e9.8.2026.12.10.06.56.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:56:24 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Date: Thu, 10 Dec 2026 15:56:18 +0100
+Subject: [PATCH 1/2] arm64: dts: qcom: sm8650-valve-deckard: Add the
+ MAX34417 nodes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,86 +93,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-topic-sm8650-deckard-iio-max34417-v1-1-602e53b62f57@linaro.org>
+References: <20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org>
+In-Reply-To: <20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2469;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=EaRA/QUIewWc6LkoPMuOqkROF54wduZyEJyy/V7gB5c=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrGr2WlyVB1jnGoxxCI3BVJCRI/GD1v3IAGHyzaUm9
+ yBdNdvCJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxq9lgAKCRB33NvayMhJ0XPzD/
+ wI7Y4F5kB/6sNT+Nrx0d/9Y8j/OcLBRJTooVIzXYxxnZ0lgTgdDYvZn3KvNtKFcTgBy8/4KK3m7+1p
+ 4hA6fhuWw78cye1KSRnLooDOzudPuK1BRbrdVOxoSi3boULMdduVS+LPmqUgo7MhmjmxchKmbJdszT
+ LFWpV2uwMGQlNroDNdnTHyvUsW8q0ZRn0sPjFyozXHjLnMmkmQ/eg3yCbCP4wry4/+54IOlSOefKTI
+ OQn4YUVCUYL56JvZkRUQ6Tqcq8inuxhc27dGaK2F4ckUahp2lqulx3zTZNO5Bfby9/S7ppL0MMEkpp
+ Dam+UR0B9QSUb1Ak1w4nlFDKo9fI8TMHC64xZN+NNI319JMkvXnhv0dX/wIlsIiAOQ8VJi6cGlHrR2
+ RQJfJA1c5goTNCwtuxr5byPVxuH/zZYM8fh5kESqOou6sQbNQQ5fI0lguk1lU467KwbdhSH6uW6VeX
+ GIJMy4V6fx35XrvjR+UzwwzQRat5F9p3MvZWnFQ5whIE/JhPKyIbutHb4JkH74P80s2w4zg0Q4uTbn
+ yVybeaKItKlwLY84AEdinDuSRxn/w38z3Cl2Y4RxemaVq+P8B582KqifVM9bCu9sHPjpA9bMKwl109
+ PlPhV42BwcmYhQFekBF9TECS72vVSccWDWvUaD2iMhyl5LnttqNu+K6W/YDQ==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-aat2870_get_regulator() returns a pointer into the static global
-aat2870_regulators array and mutates its fields in place, after which
-aat2870_regulator_probe() stores the parent MFD pointer into that shared
-entry.  Probing a second AAT2870 device overwrites the first device's
-state and leads to misrouted operations or use-after-free on removal.
+Add the 3 MAX34417 Power Accumulator used to monitor the major
+power lanes of the Deckard headset.
 
-Mark aat2870_regulators const and duplicate the matching entry per
-device with devm_kmemdup() before registering the regulator.
-
-Fixes: f7eb6c5e8e5e ("regulator: aat2870: Add AAT2870 regulator driver")
-Closes: https://sashiko.dev/#/bug/linux-6f356dcb-fbbc-487c-8fb3-0f765ac5a4d6
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- drivers/regulator/aat2870-regulator.c | 30 +++++++++++++++++----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts | 101 ++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
 
-diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/aat2870-regulator.c
-index 52c08e6c4803..326886371e85 100644
---- a/drivers/regulator/aat2870-regulator.c
-+++ b/drivers/regulator/aat2870-regulator.c
-@@ -114,26 +114,33 @@ static const unsigned int aat2870_ldo_voltages[] = {
- 		},					\
- 	}
- 
--static struct aat2870_regulator aat2870_regulators[] = {
-+static const struct aat2870_regulator aat2870_regulators[] = {
- 	AAT2870_LDO(LDOA),
- 	AAT2870_LDO(LDOB),
- 	AAT2870_LDO(LDOC),
- 	AAT2870_LDO(LDOD),
+diff --git a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
+index 4547fe1916f4..1dc76d2c143d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
++++ b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
+@@ -1002,6 +1002,107 @@ eeprom@50 {
+ 		address-width = <16>;
+ 		wp-gpios = <&tlmm 78 GPIO_ACTIVE_HIGH>;
+ 	};
++
++	sensor@10 {
++		compatible = "adi,max34417";
++		reg = <0x10>;
++
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		vdd-supply = <&vreg_l2b_3p0>;
++		vio-supply = <&vreg_l15b_1p8>;
++
++		channel@0 {
++			reg = <0>;
++			label = "vph";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@1 {
++			reg = <1>;
++			label = "s1c";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@2 {
++			reg = <2>;
++			label = "s3c";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@3 {
++			reg = <3>;
++			label = "s6c";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++	};
++
++	sensor@12 {
++		compatible = "adi,max34417";
++		reg = <0x12>;
++
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		vdd-supply = <&vreg_l2b_3p0>;
++		vio-supply = <&vreg_l15b_1p8>;
++
++		channel@0 {
++			reg = <0>;
++			label = "apc0";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@1 {
++			reg = <1>;
++			label = "apc2";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@2 {
++			reg = <2>;
++			label = "apc1";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@3 {
++			reg = <3>;
++			label = "nsp1";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++	};
++
++	sensor@1a {
++		compatible = "adi,max34417";
++		reg = <0x1a>;
++
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		vdd-supply = <&vreg_l2b_3p0>;
++		vio-supply = <&vreg_l15b_1p8>;
++
++		channel@0 {
++			reg = <0>;
++			label = "gfx";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@1 {
++			reg = <1>;
++			label = "nsp2";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		channel@2 {
++			reg = <2>;
++			label = "bob";
++			shunt-resistor-micro-ohms = <1000>;
++		};
++
++		/* Unused channel 3 */
++	};
  };
  
--static struct aat2870_regulator *aat2870_get_regulator(int id)
-+static struct aat2870_regulator *aat2870_get_regulator(struct device *dev,
-+						       int id)
- {
--	struct aat2870_regulator *ri = NULL;
-+	const struct aat2870_regulator *template = NULL;
-+	struct aat2870_regulator *ri;
- 	int i;
- 
- 	for (i = 0; i < ARRAY_SIZE(aat2870_regulators); i++) {
--		ri = &aat2870_regulators[i];
--		if (ri->desc.id == id)
-+		if (aat2870_regulators[i].desc.id == id) {
-+			template = &aat2870_regulators[i];
- 			break;
-+		}
- 	}
- 
--	if (i == ARRAY_SIZE(aat2870_regulators))
--		return NULL;
-+	if (!template)
-+		return ERR_PTR(-EINVAL);
-+
-+	ri = devm_kmemdup(dev, template, sizeof(*ri), GFP_KERNEL);
-+	if (!ri)
-+		return ERR_PTR(-ENOMEM);
- 
- 	ri->enable_addr = AAT2870_LDO_EN;
- 	ri->enable_shift = id - AAT2870_ID_LDOA;
-@@ -153,10 +160,11 @@ static int aat2870_regulator_probe(struct platform_device *pdev)
- 	struct regulator_config config = { };
- 	struct regulator_dev *rdev;
- 
--	ri = aat2870_get_regulator(pdev->id);
--	if (!ri) {
--		dev_err(&pdev->dev, "Invalid device ID, %d\n", pdev->id);
--		return -EINVAL;
-+	ri = aat2870_get_regulator(&pdev->dev, pdev->id);
-+	if (IS_ERR(ri)) {
-+		if (PTR_ERR(ri) == -EINVAL)
-+			dev_err(&pdev->dev, "Invalid device ID, %d\n", pdev->id);
-+		return PTR_ERR(ri);
- 	}
- 	ri->aat2870 = dev_get_drvdata(pdev->dev.parent);
- 
+ &pcie0 {
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.34.1
 
