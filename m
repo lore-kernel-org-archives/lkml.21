@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932456;
-	b=t71GagA3XW10FydkpKPC2Qs+5HoEPfcde8y/7bMhoT9UiAK8GBsNGBgvNsxxEBh0e0Xt
-	 00CMB+QvJMkpT8Kqq6t8V0W21OuXJW4l9qgWukNXv2+5j5c1iCRde8dJtRbIB3PX1WOXP
-	 /NOGsYfUQjGUrOp46KL6vhgW3zAFQfgH5KnzjC49rhJGqh7cxZfGNKLjkKRxw468X3l7/
-	 SYOvqjWDPe/DyPMsxYPLz7BsOB0YEFuDdZ4eiDdfTGA02pbDkm80jTbDmeZwT9UkQ4XQE
-	 1VtC8N35FEOUxD6IHWbfU5dgJoareCSm7vEzbjT8ojm3QPmKgmvh7SRrIuA6+0Psz9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932456;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=HsHO/KVAmWlEvrqwZ5ZksTiVwjEe5GX3gmyZnWJObgo=;
-	b=PjBwwRrxa8aImWk+rMmQZ7Wta0D1hUut2IouFDBO8ivW4gUwY8s5FqUqIf850AYQK+8M
-	 LRf+zj+gO+SCiDaqFaPkrXzJuA76LfuhtRpbuAyJ93i8MSgaNAh3fUBdhDm9RdE03jMMs
-	 u85P7FXWhtSfB65yhw8qOXZEc99OvyuMN0gw1zj486koT7RR42arqm0vJv375vBPdcydz
-	 mVTkA/LEyBl3jEa3wujdmUlpv0Le+li2zJih/3Q3jsFTcjxLaokT9DALAZYvXCZZVrsrA
-	 H6w4DyTrXgcuW352y9qs/v6p7nwdnUusL6CMZoO7c4CkKVDd1ShmGUBRYla8hvglV8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="t/t4Bp8F";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67027606A31A;
-	Thu, 10 Dec 2026 19:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67027606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796932476;
+	b=n6aCZuuAYReB2PPL7kOC08NK4gsVHIgIcOqzPTuEEKt2OzIPDKhQqSPtYS12G569r0U8
+	 Xz20LW07ETEHmpxh4Zxx5gzfdMYjCkM7/pBDnSnKMGBWC3euPIc3KcZGTDhwhT1omEKAA
+	 kdIm96uveDaykNtDq2Afe+MwimX4ZZzvbuSTAM/o7OCSJWOqMTJ84dnogePtlt8YEii5W
+	 /3U0f3RkIjx3JROWIXI8omsFbpTZnAyo7bps5eweNU6Ws15OuaX/PYQk5SSEh2o5hzuIz
+	 e8UOtzJPe5L5kL6IEVPSRXoEIBupRnobd4SHH860cawVf161SUSg1iV/r2xnfyE7GUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932476;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vPT4QxPf/3Nbfgtt1Mt2OjZnIWF96ZewGN2NsfK19x4=;
+	b=PMLv9hNwQXHn8PWkmhqr5c6z96j9YzXHnaPk7J/hfs7OZusOC/KplTfGk5/CmzKBZF+V
+	 JhMlBWs6JgySalhXnT/9GcN/60I/k7ICNy0lEr9H5OWXGPqXFdU0iqFqiTn8sGrrPYP/a
+	 EPWfaqW3wbhBSnID+yU514Stg6U2CCQcw3tM+JWOLep+tbB1UXqVY8TwNc/bh+30j4u0T
+	 pn+jXzbPNYDB1nFGQq9VgAPBjcN48+bEwtQNMfbGsuUsm/nE/wvzkbX1yx8fvEAf5PBXx
+	 6jF+gpOETyasSR+Bi27i98KiBliF2zKSfjYerSis7egBt5Zk0qmTef2RClr+aH7oPjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6+iWEMN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610B6606A33B;
+	Thu, 10 Dec 2026 19:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t/t4Bp8F
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A5F0B1476;
-	Thu, 10 Dec 2026 11:54:11 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2AD8C3F7B4;
-	Thu, 10 Dec 2026 11:54:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796932454; bh=YYpsp9MKFNRvEUktYSHvdOUD0gCacQ0heDVgEsXRmXM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=t/t4Bp8Fs9otuYTttxnM9dIolgIUB46TVkOiGRL9eXHJbr21jFLXLrcpc0SXhRClq
-	 cpPiUPISSBUYIbqVY8RPNikpcu6yLyfrmQL88I75K9GwyNES/DRq1SmrPbFooI0Y0g
-	 lP+/Btbz0tmPcFjFDiRsT5gjzpcFLMmSHlrMhiT4=
-Date: Thu, 10 Dec 2026 19:54:09 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Byungchul Park <byungchul@sk.com>
-Cc: chuck.lever@oracle.com, jlayton@kernel.org, neil@brown.name,
-	okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com,
-	trondmy@kernel.org, anna@kernel.org, linux-nfs@vger.kernel.org,
-	max.byungchul.park@gmail.com, ysk@kzalloc.com, yeoreum.yun@arm.com,
-	kernel_team@skhynix.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] SUNRPC: relocate struct rcu_head to the first field of
- struct rpc_xprt
-Message-ID: <axsDYYDhds_qkJtc@e129823.arm.com>
-References: <20261210043318.67781-1-byungchul@sk.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6+iWEMN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796932476;
+	b=erMcMt0uMwBqU+aN/uEnSQMTz5ODgJOsrjZCYb2r6mq5HqbmMhfjG4DliRuVh/4qFQRn
+	 Eu7SH6TckiKBE85grZ1ZNy4lQ9JNizhn5TYfmjAUPV4v9risZ7nbTos5CftAuJ19bT9zP
+	 RuTkIYTn1HGCZUABMHNRsY7Ds2ugs60D3l1+s1mjxcmVJksW9OCyc4REJIPaqfIh4K9qa
+	 xoy89TMarVEMNWVitEyGlEvFS2NfbNhfNqYSwLMpQLb/N4JvM+WCyzvShy4meFso4vx+i
+	 EGqSlVPejmn9E2/Lu3SpRK/8SncmZeFAFk+fKhb6qpV4SQLFQ2kGSxWMIi6sBKJ52Qw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796932476;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vPT4QxPf/3Nbfgtt1Mt2OjZnIWF96ZewGN2NsfK19x4=;
+	b=Wi5lQvkvfoXCrVApqVNHFJCeiOpOGXcPGiB4T+sYP53BPjtVsxzE8qzvnc2EcYSs0Ywd
+	 i8d/YiCetT0SgH/Xtn637zuTlawg7lWgDl3ciQywyqdbPTECKOhQGRB2YUf46jQu7lgbl
+	 BEe/WndqCwrtTQogDI/2FxkErjNlfVkJ93xLymGMESJsys/RREI99SIDcccJaVq5hdvM/
+	 jJbrf513tP+r+lw/Qm+2NNKQcm8o3LNY5WAfqpN1j/KvjkrITRcjI1roY8JrA75EkQWQM
+	 2nMMcaVMoUq5cDl1Af1CbqVtk+IGQxWLAq4D5XHzsVSCbI75+09w40X+NI+Q172QwlQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 00C811F00A06;
+	Thu, 10 Dec 2026 19:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796932476;
+	bh=vPT4QxPf/3Nbfgtt1Mt2OjZnIWF96ZewGN2NsfK19x4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=g6+iWEMNXGSkmM0KbzX658f1glBrA4SWgjkRWvPh41yyho3C5Fzsa/WQ8SbjhUxYD
+	 7JHcc6Gte04rNO93Bt6maaXbX0Hp4D/UKRLZ9eg4kY768O76y3ekBVHyTk+Hfdvmlf
+	 0RnKtiA1aREs89i+vvZ7khqtONhHltVotE1LVqKsaCo/NR3cz7vGX1K/MmboXodgKt
+	 hmVUC7GblAygOkiW9skgDMUOl2iscHU8rzSvbXZGdHG3VYuvX/IcM5+s1G4cOuUNDj
+	 nocFKGDlmC2xgygv5lMK6J6xXfWVCBKoDReRgCJwSjGQfGoyNoCXc2VeRtFgj7cesT
+	 v00VoraFeZULA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 84687522AC;
+	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 22:54:35 +0300
+Subject: [PATCH RFC 3/3] drm/tiny: Add a driver for the Securifi Almond+
+ LCD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,78 +83,524 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210043318.67781-1-byungchul@sk.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-b4-almondplus-drm-gpio-rfc-v1-3-fe9a4d2abd2f@gmail.com>
+References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
+In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796932472; l=15434;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=RAFZO5tcnlNKvNwfU7AhoBrNGOqpEhiEpatuSiAaUIs=;
+ b=B0LM0MmWijEzWc95gpsMVJHmLqOEWMdwn4OmRpwK/haE0r9IIZBX3ExE9FH8avM2IChCChQxU
+ H9jKL3WveqtDWLXn0+w4kDnlqM/N45yycs2zbpQA03oHiDrfD1kz+MP
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-LGTM.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Drive the 480x320 panel using MIPI DBI helpers with a parallel GPIO
+transport. Transfer commands and parameters on D0 through D7 and send
+RGB565 pixels on all 16 data pins. Reuse the DBI damage and format
+conversion paths, the shmem DRM client and a separate backlight device.
 
-On Thu, Dec 10, 2026 at 01:33:18PM +0900, Byungchul Park wrote:
-> While compiling Linux kernel with dept on, the following error was
-> observed:
-> 
->    ./include/linux/rcupdate.h:1084:17: note: in expansion of macro
->    ‘BUILD_BUG_ON’
->    1084 | BUILD_BUG_ON(offsetof(typeof(*(ptr)), rhf) >= 4096);	\
->         | ^~~~~~~~~~~~
->    ./include/linux/rcupdate.h:1047:29: note: in expansion of macro
->    'kvfree_rcu_arg_2'
->    1047 | #define kfree_rcu(ptr, rhf) kvfree_rcu_arg_2(ptr, rhf)
->         |                             ^~~~~~~~~~~~~~~~
->    net/sunrpc/xprt.c:1856:9: note: in expansion of macro 'kfree_rcu'
->    1856 | kfree_rcu(xprt, rcu);
->         | ^~~~~~~~~
->     CC net/kcm/kcmproc.o
->    make[4]: *** [scripts/Makefile.build:203: net/sunrpc/xprt.o] Error 1
-> 
-> Since kfree_rcu() assumes 'offset of struct rcu_head in a rcu-managed
-> struct < 4096', the offest of struct rcu_head in struct rpc_xprt should
-> not exceed 4096 but does, due to the debug information added by dept.
-> 
-> Relocate struct rcu_head to the first field of struct rpc_xprt from an
-> arbitrary location to avoid the issue and meet the assumption.
-> 
-> Reported-by: Yunseong Kim <ysk@kzalloc.com>
-> Signed-off-by: Byungchul Park <byungchul@sk.com>
-> Reviewed-by: Jeff Layton <jlayton@kernel.org>
-> ---
->  include/linux/sunrpc/xprt.h | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/sunrpc/xprt.h b/include/linux/sunrpc/xprt.h
-> index f46d1fb8f71a..666e42a17a31 100644
-> --- a/include/linux/sunrpc/xprt.h
-> +++ b/include/linux/sunrpc/xprt.h
-> @@ -211,6 +211,14 @@ enum xprt_transports {
->  
->  struct rpc_sysfs_xprt;
->  struct rpc_xprt {
-> +	/*
-> +	 * Place struct rcu_head within the first 4096 bytes of struct
-> +	 * rpc_xprt if sizeof(struct rpc_xprt) > 4096, so that
-> +	 * kfree_rcu() can simply work assuming that.  See the comment
-> +	 * in kfree_rcu().
-> +	 */
-> +	struct rcu_head		rcu;
-> +
->  	struct kref		kref;		/* Reference count */
->  	const struct rpc_xprt_ops *ops;		/* transport methods */
->  	unsigned int		id;		/* transport id */
-> @@ -317,7 +325,6 @@ struct rpc_xprt {
->  #if IS_ENABLED(CONFIG_SUNRPC_DEBUG)
->  	struct dentry		*debugfs;		/* debugfs directory */
->  #endif
-> -	struct rcu_head		rcu;
->  	const struct xprt_class	*xprt_class;
->  	struct rpc_sysfs_xprt	*xprt_sysfs;
->  	bool			main; /*mark if this is the 1st transport */
-> -- 
-> 2.17.1
-> 
+Use the initialization parameters and timing from the board's working
+framebuffer driver. Keep the read strobe inactive because the display
+path only issues write commands.
+
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ MAINTAINERS                             |   7 +
+ drivers/gpu/drm/tiny/Kconfig            |  14 ++
+ drivers/gpu/drm/tiny/Makefile           |   1 +
+ drivers/gpu/drm/tiny/almondplus-panel.c | 413 ++++++++++++++++++++++++++++++++
+ 4 files changed, 435 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..a629f5e33f6b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8714,6 +8714,13 @@ M:	Marijn Suijten <marijn.suijten@somainline.org>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/samsung,sofef01-m.yaml
+ 
++DRM DRIVER FOR SECURIFI ALMOND+ LCD PANEL
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/securifi,almondplus-panel.yaml
++F:	drivers/gpu/drm/tiny/almondplus-panel.c
++
+ DRM DRIVER FOR SHARP MEMORY LCD
+ M:	Alex Lanzano <lanzano.alex@gmail.com>
+ S:	Maintained
+diff --git a/drivers/gpu/drm/tiny/Kconfig b/drivers/gpu/drm/tiny/Kconfig
+index f0e72d4b6a47..e64ac596d5ca 100644
+--- a/drivers/gpu/drm/tiny/Kconfig
++++ b/drivers/gpu/drm/tiny/Kconfig
+@@ -1,5 +1,19 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
++config DRM_ALMONDPLUS_PANEL
++	tristate "Securifi Almond+ LCD panel"
++	depends on DRM && MMU && OF && GPIOLIB
++	select BACKLIGHT_CLASS_DEVICE
++	select DRM_CLIENT_SELECTION
++	select DRM_GEM_SHMEM_HELPER
++	select DRM_MIPI_DBI
++	help
++	  DRM support for the 480x320 display on the Securifi Almond+
++	  router, connected by a 16-bit parallel GPIO bus.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called almondplus-panel.
++
+ config DRM_APPLETBDRM
+ 	tristate "DRM support for Apple Touch Bars"
+ 	depends on DRM && USB && MMU
+diff --git a/drivers/gpu/drm/tiny/Makefile b/drivers/gpu/drm/tiny/Makefile
+index 48d30bf6152f..56e75b08b7b9 100644
+--- a/drivers/gpu/drm/tiny/Makefile
++++ b/drivers/gpu/drm/tiny/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
++obj-$(CONFIG_DRM_ALMONDPLUS_PANEL)	+= almondplus-panel.o
+ obj-$(CONFIG_DRM_APPLETBDRM)		+= appletbdrm.o
+ obj-$(CONFIG_DRM_ARCPGU)		+= arcpgu.o
+ obj-$(CONFIG_DRM_BOCHS)			+= bochs.o
+diff --git a/drivers/gpu/drm/tiny/almondplus-panel.c b/drivers/gpu/drm/tiny/almondplus-panel.c
+new file mode 100644
+index 000000000000..665ad0cd687d
+--- /dev/null
++++ b/drivers/gpu/drm/tiny/almondplus-panel.c
+@@ -0,0 +1,413 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Parallel LCD panel on the Securifi Almond+ router.
++ *
++ * The panel uses a 16-bit Intel 8080-style DBI bus for pixels and its low
++ * eight data lines for commands and command parameters.
++ */
++
++#include <linux/backlight.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/sched.h>
++#include <linux/unaligned.h>
++
++#include <drm/clients/drm_client_setup.h>
++#include <drm/drm_atomic_helper.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_fbdev_shmem.h>
++#include <drm/drm_fourcc.h>
++#include <drm/drm_gem.h>
++#include <drm/drm_gem_shmem_helper.h>
++#include <drm/drm_managed.h>
++#include <drm/drm_mipi_dbi.h>
++#include <drm/drm_modeset_helper.h>
++#include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
++#include <video/mipi_display.h>
++
++#define ALMONDPLUS_WIDTH	480
++#define ALMONDPLUS_HEIGHT	320
++#define ALMONDPLUS_DATA_LINES	16
++
++struct almondplus_panel {
++	struct mipi_dbi_dev dbidev;
++	struct drm_plane plane;
++	struct drm_crtc crtc;
++	struct drm_encoder encoder;
++	struct drm_connector connector;
++	struct gpio_descs *data;
++	struct gpio_desc *wr;
++	struct gpio_desc *cs;
++	struct gpio_desc *dc;
++	struct gpio_desc *rd;
++	struct gpio_desc *reset;
++	bool enabled;
++};
++
++static struct almondplus_panel *to_almondplus_panel(struct drm_device *drm)
++{
++	return container_of(drm_to_mipi_dbi_dev(drm), struct almondplus_panel,
++			    dbidev);
++}
++
++static int almondplus_write(struct almondplus_panel *panel, u16 word)
++{
++	unsigned long bits = word;
++	int ret;
++
++	ret = gpiod_multi_set_value_cansleep(panel->data, &bits);
++	if (ret)
++		return ret;
++
++	ret = gpiod_set_value_cansleep(panel->wr, 1);
++	if (ret)
++		return ret;
++
++	return gpiod_set_value_cansleep(panel->wr, 0);
++}
++
++static int almondplus_command(struct mipi_dbi *dbi, u8 *cmd, u8 *data,
++			      size_t len)
++{
++	struct mipi_dbi_dev *dbidev = container_of(dbi, struct mipi_dbi_dev, dbi);
++	struct almondplus_panel *panel = to_almondplus_panel(&dbidev->drm);
++	bool pixels = *cmd == MIPI_DCS_WRITE_MEMORY_START;
++	size_t i;
++	int ret, idle;
++
++	if (pixels && (!panel->enabled || !len || len % 2 ||
++		       len > 2 * ALMONDPLUS_WIDTH * ALMONDPLUS_HEIGHT))
++		return -EINVAL;
++
++	ret = gpiod_set_value_cansleep(panel->dc, 0);
++	if (ret)
++		return ret;
++
++	ret = gpiod_set_value_cansleep(panel->cs, 1);
++	if (ret)
++		return ret;
++
++	ret = almondplus_write(panel, *cmd);
++	if (!ret && len)
++		ret = gpiod_set_value_cansleep(panel->dc, 1);
++	for (i = 0; !ret && i < len; i += pixels ? 2 : 1) {
++		ret = almondplus_write(panel, pixels ? get_unaligned_le16(data + i) :
++				       data[i]);
++		if (pixels && !(i % (2 * ALMONDPLUS_WIDTH)))
++			cond_resched();
++	}
++
++	/* Deselect first so returning WR to idle can't latch partial data. */
++	idle = gpiod_set_value_cansleep(panel->cs, 0);
++	if (ret)
++		gpiod_set_value_cansleep(panel->wr, 0);
++
++	return ret ?: idle;
++}
++
++struct almondplus_init_cmd {
++	u8 command;
++	u8 len;
++	u16 delay_ms;
++	u8 data[15];
++};
++
++/* Register values and delays used by the board's working display firmware. */
++static const struct almondplus_init_cmd almondplus_init[] = {
++	{ 0xe0, 15, 0, { 0x00, 0x07, 0x10, 0x09, 0x17, 0x0b, 0x40, 0x8a,
++			 0x4b, 0x0a, 0x0d, 0x0f, 0x15, 0x16, 0x0f } },
++	{ 0xe1, 15, 120, { 0x00, 0x1a, 0x1b, 0x02, 0x0d, 0x05, 0x30, 0x35,
++			   0x43, 0x02, 0x0a, 0x09, 0x32, 0x36, 0x0f } },
++	{ 0xb1, 1, 0, { 0xa0 } },
++	{ 0xb4, 1, 0, { 0x02 } },
++	{ 0xc0, 2, 0, { 0x17, 0x15 } },
++	{ 0xc1, 1, 0, { 0x41 } },
++	{ 0xc5, 3, 120, { 0x00, 0x0a, 0x80 } },
++	{ 0xb6, 1, 0, { 0x02 } },
++	{ MIPI_DCS_SET_ADDRESS_MODE, 1, 0, { 0xe8 } },
++	{ MIPI_DCS_SET_PIXEL_FORMAT, 1, 0, { 0x55 } },
++	{ 0xbe, 2, 0, { 0x00, 0x04 } },
++	{ 0xe9, 1, 0, { 0x00 } },
++	{ 0xf7, 4, 0, { 0xa9, 0x51, 0x2c, 0x82 } },
++	{ MIPI_DCS_EXIT_SLEEP_MODE, 0, 120 },
++	{ MIPI_DCS_SET_DISPLAY_ON, 0, 20 },
++};
++
++static void almondplus_crtc_enable(struct drm_crtc *crtc,
++				   struct drm_atomic_commit *state)
++{
++	struct almondplus_panel *panel = to_almondplus_panel(crtc->dev);
++	struct mipi_dbi_dev *dbidev = &panel->dbidev;
++	unsigned int i;
++	int ret, idx;
++
++	if (!drm_dev_enter(crtc->dev, &idx))
++		return;
++
++	/* Reset is active low, so logical 0 releases it. */
++	ret = gpiod_set_value_cansleep(panel->reset, 1);
++	if (ret)
++		goto out_error;
++
++	usleep_range(10000, 11000);
++	ret = gpiod_set_value_cansleep(panel->reset, 0);
++	if (ret)
++		goto out_error;
++
++	msleep(120);
++	for (i = 0; i < ARRAY_SIZE(almondplus_init); i++) {
++		const struct almondplus_init_cmd *cmd = &almondplus_init[i];
++
++		ret = mipi_dbi_command_stackbuf(&dbidev->dbi, cmd->command,
++						cmd->data, cmd->len);
++		if (ret)
++			goto out_error;
++		if (cmd->delay_ms)
++			msleep(cmd->delay_ms);
++	}
++
++	ret = backlight_enable(dbidev->backlight);
++	if (ret)
++		goto out_error;
++
++	panel->enabled = true;
++	drm_dev_exit(idx);
++	return;
++
++out_error:
++	backlight_disable(dbidev->backlight);
++	gpiod_set_value_cansleep(panel->reset, 1);
++	drm_err(crtc->dev, "Failed to enable panel: %d\n", ret);
++	drm_dev_exit(idx);
++}
++
++static void almondplus_crtc_disable(struct drm_crtc *crtc,
++				    struct drm_atomic_commit *state)
++{
++	struct almondplus_panel *panel = to_almondplus_panel(crtc->dev);
++
++	panel->enabled = false;
++	backlight_disable(panel->dbidev.backlight);
++	gpiod_set_value_cansleep(panel->reset, 1);
++}
++
++static const struct drm_crtc_helper_funcs almondplus_crtc_helper_funcs = {
++	.mode_valid = drm_mipi_dbi_crtc_helper_mode_valid,
++	.atomic_check = drm_mipi_dbi_crtc_helper_atomic_check,
++	.atomic_enable = almondplus_crtc_enable,
++	.atomic_disable = almondplus_crtc_disable,
++};
++
++static const struct drm_crtc_funcs almondplus_crtc_funcs = {
++	DRM_MIPI_DBI_CRTC_FUNCS,
++	.destroy = drm_crtc_cleanup,
++};
++
++static const u32 almondplus_formats[] = { DRM_MIPI_DBI_PLANE_FORMATS };
++static const u64 almondplus_modifiers[] = { DRM_MIPI_DBI_PLANE_FORMAT_MODIFIERS };
++
++static const struct drm_plane_funcs almondplus_plane_funcs = {
++	DRM_MIPI_DBI_PLANE_FUNCS,
++	.destroy = drm_plane_cleanup,
++};
++
++static const struct drm_plane_helper_funcs almondplus_plane_helper_funcs = {
++	DRM_MIPI_DBI_PLANE_HELPER_FUNCS,
++};
++
++static const struct drm_encoder_funcs almondplus_encoder_funcs = {
++	.destroy = drm_encoder_cleanup,
++};
++
++static const struct drm_connector_funcs almondplus_connector_funcs = {
++	DRM_MIPI_DBI_CONNECTOR_FUNCS,
++	.destroy = drm_connector_cleanup,
++};
++
++static const struct drm_connector_helper_funcs almondplus_connector_helper_funcs = {
++	DRM_MIPI_DBI_CONNECTOR_HELPER_FUNCS,
++};
++
++static const struct drm_mode_config_funcs almondplus_mode_config_funcs = {
++	DRM_MIPI_DBI_MODE_CONFIG_FUNCS,
++};
++
++static const struct drm_mode_config_helper_funcs almondplus_mode_config_helpers = {
++	DRM_MIPI_DBI_MODE_CONFIG_HELPER_FUNCS,
++};
++
++static const struct drm_display_mode almondplus_mode = {
++	DRM_SIMPLE_MODE(ALMONDPLUS_WIDTH, ALMONDPLUS_HEIGHT, 0, 0),
++};
++
++DEFINE_DRM_GEM_FOPS(almondplus_fops);
++
++static const struct drm_driver almondplus_drm_driver = {
++	.driver_features = DRIVER_GEM | DRIVER_MODESET | DRIVER_ATOMIC,
++	.fops = &almondplus_fops,
++	DRM_GEM_SHMEM_DRIVER_OPS,
++	DRM_FBDEV_SHMEM_DRIVER_OPS,
++	.name = "almondplus-panel",
++	.desc = "Securifi Almond+ LCD",
++	.major = 1,
++	.minor = 0,
++};
++
++static int almondplus_modeset_init(struct almondplus_panel *panel)
++{
++	struct drm_device *drm = &panel->dbidev.drm;
++	int ret;
++
++	ret = drm_mipi_dbi_dev_init(&panel->dbidev, &almondplus_mode,
++				    DRM_FORMAT_RGB565, 0, 0);
++	if (ret)
++		return ret;
++
++	ret = drmm_mode_config_init(drm);
++	if (ret)
++		return ret;
++
++	drm->mode_config.min_width = ALMONDPLUS_WIDTH;
++	drm->mode_config.max_width = ALMONDPLUS_WIDTH;
++	drm->mode_config.min_height = ALMONDPLUS_HEIGHT;
++	drm->mode_config.max_height = ALMONDPLUS_HEIGHT;
++	drm->mode_config.preferred_depth = 16;
++	drm->mode_config.funcs = &almondplus_mode_config_funcs;
++	drm->mode_config.helper_private = &almondplus_mode_config_helpers;
++
++	ret = drm_universal_plane_init(drm, &panel->plane, 0, &almondplus_plane_funcs,
++				       almondplus_formats, ARRAY_SIZE(almondplus_formats),
++				       almondplus_modifiers, DRM_PLANE_TYPE_PRIMARY, NULL);
++	if (ret)
++		return ret;
++
++	drm_plane_helper_add(&panel->plane, &almondplus_plane_helper_funcs);
++	drm_plane_enable_fb_damage_clips(&panel->plane);
++
++	ret = drm_crtc_init_with_planes(drm, &panel->crtc, &panel->plane, NULL,
++					&almondplus_crtc_funcs, NULL);
++	if (ret)
++		return ret;
++
++	drm_crtc_helper_add(&panel->crtc, &almondplus_crtc_helper_funcs);
++
++	ret = drm_encoder_init(drm, &panel->encoder, &almondplus_encoder_funcs,
++			       DRM_MODE_ENCODER_NONE, NULL);
++	if (ret)
++		return ret;
++
++	panel->encoder.possible_crtcs = drm_crtc_mask(&panel->crtc);
++
++	ret = drm_connector_init(drm, &panel->connector, &almondplus_connector_funcs,
++				 DRM_MODE_CONNECTOR_Unknown);
++	if (ret)
++		return ret;
++
++	drm_connector_helper_add(&panel->connector, &almondplus_connector_helper_funcs);
++
++	ret = drm_connector_attach_encoder(&panel->connector, &panel->encoder);
++	if (ret)
++		return ret;
++
++	drm_mode_config_reset(drm);
++	return 0;
++}
++
++static int almondplus_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct almondplus_panel *panel;
++	struct drm_device *drm;
++	int ret;
++
++	panel = devm_drm_dev_alloc(dev, &almondplus_drm_driver,
++				   struct almondplus_panel, dbidev.drm);
++	if (IS_ERR(panel))
++		return PTR_ERR(panel);
++
++	drm = &panel->dbidev.drm;
++
++	panel->dbidev.backlight = devm_of_find_backlight(dev);
++	if (IS_ERR(panel->dbidev.backlight))
++		return PTR_ERR(panel->dbidev.backlight);
++	if (!panel->dbidev.backlight)
++		return dev_err_probe(dev, -EINVAL, "Missing backlight\n");
++
++	panel->cs = devm_gpiod_get(dev, "cs", GPIOD_OUT_LOW);
++	if (IS_ERR(panel->cs))
++		return dev_err_probe(dev, PTR_ERR(panel->cs), "Failed to get CS\n");
++
++	panel->wr = devm_gpiod_get(dev, "wr", GPIOD_OUT_LOW);
++	if (IS_ERR(panel->wr))
++		return dev_err_probe(dev, PTR_ERR(panel->wr), "Failed to get WR\n");
++
++	panel->rd = devm_gpiod_get(dev, "rd", GPIOD_OUT_LOW);
++	if (IS_ERR(panel->rd))
++		return dev_err_probe(dev, PTR_ERR(panel->rd), "Failed to get RD\n");
++
++	panel->dc = devm_gpiod_get(dev, "dc", GPIOD_OUT_LOW);
++	if (IS_ERR(panel->dc))
++		return dev_err_probe(dev, PTR_ERR(panel->dc), "Failed to get D/C\n");
++
++	panel->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(panel->reset))
++		return dev_err_probe(dev, PTR_ERR(panel->reset), "Failed to get reset\n");
++
++	panel->data = devm_gpiod_get_array(dev, "data", GPIOD_OUT_LOW);
++	if (IS_ERR(panel->data))
++		return dev_err_probe(dev, PTR_ERR(panel->data), "Failed to get data lines\n");
++	if (panel->data->ndescs != ALMONDPLUS_DATA_LINES)
++		return dev_err_probe(dev, -EINVAL, "A 16-bit data bus is required\n");
++
++	mutex_init(&panel->dbidev.dbi.cmdlock);
++	panel->dbidev.dbi.command = almondplus_command;
++
++	ret = almondplus_modeset_init(panel);
++	if (ret)
++		return ret;
++
++	ret = drm_dev_register(drm, 0);
++	if (ret)
++		return ret;
++
++	platform_set_drvdata(pdev, drm);
++	drm_client_setup(drm, NULL);
++	return 0;
++}
++
++static void almondplus_remove(struct platform_device *pdev)
++{
++	struct drm_device *drm = platform_get_drvdata(pdev);
++
++	drm_dev_unplug(drm);
++	drm_atomic_helper_shutdown(drm);
++}
++
++static void almondplus_shutdown(struct platform_device *pdev)
++{
++	drm_atomic_helper_shutdown(platform_get_drvdata(pdev));
++}
++
++static const struct of_device_id almondplus_of_match[] = {
++	{ .compatible = "securifi,almondplus-panel" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, almondplus_of_match);
++
++static struct platform_driver almondplus_driver = {
++	.driver = {
++		.name = "almondplus-panel",
++		.of_match_table = almondplus_of_match,
++	},
++	.probe = almondplus_probe,
++	.remove = almondplus_remove,
++	.shutdown = almondplus_shutdown,
++};
++module_platform_driver(almondplus_driver);
++
++MODULE_DESCRIPTION("DRM driver for the Securifi Almond+ LCD panel");
++MODULE_LICENSE("GPL");
 
 -- 
-Sincerely,
-Yeoreum Yun
+2.53.0
+
+
