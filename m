@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944994;
-	b=Fv+3LU5iXPlRKR01UfTTZtnd3TsXUkOhePhnZITbAVaB+RAjBq1PQvdpzG041/fhMFEI
-	 33DmkpRQxRwpzm7ub/6i5awq5Fnp3N5RfJfBI/7zfwrWIZSFp8jzAqZC02MCVc+Hj22pr
-	 7EwBAkpGpuMWObfDBEcfLHEawgFAEdoTuj3roiX4tJGRzyWx9qdbHhJ7jEXZFS53cW0oz
-	 6TBe3bLuTHD7O6Ml4Ok0+lufxFMfr78rjfJ6+vnjHZjs+eWk14735xcKAswxFNwuAfC7z
-	 vKI0lXL/gPcqgPr6LtAGgwPEPuLGDD/ahjBDNegPD1nR5+gsjAqHkygnW3T+MJ0ocww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944994;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=v1jhfOHsuJd6fs9UqHpZncdXc96DujAgyPU2DOlCWVQ=;
-	b=n04bTrcSsUICHl+veHCsUlUBXL52hWZ+gSmnngJIfWH5ySTOPY9hLI7tKWF0KD/vW11n
-	 mfO2kip/scl0NynRdCkA3Ou3N/HKbsCCY76YoXJvvqgvTp63z+/kWqsvbw8dSyapDobMG
-	 HnYcPrtEV1k33Q7186esPkm0//E5lCfWrt+Nc03gSt4IRgI2YGRvm7JHTT56JbKKuBH00
-	 WH1X/HSnxs7TgcmuX5pclT9TrURURKSZZrXnGExU/IyqTRx+aAbM3abBxqAdbRVQz22SN
-	 rTWGx1TJDOW2s9bsyH9iXCDu3ZzH/fXHGASl7upAuZeK8ku2NPrAol0Z7CIwveMZR5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXlJNwb1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796945017;
+	b=2U9WyQ8uPEXJdkRES5UXKOBoRkNX0sUxg3qekv7GXdPriADyUdcva3K+ubbp7wmCkj0j
+	 cof7OYrBPKKQWy5+aTThyOlw7GwgqLk0nvwNYkJiGGZKDLdRaG6mdmKV9nuLT+tWIpW9S
+	 h0bsf2pZJBIboD3PDQRrBfZ+z6gYOhEYfCu2+H3SlJzaZKGdDvFK1fvJ2qiOSfP+hIdge
+	 gbuwlMNG1/hHMmXec5Zn08cpFlS0ao8tu6jiZVi5ITCPZgWDzrJOFkIZFEeSkDIyhLN5g
+	 TJ3kBp/uxe5ermFhTatAeJdPzN7ro9TEGR7w80svJSbbgJZBdgGjyG4LEzLhEQC8Mdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945017;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+	b=pUX96A0klnEc6H0EUrpXPdxj/w9JbPETmhF65H16eNh3K4nEkgcYJzAOyTYQ33Awvx0r
+	 ToL5d67CUPZB+QeJLf7mtOf9P+frca+iSKZEC119LdmOf09adxN5mTljeeJkzgRNGUo+P
+	 1gGCT+bPrVHWGiqRCQrGN2Arj0CMtlMg3GU/dTGC+AXRZb+n+4cHEFFO9Sija+K9rpMbB
+	 KrsJ2q5sUf7Z7BAyyv3/Ie9JPU6qHFq/qp7Np3/iCARZ0KcnP1CZaJzplb9wvwjpuL+7L
+	 j72GZ//lnZwPo/ZY8Kypjzxxvcn1Qdv2Hla7LdwKlOgwNMTHe/n734vmtarFz7Iqvsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FCg4ZmZ0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.47
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600AD606A697;
-	Thu, 10 Dec 2026 23:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1384606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1384606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXlJNwb1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B8601F00936;
-	Thu, 10 Dec 2026 23:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944994;
-	bh=v1jhfOHsuJd6fs9UqHpZncdXc96DujAgyPU2DOlCWVQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UXlJNwb1xr2/vnUFDinK6RRntmPJ3yIGmzwgeFjZUg9IZ2UkiNFT+9TEE5UGIinH2
-	 u0N/+Qlu8oHfrYuF4t2bYWUdA0lMaUMPvPvh+HuzjwMBkswYv2q3PbWRs8dBk3IBOe
-	 Wx+w9wImOKM+OMnNl6WhGZup0pSv+bu1bHuDirWcn7PDGIMqGImT671ZCCmOJ0VLp0
-	 eDYqVQDpLlLaNc54KU641TQJPJs8zblRgfummbxPKHxp8tGh9Yr7E6Q0ipBPgcyu30
-	 oGoYF3vt/zkmezK0PePWeYO8U6LcZTGPOiK1bt6U+ICm64B1lepE7S9s6kCOCqSGV/
-	 Z40PA4FNFHnRA==
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: linux-pci@vger.kernel.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Hans Zhang <18255117159@163.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>
-Subject: [PATCH v1 3/3] PCI/ASPM: Rename pcie_aspm_sanity_check() to pcie_allow_aspm()
-Date: Thu, 10 Dec 2026 17:22:56 -0600
-Message-ID: <20261210232256.2020426-4-bhelgaas@google.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210232256.2020426-1-bhelgaas@google.com>
-References: <20261210232256.2020426-1-bhelgaas@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FCg4ZmZ0
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7cc3eb09dd2so162547137.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796945016; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PrIJdxV0cGEMJh8ZnFQcViuq7rSWCdosi5lrX8MW9XJpV6l8lO+SolQ5aZQNl1IgMI
+         24N/n5Hzrm88x67mSQFV+vnMFmYCFSMgN8HrwzpjClNpMWuuh419i1Aj6nCgpSVG7GBh
+         PjljzHvef1rwF1q9cfbqoCaF3eCcV22SDP2z3CNmlZ80NNgadvjXErpzAOugJAUREqYb
+         RtdvB0rwzq6y+4xmTz3JKG2msdz3bmMCEPcVrPjueORZbrK+4oI+J74fpw+YqFDJ3v5t
+         eiH/JPGh5KWTO/nVzjqmKHVGteCRoZ0A7pr3fSDX/PJFkbp7i/jHRuZcj/t5QUI0V89i
+         G2uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+        fh=EtCWlzAJFL6JW92BBDCH9HYVGxPzaGs7aaHtOMJHkQg=;
+        b=X3lzZ4ZWYsVGfj92QBH0qjQ5av8+Ws/sLTw5siD1C/E6QcMMEl7MKnimRiJ/qZiU8R
+         hGrYW/6BH82vquy5cwjVwzWcQkgSwxvfRgPo3DSJw4n2KoCp47zsrCbW9WFtYALKUgs9
+         XyNA2W+7ZUdre5DxosHhBWyOIMR2sDUtYC+qDPOmXjcwMCG4dfzQFjlW+H+evcSKb6Hc
+         /DxgdtC1+hueYqtkdyPMZv0iVUBo3DOeXiwOmJLQ2WB/uRz1dFZiPCOnnQzfcKBoeMLj
+         eX7DRJqQ3QkNPNgrAd0h/42Ivobd+Q1ToL7yO+PqCHGOOQQEvjKAxpbEnTBuL6OReM/+
+         JhAw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796945016; x=1797549816; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+        b=FCg4ZmZ0umS2tNOa6ZerRnzp49b4X43KOL8r6iCXxCMbMXiZedcLli7ocEGLLNZcxV
+         qMoGSskqFQsK7Uav/mEeuVQuHw87uk41i03ULKeGYORK/d/vFSjoB72RSAOFDBAElInZ
+         OrEYawkfccdmYWhXgaNXazqeZXB5n/dSrCliwdVDPV8tWgwRoRGG5tIhjJdT0Fh1IkH8
+         IpfQvBNMb5sGfqaYEfpQKpux8PyD5cK07Eb8cjpjMO2qZ8kZTKVCSfK5xRgeejmvUh0u
+         lxK7nOSNE6hIs9PatHWEI0AVKc9tMJUE2eXzolhDyM6nktZ3ADJ7e+2HKds4xCZCVCVe
+         gV6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796945016; x=1797549816;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZY+4Lxwk3vqZE1co/+UEMy1gvm8DfCBSs/uH5gwtdHc=;
+        b=zq64WvZdHqVDxFLYJdNFdIsML10TQIObWEXqUyI7I8jyUdFMgZ7gZw/X9XOeCHXBsi
+         NhGUHGw6UgM0QWSiKjjyHHa9sXgIHn2oWIhj8m9rrMJe3d/u0tmeaZAPFLEZgyxMLtRW
+         inMp59TvPyk4qGTtCddyMEObL/9nHSEH4VbPZaMXcRqiStWP9ZPzDW7F6GK6e5ZLmL9S
+         VLbeZIU40J8WYxCCrFKhcuQurIAYTyng2E9moQ+398HsFSI/6WJLuwzbnXxNbOCAfqNe
+         rzq50DFuIxJCeTHYOjZwE1Ex7MkV4EzxMkIhNIGTbi/dD13xaMkZv+PWMs+DSQHe6Z2M
+         s6Yw==
+X-Forwarded-Encrypted: i=1; AL+hErE34CeQi0MNbTLlOS3hRtsaTwfYFYwo6erkc1WMcPr++0vqmozvoaERn0CPiROOLA4CIqcQJnMf+MKPkTM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkUZzWz7ygCE5nbn+ukKrizQTdCEAuS9kP/UvtmCGFw3P2pd1i
+	/7MDxmSPVNiqmM6bG/OYBTXMj4fTRWNZG8ZXSiWD0fLqG1+NgfubUlIxw43YzeZo3Y8+rpMRBTI
+	Yu6+XL9myZobDDnt22AjeQFQ0nszdzhDl2Jrwdz3P
+X-Gm-Gg: AZFdTZcPK5HxicQwue7Amamfoe6gLSwgniATZht/arXzMFuacYE5r5VFGIvsQKLRFtj
+	u4gnH3vtx0He7WkvL0lpuU1tijIYO7y6ZODs/srViaIGvvOKipzBQiZVZOOvsmAfdECOMVMCIUk
+	K3ZQvVud2lwKs+7PjwJmLfEyaZd0Rf5vvn22asUM7BqJoCl0fvtABdgJNTHxJl1PplZ9jR9sK1/
+	cjWTDfV48W2VbarGUUdhRadKGQevVSQd0m1DmcpgbyOB8zrN4g1BGNByXm2I7gvfi/hsgYpUitb
+	948PLKl+NVHbX5Sb9396B9KHOM3g6H8yndEIHM1FSavsOGBx5wT9my9uSiNT9ZnCVALC1TLT8+B
+	aKUVZBteaOl7Bt7ayBstGBUsz2B3Q+fBMDfjbLEDB1txhRrLKxNOqtUCcJJCX4KQAHPKA0GqXfa
+	CzWUUMLfLdFYCk
+X-Received: by 2002:a05:6102:951:b0:7d2:7dcd:7c99 with SMTP id
+ ada2fe7eead31-7db73067cd9mr693945137.7.1796945014986; Thu, 10 Dec 2026
+ 15:23:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,109 +105,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209203906.800579-1-song@kernel.org> <20261209203906.800579-4-song@kernel.org>
+In-Reply-To: <20261209203906.800579-4-song@kernel.org>
+From: Dylan Hatch <dylanbhatch@google.com>
+Date: Thu, 10 Dec 2026 15:23:23 -0800
+X-Gm-Features: Aa3M54pyCulNYQ0VF2W2FN8qvXUuL51bjuNwxwklypCZFUXjSzdIT19kssQlTwU
+Message-ID: <CADBMgpzoLCG_A-DrT4A9Y2C24Z+VcCDOW_tGoN327fUDtBe02g@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] selftests/livepatch: Test functions with .cold parts
+To: Song Liu <song@kernel.org>
+Cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, mbenes@suse.cz, 
+	pmladek@suse.com, joe.lawrence@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Rename pcie_aspm_sanity_check() to pcie_allow_aspm() for clarity (boolean
-and sense is reversed), and replace "blacklist" with "allow_aspm".
-No functional change intended.
+Hi Song,
 
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
----
- drivers/pci/pcie/aspm.c | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+On Wed, Dec 9, 2026 at 12:39=E2=80=AFPM Song Liu <song@kernel.org> wrote:
+>
+> Add tests for the stack check with functions split into a hot and a
+> .cold part, as Clang does with CONFIG_AUTOFDO_CLANG=3Dy:
+>
+>  - A task sleeps in a call made from the .cold part of the function
+>    being patched.  The patching transition must wait for it.
+>
+>  - A task sleeps in a call made from the .cold part of the new function,
+>    in the livepatch module.  The unpatching transition must wait for it.
+>
+> Clang only splits functions when it has a profile, so the test modules
+> rely on GCC, which on x86 moves the paths that call a __cold function
+> into a .cold part.  The kernel's __cold is empty with GCC older than 14
+> when CONFIG_FUNCTION_ALIGNMENT is set, which is always the case on
+> x86_64.  So the tests need the modules to be built for x86_64 with GCC
+> 14 or newer, and are skipped when the functions have no .cold part.
 
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index b039b57f8466..e7988ab30932 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -375,7 +375,7 @@ static void pcie_set_clkpm(struct pcie_link_state *link, int enable)
- 	pcie_set_clkpm_nocheck(link, enable);
- }
- 
--static void pcie_clkpm_cap_init(struct pcie_link_state *link, int blacklist)
-+static void pcie_clkpm_cap_init(struct pcie_link_state *link, bool allow_aspm)
- {
- 	int capable = 1, enabled = 1;
- 	u32 reg32;
-@@ -398,7 +398,7 @@ static void pcie_clkpm_cap_init(struct pcie_link_state *link, int blacklist)
- 	link->clkpm_enabled = enabled;
- 	link->clkpm_default = enabled;
- 	link->clkpm_capable = capable;
--	link->clkpm_disable = blacklist ? 1 : 0;
-+	link->clkpm_disable = allow_aspm ? 0 : 1;
- }
- 
- /*
-@@ -931,14 +931,14 @@ static void pcie_aspm_override_default_link_state(struct pcie_link_state *link)
- 	}
- }
- 
--static void pcie_aspm_cap_init(struct pcie_link_state *link, int blacklist)
-+static void pcie_aspm_cap_init(struct pcie_link_state *link, bool allow_aspm)
- {
- 	struct pci_dev *child = link->downstream, *parent = link->pdev;
- 	struct pci_dev *fn;
- 	u16 parent_lnkctl, child_lnkctl;
- 	struct pci_bus *linkbus = parent->subordinate;
- 
--	if (blacklist) {
-+	if (!allow_aspm) {
- 		/* Set enabled/disable so that we will disable ASPM later */
- 		link->aspm_enabled = PCIE_LINK_STATE_ASPM_ALL;
- 		link->aspm_disable = PCIE_LINK_STATE_ASPM_ALL;
-@@ -1126,7 +1126,7 @@ static void free_link_state(struct pcie_link_state *link)
- 	kfree(link);
- }
- 
--static int pcie_aspm_sanity_check(struct pci_dev *pdev)
-+static bool pcie_allow_aspm(struct pci_dev *pdev)
- {
- 	struct pci_dev *child;
- 	u32 reg32;
-@@ -1137,7 +1137,7 @@ static int pcie_aspm_sanity_check(struct pci_dev *pdev)
- 	 */
- 	list_for_each_entry(child, &pdev->subordinate->devices, bus_list) {
- 		if (!pci_is_pcie(child))
--			return -EINVAL;
-+			return false;
- 
- 		/*
- 		 * If ASPM is disabled then we're not going to change
-@@ -1155,10 +1155,10 @@ static int pcie_aspm_sanity_check(struct pci_dev *pdev)
- 		pcie_capability_read_dword(child, PCI_EXP_DEVCAP, &reg32);
- 		if (!(reg32 & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
- 			pci_info(child, "disabling ASPM on pre-1.1 PCIe device.  You can enable it with 'pcie_aspm=force'\n");
--			return -EINVAL;
-+			return false;
- 		}
- 	}
--	return 0;
-+	return true;
- }
- 
- static struct pcie_link_state *alloc_pcie_link_state(struct pci_dev *pdev)
-@@ -1218,7 +1218,7 @@ static void pcie_aspm_update_sysfs_visibility(struct pci_dev *pdev)
- void pcie_aspm_init_link_state(struct pci_dev *pdev)
- {
- 	struct pcie_link_state *link;
--	int blacklist = !!pcie_aspm_sanity_check(pdev);
-+	bool allow_aspm = pcie_allow_aspm(pdev);
- 
- 	if (!aspm_support_enabled)
- 		return;
-@@ -1252,10 +1252,10 @@ void pcie_aspm_init_link_state(struct pci_dev *pdev)
- 	 * upstream links also because capable state of them can be
- 	 * update through pcie_aspm_cap_init().
- 	 */
--	pcie_aspm_cap_init(link, blacklist);
-+	pcie_aspm_cap_init(link, allow_aspm);
- 
- 	/* Setup initial Clock PM state */
--	pcie_clkpm_cap_init(link, blacklist);
-+	pcie_clkpm_cap_init(link, allow_aspm);
- 
- 	/*
- 	 * At this stage drivers haven't had an opportunity to change the
--- 
-2.53.0
+Is there a way we can still test .cold Clang with
+-fbasic-block-sections=3Dlist=3D? With only the block (c 0) in the hot
+cluster, we push the rest into a <func>.cold symbol that objtool
+already tracks via func->cfunc. Since __noclone is empty on Clang,
+test_klp_cold_func() would also need to be non-static.
 
+Something like:
+
+--- /dev/null
++++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold.bb
+@@ -0,0 +1,5 @@
++v1
++f test_klp_cold_func
++c 0
++f livepatch_test_klp_cold_func
++c 0
+--- a/tools/testing/selftests/livepatch/test_modules/Makefile
++++ b/tools/testing/selftests/livepatch/test_modules/Makefile
+@@ -16,6 +16,12 @@ obj-m +=3D test_klp_atomic_replace.o \
+  test_klp_state3.o \
+  test_klp_syscall.o
+
++ifdef CONFIG_CC_IS_CLANG
++CFLAGS_COLD :=3D $(call
+cc-option,-fbasic-block-sections=3Dlist=3D$(TESTMODS_DIR)/test_klp_cold.bb)
++CFLAGS_test_klp_cold_mod.o +=3D $(CFLAGS_COLD)
++CFLAGS_test_klp_cold_patch.o +=3D $(CFLAGS_COLD)
++endif
++
+ # Ensure that KDIR exists, otherwise skip the compilation
+ modules:
+ ifneq ("$(wildcard $(KDIR))", "")
+--- a/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
++++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
+@@ -42,8 +42,9 @@ static noinline __cold void test_klp_cold_wait(bool *bloc=
+k,
+  * test_klp_cold_func.constprop.0.  "return 1" keeps the call above from
+  * becoming a tail call.
+  */
+-static noinline __noclone int test_klp_cold_func(bool *block,
+- struct completion *started)
++int test_klp_cold_func(bool *block, struct completion *started);
++noinline __noclone int test_klp_cold_func(bool *block,
++  struct completion *started)
+ {
+  if (READ_ONCE(*block)) {
+  test_klp_cold_wait(block, started);
+
+Thanks,
+Dylan
