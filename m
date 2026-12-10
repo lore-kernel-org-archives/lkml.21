@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892896;
-	b=WSFZ+Z018oA8BAOmdpvafM3A6qeaNfgRf6HSS1bhaec3/zZI/qyy0L5WYt8xBvbzrL3C
-	 r55ywuZNgAjrOoPLIumvgvII/95pIVTzh6qnauEZscujVcXjd/9/jItTSoSlVaet9yt1g
-	 6r+18U63LueRlztCnk/1ss15f0FjpXWlT5pIM9Z+2b5b9I+pGg5p/hSN/YXVDPWK3XcNp
-	 eN2Mwx/dP4rLGBtWATV35S87uXmXecKTjXd1RTmjaQCEDzqasuFOjiIVpDEym7b9ti4Q6
-	 MyAIe2uDstqBSD9WMFGQYINiqzTIyQ7t2WItaVHYnpu+9D6Dv20C+viVHXsFkySWbSA==
+	t=1796892898;
+	b=K8TWXleU9Xp45k/raDLgr7nEv7fa7L8NlmT6kOHn0jxdaKkWiEM4wzGubJ1jTLAlUdGO
+	 v0R9GtBUVSKZ3Wgf+wZMqd4mQzKunU1mGTKRqYTnbnQwk9y4C9P+cqiWIkcQm4M08PZC0
+	 droQ2tiJY7yAmX3Nq2W5HTfeL3jUafwdoyvsshKSY2ZeIIzra/jtU/SpYtep/CmubvqIU
+	 DaGZ7tEAjHNioNqybwT+gCwEwOTo125QytqAHYSvXuSSlciw0HcWRo+j5mHKI86MG1mTq
+	 EpzjODiv7n2q45W0L0b9J9tBqYgIGBamaPSD8MTxGXmmEYWnjkR2pjdMU9TDIbnjrcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892898;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=g+wsL9rfXUd+JVO696mIXJ+Z4PExlq6K3CSQBDvtJOU=;
-	b=SpfJAVMI9Sj22IYqA7Cow/2phquXP52Ksq3kUCup1VCFgKkWpWHh32GPLj39D0ZKltYV
-	 ooJWWYqF9FsCLLclG78z48a9tqX4AH3Db2NZKezMfZbjY5ekx7wxwfWuz8ldN26Uacc2d
-	 Bbkq0eUcoFZWGUkHY+Q8vrZ86hCEKMPnoy/h0CVVYUC0TPZhiTCbMIQzfx9gnIzHd6G5N
-	 WaYhVdCKhaVi6NortOuJv15CpEA9KENhXiBIeJIqQIg61Tcz1MLaW3Aq6zNNZtKnuxnOG
-	 2xEJnglRCkszQM8ZJxMCgs8Wi/IDM2dU8o0CxiYO5ncei8aowCKGmmJZhSzPyzdGBMw==
+	bh=5JLBHobROaRKdhJ7uwOC5/3MtSv3Ge3VpyA/a2tTrbo=;
+	b=Y/T7DHs8E5HNiDVj5ANrW01uFT5ic/OYVL6ideqAkA718Un+EDiN/Jnz+sSvWVmFSPaq
+	 bw8GMxkKNu4v99cyJGASb0Jbv9RXnHfi8AvJADUZdeIKIc17JDMLgpHQ61RqLPtO9bVmJ
+	 kQVhz13jPOZ4mKMIAAWJyVpelG29RbzUwgxo0HA6tdFJqAFn2flAEI0j2tOK3iGHNa6ge
+	 m2WAqIr7edKMypclTR/7pdw4BedJtU6ZbulMQnPQlxcMQQ9rNou+9LkIvZd64kVtUKOsh
+	 Buh2Z+98g9XZFuUfMLfjpQ7cj/QuvBMckKsLnda8UmGW+wFZhPu7+p8QbZsJtnYP2Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=X6hFpS5+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DJzv1KUG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="E/35ENYK";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="I/Krj+VJ";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5C9606C1C5;
-	Thu, 10 Dec 2026 08:54:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5C9606C1C5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09047606C1E6;
+	Thu, 10 Dec 2026 08:54:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09047606C1E6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=X6hFpS5+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DJzv1KUG
-Date: Thu, 10 Dec 2026 08:54:53 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=E/35ENYK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=I/Krj+VJ
+Date: Thu, 10 Dec 2026 08:54:54 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796892894;
+	s=2020; t=1796892896;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=g+wsL9rfXUd+JVO696mIXJ+Z4PExlq6K3CSQBDvtJOU=;
-	b=X6hFpS5+cQ0dpOujCT7Zgrm5NZ6mghDPWsW7l11gY/imLHu6k+KkdbypGvvNUDFCB4Xrxo
-	BTolxuP2rfh3MuDgQCHw8LFcn613Rfi7aM0mqfuTNly2KvqTZO5jRMMMbhThDPQVh5BQ6F
-	Fn0k+Z8UwOEKS6FjP46QuGN40N7aftFI2AfdZwiQemP3B1iZgp5srJPcCPfl4v/gFcZdNb
-	w7b+ZYB5421sPsOZJxDb4I5jZxIExk5YuiM8S8avptEWrmkzE6dZK/YDlZfnxsO3+9p6xH
-	4R/7nYhlDvNnzYx7X9VRnJZXb1fonzxpNOKSghx1bE3EY0r9+Lf2ctHf8wZeWA==
+	bh=5JLBHobROaRKdhJ7uwOC5/3MtSv3Ge3VpyA/a2tTrbo=;
+	b=E/35ENYKsoMZDJPzav3yvpnPQlM+m64fii+YA2Y38JqBmbzZ43izvIsPB1bpdctJ6IMp4S
+	exeguG5rEtjhipQwKdVrG7DDLLZNJ87iCQsdXIN3zRBxZwbv9GLS8HhpkAfZCsSBwU3aRU
+	0scjAsjjxPjenH6QY2iQo+lJnNVwWSb5QoDXVyWkSp8qine1Xnwy3QJ/dtQrMJpSEY6Htm
+	7DH0VS96iE2z5I3novQwTh61NpIT/h9UZFxbg5FgwFdgKNIpZYjzdnxoCGFHgv8kJLDk+H
+	wzlukbfxfVnT18thISzHk4s9725L31oGxO+Sgbn31qBg/LeSULp6F+SvIbp4uQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796892894;
+	s=2020e; t=1796892896;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=g+wsL9rfXUd+JVO696mIXJ+Z4PExlq6K3CSQBDvtJOU=;
-	b=DJzv1KUG6yWPsnE28Aww3tfAEFDxbhsUPcysGWDk4BKqnq/6LJVpGlZqXp5+Mc8B03DbkM
-	xTojtt+zxjRUi8Dw==
-From: "tip-bot2 for Qing Wang" <tip-bot2@linutronix.de>
+	bh=5JLBHobROaRKdhJ7uwOC5/3MtSv3Ge3VpyA/a2tTrbo=;
+	b=I/Krj+VJ5P8REkGDeXosrB8XpKUTL7tLktrRGtGVSDy2Ozsih0/WHeLxtqNByv9/mhRmg2
+	dzQ6cvNTSAI27JBQ==
+From: "tip-bot2 for Jingyi Sun" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/urgent] perf/core: Preserve parent lost counts in
- inherited group reads
-Cc: Qing Wang <wangqing7171@gmail.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210055944.3521579-1-wangqing7171@gmail.com>
-References: <20261210055944.3521579-1-wangqing7171@gmail.com>
+Subject: [tip: perf/urgent] perf: Avoid 32-bit truncation of pgoff_start in
+ perf_mmap_aux()
+Cc: Jingyi Sun <1045704958@qq.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>, stable@vger.kernel.org,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tencent_40A131780634A296AB532F77305DD80A5B07@qq.com>
+References: <tencent_40A131780634A296AB532F77305DD80A5B07@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,7 +79,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179689289309.2286038.16626671083530023447.tip-bot2@tip-bot2>
+Message-ID: <179689289465.2286038.11207316138524012386.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,59 +89,61 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the perf/urgent branch of tip:
 
-Commit-ID:     ec8f9151f5ccc4403ee0e8687104b9bff193d389
-Gitweb:        https://git.kernel.org/tip/ec8f9151f5ccc4403ee0e8687104b9bff19=
-3d389
-Author:        Qing Wang <wangqing7171@gmail.com>
-AuthorDate:    Thu, 10 Dec 2026 13:59:44 +08:00
+Commit-ID:     c9ff120c9d6f2f38b029552bb24bd9d8158766bf
+Gitweb:        https://git.kernel.org/tip/c9ff120c9d6f2f38b029552bb24bd9d8158=
+766bf
+Author:        Jingyi Sun <1045704958@qq.com>
+AuthorDate:    Wed, 09 Dec 2026 20:56:28 +08:00
 Committer:     Peter Zijlstra <peterz@infradead.org>
 CommitterDate: Thu, 10 Dec 2026 09:30:02 +01:00
 
-perf/core: Preserve parent lost counts in inherited group reads
+perf: Avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
 
-perf_read_group() first reads the parent group's lost counts, then
-reads the inherited child group's lost counts to the same slots in
-the read buffer, overwriting the parent group's values.
+In perf_mmap_aux(), `pgoff_start` is a pgoff_t (32-bit unsigned long on
+32-bit architectures), while `aux_offset` is a 64-bit u64 read from
+rb->user_page->aux_offset:
 
-__perf_output_begin() only increments the parent lost_samples count,
-and all the child lost_samples count should be 0. So fix it by the
-easier code '+=3D'.
+    if (aux_offset !=3D pgoff_start << PAGE_SHIFT)
+        return -EINVAL;
 
-Selftest result, by ARM64 qemu(task-clock event):
+On 32-bit kernels, mmap2() accepts a 32-bit page offset (up to 16 TiB
+with 4 KiB pages), so `pgoff_start << PAGE_SHIFT` truncates the upper
+PAGE_SHIFT bits before promoting to u64. As a result:
 
-Version     before-fork forked  child-exit
-Base        495         0       495
-`+=3D`        496         496     496
+1. A valid AUX mapping with aux_offset >=3D 4 GiB matching vma->vm_pgoff
+   is falsely rejected with -EINVAL.
+2. A mismatched mapping whose vma->vm_pgoff has non-zero upper bits
+   (e.g., pgoff_start =3D 0x100002 with aux_offset =3D 0x2000) wraps to
+   0x2000 and bypasses the offset check.
 
-Fixes: 119a784c8127 ("perf/core: Add a new read format to get a number of los=
-t samples")
-Suggestions-by: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Qing Wang <wangqing7171@gmail.com>
+Observed on QEMU ARM32 (multi_v7) with vma->vm_pgoff =3D 0x100002:
+perf_mmap_aux() returned -EINVAL for aux_offset =3D 0x100002000 and
+returned 0 for mismatched aux_offset =3D 0x2000. With the u64 cast,
+ARM32 returns 0 and -EINVAL respectively, matching ARM64.
+
+Cast `pgoff_start` to u64 before shifting by PAGE_SHIFT.
+
+Fixes: 45bfb2e50471 ("perf: Add AUX area to ring buffer for raw data streams")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261210055944.3521579-1-wangqing7171@gmail.com
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/tencent_40A131780634A296AB532F77305DD80A5B07@q=
+q.com
 ---
- kernel/events/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0adb02f..629ecee 100644
+index 365fe0e..0adb02f 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -6181,14 +6181,14 @@ static int __perf_read_group_add(struct perf_event *l=
-eader,
- 	if (read_format & PERF_FORMAT_ID)
- 		values[n++] =3D primary_event_id(leader);
- 	if (read_format & PERF_FORMAT_LOST)
--		values[n++] =3D atomic64_read(&leader->lost_samples);
-+		values[n++] +=3D atomic64_read(&leader->lost_samples);
+@@ -7418,7 +7418,7 @@ static int perf_mmap_aux(struct vm_area_struct *vma, st=
+ruct perf_event *event,
+ 	if (aux_offset < perf_data_size(rb) + PAGE_SIZE)
+ 		return -EINVAL;
 =20
- 	for_each_sibling_event(sub, leader) {
- 		values[n++] +=3D perf_event_count(sub, false);
- 		if (read_format & PERF_FORMAT_ID)
- 			values[n++] =3D primary_event_id(sub);
- 		if (read_format & PERF_FORMAT_LOST)
--			values[n++] =3D atomic64_read(&sub->lost_samples);
-+			values[n++] +=3D atomic64_read(&sub->lost_samples);
- 	}
+-	if (aux_offset !=3D pgoff_start << PAGE_SHIFT)
++	if (aux_offset !=3D (u64)pgoff_start << PAGE_SHIFT)
+ 		return -EINVAL;
 =20
- unlock:
+ 	/* already mapped with a different offset */
