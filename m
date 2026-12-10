@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902259;
-	b=KIl+KM5Qco98z1zeV5GiCP0E9jEDCA6V6OOraZ27DhXvP5xZXoL/yHtM8ZopmF3SaUrg
-	 AmXaHLVtPa9cfkrN/fTYEGQgd2lY+XrHXwykhsMopoyuAPJ8AFte92u5cDCOo5YqU8RJz
-	 koGZqQfeAwB4NDorTZ7FFyF36D5PHgK6Yq47sVmK6GfA5U+0FYiq+LeO5gUKka7KVP1Ya
-	 kvhSxZKWBrPw2q+n8yOYblthJQ8jesosQIt1GYgnNsUg3+SVmhEa+3DptFgBW5KDE5sr7
-	 XBqXODJtwtAsgHr8e77swiu61AyUWw5EFL/9/vCVVAYOASlEwVi/yFAU0hzBwdWlfbw==
+	t=1796902312;
+	b=27V+bsTr8DnkYfgGzvYmNOYkUa+tqziJAksK4DSEYKT50RRJzEgDSgh864s8fP3yPNze
+	 phU3CZrqcMhc7KYqheZ7yrV1g4QcNQs+/WuUhuTqj/qz3jSUQYdp3K9rj/IJyaW/mPnEC
+	 PqnN/M6raGPjRDc0oq6UJkJjpXGre8DWCqR7pXdiQam0BP5f9ripitr10EA1wmDZZFNJs
+	 z5cB4IEQESw3a34Zdsx9S6sjLQKTnGB+bwYo/whhZNXibSmBD6n0YjBXQmN38A0ztGBTM
+	 l2JpowvpWWtB6axOcUizKMskOluSJoJcM7GzmWas0JuXP5oTZ3b1elnzAKIx9Xhm+mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902259;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hq2pNMwMrol0FrqM0r32AN8yx08m4TVpu6bvNRjhOnc=;
-	b=0ccXxu1oQanFqNks/E7i77eIOi74wfQt+Sm/Phj69PmsXilk0JULSixg4WZxIHVhDGtC
-	 4BaNe+JS/JJJX8A2wTSPW/VqFOXpzanJaK9HRRps/DbUO81t+GxDHqihs3CwXFw3c5Sov
-	 FvfaXwK0ENi0vXApxcesmhhkyGPLuIIjhEd4ETyvV/csMehvgwwdkEq/V4yLzzOND0RHd
-	 QpZige8sOmkTMmNkHnr09qZiwQjZBkThznsHBoVQNkZWowNs/du8djsvtRm3FrjWnnUyf
-	 kDWSoq+e++LyTfREGgRcLV3/f0vOMPeXXXRFkNAoI7HYcxt22V9cbYjYWQYaQKbVhLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902312;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1tyo3PeEn0gwJSSkGYeKOrFtZ7hVWl5Fd8mRndpG9Kk=;
+	b=IN/Lnr0EZ3+oPTCh24lqq8vlHkfoE1Z/jpJ9yQNQPfyd+a2J0KEMpJp5O4bqvWL0GIbg
+	 3ZlQg0PZa/6tjFIl4K8YH/llSLv7p0irHxxp801acZUwbsb7hYPeu4kq/ViYB8Mp6DZn3
+	 ppj7JYt+tGPYJUSyzI58MEjbMHvfMCqwIpf2cHrhPx0NLWIYcpdnE44U769rKbI3mkK0j
+	 3X933RxF6cclJvLNA66k/i9TI+HBUzF68c8hmGKtDIQ9WG7DWSC4csjU8zf6ecgVAQD8V
+	 jCAu5mnNO7eltCo4Z/GHmoLvDj75mjEnO5DyQGEJXqmBh9K1tRziKhtrLRRN1UU74pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT03lLLp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zIN+rc3N;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549F1606A327;
-	Thu, 10 Dec 2026 11:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2FE606A31D;
+	Thu, 10 Dec 2026 11:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2FE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT03lLLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233661F0092B;
-	Thu, 10 Dec 2026 11:30:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902258;
-	bh=hq2pNMwMrol0FrqM0r32AN8yx08m4TVpu6bvNRjhOnc=;
-	h=From:To:Cc:Subject:Date;
-	b=HT03lLLptcqrmGuHAtI9WfGakh9jDv9GKFuuDWyedbTWBvPN0+Gd6qr/5+aJXd/a5
-	 jlmbrSq88irZ8O3VY3hw53zL8u8v7vDMdAYLJC2biqpFbpDCYvI3UmZwtVrTIzZHB0
-	 7/ThukV+SDvYHAVro93dGMtRLOGetUiYthjLyoPJ57/E67osy+ed50K0jDgfyYdIll
-	 9AmQUmpandMNhu7jckePlBkzw+FjneZAnMoS/cKGTCXbWgiL7oUf4XufgLN8AYPaB1
-	 2Rn1wKcQuv+go7nu/6lbZqEKUWLVwlTxHlTWAuA8C+w9yV4/IkRKpp5VGZltnEw87h
-	 T8S2D4Jzfxmuw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Prabhakar Kushwaha <pkushwaha@marvell.com>,
-	Omkar Kulkarni <okulkarni@marvell.com>,
-	Shai Malin <smalin@marvell.com>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2] nvme-tcp: Use RCU-safe netdevice lookup in nvme_tcp_alloc_ctrl()
-Date: Thu, 10 Dec 2026 11:30:46 +0000
-Message-ID: <20261210113055.2110235-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zIN+rc3N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796902312; x=1828438312;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UHn0eHszWoSGgVRLqr4dT0uYEzbv/Z//TS2Aflp1fJA=;
+  b=zIN+rc3NNM94ql+5Ny1YODSDB7vrQPj7xg+/prNaHDFMNn5FvA60325L
+   4fD+Qhi80XGKifqjXgJc7pzqxJK8o45Q5pxm4CLW0x3MmfhXJ5qOtR57h
+   9jmxcJpMP1M9vl5ndKSXm8XA0lnYOjm5BfyLkWROicJL2TMUh1fLa7P0U
+   m8D1NRtDsMPamkEqeEKtGtotaB+f3fobdGCK5O9v/Pnj3ZxkOeKrhlfm/
+   mqKuj+Qa7qckNQ72m4FBOzeoCaeRqVbqwFazYpoRZ1cU5KSiYIbWfKZKz
+   b10Cj5XpEVssWROePTnsCB3uz1tGDqYiNse50G6lQUzgOQWDxccU2ysul
+   g==;
+X-CSE-ConnectionGUID: GmuxehKrTBSVv3SMarStxA==
+X-CSE-MsgGUID: ZJzb4a1lR7SkiyBIrmfZzw==
+X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
+   d="scan'208";a="67925017"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:31:51 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 04:31:50 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 04:31:48 -0700
+Date: Thu, 10 Dec 2026 12:31:48 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+CC: Steve Glendinning <steve.glendinning@shawell.net>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] net: smsc9420: init spinlocks before
+ register_netdev()
+Message-ID: <20261210113148.tbdpce4wkjndan3i@DEN-DL-M70577>
+References: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,51 +81,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
 
-nvme_tcp_alloc_ctrl() calls __dev_get_by_name() without holding
-rtnl_lock(), racing with concurrent netdevice registration and removal
-and risking list corruption or use-after-free.
+> smsc9420_probe() calls register_netdev() before it initializes
+> pd->int_lock and pd->phy_lock.  register_netdev() releases RTNL
+> before it returns, so at that point the interface is visible to user
+> space and smsc9420_open() can run on another CPU while probe() has not
+> reached the two spin_lock_init() calls yet.  smsc9420_open() takes
+> pd->int_lock right away, so it then takes a lock that is still all
+> zeroes.
+> 
+> With CONFIG_PROVE_LOCKING this is reported, and lockdep disables
+> itself:
+> 
+> INFO: trying to register non-static key.
+> The code is fine but needs lockdep annotation, or maybe
+> you didn't initialize this object before use?
+> turning off the locking correctness validator.
+> Call Trace:
+>  <TASK>
+>  register_lock_class+0x6ae/0x7a0
+>  __lock_acquire+0xa1/0x1c40
+>  lock_acquire+0x187/0x2f0
+>  _raw_spin_lock_irqsave+0x40/0x60
+>  smsc9420_open+0xc8/0xe60 [smsc9420]
+>  __dev_open+0x231/0x460
+>  __dev_change_flags+0x2e9/0x390
+>  netif_change_flags+0x5e/0xc0
+>  dev_change_flags+0x64/0x110
+>  devinet_ioctl+0x959/0xbe0
+>  __x64_sys_ioctl+0xc6/0x110
+>  do_syscall_64+0x116/0x5f0
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>  </TASK>
+> 
+> Without the lock debugging options a zeroed spinlock acts as unlocked;
+> that configuration was not tested.
+> 
+> Found by a static analysis of probe() ordering in network drivers.
+> The report was reproduced in a QEMU guest on v7.3 with lockdep: the
+> driver was bound to a spare PCI device whose BAR and register page
+> were faked by a test module, the probing CPU was held for 1 s after
+> register_netdev() returned with a kretprobe, and SIOCSIFFLAGS was
+> issued for the new interface from a second CPU as root.  Without the
+> hold the window is just pci_set_drvdata() and the two spin_lock_init()
+> calls; a tight SIOCSIFFLAGS loop on a second CPU hit it 3 times in
+> 2620 rebinds (counted on this debug kernel; the initial bind of each
+> run is not included).  It was not observed on real hardware.
+> Reproducer available on request.
+> 
+> Move both spin_lock_init() calls ahead of register_netdev().
+> 
+> Fixes: 2cb377283f34 ("smsc9420: SMSC LAN9420 10/100 PCI ethernet adapter")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Use dev_get_by_name_rcu() under rcu_read_lock() instead.
-
-Fixes: 8b43ced64d2b ("nvme-tcp: use __dev_get_by_name instead dev_get_by_name for OPT_HOST_IFACE")
-Closes: https://sashiko.dev/#/bug/linux-8edcdd49-7446-4c9f-86a0-f1b1561c3867
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v1 => v2:
- - Drop the redundant local 'found' boolean and release RCU directly in
-   both the success and error paths as suggested by Christoph Hellwig
- - Rebase onto nvme-7.5 (adapting to ctrl->net and dropping the seven
-   already-applied patches and two upstream duplicates)
-
- drivers/nvme/host/tcp.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index df6670e0fd79..4a2f27a8b91c 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -3452,13 +3452,15 @@ static struct nvme_tcp_ctrl *nvme_tcp_alloc_ctrl(struct device *dev,
- 	}
- 
- 	if (opts->mask & NVMF_OPT_HOST_IFACE) {
--		if (!__dev_get_by_name(ctrl->net,
--				       opts->host_iface)) {
-+		rcu_read_lock();
-+		if (!dev_get_by_name_rcu(ctrl->net, opts->host_iface)) {
-+			rcu_read_unlock();
- 			pr_err("invalid interface passed: %s\n",
- 			       opts->host_iface);
- 			ret = -ENODEV;
- 			goto out_free_ctrl;
- 		}
-+		rcu_read_unlock();
- 	}
- 
- 	if (!opts->duplicate_connect && nvme_tcp_existing_controller(opts)) {
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
