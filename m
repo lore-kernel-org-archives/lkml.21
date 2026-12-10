@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901985;
-	b=xzmRSC4kEFBX2P+WPgkteEdQTRlPjJpOlbIz1Ae54HWMk6UZ0/ECdHkmo2KvESQwxEBQ
-	 CcC7WyvB9Q8lzrYtisvERsSJ+AEIbME6bMqt26ZmYzp4CBoMudDVOKQMjcDw5vKwlImM+
-	 VYdw9zLnoyS9Rm7VoHtg+WFnh+PRdoCkr8D9FnrNr7X7653O9s600gu31RqwvbtWZoHVL
-	 ICfuNX6axG7bkHCwq28/wxKkdKUCDNHmJELkEcYWRgx4fZQU9umfCTca6OJhcy7CV9WOj
-	 jmHiuHV3eRdaLsHJswYmfQFQqwpEmzoPv/bfC19PIdVtDr9MRLtM731EtX9XBUt6U2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+VKYGlmLx/K8vz5j0qK1iLhM9N7Rfs2yDLGtGIhLM/U=;
-	b=SJyKs2EZDkuWJcbdhj1PKe7ue6apav4tyPWyyCmYkSHQTJN1t5fL3GHBG36aTmt68cjj
-	 gAC8TeJEhwr3CA+8p+gzdKPRzb9kCkaFvVCbq5yWpnauPc8RNAzbS+vtvbSd3SafKw0W+
-	 9/zshLPsO+FuKfTJtmBdwE9+5CBYTyPjp1Z+4YUmQfJv5xyBDehhzLZJfWMnuUYzebkeT
-	 5PsxI0FB18XyyoCNNE5Bqx2ScknZffn2FUVFoD6oYGzmItiraQruGT0OhoevFbs6NGUE5
-	 DsKfJH1/XAUqLoy9K5PZPP0YPqoZe+m8UGIU/q7oT2DU/J5/hPikuAty0eHNW/4pmQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPLaqV2q;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796901980;
+	b=TcxXHVm+ZvN3LuTfA1r9ljTnYSWHzdEUWwftt+e8i0cr76inh7zs8D8b4j4ciQq5HcsR
+	 +tQDsslEPhBCFKepSmc6y3yNQG6stpmq6HCzEzxYCriuenNuwFcAoaHFLin7fDxEudUxp
+	 +3FY2EWPMIrRLICnk/CO16p55HFnlMJCGOYF3quNT7xOM7KqwWgSz3Aw2TmxFQfMkZkfw
+	 /Izs7fASe+kdBWlcf6dXbMZsNvKvEA01T2Y2QFviJe50HGbfc6yyGdWowsxigv2zKguZI
+	 3FlYYwr15pUBXp3ej9jslTKsfK8K8lgXzHMEkBJkUiaHQOcf3Uz/hL4zGzpxgQxuezw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901980;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
+	b=zeyfAY4wW7Erf3hrl5+EeCaKg5JuKhe4//M6E/rSRBCpFBTxzeBrZde+Dpxha74FuLqO
+	 /zON4ijM2lQHkgibmtsaeqLFRi9mdfQUDaRXirWJpQ16g/GHpWjRZIfkou67/zH1aUG3d
+	 6nQgDFpxLbZxrO4zX4iaug3/w2zExjixMtY8FiBMRcdEX7XsgtGtTHjHRvbB7PZU5bkmk
+	 xhnTBlF3FKph6fpVLEnB0qDtqxaBTwRRvCxV0xC6sw+DfXToomkMl1ulyOpbxvIeYC0uR
+	 +2PVi6N6YwoUFzpBbDvowcjDM/v/8RKjkMSAy+AUtb7sSImqXX515aAmcH+T5l+ThZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwN5cvx1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369E5606A680;
+	Thu, 10 Dec 2026 11:26:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwN5cvx1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796901979;
+	b=aX8dUD9bJo1x72eyvVm6EKoaMDVWXLE5G42xGsH67jebtSWztjVNjSrtUUAZYEZumrGc
+	 wfGbeeFIBwEdq9PGSb24VT677TQBdZ72KQdT8IoWETOq2lvrAAigby5lgRbqybzenwAMd
+	 GtCMZK/z2S1wv2r44mBfr744yHsWvDrnpxtQVfnyFkEDTp93JXPWXDLWtwRxQT6rmh7tk
+	 XHGgQg+UbT9ZcZYwmd9MJHmSntG7Z5WioOgLPl4dtIU8xX5YrOOH9I2rVlBlsrzpn4C1C
+	 zJebpjYe+bo//1X5t39eSmQlMv/tB94LXC7kb7ZZxZTYiX0wkha8SrjUc5MXtvmLEYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796901979;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
+	b=HmUkzu+Nn+ckwHQY6qA/wkGHGIq7SzwJcKENblGmiki/T5JJCRC8P4JDOiKwyYaIB8uG
+	 5PxfmOzTychUlf4Goc8RZXDadPIAqRL50peFAXH7mr29ODj2G2CrHvJoiuTINTYaAN3vD
+	 NTJbiAs8X0TZdpsarG9Sdr19xhE8VEHF1ftP0+WB/UE2kzyc476Z877cSwkiBl1V5OMqA
+	 yhu6xY0s/MVbXQMKXkxL66KVPfSRaumviw93AN4osrtNToJlgKH2+jaV23yfCxEOZvHtR
+	 ZBVPC268FrSyjnzJMJS3Vrk6vBv8HTD63ydZamtoI1VeHdlmud1TRr95+e/oGTIkJCQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DD9606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DD9606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPLaqV2q
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso607323eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:26:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901983; x=1797506783; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+VKYGlmLx/K8vz5j0qK1iLhM9N7Rfs2yDLGtGIhLM/U=;
-        b=vPLaqV2qFodr0fKm6AiDN6wT3ByZnx5dnW14uswl8kcHfi2i5ykBJ6BRJ3iaXG96Tx
-         bnfZ8aTHoJsU0jrVFVtk0Po/IVA0fs5K+HaynMnlmd8z07lXmNsyMinBP3hNOgW0fnB7
-         kY2T7vbDfxBBlbBjSpYnbbCsdGWuUjs37DIOIMjqu2x+jXfYJqXUPmEYaLMDhUcM9zBT
-         HfCfZ6w/duBmIJ9N6voM81JYZG0Mxn9EWuM1U00supR2yiGGJ/64Hd3dTInbpxjTAf3S
-         y5ciCt6s174FEhTiOvIhsRzaXIJYoGSBiZHCookOug+sZX/P2HDx/UdSJriFaEDkMdkn
-         EoDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901983; x=1797506783;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+VKYGlmLx/K8vz5j0qK1iLhM9N7Rfs2yDLGtGIhLM/U=;
-        b=mjN7o91p8hnvK3Npmjn+678gj8teZp3vXnIzOY+DAP2llfBuZa/TzTNA/pjuzRrqRz
-         /8fVbA2o38jKuMzw8XBwQrfTbVlV9+ux/fTTzOApiG0TlONDCu5TnzLDukPHa5GuGjI3
-         Pe18y7SvWW9E2cWvnyzcjaeK4fMxFb3cOodxaxIvRkqQOqJXhCCdgf+nGu74NL5g7A0h
-         DmvoEqcYULhh/KPOnv9hSFEr8Y5woatIOAIrnVRu4qy6zlpipoMcV5J84C5MuQgpkgkl
-         d8B8Ijj59OIbv2msaGNytkmVIc5L0mKKpBto5P6eWZpDN62DX7h+UyG5n0P8VycxbMzL
-         MRhg==
-X-Forwarded-Encrypted: i=1; AL+hErFuoN0mfd02FWjtBYXfMf7hLksz8SVWSgaCUIhEPKQabKZI35oCnC5hBkXwTjvNJBhfSfrFeSb94PXKPYk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDyvSat+kVjw3cc23ISgwszgCYaOl44loS4D6t7fwYPF+SIt3l
-	vJ560qRoBC9/H0t7DWQLGV5C8Shw0gCwarDk5fZtqjFEuU5km+z3NyGc
-X-Gm-Gg: AZFdTZcdhcg2BQO2EtInB+qCSAVySt3RXdKxI5ecvhxIXi3gfUm0H03Ft2+4TC8TxCV
-	2k0kOKm1vllidCeu2HLb++A80e61GPOF05Si5i71eKMW2nA+NoSUhpmSRaj/kUXDoMx3q9SP8k4
-	tYPK1YpTl6bIvdunAdEd5wXABK5Tks1siJfqyQJH8ek9GLdhjVEsOiN8XwfLkQepF+q1M8Q64Ze
-	2jAKmBPiT1Tnr8Hab4jFE/lFjvvTEmjIArEvV/9wNFljLuj+4AUIAur1Q8KFRP9tuJEcs7NE7cc
-	glH89LY/93XR04kcDcUSNXcG+zSnJGXua4tD/Pj5A0m6RvUiLPhy7+jcvngh/ONZ6UpW3yjRIth
-	cw4PydMMTrsoNhJcd8WuJlFIZN4L2YzFWEkn7fxURzw9jGLmkAvXVvSBPN1ayU+NNpFZJAq7Ccp
-	L+ce2ZPdIAqoyR6nn3EDYCIwPkvJ5ibBHf2LXNB2vH+oQapZDuCswpz8sMsgc3Dd9dtvyED+4Qn
-	rY1MpxyL8jzz1uwVln4UzYzktmG2yphutQQr8IbRvUrMDgnCOhcfsB2aObdC6Pe5/eWeHYDOen7
-	AsuHIbYJTPqEhOu1bCfgwcVi8w+fjwGmBDAgNyxKUh1nfVGraqrTU4AJW1hAMHqQndFMHAiQPBv
-	ox5007Ry76AoIhzCMykEQObiggEueHlGNCSmt4FHN4HfqdqJt
-X-Received: by 2002:a05:7301:1623:b0:387:422c:fe14 with SMTP id 5a478bee46e88-389bc5ec474mr6093456eec.40.1796901983516;
-        Thu, 10 Dec 2026 03:26:23 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm16600683eec.0.2026.12.10.03.26.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:26:23 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	devicetree@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 1/3] dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
-Date: Thu, 10 Dec 2026 08:25:55 -0300
-Message-ID: <20261210112557.36960-2-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5BC751F0092B;
+	Thu, 10 Dec 2026 11:26:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901979;
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cwN5cvx1NShQqEyPt5+kAgm/38d5Dmn4CNF2GeqHHbcoAwEydPX5aGNLrEv0/rmtA
+	 7w8a6S/qAhn6L1/9hMzX3HrG1F88MNSygjtqe2bw3vmL+7lWVsAgVAXcbKHf/m/S3i
+	 +8T8hanmYEJIk9srBtCD88HMk6jiwdOOan6sN0fjI/Z4JH78mYqpbtUtKk5PRF51X+
+	 gaM8ROtmXIWTak97qipaA6wX2HlU/O2Dio8w8OQ9sw88w2Nxnqwk5kGA7f00xVCMG9
+	 2sb+tQ4nSeWFmnEl+WHO2YmcP0UtbiyXgOA42++XDiLZN3XQ2FGl0bK2LPqTeqlTyY
+	 TRvnX9zjD0dGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D6A5B51F7F;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Date: Thu, 10 Dec 2026 19:25:39 +0800
+Subject: [PATCH RFT v4 04/14] dt-bindings: clock: amlogic: Add PLL
+ pre-divider clock IDs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,84 +83,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-meson_refactor_n-v4-4-c9c808b4a7ad@amlogic.com>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Michael Turquette <mturquette@baylibre.com>
+Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=6725;
+ i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
+ bh=FhP051kCzPr9Xw0ADeQS+FG/NMLlrwKLw6Rzx+UrCBw=;
+ b=q8p+tWq8WlPH/pjcP0shlS3mcjkAVzKKLJ9xZ/LVpUGyJ+TwrbSVO5pgOPo0d1Ox8vaCOTmpH
+ 2JUl9wEkGAcAYbg2GOaPcYTQBZ/6CZwAOawPdGeWUQEc2hvdA7aq/cZ
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
+ auth_id=735
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
+Reply-To: jian.hu@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-The Allwinner A733 USB 2.0 PHY shares the register layout of the D1
-PHY, but intermittent USB1 enumeration failures were observed on a
-Cubie A7Z with the D1 SIDDQ/reset ordering. The A733 also requires
-the OTG bus gate to be enabled for PHY0 register accesses.
+From: Jian Hu <jian.hu@amlogic.com>
 
-Use an A733-specific compatible without a D1 fallback.
+Add clock IDs for the PLL pre-divider clocks. These IDs are
+required for the subsequent conversion of the PLL pre-divider
+into a standalone divider clock following the PLL framework refactoring.
 
-The PHY control registers (phy_ctrl) are in the USB0 (OTG) register
-block. With the OTG bus gate off they read as zero and writes are
-dropped. Add that gate as a third, "bus" clock, required on the A733.
-The other SoCs keep their two clocks.
-
-Co-developed-by: Alastair D'Silva <alastair@d-silva.org>
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- .../phy/allwinner,sun50i-a64-usb-phy.yaml     | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ include/dt-bindings/clock/amlogic,a1-pll-clkc.h | 3 +++
+ include/dt-bindings/clock/amlogic,c3-pll-clkc.h | 3 +++
+ include/dt-bindings/clock/amlogic,s4-pll-clkc.h | 4 ++++
+ include/dt-bindings/clock/amlogic,s7-pll-clkc.h | 1 +
+ include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 6 ++++++
+ include/dt-bindings/clock/axg-clkc.h            | 5 +++++
+ include/dt-bindings/clock/g12a-clkc.h           | 8 ++++++++
+ include/dt-bindings/clock/gxbb-clkc.h           | 4 ++++
+ include/dt-bindings/clock/meson8-ddr-clkc.h     | 1 +
+ include/dt-bindings/clock/meson8b-clkc.h        | 4 ++++
+ 10 files changed, 39 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml
-index 580c3296a18d..fcc0c15451ac 100644
---- a/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/allwinner,sun50i-a64-usb-phy.yaml
-@@ -19,6 +19,7 @@ properties:
-       - enum:
-           - allwinner,sun20i-d1-usb-phy
-           - allwinner,sun50i-a64-usb-phy
-+          - allwinner,sun60i-a733-usb-phy
-       - items:
-           - enum:
-               - allwinner,sun50i-a100-usb-phy
-@@ -38,14 +39,18 @@ properties:
-       - const: pmu1
+diff --git a/include/dt-bindings/clock/amlogic,a1-pll-clkc.h b/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
+index 0dfc5e78a2d5..c09f215bf75b 100644
+--- a/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
+@@ -22,5 +22,8 @@
+ #define CLKID_FCLK_DIV7		9
+ #define CLKID_HIFI_PLL		10
+ #define CLKID_SYS_PLL		11
++#define CLKID_FIXED_PREDIV	12
++#define CLKID_HIFI_PREDIV	13
++#define CLKID_SYS_PREDIV	14
  
-   clocks:
-+    minItems: 2
-     items:
-       - description: USB OTG PHY bus clock
-       - description: USB Host 0 PHY bus clock
-+      - description: USB OTG register bus clock, gating the PHY control registers
+ #endif /* __A1_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,c3-pll-clkc.h b/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
+index fcdc558715e8..771be7d53bc0 100644
+--- a/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
+@@ -36,5 +36,8 @@
+ #define CLKID_MCLK1_SEL_EN			26
+ #define CLKID_MCLK1_DIV				27
+ #define CLKID_MCLK1				28
++#define CLKID_GP0_PREDIV			29
++#define CLKID_HIFI_PREDIV			30
++#define CLKID_MCLK_PREDIV			31
  
-   clock-names:
-+    minItems: 2
-     items:
-       - const: usb0_phy
-       - const: usb1_phy
-+      - const: bus
+ #endif  /* _DT_BINDINGS_CLOCK_AMLOGIC_C3_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,s4-pll-clkc.h b/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
+index af9f110f8b62..e194185f5be8 100644
+--- a/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
+@@ -39,5 +39,9 @@
+ #define CLKID_MPLL2			29
+ #define CLKID_MPLL3_DIV			30
+ #define CLKID_MPLL3			31
++#define CLKID_FIXED_PREDIV		32
++#define CLKID_GP0_PREDIV		33
++#define CLKID_HIFI_PREDIV		34
++#define CLKID_HDMI_PREDIV		35
  
-   resets:
-     items:
-@@ -84,6 +89,25 @@ required:
-   - resets
-   - reset-names
+ #endif /* _DT_BINDINGS_CLOCK_AMLOGIC_S4_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,s7-pll-clkc.h b/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
+index 6bea314deb31..594dc94630c0 100644
+--- a/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
+@@ -38,5 +38,6 @@
+ #define CLKID_HDMI_PLL_PIX_DIV6P25		29
+ #define CLKID_HDMI_PLL_PIX_DIV7P5		30
+ #define CLKID_HDMI_PLL_PIX			31
++#define CLKID_FIXED_PLL_PREDIV			32
  
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-usb-phy
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 3
-+        clock-names:
-+          minItems: 3
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+
- additionalProperties: false
+ #endif /* _DT_BINDINGS_CLOCK_AMLOGIC_S7_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
+index e2481f2f1163..69c90bc0be0a 100644
+--- a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
+@@ -9,20 +9,24 @@
+ /* GP0 */
+ #define CLKID_GP0_PLL_DCO	0
+ #define CLKID_GP0_PLL		1
++#define CLKID_GP0_PREDIV	2
  
- examples:
+ /* GP1 */
+ #define CLKID_GP1_PLL_DCO	0
+ #define CLKID_GP1_PLL		1
++#define CLKID_GP1_PREDIV	2
+ 
+ /* HIFI */
+ #define CLKID_HIFI_PLL_DCO	0
+ #define CLKID_HIFI_PLL		1
++#define CLKID_HIFI_PREDIV	2
+ 
+ /* PCIE */
+ #define CLKID_PCIE_PLL_DCO	0
+ #define CLKID_PCIE_PLL_DCO_DIV2	1
+ #define CLKID_PCIE_PLL_OD	2
+ #define CLKID_PCIE_PLL		3
++#define CLKID_PCIE_PREDIV	4
+ 
+ /* MPLL */
+ #define CLKID_MPLL_PREDIV	0
+@@ -39,6 +43,7 @@
+ #define CLKID_HDMI_PLL_DCO	0
+ #define CLKID_HDMI_PLL_OD	1
+ #define CLKID_HDMI_PLL		2
++#define CLKID_HDMI_PREDIV	3
+ 
+ /* MCLK */
+ #define CLKID_MCLK_PLL_DCO	0
+@@ -52,5 +57,6 @@
+ #define CLKID_MCLK_1_DIV2	8
+ #define CLKID_MCLK_1_PRE	9
+ #define CLKID_MCLK_1		10
++#define CLKID_MCLK_PREDIV	11
+ 
+ #endif /* __T7_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/axg-clkc.h b/include/dt-bindings/clock/axg-clkc.h
+index 442162822b88..798b92919f60 100644
+--- a/include/dt-bindings/clock/axg-clkc.h
++++ b/include/dt-bindings/clock/axg-clkc.h
+@@ -144,5 +144,10 @@
+ #define CLKID_VDIN_MEAS_SEL			134
+ #define CLKID_VDIN_MEAS_DIV			135
+ #define CLKID_VDIN_MEAS				136
++#define CLKID_FIXED_PREDIV			137
++#define CLKID_SYS_PREDIV			138
++#define CLKID_GP0_PREDIV			139
++#define CLKID_HIFI_PREDIV			140
++#define CLKID_PCIE_PREDIV			141
+ 
+ #endif /* __AXG_CLKC_H */
+diff --git a/include/dt-bindings/clock/g12a-clkc.h b/include/dt-bindings/clock/g12a-clkc.h
+index fd09819da2ec..d2aa3df14149 100644
+--- a/include/dt-bindings/clock/g12a-clkc.h
++++ b/include/dt-bindings/clock/g12a-clkc.h
+@@ -287,5 +287,13 @@
+ #define CLKID_MIPI_ISP_GATE			276
+ #define CLKID_MIPI_ISP_CSI_PHY0			277
+ #define CLKID_MIPI_ISP_CSI_PHY1			278
++#define CLKID_FIXED_PREDIV			279
++#define CLKID_SYS_PREDIV			280
++#define CLKID_GP0_PREDIV			281
++#define CLKID_HIFI_PREDIV			282
++#define CLKID_HDMI_PREDIV			283
++#define CLKID_PCIE_PREDIV			284
++#define CLKID_SYS1_PREDIV			285
++#define CLKID_GP1_PREDIV			286
+ 
+ #endif /* __G12A_CLKC_H */
+diff --git a/include/dt-bindings/clock/gxbb-clkc.h b/include/dt-bindings/clock/gxbb-clkc.h
+index c0ce5e9c4151..e2e1ec60285d 100644
+--- a/include/dt-bindings/clock/gxbb-clkc.h
++++ b/include/dt-bindings/clock/gxbb-clkc.h
+@@ -212,5 +212,9 @@
+ #define CLKID_HDMI_DIV		204
+ #define CLKID_HDMI		205
+ #define CLKID_ACODEC		206
++#define CLKID_FIXED_PREDIV	207
++#define CLKID_HDMI_PREDIV	208
++#define CLKID_SYS_PREDIV	209
++#define CLKID_GP0_PREDIV	210
+ 
+ #endif /* __GXBB_CLKC_H */
+diff --git a/include/dt-bindings/clock/meson8-ddr-clkc.h b/include/dt-bindings/clock/meson8-ddr-clkc.h
+index a8e0fa2987ab..ce97a15c28a9 100644
+--- a/include/dt-bindings/clock/meson8-ddr-clkc.h
++++ b/include/dt-bindings/clock/meson8-ddr-clkc.h
+@@ -2,3 +2,4 @@
+ 
+ #define DDR_CLKID_DDR_PLL_DCO			0
+ #define DDR_CLKID_DDR_PLL			1
++#define DDR_CLKID_DDR_PREDIV			2
+diff --git a/include/dt-bindings/clock/meson8b-clkc.h b/include/dt-bindings/clock/meson8b-clkc.h
+index 385bf243c56c..c4fd127dca1e 100644
+--- a/include/dt-bindings/clock/meson8b-clkc.h
++++ b/include/dt-bindings/clock/meson8b-clkc.h
+@@ -221,5 +221,9 @@
+ #define CLKID_VCLK2_EN		215
+ #define CLKID_VID_PLL_LVDS_EN	216
+ #define CLKID_HDMI_PLL_DCO_IN   217
++#define CLKID_PLL_FIXED_PREDIV	218
++#define CLKID_PLL_SYS_PREDIV	219
++#define CLKID_HDMI_PREDIV	220
++#define CLKID_GP_PREDIV		221
+ 
+ #endif /* __MESON8B_CLKC_H */
+
 -- 
-2.43.0
+2.47.1
+
 
