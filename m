@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913402;
-	b=s2S8/LCTilrCEp+G+55HJJFegaSugJ45moO0grXKpuZRIWBUUJDxKgkZZ9Av1g92S2/m
-	 +uwy12bVMtRaRqEyuezcg1L142rwGmbkP7m0fcWKinLxQLvp82dx65MVz6wdZX3o0kBvo
-	 nWR9XChBj9diy5InJbr5WWUlK10zHl6e02e0xAoofn6IMfeL0h/LxcWhbpLpyB9CJak2o
-	 zT2dV7zRR4HGiPuXCttuQyiNNm513ppE5En38z0UO9BcPyOWudlWdLS5dkx2CvHWSu6YS
-	 6bq32K2ZHpQDY3nbaYdnUNYuhTEO6acNfKIC+Nh4xosFwI237zsQbWKkQIcH19XcUvA==
+	t=1796913427;
+	b=tzDFGnqNQ3dG9C0rOk863p16pu/093PmUkjayN/lYj6Z318oa79Jefjn7YhDk/sRLz1a
+	 9hy/JTGPhk5Yc80fTKyuS9WIAtmIuSGW+xyLREGAC4tOWXNwNUqpZndII4WHqAKX6C1qa
+	 Md0MtevKmRZn0uXPvGelTO2wbj7trUzVYAkCiGB2/jG37bjBKLsoOu6olEq5B2waPf6Zh
+	 GxfZjLLab+WHnNbH+FrDre2FlTCtMcqjitPnymeQuMtspUXPMxf/KBpaN2mJqknkk1jmx
+	 8k2Vzq6gZyGJj/3i+0cewKkTW0D0RSNBB+Dddvpz3tF8r5778ClK+AK5Gzn62L6CK6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913402;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=e/TmKGdgXzyIwWLNnIhYkDQ/zlQ0akUWM0uqpBU0pmg=;
-	b=WWAn+RswN4vKT0wU0+iNYiH9f0PXYbAcKPn3AgAzfyFZaLjs9wtvDbgg6te5BnEEYCDX
-	 PnExofHA1n/y5dBa9AkHqe2KEifCMhSHCgC7mP56ici/BgKv4s/c1z7BRvfmBAXsHoWdD
-	 uOi685KQqct0vA0ziSf5ZbERsfyqU5d0jVOnp9D1rZ2g1mwYibR5b4xfLZAanHJaYbQEF
-	 KbxCxPG1ninLarUAheXcwmcIlDdI3ns2cFOGfYw949x0JdzH0r5VK93MjePpNIRvQa2l5
-	 fbE4bkr1uMJjPq7xb/EFxrBlTg0mKO8kfh8HvYHzlHDJ8ltGLK4GZSJIpmTyDupzYAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913427;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WLLdChBjFfybs/Bi7dj4NIBifyQ+zOfN65NQH17btns=;
+	b=3x8AX+aWtyKKCVOTaHKdwe7WdyhGDn8vpUItQp2DX1oMHljf0KvP68oh4zGnUJYil6NC
+	 lgK6WXAtfjgP4CgWB2DMfIUDWZhrIIwdkgWKQiYnvVUYovNAUX3QXGd7uslTKDVGCVwfR
+	 Ov8b60b107VeWBqZqa94fuQnhDTdSbnUV6n1mLI1+SWofbIHBO8aX6YeCz1kPlT+2NL1x
+	 mOCMOn12bY5/U4yq/KDZTP71UcuBpZUUheH45fYUtdP8Rqj5TrTJqrgoFgFCzmq+MzZ0/
+	 7GB8pG5TeQjR6DFMdTnOwQ70fHCRAZrqTuJfRgn+vqf/JQwrkbW6kzPAJlGG2h4bVEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fBvaCuXg;
-	arc=none smtp.remote-ip=91.218.175.37
-Received: from mta0.migadu.com (out-37.mta0.migadu.com [91.218.175.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BF6606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SK7a6Nev;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46AED606A329;
+	Thu, 10 Dec 2026 14:37:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46AED606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fBvaCuXg
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+CPZlOvAo9BdN3zOuoYAbRtZSemo9SWz4xQRHJ38vNU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796913399; v=1; x=1797518199;
- b=fBvaCuXg5nYF4vKIiX6svMOHBS/Cgd9rFTlEHNuvm/70RFcg89sD8EXyFrB7uYnTz4oiXrKD
- rn18gxqoTs5lvnhgClbLk8tOodYxGhmbRHVlpqb2hiNJ0lpUQ7qPjo2VRmxeTh5+z9oubRrPBsy
- 0fNlfSve2lH0vf7lYRGthiAY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 20f6ac2c8e458857;
-	Thu, 10 Dec 2026 14:36:39 +0000
-X-Mizu-Trace-ID: 20f6ac2c8e458857
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e8e7a7a9-a42d-4d3f-9ff0-bb6977f6e52b@linux.dev>
-Date: Thu, 10 Dec 2026 09:36:36 -0500
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SK7a6Nev
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A6C271476;
+	Thu, 10 Dec 2026 06:37:01 -0800 (PST)
+Received: from [10.2.200.62] (e119884-lin.cambridge.arm.com [10.2.200.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B267C3F632;
+	Thu, 10 Dec 2026 06:37:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796913424; bh=Fp2wbXLh9D+j5va0NaXfEfXBJRQTBef+JUXRN3eY36E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SK7a6NevvvwFmxA3rN4c7nQIKRkOJCWJACsOu+YRzkWjorUTp5du86QHel2s6Vwfn
+	 I7r6W3gnM8a6MhPrA3DWa9tCujEEOlCKcC78279SE8oUBbo0YxO9rZIrf80T4Dy5xR
+	 aiVbjMhR+ceR6cg/t52B5eiTMxChttfjgBoTtykg=
+Message-ID: <885cc411-3e0a-4b93-8ae7-4964b75d1359@arm.com>
+Date: Thu, 10 Dec 2026 14:37:01 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,66 +54,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] s390/vmemmap: Use the generic vmemmap population
-To: Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <20261210055409.21985-1-songmuchun@bytedance.com>
+Subject: Re: [PATCH v2 27/27] media: MAINTAINERS: add Arm Mali-V76 VPU driver
+To: Krzysztof Kozlowski <krzk@kernel.org>, Charvi Mehta <charvi.mehta@arm.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
+ Shobhit Pandey <shobhit.pandey@arm.com>
+References: <20261208175752.2626037-1-charvi.mehta@arm.com>
+ <20261208175752.2626037-28-charvi.mehta@arm.com>
+ <20261210-sweet-remarkable-stingray-bcce54@quoll>
 Content-Language: en-US
-From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-In-Reply-To: <20261210055409.21985-1-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Vincenzo Frascino <vincenzo.frascino@arm.com>
+In-Reply-To: <20261210-sweet-remarkable-stingray-bcce54@quoll>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/10/26 12:54 AM, Muchun Song wrote:
-> Hi,
+On 10/12/2026 08:48, Krzysztof Kozlowski wrote:
+> On Tue, Dec 08, 2026 at 05:57:40PM +0000, Charvi Mehta wrote:
+>> Add maintenance contacts and file patterns for Arm Mali-V76 VPU driver.
+>>
+>> Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
+>> ---
+>>  MAINTAINERS | 10 ++++++++++
+>>  1 file changed, 10 insertions(+)
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index ba4249428e522..194ecf797d568 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -2409,6 +2409,16 @@ F:	Documentation/userspace-api/media/v4l/metafmt-arm-mali-c55.rst
+>>  F:	drivers/media/platform/arm/mali-c55/
+>>  F:	include/uapi/linux/media/arm/mali-c55-config.h
+>>  
+>> +ARM MALI-V76 VPU DRIVER
+>> +M:	Charvi Mehta <charvi.mehta@arm.com>
+>> +M:	Vincenzo Frascino <vincenzo.frascino@arm.com>
 > 
-> Patches 1-3 make the generic early page-table paths honor
-> architecture-specific allocation orders and initialization. Patch 4
-> then converts s390 to the generic vmemmap population path.
+> At least maintainer should ack the nomination, although reviewers co-uld
+> as well as this will be obligation on them to keep reviewing this driver
+> code.
 > 
-> This series is based on mm/mm-new at 74c1390e0574, which includes its
-> prerequisite, "mm: Generalize HVO vmemmap population" [1].
-> 
-> Heiko's HVO series needs to be rebased onto this series before testing.
-> Luiz, could you then retest the boot-time case with:
-> 
-> 	hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
-> 
-> [1] https://lore.kernel.org/all/20261205032627.4745-1-songmuchun@bytedance.com/
 
-I can test it, but I'm busy right now so it may take some days.
+My bad, I got distracted:
 
+Acked-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
+
+>> +R:	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>
+>> +R:	Shobhit Pandey <shobhit.pandey@arm.com>
 > 
-> Thanks,
-> Muchun
+> None of these two addresses ever sent any messages to mailing list, so
+> please confirm you understand obligations coming from reviewer status
+> and the statement of oversight.
 > 
-> Muchun Song (4):
->    mm: make page-table allocation orders generally available
->    mm/sparse-vmemmap: honor page-table allocation orders
->    mm/kasan: honor page-table allocation orders
->    s390/vmemmap: use the generic vmemmap population
+
+We fully understand the obligations, thank you for pointing that out.
+
+> Best regards,
+> Krzysztof
 > 
->   arch/s390/include/asm/pgalloc.h |   7 --
->   arch/s390/include/asm/pgtable.h |  40 +++++++++++
->   arch/s390/mm/vmem.c             | 113 ++++++++++++++------------------
->   include/asm-generic/pgalloc.h   |  11 +---
->   include/linux/pgtable.h         |  24 +++++++
->   mm/kasan/init.c                 |  13 ++--
->   mm/sparse-vmemmap.c             |  18 ++---
->   7 files changed, 134 insertions(+), 92 deletions(-)
-> 
-> 
-> base-commit: 74c1390e0574681adae307a67dbdb867a5ebda47
+
+-- 
+Regards,
+Vincenzo
+
