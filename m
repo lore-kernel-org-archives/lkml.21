@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921825;
-	b=Kt0ODId48XSFAwwNPdGXUMOL/14qpo0XYwUvOv8EzQkV0fjveizN2CtiNrEVpuqtdu+4
-	 StiKNqx3VXE/FGNPPylJ4SUFdFSujOVoPASzbT9ycDPPbaaedrVNEJwraJc3XJ5U1nnmF
-	 lWmQfMeNxnhZDLvCpMN5hXEtj79MrAx3tiDahcsbM9LE6B/68xgtQpXaG47dAqG6dKnUV
-	 VzQwNVrWizLvm72wEN0fdvG2sk45SmzRADBH1Cakzr5uLICzPSv6P/FmNux7E2SmObw2g
-	 FriXGAxzhOK3GarXpSN8Fyyl1qBfDiNIiEUya2zN/8ZY5AzMit08tRSR2u9g5V50mJg==
+	t=1796921847;
+	b=dYBeO3+J+EN4qfsm++FdZkmBZ1HKSQxfxAaQ0O82Mno3wPMABZDy4GrLRcTgVlXcsHdB
+	 A/sshx44gOwXMggQQo45tiX1N5Q2fwPTnE4AJWjJ4vq+8T1Q2u80D8VpHIR+8zHlb+8Ks
+	 mwcISiaLh9OT/RM11yzuAy5xjvUI3E+J/Jx2yDgg7injbt8p6LRRqadZjdlB0HpRnFM4I
+	 GAb/UzozLq2Ts1Fl+lF2LLGtRTEq75CAExuBX3g+zMJLR7eMC1lW3EbhtGZYq5gNMIfPA
+	 /lZF/0FnaIk8hqZpwGcWRjWEF1uE08f8VOd5jrccOSzWAGxyIpAPcFMUI9dyHeNwUsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921825;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DAc5CMSAtroWYTChBq4X5kvuAW/be6XHBXfQD9tW+6U=;
-	b=Ug1NTo2ETGljSQWCaKp3bQgIFAThaM0jOF5yioaNVUJYqg8XsGTfyDHRr4NI3fM7rsyo
-	 rJbFFHsLK+su9mUQSwXpe4aknnqC6dkzUv2taBo2Dk8/DfD7lVZ7FAQx/ZArJ+QoYxOGO
-	 DTDFg7kluLYAPx59XHn6bS35xJTgAI2kC7m3bbcYc/WIBoVyjoFB8YcAHw4sZZNi/cDkd
-	 i6yXb9nAbXkNAuxR1Zlu7eb9V0TeqG/+TuQHtBLGxGc7ZSuodL+sx16NCffSkLz6V+Fti
-	 UtwPCg2SQXlOHO6EXFzt4j+muK9c2y1pE+Hbw1mOTUB06IimYx6znab+TA7owQgD8RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921847;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=oT2CvWqCYzYIFqJrbjuFTCfDSk5pyw8lO2zMoPa+xmI=;
+	b=b2LhYgtHJj0tiyuyKQnRZFuf0Ls9+0r/Z2MCZXNwzfbrFgjvcBmCed8aKwf10C0N+ziX
+	 hwsG6sRCEctnhlOO7ymYozO+5hOUQtVcIoK9evWqXqSnxSBOHVgOLUdNkgllr1dgdA5e4
+	 Wo7Pwr2wqxSolN/NW752w/5bo1fkmax6fbJYWEk+hKF46qXVpeBM+0u/EIIKtdaK++N8j
+	 Jcs+Vpa9fJNJywZ2a3ANEpaZIULcSsEiwA2hShqmuA/YqIc3LKNHPGGedCM/57rgkgZj7
+	 Kc3oU3JJZCrYFGNUNEtv50OJhSJN76X5Pg+e2acuD0nOCSXgqmcjDfYtK7VVGmSafpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUyZexx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686DC606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:57:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUyZexx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9E21F0092B;
-	Thu, 10 Dec 2026 16:57:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921825;
-	bh=DAc5CMSAtroWYTChBq4X5kvuAW/be6XHBXfQD9tW+6U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gkUyZexxR2GLwc0IVzhGMH3ItLxKkeOs/vt1BkWdmlCYEIQ9S3VYAc7spWG+QoXD1
-	 DMrJDLw6AgqnyCx58Hw+JSg0YIa6afIuYbby0wl0wY9FikdxsuTSn7ptov3uuBe3xK
-	 ZEBgSuGzEO+U7/5ifQEcMca4Dcl9GeiBgLSqwczNcSfvHUsgNEReCQDBGgoDNBBYr3
-	 Wr4gEEH0YQIU1Ho6a2Hf9aq9JmXDV7xZbrYGlB6tNEzOvLjnVVGIo4g7aoZ5noMOSz
-	 J1xZ31fNeEKGJ3JEjJgRWmxqzksccaAeWaefi4C+oq/k7Fckjgp/VmANZgcE5/4szE
-	 Om6IeCa8cQG4g==
-Date: Thu, 10 Dec 2026 16:57:03 +0000
-From: Jaegeuk Kim <jaegeuk@kernel.org>
-To: Jan Prusakowski <jprusakowski@google.com>
-Cc: Chao Yu <chao@kernel.org>, Eric Biggers <ebiggers@google.com>,
-	Daeho Jeong <daehojeong@google.com>,
-	Hans Holmberg <hans.holmberg@wdc.com>,
-	Yonggil Song <yonggil.song@samsung.com>,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] f2fs: compress: abort on read error in
- prepare_compress_overwrite()
-Message-ID: <axrZ35-xEdsk8BH_@google.com>
-References: <20261207141258.4085122-1-jprusakowski@google.com>
- <20261207141258.4085122-3-jprusakowski@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E12606A31A;
+	Thu, 10 Dec 2026 16:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jlf4c001Yz1yRt;
+	Fri, 11 Dec 2026 00:56:47 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id F14B140561;
+	Fri, 11 Dec 2026 00:57:18 +0800 (CST)
+Received: from localhost.huawei.com (unknown [10.67.174.243])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgD3LZXt2RprosU8Ag--.18013S3;
+	Fri, 11 Dec 2026 00:57:18 +0800 (CST)
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+To: bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Barry Song <baohua@kernel.org>
+Subject: [PATCH bpf-next v2 1/3] arm64: cacheflush: Avoid migration between ISB and sending IPIs
+Date: Thu, 10 Dec 2026 16:29:57 +0000
+Message-ID: <1cf5a326c24d15fcebd1821878f1cc6b90647df4.1796919881.git.xukuohai@huaweicloud.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796919881.git.xukuohai@huaweicloud.com>
+References: <cover.1796919881.git.xukuohai@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,94 +75,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207141258.4085122-3-jprusakowski@google.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgD3LZXt2RprosU8Ag--.18013S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF4xJr1DXFyUJw4xWr1Dtrb_yoW5AF47pF
+	Z3uws8tr4kWFyIk343JF42qryrZ34kJayfta43t34avw1YvFyjgrn3Kw1xXr1rZrZ5WF45
+	ZanFvr98uFyDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUP2b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
+	A2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
+	Av7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY
+	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
+	v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXw
+	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
+	67AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
+	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUn89
+	N3UUUUU==
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On 12/07, Jan Prusakowski wrote:
-> prepare_compress_overwrite() reads the existing pages of a compressed
-> cluster before they are partially overwritten. If a folio is still not
-> uptodate after the read, the function releases everything and restarts
-> from the beginning.
-> 
-> When the read failed because of a persistent device I/O error (e.g.
-> dm-error in generic/250 and generic/252), every retry fails the same
-> way. Commit 3147ee567dd9 ("f2fs: fix potential deadloop in
-> prepare_compress_overwrite()") bounded this loop with
-> f2fs_handle_page_eio(), so after MAX_RETRY_PAGE_EIO attempts checkpoint
-> is stopped with STOP_CP_REASON_READ_DATA. As a result, a read error in a
-> single data cluster shuts down the whole filesystem instead of failing
-> the write with -EIO.
-> 
-> Return -EIO as soon as a folio is found not uptodate. Keep calling
-> f2fs_handle_page_eio(), so that repeated failures on the same page
-> across calls (e.g. from background writeback) still stop checkpoint as
-> before. Both callers already handle errors: f2fs_write_begin() fails the
-> write, and f2fs_write_cache_pages() stops writeback of the inode and
-> returns the error, leaving the pages dirty.
-> 
-> A folio that disappeared because of truncation (filemap_lock_folio()
-> fails) still restarts via release_and_retry, which is now a separate
-> error path after the success return.
-> 
-> While at it, unlock the folios in cc->rpages before dropping our
-> references to them in both error paths, so that a folio is never
-> touched after its reference is released, and drop the check of ret
-> before the success return, which is always true at that point.
-> 
-> Fixes: 4c8ff7095bef ("f2fs: support data compression")
-> Assisted-by: LLM
-> Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
-> ---
->  fs/f2fs/compress.c | 24 ++++++++++++++----------
->  1 file changed, 14 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-> index ecaabc19a98c..d7839bfd87fe 100644
-> --- a/fs/f2fs/compress.c
-> +++ b/fs/f2fs/compress.c
-> @@ -1287,23 +1287,27 @@ static int prepare_compress_overwrite(struct compress_ctx *cc,
->  
->  		if (!folio_test_uptodate(folio)) {
->  			f2fs_handle_page_eio(sbi, folio->index, DATA);
-> -release_and_retry:
-> -			f2fs_put_rpages(cc);
-> +			ret = -EIO;
-> +			/* folio i has been added to cc->rpages as well */
->  			f2fs_unlock_rpages(cc, i + 1);
-> -			f2fs_destroy_compress_ctx(cc, true);
-> -			goto retry;
-> +			goto put_pages;
+From: Xu Kuohai <xukuohai@huawei.com>
 
-Chao,
-Do we need to do f2fs_handle_page_eio() for DATA here?
+flush_icache_range() ends its cache maintenance with a local ISB in
+caches_clean_inval_pou(), then calls kick_all_cpus_sync() so every
+other CPU refetches the text. The task can migrate between the ISB
+and the IPI broadcast. In this case, the CPU that broadcasts the
+IPIs misses both: the ISB ran on the old CPU, and the IPI skips the
+sender. It can execute stale instructions it fetched before.
 
->  		}
->  	}
->  
-> -	if (likely(!ret)) {
-> -		*fsdata = cc->rpages;
-> -		*pagep = cc->rpages[offset_in_cluster(cc, lblk)];
-> -		return cc->cluster_size;
-> -	}
-> +	*fsdata = cc->rpages;
-> +	*pagep = cc->rpages[offset_in_cluster(cc, lblk)];
-> +	return cc->cluster_size;
->  
-> -unlock_pages:
-> +release_and_retry:
-> +	f2fs_unlock_rpages(cc, i);
->  	f2fs_put_rpages(cc);
-> +	f2fs_destroy_compress_ctx(cc, true);
-> +	goto retry;
-> +
-> +unlock_pages:
->  	f2fs_unlock_rpages(cc, i);
-> +put_pages:
-> +	f2fs_put_rpages(cc);
->  	f2fs_destroy_compress_ctx(cc, true);
->  out:
->  	return ret;
-> -- 
-> 2.56.1.915.g69d5ec7298-goog
-> 
+However, migration between the writing of instructions and calling
+flush_icache_range() is safe. D-cache coherency carries the dirty
+line to the point of unification, and the I-cache invalidation makes
+the new instructions visible to every CPU, so it does not matter if
+the CPU that performs the maintenance differs from the CPU that wrote
+the text.
+
+Disable migration across the ISB and the IPI broadcast.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/bpf/sashiko-outbox-252337@kernel.org/
+Fixes: 3b8c9f1cdfc5 ("arm64: IPI each CPU after invalidating the I-cache for kernel mappings")
+Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
+---
+ arch/arm64/include/asm/cacheflush.h | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm64/include/asm/cacheflush.h b/arch/arm64/include/asm/cacheflush.h
+index 382b4ac3734d..bacbda9e4afc 100644
+--- a/arch/arm64/include/asm/cacheflush.h
++++ b/arch/arm64/include/asm/cacheflush.h
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/kgdb.h>
+ #include <linux/mm.h>
++#include <linux/sched.h>
+ 
+ /*
+  * This flag is used to indicate that the page pointed to by a pte is clean
+@@ -83,6 +84,17 @@ extern void sync_icache_aliases(unsigned long start, unsigned long end);
+ 
+ static inline void flush_icache_range(unsigned long start, unsigned long end)
+ {
++	/*
++	 * Disable migration so the CPU sending the IPIs is the one that
++	 * executes the local ISB. Migration between writing instructions and
++	 * calling flush_icache_range() is safe: D-cache coherency ensures
++	 * the dirty line is cleaned to the PoU, and the I-cache invalidation
++	 * makes the new instructions visible to all CPUs, so it does not
++	 * matter if the CPU that performs the maintenance differs from the
++	 * CPU that wrote the text.
++	 */
++	migrate_disable();
++
+ 	caches_clean_inval_pou(start, end);
+ 
+ 	/*
+@@ -97,12 +109,12 @@ static inline void flush_icache_range(unsigned long start, unsigned long end)
+ 	 * just means that KGDB will elide the maintenance altogether! As it
+ 	 * turns out, KGDB uses IPIs to round-up the secondary CPUs during
+ 	 * the patching operation, so we don't need extra IPIs here anyway.
+-	 * In which case, add a KGDB-specific bodge and return early.
++	 * In which case, skip the extra IPIs.
+ 	 */
+-	if (in_dbg_master())
+-		return;
++	if (!in_dbg_master())
++		kick_all_cpus_sync();
+ 
+-	kick_all_cpus_sync();
++	migrate_enable();
+ }
+ #define flush_icache_range flush_icache_range
+ 
+-- 
+2.43.0
+
