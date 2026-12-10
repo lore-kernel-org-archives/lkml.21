@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796892262;
-	b=Lg6YV/evL7lWGEeIcl01LoWxxjdfIdm65wqG5x5QAAEtqx1r9xHyJCT9lnUESpx1LzLG
-	 dLWy4D82/ql8GXpo+3+4c7FHcnUeMEJZH/j303K47DvoJlXnhaAPa6J8Te0AwCzLu6w8N
-	 7zc8RDZ7OaKB2OlcpwZ4UMN8Msy36MUWwPZHjjDLtO2GSt8ak4LP9UMma3zpq7jEI72Nd
-	 knw4z2N3M1RxjnL5rTYoq/T6xXhIybteDWT+/poNzL0qTLfr81FnetfaXF+3nx4OA9gPN
-	 +HZVOEOH39XpwrXK7WBeXknrvn63rvgTXItTZ3qOnhEzVnlofC7AlRWOghPGT46AlHA==
+	b=cyYSHsV5q3mXfI/OfT+fC/1QcBVF8JlJQ2/dh1Syi4iNgpAHOzw9OB57GdbHqn/gUaR8
+	 pUPEWbR1xmtNWo2Ko3ONUhoZuAFPYPMgR1H5iqIsvmnXqy8j2Yavg/ReCljHqMvpyYeEc
+	 thsTqCBKnhxGaI7EbWRs4ZG2s+AP6t8S8B9WJS1AssCw3+W0vsIvUR8RKFrMWSzdaeoGF
+	 OG9O4JwApPSPW6JFV+tquCtk9fhqScrDu81R60aYdo+TPxAs7k4Tr6nro53Aw0+YQM1CM
+	 ZFCyC8r0NuMqMfwXPPnO+5CkNk1C2q0VB673udGWZUs8PhRRpps+zd/F7lO9DbuyXZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796892262;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nNjQBL7Fp5kqSnITyysCT80BlDzg2eVlp/EGx9JYHYY=;
-	b=TZf+vJ2leWb4YJJnfYvkgrqTil5PkWyVbvBM3isYDEBXGi82dLxuTdAxsHwinByVXtIx
-	 j3RNlXFhzpOAnWQ/wBT26v6dIGYPlJGozeRG4BLnwEUXqzxECj1CZKFVnRShkVuZlqnQ0
-	 hSLExBfBfbZyhH34uFhv76/fhYrcXP60vljZ9k80OmHkpKP65SskXS3aboLSHv53qiwDY
-	 NAAjB35FJ0qp87dwR6Rlkibmc3aHbbocow2Z7YsOLRcGhjlywjnBS8L1Foe/qmc2AtHPj
-	 YEqBoONmNAg5C5m61XouEZqKPgbvLIECtKOFLySDyMEwGz0RiSwWUzPBNJldVcPa9Tw==
+	bh=hwAHNi5xdqUlxBzl9ecIojdo70qkshzqw0jU4yxaseQ=;
+	b=KSG0SVuo8d75xvDEsmg+5Oh57/gBxXMtAuWC2LYD3APOxEA4eZGeTunyI0dYzERrzEAe
+	 gK6SfDNDQuTC1pyQYZDwALChaHsJmzTeq0tqrNl2BHnPP8KjP2rJgnPlhNfmf3+G2cqS7
+	 Qu8Cwq0d8+3IrNqGuNRT1Ddsr4kgb63HyhQm0y0RbaBXgu4PBxTVeWP+G/nS8chg0dZlH
+	 o8EYs5q0UJegLDBc7XSBPuRmNXCPylxFfJaIJUFkjHbbxvgQgK1Z/eDMtRAaqz7nPQelr
+	 SeqW8SYxQabjP4xf/vjZykCfRQfDKNv6icICru3eU8Nr9aJerAW5AJfE7AW2NQJXcTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFB18sCM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JObFokhc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF25606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28A5606A335;
 	Thu, 10 Dec 2026 08:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFB18sCM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JObFokhc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796892262;
-	b=gtEKhCfSij9w9D2cuQ1ByZ7uhggOPGWjq/cTF5g0pZZNC9+LtAlvXgKCgZ0I7vclURN3
-	 Zjme45mWGUCV1m7Te+1Suf3NshI6TnLa/cHf7HksRNdQwvYMdGBtKiz3rW0Byc7B+ggSM
-	 nkOH1km2zPyMcNwNkWhJSnWUF5MpOMkpYAhDyluZ4RBd6sAIkdP1ckMwovp3ltVHSsxV9
-	 VaJc/vwTdpTMN50PK5HgxkofR51oF6hd1B7lahKZyBTHos/psiSqFVVd26thCtFNIZ740
-	 1iMoucx/FMPrcE8NyM6WXoBGvy8rPEPGvEqO49Gh5jxKKCK8mgJtAtLJNA9aHJ0Rfag==
+	b=UVFo+Osp9dQKk9682aSg4N7jbJUknHGu2GWHV4dxlU/wmrulEOOd+GSETF74EtxlmRvY
+	 Fz9ENXTI1XeBDqvJrqQNxwHfSQfNHKrJwPxqmTTNz4Pznv6c3vjqKJdWvXAeVlmHVEi8h
+	 H0GPpJqElxS14aYQEixdLrtV3kAXbI/m2wzQUp3Yx3CiRv6oCLxCYxAUQ9QBhpw5FdCNG
+	 VEqPvOf0Jd5xa4AnTnTMH9/PXE6/oDETc4SqBLlbjoyVg25TbkW8sYG/z6E0qcA3cT+SB
+	 tidq4Mq4nx5qqNkjoCHbfmfIVYdhmCNItnCyioRZenNVTtEhSjRpRhXVG3ALWrx22WA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796892262;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nNjQBL7Fp5kqSnITyysCT80BlDzg2eVlp/EGx9JYHYY=;
-	b=PlsClL0dumaTFdks649DGZyvixPGSVN+1XcfU22FaWxSqmSm2zkgh17zQMwM+H0pLIGZ
-	 8oziLW8n7thUdL1I8unlzHEsqL3sQhL72B1ASJQicMtaThGevp8xJ9S0vcF06xgaJu9Is
-	 hXYn3IxTEESW4OfQXVOUcdZKJgBTmSxe4PqUiZ9OT/zwc26RBXob0H9w99Zwi0DOec9dz
-	 QHL/CRl37aHvYJCERhDxEGJRb62++ea+nE6Hy8gOrUPAcBup/wCqXDg1Af6I7M7rGqc9g
-	 uF7se8lgvgzY7EgZoaEu5bca3zzY20tQZPbK7fxJfn+awqKnx0TRgQ/b+p0MUQPI4Og==
+	bh=hwAHNi5xdqUlxBzl9ecIojdo70qkshzqw0jU4yxaseQ=;
+	b=r3wDaKPOA+BP9JIQkLS/uJDhv3Jv+RiWPS05hhjrkNtehNs863ciWCiDfuiYLdlBSgqx
+	 5PDC1HKmFtBll3A6l1BuYB9SjO4vJqRxdUO33q0zLMerDE+YBy8FIo51YkWyW27p27q3H
+	 rXcA8ayQKp/Qm0naeqRR2emfzqZNNXTJm/ONjYYAQRmiBMWOsuXvImD+1PKpi4cDOi3kz
+	 AbWKMEt+UTqLmJJ9Nmp1nMqTiV1MbYnvRH5dQO6Ht7LQq9NlESLqGr1HiubvGtWWzULHZ
+	 UoddX8mu4Rkwx/M6r+YvXrob1AF6QyZiEsiwRU+E+KSAQBCPXm/J3Mtc9OZVOu/ACbA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F7EB1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id B6B2E1F00A10;
 	Thu, 10 Dec 2026 08:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796892262;
-	bh=nNjQBL7Fp5kqSnITyysCT80BlDzg2eVlp/EGx9JYHYY=;
+	bh=hwAHNi5xdqUlxBzl9ecIojdo70qkshzqw0jU4yxaseQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cFB18sCMt34SpHL2y4auTNbdlP8KKi6UKVRE01rhitXAXmyx957lWSEnzOOz2X1C0
-	 0jCGRkUVh+jrFzQXRjlueRcXzXekiwzp5oV5sqPTWjPd2hjSOL+nz+2FtMNwDyVzfx
-	 Ra3NlFWALw6FLCTgcGtmVQmuzrulwsOEzGo6ukGgqcrc2o9jMhK37/ZXZJEHynBDE1
-	 y/Q4N2ML6xLI5rof7G1qwmOyBR3PzM5jEWg+7CudNVrbZLY0GzD8EZw7FJHkelH1zX
-	 LW5a+R4IMaRAk4BytwoapN0qQoscXe/sivmGi2I4wWimTNuD1y25AXeJuksY93OOGI
-	 Xakcikf6+YH0w==
+	b=JObFokhcCyYFFro6Y3fXyDaEHdB0Tu7r4gOf6+T1VpEdX8isIOzOdb2HWsa3MZjEV
+	 zhoA4BlAe6+GHyCNgeme8HoVnRnAPC79Lvrdx29nNFgqA+bx9DOQAMRyFG4MmKooRx
+	 KqxKAZkAXxVvI/byRNSt2xO55GC8P9NnqQLQ2wvGdo3OHMeuur/19uEkLyGf3DXkeU
+	 PmjjABqeoJ1qT0Q4bOMpA4Av45OsGryBNKI1XqSnzs632RZgnE2aVWpNm4pyE5DgJT
+	 X2CN6VYyFUtB75/+uVhOyO5jGwPArz9znwT4tyCCZkBDBYIPO9M0/JGisULmH0omlc
+	 Q3GxM2CyAb9Sw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DCDB351EBB;
-	Thu, 10 Dec 2026 08:44:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4078351EC3;
+	Thu, 10 Dec 2026 08:44:21 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 10 Dec 2026 03:44:21 -0500
-Subject: [PATCH wireless-next 2/5] wifi: mt76: mt792x: cancel the coredump
- work on USB disconnect
+Date: Thu, 10 Dec 2026 03:44:23 -0500
+Subject: [PATCH wireless-next 4/5] wifi: mt76: mt792x: disable the USB
+ reset work before the device is freed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-disp-8f62f040-v1-2-787a36f1a1dc@proton.me>
+Message-Id: <20261210-b4-disp-8f62f040-v1-4-787a36f1a1dc@proton.me>
 References: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
 In-Reply-To: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
 To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
@@ -101,11 +101,11 @@ Cc: Hao Zhang <hao.zhang@mediatek.com>,
  Devin Wittmayer <lucid_duck@justthetip.ca>, 
  Quan Zhou <quan.zhou@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796892259; l=3033;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796892259; l=3288;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=+5Ljp3plSypRmVb4rBuch7JyofwvcJ+pQDR/IlkAyuI=;
- b=Don58Qjl2JCCWHG2g/pB/dz3c5kzyv5aYITU/iTrWnXVzCp08PvoSubj1pFkeOrwF3sBoHZXd
- 4o5fQkdlEpbAAxgWMxdOngJxf2Rqw+F8K3J+uNLhqH6+Irr1b6GTcuQ
+ bh=7kXZsYXSN/xw/NQoQpfgF/4fsCXjz+gmLWJfAYwbu5g=;
+ b=rKh3WkRy6TPMEMvccfeENvQO6xnIT/QyeOKiP8B2Ck2mTYSVScqrPTVSFXYTsUGsCdkvAJVs7
+ /EVOjESDR7IAAVBzm2bOGh3A6Dyc2XfUqgpUkoSthu6Ser0N8iIGoTU
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -116,65 +116,76 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-A coredump event queues coredump.work. The work queues itself again
-while events keep arriving. mt7921e and mt7921s cancel it on removal.
-USB does not. When the driver is unbound during a coredump,
-mt76_free_device() frees the device while the work's timer is still
-pending:
+mt792xu_reset_work_cleanup() cancels usb_reset_work, but a control
+request that fails later queues it again through the ctrl_timeout hook.
+mt792xu_disconnect() still sends control requests after that call: in
+mt76_unregister_device() and in the WFSYS reset that mt792xu_cleanup()
+runs. If the work has not run by the time mt76_free_device() returns,
+it runs on a freed device.
 
-  BUG: KASAN: use-after-free in __run_timers+0x823/0x880
-  workqueue: cannot queue mt7921_coredump_work [mt7921_common] on wq mt76
+Disable the work instead of canceling it. No caller needs a USB reset
+after mt792xu_reset_work_cleanup() runs: the two probe error paths and
+mt792xu_disconnect() are tearing the device down. Print the "queueing
+device reset" line only when the work was queued.
 
-In mt792xu_disconnect(), after the RX path is stopped, cancel the work
-and free the queued events, which leak today. The work ends by calling
-mt792x_reset(), which queues reset_work. reset_work is already disabled
-at the top of mt792xu_disconnect(), so that call queues nothing.
+The work normally runs at once. The use-after-free was seen only with
+a delay added to the work.
 
-Fixes: 0d2afe09fad5 ("mt76: mt7921: add mt7921u driver")
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Fixes: e137e5fd245c ("wifi: mt76: mt792x: stop USB register access after bus hang")
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
 Notes:
-    Tests 3, 4 and 9 in the cover letter. Test 4 (about 50 coredump events
-    in 1 s, then unbind) gives the splat above without the series and none
-    with it. So does test 9 (fw assert, then unbind). Test 3 (the same
-    events as test 4, then unplug) gives no splat without the series: the
-    unplug spends about 2 s in the wait for UDMA idle in mt792xu_cleanup(),
-    and AFAICT the work's timer expires during that wait. With the wait
-    gone (5/5 alone), test 3 gives this UAF: see the note under 5/5.
-    Without the series, tests 4 and 9 also leave pages in an rx page pool.
-    60 s after the unbind, page_pool_release_retry() reports 52 or 53 pages
-    in flight in test 4 and 261 to 263 in test 9. That happened in 24 of 24
-    runs without the series (12 per test). With only 1/5 applied, it
-    happened in 4 of 4 runs; with 1/5 and 2/5, in 0 of 4; with 1/5 to 4/5,
-    in 0 of 24. In the 24 runs without the series, the pages in flight
-    equal the number of coredump events that the driver queued, counted
-    with a kprobe on mt76_connac_mcu_coredump_event(). Test 4: 52 in 9
-    runs, 53 in 3. Test 9: 261 in 5 runs, 262 in 4, 263 in 3. The pages
-    belong to the event skbs left on coredump.msg_list, which the USB
-    teardown does not free.
+    Test 12 in the cover letter. The test delays the work with a 3 s
+    msleep() (test only) before mt792xu_reset_work() first reads the device
+    structure. Right before an unbind, the model stops answering the UHW
+    requests (mt792xu_uhw_rr(), mt792xu_uhw_wr()). The WFSYS reset in the
+    teardown sends the first such request. On wireless-next this gives
+    "BUG: KASAN: use-after-free in mt792xu_reset_work+0xdd/0xf0". With 1/5
+    to 4/5 and the same delay, the work does not run (kprobe on the work:
+    0 hits, 1 without the series), there is no splat, and the log has
+    "marking bus hung" without the "queueing device reset" line. One run
+    each.
+    A chip reset that is still running can also queue the work, from
+    mt792xu_reset_on_bus_error(). 1/5 waits for that reset before
+    mt792xu_reset_work_cleanup() runs. 1/5 also rejects later resets, so
+    that path does not need this patch.
 ---
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 72c910973e91..d1979c461d43 100644
+index d1979c461d43..46d04f22428a 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -533,6 +533,13 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- 	if (!is_connac2(&dev->mt76))
- 		mt792x_reset_vif_work_cancel(dev);
- 	mt792xu_cleanup(dev);
-+
-+	/* The RX path is stopped, so no coredump event can queue the work
-+	 * again.
-+	 */
-+	cancel_delayed_work_sync(&dev->coredump.work);
-+	skb_queue_purge(&dev->coredump.msg_list);
-+
- 	set_bit(MT76_REMOVED, &dev->mphy.state);
+@@ -36,13 +36,12 @@ static void mt792xu_reset_work(struct work_struct *work)
  
- 	usb_set_intfdata(usb_intf, NULL);
+ static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
+ {
+-	if (!atomic_xchg(&dev->usb_reset_pending, 1)) {
++	/* schedule_work() fails once the teardown has disabled the work */
++	if (!atomic_xchg(&dev->usb_reset_pending, 1) &&
++	    schedule_work(&dev->usb_reset_work))
+ 		dev_warn(dev->mt76.dev,
+ 			 "USB transport access failed (%d), queueing device reset\n",
+ 			 err);
+-
+-		schedule_work(&dev->usb_reset_work);
+-	}
+ }
+ 
+ static u32 mt792xu_bus_hung_rr(struct mt76_dev *mdev, u32 offset)
+@@ -108,7 +107,10 @@ EXPORT_SYMBOL_GPL(mt792xu_reset_work_init);
+ 
+ void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
+ {
+-	cancel_work_sync(&dev->usb_reset_work);
++	/* Every caller is tearing the device down. A control request that
++	 * fails from here on must not queue the work again.
++	 */
++	disable_work_sync(&dev->usb_reset_work);
+ 	atomic_set(&dev->usb_reset_pending, 0);
+ }
+ EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
 
 -- 
 2.56.1
