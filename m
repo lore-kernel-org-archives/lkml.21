@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910458;
-	b=AW0jd1yvy+E0iR6FeHLJ7xKN7iUMXN9LHjl5iqL5YPR6fw6D7v/sLF3B/MUH3c3TdHeD
-	 rPcCnky996Ieo6/Y8IeMJlgUJIp6w2GnEbiQPbjJcU1oZmw1+CGkPsDLBvjq0aOpF+u1h
-	 tt7ql2puYbi03i0vslKKCWqWuhcNfDapXv9OPfe/xUo0WlUXhlp1HVcariR0LxC7oJPXr
-	 d+oYmuZS7mWoF13AbircR8uCXTtpVY/C/VJJM4L0U/SNE2qP9jXp6UQ2sdXUvjDrRFxBH
-	 /wHrNq09jsXWOyLwvoiife8UASKcN2D/JxBmszrO/gnqIfsRaKzUmruBTSb6fQ6Da/g==
+	t=1796910465;
+	b=bHDYfeb0RoBgOca+Edjvih2FNKOluRGLaN3KG4fWQYarEq5gT8NIAOa6gxjHk8cFYDBB
+	 IaiPXP+qpjOXnIIqkwAx1O7znf6xqg+NY8SNOGMugakYvo72cZroo+TdHXACL3/eliKZl
+	 APZeuz/qTTnHeZlYPeIy8xkJ6rkUHKBbTv1CVIiyBuO4Db/a9CmtrlUaSCE3BMh1oHCbv
+	 /lkWZlInhHmLF+Wk9J4maiD04POcQ3zKc/wMD77xXB/igehjeRZSOIKdAR6f0J3bC9m5O
+	 3/bOE0ZII1d345t0ivicV3OVsvflFSHqvLBSZqLauBY/lAnCjclsIybwCxNfAL2FoaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DvFCafVxvwYX2fJN5S1RlTHMUwd+EHqG0n0pFiNNv5A=;
-	b=EVOha05AgSO2kMWO2m6HIdDWHURX319zZhQy0rpmca+ZOLSHUMtP+Rii9ntZG4zcx3wK
-	 sIUck8FFsLUlw9+bvgic7cuYpq/u+jpgfcuvH7q2whLiPbfS+Zkm50DZpv7H2SzF2oqI4
-	 dQPZI16I7yOylk/QrIIQYjZSbHios2EZ6LZ+TVH04KLuhYOyUU5sZd+C9hZm8oNN4c7c/
-	 dEIZZth0h7XIYZQwgdY4a/+Cvh6SSlPg7BVrjm45R5X4feFVLlgeIK5N0TOvhsOxxwIFI
-	 4akX3Kq0KwDBdfmpEV2gOlNhMZhgIg/ZVf7yZWLVkZ36BRyxr+3q6LSYm3yaGedrn6A==
+	bh=FSo/3hNXJOCQC9gIkG87C6YigWr2pM7WBirZqE1MCKo=;
+	b=iu4mNpb4DDvlhT7z0xx2GADV1LsI2P4lfe+ddh63AZ1932hh4gPeWkE0JzJPLMtcgY6D
+	 GCHudfye57NSBQTafMniM6UasZVPWWMcGBaJkoL+m8hsffIoUYwx6ggwnM+nR/rWpXu6V
+	 NUZimvE9QVtQUImXEnzftR8HcrRmbODPQ46pRTrxqW/n1sXtFynr1S5IGIxZWb4xHpM1r
+	 WDBrnX0UnezQguKH+iOuWFPycwAkFiTK98RooJQ4TTp3aZJxfqbPapLphuLiRdVCfL6yg
+	 dWOpo68+eYIx8Hm+TWr5CdjngkEMJTIhmrrO+FBpBZB4NH9zuH9LEWrQ7qOvb6f1TEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEmL9yG0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzoMUH6A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA585606A31D;
-	Thu, 10 Dec 2026 13:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0C9606A31D;
+	Thu, 10 Dec 2026 13:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEmL9yG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7F21F00A13;
-	Thu, 10 Dec 2026 13:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzoMUH6A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285901F00A07;
+	Thu, 10 Dec 2026 13:47:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910458;
-	bh=DvFCafVxvwYX2fJN5S1RlTHMUwd+EHqG0n0pFiNNv5A=;
+	s=k20260515; t=1796910465;
+	bh=FSo/3hNXJOCQC9gIkG87C6YigWr2pM7WBirZqE1MCKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DEmL9yG0O0is7q1/kAa9eGaeAvmnarS7316/cauVY7JrLoLrUwql5t24RP+SXAVsD
-	 XarsaUyBSwOMTqe22J62EeSpR4Vbm4fiSGK5z9II17WngFKPtz14/tlBNyR7iEnRAP
-	 zObHFMffcIj57076b3xVizspCO9s5Skonqn7xVFJCF8Gh2NeRnZryauKvWjeUD2Y4t
-	 GRx+mo3x6fa1LHSN1qWeQvveAzHBKE5EbV+gJQbtSMIPfBPaGVYrP16udjCJFz5G0f
-	 89gHDnJA8o/EaIiQ8PzZTRJPAE0eIfTyn9kWQSxWaX0jCVlbC47QaDg3e0BJz18KnN
-	 +Kne4PZ4BzhFQ==
+	b=JzoMUH6A8yTyXrY8EALBuajrtWB2A43YwL7V8h0nHyHEEvKnb8/D0+95pu8ERTiJF
+	 oxgpDlU8mvz85qyxwsvGpzB93nlmLVJxZpHD/2NEdegZKSyCmdLFj94YNRjZT9ErJV
+	 xQONgWHlT+onqRqfU5W/V1+oSE+hVwNa+HfbcvY2T8BpzjGCq5Mk36MB5g1uIOiT3Q
+	 DL6S0kAjtMMK+LZ+Xb9FLd8HSUT3USQmsL1iFjECMqQ8PkqON9dSFgQwqt/xF4WtYm
+	 5tHdZ3cHJhoWynNQARWc0wILgWeFQ2MKa6lJBjCY0SSmfG/NnYPZoAZT7nUjn+s3r9
+	 ZNAbm5rmE8qgg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Srinivas Kandagatla <srini@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Freeman Liu <freeman.liu@spreadtrum.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
 	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH v2 2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
-Date: Thu, 10 Dec 2026 13:46:22 +0000
-Message-ID: <20261210134717.2443039-3-lee@kernel.org>
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 3/9] nvmem: sprd: Avoid out-of-bounds read on partial writes in sprd_efuse_raw_prog()
+Date: Thu, 10 Dec 2026 13:46:23 +0000
+Message-ID: <20261210134717.2443039-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
 References: <20261210134717.2443039-1-lee@kernel.org>
@@ -65,46 +66,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sysfs_kf_bin_read() skips its pos >= size check when the binary
-attribute has i_size == 0.  For a zero-length NVMEM cell, a userspace
-read with a non-zero offset therefore reaches nvmem_cell_attr_read(),
-where cell_sz - pos underflows as unsigned int, causing memcpy() to
-dereference ZERO_SIZE_PTR + pos.
+sprd_efuse_write() allows partial-block writes smaller than
+SPRD_EFUSE_BLOCK_WIDTH (4 bytes) because the device registers with
+word_size and stride set to 1.  Passing val directly to
+sprd_efuse_raw_prog() as u32 * and dereferencing *data performs a 4-byte
+out-of-bounds heap read past short buffers and burns slab contents into
+hardware eFuses, while writes larger than 4 bytes are silently
+truncated.
 
-Check whether pos is negative or at least cell_sz before computing
-read_len and copying into buf, returning 0 bytes when out of range.
+Validate that bytes is in [1, SPRD_EFUSE_BLOCK_WIDTH], copy bytes into a
+zero-initialised __le32 local variable, and pass the converted u32 value
+to sprd_efuse_raw_prog() by value.
 
-Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
-Closes: https://sashiko.dev/#/bug/linux-d9f2bf28-bfff-430b-88b3-f5d6e0263229
+Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
+Closes: https://sashiko.dev/#/bug/linux-7e0bb49f-4129-4a8d-a023-a0dbab6773f6
 Cc: stable@vger.kernel.org
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Reviewed-by tag from Bartosz Golaszewski
- drivers/nvmem/core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ - Collect Reviewed-by tag from Baolin Wang
+ drivers/nvmem/sprd-efuse.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 1b09f5ee27ca..b68217c79700 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -385,8 +385,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- 		goto destroy_cell;
- 	}
+diff --git a/drivers/nvmem/sprd-efuse.c b/drivers/nvmem/sprd-efuse.c
+index c4d242326808..7eebbcaf2527 100644
+--- a/drivers/nvmem/sprd-efuse.c
++++ b/drivers/nvmem/sprd-efuse.c
+@@ -193,7 +193,7 @@ static void sprd_efuse_set_prog_en(struct sprd_efuse *efuse, bool en)
+ }
  
--	read_len = min_t(unsigned int, cell_sz - pos, count);
--	memcpy(buf, content + pos, read_len);
-+	if (pos < 0 || pos >= cell_sz) {
-+		read_len = 0;
-+	} else {
-+		read_len = min_t(size_t, cell_sz - pos, count);
-+		memcpy(buf, content + pos, read_len);
-+	}
- 	kfree(content);
+ static int sprd_efuse_raw_prog(struct sprd_efuse *efuse, u32 blk, bool doub,
+-			       bool lock, u32 *data)
++			       bool lock, u32 data)
+ {
+ 	u32 status;
+ 	int ret = 0;
+@@ -221,7 +221,7 @@ static int sprd_efuse_raw_prog(struct sprd_efuse *efuse, u32 blk, bool doub,
+ 	if (lock)
+ 		sprd_efuse_set_auto_check(efuse, true);
  
- destroy_cell:
+-	writel(*data, efuse->base + SPRD_EFUSE_MEM(blk));
++	writel(data, efuse->base + SPRD_EFUSE_MEM(blk));
+ 
+ 	/* Disable auto-check and data double after programming */
+ 	if (lock)
+@@ -336,9 +336,15 @@ static int sprd_efuse_write(void *context, u32 offset, void *val, size_t bytes)
+ {
+ 	struct sprd_efuse *efuse = context;
+ 	bool blk_double = efuse->data->blk_double;
++	__le32 data = 0;
+ 	bool lock;
+ 	int ret;
+ 
++	if (!bytes || bytes > SPRD_EFUSE_BLOCK_WIDTH)
++		return -EINVAL;
++
++	memcpy(&data, val, bytes);
++
+ 	ret = sprd_efuse_lock(efuse);
+ 	if (ret)
+ 		return ret;
+@@ -360,7 +366,8 @@ static int sprd_efuse_write(void *context, u32 offset, void *val, size_t bytes)
+ 	else
+ 		lock = true;
+ 
+-	ret = sprd_efuse_raw_prog(efuse, offset, blk_double, lock, val);
++	ret = sprd_efuse_raw_prog(efuse, offset, blk_double, lock,
++				  le32_to_cpu(data));
+ 
+ 	clk_disable_unprepare(efuse->clk);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
