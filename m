@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889115;
-	b=sQtSOorXJOxqDd4vro/CXNuTyuwF6pP6/lj3PIREmFAsLZri8XNfQYX6q0XB/PXBzG6f
-	 04Em/UHFm7CwJafpKF9RyAvBbfCEGBI5NDohO5XZUxvFuHpvr6UZfB0UUeE7CGFSfLGFF
-	 bEtXzEuKpTCPm4P8XKmK6QcJnBbfrpJsHAwixVsyVO9x+nmcQcS1/97v5tQCe68JiEeqc
-	 ZOP7T1tzgMNPU5LT34jNZukI0f/Nh1YBXvTThQete/ftf5vTf6CaHqE0F4Np9xaqsAd1a
-	 BKbCwNtpfsejgRcWCeCraYpuJNRIQJadxTioLrZrW1q/dapfg0tfb91lpFjGEIi4c3g==
+	t=1796889124;
+	b=gXoTP7C6yBXKP8h8wJKgrlbZx10su8RszuiJcENRkGWk8oHLDKCCFUr2hlKktOzE5Cyi
+	 gv34lX2qE95leIFME85kulgCSKKNxyOzJSjGiFq19ElsTnCilTmTgCQqo7U2V0FHs5489
+	 7vFEfF5hrD3dxdqGhetT12ODyi0IiZZJAjJP5HBMer+71ZnuYoBXhZvmUoaNZOgE0gEmW
+	 Rub81EelO2Jz2yS3fT57Ncmgb3tfFeeqGhEdOsFfxHn9cwKDK3sKsT7KnYs4WCpv9Yzbs
+	 OS+CXAPsCRIla4bhYkxCQgeB+25z3LMCzy4Iu9j4EkiqKGGbsM2Sxyx4PdddSvruLZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889115;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gSm6vxH8yqktGnqY891/ZRSgFn+QYkb4yyRVssWbaEg=;
-	b=5E1ZeAJxVE80sZPssbVS6AfPf1YD3HrEmPoG7uXhOyGm60YNZnE6YIF18ezp0cL74jai
-	 Z3nXp96lr4qghXY6l1uP1AZvfbMjtMmsUzN0yWKTfkBuQ2EHS1Zve9Ccoo2IImeRN+pAe
-	 xDdgNXNa4lfg1C9NiYakE8B4ZCXJDfPfb1gYBNi1HSIhl7C34sktiwtdJTV1WNNJQEqUT
-	 EPJmfHJnKlMEl+BvHDp5GjjoivOPEszfDrHCPFXJT3WrLWABRdun8IoccIpxOqRUDldNw
-	 NZPWxjDNvfxO042577AYtnlH+2Z/XsLirFvCaAx/rrgRUAOfC+qlEZdI6XHhuhgdCJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889124;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=qNo4e9dVsFAr5lF0mYsUU++/DpMWbBGQt7xs0GEvxIs=;
+	b=L1BNkzUWoN0odMLHEcnkUrlGBhS7OOfjjgX8ZcO5zcewF2NY12vWt3dmMz1Kbb3mZVq3
+	 cxj24vjg2Url8Bvf9Alr1LcNbYBUIQ8aya/B79viYP/jpILlFlxsCrX11HV/TN/New9tK
+	 Ig8RIV8ngVaOCX3yxmCxF92xZt7GUseI1TIAfAhq7xKGjXhJXrKs5G0noVZF0qiXT1eL1
+	 uSrp5ZPBSyLa8AlKZv9egnhSICjPCVUhEPhpu/Iipl/sld820MA9iDx9FacjvsRy/AZLr
+	 r8Zsxb5/phoQzkbYz5oq3uh8UFPor254ExpjnHXnyLTBYP437yZSleFY19rvlrdUMJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+twOjje;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=T0xrs0VY;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ixOfp7Mc;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12AE2606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC465606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC465606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+twOjje
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B137F1F0092B;
-	Thu, 10 Dec 2026 07:51:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889114;
-	bh=gSm6vxH8yqktGnqY891/ZRSgFn+QYkb4yyRVssWbaEg=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=Y+twOjje5N5tZFBdPjugcDXx5noWGhurAj8hC9HmpqAWBXs6RbAXiJK7OIoIKZnDR
-	 aVU9rkl6JrlI2PL/2OnMyACr0zfVB76XJ9pCSQyFUF3HYmMdXQmfc7l5AWA6bIQveG
-	 20Y1ik+trtbzfp6AZ5xWHYqaejgfDvlzudPnakxNGOTK7ROcUQniLalsxvEKxzWkqD
-	 bGShYfS/qDz0tZYFZo+APzNIXgMHuSiwSe9zrnJpf78mRYJpZ7yqh7p3muv7DDBvJ0
-	 g47uKtxvIQEzLMuwjQ3noeUiv39Rj1Ei5opSJ7M1FlXYZKdC1sYmar74fYtHYgXPKL
-	 g1FKZHRP9R6PA==
-Message-ID: <329fb8ad-27c4-46b8-9f77-f8357bd66e8b@kernel.org>
-Date: Thu, 10 Dec 2026 15:51:52 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=T0xrs0VY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ixOfp7Mc
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 3287B7A028A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:52:03 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 02:52:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796889120;
+	 x=1796975520; bh=qNo4e9dVsFAr5lF0mYsUU++/DpMWbBGQt7xs0GEvxIs=; b=
+	T0xrs0VYja1jlrizNyH9ADiLe6PswIiQD1qEZjDilXuYoh+Sga2mVqKaxTINGCRn
+	GGf0Bga2jXHpS8t2/g31eXA8NoeagAyDd7WStdLfJiMAP2SRUzMHyOcdXvGegd8k
+	uA2aOM0MS/ZPXieqrBRwx/1voftTz5rjAJxeOmo1bsKiPigJCGb79/i+Rb2eUd0h
+	9UTgDnlgEiGkAL4iF/so0LhGhzzcIq9caKtOCwO4EQpHPvZL1rPsBwPOsQhyGZMA
+	f0fHs4DJS0e7zA1T+yGPxZQEs8srNQcdfly1G26PHTaKEFxBuMi30PupiaEDH0Yf
+	u9nhZ7sMlAGTi+P6f9C0XQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796889120; x=
+	1796975520; bh=qNo4e9dVsFAr5lF0mYsUU++/DpMWbBGQt7xs0GEvxIs=; b=i
+	xOfp7Mcq6y4oEEXulm6giTHt9OYqVZmp94KSMr7a5Py1mkfdGBrgLY3ZMBLnSmoW
+	RheH5Hrdg23MszFIEVhyKMtKubIgzZ8jnVPIcj8ZV3ZBWM/EUEeEueieeUEZxdCs
+	WmIKAmho0f6BizrAkMtND+RuvMof0ubWpQpUR2GIFI+wjkq8WkgSO5ZraiP0uyv/
+	KHJTCyRzZ2DZeQStZZCESuDbKeDv7xI4TS7/5y3mGxnXCiqtFSfHXd1pd6HBU1wC
+	XpCLA53e/Fm7du9Ibegrx3xPVH+qXUal+I2AbBEykWIH9oI0AxCVQQbl8FYTNZXt
+	S5ATxLh0tSXjD8hY5hNUA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796889120; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:UB5kU+Zd0F9Dk8ptGq5RtTeIavNY5Hlhc6DTHw0+ikrEwOW
+	Bhtx/unbbX6/qiUNpw8XdyXaD5Pw9mEGRFVY4NSaBPB4UZLTJtEEE0EUY70jpIDU
+	oXAv70vm6fgdx1VARDTE2GT7/6NXHMAOa5yp40fL4BiopCeRXyFLZfjbJ3Gs0o0C
+	QY/Jq60GMX2NoLZ3+jUZnZX8Oa20cdHkiw3AFeuYvw94K+WKssENyzOVGMNEsR7x
+	9CUEtg3MGGzgnQYN9nUmPjDFCmTpCvYkPCMKo0L02snSmF3XraGa32VAoJ3CHp5C
+	3F34RTiUMI57czZY3JQfqsGIo/zk18Drs0aB6AA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:2Vjoljxye4bC5frCvrjkOGL00y/LPa11rPqu/lJPlCA=:faVLUkB9zkuzO5ePQz76RDs9Lj/PQ1aG1L5spYHj6bw=;
+X-ME-Sender: <xms:Hloaa8cPnDZum5z1PFo0CUemQMhC28lmA3Nk6PMmQjRvCrHSllWEQQ>
+    <xme:Hloaa5BVom9imo4Jqlaoippj7HmDg4rLzJG3enAZuEaCdouqH6BN8FPpmKvMn_vC0
+    cwKCnRCNC1dfpdXj1ax7yEztd7mmRF2NcDvytApZibyf6ctcRmC5dm3>
+X-ME-Proxy-Cause: dmFkZTFZeYHui5qXuduSRX5zJGqGFHGVNfNk9RL8+oVgpoQoLnchwRgQVEKWHFkI5Md7W9
+    IZzJabw9sbMw1TrRUCFG/se1+c5NYI66zcjpcvTxZCqKbMAKJCzV50zGaW1CkJ71XCycwC
+    kWhII7KwSAGamLl/Cl7OP3iQtv/42/0XdGQiPd3kam6kh0elkaXAkPZcALxLgyET+pCJNu
+    /M22FiltshJ9gzGLICP+asAFKEYsSU3GxnyxHaT/iFWSGtnfGaR1PRZ6T63ebLGZMdQaWx
+    zLsbYtX0AlvNZHm6lbOD1JOj+k13RK7Yex0Ozup4GPElogeePUNHhD9RzO3MiYYT2wKuQV
+    QD2JxnJMJR7Jw7v4txdaOVBE7M1x9y+ZwVQcD01H4ASgUxRt42k1YNds3t9C8H5cIZgVA2
+    HB4MHxrSwDYbGlYC7YPqLfDeVSITDcUbrl7ghYNUuUtBny8ETXUjrxZveKyXHkDUU5xd1Y
+    comqPzmmff46+ISCJ1liXJnuxrejtQwjB3/PIZPx8YoRnHY5RArdif5hU3SI5e/nEPsvD1
+    eIw506S7Z1bH7VP6RWI6XLuwFzLaBiJ8Ch8nLqTvn/UhqsKyMNFQpzhgE2qH5jRXMr5nAA
+    basUAFJ2yhJC4QWlMMTJ99HdDUq0ktLWc7Zb0LZZUICoCfKzIceYyXB997Qw
+X-ME-Proxy: <xmx:H1oaayDdRiCXJ0wPb8SAsdk1YDtgmIf_xZmfjyp9rdrm0G2LiFaMCA>
+    <xmx:H1oaa-zqJAFWxkxB_QfJjtAo-3fl_JxsO7tOjKTmhzY4wzbqnaz2WA>
+    <xmx:H1oaa33qm8xgTEqbvwxSDluUD-vV_-PTMx-R-uaK-6q3cs-NhF7ekg>
+    <xmx:H1oaa2yT-lKPu7ZWgIhqtnA3EsoOQVU6GgRgQkmj3BdLa-XanP0nZA>
+    <xmx:IFoaa-83fnLfhNusxDHSI--Khj92VRUYIw_9oEUO3xehXCiLO44dk5XU>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 31F5132A009E; Thu, 10 Dec 2026 02:51:58 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,39 +115,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
- Daeho Jeong <daeho43@gmail.com>, linux-f2fs-devel@lists.sourceforge.net,
+X-ThreadId: A3yZ6qw-Uj4g
+Date: Thu, 10 Dec 2026 08:51:26 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Eric Biggers" <ebiggers@kernel.org>,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, "Theodore Ts'o" <tytso@mit.edu>,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] f2fs: migrate all curseg types when reserving device
- alias
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <179641229992.1685598.5751326774683414900@skku.edu>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <179641229992.1685598.5751326774683414900@skku.edu>
-Content-Type: text/plain; charset=UTF-8
+Cc: linux-crypto@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <46434f47-dcf9-4a14-bb30-2bb16c750f91@app.fastmail.com>
+In-Reply-To: <20261210074423.48917-1-ebiggers@kernel.org>
+References: <20261210074423.48917-1-ebiggers@kernel.org>
+Subject: Re: [PATCH] random: fix cpumask buffer overflow in try_to_generate_entropy()
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 12/5/26 03:49, Kyuwon Cho wrote:
-> F2FS_IOC_RESERVE_DEV_ALIAS moves persistent current segments out of the
-> target range before garbage-collecting and reserving it, but leaves the
-> ATGC current segment in place.
-> 
-> f2fs_gc_range() skips a section containing a current segment.  Valid
-> blocks in the ATGC current segment can therefore remain in the alias
-> range.  f2fs_reserve_device_alias() then adds the whole range to the SIT,
-> and update_sit_entry() sees more valid blocks than the segment can hold.
-> This triggers f2fs_bug_on() from the reserve ioctl itself.
-> 
-> Move every current segment type out of the target range so range GC can
-> evacuate it before reservation.
-> 
-> Fixes: eae3faf210bd ("f2fs: support dynamic reserve/release for device aliasing")
+On Thu, Dec 10, 2026, at 08:44, Eric Biggers wrote:
+> In try_to_generate_entropy(), timer_cpus is allocated with
+> alloc_cpumask_var().  When CONFIG_CPUMASK_OFFSTACK is enabled, this
+> allocates cpumask_size() bytes.  If NR_CPUS > 4 * BITS_PER_LONG, that
+> is based on nr_cpu_ids rather than NR_CPUS, so it is smaller than
+> sizeof(struct cpumask) whenever
+> BITS_TO_LONGS(nr_cpu_ids) < BITS_TO_LONGS(NR_CPUS).
+>
+> If no housekeeping timer CPUs are online, the fallback path does
+> '*timer_cpus = *cpu_online_mask', which copies sizeof(struct cpumask)
+> bytes and overflows the heap buffer.
+>
+> (This is reachable only with nohz_full= or isolcpus=nohz, since
+> otherwise all online CPUs are housekeeping timer CPUs.  Even then, the
+> kernel normally keeps at least one housekeeping CPU online, so in
+> practice this is only reachable in edge cases where all online CPUs are
+> excluded from timer housekeeping while the CRNG is still uninitialized.)
+>
+> Use cpumask_copy() instead.
+>
+> Fixes: 5d49f1a5bd35 ("random: use offstack cpumask when necessary")
 > Cc: stable@vger.kernel.org
-> Reviewed-by: Daeho Jeong <daehojeong@google.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 
-Reviewed-by: Chao Yu <chao@kernel.org>
+Thanks for the fix!
 
-Thanks,
+Acked-by: Arnd Bergmann <arnd@arndb.de>
