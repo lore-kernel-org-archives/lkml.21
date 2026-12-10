@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903418;
-	b=2nCxFtbY+fvNIwam9Y288b8IglXwDrPh8SrS116BHoZ3tl4zqyILqKmTCI2eYA4CT65d
-	 eTHBmv6SnfZgz05CHSS+7UdFx32kjgkaw+KpSvD3lme7jJ6vzLNtuHfdluq0SIPBECkS2
-	 r2Szi0Erm2XrJ8tdvSuh/Nz8Jx46wVN2z1pQ1r/qpmiAD9Bdeql6Jt4shzpbqJat+hKqW
-	 pc4pF8E5zgB58Bq4kq4iGLdI6oegBMANjx6YIdz+9It8fTXampg1arHnMuGyXuNyb5f/q
-	 Czenl2+iHnCNXNmaVDpSaIY3m/b+RwYkU6+8yh/Wm1T/ReP7ZkwLEQFdgMRaF+Az7hg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903418;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k2LhhQIU58dnctjiEUPb+pjT/eb/6mnbx+U2Z4ZviMQ=;
-	b=seKWaaNQzoHdZI3bSoh6JN8kMI8UouyaA1gT71d6owF7srBwPC/uzgnxsUYVGbI1U3q0
-	 fZWgQR7KaOWcbVh6YaHrkWY6Y9K9Bp2P03ZLuA10+KZUT3eDPFqxQ6SC7cTAiuSorB/yq
-	 T/k3UKEhS3/3IAwvi46saPiJvRLSAd6KTkQbPENJc7bAi8OarleORMGt+Jdtdkw9KDQmg
-	 4objNMCLxY+3Bw+YWd8vjRJRmZUGYoH2jnyA1lrXPwpuYZ3RL6Q8ryQZtoqEQkc7gZLb5
-	 jaJn7Lyo3MK9ZrBbx1Sae5ikB/c4iBVNcoaojaEiw3u9PbGCEjAVV/AEpUBWKiJQq+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=K7xSYDe+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.16
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010016.outbound.protection.outlook.com [52.101.69.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903422;
+	b=PkaXM0NoSx89x7GW70YMqFYd1oT3gqaJzOczduSzijZYsCsRPvXRQF7t57A9aF6nvGTu
+	 fZp8+7Nbm1AiDx/SHUomX/2wKSYUlJ6Du1OrBDngZ0DSNK91FeFAWIxiC5rG1bjmPkIUe
+	 QZSNXrcsPjUt1LRLVigDSQ+/7YXg46NbAs33R8Rr2L7RVdaj5aDNj4RQeXyQ+kmJxEtpw
+	 AV/YYTbZeWEV10JL/vwZSJLJip8UwHIcMCaJNvMJ5/adt7uVRWdcgKGS88hHeTPiF5v16
+	 L+DYmCwbJyAHndnKuwloqxrWhfviScsI4q7tiWy+d6SHq4lC6rXpV2kzCjTshiSsoXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903422;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
+	b=qXPpXtMdoydIO5iGi0ZmuBSPD+BbbnF8Ib7cVnfzVh4r7wgF8WxK7+7BeyoYjwCMgMyz
+	 9NyrIcYyyn/ue8Ay2QqnY3shlvTioPgmosZVF5vwARolljPjXbRzoP+llzF6zYZYDjhCd
+	 A0XZD9zgeHDQSnxHT4IczyVKInAY6mh2Ot8VRac+tsLN3HLnNDnMxhErWMobQykRRPFWE
+	 UEpcmTCu6cEy2lO5YWgCMEwAulfnPZOwAZNvV6fxWVq05DQa+rZJ4GlIw7nlQf8mtqDvx
+	 k9DpW644zaplC27YxFtm+grv/eLJI9furbRYIVIarAaQzN/+9A+yWKSflIojEN010FA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A452A606A31D;
-	Thu, 10 Dec 2026 11:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A452A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF28606A32D;
+	Thu, 10 Dec 2026 11:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF28606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=K7xSYDe+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E/hOq0NX6kmgqS5Ih2Hru7BNn/xBfNJ6AyBYMIOTG3qgJjtzGBdFwBrC89pWD8CPsmBZc9vASlARw/CIQbxanhAOkltPHqP9OCkRGGs66lEXtJayK5bXR0G3UspRjkJgHJuse6WH0OR4vvGGILRevmUUl73zw0IPzGn4bgzVANcEOq1Vg62dS0/do5zz1NlxacSoP+Ng7/l5II4eykew6SXo2iHrXfT0GaY9HFkLOZMe0Hv/q7PpNuH95Oy88gn9delArBePvb7MaGVJFWKkjruYtjDeWxsvWOLEoqR2ocGd1jGrzwLiH1YNlD14oAMcd7PkOUT9dl2ycL6OM2PArg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k2LhhQIU58dnctjiEUPb+pjT/eb/6mnbx+U2Z4ZviMQ=;
- b=N+gI0gU+Mq847Vt3HEbaxLoX1qVReSBds8ta6i4qKqYiUp1tSYAib7E4eCHly0W/NK0trP8fMMqhxmV9CvU8iMRX6m52VUxUdN6G2/vI6e7XfaTrxTjK3tzENTdx4KDnYSG2eDwSDikzYyPDRWn+xBhzY0G3yN5JVUfoZ0cakYEpWROMujI5UI2HvZJgqrmKzPcn7fvALR8AL47PihkbWGyZHX0IeRjRd0eYJRoEnVwJCIZA5v7EWcrip9PR8romu+wBG+20COhn3hggU8jHS5JbPjyjPQOzVLlEQmuNAKfKX6euLABmLwkBuOJdoqUakFqrNN65JreOQhyLtaRZdQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k2LhhQIU58dnctjiEUPb+pjT/eb/6mnbx+U2Z4ZviMQ=;
- b=K7xSYDe+LcAyPIt1GhDgX2a6SpbBZHhtyqWktkUj/jeqichio/MOBHF3pHcDe9rvTJNEUCzjCuBwKuKwLPCxV6nspLQ3gdt0x/FA+d5xULaiXhji2SItuGhjv205BS/MAhTOD0uhQ4l2UEz8LyPTOltXBLDZLXlHmgBz02BIApFGOTtCClAS67DhsmP9VRk/jzEpAsTQGOCcte1tJ9kM30yEntSRSGJzeXc5pJ/nF84ktAwQi5jitBYWGV/6Dhwpl3poMcPm2DDJPShVA9Qrspi3JL9ehknMQixhn2KAQ0UdJJKZIrRLsQJSWxlQ+JXM7WvCb64e5AyikLLvarbNsg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16) by GV2PR04MB399010.eurprd04.prod.outlook.com with
- HTTP via P2P; Thu, 10 Dec 2026 11:50:11 +0000
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 11:50:11 +0000
-Message-ID: <fe26edb5-5b31-4c0b-8aa1-8a5731d0af9c@oss.nxp.com>
-Date: Thu, 10 Dec 2026 13:50:09 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
-To: Thomas Gleixner <tglx@kernel.org>,
- Ghennadi Procopciuc via B4 Relay
- <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>,
- Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev,
- devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>,
- linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>,
- Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
- echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com,
- eballetb@redhat.com
-References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
- <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
- <87fqwcn8z6.ffs@fw13>
-Content-Language: en-GB
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-In-Reply-To: <87fqwcn8z6.ffs@fw13>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AM0PR10CA0153.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:208:14b::30) To AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 767434E4194C;
+	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1E1F2604ED;
+	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D838111ED1238;
+	Thu, 10 Dec 2026 12:49:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796903413; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
+	b=ISHtMK9HjtSbtI2KSq3TpbOOMicr2I6iztPeMLHC53HELUq1E69uurQBYpLwTYRqC7G+P8
+	aWFU/k2enpOBZLZ9f/XcoxSgjyq1IWawHhk5i09c+IhVNp0Y2ffQLARny6u6utblx3lE+j
+	byRkeQiJhGC0rtKQt32r8hqa2Koaz4uYhCd5mL/H/kf+nuj6WvC2wOJediGjFWVJ2/zhCG
+	7U4SXhWa1D2RCAkwbiwSPm2m58im7JzV9szamP9BaOZHnSKU+il9dVC19fAcEStkHBFoLI
+	ArgoE6tmuOl7V7cbO45WEBzkGgIL3gIb8GQHcNZr05VbqCUnbRFgE9ZAwqundg==
+Date: Thu, 10 Dec 2026 12:49:57 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Abdurrahman Hussain <abdurrahman@nexthop.ai>, Richard Cheng
+ <icheng@nvidia.com>, Andrew Lunn <andrew@lunn.ch>, Rob Herring
+ <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+ <johan@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rhodes
+ <david.rhodes@cirrus.com>, Richard Fitzgerald <rf@opensource.cirrus.com>,
+ Charles Keepax <ckeepax@opensource.cirrus.com>, Linus Walleij
+ <linusw@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Daniel Scally <djrscally@gmail.com>, Heikki Krogerus
+ <heikki.krogerus@linux.intel.com>, Sakari Ailus
+ <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, Len
+ Brown <lenb@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Jonathan
+ Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Alison
+ Schofield <alison.schofield@intel.com>, Vishal Verma
+ <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
+ <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Herve Codina
+ <herve.codina@bootlin.com>, Lizhi Hou <lizhi.hou@amd.com>
+Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-sound@vger.kernel.org,
+ patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-cxl@vger.kernel.org, Allan Nielsen
+ <allan.nielsen@microchip.com>, Horatiu Vultur
+ <horatiu.vultur@microchip.com>, Daniel Machon
+ <daniel.machon@microchip.com>, Steen Hegelund
+ <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v14 00/10] lan966x pci device: Add support for SFPs, PCI
+ part
+Message-ID: <20261210124918.3f8dd31d@bootlin.com>
+In-Reply-To: <20261125092240.43499f8f@bootlin.com>
+References: <20261103155540.365294-1-herve.codina@bootlin.com>
+	<20261125092240.43499f8f@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,187 +97,224 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|GV2PR04MB399010:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f92eb0ce-5d90-421f-a1c3-83beedc9eb34
-request-id: b27b06f7-97c3-438f-ed22-08df56b3bed9
-X-MS-Office365-Filtering-Correlation-Id: b27b06f7-97c3-438f-ed22-08df56b3bed9
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|18002099003|22082099003|10067099003|261022113327099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|261021135927099003|261022105027099003|261021121427099003|261022075727099003|261026121527099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
- rvYk9BlGBJyDnJ1GFB0A5g2kYWedhNUe70b4/BgGPf4WHGdhSbBmRe7rM4vPvyapnGEmII/blTeSW2K2RPcZe+i5bUFnnlRTs/MoVqgGzSYolx/Bl8bhtbUpEu6B3DCZk/OBeENDwc+86A2qx6LgHmDoqE2RSt/dlgopEmVJg2ACVCFhREzsixWV8BbUJp3pnmZDa5ar/moXwOVqZTE9rp+S5YsaYG+FIfe7qIwYJnuhHKqUyRXyc6GG7eJZuXB04ykJLHAN44wsDhRRe7HWIKngo9K7PBJ63NRLCYuH/L85TPMxZdbH2wsCAAKLe8anuRXFmRsCJCHCCcZAsYci2BYqfp3s/d6q63/iMM0VLLPgRMqSZ71xsELbZ+ghYCy880JDhm2L9j/sWLvq/azurSpbnAXH+8s90m3fKgodzQ+dAgNHQivjXrNhK1eXyDUF/YUK352dXSYtcEvr49xzupZI2dCUYn5fW4GQ5vf52dBnXOXDZq/i4uKw52m3pQR3i+/RfQNRYOqZUwrShkuPftrwPmOdXxBnC/k9UNM9JgFeMq+IjkFn/GRpzdtJpNRhsDXf8XBaW7McZElptXygCzpD0zgyOxmVe/nJ1lIubPNAxwyeeCmf6kB46RdSan9H
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(18002099003)(22082099003)(10067099003)(261022113327099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261021135927099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026121527099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?cGtQaCtCd09qVjFQdG55SXlPZTNIc05ac3VweVZUemlkRStQNEVYT3hkQmpr?=
- =?utf-8?B?VjI3d2NUcStkd241RXNraFFhRXV5YUtCVkc2dGFKRXFGT3R6K01kdDNQVVM2?=
- =?utf-8?B?eWR4cXZjTWV6aDZkRmNoMWFLM21nMGkrWFNHSWZiYWlKdmZMNkdvZnlvNDJk?=
- =?utf-8?B?STc3RHhnc2tuQ3ArSXFxM2tzQnFXZW9jNlg5Q1N1dUFhdUdxdEl4NWFDaXVj?=
- =?utf-8?B?aWRSa3UwVVlTcWUraStWOGRpaVdDM0xQOXBNSTZET3FDZVlmZUVMYThHVXJi?=
- =?utf-8?B?cXRhUHJkLzRFQXkzdkIvaXpDODBERlQrZ3VoZUxSNGR3NTdqSVNsRHA1dE5s?=
- =?utf-8?B?UTNNK1hKempob1RqMlcyWEJGMFRnaFErYWhNYlliNTIwZGpCZjRtUFB4UDJK?=
- =?utf-8?B?eVppVzlqQzJlU25yTWZUcktNNTYweGZhTjZUOW9NMmh3b3hPNlFDd1ZBUkRF?=
- =?utf-8?B?YnhkZXF4QVpNNFNzRVFWNDlyNVo0dFNZcWkrdGNGMXBvM1Azc2dVTGZnQ240?=
- =?utf-8?B?WDlOY21vMGlXM05GTkJCckhSUlVaL2FOUGFObVlKZlFTN251TXhVbUlaS0tN?=
- =?utf-8?B?SUFWNURuaHQ0aGFNYTlBZlYrQ0JuQWZySXVSd2xNTUVod3BVMHVOb0ZzNFVW?=
- =?utf-8?B?cjlUakJha0w2WkZrYyt1V1RLMUp4ZWNMeE9aY1NmSG5DVGFxRklNVzNGWWta?=
- =?utf-8?B?a1M4V3Z0U3FrTHFQNGFpSk40cVB2UFJEcDRFaWZYTmVCZUZaYkpWdEJMcmpN?=
- =?utf-8?B?cXdlYjUzemg2S1VEUkplYWphcy90STJnMUcwNCt2MXlVV05RTWtneWRtM1o0?=
- =?utf-8?B?K3JaR1Y4dTdFNEExUHE2Y3gyREhidldyaTQwQkwycitLczA2RllFLytiMTJW?=
- =?utf-8?B?MklqR0tzU1U3eEo2eXU1dE5STHRYbVlMUElsWUkxdEFmTnlMM3dORDhHWW9Y?=
- =?utf-8?B?dnh5V1FtL05lblpleHJ1UGVRTmlveVo5a0s5NDNaUnV6QkxEdWhKN1JxcnB0?=
- =?utf-8?B?QzNQT3hQbzVNNTNZSlo2RCtHWlc2NWlWQm90YnZaYzlVV24yRUt2UFBhdFBI?=
- =?utf-8?B?cFFnbTdDN0M0Z2o1ZG9JbHBDcDJPcEpWb1ZSQmZBdFErR2dReGpEYnFkZlRm?=
- =?utf-8?B?SklQb0R6dzlEZHIvRGpTQklRdnFpWHphaU9vVXJkdmtjWkl4RVFuNURQTlNG?=
- =?utf-8?B?ZU5wYk1wOEE3ZitMcW93UUNiamtGZ3ovbHhEMHVvSTJRK3U2Q2VkRkpHMmN3?=
- =?utf-8?B?NXZoTjg2QkJKeHJmam5pdHZFdGFYQkM2UDQyd3RzOGY2RnRreXhJUmkyWXAv?=
- =?utf-8?B?ZnFNYVJsbWZYRmxsRUJGMmNUUzRKNnYxd2xmKzZlcFl3cElNT0RxVWJESnd0?=
- =?utf-8?B?eVFyck84aXFadWQ1NW5SNGdiK28yOGg2ZjlOaWlzNG15dzVRb1YzZUtKQ1M3?=
- =?utf-8?B?bEZHTU1YR1hJcWF3YUUwcm1FbHdFK1oyMVUxMkVlbHZ2Z0lLVmh4MUdvd2RE?=
- =?utf-8?B?ZjVtRENOWG1DUTJkemNzY205UU8yb1VSTU9hTmpIZnJyb2ZVVmtBbVEyemR3?=
- =?utf-8?B?UmVPVkt4SzA4OGhuZk4vUW9MaTQ5eEJTalF0NzdHL1R4OU5YTjZLQ3Jha0lX?=
- =?utf-8?B?RlBhQnM4aG42QmlvY05YZDg0enpCWllITWl3MGo0ZHNuc2RBSUowSG1oN0d3?=
- =?utf-8?B?VUQwV3dJK0FTdGxMc3lYREtwRGI0eXNXR1VDcjU0RGw3eVZScVdnaHRjYWZD?=
- =?utf-8?B?M291Y0ZqNitmZkVla3N2SG5JSkNvRFQwZ2NkN3VoRkd3U09oYThYVm10SzZR?=
- =?utf-8?B?aFVBaVdjSU5NZllPUkRmTjBHVHRtZmtHRFJ0Y0hQN3dxTkF0MllENSszbDlz?=
- =?utf-8?B?MXdNV3k3VjJPcFlOcXlZbm5yQ093WFhSQmVvWm10T3FoZjV5UWo4ZjNzQ0Zh?=
- =?utf-8?B?aTM4bEN6OTRBeE4wSk9heXFzQ2Z6NVYxVHMzMzVKVUdGZitHSFdEVlpoRVNt?=
- =?utf-8?B?eDlVcXQvSXIvSlNReEk3Vml4L0VVRWtpaW4xOExqUEdCcEZBZEcrUXk4a051?=
- =?utf-8?B?MzltaGZxM0l5bEtRMEJUYzJXU0N3NVR6Zkxmd2xUQ0ZGbU10Z1ljTHpsWHlG?=
- =?utf-8?B?V2FOeEhHUjJGVE9KVTcrVkdRdmlnTUhWS2h1eTlFdmRROC9QL1pzZnk2cEZF?=
- =?utf-8?B?cm5yV2didEFUY2VWMGJqUnZXaWNwTkRNNU05amJQSlQyR3A2Y0k0ck00TDIy?=
- =?utf-8?B?NU5BQnZGLzU0WjZ2d29KVGI5a3hwRlNqZnlneTd1R2ZGR1dxVlBTY2NRMDRO?=
- =?utf-8?B?N1Nhd3ord25Wd3VHUWovUURUbXlFejJlYkI2cGY1bzRmWGVsTmpyV25wZ2dq?=
- =?utf-8?Q?JpH1lj30k4i7iQ/g=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b27b06f7-97c3-438f-ed22-08df56b3bed9
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:50:11.1879
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v1iCpugLAuAXeIxlPn8hiSiO5q6BMAFZjcNT+tCqFR9ie3vlLJOWCFp7XmRhXPKS1XKSpMJL/+IMaQ+dRKwU/a/OLMsYoWLSBufP8XOwrY8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB399010
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/4/2026 9:26 PM, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 14:56, Ghennadi Procopciuc via wrote:
->> +
->> +struct mru_msi;
->> +
->> +struct mru {
->> +	struct mru_msi *priv;
->> +	void __iomem *base;
->> +	phys_addr_t addr;
->> +	unsigned int index;
->> +	int irq;
->> +};
->> +
->> +struct mru_msi {
->> +	struct irq_domain *domain;
->> +	unsigned long *chans_bitmap;
->> +	struct device *dev;
->> +	struct mru *mrus;
->> +	unsigned int nmrus;
->> +	unsigned int nchans;
->> +};
-> 
-> Please read and follow:
-> 
->   https://docs.kernel.org/process/maintainer-tip.html
-> 
-> Especially struct definitions and bracket rules. Also you have 100
-> characters so please get rid of pointless line breaks.
-> 
->> +/*
->> + * The chained handler clears the status of the channel before it dispatches
->> + * the vector. The vector can run later on another CPU, and by then the next
->> + * message must be able to raise the SPI again. The flow handler of the device
->> + * domain still needs an irq_ack() to call.
->> + */
->> +static void mru_msi_irq_ack(struct irq_data *d)
->> +{
->> +}
-> 
-> It's amazing how much comment an empty callback needs. The two lines of
-> code doing the ACK in the callback wouldn't need any and would actually
-> do it in the right context :)
-> 
->> +static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
->> +{
->> +	struct mru_msi *priv = irq_data_get_irq_chip_data(d);
->> +
->> +	msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
->> +			 mru_mailbox_phys(priv, d->hwirq));
->> +	msg->data = 0;
->> +}
->> +
->> +static const struct irq_chip mru_msi_parent_chip = {
->> +	.name			= "MRU",
->> +	.irq_ack		= mru_msi_irq_ack,
->> +	.irq_compose_msi_msg	= mru_msi_compose_msg,
->> +#ifdef CONFIG_SMP
->> +	.irq_set_affinity	= irq_chip_redirect_set_affinity,
->> +#endif
->> +};
-> 
-> As there are no mask/unmask callbacks, this relies fully on the device
-> MSI implementation to provide them. MSI-X must provide masking, but MSI
-> does not, which can be a real pain as you have no way to prevent an
-> interrupt storm from a malfunctioning device.
-> 
-> Aside of that usually the on-SOC registers are faster to access than the
-> PCI registers for masking. MSI_FLAG_PCI_MSI_MASK_PARENT makes this work
-> so that only on startup/shutdown the masking happens at the PCI device
-> level, but run-time mask/unmask goes to the parent domain chip.
-> 
-> Just a hint. I personally don't care about debugging an interrupt storm
-> on your SoC :)
-> 
->> +static void mru_msi_irq_handler(struct irq_desc *desc)
->> +{
->> +	struct mru *mru = irq_desc_get_handler_data(desc);
->> +	struct irq_chip *chip = irq_desc_get_chip(desc);
->> +	struct mru_msi *priv = mru->priv;
->> +	unsigned int chan, pos;
->> +
->> +	chained_irq_enter(chip, desc);
-> 
-> guard_chained_irq()
-> 
->> +	for (chan = 0; chan < MRU_CHANS_PER_MRU; chan++) {
->> +		void __iomem *mbstat = mru->base + chan * MRU_CH_STRIDE +
->> +				       MRU_CH_MBSTAT;
->> +
->> +		if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
->> +			continue;
->> +
->> +		writel(MRU_MBSTAT_MBS0, mbstat);
->> +
->> +		pos = mru_mru2pos(priv, mru->index, chan);
->> +		if (!generic_handle_demux_domain_irq(priv->domain, pos))
->> +			dev_err_ratelimited(priv->dev,
->> +					    "unexpected message on MRU%u channel %u\n",
->> +					    mru->index, chan);
-> 
-> That message is nice, but that happens when an interrupt is not
-> mapped. But what masks the interrupt channel?
-> 
+Hi Bjorn, Maintainers,
+
+Still no feedback received on this series.
+
+If there is anything blocking please let me know in order to move forward.
+
+Best regards,
+Hervé
 
 
-Hi Thomas,
+On Wed, 25 Nov 2026 09:22:40 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
 
-Thank you for the review!
+> Hi Bjorn, Maintainers,
+> 
+> Just a gentle ping on this series, as it has been three weeks since it was
+> posted and hasn't received any feedback yet.
+> 
+> Please let me know if any changes or clarifications are needed from my side,
+> or if it looks good to be applied.
+> 
+> Best regards,
+> Hervé
+> 
+> 
+> On Tue,  3 Nov 2026 16:55:06 +0100
+> Herve Codina <herve.codina@bootlin.com> wrote:
+> 
+> > Hi,
+> > 
+> > Previously, I sent a big picture series adding support for SFP ports
+> > available on the LAN966x PCI device [0].
+> > 
+> > In this series patches touch several parts and sub-system in the kernel.
+> > Reviews have be done and it makes sense to split the series and send
+> > parts separately.
+> > 
+> > This current series is the extraction of patches related to issues in
+> > the PCI subsystem. It has to be seen as a continuation of the big
+> > picture series but related to this specific core part.
+> > 
+> > Patches 1 to 6 introduce and use fw_devlink_set_device() in already
+> > existing code. No functional change but the introduction of the
+> > fw_devlink_set_device() wrapper.
+> > 
+> > Patch 7 avoids a dangling pointer.
+> > 
+> > Patches 8 and 9 fix fw_devlink issues specific to PCI and the
+> > device-tree nodes created during enumeration.
+> > 
+> > Patch 10 avoids the usage of np->data and adds guards to prevent
+> > incorrect nodes removal.
+> > 
+> > [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> > 
+> > Best regards,
+> > Hervé
+> > 
+> > Changes:
+> > 
+> > v13 -> v14
+> >   v13: https://lore.kernel.org/all/20261012142826.159178-1-herve.codina@bootlin.com/
+> > 
+> >   Rebase on top of v7.4-rc1
+> > 
+> >   - Patches 1, 2, 6, 8, 9
+> >     Add 'Tested-by: Abdurrahman Hussain'
+> > 
+> >   - Patch 10:
+> >     Add 'Acked-by: Bjorn Helgaas'
+> > 
+> >   - Other patches:
+> >     No changes
+> > 
+> > v12 -> v13
+> >   v12: https://lore.kernel.org/all/20261001142815.277550-1-herve.codina@bootlin.com/
+> > 
+> >   - Patches 1 to 9
+> >     No changes
+> > 
+> >   - Patch 10
+> >     Split a test condition into two distinct checks as suggested by
+> >     Andy. No functional change but readability improvement. Split done
+> >     in both of_pci_remove_node() and of_pci_remove_host_bridge_node().
+> > 
+> > v11 -> v12
+> >   v11: https://lore.kernel.org/all/20260909080114.591938-1-herve.codina@bootlin.com/
+> > 
+> >   - Patches 1 to 7
+> >     Add 'Reviewed-by: Bartosz Golaszewski'
+> > 
+> >   - Patches 8 and 9
+> >     No changes
+> > 
+> >   - Patch 10
+> >     Add a NULL check for the retrieved OF node in removal functions to
+> >     avoid any NULL pointer dereferences.
+> >     Robustify the guard setting cset to NULL after freeing it.
+> >     Those issues have been reported by Shashiko:
+> >     https://lore.kernel.org/all/20260909081755.444E91F00A3A@smtp.kernel.org/
+> > 
+> > v10 -> v11
+> >   v10: https://lore.kernel.org/all/20260717145147.823749-1-herve.codina@bootlin.com/
+> > 
+> >   Rebase on top of v7.3-rc1
+> > 
+> >   - Patches 1 to 5
+> >     Add 'Reviewed-by: Richard Cheng'
+> > 
+> >   - Patches 6, 7 and 8
+> >     Add 'Reviewed-by: Richard Cheng'
+> >     Add 'Acked-by: Manivannan Sadhasivam'
+> > 
+> >   - Patch 9
+> >     Add 'Reviewed-by: Richard Cheng'
+> > 
+> >   - Patch 10
+> >     Rework removing np->data usage in the PCI devicetree node creation
+> >     and removal.
+> > 
+> > v9 -> v10
+> >   v9: https://lore.kernel.org/all/20260708100302.517792-1-herve.codina@bootlin.com/
+> > 
+> >   - Patches 1 to 6
+> >     No changes
+> > 
+> >   - Patch 7
+> >     Clear fwnode->dev also on error path.
+> > 
+> >   - Patch 8
+> >     Clear fwnode->dev also on error path.
+> > 
+> >   - Patch 9
+> >     No changes
+> > 
+> >   - Patch 10 (New patch in v10)
+> >     Guard against node removal with incorrect np->data.
+> > 
+> > v8 -> v9
+> >   v8: https://lore.kernel.org/all/20260630102804.413563-1-herve.codina@bootlin.com/
+> > 
+> >   - Patch 7 (new patch in v9)
+> >     Clear fwnode->dev during root bridge node removal (avoid a dangling
+> >     pointer).
+> > 
+> >   - Patch 8 (patch 7 in v8)
+> >     Clear fwnode->dev during PCI device node removal.
+> > 
+> > v7 -> v8
+> >   v7: https://lore.kernel.org/all/20260511155930.34604-1-herve.codina@bootlin.com/
+> > 
+> >   Rebase on top of v7.2-rc1
+> > 
+> >   - patches 4 and 5
+> >     Add 'Reviewed-by: Andy Shevchenko'
+> > 
+> >   - Other Patches
+> >     No other changes
+> > 
+> > v6 -> v7
+> > 
+> >   Rebase on top of v7.1-rc1
+> > 
+> >   - Patch 1
+> >      Add Cc stable. Needed for patches 11 and 12
+> > 
+> >   - Patches 2 to 5
+> >     No changes
+> > 
+> >   - Patch 6
+> >      Add Cc stable. Needed for patch 13
+> >      Add 'Acked-by: Bjorn Helgaas'
+> > 
+> >   - Patch 7
+> >      Fix a typo in commit log
+> >      Add Fixes tag + Cc stable
+> >      Add 'Acked-by: Bjorn Helgaas'
+> > 
+> >   - Patch 8
+> >      Add Fixes tag + Cc stable
+> >      Add 'Acked-by: Bjorn Helgaas'
+> > Older iterations:
+> >   Patches 6 to 13 in the big picture series
+> >   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> > 
+> > Herve Codina (10):
+> >   driver core: fw_devlink: Introduce fw_devlink_set_device()
+> >   drivers: core: Use fw_devlink_set_device()
+> >   pinctrl: cs42l43: Use fw_devlink_set_device()
+> >   cxl/test: Use device_set_node()
+> >   cxl/test: Use fw_devlink_set_device()
+> >   PCI: of: Use fw_devlink_set_device()
+> >   PCI: of: Clear fwnode->dev during root bridge node removal and error
+> >     path
+> >   PCI: of: Set fwnode device of newly created PCI device nodes
+> >   PCI: of: Remove fwnode_dev_initialized() call for a PCI root bridge
+> >     node
+> >   PCI: of: Avoid np->data usage for the node changeset
+> > 
+> >  drivers/base/core.c                      |  4 +-
+> >  drivers/pci/of.c                         | 52 ++++++++++++++++--------
+> >  drivers/pinctrl/cirrus/pinctrl-cs42l43.c |  2 +-
+> >  include/linux/fwnode.h                   |  6 +++
+> >  include/linux/pci.h                      | 11 +++++
+> >  tools/testing/cxl/test/cxl.c             |  4 +-
+> >  6 files changed, 58 insertions(+), 21 deletions(-)
+> >   
+> 
+> 
+> 
 
-I'll address all findings in v2 of the patch series.
 
 
-Regards,
-Ghennadi
+-- 
+Hervé Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
