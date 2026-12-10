@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902627;
-	b=Vk9mU62+qknnc1iLVFw2grZDoCgT9+TTOhkRSu92t6TEYFJA+j7PAJ+xfm2Xx9jcL7Kf
-	 jipIEa3bUEG/5jzCX2BzzQDwcr6tN0lY4eXX28gtZZoEu6XzbIjRJqCwsNlQguKF4ndhM
-	 zPYCHArENvp8jJYICXXFyQtMHUNl7XGzF19nylBFeLA3AWwEmUwiSBHTmPTzZKpPCmWHS
-	 JDRYswZ4xa4D3qG5mPYyJC/Q61NXGATK7vVxHlboGcexzXLKKbLuUki4PuIxOGUZy11g9
-	 j1A5d8ZlN14X+yyUm25/PN7EDYjMGw+97R0ztBFiiYW42K2la6L6M6k4IZc9kPKWI/w==
+	t=1796902628;
+	b=puY6yKSfff4aICPkZz/odOCrM3zovCeQej0I1IozSXz96cFPS5A3rasj6Ibc4bnoOeAj
+	 dZ2fuEySffAPwAWydOT9avtlgvNLuUDZLhHbKYbGm+boAtCzprXhNVWvxYaxv2g8mpdTX
+	 Ev5xfp4Fqpu4sq9BxfVzL7h8QZ9PeXhNbN7ao5VZKspe/TWqo9LX4R4FtqUjxWVRPk8Wu
+	 4RnJkCTFHEN5QJxshsNsGT9DGapA9e+O4XmZH/FJOoQX6yicB5P0G7OJumJ/ifpY94M9y
+	 6BGHDWgsseKOEyIMpbykipLlrSNkqNx7wrC7GFdjwTk2m3ugywlmdDGyGmv0TbpgEDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902627;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3imEYTjyiwZSfpJSS3sSvxja4t3wAAhh5WDOwGaHDYc=;
-	b=RmFTiwSk7HuciGc1Of0TDownVdTRUSQ4jYMzTK3M1Sz2g5Suc5nil3fNQxtEg/MzUQKS
-	 FuMejIzXYurA72ZIveS6QFoNBz/FBNl2kra0w7xxFTLilCkbIYf11XMenE9Ii7rGQRo+4
-	 Ff2H3dLTDTP+/HlQSSUalGFOt4eDh+CSEMgc0iNPU6JJo8MO+spB8ZhceoR4+G7TQzG0I
-	 jFqmgABRCSz2X4lt9NRYMwctwB1cfvcxfGaM9Ut8BPNr/t3vPsdidUSDpqTy5GjLg/e3l
-	 V/jdaL0QePqO2gUWDLMFErZKg7k+q6VDAz+KdHjDzy0dvHiGryldfr6Hmnnc2tVrsOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902628;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=gg931jb6xAO0+b30/RjZFPUlefBhrGRqrsOUkZ2yVVE=;
+	b=Mojhu/RSAHcnXmAKRRbn365d1rLMm8Bw/+oxaMAqKTPqs7LQYc5qfYs2IowB0+T+KS3t
+	 HVd4FpzxQKshC1Ktv3pToSr7nhbhhLEUEHSY/2gJHpmdsyAalNVy+TvUidNID2J6kNvln
+	 lAqQq9nvxbSnFsdjNpV9I9o5Wf0LsCmg3n+zCGpMQ2tA+sRwPWC3oT1JH/x04BYXirk/g
+	 vlflmkM6FnlqO52Oky3aXmxdqpyUz3fbbZP/Dh8m8s71Gc0j0YuNVrq/oGYNjjQrhsOvt
+	 XEk68sq/oYs3X1Uz8zOa6ZUJnopV+O09hqo0JqvJ+N2jefHTretTnz5V9XWDOf+NC6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxBadpgl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UepDkxy5;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14154606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:37:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxBadpgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D041F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5995D606A31A;
 	Thu, 10 Dec 2026 11:37:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902626;
-	bh=3imEYTjyiwZSfpJSS3sSvxja4t3wAAhh5WDOwGaHDYc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cxBadpgllQg4eL6IIIvjwuGisLjkgpogrlSQyO+Ne374fmua1W9i3gRED1/EuWqbq
-	 lD0yybrm5G5lNjAOrb8pXWYoDVmF6TkWkda4lJk7bFoy97Uxv3rSTqPnXQliSQAP37
-	 4a4F3z3YZz+xIxEBoAEpNvejvQIFYULfmic0+Jr619rrmqw1hDbJbHlx+htQlzLbuR
-	 4irncsE4OlwtHrRlZMPuo1pT0zgHwRMxfCyp5HvcXRH2rXIv1xZRf/gazQm5JMESCx
-	 n58wG0S9undCZZ9ebtnNEdYxwYgPDAALM5pCPU8jxAYgPyN1rYhFti37/FScLWeyEy
-	 tKH/o65v2zTIQ==
-Message-ID: <7ea683d8-7286-4c68-9184-34cff78dc0ed@kernel.org>
-Date: Thu, 10 Dec 2026 12:37:01 +0100
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5995D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UepDkxy5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gg
+	931jb6xAO0+b30/RjZFPUlefBhrGRqrsOUkZ2yVVE=; b=UepDkxy5H6hWOp+Dv5
+	Dw+wnws+2yZyOMgv2Mj6gKFCmz5rEAsmwLxg6n7pLzZnxuRLRj8Cn6VyGkmA5Qd3
+	uDKqwSDTVBdo7mHE6/CVMM9ounj9YBeLOKBALJ9PSGrY11X8gAjHkfo11vpjdRYQ
+	i2WcWJoOKLlgoRnCCix+lNR/g=
+Received: from LUOBO-DINQG8T.hobot.cc (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3l8_AjhprwsM9Ow--.7535S2;
+	Thu, 10 Dec 2026 19:36:35 +0800 (CST)
+From: Rui Wang <wr574332525@163.com>
+To: andriy.shevchenko@linux.intel.com
+Cc: ilpo.jarvinen@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Rui Wang <wr574332525@163.com>
+Subject: Re: [PATCH v2] serial: 8250_dw: Handle fractional divisor rounding carry
+Date: Thu, 10 Dec 2026 19:36:21 +0800
+Message-ID: <20261210113621.403-1-wr574332525@163.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <axp0OSNx3yWxPU62@ashevche-desk.local>
+References: <20261209113600.446-1-wr574332525@163.com> <20261209121737.1855-1-wr574332525@163.com> <axp0OSNx3yWxPU62@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,74 +67,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
-To: Vladimir Vdovin <deliran@verdict.gg>
-Cc: akpm@linux-foundation.org, chengming.zhou@linux.dev,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, pedrodemargomes@gmail.com,
- xu.xin16@zte.com.cn
-References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
- <20261210101704.54507-1-deliran@verdict.gg>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261210101704.54507-1-deliran@verdict.gg>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3l8_AjhprwsM9Ow--.7535S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1ruryfuryrGFy3uF1xZrb_yoW8Zr4fpr
+	WDKw15CFn7t34xCF15Aw17tFyUZrZ7Ga1jqr1IvFWq9a13Xr9YvFWq9FWFvry5ZrsavayY
+	qr4Yqr95AF4qkaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU0dgXUUUUU=
+X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC1AQ2zmsajsSRgwAA3B
 
-On 12/10/26 11:17, Vladimir Vdovin wrote:
-> Hi Pedro, David,
-> 
-> David asked whether the lookup cost matters with realistic scan settings.
-> I'm not really sure how representative my setup is, but here are my
-> results.
+Hi Andy,
 
-That's my fear: "ksmd CPU seconds per million pages"
+Thanks for the review.
 
--- 
-Cheers,
+> Please, provide a code (in python, in shell or in C to confirm that).
+> I see no such thing with this data.
 
-David
+Here is an example with a 6-bit DLF:
+
+    baud = uartclk / (16 * (N + FRAC / 64))
+
+With uartclk = 14740000 Hz and baud = 921600:
+
+    base_baud = 16 * 921600 = 14745600
+    N = 14740000 / 14745600 = 0 (integer division)
+    FRAC = round(14740000 * 64 / 14745600)
+         = round(63.975694444...) = 64
+
+FRAC = 64 is 0b1000000, but DLF only stores six bits. Its effective value
+becomes zero. Since N is also zero, the baud generator is disabled. The
+rounded divisor should instead be N = 1, FRAC = 0.
+
+This Python code follows the unsigned DIV_ROUND_CLOSEST calculation:
+
+    uartclk = 14740000
+    baud = 921600
+    k = 6
+    base_baud = 16 * baud
+    quot, rem = divmod(uartclk, base_baud)
+    frac = ((rem << k) + base_baud // 2) // base_baud
+    print(quot, rem, frac)
+
+Output (integer divisor, remainder, fractional divisor):
+
+    0 14740000 64
+
+> The maximum rem can get is base_baud - 1.
+
+Yes. For baud = 921600 and k = 6, frac rounds to 64 when:
+
+    14630400 <= rem <= 14745599
+
+Since rem = uartclk % 14745600, the corresponding clock ranges are:
+
+    14630400 + n * 14745600 <= uartclk <= 14745599 + n * 14745600
+
+where n is a nonnegative integer and uartclk fits in its unsigned type.
+In these ranges, the function returns quot = n and frac = 64. The DLF
+field becomes zero without incrementing the integer divisor.
+
+> Try to write the commit message yourself and squeeze it to the point.
+> Better to move most technical details to the comment near to the conditionals.
+
+I have shortened the commit message and added comments for the carry and
+saturation checks in the prepared v3.
+
+> Isn't it already guaranteed by the above?
+
+Yes, serial_8250.h already includes serial_reg.h. I have removed the
+extra include.
+
+> With the added code it's better to split
+> *frac assignment from the quot/rem ones.
+
+I have moved the blank line before the fractional calculation. I will
+send v3 separately.
+
+Best regards,
+Rui Wang
+
