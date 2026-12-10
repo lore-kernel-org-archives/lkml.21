@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796866870;
-	b=CFKDfyF5t1y1SJQjEMjZC4FImrKu3r+l2nRN6pcYdsWtZ7DZZ+gB1D0YJO9JUNizYd3g
-	 gY9M/eILKg3D6wn+uOLZXrX1ooH4X/Cvax756YZ/exWctBMC/b058eCZAx1kxRvVQsT+7
-	 WhPUiHewZxYVgj4EvhbX67kARpFp6L7Z6Vd3WymDpNsx7pRhldxYGAIOyaKU3iAMthYPj
-	 rS/2+J7UglJMKIbHRgIdl+N7QTuyrtyfl6QhNBlaVk6tAXsmQ6Y2yb8i4iM/7TZq8VvXh
-	 K9j9Ds+fQx/bbTSta4PBSXlVrYHUzE2vqH3bw/oEBrZQ0zIfjNCtP89nNH7M8HamNzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866870;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796866936;
+	b=1Pt+uMis+HOP9s0xgXBklq9qxiTNlfJM3zKH5Rcz7hgp/igcEldr09fEKCJvgZf/bYaY
+	 mdPg/P9bbbh5b13aZHu6ZbuHBHkXPfVHN9Olv/v+KJq3cnN+FMXdDq+qKWdtMI/bVO21w
+	 96Er3rzDa3/ukSTZhkatUrGBCMP+XH+i86INb8YK88wAOEnuv0CzYnqQmpzLJJ6FqktRy
+	 4YLM4dEj2uwt+zkuPS6z5cxqoHQEMkd4NL6qe7UtuwgZiYq169vijFSScINxpYTj6jR3D
+	 cpsADSJlxpKy0ZULXnlbgdgS0fQ91Qqo2i5mXo7w0uAEtFsAGx9EeZeM31lu+JZVzXw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zC4EqbzJfJsEm2kj3CEigbT+GVD/bxnwGdB5aevKRpc=;
-	b=1I7u1Sa6iB+RkdWH5wg70eXi/xu7efNh0DDmcmBY43lZX1TLDGE/OEySZvIKcxCTBQts
-	 P3/34gQKLNLtsYdkYf56k55OFd6JdYmXWJ+I5ANSGR0Kd8J6lCK0EeoPoNXlqcoawhElR
-	 Atoki5s+/NLsIALqt4loBXoFJ6LSjoe2S5uy5J/ncPnXrGy68vVcPxjiudA8cCAfn8Q8D
-	 tQyTEDTcBvTuaJ1cx4HQhM4+rNFZCZUOxU80udSE74gqQ7VVENUqq5/sReAWqW8HJq7hK
-	 aQC99mVLUnJquDvPr+LA7SfcLJgYmovgn3ewa+QKQqT7KSq6gLUgQaCWCNTjiPlwMdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=AgmD428t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
+	b=aqfmRwTJnzRDGBwqYGedLfFB1xSyn9ExsylMRhk81VwE0il1mg9sQgERaU0s9UbjCkBj
+	 sZ46X4y/fioOsEXIPy50ZWWZMrh94gqaTe3BurOP4Vhgqmkrsz8JYChS1CLeAAu211GFT
+	 Gvci7Uw6s9HPHUXHbO3pnS4Vvl1YcQkf+rcopYoN3/3VTIuAB3D65JEM68BAPHQjB3rSe
+	 oYCJnLlJwXPbNtMkuJAAeF0EyC1ydKBdu1INVJs6frd0VlnBOx4Fbx6/IjXsMM8RoxJZ1
+	 AvbdRDc/jF0U7YysAFyVRJIMeXfx295HkrUko5uKR39oYMass6oQixv9tTmIiTqWIDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t13vQNUz;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F038606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F038606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06B3606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=AgmD428t
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0918f9e6cso7284965ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:41:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796866870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KVXwJlMbvKdQmt6uruSVK787iXHCeM//xRtfU0Z1SqjsbqGQiTgY09zT7RxZ6RU+Z2
-         cfguSfqFS7C3eBtcBvqyf2GF2DboG83xXYFz8jYnmnQEvgfHebtR+xAOro6TBDnHhnMb
-         N/EqvnILsYK2jweFtAg27AI88dBYpZW1llkAjyfnDMonpQZucll1dA1yafakRUOU3547
-         q4uicXha2K0Eclu2QlxRs6CmW43ifMoqdXjZ8JbO/xUk9mryCT3ET/CxsZufJq4QkSn3
-         /0h1zHXQGH0kFZQWVCxnXi9ZkYqSsZsRSD0GWHy2ujdITT/qcP72f71aTpupKnbD+RIc
-         vgug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zC4EqbzJfJsEm2kj3CEigbT+GVD/bxnwGdB5aevKRpc=;
-        fh=z1KqQDtWPcnZBknA+2aG94RrMkYRo2taX5TQKLdxCWk=;
-        b=a2VPfNN77VhnwQcKrghTNv2Lsm4SrV5dj937wCJEa0J1LO9R6Kf0gAGIE0O2cDU4/f
-         e6lRFZhE/jWy98t/SIVCy0slI1LsRoO8B/Yzjkc2yxvMoC37HzXgXFQ3xAqmZMqmEGrg
-         zppgiv+2KfQf9ZnCCpkn31xIvTdaz73Mig+Ee9rz9Af+cjM0ViVBe1EmAsbufePU7ZX3
-         5BvNJqS4M9q22zzldnyYACezUh+I1ZLF2PAfiAGSHXUzrjGYtyMvX8dopF2mFJepC9MF
-         Qt18oXzEV5aLH2Bnn7S94NFNV0BemlIA6zOuUWS/+qorQIqTBcXJXuAofhrd2AXRxeTF
-         WZvQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t13vQNUz
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3282db206d3so284104eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:42:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796866870; x=1797471670; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zC4EqbzJfJsEm2kj3CEigbT+GVD/bxnwGdB5aevKRpc=;
-        b=AgmD428t67MaYKcwIhQxyuODsixal2YWmc9BLeK+c2uONjz+7mgj+zZy344pByC++U
-         lV9nFl7M2yob34nAg6lJtXg+PhY/1b5W8OSrHEMdxfClqUw5GUTPoLIjWa9tbjJQP5Yn
-         CF9xznGCY+QknUWDqrVPxZ0CcSPD1Vy2llQoh3+TixPooUFobpwpughxEL2mYgnTRk3N
-         OVbaVr2WKM7t50EQQC5vPcwvr6fRfvSC8OLU48Jdw2EBjgyOBjjzfutokLnt7lPmHO4P
-         cs4UdAtT7S4wfqifhFrCl+be3I7/2BYRZ83Z7oAw/+j1RifBeMuc0Ojt4iBYR23HCQaV
-         /39Q==
+        d=gmail.com; s=20260707; t=1796866935; x=1797471735; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
+        b=t13vQNUzBolTCv4oe8iqyWz7Jm2csVAkoFi+ZZmGRDWkZlhco//7UUVN1Z9Ca+8eoj
+         UXpkB9OF+vRdMGejpTdRh69p7nZT72z2SVFtCxqrfIv+nrrqH7tJ8XU5scdkpNhkF/Wc
+         8HyUvVfkghsn96/Yyj3KaLFIXqwS3uAyJ0hKXU4oNVhdasBoq5yZWNdC9Hvjv6PJL5O6
+         gKFyfIJ4Bb4XC7df1iKI8qKzMcRPn91aim/wE7pfN/t9g0GTDtd54RVsv/ff9qpwqkN5
+         dk1TrP+mXwPlTRYv+KX6oj7eh+8lu7RduPd/HoSprJifGBDQXyMJlehv2U52mGGf4kIO
+         kXiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796866870; x=1797471670;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zC4EqbzJfJsEm2kj3CEigbT+GVD/bxnwGdB5aevKRpc=;
-        b=yMeJIOd4qd51WHi3swun/kjEh30Xm1goKR4fOVPMkAU70gHuKHk/TcQPNZ9TEHRgoW
-         EVkrl8f/vSU8TxDUNhTaWwM3i9XkIHixl06jVLJCHOVAB7/u39zzlT/NVWT0xlo6ZWp/
-         cp2dhtwnsPCJTwJcFP+vIqEddNe07W1+ex72V0wgbh6GbKpMAYDxg8S9KwKh10Ettaqf
-         b/zkvyEyzcPSEviVTEB9pkdi7m80/pJGgreEAj6byC9RBwihcktqPfDUsmhycICqvYE5
-         4fAStlnZzSweL4/pLOBBcIR+JUsFknX/jbyJy3g/5e9js92+3QdexYjGkdMicMUN9ozc
-         A4dA==
-X-Forwarded-Encrypted: i=1; AL+hErE9hPEMGfqG4Bjrd+UCL1++s0OiAXPyOo2rO3+P2Ti6AZf/crnAxRA6s2gzeBdLHHi2Na2nF3/33o2URl0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5JAITmzl1gRjtpNsFE+5B0BuI1TvbF3Bk6/ExZ8bo9YU6QTEB
-	dHo6dwPHCS6SXMIjSsZ2dJ0VE5yQShscP87+iwkI08gc5cIu8b3sPvnzwNQ0Qfb9UF6UW5eKeec
-	dNH5sWG6v4ribWOFTbTMzUN+JkdU0pzTFz6+BPUvH0r9Il6pGlN0mpA==
-X-Gm-Gg: AZFdTZcEuacxX61rJXQ94cxRGvDryjuBgRG5ARLj8yHnXbob9mttTRiyChnb+4PYFVY
-	PYljqUBuihkGnfKa9wRpGNXh50d0bA5lmgeUqFXkKcdZXFqgQX9fHJaaDVrMtBsLZveHvSg6tqu
-	szUP+dkw/0m5w1Z9D5ipNiAo4haeC8ggfoSG9SG0Pbb7356lTlj31bEYdsyAi4tHPKeQSe0UPdH
-	5kFZHwEswqaGhTwBAuoq5DFi7ZUk6sUiImn70KjIKkXc3dZG4jheKBbce/h56YjYq0nhkCCExvt
-	uEtV87xu8cNrFTNTH2vpRAkfsUUjfL74M3E5o3+jIhya+Z9BDLqbKu9NiaufAjC+rjkGIqOuh+H
-	i0qVtAG3np91AqVx1xGtBZMXG8T0kUD+W7NbcUSPJZDi3LNbxceg+hglLk6wLofyfab6Z
-X-Received: by 2002:a17:902:ea08:b0:2e9:95c0:7c50 with SMTP id
- d9443c01a7336-2f42c57f21dmr41485535ad.71.1796866869748; Wed, 09 Dec 2026
- 17:41:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796866935; x=1797471735;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
+        b=i9yPUPpdwCfGwXmpaoWktBppmB+0kISOfTHon7U70tVFsrtXsnIVQdW17SYu/MDLSK
+         2MwkRqknSLWhfxwuRfjoa9f/WYF2bq7RmY4Il2GMjOkULeRfnwiZXB0HDXw1ePlflVXp
+         rNYn6UNB1Z1tBt7yFlhRQoChyHXGrKb76EkXSTrt0ItbBrDo+w9E88mYN8PGm2a4YDQv
+         uDSCf6AKg4+B/c0gr9g6SypyOG5zGvaIqUHrCOqkh2J4je23CdT7IQpBtmE7p3HNDu5Q
+         Vt3DEJejGJf7LGRa5F9RLZORqY85YU+YfORRu4X1XhFSWvOU5NBL521JzmnlfEA8FcFg
+         slaw==
+X-Forwarded-Encrypted: i=1; AL+hErFME5ttF8du7HxUZ/pqUikjn9KQvNpsEU3QMm3JBV8xthOOiF24ZgCBPW0W+vE3o04yTzHJmVVHc6YvsrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnxnWHYH06pXcbhqby1wkxzNq5AhbEXsctcP23yFqd2yq0hzEh
+	+UVv+knw87dlr6rs/oVBjAVrbvdCDySH6kDxvm1Xq2kq4G/hwDOwfqiG
+X-Gm-Gg: AZFdTZcHirlAtJQ4ZUD0qeoutGuRDOJeyZakStpnkBTcaCdqhVHfwlItWCJH9CjPqPx
+	9JfIXzVwERJTPnJ1Cr3cgr+PBbZ4kxPOro2OMW4BaX8o/Zks7RvbAp3vH59iPKmg90Ina0Yr1Ei
+	4WReCwTz2OrFRiFXEztXZ4B0rsgj4g9ff0xKo1CXyJbKWoK/TF68eiQN8xpbEqYWdIdYGpzBtgs
+	H3uS6A1c48W5/rv7F5+oNBAzo68wqyQwndxBLKrYM3/T67fAOlMWJ3Spw1loFqlD0K1l9TrWztI
+	4zk+UBIB62OhTNZtDQIh9S4rck+T/bukpA/9nbQCtA8/i/gz6INKdorSneE1is0ESnf6EEfAuQc
+	97RkIgiZqinW3yKsYHxWOwdxP39DsW/o8ViUSzCVuwrjwGCO9eUigY00cobg2gH0jYNwZa5cqUv
+	ER7yAmEVA5uS6tkP2Dl9RaxV9RZoOGWWnBEpAbK7FEKC8//4WMxlfnuyuF/BahfCBdWbPdsEv8U
+	g8NS1AAjUAb6m2Mo1b+yig3tQkaSlsR8CcS2Z11SmaD9JRQOA2uomqc+SKANQDCWuRZKwkaeHGv
+	yUE2+SCc2DaEpUGr/wDHQe8mmYCjQNNipRAnTDpofEZ2HP2zNQTcC5qjN1YK/dLG2ryVfB1QN2g
+	=
+X-Received: by 2002:a05:7301:d813:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-389bc346eb9mr4540979eec.20.1796866934732;
+        Wed, 09 Dec 2026 17:42:14 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm15943566eec.29.2026.12.09.17.42.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:42:13 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Eric Anderson <ejona86@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Weihong Guan <weihong.guan@gmail.com>
+Subject: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
+Date: Thu, 10 Dec 2026 01:41:55 +0000
+Message-ID: <20261210014155.1436295-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,56 +100,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1791023194.git.tjdqudcks0424@naver.com> <d7e10b50556ab3b79c7132018249f6f7c608411b.1791023194.git.tjdqudcks0424@naver.com>
- <asLNxHYQ/xQ6KaWy@hallyn.com> <CAHC9VhRMCfahvx89HjSoHfyKR27swLdt2HZuM1enmoi_gxRyRg@mail.gmail.com>
- <CAJ-EccMjtVkvM5bZzUKDAPcOAKZbd1Lc59oNrW0U8m=s+4R9eg@mail.gmail.com>
- <CAHC9VhSZVo-TMR7Z9xM=ECVB5xFZhdnHK-OHpE_i=1g4dhTfNw@mail.gmail.com>
- <CAJ-EccMqBPQatR1m_cKikB1K-b+XTLb75zGANFk6z+rzbp3Spw@mail.gmail.com> <CAHC9VhScpZ-Jg=ifwJmy3rz_Q+_3fQa2+K63ZkzxxyBrcRCm3Q@mail.gmail.com>
-In-Reply-To: <CAHC9VhScpZ-Jg=ifwJmy3rz_Q+_3fQa2+K63ZkzxxyBrcRCm3Q@mail.gmail.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 9 Dec 2026 20:40:57 -0500
-X-Gm-Features: Aa3M54ruwVKaLg-pKBApHvOHOvaKPrRiecsCtTmLwFtp772i1K5bQKFH_84RsZQ
-Message-ID: <CAHC9VhRXAF_1c708tPOs0VjvT+Mji=mP4xPa8yg18aGSaAucyg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] security: safesetid: use real GID for GID policy lookup
-To: Micah Morton <mortonm@chromium.org>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, tjdqudcks0424@naver.com, 
-	linux-security-module@vger.kernel.org, James Morris <jmorris@namei.org>, 
-	Thomas Cedeno <thomascedeno@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, security@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 5:39=E2=80=AFPM Paul Moore <paul@paul-moore.com> wr=
-ote:
-> On Mon, Nov 30, 2026 at 12:40=E2=80=AFPM Micah Morton <mortonm@chromium.o=
-rg> wrote:
-> > > I guess it's up to you Micah.  If you want an excuse to get current o=
-n
-> > > merging patches and sending pull requests to Linus this would be a
-> > > good one.  However, I also understand that it can be a non-trivial
-> > > amount of work for one patch (which is why I made the offer).
-> > >
-> > > Let me know what you would like to do; both options are fine with me.
-> > > If you need some help on the administrative side, e.g. sending stuff
-> > > to Linus, let me know and I'll do my best to help you out.  If you
-> > > would prefer me to include this in the LSM tree, please reply with an
-> > > ACK tag so I can include that in the merge.
-> >
-> > Thank you! Yes, let's include it through the LSM tree this time and if =
-people
-> > continue to poke around the SafeSetID code base and send patches I'll
-> > resurrect my GitHub SafeSetID repo and start handling the pull requests=
- myself.
-> >
-> > Acked-by: Micah Morton <mortonm@chromium.org>
->
-> Sounds good.  Are you also okay with the selftest (patch 2/2)?  If so,
-> can I also add your ACK to that patch?
+Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
+atomic phase") rk808_power_off() runs in the final power-off stage, with
+interrupts disabled and from an atomic notifier chain. That is right for
+the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
+RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
+transfer. Every power-off of an RK3588 board with an RK806 now warns:
 
-I'm going to go ahead and merge patch 1/2 (the fix) into
-lsm/stable-7.4 now, we can sort out patch 2/2 (the tests) later when
-Micah has had a chance to look at that.
+  reboot: Power down
+  Voluntary context switch within RCU read-side critical section!
+  WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/0x3e4, CPU#0: shutdown/1
+  Call trace:
+   rcu_note_context_switch+0x39c/0x3e4 (P)
+   __schedule+0x9c/0xddc
+   schedule+0x34/0xe0
+   schedule_timeout+0x80/0x104
+   wait_for_completion_timeout+0x74/0x154
+   spi_transfer_one_message+0x3c4/0x640
+   __spi_pump_transfer_message+0x1ac/0x480
+   __spi_sync+0x2a4/0x428
+   spi_write_then_read+0x11c/0x200
+   rk806_spi_bus_read+0x54/0x88
+   _regmap_raw_read+0xf4/0x174
+   _regmap_bus_read+0x44/0x9c
+   _regmap_read+0x60/0x108
+   _regmap_update_bits+0xfc/0x14c
+   regmap_update_bits_base+0x54/0x80
+   rk808_power_off+0x64/0xfc
+   sys_off_notify+0x40/0x6c
+   atomic_notifier_call_chain+0x5c/0x88
+   do_kernel_power_off+0x54/0x6c
+   machine_power_off+0x18/0x24
+   kernel_power_off+0x80/0x90
 
---=20
-paul-moore.com
+Keep the I2C PMICs in the final stage, and register an SPI-attached
+one in the prepare stage, which may sleep, as it was before that
+commit. Sebastian Reichel proposed the same split in 2024 [1].
+
+Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
+
+Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebastian.reichel@collabora.com/ [1]
+Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic phase")
+Assisted-by: Claude:claude-opus-5.5
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+---
+ drivers/mfd/rk8xx-core.c  | 16 ++++++++++++++--
+ drivers/mfd/rk8xx-i2c.c   |  2 +-
+ drivers/mfd/rk8xx-spi.c   |  2 +-
+ include/linux/mfd/rk808.h |  3 ++-
+ 4 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+index 058cd4ed6..97b585354 100644
+--- a/drivers/mfd/rk8xx-core.c
++++ b/drivers/mfd/rk8xx-core.c
+@@ -761,8 +761,10 @@ void rk8xx_shutdown(struct device *dev)
+ }
+ EXPORT_SYMBOL_GPL(rk8xx_shutdown);
+ 
+-int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap)
++int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap,
++		bool is_spi)
+ {
++	enum sys_off_mode pwr_off_mode = SYS_OFF_MODE_POWER_OFF;
+ 	struct rk808 *rk808;
+ 	const struct rk808_reg_data *pre_init_reg;
+ 	const struct mfd_cell *cells;
+@@ -874,8 +876,18 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
+ 
+ 	if (device_property_read_bool(dev, "system-power-controller") ||
+ 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
++		/*
++		 * The power-off stage runs with interrupts disabled. The
++		 * Rockchip I2C driver has atomic transfers for it; the
++		 * Rockchip SPI driver always sleeps, so an SPI-attached PMIC
++		 * (RK806) is turned off from the prepare stage, which may
++		 * sleep. Drop this once the SPI driver can transfer atomically.
++		 */
++		if (is_spi)
++			pwr_off_mode = SYS_OFF_MODE_POWER_OFF_PREPARE;
++
+ 		ret = devm_register_sys_off_handler(dev,
+-				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
++				    pwr_off_mode, SYS_OFF_PRIO_HIGH,
+ 				    &rk808_power_off, rk808);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret,
+diff --git a/drivers/mfd/rk8xx-i2c.c b/drivers/mfd/rk8xx-i2c.c
+index 161b25fbe..f6e137ba3 100644
+--- a/drivers/mfd/rk8xx-i2c.c
++++ b/drivers/mfd/rk8xx-i2c.c
+@@ -243,7 +243,7 @@ static int rk8xx_i2c_probe(struct i2c_client *client)
+ 		return dev_err_probe(&client->dev, PTR_ERR(regmap),
+ 				     "regmap initialization failed\n");
+ 
+-	return rk8xx_probe(&client->dev, data->variant, client->irq, regmap);
++	return rk8xx_probe(&client->dev, data->variant, client->irq, regmap, false);
+ }
+ 
+ static void rk8xx_i2c_shutdown(struct i2c_client *client)
+diff --git a/drivers/mfd/rk8xx-spi.c b/drivers/mfd/rk8xx-spi.c
+index bb85fe605..fba4b0582 100644
+--- a/drivers/mfd/rk8xx-spi.c
++++ b/drivers/mfd/rk8xx-spi.c
+@@ -94,7 +94,7 @@ static int rk8xx_spi_probe(struct spi_device *spi)
+ 		return dev_err_probe(&spi->dev, PTR_ERR(regmap),
+ 				     "Failed to init regmap\n");
+ 
+-	return rk8xx_probe(&spi->dev, RK806_ID, spi->irq, regmap);
++	return rk8xx_probe(&spi->dev, RK806_ID, spi->irq, regmap, true);
+ }
+ 
+ static const struct of_device_id rk8xx_spi_of_match[] = {
+diff --git a/include/linux/mfd/rk808.h b/include/linux/mfd/rk808.h
+index 7ffc904c8..1c3ac851c 100644
+--- a/include/linux/mfd/rk808.h
++++ b/include/linux/mfd/rk808.h
+@@ -1469,7 +1469,8 @@ struct rk808 {
+ };
+ 
+ void rk8xx_shutdown(struct device *dev);
+-int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap);
++int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap,
++		bool is_spi);
+ int rk8xx_suspend(struct device *dev);
+ int rk8xx_resume(struct device *dev);
+ 
+-- 
+2.47.3
+
