@@ -1,80 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925768;
-	b=3NLoM1HwIQNMcZUCBOgDe26acld5G79thRUw/Vj7qfvdoTJ5aaB88tnqFUfw096pjhkL
-	 d/Bj6y8fAj5t5yHuZaYimym4urdnDywy5D9MyJEi7Ys8CT2XWJn43hlyVHBfEh5bmdbm8
-	 kXtDFLA8B6Jj/ZaY27Da/RgKG/ExaPFybC/n6+cMp3uhJn2oaT0rd4Y7TD96+2oRk+e5d
-	 Ifcpy6n1EATLEYryWYN+j6dq9b8dICN+Lq6ufZcue8mbLNteo3OpA8jhh2+9IwP9sI8hh
-	 Bgu5h3qJBmbAxl8GjKpUsdyCsoGwHPDunspTya+5A657Db5YpoIzWpaXpbsEszb2V+w==
+	t=1796925783;
+	b=F2rdYCKJesRIp/4MdJoQ/Lnee56MIJyysiOu8t6fZU7IxJNBvUqe1kgfRYBb3RyMuf+h
+	 sZ4/mzjGeUu/BAb8mO5nzVPEPlGgItwn9oAfkE8ilFkxZvrNxSjSH0//zxgM3bxWqKDEI
+	 2NcVjyjhKy21zVALZMpsoL+SNaZ6/JkH1CIiSFBAP9qHrcxmJiSImM+x7qW+Lv3OLb7Qi
+	 5hGKYOk+f5y172oKOvnLPx8cbQL7O6vwfaN5fdLZMttQ/+9UeLDePheVzOP7xN/zYxqQ9
+	 R2JoZ0luMT2NcEYYy/a3HPAeVps7S6VzmGIs/Waq4VEJz2FTrl6ji0Tm1uhMjsv6K3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925768;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=u6YA55I58rBgiv2REE2uXrKZeWX4RjmaBtswxh/10u0=;
-	b=SgKWWzjxmqqSOYe6vnkL4hDJK0VUq8BViHs4NKPDn6dDXXDJyTBrG0JJ2BtcaOwIMyDD
-	 Ylwi9U/PGccmcBBZHe01JjqxAbyRftMg0VIzQQwNETGdGDu3YYzL+zsRRkd+5aFLM8zxM
-	 hfsEQWTRf8OOdMT9IYpM877u8dgEvxhyjL0eB0We3TaGJk0CQhDMFbSOeNAcZh1prSN46
-	 4jUe/0BbqkZ9i64nzUNpedxkc8b5FL3Sbgbe/v75JTUrlwySeZt/vN61x5qqT/nZV8TRM
-	 VA/r0xIdi7SLbgt6pyOqKXGnTbItpeVA3g8XGz5c+vw95xnq+7HPq6xxlD8Z2vqdiVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925783;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NM0z48rugQked3iqPxvV92s8LPjt2/RDtCNwsibD50I=;
+	b=bmjjbg7y+ActTdP7wYRVwmJYs9PDXdp8agYGFk5h6lquK7aRMgGeOAaUf8IgpUw4oEay
+	 MTIPsN35XWqVxuPrnZr2gs6H9dFs5kNUHXfVN9wdeLgxbP/xfDJIVcjhHJTgAlULGvwro
+	 YRvUZKBHCfzartm9NyeW7kC+h9bAPiG5Gd+n1O0Dtne9RkwHH1dgdjzITtldII4klgFgz
+	 8jEiSs6glFao4a9MBOYt88Zu5rxlMcJT+c2ABYvJm1il9DCO4x633fvQyz6vqjXRY8cxs
+	 wG4nhA0oudtZVaXZUx5sxkTL68MGMayiFmwc5qoQPYPW/NWiY6/xbXEZah4zD3NCYWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QA1iSwEO;
-	arc=none smtp.remote-ip=203.205.221.209
-Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fQXBLQ5L;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38668606A31A;
-	Thu, 10 Dec 2026 18:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38668606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31B1606A31A;
+	Thu, 10 Dec 2026 18:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31B1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QA1iSwEO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796925757; bh=u6YA55I58rBgiv2REE2uXrKZeWX4RjmaBtswxh/10u0=;
-	h=From:To:Cc:Subject:Date;
-	b=QA1iSwEOlMR2hkhyYLtKgd6XPpMVqhPYSsn8xDSmmJUxMLZcTYBnIJQ+/xw1A/syl
-	 3z0IcT0i7fJUL3so9thexw4afyGbawVpKJakTS0JqZYSUUDqvNwlGaWTBLhOWeWmNZ
-	 Zu22hDwN46SYbB+XZLfc0dsRT5iO9W0ASZWUVZ3s=
-Received: from aosc-gaokun3.lan ([113.200.136.234])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id A232A30; Fri, 11 Dec 2026 02:02:34 +0800
-X-QQ-mid: xmsmtpt1796925754tk0swh73r
-Message-ID: <tencent_9324A0BD5FEC4C8F34258EC75BB4F80E7105@qq.com>
-X-QQ-XMAILINFO: M2SvzgchpLqfMcucQ6CBZCxuaWTVR9jiL3wi8xx+05vg4oeDio+T2Piq0OoY37
-	 L+M+mkcZOtkF9t2XLOGaQTRbssNaOMtizKCwrr7NvBK56sq4kN+m4pAegLw6F+REf0XpZ9F3ETIt
-	 Reh4BS3xW5/5I+ZxvR3Yr4swpG7VZ5XuljI4PgVaIMQ9f9GkDjN5QEVS0jzDQrQngJ122neoCutq
-	 M4aNKLYvwHd2dGhAaPhjnz/4iCcl/A+ZQ9FCnj4laKGSQYrGkhvTLbkuxXtjQCpjetxwjNuujVkn
-	 Cx3YecGPR5ae1KICQgijXthoDRcQ4b2n5Kp83iYcG43OLI58R+T/CvvOtQHeerMDCI7Z/Me+ohRP
-	 Dry34sa3ql3yxMZ3iFikPn8ciVJAADcSl8C6Tp374eWei03BdMm0ieldAgYe8UWfxSYAAPDKB/oO
-	 aNTL5z4nFuz5h1USpYLLo3eih7GClBt8FrzpP6Xg7Fnn4zfwVKM+pFPaOw9MgUrx2N7CDtvpKHyA
-	 D9kkk5bMe9Y70ECLys0FsSd1QcQK+VjPtI0qS9LDQ+MJ6yM8ZWJYd0jga58/WOP2ZA1HkCk7c2Be
-	 5Kw0yT1iYDKwmXpV8NMmHAkhLedxKuMRaiGvwsOSegCHp4snbJTEiev1Newo/GKW/DVjv6ZftPD0
-	 CNSz7Szoh1S32XNjROjAdyjikOyq4B9czF94gECQr8rOI04Y4O7hiKIwjcKnB1xm1ZFTmHAowyID
-	 gRZDCkG8TdwWRGSLVL0I8yOGlgZfN7/MQE6p2M3ikQBmqJHc51Y1NU/nDL8pph5Ijom4r/A4f5nF
-	 24HVoNu9bfoyVwBvwr1N31O7VO92NgrSZuP4AObUe8HUkojskhOZMd0ZLT2P3dwZ/OYW8I4r8mAl
-	 IgeNQSzumUe0wakIEcBRhZAFCe9GEttfgv0saEvIe9nC0U3v1lD1hOj9J/OUXFCJcVANqVy93RpB
-	 rBsRDUgOrtLNoWay2E7lc6hO25aQUtsl6UUWompnWOWW3mkJNLqsyotdw+9r8knEN5gG/iOjqY6X
-	 5ZJArqLtATOAPvZRM5pJlTfDtjMm4DUmQc5KRJ0ZcCvEjyRAXSOZv1YRX1bnoYjta9TXEOx1PVSv
-	 AoAiQLSYirTvHNodwlyWogQBK1W9/7SnabkHqz
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Gray David <3059305632@qq.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Xilin Wu <sophon@radxa.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] misc: fastrpc: cap SC8280XP CDSP IOVA below 0xf0000000
-Date: Fri, 11 Dec 2026 02:02:34 +0800
-X-OQ-MSGID: <20261210180234.14697-1-3059305632@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fQXBLQ5L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796925783; x=1828461783;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NM0z48rugQked3iqPxvV92s8LPjt2/RDtCNwsibD50I=;
+  b=fQXBLQ5LJh0yZ/5enGUssD2ijaqHuWZRISZrTp0UfDc7rpqhWulBzm4I
+   Jzysm+j3R2zg1ol2B32r2eZkL2iIPit4jJs4T9Jz97YRiw5Lbuw6T6pQy
+   etbP7PlR/es12fWDyiq45Ru2w17YUd0GZtB4GpzFqIZFY3aOkBkHkGtId
+   y3i+iMR91CI3JRxJmBI9sA+PIoE2lDOvPFVHjJmU+bfoeGQgDJOVI+reb
+   96l6q6dSnJe6YsQxsnakhlF6gNZL9CSALzxw//xaYJHYl/w7cq6BfK8OP
+   V7EQ51jl+gnQ3vW8mp92juIkttEVkuh2a9Vy6BVAK43Aj3NAtkSN+HxzB
+   Q==;
+X-CSE-ConnectionGUID: XtvrI3IYRTe1k4V5dbz6rA==
+X-CSE-MsgGUID: /6+MsspATVucsD2gO30ZZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5978599"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5978599"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 10:03:02 -0800
+X-CSE-ConnectionGUID: /9M0xJAHSo6hwcer2/UqiA==
+X-CSE-MsgGUID: RNbJ20F4SjGaknYKHM/Zbg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="16056733"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 10 Dec 2026 10:02:58 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbiTo-000000006rl-0GzQ;
+	Thu, 10 Dec 2026 18:02:56 +0000
+Date: Fri, 11 Dec 2026 02:02:50 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>, netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] octeontx2-pf: create the workqueue before
+ register_netdev()
+Message-ID: <20261211015639.cRj9AqTU-lkp@intel.com>
+References: <5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,104 +90,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF@stu.pku.edu.cn>
 
-On Qualcomm SC8280XP (Hexagon v68 CDSP, firmware
-CDSP.HT.2.6-00722-MAKENA-1 on Huawei MateBook E Go), the CDSP QuRT
-kernel (qurt_mapping_create) rejects 32-bit IOVAs in the top 256 MiB
-window (>= 0xf0000000) as well as below 0x80000000, returning
-AEE_EQURTMEMMAPCREATE (0x8000054d):
+Hi Yuanfu,
 
-adsprpc:CDSP:fastrpc_loader.c: mapping_create failed for addr: 0x2ff800000
+kernel test robot noticed the following build warnings:
 
-Because of_dma_configure() and fastrpc_cb_init() configure a full 32-bit
-DMA mask (0xffffffff), iommu-dma allocates top-down starting at
-0xff800000, causing every CDSP user PD creation
-(FASTRPC_IOCTL_INIT_CREATE) to fail out of the box.
+[auto build test WARNING on net/main]
 
-A reserved-memory iommu-addresses region cannot express this constraint
-on existing SC8280XP DTBs since the fastrpc node has #size-cells = <0>.
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuanfu-Xie/octeontx2-pf-create-the-workqueue-before-register_netdev/20261208-224700
+base:   net/main
+patch link:    https://lore.kernel.org/r/5A84043A-BEF3-4FF5-B361-CA5AFF5C3FFF%40stu.pku.edu.cn
+patch subject: [PATCH net] octeontx2-pf: create the workqueue before register_netdev()
+config: alpha-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211015639.cRj9AqTU-lkp@intel.com/config)
+compiler: alpha-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211015639.cRj9AqTU-lkp@intel.com/reproduce)
 
-Add an optional dma_limit_cdsp field to struct fastrpc_soc_data and
-configure both streaming and coherent DMA masks via
-dma_set_mask_and_coherent(dev, 0xefffffff) for SC8280XP CDSP compute
-context banks. This keeps top-down iommu-dma IOVA allocations below
-0xf0000000 (within the valid 0x80000000..0xefffffff window).
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211015639.cRj9AqTU-lkp@intel.com/
 
-Match SC8280XP via of_machine_is_compatible("qcom,sc8280xp") in
-fastrpc_rpmsg_probe() when using default_soc_data so existing SC8280XP
-DTBs work without requiring a new DT compatible.
+All warnings (new ones prefixed by >>):
 
-Tested on Huawei MateBook E Go (SC8280XP) with fastrpc_test and ONNX
-Runtime QNN HTP v68 inference.
+   drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c: In function 'otx2_probe':
+>> drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:3423:1: warning: label 'err_unreg_netdev' defined but not used [-Wunused-label]
+    3423 | err_unreg_netdev:
+         | ^~~~~~~~~~~~~~~~
 
-Analysis and patch drafting were assisted by AI; all changes were
-reviewed and tested on hardware by the author.
 
-Signed-off-by: Gray David <3059305632@qq.com>
----
- drivers/misc/fastrpc.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+vim +/err_unreg_netdev +3423 drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ea0adc8..0b3c12b 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -306,6 +306,7 @@ struct fastrpc_session_ctx {
- };
- 
- struct fastrpc_soc_data {
-+	u64 dma_limit_cdsp;
- 	u32 sid_pos;
- 	u32 dma_addr_bits_cdsp;
- 	u32 dma_addr_bits_default;
-@@ -2495,6 +2496,17 @@ static int fastrpc_cb_init(struct platform_device *pdev)
- 		dma_bits = cctx->soc_data->dma_addr_bits_cdsp;
- 
- 	spin_unlock_irqrestore(&cctx->lock, flags);
-+	if (cctx->domain_id == CDSP_DOMAIN_ID && cctx->soc_data->dma_limit_cdsp) {
-+		rc = dma_set_mask_and_coherent(dev,
-+					       cctx->soc_data->dma_limit_cdsp);
-+		if (rc) {
-+			dev_err(dev, "DMA limit %#llx setup failed\n",
-+				cctx->soc_data->dma_limit_cdsp);
-+			return rc;
-+		}
-+		return 0;
-+	}
-+
- 	rc = dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
- 	if (rc) {
- 		dev_err(dev, "%u-bit DMA enable failed\n", dma_bits);
-@@ -2627,6 +2639,17 @@ static const struct fastrpc_soc_data kaanapali_soc_data = {
- 	.poll_mode_supported = true,
- };
- 
-+/*
-+ * SC8280XP CDSP QuRT (qurt_mapping_create) rejects 32-bit IOVAs in the top
-+ * 256 MiB window (>= 0xf0000000) with AEE_EQURTMEMMAPCREATE.
-+ */
-+static const struct fastrpc_soc_data sc8280xp_soc_data = {
-+	.sid_pos = 32,
-+	.dma_addr_bits_cdsp = 32,
-+	.dma_addr_bits_default = 32,
-+	.dma_limit_cdsp = 0xefffffff,
-+};
-+
- static const struct fastrpc_soc_data default_soc_data = {
- 	.sid_pos = 32,
- 	.dma_addr_bits_cdsp = 32,
-@@ -2730,6 +2753,9 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	unsigned long flags;
- 
- 	soc_data = device_get_match_data(rdev);
-+	if (soc_data == &default_soc_data &&
-+	    of_machine_is_compatible("qcom,sc8280xp"))
-+		soc_data = &sc8280xp_soc_data;
- 
- 	err = of_property_read_string(rdev->of_node, "label", &domain);
- 	if (err) {
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+8e67558177f8f5 Hariprasad Kelam     2022-02-09  3407  
+ab6dddd2a669a0 Subbaraya Sundeep    2023-05-13  3408  	otx2_qos_init(pf, qos_txqs);
+ab6dddd2a669a0 Subbaraya Sundeep    2023-05-13  3409  
+165475779ba1d4 Sunil Goutham        2020-01-27  3410  	return 0;
+165475779ba1d4 Sunil Goutham        2020-01-27  3411  
+ca57d1c56f4015 Arnd Bergmann        2025-02-19  3412  #ifdef CONFIG_DCB
+efabce29015189 Suman Ghosh          2025-02-13  3413  err_free_zc_bmap:
+efabce29015189 Suman Ghosh          2025-02-13  3414  	bitmap_free(pf->af_xdp_zc_qidx);
+ca57d1c56f4015 Arnd Bergmann        2025-02-19  3415  #endif
+efabce29015189 Suman Ghosh          2025-02-13  3416  err_sriov_cleannup:
+efabce29015189 Suman Ghosh          2025-02-13  3417  	otx2_sriov_vfcfg_cleanup(pf);
+b1dc20407b5920 Hariprasad Kelam     2021-06-11  3418  err_pf_sriov_init:
+943f3b8bfbf297 Hariprasad Kelam     2026-02-06  3419  	otx2_unregister_dl(pf);
+b1dc20407b5920 Hariprasad Kelam     2021-06-11  3420  	otx2_shutdown_tc(pf);
+1d4d9e42c2406b Naveen Mamindlapalli 2021-03-18  3421  err_mcam_flow_del:
+1d4d9e42c2406b Naveen Mamindlapalli 2021-03-18  3422  	otx2_mcam_flow_del(pf);
+e99b7c84fd574d Sunil Goutham        2020-03-25 @3423  err_unreg_netdev:
+e99b7c84fd574d Sunil Goutham        2020-03-25  3424  	unregister_netdev(netdev);
+d0bb818e772f8f Yuanfu Xie           2026-12-08  3425  err_destroy_wq:
+d0bb818e772f8f Yuanfu Xie           2026-12-08  3426  	destroy_workqueue(pf->otx2_wq);
+fe079ab05d49ff Bharat Bhushan       2024-12-04  3427  err_ipsec_clean:
+fe079ab05d49ff Bharat Bhushan       2024-12-04  3428  	cn10k_ipsec_clean(pf);
+af7d23f9d96a3e Yang Yingliang       2022-10-10  3429  err_mcs_free:
+af7d23f9d96a3e Yang Yingliang       2022-10-10  3430  	cn10k_mcs_free(pf);
+f0a1913f8a6f94 Subbaraya Sundeep    2020-11-15  3431  err_del_mcam_entries:
+f0a1913f8a6f94 Subbaraya Sundeep    2020-11-15  3432  	otx2_mcam_flow_del(pf);
+c9c12d339d9336 Aleksey Makarov      2020-08-24  3433  err_ptp_destroy:
+c9c12d339d9336 Aleksey Makarov      2020-08-24  3434  	otx2_ptp_destroy(pf);
+05fcc9e08955b7 Sunil Goutham        2020-01-27  3435  err_detach_rsrc:
+ef6c8da71eaffe Geetha sowjanya      2021-09-01  3436  	if (pf->hw.lmt_info)
+ef6c8da71eaffe Geetha sowjanya      2021-09-01  3437  		free_percpu(pf->hw.lmt_info);
+5c0512072f6517 Geetha sowjanya      2021-06-29  3438  	if (test_bit(CN10K_LMTST, &pf->hw.cap_flag))
+5c0512072f6517 Geetha sowjanya      2021-06-29  3439  		qmem_free(pf->dev, pf->dync_lmt);
+05fcc9e08955b7 Sunil Goutham        2020-01-27  3440  	otx2_detach_resources(&pf->mbox);
+5a6d7c9daef392 Sunil Goutham        2020-01-27  3441  	otx2_disable_mbox_intr(pf);
+5a6d7c9daef392 Sunil Goutham        2020-01-27  3442  	otx2_pfaf_mbox_destroy(pf);
+5a6d7c9daef392 Sunil Goutham        2020-01-27  3443  	pci_free_irq_vectors(hw->pdev);
+165475779ba1d4 Sunil Goutham        2020-01-27  3444  err_free_netdev:
+165475779ba1d4 Sunil Goutham        2020-01-27  3445  	pci_set_drvdata(pdev, NULL);
+165475779ba1d4 Sunil Goutham        2020-01-27  3446  	free_netdev(netdev);
+165475779ba1d4 Sunil Goutham        2020-01-27  3447  	return err;
+165475779ba1d4 Sunil Goutham        2020-01-27  3448  }
+165475779ba1d4 Sunil Goutham        2020-01-27  3449  
+
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
