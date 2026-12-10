@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920024;
-	b=cVmcRApFuu9BneYdN/ZYNRARW8ybTXrfOrMIiew1rLPT/Ps9QeZdUNdrMy6aEwDK/U1n
-	 torRCQB6aUmgsD45ihBkbh+va4AOW34FHGS/XSXffnxewhm5BM690okkQaMANGcsNFcED
-	 37unKIJcmzqHSml/tfu51bI4vha4z8yBwtsci8r71qfBLN9tU/sIYNlyeeiQ9L1RBzZE8
-	 yyHtOPRQs6WZgGbGX5RsU2bXlw/tQbpvn1hGu4sQJ1DIKodMVT+ng3isEVhRUzHWVrSff
-	 haJg5IbojMdD3z3/2W//N51KWGSM85fTWCxHrqZ+AKcJtvC/exY9l/Ui5MzGMfzeJ5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920024;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=jiUZxFnM8LEQPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=;
-	b=IWMGiS6nHQNDOpNb7RxnLX4SCXJsOwhEHsuun8Qty90JUrwjOKgM0U60LvOCFTbFMP18
-	 nv4G5sU3iwax1z8gq9uG2/c2rapRHnNooKz/1VXgd13VDb3zHUei8+hIxgI4lBPUrxQOv
-	 eCNGf2F3oEt5QdA1yFLTBtITrM/gzNn1mTTbaOZr2c2WufDgiTEifFTWuHwsuRf1bvJC9
-	 vph+JBder74Kj4ivAOxElkagzSjw2LkIJhyl6EgJsxwaQPauPN+Ap26XVCGN5Byv6v6uu
-	 mEVWtG/VSrk42P5YJXpiZ4+abvC8c2rGz9PNTZ/2E+rN24wPwK+d0sHgq/Ujb2KUweA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796920032;
+	b=YCbrgjcwfeH4k12W/TuuZDpVKv7kbTYbfDnb/E7NS7ns7uLPevAxZ6SWI8F+ZJse2fwH
+	 z8NVzUKg89EO6R+YbTOQCAvozHgxDh5qvB0WwGotDJ4fMtm3IqHKFVk1GuAd6WOxE5WTU
+	 YKOOWrN1k4xoxbGEVXnrBYkIRmRhXPDklgU0xoxSKgN0IDMKH8oItyXl7n4PmPa+FFsHd
+	 fbYUQUABt6xsUDjdFVkijl9KikZlO+1kPHYbqBqlU4cPl1CqeJyR3vS6Yrn7YnFtnYNqA
+	 Ji1ENo8QNxO/jKOaafzuKB2R+FlyhLSecosj3Dd2wx4liOfBDHpfybm9LGowRwGolDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920032;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iNG7+RicuaVgs7FVtiZ4QkNiVbEhRmNCfMAUbA6qUTk=;
+	b=dEOyYTRLJDowU7y+QFoPQ/kw3yTChzNUp7WH4WaRk9VJQvsmzKYYGk3/eYj+H+ply3CA
+	 by+XyVnLIgVIsyK+NnTtNfbXsL7EjcGCLLXlNPRediAIxMt0fQ1aIk1jMMzJuFBaZHmdL
+	 Odw+FVHElwBWs8w+lv3Bm+/x2Xucw5k2n74zLIGTM+2jkSXEj0jKS3ze2ZHIU9J+PRkHi
+	 4OasVscvcHknNRIQRDE+2ba1pZjaqZ43ZdvyomaDB8uiLmc2SYlBBARf6nGTqAxcIV2+A
+	 YNRUsguCXDoX0DPD5n3c3G7LP4sUMjhE8KQk1y+O95GcH50/by4iz4RQfxKq1tAiPFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKc3lrRy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BDE606A6B9;
+	Thu, 10 Dec 2026 16:27:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKc3lrRy
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796920031;
+	b=0JbSmk5wPoROKnzUX5+eBSc6XCMUBH5KezPZluR1HTgpR/sFHm85yKlJ0eqwI/icFGZB
+	 3SEZgB3DmY0Z89jpJWL6HsF4QdtfnAY+Df+5bcknWk+vGtCRMXm8dz40ffLhKAkzEarnh
+	 drNhm8UU7Gjatcea1xPZHjufHXVZ+2jIO24xRGrQYWwHmwPWS5U5pswGCXrS8bCUpPXcP
+	 NSO+ylKiqIYIDt4pWrQvKMNuiQ6IK685qP6hDquKgvnQHaQuo2IOXbeYiDMbjBcBmpfyA
+	 ZLSvcaHKGG0nz5+7AB0aq7Pvefso5pl/351u62Vt8G5sp3s2h0Tojl3BX0xEAnZZFaw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796920031;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iNG7+RicuaVgs7FVtiZ4QkNiVbEhRmNCfMAUbA6qUTk=;
+	b=0aS/EW8fM1KIwgz1sYxnOm+GIRkMnlDkl1EKsrgOG/nICTLCU8yphANRKOD4dSKmWLyY
+	 eT3sgy15N3HiSXnxNpeNYL1IjHYmBdCQr9SSbmiwINXXo6Fv1c83Kv6xVTsdes9VfH3aj
+	 QIFa/DYjS3G+kW7/DJOCb6WFmZ1WmQYajHWKunFbZT9JTMy5PFz9StnGU94d0vBIZEVRa
+	 QaFeJekiFim+3lRGxA99GLVl9OwMyVzPyq6NBnnKNnKUZyebPpDw7bIpvdNz8gPdrTMQ/
+	 HVh84JJ4Pf1rk0F31fmLsCSELRHAz0VTAxXIhD92LiRiabSQPlGerq4g/zCSFwHAO+w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDCA606A335;
-	Thu, 10 Dec 2026 16:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDCA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BA47KIo1029316;
-	Thu, 10 Dec 2026 08:26:38 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=jiUZxFnM8LE
-	QPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=; b=XCxZJ6+212RbI4aubWLPdEryevo
-	l/PlIdKkp5D7MqYa/d9PR+htnTDpeNXdgOeJMB4pscx/JZX+cxH1cirmktLkeEVW
-	Kv6jlLgNbAtnwQjb+fPB3WRphZDPOwyOedQDyn1ouC6ZZ2TFZCZSyrVc4RnNAfGQ
-	/pfQjCfK4seb6z182BNvt9TdKzR/wSCQQz5QZDx8fQ9mH0vVWxYhv79cGG2ghenv
-	KA65njs9wD7SR8CkKBJ15qNRUK8zja+7BsmLS/Lw7rU2TziA+JdSHfonqDDThz6T
-	rTPUM17+i8/+JmWSNOH+u4Cugaknx0AAoG8s16MtVqUN8RuCFEooTMNI9aw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jfm25kske-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 10 Dec 2026 08:26:38 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
- 2026 16:26:36 +0000
-Date: Thu, 10 Dec 2026 08:26:35 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        "Jonathan
- Corbet" <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Stefan
- Hajnoczi" <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        "Jason Wang" <jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <axrSu45rw7zXe2Ki@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <axrBxx5qezmgXHSH@sgarzare-redhat>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9BF711F00A20;
+	Thu, 10 Dec 2026 16:27:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796920031;
+	bh=iNG7+RicuaVgs7FVtiZ4QkNiVbEhRmNCfMAUbA6qUTk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AKc3lrRyUkY0pz81O7NI1c2F1RZJubM22o15CrcLm3Po7cxKdNfSFMiMDoZAzJJrW
+	 Cfel5VrOA31oZH3Tomq+gneDBjOuuOtOnH2jWkrxIIBVz4RGV6XdJ2SNXKy6yyeo+P
+	 oLpc4xJZtJa9LU9dnMk/2+fb2GZSsTUvVXJJ1O0LgPS49KAbw1ttTg6r3iItSBdCCo
+	 KtlTGjKjDAtV0G/z3d0+7Yjb+l4qOt78rdraCns3rddLXpZ1PYQ4QXdCYHVVyozzqR
+	 Tq1VtQHBvnzhtwtm6FBFJMHPRixZUgsr89OOM2cV3xTPZaUgvJ8ScCNaIAB430TS/M
+	 3jhJv95WSIvTg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2BE74521AC;
+	Thu, 10 Dec 2026 16:27:10 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 16:27:10 +0000
+Subject: [PATCH RFC net-next v2 4/8] dt-bindings: net: dsa:
+ mediatek,mt7530: add the MT7620 switch
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,161 +83,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <axrBxx5qezmgXHSH@sgarzare-redhat>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX+SPwHiJJfyCY
- Ikl7WLu62DPWhcXvf9IdG7e7k9PSjcfH2mHOYJEA+m/XQOZzLuVtaBi96gEKSn0imqj3i8y/dri
- P38aS+AfEj887kpadxyWUYLWfeRB6P9egglSL+nntuFilKAB1V6N7i6kJiRNNCotc6gzLbYDSYk
- 4N73vfLjVMZsdTLGYQh6Gqoeat14Qi+GPbRvulOsRdoT3RFfYvXBDXjMnN25DwCYSDjFso8XzjW
- y5zCqAmQ6T4Y9aceE5+MBRinvr5FKgf5qRXMwGGEaLT1/iidyh8/cEUQMDizXS92nvR3MUuAThV
- tg7hd6L4X6RjLnkxOXBH0z5/tKqWeeH/WfO0o9e7T40Hj+jJCubd6W9WAbGB2RI+IPH9rFw2xG5
- AxzTuvNIftMpJIPToPJ4v7Q5fK+aewQVwHv5tSc82ieHWwyVu1zEkWU2bCFjI0ohdXV5HqnLU7S
- RI1Pb/D3apLaAA9v+WA==
-X-Proofpoint-ORIG-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
-X-Authority-Analysis: v=2.4 cv=WN3qzXsR c=1 sm=1 tr=0 ts=6b1ad2be cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=VabnemYjAAAA:8 a=obkYGYCa9eBnJMKJB6kA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXy+Ppha6jUaUQ
- vSQLSB2Hm9J7uL2On3rUmcFun1bLno4YXilrLTBtzNKhjr2GZOjmACIUZigfXVWOZBiOTDu6XjI
- rINR7T6hSPlNlkZNe9zIW38Fx0F205E=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-mt7620-dsa-rfc-draft-20261208-v2-4-18fc0c79bd05@gmail.com>
+References: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
+In-Reply-To: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+ SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920027; l=3097;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=CFu5owSIQvNS1/MgJBcjyaSDN12WfKBcWdY3Mc/1lh4=;
+ b=EVzOP+TqgPSgqfq/b1V81uaWAUCb2Ib6vWw0SN3O9z8X2aTgTv1XPlfQ/jDSWtqcZZ74AqxtY
+ 1Soo/HcLhr3A2wY+eTbXWQpMKhXSTZwfzLrc4YdBkL3jnkXnWoeoQkK
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 04:21:49PM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:06:52PM -0800, Bobby Eshleman wrote:
-> > Namespaces let a host isolate a VM's vsock traffic to a specific
-> > namespace, but in a guest vsock traffic cannot be isolated to a
-> > namespace. The vsock device is hardcoded to global mode and can't be
-> > moved into a local-mode namespace.
-> > 
-> > Introduce a vsock generic netlink family with VSOCK_CMD_DEV_NETNS_SET,
-> > which moves the device to the namespace given by the netns-fd or
-> > netns-pid attribute, as rtnetlink and devlink do, or to the namespace
-> > the request was sent from if neither is given.
-> > 
-> > VSOCK_CMD_DEV_NETNS_GET reads the assignment back, reporting the
-> > namespace as an nsid relative to the caller. VSOCK_CMD_DEV_NETNS_SET
-> > replies the same way for the namespace the device was moved to.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace. A
-> > privileged user wishing to "unassign" the device can move it to the
-> > init_net, which is hardcoded to global mode (so no unassign call is
-> > necessary).
-> > 
-> > Connected sockets that can no longer reach the device after a move are
-> > reset with ECONNRESET, so as to prevent reachability from the previous
-> > and now disallowed namespace. They are reset the same way as when the
-> > device is removed (see virtio_vsock_reset_sock()), which keeps the
-> > semantics simple: the old namespace sees the move as an unplug.
-> > 
-> > Device netns assignment is rejected when it would cause a CID collision
-> > (e.g., moving a g2h device with CID 10 into a namespace with a nested
-> > H2G VM with CID 10). On namespace destruction, the netdev approach
-> > cannot be emulated. A netdev's IP addresses are removed before it
-> > returns to init_net, which makes an address collision impossible, but
-> > the vsock device keeps its CID. Instead, namespace destruction is
-> > deferred until the device has moved. Again, CAP_NET_ADMIN in the init
-> > user namespace is required for the assignment.
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-[...]
+Describe the switch integrated in MT7620A/N: memory mapped, five 10/100
+PHYs on an internal MDIO bus, a link interrupt, separate switch and PHY
+resets, and a system controller phandle for the pin and PHY mode
+registers. The other compatibles keep their single "mcm" reset.
 
-> > 
-> > static void __exit vsock_exit(void)
-> > {
-> > +	genl_unregister_family(&vsock_nl_family);
-> > 	misc_deregister(&vsock_device);
-> > 	sock_unregister(AF_VSOCK);
-> > 	proto_unregister(&vsock_proto);
-> > 	unregister_pernet_subsys(&vsock_pernet_ops);
-> > +
-> > +	put_net_track(rcu_dereference_protected(vsock_g2h_net, true),
-> > +		      &vsock_g2h_net_tracker);
-> > }
-> > 
-> > const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
-> > @@ -3247,13 +3657,18 @@ EXPORT_SYMBOL_GPL(vsock_core_register);
-> > 
-> > void vsock_core_unregister(const struct vsock_transport *t)
-> > {
-> > +	netns_tracker old_tracker;
-> > +	struct net *old = NULL;
-> > +
-> > 	mutex_lock(&vsock_register_mutex);
-> > 
-> > 	if (transport_h2g == t)
-> > 		transport_h2g = NULL;
-> > 
-> > -	if (transport_g2h == t)
-> > +	if (transport_g2h == t) {
-> > 		transport_g2h = NULL;
-> > +		old = vsock_g2h_net_swap(&init_net, &old_tracker);
-> 
-> IIUC here the device goes back to init_net without the has_remote_cid()
-> check that vsock_g2h_net_assign() does. If, while the device was in a local
-> netns, a vhost guest in a global netns took the device's CID
-> (vhost_vsock_set_cid() allows it, since the g2h CID is not visible from
-> there), after reloading the virtio transport we end up with the same
-> collision that assign refuses with EADDRINUSE. Is that acceptable as a
-> corner case (maybe worth a comment/doc note), or should we handle it
-> somehow?
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ .../bindings/net/dsa/mediatek,mt7530.yaml          | 50 ++++++++++++++++++++--
+ 1 file changed, 47 insertions(+), 3 deletions(-)
 
-This can happen and unfortunately I think we just have to accept it. The
-same collision already exists if we do an unregister, start the
-vhost-vsock/VM with the colliding CID, and then register again, all
-without namespaces, and I'm not sure how to resolve it perfectly. Don't
-love the idea of blocking registration and yielding possibly unexpected
-privilege to /dev/vhost-vsock... though I guess if users already have
-the power to introduce CID collision bugs its maybe not any worse to let
-those users block g2h registration.
+diff --git a/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml b/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+index 80cda7ec5cb6..41cfa3fa87a8 100644
+--- a/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
++++ b/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+@@ -27,7 +27,8 @@ description: |
+ 
+   The MT7530 in MT7620AN, MT7620DA, MT7620DAN and MT7620NN SoCs has 10/100 PHYs
+   and the switch registers are directly mapped into SoC's memory map rather than
+-  using MDIO. The DSA driver currently doesn't support MT7620 variants.
++  using MDIO. They use DMA descriptor metadata for CPU port tagging and have
++  sixteen VLAN table slots, one reserved for VLAN-unaware bridging.
+ 
+   There is only the standalone version of MT7531.
+ 
+@@ -76,6 +77,9 @@ description: |
+ properties:
+   compatible:
+     oneOf:
++      - description: Integrated MT7620 switch with five 10/100 PHYs
++        const: mediatek,mt7620-switch
++
+       - description:
+           Standalone MT7530 and multi-chip module MT7530 in MT7623AI SoC
+         const: mediatek,mt7530
+@@ -164,14 +168,25 @@ properties:
+       reset line is used.
+     maxItems: 1
+ 
++  mediatek,sysc:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      MT7620 system controller containing the integrated PHY and Ethernet
++      pin configuration registers.
++
+   reset-names:
+-    const: mcm
++    oneOf:
++      - const: mcm
++      - items:
++          - const: esw
++          - const: ephy
+ 
+   resets:
+     description:
+       Phandle pointing to the system reset controller with line index for the
+       ethsys.
+-    maxItems: 1
++    minItems: 1
++    maxItems: 2
+ 
+ patternProperties:
+   "^(ethernet-)?ports$":
+@@ -273,6 +288,35 @@ $defs:
+ 
+ allOf:
+   - $ref: dsa.yaml#/$defs/ethernet-ports
++  - if:
++      properties:
++        compatible:
++          const: mediatek,mt7620-switch
++    then:
++      $ref: "#/$defs/builtin-dsa-port"
++      properties:
++        resets:
++          minItems: 2
++        reset-names:
++          items:
++            - const: esw
++            - const: ephy
++        interrupt-controller: false
++        gpio-controller: false
++        mediatek,mcm: false
++      required:
++        - mdio
++        - mediatek,sysc
++        - resets
++        - reset-names
++        - interrupts
++    else:
++      properties:
++        mediatek,sysc: false
++        resets:
++          maxItems: 1
++        reset-names:
++          const: mcm
+   - if:
+       required:
+         - mediatek,mcm
 
-I can definitely add a comment/doc note in the resend. And maybe worth
-exploring a fix for both scenarios in the future (if possible)?
+-- 
+2.53.0
 
-> 
-> > +	}
-> > 
-> > 	if (transport_dgram == t)
-> > 		transport_dgram = NULL;
-> > @@ -3262,6 +3677,10 @@ void vsock_core_unregister(const struct vsock_transport *t)
-> > 		transport_local = NULL;
-> > 
-> > 	mutex_unlock(&vsock_register_mutex);
-> > +
-> > +	/* The device is gone, so release the namespace it was holding. */
-> > +	if (old)
-> > +		vsock_g2h_net_release(old, &old_tracker);
-> > }
-> > EXPORT_SYMBOL_GPL(vsock_core_unregister);
-> > 
-> 
-> Note: the following nits were flagged by an LLM-based review, please
-> double check:
-> 
-> - After this patch vhost_vsock_set_cid() calls __vsock_find_cid(), so
->   the only remaining user of vsock_find_cid() seems to be vsock_bind()
->   in af_vsock.c. If so, the EXPORT_SYMBOL_GPL() and the declaration in
->   include/net/af_vsock.h can be dropped and the function made static.
-> - #include <linux/mutex.h> is added to include/net/af_vsock.h, but
->   nothing in the header seems to use a mutex (vsock_cid_lock()/unlock()
->   are plain function declarations). Is it still needed, or a leftover
->   from an earlier version?
 
-Both legit, will fix.
-
-> 
-> Thanks,
-> Stefano
-
-Thanks!
-
--Bobby
