@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875802;
-	b=bMFy0bs6emZ4ZcM2LWOZQEgAnTo6OyllJbqLDUM+VhhcR934HyrHQ3RFJ3qvsl2Qi/HX
-	 8b87kJCjastlX2iM7TMH4Hx+fLSUjhRBqsgqt3iXBqjk788wooGybFaTD6FZ6oGs8silr
-	 6njmtLu0I50oiiPjBjjG5Qor+/tMoaIRhyew5MVabWNT8k52YXqSDshCl6glC+srAUwY4
-	 h2jZyAJbAvYVuiCYNxc06VR5Jth2e3wwRn7y4rjYWK28WKV2Bbm4PbsYbcYIwa5XYn135
-	 X2XeNiT5kUpHGmxz/9Gpj9bN3V7UyZPmzKAqCIipFSbj5s7iICjAkV1vwB/4i6t8b1Q==
+	t=1796875852;
+	b=Vk5RHhz+HTxfZpr3yl0ZuNnIDX/UJ1JH0qPTwXnd54+cRcPKYlDi53lB+dIYBAQyAHTi
+	 HmxjqweeldCtI8bWqliqo5A+FyNArfaciXtzrb3hThryZShTdnJTqiDyEzVoySqIP4JvM
+	 2XX6m0f0MsNjii1c0xxX0Ol1BW0dbsCFIJbUh/4nypgyXIa2qBDfkU6omnxwaXwoWLKSH
+	 cD/pEzVzlyuPN/YfCp0fyONspcV7W5cacP65NzgYRpKoAxN7RRRVECyyoJzzN9tIAf8ce
+	 8gh6H5KkONnhhYw/M/Lv4k9TMdUmeldFJ9DyHbgmjacStZmuzFACzzLyMumb4auhCvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875802;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bNnys/IDKYQriVtlm4tbVFY90c79DdByWSTmqoOwjB4=;
-	b=pSg42uylB7y1DQl88purIPfZc3NaE4+w/WgSq2bXrTkBFmi6bkK12Dakb2S6yhfBkH92
-	 Vzv4sVipJ7yZ7oY7Ty1nMh3v6wNlDxK1inzgb2E5a/EHvBH8FBqvRH0YzZTrAwpSHI15K
-	 wNYUgGMPVvnaEWXGC95/2Fys9zxoY89uaqRIN1jUUEp9tuaxsdUUSc20YoPxNKBM5ArAc
-	 AI4XVgkrfizqUtiqP5f14Gq4YNjwHobUotjV4CLoj6apQCaIkAqpUeHd4zCqA2WcTaPz6
-	 F0o0lYoXN0nil12wu2HjsfNkeDWSEk1sFSNsy/71esBuA3Ra2YfIp/1LRi+davhaqOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875852;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9jQA5Q63zVZ+yPGsW9HJWTC9MR783CKMtHcQtrH1T54=;
+	b=otLFHRxu/x97clbvwhC4qyBImpVfVO/xs+juGcHkEAlzQeCVtWEX/FODOmEd6y5eeLzd
+	 g1TELoNm/bnG27uu6wjw8QDjoup3b2pGE+gdqhEBAE6q0MV26+HLiMvzzwlKQRo7lufGs
+	 xcl80QHZUZKPDSjhe9A50AY88aVIhvFs/orz+NoUn19KGO28gRhYSbgPHBmclh3xlBAki
+	 uOogLYgPW7ufcrEr7izIHyGO9u4p5/XaAUxQ6jG6Do7ByjaVez9XrOaPQSdLUaIr1DPpE
+	 L0VuWkjWpanE4zjj5VIfsY0LXqB3U0iJ70oaY/lr1CMtMxds8QraPsAAbGQxJ+9kqmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SU6T+/1x";
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCgqy+Ua;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99563606A327;
-	Thu, 10 Dec 2026 04:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99563606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E4C606A31A;
+	Thu, 10 Dec 2026 04:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SU6T+/1x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796875801; x=1828411801;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=bNnys/IDKYQriVtlm4tbVFY90c79DdByWSTmqoOwjB4=;
-  b=SU6T+/1xUYJ7LyRIvlyhpIcoOeBjyPvwLpiJghCMdMo2Fz4bjNUnzzp1
-   A2K92qOwmOOyw5f7TAl3XAnRE1NCTJGA2vAmCBJ9eayGbBcCrZ1bgaIMm
-   c2H1pVsfb8JPebd3jpS7hXwSpAxNAWvxTQs2u7ldob3a0HilhtZUreMEt
-   BE13Q1wutXq6TnF/WDe6DaTzBoTEii3gYobvkT2cuPeoG/bJv03HoYQaf
-   YC259beN9+s/RJ9XG7yC/giYZFVqfIt5FWESpzT6dCuxNGjeguVdmleUG
-   trLas95K8pHdXVCYmOyl0oOVALjw9+1TXv7AtTxeIrkLMAkS5HqRHPDb5
-   A==;
-X-CSE-ConnectionGUID: F9B2hgfeS6WGVIMBRci0bQ==
-X-CSE-MsgGUID: 4bWmhcbsQr6qupxxuLDW1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5769606"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5769606"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:09:58 -0800
-X-CSE-ConnectionGUID: 5xg4x4OvS0WLogaiYZ3yKw==
-X-CSE-MsgGUID: sfwgs9dSRT6MycSbzZ7vIQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15657467"
-Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:09:57 -0800
-From: Yogesh Gaur <yogesh.gaur@intel.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: Xi Pardee <xi.pardee@linux.intel.com>,
-	Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
-	"David E . Box" <david.e.box@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/5] platform/x86/intel/pmc/wcl: Put the NPU in D3 during suspend
-Date: Thu, 10 Dec 2026 09:39:29 +0530
-Message-ID: <20261210040929.1016763-6-yogesh.gaur@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210040929.1016763-1-yogesh.gaur@intel.com>
-References: <20261209053109.981058-1-yogesh.gaur@intel.com>
- <20261210040929.1016763-1-yogesh.gaur@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCgqy+Ua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 218001F00936;
+	Thu, 10 Dec 2026 04:10:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796875852;
+	bh=9jQA5Q63zVZ+yPGsW9HJWTC9MR783CKMtHcQtrH1T54=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bCgqy+UasAbGNheYC5jXHhcjvWH2Ug7uv1rPa4YJHq0DC/jykr2micFo1J0rEBwrL
+	 AMfcjHJkJGYf5Hn/Gc9CDLh7qYgC1hZPFQxBr2TRbG6nJ93mXmiAjUZM+Bj+cgZyF4
+	 VzdI2d3sybgWoJIZQnCbPAQ5E9pNN9Gb/T+z8fUZzYx+i1S9ss/xtTHSQLcSMq4Vdn
+	 lhX51Tiect/5YdVTKeGST3f0s7TxTd/qpjA0FKEL9ozQcSiXMO9/HOYdu+UlBXqBev
+	 bpzA+qiDWjqKbhRiUH3bQd8IXS8bQNp2OKFUJ9K/u9061BGK69mpcmwXHlcuz/h8Qk
+	 7QJnQX+pt8Lgw==
+Date: Wed, 9 Dec 2026 20:10:50 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 00/11] perf build: Avoid pmu-events copies and improve
+ build parallelism
+Message-ID: <axomSv9ho1l6kzdw@google.com>
+References: <20261208204900.2063768-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,54 +61,268 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208204900.2063768-1-irogers@google.com>
 
-The driverless NPU device is put in D3hot only at init and on
-resume. A runtime resume brings it back to D0, and the PCI core does
-not lower the power state of unbound devices on suspend, so the next
-s2idle cycle misses PC10 and S0ix.
+On Tue, Dec 08, 2026 at 12:48:49PM -0800, Ian Rogers wrote:
+> This series fixes unconditional dlfilter rebuilds on incremental
+> builds, removes the copy of ~1,013 checked-in pmu-events JSON/CSV files
+> into $(OUTPUT) during out-of-tree builds, hardens pmu-events file
+> discovery against stray and backup files, and removes several
+> serialization bottlenecks in the perf build and build-test:
 
-Put it in D3hot from the suspend callback as well.
+It would be great if you can share the latency profiling result before
+and after this change.  Something like below.
 
-Fixes: 1866c3b93989 ("platform/x86/intel/pmc: Add Wildcat Lake support to intel_pmc_core")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
----
-v2: drop Cc: stable; Assisted-by in the documented format.
+  $ perf record --latency -- make
+  $ perf report --latency -s comm
 
- drivers/platform/x86/intel/pmc/wcl.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Thanks,
+Namhyung
 
-diff --git a/drivers/platform/x86/intel/pmc/wcl.c b/drivers/platform/x86/intel/pmc/wcl.c
-index d34ac916907d..9954d058d359 100644
---- a/drivers/platform/x86/intel/pmc/wcl.c
-+++ b/drivers/platform/x86/intel/pmc/wcl.c
-@@ -482,6 +482,16 @@ static void wcl_d3_fixup(void)
- 	pmc_core_set_device_d3(WCL_NPU_PCI_DEV);
- }
- 
-+static void wcl_suspend(struct pmc_dev *pmcdev)
-+{
-+	/*
-+	 * A runtime resume of a driverless device leaves it in D0, so put
-+	 * the devices back in D3 before entering s2idle.
-+	 */
-+	wcl_d3_fixup();
-+	cnl_suspend(pmcdev);
-+}
-+
- static int wcl_resume(struct pmc_dev *pmcdev)
- {
- 	wcl_d3_fixup();
-@@ -500,7 +510,7 @@ struct pmc_dev_info wcl_pmc_dev = {
- 	.pmc_list = wcl_pmc_list,
- 	.map = &wcl_pcdn_reg_map,
- 	.sub_req_show = &pmc_core_substate_blk_req_fops,
--	.suspend = cnl_suspend,
-+	.suspend = wcl_suspend,
- 	.resume = wcl_resume,
- 	.init = wcl_core_init,
- 	.sub_req = pmc_core_pmt_get_blk_sub_req,
--- 
-2.53.0
-
+> 
+> - Patch 1 (Fixes: avoid unconditional dlfilter rebuilds):
+>   * Replace FORCE on the dlfilters/%.o and dlfilters/%.so rules in
+>     Makefile.perf with write-if-changed command files
+>     (.dlfilters-cc.cmd and .dlfilters-ld.cmd) so unchanged incremental
+>     builds do not recompile and relink all 3 dlfilter shared libraries
+>     every time, while CC/EXTRA_CFLAGS/LDFLAGS changes still trigger
+>     rebuilds.
+> 
+> - Patches 2-5 (Fixes & no-copy pmu-events overlay & hardening):
+>   * Ignore hidden, backup, non-list, and generated JSON files in
+>     metric.py and jevents.py via shared helpers (Patch 2 carries Fixes
+>     tags and sits right after Patch 1 for easy cherry-picking).
+>   * Refactor jevents.py directory scanning into an in-memory map
+>     (Patch 3) and add --gen-dir, --gen-manifest, and --gen-file overlay
+>     options (Patch 4) so generated JSONs live in $(OUTPUT)pmu-events/gen/
+>     for both in-tree and out-of-tree builds without copying checked-in
+>     sources or polluting the source tree.
+>   * Track input file lists with write-if-changed manifests via GNU
+>     Make's $(file ...) built-in, derive model lists from mapfile.csv,
+>     guard legacy $(OUTPUT)pmu-events/arch cleanup with realpath, and
+>     drop the 1,013 per-file COPY rules and orphan-pruning logic
+>     (Patch 5).
+>   * Preserves byte-for-byte identical pmu-events.c and
+>     pmu-events-string.c outputs (and Python-free NO_JEVENTS=1 builds).
+> 
+> - Patches 6-9 (pmu-events generation & test parallelism):
+>   * Scope LoadAllModelEvents() via mapfile.csv so AMD models do not
+>     parse Intel event JSONs and vice versa (and ARM stays scoped to its
+>     vendor), reset global state across LoadEvents() calls, and add unit
+>     tests in metric_test.py (Patch 6).
+>   * Add atomic WriteMetricsOutput() and --output-dir batch mode to
+>     amd_metrics.py, arm64_metrics.py, and intel_metrics.py (Patch 7).
+>   * Replace 136 per-model/per-file metric generation rules in
+>     pmu-events/Build with 3 parallel stamp-gated batch invocations
+>     (~0.5 s wall time for all 136 JSONs: 87 ms AMD, 121 ms ARM64,
+>     503 ms Intel) (Patch 8).
+>   * Move EMPTY_PMU_EVENTS_TEST_LOG and METRIC_TEST_LOG off pmu-events.c
+>     onto pmu-events-in.o so tests run in parallel with jevents.py and C
+>     compilation (Patch 9).
+> 
+> - Patch 10 (header-only prepare dependencies):
+>   * Split phony lib{api,bpf,perf,subcmd,symbol}-headers targets running
+>     only install_headers out of the full archive rules in Makefile.perf
+>     (updating bpf_skel.mak to depend on bpf_helper_defs.h instead of
+>     libbpf.a).
+>   * Use those header targets in prepare and libperf-headers in
+>     LIBPMU_EVENTS_IN so library archive builds run in parallel with perf
+>     object compilation and pmu-events.
+> 
+> - Patch 11 (build-test linter deduplication):
+>   * Pass NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1 to all perf build
+>     targets in tools/perf/tests/make except make_pure and make_pure_O
+>     (including tarpkg via perf-targz-src-pkg) so static checks run once
+>     per suite instead of repeating ~291 linter invocations on every
+>     build configuration, and chain '&&' specifically on make_pure and
+>     make_pure_O so linter failures fail the test cleanly without
+>     regressing make_doc / make_doc_O.
+> 
+> Changes in v3
+> -------------
+> Address the v2 upstream Sashiko review findings on Patch 11 (was 9) and
+> additional local Sashiko review findings & split recommendations:
+> https://lore.kernel.org/linux-perf-users/20261206185123.4143797-1-irogers@google.com/
+> 
+> - Patch 2: Reject empty directory names in metric.IsValidDirName() so
+>   paths containing "//" cannot slip past directory validation.
+> - Patches 3-4 (split from v2 Patch 3): Separate the ftw() -> in-memory
+>   tree map refactor and backup-file hardening (Patch 3) from adding the
+>   --gen-dir/--gen-manifest/--gen-file overlay CLI options (Patch 4),
+>   and validate the arch component via metric.IsValidDirName() in
+>   Patch 4 so leading "./" or "/" paths raise ValueError instead of
+>   being silently skipped.
+> - Patch 5 (was v2 Patch 4): Guard legacy $(OUTPUT)pmu-events/arch
+>   cleanup in pmu-events-clean with realpath so in-tree cleans such as
+>   "make tools/perf_clean", "make tools/clean", or "make O=. clean"
+>   (where OUTPUT points at the source tree) never delete the checked-in
+>   tools/perf/pmu-events/arch directory.
+> - Patches 6-7 (split from v2 Patch 5): Separate mapfile.csv vendor
+>   scoping, LoadEvents() state reset, and metric_test.py tests (Patch 6)
+>   from WriteMetricsOutput() and --output-dir batch CLI support in
+>   amd_metrics.py, arm64_metrics.py, and intel_metrics.py (Patch 7).
+> - Patch 11 (was v2 Patch 9):
+>   * Scope the '&&' exit-status propagation via cmd_sep to make_pure and
+>     make_pure_O (leaving ';' on make_with_gtk4, make_static, and other
+>     $(run)/$(run_O) targets) so make_doc and make_doc_O do not fail on
+>     pre-existing Documentation/Makefile issues while make_pure and
+>     make_pure_O still fail when a linter fails after perf links.
+>   * Forward extra make arguments in tools/perf/tests/perf-targz-src-pkg
+>     and pass NO_LINT_OPT from tarpkg so build-test does not run linters
+>     a second time.
+> 
+> Changes in v2
+> -------------
+> Address all Sashiko review findings from v1 and add Patch 1:
+> https://lore.kernel.org/linux-perf-users/20261206021147.3036701-1-irogers@google.com/
+> 
+> - Patch 1 (new): Replace FORCE on dlfilter rules with write-if-changed
+>   .dlfilters-cc.cmd / .dlfilters-ld.cmd flag tracking (placed first
+>   alongside Patch 2 so Fixes commits can be cherry-picked cleanly).
+> - Patch 2 (was v1 Patch 1): Add Fixes tags (6bd6c5ef6c7a, e205952db771),
+>   extract shared IsValidDirName(), IsValidJsonFilename(), and
+>   _iter_event_dicts() helpers in metric.py, and drop redundant
+>   dot/filename checks.
+> - Patches 3-4 (was v1 Patch 2): Reuse metric.IsValidDirName() and
+>   metric.IsValidJsonFilename() in jevents.py instead of duplicating the
+>   filter logic.
+> - Patch 5 (was v1 Patch 3): Escape '#' via $(pound) inside $(shell ...)
+>   in pmu-events/Build for GNU Make 4.0-4.2 compatibility; guard
+>   manifest $(file ...) writes against make -q and -t in addition to -n;
+>   clean jevents-*-files.tmp in pmu-events-clean and .gitignore.
+> - Patches 6-7 (was v1 Patch 4): Add "assert _args is not None" in
+>   generate_model() in amd_metrics.py, arm64_metrics.py, and
+>   intel_metrics.py for stricter mypy versions; use atomic write
+>   (sibling temp file + os.replace()) in WriteMetricsOutput().
+> - Patch 8 (was v1 Patch 5): Remove any pre-existing stamp and touch
+>   $@.tmp before running $(PYTHON), then mv $@.tmp $@ on success
+>   (removing $@.tmp on failure) so the stamp mtime is never newer than
+>   the generated JSONs (0 no-op remakes instead of 136) and interrupted
+>   runs never leave a stale stamp; force stamp regeneration via
+>   $(wildcard)/$(filter-out) if any individual generated JSON is
+>   missing.
+> - Patch 11 (was v1 Patch 8): Chain '&&' from ( eval $$cmd ) through
+>   echo into $(call test,$@) / $(call test_O,$@) so linter failures
+>   after perf links fail make_pure / make_pure_O; also pass NO_LINT_OPT
+>   to python_perf_target, clean, and feature-dump.
+> 
+> Build performance impact
+> ------------------------
+> Measured on a 28-thread x86_64 host (clean out-of-tree builds from
+> identical worktrees, default JEVENTS_ARCH=all):
+> - Full default build (including shellcheck, mypy, pylint):
+>   * Wall time: 75.98 s -> 65.94 s (-13.2%, -10.04 s)
+>   * CPU time:  472.3 s -> 396.6 s (-16.0%, -75.8 CPU-s)
+>   * Log lines: 2,423 -> 1,165 (-51.9%)
+> - Full build without linters (NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1):
+>   * Wall time: 57.83 s -> 44.70 s (-22.7%, -13.13 s)
+>   * CPU time:  222.5 s -> 142.0 s (-36.2%, -80.5 CPU-s)
+>   * Log lines: 2,125 -> 870 (-59.1%)
+> - Cold libpmu-events.a build: net wall time (excluding feature
+>   detection) drops from 9.22 s to 4.96 s (-46.2%; gross 13.95 s to
+>   8.80 s), COPY rules drop from 1,013 to 0, and build log lines drop
+>   from 1,330 to 60 (-95.5%).
+> - Metric JSON generation: 136 separate Python processes drop to 3
+>   parallel vendor-scoped invocations (~0.5 s wall time total: 87 ms
+>   AMD, 121 ms ARM64, 503 ms Intel).
+> - prepare / single-object builds: lib{api,bpf,perf,subcmd,symbol}.a
+>   no longer serialize perf object compilation or pmu-events (saving
+>   ~1 s of libperf.a compile latency before pmu-events starts, and
+>   eliminating all 5 archive builds for single-object targets like
+>   perf.o or util/symbol.o).
+> - build-test (tests/make): a single shellcheck + mypy + pylint pass
+>   (187 shell scripts and 52 Python files, 291 invocations) consumes
+>   ~272 CPU-seconds (241 s user + 32 s sys); running it once on
+>   make_pure_O instead of ~43 times across make build-test eliminates
+>   >11,000 CPU-seconds of redundant static analysis.
+> 
+> Tool-generated content disclosure
+> ---------------------------------
+> Per Documentation/process/coding-assistants.rst and
+> Documentation/process/generated-content.rst, this series was developed
+> with AI assistance from Jetski. Across interactive sessions guided by
+> the author, Jetski analyzed the pmu-events, prepare, and dlfilter build
+> dependencies, drafted the Python, Makefile/Build, unit test, commit
+> message, and cover letter changes (including the v2 and v3 fixes and
+> splits addressing Sashiko review feedback), and ran the verification
+> checks listed below.
+> 
+> Testing
+> -------
+> Tested on x86_64 Linux (GCC, Clang 21.1.8, bpf-gcc 16.1.0, 28 cores):
+> - Byte-for-byte comparison of all 137 generated JSONs, pmu-events.c,
+>   pmu-events-string.c, and standalone single-model CLI invocations of
+>   amd_metrics.py, arm64_metrics.py, and intel_metrics.py against
+>   pre-series baselines.
+> - Split commit boundaries (Patches 2, 3, 4, 6, 7) individually verified
+>   with metric_test.py, mypy, pylint, jevents.py, and standalone metric
+>   generators; verified --gen-file rejects "//", "./", "/", and "../"
+>   paths with ValueError.
+> - pmu-events-clean realpath guard verified for empty O=, in-tree O=,
+>   symlinked in-tree O= (preserving checked-in pmu-events/arch/), and
+>   out-of-tree O= (deleting legacy $(OUTPUT)pmu-events/arch/).
+> - Incremental no-op rebuild verified via "make -d" (0 extra-metric
+>   targets remade), missing single-JSON recovery (deleting
+>   skylake/extra-metrics.json triggers only intel-metrics.stamp and
+>   restores byte-identical output), make -n/-q/-t dry-runs (0 .tmp
+>   files created), and pmu-events-clean (.tmp manifest removal).
+> - dlfilters: verified 0 CC/LINK on unchanged incremental rebuilds, full
+>   recompile+relink on EXTRA_CFLAGS and CC=clang coverage flag changes,
+>   relink-only (0 CC) on LDFLAGS-only changes, and clean removal of
+>   .dlfilters-*.cmd, *.o, and *.so.
+> - metric_test.py (8/8 tests including test_MapfileVendorScoping),
+>   mypy-pmu-events, pylint-pmu-events, shellcheck on perf-targz-src-pkg,
+>   and tools/perf/tests/shell/jevents_bad_key.sh.
+> - Out-of-tree and in-tree builds, JEVENTS_ARCH={all,x86,arm64,nds32},
+>   NO_JEVENTS=1 (including without python3 on PATH under NO_JEVENTS=1
+>   NO_LIBBPF=1), NO_LIBBPF=1, LIBBPF_DYNAMIC=1 (with BPF skeletons),
+>   single-object builds (perf.o and util/symbol.o confirming no .a
+>   archives compile during prepare), clean, and tests/make
+>   (make_minimal_O, make_doc_O, make_pure_O, tarpkg with linters stubbed
+>   to false passing, and MYPY=false make_pure_O with MAKE_F="make -k"
+>   confirmed to fail even after perf links).
+> - scripts/checkpatch.pl across all 11 patches (0 errors; only the
+>   expected "none none" positional args warning in pmu-events/Build).
+> 
+> Not tested:
+> - Native builds on non-x86 hosts (arm64, riscv, powerpc, s390),
+>   cross-compilation builds, and GNU Make 4.0-4.2 binaries directly.
+> - Full end-to-end "make build-test" on this branch (make_gen_vmlinux_h_O
+>   hit an unrelated bpf-gcc 16 C23 error on BTF-generated vmlinux.h,
+>   which is being fixed separately).
+> - Runtime execution of make_kernelsrc and make_kernelsrc_tools
+>   (verified by expanded command inspection only).
+> 
+> Ian Rogers (11):
+>   perf build: Track dlfilter compiler and linker flags instead of FORCE
+>   perf pmu-events: Ignore backup and non-event JSON files in metric.py
+>   perf jevents: Replace ftw() with in-memory tree map and ignore backups
+>   perf jevents: Support --gen-dir/--gen-manifest overlay
+>   perf build: Avoid copying pmu-events JSON files into OUTPUT
+>   perf pmu-events: Scope LoadEvents() via mapfile.csv and reset state
+>   perf pmu-events: Add --output-dir batch mode to metric generators
+>   perf build: Batch metric JSON generation in pmu-events/Build
+>   perf build: Run pmu-events tests in parallel with jevents.py
+>   perf build: Depend on lib*-headers instead of archives in prepare
+>   perf tests make: Only run shellcheck, mypy and pylint in pure builds
+> 
+>  tools/perf/.gitignore                  |   6 +-
+>  tools/perf/Makefile.perf               | 109 +++++++----
+>  tools/perf/bpf_skel.mak                |   2 +-
+>  tools/perf/pmu-events/Build            | 221 +++++++++++----------
+>  tools/perf/pmu-events/amd_metrics.py   |  71 ++++---
+>  tools/perf/pmu-events/arm64_metrics.py |  46 +++--
+>  tools/perf/pmu-events/intel_metrics.py |  88 +++++----
+>  tools/perf/pmu-events/jevents.py       | 255 +++++++++++++++----------
+>  tools/perf/pmu-events/metric.py        | 217 +++++++++++++++++----
+>  tools/perf/pmu-events/metric_test.py   |  65 +++++++
+>  tools/perf/tests/make                  |  40 ++--
+>  tools/perf/tests/perf-targz-src-pkg    |   2 +-
+>  12 files changed, 762 insertions(+), 360 deletions(-)
+> 
+> 
+> base-commit: a8f12b3d8ab070014eb2908791e52381ddeff077
+> -- 
+> 2.56.1.915.g69d5ec7298-goog
