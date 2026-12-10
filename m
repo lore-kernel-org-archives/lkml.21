@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902205;
-	b=NAMQNnP04ttBMr0bERxKW5ztR3DlAvD5arHJTT7/PF8/K67qDF4LSqS+2XWrMviqeTwx
-	 uM8qUaSPivctrr6zOnaahgYk7R4dlDxVv0qNgAZX0HxNCn3eXtQ9qhWUhPhdZbLiuUuIN
-	 k8eVw1SrX7b5nA9uLZFpjiDqCzZkxTitWu/peROdgx8fxlurhpOQ+gR1AM3mYgsM4vOK6
-	 qMQRoGCcPOn7zozcU9CnfzSWMgbbFhdJCCxif2Fupw2M6QWNdlg9MBavPuESGBwTkREOA
-	 hisKk/6vC+/wlX2OtZw++iutGK9sBdQOtQQeWPsmCVo5PUC57Nl8vH0a7G7+PSNyw7g==
+	t=1796902237;
+	b=TgNL0gP7APeI5wEbeiXF3RjzkzecXiRX6M8LJf5L5D21GvJfoLQuO+CVDik2E+KQvoLI
+	 p1SaG44+YBtzOgOsTmW3uyYj0xtL0Kd1ZYfFnxwt3rjVOxkFXAu9dil1ig0uFUxR8654p
+	 ghNBYxylF7ie2Nx1hYQ08JKy5JMGNgg8hAXa1glruS9NLyGMA6hNnM+Ubhnhyq8zd7tNd
+	 lRgC/fDOenfvmWtBaD/D4yA6v2we0tAXXHuuG8DBycG+y5I/BZxkbbeuF33qTM/6XzhM3
+	 zPjupPHjuDi6oEXxeqrTNDMg+e4TTfNwiZaZroZ+kE3khb9NPtVHq0Gngqw3UKMoUSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902205;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
-	b=pt0AvGrMBHioSSsrBDdMc8E7JApXdvznB/4oIDAeprcbKk9vjlMsc4GT54hCVzsH4auO
-	 vjOuAx/13jXXklttFN/laMTgH59MT08FhQnVCHb0oZxn/qXJLSSe7+lGeWegD/DW6U3hH
-	 XOk4Kl+sZ3hln6FmKzhTEa4aU7GLYQA40tA0HRb+2lhcHyl3SE2ruVoCb5/5LlC/3nNex
-	 uy0PdqJ2ljCkmXhnkEizLvRmUu06Zdfkdvzk5FCU7DBVe08RyYCVEfy7WtOrNmO52TVLt
-	 BCZx5FEnF647+615MqQEig3fRMlFD++B+DKK4XHld9ceamyiV8ao/RRxFrZdsuKhIoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902237;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YyWK04RH+aEmmH1OqxXVARu6SeopXcryDAGeW2E8jPc=;
+	b=zU968ar+irYSlsGGfLxtR3zOAbt0zQS3FINqj2f06pBXXCl7qzpkHi0ax3r9Xk4qs2rh
+	 2knJXBnKVkc7xH0tAitGUrA6S8OL+wnxOGC29JReD69KZ8cPm9O0YsTdUlKEu2g3DcODl
+	 cKk/H5A9cjtc/syCrnFW9TmzI6FKtbYtQ/Q9o/LfdNjlpPHx0gq5CDmTmBNjwm7ZMFJDS
+	 gt3R9YOi+SUmJpcw9JPGFHpIT2exfgxbr7/tWuUD4M9ldpQY7TocIbn4BwSkWaBH4NbGc
+	 Zn0MlvV0B02zrzIk/89r3m4SyCOwVFNeIJBo27V8fBidF2RiyWRLTTstXd/1ohI5UCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bg0pML/x";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5093A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5093A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04349606A31A;
+	Thu, 10 Dec 2026 11:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9BFAB1A1A10;
-	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6599A604ED;
-	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 428B811ED1A1E;
-	Thu, 10 Dec 2026 12:29:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796902195; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
-	b=PXkHX5ZsYyIZjDHSDPxy/eeS4RjM3n3/oIkrbJt0GDA+sosrGlOgv9pQQp5tHqN6pLUaE1
-	r/LgVhADhDWO3Za/j8iFQrDUMKIkW+2yFMR1rFkW/0lFsUKUDg2SzNmDSMLNa+94AF7j/1
-	Dn0KnOz8ojV2kF5dYR0MM9vjvxrzy6lJm33rga1N73G5dCIbqido74gBzmSAxTcWp0efw1
-	OBIESRVY/HVQmPm6tlAOS2FiqWiQ5HdLPCJHZlMO5AzrUyLK8AZ3OL8QTSbi+zQ9gzjt3V
-	0IkLHw5OBZC5cQXs2uvdP+Mvny2N8HONqQ/FNtPZLsl+X3bI0vcKv/3OxJq6mg==
-Date: Thu, 10 Dec 2026 12:29:40 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
- Kannan <saravanak@kernel.org>, Geert Uytterhoeven
- <geert+renesas@glider.be>, Kalle Niemi <kaleposti@gmail.com>, Matti
- Vaittinen <mazziesaccount@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman
- <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony Lindgren
- <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>
-Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- driver-core@lists.linux.dev, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
- Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v11 0/5] lan966x pci device: Add support for SFPs,
- simple-bus part
-Message-ID: <20261210122940.270dd2c3@bootlin.com>
-In-Reply-To: <20261119113758.603074-1-herve.codina@bootlin.com>
-References: <20261119113758.603074-1-herve.codina@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bg0pML/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5380F1F0092B;
+	Thu, 10 Dec 2026 11:30:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796902236;
+	bh=YyWK04RH+aEmmH1OqxXVARu6SeopXcryDAGeW2E8jPc=;
+	h=From:To:Cc:Subject:Date;
+	b=bg0pML/xJ+ta0mE3BHUkR9u2ZFhVQA7v9BIMYGQnUAck5Swm9F42jTuVXLfya/h7q
+	 7HzD13uC3tmt0l9UAW7yO1JwVWTc0y8cLn5kVTyF3VYdBWmJYy5t1f/Nd+NkcnZJOm
+	 zuJgK1RYNQL6jgpviDw9Wvk3U76y15WxeQszCc/LGb08KS+loEBj003+oui3evPt2F
+	 s6z1C7j2KpZtWwo1bmDvFiQWAkpFwZ2NfYijJTC53lew3NIDw9ThhVJhTPE2hAMfnn
+	 5e0MOTBBlUb+cqig+J2WK8MSvNzJwXB5xKleoZpCaolfs6F0w1rz+vYYEet2cG3pLr
+	 jeHmHs5ESTYQA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+	linux-watchdog@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
+Date: Thu, 10 Dec 2026 11:30:23 +0000
+Message-ID: <20261210113032.2108990-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,136 +60,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Rob, Saravana, Rafael, Danilo, Johan, Greg,
+dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
+WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
+reset and disables the clocks during normal dpm_suspend() before
+suspend_device_irqs() runs (and resume_device_irqs() runs before
+dw_wdt_resume() re-enables them), a shared interrupt firing in either
+window causes an unclocked register read while the watchdog is in reset.
 
-I didn't receive any feedback on this patch.
+Track suspended state with WRITE_ONCE()/READ_ONCE() and full I/O-capable
+barriers (mb()/rmb()) so the posted MMIO read-back flush in
+dw_wdt_resume() and the status register read in dw_wdt_irq() are ordered
+portably across weakly-ordered architectures such as RISC-V, and
+synchronise with any in-flight IRQ handler via synchronize_irq() before
+asserting reset and gating clocks in dw_wdt_suspend().
 
-Is there anything I can do to move forward?
+Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
+Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-Best regards,
-Hervé
+v2 => v3:
+ - Add explicit mb()/rmb() barriers and WRITE_ONCE()/READ_ONCE() around the
+   suspended flag so hardware MMIO ordering is guaranteed on weakly-ordered
+   architectures (e.g. RISC-V)
+ - Drop already-applied da9063 and octeon-wdt patches from the series
 
-On Thu, 19 Nov 2026 12:37:51 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
+v1 => v2:
+ - Rework dw_wdt suspend/resume shared IRQ synchronisation
 
-> Hi,
-> 
-> Previously, I sent a big picture series adding support for SFP ports
-> available on the LAN966x PCI device [0].
-> 
-> In this series patches touch several parts and sub-system in the kernel.
-> Reviews have be done and it makes sense to split the series and send
-> parts separately.
-> 
-> This current series is the extraction of patches related to the
-> simple-bus driver. It has to be seen as a continuation of the big
-> picture series but related to this specific simple-bus part.
-> 
-> Patch 1 fixes an already existing issue reported by Sashiko.
-> Patch 2 removes the no more useful remove() function.
-> 
-> Patch 3 depopulates devices populated at probe() when the driver is
-> unbound.
-> 
-> Patch 4 prepares TI OMAP bus-only devices to be populated by the
-> simple-pm-bus probe().
-> 
-> Patch 5 makes the simple-bus driver compatible with fw_devlink
-> expectation consisting in creating its child devices at probe.
-> 
-> [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> 
-> Best regards,
-> Hervé
-> 
-> Changes:
-> 
-> v10 -> v11
->   v10: https://lore.kernel.org/all/20261119110014.582363-6-herve.codina@bootlin.com/
-> 
->   - Patches 1..4
->     No change
-> 
->   - Patch 5
->     Fix commit mentioned in Fixes tag.
-> 
-> v9 -> v10
->   v9: https://lore.kernel.org/all/20261109140916.90625-1-herve.codina@bootlin.com/
-> 
->   - Patches 1..3
->     No change
-> 
->   - Patch 4 (new patch in v10)
->     Prepares TI OMAP bus-only devices to be populated by the
->     simple-pm-bus probe(). This fixes an issue reported by Sashiko
->     related auxdata lookup table dropped in simple_pm_bus_probe().
-> 
->   - Patch 5 (patch 4 in v9)
->     Use of_platform_default_populate() instead of of_platform_populate()
->     for bus-only devices to fix the 'unpopulated grandchildren in
->     simple_pm_bus_populate()' issue reported by Sashiko.
->     Add Fixes tag.
-> 
-> v8 -> v9
->   v8: https://lore.kernel.org/all/20260630102717.413501-1-herve.codina@bootlin.com/
-> 
->   Rebase on top of v7.4-rc1
-> 
->   - Patch 1 (new patch in v9)
->     Fix an issue reported by Sashiko related to possible inconsistencies
->     between operations done at probe() and the ones done at remove().
-> 
->   - Patch 2 (new patch in v9)
->     Fully remove the remove() function.
-> 
->   - Patch 3
->     Changed the way depopulate is performed and use devres feature.
->     Took into account a pm_runtime possible issue (reported by Sashiko)
->     related to async pm_request_idle() triggered when all child devices
->     are removed from the bus.
-> 
->   - Patch 4
->     Use devres feature.
-> 
-> v7 -> v8
->   v7: https://lore.kernel.org/all/20260511155902.34534-1-herve.codina@bootlin.com/
-> 
->   Rebase on top of v7.2-rc1
->   No nother changes
-> 
-> v6 -> v7
-> 
->   Rebase on top of v7.1-rc1
-> 
->   - Patch 1
->     No changes
-> 
->   - Patch 2
->     Fix conflict due to device_has_driver_override() introduction.
-> 
-> Older iterations:
->   Patches 4 and 5 in the big picture series
->   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> 
-> Herve Codina (5):
->   bus: simple-pm-bus: Avoid inconsistencies between probe() and remove()
->   bus: simple-pm-bus: Remove the remove() function
->   bus: simple-pm-bus: Remove child devices when the bus is unbound
->   ARM: OMAP2+: pdata-quirks: Pass auxdata for simple-bus devices
->   bus: simple-pm-bus: Populate child nodes at probe
-> 
->  arch/arm/mach-omap2/pdata-quirks.c |  1 +
->  drivers/bus/simple-pm-bus.c        | 92 ++++++++++++++++++++++--------
->  2 files changed, 70 insertions(+), 23 deletions(-)
-> 
+ drivers/watchdog/dw_wdt.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
-
-
+diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
+index b9a34857810b..cca2415315a6 100644
+--- a/drivers/watchdog/dw_wdt.c
++++ b/drivers/watchdog/dw_wdt.c
+@@ -89,6 +89,8 @@ struct dw_wdt {
+ 	struct dw_wdt_timeout	timeouts[DW_WDT_NUM_TOPS];
+ 	struct watchdog_device	wdd;
+ 	struct reset_control	*rst;
++	int			irq;
++	bool			suspended;
+ 	/* Save/restore */
+ 	u32			control;
+ 	u32			timeout;
+@@ -363,6 +365,12 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
+ 	struct dw_wdt *dw_wdt = devid;
+ 	u32 val;
+ 
++	if (READ_ONCE(dw_wdt->suspended))
++		return IRQ_NONE;
++
++	/* Pairs with mb() in dw_wdt_resume() before accessing MMIO registers. */
++	rmb();
++
+ 	/*
+ 	 * We don't clear the IRQ status. It's supposed to be done by the
+ 	 * following ping operations.
+@@ -384,9 +392,17 @@ static int dw_wdt_suspend(struct device *dev)
+ 	dw_wdt->control = readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
+ 	dw_wdt->timeout = readl(dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
+ 
++	WRITE_ONCE(dw_wdt->suspended, true);
++	if (dw_wdt->irq > 0)
++		synchronize_irq(dw_wdt->irq);
++
+ 	err = reset_control_assert(dw_wdt->rst);
+-	if (err)
++	if (err) {
++		/* Pairs with rmb() in dw_wdt_irq(). */
++		mb();
++		WRITE_ONCE(dw_wdt->suspended, false);
+ 		return err;
++	}
+ 
+ 	clk_disable_unprepare(dw_wdt->pclk);
+ 	clk_disable_unprepare(dw_wdt->clk);
+@@ -416,6 +432,12 @@ static int dw_wdt_resume(struct device *dev)
+ 
+ 	dw_wdt_ping(&dw_wdt->wdd);
+ 
++	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
++	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
++	/* Pairs with rmb() in dw_wdt_irq() to order MMIO before suspended. */
++	mb();
++	WRITE_ONCE(dw_wdt->suspended, false);
++
+ 	return 0;
+ 
+ unprepare_pclk:
+@@ -619,7 +641,8 @@ static int dw_wdt_drv_probe(struct platform_device *pdev)
+ 	 */
+ 	ret = platform_get_irq_optional(pdev, 0);
+ 	if (ret > 0) {
+-		ret = devm_request_irq(dev, ret, dw_wdt_irq,
++		dw_wdt->irq = ret;
++		ret = devm_request_irq(dev, dw_wdt->irq, dw_wdt_irq,
+ 				       IRQF_SHARED | IRQF_TRIGGER_RISING,
+ 				       pdev->name, dw_wdt);
+ 		if (ret)
 -- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.56.1.987.g2ec0ab4260-goog
+
