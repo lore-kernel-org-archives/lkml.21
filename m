@@ -1,53 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915853;
-	b=gt5Ljel4mOqUki2REKuZfrpmVKcsJxiZ4GEzWRghhkTrHtIRG0HhvkmyEVJMr7KXXxC2
-	 Si09urV4rGYPuZpmA9JatHgr/gbseOCcFMZTsbyJPzb+xEwNugzNvRcM7vlHs8gCO/I65
-	 6rU7MJA6Hdp9XmNvP5S+SCY4/kKrta0Cjr9VVaPta8w1YoS8skzwN32GXWgn6pTzzKZUc
-	 THCbzDUzh1jIyG+sS2h/dbuOibTc/RbU52i/Nw6Tpo+evyU0JwezJVGB8yd/wVu/bwMzD
-	 ALNXxjNrP1/J0dQ1W9TQWjeVgsXeVf40AtkLRYyHLYC43CGWVh3g1KqTn0qIe2MZW8w==
+	t=1796915860;
+	b=O86j4/R9545SDu0UyRfQVWHJBkSKg6ekiJzg0Uz/4+gzaVlQbTsach/MA8bDIM1m8UFV
+	 k71L3NS0Uic59oI62IKXk4sUPdnp/jygca9749DyFuounigRad3ePfOiGT6q4eS69u57x
+	 8MI5XGqeKrdhKhx44CCoHKRS26/0nQ6lKJw03RxRGDJCxvScw57sv5/pWTuhyFK0H1oQw
+	 2q2G93R4EemxtfqavFR3h9oULTigynRqGKkkdOSXiDI9YQds0fp/jlxNcWQuBgo2K+Fnr
+	 BJwFC4Jk2oF27TpmiBQ7xUD1cHDm/FH5rONkoRm8Tj25Gwe+h4Xtbglnv+i6f/5fGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915853;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=F1tLglFTa+m+qeSaJHW597YSGejL8wI0oNCapwTTrMQ=;
-	b=D8lkQoSFDVU2i9X9qlvwGrlQieYWCJqMIzgENmBPtiFhHtaYCehUhzW0PI8+S5GXbMtm
-	 ELTaWBfN0XKPh0usVf/4LwX90E8nkRIwWP4Y/w8UQJwr9bYfJNnzdfamRZiHzUHoahuM3
-	 D94lJ6fp65Q7Dv7y9Wc7K4ZBS9hn+mkQsnr81GfCy/A6AEAH2sgwXPZ/RhgC7kvy/uP+C
-	 ReVTz2b3c/hjsEMdPVYbnfUEMbC2mWF/ippVIqiDr5/so4o/XH5jBWDqz5ormViyOkMoc
-	 M4/ES8uo2p3xV21cMEufos8x8NTrL3n9ypKVhE2XwLVHLdF8npqCShnp0GYEroxa3xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915860;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=71RzFt8TKjiwJhX+DxcTdlCK0yYLZP5we4S8q1nHdRk=;
+	b=QTjsFeec/b0AQVNTrrn2jTVUXZvr6vKLMfLSdwdNEEqUGMi02SQJ5fEzbJGcuAZgnoG8
+	 tLg71x2ClUODAkU0kVe7JZcnHvXDUJgUJKi1xv571b3uwZbd2UoMBRgxFH7HtDi3lboW8
+	 z3Qmt57x1quKK0oHQZeEG4UIxaZkJzHzZb3xQ4JneZENxrWXOnoygiY54H6d0D7mlKPMG
+	 bjeMOg0C7ZS/Sgs4LQIDdFKQhgLXLShcQd+cotl9uIA6wRm7BDYOMyF3p+xqncCsBshxX
+	 f88EufF/bp6Ce5EMicjIdL3PWopVe7kQCvkL8rrPOL72fZSAiJGddWE/AxeAkkzHOLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVBa8Xpz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bWW3oXXr;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A97606A6B1;
-	Thu, 10 Dec 2026 15:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20950606A33C;
+	Thu, 10 Dec 2026 15:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20950606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVBa8Xpz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B65A1F00A10;
-	Thu, 10 Dec 2026 15:17:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915852;
-	bh=F1tLglFTa+m+qeSaJHW597YSGejL8wI0oNCapwTTrMQ=;
-	h=Date:From:To:Cc:Subject;
-	b=lVBa8Xpzzgm9HBcVdBhM7ScNP6fEzXLsHJkV9wFCnsSo0K4lYoo/G8cI3GkAO0kvX
-	 Pe4AoFHVoTM7+3wk/wYIetJC7UQS9MgNojqpno3EYpEVJei27dMQlFjE+ni73+pAb7
-	 sxM7JWBnsoxEuQXMqn9zRu4vsEKrIOZVsW1lHA2COXI1sKEiz8JAdAr1MqyVcr77Uj
-	 tccJPxLu9IgXttlFT/zsrEQRcv+aqfRjaPczs7skpLgWOtrfj3le0oBQRtYJexktI1
-	 2xM4E+FYRgawN7z++rGZhBJTkUWd2EATVtEfbtLgFWyap5DNz/kraGCFZUD/KVbsT5
-	 jqK/qdVMSRzcg==
-Date: Thu, 10 Dec 2026 15:17:29 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Helge Deller <deller@gmx.de>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: linux-next: manual merge of the efi tree with the fbdev tree
-Message-ID: <axrCiQ5R1gyLI4RT@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bWW3oXXr
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7079ad4f2;
+	Thu, 10 Dec 2026 23:17:35 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: sgoutham@marvell.com
+Cc: rkannoth@marvell.com,
+	gakula@marvell.com,
+	sbhatta@marvell.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	jerinj@marvell.com,
+	george.cherian@marvell.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: octeontx2-af: Fix potential NULL access during reporter cleanup
+Date: Thu, 10 Dec 2026 23:17:34 +0800
+Message-ID: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,129 +63,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="41hBlgc9PCrqxUDr"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26087fed503a1kunm6abeaa4c9a595
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGRoaVk9PGU5NT01JQ0waTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bWW3oXXrvi5357GeFCesMpVe1CDCMne+ojNLSDLzzKvr94kSvaPGsMPb0pcWWfcx3RK0p10AFOtl1HWnjnxD6h++6Zl4kCkzPRAOW+40SGxz2/RGPddSE0ar9E3i468ZuUP9nsPGg41yBOOZbl8TsAozNJ2OUSvBiJ/zHjuYQ1o=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=71RzFt8TKjiwJhX+DxcTdlCK0yYLZP5we4S8q1nHdRk=;
+	h=date:mime-version:subject:message-id:from;
 
+Reporter setup can fail before allocating either reporter container.
+The shared error path still destroys both containers and dereferences
+their RAS reporter pointers.
 
---41hBlgc9PCrqxUDr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Check each container before accessing its reporter fields.
 
-Hi all,
+Fixes: f1168d1e207c ("octeontx2-af: Add devlink health reporters for NPA")
+Fixes: 5ed66306eab6 ("octeontx2-af: Add devlink health reporters for NIX")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Today's linux-next merge of the efi tree got conflicts in:
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+index c7c7230dc588..246d0d544e01 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+@@ -581,7 +581,7 @@ static void rvu_nix_health_reporters_destroy(struct rvu_devlink *rvu_dl)
+ 
+ 	nix_reporters = rvu_dl->rvu_nix_health_reporter;
+ 
+-	if (!nix_reporters->rvu_hw_nix_ras_reporter)
++	if (!nix_reporters || !nix_reporters->rvu_hw_nix_ras_reporter)
+ 		return;
+ 
+ 	rvu_nix_unregister_interrupts(rvu);
+@@ -1142,7 +1142,7 @@ static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl)
+ 
+ 	npa_reporters = rvu_dl->rvu_npa_health_reporter;
+ 
+-	if (!npa_reporters->rvu_hw_npa_ras_reporter)
++	if (!npa_reporters || !npa_reporters->rvu_hw_npa_ras_reporter)
+ 		return;
+ 
+ 	rvu_npa_unregister_interrupts(rvu);
 
-  drivers/firmware/efi/earlycon.c
-  include/linux/efi.h
+base-commit: b6c8f45ed340f00bf2004d407cf7316fe3e24c48
+-- 
+2.43.0
 
-between commit:
-
-  bdf5b55387ed3 ("video: aperture: hand off EFI earlycon on aperture ackqui=
-sition")
-
-=66rom the fbdev tree and commit:
-
-  b95189484f932 ("Revert "efi: earlycon: Reprobe after parsing config table=
-s"")
-
-=66rom the efi tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/firmware/efi/earlycon.c
-index 9d65777d225e1,997f69ce46cbf..0000000000000
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@@ -229,37 -216,6 +229,25 @@@ efi_earlycon_write(struct console *con
-  	}
-  }
- =20
-- static bool __initdata fb_probed;
--=20
- +static void __init efi_earlycon_parse_options(const char *opt)
- +{
-- 	/* Reprobe has no options; retain those parsed on the first attempt. */
-- 	if (!opt)
-- 		return;
--=20
- +	fb_wb =3D false;
- +	fb_handoff =3D false;
- +
-- 	while (*opt) {
-++	while (opt && *opt) {
- +		size_t len =3D strcspn(opt, ",");
- +
- +		if (len =3D=3D 3 && !strncmp(opt, "ram", len))
- +			fb_wb =3D true;
- +		else if (len =3D=3D 7 && !strncmp(opt, "handoff", len))
- +			fb_handoff =3D true;
- +
- +		opt +=3D len;
- +		if (*opt)
- +			opt++;
- +	}
- +}
- +
-- void __init efi_earlycon_reprobe(void)
-- {
-- 	if (fb_probed)
-- 		setup_earlycon("efifb");
-- }
--=20
-  static int __init efi_earlycon_setup(struct earlycon_device *device,
-  				     const char *opt)
-  {
-@@@ -278,6 -230,8 +262,8 @@@
-  	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
-  		fb_base |=3D (u64)si->ext_lfb_base << 32;
- =20
- -	fb_wb =3D opt && !strcmp(opt, "ram");
-++	efi_earlycon_parse_options(opt);
-+=20
-  	xres =3D si->lfb_width;
-  	yres =3D si->lfb_height;
- =20
-diff --cc include/linux/efi.h
-index 795a7bbeb6fb2,3ac5befcfbc05..0000000000000
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@@ -719,14 -719,6 +719,13 @@@ efi_guid_to_str(const efi_guid_t *guid
-  }
- =20
-  extern void efi_init (void);
-- extern void efi_earlycon_reprobe(void);
- +#ifdef CONFIG_EFI_EARLYCON
- +void efi_earlycon_unregister(void);
- +#else
- +static inline void efi_earlycon_unregister(void)
- +{
- +}
- +#endif
-  #ifdef CONFIG_EFI
-  extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode,=
- if possible */
-  #else
-
---41hBlgc9PCrqxUDr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsawogACgkQJNaLcl1U
-h9C2Ogf7BgCNloiT23u2ZtrrbsLG0YMNYY86dwORvnZVEzYWGL3Zf9iC+UQJaFLK
-BbDoqMXpRt1xgJGvKZGYSmT+QiU6vPVZaJrSK/O1CDRiVYqOdT3rx+qnA33jEN3Y
-LwqWYZXiyY+9GHoW1ogzA2N2mVxT2jh9L2skFZYq3B2TJAcu4NbBzqvdeV/FIMsN
-JGx7mKDQM1nluB2lQ23NkHZZ5lrx0C8QHn6CUxhWXibazyDe+r1QtI7noKNQrKCo
-uk08dkOBXcRHh4lVlx7BuStrjYnbZsBzWPfuBuXDcCjN7Wz2hjhLI6cOgS44kwWm
-clFJhV9BPgLJoYQ0iLutV5NyxVTVjQ==
-=EFB3
------END PGP SIGNATURE-----
-
---41hBlgc9PCrqxUDr--
