@@ -1,60 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941450;
-	b=cm58VJOwVEvn82YjsdMe9RopeFa+wnAhZ6FiJUwpnQZmH99tqsZutHpN14JZRNm0/EeQ
-	 +2sWF5/IZNasczU0pDOBuR3YDRD94R9W6TUw+QWoamSirtXdeWL6PconZW6B4Czpoe87k
-	 66xG7QS5ZTpzZjB1QknUu/xBBeJJRne4PKy8JCg3ik956yk9YFM54BVO0UF+yNNfalwwZ
-	 2fY8bTBoRyOvcgt1CSuV1YuFZJ5OFCoXw3R5RbIXKC8H/4j4W2SEsae6tl5Um1RQTXMO1
-	 eEwyxlu5v9jcLcCVaBl4yklNgwM+omQyU+k1txe1TmFwHztZ4qBcKjlK0W87mZRz5xQ==
+	t=1796941489;
+	b=onN1+xSvMp5ErCY41HGb4QJRbF/dK0u9kDyw1eaidVOIxAV9QQPlzg2GOBEPJevj1hp6
+	 AQ2UPDAvcFoEdXd1imsY3i6VzGEEnk9fu26mD+WJwvIOxoR6g7Hemh4+aaU8noU1GYea4
+	 53F+vHIvitx8BT5dBrRTcw/MIYTM7qR33svCAP7VkHvBbVuR6vZTkzT5cl3kAtCCinel5
+	 fx8f9zGbtktP4EIJEmMVUEKbnTmk3Q99vrJuRTepBtgkF+Jlh8WBmIjkjU0aSuOlomAdM
+	 KErqQRHdhVb15BAqAQuTik67kmOinW0ts/NTjxamlZhDesrePZjjWHSQs9fpMim8Bmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941450;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qb/3ECZLdVs2LDO+ZPBaft48YXO0uD9Nhq03lSbVfKw=;
-	b=Q5H6j84C0sgse8GdXWMQaMZGyWZ0i3bl7kGpLWMYRgi87eO/w/eqJmu3bKx3ENQF6Mph
-	 G4r5Bfb5sN2HT4YgQqQqkQeZoUyVLjVrOD3X7S1CF/ysyim50tawek/YbZQivl9hiOCCI
-	 fglZDWkgmYoB2QRyeTRkDvCrD92TvIunEl82X1dB9hD2UlaOk78Z1iOrvS+uq0nMxSm/7
-	 ziOr249r4sEu76Gix2NXoAuPK4u3kjU462riKgD08xKpb04v94ofqk4e1nSnkMUWw3Vjg
-	 UARxGOnpk1hYrsNQkfppEDxnWw0YZYUThZL9yZO/I/jcxPT05yxLFZF/Yuvw3pzOv3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941489;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yzWQ3RR6SRr+3Pldcrfg1VhXy7pv40Kjs1QsA2A1dUY=;
+	b=pZceA5OGCmh89FRlyfl2whxeSyymmt88IqQKGqEgAGe/J/yrHi+Hll8x35CutH5xIcED
+	 nRlzqRJlW2vzJs9xsAxOIzXb+1rD4faj4784DeS1dPSG1H4jRqxA9oGVJ2n4qsF0V2aS6
+	 ArbFGg4HzH38AVB8O/xia/dJX8bRAVF1mnbQ3UoPXLXsMqj/2TEBvx8z4dQCIT7ri7wEn
+	 MdviJpdhV6tuYi2mgBSrzFzQrA6kabo3G21oz3nVisvO9PPl52uYLITlXuJu/8VxIzWOI
+	 AJCgIxhVWGpPxUEcLly8yZt1KqjMpGjMfoQO3qYg8Po5HbfeMNqRZEW7HPOTH0WQmtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hovr+y06;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oo9Q4UIp;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659D4606A31D;
-	Thu, 10 Dec 2026 22:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E0C606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:24:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E0C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hovr+y06
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFD81F00A12;
-	Thu, 10 Dec 2026 22:24:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941450;
-	bh=qb/3ECZLdVs2LDO+ZPBaft48YXO0uD9Nhq03lSbVfKw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hovr+y069gC1QoAtuPtyRrkwwwIqhpLe/lYrORkVgcBY3U6dDoCmMANPJkg7zxfLH
-	 VzutQ99u7uTanB5J8ryK8y1NBw+PXpoe3xA0uFPj6P705P9NJVMfEO48bgIALk20A7
-	 72GTL0OcfzNjtdLW/cw64xL64XFAH6tBDGVmkUH9kWcZhgFQXzxpg9lFGELvCAhF/p
-	 GBtRhdXMTcF+epy+tWnueUxFA+1RJ1+AEo1glyFOYwJN3LGGnxzDo5wMutnvQRyWSv
-	 R4/Q+fN5FSORkK5e+IpbIe/pFwc42sQOyNt540yFp+NDFNKQL/lUCqQi1hBdPk6npW
-	 AMG+AEWkwQ3iQ==
-Date: Thu, 10 Dec 2026 23:24:04 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Naohiro Aota <Naohiro.Aota@wdc.com>, 
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>, Christoph Hellwig <hch@lst.de>
-Cc: viro@zeniv.linux.org.uk, cem@kernel.org, djwong@kernel.org, 
-	dgc@kernel.org, jack@suse.cz, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dlemoal@kernel.org, Hans Holmberg <hans.holmberg@wdc.com>, 
-	Anuj Gupta <anuj20.g@samsung.com>, Kanchan Joshi <joshi.k@samsung.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file systems
-Message-ID: <20261210-punsch-rachsucht-einrad-efa033172d4e@brauner>
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
- <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com>
- <20261201091528.GA27736@lst.de>
- <DNCJC6S59TD6.1BZ9YS02I339A@gmail.com>
- <DNG0WZRXUVY8.1UOSXEN8JZ059@wdc.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oo9Q4UIp
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso736325e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:24:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796941487; x=1797546287; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yzWQ3RR6SRr+3Pldcrfg1VhXy7pv40Kjs1QsA2A1dUY=;
+        b=oo9Q4UIpPiynWMrJvVXfBvCcqIx8HenSl6cDCC4jwVWRmmZe3o7YAUgfB9bGazdP2D
+         nOf+07CiAUgIcVPrM4+hRMe9Ly9xHkgCA4nhg9qobWsHBFDt438YjJwdtaMAYx/jIfsm
+         DfNfBt2gPKu3nFojLGOXl1WYZU4Knxk2VZLw49ozg2oN4ox3ZIA0nKGOVAMliRPczvv/
+         X13rVZbwKbsKGKC0udxVuWvQvgp6Luk0vajXiKI7TEawUjDrRFkIWDl887oIQxbwTX9q
+         +mF5EhapP7J36R/jlVfts6jZzvqPp0nPPKNFDVGZjBNvuOuPpz3ir/2HMsAdLO1cJi6I
+         q3Vg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796941487; x=1797546287;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yzWQ3RR6SRr+3Pldcrfg1VhXy7pv40Kjs1QsA2A1dUY=;
+        b=r/EoifL8xcZwCfAA6LvK6utYQxTB3vVyQ73hhKK6RKZYJINvvAiGb3nLAO2xVgmr4m
+         EzWkAd8k5SQeFzVPEB9LpLuqkoSAUKK/9flFWlV4m+pn5PyLbdOnpsgReMcmGQ7iey1S
+         +VV4p72rN+o8RdfqqC+vnQWRePktvfB79ywtIZbxUGXptzTTGy4ObOqFXCWcXwKVbsmR
+         8wLEeo/w7RipyydiFIwUsV2NxRgNiIbNx+6HftnjhluztxUyKosw3t5h9QU93hiLzjBp
+         YPQB0m9s1kKhlYmvdP+gAqlB5xLn15ji63TBnD8m/x2ed/Rl6h/DEMIO74WhCNGzJBnS
+         CZnA==
+X-Forwarded-Encrypted: i=1; AL+hErG2MNzm3z6edQ+w2GKcZcXdVLnu8cpHraCR0/xh2agka2WjG3ydYWZtG747kkQFv98IMDIiKLbc7jS8XIU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5b0KGSwxbmOmAtbot3vOwgHLeCh/0oG/TvvD56uaf+y8vTYU7
+	xS8mghlS478YFDWo5DPw3A0I5QeMNzOPkuD7uqvllM89C9TmviSSTsxvbI4X/nZcksE=
+X-Gm-Gg: AZFdTZfMqtbgnD/ixhn+R+T4c4aurEF0IJ4CqxbPu9Rxg1SftQus8vDrQTXqgREfWxA
+	F8+Du49aaMzlyb5ZHnf3HZIBz9WIIOGRkv0YheUHn/CjonJUNDLcoq/Z+IisfBJw3Ua8ncHFUeZ
+	lM+86CFUoe0IhHYH+11cldSE1oeo5EOmeQyxhq7DS/oksyDUG3YOwrTbf6vTLZvVlJLDYwat+R8
+	JwdHY3ceENYck7KcSRamj47TdMiDPPajyVL99etBSn7ehTxBbXu5OITPnoxkSpKH58FBqDoiuWf
+	mM4dvK3eH1Mk6X+JBbk9J7mPwTyC1Uia2uYlDzZMMfcd7cuFlfKQgq8KjGIh9i3fSNsls2jg7YT
+	cnt/Nx++WI2vn5r2NOmuI4yVFPwdFc9QVl4PBy9PIm/TBhQKGSmarMk3PigEn6UagIncqbf+DI5
+	cOTWn0xnI6ldVV5XFfsVh4InCkiK7McTB9L5SbQ4SWRGSdpNSlHpQx1V1YyeyZYUQsWzWBOrwis
+	ixpZRu7KMUmftjxLbB+tq4XMGUfgllagE2TDztn4d33iBaf7CNJot7TvYqRvIu5zJ1YjiH0Ir73
+	fRW/HL4cI1Cd512a65h9SKuqf/rqB7xBYGS5nneg
+X-Received: by 2002:a05:600c:6995:b0:4a1:e00b:a10b with SMTP id 5b1f17b1804b1-4bc27a450b5mr12502415e9.7.1796941487576;
+        Thu, 10 Dec 2026 14:24:47 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.173.20])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm1213197f8f.16.2026.12.10.14.24.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 14:24:47 -0800 (PST)
+Message-ID: <27a8580c-99f8-418b-ab60-190f2e64706f@linaro.org>
+Date: Thu, 10 Dec 2026 22:24:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,55 +90,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <DNG0WZRXUVY8.1UOSXEN8JZ059@wdc.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 07/14] media: qcom: camss: csid-gen3: Report the
+ hardware SOF timestamp
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
+ <20261203-camss-hw-ts-v4-7-c271022b4b0d@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-camss-hw-ts-v4-7-c271022b4b0d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 04:28:58PM +0900, Naohiro Aota wrote:
-> Thanks for the patch. Setting the hint with a kfunc is simpler than
-> returning a placement struct from an op, and more in line with how BPF
-> does things. It also needs no new struct_ops and no filesystem-specific
-> code. That looks like the better way to set the result.
-
-Agreed. A kfunc that does what fcntl(F_SET_RW_HINT) does is fine.
-
-> It works fine for a single policy, but it is monolithic. A system is
-> often shared, e.g. a database on one project and HDFS on another, and
-> each comes with its own policy, written and loaded independently. Or
-> users run applications on separate filesystems, and each user installs
-> and removes a policy for their application as it starts and stops. With
-> a single lsm/file_open program, something has to merge them into one big
-> program.
-
-What? Multiple lsm/file_open programs can be attached at the same
-time through their own bpf_link. So multiple users attache teir own
-program with their own map. The program checks whether the file is one of
-its own by whatever appropriate identifier they needand only then sets the
-hint. When the party goes away it drops its link and the program and
-its map go with it. No dispatcher, no shared prog array, no shared map.
-
-I very much agree with Christoph's objection to a shared map with an implicit
-ABI.
-
->  - A policy is attached to a directory through a bpf_link, like
->    struct_ops can now be attached to a cgroup, and applies to the
->    sub-tree below it; attaching to the root covers the whole filesystem.
->    A project ID could be a target as well.
+On 03/12/2026 16:53, Loic Poulain wrote:
+> The CSID latches the ARM architected counter into TIMESTAMP_CURR0/1_SOF
+> on every start of frame. Implement the sof_ts operation so that the
+> value is used for the frame sync event and the buffer timestamp, instead
+> of the time at which the interrupt happened to be serviced.
 > 
->  - At open, the program attached to the file's project ID or to the
->    nearest directory above it runs.
+> The register pair is latched, not free running, so the two halves belong
+> to the same SOF whatever the read order.
 > 
-> Does that sound like a reasonable direction? And any thoughts from the
-> VFS side on attaching to a directory or a filesystem like this?
-
-Yeah, no. There's no subtree concept in the VFS and that's on purpose.
-
-fanotify only has inode, mount and filesystem marks for the same
-reasons. Renames move files between subtrees, hardlinks put the same
-inode below multiple directories, bind mounts make the same directory
-reachable in multiple places, and finding the nearest directory with a
-policy attached means walking ->d_parent on every open. This is a
-nightmare and I don't want to expose these details. This is very very
-hairy stuff with great potential for complete clusterfuckiness.
-
--- 
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
