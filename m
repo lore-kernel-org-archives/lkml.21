@@ -1,71 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934607;
-	b=YBu2rdDn0zZgKpv0ZXcfxUtFrCy2bcAmTa3mdLi90k7HDmJghu2mGALKf32RUflsExnn
-	 UDRtQJidyyGDGAQ6z33dmbmja0oLRkNNJfEtxLAlRlrgS/W4yjGR//OewHjvaTkwQrGTV
-	 PJAWL5yzMmk2LneKtcc/iZDHXKxlr14xiM7hOd3gs+1SMiOo6sqg+hFFCtKUXJGvIhvXe
-	 glTrW3vTe/IENCJtUFN8VpddtX/4PbBrbmVEzHy52DIJMOiF42OQAMaiEHAVoi2Bs8yfw
-	 A4GnH34nHSrfvdo/qtubnZZbT+1elCJKR7CFdv4IRpGI62AAGqBv8NNq7/gBsTsG8Gw==
+	t=1796934683;
+	b=jSCysaYzEtdxWus/BKnVEJtKcs/wVYKLeSY9QiF5CAzl7vtJrA1RxXUem9AM1Ryqf4RS
+	 /pA25OYV0/9IsYwx6Gm5PXyldC9jrvTjubb9pbre3neWMNMeKKz2LCxLT2vpqZKlYh0I6
+	 i9LbZ3iVTgX6aWd1E3YqLO4Sp0dF4zSPCJdM+EjMvLybgDEItSRy324/vwOg5XMD55YZO
+	 E1KV1mTEu26PFgSWA+JKLHRQt/iLNr/wyj2hOpStYK0bKz9TppiJ2udGVQV3qxjh2Tpum
+	 /OtRyEmBlaYtcjPMywedPhCprbGvt1h3fT6UnSAAh/W2g3Q6ozSuSO6wwMDyGrkgEmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934607;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Tv3LwSlA3hmX+ryQU7UDeN6/t3fyKp616xl9RVW0evE=;
-	b=jCIOmaiKX4JNghCn0BsB3zRW/zo3vr6aUIyK/w8eqftVAU3Gz6VH7DO+O/tKbsdYOpdo
-	 y54WzjwpJ715A1O/VdkotF4iCxWlUn8WNI2MT+3xa+5MGm32Xkdh6H/0JKIDDA5bl8FU3
-	 BhYos6DyYYinABpgOWNPoV9mr44Gho6yq+ETyp75pZjlEtgoeHE7Z5rNRdO2mtn6A11Y8
-	 ocNHY4ZC2DM+DsPA24vt3y++IF4x/oaK8VHPb6F6lZ/BetMgS7ApkVJGS5XyiUaoaC9SQ
-	 D0Sa/47kY4Q8qKSIoRmKxB5H+56O82wh2PHP4/dORYMlsWH4zvssau7w/e/gL1LWPIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934683;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VB4DHoPyBPSaMcwFeMTzlie+MapsIJ9DxN2w3dwlYpM=;
+	b=q/NscJnJCxEiX33s0Bw6j69+Fb/QQBzl58moEWyW9n7quynmYttgE7wLOQc9GcOCbvIP
+	 zFZJrR4pos9JZ0U96HuKp6i8tAOExX32Xy5/i8qpyKHIJ2ObcYzTFu3z3WsWwCT/2531h
+	 zuULO3LfsnQzo5sdpO6Bb3hyphLzKFxY2dY8Iw21PUpt+volsyfR8oARipWA5kc5Dtbsn
+	 /MxxMTL8cBW7CShZHaaZoq0+7WIMtJ0L4mImjFTWpPZcmY/PsNNfO/Kw4SvoDJLlyxiaV
+	 nHLWoQ2Av+IdSCLejPXhdigzCWf/fBVhrSU7HkcoKrjhmQMGTPiCUyh2Y1SiQpHnzrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl1G1L8w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxdLS8f4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F2F606A32D;
-	Thu, 10 Dec 2026 20:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194F4606A31A;
+	Thu, 10 Dec 2026 20:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl1G1L8w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ECF71F0092B;
-	Thu, 10 Dec 2026 20:30:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxdLS8f4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6493E1F0092B;
+	Thu, 10 Dec 2026 20:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934607;
-	bh=Tv3LwSlA3hmX+ryQU7UDeN6/t3fyKp616xl9RVW0evE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jl1G1L8wxrMAA3qI3RYOgXzsFHT76kiW5qFQGVIBgiIXF+PysgHigcNdeRzueVj76
-	 FdCONs0rKu1cRPK0WW9gZWqxhgod84CGZWbsap0AKrW0vr3PZJQp7rGgiIFw6MZZ0N
-	 OyG4A5V+byvSpiunbcW0nGbW27zHcD5UcY2sj2X4HYp/YpL3xCBw0Oq5qFAEJHpJ8D
-	 jBa1ypUUiaZKAk0kd7q9qrftNl13sn2AwObVuYU7pTnT8uRycGGXoeDTbL3s8KjGLX
-	 jPHi9Kyuxf92f3BWQSkuHzIZxLbiHCxibtnAavltTh23i+SZ6kWWFzB12e6ro8SBn3
-	 uTR2bxFcCe9jg==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
-Date: Thu, 10 Dec 2026 21:29:52 +0100
-Message-ID: <20261210202952.47670-1-ojeda@kernel.org>
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
+	s=k20260515; t=1796934682;
+	bh=VB4DHoPyBPSaMcwFeMTzlie+MapsIJ9DxN2w3dwlYpM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JxdLS8f4kHSrJbrUqccmrV3UIIi5nQLkQW2IcgM8G52WaZpCtmLe0nrQtwp1vETWC
+	 PfawSIJoKzRR0yXQ59SuIo+kzHjMo6MGCm+JMqEaf3SlUWSuf1kAWFWPPRSysI6IET
+	 wVAKdLNAobfR8UN6RfJt8w18A7Y1EVU82mwvTSDmHKqTm9OsDH+beJ5CKllH3lNuR1
+	 2Xl7iTa+s05Zgnw/j09L6mybEzgIUIJ2iearXTvbpM3jJBdx6wDI7//ZWiX2QprLzJ
+	 nCuEAeSgiXMcjwyvfM082Pm8ahjwybzWtihRYNh//c2t1ZuA9z3JnBmvvmvpX3PaN1
+	 uxMYuLAcCVTOw==
+Date: Thu, 10 Dec 2026 14:31:20 -0600
+From: Rob Herring <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mtd@lists.infradead.org,
+	Markus Elfring <Markus.Elfring@web.de>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 2/4] dt-bindings: mtd: Describe the Cortina CS7542
+ flash controller
+Message-ID: <20261210203120.GA1170147-robh@kernel.org>
+References: <20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com>
+ <20261209-b4-cs7542-nand-v14-2-4f422ea36109@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,28 +65,301 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-b4-cs7542-nand-v14-2-4f422ea36109@gmail.com>
 
-On Thu, 10 Dec 2026 14:31:11 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.12.122 release.
-> There are 592 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sat, 12 Dec 2026 13:39:25 +0000.
-> Anything received after that time might be too late.
+On Wed, Dec 09, 2026 at 01:31:18PM +0300, Fil Dunsky wrote:
+> Describe the register bank, banked data aperture, clock, interrupt and
+> reset under a single flash controller node. Its NAND interface has two
+> chip selects and can use the receive and transmit sides of SSP DMA
+> queue 5.
+> 
+> Use the generic memory-controller node name, as the node represents
+> resources shared by multiple flash interfaces.
+> 
+> Describe parallel NOR chip selects and the serial command interface
+> under the same controller. The banked aperture and the mode selector
+> are owned by the shared controller.
+> 
+> Use the common NAND chip properties. The example uses the 256-byte
+> Hamming layout used on Almond+.
+> 
+> Codex assisted with drafting this binding and its validation cases.
+> 
+> Explicitly reject unavailable NAND chip selects so that the common
+> controller schema cannot admit them through its generic child pattern.
+> 
+> The child reg selects a native CE line. GPIO chip selection has no
+> defined role on this interface.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/mtd/cortina,cs7542-flash.yaml         | 221 +++++++++++++++++++++
+>  1 file changed, 221 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
+> new file mode 100644
+> index 000000000..b0824d687
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
+> @@ -0,0 +1,221 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/mtd/cortina,cs7542-flash.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Cortina Systems CS7542 flash controller
+> +
+> +maintainers:
+> +  - Fil Dunsky <filipp.dunsky@gmail.com>
+> +
+> +description:
+> +  The CS7542 flash controller on the AXI peripheral bus has register space,
+> +  a banked data aperture, an interrupt and a reset shared by the NAND,
+> +  parallel NOR and serial flash interfaces. The controller registers select
+> +  the bank exposed in the aperture. The NAND interface has two chip selects
+> +  and supports 8-bit and 16-bit devices, programmed I/O, hardware Hamming
+> +  ECC with 256-byte or 512-byte steps, and hardware BCH ECC. The parallel
+> +  NOR interface selects one of two chip enables and extends the address
+> +  through a register. The serial flash interface uses its own opcode,
+> +  address and chip-enable fields. The interfaces share the flash type
+> +  selector and must serialize operations that use the shared resources.
+> +
+> +properties:
+> +  $nodename:
+> +    pattern: "^memory-controller@[0-9a-f]+$"
+> +
+> +  compatible:
+> +    const: cortina,cs7542-flash
+> +
+> +  reg:
+> +    items:
+> +      - description: Flash controller registers
+> +      - description: Banked flash data aperture
+> +
+> +  reg-names:
+> +    items:
+> +      - const: regs
+> +      - const: data
+> +
+> +  clocks:
+> +    maxItems: 1
+> +    description: AXI bus clock
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Flash controller interrupt
+> +
+> +  resets:
+> +    maxItems: 1
+> +    description: Reset shared by the NAND, parallel NOR and serial flash
+> +      interfaces in the flash controller
+> +
+> +  nand-controller:
+> +    type: object
+> +    $ref: /schemas/mtd/nand-controller.yaml#
+> +
+> +    properties:
+> +      cs-gpios: false
+> +
+> +      dmas:
+> +        items:
+> +          - description: Receive channel of SSP DMA queue 5
+> +          - description: Transmit channel of SSP DMA queue 5
+> +
+> +      dma-names:
+> +        items:
+> +          - const: rx
+> +          - const: tx
+> +
+> +    dependencies:
+> +      dmas: [dma-names]
+> +      dma-names: [dmas]
+> +
+> +    patternProperties:
+> +      "^nand@[2-9a-f]$": false
+> +      "^nand@[01]$":
+> +        type: object
+> +        $ref: /schemas/mtd/raw-nand-chip.yaml#
 
-Boot-tested under QEMU for Rust arm64 and riscv64; built-tested for
-loongarch64:
+blank line
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
+> +        properties:
+> +          reg:
+> +            minimum: 0
+> +            maximum: 1
 
-x86_64 fails to build in all my configs with the `fs/nfs/nfs4proc.c`
-error others reported (they have `CONFIG_NFS_V4=y` without
-`CONFIG_NFS_V4_1`).
+blank line
 
-Thanks!
+> +        unevaluatedProperties: false
 
-Cheers,
-Miguel
+Move this up after the $ref
+
+> +
+> +    unevaluatedProperties: false
+
+Move this up after the $ref
+
+> +
+> +  nor-controller:
+> +    type: object
+> +    description: Parallel NOR interface on the banked flash aperture.
+
+blank line
+
+> +    properties:
+> +      '#address-cells':
+> +        const: 2
+> +        description: Chip select followed by byte offset within that chip.
+
+blank line
+
+> +      '#size-cells':
+> +        const: 1
+
+blank line
+
+> +    patternProperties:
+> +      '^flash@[01],0$':
+> +        type: object
+> +        $ref: /schemas/mtd/mtd-physmap.yaml#
+
+blank line
+
+> +        properties:
+> +          compatible:
+> +            contains:
+> +              enum: [cfi-flash, jedec-flash]
+
+blank line. And so on...
+
+> +          reg:
+> +            items:
+> +              - items:
+> +                  - enum: [0, 1]
+> +                  - const: 0
+> +                  - minimum: 1
+> +          bank-width:
+> +            enum: [1, 2]
+> +        required:
+> +          - bank-width
+> +    required:
+> +      - '#address-cells'
+> +      - '#size-cells'
+> +    additionalProperties: false
+
+Move this up before 'properties'.
+
+I assume these devices are MMIO? If so, the 'reg' entry should be 
+translatable and you are missing 'ranges' in both memory-controller and 
+nor-controller nodes. 
+
+> +
+> +  spi:
+> +    type: object
+> +    description: Dedicated serial flash command and data interface.
+> +    $ref: /schemas/spi/spi-controller.yaml#
+> +    properties:
+> +      '#address-cells':
+> +        const: 1
+> +      '#size-cells':
+> +        const: 0
+> +    patternProperties:
+> +      '^flash@[01]$':
+> +        type: object
+> +        $ref: /schemas/mtd/jedec,spi-nor.yaml#
+> +        properties:
+> +          reg:
+> +            maximum: 1
+> +    required:
+> +      - '#address-cells'
+> +      - '#size-cells'
+> +    additionalProperties: false
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - clocks
+> +  - interrupts
+> +
+> +anyOf:
+> +  - required: [nand-controller]
+> +  - required: [nor-controller]
+> +  - required: [spi]
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    memory-controller@f0050000 {
+> +        compatible = "cortina,cs7542-flash";
+> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
+> +        reg-names = "regs", "data";
+> +        clocks = <&axi_clk>;
+> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
+> +
+> +        nand-controller {
+> +            #address-cells = <1>;
+> +            #size-cells = <0>;
+> +
+> +            nand@0 {
+> +                reg = <0>;
+> +                nand-ecc-algo = "hamming";
+> +                nand-ecc-step-size = <256>;
+> +                nand-ecc-strength = <1>;
+> +            };
+> +        };
+> +    };
+> +
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    memory-controller@f0050000 {
+> +        compatible = "cortina,cs7542-flash";
+> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
+> +        reg-names = "regs", "data";
+> +        clocks = <&axi_clk>;
+> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
+> +
+> +        nor-controller {
+> +            #address-cells = <2>;
+> +            #size-cells = <1>;
+> +
+> +            flash@0,0 {
+> +                compatible = "cfi-flash";
+> +                reg = <0 0 0x01000000>;
+> +                bank-width = <2>;
+> +            };
+> +        };
+> +    };
+> +
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    memory-controller@f0050000 {
+> +        compatible = "cortina,cs7542-flash";
+> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
+> +        reg-names = "regs", "data";
+> +        clocks = <&axi_clk>;
+> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
+> +
+> +        spi {
+> +            #address-cells = <1>;
+> +            #size-cells = <0>;
+> +
+> +            flash@0 {
+> +                compatible = "jedec,spi-nor";
+> +                reg = <0>;
+> +                spi-max-frequency = <10000000>;
+> +            };
+> +        };
+> +    };
+
+Why 3 examples? Are they mutually exclusive?
+
+Rob
