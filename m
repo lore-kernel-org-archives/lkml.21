@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930933;
-	b=ZXyx1LvdNoBhJRqCiuLfXi8k+acexIrdlhj8L9eSci20l3FEZxOmjlUszQzhhwDVCTYR
-	 9qbwR2O3GTguW2mjxUZl7kA/sepsORP69by4e3RPl5SvJpYTJCWDaGPXa6Hh3wqUjY+T6
-	 LQUChzJlQD1BbRRsAuIx5HhoOPcWiyQ1BLNWUFTTHsx0+SFGaKN3lwkANduvc/AQ2WStg
-	 bRmED7dcxjDW/k95sBPoKuGxVBCTGj8uifAPfrjKK/owFKMyMyzBjSkVytYYdDKwze5Dk
-	 Tyne4J2NRy+J30bwqR7gvwmdYTwtOhMOGplTw85GxeAedoJ+ayMFtixpSs2UJSIKxmA==
+	t=1796930930;
+	b=hSYkp/Keo0Z08ZKNyIwMaeCfE36YfTKsBv7Q6uzNQx3P//+eBnMRDMbRb20XBihVTlf4
+	 vMQp8ewyXdGmo/OFiFffDmYemqzIvek7NOaiLB3OSx/J4W+6tNjxSo9Ef2qoDL9ettfqt
+	 ggffxlNIyifiOcTTYe456ACpyNGCGBrg9eXcxuEtZwrkTlQKCs1GoDdCOag5pVKiEwXLm
+	 K02iF3Oh2vt2JmTYfPyr94Hs5dkigdHzUYGM1au3/dGOpzKZunrLb6vbz8h5ITxfjFZaC
+	 xtm93n8M3vszYjO6sQyv1loADbLYtrCAMwVJY5i5hAg9OIngG7xzrAkqEl4MhYfSzFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930930;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Cpka63E+3eHZG75eI6oTAIFhWBGSDAi7xIQkWuYuF2U=;
-	b=tZIuzr9OzCVdrPRtoUQr6yybaY3BpqUu5NRtJLtaNyWdTPOlyS7ANvXGe4tVnKxJsjwu
-	 2UmPzI+e6CsFd5/sbKY2y0OeYBsdpZ2GtFkHMO1oHOnTY9aguODOvZfmATkQcAeenjafw
-	 zd5AirzWsI5IvRpH717pBYBJzonbg4h5ZFd+qPdbBmQxPfIc5aCeSP0rbJvDy2hs/7ooF
-	 1FddOVhxawMlKNUkvNna91Toni7F4KZ6ZStvngPrEJ24Am/+gd/Y8EgZq7bZVRN0BkdSJ
-	 7V+ixd3hbeWIW9pRs0280EXXV6gXSF5+PcN3fQ2yJhEgFj/hEKEnxkGgpe7KFjct9rA==
+	bh=Di3xmp7mCfAAJvzJ9KGTywTwCsybadu3Trw4pkcUc+k=;
+	b=n/ZYTcpfCn8WsjBZsVCp1lva8KRGLl8KtG7E0TPaVT3dbQrc47w1Jf04ZDUZjr99LX/U
+	 jcehRuYZUXubNc/FRJolYvdI09s1dw1qKSYZfu7Ck9XoxgViHLKYjmoM1WgDBlHwIpzit
+	 YcbBYDmcVSU/AKr+8ImC3gWxmmmVDqnWoAviRv//wmlnDPLBE+6y4u3RTmhUS/WiSd4fm
+	 aZNoRWbE6IVxOFvExwGAowH2u0cdXbmXb3hIFyuBTsW0QBEZW8ZPoSUUZwrYYFna2RUW2
+	 nvBd+52y0D2kJItHDFlYVcXd44c8YxmIsI4oGeh6kKmyHC5Vles1Eq/nG7X8l14CtIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Klty6oyh;
-	arc=none smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ7Uj2w9;
+	arc=none smtp.remote-ip=209.85.160.48
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5447860A380B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5447860A380B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B1060A262F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B1060A262F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Klty6oyh
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4cde21f3efcso6119fac.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:28:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ7Uj2w9
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4adf4431ca0so3345fac.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:28:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930932; x=1797535732; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796930928; x=1797535728; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cpka63E+3eHZG75eI6oTAIFhWBGSDAi7xIQkWuYuF2U=;
-        b=Klty6oyhEoLbo/ynRQLLTm8/ylCB7Y/IVpmS6+XVqeDTbg2JnCasLDiSEmPRfu3N5V
-         mvdXTJ9rtTE0P6ohL6xHwE6FCrERbJ4UoEONGUe4Cq5MKj4iq+3c6WBxgLVyAvA5oRRa
-         VaZwmH+fcENyM1gH7zXpWOgYlDQDgX2931UMoLcApwiWsZFuRbyDa1l4GWoiJBUfSAgi
-         3VHWykcCotnsdx3OEJW6f+QLt8GV5/N3j+M0nsMrA+nNJP6NF3ZhPioowuFivFNuNiXM
-         ts3RpwSdYbwpaYW8unZYbC+huJL7+2t4n8vwZUHdD1YyCcYhHUi4K2w09kOTW8o6m6fK
-         5Gyw==
+        bh=Di3xmp7mCfAAJvzJ9KGTywTwCsybadu3Trw4pkcUc+k=;
+        b=FZ7Uj2w9vmUgtccmJLR2fbZTH8apZi4PY+zpzE1IMTpcrvTfxeqC4C9lls/0Y4j+M5
+         Dsml+UpXiMnxnAzX3ZBUuciQaXjAwYLhY+sUa7KRVnMN+L9jR3Tp7R8VbPgv0/hCO2dw
+         TLiNCKVTYjoK658Owm1pZqKXi96hlVi0lHBwKFDX2R+MnLuIDvWb2M2hnAUYwN2s0c8X
+         9IB0nptrrUIafYjeVUIL82S47hrqYUVavticXz5FzwcnmnocK6vnagvn0U8knJdPe/F2
+         hcmZVIBvsIbJivMkC2BXozeaDIqyTu9EQftYzWxMKQjWjunalE9idLFMOxTm2X8u8ISc
+         KA8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930932; x=1797535732;
+        d=1e100.net; s=20260707; t=1796930928; x=1797535728;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Cpka63E+3eHZG75eI6oTAIFhWBGSDAi7xIQkWuYuF2U=;
-        b=SITEVCQ7uX31Pflx58b1/wJzpHde1UCdGR6pxQfhEzYyFWtUWmQqxWsfEa2bVI5lsX
-         wXcpFOEBnhzG2WVAfj0iCn2J827kxlD9RhvLUR3za/Nc7Mqs6QMmQzu/Ggj0EbMaPbwf
-         I3QaEyyG1T22x3jYuMtxW8xFkVDYL+md9xnGaVeBsfg9wZ6JKoR0T0uS2PpUXbZ8Mzq0
-         9TuavzN9PouyVPfMvvy5Ha4qRJEDV/Mvit4AmfKxWO28ax5SHhuVRXU2w/vjwXgvYkGn
-         UGg9TITtXXzApjGdUyC8uRU5RtARSMpFfUAPWnH3iIH+YRsCIX19W6EgGtrFcpSy2xA+
-         CLkg==
-X-Forwarded-Encrypted: i=1; AL+hErGs/yw7DAmIKyQ8VeR/LpvefS9KUD3rqpJHlxV6euofA91g92otSYlk1ZVwDNpgOVE1Uwqe26Z8jVwtlvg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYv8N2v+I46F6jVKg6fGW73j64M2n8IZN9VtcM2V6L5e0dZH/z
-	rlsx+iDXNW8Q5d8Sv+SpWK9N13RJuNA5JBlOsXNhjZUXiaGVVZnlC6v9
-X-Gm-Gg: AZFdTZcqC/0lFdGCakkzwJwgL+kBdhsmZtUt+WOr+EpKTPD+08joZalUuZpXWT9kOs9
-	+uza/yFTzixX+V1ebD+QwcqFBwXy+QXei+8x3GW9xzB5tMrxnfERV7DDUP4KnfdxWZPKDgOWuE0
-	x+lP2YVQ7mBmkDKtfTNVQ53sUq+rwLxfD4sjuf/i6HR9hodqTeYb0mCGJ6cKh1QvATuxQeWZttZ
-	HrVKUtskLnSnCiYcd6TJvcMSomqJ1zDBnBfOZWfLc0ecRSOs25XCbK2kq+lsHzDie0+w6KcVfAl
-	L0BYJdgp3UaxWpyYQa40ZF1rwNIQjARD3xJoMMW9jBbxgZiZGtpdEGqNwY78fNfVLuUej+MHPjR
-	uwSKZ4C0ZM6JQ9bfYSRlbq+IA3b8lOG6npkL5WEKgtXH9+sm9hGzFTVlDAEepVTxK0z8JEYUc3U
-	zznuOXtTiESGo73k3zI2/QVKVCdpi0vDYzZ2dPYnIAtNkexuSiM1ILAcN76FDHx16W9hPsahRsI
-	RT4yApmbWv0LX8fVgTJHzrtSi7YDiyKWr9Hn10w5cFGkzcDlE/WZXLxAgnZUKPZX0WPeSbz+mkd
-	Ryrvv8rLmGZiJJm8RF/A2a8LKD8ypnrdm5tk02nVWlwf5cXoe9OSENgBJosSTGeKCl2nsPvj5qm
-	EPh8F5BFkBqDwZxA5qhhrBYCickK54C1rSSCg6BTz+LP8YkkI89EBOgfh2IQrRqqvRNf5swYOYu
-	Kop0kogUk9K705/j7VYiXmRzJ9bT+SJkbnNZRF3IDAozbao+2PoerKHM9qyGBVlXdeJ8CgoBFSb
-	qsL
-X-Received: by 2002:a05:6870:b020:b0:4bb:350c:c1d2 with SMTP id 586e51a60fabf-4fac3481f97mr104679fac.29.1796930932266;
-        Thu, 10 Dec 2026 11:28:52 -0800 (PST)
+        bh=Di3xmp7mCfAAJvzJ9KGTywTwCsybadu3Trw4pkcUc+k=;
+        b=EGUqM2lPOECoUVJPB2k/urJWmrR/NQFpwTSfAW7zhd2rjtN1mysbLj6D3Bn06a+kcf
+         S+DqXncpeV6B091PTEiOVg4zRoAJQOE2Ru3nBqFCku04ERSCCfHEWXj0KiApYu+eKW89
+         NE9Iqk2eK5RJ6IsPHmqdVi1qC92lEBcfzoJssOcqn7bpdaJHMAqJapOn/d1y6tiGA4jC
+         v22Pc7RLejLs1bzknNtmkFTpj5PmBcD4a2L+UGWS2ia2L3TFJjS7ucpPvNdbXnRCqkCe
+         9pbR6+HGUVkq1KTB4Xv4WJBJkjY9PbSxFZzoHE6qhfhmqh0hVTgYuZ6IXXj+EElyohEo
+         SdSA==
+X-Forwarded-Encrypted: i=1; AL+hErFVEyywOfQUEFakCklYDKFFS/m5Xv6dogK1+178xI9OlPbL2o6Mz2CG9QJ8fkP7YDS6ag9jYFBb/oo6YOc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nbb7Jd3wHdqslEqLsiIBXs2KK0dGHzfI9f3jlHnEgx7d0BP/c
+	2VfMk5Ofv7Q1a9gj/7LLdtFLqkYKxnV5D20myyS39Zho8av+Cs46et6s
+X-Gm-Gg: AZFdTZe07X/CuPzIwpJnmck0g6bSP4Q62mxDp80RWDFblt/iKwAjltML9Q/tif5Sgn5
+	VXOwvHmQEtRRx9VIiv2oqL1f2za6zyxHQakdBLa6L1fq5SIvURCdkKk/QykWNBRkxdH3OsJlifK
+	My5F+8B1w/2XBr7bWb6H8w5JpFLvI011CjrkfzXMs92I/hoUd/CzSXOV0DL/YIYC+DIQmkeiqiE
+	jbT9IMo4pb3AlMeX2GAwD08kPalR5YbAlBQh32pRgga8LSL6g/4vFvBS8oae/vD/R1RfA2cLvB+
+	m9jKnD3wHhJ9z31RggY9i7EebjOKRIXsvqKpGnQDjG7FssSARgvlNZ1a3ugeRvmAYUrEKjzbjNj
+	Ng/82+K7dqxvocTKoLzjAIkgnILU8L7/Hum09p7LobENPmTuky7LViIWjPRY/MS801wW+iJ3xEw
+	vVwH+3sHw2kJuhLE7cstj0lbqWRZtJAWN6nx4l0n74/LtH4ro/67VU/lNPAiYvwBBNXm+7BsAcL
+	ntZbrrmH7O8y1khrMx2Yfd/uRAT/ycPg3sn5hkxpfBeWHL4g7VL79dhnkOLTH5orYi2IZzLu5C1
+	PFAKwSFf7+8n7wEQkkXQACO9GDWLYjP1YPfEX/KL31it15bgP1lR+NcmU2DuR6y6Sa+PZA5kaLE
+	OSKHg5cAiVBsqhb0uJH7cnpmE2QKGPujpqZXiFjAVKjzNqK5Irlzo9bOVTrw0/QRQ/A0BYQm8Qt
+	HNRVucoZwvG5ynWrNJdHx4vqk6Dcnk/oMjoGJ0+IuCzjeNV8XDp4gWjNh6r8ExN/ZDE7wdbyllS
+	VssVA==
+X-Received: by 2002:a05:6870:2248:b0:4ad:5b29:c628 with SMTP id 586e51a60fabf-4fac396fbfdmr104630fac.23.1796930928467;
+        Thu, 10 Dec 2026 11:28:48 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.50
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:51 -0800 (PST)
+        Thu, 10 Dec 2026 11:28:47 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 12:28:36 -0700
-Subject: [PATCH v2 6/8] tty: forward io_uring commands to drivers
+Date: Thu, 10 Dec 2026 12:28:34 -0700
+Subject: [PATCH v2 4/8] serial: 8250_dw: enable framed transmit on standard
+ ports
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-framed-tx-v1-v2-6-60c1edb6974d@gmail.com>
+Message-Id: <20261210-submit-serial-framed-tx-v1-v2-4-60c1edb6974d@gmail.com>
 References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, 
@@ -128,126 +129,45 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-TTY file descriptors share the TTY core file operations. Add an optional
-tty_operations callback for io_uring commands and dispatch it on TTY
-and console file descriptors, as for ioctls.
+Opt standard DesignWare UARTs into framed transmission when the FIFO
+depth is known from firmware or the component parameter register.
+Bound PIO prefill to 256 bytes. After autoconfiguration, also limit it
+to the active FIFO depth and TX load size.
 
-Reject new commands after hangup, but forward cancellation of outstanding
-commands to the driver that accepted them.
+Leave ports with integration quirks or skipped hardware setup out of
+the opt-in.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/tty_io.c       | 35 +++++++++++++++++++++++++++++++++++
- include/linux/tty_driver.h | 15 +++++++++++++++
- 2 files changed, 50 insertions(+)
+ drivers/tty/serial/8250/8250_dw.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index ce4702a44d75..cdd7e7134bbc 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -90,6 +90,9 @@
- #include <linux/ppp-ioctl.h>
- #include <linux/proc_fs.h>
- #include <linux/init.h>
-+#ifdef CONFIG_IO_URING
-+#include <linux/io_uring/cmd.h>
-+#endif
- #include <linux/module.h>
- #include <linux/device.h>
- #include <linux/wait.h>
-@@ -456,6 +459,29 @@ static void tty_show_fdinfo(struct seq_file *m, struct file *file)
- 		tty->ops->show_fdinfo(tty, m);
- }
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index a5e893e45959..79c4cbe264ff 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -54,6 +54,8 @@
+ #define DW_UART_QUIRK_IER_KICK		BIT(6)
+ #define DW_UART_QUIRK_SKIP_EMPTY_FIFO_READ	BIT(7)
  
-+#ifdef CONFIG_IO_URING
-+static int tty_uring_cmd(struct io_uring_cmd *cmd, unsigned int issue_flags)
-+{
-+	struct file *file = cmd->file;
-+	struct tty_struct *tty = file_tty(file);
++#define DW_UART_FRAMED_TX_MAX		256U
 +
-+	if (tty_paranoia_check(tty, file_inode(file), "tty_uring_cmd"))
-+		return -EINVAL;
-+	if (!tty->ops->uring_cmd)
-+		return -EOPNOTSUPP;
-+
-+	return tty->ops->uring_cmd(tty, cmd, issue_flags);
-+}
-+
-+static int hung_up_tty_uring_cmd(struct io_uring_cmd *cmd,
-+				 unsigned int issue_flags)
-+{
-+	if (issue_flags & IO_URING_F_CANCEL)
-+		return tty_uring_cmd(cmd, issue_flags);
-+	return -EIO;
-+}
-+#endif
-+
- static const struct file_operations tty_fops = {
- 	.read_iter	= tty_read,
- 	.write_iter	= tty_write,
-@@ -464,6 +490,9 @@ static const struct file_operations tty_fops = {
- 	.poll		= tty_poll,
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= tty_uring_cmd,
-+#endif
- 	.open		= tty_open,
- 	.release	= tty_release,
- 	.fasync		= tty_fasync,
-@@ -478,6 +507,9 @@ static const struct file_operations console_fops = {
- 	.poll		= tty_poll,
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= tty_uring_cmd,
-+#endif
- 	.open		= tty_open,
- 	.release	= tty_release,
- 	.fasync		= tty_fasync,
-@@ -489,6 +521,9 @@ static const struct file_operations hung_up_tty_fops = {
- 	.poll		= hung_up_tty_poll,
- 	.unlocked_ioctl	= hung_up_tty_ioctl,
- 	.compat_ioctl	= hung_up_tty_compat_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= hung_up_tty_uring_cmd,
-+#endif
- 	.release	= tty_release,
- 	.fasync		= hung_up_tty_fasync,
- };
-diff --git a/include/linux/tty_driver.h b/include/linux/tty_driver.h
-index 26fd80dc39e2..fdd5334f507f 100644
---- a/include/linux/tty_driver.h
-+++ b/include/linux/tty_driver.h
-@@ -238,6 +238,17 @@ enum tty_driver_subtype {
-  *
-  *	Optional.
-  *
-+ * @uring_cmd: ``int ()(struct tty_struct *tty, struct io_uring_cmd *cmd,
-+ *			 unsigned int issue_flags)``
-+ *
-+ *	Handle an :c:macro:`IORING_OP_URING_CMD` submitted on a TTY file.
-+ *	When %IO_URING_F_NONBLOCK is set, the callback must not sleep. Return
-+ *	%-EAGAIN to have io_uring reissue the command from a blocking context.
-+ *	A driver that marks a command cancelable must also accept
-+ *	%IO_URING_F_CANCEL after hangup, when the port may no longer be live.
-+ *
-+ *	Optional: called only if provided, otherwise %-EOPNOTSUPP is returned.
-+ *
-  * @set_termios: ``void ()(struct tty_struct *tty, const struct ktermios *old)``
-  *
-  *	This routine allows the @tty driver to be notified when device's
-@@ -468,6 +479,10 @@ struct tty_operations {
- 		    unsigned int cmd, unsigned long arg);
- 	long (*compat_ioctl)(struct tty_struct *tty,
- 			     unsigned int cmd, unsigned long arg);
-+#ifdef CONFIG_IO_URING
-+	int (*uring_cmd)(struct tty_struct *tty, struct io_uring_cmd *cmd,
-+			 unsigned int issue_flags);
-+#endif
- 	void (*set_termios)(struct tty_struct *tty, const struct ktermios *old);
- 	void (*throttle)(struct tty_struct * tty);
- 	void (*unthrottle)(struct tty_struct * tty);
+ /*
+  * Number of consecutive IIR_NO_INT interrupts required to trigger interrupt
+  * storm prevention code.
+@@ -765,8 +767,11 @@ static int dw8250_probe(struct platform_device *pdev)
+ 
+ 	dw8250_setup_dma_filter(p, data);
+ 
+-	if (!data->skip_autocfg)
++	if (!data->skip_autocfg) {
+ 		dw8250_setup_port(p);
++		if (!data->pdata || !data->pdata->quirks)
++			p->framed_tx_max = min(p->fifosize, DW_UART_FRAMED_TX_MAX);
++	}
+ 
+ 	/* If we have a valid fifosize, try hooking up DMA */
+ 	if (p->fifosize) {
 
 -- 
 2.53.0
