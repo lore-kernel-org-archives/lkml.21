@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922899;
-	b=kF2zZ1gukjZGtn3XCYjy7lRTGKCisRX1lftdi4naO2U2MsRaYSq8XWaUD8492kali8pN
-	 2gqcyzf81A7tym/wm5dK3Je69besMAWETylrATO5+VUPgswWrF7t4M4mRuz2MQib375mJ
-	 I2J4IuAbkSbGtLEZGqUCjxV0mqq2buVhLb78xUBfX3/qbDqFu6cvJCzoJdWEwlUtOHjgu
-	 BnFvylg5Edef6voCFrWox6wH8Huc8K19wzj+JKx2siKpzXqYaOfbjK60v32B+IMWnZniW
-	 Snvl8NSoMGCa4VBwbz5sMpElYbJN8tn/uKBWMVWXEyo40MHjsOcURbeNyz/Ld2rrWpQ==
+	t=1796922905;
+	b=droO3akV58+ubutclcV2a7XHgilvuYg8JecvKWPmAkXmH8oSaAH0ym2xhLDo4K9GLoto
+	 sa4fICVEKFsfZTIIqloUj3eeCdRNNynQb455y+vPznz17zyTSTyCLWdj4YOjrqvMm81Dk
+	 s0ApmrYZ9hWIj9ErfQpuYastd4tEh0PZ0HTMYhiG28VUvxxPdFAL3ZMRNrVe7yfe4XvoQ
+	 xks7zzJLSDrg4A7M2D1bndJUmXg0TXhozQ5FMaaza4q+JaAF3OffF2jU0X9xhYzKDN9Sk
+	 uZAXSwI3FeBwovMxbb8XLkZ6pZDWv9ZSa5N9aRywdgVMAMc7lh74G9SBavwKU8cqusQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922899;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=R5qzAvAJuiEspXULz49PoIoYKLO0CEmFpdXzdJVg8bg=;
-	b=KR9hdtncNxdgUbG8y68Vg6vVtka/XOTGepR+tYgkW+1pKHM1Y1e47RtMfXWxH+JEqzGy
-	 NW+asuYCDi+/QFLB32l74Soaat/jFJpAjrrgBMjKhJfpsmmnhTz8Yb4BYgu4LfeulFq7d
-	 uxKyqzvXjFjvJsrAtub2eWPj73itnEkBBHAgTkT8jL8RkP8syQLMtemOrGscA67fWn5lC
-	 gKn05m8bq1LhSbBQ+xfBQvD3pK94hjjuJslYicL6cB3ItCjArU3Y7H3/PLSisHOrPeKHw
-	 2ysjZ/9IqkkYdH65HK0+aKYSyll8NgDMaG8vidkC7IVlssiY0Ftwc3X9yXnWsbyIakQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922905;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rGVPf57t3OaTzLHJEcq8GvxICUK1lwfWtUc47C2lXyE=;
+	b=fOE5Um2z4/MVEB+Xsh0ug4JINAsQvAXi1Y7/zoeCPkaCEF9nOeKkTpJJ2954ZNDqXySw
+	 0MUG8m9m/HOboSAm26nhnM5c/JiKFznExgYoAjRPKFN/btQpoT3J20JzNIFhMC9ly1cr0
+	 o0/2T8tbACmli4rUQf5tOVvhz91M5V0X4B7crdbg/4PRAGh5Ra4zZnp6GxXNkALNQrCki
+	 Gyz8o5HbSbrtaLqIPsTaqgcNB/NBReeOmbPIkWRvFtQiGj7sCnJbvnPMOEtwsybmmrJ5s
+	 PjFVZp2dEKNKew3aV1VNBfttl1FO6O7H8Vj322UlS1QlnD88nb+ds+8nck1+Aj9wq9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0C7ccpCY;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pv14fO0y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB86606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB86606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C665C606A32D;
+	Thu, 10 Dec 2026 17:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0C7ccpCY
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id bf4cxQnNc4vCDbhjOxaBtE; Thu, 10 Dec 2026 17:14:58 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bhjMx0lV54QrnbhjNxw7ig; Thu, 10 Dec 2026 17:14:57 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1ade12
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=uzYGrQXAdCDlzfqtGPwA:9 a=CjuIK1q_8ugA:10
- a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=R5qzAvAJuiEspXULz49PoIoYKLO0CEmFpdXzdJVg8bg=; b=0C7ccpCYw4vYQ1+/TSesFGSX2N
-	Fs2IUwkWgxWFE7xN2MDm53pBQ56mPtiSftjCq787wnjl31/jJv479SyJaZEHDqUJsRSsAH6+ClxPs
-	YQb6TpJlt4CfDQ+NNqOcELVQT14wttC/59JTfZKmcK9NNb4Vg5zc2TSrQb/GGVpQiu5LZklrUc1K4
-	/XqsPqqdBo5Emm68jagcesCH++kY6E8GKCCTiLlZSNp52eyfwIxymWtThd/yk0pIe/01zfnvvKfaV
-	6//I0Z6JzJ7Ai9lis8lPNcVXgMEGxgwJVe1HkjwV7/5Q55fxu9sHWEOColU7eEOFlvddCKL6CyuSL
-	SbKT7zVg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53598 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbhjM-00000003xet-1rHU;
-	Thu, 10 Dec 2026 22:44:56 +0530
-Date: Thu, 10 Dec 2026 09:14:55 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Lee Jones <lee@kernel.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] watchdog: dw_wdt: Guard shared IRQ handler during
- system suspend and resume
-Message-ID: <bb7fd5e0-7ca2-4592-9fe9-1c35a6351cd7@roeck-us.net>
-References: <20261210113032.2108990-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pv14fO0y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01C481F00936;
+	Thu, 10 Dec 2026 17:15:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796922905;
+	bh=rGVPf57t3OaTzLHJEcq8GvxICUK1lwfWtUc47C2lXyE=;
+	h=From:To:Cc:Subject:Date;
+	b=Pv14fO0yCTN/DtAqrmPFnnr66r5SIjYLkVFRhjxqOLKVg7NwfpnSPPANcrEYp8MPe
+	 5ndFzbMEaaoV7SSh2kIKR7EMHQUv3wh111OaM/hPCJ0Wh/3GgpaHrAnne0YfFJP/FS
+	 NI1ckyJQTeh0CFi6PP3uUuXOjLS+glb0Iemio+jfDDNwC7aYbXtXEXuuzuXhtUh/0Q
+	 02m8J7fsrpjBZsQhpaxcanyne8ZTyaTIsLJKgRKxWobUFeYp86L+QsMEUUXUbfsMZD
+	 alsrI66QFVd+1aJJ+0bq+WGvcvwsFLqZWkkWnLhU1e5EmuvkRRZp7hT9E9qCBjYPKn
+	 i8iIkKq/Qzj2g==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH 0/2] reset: add Synaptics SL2610 reset
+Date: Fri, 11 Dec 2026 00:54:37 +0800
+Message-ID: <20261210165440.7773-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,51 +59,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210113032.2108990-1-lee@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbhjM-00000003xet-1rHU
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:53598
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 21
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNy2rRbuDqKF50w/ldTJaXV+P+58+3ej1rUV6ggQdxOuSaUPvDg0Ti2H2c4aHQPfwG5rZDv6M+skR0uz2fboFSvwBwl8Nas6VbTpxGej+Oc6UNyzM/Jr
- kMe6vWJZA4BnHUh6zPbTaxVAWetjxa3aJMsBOPq0CNYFVH+WVWh7wWB7IO9FlS3AsJdM3rmhIzxOdh+KuT1fI+pEK6zwbiZcKcyQk5SXnd5bbnufPhbVFEGa
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:30:23AM +0000, Lee Jones wrote:
-> dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
-> WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
-> reset and disables the clocks during normal dpm_suspend() before
-> suspend_device_irqs() runs (and resume_device_irqs() runs before
-> dw_wdt_resume() re-enables them), a shared interrupt firing in either
-> window causes an unclocked register read while the watchdog is in reset.
-> 
-> Track suspended state with WRITE_ONCE()/READ_ONCE() and full I/O-capable
-> barriers (mb()/rmb()) so the posted MMIO read-back flush in
-> dw_wdt_resume() and the status register read in dw_wdt_irq() are ordered
-> portably across weakly-ordered architectures such as RISC-V, and
-> synchronise with any in-flight IRQ handler via synchronize_irq() before
-> asserting reset and gating clocks in dw_wdt_suspend().
-> 
-> Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
-> Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+This series adds Synaptics SL2610 reset support. It is a subset of
+the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
 
-Applied.
+Since the v4 of the above thread:
+ - split as Linus Walleij suggested
+ - address sashiko reported issues which are related with reset
 
-Thanks,
-Guenter
+Jisheng Zhang (2):
+  dt-bindings: reset: Add Synaptics SL2610 reset ID
+  reset: add Synaptics SL2610 reset controller support
+
+ drivers/reset/Kconfig                         |  12 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-sl2610.c                  | 230 ++++++++++++++++++
+ include/dt-bindings/reset/syna,sl2610-reset.h |  80 ++++++
+ 4 files changed, 323 insertions(+)
+ create mode 100644 drivers/reset/reset-sl2610.c
+ create mode 100644 include/dt-bindings/reset/syna,sl2610-reset.h
+
+-- 
+2.55.0
+
