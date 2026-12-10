@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925838;
-	b=lAX0N9Bsqrs74cWdi6qh7WX8UAKlGvkXNqjmlG8POKdzaxU8AagzXM2XMt5k8ud73EvS
-	 X1XmN/dZ1xa5EUxk2vmrnPQtI0BDq8olD2Kfb2bOmJFKnFHv1fRYEf9am4Hq9jWfsfIO3
-	 wuqWLMPWOM2q49cXqnbgGH8JK38oRT3fXRhv9EVhg1FB5b3K0LF1bUpN0pDBaVObYDcIv
-	 XwDJEAKuvko1898wGJEQN/oZGH24eD+33U61v9qY1z4ailJuzlGIFLQDmKYGVrNNJqUR8
-	 9eFlzmUGDcGsV4Xjftq42jDjycwddGp9egKvtltnR7sR0/Bye2vnrGN/aF+xsUCPzVQ==
+	t=1796925858;
+	b=ZT4GKkLtWQbRToTWw/WCQJb5XLLFrgjwWxULox2mzUznkuwSXeF7b0fkNhZInjUUFiRG
+	 AdsVnMO9pW8M+Dzh6x2BJwGFfMPKA0RY4qUkUZDWJVTQj1upM/y6vT/2UJwhL1DB0sOVg
+	 +UxJN78YlBy/fkd18c+EsUGJ1Fc2OjoAIDrt4sjb2Ak7xt0mllRuSOiH7tvWtqaFjcZJq
+	 DbGj9w9OINET2td3LyPPAL6pXQzEvt9NScP2lfvCARC1MyReXS9Iq7xnFf8igDt+mp0Cw
+	 6alxFW/t1CLAz95yhHURzXKMm1CDFBCNhbbtjC6sdQEpZYhN+di1LXj5E6502oQzCfw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925838;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
-	b=1NdDUL79iprXUHHRmO9WAdgTixetfUfoAFBPvuC6NdMCjtrEn3ohiaJvOMMWL1gED7D6
-	 XsWrJvm2twTY3227oj1vFrjBUUERAmxUK85kiRdy55k4V38LvC8mC9VOF7ipc2D8P3L0P
-	 JZI4aFU2e1V9kjNm+4nSFVyfEBlUX5IA7NfMhluOV2sdHObiE9uvMTFuuAXqF+az555Du
-	 XGJsZGy6D3wvbqzaP2A5FORVCAqcTN9pw0+OYfFFpTaCFAc36DrDY5zptZWBylm1HbxG+
-	 KaVgD5B0bWrkMBi+fnk9MfOkY4lc0RwyXUxmStkHGEnTXYk6Mo9n2in5mNbRPe0K/4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925858;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=bLOTX+igTcwLZI/1gDDGcEXLn5yG7lthKglK25qGW4w=;
+	b=HgDBOohsdBhHJwitrVEBZCDGfz3zfacYKzO+WDqeEKNb65kIGyM4cXZge6CUnwAbHJOp
+	 xd0qOxjufX46g8reE7CJ9RJuEe8Fh01w8CbJpFuZ/qEMy8g1RpCwGDZit8Nh1fIp/E3An
+	 Wj5cVonsdkOeMT4oMtSOXwnrGx8hIUskZVMZkpRZUtrMkGevDWr30sc0cY9MdVaucHAkJ
+	 EC3v6KrLhyW5ewq+JsNLAWj0gSPz2i9BtKfB4LYurZ92BUrHx8YaO4MCn6y84ExprmDxe
+	 QvKeQCDTGGcwI3Y+lQntc14s54ClpOsW/dvUp8TA45s6S0iXXNCJLP8ZxNlKzZS/kAA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8BCZMed;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NLpdyq9J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2DD606A31D;
-	Thu, 10 Dec 2026 18:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5894F606A32F;
+	Thu, 10 Dec 2026 18:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5894F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8BCZMed
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925838;
-	b=Y9UFcFuktx1Xu2vVnIud0ozg30RG95zZYMl4pylR/hs7N5LlyMBLffTg3CkzURbre7WL
-	 xX+laQdB4UbkDKM8jpGba9YEltkppSUd/9GpZQc4t3xhrEaGwxhS14e9GTeuGPBNvgLC0
-	 V2evUCh3+LYymiO3wwvu4k2MNcFa3mtmnvxbScLFxn8M4EFE2Ce9fWRQdytzOXvUWHrGV
-	 PJdn0qO9WqtzTNcZb+KixIZiYQmPAN4Hia/VMKTTD6qXzMrB7J4IEYUHg+G4+DC8NfWwa
-	 Yu566XyX/Nv81dXI9SywctHcaemW355E4lOMDXnViOBa1eTUFTBqG89N2IKIe7PU4Wg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925838;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
-	b=LZcu7cNVD/VsLdDJsQQ5Kj18HLmJuGkorOwdzZsRJtBZTX+y/xuETXIArJgUZiHkO7OT
-	 7qhUZ93CQzf5+KpGzMTJIxKctbuAftq7h70GHdfYRoUjPsKDCHEUKJG0PxI6GDeLrXfk9
-	 BepADaMIaIpMBSFxmM/d/6lybIDP/x1mg5pk4Y9zhln7XakFU0JYPq7F7GavwCWbJW5G7
-	 G3+jbPnLlDB1Mf2qZTBPFuurbSusaTFezP9qwbGuDp2EDW3zlYBsTBRB1Apyu+zZDZ/Pm
-	 K1LASTJYiHj5X9NbPtCk7ywIENU1QuyIdrhMp53RV8sDeMoPTBgkBXPEMuRGWqE8dww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79E401F0092B;
-	Thu, 10 Dec 2026 18:03:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925838;
-	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=S8BCZMedn8iv3P69tG9295/O3vt9rnjzsrLOwC3SGOdYiI9LCpxbV1gxMDt4GGk03
-	 hPo5ztXsuEoy9sVF/3x/o/eKioOLLfE7QXShEiLGwQnNgZmryRwkyFhncBpNj/odDf
-	 IHGo0FQmUbDWyyaFgDH9YOIhubCmWeGhJwHoJ7ys7aYmXrTAZzF0V4Y11yK4vI6GfQ
-	 kL3ZG8aMtneDEYrMb4r9UgqsJx+t51cZHBqaVH75udTG63Tu6kfX+cuag5B7noDiHs
-	 mhuppZG4eaql/K4pwpsi9k6Kkeebf+JUt/jwcRHxEKOlknesIXkl7CZyjXFt+o8+fJ
-	 c4KHajOg3hMug==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CD1225220E;
-	Thu, 10 Dec 2026 18:03:56 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:03:57 -0600
-Subject: [PATCH RESEND] wifi: ath11k: advertise 7935-byte A-MSDUs on 2
- GHz-only radios
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NLpdyq9J
+ARC-Seal: i=1; a=rsa-sha256; t=1796925827; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=XiGFxKvB6B59BqJ75hLPLYaj4WGPC5ubgwp56c043wDTvwiW9n7wSC7BVNw+KdXda0afWSq2+D9Ml66lRKil6PrZRg5pl2jgg8HgtFjC/TIFKyFv5tgm9VKvlelmT/2UVfka1+Y5Uv54a2phuFpK8UKx0/2Ecs8YVLnj0xqsLwk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796925827; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=bLOTX+igTcwLZI/1gDDGcEXLn5yG7lthKglK25qGW4w=; 
+	b=m4UBuWGCTDuyQc3pb0Lx2e4ShLqdkNhauOAMMg+EOnccR8b8FhzmK4z7bkUf7Vu2a60uoPacP62s1I6uBJ+hUykBia6K+OpwYH7NLrgJGdIXXAEd1cPd/Wrca6Se+aflUYeXptishRhgnm0+7VfoddO7FTtMgK3+ZUnQquw0tio=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=NLpdyq9Jae233lLtqm7RK2zCWuP8kLVHFLVW4RemuW/kSiM1A98kk9i0xi4PLn+yeJYm+clz3pWoykCZdTDeS0BJOK9WvtJ9XJ5GkN7mJYOCtpQDaOum7xuOzCudPZ8+WhPcIDmUY+D8d01XkymWyxCeikTnUzd7sn793FZgMkwY4AvufNUVz+G/9XvDHUQVVIK2wyCG2KgGt9+U+yuBcLa7QtDQjazmFVTCoORLIz5ah/By3x45GrviMYCpyexK2EMRnVT1WnF+ZhdCWRr7A0xE7/lktkTY8acz1SjstTRiun1QBctSVqIOyi0y8O/XWf1oKLazFLH95pZCbs9NfA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=bLOTX+igTcwLZI/1gDDGcEXLn5yG7lthKglK25qGW4w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796925819983782.3592771508862;
+	Thu, 10 Dec 2026 10:03:39 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Date: Fri, 11 Dec 2026 02:01:11 +0800
+Subject: [PATCH v8 01/15] Input: Destroy force feedback device in
+ input_free_device()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,156 +61,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-ath11k-2ghz-ht-max-amsdu-v1-1-4b64200435ff@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925836; l=5682;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=8hIKnpZQpjsPT/7yfB+nkqFO+vfH/7WoEsCZ19k/dhU=;
- b=g59kUWukiAyMkQbK7FFLmueqIOX59WUO84fdkkblWyBzaSbaBr3eXDRewHnVhmnjWcm9KSJLY
- jCeRJSk4qOxCSpjci4AIb1hjxjsg9YTQVOhLo73Qaym3jOWnKeV4CYN
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-hid-haptic-kmod-v8-1-5cdd4ade6c42@rong.moe>
+References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
+In-Reply-To: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+The Fixes: commit calls input_ff_destroy() synchronously from
+__input_unregister_device(), so that ff->destroy() and the resources it
+releases are always torn down while the parent driver is still bound.
 
-ath11k_create_ht_cap() sets IEEE80211_HT_CAP_MAX_AMSDU when the pdev's
-VHT capabilities allow an MPDU longer than 3895 bytes. ath11k fills the
-pdev's VHT capabilities from vht_cap_info_5g only, so on a pdev without
-5 GHz they are zero and its 2 GHz band advertises a maximum A-MSDU of
-3839 bytes. The 2 GHz band of a dual-band pdev and every 5 GHz radio
-advertise 7935 bytes with the same MAC.
+The other teardown path, input_free_device() for an input device that
+never got registered, still destroys the FF device from
+input_dev_release() when the last reference is dropped. That can happen
+after the driver has been unbound, while a concurrent iterator still
+holds a reference or under a CONFIG_DEBUG_KOBJECT_RELEASE build, making
+it prone to use-after-free.
 
-The firmware reports VHT capabilities for 2 GHz too, in
-vht_cap_info_2g. On IPQ6018 the 2 GHz pdev reports 0x73997992, a
-maximum MPDU length of 11454 bytes, and the 5 GHz pdev 0x7399f9b2.
+Destroy the FF device early in input_free_device() so that the teardown
+is synchronous in both paths. As input_ff_destroy() clears dev->ff, the
+later call from input_dev_release() remains a harmless no-op.
 
-Keep the 2 GHz VHT capabilities with the band's other capabilities, and
-take the max A-MSDU bit from them when the pdev has no VHT capabilities
-of its own. Pdevs with 5 GHz are unchanged.
-
-On IPQ6018 the 2 GHz radio's HT capabilities change from 0x11e7 to
-0x19e7, and hostapd adds [MAX-AMSDU-7935] to its ht_capab. Its beacons,
-read by another AP, advertise a maximum A-MSDU length of 7935 bytes,
-where the 2 GHz-only radio of an IPQ8074 AP without the change
-advertises 3839. Beaconing and channel switches on both radios work as
-before.
-
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.5.0.1-03982-QCAHKSWPL_SILICONZ-3
-
-The change, this message and the test were written with Claude, an AI
-coding assistant.
-
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Fixes: 2ae35f090d02 ("Input: destroy force-feedback device on input unregistration")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-Found on Arista C-360 (IPQ8074) and W-318 (IPQ6018) APs while comparing
-the capabilities their radios report: every 2 GHz-only radio said
-3839, everything else 7935.
-
-ath12k fills the pdev's VHT capabilities the same way
-(ath12k_pull_mac_phy_cap_svc_ready_ext() reads vht_cap_info_5g only), so a
-2 GHz-only ath12k pdev probably has the same gap. I have no such
-hardware to test it on, so this patch leaves ath12k alone.
+Changes in v8:
+- New patch in the series to address Sashiko's concern
+  - https://sashiko.dev/#/patchset/20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe?part=6
 ---
- drivers/net/wireless/ath/ath11k/core.h |  1 +
- drivers/net/wireless/ath/ath11k/mac.c  | 15 ++++++++++-----
- drivers/net/wireless/ath/ath11k/wmi.c  |  1 +
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ drivers/input/input.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index a0d725923ef24..6eca6dc67da16 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -818,6 +818,7 @@ struct ath11k_band_cap {
- 	u32 phy_id;
- 	u32 max_bw_supported;
- 	u32 ht_cap_info;
-+	u32 vht_cap_info;
- 	u32 he_cap_info[2];
- 	u32 he_mcs;
- 	u32 he_cap_phy_info[PSOC_HOST_MAX_PHY_SIZE];
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 1a237adaa37d1..1f405e200b0bc 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -5556,11 +5556,11 @@ static int ath11k_mac_op_conf_tx(struct ieee80211_hw *hw,
- }
- 
- static struct ieee80211_sta_ht_cap
--ath11k_create_ht_cap(struct ath11k *ar, u32 ar_ht_cap, u32 rate_cap_rx_chainmask)
-+ath11k_create_ht_cap(struct ath11k *ar, u32 ar_ht_cap, u32 ar_vht_cap,
-+		     u32 rate_cap_rx_chainmask)
+diff --git a/drivers/input/input.c b/drivers/input/input.c
+index 4e732519d057..f1c4ad2370fc 100644
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -2079,6 +2079,8 @@ EXPORT_SYMBOL(devm_input_allocate_device);
+ void input_free_device(struct input_dev *dev)
  {
- 	int i;
- 	struct ieee80211_sta_ht_cap ht_cap = {};
--	u32 ar_vht_cap = ar->pdev->cap.vht_cap;
- 
- 	if (!(ar_ht_cap & WMI_HT_CAP_ENABLED))
- 		return ht_cap;
-@@ -5769,7 +5769,7 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
- 	struct ieee80211_supported_band *band;
- 	u32 rate_cap_tx_chainmask;
- 	u32 rate_cap_rx_chainmask;
--	u32 ht_cap;
-+	u32 ht_cap, vht_cap;
- 
- 	rate_cap_tx_chainmask = ar->cfg_tx_chainmask >> cap->tx_chain_mask_shift;
- 	rate_cap_rx_chainmask = ar->cfg_rx_chainmask >> cap->rx_chain_mask_shift;
-@@ -5777,9 +5777,14 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
- 	if (cap->supported_bands & WMI_HOST_WLAN_2G_CAP) {
- 		band = &ar->mac.sbands[NL80211_BAND_2GHZ];
- 		ht_cap = cap->band[NL80211_BAND_2GHZ].ht_cap_info;
-+		/* A pdev without 5 GHz has no VHT capabilities of its own, but
-+		 * the firmware reports them for 2 GHz too: use those for the
-+		 * max A-MSDU length.
-+		 */
-+		vht_cap = cap->vht_cap ?: cap->band[NL80211_BAND_2GHZ].vht_cap_info;
- 		if (ht_cap_info)
- 			*ht_cap_info = ht_cap;
--		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap,
-+		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap, vht_cap,
- 						    rate_cap_rx_chainmask);
- 	}
- 
-@@ -5790,7 +5795,7 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
- 		ht_cap = cap->band[NL80211_BAND_5GHZ].ht_cap_info;
- 		if (ht_cap_info)
- 			*ht_cap_info = ht_cap;
--		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap,
-+		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap, cap->vht_cap,
- 						    rate_cap_rx_chainmask);
- 		band->vht_cap = ath11k_create_vht_cap(ar, rate_cap_tx_chainmask,
- 						      rate_cap_rx_chainmask);
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 82f85df481cbf..69405d8ca0901 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -454,6 +454,7 @@ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
- 		cap_band->phy_id = mac_phy_caps->phy_id;
- 		cap_band->max_bw_supported = mac_phy_caps->max_bw_supported_2g;
- 		cap_band->ht_cap_info = mac_phy_caps->ht_cap_info_2g;
-+		cap_band->vht_cap_info = mac_phy_caps->vht_cap_info_2g;
- 		cap_band->he_cap_info[0] = mac_phy_caps->he_cap_info_2g;
- 		cap_band->he_cap_info[1] = mac_phy_caps->he_cap_info_2g_ext;
- 		cap_band->he_mcs = mac_phy_caps->he_supp_mcs_2g;
+ 	if (dev) {
++		input_ff_destroy(dev);
++
+ 		if (dev->devres_managed)
+ 			WARN_ON(devres_destroy(dev->dev.parent,
+ 						devm_input_device_release,
 
----
-base-commit: ad6bdd5f9030dbcf29a67f40ccdb3fa57afecff5
-change-id: 20261107-ath11k-2ghz-ht-max-amsdu-c1f1adaad7ba
-
-Best regards,
---
-Christopher Griffin <christophergriffin05@gmail.com>
 -- 
-Christopher Griffin <christophergriffin05@gmail.com>
-
+2.55.0
 
