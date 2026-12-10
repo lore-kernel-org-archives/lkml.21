@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890616;
-	b=3Mw8vU0YvEOG/7Lr7NfQDWRyMMeoiR895EQyUeAgYMYQn1foosZqBu81/tMtq9EFEO/Z
-	 nXOsuAwTErzWAU65578EXWu/9u/zCtAmlLKHS0h5DBd/uzIhp3OGqVmtGTG84GDy2FNB4
-	 yy8OHMB2ExTxzcCmlfeDqac+o33r3sNkyjVJCk6wU3RpHA/oDwxJUEbTAmfaBaMutqGW3
-	 Eieq+lMBUCr13N2CR/Ab0UZIYU+zQ+JQ0fm7zSApidQx5zHAzLDhHhMCdDew3rm9oSlw+
-	 FsXl634bW4pLISUuOs4wmdGkW6U9mWopUOAqz0EQmLXRF0DagGimsq1YjShRznPRHXg==
+	t=1796890626;
+	b=qq+rAS+9kccQR+vF/guB5FwIoBZqYNHBlcpXnnyj+pwI6VPb/ZsNIcsBPrMahQ9t5KvF
+	 tGOxAM7SIgYcLqrjuRlL5QY5SMlaY3/8z3as5VjqzHfDIxv1Cfs8my6ZXuxyiApFBS22Q
+	 amcmnPqhSsHaz7V1bYMjzVd6y6ZOiQ0PQ/4eFoTZl2MEaT+vXyodGaBP8t8qQ3PECHv0Q
+	 u7+rPiR1jA697uSmDUoFCN9Exz/ZIkQvdlUnc8s3ZRlwk0nDg9SoMGCxwkROA/xYpm2dn
+	 QvV1X9Gt6Drow4jC3qsPDTVxWruCoIhyTqYR/akwwmu7kIYTnw3fBySfj6xG+SwAhew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890626;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gw47684CurCHKDkzpkTtJUQlTIaex/iQC+hv604s+tI=;
-	b=47L80m/hfWo2qwr3vPZOMFe0E6zJUUv+Dt26173VP6HSPLFeD7ftI69mtNXDBnmzyCbU
-	 dw2wtcyb5JY+Ii0l3DOzibE8GoSknrJeyGs8o1747q2t4L1+Ad+hKUSwuuis25zLU0cYp
-	 ks9ZOgnU/+y/mTAfN3HU9/XTGUtiTZ6aUHnFTrM8Gg9jeAR2+c1mi10a3u7R920wm2Ab5
-	 /DHgMAIWRz5AaWpNYVdHLaphHcCNoCB8tOsc8mNMMerBu05HpGp5WtG9SPa9ivHx39A+k
-	 pDEBE99SbhFoZdTEV7nEIzVbmkZ8/8RAYUUYuA4ZJfSz2WGRWK8pMlg62AbqntkmmSg==
+	bh=/n8C/ebra5jPo9H/bCj2gMVyM2OeQ+Xi7LPSrXe68VA=;
+	b=3kqqFihBqpe3JbK3zW/JNjm78nMhzEwbKgvyNOmlNVuZyt1J2Mm/gCpQvEOF31uem2nQ
+	 GO3Cs3IipPNgAr1KDdPYUXCN6Ryuyahazism+jSb8Nv5ezCtC4EZfZ06F8+68oTRXOxN0
+	 dVZjmx5mAc8Ly56DVu+7a4A0qlFo7DBp/89ROUBm8KexkKgBqkArF5vwhHWfidTxzZMoQ
+	 2R2DwTyls6FbQfWdtcxH7iB2751bpGUrnJK0vvEqKNwGvOMNgiPEhYnA6x7S2gi3Xfu7R
+	 YMjTNU9gDUFE4bQOwiP0JP8K1t3bbeS2AqtbAUHAVakmaAd077OrOEzBD9sUEsC4gsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LjU9/jt+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJDpf7Nv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070B3606A31A;
-	Thu, 10 Dec 2026 08:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FD1606A31D;
+	Thu, 10 Dec 2026 08:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjU9/jt+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C691F0092B;
-	Thu, 10 Dec 2026 08:16:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJDpf7Nv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184551F00A07;
+	Thu, 10 Dec 2026 08:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890615;
-	bh=gw47684CurCHKDkzpkTtJUQlTIaex/iQC+hv604s+tI=;
+	s=k20260515; t=1796890626;
+	bh=/n8C/ebra5jPo9H/bCj2gMVyM2OeQ+Xi7LPSrXe68VA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LjU9/jt+48SgL9kOLU8Bzo0MUhuhx46AimtQODI6eXJj5RZ4Fie6EDke3Dx7yoGNj
-	 iJ5KYJQnvmEGFOHnbqdhILDIBH0jK6ZUcFRIyAHv8859FAIDjAt0ZMIbNGpisgEuHR
-	 0vWl6nNfayTB3EvP4ELVzj6RCOnp8eZeIJyNjkE0iVwyke6+rPGpQ+VmjMMzxlwG8R
-	 GsgFnDfksb/TlX/xNETK/rY+VJdFs6OLn/Jg4IN7HyH4jWoN4IozE1IqxieW4qt9oO
-	 TYSXuYwjzx84Ur46hJuyn/hbFMdkPH9MmICL9xnoiKTqzFSN2v94DnLHq3YDJPNZNo
-	 e+Z+sEE9/JePA==
-Date: Thu, 10 Dec 2026 09:16:52 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
-	Scott Branden <scott.branden@broadcom.com>, Russell King <linux@armlinux.org.uk>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
-	devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
-Message-ID: <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
-References: <20261209080629.24676-1-wafgo01@gmail.com>
- <20261209080629.24676-2-wafgo01@gmail.com>
+	b=lJDpf7Nvi0rneXndmhlsvIB8fPdIuqL/gblTbobffnZ+tRp3W9gFfqTxFdDDJN3PT
+	 qgjKmR1NqFAtKudsROenvpaxytg7Ezsck69wlFebIFYXD5S2Fba8HIyDr9bJ2q9oa7
+	 ldkCeAxf4qQwh0wEY8o4iT2eTROPoJhmD3Hu3YOtVR9ZpF/AXPmE35vTeB2rHUOVRG
+	 HrOxqX8AJHwzLIYXgclWuGNsOvaCYOXWEvMBajU5EZOzQfHGssVo4E6gFo7tYsXUgU
+	 G1KgtbI+YgLm3jv62kpStm/8wcFNMy//wAEAtUrMyfcs/R+A3dsY+sLCSgYMfVoOBE
+	 rNoS+SfZ59m+Q==
+Date: Thu, 10 Dec 2026 09:17:04 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76-fixes v1 7/9] wifi: mt76: mt76x2u: don't calibrate
+ the channel being scanned
+Message-ID: <axpgAHlSpA9yld2O@lore-desk>
+References: <20261210001619.110708-1-rosenp@gmail.com>
+ <20261210001619.110708-8-rosenp@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,23 +65,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="naTSiO8xlwabGJ7t"
 Content-Disposition: inline
-In-Reply-To: <20261209080629.24676-2-wafgo01@gmail.com>
+In-Reply-To: <20261210001619.110708-8-rosenp@gmail.com>
 
-On Wed, Dec 09, 2026 at 09:06:26AM +0100, Wadim Mueller wrote:
-> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
-> register window (0x100 instead of 0x4c), so it cannot fall back to
-> brcm,bcm4908-twd.
-> 
-> Reviewed-by: Linus Walleij <linusw@kernel.org>
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+--naTSiO8xlwabGJ7t
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+> mt76x2u_phy_set_channel() clears channel_cal_done and skips the channel
+> calibration while scanning. The calibration work runs every second
+> regardless, finds channel_cal_done clear and calibrates the scan
+> channel: it stops the MAC with mt76x2u_mac_stop() and runs the MCU
+> calibrations, about 1.15 s on an MT7612U, on a channel that the scan
+> leaves again shortly after. A single-channel off-channel scan took 2.8 s
+> instead of 1.5 s because of it.
+>=20
+> Skip the calibration work while scanning. mt76x02_sw_scan_complete()
+> queues it again once the scan is done.
+>=20
+> Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+
 > ---
->  Documentation/devicetree/bindings/mfd/brcm,twd.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c b/driver=
+s/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
+> index b63dd7f3ee80..b11a11f817d1 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
+> @@ -47,9 +47,15 @@ void mt76x2u_phy_calibrate(struct work_struct *work)
+> =20
+>  	mutex_lock(&dev->mt76.mutex);
+> =20
+> -	mt76x2u_phy_channel_calibrate(dev, false);
+> -	mt76x2_phy_tssi_compensate(dev);
+> -	mt76x2_phy_update_channel_gain(dev);
+> +	/* Don't calibrate the channel being scanned: it is left again
+> +	 * shortly, and the calibration stops the MAC for over a second.
+> +	 * mt76x02_sw_scan_complete() queues this work again.
+> +	 */
+> +	if (!test_bit(MT76_SCANNING, &dev->mphy.state)) {
+> +		mt76x2u_phy_channel_calibrate(dev, false);
+> +		mt76x2_phy_tssi_compensate(dev);
+> +		mt76x2_phy_update_channel_gain(dev);
+> +	}
+> =20
+>  	mutex_unlock(&dev->mt76.mutex);
+> =20
+> --=20
+> 2.56.1
+>=20
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+--naTSiO8xlwabGJ7t
+Content-Type: application/pgp-signature; name=signature.asc
 
-Best regards,
-Krzysztof
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxpgAAAKCRA6cBh0uS2t
+rB8rAQCiRPDPtXIf9vS9n/ukczbGCeEGiyxCmL04tUKp441p3QD+IhsJkciTYKPy
+aj22xnpGVr8PjnAChFbNmH+Go34OtgY=
+=evKv
+-----END PGP SIGNATURE-----
+
+--naTSiO8xlwabGJ7t--
