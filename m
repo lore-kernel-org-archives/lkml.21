@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866626;
-	b=n0ctDRJWDKCB63uosKDtseehznXLwWOzUAODM0scObk4pm1arX/nMP71eHwzfuHabXrp
-	 7qalOmwestBFV/iiHJkG2Iqni9cp0tPy0Jsbik8qC5nRblndsv6f6+/WEA6+tAKkfkSZz
-	 bVkHqY+D+GzBCNdxMaXbjwrTDSH9iFSz+bbvtQim0t3YuqXAz8gmi2DWdb29S4AuPRiIp
-	 040cOTvICfaIgSNoQZmpsdaG2KQJn/MLpo+f5ZFUHWkockmi7nm0jcXEhqB4XwDngXgh9
-	 2zD3EeGwBxW7QsWwGEwICBLycc6tLQVsuhmdPthrLIv6v/nqOvr41h217KSyCT5VdKg==
+	t=1796866735;
+	b=I2GSZjgWCqQkiOGlufGU2bm4TK9oTxC8J9ownT13aB3PtEcduGwcvJ5nW1V+fY3XCLXn
+	 xYXk+bvvlmNoCQXyBe2glzdyHLe2RW8l61y4ramtVmn1Uxnpt5GQqMcZ5kpg5he9f/DSd
+	 Dp4hBiqf79WEMdz4tRKS1dkdUJT0PT9Va9eEQHzn68iXYKYLV17/1DyQlynR3A/xZeUSv
+	 euh1/pZa6QvhW7kaqfxZjc02SHbXwbqslI7vnH2lVhyrvRzq5bA5nt52lKO5HYTbs4Z8T
+	 xDlt2p780+LXEWNr0b2Rk2pd8g8cmcGz+13jGWdx7CEgnlHDFqKDkQyNDflVWbWlEKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866626;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866735;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=n+Fq5fRCFa0gJ6f0LOhYNfmVViDDJSrbcjal+J+dfJE=;
-	b=pihanhxQ5v/Z7n5ST1CnuVOOw2BtYGYLOvBMxPRo7AqK3CLZO3CdaOYdylFD9lloLbZE
-	 7MPnGFZ4TcyUTLLAPTLEvk/QPfcb2zPtzCnkL2GuVeLC6Qh94wOuR9/sTI7ctxPKa2X+T
-	 QPzHttGTUZ5rzjeSNFfitVG+E5p8H3UYpiXO2MeBhHUn1SshgQntzhPBrPfiku45IHhJP
-	 wd7BGu1HSG0I65YxxhrqoNzNVmH4TNjJ09oMvXXwmwSuJVwmJPqreCjQCE9KyxI65Nmfz
-	 ls3bQLwuUCLt2PkLe6HMlFTqewLe4wOgsC607a5oOrIFqwyDLszLobm0YLZiDISwMBA==
+	bh=D/Xb3fac6P5REl+uYwYqseszmtkUI/vQVNc5oMnXCeo=;
+	b=1151eiaXaCif+xjGVrDjF0ci8XX0RDLhVjamTc6djujqUJcJw3wtJCaCo647+HiNjJAs
+	 KzTFSys3TBrEZo8OrRelsyZIy47cUQcoBNt0fUsciabwAjdMWOtnhCUbd7L4flmR3u0Mh
+	 cfO3uYOSoyEujV+bP1jOGczrzWmDfOFxRCBwDGoMIe72nYt7a1DR6W8AE3B1laCYdGbx3
+	 1trXOqZyddBAaOa1ne661JTm6WBTB9Uu6ibnWwlLtlVUNyU8MKcrZeL2V7BAyqRqXUmI9
+	 +Y4ONpjXGbD0EEANhAtxbidIFyXMQoB0i6p3zURmp1n3WAyq+BZ21WRz+HmDyjNA4Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XBXT1kbz;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzGel7TE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDEF606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECDEF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325DF606A31A;
+	Thu, 10 Dec 2026 01:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XBXT1kbz
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796866618; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=n+Fq5fRCFa0gJ6f0LOhYNfmVViDDJSrbcjal+J+dfJE=;
-	b=XBXT1kbzSZ7J72xfuknJzp8sYguvPE2ZtUUEkRHmjRkfLSxPomqCRRyL0TKbEdXAVJFtHelBhNeOSQtKOBymLB902I2g0WIGjsvIQO+mhAE4LKH/2Y1WUBIG7wPnmKVT7ljOiR69PD1oaENcgVCHQgLnDyzl3bTREB3tidyBzhE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGuxuqa_1796866615;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGuxuqa_1796866615 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 09:36:57 +0800
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-To: akpm@linux-foundation.org,
-	david@kernel.org,
-	hughd@google.com
-Cc: chrisl@kernel.org,
-	kasong@tencent.com,
-	nphamcs@gmail.com,
-	baoquan.he@linux.dev,
-	baohua@kernel.org,
-	youngjun.park@lge.com,
-	azpijr@gmail.com,
-	baolin.wang@linux.alibaba.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/4] mm: shmem: avoid NULL pointer arithmetic for casefold flag
-Date: Thu, 10 Dec 2026 09:36:37 +0800
-Message-ID: <cd088ce7ce71bd97cda5b81aea6d3a730b127220.1796866196.git.baolin.wang@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
-References: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzGel7TE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F196E1F00936;
+	Thu, 10 Dec 2026 01:38:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796866734;
+	bh=D/Xb3fac6P5REl+uYwYqseszmtkUI/vQVNc5oMnXCeo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VzGel7TEuB+NwSv9isp3q8mw5+tPDj3dkhxrpKTm3Bem4slRA2PHgcPLDuNto1D8E
+	 I0jZd+6IdKHX0N7T+LJU9sq+yVwFSlgPrG9jFfbf5hbUr8+1SIJVPPdE/PeIgic2Of
+	 JrQnV2SAhN5+e0wywiw9MJwYoWyo6v/6zlTHT6BeMbOpi38KxUfXDzIwwjXsNPyMoQ
+	 xU/lA6sl3VwjJf7GpHAGXe8eLO/VRHctlaExd8tGfL37hxpoNKPzD5xPnx8sOBvt+Q
+	 dK5edzDtZQo99527+9SIVlJPfwd+CrBg8me0tv8iw8rPMXYDsOA+FF9n2Tie3ho+Pg
+	 xvg32qBtr9z5A==
+Date: Thu, 10 Dec 2026 01:38:47 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Robert IJtsma
+ <robertijtsma@gmail.com>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and
+ ambient light sensor driver
+Message-ID: <20261210013847.2abde4b4@jic23-hlaptop>
+In-Reply-To: <0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+	<20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+	<axafvRaD8vIEnxzP@ashevche-desk.local>
+	<CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
+	<3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+	<axbbpqhi7GNlwPtV@ashevche-desk.local>
+	<20261208003049.64c21036@jic23-hlaptop>
+	<0be23e40-2141-41dc-99f2-53919edfc1b0@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,49 +71,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A bare casefold mount option leaves param->string NULL. Computing
-param->string + 5 is undefined even though latest_version skips parsing
-and the resulting pointer is never dereferenced.
+On Tue, 8 Dec 2026 09:52:39 +0200
+Matti Vaittinen <mazziesaccount@gmail.com> wrote:
 
-Compute version_str only for explicit versions, after validating the
-utf8- prefix. This also avoids forming an out-of-bounds pointer for short
-invalid strings. Keep the default version and error handling unchanged.
+> On 08/12/2026 02:30, Jonathan Cameron wrote:
+> > On Mon, 7 Dec 2026 18:15:34 +0200
+> > Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> >   
+> >> On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:  
+> >>> On 07/12/2026 15:18, Robert IJtsma wrote:  
+> >>>> On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:  
+> >>
+> >> ...
+> >>  
+> >>>>>> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> >>>>>> +						     prev_time, val2,
+> >>>>>> +						     &new_gain, &gain_in_range);
+> >>>>>> +	if (ret)
+> >>>>>> +		return ret;
+> >>>>>> +	if (!gain_in_range)
+> >>>>>> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);  
+> >>>>>
+> >>>>> Why is it not a problem? new_gain is still supplied below...  
+> >>>>
+> >>>> When the ideal gain needed to keep the scale constant at a longer
+> >>>> integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
+> >>>> sets gain_in_range = false and clamps new_gain to the minimum supported
+> >>>> hardware gain (1x) so the integration-time change still succeeds without
+> >>>> saturating. I'll add a brief comment and clarify the dev_dbg() message in
+> >>>> v6 (and move 'i' into the for-loop header in probe).  
+> >>>
+> >>> I think you're using this API for the exact purpose it was written for. I
+> >>> see this exactly same usage pattern in all drivers using it. I don't think
+> >>> there is anything exceptional here. Hence, I am not sure it warrants a
+> >>> comment. (Not against one though, assuming people see it worthy. It's just a
+> >>> bit 'meh' to me, if we end up replicating the same comment in all drivers
+> >>> using this API. Especially so, because it seems to me this is the sole
+> >>> purpose it exists.)  
+> >>
+> >> Means that API is not ideal. Or this debug message is confusing and should not
+> >> be put in the first place.
+> >>
+> >> Taking your comment, Matti, I tend to suggest dropping the debug message
+> >> altogether. If we ever need that, the GTS APIs should do that for all users
+> >> (if it's considered helpful).
+> >>  
+> > Dropping the message works for me.  Longer term could indeed move it into
+> > the call so everyone gets the 'unsolveable maths problem' message.  
+> 
+> I am probably not the one debugging this if users see problems. ;) 
+> Hence, I am not going to insist on keeping the debug message. My opinion 
+> is that, dropping a debug message when driver does something which is 
+> not quite what user asked for, "to ease driver code reading", might be a 
+> poor tradeoff.
+> 
+> I was about to write that I think this was quite straightforward case, 
+> where the integration time and gain are same for all channels. If that 
+> was the case, then it should be pretty easy for user to see why the 
+> scale changed.
+> 
+> I did a tad more reading and noticed that the scale is not shared, and 
+> each of the channels has own gts-entry. I feel like I am trying to run 
+> after a train which left the station already an hour ago... Yep, I know 
+> I am late with this but - does the hardware have a per-channel gain 
+> setting, or does the gain and integration time both affect all the 
+> channels? (I think yes). Furthermore, I think that the reason for 
+> per/channels gts-entries is the different "max_scale". I mean, both 
+> possible gains and possible integration times are same for all channels, 
+> but same gain and time pair will cause different scale on each channel.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-ed476476-bdd1-4542-9007-787ae8acfd65
-Fixes: 58e55efd6c72 ("tmpfs: Add casefold lookup support")
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
----
- mm/shmem.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Yes, I think you have this right.  The issue is that we have 4 channels
+with 'real scales' (and one without but gloss over that) because we have
+illuminance (well defined light curves), and CIE RGB, each of which are
+well defined.  The snag is there are constant mutipliers to get to the
+right unit for each of them.
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index e469ead6f860..61e95d32b769 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -4925,16 +4925,18 @@ static int shmem_parse_opt_casefold(struct fs_context *fc, struct fs_parameter *
- 	struct shmem_options *ctx = fc->fs_private;
- 	int version = UTF8_LATEST;
- 	struct unicode_map *encoding;
--	char *version_str = param->string + 5;
- 
- 	if (ctx->encoding)
- 		return invalfc(fc, "casefold parameter cannot be specified twice\n");
- 
- 	if (!latest_version) {
-+		char *version_str;
-+
- 		if (strncmp(param->string, "utf8-", 5))
- 			return invalfc(fc, "Only UTF-8 encodings are supported "
- 				       "in the format: utf8-<version number>");
- 
-+		version_str = param->string + 5;
- 		version = utf8_parse_version(version_str);
- 		if (version < 0)
- 			return invalfc(fc, "Invalid UTF-8 version: %s", version_str);
--- 
-2.47.3
+> 
+> Thus, if time-change is compensated by a gain-change for one channel, it 
+> gets compensated for all channels(?) I hope I got this right. And this 
+> is why it is enough to do this compensation-hassle for one channel.
+
+Any change will affect them all.
+
+> 
+> I feel this is sub-optimal. The GTS should support this type of 
+> device(s) better. As far as I understand, we really have just one set of 
+> gains and times, and one gts-entry should suffice - we should just have 
+> a way to have multiple max_scales associated with the times and gains.
+
+A extra linear multiplier would indeed work. I'm not sure it needs to
+be in GTS, can just apply it at the 'surface'. So map down into one
+share set of GTS scale, it, etc.
+
+I left the other comments as I don't really care either way on
+the print and the other bits about the driver are things for
+the author to address not me. Thanks!
+
+Jonathan
+
+> 
 
