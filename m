@@ -1,84 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914514;
-	b=swbegGr9uvCSogdIgAUKsl8iDN/3/JUMq/JdUKCPFq4gFtvzPXFo7rgRHEkjHpg7XiwP
-	 zD6HK/6dKy9iqa7qWeId5h++7++Awn7LMjbZ3BNhu4Ajc6VYeH9bVHOvgBZ52EjyNjHvD
-	 PiABJ8mXM9oOx9dk/Prt5CtrKMS1v4LhH1j5YHIrEAK5GQiwegB/XW/ZGyA2/lyEdQxut
-	 J3PNUqATcLhSny3LXM937lSFy8p5lV6gtTDh4dd5YaBlM1Dcuzh5A2p7QWioEe2Qa22Vf
-	 SnTqLmBrwWlob6d1fOUmaaG3nye8eyYdsSttZZ2NAlIXnVB3EyN/3Es29fDfmJr287w==
+	t=1796914520;
+	b=0mSQbjlpbcYaTB/V14htEKtwd/g7soLRjAc8Yt2x3JU6Rv4ANgB5PHX5upyQ17kBsmqE
+	 39EStHcpuYHapk3SSnlv4kbieI0xrlMgA8DCgFEHTLzOuAirevxjJt6vphqpOUP77EAFf
+	 dFVMUXNhPsbBYR+bFgsrqABDTVKhtKKh/BGlSDW7db1LFf3ZyOhOiJLdsHj6TiJgOhFY1
+	 rBxJjT9Uz6Ez3ufiYlX2lXuqA5GLZQUeG1OZj/zypy97DWElk3KSk+EpS4XeycYyAlJZ8
+	 Q6r6FBGTW8Lo8jX8OM4EzEKiluOjUQU86GGEkQei0ozOuEMFVrirKV3Iy1vEImy+UYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914514;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
-	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info;
-	bh=i7Kd8EqlyvSc9CO4M3Xrivei9UnNN+cYDbpR8XQhNSQ=;
-	b=3qA3EzUv8DsUWHRvJOkIuZTrWhXxql4AsDkjWO+WFtGoOg+PYFuXdpeHDj3bgPFHj9Ij
-	 5INBvIiMmcGergkpIV/FiOP0K13HaN2dxHMlm1+Onot3U7e2pgKMFe8LSdfBrtrDlQ3bu
-	 YrkTEaj5IpMfZKhZbBMVmX5izAKTIXlY8mUCVWtlIqx7OJPPZ+kx1ZU5iRZJXAde3h63P
-	 RJDXOwRiQ2IFStSj3F/MEE6SOs1pBZvncXaFjTZR/A6Vk4iL6NYHUt6YwgjW7j+KTKHtS
-	 B11pgD4mU8IFSJsoVWaJwV/ycHreM5IE3F0tudVAA5qoMbHhy5DV2D3znlDzNfVLxcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914520;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8H8Z7BwDRUufiENc3KEY4gkfQR/ajV0I/EoA2ILFo4M=;
+	b=r6kQTMFXcDplnyaFcBUvY94hGfCayxsc/VKXlyUifvS4s1wT9/c8mi1g6IrcakYgR2Lt
+	 M/zMwtASF+cjNOocAHcIyanR8uZbtdZal8KIMZZDHxAIKW+CA0LxFjZiBOZl+pRlT17sY
+	 B6bDXBg7aHdYL8qf24JYmlXb2Nv0+PxfRlD4E7c7q1+7WaHkuKiZadxSETVB6JEXiicuH
+	 UktEu7x40TbNYSUCUNebQ9H25hHdgGhsRGp89YEOYKM8Mw683qBHpHX1q6DP7fwaxI46L
+	 Lt15EAieJrHJyIJFOHYSIw/QEnMVTTM96rgfaKAZ6vn6lN6hvRBDa2GG75hdZHbDKvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=V62IJg5U;
-	arc=none smtp.remote-ip=185.132.180.163
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jTB4Rw/W";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D89606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D89606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745A2606A32F;
+	Thu, 10 Dec 2026 14:55:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=V62IJg5U
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BA5Ogg13555233;
-	Thu, 10 Dec 2026 14:54:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=i
-	7Kd8EqlyvSc9CO4M3Xrivei9UnNN+cYDbpR8XQhNSQ=; b=V62IJg5U/qXvnqVcO
-	utoBF3MwbfRqwpBrKXIFQhqRDJmDzGkEUF9w7HnfN8N/VVyzVgKiEQHMyHiouAut
-	wsIFNjsUkSrQulMjd7xk8eW9tyg3sf/vKjKAsBuVkMqqv8KuAfP5+zjjG1NG5S0C
-	90scy3aR6HNM3FKzHiRZhyspDVXs8TmVp0oCan4AWAI/PpDKpsH8O3bxiOlgibNo
-	J+MJ0CKztiTYAYEYE2lp+dgi8drruxlbcLGRf0WqK5OlspxVIGzUDUmAmiXlaQPA
-	dPyFSj6scyRtmDeGQwhXznga5OqD2rbV6dR4wpTB+sTZEmhTrqn/t2PI5lggPIWO
-	kTZiw==
-Received: from hhmail02.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjkk8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Thu, 10 Dec 2026 14:54:52 +0000 (GMT)
-Received: from NP-A-BELLE.kl.imgtec.org (172.25.2.98) by
- HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 14:54:51 +0000
-From: Alessio Belle <alessio.belle@imgtec.com>
-To: Luigi Santivetti <luigi.santivetti@imgtec.com>,
-        David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        Karl Mehltretter
-	<kmehltretter@gmail.com>
-CC: Faith Ekstrand <faith.ekstrand@collabora.com>,
-        Sarah Walker
-	<sarah.walker@imgtec.com>,
-        Frank Binns <frank.binns@imgtec.com>,
-        <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20260912063021.43076-1-kmehltretter@gmail.com>
-References: <20260912063021.43076-1-kmehltretter@gmail.com>
-Subject: Re: [PATCH] drm/imagination: Fix PowerVR UAPI constant references
- in kernel-doc
-Message-ID: <179691449107.185841.10006366187849284090.b4-ty@b4>
-Date: Thu, 10 Dec 2026 14:54:51 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTB4Rw/W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5091F00A10;
+	Thu, 10 Dec 2026 14:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914520;
+	bh=8H8Z7BwDRUufiENc3KEY4gkfQR/ajV0I/EoA2ILFo4M=;
+	h=From:To:Cc:Subject:Date;
+	b=jTB4Rw/WUG6FVM7YYto4Zpbw7W3bhtc29DBcLuSaKZKNTbdDUo/j+ivVEBYXvXqR2
+	 dJXn/6cZ6qt9G1YZae7AK1/vvjR3RrtpEo3Jn4GDZ7BQIZT/WDsbmyRGuFPcTxCFlM
+	 etsT1kMy7EeeFPzj5uMHlclvQa87I3uehZHGpgUPKCcjeHYkl9fD2v1PrUtR60rmds
+	 VW0kYlXoiyeYpi06pL6gZnwkdUn8CAQPub6RdwEOOMGSpmUzo6KxgWUswHTiqVITPU
+	 c9LMXHFS31SpYS1nkwOkMjhihLuxedpMpTW8kDgl9d0HbFDJRUgfHdvWX1nw79JsLP
+	 Apb0oxey5nnLw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Alexey Charkov <alchark@flipper.net>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Corentin Labbe <clabbe@baylibre.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Esteban Blanc <eblanc@baylibre.com>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Gyungoh Yoo <jack.yoo@maxim-ic.com>,
+	Jerome Neanne <jneanne@baylibre.com>,
+	Jin Park <jinyoungp@nvidia.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	linux-omap@vger.kernel.org,
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Mark Brown <broonie@kernel.org>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Rajendra Nayak <rnayak@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	Stephen Warren <swarren@nvidia.com>,
+	Tony Lindgren <tony@atomide.com>
+Subject: [PATCH v2 0/9] regulator: Fix locking, OOB read, lifetime, and global state bugs (batch 2)
+Date: Thu, 10 Dec 2026 14:54:15 +0000
+Message-ID: <20261210145513.2606807-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,50 +80,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Proofpoint-GUID: 1rNM2tdzpB1li0cmt3glZkrlldd6J15Y
-X-Proofpoint-ORIG-GUID: 1rNM2tdzpB1li0cmt3glZkrlldd6J15Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX+LVW2X8hOtzn
- oHUvyRYDQBmUQzkSwundVPaF68BSfMZYkxDlo6cpOZdaDRABBxZF3o0vbqefusSqmTPQWslE9vp
- kZKr0aaGKgdlelCJt5oiTkYrQid6z6v8PM2O28rwMOAiEI+cHBnNnomclLsYofkFQ5VLiOJbK76
- 9HEg020uXErkdOky5eV7LffyNGYMyUq5bZKiYOva8/YYEhflgyRYySq4LMceg/NV6Ud0k/JEh/z
- PRaRFYhhKnveuk+/gLEyJCI87PauVFdR7cnEA3rjBBzCQkpf4XY16QeR0HtNYxBHTSaDLg+ORes
- Xy23rD8nFnDMt5J3+aJY0w0o8KgMtnFt8FK8jp1SsDcTyT6IVpi0gfZjUAj5gtBFSLmAg3WU3hs
- fxgAV6uYSxdwiZvtXLA15jHrEEJwhBEQPtnw/2J0CJyj8VV3YotvOiYqM7hnsBDSAUNAFXZmhcH
- 4lQnyqpORc5Rwrlnxlw==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1abd3c cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=YuoiNoESggIA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=3vK7UadtuwA7WpSuRLUA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX0bPyGbXya3U1
- sHLdmdeM/uSYghM2RkUvLBPlHuMvu5tIjnIooNEuqkrR5fYWf9t3tcj+iXxSYZl4asRfM3jlvlm
- ux4GqCKq7OymemrDZCUlBd9HWfdMt90=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Sep 2026 08:30:21 +0200, Karl Mehltretter wrote:
-> The PowerVR UAPI comments contain misspellings of the enhancement query
-> selector, two buffer object flags, and the job submission ioctl. The
-> correct names were already present in the UAPI definitions when these
-> comments were introduced.
-> 
-> Use DRM_PVR_DEV_QUERY_ENHANCEMENTS_GET, DRM_PVR_BO_PM_FW_PROTECT,
-> DRM_PVR_BO_ALLOW_CPU_USERSPACE_ACCESS, and DRM_IOCTL_PVR_SUBMIT_JOBS in
-> the corresponding comments.
-> 
-> [...]
+These issues were reported by Sashiko.
 
-Applied to drm-misc-next, thanks!
+This series (batch 2) addresses nine Critical and High severity reports
+across regulator core, OF helpers, and regulator drivers, rebased onto
+linux-next.  The fixes cover event-forwarding teardown and deferred
+supply cleanup in regulator_register(), supply disable locking on
+enable failure, NULL device_node validation in
+of_regulator_bulk_get_all(), per-device state duplication in max8907
+and aat2870, tps65910 external sleep config OOB bounds, and tps6594
+external regulator IRQ handling and child platform device binding.
 
-[1/1] drm/imagination: Fix PowerVR UAPI constant references in kernel-doc
-      commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
+v1 => v2:
+ - Split v1 patch 1/8 (regulator core) into two bisect-safe commits as
+   requested by Doug Anderson: unregister event forwarding on error
+   (patch 1) and defer rdev->supply cleanup on set_machine_constraints()
+   error while dropping the unused _regulator_put() forward declaration
+   (patch 2)
+ - Rebase onto linux-next
 
-The propagation of these fixes to the rest of the driver will be done
-separately.
+Cc: "André Draszik" <andre.draszik@linaro.org>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: Alexey Charkov <alchark@flipper.net>
+Cc: Andreas Kemnade <andreas@kemnade.info>
+Cc: Corentin Labbe <clabbe@baylibre.com>
+Cc: Douglas Anderson <dianders@chromium.org>
+Cc: Eduardo Candelaria <jedu@slimlogic.co.uk>
+Cc: Esteban Blanc <eblanc@baylibre.com>
+Cc: Graeme Gregory <gg@slimlogic.co.uk>
+Cc: Gyungoh Yoo <jack.yoo@maxim-ic.com>
+Cc: Jerome Neanne <jneanne@baylibre.com>
+Cc: Jin Park <jinyoungp@nvidia.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: Laxman Dewangan <ldewangan@nvidia.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>
+Cc: linux-omap@vger.kernel.org
+Cc: Mal Nadar <m.nirmaladevi@ltts.com>
+Cc: Mark Brown <broonie@kernel.org>
+Cc: Markus Schneider-Pargmann <msp@baylibre.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Rajendra Nayak <rnayak@ti.com>
+Cc: Roger Quadros <rogerq@kernel.org>
+Cc: Samuel Ortiz <sameo@linux.intel.com>
+Cc: Stephen Warren <swarren@nvidia.com>
+Cc: Tony Lindgren <tony@atomide.com>
 
-Best regards,
+Lee Jones (9):
+  regulator: core: Unregister event forwarding on regulator_register()
+    error
+  regulator: core: Defer supply cleanup on set_machine_constraints()
+    error
+  regulator: max8907: Duplicate of_regulator_match table per device
+  regulator: tps6594-regulator: Use dedicated handler for external
+    regulator IRQs
+  regulator: tps65910: Fix OOB read and bit shift in external sleep
+    config
+  regulator: tps6594-regulator: Bind IRQ resources to child platform
+    device
+  regulator: core: Respect is_locked when disabling supply on enable
+    failure
+  regulator: of: Guard against NULL device_node in
+    of_regulator_bulk_get_all()
+  regulator: aat2870: Duplicate regulator data per device
+
+ drivers/regulator/aat2870-regulator.c  | 30 +++++++++-----
+ drivers/regulator/core.c               | 19 +++++----
+ drivers/regulator/max8907-regulator.c  | 57 +++++++++++---------------
+ drivers/regulator/of_regulator.c       |  3 ++
+ drivers/regulator/tps65910-regulator.c | 20 +++++++--
+ drivers/regulator/tps6594-regulator.c  | 27 +++++++++---
+ 6 files changed, 95 insertions(+), 61 deletions(-)
+
 -- 
-Alessio Belle <alessio.belle@imgtec.com>
+2.56.1.987.g2ec0ab4260-goog
 
