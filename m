@@ -1,78 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796872012;
-	b=mpo85cG7e8U8I3Kef0YKzvTCAgE47ELYRumFTLwuk/Km/G+uCHCpd/KfdDmsHAxUN3YY
-	 vjqJk84AXIzvg6P0zhYDvG0Qh6jHCX19EQnxGzP1RBtJKFOjDsFaJlPOb9BaGCLMcSiT2
-	 dekr7zCyHGATpm7tW47r88OSEBa4KSOsWRd7pv8sVOWdgbCg/0YXsE0UJf3MiOyYnM4kB
-	 cnhNSxCjOZlIySgiZerEL+CkFD1Ih+M3zOC9fp60Myepr+l07FNIWegEEYtoKBVXTzbsA
-	 o8a5yJHSXVyY6cDWguQNElkw2PJ8I//1lirDrONS7DqnagHV/kZlwmRZggdbN06s6Tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872012;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xIGbh5gy6LCak3PQAVJpz13kflq4z8671Wx/piuvP1A=;
-	b=PvaHsE/VH6Yd0E/CBGFKn4hWjf8BVx3Z1RuRw0Bydhp3lVe/Kct/tjHlRV4+PeToOwzd
-	 N1N23uEwafHSIGZeuWeIzYUFsWsTu3SuDkFIMQ6mKcQ/FH33KDA19iPE5D8kG4HZwPAEf
-	 KBxM/4vOV0onNBVJhrghJS0Ks3gB2Xn86CcIejZj5yBAZumSJeMdrlcvgF26GUS5/EPTv
-	 X7Pese/DhkOr5IDr7uOgrpOw7iAs2jk746hJKh1CTDTEMEtpj5p+zg/47gg4Qz5p08SRL
-	 8IobDC5/NZAEv65WZGE06hoax72Vcut482o1I69d0yORs2ofY4yGpcDHWnbi9kFNmMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5FJ4awe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6105606A329;
-	Thu, 10 Dec 2026 03:06:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5FJ4awe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796872012;
-	b=x4bwPyZGdDmQAspwQTci0AaUlsCFubSEDGPfz+pwNc9ZKg3cofptYoC5OFT2Wz8RXl2Q
-	 NYqGypZgl/LnO7/SFmEL3W99VNFgOvSVNEk+E3cojNM1jPOH9tRjokQ+5/oV8sSEF5NTE
-	 obKWkI3u5D7c8Z6fmq35TzS1rKezwUgzw7pPtz3jZw61Hw2Dylxj9+l0P3YTK5Ypl9uHg
-	 3lKq1+pYV6D/Z12N2nagAn0mUH42ikzleKATu/z652qa990D9ZA1hE6nR6Rg1ekI6bDSV
-	 UVQssifrT026FpPnp3c5VrHVhiDNPkkZHWFlbg1sXbhY+KZYvxDqESm7MKHjMowSbTg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796872012;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xIGbh5gy6LCak3PQAVJpz13kflq4z8671Wx/piuvP1A=;
-	b=J5ca9nV53uMBO/mP9FXJHL2655WYkaYs2HCGnA6oqKQjp2LCTd9oWc7Sx0kNQXTx1btB
-	 rvHlQAGq4tiFmu+ySw7PyPeWuEULmAR9+6E2AWd+KtkvkWm709ts8+fFymx6VfWjo10Xh
-	 mHma01xK3ZjksrjCxlARYjb/o34IqWd4CKEsAY83S5IbhfSYLFXusGNBFpVre0X/uw706
-	 jGUFlnNXKln/36GVA9DwDFCsFhz9VCczjF+gz9PIgzR+XCAYQygf+hgkJbEq8X10knvME
-	 QfI2rfBzMlurRxEkznA4VyOm5BYh9VDcXAjHZTjs1SgdTmVoqJdpETOz/oUvQaTBdkg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796872044;
+	b=SapcByn1elqrClreVmn669iYR1sVxZVH2mURPHHWjdQ/d6FuyJsRyJ/y/CE5CLtfrA5O
+	 ikRrwPZJldm2i8Ux6QgZqpM0yPRxigaHDDLNzLd71kZYFLMSwki6zgDT83odTrAjRGbE1
+	 eOOHWiCNOLQ8XKW/E06n+Ibkv0ADAlgYuF5HBOsxpO6Fb/AeMpogkKjFSSxDEK/JQLrhF
+	 aB2xBKWFV+gYwKwZhLG3V80lYLQrs/KUKTRdgc5srD8vX2RsAGYEnSosBidPvWV8AFUp4
+	 PlsWi+hWAzYpcQmpfcVmqYoaqbZHeuMt8Oj6Z/CcESKHcFgbU82Me3kzgdCNW6c1WHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872044;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jmW8QclylOHNzPMe5j8igmxWcnorXxjGoC9uEoxgWxs=;
+	b=BwlVDl8caLxVguijU+6pmPVTO+ceA6Sjn59ymUDLx/75Y1wvqmHpipTApQ+cH72Y0a6n
+	 wb/lrfuoRm09F/ER6GcegJpcidzm5OlscTEj7zMYn50ELfWCk5YxwF5skCRKqL73P4CMq
+	 0iIPbqKzCRLlKJXrQh/PYRTY51183IZiupvrFL9sZeAv0xPIDer1iU2g0i6ItIPcyQcmv
+	 OQf+838ooMoqUf7BN+zpM7XQ5O/+fFvqnj0SagreorENwvAdh7h7+wb6PYx+4i5P7QmPD
+	 w/gLdxxjeXMXlk7sSIUkgbLTGHKnHGIYuYN489dfI4KxT5qXy0QnYhxQY3pt8m4b1Uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fOcV+svE;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2FE471F00936;
-	Thu, 10 Dec 2026 03:06:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872012;
-	bh=xIGbh5gy6LCak3PQAVJpz13kflq4z8671Wx/piuvP1A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=j5FJ4aweDK3DdAJ1HcqZIlP/nsXxxFc64omOdldA79FwFlhVV1RZrn1LAa5aVHaD8
-	 lfVloOM+lzc1WdqmPpOJ+7sUc2p+nPMnos1/1/YOorNPS2dYksInGA+aMSIRS4bFoF
-	 EvY5Eb7T2RGTmHjenm6ZAJ7kks1JE2fP2HziGOPkkZ/L6dg8p8FfiB+/sa21wornyt
-	 RKGiYi15Gj7cquDs6lG1Y8sMhj6jYBbNKfIFtPfUw+0GdkJK+mfUhNmwUgRK1U49ud
-	 C6jIdBiEDXd4QJCAjt7T8Fr6DGXj2wzgqnOD/VKRYW3NPa98GT+xxAiiIR9ca1Brw1
-	 7fFH2+BpToh6Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B053A51D42;
-	Thu, 10 Dec 2026 03:06:51 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 10 Dec 2026 04:03:27 +0100
-Subject: [PATCH v3 1/5] libceph: resend replica reads on a new interval
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C588B606A31A;
+	Thu, 10 Dec 2026 03:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C588B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fOcV+svE
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BFA3840E0277;
+	Thu, 10 Dec 2026 03:07:21 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id c-TRkCzBCCOT; Thu, 10 Dec 2026 03:07:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796872039; bh=jmW8QclylOHNzPMe5j8igmxWcnorXxjGoC9uEoxgWxs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fOcV+svE00JBF54my4t+jNSrl01Syb5nSUtdvdOW7mhWE+v2sPtGPRn+Hlb9N36ap
+	 uJit21QNZJWLxDfQI2GNAH09rZnXV2hvbMIyGZQUvGOdndyHaJA6Z9lbOX5vkgcL/4
+	 2oPyDuqu6SPhuYezm/+0Q2a737HgAfiOqzQe4AUrYFmdPFRz+G3wtIW4YG9uadAXUe
+	 kml+fQ5lffgChIpLL+rGM0Qr7EAPsojwZIudv5lzrNmFRaBRUiod7n4ageqdPkeHXq
+	 JEefoWGxKalmw7HpQD+0pexBGW4qo7LipxbliQZl3GXGuCTm+ZK/kDgO5VeUpTPZLU
+	 F3eJCjWNUVeN5vqxm3LAFdJXQKxR5CJIAyibdy4Skp9xuABoJf11BL9aw7cp6CY4kY
+	 BXqnUqL3cMmabr3RK/ZNvgNXnflqqbs/E/aMMg4vM99rTs+BwuAHqL0XGwu9ugfO/h
+	 hinWFXnFdY9S3rNoFChbgIAf/mrtQEG5TTbvJszAQ1mhgq4eTjoUb1xui2whX8ClEu
+	 sXQ0uoxMlvN+6itjyAemmw4Q3QZWNEU6mPPMVt6eZtKnpDHZFudeKpQ81AwpWJ+VnL
+	 fSJSimF+dHTPsRfNFyVNDnflgCrfkPEbkbTOf8tYbZgYcMkXrcLwBWbwzLCuTyT6qN
+	 BJ7Wge07TYxXNEeR5PA3nqPw=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id A9BE140E0222;
+	Thu, 10 Dec 2026 03:06:17 +0000 (UTC)
+Date: Wed, 9 Dec 2026 19:06:14 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Chris Down <chris@chrisdown.name>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,93 +119,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-libceph-upmap-primary-v3-1-8d0bedf164bf@clyso.com>
-References: <20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com>
-In-Reply-To: <20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796872009; l=2952;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Ng39xY7bnEmmJDRT/gbq0PN1osqPAvIhSXxh6+L0cNQ=;
- b=/iTfGRFvAJ2mZxNpfWaV7E7BrUNM5OmSJCqyjiN0fMr4IoUvm8dj5rTUT+htP3hvNjgi4dc4X
- st/fmotm51xCbgwfDO/9gLqwUFjVUP/wttQvIo7kVvR5mImrRvIYcw4
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axoVBuk0ugHqkcgv@chrisdown.name>
 
-From: Xiubo Li <xiubo.li@clyso.com>
+On Wed, Dec 09, 2026 at 09:57:10PM -0500, Chris Down wrote:
+> Anyway I think I've found my first kata, and it mostly involves sitting on
+> my hands for a week and staying away from the send button :-P
 
-A replica drops a balanced or localized read that was sent before its
-current interval started (PG::can_discard_op()), on the assumption
-that the client resends such a read on every interval change.
-calc_target() resends a read that went to a replica only when the
-acting set or the primary changes, though, and an interval also ends
-when only the up set changes, e.g. when pg_upmap_items,
-pg_upmap_primary or a CRUSH change moves the up set while a pg_temp
-keeps the acting set for a backfill, or when the pool's size or
-min_size changes.  The dropped read is never answered and waits until
-the acting set changes for some other reason.
+Oh, look, someone is sitting on his hands. How about you do some code review?
 
-Check for a new interval for requests that went to a replica too, as
-is done for linger requests.
+Just find a patchset on lkml - there's no shortage of them.
 
-Tested with read_from_replica=balance on a 5-OSD cluster: with
-nobackfill set and a pg_upmap_items entry, a PG had up [4,2,0] and
-acting [4,2,1] (pg_temp).  Its up set was then moved to [4,2,3], the
-acting set staying the same, and 40 4K O_DIRECT reads, one per object
-of the PG, were issued from a krbd device before the client had the
-new map:
+Good code review is the rarest thing to get in the community, the most valued
+one by maintainers who are drowning in patches and the most unthankful and
+most important work at the same time.
 
-  +----------------------------------+--------+-------+
-  |                                  | before | after |
-  +----------------------------------+--------+-------+
-  | reads not completed after 14 s   |  28/40 |  0/40 |
-  | reads resent on the new interval |      0 |    16 |
-  +----------------------------------+--------+-------+
+But maintainers appreciate it a lot and reviewers learn a lot while doing so.
 
-Before, all of the stuck reads were on the two replicas, and they
-completed only once nobackfill was unset and the acting set changed.
+I wonder why no one wants to do it but they all send patches and constantly
+ping when the handful of drowning maintainers will review theirs.
 
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/all/20261202131101.582425-1-amarkuze@redhat.com/
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- net/ceph/osd_client.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Now imagine if all submitters would review too...
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ad1f4e2bf0d2..66c19fe0c53e 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -1678,7 +1678,16 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
- 
- 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
--	if (any_change &&
-+	/*
-+	 * A replica drops a balanced or localized read that was sent
-+	 * before the current interval started (PG::can_discard_op()),
-+	 * and the interval also changes with the up set or the pool's
-+	 * size alone, while the acting set stays the same.  Resend such
-+	 * a read on any new interval, not only when the acting set
-+	 * changes.  The primary does not drop requests that way, so
-+	 * this is only needed for the ones sent to a replica.
-+	 */
-+	if ((any_change || t->used_replica) &&
- 	    ceph_is_new_interval(&t->acting,
- 				 &acting,
- 				 &t->up,
+One can dream...
 
 -- 
-2.53.0
+Regards/Gruss,
+    Boris.
 
-
+https://people.kernel.org/tglx/notes-about-netiquette
