@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866936;
-	b=1Pt+uMis+HOP9s0xgXBklq9qxiTNlfJM3zKH5Rcz7hgp/igcEldr09fEKCJvgZf/bYaY
-	 mdPg/P9bbbh5b13aZHu6ZbuHBHkXPfVHN9Olv/v+KJq3cnN+FMXdDq+qKWdtMI/bVO21w
-	 96Er3rzDa3/ukSTZhkatUrGBCMP+XH+i86INb8YK88wAOEnuv0CzYnqQmpzLJJ6FqktRy
-	 4YLM4dEj2uwt+zkuPS6z5cxqoHQEMkd4NL6qe7UtuwgZiYq169vijFSScINxpYTj6jR3D
-	 cpsADSJlxpKy0ZULXnlbgdgS0fQ91Qqo2i5mXo7w0uAEtFsAGx9EeZeM31lu+JZVzXw==
+	t=1796866948;
+	b=W5mvzQ2TI968kieaM5pOg77bmmsiilB3KuBH6tKCpVz7yH7i7mNtChOPaTYPbNFKwua5
+	 okPWIBjxm5Ar0rNlPg1rbX9KpMeuT0a/Ha/vhIIVle+iiWUcyM4ouTaQzhzdeDaOVvsCZ
+	 lhHTlkhiTO4xBfiXm1OqdqyJKA9fdhSH47fZt/iU1HU+jiPCw16ouRG8KHs1uem7yevfa
+	 HOKc/0Rw660WRguy353kcFl3jr9sFaFI/ZF+g4sFBgWlRa8lKxhb0sDagGkrHfRX535zF
+	 6jgnh99wzGOg1xCAyIZAwHcFAqMNleMNxiwhqAEtnnNxow+t18dNbtc7+i/b++K4rRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866936;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866948;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
-	b=aqfmRwTJnzRDGBwqYGedLfFB1xSyn9ExsylMRhk81VwE0il1mg9sQgERaU0s9UbjCkBj
-	 sZ46X4y/fioOsEXIPy50ZWWZMrh94gqaTe3BurOP4Vhgqmkrsz8JYChS1CLeAAu211GFT
-	 Gvci7Uw6s9HPHUXHbO3pnS4Vvl1YcQkf+rcopYoN3/3VTIuAB3D65JEM68BAPHQjB3rSe
-	 oYCJnLlJwXPbNtMkuJAAeF0EyC1ydKBdu1INVJs6frd0VlnBOx4Fbx6/IjXsMM8RoxJZ1
-	 AvbdRDc/jF0U7YysAFyVRJIMeXfx295HkrUko5uKR39oYMass6oQixv9tTmIiTqWIDA==
+	bh=T6oIcFCG8275eWGVtAGsXDvT1N7jaLEBjgeBBHKLntw=;
+	b=ymhrhA+WLIj/66ThEPW1fHDQo9AsZafpouxzGnuXEH1gX2Za2q1wbgBHFRyTmqIpFqst
+	 rJToN+PRxLBBzXw2nGuB8bvUKI8NHQLnyKiRxJZnz/f7Hr+aPPp71ZmbceJ8Ky7g6QTLE
+	 5KDDuY2oX3osKvZKhW1h3Yi8DFoQM+8WO+Ox1YTYLL1aa2XF9x9NSevbU5Bd9Of9cEk9X
+	 wMwKSFgalzhJO8Ys9R8PQDa1LpJs0F56jBSOjscYLiFeVpNmpRs+50d86M9/VCPfaF8xi
+	 hXCyTleno+K5f5m7MHpOkw6NIlsqeaZpXqgYJu1C1A8MA/CPGQ8vYx+Y9ek0PsRVnPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t13vQNUz;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06B3606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="g/wP8QXr";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E90C7606A31A;
+	Thu, 10 Dec 2026 01:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t13vQNUz
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3282db206d3so284104eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:42:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=g/wP8QXr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796866935; x=1797471735; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
-        b=t13vQNUzBolTCv4oe8iqyWz7Jm2csVAkoFi+ZZmGRDWkZlhco//7UUVN1Z9Ca+8eoj
-         UXpkB9OF+vRdMGejpTdRh69p7nZT72z2SVFtCxqrfIv+nrrqH7tJ8XU5scdkpNhkF/Wc
-         8HyUvVfkghsn96/Yyj3KaLFIXqwS3uAyJ0hKXU4oNVhdasBoq5yZWNdC9Hvjv6PJL5O6
-         gKFyfIJ4Bb4XC7df1iKI8qKzMcRPn91aim/wE7pfN/t9g0GTDtd54RVsv/ff9qpwqkN5
-         dk1TrP+mXwPlTRYv+KX6oj7eh+8lu7RduPd/HoSprJifGBDQXyMJlehv2U52mGGf4kIO
-         kXiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796866935; x=1797471735;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
-        b=i9yPUPpdwCfGwXmpaoWktBppmB+0kISOfTHon7U70tVFsrtXsnIVQdW17SYu/MDLSK
-         2MwkRqknSLWhfxwuRfjoa9f/WYF2bq7RmY4Il2GMjOkULeRfnwiZXB0HDXw1ePlflVXp
-         rNYn6UNB1Z1tBt7yFlhRQoChyHXGrKb76EkXSTrt0ItbBrDo+w9E88mYN8PGm2a4YDQv
-         uDSCf6AKg4+B/c0gr9g6SypyOG5zGvaIqUHrCOqkh2J4je23CdT7IQpBtmE7p3HNDu5Q
-         Vt3DEJejGJf7LGRa5F9RLZORqY85YU+YfORRu4X1XhFSWvOU5NBL521JzmnlfEA8FcFg
-         slaw==
-X-Forwarded-Encrypted: i=1; AL+hErFME5ttF8du7HxUZ/pqUikjn9KQvNpsEU3QMm3JBV8xthOOiF24ZgCBPW0W+vE3o04yTzHJmVVHc6YvsrI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnxnWHYH06pXcbhqby1wkxzNq5AhbEXsctcP23yFqd2yq0hzEh
-	+UVv+knw87dlr6rs/oVBjAVrbvdCDySH6kDxvm1Xq2kq4G/hwDOwfqiG
-X-Gm-Gg: AZFdTZcHirlAtJQ4ZUD0qeoutGuRDOJeyZakStpnkBTcaCdqhVHfwlItWCJH9CjPqPx
-	9JfIXzVwERJTPnJ1Cr3cgr+PBbZ4kxPOro2OMW4BaX8o/Zks7RvbAp3vH59iPKmg90Ina0Yr1Ei
-	4WReCwTz2OrFRiFXEztXZ4B0rsgj4g9ff0xKo1CXyJbKWoK/TF68eiQN8xpbEqYWdIdYGpzBtgs
-	H3uS6A1c48W5/rv7F5+oNBAzo68wqyQwndxBLKrYM3/T67fAOlMWJ3Spw1loFqlD0K1l9TrWztI
-	4zk+UBIB62OhTNZtDQIh9S4rck+T/bukpA/9nbQCtA8/i/gz6INKdorSneE1is0ESnf6EEfAuQc
-	97RkIgiZqinW3yKsYHxWOwdxP39DsW/o8ViUSzCVuwrjwGCO9eUigY00cobg2gH0jYNwZa5cqUv
-	ER7yAmEVA5uS6tkP2Dl9RaxV9RZoOGWWnBEpAbK7FEKC8//4WMxlfnuyuF/BahfCBdWbPdsEv8U
-	g8NS1AAjUAb6m2Mo1b+yig3tQkaSlsR8CcS2Z11SmaD9JRQOA2uomqc+SKANQDCWuRZKwkaeHGv
-	yUE2+SCc2DaEpUGr/wDHQe8mmYCjQNNipRAnTDpofEZ2HP2zNQTcC5qjN1YK/dLG2ryVfB1QN2g
-	=
-X-Received: by 2002:a05:7301:d813:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-389bc346eb9mr4540979eec.20.1796866934732;
-        Wed, 09 Dec 2026 17:42:14 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm15943566eec.29.2026.12.09.17.42.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:42:13 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Eric Anderson <ejona86@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
-Date: Thu, 10 Dec 2026 01:41:55 +0000
-Message-ID: <20261210014155.1436295-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=g/wP8QXrQ3GXTNKlaGQLpcyAUBzkicJ8TSTMkKiP1KFOSEPZL9rRWR8E1sO2VaENo8+XActSOJZfo
+	 Mr8jWGfVnWW4NQMLEk/qJhRUUj98DXqq8l4y7iP9X3HaYXFeQYtdqPOeKxkp8Cf8ulyirUckXi6MpQ
+	 CJ8fN7EqD4RNFPNQ=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1a037f86b-75ad2;
+	Thu, 10 Dec 2026 09:42:23 +0800 (CST)
+X-RM-TRANSID:2ee46b1a037f86b-75ad2
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1a037d10a-6e5cf;
+	Thu, 10 Dec 2026 09:42:23 +0800 (CST)
+X-RM-TRANSID:2ee86b1a037d10a-6e5cf
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3 0/4] cxgb4/cxgb4vf: fix the W=1 name and fw_version warnings
+Date: Thu, 10 Dec 2026 09:42:16 +0800
+Message-ID: <20261210014221.546-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,132 +69,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
-atomic phase") rk808_power_off() runs in the final power-off stage, with
-interrupts disabled and from an atomic notifier chain. That is right for
-the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
-RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
-transfer. Every power-off of an RK3588 board with an RK806 now warns:
+Building cxgb4 and cxgb4vf with W=1 and the allmodconfig COMPILE_TEST
+configuration fails today, because -Wformat-truncation is enabled there
+and CONFIG_WERROR turns the warnings into errors:
 
-  reboot: Power down
-  Voluntary context switch within RCU read-side critical section!
-  WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/0x3e4, CPU#0: shutdown/1
-  Call trace:
-   rcu_note_context_switch+0x39c/0x3e4 (P)
-   __schedule+0x9c/0xddc
-   schedule+0x34/0xe0
-   schedule_timeout+0x80/0x104
-   wait_for_completion_timeout+0x74/0x154
-   spi_transfer_one_message+0x3c4/0x640
-   __spi_pump_transfer_message+0x1ac/0x480
-   __spi_sync+0x2a4/0x428
-   spi_write_then_read+0x11c/0x200
-   rk806_spi_bus_read+0x54/0x88
-   _regmap_raw_read+0xf4/0x174
-   _regmap_bus_read+0x44/0x9c
-   _regmap_read+0x60/0x108
-   _regmap_update_bits+0xfc/0x14c
-   regmap_update_bits_base+0x54/0x80
-   rk808_power_off+0x64/0xfc
-   sys_off_notify+0x40/0x6c
-   atomic_notifier_call_chain+0x5c/0x88
-   do_kernel_power_off+0x54/0x6c
-   machine_power_off+0x18/0x24
-   kernel_power_off+0x80/0x90
+  cxgb4_main.c:1074:48: error: '%d' directive output may be truncated
+  cxgb4_main.c:1356:47: error: '%d' directive output may be truncated
+  cxgb4_uld.c:141:38: error: '%s' directive output may be truncated
+  cxgb4_ethtool.c:209:52: error: '%u' directive output may be truncated
+  cxgb4vf_main.c:371:38: error: '%d' directive output may be truncated
+  cxgb4vf_main.c:1560:44: error: '%u' directive output may be truncated
 
-Keep the I2C PMICs in the final stage, and register an SPI-attached
-one in the prepare stage, which may sleep, as it was before that
-commit. Sebastian Reichel proposed the same split in 2024 [1].
+These are not only build problems: the MSI-X interrupt names are cut in
+/proc/interrupts for a full length port name plus a multi-digit queue
+index, and the ethtool firmware version is cut as well.
 
-Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
+Patches 1 and 3 size the MSI-X name buffers for the worst case their
+formats can produce, so the names are complete.  Patches 2 and 4 use
+scnprintf() for the ethtool firmware version: the ethtool_drvinfo layout
+is UAPI and cannot grow, so the string can still be truncated there, but
+the call site now says so and the GCC builtin check no longer fails the
+build.
 
-Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebastian.reichel@collabora.com/ [1]
-Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic phase")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
- drivers/mfd/rk8xx-core.c  | 16 ++++++++++++++--
- drivers/mfd/rk8xx-i2c.c   |  2 +-
- drivers/mfd/rk8xx-spi.c   |  2 +-
- include/linux/mfd/rk808.h |  3 ++-
- 4 files changed, 18 insertions(+), 5 deletions(-)
+Tested by building all four objects with W=1 in a COMPILE_TEST
+configuration: all of them fail on mainline and pass with this series.
+No cxgb4 hardware was available to exercise the drivers.
 
-diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-index 058cd4ed6..97b585354 100644
---- a/drivers/mfd/rk8xx-core.c
-+++ b/drivers/mfd/rk8xx-core.c
-@@ -761,8 +761,10 @@ void rk8xx_shutdown(struct device *dev)
- }
- EXPORT_SYMBOL_GPL(rk8xx_shutdown);
- 
--int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap)
-+int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap,
-+		bool is_spi)
- {
-+	enum sys_off_mode pwr_off_mode = SYS_OFF_MODE_POWER_OFF;
- 	struct rk808 *rk808;
- 	const struct rk808_reg_data *pre_init_reg;
- 	const struct mfd_cell *cells;
-@@ -874,8 +876,18 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 
- 	if (device_property_read_bool(dev, "system-power-controller") ||
- 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
-+		/*
-+		 * The power-off stage runs with interrupts disabled. The
-+		 * Rockchip I2C driver has atomic transfers for it; the
-+		 * Rockchip SPI driver always sleeps, so an SPI-attached PMIC
-+		 * (RK806) is turned off from the prepare stage, which may
-+		 * sleep. Drop this once the SPI driver can transfer atomically.
-+		 */
-+		if (is_spi)
-+			pwr_off_mode = SYS_OFF_MODE_POWER_OFF_PREPARE;
-+
- 		ret = devm_register_sys_off_handler(dev,
--				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
-+				    pwr_off_mode, SYS_OFF_PRIO_HIGH,
- 				    &rk808_power_off, rk808);
- 		if (ret)
- 			return dev_err_probe(dev, ret,
-diff --git a/drivers/mfd/rk8xx-i2c.c b/drivers/mfd/rk8xx-i2c.c
-index 161b25fbe..f6e137ba3 100644
---- a/drivers/mfd/rk8xx-i2c.c
-+++ b/drivers/mfd/rk8xx-i2c.c
-@@ -243,7 +243,7 @@ static int rk8xx_i2c_probe(struct i2c_client *client)
- 		return dev_err_probe(&client->dev, PTR_ERR(regmap),
- 				     "regmap initialization failed\n");
- 
--	return rk8xx_probe(&client->dev, data->variant, client->irq, regmap);
-+	return rk8xx_probe(&client->dev, data->variant, client->irq, regmap, false);
- }
- 
- static void rk8xx_i2c_shutdown(struct i2c_client *client)
-diff --git a/drivers/mfd/rk8xx-spi.c b/drivers/mfd/rk8xx-spi.c
-index bb85fe605..fba4b0582 100644
---- a/drivers/mfd/rk8xx-spi.c
-+++ b/drivers/mfd/rk8xx-spi.c
-@@ -94,7 +94,7 @@ static int rk8xx_spi_probe(struct spi_device *spi)
- 		return dev_err_probe(&spi->dev, PTR_ERR(regmap),
- 				     "Failed to init regmap\n");
- 
--	return rk8xx_probe(&spi->dev, RK806_ID, spi->irq, regmap);
-+	return rk8xx_probe(&spi->dev, RK806_ID, spi->irq, regmap, true);
- }
- 
- static const struct of_device_id rk8xx_spi_of_match[] = {
-diff --git a/include/linux/mfd/rk808.h b/include/linux/mfd/rk808.h
-index 7ffc904c8..1c3ac851c 100644
---- a/include/linux/mfd/rk808.h
-+++ b/include/linux/mfd/rk808.h
-@@ -1469,7 +1469,8 @@ struct rk808 {
- };
- 
- void rk8xx_shutdown(struct device *dev);
--int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap);
-+int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap,
-+		bool is_spi);
- int rk8xx_suspend(struct device *dev);
- int rk8xx_resume(struct device *dev);
- 
--- 
-2.47.3
+v3:
+- fix the "%s-Rx%d" size (30 bytes: the queue index is an int).
+- add 3/4 and 4/4 for cxgb4vf, which has the same two warnings.
+- describe scnprintf() as silencing the GCC builtin check; a long
+  version string is still truncated, as before.
+- realign the FW_HDR_FW_VER_*_G() continuation lines.
+
+v2:
+- size the MSI-X buffer as 2 * IFNAMSIZ + 11 instead of IFNAMSIZ + 27.
+- use Link: instead of Closes:, as the lkp report is about an unrelated
+  thermal link error and only captured these warnings incidentally.
+- add the cxgb4_ethtool.c fw_version fix.
+
+v1:
+- initial version, cxgb4 only.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+
+Aibing Chen (4):
+  cxgb4: size the MSI-X interrupt name buffer
+  cxgb4: use scnprintf() for fw_version
+  cxgb4vf: size the MSI-X interrupt name buffer
+  cxgb4vf: use scnprintf() for fw_version
+
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  2 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    | 28 +++++++++----------
+ .../net/ethernet/chelsio/cxgb4vf/adapter.h    |  2 +-
+ .../ethernet/chelsio/cxgb4vf/cxgb4vf_main.c   | 20 ++++++-------
+ 4 files changed, 26 insertions(+), 26 deletions(-)
+
+
 
