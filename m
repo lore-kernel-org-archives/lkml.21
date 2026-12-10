@@ -1,76 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928450;
-	b=dDyQQeGpxYj/Lu0N2jK+q3cv1osA7cmnqINdDwrmS0wJZtzk+e8zckhIiL93QmMyYn7y
-	 XnmU1Hhnz2kIfbJEGfDTKmJ4fT4a3y504UVcNSkYSmDcFBvCAGjB2AYdgYMJ6/jDkZJHk
-	 kez3WJxJeYcHUr3C1pwCepuv8yYToGF1ESbPTkdm0oVc2UXdYdnhJCCVwJq6+AZiwjbQy
-	 z3+qR7LK+LheucQS+JHginwSKo5Yn2ikLNxTHTZpe112hzlQkULHiqXbYBnXZd0CnTCmC
-	 S4xsuoDJclGI5AGov+33fGYpKOYeWvXlOCFMyh+yM1zCcLy/NTiThYE50J9qclyfmvw==
+	t=1796928520;
+	b=k+tZyC6iV+bwc0ufJ3M/7/RS340wv/4IZshgHw+Bwh4wHf1q5wgzmBQCSwiqc6w0nkZt
+	 bHB8U9kARY3gZzLyfCptVd1fLJ2DgqeI/hkIo5zs19EKf57u+3TmlN2x9Q3iFDGcI4XZj
+	 rDvYFB8uz9WenPZA1ZAkXvFxn59rE9912MhHFElvcV+KHLXiYQWLwvJe5mHdT60ndYZC5
+	 IhJ9P01PBGIejexWhf/15erftQdRdlKyvtKS7CSGxNMCGtbMYJJCuIKqNT99DT2pFT2nN
+	 spCvik+HTWRs1PH3hVcyy6aknNQRX3AcSS238k0/7TloMVYJO58khZIZaLYkStnVgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=r8BG8tBEgv8kihajXFZi5djm9jWAiBENE1x/F9Cs45k=;
-	b=uu+Zm0cTjL/WR1Pwi2UJKtBysfy3rLjVoBIhVFWsikDCgkEYllRxDJvCNBSM5XrXA9aF
-	 nONGX+c9/mjHE7kEZE/4bcFvn1iEvjIrUO0W/4tpTa3yqc1/fqwlvW4f6jaiQD3s3aeFP
-	 101A+/LBhkWaWTyK+0M5ikyH0beIL4LTxkx5sCqeKf98hucVKUlSJXUsqguqKo8YfyRSX
-	 PNqylotYKrRH1kxDwg4NhzLwXuRu7hvU8HCemw5EDA4LLDNWQDel7PHR69HcnXyuhSGj3
-	 VXifK3W24MZIR7rv+SvCYgGF0vHkdhh3jBWa1rDredIpZvlJ1IdIhNn/vNoAxQDx25g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928520;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UDqWi9yPlM2xzg8zvyOdSiHEMTEcqrxdHs4TXdlY20w=;
+	b=jp5a9HqqcrIp024ORGXK+C0CxSC2ELJ+Nz3fElJv79ypLa3uE1ZP4DBHIzv1+6WIfKZa
+	 EuPOPWt/Ee899gP26M7WpDsC/SNn8V7r8K8c0Qe4mNBbVL7OVzagZsNEjSE/HVObsYzXK
+	 AVeQJC510SRaVMUi9zjeeuWmc5TPsA1c5I51cIgOjV2/y460o9oE+kuTbdIZB+vOI5WEy
+	 6+PiXv2ntMkSAgYsBTQ3OvhgLEhCjk6l+WhDPf8G6jLGrQpA5Kp537KOrtjT/qtyHV+83
+	 8l/gbLGfCq7JaSfpj14WAPbuhNHKW/qKSPv5JCtp/NnA4CoulZJMQiVimXLfaS/EYZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CV5ITIvD;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVvxI7Vp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F309606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F309606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B83606A31D;
+	Thu, 10 Dec 2026 18:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CV5ITIvD
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862b2e1885cso298816a34.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:47:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796928449; x=1797533249; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=r8BG8tBEgv8kihajXFZi5djm9jWAiBENE1x/F9Cs45k=;
-        b=CV5ITIvDPnZNi1PnExME7CA3cIqZo90xKaw48ar1MfzeMSrEAGIyhFCwf+F3hGzs1L
-         hwVzInTHaMLquHnOk8y5EwdNj7nt5ExulnpdLK2HDFDHTSMO7VUUdA7lqpyaatfH6qTF
-         jmoctHRKTNkfE+lSYedEOXoDyxRqGYKYkwEORO+QhFmbwWaJ+XsRobZxwDM/QMarRWcd
-         h2kSTLF+g1zTZOZliP1LoQXLiLYlGOjA/oD8tm1C8aR7JXhPuFEWeHSccHjH/HOFsizb
-         UonD5NYez2yoPC3ePN6uFdul5tOi2s6BJjiYCUls4+Ej8fMN3T2c5ggsHNBSP5jcbtRt
-         /6gQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928449; x=1797533249;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r8BG8tBEgv8kihajXFZi5djm9jWAiBENE1x/F9Cs45k=;
-        b=HsFTdkzb8xBZ/5qDYyu9y3ySyli3kdZUErHwwfNFZ66IjP5arsFTI/ZYu+JfAytMMm
-         yfdCuDhIeggtaQPBHvyIKaeE9+9rP0MlXFweRjFKBuxxSOv1FrPslEI1pwHts8SWdon+
-         J56KPLsXfjh0H8tS0CzD0IYylReJXTExvS4e3rw7BIgFAxLOrcIgmbesKxBRrBYh984v
-         NIyx/tGzft28VEOcOtFdRcQ1w+JQ9wafy2gSj6n0pAW2ySVh6hyrYG4eywkB6cgQ/s0D
-         uAHzI1LwE6H86Zo7a4FYLF544XJmX/cVaGs7P7DN6q1nQG776HY3zCJKezkQeNbhEJLh
-         8+jA==
-X-Forwarded-Encrypted: i=1; AL+hErHG2Ev28H4VgRsGVlM19nob1p2DriP+rYpLKFOadsjxb0/+YG/eKNYbCfq4ooKXZZZe6MFvyJTD2S3GQww=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8GxEBBPYSkWOxJe68mGP3CzJcVtta4/yUEmsYundtT0iNW8y4
-	Y1rHvavSNWUB6YCWQg2YspWoJ8jOMLhJN8cSZ0fOltxh5Ij/VjP9OmtBJxDJ7lwpEt9mdEkGhsD
-	/3UauSw==
-X-Received: from iljf19.prod.google.com ([2002:a05:6e02:c73:b0:54e:93f1:313b])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6904:b0:4f5:4eb5:1cd3
- with SMTP id 5614622812f47-57fc635146emr208431b6e.61.1796928449049; Thu, 10
- Dec 2026 10:47:29 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:47:27 -0800
-In-Reply-To: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVvxI7Vp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0A41F0092B;
+	Thu, 10 Dec 2026 18:48:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928520;
+	bh=UDqWi9yPlM2xzg8zvyOdSiHEMTEcqrxdHs4TXdlY20w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UVvxI7VpCdfQrr20b5Ma5VLvrCBnM4CXxOqkDzddixc1FZwQvWvvFNWS246Tc0sE/
+	 guZIm9wVYvfWL4xohaaUVsUxhvb73ssnwzKY2j75HVre54DQTQljLeBjnJhzF864qK
+	 I+J7l2nLicxDPTP1YhD7yvLs6tKL00ilWfU6CiCpdJXX1NOv1lIr3rue8givXuOVDD
+	 bs+sj+WDntfUdXPr8qDBa4hogxQ7b2NXYY992FFevViqgXXatk6PSHCGK57+xXS/HC
+	 guC7KetMsL389awCB2ePeGi1vzNZNA8gFJdc0V3oDOoCBUH563Gtv/BMzgV32kMcFO
+	 9aUNzmesgsa7A==
+Date: Thu, 10 Dec 2026 18:48:36 +0000
+From: Conor Dooley <conor@kernel.org>
+To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jun Chang <jun.chang@metanoia-comm.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
+Message-ID: <20261210-nuclear-tipoff-bc3d2d2c0667@spud>
+References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+ <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,55 +64,148 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
- <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal> <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
-Message-ID: <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5h0WTDgZI9FwI3gJ"
+Content-Disposition: inline
+In-Reply-To: <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
+
+--5h0WTDgZI9FwI3gJ
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@googl=
-e.com> wrote:
-> > > at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> > > every single vCPU being destroyed. I thought about it for a bit, and
-> > > naturally made the decision that you wouldn't agree with (as usual).
-> > >
-> > > It is an optimization, but it fixes a "regression" introduced by this
-> > > patch, which is why I didn't add it separately. Previously
-> > > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] o=
-n
-> > > all pCPUs.
-> >
-> > > Now, it's called on every vCPU destruction
-> >
-> > Why?  I don't understand why the fix isn't:
+On Thu, Dec 10, 2026 at 11:57:32AM +0100, Beno=EEt Monin wrote:
+> Document the MT2824 PLL clock controller. It takes the external
+> reference clock and generates the platform clocks (pclk, pclk/2,
+> pclk/4, and the PLL out3 clock). The rates are programmed by the boot
+> firmware and are read-only from Linux.
 >=20
-> I think there's a window where the VMCB is freed but sev_vmcbs[]
-> didn't clear the pointer yet, and if the freed page is re-allocated as
-> a VMCB it can miss an ASID flush in the meantime. This can only happen
-> if the ASID is the same, so potentially with mirroring or something
-> like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
-> VM#2 is being mirrored again? I don't understand SEV enough to know
-> what is possible. I do it on vCPU freed because that's when the VMCB
-> is freed and can be reused.
+> Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
+> ---
+>  .../bindings/clock/metanoia,mt2824-pll.yaml        | 55 ++++++++++++++++=
+++++++
+>  include/dt-bindings/clock/metanoia,mt2824-pll.h    | 16 +++++++
+>  2 files changed, 71 insertions(+)
 >=20
-> New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
-> and new migrations should be handled by the new call in
-> sev_migrate_from(). So maybe it's safe to just do it once in
-> sev_vm_destroy().
+> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.=
+yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> new file mode 100644
+> index 000000000000..83ad8a08fa20
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> @@ -0,0 +1,55 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-pll.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Metanoia MT2824 PLL Clock Controller
+> +
+> +maintainers:
+> +  - Jun Chang <jun.chang@metanoia-comm.com>
+> +
+> +description: |
+> +  The MT2824 PLL block generates the platform clocks from the external
+> +  reference: pclk, pclk/2, pclk/4 and pll-out3.
+> +
+> +  The clock rates are read-only; the boot firmware programs the PLL.
 
-Oh.  I see.  The issue is that mirror VMs don't own the ASID and so the ASI=
-D
-(owned by the VM  being mirrored) can outlive vCPUs.  The flaw with hooking
-.vm_destroy() is that it runs after vCPUs are destroyed.
+Then it is probably not read only? E.g. if there was firmware using this
+devicetree node the statement here would be false.
 
-Hook .vm_pre_destroy() and nuke the ASID there, problem solved.
+> +
+> +properties:
+> +  compatible:
+> +    const: metanoia,mt2824-pll
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +    description: external reference clock.
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +    description:
+> +      See <dt-bindings/clock/metanoia,mt2824-pll.h> for the valid indice=
+s.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - '#clock-cells'
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    ext_clk: ext-clk {
+> +        compatible =3D "fixed-clock";
+> +        #clock-cells =3D <0>;
+> +        clock-frequency =3D <20000000>;
+> +    };
+
+Drop this node, the tooling will falsify providers.
+
+> +
+> +    clock-controller@10040000 {
+> +        compatible =3D "metanoia,mt2824-pll";
+> +        reg =3D <0x10040000 0x20>;
+> +        clocks =3D <&ext_clk>;
+> +        #clock-cells =3D <1>;
+> +    };
+> diff --git a/include/dt-bindings/clock/metanoia,mt2824-pll.h b/include/dt=
+-bindings/clock/metanoia,mt2824-pll.h
+> new file mode 100644
+> index 000000000000..2abe657eff4d
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/metanoia,mt2824-pll.h
+> @@ -0,0 +1,16 @@
+> +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
+> +/*
+> + * Copyright (C) 2026 Metanoia Communications Inc.
+> + */
+> +
+> +#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
+> +#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
+> +
+> +#define MT2824_PLL_PCLK		0
+> +#define MT2824_PLL_PCLK_DIV2	1
+> +#define MT2824_PLL_PCLK_DIV4	2
+> +#define MT2824_PLL_OUT3		3
+> +
+
+> +#define MT2824_PLL_NR_CLKS	4
+
+Drop this, it does not belong in a binding.
+
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
+> +
+> +#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H */
+>=20
+> --=20
+> 2.56.1
+>=20
+
+--5h0WTDgZI9FwI3gJ
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr0AwAKCRB4tDGHoIJi
+0sCuAP42mYskG8AxMUYMo6XvHDk//DZEomcYf24UizeXY8n4NgEA1hFc1NPmHxUx
+aHFLNLLab6heKEd8EU0DbcSspxw0tQg=
+=MSj3
+-----END PGP SIGNATURE-----
+
+--5h0WTDgZI9FwI3gJ--
