@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921741;
-	b=Ug5Oui/fgziIeAphsQiH6zhpuqi+Y0ySYyiEea+uId4JnvxJ1ORUEEmk9dGfvsbVVK/U
-	 KAjO7GbOMx4wyGKkFOK+EFvYX3vPBrd51pmL5qZb6YiP3mqy9JpKqfbrsYr10QucsqYNI
-	 6Xbk8p/+Sl9eM4HqG6VVbWTMlzpTL1i2dFfbQo6zXuYrwPike24lmljdpDjyw+gT5+FX6
-	 qDSGCUx8Cllaj4ABGSCP31bpS1VmhTAqR9lIOOIgW/v8bmxWYrV3Q74eYoTTSFf01G3f1
-	 So/SZZ7MVO1XoGA3pSXcx27Wg6NCFfPkT7muTxeSQAI7pZA/C2B0VVJmqu9o6dt0FUA==
+	t=1796921825;
+	b=Kt0ODId48XSFAwwNPdGXUMOL/14qpo0XYwUvOv8EzQkV0fjveizN2CtiNrEVpuqtdu+4
+	 StiKNqx3VXE/FGNPPylJ4SUFdFSujOVoPASzbT9ycDPPbaaedrVNEJwraJc3XJ5U1nnmF
+	 lWmQfMeNxnhZDLvCpMN5hXEtj79MrAx3tiDahcsbM9LE6B/68xgtQpXaG47dAqG6dKnUV
+	 VzQwNVrWizLvm72wEN0fdvG2sk45SmzRADBH1Cakzr5uLICzPSv6P/FmNux7E2SmObw2g
+	 FriXGAxzhOK3GarXpSN8Fyyl1qBfDiNIiEUya2zN/8ZY5AzMit08tRSR2u9g5V50mJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921741;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=UNJAb2KjasawLiExcDmnbjm3mZe5EZzlLzuiWInAlBTA1rltzRnMyPR9Cena0yFf4s5i
-	 9wO1y6uiahArZ4voqNus5NnKPYroD6QfmTC4i8vOMNxoOWD69F5n4iqdLJ/RvXjlha7UH
-	 rAvfVg52CoWVBP2nsqEOtztdnV5LhTCDgFJ/viQwWCUmKUraxbu369wJvEvvhZcUvhWX0
-	 /AI7WBguRBT6IqEA0Bmz0tu4kqC0N16hCz85zldHnHi6Sfhuy76IMUr1C5/bfGg3EqVFy
-	 honiVibktZAAs7BKbVjfEY/IbRgEdcOdwkwHTB6DYElAdQWWcIGXHDTiVo9CVLW8+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921825;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DAc5CMSAtroWYTChBq4X5kvuAW/be6XHBXfQD9tW+6U=;
+	b=Ug1NTo2ETGljSQWCaKp3bQgIFAThaM0jOF5yioaNVUJYqg8XsGTfyDHRr4NI3fM7rsyo
+	 rJbFFHsLK+su9mUQSwXpe4aknnqC6dkzUv2taBo2Dk8/DfD7lVZ7FAQx/ZArJ+QoYxOGO
+	 DTDFg7kluLYAPx59XHn6bS35xJTgAI2kC7m3bbcYc/WIBoVyjoFB8YcAHw4sZZNi/cDkd
+	 i6yXb9nAbXkNAuxR1Zlu7eb9V0TeqG/+TuQHtBLGxGc7ZSuodL+sx16NCffSkLz6V+Fti
+	 UtwPCg2SQXlOHO6EXFzt4j+muK9c2y1pE+Hbw1mOTUB06IimYx6znab+TA7owQgD8RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUyZexx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30A7606A696;
-	Thu, 10 Dec 2026 16:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30A7606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686DC606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8CBC74E4194C;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61F5D60861;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 412BE11ED0046;
-	Thu, 10 Dec 2026 17:55:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=QCS36L4rWEz/OTnq3cXiQwRJyCscSbUo8dDXv8Ad0sLe2IZYJezBgGulkzR28OaCtZ0cpl
-	Q6oCDupMu/73AcoskPZE9N3Vhql9IYXldL1eQDJ4IP7J/KRch3wY+lCtlFHuEP7s4mzBLp
-	R2Kh3R07fepQWHdy0QP6B5YrVWMUoyw8n+sRQRLxNCRuCHt7Qojl/aIX3TJ0kTvjsAsmjo
-	Ournr9sHN9cUZ+2y9lxls0Ou6zfZ3nOEueFjxnREWiLqeyISceQCm3KFBY5wNxuKPctftn
-	LENbHKmX5dyS7Mi9W1Ul2+IZzNlS0fFZuKeBS9u8wnzWESfMCf1vI+yqkxEiQA==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Thu, 10 Dec 2026 17:55:07 +0100
-Subject: [PATCH net-next 4/4] net: dsa: lan9303: move driver under
- microchip/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUyZexx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9E21F0092B;
+	Thu, 10 Dec 2026 16:57:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796921825;
+	bh=DAc5CMSAtroWYTChBq4X5kvuAW/be6XHBXfQD9tW+6U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gkUyZexxR2GLwc0IVzhGMH3ItLxKkeOs/vt1BkWdmlCYEIQ9S3VYAc7spWG+QoXD1
+	 DMrJDLw6AgqnyCx58Hw+JSg0YIa6afIuYbby0wl0wY9FikdxsuTSn7ptov3uuBe3xK
+	 ZEBgSuGzEO+U7/5ifQEcMca4Dcl9GeiBgLSqwczNcSfvHUsgNEReCQDBGgoDNBBYr3
+	 Wr4gEEH0YQIU1Ho6a2Hf9aq9JmXDV7xZbrYGlB6tNEzOvLjnVVGIo4g7aoZ5noMOSz
+	 J1xZ31fNeEKGJ3JEjJgRWmxqzksccaAeWaefi4C+oq/k7Fckjgp/VmANZgcE5/4szE
+	 Om6IeCa8cQG4g==
+Date: Thu, 10 Dec 2026 16:57:03 +0000
+From: Jaegeuk Kim <jaegeuk@kernel.org>
+To: Jan Prusakowski <jprusakowski@google.com>
+Cc: Chao Yu <chao@kernel.org>, Eric Biggers <ebiggers@google.com>,
+	Daeho Jeong <daehojeong@google.com>,
+	Hans Holmberg <hans.holmberg@wdc.com>,
+	Yonggil Song <yonggil.song@samsung.com>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/5] f2fs: compress: abort on read error in
+ prepare_compress_overwrite()
+Message-ID: <axrZ35-xEdsk8BH_@google.com>
+References: <20261207141258.4085122-1-jprusakowski@google.com>
+ <20261207141258.4085122-3-jprusakowski@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,226 +62,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lan9303-leds-feature-v1-4-9919377d2b93@bootlin.com>
-References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com
-Cc: Maxime Chevalier <maxime.chevallier@bootlin.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Pascal Eberhard <pascal.eberhard@se.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
- "Paul Louvel (Schneider Eletric)" <paul.louvel@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=7654;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=2Dte8E+VkfY35qL/VsLLfj4r1HxMg1JoGYR20ihDiDo=;
- b=bXYe4QMbTZGm+11euETQeZ1Rs3k5rQcdPezx0+ch/LP9lOctmz1bMiLQgvB0pV72WUBIDMq51
- nK1kc+IDEakAsAMzXoSNYrcDeCUu4G3zxkmCxF0JFRSbdqCoPJd7vyX
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207141258.4085122-3-jprusakowski@google.com>
 
-The LAN9303 driver is spread over several files in drivers/net/dsa/ next
-to unrelated drivers.  Move it below drivers/net/dsa/microchip/ with the
-other Microchip switches so its Kconfig, Makefile and sources stay
-together.
+On 12/07, Jan Prusakowski wrote:
+> prepare_compress_overwrite() reads the existing pages of a compressed
+> cluster before they are partially overwritten. If a folio is still not
+> uptodate after the read, the function releases everything and restarts
+> from the beginning.
+> 
+> When the read failed because of a persistent device I/O error (e.g.
+> dm-error in generic/250 and generic/252), every retry fails the same
+> way. Commit 3147ee567dd9 ("f2fs: fix potential deadloop in
+> prepare_compress_overwrite()") bounded this loop with
+> f2fs_handle_page_eio(), so after MAX_RETRY_PAGE_EIO attempts checkpoint
+> is stopped with STOP_CP_REASON_READ_DATA. As a result, a read error in a
+> single data cluster shuts down the whole filesystem instead of failing
+> the write with -EIO.
+> 
+> Return -EIO as soon as a folio is found not uptodate. Keep calling
+> f2fs_handle_page_eio(), so that repeated failures on the same page
+> across calls (e.g. from background writeback) still stop checkpoint as
+> before. Both callers already handle errors: f2fs_write_begin() fails the
+> write, and f2fs_write_cache_pages() stops writeback of the inode and
+> returns the error, leaving the pages dirty.
+> 
+> A folio that disappeared because of truncation (filemap_lock_folio()
+> fails) still restarts via release_and_retry, which is now a separate
+> error path after the success return.
+> 
+> While at it, unlock the folios in cc->rpages before dropping our
+> references to them in both error paths, so that a folio is never
+> touched after its reference is released, and drop the check of ret
+> before the success return, which is always true at that point.
+> 
+> Fixes: 4c8ff7095bef ("f2fs: support data compression")
+> Assisted-by: LLM
+> Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
+> ---
+>  fs/f2fs/compress.c | 24 ++++++++++++++----------
+>  1 file changed, 14 insertions(+), 10 deletions(-)
+> 
+> diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
+> index ecaabc19a98c..d7839bfd87fe 100644
+> --- a/fs/f2fs/compress.c
+> +++ b/fs/f2fs/compress.c
+> @@ -1287,23 +1287,27 @@ static int prepare_compress_overwrite(struct compress_ctx *cc,
+>  
+>  		if (!folio_test_uptodate(folio)) {
+>  			f2fs_handle_page_eio(sbi, folio->index, DATA);
+> -release_and_retry:
+> -			f2fs_put_rpages(cc);
+> +			ret = -EIO;
+> +			/* folio i has been added to cc->rpages as well */
+>  			f2fs_unlock_rpages(cc, i + 1);
+> -			f2fs_destroy_compress_ctx(cc, true);
+> -			goto retry;
+> +			goto put_pages;
 
-No functional change.
+Chao,
+Do we need to do f2fs_handle_page_eio() for DATA here?
 
-Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
----
- drivers/net/dsa/Kconfig                            | 38 ++--------------------
- drivers/net/dsa/Makefile                           |  4 ---
- drivers/net/dsa/microchip/Makefile                 |  1 +
- drivers/net/dsa/microchip/lan9303/Kconfig          | 36 ++++++++++++++++++++
- drivers/net/dsa/microchip/lan9303/Makefile         |  5 +++
- .../net/dsa/{ => microchip/lan9303}/lan9303-core.c |  0
- drivers/net/dsa/{ => microchip/lan9303}/lan9303.h  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_i2c.c  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_leds.c |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_mdio.c |  0
- include/linux/dsa/lan9303.h                        |  5 ++-
- 11 files changed, 48 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index 8f041254367c..a6f698a07dbd 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -82,6 +82,8 @@ config NET_DSA_MV88E6060
- 
- source "drivers/net/dsa/microchip/Kconfig"
- 
-+source "drivers/net/dsa/microchip/lan9303/Kconfig"
-+
- source "drivers/net/dsa/microchip/lan9645x/Kconfig"
- 
- source "drivers/net/dsa/motorcomm/Kconfig"
-@@ -122,42 +124,6 @@ config NET_DSA_KS8995
- 	  driver which supersedes it. This option will be removed in a future
- 	  kernel release.
- 
--config NET_DSA_SMSC_LAN9303
--	tristate
--	select NET_DSA_TAG_LAN9303
--	select REGMAP
--	imply SMSC_PHY
--	help
--	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
--	  switch chips.
--
--config NET_DSA_SMSC_LAN9303_LEDS
--	bool "LED support for Microchip LAN9303/LAN9354"
--	default y
--	depends on NET_DSA_SMSC_LAN9303
--	depends on LEDS_CLASS=y
--	help
--	  This enables support for the LEDs connected to the Microchip
--	  LAN9303/LAN9354 switch.
--
--config NET_DSA_SMSC_LAN9303_I2C
--	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
--	depends on I2C
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	select NET_DSA_SMSC_LAN9303
--	select REGMAP_I2C
--	help
--	  Enable access functions if the SMSC/Microchip LAN9303 is configured
--	  for I2C managed mode.
--
--config NET_DSA_SMSC_LAN9303_MDIO
--	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
--	select NET_DSA_SMSC_LAN9303
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	help
--	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
--	  for MDIO managed mode.
--
- config NET_DSA_VITESSE_VSC73XX
- 	tristate
- 	select NET_DSA_TAG_VSC73XX_8021Q
-diff --git a/drivers/net/dsa/Makefile b/drivers/net/dsa/Makefile
-index 763ae3fa47bd..55a87c7399c1 100644
---- a/drivers/net/dsa/Makefile
-+++ b/drivers/net/dsa/Makefile
-@@ -8,10 +8,6 @@ obj-$(CONFIG_NET_DSA_MT7530_MMIO) += mt7530-mmio.o
- obj-$(CONFIG_NET_DSA_MT7628) += mt7628.o
- obj-$(CONFIG_NET_DSA_MV88E6060) += mv88e6060.o
- obj-$(CONFIG_NET_DSA_RZN1_A5PSW) += rzn1_a5psw.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX) += vitesse-vsc73xx-core.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_PLATFORM) += vitesse-vsc73xx-platform.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_SPI) += vitesse-vsc73xx-spi.o
-diff --git a/drivers/net/dsa/microchip/Makefile b/drivers/net/dsa/microchip/Makefile
-index e75f17888f75..20e08f7dae1c 100644
---- a/drivers/net/dsa/microchip/Makefile
-+++ b/drivers/net/dsa/microchip/Makefile
-@@ -13,3 +13,4 @@ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ9477_I2C)	+= ksz9477_i2c.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ_SPI)		+= ksz_spi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ8863_SMI)	+= ksz8863_smi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_LAN9645X)	+= lan9645x/
-+obj-y						+= lan9303/
-diff --git a/drivers/net/dsa/microchip/lan9303/Kconfig b/drivers/net/dsa/microchip/lan9303/Kconfig
-new file mode 100644
-index 000000000000..445ca5a9e6d0
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Kconfig
-@@ -0,0 +1,36 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config NET_DSA_SMSC_LAN9303
-+	tristate
-+	select NET_DSA_TAG_LAN9303
-+	select REGMAP
-+	imply SMSC_PHY
-+	help
-+	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
-+	  switch chips.
-+
-+config NET_DSA_SMSC_LAN9303_LEDS
-+	bool "LED support for Microchip LAN9303/LAN9354"
-+	default y
-+	depends on NET_DSA_SMSC_LAN9303
-+	depends on LEDS_CLASS=y
-+	help
-+	  This enables support for the LEDs connected to the Microchip
-+	  LAN9303/LAN9354 switch.
-+
-+config NET_DSA_SMSC_LAN9303_I2C
-+	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
-+	depends on I2C
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	select NET_DSA_SMSC_LAN9303
-+	select REGMAP_I2C
-+	help
-+	  Enable access functions if the SMSC/Microchip LAN9303 is configured
-+	  for I2C managed mode.
-+
-+config NET_DSA_SMSC_LAN9303_MDIO
-+	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
-+	select NET_DSA_SMSC_LAN9303
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	help
-+	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
-+	  for MDIO managed mode.
-diff --git a/drivers/net/dsa/microchip/lan9303/Makefile b/drivers/net/dsa/microchip/lan9303/Makefile
-new file mode 100644
-index 000000000000..570f556b4fad
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Makefile
-@@ -0,0 +1,5 @@
-+# SPDX-License-Identifier: GPL-2.0
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
-diff --git a/drivers/net/dsa/lan9303-core.c b/drivers/net/dsa/microchip/lan9303/lan9303-core.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303-core.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303-core.c
-diff --git a/drivers/net/dsa/lan9303.h b/drivers/net/dsa/microchip/lan9303/lan9303.h
-similarity index 100%
-rename from drivers/net/dsa/lan9303.h
-rename to drivers/net/dsa/microchip/lan9303/lan9303.h
-diff --git a/drivers/net/dsa/lan9303_i2c.c b/drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_i2c.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-diff --git a/drivers/net/dsa/lan9303_leds.c b/drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_leds.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-diff --git a/drivers/net/dsa/lan9303_mdio.c b/drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_mdio.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-diff --git a/include/linux/dsa/lan9303.h b/include/linux/dsa/lan9303.h
-index 2152bfecbfba..3a01485960e9 100644
---- a/include/linux/dsa/lan9303.h
-+++ b/include/linux/dsa/lan9303.h
-@@ -1,4 +1,7 @@
--/* Included by drivers/net/dsa/lan9303.h and net/dsa/tag_lan9303.c */
-+/*
-+ * Included by drivers/net/dsa/microchip/lan9303/lan9303.h and
-+ * net/dsa/tag_lan9303.c
-+ */
- #include <linux/leds.h>
- #include <linux/if_ether.h>
- 
-
--- 
-2.56.1
-
+>  		}
+>  	}
+>  
+> -	if (likely(!ret)) {
+> -		*fsdata = cc->rpages;
+> -		*pagep = cc->rpages[offset_in_cluster(cc, lblk)];
+> -		return cc->cluster_size;
+> -	}
+> +	*fsdata = cc->rpages;
+> +	*pagep = cc->rpages[offset_in_cluster(cc, lblk)];
+> +	return cc->cluster_size;
+>  
+> -unlock_pages:
+> +release_and_retry:
+> +	f2fs_unlock_rpages(cc, i);
+>  	f2fs_put_rpages(cc);
+> +	f2fs_destroy_compress_ctx(cc, true);
+> +	goto retry;
+> +
+> +unlock_pages:
+>  	f2fs_unlock_rpages(cc, i);
+> +put_pages:
+> +	f2fs_put_rpages(cc);
+>  	f2fs_destroy_compress_ctx(cc, true);
+>  out:
+>  	return ret;
+> -- 
+> 2.56.1.915.g69d5ec7298-goog
+> 
