@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890094;
-	b=4O4kBNBmhmCgS+19iVqBkBRZ4fxAorRS3+u8X+wdPkSWeTCHNmQWJO3XMJbPJMq8eHM1
-	 4No9DL6z80+YlSHzrTWsqYMPh0WCv01sV4JGSGgsrB3DW+SduVzWCS03MinUMUeLRL3iZ
-	 +PTEsr5lR9DXDgCLlax2oLBWQPHecEMh1qe4BtpGrhPyDt2iiuUm2OaXEBoJjXQTjMT6d
-	 YuOyn4f+TugkNEzdhxRgVHNQYtGCWHJ1kuThcAJ1exK/nQD6NFeVJrrSqukNKh7hbwAL4
-	 QvF76P3n/q6e7nqnVus75u2P3zkzR91yNnMdKZzKcUDgIratlEIezroCcP4r96Yf71Q==
+	t=1796890091;
+	b=YmQk6RryLhzQj2lZynYST9i2dx0g9hNAsrkdWXfoORzfqmC5LWQ8aqcMne3i5AnAwyxa
+	 HQk1VctLR90SGdZaj9qPvVG4PXN2DjAgjVIjt7aLeSqbfbqbmlmfizhkJAJyccFLg/StB
+	 eji7JECEITQzCcOoJCtV3/Sa2VGtmqf2vaXmydZUAZ7sxafZJ2rTUXgWnxTr7EoIhevWf
+	 sgWhh/6fEv0FCND5CilG4e+3KlXaF0d+IRBQM5OElMgFw9r3Ji6JuOAk4wLP+XFk2xaA1
+	 DU1Xypd3qYnUixHK1CbI7kHkr1x4qFBaONsodqU+PpRDrLR3Z0dRob65zvBDLgGJomg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890094;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890091;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=;
-	b=5DiLOXvtt7i+cLDpNwxP4Ilra+xmkOUkHNYKKQYUBDGh74ssP+0ElDzr771/6thn9+B2
-	 cF4/EYAmTJARNvSuFlWhEMvm8+YpNHZG1yAZnNRxs6sQyyZ21GArS8xWiCCuKcKO5UQH7
-	 5DQLvjC1tK8oGXt0wf3aO20DS5ZPOeCG3uSE/lkBUm96xXw8A0rtvOaKIYkMQf9o3MRZO
-	 6SBHwp3fRKMnbtZ9QrSrYro4E+u7Dr7W/nL4oNetlOpZPEDenks2XvIwZH07EeHRlb/LV
-	 W7VIY6TnfLmOKP3jVczIzWCKq0ZeeosNTgSxgCrdxyzkkhxvYJf0+Fizs2Zsi/RuPLg==
+	bh=qbo69n4DagmRRECxLYRoaj/ekown7hi34xPXbtbXvJM=;
+	b=aXkdsnvFj561O0NmR0Qh3SNtpwzwOqDzQLcVLGsjf1RbPK783QUDkTUsI0kuz5WQGgEq
+	 1It+OCZlrv0zH7/kIbiQpIZiIjxs1o+rhV7J/NFSp+DdUEqKPzUx2PiNBWE+UfYD6xbRo
+	 uZA/C/9jtSZChUIoz+H69qey4qGdy3mFoH0BoaOsobTHOiM8hj58Bk1i/3i/07d31u5QO
+	 w3htaLubgQWM+mT8rmH8S4v+3w/qaRNu10q8OQKy3JVRWzTVDAa7ROysWjSJIDSehcKR0
+	 SB3HsmNLRt5AAXjUMBqZQh7S9W9Iy8va+xza3/IAJwPQ5fYwu+8SiTmMPB57j4LFnfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RM/WzjgI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ST4ljyjK;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=D+kOdi7T;
+	arc=none smtp.remote-ip=125.209.209.18
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9274606A330
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2F4606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2F4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM/WzjgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796701F00A10;
-	Thu, 10 Dec 2026 08:08:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890094;
-	bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=RM/WzjgI4ryaccc4zhz0JgXHYrvo+SlzVokUSstOhQ8dQ/eAQsyW9eTJOnqErE4xU
-	 9l8IF3Zdb/+Pbc9R21zlgSShPFRJYZIdEcwDw3RAZkeiX4cIpT7aeuKuBmomGNzxqV
-	 XDE7ik3PRKdk2VE1T7oot5agHEZMQjxr4JWFx4p/IdmzIZfPfdOzLxeKW2UbZ0oaV5
-	 y1GASGv7x9UNZBBgav6Wp+P9UiDv3EAhyu1puyk7/ZyDg1x4DTuuTPwcJod5M1W8vJ
-	 aOoe9Bg7sUBJTHA7rXwg9mQ3KYZa6/Z0QtVylLKYZGqzVqgwMAQDkYOiItAG/lqgka
-	 5oDcFVaZIs2aQ==
-Message-ID: <06e0d2ca-0c0e-4f06-afa0-cc2c93c26507@kernel.org>
-Date: Thu, 10 Dec 2026 16:08:11 +0800
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ST4ljyjK;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=D+kOdi7T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796890088;
+	bh=7uugkq7iHMn0CIZONA78b7whFEJwKhVCpBV85EWRyqI=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=ST4ljyjK90Eiuaimo2RUoY/cJ1925K8GXI3BoptER8KLAKQg8C4VSX0RYcRYJmgLD
+	 4XRkta5ax27YhO1gERdSqjIva/3hyBHGnvdBmS2jR09J9LwxylIz+Vb0a5Vvc8hQn0
+	 rXNDS4VGvaLtC3MHhho10VxTwqNJzWudg9phI/iFK1ytreS/XgcIlfw9+El3dpBdtz
+	 SR/G6IG4DsHYBqrMg5aYYjBCI+7L+WVZgBfQ6vjYzT2a4nV35JyUkqF96Zr4s2qzBh
+	 Q2ZzWpRZ4tIpZLzCZsw8EgTBODQWhcxGCymZlQYAZAplsdoS/06oD/KjUv8JVUMHg8
+	 N0AH6tptDjVvg==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id fIl9WqHRTRudzRuT+JjTPw
+  for <linux-kernel@vger.kernel.org>;
+  Thu, 10 Dec 2026 08:08:08 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796890088; bh=7uugkq7iHMn0CIZONA78b7whFEJwKhVCpBV85EWRyqI=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=D+kOdi7TA3Izo6woxujUTkFqvpZro6QgtyiH/Wk4l96QVEmVU/BlA44opbBZrXn7f
+	 atO/4Ky54VfPXGFJYTbYg0pP/1EWiIDm03cHpdNOYjD7p6Q1j8hK9ij6KXvty3mYKr
+	 q+8J0+sP4b6AWXHHusnFEsNgkzdtFQRhBFRUBHoEw4ud5bQlmsP3/TjXoIS8MS8tkK
+	 +gVpEu4EX/Av/NL1ro4LhVEKfi6WuMQ5GXfADolBygPdBQMPyw9ZqfKeEDXxy3eJC6
+	 +b82UpzacvFDWHzJXOE0wZT/9RiRmZvFCwrfv3OBFTm84aEye4HKg4RddmVmFVHz50
+	 YyYV0RVDBMEew==
+X-Session-ID: oLJPbxYzRDGFOoaxPSN1vw
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: urK9aAMlFqJZ+HmXaAMX+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id oLJPbxYzRDGFOoaxPSN1vw
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Thu, 10 Dec 2026 08:08:07 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/2] hfsplus: validate attribute key name length on every read path
+Date: Thu, 10 Dec 2026 17:08:05 +0900
+Message-ID: <cover.1796890047.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,173 +89,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org,
- "linux-f2fs-devel@lists.sourceforge.net"
- <linux-f2fs-devel@lists.sourceforge.net>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Jinyoung Choi <j-young.choi@samsung.com>
-Subject: Re: [PATCH] f2fs: fix to keep m_last_pblk across direct write
- mappings
-To: keosung.park@samsung.com, "jaegeuk@kernel.org" <jaegeuk@kernel.org>
-References: <CGME20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
- <20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 10/26/26 12:35, Keoseong Park wrote:
-> Since commit f0a7adfedcc8 ("f2fs: don't break allocation when crossing
-> contiguous sections"), a direct write in LFS mode that allocates a
-> block which is not contiguous with the current mapping ends the mapping
-> and remembers the block in m_last_pblk, so that the next mapping starts
-> with it instead of allocating again.
-> 
-> The value is carried over in iomap->private, but iomap clears the iomap
-> between two mappings, so the next call never sees it. It allocates a
-> second block and the first one is left unwritten in the log.
-> 
-> Keep the value in the private data of the iterator instead, which
-> lives as long as the write.
-> 
-> alloc_mode=reuse below is only used to get a non-contiguous section
-> with a single writer on a fresh filesystem. Concurrent direct writers
-> lose blocks the same way with any alloc_mode.
-> 
-> Testcase:
-> - mkfs.f2fs -f /dev/vda
-> - mount -o mode=lfs,alloc_mode=reuse /dev/vda /mnt/f2fs
-> - for i in 0 1 2 3 4 5 6 7 8 9; do
->       dd if=/dev/zero of=/mnt/f2fs/k$i bs=2M count=1 conv=fsync; done
-> - rm /mnt/f2fs/k1 /mnt/f2fs/k3 /mnt/f2fs/k5 /mnt/f2fs/k7; sync
-> - echo 1 > /sys/kernel/tracing/events/f2fs/f2fs_map_blocks/enable
-> - dd if=/dev/zero of=/mnt/f2fs/dio bs=8M count=1 oflag=direct; sync
-> - cat /sys/kernel/tracing/trace
-> - cat /sys/fs/f2fs/vda/dirty_segments
-> 
-> Before, the f2fs_map_blocks trace events of the direct write show that
-> the first block of each section it moves on to is lost, and
-> dirty_segments reads 3:
->   file offset = 512,  start blkaddr = 0x1c01, len = 0x1ff
->   file offset = 1023, start blkaddr = 0x2001, len = 0x1ff
->   file offset = 1534, start blkaddr = 0x2401, len = 0x1ff
-> 
-> After, no block is lost and dirty_segments reads 0:
->   file offset = 512,  start blkaddr = 0x1c00, len = 0x200
->   file offset = 1024, start blkaddr = 0x2000, len = 0x200
->   file offset = 1536, start blkaddr = 0x2400, len = 0x200
-> 
-> Fixes: f0a7adfedcc8 ("f2fs: don't break allocation when crossing contiguous sections")
-> Signed-off-by: Keoseong Park <keosung.park@samsung.com>
-> ---
->  fs/f2fs/data.c | 14 +++++++++-----
->  fs/f2fs/f2fs.h |  5 +++++
->  fs/f2fs/file.c |  6 ++++--
->  3 files changed, 18 insertions(+), 7 deletions(-)
-> 
-> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-> index 6d4ba5e7790..5c32a77f2d0 100644
-> --- a/fs/f2fs/data.c
-> +++ b/fs/f2fs/data.c
-> @@ -4756,18 +4756,22 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->  {
->  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
->  	struct f2fs_map_blocks map = { NULL, };
-> +	struct f2fs_dio_write *dio_write = NULL;
->  	pgoff_t next_pgofs = 0;
->  	int err;
+Attribute keys carry an outer key length and an embedded Unicode name
+length. hfsplus_attr_bin_cmp_key() trusts the embedded length, so an
+inconsistent key can make it read beyond the key buffer. Patch 2
+validates attribute keys on the read paths. Patch 1 is new in v5: it
+checks the parent lookup after a node split for an error pointer, an
+older bug on the paths that patch 2 changes.
 
-	unsigned int dio_write = (IOMAP_WRITE | IOMAP_DIRECT);
+Changes in v5:
+- New patch 1: check hfs_bnode_find() of a split node's parent with
+  IS_ERR() in hfs_brec_insert() and hfs_brec_update_parent(), as
+  requested by Viacheslav Dubeyko.  A separate patch because the
+  unchecked lookups predate the attributes tree.
+- Check keys per tree in hfs_brec_keylen() (switch on tree->cnid):
+  attribute keys get their own function, catalog and extents keys keep
+  the existing checks without testing the tree type.  Build
+  hfs_bnode_read_key() on hfs_brec_keylen() instead of a second copy of
+  the key length logic.  As suggested by Viacheslav Dubeyko.
+- Compute the attribute key size in hfsplus_attr_key_size() instead of
+  min_key_len + 2 * name_len.
+- Check the attribute key length against the record length before
+  reading the name length, with its own message.
+- Do not describe an invalid key as volume corruption; it can also come
+  from a driver bug.  The messages name the inconsistent lengths, node
+  and record.
+- Declare the error code in hfs_brec_insert() on its own line.
+- Ran the same tests as for v4 (first insert into an empty tree, forced
+  hfs_bnode_read_key() failures, the reproducer, the xfstests quick
+  group) with the same results, plus forced hfs_bnode_find() failures
+  from hfs_brec_insert().
 
->  
-> +	if (flags & IOMAP_WRITE)
+Changes in v4:
+- Read the old first key in hfs_brec_insert() only for a node that has a
+  parent.  v3 failed the first insert into an empty tree with -EIO
+  although the record was written, as reported by Viacheslav Dubeyko.
+- Release the nodes held on the error paths of hfs_brec_insert() and
+  hfs_brec_update_parent() and leave fd->bnode on a held node, through a
+  common exit, as requested by Viacheslav Dubeyko.  The older returns in
+  hfs_brec_update_parent() use the same exit.
+- Keep ignoring hfs_brec_update_parent() errors in hfs_brec_remove(), as
+  before v3; the record is already removed at that point.
+- Drop the duplicated "hfsplus: " prefix from the messages.
+- Ran the xfstests quick group on HFS+ with and without the patch: the
+  same tests fail on both, and the xattr tests pass.
 
-	if ((flags & dio_write) == dio_write)
+Changes in v3:
+- Make hfs_bnode_read_key() return and propagate -EIO instead of
+  continuing with a zeroed key, as requested by Viacheslav Dubeyko.
+- Pass only the record index and derive the record offset internally;
+  remove the duplicate attribute-tree check from the validator.
+- Add a corrupt split-node first-key test.  The v2 code continued with a
+  zeroed key; this version returns -EIO without modifying the key buffer.
 
-It's minor now, since f2fs_iomap_ops is only used by dio path, let's just use it
-as a potential guard for later widely use of f2fs_iomap_ops.
+Changes in v2:
+- Move attribute-key validation into a helper used by both
+  hfs_brec_keylen() and hfs_bnode_read_key(), covering insert, parent
+  update, and node-split key copies, as requested by Viacheslav Dubeyko.
+- Reject short records before reading the embedded name length, return
+  immediately after an oversized outer key, and report the name length,
+  key length, node ID, and record index.
+- Rebase on Ozgun Kultekin's v5 key-buffer-size series.
 
+v1: https://lore.kernel.org/all/179619831256.1663618.16544869010167759924@skku.edu/
+v2: https://lore.kernel.org/all/179636379461.1106205.12507366887678809732@skku.edu/
+v3: https://lore.kernel.org/all/179653694340.214440.16243261264542319861@skku.edu/
+v4: https://lore.kernel.org/all/179672579464.2041177.14929362768468661331@skku.edu/
+Review replies:
+https://lore.kernel.org/all/179643157800.1720719.12188333346797756271@skku.edu/
+https://lore.kernel.org/all/179672376861.1719019.11774890849217871285@skku.edu/
+Base series: https://lore.kernel.org/all/20261201094246.80197-1-ozgunkultekin@gmail.com/
 
-> +		dio_write = container_of(iomap, struct iomap_iter, iomap)->private;
-> +
->  	map.m_lblk = F2FS_BYTES_TO_BLK(sbi, offset);
->  	map.m_len = F2FS_BYTES_TO_BLK(sbi, offset + length - 1) -
->  							map.m_lblk + 1;
->  	map.m_next_pgofs = &next_pgofs;
->  	map.m_seg_type = f2fs_rw_hint_to_seg_type(F2FS_I_SB(inode),
->  						inode->i_write_hint);
-> -	if (flags & IOMAP_WRITE && iomap->private) {
-> -		map.m_last_pblk = (unsigned long)iomap->private;
-> -		iomap->private = NULL;
-> +	if (dio_write) {
-> +		map.m_last_pblk = dio_write->last_pblk;
-> +		dio_write->last_pblk = NULL_ADDR;
->  	}
->  
->  	/*
-> @@ -4808,8 +4812,8 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->  		iomap->bdev = map.m_bdev;
->  		iomap->addr = F2FS_BLK_TO_BYTES(sbi, map.m_pblk);
->  
-> -		if (flags & IOMAP_WRITE && map.m_last_pblk)
-> -			iomap->private = (void *)map.m_last_pblk;
-> +		if (dio_write)
-> +			dio_write->last_pblk = map.m_last_pblk;
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-It needs to update type of map.m_last_pblk from unsigned long to block_t?
+Reproducer: https://lore.kernel.org/all/179635949724.947420.1149298557052345751@skku.edu/
 
-Thanks,
+Kyuwon Cho (2):
+  hfsplus: check the parent lookup after a node split
+  hfsplus: validate attribute key name length on every read path
 
->  	} else {
->  		if (flags & IOMAP_WRITE)
->  			return -ENOTBLK;
-> diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-> index 089a62c054e..2a11b14f473 100644
-> --- a/fs/f2fs/f2fs.h
-> +++ b/fs/f2fs/f2fs.h
-> @@ -829,6 +829,11 @@ struct extent_tree_info {
->  #define F2FS_MAP_FLAGS		(F2FS_MAP_NEW | F2FS_MAP_MAPPED |\
->  				F2FS_MAP_DELALLOC)
->  
-> +struct f2fs_dio_write {
-> +	struct kiocb *iocb;
-> +	block_t last_pblk;	/* block allocated ahead for the next mapping */
-> +};
-> +
->  struct f2fs_map_blocks {
->  	struct block_device *m_bdev;	/* for multi-device dio */
->  	block_t m_pblk;
-> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index ef4d218e694..86bd1692011 100644
-> --- a/fs/f2fs/file.c
-> +++ b/fs/f2fs/file.c
-> @@ -5488,7 +5488,8 @@ static void f2fs_dio_write_submit_io(const struct iomap_iter *iter,
->  {
->  	struct inode *inode = iter->inode;
->  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-> -	struct kiocb *iocb = iter->private;
-> +	struct f2fs_dio_write *dio_write = iter->private;
-> +	struct kiocb *iocb = dio_write->iocb;
->  	enum log_type type = f2fs_rw_hint_to_seg_type(sbi, inode->i_write_hint);
->  	enum temp_type temp = f2fs_get_segment_temp(sbi, type);
->  
-> @@ -5526,6 +5527,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->  	struct f2fs_inode_info *fi = F2FS_I(inode);
->  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
->  	const bool do_opu = f2fs_lfs_mode(sbi);
-> +	struct f2fs_dio_write dio_write = { .iocb = iocb };
->  	const loff_t pos = iocb->ki_pos;
->  	const ssize_t count = iov_iter_count(from);
->  	unsigned int dio_flags;
-> @@ -5576,7 +5578,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
->  	if (pos + count > inode->i_size)
->  		dio_flags |= IOMAP_DIO_FORCE_WAIT;
->  	dio = __iomap_dio_rw(iocb, from, &f2fs_iomap_ops,
-> -			     &f2fs_iomap_dio_write_ops, dio_flags, iocb, 0);
-> +			     &f2fs_iomap_dio_write_ops, dio_flags, &dio_write, 0);
->  	if (IS_ERR_OR_NULL(dio)) {
->  		ret = PTR_ERR_OR_ZERO(dio);
->  		if (ret == -ENOTBLK)
+ fs/hfsplus/bnode.c      |  30 ++++---
+ fs/hfsplus/brec.c       | 172 +++++++++++++++++++++++++++++++---------
+ fs/hfsplus/hfsplus_fs.h |   4 +-
+ 3 files changed, 149 insertions(+), 57 deletions(-)
+
+-- 
+2.43.0
 
