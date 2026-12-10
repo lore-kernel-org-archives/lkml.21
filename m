@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862556;
-	b=4hMGdYot//MQKla8NAh3kqHSrQ98M4gMxW/DV4rZCuRRf5ZcCwH7zNVGjUgcWIaJm8k7
-	 hi+Y23/rBCuUCRRSuQMWj1KyZedLzYqBNYN48Tnlu+8rDyBE5ABTPvIJanHnSXYqCLED6
-	 W1pfvqyCZTs9S3IXw4cUAaj/p3pKHo2lZbpv7UAqOBgkCahEWweuSwu/NigNlRj5h6FKk
-	 RzH9x+vNLXcP2i+bImuURvUnJwuPKvWe1mZ3feIvWy2Gkijxvwtexiym8ioacbDSB3a7l
-	 u9djs5Wgi4hWLk2UItn8u0u4sZhL5fkLaNYV1lGXBlWDFgO0sjdqy/oIM299qG97isA==
+	t=1796862557;
+	b=IB9AN6LWzLOXasYvxRp15TvtldqEf1qixRY1mRheTPXsocVhsQi0+ozSBHJZ+XHlsdLB
+	 eA80lHh/lkr2wDULfNPa+dKEvYOe7L7SHOalioK/tc8OpsGtuPCPk6WUlmWnOT0s6XMmm
+	 KEsKTG0PphMb88UoWmz4Q66Bky2Uf+vdyTMge8XXmfk+Ly6cvNm8v08AIwdmqUh5DZZOj
+	 EOSfVUTboDK6DP0ipOrPG79PgA2osWug6UY+4omnb4kOMkQi7pK1jn1ks6NDvOk+q2IUw
+	 lZGSD+ewu9PHVLWS2dV5DQ/SqXSYnGP6RCfaT+wlYACd+/3kGzmXZrN670vhGLS3VRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862557;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=UBfGFAV1Wjx37+Hz8VDrXwyMQlnmt71FWc5MPy1dOzo=;
-	b=GyzchmDc90wRQ1zB8p4o68ZKhyvbSME+caQKTX+KVZ11tDuraLOS+ZRVRsh7npAh6X62
-	 0E2T7DBC4nDy6mNidcLPlrjxwi44pv29HkQ1TY6yD9P5HCNMDhBE7U7S5wYU8KJ8n6xs8
-	 6My1+eVWN23Ut58OSyAvfW+fMkR1EQzoHwfb1d2YCMorWrmn4AQSXcGlVolyL3R2OQxw+
-	 bD8x27YNkGStHsOMghlcNvZn+KVonjSeKFhl/ANMkAOWs4qZKPEZ5Rm1vJOlo0VgHv2Qg
-	 89exTyOievc67SDBTUHoPSg+lZP3EfhNfJt9lqNdpNKVuZfpDQwrGGJkJtfmmbKqSUA==
+	bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
+	b=2eN8B70yTG9v2yuy4k1kGSD32imYfTVrSxJgDQoLr19j6q2uFtEtL39oqo+sCYsFP7D1
+	 0YbZcApsB4Y4QkMGx5LV/ZVfqA0PHkX6K1GUNfkD6vHInUgLzrj4Hc1QLRgubI7Wf1lGz
+	 qwDg7lHWu0rz489BbIyk1MAAqa6U1jBmpPHEaUGTgPZAKI11/MmFV3mchnFXMFCaLSqYr
+	 zocuj6d7sE43pbi21lInC4IbYGV8kndAh3xTWl2u4ZnCluJ1NGNPeG1uu55AejWDNsuPG
+	 A4fgLTu/gmzolityX0rrYuZoLD0BuiRb5dpPF32VClrEOQ2nmjN0xuruDPuRVbRqxkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zryzsCwG;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6GeNyV5;
+	arc=none smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3F7606A68D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3F7606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4B9606A69C
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD4B9606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zryzsCwG
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71b30ed75a1so857325eaf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:29:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6GeNyV5
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4877837890fso853657fac.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:29:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862554; x=1797467354; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796862556; x=1797467356; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UBfGFAV1Wjx37+Hz8VDrXwyMQlnmt71FWc5MPy1dOzo=;
-        b=zryzsCwGi4iZrY1mwAi6umEOpGSp0ZC/vKYs81I2JP/83uyaw6UdAl63TO6Xtxo+X7
-         SiMF0+vPv31BgSr+wYgMqK1VffcMxa5HIEpEWQtGzbG/YhIzlCV7apBYbtjDJ5JdV1z9
-         YcEIPlvtcm9auapzvLuQVaacCPtcCmH8kQfWKpO5AELr2Qc3tksuvB0J+ZnJ4EIduK9/
-         uLXxPKh4GnVqC4XtE/5NJFupvj+vrC/1HHXuAMIt05bBoSdW9Zor62vmVrCVcWwEQmuf
-         31lmDxu6qSkLOAIAwIT2oAmUOEvRvD7vHzSgIssfO1zYGFst8FKHiKBR5Ot3+9ythxm4
-         1skQ==
+        bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
+        b=I6GeNyV5605yCLGbZfQik7j/zrClR8x0uBGV8cCLI+KrvahHpfoIzet4SW7a22E4Yw
+         IlRWtOSJYVHOxH0VPgjt4XK0SCYlCQuMMZbMzMXXnp2cyoXytrLV9Nv6Z2kCLc2POZQk
+         F6ieWHf2wxg9iYD9BVwkR+WaEmT4NYw0v7R6huzpiKq6owrt37FKWnUg+mcKnpYAZzPZ
+         fHZkb+C9t5Rzxl9oYCiEnIgvmwp3tlEw1azbNsDdct/ty2LjzZidqWW3SG6FKAurts8x
+         fn+WesAd96AHTA+NfYYMjDAdG3DbcXCmgWFylh2nidiMm1lf3inZWUADElyN+km7HjpP
+         7qHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862554; x=1797467354;
+        d=1e100.net; s=20260707; t=1796862556; x=1797467356;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UBfGFAV1Wjx37+Hz8VDrXwyMQlnmt71FWc5MPy1dOzo=;
-        b=n/Dpg+qV5k6AnRBpRGZufvdzkdgU7x+CTUeeJ/qvq+0IgQfpCdi7vGubpXPh8Ww+Hy
-         giEuslzLOQIJZb6p8ICTekCK/COAhjLuAwMv2smng0/t/VbGfK9bFyhhrelWAdFQ2SEP
-         MjueVTGSFTGrWlxLIh61/jUS8AznNzE6XPMfqNQhN3/IgaxJyq06mgCUJlXxY6yAnteh
-         PdpWDZUh0A1tY4MLThP1ZaOfomFetR7oRNB9UV3DhGghtQza+qb0uR/IbfWq/v2txIxo
-         a4kMppl6dmbrL9Gn37OoTKm8/n/tSWzKRHCEGlwCuxxl/LXuQ5VHRlsPswHEeJBLySrN
-         lLGA==
-X-Forwarded-Encrypted: i=1; AL+hErFpW+RLY7S2pB/+ksypcY+9fMJO1VPpm9hqSBdfj757EYU2oRDkAO5gjYPOIm9N8wwNECoaLDa9iC3wsAw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/c178OWwqRChWC+6t6ilUKooBbQvVbshOpldKmj/p41wqiWNE6
-	lcgsl8/gibsh/MCY+Uu3HTOEc/eGlCN0CchAo29ojWB92WpTfsVVfTvV
-X-Gm-Gg: AZFdTZch7Z7OKizXH6HNM7ni01K2C93jfkTc8k/Fty7QU86a6pt1btGtW3flcei/AM2
-	6GpNMDyIKwITQUyWpsVjnIHcabqfL0kcOgHpAaeS1hBuaGLdRmdWcfBGcJ4HEOJtYOcR9g6pC+y
-	e44Hy+S6rSOyHl846kJ+f2oOQDUG/T0yNHTcLH70D6AOgZE70xZ2f6MyvKg0OMtTv8O2LQpj0BD
-	xZStg6sKnbzAzeYXvBtEYixKri4NWvVyx0gVfSGwKHQLtMOZjqSpFeI1vPwVmHlXwS52xxxyg/d
-	D/gOi9EjxlISAWwR5ew0VN09Q7Ghv3I7iI5/ox+9c6b7wqDItuAsmqzCsb2cR81gpI0gPbVs/pQ
-	2MXk2E245Z5FJyN88N0ayPgP5fS8uLA2Wf5wAZ4khk4a3zrrav0qXG6IzPVa90eW36E8B9JRdC7
-	5Owo25/OKEQOkC97iK3qqLT43WqaFyW7mKp+ieQAAIOFegl+RlqIpJB9gXlu4I/9nOY4lZid7pe
-	3HqhaenaqCXZsp57bwZxAeIJrZlM1LIguBrt/+Xmirlr1e60R0DND52+QQQk3yKb/oNEk0REaG+
-	+FRWxiBYIhKIYnfQAKMJHoVlzWs246hdsIDu2PwibTtFq2BRoWx6nP/2KzGKn0S5bWRVR4HyeyD
-	TAYT//2gWaKYFOZ3RAGxqqzPvOF2CQrrmGI8PFNVpLk88OwX4s9DOznUA1mb7VLDEUWcP6LvrDq
-	Xd2bKRRdw7c16kgaX5UkQrFdJ+VyDPR+WKnxbbYeWDBs0LbrnkqPin5dU=
-X-Received: by 2002:a05:6820:a70d:10b0:716:c021:56eb with SMTP id 006d021491bc7-71c2973ddb9mr2472089eaf.28.1796862554563;
-        Wed, 09 Dec 2026 16:29:14 -0800 (PST)
+        bh=CJqJvCnV75qjCDqEHFfGQoyIgjTb/qOHmUyefsDGpck=;
+        b=YBmMxuso5GNT0WThUB9Zz4YfmErZZe8Bzpy6UXb93CCy4p4F+f4Cwxz6hTcOPUPtTG
+         nMEtz6MmDTXYrkeoCQ4SLkdtWU4wWHhmFy685SoJEwGuTgLgkvfxBySiqFBZCbvbomUB
+         tElJsnCzpCh9Tb7EclhHKAjgLQTP/qlAb3WAxnGaa+xZIAEKMn7SKS2JUUMrwp86VNOr
+         msONfFNaxzOEFcpfhKeaBJD3WDNDw/H3jGF71hdwRwfYsivXxhUciNw2CJvbx8NivxEu
+         dUNqTNR7yQCkMGAlV6DoJJJmJwaWM4xVlJSihLuEOm368gNskILQjhZ7DLEtHkci7nHf
+         YnEA==
+X-Forwarded-Encrypted: i=1; AL+hErH9hHzZ5zlH2+Gb7pzBIHUsUcvttgW4dw0JSMfozo9FWHpzJcXXKozjN/kyPnmluzVUBcXCDG8KIYueBOE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/twWDDPGO3gYjjsVr8laLMUPU7+k+bKjKNL3joGa5ZsmnfjtWd
+	pTMTcipEe8AmBDIt19Tzc/3E/sWFqi0CXWXuVr+LcTmHfLMcBKzaZQPi
+X-Gm-Gg: AZFdTZfFsGN9kSVZDncwriQPBTf6MuCynWnFfyqiLOkGejyW2qKqbAPMB4sPs29uvEA
+	dKJVjpdPpDOnEWXgIxI13D0F/4PFtXFy8k32PtI1oRIlEFd1vcUc8SCZ5WbCogYEnBCjWy7zOHW
+	NolN+2EMjwiuKWo2tQTY5CJInw2G5Ci7g9RE4+ijofTl65h4+ZE9QAheZRZJdrSGux6amaB5Y3S
+	WlygmfOw3YWT1TGarPOfHi58noxP8b6k6LMe1vQsXvmX++w4IRQQ2ijok6UWh0/7EEu20A0RwE7
+	WI86hZJHUmE60WPMmAiLXNjhFZmhAvzRTEISbfj6VFitDJ94CbitvqUoxPte0E838L/CqTvWCSn
+	ysVE1liwCIpgEqV3hWZ6fdgv46QvnaYuYmjz+wBbW3vQA4gSxbaInWtv3Jr48BbwQ21bSmIwAKT
+	kWafF55IsdQEAFTv6xIY3k/wJoeFKz4au9deIYurhaRKcwzCeDMMcLgylhMeKm0UO56gBtcrRen
+	PT/A2yKk/SLDgcJesvdNMyoIZKwnOxkxXtS/5vx99ZahTzLsIlmwnzmwjyURfeYTAzKGf1oLk8k
+	GbVnaMRlDKW62vMtdvmTgN+wcFmup5nJNw0RUnIGVkqlV8hQ+dA0rx4ztUtG95hbdibr75SRRf4
+	39hivyBvvg+zQ8NOVu0TyXWkvxjNvcXlK2xKF8LVwSBfJgXHZmVsDuZ+X/sDhZeDTLSYgrLnLAM
+	IHTN2gYT4oOgnHcmfc90AUKRrqXS9+M6WAaGh5+UDsvUuZmJ0fyFjtH10=
+X-Received: by 2002:a05:6870:2110:b0:494:b8f4:9a22 with SMTP id 586e51a60fabf-4f5118408b3mr3392436fac.28.1796862555697;
+        Wed, 09 Dec 2026 16:29:15 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.13
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:29:14 -0800 (PST)
+        Wed, 09 Dec 2026 16:29:15 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 17:29:06 -0700
-Subject: [PATCH v7 3/5] mtdchar: reject OOB requests that run past the end
- of the device
+Date: Wed, 09 Dec 2026 17:29:07 -0700
+Subject: [PATCH v7 4/5] mtdchar: bound OOB reads to the data in
+ intermediate chunks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-3-8ea7696705cc@gmail.com>
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-4-8ea7696705cc@gmail.com>
 References: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -107,72 +107,52 @@ Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-A MEMREAD whose spare bytes run past the end of the device can read
-part of the request before failing with -EINVAL. An OOB-only MEMREAD or
-MEMWRITE of that kind can instead succeed. MEMREAD and MEMWRITE check
-the data length of the whole request, but the spare bytes only one
-chunk at a time, when each mtd_read_oob() or mtd_write_oob() call
-checks its own range from the offset where the chunk starts.
+A MEMREAD on SPI-NAND can return the spare areas of some pages twice and
+never return those of later pages, while reporting both lengths in full.
 
-Check the spare bytes of the whole request against the spare areas from
-its start to the end of the device before transferring anything, as
-mtd_check_oob_ops() does for a single call. A combined MEMWRITE whose
-spare bytes run past the end, including any spare bytes in a mode that
-has none available, now fails as a single mtd_write_oob() call does,
-instead of dropping them.
+MEMREAD limits the data and the spare bytes of each chunk separately,
+each to erasesize bytes. spinand_mtd_regular_page_read() walks the pages
+with nanddev_io_for_each_page(), which stops only when both the data and
+the spare bytes are done, so a chunk whose spare bytes cover more pages
+than its data also reads spare areas past its last data page. The next
+chunk starts after the data bytes alone and reads those spare areas
+again. mtd_io_emulated_slc() iterates the same way for SLC-mode
+partitions of MLC NAND.
 
-Fixes: 6420ac0af95d ("mtdchar: prevent unbounded allocation in MEMWRITE ioctl")
+For example, on a W25N01GV (2048-byte pages, 64 spare bytes, 64 pages
+per block), an 8 MiB MEMREAD in MTD_OPS_PLACE_OOB mode with all 256 KiB
+of its spare bytes reads the spare areas of pages 0-2047 in its first
+call and those of pages 64-2111 in its second. Userspace gets the spare
+areas of pages 64-2047 twice and never gets those of pages 2112-4095.
+Other raw NAND reads are not affected, because nand_do_read_ops() stops
+at the last data page.
+
+Limit the spare bytes of each intermediate chunk to its data pages, as
+adjust_oob_length() already does for MEMWRITE. Leave the final chunk
+unchanged so that SPI-NAND still returns spare areas past the data when
+no data chunk follows.
+
 Fixes: 095bb6e44eb1 ("mtdchar: add MEMREAD ioctl")
 Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/mtdchar.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ drivers/mtd/mtdchar.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index 283c649af76c..7e1ea2f7584e 100644
+index 7e1ea2f7584e..c4d4d19adaac 100644
 --- a/drivers/mtd/mtdchar.c
 +++ b/drivers/mtd/mtdchar.c
-@@ -595,6 +595,19 @@ static void adjust_oob_length(struct mtd_info *mtd, uint64_t start,
- 			    (end_page - start_page + 1) * oob_per_page);
- }
+@@ -790,6 +790,9 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
+ 		if (ops.len == mtd->erasesize)
+ 			ops.len -= mtd_mod_by_ws(req.start + ops.len, mtd);
  
-+/*
-+ * Check the spare bytes of a whole request against the spare areas from its
-+ * start to the end of the device, as mtd_check_oob_ops() does for one call.
-+ */
-+static bool mtdchar_oob_fits(struct mtd_info *mtd, u64 start, u64 ooblen,
-+			     u8 mode)
-+{
-+	struct mtd_oob_ops ops = { .mode = mode };
-+	u64 pages = mtd_div_by_ws(mtd->size, mtd) - mtd_div_by_ws(start, mtd);
++		if (ops.len < req.len)
++			adjust_oob_length(mtd, req.start, &ops);
 +
-+	return ooblen <= pages * mtd_oobavail(mtd, &ops);
-+}
-+
- static noinline_for_stack int
- mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
- {
-@@ -624,7 +637,8 @@ mtdchar_write_ioctl(struct mtd_info *mtd, struct mtd_write_req __user *argp)
- 	req.len &= 0xffffffff;
- 	req.ooblen &= 0xffffffff;
+ 		ret = mtd_read_oob(mtd, (loff_t)req.start, &ops);
  
--	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size)
-+	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size ||
-+	    !mtdchar_oob_fits(mtd, req.start, req.ooblen, req.mode))
- 		return -EINVAL;
- 
- 	datbuf_len = min_t(size_t, req.len, mtd->erasesize);
-@@ -731,7 +745,8 @@ mtdchar_read_ioctl(struct mtd_info *mtd, struct mtd_read_req __user *argp)
- 	req.len &= 0xffffffff;
- 	req.ooblen &= 0xffffffff;
- 
--	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size) {
-+	if (check_add_overflow(req.start, req.len, &end) || end > mtd->size ||
-+	    !mtdchar_oob_fits(mtd, req.start, req.ooblen, req.mode)) {
- 		ret = -EINVAL;
- 		goto out;
- 	}
+ 		req.ecc_stats.uncorrectable_errors +=
 
 -- 
 2.53.0
