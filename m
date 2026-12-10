@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796912870;
-	b=XxsyFjWCGm8J1iwLgE/NCLqOBWp/O/O5pyONibWCt7OMDeoxX4zwtjxGdnTAQt1xSJom
-	 A0wEctYBMpRrSy4pqwFZVFzUZdr5glwHE2YElZbfm4BX+sc7ZeNcyi7LQtffb3i7+Mvkc
-	 E2Fipm120T94OTvr3yEIOf75Gcpj5wN+NFcVJ+V8giwYvtMuS68TmKbUTUlaHJzUi7nsX
-	 9WcjwP9Bf5a007/jemxvTYNjXp3d12tRAtMf0KVsc67Fd5s8cqMsdWDDyV3jf2FzzScuT
-	 w6O+tBlUzMdnHVpBsV7oRnrzU/iIwYcfvm8f/aVuDRNKbUxc+0n4YmgqrMawrb4SqEw==
+	b=4TDsqFwGD/AEX2ob/jbVjebIBUpZ/HJrrXli3+54vuwEtOMKKB4OdQqSKQ03zD47TVGP
+	 vmXWnt3EvzpmP3KY6f39BgZYuvJILUKDon42bi5FsPka5FLKDdRvsg8GdILP9KZ0V2TyS
+	 fybsPHJL7OFw1xjUf89DslDdc4Ltpiai5+pvrtvMxOh2RZ2tN+8uZFM6gqW9qb36BlbKe
+	 MXBd4MrSatNrCpeoibS852r9zZOAjX+m+D+0abwm9FRChLgsZ7fuImblRY2vYkervn6YQ
+	 s1C47fFtp/Jc1sBV2VlrrFU/hihPQbbCwT/W0R643DuGHGOOCShnnUF/5RwSMrrzvWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796912870;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=opREmS08MKWDt++ENqeBSGTT+ZTU6IqKmfV7scLgeXc=;
-	b=bfnCKi0kWy/8cSLLVzCUv/RV/sQEzCWi0vesaCuAkS966/oPO9DeoYnCq5W1th0e29yW
-	 ua0v2T32SDCsnOFMHc97X/9xuNrPwgdlf5xuGBP7vm8n/DzkMgCCawoHQtnw+Ty5C210G
-	 /N/UXNFMLo/nAfN6OP2UkIqu5IXXFcnKT4okLcAajjMMbYqlGI78ZmOC2NwtCSaQste0f
-	 DfaoCDLIHgwxcUrTBpypHl6LAY42/6e81tMzeD4lGmRn/BPEFNQmCJpErAkBWmkN3dRSJ
-	 O6Sq35LrKpMeDWJIbPv77uftDyxm70Wl0YXTFepXvCgFjMB4W4XJsftvXCpXaKeHbsw==
+	bh=xo8DOi9mY+KlVStFTfmF1zHppYIRJiKftvgQDbnsAtM=;
+	b=iLZhAZZkOiKh53sm7UxkoWEgeRLovSl5/zjpCUM4e3yL1yoRfSAQktdsefBfXdjAdjUN
+	 cGq+/4FVUPGIMov4aYEP+OTBkN5UamLAITkX0Rx4A/xBLr218iw7LRZ7kFG1n4nBDaRqc
+	 Q1hr2+6PDLtY+2AmXf1MTkRSBKgmZcPq2Kw5jE5JB7Nfddh2eYsxYHDKmwHlE0wWv/Osd
+	 9Svto1bnwEVFKYS6uLRod5fUqWR8Op77qPTyV8yF4PKxlPEj6j3Kj3FrI9AXaJND5jeVp
+	 wXZ1UVgjGX9098ZlFjMsdYryqqTU052D6N7vZsnti13lIafqDl9gb8hV2OKFln7ynZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvHCuAUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBMn2mEp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3850D606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7C5606A33E;
 	Thu, 10 Dec 2026 14:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvHCuAUU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBMn2mEp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796912870;
-	b=axpQcHqdYjlZpyxw9pgN7XeVnXQasPAuWKSiiBHskfLEKknoLS5DW4IyoWGJfDTAJKtJ
-	 pSCpqenFV0BYbXksomL3CbICwdt9rZEhYev1SF1kq71LXbXhR6U4zz8npIb/Te0LYtoIK
-	 Ibo1BlL+tlZAWrtG5LhDu9tl2d8RhuwnVbUIr2a6YvWhRHw27gi6M6qQApWKBxi1BbtHU
-	 poXwQrRXh/9Nv4D44KLsZOwOnbyFG3+m6A+MadMxR3oYXnUoAxDDGIRLb+J6eWLRnpbvC
-	 2G0ecwMGpRx7bbHO3RPlIdEvwlN7RjsNeWt04XlmDwCvErt4rhFUSdleEC8G7kaf2Ig==
+	b=e/3VHMbIh2X74wKt0KZowm9gcrwoVu3HnS5cB5qrYN+jH0BIMJ3cIqLBC7ZBnTax3TZY
+	 rL0JyKGaR9090mRCHWYeTv2wDkKaY7k1Oln7BRPBIvlstCH3pdlW6Uzsdo/0t0BnU4HG+
+	 1wepEEizG3gMdr9A+rC4+W3U/6n/vONKRDM/1WzYQfXBg4CmMIy3CVQ0SS3IVFuI3PndB
+	 UV2+Y5tGMQrJtGRR0u3u2i3bgoSLzmU9r5NKxTl/XZNBK/VDyCAhg+jSRjj8y8KF/rDzk
+	 jiCzREhkTHzEmOOaZ5j3NSyRAqwwBhhOFjAB7W5Iid+CpIPtoaM6DDWBtk4Vrx0gSHA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796912870;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=opREmS08MKWDt++ENqeBSGTT+ZTU6IqKmfV7scLgeXc=;
-	b=PR2OMcWDu15GlmC5sYr7lcTs8PCOLdiCKC/dWOEiUeh6D3EZhKjCC9nH4fwqeMlhkLZ5
-	 +brOrlYmXF/XBGxl1B3X67Q7IIpa1kPETTyPGqjnrz0gwMuyX4JoVqpbTUUgSF6LG63So
-	 p+2yBMCLbLWk7zwZTqqXAbvm0pn520uEnTHe5YnEg9YFSWqDaCxXKRzvcvjU0NUqqhQTi
-	 uG/dGg/X+FV4DSbJOuceGiEcyOPZCpWGM9Up1+rN/hq2WQJZK4wpYAtmnGeN16ZyIN0m8
-	 pGeJzSKlgizY+6FbbL0cB7UrMq853Ej+xPltCs8vVr3fWAg5gAIWDMtBK7p+KUtDj2A==
+	bh=xo8DOi9mY+KlVStFTfmF1zHppYIRJiKftvgQDbnsAtM=;
+	b=qCLAXja4QsWf+AL4ZSyuy3xXax5gveGjeAy8bTjWLP5EkGfjBAu2wqCywZ+rC4fBksnR
+	 yT99KR5O22+eKtw/EHR1ttridSi1I5EIkaJDXCQ7FvP8IFe6l/qxcwt28ZNLHXyjDQ/df
+	 HrtKs/Unj1ii8rcIQpW9SvG8WpPqnqoM8P36h36OaCliUzpgb4xy67rOA/WCJfOAj/W89
+	 p00mQqF/NPBmXkRXp6akObsJszJH0rwX2JWPyCapdIWiF4lkKQLVTRCagSWyFr8UqtuB4
+	 pjntNccIIrVDQlB1IMmwG802quJalUM/jDWT72OeNUSK3fHkHiLqACzj6z55KfNzx3A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 821F51F00A07;
-	Thu, 10 Dec 2026 14:27:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF6CB1F0092B;
+	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796912870;
-	bh=opREmS08MKWDt++ENqeBSGTT+ZTU6IqKmfV7scLgeXc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YvHCuAUUp8ceCu4zEdZ4fKeW5S2dh0qfMDEqu2kvIblfrbA1jsBlm1TrgXqUd8ihk
-	 aJkUb1LkGUpngHGyL1SRnONQkGRhPe2ULmteymGiGHPSaJj8JSrXOQlEAaLUb2kF98
-	 X9J2yjS6KzShSCzxuiwhQ0Lfn2xfp42rOq2d7DSnp8TQVenTEEOcYSPzT9WPnZ56cT
-	 UB2cxFfb+vSEVoXTvblCGd13zN8cCDEj9HGXl5ozCRuOeDrlBAM+izfbNSRPjo0puN
-	 kpFubUlNzxB0zRIyoMuCpZTCbtrEuY17V8iVxmHSabWOFQeSI27nKGxE8IGIuDF9Tf
-	 7j6nlG+1cM/oQ==
+	bh=xo8DOi9mY+KlVStFTfmF1zHppYIRJiKftvgQDbnsAtM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PBMn2mEp6IFlv1tZ2oTO4dhYbfERxxcdQZ/VY91Bl5hC9cMKtL3xGWlpdjaXjNLMN
+	 x5zIGIpOXVxehUPpcXIr+m4xVwbrf6KLFeE5ooe8vHhaXmHDvBILI7F7N6yomqFgJe
+	 sJQQHlvRLf6VAXOmKDiOmZyJYtl0+MVXO2M6uC/ZOlTo9tiMbQ70EKgLhVYwpXDmT2
+	 1cPPw/RG+Q8eJ6obFDtdJdhISeVo1FO8mxWFksLSgd6EnQnXBlyqna45FiuefHtZoC
+	 ps6xttz/gZPUgWquPX2Qzzg+h4875YegeHcStdkEGo4/pCUvBXlKBQif3vwn2RX0OW
+	 8oBSC/WeZ2rCQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0CF54520F0;
-	Thu, 10 Dec 2026 14:27:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3ECAF520D7;
+	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:27:50 +0000
-Subject: [PATCH 4/4] clocksource/drivers/sh_tmu: Disable clock on
- sh_tmu_setup() error paths
+Subject: [PATCH 0/4] clocksource/drivers: sh: Clean up after failed probes
+Date: Thu, 10 Dec 2026 14:27:46 +0000
+Message-Id: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,18 +85,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sh-timers-v1-4-b3725a0b28cd@gmail.com>
-References: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
-In-Reply-To: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOK2GmsC/yXMSQqAMAxA0atI1hbaCnW4irhwSG0EBxoVQXp3q
+ y4ffP4NjJ6QoUpu8HgS07pEqDSB3rXLiIKGaNBSG6WVFOzETjN6FmU7ZNZKUxiTQ+w3j5au71U
+ 3v/noJuz3dwAhPESADGBtAAAA
+X-Change-ID: 20261210-sh-timers-9ad3ff068667
 To: daniel.lezcano@kernel.org, tglx@kernel.org
 Cc: niklas.soderlund+renesas@ragnatech.se, linux-kernel@vger.kernel.org, 
  damm@opensource.se, linux-renesas-soc@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912867; l=1642;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912867; l=1053;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=25y5n8xn1LArP728t9Ve0Oz952Qc/fNRSw2MyNiqQtg=;
- b=FH9fbdFTTL3wzHETOqp+rflANfspn1fv6T40fVg0pEHc5JE4dh6hCwg1sbqgqhItkaziLApj9
- 4oL/RcBAvPSBYKIY3HViLU4i61mHh5MCmOgKxZD7t0W+aByliAAcc+e
+ bh=mcTnNVu178EO2jN8CYUdu5gZZfSLEGZtSbyUye1LLjo=;
+ b=BIGtEBtcVwtBTly2FTg/jYCqicgCX0mSTeM4s3r2IyGtpFAamKxwHu+AvxCHqLzEs26eEuhCV
+ 6KAaAfTK+T6BMBpmcHDCVbpzcLed6D9ejlDPzoItEUy6eRGX7u+Jg8V
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -104,51 +105,27 @@ X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
 X-Original-From: Suyuan Wang <shyckless@gmail.com>
 Reply-To: shyckless@gmail.com
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+sh_cmt_probe(), sh_mtu2_probe() and sh_tmu_probe() enable runtime PM
+for non-early devices at the start, but don't disable it again when a
+later step fails. The next probe then hits an unbalanced
+pm_runtime_enable(). Patches 1-3 fix that, the same way in each driver.
 
-Since commit b1278972b08e ("clocksource/drivers/sh_tmu: Always leave
-device running after probe"), sh_tmu_setup() keeps the clock enabled
-after reading the rate. The error paths after that point were not
-updated. They jump to err_clk_unprepare, which unprepares the clock
-while it is still enabled, so the enable count leaks.
+Patch 4 fixes sh_tmu_setup(): since the clock is kept enabled after
+probe, its error paths unprepare a clock that is still enabled.
 
-Add an err_clk_disable label, like sh_cmt_setup() has, and use it for
-the map failure and from err_unmap.
+Found with a static analysis tool and checked by hand. Compile tested
+on arm (W=1); I don't have the hardware.
 
-Found with a static analysis tool and checked by hand.
-
-Fixes: b1278972b08e ("clocksource/drivers/sh_tmu: Always leave device running after probe")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
- drivers/clocksource/sh_tmu.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Suyuan Wang (4):
+      clocksource/drivers/sh_cmt: Disable runtime PM on probe failure
+      clocksource/drivers/sh_mtu2: Disable runtime PM on probe failure
+      clocksource/drivers/sh_tmu: Disable runtime PM on probe failure
+      clocksource/drivers/sh_tmu: Disable clock on sh_tmu_setup() error paths
 
-diff --git a/drivers/clocksource/sh_tmu.c b/drivers/clocksource/sh_tmu.c
-index 763d42b6ffe7..049533b2ea03 100644
---- a/drivers/clocksource/sh_tmu.c
-+++ b/drivers/clocksource/sh_tmu.c
-@@ -542,7 +542,7 @@ static int sh_tmu_setup(struct sh_tmu_device *tmu, struct platform_device *pdev)
- 	ret = sh_tmu_map_memory(tmu);
- 	if (ret < 0) {
- 		dev_err(&tmu->pdev->dev, "failed to remap I/O memory\n");
--		goto err_clk_unprepare;
-+		goto err_clk_disable;
- 	}
- 
- 	/* Allocate and setup the channels. */
-@@ -570,6 +570,8 @@ static int sh_tmu_setup(struct sh_tmu_device *tmu, struct platform_device *pdev)
- err_unmap:
- 	kfree(tmu->channels);
- 	iounmap(tmu->mapbase);
-+err_clk_disable:
-+	clk_disable(tmu->clk);
- err_clk_unprepare:
- 	clk_unprepare(tmu->clk);
- err_clk_put:
-
--- 
-2.34.1
+ drivers/clocksource/sh_cmt.c  | 13 ++++++++++---
+ drivers/clocksource/sh_mtu2.c | 13 ++++++++++---
+ drivers/clocksource/sh_tmu.c  | 17 +++++++++++++----
+ 3 files changed, 33 insertions(+), 10 deletions(-)
 
 
