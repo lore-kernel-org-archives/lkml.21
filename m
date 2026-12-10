@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796938300;
-	b=WsHXZtTba0g+Trbt8YwaqcSZwJxAqg07HArS11DjZq97r+Pu8z8YiSmYGSdzmQa2ABTT
-	 /0QyFkb8CEV7uWgxhWltDbnITSlv7afzi9p6zDPBviZAASc4TVnHf+AVsndCUDvlcez8/
-	 kPZEChiViF3UfuUh/DQY/N320svd+3oCKYeM1fjPtOt6zrIAgULuv8SW6XAfeF91A3i0o
-	 UeRqjyrcFDRmiWb+PdAjO0d9b5wMcvW6CwloXPVDXe8+Npx833eKzdtqbwyZ1nvjwVqqe
-	 eane5i+/ufzC7cEKh8Tia1Ui1kMiYzreSzcOOim61/EO4d55NDnTMsESVOBY0FshHfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938300;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dDwBp4mm2/9xOKdZi/Db64w9zgtX9amj+LOD11XTaLE=;
-	b=fBsL/6S08/rtIdIjv5iRT5ZwevAk9dHI7VkhRfHKM223uCtuFcbN7xH5rnGnqjjZgv+0
-	 YJucOX0EcMRilkGT8bTFiCGxJb6ZBN6nGn4Xyb7WDUPrG+duraDa+t1UyDSdsPk7R7E0F
-	 iGX63gklAhH7ZajSLmRJaXj8c2JS72aYvrZphku3tq1N2q2zBXfa+5//k5jfE3nMsXO2C
-	 Sfx2A4f4MJg7vFKVnk+lr/CdD3IX3mcTCCN2GB++eByiDDS1G5A/ElG5jxztHdOV6q7ss
-	 /wTD59BS9Wtk1aIOshdDkbph5h4weOgyT/G4vjEigpcwnL655p1dmlwOgfYNRVTc3ew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fwk08MA8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796938307;
+	b=4a8cdjJjhTqCW+hkArcXzy/l90iixP8dxziMhCd4Tfj7YzKAtSvA5kS4HsBE8Y0XlLfL
+	 uKos1noE6VI0sMoSaD47Vay61uzHgg+9JsnRreGUzudzbMgIcUB2hJvfvLJu1SPKpzAMv
+	 4D1olZCvECDUXHVrYvjyxOBZeZp5VpYg7Q6aHgCWcgVczlhG1OheoM5DtwF+Svtxsxit5
+	 jQ72hRzQZWbvuTGZlxgU1aNjQ3qvq5z+xA9nseX4tYz5R2GP9cbQF6UH+wGZO6Oc23cIT
+	 UZkAfrcKcMCY6pO/2Xa2FEb5oqqTuBIRnDxAiIU/LkoTP4dfpjaJKScLCHz57xVme2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938307;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cjWRh5O+Itv0AptSlalVrORmKnD6vTnup14CID7sDLY=;
+	b=KM29aWLXuanLj7Z4tNDaxemDIPC8IjGsLvcszUuXJvbgzlk58yIQ7kwTgElS2fnE8uOy
+	 v6/PUNC0J42HgRXLnCm0A4GTHK1Op9otTNwIY3HzMDHdg6DPUB54FzXb1wpaWa3LnsX3e
+	 /s7Y3UFcAZ8DIvke4qp16QbILzne4Xv0JEMIlcdpeW24XPFPwM/legYwFc8JZHBfF+6b9
+	 RLU7yFfYc+8vB1AwdE+A9dozoaQ4RSixTfiTNBpDAbsqAEjYbOLti2ykAcu69GgrLsjMt
+	 BMH86oUmUpcamAGjg+SIiUiGOzaTg9vha5QOMfujgORW4R1ypBFjcSYSPL6XTZJdHgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8wV7XKp;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E818606A32E;
-	Thu, 10 Dec 2026 21:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD16606A688
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fwk08MA8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796938300;
-	b=wzziRP//8qFRKSyxYdHEFBbdHCyUaooJhwZIokEYlbVt42NW1AGtUDy2lIC54PIvPE5G
-	 ZepBZKzgad4PaM0YxZO/ob8g6HsIWrBRWN3YLUoDZ4C++og4hMRhc0GW7+t4dAqTYSWXP
-	 dwecw2ix9C/rk6HjIjK2HVlOqZPfBXZNMwOF8JiHhyO/esq4+h+ynV2H6uxZKcni6Rr0N
-	 lZ0SdA93IGi44WqvMinP58QoY1G8OcJ8FYiJFaBt5P1GcC1dBuJ/CDYdU0qD0jeQPMboI
-	 ZkSo/kUyUAk9GpDax0mWzU+dc91D0Y6Bd2GBY/FW5o8htrkf01ku8B7LTVgSmcVzuvA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796938300;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dDwBp4mm2/9xOKdZi/Db64w9zgtX9amj+LOD11XTaLE=;
-	b=IDVAu9jlol7g1znxLtRHIUcOYeIO11j1Dg4gmrODrgo2ZKDAvQFT+6vqaLPhs12wuZdt
-	 nksKdx18Mt2+7fuD3EghI/3c8b+Qm0cFcwODKkOn1jntmFfeUZpuKsQ+ZO99BVkYkO19d
-	 PFIYg53PiZNRvn2oF0gdUkjtDeBCFuW84rvxfMXPXujDW40bBevWaMWmXhKA5coW8QxAp
-	 o/lb9EOaY6hER6l1F4MTYNVm6hmbkKdKEluIAYLuy86pehVAdFLXzofEUQOSNEluC7c01
-	 ElIC2Mwl0vOsZpq40yO8Y14J35fq+TaPFjeTCtyLHymchQWJiMNToRyoAEGGiUWqjjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A22321F00936;
-	Thu, 10 Dec 2026 21:31:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8wV7XKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA0C1F00A18
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:31:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938300;
-	bh=dDwBp4mm2/9xOKdZi/Db64w9zgtX9amj+LOD11XTaLE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Fwk08MA8OXRRxwjOsIOHMW3qaohGN0Wb3N6KqsJKUkPrEGorlG9UrYFfdpzCNVelc
-	 FVbXHNEn/+KvPAdNZQXk6KxZUGSJbPRFtGrt+47I9myxe+WysPUNQlYmdWQIv4v+qc
-	 aujL9mIO8/70TYuuo7S7ESv/8ojHIC9qiljpdWzbWfBORdv1KmrTanmWF7As4TWFre
-	 ASCLJMGJNLR5JfInsP6KB2ygs7rqtmmr5KyH9/7ax8vJ2/5JtGSu7lgEaNDCeA49Mo
-	 OvCbE9n6EZQo6VsNaDiYm1/kfNjA7CmG+NsQJ/Cv+PIjasDbrp1N7hz2HLsc9jH5/I
-	 /uF1Uwfd5qrGQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 29EC052328;
-	Thu, 10 Dec 2026 21:31:39 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 10 Dec 2026 16:31:39 -0500
-Subject: [PATCH wireless-next 2/2] wifi: mt76: usb: print one line when
- -EPROTO marks the device removed
+	s=k20260515; t=1796938307;
+	bh=cjWRh5O+Itv0AptSlalVrORmKnD6vTnup14CID7sDLY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=b8wV7XKpQWVK7ye3Hg1APMclkefjgxt/OJB9eABxSzDM1yxQZ5wCBw/IaqMVPcNZs
+	 6UiSNl48IrIZ80JDfbML2e2zlr9DYVzaJvFLbMbIWSetCZWtbQwqPHlt5qOvKwXlO0
+	 pV6WvqFmqNDDAaKHeAi4z+pEJ0Y9FABGky/4tosDtAdZC+GrIQ+P40p937bQTzRzH7
+	 jLUgIKICpbQ0xlaaHMJ/OgcNWbBCssnio87Ih+YxZaNTwHYF10zywdEIZJ/4VdNIKg
+	 TRFR0C0lVeU6yYd7dVl670Ar6kACWwaiYkAIFN8jxS69oBmEAj5z8YdN7In9W8p5U+
+	 YOy1PnpWjn+ow==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so141926e87.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:31:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFFQsQHZfOfXF0AdgNGj3LxhDznQsuohu5rY1KBSF35YFFv0m1thLzeUhihoG2jtkKe1aKC6rT+oyCj0LQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/SrDWTpUaN8jG74elo0+l+dgeLp9CBl5PnK1vFklefLDeZrqF
+	LuOWyJRE5thTp+jew5/SfKrOCZFbCfiLi8w3ojYVHhpdKW4SbGlaSjn3szxgGktlOnvyHH8/s21
+	YN7OvbDFtw0UslAEztDmP1IiqMhgeSPY=
+X-Received: by 2002:a05:6512:6d3:b0:5c1:5995:2bf9 with SMTP id
+ 2adb3069b0e04-5c505534012mr116617e87.25.1796938305974; Thu, 10 Dec 2026
+ 13:31:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +59,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-disp-69ab6138-v1-2-a572347f8b6f@proton.me>
-References: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
-In-Reply-To: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
-To: Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-kernel@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, linux-wireless@vger.kernel.org, 
- Sean Wang <sean.wang@mediatek.com>, linux-mediatek@lists.infradead.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796938297; l=3354;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=aUNnL8G+NRNtzBFD/k0YiubWyQb1j7QouZn6w1COr4g=;
- b=MjRqVXjRMzOm2nZiTLFfYH6soL3Xgke6cCzW5PP/Fn+6MkaK2kZ0y+zJ46eIsOHi/wS/ZHkWm
- DUzJpVY/03pDBz1Uq74tlBY2AvsfsMrygdpcuJy3q5IftTqB0Y5Xths
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261208143729.732005-1-lee@kernel.org> <20261208143729.732005-7-lee@kernel.org>
+In-Reply-To: <20261208143729.732005-7-lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:31:33 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkpatsYRE=CSf1Hz6LOiQb6WStC98b1nQmUMtWu-+Z0sg@mail.gmail.com>
+X-Gm-Features: Aa3M54rtVnh22oxGtnFQHnSO3nTIAYE0vrIUSN371sBnLnQqn9nGKldJpFQLsPk
+Message-ID: <CAD++jLkpatsYRE=CSf1Hz6LOiQb6WStC98b1nQmUMtWu-+Z0sg@mail.gmail.com>
+Subject: Re: [PATCH v2 6/9] gpio: mlxbf2: Embed context save registers to
+ prevent suspend NULL dereference
+To: Lee Jones <lee@kernel.org>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Asmaa Mnebhi <asmaa@nvidia.com>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On Tue, Dec 8, 2026 at 3:38=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 
-__mt76u_vendor_request() sets MT76_REMOVED on -ENODEV or -EPROTO and
-prints nothing. Later vendor requests then fail early, and
-mt792x_reset() no longer queues the reset work. If the device is still
-attached, the driver can be left with no register access and no way
-to run its chip reset. Nothing in the log says why.
+> struct mlxbf2_gpio_context declares csave_regs as a pointer that is
+> never allocated during probe.  Both mlxbf2_gpio_suspend() and
+> mlxbf2_gpio_resume() unconditionally dereference gs->csave_regs,
+> causing a NULL pointer dereference on system suspend.
+>
+> Embed struct mlxbf2_gpio_context_save_regs directly inside struct
+> mlxbf2_gpio_context.
+>
+> Fixes: bc0ae0e737f5 ("gpio: add driver for Mellanox BlueField 2 GPIO cont=
+roller")
+> Closes: https://sashiko.dev/#/bug/linux-a27fa304-ac63-43b1-94b8-0b30e7a2e=
+1bc
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Commit f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not print
-error messages when -EPROTO") made -EPROTO mark the device removed, as
--ENODEV does, to end a flood of lines after an unplug. Print a single
-line per device, so the flood does not come back: only for -EPROTO, and
-only from the request that sets MT76_REMOVED. The line can also show up
-once when a device is unplugged during a vendor request, so it uses
-dev_info(). -ENODEV stays silent: USB core already reports an unplug.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-Notes:
-    The flood that f1b1e133a770 ended: its commit message reports more than
-    2000 lines in about 5 minutes after one unplug.
-    Tested with one control request made to fail with -EPROTO on an
-    attached device (dummy_hcd module parameter; the request does not reach
-    the model).
-    On an idle running interface, the log gets this line and nothing else:
-    "vendor request req:63 off:d02c: -71, device marked removed". Before,
-    the log has no line.
-    With and without the patch, the model saw no control request after the
-    error, and MCU commands still went out. A chip reset asked for through
-    the debugfs chip_reset file did not run. The interface was still
-    registered 175 s later.
-    With -EPROTO on the bus check (mt792xu_check_bus()) at the start of a
-    chip reset, the log has a line in the same format (off:0200). The
-    existing "USB transport access failed (-71), queueing device reset"
-    follows it. The USB device reset brings the interface back. Before, the
-    same happens without the new line.
-    The line also showed up in the two tests that unplug the device during
-    a probe and during a chip reset (req:01 off:1890 in both). In the
-    plain unplug test of a running adapter, no such line showed up.
-    The change is in the mt76 USB core, so the other mt76 USB drivers
-    print the line too. Those drivers were not run.
----
- drivers/net/wireless/mediatek/mt76/usb.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index 26e7f8d7e806..8cfb5f0553a5 100644
---- a/drivers/net/wireless/mediatek/mt76/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -35,9 +35,15 @@ int __mt76u_vendor_request(struct mt76_dev *dev, u8 req, u8 req_type,
- 
- 		ret = usb_control_msg(udev, pipe, req, req_type, val,
- 				      offset, buf, len, MT_VEND_REQ_TOUT_MS);
--		if (ret == -ENODEV || ret == -EPROTO)
--			set_bit(MT76_REMOVED, &dev->phy.state);
--		if (ret >= 0 || ret == -ENODEV || ret == -EPROTO)
-+		if (ret == -ENODEV || ret == -EPROTO) {
-+			if (!test_and_set_bit(MT76_REMOVED, &dev->phy.state) &&
-+			    ret == -EPROTO)
-+				dev_info(dev->dev,
-+					 "vendor request req:%02x off:%04x: %d, device marked removed\n",
-+					 req, offset, ret);
-+			return ret;
-+		}
-+		if (ret >= 0)
- 			return ret;
- 		usleep_range(5000, 10000);
- 	}
-
--- 
-2.56.1
-
-
+Yours,
+Linus Walleij
