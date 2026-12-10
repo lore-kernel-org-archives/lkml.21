@@ -1,98 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900684;
-	b=SK+KrB83gCKqNUmrBILuKdyOpIbg6dFwjBRX+cc2XLiYuyZB6uXsCN9and+rqKSNna4m
-	 4+tQyQG1tZzJQkoy0+bv2B230f77II7PpyFPcLTmLzcOlksDSi4DKXojHpEkxgv4/GIGl
-	 fVj8/2xDjNMYhXyw0ZPsrwX+pBj9CaNgnShN6eIQ4VhaWe6gvGQQZd8jsYeINhWCDG4EG
-	 waYfLiYNBNAUVrZhW9fXPwmVmaugK7UtVbsOoBbh5UC7pHKd3St1SrIf5dCUo3aAogs3U
-	 sGtvXFFRTIg9MBDA29P8NgfoyZ4nw0ilMKLoTcdCtiMLXp7YdLUg1rflos13sfsLy6g==
+	t=1796900718;
+	b=kKj3tLzvKoEYj04+97lp6p2n/rgzFK7mTJmfCzR8B6MSszuyDkPQOQN1mGfugFlJ272F
+	 M5Vdk6EPQEzcgpvRp0+bLqqz2yKfBcMEJ41RHWW8x36mcqYWwUq2WALNmkmcPqGIXZvgt
+	 Fp3DGT/Gv7A5KIMs+8PmMDRfbeBt2i8KXyu1AuUo2C+h6Hvbf8Vb0O5ma+l5hxukOWa9m
+	 oH8PbuoMBgoeiSDt4B9i8DpKztv3pdQOpVhFQkKi5ITO22P8JCNtWsF+g2xtYkrzOse6u
+	 luUJkgKrLvMb35Dvs5WWdhz6naBUhmybjcdhJACjo2kzrlNGpk1ScThv1TJcuYnu45g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900684;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=iIjLZimYaMNB9Xl8RaQ1syqoqG6w05w7w4N/tRTaKEc=;
-	b=dNEjcTEhJT9/YHtrxWNFZEvRnCPykfv4xQg1UaPZxIJ1cwYNbVBbKd9I23YFOZAgR+tz
-	 JDfGb/MY/1WJuezcsq7QJ6dIFibkT8fi9+dtZRn8IrXVypVwT+Mb1cFGS3IRyKajOkzgV
-	 dD6Sw81Sqc9ULsQFvW+7Ez5JpzceUwTFDiVC7l0hZhc1ysIqYBS6qtCIZYXQgHSeEaq/g
-	 vp3A87Dn3aVS6Tlie3UtThbmPcKD2uQPcjjrhDneZD5w1K4BsMdvInpRT1OfceI5PuO1K
-	 r0WqnvU7pcit9IaKqwE4qtJ+3FOv3yksz6Vhnnn9rp9GVAzhKzik/RiBL0FgYKlBXcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900718;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=zl9pzla9vKgEr1Lt/BCCwCzMmTZl6s4kdRIqlnvXlEA=;
+	b=LK0e5zZ6UveZ32Q3mUVPbD0pi7lUXdv6WCu4BZsQ/dnzpJBorUuSXYpY9u2jTHAVwVEd
+	 ah+uiSfN7ybCjwbE6eyEO0o/uofKAibmwBWEdvh6/n7buhvwbrAPKrRdggrwxZhGW7RME
+	 mM+C2EvB3gos8CEuOTZmts2lT9B8v6++ulgDGZALVvujn5RLqDuFAAuChLJpmaHUcS1Kc
+	 m8SSAWNy/LFcV8wESnzg7Fp24zz31fNccC0g12T+N0Q8pNwKiK8pzO6GgPSIi3rz5q+Qj
+	 m6/Tvh1hr1sV2CDoD3rkHe8WLgm4RF8AEODsPrTCkpYhvRG6MJkJgFED7d1zrummiPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0;
-	arc=none smtp.remote-ip=95.215.58.80
-Received: from mta1.migadu.com (out-80.mta1.migadu.com [95.215.58.80])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C9DOFs97;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AoCOhyzQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8E5606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F62606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F62606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YRilSSRdCbPAGJCKqDJ3HtZXeJStzDt0JZJAg+o3GN8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796900681; v=1; x=1797505481;
- b=ISnJONR0/8it7qdbp9gymlUrwZVNKnOqW7mHDMjsJpMh+qbxbANfqndafysNMx/npeRf9FJv
- pu7WuM7EH8sd9qOaXchok8Rw0Epj5VfvcQBj8jcw5EBAt8hvUI5bGEdjELYhvmozFGf0yp5CQxd
- CdyEj60HkRhKgvj/Fl4bKhP4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id aeb526237807f02b;
-	Thu, 10 Dec 2026 11:04:40 +0000
-X-Mizu-Trace-ID: aeb526237807f02b
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 19:04:36 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>,
-	Luka Bai <lukafocus@icloud.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, Barry Song <baohua@kernel.org>,
-	YoungJun Park <youngjun.park@lge.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren =?utf-8?B?QmFnaGRhc2FyeWFu77+8?= <surenb@google.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>,
-	Wenchao Hao <haowenchao22@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Tejun Heo <tj@kernel.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: Re: Virtual Swap Sync
-Message-ID: <axqHN68Kjq-KuSau@fedora>
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <awfLp4H_pyefSM5v@fedora>
- <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
- <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
- <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
- <CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com>
- <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C9DOFs97;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AoCOhyzQ
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8weLC008457
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:05:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	zl9pzla9vKgEr1Lt/BCCwCzMmTZl6s4kdRIqlnvXlEA=; b=C9DOFs97ggHHkfzo
+	mOwZjfbKb5ZmUHDR7p1ngy2nqhKhgsBo3L2etIRBuMID+IEWi5btU12NqXC4Kaik
+	8xnHyrYDiNG0f5HovEIBWdo2J1cj7GY/EMXDhL48kPkNXroDuVQPG9fOfnGwumBl
+	rKVOdZSWQFtLl7ESY/D8NR0t0mmV1kPaNdnkB0t19Gqnxw5KVq8mG1E0ug8Vg4iV
+	3W4gHM0cdTrLwGTtORyK/jY5H4VjSv6CssHXC7qWtLj+nhi5+wqzEcaBjT7bMsKa
+	28/1AiieMxdjS5g7NWwJhfG2tyIvEcjNiaKnzS4lb7VW5avcL2Eth5aW9tsjGJAg
+	DUF3aQ==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg038hf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:05:16 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc2c798d76so59543137.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:05:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796900716; x=1797505516; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zl9pzla9vKgEr1Lt/BCCwCzMmTZl6s4kdRIqlnvXlEA=;
+        b=AoCOhyzQAfKDzGkOGUJ1s1Ze3m+moBKCG1Qq/HLhyGHR9dEWlgh8N/iivWvjenbrd2
+         rmTlJvVHQbjNGoWoZOWsRSVpzqUYssHub5dWyA6FNH3Vwc/66kMPced640ENfy7CB5VC
+         g3AC8FnrvhS32MPOmmeZ5i9SDlswDGWkcAobTibhNd5bN7z+JalzlROOUAjzbr+ofG70
+         cpRQDJ766g2JuT1uL17e68tOwqIzR3K+qUAaOg5lhQmOk9Bat9jkZFlmhgZzqrxvIsdQ
+         q60yK+nD2D3AW7Np/Nn0odgdKo6JJNKvmGJTviqyNfomYwiWwacHK817f7uzOgFWZ001
+         e76A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796900716; x=1797505516;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zl9pzla9vKgEr1Lt/BCCwCzMmTZl6s4kdRIqlnvXlEA=;
+        b=bLbWT8rA8qlmFm1I+PLPeSPMbcHg/HuZoO47wn6khITzhfr1l8d94ZwgH6T7vfmW//
+         7+NwA//RN18tVqFBRCSv6gw88BKWhY6NAfVPZW7WPw4o2l6lc7q77YnwMt5TFGEz1OXg
+         OWHTSgC1sYRJh4z6hAKMwEir0u80QpynUbDUQ8eTf7itL/5LVGWYZVrnttOLW6ZvYTKX
+         8vt42k23iw95OssuljekADqvRjT5P3yl/mWawVzkQHScMWkJY5PQ6Qjduh+BCFuSdkGx
+         xsOKUqsiZavk92UfBlxl3hOC7jbRvD9EE/5FfiiwL8HvYCnDpyR1ysUqkOteWG8TOa0Q
+         V5qA==
+X-Forwarded-Encrypted: i=1; AL+hErET72upR5Xy76IrsTib50RIVzeFMS4a/JxquenEHlMvWNRRecMFqwhCbmIFTDs4XG5xGTb0KxpL7RsNiTg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH40D054Z1h/rtHxaINoWuCiU17yNKjdbU6ZgGw/eos8K2YN8A4
+	DavCK2y+mdZAYbCq2vrlTTLbfZ96DzlyMpHc1i1rky7Nd8NCAZEer8vNRsm4AmXeN2vTsT1TK/c
+	kFwlb42kNGSOkisAT2g/INUaXzDc8Lz2rpYncGoZsuseaOJfrr+wqL+kfsvVT3xjy/2s=
+X-Gm-Gg: AZFdTZchnjGBKCwCVVT6+gBoe1DjUYi8paxCQt7rLIw/etzxULTVACAtMGnhI1O4Nwv
+	1U+PwmLBFYsmvdsq6c3UeJET1SVW2ZliOZ78KAo5kEbGc2AGsZVzJ1xwPwfRY6ioQapIcnLnEUC
+	EQ1lInm08JfOVZW19T/7b20xMCUrfURSM6ZYH3YMEWHPy63k7KOMC6Cz4tvAESxydwo7BDM9Rh6
+	+O6Do58QjCoWdDUKzjGxkRfzAhyKuI77ZD1j4EzIVncZLjh9ZoXRUWOtajsPC+cStDrqAjYeImS
+	7ehQ8df0bKfuDb317mdiCsnXvSqr/6BfxrtC/uAGhy1F3dSm+rnkqnnxE61zubmyk9y80MOsm7W
+	zWbypPh1tgKE0UGabEH8KEEbrNKOiR8tY9kXtEqjtaqSujlLjEfvkS83tsNrDKXPieJBpDWk=
+X-Received: by 2002:a05:6102:6818:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7db4fd0d665mr2778103137.0.1796900715839;
+        Thu, 10 Dec 2026 03:05:15 -0800 (PST)
+X-Received: by 2002:a05:6102:6818:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7db4fd0d665mr2778073137.0.1796900715371;
+        Thu, 10 Dec 2026 03:05:15 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66643be1sm1652292a12.18.2026.12.10.03.05.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:05:14 -0800 (PST)
+Message-ID: <9815cf23-313c-439f-b43d-f437d1e843d9@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:05:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,135 +115,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 16/16] arm64: dts: qcom: sdm630: add IPA node
+To: Nickolay Goppen <setotau@mainlining.org>, Alex Elder <elder@kernel.org>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>,
+        Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-16-b8c03d7f69d2@mainlining.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-16-b8c03d7f69d2@mainlining.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 0nVsqq6LEWLWwM0F2BY-MeCVHhQsKSxo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX+4WxFTPgmqHK
+ hpM5Yy++U8tnTazi2u2/qLpcJKwB/LpspwyOhKMriMwbh9dfUljySee9huXVdaq6CHBma6RWMM5
+ bzq58vlNt+Ul24d5w++DjMTjJX/WCjxFlJLvhvAviWQU9ucJq0VpU/aXbQ4tFiVoSpVBu7nPrtY
+ gREB3mk/E3tNetb2bvwIxHXQGV1FEnz8SzeA+tYfWeGacw3dNNfcdDWN0Kw7gHdAV8Fef3FPC6Z
+ zP9IUX3JlwueqA5PUfhnvc/ruNXXwcHZPnF7KSObTBsOrq3Jrwe8pr/H2G8fn7bn/LZJD7xqorD
+ sXOD4mCtZxATI6zCJQPMUMEvmjnVP7Adu4pst2mo8Ha+D8vTXr02Y4PRHi0EoxtGqvMqqEr8xv5
+ s1rPC+ZdJW89kM4fyExxFiQp+hJx8/iYYLCXhy4R6s16E/DuUdIJIxw+Hn1OdRYAIwH14Ym5yjn
+ 5GCGChoJmV8fbb3P4GQ==
+X-Proofpoint-ORIG-GUID: 0nVsqq6LEWLWwM0F2BY-MeCVHhQsKSxo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX5NQn8yAfxn0R
+ dXsvKAMV4YOGgOTA/SiOS6fFn6p4TI+F8I+G0kLjHzUkt0ZTwK8bwu+dMNMf/WHXSwVrXMAGLEd
+ SlLAtWJZqH5M1xL758pEsNS5YZHDBFo=
+X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b1a876c cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=OuZLqq7tAAAA:8 a=hZJ-lWvpJyOj25JA5RoA:9 a=QEXdDO2ut3YA:10
+ a=-aSRE8QhW-JAV6biHavz:22 a=AKGiAy9iJ-JzxKVHQNES:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100043
 
-Hi Nhat,
-
-On 12/04/26 at 11:58am, Nhat Pham wrote:
-> On Wed, Dec 2, 2026 at 5:47 PM Chris Li <chrisl@kernel.org> wrote:
-> >
-> >
-> > First of all, I want to apologize for the spamming created by the
-> > repeated event invite. Bad idea. Never again.
-> >
-> > For tomorrow's discussion agenda:
-> >
-> > Chris & Kairui: SEE principle:
-> > 1) Simple: Keep things as simple as possible
-> > 2) Enablement: Enable and serve more real-world use cases.
-> > 3) Efficient: If everything else is equal, faster execution and lower
-> > memory usage are better.
+On 12/7/26 1:46 PM, Nickolay Goppen wrote:
+> Describe the IPA v2.6L node on SDM630, including its register and
+> shared-memory regions, IPA and BAM interrupts, clocks, interconnects,
+> and the four AP BAM pipes.
 > 
-> Hi folks, thanks for showing up yesterday, and thanks Chris for hosting.
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+> ---
+>  arch/arm64/boot/dts/qcom/sdm630.dtsi | 67 ++++++++++++++++++++++++++++++++++++
+>  1 file changed, 67 insertions(+)
 > 
-> Regarding our resolution yesterday to come up with a list of core
-> usecases and feature - I'll reach out to Baoquan to see if we can
-> build a consensus on the core set of features first, or at least the
-> non-controversial ones :)
+> diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> index 327a8049f707..62444d06acba 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> @@ -2324,6 +2324,73 @@ mmss_smmu: iommu@cd00000 {
+>  			status = "disabled";
+>  		};
+>  
+> +		ipa: ipa@147c0000 {
+> +			compatible = "qcom,msm8953-ipa";	/* v2.6L (SDM630/636/660/632) */
+> +								/* or "qcom,msm8996-ipa" for v2.5 */
+> +
+> +			/*
+> +			 * v2.x has no GSI, so only the IPA register and shared-memory
+> +			 * regions are needed.  Split of the 0x47000-byte IPA block at
+> +			 * 0x14780000 is illustrative -- verify against the SoC memory map.
+> +			 */
 
+Please tame your LLM's appetite for comments.
 
-I am glad you say so and agree to collaborate. I am waiting for your
-message on the proposal this week, hope you didn't go off on vacation
-for Christmas.
+Highlighting such arch differences would be useful in the
+individual commit messages, and perhaps in the dt-bindings
+patch
 
-(TL,DR)
-
-While waiting, I spent half day to adjust the xswap interface as vswap,
-retesting the whole series. Because you said that's very important to you.
-As I's said always, adjusting interface is quite easy, now xswap is
-created at boot and kept always, and it's 8PB big.
-
-As David suggested, we two will work together, so I reset some patches
-credit to you as author including foundation (phase I), writeback (phase II).
-I believe nobody knows xswap/vswap better than we do currently. Any issue
-reported to you or me later via patch contact, we can take care of it. By
-the way, I set all charging patches author to you, and I own zswap removing
-xarray part (phase IV), you can also take phase IV over since you are
-zswap maintainer, I believe you can handle it better.
-
-About size tuning interface, I own it now, we can discuss later. For
-turning xswap/vswap on/off, I still suggest adding one knob for now.
-Because it's new feature and not so stable, porting it to distros or
-production environment may risk. With a knob to turn it off when serious
-issue emerged and change to take the normal swap device, that will be
-more helpful. And back porting it to my company's distros is my plan.
-But w/o a knob, either I have to stop until one year or two years later
-xswap/vswap become stable enough, or I need add distros ONLY patches to
-add the knob.
-
-In last meeting, you asked me in what condition you can win. In fact, what
-I want to say is that I've never thought of a total win. Community collaboration
-isn't a zero-sum game, where someone wins everything or loses everything.
-It can be a double win. The approach I've always offered is win-win: I provide
-the foundation which is the phase I, and you do the writeback afterward, phase II
-and III. As for removing xarray from zswap, we can discuss who does it. Right
-now what I have in mind is that we can work on each stage together. The
-foundation can be changed to your interface, name can be discussed. I am
-totally open minded. I never want you to lose, whenever you contact me to 
-talk about collaboration, this is my plan. I don't want to own this
-alone, we can work together to make it, it belongs to community. There
-are a lot of tasks in front of us, swap tier, swap ops adding, etc, etc.
-
-Please feel free to send me message privately or publicly, I will be on
-standby. If you agree with my proposal, we can start now. You choose to
-take over which stage of patches to post. I have no other plan in kernel
-for now, if you do go off on vacation, please let me know. 
-
-Below is the patch list you and me own just for your and your team's
-reference, the v9 code can be found at below. As you can see, except of
-three VM_SPARSE related patches, I leave some trivial patches and phase
-IV to myself.
-
-https://github.com/baoquan-he/linux.git xswap-v9
-
-Baoquan He (21):
-  mm/vmalloc: support vmalloc-backed VM_SPARSE areas
-  mm, swap: refactor free_swap_cluster_info to take swap_info_struct
-  mm, swap: use a VM_SPARSE cluster array for xswap devices
-  mm, swap: let the command line set the xswap device size
-  mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
-  mm, swap: add xswap grow trigger on cluster allocation
-  mm, swap: add debugfs counters for xswap
-  mm, swap: prepare the folio-less allocation path for xswap
-  mm, swap: drop swap_folio_sector()
-  mm, swap: drop a stale xswap physical slot range before reallocating
-  mm, swap: publish the xswap backend owner before its reverse map
-  mm, swap: skip a NOFS backend for xswap physical writeback
-  mm, swap: pass the folio order through the swap slot allocator
-  mm, swap: allocate a multi-slot range without a folio
-  mm, swap: pass the folio order to the xswap physical backend
-  mm, swap: keep a per-cluster backend record for every swap device
-  mm, swap: encode the per-slot backend record
-  mm, swap: add accessors for the backend record
-  mm, zswap: index entries in the swap device's backend table
-  mm, swap: release a range of backend handles at once
-  mm, swap: only run the xswap backend hooks on xswap devices
-
-Nhat Pham (22):
-  mm: xswap support for zswap
-  mm, swap: widen swap_info_struct max/pages to unsigned long
-  mm, swap: create the xswap device at boot
-  mm, swap: do not give an xswap slot to a cgroup that cannot zswap
-  mm, swap: prepare the swap IO path for xswap backends
-  mm, swap: tag a swap table entry with its owning xswap entry
-  mm, swap: add a physical backend for xswap slots
-  mm, swap: support swapoff of an xswap physical backend
-  mm, swap: use the xswap physical backend
-  mm, swap: fall back to disk when zswap refuses an xswap page
-  mm, swap: reclaim physical slots backing cache-only xswap entries
-  mm, swap: enable large xswap folios with a contiguous physical slot
-    range
-  mm, swap: enable THP swapin for xswap entries
-  mm, swap: split the swap memcg charge helpers
-  mm, swap: do not charge zswap-backed xswap entries
-  mm, swap: charge an xswap entry when it gets physical backing
-  mm, swap: don't gate xswap on the physical swap free count
-  mm, swap: do not retake the cluster lock when uncharging an xswap slot
-  mm, swap: uncharge an xswap backend where its record is cleared
-  mm, swap: account xswap backends for cgroup v1
-  mm, swap: drop a refused xswap backend slot range directly
-  mm, swap: route xswap by the zswap eligibility without flushing
-
+Konrad
