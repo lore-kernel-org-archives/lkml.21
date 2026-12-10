@@ -1,87 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890092;
-	b=YLRz9uC8bZ/HP5VB/11v2nPRihMXYARFQp3Ivvh3sE2fFd0rsfRRsBGP8uDSmLSokX1V
-	 bLVkFrPJ9VdCILDrdOo868fbPwTrB/42fwnxEXHMqcbctvz+81M4Y/RZSEsqTNcfp92WJ
-	 2Jv7ZRAWiISKHMuzuMgUUXRu0E3OF04nhe//4n5Y5G00Jiq2e2BtI7/ChCrEy9eUQrRiA
-	 lgIzviJhu/Xq7g//GNZvd6p0BGbQDIEGTp4/lMWxVTkbxBsRt+yvcNKPQ3noCZjLifAvj
-	 DXHr+5wDpeOf93ZrHz3sobK6M0sNcJUjeR5nmWaH+4lAdJCo66xHJYy30fNZ9hrXFYw==
+	t=1796890094;
+	b=4O4kBNBmhmCgS+19iVqBkBRZ4fxAorRS3+u8X+wdPkSWeTCHNmQWJO3XMJbPJMq8eHM1
+	 4No9DL6z80+YlSHzrTWsqYMPh0WCv01sV4JGSGgsrB3DW+SduVzWCS03MinUMUeLRL3iZ
+	 +PTEsr5lR9DXDgCLlax2oLBWQPHecEMh1qe4BtpGrhPyDt2iiuUm2OaXEBoJjXQTjMT6d
+	 YuOyn4f+TugkNEzdhxRgVHNQYtGCWHJ1kuThcAJ1exK/nQD6NFeVJrrSqukNKh7hbwAL4
+	 QvF76P3n/q6e7nqnVus75u2P3zkzR91yNnMdKZzKcUDgIratlEIezroCcP4r96Yf71Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890092;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sB8NgIp2Nz0+PByCURaSG0E+tJT+6+pjLsEWpOUb0mA=;
-	b=poPX+c4VpbLTSHqF+7+MRV0blwzffefNdPQ7ETT6lrrx8rQqKBJQnEypvazhl7R7INaF
-	 Gih5RNoSJy+SgKW34kHa/bfciIU01tunK7/Nt7AMq49qyc4v1hRj7QezI9z3Hoju1wNDG
-	 7OS6DVildlXDPOUk3cAvWyN7YV9sjSDZrf3hXavXVB3pHMj4YFnJb7AVQZuZLeSofyN3R
-	 rcwWQeLa8f00FslCjlhGThA4GE5wtYpf6uD6Y/CkEqMaeIULoz5kmsaHk5EdtUMi1CZHA
-	 eMa28fIzi8cNA+b7OZKIzn8QmuelaVgCfbayRbP09KPcwBOotVrv10UyNz7Hzg+1dxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890094;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=;
+	b=5DiLOXvtt7i+cLDpNwxP4Ilra+xmkOUkHNYKKQYUBDGh74ssP+0ElDzr771/6thn9+B2
+	 cF4/EYAmTJARNvSuFlWhEMvm8+YpNHZG1yAZnNRxs6sQyyZ21GArS8xWiCCuKcKO5UQH7
+	 5DQLvjC1tK8oGXt0wf3aO20DS5ZPOeCG3uSE/lkBUm96xXw8A0rtvOaKIYkMQf9o3MRZO
+	 6SBHwp3fRKMnbtZ9QrSrYro4E+u7Dr7W/nL4oNetlOpZPEDenks2XvIwZH07EeHRlb/LV
+	 W7VIY6TnfLmOKP3jVczIzWCKq0ZeeosNTgSxgCrdxyzkkhxvYJf0+Fizs2Zsi/RuPLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="y9vW/2bA";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fdYeu2Gk;
-	arc=none smtp.remote-ip=125.209.209.18
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RM/WzjgI";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5D3606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5D3606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9274606A330
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=y9vW/2bA;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fdYeu2Gk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796890089;
-	bh=lSz29iD8eCk6Aun3Jel+en0UqykNxEf25dpE/AL/G/0=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=y9vW/2bAxi5Z4ZVYny8B8CXEI63XT9FztP2ZJg2EwANAgoBO81Gn0S3vCowUUE8SE
-	 DtBZfUmIxuDsW55wYIxlm9du4asgM2ylT6+3ZDNaZpk/VfS0XZM4I/eQUYZiTlRRRK
-	 yvjwHW0mvnZt5zYVVxFRrc9/n1vpAWgoVH9/xlYtt/X15U+JmKFU/0SdFGBDLqCFW4
-	 U0HLMD2jh/dyow4VbjuBldEb//DBjUJBBaxHwk6zpmnywawOFrdVekRR3wqK5fFVwv
-	 cA1IYBuMGhKADBtaCzPZHHS0ODiMFQ7+kR55SsXEArYCLZFLFJ6XvDHl04Mc/0xqeX
-	 Tuf+DVP1nsM2A==
-Received: from kr1-hmac-real-6 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 2NnzknP1QwW3zOueNX7z9w
-  for <linux-kernel@vger.kernel.org>;
-  Thu, 10 Dec 2026 08:08:09 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796890089; bh=lSz29iD8eCk6Aun3Jel+en0UqykNxEf25dpE/AL/G/0=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=fdYeu2GkkDDFXRYvXvyc7Pkh14AmER0ZaplaIR6qq5JK4mN1ijerntWYuU/teAL8T
-	 iuqrWKqy4EBCCR7zmkGQlLbHZauTjl3Hbu1okG+/9FGpHSP64se+TEJ6vqvTMqfVct
-	 oE+oB8q6DZ+WNqkrFF6B1QECQCTbKdPY04BGUK0/VVOefLBp2yAgMhWRczSQWaawx1
-	 KofkrmaQ3qZah8gpiHzixtZ8wyW7X+oqke9C4dS9Z+pJ2d9zDWcfISdG9UuUGBcIJD
-	 5JwSeviYda1pHYsye1HAyWSPYR4PGbILGSCEN52EKoAI53gB4yoEpafL6aEaucb19q
-	 eUzAkF4z6w6Cw==
-X-Session-ID: sRWSZBg6Q1+KTeLwuSyHpQ
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: urn9aAMlFqJZ+HmlaAMX+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id sRWSZBg6Q1+KTeLwuSyHpQ
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 10 Dec 2026 08:08:09 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>
-Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] hfsplus: validate attribute key name length on every read path
-Date: Thu, 10 Dec 2026 17:08:07 +0900
-Message-ID: <f84e8533416f239b734891febcbbe32dccef3268.1796890047.git.kyuwon.cho@skku.edu>
-In-Reply-To: <cover.1796890047.git.kyuwon.cho@skku.edu>
-References: <cover.1796890047.git.kyuwon.cho@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM/WzjgI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796701F00A10;
+	Thu, 10 Dec 2026 08:08:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890094;
+	bh=+Gg/k0k1YEWLpt25tGqgR0TYqsjmTjWDkkbVj2MpSwE=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=RM/WzjgI4ryaccc4zhz0JgXHYrvo+SlzVokUSstOhQ8dQ/eAQsyW9eTJOnqErE4xU
+	 9l8IF3Zdb/+Pbc9R21zlgSShPFRJYZIdEcwDw3RAZkeiX4cIpT7aeuKuBmomGNzxqV
+	 XDE7ik3PRKdk2VE1T7oot5agHEZMQjxr4JWFx4p/IdmzIZfPfdOzLxeKW2UbZ0oaV5
+	 y1GASGv7x9UNZBBgav6Wp+P9UiDv3EAhyu1puyk7/ZyDg1x4DTuuTPwcJod5M1W8vJ
+	 aOoe9Bg7sUBJTHA7rXwg9mQ3KYZa6/Z0QtVylLKYZGqzVqgwMAQDkYOiItAG/lqgka
+	 5oDcFVaZIs2aQ==
+Message-ID: <06e0d2ca-0c0e-4f06-afa0-cc2c93c26507@kernel.org>
+Date: Thu, 10 Dec 2026 16:08:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,360 +51,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org,
+ "linux-f2fs-devel@lists.sourceforge.net"
+ <linux-f2fs-devel@lists.sourceforge.net>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Jinyoung Choi <j-young.choi@samsung.com>
+Subject: Re: [PATCH] f2fs: fix to keep m_last_pblk across direct write
+ mappings
+To: keosung.park@samsung.com, "jaegeuk@kernel.org" <jaegeuk@kernel.org>
+References: <CGME20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
+ <20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Attribute keys carry an outer key length and an embedded Unicode name
-length. hfsplus_attr_bin_cmp_key() trusts the embedded length, so an
-inconsistent key can make it read beyond the key buffer.
+On 10/26/26 12:35, Keoseong Park wrote:
+> Since commit f0a7adfedcc8 ("f2fs: don't break allocation when crossing
+> contiguous sections"), a direct write in LFS mode that allocates a
+> block which is not contiguous with the current mapping ends the mapping
+> and remembers the block in m_last_pblk, so that the next mapping starts
+> with it instead of allocating again.
+> 
+> The value is carried over in iomap->private, but iomap clears the iomap
+> between two mappings, so the next call never sees it. It allocates a
+> second block and the first one is left unwritten in the log.
+> 
+> Keep the value in the private data of the iterator instead, which
+> lives as long as the write.
+> 
+> alloc_mode=reuse below is only used to get a non-contiguous section
+> with a single writer on a fresh filesystem. Concurrent direct writers
+> lose blocks the same way with any alloc_mode.
+> 
+> Testcase:
+> - mkfs.f2fs -f /dev/vda
+> - mount -o mode=lfs,alloc_mode=reuse /dev/vda /mnt/f2fs
+> - for i in 0 1 2 3 4 5 6 7 8 9; do
+>       dd if=/dev/zero of=/mnt/f2fs/k$i bs=2M count=1 conv=fsync; done
+> - rm /mnt/f2fs/k1 /mnt/f2fs/k3 /mnt/f2fs/k5 /mnt/f2fs/k7; sync
+> - echo 1 > /sys/kernel/tracing/events/f2fs/f2fs_map_blocks/enable
+> - dd if=/dev/zero of=/mnt/f2fs/dio bs=8M count=1 oflag=direct; sync
+> - cat /sys/kernel/tracing/trace
+> - cat /sys/fs/f2fs/vda/dirty_segments
+> 
+> Before, the f2fs_map_blocks trace events of the direct write show that
+> the first block of each section it moves on to is lost, and
+> dirty_segments reads 3:
+>   file offset = 512,  start blkaddr = 0x1c01, len = 0x1ff
+>   file offset = 1023, start blkaddr = 0x2001, len = 0x1ff
+>   file offset = 1534, start blkaddr = 0x2401, len = 0x1ff
+> 
+> After, no block is lost and dirty_segments reads 0:
+>   file offset = 512,  start blkaddr = 0x1c00, len = 0x200
+>   file offset = 1024, start blkaddr = 0x2000, len = 0x200
+>   file offset = 1536, start blkaddr = 0x2400, len = 0x200
+> 
+> Fixes: f0a7adfedcc8 ("f2fs: don't break allocation when crossing contiguous sections")
+> Signed-off-by: Keoseong Park <keosung.park@samsung.com>
+> ---
+>  fs/f2fs/data.c | 14 +++++++++-----
+>  fs/f2fs/f2fs.h |  5 +++++
+>  fs/f2fs/file.c |  6 ++++--
+>  3 files changed, 18 insertions(+), 7 deletions(-)
+> 
+> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+> index 6d4ba5e7790..5c32a77f2d0 100644
+> --- a/fs/f2fs/data.c
+> +++ b/fs/f2fs/data.c
+> @@ -4756,18 +4756,22 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+>  {
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+>  	struct f2fs_map_blocks map = { NULL, };
+> +	struct f2fs_dio_write *dio_write = NULL;
+>  	pgoff_t next_pgofs = 0;
+>  	int err;
 
-Have hfs_brec_keylen() check a key by the tree it belongs to: an
-attribute key must fit in its record and have exactly the size its name
-length gives; catalog and extents keys keep the existing checks. Build
-hfs_bnode_read_key() on hfs_brec_keylen(), pass it the record index and
-make it return -EIO for an invalid key. Return that error from
-hfs_brec_insert() and hfs_brec_update_parent(), releasing the nodes
-they hold, so that an invalid key is not turned into a B-tree update
-with a zeroed key.
+	unsigned int dio_write = (IOMAP_WRITE | IOMAP_DIRECT);
 
-hfs_brec_insert() reads the old first key of a node only to find the
-node's entry in its parent. Do that only for a node that has a parent:
-the root has no parent entry, and after the first insert into an empty
-tree there is no old first key to read.
+>  
+> +	if (flags & IOMAP_WRITE)
 
-Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by records in attributes tree")
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
- fs/hfsplus/bnode.c      |  30 ++++----
- fs/hfsplus/brec.c       | 163 ++++++++++++++++++++++++++++++----------
- fs/hfsplus/hfsplus_fs.h |   4 +-
- 3 files changed, 138 insertions(+), 59 deletions(-)
+	if ((flags & dio_write) == dio_write)
 
-diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
-index d91714e97b9b..21e0a5720410 100644
---- a/fs/hfsplus/bnode.c
-+++ b/fs/hfsplus/bnode.c
-@@ -71,27 +71,25 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
- 	return data;
- }
- 
--void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
--			u32 key_capacity)
-+int hfs_bnode_read_key(struct hfs_bnode *node, void *key, u16 rec,
-+		       u32 key_capacity)
- {
--	struct hfs_btree *tree;
--	u32 key_len;
-+	u16 key_len, off;
- 
--	tree = node->tree;
--	if (node->type == HFS_NODE_LEAF ||
--	    tree->attributes & HFS_TREE_VARIDXKEYS ||
--	    node->tree->cnid == HFSPLUS_ATTR_CNID)
--		key_len = hfs_bnode_read_u16(node, off) + 2;
--	else
--		key_len = tree->max_key_len + 2;
--
--	if (key_len > key_capacity || key_len < 1) {
--		memset(key, 0, key_capacity);
--		pr_err("hfsplus: Invalid key length: %u\n", key_len);
--		return;
-+	key_len = hfs_brec_keylen(node, rec);
-+	if (hfs_brec_len_invalid(node, key_len)) {
-+		pr_err("invalid key in node %u record %u\n", node->this, rec);
-+		return -EIO;
-+	}
-+	if (key_len > key_capacity) {
-+		pr_err("key length %u exceeds key buffer size %u\n",
-+		       key_len, key_capacity);
-+		return -EIO;
- 	}
- 
-+	hfs_brec_lenoff(node, rec, &off);
- 	hfs_bnode_read(node, key, off, key_len);
-+	return 0;
- }
- 
- void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len)
-diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-index a6d890a6399e..226bcb4677d2 100644
---- a/fs/hfsplus/brec.c
-+++ b/fs/hfsplus/brec.c
-@@ -18,6 +18,65 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd);
- static int hfs_brec_update_parent(struct hfs_find_data *fd);
- static int hfs_btree_inc_height(struct hfs_btree *);
- 
-+/*
-+ * Size of an attribute key, including its key_len field, whose name is
-+ * name_len characters long
-+ */
-+static u16 hfsplus_attr_key_size(u16 name_len)
-+{
-+	return offsetof(struct hfsplus_attr_key, key_name.unicode) +
-+	       name_len * sizeof(hfsplus_unichr);
-+}
-+
-+static u16 hfsplus_attr_keylen(struct hfs_bnode *node, u16 rec, u16 off,
-+			       u16 rec_len)
-+{
-+	u16 key_len, name_len;
-+
-+	if (rec_len < hfsplus_attr_key_size(0)) {
-+		pr_err("attribute record length %u too short in node %u record %u\n",
-+		       rec_len, node->this, rec);
-+		return U16_MAX;
-+	}
-+
-+	key_len = hfs_bnode_read_u16(node, off) + 2;
-+	if (key_len > rec_len) {
-+		pr_err("attribute key length %u exceeds record length %u in node %u record %u\n",
-+		       key_len, rec_len, node->this, rec);
-+		return U16_MAX;
-+	}
-+
-+	name_len = hfs_bnode_read_u16(node, off +
-+			offsetof(struct hfsplus_attr_key, key_name.length));
-+	if (name_len > HFSPLUS_ATTR_MAX_STRLEN ||
-+	    key_len != hfsplus_attr_key_size(name_len)) {
-+		pr_err("attribute name length %u does not match key length %u in node %u record %u\n",
-+		       name_len, key_len, node->this, rec);
-+		return U16_MAX;
-+	}
-+
-+	return key_len;
-+}
-+
-+/* Catalog and extents keys */
-+static u16 hfs_brec_default_keylen(struct hfs_bnode *node, u16 off)
-+{
-+	struct hfs_btree *tree = node->tree;
-+	u16 key_len;
-+
-+	if (node->type == HFS_NODE_INDEX &&
-+	    !(tree->attributes & HFS_TREE_VARIDXKEYS))
-+		return tree->max_key_len + 2;
-+
-+	key_len = hfs_bnode_read_u16(node, off) + 2;
-+	if (key_len > tree->max_key_len + 2) {
-+		pr_err("keylen %d too large\n", key_len);
-+		return U16_MAX;
-+	}
-+
-+	return key_len;
-+}
-+
- /* Get the length and offset of the given record in the given node */
- u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off)
- {
-@@ -44,30 +103,21 @@ u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off)
- /* Get the length of the key from a keyed record */
- u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
- {
--	u16 retval, recoff, len;
-+	u16 len, off;
- 
- 	if (node->type != HFS_NODE_INDEX && node->type != HFS_NODE_LEAF)
- 		return 0;
--	if (hfs_brec_record_invalid(node, rec))
-+
-+	len = hfs_brec_lenoff(node, rec, &off);
-+	if (hfs_brec_len_invalid(node, len))
- 		return U16_MAX;
- 
--	if ((node->type == HFS_NODE_INDEX) &&
--	   !(node->tree->attributes & HFS_TREE_VARIDXKEYS) &&
--	   (node->tree->cnid != HFSPLUS_ATTR_CNID)) {
--		retval = node->tree->max_key_len + 2;
--	} else {
--		len = hfs_brec_lenoff(node, rec, &recoff);
--		if (hfs_brec_len_invalid(node, len))
--			return len;
--
--		retval = hfs_bnode_read_u16(node, recoff) + 2;
--		if (retval > node->tree->max_key_len + 2) {
--			pr_err("keylen %d too large\n",
--				retval);
--			retval = U16_MAX;
--		}
-+	switch (node->tree->cnid) {
-+	case HFSPLUS_ATTR_CNID:
-+		return hfsplus_attr_keylen(node, rec, off, len);
-+	default:
-+		return hfs_brec_default_keylen(node, off);
- 	}
--	return retval;
- }
- 
- int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
-@@ -78,6 +128,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 	int data_off, end_off;
- 	int idx_rec_off, data_rec_off, end_rec_off;
- 	__be32 cnid;
-+	int res;
- 
- 	tree = fd->tree;
- 	if (!fd->bnode) {
-@@ -147,10 +198,14 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 	 * update parent key if we inserted a key
- 	 * at the start of the node and it is not the new node
- 	 */
--	if (!rec && new_node != node) {
--		hfs_bnode_read_key(node, fd->search_key, data_off + size,
--				   fd->key_capacity);
--		hfs_brec_update_parent(fd);
-+	if (!rec && new_node != node && node->parent) {
-+		res = hfs_bnode_read_key(node, fd->search_key, 1,
-+					 fd->key_capacity);
-+		if (res)
-+			goto out_put_new;
-+		res = hfs_brec_update_parent(fd);
-+		if (res)
-+			goto out_put_new;
- 	}
- 
- 	if (new_node) {
-@@ -162,8 +217,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 		}
- 		parent = hfs_bnode_find(tree, new_node->parent);
- 		if (IS_ERR(parent)) {
--			hfs_bnode_put(new_node);
--			return PTR_ERR(parent);
-+			res = PTR_ERR(parent);
-+			goto out_put_new;
- 		}
- 		hfs_bnode_put(fd->bnode);
- 		fd->bnode = parent;
-@@ -174,8 +229,10 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 		entry_len = sizeof(cnid);
- 
- 		/* get index key */
--		hfs_bnode_read_key(new_node, fd->search_key,
--				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
-+		res = hfs_bnode_read_key(new_node, fd->search_key, 0,
-+					 fd->key_capacity);
-+		if (res)
-+			goto out_put_new;
- 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
- 
- 		hfs_bnode_put(new_node);
-@@ -193,6 +250,10 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
- 	}
- 
- 	return 0;
-+
-+out_put_new:
-+	hfs_bnode_put(new_node);
-+	return res;
- }
- 
- int hfs_brec_remove(struct hfs_find_data *fd)
-@@ -404,13 +465,17 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- 
- again:
- 	parent = hfs_bnode_find(tree, node->parent);
--	if (IS_ERR(parent))
--		return PTR_ERR(parent);
-+	if (IS_ERR(parent)) {
-+		res = PTR_ERR(parent);
-+		goto out_err;
-+	}
- 	res = __hfs_brec_find(parent, fd, hfs_find_rec_by_key);
- 	if (res && res != -ENOENT)
--		return res;
--	if (fd->record < 0)
--		return -ENOENT;
-+		goto out_put_parent;
-+	if (fd->record < 0) {
-+		res = -ENOENT;
-+		goto out_put_parent;
-+	}
- 	hfs_bnode_dump(parent);
- 	rec = fd->record;
- 
-@@ -436,8 +501,10 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- 			hfs_dbg("splitting index node\n");
- 			fd->bnode = parent;
- 			new_node = hfs_bnode_split(fd);
--			if (IS_ERR(new_node))
--				return PTR_ERR(new_node);
-+			if (IS_ERR(new_node)) {
-+				res = PTR_ERR(new_node);
-+				goto out_put_parent;
-+			}
- 			parent = fd->bnode;
- 			rec = fd->record;
- 			rec_off = tree->node_size - (rec + 2) * 2;
-@@ -476,16 +543,19 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- 		if (IS_ERR(fd->bnode)) {
- 			res = PTR_ERR(fd->bnode);
- 			hfs_bnode_put(new_node);
--			fd->bnode = node;
--			return res;
-+			goto out_err;
- 		}
- 		/* create index key and entry */
--		hfs_bnode_read_key(new_node, fd->search_key,
--				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
-+		res = hfs_bnode_read_key(new_node, fd->search_key, 0,
-+					 fd->key_capacity);
-+		if (res)
-+			goto out_put_new;
- 		cnid = cpu_to_be32(new_node->this);
- 
- 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
--		hfs_brec_insert(fd, &cnid, sizeof(cnid));
-+		res = hfs_brec_insert(fd, &cnid, sizeof(cnid));
-+		if (res)
-+			goto out_put_new;
- 		hfs_bnode_put(fd->bnode);
- 		hfs_bnode_put(new_node);
- 
-@@ -493,9 +563,10 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- 			if (new_node == node)
- 				goto out;
- 			/* restore search_key */
--			hfs_bnode_read_key(node, fd->search_key,
--					   HFS_BNODE_FIRST_REC_OFF,
--					   fd->key_capacity);
-+			res = hfs_bnode_read_key(node, fd->search_key, 0,
-+						 fd->key_capacity);
-+			if (res)
-+				goto out_err;
- 		}
- 		new_node = NULL;
- 	}
-@@ -505,6 +576,16 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
- out:
- 	fd->bnode = node;
- 	return 0;
-+
-+out_put_new:
-+	hfs_bnode_put(fd->bnode);
-+	hfs_bnode_put(new_node);
-+	goto out_err;
-+out_put_parent:
-+	hfs_bnode_put(parent);
-+out_err:
-+	fd->bnode = node;
-+	return res;
- }
- 
- static int hfs_btree_inc_height(struct hfs_btree *tree)
-diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-index 43062f056f8c..8beaef1e7025 100644
---- a/fs/hfsplus/hfsplus_fs.h
-+++ b/fs/hfsplus/hfsplus_fs.h
-@@ -405,8 +405,8 @@ void hfs_bmap_free(struct hfs_bnode *node);
- void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32 off, u32 len);
- u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
- u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
--void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
--			u32 key_capacity);
-+int hfs_bnode_read_key(struct hfs_bnode *node, void *key, u16 rec,
-+		       u32 key_capacity);
- void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len);
- void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data);
- void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len);
--- 
-2.43.0
+It's minor now, since f2fs_iomap_ops is only used by dio path, let's just use it
+as a potential guard for later widely use of f2fs_iomap_ops.
+
+
+> +		dio_write = container_of(iomap, struct iomap_iter, iomap)->private;
+> +
+>  	map.m_lblk = F2FS_BYTES_TO_BLK(sbi, offset);
+>  	map.m_len = F2FS_BYTES_TO_BLK(sbi, offset + length - 1) -
+>  							map.m_lblk + 1;
+>  	map.m_next_pgofs = &next_pgofs;
+>  	map.m_seg_type = f2fs_rw_hint_to_seg_type(F2FS_I_SB(inode),
+>  						inode->i_write_hint);
+> -	if (flags & IOMAP_WRITE && iomap->private) {
+> -		map.m_last_pblk = (unsigned long)iomap->private;
+> -		iomap->private = NULL;
+> +	if (dio_write) {
+> +		map.m_last_pblk = dio_write->last_pblk;
+> +		dio_write->last_pblk = NULL_ADDR;
+>  	}
+>  
+>  	/*
+> @@ -4808,8 +4812,8 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+>  		iomap->bdev = map.m_bdev;
+>  		iomap->addr = F2FS_BLK_TO_BYTES(sbi, map.m_pblk);
+>  
+> -		if (flags & IOMAP_WRITE && map.m_last_pblk)
+> -			iomap->private = (void *)map.m_last_pblk;
+> +		if (dio_write)
+> +			dio_write->last_pblk = map.m_last_pblk;
+
+It needs to update type of map.m_last_pblk from unsigned long to block_t?
+
+Thanks,
+
+>  	} else {
+>  		if (flags & IOMAP_WRITE)
+>  			return -ENOTBLK;
+> diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+> index 089a62c054e..2a11b14f473 100644
+> --- a/fs/f2fs/f2fs.h
+> +++ b/fs/f2fs/f2fs.h
+> @@ -829,6 +829,11 @@ struct extent_tree_info {
+>  #define F2FS_MAP_FLAGS		(F2FS_MAP_NEW | F2FS_MAP_MAPPED |\
+>  				F2FS_MAP_DELALLOC)
+>  
+> +struct f2fs_dio_write {
+> +	struct kiocb *iocb;
+> +	block_t last_pblk;	/* block allocated ahead for the next mapping */
+> +};
+> +
+>  struct f2fs_map_blocks {
+>  	struct block_device *m_bdev;	/* for multi-device dio */
+>  	block_t m_pblk;
+> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+> index ef4d218e694..86bd1692011 100644
+> --- a/fs/f2fs/file.c
+> +++ b/fs/f2fs/file.c
+> @@ -5488,7 +5488,8 @@ static void f2fs_dio_write_submit_io(const struct iomap_iter *iter,
+>  {
+>  	struct inode *inode = iter->inode;
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+> -	struct kiocb *iocb = iter->private;
+> +	struct f2fs_dio_write *dio_write = iter->private;
+> +	struct kiocb *iocb = dio_write->iocb;
+>  	enum log_type type = f2fs_rw_hint_to_seg_type(sbi, inode->i_write_hint);
+>  	enum temp_type temp = f2fs_get_segment_temp(sbi, type);
+>  
+> @@ -5526,6 +5527,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+>  	struct f2fs_inode_info *fi = F2FS_I(inode);
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+>  	const bool do_opu = f2fs_lfs_mode(sbi);
+> +	struct f2fs_dio_write dio_write = { .iocb = iocb };
+>  	const loff_t pos = iocb->ki_pos;
+>  	const ssize_t count = iov_iter_count(from);
+>  	unsigned int dio_flags;
+> @@ -5576,7 +5578,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+>  	if (pos + count > inode->i_size)
+>  		dio_flags |= IOMAP_DIO_FORCE_WAIT;
+>  	dio = __iomap_dio_rw(iocb, from, &f2fs_iomap_ops,
+> -			     &f2fs_iomap_dio_write_ops, dio_flags, iocb, 0);
+> +			     &f2fs_iomap_dio_write_ops, dio_flags, &dio_write, 0);
+>  	if (IS_ERR_OR_NULL(dio)) {
+>  		ret = PTR_ERR_OR_ZERO(dio);
+>  		if (ret == -ENOTBLK)
 
