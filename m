@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889124;
-	b=gXoTP7C6yBXKP8h8wJKgrlbZx10su8RszuiJcENRkGWk8oHLDKCCFUr2hlKktOzE5Cyi
-	 gv34lX2qE95leIFME85kulgCSKKNxyOzJSjGiFq19ElsTnCilTmTgCQqo7U2V0FHs5489
-	 7vFEfF5hrD3dxdqGhetT12ODyi0IiZZJAjJP5HBMer+71ZnuYoBXhZvmUoaNZOgE0gEmW
-	 Rub81EelO2Jz2yS3fT57Ncmgb3tfFeeqGhEdOsFfxHn9cwKDK3sKsT7KnYs4WCpv9Yzbs
-	 OS+CXAPsCRIla4bhYkxCQgeB+25z3LMCzy4Iu9j4EkiqKGGbsM2Sxyx4PdddSvruLZA==
+	t=1796889129;
+	b=Zkm52Gbx7dOW1LZWfoBTqE+tVYyAi44EtfPSCj7xQqJDk8KUh0YUCTejwMcrDwKCT/4P
+	 GwTpJ5xAAFvmKEyBlVyOSDT48Jjxhr0+6ESZ8TdsiZVzXc6ZyGU4QI5h/9ns3YugddfxR
+	 HGhI99ZOQQM2IUVTPRrMtzN2ZqcGOlK+q/aCjBhUVhTTd12AwxAYi86m9K1B//F60XqBB
+	 DJu6+yFfXxkEBi0Uh+OHrOWv8M+CAv9nT5V4QHGYpdIW9GbMuFmgYDNhPrvMrxzC2GexW
+	 P+ZPVh/gP8WTUHTSvalmFgnmTHbl9imOEM3ielFW4Uyyu2Xy9BwcGS3z3ybFoqj05JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889124;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=qNo4e9dVsFAr5lF0mYsUU++/DpMWbBGQt7xs0GEvxIs=;
-	b=L1BNkzUWoN0odMLHEcnkUrlGBhS7OOfjjgX8ZcO5zcewF2NY12vWt3dmMz1Kbb3mZVq3
-	 cxj24vjg2Url8Bvf9Alr1LcNbYBUIQ8aya/B79viYP/jpILlFlxsCrX11HV/TN/New9tK
-	 Ig8RIV8ngVaOCX3yxmCxF92xZt7GUseI1TIAfAhq7xKGjXhJXrKs5G0noVZF0qiXT1eL1
-	 uSrp5ZPBSyLa8AlKZv9egnhSICjPCVUhEPhpu/Iipl/sld820MA9iDx9FacjvsRy/AZLr
-	 r8Zsxb5/phoQzkbYz5oq3uh8UFPor254ExpjnHXnyLTBYP437yZSleFY19rvlrdUMJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0BRUnvdj/UGPgfMu8oIAvMZD4MmXAi7iNw/9XphMKuE=;
+	b=WEgzrMrkBGvjkQbPikI2KiYbh7fYqXsv5+mhV/NTquxfa/SLX2dK8lrgpPBT6W1yijJk
+	 XwW8SO+VXLPXqMKQaLufAy3y2H8OxfRPI85bTWxYj/fpxrvS3gH/FTin1nHq9GsXoV9ko
+	 6LJTMsXFUz0T1M2+NEf+InhcEVtBgtaH7KVoxNsAOoltlKMq2eUljn5/zkIQtL6AL79oW
+	 nzNdrPqb1FFOXxy33soaUM3g5v40paEqa8PBIuj9JsGhQnRP6SH1Y9d6K3d2yFSp5ORQr
+	 /GS9GaDt6JincPK8+PA7/uI7bywcOvIiMiDzGNCkhpoSUYaBP+Fx+I4YscNIr2AshJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=T0xrs0VY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ixOfp7Mc;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yoyc3nHj;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC465606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC465606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E409B606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E409B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=T0xrs0VY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ixOfp7Mc
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 3287B7A028A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:52:03 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 02:52:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796889120;
-	 x=1796975520; bh=qNo4e9dVsFAr5lF0mYsUU++/DpMWbBGQt7xs0GEvxIs=; b=
-	T0xrs0VYja1jlrizNyH9ADiLe6PswIiQD1qEZjDilXuYoh+Sga2mVqKaxTINGCRn
-	GGf0Bga2jXHpS8t2/g31eXA8NoeagAyDd7WStdLfJiMAP2SRUzMHyOcdXvGegd8k
-	uA2aOM0MS/ZPXieqrBRwx/1voftTz5rjAJxeOmo1bsKiPigJCGb79/i+Rb2eUd0h
-	9UTgDnlgEiGkAL4iF/so0LhGhzzcIq9caKtOCwO4EQpHPvZL1rPsBwPOsQhyGZMA
-	f0fHs4DJS0e7zA1T+yGPxZQEs8srNQcdfly1G26PHTaKEFxBuMi30PupiaEDH0Yf
-	u9nhZ7sMlAGTi+P6f9C0XQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796889120; x=
-	1796975520; bh=qNo4e9dVsFAr5lF0mYsUU++/DpMWbBGQt7xs0GEvxIs=; b=i
-	xOfp7Mcq6y4oEEXulm6giTHt9OYqVZmp94KSMr7a5Py1mkfdGBrgLY3ZMBLnSmoW
-	RheH5Hrdg23MszFIEVhyKMtKubIgzZ8jnVPIcj8ZV3ZBWM/EUEeEueieeUEZxdCs
-	WmIKAmho0f6BizrAkMtND+RuvMof0ubWpQpUR2GIFI+wjkq8WkgSO5ZraiP0uyv/
-	KHJTCyRzZ2DZeQStZZCESuDbKeDv7xI4TS7/5y3mGxnXCiqtFSfHXd1pd6HBU1wC
-	XpCLA53e/Fm7du9Ibegrx3xPVH+qXUal+I2AbBEykWIH9oI0AxCVQQbl8FYTNZXt
-	S5ATxLh0tSXjD8hY5hNUA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796889120; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:UB5kU+Zd0F9Dk8ptGq5RtTeIavNY5Hlhc6DTHw0+ikrEwOW
-	Bhtx/unbbX6/qiUNpw8XdyXaD5Pw9mEGRFVY4NSaBPB4UZLTJtEEE0EUY70jpIDU
-	oXAv70vm6fgdx1VARDTE2GT7/6NXHMAOa5yp40fL4BiopCeRXyFLZfjbJ3Gs0o0C
-	QY/Jq60GMX2NoLZ3+jUZnZX8Oa20cdHkiw3AFeuYvw94K+WKssENyzOVGMNEsR7x
-	9CUEtg3MGGzgnQYN9nUmPjDFCmTpCvYkPCMKo0L02snSmF3XraGa32VAoJ3CHp5C
-	3F34RTiUMI57czZY3JQfqsGIo/zk18Drs0aB6AA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:2Vjoljxye4bC5frCvrjkOGL00y/LPa11rPqu/lJPlCA=:faVLUkB9zkuzO5ePQz76RDs9Lj/PQ1aG1L5spYHj6bw=;
-X-ME-Sender: <xms:Hloaa8cPnDZum5z1PFo0CUemQMhC28lmA3Nk6PMmQjRvCrHSllWEQQ>
-    <xme:Hloaa5BVom9imo4Jqlaoippj7HmDg4rLzJG3enAZuEaCdouqH6BN8FPpmKvMn_vC0
-    cwKCnRCNC1dfpdXj1ax7yEztd7mmRF2NcDvytApZibyf6ctcRmC5dm3>
-X-ME-Proxy-Cause: dmFkZTFZeYHui5qXuduSRX5zJGqGFHGVNfNk9RL8+oVgpoQoLnchwRgQVEKWHFkI5Md7W9
-    IZzJabw9sbMw1TrRUCFG/se1+c5NYI66zcjpcvTxZCqKbMAKJCzV50zGaW1CkJ71XCycwC
-    kWhII7KwSAGamLl/Cl7OP3iQtv/42/0XdGQiPd3kam6kh0elkaXAkPZcALxLgyET+pCJNu
-    /M22FiltshJ9gzGLICP+asAFKEYsSU3GxnyxHaT/iFWSGtnfGaR1PRZ6T63ebLGZMdQaWx
-    zLsbYtX0AlvNZHm6lbOD1JOj+k13RK7Yex0Ozup4GPElogeePUNHhD9RzO3MiYYT2wKuQV
-    QD2JxnJMJR7Jw7v4txdaOVBE7M1x9y+ZwVQcD01H4ASgUxRt42k1YNds3t9C8H5cIZgVA2
-    HB4MHxrSwDYbGlYC7YPqLfDeVSITDcUbrl7ghYNUuUtBny8ETXUjrxZveKyXHkDUU5xd1Y
-    comqPzmmff46+ISCJ1liXJnuxrejtQwjB3/PIZPx8YoRnHY5RArdif5hU3SI5e/nEPsvD1
-    eIw506S7Z1bH7VP6RWI6XLuwFzLaBiJ8Ch8nLqTvn/UhqsKyMNFQpzhgE2qH5jRXMr5nAA
-    basUAFJ2yhJC4QWlMMTJ99HdDUq0ktLWc7Zb0LZZUICoCfKzIceYyXB997Qw
-X-ME-Proxy: <xmx:H1oaayDdRiCXJ0wPb8SAsdk1YDtgmIf_xZmfjyp9rdrm0G2LiFaMCA>
-    <xmx:H1oaa-zqJAFWxkxB_QfJjtAo-3fl_JxsO7tOjKTmhzY4wzbqnaz2WA>
-    <xmx:H1oaa33qm8xgTEqbvwxSDluUD-vV_-PTMx-R-uaK-6q3cs-NhF7ekg>
-    <xmx:H1oaa2yT-lKPu7ZWgIhqtnA3EsoOQVU6GgRgQkmj3BdLa-XanP0nZA>
-    <xmx:IFoaa-83fnLfhNusxDHSI--Khj92VRUYIw_9oEUO3xehXCiLO44dk5XU>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 31F5132A009E; Thu, 10 Dec 2026 02:51:58 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yoyc3nHj
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b335eeb340so3618837b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 23:52:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796889127; x=1797493927; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0BRUnvdj/UGPgfMu8oIAvMZD4MmXAi7iNw/9XphMKuE=;
+        b=yoyc3nHj1MM3cFdZVclVq+RX9o779JCNd0zJRvpfV5G/rmemAe/MYx4lJtLz12ZYCQ
+         nfVXcWziowvScmO8i1e9bi+MEt3ANVFPskZjKIypuDtyLHnkCujao4oWQHpC81XI9iGD
+         aqQMGZtGqDCMdRN7B7wFq4GCXTzLoPISsBa8IE502IDFv9cQZWgBUexsS61BOhahpjMK
+         PF/SPcvxn1Q1CaJB2fJC2WqzuzO3FMko/aFlpQ7yK+lZmesOJPuuiXlZWz/DrtxJXwUR
+         1ZIQ9JrWFV2gA1Xd+8rRrJ+HDT33HaTAbFT6rKSvsQ9l7OT9+4E9joJMbn+zIvPKzhCh
+         7pww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796889127; x=1797493927;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0BRUnvdj/UGPgfMu8oIAvMZD4MmXAi7iNw/9XphMKuE=;
+        b=U8tIacLry2YbcMljBvSQz51NEjkw8CBILxPycGlYWZwVW71PoT/AZG4fTht+btRyvc
+         lzHrfvsaMtmKqJeXdh39VLMnaZbpfmUhyyShze5VbZnqeGxsd+CGIEiubtzHAialTNFc
+         0c+OxsevD7pJbH58RhnF/ALKCiLlKwXc+Wxwfvu8UqiS9T1ferjvQrMYQ1OVImSRr/3I
+         6mzXmmJ+q+ttEd7s0356b6B14TKTA4NwCUvFW/Lx9ox8Qqya8gUw9/IATiaGw1eZtc/L
+         6G9GLdMOFrLr5RSy/5YIu7812s7fKh8mfMM28KAeRTXF7i2cbsRu/f3DR4AWGJQVGFt8
+         /75g==
+X-Forwarded-Encrypted: i=1; AL+hErHCkXcCFun7x/ZEe7wbkOI6H14zDdzcRT14y3JMZN5Q5T90ZwbOIYGVjcnSZHz7P42op/0kTCuWHfXMRWA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hcJ9U3Sq/2xMBAq2JUgQsFqwNCzVjAHViIfJmyUW02ORvcAb5
+	mnKaPkkMuwA0yOfh8oRsCcA9WJmXydQPI2tzbv3br2rvwuXpxwjlekHP5hro63J/f4E=
+X-Gm-Gg: AZFdTZcOAkIgD5srEZeYX5+mLsp26mwamFswOKXiCVKJMyPEGxD5dRY+3Xomvl5/zB2
+	xSfvUfIa+vVoDZYqqUb3HqlsNxgwDNGTS1YmHQrgi8cJ/glMOwRVNRD1IfO0MG5hxcakjKxmkpR
+	qOhvA7mRK0d/RauY6uzTNRn0zQGEr7EKCoBpcioJfd+7pDlOFKl8lF4F3IMbRd70rcfh3Qn/lMb
+	uMoKp4JyWxSIqgUssUrwNE5s1yGQ8gJtnXfY6hNaKzICvQzkZjZ3JDhqrAVL2JUpDG+1UsgNzxv
+	nmSWF5ixu9D9T35T6aZOg4BzMwCx5WtT+XabqbnnU4jfGkTox1XYg4TFkawn87ytfTmhgbLizVW
+	5xQI8CWkFsDIOmDJ/PAlz+0t9qg0RLfiO6KH2MA7rDhTbq5weBSSSZplksmwL7UsD7s1ovH0hOm
+	5FqC/gzawAZ8LFzruC1hVNNSK7ZUnpiDgXEPzabYj3M9p/gH+YKR/8xtygQNe9dlvibY4GojIjr
+	L4IdUAxaDsz0dUHzWn0ezi5frBMeF0kDUJq3rm+DMxQ9i3C0cYRJ5jm/7epWjMOzxyPMMqHhwEo
+	GVHCjXJgID4cxgbKceaoLH0Du29pzKzW2++WARhT/JxqPXwuUaD0nw==
+X-Received: by 2002:a05:690c:f8b:b0:8b4:e6b0:920b with SMTP id 00721157ae682-8b7358e4ff7mr23871117b3.6.1796889126954;
+        Wed, 09 Dec 2026 23:52:06 -0800 (PST)
+Received: from VPN-158-165.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364eb5fbsm21237717b3.6.2026.12.09.23.52.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 23:52:05 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Subject: [PATCH net v4] tcp_metrics: use SipHash to fix remote infoleak of client addresses
+Date: Thu, 10 Dec 2026 02:52:01 -0500
+Message-ID: <20261210075201.78370-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,44 +102,265 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3yZ6qw-Uj4g
-Date: Thu, 10 Dec 2026 08:51:26 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Eric Biggers" <ebiggers@kernel.org>,
- "Jason A . Donenfeld" <Jason@zx2c4.com>, "Theodore Ts'o" <tytso@mit.edu>,
- linux-kernel@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <46434f47-dcf9-4a14-bb30-2bb16c750f91@app.fastmail.com>
-In-Reply-To: <20261210074423.48917-1-ebiggers@kernel.org>
-References: <20261210074423.48917-1-ebiggers@kernel.org>
-Subject: Re: [PATCH] random: fix cpumask buffer overflow in try_to_generate_entropy()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026, at 08:44, Eric Biggers wrote:
-> In try_to_generate_entropy(), timer_cpus is allocated with
-> alloc_cpumask_var().  When CONFIG_CPUMASK_OFFSTACK is enabled, this
-> allocates cpumask_size() bytes.  If NR_CPUS > 4 * BITS_PER_LONG, that
-> is based on nr_cpu_ids rather than NR_CPUS, so it is smaller than
-> sizeof(struct cpumask) whenever
-> BITS_TO_LONGS(nr_cpu_ids) < BITS_TO_LONGS(NR_CPUS).
->
-> If no housekeeping timer CPUs are online, the fallback path does
-> '*timer_cpus = *cpu_online_mask', which copies sizeof(struct cpumask)
-> bytes and overflows the heap buffer.
->
-> (This is reachable only with nohz_full= or isolcpus=nohz, since
-> otherwise all online CPUs are housekeeping timer CPUs.  Even then, the
-> kernel normally keeps at least one housekeeping CPU online, so in
-> practice this is only reachable in edge cases where all online CPUs are
-> excluded from timer housekeeping while the CRNG is still uninitialized.)
->
-> Use cpumask_copy() instead.
->
-> Fixes: 5d49f1a5bd35 ("random: use offstack cpumask when necessary")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+The tcp_metrics bucket is derived from a fold of the peer address.
+For IPv4 the fold is ipv4_addr_hash(), which returns the address
+unchanged. For IPv6 it is ipv6_addr_hash(), which XORs the four
+32-bit words of the address. net_hash_mix() is only XORed in after
+that fold, so two addresses of either family with the same fold share
+a bucket in every netns.
 
-Thanks for the fix!
+A remote attacker with an IPv6 /64 can thus compute, without knowing
+net_hash_mix(), addresses that collide with a chosen IPv4 or IPv6 address:
 
-Acked-by: Arnd Bergmann <arnd@arndb.de>
+  w3 = w2 ^ p0 ^ p1 ^ target    /* p0, p1: prefix, w2: free */
+
+A bucket holds six entries and the seventh insert replaces the oldest.
+tcp_init_metrics() seeds the initial RTO from the cached RTT, so the
+attacker can tell whether an entry it planted was evicted.
+
+This primitive can observe whether two folds share a bucket. Each answer
+rules out values of net_hash_mix(), the only unknown, and since XOR and
+multiply is not a PRF a few hundred answers recover it. The attacker can
+then fill every bucket and observe evictions, each leaking 14 bits of
+the client's address. Intersecting multiple observations from 3-5 hosts
+recovers the full addresses.
+
+Remote net_hash_mix() recovery followed by remote bucket eviction
+observation was tested under different levels of legitimate traffic and
+with the attacker machine and victim server being in different
+continents:
+
+ legit      attacker    evictions         false or
+ conn/s     conn/s      detected          misclassified
+ -----      ------      ---------         -------------
+ 1          944         214 / 214         0
+ 10         927         2146 / 2165       0
+ 100        864         22356 / 23576     0
+ 999        1239        167213 / 286754   0
+ 2974       1412        118665 / 809618   0
+
+Note that while the attacker must send about 10 times as many
+connections to capture all evictions, these cause negligible load on the
+victim server. Observing connections made by a specific address does not
+need net_hash_mix() recovery and costs about 1 conn/s.
+
+Fix this by hashing the address with SipHash and a random key, as commit
+2ee66e948717 ("inetpeer: randomize RB-tree node comparison using SipHash")
+did for inet_peer. net_hash_mix() is fed into the SipHash input, as
+inet_ehashfn() feeds it into its seed, so each netns gets its own bucket
+map. hash_32() is kept to reduce the result to the table size.
+
+Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+---
+v4:
+    - update subject, shorten and reword changelog.
+v3: https://lore.kernel.org/all/20261120211711.75786-1-juanagusnicco@gmail.com/
+    - add testing numbers to changelog (Eric)
+    - fix patch formatting issues (Eric)
+    - feed net_hash_mix() into the SipHash input instead of XORing it
+      in afterwards to protect from potential local attacks (Sashiko)
+v2: https://lore.kernel.org/netdev/20261117041029.80543-1-juanagusnicco@gmail.com/
+    - use siphash_1u32() for IPv4, a4.vif is always zero in tcp_metrics
+      (Kuniyuki)
+    - call tcpm_addr_hash() once after the address family branches
+    - changelog: explain more clearly why net_hash_mix() and addresses
+      are recoverable
+v1: https://lore.kernel.org/netdev/20261112064624.15245-1-juanagusnicco@gmail.com/
+
+Reproducer: github.com/agusnicco/tcp-side-channel
+
+I was asked not to share reproducers in public. The one linked above is
+the same that was already on v3. I have a version that can push to 10k
+conn/s, is more effective, is invisible to HTTP level logs, and keeps
+the 0% false positive rate (flagging evictions that never happened or
+flagging evictions caused by itself as foreign). I can share that one on
+request.
+
+The patch was tested on a QEMU guest. Addresses built to share a
+fold no longer share a bucket, in either netns. Entries are still
+found when a peer reconnects and by "ip tcp_metrics show/delete".
+
+The patch cherry-picks cleanly to all stable branches.
+
+I discovered this bug during an LLM-based code review.
+
+ net/ipv4/tcp_metrics.c | 49 ++++++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
+
+diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
+index ae551546422f..fc976f61217d 100644
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -8,6 +8,7 @@
+ #include <linux/init.h>
+ #include <linux/tcp.h>
+ #include <linux/hash.h>
++#include <linux/siphash.h>
+ #include <linux/tcp_metrics.h>
+ #include <linux/vmalloc.h>
+ 
+@@ -95,6 +96,25 @@ static unsigned int		tcp_metrics_hash_log __read_mostly;
+ static DEFINE_SPINLOCK(tcp_metrics_lock);
+ static DEFINE_SEQLOCK(fastopen_seqlock);
+ 
++static siphash_aligned_key_t tcpm_hash_key __read_mostly;
++
++static u32 tcpm_addr_hash(const struct inetpeer_addr *a, const struct net *net)
++{
++	u32 mix = net_hash_mix(net);
++
++	net_get_random_once(&tcpm_hash_key, sizeof(tcpm_hash_key));
++
++	if (a->family == AF_INET)
++		return siphash_2u32((__force u32)a->a4.addr, mix,
++				    &tcpm_hash_key);
++
++	return siphash_3u64(((u64)(__force u32)a->a6.s6_addr32[1] << 32) |
++			    (__force u32)a->a6.s6_addr32[0],
++			    ((u64)(__force u32)a->a6.s6_addr32[3] << 32) |
++			    (__force u32)a->a6.s6_addr32[2],
++			    mix, &tcpm_hash_key);
++}
++
+ static void tcpm_suck_dst(struct tcp_metrics_block *tm,
+ 			  const struct dst_entry *dst,
+ 			  bool fastopen_clear)
+@@ -270,13 +290,11 @@ static struct tcp_metrics_block *__tcp_get_metrics_req(struct request_sock *req,
+ 	case AF_INET:
+ 		inetpeer_set_addr_v4(&saddr, inet_rsk(req)->ir_loc_addr);
+ 		inetpeer_set_addr_v4(&daddr, inet_rsk(req)->ir_rmt_addr);
+-		hash = ipv4_addr_hash(inet_rsk(req)->ir_rmt_addr);
+ 		break;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	case AF_INET6:
+ 		inetpeer_set_addr_v6(&saddr, &inet_rsk(req)->ir_v6_loc_addr);
+ 		inetpeer_set_addr_v6(&daddr, &inet_rsk(req)->ir_v6_rmt_addr);
+-		hash = ipv6_addr_hash(&inet_rsk(req)->ir_v6_rmt_addr);
+ 		break;
+ #endif
+ 	default:
+@@ -284,7 +302,7 @@ static struct tcp_metrics_block *__tcp_get_metrics_req(struct request_sock *req,
+ 	}
+ 
+ 	net = sock_net(req_to_sk(req));
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 
+ 	for (tm = rcu_dereference(tcp_metrics_hash[hash].chain); tm;
+@@ -310,18 +328,15 @@ static struct tcp_metrics_block *tcp_get_metrics(struct sock *sk,
+ 	if (sk->sk_family == AF_INET) {
+ 		inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
+ 		inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
+-		hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
+ 	}
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	else if (sk->sk_family == AF_INET6) {
+ 		if (ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
+ 			inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
+ 			inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
+-			hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
+ 		} else {
+ 			inetpeer_set_addr_v6(&saddr, &sk->sk_v6_rcv_saddr);
+ 			inetpeer_set_addr_v6(&daddr, &sk->sk_v6_daddr);
+-			hash = ipv6_addr_hash(&sk->sk_v6_daddr);
+ 		}
+ 	}
+ #endif
+@@ -329,7 +344,7 @@ static struct tcp_metrics_block *tcp_get_metrics(struct sock *sk,
+ 		return NULL;
+ 
+ 	net = sock_net(sk);
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 
+ 	tm = __tcp_get_metrics(&saddr, &daddr, net, hash);
+@@ -811,15 +826,13 @@ static int tcp_metrics_nl_dump(struct sk_buff *skb,
+ }
+ 
+ static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
+-			   unsigned int *hash, int optional, int v4, int v6)
++			   int optional, int v4, int v6)
+ {
+ 	struct nlattr *a;
+ 
+ 	a = info->attrs[v4];
+ 	if (a) {
+ 		inetpeer_set_addr_v4(addr, nla_get_in_addr(a));
+-		if (hash)
+-			*hash = ipv4_addr_hash(inetpeer_get_addr_v4(addr));
+ 		return 0;
+ 	}
+ 	a = info->attrs[v6];
+@@ -828,24 +841,22 @@ static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
+ 
+ 		in6 = nla_get_in6_addr(a);
+ 		inetpeer_set_addr_v6(addr, &in6);
+-		if (hash)
+-			*hash = ipv6_addr_hash(inetpeer_get_addr_v6(addr));
+ 		return 0;
+ 	}
+ 	return optional ? 1 : -EAFNOSUPPORT;
+ }
+ 
+ static int parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
+-			 unsigned int *hash, int optional)
++			 int optional)
+ {
+-	return __parse_nl_addr(info, addr, hash, optional,
++	return __parse_nl_addr(info, addr, optional,
+ 			       TCP_METRICS_ATTR_ADDR_IPV4,
+ 			       TCP_METRICS_ATTR_ADDR_IPV6);
+ }
+ 
+ static int parse_nl_saddr(struct genl_info *info, struct inetpeer_addr *addr)
+ {
+-	return __parse_nl_addr(info, addr, NULL, 0,
++	return __parse_nl_addr(info, addr, 0,
+ 			       TCP_METRICS_ATTR_SADDR_IPV4,
+ 			       TCP_METRICS_ATTR_SADDR_IPV6);
+ }
+@@ -861,7 +872,7 @@ static int tcp_metrics_nl_cmd_get(struct sk_buff *skb, struct genl_info *info)
+ 	int ret;
+ 	bool src = true;
+ 
+-	ret = parse_nl_addr(info, &daddr, &hash, 0);
++	ret = parse_nl_addr(info, &daddr, 0);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -878,7 +889,7 @@ static int tcp_metrics_nl_cmd_get(struct sk_buff *skb, struct genl_info *info)
+ 	if (!reply)
+ 		goto nla_put_failure;
+ 
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 	ret = -ESRCH;
+ 	rcu_read_lock();
+@@ -947,7 +958,7 @@ static int tcp_metrics_nl_cmd_del(struct sk_buff *skb, struct genl_info *info)
+ 	int ret;
+ 	bool src = true, found = false;
+ 
+-	ret = parse_nl_addr(info, &daddr, &hash, 1);
++	ret = parse_nl_addr(info, &daddr, 1);
+ 	if (ret < 0)
+ 		return ret;
+ 	if (ret > 0) {
+@@ -958,7 +969,7 @@ static int tcp_metrics_nl_cmd_del(struct sk_buff *skb, struct genl_info *info)
+ 	if (ret < 0)
+ 		src = false;
+ 
+-	hash ^= net_hash_mix(net);
++	hash = tcpm_addr_hash(&daddr, net);
+ 	hash = hash_32(hash, tcp_metrics_hash_log);
+ 	hb = tcp_metrics_hash + hash;
+ 	pp = &hb->chain;
+-- 
+2.53.0
+
