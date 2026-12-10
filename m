@@ -1,106 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910261;
-	b=g+G+2xj7APLL/i+GvhPPBNIuH1DbOvnu7SDCbm93qW8ykpc/+qutxYJJTA/TwzdYxcCr
-	 HKqEIC8PriCh08k5Y1mjrl3nbZYZu291KsqY0ILb7Dhd+D7I29W02kRaCUuJ+bcOibe6u
-	 k1a5Wnjno+nnl7Cq8irEeVAZIrEa7kf9H8cwiOqc23jG/mofkQY4na4yNOGLvrE36fgLc
-	 PIgk2vMWS/GHD0qPc3SidmUrfX9rLIfLP5dAXSbmoYEVwLx7IQUk/lNysWm/0y3OntOhs
-	 Nrv6CCPPfmciiFmEaTtXvUD2/1q7wJT21seOB2Or5TIC+bynpdEhcGd1ThhBmb8zGUA==
+	t=1796910413;
+	b=rFsihMbPXPyiB0cD45EiRyzvRZjjKINmpCKCQBkMPGx9Wt20b+haYRiqxRyvf73ottXn
+	 84nO8u7mxMsC9r34dC4qoP5on63/eDDowAsZujlwBgp1X3/uxnZqWKjA03/vIEESXfnz4
+	 zoUKjZ0sTLdH1usIj3mGzHIAalTDQFseQJSWlGoOf5dgedK4oDlDhgqLe2a69QKjRTs57
+	 BtAzygn6INrGXujeio3Ut7GTyWnQG4PXNGJG/Q4BUeR1n+hKC7fOjSNRpqcqRxXVo1anY
+	 pkSWEc6avZDK/XJ/3tqI3Vvb/1NZOz+4Jd9m/eEay7fFLyvNZhHGIeycspXsIrknRLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910261;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=B7NFduOiaEfdaHmPWc5GotFpSmKKX5/daxKfbWyjKKU=;
-	b=roUxafKf1dUIHBLTovsTUHmP3e2rCNSqn7HMk8zoZLu4osmOfx8UrJ2nsun2us7dnP9V
-	 BcnxdY8+uUVXuBltwHYtRLLBuMFT/mcTySKjv3ANzjDXZE2ok1WluxbM0hg6lNogKRitN
-	 XJBBppyFHbUTQ0b39f/apjUixxxh1fhjMo5c23W4ssRDBCNxGt5OVJzfwMa3WwiAxHeqF
-	 XjZv1MMtBUxn20tO+/5g7OKk+oXKKiWs/dzw8NliUzI43yqFoqdjVVFtfgCxustw4XE4y
-	 /SnHaWPUmNsul3uMfB7z6McYoqWqUG6KMHuLNXOxFRw4F1dEw3z+PLgkvGELvoN6x7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=92PNjXrerfJT8Ut4/cQGj4+HUF/dbGLHmu+o50nXi/o=;
+	b=pla0zadTzVYsHdMmT9037P73G9OpT9v1FYo0tCbRAHxKpyQEIBxR2ndXxng90Rw6Lfmi
+	 Llpa5pnKHG0En9UqIF+9uGHZBUmWkBrMYuHSYYRgdzCHV9cZ64EbwLLSeWS++MVONE4cU
+	 Y3BI1qHhAv+jy5z/5EkeDWcDNjIjQ/QeApnkn8DMZi/KasIZo6hJHsJG7njh+nrQf9vDQ
+	 Qp/Oue3sCtc0OeIHABduEZKO1d+rPiqJj2E7Eqvaz6vks39U6oS43cWPv28t3b6NKf0AO
+	 5NLpna+EVGb+Cuq8ejQPnvw3UjBaGJRzXO5JxiIQ6b8m7lAvDvOIWrQ45v4Z/pe1qSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g7vj9FUx;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ExAeXtff;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E1B606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E1B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D69606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D69606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g7vj9FUx
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADYW6N3495317;
-	Thu, 10 Dec 2026 13:44:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=B7NFduOiaEfdaHmPW
-	c5GotFpSmKKX5/daxKfbWyjKKU=; b=g7vj9FUxEY6PCx620dVT4h0n42GvZBeSG
-	fLBsaHgnsAbYLUwztz2dt5NHcjNyyZD72wa81wCg2mgfesRr+UPTOUgtcryBBEfO
-	G8gIrbEow0ADM2SW4H9EIWOmeC9PmYyPnSQMUq1ozVSLMwJXTsFlr/tjFxuEx+Uf
-	dg3S9pzeyKcYIr6hZb1GUjGhQOsb/MQY51OxhPCKTRwFwB7W0fIfjFR7PXIoVXjv
-	Gziytde41kQHmCIVXmPEFRfGugCG5ehsNRSbU9vDoIEiRKjmsZZ7rES4mu7suUxT
-	4op8qCIFV2Q0daKzPWoKTUn2eeyYcMIilaf/DVwq2MzAlynnPhf9w==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78unek3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 13:44:01 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABvsRJ1803881;
-	Thu, 10 Dec 2026 13:44:01 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6se24-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 13:44:01 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BADh5iZ31064602
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 13:43:06 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 10D1858063;
-	Thu, 10 Dec 2026 13:43:59 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 710F858058;
-	Thu, 10 Dec 2026 13:43:50 +0000 (GMT)
-Received: from li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com.com (unknown [9.43.84.74])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 13:43:50 +0000 (GMT)
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        David Laight <david.laight.linux@gmail.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
-        "Nysal Jan K.A." <nysal@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>, SJ Park <sj@kernel.org>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-Subject: [PATCH v2 3/3] powerpc: Enable lbarx/lharx for Power10
-Date: Thu, 10 Dec 2026 19:11:49 +0530
-Message-ID: <20261210134202.1595683-4-nysal@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
-References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ExAeXtff
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1324575f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:46:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1796910411; x=1797515211; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=92PNjXrerfJT8Ut4/cQGj4+HUF/dbGLHmu+o50nXi/o=;
+        b=ExAeXtffCtNvbUI6jewyc8EzD8MkNSeJhKkYwIQpwhTeXLhKgDRK+TQ6M/o/UW29zO
+         0cLBo3MMONykPcRJdfhcwK+4yABvyFWOlQtvZZpoXtMQr4pcEJkiCdFwMgE3d7q1gZd0
+         6ppQmH87NAEYoS8m3emZv5xhUs+l+nBQgf4ZkmWdPkR5X5QuDawV32uNLIw2nhE87EdV
+         1jvBedUI6up5MtNXQFyeAOnGcgGA1SNsui9LN1Hw1EH9udYpUi6J1EURM+avXdcgtZOv
+         eKi4FjJtAzlaIn9d8LmNPEq81Kmg2c0ptOPWsrs5aAQaYe1Ai8J4MQXYQJaWV46eD2EK
+         Gmfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796910411; x=1797515211;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=92PNjXrerfJT8Ut4/cQGj4+HUF/dbGLHmu+o50nXi/o=;
+        b=q2PZ3880DsNs67RCNoc82/LDhnUjiJXaBI1racl4fbE4vbH15ezixPxLJZaWm17uXa
+         1aldJgow9ISmFhQKgLEn9AKRZDKIdQxzcqtVj7qUde5Al0slh7jFxDQN6oddEelFM9v0
+         oETsD1HOl99CIAFSTZGtJ1ZO1guDtrTQSvmME51PbZGt0L33T8gIvf6Mcth4G/1fVKke
+         kIHoQzIwRWSBGZkY/oAigwvE2COufFIQg0qvFFBIaPS8TTXb9mx3iatTUXW9PQ70XxSx
+         KyKrVzZV12qGyl1RF0DH5Jqrp+pWOBbNt5q3OmQTmZ6fqsvo9Ahobpm5dBWyQGUsll7R
+         KlHg==
+X-Forwarded-Encrypted: i=1; AL+hErEK/YW1ZUEBkWQ49sIkKt+1tGZahpW1HLXxEspFxGjOPh79EMk7EJ2boxks/zZE6s2bRscHWMnNsLgAxOM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oz9e+KWN2GP4aWT+kC5hF8maVwE/Xt3sQO12CQNHu6Eq/F1oV
+	GBb6NbWv62ntbPJUGncgMpE3kGZzNe6gRh4JDY0TYBPkjpktrGyYi20Xqou+8MkqCFk=
+X-Gm-Gg: AZFdTZc5GCykLKZB6hdC7sE9nLYVYuDcVihgxcuhxFUPsCWzHzO+JVR14ByO+QfYUVH
+	lsM4Gs3eYuXSZkw83ugx/OJSZWvXuSsuQLWe3DvUV+khzvTRCfxUqiAv/oxjFTLQ+h9QUBUnFYR
+	VS1iR/cAJcM5tkLXZk1fg2WtWMhiS/e7dy5a70XLjCBTGQNLIpsR3IhZpzTZhancJXpzcM/A8rr
+	k0A1DRyDIlPdsYHUPe2d09xeG6f9sQdSaEJkJModgaBxZKhEqb00GPba5odHSyS9wKvCawsWN9H
+	q2o1n4zhYl0v6TEihkkFw4tw5OIXnEbaTbjxdl0IxO3+QZHr7HCWEmhtVi0hnTji3phDD/3P776
+	eL0yXq+Uw+4hg8Md5DzXpiWIrGyJo/6Nr/kmaHpkzBzT3bksMclCxz6dqtTEF1QukmBb9kNNGPo
+	Ox6+z8rhsNObDFHcCTQR7kKSfscWprROXkZJxRMSIlyY9xlqb/BCXyEwMAvcJbMcOmmRn9YRT29
+	zR0rKQ/a6sc+ulIRZg7VuPXnNSKlaevH0bZ8yH+RL0A4QlmrRkKmKSRyzz/ROtPZZ2QlER5Iasy
+	F70+SCKrJ5IL8d6OmylutN6sFAEk3J5jwc6Ut8U7xtFuM2GoSk3ElB1bBDVwsBzaQd+ZLg6PpYc
+	MwZlLNeFxAvuxyIgmuLppEyQLR4pH
+X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc0ecc4d19mr102581915e9.4.1796910411632;
+        Thu, 10 Dec 2026 05:46:51 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b341sm13390628f8f.30.2026.12.10.05.46.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:46:51 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] ceph: validate the split lists in ceph_handle_snap()
+Date: Thu, 10 Dec 2026 14:46:36 +0100
+Message-ID: <20261210134637.2780469-1-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,56 +100,87 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX9A2jXDh8UkiJ
- kwEeICb6XkBGX2c61HQDIwbiLUfa3U4Zz7aR3zoPE/K3+Tl7R05t9vweJcZ1qFujl99DWxgaunv
- zKBTuigWts/PfwR2uYkGroOmi4kEOgNs00AaKiEQ3huphJi35UdIQgObqthvP78DjYs9JtWm5jt
- j9gghm/PLQTJfPWASD4x9xLtRDDERZlV4xPzdM/j7ButqrV+ZBCh4UxIX3Dgw2tonexuqqfKCld
- +8p6F/dEA7kSXvvnSVutytrUh6xfSWS0QSKDCLlmrGio/h3U1fCW2Ra0+JJM6EDR1qlC7GhIiHw
- mWsI73/qyzN3BjvXw0v9N+9lY72GNhaFb9/0a3spS0VHj0iQKFlyggNn7lVyr/GgdMD2K/e1oCa
- jaaYmn++31CIW76Ko5UcyqvUGqXeEIrTzT1nfc+mPP8YOSEHx+iQNZUfXtNlmuZtRZKEIZsMQdG
- tCSXQxI53ojXeOWHcrg==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1aaca2 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Evex6xRZPpu2fT-j4YAA:9
-X-Proofpoint-GUID: wd9pczMeuf-nTI-LQFU0Yx1ahecIutwK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX9Yx2HBODEtr4
- tha6N0xrYILW9yq3c1TnxtGaaLlTFTntMOJGNeW7HeCk1Qx9ADGw9Kex6Ogr6XlByttA61SXgkx
- S0pya7n5WGNNha5qpNZeaK5eYhFc6mo=
-X-Proofpoint-ORIG-GUID: rvwexTzwcqUHQND6s-7OlTnZF-C6IBSP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100053
 
-Byte (lbarx/stbcx.) and half word (lharx/sthcx.) atomic instructions
-were introduced in Power ISA 2.06 and are implemented on POWER7 and
-later CPUs. Select PPC_HAS_LBARX_LHARX for Power10 as well.
+num_split_inos and num_split_realms are decoded into int.  A count
+with the high bit set moves p backwards, so a corrupt snap message
+makes ceph_handle_snap() and ceph_update_snap_trace() read before the
+message buffer.
 
-Fixes: 4b2a9315f20d ("powerpc/64s: POWER10 CPU Kconfig build option")
-Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
+for every op, before taking snap_rwsem.
+
+Fixes: 963b61eb041e ("ceph: snapshot management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- arch/powerpc/platforms/Kconfig.cputype | 1 +
- 1 file changed, 1 insertion(+)
+ fs/ceph/snap.c | 32 +++++++++++++-------------------
+ 1 file changed, 13 insertions(+), 19 deletions(-)
 
-diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
-index f9b5e22dba36..a99264ccb2e0 100644
---- a/arch/powerpc/platforms/Kconfig.cputype
-+++ b/arch/powerpc/platforms/Kconfig.cputype
-@@ -179,6 +179,7 @@ config POWER10_CPU
- 	select ARCH_HAS_FAST_MULTIPLIER
- 	select PPC_HAVE_PREFIXED_SUPPORT
- 	select PPC_HAVE_PCREL_SUPPORT
-+	select PPC_HAS_LBARX_LHARX
- 	select PPC_HAS_LQARX
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 895968ab6a1f..479ee2357870 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -1030,9 +1030,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	void *p = msg->front.iov_base;
+ 	void *e = p + msg->front.iov_len;
+ 	struct ceph_mds_snap_head *h;
+-	int num_split_inos, num_split_realms;
++	u32 num_split_inos, num_split_realms;
+ 	__le64 *split_inos = NULL, *split_realms = NULL;
+-	int i;
++	u32 i;
+ 	int locked_rwsem = 0;
+ 	bool close_sessions = false;
  
- config E5500_CPU
+@@ -1054,6 +1054,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+ 	      ceph_snap_op_name(op), split, trace_len);
+ 
++	/*
++	 * Skip both lists even for non-split messages: the MDS can include
++	 * split_realms in an UPDATE.
++	 */
++	split_inos = p;
++	ceph_decode_skip_n(&p, e,
++			   array_size(num_split_inos, sizeof(*split_inos)), bad);
++	split_realms = p;
++	ceph_decode_skip_n(&p, e,
++			   array_size(num_split_realms, sizeof(*split_realms)), bad);
++
+ 	down_write(&mdsc->snap_rwsem);
+ 	locked_rwsem = 1;
+ 
+@@ -1066,10 +1077,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 		 * (with caps) and child realms that belong to the new
+ 		 * child.
+ 		 */
+-		split_inos = p;
+-		p += sizeof(u64) * num_split_inos;
+-		split_realms = p;
+-		p += sizeof(u64) * num_split_realms;
+ 		ceph_decode_need(&p, e, sizeof(*ri), bad);
+ 		/* we will peek at realm info here, but will _not_
+ 		 * advance p, as the realm update will occur below in
+@@ -1136,19 +1143,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 				continue;
+ 			adjust_snap_realm_parent(mdsc, child, realm->ino);
+ 		}
+-	} else {
+-		/*
+-		 * In the non-split case both 'num_split_inos' and
+-		 * 'num_split_realms' should be 0, making this a no-op.
+-		 * However the MDS happens to populate 'split_realms' list
+-		 * in one of the UPDATE op cases by mistake.
+-		 *
+-		 * Skip both lists just in case to ensure that 'p' is
+-		 * positioned at the start of realm info, as expected by
+-		 * ceph_update_snap_trace().
+-		 */
+-		p += sizeof(u64) * num_split_inos;
+-		p += sizeof(u64) * num_split_realms;
+ 	}
+ 
+ 	/*
 -- 
-2.52.0
+2.53.0
 
