@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935489;
-	b=s87rXkFmHgTI8FZg2GGYjNvQRM0UK8nyJPxH/zWp7tEcBSOzsXgkXNV3QzqiE7VZSlP1
-	 4/jRkR17QjuOJUft1+cakEnlv0cmOgYRK3gBQNbJqUkAQn+rMesIsCb+knLAMDi0hpLMk
-	 6Wnuq9QOYT/hR3JLXdx7AlfdFutspIugBIqds0/jDsbXFAKU0g8RUdlTXDWbaSFiNgiW4
-	 Foiagxvq5NnL+vVrQthdbucSPvnNXsqmqU9zwxO6sm7QtoP2NnzY2sGN9YmI8Pp+GkxI+
-	 UEF5mVB3lzQ3ldW5MZFzZzoeWjBlQ/E+n7qK9LlH8G8I/X8PWrjLmFFLCZTXOiDSXcw==
+	t=1796935536;
+	b=4u2+cA/DK59uzJI44rp1mL+e2YLdPcDq1ST2rwPtzFgusgGgBNzKoiplz5mGVEtrwBh5
+	 rhxUAnUw1OiFaRu/60zzlP/lJgKL4TvVMu9Zk+Y0rzqcLxMSPnDcw1b7Z+yS4xMlt8jMC
+	 mB+rtSnB12tU1urWLeJyq8IJuvwKDQaGjOduh0gLUDDbMdfAljJo3SS/EDqaYxRielqr1
+	 LQ36UHT6FSMQSIonmhV3+E+fMNSdTTK7p9+nkmHhDsTZoqy3/sz7BkmbabqZpgfhQsNmN
+	 9gxIkVs8ACm4yGCIx7l5+G57WIMu0p2y8F2imtCZ3/UYm4lr2zUYpwwZkOZ31NfRiEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZcdV6+UxlaKnqqYWhYN55LhbLsgskz4HltmcJcyac4s=;
-	b=QUTO5RXwSdbPz9CgNN4LhT6fFBpL4Su1b8l3TRRthdmsbWguKtJmoPyptAD959ayrxNv
-	 8Ez60YiNpQ8Yus0t4692XZdBLZyb6tVnljnOS8707u/PSeqtagJ0fkRWBbulTDWMyoBBd
-	 +CAIEDsFb8Jioyu7uxWYu3x16vSXGviDYOCLGsocGh+kwSlCfTum+ydH+XztM10OKlJiG
-	 QnGRvHOAr6MgN/csG1wDeNY+v5aDMZvjV6L0V5zIjSXGXQ/JKwsQp9lV91wZ26bn5N58G
-	 qSzX5fBXzCjNrV8aI+jJPhgg3rJmo24sVDmexTfh3hdbEgOhUDI5sVvnZig31Tsluuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935536;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=56D0pyGbYjr7quOss4BBfNN1VC2ZCKVTTiUlGmKz5Tc=;
+	b=J9pwFDvqMopAIOZUYW5DLMC43QiOVP6P+rAxHMSewHAW3pANwRsxdBNytOWjXHSKjUos
+	 kmWAtmoOx6eP6cVs49A56p0Q4evO795/PvTklb/FH2Ex3lRzZirnAhJhsaiE0hvRmxIku
+	 KNEkYiqRGdsFTaFq1vDMmIdsjLfqClbuK9IDXa4iAux0CN9DyrLTEXIALcVtMQ4cYGSnx
+	 +SvSYOJN42aHqW9kpFNkrJML8KKx9MCP5JdoblR/06/pWekBlme0mBs0Vju43Vk1XlD82
+	 Q/Odxms7tJZYRB4Dot/n2/BDRCkIT8LsOI46RngIWWOa5eT+YzBcEI2VTK/m6ThyKsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=sCV8aSZz;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXRLtQtl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CDB606A31D;
-	Thu, 10 Dec 2026 20:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28CDB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C97606A339
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=sCV8aSZz
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jll7Y5Vwvz1XMYJN;
-	Thu, 10 Dec 2026 20:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796935477; x=1799527478; bh=ZcdV6+UxlaKnqqYWhYN55Lhb
-	Lsgskz4HltmcJcyac4s=; b=sCV8aSZzYZGUiRBXT1ZfOehkRC9SBc4wSFdTacXk
-	geBU4WERzXyS4tFg4U8hTMfnk0VVciKpEDO0+sX8nGPsww+I+QJe/pG+WxVrJKDw
-	M9GwR2PGBEevf7gvmjmPuEb/qzym+NE/Mz472qiUgOMDct19Sh3mbFBPEXJDeeOQ
-	9dafxYxHhxHW+0An5HPLt3jGsAKGFFNVWcuKsAXWrJ5eOWUfXJet2guBOOehE+sT
-	t6XMLV82nT3pBMjXh04AleEG5Nc6tyDsCUcY33cuIdR+kz5Lk9348riowKR5hZHu
-	5DmxAoQE5dMJA28VpmEdBffmaHOsAEUrF7zRYu/cx+DmlQ==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id js04GYe1IRk8; Thu, 10 Dec 2026 20:44:37 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jll7T1bJqz1XM6Hv;
-	Thu, 10 Dec 2026 20:44:37 +0000 (UTC)
-Message-ID: <a77ce51b-38a5-402a-b406-b796f74238eb@acm.org>
-Date: Thu, 10 Dec 2026 12:44:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXRLtQtl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BEE1F00A11
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:45:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935536;
+	bh=56D0pyGbYjr7quOss4BBfNN1VC2ZCKVTTiUlGmKz5Tc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GXRLtQtlXYdo5YJxsMK+Tc7D8MJIS4qW62UjkAlurIG7BD7cbFIc3vKMT3oWGLsBS
+	 kGEqlIC6xAvqoAAwMMgG6MCmT17O4IFiwLyDUgby1xqbihaeWIUZ5+3wBmNiHBIs8X
+	 8vodu+G2/YPT2YZmCyOIXT1qsX+6IFD/2Ea8KTOwhLXu85VrPOPDie6oT+JD7EoMjY
+	 OxI++Hqp93WFE9L93G2SrqYWO6KbkxilM3HiVE0ilTGH6LwMUutmIRfcLOq+chWNfB
+	 dvCSdk0AjcrS0O0zkwZ+JT1Gicu8XSkSqmnJOwVFxI3qWg1YQ1tqV/iMyFSdPPbldD
+	 Dhmf55TQFMWzg==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so107522e87.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:45:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHG+U88R6ff/NfJ9znj4X5MTPqmzTlQvEPhNx0bwVPyeX5HLAvdKGFzqNNznK+5Tv9XVJBgxDRNwpsKM1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfimnoEQINi0nOYZaB2uA1CgwwK2FNVijuzIHQUxcam1gj0IiE
+	WrvShQuNZuI5YDQ42lGrcEn6qFz6kVxXVfxM4H69ScODnwKsBQ2z8EdtkTA3acHtgiy5T46uod2
+	76P1sDQS+oaAcFkHBTsPrsOCv8BAw2W8=
+X-Received: by 2002:a05:6512:b94:b0:5c3:99f8:fb6d with SMTP id
+ 2adb3069b0e04-5c50552ac61mr94724e87.22.1796935535028; Thu, 10 Dec 2026
+ 12:45:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,66 +59,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] scsi: ufs: Constify struct ufs_hba_variant_ops
-To: Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Alim Akhtar <alim.akhtar@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Minda Chen <minda.chen@starfivetech.com>
-Cc: linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org,
- linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <c351653b340c576070c8654cbd626562a66b49df.1796932493.git.christophe.jaillet@wanadoo.fr>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <c351653b340c576070c8654cbd626562a66b49df.1796932493.git.christophe.jaillet@wanadoo.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261210120417.2190495-1-lee@kernel.org> <20261210120417.2190495-10-lee@kernel.org>
+In-Reply-To: <20261210120417.2190495-10-lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 21:45:22 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnqC45UYJCWxH6VbJr-H-sG=QVeA49p=izJ2d4rUWQYbw@mail.gmail.com>
+X-Gm-Features: Aa3M54rKjiSLoinqBZHE7EjQ5pQwog6Ts_yodaR2YTml0iMtG0tSkf1cIR3RvL0
+Message-ID: <CAD++jLnqC45UYJCWxH6VbJr-H-sG=QVeA49p=izJ2d4rUWQYbw@mail.gmail.com>
+Subject: Re: [PATCH v2 09/10] mtd: rawnand: fsmc: Remove unreachable DMA support
+To: Lee Jones <lee@kernel.org>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Vipin Kumar <vipin.kumar@st.com>, 
+	Boris Brezillon <bbrezillon@kernel.org>, 
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, linux-mtd@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/10/26 11:55 AM, Christophe JAILLET wrote:
- > diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c 
-b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
- > index 454ac88c357d..10a139dd8a0a 100644
- > --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
- > +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
- > @@ -21,13 +21,13 @@
- >  /*
- >   * UFS DWC specific variant operations
- >   */
- > -static struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
- > +static const struct ufs_hba_variant_ops 
-tc_dwc_g210_20bit_pltfm_hba_vops = {
- >  	.name                   = "tc-dwc-g210-pltfm",
- >  	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
- >  	.phy_initialization = tc_dwc_g210_config_20_bit,
- >  };
- >
- > -static struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
- > +static const struct ufs_hba_variant_ops 
-tc_dwc_g210_40bit_pltfm_hba_vops = {
- >  	.name                   = "tc-dwc-g210-pltfm",
- >  	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
- >  	.phy_initialization = tc_dwc_g210_config_40_bit,
+On Thu, Dec 10, 2026 at 1:05=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 
-Just like in ufshcd_pci_probe(), please also constify 'vops' and drop
-the cast in tc_dwc_g210_pltfm_probe():
+> Since commit a1b1e1d5bdfe ("mtd: nand: fsmc: finally remove
+> fsmc_nand_platform_data"), nothing assigns host->mode, leaving it
+> permanently zero-initialised.  Because USE_DMA_ACCESS is 1, all DMA
+> channel allocation, teardown, and transfer paths (including dma_xfer()
+> and its buggy timeout handling) are unreachable dead code.
+>
+> Remove the unused DMA support, struct fields, helper functions, and
+> header includes.
+>
+> Fixes: a1b1e1d5bdfe ("mtd: nand: fsmc: finally remove fsmc_nand_platform_=
+data")
+> Closes: https://sashiko.dev/#/bug/linux-d6a37497-5e14-4d6e-93be-d59017c83=
+7c9
+> Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-	const struct ufs_hba_variant_ops *vops;
-	...
-	vops = of_id->data;
+Good riddance,
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Because of_id->data has type 'const void *' and ufshcd_pltfrm_init()
-accepts a 'const struct ufs_hba_variant_ops *', keeping the old
-'(struct ufs_hba_variant_ops *)of_id->data' cast discards 'const' and
-triggers a -Wcast-qual warning when building with W=3.
+I think this can be done properly, but it can certainly be done based on
+good device tree support in that case and the FSMC bindings are
+a textfile and does not even include DMA channels.
 
-The rest of this patch looks good to me.
+Yours,
+Linus Walleij
 
-Thanks,
-
-Bart.
+Yours,
+Linus Walleij
