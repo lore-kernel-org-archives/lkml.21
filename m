@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889754;
-	b=5i4tMJWEXFv9Xg6BzGbMXbKGmzMHyhe8ts9/mNz0fgx47q8OZakJ/9iAhuxa7rhmiabf
-	 cH7oUkx0MnjhbDTojYovb7cjUZBDanbl0FUS2lOs6xyxVcwyCS4WR7PEQLG9aFl7AeKaJ
-	 dExhJAF+lR4PjUm5PfgKVCKV755SwV6QIvYvl8tOAOVNRHVY8WgqEyWCXNOVJ0Bgby/l0
-	 SkIwfcodKXUpB6BUFygr4ht8TIGlssFGPGtLPa/EJD9oF9NIYNkdNC9ya1XpBqO37nFUo
-	 ppOS1fDJrjm3bzLNmMq7Z9FYyyxm9vwxfSwjCzrtyHq570RrSZF3J9AoMBgWdckW6eA==
+	t=1796889777;
+	b=vUYLhBr88pQ2qMHaYYHL+lqNHfFfuvLHYhYUUOgw4WnC1PO0gwg3UYzwVRK9TZisaULT
+	 wA41gbBXtKxI0IxNIEUAZHP50erm9cbKRZy6gyI1Vi45DvvjLyAcg393dzcBpgyM5etBD
+	 YoiqTCH4M8B6c2gcyx2vum2KY/jrVEv7993CKu+F0Fw9lVCK9LyBK/zQTAQoygl7MmPti
+	 cr8B/Xx1GhX9yuXGGPmLnf5U6AnS0lXNxYdljdgaK30EcwCkhrBq0rGjzPtFaQjL9HUCN
+	 lJXg+kxYRjk9DqBMW48xNFQDK24DZjpJr6BEY0sN6FvmVqJsbAHZzQFrNWA+D3J0zmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889754;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=v6zkxDqxY8UAKkifjV8XWjvBazlnPQCz+dKb5WofU2o=;
-	b=J65tEk2aIqHDFeaCJNk6aMVAsi4NldqbHj0fqPRCzt85Ob1RIGXWoDqO/NgYwPYJU8gW
-	 Gm2sGBiaShqEpmLMlmjxYEuo+/bXNwCh4Sfhsm1E879W03yN5s44xlcvbjnRpK6G07M7l
-	 xWb9fCzkmeu6ySBwREq2TlFoeG7skzn4D90IFboiMVfL21h86nWrB9/dBA3PL5wnIAjCB
-	 IV1XWkrZvHlC7VhS7nxb/G77naNL/vQgZB17TJDwM4ns5OFHCKJzQjxLfxJY8toV6RzUh
-	 oSGW9A9eEyxgBnQQvH1iPmQjpD7bTpaab9ShpWP+5/9UPKwRyNv3DHOFg1P7kh/16WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889777;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=tG+nF2HTVDUaNFI0u9HO+t5JFJKAVWlfvtAHzeOmtwE=;
+	b=KGRFXsnbPzHWzXa0HLDhcv36pH4LaPlMdN8QBoA42tJb91z/GfRs5yvXuL1znyskauRK
+	 6FJ0/l2X53pSeG9XlOBR2VS2V+X9fFlPsm/EnVCEkTbnD/ZRcLB0xmdGYsieYR2VHjhcE
+	 kXGo1mo+/Bdrx+KAXiDdry28qXrCplvBbBEhhm8DOTR2NqCRuhYU0M6jXDOd305Gu15tN
+	 6FTN7o69sk8eJpY8wi+4AcgAZeWF77ydIFumeAXvdcKnR9qwwPXvMSya7qGEasj8zob0T
+	 yBYB+eAYy5wFRK7BBI13sktMgFMZiWvWFnohz2sK3xywu7CQeDbUl47Okm26+FAbovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Xe8zgOUf;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tRPuD1Tg;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DB2606A31A;
-	Thu, 10 Dec 2026 08:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DB2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F0E606A330;
+	Thu, 10 Dec 2026 08:02:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F0E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Xe8zgOUf
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d40ee6;
-	Thu, 10 Dec 2026 16:02:28 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Shuaisong Yang <yangshuaisong@h-partners.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Hao Chen <chenhao418@huawei.com>,
-	Huazhong Tan <tanhuazhong@huawei.com>,
-	Yunsheng Lin <linyunsheng@huawei.com>,
-	Peng Li <lipeng321@huawei.com>
-Subject: [PATCH net] net: hns3: shut down timer and work in hclge_state_uninit
-Date: Thu, 10 Dec 2026 16:02:26 +0800
-Message-ID: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tRPuD1Tg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 5FF2DC08CB4;
+	Thu, 10 Dec 2026 08:03:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E82E5604ED;
+	Thu, 10 Dec 2026 08:02:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 69A5B11ED06E7;
+	Thu, 10 Dec 2026 09:02:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796889771; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=tG+nF2HTVDUaNFI0u9HO+t5JFJKAVWlfvtAHzeOmtwE=;
+	b=tRPuD1TgK3mjCt5jFO9U+RQDxyFwszfsHwWrpDga7Mrg/YBGWZJoKa5bmnh42rE6P+LJoo
+	g9ue/H08jtYYswngRUQ4YIhAm0CEy4Z3n73Mrp+vJaif9df7WhUKBrISCbaZdqCiTrNYy/
+	s6uN4B+MlufH3j7GZSFZFmWZM7uzMThigNtl/IpVaZfwGCNovpJZVAlRZLeyB4KEy8PXJu
+	s5OsB6uhK85xK93HaWkvbrXW7JSxri+6O+66HcyU05WbdRm5fCupjvo93eT5z2N0G4QnJZ
+	uSZc5Fozj/rWgTr8OVlqGkmpvZv1GCRgPTvJvyrVGMluhNYyx6g0jb9vVAOHMQ==
+Message-ID: <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+Date: Thu, 10 Dec 2026 09:02:37 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,129 +62,300 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
+ port multiplexer
+To: Andrew Lunn <andrew@lunn.ch>, =?UTF-8?Q?Marek_Beh=C3=BAn?=
+ <kabel@kernel.org>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+ Christophe Leroy <christophe.leroy@csgroup.eu>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>,
+ Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com,
+ Daniel Golle <daniel@makrotopia.org>,
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+ Frank Wunderlich <frank.wunderlich@linux.dev>,
+ Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
+ <axk2gdWw1w_WudUN@solitude> <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ef9a3da03a1kunm787acd38830ec
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE1DVh1NTEtDGR1ITkxJGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=Xe8zgOUfhUhybMjjHzXrmQx/xVwEYjwfGzUIYAlQhtpRPdhXpdFJy322LJl//7VsU/zLKtSCK9tZQctvmCdU0nUpdN17UDNpljl74p3xUZdydnv4Al/LXxTO8pv3EdMvdM7sFQFhd2S8Ik9vR2/V3Mn+CeVEpOcUtTdvxPKrDMc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=v6zkxDqxY8UAKkifjV8XWjvBazlnPQCz+dKb5WofU2o=;
-	h=date:mime-version:subject:message-id:from;
+X-Last-TLS-Session-Version: TLSv1.3
 
-hclge_uninit_ae_dev() calls hclge_state_uninit(), which sets
-HCLGE_STATE_REMOVING and then drains hdev->reset_timer and
-hdev->service_task with timer_delete_sync() and
-cancel_delayed_work_sync().  The misc vector interrupt is only disabled
-later in hclge_uninit_ae_dev(), so an in-flight hclge_misc_irq_handle()
-can still run while this is going on.  On the HCLGE_VECTOR0_EVENT_RST
-path it calls hclge_reset_task_schedule(), which passes its unlocked
-!test_bit(HCLGE_STATE_REMOVING) check and then re-queues the work with
-mod_delayed_work(hclge_wq, &hdev->service_task, 0).  Nothing stops that
-rearm once cancel_delayed_work_sync() has already returned, so the
-cancelled work is queued again.
+Hi folks,
 
-The requeued hclge_service_task then runs while hclge_uninit_ae_dev() is
-unmapping the device registers and destroying hdev->vport_lock, or after
-hdev has been freed, and faults in hclge_get_reset_level():
+On 12/10/26 00:06, Andrew Lunn wrote:
+> On Wed, Dec 09, 2026 at 12:14:14PM +0100, Marek Behún wrote:
+>> Hi Maxime, thank you! This looks very good. One question below.
+>>
+>> On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
+>>
+>> ...
+>>
+>>> +	wan_mux: mii-mux {
+>>> +		compatible = "mii-mux-auto";
+>>> +		#address-cells = <1>;
+>>> +		#size-cells = <0>;
+>>> +
+>>> +		port@0 {
+>>> +			reg = <0>;
+>>> +			sfp = <&sfp>;
+>>> +			takes-precedence;
+>>> +		};
+>>
+>> SFP port takes precedence unconditionally on Omnia revisions < 32.
+>> On 32+, it takes precedence by default, but this behavior can be
+>> changed. I am thinking what would be the most practical solution here
+>> after PHY mux supports changing the port from userspace:
+>>
+>> - keep the `takes-precedence` property in the device-tree, and on boards
+>>   revision 32+:
+>>   - remove the property
+>>   - add descriptions to the GPIO pins that configure the precedence
+>>
+>> - add custom `mii-mux-turris-omnia` driver that takes care of the
+>>   revision on Turris Omnia
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000070
-  Workqueue: hclge hclge_service_task [hclge]
-  Call Trace:
-    hclge_reset_service_task+0xff/0x760 [hclge]
-    hclge_service_task+0x5d/0xb70 [hclge]
-    process_one_work+0x5a7/0xcf0
+What's the GPIO behaviour on newer revisions ? Do you directly select
+the mux output ?
 
-Found by a static analysis of remove() ordering in network drivers.
-Reproduced in QEMU on a stand-in PCI device with stub modules that fake
-the device register page and firmware responses, pausing
-hclge_reset_task_schedule() in a kprobe to widen the window.
+If so, there's a GPIO mux coming up in the next series.
 
-Fix this by using the shutdown variants in hclge_state_uninit():
-timer_shutdown_sync() for hdev->reset_timer and
-disable_delayed_work_sync() for hdev->service_task.  Both mark the
-object so that any later attempt to start the timer or re-queue the work
-is ignored, which closes the window without reordering the interrupt
-shutdown.  hdev->reset_timer has a second unguarded rearm path that gets
-the same treatment: hclge_reset_event(), wired up as .reset_event,
-re-arms it with mod_timer() and no HCLGE_STATE_REMOVING check.
-hclge_state_uninit() has a single caller (hclge_uninit_ae_dev), so the
-change covers all remove paths; probe failure paths do not go through
-it.  The VF driver has the same pattern, with
-hclgevf_state_uninit() still using cancel_delayed_work_sync(); this
-patch does not change the VF driver.
+>>
+>> What are your thought about this?
+>>
+>> Thank you again for working on this!
+> 
+> I've not looked at this series....
+> 
+> What i do know is that the Marvell switches have the ability to
+> connect some ports to either in internal PHY, or an external SERDES,
+> which could be connected to an SFP cage. The mux will select which
+> ever interface first gets link.
+> 
+> So there needs to be a reasonable degree of flexibility here to
+> describe different devices behaviour.
 
-Fixes: 7be1b9f3e99f ("net: hns3: make hclge_service use delayed workqueue")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Environment: Linux 7.4-rc6 (292ac9b693fa) in QEMU with a debug kernel
-config (KASAN, lockdep, CONFIG_DEBUG_OBJECTS).  hnae3, hclge_common,
-hclge and hns3 were built unchanged as modules from that tree.  No hns3
-hardware is present, so the PCI device is a virtio-net-pci stand-in
-bound to hns3 through driver_override.  Three stub modules provide the
-rest: one fakes the pci_match_id result for the stand-in, the device
-register page, firmware command responses and the interrupt status bits
-so hclge_init_ae_dev() completes; one kprobes
-hclge_reset_task_schedule() and pauses there (2.5 s or 5 s) to widen
-the race window; one invokes hclge_misc_irq_handle() directly in
-process context.
+Yes, I have such a switch (6390X with 4 combo ports) :)
 
-Before: with the unmodified hclge.ko, the failure appeared in 4 of 6
-runs with the pause in hclge_reset_task_schedule() (2.5 s or 5 s):
-ODEBUG warnings on the service_task objects, the workqueue warning in
-__queue_delayed_work(), and the NULL pointer dereference in
-hclge_get_reset_level() from hclge_service_task (excerpt below, from a
-5-second run).
+The HW I have for testing this is :
 
-After: with only hclge.ko rebuilt with this change and the same
-procedure otherwise, hclge_service_task no longer ran; the ODEBUG
-deactivate warning, the workqueue warning and the oops disappeared.
-Two reports remain in that run and belong to the stubbed timing: a
-caller-side KASAN use-after-free in hclge_reset_task_schedule() and one
-ODEBUG assert_init warning, because the artificial 5-second pause
-pushes the rearm call past the hdev free, where it writes freed memory;
-under real interrupt timing the misc vector is disabled before hdev is
-freed.  Driver probe and unbind completed normally in the patched run.
+Turris Omnia (old one):
+-----------------------
 
-The patched module builds and loads; checkpatch.pl --strict is clean.
-The fix was not tested against kernel selftests.
+      +-------
+      |      |
+      v /---SFP
+MAC - MUX
+        \--- PHY - RJ45
 
-A reproducer is available privately on request.
+External mux, driven by SFP presence. DT looks like this:
 
-	...
-[   17.755136] ODEBUG: assert_init not available (active state 0) object: 00000000637475e2 object type: timer_list hint: hclge_service_task+0x0/0xb70 [hclge]
-[   17.808787] WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: insmod/111
-[   17.862062] ODEBUG: deactivate not available (active state 0) object: 00000000bdcfd6e2 object type: work_struct hint: hclge_service_task+0x0/0xb70 [hclge]
-	...
-[   17.880204] BUG: kernel NULL pointer dereference, address: 0000000000000070
-[   17.883676] Workqueue: hclge hclge_service_task [hclge]
-[   17.889122] Call Trace:
-[   17.889272]  <TASK>
-[   17.889404]  hclge_reset_service_task+0xff/0x760 [hclge]
-[   17.890025]  hclge_service_task+0x5d/0xb70 [hclge]
-[   17.890329]  process_one_work+0x5a7/0xcf0
----
- drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  wan_mux: mii-mux { 
+          compatible = "mii-mux-auto";
+          #address-cells = <1>;
+          #size-cells = <0>;
+    
+          port@0 {
+                  reg = <0>;
+                  sfp = <&sfp>;
+                  takes-precedence;
+          };
+    
+          port@1 {
+                  reg = <1>;
+                  phy-handle = <&phy1>;
+                  phy-mode = "sgmii";
+          };
+  };
 
-diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-index 67327ae6cd3c..64ed14297f05 100644
---- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-+++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-@@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
- 	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
- 
- 	if (hdev->reset_timer.function)
--		timer_delete_sync(&hdev->reset_timer);
-+		timer_shutdown_sync(&hdev->reset_timer);
- 	if (hdev->service_task.work.func)
--		cancel_delayed_work_sync(&hdev->service_task);
-+		disable_delayed_work_sync(&hdev->service_task);
- }
- 
- static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
+
+Macchiatobin:
+-------------
+
+        /--- RJ45
+MAC - PHY
+        \--- SFP
+
+Mux inside the PHY, not represented in DT. DT looks like this:
+
+&cp0_xmdio {
+        phy0: ethernet-phy@0 {
+                compatible = "ethernet-phy-ieee802.3-c45";
+                reg = <0>; 
+                sfp = <&sfp_eth0>;
+        };
+};
+
+6390X-based board
+-----------------
+
+            +------------+
+            |          /-|---SFP
+            |         P4-|---RJ45
+     RXAUI  |            |
+MAC --------| Switch  P5-|---SFP
+            |          \-|---RJ45
+            |            |
+            | P6/P7: same|
+            +------------+
+
+Basically, same idea as the MCBin, the mux is on the
+PHY/SERDES blocks of the DSA switch. I'm not quite
+sure how the DT would look like, I think we model the
+PHY in DT and use the same model as 88x3310
+
+Custom Board #1
+---------------
+
+  + --+
+  |   v /--- PHY1 - RJ45
+MAC - MUX
+        \--- PHY2 - RJ45
+
+The MUX is driven through a GPIO controlled by the Linux host
+
+ mii_mux: mii-mux { 
+         compatible = "mii-mux-gpio";
+         mux-gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Custom Board #2
+---------------
+
+     RMII
+       /--- PHY1
+MAC ---+
+       \--- PHY2
+
+No Mux at all, we put one PHY in isolation when it's not used.
+
+ mii_mux: mii-mux { 
+         compatible = "mii-mux-simple";
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Custom Board #3
+---------------
+
+      /--- PHY1
+MAC---+
+      \--- PHY2
+
+Same as before, but these PHY cannot isolate (it's broken), so we
+powerdown the unused PHY:
+
+
+ mii_mux: mii-mux { 
+         compatible = "mii-mux-simple";
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Same exact representation as the previous one, the logic depends on
+what the PHY support (isolate or no isolate)
+
+
+What I'd like to support but don't have the board to test:
+----------------------------------------------------------
+        
+        /--- SFP 
+MAC - MUX
+      ^ \--- PHY - RJ45
+      |
+MMIO -+
+
+This seems to be the case on bananapi R4.
+
+
+ mii_mux: mii-mux { 
+         compatible = "vendor,device";
+	 reg = <0xaddress>;
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Custom driver, through MMIO or a syscon.
+
 -- 
-2.43.0
 
+The Phy-driven mux doesnt' have a mux node in DT, as we don't
+have specific HW for the muxing, it's embedded directly in the
+PHY/Switch.
+
+I've been wondering if the mux node is actually needed when we
+have a MAC-side mux, maybe we can discuss that.
+
+The current design is to only have a mux in devicetree when we mux
+the MII interface directly (so, out the MAC, before the PHY).
+
+Maxime
