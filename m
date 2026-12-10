@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922907;
-	b=K7Nhjfqr8oJb9qazqoiw1eiWa3uNPvnSDLsUUXf/QMihihiZdPcRpGkPUdY0Mi2EBB4a
-	 PsjrHDbdE7nPsLCk4jGUYNirMTZUXGjLQh5ONbPm/mV3rxez6YI+pCFTlk4tLYEbngf5J
-	 E/NlI/7HPcoXBHzGgNHenSRJpqmIRX3ncF0y8/pZGgrskSP6fJwHvjBbbADwWi+C1TbVy
-	 aIU7+Ju12HgtUl3lFwPqmC8mYuRjkvvNF2IQcaeIJooW0Hm+i4pmqCc1LeTDDqcgLbw8I
-	 FrNjdEjpYic1buEzlZS7donVsBYCv4GarvTG1/D4+TRPZSm9hVbyUfAusZQXvmCP8gg==
+	t=1796922909;
+	b=FsypMnsCKJC1M4pdEX8GqkUwTdxGp+S7WuE0G0oW+OEvUgPJNaJ4fb+Lquz3mfpmv4R+
+	 aB968FGpxUHdI7tcXkCDnDykGwWbdaMbLhoHuN4u6Le6832INoO4Ty90R7HRtLLN93hNW
+	 hvUhJu20ZFG5QeEUtc1swfUSjT7kIeuT/YfCP2B6DdBs9KAfGuugEfQGKBWaXx2wPBz+N
+	 nUQUUz5rQKIii03fIUl4oMSKhGNCgPQwhLjcexwYUsxymuaGSXeSmRa8WY7VrzZ3B3p23
+	 ryrVTkv6cSmAI2PYs+DQddXw887Fe7ZOQ6YZKWrdiiuRZ3MEVMqXtV9sLVD39rQ2PRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l5ucGxs+kiLdoXXtVGprdF6e+dPEE3RXJ9n6E4J2sqQ=;
-	b=rOPBTti4Tp5QL8+GyXfa0FViWy8Zp88ReYilXkeqJ6Tjdti/iWTAsghS25eNhw/GE8J4
-	 O5AOjPWoSZesr7sgp5/CQKZTA4TTbUbfdXN48Pir6l0S9Pq0nmZjUWh719+9z1UbqUhOz
-	 ZhweDfKDZvctfWUjNPh+k22m0EFrGM2u9b/s4yyG9bPYINF6hX2byZPrfVmpV9ODtOy69
-	 oevVy0kB+vfxF0NtjyKxEcojq2y/h0OqGuxS6Q6OBYnddl+kTJO489Cv937mm5PwfvHNE
-	 IkYIE8hD01LKJaAWI0yLj6TviFCpBzchyW38xh+9tAr9Xz9VShBlAclI3581kdSUNPw==
+	bh=fDprSXr9+8pELZCmG1KAo8qJqTmxqjus+3/+HTZv+i8=;
+	b=zbYN94gx22RaimzbJB2kvPI0UsJDccmgulXUdl43W8TptMgx3sP5Xc1lolI7bX6VI/2X
+	 r33DRZP93B7qnEx2UQzxS8ORl2PxmM5xNrgAVsNOxMVB36uXaItTxxigNYHqyD7Ft0YJy
+	 2rACra6ZEGXxNU9he2mtgQRAdr7BuOAU+Jpfbm405hgCWY8X+77BT/RzlifWkt2c4VU4W
+	 UxlyjtwTWlVi8p4E3d165NcOPMYnkMWwzur0PKw87+OjWFW2q/i0volXy5Zp1aWIZMMzu
+	 DLH6gcHtMvi4kniHoTiMQxsy6j//QPCWuu5n2LNNFqHi+xPGn0XDvSM4DEUw7ImWUVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lgyk3n32;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/kUvnso";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834DE606A339;
-	Thu, 10 Dec 2026 17:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1996A606A33B;
+	Thu, 10 Dec 2026 17:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lgyk3n32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3791F00A04;
-	Thu, 10 Dec 2026 17:15:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/kUvnso
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CC61F00A10;
+	Thu, 10 Dec 2026 17:15:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922907;
-	bh=l5ucGxs+kiLdoXXtVGprdF6e+dPEE3RXJ9n6E4J2sqQ=;
+	s=k20260515; t=1796922909;
+	bh=fDprSXr9+8pELZCmG1KAo8qJqTmxqjus+3/+HTZv+i8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lgyk3n32oC/5tsd+oKrrM2J+vP98ZL8U/VRWuBz8rR9Csc3sX9k1ZniP2FAyWnTkQ
-	 uHJB+bAs/LdrIGjuSAPWOh5wYOJ0CQiW5tOxlqR9p4dmXs5aERmR1AH67xnQcZvVTb
-	 voeWCZVwaNWCfBmg2sDDq7UP+KctBAPbcVr4Ia87HfhOPxwsuCNiZfzMNJMageAUFU
-	 HXwZCjjJ0rOHBfJKZzqpqn486La2+BVwYbpxDQMYtb/04xp4j2buwjX2+Ht7gr4EjL
-	 2mmFbLYidEtVOanKmW4N13R4l7uodXIZjHvR7D4ciNC5YHE8oO9atenbLDZtebuvt/
-	 WjoBVl7qNO9ZA==
+	b=f/kUvnsoIiGiM/ENfGVWCV5c+cxOYl0BTRtBg6OI8SNjvPPkko3tysMDzf6n9sZpx
+	 NGSVWto0xR+/iepuQN4HdnwRA+7gHw/8/SFJLSElcvJQxnJwAlKSJH0/AZaKyQi2H8
+	 9tZNYM2BTQGelpM1ulgKFJ0p3CDN5w9jhFU44aCZ/+YICmazNfeqIpS/TeBSS4AskF
+	 shgJbuosocJM9fTfulKatwzxK0X/9W/dHHmDcYv5XwIQ6u1qOAMlNIPWbPjXTCHK0/
+	 pqWdI91C4RoRTiWRr97T46LkOqSYif8glFHxiwUgJBuedF7JPUmrEDbrudKF4mOKtW
+	 wp/c2fJt+wO4w==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Philipp Zabel <p.zabel@pengutronix.de>,
 	Rob Herring <robh@kernel.org>,
@@ -46,9 +46,9 @@ To: Philipp Zabel <p.zabel@pengutronix.de>,
 	Conor Dooley <conor+dt@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: reset: Add Synaptics SL2610 reset ID
-Date: Fri, 11 Dec 2026 00:54:38 +0800
-Message-ID: <20261210165440.7773-2-jszhang@kernel.org>
+Subject: [PATCH 1/2] dt-bindings: reset: Add Synaptics SL2610 reset IDs
+Date: Fri, 11 Dec 2026 00:54:39 +0800
+Message-ID: <20261210165440.7773-3-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261210165440.7773-1-jszhang@kernel.org>
 References: <20261210165440.7773-1-jszhang@kernel.org>
@@ -63,8 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add reset identifiers for the SoC and MCU system control blocks on
-Synaptics SL2610 SoCs.
+Add the reset IDs for Synaptics SL2610 reset.
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
