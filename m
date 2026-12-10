@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914105;
-	b=H5+9eyxeWb2bqcX1hAbpGujbALh9vs8DOs/JQ1SYoK4wJSLT07tUd+e8yGWe7qkXU8L6
-	 PvBIy1dhnwxlanVWdsmo2o64Lup7wEGg+RoIcQ4NYfWsPDLvrac+gs0YA6J0M0GgetlPN
-	 yKuu4MBf/RSSIXnVtCQ8iwK29YrISxqNTSuPwUsma2Dj46MS91ltlMMwHWPLmrTZSU+Om
-	 g9ebrqnSlHlzvhieSIz6u1ZCYnMdM2qFrqPugkiDJlk+JyQcdxz5yNxe2pcLK4vREVihC
-	 Gzqy99+k1hRJRcYTOugkjqFG8YT9st3tDpoOqsb5CxQrkrIjukGfKGFQu3O+MM0vY1g==
+	t=1796914163;
+	b=rZBcz8ETv1bITSkrSXw7tvizu3+b55nht6aR95UOQ0z+Sj5ZsRYfv2Z4lAv7dwBCJe+3
+	 e/xVovci8A7pLxc/tUJgiCwHB2gDdvkxm9TN9QOPEexKTTLgzzzuW0omIBCjmMc5TiGUA
+	 0/EmMZpDq02HrFzxfdgoy+5KnT7XN97IH5Fstc8zDAlOig01an36ncoKNF6MkYGVQtlV2
+	 CkzTM1JQl8AxzI17j1pq9ueCxq55NCRXKVqBPRh7VAgMfHY9mj6tZLongxg2brqSX+6pz
+	 /BaX5v4You4a0zovOfWbyWLaHuDajlIJ2EuZYKuYcUZMtT/RJBEidfhBOLbBbrtBpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uIPJcP4cpmRvRVQ+NEh1/aGI3zO+G2Xn0KWNjLGkhos=;
-	b=KpHI1vdJ0xrsgnSMYBNlxMiKtuhy5gSPT7E+iWGs1dETeLYwjSQLt7XPjBcl5CENJAUq
-	 R6H6IdgrxkhvMp4ZsvEYM2rutxIaf937jSZTtHksjY+UHMwAKld5Pd98BKSBgmu7pcF1l
-	 EGA7v5q0A1YDJY1Kz774+7OEmjlHQdg/unBsJQDjfoSt8DBNsxrE14qaLrZ78Jbm3VClm
-	 wM0rtf2KpNWV+g8sJvOXiEh8iddmO4kOvDu7X3xg9MLoKBLYL74sthAQNigqiaCSwVF90
-	 qDOZyuMLmz0ad+3mwUViq8I9rR9ruwpyHIg4/FGgz/ClvaS0n6awtTdFTSQT9TVNUiA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=yT4puwbwtxcljbdb4gHo6PRZaA0hUsVQZTN1v2bGzt8=;
+	b=TE2OSQhVFLaA39rXfjQzLqZyC+i71SVyslfV3QFwIhXOddH2hbiAodZjc5HgVgmBBe4W
+	 7oI2MNLcisoM/7PRLCFp5psm8dZBv5gRCUgtzgZ6gCQKDwvZCRWYfbuLZm4AiFtPBcNgS
+	 W8vC4zkeRfn514Tmhi2isZrCbi0IYbHkA/6JvdTZ7YY1BA060NQHFMivP86+YiclHOEQ9
+	 ojRPTB32F1wTTJbNmC8Ia8OgvLmd5WQMe29zzvbq+0368zuu+eDH+Da4ZprRDNWEuV8p6
+	 6djyM8vUgGbHcRmk7j2VeMWCUH3G7bamUvQfuB0sEBNXoJ8G4Qgzv6EW6CNUiX+Q4Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dmj9rcIn;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IISoumlg;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D227606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:48:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D227606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E229606A681
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E229606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dmj9rcIn
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38751528506so394499eec.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:48:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IISoumlg
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1098966a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:49:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914104; x=1797518904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uIPJcP4cpmRvRVQ+NEh1/aGI3zO+G2Xn0KWNjLGkhos=;
-        b=Dmj9rcInp9YUmeWnt5wOESJnF8i+Theh1lzrkLgenU+kfS7ikL36ySjxQPY0Esd+5w
-         xe6tdrtSFtx8bwflNuge/c7s1cH8MCgWqZ3ploXWZNVxzhyi/v16BxTGds0qYSkCSuOV
-         SzmDT/IeDNqIMVgSMegUekPN1HZW+0wjC/ImjrL+qcJGXNhanusn/Svdkl8R6X2mLmQb
-         NYvlGcK78xSwXcNQtFso5NHo+NcbPVvfRjdlDQQi9SSuegEtcGGzVyv2PPhraev8tkO6
-         qzAmN/vQ35PxRt59uleyRg3i/pXDcLyk9TOUU6snwhajnilwyEEa0rB3hw9h6NUNWpgX
-         Yfqw==
+        d=gmail.com; s=20260707; t=1796914162; x=1797518962; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yT4puwbwtxcljbdb4gHo6PRZaA0hUsVQZTN1v2bGzt8=;
+        b=IISoumlg5GsR5d19ehmERsi0+vvzyC4iWZXiWVB5PkcQJlkWtosn+CeqzOCAdqsKdE
+         I4Syyd2mgZbxZZ9Gn8KBlTuGsjPHTyebqyvArMjyCyxmC6i78imb/V/GpVwEbITA/XoM
+         GHsIM/2bFmjXP3zuSSKPytO0hmGfpVagDBjM9hwsXlprj3Fbtr5C06INGDdeBaK3hU0Y
+         +AjQGwxX+em0IO9TlC9a/TE+Nolp4M4m2yxazkRRPcEB0gQotYbQuq+A7vLHW01SBmXN
+         0SrEGvnPF9pA8O6qkzXf3QrTEggvfb418wbYqMP9YaBDZsmkbM13Ynk6xAYOMIe4kl0e
+         6/Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914104; x=1797518904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uIPJcP4cpmRvRVQ+NEh1/aGI3zO+G2Xn0KWNjLGkhos=;
-        b=duiKL0FMLCpkE8MHUXJ4ApLwK5nYP1s555IR+cTLqmO7eGcnyXArGCjyk23Ltimzxv
-         4wcyN2JRWPbmcnZaO8Ww1r3KjK0CG8jVj1IdZaGncmLdqC5SgMnuLHpkZKkdMnBAlU7Y
-         l49LZp06f4104Y0/O3hXHlejjgAAo3SzG1E+U2pnUeCfv3WI303Z560v+BzhdEja1Q06
-         v+PrQhEUZ47O9pnLos5bmgOollsEArzCuq2U6U10EqE8cNGHIyJenQqDh4d1NTQ+nddI
-         jZwhFQ5UGKA1G0iw3e9Upi1r/qQ43XpLsvBpbLutS5bivFI2lJM9T97wX0pBdIb4Tbix
-         sbXQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfiAoOhgsRLTovItqAF0SOjCfrG73UrjTp3NBXh+BhPhG124cGEhzq2xEJ5V4dwopJvU3lD7K9e59qlJ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAAJNDPvCUbKEWoZTguqMY8nz2Y9myF8eONsvle1T8DSJfE0Pp
-	Aomq54vD8X656zwLdCP8PvqUHHpOnFd+hKm6F5L5h2HiNbV+pKjfKZhJ
-X-Gm-Gg: AZFdTZcwEKJwmIp1j0Zaidijmamu3GKlNzLIrRpguk4BV8+ah6FxA8t8wFcAuIB+Rg/
-	+sn+k7egTLR+GFrgRh3V0JGwrPrcXwX5LlmuxiOURBoFcIHsPlu4m8ivLjm57JShgDDjbU2D41e
-	KzBXzFlvu6FCRBa8nfeHL7NP2b0LuWB4lgCUQ9EdQ4ffz4NyNK6r0zQ1+HMpAK5OC59OJTl7NtF
-	tOezkf/QzJvgYIJZFYl+b9D/+0Dh2CdwEcMw+YQyCe4YcIho4pYhO4JZ1FF5tYOMqc9G1vZl4fp
-	CQwxd76ioXVohq0rmNy7GFnsPq2Wchx3KpBNaterKEuJ96Z387GMMMReZSWscMk6i6iDr3f3WMk
-	BoXLO0UjbmxNjgIndnuaHDGULL5oJui7Kd4t3zv666yLj5Xbm29I3C5s1QutqL3cGuC7eGgLY9B
-	Ga971EPPzrsk6wi9LGXWGemwz9kq+/iPJwEoqcBw7oU4UmqhxszppmErQ6SuMoZHc/zFr+vX/lu
-	P8FZ7qc30ccIS9rYv5Xqml6JLoO+j48Soe2ys2YOhg9hoXPQ3bOx2ocrSWFvEAyF7OmlkrYr1/V
-	pHb3zj3dgqESkfAhf8HtwJEfkmREbdBkIZPB0sP8oPASKAFNYhv+qdsUi8+JaYIzKDlOcfnTNG+
-	4WzTJTXaVrDiB5bUZRGlir5M=
-X-Received: by 2002:a05:7300:f897:b0:386:a698:6755 with SMTP id 5a478bee46e88-389c33c166fmr6923958eec.0.1796914103359;
-        Thu, 10 Dec 2026 06:48:23 -0800 (PST)
-Received: from ngs-Inspiron-7586.nsolanki.uk ([2406:7400:10a:2b04:1bca:bbdc:1076:6626])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm19793307eec.16.2026.12.10.06.48.20
+        d=1e100.net; s=20260707; t=1796914162; x=1797518962;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yT4puwbwtxcljbdb4gHo6PRZaA0hUsVQZTN1v2bGzt8=;
+        b=zoDyN0K48yjHkH56USTLhyrswKgYrcIccUPUirp5NRWSpzU9xMIUYcHvAjybyK9wSB
+         FcP9CtBrP3rjIrGExc3D4rdrqJD5QpimF0HnkoAk6KRTiOBHXk6ONSpZg9NJfnK35Eth
+         /VXSniT82ek/S+mNIfXjU+2+qCZ1CU6Vg6UdQpRxFtyTSL1oSFqGEYqnHPJZlOyAcHWI
+         /b5BVLlNabFcG5hk/uGrP3dwe1J8BncgKhNq6G1EPmLda+mCHRydH6PoOBgW4B3YJffg
+         EowciYIwhvnbKO+1K3S0fVtR/VrS06kpsWR6wT5L5x8XpGlbL+cW6iEr0B444eTtU/nb
+         sNxA==
+X-Forwarded-Encrypted: i=1; AL+hErHjwGlKOePLB/UhQfoh32/BZ8vR0NAqh5CPfM2y51SAK9FEL4gg2nchnZJZwovyA1lZYNHBheYuqIWXC8Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEu7G6deJ4GfCEPFyryjRjDathw+aaNJgXmBUMDJWVv1QTEcpwj
+	zi+HsxI07ScH86iuHQmGkDteXO2yb6EQidcHP2FSU1CLyl4Yn81RVA4d
+X-Gm-Gg: AZFdTZdaxh/EaO6qz2KDgqCWpDfTpj/fTTdSny5xKMxmabBWugVlf6a43ndc3ikvFjo
+	bj4L5D2pfMF/QjE4q1IxcvfXWaNm9VF+iHyqCBho+E87FSbrhjeg3qyixD3rS8qvsmJJL10rjrF
+	QwUhYA3V+sezYFIImD6L7gT0BmU1erF/9RULtFTt876Ga81Zyf0KLZLAAJZciOM44AaL+BSWweQ
+	HMh/HKyJVgkWLjdAfeKeXLycneoglSq5VcAMbcl0s/R2eONuCToT27aEKAFG03B10fLxs80l+BX
+	u3nsYF9OGVCzHAiR1F3T88beRK+WAZ+rO9OjM4fJjHj3o3W7YX3nWijyJxUiW+YZbA50gy33OoL
+	h0v5upEk48YFl1hLdlLZxOGLbWG1ugSRjnyPgJ/HAtEIgtmM4nBvNdtF4/+53N6lkM/2Jm+vJBL
+	UOxaZzopu3LW5d38lirLxDpZNry2y49df6eRrTTP08BLqF8PSRDJJuSUTU19ebIAV0SReZTdz/F
+	KXQlhef+dfRnoLNLKPSPkWEqWRAY9y8UUK9NJk5JnvVAMgxI3uagwyAX36pAuecLlhtxucp1kRe
+	5m1sXE7UCQIwKi7g21rUjRzehy2/Jxr7K0AKt5m+W1Ev5XddZ1K6YdScFK7+hijA2BWlZGe47KL
+	etqT02JTNQZa2jTD/0bIz8RYcNRW5NkF587XT0yubog==
+X-Received: by 2002:a17:90b:270e:b0:3a4:945e:bc33 with SMTP id 98e67ed59e1d1-3b86f34ad0dmr6478989a91.47.1796914161836;
+        Thu, 10 Dec 2026 06:49:21 -0800 (PST)
+Received: from cchengyang.duckdns.org (36-226-209-114.dynamic-ip.hinet.net. [36.226.209.114])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a12fc514sm3653520a91.17.2026.12.10.06.49.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:48:22 -0800 (PST)
-From: Naresh Solanki <naresh.solanki.2011@gmail.com>
-To: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>
-Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mtd: spi-nor: spansion: remove the duplicate s25fl064k entry
-Date: Thu, 10 Dec 2026 20:18:15 +0530
-Message-ID: <20261210144816.2448310-1-naresh.solanki.2011@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Thu, 10 Dec 2026 06:49:21 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:49:13 +0800
+From: Cheng-Yang Chou <yphbchou0911@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Mike Rapoport <rppt@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	"H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org, Arnd Bergmann <arnd@arndb.de>, 
+	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, chengyang.chou@mediatek.com, 
+	Tejun Heo <tj@kernel.org>
+Subject: Re: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
+Message-ID: <20261210224349.G1402@cchengyang.duckdns.org>
+References: <20261209153749.15475-1-yphbchou0911@gmail.com>
+ <20261209154039.GV2883950@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,70 +104,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209154039.GV2883950@noisy.programming.kicks-ass.net>
 
-The S25FL064K uses the Winbond manufacturer ID and has the same JEDEC
-ID as the W25Q64, ef4017. Its data sheet (Spansion S25FL064K_00,
-revision 03) also shows the same status registers: BP0-2, TB and SEC in
-SR1, CMP in bit 6 of SR2, and it supports Quad Page Program (32h).
+Hi Peter,
 
-The spansion table is searched before the winbond one, so ef4017 always
-matches s25fl064k, and the w25q64 entry, which has the locking
-information since commit 3b1fba74306b ("mtd: spi-nor: winbond:
-W25Q64JV-Q/N: Fill locking information"), is never used. As s25fl064k
-has no SPI_NOR_HAS_LOCK, the block protection is never cleared, so on a
-W25Q64 that ships fully protected, erases and writes silently fail.
+On Wed, Dec 09, 2026 at 04:40:39PM +0100, Peter Zijlstra wrote:
+[...]
 
-Remove the s25fl064k entry so that ef4017 matches w25q64, whose flags
-also fit the S25FL064K. Keep "s25fl064k" in spi_nor_dev_ids[] for DTs
-that use it without "jedec,spi-nor": when the name has no flash_info
-entry, spi_nor_get_flash_info() falls back to the JEDEC ID.
+> ISTR suggesting deprecating/removing fake numa support for x86 due to
+> qemu and friends allowing spoofing all sorts of numa topologies in a
+> more consistent manner.
 
-The flash is now reported as winbond w25q64 instead of spansion
-s25fl064k in sysfs.
+As Mike suggested, I replied in the v2 thread [1] and asked about this
+there. PTAL, thanks.
 
-Suggested-by: Takahiro Kuwano <takahiro.kuwano@infineon.com>
-Signed-off-by: Naresh Solanki <naresh.solanki.2011@gmail.com>
----
-Changes in v2:
-- Remove the s25fl064k entry instead of adding flags to it (Takahiro)
-- v1: https://lore.kernel.org/all/20261201071521.216993-1-naresh.solanki.2011@gmail.com/
+[1]: https://lore.kernel.org/all/20261210212707.G974e@cchengyang.duckdns.org/
 
-Data sheet: Spansion S25FL064K_00, revision 03, July 13, 2011 (Figures
-6.1 and 6.2, section 7.18, Tables 7.1 and 7.2). A copy is linked from
-https://dtsheet.com/model/3255399
-
-Tested on a Tenda AC10 V5 (Winbond W25Q64) with a 6.18 kernel, using
-this patch and the w25q64 flags from 3b1fba74306b without
-SPI_NOR_HAS_CMP, which 6.18 doesn't have. The flash is detected as
-winbond w25q64 with HAS_LOCK, MEMISLOCKED works on it, and the JFFS2
-overlay is erased, written and kept across reboots. The block
-protection had already been cleared by v1, so clearing it at probe is
-not tested again, and writes use 1S-1S-1S, so Quad PP is not used.
-Also build-tested (W=1) on spi-nor/next.
-
-s25fl004k, s25fl008k and s25fl016k also use Winbond IDs; I left them
-alone as I have no hardware to check them.
-
- drivers/mtd/spi-nor/spansion.c | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
-index b1b14ed..59a3c73 100644
---- a/drivers/mtd/spi-nor/spansion.c
-+++ b/drivers/mtd/spi-nor/spansion.c
-@@ -1061,11 +1061,6 @@ static const struct flash_info spansion_nor_parts[] = {
- 		.name = "s25fl016k",
- 		.size = SZ_2M,
- 		.no_sfdp_flags = SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ,
--	}, {
--		.id = SNOR_ID(0xef, 0x40, 0x17),
--		.name = "s25fl064k",
--		.size = SZ_8M,
--		.no_sfdp_flags = SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ,
- 	}
- };
- 
 -- 
-2.53.0
-
+Cheers,
+Cheng-Yang
