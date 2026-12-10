@@ -1,64 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.45.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928579;
-	b=gJQMGUwEuWwiMiwKV6XvHcWwHWSGsW0H5NATROcHWWqVQDyFdb5DkFaJWP4LHnC7gQLx
-	 sZwKkVJxjurFonNO5IPQwfbFWt/E1ecrZhrr5/u16xwkNsGZkQaqjXkOpiB2AQnuZ0aE/
-	 BdnBrfQjE7WY1ydkcDtwc5OUQAgsyrxyPIKjxfPyqiQdiw89X3y0oz4Yr7TwQnhFtp/FH
-	 OjKmAOsKjSxGl9wuJSxWOjQlHwbCzFfnAvSn4h9FhG2bD0fRON3xZBIxZZ9E/T7XZpCKr
-	 FVsFya02ZSqzC3wRbHjjHM0k5G7ynNX7paPExC3F+a7KPGMQnE2AUG4AA5EqtBiNX4A==
+	t=1796928572;
+	b=VjPaCWxcOdPU5SioRu8ljJZI/mYjUCA68srE2N62GZDhwlYDVunT3b/Q/MXv0y/kvUNV
+	 IcLrmzfHSgYZF5oV2fyttR8hFAVV8k5br/u2LZyQdxc46z0oTr7iSoi8aENhAKq09fQaA
+	 vQOz9yQO+KlQRWtQHsRTpNJ9Mo5lZnhvqnCDybXW2eS7z5EYZlV+ibs0wNuST7PvaMl0q
+	 PH8c4Fm6o/17f5mZX8FJxBYHdeoePUyUAf/XZAE4p/c05kuBkVcuLC7R831cuWo8by15a
+	 IWVbeL/k2RGf01Z8FAm1z0inu+WXUs8PUlo8TtWR8fhRJgUWPhzCR6HRRTpOnygPRrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928579;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=Tr2mD2EvmPe5Q54utpnZoeh4PkKnYILCUJ53qfYAcgc=;
-	b=eheHoUVBjjHbl4fxmAqORI7P96danqpkooA0cz2dTMSDOz/r338NFzLcHKAgIUNcNdqN
-	 nb29YAsroP83xcSwHlwTaxF0+QMg+FCHgnGiBYhPBVxz4Ii1NURYz3aZDZUS6vrrXlWnW
-	 G6AaLhw9t7YXKWT4e4g/mKI6+DRiFPm1J8HAew8PQiMU0Hslhu2ooBMhaeE1SIzqPtTY4
-	 UwO3Iwl2mJ/kqqEdfgJUo26sfUK9CFyY9EkcbpI7z0Ck2WgbxNqrGhIBX5xuzrQmKuqTD
-	 UvhIy27+xmcO/0DAtivi6qxC2lu+evh4F5MeJ5xvG5tmnsRfFu0pU8izH2hbw8TPOFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1KxABoKVCGP2HYEB1ZzO2ZyFHoWz/ePFT5lo9odz4I4=;
+	b=TkoahaAto0Nl5DlKTte+e2RYu2AN9H5PZA8tZ1gguGNwQGBoC9f1Z97jfxZVdjd/sH5g
+	 yq2OVdnCk57VObyEaVe3FqFp/f62F6THFiNzwLOcz+z9w5n404EEK1oB9H2y4MbdIEmEY
+	 wiJfioOt1oXSIPZuHZyrS2Xw2LYU7tqtftI8z91a2BninhymQHF1Myr009Fo/XRQyZJPA
+	 B4t9k4k7LB+T1jsjLlxtkADYNHHq7BqnSJffNw/vntFOAbg6iZOzSXp95N5sJKks7QUBd
+	 4fBOs8t/w0LgE8WtRmwACfmTunkpKZsoKhU6FkH7xEZFzREa9RFZqJiNcpwdb0VtleA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=178.33.45.10
-Received: from 18.mo583.mail-out.ovh.net (18.mo583.mail-out.ovh.net [178.33.45.10])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YAhY/j/w";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856F0606A69F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 856F0606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.54.35])
-	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jlhZf5wgdz69X9
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:49:30 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-6sgp6 (unknown [10.111.174.226])
-	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 50D73C2443;
-	Thu, 10 Dec 2026 18:49:30 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.110])
-	by ghost-submission-7ccd8bbbb6-6sgp6 with ESMTPSA
-	id jY4vFjj0Gmv4QS8A3IVX6Q:T3
-	(envelope-from <ardox@axos-project.com>); Thu, 10 Dec 2026 18:49:30 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-110S004e7d8ff03-ca32-4d51-9852-498566d09ab7,
-                    6D0831E5C9A758DA2E89FBCDFB80E6B5C633EC0C) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:88.188.1.141
-From: Adrian Arjoca <ardox@axos-project.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v2 2/4] HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD sensor
-Date: Thu, 10 Dec 2026 19:49:08 +0100
-Message-ID: <20261210184910.14167-3-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210184910.14167-1-ardox@axos-project.com>
-References: <20261210184910.14167-1-ardox@axos-project.com>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0BCC2606A31D;
+	Thu, 10 Dec 2026 18:49:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAhY/j/w
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2CB1A1F0092B;
+	Thu, 10 Dec 2026 18:49:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928571;
+	bh=1KxABoKVCGP2HYEB1ZzO2ZyFHoWz/ePFT5lo9odz4I4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YAhY/j/wl3rComu/KAEDAAAMeFqXS484MfZrocdocS9ySuG9DDbvN0A49yxakJ5iO
+	 Q20ntG6eD6LyYHKEqQA+UphYeMQQVna2UIv2Vp6343X4fphm2jQtO7b1o2BL0fG1My
+	 HFr4QRhT6R4OhIfK9xu/qkXsU3YalB9DUyhuNTLY+ZjIV7O4F5SvuKZ35qIYK5OezH
+	 bS8iV31WbJaHsZDy197/BOZW2xaLytQT6Qbe5O16Lef0hYhbwWtMEPeI12RUZ90x9V
+	 M9w331AU2+wU9LT9FBtsGQliKxMx43wKFI4Vo5o+J1ptZBZAZA4sQLZV1FtLwlE1wN
+	 +85sjk4yUd0aQ==
+Date: Thu, 10 Dec 2026 20:49:27 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axr0NyxXtY4UpjH1@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,98 +116,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 17598378496563866346
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGSmClWVEqQOWO9iJYF5NT18K1ki9lzoCC/7dG6aPp+EdKvmFRCayRb/ypCqNmpM+VIuNXEJ/kZ23P5Odh0oe0+eo7VGfnpcyAFz4EydA+7lI5zUzws93aLzQg/NkS9EtOVAedvUyqA7oatp3CUWmO4YKwQ7g5SChel/TggJi+SyZBrx6+V8RbGyyO7NjnTsjKnAKvmDEvvyyQDC1mauQMrGNgM3E3eHJaRlODY1oTLH9H63pVMKDbE5LK+ECBm0OiJI/PkM0gmtu7RdqzP0Zvdj0PDoOuwR9vHk63OSIvq1V3HlB85XwHConLgBLeYjxovOQ55adTtsWkqZGn5RJdTVYhMQBmzYXlgL5vyMujznb1DUH7qDfXlISS//I1Nxcsejf6zi7J3VjrGRTj6zWfMgzTo3Zo8/J9SaWZA7N2GrBhx7ZZHWsPdNNWrpCABcVeybOBqWD4qSFdD9uLeLcah5mksmt8bGuB1wjXhP9iTx4sG++ik9hRPzELrJcGsOZYZ9xxqpWMESeFilOPW6Cb6cMD+QmTMY2MVpOsnhNFvchlcJWXU/5J7eRKNXFZlyol0B2qya2Hp1n+J9+B6Bf4oKsHAzF1i8JvzY9VChZd/JEas336/noprWCgC5gm51DaNl4LxFkgiwDvJNhwsjCQuRjUa7HeP6hepYfvA4rwzGQ
-DKIM-Signature: a=rsa-sha256; bh=Tr2mD2EvmPe5Q54utpnZoeh4PkKnYILCUJ53qfYAcgc=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1796928570; v=1;
- b=0KIny9b9qS2NbFlJ8pB9O08gY9kdUBw+a2o+1kKv/e2NDGMrj6fZiFrrFFSn5sXTDD0EL+yR
- kHdgbw6soIpXRwZT602qrBOMiLHgkHJWkmID/2exXrjslAMmPcgcdda+Mlepm0nf8UK7OHL5m6k
- HLwLyp0nsu2A7cYYsJPHAGIoEKIzQZ8bt0Hqa42jmk2O3zRh/vDbNPNdFEGtriyD3ZTtrXzeG71
- oyGUuNIg/XWjtRdMaW3k+8//7MiTxWRpE5AEPks9UBSnNVguyG1LIBau8yZ9xZkBy4nTtQpLQdQ
- meU6k2l6w5AW8RF5PlIJIVZkFHd4hECasTg9l7dUxkerQ==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
 
-The Human Presence Detection (HPD) sensor integrated into the Shinetech
-ASUS FHD webcam (3277:0059, found on ASUS Zenbook S 16 UM5606GA) reports
-1-based enum indices (1..N) in its firmware reports, while its 971-byte
-HID report descriptor declares 0-based logical bounds (0..N-1) across
-seven enum collections.
+On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
+> And stop brain-storming solutions on-list.
 
-Verify the exact descriptor byte patterns at those offsets and shift
-their logical minimum and maximum from 0..N-1 to 1..N so HID core and
-hid-sensor-hub do not reject valid sensor reports as out of range.
+Thanks for the response. I'll go this through and improve the test that
+I've been developing for artificial concurrent runs so that the state
+graph has chance to end up some of the conditions. By doing that the
+feature will improve along the way, or shows that it is not feasible.
 
-Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
----
- drivers/hid/hid-sensor-hub.c | 45 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+I'll make the test itself run with mainline, with runfd, and later on
+with cells.  I can test runfd and cells even  with the same running
+kernel, which gives fourth test target.
 
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 28d5faa3e..971685f46 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -17,6 +17,13 @@
- 
- #define HID_SENSOR_HUB_ENUM_QUIRK	0x01
- 
-+#ifndef USB_VENDOR_ID_SHINETECH
-+#define USB_VENDOR_ID_SHINETECH			0x3277
-+#endif
-+#ifndef USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM
-+#define USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM	0x0059
-+#endif
-+
- /**
-  * struct sensor_hub_data - Hold a instance data for a HID hub device
-  * @mutex:		Mutex to serialize synchronous request.
-@@ -889,6 +896,44 @@ EXPORT_SYMBOL_GPL(sensor_hub_device_close);
- static const __u8 *sensor_hub_report_fixup(struct hid_device *hdev, __u8 *rdesc,
- 		unsigned int *rsize)
- {
-+	/*
-+	 * Shinetech ASUS FHD webcam (3277:0059) HPD sensor uses 1-based enum
-+	 * indices (1..N) in firmware, but declares 0-based logical bounds
-+	 * (15 00 25 0X = 0..N-1) at 7 enum collections in its 971-byte report
-+	 * descriptor. Shift all 7 ranges to 1..N after verifying the bytes.
-+	 */
-+	if (hdev->vendor == USB_VENDOR_ID_SHINETECH &&
-+	    hdev->product == USB_DEVICE_ID_SHINETECH_ASUS_FHD_CAM &&
-+	    *rsize == 971) {
-+		static const unsigned int enum_offsets[] = {
-+			19, 44, 72, 106, 140, 450, 487
-+		};
-+		bool all_match = true;
-+		size_t idx;
-+
-+		for (idx = 0; idx < ARRAY_SIZE(enum_offsets); idx++) {
-+			unsigned int off = enum_offsets[idx];
-+
-+			if (rdesc[off] != 0x15 || rdesc[off + 1] != 0x00 ||
-+			    rdesc[off + 2] != 0x25 || rdesc[off + 3] < 0x02 ||
-+			    rdesc[off + 3] >= 0x7f) {
-+				all_match = false;
-+				break;
-+			}
-+		}
-+
-+		if (all_match) {
-+			for (idx = 0; idx < ARRAY_SIZE(enum_offsets); idx++) {
-+				unsigned int off = enum_offsets[idx];
-+
-+				rdesc[off + 1] = 0x01;
-+				rdesc[off + 3] += 1;
-+			}
-+			hid_info(hdev,
-+				 "Fixed Shinetech HPD report descriptor 1-based enum bounds\n");
-+		}
-+	}
-+
- 	/*
- 	 * Checks if the report descriptor of Thinkpad Helix 2 has a logical
- 	 * minimum for magnetic flux axis greater than the maximum.
--- 
-2.56.1
+Some of the issues in this patch set that you mentioned have been fixed
+but it is not the main focal point anymore. It can passively improve
+in the process.
 
+I have a few possible bugs written down that I need recheck outside of
+this feature (or actually source is yet to be confirmed). One of more
+obvious looking I posted already yesterday for vdso/timens, which popped
+up by reading call traces of test, not through failing test. Sent it
+just in case, not 100% sure but at least Sashiko confirmed it.
+
+Br, Jarkko
