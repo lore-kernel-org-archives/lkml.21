@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869826;
-	b=DHdbWhRZEMqwz7BhUIjMnLVF/ai2Q8/lghKGweV9dNaYsLV8z+LSZyxa/Kykv8pzqUQf
-	 ypxNNn0mv2BGhLoE6Pqn/LDiz8CAKsR5/it91GRvRZud9mqU0kbaVbtgLg2DnieQR6A6S
-	 sL8nlxBWJYMceaqUqaczbmRZE8pe5S0mQGufDu+wRv89ZGwiKp7Jc0iKq31nxjMm0fJnu
-	 7njo1u4bz2KFfHLax/xIvPr66+ClHtwjtB5KHufDnEq9FeRbJwTJJyQI03ulv60iBw1DP
-	 CbHrnZV8oGx3EVQTnhAUV0ZqjKgLrEHOMHXxHxi+9Wddlvialz6SQ4bgIyvt5CDQuew==
+	t=1796869829;
+	b=b1eEbzYHHL6CBscw1CkxcmQoo//iJsWdn/F9Omwo6nyEdxSCi19oEwBDZB+0rK89Imx/
+	 fx+TwYu2+oJOaQA9bYSvtSc7jGEGtY+xibIRI+fltCDaTaSWUAuDTjWcJLZhAKfjg8Yyc
+	 aLqXP1XICmJrUG4zhZ6eZ1jiqbyNdi7ejw+jAV79Lth5V8Wychulben+LhvtCi3bvraP4
+	 NlMdO6AvZ6rQW6edMFNLrIw7pciwvAvxRjm/EGL0RZLW2EQ4D7ykderuTRaMzpzD31Hql
+	 FFnlkMFSYx8csEP5gk41TcupCgz4eBQkhQKZsJSvnA2QhO3Djk77Z9vx4twq4/QJzlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869829;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=OYe8tZ5wFfDj5l+pvb2mBYmoD8kq9E+vHpmx16o+3k8=;
-	b=CO6ICiLh8BkoujoBP8jcEUUhOs+/GZKIUKRE7yMQJjAkr7qFsFwloqp0ZZOWkGTg/NvC
-	 c+EtElnb/a7bFhz/+gADwGyuTr3RWe7WlFcgiTPaOsOkb7GOf0VDg7UekD2DN+MiIBFOC
-	 5RRHu0EXCbOSjeAhdYum57NZFwLaDLn2tZLcxdBeXnc1C3NaNXQf7Y6U1G4BqjaCQuG4u
-	 XVQI5URuAZqUFnF/oYV03yOYXEgU8QKhf0d9ZHAvhCiWjwJ5+fua5aj8LUe6Oyt54DiQX
-	 eKlVkdTatRgHea+J7bMtqD6H051jSl2RX/zcmtTopTtvZZZTWkWkf0ZmmazOjrfaXvw==
+	bh=FxA4eN46D68AAJ2EwrwPST2PojMSste1yjCyd9CR/1o=;
+	b=5eoWbn8UDse1iYlUfUMqE+3vrwy7ywj55vDwDXUn1ulDVB6yP7mag25dZibO5rv0eKVv
+	 ToadIAKzqUqMlmPmDaWUatxcFLTRMYK9AGc1VcEWSo9MwNiKG+yPyt2ZbiPlPhH8uORaD
+	 oMvP2icy8l42RmkWT3r1+KfXq88bIkAtq+/rG1nV93Ksndk+ReuSgFqNOkT+fuH1X5D4W
+	 6Srg595IwrwvnZ0jq8WgA2b/m9L+Onj1Z63z96wEgsZGJ7DNB1B1cjVsP6Vw2sohZn6NQ
+	 bIfHkssm214KyWerDSkUlKO6QX+Lep4uLIuTjTGSjq6jpJgcxT3wMpTes/usJteV3aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYMTnjoY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJhq5rzY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2994606A69B;
-	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F220560A262B;
+	Thu, 10 Dec 2026 02:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYMTnjoY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07B61F0092B;
-	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJhq5rzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A279A1F00A22;
+	Thu, 10 Dec 2026 02:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869825;
-	bh=OYe8tZ5wFfDj5l+pvb2mBYmoD8kq9E+vHpmx16o+3k8=;
+	s=k20260515; t=1796869828;
+	bh=FxA4eN46D68AAJ2EwrwPST2PojMSste1yjCyd9CR/1o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=BYMTnjoYsj4up/aa/2Yxy8Kwa36UFz33gMjo6tItqaNaq8coWYG9CwaDj9nMugVEA
-	 SuW9TjaXiQp6k6sMcdpeL9hpk/2+JJ9u3Xns4s8kKBbWDZnvKe8awRSd6/yAAU5DNe
-	 pGEGHRBxu2Q2JNFIQ4FOfugbJ6OOdFLSDj2mawh+xnmEkYO78MUP5HQQWgV1bILKwS
-	 /hjLeN+m8mupPsc2yQNLVYBOQebeC9OvL+r/UIhlwwWUnggAcIKSJKD1GboCx0Sj0W
-	 eY9peSOdA6OoggjxqR74xLldcp6kmcqOzqYMitJRGDAV3X25KKjD/uplNY9ZA7fv8L
-	 FrY5a/p/mBxKQ==
+	b=WJhq5rzYEQd49hDv+F5OfSHCZnT6TbkCBzbH6ehHSlMT6rmQ07Yf5RNLCHYRpLfAS
+	 yHsNSIwHJVpFO8TIXLpu2eRtI+UsBk9Qykzo8vxVoCeL8oga+gdPb9bNjchB4zXGW8
+	 8JZqpjbPdSwgmFiBFuCDQtel4GO/YHmUu9gaJZJ7PYJ7CM33IQH/VRoCbzEXGBFhAk
+	 OkHlBnaN9uU3XOwBqt2ObmPS+iLxwulDPYRQIzof5+t9SV21YTwKK6wIuXWWjiuESU
+	 CmwU91VZ7YRTc+tjDsqXMgpj9mQE9+29NHp6+q93+y5wXUL4WnQkDWKur/GEbxGBBU
+	 KzfoIM+RmPkBQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BAE380AA5D;
-	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D01380AA5D;
+	Thu, 10 Dec 2026 02:30:28 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,46 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v10 0/2] net: phy: dap8211r: add LED control
- support
+Subject: Re: [PATCH net] sfc: siena: use reset_work in
+ efx_siena_sriov_reset_vf_work()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686982415.2773679.4519638066241304779.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:24 +0000
-References: <20261205091933.3244976-1-a.shimko.dev@gmail.com>
-In-Reply-To: <20261205091933.3244976-1-a.shimko.dev@gmail.com>
-To: Artem Shimko <a.shimko.dev@gmail.com>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
- netdev@vger.kernel.org
+ <179686982714.2773679.7764530277145467683.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:27 +0000
+References: <20261204031110.1758569-1-zihengw03@163.com>
+In-Reply-To: <20261204031110.1758569-1-zihengw03@163.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: alex.austin@amd.com, andy.moreton@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-net-drivers@amd.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat,  5 Dec 2026 12:19:29 +0300 you wrote:
-> Hello,
+On Fri,  4 Dec 2026 11:11:10 +0800 you wrote:
+> efx_siena_sriov_reset_vf_work() is initialized on vf->reset_work via
+> INIT_WORK(&vf->reset_work, efx_siena_sriov_reset_vf_work), but computes
+> vf using container_of(work, struct siena_vf, req) instead.
 > 
-> This series adds support for LEDs on the DAP8211R
-> Gigabit Ethernet PHY.
-> 
-> The first patch fixes mistakes in function comments about locking mdio.
-> The second patch introduces a small helper to write extended
-> registers, since the LED registers are accessed indirectly via
-> EXT_ADD/EXT_DATA and implements the four LED callbacks
-> required by the PHY library.
+> When the work item runs, container_of() computes a mis-offset struct
+> siena_vf pointer, causing vf->efx to read an unrelated field instead of
+> the real struct efx_nic pointer and triggering an invalid pointer
+> dereference and kernel oops in efx_siena_alloc_buffer().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v10,1/2] net: phy: dap8211r: fix kernel-doc comments for extended register helpers
-    https://git.kernel.org/netdev/net-next/c/84cac9e99f40
-  - [net-next,v10,2/2] net: phy: dap8211r: add PHY LED control support
-    https://git.kernel.org/netdev/net-next/c/770a908bb160
+  - [net] sfc: siena: use reset_work in efx_siena_sriov_reset_vf_work()
+    https://git.kernel.org/netdev/net-next/c/d2018cc95ec1
 
 You are awesome, thank you!
 -- 
