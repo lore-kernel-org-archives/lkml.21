@@ -1,112 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903276;
-	b=JeZVPvjABXhQDwKZ2pvcYdMTn7se5p3uLw2KxRwOtcgWn47Fc8ljy7S0RP3UyAXP96cZ
-	 +SdjU8KjXzLGn9g9Q2aSHGJWtE4arfL1u0gKyVM3+++OkCXeqwJehaS80R54ofZpB9/cz
-	 YNXltmjID0+NHcSB4ECT6d1tY834WGgsrWTcZR63ZF453BsgxB4QjTHKUUP4hOhQtbwpX
-	 tnRR7pQzQiuUJC5lnX4TDQoVVsr6riFb9VYa9bj59FUHHB5FRTztVXBSQh5tDhdN9OOPe
-	 +tD1QId61P7Duv6i2MxjuTE2NioZJwX+TfdstT3RfVtNuaxUGKqzzPGKQUIX7KNxfNg==
+	t=1796903283;
+	b=f17oXEWmzU/xGPyqDGp4hqXcm2U971NTyaiE06grXTSqI9/xUrB45IbC4zmJk6Ez9duX
+	 /Z+SiQjTUIGUIIvDVbW0Ke3dNDNS3QyGwhCey8S+S3KmlN2AedzZgx1fIN3RoJEKziBu4
+	 WOWGnqWJMVYQIsLogO4P8emFjaTDNO5PFR3braiSyywkyeuswRGKtJrA0O7Es4LxmqwCj
+	 oS0WMUy1SUI01DdcURSlnK5d2gDfvyf/KLFSz0D6A1w6BXYFGC7GbaLhSjPuVGVb8Cvu8
+	 KbFwiGly2Gzh2olaKKIn1WPjROIH6JwS/ivS+qVxlPspbLaWO01XQvS15HJdUUaOqeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903276;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
-	b=yp9kEJX6wVCzgdOrulnMLMmmBw8hJf8/Lx3y+M84uwJXjC9/EQ/NIZfRkVUx2lzkUQDi
-	 ql4RbBVnFXGu1LzA9DB6XvmK6xPOpgjn2mhdzRsgo/wUaDEr422ZPeaqu0cqZYDoJhxNM
-	 PmPzY/fQP8lhAv4zV+xl9bs0uix9L5Hj+H2Vgr9nR46wOHnEMyrzXq5ucL/SsjoK7PNm/
-	 EhYWkn3KE3MTJuXhjXxR+vO9PNLV+dCHseakwKU7nLaTdS6Zu9DGDkt0fyXra+3DilqdL
-	 EmoV6uAb23MsQZkfKC+VUTI4Y2Z6ug3rDg7upJB3EYzIJjySuToLqQFRXLiYbfCaMnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903283;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LxTIzMqxxRXVSnddRa1yyC5DhC6CNGcKczS0tIi2NaQ=;
+	b=MEVY1DLQHd5n3/na5L2+jM5ruYLvN2rwuQgUHjiktb9o0una73iPmOPh3JRqmZisA0fu
+	 mOqKCJ7VjR354PIlMwrhPMmLfTLvIiKRt7Yo9y3gB9rc4ynhLmAqotfcRPt0jXOI7dBEV
+	 m6UkOPs0nbe5SAW8D6vcjIZXs74UXKF5EdQ/9+UoLAj0YJO6n2btXSaC+fvo3x6wLBbGF
+	 RVzrMmVNF+J9E92Q+ktkBYW6+xDbLXoVqHiTQFUKSwtkX+JfOEw28tGwd4Ri3LqDmvf0e
+	 7AjJ8JzMNFrUtWJyBLH5pwHtRbCsF61xBod/l/KShjRCC4XorIgQ4JwHFOv0gnZ0ilA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHcNU1hn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZQK97xJa;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSfkbFnN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78188606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78188606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26875606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:48:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IHcNU1hn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZQK97xJa
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9Rdkb3562454
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:47:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=; b=IHcNU1hnFcjWatGD
-	ckFyFTIXizoUrKwnd/zk/09IeQNZY1yjb5vqrhi88zQl/k50QkWsHQJhAVh+JVEl
-	ldWhTmyNVB3XKtip+VUSvH9lj4f1PX9lccGScfDBZSlNjnxXNo97Lw1ahjGa/s04
-	A5N1iGBZ9iuHIVX7X0y/OAjcMeSAe6HR3nS1jBpX3J1WY1RqYNaJ/AAWiPcMoQqt
-	K2/chi4Kk4Cp8ZmYMOLqB+iO3s4uupDQNN0fTi3Q3ne3wYlxLG1tecNX/Avby3/a
-	ULuZM6eQNGfcQ/qMzIWs88IxqZ5pJ+J2PNn9JDFMPcsfyalHAKfHUoRdeEnLqqGH
-	NGRmyw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfdbpu634-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:47:54 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-54e4ecd1b4cso4305051cf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:47:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796903274; x=1797508074; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
-        b=ZQK97xJazsNvJB3OtsY3Kc1+KCQeVKCIZgW+4p2gvurOH2UveZGxfz4vEAB4Futvde
-         3ZoSLGCtXhSMbny2mUtjqyrTp71jxpx/CV1ePT6SK5eZTp9UYNs2cGPQucnKqgqZGuM3
-         hh5fKdMxGfTP1cuSoyrkA6DgMRIX6c3AORAoVThN8vQJ/ZiH1itNKyh1rPEj5EPvWvAH
-         k/Wc6rCmvUFtdTxnT3ACRkijfjFWNFah9MzIhyBagslrziHT3gGpY6Qg65MOJ/RYjhI5
-         r6uS+8Qwrm+xVlp7hbNtU4DsYKn68KE3SphE2xQ1gtcH1bHyCVC/p8maXZz3OmJ+Kyeq
-         NClQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796903274; x=1797508074;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QNWGOU11lh77Ms+S2CT3v29KwqgzQ3JQXwQfLOHqBFU=;
-        b=BZsfpjKCrSOmsIWuBYxQhBWE9AfVGggrmRbS4OU4b2rrOR3tZKG/TIkr24mFMYWfzP
-         dOg2OmvCkbmWyY5QhWpotCdLO9+VV8A1D4VtFYiQj0RlulI0npkGlsWeG6mM0V7b0oHH
-         gaOaPy9Ib++NSimHwYIMkDZDBPoYaBTY2g+/jlqnEJaVFUHcPqGm2s0h1PaFptOYhpl/
-         ODxphsbVTGCRoL8499WbNttOSZzI+y6eL4vl5LE0MdkVxJ0T/O2Tb5duFck8Wm19FZGv
-         MPAdXBWd105KCwFmsoWVAP+ipTb7qAnizjRk3MjcY5cR4PZSOcWmF1L0YI4J5TMkTPwB
-         0IVw==
-X-Forwarded-Encrypted: i=1; AL+hErFuZXd5Dtt3z0WIvRQFNtfagD+hFlduAOnkB9Mmef9IKBdk/cVfQRaC2EnVB1arzQk+MDP+491SjjCb46g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEE3DLART8vBVdzm1ozCxk1WgJdgd5b/eHRaC2uNzat/KjJH+A
-	nSeG1XKZhi7l+g+p0F51J4RDAZVfi+c6hovx7OXPPHbvGs4nC8RIcpAJRqmqna5rncA3TX36eHH
-	sthDcSfsay3KQbRtZ8Uk3QN/OSRsjAmvETEt+RUYC1QVbb0TyJ8NrjuCok1BNyTxXr2Zt7sFMPh
-	8=
-X-Gm-Gg: AZFdTZfuoy2KtGSmJVHi2plTGf8em2OWjtj52LSyHDM+1N5dSjzZ2emr7UPdvHyEzJQ
-	SIXIiKByXy/pnyKd/6vGm+/J9nQAJJiGNy9OhheIrkB0FKk/A613xtBG/XovMva1dFnbQJ7DDOi
-	YHfoj43HcADpzXyrStxpDNeE9WphiQca0bhQ6RtrxWklDmCf8CL2ffsQmfjX5e3aexLr0mOLO7h
-	yKBUEc0iMHiq7coqK4GkXHvczId86iPBphzt0ebWfSVSm3B0FsFmmHO9OeMMm0RKqwTlDyBeQ5F
-	0Nwf+roKAajCvsXNlU/6Mr3oyWYdBbb/HSs+SLtVxqOgJb9WNlH4TNFxw3Kk9RB8Cd0kvpN3m+b
-	6p+0iNVmEHDZiNkm5Kf8srgusVOpnJwAw3hUnEGNdrVnTdsJBLhIEUncsfKj+CINuozYd73I=
-X-Received: by 2002:a05:6214:48d:b0:921:f3fe:2536 with SMTP id 6a1803df08f44-923ca4c993emr89047396d6.5.1796903273810;
-        Thu, 10 Dec 2026 03:47:53 -0800 (PST)
-X-Received: by 2002:a05:6214:48d:b0:921:f3fe:2536 with SMTP id 6a1803df08f44-923ca4c993emr89047146d6.5.1796903273395;
-        Thu, 10 Dec 2026 03:47:53 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7c19sm184243766b.34.2026.12.10.03.47.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 03:47:52 -0800 (PST)
-Message-ID: <edc4cb63-976d-4f2e-9473-26ad4d71e892@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 12:47:50 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSfkbFnN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CB031F00A11;
+	Thu, 10 Dec 2026 11:47:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903282;
+	bh=LxTIzMqxxRXVSnddRa1yyC5DhC6CNGcKczS0tIi2NaQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gSfkbFnNTODoCx2bIB+0+gyNyWHegclUySyUL5pNYgurWTbulwY8FfY2lC6nNookw
+	 0ypweZYQeJYLH+GTYneOpLcZrhplZ1hCcxGQ7ZEfVFD3aeCMq0feXhOTyp0PKyKDu/
+	 jRwHj7KegwjdbwNRsFVbwdXMIdoRdVP01ceB0OKWmKkqhsGkZPQcnb/7hckwbQfGtx
+	 +eFkJP3VhauOQjbplde4xJeU4DFhFTs/oveTkrodjKPGqIXPbpNNkD38uQkcvKy6vq
+	 XcJ52zKTTBg/6ZwcJp2SIUt8t1pJm2y7D/RxS+HYL3WbHcYXbBPZ7i/iGpGyVFsYKM
+	 qp7uy5gNJ5t1w==
+Message-ID: <86ae535a-8930-4327-81c8-959280458a78@kernel.org>
+Date: Thu, 10 Dec 2026 12:47:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,60 +52,163 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: qcom: glymur-crd: Switch WiFi/BT to
- pcie-m2-e-connector
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-        Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+Subject: Re: [PATCH v7 2/3] mm/page_alloc: only free healthy pages in
+ high-order folio
+To: Jiaqi Yan <jiaqiyan@google.com>, Miaohe Lin <linmiaohe@huawei.com>
+Cc: osalvador@kernel.org, ljs@kernel.org, ziy@nvidia.com,
+ willy@infradead.org, osalvador@suse.de, jackmanb@google.com,
+ hannes@cmpxchg.org, nao.horiguchi@gmail.com, william.roche@oracle.com,
+ tony.luck@intel.com, wangkefeng.wang@huawei.com, jane.chu@oracle.com,
+ akpm@linux-foundation.org, muchun.song@linux.dev, liam@infradead.org,
+ rientjes@google.com, duenwen@google.com, jthoughton@google.com,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, vbabka@suse.cz,
+ rppt@kernel.org, shuah@kernel.org, surenb@google.com, mhocko@suse.com,
+ boudewijn@delta-utec.com, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>
+References: <20261110053331.2708996-1-jiaqiyan@google.com>
+ <20261110053331.2708996-3-jiaqiyan@google.com>
+ <ac843d8d-4415-85f3-6832-e3faf5cfd04f@huawei.com>
+ <CACw3F51CU9XQDfUkdiOnb0OOMaQ=c=3vdrOBbAGipHdXmG0SUw@mail.gmail.com>
+ <c6350a5e-29ab-602e-95e4-30063198d9ac@huawei.com>
+ <CACw3F531bLgkWSDA69jLAd+cM++G+e88Y5MSWYZtC8-yOfvWwA@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <CACw3F531bLgkWSDA69jLAd+cM++G+e88Y5MSWYZtC8-yOfvWwA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NiBTYWx0ZWRfX/PQ3PJ/AoKi5
- uHG12kPlB/0lRw4mLT6NcWpU1ATgi8R5jMHkkjsLaWHjsn5/hbWTPLqqeeyzfWgmPkufKWVdtOC
- FgzSigZQrb6a20f7II5E08H0gz4HlMY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NiBTYWx0ZWRfX7pa4jKApjSzL
- mq9RwIEDrMjAHXHe7NMjs3L215zu5jh/IC2mjNncdpIANIDI9LabcEy2IqOnkuzgBDQZMVHo7Ur
- KGKfQcLitddhW1T9ejJdThuMZBSvtdEKgGDRbIqChL/PzDoGm0Zvhu6heDOkybyJ5a/m5ikwKA4
- xH0KK6UtnCrT8CoB5icwZUKCP856IFn9XM/Bax++GP0zpsFRZn/pqPTwarx94cYuA8EMkZOp2rD
- vdm4SnSt3WDhNezTsJqcufRhXyxSfqIlP4vmZ0hkbZO238O3DiDJ1sAgTfIBKI8SlvuY9wPDF5W
- JVhwhAf8fSMXWtVIpOa+buISXxaxnSJtpYP0+pEQHknpfqKSxFZIQC8zSNGo/4pbpaKJJgHeNyZ
- IYxm2454/CDOVxjGA8NPVPVEuY4mhaeaOwlz+OxuTS9bV/UcGZHPqWFDKeinMi7k5cFmlObfNtt
- HXgY645jjHKHnbZpqRQ==
-X-Proofpoint-ORIG-GUID: K6w9oFr6-meoIPmfs4lOuA3KvkION6SK
-X-Authority-Analysis: v=2.4 cv=ZYKIpcVA c=1 sm=1 tr=0 ts=6b1a916a cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=OGPjrO4cEc9nJecxL8YA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-GUID: K6w9oFr6-meoIPmfs4lOuA3KvkION6SK
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
- impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100046
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 6:14 AM, Zijun Hu wrote:
-> Glymur CRD and all its derived variants attach WiFi/BT via an M.2 Key E
-> slot. Switch from the fixed "qcom,wcn7850-pmu" to the dedicated
-> "pcie-m2-e-connector" to support more types of WiFi/BT cards.
+On 12/5/26 02:26, Jiaqi Yan wrote:
+> On Wed, Dec 2, 2026 at 1:19 AM Miaohe Lin <linmiaohe@huawei.com> wrote:
+>>
+>> On 2026/12/1 6:39, Jiaqi Yan wrote:
+>>>
+>>> Thanks for your review, Miaohe!
+>>>
+>>>
+>>> Ah I think "dissolve" is ambiguous and confusing here. For
+>>> raw_hwp_unreliable folio, dissolve_free_hugetlb_folio() does return 0
+>>> and deemed "success"; however, nothing went to buddy due to
+>>> raw_hwp_unreliable. How about I say: "the folio has left the HugeTLB
+>>> pool but the page is not isolated."
+>>
+>> Makes sense to me. However, this does not always hold: when hugetlb_vmemmap_restore_folio() fails,
+>> the raw_hwp_unreliable hugetlb page is added back to the hugetlb pool.
+>>
+>>>
+>>> BTW, I am working on a change to free_huge_folio(), which can remove
+>>> __hugepage_handle_poison() entirely. See
+>>> https://lore.kernel.org/linux-mm/CACw3F53Q-h0jHH_JChMqojp6R_Zwx4DuD_Mte3Ve5CWc=01Z8A@mail.gmail.com.
+>>
+>> Sounds like a good change. Thanks for your work.
+>>
+>>>
+>>>
+>>>
+>>> Yes, that is expected and safe: the whole folio is leaked if any bad
+>>> check fails; neither healthy nor HWPoison page reaches buddy.
+>>
+>> For order == 0 folios, HWPoison is checked and delt before free_page_is_bad. But for order > 0 folios,
+>> check order reversed. Won't this lead to divergent behavior?
+>>
+>>>
+>>>
+>>> Yes, free_has_hwpoisoned() can handle a 0-order page. I can do this in
+>>> a separate commit, not folded into this commit, because once we leave
+>>> free_has_hwpoisoned() to handle the 0-order page, its end state will
+>>> be refcount==1 and HWPoisonTakenOff. This is a behavior change from
+>>> today's: refcount==0 and no HWPoisonTakenOff.
+>>>
+>>> The end state matters to unpoison_memory(). Today unpoison_memory()
+>>> only calls folio_test_clear_hwpoison() as the page's refcount is 0. So
+>>> after unpoison the page is not freed to buddy. In comparison I think
+>>> the new end state is better: after handled by free_has_hwpoisoned(),
+>>> __get_unpoison_page() sees PageHWPoisonTakenOff so unpoison_memory()
+>>> calls put_page_back_buddy() to free it to buddy.
+>>
+>> This sounds like a reasonable adjustment. :)
+>>
+>>>
+>>>
+>>> Yes, we can take the block out of "if (next != end_pfn)" and remove
+>>> "if (next == end_pfn) break" too.
+>>>
+>>> One thing I want to add: unpoison_memory() on a page whose refcount is
+>>> 0 (its ghp == 0 path) does TestClearPageHWPoison() without any lock
+>>> the free path holds. If that races with the free, the scan runs to
+>>> end_pfn. So I'd like to make it visible by:
+>>>
+>>>     if (WARN_ON_ONCE(next == end_pfn))
+>>>         break;
+>>
+>> That reminds me of a scenario. Is below race possible?
+>>
+>> unpoison_memory            free_has_hwpoisoned
+>>  get_hwpoison_page          PageHWPoison still holds
+>>  if (!ghp)
+>>   folio_test_clear_hwpoison
+>>                             page_ref_inc(hwpoisoned);
+>>                             SetPageHWPoisonTakenOff(hwpoisoned);
+>>
+>> PageHWPoison would be cleared while folio is still in PageHWPoisonTakenOff state.
+>> So the folio is leaked. Or am I miss something?
 > 
-> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> ---
+> Thanks, Miaohe.
+> 
+> Yeah, I think the race is possible, and the page is leaked: it ends up
+> with refcount 1 and MAGIC_HWPOISON in page->private, but without
+> PG_hwpoison, so it is not PageHWPoisonTakenOff and a second unpoison
+> just says "already unpoisoned".
+> 
+> Before addressing this and your other comments here, a heads-up on
+> the plan: following David's suggestion [1], I am splitting the actual
+> fix out of this series, 
+Yes please. As small and simple as possible.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+-- 
+Cheers,
 
-Konrad
+David
