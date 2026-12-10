@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936032;
-	b=D/HMyEno2mPsOPXOoC2xPzZICJE+ybvDd3xS3tQdUqhjjtHbbtvmSZCgQTKmq3YxrHIy
-	 srYaacqX+UjUAX+ozLXCC3v9/QikkIQxSo2Yg6xwyn+J1C8ghNFcn2dgZkxgP8q4G8uAn
-	 oMf7aqORskxnGIlAK3DrLDKJvRnUR7icnwY0ivkyWrGhcfTCngA92ETAzmRQ7fhPSbkg2
-	 ZEkd6jwJ7Wzo3wKSSfxBslQ+6zPiCiIRT6ynX1XwxsgE0Icfwkvi3LlbswH3dMdLy3Z7Y
-	 fu6UWb60yM9JceP1zT2ONw9cW8jEcbIaHBZulepHJL0KJwN6GUSuOQA26zxyvZcnfkA==
+	t=1796936234;
+	b=xhCEYpI1GGpsSTQnEPk7eTV4xmfFUHF2pUTujylyiziHmAnnTvC4h0XR81iLx8KJa3PU
+	 yDB5ip7PN0exSfY7TTpagGNiQRslQ+NIzcOYw5a7idAPfVCX+SQjwBBv6+Ziv+JZBNRr7
+	 +QV8nDAcucV9tTexrJ5m/IeHCA7xCijGV/x9uJT5+Q3P6u2FCcrIkxwYxN5fa8DJIkQO2
+	 20qgIK8NniPIOtyBT1PglcnsBUIhAGNyKU0wAHA0AA3K1US305+DbGja/JvbDNMBoB4Kb
+	 W4qd4uJQHXYdzGyUcdC2rgBUJ4t7q0m/jYsGFTLRJLxd+4h4L7C7kNQF943C1wkMDSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936032;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
-	b=qo2lWOySXxI2kYTUBNVODT45zp+KqLCGkLeNbrMTn+5puz6uGv3lbhBVm5y2MVTbf6r+
-	 WrFa8C7DIYaNiKq9i7HqDEcsOWa7yt8ckybtdxLO1Eg5LyPU0fRPFxXsW5SFJ5i2e4dRo
-	 0ighjvhIfNhO5XdkQBOJQvWycnFO69ik0DSi6Ezj+08UcuYWuqaiGQz7o9xaYWS15IKu1
-	 j4VwWYgv3oWJMRGvc87PeXBvxO1Nr+rNa0Gdmbck3kgLcVURQfuES8QZ0kFfH3NlWzGP3
-	 LA1aYkatlHwS8pq7NIBNLyxe3lNNBNVL91kTpy8zg7SZrGM2TSB/IZs+OS/OHzboDaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936234;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=RJBkRrCTbTBMf4ykkfEtAKKF6O9R+BBNWJ2L0fDNzWo=;
+	b=jrRCMGqzdV9Jcg2O6DfjgCkoMDVYQS0Y3R6v09A7+5gyRQgmDf0IQOE2FXirb93i6O/G
+	 pnL1JffTjVfO3920xQd5nZyyaYtSXUV1KmLo08OEpBmse3bPSKqeEdf8zi2JKRGBehMVQ
+	 ts7x48BctMyFMilUR2d6eMC93m5JXyof6oQyYjkCDQGlCO5FeXBPkLDH7iaFbJPsaU1mJ
+	 s/a5fZKJHvfT2LK/AS249QvkiJs5nJrxH6Yv67aia514I5F+zmbR3ou4ppGqZqFe7BYhL
+	 noxc0ZOmKIyQ1TJiYxUDMYillZ6dYKAFRIJGKKyWnSpvJLScs2pLVT5p5r87z+XzgwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBVShJMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DA4606A31A;
-	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F8606A31A;
+	Thu, 10 Dec 2026 20:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294AE1F0092B;
-	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBVShJMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEDCE1F0092B;
+	Thu, 10 Dec 2026 20:57:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936032;
-	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Ay2lu8raHVni3XEBOLj6Y+DAJht76so17v6oT+MqA6BYt6WXSf/w3PiLa5qgNcjHa
-	 xZToUtMAM2eINyY8LiOXeB1joLLdf8zmGqDiNNc2z4awIKtySm1mulmok8HzKxZ6Qw
-	 cCpIDv1FBkpEV7XoxCseRYjXkpNZB/J3AKS7qtb3KXeO83Hrw73N7ssAin8H47e+6v
-	 4x1Sa+F6s4Ko8/xqGhKLpWE+FYLgSjL/5DCZeAzO435DstbM7MIhC00rggdCBQ/Mx8
-	 xVXzVowuhB8lfxjfxgfXMgK+MGfUrf/eaF85jzTJaTePCblGCNN4u6EV/1mdx58z0n
-	 3bsdZx8P1jyQw==
-Date: Thu, 10 Dec 2026 14:53:51 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Richard Zhu <hongxing.zhu@nxp.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external aborts
-Message-ID: <20261210205351.GA1760965@bhelgaas>
+	s=k20260515; t=1796936233;
+	bh=RJBkRrCTbTBMf4ykkfEtAKKF6O9R+BBNWJ2L0fDNzWo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EBVShJMmaZlSlMfZf/SQAwKvTR7qZp+w+fOWZnaglh1lztp4cnYiO7wi641ava/42
+	 FIRUSleq6+MsV73iy6AiNQNxiaPwVpFAUEHEZdw2X9uZcBGOAPvgGfTOtJNNYqckAL
+	 2UcBm0bovEM5oHnkpOBIzw76GiIeuvO9VaDndUqKwF/QUdJt5GsDL2zni53IL5f93j
+	 JVulY+AAz9cT3uhQHaUKF/bf7qTjH4QYCW9yL+AMSvxHi89gPidz3KBJ2sDraJpZgY
+	 kJElqusoZKny9NcAixSYn9vA83MZV6A8M8Fs1bW7WvvOcBSnCLLUEXlSNt/S9YhIVU
+	 /OKzT3QTkMyEQ==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v5 16/16] counter: rz-mtu3-cnt: use pm_runtime_resume_and_get()
+Date: Thu, 10 Dec 2026 15:57:07 -0500
+Message-ID: <20261210205708.289052-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
+References: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,99 +62,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1655; i=wbg@kernel.org; h=from:subject; bh=N+HVJcwEUCu8S+8h7jpTwygQqbjOlB2h0KBSQtxKU/E=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnSQgLzS6XYph7rV2i2+71aKGdnfntq97q7gR4u0rJRn PfWhYV3lLIwiHExyIopsvSan7374JKqxo8X87fBzGFlAhnCwMUpABM5W8bwV1xyL/f2Arkbu7M6 1hzsXZu759OXOAPW525+OptMdu75Pp/hv9fTmW/nrpw4fUe4yRKPv63XAzqslmkbdFycH1YZeIN 1DQcA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 03:14:32PM +0200, Stefan Ghetu wrote:
-> From: Richard Zhu <hongxing.zhu@nxp.com>
+On Wed, Dec 09, 2026 at 01:59:39PM +0200, Cosmin Tanislav wrote:
+> pm_runtime_get_sync() may increment the runtime PM usage count even if
+> the resume fails, which requires an explicit pm_runtime_put_noidle() to
+> balance it.
 > 
-> When a user-space process (e.g., memtool) accesses an OP-TEE protected
-> memory region, the SoC raises an external abort (FSR code 8). The
-> imx6q_pcie_abort_handler() registered for this fault code attempts to
-> decode the faulting instruction by directly dereferencing the saved PC:
+> This driver ignores the return value of pm_runtime_get_sync(), risking
+> accessing device registers even if resume failed.
 > 
->     unsigned long instr = *(unsigned long *)pc;
+> Replace it with pm_runtime_resume_and_get() and handle errors properly.
 > 
-> However, for user-mode aborts, the PC points to user-space memory. This
-> unchecked dereference from kernel mode triggers a secondary domain fault,
-> which is not hooked by any handler. The fault then escalates to an
-> "Internal error: Oops" and crashes the kernel:
-> 
->     Unhandled fault: page domain fault (0x01b) at 0x006e3316
->     Internal error: : 1b [#1] SMP ARM
->     CPU: 0 UID: 0 PID: 1415 Comm: memtool
->     PC is at imx6q_pcie_abort_handler+0x4/0x7c
->     LR is at do_DataAbort+0x3c/0xb0
-> 
-> The abort handler was designed only for kernel-mode PCIe configuration or
-> I/O space accesses and never hardened for user-mode faults.
-> 
-> Fix this by:
-> 
-> 1. Checking if the abort occurred in user mode and returning early to let
->    the normal fault path deliver SIGBUS to the faulting task (as already
->    specified in the hook_fault_code() registration).
-> 
-> 2. Using get_kernel_nofault() to safely read the instruction for
->    kernel-mode aborts, preventing recursive faults if the kernel PC is
->    invalid.
-> 
-> This ensures user-mode aborts are handled gracefully without crashing the
-> kernel, while preserving the existing fixup behavior for legitimate
-> kernel-mode PCIe access faults.
-
-A SIGBUG is definitely better than a kernel crash, so this is good.
-
-I think the SIGBUS is different than the behavior users would see on
-other arches, isn't it?  E.g., on x86, MMIO reads that terminate with
-a PCIe error like Completion Timeout or Unsupported Request typically
-look like reading ~0 data to a user program with no SIGBUS (and that's
-what this function does for kernel reads).
-
-This mentions OP-TEE specifically, but I suppose the SIGBUS behavior
-also applies to accesses to a PCIe device that is powered off or
-doesn't respond?
-
-> Fixes: 415b6185c541 ("PCI: imx6: Fix config read timeout handling")
-> Signed-off-by: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
+> Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
 > ---
->  drivers/pci/controller/dwc/pci-imx6.c | 20 ++++++++++++++++++--
->  1 file changed, 18 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-> index 0377d72b54ea6..9a9cc35f6559f 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
-> @@ -669,8 +669,24 @@ static int imx6q_pcie_abort_handler(unsigned long addr,
->  		unsigned int fsr, struct pt_regs *regs)
->  {
->  	unsigned long pc = instruction_pointer(regs);
-> -	unsigned long instr = *(unsigned long *)pc;
-> -	int reg = (instr >> 12) & 15;
-> +	unsigned long instr;
-> +	int reg;
-> +
-> +	/*
-> +	 * This handler is only for kernel-mode PCIe config/IO space accesses.
-> +	 * User-mode aborts must be handled by the normal fault path, which will
-> +	 * deliver SIGBUS to the faulting task. Dereferencing a user-mode PC
-> +	 * from kernel context triggers a secondary fault that escalates to an
-> +	 * unhandled kernel oops.
-> +	 */
-> +	if (user_mode(regs))
-> +		return 1;
-> +
-> +	/* Safely read the faulting instruction to prevent recursive faults */
-> +	if (get_kernel_nofault(instr, (unsigned long *)pc))
-> +		return 1;
-> +
-> +	reg = (instr >> 12) & 15;
->  
->  	/*
->  	 * If the instruction being executed was a read,
-> -- 
-> 2.53.0
+> V5:
+>  * no changes
 > 
+> V4:
+>  * add Fixes tag
+>  * collect Reviewed-by from Biju Das
+> 
+> V3:
+>  * no changes
+> 
+> V2:
+>  * no changes
+> 
+>  drivers/counter/rz-mtu3-cnt.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
+> index 08bc463c2d7d..58ccb448bc28 100644
+> --- a/drivers/counter/rz-mtu3-cnt.c
+> +++ b/drivers/counter/rz-mtu3-cnt.c
+> @@ -445,7 +445,10 @@ static int rz_mtu3_count_enable_write(struct counter_device *counter,
+>  		return 0;
+> 
+>  	if (enable) {
+> -		pm_runtime_get_sync(counter->parent);
+> +		ret = pm_runtime_resume_and_get(counter->parent);
+> +		if (ret)
+> +			return ret;
+> +
+>  		ret = rz_mtu3_initialize_counter(counter, count->id);
+>  		if (ret < 0) {
+>  			pm_runtime_put(counter->parent);
+> --
+> 2.56.1
+
+Does this fix depend on one of the other patches, or can it be picked up
+independent of this patchset?
+
+William Breathitt Gray
