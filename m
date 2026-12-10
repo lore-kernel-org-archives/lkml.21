@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937678;
-	b=TIbhjk4LjsmS9U5TzyR78XBqKrqyGH81ufOQ2S9gxd6mbEn6cyZBgyLiawA/Pwo0nis+
-	 z9LQg1R5yDmZT5y76LB2FjuuuTrSHIpWJUfIdB3yg9b8HKqQDmtc/D+ZktBsLgDuEv1PS
-	 ksDZnmXZodmU43UZosouzX5ONs+SRpPXpEecKUCO1K5+MKE4uJxS1/80Hlcmwm5115gqU
-	 cLsKh7m161aM83DBCDtM/Lwqhmsm9M45FZadh1MhEGegxTh6drCWnBo4fnDg1l9XvAgF4
-	 nj7D0Qg1iEe9hoS9D0FGMjxrZJSZ/yVyPwA/pChqqYzFQOZm2lDiNN3W8VBGnO0zNXQ==
+	t=1796937732;
+	b=MPVFmn3+GmhCZHBUnPfoGYvq0HAwfAaEr1x10xEA5sl4pmfcETY30anqRQDX2ZEf2Kko
+	 YBvfyDip/OYWnSqt+ZZaqYaJuBLT3PuAQjeL15ALnNX08Fq956rld259+uZi6aTZ9/TkH
+	 Jr3E8gIkJq/hVO0sl4E7286vRrW58Rb249Bgucv/ChgtEezouErlkn7cARTbNXic2C/+h
+	 QDWU+gbkNUaSX6FFwOMAUrJf9om/StbkHp5YZwHobYiY4dAhXcbAWFhGFr1dos6+oG8qv
+	 tK3AE1TYUiyAdma76VX6CkX9tcvuV7S6v1ndA+cqybmJzFD56fq3o+Kjaoz9XQ03emw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937678;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=TcwxkG0pLIem1ww5MHFxJq4cHE3zCLhIQIIvKxFpwrQ=;
-	b=TcwoVq6uGkfUa8cXyZ5Zp7BYhom1gpS322pd/M69VfC2Jd+ddg//DJJ01TsS/F63CC97
-	 yolvZBc2axDoHAbgHgL7JET+150BZSxXYIjNOhzTb4FIN7+NYY8KncU497BbR3g1unzbb
-	 S4H7ae0zIyGy7cvqk/lKSQXRioB6XtTEh4vkxaf+n/mkUuXGtdDU918+8d5js6L7l4a1b
-	 tZBU79oF0+A9qjGeE7xpjqcJYry5Sbl15vYKx3X40RBKDLVqqv6eipHyozHBBxSBmd1fd
-	 85Q3GaXitj8mAAdW4h+7WExiDl6jCmZgN1nhQCDCyvLepYhKf+Rig8tTqb98a9YQqhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937732;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c3OHiVAHoBTgWK1zQSJI/N05QtYgDTAHCbsIB0vslek=;
+	b=uFkqoB0ViXbAxp2GTHidovO1jEgPRInHWxugYLJCHRC6lXmuWumZrRlWdDmG9AQMfPB5
+	 d7VWRex2KB5HxjqyocmKMtIlSwAt+H3e198Q8WVq2NXPmgZrogoKMc/qcvVEKy0Mrdiqm
+	 M85nIPksge48A6JQdLcy+dXfYtVO9pN8PSw+H/dDd4CoSPAEUw5yl/V89HeJoyhmI2yqT
+	 dNZz4PkmDgvjnOveYbuwXpaPNRFmBgNun+GOCnupbePki/YMxcn+UUEDhO4sW9QMzIxkF
+	 6z/KiBniOxGa91WIhQIFanf1his5k/0fEXswgUPyIZvhWdSCtV23EvQo+n933GBUVOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=XdAkMH0i;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MM3Tyx7A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639A8606A31A;
-	Thu, 10 Dec 2026 21:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639A8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FA7606A31D;
+	Thu, 10 Dec 2026 21:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=XdAkMH0i
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5E76910248A;
-	Thu, 10 Dec 2026 22:21:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1796937670;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=TcwxkG0pLIem1ww5MHFxJq4cHE3zCLhIQIIvKxFpwrQ=;
-	b=XdAkMH0ieNBMtztnid2E5PxqKamgFjNe6/m0PPq2zhzN8yUkgmjDHXkdIIFvOacW7BqeG3
-	NSvA/1cTtzZhBeISJa2icvLHMOvpYtPHeMdz3YZejUap1eGvvoE71CYd1QVYjTYceMPsRd
-	Ux1G1m07YlLV4H+ytA0ZahaNCJBoR1+zXiVQiY2w7t18xXL+Mzkagw2VE55VdNIztrFdap
-	mtPymrijRX9R2GJ875/gJMb9gRvp9vuAIVAueaOnUm2oI6IdnRQrVqnE9Qfklpf2QUHlqx
-	pT85zyVZ/vrzSkJkh3mSc8UaU2RUKMXU2fFAT4npJ1MipWSpOuQZxjjPBNF8JQ==
-Date: Thu, 10 Dec 2026 22:21:05 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: Brett A C Sheffield <bacs@librecast.net>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org,
-	patches@lists.linux.dev, linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org, akpm@linux-foundation.org,
-	linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
-	lkft-triage@lists.linaro.org, pavel@nabladev.com,
-	jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
-Message-ID: <axsXwYvuOq173gTR@duo.ucw.cz>
-References: <20261210134019.829754986@linuxfoundation.org>
- <axqzBHb25p6Tev8v@karahi.librecast.net>
- <2026121002-automatic-undocked-c98c@gregkh>
- <axq--3OK4tVnUPDd@karahi.librecast.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MM3Tyx7A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A930A1F0092B;
+	Thu, 10 Dec 2026 21:22:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937732;
+	bh=c3OHiVAHoBTgWK1zQSJI/N05QtYgDTAHCbsIB0vslek=;
+	h=From:To:Cc:Subject:Date;
+	b=MM3Tyx7AyoWwZ2GBwjzq4EXC/s+LB0D7MDYwI1O/wltAot6BijUYyvzoGzspzZ24C
+	 llrD66Uc1CBAZExEO9LXXZsegGC1N7lNGT7iz6IQpi//RR65yXhkZKgzcTSUjHBhnM
+	 70EtEy7+NpbNDqep94XK/XDXgP/od0d8D2lqi+xJXeDGSHPvd7kLwSg+1V1JdwTCDY
+	 KeV8nVcIQhFeg++IL7JLI3HUN8ZF1JfuKp09WLtZ/VUmjHTIgnWR3jyvoDQ81Vvq27
+	 EKXp4o858+laq7rJ7kjlTFBWasdzUyVtVkqr8JiQDrXEvfHffdOvrEnKPl+M8srQHE
+	 MRmllhsH+OYIw==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH v1 1/1] perf doc: Only warn about missing man page tools when installing
+Date: Thu, 10 Dec 2026 18:22:06 -0300
+Message-ID: <20261210212206.41116-1-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,62 +64,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="62e7k22cfz9YSknq"
-Content-Disposition: inline
-In-Reply-To: <axq--3OK4tVnUPDd@karahi.librecast.net>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
---62e7k22cfz9YSknq
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+try-install-man expands $(DO_INSTALL_MAN) in its prerequisite list, and
+the "Please install asciidoc xmlto" warning is that expansion, so every
+make that reads Documentation/Makefile prints it, 'make clean' included.
+Twice, since the included doc.dep makes make re-execute itself.
 
-Hi!
+Move the warning to a recipe, so it's only printed when try-install-man
+is actually built.
 
-> > Ugh, why doesn't that show up in my builds?
-> >=20
-> > Anyway, now dropped.  Need me to push out a -rc2?
->=20
-> I suppose lets see what others find.
->=20
-> Hmmm. Dropping that commit manually, I get new and exciting errors:
->=20
->   CALL    scripts/checksyscalls.sh
->   DESCEND objtool
->   CC      fs/nfs/nfs4proc.o
-> fs/nfs/nfs4proc.c: In function =E2=80=98nfs4_proc_unlck=E2=80=99:
-> fs/nfs/nfs4proc.c:7115:24: error: variable =E2=80=98cbnl=E2=80=99 has ini=
-tializer but incomplete type
->  7115 |                 struct cb_notify_lock_args cbnl =3D { .cbnl_valid=
- =3D false };
->       |                        ^~~~~~~~~~~~~~~~~~~
-> fs/nfs/nfs4proc.c:7115:54: error: =E2=80=98struct cb_notify_lock_args=E2=
-=80=99 has no member named =E2=80=98cbnl_valid=E2=80=99
->  7115 |                 struct cb_notify_lock_args cbnl =3D { .cbnl_valid=
- =3D false };
->       |
-> > ^~~~~~~~~~
+Fixes: 31f6be65e08d2cbb ("tools/perf: Fix double/triple-build of the feature detection logic during 'make install' et al")
+Cc: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/Documentation/Makefile | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-We see those, too, on -rc1:
+diff --git a/tools/perf/Documentation/Makefile b/tools/perf/Documentation/Makefile
+index 4407b106d9772b32..58eec097324287fd 100644
+--- a/tools/perf/Documentation/Makefile
++++ b/tools/perf/Documentation/Makefile
+@@ -202,13 +202,19 @@ do-install-man: man
+ install-man: check-man-tools man do-install-man
+ 
+ ifdef missing_tools
+-  DO_INSTALL_MAN = $(warning Please install $(missing_tools) to have the man pages installed)
++  DO_INSTALL_MAN = warn-missing-man-tools
+ else
+   DO_INSTALL_MAN = do-install-man
+ endif
+ 
+ try-install-man: $(DO_INSTALL_MAN)
+ 
++# A recipe, not an expanded prerequisite, so that a build that does not
++# install the man pages, 'make clean' included, doesn't print this.
++.PHONY: warn-missing-man-tools
++warn-missing-man-tools:
++	$(warning Please install $(missing_tools) to have the man pages installed)
++
+ install-info: info
+ 	$(call QUIET_INSTALL, Documentation-info) \
+ 		$(INSTALL) -d -m 755 $(DESTDIR)$(infodir); \
+-- 
+2.56.0
 
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/jobs/188492=
-32206
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/pipelines/3=
-181228770
-
-Best regards,
-										Pavel
-
---62e7k22cfz9YSknq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxsXwQAKCRAw5/Bqldv6
-8oBDAKCgrCkCl8hYKgs6DJKvw412pqOBxACePotynethw3MBoXDnj4ICXXwgkpE=
-=8umU
------END PGP SIGNATURE-----
-
---62e7k22cfz9YSknq--
