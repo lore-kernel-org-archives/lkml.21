@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897644;
-	b=w0eOovyLWH6/qP9GydyX5r81Ruc7cWOqOqjzzJPHga89lDcZGiL9fnBRk+IlNkeq1GCy
-	 TohbnrRmeBhTVgDFIU87nMYzMtsiK/9/lxrOeHQzw9Jewr7jNVCzbgrA79XY+GhKltezv
-	 laSZkOYSj/YYfiuOlnvN0xXvhWsNXfJTZ26D/Uhi+IgWryboDcfintYmgRgIR2StkNquk
-	 A3cu7Q6MiptnE6mmIeecVHueuuDnOudl2nMBlApNswdYqVbYxP1k6kKAccaCFyn3XTUrj
-	 Ims96nskyknUVR9/umERdyVLnXEl+vtxsrCGK3/urNSOiSsY/ImpxKperqfxM4ZJoEQ==
+	t=1796897648;
+	b=HHPJoPSzxDNkZAkNP9k3+k/MpS1if8P02xe/6OHjEjhiLWvgLSqXRt4kA349cSMCSJTD
+	 KaxGNmnWnoVS7xB0hRNwfqWXq147P4TA6id3t0qvBFsI/JjCffDcTMPQJb5XXsF+zV6SJ
+	 chfWWvJgQzYEYdm7HssutogJfnH8XGPT/PiktkPUHqgFXS37lwka1VcxphDNYaMeBlkJc
+	 duLKms8/4nQF7NPgcUwe5gcaslDv4A/8I+QZnj16VzOrEA49ts5yeQjJ+67vMdcARmVR1
+	 75uCWs/5ciBMyjecWW/cvJyUbutGdGlCvcq9t93SdiYH+PY7dKYpQiouWz72QSn+48A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897644;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=gSNZI5q28MwduagGvwYetoVhoFpJSRcSDVXOU3aPXHQ=;
-	b=AjkKiDgxrvQnKlTphXDIMUpiGNVUC6wEPsy5wvwd9tMFj4MFgpOhAVunHcXzUWxEhjOy
-	 rDPXGVB1iSDntYR12kSIKlaCtZkSbd/gxvbl69UqMIqvMjLQ4mdapUIlLLT9loF3MfhZk
-	 Ul5I6HlAk4srOBWYYeO8/9C9heAgvSO/2lkJSmrEBLImb3Zp1iN4s1JnOmQ/2nNYtJMly
-	 JUhPcNicqswgjKqeuN0c62/j50LQ+vp3kJE7bvXNJ0jqjICrRUtH22lzeDUD8JYUyQR/3
-	 q6hSPZL/hjqJe2qhbL8n7prLGc7Widd7DbQGu1mYnL6tTAjBl6hqvDaAW0A7dRjnDkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897648;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=XENgMvmYTGO2vr3RZvrnHoVIKKcMI8xl7v+s3gfqPww=;
+	b=MtrI8bcby76aIF2iy71xPnfo6rTMczqvDvsshmCBz1P7zmpaLau2hWdjworo5TFIJXBd
+	 z7xSauWeSemEJmUweCmNZ5OIwpYT4c334ItyWgRT2kcExMtmxnG4isZTo+/LSrgfv85Yw
+	 YPWeGPWguyxtjqIZdkA8vEYXQx5aHLj3Ff4R7JoTwOU2ecLW2e6L1sPHU9FKXqXwYbSUo
+	 dIp9Vkkth3WajTU5GFQIPhvkd7gvKgsIGDcLlyU0YSx0ZpJpIOf/l4IC1E2esG0I+48ft
+	 i0SjqKzZ9w1PLw42v5wOqkUq9ZUca0NoFUFISyFoksVP9kA/ieqXc/jkdh5Q/C6KIhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KFxIEBed;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATsMcJia;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B777A606A691
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B777A606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDB6606A68D;
+	Thu, 10 Dec 2026 10:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KFxIEBed
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 626631A1905;
-	Thu, 10 Dec 2026 10:13:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 22116604ED;
-	Thu, 10 Dec 2026 10:13:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B08D111ED1CBD;
-	Thu, 10 Dec 2026 11:13:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796897631; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=gSNZI5q28MwduagGvwYetoVhoFpJSRcSDVXOU3aPXHQ=;
-	b=KFxIEBed+a4YKYtVhTvoH+zdS2PRlhgY3OldeuZlbqKmgQ2op/c1ASlKV3kWY07l0rfJoL
-	T29j0OqlFZw7Ijs0I/b/xX4Oz7lG2bhieMCvfPDo/AIsq1maCPLZug2hEQRVGbIkS7yWBE
-	kX5zgGCtFHaRS988VV4uEGxICSXFBR+I/hmVX0d5XQyOa2w4nF3c/Hmmv2on6/Q4Xvd4gR
-	j1/vLQOaSxEncUGah/E6HZ79iy33835A6tFbQk5uNaHQJO05/eQFHV/Vuz9KUMq8fJOBoj
-	eAqYPHK8bUUD3A1dhiofpqx7Y+1DQgx49N+FIfphzUKKJO15yfh44qapyW6ipg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH v4 0/2] arm64: dts: nuvoton: Improve MA35D1 support
-Date: Thu, 10 Dec 2026 11:13:39 +0100
-Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATsMcJia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEA21F00A07;
+	Thu, 10 Dec 2026 10:14:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796897648;
+	bh=XENgMvmYTGO2vr3RZvrnHoVIKKcMI8xl7v+s3gfqPww=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ATsMcJiaaViwCQEg+4MjG+IH7aeqEOaOEFwjU13IOkZP5KcW2wZXvA6QEhenEwY5s
+	 vav3J7Mcbitywb3EivN3qMoleMeJ3yw8r5l6COpEeY8yojZsWfL1eZwFHICsduPcrU
+	 eByvSzkzJQugOOQfBSK3nTeBGDPGlkiksCukABFpE+0xKrQ+34rVoCQAQvHesPphhM
+	 YM8sUP880MrDF3gcqaFnROq5v4M8PNTHd/HAuQdyYVY4wuzSwgc+S7HyF/zVEO06ec
+	 5aa072gBXSabbHOG4NjRwXQWeAfUTFvv+Gh3w1Q0GvqLF1JCPLyCkWqtX9Xer2sn2k
+	 oGaxsTkQ6bmeQ==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Cong Nguyen <congnt264@gmail.com>
+Cc: ChiYuan Huang <cy_huang@richtek.com>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202181010.3742460-1-congnt264@gmail.com>
+References: <20261202181010.3742460-1-congnt264@gmail.com>
+Subject: Re: (subset) [PATCH v2] leds: rt4505: Put the child node reference
+Message-Id: <179689764540.49075.13843603296527239902.b4-ty@b4>
+Date: Thu, 10 Dec 2026 10:14:05 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,68 +60,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQrCMBCG4atI1kYmk/4YV95DXKTJRAO2KUktS
- undjS4UEYrL94N5ZmKJoqfEdquJRRp98qHLUaxXzJx1dyLubW6GgBVsheQ9xRR4q2VpBb/2aYi
- kW26HxJVylbCEBoRh+b6P5PztZR+Ouc8+DSHeX69G8Vz/UUfBgTcNytrZ2kiD+yaE4eK7jQkte
- 7ojfiwFxZKF2ZJgCMtSFyDcryXflkBQS5bMFmmpXY3GbUF9W/M8PwBJfe3dXAEAAA==
-X-Change-ID: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
-To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-I am in possession of an MA35D1 NuMaker board. The SPI controller has
-been contributed, but:
-1- it lacks a DT description
-2- it does not work with current clock driver
-   [fixed]
-3- it can be improved
-   [done]
+On Thu, 03 Dec 2026 01:10:10 +0700, Cong Nguyen wrote:
+> rt4505_probe() gets the LED child node with device_get_next_child_node(),
+> which returns it with its reference count raised. The driver never calls
+> fwnode_handle_put() on it, so the reference is leaked on every probe
+> return after that point, on success as well as on error.
+> 
+> The v4l2 flash sub-device takes its own reference on the node, so probe
+> only needs its reference until it returns. Declare the node with
+> __free(fwnode_handle) to drop it then.
+> 
+> [...]
 
-This series is addressing #1.
+Applied, thanks!
 
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
----
-Changes in v4:
-- Patches 1-3 applied, just resending 4 and 5 reorder with respect to
-  each other in order to make sure the series is bisectable. 
-- Link to v3: https://lore.kernel.org/r/20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com
+[1/1] leds: rt4505: Put the child node reference
+      https://git.kernel.org/lee/leds/c/0e99ba6ce299
 
-Changes in v3:
-- No change, just resending the DT bits alone since the clock bits have
-  been applied.
-- Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f@bootlin.com
-
-Changes in v2:
-- Edit the binding file to mention the new compatible.
-- Add a model and a compatible for that board.
-- Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2@bootlin.com
-
----
-Miquel Raynal (2):
-      arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
-      arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
-
- arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 7 ++++++-
- arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 7 ++++++-
- arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
- 3 files changed, 14 insertions(+), 3 deletions(-)
----
-base-commit: ec9dd9dd026d4992840854beb9ca39f45266722e
-change-id: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
-
-Best regards,
--- 
-Miquel Raynal <miquel.raynal@bootlin.com>
+--
+Lee Jones [李琼斯]
 
