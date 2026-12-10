@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796888613;
-	b=US3dz24cCiZeSkB2cd+xK/X6eD3kckholVcq88bVyk7LzS8LnjHyWWv0dWOImIoZ6jIa
-	 57DZykCy40CtbGZhcQV/6tkOIiBC5ctKVG34AI5GzodPHbm4WvX247kob2oLRVs602B9X
-	 +K4vc7hxyphUAShEm0E6AFfJQPxckICL35t1Q2/aSBJdSYpCesxPSwWzlLKzVNxvIM50e
-	 cK/JqK/Os/hPONwzc+A2By/r7Dcd+/yfldVEB1graRC0lgaBeE2tR4lHdzhLP/I9F3HQp
-	 nDnXCghmM853uqZpHeRL6HW8j76Lr425hbdYa85OWyZmf+gZC3N8E1taIbrwEThKxKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888613;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=f/bTib9NaERpmqJMO0aJtmndZJvw2BOWi3d1VGyd0l4=;
-	b=3wDNrqnn1qwjoA6rhZzax8YqO/gURhJCqmIzwq9fqH5+MlPcX7rCEgu5MSngcZq+dN9w
-	 jw18qcSheylENUkaTTry/KEizJMmdft9RSkALS2xndeW+K618rHFavlpSr9NkfFSgaFRX
-	 JhGlnStnFUHD37PZ9ngN8/dIY/0r8SmjOA7v+e15yxqdvtW/zR0fuSAJJ3kBeHDsHA/om
-	 3dYdvyPgcn682ay6MOYIc51yKJfmTXfnzab0SZ7dhqgDNJb8ddh6UKe+Jj6PEPqWk1nT2
-	 S8Nq7p5qEZ+TwhCU22oK3lqNhGGdhwEBuQilC7txay6idnpeH3MxHfSGQp9OG13XXvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZiZpbf5B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.52
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011052.outbound.protection.outlook.com [40.93.194.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796888614;
+	b=wybvaBRZyECPBHM5rqJLisFwX1ebLCBzhVvNkhYYy7RsNe8NYAsNH+adcF80884r+zX3
+	 sKm/zyc5PZz5sAY8kcdgrFGTV2vZyyts9Wrk4dkI/KQeBmOmbG/qHACJtWZcON0dogoEY
+	 Nkn/XA4iy5943GM6zY/p4S2zCitT8rpBu9fAaiTFUTGf/1T0V1k4+I4YuUKnXccau+raK
+	 5vcDbiX/5SokUaFecg3VfrpAPyHjZU6+36Hh5JZqVyfDzFyQvBJhkQ0hIms4PE0gXeoZn
+	 q4HhtjSHbjKIwlBjzO2lHeyXhMF7o1le8DTdQIyoPf+bPQqB65EHhdiKla2mrMLWltA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888614;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EueIr2e2g1OboTc4iyAe/LqMn5nbZz+DyTRuxKgIPu0=;
+	b=i7Yad/Tm+xc+tHzUo9n+rD7RJ26lwZeaRZW16SvedgUcgd02yLpZLL7HxjP0xzdkiDiK
+	 kfE9DLffnVR9XlMQ4FRih9xKKrBVask4aiPbo0oofm6SyVYOY7LTI67/tmjo2NLVZuPaQ
+	 md/nyUVeO7gM9rYVKI+0i7xDf6FodTSF4o2FWD7iH02k7/szIIqV4nnLG/5kDbwx4CrI8
+	 iR2cbtHMfi77bDv0vcDHys6V3S/SNhZorOI9BokgGHzruPyd2VFdHRc1tW6WfPqXIiS9A
+	 MvyQZ5KVMMoe347QkGaQyEbY+8deOMP72PGrOEWDGZuiodO5JIsiWPYw8xudmKPBZLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZkgH8Rm;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55773606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28247606A32D
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:43:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55773606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28247606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZiZpbf5B
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kf86rTSu0v4gRVxwpvKANvj8onTnYz6m8YVIeDEt+rgg5Kc/gO/Leo7EldO2dgB69fHqFa9UBlamJPaGiWGt3pQouacSiA9+by4jZ3w9SwV8Dq6MtkV5dHqYUWi/lJIyB2Sd75Bdj1hiHN9JqPQQAznrp9H4a5MAGUy5ytoUlvYlHKl3Wj3MISutdSMT6G33zN/wLj5xtkeXV4YvrhSob/VWXtNsWMt5QUPV7N9uGEeVIfVztVSYaF8BLRyDKCfxCm7+ypNKK+gU73B9dxKMWdi4AsZdfDJ9cJEJcEcG9CbUHww/zyF2mxbwAfMBM3CQPMTYIo7QHUn1Y/J8ywWlsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=f/bTib9NaERpmqJMO0aJtmndZJvw2BOWi3d1VGyd0l4=;
- b=J4WH7tZ+RxM/ProXjqRzY9lP6v4A8bQ5J1+nZU3ix59GaGnAWf+F1D9ZJM192JR2No9SkWx/+mouchH7hEORQzpR6TklYZ3cX/aasqUOSRxDqkPuWTD19VlOfgXkW9G402OCT41yxDAVG7KCnjF4AR0YgBWX81r+WJlbr1GMIMhOWywhVuoPxY9oFlMdS1oGakW3pLQTkknSuSHKXoSVsHP7EJSX3tNsCaQyPUhsz/e/T3WS5WOdaaLeFUyNQnF6wtsMe2crWNfeLKxKueqXLUW39AgL/FeFH3UKeDB2/aze4SfiRlt1SwaNXP3ExDeBF5A3Fvp181yCexAS0lETcw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=f/bTib9NaERpmqJMO0aJtmndZJvw2BOWi3d1VGyd0l4=;
- b=ZiZpbf5BiLbagt1Tr8R31WyMghSDfzZYvp1zTYTHWLSFKZTTYnLL/kkVSMu8LwfzNYczgq+hKbnYsLL7wJ1Gw0utbrZeONaEKlJ2GVB8z3AOELBLlf6f2j/XnhX7udHMqNjt9NgYfxS5IUCZydaXTa72y2CdmhluosQPmXyGda8v0xETyF5l/NABdbz/7DULCY6UK8K/5H5xMcLkXc84B0cdWJ793MKyfxnIopgXwIOOrcfLbFBilvL3rUcUfvHmsheUXxVn4B/5Acds2ZN3xD9uq6mwbAtZ30S51OpoppTsqp9yLQlhT0y/Ui5VmA0gvvv1kDmu6tHgyt13ha/gMw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CH4PR12MB840224.namprd12.prod.outlook.com (2603:10b6:610:51a::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 07:43:29 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 07:43:28 +0000
-Date: Thu, 10 Dec 2026 08:43:20 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Quan Liu <qualiu@nvidia.com>, Lee Trager <ltrager@nvidia.com>,
-	Seth Forshee <sforshee@nvidia.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/slub: Respect MPOL_BIND when taking remote partial
- slabs
-Message-ID: <axpYGNoXAUwloogU@gpd4>
-References: <20261119160430.1113397-1-arighi@nvidia.com>
- <awbyHcZjHYvOizeI@thinkstation>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awbyHcZjHYvOizeI@thinkstation>
-X-ClientProxiedBy: MI2P293CA0013.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:45::8) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eZkgH8Rm
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1046728a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 23:43:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796888613; x=1797493413; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EueIr2e2g1OboTc4iyAe/LqMn5nbZz+DyTRuxKgIPu0=;
+        b=eZkgH8Rm+Hdhx8qmemq6zDY1cgku1g5QaktczTib+oIcVlU1w4fNqtGuQgVX6ox2OC
+         1pdX4EqXJaetdSqGABRXI3nSnbeBESwgdjoIP3m3fIYwssC9gP/DaUZ1HDGhzIv2LJzV
+         bTMfRy+B3KEp/fnVLirOcDCnt+SADQpo1qtMvJrXqIK4mkfhaD4AXLJyJ50FxIzrK7qA
+         hyTNHi0nTt3TtiulvrOcdbwbVPfT9nNunQmQGzgKnfAsLxXgb6f9khQ4zOhr0L3ZhqJM
+         iqmqowghQASvBjUaLTuMbGUlRv70m0uOyWhJVdNwaucPbxJkN/3AaieR1R4ARiKhfu52
+         uOzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796888613; x=1797493413;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EueIr2e2g1OboTc4iyAe/LqMn5nbZz+DyTRuxKgIPu0=;
+        b=0oYBs2JXNgQfWRnTxG9DPLzjxzsRMMmyG8CCDKibnVXStFKw2+S/leox8948x8cEkI
+         4kdTvZJl+usGBnVprZH7btsO7PXbQ0vm7GffmUJ4GPXN8f0xknE9KIWZ6X2dZojiE8CQ
+         Ham5jUhKSsQXptBiLO635SqUI2ZluhQpsPL3FUZp5Qd/gEuDmatWVlMglRTlSOJkNqYz
+         QhMLM5b6ZsbhywfVE3OCPrQSnNc0F8B6QgoLInz0wfbxT3QNu7HbJv+3cNjpA7BBuYvS
+         +Bd23oe+wAG1cgGtgAiNPVoPr6T9e/7yIZ9k73xXnXMkFeSyppZNfK3Y9SzvykpSKykr
+         F34A==
+X-Forwarded-Encrypted: i=1; AL+hErH5PFh8bnLs+vKJP2gwPxF8QQhIln7nEP+O0B/VckCcz/7kWnETif4O0IEagdxLLH1eYyKp2eau/X8D3ds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7Qm4DzfwbpC+0rbOZfUCv3fyfXKyNUO0LJ4Loo5fyBj2lEXIV
+	o3fGC3mTnLKcvMD1cqzh+ABh1Zf/sOAEA93dnCLJMPUpCk5+n7wVPhA6
+X-Gm-Gg: AZFdTZdSdVEPh72ivK4kfPt8hUFSdblK4/4E+w62XjytWkqYJ77vROAGRo5l86ehy3V
+	R39t2jMUskXdNeo2acoU9OSDm+rQxvaapc8vdI3vgQD2kgDeAlW+Qdnq23PXfo03A0x/a1XhLON
+	z285A0eWNTtffTXfwmb2GKKPf924KSVBWT8N/XTw7mV4RrTPi3VYvJAxqnZw5N2WI21s+NpFUiT
+	MCAczJCByWvH9aAVGMg/nW0VcvUcRqXKaRBGSYnancf+TtD64uzmqdXg2qufWPvYl8YbM85Rla+
+	EYcKgpEGL1X8jNCYPD8ijbiu6LP1Ta9P7vb0xL63yK1gnoJibex8OxqpMzlsWRzMHgsgU6NcXj/
+	tNd/yHDjUhcl+NbR3MOz+d+baMVXlkRuNlvdpL3YEXj/Z5Y/flomfa4zFAPFulOs7nje6v33a7X
+	HFvdrnFs+SM2wHMNzpY8YJBSZGRWehWWaWEPLf/XHLY7FyTBhLbslRgfS852b8isuCbm2oX8mKy
+	2teiPub3xgJgRr5oSUFMRjvwKyhr8eMXa4dA4s3Z3nhIxBo2KX+B0toKd1YZgHRR896KfkDmq+2
+	Ms5v2JNUpj0J1iWhyXH2KnX5Nv0INS6fVwTfoml2W4Igo6X/frSAjZ6OLav1WID7jLBnV4rtUD9
+	z3aGhELdmKXzC0ZN/oXv6n1rzuFU34c6pgSLNlNcB
+X-Received: by 2002:a05:6a20:a10e:b0:401:1e06:63b8 with SMTP id adf61e73a8af0-41c56ea0504mr5730242637.8.1796888613348;
+        Wed, 09 Dec 2026 23:43:33 -0800 (PST)
+Received: from shan-YTG-XXX.. (ec2-18-166-118-38.ap-east-1.compute.amazonaws.com. [18.166.118.38])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17949c806sm2314663a12.18.2026.12.09.23.43.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 23:43:32 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH] mfd: airoha: add EN7581 GPIO system controller driver
+Date: Thu, 10 Dec 2026 15:43:21 +0800
+Message-ID: <20261210074321.385708-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axnG1S3C390grrCm@monoceros>
+References: <20261209124817.322096-1-shanshanzhang711@gmail.com> <sashiko-outbox-258771@kernel.org> <axnG1S3C390grrCm@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,109 +103,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CH4PR12MB840224:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02d60a65-bb56-4c3e-2d36-08df56914801
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|261102123227099003|261026140227099003|10067099003|261028144727099003|261009223027099003|261021121427099003|261022113327099003|261022105027099003|261026121527099003|261022075727099003|18002099003|22082099003|11063799006|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	CTGpRqX1pw30q9nsosyIe/7HGFWVITBYLcTOyxXmlFw0N7VYEQLQi2jcBr+R7cDMKyhu+Y9JxB0jR6FF4Ut8suDMm9I9AD61M3pboWYqTbI1RkEyiiqaPBPEleGos1JMn8Snxoy3c94NfF/4VG86kHVkaTLfReSdnJGGiwjhhbjxSy2NCdp0AQ0s69KYrDG6PXRBSIYZmftekoSe5RRALJg641lNZj0qjnbVDw5eFDrbAl3m+Oec2xiDL6mUBkljXmY4eP9ekntgCcC2SNWKoVNAj9wm4REQ0xxvZKuEDr01e0e3Qda6tN2yOdpyWRIAsxBjYsp+geSyMLSATZhzkgyiU+kqXctIHoIpXxjJnhPUclnsprOF8Hr8IwKWcQ6afZkIOHRGPErsri96dzGHABIjZl6lCqZmMDdpF11xKUMtbgrt0qXYSL5hUL0ozProSrac8mSUOBLChewR2fM9b/ciGaWtTsVsXWh1NWJEblRM325Y7HuIcYvWyVX8A4LsR1iTzX3JlWkJOKE2kxy8Cz6/584+R+LKYUhqhWz9eIfIuzrUV8IaTv28hvbPgja2mbivXjNnE92Q+QaS2f3G7BBcE1Zgodd4RulKck9K8QExF5hGnSuUy7w/Bt61pGedjd+fUFeJLPqCSp8Ei1bU6n3XqwRU6tHwu6BmRUBj270=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(261102123227099003)(261026140227099003)(10067099003)(261028144727099003)(261009223027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261026121527099003)(261022075727099003)(18002099003)(22082099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?YEnfMO6JS+uBosGdf5LayUKM0f5RM/Yp4TxtdLtkwW0grpdfbhk7IqCWCzOp?=
- =?us-ascii?Q?J7WpxQQY83QTQs4DbJubc/FySoVbnTZyllOLzmcjsWDefqIJP4aTV8k+INE5?=
- =?us-ascii?Q?HnU8r8Ox6E5JKuJW8W/y29oiQELTXybIZUvmHYej3sCkD1aYZ5S4QKDaHbfU?=
- =?us-ascii?Q?8FpncLHst/trgY890cl3DzS2oghy0ciFdv3MC/uyabJ8ojaofb2hnHqpAafu?=
- =?us-ascii?Q?iBK3wyxGgXTDCYCGneDzMBLREbxFQxCtbX9ijHUrGNBM5nW5AMhLeO4XCsx2?=
- =?us-ascii?Q?X5bU2BLfV23zFEmjxwlWTbARcojGtgfIuvBzU6OekWLnoja8SFez4LFT/lW8?=
- =?us-ascii?Q?xR7cgR/ljfh/9bTvCOS9fsUJSoaG+33/iZro0YTgFunQx+eTb8CddcjWEi4g?=
- =?us-ascii?Q?cu9w1rMiBno0lgGXbRCuwjZ6rAOxam0le9vBi9zOsXb6I/jsawSPGRY1Ngy3?=
- =?us-ascii?Q?JXXCzPlEb/+7fTNNjLqv2ytzstMaVDUABt+55IxZs4Jsl9ex3nVePnLTBIpn?=
- =?us-ascii?Q?Yifl2KmjZ8HiBP4JJ4BmKGsDaiOQHTbJ/x2EHaAoR4/FFTu//5vA+OIuwmMK?=
- =?us-ascii?Q?j0++XtppYQEdfaYfltHqL1wQ7VyBjfToZs/8btKxEIVex4XOcTmkTTuyKQ+D?=
- =?us-ascii?Q?bSwTu4Zh0TvRmEIoZGME8KnMZc7DZZzEDuFD9iwv6cnQrhvtEEP/Oxx8rrAq?=
- =?us-ascii?Q?hL1og/GONFDwmHh23rGXnAb1xTwEkof2FAd8Z3F0+KpjGMyLTpZi/Q/rV//r?=
- =?us-ascii?Q?XEjqV8DQjS72zRkchholLHJmG7jU2dhIcCXSPkuuJhF7rfR+H3fTMCt81p7u?=
- =?us-ascii?Q?YXvemkujvImDGbxJx52yRvt+JvkKuh+g8VsX7ad/ok4ZEHjkBkTUvaezGTz1?=
- =?us-ascii?Q?AJKiqAaK/twLDDI1r9lL++m9DZ5hzo3u51QGjZJlENhZOWR18eRKRYoEFVCy?=
- =?us-ascii?Q?fu6tYntM4ubnaVN3hohbx0nPs8TUQlTkANXLdUcs0thltdZa1RVU9IxuIbOK?=
- =?us-ascii?Q?wqKNXHO6ju8Gce04si5sQfFH08x80TyrP6dqdGm70k6LyWqGqYBDwuNPM7Cp?=
- =?us-ascii?Q?2ECrcNuKVATIzOooPR/Wcu8QR1jYyFWGyOjBYCJQZovZlLjUPO/RdanCCcVF?=
- =?us-ascii?Q?7QUCDXf/5rptrdcdIr3NRazKoNZsbEPpScaTOv3mv2FDTU3NSjpcmNE6xgL5?=
- =?us-ascii?Q?He5oxcO1ES7pSK0O31RHoY6hhBlguMW9wguRM4KbeyNCqC6CHtUkHaiVdO8T?=
- =?us-ascii?Q?gvACYHXiK+ZkqlZFjdHS8MMYAaesLRkx/Oq+FbCEqq1utUmb0e8x/l+mPHXS?=
- =?us-ascii?Q?0zx5XI22HeO4cgxL1uamGAhIIKkWBUPB5XlLZWKEMZgTdUXRuxJoSCMd1MFZ?=
- =?us-ascii?Q?qyNbSEIE6kdAJ4YmxRIgWNh6QC+P4JerGfAki8NoE5xS3j5wFnhSjOYIyljt?=
- =?us-ascii?Q?3DkbpSSrEzz9ucudx2eHI5OlHZJKtssP28ztzYDisQcfVm+QcAZzAwnwhRer?=
- =?us-ascii?Q?xtKGgKbHBbsmLJP/EZ3tenTgAsC01m//IFpQxk9RvcKQ4sLlVF5gTsGBxsb9?=
- =?us-ascii?Q?rXwSJW6nHDyiSSE2ZVco3kW8YmgoqDeBNultTU1NRGoveuIgno4E9GeZ3K2o?=
- =?us-ascii?Q?nGVj/zWGa2THrqw9rUZzF7Vd3qEfyYPS51KAHDZiw+84n6clWkkuhpOO/3O8?=
- =?us-ascii?Q?bKIvLmgJdWEb8oomulULRMAIWrCFpcQGsPgGAOgjhyPWSho0DyVyqBeiJgar?=
- =?us-ascii?Q?G9G3DYoO+A=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02d60a65-bb56-4c3e-2d36-08df56914801
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:43:28.9337
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: J0SDQXrQ7xD06R0j9s2SBj6GukgVRDs4z/0zIoip4XgwlpY0sb//T+1npvqSj7eK+eRUyZg33dZkEE4knxAUCA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB840224
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Harry,
+Hi Lee, Uwe and Christian,
 
-On Wed, Nov 25, 2026 at 03:08:12PM +0000, Harry Yoo wrote:
-> On Thu, Nov 19, 2026 at 05:04:30PM +0100, Andrea Righi wrote:
-> > When the local node has no partial slabs, get_from_any_partial() and
-> > __refill_objects_any() take partial slabs from other nodes.
-> 
-> There's a tradeoff between memory usage and NUMA locality and the
-> kernel by default favours reducing memory usage.
-> 
-> This could be tuned by /sys/kernel/slab/<name>/remote_node_defrag_ratio.
+Thanks for the reviews. I have posted v2 with the following changes:
 
-Agreed, and I don't want to change that default.
+On the Kconfig dependency reported by Sashiko, PINCTRL_AIROHA_AN7581 now
+selects MFD_AIROHA_EN7581. This prevents a configuration where the
+pinctrl driver is enabled but the raw-regmap provider is disabled and
+falls back to a generic sleeping syscon regmap.
 
-However, remote_node_defrag_ratio is a system-wide setting, not a
-per-task one. Setting it to 0 to keep a bound workload local would also
-stop every other task in the system from reusing remote partial slabs.
-And it's set per cache, so we nee to know in advance which caches the
-workload depends on (kmalloc-cg-1k in this case).
+On the probe race, the provider now uses PROBE_FORCE_SYNCHRONOUS. The
+provider is registered at subsys_initcall(), while the pinctrl and PWM
+platform drivers probe later, so the shared raw regmap is published
+before a child can create a generic regmap for the same node.
 
-> 
-> > The scan
-> > only checks cpuset_zone_allowed(), not the task's mempolicy, so a task
-> > bound to a node with MPOL_BIND can get objects from nodes outside its
-> > policy, even though new slabs for it are allocated on the allowed nodes.
-> >
-> > slab_strict_numa doesn't help here: when the local node is in the bind
-> > mask, apply_strict_numa_policy() leaves the node as NUMA_NO_NODE and the
-> > allocation takes the same path.
-> 
-> This sounds like an issue to be fixed in slab_strict_numa?
-> NUMA_NO_NODE allocations should still honour the mempolicy, no?
+ARCH_AIROHA is no longer used alone as the default. The provider is now
+restricted to ARM64 Airoha platforms and COMPILE_TEST, avoiding an
+EN7581-only driver being enabled by default on 32-bit EN7523 kernels.
 
-Yes, I think that's the gap: when the local node is in the bind mask,
-apply_strict_numa_policy() leaves the node as NUMA_NO_NODE and the
-allocation falls through to the unrestricted remote partial scan, so
-slab_strict_numa doesn't actually keep the task's objects within its
-policy.
+I also corrected the consumer description. The EN7581 GPIO sysctl
+binding has pinctrl and PWM children; MDIO is not a child of this
+controller, so that claim has been removed from the commit message,
+Kconfig help text and driver comment.
 
-Doing this under slab_strict_numa would make it an explicit opt-in and
-avoid touching the default tradeoff at all, so I'm happy to go that way,
-if we think it's reasonable.
+On Uwe's comment, linux/mod_devicetable.h is now omitted.
+linux/platform_device.h already provides of_device_id.
 
-Combined with the reordering I suggested in reply to Gregory (local
-partials, then a new local slab that doesn't reclaim and is allowed to
-fail, then remote partials, then a new slab with the normal fallback),
-the extra footprint would be limited to tasks that opted in, and only
-while the local node has free memory.
+One clarification about your reply: I noticed that signature.asc was
+attached. I understand that this is a detached OpenPGP signature and not
+an additional patch or review comment; please correct me if I have
+misunderstood.
 
-Thanks,
--Andrea
+I kept the provider under drivers/mfd for now. The parent node is
+declared as an MFD/simple-mfd device and drivers/mfd/syscon.c is an
+existing regmap-provider precedent in that directory. I can move it to
+drivers/soc/airoha/ in v3 if the maintainers prefer that location.
+
+This patch intentionally covers only EN7581. The checker finding and
+the DT provider being fixed here are EN7581-specific; support for other
+Airoha SoCs needs separate compatible-specific analysis and should not
+be silently folded into this fix.
+
+Best regards,
+ShanShanZhang
