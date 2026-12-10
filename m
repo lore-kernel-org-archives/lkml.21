@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907117;
-	b=QjsAApq3LWlJLsgCq0C51Qc+woYBJoxVLcqlG6XlodXq+YjYEwd+3SoLbokuFr2R835W
-	 m7QaYnHs7L2t8O3s5z5Sw1gR4Zf0X1qDFc8speu4zPt//rEJZZMvxFBVasQ/WD/Us1yK4
-	 TJuyPS0jqAF4lWL6QR+ZC1vmFoDmQS0hA7Wwjqzgh0kMsKCHqMSKsmqBaAL2kTV/yOX1G
-	 MBJ4b3a8CUtiaxpgOGh+WW33z9Uqq6mYa0+WksM6JKgjqlAWGi0tFzSw6I/IXxdFqUz8Q
-	 Hjc6yofTWaXc/kx695tmfWcBvM2Y8qcaMKfjh2ScWIksQ+bzLxNlP81eowMNH6nxo6Q==
+	t=1796907146;
+	b=dKtxPyRFedL4/LXeV/842WE/JuZZYOxTBu6ediNRP9DMKQ4LUjKvQsVCULIoPRqzEpok
+	 6ewrKVWQRIddRjl6lQ8PokL2CLQDaSJdAgppfVTF6nTt3eGKXQq2JSAw3niYorBwHnZlv
+	 BtGiDtAAhBFR1tF78S5VkEF3jPRPcOaTOmuI7lb5n7b/Azj8ff/rNZb4lUDg6wz40jXcO
+	 J4WM7kJwMyHdQVwMfvmFCH2TFuKmJPbyXvN22Hm7aKDN/piaEMZpHLB2ziJOZ8SiZ1yJo
+	 c2KD93VVG9mAur9KRPEO1YRyx/tWyeNCprgORfJHo9kowJvAWlUE6XH6RFD2npU2CEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907117;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9mWstDsklxRUFoFvlziTVKfqZFbKOpV+tQpDp45RYTc=;
-	b=eV+XH41PPuv3/SQXYLDhr6hFzbrJs32tGlCC5yV4FHWt/iI2UfHGN8j7CO+5CWrEaele
-	 dfO0p669NE+n+bBETjw3WRs+gwIWrQSP9D7myJz1dcGXFzWt3gHqbD4iKAbbK1NVvoxyd
-	 EHgMO9jMNPhjYXZMDeo94IQ6OxfGn65hSwU1sGMda5Htf0odbEPMqLqSD2bm8X6smTnvX
-	 nKUsi1BCjJWs9gy/FAp1XXp1stVB1zAuPSg3EImmCBq+3dl/25jq+AS/ZAi2o4dipjgTt
-	 pIgag+qAb/25XUZrL0ddznmBSxGnpb3bzYQo25rQozJw3uj0+3AI7Ao7QrwL/jDRcaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907146;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
+	b=IXLbIPeUSysYXg8t7OJ4KIXKLAud3mE4njjPdWy9m/SI/DvZvblN6l31Egl8dJOKICwE
+	 1QxO8VsYcQRTTM0kGUm4M6V4d5WjEIbN1vhk4Ns6Lx2AdnvgFssYxico+hxVfPJhXb4t+
+	 2pC/toSVtblmq1CbU44sv5OKXP+inJqhWWjmrJmtkQ679Sfjh+DAj6z8ygna6UhhR1DZ8
+	 zN3Ezv5rK8dJmXfbCyifK9k2ES/u8HA1zgHYyyRJSIuP/RL49Tx+rxK17BpumeGg0eryq
+	 gb/c2tiaYF5LRi4gQByOUuE8eHvKJe//ft4KgjqJwTZZKYL9zpI+kXgd5F7MJ77Lvfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUA4SfRy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53A9606A31D;
-	Thu, 10 Dec 2026 12:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0285606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUA4SfRy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8A71F00936;
-	Thu, 10 Dec 2026 12:51:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD671F00A1E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907116;
-	bh=9mWstDsklxRUFoFvlziTVKfqZFbKOpV+tQpDp45RYTc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FUA4SfRyuEK8RgRf/a/8iSD1jfGKSdpIQsqkaG+otVxCgIZ2KGw13eQeGEPf2J8QD
-	 HIaVZFU3HgZZY01nCy+Bb9rZWletJnFdOagFHGddrige/qyW8oadUWEaP6YWhKg1T+
-	 a2wg6E61l5gfX8d3CfGXOK834VDCWWW5X1Lcf81S5GubZFgq6iQOUYCF7zctt4FbJY
-	 WqcZM4d6LGYwDGIWoFZiUduhZQCOPWQUP8/1eO6a7Lei93A3a4UlypNNM4xQTJbLjv
-	 yrJXrns5L+4+aUntMKBlTLfdfP4a8mroG2OIWFEJwTu24nYAKnDBugZkPUWV71LqaZ
-	 FI2sBcqdcIxbA==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Mehmet Fide <mehmet.fide@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, David Lin <CTLIN0@nuvoton.com>, 
- Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Peter Rosin <peda@lysator.liu.se>, 
- =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- patches@opensource.cirrus.com, asahi@lists.linux.dev, 
- linux-kernel@vger.kernel.org, mehmet.fide@screeningeagle.com
-In-Reply-To: <20261203124733.2101884-1-mehmet.fide@gmail.com>
-References: <20261203124733.2101884-1-mehmet.fide@gmail.com>
-Subject: Re: [PATCH 0/7] ASoC: nau8810: add MCLK support
-Message-Id: <179685795975.65207.16241233831612629975.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:12:39 +0000
+	s=k20260515; t=1796907146;
+	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=VbOa4L7Hxh/ebMqUxqZlo79hqSGiucfCTocOL7znCYt3SqEUH8PMe5YjMNUZ/aMfO
+	 ug59v/zfC87ZuL3Mjm9EJ+bYRami7qEq8KanBghAX0mMkOPLSsQi7lXNT/sFUcZson
+	 pJ6w/4rNac75J5wnBjyFdCqZhGxVHQ70Lu9M0GTZo4byF3iS80bG7DQcRaTv9OMI8k
+	 beJwrOdX6PATJdvcc6IwBRustJN+C4zDEmE+z7t76g//PXNAGkiuAVZwcMvazWh2Wh
+	 2HDqL/OKtRNrK4GQYs3M7SDI7OVGDcizvYbvjU82E0C4opPI/I0wWxyLBOoc6RQVPr
+	 aeDYotvlb5v8w==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so705431e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:52:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGz9M+pyHRsTAjt3WTN7jo784A2evRKSUdkKIi9QsMEQFAh0yt1GZKvXPulyU68YmtswcmWsUHahG4a6U0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLkUQ80+a2U1qcZKJsnBb/oFLtHrv47Rzb8jm140wM0GC2tzOx
+	YorO6igbPnT2X9+8j7LlNEbqfTLHIjNglFnlotwdw4J7WDjfOdBb+Q30W3wS8QjnTcYWFs5TfUm
+	2cUcO29f6+g8am6fbQDwpd2jpJIcideU=
+X-Received: by 2002:a05:6512:128b:b0:5c1:ae60:9b12 with SMTP id
+ 2adb3069b0e04-5c3b4c1a6e0mr1547179e87.60.1796907145332; Thu, 10 Dec 2026
+ 04:52:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,66 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2037; i=broonie@kernel.org;
- h=from:subject:message-id; bh=9Y+/jxxAsiVT830cnp/hoAzEMx2swbU4Vw+DeX7W6+g=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlFqSbMJgIbwmLPeDVo6ntuS69J7F0yTzG01JLv64/+
- dLpkvmvjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExE4yfD/7wprmdXK3TJZv11
- 0vNK3BUYp2ZonSy6z/B95DyN9jsv6xgZtkv+jJxhJHyue1bA4og5+Vzrj2zdIHbTxajaac5Jtf8
- RLAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-5-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-5-jszhang@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:52:12 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
+X-Gm-Features: Aa3M54rxu477uVeVoyalwh2ihgvOQFPlEcsY_PmAT1gv3ZfBpT0L99vD-IDykDU
+Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
+Subject: Re: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
+	Richard GENOUD <richard.genoud@posteo.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 03 Dec 2026 13:47:26 +0100, Mehmet Fide wrote:
-> ASoC: nau8810: add MCLK support
-> 
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> 
-> The NAU8810 needs an internal master clock of 256 * fs, which the driver
-> can only divide from MCLK. With 25 MHz from the AM62 AUDIO_EXT_REFCLK1,
-> 48 kHz and 44.1 kHz both play at 48.8 kHz.
-> 
-> [...]
+Hi Jisheng,
 
-Applied to
+thanks for your patch!
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
+rote:
 
-Thanks!
+> Add pin configuration support for newer Synaptics SoCs.
+>
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+(...)
 
-[1/7] ASoC: dt-bindings: nau8810: Add MCLK clock
-      https://git.kernel.org/broonie/sound/c/39fc148050c7
-[2/7] ASoC: nau8810: move nau8810_set_sysclk()
-      https://git.kernel.org/broonie/sound/c/76f1de02af57
-[3/7] ASoC: nau8810: set NAU8810_REFIMP_80K only once
-      https://git.kernel.org/broonie/sound/c/2e8f24a2cce8
-[4/7] ASoC: nau8810: Lower debug print priority
-      https://git.kernel.org/broonie/sound/c/0febc36bdb9f
-[5/7] ASoC: nau8810: Do not configure the PLL if freq_out is zero
-      https://git.kernel.org/broonie/sound/c/28f9d67a08a8
-[6/7] ASoC: nau8810: Don't reconfigure PLL to the same values
-      https://git.kernel.org/broonie/sound/c/2835f9b62e91
-[7/7] ASoC: nau8810: add MCLK support
-      https://git.kernel.org/broonie/sound/c/04618f0ed2b1
+Look into Sashiko's comments on this patch especially the
+ [Medium] ones. They look relevant.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Yours,
+Linus Walleij
