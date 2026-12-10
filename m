@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796860982;
-	b=kPlrX1l+bI45exLXT7c1wtidgyh0IPaBSgtz6sHCs/kW5mUWhh1NA+ifBX2FLdSW6bJy
-	 m/eolLbmqhkqOeBxnHMaIIFIQjeWlBMSN5AElYJB1QKlauyFOXqBDXRks1Qf0XDDYasl7
-	 ouSNIPENBxvXOhJmGHT0uxxWO1OrAw/+K2K2m+iNTkumz8D0a3CxnAZ906qcmJdy+50gk
-	 EylGvG4lR8cziwGL5aamgP5yeYf1wbSVYRdXGHfWwPr/B7r5o/GOXEkWxN/k2wxqsFPa6
-	 26uR5QR9aGxKqp8OCmrfZ3FffddxHqCJ4gxQwUxWN++iD/+c9U22cyhvmxsJy9VzwCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860982;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796861031;
+	b=DG8qmFfj1guWlUc6uwGS3bhOCP2MM5O79X+c1ZkbU/KMgF5vOfivmAlBb1ftW99TYTLZ
+	 SMbSIlTt3TodwLkGEQkxnEnZKw5yTjIeprKnpfrUrDOFcn80gwhu4foQh7zV8E+bEgMk6
+	 sdcQ5vX4o6wsgELlEtUe1+w8rSEKdP/54Wjh0WQT3u8OHmnoGf1tChiCllJ7qcxm3Dl7Q
+	 lO1cKfWBgtpFLq72E6Ryxl9nEJgo2S9XYzpk5GkDeIzBpR3lqtiOpvPVO/vDKhBSx0U3o
+	 yf+JxWL8gMVcYN5Cdgj9FQ7ArraYmcDnovK8YlRQhhYSuH5R0qUXuhcfBghiE2g3Paw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0UM7fmKNuVk5NOlkFAcrwHNjHvcqeWEzsRllnd+wtfo=;
-	b=yJmbwFRtNPLTnckKdDZEQGtUFYItIjXSePwlzgsNuR1qMnQW20BCf61xbj4nfaap5Si3
-	 PzQc1BeOtl0aEugcRkuSkyNDla6MTtYRWyz4DOrSTqQQo9DFe8AL9w3buitD0Lv6FL53U
-	 Pc55ooWkbPmfq7yujoDY7xsnnQXWwomCjUpEy7LvP1YXe0nM9YTucFpQmQQW9884rqnEB
-	 r/GuAj/zv32b8K8hA8wVc51i6DsC9HR3S5Kg/hMa/xtIxwunPUNoo9O1SXl+d/6CNnAl0
-	 X4bFSxSpz29s5yrdTt4OgSr8bwkJMlELRQ/K0owQimQ1Zj3Fgt1RzHbFTN+IXeonHsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+	b=ZvJFv1GswJ0GwkhEiH9rOPLfRBHjzGfZK93n1c3WEuE2s3H0NkQVuAImEa3y3X9bDKuq
+	 PepCz/DGYMGdNkcZtjnSuFfroQRF9yoV9AkA5cl6/AXxvEpxB7t1Mn7pqkyq77ZbqwzPh
+	 Nrwg6OW5CsaR1TrT1XdibeiEsVpuF3356tCTSU3sN4ok03kwGdmTFEjrx81KzDL+twYaq
+	 4674vvKE1Q8wug6TEINP9mKIv4Pi/1+VwZldRB9/c2BULUR0zVSUxVDPXpX8xjflMRkXL
+	 pGK0kGeGLKV7dJaa4OPkVVfre6EzcFYsBExYr7MzEJuGKR+Znbt8y4pwXvr2QiZYUdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6hAedBw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhttKJxz;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CFD606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:03:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CFD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5F4606A33F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5F4606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6hAedBw
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b023d545d6so10725321fa.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:03:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796860980; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jOiIZm+0bT7qXYmRLRAGIP/AwQKZYjdhjOwZGQXtFYlxkfS1lEQRZU+QxN5gwibjyQ
-         2DF78iyY7SwYsxv5sC/bVA0iGC/g0r6NkbopzcFUh/eul6O2Wh1qYgQyn6fJ19X/WQkd
-         Ma2UOTPXW3Ngq5xP0QD/rBObwIl8Q64D0LtZeQBb5Qwdvf+3skg0EHn/fuklQag3BenR
-         XVfaWdr7uijyeJHLQd3FyNmiGk39eabkwNB0e6s15swy+8QDGSHWxr4Y4ewZXHxXg+B0
-         RobeR/Y1L18cZUfiQPVBjebR72/STrcFglr8W74wiw0UCA3+Bbb+rG5fRgOuuzdQtbc6
-         CAzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0UM7fmKNuVk5NOlkFAcrwHNjHvcqeWEzsRllnd+wtfo=;
-        fh=IrfWmFHDCyZeRHoe4YDzeaTW1n8miJFcT4QUF08LAMY=;
-        b=G67cgi5Z5Txy+y6nk1vLc77pIM2uPGzdve58UtUFHpS1mP+mg09dzDkqluOm0WLZXH
-         xncfKEXGHs9ETbOCWlf5Zv6eUWp/ShuVMQ6EKQ4HyXlpkmi20E+obKqB5MMtf1kzx/xF
-         U24jVV+r1fIXjjMXP77HxC26tn+acTP89xxXktV607HeeDdXwR3KdmesHrAlivCYzviy
-         A27dBlQXkZAWjmFRrz1yv5I4hGxBuGwkKOqrKdmLg3zuGyIaBfUgPHKVhWFAuvXkRYuR
-         F/exIAHsGBhucveLYylnKZtizv+BSrvSKl0QBl1Fcs5Kuw/hgGDzV/yg63zex7FUuAI4
-         im5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhttKJxz
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so1252989b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:03:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796860980; x=1797465780; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0UM7fmKNuVk5NOlkFAcrwHNjHvcqeWEzsRllnd+wtfo=;
-        b=S6hAedBwDiLqZ2KAOEOWPwUrRwLPq/UthUgaF8XFeDjO6MNfhSzf6xyEEvdD9fM0X+
-         CWiDIyHcBzFvEPoKXx12CnzJr7jlbH8+RgUGChxrF3kobXMWQWX+cilKmkoCPZMCCLY3
-         xWX5GyJFLhsh03pNrNr9ZzjO9uOijnRODXlqLt0vayrjF7/Nayd6mzKMSW4yWC6hGCVq
-         v6msnAmI04L6bpIIH8ge75Wo5c9rpK9WGbxeALJPCbl+9EOLt8ksLj3BgXrfgZ/bXVMO
-         /r9LWLmDN7VXt81IJi1lYg2i4Qi45HkiuGHV/T0/o2YxgqrsPld0Fec13WKIeWAj7uz9
-         i/ww==
+        d=gmail.com; s=20260707; t=1796861030; x=1797465830; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+        b=jhttKJxzW9mRH4iBMc/xp3ZIfezody00sJOFelWyojyEEuYwEroRX1G9TzB/xEbKW0
+         znXaxS/vqAlzW7sQmMrp/oDODOnkwX6cNNXF4pYJLjLb1dN/nYaPuJEvRhPrElSxsQ7+
+         5+stZz5Lohp2svtg8zLiTQKxd5Kz+LjOlBUS2gvTTX+4D6q2SLDPsYqIqQ4x8kmiihjO
+         2Fjjtvh+DyJcinnCstGrh0YzoJ7LkksJTDWdgvmGkAOEXqukX8IpOC3WZjE7cDvA4A/N
+         0fJ+RZVi2oJZ/2gZqyVrRQzWVNRsn20CraIFEdPn9HjUm+k+AEOtUmzC9HmrtusM/Wuf
+         EIww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796860980; x=1797465780;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0UM7fmKNuVk5NOlkFAcrwHNjHvcqeWEzsRllnd+wtfo=;
-        b=oSJz6S0qssiQNFbISTIsifdrLRbObnBjL9n7GUK5wI2LZ8COcPnoimGnjbTaU0MZ7h
-         TuHxQrts4r6o9pRCCVe8GQr7rsrOghvkqpPG/5XBDzMOj9N73IIibz4D3UccvebF9ovw
-         DFlYHiENVteZ0LCY2WatII81MesL80b0tmIsTMThjP/U3E6AeEYH9VrqJS+Ei/dBdp+c
-         yz6Gom2cGImPwlBjGp68x4tXNUvdtpiG40pSupeQPjwRnP+7GBrsOOcnfjxeVBXj2kP3
-         at/uXJT66/ltI8SHY2G0z5ShZmmrCqpYNZpha508+gw7ltJHCc0M4ETrIpynsMGCKGnt
-         JwQA==
-X-Forwarded-Encrypted: i=1; AL+hErH523vr2uCoUI9WrK/ZWuJ6yjtGlNr1GykdVRChjCwrHk023Exonv7lYh7KLqyPHkKajxlyqhhxzdu81ks=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6/3UUuBOFRw6L6Xg6N/GDqSuCjum0yRXhiTJv078CmbplrXBx
-	ADUcu/ghAzMy9jMd1ZGbded42Lm1MCZyb3NlaRntbfI0flOpV+5EKEnrPGn1YFmNvfxX3C4g9rT
-	UO8u59xfd2UN8YuMfeIz/z19HkuJgspY=
-X-Gm-Gg: AZFdTZcOSHxR+mrAD5yH7vHgV/+pext2sNQUwbOhsTmJOHJIZGlc0T5K59btg7pEhNH
-	kg0kzUsvMlba77apAmQtwyujGl6o4CIBEQsmxiASDC5t8JtfpYPdtMP97F7FzXBpJxTXBkf4z4v
-	IetgPL/zO21WIF2aIiUbB4enLMl/jgeZ/JqvszDbxAXzB2roAM8rXImUVtT2DDQmeSkmss/FAeO
-	KPzJd7d9nJjny7HYIv7I4O86baxg7VsMH7KL0665ajznLb2WavfZ0mG0BMXzk29rZ/oKOovvj5D
-	s10ZRqkXDlU42xCUzdkBqKcCt0j+C2gPcLcHDZPPsuZcIB8i10Q2j7uKcHTXK4LOLULwMJmwa/C
-	kUEceK0qqjqvfWsVaWMZHFQ8XGBvjM0v6gHx642zaVpBvZ0pQ10z7xQQtCx/5NWNlINQU3Nkmbk
-	lCs21a9N+NB1a4cTlgjNlDAQ==
-X-Received: by 2002:a05:651c:509:b0:3b0:2bbb:e811 with SMTP id
- 38308e7fff4ca-3b044597600mr10498781fa.1.1796860979821; Wed, 09 Dec 2026
- 16:02:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796861030; x=1797465830;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+        b=ScOHcEtyHn4pNNpwr3lz/B09I/T1Q1iBoq8dYQsbsWAWAucGMHN7jgbx8E0B+65Or6
+         CHYmpL+5l7S0SphQfzVUrXnPMk3DCAar31N/OVOjG7Qix9tTMLTry44NjQx1SE1486L/
+         /esL3YNWccnaN8gZDXgOc+awpFiZw5SwO525ey2dGCg4Z+7t5lzQs/EwvdUnHQbUNS2n
+         T7m2tgPLGPnLhjn1YWw6W+gEvgmEXLNiS/1L4CDnoqt6yIT1x9CwaxnQ76Y3uex0eflW
+         nVpIMXqUmkNvrJiMDK2AqtwWq45PMN7IItMzp8VGTmqUkFX5nJ16zZsRhBt1wgKSQVcK
+         MLXA==
+X-Forwarded-Encrypted: i=1; AL+hErEAAvSUKHSIVzm5A2+ihPtg/GfqaHT7NWFoDzYntG+SYYreLoS85mJwd+qMAFGumeMA0uVjz4FnyE4Zdcg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5VRfcsjX3IOeSwnTawW7tHHyVM+Ag9EcUgk6dmx7XBOViNGWe
+	wnfXpXwmQjXQPNFBTzcKjdX9U6bH090y8P5FwwQIM1iC1Ea/HkxCZnEX
+X-Gm-Gg: AZFdTZdcg0FLUzxuOGd0PYt4uJOPY0LWBRXfzplojQP49mT2zL+XxWFh/1JxWuL3W10
+	HL6h+wFarYDfOypTK8cI1NGge/u+N/bmFjYejgHTYYd/WU55Kifm0/5MVG/06IBorROP4p0Iq4F
+	GGKkMzMHHi1+4JXteh7n6SEw+06rQX58bjbEq4Xzc1rH59SLZmWqq23lKEm8nuxqPslpFsXDe89
+	flKEppn9UyFx4NphX/iMkSoaehxb3Dy5L3ixTu+C/higNEnBZ/tJYRWIWms06D6XiCmP/PJOBOM
+	PeaJtS4lK2dAWxKUru6/XpEWJSwRu0xN3UhqxOpeMID3HIvgzXbkJwTV+AJ29zbVxjXdbWeGNb1
+	N138/db6hS4d0TJCZYfDYrE5aBkS1VnRS4272WIEH9bfw56fMUNfSUSKXUmGKZH8LaVXwePvAYh
+	dwJDGTqUDqYMoL/z14mNBbASxiAjZkesoZqTWcCh0dS5Ss4WeVJNqKGrNJbrifDRIhu/B6aQlez
+	nhYqEh3OpdXudKQ1l5S9kWHAeEuNsERO5n6hoJ6PzvsfVYPqKEM6jwrhsPMBOSizA/fH2RxGRHa
+	MNvaVqXc+tip1xIbn5vIHWhcamzk1NRSZ5pnTuHktDXDLX8jvNsnWHJT2fmJLxIHOfFVtWRpuYv
+	HO61EzPlbLUlsQIo=
+X-Received: by 2002:a05:6a00:94d3:b0:89a:19ae:10e9 with SMTP id d2e1a72fcca58-8e5000a73a9mr4422483b3a.38.1796861029755;
+        Wed, 09 Dec 2026 16:03:49 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e63e9cb7ecsm845569b3a.57.2026.12.09.16.03.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 16:03:49 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v4 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Thu, 10 Dec 2026 08:03:40 +0800
+Message-Id: <20261210000342.1841100-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,118 +107,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-icna35xx-pps-v2-1-6353f7f478c7@gmail.com>
-In-Reply-To: <20261209-icna35xx-pps-v2-1-6353f7f478c7@gmail.com>
-From: Aaron Kling <webgeek1234@gmail.com>
-Date: Wed, 9 Dec 2026 18:02:47 -0600
-X-Gm-Features: Aa3M54pyDkBlpIJXotNlYBymUKgm7LZmtFNxZLlMvq7irOWuczkUl28qLn5bZ5E
-Message-ID: <CALHNRZ-5hnun4eKjd2SoaN9EkrKOMyVh7+Pwo9H5bwVHWogRHg@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/panel: chipone-icna35xx: Fix picture parameter set
-To: webgeek1234@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Teguh Sobirin <teguh@sobir.in>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 6:01=E2=80=AFPM Aaron Kling via B4 Relay
-<devnull+webgeek1234.gmail.com@kernel.org> wrote:
->
-> From: Aaron Kling <webgeek1234@gmail.com>
->
-> These ddic's do not handle the standard mipi dsi command for pps.
-> Instead, there are per chip vendor commands to write the packed struct
-> directly to manufacturer registers.
->
-> Fixes: f747473a838ec ("drm/panel: Add panel driver for Chipone ICNA35XX b=
-ased panels")
-> Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-> ---
-> This patch results in no change at runtime because the ddic defaults to
-> the config being set by the existing mode. The issue was found while
-> doing testing running the panel in a 10-bit mode. But since it is a real
-> problem, better to fix it early.
-> ---
-> Changes in v2:
-> - Rebase on current linux-next
-> - Link to v1: https://lore.kernel.org/r/20260727-icna35xx-pps-v1-1-691d79=
-d13ee4@gmail.com
-> ---
->  drivers/gpu/drm/panel/panel-chipone-icna35xx.c | 20 ++++++++++++++++++--
->  1 file changed, 18 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c b/drivers/gpu=
-/drm/panel/panel-chipone-icna35xx.c
-> index 2cc16494a4cef..b2422ffc1d1c5 100644
-> --- a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
-> +++ b/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
-> @@ -69,6 +69,7 @@ static int icna3512_init_sequence(struct panel_info *pi=
-nfo)
->  {
->         struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D pinfo->dsi }=
-;
->         struct drm_dsc_picture_parameter_set pps;
-> +       u8 *pps_ptr =3D (u8 *)&pps;
->
->         pinfo->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
->
-> @@ -91,7 +92,14 @@ static int icna3512_init_sequence(struct panel_info *p=
-info)
->         mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x48, 0x20);
->
->         drm_dsc_pps_payload_pack(&pps, &pinfo->desc->dsc);
-> -       mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x9F, 0x01);
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xC6, 0x11, 0x88);
-> +
-> +       mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC7, pps_ptr, 32);
-> +       mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC8, pps_ptr + 32, 32);
-> +       mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC9, pps_ptr + 64, 24);
-> +
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xFD, 0xA5, 0xA5);
->
->         mipi_dsi_msleep(&dsi_ctx, 20);
->
-> @@ -104,6 +112,7 @@ static int icna3520_init_sequence(struct panel_info *=
-pinfo)
->  {
->         struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D pinfo->dsi }=
-;
->         struct drm_dsc_picture_parameter_set pps;
-> +       u8 *pps_ptr =3D (u8 *)&pps;
->
->         pinfo->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
->
-> @@ -133,7 +142,14 @@ static int icna3520_init_sequence(struct panel_info =
-*pinfo)
->         mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xB2, 0x24);
->
->         drm_dsc_pps_payload_pack(&pps, &pinfo->desc->dsc);
-> -       mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x9F, 0x01);
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xC0, 0x1A, 0x71);
-> +
-> +       mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC1, pps_ptr, 32);
-> +       mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC2, pps_ptr + 32, 32);
-> +       mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC3, pps_ptr + 64, 24);
-> +
-> +       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xFD, 0xA5, 0xA5);
->
->         mipi_dsi_msleep(&dsi_ctx, 20);
->
->
-> ---
-> base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-> change-id: 20261209-icna35xx-pps-b0bd6f008e75
->
-> Best regards,
-> --
-> Aaron Kling <webgeek1234@gmail.com>
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-The previous revision of this patch has been sitting for almost five
-months without a response. Sending a new revision with no changes
-except a rebase and picking up trailers in hopes of getting it moving.
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-Aaron
+Tested on the MA35D1 SOM board with Linux v7.4-rc3:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
+
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
+
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
+
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
+
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
+
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 685 ++++++++++++++++++
+ 4 files changed, 769 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
+
+-- 
+2.25.1
+
