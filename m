@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914527;
-	b=Zgi94AVMz1//Of4ZSwxiecBye17xzR9/XgSJj3VE0Ux8inxa6aojgYmYfjtCHzKueJY6
-	 XLNnrj0rhg37ZyWwdPi1Z7k82ABrMZhgozCI9UUUeYx+8I2Ddpe1llWQbsBqjdZI6jLkx
-	 hLzgxeIA9h7kE3qzoJzxvnxMQrJwkGNICJ3lWNbmSs4+x9olcIGkg2mJggsZqGjqlvrgc
-	 z0r8H6YglEv6VR6VWH11C2M5kHU31p7t10pkfDj01Ry07xMZ2/3Dq+bbdkseSbHkEbsJL
-	 T8imEfklXuu8k18sWphcR+F3PCz/0yfs4RXm9JsBzhQ4uTGjWKpCmrgCFmFQO5dovXw==
+	t=1796914535;
+	b=YY1mPtvgx5T8rFI3fxlHJ9LXDMovfC2jJvIbTydpGmbYLhzvasZaMC7/uPntAmPFLrMH
+	 390Bag0ps5IsgQss50rY3+Q98ZyHGMnpDa+Qr9+o3lPkkg73MWRiPgaIazXFNnzaPihvx
+	 Bv3KC3acM5ru5sRCQsF99hYLecKpIJo/OKa8gFEXw8bc/lndtVievDmj65WstaCl3b008
+	 HbYlf/hwDey2RUrbyqbkQQHyaJAde3uVQdLFL0XxEwksiHipYDgP4WtbpYP0f5n2JNLWJ
+	 q9bdJnfCDLy43MxXYjFHPnwnQSY0+xj43a33IeRe9bA+pp0QD+tYjZVB5pINEGPO0CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EtrhyhXbuGqeMqNWB0kUS70KJS78TuSvfYztIAzXDJM=;
-	b=SVgsWhdYNs2n9eXceJCtEE/wHbT8OXHD78GVSW3J28iueimMRofUtE+dlJAvdSM5lhhB
-	 e24Ta70hoAjmrW8qSUHESoBzqjfPtwjUCwV1e1iilxn+OaBBDGbYiHwUZXIHZ+tU5MJhU
-	 qP/OwCOAwkypykYAy72AMjaeY6hFRqO1DWwVMm+CkIdh3vQPfEbc/7vcDzmp3UmcFv42W
-	 hsPYixzCMkTVfPGA5xISfnbNC2avnTZQ3hdDnWrRtxAuY8IZbJ4lZM2vuOWxRXTM3K19A
-	 4tBays151OI7YtV5XEVD/ZEOjwdyBJ5aIs6AgAaFDFRRcZc33lDkhUhK0LF8UD8xBYw==
+	bh=gPl7SHTk2x53Q/X4niG3cxAv+dAV+Qvb6UwAr1bszW4=;
+	b=X3B8g9BPXbg9pX6JZ9MGQr9pqHhakgOA5iwwkRB90IIlYSON+goz6t6dJzb2cskrI2lW
+	 6vgBMcnNIsUhQbrBfFqkeYWePgi7xZ7IOjon1JGE46Ilq/+94wQL9shxv6JxOxTA9g4YT
+	 4womzfoQx/0M7Y9UpPxltsOO8XBQMuXJBhd4QZAIRGa/qcoLm8Jfwo4cPVfVADyDulIgx
+	 6o6lR+zFrg03HJzlhIiqq+f1pomKQCKuSDJGJ1WDz8ihDl7yO0xzHhD2k8NhxnsR6Hxye
+	 0owdCdmOLwtaFQOM0xWMjjMS5vUVBrS7r1EHvdvUZD5xT1RwvIsrbCXj488b+LaXl9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To15ovW2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H80BTDA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE8A606A327;
-	Thu, 10 Dec 2026 14:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5D4606A31A;
+	Thu, 10 Dec 2026 14:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To15ovW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41AAA1F00936;
-	Thu, 10 Dec 2026 14:55:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H80BTDA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3AC1F00936;
+	Thu, 10 Dec 2026 14:55:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914527;
-	bh=EtrhyhXbuGqeMqNWB0kUS70KJS78TuSvfYztIAzXDJM=;
+	s=k20260515; t=1796914534;
+	bh=gPl7SHTk2x53Q/X4niG3cxAv+dAV+Qvb6UwAr1bszW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=To15ovW2VvpYgnB30044mzv5WsLXQYXiH5xR4j6V9pkySWqYHyVN3WhFBigiYM68A
-	 guf6Xh10ObUAKBiwdf98Eqqme5A2LRpv35rtJc+OVYl0U9B5WTwDS3Ue0jAxDu0DcZ
-	 Wsd0r30139cu6CJUs/9hxUbLqK9qaclRliJgaRHGspOz9+rtHRIcWy5oDNdTFLyIY+
-	 lnSSMR0LiaftbQHipZDCoJ9GO/fFnaCkRpHJq5ldrpGRMu/szOH8ClxAthVYOH5+0s
-	 FvZme+65JXLbaCcisdjTzt5PrBTpXmZ2zSdIN3scyOa7304YpUApmQGsIIae/4lNhZ
-	 BfxJtryyufylg==
+	b=H80BTDA2kG/U3iCEfmmyQTAFmEcApKx18xpDrLXPD1bfME4hUmzA6Yqx5e0acxgOE
+	 5CZh4w8ctCOyXdEWCrNqz0ZtKk/sGDm+X2IXeQyoFCfTPbsN5FBoALE7BoRypyWuKn
+	 JeUMYpNyWtTXVxI5nR9IZIoqIoIoXjNFYqSlPZJjWLO8yCCYqdeqrEvEHEpxjQ7HQf
+	 ShmZPqDJfknAsXRk025NGrZ/jA4tndFwAy7fjJdRp1Y1ENkHKoFE1rzWALYGrDL1Dj
+	 7gMgmvcUWNa7V6kI4vgknCqA+3My4r7zhr4Tfil8GHRqml+NyuWJ36RDF69p+R0wGC
+	 sTH2fnwpRTs5Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Douglas Anderson <dianders@chromium.org>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v2 1/9] regulator: core: Unregister event forwarding on regulator_register() error
-Date: Thu, 10 Dec 2026 14:54:16 +0000
-Message-ID: <20261210145513.2606807-2-lee@kernel.org>
+Subject: [PATCH v2 2/9] regulator: core: Defer supply cleanup on set_machine_constraints() error
+Date: Thu, 10 Dec 2026 14:54:17 +0000
+Message-ID: <20261210145513.2606807-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
 References: <20261210145513.2606807-1-lee@kernel.org>
@@ -63,16 +64,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In regulator_register(), the wash error path releases rdev->supply and
-drops the device reference without calling
-unregister_regulator_event_forwarding().  If event forwarding was
-registered when the supply was resolved, a dangling notifier remains
-attached to the supply chain after rdev is freed.
+When enabling rdev->supply fails in set_machine_constraints(), the error
+path calls _regulator_put(rdev->supply) without holding
+regulator_list_mutex and clears rdev->supply to NULL.  Neither
+regulator_register() nor regulator_resolve_supply() holds
+regulator_list_mutex here, and when called from
+regulator_resolve_supply() under regulator_lock_dependent(), clearing
+rdev->supply prevents regulator_unlock_dependent() from unlocking the
+supply chain and skips unregister_regulator_event_forwarding().
 
-Call unregister_regulator_event_forwarding() before regulator_put() on
-the wash error path whenever rdev->supply is set.
+Leave rdev->supply intact on failure so the callers tear down event
+forwarding and release the supply under the proper locking, and remove
+the now-unused forward declaration of _regulator_put().
 
-Fixes: 433e294c3c5b ("regulator: core: forward undervoltage events downstream by default")
+Fixes: 05f224ca6693 ("regulator: core: Clean enabling always-on regulators + their supplies")
+Fixes: 8d38423d9dea ("regulator: core: don't fail regulator_register() with missing required supply")
 Closes: https://sashiko.dev/#/bug/linux-c298f465-43b5-4d9a-a205-248c300f31e2
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
@@ -80,25 +86,35 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 
 v1 => v2:
  - Split out from v1 patch 1/8 into its own bisect-safe commit per Doug Anderson
- drivers/regulator/core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ - Drop the now-unused _regulator_put() forward declaration
+ drivers/regulator/core.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 8b734c2d9c84..bdcb95009470 100644
+index bdcb95009470..bf22c57ab8b4 100644
 --- a/drivers/regulator/core.c
 +++ b/drivers/regulator/core.c
-@@ -6392,7 +6392,10 @@ regulator_register(struct device *dev,
- 	regulator_remove_coupling(rdev);
- 	mutex_unlock(&regulator_list_mutex);
- wash:
--	regulator_put(rdev->supply);
-+	if (rdev->supply) {
-+		unregister_regulator_event_forwarding(rdev);
-+		regulator_put(rdev->supply);
-+	}
- 	kfree(rdev->coupling_desc.coupled_rdevs);
- 	mutex_lock(&regulator_list_mutex);
- 	regulator_ena_gpio_free(rdev);
+@@ -116,7 +116,6 @@ static struct regulator *create_regulator(struct regulator_dev *rdev,
+ 					  struct device *dev,
+ 					  const char *supply_name);
+ static void destroy_regulator(struct regulator *regulator);
+-static void _regulator_put(struct regulator *regulator);
+ 
+ const char *rdev_get_name(struct regulator_dev *rdev)
+ {
+@@ -1680,11 +1679,8 @@ static int set_machine_constraints(struct regulator_dev *rdev,
+ 			ret = (is_locked
+ 			       ? _regulator_enable(rdev->supply, NULL)
+ 			       : regulator_enable(rdev->supply));
+-			if (ret < 0) {
+-				_regulator_put(rdev->supply);
+-				rdev->supply = NULL;
++			if (ret < 0)
+ 				return ret;
+-			}
+ 			supply_enabled = true;
+ 		}
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
