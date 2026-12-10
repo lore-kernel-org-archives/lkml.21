@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796938300;
-	b=bo1l9cKNLF4xsOhiooQcpZF1I5Wl7R3ylLiFBzSLBTZbDtpsp8FgmeqEcrJh2fTDXATZ
-	 7PmIRsqNS1nmKpNcejO7Beu13gey74vYS02w7TaKOreHaPFuqK9zxWaKKtY1SbSdhHbcC
-	 c1eKJj74PvA6yMZCjKk6xYwLw2cb9xSA1tKT+3KcE+ivMOxQwwMBHLqTIoWf2JeHRH2Nv
-	 rDCYB8qEi/hfW4ndxuVjhoZhC49xZEDPp6yOkj0bysYFmZnZbFy9GWAjXRBvu9uFauGak
-	 mJN8vr5r+/U2a3BFfJ4va2Ey821cvNUTnJbSjtcf7TO/UOLBhfT7N686g+8h82BHeMA==
+	b=c98jIwobidMuItaDmyNKit4U1eM3xNCpWUpVBkSnh+0Vgb3pevKdWBg02JgDPhx6JGUm
+	 3h27RUSYP1SCuNTgstaiDLFLRi+pGbR0PFcV8uyVdLyxNDXhpobgVVPOkQGIqXPy9rnM2
+	 cf67lubQ7g3B+vj7AO5H/aLV+xs5qEQPv1xVmedmKHr6S2XR1+qjqD9OsPzd4J4pDRg3B
+	 EtBW75/EyzpGH4GjLq/xVjyQDLJNybTXXw2CGAbcDj6o6yFPO8mjaQwlUhwu7r/mczvjb
+	 TRrtecpbB3hG/Pu4Q29QbmVbs9KqcAADx07cn46EXzKE8DetRc11B1rgHqrjEpfBdBQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796938300;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=M9pi5Jp4Z6iNv0X/NO2NK+mURDAiaES50GqC2TeX+FM=;
-	b=bRIzvNc/8t0m+gQrnD/bE824wu9k7j7sMG0dFTQHdozqWQR6baSL2d1W0pj8tuQgvI2+
-	 DEVcOup9d4ApfbEbDv2JsOZg9EGDnVYzUsZJVvQhFWrp+nYymGGNVpvk8iCfevwo/FdL9
-	 Az4wqR4eta6m5jg708RJVQioKtQ/77kcR60oqCmwEdPhQ41YGG0XXUYPOC/kNRrTcoEFs
-	 bt6Ob6FRExjmlOuiURPlsUOkxjtjTWsP1e9adBDgWmKVo040AVqL1ULn65bRjyUdrhND+
-	 ogUirkrCPwbE2R8RATqg+yBpjPp2u8Pfxc+9hcLut3PA4Tbm/K8I4WaQW9hdITvQ8TA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=D2jaMX9Wymq1vK+N7IScOhQj4P9SJ2wktjdPM0ahvjk=;
+	b=iv/AJYcdIT/SDn/caiN/TjrkwAQk6sPjRMGiHwjamIP6ub4RC2cM3CcDkYfWlGIpf1xr
+	 ytkIhHruP8n8GgukRSgZT9N9xAw67p5zr/dhV6sLPJMcqizlfgCq0WpUOzWSUoxY0JSiZ
+	 cV5EW63oD3sBsxYxq0WQAHIHiSXTlQNCa6XMciKK4+M8+tZku0bT101w5gVDOtX70joRZ
+	 kD6eGfoyER3u5B/Gw4m4PubiXi+c0GU3kIxQ0GkMvu8AsLSxy4ZVbDkYwE7deLoBK6A/7
+	 2iKlzyebSJfVIuVnKkXX+KlgAWxYW4fCXm3jMUUfheB6FIt6CeRq5kGElFZRNFWvgIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csIscd4J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F46LgOid;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BAC606A31A;
-	Thu, 10 Dec 2026 21:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A209606A327;
+	Thu, 10 Dec 2026 21:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csIscd4J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F46LgOid
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796938299;
-	b=0LjzV727ClCFa1k3JMPi4Nw79UxDKGLWOYWPdxIaDnfXfTg/OSZPEEO+XONy9vOXMxG5
-	 z9YENVvpMmMt7WLob/9+CN9ahkDCEXZ5OMsjwVkisipM5Em6m6mTT60U2fdAl0maJwzMc
-	 K54ToGeSm733ClfhT/82VCSvnzezEUAMHnA3TAcN7sza+HoqcdtK+5bUwoNO03KpfQ4Sc
-	 F1aHsOpSS2xIL+f9vx029pYY2zcEm4wwQsRpdSfF2rJwjA+xfNPK9s2BU1qi8SjvD9mIC
-	 3IAJThvVxIdH04uvXvl/JD/3KOAn+kY/LVQl4NVwEiwj/zm3roS2HbHXSYoUKsZSw+A==
+	t=1796938300;
+	b=xqJUjgVDpkIUbdb8m+WeDG6On0bUx7+ePSEcA02ndH7xIUNID/jTQwSnhmcafbrfWTya
+	 vcM9OarlzlWTdriuRRlojg8EOPDGlLR3u4cjx7Mec2s6y3vMx/HKEC3Nznp10FY4sFw5K
+	 40+4OcBB58D+lq1pWpjhphoJ45zoLJGEC0Kzs+Mbk/Iuekm/RQ/PK7Kw7AQvi9KzheKHz
+	 yqzJ2/ec44gu62l2D46KKVti3L2U8fFAPp0WRQjyXhMT8unoSfHXlzA4gAdu4g198k8oV
+	 Rz4UhSCTh3P74oWJHJfISoOHbnG1jOAIvdAH389V5idFVNXMN242l/0rfX9lMEQnPkQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796938299;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=M9pi5Jp4Z6iNv0X/NO2NK+mURDAiaES50GqC2TeX+FM=;
-	b=AYCh0budUO3Ab+r4XBvcChLsyGhswFBsjntwzvQXWl6voj4TVIiU4XewqcBk2xMuZPy+
-	 Q/CTXz/KR4WG9vHAmrv4ZVoZUwxE2PyoQUts9rjVK0ZsBV4nTLztu3gMeyu7hDzmrBG/+
-	 PBt3SdTXXEebNj7OUs8VVWQycefvfEPX741idUY/YoGikz68EsvPu0xH4i5h2tcldMnqP
-	 2DMSFcsGMERGCCnul0cBjQ52iJ9ydXdPrZGYyWkqJJzQLJPLAFugxbqL4wY/NcRihu0BG
-	 hU81thpRy9S0sqnHKUHnolivkIwvBQru4NTZ2vlSCntwqmHTVuhKapfcvZDzx+RUWQA==
+	c=relaxed/relaxed; t=1796938300;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=D2jaMX9Wymq1vK+N7IScOhQj4P9SJ2wktjdPM0ahvjk=;
+	b=M9GppfuAp9U7QgrUI08iGeHbfXGW0h9XENr+1by+eyxCHQiguV6Ylv13KLm5xjPTt826
+	 iENIkQ0VljNpUTGsLYGdvq6bE12+S4dJFmXCMkNH8qA44WCPTVDYfcV+lHfJJzCwV1Szo
+	 hRkTZ4A758e5PGC3MlXf+b5x3zNDBVxsOhXBQ121j5q7nbqjOMOHs/MJTkxvJ1a0sDve/
+	 yVmHEe5p7IBnb04fisxZybreiy4qFw1f4zDe4zdZgovkHvq9KZk+4lAYrH6FxdwiKfRs4
+	 2xVLqLf/U2ZNKhSMsyckCsfM89bbRz1a0VHgGAvK5aA0cABXGKnSwW4XYYUuJDNo9dQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 02B831F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7277E1F0092B;
 	Thu, 10 Dec 2026 21:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938299;
-	bh=M9pi5Jp4Z6iNv0X/NO2NK+mURDAiaES50GqC2TeX+FM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=csIscd4JNRG8W9HDA4mnNyhkYyU83xr+RvTLv3+cf0zIMUdXB/gyIvhKEiSsQo19p
-	 IZUT8QAHKfg1wIgzdm4/+2+DRdocsKER+0zfHFEkHZzXmdRlLbbqHVbOXrtOhQJlSi
-	 BOE0eSkuUYwoUuQ5edoatw6ELz2Llaw7rRoVXnP2W3q8n5TP2a5GWxeT1rA/IPkvy3
-	 d7tR64BTrkPjRxczaHZqhA5qsdxSAukmSYav1lyUpEP7Mj/mnaMsW2e50Qzsw38TfG
-	 Rripa6nMTpH1jz/QHY7Fc6n99wM3rW5vnMcv/CvWwoDBocl9LXljK42RrlyhmRBIKE
-	 vYAL+BF2a347A==
+	s=k20260515; t=1796938300;
+	bh=D2jaMX9Wymq1vK+N7IScOhQj4P9SJ2wktjdPM0ahvjk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=F46LgOidvxNarRBnKyrTxAbYV7rTr91phnw/YbGULHBpLIrZtezas9I+Ig60+qaMR
+	 v2SsXrjPKBgqwOJ4D0zsnT7Zc7zcnVx1yFnwe+YMMMHf3F/hmfZwq+d1E14T6kKGrV
+	 Qr8EHN20/eO6kNW8JD7inzFjEVZRzhyQWN8uE7hNuw5ZAjHnrL7ENL6GhYLi2SlCA3
+	 3m70duyymSU9Zex+7WIajSQRUz4x7yqFn/hako20XqIzqEfNYLN6L07Km+FHKkJ4e+
+	 Yi3k4KC7lVEtSlcDgB9zdiBOfKxIdOJojYXENp3qFmEfWlVQcYwqxUx0T2qwoGM6Es
+	 J2B8+rCOnSKeg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 401D252324;
+	by lkml.kernel.org (Postfix) with ESMTP id F01315230E;
 	Thu, 10 Dec 2026 21:31:38 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH wireless-next 0/2] wifi: mt76: usb: add log lines for three
- silent failures
-Date: Thu, 10 Dec 2026 16:31:37 -0500
-Message-Id: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
+Date: Thu, 10 Dec 2026 16:31:38 -0500
+Subject: [PATCH wireless-next 1/2] wifi: mt76: mt792x: log rx resume and
+ DMA init failures in USB chip reset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YVsWoL6K+Ihj42uSCzZqoXSf
- zetx2GYWUC5CiucuwUqf0TlVRrQoYN49+XGKKkxWGMdWTIYBkyiI7qTD476I7J3fR5SoGgytGy
- snGXelxf4SuUnq2LheYLrX+s7PDhO2xbW9Qd9XUsygwAAAA==
-X-Change-ID: 20261210-b4-disp-69ab6138-ea63f4db1c0f
+Message-Id: <20261210-b4-disp-69ab6138-v1-1-a572347f8b6f@proton.me>
+References: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
+In-Reply-To: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
 To: Ryder Lee <ryder.lee@mediatek.com>, 
  Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>
 Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -98,86 +95,108 @@ Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
  linux-arm-kernel@lists.infradead.org, linux-wireless@vger.kernel.org, 
  Sean Wang <sean.wang@mediatek.com>, linux-mediatek@lists.infradead.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796938297; l=3561;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796938297; l=3188;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=hyIdygb5P8M6VM+XDvDjWmghNZgrYJ1XJFNl2b4cxbM=;
- b=wfNlsFf+XYo6RHV3RplFGAin8YpkPTQb1eW0bK4NsnVvfPbyUMfa68uQZtq80mkiugv+EZADl
- h34Li+fiDt6DMlerxApF+xWzu2gCZ+14O1uA+C4S3IamnphNHdO2gfi
+ bh=zBneqaHaz90/RYNQXFqw6E5KjnCBDf1yCdVpf7o+gd4=;
+ b=dtDIc/EuD1cbr5mzerY6r2Bh8HQjN8YI0om/AC0/mxG27PfOLJxb7AaQINvYDncLgdSnhjEwc
+ YYrKwHYbISHDpZrTC8oKK7UrXsR0qxhk/ag1WQaxK/R7eZGwBLBgMzM
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-Three failures on the USB side of mt76 leave no line in the log that
-says what happened. 1/2 adds a line for two of them and 2/2 for the
-third. There is no functional change.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-1/2: when the rx resume or the DMA init fails in the USB chip reset of
-mt7921u and mt7925u, no line names the step. The reset work prints
-"chip reset failed", but only if all ten attempts fail.
+mt7921u_mac_reset() and mt7925u_mac_reset() return just the error code
+of the step that failed. When the rx resume or the DMA init fails, no
+line names the step. The reset work prints "chip reset failed", but
+only if all ten attempts fail.
 
-2/2: when -EPROTO on a control request marks the device removed, the
-mt76 USB core prints nothing. Outside the chip reset, this can happen
-while the device is still attached, and then nothing in the log says
-why the driver loses register access to it (second item below).
+Print the step and the error code for those two steps.
 
-Tested on a model, not on hardware. The model is a user-space MT7921U
-on raw_gadget and dummy_hcd. The tests ran in a VM with KASAN, on
-wireless-next 59b2054f5e1d. Both raw_gadget and dummy_hcd carry test
-changes. With the raw_gadget change, a request that the model ignores
-times out on every try. With the dummy_hcd change, module parameters
-fail one usb_submit_urb() (-ENOMEM) or one control request (-EPROTO).
-
-I ran 31 tests with the series, each once, in one fresh boot: 30 probe,
-chip reset and unplug tests, plus the idle interface test in 2/2's
-notes. KASAN reported nothing. The only warning was the kthread_park()
-one, in the first item below. The notes in each patch list its tests.
-"Before" means wireless-next without the series. The model and the test
-scripts are available on request.
-
-This series does not depend on the mt792x USB teardown series [1]. I
-also ran the 30 tests with this series on top of [1]. The same new
-lines printed, the same number of times.
-
-mt7925u gets the same two lines in 1/2. It was built, not run: the
-model is an MT7921U.
-
-The tests show two issues that this series does not fix:
-- When the rx resume in the chip reset fails, mt76u_resume_rx() returns
-  with the rx worker still parked. The next mt76u_stop_rx() parks it
-  again, and kthread_park() warns (once per boot). Before and after,
-  the warning shows up in the test that fails one usb_submit_urb() in
-  the rx resume. YuanZhe Liu posted a fix for this [2]; it is not in
-  wireless-next 59b2054f5e1d.
-- Since commit f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not
-  print error messages when -EPROTO"), -EPROTO on a control request
-  marks the device removed. -EPROTO can also hit a request outside the
-  chip reset, while the device stays attached. Then no later control
-  request is sent (on mt7921u, MCU commands still go out), and no chip
-  reset is queued. The idle interface test shows this with and without
-  the series: in the 175 s after the error, no control request went
-  out, and a chip reset asked for through debugfs did not run.
-
-[1] https://lore.kernel.org/linux-wireless/20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me/
-[2] https://lore.kernel.org/linux-wireless/20261031165103.2594-1-25031212351@stu.xidian.edu.cn/
-
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Bryam Vargas (2):
-      wifi: mt76: mt792x: log rx resume and DMA init failures in USB chip reset
-      wifi: mt76: usb: print one line when -EPROTO marks the device removed
-
+Notes:
+    Both lines were seen on the model from the cover letter. With rx DMA
+    held busy, every attempt prints "chip reset: DMA init failed: -110":
+    240 lines in 89 s, ten per round of the reset work. The existing
+    "Timeout for power on" line also prints once per attempt.
+    When one usb_submit_urb() in the rx resume is made to fail with -ENOMEM
+    (dummy_hcd module parameter), that attempt prints
+    "chip reset: rx resume failed: -12". The next attempt completes. The
+    kthread_park() warning from the cover letter shows up in this test,
+    before and after. Before, neither test has a line that names the step.
+    By inspection, some other failures in the chip reset still print
+    nothing: a failed bulk send of an MCU command, and a failure in
+    mt792xu_wfsys_reset(), whose result the chip reset does not check.
+---
  drivers/net/wireless/mediatek/mt76/mt7921/usb.c | 10 ++++++++--
  drivers/net/wireless/mediatek/mt76/mt7925/usb.c | 10 ++++++++--
- drivers/net/wireless/mediatek/mt76/usb.c        | 12 +++++++++---
- 3 files changed, 25 insertions(+), 7 deletions(-)
----
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
-change-id: 20261210-b4-disp-69ab6138-ea63f4db1c0f
+ 2 files changed, 16 insertions(+), 4 deletions(-)
 
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
+index 90b9bdf15e9a..8adfd4acae31 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
+@@ -110,16 +110,22 @@ static int mt7921u_mac_reset(struct mt792x_dev *dev)
+ 
+ 	clear_bit(MT76_MCU_RESET, &dev->mphy.state);
+ 	err = mt76u_resume_rx(&dev->mt76);
+-	if (err)
++	if (err) {
++		dev_err(dev->mt76.dev, "chip reset: rx resume failed: %d\n",
++			err);
+ 		goto out;
++	}
+ 
+ 	err = mt792xu_mcu_power_on(dev);
+ 	if (err)
+ 		goto out;
+ 
+ 	err = mt792xu_dma_init(dev, false);
+-	if (err)
++	if (err) {
++		dev_err(dev->mt76.dev, "chip reset: DMA init failed: %d\n",
++			err);
+ 		goto out;
++	}
+ 
+ 	mt76_wr(dev, MT_SWDEF_MODE, MT_SWDEF_NORMAL_MODE);
+ 	mt76_set(dev, MT_UDMA_TX_QSEL, MT_FW_DL_EN);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
+index b1f6ef35fffb..05542147b2d9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
+@@ -104,16 +104,22 @@ static int mt7925u_mac_reset(struct mt792x_dev *dev)
+ 
+ 	clear_bit(MT76_MCU_RESET, &dev->mphy.state);
+ 	err = mt76u_resume_rx(&dev->mt76);
+-	if (err)
++	if (err) {
++		dev_err(dev->mt76.dev, "chip reset: rx resume failed: %d\n",
++			err);
+ 		goto out;
++	}
+ 
+ 	err = mt792xu_mcu_power_on(dev);
+ 	if (err)
+ 		goto out;
+ 
+ 	err = mt792xu_dma_init(dev, false);
+-	if (err)
++	if (err) {
++		dev_err(dev->mt76.dev, "chip reset: DMA init failed: %d\n",
++			err);
+ 		goto out;
++	}
+ 
+ 	mt76_wr(dev, MT_SWDEF_MODE, MT_SWDEF_NORMAL_MODE);
+ 	mt76_set(dev, MT_UDMA_TX_QSEL, MT_FW_DL_EN);
+
+-- 
+2.56.1
 
 
