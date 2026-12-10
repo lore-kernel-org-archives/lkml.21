@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796939448;
-	b=bpby1+/cVtwxGD4KXRdkpRpz/3Gq1MJKgBkJ079vC3nuoMm98BpHaX4NkdbOjQ1qlAQL
-	 3PhzS8FJcVhJ6m0H8MMSk+J9yc+uzxTPCyrORgoCS4zrEXQFOPRuZo6LLaxdilQoMLXRP
-	 RkLD+ZJ8gB+hY0Elo9S6BSQttE7yKigNE9EXHEwkJXhr/3FG7XKANZVqSlArjWDl4drHw
-	 0Q7/r6wxo9HHKpo2hfU5HYkftGbkTrXVR1ny8Ky14IkLkOzd06uUi9E3Ix6ohsIHzv0BZ
-	 XtUAeUZ8VOz1tMPupxu3r6bKV0iIcxl2T42MsO+ozLcRAg7VbdGsAXDDkPLl1fJ8r1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939448;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796939497;
+	b=IT+v5EoRu5xEksfRE0PekjpcTC5mW0bnG8JqS4oQgnB/JzcqoxLvi0VOa9Kza10fs6Pd
+	 ditVDgFApEIIyiBUJLT0MISleohkumJUJ620YZwJusxUy50yMuMKr8LtmovoUROZj9r/h
+	 tBtrmTfVPcNlCisA2uHVzd4nit/RBqNnX0Pl5Px6LYm2NYmHACwlua7sz2KCbhMrpqf/X
+	 PeupaUNieVs4QNX1JnSa9pIeWMBT8UmDKUXUFn9EMaCe3lP3as5gtfO3qBdSjIlM8NRLG
+	 Vk1kegzHHGVOy6GZY3BRN8NlIq8dh5sABb7d6gkLnYiNPrdBtFTuqsSipKNS5EQLX/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
-	b=jNVkLGR0XEtz2HaJVQQkg3qEs/qm/e0FMCtT51dpLO2k5qggEm9zPuxwBwbDoBPlO/vV
-	 MehFYHw0OzMp6aaQnilFfwk85Bi4g7YMbqTp9dFw3qQGNlZ6G0yVERPtdwsgUw8FY2xo4
-	 JcJel0riJZNYCfuaSHzoDlQVKbibYs3zebFYTlwl1h8E6McpgUFK8rFMtUWJbeLWVj8NA
-	 FJrJ8cINQecQS7DYY0umXsvi0h18MtXrPpxbOHAvjBIcqGlS7pahF5hB0N7kQAbHeNmq2
-	 4V77dnN+o3/iNDqt6tr4iffH4Lf6zIR2JblEZ+oecq+MIC2S2PdaPm5zUCKvuvzZWZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CL0poLki;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=3zlmmgl4tvfcW2EaiNIA05Qi8RxmocSx3YN+oj9YBhE=;
+	b=nFoTnUCXWzmyhma5DtnOzB738/dAzbF7dUtyHgr2Fh4Kze5YQh0eUOAcTQV/X17IhQD3
+	 fCMQShztBNNUGavdVi6LteyKB7clXMCYjb60eQwD16TKegKl/0GQDj6Ii2vl/NKaOVqxY
+	 YEFQXRbzzb2pBVJeilTkJyHUDuto1R155WSBc2VLVM47jAf2gimcOlW8O868YNdllLgr8
+	 cmDyR7TZOnBPjKbOn6PlumMWTD/TJxbue2bKnkTD1r3crDqVSRyuD/ak5YOSRKBGFLX0c
+	 pnZehCWnwzD2M2+t2mTlyCPrqjCm7SsHecj/CIPe5c+klXTorFqucfGHdvCL0Ptf58g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U16rbgVv;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB08606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB08606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73155606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73155606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CL0poLki
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so816930c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:50:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796939447; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rxsjNInDQ6egDPWvdvOGZEl2Kghhy1SUZ4xIblijO0Xw4aUAc6pT0Cqx1XP6iffIr5
-         xjRjK2o9CPo7lwL0krb2IYzYa4k+T8NznxUHgjxN3nKtdMBMmqpXAOy3Dr1AIwjbNB6y
-         AXbc5H18PlOAO60EQm9ZExrZq39y/YCmmTkznSRy+/huX94QL1bvA2I7bX937Jg5chxm
-         XTycxXgS7O83g64wR2JTx+JQ7uQGAwuS4zTggNtkBtODNp67f8+WVu+xit3PxlM6FFT5
-         wSVIbRz0nLyWikO4vwiunNvo/W6GotzQlljvGEW43ctDqB1QYAE457PY3fIpadzCjkcI
-         SmJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
-        fh=qz00yBMAKUCgTqW9r+uRtlVnaFR/5kBv6P5QsAPmBkE=;
-        b=KUt3TmlYDSwx2Pjx3MWN2MACbNe6G74hTEciHy56RfCdraSglH+Dd/88Z48Lc3QzK1
-         R7IlfCjGrlauiXl1vTrTMIx8ISChR9sxCpltkYWpNg3dRLYxrxQeez8k+wVFoBu1LF7i
-         RyJo25ZRTybZ/wkbGnTmtDYLNdJ5gaBFkIOWs1VYnK689rFlA6lIhfOm/aFy/3mBXrow
-         ztENts8kE2jbqeS+2MFpMRExBpU0rcDNeNnwL4AFy7hY7DbmajCTMjtNyX+OADyZ60fa
-         jokYrDOFKypdFv1xDW4vq8spQ5yMIUB5xwJk/UFqrxjK4uIso0pmiWIvWgiJ+GZXfY9e
-         Koqw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U16rbgVv
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f146d5607aso19185ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796939447; x=1797544247; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
-        b=CL0poLkil5MDOkvRZNjA4HDVQt61w+Y1OVt8aB8mnol350DHQO7VFswW0v8DkF6QVj
-         9qFyy8aKCF8EsP0VJFsuS3wc1G23rr9axG+fefbqJftxe3GkTlb+QZ/nr9hq25h0BX2K
-         x4FE4C17s2qxnVtUvUYbehw9IVLeFj9Ko8M6t/CbIsFA1IZCFAbXh5kbmahhwGGJVg96
-         7cLac09k3IveVyHgl3YrzbNdhLGa+tdHXYaRvPxSzoRSQijrAXYxDqe80ssZGkjfymNF
-         treeVrDHMSo2no1bqkG6LhEvi4441R4UVoluKhsO90dL2t2dyVylzgxv6oJRkcX4LSNi
-         Z98g==
+        d=google.com; s=20260707; t=1796939497; x=1797544297; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3zlmmgl4tvfcW2EaiNIA05Qi8RxmocSx3YN+oj9YBhE=;
+        b=U16rbgVvzjQK+cKONwGdNJb+XAVEP6kQfRL1+ueTwt1iBOgjZ1rR3aTCjMV2nkcHYD
+         r1ZvtambXGbsOKXBDVzL5fFSf/jFcgyf8SEcFibiaDp/Tcx9QOzPRuTi35dwB5LqLItg
+         b0FOHdRJ+RaMEoSQKW7fleP29vCmoXIksVHZ6Ha4QjwAWiLg/3EEu5H8lD7dVPY1xB7a
+         0r5jo/bcnoYMJgjpk9i+/krZwyRRKjO4/JcU1Zl5wn2/7ideRoEC3+46rbjmLe9LMtXv
+         H9YwRxWt0cUulZvUIhumyODe0DvfVoCCiKYPYFlKGd4nFZlBmDxx034od59FSznfwFSH
+         Eb/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796939447; x=1797544247;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
-        b=0bw/weNV7wZa4sybVMVzcx/BhHqTsvyleb+BHpNQdY0yGKViXBXeSSHwpsCcl5b9FI
-         V6rxokO+3mY6mpTniEszPUBRd0D6dgUMAg6fAEWsq91SxZol/E1lTRAeNEjNJ0TvXnnM
-         5uoWFTzqFhqzve3S9encaIWr6JKehto/ZQDMXTmUhn9TZ9YN0iXUqF5ZsyOUKEIQbEcq
-         xop9R2wq8i1kUZY1fYjZvhOQPN0ENAEuK8PgmoPap0awNSH+nbRnXWkHCvy+s+TQ76Fz
-         zTrPYHdpu6RDIYph07Oggt8TJtueenY9pilUHFrEo0Gc1x/+/qa+iK6bAr2BxREW9XCv
-         c1+A==
-X-Forwarded-Encrypted: i=1; AL+hErH1FFQkxbMCLmbv0sY98BCD5jVDmXKSbA4ZoXtYTEeJz85GLtje/SVSlPOZB10hStgrmUj1kB2e8c00jV0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFw/0bbHzlNRM8oPk1BtuGrRZ+LLxVblOMdP/Azij0jQXntUPql
-	x+ww5BeSzg+hml/Ci+VMHbmvQUfWsLI3fDKhMiO6CtTLML1tXY/4OORUNqygUyfAZuNtnWcPwhU
-	1TbCT+lwDE0z5MiiVKPebnq3i8zndmyM=
-X-Gm-Gg: AZFdTZfXAp5lzbHEXXTvhw6GkvWEm2iwkgDLGeWWaw4X6CVKgUA6vpL07LyBowo2Iyi
-	DZ2qkibPPxazDlqbVG0+71jGVZnI4u3ms6O5FKmyOIjOMFIRD4iRt+avv9y3YO+YOVSNOQlEM3U
-	ZvATsUOiVvYgTm7Ml/T+1UKdkgtmXZmaRjtD6RS1mDRQNqXU1fUzEra+umIaRb8DqLfC/kD0xix
-	mGuXFRFPWij6Nv6UTs84LHFj8n6og2H+l2R3VoyyN+b7AiVkNqIfdBbcgPEramGsKcVJ3re80cD
-	5qGC1DOwolKp7b5Pb6HuQWjWulLtuwTK9iLkOxCMFxBSNGXLh/q6Dte3aSvba4LD9CMjnhiY2ZS
-	XwqjGcDErmCuVS0OSY9d6KZLpOCBKKe3Kmg12l8wa1jHjwWU24afDuUTm3NLK7LkETY/ZAQ==
-X-Received: by 2002:a05:7300:4306:b0:387:7d6:a91e with SMTP id
- 5a478bee46e88-389e35a7231mr500788eec.6.1796939447124; Thu, 10 Dec 2026
- 13:50:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796939497; x=1797544297;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3zlmmgl4tvfcW2EaiNIA05Qi8RxmocSx3YN+oj9YBhE=;
+        b=pmp7IsgUjUAtfMpl3IDOln3Ahz/+DYRjVNQpIRQg8vkFD4JxhlTZWjVR9ixlq1P6OI
+         XhFGAlA4vrZuLaW6pmHkHjekCzG4fx14IxD5qfio6zq64KIG0fY8lBUpvFI/CpUqG2pV
+         3tj5yDsV5KduiySWCgjPBawoeAC84ql++ggVgfzCOVewM+jFlIE5AlTR9r0zoEkr8xGF
+         iZys5XuDOyGG7a/pWnd9DDxtztj6Y6Q2I7tstlBN+CkmldeUToOzFL2ukaF6CkrWzzkC
+         zD7D0o9vNsAZDOGKcUgnFUzVevEEcaJomJGVCLRdJA3dsIKiQL3HyJXgASbhmP9y48zl
+         RQvw==
+X-Forwarded-Encrypted: i=1; AL+hErFkvUrlygUsLq1k84xFU0FMs/MZvK1AmN8nR8ICnSzy3AZ6cTAQe8J0UANHchQFLRjrsk/cgcoqBr7LnL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1j22qdPcqlBY8tuEO+tAbDDWHnfUV5xjIuD8Y4u6o+S+bYhvj
+	7Q6er7oKMvqOZi9ws2DrukI5Gs/+9GYKgH24ARGEKyLgHIDLRH73Uj9xzMHRXpx9Zw==
+X-Gm-Gg: AZFdTZekS2wTj9W3TRYckGRSpdwBKhszNjMHENCGJE+s3UsotwIhToRlV3XG8V4pmvQ
+	yDTqZjVZ0Hr787nrVBeIgLNNlF8Pi7z6/fj2oSh/FMikDL7v0eZDWKwJxKGZod/87lePNGyEHo7
+	v1+MuNUZjTqWXKG1PUIH3QxqxYUD6S+rKgpZ4MdOFSOasGRGtKBfBGqRDKcrY9mz6E18NNYvoFm
+	HmX330HW3wDK2pA5B2bOGdxdeFoA5vpiw0hpkMBfygi2ETB01BcF+Mt9xVskmZ2QuXvtv1wS/fB
+	2fv/SdyQGDCG3tNpxlBUbyfaoFCjY84r36bSSA4ZNKOcpggSWBQ1a/ypcLZmw0D7mXGo6igh7Jj
+	ixUPzh6dQmEqZu8gsWEVdJVkm7NiL4trHpUBwRzfpjSO21dMhnS+uX0/kCR2niaqS9jorByxDp/
+	JSM2arWfNLyWrUoKUZhyAiySs4idkNWjGnfb44YrGRN3Y58LwMVCYBbIlAKiu4UWO8x7mqOs112
+	YfLFXEGY5xYKVOLH9i2oyqxxV3TbQyvnPnYgB29Dw/V0pYDOBbt9DLrBa5ewQ8i/qBJ9GI+jTB1
+	a1VDXGyhd3RTpCfMlzlYRVL7zMk31v6tFEPyHzZkjFwZsRmDH2e9PRKvm/jqH/YdfBmeK+r0m+1
+	l3cB4TNA5+l/tyDPUyYotdEGaYhi6ARQA7ldFc9YMTzKeveLFwQWwUqzXbA7NmmuarsGE/YpT+y
+	YEvo7HGvt3nD4fz9I4+jAuduV4etQ/KsBsH0IszBCNsdDBwYafrdeuWR5wl25pfzJ/Zsl555EzT
+	Jd2SkXxrE0zlt76DQ==
+X-Received: by 2002:a17:903:124e:b0:2f1:b8a0:222e with SMTP id d9443c01a7336-2f47e26538fmr250545ad.26.1796939496219;
+        Thu, 10 Dec 2026 13:51:36 -0800 (PST)
+Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5f66esm158310a12.7.2026.12.10.13.51.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:51:35 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:51:31 +0000
+From: Carlos Llamas <cmllamas@google.com>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Chao Huang <958028483@qq.com>, Chao Huang <huangchao@kylinos.cn>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5] rust_binder: free minor on binder-control creation
+ failure
+Message-ID: <axse47DVnQHInn8F@google.com>
+References: <2026112915-cyclic-cadet-1924@gregkh>
+ <tencent_1A58B9876E7CB92D87222EF73098C40AAF05@qq.com>
+ <20261130090824.2980912-1-aliceryhl@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,111 +106,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-etnaviv-rpm-reset-v2-1-fb986c0c611a@baylibre.com>
-In-Reply-To: <20261208-etnaviv-rpm-reset-v2-1-fb986c0c611a@baylibre.com>
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Thu, 10 Dec 2026 22:50:34 +0100
-X-Gm-Features: Aa3M54rWsYB2yLcruBED0p57vn88fhLzxneG4_SYYBKkDKIZrVmLxhL3Gz89v5k
-Message-ID: <CAH9NwWc1o+dDsrVRHi8RyYyzJ1Dap9CxFt+tMefG6wAc9CR-Tg@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/etnaviv: hold the core in reset while runtime suspended
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Lucas Stach <l.stach@pengutronix.de>, Russell King <linux+etnaviv@armlinux.org.uk>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Simon Lenain <simon.lenain@thalesgroup.com>, 
-	LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
-	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Kevin Hilman <khilman@baylibre.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130090824.2980912-1-aliceryhl@google.com>
 
-Hi
+On Mon, Nov 30, 2026 at 09:08:24AM +0000, Alice Ryhl wrote:
+> On Sun, Nov 29, 2026 at 10:45:19PM +0800, Chao Huang wrote:
+> > The binderfs_binder_ctl_create() implementation in rust_binderfs.c
+> > allocates a minor before creating the binder-control dentry. If
+> > d_alloc_name() fails, the error path frees the device and drops the
+> > inode, but leaves the minor allocated in binderfs_minors. Repeated
+> > failures can therefore exhaust the global minor IDA.
+> 
+> Thanks for the v5, though this fix has already been picked up into
+> char-misc-next via commit 16ecdcab15fb ("rust_binderfs: fix minor number
+> leak on binder-control creation failure") [1].
+> 
+> [1] https://lore.kernel.org/r/20261102144532.123432-1-adhyanshverma2010@gmail.com
+> 
+> Alice
 
-> The reset is asserted at probe and released once, in etnaviv_gpu_init(),
-> and is never asserted again. Runtime suspend only stops the clocks, and the
-> power domain may then cut power to the core. On the next runtime resume,
-> the domain powers the core up again while the reset is still deasserted.
->
-> On the Amlogic A311D NPU, the power domain lifts isolation on a core that
-> is out of reset, which locks up the SoC on the first runtime resume after
-> a runtime suspend. Toggling the reset again solves the problem.
->
-> From an existing comment in the driver, the reset must be deasserted with
-> the clock running, so handle it together with the clocks. This way the
-> reset is properly handled whether or not CONFIG_PM is enabled.
->
-> Fixes: 6bde14ba5f7e ("drm/etnaviv: add optional reset support")
-> Tested-by: Kevin Hilman <khilman@baylibre.com>
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
-> This was found while running the MobileNetV1 demo with Teflon on the
-> Khadas VIM3 (Amlogic A311D).
-> ---
-> Changes in v2:
-> - Drop the _rst rename of the clock helpers and keep
->   etnaviv_gpu_reset_deassert() as suggested by Christian
-> - rebased on drm-misc-next
-> - Link to v1: https://patch.msgid.link/20261030-etnaviv-rpm-reset-v1-1-f45761846329@baylibre.com
-> ---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 15 +++++++++------
->  1 file changed, 9 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> index 2744a2b6e74e..9faf52889922 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> @@ -842,12 +842,6 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
->                 goto pm_put;
->         }
->
-> -       ret = etnaviv_gpu_reset_deassert(gpu);
-> -       if (ret) {
-> -               dev_err(gpu->dev, "GPU reset deassert failed\n");
-> -               goto fail;
-> -       }
-> -
->         etnaviv_hw_identify(gpu);
->
->         if (gpu->identity.model == 0) {
-> @@ -1669,8 +1663,14 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
->         if (ret)
->                 goto disable_clk_core;
->
-> +       ret = etnaviv_gpu_reset_deassert(gpu);
-> +       if (ret)
-> +               goto disable_clk_shader;
-> +
->         return 0;
->
-> +disable_clk_shader:
-> +       clk_disable_unprepare(gpu->clk_shader);
->  disable_clk_core:
->         clk_disable_unprepare(gpu->clk_core);
->  disable_clk_bus:
-> @@ -1683,6 +1683,9 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
->
->  static int etnaviv_gpu_clk_disable(struct etnaviv_gpu *gpu)
->  {
-> +       /* The core may lose power: keep it in reset until it is clocked again */
-> +       reset_control_assert(gpu->rst);
-> +
->         clk_disable_unprepare(gpu->clk_shader);
->         clk_disable_unprepare(gpu->clk_core);
->         clk_disable_unprepare(gpu->clk_bus);
->
-> ---
-> base-commit: 1fc19b0580073a577dd996939b57365958ce7354
-> base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-> change-id: 20261023-etnaviv-rpm-reset-4259b2c517c4
->
-> Best regards,
-> --
-> Jerome
->
+We should have picked up Chao's patch as it was submitted first. Or at
+least asked for a rebase after "rm -rf binder.c". Sorry about this Chao,
+we'll watch out for this next time.
 
-Pushed to drm-misc-fixes.
-
--- 
-greets
 --
-Christian Gmeiner, MSc
-
-https://christian-gmeiner.info/privacypolicy
+Carlos Llamas
