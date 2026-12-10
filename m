@@ -1,32 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892091;
-	b=AdBPOVdPYDuCJsAa6KVo+FeVmdCq8cYrn+3KEJ02/jIn9qQtNMVsV4yLsTZXogS2fHi7
-	 wX4mtaPMNqrLuzxofHXszz9P5hySErzV8o5MQIl5XrR27QtNr3tQeM1lPXAMUMIsxGFyI
-	 0SdAeuEq1g3XCfX/xv/lydfubT2+H7wSjCJzlaFilmaX8YQY3OR+Bx6O0muypC9pEa80w
-	 oGnhtsy2JIG6Q9hAhewBIy1rgYgVkoxaqEGLoOUjpQ2KiMqF6wx+hy/MGtvzmXHmx/SBe
-	 fAFri9m2Rzo9lTDahfriMUY9ZtjnKAad1fAU+HB+F1jgQ1vcFkcwbuRj+LYe/aAwPrw==
+	t=1796892208;
+	b=q2n28L3sNRGa6k/SPxcIlrS+ivDRR6iY6uyQdLFVTlZe7Ban/tDfLvowlrPqHbx1OPTo
+	 Ber4fysTZ3UDkotuSBC8UZly2kTSP17IDG3fwakQotstmHWVIfT5K7j4NhwgseFx4QLq1
+	 cz5L+QvBChegSE1rjTb5fJAPMc881JtBY8IK/jy9WgDlnpcnnfnwwZUqb5c57PwpsyJOL
+	 gTtxtME+wkL7NLJbdfTsIC+I5LEtsuBoj8E1BYoyIOYNk+f3vN/cMlCL2mo6bQ6Pwqdnx
+	 lND6rgID4BE+B9IdbcGMkX/aFz8cJd37mZldzIoOpWULLKuNqceWmc/iph1dB/s03qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892091;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892208;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=YE7yNd+2sEuzWBn4Qw+NS00HWtVaZlBLQTQvwyrRc4c=;
-	b=xuGAPNk/tAOYLhhTN8pdBEvioqotYzVFqxTnERtYIk+efsH0SUQ+YA58SU40220UWUfa
-	 E9eu1Y+ep4WsXI8GiQdJ43qTMekOCvnezO8XDNX7SZfFyfhyTVVdOBNVt9rBxGD3kwkNR
-	 kLpNgYWB/sw475GxsvbL6fiU1F/Czd73wV8NKNgV4qBaIjIMwybjborZVniZdijXlEqzL
-	 N8CC06+cRrEX61XPdsTNQmAtucZ104gZek14HycEh6de/SFDkNKBMppvGe1dREJ8ktkQN
-	 2IGUXb72GRbsMKYNGUyZVK5y5QVcVrzTmOpHKa4/S7eFJpTaDRYTSRiDETYH0kvuaCQ==
+	bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
+	b=CxulbRDQvd3R6ziK6D6rwoC65vBCbZHun0r5DD8TYxOadaC30GjVcCk5qGNaJbeS2Mgz
+	 Dl2SRLwi6X1g+soKHpbPYXH7Ofifj7zhhblIZIfro/J2ZdJ/b2JXDVEzucB1CvxDSBo3v
+	 0APnhls3tw1oo5p/DLaTSXT7b4N1CM5Q1ie7ZrR5CeZ21Hf44Ic0qRv2gkrnk2kga6ocl
+	 2DRdDKOM592tAqrgL2Ah9t2DrME5RAk8Py/pk1otQj2gdRRMO0oxqosamHquFtED0TK0N
+	 pVd6Ev/DOhD31kdP+DplvzVDyRTWLN8VwR1ryRciFaoZuej1b+r5V/pXJnABfVxH2SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=vJ+whdD9;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D09606A31A;
-	Thu, 10 Dec 2026 08:41:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DAD01F00A11;
-	Thu, 10 Dec 2026 08:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE201606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE201606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=vJ+whdD9
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so17530345e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:43:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796892206; x=1797497006; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
+        b=vJ+whdD9TUMTd2kQa9ddVuFkaU4GlnOo79Qxi7GlC34F18weok/oWy8b58oRKQJP0B
+         9xIP+EziKCHVKPsvJBFKKKFk4DaVWuTfIj8DthmxOPbg5bWkQKaRblgDms2CwIQXqVf2
+         P+R53BqgaHqM5Y6ojN0kNuzXufQQ6GuOTHxA/ji5OuL+6P9m2H7M9cBUrivI/dxh5P+Q
+         KDd1IgubzhSQwYd8tnOrTnmVOAzDmNBw8QONzQ5xpQr4wHPJxwnMpIVh2EHndPTI9wOU
+         5z9DYALivOAP3t/FP/VIfT54pdKXefxPrXU3yK3nAO7/W3JTMuiiGxmalp1v+yINBfQg
+         U+7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796892206; x=1797497006;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
+        b=cjKDavWLnBGKogJ9W4SH9rIJ7ga8X3csmatdgIprC/yA8VyO9djQbv42eyhRZWVXua
+         EOGDorj3h1XUlvWD3M6iAR1mfe0ZG6PQv1dLv7oK8cYNTCKyQ0b+2kKEx+E3lXfBwRjZ
+         ZIOBvoNc6MxUtLjMYVQyJKWD97XN/TBA2j4CRt+3Z/h8wnwPqmtDYtRTmLz6ic5L23Yw
+         kajJ6P2rYFnCaWZdqH1IYxEYcC0+Y4tufn28Ng43PJSAwxO2pPX0tDDl20eEMn6pk5oq
+         aaSzBO70tqqb1zcizt3gPXCR83gyC2mswh9TR6x+ZPWi+OeWdxbJ58tpTH4jbRb+JLKr
+         fqiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGangwgLSn/kGKJa7FLtq8EI6+wELHs/bb8PMNVXPywwM1xxrWjVFM1C3YA6uK1ERt4jhiJ8eH6oILIIgQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3O51yDwEr5dbFePMJ31knrHloqrJ6Nvo8Tkx+fiXcRd6LXJvB
+	ZxLxPJKJAUYC0pMI5KSQiW9Gr0T3a8QaFPZmZmDvDcYi97FgUrk+PGxyuANFjNOuaYk=
+X-Gm-Gg: AZFdTZeKqfHq1XPlBvsTApeOKXD1TwwinMNc/45D5LMgvYxTg2tFh4Tw5ytgjGWWvCB
+	HlYdOOVdR9ZD8Upd8yFLKL6jfkcJP0FQ1YgFtxRm2+Vu3vCLOe5du1omzff0DLh0mmu5CnXQTeq
+	ZTTm9gdpJQrzyeQlU8Db5UNqXOS6Ig+tjytwNWlHn00X4HOYir3tYN0n3DmCaANfNH2G6jYB2WK
+	MvuLMenxwLDD5CRMm41Zh7l+1acAYnddwfNAk2ctbMRJeGAlxnOKV6ffIjDzfCgjv6QfUBvzi9S
+	EaOkkXXFncukMol1ikQ77UZqV5EZ69bs/8rMtRhaxtcnByT7U4dFATpojbHuKNLGqYVeH8jaCUh
+	J9D/xf/FnIKnkeNR3WOtMzDKWV4s4FXH/ZMRNw10ndENyERiwqodBDYUqgCWIYv8O2pqs/5nIxk
+	K13onmSr9Md8MI7yVcVvukfXeRsaH+cv0XY2Cg9WotwBNTzllhkJzUlfMrXpMn4sL/xj1pY1BMZ
+	jLuznER9fwmfSWXqu4cAPvnKO90D6RwByB0ijmP0MmDX/Akn0yQUoBMpkb678ykTMHH6/KyoPs9
+	xUnFN7EYmU211oi/0njDK5coFubpRMk3pbhijZ22VNm2qnue/ygiHLv9Mhz/EBZGiRFF7HP8o7w
+	E5Um7SBl6T85WVJu8Dy7anR9T8ZTCSbA=
+X-Received: by 2002:a05:600c:8b46:b0:4bb:fb24:c507 with SMTP id 5b1f17b1804b1-4bc0ed59e36mr100604315e9.30.1796892205609;
+        Thu, 10 Dec 2026 00:43:25 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a12c1f6sm49182175e9.0.2026.12.10.00.43.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:43:25 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Thu, 10 Dec 2026 12:42:50 +0400
+Subject: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
+ devices
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -38,72 +95,598 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: dwc: Skip the empty CFG1 window for a two-bus
- ECAM range
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-Cc: mani@kernel.org, jingoohan1@gmail.com, lpieralisi@kernel.org, 
- kwilczynski@kernel.org, bhelgaas@google.com, robh@kernel.org, 
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <CADy1qsYumu=QY34qDxL2dPjQc4teadMaMgFS4rR2iAr3rMiqag@mail.gmail.com>
-References: <CADy1qsYumu=QY34qDxL2dPjQc4teadMaMgFS4rR2iAr3rMiqag@mail.gmail.com>
-Date: Thu, 10 Dec 2026 14:11:24 +0530
-Message-Id: <179689208438.82809.4293595299959570042.b4-reply@b4>
+Message-Id: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TVt0SZ48j2MB2i3sv4U0hbQE
+ N5dqHeP32RmvhkiBaYIp2KGQCNH7vwKaleAaWt/I2S7MiihtFSiwvBAO71qg7Edku0mj2VjanE
+ QwrijhHXXB3L8zp8X8JTg+gvj0NzJpO1tq7UcUxc+2TzKXP4jGSVKJKEbXcpK29Kd3ZP7nsI+G
+ 5Zl+QIBqLlDywAAAA==
+X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
+To: Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+ Romain Gantois <romain.gantois@bootlin.com>, 
+ Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Emil Renner Berthing <kernel@esmil.dk>, 
+ Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>, 
+ Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
+ Jia Wang <wangjia@ultrarisc.com>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Giuseppe Cavallaro <peppe.cavallaro@st.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
+ linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, stable@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1890;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=rUCspOTacvQ7MFKWOaC5+0D1kJuFDaO8GAx7H0eiHnY=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGmW3YivRbtqLVXDynHQZ4RKMDVc/LnliYel7x
- poqmJThDTWJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxpltwAKCRBVnxHm/pHO
- 9UsTB/4+kphK1thiEwnObYxAVYop+a9f40kv64Kr54cDc8t20NJmg3bJiyvw52VoFRINo8hJ1iE
- m8f4HgcdEt5LrZuImoRyb1Dn/LAgaUsDZkKo10HG7n1sLEepaAMLOVlsOoCwXr6h+RhR3IcFROh
- PquNMuDepINMpBcx+rMGKPZgvlqbLC+pROE2nV0gMR3HsaO8ZJ1+xwYZJGgWJ5KWkPadpX/QR7W
- VHxqJ55bE2ywYxsfvC3w5CP747uNg1a/crhbx373AfGQWAVyU8VxgRFwaJHhKbOZCEzDkP03W3w
- PXWQ17Snuzr8HBzVOyE6KbXocxsXj9duf6f7NAy10eqYuILj
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Developer-Signature: v=1; a=openpgp-sha256; l=25666; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=G4FWCh74Tt2x3qppMqLe/Re+OlAKWHBOStI09yN0ofc=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLpcmueHLN0mvFgw18J97+iD/ff+r0nnsnrz+zbQu73
+ 2bVetz/VsdEFgYxLgZLMUWWud+W2E414pu1y8PjK8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
+ Z2ikY6xjxMDFKQBTXaPIyLCaUz34wWNWZk692FuBN1/7Mn4JvLBuTsFbM/NLa7+z7bBnZOiXXPS
+ 63Vd9wp3UJzN5LQ4wSK9fmzU/WH7dR72s6Z1PozgB
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-On 2026-11-26 14:28 -0500, Felipe Infante de Castro wrote:
-> From 3998bb6c6f965ccc9b5ead4fd7c2e7862fa513d5 Mon Sep 17 00:00:00 2001
-> From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-> Date: Thu, 26 Nov 2026 13:54:01 -0500
-> Subject: [PATCH] PCI: dwc: Skip the empty CFG1 window for a two-bus ECAM range
-> 
-> With the iATU-based ECAM mechanism and a host bus resource of [bus 00-01]
-> (bus-range = <0 1> in a device tree), dw_pcie_config_ecam_iatu() programs
-> the CFG0 window for bus 1 and then requests a CFG1 window of zero bytes:
-> 
->   atu.size = (SZ_1M * bus_range_max) - SZ_2M;
-> 
-> dw_pcie_prog_outbound_atu() rejects a zero-size window with -EINVAL, the
-> error propagates through dw_pcie_host_init() and the host bridge is never
-> registered.
-> 
-> resource_size() counts both ends of the range, so [bus 00-01] holds two
-> buses. Bus 0 uses the DBI registers and bus 1 uses the CFG0 window. A
-> CFG1 window is needed only from bus 2 on, that is for three buses or
-> more. The early return tests "bus_range_max < 2", which lets the two-bus
-> case through.
-> 
-> Return early for two buses as well.
-> 
-> Tested by replaying dw_pcie_config_ecam_iatu() and
-> dw_pcie_prog_outbound_atu() in user space against memory-backed
-> registers, for every bus count from 2 to 256 at two ECAM bases. Without
-> the change the two-bus case fails with -EINVAL; with it all 510 cases
-> pass and the CFG1 window for three or more buses is unchanged. Not
-> tested on hardware with a two-bus range.
-> 
+Close a running interface on shutdown, so that the DMA stops before
+kexec hands its memory to the next kernel. Do it in a helper shared by
+the platform glue drivers, as none of them but dwmac-sun8i has a
+.shutdown callback and nothing else on the platform bus stops the
+controller: received frames otherwise keep landing in buffers the old
+kernel had posted, until the next kernel probes the device and resets
+it. Leave the PCI glue drivers alone, as the PCI core clears bus
+mastering ahead of kexec.
 
-Code change looks good to me. But you really need to send the patch inline, not
-as an attachment.
+Don't rely on userspace taking the interface down first, as kexec-tools
+does by default but not with --no-ifdown, nor an initramfs loader that
+issues the kexec syscalls itself: on an RK3576 board with the link up
+and LAN traffic flowing, the next kernel then fails to unpack its
+initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+frames sent after the handover found in its memory.
 
-> Fixes: f6fd357f7afb ("PCI: dwc: Prepare the driver for enabling ECAM mechanism using iATU 'CFG Shift Feature'")
-> Assisted-by: OpenAI Codex
-> Assisted-by: Claude Fable 5.2
+Leave an interface armed for Wake-on-LAN alone on power-off, as closing
+it detaches the PHY and asserts its reset, while a running DMA is
+harmless once the power is cut.
 
-These Assisted-by tags are no longer relevant, drop them.
+Hook the helper up in every platform glue driver, and call it from the
+dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
+leaves the DMA running.
 
-- Mani
+Cc: stable@vger.kernel.org
+Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+Testing: only Rockchip hardware was available, an RK3576 board. To make
+the problem visible, kexec with --no-ifdown while another host sends
+frames to an unused unicast address and the old kernel's interface is
+in promiscuous mode, then scan the new kernel's RAM through /proc/kcore
+for frames sent after the old kernel printed "Bye!". Without the fix,
+the next kernel failed to unpack its initramfs, hung before mounting
+the root filesystem or oopsed, and the scan found such frames in pages
+the old receive ring had posted. With it, 3 of 3 kexecs booted with no
+such frames. The other glue drivers are build-tested only (arm64
+allmodconfig, W=1).
 
+The Wake-on-LAN exception on power-off is there because dev_close()
+ends in phy_detach(), which asserts the PHY reset: a board waking from
+power-off through its PHY would lose that, while a running DMA does no
+harm once the power is cut.
+---
+Changes in v2:
+- Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
+  it in every platform glue driver, calling it from the dwmac-sun8i
+  shutdown callback too (Maxime)
+- Leave an interface armed for Wake-on-LAN alone on power-off
+- Point Fixes: at the original driver, which every platform glue
+  inherits the problem from
+- Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+---
+ .../net/ethernet/stmicro/stmmac/dwmac-anarion.c    |  1 +
+ .../ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-eic7700.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-generic.c    |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-ingenic.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-intel-plat.c |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-ipq806x.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-loongson1.c  |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-mediatek.c   |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c  |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-meson8b.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-nuvoton.c    |  1 +
+ .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    |  1 +
+ .../ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c  |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c   |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c    |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-socfpga.c    |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-spacemit.c   |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-starfive.c   |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c    |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c  |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c  |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c  |  1 +
+ drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c  |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c  |  1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-visconti.c   |  1 +
+ .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 23 ++++++++++++++++++++++
+ .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
+ 34 files changed, 56 insertions(+)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
+index 97f94aee6c00..180810c0fefe 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
+@@ -124,6 +124,7 @@ MODULE_DEVICE_TABLE(of, anarion_dwmac_match);
+ 
+ static struct platform_driver anarion_dwmac_driver = {
+ 	.probe  = anarion_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "anarion-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
+index 12d97c0c7726..8b0c70eaadeb 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
+@@ -359,6 +359,7 @@ MODULE_DEVICE_TABLE(of, dwc_eth_dwmac_match);
+ static struct platform_driver dwc_eth_dwmac_driver = {
+ 	.probe  = dwc_eth_dwmac_probe,
+ 	.remove = dwc_eth_dwmac_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "dwc-eth-dwmac",
+ 		.pm             = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
+index 287f717ab3ed..7363906960d2 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
+@@ -336,6 +336,7 @@ MODULE_DEVICE_TABLE(of, eic7700_dwmac_match);
+ 
+ static struct platform_driver eic7700_dwmac_driver = {
+ 	.probe  = eic7700_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "eic7700-eth-dwmac",
+ 		.pm             = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
+index b9218c07eb6b..d0be07786122 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
+@@ -68,6 +68,7 @@ MODULE_DEVICE_TABLE(of, dwmac_generic_match);
+ 
+ static struct platform_driver dwmac_generic_driver = {
+ 	.probe  = dwmac_generic_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = STMMAC_RESOURCE_NAME,
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
+index f4555f46e83f..2dc5c862e74a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
+@@ -392,6 +392,7 @@ MODULE_DEVICE_TABLE(of, imx_dwmac_match);
+ static struct platform_driver imx_dwmac_driver = {
+ 	.probe  = imx_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "imx-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
+index 2d777959d6df..1a2f26932eba 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
+@@ -271,6 +271,7 @@ MODULE_DEVICE_TABLE(of, ingenic_mac_of_matches);
+ 
+ static struct platform_driver ingenic_mac_driver = {
+ 	.probe		= ingenic_mac_probe,
++	.shutdown	= stmmac_pltfr_shutdown,
+ 	.driver		= {
+ 		.name	= "ingenic-mac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
+index 6755dddd601d..563e96f99f47 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
+@@ -139,6 +139,7 @@ static void intel_eth_plat_remove(struct platform_device *pdev)
+ static struct platform_driver intel_eth_plat_driver = {
+ 	.probe  = intel_eth_plat_probe,
+ 	.remove = intel_eth_plat_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name		= "intel-eth-plat",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
+index ad380c092274..d952788cc342 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
+@@ -497,6 +497,7 @@ MODULE_DEVICE_TABLE(of, ipq806x_gmac_dwmac_match);
+ static struct platform_driver ipq806x_gmac_dwmac_driver = {
+ 	.probe = ipq806x_gmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name		= "ipq806x-gmac-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
+index f7fef8436c87..9fd656cfa623 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
+@@ -228,6 +228,7 @@ MODULE_DEVICE_TABLE(of, ls1x_dwmac_match);
+ 
+ static struct platform_driver ls1x_dwmac_driver = {
+ 	.probe = ls1x_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "loongson1-dwmac",
+ 		.of_match_table = ls1x_dwmac_match,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
+index c68d7de1f8ac..d1e670dd3bc1 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
+@@ -77,6 +77,7 @@ MODULE_DEVICE_TABLE(of, lpc18xx_dwmac_match);
+ static struct platform_driver lpc18xx_dwmac_driver = {
+ 	.probe  = lpc18xx_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "lpc18xx-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
+index 859ec5873081..2119e29477f4 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
+@@ -766,6 +766,7 @@ MODULE_DEVICE_TABLE(of, mediatek_dwmac_match);
+ static struct platform_driver mediatek_dwmac_driver = {
+ 	.probe  = mediatek_dwmac_probe,
+ 	.remove = mediatek_dwmac_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "dwmac-mediatek",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
+index 455594d8c031..2d0bce797566 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
+@@ -82,6 +82,7 @@ MODULE_DEVICE_TABLE(of, meson6_dwmac_match);
+ static struct platform_driver meson6_dwmac_driver = {
+ 	.probe  = meson6_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "meson6-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
+index d8c23b280b59..872b2889f90c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
+@@ -566,6 +566,7 @@ MODULE_DEVICE_TABLE(of, meson8b_dwmac_match);
+ static struct platform_driver meson8b_dwmac_driver = {
+ 	.probe  = meson8b_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "meson8b-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
+index 065e8f07cec2..284c13af033a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
+@@ -124,6 +124,7 @@ MODULE_DEVICE_TABLE(of, nvt_dwmac_match);
+ static struct platform_driver nvt_dwmac_driver = {
+ 	.probe  = nvt_gmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "nuvoton-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+index d24509a4b4d7..8b7d4de33dce 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+@@ -971,6 +971,7 @@ MODULE_DEVICE_TABLE(of, qcom_ethqos_match);
+ 
+ static struct platform_driver qcom_ethqos_driver = {
+ 	.probe  = qcom_ethqos_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "qcom-ethqos",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
+index 41842f6bfa19..d5bd1fb26249 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
+@@ -226,6 +226,7 @@ MODULE_DEVICE_TABLE(of, renesas_gbeth_match);
+ 
+ static struct platform_driver renesas_gbeth_driver = {
+ 	.probe  = renesas_gbeth_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name		= "renesas-gbeth",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index 01fec12aa16a..1bb4833964b1 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -1813,6 +1813,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
+ 
+ static struct platform_driver rk_gmac_dwmac_driver = {
+ 	.probe  = rk_gmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "rk_gmac-dwmac",
+ 		.pm		= &stmmac_simple_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
+index 01df4776edb3..d37a906a2f58 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
+@@ -84,6 +84,7 @@ MODULE_DEVICE_TABLE(of, rzn1_dwmac_match);
+ static struct platform_driver rzn1_dwmac_driver = {
+ 	.probe  = rzn1_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "rzn1-dwmac",
+ 		.of_match_table = rzn1_dwmac_match,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
+index 1f51df491370..f86a88ba4429 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
+@@ -222,6 +222,7 @@ MODULE_DEVICE_TABLE(of, s32_dwmac_match);
+ static struct platform_driver s32_dwmac_driver = {
+ 	.probe = s32_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "s32-dwmac",
+ 		.pm = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+index 76922cbc4526..bdbf180b626a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+@@ -717,6 +717,7 @@ MODULE_DEVICE_TABLE(of, socfpga_dwmac_match);
+ 
+ static struct platform_driver socfpga_dwmac_driver = {
+ 	.probe  = socfpga_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "socfpga-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
+index f62c803665ad..de18796cb5d6 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
+@@ -75,6 +75,7 @@ MODULE_DEVICE_TABLE(of, sophgo_dwmac_match);
+ static struct platform_driver sophgo_dwmac_driver = {
+ 	.probe  = sophgo_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "sophgo-dwmac",
+ 		.pm = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
+index 1c16aecb2d83..a8694ae1c382 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
+@@ -216,6 +216,7 @@ MODULE_DEVICE_TABLE(of, spacemit_dwmac_match);
+ static struct platform_driver spacemit_dwmac_driver = {
+ 	.probe  = spacemit_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "spacemit-dwmac",
+ 		.pm = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
+index b21a58bc1b15..1bbf5147c3c2 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
+@@ -167,6 +167,7 @@ MODULE_DEVICE_TABLE(of, starfive_dwmac_match);
+ static struct platform_driver starfive_dwmac_driver = {
+ 	.probe  = starfive_dwmac_probe,
+ 	.remove = stmmac_pltfr_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "starfive-dwmac",
+ 		.pm = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
+index 33c31e37e5ab..63147c65f9c0 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
+@@ -301,6 +301,7 @@ MODULE_DEVICE_TABLE(of, sti_dwmac_match);
+ 
+ static struct platform_driver sti_dwmac_driver = {
+ 	.probe  = sti_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "sti-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
+index 4b8a177046cc..cd2c8a5f4ee7 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
+@@ -671,6 +671,7 @@ MODULE_DEVICE_TABLE(of, stm32_dwmac_match);
+ static struct platform_driver stm32_dwmac_driver = {
+ 	.probe  = stm32_dwmac_probe,
+ 	.remove = stm32_dwmac_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "stm32-dwmac",
+ 		.pm		= &stmmac_simple_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
+index 862df173d963..2a793fdad350 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
+@@ -146,6 +146,7 @@ MODULE_DEVICE_TABLE(of, sun55i_gmac200_match);
+ 
+ static struct platform_driver sun55i_gmac200_driver = {
+ 	.probe  = sun55i_gmac200_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "dwmac-sun55i",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index fdd0f53b4123..c4327783a7b8 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -1278,6 +1278,7 @@ static void sun8i_dwmac_shutdown(struct platform_device *pdev)
+ 	struct stmmac_priv *priv = netdev_priv(ndev);
+ 	struct sunxi_priv_data *gmac = priv->plat->bsp_priv;
+ 
++	stmmac_pltfr_shutdown(pdev);
+ 	sun8i_dwmac_exit(&pdev->dev, gmac);
+ }
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
+index 79446601c998..8d0adf9159bb 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
+@@ -155,6 +155,7 @@ MODULE_DEVICE_TABLE(of, sun7i_dwmac_match);
+ 
+ static struct platform_driver sun7i_dwmac_driver = {
+ 	.probe  = sun7i_gmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "sun7i-dwmac",
+ 		.pm		= &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
+index f786b6ce4480..7bad86c62891 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
+@@ -405,6 +405,7 @@ static SIMPLE_DEV_PM_OPS(tegra_mgbe_pm_ops, tegra_mgbe_suspend, tegra_mgbe_resum
+ static struct platform_driver tegra_mgbe_driver = {
+ 	.probe = tegra_mgbe_probe,
+ 	.remove = tegra_mgbe_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "tegra-mgbe",
+ 		.pm		= &tegra_mgbe_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
+index b9c9b666e53c..759651e6ec77 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
+@@ -272,6 +272,7 @@ MODULE_DEVICE_TABLE(of, thead_dwmac_match);
+ 
+ static struct platform_driver thead_dwmac_driver = {
+ 	.probe = thead_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "thead-dwmac",
+ 		.pm = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
+index 0b62a75b782a..2572a3c3a3b2 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
+@@ -40,6 +40,7 @@ MODULE_DEVICE_TABLE(of, ultrarisc_dwmac_match);
+ 
+ static struct platform_driver ultrarisc_dwmac_driver = {
+ 	.probe = ultrarisc_dwmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name = "ultrarisc-dwmac",
+ 		.pm = &stmmac_pltfr_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
+index 1826e732c55b..d3464b77d030 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
+@@ -261,6 +261,7 @@ MODULE_DEVICE_TABLE(of, visconti_eth_dwmac_match);
+ static struct platform_driver visconti_eth_dwmac_driver = {
+ 	.probe  = visconti_eth_dwmac_probe,
+ 	.remove = visconti_eth_dwmac_remove,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "visconti-eth-dwmac",
+ 		.of_match_table = visconti_eth_dwmac_match,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+index fc5c62b77588..a7ccd67ae00e 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+@@ -17,6 +17,7 @@
+ #include <linux/of_net.h>
+ #include <linux/of_mdio.h>
+ #include <linux/phy.h>
++#include <linux/rtnetlink.h>
+ 
+ #include "stmmac.h"
+ #include "stmmac_platform.h"
+@@ -913,6 +914,28 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+ }
+ EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+ 
++/**
++ * stmmac_pltfr_shutdown
++ * @pdev: pointer to the platform device
++ * Description: Closes a running interface, so that the DMA stops before
++ * kexec hands its buffers to the next kernel. Leaves an interface armed for
++ * Wake-on-LAN alone on power-off.
++ */
++void stmmac_pltfr_shutdown(struct platform_device *pdev)
++{
++	struct net_device *ndev = platform_get_drvdata(pdev);
++
++	if (system_state == SYSTEM_POWER_OFF && device_may_wakeup(&pdev->dev))
++		return;
++
++	rtnl_lock();
++	netif_device_detach(ndev);
++	if (netif_running(ndev))
++		dev_close(ndev);
++	rtnl_unlock();
++}
++EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
++
+ static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
+ {
+ 	struct plat_stmmacenet_data *plat_dat = priv->plat;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+index 6e6561e29d6e..6da0f0d403d8 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+@@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
+ 			    struct plat_stmmacenet_data *plat,
+ 			    struct stmmac_resources *res);
+ void stmmac_pltfr_remove(struct platform_device *pdev);
++void stmmac_pltfr_shutdown(struct platform_device *pdev);
+ extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
+ 
+ static inline void *get_stmmac_bsp_priv(struct device *dev)
+
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
+
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
 
