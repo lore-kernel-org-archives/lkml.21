@@ -1,97 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796880053;
-	b=2x7POJuJq2YyKynZnw4i6jOFE60ibMJfZQvXo/y9ATq8W6+EVLBBGiHQ0GfRjKWxLrFA
-	 4/JOJDy7coZtcnxZIBUXK71rQnhiTjgs7kLSi+Km1LtHdk+Gi6y2UVD4PrVaRaZoKZ+h8
-	 OvntZ3pgKDXdG1W7dQmkqujomewRzdrofvvsmd+uoPe51JA8H5Z28MlHy6riMc/yMxs6E
-	 r6jYCZ5dX2wIMg+4/MxNKQyv6rbM2xEv3W8fYhfQk8HJhGnK+dB17l3Mx8YBB1Q7MDP0K
-	 k0f2azfVbtNfzc0l/Q9cjGKkKpldhEkHT31KVlyms1CgaSaE4gTH976LefsXIcaicwA==
+	t=1796880079;
+	b=JHsi8UfRphELZWvY0vkQCeaBOFZpyf3VWpPdev5+G3FOYdcnGwTUwgRhnFkcb1xB0grH
+	 8+Spjo08GCEr2xyPawSNQHPyXywVjLEts387SIrRy92BG6s28SkjP4w5ErK/a05yZdgVr
+	 I56b1sOQKWoqL6uGEuXnJYXBGamiStRCNY7Hd2XSFhUX/pu4/NaWbyb7oOXHPj3BjaEDs
+	 fyazQ/v6EKkhOLBULreqgC21+gOvHDuu0I7KHPRc5XeFSiF9rDb+bNJjZuvfNIVaskZGb
+	 NeNSV/32WE4bQGXloq/uiaAecqVL3jNEEdO4r7p7Q/cljn2qbJJfqydxXyFhIqSzMYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796880053;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=e+bE+cnVXtFfFU5fkJizyEgI2XP0T0mgydYtmI+HUHM=;
-	b=MeSCPixPDzm082vDXrZQ9nUCFaLAv0f1hxxN6vulLGpeZFD0dlMOCkN/o+GGJblGRS2t
-	 PNpGVXe662NxoCI7s12nQBQ/jB3F8lLfMT8OBdBoiKJFyUkuDOsT5IX53M55VcOGL4mH8
-	 GD8xtAnO9J4RnZlavqv25QbrCgg+GT/0KZ6Ep9b7D9JS7f8Lim7EIUXM1PGHLX1AUuG8c
-	 DibfqjODuc3YIez/nIY8kUywzcDUM1JrxoRyS8zYAwWQ6WWb1dqYrTBAMeG8H55supKSt
-	 aGcbPDZi8mYuEgfwZWHIHbHdGLeqGSrPYV2wsCUlHIILbSOp6QqCpP2KU+Cf8+BxpBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880079;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LukJPJQRoaFBn/i7w1M+u/wz4UzLjb8Yt0FkGxXv4/s=;
+	b=oB9PhjmSj4Wqk4aF0F0J2RszVMCm1dK4Bx0r3siA1g1Kk5q4gx1wiGLycBM2MHstibeT
+	 rloAf2MAoCGBqbRuF6n7QnFZ1ZlqStcs580eer0F1aR/0TEyV7671wWZsJai2kuaMM8ah
+	 L/7IndpCpQD6kOalYKHaaeKfWmZeT5uRubxC6t4bJlFidAjuyiq5O/AQOzkGb+0O7kmoN
+	 QKXVL+yudV8K9IdDXCm4SE8XgIcdm/0KFXrkTAqAZL1qqmLVtOkT98lF3LPvRsiVfjON9
+	 39GEOUBqR61HqP3gXIMEHbMIGYq3Nzr6Q0G1gDjLC+ZIB9AsbT6/GWl6cPhXU4mwtUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bcwd4sMd;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FCCgQizD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="bUcL5i/S";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DAD606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2DAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD62606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD62606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bcwd4sMd
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385d8a00598so2539416eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:20:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FCCgQizD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bUcL5i/S
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA2ksHn1658702
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:21:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=LukJPJQRoaFBn/i7w1M+u/wz4UzLjb8Yt0F
+	kGxXv4/s=; b=FCCgQizD9zY7R5BUEgXQ6fk4XM8kaHduyR7vRS9bjGo7U7hsA9P
+	BURI/JYoLXgBDnFOOUyWrtnnzReyGMQygl7hY+XnF16PNCBay787WnkbmQBw0CmH
+	2TBBmRIYvpD+1mezJDtX7PpLCdHMvz9MO7SzeNoDsarRQBFXQZcv+fwm19P/eF3K
+	lzNo4XzrP8msCrsfkyMzd45rV3++dzNS+YBAkGg+xSxPOx1kUVbNjcpVG0uqV2Qk
+	tf383YWZ2gyCMsJIA4FV+XOShRAZEkrdkMyP/Rf0QgGN4I65FLbvkTK7HKG5OKb7
+	gGzz+KTWTaRA0YySOZmt+aks2zJvdX+YJTQ==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xvbav7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:21:17 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso1061055a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:21:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796880052; x=1797484852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e+bE+cnVXtFfFU5fkJizyEgI2XP0T0mgydYtmI+HUHM=;
-        b=bcwd4sMdYodSGIdKsnDLVA2J3ZMWpNkiDZRjXdO8hGHP9yuc4NIjRMR1du9B9Qz5jn
-         uaf6MzIjud5q56tZ8cZJBcw7Z9MzSWf9TL4dUCjvEwtCh9Sm7S9zHLkCpqlF9MpwcDUf
-         virnLkulh15kQJVs7LvoxiigbHKXyRWPQRrG9KJeMgPFuDT17B00deb7hnSZMJJa+z0X
-         gy7ey8y7JOL8Am9xYOEOoivyCJIG2Hoy9AmkNjSP+uz1DEyrdeSi6/R5TgbahJFw5ycq
-         I9Ckg0A9YBU19aC2lhXSZcHou0Ytp1BOz361aRvNavDG+Ybrev7EUlcm6sfqsc4WWShe
-         FPrg==
+        d=oss.qualcomm.com; s=google; t=1796880076; x=1797484876; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LukJPJQRoaFBn/i7w1M+u/wz4UzLjb8Yt0FkGxXv4/s=;
+        b=bUcL5i/Sa0sdG3mRuYQ8ENtRL3FG6Knn/B5e14XnGvuU1oL9vr9pmbMyr7JolXVW2g
+         VyCD0MOzGeOSwxovY9Sg9EdSkdeEgiPFwTzUQTC5hJeRPssV+T32UF3zWJmWPEnP5tIM
+         6hfUpUUihtq/DK1G3gOgbfy1+CesRE2XkOFKyiUysT4+jnYKPLv04wh+5/lA5GTNew9m
+         xNCf01S/EtmjJfQA7fyKjoaK2/sStn2orZzcklioxtjcmcBlCooc9pnchwDBxscE7X1q
+         JIf1ArD14TuC2/Bc59BfpUWdi2k0/wCNBSOzJgTJlyNVFz7PcU7c/E3pGshH4e+PmjBN
+         yp3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796880052; x=1797484852;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e+bE+cnVXtFfFU5fkJizyEgI2XP0T0mgydYtmI+HUHM=;
-        b=CWfUnQREMK9DqpPVib5M2ae1Gbea8MLqXDX8jVPg72XNlt7Zaapqm1RZsv1C0pJeEN
-         RJSwoyiZ1qA6Xo9lkAlc0xyP+y80YwFyUX/DiYwofmpbN25VZacIjtECeDSiDeIUcJr6
-         dIefot4KVTHaXjbDFDSDcaLuS1garctcXhJjKgVrdvcAksT2rvZJCWPJNamFzN8rxu6/
-         n4VKeIyDKAWWDevVG7gSS2/GK8d5ivNHtsnnljxzaGR1eq7Ez/dMmmuuxq2wSxCZDhld
-         noDqgA+Y8mAVn8whdQFvpopDKQBaUf5TmuIFQezngJxmLm/3SnRXj2OI09vDztOLNkDS
-         dr9g==
-X-Forwarded-Encrypted: i=1; AL+hErG7KY1yRH6FnqRrUxuFMx8gZBk7Cm7GiJpLgsPqxu0g4CpsXnGM9J+N1ysCeaGm+i90L/2jD8BkYlO3QC4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZg+B4E1m2vJHEcvA10AyhBB56uIrzkdTDcmUrpb+dxdOlklEK
-	uYb+7kSJmX39eEW1xFAnSihmCGU7BuFkh0p9HOAZkA0Gjj8oJogAGBLC
-X-Gm-Gg: AZFdTZd4Feze6s3mppiG98mvAS+jcZdbm0e0K+yyOf0+mQs4vQWRfVRDHwYbDUrcpgX
-	6kPFhCJaMnqKs6l2n/JqrcJQSIJf9LYaj99peIAkWHAVyq+yOapIQFjMnfHJfOHj/yT3yooXQXp
-	s2KKCYrPc5BnFPiwVi5ToG/w/lLfP5weWVjTzvwMxJoSrkh0bvB12dEfnHHGXQj9IdilFmoQhAg
-	Vuuy9Ui3hT9g4yxphdTiPmhnlL4CLX+9tpX2HDFXCR+8EcvkbFpeiEud6FkI9KSC00PjTPZiRpT
-	OT110ef5WZPqfZnxQcMe9y6l5aYatUXkRqaFjIkosj3pKKMdCAiusH+hOI8gpqoDo6cFbfy40xq
-	GzJyV5tAO9wid66nDRJZ42gnbicrR6SGC7HWifnCkc4W9dGDHnayMI01uk1DmoO0kUE0zF4Uxcx
-	rdd9jjrMlfDfpXPidc2Zoj9vkVmFIUHmDgI2moYCSjfvxNgJvaCYNgRRAXdFSzdoaIq6NC/ONlM
-	mV8MzjVFbexiFM3cUmOqbioBLp4pA/eZdlvHZFVrM8GJVJ2PhE5sLVsWTA0tOZwbNaigxmvvRE+
-	1tIL8Xy0NY+rKjCvlmozj+eTLx8FZIzknGcCbTquvz+x37GipZPg75TO
-X-Received: by 2002:a05:7301:5781:b0:389:cc82:330b with SMTP id 5a478bee46e88-389cc823cb1mr2554500eec.24.1796880051823;
-        Wed, 09 Dec 2026 21:20:51 -0800 (PST)
-Received: from omen ([2402:a00:152:504f:2f3b:f6ca:4963:58d6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98d97sm15735279eec.18.2026.12.09.21.20.48
+        d=1e100.net; s=20260707; t=1796880076; x=1797484876;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LukJPJQRoaFBn/i7w1M+u/wz4UzLjb8Yt0FkGxXv4/s=;
+        b=byuwJalt2KroNFLkQpcLA6EEYn8t4YS4Bl5dHpixDF+eq7irdZih2nkFeM3k71LLZb
+         ahxs/7UUSR9FBPagLTvaP8EV+/HRFOzG9s1FYbMq+vwrXbnHMUDx5ENhU6s3rbirWn9x
+         KCgmtXePG/mubFC0KaKOw6eVY4lDAkt8NtIxRAZuKL3R8BA41iSMszF+/J7weHdZAkw8
+         yJnyaxDVGLAKvWXmdlmDC+zXek/YiuGYmjfaK9pn/vdHzYMgWFFkwwjLx1nq1mcuMBP+
+         cQXJNK+6dvriLzCJPuHc/z6NBoPAEvvcHiqm8K+g84fDbhZBq3v9MC6g8SjOwArU8kYJ
+         /gHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiyMfgko+056An4cOkG7kNZQsf3TZcQlT4F3XMadk8fp6sRtpZzF0g1xVVlk0HwtyHKJ1oJHfXA3dIXbg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFeNEWrmdYQ6PthiCcgoAa5xkr9qdXG1753NCYGOPGcFd1AEDB
+	jcjkjIY4/fxdsCZn+EiMoMeBNPMheWpKAK8YH1txbswdn7QM0L4w2AmF7rCrLo7GLxsn3tp7xeI
+	veJcBJZ1kNCi7rguB0N22SIJIjh8B6vEImC2XlRujGmRgWpf66S4zwukUzKObLVVR5TI=
+X-Gm-Gg: AZFdTZfb9L3PtqXO2KEk+uHVmxwfrAQUfw+X4jvKeMRqzuK1z9XZJIb8NXA1k85nF+H
+	YTdABa27BeZ/fIG+JNdlJXRecbO0TQXJT46UCb7rK0zpTh50Lp/EDHWaPzK6KDNZLeL3qJlVo5e
+	BkRSggntaWI6nhI/6nMhgeBTT1TMTOGyPiVrBf9G/41KX6v8E6lHV8CqrF2q1RE2M2tzHh5L1wq
+	XJLqnDGRQRsZhCSFYs1OQNpCEgBuh3Gis4rF5XGmuJn9J4odUt4FgsEA+w4458ECMMH9LnxLhIn
+	I4BzRP3lhWk2RyRgGoQA3lu8wGA97Dy895E047ECUExR5fFBi556gd+9Xe7uOTPjmwwuFCXTaWC
+	+LNt9nlB13HOC5CSrYYezr0vCdkGcrVK65p1h6iWcDnlPHdDtil+PLLTSqghwavFEpd6P1xR31h
+	ODwfcer5YbNoWI9YmfE4cPXvc+VbIEmp3q6s3NsQrtIqmsOtNTxXjUUp/GGaM=
+X-Received: by 2002:a17:903:3bc8:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f42c58c837mr51485575ad.37.1796880076137;
+        Wed, 09 Dec 2026 21:21:16 -0800 (PST)
+X-Received: by 2002:a17:903:3bc8:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f42c58c837mr51485225ad.37.1796880075664;
+        Wed, 09 Dec 2026 21:21:15 -0800 (PST)
+Received: from hu-sawahn-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3de24fsm30229985ad.51.2026.12.09.21.21.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:20:51 -0800 (PST)
-From: Megh Rana <meghrana2007@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krishna Chomal <krishna.chomal108@gmail.com>,
-	David William Richmond Davies-Jones <david@exultantmonkey.co.uk>,
-	Megh Rana <meghrana2007@gmail.com>
-Subject: [PATCH 4/4] platform/x86: hp-wmi: Add support for OMEN 16-am0xxx (8D2F)
-Date: Thu, 10 Dec 2026 10:49:43 +0530
-Message-ID: <20261210051943.20472-5-meghrana2007@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210051943.20472-1-meghrana2007@gmail.com>
-References: <20261210051943.20472-1-meghrana2007@gmail.com>
+        Wed, 09 Dec 2026 21:21:15 -0800 (PST)
+From: Sawan H N <sawan.n@oss.qualcomm.com>
+To: will@kernel.org, mark.rutland@arm.com, anshuman.khandual@arm.com,
+        robh@kernel.org
+Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+        linux-kernel@vger.kernel.org, ganapatrao.kulkarni@oss.qualcomm.com,
+        trilok.soni@oss.qualcomm.com, ashok.raj@oss.qualcomm.com,
+        jonathan.cameron@oss.qualcomm.com,
+        Sawan H N <sawan.n@oss.qualcomm.com>, stable@vger.kernel.org,
+        Leo Yan <leo.yan@arm.com>
+Subject: [PATCH v2] perf/arm_brbe: fix shift-out-of-bounds in brbinf_get_cycles()
+Date: Thu, 10 Dec 2026 10:51:04 +0530
+Message-Id: <20261210052104.4141021-1-sawan.n@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,96 +123,79 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX4ro3RxCulkOB
+ Yq8Z2BS1Vbg9VwwxhmOYS5YqgWvo8vMC6Up7ueHH+y9A1jQOwQHamgKDRWAvcpMphk2qKGOepyR
+ oPo9zSb4nVAmA4sAM+GgVVNMRwHAvsM=
+X-Proofpoint-ORIG-GUID: s0uDIYb3KI0AxhAX22m2Rj5fzqLDJRLI
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b1a36cd cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=b4QbMQgcCY26UlbiE5AA:9
+ a=3WC7DwWrALyhR5TkjVHa:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-GUID: s0uDIYb3KI0AxhAX22m2Rj5fzqLDJRLI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX7LLkFJSyLgFj
+ ltjrHe0+VAW0dwwfCIg9xfyFQ2RsWSjjkW7woFv3MvbLoatceH1DGJB0mEZ2blSWrwuweafHQCR
+ nuAR/WU2xtG9P7YBZDytDl9KnUz8kiSfxKsQ9OtJXrSB9Z4n7pQbCYMLMbzSE9rxRltpbL9B45C
+ jjwkb6jd6wzG1Ro59kTEwzAZ6iEaOQ+yiIhoQblyAt1JsIeB1p/3kDF5TIpEKCn71yUaQGUqzTw
+ hBHKRBT0LxaoQ7+cCdrOs6gRCifqRgYddNtF4Q37pdiPHbQ0DW0mPcjf2wJVt5RHdN5Q0bZhzoP
+ 3I+AgSfWM/rk8zbnrFdFOzlG0bc0NQU6/gF2DCTtI7UlLIZf7tGTtiQ8Xb715KS55cvdEyYgKES
+ rk08JYKJ1N6TM9Ya/hhpyASWvsw+LbL9rpwYTxd92LqToQ7a6NdI/mQBawswUavyw2OY45lRePM
+ h+1cE4NqRbc1bwntdXA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100021
 
-The HP OMEN Gaming Laptop 16-am0xxx (DMI board 8D2F, Intel Core Ultra 7
-255H) currently fails to register platform_profile support because it is
-absent from hp_wmi_feature_boards[] and its firmware WMI dispatcher
-(HWMC) returns HPWMI_RET_UNKNOWN_CMDTYPE (0x04) for command 0x4C.
+brbinf_get_cycles() computes (mant | 0x100) << (exp - 1) in a u32, but
+CC_EXP is a 6-bit field, so the shift can reach 62. Shifting by 32 or
+more is undefined: UBSAN reports it during "perf record -j any", and
+in practice the shift count wraps, so exp == 33 yields a tiny cycle
+count instead of a saturated one.
 
-Inspection of the ACPI DSDT (BIOS F.13) shows the Victus S / OMEN v1
-methods are implemented:
-- GM1A (SET_PERFORMANCE_MODE) writes the thermal mode byte to EC0.HPCM
-  at EC offset 0x95 (0x30/0x31), matching omen_v1_legacy_thermal_params,
-  and GM21/GM22 manage GPU thermal modes (NPCF CTGP and DBAC/DBDC).
-- GM2D, GM2E, GM26, GM27, and GM2F implement dual-fan RPM reading,
-  manual speed setting, max fan toggle, and a 2-fan 12-entry fan table
-  (1800..5200 RPM CPU, 1600..5200 RPM GPU), matching
-  victus_s_fan_profile_params, except GM2E expects 0xff instead of 0x00
-  in SRP1/SRP2 to release control back to the EC thermal curve.
-- GM29 (SET_POWER_LIMITS) with HP_POWER_LIMIT_DEFAULT (0x00) when
-  HPCM == 0x31 sets MSR PKG_POWER_LIMIT PL1 and PL2 to 0 W and throttles
-  all CPU cores to 400 MHz even after reconnecting AC power, requiring
-  no_power_limit_reset.
-- GM10 (0x10) arms a 120s countdown in EC 0x63 after which firmware
-  reverts EC 0x95 to 0x00 and clears EC 0x62, requiring
-  profile_keepalive.
+    UBSAN: shift-out-of-bounds in drivers/perf/arm_brbe.c:200:26
+    shift exponent 62 is too large for 32-bit type 'unsigned int'
 
-Add victus_s_ff_fan_profile_params with fan_auto_speed = 0xff,
-omen_v1_legacy_ff_board_params enabling no_power_limit_reset and
-profile_keepalive, and map DMI board 8D2F to it in
-hp_wmi_feature_boards[].
+Since (mant | 0x100) is 9 bits, the result exceeds U16_MAX when
+exp > 8. Return U16_MAX for that case before shifting, which bounds
+the shift to 7 on the remaining path. The min() clamp is then
+redundant and is dropped. Decoding for exp < 9 is unchanged.
 
-Tested on an HP OMEN Gaming Laptop 16-am0xxx (board 8D2F, BIOS F.13,
-EC 75.54) running Linux 7.4-rc2: low-power/balanced/performance switch
-cleanly via sysfs and tuned-ppd D-Bus, EC offset 0x95 (0x30/0x31) and
-platform_profile read back correctly across module reloads and across
-165s in performance mode, hwmon exposes fan1_input, fan2_input, pwm1,
-pwm2, and pwm1_enable (manual 1700..5200 RPM, max 5200 RPM, and clean EC
-auto restore via 0xff under load), and setting no_power_limit_reset
-preserves 77 W RAPL limits across AC unplug/reconnect in performance
-mode.
-
-The firmware analysis and this patch were prepared with assistance from
-an AI coding assistant, and reviewed and tested on the hardware by the
-author.
-
-Signed-off-by: Megh Rana <meghrana2007@gmail.com>
+Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
+Cc: stable@vger.kernel.org # 6.17+
+Signed-off-by: Sawan H N <sawan.n@oss.qualcomm.com>
+Reviewed-by: Ashok Raj <ashok.raj@oss.qualcomm.com>
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 ---
- drivers/platform/x86/hp/hp-wmi.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/perf/arm_brbe.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index ad972556d..a76fd23e8 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -179,6 +179,12 @@ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
- 	.fan_table	= true,
- };
+diff --git a/drivers/perf/arm_brbe.c b/drivers/perf/arm_brbe.c
+index 073d14584741..2ee0d8e0c532 100644
+--- a/drivers/perf/arm_brbe.c
++++ b/drivers/perf/arm_brbe.c
+@@ -187,9 +187,16 @@ static u16 brbinf_get_cycles(u64 brbinf)
+ 	if (!exp)
+ 		return mant;
  
-+static const struct hp_wmi_fan_profile_params victus_s_ff_fan_profile_params = {
-+	.get_fan_speed	= hp_wmi_get_fan_speed_victus_s,
-+	.fan_auto_speed	= 0xff,
-+	.fan_table	= true,
-+};
++	/*
++	 * Bit layout: [ 1 : M (8 bits) : (exp - 1) zero bits ].
++	 * It takes exp + 8 bits, so exp > 8 exceeds U16_MAX.
++	 */
++	if (exp > 8)
++		return U16_MAX;
 +
- static const struct hp_wmi_board_params victus_s_board_params = {
- 	.thermal_profile	= &victus_s_thermal_params,
- 	.fan_profile		= &victus_s_fan_profile_params,
-@@ -194,6 +200,13 @@ static const struct hp_wmi_board_params omen_v1_legacy_board_params = {
- 	.fan_profile		= &victus_s_fan_profile_params,
- };
+ 	cycles = (mant | 0x100) << (exp - 1);
  
-+static const struct hp_wmi_board_params omen_v1_legacy_ff_board_params = {
-+	.thermal_profile	= &omen_v1_legacy_thermal_params,
-+	.fan_profile		= &victus_s_ff_fan_profile_params,
-+	.no_power_limit_reset	= true,
-+	.profile_keepalive	= true,
-+};
-+
- static const struct hp_wmi_board_params omen_v1_no_ec_board_params = {
- 	.thermal_profile	= &omen_v1_no_ec_thermal_params,
- 	.fan_profile		= &victus_s_fan_profile_params,
-@@ -363,6 +376,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D26") },
- 		.driver_data = (void *)&omen_v1_legacy_board_params,
- 	},
-+	{
-+		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D2F") },
-+		.driver_data = (void *)&omen_v1_legacy_ff_board_params,
-+	},
- 	{
- 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D3F") },
- 		.driver_data = (void *)&omen_v1_legacy_board_params,
+-	return min(cycles, U16_MAX);
++	return cycles;
+ }
+ 
+ static int brbinf_get_type(u64 brbinf)
 -- 
-2.56.1
+2.34.1
 
