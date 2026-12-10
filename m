@@ -1,72 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907048;
-	b=WpaK+mWf42sykm47qcaAYLS0eEe8oVE9EnK13Zn280y6au6r9EtLmPeIUYjjNA3SwSJ+
-	 twDK0sqemLcOSP6XlsVTgrtKQ7JCAWYzoudLqsNdcFWK3iH7B0esySBNnj5VYamO4MS5m
-	 BLWxHeFzQtVrLtQ/bji1kyyR0EpQHE3bP0MvFuCIwwhXlpgb48dJs/ZL6fYgL3cTRODAh
-	 7RqgZ+MY/cA5wLjgCkwDqVCQSXpuNByLg92S8XmBf3VBN/03QhEkVfVslFk1BoemgwaLB
-	 fPYSqXQM9gku98I9RGut+9/IfSpJCXT+UJa3H6MGXqivuMZou4JbHSimUji9RubXUzQ==
+	t=1796907044;
+	b=vGNQzggnfjd2SKIrsCgPvr3KIg7DbB0m+2JWF+qXIM6WfRryebLRTnrK1Q80N3eCqkSU
+	 aDHnDL3YZI1yT6HTPNHfmFcLhp8XHwna+oupp398ZkzJJt0hrMrt3rZbTbQ43wdfy1SPb
+	 jyQSdYEjAAG9l55fOeYKLFfpHCnVUiGhTNcK+bm8FGqcsda5g2dg42DTnO5yBnYi0nerz
+	 q5Ad0DpOlaLi1mYuT0FH+7xjpJhhs/DpNDud3eItjOIUAGKbe6DS0ynpiOePmmFEyT6zn
+	 h7SX7osKfLeXJ51TGQvC+vPm/jATSfItwi298S7JSH5igDd/7o8LDIEG7fB9axs6IWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907048;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=o+tZXUQrEib7UWGYFJNMp7YT8+cW6ExZbiP7qZlfdSM=;
-	b=VoChEpFOScQPR25ep6z56X54ugv5uP/+dUQt7Ng7QEeOrcBH5yoMiU8lfas7TuSOzYgw
-	 DEfh5w2qc8YJsXmSJSLVOaumvT3ypBBy7CRsZ86b2K39fzvBLFKDxnpDAB+yojVjsBMjn
-	 H9M3dGPJtDZ4uOCjTircfctXo9N9kcM4uAOCtZ2Owsx/zbZR/FR91ivys0vyYgVE9ZNCA
-	 QDW2NOEzpN+u76+4MWmjCgYfvbTIAOoc5LNoS7tbxUM4DY9u9BciRRCUE2216cNS7JZBZ
-	 L45kZL48XoFftOrmHcrZAXZsgvZ5M3pU8T1pMQTG5L7CNHlbxHAOIb2CJEA5jUycX3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907044;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=Ip/E7qWVGv+VbsCrsu3K/TNzLjh9vpsppDeIn6A9oFY=;
+	b=d5OskpN4T8fNPA2+6Oe19nykicOgfm2o0v2nR/UaALN9wnNoDyvvkfZ9K6Ah+BX91air
+	 /7Uc2WvyxkdK8S3JZC77M23YdAv76+gfWU5pxtOmTID+IWzaiC9u0loEMJSO7H3rPCYwL
+	 d/x377CwrM6hqCpMLe5ZjFr9k4AsGYWzB2VE66zTIvMMMtAbH9yUIKcsLTF7+aGQ5lDfG
+	 3amohlLgsvwHBY24ZulbndX2uGgN32O2+s5cn52p0plR+6LcAXgPp8ZU5tHFhGoIJI2Uw
+	 os9yM2GNGLyp8mKIkYfNDV8LvM0YP3ZixNi8NOSvQi1eywTG61X12y+8JBIbw004DYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=YdTLWzJU;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PZWTorfZ;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA1C606A31D;
-	Thu, 10 Dec 2026 12:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA1C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C819606A32E;
+	Thu, 10 Dec 2026 12:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C819606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=YdTLWzJU
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=o+tZXUQrEib7UWGYFJNMp7YT8+cW6ExZbiP7qZlfdSM=; b=YdTLWzJUfz41afiKr1n1ZcZW4j
-	ghtLVFt4J0BXOHYpvtUJ2BBd0xVqBmBdaOUNe7HMmu0X4ePAwxrdsIpdC/RZf/LOJp30L6Of3Mx4Z
-	98Yly//xCAkJwLLfsKtClGC/yI3rE9SZmOTW8nxbzTkU19YKVPbME+oxF4PgnkFmP58m5PqSvohTa
-	pBgQmrw7nGrnMsnJIkv0BT3zqondHv/KQ7Ur4XJ22e7O6bcjCWReS0I6eNrNIaiaRrOX2XbHIqe+A
-	I6V/tvqTUiFteJP6axpxfC/Y7XjnPthJSE1u3LEJEK7IYTX+rfs/6P2BvWwQlSPZeomIOnfcI/gWz
-	FyE8m5fw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbdbg-000Xdq-0J;
-	Thu, 10 Dec 2026 12:50:44 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Daniel Palmer <daniel@thingy.jp>
-Cc: Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	devicetree@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PZWTorfZ
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076bf72f;
+	Thu, 10 Dec 2026 20:50:38 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: netdev-bot+sinfo@kernel.org
+Cc: nbd@nbd.name,
+	lorenzo@kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] arm64: dts: mstar: add the FFALCON 65S535D Pro
-Date: Thu, 10 Dec 2026 20:50:00 +0800
-Message-ID: <20261210125000.7-5-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210125000.7-1-emfox@debian.org>
-References: <20261210125000.7-1-emfox@debian.org>
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Fix potential PPE hash table leak
+Date: Thu, 10 Dec 2026 20:50:37 +0800
+Message-ID: <20261210125037.180743-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179449213543.2168702.9560735261651362363@kernel.org>
+References: <20261112-88a3a7ff32-net-mtk@mail.sdu.edu.cn> <179449213543.2168702.9560735261651362363@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,76 +69,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+X-HM-Tid: 0aa2600177ef03a1kunm0d611b8a93863
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSE4fVklDH0tLTExDTx9DSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=PZWTorfZSbWa+SQ86I7doLfLdmMYNVgiz2ga1n6foIRLeTlVS+0ET4BSymYWVQ7o5w+U1FUZRxH7PxxGDDh0Jf0KZr/VL8WpIEkseLlilJGCk58zvfSxaUWSYd8oe06m2QMEv5QEpmvW+tOSdzfjo+7GO003Vl8r/+fVvC3SOgE=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=Ip/E7qWVGv+VbsCrsu3K/TNzLjh9vpsppDeIn6A9oFY=;
+	h=date:mime-version:subject:message-id:from;
 
-A 65 inch 4K television from FFALCON, the TCL FFALCON brand, sold in
-2022. The retail box names it TCL FFALCON He6.
+Hi,
 
-The bootloader does not pass a memory description, and the three memory
-windows are discontiguous, so they are listed here.
+Sorry, I don't have access to a MediaTek board with this Ethernet
+controller, so I haven't tested this patch on hardware.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- arch/arm64/boot/dts/mstar/Makefile            |  1 +
- .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 45 +++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-
-diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mstar/Makefile
-index f66554cd5c45..ecf49c66a45c 100644
---- a/arch/arm64/boot/dts/mstar/Makefile
-+++ b/arch/arm64/boot/dts/mstar/Makefile
-@@ -1 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_MSTAR) += m7642-ffalcon-65s535d-pro.dtb
-diff --git a/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-new file mode 100644
-index 000000000000..866d9db24c33
---- /dev/null
-+++ b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-@@ -0,0 +1,45 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * FFALCON 65S535D Pro, a 4K television built on the MStar m7642.
-+ *
-+ * The bootloader does not pass a memory description, and the three windows are
-+ * discontiguous, so they are spelled out here.  They match the vendor command
-+ * line: total_memory=3G LX_MEM=0x21600000, LX_MEM2=0x54400000,0x49600000 and
-+ * LX_MEM3=0x180000000,0x40000000.
-+ */
-+
-+/dts-v1/;
-+
-+#include "m7642.dtsi"
-+
-+/ {
-+	model = "FFALCON 65S535D Pro";
-+	compatible = "ffalcon,65s535d-pro", "mstar,m7642";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@20200000 {
-+		device_type = "memory";
-+		reg = <0x0 0x20200000 0x0 0x21600000>;
-+	};
-+
-+	memory@54400000 {
-+		device_type = "memory";
-+		reg = <0x0 0x54400000 0x0 0x49600000>;
-+	};
-+
-+	memory@180000000 {
-+		device_type = "memory";
-+		reg = <0x1 0x80000000 0x0 0x40000000>;
-+	};
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+Thanks,
+Guangshuo
