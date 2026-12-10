@@ -1,135 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941926;
-	b=KNd9CbkiTiG2pna7wR7wyFg35eLKOHrW1GaSCmK+erp14o1bDSAqLZ5lssNqb4KJMTIH
-	 JnENQUYY03ZYonY/0J5obVF6TvTyVm4zsAdoM78sVbBIhrZFibXJUDzYpWDzFheK24ioP
-	 DEG0LbMrGLiDRUtkGC7d6IT2A21dxrpgNtVL4dNZ8C9UulX6XTKYK+iB8rXKAq5rN2YHr
-	 bLlkEShvvYAxOCx39FEes0Nvf62y4IQO6xye452QjyNvdjWFYyPIjneZ5TYr6OXVJEZ7H
-	 DQIMJ7qrsIkppnEhd9gvSBEW/0R1FZoqd9sMeeOXVgWf5KFMmZMtISYFHF/7R6kC4eg==
+	t=1796941958;
+	b=iD6X3zq0RJ/BpzazNBye3e4DPRQBI3e3OZOzDu851QmSWYcTeoHEPY9OJJKi3fWa1WHc
+	 qNAcy22LZxseUTIRhzytsCPK5ibbik8Qp1km+dJRiQfYt5dPOZCbD8FlKg0LJq9BgsI6B
+	 kSyqRP6su/6lTUrDWgHT+aNuDlsCo02/o3Yc5FIzcEzxTME00tUmm4pyCaA4oDHZ4kwd9
+	 sW4ZoBRUYU4HhPEZe5BLTi3qB6vPe2C+QXc677QPVDPzFrYo0iZSprul9gSvEgIaJNClb
+	 YqAoQzruHQiK1bGZOLX0eJOD/24jqrZq8Ai+lrLEHp6O4SrVkzw8h212GmUd5hJ6XLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=mqEsEge8mnN2+c0aOzprFNUQwY8eGOBKHf7wdKoH/gs=;
-	b=RUvK4QE2897uFx89t5Bpj5yGKjH5huTuyfvVIPkHjTgF+bXOu9x2ZT5r+EcZWqvNnbD6
-	 uMLCvPFBmf0Nb1oLujCNZyV9GBMhYlW8VT2Tw5LE7e5UedT82vme5JiYjt4LMFA2IGRL0
-	 IDsze1S2BHfNJjms+mwkH28LSrZsewT3RoqNL78Oyd75JahQn7rw6xibvcbM+lkoW85wk
-	 hipIbzJNHGxbJvVReFbKFNqLqkESPFyL4VeToLz+p/nwBAtY9AyviDZwO61A38JfZw6dk
-	 K67Z6NJlgeBomqFxaidQwoHZtSBJIoYFZ6aRrY2zXQib7UPtnZpB4KyZbsPx+cmO+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941958;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zZU4PMxDOxnmJiyRsBEgd3cffdEK8Xpdil8ai3/ENO8=;
+	b=1EqH0P203Th6oOBCWNuMcEd9crAX6B/M/Vya86Smj73eAOvY49Un4vPqXxzYHhsISIUn
+	 4ZqNGGT86Lh0dzOGonyNh7vwl6DT7xfkyTp+E+JGY4KoeV21ZfgkfMN1sMCKPkMD2f6P3
+	 VxIFvJKkFyHE67YKleZ/BFN+RuQmRS6/8IfOoyFl3CkKnHh4HwD6R683YXi2iZ9aICYfo
+	 cEPSGBGBg/fVYezZFAlVdBf6co4QV0QG1lsBOgyr5digIS/gPcBNIB9p6OySDSwirON8H
+	 rPRhQ6J0w3jW6PQnwWalqTq97YdRCOzq0LJjKHosfyisnXq1JFyKKp0KddqQ9C8HotQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cdUbTCDV;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=dSt34k0g;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lJaCQXgy;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58D7606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C58D7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377BD606A680
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377BD606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cdUbTCDV
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4efdc8c20so1980207b3.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:32:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796941925; x=1797546725; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mqEsEge8mnN2+c0aOzprFNUQwY8eGOBKHf7wdKoH/gs=;
-        b=cdUbTCDV7b6ErbWbm66aEPDHE45d5eDmyxE3Y0vxJgMggBXVtc5ji6Zs35OjPMBKaP
-         DCQgASfU2SEsxt5q0UopJ8CV9K6pTtSkL0+Sy+KAkCzuDCa0hQZcgxRkoFaq0wxcTf3H
-         kWBCnMyjSBEz7D6q1knJJgNPnrjLZTa3fI3Qq4zqyaCxFRC7L5jdFyoYgFXac18qRDwf
-         6ZngoFCMEwuiWbTu/6L4niyexfCGTZFqAvUQxCP1qCwYng/AxG7vCRZ1pHBP2uBkRGwp
-         P5nIav+6pnsDKkz1lbvy2soJvgO+XfWZv11CihpsBrWDhVKgY8KgSJP/cI+z2A6mhDcD
-         IcNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796941925; x=1797546725;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mqEsEge8mnN2+c0aOzprFNUQwY8eGOBKHf7wdKoH/gs=;
-        b=p3WAEgJ2H8yyCRbhEeiZP6cCtYrUtjbPTAjCl2PDJOmeIZXej4f7x5SMFOqufV8RHN
-         en5AO3LGAifkR5emqkORbhLzO3ytQ2LogYfxyH1ddZnTjErRKbm43BOmaji6bYA7KQOl
-         O5iKi411BXjHggWeR4+Cv5Ofe6yiZbaAY/aZDjvZn96nh6KCtYPAzT20bHEdzQjXxMzK
-         7sfmGywgHtonp50WU0shQL7KPx6TgXjGFR/dcEKPLvJSPMtGhJpFgRfvQ5yI6qwOXJ99
-         Md3T8hcxNmoP1oWPQysSk9b1SP7QkyB6FHYgZ3ytfbjKLxTN3T0NYzV0TUrMybjjWXWm
-         M1xw==
-X-Forwarded-Encrypted: i=1; AL+hErHlYEUMKkfKYiQF8xd2Aq5e8zLv5tDXj2abRZjxl8HGBbVtQvPaJkxBt1pJ/xrbIGToq0iXvKnSb79yqOY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fJMblcR/7lQl5vKgbit1f1gAcVcd7D/u4l3thiiLYUKNHOFkQ
-	Z60Gi6ceC2/KDDZ2HAoHVcFS9TFSPgo/hDsBn8aNVeQNjHmtTp1NyPeJJLwemt79Mo4=
-X-Gm-Gg: AZFdTZc4S6MjsmfgtLz6SzC88zGFahcV5sNFnkFpbU+S0Cd6VRX6parD2+3Z0TAOHB9
-	CQGm/fV9fnbsgdu2J734fJfCBGPG1KxV0rkdd93S4o0D5HBu3YxLgPF7+MbK+9tOLekLpxc7y2r
-	iVY2YeRjfOAH4b3O4hhjo3wH5oyw19CUAJ0P7Asf0rx7wLEr5Y7werlj/mJgq8As6RtwwbuGaU0
-	7H3GoGUA3vYsB6gG5Dbf2BfjPYT2oVmbWLRirJhZh7Ss7vGdvWPKojnbKbkdp7f8yWRQBQTsxWG
-	K9LtZnQfoCD+oec1saPqU69iEeN/wHgRdqrBpd2VlBz1hgigMbeVa3e4mE9xK1xuSmhSBByUVBE
-	O8V6XdDtfa0SC07YqEDNO1jMf8sRcn8oUTJJS5d9bdcG236W2a6/dF8i+RtrC1JHBaw1CCtAS04
-	88gd4q3UHC82bChV1+jAWo9xWzB3jiXWimWsrb5VbocHuWD3aOOjL3wV2M+mGB8Qvu9v6JGJ4AD
-	rgpZM483yr8sJh83cxvAQf+Ivpu4b9yls0bpOSkcLtUxAsQL9SfmhW/ea24YDqfFcPAw/Olkd24
-	m473d763DHeR1hZVYNRIGutarDg2Eyv+F1Bjbt0LILJfFymMv2mEMInBIKQcWwtwmirIGfPKSvM
-	LNV9Uo13gxNe835qBgRjNVJBNaa1P+gFy8Oxs5nAdqx/JByoj933Y8TVPGx1Zw18/5WRWWgd8aY
-	CgFkhuxWHD2fPrO9yxHQk=
-X-Received: by 2002:a05:690c:314:b0:8b0:a4c4:1b16 with SMTP id 00721157ae682-8b75e9bb78cmr5573037b3.1.1796941924690;
-        Thu, 10 Dec 2026 14:32:04 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:83bb:3d9c:7968:6970? ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec1ca10sm2152217b3.44.2026.12.10.14.32.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 14:32:04 -0800 (PST)
-Message-ID: <024dab0144592f221ece89ead7b0f64a665dcba3.camel@dubeyko.com>
-Subject: Re: [PATCH v5 2/2] hfsplus: validate attribute key name length on
- every read path
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
-Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew Morton
-	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 14:32:02 -0800
-In-Reply-To: <f84e8533416f239b734891febcbbe32dccef3268.1796890047.git.kyuwon.cho@skku.edu>
-References: <cover.1796890047.git.kyuwon.cho@skku.edu>
-	 <f84e8533416f239b734891febcbbe32dccef3268.1796890047.git.kyuwon.cho@skku.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
- zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
- ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
- V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
- jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
- dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
- ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
- fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
- p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
- tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
- 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
- ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
- EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
- nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
- p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
- pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
- D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
- VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
- GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
- lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
- Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
- mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
- La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
- jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
- 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
- 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
- sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
- x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
- xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
- D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
- JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=dSt34k0g;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lJaCQXgy
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 89D08EC154C
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:32:36 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Thu, 10 Dec 2026 17:32:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796941956;
+	 x=1797028356; bh=zZU4PMxDOxnmJiyRsBEgd3cffdEK8Xpdil8ai3/ENO8=; b=
+	dSt34k0g5fXtMLx+MdZAzAGiBBew3QOkB77gJLDyNAsIAisO2zQgr/4o4CXzHHwt
+	oj4Fu1qjtz1+Qo5I+oZL2T+m3fybYnAockb08s5ujQA+Xcp404K9kc6NJmcgl5BM
+	HhqQam/govS1AkNPOuX9CC2WJJZvPad4gOWIy7gdKgufWMMP/nDIPmWZItMA5CwL
+	BPIAdGPl9Af+ai7Hr6Ahls99b0Vu0Uridd+zxg/T9JEo6WT4DDzxBplvTdcKr+T2
+	LXEbV9mcpaTCkbMb5kwrUT+3BqtsxBx3hD4nVpM8dbUgDvjW50eUricK8vHYLrse
+	mSDAY9z7jaGAqQ0YF60GRA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796941956; x=
+	1797028356; bh=zZU4PMxDOxnmJiyRsBEgd3cffdEK8Xpdil8ai3/ENO8=; b=l
+	JaCQXgyL1jNceH+R0AZVLFShSRQ754FUYmq52Kx6a2+GYjQ1CF1+43wrm33SHE2w
+	DI5htCid3Ynwg2Zy9veLIKbAEij2qnfEOlTJ1/lCl/IUxs/9LYSopWH1nku1Bti/
+	8JPR9bycP8zD0bM6tUGL8acczlHDdCt589OYa8n5cf6N88haHq8Ku9JV7wPDf+aZ
+	Alubwh5w95x9ygCpbAc9eop5MRtNd9bOFnVjOJQUFxhv8tPNCNZn66tTfa6ee6F5
+	o/fZDgIYYMSuW7P2IKWPeLVnyZ96vu07kjRb3kX0geaxKlUEPNgKaEPkYqoTTe9Z
+	bvKk8hwjcxPzxXkOxjZ7g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796941956; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:XrvuEUZKWWURO/pQqXw8AK3YxylwlJvR4lLXBCODZCShwMd
+	Q3zIkKlU0gngELGXvTnbxuzZ+Yyl4OCwX2+U1ErdMQlOpbSNzQb/tM/VCsQsAmnk
+	LJ0H6+uxTSztlSOHJwsdXV/O6vHSMOYkNo+tDkn/qOyiszoNRPLC8sXtLZEu8nIT
+	pPLfp8buD3vsD5bj0Gj7AsohOk99Ho8kH+hrnDyg+tl0/PbEWIgN3b36wTK5XGaN
+	1gEresFkbtu6EU1O9xRk/JxJ0ierA9pXLRp4LC38Ltva6Myjqa5lVpAzbwviB0SA
+	QnMnqu58/+87tzeI4SZ5xui7DFCjIKgI12EC9Ew==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ebyTfA3Ve6dfvlszskOfx8845fOvQvvYSvr79um6MDQ=:TbNvIEtKFpxbor08SftNulEbcFo46rKYntU123XU4Q0=;
+X-ME-Sender: <xms:hCgbazDjS0JwElWArASlFqLjdE9Kyd9vIO4YLi7YZLd6l-k0wlTi2w>
+    <xme:hCgba6NJXAfve8FP7VT2a-r9ou3KQPjKLB4R19DfRVnh8ec0EntSmO43gnNpjccin
+    rKfwGG2B-f33pc3Oah2F-hf7WMojXAH_3q0xkoPBMqg2ryrbqO3YiE>
+X-ME-Received: <xmr:hCgba8ygbJBL9jmTk_3AYwso8suDKGqpjeSGKlTSDPh1BZ88q9pPWDt7zUyiEQ>
+X-ME-Proxy-Cause: dmFkZTESJvp7csjXZ2XS7QUmkYYBJgyLgAKSmLsjQmJ7f6P1nE49sr/hrTJ2J0ou/QrzQg
+    XSXY+rygDZ2yS57YkEXlncudnkzy6QsUABJ6kH6IHG7dfxWFfI4bctLPFD3iZhukBe16aH
+    7Pr9DXWB9+ZXqqEJW+lnKM64DDby4y0PU/UIIRdG2/NaIpZ5tDVHb2a3/IkFY7sZhWBm7V
+    Top5j06fHbFvdhgb4hhohgT+8ahCLOWIXaRYtSjsYTvuUOpNHp9iEU/H/mL6slqtFztQMr
+    y/PiBYRtu94Z5KdR7Su1i+k3ACz+TQ5U4kg8RFgVvqTkMPXWFakHY+wBqxYAFN0bNwiyiX
+    qqqq3A0WR2bgAV4T6shk40ZJKnb01h1osHE2vXzVKY948oMUOJczNLIH+wFlumB6JTBKZV
+    iSDPcahPtPuqsxji/CfXmPWPtbIWZJYIT8sZKNAwHzlpzZ6FG6VYHhLQWx6mc87JNHbGTy
+    nvURby/2K7WzFylhtRSoLYlspI3EyyhebodrEHSRgp+FjUOxY2TwM2hGHBxvI/QyY3wnp1
+    2AwPtGaPH0G6UYvZXtSDpCloRj36EzCmQdw0pp3IjIH9S8rWLH5+E+jUm/DSHp+9jBWMht
+    zpIOnY02dwYiJRBpgpLzuQOxXW3fam5O9CUlXPVjCVnrn/mGydMwUTB8XDTg
+X-ME-Proxy: <xmx:hCgba6UeFY1XvWmEi-yZZtCMShCpbdImZLYooo7S4oHKorR6GqBABA>
+    <xmx:hCgba-OlfNVD0-HHMeviVKK27lYJolyKb-_Mz_I2Nx-PhUhE28YSfQ>
+    <xmx:hCgba8COyTiEulUc5A3xHhg7-TdWxiiAQ5-srpcBdcHNTmtVW3SiwQ>
+    <xmx:hCgba7cFn_BBOEwWTZhveZAiRtd9Tpwt6o4kV8L9rGk9BPHvS2NTUw>
+    <xmx:hCgba4gPzbFOiDSRnJkReH8tDrHyewFrDGlX6EqwRTxORR78oheWisF0>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 17:32:35 -0500 (EST)
+Date: Thu, 10 Dec 2026 15:32:27 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Josh Hilke <jrhilke@google.com>
+Cc: David Matlack <dmatlack@google.com>, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Sean Christopherson <seanjc@google.com>,
+ Vipin Sharma <vipinsh@google.com>, alex@shazbot.org
+Subject: Re: [PATCH v11 0/2] vfio: selftests: Find supported devices for
+ testing
+Message-ID: <20261210153227.18ec8541@shazbot.org>
+In-Reply-To: <20261203230106.32033-1-jrhilke@google.com>
+References: <20261203230106.32033-1-jrhilke@google.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,450 +127,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-12-10 at 17:08 +0900, Kyuwon Cho wrote:
-> Attribute keys carry an outer key length and an embedded Unicode name
-> length. hfsplus_attr_bin_cmp_key() trusts the embedded length, so an
-> inconsistent key can make it read beyond the key buffer.
->=20
-> Have hfs_brec_keylen() check a key by the tree it belongs to: an
-> attribute key must fit in its record and have exactly the size its
-> name
-> length gives; catalog and extents keys keep the existing checks.
-> Build
-> hfs_bnode_read_key() on hfs_brec_keylen(), pass it the record index
-> and
-> make it return -EIO for an invalid key. Return that error from
-> hfs_brec_insert() and hfs_brec_update_parent(), releasing the nodes
-> they hold, so that an invalid key is not turned into a B-tree update
-> with a zeroed key.
->=20
-> hfs_brec_insert() reads the old first key of a node only to find the
-> node's entry in its parent. Do that only for a node that has a
-> parent:
-> the root has no parent entry, and after the first insert into an
-> empty
-> tree there is no old first key to read.
->=20
-> Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by
-> records in attributes tree")
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> =C2=A0fs/hfsplus/bnode.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 30 ++++---=
--
-> =C2=A0fs/hfsplus/brec.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 163 +++++++=
-+++++++++++++++++++++++--------
-> --
-> =C2=A0fs/hfsplus/hfsplus_fs.h |=C2=A0=C2=A0 4 +-
-> =C2=A03 files changed, 138 insertions(+), 59 deletions(-)
->=20
-> diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
-> index d91714e97b9b..21e0a5720410 100644
-> --- a/fs/hfsplus/bnode.c
-> +++ b/fs/hfsplus/bnode.c
-> @@ -71,27 +71,25 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32
-> off)
-> =C2=A0	return data;
-> =C2=A0}
-> =C2=A0
-> -void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-> -			u32 key_capacity)
-> +int hfs_bnode_read_key(struct hfs_bnode *node, void *key, u16 rec,
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u32 key_capacity)
-> =C2=A0{
-> -	struct hfs_btree *tree;
-> -	u32 key_len;
-> +	u16 key_len, off;
-> =C2=A0
-> -	tree =3D node->tree;
-> -	if (node->type =3D=3D HFS_NODE_LEAF ||
-> -	=C2=A0=C2=A0=C2=A0 tree->attributes & HFS_TREE_VARIDXKEYS ||
-> -	=C2=A0=C2=A0=C2=A0 node->tree->cnid =3D=3D HFSPLUS_ATTR_CNID)
-> -		key_len =3D hfs_bnode_read_u16(node, off) + 2;
-> -	else
-> -		key_len =3D tree->max_key_len + 2;
-> -
-> -	if (key_len > key_capacity || key_len < 1) {
-> -		memset(key, 0, key_capacity);
-> -		pr_err("hfsplus: Invalid key length: %u\n",
-> key_len);
-> -		return;
-> +	key_len =3D hfs_brec_keylen(node, rec);
-> +	if (hfs_brec_len_invalid(node, key_len)) {
-> +		pr_err("invalid key in node %u record %u\n", node-
-> >this, rec);
-> +		return -EIO;
-> +	}
-> +	if (key_len > key_capacity) {
-> +		pr_err("key length %u exceeds key buffer size %u\n",
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 key_len, key_capacity);
-> +		return -EIO;
-> =C2=A0	}
-> =C2=A0
-> +	hfs_brec_lenoff(node, rec, &off);
-> =C2=A0	hfs_bnode_read(node, key, off, key_len);
-> +	return 0;
-> =C2=A0}
+On Thu,  3 Dec 2026 23:01:04 +0000
+Josh Hilke <jrhilke@google.com> wrote:
 
-This makes hfs_bnode_read_key() a bit stricter for the catalog and
-extents trees too. A leaf key longer than tree->max_key_len + 2 was
-accepted before (only key_capacity was checked) and is rejected now. I
-think that is correct, and nothing in my tests triggered it. But the
-commit message says that "catalog and extents keys keep the existing
-checks", which is true for hfs_brec_keylen() and not quite for
-hfs_bnode_read_key(). Could you mention this in the commit message?
+> One last patchset to address a nit from David about verbiage. See
+> changelog for details. Thanks Sean and David for the reviews!
+> 
+> Changelog
+> 
+> v10 -> v11:
+> - Print "No usable devices found (run without -q for details)" when -q
+>   is passed without -a and no usable devices exist, instead of
+>   "No devices with a VFIO selftest driver found.".
+> 
+> v9 -> v10:
+> - Add patch 1 to require -f in setup.sh before unbinding a device bound
+>   to a driver other than vfio-pci, and add -h.
+> - Print the current kernel driver binding via lib.sh get_driver() on
+>   each device line in list_supported_devices.sh.
+> - Print "No devices with a VFIO selftest driver found." to stderr and
+>   exit non-zero when no devices are printed, including under -q.
+> - Add -h to list_supported_devices.sh to print usage and exit 0.
+> - Use disable_denylist=Y in print_denylist_note() to match
+>   is_denylist_enforced() and vfio-selftests.rst.
+> - Add "Keep in sync with" comments on DEVICES and DENYLIST.
+> - Refactor list_supported_devices.sh main() into format_device_line(),
+>   scan_devices(), and print_devices().
+> - Document setup.sh -f and list_supported_devices.sh in
+>   Documentation/driver-api/vfio-selftests.rst.
+> 
+> v10: https://lore.kernel.org/kvm/20261201170849.296378-1-jrhilke@google.com/
+> v9: https://lore.kernel.org/kvm/20261120012553.3745742-1-jrhilke@google.com/
+> v8: https://lore.kernel.org/kvm/20261118064309.219592-1-jrhilke@google.com/
+> v7: https://lore.kernel.org/kvm/20261106051726.3964374-1-jrhilke@google.com/
+> v6: https://lore.kernel.org/kvm/20260602222941.3133236-1-jrhilke@google.com/
+> v5: https://lore.kernel.org/kvm/20260602185615.3025904-1-jrhilke@google.com/
+> 
+> Josh Hilke (2):
+>   vfio: selftests: Require -f in setup.sh to unbind a bound device
+>   vfio: selftests: Find devices that have VFIO selftest drivers
+> 
+>  Documentation/driver-api/vfio-selftests.rst   |  25 +-
+>  tools/testing/selftests/vfio/Makefile         |   1 +
+>  .../vfio/scripts/list_supported_devices.sh    | 310 ++++++++++++++++++
+>  tools/testing/selftests/vfio/scripts/setup.sh |  41 ++-
+>  4 files changed, 367 insertions(+), 10 deletions(-)
+>  create mode 100755 tools/testing/selftests/vfio/scripts/list_supported_devices.sh
+> 
+> 
+> base-commit: 076d7e989cb69f6ded7d60f2a080eb909930061b
 
-> =C2=A0
-> =C2=A0void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u3=
-2
-> len)
-> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-> index a6d890a6399e..226bcb4677d2 100644
-> --- a/fs/hfsplus/brec.c
-> +++ b/fs/hfsplus/brec.c
-> @@ -18,6 +18,65 @@ static struct hfs_bnode *hfs_bnode_split(struct
-> hfs_find_data *fd);
-> =C2=A0static int hfs_brec_update_parent(struct hfs_find_data *fd);
-> =C2=A0static int hfs_btree_inc_height(struct hfs_btree *);
-> =C2=A0
-> +/*
-> + * Size of an attribute key, including its key_len field, whose name
-> is
-> + * name_len characters long
-> + */
-> +static u16 hfsplus_attr_key_size(u16 name_len)
-> +{
-> +	return offsetof(struct hfsplus_attr_key, key_name.unicode) +
-> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 name_len * sizeof(hfsplus_unichr);
-> +}
-> +
-> +static u16 hfsplus_attr_keylen(struct hfs_bnode *node, u16 rec, u16
-> off,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u16 rec_len)
-> +{
-> +	u16 key_len, name_len;
-> +
-> +	if (rec_len < hfsplus_attr_key_size(0)) {
-> +		pr_err("attribute record length %u too short in node
-> %u record %u\n",
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 rec_len, node->this, rec);
-> +		return U16_MAX;
-> +	}
-> +
-> +	key_len =3D hfs_bnode_read_u16(node, off) + 2;
+Applied to vfio next branch for v7.5.  Thanks,
 
-It's hard to follow of this adding of hardcoded value. I would like to
-rework it everywhere in HFS/HFS+ code. Could we rework it?=20
-
-> +	if (key_len > rec_len) {
-> +		pr_err("attribute key length %u exceeds record
-> length %u in node %u record %u\n",
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 key_len, rec_len, node->this, rec=
-);
-> +		return U16_MAX;
-> +	}
-> +
-> +	name_len =3D hfs_bnode_read_u16(node, off +
-> +			offsetof(struct hfsplus_attr_key,
-> key_name.length));
-> +	if (name_len > HFSPLUS_ATTR_MAX_STRLEN ||
-> +	=C2=A0=C2=A0=C2=A0 key_len !=3D hfsplus_attr_key_size(name_len)) {
-> +		pr_err("attribute name length %u does not match key
-> length %u in node %u record %u\n",
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 name_len, key_len, node->this, re=
-c);
-> +		return U16_MAX;
-> +	}
-> +
-> +	return key_len;
-> +}
-> +
-> +/* Catalog and extents keys */
-> +static u16 hfs_brec_default_keylen(struct hfs_bnode *node, u16 off)
-> +{
-> +	struct hfs_btree *tree =3D node->tree;
-> +	u16 key_len;
-> +
-> +	if (node->type =3D=3D HFS_NODE_INDEX &&
-> +	=C2=A0=C2=A0=C2=A0 !(tree->attributes & HFS_TREE_VARIDXKEYS))
-> +		return tree->max_key_len + 2;
-
-The goal of key_capacity was exactly to remove tree->max_key_len + 2.
-Could we rework it?
-
-> +
-> +	key_len =3D hfs_bnode_read_u16(node, off) + 2;
-
-Ditto.
-
-> +	if (key_len > tree->max_key_len + 2) {
-
-Ditto.
-
-> +		pr_err("keylen %d too large\n", key_len);
-> +		return U16_MAX;
-> +	}
-> +
-> +	return key_len;
-> +}
-> +
-> =C2=A0/* Get the length and offset of the given record in the given node
-> */
-> =C2=A0u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off)
-> =C2=A0{
-> @@ -44,30 +103,21 @@ u16 hfs_brec_lenoff(struct hfs_bnode *node, u16
-> rec, u16 *off)
-> =C2=A0/* Get the length of the key from a keyed record */
-> =C2=A0u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
-> =C2=A0{
-> -	u16 retval, recoff, len;
-> +	u16 len, off;
-> =C2=A0
-> =C2=A0	if (node->type !=3D HFS_NODE_INDEX && node->type !=3D
-> HFS_NODE_LEAF)
-> =C2=A0		return 0;
-> -	if (hfs_brec_record_invalid(node, rec))
-> +
-> +	len =3D hfs_brec_lenoff(node, rec, &off);
-> +	if (hfs_brec_len_invalid(node, len))
-> =C2=A0		return U16_MAX;
-> =C2=A0
-> -	if ((node->type =3D=3D HFS_NODE_INDEX) &&
-> -	=C2=A0=C2=A0 !(node->tree->attributes & HFS_TREE_VARIDXKEYS) &&
-> -	=C2=A0=C2=A0 (node->tree->cnid !=3D HFSPLUS_ATTR_CNID)) {
-> -		retval =3D node->tree->max_key_len + 2;
-> -	} else {
-> -		len =3D hfs_brec_lenoff(node, rec, &recoff);
-> -		if (hfs_brec_len_invalid(node, len))
-> -			return len;
-> -
-> -		retval =3D hfs_bnode_read_u16(node, recoff) + 2;
-> -		if (retval > node->tree->max_key_len + 2) {
-> -			pr_err("keylen %d too large\n",
-> -				retval);
-> -			retval =3D U16_MAX;
-> -		}
-> +	switch (node->tree->cnid) {
-> +	case HFSPLUS_ATTR_CNID:
-> +		return hfsplus_attr_keylen(node, rec, off, len);
-> +	default:
-> +		return hfs_brec_default_keylen(node, off);
-> =C2=A0	}
-> -	return retval;
-> =C2=A0}
-> =C2=A0
-> =C2=A0int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32
-> entry_len)
-> @@ -78,6 +128,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void
-> *entry, u32 entry_len)
-> =C2=A0	int data_off, end_off;
-> =C2=A0	int idx_rec_off, data_rec_off, end_rec_off;
-> =C2=A0	__be32 cnid;
-> +	int res;
-> =C2=A0
-> =C2=A0	tree =3D fd->tree;
-> =C2=A0	if (!fd->bnode) {
-> @@ -147,10 +198,14 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0	 * update parent key if we inserted a key
-> =C2=A0	 * at the start of the node and it is not the new node
-> =C2=A0	 */
-> -	if (!rec && new_node !=3D node) {
-> -		hfs_bnode_read_key(node, fd->search_key, data_off +
-> size,
-> -				=C2=A0=C2=A0 fd->key_capacity);
-> -		hfs_brec_update_parent(fd);
-> +	if (!rec && new_node !=3D node && node->parent) {
-> +		res =3D hfs_bnode_read_key(node, fd->search_key, 1,
-
-Why do we provide 1 here? Let's introduce a named constant or any
-variable that will make this more clear.
-
-> +					 fd->key_capacity);
-> +		if (res)
-> +			goto out_put_new;
-> +		res =3D hfs_brec_update_parent(fd);
-> +		if (res)
-> +			goto out_put_new;
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	if (new_node) {
-> @@ -162,8 +217,8 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0		}
-> =C2=A0		parent =3D hfs_bnode_find(tree, new_node->parent);
-> =C2=A0		if (IS_ERR(parent)) {
-> -			hfs_bnode_put(new_node);
-> -			return PTR_ERR(parent);
-> +			res =3D PTR_ERR(parent);
-> +			goto out_put_new;
-> =C2=A0		}
-> =C2=A0		hfs_bnode_put(fd->bnode);
-> =C2=A0		fd->bnode =3D parent;
-> @@ -174,8 +229,10 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0		entry_len =3D sizeof(cnid);
-> =C2=A0
-> =C2=A0		/* get index key */
-> -		hfs_bnode_read_key(new_node, fd->search_key,
-> -				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
-> >key_capacity);
-> +		res =3D hfs_bnode_read_key(new_node, fd->search_key,
-> 0,
-
-Ditto. Let's make this 0 more clear.
-
-> +					 fd->key_capacity);
-> +		if (res)
-> +			goto out_put_new;
-> =C2=A0		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
-
-This is older than your patch, but it matters more now. With this
-patch, __hfs_brec_find() returns -EINVAL when it meets an invalid
-attribute key in the parent. Its result is not checked here or in
-hfs_brec_update_parent() below. On -EINVAL, fd->record stays -1, so
-the following insert puts the new index record at record 0 of the
-parent, which breaks the key order. Could you check the result, the
-same way hfs_brec_update_parent() does at its beginning
-(res && res !=3D -ENOENT), in both places?
-
-> =C2=A0
-> =C2=A0		hfs_bnode_put(new_node);
-> @@ -193,6 +250,10 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	return 0;
-> +
-> +out_put_new:
-> +	hfs_bnode_put(new_node);
-> +	return res;
-> =C2=A0}
-> =C2=A0
-> =C2=A0int hfs_brec_remove(struct hfs_find_data *fd)
-> @@ -404,13 +465,17 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0
-> =C2=A0again:
-> =C2=A0	parent =3D hfs_bnode_find(tree, node->parent);
-> -	if (IS_ERR(parent))
-> -		return PTR_ERR(parent);
-> +	if (IS_ERR(parent)) {
-> +		res =3D PTR_ERR(parent);
-> +		goto out_err;
-> +	}
-> =C2=A0	res =3D __hfs_brec_find(parent, fd, hfs_find_rec_by_key);
-> =C2=A0	if (res && res !=3D -ENOENT)
-> -		return res;
-> -	if (fd->record < 0)
-> -		return -ENOENT;
-> +		goto out_put_parent;
-> +	if (fd->record < 0) {
-> +		res =3D -ENOENT;
-> +		goto out_put_parent;
-> +	}
-> =C2=A0	hfs_bnode_dump(parent);
-> =C2=A0	rec =3D fd->record;
-> =C2=A0
-> @@ -436,8 +501,10 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0			hfs_dbg("splitting index node\n");
-> =C2=A0			fd->bnode =3D parent;
-> =C2=A0			new_node =3D hfs_bnode_split(fd);
-> -			if (IS_ERR(new_node))
-> -				return PTR_ERR(new_node);
-> +			if (IS_ERR(new_node)) {
-> +				res =3D PTR_ERR(new_node);
-> +				goto out_put_parent;
-> +			}
-> =C2=A0			parent =3D fd->bnode;
-> =C2=A0			rec =3D fd->record;
-> =C2=A0			rec_off =3D tree->node_size - (rec + 2) * 2;
-> @@ -476,16 +543,19 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0		if (IS_ERR(fd->bnode)) {
-> =C2=A0			res =3D PTR_ERR(fd->bnode);
-> =C2=A0			hfs_bnode_put(new_node);
-> -			fd->bnode =3D node;
-> -			return res;
-> +			goto out_err;
-> =C2=A0		}
-> =C2=A0		/* create index key and entry */
-> -		hfs_bnode_read_key(new_node, fd->search_key,
-> -				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
-> >key_capacity);
-> +		res =3D hfs_bnode_read_key(new_node, fd->search_key,
-> 0,
-> +					 fd->key_capacity);
-> +		if (res)
-> +			goto out_put_new;
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> =C2=A0
-> =C2=A0		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
-
-Same here (see my comment on hfs_brec_insert() above).
-
-Thanks,
-Slava.
-
-> -		hfs_brec_insert(fd, &cnid, sizeof(cnid));
-> +		res =3D hfs_brec_insert(fd, &cnid, sizeof(cnid));
-> +		if (res)
-> +			goto out_put_new;
-> =C2=A0		hfs_bnode_put(fd->bnode);
-> =C2=A0		hfs_bnode_put(new_node);
-> =C2=A0
-> @@ -493,9 +563,10 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0			if (new_node =3D=3D node)
-> =C2=A0				goto out;
-> =C2=A0			/* restore search_key */
-> -			hfs_bnode_read_key(node, fd->search_key,
-> -					=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF,
-> -					=C2=A0=C2=A0 fd->key_capacity);
-> +			res =3D hfs_bnode_read_key(node, fd-
-> >search_key, 0,
-> +						 fd->key_capacity);
-> +			if (res)
-> +				goto out_err;
-> =C2=A0		}
-> =C2=A0		new_node =3D NULL;
-> =C2=A0	}
-> @@ -505,6 +576,16 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0out:
-> =C2=A0	fd->bnode =3D node;
-> =C2=A0	return 0;
-> +
-> +out_put_new:
-> +	hfs_bnode_put(fd->bnode);
-> +	hfs_bnode_put(new_node);
-> +	goto out_err;
-> +out_put_parent:
-> +	hfs_bnode_put(parent);
-> +out_err:
-> +	fd->bnode =3D node;
-> +	return res;
-> =C2=A0}
-> =C2=A0
-> =C2=A0static int hfs_btree_inc_height(struct hfs_btree *tree)
-> diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-> index 43062f056f8c..8beaef1e7025 100644
-> --- a/fs/hfsplus/hfsplus_fs.h
-> +++ b/fs/hfsplus/hfsplus_fs.h
-> @@ -405,8 +405,8 @@ void hfs_bmap_free(struct hfs_bnode *node);
-> =C2=A0void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32 off, u32
-> len);
-> =C2=A0u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
-> =C2=A0u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
-> -void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-> -			u32 key_capacity);
-> +int hfs_bnode_read_key(struct hfs_bnode *node, void *key, u16 rec,
-> +		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u32 key_capacity);
-> =C2=A0void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u3=
-2
-> len);
-> =C2=A0void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data)=
-;
-> =C2=A0void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len);
+Alex
