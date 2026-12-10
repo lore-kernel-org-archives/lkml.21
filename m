@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935980;
-	b=kTyTOAQOX5p6rK5sW0eCVhrFTE49J9QVDb4KK8AUNt26tgTgNlAmrpfBWbId0Ifh2ict
-	 hUI07xORGmo52mCf7i1FKqvltXdv2LnyeUtVfCVJCyDW8H9Lh6nDcO0vG7dkKeLOnp4h2
-	 1J8anCDDFcqaS59cirIYP86IHCJGPDcjmG67gGU95y9iQJ28/Yatdel4MlsiCvb7ezaOB
-	 IhiDOvak64rr2UOSGRgw0n/b7O/oHP4EjRlkN6HznH7Ty2N8cdPS2vxIUaCpwXACxcEY2
-	 vJhvIXhdju+0gT8Bxw0kfJ5y9MLA9MrtKxwJFlp21b4zR65NhZsEPQrUnOP9hDHUpxQ==
+	t=1796935985;
+	b=ADWjW/thI/TtkUa39bH3kU9E3Iy2XcXdRax3pv6ibFNv/jB5DhMremeO2iE/5VN8EXhg
+	 lsnIUx+vbNgj7Hgyq7LRfhZuppygYR84h0X0s5eRhNzd5VOszcFDvMKg7Kjs/attzOwnC
+	 nk0k3ttZghsbYYzjBmHCnB4w5oGan9GnUahL7cKzi9lClMpkEkJgQhz7+W7D/EDtWZL2w
+	 xzS2vHFH9sm9lPdoh0v/Rb3yVd05X9ZkY2xTk6Y0weSwG8bjz+rbdg5oaWshBci+990fx
+	 8nNccAce7Di395Mx+Pht2UDGlCSrBN5ML91VEOCghCCiF2zon6cgBZJketcB/SeC7Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935980;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ErWvb3/VCrBSrQXEIdnBkadzV0wB43wp+APy4wK0QOo=;
-	b=s2PploVJ5ocXoLCBzVnJyHIySLgPkQutP8zFBJ/KfA1Mj0Sv85+/WtzABJx8DasCuf7+
-	 DBMmFqQ/YOHvrG1ruDI0G3CNM+l+mYRwvKaD4+PkYSF/zBhyeNxmooWaQGeaQbZDVR2cC
-	 PqBWps4s6IhtYYaQyfv+7pXGfVaCd4U2nqmjUjLHv9eQJbmxjoTDZETYSr5Tj8Tnqp31J
-	 4OObbKe4xWYbf3qfbHO+K7/Nh/PUBnKufWavfqslUXiO78ZnCp8Z/TIJZ+uerhu6+dfix
-	 Hperrm3KGIflM0FH16VzSmhdp46xS5GBDYq8rIAmKsVEb0qV53hYRzYhAZw5fnrBrEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935985;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=wAbKFFY0aRFjxprmPNUBn32OTwc2wjivtHLsCOibTsI=;
+	b=iRtYGtSoBcXWvKlNzP+E5XYPo5Sz8I4hSvL99J78sfJlCgoSNod9tImUw/dpXWz06qBO
+	 N0neJ5ODclG3XOTos1MT6JvkeKINx8V6MBoZVB7y7yDWOY0He8VI/96NFZJpp4UxRST2g
+	 oGEpzH3MpMgfY9eg8xMizb26uLzm0F3/7h8MONS0a0A9awBFWrpvGqUUTyqJgcn4KP6e6
+	 207fPfC14SBcTDA2y4m9/aI86xDZ+LpYc7lD+9jCqhVbABhbzHXgN/KGyrPLC/wT7aq2m
+	 1BJhoiwMzawcTaUrncCzMKBCKI3h8uZsYmpNqg5rosR4wCTv3tSGLYqJ/wwP+9wF24A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=WUQL+VLQ;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=pass header.from=yoxcu.de;
+	spf=pass smtp.mailfrom=yoxcu.de;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=wnQ+gmyZ;
+	arc=none smtp.remote-ip=194.36.144.171
+Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44034606A31A;
-	Thu, 10 Dec 2026 20:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44034606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9A0606A31A;
+	Thu, 10 Dec 2026 20:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D9A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=WUQL+VLQ
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id CBB5240E01D2;
-	Thu, 10 Dec 2026 20:52:57 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id FAMSqmWZU2tO; Thu, 10 Dec 2026 20:52:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796935974; bh=ErWvb3/VCrBSrQXEIdnBkadzV0wB43wp+APy4wK0QOo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WUQL+VLQN8fT8zOt8I3w5YvpxlZ7TFA8V4B7L+deuYQClhq5uUfVsTYW+n9k6g+Ve
-	 SWtLQ9GrGtwgvhkuJgFYfJA1bKpes5nDefvjktcQ/6D9RNwsurogojXaObKJd99L8C
-	 K4T8gQCKgBeRhGkP8NjI9YMoeyrqXzvqhmB7XJGR0tA4Xu5IUlZeQayaTlA7JgrfaT
-	 ywaa3X//jbm071yI955+ff+HIPmCafd3GMGKydsVdUmVgQEx+MM0ENKyy76gm+BiPI
-	 TFgkaPTlm6fvtKkV8D7wc6Fd14xA8M4BooSIFWt9t5vPey2RrnwLi0X5PktWbOAcyK
-	 o5U9f55KlGFFosbjEjUADxtr9A0nohsbL7AME8Xmi0UYPKrB1lzEbMoPTN4b8xBZR1
-	 RCkDDwYFqzaKt+jJoGlkq4Lit+hy5H+hZU96I6/Dmb3N4PjZkdCKBh8u5gYwqjqjRv
-	 i2wS0B9UEG2gNevNTvellTvIBkY/67ei6q0x18KpfI90f+3UoclQF2KkinClZYZGWb
-	 O9eI54YJxUtCFe61LWohXERsvYQsWWntVtLIdm0e7Tl3EDPM1uaojQfsHT628RTK74
-	 Aig1rsIvsTxH/pPPkSDvAr/3PmB2TTEYTu2ZnK4CVJGrWEY5oIAwf+s6Z/pL1hCwkQ
-	 +fRFTQif9hNBm8k9MNfhLzRg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id D232940E0222;
-	Thu, 10 Dec 2026 20:52:31 +0000 (UTC)
-Date: Thu, 10 Dec 2026 12:52:28 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Saurabh Sengar <ssengar@linux.microsoft.com>
-Cc: Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
-	ssengar@microsoft.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=wnQ+gmyZ
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CF2641D87B39;
+	Thu, 10 Dec 2026 21:53:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
+	t=1796935982; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=wAbKFFY0aRFjxprmPNUBn32OTwc2wjivtHLsCOibTsI=;
+	b=wnQ+gmyZPMGOvkBJhfwQj4Kqq93oF6tsnWRzyhqr7QbkWcaJxG466pTIPQZ9NQHyk9T8i6
+	DuTaCbAXzcBT57SODMp2ihGVX9LrY51kSZDIsyVbgzrMHaZO74UbLQtsRaZ8DYZUdh6Hpw
+	TDPa7fp49F83+OBEfKtMsCYbC23jAVyH/zwkfkIoW318CF/w34AqthVlwz5nofcIRrK3dm
+	Y1bgGqLgqFZXpBVNS12QGmDS573zMHGDvRgaEHlYf+fvTsmw9jOtcKbX6Zj9dDa7UkCKOg
+	bI+C/9/HNe30I1vZmTZ3JBDcQs81RMfb/w3kfn30RBMd+C7AAYOnht9+2Fx08A==
+From: Michael Auer <mick@yoxcu.de>
+To: Jeff Johnson <jjohnson@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Shunsuke Nagashima <shunsuke@nagashi.ma>,
+	linux-wireless@vger.kernel.org,
+	ath10k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Michael Auer <mick@yoxcu.de>
+Subject: [PATCH ath-next 0/2] wifi: ath10k: WCN3990 station disconnect fixes
+Date: Thu, 10 Dec 2026 21:52:49 +0100
+Message-ID: <20261210205251.1753951-1-mick@yoxcu.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,20 +64,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 10, 2026 at 08:38:07AM -0800, Saurabh Sengar wrote:
-> With this change the library initcalls take less than 2ms, and all
-> initcalls are done 263ms earlier.
+On WCN3990, every station disconnect stalls for 3 s on the key
+removal, and afterwards the WLAN firmware keeps the modem awake until
+the next association. On a OnePlus 6 the phone then draws 100-270 mA
+in suspend instead of about 20 mA.
 
-So let's hack in a weird cpu_feature initcall which probably doesn't even make
-any sense outside of x86 just to shave off some msecs for our use case. This
-looks like a patch you should keep in your trees.
+The series applies on top of Shunsuke Nagashima's "wifi: ath10k:
+WCN3990 station fixes for failed connections" v2 [1]. Patch 2 extends
+his patch 2 (VDEV_DOWN after VDEV_STOP for a station vdev that never
+came up) to every station vdev, so it replaces his was_up flag.
 
+Patch 1 completes the key installation on the WMI-TLV event, so the
+key removal no longer times out. Patch 2 brings a station vdev down
+after the stop instead of before it, as Qualcomm's own driver does.
+
+Tested on a OnePlus 6 (sdm845, firmware WLAN.HL.2.0.c8-00050) with [1]
+and this series backported to an sdm845-mainline 7.1-rc1 based kernel:
+normal disconnects take the vdev down once after the stop, without the
+key removal timeout. Aborted connection attempts still get the down from
+[1], Wi-Fi reconnects normally and the firmware did not crash. 20
+minutes of suspend after a disconnect: modem asleep 81 %, 18-20 mA. The
+same WMI command order has been in daily use on this phone since
+October. On ath-next the series was build tested (W=1, arm64 and
+x86_64). I could not test other chips.
+
+Tool use: the analysis, the code and the commit messages were
+written with an LLM coding assistant (Claude Code). I reviewed all
+of it and tested it on my phone as described above.
+
+[1] https://lore.kernel.org/linux-wireless/20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma/
+
+Michael Auer (2):
+  wifi: ath10k: wmi-tlv: complete key installation on the WMI event
+  wifi: ath10k: stop a station vdev before taking it down
+
+ drivers/net/wireless/ath/ath10k/core.h    |  2 --
+ drivers/net/wireless/ath/ath10k/mac.c     | 35 +++++++++--------------
+ drivers/net/wireless/ath/ath10k/wmi-tlv.c |  1 +
+ 3 files changed, 15 insertions(+), 23 deletions(-)
+
+
+base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
+prerequisite-patch-id: 4dfd342fc7ee55af8144dc34edc276ef8a683b1f
+prerequisite-patch-id: 5ff7af6db7261bc57a77ad1de5498360d0e6acef
 -- 
-Regards/Gruss,
-    Boris.
+2.43.0
 
-https://people.kernel.org/tglx/notes-about-netiquette
