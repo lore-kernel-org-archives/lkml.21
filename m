@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796914878;
-	b=4AiH32522AUAuRG/lInrzwUEMWEO9ZEZEelJupWNRRvG0Ata9xXiPdUZS4f2L0hMQqmT
-	 dFLVuw+Gc7e94jB1Rd3hUazhADL9LjvTzlNYk90RSi1GYVdfwGEhNp/Pmf4JFOV5rSeR8
-	 sUDHO17oZjOEJ4RDsiULeN+CwrOy3y5dpe/qDXHMk2s3OA8ovwEdN6aHE8286qSH6ZxaC
-	 09utCada4AdGhVUbTc6eYQJYcSL0BULDTS28WdVnSbvNPNEPHDIYpk2tbDM6yRfDWjvqs
-	 8No6/2Qvld/tFj+SzvweM1C7/spee+Bi2/tKiFV98H4lCwKPaaf8/CbgutvcjJLVAwA==
+	b=v4vUQf20pPjJHFCb0Ihktrj6YkoKe6qX52EytUBfIEgwu/Tu2yLfjGsRF+uNUzcdE9GS
+	 SExd/vSd7wPSPRuD/qWxDvyjCvImVqIh9QIsRIp2uPi2R7t3DeFGZPYeEg4zdRf5sMUBG
+	 uV4ZsoDUCwB+HiVptb4QucBK18MSIY9krNVM8sVj9h7kiSBz1vYcv/QuIXntLY9B2uX/t
+	 pra/giOJRuf+VbWpXip4aNPmuwPK1afXLCh+NolnYx4YtXhAbLRNL/+Nq8jeoCcTv3sfo
+	 WKhG4ZOoH87FQkeacI8/I41pi57qXh0+vn3+c0fLV/iSWfC/AU+Efn5eNfXMQkLaEvw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796914878;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=43fqm5zJVYHh3s6dCsR6QllzEmUrM9ZPPs7IIhW6CtE=;
-	b=cTKF+42qAUod2YzSx6ht4TYqN468eIi+ZNDZwKsMCXVK1R5OQfFPMmstWIbfKI2RFXzn
-	 7pZAx9QrPYXkdT9jumm/VVTTZQepaXRi4ZFCder4OEJotbOjxDtqau6gwUi7T31KyBv+4
-	 ai77W7OV4Hxlx+KyR/j33FVVkxoJtQNOvPHupSgEqxzVEjtV8GjfkjFakV/gppgYy2f74
-	 4tl8Tkf2abuUTEf6g/sTILkL7ZloFFSA3vuBlAKXkGNjIDCC690N2bAObTMypzOxjrzSG
-	 b1cIkWZXdYTWC9O5wA44iWSR9iNzOo2LbUfD7Q9XZuckJoYfr02tmV9ngKNp4BQAmww==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LW5OIb8VthWpnEcNJKN/M2bRZAsSNGKb74DLV+atibI=;
+	b=jqJlKJjv581BhpTZ3lzxaTz7TbocSI/ovtD2rdIwNf+bU+ixP0pqO8ukD0YaRLXoz4sk
+	 vqr7BkR1mffnounoprXNUZUWAnw02hv1L7fXWx87GsVcrg8JgDuan0bGMA4KQ5txaNj3x
+	 bqnZjkgFexKYGs2SLbcpE56MLy9tKrmKgCClaCc6BvvZU7r467WqR3hs3u7nK1RjmYjKS
+	 COJqtzWehtQzPyYR7syzYik4RJylEkVXJiSe5TQtBdrrBx1rwBDI1q+C7cw2nR0nbtxTl
+	 xa5PR2IQBpphlfvcpIkGTW00CKj/rWlslZy6P2TuDMYNv/gnxqty25Sm5tp7ep/s6rA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGamb7jw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaerUCoJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCD606A31D;
-	Thu, 10 Dec 2026 15:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C807606A69F;
+	Thu, 10 Dec 2026 15:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGamb7jw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaerUCoJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796914877;
-	b=N39cZtW1JdZ9GYdNCr3ycbyJQOX3DMvXnwpKNyFE9NUOPvooNc8ApAcQWpXmflIYxzKR
-	 KFGfDqGQBZiVPuDAFqKgoA0xuYmGs5EM1RZIWwMibTNK3mEna5xfO8154kW5igZWlTp6R
-	 PXPn/hMaDcSCrZxyaI67WtZP85vnuNw748xEyyF8PEAbIWPuujPWC3yTicSPFS4lrFcjt
-	 jE2YpxFoor5YCrzbqdlvdjDjVoj5I9B4+6ahj2BAfG/u9nDzsf9K9+UyElZFSOke1KORv
-	 qZ9NJVKL/UHbKbFQgMpyu1oQgYBXtJ3kbo9gg+z4vYTO8QXMcdgET3NjvNamAOHl2Ig==
+	t=1796914878;
+	b=JgvF5saSYbwVvKABgCCQO7+EXreneUfduwBpaF5EFkeaLybPiHon7OTEWiuBm6tuETwR
+	 n+44zHc7CwTUE63aXW9PghO00aoWTxVlQus6KlXDaRjpNE0/Hlp/F6XETqDyC+492A2+n
+	 3qUzgqWruooKtxhzFCera5aGVcZIsLYaOhCSAJyoNOQxMSiddTmXPp6fRgiGyjbgVPH56
+	 jfHwIsDAR5O7c1YZOOemg+7Vq1/YMAGePweR3lQX++8KDKeyxKz/qMhl5M7KHFrd+Faxi
+	 mSe4POIzYJO2/ao04DG1i2iC18sAgyxzRPxlcjjCoZlSBwznSce+p8+HlnxOUkAjVAg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796914877;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1796914878;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=43fqm5zJVYHh3s6dCsR6QllzEmUrM9ZPPs7IIhW6CtE=;
-	b=Q1rc/GaF0zS2y1MBp9QzH/cepCzeHVO8wUVLnlqGwhn+NYEX7MCU5/45/vBezLLde2Yw
-	 1HCYtSrvNUsV5ealQiD2ySDRCcymYIT3GZVrwI4u8/WF5BtW/68fgVJj/UIkTY80PVz8z
-	 750MvLTPw9wxqycLIwxAEP/EEBPIESjhE3QDdEOWg8yRv1gCuaaeAD4HFWP3yTbXrGo/J
-	 fQ1/kW8oct1/bLFEl++SRlnucEHQ4fACCENzPRUD+vQ2qH2HoCunysU5zTtgP49MN+XFc
-	 MdGji9pmQ8DA4VPhd84llrXjl5C+JoIwh+9dMTsTs81KTn1yxwvMcGn6me0wlFOKbCg==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LW5OIb8VthWpnEcNJKN/M2bRZAsSNGKb74DLV+atibI=;
+	b=Sy8bumPgIn9zrC9rb7N7SnOIMqwvDYhQu2OfK4adOaxqentRFoKYHAgimoPFXpg4rtZQ
+	 UGr0vvT+fGxwWOs/vHQbcOgfx2CyOyyakbhJsOtKTd73QsmpheQ9tAmVrnqRPfUiRHzU4
+	 AuVMXmbVLe/xGdipn4MsQYjd01CjVLz6zf6/cm+Wi6nT9WHMkfwoRCC1d38mfVaLnqeyY
+	 qo6W/yv0q4fgElYkQdfCvhJf7ifnWZkR6MMeGaHxFcusSaTn/nuY6BTXbb8YhlYx9osph
+	 QwTiWBEdOG63RBaUucF6/6m37XLEBUZv7IxAYfthwwzULgeeKan/K4xltRX64zJ51vA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 307421F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id A992F1F00A11;
 	Thu, 10 Dec 2026 15:01:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914877;
-	bh=43fqm5zJVYHh3s6dCsR6QllzEmUrM9ZPPs7IIhW6CtE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=hGamb7jwx32B3V5SX9U0V18LV2KhsrfWJbpjtwnb4bxZtSEeS2qFdIca3n4SO/QH+
-	 9XSvVDqB6jWVwJIZi0s28UEZ5oogTMNUj4OyThOC08zkPAjMLyh69181gN0rZPMw//
-	 TBooleeO/cNODKkIWvJ1cYXS1gJOLyzZOkPF+SgcgGV+MiYd5eBzgUXp3OOf0CWl1q
-	 LjOaXZbwpB/NvHR+0xU2qxNiSxEzf5FMPyoCAsDwLQ8R/ahxPBrCAW79najRYvYAwU
-	 LZyftQFlDSiGmVXecEXcp/IasXBg77TJxNS6q3HTjNWG0gb9rL/A9trWcPgzjJdTIA
-	 pCl3KZcLttGvA==
+	s=k20260515; t=1796914878;
+	bh=LW5OIb8VthWpnEcNJKN/M2bRZAsSNGKb74DLV+atibI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NaerUCoJ19sEStG7ws2MM4CDa0/GkKTICqqzoH+w1KdvL7IlxiipeLueSlBb4lTjf
+	 /Qxd6tYuV9vPPfus4Uz2VEOxXKMhbYd1QpzwpwMp0oH+vnQgOjF7Btx9zUkmAbvkfI
+	 YPXV+VnMqtdmoZ7q8R3V1/O/F2VBOygqo34QZ/lAh6J+YEQBrDrhYWokO4Rn68In27
+	 XMGSpruURJDRKPh2RlXokLtuK5P2ZJmCLB/qZnC1epSAqbZVXgEKWd8TIiv1XrUQz6
+	 OqLcHufeSu3in+hatkq31C+JcqssJ0XejrjxDI9yVxqQpO5pTA/myJ32Q2xN2pJ6CK
+	 RGtWEB8a8yRwQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A1A055210F;
-	Thu, 10 Dec 2026 15:01:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 364D35211E;
+	Thu, 10 Dec 2026 15:01:17 +0000 (UTC)
 From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Subject: [PATCH v2 0/3] opp: Add multi-clock support for cpufreq-dt
-Date: Thu, 10 Dec 2026 23:00:58 +0800
-Message-Id: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
+Date: Thu, 10 Dec 2026 23:01:01 +0800
+Subject: [PATCH v2 3/3] cpufreq: dt: Support multi-clock OPP tables
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,10 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKq+GmsC/0XMywrCMBCF4VcpszaSSWO9rHwPKdKmSTtgOyGRo
- JS8u7EuXP6Hw7dCtIFshEu1QrCJIvFSQu0qMFO3jFbQUBqUVA1iLQV7fzccrEBZWh/7s24GKHc
- frKPXRt3a0hPFJ4f3Jif8rj9ESfwjCQUKo2tzchJlf3DXbn7wSGZveIY25/wBqPg/TqIAAAA=
+Message-Id: <20261210-opp_core-v2-3-ee08f482ac24@amlogic.com>
+References: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
+In-Reply-To: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
 To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
  Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
  Viresh Kumar <viresh.kumar@linaro.org>
@@ -95,79 +93,92 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
  Chuan Liu <chuan.liu@amlogic.com>
 X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796914875; l=2484;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796914875; l=2479;
  i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=hXRTOJYwTa6lmwE6ro5J3zuo9GB0I6FrWoNxUPgHNpY=;
- b=pWzUrJExXVgDNC6LO2ySRUIOoVWJeiTvQGntos7QImGEh9lv+KJ7IJiOazmh87l1ANMNGTQYb
- n3AW9qI8VfOCl7rvVDq42ut5fbLDuP1sfp34d7+xJ1lhHMUt25MYdDf
+ bh=kDGr5keUDktcpoLe5KBsDt8tdt0gGiQ6GaeZwxIpTqs=;
+ b=2K87jPSQJ/I0rhjjfvE+AovzZyJFnx4DbYw/tQize/JBpAC1+jEQOWvagfj7tEyFnMDRAtt5i
+ IilifC6+ExgD6+cK5yl4QFhcX0aWC/yW8ibPnpWpDGK7K27PM0APdb/
 X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
  pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
 X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
  auth_id=203
 X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
 Reply-To: chuan.liu@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-This series adds multi-clock OPP support to cpufreq-dt by using the
-first clock in the OPP table as the primary clock for frequency-based
-OPP lookup.
+From: Chuan Liu <chuan.liu@amlogic.com>
 
-Although the OPP core already provides indexed lookup APIs for
-multi-clock tables, the existing cpufreq-dt Energy Model registration
-path still calls dev_pm_opp_find_freq_ceil(), which rejects multi-clock
-tables through assert_single_clk(). This series replaces that assertion
-with assert_clk_index() so that this lookup can use the primary clock as
-well. Without this change, multi-clock OPP tables would still fail
-during Energy Model registration:
+The cpufreq-dt driver currently changes frequency through
+dev_pm_opp_set_rate(), which is intended for single-clock OPP tables.
 
-cpufreq_register_em_with_opp()
-  -> dev_pm_opp_of_register_em()
-    -> dev_pm_opp_calc_power()
-      -> dev_pm_opp_find_freq_ceil()
-        -> assert_single_clk()
+For multi-clock OPP tables, use the primary clock frequency to
+find the target OPP, and pass the complete OPP to
+dev_pm_opp_set_opp(). This lets the OPP core configure all clocks
+through the table's config_clks callback.
 
-The changes are intentionally kept narrow, leaving other single-clock
-restrictions unchanged.
-
-The single-clock and multi-clock tests pass based on cpufreq-dt:
-  - Amlogic C3 (1 cluster, 1 clock)
-  - Amlogic A9 (2 clusters, 2 clocks)
-
-The corresponding test patches are available here [1].
-
-[1] https://github.com/chuan-aml/linux/commit/61a0f014f33ca73ec77737c13891f5f451b870ba
-
+Keep the existing dev_pm_opp_set_rate() path for single-clock OPP
+tables. Use dev_pm_opp_get_clk_count() to select between the two
+paths.
 Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
 ---
-Changes in v2:
-- Keep opp_table->clk unset for multi-clock OPP tables.
-- Use the primary clock (index 0) for OPP lookup and current OPP
-  detection.
-- Replace single-clock assertions with assert_clk_index() where needed.
-- Add dev_pm_opp_get_clk_count() to distinguish single-clock and
-  multi-clock OPP tables.
-- Extend cpufreq-dt to use dev_pm_opp_set_opp() for multi-clock OPPs.
-- Preserve the existing single-clock OPP handling.
-- Add testing on Amlogic C3 (single-clock) and A9 (multi-clock)
-  platforms.
-- Link to v1: https://lore.kernel.org/r/20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com
-
----
-Chuan Liu (3):
-      opp: Use the first clock for multi-clock frequency lookup
-      opp: Add dev_pm_opp_get_clk_count() to get the OPP clock count
-      cpufreq: dt: Support multi-clock OPP tables
-
  drivers/cpufreq/cpufreq-dt.c | 27 +++++++++++++++++++++++++--
- drivers/opp/core.c           | 37 ++++++++++++++++++++++++++++++++++---
- drivers/opp/opp.h            |  3 ++-
- include/linux/pm_opp.h       |  6 ++++++
- 4 files changed, 67 insertions(+), 6 deletions(-)
----
-base-commit: e237d3ab5ea30ff98c8ca66457863454ec60e4a8
-change-id: 20261130-opp_core-1011347b946d
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
-Best regards,
+diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+index 7d5079fd1688..feda57a81ad4 100644
+--- a/drivers/cpufreq/cpufreq-dt.c
++++ b/drivers/cpufreq/cpufreq-dt.c
+@@ -31,6 +31,7 @@ struct private_data {
+ 	struct device *cpu_dev;
+ 	struct cpufreq_frequency_table *freq_table;
+ 	bool have_static_opps;
++	bool have_multi_clks;
+ 	int opp_token;
+ };
+ 
+@@ -51,9 +52,23 @@ static struct private_data *cpufreq_dt_find_data(int cpu)
+ static int set_target(struct cpufreq_policy *policy, unsigned int index)
+ {
+ 	struct private_data *priv = policy->driver_data;
+-	unsigned long freq = policy->freq_table[index].frequency;
++	struct dev_pm_opp *opp __free(put_opp) = NULL;
++	unsigned long freq = policy->freq_table[index].frequency * 1000UL;
+ 
+-	return dev_pm_opp_set_rate(priv->cpu_dev, freq * 1000);
++	if (!priv->have_multi_clks)
++		return dev_pm_opp_set_rate(priv->cpu_dev, freq);
++
++	/*
++	 * The cpufreq frequency table is based on the OPP key, which
++	 * corresponds to the primary clock's rate. Use it to find the
++	 * target OPP, then let the OPP core configure all clocks through
++	 * the config_clks callback.
++	 */
++	opp = dev_pm_opp_find_freq_ceil_indexed(priv->cpu_dev, &freq, 0);
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++
++	return dev_pm_opp_set_opp(priv->cpu_dev, opp);
+ }
+ 
+ /*
+@@ -245,6 +260,14 @@ static int dt_cpufreq_early_init(struct device *dev, int cpu)
+ 				__func__, ret);
+ 	}
+ 
++	ret = dev_pm_opp_get_clk_count(cpu_dev);
++	if (ret < 0) {
++		dev_err(cpu_dev, "failed to get OPP clock count: %d\n", ret);
++		goto out;
++	}
++
++	priv->have_multi_clks = ret > 1;
++
+ 	ret = dev_pm_opp_init_cpufreq_table(cpu_dev, &priv->freq_table);
+ 	if (ret) {
+ 		dev_err(cpu_dev, "failed to init cpufreq table: %d\n", ret);
+
 -- 
-Chuan Liu <chuan.liu@amlogic.com>
+2.42.0
 
 
