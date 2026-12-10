@@ -1,95 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796931371;
-	b=bRL+LpqdEDQzQGQGygIlItxokkjKYeg1vfruwWJsSHqfpdm0/u7c/r/ZL7kF50Nd262c
-	 cx/d91Mm/T/k3I8HJjKKdW/epfHFTkRz0q528ONVEdcTCRHRf92N5bStVQJEt2hZi4FRB
-	 YAKhRq2GzyCOpLGUbfxzOo427KoT8d5NZ8pyifDTGNfArqnTo/d1rWwqZDdXR0Winm13t
-	 vp0F1/legf9/62zhKry/57c62NKTL4TL39Q8/vrng4Ts2mg1HIcuC2TMHA9qZX3K0en2v
-	 /D7ehlN86+wYkR/tPDMPrWtGGez4CIadXHFQvoBpkrTWyOG+jibMDhn+xVfAPZrFwog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931371;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fWOa34gZymNtIQCR9rS6Eu2KAKFOsaSutHFUKvDQ4a8=;
-	b=cBukyGF+OX5HzzJVF8twHQ+au1r8oiRvkthAKUQmo9H9IxOz7uSlHxMR9JX+yQXeLV+1
-	 o5/xlK4ja8J3QieaX+lvYAsSdesVLMA4kdvBwKxUCkXc9lLEbfOAdqi5p1tsDWrOfYqm3
-	 dsOQLZJ5IpPramZnVGcEDMVMk98IsUNX5DufvqrpYZQrfwsNyMbj/b7qbHH3qdyU9Q4t2
-	 W0yg9cxxEBYzLJbvo/qVs0zYubOy1PozGXhYaM7RJjKh8GsCY6fcv2logUzO8zPnMlULl
-	 g8rYAZiUWDHtvIB50plG62B7bDq/Airzgjc5+JddS+EjtnY8Q7dcS14izi0VivnCFHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=q85MO9Am;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.21
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011021.outbound.protection.outlook.com [52.101.52.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796931412;
+	b=SgmLHaQw4qjLl7X+uJ5Kud8OFGjgmaL/JjGK77K21auWD7NjX3QP0je8E0AerLMdT+na
+	 92TshHdRrW5Otbm84tdFC07EVreOM6QUfcsHfceTWAEaDoN+SVQRee/+UddpzyUAgn2R2
+	 2VbDyv0aRy/W0ujtCTkhfPQD2ssVIfDatIL3GjDGpBlCIwaUYznUw+MPLHVjqY37QcYTi
+	 rvVM/1lqAkWjbixLIAgNa9ZSYBAcngd9QKkvJHDbg1HngULh5edgeDuedO62SbA7/XIbC
+	 xq/IBYR8BaIzHdpTAylcikGdyz8RMgDeFoSHjV3MnB14T0R+x0xlTOD24g3bIZYlgBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931412;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
+	b=rGxfSaquxXdDTvbtZrgR0NWViGa7Ak4tw4QuCfxRCn7E/FpaE4DvsJyiyE3ZN5jqhnSz
+	 BeZtfqLgNJm//pXMRlgzu6IUZ2uBGczJ4X1HqQI6WK/TaDXD+eW98WswA/QwM0rKuXMUB
+	 GrPyVYe/Uyi3Jthy/uW/MZAqn3+H53k+0d77ksfp6jJV3I+GRqyEo/Tcx6UGiMUeWJkfw
+	 Vu3BZcJbEOKNZHv6KqAHUjzc48kGAmsD39ndcVNVpw4LD0SfHk6GyLWPkmkLXamAgocLp
+	 lZFFX9SsEmAiSQ7w6aWglkyCB9x39IOhg0MDbbJcLrADerjs0RbpH7HDHHGb7aNfJQg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ArCt4VRX;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18515606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18515606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31A8606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=q85MO9Am
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OXcO9sIxaILhBC/NJdN67YybzNUSKSdviJXRvvx2MJqNbIw08Gvgc8o/Vg6RIx4QvM2pbOpHCeoSJ2AcuU3Te7uTqUVxuP72IKG2LWAX1/KoHcHdivq0cqGt7ytEqbOK239/YRiH92XtYOL+8aE/DStzA8/RB7DFKeX2dJCNgfnUtAW2bbpbgMq8ynRlAeHHZqfFKC9W3CxJcI2F1B/yV1hERMqWQK9QYrSsXggmaugfIPyOmK5QVxd9ia/nMGGh5mf9Oo7XH6qQ81v4+YOEPwNyiAqxSJeldtwuaSlldg3/RpHT8RMlxkBfk63SFFzCvL8WZaYaMWwMc4Du9jnuiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fWOa34gZymNtIQCR9rS6Eu2KAKFOsaSutHFUKvDQ4a8=;
- b=wDbDBNPKj94bDJiaaW7QFox50RBTCoPbG6XcLT01hmkbx/sla3HOGtgdT55RDLUid606vvfb4mZmpEyWxbo90iSUqBVI+kehRe09r5V02VXfC7o5Iszi+bz4UNApL6mpf79z19uGfvVQzgmciriPCxcxNC2oPHxGpgWXbxdf8hYmxQUbgIeFv+i61i3G1GxI1mXLHWtqfDHuawgNMHrIeoOJDEgme8bOaNOaB30b+/qC31cPmyROZp4LVmjpOUwWvinPsD1owgy3sWVpctDBXZs87sEd1QWTRnqTBYv7b9JKqUZSi3GZwLCb2HosS6aC0mNm/M9qMNBFYun8fQKxBA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fWOa34gZymNtIQCR9rS6Eu2KAKFOsaSutHFUKvDQ4a8=;
- b=q85MO9AmDd85t6GaiZVOsRxbDvqBRHeyr49KfnH/6wcyCWI9b057K7ozJS58D3a8ECYe6CwCgxDWMChj7R7otysGyVmFBdgJEIQcZ4TcFFBYRV4WKkUfZ/WrnNkHjEwH4O3yZxfCFkeyzSAML8YtZ/q9YkBYi6vkH0CAGySQZzk=
-Received: from CH8P221CA0016.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::17)
- by CY5PR12MB6203.namprd12.prod.outlook.com (2603:10b6:930:24::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 19:36:00 +0000
-Received: from IA0PEPF00000045.namprd04.prod.outlook.com
- (2603:10b6:610:25c:cafe::3b) by CH8P221CA0016.outlook.office365.com
- (2603:10b6:610:25c::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 19:36:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- IA0PEPF00000045.mail.protection.outlook.com (10.167.249.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:36:00 +0000
-Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 13:35:58 -0600
-From: Mario Limonciello <mario.limonciello@amd.com>
-Date: Thu, 10 Dec 2026 13:35:46 -0600
-Subject: [PATCH v3 5/7] drm/radeon: report the device type
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ArCt4VRX
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1082so1297475e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:36:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796931410; x=1797536210; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
+        b=ArCt4VRXIKAgP6XlZLCpxjbunhb/dWXSwvD/YbQW1kocU70UEEJtRpdB74XQQRmVdj
+         3cJu+paT3Lz3gtD89dqsCoXjzQ6H5htN6A9fQwrzc17WAn0/L1EZBkgtHwe4LnAx4cf6
+         nQn4luwsqzEIr8PY33r7GsvdezLtvmW6XukQJDBoJF4Mf1DWLhn9x4lVnBviV3pWB/pz
+         sJqo96t6K1ul4uURZI85TRW5ydMO0g28Rr9bCkMDEsJqBEFbI5Fh3w/EVi0HG6hebEVf
+         dQ42al+rLhkD6GIGLAHmkyRDcBp7Mn9aOEyF5n35gTN0XLEhzaCPvuLkAgJeny6Gzuf4
+         EAeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796931410; x=1797536210;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
+        b=u2IbQMvPdEgw+F+wwFVeprv3yTNfBVD43vd4zewI/nPQqdiOYZKQ0OzPk4fSDeR33N
+         3u8YvUDZRwQbLivlbA36Ya0p6Jq/65cmD8JRF5Wzt66WwenRGrM5qpqEUD1wkBq4ZQRD
+         GLdR7oe7TZsl3K8CU18QFlm36ZOuFXOEIS9Zr5SQpRTOhrj5I/gLUSsq5UZfXOzKFuA5
+         5i3PdsKrCD6YcqJOwwPOo2bADr9yoi+PgWaj4gced5UbMRdoJ/+eidXMHo5RBg8JzfvO
+         L8Xl/BWwUYop9Dgoxqihv3jCin+AxDr62vhbYs24ys1Cv8iSpuA8eUMUgMLLAi6hPEcX
+         CLNA==
+X-Forwarded-Encrypted: i=1; AL+hErFrY6CaN/WOl+2ljtJLtoHJq3iKsj1g/bqjjC/bia14hTL6QFgC4QaN5vT6pGjIc+LRQDhAPfEO1tQIAGo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/08rve07i/K9z/wCT3Ao2lTeTbrhaaG/JgF7b3AL/68oUPJB5a
+	t79pdH+xJSS3CqKDuaIlApOZxXdGEfKSBRHFNLoiMFxMBr8IFIxoOpfH
+X-Gm-Gg: AZFdTZcpVFY/lzLFTCIZKQuwDmP3P0fK5rd12/5C0R1uuaxb2s2uqK1SihAW7BFmd26
+	Z/DZHjxC80+GI78z9YTVFl1co1qapdpFc0aTOqge6pi4SLgh53R5uTNeRXn5Yu7BSwkCWFbHp6j
+	TmA76Gj5YzRKE1WYU4r2SqN5zgCyUlK11m0556ht0vSjmnyIcbCXR4dz5ixDupctKtCix0kcplv
+	phouXSwXjH/IeR+G+u8JHIK/QeouEenhKXJ6VAMBGIz9sVV2Ga2sdSi3PZ7U6CpDnNyhCZAg71n
+	vEsIYJeHKwA+JyocBV6HQo2ViZaH0e3SJBpCPsmA+THVQjTjabAFZ2Oh5bMugbkwOYIdcferYVK
+	W4JdujEDMJav8WULr7ykTOvcObXkfNMtM6cw7UDRtvuo1dOignfZQAjMvMiFZa0aTErFmg7cz7i
+	cUA5WChwawK0/BcjqCGkKZdu6sYG6e/x5O6vycHxsY8JbbmLSiTHboGwrZahGTZvQwr0p6AYW+4
+	brV/VprPlKItTY6AsHL8zzoyYrWPZD2HzUpuG0yrgXuK3cHEh1wEq8roogaXcdVzn++IZB5ngp7
+	CrepU/Vck0JHYg8qwEUCWrwo+3l4ByvvSoXtRbO8m32rkt8YXJPCdyzchUK1KdXBoQUepPIQ4Dj
+	lGvDkgsczkqLUk/29/ZSFFNdIbzA79VL8afjcWqCriHXZk6aTPE6Gt2BBNjgo/f/eMbY39dbPu4
+	WR05NP2thwkoJkzd1Whn75Gyph5Pkyzd3+uL24OMXfE7xnisSiR9QfAbd9YAaNNFhfyrJ5e5THI
+	2lNx8wS+Gb5Yg47baecsYUXsNcRU87yCSzZsOBl/wU5GPRCuSksQTs2AZGSzSzkVg==
+X-Received: by 2002:a05:600c:8715:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bc27a152f5mr7136875e9.16.1796931409916;
+        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27f2b355sm5177855e9.9.2026.12.10.11.36.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Vinod Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alastair D'Silva <alastair@d-silva.org>
+Subject:
+ Re: [PATCH v2 4/9] PCI: sunxi: Add Allwinner A733 DesignWare PCIe host
+ controller driver
+Date: Thu, 10 Dec 2026 20:36:48 +0100
+Message-ID: <nXbeYcJ3QgSiJr27JuaJKg@gmail.com>
+In-Reply-To: <20261130052450.177136-5-alastair@d-silva.org>
+References:
+ <20261130052450.177136-1-alastair@d-silva.org>
+ <20261130052450.177136-5-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,85 +116,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261210-amd-staging-drm-next-v3-5-455f9141ea0b@amd.com>
-References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
-In-Reply-To: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
-	<alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
-	<christian.koenig@amd.com>, Jani Nikula <jani.nikula@linux.intel.com>,
-	"Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
-	<rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, "Matthew
- Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
-	<thomas.hellstrom@linux.intel.com>, Lyude Paul <lyude@redhat.com>, "Danilo
- Krummrich" <dakr@kernel.org>, Min Ma <mamin506@gmail.com>, Lizhi Hou
-	<lizhi.hou@amd.com>, Oded Gabbay <ogabbay@kernel.org>
-CC: <amd-gfx@lists.freedesktop.org>, Mario Limonciello
-	<mario.limonciello@amd.com>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
-	<intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000045:EE_|CY5PR12MB6203:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5b8050aa-2290-4501-c8d5-08df56f4d1be
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|7416014|36860700016|376014|1800799024|23010399003|56012099006|11063799006|261009223027099003|18002099003|22082099003|921020|261102123227099003|10067099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	6WFc57QfF3IeSBeIJcIj4o7vC1yTiB7aKyJL85OiIkR+NIDmjj8BM4+lBeyiBbblwWBnAVEPZSq4M49unTL9TlgVUbpb/qzm9dImXBhsvsviPfUfgaoJEYojIS6GbN/RdFAPl4z2XhoY5w/UjRhUrpCl05yeHg525CyJN/TYQ8voHuQ/GNFq39HGo1iiCt13k0IFWb8qEn5f9KTVjtMQaZ0iRgWM0+vFDrklHfwvDCCSofRI2EjcKOLon/z46WHrmNZJ+g6mshA3h2u0acWpK8RZ4oruzlWLQRAPY6qXcjJ4lwDg8+YXxslkWHHvm+Yg7woi9eS2pot10Kb8AWXqZrMW+JHtEzbFBsy8MJsAhh2vCVKWCDGcWTPfiL1dlkl7yLJMO5rKhDQwRgH618fa40oCvsOW6W/0gRWFRviJbOwIkI7eej2E39fhZoqW87ak+DRCOdTsjp9FSb9drZ6CUWYj+YkDZYCkTvI+4YyEv51xS/wzDfYoZ5XyO1c9taCO0SEpS9VgmyDHmmaGQ1d7vPp/MwzJUSx3eNfCbDV7wwYoSKQJnQBr4LGaV/XbWw11+bDA4Gy8HZwpZnflmOcO0epYWNTwJf/ANbLLgMc60LMlQd6GsGHwv+yHd+2ZQTKu8tkwsiRQ5g7j42Quz0bDanmmBQdeuKKSSwIaEE6WMYKCKauLGb4pnMZ1vtBNFl9JG7kMH/bxTGNtto1kOYsCLQ3Z8LISkWXGyyjAYNdOqSdFJlTYeyDdq37UBWq8movq
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(36860700016)(376014)(1800799024)(23010399003)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(921020)(261102123227099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	mzc42y9b9T4wNuOUx7Gf8PmqiEr0DUh/1Lgg4I2+uYSDsw42hO4UN12a9ZNDZe2SEznoIIzjQpNFjPFH72AzkKT0M2R46rxPyq9+6a+v8ZLa/O8EKesn9vX36Si4zXd3aylwH35tKJI2eOSACvOAkoSMoUlrLAVgcwR70Nqw1MACsznnTE9PGuaaU/hJ9JiSzSP6RQxMoqbBEisDtArTgqib5bk1uEUbvy+1BWfNdD4aH/J1bCD9BpID8E/wC8JdZlC+YlqzT4xSZmiFvz/w0D2ksPdnRKz0f51ZKfvyBiA2NhMgjKC3bbS90sm9duVA8qBDoaKfN14ANZ1MDKvEWzdv/f1oP8Vc9Rj9Y42woAXSUs5xG203GZDHccNS10zZ3dPgDqcXJvXVMDEaLiJnz2PTfQ5K5MLkBxpR946OydUqaeCuOrRCa/fYnXrHctmd
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:36:00.0395
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b8050aa-2290-4501-c8d5-08df56f4d1be
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000045.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6203
 
-Report whether the device is discrete or an IGP/APU through the generic
-dev_type sysfs attribute, using drm_dev_set_dev_type().  The type comes
-from the RADEON_IS_IGP flag.
+Hi Alastair,
 
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+On Mon, Nov 30, 2026 at 04:24:45PM +1100, Alastair D'Silva wrote:
+> Add a DesignWare PCIe Root Complex glue driver for Allwinner A733
+> (sun60i) SoCs using dw_pcie_host_init().
 
----
-v3: renamed to dev_type and use drm_dev_set_dev_type().
----
- drivers/gpu/drm/radeon/radeon_drv.c | 4 ++++
- 1 file changed, 4 insertions(+)
+a few comments on top of what Bjorn and Rob already said. With the
+SerDes node from my reply to 2/9, the syscon goes away from this driver
+too.
 
-diff --git a/drivers/gpu/drm/radeon/radeon_drv.c b/drivers/gpu/drm/radeon/radeon_drv.c
-index 53d06053dec8a..2122d908ec79b 100644
---- a/drivers/gpu/drm/radeon/radeon_drv.c
-+++ b/drivers/gpu/drm/radeon/radeon_drv.c
-@@ -347,6 +347,10 @@ static int radeon_pci_probe(struct pci_dev *pdev,
- 	if (ret)
- 		goto err;
- 
-+	drm_dev_set_dev_type(ddev, (rdev->flags & RADEON_IS_IGP) ?
-+				   DRM_DEV_TYPE_INTEGRATED :
-+				   DRM_DEV_TYPE_DISCRETE);
-+
- 	ret = drm_dev_register(ddev, flags);
- 	if (ret)
- 		goto err;
+> +config PCIE_SUNXI
+> +	tristate "Allwinner A733 (sun60i) PCIe host controller"
 
--- 
-2.43.0
+The driver provides an INTx irqchip, which can't be safely removed.
+Other DWC drivers with one (pcie-dw-rockchip, pcie-uniphier) are bool
+and use builtin_platform_driver() without .remove.
+
+> +#define SERDES_PCIE_ITS_TAGT_DEFAULT	0x00000345
+
+This is the reset value, and MSIs work without writing it, so it can
+go.
+
+> +#define PCIE_APP_CLK_CTRL		0x0800
+
+The BSP never writes this register. Where do these bits come from?
+
+> +#define PCIE_DEVICE_TYPE_RC		BIT(6)
+
+I'd write the whole register in the init callback, with the device
+type set to Root Port and LTSSM disabled, so the link can't start
+training before the host is set up.
+
+> +enum sunxi_pcie_clk_id {
+> +	CLK_ID_AUX,
+> +	CLK_ID_SLV,
+> +	CLK_ID_MSTR,
+
+These are the ITS clock and reset. They are needed: without the clock,
+every read an endpoint does times out. The DWC binding doesn't allow
+"its" as a name, so I used "pcie_inbound_axi" for the clock (like
+i.MX6SX) and "mstr" for the reset.
+
+> +static void sunxi_pcie_app_irq_handler(struct irq_desc *desc)
+
+The INTx bits in SII_INT_STAS0 latch the Assert_INTx and Deassert_INTx
+messages, they don't show whether the INTx is still asserted. If it
+stays asserted, no new message comes and the interrupt is lost. The
+driver has to track the level from both messages and retrigger the
+interrupt on unmask while the INTx is still asserted.
+
+The Root Port's own events (AER, PME, link bandwidth) come on the same
+interrupt. The Root Port has no MSI capability with the DWC MSI
+controller, so the port services use INTA, and these events need to be
+handled as INTA too.
+
+> +	irq_set_chained_handler_and_data(irq, sunxi_pcie_app_irq_handler,
+> +					 sunxi);
+
+Please install the handler in .init and remove it in .deinit.
+
+The BSP DT also lists the eDMA interrupts (SPI 136-143). Without them
+dw_pcie_host_init() prints "Invalid eDMA IRQs found", so please add them
+to the binding as "dma0" to "dma7".
+
+> +	/* Enable AXI completion timeout response and clear coherency regs */
+
+The BSP doesn't do this. If it's needed, please explain why in the
+commit message.
+
+The Root Port also has a VPD capability with nothing behind it, so
+"lspci -vv" makes the kernel print "VPD access failed". Calling
+dw_pcie_remove_capability(pci, PCI_CAP_ID_VPD) in .init fixes that.
+
+> +static bool sunxi_pcie_link_up(struct dw_pcie *pci)
+
+The manual marks these bits as write 1 to clear, so they probably stay
+set after the link goes down. The default dw_pcie_link_up() is fine,
+please drop this.
+
+> +static int sunxi_pcie_start_link(struct dw_pcie *pci)
+[...]
+> +		gpiod_set_value_cansleep(sunxi->rst_gpio, 0);
+> +		msleep(PCIE_RESET_CONFIG_WAIT_MS);
+
+PERST# doesn't belong in .start_link(), and dw_pcie_wait_for_link()
+already waits PCIE_RESET_CONFIG_WAIT_MS.
+
+As Rob said, PERST#, the PHY and the slot supply belong in the Root
+Port node. I'd move the whole power up sequence (supply, clocks,
+resets, PHY, PERST#) into .init and the power down into .deinit. Then
+the core handles the error paths, and suspend/resume only needs
+dw_pcie_suspend_noirq() and dw_pcie_resume_noirq(). Note that the PHY
+needs the power-up reset deasserted and the aux clock on before
+phy_power_on().
+
+> +	dma-ranges = <0x03000000 0x0 0x40000000 0x0 0x40000000 0x3 0xc0000000>;
+
+(from 5/9) The BSP has no dma-ranges here. Where does this come from?
+My version runs fine without it.
+
+Best regards,
+Jernej
+
+
 
