@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874499;
-	b=SQRH2BcLYGs3hsGdjtaQkqKHNsMtWbgopLTo33Iqn8vGn4m41/OqzdGLqQ3iRBBk6BNv
-	 twJOI+y6NPGaQJbTD6eVl6yZ4hIIxY02Bj06Gr85VFqUH5OlJ23a9sUo0iMHLk6Au9fO4
-	 PiKFjoRNTI3ZXzi7TxDdJW+DaBnFgaksdoHKiw5aTYibYhmtgmU7qZ8fYCy255WS3iseH
-	 vlYz/Sy88VjJwkVxoPf2gyClZIOzFCF5RMBbxifKps55TgQLgwZGGd8M6AqqpwFxUA50P
-	 DqaDKeIyguep8bght0dx+ffdyT4cPxuEZ5bVk7DNkxd5UmX2GUwz7GEw+gtgIRUdMTA==
+	t=1796874494;
+	b=XQswWWFRs7j2NIGEdO9bTClo9Q28HLtIrZunKU7SuOvwLXncspE1gfOKetFKBX4j84fP
+	 NLTYSoUjxdyM/D0O9bwZoYip0hYd1hmrXSYe9EivOVtlEx2nHw2oV2IHJGc6y2e3yiLc5
+	 513JHB9NlYnVBTYAYWtKgQX6EhOT9n8uvzS2AY2x8y0bzm8ABqvfjb5+7FXOtIXtpfGag
+	 dMhaza/kfcv4n8p1aOxFRWdVJc6uPUk/9hL8yMkqsDDlfz3FO5kTcDBv8qAliUPDZf2gQ
+	 jYeQMGOO1ulsCqNxHiDogLn5/ES+8kTUkP/PYYm5jyEqytP2wXGboAbLrakzeThu+VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874499;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mpmcnoQAUd5gLl/LeG9iYTD0EYywu3xTDOh/eY9JXcs=;
-	b=M4/dlgoaJ6Ku0Z7b8d8uguuWYMGN2MUULjdlnFeXUFGwJNL5krmAkqVZhWIAj2537kJv
-	 /yQbMmJ6ZoF2WC5Tgt9162E+PMq+uoLuIoNUoo8zjH5ud253usro4PXde65vWVJNIILrR
-	 fZdoeFv+fCeXFzJRDJXPDFdC16aBnlEuZVYilxqRPx2XyrsJXgrdZlWhk/PHwKzktWZZv
-	 1rfpTrxQGyeXL+CvsNoYC5Zkgk+tZKAcKUmtfeByq+47JWL7NxGkIh4dMBMhXMjl1sP6X
-	 vnbGNAuIfUYFCi4tFUIrTGE9rMXEiL8PHDYLJc/ISTLYXnKLCP2yXLgYQ3FUGaFd6Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874494;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HMeGFT1sgqriw7ncj0urKlPTSPr13jZ0wdve2rIxcLM=;
+	b=l9hkqvWHXU5cZCn7WVGHn42sh8bQ62Nuf5EjcGKZ/3Gf+IqE3gkWxbBpJNIAGX002LjC
+	 D7b23UMv/RCeiFhobOCQBWNO8sFu9nSMBid+zjavOEsZyfaBnzrtEaq3AR54/3N777izF
+	 2EpYOhSBrghi3U7kWNDegEP29QVTypf3OHl1BDPW1CwK/GsvoTwylGhWBe9kq9QDvpEbm
+	 2V+ivcjvOzJWdjxbfUvlUck7VS8jkyRHlJvXWCotmtmvw2AGfEN9RjKLtfevj0uZ/y1qT
+	 D+43l8YH/3N24wkYur0yUENiTXiv+6hInOvzzWuEf0/AbnMWAte+InSDeG1vQSsalGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="xC0j/3O/";
-	arc=none smtp.remote-ip=95.215.58.241
-Received: from mta1.migadu.com (out-241.mta1.migadu.com [95.215.58.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z4uIyZRG;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D9B606A68F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D9B606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6DB606A31D;
+	Thu, 10 Dec 2026 03:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE6DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xC0j/3O/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oXF4KKDp1MbAg3hGJKgzy90tgoIBX3kEwjZ3knKIxOY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796874496; v=1; x=1797479296;
- b=xC0j/3O/YtvpcZIQwLW0GMOiPYfDeTiH56pjy05R4v7bjMBLKZm3tKcjYUBd9rmfY7qPJAI8
- fZyL4Ef21MIwb+RqxKLkPg/2v4JHClvxNyusSBOoPnkEd/hN3ITluVPcVRh5H1KU9k2N3CMehN+
- jqFXbQu0mcxCJVreKjCfAXVw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2127081b1882f23c;
-	Thu, 10 Dec 2026 03:48:16 +0000
-X-Mizu-Trace-ID: 2127081b1882f23c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6c7674f9-6bcf-47ba-a3b7-99f58c407c7e@linux.dev>
-Date: Thu, 10 Dec 2026 11:48:11 +0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z4uIyZRG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HM
+	eGFT1sgqriw7ncj0urKlPTSPr13jZ0wdve2rIxcLM=; b=Z4uIyZRGSbew6KXDea
+	JOolXjpsSdb6KlYw2pNsdRntvz6EEpNcbPwf7PKWUP6NffyWxwZuDXSTmMnIld0U
+	LE72bOKhRpCyr/omyBauhIP5M9zc3iE1FDXfVPYj8HYoZf1jXOJYSLDBoFE3Jo/O
+	hknz2llO6aaKHfTfYD7F1CSBQ=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S2;
+	Thu, 10 Dec 2026 11:47:57 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH 0/3] fs/ntfs3: validate $LogFile redo/undo data ranges
+Date: Thu, 10 Dec 2026 11:47:52 +0800
+Message-ID: <20261210034755.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,150 +62,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 14/14] cpuset: revive invalid local partitions like new
- ones
-To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
-References: <20261208112928.753766-1-ridong.chen@linux.dev>
- <20261208112928.753766-15-ridong.chen@linux.dev>
- <6644d6ff-467a-47f9-aec4-1ba910934b3a@redhat.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <6644d6ff-467a-47f9-aec4-1ba910934b3a@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWruF4fWw4DCw1fAF4kXF48Xrb_yoWDWrb_u3
+	4kta4Dtw18XF4DKayxW34YvrWxJrW5Grn5tayUtF4FgrWDGFyktrs3trZ8XFZFgF95trs8
+	Gws8JrZ7Xr1S9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRE0tA3UUUUU==
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g2k4msaIO2BsQAA3p
+
+check_log_rec() accepts log records whose redo/undo descriptors do not
+fit in the client data.  The replay paths then read out of bounds of the
+log record buffer; several operations also read a fixed-size structure
+without looking at the recorded length.
+
+Patch 1 validates the redo/undo ranges in check_log_rec().
+Patch 2 bounds the fixed-size open attribute entry read in the analyze
+pass.
+Patch 3 rejects redo/undo data that is too short for the fixed-size
+do_action() operations.
+
+The issues are reachable by mounting a crafted NTFS image that needs
+$LogFile replay.
+
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Cc: stable@vger.kernel.org
 
 
+Shirong Zhao (3):
+  fs/ntfs3: validate redo/undo ranges in log records
+  fs/ntfs3: bound the fixed-size open attribute entry read
+  fs/ntfs3: reject short redo/undo data for fixed-size operations
 
-On 12/10/2026 5:31 AM, Waiman Long wrote:
-> On 12/8/26 6:29 AM, Ridong Chen wrote:
->> From: Ridong Chen <chenridong@xiaomi.com>
->>
->> An invalid local partition with an empty cpuset.cpus.exclusive has to
->> pass an exclusivity check to become valid again: its cpuset.cpus must
->> not overlap with the cpuset.cpus or cpuset.cpus.exclusive of any
->> sibling. Creating a new local partition has no such check.
->> local_partition_enable() just takes the CPUs not used exclusively by
->> its siblings, as computed by compute_excpus(), and fails only if none
->> is left.
->>
->> The check came with the CS_CPU_EXCLUSIVE flag, which used to be set on
->> a partition root and required its cpuset.cpus not to overlap with any
->> sibling, both when it was created and when it was revived. The flag was
->> removed from v2 by commit 85ad3963de96 ("cgroup/cpuset: Remove
->> CS_CPU_EXCLUSIVE handling code from v2"), so a new partition no longer
->> has the check, but the revival path kept it.
->>
->> So a partition invalidated by CPU hotplug can stay invalid after its
->> CPUs come back, while the same configuration could be created anew.
->> For example, A1 and A2 are siblings under the root cgroup. A1 is a
->> root partition with cpuset.cpus 4-5, an empty cpuset.cpus.exclusive
->> and a task in it, and A2 is a member with cpuset.cpus 6:
->>
->>    # echo 0 > /sys/devices/system/cpu/cpu4/online
->>    # echo 0 > /sys/devices/system/cpu/cpu5/online
->>    A1: root invalid, cpuset.cpus.exclusive.effective is empty
->>    # echo 4 > A2/cpuset.cpus.exclusive
->>    # echo 1 > /sys/devices/system/cpu/cpu4/online
->>    # echo 1 > /sys/devices/system/cpu/cpu5/online
->>    A1: root invalid (Cpu list in cpuset.cpus not exclusive)
->>
->> A1 can't be revived, as its cpuset.cpus overlaps with the
->> cpuset.cpus.exclusive of A2, though a new partition with the same
->> cpuset.cpus would be created with CPU 5.
->>
->> The check is also done before the other checks, so it may report
->> PERR_NOTEXCL while the partition can't be revived for another reason,
->> e.g. PERR_NOCPUS.
->>
->> Drop the exclusivity check, so that an invalid partition is revived
->> with the same rule as a new one, with the CPUs not used exclusively by
->> its siblings. In the example, A1 becomes a valid partition of CPU 5
->> when the CPUs come back, and A2 keeps CPU 4.
->>
->> With no check left, remove is_user_xcpus_exclusive() and
->> cpusets_are_exclusive(). PERR_NOTEXCL is no longer reported, but is
->> kept as its string is part of the user interface.
->>
->> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
->> ---
->>   kernel/cgroup/cpuset.c | 45 ------------------------------------------
->>   1 file changed, 45 deletions(-)
->>
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 0fb08ad3eb9b..92eb276c8e32 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -690,21 +690,6 @@ static inline bool xcpus_empty(struct cpuset *cs)
->>              cpumask_empty(cs->exclusive_cpus);
->>   }
->> -/*
->> - * cpusets_are_exclusive() - check if two cpusets are exclusive
->> - *
->> - * Return true if exclusive, false if not
->> - */
->> -static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
->> -{
->> -    struct cpumask *xcpus1 = user_xcpus(cs1);
->> -    struct cpumask *xcpus2 = user_xcpus(cs2);
->> -
->> -    if (cpumask_intersects(xcpus1, xcpus2))
->> -        return false;
->> -    return true;
->> -}
->> -
->>   /**
->>    * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
->>    * @trial:    the trial cpuset to be checked
->> @@ -2132,38 +2117,8 @@ static int __local_partition_update(struct cpuset *cs, 
->> struct cpumask *xcpus,
->>       return PERR_NONE;
->>   }
->> -static bool is_user_xcpus_exclusive(struct cpuset *cs)
->> -{
->> -    struct cpuset *parent = parent_cs(cs);
->> -    struct cgroup_subsys_state *css;
->> -    struct cpuset *child;
->> -    bool exclusive = true;
->> -
->> -    rcu_read_lock();
->> -    cpuset_for_each_child(child, css, parent) {
->> -        if (child == cs)
->> -            continue;
->> -        if (!cpusets_are_exclusive(cs, child)) {
->> -            exclusive = false;
->> -            break;
->> -        }
->> -    }
->> -    rcu_read_unlock();
->> -    return exclusive;
->> -}
->> -
->>   static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
->>   {
->> -    /*
->> -     * Reviving an invalid partition without cpuset.cpus.exclusive also
->> -     * requires its cpuset.cpus not to overlap with any sibling.
->> -     */
->> -    if (is_partition_invalid(cs) && cpumask_empty(cs->exclusive_cpus) &&
->> -        is_partition_valid(parent_cs(cs)) && !is_user_xcpus_exclusive(cs)) {
->> -        WRITE_ONCE(cs->prs_err, PERR_NOTEXCL);
->> -        return PERR_NOTEXCL;
->> -    }
->> -
->>       compute_excpus(cs, tmp->new_cpus);
->>       return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
->>   }
-> 
-> I have no objection to remove the exclusivity check. While at it, could you also 
-> remove the now  obsolete PERR_NOTEXCL error code and message?
-> 
-Thanks, will remove PERR_NOTEXCL and its message in the next version.
+ fs/ntfs3/fslog.c | 57 ++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 55 insertions(+), 2 deletions(-)
 
 -- 
-Best regards
-Ridong
+2.53.0
 
