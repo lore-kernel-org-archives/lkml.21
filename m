@@ -1,148 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796928737;
-	b=JYjj3dvy4J0BpEHLBinORPoEHQ0LpHT25Oe1jHrV8RodTlmVrj8zUhbNm342Okekx217
-	 FBTV7sSbSNKZi13nT34GXkvmxjbHK0Xt2KxVoftzjJzu7LAVCun//h5hyq24FGfxP/ikX
-	 vVY9bGHNMd+t0cTInDtP7ZV3bnHXLlYWQ1zPMMY87MMVhEL6JWoOC0184MV7AytQ865Gx
-	 1jixPvyaDX6Dav0cZVmp2SDyFsApNFHRSOTfTQdC4PTRlO4wbd1FRxt9A+499cNk2pB4v
-	 iMRPQAal5sgE512wNrDJMJOUOOtoIbF3tR0PwGMvGawBd/DZqJWoS/m3+KjwwTqpJvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928737;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=igyMWVQaE0z9SOf6j/ASgAL7IDkzAOe6HF9eD2C8C7E=;
-	b=VtDnAuevrqu3686VBUto6SGbtR4GNbyiFGIPZBBhhMU4lxxK6+mVWwxmQjN0yKIV/rMi
-	 jZB0rIEW5nS42XkQDB1vl80gUOC1FyMRS0E7W7wvtWa7S11HRyow2YKYOmXdT73ox6A2j
-	 p1VNiKMHjaWZrDaFe188AvCI5z8eB+8Rq/eXSiW4CWW2j+SJpRKDxQG6dc6Hc776ACRDz
-	 ktsPSLj3fe+nBGjzxySb4Er0XRre+znxR90LSYX265l4dJzZ5C4Tjm/ejfpOHgw5fELdf
-	 3BGdyvb8svv2iYF65wsQCFh8dnin0195QB8KJNBFe6VeLyOkCZ+pNN9ffPubGQZGMfQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=aALRBZNf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.43
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19010043.outbound.protection.outlook.com [52.103.7.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796928784;
+	b=MSuDkFZRTlKzr+HZV8hz/3tIbrzaBeHCOtaEUw11cBmQ2UikkNK0k4yn2kfxAftZ7Uga
+	 YxEpSA1bd9JIvUf8qjs9HikuiHP4S+3VF3YmPPqS/Tbagbp9yNPZls0cRTLivIxa55f/K
+	 x4BmRt23WgIwp1TjBQCfKOVwhALTM4CYVP0m6W3j0cWWVsrBd8OKDZDYHX8LKwC9SU7lc
+	 mXmIIj7B3rY7cv6Lahd5C3g+kghwuiVi7tDOUFSnv1/3MI4r/bEnv26yUn+ZXc7nXGenU
+	 LJ9enAyBGaBf67lv0yBIBY+3SUqekoOkB9sDBrHfHYS5t0i+xMdrS5dnzSlCuwqSjcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928784;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mMhdihuPLUQd+FK1ZKCM1Z7uLtLplERFwS0ET/0C0FE=;
+	b=KyFrJ/2+TefMMgLL/vi4bY905OuguwAyVRGCv+MZJ73zYSdArxC8mqnz9Hy9z9e9OzqY
+	 ay3QYGrj6v+kdpGm2JjUsyXvi3rMB3VrkzTmehFFdEivesGZt0nSlUJUM5N0fIjd47S8j
+	 31yViPTUekrP99xZWDF4N0TilGDqsUIoQa9yFR/+Cffy0FCKIrr9WvqXrQ8RVMMOx9e6t
+	 5UsoeJw6qxR+6fMIMCk4KEMQLigM5+idXoIiiqmOlKlAFrVpnl19cFEKx0ZVBVWA5KcXE
+	 4L2GIA4sy0g+ExuWXM19W461JR1NFcFoTHmX8kL7FAMDEf4wQ6aWUGabranUsmMqvEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS0u4IVD;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77989606A31A;
-	Thu, 10 Dec 2026 18:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77989606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FD0606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FD0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=aALRBZNf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WcfmMVrnHQbhlGf5lrX61QigtaWxhLinc1pgtkecTefBeG/FF56ygdvETJrg/w3Q8pNZ6jv9eCfGLomF1LneP6ynCzzpXE1jIPax07XrzI21/mmXCfebh2tjPhJvgstx+NCPVXD6efypYFTQtiEWr7lQnL6QsF3RhZbEDpAhbUA57qz3buNYMzDTNAJy2ozHkAqzAZPvjxLNUEp/R4NIC7nmv6uBXTyiiYOrlmKJ1nWRLC3tJIfM0tf7t9Wcln7UYTI3X5/fP6cB42n26a+TzVsipnoCef9etqyZ46QDSKp+BBwkHnYeYxvJCBlAt8m9PK91cQ8Wai/qootcLnB2mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=igyMWVQaE0z9SOf6j/ASgAL7IDkzAOe6HF9eD2C8C7E=;
- b=XvFYNsGWvjgncYX/r7zqpkeOE5uogGApFwl2o/0Y63o9hv4pTfSFxwEAcuQtWR3QW4yC5VHD11NW9FMToQJ84VGAZGGYZpMpDfRw7zd4iGtxHWvdPaA7ZzX7BwdrYn/v3wUqCiwvmEFWCymJDvpHcMt5nYYcbfRKWheE66i2wqjpVYkd0dk4sduWHjoBsK79Whg+xRt6YW3WLAyannXyIWzeBDFEgRMZs0Zo+r7VMftjfchclh27ykV/y/hbcHB8+4UnxvEyLP/E2Xm9HKM61oKh5+4dY+dP/rYBt7VaN5OH7p8lV/lMrADQzSleEHxpDZdqKADI/yuNmCK/0tlNow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=igyMWVQaE0z9SOf6j/ASgAL7IDkzAOe6HF9eD2C8C7E=;
- b=aALRBZNfDNLuvfcyZupA2JajbVDDUbfSl5QbHMOgpS0tSazlI/ZS6LqVMOi6+7S36zIkNRvZVVPmCDraQDD1l8J/xSkUQuVcUYQ3hxsTa0k5QbGuhe5z2x44RYGU0V3diP1cu9T6Du7jmPetPTTUnCumsLiLsSJS60E9wvzdBsxtFZ66hxYG6yj+6z8b447k1x57SU13NjX/7cHHqQd6qGIGK4+jDTkopyuJuIZ5jA0nrN47qiLXGZmuGLOcQovzls1Yk+IQxgUaUNIXw6UTG3RhmUd6MpBP1th/OmqYlbyQvxp9p0jcU4MhBOsekZKG9esBOw/l96h/F2PJwzp6YA==
-Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
- by LVUPR02MB11491.namprd02.prod.outlook.com (2603:10b6:408:39b::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 18:52:14 +0000
-Received: from MN2PR02MB6863.namprd02.prod.outlook.com
- ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
- ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 18:52:14 +0000
-From: Michael Kelley <mhklinux@outlook.com>
-To: Mukesh R <mrathor@linux.microsoft.com>, "linux-hyperv@vger.kernel.org"
-	<linux-hyperv@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-CC: "haiyangz@microsoft.com" <haiyangz@microsoft.com>, "wei.liu@kernel.org"
-	<wei.liu@kernel.org>, "decui@microsoft.com" <decui@microsoft.com>
-Subject: RE: [PATCH V1] mshv: Do not map mmio in map user memory ioctl
-Thread-Topic: [PATCH V1] mshv: Do not map mmio in map user memory ioctl
-Thread-Index: AQHdh4ZiNq5uQ1R3A0i9IxIRPL3NOLdWnXtQ
-Date: Thu, 10 Dec 2026 18:52:14 +0000
-Message-ID:
- <MN2PR02MB686394EBF7360D5DFA476FB2D4542@MN2PR02MB6863.namprd02.prod.outlook.com>
-References: <20261209023818.427268-1-mrathor@linux.microsoft.com>
-In-Reply-To: <20261209023818.427268-1-mrathor@linux.microsoft.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|LVUPR02MB11491:EE_
-x-ms-office365-filtering-correlation-id: d3851233-7294-4d91-8664-08df56eeb4e6
-x-ms-exchange-slblob-mailprops:
- 02NmSoc12Dcj/mAxI/NGvzdUkjNASRo/vUaNmTVQ6Kia9GTYv1VfLZIc5B36qLWo8JlKw9DziXkPFiP1cWcj9KzShYYYGFkGQXI4nIFVXBD3NGkR1yNcXYtYhzDmgejPHEEC2skysSnd/lzjlOXvQJ19svklzI9DHXv0mQXv9UGYIs+2gdH3f1tWaZIaUs2wgMEFpObrZdhD8+t1+uMGLcHmRumlXtqrbWBRTEOGE8FXNEG8VbtOx1tMo0TNzVGaMiVlRpXXuvqIgjmwAzEsipFPyUukiaCPKuVCtJLtZFBHnX/SqZBMj+B+6vxo+YtJ5lEzNA6Q8NbJgPiC+pZWVkSEGL9EeoFkqrrv0IvDkmDSa80KyEk8+OkP3Jd/Q9p/04op7EDBjOmIsNd9EfeG/kc3NPhcexZ+v2nXFSGgVHpPcmG2tBUSAqvJXVwChF8lCsYh8/zPwiqYrZtVcIwT12iUVZq8chQwkdWVGwxY2sOXYZAeVMMkYwOQGwECUh5J19UJJmvfnjflrZQiPYr9pY/8tPmMvhArdmDYDN2ZLR8+t6A1irGIlnu0z2xJKyr+Kr9LRu7zKvWiyy7Jt1qnA6MOceagT6GTRyoxc94SL+sl3TvZ0ICQdoWEfpQvCazbal6Pt/njLTmgVYTQphhrX0zH7iB2oL/32arRyaEa1wLaXuQwXV1E6wGbep3TwKQQePUaG+I7OdduHRPgPr9KRpqEynJlcPvZADfC9BIGlp+kR7jsIrs7KiuA4h+NI0+o
-x-microsoft-antispam:
- BCL:0;ARA:14566002|15080799012|24021099003|37011999003|19110799012|31061999003|8060799015|8062599012|25010399006|41001999006|13091999003|51005399006|40105399003|3412199025|102099032|440099028;
-x-microsoft-antispam-message-info:
- =?us-ascii?Q?w4XxhNPY5ANJzBa0C13EYT+0Mhs6jOl7axxBTdqzTytPcqrrWWnPia+k2okB?=
- =?us-ascii?Q?YXMwajmjfk8iCSOsSXLecXb2apasvuX0zLe8GXwYdQ/yIXkdOYAurMC2LTsX?=
- =?us-ascii?Q?LeoxjPDgqR7bNT/GMPApCDXKD0opUf/VjPvFAVsFhVfdEg7LTR/Gq+/pWu5E?=
- =?us-ascii?Q?NGKXNq5MawMq9A5q7hAaz5GOhUtNit6hqQ+nGhuMnzYv5jL+iK1JTE7bxAJz?=
- =?us-ascii?Q?lN55heVbJH7jqTjaFoTnWPBNoVQpyZ/l33uJd2Peufyo49hbU9xA+ysm3QcL?=
- =?us-ascii?Q?KnnbeT0qsd3PjQFjv1OoYDVBnNUklvTuwi7CTXyAauAJoOuIXYDhEx8q/kBa?=
- =?us-ascii?Q?5RpCrLkzW7tfIgjzBwAUI/Ovg63JW3BHqy2EXXKX2GBA6u9oZpud7VJg7Plb?=
- =?us-ascii?Q?GI+8QFYBBZNhLdb+Sdh/r947jF63rQ5qqScapBj/Ek2sJc9ZhyXavw0M0a00?=
- =?us-ascii?Q?eaUQStCeclVdldiGAG3UuOKdijOJKBznZzHYwpBfv7ku31vxOXiz+lMb7j1S?=
- =?us-ascii?Q?ZDF4vsbLnItz8UN8jKSln4vDPZ5pmubQrHcmkLTyH+RTtm0elHX7kwqJJgDJ?=
- =?us-ascii?Q?FnY1YUTEaRNjh1COY5BBn76A8pQ9B3SaVkzYX2Y0H67DTGxs2EUff3aJNa+j?=
- =?us-ascii?Q?J6WYMRz45SvXi4wN6XgWs4s8RuoGUHCI/1r/3TgsmbQdy+Nyj8sIqQiQFSEK?=
- =?us-ascii?Q?BBC2DFLfADLjGxKmx567K0YER60VvohEbooUia084+vsij9u4vPeh/2f9wfn?=
- =?us-ascii?Q?/J15M6odJtbG6MMukyxs+Choz7ZcXJSJeqYEwDNUoKszS0T7FkwokEEyHZYg?=
- =?us-ascii?Q?BpOPqn9cH2COnYhSiok0tr2c8fvg0pJJqYtkidaXyRiTqwuEtqqEpVJVUjbI?=
- =?us-ascii?Q?bwBGvBvco07uB7ec9D4cEyke6g662RBNcQVCYE71woDqZTNz7rCRl7Qv3jl2?=
- =?us-ascii?Q?hl6FqNNhbSnMD8H0CnzPOd+rBzwl0GDU7oQHk1r+FTGEHVhDsiL+wqVLDuRg?=
- =?us-ascii?Q?PDFDJMevptx01xmdRC6GrLkylm0Mw1vnJ1oAfXkbwAIljDw=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?Dh2iS8bS94DNyc0yBnPKWkV4MmgkgEjoUlkGAF0fXA2kIA3eVjm2sO7CCdUt?=
- =?us-ascii?Q?F7dR+IopeFSHCfAKEhlYmEVMHlUQopiKqnlXtTngVKJ5FGgSuVn2wiK42Ex9?=
- =?us-ascii?Q?Hq7f8pFDEZflPOMRZMGmVjfY5b8FzSAakb7av9fbPasRpLWOJ6bUCGGt9y45?=
- =?us-ascii?Q?/lZjMSBr0OcL4x7+dYkFAIvqBkFC1DEjJR83dUaVwSrcYH+tnLE9I4d0r8g7?=
- =?us-ascii?Q?7NIQ7WLjcgIkc2B0PyYGbv8FLts85pBrjuaDhzwYake6mnqXzLp5RDgM3k+i?=
- =?us-ascii?Q?oJYfTlSl4FENVbqlWjtk4a3Pi0xzZ7RYXVbGMlD+yy9l8G0oiz5FlHCTZEOc?=
- =?us-ascii?Q?kIHEOpes6DGHQkNfpv5HXu2+nBx/q0273o7JS9HC+X/Nu83KaBkHVbQPs5x2?=
- =?us-ascii?Q?NaCWeaT+vDnsPoWW9NikdmgwuRPUeTioXph1cRrldpTkgmL0T1sBlFygkkWw?=
- =?us-ascii?Q?h0L8N7Rk2bEvSzo4k8x+aIavB4jLUUurhevMg+yVq1KtIRuzzbmwIP5mnvyi?=
- =?us-ascii?Q?8QFABJ7Cs9eQy066DERvYuGMGCiZzwkrAsyY64mXhqM+B6UfjmU/XVHX0xxS?=
- =?us-ascii?Q?d/JJlyD7+9FqRtNwHY0VdhBlQpxfbmuNzRM4zyTJehxP6vvpUVGwWhCgwqBS?=
- =?us-ascii?Q?c8iFBZwC1XsBXGZO8d0aHOoGotl6GKuszz7sqpxXSD12Wfo0ta7QF065UwAc?=
- =?us-ascii?Q?LCysHMQtqx5bhiin8LgbcIBOprfemAsdvZ4w0tWDafdZaJB7Wd7nQF7lFYVl?=
- =?us-ascii?Q?hfDr+Lyo5xbY9Y5Ib7zIAt9czJfPZIRDulQc68d/fR4F6elD0JW1uOlRgibZ?=
- =?us-ascii?Q?OL2hY/WfT3pueSp8MqgR+j8uMmDzrS3cWcRmLNkcSEiD2CAsXnTX0nwIR/cd?=
- =?us-ascii?Q?HFAuQReNvJz/OMLFnSbv9nv+a6nL3JVj2K+g2h6YU4Q4y6HD4brA50ZdZMnv?=
- =?us-ascii?Q?adW7W0AaGPfjsDyI31hB5ejg+UWREXy04xjCaQ6Zsl7GAO5MKLH7xKaz4GVM?=
- =?us-ascii?Q?KGMCoPxxhdOu32Uxj7kWaCSXCnQoGQujimP68UExvirSq+l6Zzu4nxo0hlMH?=
- =?us-ascii?Q?PDQTpNsbJAm+PwaXGMmhdcohFkDnQ2+e8d5xSv4GbmNLs68j9j0xFAWv89Ve?=
- =?us-ascii?Q?1MI3cXhETY6Zi+w7uZf3KNmZgb7vmJFCe8KirZ3EBQ4vb75jcwi+9LiZKDbr?=
- =?us-ascii?Q?mta14PmsHXNuOoFTz+6Da0jSnbxr5LF39XVIo3WMqTUH+yxiNas/Q2EbQqaa?=
- =?us-ascii?Q?TE5h7fiurPsdsMjHfStAHqyzRcKSH5ZMzy56IuYgzrmYhnaNZnN489BtHa5+?=
- =?us-ascii?Q?fexV7eStrMCNDP8TAKgHY0poNCjG5rFSI2EUR35/w6rDY4HyxFaI+QNS/J6r?=
- =?us-ascii?Q?qF5Y/Y0=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS0u4IVD
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so1262405e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:53:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796928782; x=1797533582; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mMhdihuPLUQd+FK1ZKCM1Z7uLtLplERFwS0ET/0C0FE=;
+        b=jS0u4IVDuKeEROjR7g2KHdOCDvG4chtvsW/1o2HPXzlA0BBstmRX9GA7S7lozYq4MW
+         rvWo0OBc6MW5CedZlTjcVUPDUH1UAcdPq+7OLZ8roN5movlm9GggIyc7xN1mknq5oEi4
+         iH0m5YUJignJoFzWSxcYxQ3SS39KzEDh+1ErMYVQggG4GsLOl0XbNMt2oQMwIs6YSDxg
+         /uG0MDfHVAm2lD0wq/anuazncxdBIrYTN/2tvfUdEIyt1BHNwDmDtbIDkI66M2C2YItm
+         FKHTzpHJNFdiC74RmT+E+mm3/LKit/HH69TaAomvsGQ06kBDjbY8eic5y+llB+2+ZU4H
+         E0ZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796928782; x=1797533582;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mMhdihuPLUQd+FK1ZKCM1Z7uLtLplERFwS0ET/0C0FE=;
+        b=xrJw4H8lNFNk98yQBY1bVzNGXihTo8oc7PFqAoZ7DkmPmG3zF6tYlPn/LGVJtTZB4s
+         LgSW18nY5lAr6t6vrc7EQi+tJBEhBf6nOlo9Q7fj2YnyUsM602JUXfy4GKzywT4wis5f
+         BsabrXPeUHXi/V7ffO+b77aoEQCsz6FqJOUclBMkZioCuppB3kZj5oW5tIemKQIP0lNT
+         Y0Dzdg1LgoTEVdNFFI80zpL9d6uDhpIWfoSH8xrPqjPzPyipUer/Yd0VUJpw/3oUtLrI
+         oFmVQ1toC+jCGIsQZvvS8B5TUzD9/IIyApnZVDLueHDZ8n+fQKLR/HhSDrDkonuOaWb9
+         hDDg==
+X-Forwarded-Encrypted: i=1; AL+hErHAndehOevwP3b85kjcArPrPBtnrY2LuriZWAhuLGc5IsH4jw70bUPC7XjYXVxQSjQyqpZjFnAVhuyDXns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XOzSJXF5GQrk6/4R/m8fxBMfueNu+8eDasxHfILaCFS2Xcc+a
+	QjUORuISLaT85PZhnaLMXwCE2ULhyXdAfO625WFaRyIwfFkmgNWLzDQN
+X-Gm-Gg: AZFdTZekVPjipk+0SPfa0jg3TliTvsjVyTXFQjtEf58PQlctRSLeA1o93+xM4XF9imq
+	89PhCg+A/73yE5ZWxoJ7M0o7t+QXSmQ7/YDxI3XTQ2qqrp6YEzWBufxm/fymoVmc34HQ8+h24nq
+	F4K8eS7Tusolv+KhS0lS9ExfS9fQcdAWEtkGse2eNywe9jNEoc4+R5hbnephywoy6S+C2RkC53j
+	Tv+CxoAGuXvHYZOZCM+FXe5yEZ4zJqZ96pWzQR072FHQnMvzE8q5hEPKpY6VrxOz6FWX+2WWPay
+	7CidEA2yn/tmLvo+Edn3viB2tfpE9EfKcSIfITCcZgABHCYqEltLzKL49GGia952pk9TmPfm4Ka
+	InYanucrxhSh3sNfdyBB5rrHECbx4YlN02nuS8lg5iSTPlIDvaLLan2VYh5JOgO4IVe16KW5tgv
+	1/t2A7WGI1TU6wCSoP3Zr8qwmE1UbQmJinlu+V0Ydf5qtNMUJEgnYdS9FBEjIzL9HBS37OwXx3K
+	XohFUuhKopBopUaPR+krrVhKks+N3Rp3mJ82OY4UzcOlo9Wm8dyQInkPF32djN0kxfALFsJChUk
+	OVyMJ19uT2LyWliBpajrQ/BK2qiO7dMlIWg=
+X-Received: by 2002:a05:600c:6814:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc27bbd387mr5010245e9.34.1796928781848;
+        Thu, 10 Dec 2026 10:53:01 -0800 (PST)
+Received: from gmail.com ([2a00:1bb8:11c:be97:58ac:63c1:646f:5db9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c66sm3641265e9.3.2026.12.10.10.52.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 10:53:01 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
+Date: Thu, 10 Dec 2026 19:52:52 +0100
+Message-ID: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,208 +119,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: d3851233-7294-4d91-8664-08df56eeb4e6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 18:52:14.6537
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVUPR02MB11491
+Content-Transfer-Encoding: 8bit
 
-From: Mukesh R <mrathor@linux.microsoft.com> Sent: Tuesday, December 8, 202=
-6 6:38 PM
->=20
-> Currently, mshv_map_user_memory() snoops into vma to get the mmio pfn
-> via vm_pgoff. This is not ok as no driver is allowed to snoop into the
-> vm_pgoff outside VFIO, and moreover, VFIO doesn't store the pfn there
-> anymore. So, if a malicous VMM calls this ioctl after somehow mapping
-> the PCI bars, system will crash. This code accidentally got checked in
-> during the big initial checkin. Remove it. Upcoming patches to add pci
-> passthru support on mshv using iommufd will add support for mmio mappings
-> on demand, so leave the create region logic in place.
->=20
-> Fixes: 621191d709b1 ("Drivers: hv: Introduce mshv_root module to expose /=
-dev/mshv to VMMs")
-> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+This series lets a VMM trace a guest kernel with BPF from the host. The
+host sends bpf() commands over vsock, a loader built into the guest
+kernel runs them, and the host reads the programs' ring buffers
+straight from guest memory. Nothing runs in guest userspace, and events
+cost the guest no exits and no copies.
 
-Sashiko seems to have a valid point about unhandled GPA intercepts.
-Other than that,
+At boot, after the late initcalls, and if the command line has
+bpf_loader.enable=1, a kernel thread connects to the host on vsock port
+191 and answers requests in turn: run a bpf() command through
+kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
+or close an fd a command returned. The protocol is in
+include/uapi/linux/vsock_bpf.h.
 
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+For example, to load an empty fentry program, Hearth sends a le32
+length of 164, then this request:
 
-> ---
->=20
-> V1:
->  - Reword commit log message, and add Fixes: tag.
->  - Remove unused mmio_spa parameter from hv_do_map_gpa_hcall()
->  - Nit code changes.
->=20
->  drivers/hv/mshv_root.h         |  1 -
->  drivers/hv/mshv_root_hv_call.c | 26 +++-----------------------
->  drivers/hv/mshv_root_main.c    | 27 ++++++++++-----------------
->  3 files changed, 13 insertions(+), 41 deletions(-)
->=20
-> diff --git a/drivers/hv/mshv_root.h b/drivers/hv/mshv_root.h
-> index 1f086dcb7aa1..6a5e7339f804 100644
-> --- a/drivers/hv/mshv_root.h
-> +++ b/drivers/hv/mshv_root.h
-> @@ -281,7 +281,6 @@ int hv_call_create_partition(u64 flags,
->  int hv_call_initialize_partition(u64 partition_id);
->  int hv_call_finalize_partition(u64 partition_id);
->  int hv_call_delete_partition(u64 partition_id);
-> -int hv_call_map_mmio_pages(u64 partition_id, u64 gfn, u64 mmio_spa, u64 =
-numpgs);
->  int hv_call_map_gpa_pages(u64 partition_id, u64 gpa_target, u64 page_cou=
-nt,
->  			  u32 flags, struct page **pages);
->  int hv_call_unmap_gpa_pages(u64 partition_id, u64 gpa_target, u64 page_c=
-ount,
-> diff --git a/drivers/hv/mshv_root_hv_call.c b/drivers/hv/mshv_root_hv_cal=
-l.c
-> index e761addda50e..f627011c632b 100644
-> --- a/drivers/hv/mshv_root_hv_call.c
-> +++ b/drivers/hv/mshv_root_hv_call.c
-> @@ -183,7 +183,7 @@ int hv_call_delete_partition(u64 partition_id)
->=20
->  /* Ask the hypervisor to map guest ram pages or the guest mmio space */
->  static int hv_do_map_gpa_hcall(u64 partition_id, u64 gfn, u64 page_struc=
-t_count,
-> -			       u32 flags, struct page **pages, u64 mmio_spa)
-> +			       u32 flags, struct page **pages)
->  {
->  	struct hv_input_map_gpa_pages *input_page;
->  	u64 status, *pfnlist;
-> @@ -191,13 +191,10 @@ static int hv_do_map_gpa_hcall(u64 partition_id, u6=
-4 gfn,
-> u64 page_struct_count,
->  	int ret =3D 0, done =3D 0;
->  	u64 page_count =3D page_struct_count;
->=20
-> -	if (page_count =3D=3D 0 || (pages && mmio_spa))
-> +	if (page_count =3D=3D 0)
->  		return -EINVAL;
->=20
->  	if (flags & HV_MAP_GPA_LARGE_PAGE) {
-> -		if (mmio_spa)
-> -			return -EINVAL;
-> -
->  		if (!HV_PAGE_COUNT_2M_ALIGNED(page_count))
->  			return -EINVAL;
->=20
-> @@ -228,8 +225,6 @@ static int hv_do_map_gpa_hcall(u64 partition_id, u64 =
-gfn, u64
-> page_struct_count,
->  					break;
->  				}
->  				pfnlist[i] =3D page_to_pfn(pages[index]);
-> -			} else {
-> -				pfnlist[i] =3D mmio_spa + done + i;
->  			}
->  		if (ret)
->  			break;
-> @@ -269,22 +264,7 @@ int hv_call_map_gpa_pages(u64 partition_id, u64 gpa_=
-target,
-> u64 page_count,
->  			  u32 flags, struct page **pages)
->  {
->  	return hv_do_map_gpa_hcall(partition_id, gpa_target, page_count,
-> -				   flags, pages, 0);
-> -}
-> -
-> -/* Ask the hypervisor to map guest mmio space */
-> -int hv_call_map_mmio_pages(u64 partition_id, u64 gfn, u64 mmio_spa, u64 =
-numpgs)
-> -{
-> -	int i;
-> -	u32 flags =3D HV_MAP_GPA_READABLE | HV_MAP_GPA_WRITABLE |
-> -		    HV_MAP_GPA_NOT_CACHED;
-> -
-> -	for (i =3D 0; i < numpgs; i++)
-> -		if (page_is_ram(mmio_spa + i))
-> -			return -EINVAL;
-> -
-> -	return hv_do_map_gpa_hcall(partition_id, gfn, numpgs, flags, NULL,
-> -				   mmio_spa);
-> +				   flags, pages);
->  }
->=20
->  int hv_call_unmap_gpa_pages(u64 partition_id, u64 gfn, u64 page_count_4k=
-,
-> diff --git a/drivers/hv/mshv_root_main.c b/drivers/hv/mshv_root_main.c
-> index cc2cfce2aefd..f2ecf8aa9341 100644
-> --- a/drivers/hv/mshv_root_main.c
-> +++ b/drivers/hv/mshv_root_main.c
-> @@ -1345,16 +1345,8 @@ static int mshv_prepare_pinned_region(struct
-> mshv_mem_region *region)
->  }
->=20
->  /*
-> - * This maps two things: guest RAM and for pci passthru mmio space.
-> - *
-> - * mmio:
-> - *  - vfio overloads vm_pgoff to store the mmio start pfn/spa.
-> - *  - Two things need to happen for mapping mmio range:
-> - *	1. mapped in the uaddr so VMM can access it.
-> - *	2. mapped in the hwpt (gfn <-> mmio phys addr) so guest can access it=
-.
-> - *
-> - *   This function takes care of the second. The first one is managed by=
- vfio,
-> - *   and hence is taken care of via vfio_pci_mmap_fault().
-> + * This is called for both user ram and mmio space. The mmio space is no=
-t
-> + * mapped here, that should happen later during intercept on demand.
->   */
->  static long
->  mshv_map_user_memory(struct mshv_partition *partition,
-> @@ -1363,7 +1355,7 @@ mshv_map_user_memory(struct mshv_partition *partiti=
-on,
->  	struct mshv_mem_region *region;
->  	struct vm_area_struct *vma;
->  	bool is_mmio;
-> -	ulong mmio_pfn;
-> +	size_t vma_sz;
->  	long ret;
->=20
->  	if (mem->flags & BIT(MSHV_SET_MEM_BIT_UNMAP) ||
-> @@ -1372,13 +1364,18 @@ mshv_map_user_memory(struct mshv_partition
-> *partition,
->=20
->  	mmap_read_lock(current->mm);
->  	vma =3D vma_lookup(current->mm, mem->userspace_addr);
-> -	is_mmio =3D vma ? !!(vma->vm_flags & (VM_IO | VM_PFNMAP)) : 0;
-> -	mmio_pfn =3D is_mmio ? vma->vm_pgoff : 0;
-> +	is_mmio =3D vma ? !!(vma->vm_flags & (VM_IO | VM_PFNMAP)) : false;
-> +	if (is_mmio)
-> +		vma_sz =3D vma->vm_end - mem->userspace_addr;
->  	mmap_read_unlock(current->mm);
->=20
->  	if (!vma)
->  		return -EINVAL;
->=20
-> +	/* Upon mmio intercept, entire region will be mapped */
-> +	if (is_mmio && mem->size > vma_sz)
-> +		return -EPERM;
-> +
->  	ret =3D mshv_partition_create_region(partition, mem, &region,
->  					   is_mmio);
->  	if (ret)
-> @@ -1400,10 +1397,6 @@ mshv_map_user_memory(struct mshv_partition *partit=
-ion,
->  					    HV_MAP_GPA_NO_ACCESS, NULL);
->  		break;
->  	case MSHV_REGION_TYPE_MMIO:
-> -		ret =3D hv_call_map_mmio_pages(partition->pt_id,
-> -					     region->start_gfn,
-> -					     mmio_pfn,
-> -					     region->nr_pages);
->  		break;
->  	}
->=20
-> --
-> 2.51.2.vfs.0.1
+   off  field                     value
+     0  op                        1    VSOCK_BPF_OP_BPF
+     4  arg                       5    BPF_PROG_LOAD
+     8  attr_size                 112
+    12  nr_bufs                   2
+    16  bufs[0].attr_off, .len    8, 16    insns
+    24  bufs[1].attr_off, .len    16, 4    license
+    32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
+          insn_cnt                2
+          insns, license          0    filled in by the guest
+          expected_attach_type    24   BPF_TRACE_FENTRY
+          attach_btf_id           the BTF ID of the traced function
+   144  buffer 0                  r0 = 0; exit
+   160  buffer 1                  "GPL"
+
+The loader copies the attr into a zeroed union bpf_attr, points insns
+and license at the buffers, and calls kern_sys_bpf(). A shorter attr
+reads as zeroes, and a longer one is taken if its tail is zero, as with
+bpf().
+
+A whole session, for one tp_btf program that writes each exec's comm
+to a ring buffer:
+
+  host (VMM)                              guest
+                                          kthread: connect(2, 191)
+            <---- vsock REQUEST ---------
+            ----- vsock RESPONSE ------->
+  BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
+            <---- map_fd ----------------
+  OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
+                                           keeps a map reference
+            <---- 18 page addresses -----
+  BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
+            <---- prog_fd ---------------
+  BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
+            <---- link_fd ---------------
+
+                    events: no messages, no exits
+                                          exec -> program runs,
+                                          record in the ring buffer
+  reads the producer position,
+  the record, and writes the
+  consumer position, all in
+  guest memory
+
+  OP_CLOSE link_fd  -------------------->  close_fd(): detached
+            <---- 0 ---------------------
+  OP_CLOSE prog_fd  -------------------->  close_fd(): freed
+            <---- 0 ---------------------
+
+Each request and reply is a le32 length and the struct, one at a time.
+The ring buffer's pages stay allocated, for later programs too, until
+the host closes map_fd.
+
+Patch 1 adds map_get_pages, a map operation that gives the struct pages
+mmap() would map, in the same order; ring buffers implement it. Patch 2
+is the loader.
+
+Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
+vsock device is the host end:
+
+ - tp_btf, fentry and fexit programs, several at once, sharing a ring
+   buffer;
+ - ring buffers of 64 KiB, 4 MiB and 64 MiB;
+ - loading, attaching, detaching and unloading programs while the
+   guest runs, from Hearth's QMP monitor; a reload is the new programs
+   loaded and attached, then the old ones unloaded, and a load the
+   verifier rejects leaves the running ones as they were;
+ - cost per event in the guest, against a 671 ns getppid(): an empty
+   fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
+
+Prior work: Leonardi et al. [3] inject BPF programs from the host
+through a guest agent on virtio-serial, which forwards their events;
+virtio-trace [4] spliced ftrace pages to the host through a guest
+agent too; and Joel Fernandes suggested the VMM pass BPF programs to
+the guest for paravirtualised scheduling [5]. I found no loader in the
+guest kernel.
+
+Why not an agent, then? It needs no kernel change, but needs a working
+guest userspace, starts only after init, can be killed, and copies
+every event out. Nor is the guest's userspace always the host's to
+change, as Joel Fernandes noted for Android guests [6]. Here the guest
+kernel cooperates once, by building the loader in.
+
+Questions:
+
+ 1. vsock, or a dedicated virtio device? I wrote that first [2]; it
+    works the same, but needs a device ID and VMMs that implement it.
+ 2. The guest runs what whoever listens on the host's port 191 sends.
+    The loader is built in but off unless the command line enables it,
+    and its port, settable with bpf_loader.port, stays in the reserved
+    range, which with vhost-vsock only a privileged host process can
+    bind. Is that enough or should it refuse to run in confidential
+    guests (TDX, SEV-SNP)? I haven't explored this topic deeper.
+ 3. Is map_get_pages the right interface? I have gone through several
+    iterations here and I may be a bit out of my depth with all the
+    solutions, so I kept this one as a fair compromise. A scatterlist
+    sounds natural here, but would suit a dedicated virtio device
+    (question 1) better than vsock.
+
+Limitations: built in only, as kern_sys_bpf() is in the BPF_INTERNAL
+namespace; fds inside a bpf() attr are not checked against those the
+loader created; one connection, with no reconnect, so programs do not
+survive live migration; the verifier log is not returned, as it is
+written with copy_to_user().
+
+The code and changelogs were written with an AI coding assistant
+(Claude Opus 5.5, in Claude Code), from my design and directions; I
+have reviewed the code line-by-line and made several improvements from
+the original. I know vsock and virtio well, but had not worked with
+BPF's kernel internals before, so there I relied on the assistant more
+than I would like: map_get_pages, the use of kern_sys_bpf(), and the
+handling of the attr and the fds deserve a closer look from BPF
+reviewers. The idea for this came over a weekend when I was thinking
+of a solution to more easily trace Hearth guests (something I do often
+for my technical writing).
+
+Above all, I would like to know whether there is interest in having
+something like this upstream, before I invest more time in it.
+
+[1] https://github.com/StjepanPoljak/Hearth/tree/vsock-bpf
+[2] https://github.com/StjepanPoljak/linux-virtio-bpf/compare/v7.4-rc1...virtio-bpf-fentry
+[3] https://doi.org/10.3390/fi18100555
+[4] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
+[5] https://lore.kernel.org/all/CAEXW_YR5weKdRD3DfJCUPr4eyXtj=HgTqw0=oV_0Kh2VDVhDdg@mail.gmail.com/
+[6] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
+
+Stjepan Poljak (2):
+  bpf: Add a map_get_pages map operation
+  vsock: Add an experimental BPF loader for the host
+
+ .../admin-guide/kernel-parameters.txt         |  16 +
+ include/linux/bpf.h                           |  10 +
+ include/uapi/linux/vsock_bpf.h                |  78 +++++
+ kernel/bpf/ringbuf.c                          |  16 +
+ kernel/bpf/syscall.c                          |  12 +
+ net/vmw_vsock/Kconfig                         |  11 +
+ net/vmw_vsock/Makefile                        |   1 +
+ net/vmw_vsock/bpf_loader.c                    | 308 ++++++++++++++++++
+ 8 files changed, 452 insertions(+)
+ create mode 100644 include/uapi/linux/vsock_bpf.h
+ create mode 100644 net/vmw_vsock/bpf_loader.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.53.0
 
