@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918770;
-	b=ehWc3GBa24WQ+VeGClX1BHEovz5UaQDvssLQLDwui5sGstw0sp+BP6qIyXLarhNFEnab
-	 V/douCoMMitm9Lc1BUwS+at8XNHln/g8KpqPiOUABEZmLtErBRvU/n9UBvLSJAIXP37CW
-	 jVBAJ4wFCroGZBNEvHc/uYJJ1xMZdpgTJQvfBrMLnq0+EvzvZlsNfDI+N7NIE6HCtTsFG
-	 7fFlkfwe6rL+ylIspCUQgQy5YF2XhF/xjEosi8sZ6ic3xsrhZtlQIEiyVT6rkCRB8PQx8
-	 Rx9Jhxug8U7QeeIFNEddPx6VSeZ2oP37Xp+DZaCY9dKg+pvrIqFNEzbw5pndRLpdpSg==
+	t=1796918771;
+	b=sNOvh4ZQifzTN6Pu3psSQEXiofJ69gM+nIc4N3CMKQrFjpSFLqwV0JlAVWCiXDLG6nwJ
+	 XBOIbRJp/Psk7ejVCW3GW7eAoAWqnR2ebEtjHEqS3zEPWRYzj3ZHuKTyJiMa/D/18peAf
+	 rQ+YZfT4Y7E/OczeGVqYjnK6EsDFDh3qz+Uu8WBa2XGqp+FtVVOzJD/kpFyKR5dy4fP1V
+	 r89gmVivrNwr2DjXeSgA2xnNgUK1hYiAgjSR8wiZimA+lCFbL8aJ08yNSgr13Wh75/B9n
+	 OtcXnxOFuTNo1tfUcVkZLRkXgImvvqFkX9IRB2LIDCVinagH2LcwS4z4OB0PJxmpTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918770;
-	h=DMARC-Filter:DKIM-Signature:Cc:From:Content-Transfer-Encoding:
-	 X-Lms-Return-Path:X-Mailer:Content-Type:To:Date:Mime-Version:Subject:
-	 X-Original-From:In-Reply-To:Message-Id:References;
-	bh=RNDRU7Ra8IW6pa6jzWH01R5SjyGs8t3thwYl2kfh/Xw=;
-	b=OL4VM+aue1Ssh70eFX0RbzWz8hU9HtzowyamH3cqX3Dqa+tl04raWALjcLqEZ+w8YInP
-	 3MvHQH4ZG3p9fVpOBb/WwN+6hdgU283ixDr/kc+FQEQ2PeSkLPToYwkWtnI+DH2+QFzfC
-	 TKAmYsrJzZ1GX5XAkMklxFLTdZrjOwXkAz59zS1qeQnT0MCEf1qpca08DcXd6cULgw/YJ
-	 C+HItpfC3OqTHOGuS9kchMTB91Dlqa9A8k5tuqHWzdlYkeCLsWx+JQ1R7Zt0TzoCjU0No
-	 67oad4xXYO8XzA8U7umx/KNooSnqlkmrABcMphLylCkygQx2PKjaoUyNg/H2aSld0fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918771;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=HB+kOMvJRfNtRvs4/99uDvSoG1n1s3n6Jb8iLhNK0Fw=;
+	b=4gfYAtypBOq+kK0HVhw9ZKW5KKm7aG2CL4O+8DiyEZlza8h5uO5LLYGaKbIUyjN1EoMp
+	 91a8UwF1g4TBYHZ+PZbh8B9fWQMv7UDigtRo8tbtiwlHPTdIOVfnabYNnBK1env+7R3l8
+	 6uMJNpd2rQp7RjWB9W1kyb5rN44QVemK3Iln/zVC0qVBAjVIX8quAlIJOyjeCXlGb15cb
+	 02b6Ftr83I0xQT8cd6OiuU5yWj+BDooWmcoAGYvf4QxI0iczrWakxTqYuoon6m7Aj0bY2
+	 7z+H5l03QV1Y++IniNlfkfHOo1j0iGyLmw6CJUXSHBVW4mbZbF8eTuL8ByvivqsKh1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=GqufGoEY;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E530606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A998C606A329
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E530606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=GqufGoEY
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796918765; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=RNDRU7Ra8IW6pa6jzWH01R5SjyGs8t3thwYl2kfh/Xw=;
- b=GqufGoEY77szONmHKZ1MuxaZ1XoB2hwy9SPWjLj6eHEg/CVpDREmwPHRxjZaup2VuDmMOI
- NDXfKeA5xhDhqcfWkeFv+ZhHoio1UBLUmN39Ot99SkQqtoda2BJPNtlGWSXbfAYyP9eKyb
- 8VlstcIrDKo8e4knmgScQWrwZhGQwkh4hdP/vD/BT0Uhi+935ccR45G9YP5Ar3N21OWYJK
- dFEBFUg8vMZkhnVyA9ztHu/65XoLo0Gwh9cxFBzI7Hb+cfvst9WzZCBo10nvM5QLlR1lAt
- mmcKlLJ2yE5YqknXjLMfNTD5JYau+ZP5FBe0m97VBp4Hssr533cxg44x93bN8A==
-Cc: <io-uring@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	"Zhao Gongyi" <zhaogongyi@bytedance.com>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b1acdeb+0f6cf9+vger.kernel.org+zhaogongyi@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-To: <axboe@kernel.dk>
-Date: Fri, 11 Dec 2026 00:05:34 +0800
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A998C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip2t1796918742tc1cba187
+X-QQ-Originating-IP: kL7qHN36yu0ifupOsS7HTa5CHv9M/WENaecyKNJeHS8=
+Received: from [192.168.30.244] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 00:05:40 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 18300458931059552115
+EX-QQ-RecipientCnt: 13
+From: Xilin Wu <sophon@radxa.com>
+Date: Fri, 11 Dec 2026 00:05:16 +0800
+Subject: [PATCH v2 10/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align
+ reserved-memory with latest firmware map
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,80 +53,159 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: [PATCH 1/2] io_uring/sqpoll: stop SQE submission during teardown
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-In-Reply-To: <20261210160535.54513-1-zhaogongyi@bytedance.com>
-Message-Id: <20261210160535.54513-2-zhaogongyi@bytedance.com>
-References: <20261210160535.54513-1-zhaogongyi@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-10-213d08b9c7df@radxa.com>
+References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
+In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3113; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=dpNkkcpG7xBX6KxkmTDzcese907+NsqnzfYODPSV+Mo=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3d5R+x7e2He1o8f2++9/f/C3cRTnPfvRYk37pave
+ KvZha20O0pZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAExEx5qR4TaHg9OibVyelb1C
+ 3YWBj3/bbjn0X7b2tI6RzK7Vs2JypzAy3Ftqfka66fZC+SMCCgv9dS6Zqj0znZEi9n7xYanKlVP
+ bGQA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OZZSS56D9fAjW5dS9FQkbONXqA/9JguRMjtuwgfd9E0r/ucldUAv9kx3
+	T3orgHahz208KRrMi/0S374tgdaLmx+oCStkPg3CYxZ1Y1Cz+VHWixgsQsa6RR7Ga7HHbG9
+	U+FfEUhWKzPHZyPMgN9tsByGew6jRT1B3T44OU8Gy9/K4iGLe8fVdKZ35bzwt6BaOFwhzsc
+	k3ebIFjL68+gTDX8SehuWQsCO4NFwfF4gguSrZZXuqfELH3e3L2hbgLEh0GvwxlfjlGzQpX
+	m9gy74os0vwQpKuPKRX0QI+9djYRJYt5ecc9wFcJlga9fvBYGpdBahvGUiD3vPe12elpT1f
+	5pHd0+Q+UGhHK7SvbEQcCtg8s70DxBV/9s6J8pfJUvPlORGUr7dubRvuAXaUbbIL3n5eGIl
+	pf6WOSR/E+TRPqhabxWzQnQrJ2F/m/46h1D/apkuaJzXyYUrm2LNlHtddsTuW6GdrsfdghU
+	EI3h4YeGuX4OfmK/qTOuQU8+WHJ9F1qSU84J2uWr8UM6QjIZbpqaLVmp2vW9VQ/R0XCWmq0
+	s23eue8mzadF2a40L4Ghw0aZgTd3VSJ7OaO/RJL1N5VsQ4XUN2dlfGXeUPRentLr72okgJv
+	rXfCIsDkdFeex0rqsfRHpdjkyFizbqHMT/oumAjogdLa1g5ml7YuPqn7VRBen//7yzdyo/s
+	POWeSbd7oZ+FvLqcm1y5NXUKjjLlRDmoGlYY6r16+Gf/DFjwMNPdnhHJknbU4zAy00mYQww
+	zUP5RiY0W3yWIJfg4o12Ddie0zLuWTY4AsmcSsHxnYmehoLUqrkCShnYq2hmx8gZzrIiKh8
+	onMMNNvE2mUIC/1daq72I4swK8nFMOSNGUhTwHtMiWL3j8Q0EoXZHzeRL7EIQK85EGFeeqS
+	T/Y28z27AlN509sEwS2u4gv7tVID+e+soD8Ln4/O4xwzprDZQPWvmV7jqmDfyx5JGg/piYt
+	N2GBIEm6NOcEe7esQ6DNq+6OSQ1DChPPbXDE46Z5ridPTgpYppaEOt3XqYEKata+jkdJdjK
+	QOdtWmhokWL0TtSsN4d/zb8wKXsZ4gGvjGEuXWWjgKIsch7JJfME2LvvnpS8c=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-io_ring_ctx_wait_and_kill() kills the ring refs only after taking
-->uring_lock. SQPOLL holds that lock while submitting an SQE batch. In
-the reported hang, io_uring_release() waited for the lock while SQPOLL
-ran io_queue_deferred() under io_submit_sqes().
+The current board DTS no longer matches the reserved-memory carveouts
+used by the latest official Dragon Q6A firmware. Update the memory map
+to keep the DTS in sync with firmware expectations.
 
-Publish a stop flag before waiting for the lock and check it between
-SQEs. Keep percpu_ref_kill() under the lock to serialize it with request
-refills. Continue reaping IOPOLL completions after submission stops.
+In this memory map the ADSP remote heap is a fixed carveout at
+0xc6500000, reserved by the firmware. Replace the dynamically allocated
+region from kodiak.dtsi with a static one at that address.
 
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- include/linux/io_uring_types.h | 3 +++
- io_uring/io_uring.c            | 5 +++++
- io_uring/sqpoll.c              | 4 ++++
- 3 files changed, 12 insertions(+)
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 43 +++++++++-------------
+ 1 file changed, 17 insertions(+), 26 deletions(-)
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 7a83511..dd2785c 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -340,6 +340,9 @@ struct io_ring_ctx {
- 		/* internal state flags IO_RING_F_* flags , mostly read-only */
- 		unsigned int		int_flags;
+diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+index 2b7b1a5282a8..73b811b1697a 100644
+--- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
++++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+@@ -22,7 +22,9 @@
+ #include "qcs6490-audioreach.dtsi"
  
-+		/* sqpoll stop-submitting flag, set on teardown */
-+		bool			submission_stopped;
-+
- 		struct task_struct	*submitter_task;
- 		struct io_rings		*rings;
- 		/* cache of ->restrictions.bpf_filters->filters */
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index e04c869..58f05c1 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -2176,6 +2176,9 @@ int io_submit_sqes(struct io_ring_ctx *ctx, unsigned int nr)
- 		const struct io_uring_sqe *sqe;
- 		struct io_kiocb *req;
+ /delete-node/ &adsp_mem;
++/delete-node/ &adsp_rpc_remote_heap_mem;
+ /delete-node/ &cdsp_mem;
++/delete-node/ &gpu_zap_mem;
+ /delete-node/ &ipa_fw_mem;
+ /delete-node/ &mdmss0_pa_cooling_map;
+ /delete-node/ &mdmss0_modem_cooling_map;
+@@ -41,7 +43,6 @@
+ /delete-node/ &wlan_ce_mem;
+ /delete-node/ &wlan_fw_mem;
+ /delete-node/ &wpss_mem;
+-/delete-node/ &xbl_mem;
  
-+		if (unlikely(READ_ONCE(ctx->submission_stopped)))
-+			break;
-+
- 		if (unlikely(!io_alloc_req(ctx, &req)))
- 			break;
- 		if (unlikely(!io_get_sqe(ctx, &sqe))) {
-@@ -2660,6 +2663,8 @@ static __cold void io_ring_ctx_wait_and_kill(struct io_ring_ctx *ctx)
- 	unsigned long index;
- 	struct cred *creds;
+ / {
+ 	model = "Radxa Dragon Q6A";
+@@ -202,43 +203,33 @@ user-led {
+ 	};
  
-+	/* stop SQPOLL submission before blocking on ->uring_lock */
-+	WRITE_ONCE(ctx->submission_stopped, true);
- 	mutex_lock(&ctx->uring_lock);
- 	percpu_ref_kill(&ctx->refs);
- 	xa_for_each(&ctx->personalities, index, creds)
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 144688e..1a620cf 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -231,6 +231,10 @@ static int __io_sq_thread(struct io_ring_ctx *ctx, struct io_sq_data *sqd,
- 	if (cap_entries && to_submit > IORING_SQPOLL_CAP_ENTRIES_VALUE)
- 		to_submit = IORING_SQPOLL_CAP_ENTRIES_VALUE;
+ 	reserved-memory {
+-		xbl_mem: xbl@80700000 {
+-			reg = <0x0 0x80700000 0x0 0x100000>;
++		lpass_ml_mem: lpass-ml@81800000 {
++			reg = <0x0 0x81800000 0x0 0xf00000>;
+ 			no-map;
+ 		};
  
-+	/* stop submitting, but keep draining ->iopoll_list below */
-+	if (READ_ONCE(ctx->submission_stopped))
-+		to_submit = 0;
-+
- 	if (to_submit || !list_empty(&ctx->iopoll_list)) {
- 		const struct cred *creds = NULL;
+-		cdsp_secure_heap_mem: cdsp-secure-heap@81800000 {
+-			reg = <0x0 0x81800000 0x0 0x1e00000>;
++		cdsp_secure_heap_mem: cdsp-secure-heap@82700000 {
++			reg = <0x0 0x82700000 0x0 0x10000>;
+ 			no-map;
+ 		};
  
+-		camera_mem: camera@84300000 {
+-			reg = <0x0 0x84300000 0x0 0x500000>;
++		adsp_mem: adsp@8b800000 {
++			reg = <0x0 0x8b800000 0x0 0x2800000>;
+ 			no-map;
+ 		};
+ 
+-		adsp_mem: adsp@84800000 {
+-			reg = <0x0 0x84800000 0x0 0x2800000>;
++		cdsp_mem: cdsp@8e000000 {
++			reg = <0x0 0x8e000000 0x0 0x1e00000>;
+ 			no-map;
+ 		};
+ 
+-		cdsp_mem: cdsp@87000000 {
+-			reg = <0x0 0x87000000 0x0 0x1e00000>;
++		video_mem: video@8fe00000 {
++			reg = <0x0 0x8fe00000 0x0 0x500000>;
+ 			no-map;
+ 		};
+ 
+-		video_mem: video@88e00000 {
+-			reg = <0x0 0x88e00000 0x0 0x700000>;
+-			no-map;
+-		};
+-
+-		cvp_mem: cvp@89500000 {
+-			reg = <0x0 0x89500000 0x0 0x500000>;
+-			no-map;
+-		};
+-
+-		gpu_microcode_mem: gpu-microcode@89a00000 {
+-			reg = <0x0 0x89a00000 0x0 0x2000>;
++		gpu_zap_mem: zap@90300000 {
++			reg = <0x0 0x90300000 0x0 0x5000>;
+ 			no-map;
+ 		};
+ 
+@@ -258,12 +249,12 @@ qtee_mem: qtee@c1300000 {
+ 		};
+ 
+ 		trusted_apps_mem: trusted-apps@c1800000 {
+-			reg = <0x0 0xc1800000 0x0 0x1c00000>;
++			reg = <0x0 0xc1800000 0x0 0x2200000>;
+ 			no-map;
+ 		};
+ 
+-		debug_vm_mem: debug-vm@d0600000 {
+-			reg = <0x0 0xd0600000 0x0 0x100000>;
++		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@c6500000 {
++			reg = <0x0 0xc6500000 0x0 0x800000>;
+ 			no-map;
+ 		};
+ 	};
+
 -- 
-2.39.5 (Apple Git-154)
+2.56.1
+
