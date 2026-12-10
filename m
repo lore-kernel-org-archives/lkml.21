@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909777;
-	b=F2aPXR8OPOpasC4pFln4pHLETCqZgIhY5yo9EDTWcL5Lyx1zlR0pCLtIYO3RE6KJiKeE
-	 BM4ydgP9DSrfYZmaFmMR63sWTMKCdHmnaBNKGav01zg9TErEcdjAmAB4Rm60zSgJB1ROw
-	 GN1FCphq6kghfqNDkqEKTf/OmoXLBIOrQVDT97v9rWuNgaWHYQcwdGen2K5zFqdjgJqxz
-	 hdo2npkbnpoA4DY1+xJbKLaF6dIYpYcCo9cumFSQKzmgL0mpkdxBMTQgEzo8vJw/gBC+x
-	 yqRdnnkytrASuWkUkozobbFTlZlLCqTzueDJ5dIFijJhLmJzuCQGPpS48e/P09Ci4dw==
+	t=1796909780;
+	b=j09QktRDJHswUplHdyBKX6YLUlsFR8Q52TVcbXN4K2/pKu2Yz9BjBuJwjcesdRvNxaHV
+	 MBe/22FTI6JlD9iY/UMOnsalAm9y+Gc1p2nTrk1H4DJRhzllIT0oi6EEq+pOhvb3WQXl8
+	 kcaimJBIS8l0ijy/0YTpH89DXjktFccT2jAOT23R2UoA/4ZP+6YSzgCPL39CGqsRThhqH
+	 bML7xsGLeng2fOzkoEi798xIKv42J+/GonjP6/tUF2CgU4vo7Kn/iATgiNFdsXMxe0fWP
+	 3pq7GevHQ14vErKn9TQh6LKFnBXgk2ehttlyLv9a6kKFEwHGTEbiWu+TrrA6wlGGEEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909780;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xXgFhvCw4J5s1LF8hGypLEdpJniKZ3oApIeWm8reIkE=;
-	b=dTHpC6/OltotlQj03aeOU5tSxqp2fOzOzn0M1V/zlH0H5FlBNTBrMyC/U98FbUgP5e10
-	 +0JF+zPDEgTod2PGIqVoxyjj3eEFQsy52/PiMRZcVPe2svzkiqKi8q1SyrDzJQ9z7k5IT
-	 RBOX+5n2YBxzoJ95uJJRmeQW4N44kNeVYoH5Vw9bpEo4Obz/rtafqaNKhqzMa2C1zVlem
-	 Hs6gqEQ6RApmWrlnuoX+2LvtxD6OqCz8hjoxGIyfrBC2yHNf24jR4Au0WN4dsamhK0BEm
-	 fpUdTTy3YqZ87KfscL0Ekixki8TsYmIrMWh8Yocw1BXrbfsW0Y7684oAwF3vHmXVflA==
+	bh=hjFv5TjcKIKHI/k5Flz14aG0Wy2ZDrEfH+gYAMgqrjg=;
+	b=Tf1NCC92mXC/ASHcdXtkypReNPrWb5k7R7f9vbPqmETeg6aZd4rlc3dXoK4/EuRMG7BD
+	 GHWimscEkcinRk3Kz7Dbf+yaEwhoz35J/54/roVaC39b7aqGxd34Q3uGxi26POxY59EfH
+	 OwGn2d+qjgFiE6MetgRuZfhoIxaH2GmOAQ/3r1NzBuKI/qvU5drA0FcQxzF9Xi2pOB9AU
+	 e4Zs2gylvQdZ7NMW+nurzCNbshosIFfXq6yDLHVejzgE43oGDhWl+2TyBhj942asfLl8p
+	 s5ZutXl+wzXaGuuiaMz1wJZHMkC39C0/hdLfUZbq2EkqvfvG3taM9iM8/d6TiXeGkRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="I/l6gXcA";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oIF5Onek;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17014606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17014606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51445606A334
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51445606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I/l6gXcA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oIF5Onek
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796909777; x=1828445777;
+  t=1796909780; x=1828445780;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=xXgFhvCw4J5s1LF8hGypLEdpJniKZ3oApIeWm8reIkE=;
-  b=I/l6gXcA4bnyoxojKSwuPb7I2GGXvzY1wPD4VRxHXuCBD/e2pEozw1ab
-   Svehn5sGVKRHHlEj6Hok8E7vzcfS9x1lVlSMy5uf18ACC2gElVccSMu0k
-   arzZlNioZEO5uXI0cSRJTXSs+3WxnNlC424+c91j8KFWdHqqk/UvgevC1
-   JNbvbo3tw8AmP96ia7JwabfyYaPlIB4kbmnkbHupWv7Xnzc4QPPqjiwJp
-   j2MoSGf8wMn+xDxRBd83bG5xaeJhsXLyHPc0IpFcL1NA5YRJseV5IY5DC
-   7Zwfi6jJlHK6wOlwNfeAjkgT3s0xHJpNWdVHA25BJ5ZOHm8g7F8RJSKwQ
+  bh=hjFv5TjcKIKHI/k5Flz14aG0Wy2ZDrEfH+gYAMgqrjg=;
+  b=oIF5OnekNc907hpAfHC7dYu3nt+FfazsXpPU8L9JjC5ZR7MVFTLC+uAk
+   a8L4LqXuF+9ScxpuAQDntBRKTGx8OtH9V2osYckLTJwLsSyNI4khFud+U
+   tTpHJMq5S0EBJrvL93Dea9nw85oBUCiHpzZY1ltbaco+84MrkfJmvtP47
+   AxAY/sLuTRyCyQ0HDKIgCgxFg0u2Io5/CL5g3B1+hp7EvuxbP+9dlOAaG
+   kRhLilOdbJ0N9kVRMsx5kCn3bXz6corZYcU76z3sJlBtmYvAZA7GXGTRc
+   yLSuKxYw6A3GvKIwFcfAD7V3RGXeVtfLU3dj43ubu2TE7ykjVc9kinN28
    g==;
-X-CSE-ConnectionGUID: KBZrGvHgQcetVD247bCgMw==
-X-CSE-MsgGUID: LRBGhnB4RSiCliuHY0+aQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891201"
+X-CSE-ConnectionGUID: eelc0uoMShqFTjg8BchU6A==
+X-CSE-MsgGUID: WMVuN36eQ9O6MFwLhnPsSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891219"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5891201"
+   d="scan'208";a="5891219"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:17 -0800
-X-CSE-ConnectionGUID: rLlvTmFySYy0xI282yWjmQ==
-X-CSE-MsgGUID: xCjRVdgHSrqjrjZ41KCGQA==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:20 -0800
+X-CSE-ConnectionGUID: dVexPjt6TgOHAIzgRZk5kQ==
+X-CSE-MsgGUID: y+BzOtUxQGGUD0/FvP+4vg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15699358"
+   d="scan'208";a="15699382"
 Received: from chenyu-dev.sh.intel.com ([10.239.62.184])
-  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:36:14 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:36:17 -0800
 From: Chen Yu <yu.c.chen@intel.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com
@@ -75,9 +75,9 @@ Cc: tglx@kernel.org,
 	chen.yu@linux.dev,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 10/13] x86/resctrl: Parse ACPI CMRC table
-Date: Thu, 10 Dec 2026 21:24:50 +0800
-Message-Id: <f5fba61e0b0d2b3c49583068a30bf265055967a7.1796906740.git.yu.c.chen@intel.com>
+Subject: [PATCH v11 11/13] x86/resctrl: Add the ERDT CMT scale
+Date: Thu, 10 Dec 2026 21:24:51 +0800
+Message-Id: <89bfc98bc2565d270e1792ce4fc577ef396c2bfb.1796906740.git.yu.c.chen@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796906740.git.yu.c.chen@intel.com>
 References: <cover.1796906740.git.yu.c.chen@intel.com>
@@ -92,236 +92,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CMRC (Cache Monitoring Registers for CPU Agents Description) sub-table of
-ERDT describes the MMIO registers used to read the LLC occupancy counters of an
-ERDT domain.
+The limbo handler polls the LLC occupancy of limbo RMIDs and makes an RMID
+available for reuse once its occupancy drops below
+resctrl_rmid_realloc_threshold. User space sets this threshold in bytes by
+writing to the "max_threshold_occupancy" file. The occupancy counter only has
+the granularity of its scale, the number of bytes one counter unit represents,
+so resctrl_arch_round_mon_val() rounds the written byte value down to a multiple
+of that scale before it is stored in resctrl_rmid_realloc_threshold.
 
-Reading the LLC occupancy of an RMID via MMIO, rather than via
-MSR_IA32_QM_EVTSEL and MSR_IA32_QM_CTR, requires the following data from the
-CMRC sub-table:
+resctrl_arch_round_mon_val() uses the CPUID-provided scale. LLC occupancy read
+via ERDT is instead scaled by the CMRC up_scale of each ERDT domain.
+resctrl_rmid_realloc_threshold is a single global value, so one scale has to be
+derived from the per-domain values.
 
- - Where the counters are: the base address and size of the domain's
-   monitoring register block.
- - How the counters are laid out: the index function, clump size and clump
-   stride, which locate the counter of a given RMID within that block.
- - How to interpret a counter value: the flags, which indicate whether a
-   counter can report that its data is unavailable, and up_scale, which
-   converts a counter value to bytes.
+A single threshold matches a value that every domain can measure only if all
+domains share the same scale. According to the design, the CMRC CMT Counter
+Upscaling Factor is architecturally guaranteed to be identical in every CPU L3
+RMDD.
 
-The LLC occupancy read path needs all of this data on every read. The limbo
-handler also needs up_scale to round its occupancy threshold.
+Round the threshold with this common scale when LLC occupancy is read via ERDT.
+Treat ERDT domains that disagree on the scale as a firmware bug and do not use
+ERDT, so that resctrl keeps reading LLC occupancy via MSR with the
+CPUID-provided scale.
 
-Parse each CMRC sub-table and reject it if it is truncated, uses an
-unsupported index function, has a zero clump size, or has an up_scale that is
-zero or does not fit the unsigned int that resctrl scales monitoring values
-with.
-
-Keep the monitoring register block of each ERDT domain, together with the CMRC
-data that describes its layout, with that ERDT domain, so that the LLC occupancy
-read path can quickly find the monitoring registers of the domain being read.
-
-Suggested-by: Tony Luck <tony.luck@intel.com>
+Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
 Tested-by: Hongyu Ning <hongyu.ning@linux.intel.com>
 Signed-off-by: Chen Yu <yu.c.chen@intel.com>
 ---
 Changes since v10:
-- Reject a CMRC up_scale of zero. (Reinette Chatre, sashiko)
-- Introduce erdt_ioremap(), erdt_iounmap_domain() and
-  erdt_domain_info::base[] here, as the RMDD control register mapping
-  that used to add them is dropped. (Reinette Chatre)
-- Reject an MMIO region with a zero physical address in erdt_ioremap()
-  (local sashiko).
-- Drop the explicit iounmap() when kmemdup() of the CMRC fails, as
-  cleanup_one_domain() already unmaps the region(local sashiko).
-- Changelog: use MSR_IA32_QM_EVTSEL and MSR_IA32_QM_CTR, and list what
-  is actually validated instead of "validate the data above".
+- Require the CMRC up_scale to be identical in every ERDT domain, which
+  the architecture guarantees, instead of using the largest one. Treat
+  domains that disagree as a firmware bug and do not use ERDT.
   (Reinette Chatre)
+- Add a comment explaining why truncating the u64 up_scale to an
+  unsigned int is safe. (Reinette Chatre)
+- Changelog and erdt_cmt_scale comment: drop the incorrect claim that a
+  larger scale yields a lower threshold. (Reinette Chatre)
 
- arch/x86/kernel/cpu/resctrl/erdt.c     | 95 +++++++++++++++++++++++++-
- arch/x86/kernel/cpu/resctrl/internal.h | 16 +++++
- 2 files changed, 108 insertions(+), 3 deletions(-)
+ arch/x86/kernel/cpu/resctrl/erdt.c     | 33 ++++++++++++++++++++++++++
+ arch/x86/kernel/cpu/resctrl/internal.h |  1 +
+ arch/x86/kernel/cpu/resctrl/monitor.c  |  7 ++++--
+ 3 files changed, 39 insertions(+), 2 deletions(-)
 
 diff --git a/arch/x86/kernel/cpu/resctrl/erdt.c b/arch/x86/kernel/cpu/resctrl/erdt.c
-index f4d260a61c2d..de5644c73ea4 100644
+index de5644c73ea4..3cfb0a119231 100644
 --- a/arch/x86/kernel/cpu/resctrl/erdt.c
 +++ b/arch/x86/kernel/cpu/resctrl/erdt.c
-@@ -10,6 +10,7 @@
- #include <linux/acpi.h>
- #include <linux/overflow.h>
- #include <linux/resctrl.h>
-+#include <linux/sizes.h>
+@@ -35,6 +35,15 @@ static u16 first_rmdd_domain_id;
+ /* Largest RMID that is valid in every ERDT domain. */
+ static unsigned int erdt_max_rmid;
  
- #include <asm/apic.h>
- 
-@@ -21,6 +22,7 @@ static LIST_HEAD(domain_info_list);
- static bool erdt_enabled;
- 
- #define ERDT_VALID_REVISION		1
-+#define CMRC_SUPPORTED_INDEX_FN		1
- #define RMDD_FLAG_CPU_L3_DOMAIN		BIT(0)
- #define ERDT_DOMAIN_ID_UNSET		-1
- 
-@@ -38,6 +40,12 @@ bool erdt_support(int flag)
- 	return false;
- }
- 
-+/* ERDT is in use when at least one feature is backed by ERDT. */
-+static __init bool erdt_in_use(void)
-+{
-+	return erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
-+}
++/*
++ * Used only to round the global resctrl_rmid_realloc_threshold for the limbo
++ * handler. resctrl_rmid_realloc_threshold is exposed to user space as a single
++ * global value, so ERDT uses one scale derived from the per-domain
++ * cmrc->up_scale values, which must be consistent across different
++ * domains.
++ */
++static unsigned int erdt_cmt_scale;
 +
- /*
-  * ERDT can only be used for a feature that the CPU enumerates and the user has
-  * not disabled. Keep in sync with erdt_in_use().
-@@ -47,14 +55,42 @@ static __init bool erdt_may_be_used(void)
+ bool erdt_support(int flag)
+ {
+ 	return false;
+@@ -55,6 +64,14 @@ static __init bool erdt_may_be_used(void)
  	return rdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
  }
  
--/* ERDT is in use when at least one feature is backed by ERDT. */
--static __init bool erdt_in_use(void)
-+static void __iomem *erdt_ioremap(resource_size_t base, u32 num_pages, const char *desc)
- {
--	return erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
-+	void __iomem *addr;
-+	unsigned long size;
++unsigned int erdt_get_cmt_scale(void)
++{
++	if (!erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC))
++		return 0;
 +
-+	if (!base) {
-+		pr_warn(FW_BUG "Invalid %s phys addr 0\n", desc);
-+		return NULL;
-+	}
-+
-+	if (check_mul_overflow(num_pages, SZ_4K, &size))
-+		return NULL;
-+
-+	addr = ioremap(base, size);
-+	if (!addr) {
-+		pr_warn(FW_BUG "Failed to map %s at phys addr %pa (size: %u pages)\n",
-+			desc, &base, num_pages);
-+	}
-+
-+	return addr;
++	return erdt_cmt_scale;
 +}
 +
-+static void erdt_iounmap_domain(struct erdt_domain_info *domain)
-+{
-+	for (int i = 0; i < ERDT_MMIO_NUM_TYPES; i++) {
-+		if (domain->base[i]) {
-+			iounmap(domain->base[i]);
-+			domain->base[i] = NULL;
+ static void __iomem *erdt_ioremap(resource_size_t base, u32 num_pages, const char *desc)
+ {
+ 	void __iomem *addr;
+@@ -283,6 +300,21 @@ static __init bool parse_rmdd_table(struct acpi_subtbl_hdr_16 *rmdd_hdr)
+ 	else
+ 		erdt_max_rmid = min(erdt_max_rmid, rmdd->max_rmid);
+ 
++	if (domain_info->cmrc) {
++		/*
++		 * The u64 up_scale is truncated to an unsigned int. This is safe
++		 * because cmrc_init() rejects an up_scale that does not fit.
++		 */
++		unsigned int cmt_scale = domain_info->cmrc->up_scale;
++
++		if (!erdt_cmt_scale) {
++			erdt_cmt_scale = cmt_scale;
++		} else if (erdt_cmt_scale != cmt_scale) {
++			pr_warn(FW_BUG "Inconsistent CMRC up_scale across different domains\n");
++			goto cleanup;
 +		}
 +	}
- }
++
+ 	list_add(&domain_info->entry, &domain_info_list);
  
- static void cleanup_one_domain(struct erdt_domain_info *d)
- {
-+	erdt_iounmap_domain(d);
-+	kfree(d->cmrc);
- 	kfree(d);
- }
- 
-@@ -88,6 +124,49 @@ static __init bool cacd_init(struct acpi_subtbl_hdr_16 *subtbl,
  	return true;
+@@ -434,6 +466,7 @@ void erdt_exit(void)
+ 	valid_subtbl_mask = 0;
+ 	first_rmdd_domain_id = 0;
+ 	erdt_max_rmid = 0;
++	erdt_cmt_scale = 0;
  }
  
-+static __init bool cmrc_init(struct acpi_subtbl_hdr_16 *subtbl,
-+			     struct erdt_domain_info *domain_info)
-+{
-+	struct acpi_erdt_cmrc *cmrc = (struct acpi_erdt_cmrc *)subtbl;
-+
-+	if (cmrc->header.length < sizeof(*cmrc)) {
-+		pr_warn(FW_BUG "Truncated CMRC sub-table\n");
-+		return false;
-+	}
-+
-+	if (cmrc->index_fn != CMRC_SUPPORTED_INDEX_FN) {
-+		pr_info("Unsupported CMRC index function %u\n", cmrc->index_fn);
-+		return false;
-+	}
-+
-+	if (!cmrc->clump_size) {
-+		pr_warn(FW_BUG "CMRC clump_size is zero\n");
-+		return false;
-+	}
-+
-+	if (!cmrc->up_scale) {
-+		pr_warn(FW_BUG "CMRC up_scale is zero\n");
-+		return false;
-+	}
-+
-+	/* resctrl scales monitoring values with an unsigned int. */
-+	if (cmrc->up_scale > UINT_MAX) {
-+		pr_warn(FW_BUG "Insane CMRC up_scale value 0x%llx\n", cmrc->up_scale);
-+		return false;
-+	}
-+
-+	domain_info->base[ERDT_MMIO_CMRC_BASE] =
-+		erdt_ioremap(cmrc->cmt_reg_base, cmrc->cmt_reg_size, "CMRC base");
-+	if (!domain_info->base[ERDT_MMIO_CMRC_BASE])
-+		return false;
-+
-+	domain_info->cmrc = kmemdup(cmrc, cmrc->header.length, GFP_KERNEL);
-+	if (!domain_info->cmrc)
-+		return false;
-+
-+	return true;
-+}
-+
- static inline struct acpi_subtbl_hdr_16 *next_subtbl(struct acpi_subtbl_hdr_16 *subtbl)
- {
- 	return (void *)subtbl + subtbl->length;
-@@ -144,6 +223,16 @@ static __init bool parse_rmdd_table(struct acpi_subtbl_hdr_16 *rmdd_hdr)
- 
- 			subtbl_mask |= BIT(ACPI_ERDT_TYPE_CACD);
- 			break;
-+		/* An RMDD table supports at most one CMRC sub-table */
-+		case ACPI_ERDT_TYPE_CMRC:
-+			if (subtbl_mask & BIT(ACPI_ERDT_TYPE_CMRC))
-+				break;
-+
-+			if (!cmrc_init(subtbl, domain_info))
-+				goto cleanup;
-+
-+			subtbl_mask |= BIT(ACPI_ERDT_TYPE_CMRC);
-+			break;
- 		default:
- 			break;
- 		}
+ static __init int enumerate_erdt_table(struct acpi_table_header *table_hdr)
 diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
-index 6bc45f41ff46..cda86ab46db1 100644
+index cda86ab46db1..c5fc099fb7a7 100644
 --- a/arch/x86/kernel/cpu/resctrl/internal.h
 +++ b/arch/x86/kernel/cpu/resctrl/internal.h
-@@ -28,14 +28,30 @@
-  */
- #define MBM_CNTR_WIDTH_OFFSET_MAX (62 - MBM_CNTR_WIDTH_BASE)
+@@ -295,6 +295,7 @@ static inline bool intel_handle_aet_option(bool force_off, char *tok) { return f
  
-+/**
-+ * enum erdt_mmio_type - Index into erdt_domain_info::base[] for each MMIO region
-+ * @ERDT_MMIO_CMRC_BASE: CMRC monitoring register base address
-+ * @ERDT_MMIO_LAST: Last MMIO region type
-+ */
-+enum erdt_mmio_type {
-+	ERDT_MMIO_CMRC_BASE,
-+	ERDT_MMIO_LAST = ERDT_MMIO_CMRC_BASE
-+};
+ bool erdt_cpu_has(int flag);
+ bool erdt_support(int flag);
++unsigned int erdt_get_cmt_scale(void);
+ __init void erdt_init(void);
+ void erdt_exit(void);
+ bool erdt_try_bind_domain(int cpu);
+diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
+index 47891d9c7383..cca25978fd96 100644
+--- a/arch/x86/kernel/cpu/resctrl/monitor.c
++++ b/arch/x86/kernel/cpu/resctrl/monitor.c
+@@ -417,9 +417,12 @@ __init int snc_get_config(void)
+ 
+ unsigned int resctrl_arch_round_mon_val(unsigned int val)
+ {
+-	unsigned int scale = boot_cpu_data.x86_cache_occ_scale;
++	unsigned int scale = erdt_get_cmt_scale();
+ 
+-	/* h/w works in units of "boot_cpu_data.x86_cache_occ_scale" */
++	if (!scale)
++		scale = boot_cpu_data.x86_cache_occ_scale;
 +
-+#define ERDT_MMIO_NUM_TYPES	(ERDT_MMIO_LAST + 1)
-+
- /**
-  * struct erdt_domain_info - L3 domain ERDT information
-+ * @base:	Array of ioremapped MMIO region base addresses, indexed by ERDT_MMIO_*
-+ * @cmrc:	Copy of the ACPI CMRC sub-table for this domain
-  * @cpu_mask:	CPUs belonging to this resource management domain
-  * @dom_id:	L3 cache ID shared by all CPUs in this domain
-  *		(ERDT_DOMAIN_ID_UNSET if unset)
-  * @entry:	Links into the global domain_info_list
-  */
- struct erdt_domain_info {
-+	void __iomem		*base[ERDT_MMIO_NUM_TYPES];
-+	struct acpi_erdt_cmrc	*cmrc;
- 	struct cpumask		cpu_mask;
- 	int			dom_id;
- 	struct list_head	entry;
++	/* h/w works in units of the occupancy scale */
+ 	val /= scale;
+ 	return val * scale;
+ }
 -- 
 2.25.1
 
