@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796901823;
-	b=lSE7WZl713P9zI9fC0EqQSo4uGHh/QsSO/6MMXFIdBXbSBMspOffIpDa8lbO8iPLl6nk
-	 GoQXNeqBFkfYfpzaeEfGjAyUXWFctiZSfK7ZT3/Bc3HzQYD2BleoAgViw+aCdEH1cWjG/
-	 V5SFTKVW+KOihBTFSrVd6/4+26993RZrBb6/CegUWneqnBQKwihCXtevynREyA3NST0Nj
-	 xvvZ37DmI/pkUYnnc3AsR0/xyHxWG7JImKM0bCITCZL63ahDLZB6/kOYEQtlMcaGFkwDF
-	 OW2YqYTF0HBVZOtOHmnT7WOdpYB3HAKYai8t3oa2Lg/v9jmyyUSa0DgbJUcLrqShEdg==
+	t=1796901818;
+	b=HmBkp8UKSqKo07LzWs0+k3vafR9RQn70EOmW6Sg6WDx+/wcDUkmZM9HTY27CHM5LCG5C
+	 qc6EJGfOxHYoZxkF2l5YcW7I7vhOMzws6Fcv/1HV7k+SUKFr0egxvNuuTvimHPq7KJnZC
+	 kOScWQ0oneiWs9kdIvhRfxIKwerwoNCk62i5B2XKQEdEsF3IIEHDSkaIjZhVQaXqf5hsP
+	 wP6xVN80wpe7mW1DbnlFio9RFr+r1TEH42bIjYj/bXiiZrCjV+zXwSWVuFXMorPC3SoeA
+	 +cwUWST4QW3jObjvmq34llhcSd8buOUm3WHrf/0DGTxe37dAOo012IBDi0jZj1HEOag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-	b=49jKX1AYsJxefWJYVmV7CdPv6UXi4iFKDk4lgkFCrQCVq5qZaAiJtAbVtsIa0ss/HzIO
-	 o60ZoIt2P0rUrz4h6rAluaFTfvsj8wyFMsWFUo5PEBedr0EG5W/HYxBHAnEusYgDw/VML
-	 asI8HLtmX7xO+IQkFCHxpAL0qBL+VF4P9K+149Gy9cffz3xPkZOErq9CbvRo4AMXI1EBr
-	 1iA6vk6WapE8dm/v5Kmdy79CgloHanWRqhnwkRwLf1eBZ6TmSNpP5SLHhDEh24baAbgzV
-	 GUOC6OfLrE9RsB/RzqtZ592o05MbWVckPAY0VwhW5QET+tUkbPVgfca0aoCPEOxTOgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901818;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dA2QVadRTKC1j5r3fIL5Bng3cjzl5oyoSrJHBCQQ57Y=;
+	b=oKKyyqDmuPsh7U276MinsCndf8HXhq6QPeF/7eO4IE3bUwB0bmPaLYS76CKuO00gMGH9
+	 IpQYQC5B7F7nbgFf6+Tlmg+mWAj4WMUE5rueVgGf0JfoLvZdIq/SB/b1seqTaMV++MCVg
+	 2vhszVqwynLKLBYzWKej0qdPzSGgVf5gGDyyfcVYMJzKk3//q4PUy74YzAGvTUZ7Z2+7Z
+	 ZA6xHsNx0J7SDyeGa/jqWYlcMHxuTrtCC8Tzas2Bw33BnBXqHoN5d7WprTQKGxl0FvdIh
+	 Ne2gGBMQOgAuRel9ebafAo4x2zQN7Ul0VbzADFcUi5IAllg7bFyECPFmGdm7YYUOIkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=cEtdgCIe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3IC613z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C00606A33B;
+	Thu, 10 Dec 2026 11:23:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3IC613z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796901818;
+	b=lX42JSmT6Ewt52nIlTmwQYmFyCP9Spak0GGyHEkftStcFs8brfrACVXp/LVgDyhymjTi
+	 gSp1n+pXeZxL2f8ZS/DCXimCGxWJvpgCm2XAWcSX/jU2aER6HdTA0cv/ZPuLaHAy7hLKZ
+	 TIymVQUZEW6vBS+zYdw5+ckD4UIU+wTQR86Dw9SwqiwwxLuZK8B5JCxuicl85prQHpJeE
+	 zxR0W5qp9sJ8ffKsNhsEeS9a8MTlG20OSxS2nVlZzYDeE9Vc7ofO82XMHSkpbXdPR7hOO
+	 m6TKFOBbX2fImT6p3cUrEJbim939GPHYyn4JRcR9v7WWtiRB986el6BrM9sO6uLxZgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796901818;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dA2QVadRTKC1j5r3fIL5Bng3cjzl5oyoSrJHBCQQ57Y=;
+	b=z3gGv4aPUvUFIOI45X8mvtWG443vXwKBkRf3/UcMGpD6gZWdWvFCMOSS+gpxjVapaBp1
+	 yj6ybjB5BCiiUwL2wTpw4U/yYbByhYjgus/TIopnSR39p+EATDmlYlugOKWY8w6AP0baq
+	 ZbHlCH/4RsfIi+CqCVjRM76j8BIjOJUNtEdrzwk07FM8ZeginvwpICoVt3UW3UG+9tBOY
+	 dpcXjWUJ8s0W6ESELcDI8kGC6vgqgS7KwfPstkNFSIQ16i06KkNrdc3nDv4bn/SPIPM57
+	 OF0I65plcBoV2cl3R/LR2jikBx9GFkGrLUaI/BJfWwN2TIWmPsVSEcBB2eJ5atJxSyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37CE606A33C
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:23:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37CE606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=cEtdgCIe
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5545be0390so304073366b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:23:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796901821; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AiHJ71NIAWSe06bPQbNQ56IhKVtcmt1QMlf39JFYgDyci2SI+28RtA1OlHli7DEau2
-         y/PfdAP22qd5uLYtBhw3ADXw4HUQTLSj+7wG78ZgM+XHLsLhX0FWFCzcEX5eClSYT+ON
-         VI5iM7MNuJQDQlE09EajgKEI5qcHG/+vGNSR1TEkskpbBSIBHBKrrZtX0S+OvTX90p3S
-         QBesz/1a2dXK5jPhkmDXSQPcHfT/e27G+qGnP6X5p3Hmr8Yh6NiU4jkaQ9V43An8E7OP
-         duaJEbZfH8GGTySl0aBmqAzyNs3NTsaqrtLXja7kCqhltku8agBPJGzOZClXyJB1Y/ie
-         FrkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-        fh=bgd7qCk9cC+9i9EULoeb/njGxEnOw0mEXWraJ2c8wCY=;
-        b=h35Ud4ZtbpV5i3yGKMLt1bliyIYdQUXlkwZlrBbR/xaBT0YGeJPn29qyQSSWMrhN9A
-         +mks57HMrxBlYM0U8nWS9kp7ttmKrrGp19RmHTHYINOYiEJipd3+heiAwVUjrsYko6AH
-         4ib5zXl8qOukPIqzMUye6X6CXYjNPMWnAHL4rOap8ENsb+I2uaJrl2LQZ+1PLe8ArpVe
-         d/hMQzemBHFvuDB53a46j4Lbd63QF5719Xopo/QN41CCX+q2p+RNvBwPPqDenak6KHaj
-         SVQgtXRmJtVA+UoAgBGBUqvy9E1kShCB+C+8YzEKEhB1k4QAgEqRUmFHC/l1drYsCpoc
-         HNDg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1796901821; x=1797506621; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-        b=cEtdgCIesEF6iW6eertBOtIC0sT0qi/gpU166ivS/hucRJXNPEY3/MtLVgBVEWc7z/
-         uG+S0zLhRvL0J+h1GajLnX7s+WApFGWUsVANdg/4cILIM4fFUFYDR0z+WUZ93Kxy6Beo
-         4r/eP2eIs/9900R7N4Dw87/+TanfgVgQY6K3yMP6WfQyTfqHzTirzvUrHVdI0k3ltWOn
-         RIyaWNamtYmhIktp1JG+UbTMwQK8UXOBM6iOdIBP9WySgnkdEvLNCEK0b5ZqnSsZBdJr
-         cnPzs4I9+7YW6MTonucjJb//hHloXaxG0st85Za4mt4ZzFJ6/hkYQjqc7De7Ev90EfJZ
-         Wq9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901821; x=1797506621;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wjx2NhL31uLxuKRI5KG6ksFkbrBiTCgLh3yc324aHFI=;
-        b=p3Z4HCf8NnfSt87infRMhqSrBxRD+pZcnLWCA27qPIJSjToh9+Qs3/oNoX+bUwxgvP
-         ltRSmRA+L42KF03MFcV2mT9AWv6D2IlH44Jnkhuiy/DgSVVirM/4RTORD6TRMpNoGxzw
-         sd7VSY1NcYrJ6Wrpp/IHGAtjvVvSvAfqaeSCuBRp6z0yluc2bC4edMZ4GOom7aTGwR8k
-         g+hJjFFa8y36dEDB5L+wyMtT30p2Cp9Mkum1RRM/bYIHS9/QTB0MCr1UY1xhHcnN9EgE
-         3US+YEKYwBKtHXY7PKVGn/EVsxiAmB/aUSjw163tVCISrYhTAuYAAjL+VhOKYpsfO0y4
-         xOFw==
-X-Forwarded-Encrypted: i=1; AL+hErENFOr9yJKIfCKQIZ9RZ+nwJgE3rzdEn2whLQvYxSgVEhKMo35fD0G1vKrIm/qepUhghsnoTC/xWgmUmTw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VRPKfPZiba3GjOdBpImkb00HpBrLlZyEYFWPcpaD9C5j65N/J
-	7PXWRVDupbwaqzUhVqmE4RfCyd8ebT9kz24ZxZAmH6wDbaqzWVBXzL1Ur5L6QSTe6YIvgHmymoK
-	/efDIjMKUhEQc8TUlk+P+wXTOSb46+waHr8bCIIxBcQ==
-X-Gm-Gg: AZFdTZcdxnVFs3dAUxouZwCzHw8Lc9uXQ7MxHmQDwLCgM4MV/u/ADuXKNBrQYlmWkOS
-	4aEOPNLtNjAVXKDN89cWwl7ZlcN5oU0wMR0ym2kpLN5cN5VrfESt47X/xEuSIrQS+hPYqrfxZ4J
-	or6lAX5w6aopBRQ3lGYaXY7cxBq31wKaWSwtOTRyEk+LBJb61rwZ3wAawZFXVHpbjehbv1E2C/G
-	WNlzS+lG2rjsPllpSoKWQTsaiOlfBPhnvUXOXVH6XjqCtC+EfwnrITwWcd/KjhK4iA8b3pg5JZO
-	RoxDZNR+3vU5351gHA9CmW7GPvUT6RmDt/G8dRoqO2FPiBcrqHTx2NJquEsfwF+7il9MVFjQ8dB
-	+UOpk53EmXPusd6q/pQwwJtPvr7QQN6MfOz4=
-X-Received: by 2002:a17:907:2d87:b0:c55:83d9:9817 with SMTP id
- a640c23a62f3a-c55965d5910mr387066166b.9.1796901821062; Thu, 10 Dec 2026
- 03:23:41 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7B38E1F00A11;
+	Thu, 10 Dec 2026 11:23:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901818;
+	bh=dA2QVadRTKC1j5r3fIL5Bng3cjzl5oyoSrJHBCQQ57Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=R3IC613zPF3kqiaJor9FiEg4oiT+bLzQsDDaFJV/D8pwa514BDBYRGvjc9T70M0vH
+	 t3YFc05/zcFImAlCUMZRndnpcYY7yGkZB4Cuxeek0mIyPINGse5a5JDcorm9FN6mrg
+	 UfLt59Jk3fsj1bGrJ+kqrJl7E4KGHalKoFEc5tK28R8blHPYrEDTXtw34eXkUQitXo
+	 moMDoSf/+cz/X9J2817/Yu5ed9zfQluObGECVBV/6oDXxCZHpofpzSU8sUwKo8dJwN
+	 3A43cCUwod9bcUscbWnQLdIRHYfhcYBq3vSDH+CkiaHPx3DhsOrkpSowVR0J4qPRp2
+	 VdICk+Ste1dAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 035D751F69;
+	Thu, 10 Dec 2026 11:23:37 +0000 (UTC)
+From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
+Date: Thu, 10 Dec 2026 12:23:25 +0100
+Subject: [PATCH 4/6] media: dvb-frontends: mxl5xx: Improve SNR and signal
+ strength reporting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,62 +83,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207141707.927138-1-rmustafin@cloudlinux.com> <179689067351.3148.33244166449591959@kernel.org>
-In-Reply-To: <179689067351.3148.33244166449591959@kernel.org>
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-Date: Thu, 10 Dec 2026 18:23:30 +0700
-X-Gm-Features: Aa3M54p7-HH3h_6ltbylAQBnO7YOeBJwojTUnhTSDlU6qVDPOb8iNVLDMNbyc1c
-Message-ID: <CAG6=z5tduTROp8JKLMB6PGEtz1Kazq-9B2opPj9AEutiajtQ9A@mail.gmail.com>
-Subject: Re: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, netdev@vger.kernel.org, 
-	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-mxl5xx-improvements-v1-4-c4443f31b5ef@gmx.net>
+References: <20261210-mxl5xx-improvements-v1-0-c4443f31b5ef@gmx.net>
+In-Reply-To: <20261210-mxl5xx-improvements-v1-0-c4443f31b5ef@gmx.net>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Daniel Scheller <d.scheller@gmx.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901815; l=1470;
+ i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
+ bh=UZkBQzZCjlXc4PArHLAP6GjYejqW8NclbRkES4VhLdw=;
+ b=oXESfsHcWmTCgJY916XveIENFfqg7MdzX6l6pLybisFPw2G2WgKkLINYQA75aTRFt3TjPfBrV
+ RRRzyjfMGPCCTUFH7gQ2boXgt6vPwmYBrfUidAT9SroZlQD5cJMlJ18
+X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
+ pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
+X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
+ auth_id=1685
+X-Original-From: Daniel Scheller <d.scheller@gmx.net>
+Reply-To: d.scheller@gmx.net
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 3:17 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > - if (toobig && xfrm6_local_dontfrag(sk)) {
-> > + if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
-> > xfrm6_local_rxpmtu(skb, mtu);
->
-> Can this hand the outer tunnel endpoint address to the socket that sent
-> the inner frame?
+From: Daniel Scheller <d.scheller@gmx.net>
 
-This is pre-existing. Before commit 1620c88887b1 ("xfrm: Fix the usage
-of skb->sk") this condition used skb->sk, and this patch restores that.
-The outer address comes from xfrm6_local_rxpmtu(), which this patch
-does not change.
+The retrieved register values may contain bits outside the valid 16-bit
+range. Mask off those bits before interpreting the values as signed 16-bit
+integers.
 
-> [ ... ]
-> Another option is to take the DONTFRAG/rxpmtu path only when
-> sk == skb_to_full_sk(skb), or at least only when both are in the same
-> netns.
+Cast the resulting values to s64 before scaling them by 10 to match the
+type of the DVB frontend statistics values.
 
-Steffen, taking this path only when sk == skb_to_full_sk(skb) would
-avoid the outer address. The ip6_tunnel case from the v1 review would
-then get EMSGSIZE with the inner address, instead of the path MTU
-report with the outer one. Should this go into this patch or into a
-separate one?
+This aligns the reporting with the out-of-tree driver.
 
-> > - } else if (!skb->ignore_df && toobig && sk) {
-> > + } else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
-> > xfrm_local_error(skb, mtu);
->
-> Is the fix complete? The IP-TFS too big check seems to have the same
-> mismatch between the sk argument and skb->sk.
-> [ ... ]
-> Could iptfs_is_too_big() be gated on skb_to_full_sk(skb) in the same
-> way? Alternatively, xfrm_local_error() could use skb_to_full_sk(skb)
-> and return on NULL, which would stop the oops at both sites.
+Fixes: 3c4e04153f9a ("media: dvb-frontends: MaxLinear MxL5xx DVB-S/S2 tuner-demodulator driver")
+Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
+---
+ drivers/media/dvb-frontends/mxl5xx.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-IP-TFS has its own output path, which this patch does not reach. It is
-fixed in a separate patch with its own Fixes tag and Cc stable:
-https://lore.kernel.org/all/20261127142550.66326-1-rmustafin@cloudlinux.com/
+diff --git a/drivers/media/dvb-frontends/mxl5xx.c b/drivers/media/dvb-frontends/mxl5xx.c
+index 9ec57cc3329f..6d7e611a56fa 100644
+--- a/drivers/media/dvb-frontends/mxl5xx.c
++++ b/drivers/media/dvb-frontends/mxl5xx.c
+@@ -525,7 +525,7 @@ static int read_snr(struct dvb_frontend *fe)
+ 	mutex_unlock(&state->base->status_lock);
+ 
+ 	p->cnr.stat[0].scale = FE_SCALE_DECIBEL;
+-	p->cnr.stat[0].svalue = (s16)reg_data * 10;
++	p->cnr.stat[0].svalue = (s64)(s16)(reg_data & 0xffff) * 10;
+ 
+ 	return stat;
+ }
+@@ -583,7 +583,7 @@ static int read_signal_strength(struct dvb_frontend *fe)
+ 	mutex_unlock(&state->base->status_lock);
+ 
+ 	p->strength.stat[0].scale = FE_SCALE_DECIBEL;
+-	p->strength.stat[0].svalue = (s16) reg_data * 10; /* fix scale */
++	p->strength.stat[0].svalue = (s64)(s16)(reg_data & 0xffff) * 10; /* fix scale */
+ 
+ 	return stat;
+ }
 
-An early return in xfrm_local_error() stops the oops, but the frame is
-dropped without any error. Gating the caller on skb_to_full_sk(skb)
-lets a forwarded frame get the ICMP error instead.
+-- 
+2.56.1
 
-Br,
-Rustam
+
