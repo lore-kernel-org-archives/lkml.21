@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892208;
-	b=q2n28L3sNRGa6k/SPxcIlrS+ivDRR6iY6uyQdLFVTlZe7Ban/tDfLvowlrPqHbx1OPTo
-	 Ber4fysTZ3UDkotuSBC8UZly2kTSP17IDG3fwakQotstmHWVIfT5K7j4NhwgseFx4QLq1
-	 cz5L+QvBChegSE1rjTb5fJAPMc881JtBY8IK/jy9WgDlnpcnnfnwwZUqb5c57PwpsyJOL
-	 gTtxtME+wkL7NLJbdfTsIC+I5LEtsuBoj8E1BYoyIOYNk+f3vN/cMlCL2mo6bQ6Pwqdnx
-	 lND6rgID4BE+B9IdbcGMkX/aFz8cJd37mZldzIoOpWULLKuNqceWmc/iph1dB/s03qg==
+	t=1796892235;
+	b=2dVlBc4i1p1Bu/rKqgJd2r5tRtople1dhhVGTs2UYvTETv+dEODvEjwCq1b5DOIsArBV
+	 SZIECAF5UVz4lOcZ95CGCwXvsXL7wb36kGoz0LQl32ENGA/IP8iMPlYbaX4biB4yhe8QF
+	 ZsRE3cRt1y7CnhHsBClq0NtHx9X2ZQJr4LtAj51EYRYCBN5vCafbfz7NagSnMOlEs/ww2
+	 ZuOMoO6Tmf7+G8DVUcAPrSQlUfIBUThmDfDU1cnHF56u5CV99zK/yLRCaaA5X3oLORTM3
+	 qGU05YRWknXaRNUlAoAq/gvhMEJYATeTFr/BaSb5WRZECUhJKm9Pf5Bqyp6agL1eOFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
-	b=CxulbRDQvd3R6ziK6D6rwoC65vBCbZHun0r5DD8TYxOadaC30GjVcCk5qGNaJbeS2Mgz
-	 Dl2SRLwi6X1g+soKHpbPYXH7Ofifj7zhhblIZIfro/J2ZdJ/b2JXDVEzucB1CvxDSBo3v
-	 0APnhls3tw1oo5p/DLaTSXT7b4N1CM5Q1ie7ZrR5CeZ21Hf44Ic0qRv2gkrnk2kga6ocl
-	 2DRdDKOM592tAqrgL2Ah9t2DrME5RAk8Py/pk1otQj2gdRRMO0oxqosamHquFtED0TK0N
-	 pVd6Ev/DOhD31kdP+DplvzVDyRTWLN8VwR1ryRciFaoZuej1b+r5V/pXJnABfVxH2SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892235;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UEuUNCVLi7auh7Ihy/Y0Dpy4eDrwIexZAiyB39njdB8=;
+	b=ukos9MBAuLj1FMe1yCYyHjtlfEUWUmb5kD8IB7W19FK/p+1t1eyIghUM/HhjXymU4Y+x
+	 /aJDugF6EAgxTpWfmSFDty7yk5fBT/RL/Dx2dILS4zJtZzbD7XjxUt22CmdJiejew10T0
+	 qo9iRVYYHciUN8M/0CniILpyJvTQTj0NdC79PH7VL0C69+zJoom/LohTCQl3NWofgqddm
+	 mo7Cr6qn/DX/LQk9pJBL6GoyOl8G5GfJNBExG0VVtvwAVGTrwIBD3x3/LNFLFqBvXb5Q0
+	 zLbdoxJXTE1qQSiHxbGeTikhM/hkUvA1nDGt3hB9J3wD65XBny8ePiLmi6HiqtQgmlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=vJ+whdD9;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=psjMoldO;
+	arc=none smtp.remote-ip=91.218.175.175
+Received: from mta0.migadu.com (out-175.mta0.migadu.com [91.218.175.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE201606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE201606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68523606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:43:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68523606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=vJ+whdD9
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so17530345e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:43:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796892206; x=1797497006; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
-        b=vJ+whdD9TUMTd2kQa9ddVuFkaU4GlnOo79Qxi7GlC34F18weok/oWy8b58oRKQJP0B
-         9xIP+EziKCHVKPsvJBFKKKFk4DaVWuTfIj8DthmxOPbg5bWkQKaRblgDms2CwIQXqVf2
-         P+R53BqgaHqM5Y6ojN0kNuzXufQQ6GuOTHxA/ji5OuL+6P9m2H7M9cBUrivI/dxh5P+Q
-         KDd1IgubzhSQwYd8tnOrTnmVOAzDmNBw8QONzQ5xpQr4wHPJxwnMpIVh2EHndPTI9wOU
-         5z9DYALivOAP3t/FP/VIfT54pdKXefxPrXU3yK3nAO7/W3JTMuiiGxmalp1v+yINBfQg
-         U+7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796892206; x=1797497006;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
-        b=cjKDavWLnBGKogJ9W4SH9rIJ7ga8X3csmatdgIprC/yA8VyO9djQbv42eyhRZWVXua
-         EOGDorj3h1XUlvWD3M6iAR1mfe0ZG6PQv1dLv7oK8cYNTCKyQ0b+2kKEx+E3lXfBwRjZ
-         ZIOBvoNc6MxUtLjMYVQyJKWD97XN/TBA2j4CRt+3Z/h8wnwPqmtDYtRTmLz6ic5L23Yw
-         kajJ6P2rYFnCaWZdqH1IYxEYcC0+Y4tufn28Ng43PJSAwxO2pPX0tDDl20eEMn6pk5oq
-         aaSzBO70tqqb1zcizt3gPXCR83gyC2mswh9TR6x+ZPWi+OeWdxbJ58tpTH4jbRb+JLKr
-         fqiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGangwgLSn/kGKJa7FLtq8EI6+wELHs/bb8PMNVXPywwM1xxrWjVFM1C3YA6uK1ERt4jhiJ8eH6oILIIgQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3O51yDwEr5dbFePMJ31knrHloqrJ6Nvo8Tkx+fiXcRd6LXJvB
-	ZxLxPJKJAUYC0pMI5KSQiW9Gr0T3a8QaFPZmZmDvDcYi97FgUrk+PGxyuANFjNOuaYk=
-X-Gm-Gg: AZFdTZeKqfHq1XPlBvsTApeOKXD1TwwinMNc/45D5LMgvYxTg2tFh4Tw5ytgjGWWvCB
-	HlYdOOVdR9ZD8Upd8yFLKL6jfkcJP0FQ1YgFtxRm2+Vu3vCLOe5du1omzff0DLh0mmu5CnXQTeq
-	ZTTm9gdpJQrzyeQlU8Db5UNqXOS6Ig+tjytwNWlHn00X4HOYir3tYN0n3DmCaANfNH2G6jYB2WK
-	MvuLMenxwLDD5CRMm41Zh7l+1acAYnddwfNAk2ctbMRJeGAlxnOKV6ffIjDzfCgjv6QfUBvzi9S
-	EaOkkXXFncukMol1ikQ77UZqV5EZ69bs/8rMtRhaxtcnByT7U4dFATpojbHuKNLGqYVeH8jaCUh
-	J9D/xf/FnIKnkeNR3WOtMzDKWV4s4FXH/ZMRNw10ndENyERiwqodBDYUqgCWIYv8O2pqs/5nIxk
-	K13onmSr9Md8MI7yVcVvukfXeRsaH+cv0XY2Cg9WotwBNTzllhkJzUlfMrXpMn4sL/xj1pY1BMZ
-	jLuznER9fwmfSWXqu4cAPvnKO90D6RwByB0ijmP0MmDX/Akn0yQUoBMpkb678ykTMHH6/KyoPs9
-	xUnFN7EYmU211oi/0njDK5coFubpRMk3pbhijZ22VNm2qnue/ygiHLv9Mhz/EBZGiRFF7HP8o7w
-	E5Um7SBl6T85WVJu8Dy7anR9T8ZTCSbA=
-X-Received: by 2002:a05:600c:8b46:b0:4bb:fb24:c507 with SMTP id 5b1f17b1804b1-4bc0ed59e36mr100604315e9.30.1796892205609;
-        Thu, 10 Dec 2026 00:43:25 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a12c1f6sm49182175e9.0.2026.12.10.00.43.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:43:25 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 10 Dec 2026 12:42:50 +0400
-Subject: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
- devices
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=psjMoldO
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FrHgk+7Z+GP0xsptdK88SEq4cBPtsz59/2bR1j+Roa0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796892232; v=1; x=1797497032;
+ b=psjMoldOGozW00GugRnLBz8+++uJazgX5aP12PHLXJtyg+qF/vQ585kAk67yw/D7mJyCE1qz
+ Ix4ouTMyt7IK9BtoRxHgn4WmDti540YrgEaXxQ8JOTAWuDcJkzKD47igD5idD+2jKLP2nU+T8Ne
+ 9Z/cBC/P/Kz3neY0h1JO9RHM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3ed73072cffd9f48;
+	Thu, 10 Dec 2026 08:43:52 +0000
+X-Mizu-Trace-ID: 3ed73072cffd9f48
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <be67de98-e0b5-46a7-864c-ac4f6340653c@linux.dev>
+Date: Thu, 10 Dec 2026 16:43:45 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,600 +58,441 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TVt0SZ48j2MB2i3sv4U0hbQE
- N5dqHeP32RmvhkiBaYIp2KGQCNH7vwKaleAaWt/I2S7MiihtFSiwvBAO71qg7Edku0mj2VjanE
- QwrijhHXXB3L8zp8X8JTg+gvj0NzJpO1tq7UcUxc+2TzKXP4jGSVKJKEbXcpK29Kd3ZP7nsI+G
- 5Zl+QIBqLlDywAAAA==
-X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
-To: Heiko Stuebner <heiko@sntech.de>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
- Romain Gantois <romain.gantois@bootlin.com>, 
- Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
- Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>, 
- Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
- Jia Wang <wangjia@ultrarisc.com>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Giuseppe Cavallaro <peppe.cavallaro@st.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, stable@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=25666; i=alchark@flipper.net;
- h=from:subject:message-id; bh=G4FWCh74Tt2x3qppMqLe/Re+OlAKWHBOStI09yN0ofc=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLpcmueHLN0mvFgw18J97+iD/ff+r0nnsnrz+zbQu73
- 2bVetz/VsdEFgYxLgZLMUWWud+W2E414pu1y8PjK8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
- Z2ikY6xjxMDFKQBTXaPIyLCaUz34wWNWZk692FuBN1/7Mn4JvLBuTsFbM/NLa7+z7bBnZOiXXPS
- 63Vd9wp3UJzN5LQ4wSK9fmzU/WH7dR72s6Z1PozgB
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/14] cpuset: remove update_parent_effective_cpumask
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-14-ridong.chen@linux.dev>
+Content-Language: en-US
+From: Guopeng Zhang <guopeng.zhang@linux.dev>
+In-Reply-To: <20261208112928.753766-14-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Close a running interface on shutdown, so that the DMA stops before
-kexec hands its memory to the next kernel. Do it in a helper shared by
-the platform glue drivers, as none of them but dwmac-sun8i has a
-.shutdown callback and nothing else on the platform bus stops the
-controller: received frames otherwise keep landing in buffers the old
-kernel had posted, until the next kernel probes the device and resets
-it. Leave the PCI glue drivers alone, as the PCI core clears bus
-mastering ahead of kexec.
 
-Don't rely on userspace taking the interface down first, as kexec-tools
-does by default but not with --no-ifdown, nor an initramfs loader that
-issues the kexec syscalls itself: on an RK3576 board with the link up
-and LAN traffic flowing, the next kernel then fails to unpack its
-initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
-frames sent after the handover found in its memory.
 
-Leave an interface armed for Wake-on-LAN alone on power-off, as closing
-it detaches the PHY and asserts its reset, while a running DMA is
-harmless once the power is cut.
+在 2026/12/8 19:29, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
+> 
+> Clean up by removing the update_parent_effective_cpumask() function.
+> Its logic has now been fully replaced and centralized by the new
+> helper functions.
+> 
+> The partition_cmd enum type is removed as well, as it is no longer
+> referenced.
+> 
+> Update the comment about where subpartitions_cpus and isolated_cpus are
+> updated, which is now done in the common partition helpers for both
+> local and remote partitions.
+> 
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+>  kernel/cgroup/cpuset.c | 336 +----------------------------------------
+>  1 file changed, 6 insertions(+), 330 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 052f0281353d..0fb08ad3eb9b 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -140,9 +140,9 @@ static cpumask_var_t cpuset_scratch_mask;
+>   */
+>  
+>  /*
+> - * For local partitions, update to subpartitions_cpus & isolated_cpus is done
+> - * in update_parent_effective_cpumask(). For remote partitions, it is done in
+> - * the remote_partition_*() and remote_cpus_update() helpers.
+> + * Updates to subpartitions_cpus & isolated_cpus for both local and remote
+> + * partitions are done in the partition_enable(), partition_disable() and
+> + * partition_update() helpers.
+>   */
+Hi,ridong
 
-Hook the helper up in every platform glue driver, and call it from the
-dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
-leaves the DMA running.
+Could this wording give the impression that subpartitions_cpus and isolated_cpus are only updated through these three helpers? cpuset_handle_hotplug() still 
+clears subpartitions_cpus, and compute_partition_effective_cpumask() and update_prstate() can still update isolated_cpus.
 
-Cc: stable@vger.kernel.org
-Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
-Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
----
-Testing: only Rockchip hardware was available, an RK3576 board. To make
-the problem visible, kexec with --no-ifdown while another host sends
-frames to an unused unicast address and the old kernel's interface is
-in promiscuous mode, then scan the new kernel's RAM through /proc/kcore
-for frames sent after the old kernel printed "Bye!". Without the fix,
-the next kernel failed to unpack its initramfs, hung before mounting
-the root filesystem or oopsed, and the scan found such frames in pages
-the old receive ring had posted. With it, 3 of 3 kexecs booted with no
-such frames. The other glue drivers are build-tested only (arm64
-allmodconfig, W=1).
+Maybe we can clarify that this refers to updates related to partition CPU allocation and reclamation, or use some other wording?
+>  /*
+>   * Exclusive CPUs distributed out to local or remote sub-partitions of
+> @@ -1147,17 +1147,6 @@ void cpuset_update_tasks_cpumask(struct cpuset *cs, struct cpumask *new_cpus)
+>  	css_task_iter_end(&it);
+>  }
+>  
+> -/*
+> - * Commands for update_parent_effective_cpumask
+> - */
+> -enum partition_cmd {
+> -	partcmd_enable,		/* Enable partition root	  */
+> -	partcmd_enablei,	/* Enable isolated partition root */
+> -	partcmd_disable,	/* Disable partition root	  */
+> -	partcmd_update,		/* Update parent's effective_cpus */
+> -	partcmd_invalidate,	/* Make partition invalid	  */
+> -};
+> -
+>  static void update_sibling_cpumasks(struct cpuset *parent, struct cpuset *cs,
+>  				    struct tmpmasks *tmp);
+>  
+> @@ -1620,7 +1609,7 @@ static int compute_trialcs_excpus(struct cpuset *trialcs, struct cpuset *cs)
+>   * This has the side effect of invalidating valid child partition roots,
+>   * if necessary. Since it is called from either cpuset_hotplug_update_tasks()
+>   * or update_cpumasks_hier() where parent and children are modified
+> - * successively, we don't need to call update_parent_effective_cpumask()
+> + * successively, we don't need to call local_partition_update()
+>   * and the child's effective_cpus will be updated in later iterations.
+>   */
+>  static void compute_partition_effective_cpumask(struct cpuset *cs,
+> @@ -2179,319 +2168,6 @@ static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>  	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
+>  }
+>  
+> -/**
+> - * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
+> - * @cs:      The cpuset that requests change in partition root state
+> - * @cmd:     Partition root state change command
+> - * @newmask: Optional new effective xcpus for partcmd_update
+> - * @tmp:     Temporary addmask and delmask
+> - * Return:   0 or a partition root state error code
+> - *
+> - * For partcmd_enable*, the cpuset is being transformed from a non-partition
+> - * root to a partition root. The effective_xcpus (cpus_allowed if
+> - * effective_xcpus not set) mask of the given cpuset will be taken away from
+> - * parent's effective_cpus. The function will return 0 if all the CPUs listed
+> - * in effective_xcpus can be granted or an error code will be returned.
+> - *
+> - * For partcmd_disable, the cpuset is being transformed from a partition
+> - * root back to a non-partition root. Any CPUs in effective_xcpus will be
+> - * given back to parent's effective_cpus. 0 will always be returned.
+> - *
+> - * For partcmd_update, if the optional newmask is specified, the cpu list is
+> - * to be changed from effective_xcpus to newmask. Otherwise, effective_xcpus
+> - * will be computed and a valid partition will be invalidated if it is the new
+> - * cpumask is empty. The cpuset should either be a valid or invalid partition
+> - * root. The partition root state may change from valid to invalid or vice
+> - * versa.
+> - *
+> - * For partcmd_invalidate, the current partition will be made invalid.
+> - *
+> - * The partcmd_enable* and partcmd_disable commands are used by
+> - * update_prstate(). An error code may be returned and the caller will check
+> - * for error.
+> - *
+> - * The partcmd_update command is used by update_cpumasks_hier() with newmask
+> - * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
+> - * by update_cpumask() with NULL newmask. In both cases, the callers won't
+> - * check for error and so partition_root_state and prs_err will be updated
+> - * directly.
+> - */
+> -static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+> -							  struct cpumask *newmask,
+> -							  struct tmpmasks *tmp)
+> -{
+> -	struct cpuset *parent = parent_cs(cs);
+> -	int adding;	/* Adding cpus to parent's effective_cpus	*/
+> -	int deleting;	/* Deleting cpus from parent's effective_cpus	*/
+> -	int old_prs, new_prs;
+> -	int part_error = PERR_NONE;	/* Partition error? */
+> -	int parent_prs = parent->partition_root_state;
+> -	bool nocpu;
+> -
+> -	lockdep_assert_cpuset_lock_held();
+> -	WARN_ON_ONCE(is_remote_partition(cs));	/* For local partition only */
+> -
+> -	/*
+> -	 * new_prs will only be changed for the partcmd_update and
+> -	 * partcmd_invalidate commands.
+> -	 */
+> -	adding = deleting = false;
+> -	old_prs = new_prs = cs->partition_root_state;
+> -
+> -	if (cmd == partcmd_invalidate) {
+> -		if (is_partition_invalid(cs))
+> -			return 0;
+> -
+> -		/*
+> -		 * Make the current partition invalid.
+> -		 */
+> -		if (is_partition_valid(parent))
+> -			adding = cpumask_and(tmp->addmask,
+> -					     cs->effective_xcpus,
+> -					     parent->effective_xcpus);
+> -		if (old_prs > 0)
+> -			new_prs = -old_prs;
+> -
+> -		goto write_error;
+> -	}
+> -
+> -	/*
+> -	 * The parent must be a partition root.
+> -	 * The new cpumask, if present, or the current cpus_allowed must
+> -	 * not be empty.
+> -	 */
+> -	if (!is_partition_valid(parent)) {
+> -		return is_partition_invalid(parent)
+> -		       ? PERR_INVPARENT : PERR_NOTPART;
+> -	}
+> -	if (!newmask && xcpus_empty(cs))
+> -		return PERR_CPUSEMPTY;
+> -
+> -	/*
+> -	 * Except for partcmd_disable and non-NULL newmask, use delmask
+> -	 * to compute the current effective xcpus value and use it for
+> -	 * tasks_nocpu_error check.
+> -	 */
+> -	if ((cmd != partcmd_disable) && !newmask) {
+> -		compute_excpus(cs, tmp->delmask);
+> -		nocpu = tasks_nocpu_error(parent, cs, tmp->delmask);
+> -	}
+> -
+> -	if (newmask) {
+> -		/*
+> -		 * Empty cpumask is not allowed
+> -		 */
+> -		if (cpumask_empty(newmask)) {
+> -			part_error = PERR_CPUSEMPTY;
+> -			goto write_error;
+> -		}
+> -		if ((parent_prs == PRS_ISOLATED) && (old_prs == -PRS_ROOT)) {
+> -			part_error = PERR_ISOPARENT;
+> -			goto write_error;
+> -		}
+> -
+> -		/*
+> -		 * partcmd_update with newmask:
+> -		 *
+> -		 * Compute add/delete mask to/from effective_cpus
+> -		 *
+> -		 * For valid partition:
+> -		 *   addmask = effective_xcpus & ~newmask
+> -		 *			      & parent->effective_xcpus
+> -		 *   delmask = newmask & ~effective_xcpus
+> -		 *		       & parent->effective_xcpus
+> -		 *
+> -		 * For invalid partition:
+> -		 *   delmask = newmask & parent->effective_xcpus
+> -		 *   The partition may become valid soon.
+> -		 *
+> -		 * Note that the no-cpu check is not repeated here:
+> -		 * validate_partition() has already evaluated
+> -		 * tasks_nocpu_error() with this very mask, and a failing
+> -		 * write is routed to partcmd_invalidate instead.
+> -		 */
+> -		if (is_partition_invalid(cs)) {
+> -			adding = false;
+> -			deleting = cpumask_and(tmp->delmask,
+> -					newmask, parent->effective_xcpus);
+> -		} else {
+> -			cpumask_andnot(tmp->addmask, cs->effective_xcpus, newmask);
+> -			adding = cpumask_and(tmp->addmask, tmp->addmask,
+> -					     parent->effective_xcpus);
+> -
+> -			cpumask_andnot(tmp->delmask, newmask, cs->effective_xcpus);
+> -			deleting = cpumask_and(tmp->delmask, tmp->delmask,
+> -					       parent->effective_xcpus);
+> -		}
+> -
+> -		/*
+> -		 * The new CPUs to be removed from parent's effective CPUs
+> -		 * must be present.
+> -		 */
+> -		if (deleting) {
+> -			cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
+> -			WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
+> -		}
+> -	} else {
+> -		/*
+> -		 * partcmd_update w/o newmask
+> -		 *
+> -		 * delmask = newly computed effective xcpus value
+> -		 *
+> -		 * This can be called from:
+> -		 * 1) update_cpumasks_hier()
+> -		 * 2) cpuset_hotplug_update_tasks()
+> -		 *
+> -		 * Check to see if it can be transitioned from valid to
+> -		 * invalid partition or vice versa.
+> -		 *
+> -		 * A partition error happens when parent has tasks and all
+> -		 * its effective CPUs will have to be distributed out.
+> -		 */
+> -		nocpu |= cpumask_empty(tmp->delmask);
+> -		if (nocpu) {
+> -			part_error = PERR_NOCPUS;
+> -			if (is_partition_valid(cs))
+> -				adding = cpumask_and(tmp->addmask,
+> -						     cs->effective_xcpus,
+> -						     parent->effective_xcpus);
+> -		} else if ((parent_prs == PRS_ISOLATED) &&
+> -			   ((old_prs == PRS_ROOT) || (old_prs == -PRS_ROOT))) {
+> -			/* Parent partition state changed to PRS_ISOLATED */
+> -			part_error = PERR_ISOPARENT;
+> -			if (old_prs == PRS_ROOT) {
+> -				cpumask_copy(tmp->addmask, cs->effective_xcpus);
+> -				adding = true;
+> -			}
+> -		} else if (is_partition_valid(cs) &&
+> -			   !cpumask_equal(tmp->delmask, cs->effective_xcpus)) {
+> -			/*
+> -			 * If there is an expansion of parent's effective_xcpus,
+> -			 * we may take more xcpus from parent. The parent's
+> -			 * effective_cpus should still have active CPUs or nocpu
+> -			 * should have been set. We also need to do a
+> -			 * housekeeping check for an isolated child with root
+> -			 * parent to make sure that it won't exhaust all the
+> -			 * active housekeeping CPUs.
+> -			 */
+> -			cpumask_andnot(tmp->addmask, cs->effective_xcpus, tmp->delmask);
+> -			if ((parent_prs == PRS_ROOT) && (old_prs == PRS_ISOLATED)) {
+> -				part_error = prstate_housekeeping_conflict(old_prs, parent_prs,
+> -								tmp->delmask, tmp->addmask);
+> -				if (part_error)
+> -					adding = cpumask_and(tmp->addmask, cs->effective_xcpus,
+> -							     tmp->delmask);
+> -			}
+> -			if (!part_error)
+> -				deleting = cpumask_andnot(tmp->delmask, tmp->delmask,
+> -							  cs->effective_xcpus);
+> -		} else if (is_partition_invalid(cs)) {
+> -			struct cgroup_subsys_state *css;
+> -			struct cpuset *child;
+> -			bool exclusive = true;
+> -
+> -			/*
+> -			 * Convert invalid partition to valid has to pass the
+> -			 * cpu exclusivity test when cpuset.cpus.exclusive is
+> -			 * empty as well as the housekeeping check.
+> -			 */
+> -			part_error = prstate_housekeeping_conflict(cs->partition_root_state,
+> -							parent_prs, tmp->delmask, NULL);
+> -			if (part_error)
+> -				goto write_error;
+> -
+> -			if (cpumask_empty(cs->exclusive_cpus)) {
+> -				rcu_read_lock();
+> -				cpuset_for_each_child(child, css, parent) {
+> -					if (child == cs)
+> -						continue;
+> -					if (!cpusets_are_exclusive(cs, child)) {
+> -						exclusive = false;
+> -						break;
+> -					}
+> -				}
+> -				rcu_read_unlock();
+> -			}
+> -			if (exclusive)
+> -				deleting = !cpumask_empty(tmp->delmask);
+> -			else
+> -				part_error = PERR_NOTEXCL;
+> -		}
+> -	}
+> -
+> -write_error:
+> -	if (part_error)
+> -		WRITE_ONCE(cs->prs_err, part_error);
+> -
+> -	if (cmd == partcmd_update) {
+> -		/*
+> -		 * Check for possible transition between valid and invalid
+> -		 * partition root.
+> -		 */
+> -		switch (cs->partition_root_state) {
+> -		case PRS_ROOT:
+> -		case PRS_ISOLATED:
+> -			if (part_error)
+> -				new_prs = -old_prs;
+> -			break;
+> -		case PRS_INVALID_ROOT:
+> -		case PRS_INVALID_ISOLATED:
+> -			if (!part_error)
+> -				new_prs = -old_prs;
+> -			break;
+> -		}
+> -	}
+> -
+> -	if (!adding && !deleting && (new_prs == old_prs))
+> -		return 0;
+> -
+> -	/*
+> -	 * Change the parent's effective_cpus & effective_xcpus (top cpuset
+> -	 * only).
+> -	 *
+> -	 * Newly added CPUs will be removed from effective_cpus and
+> -	 * newly deleted ones will be added back to effective_cpus.
+> -	 */
+> -	if (old_prs < 0 && new_prs > 0) {
+> -		/*
+> -		 * An invalid partition becomes valid again, its effective_xcpus
+> -		 * was cleared or recomputed when it was invalidated.
+> -		 */
+> -		partition_enable(cs, parent, new_prs, tmp->delmask);
+> -	} else {
+> -		spin_lock_irq(&callback_lock);
+> -		if (old_prs != new_prs)
+> -			cs->partition_root_state = new_prs;
+> -
+> -		/*
+> -		 * Adding to parent's effective_cpus means deletion CPUs from cs
+> -		 * and vice versa.
+> -		 */
+> -		if (adding)
+> -			partition_xcpus_del(old_prs, parent, tmp->addmask);
+> -		if (deleting)
+> -			partition_xcpus_add(new_prs, parent, tmp->delmask);
+> -
+> -		spin_unlock_irq(&callback_lock);
+> -	}
+> -
+> -	if (adding || deleting) {
+> -		cpuset_update_tasks_cpumask(parent, tmp->addmask);
+> -		update_sibling_cpumasks(parent, cs, tmp);
+> -	}
+> -
+> -	/*
+> -	 * For partcmd_update without newmask, it is being called from
+> -	 * cpuset_handle_hotplug(). Update the load balance flag and
+> -	 * scheduling domain accordingly.
+> -	 */
+> -	if ((cmd == partcmd_update) && !newmask)
+> -		update_partition_sd_lb(cs, old_prs);
+> -
+> -	notify_partition_change(cs, old_prs);
+> -	return 0;
+> -}
+> -
+>  /*
+>   * update_cpumasks_hier - Update effective cpumasks and tasks in the subtree
+>   * @cs:  the cpuset to consider
+> @@ -2554,7 +2230,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>  		/*
+>  		 * A partition with no effective_cpus is allowed as long as
+>  		 * there is no task associated with it. Call
+> -		 * update_parent_effective_cpumask() to check it.
+> +		 * local_partition_update() to check it.
+>  		 */
+>  		if (is_partition_valid(cp) && cpumask_empty(tmp->new_cpus)) {
+>  			update_parent = true;
+> @@ -2578,7 +2254,7 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
+>  
+>  update_parent_effective:
+>  		/*
+> -		 * update_parent_effective_cpumask() should have been called
+> +		 * local_partition_update() should have been called
+>  		 * for cs already in update_cpumask(). We should also call
+>  		 * cpuset_update_tasks_cpumask() again for tasks in the parent
+>  		 * cpuset if the parent's effective_cpus changes.
+Should this be __local_partition_update() instead? but that doesn't seem quite right either, since after the rework,partition_cpus_change() can 
+also call partition_disable() when handling an explicit CPU mask change.
 
-The Wake-on-LAN exception on power-off is there because dev_close()
-ends in phy_detach(), which asserts the PHY reset: a board waking from
-power-off through its PHY would lose that, while a running DMA does no
-harm once the power is cut.
----
-Changes in v2:
-- Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
-  it in every platform glue driver, calling it from the dwmac-sun8i
-  shutdown callback too (Maxime)
-- Leave an interface armed for Wake-on-LAN alone on power-off
-- Point Fixes: at the original driver, which every platform glue
-  inherits the problem from
-- Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
----
- .../net/ethernet/stmicro/stmmac/dwmac-anarion.c    |  1 +
- .../ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-eic7700.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-generic.c    |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-ingenic.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-intel-plat.c |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-ipq806x.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-loongson1.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-mediatek.c   |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-meson8b.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-nuvoton.c    |  1 +
- .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    |  1 +
- .../ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c   |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-socfpga.c    |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-spacemit.c   |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-starfive.c   |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c    |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-visconti.c   |  1 +
- .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 23 ++++++++++++++++++++++
- .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
- 34 files changed, 56 insertions(+)
+Maybe it's better to just describe what has already been done, e.g.:
+/*
+ * For an explicit CPU mask change, the partition update for cs
+ * has already been handled by partition_cpus_change().
+ * We should also call cpuset_update_tasks_cpumask() again for
+ * tasks in the parent cpuset if the parent's effective_cpus changes.
+ */
+or something along those lines.
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
-index 97f94aee6c00..180810c0fefe 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
-@@ -124,6 +124,7 @@ MODULE_DEVICE_TABLE(of, anarion_dwmac_match);
- 
- static struct platform_driver anarion_dwmac_driver = {
- 	.probe  = anarion_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "anarion-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
-index 12d97c0c7726..8b0c70eaadeb 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
-@@ -359,6 +359,7 @@ MODULE_DEVICE_TABLE(of, dwc_eth_dwmac_match);
- static struct platform_driver dwc_eth_dwmac_driver = {
- 	.probe  = dwc_eth_dwmac_probe,
- 	.remove = dwc_eth_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "dwc-eth-dwmac",
- 		.pm             = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
-index 287f717ab3ed..7363906960d2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
-@@ -336,6 +336,7 @@ MODULE_DEVICE_TABLE(of, eic7700_dwmac_match);
- 
- static struct platform_driver eic7700_dwmac_driver = {
- 	.probe  = eic7700_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "eic7700-eth-dwmac",
- 		.pm             = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-index b9218c07eb6b..d0be07786122 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-@@ -68,6 +68,7 @@ MODULE_DEVICE_TABLE(of, dwmac_generic_match);
- 
- static struct platform_driver dwmac_generic_driver = {
- 	.probe  = dwmac_generic_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = STMMAC_RESOURCE_NAME,
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
-index f4555f46e83f..2dc5c862e74a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
-@@ -392,6 +392,7 @@ MODULE_DEVICE_TABLE(of, imx_dwmac_match);
- static struct platform_driver imx_dwmac_driver = {
- 	.probe  = imx_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "imx-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
-index 2d777959d6df..1a2f26932eba 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
-@@ -271,6 +271,7 @@ MODULE_DEVICE_TABLE(of, ingenic_mac_of_matches);
- 
- static struct platform_driver ingenic_mac_driver = {
- 	.probe		= ingenic_mac_probe,
-+	.shutdown	= stmmac_pltfr_shutdown,
- 	.driver		= {
- 		.name	= "ingenic-mac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
-index 6755dddd601d..563e96f99f47 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
-@@ -139,6 +139,7 @@ static void intel_eth_plat_remove(struct platform_device *pdev)
- static struct platform_driver intel_eth_plat_driver = {
- 	.probe  = intel_eth_plat_probe,
- 	.remove = intel_eth_plat_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name		= "intel-eth-plat",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
-index ad380c092274..d952788cc342 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
-@@ -497,6 +497,7 @@ MODULE_DEVICE_TABLE(of, ipq806x_gmac_dwmac_match);
- static struct platform_driver ipq806x_gmac_dwmac_driver = {
- 	.probe = ipq806x_gmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name		= "ipq806x-gmac-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
-index f7fef8436c87..9fd656cfa623 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
-@@ -228,6 +228,7 @@ MODULE_DEVICE_TABLE(of, ls1x_dwmac_match);
- 
- static struct platform_driver ls1x_dwmac_driver = {
- 	.probe = ls1x_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "loongson1-dwmac",
- 		.of_match_table = ls1x_dwmac_match,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-index c68d7de1f8ac..d1e670dd3bc1 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-@@ -77,6 +77,7 @@ MODULE_DEVICE_TABLE(of, lpc18xx_dwmac_match);
- static struct platform_driver lpc18xx_dwmac_driver = {
- 	.probe  = lpc18xx_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "lpc18xx-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
-index 859ec5873081..2119e29477f4 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
-@@ -766,6 +766,7 @@ MODULE_DEVICE_TABLE(of, mediatek_dwmac_match);
- static struct platform_driver mediatek_dwmac_driver = {
- 	.probe  = mediatek_dwmac_probe,
- 	.remove = mediatek_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "dwmac-mediatek",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
-index 455594d8c031..2d0bce797566 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
-@@ -82,6 +82,7 @@ MODULE_DEVICE_TABLE(of, meson6_dwmac_match);
- static struct platform_driver meson6_dwmac_driver = {
- 	.probe  = meson6_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "meson6-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
-index d8c23b280b59..872b2889f90c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
-@@ -566,6 +566,7 @@ MODULE_DEVICE_TABLE(of, meson8b_dwmac_match);
- static struct platform_driver meson8b_dwmac_driver = {
- 	.probe  = meson8b_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "meson8b-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
-index 065e8f07cec2..284c13af033a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
-@@ -124,6 +124,7 @@ MODULE_DEVICE_TABLE(of, nvt_dwmac_match);
- static struct platform_driver nvt_dwmac_driver = {
- 	.probe  = nvt_gmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "nuvoton-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-index d24509a4b4d7..8b7d4de33dce 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-@@ -971,6 +971,7 @@ MODULE_DEVICE_TABLE(of, qcom_ethqos_match);
- 
- static struct platform_driver qcom_ethqos_driver = {
- 	.probe  = qcom_ethqos_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "qcom-ethqos",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
-index 41842f6bfa19..d5bd1fb26249 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
-@@ -226,6 +226,7 @@ MODULE_DEVICE_TABLE(of, renesas_gbeth_match);
- 
- static struct platform_driver renesas_gbeth_driver = {
- 	.probe  = renesas_gbeth_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name		= "renesas-gbeth",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-index 01fec12aa16a..1bb4833964b1 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-@@ -1813,6 +1813,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
- 
- static struct platform_driver rk_gmac_dwmac_driver = {
- 	.probe  = rk_gmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "rk_gmac-dwmac",
- 		.pm		= &stmmac_simple_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
-index 01df4776edb3..d37a906a2f58 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
-@@ -84,6 +84,7 @@ MODULE_DEVICE_TABLE(of, rzn1_dwmac_match);
- static struct platform_driver rzn1_dwmac_driver = {
- 	.probe  = rzn1_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "rzn1-dwmac",
- 		.of_match_table = rzn1_dwmac_match,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
-index 1f51df491370..f86a88ba4429 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
-@@ -222,6 +222,7 @@ MODULE_DEVICE_TABLE(of, s32_dwmac_match);
- static struct platform_driver s32_dwmac_driver = {
- 	.probe = s32_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "s32-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-index 76922cbc4526..bdbf180b626a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -717,6 +717,7 @@ MODULE_DEVICE_TABLE(of, socfpga_dwmac_match);
- 
- static struct platform_driver socfpga_dwmac_driver = {
- 	.probe  = socfpga_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "socfpga-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
-index f62c803665ad..de18796cb5d6 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
-@@ -75,6 +75,7 @@ MODULE_DEVICE_TABLE(of, sophgo_dwmac_match);
- static struct platform_driver sophgo_dwmac_driver = {
- 	.probe  = sophgo_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "sophgo-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
-index 1c16aecb2d83..a8694ae1c382 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
-@@ -216,6 +216,7 @@ MODULE_DEVICE_TABLE(of, spacemit_dwmac_match);
- static struct platform_driver spacemit_dwmac_driver = {
- 	.probe  = spacemit_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "spacemit-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
-index b21a58bc1b15..1bbf5147c3c2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
-@@ -167,6 +167,7 @@ MODULE_DEVICE_TABLE(of, starfive_dwmac_match);
- static struct platform_driver starfive_dwmac_driver = {
- 	.probe  = starfive_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "starfive-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
-index 33c31e37e5ab..63147c65f9c0 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
-@@ -301,6 +301,7 @@ MODULE_DEVICE_TABLE(of, sti_dwmac_match);
- 
- static struct platform_driver sti_dwmac_driver = {
- 	.probe  = sti_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "sti-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
-index 4b8a177046cc..cd2c8a5f4ee7 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
-@@ -671,6 +671,7 @@ MODULE_DEVICE_TABLE(of, stm32_dwmac_match);
- static struct platform_driver stm32_dwmac_driver = {
- 	.probe  = stm32_dwmac_probe,
- 	.remove = stm32_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "stm32-dwmac",
- 		.pm		= &stmmac_simple_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-index 862df173d963..2a793fdad350 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-@@ -146,6 +146,7 @@ MODULE_DEVICE_TABLE(of, sun55i_gmac200_match);
- 
- static struct platform_driver sun55i_gmac200_driver = {
- 	.probe  = sun55i_gmac200_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "dwmac-sun55i",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index fdd0f53b4123..c4327783a7b8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -1278,6 +1278,7 @@ static void sun8i_dwmac_shutdown(struct platform_device *pdev)
- 	struct stmmac_priv *priv = netdev_priv(ndev);
- 	struct sunxi_priv_data *gmac = priv->plat->bsp_priv;
- 
-+	stmmac_pltfr_shutdown(pdev);
- 	sun8i_dwmac_exit(&pdev->dev, gmac);
- }
- 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
-index 79446601c998..8d0adf9159bb 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
-@@ -155,6 +155,7 @@ MODULE_DEVICE_TABLE(of, sun7i_dwmac_match);
- 
- static struct platform_driver sun7i_dwmac_driver = {
- 	.probe  = sun7i_gmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "sun7i-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-index f786b6ce4480..7bad86c62891 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-@@ -405,6 +405,7 @@ static SIMPLE_DEV_PM_OPS(tegra_mgbe_pm_ops, tegra_mgbe_suspend, tegra_mgbe_resum
- static struct platform_driver tegra_mgbe_driver = {
- 	.probe = tegra_mgbe_probe,
- 	.remove = tegra_mgbe_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "tegra-mgbe",
- 		.pm		= &tegra_mgbe_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
-index b9c9b666e53c..759651e6ec77 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
-@@ -272,6 +272,7 @@ MODULE_DEVICE_TABLE(of, thead_dwmac_match);
- 
- static struct platform_driver thead_dwmac_driver = {
- 	.probe = thead_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "thead-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
-index 0b62a75b782a..2572a3c3a3b2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
-@@ -40,6 +40,7 @@ MODULE_DEVICE_TABLE(of, ultrarisc_dwmac_match);
- 
- static struct platform_driver ultrarisc_dwmac_driver = {
- 	.probe = ultrarisc_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "ultrarisc-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
-index 1826e732c55b..d3464b77d030 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
-@@ -261,6 +261,7 @@ MODULE_DEVICE_TABLE(of, visconti_eth_dwmac_match);
- static struct platform_driver visconti_eth_dwmac_driver = {
- 	.probe  = visconti_eth_dwmac_probe,
- 	.remove = visconti_eth_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "visconti-eth-dwmac",
- 		.of_match_table = visconti_eth_dwmac_match,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-index fc5c62b77588..a7ccd67ae00e 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-@@ -17,6 +17,7 @@
- #include <linux/of_net.h>
- #include <linux/of_mdio.h>
- #include <linux/phy.h>
-+#include <linux/rtnetlink.h>
- 
- #include "stmmac.h"
- #include "stmmac_platform.h"
-@@ -913,6 +914,28 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
- }
- EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
- 
-+/**
-+ * stmmac_pltfr_shutdown
-+ * @pdev: pointer to the platform device
-+ * Description: Closes a running interface, so that the DMA stops before
-+ * kexec hands its buffers to the next kernel. Leaves an interface armed for
-+ * Wake-on-LAN alone on power-off.
-+ */
-+void stmmac_pltfr_shutdown(struct platform_device *pdev)
-+{
-+	struct net_device *ndev = platform_get_drvdata(pdev);
-+
-+	if (system_state == SYSTEM_POWER_OFF && device_may_wakeup(&pdev->dev))
-+		return;
-+
-+	rtnl_lock();
-+	netif_device_detach(ndev);
-+	if (netif_running(ndev))
-+		dev_close(ndev);
-+	rtnl_unlock();
-+}
-+EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
-+
- static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
- {
- 	struct plat_stmmacenet_data *plat_dat = priv->plat;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-index 6e6561e29d6e..6da0f0d403d8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-@@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
- 			    struct plat_stmmacenet_data *plat,
- 			    struct stmmac_resources *res);
- void stmmac_pltfr_remove(struct platform_device *pdev);
-+void stmmac_pltfr_shutdown(struct platform_device *pdev);
- extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
- 
- static inline void *get_stmmac_bsp_priv(struct device *dev)
-
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
-
+Thanks,
+Guopeng
