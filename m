@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919964;
-	b=gvGsPM6n72fzNR68F5rVE0UlzqSUiQEUkvT5woy+jAxYyJGWxbbwduMa1N+D6RZ1RW+U
-	 okxAMGDYOpRUbx5UbbW7/vaTTs2UMkL5osRhNnOoH2WvXPDkU3O3uqwM79Qc6aHRFanno
-	 NdZFbbHkTk8SyFL42a6AroM9cyBfXhHCcmXqRv916qkq6/BYRykpwyO6UvqTHFVa01v30
-	 BFBhOcTwxsqBVQH53kSTUNtKRz0wYMAp04ry6/7Nfi4UhP+8iBA+wSsYmPJcdYVFLapnr
-	 58IvcMHJ4t/phI+H8IDbhS7jVsuszKldSbhTUa7nw/AapXYjYdUFA+X0VT9N1SBkM/Q==
+	t=1796919966;
+	b=Ot3pzqH9TtvaXR4EP77f0qH+6pcHc4mlQfu2aAFLCu2BG5IQrAXwQOhxZdhqicF77Z49
+	 kw3Es9syDgtnlLC3ZCrEN8cLyovgNrBKiq7n3GPrq1z3EpGtGtFiCg7Pf2Xt3wRMTiLrI
+	 ofkM6uda+adbf2bDhDoh3FEaq35isJV5x8ssUQm4cEXsRTLAhsL7jIV3A5NB16032IUoO
+	 UDHOWNTuHarHRSasLGZk7uOfxST2lsa0SVM4nTPXwm+IWCRBz0268wa6pJQAmHB8JWI6p
+	 TKu/E4/uAQlLDotwG++2qGaaBUOFnLRJI0Q+xa3USgnno1Lv7dlSx8+eM3cJdA+7spA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZoY49G9OBW2Ss+uxh9zKm04Sv5cGEWU0IEPT/pkp6FA=;
-	b=eDGnCaxWKldxsp2QNEoAjHKUm0+wlUd6j8M7DyCzdVrSTKtNF8Cf3z08dGZsWra3LxZv
-	 +MlfSLPXaHiis1irxqHrEJQI95mzERHJq4n0FXGGvlyGZCZeENW0pqxPcdyA1rEp/CIln
-	 CSAaU1eQhFlhjr++fhz8VyPpuspYmJ9ulwSkpbWOuaLCYgFh69zD4PRIjdH5GuauiMIOy
-	 FWcM+ZT4ho7DJuAcg5G8kT9aukIcKESGr1IjxM1y0evit5QdKqqib+9hTUO28LK9yLBRO
-	 oHNFayDSPfkIsUNe1qvFsmSamoBa3NpTT/CqX0y6PosIn4LA/ileWVfjNOAsocYhaQQ==
+	bh=7AyozaKRNPAMpfQ1axel1NaKI0Lxqp1ou7oENRlVfLU=;
+	b=fOoGQRp+7OHGrbdOgNcHyYK+gAh3CIK1VtKgBlZnqhg69dtBQXJLqoE9KEO6QT12/WsV
+	 aNJDMKTbhbI/WRWgYk66xlSkgOJmehGeAf8vn1A3gtC+0Y7XxZyW2LPgnaYDRYduRbjrM
+	 tZvWhIX0uN3rZio1U1SK409aMuFZNC37Fsfd2AFYhHLGKkqn9ZslqCd/ynxWU70PA6FSh
+	 U8ivvt3+TdDxR8ASAgEfNf1cq5uLcOURBkHGS/4vWIuh82x5hw96dn3llL/Ym72o8dX+P
+	 rTP2Fbnga7YK5/VtayMB/M9cMPADIQFB6QVSj0UpmQ9h9rMQo5L7+oXIRPH2xVFCO9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="FvsO/bwQ";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AjqFZOmt;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F123606A6BD
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F123606A6BD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A021D60A2600
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A021D60A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FvsO/bwQ
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so8122305e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AjqFZOmt
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dee593f18so689158f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919963; x=1797524763; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919964; x=1797524764; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZoY49G9OBW2Ss+uxh9zKm04Sv5cGEWU0IEPT/pkp6FA=;
-        b=FvsO/bwQLMqmAomtD48jsPMCwmh7hYzvvdRWLIEWljdr89ZW+MDMwBlZ5UvDLICpAd
-         AcXP54d2t5gdtTyIhVB6PDd5NjP7x2da/8xK/z8DNjyT3iypDPHmsCDfv0ZB8WqqHzLH
-         koi0kaQbkyJ9yVzoooFvlAvCdqQvHjMqsXh60CbR4/1RB9drlvt34EnTZy8nYe/oM9zk
-         Lmj3SPCF4BBi1SVe+Ffv/PAlZyir1TYUYEU8JfNppmo5p+N5UzH8BotGOhsJsJz3ERUo
-         x5qrEr5wU0tOoDMh9tF+Bk/54u9zxgOteqdHkhe+0MT46xJmf1bQfHtNKDfIO4E29EUO
-         uJ/g==
+        bh=7AyozaKRNPAMpfQ1axel1NaKI0Lxqp1ou7oENRlVfLU=;
+        b=AjqFZOmtjPGLUviuGA5Dr0YXsMEhblFq5IojOjyHxyc0g1KmeBLI7LJcv+dntY23po
+         G+Nf065P336/1UJS1wQANG5VkcQMHRMaiWzO5ssst+MwyaIoebXfgHQEbT1i5myrfeJE
+         uUK0IOwK2WuNF9wxfG62/peqzwX8HdxLYjNtSa0Eh2ByJTj0W/gsoAhi/q6UFqLqyK1p
+         cu2lwZWMZ8I672Ty/l5C9j2ZsOD1JDCOwDZ7NDT3AgQ7aaxl9wC6sCU1x2ZPOkTQsrFR
+         jodZ+ht8cM/oR9FWOCIKzHn3RXg42KieTV1saNh02PH424UhevhTLGX5U/+UoROURYsw
+         6DxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919963; x=1797524763;
+        d=1e100.net; s=20260707; t=1796919964; x=1797524764;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZoY49G9OBW2Ss+uxh9zKm04Sv5cGEWU0IEPT/pkp6FA=;
-        b=pCvRC4nyDQL1BLHGgPJIbMq2YYRePaVs/OUbgUZuI2B3ThAorsGEkCUtpQ6+hx/qo4
-         sSyKhWXZAY0OUYobNcURzFb4X/Z09kIHgFmAci7wt3m3bd69FauYZySF2W614wWLR9vE
-         goUCitLetRmGcTgz1I5aHQDdV41Fl8lMl00lu+LRTzDP6SfkvjQr6QjwrLZXALkr8ENq
-         vtaof6QAokbryFLXbKrolfPTiWcxlzVX/dc2mHQ4yAxLrm5G/wlahUUobofkEDBh1X2H
-         wL4accTH526cbZKla+U0NDXcvgfaaMnEE/xN0arDJGCyrHKb+DvOhVtjq+YqltwjHEXO
-         MaVA==
-X-Forwarded-Encrypted: i=1; AL+hErG5TjKpSRdVi7PL8hIAhf3XD8Rpg4Wsj0X4hn+d0+ngjnqVW/x7ucsciZVVGzD2ITq9jSZdyJMaxSd4Kbo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mn8buzhvAbTwDqXj16Yq9cVZ+pjjxPOEYPQs4j71m99LqD5vF
-	JtlUzXlvZQY1PFLOY2QKIjN1QSpIcC8VyzGVUbLZu8mP/n2+zARGKB8qCMIKxk1LO1s=
-X-Gm-Gg: AZFdTZcO3hNMhJZexB3Kbx2XcXFzF1dIcu14ijkqlGDAzFVn3i9vcuUAG8a09K4J0GR
-	fqnhZCjL41JcO5cphNObefkLbNT7WfB7T888poW6pB8Nneb8ZiYLv5sBNjTRuutZoQNt+gX2j9y
-	Ze8/V0j2JZbd99gPhCAIS7KpdzUW71VOhiBAxIBO+hYM1Gw7MRMBabszHgXuJY+JHFShyJS8th6
-	hx0AdUpG457P4yYMBJMvCzDWdiPmx6HQV6ubo37QM+oaJnp9e+GEjqLFu6fLc/n2FjVSy+SXMhJ
-	9gx3jMtKu+2SicjAujNQk71lYAUmXGpnk0Gq4kRZu1XsdsUTE2/CELsA3Dsu+xZlyatUqTdS6k6
-	mTrG0PEp24CoToZuEofkehGrB+qGRACsMtQVXjueAla/33QbQjPnBqxtaBaY+xlJrymujifIJwl
-	iNmoaMg9JTCiLMCxFNUKO2NGWCY53qL2c7FI66oA2JEP40Db9krw3yBdv+EmlXhRe+q6YRmA/sz
-	DXmqI7d4geINQnFcqUymvtmpyyOGrAjXR6xUGFHEXUTlChfmB6Ruu+1HTXbZ09ziuOkMYWICdPt
-	9dIBh0PdMKRGW9xGYsIlrhPEcyzJSWrWx6x3tAAMggIGbpXEgaDv8A==
-X-Received: by 2002:a05:600c:628b:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc0ed52c97mr122247505e9.32.1796919962987;
-        Thu, 10 Dec 2026 08:26:02 -0800 (PST)
+        bh=7AyozaKRNPAMpfQ1axel1NaKI0Lxqp1ou7oENRlVfLU=;
+        b=JYp6ZnrVu4NoZdlEjytINR2cBqlmHdYjUXvLbSOJjMXe1Oc36sEK+xekrlEqOn6v7S
+         3OZqVuXLSK3xI+sDAhORvS8HWMGKLQtHNeyi6Lbqd4XC8VSin6/3PjsfnbjkCWdb5Fam
+         9NnZxqIzmeCSUY44zgq47hvF8hJiq9cRYHLE1zNzvnw2tdahCg9kxpJicb1J7znAI3yj
+         9NL49Pc99K1N6iR/IJvRELin95Spx5aPCS3sNbgNxKoWG87+Rl5wQvRDlpfSHBGnc+Vf
+         2DF/LQKLtZpGLu1x8hod/d/f1sKuecawVMfy8CLHQJtbBwDmliYO0/RHh/NoQuTI7sQl
+         VigQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDBrIXufyZ1XFAXCUBWtj/cWHFSYM58UfATW2ZfW1tfWnBsQeX/OaWlB/P3RQqxlwh0pfDZ1AxwiX2yc8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzGlqYic8lSaW5esoHCfkOHnzP+Lagm8yUdy8yxVokKf8QZe1P
+	tSPTobyq0p56ffDe7EZzKPyVdDPkxbjnB5VEnwiHG3RxuPxsAztGXrJOjSGmoXcDWxM=
+X-Gm-Gg: AZFdTZcRvUyQ6WjYoUlU+eopQ4IjuguyVZQ9ubHth4OC0gnwmILrCQkZFooUVUBonZs
+	rku2ogTADz6hyPXipWMqxdmcgTM/kYY9OnxVFY06+O/xXsAxRz1DO1zQMSSHjYr/xSmsxlcEow+
+	HaVrL/Infkg89S/6EQK6PmbxBod60vU+n3VaShFkBvFYv51tQNimEwKwjzKLpXG9O7Qd7Ouy/3T
+	Mxi4duz3D40zVZe2zil05/48Xv1qGRDEk95FOU1WJ/yp+JIODq051uUrpZJ/f2Hv/VzghoZv3FO
+	xS0nlriSwXdhdRpgzJS41sfJCdNcqKTTFm0VExSwn8MABQb78PSoDE21KkjJSlvkcrYx5UlfkwB
+	dJSHH4cywzIAFBpPH8nj98T1Px/TBslkCaSO+4Vri3EWrOO/FAPGjscxk4pF/eYDFJz7w6Lc9/Y
+	02gx/5BvYR2urQgDw07kMN/NV1EQaVxrKhrfas9flnzDW3f9bcklG+2B1fikq+szbMDAU+ETne9
+	7tMpeyX7qKp/lPQSm4imMXVqyOyeByLvQkYDnzKn9giG1A5+ieaCSTjWaVqMUJZ6VXoJA6BCE8H
+	TMWgaYn8MZCq2q0PdFEX9yVKkL3Kuke4YaWX/CXLcFYNW6qvKQ90JA==
+X-Received: by 2002:a05:6000:1a86:b0:48b:118e:7454 with SMTP id ffacd0b85a97d-4e04940bbd1mr11578720f8f.31.1796919963978;
+        Thu, 10 Dec 2026 08:26:03 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:02 -0800 (PST)
+        Thu, 10 Dec 2026 08:26:03 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:27 +0000
-Subject: [PATCH v2 07/35] perf jit: Support JITDUMP_USE_ARCH_TIMESTAMP on
- arm64
+Date: Thu, 10 Dec 2026 16:25:28 +0000
+Subject: [PATCH v2 08/35] perf jit: Add name of clock in error message
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-7-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-8-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,57 +106,28 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-CLOCK_MONOTONIC can't be correlated with timestamps in trace, so to
-allow the JVMTI agent to be used with SPE and Coresight, use CNTVCT_EL0
-when JITDUMP_USE_ARCH_TIMESTAMP is set.
+Use the full name in the error message. This is also a valid form of -k
+argument and says exactly what clock is needed rather than having to
+work out how these numbers map to clock names.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/jvmti/jvmti_agent.c       | 5 +++++
- tools/perf/tests/workloads/jitdump.c | 7 ++++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ tools/perf/util/jitdump.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/jvmti/jvmti_agent.c b/tools/perf/jvmti/jvmti_agent.c
-index 526dcaf9f079..674eed455586 100644
---- a/tools/perf/jvmti/jvmti_agent.c
-+++ b/tools/perf/jvmti/jvmti_agent.c
-@@ -96,6 +96,11 @@ get_arch_timestamp(void)
- 	asm volatile("rdtsc" : "=a" (low), "=d" (high));
+diff --git a/tools/perf/util/jitdump.c b/tools/perf/util/jitdump.c
+index 8232c58d1101..594bd74e4524 100644
+--- a/tools/perf/util/jitdump.c
++++ b/tools/perf/util/jitdump.c
+@@ -220,7 +220,7 @@ jit_open(struct jit_buf_desc *jd, const char *name)
+ 	 * validate event is using the correct clockid
+ 	 */
+ 	if (!jd->use_arch_timestamp && jit_validate_events(jd->session)) {
+-		pr_err("error, jitted code must be sampled with perf record -k 1\n");
++		pr_err("error, jitted code must be sampled with perf record -k CLOCK_MONOTONIC\n");
+ 		goto error;
+ 	}
  
- 	return low | ((uint64_t)high) << 32;
-+#elif defined(__aarch64__)
-+	uint64_t val;
-+
-+	asm volatile("mrs %0, cntvct_el0" : "=r" (val));
-+	return val;
- #else
- 	return 0;
- #endif
-diff --git a/tools/perf/tests/workloads/jitdump.c b/tools/perf/tests/workloads/jitdump.c
-index 01cbbbd564e8..8422b66ee600 100644
---- a/tools/perf/tests/workloads/jitdump.c
-+++ b/tools/perf/tests/workloads/jitdump.c
-@@ -34,6 +34,11 @@ static inline uint64_t get_timestamp(void)
- 	asm volatile("rdtsc" : "=a"(low), "=d"(high));
- 
- 	return low | ((uint64_t)high) << 32;
-+#elif defined(__aarch64__)
-+	uint64_t val;
-+
-+	asm volatile("mrs %0, cntvct_el0" : "=r" (val));
-+	return val;
- #else
- 	struct timespec ts;
- 	int ret;
-@@ -55,7 +60,7 @@ static FILE *open_jitdump(void)
- 		.pid = getpid(),
- 		.timestamp = get_timestamp(),
- 		.flags =
--#if defined(__x86_64__) || defined(__i386__)
-+#if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__)
- 			JITDUMP_FLAGS_ARCH_TIMESTAMP,
- #else
- 			0,
 
 -- 
 2.43.0
