@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903825;
-	b=j60wL24QRg8dQheRlpUhzlTy/QcQInQzkoDr0+q+nzu4RDf9owDpjyzfeYsqpqwpJzMK
-	 eQifiWai0qP6rIzy/CJDmPYkPzdMwwAcsxZm9nlSZvFtAUXr9bUOxRDTrOX5EaiurqkA1
-	 8a6DqKjYK/uxpbyqLskduCNaxr0xFtCjieZkFkNiBaawm+rIxStf3d6TPtnUAv8DAy1W4
-	 uhgmtiRG7rxQ+qLEQ5qxa6LMhxsg0UhWFEEwX7CUu6uoc/iekqa7TeuY1J04DzMvmO7X1
-	 JXD1TOcUisM3O3Sms/Lk7AOHaeLT8+O7J7hkOF0TbFmTY+z16jDWM/CBIvnVvhSa05g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903825;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yZme0HCxXoorZL8r0UX7xqkXtC9CtOopmzvValuYNvQ=;
-	b=XlQPa3A4LifbJIBdTs+nDJhAMcOLPaDRfJM819jLBeMdiQW7/IT0wVNnfnqIX7TJEf3N
-	 kUHYZhqgRpLyFf6nVGk6iqUDX13VEwuYPF+Uf5/zPr+qo5XorTEUpN6h5j6I4+Gobi2J6
-	 6mMJKb98FbPpYcELVzggCUzEAo6UX8+w7jBO/kdzYTskzBPkZMk8XjEgI/ioEuLri7Yb7
-	 M00DMn1i8TBIIHcpsaAEr8zIXBVuDaylACF6HwpoAWSFzFzcLIGwwdkt6yUFOS7BaAJ66
-	 sO7077gWHQ/QhVEMRWCOZ+w1PM2HAo2OJmFJFhOK3h9l5gpujka+QAfEo5Iye/xZjRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/EW1AZF";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84C5606A6A6;
-	Thu, 10 Dec 2026 11:57:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/EW1AZF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796903824;
-	b=LbFzlAahoGu1Lk0QwMXlwrlm5k7jZhnOeKv4UhZtrkALF9D9uZTa2Ozwn3S3By7aIOdd
-	 /E3Upwz2Y6bpHGMntGsGvegSFMZG7CPRjAaM5qNtCjPnCnu6iccreQmw6lBUyfAWz9dqi
-	 QT0KYA1XCZVGFX6s8gxQbClk1hRQ/+B7okpugne4SBpwcKh/jWwG7+iE8MHdkev0gpXSu
-	 3nj+dzujHtG/mVuiqfBucNBmtHTDxlzBIbJk6jKZOBz5i9ZyK2XGbpQk6DDRV+0PDh4KO
-	 01WURh/fUtVXrGtbFepZzpzL7W06HQAX3Veum92r/6ZrLu9CN9hiDSvoSrmefNJV6uw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903824;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yZme0HCxXoorZL8r0UX7xqkXtC9CtOopmzvValuYNvQ=;
-	b=Qu+fg94NecjX2jpIOw3ApAs5mlBevDL5Yt7WpEiSeop+GL4phxoFIQBbE+4YORijLLY8
-	 aqcRdN+T4mqb1F7DFU4SbFbDxlaGIhaM08o1ufiqISkSXdVCV9CWwoTuqKtlgd8Bl7I3o
-	 6aR/wk9cv/22tz2RrsgjUHf+gkENjxMMIWCnBItceoGSpP19yN0Em0kexpreraSlwe0VP
-	 EIrClCNkfIWoCFzqpguTj/jwo4pOHdRuRHWoPPLH51I8B/QI20MNsBdh3m7FaWd45uEHe
-	 ox9y9ec1ZvTiU80+jyPrACxxgcqUjc+AxQAADVYn9SSQ5Q3GCR9Y+61Dg/23FQYQx3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903838;
+	b=vo0n6dW0TgBJm4C9x/JkiZFGSKsDFwZdCsFWYh1KtPt/Bs+gZBqlDn4Fb/QW7xGmupOk
+	 sSZEGoNeEEpAf6lBAC5bbz0ygJK1G01jQ67CvzzMqgOEahYY/Nd3Z/8hI/y26qas1Gslz
+	 vbOd1qkCXVA53Vz2WODAeV2Nbn3Ch2DpIEZmW6AlVjnzfMXfV4LZulOCtNQNGCx0oQzpv
+	 wfC9Q5YZMeuQu1gw6f9xVezM5gQmUSMmkbi8JQUxgwbUizIA0yuCPFuJcjsOqvg4bPeE/
+	 CoHFPVi+/vdY/BgBzJg+ZW7BtdQfA5vGWcJCg8B8d9ozCrgNqa4CDHfBxeQUkudDvDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903838;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=aabLx5ggP3n+XT4WWq5xzIc4/T0taOyG0C2ZxzcGfzE=;
+	b=qtKowGv5mqN5CN7ybKAQsg7LZqPE+YCcOgTWYFBJOlDVSpsjPrw37+LLBhHPokxwUF3H
+	 gMffFcnCRmdCv27meJJq0Hutcz3U1hB6J0sV/gMJecQre1YIticGxVAthw2HhQsj1Vo+7
+	 9DMCMHjxHGFKLe0fLtcpHCt/hb+dpEieaDVEMyjqKUaGH3Pdhjn0c/1W1aYcu6tbEi4Ry
+	 VI9cf7O3YxhiIVr8JBQ6mqHJAJ3B+Tr3ZfUbwntJ6KDHWPJLKklFQ5djAdtLMzYM1yovS
+	 VLLNo5yMfEJIPYi3RkCP9pOr3NJVbD6sucpPxajBIb6bDOuBd0zLNoZr0upQitcMeYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xm9yRzWP;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8A911F00A3F;
-	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903824;
-	bh=yZme0HCxXoorZL8r0UX7xqkXtC9CtOopmzvValuYNvQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S/EW1AZFGkHXMEaLFHpgUSTAmhiUhyHGJ+MS1hi1D+zSoixGrLaWhviK9Pl3hdhGX
-	 RBiBalxyoRXqY2r2VtGj4duw2lVYD7xMu6F8uv748Y0gmf+KwYQAxacqEg4Jjgqydi
-	 V46B5Duc5bLw/EBj1wcBdRM6V/E7C0ROC7/t3a4jN3BIVukfqvLDLR7vyEhNyclzl1
-	 LBmSxeVApF6lgobCLrmYHkSr/u/DRB527gALV071P+rfxanwyQBcU7JmoNnhVZ3kyh
-	 ZkV8JUPaMfZnpDUDxglQhn1RtTiX0i5pUMbbScPLIii+cD3xqAAVJHwkknqXlwk0ty
-	 9UUhRsRCnAc5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 415DD51FE1;
-	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
-From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:56:49 +0200
-Subject: [PATCH v2 5/7] arm64: dts: s32n79: add the MRU MSI controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D15606A6A6;
+	Thu, 10 Dec 2026 11:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10D15606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xm9yRzWP
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LpeAh3495366;
+	Thu, 10 Dec 2026 11:56:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=aabLx5ggP3n+XT4WW
+	q5xzIc4/T0taOyG0C2ZxzcGfzE=; b=Xm9yRzWPbFnIhfIvt07rkSY55IJ/Ab5C0
+	cL22AS6qOZ6iyvbth5QHuIe1HhBeJaHPhrRrAalqAB3aRlSAKTSVoFX8TjQdReWt
+	IMTz0XRG+rbYHfof+k7J87THLxB+Y+FPOZHreED28Ygf92zMxUGTgoZ5pNlLDz4j
+	O2/00tLJk0gTY/JmgsJC21bH91mkZ23tiG5j6DBOQZHDKMJuVtNTCQcNOjVnAvT6
+	UIhS0iOD+tiCvGC2Wk9LA5i/K10CM1qR00pQOofzNvhuzpG3KSn6zHsRfKgwNH5B
+	ePx8kRSG1SCKftOeeX7RsfAd5XmRXlLU+Eh4WLaAX1w839RtKEJbw==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qnefv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:56:41 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7ABV31052789;
+	Thu, 10 Dec 2026 11:56:40 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6dkeg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:56:40 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABudOH45089046
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 11:56:39 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C1B15805C;
+	Thu, 10 Dec 2026 11:56:39 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 381E75805A;
+	Thu, 10 Dec 2026 11:56:36 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 11:56:36 +0000 (GMT)
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+        Muchun Song <muchun.song@linux.dev>,
+        Oscar Salvador <osalvador@suse.de>,
+        David Hildenbrand <david@kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
+        kasan-dev@googlegroups.com, linux-mm@kvack.org,
+        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 7/7] s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+Date: Thu, 10 Dec 2026 12:56:13 +0100
+Message-ID: <20261210115613.2684136-8-hca@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,159 +104,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-s32n79-mru-msi-v2-5-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
-To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, 
- ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, 
- NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
- eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
-X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=3478;
- i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=jq7W5tQes0uHBGQrJXs5JOw0Ie495AL3KUeWGBaAO0A=;
- b=YwYXmq0TOKVrx+4r+LoJMFukRlDKEroHFSjbDbgjiCDrZzCOxk2UlvypCqFhYv/D00cD5i5kQ
- 2DikVEibjyvCswbr40WmkIGUqDMuyosz/jEkmAbWg9I+MDiYIx7lcIi
-X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
- pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
-X-Endpoint-Received: by B4 Relay for
- ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
-X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Reply-To: ghennadi.procopciuc@oss.nxp.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: AxO_3KWMYaPU0IrX8L6z7sl7gZAic5gi
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX0EfCcypdF4/7
+ ZCPLsfv/xMQDunWJYclj7ado/4RYLLL2WjuukeUbqPXdkPFfyTWNvIb6N5MEjvLLLKB2ylbL+40
+ CzICB0Ga0EaLpcOWvkr2mJSGQCqQblURf9QIi7Q2I/rFLocZ6vtli86PHTB2fNO9uzOELXc3gh0
+ NzvOPzVwpJjYtHPAJVdwC8G/udlIg4D3soj/bpUAC8/CODiZyovYkUEcmmMIack2S9gGduFxEDk
+ KzZRmnoE89RT88lUvnZBNhMfS7J6fhcHTaqkRsyyP1Fu95XURV5l28964Lmzcsk1oGlGFZoF2DE
+ Le8e6Gf7CbU1FIooEAdxinpu7QMC4wOa3G+wjzl62bz4TgMfgpNCmToGqPU+FfWiz8vxt3WkK6V
+ d9X0n05fHFAQiMIWvLqfh4mdPztH2UGg1bOYivnvcZq6SzJ0ccG4OuxRyYKI2U0zukcc2I7o5Sx
+ 2csGX1mByqqCrdf4tZA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfXwYdUQHYOhsuQ
+ QDuU7JKMgvTfiuqx7MHXzxC5/fpxoA8Yaf29kjNdsUexfTwKoKCznwK+10IwlMKqh3s75IjCXFQ
+ AxkPZw5MhrqkyWqMZOFcfEGn4NCGr0k=
+X-Proofpoint-GUID: AxO_3KWMYaPU0IrX8L6z7sl7gZAic5gi
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1a9379 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=qpQjZc4ZBBN4QVRS-0kA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100045
 
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+disabled HVO on s390 because the HVO code performed direct valid-to-valid
+kernel page table updates via plain stores, violating s390 architecture
+rules.
 
-Add the MRU MSI controller node with eight MRU instances as its children,
-four from APS0 and four from APS2, each with its register space, SPI and
-register interface clock. The other MRU instances are not part of the
-node.
+Now that generic HVO provides vmemmap_update_pte() and
+vmemmap_update_pmd(), implement them using the existing
+ptep_replace_kernel() and pmdp_replace_kernel() helpers.
 
-The node sits in a new bus@40a00000 that covers the APS MRU address
-range. The controller node and its children are disabled by default.
-
-Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/arm64/boot/dts/freescale/s32n79.dtsi | 97 +++++++++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
+ arch/s390/Kconfig               |  1 +
+ arch/s390/include/asm/pgtable.h | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/s32n79.dtsi b/arch/arm64/boot/dts/freescale/s32n79.dtsi
-index 65cf65e82832..7d36c19d1f0e 100644
---- a/arch/arm64/boot/dts/freescale/s32n79.dtsi
-+++ b/arch/arm64/boot/dts/freescale/s32n79.dtsi
-@@ -12,6 +12,103 @@ / {
- 	#address-cells = <2>;
- 	#size-cells = <2>;
+diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
+index 7138d923d86f..50969070609d 100644
+--- a/arch/s390/Kconfig
++++ b/arch/s390/Kconfig
+@@ -167,6 +167,7 @@ config S390
+ 	select ARCH_WANT_IRQS_OFF_ACTIVATE_MM
+ 	select ARCH_WANT_KERNEL_PMD_MKWRITE
+ 	select ARCH_WANT_LD_ORPHAN_WARN
++	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+ 	select ARCH_WANTS_THP_SWAP
+ 	select BUILDTIME_TABLE_SORT
+ 	select CLONE_BACKWARDS2
+diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
+index f7ebe667b9c6..e16be3c55a6a 100644
+--- a/arch/s390/include/asm/pgtable.h
++++ b/arch/s390/include/asm/pgtable.h
+@@ -2059,4 +2059,18 @@ extern pte_t *vmem_get_alloc_pte(unsigned long addr, bool alloc);
+ #define pmd_pgtable(pmd) \
+ 	((pgtable_t)__va(pmd_val(pmd) & -sizeof(pte_t)*PTRS_PER_PTE))
  
-+	bus@40a00000 {
-+		compatible = "simple-bus";
-+		ranges = <0x40a00000 0x0 0x40a00000 0x2000000>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
++#define vmemmap_update_pte vmemmap_update_pte
++static inline void vmemmap_update_pte(unsigned long addr, pte_t *ptep, pte_t pte)
++{
++	ptep_replace_kernel(ptep, pte, addr);
++}
 +
-+		mru_msi: msi-controller@40a40000 {
-+			compatible = "nxp,s32n79-mru-msi";
-+			ranges = <0x0 0x40a40000 0x1100000>;
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+			msi-controller;
-+			#msi-cells = <0>;
-+			status = "disabled";
++#define vmemmap_update_pmd vmemmap_update_pmd
++static inline void vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp, pte_t *ptep)
++{
++	pmd_t pmd = __pmd(_SEGMENT_ENTRY | __pa(ptep));
 +
-+			/* APS0 mru1 */
-+			mailbox@0 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x0 0x40000>;
-+				interrupts = <GIC_SPI 705 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x10a>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
++	pmdp_replace_kernel(pmdp, pmd, addr);
++}
 +
-+			/* APS0 mru2 */
-+			mailbox@40000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x40000 0x40000>;
-+				interrupts = <GIC_SPI 706 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x10a>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+
-+			/* APS0 mru3 */
-+			mailbox@80000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x80000 0x40000>;
-+				interrupts = <GIC_SPI 707 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x10a>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+
-+			/* APS0 mru4 */
-+			mailbox@c0000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0xc0000 0x40000>;
-+				interrupts = <GIC_SPI 708 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x10a>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+
-+			/* APS2 mru1 */
-+			mailbox@1000000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x1000000 0x40000>;
-+				interrupts = <GIC_SPI 735 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x12e>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+
-+			/* APS2 mru2 */
-+			mailbox@1040000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x1040000 0x40000>;
-+				interrupts = <GIC_SPI 736 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x12e>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+
-+			/* APS2 mru3 */
-+			mailbox@1080000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x1080000 0x40000>;
-+				interrupts = <GIC_SPI 737 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x12e>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+
-+			/* APS2 mru4 */
-+			mailbox@10c0000 {
-+				compatible = "nxp,s32n79-mru";
-+				reg = <0x10c0000 0x40000>;
-+				interrupts = <GIC_SPI 738 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clks 0x12e>;
-+				clock-names = "ipg";
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
- 	cis-bus {
- 		compatible = "simple-bus";
- 		ranges = <0x4f200000 0x0 0x4f200000 0xc00000>;
-
+ #endif /* _S390_PAGE_H */
 -- 
-2.43.0
-
+2.53.0
 
