@@ -1,54 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916845;
-	b=sdYRdDsINUYjpit0Nzsv0/H77boOfjWby1QzN2NwzxCw9PH6XYHRBUph/GKljtgvswlT
-	 NiIGa64y+mxlb8F3jxyDo3GVZnFBu97RX7iYIZcFagzmtjmMfU14i6vxPse8qmE2jbrBg
-	 XZ1O0b/1b+SDj6CShsY8ldu7A+5xQ+yOe5g2iN5Dz7EbX1KFvBRZx6TFQrwrgoTqhFf44
-	 UtEcY5AlA8CORAzAHIvzyaMrrEQYZSIBdiUeoRWdKTaRu06x/RDERGFnYohuIh/wAKdZE
-	 Fv5ZQx8RAJIZonQIDHiHi7IlbNABmAXAM5X9tJCr/eGktcp+uQpuubN2ISnhNI4j5AA==
+	t=1796916841;
+	b=tZTIaXyvtLkD/NyLp59NOFxVXYJgDiy5kVfB4lqw0pNiXGnk/3M5g5vA1TLoX1wxmRpT
+	 pBnYttara1j+flza/hwrpBfoanEBVGuokVM/+fVw67pj1sC3ZknATU5XnuzeKUlcrx2cz
+	 ZyU4kijrGOXe14EjS1R++kDGcGOz5+SSLg85RB1smtG8aMZXwxwcJuEWxE+hP7u3NM1ks
+	 Nb3j2+Qnv/5RUox29xdko3a2RJGeXyk7XBRTc5BaLnQW3IGmn0bo6MqmKLPOftul31nUl
+	 uqhpj3SxChoO3sAVZp85qY0ilkuRMIABbEbtabNdFtmUOvhErixIrNwi4lkJlKnTqKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916845;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qOjkeXiRGAcchCMhae+k7GlsUxTkBstTvQEPwepfjYQ=;
-	b=sZrl6k8zLrFmf3yR2AropRxbPE3y1yByhrb3fAj9okywgKICUznY1ap1dGTnNQ0T2tEU
-	 gLRR4Xtzya/DKH8m10hzOWcYd9WxwR1f79LZhrTrvJ7ghukbFNR5t0+QJJ6deDl3Rsd0L
-	 sX+Meshji9D8GM1/W039f1AgV4EcksUDxgw/jbbMRZ4A8hwmD9GfIctXLNTAHrom6Aky5
-	 8/76RUc2+vPcEgSvWCUOJGA493QKIuWGrrbDHbcCCii2bd32FEAkzGFn+62WHcv6VLaV5
-	 HtNtJGEKbp+5/PHV47UtbHBPzsYPpq+12UqXVEPdR83koz08ouZE+LmVX5JAarHfjgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916841;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZmhWragc0xuxqpFhLXvrNKPcghfFSIv7jLK3vVcDF3o=;
+	b=wfs/ztdk2fOKQehoi0d4Rh82juuukv0sA7DBbxdmX8KeweSTd/4DHbWt2qpphg9IenVH
+	 drP4Nd+jKC8hl5t3plHV0vrVpvuGXYOctRi+px0G4hNqTZUrmooBkGZ5R13fWl79NgbDD
+	 jPcgFxJeUE495Lg9ohNJp9Sf7H0Xnn51dXpzZUURN8NDNmMS1TdzHs0rPHzRUOh1QiOT/
+	 hGgtdLf3uVCLncWSyoLTWSgP3LRw4sdq3T9+cCWwgEzXYXKi5TNx7Od/qXdKoXoxenVFA
+	 qvDO+MResWZrOCzj5fA0dUy149ZWNFpizrLtDgSVMpY0jYjiD7zt2xaqR970k5eEqLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAC1cCug;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Zi5UFMD+;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6625606A31D;
-	Thu, 10 Dec 2026 15:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06586606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:34:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06586606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAC1cCug
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B1C61F0092B;
-	Thu, 10 Dec 2026 15:34:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916845;
-	bh=qOjkeXiRGAcchCMhae+k7GlsUxTkBstTvQEPwepfjYQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gAC1cCugF4N9Fl24Mvx1mxjkFqgyCt03h6/LLkg08loPRPI2SqANh9N9/NnurTY7W
-	 xiQtJuobf+twI4V9koEy/D85JRxdeZUVEgcJqDTeXpew+t3fxNKg/6fq5NUWk37sam
-	 X+HgvouHJgkeqFc1LsW5vToPjtSyLyGt2E0m8ZnWv8cS4gm9y9KIHJqf7r10S832lr
-	 XTKGAGD4j4UkeSAxR4yAcMVxQ0KSe+Ku5I/XLjES9sfRC+oOmACjQGG0aC/TJYQrCC
-	 2txWjEK5cvZK+OAnSmHyk+oe6tzaAZWEluxmUKL3McLETd8tNTxQl+LdAROrFRmOOf
-	 w4AMDoiDLazsg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
-Subject: [PATCH v3 3/5] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed
-Date: Fri, 11 Dec 2026 00:34:03 +0900
-Message-ID: <20261210152924.65352-4-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261210152924.65352-1-mhiramat@kernel.org>
-References: <20261210152924.65352-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Zi5UFMD+
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2275e4a0so4792535e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:34:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796916839; x=1797521639; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZmhWragc0xuxqpFhLXvrNKPcghfFSIv7jLK3vVcDF3o=;
+        b=Zi5UFMD+SbNDMVWbPE4MWiHqko/P87Nc/XvHGEMDRKfKmEDhKLou9amYJKVwbgd7C3
+         ZzKqcKQGrwmgMIOjtCCRTYFdn7UbDyuOCvI1R6STbrtI7LYNkxjOQm1gmk9/pXYiGZDn
+         EdMZI3GU7SeR0Ul/1jBzvxaqvrFnHQ4iqb3UtxazX0kYd0UpKQH7Rs5+OU0X1x68Wlck
+         T01p1/ccQVEVW6UyYCkSZke9niKAXOK3jRGVwhoH6AdLnM6wLGpoHUUCq8MHH5+7qi3X
+         +IJia2USfb+Yc+XEeGoLEPqNj8qJdcl6ke4rl6+Tyx77vpi6kzrLpXm8U5bcFzhBJzHf
+         ocSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796916839; x=1797521639;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZmhWragc0xuxqpFhLXvrNKPcghfFSIv7jLK3vVcDF3o=;
+        b=Gaxcpw8+XZhnwUsc7MK9siuHfBAmwAYXa89lsWxIlUccyYq5mwuHdriNQRps9dEe3i
+         fyz1eehlRkHXB51BpZUN7srPSa/Gcfm7HSw79N1VkuZl8Smd5Mde0XHTbShFSDu1mWn7
+         UbF1qvYqhr+W1KLGIMFpFHCKpHS4jcn5nDr7rEOJn/7dAWkDCTUz8cfz4tnv4LCySjZZ
+         pnUZPgS6yDhORMKOX0P4MoMQn+lOHAyfg7oobKoa81GQvepFAS44YpN5rDHl+ia1gok4
+         pfNHR95L6wSnaG+0+qSFLc7hqQyjkkPCHHcoMJVuyX8bR2gIgksK34D+LvbC1ZNzKve7
+         H4Tw==
+X-Forwarded-Encrypted: i=1; AL+hErF+P0S40PVvUm9j/dgdgxsSeLutojfxShw7NJjdKO5T4DtqBnnt9VzA5DXIoy8mtFZPcIPiRLneAh0mWNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iLu9ZOLu2yKB9FlFSu579a5O2SYfp9O1i9K0NHzXlPip81cNF
+	68NqzgBhLlAtEejZEoh5j5n82eMO7HWB3XC886Z5p4IdSAx5Cw5n1tzZonrAmR24eqY=
+X-Gm-Gg: AZFdTZdVsKHxwC5P2oXjelgl0Vx27Et4CseIaTmT86uqH/P7BK1m1jF7qgUSZIKhdSE
+	P9r9gPVRSqvftZSDFspJgUmzBy0D6rS2egCDfc2/uvfY6n3cq179yVhAdney+dPSRENZf3MAVOy
+	ZwDA9bPEwct0tW54G/bUy9z+F62W/vTVf+EtaAA5h+lz3txDmdPAix2IRKq2k8apMvySYos/NYf
+	BgfVdfyLri+wiK7oiYrr3wFZWosnTyVCPg/iRaEi/k615AWEedHeXMgBfXFbf092wPqouvxjnyL
+	377NGzH/KgnpjRwDqZzRkwP4h30wVFfcLiPGgx532ygw4C275X9pu1Hud16D/f0/PX1OUiH4HZt
+	BhzZdWJQDVccb2ssQS2l8ORCcscGtzTMPkKuMlXjMLhEYA2bo642HR1OsV6zn22ClgQ03wxp82+
+	sUqZufJIYkkaUJry1Feu9cQnzapzb4Taougnh6TZMuydx07blc2klSAP7s48N38swjSh6xdzrWg
+	4PlJ37Pzc2qQpXpUR0RbJ85DAKZOhgCasIOf/EK1qnHcoUP4CVA5hI6MI0VBU5Ce4h0nOvrXekX
+	eiO6cI3bTe66HUng+NonD0Jg0rzZ
+X-Received: by 2002:a05:600c:4e46:b0:4a9:2a92:231f with SMTP id 5b1f17b1804b1-4bc0ed27e33mr120338775e9.7.1796916839365;
+        Thu, 10 Dec 2026 07:33:59 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1be4dd2esm64727915e9.10.2026.12.10.07.33.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:33:58 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 16:38:02 +0100
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 12/28] dmaengine: bcm2835: pass dma_chan to generic
+ functions
+Message-ID: <axrHWrhlrcw-raA-@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-13-andrea.porta@suse.com>
+ <axDfCxbRwZRHB3OJ@SMW015318>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,141 +115,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axDfCxbRwZRHB3OJ@SMW015318>
 
-In enable_kprobe(), clearing KPROBE_FLAG_DISABLED on the target probe
-(or its aggregator p) is currently gated on !kprobes_all_disarmed:
+Hi Frank,
 
-    if (p != kp)
-        kp->flags &= ~KPROBE_FLAG_DISABLED;
+On 21:16 Wed 02 Dec     , Frank Li wrote:
+> On Fri, Nov 27, 2026 at 01:22:02PM +0100, Andrea della Porta wrote:
+> > In preparation to support more platforms pass the dma_chan to the
+> > generic functions. This provides access to the DMA device and possible
+> > platform specific data.
+> >
+> > Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
+> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > ---
+> >  drivers/dma/bcm2835-dma.c | 26 +++++++++++++++-----------
+> >  1 file changed, 15 insertions(+), 11 deletions(-)
+> >
+> > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> > index 416d9882aeb2..42a7e6eaff9f 100644
+> > --- a/drivers/dma/bcm2835-dma.c
+> > +++ b/drivers/dma/bcm2835-dma.c
+> > @@ -305,13 +305,14 @@ static void bcm2835_dma_desc_free(struct virt_dma_desc *vd)
+> >  	bcm2835_dma_free_cb_chain(container_of(vd, struct bcm2835_desc, vd));
+> >  }
+> >
+> > -static bool bcm2835_dma_create_cb_set_length(struct bcm2835_chan *chan,
+> > +static bool bcm2835_dma_create_cb_set_length(struct dma_chan *chan,
+> 
+> No sure why need this change, dma_chan is embeded field in bcm2835_chan.
 
-    if (!kprobes_all_disarmed && kprobe_disabled(p)) {
-        p->flags &= ~KPROBE_FLAG_DISABLED;
-        ret = arm_kprobe(p);
-        ...
-    }
+I think yu are right, abstracting through the use of dma_chan does not
+buy anything, even in subsequent patches that adds specific platform support.
+I'll drop this patch and adjust accordingly in v5.
 
-When kprobes are globally disarmed (kprobes_all_disarmed == true, e.g.
-via debugfs kprobes/enabled = 0), calling enable_kprobe() returns 0
-without clearing KPROBE_FLAG_DISABLED on p. For an aggregated kprobe,
-this leaves the child enabled while the aggregator remains disabled;
-for a standalone kprobe, it remains disabled altogether. When
-arm_all_kprobes() later re-arms all kprobes, it skips p because
-kprobe_disabled(p) is still true, leaving the enabled kprobe permanently
-unarmed.
+Many thanks,
+Andrea 
 
-Match the behavior of register_aggr_kprobe() and __disable_kprobe() by
-always clearing KPROBE_FLAG_DISABLED on p when kprobe_disabled(p) is
-true, and gating only arm_kprobe(p) on !kprobes_all_disarmed. Also
-guard opt_pre_handler() with smp_rmb() followed by
-READ_ONCE(kprobes_all_disarmed) && !arch_trampoline_kprobe(p) (paired
-with WRITE_ONCE() updates and kprobe_mutex release/acquire ordering) so
-non-trampoline optprobes still on unoptimizing_list cannot invoke
-handlers while kprobes are globally disarmed, without skipping PowerPC's
-optimized rethook trampoline. Mark arch_trampoline_kprobe() on x86 with
-NOKPROBE_SYMBOL() since it is now reachable from opt_pre_handler().
-
-Fixes: afd66255b9a4 ("kprobes: Introduce kprobes jump optimization")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v3:
- - Test !kprobe_disabled(kp) first, followed by smp_rmb() and
-   READ_ONCE(kprobes_all_disarmed) && !arch_trampoline_kprobe(p).
- - Mark kprobes_all_disarmed __read_mostly and add
-   NOKPROBE_SYMBOL(arch_trampoline_kprobe) on x86.
-
- arch/x86/kernel/kprobes/core.c |  1 +
- kernel/kprobes.c               | 31 +++++++++++++++++++++----------
- 2 files changed, 22 insertions(+), 10 deletions(-)
-
-diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
-index 133ff20caccd..8b334b33ecb6 100644
---- a/arch/x86/kernel/kprobes/core.c
-+++ b/arch/x86/kernel/kprobes/core.c
-@@ -1075,3 +1075,4 @@ int arch_trampoline_kprobe(struct kprobe *p)
- {
- 	return 0;
- }
-+NOKPROBE_SYMBOL(arch_trampoline_kprobe);
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 6a413a8a322c..86870abd63f1 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -66,7 +66,7 @@ static int kprobes_initialized;
- static struct hlist_head kprobe_table[KPROBE_TABLE_SIZE];
- 
- /* NOTE: change this value only with 'kprobe_mutex' held */
--static bool kprobes_all_disarmed;
-+static bool kprobes_all_disarmed __read_mostly;
- 
- /* This protects 'kprobe_table' and 'optprobe_gens' */
- static DEFINE_MUTEX(kprobe_mutex);
-@@ -431,6 +431,15 @@ void opt_pre_handler(struct kprobe *p, struct pt_regs *regs)
- 
- 	list_for_each_entry_rcu(kp, &p->list, list) {
- 		if (kp->pre_handler && likely(!kprobe_disabled(kp))) {
-+			/*
-+			 * Pair with disarm_all_kprobes() releasing kprobe_mutex
-+			 * after setting kprobes_all_disarmed and enable_kprobe()
-+			 * acquiring it before clearing KPROBE_FLAG_DISABLED.
-+			 */
-+			smp_rmb();
-+			if (unlikely(READ_ONCE(kprobes_all_disarmed) &&
-+				     !arch_trampoline_kprobe(p)))
-+				continue;
- 			set_kprobe_instance(kp);
- 			kp->pre_handler(kp, regs);
- 		}
-@@ -2876,13 +2885,15 @@ int enable_kprobe(struct kprobe *kp)
- 	if (p != kp)
- 		kp->flags &= ~KPROBE_FLAG_DISABLED;
- 
--	if (!kprobes_all_disarmed && kprobe_disabled(p)) {
-+	if (kprobe_disabled(p)) {
- 		p->flags &= ~KPROBE_FLAG_DISABLED;
--		ret = arm_kprobe(p);
--		if (ret) {
--			p->flags |= KPROBE_FLAG_DISABLED;
--			if (p != kp)
--				kp->flags |= KPROBE_FLAG_DISABLED;
-+		if (!kprobes_all_disarmed) {
-+			ret = arm_kprobe(p);
-+			if (ret) {
-+				p->flags |= KPROBE_FLAG_DISABLED;
-+				if (p != kp)
-+					kp->flags |= KPROBE_FLAG_DISABLED;
-+			}
- 		}
- 	}
- 	return ret;
-@@ -3173,7 +3184,7 @@ static int __init init_kprobes(void)
- 	}
- 
- 	/* By default, kprobes are armed */
--	kprobes_all_disarmed = false;
-+	WRITE_ONCE(kprobes_all_disarmed, false);
- 
- 	/* Initialize the optimization infrastructure */
- 	init_optprobe();
-@@ -3349,7 +3360,7 @@ static int arm_all_kprobes(void)
- 	 * kprobes_all_disarmed, so set kprobes_all_disarmed before
- 	 * arm_kprobe.
- 	 */
--	kprobes_all_disarmed = false;
-+	WRITE_ONCE(kprobes_all_disarmed, false);
- 	/* Arming kprobes doesn't optimize kprobe itself */
- 	for (i = 0; i < KPROBE_TABLE_SIZE; i++) {
- 		head = &kprobe_table[i];
-@@ -3388,7 +3399,7 @@ static int disarm_all_kprobes(void)
- 	if (kprobes_all_disarmed)
- 		return 0;
- 
--	kprobes_all_disarmed = true;
-+	WRITE_ONCE(kprobes_all_disarmed, true);
- 
- 	for (i = 0; i < KPROBE_TABLE_SIZE; i++) {
- 		head = &kprobe_table[i];
--- 
-2.43.0
-
+> 
+> Frank
