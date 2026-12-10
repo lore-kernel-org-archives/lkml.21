@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902937;
-	b=NtxXO9liqif2uiEjai7D60Qov2PVouh5OH0GpDtNV4VjXbhodKpFsLnDua7zAqoHb/9w
-	 dSMCEEZZ7pkn84KswfSSg6+/lSi9fbODmFO2l/1X3b7CHpQsSbojEG9CdrgsCPL2BRAWm
-	 9hyWTACpU7efAQ1xtBIx/f6WnhWG2+0HsEx/7qXIXCmBbqu/ZH6O4xmdbXgD0p+bEj+DV
-	 A/4ftXUNNiyjhv+fz/LAbaWTH7eoBfdOGhNgwgO0SkNUjna26/Q876WML/Hj3/eFT0SPi
-	 l7qtFlG2jrnKQMMU2iZit47OnzzMOzMxiEZIDzPtgpiSq1X0cOM+wiP3Ufar17Xp4tA==
+	t=1796902963;
+	b=O97Xh6muWtQ81Hge1E11jG7AdzijUQ4AB2FwuCmg/yNDnmsnzlorQjjWLyKfr4vnTzL1
+	 gVFDz11M6KaPByfPfG0H6OMZ43ICXHcMRZj5eULgf/MhWK1aqiRrTdrIsGztKjLzXvCIY
+	 awIPfBsLqXv82tvN4rxlKr8xOnLCEfCl0D0yvMeWqgmiIkmYCvJZKZlt+X+DfhdjdZEn7
+	 BXFm6ZZy4usozusux0qdybuWBrUOgY4NwP2NKA5lA5jWIBRrz6Fy44nWekbZVjvRV6xwu
+	 7/laBJRAnYXkWQF+bvXFSAC4JHh6IQ+TKAY7T5ArwVOgErEO/bn0maoGNiiP0ZlJzEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902937;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7YhjjBfOR0FGqmzk5FSm/HvVFI/Tj3cYFnow2EfKP18=;
-	b=xip/h+cM3XEtGEBWK8gbz9FX64bC/j7ipMJa9ruDHmojUQNCd+0Gq5jXFfnU3U4hq27S
-	 E74LFzAr4DBZdwLfgTJNxakCzYfds4Sytm0l6nocOG6tXj86z02TKDVfqkCDp4ms2HDNs
-	 Jnp95aia5UflzXtbw7QqYf18zenAHEB6WP/azYUI0zx1G42gjuKX+rSiCik3ZWW9Rhyq3
-	 Nzep2HHfpstPxTzNmsZNZSptR3EP00rG7njwJ5r64MbnjHzLkebYWiFPUwOQemH2Il435
-	 anmAXhLRx2dsd9xd1OtAZgQUfI9R0TuTmQn46CWagyLbMsIlz8jRvvj8Q9U70kiiy6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902963;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=qVPSXIc1itZpEB76ZbRQBvQ0rmV6lx9blaSDW/h5XRk=;
+	b=emc53ShkT8sjBEKkR9u9AdBcJTJzdXxr3aM6ViTP687NA1SoY3YXiR9V3GXK0f27icVB
+	 GrRoe/kQ1W7cVjgkj9xuNxHlVXWDGFiiWB+nC0gyMMYbWeh8aSSirK66qK8cC3AaVqzaq
+	 hvpBMqprTUZdNHkyp4eDdMyqenmTWUOi0oI3OlsYtb7Z5f+7sawMxOyBAiaCnLb2pyHdI
+	 hK41Z5GUBm5+ERI/9IfU8sqTWU5Dc4l017nb8URBAsi1EAMeh/5KVE5wlJubvATQYxPjD
+	 S14REyuOrVJW/jhm6Do/uVVwL+ResKH8yODCjsWgthqZYhv5dwmOBAeQ2R3PGEcQlRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrl4EyLA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="N6W/lxfm";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E341B606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7DF606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A7DF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrl4EyLA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 541811F00936;
-	Thu, 10 Dec 2026 11:42:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902936;
-	bh=7YhjjBfOR0FGqmzk5FSm/HvVFI/Tj3cYFnow2EfKP18=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=hrl4EyLAvPLfuJOB9bv8nX2KOejTYDkmHnC1vm7dhaHH5R42CnDj8goQOQ+lKPPxH
-	 ZqwZppI3E75eCsgkBC4BrjxWoKyWWDDY3h0PlWbpuBHCGzXb/SIkz0T1n/vd7aHE1W
-	 xx77gqBxwuH0xpRStLg06Vi07NaqFdJc2ZrPEswNMDFLPUm3iggmgxqKB4jwVcTGiN
-	 +3pvjOf0jG/EPDmorLaTzhXlJUZroprvabB+QABrMtSdUKXRvu1efM+5bFvngfQARH
-	 S1O2+5dbld92C5nsL2+PDwm0d1j0SU39tz12zkx3eupHUEb9GZzlK70KE5x0i5SOvw
-	 dPF1JlSPUq/7g==
-Message-ID: <6989b7bd-2b9a-4040-94b2-d5a650943da1@kernel.org>
-Date: Thu, 10 Dec 2026 19:42:12 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=N6W/lxfm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 78085C08CBA;
+	Thu, 10 Dec 2026 11:42:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C219C604ED;
+	Thu, 10 Dec 2026 11:42:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E992911ED07F6;
+	Thu, 10 Dec 2026 12:42:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796902959; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qVPSXIc1itZpEB76ZbRQBvQ0rmV6lx9blaSDW/h5XRk=;
+	b=N6W/lxfmRS6v2Bsoyqsr+EPWJnSFDNEk3FOTHV5OQ2XIKCzITZWKuL2LdtdIAxPMGCeI4R
+	l0uDZLJrpArQ9W5rNJI1EUsEd/DVpH+YjK1Kxvbed5DJlC0P/Z9emdTGNcZklMxmTnniZY
+	GOGYWb8UHFnCkw2gaPRD/cQdE6Mc+HwkpXR/7oPnzkpmytGytwVhblIFeC2QcdMrSEQ2vD
+	XmvqnsbAYCLjUTijs0U+Rk3/vPdFu4AXuJ7c6N+OX2pJolvoRfX7n1n2YV1c19IRznxBPM
+	zOr4UKrEtGCFqaB3YvzQrqRq4sRlKzDYpk3kpUD+n8pjc1MluUGUP/SpQ4GDVw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Kyungmin Park <kyungmin.park@samsung.com>,  Richard Weinberger
+ <richard@nod.at>,  Vignesh Raghavendra <vigneshr@ti.com>,  Thomas Gleixner
+ <tglx@kernel.org>,  Thomas Gleixner <tglx@cruncher.tec.linutronix.de>,
+  linux-mtd@lists.infradead.org,  linux-kernel@vger.kernel.org,
+  stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
+In-Reply-To: <CADvTj4oAjDujsQOPdudwNpphkFdFrmArsoVvtst12Dz2x=nTOw@mail.gmail.com>
+	(James Hilliard's message of "Thu, 10 Dec 2026 03:51:33 -0700")
+References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
+	<875wx24tc9.fsf@bootlin.com>
+	<CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
+	<878q1x1lfe.fsf@bootlin.com>
+	<CADvTj4oAjDujsQOPdudwNpphkFdFrmArsoVvtst12Dz2x=nTOw@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 10 Dec 2026 12:42:34 +0100
+Message-ID: <87o6atz7it.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,70 +78,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org,
- "linux-f2fs-devel@lists.sourceforge.net"
- <linux-f2fs-devel@lists.sourceforge.net>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Jinyoung Choi <j-young.choi@samsung.com>
-Subject: Re: [PATCH v2] f2fs: fix to keep m_last_pblk across direct write
- mappings
-To: keosung.park@samsung.com, "jaegeuk@kernel.org" <jaegeuk@kernel.org>
-References: <CGME20261210104825epcms2p82dc362b3bde4743c2f09e7387870b400@epcms2p8>
- <20261210104825epcms2p82dc362b3bde4743c2f09e7387870b400@epcms2p8>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261210104825epcms2p82dc362b3bde4743c2f09e7387870b400@epcms2p8>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/10/26 18:48, Keoseong Park wrote:
-> Since commit f0a7adfedcc8 ("f2fs: don't break allocation when crossing
-> contiguous sections"), a direct write in LFS mode that allocates a
-> block which is not contiguous with the current mapping ends the mapping
-> and remembers the block in m_last_pblk, so that the next mapping starts
-> with it instead of allocating again.
-> 
-> The value is carried over in iomap->private, but iomap clears the iomap
-> between two mappings, so the next call never sees it. It allocates a
-> second block and the first one is left unwritten in the log.
-> 
-> Keep the value in the private data of the iterator instead, which
-> lives as long as the write.
-> 
-> alloc_mode=reuse below is only used to get a non-contiguous section
-> with a single writer on a fresh filesystem. Concurrent direct writers
-> lose blocks the same way with any alloc_mode.
-> 
-> Testcase:
-> - mkfs.f2fs -f /dev/vda
-> - mount -o mode=lfs,alloc_mode=reuse /dev/vda /mnt/f2fs
-> - for i in 0 1 2 3 4 5 6 7 8 9; do
->       dd if=/dev/zero of=/mnt/f2fs/k$i bs=2M count=1 conv=fsync; done
-> - rm /mnt/f2fs/k1 /mnt/f2fs/k3 /mnt/f2fs/k5 /mnt/f2fs/k7; sync
-> - echo 1 > /sys/kernel/tracing/events/f2fs/f2fs_map_blocks/enable
-> - dd if=/dev/zero of=/mnt/f2fs/dio bs=8M count=1 oflag=direct; sync
-> - cat /sys/kernel/tracing/trace
-> - cat /sys/fs/f2fs/vda/dirty_segments
-> 
-> Before, the f2fs_map_blocks trace events of the direct write show that
-> the first block of each section it moves on to is lost, and
-> dirty_segments reads 3:
->   file offset = 512,  start blkaddr = 0x1c01, len = 0x1ff
->   file offset = 1023, start blkaddr = 0x2001, len = 0x1ff
->   file offset = 1534, start blkaddr = 0x2401, len = 0x1ff
-> 
-> After, no block is lost and dirty_segments reads 0:
->   file offset = 512,  start blkaddr = 0x1c00, len = 0x200
->   file offset = 1024, start blkaddr = 0x2000, len = 0x200
->   file offset = 1536, start blkaddr = 0x2400, len = 0x200
-> 
+On 10/12/2026 at 03:51:33 -07, James Hilliard <james.hilliard1@gmail.com> w=
+rote:
 
-Cc: stable@vger.kernel.org
+> On Thu, Dec 10, 2026 at 3:26=E2=80=AFAM Miquel Raynal <miquel.raynal@boot=
+lin.com> wrote:
+>>
+>> On 10/12/2026 at 02:44:47 -07, James Hilliard <james.hilliard1@gmail.com=
+> wrote:
+>>
+>> > On Wed, Dec 9, 2026 at 3:54=E2=80=AFAM Miquel Raynal <miquel.raynal@bo=
+otlin.com> wrote:
+>> >>
+>> >> On 04/12/2026 at 23:53:32 -07, James Hilliard <james.hilliard1@gmail.=
+com> wrote:
+>> >>
+>> >> > A spare-only read that ends partway through its last page can copy =
+more
+>> >> > bytes than requested. Separately, OneNAND uses low bits of the main
+>> >> > data address to select spare bytes, so a read or write can start at=
+ the
+>> >> > wrong position within the spare area.
+>> >> >
+>> >> > Limit the last read to the bytes still requested. Take the spare
+>> >> > offset from the OOB request and have the bad-block marker writer pa=
+ss
+>> >> > its offset there as well.
+>> >> >
+>> >> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+>> >> >
+>> >> > ---
+>> >> > James Hilliard (2):
+>> >> >       mtd: onenand: limit the last spare-area read to the remaining=
+ bytes
+>> >> >       mtd: onenand: take the spare-area column from the OOB request
+>> >> >
+>> >> >  drivers/mtd/nand/onenand/onenand_base.c | 130 ++++++++++----------=
+------------
+>> >> >  1 file changed, 40 insertions(+), 90 deletions(-)
+>> >> > ---
+>> >> > base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+>> >> > base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.=
+git mtd/next
+>> >> > change-id: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
+>> >>
+>> >> Prerequisites are not relevant. The onenand patch set should be
+>> >> independent. Please base all your series on nand/next or mtd/next, not
+>> >> on your other series. Otherwise when I apply them it creates an absol=
+ute
+>> >> mess and a lot of conflicts. Order and pace the submissions if needed.
+>> >
+>> > I based these two OneNAND patches directly on 4e5457fcbc14, which was
+>> > the tip of mtd/next when I posted them. Neither patch depends on the
+>> > mtdchar series or any other series.
+>> >
+>> > I rechecked both patches from lore. They apply cleanly, in order, to
+>> > nand/next at 91d67e9cb907 and to mtd/next at 921ae7b784ed, with no
+>> > other patches needed first.
+>>
+>> I don't know, they pulled many of you other patches. The dependencies
+>> need fixing. You can maybe retry since I updated the tip. You probably
+>> don't need deps at all in this case actually.
+>
+> I'm confused, none of the metadata specifies any prerequisites in
+> this series at all. I double checked this applies, the metadata format
+> is slightly different here since I'm using a pre-release b4 but none
+> of what is specified here is a dependency and should work fine in
+> older b4 versions.
+>
+> When specifying a dependency in b4 you would see tags like these:
+> prerequisite-change-id
+> prerequisite-message-id
+> prerequisite-patch-id
 
-> Fixes: f0a7adfedcc8 ("f2fs: don't break allocation when crossing contiguous sections")
-> Signed-off-by: Keoseong Park <keosung.park@samsung.com>
-
-Reviewed-by: Chao Yu <chao@kernel.org>
-
-Thanks,
+I use 0.14.3. No idea why it pulled those other patches.
