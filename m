@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909774;
-	b=xXItEN9HaEfhLFGlkUHuOtZEbchWj7Xc6Aj4AmhlBHwWfOcbg4JI4X0uUpf1wrC+fY3T
-	 H7zscfZ50NGcrN2+tmqZnGHFQ08XniZzWZB/UKzxgvaQhpOpEFLlAuRdcOzIp6InxsMai
-	 9HHu6Yqhr02b17Dtg+Aju/teDwcAPNSv8Kd6aeVjuC/ybOQmROMZ7QvKkLaftseKpDE4W
-	 v3sHdkF9nzSl1cqOXevICXwnFHSFivALmfQWVijwvJiGF4UpjZjUO5hnoaCyXqVE1XDLM
-	 WtmnOcg+lNySpv6x4P1myDlWEnfO9nC1kH5pxFpUxKdyCAJ+LIJ341/wqhOkcJS+wHA==
+	t=1796909777;
+	b=F2aPXR8OPOpasC4pFln4pHLETCqZgIhY5yo9EDTWcL5Lyx1zlR0pCLtIYO3RE6KJiKeE
+	 BM4ydgP9DSrfYZmaFmMR63sWTMKCdHmnaBNKGav01zg9TErEcdjAmAB4Rm60zSgJB1ROw
+	 GN1FCphq6kghfqNDkqEKTf/OmoXLBIOrQVDT97v9rWuNgaWHYQcwdGen2K5zFqdjgJqxz
+	 hdo2npkbnpoA4DY1+xJbKLaF6dIYpYcCo9cumFSQKzmgL0mpkdxBMTQgEzo8vJw/gBC+x
+	 yqRdnnkytrASuWkUkozobbFTlZlLCqTzueDJ5dIFijJhLmJzuCQGPpS48e/P09Ci4dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909777;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=G3ceegU1+LHxJDfU8rWPQQhReSN2NyB0aAa3bI2E7Ac=;
-	b=E7RfZeZHJ5ZNwJyCHNtuvKqkwxYXASsbeQDH1Up5PwQ3NhLTdWyRTg2tkNvXwGbE3Vwv
-	 RUkJOSvh437rF10WBsgxEX/0NNnfygtMZMXY9AOZyq6augEDaO/PC4S4JGUltoD1id/0/
-	 tQ0lJm4OIoRpJfE+GRDPuzcTgc23cgUAknMT4dlSo5W3zUWOVqfgtl7KFuBEBne78UuPS
-	 igBIoN1JvokPra67x/PtSWI83eJT8AbnvV0NOyvOnl9AGRAqiuxh0zMrpd+1UyOrNVwm/
-	 oqVW0/O54hZMfC9c9B9SLA8cvdjrg0hkIoKqDEYY4gJMDognjTMsiu9CPQ5l5a+/LZg==
+	bh=xXgFhvCw4J5s1LF8hGypLEdpJniKZ3oApIeWm8reIkE=;
+	b=dTHpC6/OltotlQj03aeOU5tSxqp2fOzOzn0M1V/zlH0H5FlBNTBrMyC/U98FbUgP5e10
+	 +0JF+zPDEgTod2PGIqVoxyjj3eEFQsy52/PiMRZcVPe2svzkiqKi8q1SyrDzJQ9z7k5IT
+	 RBOX+5n2YBxzoJ95uJJRmeQW4N44kNeVYoH5Vw9bpEo4Obz/rtafqaNKhqzMa2C1zVlem
+	 Hs6gqEQ6RApmWrlnuoX+2LvtxD6OqCz8hjoxGIyfrBC2yHNf24jR4Au0WN4dsamhK0BEm
+	 fpUdTTy3YqZ87KfscL0Ekixki8TsYmIrMWh8Yocw1BXrbfsW0Y7684oAwF3vHmXVflA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRoLEDiw;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="I/l6gXcA";
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D2B606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D2B606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17014606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17014606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRoLEDiw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I/l6gXcA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796909774; x=1828445774;
+  t=1796909777; x=1828445777;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=G3ceegU1+LHxJDfU8rWPQQhReSN2NyB0aAa3bI2E7Ac=;
-  b=fRoLEDiwYhAbzwtQ0Edt9au+Nk76yg+VWJenalpjgHBfrBh6PBC0ZWnD
-   2jy0khYtEviZQkKAtTd09vpf0x1HzSj/2ap/QEBYacxbq+EWdhfWsbbl5
-   iXZ5d1R0Xgg14BwtqrA6mN+8dWL1uNYOvIg+ypB5zI0CLhY5JVHJNR8es
-   GnjsOgZQ1KPrFHDHIIjeNnw2s4C5U2YczJlMksZ/KPpVCZuHfWvnwAZ0t
-   MHmxSv6GjvIlpdcpN9xZPe6TL6751yv90Kfv6pmYuChCH538aSAEzZSez
-   L6WuEub38nP1Ho5QGIzL2zxLajF5nZplA7Ui7ZJ2SL2tLIVyvR2IsOlKy
-   w==;
-X-CSE-ConnectionGUID: KPTZRoHERYqbrHRWJkAJ7Q==
-X-CSE-MsgGUID: MrlwUq0MQlSdRJG6pFbvpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891186"
+  bh=xXgFhvCw4J5s1LF8hGypLEdpJniKZ3oApIeWm8reIkE=;
+  b=I/l6gXcA4bnyoxojKSwuPb7I2GGXvzY1wPD4VRxHXuCBD/e2pEozw1ab
+   Svehn5sGVKRHHlEj6Hok8E7vzcfS9x1lVlSMy5uf18ACC2gElVccSMu0k
+   arzZlNioZEO5uXI0cSRJTXSs+3WxnNlC424+c91j8KFWdHqqk/UvgevC1
+   JNbvbo3tw8AmP96ia7JwabfyYaPlIB4kbmnkbHupWv7Xnzc4QPPqjiwJp
+   j2MoSGf8wMn+xDxRBd83bG5xaeJhsXLyHPc0IpFcL1NA5YRJseV5IY5DC
+   7Zwfi6jJlHK6wOlwNfeAjkgT3s0xHJpNWdVHA25BJ5ZOHm8g7F8RJSKwQ
+   g==;
+X-CSE-ConnectionGUID: KBZrGvHgQcetVD247bCgMw==
+X-CSE-MsgGUID: LRBGhnB4RSiCliuHY0+aQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891201"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5891186"
+   d="scan'208";a="5891201"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:14 -0800
-X-CSE-ConnectionGUID: rgvZAJ26Shy91MRSHw8QHw==
-X-CSE-MsgGUID: 1NRdw6YITtOQiO7Wn5PlZA==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:17 -0800
+X-CSE-ConnectionGUID: rLlvTmFySYy0xI282yWjmQ==
+X-CSE-MsgGUID: xCjRVdgHSrqjrjZ41KCGQA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15699338"
+   d="scan'208";a="15699358"
 Received: from chenyu-dev.sh.intel.com ([10.239.62.184])
-  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:36:10 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:36:14 -0800
 From: Chen Yu <yu.c.chen@intel.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com
@@ -75,9 +75,9 @@ Cc: tglx@kernel.org,
 	chen.yu@linux.dev,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 09/13] x86/resctrl: Attach ACPI ERDT information to L3 mon domain on CPU online
-Date: Thu, 10 Dec 2026 21:24:49 +0800
-Message-Id: <d479fe04e166a980289fdbd978dd96e8cf4f727f.1796906740.git.yu.c.chen@intel.com>
+Subject: [PATCH v11 10/13] x86/resctrl: Parse ACPI CMRC table
+Date: Thu, 10 Dec 2026 21:24:50 +0800
+Message-Id: <f5fba61e0b0d2b3c49583068a30bf265055967a7.1796906740.git.yu.c.chen@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796906740.git.yu.c.chen@intel.com>
 References: <cover.1796906740.git.yu.c.chen@intel.com>
@@ -92,265 +92,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With Sub-NUMA Cluster (SNC) mode disabled, as ERDT requires, resctrl creates
-one L3 monitoring domain per L3 cache: CPUs that share an L3 cache form a
-domain whose ID is the L3 cache ID derived from CPUID. Each ERDT domain
-provides MMIO registers to read the monitoring counters of the CPUs it covers.
-A monitor read is issued against a resctrl L3 monitoring domain, so the read
-path needs the ERDT domain that matches it to find those MMIO registers.
+The CMRC (Cache Monitoring Registers for CPU Agents Description) sub-table of
+ERDT describes the MMIO registers used to read the LLC occupancy counters of an
+ERDT domain.
 
-ERDT enumerates CPU-to-L3-domain membership independently of CPUID: the
-firmware CACD sub-table lists the CPUs of each ERDT domain. An L3 monitoring
-domain can only be associated with an ERDT domain if both views agree on the
-L3 domain of each of its CPUs.
+Reading the LLC occupancy of an RMID via MMIO, rather than via
+MSR_IA32_QM_EVTSEL and MSR_IA32_QM_CTR, requires the following data from the
+CMRC sub-table:
 
-When a CPU is added to an L3 monitoring domain, check that its ERDT domain and
-its CPUID L3 cache agree, and bind the ERDT domain to the CPU's L3 cache ID. On
-a mismatch, keep the CPU online but do not add it to the L3 monitoring domain's
-CPU mask. Only L3 monitoring reads ERDT, so the CPU still joins the domains of
-the allocation resources and of other monitoring resources such as AET.
+ - Where the counters are: the base address and size of the domain's
+   monitoring register block.
+ - How the counters are laid out: the index function, clump size and clump
+   stride, which locate the counter of a given RMID within that block.
+ - How to interpret a counter value: the flags, which indicate whether a
+   counter can report that its data is unavailable, and up_scale, which
+   converts a counter value to bytes.
 
-Associate an L3 monitoring domain with the ERDT domain bound to its L3 cache ID
-when the domain is created.
+The LLC occupancy read path needs all of this data on every read. The limbo
+handler also needs up_scale to round its occupancy threshold.
 
-Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
+Parse each CMRC sub-table and reject it if it is truncated, uses an
+unsupported index function, has a zero clump size, or has an up_scale that is
+zero or does not fit the unsigned int that resctrl scales monitoring values
+with.
+
+Keep the monitoring register block of each ERDT domain, together with the CMRC
+data that describes its layout, with that ERDT domain, so that the LLC occupancy
+read path can quickly find the monitoring registers of the domain being read.
+
+Suggested-by: Tony Luck <tony.luck@intel.com>
 Tested-by: Hongyu Ning <hongyu.ning@linux.intel.com>
 Signed-off-by: Chen Yu <yu.c.chen@intel.com>
 ---
 Changes since v10:
-- [behavior change] On a mismatch between the ERDT and CPUID L3 domain
-  of a CPU, keep the CPU out of the L3 monitoring domain only, instead
-  of out of all resctrl domains. Call erdt_try_bind_domain() from
-  domain_add_cpu_mon() for RDT_RESOURCE_L3 instead of from
-  resctrl_arch_online_cpu(), so the CPU still joins the allocation
-  domains and the domains of other monitoring resources such as AET.
-  (Reinette Chatre, sashiko)
-- Pass the resource to erdt_l3_mon_domain_setup() and WARN if its
-  monitoring scope is not RESCTRL_L3_CACHE.
+- Reject a CMRC up_scale of zero. (Reinette Chatre, sashiko)
+- Introduce erdt_ioremap(), erdt_iounmap_domain() and
+  erdt_domain_info::base[] here, as the RMDD control register mapping
+  that used to add them is dropped. (Reinette Chatre)
+- Reject an MMIO region with a zero physical address in erdt_ioremap()
+  (local sashiko).
+- Drop the explicit iounmap() when kmemdup() of the CMRC fails, as
+  cleanup_one_domain() already unmaps the region(local sashiko).
+- Changelog: use MSR_IA32_QM_EVTSEL and MSR_IA32_QM_CTR, and list what
+  is actually validated instead of "validate the data above".
   (Reinette Chatre)
-- Changelog: rewrite as suggested, starting from the SNC-disabled L3
-  domain layout. (Reinette Chatre)
 
- arch/x86/kernel/cpu/resctrl/core.c     |  12 ++-
- arch/x86/kernel/cpu/resctrl/erdt.c     | 130 +++++++++++++++++++++++++
- arch/x86/kernel/cpu/resctrl/internal.h |   6 ++
- 3 files changed, 146 insertions(+), 2 deletions(-)
+ arch/x86/kernel/cpu/resctrl/erdt.c     | 95 +++++++++++++++++++++++++-
+ arch/x86/kernel/cpu/resctrl/internal.h | 16 +++++
+ 2 files changed, 108 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/resctrl/core.c b/arch/x86/kernel/cpu/resctrl/core.c
-index 1687ad0ead84..333c019670c5 100644
---- a/arch/x86/kernel/cpu/resctrl/core.c
-+++ b/arch/x86/kernel/cpu/resctrl/core.c
-@@ -33,9 +33,12 @@
-  * The rdt_resource's domain list is updated when this happens. Readers of
-  * the domain list must either take cpus_read_lock(), or rely on an RCU
-  * read-side critical section, to avoid observing concurrent modification.
-- * All writers take this mutex:
-+ * All writers take this mutex.
-+ *
-+ * This mutex also serializes binding an ERDT domain to an L3 cache ID
-+ * (erdt_domain_info::dom_id) when a CPU comes online.
-  */
--static DEFINE_MUTEX(domain_list_lock);
-+DEFINE_MUTEX(domain_list_lock);
- 
- /*
-  * The cached resctrl_pqr_state is strictly per CPU and can never be
-@@ -529,6 +532,8 @@ static void l3_mon_domain_setup(int cpu, int id, struct rdt_resource *r, struct
- 		return;
- 	}
- 
-+	erdt_l3_mon_domain_setup(r, &d->hdr);
-+
- 	err = resctrl_online_mon_domain(r, &d->hdr);
- 	if (err) {
- 		l3_mon_domain_free(hw_dom);
-@@ -551,6 +556,9 @@ static void domain_add_cpu_mon(int cpu, struct rdt_resource *r)
- 		return;
- 	}
- 
-+	if (r->rid == RDT_RESOURCE_L3 && !erdt_try_bind_domain(cpu))
-+		return;
-+
- 	hdr = resctrl_find_domain(&r->mon_domains, id, &add_pos);
- 	if (hdr)
- 		cpumask_set_cpu(cpu, &hdr->cpu_mask);
 diff --git a/arch/x86/kernel/cpu/resctrl/erdt.c b/arch/x86/kernel/cpu/resctrl/erdt.c
-index e53669f274a0..f4d260a61c2d 100644
+index f4d260a61c2d..de5644c73ea4 100644
 --- a/arch/x86/kernel/cpu/resctrl/erdt.c
 +++ b/arch/x86/kernel/cpu/resctrl/erdt.c
-@@ -203,6 +203,136 @@ static __init bool parse_rmdd_table(struct acpi_subtbl_hdr_16 *rmdd_hdr)
- 	return ret;
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/overflow.h>
+ #include <linux/resctrl.h>
++#include <linux/sizes.h>
+ 
+ #include <asm/apic.h>
+ 
+@@ -21,6 +22,7 @@ static LIST_HEAD(domain_info_list);
+ static bool erdt_enabled;
+ 
+ #define ERDT_VALID_REVISION		1
++#define CMRC_SUPPORTED_INDEX_FN		1
+ #define RMDD_FLAG_CPU_L3_DOMAIN		BIT(0)
+ #define ERDT_DOMAIN_ID_UNSET		-1
+ 
+@@ -38,6 +40,12 @@ bool erdt_support(int flag)
+ 	return false;
  }
  
-+/**
-+ * erdt_try_bind_domain() - Validate @cpu's L3 domain against ERDT and bind the
-+ * ERDT domain containing @cpu to that L3 domain.
-+ * @cpu: CPU that is coming online
-+ *
-+ * Find the erdt_domain_info whose CACD lists @cpu, then bind that ERDT domain
-+ * to @cpu's L3 id. The binding fails if that ERDT domain is already bound to a
-+ * different L3 id, or if another ERDT domain is already bound to @cpu's L3 id.
-+ *
-+ * For example, the CACD sub-tables report:
-+ * domain0: CPU0, CPU2, domain1: CPU1, CPU3
-+ * while CPUID/cacheinfo reports the L3 cache is shared by:
-+ * id0: CPU0, CPU1, id1: CPU2, CPU3
-+ * With the CPUs coming online in order:
-+ * - CPU0 binds domain0 to L3 id0.
-+ * - CPU1 is in the unbound domain1, but L3 id0 is already bound to domain0,
-+ *   so binding fails for CPU1.
-+ * - CPU2 is in domain0, which is bound to L3 id0 rather than CPU2's L3 id1,
-+ *   so binding fails for CPU2.
-+ * - CPU3 binds domain1 to L3 id1.
-+ *
-+ * Return: true if ERDT is unused, or if the ERDT domain containing @cpu is
-+ * bound to @cpu's L3 cache ID, whether that binding already existed or was
-+ * created by this call. false if ERDT and CPUID cannot be reconciled into a
-+ * one-to-one binding, in which case no binding is modified.
-+ */
-+bool erdt_try_bind_domain(int cpu)
++/* ERDT is in use when at least one feature is backed by ERDT. */
++static __init bool erdt_in_use(void)
 +{
-+	struct erdt_domain_info *d, *cpu_dom = NULL;
-+	int dom_id;
++	return erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
++}
 +
-+	lockdep_assert_held(&domain_list_lock);
+ /*
+  * ERDT can only be used for a feature that the CPU enumerates and the user has
+  * not disabled. Keep in sync with erdt_in_use().
+@@ -47,14 +55,42 @@ static __init bool erdt_may_be_used(void)
+ 	return rdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
+ }
+ 
+-/* ERDT is in use when at least one feature is backed by ERDT. */
+-static __init bool erdt_in_use(void)
++static void __iomem *erdt_ioremap(resource_size_t base, u32 num_pages, const char *desc)
+ {
+-	return erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC);
++	void __iomem *addr;
++	unsigned long size;
 +
-+	/* Without ERDT there is no firmware topology to disagree with. */
-+	if (!erdt_enabled)
-+		return true;
-+
-+	dom_id = get_cpu_cacheinfo_id(cpu, RESCTRL_L3_CACHE);
-+	if (dom_id < 0) {
-+		pr_warn_once(FW_BUG "Cannot find L3 id for CPU%d\n", cpu);
-+		return false;
++	if (!base) {
++		pr_warn(FW_BUG "Invalid %s phys addr 0\n", desc);
++		return NULL;
 +	}
 +
-+	list_for_each_entry(d, &domain_info_list, entry) {
-+		if (cpumask_test_cpu(cpu, &d->cpu_mask)) {
-+			cpu_dom = d;
-+			break;
++	if (check_mul_overflow(num_pages, SZ_4K, &size))
++		return NULL;
++
++	addr = ioremap(base, size);
++	if (!addr) {
++		pr_warn(FW_BUG "Failed to map %s at phys addr %pa (size: %u pages)\n",
++			desc, &base, num_pages);
++	}
++
++	return addr;
++}
++
++static void erdt_iounmap_domain(struct erdt_domain_info *domain)
++{
++	for (int i = 0; i < ERDT_MMIO_NUM_TYPES; i++) {
++		if (domain->base[i]) {
++			iounmap(domain->base[i]);
++			domain->base[i] = NULL;
 +		}
 +	}
+ }
+ 
+ static void cleanup_one_domain(struct erdt_domain_info *d)
+ {
++	erdt_iounmap_domain(d);
++	kfree(d->cmrc);
+ 	kfree(d);
+ }
+ 
+@@ -88,6 +124,49 @@ static __init bool cacd_init(struct acpi_subtbl_hdr_16 *subtbl,
+ 	return true;
+ }
+ 
++static __init bool cmrc_init(struct acpi_subtbl_hdr_16 *subtbl,
++			     struct erdt_domain_info *domain_info)
++{
++	struct acpi_erdt_cmrc *cmrc = (struct acpi_erdt_cmrc *)subtbl;
 +
-+	if (!cpu_dom) {
-+		pr_warn_once(FW_BUG "Cannot find the ERDT domain which has CPU%d\n", cpu);
++	if (cmrc->header.length < sizeof(*cmrc)) {
++		pr_warn(FW_BUG "Truncated CMRC sub-table\n");
 +		return false;
 +	}
 +
-+	/* This ERDT domain is already bound to this CPU's L3 domain. */
-+	if (cpu_dom->dom_id == dom_id)
-+		return true;
-+
-+	/*
-+	 * This ERDT domain is already bound to a different L3 domain. Rebinding it
-+	 * would leave two L3 domains reading the counters of one ERDT domain, so
-+	 * fail instead (CPU2 in the example above).
-+	 */
-+	if (cpu_dom->dom_id != ERDT_DOMAIN_ID_UNSET) {
-+		pr_warn_once(FW_BUG "CPU%d's id=%d not equal to CACD domain(%*pbl) id=%d, skip this CPU\n",
-+			     cpu, dom_id, cpumask_pr_args(&cpu_dom->cpu_mask), cpu_dom->dom_id);
-+
++	if (cmrc->index_fn != CMRC_SUPPORTED_INDEX_FN) {
++		pr_info("Unsupported CMRC index function %u\n", cmrc->index_fn);
 +		return false;
 +	}
 +
-+	/*
-+	 * A possible new binding. Check if another ERDT domain shares the same
-+	 * L3 id. If yes, this is a conflict (CPU1 in the example above).
-+	 */
-+	list_for_each_entry(d, &domain_info_list, entry) {
-+		if (d == cpu_dom)
-+			continue;
-+
-+		if (d->dom_id == dom_id) {
-+			pr_warn_once(FW_BUG "CPU%d's id=%d is already used by CACD domain(%*pbl), skip this CPU\n",
-+				     cpu, dom_id, cpumask_pr_args(&d->cpu_mask));
-+
-+			return false;
-+		}
++	if (!cmrc->clump_size) {
++		pr_warn(FW_BUG "CMRC clump_size is zero\n");
++		return false;
 +	}
 +
-+	/* Eligible new binding, assign the L3 id. */
-+	cpu_dom->dom_id = dom_id;
++	if (!cmrc->up_scale) {
++		pr_warn(FW_BUG "CMRC up_scale is zero\n");
++		return false;
++	}
++
++	/* resctrl scales monitoring values with an unsigned int. */
++	if (cmrc->up_scale > UINT_MAX) {
++		pr_warn(FW_BUG "Insane CMRC up_scale value 0x%llx\n", cmrc->up_scale);
++		return false;
++	}
++
++	domain_info->base[ERDT_MMIO_CMRC_BASE] =
++		erdt_ioremap(cmrc->cmt_reg_base, cmrc->cmt_reg_size, "CMRC base");
++	if (!domain_info->base[ERDT_MMIO_CMRC_BASE])
++		return false;
++
++	domain_info->cmrc = kmemdup(cmrc, cmrc->header.length, GFP_KERNEL);
++	if (!domain_info->cmrc)
++		return false;
 +
 +	return true;
 +}
 +
-+/**
-+ * erdt_l3_mon_domain_setup() - Associate ERDT table information with an L3
-+ * monitoring domain.
-+ * @r: Resource whose monitoring domain is being created
-+ * @hdr: Header of the L3 monitoring domain being created
-+ *
-+ * The CPU creating this domain has passed erdt_try_bind_domain(), which bound
-+ * an ERDT domain to this CPU's L3 cache ID. ERDT only supports L3 cache
-+ * monitoring scope, so the L3 monitoring domain ID is the L3 cache ID and a
-+ * match is always found and hw_dom->d_info always points to a valid ERDT
-+ * domain while ERDT is enabled.
-+ */
-+void erdt_l3_mon_domain_setup(struct rdt_resource *r, struct rdt_domain_hdr *hdr)
-+{
-+	struct rdt_hw_l3_mon_domain *hw_dom;
-+	struct erdt_domain_info *d;
-+
-+	lockdep_assert_held(&domain_list_lock);
-+
-+	if (!erdt_enabled)
-+		return;
-+
-+	if (WARN_ON_ONCE(r->mon_scope != RESCTRL_L3_CACHE))
-+		return;
-+
-+	hw_dom = resctrl_to_arch_mon_dom(container_of(hdr, struct rdt_l3_mon_domain, hdr));
-+
-+	list_for_each_entry(d, &domain_info_list, entry) {
-+		if (d->dom_id == hdr->id) {
-+			hw_dom->d_info = d;
-+			return;
-+		}
-+	}
-+
-+	pr_warn("Cannot find ERDT domain for L3 ID %d\n", hdr->id);
-+}
-+
- void erdt_exit(void)
+ static inline struct acpi_subtbl_hdr_16 *next_subtbl(struct acpi_subtbl_hdr_16 *subtbl)
  {
- 	struct erdt_domain_info *d, *tmp;
+ 	return (void *)subtbl + subtbl->length;
+@@ -144,6 +223,16 @@ static __init bool parse_rmdd_table(struct acpi_subtbl_hdr_16 *rmdd_hdr)
+ 
+ 			subtbl_mask |= BIT(ACPI_ERDT_TYPE_CACD);
+ 			break;
++		/* An RMDD table supports at most one CMRC sub-table */
++		case ACPI_ERDT_TYPE_CMRC:
++			if (subtbl_mask & BIT(ACPI_ERDT_TYPE_CMRC))
++				break;
++
++			if (!cmrc_init(subtbl, domain_info))
++				goto cleanup;
++
++			subtbl_mask |= BIT(ACPI_ERDT_TYPE_CMRC);
++			break;
+ 		default:
+ 			break;
+ 		}
 diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
-index cf7f0beeabbe..6bc45f41ff46 100644
+index 6bc45f41ff46..cda86ab46db1 100644
 --- a/arch/x86/kernel/cpu/resctrl/internal.h
 +++ b/arch/x86/kernel/cpu/resctrl/internal.h
-@@ -85,12 +85,14 @@ struct rdt_hw_ctrl_domain {
-  * @arch_mbm_states:	Per-event pointer to the MBM event's saved state.
-  *			An MBM event's state is an array of struct arch_mbm_state
-  *			indexed by RMID on x86.
-+ * @d_info:		ERDT table information of this domain
-  *
-  * Members of this structure are accessed via helpers that provide abstraction.
+@@ -28,14 +28,30 @@
   */
- struct rdt_hw_l3_mon_domain {
- 	struct rdt_l3_mon_domain	d_resctrl;
- 	struct arch_mbm_state		*arch_mbm_states[QOS_NUM_L3_MBM_EVENTS];
-+	const struct erdt_domain_info	*d_info;
- };
+ #define MBM_CNTR_WIDTH_OFFSET_MAX (62 - MBM_CNTR_WIDTH_BASE)
  
- static inline struct rdt_hw_ctrl_domain *resctrl_to_arch_ctrl_dom(struct rdt_ctrl_domain *r)
-@@ -170,6 +172,8 @@ extern struct rdt_hw_resource rdt_resources_all[];
- 
- extern int snc_nodes_per_l3_cache;
- 
-+extern struct mutex domain_list_lock;
++/**
++ * enum erdt_mmio_type - Index into erdt_domain_info::base[] for each MMIO region
++ * @ERDT_MMIO_CMRC_BASE: CMRC monitoring register base address
++ * @ERDT_MMIO_LAST: Last MMIO region type
++ */
++enum erdt_mmio_type {
++	ERDT_MMIO_CMRC_BASE,
++	ERDT_MMIO_LAST = ERDT_MMIO_CMRC_BASE
++};
 +
- void arch_mon_domain_online(struct rdt_resource *r, struct rdt_l3_mon_domain *d);
- 
- /* CPUID.(EAX=10H, ECX=ResID=1).EAX */
-@@ -277,5 +281,7 @@ bool erdt_cpu_has(int flag);
- bool erdt_support(int flag);
- __init void erdt_init(void);
- void erdt_exit(void);
-+bool erdt_try_bind_domain(int cpu);
-+void erdt_l3_mon_domain_setup(struct rdt_resource *r, struct rdt_domain_hdr *hdr);
- 
- #endif /* _ASM_X86_RESCTRL_INTERNAL_H */
++#define ERDT_MMIO_NUM_TYPES	(ERDT_MMIO_LAST + 1)
++
+ /**
+  * struct erdt_domain_info - L3 domain ERDT information
++ * @base:	Array of ioremapped MMIO region base addresses, indexed by ERDT_MMIO_*
++ * @cmrc:	Copy of the ACPI CMRC sub-table for this domain
+  * @cpu_mask:	CPUs belonging to this resource management domain
+  * @dom_id:	L3 cache ID shared by all CPUs in this domain
+  *		(ERDT_DOMAIN_ID_UNSET if unset)
+  * @entry:	Links into the global domain_info_list
+  */
+ struct erdt_domain_info {
++	void __iomem		*base[ERDT_MMIO_NUM_TYPES];
++	struct acpi_erdt_cmrc	*cmrc;
+ 	struct cpumask		cpu_mask;
+ 	int			dom_id;
+ 	struct list_head	entry;
 -- 
 2.25.1
 
