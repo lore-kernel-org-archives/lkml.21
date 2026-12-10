@@ -1,47 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908398;
-	b=uzjOA2J0VoNAws8AXdl3cxWKJXKpYmI9irUq7rgJHuEEcNPaAYwStmber1U9h+xXG02f
-	 E0H5+TgXKEbxFpPIcMBIpQyDOAffeopkmxhMI/7Z99VLbS795pQjXHAZ4CK3iEJZCpUXs
-	 uhemdULeIcHShZkSFFWtKkCyg70Z/9XKYohypU19zFmEz552+cHWPTCvKyPy6aIwZ2wHO
-	 SMSeC5dwDqgnMqX6NkoBAnT3TY/sPVIkEv1cpWdE1+kvmpoXgIEWQaljp8+on5QZQw4it
-	 ZHD74mgqq4zZqV78lj2wR9Ba6f7IsVVihVPkA2GRVvR5R0gnqJLMDdj9yQUxDx8w5qg==
+	t=1796908399;
+	b=tynXm9JjfPWg4DOej1/op3jbGeqSGocWpcYDJ2KX1sk+OObGivk1foZo2uCShdzFfv6l
+	 u48gHCYe5ynWG2DwBNsVXeQZv8xHfaYYef/oKnVNCHTAeQkeFx6Su7mAU6XHfqDIi2uiz
+	 pk2b39xOQcgKr9LZ2vxEkjJGgTBWVqB51oBuk948JZ+PnZhtkL7FBpPnm6+Tw+AhxKbu4
+	 /U0phi8tB+EveqHYkd0lDbTEe5BpGJAeTdXDVF6wbeBq9NxLbYckFElQ4SpKiD3ysynIc
+	 DYGx+zdxKDyyjOLCR4Bz5+W4LiivBhkkJHefCY6BRjq8Qudb9NZMBFtajCKJz1inuIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908398;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ayLjV0acprAwAfelNPwgBLX/hQge7xuNPNK2H54EQn4=;
-	b=D8D1uQ3oYeyHoo3ce0rM7bBgUuLRGm4MxVxM4PKD9QY1gsrPdUSHqjNWqVBrfOxyB0S+
-	 2jMnkfz2k6Dwvr5QZhJg+nibph+LIe5GKHPTV+zTNU+KkWSVVngMrdzOohKhDMiwpE3D9
-	 v1M49m2fSxWj5pivBCZ1nlznxOnmCv1njsZgD1jtSWXb4BnZhD6rhmgevdWiVkNttxvaP
-	 oziMitP1cJ4QD7eMjtX7ahLuOYjg9gd1fCsi213FE+5eiJelf8ASKjfEGAcUPBp0udkAv
-	 2GyFaIBFjcAIN1B1TLWXifYB/qBohpOpUjMuf3ZwMt2pyEJYVHw7IPljnElRBeM/Q0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908399;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gEFe2m1vGNHCb3Wk9f8TJV7U3ZHDcY6H4vSozgDyWz0=;
+	b=22zVQe9DV+JfQ9c4KUGMp7HVz3nvzXPqUT/SmTllF7GU358fJOdRb3J0E5wz/o9/FsPD
+	 E450nJqqK9EosfgwxSPXoyshJaNAx3++ye84/DoDA+5QkQccDRNJzDN6kaG9arWBREQpz
+	 ev4URu3x64IWaP4fwvVczTlDaYqt6YTeLub7/9NPpud/hEgxGVe9hgWOPpT7HA5LBdjx+
+	 DpNs6TVzvlh6QBJ3x6VDQdrewiHVC+WRk/jNUVh0UMCFc1+6+eEHjh7tk4amWaE1rELMd
+	 pGNHRDr8xMvsgkeZLCo/2mcg1gLvqQUeZi0X46WlVYFlQAwOPds3Qgr14Xosx4kQWfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nc2/RWWN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dERP3d3n;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A86ANP8J;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F95606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7FB606A334
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F7FB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nc2/RWWN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92CD61F00A07;
-	Thu, 10 Dec 2026 13:13:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908397;
-	bh=ayLjV0acprAwAfelNPwgBLX/hQge7xuNPNK2H54EQn4=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=Nc2/RWWN7cALT86jigLcWoedXuN5fW2xNHRO3mXvOreVVpG8Vh50peVxbePzU/dWQ
-	 sPUFNj9sVqNCsLN1f2sX92rJ60TcpS6q97AmcMk6DoPFNCflwVQQFryTHWSqKzzSZK
-	 TVCVJDvMprZfa0NkbHJDqWhj1IVYLGksah8MsJG3+39qOXvfJLWj2y3wL5KqYmcHjV
-	 V+ECUPSFlqIWa/iEzV58/LdBupIBhB3mk/x8xu0SZm3X1wHWMe9r1RwiuXz9UaP+ZL
-	 cl4wD4Tn2ouk7m16FthTFC7/8AS427Q4S+9Gy7L5VS2LJ1PuWnlvRBf/v7yn2Fbr1K
-	 MN1N7gSc+dZjQ==
-Message-ID: <c3d28b47-9334-47d9-8007-90588374bbeb@kernel.org>
-Date: Thu, 10 Dec 2026 14:13:11 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dERP3d3n;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A86ANP8J
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACsF0V3749434
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=gEFe2m1vGNHCb3Wk9f8TJV
+	7U3ZHDcY6H4vSozgDyWz0=; b=dERP3d3nNgsrJt1sKUxA7MFtCTxsOVaiauIZKV
+	OFOI5vYem0to8HxQ4It+qoqIQ+42QK3blYkqyUSdyOjialZOa3uBDmNG6LneZl3e
+	MwHhk61yo/nGaS1gxbOb1dlaxUurLSyYOBfYxqz4mkcOiaAGJTGva7ogTgQRb3QN
+	b0tZf0pc2jAuMmXQgMrphkYLX2RmkkSNF74Zj9cVaTRQ1++xns1gP6O/3rs8MpMa
+	X2LLqZpfjX0KGeByuHZ7/IR/P/ko7j0/+BbnBXQDHhE4NLx6x20x++WWe12AI0MN
+	WZiN01eL54oliCY31xXCQ748XNJWhd7KcUhkST5Eu23/BwXA==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnph90c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:17 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2ca2a4489so488345137.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:13:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796908397; x=1797513197; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gEFe2m1vGNHCb3Wk9f8TJV7U3ZHDcY6H4vSozgDyWz0=;
+        b=A86ANP8Jq+CHMKu2NH4r9w+i+o0KAS9GeJznAuvVLJtHYbKggV2DFaB+qq7CB138YG
+         LLUYRChbKirATlZAlbKECq2BtYbcQ6lQSkVy8JXzVM0keA/CtZN6eJJk7sheSOpF0bPX
+         lG7cminliWC6bfqDqWpYNsoqjS/vZ45nF5pnJklf6lGeq62ciIuVB9/V67pW+vHAYPQ9
+         og8IwZV0tnGAbeDeop62UxU26MkayPs1sX3N81Z2S/C1Cygi3hkBPEmGyDzrT2XvnKA5
+         oIKVk60OxgIxarik7NvTWSyr/1d+s4pcIJ1L7P0gQz4QNfhsKOu5Md2tUyLced45sYjg
+         GMtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908397; x=1797513197;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=gEFe2m1vGNHCb3Wk9f8TJV7U3ZHDcY6H4vSozgDyWz0=;
+        b=rQFN10fSpSKqzDKeflNalYx0NfWbicHsvG9LSveymfF5dNKH7ZOZtnqR8L4pCTxKNR
+         luqyncqFS18B8aZZ7ihSi0NWdTYVcPQHDQghMuwXU32fzKEQzyEmSwcV2v9vLrwO04s7
+         Gu8xbAaUvwcwfwpmXz49IyOzpFwEV1cZADeHhCFjjmLoM/rQMZ+lJYTdGaUu6WgUJGI3
+         jV/ffFFWgFmFdCHT6ZQMa4CVy8rv67vaDfImGAJdW+dvLr1tG4ZiLNIQyXQnWcDlpNtz
+         3gN+0zm+FdsfZXinmOiKdWAtIgLZ9NBrtiDMFfD36yANzocbdObgl5i30nlB8YG2QaUe
+         b7ug==
+X-Forwarded-Encrypted: i=1; AL+hErFHS6Ge49uYIJLzWQQAWiRmhpMJZl0rNdLnqZEsnJC6cZ0ua6DEjHkXgnV62XkjD+pyxA+yAr7gqQux25A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnShz1RPjE6XDNWmIRvAxS4q+vNp2/JtUqLjI5NQhx9kJKcAZM
+	C1HptqyZLHpBRigW3WV9gqvj0C4f1l/+F9cAKeEyiBbY7HS7CE//Q4D4H6tefDcc+hYJyzx/71C
+	eJ3p5VHBJWQmNdLh6V4R4cvuhEpHO7g5MoXGzMqbc8vmSg036SYxe/J7ftPG3F3vMtOU=
+X-Gm-Gg: AZFdTZc4wQIovyDAvJY+up44HNS8Shurx969elLfhGTC3yWMTxGZVUhHaLONc/u7YJV
+	IiuyKrzUDuCZRPbJyMktWRrf7FujImmMWEZaVjwZ9S9Qn0y4AcXPM9kkFiIi9SpJvKdunVzeM45
+	i7DhJ0O/6PImH63YTo0xE7tVs2ZAyX3pT14V3CUC3DViqzuOTy+Lovyg+IFS3zh2rlkf6+ooj4O
+	YP6sCEiX3FRVAgW99RhDG77dPIDGCPPXEbIIX6BoouyipFh9s883nPak5l8d8he/VptecgZnokP
+	KSnOIup8LzMlpkiTK9fS1JnqK0tvYPJr8dWOs0ibZkIS0F4E+gulG3CW/3Mpb9gZTp2T3olUAnN
+	ycTfg1qiUO4oDJZUl69TmbmeMysCqqs+e3wOvRfmZ4QOYfi5rmeTzRrkX
+X-Received: by 2002:a05:6102:3ed4:b0:7db:177e:826a with SMTP id ada2fe7eead31-7db48efc41fmr3661331137.15.1796908396315;
+        Thu, 10 Dec 2026 05:13:16 -0800 (PST)
+X-Received: by 2002:a05:6102:3ed4:b0:7db:177e:826a with SMTP id ada2fe7eead31-7db48efc41fmr3661146137.15.1796908391052;
+        Thu, 10 Dec 2026 05:13:11 -0800 (PST)
+Received: from [127.0.1.1] ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167be0598sm7135640f8f.3.2026.12.10.05.13.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:13:10 -0800 (PST)
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 15:13:08 +0200
+Subject: [PATCH v2] spmi: pmic-arb: Set the interrupts up again when
+ restoring from hibernation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,160 +114,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] mm: avoid write faults on dirty shmem after unprotect
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: =?UTF-8?Q?Carlos_L=C3=B3pez?= <clopez@suse.de>, ljs@kernel.org,
- akpm@linux-foundation.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Peter Feiner <pfeiner@google.com>
-References: <20261210115008.623294-3-clopez@suse.de>
- <76c8e83b-6d1e-4f6c-950e-e19fb727ae57@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <76c8e83b-6d1e-4f6c-950e-e19fb727ae57@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-b4-spmi-pmic-arb-restore-hibernation-v2-1-3ab6baab6d3e@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dggtFaor72FYlDJIjVDsANEQ7
+ m6Lce9ifvKTn/dmZYTeIrFzsjKPiyXrhlDEIWGm08MNwTahM5GJgmcih1oCjb2FcAa0r8EjTc4
+ jdLZGP+gpAEBlpdaykFydFAuo0WNrX7vmWn07zfUdzRTZcdHZSHnvfyw87n7K4j/lwoHDsRUyV
+ 40pFc8vjih9zvphXN+nIVi1bdsHWnOUTvEAAAA=
+X-Change-ID: 20261023-b4-spmi-pmic-arb-restore-hibernation-807aa4641898
+To: Abel Vesa <abelvesa@kernel.org>,
+        David Collins <david.collins@oss.qualcomm.com>,
+        Stephen Boyd <sboyd@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4095;
+ i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
+ bh=UceptD2qs4n52o6U6Hl5FnbLdBGvCKQuZLm0s6sDbjg=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrGqVk++QlgLdT1JEtbwPPIsAzQGV1xt3mZhcFw
+ fQaym+SOgWJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxqlZAAKCRAbX0TJAJUV
+ VlcTD/wPjIgmJpNP1f9UfJWBpwPoxhQdnr9okBZqqCsXFJoWGwTLtWcagLbed0i8BgJobs0no+A
+ tksBDo7aYoG+ARkzMeX+4+Z0MT6GkpOvYx7GX59joA1fNw0S26YC6cCMlgIHlLW23/od23cpHx3
+ XF057iXHLQ2K+9t1lCgD0BZAtsCP0VuisDGU5/kZpck0SkPWOFk+o1BxEkcbGS1fAILXXrcXrcW
+ iqzX/ZQqIBxNU/hBTa6jG11zVugnfJ2TC0mv5q0WMlAhWgEUVxBqeYvqIaT/x1klccziiYEt4cp
+ N1EOCfiX6cSy1J8RtA1lwGwdoc9uGFiyzTmTJG+fD8pxzny88lNE51HYnliLRhWd+aws0l3unuo
+ H8N41r5FIMER8+AGP/ZUbTLzqqKXu0ken5vKv4B/tgg1wgEpk3oZ7p2V4/yaqaoAyY6+P8eVjA3
+ T1xY5ZhkwVfrZgGO0sHJE8emwotQq3Rl44mxHWzyOCCNeiWdxUp21P7SXLVqwEBmARMli3Dy7j+
+ f8eHUtLTovw8FvOwF3OJkHkAGaXKEHaRu/VM4F5szsSyWfmQ+2INiYJU+g9zPWN7K4i28UPwZ/Z
+ c7ANX8qmG3pJyqYY9Sm+dA6B6/kU2uszqHKIPe8rc9O28NE1iQh+yAAHA5jONXekqa80LTsUuG6
+ h8o2Crd0r3WWN8A==
+X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
+ fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfXxPn5cOO0ZYqW
+ mhMfI+Cnqi6DRdZkUfsu3IxGoBajdjAgBhcuXYYYFPR0lCZgtoyJLqDvRQTm5GeVhN+LjAUBOBr
+ WOhEuiPWkHrnGyGxvqJzQN8gT+dVzKTYQ+YfHH9T1LgRRdzyLOHfvMk4ch6xMK/u+UVdNX+S+PD
+ ETQdH9J2YubJSU4dzZTDvm/nk/F1Od7GrXKQatgDLxOCntTNUoW0YFAIF4Fi42K/47/JHvdhCrN
+ weVRnbuwMKFBfwNXWYU/irjMlUGsgMQ8DUnkfNbxnccTRHlLSI6grE9ahg4TG49uM90XZlCe3DJ
+ 8Aa4aGklThvYqAIdXq5CJwGhAddzIra7g417ezWputK1lRtctq/8U3j2z5M+bYMDerRHqR4qDJr
+ MirpSe46agzDpY1fjIVin4zuoorWwV9tOpnQMcTEZ+jjRc7Wd9HuoIiRK5zQCb0IJ7eHtY+oX+w
+ B/xWB4W6X4Li1PH/UDg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfXw3KIGcLlTeGk
+ 6CNxK61TuWBVj/AlH2u/DgyyQXGv4HD9rtoqrXRtgZkf2REsCiCr89jU1Y/DBN7E1tFQHyiYEAZ
+ 0OJKanzI4oH1AYUyGSIID2tp3P+GSRY=
+X-Proofpoint-ORIG-GUID: BGIJVt7427VzB_rCU5BftdOqAUuTfCgV
+X-Authority-Analysis: v=2.4 cv=QtbLTlyd c=1 sm=1 tr=0 ts=6b1aa56d cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=gULSp4nZ3xnbK8Yvv1gA:9 a=QEXdDO2ut3YA:10
+ a=crWF4MFLhNY0qMRaF8an:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: BGIJVt7427VzB_rCU5BftdOqAUuTfCgV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 impostorscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100052
 
-On 12/10/26 14:12, David Hildenbrand (Arm) wrote:
-> On 12/10/26 12:50, Carlos López wrote:
->> When UFFDIO_WRITEPROTECT unprotects a dirty shmem range, its pages
->> should become writable right away, as intended by commit 931298e103c2
->> ("mm/userfaultfd: rely on vma->vm_page_prot in uffd_wp_range()").
->> Instead they stay read-only, and the next write to each of them faults.
->> The same happens when mprotect() restores PROT_WRITE after a soft-dirty
->> reset via clear_refs, and on NUMA hinting faults.
->>
->> This is because vma_wants_manual_pte_write_upgrade() returns false for
->> these mappings, so MM_CP_TRY_CHANGE_WRITABLE is never set. It calls
->> vma_wants_writenotify(), which compares vma->vm_page_prot with the
->> protection derived from the VMA flags, and the two never match once
->> writenotify has cleared the write bit.
->>
->> The comparison was meant to catch protection bits from a driver's
->> ->mmap() that pgprot_modify() would drop. Since the fixes commit below,
->> vma_set_page_prot() applies pgprot_modify() before the check, so the
->> comparison only fails in the case above. Remove it.
->>
->> Unprotecting 1 GiB of dirty shmem with UFFDIO_WRITEPROTECT and then
->> writing it, in a VM (median of 5 boots, 10 runs each):
->>
->>                  unprotect   write    faults
->>   before           3.7 ms   157.4 ms  262144
->>   after            6.1 ms     5.5 ms       0
->>
->> Fixes: 64e455079e1b ("mm: softdirty: enable write notifications on VMAs after VM_SOFTDIRTY cleared")
->> Link: https://lore.kernel.org/r/20261112142039.907090-3-clopez@suse.de
->> Signed-off-by: Carlos López <clopez@suse.de>
->> ---
->> v4:
->> - Split out of the KVM series (David) [1].
->> - Remove comparison instead of passing the recomputed protection
->>   (Lorenzo).
->> - Describe the userspace cases and add before/after numbers (David).
->>
->> Benchmark: dirty a 1 GiB memfd, write-protect with UFFDIO_WRITEPROTECT,
->> time the unprotect, then time rewriting it and count faults. Patched
->> and unpatched kernels are booted alternately with pinned vCPUs. The
->> same test with soft-dirty and mprotect() gives similar numbers. Private
->> anonymous memory, as a control, is unchanged. Unprotect is slower
->> because change_protection() now makes all dirty PTEs writable.
->>
->> [1] https://lore.kernel.org/r/91f70794-470e-4d37-bd84-023e832f36ea@kernel.org
->>
->>  mm/mmap.c                       | 2 +-
->>  mm/vma.c                        | 8 +-------
->>  mm/vma.h                        | 4 ++--
->>  tools/testing/vma/include/dup.h | 4 ++--
->>  4 files changed, 6 insertions(+), 12 deletions(-)
->>
->> diff --git a/mm/mmap.c b/mm/mmap.c
->> index 7618e72766a5..7d2b8086f82a 100644
->> --- a/mm/mmap.c
->> +++ b/mm/mmap.c
->> @@ -84,7 +84,7 @@ void vma_set_page_prot(struct vm_area_struct *vma)
->>  	pgprot_t vm_page_prot;
->>  
->>  	vm_page_prot = vma_pgprot_modify(vma->vm_page_prot, vma_flags);
->> -	if (vma_wants_writenotify(vma, vm_page_prot)) {
->> +	if (vma_wants_writenotify(vma)) {
->>  		vma_flags_clear(&vma_flags, VMA_SHARED_BIT);
->>  		vm_page_prot = vma_pgprot_modify(vm_page_prot, vma_flags);
->>  	}
->> diff --git a/mm/vma.c b/mm/vma.c
->> index c82e9306b11a..f2f4254b1a98 100644
->> --- a/mm/vma.c
->> +++ b/mm/vma.c
->> @@ -2280,7 +2280,7 @@ bool vma_needs_dirty_tracking(struct vm_area_struct *vma)
->>   * to the private version (using protection_map[] without the
->>   * VM_SHARED bit).
->>   */
->> -bool vma_wants_writenotify(struct vm_area_struct *vma, pgprot_t vm_page_prot)
->> +bool vma_wants_writenotify(struct vm_area_struct *vma)
->>  {
->>  	/* If it was private or non-writable, the write bit is already clear */
->>  	if (!vma_is_shared_writable(vma))
->> @@ -2290,12 +2290,6 @@ bool vma_wants_writenotify(struct vm_area_struct *vma, pgprot_t vm_page_prot)
->>  	if (vm_ops_needs_writenotify(vma->vm_ops))
->>  		return true;
->>  
->> -	/* The open routine did something to the protections that pgprot_modify
->> -	 * won't preserve? */
->> -	if (pgprot_val(vm_page_prot) !=
->> -	    pgprot_val(vma_pgprot_modify(vm_page_prot, vma->flags)))
->> -		return false;
->> -
-> 
-> Always sounds too good to be true :)
+A hibernation image is restored after a power cycle, and after the
+kernel that loaded the image has set the PMIC interrupts up for itself.
+Neither matches what the restored kernel remembers: an interrupt it
+uses may be disabled, have another type, or be latched in the PMIC from
+a state nobody acknowledges. On a Qualcomm Glymur CRD the temperature
+alarm interrupt then fires forever once the restored kernel runs:
 
-"Almost" :)
+  irq 293: nobody cared (try booting with the "irqpoll" option)
+  handlers:
+  [<...>] irq_default_primary_handler threaded [<...>] qpnp_tm_isr [qcom_spmi_temp_alarm]
+  Disabling IRQ #293
 
+and the machine never recovers.
+
+Set every mapped interrupt up again from the restore_noirq callback,
+before device interrupts are resumed: clear and disable it in the PMIC
+as activation does, program its trigger type again and unmask it if the
+kernel has it unmasked. Also clear whatever is still latched in the
+arbiter for the peripherals owned by this EE.
+
+Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+---
+Prepared with help from an LLM-based assistant.
+---
+Changes in v2:
+- Rebased on next-20261209.
+- Link to v1: https://patch.msgid.link/20261026-b4-spmi-pmic-arb-restore-hibernation-v1-1-5f2438dc7813@oss.qualcomm.com
+---
+ drivers/spmi/spmi-pmic-arb.c | 62 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index a7293fbec729..3aa21d35253b 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -2165,12 +2165,74 @@ static const struct of_device_id spmi_pmic_arb_match_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, spmi_pmic_arb_match_table);
+ 
++/*
++ * After a power cycle and the boot kernel, the PMIC interrupt state no longer
++ * matches the restored kernel. Set the interrupt up again from scratch.
++ */
++static void qpnpint_restore_irq(struct spmi_pmic_arb_bus *bus, unsigned int virq)
++{
++	struct irq_data *d = irq_domain_get_irq_data(bus->domain, virq);
++	u32 type;
++
++	/* Already activated as far as the core is concerned, so redo it here */
++	qpnpint_irq_domain_activate(bus->domain, d, false);
++
++	type = irqd_get_trigger_type(d);
++	if (type != IRQ_TYPE_NONE)
++		irq_set_irq_type(virq, type);
++
++	/*
++	 * Follow the masked state only: when enabling an interrupt, the core
++	 * unmasks it only if it has marked it masked, so a lazily disabled
++	 * interrupt has to be left unmasked.
++	 */
++	if (!irqd_irq_masked(d))
++		qpnpint_irq_unmask(d);
++}
++
++static int spmi_pmic_arb_restore_noirq(struct device *dev)
++{
++	struct spmi_pmic_arb *pmic_arb = dev_get_drvdata(dev);
++	struct spmi_pmic_arb_bus *bus;
++	irq_hw_number_t hwirq;
++	unsigned int virq;
++	u16 apid, ppid;
++	int i, id;
++
++	for (i = 0; i < pmic_arb->buses_available; i++) {
++		bus = pmic_arb->buses[i];
++
++		for (apid = bus->min_apid; apid <= bus->max_apid; apid++) {
++			if (bus->apid_data[apid].irq_ee != pmic_arb->ee)
++				continue;
++
++			ppid = bus->apid_data[apid].ppid;
++			for (id = 0; id <= FIELD_MAX(HWIRQ_IRQID_MASK); id++) {
++				hwirq = spec_to_hwirq(ppid >> 8, ppid & 0xFF, id, apid);
++				virq = irq_find_mapping(bus->domain, hwirq);
++				if (virq)
++					qpnpint_restore_irq(bus, virq);
++			}
++
++			/* Drop whatever the arbiter still holds for this peripheral */
++			writel_relaxed(0xFF, pmic_arb->ver_ops->irq_clear(bus, apid));
++		}
++	}
++
++	return 0;
++}
++
++static const struct dev_pm_ops spmi_pmic_arb_pm_ops = {
++	.restore_noirq = pm_sleep_ptr(spmi_pmic_arb_restore_noirq),
++};
++
+ static struct platform_driver spmi_pmic_arb_driver = {
+ 	.probe		= spmi_pmic_arb_probe,
+ 	.remove		= spmi_pmic_arb_remove,
+ 	.driver		= {
+ 		.name	= "spmi_pmic_arb",
+ 		.of_match_table = spmi_pmic_arb_match_table,
++		.pm	= pm_sleep_ptr(&spmi_pmic_arb_pm_ops),
+ 	},
+ };
+ module_platform_driver(spmi_pmic_arb_driver);
+
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261023-b4-spmi-pmic-arb-restore-hibernation-807aa4641898
+
+Best regards,
 -- 
-Cheers,
 
-David
+Abel
+
