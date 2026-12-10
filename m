@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873107;
-	b=Mt5a5RAnjLaP6YOsvWbPTU+POHXZy38nBWT9T/H572G4il6VFHjaWmH+yb9pMn0y/qa8
-	 KYH2Mboap1us7OEWiz71GaoHKjJSeB4wbeX9MJ3rOQIeNKdMZEHF8ZGstIoBezZNRxb1K
-	 rjTItKjUtqAebBlirhIh9fjw2hqf4H10bbuuVrJmNC62PzMsDKHLmxoVCNCv74Wdp8Nwg
-	 gZtZ6xjNQdL/V0F8S1fQ76BnWNXfUTcChMUCssAciydOjYvR7Nwyt4TveT6FBdJ9s1RUE
-	 zpI4w+pf8PM6CcyM+eie5y9BY/JXCqlifanEqlqx6NF/z/68u+j2A4KDRhQ042zbgJg==
+	t=1796873102;
+	b=snmoelv3krid3Vq0+xX1x5I4bgTBYC/jSul917DFMl0TKHuf3ye125X7V++vJo0YPm0O
+	 qqGIoXkIgY2gMBTwHhuDoEVdiFvABYQuU8wbjmwxMW8NVjWyLP77C6L5HFbpojIKshQL8
+	 W9Fi3/1ktaKsjBE9gtcFoJIXbgi1gtGXgupjEM4CvNXTF9dG1Snwu4xLJ+1VzmVxki2MH
+	 9uzI8Fv1BFKWhBsBLmKsDZpUyuLxCePG0UzVCvRZ/X8VjQDVuI+khSxvfIR7YT0zW3qt3
+	 evu96+OIuqeQ2ZvTjKE1o9df3rEtQhASNxT5fxPNidmBrmWaxnraI1ZCf4fi19Oj7Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=V/uEXyDSMep35hmsXrga6glcV2kUgElLGG39lXRBtRM=;
-	b=OQxy8EZrQYLoyULLqgBNzROinyhAAFOedMGVlDoVvvzVL/WsIgiL9N1QExcJbfjtIyEH
-	 aYJ65mvj5baOumEshazTYrAqSjN/f3dKk2lYZNoLecnF8pMLQUMILpxv1t81pPdbpLlYQ
-	 qcbr2yrPJfIA58TSjxOmGdmr+ffoChjDna01ltoPfWlVSvB2V4d23jjEYKKBGlyHpB0PH
-	 THZtvV4r5MD0oWffA/TxAf6OsNOnKfgyvXddtBB/0eRn0Nl3/pB/yAGCE5YnIuL6tb8pL
-	 /dIbxZ5rYkD6ndMSqLkrJhwFsNyvdORgskdYqloTXFV0Q3NxJwucGkiLH/0+ATgcoSA==
+	bh=FGj2VgRB9JA+7rqRImjJNlHxDgkeJRrYgUpYHaLmi+A=;
+	b=ykGKIhinS6OudNWdQmsJeAfh+fDkBza6jujYKN2SPWPUbYGUg2Yod/fG/1hgmP4yJTnX
+	 nkcyT1KK3ja5f8jcgfE3aOWJKgJwIfbz7EXkdCl7ZBdaCpbRbaoGwSz2CuCiFaq8tyDx8
+	 Vy+uso0n4hRoUseChVnkseotJG39/7vZuvE3bdmPYQzifGPEiCAjx0PSh72wy5EHHmccI
+	 2T5jnw0iEKWdegd92aWkzS3pIlQNusa7pMA+Ryduhx2+eb+sLjYSV26JpCFrwMAldI9yU
+	 KL/dhn/DEU3so3j2bU7eHLgT4zF9VB9xTsRQsLVJH0+M0VcVCI+L8tfBiGUNsHytTIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FO8xOf07;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p3cOswss;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A33760A3811
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A33760A3811
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F69B606A6BB
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F69B606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FO8xOf07
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd4dafdcf3so249519a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:25:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p3cOswss
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-49e379ab077so1354463fac.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:25:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873106; x=1797477906; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796873101; x=1797477901; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=V/uEXyDSMep35hmsXrga6glcV2kUgElLGG39lXRBtRM=;
-        b=FO8xOf07sTia622NzCDfBvd5I2PSm7bdWfqT48OKeA4AeOBL4YKwXRmMot0l+QJSqz
-         w3y7C2/dnYeHPQVuwrQYdEpDtnJkWv+rV/B7u7881NCvh2sE4fYGUUHd2KskN0Bg9WQ3
-         APigs1ccuTzp+WfqNo73PqmMOPU3E/z2UltFQpwvA8Q1W3ZqZGouZ5F9dUrAIXc0c3hq
-         YGzYWvqp/3QemAfpd4qTyWagSoOfuTqApM1cH/Pad935VxphLOVFAY8KfiRIKUQoZftD
-         t4YrerDUatZ3LdnruroTNeHiVPUFE3SeqT7WYg3+oL4vGk1dyPgHrWFvOEMlt49V3HV8
-         hQiA==
+        bh=FGj2VgRB9JA+7rqRImjJNlHxDgkeJRrYgUpYHaLmi+A=;
+        b=p3cOswssNCkqWEy63jmTCkNiE+sGI3j67mYsnehQBp5T4gCD8svSC25cXT8ZKRRy9G
+         q3usxyjEwGb5CUNFzaOCfMD4rP1/FJQXtJIqGUrtEfDagvpkvJ7Ssqm6Ss01qNImRgB6
+         RQAnQESiXGmIMjkopPhpOGtLQjdLkIr3hSE7gwRqqgcI5bQDnIYdFHBfHyiACXTnSdTP
+         a2hdt7Mah7MmwXCwudMcf4fSLJxeV6ijj/intHOmhcttwdeO0l/3U+JiMza3bqQNGFtP
+         hkAjRCuY2rIymdaHNflrktzzi56jR6665aV5HAS9LTky2Ni1AIPK4+9tKCbgyNrysI3r
+         hWgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873106; x=1797477906;
+        d=1e100.net; s=20260707; t=1796873101; x=1797477901;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V/uEXyDSMep35hmsXrga6glcV2kUgElLGG39lXRBtRM=;
-        b=wJ4er8PwSLZe+Wv+SLJICC4m67KMldLBLXi2DV6w0tb/GkvbN5g2Ok+c06Xc+eNzRQ
-         vErayGgj1gZUivfH31v6VCgWfZ0n/RJHurQJkT6ZAnk2qCj9xwBlQm7Y6iyyVReJ95GN
-         FMjeseggkNYikyvISdx9VQJOZ/VtqvVGOwHHrCL3yUVR8naRKKQZyEX2wKiwyH4MPsbo
-         pVZGFQk6IHJowu37m5R8LNqJvciM0xxTq3hIWYy/4St2Kcl4DKrThzXsO5JosqwU94vU
-         UyWHjCiMsImKB898fhpb1c7tNTu/jp7t0PbRB+U69RA0ddRcV9jCMxVTuIFIHL5j2QUd
-         thDg==
-X-Forwarded-Encrypted: i=1; AL+hErEzazaRs3fnHbBfAXLFhx2M5NS55iELQaVwwQFVW8+QY28HnEyROgnfYBg+LJhrzn+zydCuidXxvrXVFQo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/g3KfZ4EolT5jBs8690Zhv5uTdI9JYt+eMWKmUPyhsoFNW9pma
-	WjtOzSt6mE+Bw+yBqJqU9rTu/yuY00T/S8PW9Buwjuf63SGO6LeGLSVWqb9JcZ52G3iOzxkOhEe
-	IG1D2bp8k/QbeSj0TYAdwpg==
-X-Received: from pgfv13-n1.prod.google.com ([2002:a05:6a02:874d:10b0:ce1:4743:5edc])
+        bh=FGj2VgRB9JA+7rqRImjJNlHxDgkeJRrYgUpYHaLmi+A=;
+        b=LPdb+NasFGf7eM/UY2iqC+EE3KXgRamfHxpxoPSx14bkzLhOA88HnSf7VQqwAJBT8H
+         rC/Aq5NJAOYwjwsPzwDjDSQiSJW6sQNCx00zKqBMf1QKP2am5g0/bop4KXbbGf7ODyK3
+         GBzY9ZR6cGWFAftIHyFaQ6x/E0fiLX53vMTuvSVi1yZ9FQfI/ChVPwhX0zB/MZDWZqs9
+         9J2gYKxzt+ePPdJiN1y9dLoOhcPIGRmYI+xcWyW4Wmj8x4HG4Wl7SHCqPHu5cFZkf22C
+         ook+3GGDd5w7cX7GDVzwBe8GlMVFLL1HJPHIrqv3usoQbVxmQ2vTCIwsFSJ+XDkdpCTq
+         eK2A==
+X-Forwarded-Encrypted: i=1; AL+hErHiVyEGiWlBBVcB0bZ7WKX+0Zj4MsP0bM9Yxcbjv1QKlnhb2bIzGXwjupQu4U9Obgr+53vjF4WlK95gpl8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+i4IBWjVGqEuN2lvJeOy2XncVEr7CnxsT4SXSyT0vOY7O3sXw
+	m/dekRZh8MJZQ4Gj9MpjEeKcCnXvhSynYm411tRIz87uXn1SP7IJmfywuIhaMO7yqI3V5LzwW6E
+	RQKuLmlVj3E8HISaBXbqAmQ==
+X-Received: from oaclc20-n2.prod.google.com ([2002:a05:687c:3394:20b0:495:bb4d:1619])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:4910:b0:41c:26d7:d693 with SMTP id adf61e73a8af0-41c5a610b8emr5064756637.21.1796873105746;
- Wed, 09 Dec 2026 19:25:05 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:26 +0000
+ 2002:a05:6870:3233:b0:4ad:62ef:a6b9 with SMTP id 586e51a60fabf-4f50efe1fe0mr3295144fac.6.1796873101287;
+ Wed, 09 Dec 2026 19:25:01 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:23 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-19-jthoughton@google.com>
-Subject: [RFC PATCH v5 18/18] selftests/mm: Add HVO pmd-split fault injection tests
+Message-ID: <20261210032427.1373164-16-jthoughton@google.com>
+Subject: [RFC PATCH v5 15/18] arm64: Implement vmemmap_update_pmd using AF trick
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -96,57 +96,96 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 
-Run the stress test with PMD splitting failure injection enabled (if
-supported). Keep in mind that vmemmap PMDs are only ever split, never
-collapsed back to PMDs, so run this step first, before the main stress
-test.
+This routine is to be used for updating in-use, leaf-level PMDs in the
+vmemmap without introducing a window where vmemmap accesses might fault.
+
+Implementing this on arm64 requires some care: use the same access flag
+trick that is used for vmemmap PTE updates. HAFT is not needed and the
+TLB flushing routine remains identical, as we are not overwriting a
+non-leaf PMD.
+
+For systems that support BBML3, there is no need to use the AF
+trick.
+
+As with vmemmap_update_pte(), the TLBI loop defeats deferred TLB
+flushing in HVO and issues TLBIs per update. This has not been an issue
+in practice (and each vmemmap PMD is only split once); it can be further
+optimized later if needed.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/pgalloc.h | 58 ++++++++++++++++++++++++++++++--
+ 1 file changed, 55 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
-index 8d373b5bea29..0c4c965e0e46 100755
---- a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
-+++ b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
-@@ -4,13 +4,16 @@
- # Stress test for HugeTLB vmemmap optimization (HVO).
- #
- # Phases:
--#   1. accounting: allocate N hugepages, check that nr_memmap_pages +
-+#   1. pmd-inject: churn the pool with fail_hugetlb_vmemmap_pmd enabled.
-+#      Runs first because vmemmap PMDs are only split once, so later phases
-+#      would leave few PMD splits to fail.
-+#   2. accounting: allocate N hugepages, check that nr_memmap_pages +
- #      nr_memmap_boot_pages drops by exactly N * (vmemmap pages per folio - 1),
- #      then free them and check it returns to the baseline.
--#   2. stress: churn the pool (optimize/restore) while concurrently reading
-+#   3. stress: churn the pool (optimize/restore) while concurrently reading
- #      struct pages (/proc/kpageflags, /proc/kpagecount), compacting memory,
- #      and optionally reading page_owner and offlining/onlining memory.
--#   3. pte-inject: like 2, with fail_hugetlb_vmemmap_pte enabled; this hits
-+#   4. pte-inject: like 3, with fail_hugetlb_vmemmap_pte enabled; this hits
- #      both the optimize rollback and the restore (partial HVO) paths.
- #
- # After each phase the pool is drained back to its original size, memmap
-@@ -313,7 +316,7 @@ cleanup() {
- 	local t
+diff --git a/arch/arm64/include/asm/pgalloc.h b/arch/arm64/include/asm/pgalloc.h
+index 421e07545cfd..54a68f7bdb53 100644
+--- a/arch/arm64/include/asm/pgalloc.h
++++ b/arch/arm64/include/asm/pgalloc.h
+@@ -125,9 +125,61 @@ pmd_populate(struct mm_struct *mm, pmd_t *pmdp, pgtable_t ptep)
+ static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
+ 				     pte_t *pgtable)
+ {
+-	/* BBLM3 is required. Its presence has been checked. */
+-	pmd_populate_kernel(&init_mm, pmdp, pgtable);
+-	return 0;
++	const int max_attempts = 16;
++	int attempts = 0;
++	pmd_t old_pmd, new_pmd;
++
++	if (!system_supports_bbm_through_af())
++		return -EOPNOTSUPP;
++
++	if (system_supports_bbml3()) {
++		/*
++		 * BBML3 allows block->table transitions if the PTEs underneath
++		 * do not conflict with existing, potentially cached
++		 * translations.
++		 */
++		pmd_populate_kernel(&init_mm, pmdp, pgtable);
++		return 0;
++	}
++
++	new_pmd = __pmd(__phys_to_pmd_val(__pa(pgtable)) |
++			PMD_TYPE_TABLE | PMD_TABLE_AF | PMD_TABLE_UXN);
++
++	old_pmd = pmdp_get(pmdp);
++
++	do {
++		if (WARN_ON_ONCE(!pmd_valid(old_pmd)))
++			return -EINVAL;
++
++		if (WARN_ON_ONCE(!pmd_leaf(old_pmd)))
++			return -EINVAL;
++
++		/* We should never get a contiguous PMD here. */
++		if (WARN_ON_ONCE(pmd_cont(old_pmd)))
++			return -EINVAL;
++
++		if (pmd_young(old_pmd)) {
++			/* __ptep_clear_young() returns the overwritten PTE */
++			old_pmd = pte_pmd(pte_mkold(__ptep_clear_young((pte_t *)pmdp)));
++
++			/*
++			 * A non-contiguous block entry is cached as a single
++			 * TLB entry, and invalidating any address it maps
++			 * removes it (see unmap_hotplug_pmd_range()). Flushing
++			 * the whole PMD_SIZE range is unnecessary and may
++			 * escalate to flush_tlb_all().
++			 */
++			flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++		}
++	/*
++	 * Translations without AF cannot be cached, so we can replace
++	 * them without BBM.
++	 */
++	} while (!try_cmpxchg_relaxed(&pmd_val(*pmdp), &pmd_val(old_pmd),
++				      pmd_val(new_pmd)) &&
++		 ++attempts < max_attempts);
++
++	return attempts == max_attempts ? -EAGAIN : 0;
+ }
  
- 	stop_workers
--	for t in fail_hugetlb_vmemmap_pte; do
-+	for t in fail_hugetlb_vmemmap_pte fail_hugetlb_vmemmap_pmd; do
- 		[ -d "$(fa_dir $t)" ] && fa_disable $t > /dev/null
- 	done
- 	reonline_blocks
-@@ -394,6 +397,7 @@ accounting_phase() {
- 
- echo "$marker" > /dev/kmsg
- 
-+stress_phase pmd-inject fail_hugetlb_vmemmap_pmd
- accounting_phase
- stress_phase stress ""
- stress_phase pte-inject fail_hugetlb_vmemmap_pte
+ #endif
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
