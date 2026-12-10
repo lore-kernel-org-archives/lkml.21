@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867635;
-	b=F3dHtiMBGy8XuLupZrTujeTLo9f1xOJJTRz4QyuK1XQPH2B0lQLyViL/Npc64sGlhEuu
-	 GYBJgKNIR5w/IsGqLOi9VDy8rvNEKdN80sLwJirEKzEm3E3o+giztLmV0t/B5sexLlxPt
-	 06MLz3BVLP3JQYTkapOjKa7qK5RpOZdgEwVteTVaWtTZAA3zrmMCLSBBsFzjRaeD9JT/+
-	 uO6S0Xz5nO260UkVf4v2/jbw6hC90hyr0vmGLiBUX71jNo86y/mwyp0IV3a+BiheMzZ6s
-	 +ivKyOHbyAZat+MEEUZxfQYj6lbTLKDxBO9qO39i4Jtjy4pYBMkm7fvkfhtcMgjxSQg==
+	t=1796867652;
+	b=MsQxllsSsPPQntgnUYcdEKXQl6aX9LSSrUg6/euG5GrYGMR7xiJgj7DANagtGsZdX+OZ
+	 HnYwYPfRVGrOVDZJJNz7GXfERqSQr7mmvNhUdn0nACzhMsN4xqAKetS/1ubcFY5GHNCUH
+	 5MfEuDAvZpmSqaEvCjnHw55Hv6s/aIXdso1fQmhUvB2unfBt9QeGtMdUh+fpzhBiQRApH
+	 TRR19In7Pv2FRlYwYVaNhzQZJLO4sQ/61EJvvp/1NZai+9TxlNG107hEong9bjuBReDZu
+	 sZLBPqtLiMPjT4zEGosaXSuUVquz8k6PW8ee1LZPvgAmiqw9DzWTFyk83ZTQtKKH/1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867635;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=qV3Ur/BiYWOs5hrDDBrbxruzQxD3UkhFb8PkfHhavAc=;
-	b=oedMI95sA6FTk2WqIoEbMZWq93OOs4S30AiKFUVsIKXkCFoIMwhOVvY/b96WfrhnPwT2
-	 knoRVUW5yf9KuP10kIYtJsiC/CllwoBHMrVu5ohe0r48hDBAGhLID13lLmS4i6T6ilvRm
-	 63n17hrQNOxRH6vT9wO4kKOMiKk6V+Px4QNODbZ9Jauw0l0dVGwEdpVs68GgKs2QMXXfk
-	 F/NqPlzbuzH37eNw1DPcqk6HMYxyujTRrmX6ixdBiApY5a9PmweiuaeaG0SIABZEaV4W9
-	 gYURzO1akrqQUkmYhvrT7cCGTZQZFXXvesjOSUvkeHYDwZ2+zpFxnMdUBgEMzxu0p2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867652;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=du7YyW/vSsgE2zL/eLa9s+MfsazbQW2ZEJOMrEXxFK4=;
+	b=H0CvpypzbMBnOxsNPwAXKKhk/Iue7WJNhgdHXkHTiRsXhQ9+nWw/yTfJhbBnGAmCEqX0
+	 okNClQ1IAynTwoOYBQR5O0UvxNnA+zGD05Z5TZEIPPZqXJMlQUjJ7s63cJgVhKDttAavr
+	 Qh3vfk0y7eEDwOTb1E3rkbfXwyrLDFmTIVHiGOt9L/Zif/1zwJHHNoKhR0f/YCoWBEd8I
+	 HefoF/phjW0YqM5+skPLIq2fFX1/6ZReaEjDu4ZThVf7muTTYPtJ7bAKhnBB5kccy5Yrn
+	 sxn0SXlz2S3a8rs1ZJ5ux5x7HijaY2u6YWey12eJyiqIuC8DWkACUFd1xhv8l92puwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThVeCyHj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n5KOahNT;
+	arc=none smtp.remote-ip=91.218.175.173
+Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB19606A31A;
-	Thu, 10 Dec 2026 01:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10579606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:54:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10579606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThVeCyHj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767C71F00936;
-	Thu, 10 Dec 2026 01:53:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867635;
-	bh=qV3Ur/BiYWOs5hrDDBrbxruzQxD3UkhFb8PkfHhavAc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ThVeCyHjrg91JiaqYSPeOimTupTDQwSjsXVKKA0wk79NFaxhB7irwUc33+KYYdWct
-	 4OA4lBbIiHQ712ax3Pc66ZVJhI5gO6dT2TR0lkA7f3L5bWnQZKEb3tYksITaE2te2X
-	 Nic9bSNYsM4ruet9ZIZ7O+OwHVlcy5rCHVrtLzLNBoDgwlzUyP4K2teTOfxhlyz26e
-	 O2CJ0EPyzmDmaU5vpqBu82TGoB6lC6RYIowBh8BKg5lnn9vfM8mobHDvmeXqv65iXI
-	 hvTfARvE4pQecKqSiNBa6r+Pi5RxJy03xninDpcXH4djG2ykQ1oYhNZCjTFmi69p65
-	 o064t9IprgDNw==
-Date: Wed, 9 Dec 2026 20:53:51 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, Nicolas Thibert <nithibert@gmail.com>
-Subject: Re: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
-Message-ID: <axoGL6B8q5x8Teko@x1g10>
-References: <20261208232309.156415-1-rosenp@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n5KOahNT
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=d9lIAJX9Ba+dUtRmnM8qmhOplRl2eMOzmC/wDPQDDTM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796867650; v=1; x=1797472450;
+ b=n5KOahNTxCrAkOloTy7htxHQDuO7s5bubJgpvLGc3IfJw6JWShMCTU5TR2cU5yM1+HymCYbB
+ 2Bn+unEbAdaeFh9yhn7RJGdfKQSSiCZbLz3NvnaRrp+ZEEVRQ0TjoFzYgCQJDDzf6dqHtfpyjIF
+ ccVHzHs4kx0ai/+L3Nhs+KBY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 518f99f27b20d5ad;
+	Thu, 10 Dec 2026 01:54:09 +0000
+X-Mizu-Trace-ID: 518f99f27b20d5ad
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
+Date: Wed, 9 Dec 2026 20:54:06 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,155 +58,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208232309.156415-1-rosenp@gmail.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
+ re-enable HVO on s390
+To: Heiko Carstens <hca@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
+Content-Language: en-US
+From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+In-Reply-To: <20261208133219.1559914-1-hca@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Rosen,
 
-On Tue, Dec 08, 2026 at 03:23:02PM -0800, Rosen Penev wrote:
-> The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
-> arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
-> clock before the driver core is up. This series replaces it with a new
-> driver in drivers/clk.
-> 
-> Only the reference and CPU clocks are registered early, with
-> CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
-> plat_time_init(). A platform driver bound to the same node registers the
-> DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
-> returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
-> 
-> Patches 1 and 2 move the two remaining non-clock duties out of the arch
-> clock code, so that it only uses its own registers and the clk API: the
-> QCA956x timer interrupt workaround, and the reference clock that is
-> read from the bootstrap pins when the device tree has no rate. Patches 3
-> and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
-> patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
-> driver, and patch 7 removes the old code.
-> 
-> Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
-> DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
-> of the old code. The serial console, both GMACs, the PCIe PLL with a
-> QCA9880 behind it, and the WMAC all work, and no devices are left
-> deferred. The debugfs clk_summary, consumers included, is the same as
-> with v2, and stays the same when the clock-frequency of the reference
-> clock node is removed. These results are from v3; v4 only changes the
-> QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
-> use. v6 was booted on the C7 again: same rates and clk_summary, no
-> deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
-> not tested on hardware. For each SoC the rate calculation was compiled
-> in userspace together with the old code and fed 2 million random
-> register sets. The results are identical, except where the old code
-> overflowed 32 bits with register values that no real setup uses, and on
-> QCA956x, where v4 fixes the upper fractional part of the PLLs.
-> 
-> The series is based on next-20261207, which has commit ee9a78f4e103
-> ("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
-> from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
-> 7 removes, so patch 6 carries it over to the new driver.
-> 
-> Changes in v6:
-> - Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
->   COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
->   make it depend on HAS_IOMEM (review feedback).
-> - Take the early provider down while the platform driver fills in its
->   clocks, and register it again, so that no lookup races with the
->   update and orphans of the new clocks are reparented (review feedback).
-> - Register the platform driver at arch_initcall, so that the DDR and
->   AHB clocks are there before the drivers that use them probe (review
->   feedback). The ath79 watchdog, which got stuck at -EBUSY after a
->   deferred probe, is fixed in a separate patch to the watchdog tree.
-> - Register the reference clock from the bootstrap pins only for an
->   available fixed-clock node without a rate, and skip disabled PLL nodes
->   (review feedback). A PLL node without the clocks property, which the
->   binding has always required, is reported and not handled; the commit
->   message of patch 2 now says so.
-> 
-> v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
-> 
-> Changes in v5:
-> - Rebase on next-20261207.
-> - Use the mean of the dithered QCA953x CPU PLL fraction in the new
->   driver, as commit ee9a78f4e103 now does in the arch code. Not tested
->   on QCA953x hardware.
-> 
-> v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
-> 
-> Changes in v4:
-> - Fix the upper fractional part of the QCA956x PLLs, which the old
->   code computed as (hfrac >> 13), always 0, and follow the formula in
->   the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
->   differ from the old code on QCA956x (review feedback). This part tested on
->   Archer C7 v4.
-> 
-> v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
-> 
-> Changes in v3:
-> - Register the reference clock read from the bootstrap pins as the
->   provider of the reference clock node instead of with clkdev, so that
->   its other consumers, such as the AR933x UART, find it and fw_devlink
->   doesn't hold the platform driver back when the device tree has no
->   rate. Drop the clk_get_sys() fallbacks (review feedback).
-> - Wait for the PCIe PLL update to finish after each write in unprepare
->   too (review feedback).
-> - Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
-> - Drop ATH79_CLK_END from the binding header instead of growing it, as
->   the number of clocks is not ABI, after moving the old clock code off
->   it (review feedback).
-> 
-> v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
-> 
-> Changes in v2:
-> - Post the new driver as one patch, instead of moving
->   arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
->   patches (review feedback).
-> - Register only the reference and CPU clocks with CLK_OF_DECLARE, and
->   the others from a platform driver (review feedback).
-> - Describe the SoCs with match data, and read the CPU, DDR and AHB
->   selection of AR934x and later with one function.
-> - Keep mapping the AR934x SRIF block from its fixed address. It lies
->   inside the wireless MAC registers, which ath9k claims, so it can't be
->   a reg entry of the PLL node.
-> - Drop the clkdev registrations, which have no users.
-> 
-> Claude Code (Claude Opus 5.5) was used while preparing this series. It
-> wrote most of the new driver from the old one, together with the
-> userspace test of the rate calculation. I reviewed and tested every
-> change and take responsibility for it.
-> 
-> Rosen Penev (7):
->   MIPS: ath79: apply the QCA956x timer workaround in setup
->   MIPS: ath79: move the bootstrap reference clock to setup
->   MIPS: ath79: stop using ATH79_CLK_END
->   dt-bindings: clock: ath79: drop ATH79_CLK_END
->   dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
->   clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
->   MIPS: ath79: remove the old clock code
-> 
->  MAINTAINERS                           |   8 +
->  arch/mips/ath79/Makefile              |   2 +-
->  arch/mips/ath79/clock.c               | 688 ---------------------
->  arch/mips/ath79/setup.c               | 119 ++++
->  drivers/clk/Kconfig                   |  12 +
->  drivers/clk/Makefile                  |   1 +
->  drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
->  include/dt-bindings/clock/ath79-clk.h |   4 +-
->  8 files changed, 966 insertions(+), 691 deletions(-)
->  delete mode 100644 arch/mips/ath79/clock.c
->  create mode 100644 drivers/clk/clk-ath79.c
-> 
-> 
-> base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
 
-This series doesn't apply to my tree, and I don't know which tree the
-commit 065bc586f60ad077f3887e9d1ebf3b8b9600aecf is from.
+On 12/8/26 8:32 AM, Heiko Carstens wrote:
+> Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the generic
+> HVO code performs live valid-to-valid kernel page table entry replacements
+> using plain stores via pmd_populate_kernel() and set_pte_at().
+> 
+> On s390, modifying a live valid translation entry directly into another
+> valid entry via plain stores violates architecture rules and leads to
+> stale TLB entries, translation errors, and crashes.
+> 
+> This series introduces overridable architecture hooks for live page table
+> replacements in the generic HVO code, reuses the existing set_memory()
+> primitives for s390 kernel page table updates, and re-enables HVO.
+> 
+> Side note: the second patch is identical (except for context diff) to
+> [1], since it is also required for other page table updates in kernel
+> address space.
 
-I have a clk.md file that you can use with your LLM to help with some of
-the rules of the subsystem. Once this is merged, Sashiko will start to
-use this. I suggest using this on your new clk driver and see if it
-identifies anything.
+It seems you might need to do changes according to Muchun's review, but
+I went ahead and did some testing given the work we did for
+64e2f60f355e.
 
-https://github.com/masoncl/review-prompts/pull/123/
+I tested the following on a small s390 KVM guest:
 
-Brian
+- MM selftests with HVO disabled
+- MM selftests with HVO enabled
+- Ran hugetlb-mmap against a single 2 GiB and HVO enabled
+
+The original reproducer for 64e2f60f355e was running the hugetlb
+selftests with HVO enabled in a similar guest so that's covered.
+
+All tests passed. I'm getting the WARNINGs below while running selftests but
+this is also reproducible without your patches so:
+
+Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+
+
+[  158.209363] WARNING: arch/s390/mm/vmem.c:448 at vmemmap_populate+0xda/0x100, CPU#0: modprobe/24242
+[  158.209374] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
+[  158.209391] Unloaded tainted modules: test_vmalloc(E):1
+[  158.209398] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded Tainted: G            E       7.4.0-rc6+ #1 PREEMPT(full)
+[  158.209402] Tainted: [E]=UNSIGNED_MODULE
+[  158.209404] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
+[  158.209406] Krnl PSW : 0704e00180000000 000002bcf7d3e2fe (vmemmap_populate+0xde/0x100)
+[  158.209411]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:2 PM:0 RI:0 EA:3
+[  158.209414] Krnl GPRS: ffffffffffffffff 00000333ffe00000 000002bcf943e6a8 0000000083a2c200
+[  158.209416]            0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[  158.209418]            000002bcf91b2020 0000000000000fff 00000333ffc00000 00000333ffe00000
+[  158.209420]            0000000000000000 00000003ffff0000 000002bcf7d3e254 0000023cf9183720
+[  158.209426] Krnl Code:
+[  158.209430]            000002bcf7d3e2f2: a798ffea     lhi    %r9,-22
+[  158.209433]            000002bcf7d3e2f6: a7f4ffcc     brc    15,000002bcf7d3e28e
+[  158.209435]       PGM >000002bcf7d3e2fa: af000000     mc     0,0
+[  158.209437]       PSW >000002bcf7d3e2fe: a798ffea     lhi    %r9,-22
+[  158.209439]            000002bcf7d3e302: af000000     mc     0,0
+[  158.209441]            000002bcf7d3e306: a7f4ffc4     brc    15,000002bcf7d3e28e
+[  158.209443]            000002bcf7d3e30a: a798fff4     lhi    %r9,-12
+[  158.209445]            000002bcf7d3e30e: a7f4fffa     brc    15,000002bcf7d3e302
+[  158.209446] Call Trace:
+[  158.209448]  [<000002bcf7d3e2fe>] vmemmap_populate+0xde/0x100
+[  158.209453]  [<000002bcf8147132>] __populate_section_memmap+0x52/0x90
+[  158.209459]  [<000002bcf81473a2>] sparse_add_section+0x152/0x3d0
+[  158.209463]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
+[  158.209467]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
+[  158.209471]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
+[  158.209474]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 [test_hmm]
+[  158.209478]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 [test_hmm]
+[  158.209481]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
+[  158.209486]  [<000002bcf7e40618>] do_init_module+0x78/0x270
+[  158.209492]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
+[  158.209495]  [<000002bcf7e4252a>] __s390x_sys_finit_module+0x1ea/0x430
+[  158.209497]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
+[  158.209501]  [<000002bcf89bf60a>] system_call+0x72/0x90
+[  158.209504] Last Breaking-Event-Address:
+[  158.209505]  [<000002bcf7d3e26c>] vmemmap_populate+0x4c/0x100
+
+[  158.209511] WARNING: arch/s390/mm/vmem.c:448 at vmemmap_populate+0xe2/0x100, CPU#0: modprobe/24242
+[  158.209516] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
+[  158.209527] Unloaded tainted modules: test_vmalloc(E):1
+[  158.209531] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded Tainted: G        W   E       7.4.0-rc6+ #1 PREEMPT(full)
+[  158.209535] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
+[  158.209536] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
+[  158.209537] Krnl PSW : 0704e00180000000 000002bcf7d3e306 (vmemmap_populate+0xe6/0x100)
+[  158.209542]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:2 PM:0 RI:0 EA:3
+[  158.209545] Krnl GPRS: ffffffffffffffff 00000333ffe00000 000002bcf943e6a8 0000000083a2c200
+[  158.209590]            0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[  158.209592]            000002bcf91b2020 00000000ffffffea 00000333ffc00000 00000333ffe00000
+[  158.209594]            0000000000000000 00000003ffff0000 000002bcf7d3e254 0000023cf9183720
+[  158.209598] Krnl Code:
+[  158.209600]            000002bcf7d3e2fa: af000000     mc     0,0
+[  158.209602]            000002bcf7d3e2fe: a798ffea     lhi    %r9,-22
+[  158.209604]       PGM >000002bcf7d3e302: af000000     mc     0,0
+[  158.209606]       PSW >000002bcf7d3e306: a7f4ffc4     brc    15,000002bcf7d3e28e
+[  158.209608]            000002bcf7d3e30a: a798fff4     lhi    %r9,-12
+[  158.209610]            000002bcf7d3e30e: a7f4fffa     brc    15,000002bcf7d3e302
+[  158.209611]            000002bcf7d3e312: 0707         bcr    0,%r7
+[  158.209613]            000002bcf7d3e314: 0707         bcr    0,%r7
+[  158.209614] Call Trace:
+[  158.209616]  [<000002bcf7d3e306>] vmemmap_populate+0xe6/0x100
+[  158.209619]  [<000002bcf8147132>] __populate_section_memmap+0x52/0x90
+[  158.209622]  [<000002bcf81473a2>] sparse_add_section+0x152/0x3d0
+[  158.209625]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
+[  158.209628]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
+[  158.209630]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
+[  158.209633]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 [test_hmm]
+[  158.209637]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 [test_hmm]
+[  158.209641]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
+[  158.209644]  [<000002bcf7e40618>] do_init_module+0x78/0x270
+[  158.209648]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
+[  158.209651]  [<000002bcf7e4252a>] __s390x_sys_finit_module+0x1ea/0x430
+[  158.209653]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
+[  158.209656]  [<000002bcf89bf60a>] system_call+0x72/0x90
+[  158.209659] Last Breaking-Event-Address:
+[  158.209660]  [<0000000000000400>] 0x400
+[  158.209663] ---[ end trace 0000000000000000 ]---
+
+[  158.209668] WARNING: arch/s390/mm/vmem.c:448 at vmemmap_free+0x80/0x90, CPU#0: modprobe/24242
+[  158.209672] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
+[  158.209685] Unloaded tainted modules: test_vmalloc(E):1
+[  158.209689] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded Tainted: G        W   E       7.4.0-rc6+ #1 PREEMPT(full)
+[  158.209693] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
+[  158.209695] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
+[  158.209696] Krnl PSW : 0704e00180000000 000002bcf7d3e3a4 (vmemmap_free+0x84/0x90)
+[  158.209701]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:2 PM:0 RI:0 EA:3
+[  158.209705] Krnl GPRS: 00000000fffffe00 00000333ffe00000 000002bcf91b2020 0000000083a2c200
+[  158.209707]            0000000000000000 00000001fe62c660 0000000000000000 0000000000200000
+[  158.209710]            00000333ffc00000 000000ffffc00000 00000333ffc00000 00000333ffe00000
+[  158.209712]            0000000000000000 00000003ffff0000 000002bcf7d3e354 0000023cf91836f0
+[  158.209717] Krnl Code:
+[  158.209719]            000002bcf7d3e396: c417af000000 sthrl  %r1,000002bd55d3e396
+[  158.209722]            000002bcf7d3e39c: a7f4fff5     brc    15,000002bcf7d3e386
+[  158.209724]       PGM >000002bcf7d3e3a0: af000000     mc     0,0
+[  158.209726]       PSW >000002bcf7d3e3a4: a7f4fff1     brc    15,000002bcf7d3e386
+[  158.209729]            000002bcf7d3e3a8: 0707         bcr    0,%r7
+[  158.209731]            000002bcf7d3e3aa: 0707         bcr    0,%r7
+[  158.209733]            000002bcf7d3e3ac: 0707         bcr    0,%r7
+[  158.209735]            000002bcf7d3e3ae: 0707         bcr    0,%r7
+[  158.209747] Call Trace:
+[  158.209748]  [<000002bcf7d3e3a4>] vmemmap_free+0x84/0x90
+[  158.209752]  [<000002bcf8146b86>] section_deactivate.isra.0+0x2a6/0x2b0
+[  158.209756]  [<000002bcf81475da>] sparse_add_section+0x38a/0x3d0
+[  158.209759]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
+[  158.209763]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
+[  158.209766]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
+[  158.209769]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 [test_hmm]
+[  158.209773]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 [test_hmm]
+[  158.209777]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
+[  158.209781]  [<000002bcf7e40618>] do_init_module+0x78/0x270
+[  158.209784]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
+[  158.209787]  [<000002bcf7e4252a>] __s390x_sys_finit_module+0x1ea/0x430
+[  158.209790]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
+[  158.209793]  [<000002bcf89bf60a>] system_call+0x72/0x90
+[  158.209796] Last Breaking-Event-Address:
+[  158.209797]  [<000002bcf7d3e36c>] vmemmap_free+0x4c/0x90
