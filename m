@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935246;
-	b=PnhBBLNtFfV5Tp6XKawYWC17p81u2OkU7N3m2IZG47qJH1oztkaoQynI7+7HbP17gsf2
-	 klGAAQkixLy2Mp0CAu+2JVJXt9wfHjFNxnHIbf1CKCarStNFPgSP02VsJPRvrav2BZGYF
-	 2eR43LvxSZbk7hx6XtOA6JHQTaqMHQAUceSlQG0rH08uz5gmSg7d6kN1kjaeHV8SMPIG2
-	 kqP0PB77ypWc+rM5GDo5dxGX8XbeYmoLeQCvxdYI0zwZKSYWcL9AvuYtP/1XMVEnykc/A
-	 aeutd3J2UwoWR/uysY4KXtpjT5qTnswisZgSOly8zSTGVjbb98jEIisnO74Pkj9bg8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935246;
-	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
-	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h42HIWcHeiujPudvH/5MAPz8kVeCu66NgTY3XdzANnM=;
-	b=slvuUOw5+OKFptx/Zrw4jCiuFDYvzUSU6usmV3gyQW92bB9kn4gEvxmB3Gu/dAN9WPBt
-	 EZKa2wPv7M5fRbXJhgDwr/kRT0yI/TwqC0SrXnqfZFJYbtVOJbn/lOR65IxJ+MpLbE3oP
-	 XTllypt2DXwlrPNQrAyvutepnxIvVwZXOmi8snJmy3RlAVpk0ol8qeD/6o5aw28bPGr3/
-	 8iKJoMVT7rzlcwoxsaVppojATDjq/jBgMpZQj/wHgPF+IB+pjqUzQ4FVa4+EhAEjnMY43
-	 0d88rRDFYYx7UeXcKOaXCkb94jEX7KG+irAusEJDa0EzRi3TR4PEwwzKrTZ4oHHusSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sys-base.io;
-	spf=pass smtp.mailfrom=sys-base.io;
-	arc=none smtp.remote-ip=185.233.101.22
-Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796935261;
+	b=n2ou/sivESobTaEKyZ59NTPUYpATju8Mo3x/BtXogOvYElH1iiVPbuSOdpejIZVBIIGM
+	 /fzN7f2OAs2JNShKGeij9vSdMT5J1WiP1frkJSajeszXsbRWjwX0tYztBdE/G4ksdVzAq
+	 M0Qu//fWxdHbHa52ixoTgSrjU9qkiSGkXcOvnwuuN0kgMpYeQrejpIwqod4I0jFcdJ6qS
+	 6NEmU8J5/qm9S2oSnW2Cd7HupJk3LoW0UxU5KGlGjsZTcrUrKxrqxJhE4MW/33BYp13gQ
+	 FTrTrvnj8A53vPAOdOQaX18Mh6hKXx8PX/i4x8nD0Ai1mNPff+/Wk1/Cupuja4ds8Tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935261;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=gd1tCLTOsS0SowYgDqp6yYvaU3uwc5AL8ASM9jRhB68=;
+	b=j61j3+GlQtU89zjXk4NiTSBFJcCH2l08YJWU/+1GOLT1CFxQdvNMpwnkiSLrvfK13NlE
+	 U7LlCJUJMY9bmoAEsVJeH/Ra7NLGXPi1vZaggnCBUOqbHvoHytzaQ7L1BNHzhBoGyegtt
+	 RZyWpnLsRqUQG1C2sROd+02lQi9ZD4rjpqSHKuITooia+7V80pCidBD92r1A1NWI4oNAj
+	 Ax3KoZUVwiX+Mvon0eaV0UxcAZcpuh5GImCo31bCKE0riTiPsFKl7/TRAQpEvDxJuPiki
+	 1DkW2qy94v7f/BTas69tT6BxJMWK5V6ktAn8MxGIWk3TVeF3ipwYFpDzoi+HLdxS2Rw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=X0ZByUmA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DF3606A31A;
-	Thu, 10 Dec 2026 20:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0DF3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
-Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
-	by leonov.paulk.fr (Postfix) with ESMTPS id 54434370023C;
-	Thu, 10 Dec 2026 20:40:35 +0000 (UTC)
-Received: by laika.paulk.fr (Postfix, from userid 65534)
-	id A4E0AB8AE21; Thu, 10 Dec 2026 20:40:33 +0000 (UTC)
-X-Spam-Level: 
-Received: from shepard (unknown [192.168.1.1])
-	by laika.paulk.fr (Postfix) with ESMTPSA id 21E31B8AE1C;
-	Thu, 10 Dec 2026 20:40:31 +0000 (UTC)
-Date: Thu, 10 Dec 2026 21:40:30 +0100
-From: Paul Kocialkowski <paulk@sys-base.io>
-To: Zunyi Hu <roberhu001@163.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-Message-ID: <axsOPtzQ59Vz2MQc@shepard>
-References: <20261205154002.13537-1-roberhu001@163.com>
- <20261205154002.13537-2-roberhu001@163.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6530606A31A;
+	Thu, 10 Dec 2026 20:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6530606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=X0ZByUmA
+ARC-Seal: i=1; a=rsa-sha256; t=1796935240; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=SgfCz9H/JUidePr7uDkOKGUXFfiehqH3zKFaP8fH/wsDhAIjb3p0aP1lrhJ+X0suyzvpfcVvxArms7z0ThRh9lvSNGeFHKJRDjHk4FKzh2kYOiwZif2wUc/UGaMvZ3VE0CTyunvTzn1pLazHPMhhvqle9CtUKovK57JZN5gyUGY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796935240; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=gd1tCLTOsS0SowYgDqp6yYvaU3uwc5AL8ASM9jRhB68=; 
+	b=Waz0pjb1OBgUkonxCTQoJoAYGSxZGv8U3xDzkwtn41L+T2PHB5AnRiFpGaMUbwDLZo3BY0+lDXkLOrXMi4ywzskQsP4rKz6hhD1r+DsNy6bwartwqJF1cDIe/omgqO0Pv4w4MZcX5KEICh0cBEmL+513uMN+Jsphdn7ZUpL5jY0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=X0ZByUmAQAQcuhDhnb3vw5lMuCjdf7G6eETWC6QJMgIDWLPTsRkumujzRcp26LOoJCPCvNIroZzVBf9S7VTxj0sfmjJ8jfNXKe1g+gF8O2QvE/02KDfmeZy9KMK0Kuh5U19zukrCUXNI/4MuH6AOONuvRaF3JVwbmNGwk30rrt0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=gd1tCLTOsS0SowYgDqp6yYvaU3uwc5AL8ASM9jRhB68=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796935239328807.8561599043983;
+	Thu, 10 Dec 2026 12:40:39 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Date: Thu, 10 Dec 2026 13:40:34 -0700
+Subject: [PATCH v3 1/2] drm/tyr: get preallocated gpuva before mapping
+ starts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,113 +60,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="c3ZFg9Lg2l2a7xv7"
-Content-Disposition: inline
-In-Reply-To: <20261205154002.13537-2-roberhu001@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-b4-mark_failed-v3-1-a5dbafa06de5@collabora.com>
+References: <20261210-b4-mark_failed-v3-0-a5dbafa06de5@collabora.com>
+In-Reply-To: <20261210-b4-mark_failed-v3-0-a5dbafa06de5@collabora.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, sunke@kylinos.cn, 
+ Daniel Almeida <daniel.almeida@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1340;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=TMdWNUk868j+Wx2eMoiBNie7MYWxCCfiEk1nlBPwd2o=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNnSfK4H3/2WTZ31dJPRhoLfXix9ex5NdK2doaBn7PvlI
+ Ovsu9d/dZSwMIhxMciKKbKctTfqEa96b6Q7/38zzBxWJpAhDFycAjCRf7cZ/hmwy6/Yx2fz4/fP
+ Ba9/JIpXmujPblPwPZiYwXVjWfFGwwMM30uuRYTyOhxVXfP9uF7SZW2TIE2/HdJ2t4Ovf6hYMW8
+ DNwA=
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
---c3ZFg9Lg2l2a7xv7
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Currently, it is possible for a page table mapping to succeed, while the
+call to obtain a preallocated gpuva could fail, so that an error is
+returned before gpuvm is updated with the new mapping.
 
-Hi,
+Avoid this scenario by obtaining the preallocated gpuva before the page
+table is modified.
 
-On Sat 05 Dec 26, 23:40, Zunyi Hu wrote:
-> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
-> compatible string.
+Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+ drivers/gpu/drm/tyr/vm.rs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-You should split the vendor-prefixes addition into a separate commit.
-Do you know more information about the company, like its full name?
-Usually something like "Shenzhen AiLian Technology Co., Ltd.".
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 62d1d37db413..345d3e9c2b32 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -658,6 +658,9 @@ fn sm_step_map<'op>(
+             return Err(EINVAL);
+         }
+ 
++        // Return any error here before modifying the page table.
++        let gpuva = context.preallocated_gpuva()?;
++
+         let sgt = op.obj().sg_table(context.dev).inspect_err(|e| {
+             dev_err!(context.dev, "Failed to get sg_table: {:?}", e);
+         })?;
+@@ -728,7 +731,6 @@ fn sm_step_map<'op>(
+             return Err(EINVAL);
+         }
+ 
+-        let gpuva = context.preallocated_gpuva()?;
+         let op = op.insert(gpuva, GpuVaData { prot });
+ 
+         Ok(op)
 
-Do you know if this is really the designer of the board or just one of
-the distributors of the board?
+-- 
+2.56.0
 
-See more comments below.
-
-> The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
-> China. PCB silkscreen reads "MR-DHV3_V1.0".
->=20
-> Signed-off-by: Zunyi Hu <roberhu001@163.com>
-> ---
->  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  2 files changed, 7 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documenta=
-tion/devicetree/bindings/arm/sunxi.yaml
-> index 28437c47ac01..f91c7f6159f0 100644
-> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> @@ -579,6 +579,11 @@ properties:
->            - const: allwinner,mk808c
->            - const: allwinner,sun7i-a20
-> =20
-> +      - description: MR-DHV3 V1.0
-
-You should include the vendor there too and drop the pcb revision,
-like "AiLian MR-DHV3".
-
-> +        items:
-> +          - const: ailian,mr-dhv3
-> +          - const: allwinner,sun8i-v3s
-> +
->        - description: MSI Primo81 Tablet
->          items:
->            - const: msi,primo81
-> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
-umentation/devicetree/bindings/vendor-prefixes.yaml
-> index 5471a06f93f1..80315fd860b9 100644
-> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> @@ -76,6 +76,8 @@ patternProperties:
->      description: Aeroflex Gaisler AB
->    "^aesop,.*":
->      description: AESOP Embedded Forum
-> +  "^ailian,.*":
-> +    description: AiLian
-
-You can use the full company name there if you know it.
-
-All the best,
-
-Paul
-
->    "^airoha,.*":
->      description: Airoha
->    "^al,.*":
-> --=20
-> 2.17.1
->=20
->=20
-
---=20
-Paul Kocialkowski,
-
-Independent contractor - sys-base - https://www.sys-base.io/
-Free software developer - https://www.paulk.fr/
-
-Expert in multimedia, graphics and embedded hardware support with Linux.
-
---c3ZFg9Lg2l2a7xv7
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsbDj4ACgkQhP3B6o/u
-lQyIqA//ZfoK2xBdDhIcVNWMNjx1eVXVsT4dF2RXC6WrGQi3GvxYz5CbE9XpQw8Q
-tf1aA6iXJtwh/PuPMd5xET6zufdYKXGdK+xhwR/Ft9UN4sLRZr2PtDRquOBCtpek
-9NmnuGu78b2xXh4yg4xjrZ700tvPFHStIg5vscmOb1FonkFOTVRFbg6I58t/td/F
-JnALwPUn/mlrZEDFn5sO5sN0ez1Oug9Gpk5PtZprhX0h1scVzzgz3xtYFsUT/quH
-cWS7pM1JGbsxmHiizYfFLfD5Wn1KkcfY3XJzAOQTMpK6DmQ6ZMiqRCBOsmJH98Yu
-ctX7j0Uqly+AyCcOzPoW6wrc5ltADEGry12P5QmTYDDut8M64pAHu2bjS3fq+fQR
-f05yhUD/Kv+grgFMuBCPY6pKql1nxjaE3JrUTxMpWNTPM1EugIHaKlDqFtdy6LGK
-mcvTPjgAFKp/LhR50kARqTLBrYtAcQh9RJgaYs29XLhDz5D3PXtdYfZTd0kXf30N
-8FaI9ihnItG1JhBrR2p5G4zTgcNfk5Ko3M+D8Q+ggFfLxCOm/2sEnYwEPCcOIHz+
-kO9ap9mmPBJRMeVJV+eodYSEmM9ru0rxRo6rnAPsJdd2l0dJIJWyRGWaPJ5Ef6yR
-7+CvC1RuO22bnSCOY8rTekiQCql4bYcx85z7VycAKKXmDAmX8tc=
-=Wbnj
------END PGP SIGNATURE-----
-
---c3ZFg9Lg2l2a7xv7--
