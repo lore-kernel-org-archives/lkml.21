@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910518;
-	b=UUDRgyEiZvrf7neZYL0B7z1vflXeiFaaFhjktKLA0AS2sw4KUjoxslllDQ3FvY5QE3tD
-	 OrBaw1Zvb/PI/w1Ig87dQWh7vL0UgsEJzhYvhXLcZHpei5ARwhv8VDqc/jXX9C8VtzUHG
-	 AhgoEt+swyOVIPbxE6SXGpq45ro8FrGIOzXX5huC30H613o2pqQ6BXnwW6qC3481MvSSz
-	 mwsN7b54ijrq7NWJ2B2XAXjVcKwHP+X49zGCcfJSXbCHmQuVw2fNF7fBWFIxwG76udeh1
-	 Bi0FozlGc+pbRLApkxR/sPPczoGn0zB1FE9QCr3VvUbJM3JLRm+LrSXTL6T7L0KcHyA==
+	t=1796910675;
+	b=Q5qyCs3PNU/QERpCZx+kGgDp4D5baCjhSTtmWLwP62lrJ7HCMBgDipxKGJycnHB72CN6
+	 OPs8E/hlU5uAS1Mgf5nJxfDxjt2Gk7izDFb+hJbKijz/wfa7xvzrJbcvBJy1riNHmO3OE
+	 6yRU+ceDguoT22oChN+o90xXd7oVSN8mhAGsVWt+V9HkOCemuHmwN0zCSiEIZFoZahs0W
+	 kaeCxfcu5IyXiTwlZ1PZTTIwb4OSkJgovt61SLiKdPty420Ll/QxFAV7b9OHqEKD7i6rt
+	 RzRILjlrCI51AJPiSX3mCm4e8LMthIehQfw51tnMCedBjOhloMRv9i6XN3xufFmZRnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910518;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
-	b=KMSVL0CJL+l5dUnOg2ZNoEo5SSRLw1rLTlcWBWO/HMZHRASCW0Afori/n37GmmucXuT6
-	 ZxYspb8V3sT+w2iiicjuIaAIxRUUtZwzP8zKyvylLW4MamI4zEKEgzR/gHlUZDrf4ob0e
-	 AUFxY4UspOShpHjVyQCmIuLA2febapzwS2fl/wGSSyysXp5u+QgdfJ3OL0DmEMjhKAHpX
-	 tUKK7oHh9QvyT921hu55AkMDm2do/N+hTh5GfDe2aVNOH3eN1XDQZfT8ODwz9A5hzB4nt
-	 bvG6Vp5YaOcKTIR9XOQCLLodaYEUihOZMfbzQALSVMpsQ1uWF6+dgJ5lFTdXPG6wOCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910675;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kHexpsBs5cjCju/2KPqY/UfQo9qBAHi7n3nO09P579M=;
+	b=y3q5VdS1jSiK1hJw0gXibgiP5zvpUPwuu1FnnaPl0R1y8TOufsUemF/L2p2//hlHX05C
+	 Noo2brWdAq9vupxQL1uYfQNfp2tDOR2YirF/77NQ8X0E2ys8DCuKDnMiuwM2v+aRufoLf
+	 25e1+LdnMAx8KhZx9eAUlKYAMW/rI6ywCsGLa0zCLRyuBB3L7rvJw61wMn9KOlHq6MeJ1
+	 f9j9v3XAefWE7QDEg8peVMGJayiOaKIjc1zziKeuCn9G1xcwhWXhbfxZLFsZ0UWFHm4eX
+	 CS59p7G8KUOMgeQ+e/JhkHqLqv6NvIxDbIF0XEPS7oJ2ASpdLUDv/ZgyPKuBtbznmjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZpXCjQ20;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAF4606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBB2606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBB2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0051F00A12
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910518;
-	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D6NZ4ye6k9Sy/VlvjVsq6P0uXVs1b/P5OT8TSYBU+QrtLRGfUQWc1WeaPqaELyr3j
-	 tC+8H+s/YTw4nTcsniH5eyQ/CnWInZC9sCqIGPPBIlakBFCkMsQ4x6bz/H6sBzpyni
-	 brJn5lLCzIQa6+eJPI3XBaEnlWaZz3KeXnILl4ivXzAS0A5K6a9PL2fattmbmyimaP
-	 BvL1/jJ9LOtgaCuGqfaGbCd7tklndYlxnH32///7pzOwGM1GWtbXH6l0+cxn4oKpV3
-	 ABayR8szSctj53XoZnUdeY7zW+Ir66DVDgiGhnovpDWHGNqQVJum0rNmnSRFAayoCg
-	 saUI5ckfN2/8w==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso425581e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:48:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEQLTpKPL814Adzj9CMxGCKzXTKDZGHbv7pK9Nvvog5C8zzB3+kEm8m5CE0g8a9LIZpEBmoJ0K5B/x3sKc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHA7YBVRch4L59hoo1yOs6uLaeeBw+/hYHbIxeefZeR3GiUH4H4
-	M9sWXMWUWAnqFhXorNLuBT1IZvE2v9ppmXhREIoIuQyZzlfNOsr0mq8Omi5XhPjYAcd0ZOku5q+
-	hz+Z0FFBIPOlwYhE2MYZawSGd1mt/jkg=
-X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
- 2adb3069b0e04-5c3b4b31822mr1803274e87.13.1796910517148; Thu, 10 Dec 2026
- 05:48:37 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZpXCjQ20
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796910670; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=kHexpsBs5cjCju/2KPqY/UfQo9qBAHi7n3nO09P579M=;
+	b=ZpXCjQ20rbsh3akLUi9vXNiuUe50PvGq8zaN7NUk6ZhB9ULjecG1A7Y2UAsESZ8VCoL6NdW2X3tSV5hJUoZxr7AFzrDdLOB/85oTMMUm3zdY0Fh42CMduB65XpsiQvvBWD2Lt2KVhxlMcNqit8Y7VPVjk/MEg8TucgGb81YKxow=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=28;SR=0;TI=SMTPD_---0XGwpMlM_1796910666;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMlM_1796910666 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 21:51:07 +0800
+From: fangyu.yu@linux.alibaba.com
+To: tomasz.jeznach@linux.dev,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	baolu.lu@linux.intel.com,
+	jroedel@suse.de,
+	zong.li@sifive.com,
+	andrew.jones@linux.dev,
+	anup@brainfault.org,
+	jgg@nvidia.com,
+	jgg@ziepe.ca,
+	kevin.tian@intel.com,
+	atish.patra@linux.dev,
+	skhawaja@google.com,
+	vasant.hegde@amd.com,
+	joerg.roedel@amd.com,
+	tanchi25@mails.ucas.ac.cn,
+	gong.shuai@sanechips.com.cn
+Cc: fangyu.yu@linux.alibaba.com,
+	guoren@kernel.org,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	kvm-riscv@lists.infradead.org
+Subject: [PATCH v8 00/10] iommu/riscv: Add hardware dirty tracking for second-stage domains
+Date: Thu, 10 Dec 2026 21:50:49 +0800
+Message-Id: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,41 +84,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796203691.git.lee@kernel.org> <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
- <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
-In-Reply-To: <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:48:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rZyGSGOnddimarLUkv481mtT67jtAsTc2_WBRXqXWXcR6ZyJqrDF-EjlE
-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
-Subject: Re: [PATCH 01/12] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
-To: Antonio Borneo <antonio.borneo@foss.st.com>
-Cc: Lee Jones <lee@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>, 
-	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-gpio@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 5:14=E2=80=AFPM Antonio Borneo
-<antonio.borneo@foss.st.com> wrote:
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-> I agree, this change fixes the case of incorrect values for the DT proper=
-ty
-> "gpio-ranges", values not checked by 'make dtbs_check'.
->
-> I thought we should trust the DT as correct, avoiding too many checks in =
-the drivers.
-> Is there any news I have missed?
-> Or is this a special case, as it involves a potential out-of-bounds array=
- access?
+The RISC-V IOMMU architecture defines an AMO_HWAD capability (Hardware
+Access/Dirty update) that allows the IOMMU to atomically set the A/D bits
+in second-stage PTEs on DMA access.  When DC.tc.GADE is asserted, the IOMMU
+autonomously sets D on the first write to a page mapped by an iohgatp
+domain.  This series wires that capability up to the iommufd dirty-tracking
+interface (IOMMU_HWPT_SET_DIRTY_TRACKING / IOMMU_HWPT_GET_DIRTY_BITMAP) and
+reports IOMMU_CAP_DIRTY_TRACKING.
 
-Exactly, we mostly trust the schema checks, but we check
-out-of-bounds in code as well because otherwise malformed
-device trees can be used as an attack vector.
+Design notes
+============
 
-Yours,
-Linus Walleij
+* The feature is scoped to second-stage (iohgatp) domains only; these are
+  the domains created for KVM / VFIO device pass-through when userspace
+  allocates an HWPT with IOMMU_HWPT_ALLOC_NEST_PARENT or
+  IOMMU_HWPT_ALLOC_DIRTY_TRACKING.  First-stage (iosatp) domains are not
+  touched by this series.
+
+* The page-table side plugs into the existing generic_pt dirty hook
+  framework (amdv1 / vtdss style).  RISC-V adds the three required PTE
+  ops - is_write_dirty / make_write_clean / make_write_dirty.
+
+The series is based on Linux 7.4-rc6 at 07aa4b02beee and depends on
+Jason Gunthorpe's generic_pt fix for the top-level size check [1].
+
+Testing
+=======
+
+* generic_pt KUnit test_dirty passed for Sv39x4, Sv48x4, and Sv57x4.
+* With AMO_HWAD disabled, allocating a dirty-tracking HWPT returned
+  -EOPNOTSUPP.
+* For e1000e VFIO live migration, L1 ran on our RISC-V QEMU fork [5],
+  with Tan Chi's AMO_HWAD series [3] and an e1000e migration test model.
+  To reproduce the test, build the L1 kernel from branch [6] with
+  CONFIG_E1000E_VFIO_TEST=y. The branch includes the e1000e VFIO driver
+  for the QEMU migration controller and the iommufd MSI mapping patches
+  from [4].
+
+LLM-based coding assistants were used for code exploration, patch
+review, test execution, and drafting/editing messages and this cover
+letter. I reviewed and finalized all resulting code and text.
+
+---
+Changes in v8 (including Gong Shuai's review feedback)
+    - Rebase on Linux 7.4-rc6 (07aa4b02beee).
+    - Patch 06/10 drops the redundant SRCU select and retains KVM_VFIO.
+    - Patch 09/10 selects IOMMUFD_DRIVER when IOMMUFD is enabled so
+      IOMMU_HWPT_GET_DIRTY_BITMAP can return the bitmap.
+    - Patch 10/10 issues the matching invalidation on last-bond
+      removal. S2 uses IOTINVAL.GVMA with the domain's GSCID, and S1
+      uses IOTINVAL.VMA with the domain's PSCID.
+    - Add DMA bitmap and VFIO live-migration testing on QEMU with
+      AMO_HWAD support.
+    - Link to v7 and the review discussion [2].
+
+[1] https://lore.kernel.org/linux-iommu/1-v2-563ee63886f0+1209-iommupt_armv8_jgg@nvidia.com/
+[2] https://lore.kernel.org/linux-riscv/20261103120236.53474-1-fangyu.yu@linux.alibaba.com/
+[3] https://lore.kernel.org/qemu-devel/20261108143934.129923-1-tanchi25@mails.ucas.ac.cn/
+[4] https://lore.kernel.org/all/20260925151659.419512-1-andrew.jones@oss.qualcomm.com/
+[5] https://github.com/fangyu0809/qemu/tree/a472878d04da07dc39987f3b2c39c5a61f404208
+[6] https://github.com/fangyu0809/linux_irqbypass/tree/test/e1000e-vfio-migration-l1
+
+Andrew Jones (1):
+  iommu/generic_pt: Fix the RISC-V supported feature mask
+
+Fangyu Yu (6):
+  iommupt: Add RISC-V Second-stage (iohgatp) page table support
+  iommupt: Add RISC-V dirty tracking PTE ops
+  iommu/riscv: Add domain_alloc_paging_flags for second-stage domain
+  iommu/riscv: Pre-enable GADE for second-stage domains
+  iommu/riscv: Add dirty tracking support for second-stage domains
+  iommu/riscv: Add IOTINVAL.GVMA invalidations
+
+Tomasz Jeznach (1):
+  RISC-V: KVM: Enable KVM_VFIO interfaces on RISC-V arch
+
+Zong Li (2):
+  iommu/riscv: use data structure instead of individual values
+  iommu/riscv: support GSCID and GVMA invalidation command
+
+ arch/riscv/kvm/Kconfig                       |   1 +
+ drivers/iommu/generic_pt/fmt/iommu_riscv64.c |   3 +-
+ drivers/iommu/generic_pt/fmt/riscv.h         | 158 ++++++++++--
+ drivers/iommu/riscv/Kconfig                  |   1 +
+ drivers/iommu/riscv/iommu-bits.h             |   7 +
+ drivers/iommu/riscv/iommu.c                  | 255 +++++++++++++++----
+ include/linux/generic_pt/common.h            |   4 +
+ include/linux/generic_pt/iommu.h             |  11 +
+ 8 files changed, 367 insertions(+), 73 deletions(-)
+
+
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+-- 
+2.50.1
+
