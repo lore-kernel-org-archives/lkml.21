@@ -1,61 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864610;
-	b=AbUmOZMUDa5sKjLfafewm50hm54Ztc2VdC9U2ChUQ+pw7aw5/d1h/MgY+wnure2lmg1G
-	 Op1DVQFJ6fNIY1K9ofTeKjvFhv3hyDQpAi1SbE8q2h9RHuJ6/41Polb11eo5LMNkGG3cw
-	 /4Mfxf+yumg0WKMBUy9LZ60nnBAWOWZBUOzGbPUBkv2kJiX5uoDVI0Ykz/Oml2wxcql81
-	 kYXDdA+E0YLUsHVORwEBD6nTAq/RZ6ZbVN+WnkwQDXI/+iwsTcGkeNcjTMYlReh/XCcUg
-	 dh12Qwez/mHVpCf9d7GtPXtk+IxOmYkAZ5uazGo3MhWLg16O+CRRKiWhWBV8Rj68dgA==
+	t=1796864680;
+	b=fj1+MfO8CCXmMNmfPQppjjUK7xCYutVJe/TXY9DLsiBNaGKzymdWH40EdFetcE3XtH1F
+	 7uAi1s9mlaigD9MtTOlAfToF9YixqTCt5AhcRQR9pP/qDGt7FltFspLkLMm3GXEp1CszN
+	 CixpVDZp0dTsU3bqClq7mry5Z9vEgL/hMkD9FaVxNxZvLwdqRmwBapW35PTVgbR1pcObN
+	 B3MAkGnw1EZoZVMJEaAlmy5UcaotNXo21FTzoSeB+CJm9HRmkCt5up9RLHThDvEMtQVx+
+	 F8RZdBgpWHXkkFLd0JrJ2O9Na8MBKR7Qa77ox6rDKzHv98u4kSikPNg1lvvEBrtzdZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864610;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
-	b=SY4o5STGoH/U0IJWlQMlrdqmrfuqrTQbwK5rSmFNQMMLnD7Q0K04WZ9TOoi6+NWI8vZP
-	 aTMNEwkjeXQWCOPf/HuiBnLK4W7BXSzKgL3Z416TbgpVtC5bswTLhOlhZc/30mg+rPBzh
-	 lVnEUcp1J6yp1aE31RnaClgx/Ed6eZf+UQJ1AXIHFxuXSeaJxDYtOsSrT4xZkxpcbNEv/
-	 KQXNL/XiCzaHsLv0DNtVq8rMJ50sVklJX6huFsOPUa+T7uzH3ElZp/QT47KA7ocdoEPxr
-	 E17IeStSaO5SDE3HjPM2r3IB1RMv4Yh279rZBKFeIYbsvwhMBDFWmSbVALMkkisqofw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864680;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=5MivPVNoRikgF/tLUnWHdXc3sT7+ZK8jGu6rOl20eyo=;
+	b=B7zjNelPEobs71vBoEmZXdWclQG5ni/WOkJYxkjPCAbmbvXF5fYRdI99PfX3he6JEm5w
+	 y03o6swwPHaIMWf1pLb+voa1qlE8zrvFsvWmGzAbNQbOZUIPiUkz7tkZ81dW2ZzqYWJqQ
+	 0YB6ZTFWSIPvYqQaKdFIWSPP0wHJSlUeTvD+CIxFOJ2YvFWU6JMZkyIINmOlSnSrZ4Aqm
+	 Iq4Wrg7QhEZ+3DIhBiVLWqJDokiRZIbTlSCp6nMSQrWIqLsBG54xb7QxhFIFfZ+eUS7Xa
+	 Rokxj1Y0Ae/4Xmh08+BIjjGR5JkD90vg9LxDmHLN/7Cr9rG3xI2PGbJ6T5yUhpEVY8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sns/DF7O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A340D606A31A;
-	Thu, 10 Dec 2026 01:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975D4606A31A;
+	Thu, 10 Dec 2026 01:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351351F0092B;
-	Thu, 10 Dec 2026 01:03:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sns/DF7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16CD1F0092B;
+	Thu, 10 Dec 2026 01:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864610;
-	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LPebSP+xlSpXb7b3oCH5Puoeh2BDFmPwYVFtE06aadMa0jxH1t8SOzvNdRRB1+p7u
-	 IWjszWcig/CVoL+XMouPZEneg+ukVGYfjZ4jvFfBiIUoYc3Slkq1AlIc+CO9abTxM5
-	 Ds5xZaEFiLiAOJqC4+DF75azZAVvypUvHUbogDEfqgugx64+JawvVWLIAaj7QU0zoe
-	 Q9uutgcnOFoH6azMNXzxJjJA1UYlji50pX/uHlgcBF2lzOiDi4FzTcUxlVFNcUzT2H
-	 h1Ce8UX4jORfWxm59LAycVAAeCEz8a/Tnac+BBDFWv6Dhm4aS6DbLFz8Ozli0Vx+jo
-	 0+IEPaQEXkYMA==
-Date: Thu, 10 Dec 2026 08:43:04 +0800
-From: Jisheng Zhang <jszhang@kernel.org>
-To: netdev-bot+sashiko@kernel.org
+	s=k20260515; t=1796864680;
+	bh=5MivPVNoRikgF/tLUnWHdXc3sT7+ZK8jGu6rOl20eyo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Sns/DF7OVvANei86mcj0N+YEZLRruVH3ASvsXtLT+awAOh/AlZw+2x3bEQ4shKWRo
+	 C+q6rehPYVrGcUQ743TT3BG7Dc+CF+3ltRsQfRfoM34O2R5LWjsukEXkeQJlr+ygqp
+	 AmJiFDylJJbVlUWlUIwy8CQkkZngreqYiN++WJYMVhJjeU3luI34wE7McEu0ZAQCGg
+	 ySdl8yL2/eLXQ5LaYZBhwpd0Ie45HZGvs1TkzdqVzCOjaYvpcNBGROHVXhEDyxHbzV
+	 0A2jLSZ9l9HKlCZ64U0ePt4DbngtjqPz0ySDy8nkjP+Whcr5RhNUQ9hoyDqtNWJ2Wv
+	 FWScseHY3u7uw==
+Subject: Re: [PATCH net-next v11 1/5] net: phy: move irq_suspended and
+ irq_rerun out of the bitfield
+From: netdev-bot+sashiko@kernel.org
+To: iav@iav.lv
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, sebastian.hesselbarth@gmail.com,
-	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for
- Synaptics SL2610 SoC
-Message-ID: <axn1mGhbUrqNuncx@xhacker>
-References: <20261204152836.31432-3-jszhang@kernel.org>
- <179648662180.3146.5110527824140503520@kernel.org>
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
+ lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
+ niklas.soderlund@ragnatech.se, paul@pbarker.dev,
+ florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
+ shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 01:04:38 +0000
+Message-ID: <179686467832.3148.5914697008573848831@kernel.org>
+In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-1-599e85d37092@iav.lv>
+References: <20261207-b4-phylib-mac-pm-irq-v3-v11-1-599e85d37092@iav.lv>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,163 +69,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179648662180.3146.5110527824140503520@kernel.org>
 
-On Sat, Dec 05, 2026 at 04:03:41PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 2
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
->   MDIO guard
-> - [Low] The new driver dwmac-syna.c adds a devicetree ABI that nothing in
->   the tree documents.
-> - [Low] The driver does more than the commit message and Kconfig help
->   describe, and the extra behaviour is not obvious.
-> 
-> --
-> 
-> net: stmmac: Add glue layer for Synaptics SL2610 SoC
-> 
-> This commit adds a dwmac glue driver for the DesignWare GMAC controllers
-> in the Synaptics SL2610 SoC. The driver gets a syscon regmap and a
-> per-MAC interface control register offset from the device tree. It uses
-> them to set the PHY interface and to select the master of the shared
-> MDIO bus.
-> 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> > new file mode 100644
-> > index 0000000000000..b2cb47c0d39e4
-> > --- /dev/null
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> 
-> [ ... ]
-> 
-> > +/* Only one MAC can provide the shared external MDIO bus. */
-> > +static unsigned long syna_mdio_claimed;
-> > +
-> > +static void syna_dwmac_release_mdio(void *data)
-> > +{
-> > +	clear_bit(0, &syna_mdio_claimed);
-> > +}
-> > +
-> > +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-> > +{
-> > +	if (!dwmac->plat->mdio_node ||
-> > +	    !of_device_is_available(dwmac->plat->mdio_node))
-> > +		return 0;
-> > +
-> > +	if (test_and_set_bit(0, &syna_mdio_claimed))
-> > +		return dev_err_probe(dwmac->dev, -EINVAL,
-> > +				     "Shared MDIO bus already claimed\n");
-> 
-> [Severity: Medium]
-> Does this guard cover the case where stmmac falls back to the legacy
-> MDIO bus?
-> 
-> devm_stmmac_probe_config_dt() calls stmmac_mdio_setup(). When the MAC
-> node has no mdio child, no phy-handle and no fixed-link, legacy_mdio is
-> set and plat->mdio_bus_data is allocated, but plat->mdio_node stays
-> NULL.
-> 
-> In that case both syna_dwmac_claim_mdio() and syna_dwmac_init() return
-> 0 early. syna_mdio_claimed is never set, and SYNA_MDIO_MASTER_SEL in
-> SYNA_TW_PORT_CTRL is never written. stmmac_mdio_register() only checks
-> plat->mdio_bus_data, though. It calls of_mdiobus_register() with a
-> NULL node, which registers and scans a live bus on that MAC.
-> 
-> Suppose MAC0 takes the legacy path. It scans the shared external MDIO
-> bus without claiming it. When MAC1 later probes with an available mdio
-> child, the claim succeeds and syna_dwmac_init() switches
-> SYNA_MDIO_MASTER_SEL to MAC1 underneath MAC0's registered bus. MAC0's
-> PHY accesses would then go out through the other MAC. If MAC1 takes
-> the legacy path instead, it scans the bus without selecting itself as
-> master at all.
-> 
-> If the legacy auto-probe isn't supported on SL2610, should the driver
-> clear plat->mdio_bus_data when there is no available mdio node? Or
-> should the claim and the master select key off plat->mdio_bus_data,
-> which is the condition stmmac_mdio_register() uses?
-> 
-> [Severity: Low]
-> The commit message only says this adds glue for the SL2610 GMACs. The
-> Kconfig help says "This configures the PHY interface through the system
-> controller." Could the changelog also describe the shared MDIO handling?
-> 
-> The two MACs appear to share one external MDIO bus. syna_dwmac_init()
-> picks the master by writing SYNA_MDIO_MASTER_SEL in SYNA_TW_PORT_CTRL,
-> and the value depends on which RGMIIx_CTRL offset the DT supplied.
-> 
-> syna_mdio_claimed is module-global. If a second MAC instance has an
-> available mdio child node, its whole probe fails here with -EINVAL. That
-> Ethernet port is then lost, not just its MDIO bus.
-> 
-> The syscon offset is only checked against SYNA_RGMII0_CTRL and
-> SYNA_RGMII1_CTRL on the MAC that owns the MDIO bus. On the other MAC,
-> syna_dwmac_set_phy_intf_sel() writes to whatever offset the DT provides,
-> with no check.
-> 
-> These rules decide how board DTs have to be written. Only one MAC may
-> carry an mdio child, and the other has to use a phy-handle into that
-> bus. Would it make sense to state them in the commit message, and to
-> explain there why the cross-instance global state is needed?
-> 
-> > +
-> > +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-> > +}
-> 
-> [ ... ]
-> 
-> > +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-> > +							     "syna,syscon", 1,
-> > +							     &dwmac->rgmii_ctl);
-> > +	if (IS_ERR(dwmac->regmap))
-> > +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-> > +				     "Failed to get syscon regmap\n");
-> 
-> [ ... ]
-> 
-> > +static const struct of_device_id syna_dwmac_match[] = {
-> > +	{ .compatible = "syna,sl2610-dwmac" },
-> > +	{ /* sentinel */ }
-> > +};
-> 
-> [Severity: Low]
-> This adds the "syna,sl2610-dwmac" compatible. syna_dwmac_probe() also
-> requires the "syna,syscon" property: a phandle plus one argument cell,
-> which is used as the RGMIIx_CTRL offset. Is there a devicetree binding
-> for these?
-> 
-> I couldn't find a schema for syna,sl2610-dwmac under
-> Documentation/devicetree/bindings/net/, and snps,dwmac.yaml doesn't list
-> it. The only sl2610 bindings in the tree seem to be syna,sl2610-uart and
-> syna,sl2610-spi.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This seems a false alarm, the binding is the first patch of this series
+Low priority / nit picks for your consideration:
 
-Other issues should have been addressed in v6.
+- [Low] The commit message does not fully describe the race this commit
+  fixes.
 
-> 
-> Without a binding, dtbs_check can't validate board DTs, and checkpatch
-> will warn about an undocumented compatible. Nothing states that the
-> syscon argument cell must be 0xa18 or 0xa3c, as syna_dwmac_init()
-> expects.
-> 
-> Should a binding patch be posted before or alongside this driver?
-> 
-> > +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-> 
-> [ ... ]
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204152836.31432-1-jszhang%40kernel.org
+--
+
+net: phy: move irq_suspended and irq_rerun out of the bitfield
+
+This commit turns irq_suspended and irq_rerun in struct phy_device from
+bitfields into separate bools. phy_interrupt() sets irq_rerun without
+phydev->lock, and a concurrent read-modify-write of the shared bitfield
+word can undo that store. The code change looks correct. The comment
+below is only about the commit message.
+
+> irq_suspended and irq_rerun share a word with link, autoneg_complete
+> and interrupts. phy_interrupt() sets irq_rerun without phydev->lock,
+> while other paths write the word under the lock or without it, so one
+> read-modify-write can undo another. A lost irq_rerun leaves the PHY
+> interrupt disabled after resume.
+
+[Severity: Low]
+Could this description name the writers that actually race with
+phy_interrupt()?
+
+In the base tree, struct phy_device has every adjacent bitfield from
+is_c45 through irq_rerun in one memory location. That includes
+suspended, suspended_by_mdio_bus and wol_enabled.
+
+link and autoneg_complete are unlikely to be written in this window.
+mdio_bus_phy_suspend() has already called phy_stop_machine() by then.
+
+The stores that can overlap with phy_interrupt() are in the suspend path
+itself, after synchronize_irq() has returned and the line is still
+enabled:
+
+drivers/net/phy/phy_device.c:mdio_bus_phy_suspend() {
+    ...
+	if (phy_interrupt_is_valid(phydev)) {
+		phydev->irq_suspended = 1;
+		synchronize_irq(phydev->irq);
+	}
+    ...
+	phydev->suspended_by_mdio_bus = 1;
+
+	return phy_suspend(phydev);
+}
+
+phy_suspend() then writes phydev->wol_enabled and phydev->suspended with
+plain stores, and phydev->lock is not held for either of them.
+
+The race also goes the other way. If the IRQ thread's stale store of
+the word lands after suspended_by_mdio_bus = 1, then
+mdio_bus_phy_resume() takes this path:
+
+	if (!phydev->suspended_by_mdio_bus)
+		goto no_resume;
+
+That skips phy_init_hw() and phy_resume(), so the PHY could stay powered
+down after system resume. This is a different outcome from the lost
+irq_rerun case the message describes.
+
+Whether the whole word or only a byte is rewritten depends on the
+compiler and architecture. arm64 often uses 32-bit container accesses
+for unsigned bitfields.
+
+The patch closes both directions, since irq_suspended and irq_rerun no
+longer share a memory location with the other bits. Would it help
+stable backporters if the message named suspended_by_mdio_bus (and
+suspended/wol_enabled in phy_suspend()) as the concurrent writers, and
+mentioned that the PHY might not be resumed?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092%40iav.lv
