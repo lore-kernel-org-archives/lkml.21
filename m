@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885852;
-	b=sU0N8Qlryk1zJJ1p3w6llN/VTO58RmsQIooIiLIObTedkv89aq14HwBuYWv3e8DYieH/
-	 oc4jc+TbZGnGC+kJ8dUf49vVtUiouUqG9TkJoxjdiVN6Ox82Ch1qjd0tB8KhLRONB0DTK
-	 KImDOR4q7ep+J5j6Tq40aQZoJ0hVn6nH8Z1seiWoKwq2VSdG7NBEnuPwgufYZ8N5ZTBpR
-	 p396WFvfagDL5hYfBlK+umEA5ahOe4u7N7rvj0NUbT4FkeSWyOFoPYCwmNr9KKKcQjFJS
-	 wxRP6yra7ow0+m2bubYz/WzB0EWuCXZFgm5a9dCD+aAuFZv307eYZeCqLY9UuGw4bKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
-	b=RrpcQH/CZv18z9Ve53SKoBx8sJaRWIZvKQP5acuwzriEo65+BN+TcCW4ElNTClcBvFsv
-	 awY+1lybSdiqCILSU8BeLeUWeo3yDbm9rls0DVp441XwNgamYC2cqTJBDlnxDStf22cbF
-	 WYEu2FVXN9ohKKYaJuhkWbM+8ZGHUT5qGtG8dbrJ/HfBp/CQxhTG423H52qYQ5aDc7W6o
-	 r0yw+Z3NT9V0JkiDfhmmYgkFPWTPSHK7xxkADLAHPpoAxYdJvA07Ck4yi3Jlif7o57m39
-	 8OSEoDmliJ3byy/QZt4BzxWu/Vpl8SXw7JlFx71bO0VNztXjLmRqzduG1HIlzfv+ngg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6aQhRW3;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796885877;
+	b=ssaMcO7VYgfrZsWRFy0BoeXxp1zO6mZQ/CSZpIMEB5Wzfbfee+ONaZKG7fTRR0ijz/mK
+	 CZB++20qBqyIdU1UOV7ptA9MUV7hPLbDrGmdH6hhelMn8iqP3KHBwduTBBcUp4FFvmr8E
+	 PVwcOuxXI3PHr2MsBxTuYzSn6wYV+pgeTCLNY86JYTn8JvzYc1bdbrf+xknEIWsYwxqzM
+	 SnaPWXLths7PNsC1MPRNRsmh0pTxroyTd4tu0KlbiKwqYQ/B+1vQFK0m9in2x6GvksNZr
+	 ch0HZodPEDeQo+kwvKPlyN4KUWgqu5ee+olQCQbY49V14Dp/LGkuvodnBCTmzMg5J8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885877;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nmBAEvsQikbNWe1qu+be0yF6/ZiwIf2IDYoZUhtGz5E=;
+	b=iDNAuQbn17ZKChck6yt5CnLxa4QVh8MvGULz55ejcaWKt6R7Rvl507CGlREhzsOjXVK9
+	 7C40o59FYJ5tSvjQvfnW/uWUUdUhTlxrC0RTbfVYGrMBndTQJzHI8EIZWGSDQH0uUmozD
+	 XudBeQTeIpGkUNoa8MjrSrZ9fxvVgHmwTwy6HcG6x1vB5fbBRks1IOKFOsQNy+ffRa4Vi
+	 L9prcd4SOx5eB65ccL4jty7QI4wMu2M40ejOEGLEYsNlPZNdHoiwErKeS3rgyyM6UFmKe
+	 8l6KI9DT6Zm9xQUrJjzUAxBk/Df3Vx4GyY39k3FvxzYE93LEr6X8n16BoqGA4H4HCyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Th/wMNq+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9AF606A31D;
+	Thu, 10 Dec 2026 06:57:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th/wMNq+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796885876;
+	b=CpLpfi+/W56uEiiMAuFYNbHMYnUl60aVfBu3bVy5gAlf7hiZJONkFL68TmqQIlRfLiLR
+	 exEi/i5/JuO068oIeQCiwDqItO5bn5nAP2TUfB9edNib+gKpXDfQ7lnGdp1bcRdYD0ywC
+	 jHl28Flvssbz4TwXFQsdI9OnVsy6WEyet/6XTaCed2AvCkGrC/lrmwk+7wZCErg/g5qwQ
+	 9KgVr4h2CknY+ZExMIpyqEZq+DxRuU6bG4raUE3Am+27Se1hLy8a7Ti0o5kndvdjtByyn
+	 C1xf6sVzzfAiLm8htuVRCFsg6ouHogLiK8WxznNf85ej6sVXw4Ri7L8IxQRSBDcyVdw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796885876;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nmBAEvsQikbNWe1qu+be0yF6/ZiwIf2IDYoZUhtGz5E=;
+	b=nqxmPslcXZtUecHhMDjs5woqM8oXBFs6kwE/w3C516PW8D+E7pTJR/hsWu5jBPcRlAyB
+	 fBAQaJrpZGGW6f7oEiHXzdJLnApHtF/dgld6Ls8qaIh0AFO9wxj6xWD7+HXUK+VHlF7Qf
+	 ALIn8hhCf/4xutV8hbGDaK2D0TygjRL5zp6U71y/i2GKhrpj6QXiJKSYLI+YDMxGV+WPC
+	 yco9ba8FBpbbtcXEqFBnadWXG7HHmeUVnMv2/tqRMMCGCwvj0eNDL2wYrMNnHWvTS6aWH
+	 3TaqnZpVlNDuu5j4uU0MtFcR+YPQsM2n9nTHKk9cHjgNSqzyHJwudcYHkqSRQmFBV6A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A212606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A212606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6aQhRW3
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so1504445b3a.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 22:57:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796885851; x=1797490651; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
-        b=X6aQhRW3dd45gOvzM+CnAbJ3VB1uX7IFZyIVIhy3VTc9LyX8Z7RgJAICc771ibCye+
-         +uzN0CnEGL/OtZR2Noi8gx4dJLujNfzr+WyIjAvEFatHS12jsN4oiv4pHI2qRfX3MdvX
-         Mix3kBdQQDylDCOtqoeg2sX/rTGlbIHLhr+dSpcR6/3NoxFhe/lY0zvp6+e0JYS3+Ope
-         wEePQbXVp7EO4V3owwo2QVso28bUdW4RQ7RfxLl2/zaA1maZ1KvmJcjYx81Po6/K+qY6
-         MvD2U9q3gs0QNkoBMFr+kMYLm6icZcj374a3trJaPEpYV3JaE8/WMxge4MVyZoBbi5+a
-         FZtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796885851; x=1797490651;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
-        b=fwIOINvRJ5VVWVC4yifwbJHvEo57VXgVqpGpcwqq1sk5B/vxavuQgukC9bELRRfXnW
-         SyUE0gPHNQvzkR6Ui/35afFwL76d0XuTtBCE8mmCBr3zD+LZNMI24KRPdgXIQI8GXoFN
-         sExQN8+HHlv45efVcr2lnBuUwbRjcF4ZXIrZYcOaHATN9fA415Lb3SgGYFTbofwf11sE
-         DMnEp6wjnOgHuShAcwp8+4V6hKpwUmemoXXB6r9KVhdcGavEzAMuX5YJndD/LRAY3pPf
-         UuSfVy0JEUIu+gWJ34dsdU7y688PK+YuGGpeshtJoTcecFyYNalDbNK/ADD3XJuCMNl0
-         bqNw==
-X-Forwarded-Encrypted: i=1; AL+hErFuBoCzDQ46m/jFBcrklw3cQWQ7U4A5xvkU8N4901rlybblmdjkrWwucPvxNWj3gkF6si2wIjMyBssozsY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQHxHQtgOhKzAlhbiUCzuocKoZSUwbRKc2egipkcDfeipEgcAw
-	9XEPlY6sEvcnN/xMgxoLRNIDBxg0yOnK7b9zZngLGe+DifEUumLGd2HX
-X-Gm-Gg: AZFdTZeHww+tR8iIXWNplI3sOtCIJ/PRHeR4iv5RYRgcxx/5RbcAic4NWh0l9IcC6jO
-	mzvZzYZZN53MAMTUMxE55H9x8F0f88KwSsKt+YNHtUFQ44xhbMDf6StjQWiaU/yjhfsv77xj+Lj
-	/ldP17nh4x2FawFiWV/bd7aALmFPz6yJVuV40IaewF+kKnI762Eg8qvxs9peVsX22tf9aUSpM2J
-	9iCwKZ4nsnKNpCOzpiKaxMnCaXys6zm8LMPQqfey2/vh/9Vhm7RkoPFYxQyXBmDRPObjQ72Brc7
-	JpoI279y+JESXRCVmCQys2dp6H1jpeunfq0+S1QtJhRQNMr3aKtoZxfqeCkTXI2wDsmM1PzuoEW
-	udCm53i3v7N5R5cK85g/Y5Wf3qg+tBOfZDm3gag5kZbZz+EIvNwcke6fWC+o5plu3atkbVMJIwz
-	RY9aUIZE6LoaMj1Tll0H//38fYUmRjdjp3fh5TU/JWreSG/9q5a6OBh4pQUAlG3CLxqWabqlK2w
-	i4dR02j2h5b7Pjw5GDscMOrnaUKb/Jk+Gr2/fcN3rTihm5g22sAnfU3vkDXsDAHq4KCLju8Cf5y
-	mKCim267v3N2zGYj25IvG2PdvhRGgwUN5mKdAeCzSQv1uFrpJ0ht1w0082Jwffr/6x38d7XaD6d
-	kVmxk
-X-Received: by 2002:a17:90b:4f:b0:3b4:e19:e127 with SMTP id 98e67ed59e1d1-3b86f508961mr6129448a91.63.1796885850797;
-        Wed, 09 Dec 2026 22:57:30 -0800 (PST)
-Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89fa419dasm1136213a91.1.2026.12.09.22.57.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:57:30 -0800 (PST)
-From: Baineng Shou <shoubaineng@gmail.com>
-To: vkoul@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: Eugeniy.Paltsev@synopsys.com,
-	Frank.Li@kernel.org,
-	dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baineng Shou <shoubaineng@gmail.com>
-Subject: [PATCH v4 2/2] dmaengine: dw-axi-dmac: configure memcpy outstanding requests
-Date: Thu, 10 Dec 2026 14:55:13 +0800
-Message-Id: <20261210065513.429109-3-shoubaineng@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210065513.429109-1-shoubaineng@gmail.com>
-References: <20261210065513.429109-1-shoubaineng@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 29F9D1F00936;
+	Thu, 10 Dec 2026 06:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796885876;
+	bh=nmBAEvsQikbNWe1qu+be0yF6/ZiwIf2IDYoZUhtGz5E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Th/wMNq+hc9KomYSbY3C+4G4tO6W1FZS7JdoxEkmHKKC3AITVIgB8Kzt0NSNJ4p9v
+	 iaGpn59jBaoSq5oMqbpw9BKY1F9CPC56NzBE2UpCDqt+Gq2AFVkSFMBHGXtRkmZDxY
+	 FzNRFh+I3Cko27+j+N06Bg3hu9zBLVPiBV2kw9vD5/lVj8cFbZjA/bs6F/N1RFEwV6
+	 A3sMBrbD0ozwsfotgsOUjkiuwFlZjmIXOk/DJpovzEPoI+m4FYJn10xlO5XW8gj1Mi
+	 VEXrboP6r0MT/jfMfgIuNEUFsCKT/5OAvYRKEgve3NgzuxaQ6IaUq28GNHCmnnUGJ1
+	 l9FtP6ugzfM2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AAAAC51E19;
+	Thu, 10 Dec 2026 06:57:55 +0000 (UTC)
+From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
+Date: Thu, 10 Dec 2026 01:57:04 -0500
+Subject: [PATCH 1/2] clk: ti: clkctrl: Fix the out-of-bounds write in the
+ default clkdm name
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,94 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-clk-ti-clkctrl-clkdm-oob-v1-1-3f06e4b26fa0@purdue.edu>
+References: <20261210-clk-ti-clkctrl-clkdm-oob-v1-0-3f06e4b26fa0@purdue.edu>
+In-Reply-To: <20261210-clk-ti-clkctrl-clkdm-oob-v1-0-3f06e4b26fa0@purdue.edu>
+To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Tony Lindgren <tony@atomide.com>
+Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mingjie Shen <shen497@purdue.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796885875; l=2102;
+ i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
+ bh=M5oxxQF/B6dEG4Gc6zOGB/62N1MHixfEdk0L+SNeSY0=;
+ b=aaiLq+W9QVy3/9mJgCnciRVQOgnkr772rugU5ZnoQo6rk8shbuzeGotSYu7GM79sXQyMdGltD
+ DRX11oW9uVPB/ZGlHrMRRujq7zNlBaYA0hX0YgaE1h3Ug1+ZbgLYFgB
+X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
+ pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
+X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
+ auth_id=1790
+X-Original-From: Mingjie Shen <shen497@purdue.edu>
+Reply-To: shen497@purdue.edu
+Content-Transfer-Encoding: 7bit
 
-Add AXI_DMA_FLAG_HAS_OSR_LMT for the snps,axi-dma-2.03a compatible and,
-when set, raise the memory-to-memory outstanding request limit from the
-reset default of one to eight - the measured optimum on the X5 DSP DMA.
-Older compatibles keep the reset value.
+From: Mingjie Shen <shen497@purdue.edu>
 
-X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
-  outstanding=1: 1175.693 MB/s
-  outstanding=8: 2960.436 MB/s (+151.8%)
+A clkctrl node with neither clock-output-names nor a ti,clkctrl-<name>
+compatible gets its clkdm name from its node name.
+_ti_omap4_clkctrl_setup() replaces the clkctrl suffix of the node name
+with clkdm:
 
-Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
+	provider->clkdm_name[strlen(provider->clkdm_name) - 7] = 0;
+	...
+	strcat(provider->clkdm_name, "clkdm");
+
+It does not check that the node name ends with clkctrl. For a node name
+shorter than 7 characters, strlen() - 7 wraps around, and the zero byte
+is written before the clkdm_name array. strcat() then writes past its
+end.
+
+The dm814x and dm816x clkctrl nodes are named clk and have taken this
+path since commit 255584b13834 ("clk: ti: Stop using legacy clkctrl
+names for omap4 and 5") stopped setting TI_CLK_CLKCTRL_COMPAT for them.
+For each of them, the zero lands 4 bytes before the 4-byte buffer, and
+strcat() writes 5 bytes past its end. The resulting clkdm name clkclkdm
+matches no clockdomain, so their clocks get no clockdomain.
+
+Give a node whose name does not end with clkctrl no clkdm name.
+omap2_init_clk_clkdm() skips the clocks without one, so the clocks of
+the dm814x and dm816x nodes named clk still get no clockdomain.
+
+Fixes: 255584b13834 ("clk: ti: Stop using legacy clkctrl names for omap4 and 5")
+Signed-off-by: Mingjie Shen <shen497@purdue.edu>
 ---
- drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 13 +++++++++++++
- drivers/dma/dw-axi-dmac/dw-axi-dmac.h          |  8 ++++++++
- 2 files changed, 21 insertions(+)
+ drivers/clk/ti/clkctrl.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-index 940b196b69d1..37e574cb2cd3 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-@@ -52,6 +52,7 @@
- #define AXI_DMA_FLAG_HAS_RESETS		BIT(1)
- #define AXI_DMA_FLAG_USE_CFG2		BIT(2)
- #define AXI_DMA_FLAG_ARG0_AS_CHAN	BIT(3)
-+#define AXI_DMA_FLAG_HAS_OSR_LMT	BIT(4)
+diff --git a/drivers/clk/ti/clkctrl.c b/drivers/clk/ti/clkctrl.c
+index f779906cc8ef..2e4ff9f32803 100644
+--- a/drivers/clk/ti/clkctrl.c
++++ b/drivers/clk/ti/clkctrl.c
+@@ -622,8 +622,15 @@ static void __init _ti_omap4_clkctrl_setup(struct device_node *node)
  
- static inline void
- axi_dma_iowrite32(struct axi_dma_chip *chip, u32 reg, u32 val)
-@@ -122,6 +123,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
- 			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
- 			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
+ 		/*
+ 		 * Create default clkdm name, replace _clkctrl from end of
+-		 * node name with _clkdm
++		 * node name with _clkdm. Without the _clkctrl suffix, there
++		 * is no clkdm name.
+ 		 */
++		if (!strends(provider->clkdm_name, "clkctrl")) {
++			kfree(provider->clkdm_name);
++			provider->clkdm_name = NULL;
++			goto clkdm_found;
++		}
++
+ 		provider->clkdm_name[strlen(provider->clkdm_name) - 7] = 0;
  	}
-+	if (chan->direction == DMA_MEM_TO_MEM) {
-+		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
-+
-+		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
-+			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
-+	}
- 	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
- 	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
- }
-@@ -1518,6 +1525,9 @@ static int dw_probe(struct platform_device *pdev)
  
- 	chip->dw->hdata->use_cfg2 = !!(flags & AXI_DMA_FLAG_USE_CFG2);
- 
-+	if (flags & AXI_DMA_FLAG_HAS_OSR_LMT)
-+		chip->dw->hdata->axi_rw_osr_lmt = DW_AXI_DMAC_MEMCPY_OSR;
-+
- 	chip->clks[0].id = "core-clk";
- 	chip->clks[1].id = "cfgr-clk";
- 	ret = devm_clk_bulk_get(chip->dev, ARRAY_SIZE(chip->clks), chip->clks);
-@@ -1670,6 +1680,9 @@ static const struct dev_pm_ops dw_axi_dma_pm_ops = {
- static const struct of_device_id dw_dma_of_id_table[] = {
- 	{
- 		.compatible = "snps,axi-dma-1.01a"
-+	}, {
-+		.compatible = "snps,axi-dma-2.03a",
-+		.data = (void *)AXI_DMA_FLAG_HAS_OSR_LMT,
- 	}, {
- 		.compatible = "intel,kmb-axi-dma",
- 		.data = (void *)AXI_DMA_FLAG_HAS_APB_REGS,
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-index d8dd07efe60f..f23561b99af6 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-@@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
- 	u32	priority[DMAC_MAX_CHANNELS];
- 	/* maximum supported axi burst length */
- 	u32	axi_rw_burst_len;
-+	/* memcpy outstanding request limit, encoded as count minus one */
-+	u32	axi_rw_osr_lmt;
- 	/* Register map for DMAX_NUM_CHANNELS <= 8 */
- 	bool	reg_map_8_channels;
- 	bool	restrict_axi_burst_len;
-@@ -287,6 +289,12 @@ enum {
- 	DWAXIDMAC_HS_SEL_SW
- };
- 
-+/* CH_CFG SRC/DST_OSR_LMT fields: outstanding requests = field value + 1 */
-+#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
-+#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
-+/* Memcpy outstanding requests, encoded as count minus one */
-+#define DW_AXI_DMAC_MEMCPY_OSR		7
-+
- #define CH_CFG_H_TT_FC			GENMASK(2, 0)
- enum {
- 	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
+
 -- 
-2.34.1
+2.56.0
+
 
