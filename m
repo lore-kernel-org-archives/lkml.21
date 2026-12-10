@@ -1,49 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883277;
-	b=xX7OmWWobyHiKNaQ3Fa+wRVRvT0jpAqDI8wjWeFbt7eMQy8AcvsbY/6TY79n9fMOz84z
-	 wd0EotVdj/yWvdgii5Gc132wmpNXPpBM9h+ltD0A6bEy79GWlp0vHbt60Pw9n4uO26yrl
-	 bzVp+lqD6qhJquYLI+/pHslQRSVUiMdn8YquxOyFo5HU4HmIXIiJtxDt5sQlR7UrFOZef
-	 MI2+ykd71gNbPkATuEaN8lqj5UalT9UUNovBsQKL+GZMqk8GjoUbm0a4/6t2p/oSGYMI3
-	 Nq4pKCMlbIiA4DcDwG41YVOxpkMO4Gqa6vf+YW/yXZ3dL7W9NyXyX/7iZUCACEPzXcw==
+	t=1796883280;
+	b=Mr1iFiw58Cl5EwNMpNbJJBEwPDskP/gvze3oNDC2h/mEf/6cHGCAJ4X/Nvn8WagyXVcI
+	 iBNWSgFqdAzZO/HbnrV6uweqis5ZphcaY3Gu0lxtq3zWctKAdIkVPCi2GCmXo0RzUKgNR
+	 5cXpIJ+FRfXFMEmuEgiMaH0wZZjNrc/Bbmc5cgeRZOziuD4dxNNnziDLuQojWFm5LNyH5
+	 nyolu/f3MA8m+S/PqKa016V78AlLSalw+JEGax4UJB+mjS5eK6iv+hKFE3lEoFpgRhGaP
+	 SrU3ClMus8/bP+ZBekqS47T5YFFt/TPB1gH1Ezh43zPNO+SyM4heFpErhu3uHgqMrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883277;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:Cc:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7QHoDQ+qTPAxhl1G4q60HqdsoEuu4jswUi5x+EB/Zr8=;
-	b=gJ0CVlFdTNgtcBdmbLlsSSWVAL3+q2nylLonNLdHvYy+fDC1vpNnpFumwgnUn6YVCNBT
-	 cDEK4Kl3UE71iIhZBKiKKzO6ZXVHowA94483bLaRGBEM7oLIFZho/1+bD0drKi5uYF+KD
-	 JyH1V8tcZR+OGJQZVS8YmDkdIyHZ+pKnX65GUlnxCr72UwPTsXPQubvxdKBkoXzI1oE9o
-	 +lyd6qDNTpNdiBNUSzWYhoI6ks6pmaBjYjT3A4LwrzLbe40ccUppthNQRBNnIGRCbCBI7
-	 2l4WcN9ytX20rnErpOS8215htJxK8lNRixwYXGKm2SG+DFES+AX35jT22XSNtY13WAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883280;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=QqxNVmA1ikk6QRDMjN9XwHV5hsVWBlTAAYCUQVxtr3g=;
+	b=rO5tZxHvfxqs+ebDTUmIvWxCvNGJ6ebF7Udsgv7fphaj3YoQ8iXpkhuwk8TiKcGdODGr
+	 gqn+iz+w8r1LcJ18A50/Y2eeneZjGIlWuih0rHMUKujIVey2ecCdx4TyqQJJ+z2FBeA6J
+	 nQMBxZ8C+pBZBGoSAK2RSEG42AGNWnPVQ92GCz23paVlUiFrKThEI3zvPWThzUocTFRMn
+	 Gg+15Ed9CL8RI0mx5HmMuC2qmW0eMxwa6weDI4r2OAvY4EkEAAC8wrYtHWpfddXABOjZQ
+	 5yIattKexnlwXJ+l2+K/KEARkLVOx65DMl2iYTp7o5geksTzntft216piBsw8A0KkcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IASQsuFY;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nP1hudjo;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78561606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78561606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83063606A32F;
+	Thu, 10 Dec 2026 06:14:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83063606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IASQsuFY
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796883273; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=7QHoDQ+qTPAxhl1G4q60HqdsoEuu4jswUi5x+EB/Zr8=;
-	b=IASQsuFYcQ2XCEBfKMTpgovSUloZ/Fu+ibtFbkPhRe5XbsqFtLDJ5w5vaKayDtxO235j1hFdVESpL6Cq8zQmLwX8nhZveBYYdHdq5fNwl1RJynmhgqsOsA5PGtIwu/x/b8cLLDiNZ3ybEjeYEOIDJ7hSEAKlxHpJkmefkZ3lKG0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGvhaml_1796883272;
-Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGvhaml_1796883272 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 14:14:32 +0800
-Message-ID: <cdf7d8d8-5e3e-46a2-85f5-7a763b8cffb5@linux.alibaba.com>
-Date: Thu, 10 Dec 2026 14:14:31 +0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nP1hudjo
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA61unn073185;
+	Thu, 10 Dec 2026 06:14:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=QqxNVm
+	A1ikk6QRDMjN9XwHV5hsVWBlTAAYCUQVxtr3g=; b=nP1hudjojpwRHt07g+r9ii
+	pgpE0lXyGNdc1sFZ4N6QCC8rbG2jFxJIbVGN+L9Q9NnmGPEuN5wP5xbjMkqwbjQg
+	bQYeMJ7sq6Hmz58Od2Fiwf0vxF0nWdfx9bBLAghOMWeR0cUUx7kvaf4JbQAi4iMa
+	aGuTm1qLp1XjFH9e2mPCi25ZPX7xnms98fa6tolRGsd/doJpSmJ/69567cI2br2V
+	3JdExonfXwyViDg1BvrkTl+W0Qi5FfMk3oGDDX3Tyr1Y4st0ryFq+8gAKV1po8Ot
+	Toz7AE1a/GpZXwKF9z7ujOpeauQcrjALMEPOQj14tTcM15gtbFX1Rf3oYnIt/LrQ
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43fw0m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 06:14:31 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA1lhof1674509;
+	Thu, 10 Dec 2026 06:14:30 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjr6k4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 06:14:30 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA6ERik28312106
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 06:14:27 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5F72158065;
+	Thu, 10 Dec 2026 06:14:27 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 92B7258062;
+	Thu, 10 Dec 2026 06:14:20 +0000 (GMT)
+Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 06:14:20 +0000 (GMT)
+Message-ID: <076d9b16-48b7-472c-9f2e-8f86b2c59f11@linux.ibm.com>
+Date: Thu, 10 Dec 2026 11:44:19 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,203 +86,312 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ocfs2: validate the extent list of a refcount tree
- root
-To: Mar Dominguez <mar@talkjune.com>
-References: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
-Cc: Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Jiasheng Jiang <jiashengjiangcool@gmail.com>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
+Subject: Re: [PATCH net v4 6/8] net/smc: update the urgent state under the
+ socket spinlock
+To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
+        Willem de Bruijn <willemb@google.com>,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
+        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
+        Wen Gu <guwen@linux.alibaba.com>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
+        Wenjia Zhang <wenjia@linux.ibm.com>,
+        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
+ <20261206-b4-disp-7aa83bc6-v4-6-90de285008a0@proton.me>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-6-90de285008a0@proton.me>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMyBTYWx0ZWRfXyR4yCoFW/Rh5
+ bxpzozoMFZaRkISFuNo/7N4GcUPsZ6v6f/CX7VQZVtT3wzoMLYaR1Cj7NbUPSRxdQ7HNW5SSNN4
+ 5a4UIa33zUYIixb/tohNlE1YfUzU/7qg92tYEqv0mAMf7IHkFkGAsCbtZHaYFHxM9DASv9VOlTz
+ 3eFJmnfq2dC6S4hVh+IPGbYFTvQUq1l/EH0Jjncd3Yt4h8DpZYnlphiDCPDnFZYAhg0NvnPZ9iR
+ LZnNTVZz6kq8Knpjelq4ZW5qAhhevNVbDrs4Aex5swt+Etu+YPjmeLvhRBG6mN83j+Ft0OqCHrA
+ Ad5s9eBZ3EJ7ss4vdKPqK1iTlyS9Z9UP2VWrrfwwaxQ6Ir8M4KdCTgzUBH1spM1aEkFHiXKW9bZ
+ F2rC75RUSgvt6vsMmoHnzq6ah5w4lohHA6ddzfqokQPYzNUYcUbMOrwGVHrKup4FioERtfGIjpy
+ yFuYjza/NpOE9aovZyA==
+X-Proofpoint-GUID: AsU79lGFImdgWlgDV3uJMW4vlmThXgz_
+X-Proofpoint-ORIG-GUID: 2pS0otD008Zi9Fbf7VItzEx3Gu7lt_NL
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1a4347 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=-KENhO965nGMJh9WI8QA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMyBTYWx0ZWRfX7SCUVQPsTS4v
+ /7HMzJSXCWLqj2Xo0u1mEF3A+gGhNC+u/cHsehoj88CV0t0OyLsrRnbJTgW5jeX9vNMJDpUMA2r
+ ShQDQK3E22h0W0ZbTqShO05Qbs1qtpA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100023
 
 
 
-On 12/8/26 3:47 PM, Mar Dominguez wrote:
-> ocfs2_validate_refcount_block() checks rf_records of a refcount leaf
-> but skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
-> rf_list is checked by ocfs2_validate_extent_block().  It is not: that
-> validator only runs on the extent blocks below the root, so l_count and
-> l_next_free_rec of the root list are used as read from disk.
+On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
 > 
-> ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from
-> l_next_free_rec - 1 and __ocfs2_find_path() walks it up to
-> l_next_free_rec, so a copy-on-write write or a reflink on a refcount
-> tree whose root says l_next_free_rec = 0xffff indexes up to 1 MiB past
-> the 4 KiB block, and an oversized l_count lets the extent tree code
-> insert records past it.  With l_next_free_rec = 0, rec stays NULL in
-> ocfs2_get_refcount_rec() and is dereferenced.
+> smc_cdc_msg_recv_action() sets a new urgent mark, byte and state under
+> the socket spinlock, even while a reader owns the socket. The reader
+> tests and changes urg_state under the socket lock only. In
+> smc_rx_recv_urg(), a second urgent byte that arrives after the state was
+> set to SMC_URG_READ is returned in place of the first, and the next
+> recv(MSG_OOB) returns it again. In smc_rx_update_consumer(), a mark set
+> after the test is overwritten with SMC_URG_READ: its byte is neither
+> returned nor skipped, and the sender, which waits for its urgent data
+> to be consumed, stalls.
 > 
-> ocfs2_get_refcount_rec() also passes the leaf a root record points to
-> straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
-> OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by
-> commit 4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount
-> block validator") are skipped for it, and rl_used is used unchecked.
+> Take the socket spinlock around both test-and-set sequences.
+> smc_rx_update_consumer() takes it only after a test without the lock
+> finds a mark or a pending skip, so a read with no urgent data is
+> unchanged. The lines in smc_rx_recv_urg() after its SMC_URG_VALID block
+> could only be reached through this race; drop them.
 > 
-> Check l_count and l_next_free_rec of a tree root when the block is
-> read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
-> created and never changes.  A root never has zero records on disk:
-> ocfs2_remove_refcount_extent() turns it back into a leaf in the same
-> transaction that removes its last record.  In ocfs2_get_refcount_rec(),
-> also fail if rec is NULL (which an empty leaf extent block of a deeper
-> tree can still cause, without rejecting valid lookups below the leftmost
-> leaf's e_cpos), and if the leaf is itself a tree block.
+> SIOCATMARK copies urg_curs and then tests urg_state: take the spinlock
+> there as well, so that a mark set between the two is not paired with
+> the old cursor.
 > 
-> Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
-> January [1] without a reproducer; the images below are one.  Andrew
-> pointed at the root list gap in Sashiko's review of the rl_used patch [2].
+> The first test in smc_rx_update_consumer() stays without the lock.
+> Mark it, and the other reads of urg_state outside the spinlock, with
+> READ_ONCE(); the writes that can race with them use WRITE_ONCE().
 > 
-> Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
-> UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
-> - root l_next_free_rec = 0xffff, copy-on-write of a reflinked cluster:
->     UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
->     index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
-> - root l_next_free_rec = 0, same write:
->     KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
->     RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
-> - a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
->     UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
->     index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
->     kernel BUG at fs/ocfs2/refcounttree.c:3278!
-> 
-> With this patch, the same images are rejected when the refcount block
-> is read, the write fails with -EROFS, and nothing is reported.  An
-> unmodified tree root with two leaf blocks still works, including
-> emptying the leftmost leaf and then reflinking a cluster below the
-> remaining leaf's e_cpos.
-> 
-> Found and written with an LLM coding assistant.
-> 
-> Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengjiangcool@gmail.com/ [1]
-> Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262138902@linux-foundation.org/ [2]
-> Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the tree.")
+> Fixes: de8474eb9d50 ("net/smc: urgent data support")
+> Closes: https://lore.kernel.org/all/sashiko-outbox-215220@kernel.org/
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Mar Dominguez <mar@talkjune.com>
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 > ---
-> Changes in v2:
-> - Check !rec instead of !found in ocfs2_get_refcount_rec(): when the
->   leftmost leaf of a multi-leaf tree empties via
->   ocfs2_remove_refcount_extent(), l_recs[0].e_cpos is non-zero and a
->   later reflink below it validly leaves found == 0 with
->   rec == &el->l_recs[0] so ocfs2_adjust_refcount_rec() can lower the
->   leaf's rf_cpos.  Thanks to Sashiko AI review for catching this.
-> - Verified with a regression test that empties the leftmost leaf of a
->   2-leaf tree and reflinks a cluster below the remaining leaf's e_cpos
->   (failed with -EROFS on v1, succeeds on v2), plus re-ran the crafted
->   image tests.
+>  net/smc/af_smc.c  |  10 ++++-
+>  net/smc/smc_cdc.c |   4 +-
+>  net/smc/smc_rx.c  | 111 +++++++++++++++++++++++++++++++++---------------------
+>  3 files changed, 79 insertions(+), 46 deletions(-)
 > 
-> Not in this patch: the extent list in an xattr value root (inode, xattr
-> block or bucket) has the same two unchecked fields; a getxattr() reads
-> past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
-> checks for it in April [3], which no longer apply after this year's xattr
-> validators.  I have a version that checks it when the block is read,
-> tested the same way, if that is wanted.  The crafted images are
-> available privately on request.
-> 
-> [3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@gmail.com/
-> 
->  fs/ocfs2/refcounttree.c | 50 ++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 47 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-> index 4f13b5a6fa..717dbfb6c0 100644
-> --- a/fs/ocfs2/refcounttree.c
-> +++ b/fs/ocfs2/refcounttree.c
-> @@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super_block *sb,
->  	/*
->  	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
->  	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
-> -	 * in that case the same union bytes hold an extent list (rf_list)
-> -	 * instead, which is validated by ocfs2_validate_extent_block().
-> +	 * in that case the same union bytes hold the root extent list
-> +	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
-> +	 * the extent blocks below the root, so check rf_list here.
->  	 */
-> -	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
-> +	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-> +		if (le16_to_cpu(rb->rf_list.l_count) !=
-> +		    ocfs2_extent_recs_per_rb(sb)) {
-> +			rc = ocfs2_error(sb,
-> +					 "Refcount block #%llu has an invalid l_count of %u\n",
-> +					 (unsigned long long)bh->b_blocknr,
-> +					 le16_to_cpu(rb->rf_list.l_count));
-> +			goto out;
-> +		}
-> +
-> +		if (!rb->rf_list.l_next_free_rec ||
-> +		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
-> +		    le16_to_cpu(rb->rf_list.l_count)) {
-> +			rc = ocfs2_error(sb,
-> +					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count %u)\n",
-> +					 (unsigned long long)bh->b_blocknr,
-> +					 le16_to_cpu(rb->rf_list.l_next_free_rec),
-> +					 le16_to_cpu(rb->rf_list.l_count));
-> +			goto out;
-
-Seems we'd better also reject l_tree_depth >= OCFS2_MAX_PATH_DEPTH here.
-Otherwise in refcount write path:
-et_root_el = &rb->rf_list
-  ocfs2_new_path_from_et
-    ocfs2_new_path
-
-It hits BUG_ON(le16_to_cpu(root_el->l_tree_depth) >= OCFS2_MAX_PATH_DEPTH)
-before __ocfs2_find_path's graceful ocfs2_error() depth check.
-
-Thanks,
-Joseph
-
-> +		}
-> +	} else {
->  		if (le16_to_cpu(rb->rf_records.rl_count) !=
->  		    ocfs2_refcount_recs_per_rb(sb)) {
->  			rc = ocfs2_error(sb,
-> @@ -1126,6 +1147,7 @@ static int ocfs2_get_refcount_rec(struct ocfs2_caching_info *ci,
->  	struct super_block *sb = ocfs2_metadata_cache_get_super(ci);
->  	struct ocfs2_refcount_block *rb =
->  			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
-> +	struct ocfs2_refcount_block *leaf_rb;
->  
->  	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
->  		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
-> @@ -1167,6 +1189,13 @@ static int ocfs2_get_refcount_rec(struct ocfs2_caching_info *ci,
+> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+> index 3877a3a4cbae..2c4824c6f245 100644
+> --- a/net/smc/af_smc.c
+> +++ b/net/smc/af_smc.c
+> @@ -2946,7 +2946,7 @@ __poll_t smc_poll(struct file *file, struct socket *sock,
+>  				mask |= EPOLLIN | EPOLLRDNORM | EPOLLRDHUP;
+>  			if (sk->sk_state == SMC_APPCLOSEWAIT1)
+>  				mask |= EPOLLIN;
+> -			if (smc->conn.urg_state == SMC_URG_VALID)
+> +			if (READ_ONCE(smc->conn.urg_state) == SMC_URG_VALID)
+>  				mask |= EPOLLPRI;
 >  		}
 >  	}
+> @@ -3275,12 +3275,20 @@ int smc_ioctl(struct socket *sock, unsigned int cmd,
+>  		    smc->sk.sk_state == SMC_CLOSED) {
+>  			answ = 0;
+>  		} else {
+> +			/* smc_cdc_msg_recv_action() sets a new mark under
+> +			 * the socket spinlock, even while we own the socket:
+> +			 * read the mark together with its state.
+> +			 */
+> +			local_bh_disable();
+> +			bh_lock_sock(&smc->sk);
+>  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+>  			smc_curs_copy(&urg, &conn->urg_curs, conn);
+>  			answ = (conn->urg_state == SMC_URG_VALID ||
+>  				conn->urg_rx_skip_pend) &&
+>  			       smc_curs_sdiff(conn->rmb_desc->len,
+>  					      &cons, &urg) == 1;
+> +			bh_unlock_sock(&smc->sk);
+> +			local_bh_enable();
+>  		}
+>  		break;
+>  	default:
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 91e1636021b7..6eccb5c879c3 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -302,7 +302,7 @@ static void smc_cdc_handle_urg_data_arrival(struct smc_sock *smc,
 >  
-> +	if (!rec) {
-> +		ret = ocfs2_error(sb,
-> +				  "refcount tree %llu has an empty extent list\n",
-> +				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
-> +		goto out;
-> +	}
-> +
->  	if (found) {
->  		ret = ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
->  						  eb, el, i, &cpos_end);
-> @@ -1186,6 +1215,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_caching_info *ci,
->  		goto out;
+>  	/* new data included urgent business */
+>  	smc_curs_copy(&conn->urg_curs, &conn->local_rx_ctrl.prod, conn);
+> -	conn->urg_state = SMC_URG_VALID;
+> +	WRITE_ONCE(conn->urg_state, SMC_URG_VALID);
+>  	if (!sock_flag(&smc->sk, SOCK_URGINLINE))
+>  		/* we'll skip the urgent byte, so don't account for it */
+>  		(*diff_prod)--;
+> @@ -397,7 +397,7 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+>  		if (conn->local_rx_ctrl.prod_flags.write_blocked)
+>  			smc->sk.sk_data_ready(&smc->sk);
+>  		if (conn->local_rx_ctrl.prod_flags.urg_data_pending)
+> -			conn->urg_state = SMC_URG_NOTYET;
+> +			WRITE_ONCE(conn->urg_state, SMC_URG_NOTYET);
 >  	}
 >  
-> +	/*
-> +	 * ocfs2_validate_refcount_block() only checks rf_records of
-> +	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
-> +	 * carry it.
+>  	/* trigger sndbuf consumer: RDMA write into peer RMBE and CDC */
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index 564b976426ca..fd58d4cb6594 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+> @@ -67,26 +67,41 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
+>  
+>  	smc_curs_add(conn->rmb_desc->len, &cons, len);
+>  
+> -	/* did we process urgent data? */
+> -	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
+> -		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> -				      &conn->urg_curs);
+> -		if (sock_flag(sk, SOCK_URGINLINE)) {
+> -			if (diff == 0) {
+> -				force = true;
+> -				rc = 1;
+> -				conn->urg_state = SMC_URG_READ;
+> +	/* did we process urgent data? smc_cdc_msg_recv_action() sets a new
+> +	 * mark under the socket spinlock, even while we own the socket:
+> +	 * test again under the spinlock. A mark set after the first test is
+> +	 * left to the next call, like one set after the unlock.
 > +	 */
-> +	leaf_rb = (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
-> +	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-> +		ret = ocfs2_error(sb,
-> +				  "refcount tree %llu has a tree block %llu as a leaf\n",
-> +				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
-> +				  (unsigned long long)ref_leaf_bh->b_blocknr);
-> +		brelse(ref_leaf_bh);
-> +		goto out;
+> +	if (READ_ONCE(conn->urg_state) == SMC_URG_VALID ||
+> +	    conn->urg_rx_skip_pend) {
+> +		local_bh_disable();
+> +		bh_lock_sock(sk);
+> +		if (conn->urg_state == SMC_URG_VALID ||
+> +		    conn->urg_rx_skip_pend) {
+> +			diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +					      &conn->urg_curs);
+> +			if (sock_flag(sk, SOCK_URGINLINE)) {
+> +				if (diff == 0) {
+> +					force = true;
+> +					rc = 1;
+> +					WRITE_ONCE(conn->urg_state,
+> +						   SMC_URG_READ);
+> +				}
+> +			} else {
+> +				if (diff == 1) {
+> +					/* skip urgent byte */
+> +					force = true;
+> +					smc_curs_add(conn->rmb_desc->len,
+> +						     &cons, 1);
+> +					conn->urg_rx_skip_pend = false;
+> +				} else if (diff < -1)
+> +					/* we read past urgent byte */
+> +					WRITE_ONCE(conn->urg_state,
+> +						   SMC_URG_READ);
+>  			}
+> -		} else {
+> -			if (diff == 1) {
+> -				/* skip urgent byte */
+> -				force = true;
+> -				smc_curs_add(conn->rmb_desc->len, &cons, 1);
+> -				conn->urg_rx_skip_pend = false;
+> -			} else if (diff < -1)
+> -				/* we read past urgent byte */
+> -				conn->urg_state = SMC_URG_READ;
+>  		}
+> +		bh_unlock_sock(sk);
+> +		local_bh_enable();
+>  	}
+>  
+>  	smc_curs_copy(&conn->local_tx_ctrl.cons, &cons, conn);
+> @@ -314,42 +329,52 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
+>  	struct smc_connection *conn = &smc->conn;
+>  	union smc_host_cursor cons;
+>  	struct sock *sk = &smc->sk;
+> +	bool valid;
+> +	char byte;
+>  	int rc = 0;
+>  
+> -	if (sock_flag(sk, SOCK_URGINLINE) ||
+> -	    !(conn->urg_state == SMC_URG_VALID) ||
+> -	    conn->urg_state == SMC_URG_READ)
+> +	if (sock_flag(sk, SOCK_URGINLINE))
+>  		return -EINVAL;
+>  
+> -	SMC_STAT_INC(smc, urg_data_cnt);
+> -	if (conn->urg_state == SMC_URG_VALID) {
+> -		if (!(flags & MSG_PEEK))
+> -			smc->conn.urg_state = SMC_URG_READ;
+> -		msg->msg_flags |= MSG_OOB;
+> +	/* smc_cdc_msg_recv_action() sets a new mark and byte under the
+> +	 * socket spinlock, even while we own the socket: take the byte
+> +	 * together with the state it belongs to.
+> +	 */
+> +	local_bh_disable();
+> +	bh_lock_sock(sk);
+> +	valid = conn->urg_state == SMC_URG_VALID;
+> +	if (valid) {
+> +		byte = conn->urg_rx_byte;
+>  		if (len > 0) {
+> -			if (!(flags & MSG_TRUNC))
+> -				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
+> -			len = 1;
+>  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+>  			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+>  					   &conn->urg_curs) > 1)
+>  				conn->urg_rx_skip_pend = true;
+> -			/* Urgent Byte was already accounted for, but trigger
+> -			 * skipping the urgent byte in non-inline case
+> -			 */
+> -			if (!(flags & MSG_PEEK))
+> -				smc_rx_update_consumer(smc, cons, 0);
+> -		} else {
+> -			msg->msg_flags |= MSG_TRUNC;
+>  		}
+> -
+> -		return rc ? -EFAULT : len;
+> +		if (!(flags & MSG_PEEK))
+> +			WRITE_ONCE(conn->urg_state, SMC_URG_READ);
+>  	}
+> +	bh_unlock_sock(sk);
+> +	local_bh_enable();
+> +	if (!valid)
+> +		return -EINVAL;
+>  
+> -	if (sk->sk_state == SMC_CLOSED || sk->sk_shutdown & RCV_SHUTDOWN)
+> -		return 0;
+> +	SMC_STAT_INC(smc, urg_data_cnt);
+> +	msg->msg_flags |= MSG_OOB;
+> +	if (len > 0) {
+> +		if (!(flags & MSG_TRUNC))
+> +			rc = memcpy_to_msg(msg, &byte, 1);
+> +		len = 1;
+> +		/* Urgent Byte was already accounted for, but trigger
+> +		 * skipping the urgent byte in non-inline case
+> +		 */
+> +		if (!(flags & MSG_PEEK))
+> +			smc_rx_update_consumer(smc, cons, 0);
+> +	} else {
+> +		msg->msg_flags |= MSG_TRUNC;
 > +	}
-> +
->  	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
->  				      ret_rec, index);
->  	*ret_bh = ref_leaf_bh;
+>  
+> -	return -EAGAIN;
+> +	return rc ? -EFAULT : len;
+>  }
+>  
+>  static bool smc_rx_recvmsg_data_available(struct smc_sock *smc, size_t peeked)
+> @@ -358,7 +383,7 @@ static bool smc_rx_recvmsg_data_available(struct smc_sock *smc, size_t peeked)
+>  
+>  	if (smc_rx_data_available(conn, peeked))
+>  		return true;
+> -	else if (conn->urg_state == SMC_URG_VALID)
+> +	else if (READ_ONCE(conn->urg_state) == SMC_URG_VALID)
+>  		/* we received a single urgent Byte - skip */
+>  		smc_rx_update_cons(smc, 0);
+>  	return false;
+> @@ -496,7 +521,7 @@ int smc_rx_recvmsg(struct smc_sock *smc, struct msghdr *msg,
+>  		/* subsequent splice() calls pick up where previous left */
+>  		if (splbytes)
+>  			smc_curs_add(conn->rmb_desc->len, &cons, splbytes);
+> -		if (conn->urg_state == SMC_URG_VALID &&
+> +		if (READ_ONCE(conn->urg_state) == SMC_URG_VALID &&
+>  		    sock_flag(&smc->sk, SOCK_URGINLINE) &&
+>  		    readable > 1)
+>  			readable--;	/* always stop at urgent Byte */
 > 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
