@@ -1,76 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864440;
-	b=Q61pGGUQfgfeXBUNQkKxwmtwik7psgbBKVTqXpCf8Il1b92MJVWSYZYKgOkLrzNanUNA
-	 dIh03stTtgLCg+IdQEhgexS3MEQpkMKtIrxvQHZwgTsVHdrk5cJAu22chRVK45n+L9lhQ
-	 +Qv1yfYpsfYTs4CM93KZlIAog9kuSNDmd/J5Fftj716nWCcRZ3ZspXDUSiK+4bgXQ3qwt
-	 tMZtJrT65ZmMoUVGcwkPsgMkwY3efq/nORRiAz29yehO5HGMc8wDj6UGw3C2+5AQLGNc4
-	 gIiycgPurQZ1YO+iVyhgDybK4loLWFxxOCVMpMJkFW/F1vIwPMSR3gihrjC0rUHfNoQ==
+	t=1796864491;
+	b=HVY2YX4rA4tXkx1ix88UzokjawzUiiknzi+acqqLYQ+OjM80RwHFHftjmXNwGVAX2cb4
+	 P3oFgMeZjY7DgsufW1TyG06Z0JITySSHD/PxoND2ZyHxrXhXF+KeJCSasbw56AmYhg2rB
+	 ZFBTc3T48jLbq+ERg8Hoqby61GZdh8Y6kRX0b84Dv6RofiN8oqdNs/VB8H7CmPfeAC8dn
+	 GdHJCmIDxT51DWDqwbl1gd+FijdxBGyBR/elCyKI4LJ1Ih4Xioy6FfyjkmGwv6mmZnZXW
+	 X04WKnfIIwQHNtusEzIsBdqc++l/+vkZ1yoXQ3dHyr50Eh5Ehx1BBzz0+tx2M5q6esQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864440;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Rr8pMY1QHmrpJMRgQTZsnMh2brbipiYXsLAPt0DwBrM=;
-	b=Bn4wmDWqpd82CN3LLUYyrBPQu0Sj6q0rqENKDuS2yv6jfJKeQWFAv1mwalFj04Ayse0u
-	 lUcKh8n9MhRB0u01ew8Gz15Vtbf5XLIF47glDw90983FB/keievrdk8BK9ar+V3hIsUkt
-	 2YK3w1KxqQGAxbrV/29+Lh2hTrVOPkAzVc0CWsvdOy2fNzqUt451cMR1mM83oIENnnM77
-	 LzzjEgx/pEryBq9UATQyRUxmVaPvGG0t0sqiaPSqibdZdlDq97JbGNMSsFZp9VloBtyrZ
-	 tRsvRBpH7jAPPBqK1PBuUZ4F68GFbLoZuOde3aNpU7dxNGY4hpBui3icGMHhVoSy72A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864491;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ums3pyKYZ571iEGb5svROEIu0PDbxOJ5AW8coqqTK5o=;
+	b=bGpZKv08QIq77XPSHYrzL/aJ8f9NkyoM0q8sbxZZQdNv0tsU7hU3i03zYGrWrAc0c9DY
+	 i/8K5c8HMmB/jsHbGzb8G5WZff83sAfUeoGEtRWwGnWV4tPR184ALVMIKzgF8VHpqwzxI
+	 +bISbptdUw++pOHuficgygMIaEqY3LVRjgo2LKrkThXaO7VINg0uO4OcRyPdh1DQywcw0
+	 Vkh3TNndpbTnIfHouy6blAYvWrNOetH3TJvlCI+psqt2dwC0UpD68YyXYdy2OkHUh3YYX
+	 jgvhSXOMAQ7BJl2z0oYFfqgCS5Cbu64Rm1/JkHeenFAj2I3By8/UsI9dhCh7DbFT4sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0zkqHPl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhrBTtcv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC2C606A31A;
-	Thu, 10 Dec 2026 01:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA4F606A31A;
+	Thu, 10 Dec 2026 01:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0zkqHPl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76A71F0092B;
-	Thu, 10 Dec 2026 01:00:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhrBTtcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929071F00936;
+	Thu, 10 Dec 2026 01:01:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864439;
-	bh=Rr8pMY1QHmrpJMRgQTZsnMh2brbipiYXsLAPt0DwBrM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N0zkqHPl5lhjuBaxak5qcrTW8SMViD/C5eyYjAzD4KkYlm9/ObsH1fvOiTOGeXn/9
-	 ZWiXt48IVeusQc5wfGir0ejiUPf6hgqI3e+/GgCmKCgkOfoI4jp5ctMUiF+UHmvZU6
-	 /JyWZ+Tb668WUdLDv0qFD+FAFGuz/Xiiq80XhU1sh1Lag8HWdZoDZvW5e2nRzt0eEN
-	 LXsXvvsA9UcLjbN7Z3hpihSRiQVNLMLgUW2lQsVDGG8SAoKZ+Bmi2rUk2VaE0jOzNk
-	 dpCym+7JaFOBurBU7VoBGO1NdY/Yr51LczTLIjwb7VkycQzrrDmWikQ7kwgp1My3hL
-	 j8pEc7Zdo4lMA==
-Date: Thu, 10 Dec 2026 01:00:26 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 09/22] ACPI: APEI: GHES: allow the error status pool
- to be extended
-Message-ID: <20261210010026.7946f512@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-9-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-9-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796864491;
+	bh=ums3pyKYZ571iEGb5svROEIu0PDbxOJ5AW8coqqTK5o=;
+	h=From:To:Cc:Subject:Date;
+	b=fhrBTtcvIr0+7vN1KFxYW1xUuK8OXv9M2d66EdVDl4RATlQz6AzbTfYyCLb8mTcIS
+	 53vkKFhXPXBM0vzN20aahP9oHtJaLQPfxUNzmm578+tma6Id6HPpwCj3KLaNyZk7py
+	 sGfq1F0YW2OZG1Q4ylORqOkd+PDqNizzdbbK8COY5iAxujom7a9dPqpJjXlOK48fzf
+	 +OkIrfL1mNcUIYDjkhXi+oeGKzxCj7y7kWMlCqwxxr7y2ixmPair0MN9NghRJejvK1
+	 053LhblcMyVQRolhoCKe/n7oVNeetv3qRmU6vsOmtZjZNvhZZNhVn7wGJ1lAwuyym/
+	 vwPNM/MUlldUg==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	richard.genoud@bootlin.com
+Subject: [PATCH net-next v6 0/2] net: stmmac: add SL2610 ethernet support
+Date: Thu, 10 Dec 2026 08:41:03 +0800
+Message-ID: <20261210004105.7311-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,23 +72,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 13:40:14 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+This series add Synaptics SL2610 ethernet support.
 
-> ghes_estatus_pool_init() always creates a new pool, overwriting the global
-> pointer. This is sufficient while GHES is its only caller, but additional
-> firmware-first providers need to contribute capacity to the same pool.
-> Concurrent initialization could also replace a pool that is already in use.
-> 
-> Serialize initialization, create the pool only for the first caller, and
-> add a separately allocated region for every caller. Destroy the pool after
-> an allocation failure only when it has no existing regions.
-> 
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260518123939.A9E15C2BCB7%40smtp.kernel.org
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+since v5:
+  - fix the latest sashiko issues:
+    Disabled legacy MDIO auto-probing without an enabled mdio child.
+
+    Made ownership and routing checks use plat->mdio_bus_data,
+    matching stmmac registration.
+
+    Moved offset validation into probe for both MACs.
+
+    Updated Kconfig and binding descriptions.
+
+  - collect Reviewed-by tags
+
+since v4:
+  - fix sashiko issues
+  - address Rob's review comments
+
+since v3:
+  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
+
+since v2:
+  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
+  - add mdio owner validation per Andrew suggestion
+
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be sent separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
+
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
+
+
+
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
+
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 128 +++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 169 ++++++++++++++++++
+ 5 files changed, 313 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
+-- 
+2.55.0
+
