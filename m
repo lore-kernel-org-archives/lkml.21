@@ -1,66 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912362;
-	b=RoBNxqCIPAG1EtJ7ormzfHzhbvb+8XPmjjSHt1DihAkgLtDhMg+rO7+NsauVlFnMucce
-	 8DVI9D3QnlPOlPiEmjfHPOdCT3BcxxySD0C6d+xZS3yE22/BC2C/tHD7gNcHzGS/cyJNo
-	 zuxpYz5X7KzVWYAAQKFvsA8yD3TeE2DkpBXEGjayg8xQYrdOeNoDrWOPEr6aLuY7/283x
-	 80kwV9GIN9d1W9xcQfLVe7w1kE8xASyfyR4BMspcLzrwk0JgJlrtqUEzz05vUyqCgGqSr
-	 VK4mvWZz4F2+0UIoFrUWLZc/dZ87dKjNpxdYbfyOcQyOWh3NiIQYeU5sCN/Dr4rw1uQ==
+	t=1796912413;
+	b=ogt5eqTFMG9lKLFuMU7sMZkCQKgD7LPLvpzkTT1lT3RLNpAkL6coU87ogeejjWZy4ngq
+	 zCK68xsMmYuukBoQRtR8hXh08LIQR89yJL6ij0kBKOiq031tFiKQUi4B/JMYHuaPf0sFO
+	 AWaZWEBO5Hs7gXLwR12uDEx6C4IKKnYe0sGp4E2EShKM0p+ij8MNErvO6EwHarWvRLNMH
+	 LM850qFQAbRcxgfBe7dkGn8/nttjNuxmsJmxhP6dGJmYj3CbnoCGtybR4cF+FT8F5jcH3
+	 ccoPuc5mxcRGDzwobLZ6t+vKMcZ8O2kbHWbPqcoquvXCoJbA1njq5S6dPrGxTdIen0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912362;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xtvBFmsveVa/NodLZhMmr5ifOJnuYYeLu7g2lhgV1eU=;
-	b=kFt+3s3kvWLyPO0UsEzI+3aNz81RKpn6YNjMBPnfZO7pwnG7a3CJroa6u/pbCzSVFpRw
-	 ezeRDss+8S0toukk35UsfHUDQbX4E495xsoDQnN2jGG4/DNMMCyRtAyh7U8QAmTzFxLcb
-	 MlivcOixw6IUPEsSyaMdR2p8okgyjGcXfh5NZNc0eWFlOo5jwsTnFkfJWLuQ7ylCfYBzY
-	 oqz3o3waQuVzNvGFgQQan3UAVBXb4KnBLsvJrh46+5h/7aW1bY40Mb7MCZeZyjMKxv1C8
-	 rq+XcnHo//Sf4GwR91qzb0cB7lhzAAc1JZtkt4RSDJIGIO3J8WLC1D/suYh+d2X/c9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912413;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jpLlHvbh/VepAOY4/+EOgTkoJnfaZAFw39HWS1+EI+I=;
+	b=lDOXZ43hf5vYKLY7bL2i9ojV8te5sHguSS6PKusAsel+QtvvheNdZErD/aMiRsmGXPs8
+	 jDOgwGIz+XteGeH+Sp3PsWTh3+TeYFIE7LRgbpgnngA5pUrZa0UY1A9pxGbPaxA/Yf1Vk
+	 4Iuc9uNJUyEmR30lF+9dJcLnaIVM4AOzuRSoZsCiWLDQEIcNrT4zTzSZ7k1yMUn2Iked1
+	 CXNgLg7AXnO5k5SGHZq2vGx6vyEqaMbQoFgSGvNpEgQfjBkFDyZhp+yb1MgaVjtfeft6k
+	 OMsKpj6qfTTspVlGOdDgd3ZjLTzAF3/R6LaMl/rJtyrrFWImJZmT2Q7YHqypRc5t8Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJXTLURO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GBhlVqk5;
+	arc=none smtp.remote-ip=185.128.211.58
+Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719CA606A327;
-	Thu, 10 Dec 2026 14:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7723606A31A;
+	Thu, 10 Dec 2026 14:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7723606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJXTLURO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FC71F0092B;
-	Thu, 10 Dec 2026 14:19:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912362;
-	bh=xtvBFmsveVa/NodLZhMmr5ifOJnuYYeLu7g2lhgV1eU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EJXTLURO9fIsZKeJ0OPNS98fc6v2ZRNXFnbJ+sPWU2nx9o6Qym6xSgHO0uNy992be
-	 dQjCia+G7RM2Pb12be+QbAWu26qBOrQmVhY4gZwNlXgsjO5Ktj/I8OajhOYJDQx8Dy
-	 L3jdRNRl2miG/h0NMLUj6mYIrSr4I8cKp7u3siJK1PB3HyLiZhdO1wTHbVBRoyQLCw
-	 AKc1oNgmJsbRk9RyBc1H8oO0etF6dBPgq74arMYhWuemiV6YKrMH1sCMTXnt3IHUyA
-	 Ln4ekIZO4QNCLR/FTzVyo/GSAgCqcdVG9XoXmB0y9yEnwS6A+9guzSpYsGAj7eejhP
-	 eM1kNC9YTH65w==
-Date: Thu, 10 Dec 2026 15:19:14 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for
- user namespaces
-Message-ID: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
- <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner>
- <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GBhlVqk5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=jpLlHvbh/VepAOY4/+EOgTkoJnfaZAFw39HWS1+EI+I=; t=1796912411; x=1797776411; 
+	b=GBhlVqk5JGoee6QAUhPXjE5GzlNUERKo8bwJew7BOss+wyfdGkOX66GwjdUyZ08L/n8OsCFwwf/
+	f5o1HTqM2PZAQ/0tPfaDdJ185cYZ3U8biwIyQi6e8uF9b5V2lwrX92xeNsm1Y98FiOVm003AGYgWx
+	4ZzzlWpYx28+3NrtCHbMW//+oMCucgb7VONNWK7JDtnpvzrUzb0n4bg/d6EMYZ1v7HzAH48kQdvdg
+	7TNGoV1qujoKBgJ1zeSg2e3bsYq0O2+xN8DonJreNekOuuwXTvQBBsXNGhVFrdVjIeDOgOc3cr/qc
+	P5jh2kYcGZAV48t8ZZ0JKAE2EVQeJJM0/pAw==;
+Date: Thu, 10 Dec 2026 15:11:16 +0100
+From: Brett A C Sheffield <bacs@librecast.net>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
+Message-ID: <axqzBHb25p6Tev8v@karahi.librecast.net>
+References: <20261210134019.829754986@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,36 +70,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 
-On Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
-> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
-> new bit using the existing capability system is straightforward.  I
-> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
-> have sort of the same issue as with NNP: there is lots of existing
-> code, including things that will live in containers, that wants
-> CAP_SYS_ADMIN and won't know how to handle having only a subset of
-> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
+On 2026-12-10 14:33, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.1.195 release.
+> There are 443 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> and the diffstat can be found below.
 
-Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
-though. CAP_SYS_ADMIN keeps granting everything it grants today and the new
-capability grants only the subset.
+  CALL    scripts/checksyscalls.sh
+  DESCEND objtool
+  CC      init/version.o
+  CC      init/do_mounts_rd.o
+init/do_mounts_rd.c: In function ‘rd_load_image’:
+init/do_mounts_rd.c:277:9: error: implicit declaration of function ‘init_flush_fput’ [-Wimplicit-function-declaration]
+  277 |         init_flush_fput();
+      |         ^~~~~~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:250: init/do_mounts_rd.o] Error 1
+make[1]: *** [scripts/Makefile.build:503: init] Error 2
+make: *** [Makefile:2040: .] Error 2
 
-This means nothing that runs with CAP_SYS_ADMIN now changes. And code that
-insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
-capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up the
-container and it's on them to make sure their workload copes?
+git bisect start
+# status: waiting for both 'good' and 'bad' commits
+# bad: [d4daf846945b7d1ca7ed85939d5a0ecc163723f7] Linux 6.1.195-rc1
+git bisect bad d4daf846945b7d1ca7ed85939d5a0ecc163723f7
+# status: waiting for 'good' commit(s), 'bad' commit known
+# good: [4560fa720c48d7341a248bbd0d722db71ba6b421] Linux 6.1.194
+git bisect good 4560fa720c48d7341a248bbd0d722db71ba6b421
+# good: [c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9] Bluetooth: validate retained LE Create CIS command length
+git bisect good c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9
+# bad: [08fa167bb8f642524f384895c5d03add4cf677eb] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
+git bisect bad 08fa167bb8f642524f384895c5d03add4cf677eb
+# bad: [36dd0276b06501c56a36a18cdadd62c9955ac8a3] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
+git bisect bad 36dd0276b06501c56a36a18cdadd62c9955ac8a3
+# bad: [50410f46dc28f298e56799824431a3e17bdde867] gpiolib: fix fast-path cancellation in gpiod_get_array()
+git bisect bad 50410f46dc28f298e56799824431a3e17bdde867
+# good: [cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d] ASoC: rockchip_spdif: select REGMAP_MMIO
+git bisect good cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d
+# bad: [beddc986431fec8af0e9e5f12f06e6e563c4e5a4] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
+git bisect bad beddc986431fec8af0e9e5f12f06e6e563c4e5a4
+# good: [be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d] bonding: fix missing down path on speed/duplex failure after FAIL->UP
+git bisect good be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d
+# bad: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
+git bisect bad 467159a5151455b82ad7deeb2cafdb33a405fc8f
+# good: [71fbf1484bf0addc066bc58478099deeaf7628c2] tcp: initialize send sequence numbers before deferring TFO
+git bisect good 71fbf1484bf0addc066bc58478099deeaf7628c2
+# first 'bad' commit: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
 
-And don't eprivs have the same problem, just worse? With eprivs a task
-has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
-is off. And since nothing looks at the capability sets yet can tell why.
-So with a split capability the task at least sees that it doesn't have
-CAP_SYS_ADMIN.
 
-> (Even people's fingers typing --cap-add=CAP_SYS_ADMIN will get
-> confused.  I even have a script that does that for reasons that I
-> consider to be utterly ludicrous.)
-
---cap-add=CAP_SYS_ADMIN keeps doing exactly what it does today though?
 
 -- 
+Brett Sheffield (he/him)
