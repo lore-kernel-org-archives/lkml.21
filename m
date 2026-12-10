@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920333;
-	b=WWGlxaSYenNFpX4i0Kff4Yw8qijZPAJ5vcvFzQHz3HazckXfdgDI7fFounw98ZTgFiVn
-	 8LEjluRK09LVRFlKixvMz7sm2EtoMqyrTSdFpH5xC+bRLwRoceW6z14HkO8L2ed8EWcqb
-	 /wQrShqvhLG1/MQa4FB3OmJntaumMAcw94ibCOPva80hJbqQx3godJ3sJMl8gvTyzHemc
-	 ZojMpVe+KGc3ohxQBqSJLy+95425n8IEH4iqNExmmVTx5D4hJYUfIB5zVDhPqjyMXl6Bo
-	 jwDYHWXnmykwZjhtEqh9cC2pNaKpd5Oo2USxkjWgeLFAp/KhTCH1qtlJzt9F9CrbGPg==
+	t=1796920331;
+	b=KjyT8c0+DFQwBmWVAKeifFUdhmzEczwGFoRjBhlTVFFhN3J+r+Jcltrj00vs9R9tl7Pz
+	 c1iiBKlMyHSfEr4D8HcLehfGeoWYLc7II4GB0eDrgeKR26M+zOG2diUanAdhkPMuyZZcB
+	 HGC9U2dGOAUP068wJhyKVhmO5FSTIW7qFl6j1+lC9pYgkl6f1YFLN2EgivXBvUtmu69/e
+	 qz/geVYapzuO62Rfibw5ELzLpXOm3FVpIEv1qcnTCF3Rjz1DOt6Je1MOQ0DZqTz3FKET/
+	 GecAwIal/b6VjaSpgftMFM6qw7yjGlqEuRLkzwnenLsvDt4de626EGlhhU+oFIlCBAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920331;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iLa5SmLA78KOlDFQrUyKJ7/AsI7Sk/q9HPGN/SzU2n0=;
-	b=MAIAmqY47HtbH4m4m46W1g3rTjh0vGS2sZA613MnYySArthd06/3BOuylTMRwnli2/Qx
-	 CH0rrFBoMIp5DHALhQX01MypLZ+U7DzKrAX1Q+g7d2mXe6+7AmNdG1zSW+e8dhB3zg87D
-	 cdzY0AvMMX/A/oaaURxAsCoKR0ygW6BpuAlsT+DcJK38pQpuCUcwTEMYf83AfpamdrxnI
-	 IgWchl3U7/YDvfXoQOvVfxnlSb52MZoCCt3iom40dJ252yyaClDRJgogjycgY66c9ll8W
-	 Ktst9e0j4e55uSnoLYplR1GMgA9NLr6t6KdZJavRAD6cJvbQDewLZGb5UiGBVz6JXoQ==
+	bh=DwSWnbjqRyL9x5xeZuDvKbGcfULiyzndGUSSIcDQT9k=;
+	b=2Oqcbxf53V98hBwNJRXH8fvbjkX3W9hqIps+BZFdel3evXAFQsaFEP7pAu1rIlZ0I2ue
+	 Lyypr0g1aOFeh5ZjAJfRsOM5g9HRhkUYFsGHEKGodMR4gcHFJ+BMwkh+L0BL7HmNIHBRC
+	 6dw8Vave8+NUUbzmUx4WZw04x7cHXopRQgQ52CMHfJGE11uiRnJAc1q0MLcfwN8ccZCTR
+	 hOWfB/xadP0DFmNQVXBNXXwfFw68eRIGCUJVZK7gBJw+kNLaC2IZ+Ojz7NFzam2qQ0+F8
+	 o5kIt0uTpvvP1ne2rfeQj8GhbCGPivWmrIoj2bdGUA93smKyFx18G8LJMIzBpv3vA4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSJ5kUFW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvmZzFiQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347FF606A68C;
-	Thu, 10 Dec 2026 16:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFF4606A31A;
+	Thu, 10 Dec 2026 16:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSJ5kUFW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvmZzFiQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796920333;
-	b=hXTPAq4yWMsC5OHQos+X1KxDu4hVOKgmI0fyMYqsZk7xiBlHINKgpK7rp2GKWFkUnrmL
-	 urBF4Y/piIqWg6ze/wrGoViLr0PFBCLKlUZm1J0aFJCex7H8LU1oWkkDIY8rqImvnD2JP
-	 iAHqoE+uhUsZGkSDjPIG3/uDxa44nmzB0fnNLwZhhK3Xjik/ePGUx9O0mnKwaTPmTVvIc
-	 ycZsAPNQuI8epDAnO/YIbKhv1maHHnyZe0qZ4MrnVTqNJ3JvPJPCm1zrDQvDFMjayobWG
-	 BqdnG+Oh1q6tqeIdlyCN/BLu1DpJhjbiCCk65wU3l5nV2muwpBP9RCqOnCePBHtFH2w==
+	t=1796920331;
+	b=BW1Bmuh8+BmRoBSBIX6FHXp6T0qnaus3bBDRKlvLxL2pwP2r4NrWszAtRbmNRp8H4mK6
+	 kyTkCuTpsBYIh/etrsj5VGgwIgUUl/RNh0rnRfDo8t9prEleSg0q0mSmcIcMZEe0/OURw
+	 s8ySTDfPHq7Ny7zz8BlkDT0j80cJygZ3I3wujes1ohsPXnsvaevig3NYBEme7B7KjhI23
+	 auJAdBRrWdib0O2r83EOloXyls8jEmGN7OfwNZ/3EMRLGM3Mqyv2XPvusD9C57GezeDa5
+	 8/PoKCl1Gf/Aa+ohBHCOSuroAxNiJtxhP4y5p9YiNex0v8DstRQ/ZBH3lSK0DMAB/3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796920333;
+	c=relaxed/relaxed; t=1796920331;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iLa5SmLA78KOlDFQrUyKJ7/AsI7Sk/q9HPGN/SzU2n0=;
-	b=qFjRn091NV3xm62jnidlqxfVl5eJQCbewqI9IbY2qC5Ld1lmXk3jT+5+zYyPfjjghdP+
-	 thJsXzGceSXRevyq3VMXNBG4ogyP+0Tvp3RYwIvlxStEnVky90UGTiayMui6x+m8jpz/6
-	 PDolTWgBquQZJscBH6bCRiVWJjMHOHi+SLdbJY2CsPwRXSckSGJ/tR8heusPkgtQDT1Jz
-	 cGtu+0bAHq47VAuVLYFUmaXYV7ou0bvrDUyg3/18Y3T3+R2QWzY3EbAENfkiGQ6WMH03Y
-	 6mYpE3AQ1pT8heN8eNwEq8W5DLT5w9mAgw+hnIcynE8Z7FvJDNMLJN6RnsyAzrr+jJA==
+	bh=DwSWnbjqRyL9x5xeZuDvKbGcfULiyzndGUSSIcDQT9k=;
+	b=vLoWkpe4BS2C1N1CkY94BByL2zQuRh0peXJLORSvmjyfIVN6ixMVV0hs4bnfVdT5oR4v
+	 hqTcYvuZxnuNDrXxh8KjZHwh7GTtKCDbKkpG51eegbBYLTYzNO4X3usNnQtAcxyDcV4c2
+	 ONc6+9MSzkA8eqHsvv2NwAV27cuwEkvGYvvPy/CNGIeX66J7NkZGdcjee5/bbPHjcJyPb
+	 4iEGfihwBRe7eeADvhs6a87gi5Otc8yaLmrwuTM52ML1NpaFJpA7zrGOQWoSPGeHBiSXx
+	 uh3wOkZxVtgVeXHFr96x9CbdRfmMwUifo6lWH7gfjGzu54Y4MHPy217S8sxrdwe80oQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 22A931F00A11;
-	Thu, 10 Dec 2026 16:32:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E4CF21F00936;
+	Thu, 10 Dec 2026 16:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920333;
-	bh=iLa5SmLA78KOlDFQrUyKJ7/AsI7Sk/q9HPGN/SzU2n0=;
+	s=k20260515; t=1796920331;
+	bh=DwSWnbjqRyL9x5xeZuDvKbGcfULiyzndGUSSIcDQT9k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jSJ5kUFWuIBGksf8Vv2NunS3/tYvshtEqyO8ES3/2b9Tum5NX5HitSSfqmCI1WKwx
-	 NkU9Q7ef081NTBJcnc7zYuNlybPNpzQNqESowQmpTddokNQBtYvp3i2uS/ZuxcQz/B
-	 Jiu50+5Jwf8o5T6x6T8MeKur7tOtaM6UZoqArJ9R74LwLP2S0X5drAGGuqoLirh6Wa
-	 rh8rXQ387qKwsmGmoFULJ6cPn38Qxuz//yz+w3SCJIBbkTQXe7AI3sfHh6V0BZLcl7
-	 cvHUq2OTrpYupV0AhKVdoQvn8K2VSuCvV7bAJpcjHwtSIdOEfE1VH05jljO4Sr3Bfr
-	 GMkwDmzQ9VSog==
+	b=ZvmZzFiQEk3Ao1XDsa2sV3tUtxCr915AhIYI36eChvXSu4+swZGGmsUhdlaiLx8We
+	 6GhBttmiMIAr3pzKZJesgvxO/TziCzGG9CzIeTzCk9Zi/Ckv8rntB7m+KDEqyxDet3
+	 VFsq+jC86/6ilpYxDQRdHsebvun6KCUp7XZxUqS2TN2sWN3488/hCIXIFEwL30obEp
+	 a9R43s+D40Z8H8Q9Q6GLNIppI/5gt9/Q2586aipzVW16AiL2IIhWf4JE0vcvXKAg7h
+	 zfsHqhgJeGPvoz5TL5M8ufiWGxuvTvXmeuSFHUyVOD7OSJ+ZcdRyv177M6Bp8pfZ2l
+	 1oKesfD19F1GA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FA8C521D5;
-	Thu, 10 Dec 2026 16:32:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 716A7521B4;
+	Thu, 10 Dec 2026 16:32:10 +0000 (UTC)
 From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:32:13 -0300
-Subject: [PATCH v2 6/7] ASoC: qcom: sm8250: Set the SLIMbus channel map of
- a CS47L35
+Date: Thu, 10 Dec 2026 13:32:08 -0300
+Subject: [PATCH v2 1/7] ASoC: codecs: cs47l35: Add a Kconfig prompt
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-madera-slimbus-v2-6-dab7c9fbcab1@gmail.com>
+Message-Id: <20261210-madera-slimbus-v2-1-dab7c9fbcab1@gmail.com>
 References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
 In-Reply-To: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -99,11 +98,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=3219;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=903;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=3b+vu83bqTFKP88g4FrCnhwU7QnSO0JGGH5lL6x+KaU=;
- b=M7sRPuxJXlY31DHwvq2PC9uz5qx3fkvQ59zUcUa2c51+b1z5sbS7L6Md2Cw2OuuQWCU9bC8wr
- vKP8/duf6tNBAPlBmB5rZC/fTvaXb9oTqxb1dvEC3BgVY15q9PtOinN
+ bh=r1Gvh67pK0XisYGrvnTy+rPfNlDc7uABYrhRJzb9npQ=;
+ b=OIXWVlHM8BdgG21T0rSLbQVq6g1KF9nKQ6oM2oBt5m4lwMTYrVxDUYiPg/m5UaKUyH2dcx45U
+ 22YB5c3IkzlBVqiMnDjmdtln8yfOWVBSGTENvFBVEcgvgXh1a5FVPSF
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
@@ -114,98 +113,33 @@ Content-Transfer-Encoding: 7bit
 
 From: Fabricio Akio <fabricioakio@gmail.com>
 
-The CS47L35's two SLIMbus DAIs carry no channel numbers of their own.
-Give them the numbers the DSP's SLIMbus ports are then given, the vendor
-kernel's: receive 144 and 145 and transmit 128 to 131 for the first DAI,
-receive 146 and 147 and transmit 132 and 133 for the second.
-
-The codec's driver built without SLIMbus takes no channel map, which is
-not an error for the card.
-
-A link with the codec gets no headset jack from the card: the codec's
-driver does not take one.
+SND_SOC_CS47L35 has no prompt and no machine driver selects it, so the
+driver can only be built through SND_SOC_ALL_CODECS. Give it a prompt,
+for boards using a machine driver shared between codecs.
 
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-v2: -ENOTSUPP from the codec's set_channel_map is ignored, so the card
-registers with SLIMbus off. The message spells out the channel numbers
-and says the link gets no headset jack.
----
- sound/soc/qcom/sm8250.c | 50 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+SND_SOC_CS47L15, CS47L85, CS47L90 and CS47L92 have no prompt either.
+They are left as they are: I have none of those chips to test with.
 
-diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-index 796dc2e9e63d..5dc7d180ef21 100644
---- a/sound/soc/qcom/sm8250.c
-+++ b/sound/soc/qcom/sm8250.c
-@@ -4,6 +4,7 @@
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-+#include <linux/string.h>
- #include <sound/soc.h>
- #include <sound/soc-dapm.h>
- #include <sound/pcm.h>
-@@ -29,10 +30,59 @@ struct sm8250_snd_data {
- 	bool jack_setup;
- };
+v2: no change.
+---
+ sound/soc/codecs/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index bc3f6a51cf7d..977243955442 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -1141,7 +1141,7 @@ config SND_SOC_CS47L24
+ 	select SND_SOC_WM_ADSP
  
-+/* The SLIMbus channels of the CS47L35's two SLIMbus DAIs */
-+static const unsigned int sm8250_madera_slim1_rx[] = { 144, 145 };
-+static const unsigned int sm8250_madera_slim1_tx[] = { 128, 129, 130, 131 };
-+static const unsigned int sm8250_madera_slim2_rx[] = { 146, 147 };
-+static const unsigned int sm8250_madera_slim2_tx[] = { 132, 133 };
-+
-+static int sm8250_madera_set_channel_map(struct snd_soc_dai *codec_dai)
-+{
-+	int ret;
-+
-+	if (!strcmp(codec_dai->name, "cs47l35-slim2"))
-+		ret = snd_soc_dai_set_channel_map(codec_dai,
-+						  ARRAY_SIZE(sm8250_madera_slim2_tx),
-+						  sm8250_madera_slim2_tx,
-+						  ARRAY_SIZE(sm8250_madera_slim2_rx),
-+						  sm8250_madera_slim2_rx);
-+	else
-+		ret = snd_soc_dai_set_channel_map(codec_dai,
-+						  ARRAY_SIZE(sm8250_madera_slim1_tx),
-+						  sm8250_madera_slim1_tx,
-+						  ARRAY_SIZE(sm8250_madera_slim1_rx),
-+						  sm8250_madera_slim1_rx);
-+
-+	/* The codec's driver built without SLIMbus has no channel map */
-+	return ret == -ENOTSUPP ? 0 : ret;
-+}
-+
-+static struct snd_soc_dai *sm8250_madera_dai(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct snd_soc_dai *codec_dai;
-+	int i;
-+
-+	for_each_rtd_codec_dais(rtd, i, codec_dai)
-+		if (str_has_prefix(codec_dai->name, "cs47l35-slim"))
-+			return codec_dai;
-+
-+	return NULL;
-+}
-+
-+static int sm8250_madera_init(struct snd_soc_pcm_runtime *rtd,
-+			      struct snd_soc_dai *codec_dai)
-+{
-+	return sm8250_madera_set_channel_map(codec_dai);
-+}
-+
- static int sm8250_snd_init(struct snd_soc_pcm_runtime *rtd)
- {
- 	struct sm8250_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct snd_soc_dai *madera_dai = sm8250_madera_dai(rtd);
-+
-+	if (madera_dai)
-+		return sm8250_madera_init(rtd, madera_dai);
+ config SND_SOC_CS47L35
+-	tristate
++	tristate "Cirrus Logic CS47L35 CODEC"
+ 	depends on MFD_CS47L35
  
- 	switch (cpu_dai->id) {
- 	case DISPLAY_PORT_RX:
+ config SND_SOC_CS47L85
 
 -- 
 2.56.1
