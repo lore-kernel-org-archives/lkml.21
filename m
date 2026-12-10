@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939614;
-	b=FptxqtYofK++xG+FqyjSqQ/TFajBERouneZwTseapZiIPLYuwW6Ta0m9nFURU7FeYcu4
-	 pi4DKqLOIY+HGvCDH4URXFM5lwSLzza6CsLCM+epXD49L6r/RGGq2JsnmqFa8tH7pJILV
-	 OUDvr8/ZYUJpHhuhPoVBphoYErOAWaXZPRZemIL6WSUIVHpEMxHieVLwtAKQhC3IEXgfn
-	 69MNKQKr0/1QIQ8tMgyRfUNATNgPKqhD6ArObJTkNIzVuR7lrqcXDZesza9gsmW1y63MD
-	 cI9sLCZF+okVXe/KUYztvR7ZAHt5Vmp0VBA0NZKi1ob5QbomirPyz6TJal7zFoMgSeg==
+	t=1796939640;
+	b=rdJxQA2J+Pw19yY8KeLUkgkMAiu4FlIG01nU0E1l/hrqXVcy+6jLVePmF6KGUswayW/X
+	 8WIJ6Lew7k2ewka0Wxvlgr3L9NcoYvjrSmblxjo2zSUnqPHR336ywFvwy+6K5VAL3cT+p
+	 75Ej8yZTlJsdIjb/DFfnnl9ckt7JBmSclFK7IVf5VBTyFM6gOvl80pICaYuZcYRgK/k3E
+	 WZqqIYK53Bq7enxtfp1WnBOUDGSi6z0PAfX3/BZKMmNQR7YysZfRU36bAKI/TTdE5MKkH
+	 WJWylbrZX/7a3ZhjEOm243G0B687bjGLkxxVAzkHZo4XH87wMNqHBK2aWuEE4noWVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939614;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939640;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=bZkXE1T2QIhEiTv8Lm6T43WIfgVKkhSrQFkhMHJC1/w=;
-	b=XH5Er/MIi4epaeUqDl16jhBkxUyV5RHOsoxmB1xJ5G4Itb2HWJUACIQtBitNNZzMgPMP
-	 zeltR5vcbKizBicq/8CjbC87Qd4vlaK8sVQv9R5bQtBBko/iq/o9OJ0gQHJ7D6w3iG0Sq
-	 5w7PvcxD0CtWRvB26Aas5a6bGxBWXBy6I9U5y/ddGdi5GYXiafDUnDu+aVXogG8Inl42L
-	 TEz4wwZzd1zlKoJ5ij7ojiWCRQV2XbbZ4xSykrzQ2gWANUOgE80k1WJKkroQg11BTyQO1
-	 xKhm5FbtMBdCxLWA3+ZUEN/JF18/X8NxyRBs3iKOq5orM2tE6kfl55MzTK16t7CnZ9Q==
+	bh=FtRl3Kx7AIA72O60AqhUhWXm4p+kaLBuhBL/vZTvdkk=;
+	b=KciugRfaJ5jLdAa0F45z+wi7Qvp8dJXlMJRsCa7/WwGhkpsN55blMP57tPwRF/q1kb3A
+	 LAUU3BHdJZpjXIW/fsOcumGpdk1FxdhxB9aExcb3iwUaRKesbxPsda8NAuVt93G4cMEgL
+	 I1jAzpzlmjoSX/U/N7H4gaAvRxOvPptgBELuMIZIcypDUqAauQvaBGRnR0tPa39ieZsWG
+	 HwGewufQSMadBavyLU4EY9Ms7b/Idvf0VuqKTmfUYWdwYmBKA1kIgjKDmKMbeTJxceQZx
+	 MpMre0FTBzCugycIulrsywf88yQ1qhel2iGJadLnx3zhvwDPkPskMEwykWTEO7m0ebg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=nUdJ7Gfm;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lLmybx9M;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897B1606A339
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:53:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 897B1606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16667606A31A;
+	Thu, 10 Dec 2026 21:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16667606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=nUdJ7Gfm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796939611; x=1797198811;
-	bh=bZkXE1T2QIhEiTv8Lm6T43WIfgVKkhSrQFkhMHJC1/w=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=nUdJ7Gfm9+mYLql/Abkdc96l/zoLkN4cNDeDIlp0ECDrUkGSt3Pu9yP0XWQCU8zv8
-	 qb6fxmyHjxQvAF6QJlD6JOF26oJcpR870neSypBXHYcEq6vUKMMuYP7REot0efqyD/
-	 y53Pstlm7Uq2TmHJ8AxkJY7eJvxO5uEeAieDjnFEZRaVRyWJsFAyhpLZjwD7tEM0Y4
-	 qk/3ozkPw75ianeITpZWqoVxRVfiB8/j5k4rFs5hG51L/mXBcJqOtjuhH/aNAGQ/zf
-	 BFlzy2JtGgjZpsqiDyYDP1362risQZ7F5Muuhao0uwunRAEfUE/KKWvSbS13d266t7
-	 i6zoOnuEQpu/g==
-Date: Thu, 10 Dec 2026 21:53:24 +0000
-To: linux-bluetooth@vger.kernel.org
-From: Kyle Pepper <cochcoder@proton.me>
-Cc: luiz.dentz@gmail.com, marcel@holtmann.org, linux-kernel@vger.kernel.org, artu72@gmail.com, Kyle Pepper <cochcoder@proton.me>
-Subject: [RFC PATCH v6 2/2] Bluetooth: Load per-peer LE connection event length hints
-Message-ID: <20261210215230.929887-3-cochcoder@proton.me>
-In-Reply-To: <20261210215230.929887-1-cochcoder@proton.me>
-References: <20261210215230.929887-1-cochcoder@proton.me>
-Feedback-ID: 97716137:user:proton
-X-Pm-Message-ID: 0a7f737c608e57c8adf97424747bda3f93c4c8bc
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lLmybx9M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796939632;
+	bh=HlDUXqTe/yO2neGByDiV5ZhpgWaEGMdjlw6BgI/zico=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lLmybx9MFPscZObPxURtBAQfAM7Kbi6XG2uYhOI7w9ZCW3EZ6chO6CaivgvS1FW/+
+	 biZNxz2qeygFv1fd4xhHCBISl/i75QK1IrJ0F1k2wlyzRdfArYfLhrTQQj99w4nXb0
+	 7lmcnUagQaji4rmdE7Yfxk4HsEW5IssFdSBzpSen3ihmfygbD60eSsXwzu+tCXUvxd
+	 wJIMoTKFVt1sb3rcn6vUj9kaIFqaKgo1dh4I/Zi2cmdfZQsCHcvy/ePTLIlkWvWqwY
+	 VQHz5wevm6kxJvDiUUhVsbUe/eRjasZufUMJeJ3N0F49T5seWpfDIRJHCAZvoZbcXe
+	 x1u5fvaIFifGA==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 36A0317E0183;
+	Thu, 10 Dec 2026 22:53:51 +0100 (CET)
+Message-ID: <d6313f5c-5e5c-4194-9f1c-4590fa2106a1@collabora.com>
+Date: Thu, 10 Dec 2026 23:53:50 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,535 +61,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+ with PHY enable/disable
+To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
+ andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
+ rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
+ luca.ceresoli@bootlin.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ royalnet026@gmail.com, me@timsurber.de
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, stable@vger.kernel.org
+References: <20261207102634.179537-1-rmxpzlb@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261207102634.179537-1-rmxpzlb@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-LE connection create and update commands can carry minimum and maximum
-event length hints. ASHA userspace knows the stream interval and set
-size early enough to provide a hint for the first update. Issuing a
-second update just to add the hint can interrupt stream startup.
+On 12/7/26 12:26 PM, Frank Zhang wrote:
+> The following panic was observed during system reboot, it can also be
+> triggered by the following sequences:
+> 
+> - Disable the HDMI drm display, open and close the HDMI PCM device.
+> - Enable the HDMI drm display and start audio stream on the HDMI PCM
+>   device, then switch the HDMI drm display to disable, stop and close
+>   audio stream.
 
-Add Load Connection Event Length as an identity-addressed store. Read
-the stored values when building existing central Create Connection,
-Connection Update and positive Remote Connection Parameter Request
-Reply commands. Do not issue an update from the new MGMT command: HCI
-Update Complete does not identify which request produced it, and a peer
-reply should not have to wait behind a synchronous work item.
+I don't think the first trigger case is valid anymore, at least I wasn't able to
+reproduce since fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for
+dw-hdmi-qp").  Please confirm and drop it from the list.
 
-Keep these hints separate from auto-connect state and ordinary interval
-parameters. Zero clears the hint. Remove Device and Unpair Device also
-clear it. The Command Complete reply echoes the address and reports the
-store result, not whether the controller used the hint.
+[...]
 
-Codex implemented the store, HCI input changes and tests from the review
-feedback. This builds on CE RFC work assisted by gpt-6.1-sol.
+> Use `tmds_char_rate` as PHY state indicator, and use mutex lock to
+> serialize PHY state transitions with HDMI audio callbacks, ensuring
+> registers are only accessed while the PHY is enabled.
+> 
+> Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
 
-AI assistance: gpt-6.2-sol
+Backporting is not possible without picking the dependent commit, so maybe add
 
-Signed-off-by: Kyle Pepper <cochcoder@proton.me>
----
-Changes since v5:
-- Make the MGMT command load-only. It no longer sends a synchronous LE
-  Connection Update for a live link or waits for its completion.
-- Read hints when building existing central create, update and positive
-  peer reply commands. Keep peer replies on their regular HCI path.
-- Store hints by peer identity separately from interval and auto-connect
-  state. Clear them on a zero pair, removal, unpair or controller teardown.
-- Echo the peer address and type in MGMT Command Complete. Leave hint
-  sizing and any reapplication to userspace.
+Depends-on: 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
 
- include/net/bluetooth/hci_core.h |   12 +++++
- include/net/bluetooth/mgmt.h     |   12 +++++
- net/bluetooth/hci_conn.c         |    6 ++
- net/bluetooth/hci_core.c         |   96 ++++++++++++++++++++++++++++++++++=
-++++
- net/bluetooth/hci_event.c        |    6 ++
- net/bluetooth/hci_sync.c         |   35 +++++++++-----
- net/bluetooth/mgmt.c             |   53 +++++++++++++++++----
- 7 files changed, 195 insertions(+), 25 deletions(-)
+Note this is not an official kernel trailer, though it has been used occasionally
+for quite some time.
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_c=
-ore.h
-index a5a759e8f..55cd0b9aa 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -584,6 +584,7 @@ struct hci_dev {
- =09struct list_head=09le_accept_list;
- =09struct list_head=09le_resolv_list;
- =09struct list_head=09le_conn_params;
-+=09struct list_head=09le_ce_lengths;
- =09struct list_head=09pend_le_conns;
- =09struct list_head=09pend_le_reports;
- =09struct list_head=09blocked_keys;
-@@ -873,6 +874,11 @@ struct hci_chan {
- =09__u8=09=09state;
- };
-=20
-+struct hci_ce_len {
-+=09__le16 min;
-+=09__le16 max;
-+};
-+
- struct hci_conn_params {
- =09struct list_head list;
- =09struct list_head action;
-@@ -1948,6 +1954,12 @@ int hci_bdaddr_list_del_with_irk(struct list_head *l=
-ist, bdaddr_t *bdaddr,
- =09=09=09=09 u8 type);
- void hci_bdaddr_list_clear(struct list_head *list);
-=20
-+struct hci_ce_len hci_conn_get_ce_len(struct hci_conn *conn);
-+int hci_ce_len_set(struct hci_dev *hdev, bdaddr_t *addr, u8 addr_type,
-+=09=09   struct hci_ce_len len);
-+bool hci_ce_len_del(struct hci_dev *hdev, bdaddr_t *addr, u8 addr_type);
-+void hci_ce_len_clear(struct hci_dev *hdev);
-+
- struct hci_conn_params *hci_conn_params_lookup(struct hci_dev *hdev,
- =09=09=09=09=09       bdaddr_t *addr, u8 addr_type);
- struct hci_conn_params *hci_conn_params_add(struct hci_dev *hdev,
-diff --git a/include/net/bluetooth/mgmt.h b/include/net/bluetooth/mgmt.h
-index 17bdd6345..7552f8975 100644
---- a/include/net/bluetooth/mgmt.h
-+++ b/include/net/bluetooth/mgmt.h
-@@ -912,6 +912,18 @@ struct mgmt_cp_load_conn_subrate {
- } __packed;
- #define MGMT_LOAD_CONN_SUBRATE_SIZE=092
-=20
-+#define MGMT_OP_LOAD_CONN_EVENT_LEN=090x005D
-+struct mgmt_cp_load_conn_event_len {
-+=09struct mgmt_addr_info addr;
-+=09__le16 min_ce_len;
-+=09__le16 max_ce_len;
-+} __packed;
-+#define MGMT_LOAD_CONN_EVENT_LEN_SIZE=0911
-+
-+struct mgmt_rp_load_conn_event_len {
-+=09struct mgmt_addr_info addr;
-+} __packed;
-+
- #define MGMT_EV_CMD_COMPLETE=09=090x0001
- struct mgmt_ev_cmd_complete {
- =09__le16=09opcode;
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index efeeb7858..d2817a648 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -515,6 +515,7 @@ static int le_conn_update_sync(struct hci_dev *hdev, vo=
-id *data)
- =09struct hci_conn *conn =3D d->conn;
- =09struct hci_conn_params *params;
- =09struct hci_cp_le_conn_update cp;
-+=09struct hci_ce_len ce_len;
- =09u16 timeout;
- =09u8 store_hint;
- =09int err;
-@@ -536,8 +537,9 @@ static int le_conn_update_sync(struct hci_dev *hdev, vo=
-id *data)
- =09cp.conn_interval_max=09=3D cpu_to_le16(d->max);
- =09cp.conn_latency=09=09=3D cpu_to_le16(d->latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(d->to_multiplier);
--=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
--=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
-+=09ce_len =3D hci_conn_get_ce_len(conn);
-+=09cp.min_ce_len=09=09=3D ce_len.min;
-+=09cp.max_ce_len=09=09=3D ce_len.max;
- =09timeout=09=09=09=3D conn->conn_timeout;
-=20
- =09hci_dev_unlock(hdev);
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 024960e9a..aafbb1831 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -2500,6 +2500,100 @@ void hci_conn_params_clear_disabled(struct hci_dev =
-*hdev)
- }
-=20
- /* This function requires the caller holds hdev->lock */
-+struct hci_peer_ce_len {
-+=09struct list_head list;
-+=09bdaddr_t addr;
-+=09u8 addr_type;
-+=09struct hci_ce_len len;
-+};
-+
-+static struct hci_peer_ce_len *hci_ce_len_lookup(struct hci_dev *hdev,
-+=09=09=09=09=09=09 bdaddr_t *addr, u8 addr_type)
-+{
-+=09struct hci_peer_ce_len *peer;
-+
-+=09lockdep_assert_held(&hdev->lock);
-+=09list_for_each_entry(peer, &hdev->le_ce_lengths, list) {
-+=09=09if (peer->addr_type =3D=3D addr_type && !bacmp(&peer->addr, addr))
-+=09=09=09return peer;
-+=09}
-+
-+=09return NULL;
-+}
-+
-+struct hci_ce_len hci_conn_get_ce_len(struct hci_conn *conn)
-+{
-+=09struct hci_dev *hdev =3D conn->hdev;
-+=09struct hci_peer_ce_len *peer;
-+=09struct hci_ce_len len =3D {};
-+=09struct smp_irk *irk;
-+
-+=09lockdep_assert_held(&hdev->lock);
-+=09if (conn->role !=3D HCI_ROLE_MASTER || list_empty(&hdev->le_ce_lengths)=
-)
-+=09=09return len;
-+
-+=09peer =3D hci_ce_len_lookup(hdev, &conn->dst, conn->dst_type);
-+=09if (peer)
-+=09=09return peer->len;
-+
-+=09rcu_read_lock();
-+=09irk =3D hci_get_irk(hdev, &conn->dst, conn->dst_type);
-+=09if (irk)
-+=09=09peer =3D hci_ce_len_lookup(hdev, &irk->bdaddr, irk->addr_type);
-+=09if (peer)
-+=09=09len =3D peer->len;
-+=09rcu_read_unlock();
-+
-+=09return len;
-+}
-+
-+int hci_ce_len_set(struct hci_dev *hdev, bdaddr_t *addr, u8 addr_type,
-+=09=09   struct hci_ce_len len)
-+{
-+=09struct hci_peer_ce_len *peer;
-+
-+=09if (!len.min && !len.max) {
-+=09=09hci_ce_len_del(hdev, addr, addr_type);
-+=09=09return 0;
-+=09}
-+
-+=09peer =3D hci_ce_len_lookup(hdev, addr, addr_type);
-+=09if (!peer) {
-+=09=09peer =3D kmalloc_obj(*peer);
-+=09=09if (!peer)
-+=09=09=09return -ENOMEM;
-+=09=09bacpy(&peer->addr, addr);
-+=09=09peer->addr_type =3D addr_type;
-+=09=09list_add_tail(&peer->list, &hdev->le_ce_lengths);
-+=09}
-+=09peer->len =3D len;
-+
-+=09return 0;
-+}
-+
-+bool hci_ce_len_del(struct hci_dev *hdev, bdaddr_t *addr, u8 addr_type)
-+{
-+=09struct hci_peer_ce_len *peer =3D hci_ce_len_lookup(hdev, addr, addr_typ=
-e);
-+
-+=09if (!peer)
-+=09=09return false;
-+
-+=09list_del(&peer->list);
-+=09kfree(peer);
-+=09return true;
-+}
-+
-+void hci_ce_len_clear(struct hci_dev *hdev)
-+{
-+=09struct hci_peer_ce_len *peer, *tmp;
-+
-+=09lockdep_assert_held(&hdev->lock);
-+=09list_for_each_entry_safe(peer, tmp, &hdev->le_ce_lengths, list) {
-+=09=09list_del(&peer->list);
-+=09=09kfree(peer);
-+=09}
-+}
-+
- static void hci_conn_params_clear_all(struct hci_dev *hdev)
- {
- =09struct hci_conn_params *params, *tmp;
-@@ -2692,6 +2786,7 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
- =09INIT_LIST_HEAD(&hdev->le_accept_list);
- =09INIT_LIST_HEAD(&hdev->le_resolv_list);
- =09INIT_LIST_HEAD(&hdev->le_conn_params);
-+=09INIT_LIST_HEAD(&hdev->le_ce_lengths);
- =09INIT_LIST_HEAD(&hdev->pend_le_conns);
- =09INIT_LIST_HEAD(&hdev->pend_le_reports);
- =09INIT_LIST_HEAD(&hdev->conn_hash.list);
-@@ -2925,6 +3020,7 @@ void hci_release_dev(struct hci_dev *hdev)
- =09hci_bdaddr_list_clear(&hdev->le_accept_list);
- =09hci_bdaddr_list_clear(&hdev->le_resolv_list);
- =09hci_conn_params_clear_all(hdev);
-+=09hci_ce_len_clear(hdev);
- =09hci_discovery_filter_clear(hdev);
- =09hci_blocked_keys_clear(hdev);
- =09hci_codec_list_clear(&hdev->local_codecs);
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 98070f5e8..6bccf8b74 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7614,6 +7614,7 @@ static void hci_le_remote_conn_param_req_evt(struct h=
-ci_dev *hdev, void *data,
- {
- =09struct hci_ev_le_remote_conn_param_req *ev =3D data;
- =09struct hci_cp_le_conn_param_req_reply cp;
-+=09struct hci_ce_len ce_len;
- =09struct hci_conn *hcon;
- =09u16 handle, min, max, latency, timeout;
-=20
-@@ -7671,8 +7672,9 @@ static void hci_le_remote_conn_param_req_evt(struct h=
-ci_dev *hdev, void *data,
- =09cp.interval_max =3D ev->interval_max;
- =09cp.latency =3D ev->latency;
- =09cp.timeout =3D ev->timeout;
--=09cp.min_ce_len =3D 0;
--=09cp.max_ce_len =3D 0;
-+=09ce_len =3D hci_conn_get_ce_len(hcon);
-+=09cp.min_ce_len =3D ce_len.min;
-+=09cp.max_ce_len =3D ce_len.max;
-=20
- =09hci_send_cmd(hdev, HCI_OP_LE_CONN_PARAM_REQ_REPLY, sizeof(cp), &cp);
-=20
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ece4d8e44..aa1989c54 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -7533,7 +7533,8 @@ static int hci_le_directed_advertising_sync(struct hc=
-i_dev *hdev,
- }
-=20
- static void set_ext_conn_params(struct hci_conn *conn,
--=09=09=09=09struct hci_cp_le_ext_conn_param *p)
-+=09=09=09=09struct hci_cp_le_ext_conn_param *p,
-+=09=09=09=09struct hci_ce_len ce_len)
- {
- =09struct hci_dev *hdev =3D conn->hdev;
-=20
-@@ -7545,12 +7546,13 @@ static void set_ext_conn_params(struct hci_conn *co=
-nn,
- =09p->conn_interval_max =3D cpu_to_le16(conn->le_conn_max_interval);
- =09p->conn_latency =3D cpu_to_le16(conn->le_conn_latency);
- =09p->supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
--=09p->min_ce_len =3D cpu_to_le16(0x0000);
--=09p->max_ce_len =3D cpu_to_le16(0x0000);
-+=09p->min_ce_len =3D ce_len.min;
-+=09p->max_ce_len =3D ce_len.max;
- }
-=20
- static int hci_le_ext_create_conn_sync(struct hci_dev *hdev,
--=09=09=09=09       struct hci_conn *conn, u8 own_addr_type)
-+=09=09=09=09       struct hci_conn *conn, u8 own_addr_type,
-+=09=09=09=09       struct hci_ce_len ce_len)
- {
- =09struct hci_cp_le_ext_create_conn *cp;
- =09struct hci_cp_le_ext_conn_param *p;
-@@ -7571,7 +7573,7 @@ static int hci_le_ext_create_conn_sync(struct hci_dev=
- *hdev,
- =09if (scan_1m(hdev) && (conn->le_adv_phy =3D=3D HCI_ADV_PHY_1M ||
- =09=09=09      conn->le_adv_sec_phy =3D=3D HCI_ADV_PHY_1M)) {
- =09=09cp->phys |=3D LE_SCAN_PHY_1M;
--=09=09set_ext_conn_params(conn, p);
-+=09=09set_ext_conn_params(conn, p, ce_len);
-=20
- =09=09p++;
- =09=09plen +=3D sizeof(*p);
-@@ -7580,7 +7582,7 @@ static int hci_le_ext_create_conn_sync(struct hci_dev=
- *hdev,
- =09if (scan_2m(hdev) && (conn->le_adv_phy =3D=3D HCI_ADV_PHY_2M ||
- =09=09=09      conn->le_adv_sec_phy =3D=3D HCI_ADV_PHY_2M)) {
- =09=09cp->phys |=3D LE_SCAN_PHY_2M;
--=09=09set_ext_conn_params(conn, p);
-+=09=09set_ext_conn_params(conn, p, ce_len);
-=20
- =09=09p++;
- =09=09plen +=3D sizeof(*p);
-@@ -7589,7 +7591,7 @@ static int hci_le_ext_create_conn_sync(struct hci_dev=
- *hdev,
- =09if (scan_coded(hdev) && (conn->le_adv_phy =3D=3D HCI_ADV_PHY_CODED ||
- =09=09=09=09 conn->le_adv_sec_phy =3D=3D HCI_ADV_PHY_CODED)) {
- =09=09cp->phys |=3D LE_SCAN_PHY_CODED;
--=09=09set_ext_conn_params(conn, p);
-+=09=09set_ext_conn_params(conn, p, ce_len);
-=20
- =09=09plen +=3D sizeof(*p);
- =09}
-@@ -7604,6 +7606,7 @@ static int hci_le_create_conn_sync(struct hci_dev *hd=
-ev, void *data)
- {
- =09struct hci_cp_le_create_conn cp;
- =09struct hci_conn_params *params;
-+=09struct hci_ce_len ce_len;
- =09u8 own_addr_type;
- =09int err;
- =09struct hci_conn *conn =3D data;
-@@ -7680,6 +7683,10 @@ static int hci_le_create_conn_sync(struct hci_dev *h=
-dev, void *data)
- =09if (err)
- =09=09goto done;
-=20
-+=09hci_dev_lock(hdev);
-+=09ce_len =3D hci_conn_get_ce_len(conn);
-+=09hci_dev_unlock(hdev);
-+
- =09/* Mark create connection in flight so hci_cancel_connect_sync() can
- =09 * cancel it while blocking on the connection complete event.
- =09 */
-@@ -7687,7 +7694,7 @@ static int hci_le_create_conn_sync(struct hci_dev *hd=
-ev, void *data)
-=20
- =09/* Send command LE Extended Create Connection if supported */
- =09if (use_ext_conn(hdev)) {
--=09=09err =3D hci_le_ext_create_conn_sync(hdev, conn, own_addr_type);
-+=09=09err =3D hci_le_ext_create_conn_sync(hdev, conn, own_addr_type, ce_le=
-n);
- =09=09goto done;
- =09}
-=20
-@@ -7703,8 +7710,8 @@ static int hci_le_create_conn_sync(struct hci_dev *hd=
-ev, void *data)
- =09cp.conn_interval_max =3D cpu_to_le16(conn->le_conn_max_interval);
- =09cp.conn_latency =3D cpu_to_le16(conn->le_conn_latency);
- =09cp.supervision_timeout =3D cpu_to_le16(conn->le_supv_timeout);
--=09cp.min_ce_len =3D cpu_to_le16(0x0000);
--=09cp.max_ce_len =3D cpu_to_le16(0x0000);
-+=09cp.min_ce_len =3D ce_len.min;
-+=09cp.max_ce_len =3D ce_len.max;
-=20
- =09/* BLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2261:
- =09 *
-@@ -8198,6 +8205,7 @@ int hci_le_conn_update_sync(struct hci_dev *hdev, str=
-uct hci_conn *conn,
- =09=09=09    struct hci_conn_params *params)
- {
- =09struct hci_cp_le_conn_update cp;
-+=09struct hci_ce_len ce_len;
-=20
- =09memset(&cp, 0, sizeof(cp));
- =09cp.handle=09=09=3D cpu_to_le16(conn->handle);
-@@ -8205,8 +8213,11 @@ int hci_le_conn_update_sync(struct hci_dev *hdev, st=
-ruct hci_conn *conn,
- =09cp.conn_interval_max=09=3D cpu_to_le16(params->conn_max_interval);
- =09cp.conn_latency=09=09=3D cpu_to_le16(params->conn_latency);
- =09cp.supervision_timeout=09=3D cpu_to_le16(params->supervision_timeout);
--=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
--=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
-+=09hci_dev_lock(hdev);
-+=09ce_len =3D hci_conn_get_ce_len(conn);
-+=09hci_dev_unlock(hdev);
-+=09cp.min_ce_len=09=09=3D ce_len.min;
-+=09cp.max_ce_len=09=09=3D ce_len.max;
-=20
- =09return __hci_cmd_sync_status(hdev, HCI_OP_LE_CONN_UPDATE,
- =09=09=09=09     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 24bab42e2..c8873a0ab 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -130,6 +130,7 @@ static const u16 mgmt_commands[] =3D {
- =09MGMT_OP_MESH_SEND,
- =09MGMT_OP_MESH_SEND_CANCEL,
- =09MGMT_OP_HCI_CMD_SYNC,
-+=09MGMT_OP_LOAD_CONN_EVENT_LEN,
- };
-=20
- static const u16 mgmt_events[] =3D {
-@@ -3408,6 +3409,7 @@ static int unpair_device(struct sock *sk, struct hci_=
-dev *hdev, void *data,
- =09=09=09=09=09sizeof(rp));
- =09=09goto unlock;
- =09}
-+=09hci_ce_len_del(hdev, &cp->addr.bdaddr, addr_type);
-=20
- =09conn =3D hci_conn_hash_lookup_le(hdev, &cp->addr.bdaddr, addr_type);
- =09if (!conn) {
-@@ -8251,16 +8253,13 @@ static int remove_device(struct sock *sk, struct hc=
-i_dev *hdev,
-=20
- =09=09params =3D hci_conn_params_lookup(hdev, &cp->addr.bdaddr,
- =09=09=09=09=09=09addr_type);
--=09=09if (!params) {
--=09=09=09err =3D mgmt_cmd_complete(sk, hdev->id,
--=09=09=09=09=09=09MGMT_OP_REMOVE_DEVICE,
--=09=09=09=09=09=09MGMT_STATUS_INVALID_PARAMS,
--=09=09=09=09=09=09&cp->addr, sizeof(cp->addr));
--=09=09=09goto unlock;
--=09=09}
--
--=09=09if (params->auto_connect =3D=3D HCI_AUTO_CONN_DISABLED ||
-+=09=09if (!params || params->auto_connect =3D=3D HCI_AUTO_CONN_DISABLED ||
- =09=09    params->auto_connect =3D=3D HCI_AUTO_CONN_EXPLICIT) {
-+=09=09=09if (hci_ce_len_del(hdev, &cp->addr.bdaddr, addr_type)) {
-+=09=09=09=09device_removed(sk, hdev, &cp->addr.bdaddr,
-+=09=09=09=09=09       cp->addr.type);
-+=09=09=09=09goto complete;
-+=09=09=09}
- =09=09=09err =3D mgmt_cmd_complete(sk, hdev->id,
- =09=09=09=09=09=09MGMT_OP_REMOVE_DEVICE,
- =09=09=09=09=09=09MGMT_STATUS_INVALID_PARAMS,
-@@ -8268,6 +8267,7 @@ static int remove_device(struct sock *sk, struct hci_=
-dev *hdev,
- =09=09=09goto unlock;
- =09=09}
-=20
-+=09=09hci_ce_len_del(hdev, &cp->addr.bdaddr, addr_type);
- =09=09hci_conn_params_free(params);
-=20
- =09=09device_removed(sk, hdev, &cp->addr.bdaddr, cp->addr.type);
-@@ -8302,6 +8302,7 @@ static int remove_device(struct sock *sk, struct hci_=
-dev *hdev,
- =09=09=09hci_conn_params_free(p);
- =09=09}
-=20
-+=09=09hci_ce_len_clear(hdev);
- =09=09bt_dev_dbg(hdev, "All LE connection parameters were removed");
- =09}
-=20
-@@ -8590,6 +8591,39 @@ static int load_conn_subrate(struct sock *sk, struct=
- hci_dev *hdev, void *data,
- =09=09=09=09 NULL, 0);
- }
-=20
-+static int load_conn_event_len(struct sock *sk, struct hci_dev *hdev,
-+=09=09=09       void *data, u16 len)
-+{
-+=09struct mgmt_cp_load_conn_event_len *cp =3D data;
-+=09struct mgmt_rp_load_conn_event_len rp =3D { .addr =3D cp->addr };
-+=09struct hci_ce_len ce_len =3D { .min =3D cp->min_ce_len, .max =3D cp->ma=
-x_ce_len };
-+=09u8 status =3D MGMT_STATUS_INVALID_PARAMS;
-+=09u8 type;
-+=09int err;
-+
-+=09if (!lmp_le_capable(hdev)) {
-+=09=09status =3D MGMT_STATUS_NOT_SUPPORTED;
-+=09=09goto complete;
-+=09}
-+
-+=09if (cp->addr.type !=3D BDADDR_LE_PUBLIC && cp->addr.type !=3D BDADDR_LE=
-_RANDOM)
-+=09=09goto complete;
-+=09type =3D le_addr_type(cp->addr.type);
-+=09if (!bacmp(&cp->addr.bdaddr, BDADDR_ANY) ||
-+=09    !hci_is_identity_address(&cp->addr.bdaddr, type) ||
-+=09    le16_to_cpu(ce_len.min) > le16_to_cpu(ce_len.max))
-+=09=09goto complete;
-+
-+=09hci_dev_lock(hdev);
-+=09err =3D hci_ce_len_set(hdev, &cp->addr.bdaddr, type, ce_len);
-+=09hci_dev_unlock(hdev);
-+=09status =3D mgmt_status(err);
-+
-+complete:
-+=09return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_LOAD_CONN_EVENT_LEN,
-+=09=09=09=09 status, &rp, sizeof(rp));
-+}
-+
- static int set_external_config(struct sock *sk, struct hci_dev *hdev,
- =09=09=09       void *data, u16 len)
- {
-@@ -10058,6 +10092,7 @@ static const struct hci_mgmt_handler mgmt_handlers[=
-] =3D {
- =09{ mgmt_hci_cmd_sync,       MGMT_HCI_CMD_SYNC_SIZE, HCI_MGMT_VAR_LEN },
- =09{ load_conn_subrate,       MGMT_LOAD_CONN_SUBRATE_SIZE,
- =09=09=09=09=09=09HCI_MGMT_VAR_LEN },
-+=09{ load_conn_event_len,     MGMT_LOAD_CONN_EVENT_LEN_SIZE },
- };
-=20
- void mgmt_index_added(struct hci_dev *hdev)
+Probably a better alternative would be to append the info to the Cc line:
 
+Cc: stable@vger.kernel.org # 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
+
+Also drop the empty lines between the trailers.
+
+> Cc: stable@vger.kernel.org
+> 
+> Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus (RK3588)
+> Tested-by: Tim Surber <me@timsurber.de> # FriendlyElec CM3588 NAS (RK3588)
+
+Normally you should consider removing previous T-b/R-b tags when non-trivial
+changes were implied.  Also, when doing this, document it in the changelog and
+request a new round of testing/reviews.
+
+The code changes LGTM - there are still a few nitpicks below.  With all those
+addressed, you may add:
+
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+
+I was able to verify this using the 2nd reproducer, hence:
+
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com> # Radxa ROCK 5B (RK3588)
+
+[...]
+
+> @@ -82,7 +82,10 @@ struct dw_hdmi_qp {
+>  	struct regmap *regm;
+>  	int main_irq;
+>  
+> -	/* Guards curr_conn between atomic hooks and HPD notify readers */
+> +	/*
+> +	 * Guards curr_conn between atomic hooks and HPD notify readers
+> +	 * Guards tmds_char_rate between atomic enable/disable and audio callbacks
+> +	 */
+
+Please make it a single sentence, e.g.:
+
+    /*
+     * Guards curr_conn and tmds_char_rate, which are updated by the atomic
+     * hooks and read from the HPD notify and HDMI audio paths.
+     */
+
+>  	struct mutex mutex;
+>  	struct drm_connector *curr_conn;
+>  	unsigned long tmds_char_rate;
+
+[...]
+
+> @@ -578,12 +583,13 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+>  		dev_dbg(hdmi->dev, "%s mode=DVI\n", __func__);
+>  	}
+>  
+> -	drm_connector_get(connector);
+> -	scoped_guard(mutex, &hdmi->mutex)
+> -		hdmi->curr_conn = connector;
+> -
+>  	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+>  
+> +	drm_connector_get(connector);
+> +	scoped_guard(mutex, &hdmi->mutex) {
+> +		hdmi->curr_conn = connector;
+> +		hdmi->tmds_char_rate = (op_mode ? 0 : conn_state->hdmi.tmds_char_rate);
+
+hdmi->tmds_char_rate is expected to be 0 here, so this would make it a bit more
+readable:
+
+    if (!op_mode)
+        hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+
+> +	}
+
+Insert a new line here.
+
+>  	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
+>  	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
+
+Cristian
