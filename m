@@ -1,130 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881134;
-	b=DwyLlO0FJRSBe2mF1iz5vkKkq1L5WXF2U10yAcY6u57JrNivMrolKI5RXi9DwsBxTwAi
-	 NquWXsWXq2q5dhVLRbzZKo7ki9iQLX/7uuu+TopSca8dfiZaGh+hPCXsA6Un2OTPY5H6J
-	 HNHAA/KHBI3AfXnGwqBt2iB7PKkjdeOa1h3iqP7eV/i5WCiQ992ZjfMOy2yoaUaCdX84G
-	 WxwQIZdgpsL1i3N83eRfrDT2GCeJOJ0w2M9PQS86NRjKi8klKc2WoTU8kpN59pGNyO6kS
-	 J9P15esN1ZVu3PAoNlHUJpu2veDRok7uoIoB8tlQHv4TyiNW0KRYqnK8aqyUEIUtW3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881134;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aWwBpFA3KfPPWL8DaN/lgpN/Tcljfu0/35FrLviZ73g=;
-	b=pmeRnT4NcJe2/HE8u9wF2ZT8p56iZUU3EyYTjhaBpc0FMEllLLx74WOly+t2mFMIE/6s
-	 sPixP9CaDezftHvmJtTICrOn9XzYC68XcwJMHIdtSXFwLhRYpr9jZ89rvIhAdMe9EZmEQ
-	 yhFhilSuvacG5REqUXaGSvU980054MC/2YY+BE5TPQ0I/90AFoPF2yN3/DAIaDm0FvNe3
-	 OXfGN8VwXH4bRg7HQiwmqwSUdmyN+V31X9XXYhlgEYS6tn+uvyFu/NnI6cZh6K3UwGwxv
-	 fBmfDPUmKZ/A2Mbo0eznrOlcWXjQBZcAL1Pdkpdagcz9T/VQQ6Uu4seXeM1i/YreuGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=fNIqreew;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CtjFBOYG;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796881265;
+	b=gom+J7Euum7tRQ51yrP3QxKNot61Hmt0zhQ7+p7qujZGk1diPPCA1qd57x1bb7cZYpvW
+	 c6/VhiI/RooafOEhGE+gmg9MbfDoQQ/XLWa8/84Xxz40rT6ySOkotx0SIpssFjwJj2kVM
+	 6ODg2XMiE/lRRGxMZyrwCmUAiEmVuL08bMKUGO67Mjckdi/2PA0aG8GxFO2BHOgCgiEfu
+	 qLBSXbnd0Klz+Zv2ceJ8uus4Vs/7PXsPEYUWK5oIO5dilSrwVw7sg0jpAb58ZtdzxzmZn
+	 7GBQfiT8//CUlI3mHB97iGvyAKSS4yfIhJr9R/3rGkTmuleT1rQyT0ffVcQbTqxJeYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881265;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
+	b=aULlZDopb+wUia9iVsEqiFTNvaqgt/tXIhPEYenU1pn3AZSMBz+15hfIUEg2SB4r1dtG
+	 5Z0eeCpuMJJHCKOHMuwqX2LgXCE4jJuaHCj3pdiv6N6RuprBTpORon/7eu7QPa7P0P4Pw
+	 NxAqhNzdnCZwjMqNBBK/2HvG9KsrlyFijNIeB3JcVPzfzu15nKqAMnrYISpe0DwHTeC/q
+	 cOTkTMf/73JyXGRe3QOHo5xrp2AQW9Vnlg9hBQKV+Yk2isz6Fl8ZFo6KuDYwwHERfiPBH
+	 jzbYRcNK8QB0vZDY3wzvvT1mtHRY4yQeNk5nP3HuMIQnpKyRYpzFgrG3/7hHmYfam1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMBfck2U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85D6606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:41:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMBfck2U
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796881265;
+	b=labgQ+ctHY5PcEM4lxkqfJ3lYtKaYreznIq17Bv3xwufeWqT1KVNdYrw3PFVyRNJqQBd
+	 IrwixwcwZCo994qFbXviNcfvktvO5EAxs2yPrL5MdLSpOSzI3n4btqnrNxGvJy3qUuyIT
+	 dHVBRWNVsbM4+6oeoLxfwjzNv+hXGy9wr5BMVbrRuACYFA0g5ANqvMeM9Pr6uuMPjM5QS
+	 nZwrp1WuGpNBA1haDXZd2yp7xYYeqPHy5vGLgdwC6K5mO5ndM8bCaZ+NbgGxOvhJvL6DF
+	 O3nry5AU4HkYZihJxpTSSb2LR1Ztf//t+U/RrvUUFSBznouNb6DsQNNwOWLxGjb2FWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796881265;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
+	b=i7zXlJklsTB4Jm3jVxvXSB3c+k5EotOEQOQoOgPGqj5oRAvH5bYxUMXPpGqnn0rI+mmO
+	 cLzc8qLsokovX+fW2ENLMXFRLLs6zx+Ch5tMXeRH2IzeDyljVecfEXfpfuYgfixFBStlX
+	 b2xuozIFRNaEDLZsehI5PxpUnDATxDdgJD+ywtPjYQ8PJyg7oj6vzvWkTqOAvkV3vR26O
+	 /pryqUO/nY6l9fMrD9MFL4/Aox/Cc89TbZkAz36/gjuFdHTLF5sjGRKarkXVVKSEDdplj
+	 ihmkXZr1ZbkPDVh1OKsIax+ja34Q96hTADF6+tM6iE5B/ZNx5XkwBwKtlTk947oCt3w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270D0606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=fNIqreew;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CtjFBOYG
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id 573BBEC041C
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:38:53 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Thu, 10 Dec 2026 00:38:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796881133;
-	 x=1796967533; bh=aWwBpFA3KfPPWL8DaN/lgpN/Tcljfu0/35FrLviZ73g=; b=
-	fNIqreewkQxusK3hPFUAozHxy47SrXBHxXHlHKT7+2HxGz/weYvAriv0GdyCue1l
-	SDyeIzz2xmDH9TRGaJ02I+8LpUYn2ozuEGr8OXaIciP2MnkCUxc9ETj+GiD4HTY6
-	4zNTE3GsdNFskN9nHEcp2VSnNeWZRaNpF/fjtE/ehvL0fEXxcH6gsWLsD7bfVI0M
-	xXPPP85w61KLIamz8xk2sdMfHlLViSfvhHgTHRundRgg1YkW4BB8qRqtctyGoHnN
-	PU+fnU3xetzpttXL3lhiqVqk9gZBw2Yo+PSNSLjpMdQ8qLHTYS8iAROAdp4O8S2Q
-	YWTe+UyLzMAvifD3pzmSVQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796881133; x=
-	1796967533; bh=aWwBpFA3KfPPWL8DaN/lgpN/Tcljfu0/35FrLviZ73g=; b=C
-	tjFBOYGJhwBJJ2JVwiw2NV1MBDITs0bh+QUqXIG+JgNkzI2Tkhp+qema7IPDgvBN
-	oPqwpYz7f5vtXEtfRifgTwCuTs/Z3dHRaktC8YZClgC/fdyYng4qU4FhnbNtYxsj
-	o5tafVnipIiHFBo+lK0mnBJX4dIhzJ28VXWpQgwpynBjsLUxfJEHi/IKj7h93WZB
-	5A/fVhFeN8Jm3yK4tLtrV8111ZjF74ex+YZMJjBQS1xksAnVEo0xy77oEqmNjGff
-	jbkR/r4BHwzkJyJCZic1S6Cgv3h0AB4YfGUC1xKeCWwhF4d/WaDjrMYplwqq7n/+
-	WOb9o2WPGCIMmt11DV1Ug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796881133; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:G6PsbqpvtSLy7H6WSqaLlwFWAGgvFYCKInKJKjF/utTLDxo
-	VMr3v4eQI85u15Lg7URysxmmZkP994WsS21XDJmAWx2f0p3dnQ/RQafy2HTOQlD3
-	GDSPrT8PiqEK20a9hhBwHxmuPumVQOCwzLO+jqcbGJ7v+BtZ7/P5raq9fyohk3/K
-	2ewGhgA7axPGXRA+VgagTc0IlTTwcj4JXGu9WFtAIRHO15ZdhWxvjfsafo/EljiI
-	O3701x2f6B/lDT52z1Gox6yh9srtYRN/2EoqNC9w8EXp7phKqEHQXunU2kQuQC7Q
-	Qul9udAWn3go1z5AtY/YvanZW2JcUxmG71BJ2ZA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ltLsfX/6GesbCb7NfMMN38RvpYrzGgx3b14C02LWsFA=:geTz++Aei1YHOgigCN3WLwz5ft2rvk9a0jDbz/ab/+0=;
-X-ME-Sender: <xms:7Doaa1xqtPbAHBrOU6KBDsBgKHynLufNDn5tcyEkLPh6h4UesXG3-Q>
-    <xme:7Doaa8xIJ68MrZ07pMQ4YYmXLCavrnZOhc87QWkeGGK0twNZk_G1uoohU5raV8QX-
-    8M5S4qEj0I7fl-4HRGLdeXEa81-tAhQJ22Hk9SwyEQbjhwo-PhJ7ll9>
-X-ME-Received: <xmr:7Doaa1Zd1WyE2dSe0yc9-Pcdvk5g37WgpW7TiDIYIyE4M6xI1qmQg7dY2eff4nN2kaGd0MkZyEs3EJa3lZf76rC0>
-X-ME-Proxy-Cause: dmFkZTEu0zPn5rZi6iUr7ewIvvwCTT2nlucBnWHxokLAh3UoxSd1wtOBriLBwR7z0w9dJG
-    qMDn8RLrg7O25ahvDHP6Iz8i01Q2A5+7mlbARP7moFpPEz2QeKbpSOnwF62DKw3SxaehHN
-    rUm36KrQt7hHgivSd58bvHuhxJvGF9B64I65SPi98nOFC+MtvVkd5Q+neh3M2ccIkerH/K
-    /lIPtQ8JmbHyNJAlg3z5VqshDvSoVTCYjRSiLlKF/tmXHIGL/aeMnqCHdGVOjqtZetuMlL
-    67CH+xyV2rtb5HY3QeNqUrlZQl7ABST8h3bhGxRhSrYA0D+/ijpvgCp3ihr1P0U0pXg6C2
-    z+dox8E7wvJbyOE0dWOf6fLIIjFMvsItv4UrwL/8GQbOsnxqd8Ioth+rlPRr4weEf8ruNO
-    dgf+vYOjQ7DD8wvPyPYkxNhefWMzJ/rG6Bbmzp4o+H5p07uikajTHp6AgTIYWCrW1AxaWp
-    r30rIQmRNbPczhc4KmddzwLZ3qKKTqmtJsWKt9GHE2B9K1/Qp4bY33Hl8Ouv9teKm/RtBS
-    lVVGULbhfdWfJh06zBXROyfRbzPMm11zJdbmDNNkfr5P/Nh0NwDblXG5Vl9aHBm3W9ChF0
-    GZAiBrAMX3osyDj8siFZnTyOIz6KprdVZCiTwxg6ZLHjf1KpNk0xgiok4L1g
-X-ME-Proxy: <xmx:7Doaa1kLrfepqACkphvF9Ogisc7HSb1zzoj-4MrCynp8lKMob7xJkQ>
-    <xmx:7DoaayGsmY7NuwZmkAIcChF6WjVf3uXTIwcG5yU9HS0caAGhJIajMg>
-    <xmx:7Doaa0hDo1HiFp9ybpbLLtXLPcjAypFED3eKIihHA6iMXiGx-DxyYw>
-    <xmx:7Doaa8k_Ecz7LSUyF8JR8mHhXrkjRyZJBfOtIMrwiBzq5E35q-q_0g>
-    <xmx:7Toaa4lNsefqv3xYGQZxPfsbh9LOH1tlPbOnqvA99frCPcQ8hNaJCRn1>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 00:38:46 -0500 (EST)
-Date: Thu, 10 Dec 2026 14:38:43 +0900 (JST)
-Message-Id: <20261210.143843.900962606479825664.tomo@flapping.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: engineer.jjhama@gmail.com, fujita.tomonori@gmail.com,
- tmgross@umich.edu, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v5 1/2] rust: net: phy: take &self in methods
- that do not need phy_device->lock
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <179683164663.3148.12229908057690348687@kernel.org>
-References: <20261207-exp-phy-rs-maybelocked-v5-1-d4aca7b67e1f@gmail.com>
-	<179683164663.3148.12229908057690348687@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 962481F0092B;
+	Thu, 10 Dec 2026 05:41:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796881265;
+	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=gMBfck2UY/ocPB5i/IBvx2BfypNO+ExUw0vDel7CmsUSIB4ML04Oqk4PY6oJMsaDQ
+	 let6VhE+yfTmVWqltCqFNtcSbJz922yZSvuerCOd96FBezjE+upNHvEyrEqrPRPcY6
+	 eKTDMhZ+eNjyKRM0eiUZgP1PMAuBUyJH1GDbwTYub9/8s290j0Y/2Dm6aSNOVzbVtD
+	 QcDhlhXg+UBilSDF0vIqSp8/UQw5RVAPiVEThZo38CHnCgZHcoedyxPla4UBh+VUj/
+	 Ypx8CPZpQtd6H4rIvJJgGNZjo9Gr9fEKzfl5bvaaBpYR+h+Zg91XPiM6a3HnQY6Uqk
+	 PufE20tc/vq9Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EDC5A51DE0;
+	Thu, 10 Dec 2026 05:41:03 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH net] l2tp: hold module reference for session and netlink
+ ops
+Date: Thu, 10 Dec 2026 13:41:02 +0800
+Message-ID: <20261210054102.707-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,50 +87,291 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796881262; l=10124;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=JIiqNyAjkCLb+Dw+vCaG7ihd5b0vHov7N8W8x00+HgA=;
+ b=mrOfbab2TcCvNHZZ8Bm2lTvmpGiwu3KIe9g1N8d6hMak0d8cu4s+3wu9isbe1sl2mOs7K3HXu
+ mTTfStoe7+SBTPCL83IrRs81IyU3f84asZUJWtrmuaJ9q0yq7zJSgfy
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On Wed, 09 Dec 2026 15:54:06 +0000
-netdev-bot+sashiko@kernel.org wrote:
+From: Bin Luo <luob87709@gmail.com>
 
->>      /// Reads a PHY register.
->> -    // This function reads a hardware register and updates the stats so takes `&mut self`.
->> -    pub fn read<R: reg::Register>(&mut self, reg: R) -> Result<u16> {
->> +    // The MDIO bus lock serializes the access, so this takes `&self`.
->> +    pub fn read<R: reg::Register>(&self, reg: R) -> Result<u16> {
->>          reg.read(self)
->>      }
->>  
->>      /// Writes a PHY register.
->> -    pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
->> +    pub fn write<R: reg::Register>(&self, reg: R, val: u16) -> Result {
->>          reg.write(self, val)
->>      }
->>  
->>      /// Reads a paged register.
->>      pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
->>          let phydev = self.0.get();
->> -        // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
->> -        // So it's just an FFI call.
->> +        // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
->> +        // `phy_driver`, by the type invariant of `Self`.
->>          let ret = unsafe { bindings::phy_read_paged(phydev, page.into(), regnum.into()) };
->>  
->>          to_result(ret).map(|()| ret as u16)
-> 
-> [Severity: High]
-> Is the MDIO bus lock really enough here for C45 registers?
+Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
+l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
+their module lifetime is not properly pinned:
 
-[...]
+1. l2tp_ppp takes no module reference at all for sessions created via
+   netlink (pppol2tp_session_create()) or during asynchronous
+   l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
+   l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
+   next tunnel teardown, debugfs read, or received packet then jumps into
+   unloaded module code and panics the kernel:
 
-> Could C45 access stay on &mut self, for example by keeping only the
-> C22 path available from a &Device? Or is there something that keeps
-> phydev->drv stable during match_phy_device() that I am missing?
+     Workqueue: l2tp l2tp_session_del_work [l2tp_core]
+     RIP: 0010:0xffffffffc002b611
+     Code: cc cc cc ... <cc> cc cc ...
+     Modules linked in: l2tp_netlink l2tp_core [last unloaded: l2tp_ppp]
 
-Right, I missed that C45 access uses phydev->drv. Let's change read()
-and write() back to &mut self. No in-tree Rust driver implements
-match_phy_device(), so nothing breaks.
+2. l2tp_eth_create() calls __module_get(THIS_MODULE) after rtnl_unlock()
+   and after l2tp_session_register(), while l2tp_eth_delete() calls
+   module_put(THIS_MODULE) from inside l2tp_eth itself. A concurrent
+   tunnel close can run l2tp_eth_delete() and module_put() before
+   __module_get() executes, underflowing the module refcount. Furthermore,
+   l2tp_netlink invokes ops->session_create() without holding a module
+   reference on the pseudowire module, so a concurrent rmmod l2tp_eth can
+   transition the module to MODULE_STATE_GOING, block in l2tp_eth_exit()
+   on genl_lock(), and unload l2tp_eth after l2tp_eth_create() calls
+   __module_get() on the dying module, leaving a live session and
+   net_device pointing into freed module text.
 
-After this series is merged, I'll add methods that match_phy_device()
-can use, together with the MDIO bus lock accessors.
+Fix both issues by tracking the owning pseudowire module directly:
+
+- Add struct module *owner to struct l2tp_session, acquired via
+  try_module_get(owner) in l2tp_session_create() and released via
+  module_put(owner) in l2tp_session_free() (in l2tp_core) after
+  session_close() and all session references have completed. Remove the
+  racy __module_get()/module_put() calls from l2tp_eth.
+- Add struct module *owner to struct l2tp_nl_cmd_ops and guard
+  ops->session_create() and ops->session_delete() in l2tp_netlink with
+  try_module_get()/module_put().
+
+Fixes: fd558d186df2 ("l2tp: Split pppol2tp patch into separate l2tp and ppp parts")
+Fixes: d9e31d17ceba ("l2tp: Add L2TP ethernet pseudowire support")
+Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ net/l2tp/l2tp_core.c    | 15 +++++++++++++--
+ net/l2tp/l2tp_core.h    |  6 +++++-
+ net/l2tp/l2tp_eth.c     | 13 ++++---------
+ net/l2tp/l2tp_netlink.c | 22 ++++++++++++++--------
+ net/l2tp/l2tp_ppp.c     |  6 ++++--
+ 5 files changed, 40 insertions(+), 22 deletions(-)
+
+diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
+index 0cd3e38bf662..6202d9abb29c 100644
+--- a/net/l2tp/l2tp_core.c
++++ b/net/l2tp/l2tp_core.c
+@@ -168,10 +168,13 @@ static void l2tp_tunnel_free(struct l2tp_tunnel *tunnel)
+ 
+ static void l2tp_session_free(struct l2tp_session *session)
+ {
++	struct module *owner = session->owner;
++
+ 	trace_free_session(session);
+ 	if (session->tunnel)
+ 		l2tp_tunnel_put(session->tunnel);
+ 	kfree_rcu(session, rcu);
++	module_put(owner);
+ }
+ 
+ struct l2tp_tunnel *l2tp_sk_to_tunnel(const struct sock *sk)
+@@ -1784,14 +1787,21 @@ static void l2tp_session_set_header_len(struct l2tp_session *session, int versio
+ 	}
+ }
+ 
+-struct l2tp_session *l2tp_session_create(int priv_size, struct l2tp_tunnel *tunnel, u32 session_id,
+-					 u32 peer_session_id, struct l2tp_session_cfg *cfg)
++struct l2tp_session *l2tp_session_create(int priv_size,
++					 struct l2tp_tunnel *tunnel,
++					 u32 session_id, u32 peer_session_id,
++					 struct l2tp_session_cfg *cfg,
++					 struct module *owner)
+ {
+ 	struct l2tp_session *session;
+ 
++	if (!try_module_get(owner))
++		return ERR_PTR(-ENODEV);
++
+ 	session = kzalloc(sizeof(*session) + priv_size, GFP_KERNEL);
+ 	if (session) {
+ 		session->magic = L2TP_SESSION_MAGIC;
++		session->owner = owner;
+ 
+ 		session->session_id = session_id;
+ 		session->peer_session_id = peer_session_id;
+@@ -1837,6 +1847,7 @@ struct l2tp_session *l2tp_session_create(int priv_size, struct l2tp_tunnel *tunn
+ 		return session;
+ 	}
+ 
++	module_put(owner);
+ 	return ERR_PTR(-ENOMEM);
+ }
+ EXPORT_SYMBOL_GPL(l2tp_session_create);
+diff --git a/net/l2tp/l2tp_core.h b/net/l2tp/l2tp_core.h
+index 25ae4c25d3ef..3e6fccb27be9 100644
+--- a/net/l2tp/l2tp_core.h
++++ b/net/l2tp/l2tp_core.h
+@@ -18,6 +18,7 @@
+ /* Random numbers used for internal consistency checks of tunnel and session structures */
+ #define L2TP_SESSION_MAGIC	0x0C04EB7D
+ 
++struct module;
+ struct sk_buff;
+ 
+ struct l2tp_stats {
+@@ -104,6 +105,7 @@ struct l2tp_session {
+ 	enum l2tp_pwtype	pwtype;
+ 	struct l2tp_stats	stats;
+ 	struct work_struct	del_work;
++	struct module		*owner;		/* pseudowire module owner */
+ 
+ 	/* Session receive handler for data packets.
+ 	 * Each pseudowire implementation should implement this callback in order to
+@@ -185,6 +187,7 @@ struct l2tp_tunnel {
+ 
+ /* Pseudowire ops callbacks for use with the l2tp genetlink interface */
+ struct l2tp_nl_cmd_ops {
++	struct module *owner;
+ 	/* The pseudowire session create callback is responsible for creating a session
+ 	 * instance for a specific pseudowire type.
+ 	 * It must call l2tp_session_create and l2tp_session_register to register the
+@@ -242,7 +245,8 @@ void l2tp_tunnel_delete(struct l2tp_tunnel *tunnel);
+ struct l2tp_session *l2tp_session_create(int priv_size,
+ 					 struct l2tp_tunnel *tunnel,
+ 					 u32 session_id, u32 peer_session_id,
+-					 struct l2tp_session_cfg *cfg);
++					 struct l2tp_session_cfg *cfg,
++					 struct module *owner);
+ int l2tp_session_register(struct l2tp_session *session,
+ 			  struct l2tp_tunnel *tunnel);
+ void l2tp_session_delete(struct l2tp_session *session);
+diff --git a/net/l2tp/l2tp_eth.c b/net/l2tp/l2tp_eth.c
+index a4956ef9574c..406031d8925d 100644
+--- a/net/l2tp/l2tp_eth.c
++++ b/net/l2tp/l2tp_eth.c
+@@ -153,13 +153,9 @@ static void l2tp_eth_delete(struct l2tp_session *session)
+ 
+ 		rtnl_lock();
+ 		dev = rtnl_dereference(spriv->dev);
+-		if (dev) {
++		if (dev)
+ 			unregister_netdevice(dev);
+-			rtnl_unlock();
+-			module_put(THIS_MODULE);
+-		} else {
+-			rtnl_unlock();
+-		}
++		rtnl_unlock();
+ 	}
+ }
+ 
+@@ -244,7 +240,7 @@ static int l2tp_eth_create(struct net *net, struct l2tp_tunnel *tunnel,
+ 	}
+ 
+ 	session = l2tp_session_create(sizeof(*spriv), tunnel, session_id,
+-				      peer_session_id, cfg);
++				      peer_session_id, cfg, THIS_MODULE);
+ 	if (IS_ERR(session)) {
+ 		rc = PTR_ERR(session);
+ 		goto err;
+@@ -303,8 +299,6 @@ static int l2tp_eth_create(struct net *net, struct l2tp_tunnel *tunnel,
+ 
+ 	l2tp_session_put(session);
+ 
+-	__module_get(THIS_MODULE);
+-
+ 	return 0;
+ 
+ err_sess_dev:
+@@ -317,6 +311,7 @@ err:
+ }
+ 
+ static const struct l2tp_nl_cmd_ops l2tp_eth_nl_cmd_ops = {
++	.owner		= THIS_MODULE,
+ 	.session_create	= l2tp_eth_create,
+ 	.session_delete	= l2tp_session_delete,
+ };
+diff --git a/net/l2tp/l2tp_netlink.c b/net/l2tp/l2tp_netlink.c
+index a07009d4cb00..3ac777015ad7 100644
+--- a/net/l2tp/l2tp_netlink.c
++++ b/net/l2tp/l2tp_netlink.c
+@@ -536,6 +536,7 @@ static int l2tp_nl_cmd_session_create(struct sk_buff *skb, struct genl_info *inf
+ 	int ret = 0;
+ 	struct l2tp_tunnel *tunnel;
+ 	struct l2tp_session *session;
++	const struct l2tp_nl_cmd_ops *ops;
+ 	struct l2tp_session_cfg cfg = { 0, };
+ 	struct net *net = genl_info_net(info);
+ 
+@@ -634,15 +635,15 @@ static int l2tp_nl_cmd_session_create(struct sk_buff *skb, struct genl_info *inf
+ 		genl_lock();
+ 	}
+ #endif
+-	if (!l2tp_nl_cmd_ops[cfg.pw_type] || !l2tp_nl_cmd_ops[cfg.pw_type]->session_create) {
++	ops = l2tp_nl_cmd_ops[cfg.pw_type];
++	if (!ops || !ops->session_create || !try_module_get(ops->owner)) {
+ 		ret = -EPROTONOSUPPORT;
+ 		goto out_tunnel;
+ 	}
+ 
+-	ret = l2tp_nl_cmd_ops[cfg.pw_type]->session_create(net, tunnel,
+-							   session_id,
+-							   peer_session_id,
+-							   &cfg);
++	ret = ops->session_create(net, tunnel, session_id, peer_session_id,
++				  &cfg);
++	module_put(ops->owner);
+ 
+ 	if (ret >= 0) {
+ 		session = l2tp_session_get(net, tunnel->sock, tunnel->version,
+@@ -676,9 +677,14 @@ static int l2tp_nl_cmd_session_delete(struct sk_buff *skb, struct genl_info *inf
+ 			    session, L2TP_CMD_SESSION_DELETE);
+ 
+ 	pw_type = session->pwtype;
+-	if (pw_type < __L2TP_PWTYPE_MAX)
+-		if (l2tp_nl_cmd_ops[pw_type] && l2tp_nl_cmd_ops[pw_type]->session_delete)
+-			l2tp_nl_cmd_ops[pw_type]->session_delete(session);
++	if (pw_type < __L2TP_PWTYPE_MAX) {
++		const struct l2tp_nl_cmd_ops *ops = l2tp_nl_cmd_ops[pw_type];
++
++		if (ops && ops->session_delete && try_module_get(ops->owner)) {
++			ops->session_delete(session);
++			module_put(ops->owner);
++		}
++	}
+ 
+ 	l2tp_session_put(session);
+ 
+diff --git a/net/l2tp/l2tp_ppp.c b/net/l2tp/l2tp_ppp.c
+index 4f311d473a64..27cea17cf223 100644
+--- a/net/l2tp/l2tp_ppp.c
++++ b/net/l2tp/l2tp_ppp.c
+@@ -755,7 +755,8 @@ static int pppol2tp_connect(struct socket *sock, struct sockaddr_unsized *userva
+ 
+ 		session = l2tp_session_create(sizeof(struct pppol2tp_session),
+ 					      tunnel, info.session_id,
+-					      info.peer_session_id, &cfg);
++					      info.peer_session_id, &cfg,
++					      THIS_MODULE);
+ 		if (IS_ERR(session)) {
+ 			error = PTR_ERR(session);
+ 			goto end;
+@@ -855,7 +856,7 @@ static int pppol2tp_session_create(struct net *net, struct l2tp_tunnel *tunnel,
+ 	/* Allocate and initialize a new session context. */
+ 	session = l2tp_session_create(sizeof(struct pppol2tp_session),
+ 				      tunnel, session_id,
+-				      peer_session_id, cfg);
++				      peer_session_id, cfg, THIS_MODULE);
+ 	if (IS_ERR(session)) {
+ 		error = PTR_ERR(session);
+ 		goto err;
+@@ -1713,6 +1714,7 @@ static const struct pppox_proto pppol2tp_proto = {
+ #ifdef CONFIG_L2TP_V3
+ 
+ static const struct l2tp_nl_cmd_ops pppol2tp_nl_cmd_ops = {
++	.owner		= THIS_MODULE,
+ 	.session_create	= pppol2tp_session_create,
+ 	.session_delete	= l2tp_session_delete,
+ };
+-- 
+2.43.0
+
+
+
