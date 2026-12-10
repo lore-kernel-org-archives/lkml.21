@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873096;
-	b=cxqJQjLVFEwTu8N/n/JisbYYZp6+2NSgpCSvFr1jR7e+JMGxb3xqhaEjsH97XbALsFYU
-	 3WRE03Jcd+sA1sfPr7qxhmYN32wp4VwDyAc43AxhYHbVFwgCluMn0DSmI6wW+qDsVlp4W
-	 dtgTZ5/9tNboMofYxtAR1CDEMleWnrJctKkSyQNyGZCgcBjCnSrYvJndvNWKzCRaFbMo0
-	 TEW+7utqqvJPLLosW/Jt+vfhDcm4JkNZdYO8u34fbF0UYvInU0m4lvZQ5LSj/qi1IFkwP
-	 i3IjHmU4lYfAOQYtjUc3skS3Iknh5bvGLsqaq4LFfreC8uhrRkpQAMY8NUztSZxpz7g==
+	t=1796873097;
+	b=ZP6uYaMJ0bjzcQRstdtkt9Ek+azJX7g+yWESKp0LdrsM7RUZ3lC9cJP6grCUE7tg+S/L
+	 qITa7GGyzG/5TqoGTlkll4JMhKtWBAIb+lfxERvpo2sdoC3FwAxDF5zYhuPK7++qzyly0
+	 uD0/YP8ygNC8hU/29fu95hpAxI++DTdD81ul70X8midZOIRC/urjpOQAu9o382Vy8XjGC
+	 3F0yLJEGcRlUdQMQhKVkSelTUBCkJkpymTSYLKcykOQHMHv0tGBPGDyvSo4JV83TSl+bS
+	 lbj9cI0mFhZBSegylVenV8ped3iKeWcX8e6alUbXDxi+5dipnAoJJA2LxEnRUVpgGPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
-	b=SUErU/+Mv7c90qkQhgpk9WhLc+lmG4SlAAi3xkrAJHHx+58skJLOk21VHPe8JFkYrUv+
-	 JceMiKZPGEuviWKaXVTlRQLRIHxB9O+mFk0zSOJ3mnWSih0JiwE4Jf5BF0CL9Unfeo16p
-	 18oBDmOA26NByeR+K58Z0yQGCm06g4FP0O1T2Its4RzqMg/P6zVqF0/zMEd75TndJ1XBa
-	 Efc9Y3WPnOWP6yeOH0njegzehlblg/i/9b6NuBb0oRYWOL4SOCcybcy8XFNzgzk0bs/0i
-	 Li4yOSxWAyF29YBSGMBS3LPyTKcQNuCA6ippJuup7fi621lfA2pn7b8rGV4NqOrtRGA==
+	bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
+	b=1A39S9A6UL58qpK036TkfpSpFR4jVPBcHHv6Meil6KKY0kKnIpS2dwvP0Hl0hXo2iKWo
+	 ps3hKfyI/vwCrVvl1AHBoiO4buC2t1tbtt070Vuu/goyeICWFId3VG1unsrGdfgOBGGnV
+	 U3DVsSa3ZTMkxDRImajWSAuzF1N8JO9MuG72bcm9UcBT/8dYcEw9p0ZsEjucAON9EWHyk
+	 auB9taZAlnyB2SJLM0Ct+60SsWk+Wuz7qMcOlRlvvzAGhv4byrIfjx0kwNwfuy0g2c91Y
+	 LueLAbSO42NftjSOIIYFtScETHhbFpIAGXCkPp0TkYZI9ahLNjLmVLIoog+uSFFStpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n7WLNcMs;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K6P2NtDz;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBFB60A2614
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACBFB60A2614
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA9F606A33E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA9F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n7WLNcMs
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1359713a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:24:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K6P2NtDz
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1e7e3d078so2793305ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:24:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873095; x=1797477895; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796873097; x=1797477897; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
-        b=n7WLNcMslofffQ932QhmpfNFTW4lSeJaz6WLEZ0Z4pDGPpPMt4Lj6D0lxBNohtos0J
-         Y73UMsgnouSaPabTaHKwLUXKEIkkfOzgqx8tizyt33MBHsHFw7fHW96wXQ4qFhYb3AXd
-         4xf2zGt4/Jr7aNRzkWUI/T9xIEGqD5diW4l4cvsgJaJVS7u5StoP6nKR9UCazmRwHoM8
-         t0Bs72USl9WV+ZWqsQ3HFQvQ0gYCASubezMAR+MlH7xadV8OYGjZX98B8cGOmbCejSZL
-         NPMuhmymDkcUz+d6Z+M3CMvWYplnHZ2zThhHL4e/74j0ZNrRPCQDtKRTjL6UOjTmQcPH
-         TCBA==
+        bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
+        b=K6P2NtDzKPNooDcDvVmYzP6xhenKZvjpHm+QBG/4fqpEoqNsjEBCTuMBEXwjJznAJC
+         CqpdiS0GSFW+cuWfW49MdQynMJ2x9HYGb/3M0CovogugKY5xwYNbwO5w9J/BK2I1pcJx
+         61TT1Z2qSxTTndZGvQg1K9jiV7B0Q0zhdp67xZbJ3CQAAXCPakoWYeAbxYuyvpvSq4L8
+         /QM+K2/KbztCWT3knohvr2O79eBAI4dt6cNmV4DpPNpaRfMi6GZjCXkfgpsRdeL5mASX
+         xY0EmgVp6ZkD/c/DHhKWYG4MwupXnCrjoPID1NBWke8hikdyAqTD7/qFAbuY21yu8cSs
+         NL1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873095; x=1797477895;
+        d=1e100.net; s=20260707; t=1796873097; x=1797477897;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
-        b=j2PS1ncx8WBSArfWQQtYsOeZa4sAbcqSBc6InoArYtL8wR4NUapOAg/AqpNovqp/Eh
-         egDHBuWo4Jz/+9Wiyez6PNtpksV9yADRKq+q/UT13NnTqixLFkyImMN1OUoQHCc1pf3y
-         oF5CQhXmVS0sC7nlmuURCNsISHbln+CRGb5RdvUXljAb7wQL6HmFyJ6tHaSIsyqa+fke
-         oTHcDjoUHNIKu6wvCESIleXN4equ0+tg7o+UdONOCLJ+zs+0hyfJbxZAZaFecMJDk0dV
-         e+TtIUAqPj/n0fx38sOe0IuPtj93JrHSvMgcJ6MgkoL82YVY6GqocCGyERV/bFP4HjfP
-         ryLw==
-X-Forwarded-Encrypted: i=1; AL+hErGt6b/PWn83JCMJLutSS/o0W4SCcHS80ZfmRHxrTybKF6VvjviRQ+yKuk363LhJrBYcsO7L6RVYRQnqDZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfp0LeD70N23AOf4drnOcCzWsi5q8HAltwPYF6IUPpWqhOS4mw
-	m734rf6+egw7QuQl7mQbPdgyEcIAcW44/Nj3lnejWTnQo/qEM5f6FW60vM2GJT+O+4VKQ/9P285
-	j2VAyQztvBXuV0ATVc4RQIw==
-X-Received: from pjbpv2.prod.google.com ([2002:a17:90b:3c82:b0:3b3:e838:829d])
+        bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
+        b=mjwFRyI5ugtoiqEODoCQWudkgKTg9QZG+M4a33YjfYbs9BUTfuZNGjINggDXY5bH8Y
+         P2EjBS//S2P/EdnDDDOQu54yr6CJc+ppBzo7KeIsyZZPuuAWlKVaxVaADObkNb48PpRJ
+         uFodpMJakpPym0a09PuOe3t62s6cQeEoHe2cpFCQ9eajxDyAbd6eGfCusvPdzR45V+V/
+         2sL614PI4F73SRsbJXUtqk3Y/7aJAMmFdhkUXWhkqEZ4VnZROIuHyM+6HN2V2LCr59Ee
+         k0Lbx/iZEsIZod5W/fci2v7hI7H4RmgorXeCS4TokOOTvI8Ze8cN0+g6hjm8gp4AN9Er
+         lKSA==
+X-Forwarded-Encrypted: i=1; AL+hErHCaYR2n7I1kd2urSUFx6GgwGesEdvWs9+6X/V/5PdsEwID0Yxy/nBO/B4ouJoJFMRxbxEN//xFiubEc/c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxuVX4kYM1AJCmcKbbYiDuJP2BM8R2+L4FVP2adl4mloyGpk2W
+	RNBbc1z1QnEyH4L+hbHzZFyXLhfCyec+ot883suYwIQ9XAmd2g4k4on+L4nC8q9ZfV758+o5MVb
+	KJyamKamY3/07swaqQUmCTg==
+X-Received: from plma8.prod.google.com ([2002:a17:902:7d88:b0:2f0:bc7e:63f1])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2644:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3b86f7084d2mr4513714a91.41.1796873094747;
- Wed, 09 Dec 2026 19:24:54 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:19 +0000
+ 2002:a17:903:41cc:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f42c586649mr53149435ad.39.1796873096442;
+ Wed, 09 Dec 2026 19:24:56 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:20 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-12-jthoughton@google.com>
-Subject: [PATCH v5 11/18] arm64: Support hugetlb vmemmap optimization
+Message-ID: <20261210032427.1373164-13-jthoughton@google.com>
+Subject: [PATCH v5 12/18] hugetlb_vmemmap: Add fault injection for in-place
+ vmemmap PTE updates
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -96,92 +97,155 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 
-Support HVO if HW AF and BBML3 are supported. These are the required
-features for the vmemmap to be modified in place: HW AF is needed to
-remap in-use vmemmap PTEs with the AF trick in vmemmap_update_pte(), and
-BBML3 is needed because HVO shatters in-use vmemmap PMD block mappings
-into PTE tables (see vmemmap_split_pmd()). BBML3 allows this block ->
-table transition without break-before-make.
+vmemmap_update_pte() may fail, e.g. on arm64 when the update keeps
+racing with hardware access flag updates. HVO handles such failures by
+rolling back the optimization, or by leaving folios partially optimized
+if the rollback or a later restore fails. These paths are rare to hit
+normally.
 
-On arm64 systems that do not have the required hardware features to
-support HVO, the HVO sysctl will not appear, and any attempts to enable
-HVO (either via the command line or via
-CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=y) will have no effect.
-As HVO cannot be enabled after boot on arm64, the sysctl also does not
-appear if HVO was not enabled at boot.
+Add a fault-injection capability, fail_hugetlb_vmemmap_pte, under
+CONFIG_FAIL_HUGETLB_VMEMMAP. When a fault is injected, the PTE update
+fails with -EAGAIN without touching the page tables, as if the in-place
+update had given up.
 
-Because HVO support is only known after the vmemmap has been populated,
-disable the section-based vmemmap optimization in vmemmap_populate(), as
-LoongArch and powerpc do. Boot-time HugeTLB folios are then optimized
-when they are gathered.
-
-Don't support HVO with 36-bit VAs: VMEMMAP_OPTIMIZATION raises
-ARM64_MEMSTART_ALIGN to the maximal folio size (16G), which is half of
-the 32G linear region in that configuration.
+It can be configured through debugfs or through the
+fail_hugetlb_vmemmap_pte= boot option, the latter allowing failures to
+be injected when optimizing bootmem folios.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/Kconfig               | 1 +
- arch/arm64/include/asm/pgtable.h | 6 ++++++
- arch/arm64/mm/mmu.c              | 9 +++++++++
- 3 files changed, 16 insertions(+)
+ .../admin-guide/kernel-parameters.txt         |  1 +
+ .../fault-injection/fault-injection.rst       |  6 +++
+ lib/Kconfig.debug                             |  9 +++++
+ mm/hugetlb_vmemmap.c                          | 38 ++++++++++++++++++-
+ 4 files changed, 52 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 4cce60c2de66..4ec36379d705 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -95,6 +95,7 @@ config ARM64
- 	select ARCH_WANT_FRAME_POINTERS
- 	select ARCH_WANT_HUGE_PMD_SHARE if ARM64_4K_PAGES || (ARM64_16K_PAGES && !ARM64_VA_BITS_36)
- 	select ARCH_WANT_LD_ORPHAN_WARN
-+	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP if ARM64_HW_AFDBM && !ARM64_VA_BITS_36
- 	select ARCH_WANTS_EXECMEM_LATE
- 	select ARCH_WANTS_NO_INSTR
- 	select ARCH_WANTS_THP_SWAP if ARM64_4K_PAGES
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 199ca086b430..b7bf3d5c0855 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1931,6 +1931,12 @@ static inline void clear_young_dirty_ptes(struct vm_area_struct *vma,
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 62868c746143..6f9e572d1a22 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1697,6 +1697,7 @@ Kernel parameters
+ 	fail_usercopy=
+ 	fail_page_alloc=
+ 	fail_skb_realloc=
++	fail_hugetlb_vmemmap_pte=
+ 	fail_make_request=[KNL]
+ 			General fault injection mechanism.
+ 			Format: <interval>,<probability>,<space>,<times>
+diff --git a/Documentation/fault-injection/fault-injection.rst b/Documentation/fault-injection/fault-injection.rst
+index c2d3996b5b40..57bf3604153b 100644
+--- a/Documentation/fault-injection/fault-injection.rst
++++ b/Documentation/fault-injection/fault-injection.rst
+@@ -16,6 +16,11 @@ Available fault injection capabilities
  
- #endif /* CONFIG_ARM64_CONTPTE */
+   injects page allocation failures. (alloc_pages(), get_free_pages(), ...)
  
-+#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
-+static inline bool arch_supports_vmemmap_remap(void)
++- fail_hugetlb_vmemmap_pte
++
++  injects failures of the in-place vmemmap PTE remaps done by HugeTLB vmemmap
++  optimization. (vmemmap_update_pte())
++
+ - fail_usercopy
+ 
+   injects failures in user memory access functions. (copy_from_user(), get_user(), ...)
+@@ -263,6 +268,7 @@ use the boot option::
+ 
+ 	failslab=
+ 	fail_page_alloc=
++	fail_hugetlb_vmemmap_pte=
+ 	fail_usercopy=
+ 	fail_make_request=
+ 	fail_futex=
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..6205508f1261 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2098,6 +2098,15 @@ config FAIL_PAGE_ALLOC
+ 	help
+ 	  Provide fault-injection capability for alloc_pages().
+ 
++config FAIL_HUGETLB_VMEMMAP
++	bool "Fault-injection capability for HugeTLB vmemmap optimization"
++	depends on FAULT_INJECTION && HUGETLB_PAGE_OPTIMIZE_VMEMMAP
++	help
++	  Provide fault-injection capability for the in-place vmemmap page
++	  table updates done by HugeTLB vmemmap optimization (HVO), i.e.
++	  vmemmap_update_pte(). This exercises the rollback and
++	  partially-optimized folio paths.
++
+ config FAULT_INJECTION_USERCOPY
+ 	bool "Fault injection capability for usercopy functions"
+ 	depends on FAULT_INJECTION
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 7c43af7d1ec5..5033dc23cada 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -17,6 +17,7 @@
+ #include <linux/pgalloc.h>
+ #include <linux/rwsem.h>
+ #include <linux/vmemmap-optimization.h>
++#include <linux/fault-inject.h>
+ 
+ #include <asm/tlbflush.h>
+ #include "hugetlb_vmemmap.h"
+@@ -44,6 +45,39 @@ struct vmemmap_remap_walk {
+ 
+ DECLARE_RWSEM(vmemmap_remap_rwsem);
+ 
++#ifdef CONFIG_FAIL_HUGETLB_VMEMMAP
++static DECLARE_FAULT_ATTR(fail_hugetlb_vmemmap_pte);
++
++static int __init setup_fail_hugetlb_vmemmap_pte(char *str)
 +{
-+	return system_supports_bbm_through_af();
++	return setup_fault_attr(&fail_hugetlb_vmemmap_pte, str);
 +}
++__setup("fail_hugetlb_vmemmap_pte=", setup_fail_hugetlb_vmemmap_pte);
 +
- #define vmemmap_update_pte vmemmap_update_pte
- static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
- 				     const pte_t pte)
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index a61464cf7367..ac89c8438df7 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -30,6 +30,7 @@
- #include <linux/mm_inline.h>
- #include <linux/pagewalk.h>
- #include <linux/stop_machine.h>
-+#include <linux/vmemmap-optimization.h>
- 
- #include <asm/barrier.h>
- #include <asm/cputype.h>
-@@ -1843,6 +1844,14 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
- 	/* [start, end] should be within one section */
- 	WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct page));
- 
-+	/*
-+	 * Whether HVO is supported is only known once the system-wide CPU
-+	 * features have been finalized, which is after the vmemmap has been
-+	 * populated, so the section-based vmemmap optimization is not
-+	 * supported. Boot-time HugeTLB folios are optimized later instead.
-+	 */
-+	section_vmemmap_optimization_disable(start, end);
++#ifdef CONFIG_FAULT_INJECTION_DEBUG_FS
++static int __init fail_hugetlb_vmemmap_debugfs(void)
++{
++	fault_create_debugfs_attr("fail_hugetlb_vmemmap_pte", NULL,
++				  &fail_hugetlb_vmemmap_pte);
++	return 0;
++}
++late_initcall(fail_hugetlb_vmemmap_debugfs);
++#endif /* CONFIG_FAULT_INJECTION_DEBUG_FS */
 +
- 	if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
- 	    (end - start < PAGES_PER_SECTION * sizeof(struct page)))
- 		return vmemmap_populate_basepages(start, end, node, altmap);
++/*
++ * Inject failures as if the in-place update lost a race too many times
++ * (see the arm64 implementations), without touching the page tables.
++ */
++static int hvo_update_vmemmap_pte(unsigned long addr, pte_t *ptep, pte_t pte)
++{
++	if (should_fail(&fail_hugetlb_vmemmap_pte, PAGE_SIZE))
++		return -EAGAIN;
++	return vmemmap_update_pte(addr, ptep, pte);
++}
++#else
++#define hvo_update_vmemmap_pte		vmemmap_update_pte
++#endif /* CONFIG_FAIL_HUGETLB_VMEMMAP */
++
+ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
+ 			     struct vmemmap_remap_walk *walk)
+ {
+@@ -273,7 +307,7 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
+ 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
+ 	 * page unchanged.
+ 	 */
+-	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
++	ret = hvo_update_vmemmap_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
+ 	if (ret)
+ 		return ret;
+ 
+@@ -312,7 +346,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+ 		return 0;
+ 
+ 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+-	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
++	ret = hvo_update_vmemmap_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
+ 	if (ret)
+ 		return ret;
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
