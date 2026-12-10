@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.83
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920830;
-	b=RMF58mFRbhNJoJUppGnr4CZWUT0cDBYzXsR8o5plldGpeP3wngogSiLebvDhYnx3f5NX
-	 VYz34CkFEEpLrddVAgBdFUCcjSYAMQmB7iqsVlSjIU9fhGRVj3I5eiruV0MImZILUqabl
-	 W1w2cg8MmMn6eiiamj/49inD2m6OksiucwDDiqTMJimm+I0PYgNqQRishsf/xq2dXUu0W
-	 nzs3dt9BQQnBCY33AMZLi0e7SaBlHKHZu8fJRqvVn36/kGnnBkaaMhJKjge0Km/Z03HrZ
-	 QJZG4LBAAFvFn+5YZPtZbf2FSedbxunn6w+cZ5vbz92ssZeQKZ96MMzMwfPx2jJ18/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920830;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
-	b=0f5VwPB6A9hk9S4f7zcgHFT6OCH4z7K2B1RjK74vMdd0P1JrCPSzDn+jo2dpqkljqUlm
-	 j3RzIAzook80agb/7qe3MYMmkiMz5yjP6rFgRigy1Xv5vRZmXrv+tWDULwiw+0BnG9gTI
-	 dGpVEZc+U6HiKr42p0RyYkFU+eHQ6vzLcSfW2Yus/q/xHDiqUANuCKFdK3PJOFBfO7L2a
-	 jGv9fw9oc2H5CI33Q1YrEgglqYo720s0CeMEZs3U+e98FLdupWj/mJ5RKVSmrDjaK1DMM
-	 yOzQ371Zd8k5mvYBF48YrGlt49PfxSJqX/Vzs+JP9XgwaK1ipFP5iMwAx1GoyFBd76Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.it;
-	spf=pass smtp.mailfrom=outlook.it;
-	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=U4HEOkxQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.83
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19011083.outbound.protection.outlook.com [52.103.23.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796920847;
+	b=CuMsgK4pcmMmbsOSQHqnGyZScs1qLQ/V/+1pYhHpymyQrMNmoB+sHbnQdMqyWS12nISj
+	 fykDlQtr+hWCTQpCQB15N91tNqw3yJX3on4/J5+ydS/oyWYtrguZz+iqWVd46EIv/7Qy3
+	 kCX+9dN9x4byQYM53+1jIkTonDbndKseDrEBCCu6RAqrwhTip5id1pLLJT/kEeuaCIY8S
+	 LG5vRE504t63Z+z40Qvg+vMi8yMhPKss14G5Sg+zAHTL2NwMg6SyQSNxRVQhYH9LklK/d
+	 1ztwZNqx9gyxkEjcFqFe7v4ZIrn6/fLqfEk4ZrLUPzruhwM5qTA9To/wXRxGe8xGvNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rebCVvsTWLun1tQhIqqgL3zFwEi3jWPO7qSGRpIyPkE=;
+	b=RLfe02cR8KzBAaFuXnWG/NQfv3doCNjl1RkB4r1ANtDviL8Qv836a76Nmf6Ig2TUA3Mb
+	 sJfj+SrdDiyempPdxKDtoxOvt/tkLNVwbga6B+cOMrYDsas6+VdBv5yubkTr8vVCHXSVj
+	 BwOj6v2A0CsLa/lvHIE0+YoOBnOF7OGaYa338uVk6nXzqQeowpwteKD0hQyvRGTpLYDVT
+	 +jD268ypuoXCxsnF4s1Z7rtuNaNuVpgUPIo4iKh8EhOMODvb/JJd8wtGHGuGosBDn0NZp
+	 VXXVbWXzpCezPSD4Kg7xcnlabrIGccQQIWchh8QNtLksAdyMV5Pw5noO8aGnZd3ezrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=RTEvZZ1X;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8910E606A31D;
-	Thu, 10 Dec 2026 16:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8910E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487A9606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487A9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=U4HEOkxQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E0wqeb2qgcs+O/2W37d5sePfF394ot3AoeLJ3N9c39AeIl38NyT5obECTYesi7nPgwN2l5PeyBYhwP0EeydAeTET8H6OKC9rLzoFWpbageNjKxSBy9YhtFGXnNC4o7+8VDma9Jgg+10QVXKSucz0oeM58MUCluLPe379hV+XqX23PVtYWwq9P0icEbti0pncRfjcW0NaO0JKQeVc1wzdH2drkbJHvqZAcEfq6nfkfCw6we+r1X1kPo666KCfmte42lkGSiEZaFPUjFPczliexEbhb90UuWxiwNIFewVbTdaDG2QiDu/Pd6UWgAtMWLlAybxjZTJjyh+QwUpzMQ4ckQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
- b=kky+pPniryvmZiCtwuBcJDUrpXY6fZvJU4GWZSoYbSm9D5oy2/fIr01up1UG0COrZ5pvIgD9lb+22iMlJ6YjbJ+PQlgVYY4awO4u5mEfhWx7KJykoeafiTG0PnNbieaFArmY9kF7VOAjqdKvZWRKwAC63FXfehYFJcQRZnHOF+Fs01YddrOZ7ugS3Cm8o7dliW3UP2Q/vvZBIFOyYPOYBk7ZTEneWboZhaXwPxIn1ZIKTOQKbmMu4dX19weCsbpJ9IjS2TZCG/fE/TU5HCT/YnKJwTaua8fbrkmwnWT0QZF+k8ShCp9fekwMiFcR/7qgra2srURQtDZ/NMdPW/409g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
- b=U4HEOkxQsmG7S+u/4IO5CSLKQlo90x6oxNe7XLfU60CIgSyoT5SGWhoRWgS5AXzlzy9JWH/0LmG76toUAFk2oZ0rIUkjbKZ6RxzncKuh1cozkL9QMSLMlUATwf0AQi8yxpzKWFv350QM5zeEQTHR72YWn9LXvUtRO93npF98jzn51wI48xAKwN5QSMgxm4QvRZKUOo2EbPAkGAqFTRiCL9+1wgGencYcA1RC6XOBuUhMsH4bog21okXyaNa48XDhbrzFvW4IwhAZV7OsszPY32mxO4ZapqpqwB6cpn933HrpF+k6k/M3fDkEtsgHtVPiYh7p9TJN7sK9xgl0FFwbwQ==
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
- by CY8PR19MB6916.namprd19.prod.outlook.com (2603:10b6:930:60::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 16:40:24 +0000
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 16:40:24 +0000
-From: Marco Giunta <marco_giunta@outlook.it>
-To: xiaqinghuan@mail.ustc.edu.cn
-Cc: alsa-devel@alsa-project.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=RTEvZZ1X
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so211695e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:40:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=arduino.cc; s=google; t=1796920845; x=1797525645; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rebCVvsTWLun1tQhIqqgL3zFwEi3jWPO7qSGRpIyPkE=;
+        b=RTEvZZ1XH45tCTY9wnvI94nsoXO1rEHwX8SXET8JPCvvMZY5pFGD1na/QfY3hrzapK
+         tkeDDuhA2JgD90MBIJAaGcWHXn+FnbjOt0ESWcywVZ6k4d4NEaC8f6p8/DJw6KMKURBf
+         TMxkRz1vetMIQGF1OsCfbnKnBEj/Ze7MLRpj4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920845; x=1797525645;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rebCVvsTWLun1tQhIqqgL3zFwEi3jWPO7qSGRpIyPkE=;
+        b=f/EnY8fmuauggwx5kUK3/D+1wn90MhIv+jTyFTG52GOR1uQmWaV2fVSXz2pP8XQlHR
+         CwecrTGjAycs8IXQjqdrtfgF7M6vaZLM7T7XyPay9B+lVL6beE8ybD+htM5aUmz8yxnP
+         fdrMOpDRKyP1Bh3TusWmtL/Yxyrcf5VdWXD6g0fCIsV8lYc23/y7jJczQonjW50SBGVx
+         +zq/MANytGQK4QK1yqLO0VY4nS2acNr7ye8N0RKE8xy9h0p1J4CMEPHUwQXXZhuWZUFR
+         oEndV6YQQ1KB45ipG5nFpJ3i9FS62btwYoOyWZG7W+8BTQqbMHumNAwoq3ZDTg0LuGFJ
+         Wi7g==
+X-Forwarded-Encrypted: i=1; AL+hErH1N4c5jadPQuoa3HUwQCIKyJEI8baXsl4X25NJ+ixNoefvPUkjsl/UmNxkxE5Af0CGKKDT5BVADksWcL4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XbfsBRepEvWMX+4THOXlTf+lNNKVK05QOjIYeTde6Z9vl/uwL
+	NCgMZOc28/3AVyZ27icH+JgC6eZM7L2PWLshPXxp/HKVYzJEKYo3NenHaH9++ZBiRsk=
+X-Gm-Gg: AZFdTZdrW1wXf4/ULZ4YgNSlqVFvYy8IYSk3oSclyuTl58eLoPegGy/kbzveihAWSAW
+	w6Uc2XiAzbDeQ1u72ifhiBKj9yJNViEYGdefGctV8G4Tt3YABaYmxPZWMUiuZJPw1Ea56Lpj66x
+	NA1jvMDQOujUxhTcsWpCxWon4fDGEmZzbTKMmEYKkZmE/Chb1eMacP+qPB6kXePIK4hLcA+/yRs
+	5Na1ZXSkIAf02U/GH/IKtA7uJOhJ8Sog/wtGahYC0+5A9INeuQiFHIPD7sHZr/+h4s4SIpvt/MF
+	TzCrBHZocKptri3loB4XDjJkAdiS4mH+H9izI3ysu9L3aspY4wIZjRQ3uBJghQFLLBiDKBdRh9R
+	JdVc32etoClAWcp506OF+UAJjZSY/jvpn2f9Es6kN5NSShMESqa6Nvh6vml5KMoAyadtYH3cM09
+	xPevdtin3wh8WD9gfTNcPmD5y0ta9Fs6/aADQbetPdW8q8okU8DPEd+iGw1b1ZiPvF7v3X//LtA
+	mHbKprpOYiM5qDbiJt5MZp9jvbkW5q4at4RkU153a8UuX8MWXZb4P62T899xmxtVvQzlzJhywLQ
+	dzKT9NkVemoLr9jxxVsQu9Tg5dOUI966k0jCy7dlLpAnr16gmhl6kNev4iOgrag=
+X-Received: by 2002:a05:600c:c167:b0:4bc:4de:39bf with SMTP id 5b1f17b1804b1-4bc0ed48430mr115311085e9.14.1796920844728;
+        Thu, 10 Dec 2026 08:40:44 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2729944dsm1124515e9.5.2026.12.10.08.40.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:40:44 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	l.rinaldi@arduino.cc,
+	David Gibson <david@gibson.dropbear.id.au>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Ayush Singh <ayush@beagleboard.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Hui Pu <hui.pu@gehealthcare.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	devicetree-compiler@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	marco_giunta@outlook.it,
-	perex@perex.cz,
-	robh@kernel.org,
-	tiwai@suse.com
-Subject: Re: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-Date: Thu, 10 Dec 2026 17:40:10 +0100
-Message-ID:
- <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+	devicetree-spec@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon device-trees
+Date: Thu, 10 Dec 2026 17:40:31 +0100
+Message-ID: <20261210164033.645863-1-r.mereu.kernel@arduino.cc>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-References: <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF000015C7.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::60d) To SN6PR19MB2303.namprd19.prod.outlook.com
- (2603:10b6:805:56::19)
-X-Microsoft-Original-Message-ID:
- <20261210164010.55714-1-marco_giunta@outlook.it>
+In-Reply-To: <20260826094950.1088288-1-herve.codina@bootlin.com>
+References: <20260826094950.1088288-1-herve.codina@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,80 +111,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|CY8PR19MB6916:EE_
-X-MS-Office365-Filtering-Correlation-Id: aef36534-331a-419d-dc5e-08df56dc495c
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|25010399006|51005399006|24021099003|55001999006|19110799012|8060799015|260925184616899003|15080799012|5072599009|23021999003|1602099012|40105399003|10035399007|56899033|4302099013|3412199025|440099028|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?FiaSJ9KTORUiULrDmXHs3lLaWktMDVupc95T8/cAtx0+5rYoAzTRlOrOQstf?=
- =?us-ascii?Q?jIpgHrW0zUPOJ+Dd93ZgoEz1tHLb43Dlfv0VJyJgOkXRPHNw58RyXd0uhnPA?=
- =?us-ascii?Q?AAr9DkHq2742G0tsHBcN0RufsK9BjSOz1NxySpT8/7F6YUPXVJy20BTtk37F?=
- =?us-ascii?Q?+Iwusw1qaFkIT6HSf1gxRSJblj3Za4MNAV/+CTpApNS/qrEVNSQboE07rESq?=
- =?us-ascii?Q?LRuMBtnT66lBXS7fqaXHyZfFenvcmG2Nu7Ozt8lvmBesItJ6uwMwO8BF8vFQ?=
- =?us-ascii?Q?92Ys40vU34YhR93q+FA0f1P2cE9unhU4rslxaU1BhqkxoP0lAtTw+lOMHMkM?=
- =?us-ascii?Q?1qIxB1ktUORAHetQ7dx4J72EC7LvNICDbTprA0AIdEWcyjg/eTYxfdP3Aqcb?=
- =?us-ascii?Q?Vzt+krfMWRIMQP+kzaG1T+7p7T5LJoNAWKaBvwkq2yy/SutwEdWecHP+IcN+?=
- =?us-ascii?Q?qRCuN66ddyntzwSkQNwlwsiT7UaxjOqqEOWCtYx810Lf8TbwdgiDfbZA5m0o?=
- =?us-ascii?Q?eFUv8b8ZJBcp15nKbBLEyi9G+8dRJzuk0niitxh6TWX7OHLYWsnAUQLfsXG1?=
- =?us-ascii?Q?ESM00plmqlrPm8M4MySt+QxbJVmn46noF1b3eRS9Yk3GQyVD/eTiqm1Qugs9?=
- =?us-ascii?Q?rDBbPPIr3OfzlGUl6TL85hsxYuToeaheXzhKmHCyrnaALbNQZv6k/GW6G1Wo?=
- =?us-ascii?Q?q9HnJtLGXMnjBW7Udm4h9Q2LWAOJnLHplPXh5f94rqcp2LdHUSMKMFPWFDcz?=
- =?us-ascii?Q?GFlvqAgHsma7OPRHMmAcys2KEdDBrNr9HPnOwzkrJosCEFOkkBptagCOsa+T?=
- =?us-ascii?Q?ASswcSsfv1Vt39Rxv7OJhVDEgPKhvZ30r6xtJMbC1xmEg8gVGEBXU9/GFKYu?=
- =?us-ascii?Q?bPXFRef2v71bp+oWhVytPhnvq3SkvH992SO05P2CMt7eSiD21mRWJaHhSpBi?=
- =?us-ascii?Q?d4AzUQEO2jdyVlL509KLDp18FWmTZuD+tzLQVA/GFcgqSDbCkpdLF1pSENTB?=
- =?us-ascii?Q?kkAL/CauX42T++BzK7ecwZFd9z7H37FhDDltvFPGoKun6Qg=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?nxyQ6jntapLWIzQp6jvFkY0dJ2qLDdFCrn3bv65aU9VHm8ZL0PzUrOUhbEFh?=
- =?us-ascii?Q?yRlUTqEuDxS04WnPtKKAKJKSag7ybAmnjmMCtKxBOmFKkS7qaAgk6mdi3JUh?=
- =?us-ascii?Q?qmL4mfKhecReuctfBMCFC6bJXBfzIyHPIjzTW1DzHe4OOcFWuY3jcEkxHXTr?=
- =?us-ascii?Q?wvcABsXnMnpsipbgepAzddluMOVE0fJ7X4NnqTHHkuI2fhNKKivF9xJZA6Ol?=
- =?us-ascii?Q?2wyJInFkYVsTooeME5zFzdRcZM/GyAWAJytOVwcjyUfOTMWVX1ANffGott+9?=
- =?us-ascii?Q?TpbfluLG/VFUptTFb7M/D6/TDmnkJd1ki5qGCwkMaX1JA4ewQkDEiAYW8Ww0?=
- =?us-ascii?Q?eGx/BvyXNOUsJ62sSJSaj77v89n47tICrRouJoUx04gZtySDPzPlyeBJiC5u?=
- =?us-ascii?Q?qJmGcDXE1mKHTq9IxNu5C2iydNJPgCPd1Crzw5G90EKVqwRmf8UffFb/+13W?=
- =?us-ascii?Q?GBcDJbK7SRuJm2FtR+9K4itaPtbQI/YOBkxRrPhUz3rTeIDAMMmATdsAWrCx?=
- =?us-ascii?Q?edUKEw/QKx1cPdLHyCA0w8Pu+zeoPbUgCmv+seW2NEUXxqyqS/cGPBLiaKzg?=
- =?us-ascii?Q?ZzLPWZJwYuUCw2KJdb1TMpMArfQw/s7UtYCnV9JHd3rd1/5HjUvLAWepgVxZ?=
- =?us-ascii?Q?mno/WTAE7xw8f9oEn7U3WZ59Onr0iG2bRw6LIiOIt/IO/JuctfUP0bVW8v+m?=
- =?us-ascii?Q?SBw3j11VNjgjoFvWbKZ7wRo8JngBumQbLrJdZU82ZDs+ILz38kCTKz3GiV6W?=
- =?us-ascii?Q?WDqrEGmasa3izAr+T06WW9KROrOqDPaTYcgaHOLU8jtNjsHJRZVQWCO2hH7S?=
- =?us-ascii?Q?c+ONk9qzBcUJTySvwNqbtMEcIGaO08JGjJ3fF5hgq017rsyACd2PtpMD/Osj?=
- =?us-ascii?Q?XnkXRpl1XsFCnX56fT/uTBDf0KIPcIanjKewy626d/evFiGQmqs/jXiSr77F?=
- =?us-ascii?Q?fGikSXhbkqYFiFYC9Ei3WKZptNIkKf7ESCxcCdLiE+QrAcClU1aPhkWskSQH?=
- =?us-ascii?Q?AirtGeZ2wuo7QAtJAjqDLa30fGtWTO4EGR6TbP4Am80jxSuYiHP50DAa0SZL?=
- =?us-ascii?Q?BQOEyYFoeKm3UxCtgqX061I3ektdTi1coYZ0xbzLYdgQx1xxgd7VaGY+L+2+?=
- =?us-ascii?Q?15rBVo+d7XItWmGxSqDAA1obk58qNAp2qGVT2u+tFqsNWjSDQK7PHLo5zzGy?=
- =?us-ascii?Q?kShtRaBj3QS4KdLMah8rVRfT+3Dzh5k3ZS16slp7nOoNln1qAJWRL2bhRxR7?=
- =?us-ascii?Q?4+HRLEDVMQ9Fc6lwg3xW4qBYv3fTDM1xt6Xhw2w67AdFqknRTYy2br3lU8oX?=
- =?us-ascii?Q?83WCe1N7Qy2K2BSeYgxBenAPLHCQpyL8fb0xWS51RHIg2iwCuA1vatugvRif?=
- =?us-ascii?Q?S9VvGZIeMrQZQ/xui1YaudCEKyTv?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: aef36534-331a-419d-dc5e-08df56dc495c
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR19MB2303.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:40:23.9935
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR19MB6916
+Content-Transfer-Encoding: 8bit
 
-Hi Qianhui,
+Hi Herve, all,
 
-Thank you for acknowledging my concerns.
+A data point from a user of this series.
 
-Regarding the trigger-scheduled work item: you may want to look at this
-thread, which Mark just applied for aw88261. It deals with hosts that
-only start the bit clock at trigger time, so it may be related to your
-case, though to be fair I only skimmed through it:
+We use addons for camera modules on two Arduino boards, the UNO Q
+(QRB2210) and the VENTUNO Q (Monaco). Each board gets a small overlay
+that adds its camera connectors to the stock mainline dtb and exports
+the same symbols for every connector: connector, conn_i2c, conn_csi,
+conn_pwr and conn_clk. One addon per camera module (IMX219, OV5647,
+IMX577, IMX296, OV9281) then applies to any connector of either board
+with fdtaddon -t /<connector>. This works on both boards.
 
-https://lore.kernel.org/linux-sound/179685900079.65207.10591789349078820177.b4-ty@b4/T/#t
-commit 8b9cb258abf6 ("ASoC: codecs: aw88261: complete the start at trigger time")
+The one piece missing was carrying /export/ symbols through
+fdtoverlay: fdt_overlay_apply() did not handle the export symbol tags,
+so the exports of the connectors overlay never reached the merged
+tree. I added that on top of RFC v2 (2 commits, with a test that runs
+fdtoverlay and then fdtaddon):
 
-Best regards,
-Marco
+  https://github.com/SuMere/dtc/commit/73d316776d9fceb2804bcad15e4409157b08d883
+
+I know v3 will change the implementation a lot; I'm happy to port this
+on top of it and to test v3 on these boards.
+
+Thanks,
+Riccardo
