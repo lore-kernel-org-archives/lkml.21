@@ -1,84 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917178;
-	b=e76IpAWAhL1rKOtQHZ6couPE76ucLUPcSh6av6mEB/PL66CdJGiIENcwkoFR06tdgExl
-	 dRXnXRXHc3kKCDk1en8nUtyBz1Gvhi9Y0WHpRf2VmJkhXATcsrcvwdp7pxE/SN7MgTUYB
-	 OhaKDFdMlZJsmKg6o80sUIGCNibSzHn0Iqka0P5gxjrqPOw0KnTUx22Bj3Z4VIpr/vQIF
-	 6Mq55MVzpicY6xw1YCfEv/bZbIcfFKiUNOcLu/yUVDdnk918yxdfqgn+ud9n8b/6dpJES
-	 thKyvzYWiOao/BSDfdKgY3jEjPBIRbXBUNEb2JNfZoHUa+J0/nhLJzSgLW5rpgimPXw==
+	t=1796917203;
+	b=qNE7/tobLV/PD+DLhp3Ll5IrH92h1gQNaEFctoOMUHr5TrmdcYAcNXUYg9xcJ6ISztpy
+	 NbRk7oPXL4KpoiyElxpZA5OBDug4Wd2zCIOg7sZ/J5x1msZdTRbYJB3Z0M3ALKzwcmElE
+	 QZZENdEeGjtoEV8mmFOGYu5qqYNct4AINMtdepWvUtVxfixEGuW0yh+2McraPid0suXUT
+	 tcGPjx0kjNpM+nRHVOLx3cCuMow3+Llgx0WXdr2N9DVrVziOIIwSyxNAFQkZqXhUYt1Pb
+	 KG1ih7zdMQHtCkz+yWZc26euP7hxprzMfmpAT8NLMdRVH9EhlXskfLkMJm6YqVWE1tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
-	b=FSeAAR0I9skjZIF32HsgE6XYjOhWYcR5T4xVZ+QYSllV/97aafXvsoPxtAn6ViRFSzx3
-	 WPbpfznqbtXFkhg8q5NrLFY1lwGcSgad9BbdYIkmfKBhp62nEM9x9PLVtYim4dk9pZOrz
-	 sefwdegccTw65TumyhgYzn7MeW7noDPk9wPJBGHvUaUEhVYjdKINZR1MOkWLfSi9hRBZM
-	 z4c6RaQwvAuRtbgodzN2BIXpMnjt1d8tdr2P8yc/jexzSxX9cs9xFOFyomhpINOvXzBJq
-	 FLbpm6kykyW7b/c8s94T2fGdZppfvjy0AgwdhP9Jnq7SDbhNLBHNTRUIo9XawzkQSKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917203;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
+	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=3EvWFcDeypqc2hNlrE5MmMDjjamlTekfPGpWE43QuSs=;
+	b=ZyuT/g1zm2NGT8jU9WCwCgQhtRFa8sx5HsTeUoytL54dWf9ftR65GFYSW5jWa2MQ2GqX
+	 2q0PaesVff5obrbPQcg9jn9wbpsV+dC3MT7oMk9GwcVtKBEUjMEq7ENCvz6bYUnNtZC0o
+	 u6pMXtRjdWUlnxMSYY28lJoCfrUhjOcn5HxcTgD/wBc0iNqZ2wEN7DA1VuMEY/nPtd7J5
+	 duT2X2LLEb1sGHE3F+/52AqsoRaZy4POTZOdspzY7nU7TqN8eEKMrp2A+RqxsPf0hp4Wt
+	 Z3zBmK+NBAIrw9zXAfriZkdWj/9QEfBGaNcETlumoKGq6/5wBsO93F+2NJr9f0sGp3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BtAY0ID6;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47C4606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47C4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EDC4606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:40:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EDC4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1545670f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:39:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796917176; x=1797521976; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
-        b=WLQalt2gfDPbyKxhW2AMs+eZ/Z0zP1TuIhlIxSflBemFnEoCkMi2yaSQiN93buH4L5
-         TNbNYy+BRwz7Ok92L0mn+IrzpacSnKH6hHAaiCvjTOKLneqsqk1HQfJE/Zy0YPmOY4Xu
-         PCnM+7aWl7JCcSCsoNpWsTwhJtfZYKV2QRePaTZzAFhyNGhu8ecNpY0kp7djHC9oQIyr
-         MfXw4Zr4fZukHlWNe8cOcUQb7fBEXoPy8iPEGdeZP0yoqrux01RYjQ9kU9OgxsqVzkVd
-         +LvHBMxPRjVF+GxyNZg0viB2dSjszPpeINUXQTUIsd9qa97k0YRpNyEOzewxI7T+tBaf
-         ldQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917176; x=1797521976;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
-        b=1CJAiLYMsFOwidPNgk1q+DBNdc3BxKpYEI3fcAjLPWlA6JCBJJj0y8Gz91/+aKX9q4
-         o/yXzOD7Kg8XQ6LFF5qTwdEo7fgDfgp2EPG4GGbGwEwVK54rTd3SRFB4z3SudbVOiSYp
-         yLxII8RAQpWoPX+zeRYauww2GQ66SfCuYIPM4dVIDetv8dpNfYfTg+rpcWHBqBbpwFEF
-         em9fAQGKlmLo3MG5agYkNoYrG5BHVMVZUQ4oemEgWsR3H+oyZugaVAocfrMJg6tI084A
-         YVub4zXOefXfqqViVoQQtHWbUFo1lakvtQWGXUHjJHil6k5X5dqxL8xji4ZcB3071qgv
-         KSGA==
-X-Forwarded-Encrypted: i=1; AL+hErGAlhhzingHz9p61YAWL+bao9Idu9WS+y8/Y77MuogTG9KbHuSubnXFFeBOCZzW62SSmmlbWnSLJpNy9f8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNOmMzHSO07M6tdmMgu2XnuMsQeVDLuTEqzaf2rNrQC0ILWCXp
-	cNBePI0mhrs9jHj8X3GDFWrkIcVWGiYV4kBg3EXS80cvBOJ4A0yj1eruaKISWEnLI0U=
-X-Gm-Gg: AZFdTZeYIcah0RkN+f69XyrSxbdE9bELk6M2xaTIUSFbJ5eRb7464BW0DHAyrTdesw0
-	NA+1i7Pc60doMgYogUbeHTiZDILag7O5h4LvS0U1SstELe6tHwY2WA5rKaRJHZAofdKqEdv/kS3
-	fRPi9Jt9IBSJVL+y9svArJFx3O+HKcKM1ia8OxRhUYpY8ct3N1blBUwBd0taUYVsdKIB5qYcTUU
-	ooIVY2vKwROy7JnF+3ds+oF/PQAGeq90iFvsSCAcYs5xo+XA5kiHBI0xQzT/IMa242qBpglGw3e
-	lRFlAPt4asUQCu9Mo02a6arqf30ix0arTwjkXK4AVc3aw4QB8DLGAFurSCealotB8UNc9VtWnEZ
-	4PHeTkRmNvPPOTuMmcUXoHY97c9wrfPQcQW45FjyF+DQf4nvE6XcwOIh2xBHrzL+hBQctkI9NfM
-	mAQG1YVsEiYpyhtitEp7AxTPFbOpdWGSoL7FMl7gHQHzqCPRZko7w9Qmy3CacXp+EY/8ILww8ZU
-	UUjUiJtlpxxI6pi/pzQrh51afvJTiZV6P12eFBudh5AVqUieY8ATRuT7wOJauOgnmwqTtrX96wA
-	F8iHQOHHQqHKna03CIFb5O60050drZsmtZ73l3bh6hBlS0SRbMESPZdbCA==
-X-Received: by 2002:a05:6000:4556:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4e04d62501amr7466804f8f.49.1796917175769;
-        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm13449665f8f.48.2026.12.10.07.39.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BtAY0ID6
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7rk8Y4179860
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:40:02 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=3EvWFcDeypqc2hNlrE5MmMDjjamlTekfPGpWE
+	43QuSs=; b=BtAY0ID6f10fENje0U280BeqE7RSdFc5xAyWTqfWuMuZoNBJ+k1py
+	Pjl4qv9/qKtiZaj0aQTOrsW+wQmsnp1zbWG70E9qbe/Vld5I2w5YmgzbmTyBKWF/
+	al+XkflGglkm7HCUC8r+dRbB7uiMZRHcHssNHZXGOxaWq533FA8XumRHcSyr+kne
+	1LjSXfyOLjkwnJrZbqCPlcNxwhmuefca6bp7SO0/CY8K3TKYy5iqr9DzKzBZgBd9
+	HoGGZ7QeIhl8pmPKXT7Ag4ERWp2SElCfFAP2oxRww8J7E4ExS23vjjMRkZKl5lXD
+	sKuTZJMXXA+MOWcF0/mVe12eZ2XltOX3Q==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfr37296j-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:40:01 -0800 (PST)
+Received: from twshared98031.17.frc2.facebook.com (2620:10d:c085:208::f) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 15:40:00 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id CCAEB3078B592;
+	Thu, 10 Dec 2026 07:39:57 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        Li Youhong <dayou5941@163.com>
+CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        Li
+ Youhong <liyouhong@kylinos.cn>
+In-Reply-To: <20261207094206.3060084-1-dayou5941@163.com>
+References: <20261207094206.3060084-1-dayou5941@163.com>
+Subject: Re: [PATCH v2] nvme: round physical block size down to a power of
+ two
+Message-ID: <179691719783.2441095.1093033024903587008.b4-ty@meta.com>
+Date: Thu, 10 Dec 2026 07:39:57 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,81 +81,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:39:34 +0100
-Message-Id: <DNH5Z5YAAJI4.1N1SI4K0NKDHR@linbit.com>
-Cc: <drbd-dev@lists.linbit.com>, <linux-block@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <co+4618907cccdeffa@bugs.sh>, "Xiang Mei"
- <xmei5@asu.edu>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] drbd: keep discarded packet size unsigned
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>
-To: "Jens Axboe" <axboe@kernel.dk>, =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>, "Weiming Shi" <bestswngs@gmail.com>,
- "Philipp Reisner" <philipp.reisner@linbit.com>, "Lars Ellenberg"
- <lars.ellenberg@linbit.com>
-X-Mailer: aerc 0.22.0
-References: <20260927142033.297349-2-bestswngs@gmail.com>
- <DNH56771HJG4.YXR5FS827LTF@linbit.com>
- <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
-In-Reply-To: <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX8IDMtRHD63ix
+ W8HaoXF+YY4e6XfD6smHpuKsFg2XkJwLwBJ+hiu6uVV3thGYcJ0A+Yld1RKFbS4SfoI9GnqaA+q
+ M9NxNuep7U2/oJoM2iNE46KYeiT9TkdodcJHrOejoLBBwHoz3XtkkZNpx1urTWrPJrfvtpLbNz0
+ v0zEaol4fl3ubR72bBiMtIr6WgO5VfljFQn8L0y21X8eLlttT4JyDOuni7Cn1CA52bNEHu4qx2u
+ 88R0Fv7MyUh2BbihoNuiLdHmqqi9Uz9O0JJvRPE1e6iDVKrsZ/JHYuYJ4XdjbRXcL73TPVKVoo3
+ 7VQ7Cqhby0CD7bhw9/GVTXoFPx2qWxU9AB1xaQ6B2AS+lkhkl6bbn64oyWoFZcE9T7UPRTG9T3p
+ 5sx/AXS6REqB/yqGsVg9o0GRwiPQiJkhDj7b7v6SxpNxvriGzUEHOVvcBZtvW1JeMp2vJYAxHPv
+ 6Fj+/gxrxjYef1QTP9g==
+X-Proofpoint-GUID: 0MAG4QWwCMFdL9UdAtEmoKxJs7rGWTlk
+X-Proofpoint-ORIG-GUID: 0MAG4QWwCMFdL9UdAtEmoKxJs7rGWTlk
+X-Authority-Analysis: v=2.4 cv=f5bdl+yM c=1 sm=1 tr=0 ts=6b1ac7d1 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=2ASepObq-0otufXe:21 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22
+ a=VwQbUJbxAAAA:8 a=ITt0sXajbyq42NLgGFYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX1Z9LfNCUu5KS
+ 4LCeN84PHsGoVINm8ZJu8c0vSUMaijWMfUf4U93zHwoeFOxyKQQa3IBW6fKrObjusWnXJtjm99v
+ iQdBz+8GX6OOHGqITti/yKPzCB9h0+c=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On Thu Dec 10, 2026 at 4:36 PM CET, Jens Axboe wrote:
-> On 12/10/26 8:01 AM, Christoph B=C3=B6hmwalder wrote:
->> On Sun Sep 27, 2026 at 4:20 PM CEST, Weiming Shi wrote:
->>> Packet lengths are decoded into an unsigned int, but
->>> ignore_remaining_packet() stores pi->size in an int.  Values above
->>> INT_MAX therefore become negative; min_t(int, ...) preserves the negati=
-ve
->>> value and drbd_recv() converts it to size_t, allowing the receive to
->>> overrun the 4 KiB rbuf.
->>>
->>> Keep the remaining size unsigned and clamp it as an unsigned value so t=
-hat
->>> each receive is bounded by DRBD_SOCKET_BUFFER_SIZE.
->>>
->>> A KASAN reproducer reported:
->>>
->>>   BUG: KASAN: slab-out-of-bounds in _copy_to_iter
->>>   Write of size 32672 at addr ffff888027129000 by task drbd_r_r0/5002
->>>   Call Trace:
->>>    _copy_to_iter lib/iov_iter.c:197
->>>    simple_copy_to_iter net/core/datagram.c:521
->>>    __skb_datagram_iter net/core/datagram.c:435
->>>    skb_copy_datagram_iter net/core/datagram.c:537
->>>    tcp_recvmsg_locked net/ipv4/tcp.c:2846
->>>    tcp_recvmsg net/ipv4/tcp.c:2949
->>>    inet_recvmsg net/ipv4/af_inet.c:896
->>>    sock_recvmsg net/socket.c:1159
->>>    drbd_recv_short drivers/block/drbd/drbd_receiver.c:322
->>>    drbd_recv drivers/block/drbd/drbd_receiver.c:331
->>>    config_unknown_volume drivers/block/drbd/drbd_receiver.c:3624
->>>    receive_SyncParam drivers/block/drbd/drbd_receiver.c:3671
->>>    drbd_receiver drivers/block/drbd/drbd_receiver.c:5366
->>>
->>> Fixes: 4a76b1612f35 ("drbd: Map from (connection, volume number) to dev=
-ice in the receive handlers")
->>> Cc: stable@vger.kernel.org
->>> Reported-by: <co+4618907cccdeffa@bugs.sh>
->>> Assisted-by: LLM
->>> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
->>> ---
->>=20
->> Looks correct, thanks.
->>=20
->> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com=
->
->
-> For this and others, I suggest you just pick them up and send them
-> to me. As it stands, we're throwing conflicts with changes headed
-> to 7.5 and the for-7.5/drbd branch.
+On Mon, 7 Dec 2026 17:42:06 +0800, Li Youhong wrote:
+> NPWG is a preferred write granularity and is not required to produce a
+> power-of-two byte size. Combined with Atomic Write Unit Power Fail,
+> nvme_update_disk_info() can therefore set physical_block_size to a
+> non-power-of-two value such as 1536 when LBA size is 512, NPWG is 2
+> (3 LBAs) and the atomic unit is larger.
+> 
+> The block layer assumes physical_block_size is a power of two: stacking
+> checks use bitmask arithmetic, and blk_validate_limits() rejects other
+> values since commit 1da67b5b1754 ("block: Enforce power-of-2 physical
+> block size").
+> 
+> [...]
 
-Sure, we can also do that. Just following up on some old patches that
-slipped through the cracks here, so some conflicts are expected.
+Thanks, applied to nvme-7.5.
 
-I'll send them all to you in a single batch.
+[1/1] nvme: round physical block size down to a power of two
+      commit: 23d20e47c809c0cdacee1f7950edb6f2cbc1591b
+--
+Keith Busch <kbusch@kernel.org>
 
-Thanks,
-Christoph
+
