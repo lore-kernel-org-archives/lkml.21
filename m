@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796881265;
-	b=gom+J7Euum7tRQ51yrP3QxKNot61Hmt0zhQ7+p7qujZGk1diPPCA1qd57x1bb7cZYpvW
-	 c6/VhiI/RooafOEhGE+gmg9MbfDoQQ/XLWa8/84Xxz40rT6ySOkotx0SIpssFjwJj2kVM
-	 6ODg2XMiE/lRRGxMZyrwCmUAiEmVuL08bMKUGO67Mjckdi/2PA0aG8GxFO2BHOgCgiEfu
-	 qLBSXbnd0Klz+Zv2ceJ8uus4Vs/7PXsPEYUWK5oIO5dilSrwVw7sg0jpAb58ZtdzxzmZn
-	 7GBQfiT8//CUlI3mHB97iGvyAKSS4yfIhJr9R/3rGkTmuleT1rQyT0ffVcQbTqxJeYw==
+	t=1796881386;
+	b=eoISCKe54rstPNY63OONF4bH9K+QBlq4DPAk/bpYcyDo9ZTKZqd2oVwtBSjqcJz4ISAE
+	 M5yEYeb0iemXdJZYLR8LoVXwxbXm4JKUrOdrePhEFmvf535Kyprnmx1yWfmQXgmB7Y8VU
+	 DgGhDvc/R5uxZzXkEQNSGDycJLUp3NqPGCsdq2+rrkatiBPePhf8yXztAzb+psJQ1N3BG
+	 u41nkuURqnOnZSRhU7/4uyt/E7sKF+Y++D3+NisdneN4lC9vXwkgXjuyw0HGyPorB+R58
+	 28y/ytOcZksAX+V8ecbqDhFO8xBbhYzwFq2kar/oRs12aXRe5xfkDf87In4/4qo0+kg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881265;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
-	b=aULlZDopb+wUia9iVsEqiFTNvaqgt/tXIhPEYenU1pn3AZSMBz+15hfIUEg2SB4r1dtG
-	 5Z0eeCpuMJJHCKOHMuwqX2LgXCE4jJuaHCj3pdiv6N6RuprBTpORon/7eu7QPa7P0P4Pw
-	 NxAqhNzdnCZwjMqNBBK/2HvG9KsrlyFijNIeB3JcVPzfzu15nKqAMnrYISpe0DwHTeC/q
-	 cOTkTMf/73JyXGRe3QOHo5xrp2AQW9Vnlg9hBQKV+Yk2isz6Fl8ZFo6KuDYwwHERfiPBH
-	 jzbYRcNK8QB0vZDY3wzvvT1mtHRY4yQeNk5nP3HuMIQnpKyRYpzFgrG3/7hHmYfam1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+	b=Ixlj3M3F9YWOGxai8oI683VO819ysfaGDMV0qVy9FljxOsxVINLyIzEw2hIBkXzpccnj
+	 HRcN/5E281Jm08tHsesTDm4BuW/PXf28Jwv3h4CfUbVnS1m8VeELDnbBMpq1ib5B6XnbT
+	 tXVZIDUNmCPa6OYzgbDeSfwe2QnBCkjqU0AU7E76A/xh+wqHUwbtPKjNp6RKaS+lX+jFn
+	 sWR46VTy+0D1z+fsamD7wFY/LcvGDV2RXe9zSCNAwHL2UQFjr/dKNkH5gvk4XL9aCJS0r
+	 EABViYF1jaEMJ1hBKhLzmbUJM+qrAEk8SqbPg5cuWzLyGgQcQyPeJuASbZocti+AXJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMBfck2U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85D6606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:41:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMBfck2U
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796881265;
-	b=labgQ+ctHY5PcEM4lxkqfJ3lYtKaYreznIq17Bv3xwufeWqT1KVNdYrw3PFVyRNJqQBd
-	 IrwixwcwZCo994qFbXviNcfvktvO5EAxs2yPrL5MdLSpOSzI3n4btqnrNxGvJy3qUuyIT
-	 dHVBRWNVsbM4+6oeoLxfwjzNv+hXGy9wr5BMVbrRuACYFA0g5ANqvMeM9Pr6uuMPjM5QS
-	 nZwrp1WuGpNBA1haDXZd2yp7xYYeqPHy5vGLgdwC6K5mO5ndM8bCaZ+NbgGxOvhJvL6DF
-	 O3nry5AU4HkYZihJxpTSSb2LR1Ztf//t+U/RrvUUFSBznouNb6DsQNNwOWLxGjb2FWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796881265;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
-	b=i7zXlJklsTB4Jm3jVxvXSB3c+k5EotOEQOQoOgPGqj5oRAvH5bYxUMXPpGqnn0rI+mmO
-	 cLzc8qLsokovX+fW2ENLMXFRLLs6zx+Ch5tMXeRH2IzeDyljVecfEXfpfuYgfixFBStlX
-	 b2xuozIFRNaEDLZsehI5PxpUnDATxDdgJD+ywtPjYQ8PJyg7oj6vzvWkTqOAvkV3vR26O
-	 /pryqUO/nY6l9fMrD9MFL4/Aox/Cc89TbZkAz36/gjuFdHTLF5sjGRKarkXVVKSEDdplj
-	 ihmkXZr1ZbkPDVh1OKsIax+ja34Q96hTADF6+tM6iE5B/ZNx5XkwBwKtlTk947oCt3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Sb8Dg2ML;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 962481F0092B;
-	Thu, 10 Dec 2026 05:41:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796881265;
-	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=gMBfck2UY/ocPB5i/IBvx2BfypNO+ExUw0vDel7CmsUSIB4ML04Oqk4PY6oJMsaDQ
-	 let6VhE+yfTmVWqltCqFNtcSbJz922yZSvuerCOd96FBezjE+upNHvEyrEqrPRPcY6
-	 eKTDMhZ+eNjyKRM0eiUZgP1PMAuBUyJH1GDbwTYub9/8s290j0Y/2Dm6aSNOVzbVtD
-	 QcDhlhXg+UBilSDF0vIqSp8/UQw5RVAPiVEThZo38CHnCgZHcoedyxPla4UBh+VUj/
-	 Ypx8CPZpQtd6H4rIvJJgGNZjo9Gr9fEKzfl5bvaaBpYR+h+Zg91XPiM6a3HnQY6Uqk
-	 PufE20tc/vq9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDC5A51DE0;
-	Thu, 10 Dec 2026 05:41:03 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH net] l2tp: hold module reference for session and netlink
- ops
-Date: Thu, 10 Dec 2026 13:41:02 +0800
-Message-ID: <20261210054102.707-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22653606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22653606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Sb8Dg2ML
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c526cd606f0so43723766b.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:43:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796881383; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OBRRwEJ9qERm8G9FL/iqDxBxBHwD2R9aoGXERq3pWb65JEvi9Jr7abkRY1xCn9W28F
+         83ZM4LUXCmNdyevAdUBdIpC/6zfGR11uubZatwE1QJDmbOkble25UWQtkWfFsdhizAvg
+         9zdQfcE49d0YpZLxGXt6/JGuyMXhfABYVIKFg0iAB0WWg0q8IDasDMRYJ0AlbUCahr9Y
+         WzuGDELwou7EEvyjvtdSQAijIoyxxRGQtpUdhsTvyqfbWySkvNZ/hPwNzpH0ISckAMW0
+         UDb4gNQJ5F4TEKUAJUtWYlaxtyksC+8Jir0hIdtYkUYUv7MctBRC0XR5ZaN/cTbJN7J/
+         Kxjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+        fh=G4AGpE2NBIToJcdu3bv2pIpfsTZP6LfcVX/ToG8oK/M=;
+        b=lJJeVfqk0HB3yLluyZGATrb6/q7bfjekfvP7v0N4ffgMNANbqxijSWf0J76Q52RWMA
+         5XeMT88KdlVtpddC/HdFAxenNkdAaVlaqxY2YLl4p99cv1GxBORz2dBocGLs6WYVMPG5
+         HSlzem6HfCFLX53EzpAbzwKOO0HPqKhOO2cfwRRrUDvUPL6oQ6ZPYDHyh5idLhryGbdG
+         wiKdypDqIox2euWuyWG5JuIRDcyZtj/DUtT3K2ltW1cH1nIqyEUNnEVFW5332DgJV8sn
+         ThUgRyWoX/xPdzy5WT5ZaA4Ohw7siMt2M4IFxM1tSZm7IBGJa6qFMjl/xnN1SYcOv44B
+         9liQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796881383; x=1797486183; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+        b=Sb8Dg2MLyARQxdSJwUwAZCkGT1MRQkWYsK8gYpWonTfAbD9vtsiCahYFnfZ7Kny9tQ
+         4qFPnWrhcXAYEh6kDMEgxvf6gdFBaeSxggRvMADjm/oKVffVbcNegMWlD3abyJf/3GnQ
+         O5wmVaGBvZbNqx4H9pvVGB/AB6zlieGnMjr5wBhH7jkMRVSPvwInh/8vLA+YfXAjFHII
+         2AWLoTn5uZSXvH+AikqFu2kVyRrHDKePBM56fG4Vo0HBhUzLy3Al4vX6NUCf8H1fyrms
+         ujb1QUGywLDqN+U9utVHPvPSTFmt6SlA8Xjj8gNr28zTRZHkPOf9VWRN74qsp3MdmhfH
+         vR1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796881383; x=1797486183;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bpnPRyaPFXAJqrBmKenMd47Pg9agpP8dzqcGpZHTIW4=;
+        b=2ztN8OLvQ8NU74Wwf8BKB7P5/B5gT/ypAbybCCwbIOEd9SldfsVPjr5JirtcS9W1l7
+         lmIz8CtnmnnVo6miRA0MS42DzFJjQLCjsnTIar7vtihZLoXOJlnXggSiO8iUlRHAhm7W
+         oWHJSiBW+Tl8LVCH1M8zTflVWdq6qLbFW6OHBlFR3jdMgoEvyn5LMF9a2n0FHXzjextk
+         grYxL7VJ3kfUEviVgUX5P2vA4MO9bncAcycwj2OPLRAkg6WuvEoSjT+sewnVMMDmNeFs
+         c2C+iPJJOlmFiUNLcQLVaArmyrpjk/jWV7BamTjdzBnhEraX8pE+lYzQJYQwg3XeGHdp
+         HqMQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrbzM2098TE8iJEdl6MDKoVg7VCO92Lj3O4b6+2wObQfffcoTxNLaovoE1kMQ9Tq4vybcx7Gml+ij4e/4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsrgcFF4+A+K/uS63Uyd0+sGTwNsPEv+9A0GwhYxdzaQaPDik/
+	Mskkw2PtCOGR1eFlX7WEaAAEyYzfFs2ju5itiiScy9Il6GvKXcPefBOfB9AxeTKZX4dXqOcDquB
+	mQKjzTA9lO9QNjVoWPToPCHbhp44vYIbLtZ9muh1hAA==
+X-Gm-Gg: AZFdTZe2mUQS+tgmjozBm0lz4+D1QC8cwmojX3hf8+bvuBuV0XB74fmf6v23nnaviUx
+	Mfi65N+W2Het6gV6XICXrMAabMu3w9hYi6ry4/Go2LYBqKu14cFDuJG8hmsJggzwkSyZ+R0hMFi
+	VCzbO5pjDy7r+QmBcZyroo3XNIyVMdiDpguc+lCMsvKmxI3rCjdKgQ0sj2NK87ExpelWTnIjtrm
+	vI2pV7cLRFUIYqWeULUtWUhZdN++/n0Jz8E9P9oC1tJrxksGc+8mzljySRdDAGqO2ntr+Su8Mr3
+	MEKo7+8wtyUbiZDMEdRR9bmT1UwnulXVRUOfAWsN4DEw4RczNgCfDjj79sfNxWIuWen4eEilAIL
+	HxfZolpe8lyihsXZy3Vm6cUKVJV7zJq1aE4WaGmh2LQXML4G/CrlhZsfiGNjW8KzAPP4nEg==
+X-Received: by 2002:a17:907:60cc:b0:c4d:28ba:f221 with SMTP id
+ a640c23a62f3a-c55965d256cmr370710366b.42.1796881383272; Wed, 09 Dec 2026
+ 21:43:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,290 +104,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796881262; l=10124;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=JIiqNyAjkCLb+Dw+vCaG7ihd5b0vHov7N8W8x00+HgA=;
- b=mrOfbab2TcCvNHZZ8Bm2lTvmpGiwu3KIe9g1N8d6hMak0d8cu4s+3wu9isbe1sl2mOs7K3HXu
- mTTfStoe7+SBTPCL83IrRs81IyU3f84asZUJWtrmuaJ9q0yq7zJSgfy
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
+ <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net> <axlxJDFl4PtrOx4g@ashevche-desk.local>
+In-Reply-To: <axlxJDFl4PtrOx4g@ashevche-desk.local>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Thu, 10 Dec 2026 09:42:54 +0400
+X-Gm-Features: Aa3M54qIDuNQBQpuYpL2bOrR5x3ZKqMpZ8F0bDkISesKgWOvw3GZYgbYwKWt1JU
+Message-ID: <CAKTNdwGaZNL0ykkM3uDx_xC_TO0CcWt9Mv3hBGN9cjxzw2w2Bw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] gpio: pca953x: Re-check level-triggered lines that
+ stay active
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Potin Lai <potin.lai.pt@gmail.com>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Bin Luo <luob87709@gmail.com>
+Hi Andy,
 
-Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
-l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
-their module lifetime is not properly pinned:
+Thanks a lot for your review.
 
-1. l2tp_ppp takes no module reference at all for sessions created via
-   netlink (pppol2tp_session_create()) or during asynchronous
-   l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
-   l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
-   next tunnel teardown, debugfs read, or received packet then jumps into
-   unloaded module code and panics the kernel:
+On Wed, Dec 9, 2026 at 7:18=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 03:37:09PM +0400, Alexey Charkov wrote:
+> > The expanders only interrupt when an input changes from the value last
+> > read, so they cannot express a level that is still active once its
+> > handler has run, or once its consumer re-enables the interrupt. That is
+> > the case whenever a new event comes in before the handler, or the
+> > deferred work of a consumer that disables its interrupt meanwhile, has
+> > cleared the last one. No input changes, the expander stays quiet, and t=
+he
+> > event sits unnoticed until an unrelated line on the same expander happe=
+ns
+> > to change.
+> >
+> > On a board with a FUSB302 behind a TCA6416 this loses the source's Acce=
+pt
+> > in most USB PD negotiations, so the sink keeps timing out and issuing h=
+ard
+> > resets for tens of seconds before it gets a contract. A FUSB302 driver
+> > that handles its interrupt in the IRQ thread rather than in deferred wo=
+rk
+> > stops getting interrupts within seconds of a burst of USB PD messages
+> > instead: its RX FIFO fills up and the chip stops acknowledging them.
+> >
+> > Read the inputs again once a level-triggered interrupt has been handled=
+,
+> > as a level-sensitive interrupt controller would raise it again while it
+> > is active. Do that in the handler itself, as an expander nested behind
+> > another one has no thread to run again. Leave out interrupts the consum=
+er
+> > keeps disabled, which would only spin, and stop once the expander's own
+> > interrupt is disabled, as disable_irq() waits for the handler. A level
+> > left active then raises no new interrupt, so re-check it on resume, and
+> > abort the suspend if it is a wakeup source, as a level-sensitive wakeup
+> > interrupt would.
+> >
+> > Have the interrupt thread do the same when a level-triggered interrupt =
+is
+> > enabled, so that nested handlers stay serialized and never run under th=
+e
+> > locks of whoever enabled it, except while the expander's own interrupt =
+is
+> > disabled and its registers are cache-only: resuming the expander does i=
+t
+> > then, which also covers the lines resume enables before it. Hook
+> > .irq_enable rather than .irq_unmask, as the core disables interrupts
+> > lazily without masking them, so re-enabling one does not unmask it. An
+> > expander nested behind another one only re-checks after its handler, as
+> > it has no thread to wake.
+>
+> Seems like AI generated novell, squeeze it to the point. All details bett=
+er
+> to depict in the respective documentation.
 
-     Workqueue: l2tp l2tp_session_del_work [l2tp_core]
-     RIP: 0010:0xffffffffc002b611
-     Code: cc cc cc ... <cc> cc cc ...
-     Modules linked in: l2tp_netlink l2tp_core [last unloaded: l2tp_ppp]
+Yeah... v1 was much more compact, but it drew the ire of Sashiko the
+Allmighty, and then the crowd of local mini-Sashikos kept kicking me
+in the face until I gave in and made an offering in blood to each of
+them both in the diff and the commit message, which grew it quite
+noticeably. Oh what fun it is to write a kernel patch these days, hey!
 
-2. l2tp_eth_create() calls __module_get(THIS_MODULE) after rtnl_unlock()
-   and after l2tp_session_register(), while l2tp_eth_delete() calls
-   module_put(THIS_MODULE) from inside l2tp_eth itself. A concurrent
-   tunnel close can run l2tp_eth_delete() and module_put() before
-   __module_get() executes, underflowing the module refcount. Furthermore,
-   l2tp_netlink invokes ops->session_create() without holding a module
-   reference on the pseudowire module, so a concurrent rmmod l2tp_eth can
-   transition the module to MODULE_STATE_GOING, block in l2tp_eth_exit()
-   on genl_lock(), and unload l2tp_eth after l2tp_eth_create() calls
-   __module_get() on the dying module, leaving a live session and
-   net_device pointing into freed module text.
+I'm almost missing the good old days of 2.6.38 (but not the lack of
+b4: b4 is awesome, as are lore and lei).
 
-Fix both issues by tracking the owning pseudowire module directly:
+> ...
+>
+> > struct pca953x_chip {
+>
+> >       DECLARE_BITMAP(irq_trig_fall, MAX_LINE);
+> >       DECLARE_BITMAP(irq_trig_level_high, MAX_LINE);
+> >       DECLARE_BITMAP(irq_trig_level_low, MAX_LINE);
+>
+> > +     bool irq_level_recheck;
+>
+> Why is located here? Can these two lines be swapped?
 
-- Add struct module *owner to struct l2tp_session, acquired via
-  try_module_get(owner) in l2tp_session_create() and released via
-  module_put(owner) in l2tp_session_free() (in l2tp_core) after
-  session_close() and all session references have completed. Remove the
-  racy __module_get()/module_put() calls from l2tp_eth.
-- Add struct module *owner to struct l2tp_nl_cmd_ops and guard
-  ops->session_create() and ops->session_delete() in l2tp_netlink with
-  try_module_get()/module_put().
+Fair point. I've been growing this struct incrementally over the
+course of my local iterations, so it's just a historical vestige.
 
-Fixes: fd558d186df2 ("l2tp: Split pppol2tp patch into separate l2tp and ppp parts")
-Fixes: d9e31d17ceba ("l2tp: Add L2TP ethernet pseudowire support")
-Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- net/l2tp/l2tp_core.c    | 15 +++++++++++++--
- net/l2tp/l2tp_core.h    |  6 +++++-
- net/l2tp/l2tp_eth.c     | 13 ++++---------
- net/l2tp/l2tp_netlink.c | 22 ++++++++++++++--------
- net/l2tp/l2tp_ppp.c     |  6 ++++--
- 5 files changed, 40 insertions(+), 22 deletions(-)
+> > +     DECLARE_BITMAP(irq_level_active, MAX_LINE);
+> >  #endif
+> >       atomic_t wakeup_path;
+>
+> Also check what `pahole` tells about the layout.
 
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index 0cd3e38bf662..6202d9abb29c 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -168,10 +168,13 @@ static void l2tp_tunnel_free(struct l2tp_tunnel *tunnel)
- 
- static void l2tp_session_free(struct l2tp_session *session)
- {
-+	struct module *owner = session->owner;
-+
- 	trace_free_session(session);
- 	if (session->tunnel)
- 		l2tp_tunnel_put(session->tunnel);
- 	kfree_rcu(session, rcu);
-+	module_put(owner);
- }
- 
- struct l2tp_tunnel *l2tp_sk_to_tunnel(const struct sock *sk)
-@@ -1784,14 +1787,21 @@ static void l2tp_session_set_header_len(struct l2tp_session *session, int versio
- 	}
- }
- 
--struct l2tp_session *l2tp_session_create(int priv_size, struct l2tp_tunnel *tunnel, u32 session_id,
--					 u32 peer_session_id, struct l2tp_session_cfg *cfg)
-+struct l2tp_session *l2tp_session_create(int priv_size,
-+					 struct l2tp_tunnel *tunnel,
-+					 u32 session_id, u32 peer_session_id,
-+					 struct l2tp_session_cfg *cfg,
-+					 struct module *owner)
- {
- 	struct l2tp_session *session;
- 
-+	if (!try_module_get(owner))
-+		return ERR_PTR(-ENODEV);
-+
- 	session = kzalloc(sizeof(*session) + priv_size, GFP_KERNEL);
- 	if (session) {
- 		session->magic = L2TP_SESSION_MAGIC;
-+		session->owner = owner;
- 
- 		session->session_id = session_id;
- 		session->peer_session_id = peer_session_id;
-@@ -1837,6 +1847,7 @@ struct l2tp_session *l2tp_session_create(int priv_size, struct l2tp_tunnel *tunn
- 		return session;
- 	}
- 
-+	module_put(owner);
- 	return ERR_PTR(-ENOMEM);
- }
- EXPORT_SYMBOL_GPL(l2tp_session_create);
-diff --git a/net/l2tp/l2tp_core.h b/net/l2tp/l2tp_core.h
-index 25ae4c25d3ef..3e6fccb27be9 100644
---- a/net/l2tp/l2tp_core.h
-+++ b/net/l2tp/l2tp_core.h
-@@ -18,6 +18,7 @@
- /* Random numbers used for internal consistency checks of tunnel and session structures */
- #define L2TP_SESSION_MAGIC	0x0C04EB7D
- 
-+struct module;
- struct sk_buff;
- 
- struct l2tp_stats {
-@@ -104,6 +105,7 @@ struct l2tp_session {
- 	enum l2tp_pwtype	pwtype;
- 	struct l2tp_stats	stats;
- 	struct work_struct	del_work;
-+	struct module		*owner;		/* pseudowire module owner */
- 
- 	/* Session receive handler for data packets.
- 	 * Each pseudowire implementation should implement this callback in order to
-@@ -185,6 +187,7 @@ struct l2tp_tunnel {
- 
- /* Pseudowire ops callbacks for use with the l2tp genetlink interface */
- struct l2tp_nl_cmd_ops {
-+	struct module *owner;
- 	/* The pseudowire session create callback is responsible for creating a session
- 	 * instance for a specific pseudowire type.
- 	 * It must call l2tp_session_create and l2tp_session_register to register the
-@@ -242,7 +245,8 @@ void l2tp_tunnel_delete(struct l2tp_tunnel *tunnel);
- struct l2tp_session *l2tp_session_create(int priv_size,
- 					 struct l2tp_tunnel *tunnel,
- 					 u32 session_id, u32 peer_session_id,
--					 struct l2tp_session_cfg *cfg);
-+					 struct l2tp_session_cfg *cfg,
-+					 struct module *owner);
- int l2tp_session_register(struct l2tp_session *session,
- 			  struct l2tp_tunnel *tunnel);
- void l2tp_session_delete(struct l2tp_session *session);
-diff --git a/net/l2tp/l2tp_eth.c b/net/l2tp/l2tp_eth.c
-index a4956ef9574c..406031d8925d 100644
---- a/net/l2tp/l2tp_eth.c
-+++ b/net/l2tp/l2tp_eth.c
-@@ -153,13 +153,9 @@ static void l2tp_eth_delete(struct l2tp_session *session)
- 
- 		rtnl_lock();
- 		dev = rtnl_dereference(spriv->dev);
--		if (dev) {
-+		if (dev)
- 			unregister_netdevice(dev);
--			rtnl_unlock();
--			module_put(THIS_MODULE);
--		} else {
--			rtnl_unlock();
--		}
-+		rtnl_unlock();
- 	}
- }
- 
-@@ -244,7 +240,7 @@ static int l2tp_eth_create(struct net *net, struct l2tp_tunnel *tunnel,
- 	}
- 
- 	session = l2tp_session_create(sizeof(*spriv), tunnel, session_id,
--				      peer_session_id, cfg);
-+				      peer_session_id, cfg, THIS_MODULE);
- 	if (IS_ERR(session)) {
- 		rc = PTR_ERR(session);
- 		goto err;
-@@ -303,8 +299,6 @@ static int l2tp_eth_create(struct net *net, struct l2tp_tunnel *tunnel,
- 
- 	l2tp_session_put(session);
- 
--	__module_get(THIS_MODULE);
--
- 	return 0;
- 
- err_sess_dev:
-@@ -317,6 +311,7 @@ err:
- }
- 
- static const struct l2tp_nl_cmd_ops l2tp_eth_nl_cmd_ops = {
-+	.owner		= THIS_MODULE,
- 	.session_create	= l2tp_eth_create,
- 	.session_delete	= l2tp_session_delete,
- };
-diff --git a/net/l2tp/l2tp_netlink.c b/net/l2tp/l2tp_netlink.c
-index a07009d4cb00..3ac777015ad7 100644
---- a/net/l2tp/l2tp_netlink.c
-+++ b/net/l2tp/l2tp_netlink.c
-@@ -536,6 +536,7 @@ static int l2tp_nl_cmd_session_create(struct sk_buff *skb, struct genl_info *inf
- 	int ret = 0;
- 	struct l2tp_tunnel *tunnel;
- 	struct l2tp_session *session;
-+	const struct l2tp_nl_cmd_ops *ops;
- 	struct l2tp_session_cfg cfg = { 0, };
- 	struct net *net = genl_info_net(info);
- 
-@@ -634,15 +635,15 @@ static int l2tp_nl_cmd_session_create(struct sk_buff *skb, struct genl_info *inf
- 		genl_lock();
- 	}
- #endif
--	if (!l2tp_nl_cmd_ops[cfg.pw_type] || !l2tp_nl_cmd_ops[cfg.pw_type]->session_create) {
-+	ops = l2tp_nl_cmd_ops[cfg.pw_type];
-+	if (!ops || !ops->session_create || !try_module_get(ops->owner)) {
- 		ret = -EPROTONOSUPPORT;
- 		goto out_tunnel;
- 	}
- 
--	ret = l2tp_nl_cmd_ops[cfg.pw_type]->session_create(net, tunnel,
--							   session_id,
--							   peer_session_id,
--							   &cfg);
-+	ret = ops->session_create(net, tunnel, session_id, peer_session_id,
-+				  &cfg);
-+	module_put(ops->owner);
- 
- 	if (ret >= 0) {
- 		session = l2tp_session_get(net, tunnel->sock, tunnel->version,
-@@ -676,9 +677,14 @@ static int l2tp_nl_cmd_session_delete(struct sk_buff *skb, struct genl_info *inf
- 			    session, L2TP_CMD_SESSION_DELETE);
- 
- 	pw_type = session->pwtype;
--	if (pw_type < __L2TP_PWTYPE_MAX)
--		if (l2tp_nl_cmd_ops[pw_type] && l2tp_nl_cmd_ops[pw_type]->session_delete)
--			l2tp_nl_cmd_ops[pw_type]->session_delete(session);
-+	if (pw_type < __L2TP_PWTYPE_MAX) {
-+		const struct l2tp_nl_cmd_ops *ops = l2tp_nl_cmd_ops[pw_type];
-+
-+		if (ops && ops->session_delete && try_module_get(ops->owner)) {
-+			ops->session_delete(session);
-+			module_put(ops->owner);
-+		}
-+	}
- 
- 	l2tp_session_put(session);
- 
-diff --git a/net/l2tp/l2tp_ppp.c b/net/l2tp/l2tp_ppp.c
-index 4f311d473a64..27cea17cf223 100644
---- a/net/l2tp/l2tp_ppp.c
-+++ b/net/l2tp/l2tp_ppp.c
-@@ -755,7 +755,8 @@ static int pppol2tp_connect(struct socket *sock, struct sockaddr_unsized *userva
- 
- 		session = l2tp_session_create(sizeof(struct pppol2tp_session),
- 					      tunnel, info.session_id,
--					      info.peer_session_id, &cfg);
-+					      info.peer_session_id, &cfg,
-+					      THIS_MODULE);
- 		if (IS_ERR(session)) {
- 			error = PTR_ERR(session);
- 			goto end;
-@@ -855,7 +856,7 @@ static int pppol2tp_session_create(struct net *net, struct l2tp_tunnel *tunnel,
- 	/* Allocate and initialize a new session context. */
- 	session = l2tp_session_create(sizeof(struct pppol2tp_session),
- 				      tunnel, session_id,
--				      peer_session_id, cfg);
-+				      peer_session_id, cfg, THIS_MODULE);
- 	if (IS_ERR(session)) {
- 		error = PTR_ERR(session);
- 		goto err;
-@@ -1713,6 +1714,7 @@ static const struct pppox_proto pppol2tp_proto = {
- #ifdef CONFIG_L2TP_V3
- 
- static const struct l2tp_nl_cmd_ops pppol2tp_nl_cmd_ops = {
-+	.owner		= THIS_MODULE,
- 	.session_create	= pppol2tp_session_create,
- 	.session_delete	= l2tp_session_delete,
- };
--- 
-2.43.0
+Will do, thanks.
 
+> ...
+>
+> > -     bitmap_zero(pending, MAX_LINE);
+> > +     /*
+> > +      * The chip only interrupts on input changes: rescan while handle=
+d
+> > +      * levels stay active and enabled. Stop once the expander's own I=
+RQ is
+> > +      * disabled, as disable_irq() waits for this handler.
+> > +      */
+> > +     do {
+> > +             bitmap_zero(active, MAX_LINE);
+> > +             bitmap_zero(pending, MAX_LINE);
+> >
+> > -     scoped_guard(mutex, &chip->i2c_lock)
+> > -             ret =3D pca953x_irq_pending(chip, pending);
+> > -     if (ret) {
+> > -             ret =3D 0;
+> > +             scoped_guard(mutex, &chip->i2c_lock)
+> > +                     ret =3D pca953x_irq_pending(chip, pending);
+> > +             if (!ret)
+> > +                     break;
+> >
+> >               for_each_set_bit(level, pending, gc->ngpio) {
+> >                       int nested_irq =3D irq_find_mapping(gc->irq.domai=
+n, level);
+> > @@ -1054,11 +1101,23 @@ static irqreturn_t pca953x_irq_handler(int irq,=
+ void *devid)
+> >                       }
+> >
+> >                       handle_nested_irq(nested_irq);
+> > -                     ret =3D 1;
+> > +                     handled =3D true;
+> > +
+> > +                     if ((test_bit(level, chip->irq_trig_level_low) ||
+> > +                          test_bit(level, chip->irq_trig_level_high)) =
+&&
+> > +                         !irqd_irq_disabled(irq_get_irq_data(nested_ir=
+q)))
+> > +                             __set_bit(level, active);
+> >               }
+> > +     } while (!bitmap_empty(active, gc->ngpio) &&
+> > +              !irqd_irq_disabled(irq_get_irq_data(irq)));
+> > +
+> > +     /* Stopped for suspend: re-check on resume, or wake up for them *=
+/
+> > +     if (!bitmap_empty(active, gc->ngpio)) {
+> > +             bitmap_copy(chip->irq_level_active, active, gc->ngpio);
+> > +             chip->irq_level_recheck =3D true;
+> >       }
+> >
+> > -     return IRQ_RETVAL(ret);
+> > +     return IRQ_RETVAL(handled);
+> >  }
+> >
+> >  static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
+> > @@ -1402,6 +1461,16 @@ static int pca953x_restore_context(struct pca953=
+x_chip *chip)
+> >       if (ret && chip->client->irq > 0)
+> >               disable_irq(chip->client->irq);
+> >
+> > +#ifdef CONFIG_GPIO_PCA953X_IRQ
+> > +     bitmap_zero(chip->irq_level_active, MAX_LINE);
+> > +
+> > +     /* Lines enabled or left active over suspend; set by the irqchip =
+only */
+> > +     if (!ret && chip->irq_level_recheck) {
+> > +             scoped_guard(mutex, &chip->irq_lock)
+> > +                     pca953x_irq_level_recheck(chip);
+> > +     }
+> > +#endif
+> > +
+> >       return ret;
+> >  }
+>
+> Seems like some refactoring is needed to make this change clearer.
 
+Well, it's just "keep rechecking while any of the level-triggered
+lines stay active after their handlers, and also recheck on resume as
+something might be asserted already". I'll see if this can be
+expressed in a more straightforward way.
 
+Best regards,
+Alexey
