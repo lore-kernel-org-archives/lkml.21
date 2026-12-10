@@ -1,66 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904303;
-	b=PzMV83c7WFy0O+wEq8FO6HVUqNfS9NVcyVMuwkDAOzPjeQv5wsGjcIMWSbEDIAsVPdwi
-	 vkgZeSV6mI4wvEq1x0ZPphNQ0MI2iCbhkgCOClRepFXV0CrA9U8zv2Our6TGofhsLspL6
-	 8fYf32Eje8HI9OViXUAK36Lsm1CTrmS4E8IdwUW1UmRyH7JDnOBNPpEV/3KyDjnq0LPGp
-	 K7M6qf2EwXm0C0H/qLTKEGw3ZE7TiNFYUZzDruuB0os+cKDO200EGRqZiAbmFZFZu/BnB
-	 YoOXn3apvDphHRDS4MSCquF5b6yJkjVUztAqqkcoTp1LCecGRR2BwW44GdT8NByK/lg==
+	t=1796904309;
+	b=PFKXk9I3A1odg8DMBRWGbgg+CuJs/s3zr4YeWzF9JKkge/iWlaevwJIxqLJfrhHbqKPD
+	 tM/7S9i8QDK49sobwMDgYUszW2/LdaAyY1NUK5SR9Kc+TI1lrU1hy+MQtDj7/Jaw8wHf9
+	 UjMzppLuBFrNrQD+NA6o0d9P9rCPmK3JH35cO7HkBl94uuXdVCI9Hkd+5JKpNYSwvbb+g
+	 gkkmicpKds6ME2NA93qUJFjWODbSnwbHYBLoYCZ9Iz5OX38upsmReGdXctf9QYgggRvUj
+	 rCB5+5oy/tRuz1uPFzf96CYy58gWdQ1upEHc4SVOZXk+TlFsP1CKJPTPIHRh/1ygdFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904303;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=uDFg/JDDAAXISRMrU5J7E8aa1iMbKDUBajnFSh/3Qms=;
-	b=KCKU87Z8g27NE/TzXTsXSQQb9GunyVqKNDHZUT3Re7tPbGCVYdHwCB5fdsNeqn2d3xk7
-	 68JGlaSePGeT3qRVjLU7xFOWLMMgC2d29tauiHoygiLblfw6qFkmxyvlAN9G3oXFg+Gpo
-	 9wUe5uUBgdmBsDZqVBE7hWL2yLY0chbpQwG2HU5E81SE15sHGKbz807EeCDrBq5DsoEmF
-	 4tYxp2yt3igE18nSG/7dzfGKyx/tuA+gXo8z3duTfRAsgysQNNcvYYLwafsDRJhxu5BhB
-	 h00LklDUc8ubP3kn427yyQ+EiB+t385hYYgBxwzAEJt5nPIqcWwlPCgfJ5UIC11srxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904309;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wzMvtjc5u6vKDKRNe85/MVYgL3sBzVlvJZHbzWr+BLI=;
+	b=gmtuRa6/RlYkuR92NTcZaVJVL80O64QdmE3Bm6mdXpId9xO5G3aAB/DEP4QmHEfxTolr
+	 Wz140MdV6RKoydxfgGYnuiET4Q6RJQVByuFx0OoB2U3jtqzk1gLI6o+rRMavnUtEn/dKR
+	 JNYYmOmNoYHlHshhcuU636i154JQrx48FCY8MSrsEODSD1LlT8ppMzP9R0+4gmUOXRfMM
+	 p/ADveat7MQB/xwKBMpuXUTTZdeeD+IOjNcB4WYYt9sr8MYGDEQWdL83ZxY5kOBB4aX0o
+	 85swNF94za2JvBMIEvKsX/H8MK75gtUbIpNAuRJsOpZtXLHQLPHb6v8arFtDt4wZwhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=gHLClGlq;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0rm732T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDC3606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDC3606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1E5606A32E;
+	Thu, 10 Dec 2026 12:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=gHLClGlq
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jlWbq56XMz8Xrrc;
-	Thu, 10 Dec 2026 20:04:55 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796904295;
-	bh=4nuUhqDXVUp83Gw2PMWUyPKIldxk/wGIuvjn/hKIvX4=;
-	h=Date:From:To:Cc:Subject;
-	b=gHLClGlq0rh1OSJRoqpSQKKawxY9SrxNTZY/XYdAcUqN8dxgvqeKYJQ5uDEj0own0
-	 H2XZNax6tj905FL2XCGp3J1IpyR2UDaG3QzRADcgl0qnrEtXw9esGbUL3goPctzb7s
-	 +NoT2RyB9CZ7+NQjjYeHW+eV6Uc3kDW9V2B+yH4mvMOZKxYOJqiKqcjmRpd1MfewAz
-	 6YMeEqJEZfqJjnf2mPWtdc4wovUR+jYdQgt9TKE6bKQsK8jS6AIjIwqApSYx6WOlzI
-	 YPjZd/3jAqJ0wseMvDg6wEgdGLr7U+sW3ZuNuunH9uNlJDNt2OK+nmGF8ww1UzQhQ6
-	 F35fEdqG0g/tQ==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6BAC4kKU069261;
-	Thu, 10 Dec 2026 20:04:47 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 10 Dec 2026 20:04:50 +0800 (CST)
-X-Zmail-TransId: 2af96b1a95626cf-3e4b1
-X-Mailer: Zmail v1.0
-Message-ID: <2026121020045001645aP2E9TMDXIRBK7EzwvE@zte.com.cn>
-Date: Thu, 10 Dec 2026 20:04:50 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0rm732T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E0F01F00A07;
+	Thu, 10 Dec 2026 12:05:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904309;
+	bh=wzMvtjc5u6vKDKRNe85/MVYgL3sBzVlvJZHbzWr+BLI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A0rm732T389SqVdO9TYwHj1IYEMxTdODAODz8gFsEocwILMKIgT6ZVs+cGhDHKIq4
+	 bbkNsTlEnCvrhAo5QUYX14vKAneMcf7wlMtQRkuuAEwLnh0BJX/GEJ4983wrGAVtX6
+	 vWZrZHH7F3Wpmv77YuTtTmLpEZV3dWX1fGNT+rZf8D5g/Qr3kfNt9gI6J1S7GzQNM5
+	 w4+lxATp4XzW58OOdHyLxdRKZF0JwszObfOsO1JKc3gh2HvOsJAbXTZ/Fq/6/mnE4P
+	 Ju+CaNf0DPRU59J+MQINnxMhDukc3y1tlYlFIhx+SZqtLR/lCYhQaqmbPC2S9yoj9N
+	 VNTMhMP1CXLHw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
+	Bastian Hecht <hechtb@googlemail.com>,
+	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 07/10] mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA submission
+Date: Thu, 10 Dec 2026 12:03:31 +0000
+Message-ID: <20261210120417.2190495-8-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210120417.2190495-1-lee@kernel.org>
+References: <20261210120417.2190495-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,46 +64,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        <linux-nvme@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyIDAvMl0gbnZtZXQ6IGhhcmRlbiBwZXJzaXN0ZW50IHJlc2VydmF0aW9uIGNvbW1hbmQgaGFuZGxpbmc=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BAC4kKU069261
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Thu, 10 Dec 2026 20:04:55 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1A9567.000/4jlWbq56XMz8Xrrc
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-This is v2 of the series.  Patch 1 uses nvmet_check_data_len_lte()
-before nvmet_zero_sgl(), so the status is selected by the helper for SGL
-and PRP commands and a rejected short read does not touch the host
-buffer.  Patch 2 also uses nvmet_check_data_len_lte(), so a report
-larger than the host buffer is rejected while a host buffer larger than
-the report remains valid: 781066 ("nvmet: zero the reservation report
-tail beyond NUMD") zeroes the tail, and v2 keeps that behavior.
+flctl->dma_complete is initialised only once during DMA setup.  If a
+previous transfer times out and its completion callback fires before
+dmaengine_terminate_sync() finishes, dma_complete stays signalled and
+the next flctl_dma_fifo0_transfer() returns immediately from
+wait_for_completion_timeout() and unmaps the buffer while DMA is still
+running.
 
-Patch 1 carries Fixes: and Cc: stable (the defect exists since v6.13).
-Patch 2 is malformed-input hardening and does not carry Cc: stable.
+Call reinit_completion(&flctl->dma_complete) before starting each DMA
+transfer.
 
-The series applies to next-20261204 and passes checkpatch --strict.  The
-nvme-loop A/B was run on ubuntu01 (10.57.165.8, QEMU 4.2.1 TCG, gcc
-10.5.0): patch 1 keeps the full read count=2 after a short read; patch 2
-rejects a 4 GiB NUMD with status 0x600f and preserves the larger-buffer
-tail zeroing (4096-byte buffer: status 0x0, tail zero).
+Fixes: 83738d87e3a0 ("mtd: sh_flctl: Add DMA capabilty")
+Closes: https://sashiko.dev/#/bug/linux-af05e78f-d662-464c-aa59-1fcd5d53564a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/mtd/nand/raw/sh_flctl.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Shao Mingyin (2):
-  nvmet: reject a short PR log page read without consuming the entry
-  nvmet: bound the reservation report to the host transfer length
+diff --git a/drivers/mtd/nand/raw/sh_flctl.c b/drivers/mtd/nand/raw/sh_flctl.c
+index a6f1b2129b7f..9e209ae8c25c 100644
+--- a/drivers/mtd/nand/raw/sh_flctl.c
++++ b/drivers/mtd/nand/raw/sh_flctl.c
+@@ -403,6 +403,8 @@ static int flctl_dma_fifo0_transfer(struct sh_flctl *flctl, unsigned long *buf,
+ 			tr_dir, DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+ 
+ 	if (desc) {
++		reinit_completion(&flctl->dma_complete);
++
+ 		reg = readl(FLINTDMACR(flctl));
+ 		reg |= DREQ0EN;
+ 		writel(reg, FLINTDMACR(flctl));
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
- drivers/nvme/target/pr.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-v1: https://lore.kernel.org/all/20261209182622332_Wn2AQ2xdI76otVWY4ieY@zte.com.cn/
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
