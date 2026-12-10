@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932351;
-	b=UEy3KXe5toczx3dhCZB4PzWJJT86CkB+gsuPXn/ELotHijYt2/yieOtx6tVw3mDDT+rj
-	 1pA4k91vRtYJl3nLS8wTK11ngvkVSYEXd9WxOptfoBId3CVPu8rhNza3uNocqAYmvb5Jj
-	 NdejIXANVl2Hi5OWhT3/RLzssdijaZsxUGmIvIO2XFpK6HxpAB9lDQ1eRCwmeXagHcODW
-	 PMEeptECfQIc2scwC6TenlPBEB3lpCMDzvwqus84G527YLsuZHNWzFObeWbfGKH3Mw5kU
-	 +RX1Q62pwUsPnOeLzfN/zI+2ld313A5/sTDL1ouNuJEJ/5LI4IGA89H9eEs992O1xqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932351;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
-	b=dLuiCVNioBwDQWnM0QRmXMZac4wcItESuGM/TsSs5OW7dnMZpqcfXrxE6Wdh1ruwN7fP
-	 LHy+4l1YYXrYOg90AkNfcWXpufZUCxB2kNuUgMUEGZKZtF78hMyrNK4Ho7YagU3vcEvBH
-	 L/83WysjhQJkhTA/KVAi7j0RziPjOzasruuPxG7DIoOxPUhD9zVTueJLQd4lrbH2Iv/TG
-	 ZP4Zr1mtobR+Wzi3u0qmebG1RrRsumrn6rzHPhB0/KNl6yczA3zhBqQVtt+H1GNOefMxJ
-	 00+4M52Lu7JGKd2AlYeN4mv6dkzm8kKu2GglPwwRrbR8YOSJbm3d7K2mGp4i5S1AHtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dEYQUn6K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796932393;
+	b=LkK4OeBisKI94/3JbfHpAfNHVocTQKLxTXITDB5Haj6vw+7mrp7sEbiSF5AmkOPO4kex
+	 VHDtZp2+vk8OKRvgLDTWACa1AKaSfLuWrAAjGsO6c7nyux2yKd4SmWDe5Rm1EPVkzw3f9
+	 WJhbzvu6VFV0uzasnsu7NwSDabMMIUoDHTXr8h3PYt6LcacKYh6w7OuQgsd4s4G1IwVXg
+	 tMRdiDBDlCjtcGn0oUJjfAJiTGvD3PZOKwoXT9NOrhEK67KCIz7TMo5+x+uFNZSaM2Fao
+	 j2Aj2S7OwvXijKi4SEya57R05ta0z7/s1c2Q35AindEKEVFy3mVSt4Ze7RkyqiyWkuw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932393;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jBUtjO4zXRJtmtz78TNfsuIG3/fkCBjbpg7tCh41Efg=;
+	b=ZUvErzzCSUiyOMeSGHy4UQhBshtjf0Imd5CFgHXYpRMLjLZfnQn7JGehg9DI+sT6uitO
+	 snsekvC6wg1yTAjbYf+bCpd2hDsXQZpjWiZdrfQ5LO2Bdmb+D3ZrkIuMxmBFizu9VYXDv
+	 TL19bC3u08HgKh+I9X1m3JBOfityCHaDe9F7S5aOZbhgPqggH2trLfWq+oEP41F82NnLw
+	 j/9rg1mMjV2qXhpJXTLRGDq34R81HeE+6MV7L7NzgNvnS1BKZuspNneVaP1Lj/eG1m9fY
+	 aVo7Fj/kEXUYbL+NwuEdXQ9Mk21cGCQWrxZcwVhVXv530P21oemPptVE6j6BKy9zibg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QceM+ryE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CAF606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CAF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A93606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dEYQUn6K
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so2235a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:52:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796932350; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n5uoyMFvpou4HBxQSDe3hBbTMoCsJjYCPZ5QrRw/btZnud7IYy+9oe+zo5qbOPX211
-         cQWW/o6CssHK/IifR+JiwdllY1PM8ZBrEMWmRE3+dUsger/qmjEGDvqQaqxroZOFdQ7g
-         EUCH3J0+EjHOM7fyLK74QaCtLPfUWWMh8p1q/HrCPLeUKl+el/AAB2vjK/PwrzaW7Okk
-         F78RMGJzo8K/CwLQ56cBXSVkx9AkNtJD6scJHRbE63r49U3smciuygo+/qIOoqTKKG+w
-         deyj2CJJH7Hk/iPcLNNCthFZzjYO7eqh5WQAaodvyThnijAdMzakUh/1mCg0TojGQuIs
-         Flmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
-        fh=CJApUjV7v7oVXJxR+FfiBX+up9RK1FM0k4Ko9ETv9F8=;
-        b=YIO5/EGSU/5zZ3faFIyJYxfIm4fUuB7vl1wcvfE2TbncCF1M4dqj5ZkZ8kuhdPodC2
-         Fq8pfCqN13xZiQJAItQ747H4aimgd+t3p1v4YPCSmPq9AZJAzASEY8aFPDgbuPdYAeZf
-         MXcz22cWbs49gmm6UjyKkti/zs7ZYeR7Jelvy4QMAtI+SNNyNc3dwtru/GPyot8cvsrF
-         iKS0IM3VGc7HN7UwGap1F93nF16cBNTQPxohSgwIs8gmaJRTmRkhPysW6L21BeIRaxwV
-         YOCmnD3HEJv/O9ky6890j3mOqINu9h5NCBHfBHD4tslYulPNCr/9ii/6qaAoLQyInjdE
-         2+sA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796932350; x=1797537150; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
-        b=dEYQUn6K/p9qTw543/2dUj58bXRrLUsqt+aNHfMAX5lvwev+9oHz4rdnFsObA/H3hk
-         r/is+j/+IHWi3+7//uCpvnEuOAAadnKxN9yc6fbmTDM7WQ2nsJsFiBzcqbyNZ6+kKg2a
-         SOe7tTReqSOnZwwQCsZrwECjTwTcPms2i2cgcEhYxocDykM/a8zdftMF6I7EYu5epYBd
-         fm7Zpe4+eqvNNti7MEgYrlSeTBeq7YjxMHZMzLJaX05qH9agX6SigSxcQV2rD7ZGJJdP
-         8gNVHG6IbVCpTxiU2yF3ejJElcIRmUfBl3MdloXt6FSzaeQLk0McPeSjZDcXDMQ5oJ5v
-         /Q5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796932350; x=1797537150;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
-        b=XAmIIJVD/OX4zg7uFtaJ4uQwr+V2pvwTa0tg3QJKEePjppDF16bMUUlYS1xZ7N2JUN
-         yx4zAWm+pKfKwZLsdOhCl8VHSKiDhN0zG5dYryRFem/U0YG6svAqiNcT4HxOZ2m9ywMa
-         b0wKnLJYZTP2rD1whmHLzHblNoWw8ZYG57x1fjYyBUUvABLj7bhHWmJoSM8+ZBusAO+s
-         abIL2+A4W4vKx37tzoLVw78/eA5+ADLSZ7PNArVagYEDbS4lwT4Tf2MHDKR297W0FZao
-         GkeEv6VmRThCkgte+i2yTWBnp28aSVJ6CCf2TuNsC0d5J05i1jsZQ9Gda9uYC0hbrRtt
-         vrsg==
-X-Forwarded-Encrypted: i=1; AL+hErHZkJ4WLAH0cFV5wH7GvKduvdY2S9uuOode9EnqbRm9AAv0XgT/IcyHIgQ4BPK30cL3JfDFfJIPnmRYmBc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFk/0SL8aDXDi/IXjQDaLv17IdNWP9B9Q14/pfxPoKtyL/7me1r
-	O9JkU5oMn+rHLLFle9Dgh28Y/vqeEbJcNmZBz16+A1AiRNp7O7cSdJ3VDQvgFyh6kew3vMp8CmJ
-	mVwhQNVB5blrvNTr5XBoPhbwA3ET+WRvq1LEfIJEm
-X-Gm-Gg: AZFdTZcY5649PVX2DetqM5Cz7qVYbbiumJEqzReobMQpNBsLRdr1XonPaDSAf9GX8tw
-	7hl8thRYouDlFPj651xza6lIBfdTcO/YYg0Kfmlui67WXaAhyg0FLUxMHCU80Tw+LG7aDD2Mc/m
-	8TL4vuITCM1K2cH07p/PQq8awGzZvCt3stCRtA5ebY6rNFjtEHoAN2H0w4BtRCoQi150M7JdS+u
-	zgj18XTNQVgso+/OBD6/W96d4KAuNXTWygkjqpwaiwNqlU6tJP4SDmkpPHVkWSzEj9Dr22nRelq
-	t+si5ZRVGzfPHci7+5fwfyz1BSuZQ/Pu32GFwQIXD4p0aYfysyPxe7OIAiS8NaC8H6CYAa4+Shr
-	FF2LvyevX1EQsMPbFM1KPf+haDS7AoJA6T71h0t5kUVi8Aum92Rajp3ZTFIanKTPd50h/AOehw9
-	kMufdtZgk/KOEuZJCNrNIL7z8LefdYf3Lo07beiDGnI4BHmIimF1y8vHfNvZdHALi+p3/ChQ==
-X-Received: by 2002:a05:6402:c1c8:b0:6bc:c257:9e6c with SMTP id
- 4fb4d7f45d1cf-6c013ad409amr69422a12.28.1796932349319; Thu, 10 Dec 2026
- 11:52:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QceM+ryE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076841F00936;
+	Thu, 10 Dec 2026 19:52:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796932392;
+	bh=jBUtjO4zXRJtmtz78TNfsuIG3/fkCBjbpg7tCh41Efg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QceM+ryExdh4ME8pZwqvREF51BKF/fQBPVN/bdyAsyfU90HI0hym5qStnzfN3ffmS
+	 7nhHP7lCMYej5xCohqgp3x/dkldfJnMBjPyA76I4awsd+ctzxBNqVI+X+iNhM2G0gF
+	 QibAe8yua5BftJP/kPouK2f8i2dFe3ee0Y/Z+7Xqgkr7BFLyamCGak2+3etjZlv4lG
+	 iDtP75TysGOlrno/o4VN9GWJSeObN92MsqMzgb/x94mvgnaf13popyzCTJAhKR1jO4
+	 wrCWNdP8UKFejqMFAxPe1JtN2u0lyaD14aGgbw1MeOH2YM9IDGprm+YBAgq3hbxa+M
+	 UXQqe/nXNYN8Q==
+Message-ID: <5c62f243-2381-4e4e-9237-2a4722c2001f@kernel.org>
+Date: Thu, 10 Dec 2026 20:52:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,128 +51,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-2-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-2-bjorn@kernel.org>
-From: Mina Almasry <almasrymina@google.com>
-Date: Thu, 10 Dec 2026 11:52:17 -0800
-X-Gm-Features: Aa3M54rea_C6i3cHYuKKnd_4C2CXc82YjJCrss9HPopC5MqWrvqutBCQyuRF_Lo
-Message-ID: <CAHS8izMHSyiaxtvqz++x4QixJOuxz-nzmK34nq90=wXKQi59rA@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 01/15] xdp: Let memory providers expose
- net_iovs to XDP
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+To: Roman Gushchin <roman@kernel.org>, "Lorenzo Stoakes (ARM)"
+ <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
+ <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+ <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin>
+ <7ia4cxrcizu4.fsf@castle.c.googlers.com> <axrj5JJbBDtYRdjU@tiehlicka>
+ <axrlo3Bt1EnMX7gN@gremlin> <7ia4wlph6iu8.fsf@castle.c.googlers.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <7ia4wlph6iu8.fsf@castle.c.googlers.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 4, 2026 at 8:27=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
-org> wrote:
->
-> Currently, the address helpers give NULL for net_iovs, so XDP cannot
-> read them. The AF_XDP provider later in this series backs net_iovs
-> with UMEM chunks that XDP must read. As for io_uring zcrx, these are
-> user pages pinned with GUP, whose struct page fields mm owns, so they
-> cannot be page_pool pages.
->
-> Let a net_iov area offer an XDP view, an address per net_iov that XDP
-> may read and write. Add xdp_netmem_address() and xdp_frag_address()
-> for drivers and the BPF helpers. They give NULL for a net_iov without
-> a view.
->
-> The stack still treats every net_iov as unreadable, so other readers
-> get NULL and fail closed. Such buffers must never become skb frags or
-> xdp_frames.
->
-> Providers still block native XDP and need header split until the next
-> patch adds MP_XDP_ONLY.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->
-> Notes (v2changes):
->     Changes in v2:
->     - Rename from "xdp: Let memory providers offer XDP a view of their
->       net_iovs".
->     - Name the provider by what it does, AF_XDP with explicit chunk
->       return, and say that MP_XDP_ONLY comes with the next patch.
->     - Bring the comment on unreadable XDP frags up to date, as XDP reads
->       such frags through the view of their provider (Sashiko).
->
->  include/net/netmem.h |  8 ++++++++
->  include/net/xdp.h    | 47 +++++++++++++++++++++++++++++++++++++++++---
->  net/core/filter.c    |  8 ++++----
->  3 files changed, 56 insertions(+), 7 deletions(-)
->
-> diff --git a/include/net/netmem.h b/include/net/netmem.h
-> index fb693bc1702a..4cf4ee1cd55d 100644
-> --- a/include/net/netmem.h
-> +++ b/include/net/netmem.h
-> @@ -104,6 +104,14 @@ struct net_iov_area {
->         /* Array of net_iovs for this area. */
->         struct net_iov *niovs;
->         size_t num_niovs;
-> +       /* XDP view, see xdp_netmem_address(): XDP may read and write net=
-_iov i
-> +        * at xdp_vaddr + (i << xdp_shift), xdp_vsize bytes in all. NULL =
-if the
-> +        * provider offers none. The core and the stack take every net_io=
-v as
-> +        * unreadable either way.
-> +        */
-> +       void *xdp_vaddr;
-> +       size_t xdp_vsize;
-> +       unsigned int xdp_shift;
->  };
->
+On 12/10/26 20:23, Roman Gushchin wrote:
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
+> 
+>> On Thu, Dec 10, 2026 at 06:39:48PM +0100, Michal Hocko wrote:
+>>> I do agree it is hard to predict anything at this stage. I can say just
+>>> one thing. It is better to have a committed (even if not active
+>>> recently) maintainer than not having one.
+>>>
+>>> Now that memcg is moving to a dedicated git tree we will see how things
+>>> work out. If we are not keeping up we might need to reconsider our M
+>>> entries on our own.
+>>
+>> As David said, this is about expectations both within mm and outside of mm
+>> as to what maintainership means.
+>>
+>> It's a serious commitment, and the purpose of the stats was to assess
+>> whether somebody really has any bandwidth at all to do the job, a.k.a. "Am
+>> I likely to get a response from this person if I send a series or ask a
+>> question".
+>>
+>> To be clear, this is not a comment on Roman's suitability for the role,
+>> and I have the utmost respect for him. It is purely about bandwidth.
+>>
+>>>
+>>> That being said, I do back up Roman as a co-maintainer and I am not a
+>>> huge fan of stats based nominations and more imporatantly
+>>> de-nominations. Stats might be good to start discussion but it should be
+>>> a personal decision of anybody involved.
+>>
+>> The problem is, if it comes down to personal decision only, that's the same
+>> as saying an M: entry is for life, and at that point it stops being
+>> meaningful.
+>>
+>> I think establishing that maintainers are at least minimally active during
+>> a year is a sensible minimum, and stats are the fairest way of doing that.
+> 
+> I feel a bit uncomfortable to comment here, but 2c from me:
+> 1) I agree in theory with the statement above; but the way it was
+> handled wasn't great. You very publicly kicking out a lot of very respectable
+> developers who literally authored corresponding subsystems (I don't mean
+> myself). Without any prior private communication, without touching
+> CREDITS. And it's based on expectations, which were never explicitly
+> stated or communicated before. This *feels* disrespectful no matter if
+> it's "just bookkeeping".
+> 
+> 2) Entries in the text file are free, so are cc in emails. I guess there
+> are no doubts that we need more people reviewing patches, not less. So
+> setting certain expectations upfront makes sense - it creates a pressure
+> to people to review more. Kicking out people retroactively has an
+> opposite effect.
 
-I have to say I don't entirely like this, and I don't understand how
-this came to be in v2. In v1 jakub commented that readable net_iovs
-shouldn't exist. I responded that maybe they should, and he didn't
-respond. I'm not sure I convinced him.
+As a side note: I don't understand where the "kicking out" terminology here
+comes from.
 
-But then this patchset comes with the really weird concept of a
-net_iov that is only readable from xdp point of view. The rest of the
-stack thinks its unreadable. The cover letter alludes to the design
-being discussed offline. Was this discussed with Jakub and he's fine
-with __this__? If so, why? net_iov_address() returns NULL but
-xdp_net_iov_address() returns a readable address on the exact same
-net-iov? Seems like a mess to me. Either it's not readable and
-everywhere is not reading it, or it's readable and all the call sites
-read it except for the ones that chose not to read it.
+Nobody is kicking anybody out of anything.
 
-And net_iov_area s meant to be exactly a common struct between all mp
-agnostic net-iov data. Putting xdp specific data there is not great.
+Lorenzo is proposing to bring MAINTAINERS up to date, raising the valid question
+if there are stale entries.
 
-If this was discussed off-list, it would be nice to do so on-list and
-include me. I'm curious why this direction. net-iovs maintainence is
-complicated enough, and I don't like the idea of these
-sometimes-readable netiovs.
+And as we learned there are even dead email addresses in there.
 
-Also my naive understanding of XDP is that on XDP_PASS the frags will
-be passed to the stack. Are you doing a copy or net-iov to mem
-conversion? Or these become unreadable net-iovs on the stack and
-things like csum and loopbacking will not work on them?
+> 
+> 3) I really appreciate support from Shakeel, Harry and Michal. But as I
+> said previously, if David and you feel strongly about this new policy,
+> I'm totally fine with this personally - I'll have less work to do.
 
+I don't know about you, but having my entry in the MAINTAINERS file was never
+any motivation to do MM work. :)
 
---=20
-Thanks,
-Mina
+-- 
+Cheers,
+
+David
