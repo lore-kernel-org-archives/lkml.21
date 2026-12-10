@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906037;
-	b=OeTTlls67N//e8osB20yjpzEjNNXP80qBWdz4XzQUkS3T71m9EubvW4iy27VH6hrtN39
-	 rraUUrh/usiRkI9yGPVCvQJi/oChMqFDyMAJTdaE91U+rxpx2rxZk83tgpmCKipOX6B7Q
-	 hSagQFOv16y8HLHOCgG6RvENDK938n8fAbtPv+dizYV3WZojejlXuF3KDdyA5woj8OqZ+
-	 FKA+Pl3FJKpkvCu94TgtgE5nz7tCkFueI22qguISWF8KtFulXDnej1EgX9AWWqqKY409V
-	 OxCYDU5apPHu8x9w3xc/RTkIAy40X97kx3EL+MC39YN7oB/xY4KJMybLYlJ8tnTzRWQ==
+	t=1796906073;
+	b=ANjJlo6SVEJAmnBnrqfhXefJpri5WhU7X/mVzKo921P7vUs1N7gRNwWzYOcLWjdHpr2y
+	 vdLnVEgHAYX/6ZZm9UbX3m0a1ZmV8G8LRI0Gj3DGxuJV6X3WXUtdH8D459ezXdyntJbpF
+	 RE/cJZpoCKA/gpbkyhuv0M+KwJfdYtUGX6y7xTMz2ia+6XPH9oiTb4z9j4IoPBmQ1gL+5
+	 zQLNaXnQixpXwphN5S5TIjvCyMmH1FHxil+ertP2elkkg+6DYGaVXd6Zm4jFB4hS83fH3
+	 1N79BnRAkBL3dAVIuBrOCEFkHJZC694f9StC2U9cvaxK8Gro9xhMjlSFfnCc4XZDLzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906037;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=gTZaPh0bLtTVUDYls9N3d3ZVCntulRoh6Mx+g95FHeI=;
-	b=uRJ/Svs6ecUsi3LRitzEOZuFTtXCBbbNhvmrVoLeCdcB1gn2nCUuLMga/0Ph5KiRu2d3
-	 68dPwXaJTQfqaDOVD41li73b4mpPT03kuXKcjzGuGRle/mjOSQq+SuFBLVvxUCxOKwLtE
-	 LCIBnsPX0/T6hqslinFusfH6qT9ZbvV2oMRu43/yO/CB53MC5GBGMWDA/L75TktoH9Sz3
-	 tFdIji0soz+OuwPtO4FPyUFLPl5YLHq99F7xvKJ1zsQtZZJf0U48/xUTP7PXi1b0nmw8a
-	 9/xKLqqmY8VQkPWcT3j+bxQ7CcYt0eWrFpqeoPm/iQZ+A6YhZ4uNFqh75ZPHF5qOfkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906073;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SCruSbSLOeDqwpnxGnWFb+L7E/+hfqa7H7BwwLD1vEY=;
+	b=K1rw4+y3lFYSIGSU2ElTV8wzuIJxVj/JKoBA7tyOF/EFl23y22sQjxZ2I9sNbqcxU2nt
+	 5eQloxKHZcavsRrB/vhSMCFrwKV71Rzc0TdytIzaOC8JZCX7oiZTSrgoHnvg/CR55GuDC
+	 2GrDg0FKUy+KgX+SRXiBfpDHv0bFtFACQfomF2GGl7VqxmZ3wRy/RTq9JLllvzL8EaIgG
+	 N230GcK5P3oX0GPpVqg4oJ/uMTRYMCsktVqOXBK0GOUI83KFmscbVKhPTzlSaK5Wd/oR0
+	 vYVLq6F6RKksbBeZiLHaeOgc4byLi7+m16bQ4uL/jddPvso+5X4Gsv5C9R7O9TkQWGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VwCh7bDY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5p83YNP;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PzC8r9zw;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F29D5606A681
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:33:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F29D5606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7A0606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC7A0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VwCh7bDY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5p83YNP
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA82GKH513344
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:33:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	gTZaPh0bLtTVUDYls9N3d3ZVCntulRoh6Mx+g95FHeI=; b=VwCh7bDYe3+jhWeB
-	DAWHlLHhHRuyK9fS2q7KGzk+0V8DlCW/5T86CUtXxdUFVIbygX4qiQ1rM4FT+pei
-	ItCc0LsewKmZgasXMMCze77JESF//OUGzzjfYnRszTNTDZGRPEpxD48dZ8VhaHqf
-	/qoScdjT1u6lbCIS6e/EbViF2bn7ieEadR9iJg2Yl3uQYM0bQiSdBGSVfNIDMx40
-	7NmbslaWlPBkEVrYZpnAqebMgw7WvNI5cHk/mjYcKB184weFrFTZRB9Bwc2Kj9ni
-	qI6okvsn9eYif1t/k+QEXw1asxtQ+IVhFkubDB5PNQ9eVTiu9NgnH7EjZwq/5Ggs
-	345p3Q==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k3r93-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:33:55 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55bb7f70b06so16105061cf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:33:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PzC8r9zw
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2efddf749e5so3991225ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:34:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796906035; x=1797510835; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gTZaPh0bLtTVUDYls9N3d3ZVCntulRoh6Mx+g95FHeI=;
-        b=g5p83YNPUE3IGYeCYTI5D+jXGgJrmi8UUaci3CLNczNcvipjfTFus+uG8VNvbRVSCv
-         7/KY1VrNqE0M0FDF8Sv3RlqHXQP+NezUMjWgRmZSnJGW48CkVf3fWPALLtjoVnKWSWA7
-         VjRaWwyTq7YpNdWEGRINmcy+qSRNTvorKWPjMYUuKWOMnCxE4oUup1YmAHyszvv0ytWb
-         hmQe75hvRglfDRggMwkWVJeZ6jA5JWM3ACeySC9yEL7xMiTrt6RiMDFbrBFZKHu9v3IQ
-         pnwa4ZZxqgUc6BpTGRLuIY1l/OyLW9yrSb2nk0VZz5QLLbgg9Sf9Mxceffdvc5+tb3D6
-         1gwg==
+        d=gmail.com; s=20260707; t=1796906072; x=1797510872; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SCruSbSLOeDqwpnxGnWFb+L7E/+hfqa7H7BwwLD1vEY=;
+        b=PzC8r9zwZOnELl6gWhjqZ5HEds1qzlMVwbkYvbcn92dd+f2IXM0meqCJCTz4a/ZwHv
+         z20bycEmipAFfGDKBek/C3r1TxFNXUZ9cwA4FuNtCweeufbELZizV5JUl42/891r6+aj
+         pmoJkO/m78LO6FhoCcbeWMf+wwScTYpgW65Jh3eetgoB0+qoT5JQxYFGemrixAx5DL2I
+         t5tC0b/Z105VUwylouOsJNuNOhqSeAB8SYvx4TARi8I93d/J9BAQsn0xwbaGNWes1Gaf
+         2Ry0pErL4q4wtUHDIX/VXabDFjbEwjt6uuaLBEzKE/13Orjia8RFO3M7U/Pfyz/VhjxR
+         E3Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906035; x=1797510835;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gTZaPh0bLtTVUDYls9N3d3ZVCntulRoh6Mx+g95FHeI=;
-        b=XzRrCQjrKD7FR5hfpCbBFmzDmIaCpwuhqm45CYIu2bHPGrr/S09kl8XkWMzZYcD0hs
-         azgd8vbi/7vxX7JE3WTn7wy80FYyj5kiEgfda7yOy/n00cNbpny6ZxVS5oxDvRm4hfLp
-         JeI5Bu/Z4PKr5569bQSHKoRjZ1lLBfqE/SNe7xAERjmqZBhBKwzRnIpyF3ufQaimGAWL
-         Uf7WP4QWweIXRN+RwEaWapQYdGZpPUM5Ab0MZuOyYYmeNuaa9gDlblHYKncr3iiwANUo
-         fU3Uw1XNdbE3Y5oFg7Y1hgFAbXJViKs2beRYsRyJijCcOh2ljIgOQU8hnT5ttlbI0lIo
-         Bp3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGw7UjXRKDr/fN1yiv13EQwgrvYmzzIzb5szNbcGbg9j2F2JkJ/qzuTWBaFKkocovWwqWGtlvxS/JDAk3U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Dv3eXxbTnVctwldfBicYnk3fCaQiNZ9UhCsSlX0oaYgmndLOK
-	ctG+OEguYvOyRmcGcc+BYxZ0u238lwuNBXtGNhx4h1AtRFN3IYh09w69RRNZv6c0xGEGRxHJN3r
-	84XqILz1dpZ32RsVud8hkAGs4UKUn36ad/4Uc9XLHbgeqwdQkFWNoa6FDEsiO4c+A+vE=
-X-Gm-Gg: AZFdTZdW5EoQ82Yn3E0SrehwJDQG4bSsv1+EQTpnYytE3bRtX2L5LNHdSID+42t6uav
-	lxP3keIdXANPuMFAm3+4O+9vV/yPDJyvSZpUgjlc+fhR/pA1twb/BSHz7QJI853TX1NgShAJbgC
-	zcxlJeoOrXYmONSKDJjUvJVZfalWsUR+X+6eleJIjZY/tixHMiFJqaYinXoi+YG7JmTjDfZ/y31
-	QUE+YXOi1EtiER6NEgdV5lcXGDTHN5vv8fvTw6In7JYFGTahrThCef/yEOkI6xL+Wy9JNtBMrEx
-	oRYwToT7jJFzvX5iF8TFdW8+mKdoTGGxCC5UrGXaEc8A6+/ws2f1jOmxHEFpcbqqbQrayPsze4S
-	V5MbcCrfT6v4m9GQvsZbQlJm3506eq8DWw4trbqUF5WGKrYBUIyJlKtwsDqS3JidZnxIqiCwAEy
-	hJ0zMsjgVwwksybisE1++tyrebQwWG1pVLqEl63/5Iz9gK03WsbnOQXmtkWyZQZ06QL9vmjkUws
-	sYtSciwz+lPL1w6TYBQI+HeiPjU
-X-Received: by 2002:a05:622a:40c3:b0:55d:2e33:a614 with SMTP id d75a77b69052e-55e8a8d926amr33828071cf.3.1796906034867;
-        Thu, 10 Dec 2026 04:33:54 -0800 (PST)
-X-Received: by 2002:a05:622a:40c3:b0:55d:2e33:a614 with SMTP id d75a77b69052e-55e8a8d926amr33827781cf.3.1796906034399;
-        Thu, 10 Dec 2026 04:33:54 -0800 (PST)
-Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1be4dd2esm53704295e9.10.2026.12.10.04.33.53
+        d=1e100.net; s=20260707; t=1796906072; x=1797510872;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SCruSbSLOeDqwpnxGnWFb+L7E/+hfqa7H7BwwLD1vEY=;
+        b=bJBicEcZyVFNbH0NRs3DaUqJxz31ycyYjvHfc2ccZEqFPtoInl3KQxkx3j7EwetSfU
+         9SfR/doCXJ3b16YpP42k9lqtkefCYwajZCGggPVjt2ScaO9x1YgEAVK9xfXpWakXd1oD
+         tvLIMqPOoAueiopBo5uN3BXeLCq6lFkMcxszS0BCpY8JdjrgPgjZuilHY287Me2w21pW
+         XApsN7f888N6FoAJucOIlKQ9AliAajBVlzScgkSENrPdxdwha5d7q6dNcv1E67oL0ynX
+         EsMmJIR78BOub8PjpYvM5Duu54IhOo9AZbC2sn3UAQK7Bl6Ty+GxOFP0JM71LGc93CmH
+         li0A==
+X-Forwarded-Encrypted: i=1; AL+hErGXmQNJBD7X46/gG7+oNgz6TlHpBDOYg79a56M3qYgN2eyy/E8v2AouFby2te6WmwmNihUx9qcc44tB5BE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKTyA5E8vpzX2AXDipwxA/ZPoIHpJbLSBVqEDMow08PJLeR+x/
+	etlfSHOXhtb0IowvNR4S2HFmYjiOteeJIWOl32K+rK5FvGVmGU+uY4XY
+X-Gm-Gg: AZFdTZfF+h3H4wyx3Soz9LWCF8sUjISU8Z+qeiUd7BKUkurhNQCZTHMIJkQdPaCh2nx
+	SR2DMFatzgE8baPApcIIy7X5s4mERGXg4ZRXaAvyTpxlGWM5sgHRG7sj5kt8XdzUpOR7TKQDiI0
+	996Ut3dOClr0japLdOi/8IlRJX8PbIzk/1IVrNqRMgSZugDgxrueCQ4qedopXGzZm1+IOflIbNr
+	0ETbcCVhkOnWXO/Ik5Nmy5x0bmh17kCQs6rLszpNgQ0Rwggsn27EIv260X8Wq6k4BmsWYo1N2Du
+	S3rSSJwz6JTkp5UAX0LNf54AbwQGBiEOJVRUlI4BBM8tD7FzoYM5BNW53IYll41RaJjWYfbwqDM
+	ff+U8nUdpebMDuwOSooJFPwvEM+DS/2y1L/2WGg+L4dIVzFPwfv+80Tl3jDTE53WwkrIV0RgjSm
+	JWFjIfzOe7EkxRtAg5A2jhYw3t+hb28w5ipMAT5fyW07P0O0JehyJrZLhyVqso+dLxCBLe5I48j
+	X9q0h6XOrSkvDyM/57FqQYVNFmPXIkr+yRe2vfvEO41FIRdBTPTUJDyvUiKy9nX+6cyvjR/apqd
+	20w9PKzjYf4Rob4ZDh2k269oEJn+APMy5aI2UxjRwz4AerkH+Q==
+X-Received: by 2002:a17:902:d984:b0:2f3:fcc0:24e2 with SMTP id d9443c01a7336-2f45738fd7fmr20254735ad.9.1796906071135;
+        Thu, 10 Dec 2026 04:34:31 -0800 (PST)
+Received: from server227.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b585bsm39257835ad.22.2026.12.10.04.34.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:33:53 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 13:33:47 +0100
-Subject: [PATCH v9 7/7] i2c: qcom-cci: Build command words with
- FIELD_PREP()
+        Thu, 10 Dec 2026 04:34:30 -0800 (PST)
+From: Zxyan Zhu <zxyan0222@gmail.com>
+To: Richard Cochran <richardcochran@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Russell King <rmk+kernel@armlinux.org.uk>,
+	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Zxyan Zhu <zxyan0222@gmail.com>
+Subject: [RFC net-next 0/3] ptp: zero-syscall PHC time read via shared-memory mmap
+Date: Thu, 10 Dec 2026 20:34:18 +0800
+Message-Id: <20261210123421.2340826-1-zxyan0222@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,133 +117,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-cci-imp-v9-7-2c876d45ebe9@oss.qualcomm.com>
-References: <20261210-cci-imp-v9-0-2c876d45ebe9@oss.qualcomm.com>
-In-Reply-To: <20261210-cci-imp-v9-0-2c876d45ebe9@oss.qualcomm.com>
-To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Proofpoint-GUID: gBLnVtyA8j50PRlKniovW5GbmZYQxd6R
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX11z0iR85fEGp
- mOQMk7H0oaLvu2SfNrAft5vXtv1rX68P7Yo/3QvP6TBV+HnMrmJVqTF9EapyZr7DRHlHPRzc2/D
- cEEbPtbv+HPIkZs1nk9TTJUmBDLPByI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfXwAopRVYneCWM
- nkJ8PXqA0jbhw2RDzCYTizQycyVGVH/96RMrmE/0PCTa7+7mTEY07ym3uD8wGZCw65eBeAxfwEy
- 1C/v05o1q0Xcr9m2D49UoTMEs0vJRJ+edMT3EzGmcYjMiDH4NUK53mUahqwVs1OvfWO4sIxNwD7
- y6GudfcNBDhLEf5gT0gbbeF8uQlQWR8dk5ZSeAuRih0axmiUWQTSiHY49y2U9WzfIcHw6htODhA
- SZFAgqGvs4s5UUAiZKrXej27GEpaS9atLiZXH04cHQcH3Lv/LSqA/yEIUi5gAS/veTW15smf4Vn
- 9jNh+ze9wooCtTO8v8Kl/50jBtjxRp4Ni4Ua7NNC+1qk7TCps9A/0mSePLMUoDFMSApFY/5GhCu
- 4mnTMZLWXdNrJfvfZi4UB9O5vEdCPjBC+hGn9G7Ynv7OCPSoQDJgPHF7QNcSrAJVRTvCmXIE3N7
- qXO6SYtxNZQFqdpVdOw==
-X-Proofpoint-ORIG-GUID: gBLnVtyA8j50PRlKniovW5GbmZYQxd6R
-X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b1a9c33 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=aws9h2sAfGIhmysyGwIA:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100049
+Content-Transfer-Encoding: 8bit
 
-Every command loaded into the CCI command queue has the same shape: a
-4-bit opcode in the low nibble followed by an opcode specific payload.
-That payload was open-coded as a bare shift at each site, which hides
-how wide the fields actually are.
+Reading a physical PTP hardware clock (PHC) today needs a system call:
+the PTP_SYS_OFFSET_PRECISE ioctl.  For code that timestamps every
+packet, that syscall dominates the cost; on an arm64 board we measure
+~576 ns per read, ~1.68M reads/s.
 
-Describe the fields and use FIELD_PREP() instead. No functional change.
+This series adds a generic PTP-core facility that publishes the PHC
+time on a read-only shared page.  A process maps /dev/ptp_mmapN once
+and reads the time with no system call, interpolating the last
+kernel-refreshed counter/time pair via the system counter (cntvct_el0
+on arm64, TSC on x86) under the same seqlock scheme the in-kernel
+vmclock device already uses for virtual clocks.  Measured ~21 ns per
+read, ~47.5M reads/s, i.e. ~27x lower latency.
 
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- drivers/i2c/busses/i2c-qcom-cci.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+The kernel keeps the page fresh with an hrtimer (default 10 ms,
+tunable via the ptp_mmap_period_ms module parameter).  The trade-off is
+a small interpolation error bounded by the refresh period and the drift
+between the CPU counter and the PHC.  A driver opts in by setting
+ptp_clock_info.has_mmap and providing a cross-timestamp callback
+(getcrosststamp); the PTP core only exposes the page when the system
+counter can back it.
 
-diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index 966a888e6daa084d05dd8dd2b5236edf90e57037..41d69b1c4203c2db76b13445d18ecce26807871f 100644
---- a/drivers/i2c/busses/i2c-qcom-cci.c
-+++ b/drivers/i2c/busses/i2c-qcom-cci.c
-@@ -88,6 +88,11 @@
- #define NUM_MASTERS	2
- #define NUM_QUEUES	2
- 
-+#define CCI_I2C_CMD_OP		GENMASK(3, 0)
-+#define CCI_I2C_PARAM_ADDR	GENMASK(10, 4)
-+#define CCI_I2C_WRITE_LEN	GENMASK(7, 4)
-+#define CCI_I2C_READ_LEN	GENMASK(19, 4)
-+
- #define CCI_I2C_SET_PARAM	1
- #define CCI_I2C_LOCK		6
- #define CCI_I2C_UNLOCK		7
-@@ -472,7 +477,7 @@ static int cci_validate_queue(struct cci *cci, u8 master, u8 queue)
- 	if (!val)
- 		return 0;
- 
--	val = CCI_I2C_REPORT | CCI_I2C_REPORT_IRQ_EN;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_REPORT) | CCI_I2C_REPORT_IRQ_EN;
- 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
- 
- 	return cci_run_queue(cci, master, queue);
-@@ -493,10 +498,12 @@ static int cci_i2c_read(struct cci *cci, u16 master,
- 	if (ret < 0)
- 		return ret;
- 
--	val = CCI_I2C_SET_PARAM | (addr & 0x7f) << 4;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_SET_PARAM) |
-+	      FIELD_PREP(CCI_I2C_PARAM_ADDR, addr);
- 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
- 
--	val = CCI_I2C_READ | len << 4;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_READ) |
-+	      FIELD_PREP(CCI_I2C_READ_LEN, len);
- 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
- 
- 	ret = cci_run_queue(cci, master, queue);
-@@ -529,7 +536,8 @@ static void cci_i2c_load_write(void __iomem *loadq, u8 *buf, u16 len, bool burst
- {
- 	u8 cmd[CCI_I2C_WRITE_WC * sizeof(u32)] __aligned(sizeof(u32)) = { };
- 
--	cmd[0] = CCI_I2C_WRITE | (burst ? CCI_I2C_WRITE_BURST : len) << 4;
-+	cmd[0] = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_WRITE) |
-+		 FIELD_PREP(CCI_I2C_WRITE_LEN, burst ? CCI_I2C_WRITE_BURST : len);
- 	memcpy(cmd + 1, buf, len);
- 	iowrite32_rep(loadq, cmd, CCI_I2C_WRITE_NWORDS(len));
- }
-@@ -557,9 +565,10 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 		return ret;
- 
- 	if (burst)
--		writel(CCI_I2C_LOCK, loadq);
-+		writel(FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_LOCK), loadq);
- 
--	val = CCI_I2C_SET_PARAM | (addr & 0x7f) << 4;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_SET_PARAM) |
-+	      FIELD_PREP(CCI_I2C_PARAM_ADDR, addr);
- 	writel(val, loadq);
- 
- 	do {
-@@ -571,9 +580,9 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 	} while (len);
- 
- 	if (burst)
--		writel(CCI_I2C_UNLOCK, loadq);
-+		writel(FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_UNLOCK), loadq);
- 
--	val = CCI_I2C_REPORT | CCI_I2C_REPORT_IRQ_EN;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_REPORT) | CCI_I2C_REPORT_IRQ_EN;
- 	writel(val, loadq);
- 
- 	return cci_run_queue(cci, master, QUEUE_0);
+Layout:
+
+ 1. PTP core facility: a new UAPI struct phc_mmap_abi, a per-PHC
+    miscdevice and the refresh timer in drivers/ptp/ptp_mmap.c.  It
+    needs the cycle-to-ns factors of the monotonic clocksource, so this
+    patch also adds mult/shift to struct system_time_snapshot (a core
+    timekeeping change, Cc tglx/jstultz).
+
+ 2. A generic cross-timestamp fallback for stmmac, so a PHC can drive
+    the shared page on any architecture (stmmac currently only has an
+    x86 ART cross-timestamp).
+
+ 3. Documentation and a kselftest.
+
+Measurements (arm64, dwxgmac2):
+
+  method                latency     throughput
+  ioctl syscall          576 ns      1.68M reads/s
+  shared page (this)      21 ns     47.5M reads/s
+
+The 10 ms hrtimer refresh costs ~960 ns/tick, ~0.01% of one core.
+Break-even: beyond ~173 reads/s the saved syscall time already exceeds
+the timer's CPU share.
+
+Open questions:
+
+- Should the page be a separate /dev/ptp_mmapN, or an mmap() on the
+  existing /dev/ptpN?
+- Is a new phc_mmap_abi acceptable, or should we reuse vmclock_abi?
+- Is the fixed 10 ms default refresh period sensible, or should it be
+  derived from the PHC/counter drift?
+- Is adding mult/shift to struct system_time_snapshot the right way to
+  expose the counter frequency, or is there an existing helper?
+
+This series was drafted with the assistance of Claude Code. I reviewed
+all generated code and performed the hardware measurements.
+
+Zxyan Zhu (3):
+  ptp: add shared-memory mmap for physical PHC
+  net: stmmac: add a generic cross-timestamp fallback for PHC mmap
+  ptp: document PHC mmap and add a selftest
+
+ Documentation/driver-api/ptp.rst              |  21 ++
+ .../net/ethernet/stmicro/stmmac/stmmac_ptp.c  |  74 +++-
+ drivers/ptp/Makefile                          |   2 +-
+ drivers/ptp/ptp_clock.c                       |   9 +
+ drivers/ptp/ptp_mmap.c                        | 317 ++++++++++++++++++
+ drivers/ptp/ptp_mmap.h                        |  18 +
+ drivers/ptp/ptp_private.h                     |   3 +
+ include/linux/ptp_clock_kernel.h              |   5 +
+ include/linux/stmmac.h                        |   1 +
+ include/linux/timekeeping.h                   |  17 +
+ include/uapi/linux/phc_mmap.h                 |  32 ++
+ kernel/time/timekeeping.c                     |   2 +
+ tools/testing/selftests/ptp/Makefile          |   2 +-
+ tools/testing/selftests/ptp/phc_mmap_test.c   | 148 ++++++++
+ 14 files changed, 646 insertions(+), 5 deletions(-)
+ create mode 100644 drivers/ptp/ptp_mmap.c
+ create mode 100644 drivers/ptp/ptp_mmap.h
+ create mode 100644 include/uapi/linux/phc_mmap.h
+ create mode 100644 tools/testing/selftests/ptp/phc_mmap_test.c
 
 -- 
 2.34.1
