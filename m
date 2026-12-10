@@ -1,126 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930952;
-	b=XOVneaXFg58YYyg610jLZmpf9fQ7/NzcVR2Gj59pLsMOkVvPSx85J388XRw49VE25Lkv
-	 luHjrUMWMKFVHS4Flrc4TvGie9/VjNAiWYnLZLAyFp7KbCWbQvpfgJUrQsdVoMuArCCS0
-	 KydhYUtCnQ7dbixCObJiXbYwRvnLqpI+0V+WcUrsg/SzxXPXCjgrNwQL2/BQwcZ4EXkhx
-	 RWHU69tXGbIE0pKMwW5WC8UuJAldxMkYDF4yfmrOvf1weMFrCUjVepBBILs6vEfL27UYE
-	 CE40m7LQp2AQxsenvApb65dz/ephXqj98PLwGieMe3DFKkMOm5ZV3YZvfhDJ9mogWTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930952;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=;
-	b=1ErFX8mrApO54BQORQygR3O6CltOYwJDfr2Ag/E63sLuuxLhFCX7HAFMjHZS8emGhAi+
-	 gXHGsEG3zkNwYDsVqkRxLL+eDe5EkmipEIAuP8ULGLXs7fuIBJAI/hUrOuMQr0Gbn1wTB
-	 yl6qEXJkQQj8ZNU6xyIUJNExOhBUYL6+qOtGgOhlR9UTryTG9sjXi34/VnC1wPlhmbzks
-	 Ki622mb9IiTVSxCR3B2yrshyf9N5LfvcCa7aGkDO+UAowWZh7+Rke9pN8qRW4NMgXTUG0
-	 wzETZ0Wvago8BnBGieye3l/mOYZnDeHh+nX1IyrroRVZBVwUKTfeYgxHK0k02WbzOTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FNQVg9s6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e9gbrCiw;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796931089;
+	b=rOqOWM2s/KgrQVPUYeAddHOY/UwEVvCDktZMSFZbHH602SbI8Lt1bZ7k2VOytl1QYgc9
+	 0NTEQrc8bH05SpoqwnmixWJhiOjtTHpSKxWWeflM5w0BOJTrUmsjCWtl30+t1kehHeZPa
+	 HDMNcNhaiWZW7Ox535Kykzs8QNxvAR0af0VWIavT/aaxDleJOtUWCkciRnrUVubdfoG5W
+	 SDhTcjGayhC8cN77vZln2Z5S9zi7n6QFtP0blS4/wGh9hBKtBW3+RtM7WoApehOCM4JOP
+	 Uj7nBNejOsEnB+aq35vKgBEcAf+jJy1PCs5prALOD/Bby9370hMD8V92+g/fVHw3MIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931089;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
+	b=UozWkXYSW4JkNTr8ZxuefUc3hDBS7uPU+6HWYb8QdS7zi8xHsRYUfLM7SZ0iX8yyyN0n
+	 VJ8ZMY19U4/nce8OzGYYuDbZ/vNmxSJ8aPzLl6QFsdiNixnIh8aqSIloDE0lfA7foYzZz
+	 nak1VcE9E4Zc4xDmuwAzXufIqQxjB0jYRRA8lCcPe3i+mguAAcE1GFM/ZllQUiaoiSKRN
+	 8fMtIhpGGdvHVXzBskfAGZfiC9qXb/reXPY6kAo9Rh0mPj05zdPw0TYRFsZobjwHwH2k2
+	 gS0PsQ5sb0LVvwi5gahpidiW21X6l05X0lCm9xY8XEdmQ+gQq63tZP6xeEp3UzVwGOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RrLUDnbR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79081606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79081606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82294606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82294606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FNQVg9s6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e9gbrCiw
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAILED51282625
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:29:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=; b=FNQVg9s6p2NLSAKp
-	0LwAoKRxh94vh2GeUKWGRk9sal0SNUp/ri6aTLNPkceI3Jc/g6j0HlGpOGNLlV7K
-	Y3/OcQT6kJMzH9zAQhZB6+v9EWUCO8oS3Mb85QUwv9NyAtiUnLRj1VC2bzxtIyrI
-	wtjRYeMXwpovOl2z3UcgBWxEQai8YtpR21ow/P5m7yJpBvZcXvKaF4OiDZcIJk5H
-	uurIf7iXOIL6Pdaufe22ifEzZ3es+9J8zBmVkJNKvX8TgTYnsDRbJQjeQd6THA5x
-	jAr2zEd1xHnISsM1LvvQwOivmwFfpzHvvwwE6wTpQ1o8Ix+ZH/qiay0JrKCL9u8D
-	wNdjCw==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw169v74-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:29:11 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so119481eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:29:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RrLUDnbR
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so1905a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:31:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796931088; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pPCGHA5xmX9QXqWgJDp9IOoBwfFm7uZoEXgpnn4JZtuCI3LN0I1NUryOf4QVY6tahA
+         A2oaIov4Vs1+YyH2vKzvoGV0WuG+iMMP/6XZ3w9cf4BmzewbzPYGuzlDy1Rb8XcEToRZ
+         qFhuPQuxtwA8GJpu66s/HgP91uoG1w3DHWmO7sFft73a2qOvA/rzmdYGoP6abn2tOrQY
+         H6lxMrEM2Ut4hiRvNwBD2z48xwEx0yp2229U+m4tX/VfRACAndpsy4jMEYgEjnql8uhe
+         ACESsiwjmlqiMWR2sT9spwKRqmM882CVFSrir3t9COwPyeBn/D8Wxfu054fQ70g3MbVU
+         BfLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
+        fh=UI4exqTICkwUitG7O1/3ab1GqvZKf+W1/LHKtM9F1Hg=;
+        b=IfGBXjW8uhhcfkqO8fyrQlQxjfDpM3ICRljuRrYL9tIIkCwfFarqMF2zmwq31qldQB
+         J4eHKOIbjbjJQlmIFqtrc3T9Vpe60PlStjpIuy7cjiyNFKs/90DY4PKT9LMnEzt8tV24
+         Zj7ASpZsxXp0IPKI2wQJcZ7+0FQwDZndy2vrMdE8nxHwsb1Lm++QYs1OK1d4qbXmN29p
+         hT565UtbjOPbpCt3f3NcMLPB+BBc51z5Todzpei45T2k/idb0Hp3+3GA5WYdiBRCTWAV
+         SbWFve4JGKjQqAwJ3m3ZMJaL5rVmwos73483ZbdjaHDwO06G71Nv6J6Tfoe3TXrbYabS
+         0dRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796930951; x=1797535751; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=;
-        b=e9gbrCiwM9CKDE5waec9GwD7Nx5cdr25UeCx2CKhFxW3Xegr6sT6x4C06bF9Lz58Zt
-         pMKdo5OrmfscVspqO9ht2tchCeUH7tHJe4DtMR/ZCOviZ9pJ0OhtEp6I7fgE/OLU1jh4
-         H2I/cERDTEayLQ3GfEbvT3X7tSzDMfa8AVBm4GsGJCUZtepmSPK9mfBniN8PrccW19V5
-         8GJSE3Zht6Jr3kfHwFLyzO5GfCcWWne4ga9OigzBxoImQ2uQdkvOU4ecFCauhKR1cU4i
-         OqTaYFl55R5IN79GRfMqy4zzev7lUPwmhMvvT2/4U3q8qKLzORJ7VMQg/rrcDsa6/fwX
-         542w==
+        d=google.com; s=20260707; t=1796931088; x=1797535888; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
+        b=RrLUDnbRojV+zRT4nusHNPVbiEOexMDQDaTBgr+KZZDqE0FPlscbWlADaBjIXFbxvO
+         LUjdBVStCxKeljazMuU4iZiFyTgM9/N5t8YPLBVZQsb+2T60ASKY+pCztPditu1VLE16
+         LoUwIyQ8G7GClUpHSIz79xes8DDf38sXtAhC8lG64zH8cz8CIVhx2MkmCFJkiYbZx4s1
+         9iy6PqtVft+y0mFkf3jX9hb+DAJ7mcggbWlcApClHgUE7cpyVNwCuCYxWfmEsykck6hN
+         W8oy4sCkBJEoFSRulLV6u2lCH1XYsGwhHEIHx4mYy3r67m3SmMOpVkXxl0/aJtLnZ4vq
+         b47Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930951; x=1797535751;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796931088; x=1797535888;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=;
-        b=F9eZHn+Emt7lsHcJwEnEqlXnkveM3KwmWMYkTgZk0rY9RbLG4NCw1hPAZooaknAp3B
-         c8YZAHbKpUJeXZCf5p7P2CTDBehH2Xd8Cfly5R+WDoCsdrNJynIuGwH+Uq1Y0hf3FV/h
-         oMgiqDjwy+/VK1QAQOTqs/t8w8FliwfXbsAHYaWtIbNYTpk8tqwzclGtGx8ZjJucQmP3
-         W/UeSAJMVEIMXKp4PTld9nLJVr488s8kHkTMe71GLXOPOW7uIvJdN9HLQU4RNJaSTPf/
-         JiTGNEv1enNQ49Zu93Y+8BAbuqedwkXVDfd5JrPrqDbP8+a1qtZgEnrPUL0jazDHu42m
-         xEMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlz7u8JXwPSoBW51n/4s7+8fFTPvwY5C4KcsnsLL1GhI5knh4Sna5WozxWXF1kvCtpEcvXiqrWWkwxH6E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85Y6zqfbij2DKEaB5jTwAfGB5a97ddMepyzlcgXT7htGYCGk1A
-	oGtivzXM8W+bI+IIxPZRPj6Ke+CZqSZ/ZOjwyz2ETj5/i6xi95qclAryzmqWCAlVwF0jVSZ4oQi
-	3hg2Blf2D4JXqXptQI3daNGkGfN6RRXGXewz1Q9ZBLGSYv++xG4FuqwoTD3bEtc4BoEQ=
-X-Gm-Gg: AZFdTZcfSjOwqWtukOlus43DiFe6i5Odm71d/THnBC1oqeIKrWVQLM2g08CX6+kcxXN
-	VFlurJl26ZGvXW+7rYHUs6mJ0DL4xILv3JuE+0E5qQQ8qu6KtyPCXIofw9KydQaO2W1bzQdiZ4K
-	kAiOBP8Ltgp4yjrvbLf8S0HTyfR/9vqzBHfXEvNCJor/HcIUJC+yhGU3233nF48PqKNYQWuo4qz
-	tgdiSlEcvaZlL9aq3aoycgEG7ujaqWof0MkBllp6XCY2jsAmRdTlpASDutT/ybbABJLvnVBZeYh
-	2SBUbP8ro+UbkZ0+PxoWy0oZEHkQtLMXLnxJjPKnGWK4hxqDmIdulj0MarbnW7EdpgFwA86NztP
-	Pt5o+eb3AZotSxpJNAA6/14AaDuh+WOEREhQlAI1D242Gq6sHKqn3a7VfvmgeQrRTeSmlcXbdBQ
-	==
-X-Received: by 2002:a05:7023:c012:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b614ddf526mr419988c88.20.1796930950536;
-        Thu, 10 Dec 2026 11:29:10 -0800 (PST)
-X-Received: by 2002:a05:7023:c012:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b614ddf526mr419967c88.20.1796930950008;
-        Thu, 10 Dec 2026 11:29:10 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b615774fcbsm470013c88.14.2026.12.10.11.29.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:29:09 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:29:05 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Cc: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
-        ben.horgan@arm.com, andre.przywara@arm.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, reinette.chatre@intel.com,
-        fenghuay@nvidia.com, arm-scmi@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, trilok.soni@oss.qualcomm.com,
-        aiqun.yu@oss.qualcomm.com, yin.li@oss.qualcomm.com
-Subject: Re: [RFC PATCH 3/4] firmware: arm_scmi: Add SCMI protocol support
- for MPAM-Fb
-Message-ID: <20261210112905.000038a7@oss.qualcomm.com>
-In-Reply-To: <20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
-References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
-	<20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
+        b=XLb5nVtNaFic4pJ01nXVC4mHJdFjD2YUmPsLzwOHFJN2EfsH5KKZb9DxC32+cuFZ/A
+         jhTFeasOX1PQGJnTWlIVrIVOMppFdoMdEGxgsqM3xgkiZ10OcdfPzrY3D4np1oFtkS9/
+         BCNk62BfsoyJJaGFheBwxWgQlWmgt4wQupnu1dzAvrS4dhH6zKKwxeyc06lLYfaD/uZa
+         90BmidVzfBHVy7qcVj/P1ZE0RK8jPlavD3N3T6Fp+WosOCRYFPEYpiyvLbUj6Bw6990h
+         H5LJt/JCJLOfRlhvp9zyb3cG6ORMcA+2l0kz8XsYnNsqYwFih3Ln9Rdm5l9CfRRORbp5
+         eX9g==
+X-Forwarded-Encrypted: i=1; AL+hErHRYg8Ji8HiMj5OWIwLs2RttwkaISqw+yXkJmWGeSNd5sDexfE2p1kiieUQn6r3KB00xzEvw8ij5F7oH1Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQdFGNmf/qvucql7EEnFxVUAn9pl+iT4aS3YLEDo/ZhUHjD1d6
+	3Okzl4WvZz8tgqbvGMK6HNIQyEO0acBtSSlyC5NFrb6xKNjZ/0X+13ffXgsjHJYlOIEMfD+7Wkw
+	qgGXjSfZIbEh46m7kFeJfbR/U7XKNclsyfPprcy2v
+X-Gm-Gg: AZFdTZeKjojFXLTIs/0PQff26YJi4cL8DqMQleRHcD6zkfcj2ReBYLQ5fYt6jw6zKGe
+	zl5cDMMGy7MAWN8SRzdwE6sWhiXf1CSUUXqJQhqze249PY+86JvGf2HJMGxDfJO463UELpOW9hj
+	mjUdTIcsR3ri4Zqn4GYqtH0FPgIeUhj0Z5995fjiKsa1ug27prUN0dpAhPRRXD3OlwWyYW4At4J
+	FFOeR3ZWJr5gkjPaw5bSwCKUIVStRIiVDfgOHVm1TcdSu9P4Nv+U1h/hRq/6UgrCB0aHfkiF6IN
+	MLq2jIlHA1WUV3R8P8OgyZoCCqQQYRxyf4Z0so8ozQ6qmUCerr/fvL8C/x9F8Di7F48b/ndgkm3
+	dMPfiv2Jze91XOJrnAjAKPH444WlWVQ7AyeIfMsYU5we+kvgaewF05QVdzjC5nLCRMs9+0f8H5h
+	67LloFH+06K1YBmwrrpVCAzYzwPHIVfEHgLsJRsASEaIK+bOYdRsFLG9oed6tU4LtjkmxOaA==
+X-Received: by 2002:a05:6402:c6d2:20b0:6bb:c9ea:bb82 with SMTP id
+ 4fb4d7f45d1cf-6c17719c074mr4727a12.2.1796931087348; Thu, 10 Dec 2026 11:31:27
+ -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,67 +105,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX+NpI/CsT7Ep9
- rK1IWfzpMwgyxsv6czrVrVCxuSmVl0PpVu/A+km+CwMCecF6Dyr2K02AINtHppYdw91O+mb5g3+
- UIPikQisTSXHRoF3P/wBCoZI2HDCNwg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX5TGV2+DqIRmN
- 5l18t4il2GRqXdwoaGaNV62pj1p/vKg8yqqiqTzi33H4yEdx6dM/btL00fZsAreptrbdtmwN876
- os+0HSyEkX4/BmVLDir/Xd6clOjy3wmT/+KhTRUxNwFWGh03CE5xBIarx1C69E4RcHrR75HCaC4
- FmbKMgNvxau1cAFtP+tG4vrUpXjlMcX5VSI+BpmbKwab3c9Nmw0k2g2fkxDdAPngXtMXBSYryY2
- hY5Ba9B8+6+9+ViRZ3jrFomzrAJrGipsrl9w/U8aeGf8GjIGzaEu7Ib5kUK9IZQMlbpZ97GS0yk
- 3KzSqi//FT6AeryPmw6IkJ3rzQdzqlyD38hxHYdmdFW5eNc+1GZJ94R6d9dVilx25YmsAHlBzBd
- D2LOmzNEic7NTrSosRT4jViLzCC08jdXgeaS1i/gSMSIUcaf2II1rEDqYn3MVpKh33jgEzNYTVM
- zuScSYr4HgZppu5h5hw==
-X-Authority-Analysis: v=2.4 cv=bNqDs/+Z c=1 sm=1 tr=0 ts=6b1afd87 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=WbP_ZxFIo42xTGbIn0YA:9 a=CjuIK1q_8ugA:10
- a=bBxd6f-gb0O0v-kibOvt:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-GUID: eblcdFPKcpIhqycvwIFSkClAuEkzS1B9
-X-Proofpoint-ORIG-GUID: eblcdFPKcpIhqycvwIFSkClAuEkzS1B9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 impostorscore=0 malwarescore=0 clxscore=1015
- lowpriorityscore=0 spamscore=0 bulkscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100077
+References: <20261206141144.713822-1-r772577952@gmail.com>
+In-Reply-To: <20261206141144.713822-1-r772577952@gmail.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 11:31:15 -0800
+X-Gm-Features: Aa3M54oxU83cdmkKyWBTj_7Sn1kwHI75LM98MdDWKtY-wAcwjmY-kbzcpxxxp3M
+Message-ID: <CAHS8izNs2S3QfDoaE2DqvzifXsWb+NuepezC7DCOTBBK3uhN1Q@mail.gmail.com>
+Subject: Re: [PATCH] netdevsim: bound port_count and num_queues in new_device_store()
+To: Jiaming Zhang <r772577952@gmail.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Cong Wang <cong.wang@bytedance.com>, Peilin Ye <peilin.ye@bytedance.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 19:34:18 +0800
-Huang Yiwei <huang.yiwei@oss.qualcomm.com> wrote:
+On Sun, 6 Dec 2026 22:11:44 +0800, Jiaming Zhang wrote:
+> +             if (port_count > NSIM_BUS_DEV_MAX_PORTS) {
+> +                     pr_err("Value of \"port_count\" is too big.\n");
+> +                     return -EINVAL;
+> +             }
+> +             if (num_queues < 1 || num_queues > NSIM_BUS_DEV_MAX_QUEUES)=
+ {
+> +                     pr_err("Value of \"num_queues\" is out of range.\n"=
+);
+> +                     return -EINVAL;
+> +             }
 
-> From: James Morse <james.morse@arm.com>
-> 
-> The Arm MPAM Firmware-backed (Fb) Profile describes an SCMI based
-> protocol to access "Memory System Components" (MSCs) in a "Memory System
-> Resource Partitioning And Monitoring" (MPAM) enabled system.
-> 
-> Add SCMI protocol support for MPAM-Fb MSCs. Implement the
-> MPAM_MSC_READ and MPAM_MSC_WRITE commands used by the MPAM driver to
-> access MSC registers through the SCMI channel. Only version 1.x of the
-> protocol is supported, as the message layout is only defined for that
-> version. The version advertised by the platform is checked, as the core
-> falls back to the version supported by the driver when it can't
-> negotiate a version with a platform advertising a newer one.
-> 
-> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+Wait, bounding port_count (256) and num_queues (4096) independently still
+lets "0 256 4096" create 256 * 4096 =3D 1,048,576 queue pairs (>2M rx/tx
+sysfs kobjects) in a single nsim_drv_probe() -> nsim_dev_port_add_all()
+while holding both nsim_bus_dev_list_lock and devl_lock(devlink). That'll
+still stall concurrent devlink dumps and devlink_pernet_pre_exit() past
+the hung-task timeout. (Same concern with Hangbin's suggestion to double
+them =E2=80=94 without also capping port_count * num_queues or picking much
+tighter limits, the worst case just gets 4x worse; AFAICT the highest
+queue count used by any in-tree selftest is 256 in tc-tests/qdiscs/mq.json.=
+)
 
-This doesn't look like a valid sign off chain to me.  What was
-Andre's role in this? Either Andre needs a co-developed or
-if they handled the patch on the path to you, the SoB should
-come after James' one.
+>  #define NSIM_BUS_DEV_MAX_VFS 4
+> +#define NSIM_BUS_DEV_MAX_PORTS 256
+> +#define NSIM_BUS_DEV_MAX_QUEUES 4096
+>  struct nsim_bus_dev {
 
+Two things here:
 
-> Signed-off-by: James Morse <james.morse@arm.com>
-> Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-> ---
-> Huang Yiwei: reworked to provide typed msc_read() and msc_write()
-> operations that build the MPAM-Fb payload in the protocol, instead of a
-> generic message transfer operation.
-Other than that, LGTM
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+1. AFAICT new_port_store() -> nsim_drv_port_add() completely bypasses
+NSIM_BUS_DEV_MAX_PORTS. Writing "0 0 4096" to new_device and then adding
+ports via new_port only checks for duplicate port_index in
+__nsim_dev_port_lookup() and never caps nsim_dev->port_list, leaving
+nsim_dev_port_del_all() unbounded under nsim_bus_dev_list_lock and
+devl_lock() on teardown. Shouldn't nsim_drv_port_add() enforce the port
+(and total-queue) cap too?
 
+2. This hunk fails to apply on net-next (which broke NIPA contest),
+because commit c153da399354 ("netdevsim: support devmem RX and TX
+bindings") added `struct device_dma_parameters dma_parms;` right below
+`struct device dev;`. Please rebase cleanly (and if NSIM_BUS_DEV_MAX_QUEUES
+is only needed in bus.c, it can live there instead of netdevsim.h).
