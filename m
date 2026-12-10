@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902972;
-	b=g+DwxGW7CCKBadWBkWENGLwHa+cbj0Zjr2lEmVuw08ydXEh51naCFX+Y+h9t/b0dJ+F2
-	 hzSBu5ps8+d3TOfWrFHd2rNbwxpXoFrBjfrkbOTEy204Ag3BWXv1aJuz1kp14xsZxuUtx
-	 A41YkZETsa76G3eXE1DzP8Em7IC8pwO2V7tZEvwaCzmnDI0HvgSZoEHfkBxbPUkp8Qbf9
-	 3u6v+KPuuhzlHIlCcmhpbZIHdBaGCMrunD+4LxLo3+Q3cydVqJ/3UvkZl5+ErQW6SGN4n
-	 qT551SyQlRrWuIr1EpsaPWzc2bhTlnV5f4tKAyonVRAgYh/Itv/KIRya7ik+QffJW7A==
+	t=1796902995;
+	b=zzqoeK1yJXj9prS0vNBRHw6EViMPGShaJJJQdKR1HPDXn/UMDTEfhaq7VF9uJ/KjT5X3
+	 EjdnyOGxGWfO8KILtjbqdMhX+l4U2AEMhioU+SOyjS0J4XhdPJ0SMu9rc99eDMe+gDToO
+	 Z1e0wYZr4h64nJ5ZkE3N578J/wky+18zEoyUhkyiwPpEGP/44FkjELvVr+VzIoGiGd4DD
+	 D4OywCACk5mqHkzIuO/6te851xRkhJlKVTwjH30QBx83g9+ROzmW4GAZfWTG6Vq3rBTsR
+	 krjvPTVjYKVCXxWeT19G6NQ297An54kQQilgP08PrMiYOdeLCU7x240JrDyWd8Yb76Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902972;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ie1KJxiX/GNhMhTH9TZaABX+qte73ZSv3vQQ4AkzIOw=;
-	b=RoBeo4OfNSNQdtq7RxSufi9X3xHgXIjpHz0TnDDZejKnSaBUmtBJbZ0A4JNOFBtwnM7X
-	 czPSbwvAsBePuiWVmNks5RPm/MyJjYRe+TmRBLxN/un1k9aAb9Epxw8v3nLtouTJcbDWU
-	 oLaF86ARXYfVMZVcudocTAsm2rBUmkdPKicKc6BodrwQLdQ+MvZWfLDoU0yuXLHscAYKO
-	 /e9vbV99tkRvXsh3/gFnUlR+vECYZYvo7IflMGUwuR9D3a49LD2xRnyVSh2cqt1/bDo4Q
-	 BuAtd9noahhgsPjJ7By+xM55YOCcuOv7hRsda3Pw2e90EZ8CCVsn/7C2sRPZTTogX/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902995;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=weyaPhGaDgh0hFBHlcKepYaWooP3tPrW8XeZtSze/Q8=;
+	b=M2kMh0rPE262RHB3r4OKbF+poNlu2bygC/wcQ2pLDZVkmKbWtaJO6JEAS5B1PmYzxpUs
+	 +kjjP40iKUXgrI6zmBa23LKxhm4iHOVfzIi7r8iGFNoHaTS+UzvJYoUf6rn7R2k/9mIN3
+	 AHMLc61DTvrfkahyDBJJZDzIBanqf5QyXbhsIk5U91Sdd3p1zPBo3QdUzlyAd+fwZc/9J
+	 rwFOVWL/p5Z7KyZQGmsLuUuWjrylb1FoS79fkx1C9q5qHSeSfdUakz7kTdgMolXzYYPIK
+	 0WA8rqqw+Z7ey9QPpuJfbxkgGu0hPUBJY8nJlcH80WEhQTIx14Ui0fa4HwVBthk8ubQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BbIZ02wj;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FjnRdN5R;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF68606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF68606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDA9606A31D;
+	Thu, 10 Dec 2026 11:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDA9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BbIZ02wj
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LCDH23495353;
-	Thu, 10 Dec 2026 11:42:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ie1KJx
-	iX/GNhMhTH9TZaABX+qte73ZSv3vQQ4AkzIOw=; b=BbIZ02wjBM1jEksq4+iaoP
-	bG+J3aw1esqsBirTz84g3yWAwmR7791vne9+bGa9w9uGgDzvGxrfadgfJ29AzyZN
-	Hpd2zAamfOaez8Z3AzfcEdDnXqTy8QdG5SaxXz+QCcXKpKTjKKAqHALK8WGhIT3K
-	IGmTQB16trVCRXOvAvZQk8AdPxWMdQEuGXkeqBPOC7YSP/45rBBV2XcHfognA0n2
-	uzHImVJvBJSkuRoHN775wqOkwX1gBbXOkEQYl2OimOx2u9tyOb3GdvXwUJAG2OKn
-	GQF0hECL6UISUsc3eggQgL/iwcUMX0MfKbRtq7RFFCArU9HUVoUAvxWj86k4FSeg
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78umyhg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:42:44 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAnYpN2876903;
-	Thu, 10 Dec 2026 11:42:44 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxg4nm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:42:44 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABghsX57344504
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 11:42:43 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 811B758054;
-	Thu, 10 Dec 2026 11:42:43 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0A37358060;
-	Thu, 10 Dec 2026 11:42:40 +0000 (GMT)
-Received: from [9.123.7.57] (unknown [9.123.7.57])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 11:42:39 +0000 (GMT)
-Message-ID: <d27629ce-f7d8-4421-9323-39e0f6024fab@linux.ibm.com>
-Date: Thu, 10 Dec 2026 17:12:37 +0530
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FjnRdN5R
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 339CF1A1A10;
+	Thu, 10 Dec 2026 11:43:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F1EFD604ED;
+	Thu, 10 Dec 2026 11:43:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 70D2F11ED000E;
+	Thu, 10 Dec 2026 12:43:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796902991; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=weyaPhGaDgh0hFBHlcKepYaWooP3tPrW8XeZtSze/Q8=;
+	b=FjnRdN5RZ2vHJpPKpxa/O8qfawOrfaweAHgtEatjodlIkg8ZLO61ikOn9SquT/WXxmUEi5
+	gzz1Yo2vEac+U9+ciW3w7NgdOrpECH/oOdvcfp6zBrolS7ozYRFGr/g/Ka87l9sHt+AUpa
+	ud2SKb9RwaDLqggPSdBcltgOvKNJoqrFRcgR6TlOK6CMPzww5iWlT9wPzz0RxU4xoWvL4L
+	sKeBQzPNLxb8TyEMtf77hGMxxdLhapwCrLahjx8U8o9aGMdRElUqDVzfSLBJ+dehEFUMjQ
+	THU/ZNkeTAGRx1h9hrJcYJxU+juzx837H5JY1so/CQzYRzsRI0DbK+VWxhCVnQ==
+Date: Thu, 10 Dec 2026 12:43:04 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
+ Kannan <saravanak@kernel.org>, Wolfram Sang
+ <wsa+renesas@sang-engineering.com>, Tomi Valkeinen
+ <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, Andi Shyti <andi.shyti@kernel.org>, Peter
+ Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
+ Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
+ <daniel.machon@microchip.com>, Steen Hegelund
+ <steen.hegelund@microchip.com>, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 1/6] media: rtl2832: Use I2C client device as mux
+ device
+Message-ID: <20261210124304.645af953@bootlin.com>
+In-Reply-To: <20261118133927.366482-2-herve.codina@bootlin.com>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+	<20261118133927.366482-2-herve.codina@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,86 +83,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] list: Document hlist_move_list() behavior for non-empty
- new
-To: Ziran Zhang <zhangcoder@yeah.net>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        "Paul E . McKenney" <paulmck@kernel.org>,
-        David Howells
- <dhowells@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
-        Jordan R Abrahams-Whitehead <ajordanr@google.com>,
-        Marco Elver <elver@google.com>, Edward Cree <ecree.xilinx@gmail.com>,
-        Simona Vetter <simona.vetter@ffwll.ch>
-Cc: linux-kernel@vger.kernel.org
-References: <20261210034055.14468-1-zhangcoder@yeah.net>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261210034055.14468-1-zhangcoder@yeah.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX7n+TEFachPVe
- dMH5KjBcxs0tHszc72GRV3XAjpHyyZirGsIwOhK6v0XgEpqwpAo/3gL2cSWq7YAPSm1o2fXLfAm
- 0rMEipYTeehabLuLC56z2yNxb6bgnZUuh/Znde2k/SpTuKGckkdLw6TEy7wxKXO+UBDyIURkVJ6
- iPxI4tjKn6CBXGctMtgPw5c8Inc25qEG0WrKsCB8nSJ/I9gn6kH5fY8y6Tfyxu7SJeNIjds2bPd
- i0LwhxQhuQ7a4xX9MSKzncXP2dz1CXpenY5oDwDjZ5B6Q7cDFdh52hygOMxWA73PGXQ4ObOtxo6
- 1xa/QMCRTIOO5k44h7NgMRP3KcY4K9wjAEepnkgH9/0odF05fw/tK+zG9YIwHcJqHnD9/Km36Ky
- EfmK3VcrJnWmOqzbFAHuC97Ll/as2/GOKpmsNAh7CnYIKfKgubjlBc0tOttODPrVepJ2I/d3xcJ
- YxfcpLB1rZSVdqNTMJw==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1a9035 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=KtC3Zy30AAAA:8
- a=yAMZlXNelS8LkSo2AcMA:9 a=QEXdDO2ut3YA:10 a=ZiCp3jveahJobFVY1DVN:22
-X-Proofpoint-GUID: SaZjSTQw6CZP03VVr9Ulurf1ZD7coAsq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX7aDCHanhRChP
- vr1fFV+uy5dH5JW+Rabax4F3t6aMKZ2s3z5bJh6VpavG7ISdCAleiXKr8EMRTi1WEdsZPqdJ20r
- QooWAQIyroBWw59GeCIsOV5rdn8meQQ=
-X-Proofpoint-ORIG-GUID: DYQFXFMLGUB5KF01oMERXkJ0ZwdwkP_W
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/10/26 9:10 AM, Ziran Zhang wrote:
-> hlist_move_list() overwrites new->first without checking whether new
-> already contains entries. If new is not empty, its original entries
-> are silently discarded.
+Hi Mauro, Hans, Andy
+
++To: Hans Verkuil <hverkuil@kernel.org>.
+
+I didn't receive any feedback on this patch and is blocking the whole series.
+Andy is ready to apply the series.
+
+Mauro, can you have a look in order to unlock the situation?
+
+Even if he is not mentioned as a maintainer of rtl2832 driver (orphan driver),
+Hans already applied some commits touching to this driver. I've just added in
+To of this mail. Hans, can you help ?
+
+Andy, what's the plan if no feedback are received?
+
+Best regards,
+Hervé
+
+On Wed, 18 Nov 2026 14:39:10 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
+
+> rtl2832_probe() currently passes &i2c->dev, the driverless parent adapter
+> device, to i2c_mux_alloc().
 > 
-> Document this in the kernel-doc comment to warn callers.
+> This leads to the mux device set to this adapter device instead of the
+> physical device handling the mux, the rtl2832 device.
 > 
-> Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
+> This is an issue when consumer/supplier devlink are involved. Indeed,
+> the physical device with a driver attached need to be pointed to by
+> devlink.
+> 
+> Use the rtl2832 device &client->dev instead, as done by the other DVB
+> demodulator drivers.
+> 
+> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
 > ---
->   include/linux/list.h | 3 +++
->   1 file changed, 3 insertions(+)
+>  drivers/media/dvb-frontends/rtl2832.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/include/linux/list.h b/include/linux/list.h
-> index e3753695e..a453dd19c 100644
-> --- a/include/linux/list.h
-> +++ b/include/linux/list.h
-> @@ -1166,6 +1166,9 @@ hlist_is_singular_node(struct hlist_node *n, struct hlist_head *h)
->    *
->    * Move a list from one list head to another. Fixup the pprev
->    * reference of the first entry if it exists.
-> + *
-> + * Note: any existing entries on @new are silently discarded.
-> + * This function does not free them.
->    */
->   static inline void hlist_move_list(struct hlist_head *old,
->   				   struct hlist_head *new)
+> diff --git a/drivers/media/dvb-frontends/rtl2832.c b/drivers/media/dvb-frontends/rtl2832.c
+> index b31cdb44b383..57707d84701b 100644
+> --- a/drivers/media/dvb-frontends/rtl2832.c
+> +++ b/drivers/media/dvb-frontends/rtl2832.c
+> @@ -1075,7 +1075,7 @@ static int rtl2832_probe(struct i2c_client *client)
+>  		goto err_regmap_exit;
+>  
+>  	/* create muxed i2c adapter for demod tuner bus */
+> -	dev->muxc = i2c_mux_alloc(i2c, &i2c->dev, 1, 0, I2C_MUX_LOCKED,
+> +	dev->muxc = i2c_mux_alloc(i2c, &client->dev, 1, 0, I2C_MUX_LOCKED,
+>  				  rtl2832_select, rtl2832_deselect);
+>  	if (!dev->muxc) {
+>  		ret = -ENOMEM;
 
-Makes sense! However I'd suggest a slightly stronger wording
-like below:
 
-"The caller must ensure @new is empty; otherwise entries already
-  linked to @new become unreachable from that list head."
 
-Thanks,
---Nilay
-
+-- 
+Hervé Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
