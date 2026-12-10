@@ -1,73 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895851;
-	b=gnS+PKZ5IFjo+80iIqfDXSeUX6kmQXEyu5zxDwYAz9Fw3haBZR4fbZW2n3P7KXLE+NgX
-	 YSRlERmRWgfemzbH1r8vwM1doI4vjVxRtol1+pRiyhWVqy+kQNB73aqynZXuBSrHpaU5K
-	 apBeaonPGjX3skn7e6J58hZaSNhOjJj8fS4kfD9xhKaGYvIzBcenTEgaiRukZ5841gEOc
-	 IiBuyAzK0JwKQBa/iVg+zlQaUmOzXQ7UO7buVIL/tmTcHlgTkPgsPBEvbrbhAL3yLzywR
-	 PXsfpJ1pDQSPtafYhjaRx3eRaGY3oRRuQOEeTK/c3vNoliYmfMbDQZN+JLINFvB05/g==
+	t=1796895870;
+	b=WMIqcDQMVV2gNgJmBHehJrcdjNQoydihK/7Qu99Zmn58YJcoVBzig/Ei5gcKwf8IIeRN
+	 NzKnJJukD25HLd0L9xOb1wHnrQIqskP0T9PjIHkwTuHd72BybhAKXM6xYhL7JlZsebrCh
+	 2H6S/blf7dGjoMHqeLqfU/JBB0lvXlorAO76VAXKV+2EgbIcFZV0Zg2BvD1O2daUOPxAz
+	 twELoSZaH7920vRB/zpmbC8zLeUxq5EyfTez+GpCD6rrAOj36A8vhM8aOxbW/V2sLojr3
+	 qckttSHCuBbng2yAIVpmf00zOl66SqOOYwklTh2XXV9LIp9PnX1c1tFNYzmoFFYvY/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895851;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=EcnuvgMLulO7P1z79e7zh3Y0NZZPvVYwvg0BvVh8BpI=;
-	b=KUq2IksQiPRf1tHGMpo3exM7mJelMQerOJH/fyXsXATYItOmOJQCA3kK6ueJvSE1jvdD
-	 ZzXFxkC5r7Uh2/cqBWSJrYzSUPMjUjKN0WEcxpgBC1AAOHGnrjjEUwV7qycQ0ZSl/amkS
-	 nj3DVfOl6PRtXcfSzCHGA54N3owA6auqCBuBnjaGlIu+Y2XyNpn8vrcA9xYbEyD4vvoJI
-	 B3Uu+gSfTZ5Mod+8vlmB6YvxZ7LNmxnIWd0wl1uo3+uVMx8lf0KQbV1Oyds56e1+5752l
-	 Hp4uLOcdgePS8Aqe2HGq+h4fk4d0EBRv3Rs7YN+wtCzsNe1QhhOCAA7xS7P1/MUkObg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=QYnf0UUofW/whqFks5/aE7igHFwKrahCRQxMMhWXSqE=;
+	b=uh3yODBUcIYP6NP1tARc9/UJ71BMlU0a4dbfvcJlaVfdUP5iLbAQ9g3L8SRkFsw+0hEI
+	 eoBTBTgvj2RyzDsCv7o18/8QX5zsgkIUVL7tUhAYY3PhqvgcUqd35YMwh/7nyaCJ1wYG4
+	 H2kVavNm9jO16lBK+XwdJIa/NGs/9Cna+5TwZciyvGaDOhAm+Tas6zDLgSxTjfLOrU+Ec
+	 ZHPyMhMOgkd0nkXl3/NpYysFQ2oGwF+gsce4Ehr1t0jxz4dvVw6oeJ4NXmUyy/PF9bAOG
+	 i3oP+qqDMp+D85uHDK74ngRhm5DWunpHFqQkd8NVItTqPVtkWpGC/N7r3c+A0AQHBzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Jzv89TtS;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvyRz7q3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A95C606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:44:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A95C606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D1A7B606A31D;
+	Thu, 10 Dec 2026 09:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=Jzv89TtS
-DKIM-Signature: a=rsa-sha256; b=Jzv89TtSdO/zomfqYNuzHu4gLeTZZktrVAwLOXtg0JpfQiAoawY/2ymR3B0aC/vqDZ8XpP63MJ8Dqnym2T03A4Q7ScQeatROsox8Y+DzexyfhcbQb8I+xUG1cW4Nvazf5gvl5C7JtYKrrj0MFf2IM1UwvBLHhsU0ElWEhXy6uy6XfpkAQkmG4GGiAQtbOwwPWq/FiMJOSeLxGnajla2KQBH/8iS4aBRMbgO4rruaCMPYHGbYi0H8jZoaT1f8SS1jIOTO89d89EmG1lKMa/XH+Nti9VYpJ3uEU5xCruE+f2NgVbKgWk95wy+1FVkuHVpQJhRa6sNG1B3kABQmgcZpEQ==; s=purelymail2; d=purelymail.com; v=1; bh=Skp2ICEkadYGaKHMedEj4v6xV9sfMCh5XUJ4ZjmaQAU=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1113601586;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 09:42:44 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbafj-00000002nrt-1Pwq;
-	Thu, 10 Dec 2026 10:42:43 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Lee Jones <lee@kernel.org>,  Jiri Kosina <jikos@kernel.org>,  Benjamin
- Tissoires <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?=
- <lains@riseup.net>,  Bastien
- Nocera <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason
- Gerecke <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,
-  Johan Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Sasha
- Levin <sashal@kernel.org>,  "Mario Limonciello (AMD)"
- <superm1@kernel.org>,  Kwok Kin Ming <kenkinming2002@gmail.com>,
-  linux-input@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-usb@vger.kernel.org,  greybus-dev@lists.linaro.org,
-  linux-staging@lists.linux.dev,  bpf@vger.kernel.org,
-  stable@vger.kernel.org,  Jiri Kosina <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <2026121009-landfall-pronounce-be9d@gregkh> (Greg Kroah-Hartman's
-	message of "Thu, 10 Dec 2026 09:54:20 +0100")
-References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-	<877bhhy1tg.fsf@dell.be.48ers.dk>
-	<2026121009-landfall-pronounce-be9d@gregkh>
-Date: Thu, 10 Dec 2026 10:42:43 +0100
-Message-ID: <87zeudwjxo.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvyRz7q3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 97C361F0092B;
+	Thu, 10 Dec 2026 09:44:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895870;
+	bh=QYnf0UUofW/whqFks5/aE7igHFwKrahCRQxMMhWXSqE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bvyRz7q30lKHxiCKMelL2z5s7SDH3p01GWCMbqyghjn7k7lV9ArtqXZsU/y3MMsvp
+	 otqyPsR86UxfIDklCnPDFUou3M10hta8xRzWM1/hw7wGgnPVStIUPjH+KtQDmrMsT+
+	 MZdSZOBAPVAU6VqExnfK6HYvARtsR62bRSgg8DkB0a0L/ZaMwvUEOefbUQEaoCHM+R
+	 M6/8z3nlG0WI2ClKA3vAEWo7+Zhcu5UT662/IL9ZIO4mDz1QDjIgGQDTjpSUQAzavj
+	 XbiAicIeD1bL6fGU0boH1Gql8F48q5nBzay88LyCaLHnQFqXYPgqS7CiX+Z9+QydsY
+	 GD7jrlyvNilLg==
+Date: Thu, 10 Dec 2026 10:44:26 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, 
+	James Clark <jjc@jclark.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Matthias Kaehlcke <mka@chromium.org>, Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <tx6ogborh3xlrz24giltsf3zjadqdwd6welanb73yalymalyol@zsyiixck4dyt>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com>
+ <20261209080241.628879-1-jjc@jclark.com>
+ <axlxU3dL_SMTyOGo@arm.com>
+ <CAGb2v67yz2bZE_fL4zDSgig0mDjmz2bqXROiTvw6MCorwK--0Q@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,34 +69,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGb2v67yz2bZE_fL4zDSgig0mDjmz2bqXROiTvw6MCorwK--0Q@mail.gmail.com>
 
->>>>> "Greg" == Greg Kroah-Hartman <gregkh@linuxfoundation.org> writes:
+On Thu, Dec 10, 2026 at 05:35:54PM +0800, Chen-Yu Tsai wrote:
+> On Wed, Dec 9, 2026 at 11:18 PM Catalin Marinas <catalin.marinas@arm.com> wrote:
+> >
+> > On Wed, Dec 09, 2026 at 03:02:41PM +0700, James Clark wrote:
+> > > On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+> > > > I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+> > > > ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+> > > > likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+> > > > same problem with a 7.3 defconfig kernel.
+> > >
+> > > That is true of defconfig, but not of kernels built without ARCH_QCOM
+> > > and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
+> > > BeagleY-AI, and a 7.4 one does not. For those kernels this is a
+> > > regression in 7.4.
+> > >
+> > > Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
+> > > with the basic approach; 2/2 does what Johan suggested, dropping
+> > > generic_subclass so that the driver's probe can defer before the
+> > > device is configured; Sashiko found no issues; I have been running it
+> > > for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
+> > > not been reviewed by a USB developer, and USB is not my area of
+> > > expertise.
+> > >
+> > > Bartosz and Catalin would rather not revert, Arnd has not commented,
+> > > and Greg offered, as a fallback, to take the onboard_usb_dev fix for
+> > > -final. But nothing is queued yet, neither the revert nor the fix.
+> > > Thorsten, could you help get a decision?
+> >
+> > Before deciding on the revert, have you tried setting
+> > CONFIG_GPIO_SHARED_PROXY=y (default m)? It should remove the wait for
+> > udev to load it.
+> 
+> I think that would equally work. That is what I did in my local config.
+> 
+> The problem with CONFIG_GPIO_SHARED_PROXY=m is that USB when builtin
+> scans and enumerates everything, and if say a USB hub has a shared reset
+> GPIO, then the onboard device driver is going to request that and get
+> deferred probe. The USB core then fails the whole USB port / parent hub
+> probe, and retries again (almost instantly). This gives you an USB message
+> storm and probably never gets to mounting the rootfs to get the shared
+> proxy driver.
+> 
+> I did send an email asking about this, but no one answered.
+>
 
- Hi,
- 
- >> What happened to this? I do not see it in linux-6.12.y yet, and without
- >> this USB HID devices sending reports shorter than their report
- >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
- >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
- >> 
- >> Same for linux-6.6.y since v6.6.160.
+Would you mind pasting a lore link to that email?
 
- > This commit is in the 5.10.273 5.15.224 6.1.191 6.6.160 6.12.93 6.18.33
- > 7.0.10 7.1 releases.  Odd that there are two git ids in it so did our
- > scripts get confused somehow?
-
-Ups, sorry about the noise. I looked by hand, and got confused by the
-fact that this commit was backported earlier (v6.12.93) than the commit
-it claims to fix (6.12.114).
-
-I'll have to dig a bit further to figure out what the issue is then. I
-see that short HID reports are now dropped with:
-
-hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
-
-On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
-based).
-
--- 
-Bye, Peter Korsgaard
+Thanks,
+Bartosz
