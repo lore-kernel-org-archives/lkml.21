@@ -1,79 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896498;
-	b=Q3jdKHRWOiwhL2mwB837s1Bi/nTDFE8phzq0s2prwaGH4lJ5Pvlo7331tXEsrO+VkQWD
-	 GV34mD8BCPQCQlAjevv3QlWJgVX3OxHMLq+n4TigiBJqZINb0AmOngsQ5J/6DBeYc1gNX
-	 h+WvVsPPjUnX+qGvBgTkI+gF/s3e2+xdGZghs7rnASWQHjODIn7IxppCwz9HnW0dLXVQD
-	 p+4dcuNMibzCt9sjA6Napx9z5l+7tM41K4vdqgJNxWuLpAy3FIwG5+LJ7zYbkBp8AiyYM
-	 j1iiUJDazC/UebMqx4TVNBtAKvLuVcHpFGWyv5XgxR0WLSptOnCxQlhbLmxfLmLivIQ==
+	t=1796896513;
+	b=cBJUAcUd11ppRUtBWzUsAWobrT6pwWy98HsV+plG8R5tp/xFZiByhEr0n+MQl8DUZ57l
+	 3cSn6PIsWBGa6lem+k9+c6Hl5TMydh2GUU3pXK49EOnStR0tC+hkzlirND//q79Y/DfXF
+	 szsM4zOSFq4JFJNvQV8hlCmgLyTkHgXbZwfUlWcfeXlMrHjDaOSTAG3ZWNgsz6F/EWMVK
+	 6cJp48Rk5KNyB8P+qiXDIApH10MOU1GbjHCQGz6eXmD2zdqS9NKvWioWfK4Be+Y3ws9+d
+	 inkGw4hm6Slpw8J6SSm6Ch9Q22wuAtyYTKP9LFO4iDz0cKiVgH5fbn5V/17Bfyh0uRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896498;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
-	b=d+My6k5eERp3DmaXQs2bqNgLzZHNzE3Lgpqhxy8yK2hG/bUNNSy1Fjt9XtaJd0iNttXj
-	 C5dl4EsATB0pqJrUX/AbLY9WOwGZwlhC/CT+wB4EVNKh3hw4IetAt/+1twGYs0hH4teg9
-	 8dkZ8rSv/vS5UmSiZwB2ieZVgDesiiiCAfDyZyYk5KUlyIaLGcNypPVAgSZggoxe2GS8Y
-	 CSNggZMdx9/s2JBTd7bCW0ZGfEFdqsOwZgS8FYTlmxTURLDhS590r+Wi2uXLB5cB8bpvk
-	 prn9C4at2s+fREQLbiFjYh2/kf4Ie/KE82njx6QG+4BTgKA2iO7eTAZToRjDesVa9CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896513;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=if2g4SSwyMh/d/l2aSD2YONMDcB5yrhcd4710lS23zM=;
+	b=5MT2El8xKyEjVlXiMFOD31uCphoC9o7ypmlqSUbu5RYEn5rXMj5vA8Ca6kQBO9c9e6BR
+	 ylHpyBcpXkCHCoAE0K06ucpPnk4/77G8HCgySoL1LIy4ly6ibZ2pS4+YyLjXDG9wjYert
+	 9qH2sKKdRA0Ck3MSX2sghNLmer8tDFEpfHYPgA3EgtW4dFbUFcxZKT0A4RwRoqgjSzxoG
+	 AvQucYAUpIJLVX/32sPYu+FJGEhTLrrFXzJBi5IU3EEFnwSDNvofh4xrR0ICyYJTqi6Bk
+	 pJ02643vxvDfcTHli5CPqWIZe4bgyVCJLCzCAlUugiWGhfN9n34ZrfNTEYJdQCgryZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQtCHH4d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB32606A31A;
-	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3F5606A31A;
+	Thu, 10 Dec 2026 09:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE74A1F0092B;
-	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQtCHH4d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5D01F0092B;
+	Thu, 10 Dec 2026 09:55:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896497;
-	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MOf2oxCikZEA3wWi1FUrIatFqkbGD171xgB3/x8h6t0h0TuM7HMf2JXDYf0SvzMHT
-	 z81gI4GqVjXYfK94KKbk1QCYGOGmSZIpJXR961qujC+pCfJpvT1knWJt3ku0Ejq5eE
-	 Q7GTRwVADbW9oZ0o/Mumq2CvG9cO/nJP0pyXKOUUQfnQiGEhrgbKTYGEmI1BPyBR8K
-	 nwgSwoGc6cMwg5Q5D//+6eW9Xo5g+AvhOlHCVBwsbKsh4AUE+veHwksH4ggQgCdqy0
-	 JtsoxUX3Bfk0HyVFiLbU+4K+QfXy44LcshB75gabLHgEynkANMLao1uyLN3OQpQ57L
-	 QneojXBjJUJkA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbarX-00000009WXy-1kYl;
-	Thu, 10 Dec 2026 09:54:55 +0000
-Date: Thu, 10 Dec 2026 09:54:54 +0000
-Message-ID: <86y09xv4sx.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Zenghui Yu <yuzenghui@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	tglx@kernel.org,
-	radu@rendec.net,
-	sascha.bischoff@arm.com,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	wangzhigang17@huawei.com
-Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-In-Reply-To: <axptcp8LWUyysHLs@red-moon>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
-	<20261208130904.643-3-yuzenghui@huawei.com>
-	<axk42VnJmO_C7KY4@red-moon>
-	<7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
-	<axptcp8LWUyysHLs@red-moon>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796896513;
+	bh=if2g4SSwyMh/d/l2aSD2YONMDcB5yrhcd4710lS23zM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BQtCHH4dA6sjZBXgoU5yX1SUQO5OZ+hRgDYk/tEEMFcbUeZ0lFeWwFkNvKkpEZ+h9
+	 yVZsXYf5OI3CrsHUfpy4L5ZbcrjTDR/M1+CvInYUu0hYRSYz9TY0mWEmGBus2XVXxh
+	 PnIsNycNS51k4nmT0hMlj5x16SvTmYJV9p+Y1IaDsq3t5cjtA7FtJd1HETCulK4mvm
+	 qOFnqDFDV/GHZC7sFKWTJDovXoEOchcnMf09FR0dUeNMluq58+KI9b3DIiyPsvoD3M
+	 zfElFGhHwoj14Iex4KO5F+2lY/vGwxVJ8STobmwYbhFTjhNfFYj5vEE5sYJJbOS2/2
+	 XG/cgIp2z4IMw==
+Date: Thu, 10 Dec 2026 09:55:09 +0000
+From: Lee Jones <lee@kernel.org>
+To: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	mfd@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
+Message-ID: <20261210095509.GA12361@kernel.org>
+References: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,88 +57,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: lpieralisi@kernel.org, yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, tglx@kernel.org, radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, wangzhigang17@huawei.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
 
-On Thu, 10 Dec 2026 09:14:26 +0000,
-Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
+On Wed, 02 Dec 2026, Haoran Wang wrote:
+
+> The VCC and VIO supplies are enabled in stmpe_probe() but were never
+> disabled if probing failed later, leaking the enabled regulators.
 > 
-> On Thu, Dec 10, 2026 at 03:40:56PM +0800, Zenghui Yu wrote:
-> > Hi Lorenzo,
-> > 
-> > On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
-> > > On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
-> > > > @@ -15,11 +14,22 @@
-> > > >  #include <linux/irqchip/arm-gic-v5.h>
-> > > >  
-> > > >  /*
-> > > > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-> > > > - * table. Systems supporting only a 1-level IST table aren't expected
-> > > > - * to require more than 2^12 LPIs. Tweak as required.
-> > > > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-> > > > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-> > > > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
-> > > > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
-> > > 
-> > > You should not mentioned 2^12 because you are making the check generic on the
-> > > macro value right ?
-> > > 
-> > > > + * as per the architecture, so currently the table is at most 256KB (with
-> > > 
-> > > Remove "currently" and I think you should also remove "at most 256KB" because
-> > > that depends on the static defined value.
-> > > 
-> > > The current values belong to the commit log, the comment is there to stay
-> > > and should be clear independently.
-> > > 
-> > > Make it generic and explain the reasoning behind it, that's it.
-> > > 
-> > > > + * 16-byte ISTEs).
-> > > > + *
-> > > > + * On hardware with 2-level IST support, it uses a linear table only when the
-> > > 
-> > > s/it uses/the driver opts into/
-> > > 
-> > > > + * whole ID space fits in one L2 table. The table is then at most 64KB.
-> > > 
-> > > "which is smaller than the size required in the linear table worst case scenario
-> > > outline above".
-> > 
-> > Do you suggest something like:
-> > 
-> > /*
-> >  * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-> >  * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-> >  * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
-> >  * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
-> >  * architecture.
+> Register a devm action to disable each supply as soon as it has been
+> successfully enabled, and drop the manual regulator_disable() calls
+> from stmpe_remove() so the supplies are disabled exactly once via
+> devres.
 > 
-> Replace:
+> Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
+> Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+> ---
+> Changes in v3:
+> - Register a devm action per regulator as soon as it is enabled, using a
+>   stmpe_disable_regulator() callback, instead of tracking the enabled
+>   state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
 > 
-> "LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
-> expected to require too many LPIs."
+> Changes in v2:
+> - Track whether each supply was enabled in dedicated flags rather than
+>   consulting regulator_is_enabled(), which reports hardware state.
+> - Drop the manual regulator_disable() calls from stmpe_remove() so the
+>   supplies are disabled exactly once.
 > 
-> With:
-> 
-> "LPI_ID_BITS_LINEAR represents the default number of LPI bits for such systems
-> and it is set as a compile time constant that can be tweaked if needed."
+>  drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
+>  1 file changed, 21 insertions(+), 7 deletions(-)
 
-Absolutely NOT.
-
-The moment you say this, you'll get an avalanche of AI-kiddies adding
-random config options for that purpose, or bump it up for no reason.
-This is a *reasonable* value, and that's all there is to say.
-
-I really wish we'd stop bickering about this sort of stuff and get
-this patch merged instead.
-
-Thanks,
-
-	M.
+Doesn't apply.  Please rebase onto -next.
 
 -- 
-Without deviation from the norm, progress is not possible.
+Lee Jones
