@@ -1,83 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891244;
-	b=Szfo3VkjC1BFLwfWAie+VE1pwLQ/Z2fhxWMLwut7psPBnUPixG+Hv4JlT94yw8UmKuaD
-	 i/EbGQ2pwpq4PZ67rttx2Cms4IhG3SOUsPBqTa0onqDiAcWJ/POf2MjrAnBxdjH4hSRLB
-	 TFw8tVGyfsGXERDFzUB0Mxn6bLQnzDuveCKYkdvjEc3UAR1TNnnv8HfNSdCAaK8Po7Ads
-	 VVIA/5/oxOxR1wZODJymqHX2UTWm+UP/9vB3Q++mLfvfkTKBDJUjfLJv8z8j9D20Skndu
-	 0I2+MnQia0qTv2uDdvS6f/UTCCwjWtyIyKZEPtv3uNUGnjo9mn1cU0RoRRbAYYHua6Q==
+	t=1796891245;
+	b=0Xe1Q2ttwECKVpTRFHMVxgrBnK5cNFKhEKPbHWthiLuwkdKP5WQt9BL/9nW8bC4cvONe
+	 fZiGlQqYLdK9t1ory8kTbFNmsHAKlCHDcy71rwzTziGdqJW887aNY7WodL1t12uW1pI2/
+	 BVAjn/XLD+wlvCWb/a6x+xqysPZw644UrcZsUwsMPjpCD6jzXUZ4vH1AqxeZI1+AQ15dg
+	 HjZIUdbJyWjmymNR+T7AmXDOxM/8yHF6j6N5b4oMTJJrWboEty79850MOEKn0gqXTUbFu
+	 vh7yysNB3IgMNOpYqjEkhPfSyC/YzRiw00aV6rQTHOZEhWSbjqAAHfK1UaAIirmLKSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891244;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KxgKXGtyj/c8tTO1VCtc5HiQmYbyb/k0sLVbSvu24/Q=;
-	b=mVqg8GiKWR0AGqWFFYjUS0KzRUsBLnUr0cQV2UE84O6VJnhmzkcjZwNN0JRBXnpdYq3R
-	 fZr6OhH/WAl4mndXJPS7Z3bcSf8eXCeJjoo9Enr1j1UXNx6slqU9NxfzfKSRx3swNvHp3
-	 Lpmp1fpEFcyMCO/x1Uq+gzYGjwRJumGL0sKAVVrnZ3rbs4gu/RJDOrMBtoXeIh+rV1v89
-	 5CjH7/s2q2IjzHyilHGpEU1jzEwPZECih5M8fa3Ji88+S/YD9xelQ1dcg5zPteNA0GOrc
-	 aqhZ7Q+u43mVX3ijugoi+KcavUJS8/pzytHgaobrEzx5P1WpfsIpSrePKEyhn4wpzhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891245;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=X4FiQHlqWFQ5vYJBrXVHNf+He1eQ582BAwQNy+Z2EjA=;
+	b=3DTIEpv3BgEC3ccTCH/wrZstE9AtpRRnNto1g3DXDy+nk3teR2Yo9+BQc5BJnL9u8yQh
+	 fffLXiCGcxyQIxxJZtTad828C+LgXZdLx8Tzh5Aq/oVO5dNazDkULdJCh58xN2EaRZvRD
+	 q11mK1DPC1RJBXZB+GD2G8+rTPJnPUwukQ9V6KNE/C2CK9a2HgnD7XV23lqhlmhUQ3fEM
+	 Aw9FrrjsrPTKAyLAIjA1RWumGdv9Vv7Pf0iV9IAMrxVXTBwAFfLkZ1OjpxiCtYt9V2uzH
+	 mTEOjcP1sVL7h7y8RBhX+6aGqq8eHBuLoF2eW0QZ0qeRK3cHU9drejQfQYxd8ine39A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hB1vSQoq;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZRtejpGo;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=H9ZObPWF;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B112606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B112606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8B9606A31D;
+	Thu, 10 Dec 2026 08:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hB1vSQoq;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZRtejpGo
-DKIM2-Signature: i=1; m=1; t=1796891244; d=talkjune.com; mf=PGIxYXVqNWJj
-	M2dxdnFyM3J5amFkcHZnNGk2cHp1bmRlYW40YnBscGlyb2d1aG1sbWhtaWFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:hIJQICHn66mTb/NRn0OoaeyXl4PdOXspGFNXEVrCNSAwgLuU1Cir
-	pFzgKdJutU25kOzNCKJt+5eImZwlFGjnx8sB2ibUeLPBU9Yu6Heubv5ekcv7/J2SL8Mjfe54
-	6yPAgL15eRD4gSbaKwwAmTfx6FdsCOUz7IkMqaNUzAsjiri+kGNIyK7cYPkOwausIkMqff+m
-	FEwD8kKBlw6mRIfmWxg1hWJXPOV3Cez7rOtmFl2z2haPf4wam4wMkVGdzorb/iXIohVXUdcR
-	ba863PCREpJD/E+BGYfYxYJ5vH12c63XRd2Z6jzvCf5qR1kyjNUm7sGg+jX9hG2tbWSHSTHW
-	cQ==;
-Message-Instance: m=1; h=sha256:fBkc9Nr8bI5Wrp61mcc1VNFo24LzQU7mA3mnsnVl
-	mss=:DRJakoSznvVXcUYtteXHi5uGVij487lh65YIXnJTfZo=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796891244; x=1797496044; bh=
-	KxgKXGtyj/c8tTO1VCtc5HiQmYbyb/k0sLVbSvu24/Q=; b=hB1vSQoqPBksSO1DP9ChY81m7Vx
-	eaib/Kpq2GToNFZyb3REtRrenOxDm9SxoaBF1qPCGl7wPTKdhItIZr96Yo3eD/4tytvEaqpLSNY
-	PEFxvABPSUgNxx9T/baXYOVQyKxDCeVedZ7CnQYx5uwiGQSeW8XKTKDR4AhG6o8rwc7c/CdmyPo
-	B7aR7RXD6uSpAOlEnh5iJbHSmtLIoL2/eI/SnmMHriNsKCs/21GogxLuI+9P41mZK90F8j++mlJ
-	vgUD2AcZiWih8ibl6jJGGnmVYmDray3uio/SqREiKnwtFdXdkb3LR3alWyC7THUAKD2fRxiXtOv
-	6sxtMsgp+oSSn7w==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796891244; x=1797496044; bh=
-	KxgKXGtyj/c8tTO1VCtc5HiQmYbyb/k0sLVbSvu24/Q=; b=ZRtejpGoj1rXSqhwiJhTXfdUoH+
-	2bmg0W28Dzrr0JpNxmDJadPMiTdh6bTjPB0sEuXw7PbXXfyZxIvsG3L1S1xsFXejmY65n+ugT6o
-	/zD5BN+bXrpwMVd8JXhg1nVxqC0rjKm7u4edo3oXgnBjSsft/PR3GfHoJLVpoTQemVKEJYyiVc3
-	nfi0WijoQ+qWBBAxE0UavgCiinRWiNPyMlqueSOnUlBNUTaJp3qDrNH8OdMKhoDu88y2cjDiEaF
-	42UO1ElsroAP86K7YHPOvUnKh3Kv00pqwIW+F3oDYoyE4qwATOqlGGBD3gDtzu6rx1TnA0eKz0+
-	F1j2iJSy0gRtR6w==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <9Qw3fsM4ez7engIHq0t6JPrgM5U6ZDw2QXzI@talkjune.com>
-Date: Thu, 10 Dec 2026 08:27:21 +0000
-Subject: [PATCH v2 3/4] RDMA/rtrs-srv: zero the chunks when allocating them
-To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
-References: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=H9ZObPWF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=X4FiQHlqWFQ5vYJBrXVHNf+He1eQ582BAwQNy+Z2EjA=; b=H9ZObPWF2JYa7Jwf2XuwKbydsD
+	9eGsiRxRmNFtFh4HWBVKsaXjLJEslb9c5+igjmd6IljDyi+EQwkA/7YorGLwOqD1s9eSJu4LwOxSg
+	zwrPXbrcyXoyc1asQy947YVh2Bbe37ZOUodTKretiq+gdK27X6HrAEw8ac5QF13eRYjro76Oq1L/Z
+	SfIDUwBbfcppELhRHYrHtl1sG91w81H35+OIBO3GTvXaGAyxfRQk/ws9SVgKMUcKqpTab3WrknHwk
+	Y/DSmyWD4ReLmdwpvxS/RzD1vBEdwFu020wbByosXJgD+E9EKIudKK8CZ/ym5VT8J2oVALCN8JEpv
+	pTSQC0iA==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbZUj-000OsK-0T;
+	Thu, 10 Dec 2026 08:27:17 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Daniel Palmer <daniel@thingy.jp>
+Cc: Romain Perier <romain.perier@gmail.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] clk: mstar: add the M7642 eMMC PLL
+Date: Thu, 10 Dec 2026 16:27:08 +0800
+Message-ID: <20261210082710.7-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,59 +75,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-get_or_create_srv() allocates the chunks of a new session with
-alloc_pages(GFP_KERNEL), so they start out with whatever the previous
-owners of those pages left in them. A client writes only the part of a
-chunk that holds its request, but rdma_write_sg() answers a READ with
-desc[0].len bytes from the start of the chunk, and that length comes
-from the client: up to max_chunk_size bytes of a chunk the session has
-not written yet can be sent to the client.
+The M7642 is the TV SoC that MStar designed and that MediaTek sells as the
+MT9652.  SoC support is being submitted separately (arm64: mstar: add the
+M7642 SoC and the FFALCON 65S535D Pro); this series adds one clock block
+from it.
 
-Allocate the chunks zeroed, so that a chunk only ever holds data of its
-own session. This costs one memset per chunk when the session is
-created, 64 MiB with the default queue depth and chunk size. Kernels
-booted with init_on_alloc=3D1 already get zeroed pages, but that is not
-the default.
+The eMMC PLL offers discrete frequencies, not a continuous divider.  Its
+parent is the 12 MHz crystal, which the binding requires and the driver
+resolves through the clocks property.
 
-Tested with a KUnit test that frees pages filled with a marker and then
-calls get_or_create_srv() (x86_64, stand-in ib_device, init_on_alloc=3D0):
-both chunks of the new session held 131072 bytes of the marker before
-the patch and none after it. Not tested on RDMA hardware or with rxe.
+The gate is not in the PLL block but in CLKGEN0, hence the two register
+ranges in the binding.
 
-Sashiko's AI review of an earlier rtrs-srv patch had already asked
-whether the unzeroed chunks leak to the client through desc[0].len:
+Tested on the FFALCON 65S535D Pro (M7642, arm64) with 7.4-rc6: the clock
+appears in clk_summary, the enabled row reads back as 200000000 Hz, the
+hardware enable state reads back as Y from the gate bit, and eMMC
+throughput is unchanged.
 
-Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
-l.com
-
-Found and written with an LLM coding assistant.
-
-Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
 ---
- drivers/infiniband/ulp/rtrs/rtrs-srv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../bindings/clock/mstar,m7642-emmc-pll.yaml | 71 ++++++++++++++++++++
+ MAINTAINERS                                  | 1 +
+ drivers/clk/mstar/Kconfig                    | 10 ++++++++++
+ drivers/clk/mstar/Makefile                   | 1 +
+ drivers/clk/mstar/clk-m7642-emmc-pll.c       | 304 ++++++++++++++++++++
+ 5 files changed, 387 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+ create mode 100644 drivers/clk/mstar/clk-m7642-emmc-pll.c
 
-diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
-p/rtrs/rtrs-srv.c
-index 100db932e..6d10bf874 100644
---- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-+++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
-@@ -1484,7 +1484,7 @@ static struct rtrs_srv_sess *get_or_create_srv(struct=
- rtrs_srv_ctx *ctx,
- 		goto err_free_srv;
-=20
- 	for (i =3D 0; i < srv->queue_depth; i++) {
--		srv->chunks[i] =3D alloc_pages(GFP_KERNEL,
-+		srv->chunks[i] =3D alloc_pages(GFP_KERNEL | __GFP_ZERO,
- 					     get_order(max_chunk_size));
- 		if (!srv->chunks[i])
- 			goto err_free_chunks;
---=20
-2.53.0
+Emfox Zhou (2):
+  dt-bindings: clock: add the MStar M7642 eMMC PLL
+  clk: mstar: add the M7642 eMMC PLL driver
 
-
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
