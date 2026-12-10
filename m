@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935033;
-	b=leKbOqTW0Xc1TtX8i6tJr9vZacaAPpTC7qQOOYG402/FdvEkRxow5C0MKmAOJMspIxzm
-	 3PnqGn2tV81vc8lAv9RhQpf41XbcBUVpf4lPdTs0pX95Y6fkSq6SrM2Sn1nAWqCD9ILFN
-	 Rthu03t4QhvYRJIUELhp/jSV8uQ0SCIdooA2KA++ViDjBNU0KfhnMINgkgXQmUc+124KL
-	 iEUx6s07hftVyPJOmTUcYS1C3UsT8O8+DCPkx8MHYzwEQOWNlZbcecjMqEKOey9+1WDex
-	 AUcbBhShaRiVx2xvQZ0qhKrYB0L8lEVS3Sms3yK/c7KsOZhGoG0o3spRjW+DrClovXA==
+	t=1796935043;
+	b=3IsodUvwvVQnzPiDtc2kn5QNj6lDrAOrCx8Nq/qbUVpkknTOt8ZMtJEvquZOfA8MKmvd
+	 vXuF1nVHClcDacyjacwC+ttK/o8LqxHnNmnXts3c99B4lCK7X16g5ZkcwVQ/UGVnU69fr
+	 /p082rDG9eZox9J5+sJMyJMxXjxua9y79DUSgE7faCFiklkf9UtoHlDmDm1fVX8biiBzy
+	 VZr9zfoeFNvAh9d58MxqcElq6doouWVycnWV3bkCOVEi/NjY1dfQD0ZChipn2qnHGIDFm
+	 tkZ1qEmJRhy1+iq2XGJUQyu5v3lXQtxltGmugiq6tpTVyqTaCTTk0ew/s7cVtfRbRKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935043;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=a+ybB3a+OwbuygKdT+U/6Xzg6Rcn35ktylsmsDM6iHU=;
-	b=WpmEvxSm8qZKIAz+My0vjeb/K6iMZ8PK2BNweJbgfQfe3RNhoCqnkG7/ltPHUk6x1MkC
-	 7vBEXOL89BH5nZLY0mQcbnsgmwXDM6YCs0mnrMULonBJgnpVvLoi8DiB1x5PZNhBq+v+H
-	 QSrBVBdZspAm+4/0e69BJ+NyuO2Paf2Fq/AI9NY+oySJm6xz8rNGnflPZ6RHFKTpY+dbV
-	 Li2MeO31r4eDimqdTaVYy5FdqYLA84T6EgpPP/UAMl6RFu5BhXuKNZNe8KGiv/hq1SZ+E
-	 zVfz4IpzMtwZHfOVGkbWNloDsvjoPM3uS/zO9td4Ql0S+Kz4HY3z4bFHheeOxBZnG2g==
+	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
+	b=S84/EPptp05VPZRWpeDSh2TMOOifBqXkg7i5CPq2idU2huGyoYvIhdpgyj7rV2+FwPTQ
+	 e9ReQ+5DiuOxDWbk672jszs6a3DhJanZfs58/Sz4lJDLkbjnCAwGE/TLxEkkI/1O3a72T
+	 faBrsC/NHguFdAZhPUY8C9eI6JsAwAg0uboVEswqzGg1bi91CuZKKVcGDqOM0xCVntQcz
+	 ta44c4Hwfv2cI4sQ5LZYWPI6ubNDwlYxpTGCJjkxHjLPERYVPkR/bgmTutHpK2J7fzBOZ
+	 O3RPUnv6FknVGSuLHTr47mgkNxbl/HDiQw/ycPgaVvCv0eHECcjtaZNeJw0sZ14wonQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pi+LtFzW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5293A606A68C;
-	Thu, 10 Dec 2026 20:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B75B60A2619;
+	Thu, 10 Dec 2026 20:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pi+LtFzW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3002E1F00A1C;
-	Thu, 10 Dec 2026 20:37:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80A21F00A06;
+	Thu, 10 Dec 2026 20:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935032;
-	bh=a+ybB3a+OwbuygKdT+U/6Xzg6Rcn35ktylsmsDM6iHU=;
+	s=k20260515; t=1796935042;
+	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Pi+LtFzWaSQCzOEyjATpOAnJGzybebzF+Ht3od3aGBPmTdADTC+6HhPXQjNqw/K2S
-	 pOQKuhCl5eEQgqQQGZRRf6iI54/nc8PEbnPTioieG9Wlk9sW2GHNi42cGK1n0Sr2Mn
-	 W7ETZrMVvowD8UQwHOXrVqZFwr+7hA5lxegPFe2uEGW8FPJzJX2NXmutNu8KNhmNX7
-	 EeVnK6dYP9hNug1CBGHfDZeFOocMLfzrQrkFvCJGBt3JYF2xG3lhntagpqyHDyP4ZQ
-	 URibN6Hlx72200xFndc0m8u7XFRWd/T5YvMWzuuyQi5m3eH3r2YOEK3MbJR+T+pg3r
-	 P7NvecSZdHMCA==
-Subject:
- Re: [PATCH net-next V5 3/7] net/mlx5e: SHAMPO: Flush session on PSP mismatch
+	b=J8hEWY2OuBHDlHh4ak50pUpyUcXKguGEFtSFobDmQLzLCmJE87TRb0TYdbG/3Z0RV
+	 RKKdYXXt8OzJ47l07c+PejMMcdmCzSoE86mV141MIZoy8FngimmcOKfCDMOkb/wYe5
+	 BagQnLfgXTqfFEOhMbcLRbzWHNqlFmq/IskCMUneGsH7mDddIKy1kUNBfLOJOSJkTe
+	 k6Tt/7DkTC6lJUjhi93fg92DXYyymh1K4krw+gLjkWvfQhdsc9x6yzD7VVUtJiK1i2
+	 zg69/Vy0LTyYAgnxRXKG/FQ/ZHzziGKpE9sOo2g943aqgILzyyC4e5UZ2f2OZSi9Fi
+	 Sz/IQdsEDeUMw==
+Subject: Re: [PATCH net-next V5 7/7] selftests: drv-net: Add PSP HW GRO
+ conformance tests
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
-Date: Thu, 10 Dec 2026 20:37:10 +0000
-Message-ID: <179693503074.3148.2354963743767749295@kernel.org>
-In-Reply-To: <20261207203614.1309090-4-tariqt@nvidia.com>
-References: <20261207203614.1309090-4-tariqt@nvidia.com>
-X-sashiko-severity: Critical
+Date: Thu, 10 Dec 2026 20:37:20 +0000
+Message-ID: <179693504047.3148.3084748591843334184@kernel.org>
+In-Reply-To: <20261207203614.1309090-8-tariqt@nvidia.com>
+References: <20261207203614.1309090-8-tariqt@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -71,10 +71,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 1 · High: 0 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -82,128 +82,283 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Critical] net/mlx5e: SHAMPO can merge HW-decapped PSP packet into SW-
-  decapped skb
-- [Low] The commit message for "net/mlx5e: SHAMPO: Flush session on PSP
-  mismatch" describes the change as adding flush conditions.
+- [Medium] psp_gro.py does not check whether the device under test
+  actually HW-decapsulates and HW-GROs PSP traffic.
+- [Medium] selftests: drv-net: psp_gro enables PSP before gro_lib
+  disables LRO
+- [Low] The comment in _psp_variants() (psp_gro.py) says "PSP doesn't
+  support IPv6 extension headers." and justifies skipping only…
 
 --
 
-net/mlx5e: SHAMPO: Flush session on PSP mismatch
+selftests: drv-net: Add PSP HW GRO conformance tests
 
-This commit reworks mlx5e_psp_shampo_can_merge() so that a SHAMPO session
-is flushed when the PSP status changes, when the SPI or version differ, or
-when a PSP packet was not decapsulated. Otherwise, decapsulated PSP packets
-with matching SPI and version are reported as mergeable.
+This adds psp_gro.py, which runs the existing gro helper binary in PSP
+mode. SPIs come from a real PSP device and are passed to the sender and
+receiver via --psp-assoc. The receiver's NIC is expected to decrypt,
+decapsulate and HW-GRO the traffic. It also adds a few PSP-specific
+cases.
 
-> net/mlx5e: SHAMPO: Flush session on PSP mismatch
->
-> Flush SHAMPO session on PSP status change (no PSP -> PSP or vice-versa)
-> or on SPI/version mismatch. HW aggregates by 5-tuple but is unaware of
-> PSP fields, so sessions must be terminated when security parameters
-> change to avoid mixing packets from different PSP associations.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-> index c974cd73644f3..a49655d4dae77 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-> @@ -106,8 +106,23 @@ static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
->  static inline bool
->  mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
->  {
-> -	/* PSP packets cannot be merged. */
-> -	return !skb_ext_exist(skb, SKB_EXT_PSP) && !mlx5e_psp_is_rx_flow(cqe);
-> +	struct psp_skb_ext *pse = skb_ext_find(skb, SKB_EXT_PSP);
-> +	bool is_psp = mlx5e_psp_is_rx_flow(cqe);
+> diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
+> new file mode 100755
+> index 0000000000000..0f82fd0102ead
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/psp_gro.py
 
 [ ... ]
 
-> +	/* No match on security parameters change. */
-> +	return pse->spi == mlx5e_psp_get_spi(cqe) &&
-> +		pse->version == mlx5e_psp_get_version(cqe);
->  }
-
-[Severity: Critical]
-Does this decap check also need to cover the session head skb, not
-only the incoming CQE?
-
-mlx5e_psp_is_decap() is only evaluated for the new CQE. Returning false
-here flushes the previous session, but the non-decapsulated packet then
-opens a new session in mlx5e_handle_rx_cqe_mpwrq_shampo(), and nothing
-flushes that one unless HW set cqe->shampo.flush. HW is unaware of PSP
-and sees an ordinary outer UDP packet, so it can leave the session
-open. The "force a flush" in the comment only applies to the previous
-session.
-
-The open skb then goes through mlx5e_psp_offload_handle_rx_skb(), which
-falls back to psp_dev_rcv() for SW decap. psp_dev_rcv() attaches an
-SKB_EXT_PSP with the same spi and version fields the HW decap path
-would produce, and skb->decrypted is set in both cases. If the next CQE
-is HW-decapsulated with the same SPI and version, and HW reports
-shampo.match (its inner 5-tuple matching the outer UDP 5-tuple HW saw
-for the first packet), every check in mlx5e_accel_shampo_can_merge()
-passes and the packet is appended to the SW-decapsulated skb.
-
-That head skb doesn't have the layout the SHAMPO code assumes:
-
-- psp_dev_rcv() only pulled up to the end of the PSP header before
-  stripping the outer UDP and PSP headers, so after eth_type_trans()
-  skb_headlen() covers just the L3 header and the inner L4 header
-  sits in frags[0].
-- skb_shinfo(skb)->gso_size was computed from cqe_bcnt - head_size
-  before the outer UDP header, PSP header and ICV were removed.
-
-On flush, mlx5e_shampo_update_hdr() writes the L4 length and checksum
-at skb->data + fk.control.thoff on the assumption that the L4 header is
-linear. For this skb that offset is at or past skb->tail, and depending
-on how much tailroom was left it can land in the skb_shared_info at
-skb->end. If the first packet carried inner TCP and the merged one is
-UDP, mlx5e_shampo_update_fin_psh_flags() also reads a struct tcphdr
-from a SHAMPO header slot that only holds a UDP header, and the
-payloads of two different flows end up spliced together.
-
-Before this patch none of this was reachable, since any skb carrying
-SKB_EXT_PSP was refused as a merge target. Once the HW decap rules from
-later in the series are installed, a remote peer with a valid PSP
-association can trigger this by sending a packet with PSP header
-extensions (so HW skips decap) followed by a regular one.
-
-How would you like to handle this? One option is to force flush in
-mlx5e_handle_rx_cqe_mpwrq_shampo() when mlx5e_psp_is_rx_flow(cqe) is
-true and mlx5e_psp_is_decap(cqe) is false, so a non-decapsulated
-packet never stays open as a session head. Another is to record in
-rq->hw_gro_data that the head was SW-decapsulated and refuse merges
-onto it here.
+> +def _psp_variants():
+> +    for ver in range(4):
+> +        for proto, test_name in gro_variants():
+> +            if proto not in ("ipv4", "ipv6"):
+> +                continue
+> +            # PSP doesn't support IPv6 extension headers.
+> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
+> +                continue
 
 [Severity: Low]
-Does the commit message describe what this change actually does?
+Is this comment accurate, given that ip_frag6 is still in the variant list?
 
-Before this patch, mlx5e_psp_shampo_can_merge() returned false for every
-PSP CQE and for every session whose head skb had a PSP extension. So PSP
-packets were never aggregated, and packets from different PSP associations
-could not be mixed.
+The commit message says the ext header tests fail "due to header ordering
+(IPv6|PSP|IPv6ext|...)". ip_frag6 also sends an IPv6 extension header.
 
-After this patch, the function returns true when the CQE is PSP, the
-session head has a PSP extension, mlx5e_psp_is_decap(cqe) is true, and
-the SPI and version match. mlx5e_accel_shampo_can_merge() in en_accel.h
-then allows the merge:
+tools/testing/selftests/net/lib/gro.c:send_fragment6() {
+    ...
+    ip6h->nexthdr = IPPROTO_FRAGMENT;
+    ip6h->payload_len = htons(ntohs(ip6h->payload_len) + extlen);
+    frag->ip6f_nxt = IPPROTO_TCP;
+    ...
+}
 
-	return mlx5e_accel_rx_is_decrypted(cqe) == skb_is_decrypted(skb) &&
-	       mlx5e_psp_shampo_can_merge(skb, cqe) &&
-	       mlx5e_ktls_shampo_can_merge(cqe);
+psp_encapsulate() in gro.c puts that Fragment header inside the PSP
+payload, which gives the same ordering. It even special-cases it to find
+the ports:
 
-The earlier commit in this series, "net/mlx5e: SHAMPO: Check the decrypted
-state for all protocols", also notes that PSP "does not merge its packets
-yet".
+    /* Take the ports from the TCP header, after any fragment header. */
+    port_off = l4_off;
+    if (nexthdr == IPPROTO_FRAGMENT)
+        port_off += sizeof(struct ip6_frag);
 
-The new SPI, version and status checks only limit a merge path that this
-patch adds. As written, though, the commit message reads like a hardening
-fix that adds flush conditions.
+If the limitation is specific to HBH/DSTOPTS, or only to cases that expect
+ext header packets to coalesce, could the comment and commit message say
+that? If it isn't, should ip_frag6 be excluded as well?
 
-Could the message say that this patch enables HW-GRO (SHAMPO) aggregation
-of decapsulated PSP packets? Could it also say that the path stays inactive
-until "net/mlx5e: psp: Decapsulate RX PSP packets in HW" adds the steering
-rule that sets the decap marker?
+[ ... ]
+
+> +def _setup(cfg, version):
+> +    """Enables PSP on the device under test."""
+> +    cfg.require_nsim(nsim_test=False)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, version)
+
+[Severity: Medium]
+What happens on a device that has a PSP device and rx-gro-hw, but does not
+HW-decap and HW-GRO PSP flows?
+
+This _setup() only checks three things: the device is not netdevsim, it
+has a PSP device, and it supports the version. After that,
+run_test(cfg, "hw", ...) calls gro_lib's _setup(), which turns off SW GRO:
+
+    elif mode == "hw":
+        set_ethtool_feat(cfg.ifname, cfg.feat,
+                         {"generic-receive-offload": False,
+                          "rx-gro-hw": True,
+                          "large-receive-offload": False},
+                          check=False)
+
+The only xfail path there is for rx-gro-hw being fixed off.
+
+The mlx5 commit in this series ("net/mlx5e: psp: Decapsulate RX PSP
+packets in HW") describes this kind of configuration: "Without FW support
+for PSP decap, the decap table isn't created and all PSP packets take the
+non-decapsulated (SW) path, as before" and "Non-decapped packets don't
+benefit from HW GRO."
+
+On such a device, would every case that expects coalescing (data_same,
+data_burst, flags_*, tcp_*, large_*, big_tcp_* and so on) fail instead of
+skipping, for every supported version?
+
+These failures are not over-coalescing (ret != 42), so run_test() retries
+each one max_retries = 6 times. _psp_variants() yields 4 x (33 + 24) = 228
+cases. gro_lib.py already notes that a full sweep "takes too long to fit
+in a single test's timeout", and drivers/net/settings uses timeout=900.
+Could this run past the timeout too?
+
+Would it make sense to probe for PSP HW decap/GRO support first, and skip
+or xfail when it is missing?
+
+[ ... ]
+
+> @@ -0,0 +1,127 @@
+> +#!/usr/bin/env python3
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +"""
+> +PSP HW GRO conformance tests.
+> +
+> +This reuses the gro binary in PSP mode:
+> +The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
+> +rx-assoc, and the receiver's device decrypts and decapsulates the packets
+> +before an AF_PACKET tap gets to analyze them.
+> +
+> +All GRO conformance tests which could run with PSP are included.
+> +"""
+> +
+> +from gro_lib import gro_variants, run_test
+> +from psp_lib import init_psp_dev, make_lo_conn, require_version
+> +
+> +from lib.py import ksft_run, ksft_exit
+> +from lib.py import ksft_variants, KsftNamedVariant
+> +from lib.py import NetDrvEpEnv, PSPFamily
+> +from lib.py import defer
+> +
+> +
+> +def _psp_variants():
+> +    for ver in range(4):
+> +        for proto, test_name in gro_variants():
+> +            if proto not in ("ipv4", "ipv6"):
+> +                continue
+> +            # PSP doesn't support IPv6 extension headers.
+> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
+> +                continue
+> +            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
+> +                                   ver, proto, test_name)
+> +
+> +
+> +def _ip_variants():
+> +    """IPv4/IPv6."""
+> +    for proto in ("ipv4", "ipv6"):
+> +        yield KsftNamedVariant(proto, proto)
+> +
+> +
+> +def _psp_assoc(cfg, version=0):
+> +    # Loopback conn receives no traffic, exists solely to own the rx assoc.
+> +    # rx-assoc requires an established socket.
+> +    conn = make_lo_conn()
+> +    s = conn.__enter__()
+> +    defer(conn.__exit__, None, None, None)
+> +    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
+> +                               "sock-fd": s.fileno()})['rx-key']
+> +
+> +
+> +def _setup(cfg, version):
+> +    """Enables PSP on the device under test."""
+> +    cfg.require_nsim(nsim_test=False)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, version)
+> +
+> +
+> +def _psp_args(cfg, versions):
+> +    """Produces PSP associations as gro binary --psp-assoc arguments."""
+> +    keys = [_psp_assoc(cfg, ver) for ver in versions]
+> +    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
+> +            for ver, key in zip(versions, keys)]
+> +
+> +
+> +def _run(cfg, test_name, protocol, versions):
+> +    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
+> +    _setup(cfg, max(versions))
+> +
+> +    run_test(cfg, "hw", protocol, test_name,
+> +             common_args=_psp_args(cfg, versions))
+> +
+> +
+> +@ksft_variants(_psp_variants())
+> +def test_psp_gro(cfg, version, protocol, test_name):
+> +    """Runs one gro conformance case with PSP encapsulation."""
+> +    _run(cfg, test_name, protocol, [version])
+> +
+> +
+> +# PSP-specific GRO tests
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_spi_diff(cfg, protocol):
+> +    """Frames from two different SPIs must not coalesce."""
+> +    _run(cfg, "psp_spi_diff", protocol, [0, 0])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_ver_diff(cfg, protocol):
+> +    """Frames from two different PSP versions are decapped and not coalesced."""
+> +    _run(cfg, "psp_ver_diff", protocol, [0, 1])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_mixed(cfg, protocol):
+> +    """A PSP frame must not coalesce with a clear text one."""
+> +    _run(cfg, "psp_mixed", protocol, [0])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_after_reconfig(cfg, protocol):
+> +    """Verifies that decap still works after PSP off + on."""
+> +    _setup(cfg, 0)
+> +
+> +    cap = cfg.psp_info['psp-versions-cap']
+> +    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
+> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+> +
+> +    run_test(cfg, "hw", protocol, "data_same",
+> +             common_args=_psp_args(cfg, [0]))
+> +
+> +
+> +def main() -> None:
+> +    """ Ksft boiler plate main """
+> +
+> +    with NetDrvEpEnv(__file__) as cfg:
+> +        cfg.pspnl = PSPFamily()
+> +
+> +        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
+> +                        test_psp_mixed, test_psp_after_reconfig],
+> +                 args=(cfg, ))
+> +    ksft_exit()
+> +
+> +
+> +if __name__ == "__main__":
+> +    main()
+
+[Severity: Medium]
+Does this ordering work on a DUT that starts out with LRO enabled?
+
+_setup() calls init_psp_dev(). Unless PSP is already enabled with all
+supported versions, that calls dev_set() to enable PSP and defers the
+restore. LRO is only turned off later, when run_test(cfg, "hw", ...)
+reaches gro_lib's _setup() and calls set_ethtool_feat() with
+large-receive-offload set to False.
+
+The mlx5 PSP patch earlier in this series refuses to enable PSP in
+that state. In drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c:
+
+accel_psp_fs_create() {
+    ...
+    if (mlx5e_psp_rx_decap_supported(priv->mdev) &&
+        (priv->netdev->features & NETIF_F_LRO)) {
+        NL_SET_ERR_MSG(extack, "PSP is incompatible with LRO");
+        return -EBUSY;
+    }
+    ...
+}
+
+On mlx5 with LRO on, would every case fail with an NlError from
+dev_set() before any traffic is sent?
+
+The teardown order also looks inverted. ksft_flush_defer() runs
+deferred calls in LIFO order. The ethtool restore that re-enables LRO
+therefore runs while PSP RX decap is still active, and only then does
+the PSP restore from init_psp_dev() run. In that window
+mlx5e_fix_features() warns "LRO is incompatible with PSP" and clears
+NETIF_F_LRO, so the interface is not left in the state the test found
+it in.
+
+test_psp_after_reconfig() has the same problem. It calls _setup() and
+does the dev_set() off/on toggle before run_test(), so it hits the
+-EBUSY even when PSP was already enabled at the start.
+
+Could LRO be disabled, and its restore deferred, before
+init_psp_dev() runs? One option would be to let gro_lib's feature
+setup be called separately from run_test(). That should fix both the
+setup failure and the restore order at teardown.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
