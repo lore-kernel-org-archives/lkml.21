@@ -1,75 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894755;
-	b=U2kZV9eXRTzOmp1TUodVvbSWHEfOD2OcZ+BKdIuiZY7KZB4GX4v9kJB42fZNdprT5VRJ
-	 DQ8ZqNVG2uJbzOtgLSZNh4TTOT89rcxXgjxdUx4uOSYalOZBh+EZwQtEb7t4T/UGXid4k
-	 Ffk0Fx00fmx2I0c0R4erZI9zlmf7WWSEop8urQLv+uk7se9b7rlpS4/icqyVePfwd5xdk
-	 mVY0XwEQMjOKfpkjTWsFOxMHDAxpjtHwumYurBaL3cihmnRFjxwW/Y3ZBE5okFah3JCYW
-	 /nIJruO+kK11S87zwNy2BgVgpRKL3tTLtnXaKGwVJsE3yvGUF7JjARctuzvcN6932Gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894755;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=bpMMny1Y96INd4oe3X0HaHcb79yLhbSS4RIBG7Kmfzo=;
-	b=vcGKtPWMliSLwSMb3Ebv+2lNkRIVVeHZpcSS/F3wncgAnHw/AUA5emoCEZLtjSZ/jfvB
-	 FJbtnWlVcHTui/Uty2V7iJbxkQaKZa3LNDFSU1pEet4PXgxNX+1w/C6voUlB1D6P7Fpwj
-	 bDVnq1RfNPOpOZUZClOz8uO4b6oD62c9XkLRh7+faLaeFa2QXVSnZCAWq93wr+ocM6tVQ
-	 JPbU3151N5X3IDsh9fwQgTtdInzqGoUDX10kv6LLmgt38cglTDZib7hmWuImmq7C0UrOW
-	 hqUWWdfruiGqUp6Fpx9VFcamrH0rwsT5xijxqEBz0WGwh6eouB1HFH/uKmTgvLp0RlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FFPdqxJc;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796894890;
+	b=KzQnzV7t4uSTxUlmM/d6i9VsIAbR1nK9TGy5BK71gp/oowB+Xle7NUZFUXygZP8yk1RX
+	 FmYhuvaxX3FeUmZfRxIvWtOqDP+Ux79y4INxl4N4qhKRs6fZX/qGUxRPiUe9REfVuR4TQ
+	 SKbgDAcZA59kXs+HXDNG4mlOjuAG2WidU1EGc0+kVpaOOOR2BEm3nkqrSiRMccTb5YFuf
+	 1Ob2mbdxoG4Rx7VFNK/IHHPICXi7ndo103VhiZ6cDR5UsTkIHYG5QrvyRN7skXVjenRAw
+	 5iPQfleqVNPoO10QbrjBdwM2JJGj7/zwSmwWYpIjAXZLp7oF3IChZO0+7OJIQBEEMqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894890;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
+	b=cj5SXhncjuDw+oWi1HLQmWYYLVOzo6f7y2S+/mc4xZBBltsL5bd8CsSYBXZPBKT2TKjM
+	 HZ/1tgPfGbC+8M4zbmAy5ssxKzBKBRDLCze+WN9IpgNPq5voeanY3tkAzItU1LIliSSlz
+	 G1r039BkHRrbOkrmZg7y0tqwiZatVSfU+RnRUcp5Jd5VmAsYiMLCSKPcZZtxoPHZpIYRm
+	 yDt1NghMa4jPfIhmqrO4wcORTiVgHQQailSEN476l21TUdNX+VW1PpJdq9pKaN5fAFPfu
+	 cVY0HgpAyaG79+dGaGhSMM53j//KYC6kch71uH/FlrGP5rai1di8MkzzR7++Lsm8CDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fukEZ26u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.0
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012000.outbound.protection.outlook.com [40.93.195.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5678F606A31A;
-	Thu, 10 Dec 2026 09:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5678F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28433606A32E;
+	Thu, 10 Dec 2026 09:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28433606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FFPdqxJc
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jlS3T1WSBz4VZs;
-	Thu, 10 Dec 2026 10:25:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796894709;
-	bh=Kgny97FH5fCamUEwdSMvKZuil3II5ri2w6GBJRI9KL4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=FFPdqxJcVOu0F4bmrQS18FzQEb9L0AQ2yVyCTvz5aUnAaKSQ6a1MK9GNAQ8YOtg37
-	 B6exPpHCRBLw2HjfoG9wmID+S0HKXpM/CflF+r2KPh3GzgOlZS6erwUfn0uZgVWV+O
-	 xFZ4YP0agDx4o6RWQwPVyN5zwwok9NCm+Rraq7jHnr5FHNrizYvIGXlyWiv5dniiWd
-	 r7PscCjG/tsq1b9UqzBorEtFma4kQbGkEgNDbCw1JRGVnHgPbwt40LjRdSUi+YDihE
-	 CTwvdzL0dszF5zVLzrYRP1WTYjwlklClTlmqwNPD6Px2o3LUJjcod9FHyKZWy+0MAH
-	 yEjFY11EXh5vA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jlS3T0mZNz4VYQ;
-	Thu, 10 Dec 2026 10:25:09 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jlS3T15pDz8v1w;
-	Thu, 10 Dec 2026 10:25:08 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id EB98C5F9EF;
-	Thu, 10 Dec 2026 10:24:57 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <c6316630-b3be-462e-9ac0-293b0be99dcd@leemhuis.info>
-Date: Thu, 10 Dec 2026 10:24:57 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fukEZ26u
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fHOY2/qMFdbzl56csluLvyN5Fhe7qTbct7sPwSWetbSNa4/K+o8muqS0IbZSeMKjcan+E8635TvVjhkEkXbXfbd2pTzsXpOQWsGKsfhv+wS90MipvH6Z3m5TBl8LyhlE1B/jKxe8vNPvPet8CCV41N/dCJDZ/IrgmTxBgMo+b1Mi6mRkK+SQyAaZeRtUwRHX8L8Tfu1J6LBI0SI5aseUPmyiPlcuqUS6CYBc3WSTIyM3pc9lILMLMUN7rJ6tI+GCqM6ZJT+orIT9MqzwBflszimFaSYquy44MHUpCpXxn6fGAGE2aqxMLpLQ8kGJ43lupJ8xTK/iWKOVx/gXthFo3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
+ b=GUFOGCzemN2kyJ11aGidOKQ9yCfoQjofsaJcsqIJGAoPuFZ26cwGa1ykzIpu6WjQs6w04m6uZcHO5ReVYqY2aXpm49Lnkxq3HDx8JjQmsWq6bue3Z8fHko3KldaW2LOKEINEDC6AC+QYFM6xRfXVn3XC5Q7K2DcYShUV0acAr2KYEWtquRxsnOTKk+xyFaCuQx4y75tAfWC0l44/jqTfclAbNZoufQ0kPd6P4oGeZA9ccO5J+sIYu9bqOhwUTWr1GRJar+p9+Ngm1Gr1IwdIakk0Gx0d+C/1tVP1yWmaY/HXMQnrAkmT8qsRM0Khd7pTOlxZapY2aB1Ak+WUeM6yLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
+ b=fukEZ26uKsiuo7eRxWOQqKvc+OZaaVSU8c3h7ruRb896q+poj23K/zl8Qg8mLXWimwIXvHCTmnC0z6cEhGHJqce9CIjD5EfQZyH3YhBFrGuH5tMfnZF3qBwYAM0a7ckIcPyqy3P0ljxMBx2QJT5XvgzlhFdmByeJJAVj2qzfNm0=
+Received: from LV3P221CA0004.NAMP221.PROD.OUTLOOK.COM (2603:10b6:408:2c6::16)
+ by SAWPR12MB999270.namprd12.prod.outlook.com (2603:10b6:806:562::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
+ 2026 09:28:07 +0000
+Received: from BN7PEPF000000A1.namprd04.prod.outlook.com
+ (2603:10b6:408:2c6:cafe::8e) by LV3P221CA0004.outlook.office365.com
+ (2603:10b6:408:2c6::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 10 Dec 2026 09:28:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BN7PEPF000000A1.mail.protection.outlook.com (10.167.248.153) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 09:28:07 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 03:27:54 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 03:27:52 -0600
+Received: from xhdnaggolla50x.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 10 Dec 2026 03:27:48 -0600
+From: Golla Nagendra <nagendra.golla@amd.com>
+Date: Thu, 10 Dec 2026 14:57:36 +0530
+Subject: [PATCH v9 2/4] dt-bindings: dma: xlnx,zynqmp-dma: Add Versal Net
+ compatible
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,101 +107,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
- platforms"
-To: Bartosz Golaszewski <brgl@kernel.org>, James Clark <jjc@jclark.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
- Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>,
- Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-References: <20261202103853.3885406-1-jjc@jclark.com>
- <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
- <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com>
- <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
- <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179689469861.2079576.11471522050079232197@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: EB98C5F9EF
-X-NC-CID: lEx8TIWGGA/sWb7jeEdnBm7VChwQrxNBTiY93eGKtxBNMtG0fQ8=
+Message-ID: <20261210-v7_reser_series_adma-v9-2-381e4198ffe3@amd.com>
+References: <20261210-v7_reser_series_adma-v9-0-381e4198ffe3@amd.com>
+In-Reply-To: <20261210-v7_reser_series_adma-v9-0-381e4198ffe3@amd.com>
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>, Michael Tretter
+	<m.tretter@pengutronix.de>, Harini Katakam <harini.katakam@amd.com>, "Shyam
+ Pandey" <radhey.shyam.pandey@amd.com>
+CC: Krzysztof Kozlowski <krzk@kernel.org>, <dmaengine@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <git@amd.com>, Golla Nagendra
+	<nagendra.golla@amd.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796894859; l=2031;
+ i=nagendra.golla@amd.com; s=20261008; h=from:subject:message-id;
+ bh=8Qoff09fcU/kD+isfsQE/dSew2dN+Zu4TtHTOAmsY9E=;
+ b=bpfEthScPhQtPqQ3Ykjh0V3pbvAzVVLXAwOM0iDphmBtB0mI264dpBQPiBLlQtJu3d0PEJuRJ
+ wJbrvwg0joGDy9LsENT0KezgnnpwIECuseeKXO4YlLk0Aj098ZY0wk3
+X-Developer-Key: i=nagendra.golla@amd.com; a=ed25519;
+ pk=pCRGj/0mb0C3aDMpVVZeyBqOIQZUKGJjCKL4QZTu7nQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A1:EE_|SAWPR12MB999270:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3fd34226-942f-464a-4edf-08df569fe692
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|7416014|376014|11063799006|56012099006|22082099003|18002099003|261026121527099003|10067099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261022075727099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	2dtw8Hf3dFdjXoeJskUjSizoPLlmi8cbSWbOpQa5DvvH6q5JL3Rs4Je7NIGONx1LrMXQXuhsswSTIW15/i5IzSoDBaQ8UOg5Muum0CaKznl8CQ4kgJlvewKLtKTywXzA8gDGbCTg0/0wKo7PZg+rVoBvUsQIqZdtMuHzYjh2TmmMwRNTscX7eoXe+zXZSGNYb5QJQXIl9QPHpuT3KPP6EMS3S31+zU7VRIaoum4f9ijCBFJPjibfmphZkJvfyNE2iRA2cFuF5aJOq2MR0KWkkSftQAgiyzUTYl20vAC072Nbcpv4esQcvpIToCHjksc/KNhB/mIAi4Xb5Bwchs9LJZIQmWFUBHbQN6+AO8ylU3BfiPc9i1daeEwFh7xFoPg+DI8na1QpabkdPm1xJ0g4N+WAQiD3JI4XqO6eHmFHMLM9at0fnhKEsai6SIgrkhl6gnQ1z20LgvR32/e/0fen1JteasLbbxQtVXXjrNQ3EpSvBx7fsHZd7wv4sUcdhy6tFNvK1E53prPUfn6RyebvdKArlpC4iRV9m1reT/1578VIamky1GJPhu2uyDaUeb9ZJvORdtpcm2Fd55zP9lRCKp6HH4/E6f4Ey+h7mz3H0gVJgusb/fmedAqJaIXHpR/SXxh4lLtAonnJsUD2rwVNByMyo9ZcQ3ulq90cw42YLoHUB0L6Q9bYqlbfx+dJ2azc5AoRRhwWAwA8HWKbgFFgTg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(7416014)(376014)(11063799006)(56012099006)(22082099003)(18002099003)(261026121527099003)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	4714uPLNAzCGdoX8oXb6bhPGzlmlY4ngFuJD7mJzOYBMWAFxmUiPyvoWy/KFYO5WLfoMqFws78VJvSzqKz2BhOE0OjF2YZK24h6+9aY2CfrvjTlpGbRH+css26YR5juInTsF7AXgFau+JakoQ+W/cPDpJIBEFYDMbS9EwzAzgnorAzfwNUmGIlXUyLg6I2klshvN3Mz3+GVkTafxtlQImoaUaA8aimPkZ2+5O0w06WotC2WV0X9pY0p1VnlUoDNYEAn5Vl0HBeJcgd1pmTTajluuZni7oSjByFoSI//CY4W8aYfyFc4vxAlIrascr8gm46PoQvWv63KOcMuXRu4zkdzw9h4G4Ij4jgaRKYYnEQ5Bvigoy4EkcN0DnzGXz3N297nZN258cyORbqEIk+OgfSxl79O+B4jJpkIB/FDjD4I/t28EJK7O2Bgo2d6hiyIV
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:28:07.7593
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3fd34226-942f-464a-4edf-08df569fe692
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN7PEPF000000A1.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAWPR12MB999270
 
+Add support for the amd,versal-net-dma-1.0 compatible with
+xlnx,zynqmp-dma-1.0 as its fallback compatible.
 
+Include the Versal Net compatible in the reset requirements,
+making the per-channel resets property mandatory for Versal Net
+devices.
 
-On 12/9/26 15:15, Bartosz Golaszewski wrote:
-> On Wed, Dec 09, 2026 at 10:10:35AM +0100, Thorsten Leemhuis wrote:
->> On 12/9/26 09:02, James Clark wrote:
->>> On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
->>>> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
->>>> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
->>>> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
->>>> same problem with a 7.3 defconfig kernel.
->>>
->>> That is true of defconfig, but not of kernels built without ARCH_QCOM
->>> and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
->>> BeagleY-AI, and a 7.4 one does not. For those kernels this is a
->>> regression in 7.4.
->>>
->>> Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
->>> with the basic approach; 2/2 does what Johan suggested, dropping
->>> generic_subclass so that the driver's probe can defer before the
->>> device is configured; Sashiko found no issues; I have been running it
->>> for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
->>> not been reviewed by a USB developer, and USB is not my area of
->>> expertise.
->>>
->>> Bartosz and Catalin would rather not revert, Arnd has not commented,
->>> and Greg offered, as a fallback, to take the onboard_usb_dev fix for
->>> -final. But nothing is queued yet, neither the revert nor the fix.
->>> Thorsten, could you help get a decision?
->>
->> Please go with the revert at the start of the thread. This afaics is the
->> safest option at this point of the cycle. And I might be mistaken, but
->> I'm pretty sure that it is what Linus would prefer (among other from
->> what is quoted in [1]). And he will be unhappy with all of us if we do
->> not fix this for -rc7 given that we are way past the target time-frame
->> to fix regressions he mentioned on [1].
->>
->> [1]
->> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-how-quickly-regressions-should-be-fixed
->>
->> Direct links:
->> https://lore.kernel.org/all/CAHk-=wheQNiW_WtHGO7bKkT7Uib-p+ai2JP9M+z+FYcZ6CAxYA@mail.gmail.com/
->> https://lore.kernel.org/all/CAHk-%3Dwi86AosXs66-yi54%2BmpQjPu0upxB8ZAfG%2BLsMyJmcuMSA@mail.gmail.com/
->>
->> And sure, the real problem is in another subsystem. But the developers
->> there didn't get around yet to review and merge the fix -- an applying
->> it now is likely more dangerous then this revert (or is there a bigger
->> risk?), which just brings us to the established base (which Linus
->> usually prefers afaics[2]).
->>
->> [2]
->> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-back-and-forth
->>
->> Ciao, Thorsten
->>
->>> [1] https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/
-> 
-> If a revert is what happens: can I ask whomever will take care of
-> getting the actual fix upstream to Cc me on any discussions and
-> preferably include a patch re-reverting the defconfig change in their
-> series?
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+---
+ .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml           | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Sure. Can you maybe quickly mention which "defconfig change" you mean
-exactly, I looked and was not totally sure which one your meant. Or
-James: do you known which one Bart meant exactly? Then it would likely
-be good if you could submit a v2 that with a second patch that reverts
-said defconfig change for now.
+diff --git a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
+index 59dec441307e..7efbcf282a14 100644
+--- a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
++++ b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
+@@ -21,9 +21,13 @@ properties:
+     const: 1
+ 
+   compatible:
+-    enum:
+-      - amd,versal2-dma-1.0
+-      - xlnx,zynqmp-dma-1.0
++    oneOf:
++      - enum:
++          - amd,versal2-dma-1.0
++          - xlnx,zynqmp-dma-1.0
++      - items:
++          - const: amd,versal-net-dma-1.0
++          - const: xlnx,zynqmp-dma-1.0
+ 
+   reg:
+     description: memory map for gdma/adma module access
+@@ -78,6 +82,7 @@ allOf:
+           contains:
+             enum:
+               - amd,versal2-dma-1.0
++              - amd,versal-net-dma-1.0
+     then:
+       required:
+         - resets
+@@ -91,7 +96,7 @@ examples:
+   - |
+ 
+     fpd_dma_chan1: dma-controller@fd500000 {
+-      compatible = "xlnx,zynqmp-dma-1.0";
++      compatible = "amd,versal-net-dma-1.0", "xlnx,zynqmp-dma-1.0";
+       reg = <0xfd500000 0x1000>;
+       interrupt-parent = <&gic>;
+       interrupts = <0 117 0x4>;
+@@ -99,5 +104,6 @@ examples:
+       clock-names = "clk_main", "clk_apb";
+       clocks = <&zynqmp_clk 19>, <&zynqmp_clk 31>;
+       xlnx,bus-width = <128>;
++      resets = <&reset 0>;
+       dma-coherent;
+     };
 
-Ciao, Thorten
+-- 
+2.43.7
 
