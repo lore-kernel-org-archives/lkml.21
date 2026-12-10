@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.4
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925803;
-	b=dFd14wUR0XFRfn4r/lbF3L/qEPlP0vKruomWKpiD6ehPmccwBQ5sqFYJo505BAcRNffu
-	 QFNPqb8a/jaeyYrmjA1D5i7VUIv5HvDyBeGKIbvHqf3qpxrszsYd8C3kfd0+tygPGNwx7
-	 BIpvywhYmLl2Ft5jIEdUAm/ajgy60ANcir7Tg0kR7ujzI3ozUx43FgdtUl8W7+nV8mXML
-	 qUacJGkioc2KfuLkqKchlzFesYTTthAFZH6gzaJqerVu4stSFdURW1boF8jxegjAdzm2/
-	 yj9iIjGmBm82bg2SyKkl12vAgBCtxEEp0nlkOhsa3jIhxaBV2mHeUShZhnIYNYCQ5UQ==
+	t=1796925841;
+	b=yswiRSjO6+6GTEQTfR47mTB+0mwrZmRn+Km9ezfwyIG+TuV/Z0qxeZX+H1+sYXod9Ijw
+	 IA4hlRsj8je2q4ZdcqKw163767dAenIEhjUFBPgqaK5R3+enBb9mkfg/Q+ClNvqiUt108
+	 KbwpR9/ierYX4eznFaTa7sThajXKlbVfDaUYQSzAhxqRDw6jgafaM47zc9+aW5PeBZezY
+	 2QJMGCL7m+qVuDgGznSF/sODdBvsvcT2VIXGA/9Zz7bU1xgqV0QNBJi5wGRGJkvXrlhyJ
+	 GH21RH+gcJ5crSLwnqhyjOi71ZmgT6IGCd3ud2fvyeFw5cwEbgP9dQtQxpfcYXA1MGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925803;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+BVaXqDier7OqRpXvCTs9KIh7rVO0iReHI0y0ldrgCc=;
-	b=QkESqu7i15WIcawicWKE7t/SLr2ZIHaQYxXoBH5vpfE8MkdDWVuUmCBpYtDq9va99+9D
-	 Lji2gMdG5woprekVvbmbEJ2LVlD4XDd0KhXG5sIKkcgBIsSUA6nJP+iT+U8WSiHRLxpJf
-	 xN09P/4xKYp4ECUZZ/5JBJJCZKMuzu1fNikYYOtv6zEOBbiP9ywPP5+IUvG/BX/3oBLne
-	 dbFgQdvANKZxuEoCymPVCm2F4OoFxVPOzq8oQUhB4gtPhgHzhJ7H3aFnnm0BnSlo13Wtg
-	 xRD14xHTiiM3pLoF4dJ4tBijkix/CAAP+MeMjTEqLGyOTTDtIj9/lCY+w4TBajlcwKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925841;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
+	b=nCs6+9svjtfNtJovBooQW/HR4nFLH+7qxyZYJAB+0VWIhA5qNANyP7YKRQTdSv5tQkPd
+	 PbawqiTzLwgcmZQLRr1xzwJCLwZ3lLI4Wh0HaFIjE2xWw5GCS217lu3WtlgoaLTVUuQXC
+	 MkGLYRyGJ4RQjDm+fDJNg5Lt4pVzsS3LR155f1AlwcQfKuEx3r396io/nVF1cBxHpdQ6c
+	 kPaL5OjWdwTf/app6Er76HcGSRkm0OWBGT9XenXmZZKrky6/ixTPrAwB/VAiXvLrybGdK
+	 CnV4xHm5KWzuEZGVOHW4onQcKy/qVAhwlXGz3RS0wH0JqU6jr6MRCKFnQc/S/RJdx/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xpLy1Jub;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.4
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013004.outbound.protection.outlook.com [40.107.201.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A348C606A31A;
-	Thu, 10 Dec 2026 18:03:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A348C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A82606A31A;
+	Thu, 10 Dec 2026 18:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xpLy1Jub
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fMtHDstPa5lqmR6qdguiXk5ji0KeUZEdWZP+T56Gq5qQGVKgzVrgtJ8nyKpd0XQRsyOww4QWisD6D4OgZUQAmiCR0aDZ1OheOaWEQr9Jo7moao1MTR2k/LAdKCLBMFXSj3WciQHGvVdoyiNjRMUmrwOMamwvYjDg/tf4wvLEaRR+ro3JEKiomNP0g3RW+6I3GVvUJsoyz9lKrSptNNGE0jbOCVPA7rgQ7QjkCSfIl9puld6EUAPg4nCVTApq4NSIoX+hKM3UvbUycRzfCAAqJPoWUp/d/wiPWUlOR9b7+NLzcKWjJ4M3RWPJvNl7UcVsYB8vw+2mm30rUrSvZKwZ2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+BVaXqDier7OqRpXvCTs9KIh7rVO0iReHI0y0ldrgCc=;
- b=vtC4sgYY6W//FPukjhGWoCh6mXRFP6DbNSM2hHH9oyIb8OcuUR4sEN5Xn5oXA/zvl7O0qtodHE64CLUeIZjNQtnEUSBuAHfOCQ29TtOG0FJ98E9AB/CMwuYNsCSSRlq1XViYDDa9n9lh9zFg5ItLTQcQEMKyujplZi73U9arz43megeVFa+FEOGGGOdN0opW6ang/CE4f72fGFMygKMqH4KbA64bBIqpVNBw8mN8/1zmfoPctqQPIJ99Fuz3TcXPLCQsOQftgdSgqr9J7QyRyg4h3UuiLcgyoUn0Uf6SJ0NCFkcnJrJH6prN+r6FatXLSSCiTTJO6xHrLxgPUHFLxA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+BVaXqDier7OqRpXvCTs9KIh7rVO0iReHI0y0ldrgCc=;
- b=xpLy1JubLcSm+yAMR4+3ziXcQQskLC9WqFnlFc4YZBXJthEbRDVwaLadSHiDTif1kTBaOHDil/JjonExIFQzEyiZeZ8R3E/c66EjKU7IzhdJ8RbrmcZMdW5ixl4/23Evual7jE89BEF+ueBgeaaMYapW/XkRwAOKJf7lSP4/pY0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SJ0PR12MB5673.namprd12.prod.outlook.com (2603:10b6:a03:42b::13)
- by CC6PR12MB386350.namprd12.prod.outlook.com (2603:10b6:170:207::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 18:03:19 +0000
-Received: from SJ0PR12MB5673.namprd12.prod.outlook.com
- ([fe80::c3e5:48f8:beb6:ea68]) by SJ0PR12MB5673.namprd12.prod.outlook.com
- ([fe80::c3e5:48f8:beb6:ea68%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 18:03:19 +0000
-Message-ID: <44254916-fd89-45bd-b6ee-a98cdd025de7@amd.com>
-Date: Thu, 10 Dec 2026 19:03:13 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] MAINTAINERS: Update Sumit Semwal's email address and
- cleanup
-To: Sumit Semwal <sumit.semwal@linaro.org>
-Cc: phasta@kernel.org, akpm@linux-foundation.org, kuba@kernel.org,
- sumits@kernel.org, linux-media@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261210165228.111290-1-sumit.semwal@linaro.org>
- <20261210165228.111290-3-sumit.semwal@linaro.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261210165228.111290-3-sumit.semwal@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0006.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:c8::17) To SJ0PR12MB5673.namprd12.prod.outlook.com
- (2603:10b6:a03:42b::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796925841;
+	b=WDrEKNDMHlzk3BzVkVmq2AFzgCDLrD3gCRGz/9u6+dUbRbXXXIttRAvCXr9mbZh55RkI
+	 ix4oCRyUg1ue5C3tyRs/M1IgEP79OlN3d6BHB6jbu9FnjAsrt5chzJpufalK5ib1CzvLG
+	 peEcMbM23fNvfyo6cvcnhRPS2WWFL70rVLghbaxyiNPetldP479qQeFx35qy2IemREFZd
+	 moMQko8C7xzcsFQLptE8/z4d/a5ikeAVNcty9tVqHlJaG4TXvwE4uZ56caQuqgr/wpW+J
+	 wDNher3jwjAjevIlDYpZpgjcODjZSqRIiklkKkXJB6XWYcdrLTzcu1SBzE2vLurOo4A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796925841;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
+	b=Fm4j8o/PojhfMNumymzHp5AFk9T1Tz902Bp53/IMi1Mot8dAL5g5TCQsggRpR4ukhcV2
+	 eLRHhba1rCy10LYbhVeIxW/ujtieZfPJFS+nMYjZW+AuS0AKx58meEQMR3MBiDbuXxZP0
+	 v8kcLtNadH49g6vFGS17PiMHpotomghll6JtmahXvF58irdWcLkh303d2Cma09ogWihBq
+	 KXkJqogG4i3d1ACcISNELHcWqIGYxWQgQqZer2p7/2advwjVoj9Xpqh8Akafty7FL/WK3
+	 lFZmS6C5gLAHyasYGyhonx0Yf8bQODWmgYt4tOcR1oktAkRRO6AjZyH0BGGCWVHlvww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2B3F1F0092B;
+	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796925841;
+	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=D0oan+F64NJ9rAqEyo15KDI5mNQ7jscfq1Yj9zE5+wrPa7eUSjGnxZL1ZFLF09ta5
+	 DOEWsFyrgXTCqLaQKiIURVcjwAnUTidOqBSfwF+E1Ktgmxvf8kdzHzHdLLuTLePG1V
+	 n15NWuM8UXvT/5doBy+K4nT4hrDy4KbbljT62TLSpPBX8eZgGJoaWlSVfnAJVh3FKj
+	 zqhp+b+CTdl4FDftIES93VqP6d8vBEsFNTVMkZBInHrFNTgOmu0/lyiyFVdPC8oLYA
+	 mAYzwNXIgNyFNVayk8xOCkBiw66wWy/Mngc1ZWu2l8FHBiAYyPvERsczzYj/xWnMKD
+	 Zj+4mB1u3cqOQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6207D52221;
+	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 12:04:00 -0600
+Subject: [PATCH RESEND] wifi: ath11k: serialize updates of the AHB CE
+ interrupt enable registers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,123 +83,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR12MB5673:EE_|CC6PR12MB386350:EE_
-X-MS-Office365-Filtering-Correlation-Id: 17301f55-f1c0-4e8d-04fb-08df56e7deea
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|56012099006|11063799006|18002099003|4143699003|13003099007|22082099003|261026140227099003|261028144727099003|261021123027099003|261026121527099003|10067099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	OColuEhxlI/iiSMNvTQ3988QcItlulptoMBHwnIFfdFDFQju4m5dPCd/5W9jvLCsD7z9fiiy7CFHB1/GGsfJAJBCxSHcl3mOcJs0Sy/N9axT69YMOWgeRk67l+xWWByRuisO5Q3z7gXBMYR0i/GICtEtRz0gt/JfYuzLSUqoJp9xYLLSjO4eAcJMzAoHS/yeWZve3uO3Q0IrSZ9+tMZ0oHNmBUH4qOoDvtVeqggnUHcRJalh0CmSHRmxjWSaGQMNhdqgKZFiixwcCmB3UYfgWrnMknD1xP+mMCJ5cOPwqgK07OrNiC6IcT+BUV0NmPf8I3GzhMUpvjyfVtVz0/8k6LyFiSls36cootq5AR0T/0yGDHozTWxlZrMd85DsAl6NWHH1yj2SOidfgy+P9RCuwa7h3R2eijQMYHGzusrAGrsLw7qpHPbfpoWZn3InJAnnRrPehp/AMUwPWMG2Uw8/XHHaTE+Y5eB8bvjatnnGu0k8gWId7WMCmoaSOdjpBSHbCYMksg6Vug1JAFN+7LfY3CC3ZVvGetFuOHXyGF4xhT2X2AoYCWnezu5a6YuOVO0aDrENk5gJylR8Ye1w5bqWeYhaMQM1cykA0S8bH4FjzJOg/A3f738J1q1lTgSEiJs3
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB5673.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(56012099006)(11063799006)(18002099003)(4143699003)(13003099007)(22082099003)(261026140227099003)(261028144727099003)(261021123027099003)(261026121527099003)(10067099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?STRUanE2bFVOYWJiZzFWR3RWOFg3NW1yejBaMlFSWXZsSEtnVzA0ZU9rOWth?=
- =?utf-8?B?ajNHUnpQeTBvNUlPRUpWTnRqVW9xakNoOGxMSjQ5Tzh4R2hmMkZPUkJackp6?=
- =?utf-8?B?QkhtRmVzSVdBcTliU2xRaUpSZnM3VkR2SEYxc1FjaDdIdWFicTVCRHJtMEpR?=
- =?utf-8?B?dG9TeXJBMnhha2NEeFlKbHVLa0p4V1cxREt6NkQva1l5Qmt5UXJ1SjZTeHRn?=
- =?utf-8?B?alBiSHZpNkFNQ21CaytQVnJnbWEySTVWMm5MMTFzWUhsVzZVb2p1YmdjZ29v?=
- =?utf-8?B?YVJXc3AvOG93Y1oya1JsZ2I1b2VzamxsWmh1L0c5VUUzbDNHU1lKU3hlLzNB?=
- =?utf-8?B?L1NnbmNkRmo1akI4WUZDTENxMkFhemlkWlZDRkFhYldUMEY1a0diVGpOZWNV?=
- =?utf-8?B?MTd4a0FOQkJxVGJVSEQ5LzloUWh5blZFOGhSZ1FCYmV6STJnYjRrRm9wbTFQ?=
- =?utf-8?B?L093ZGpQL2Y4UDRTMkxQa3d0RGpXSFNjYzYyTC9SMlFpMFB2M1lnQUZXd004?=
- =?utf-8?B?bWd3bU5sWHdtY3lPcHUzcTRoMjJMUncybXQxdVVwaDdPU2ZEQ0VGbUNDRUE3?=
- =?utf-8?B?WWJ0Q2RPckdudUtvZ1NNNk1DVlhNU3VCT2dDMDNUNjlHb2h2eWtHcXZlMmMr?=
- =?utf-8?B?bS9OZ0o0YTZCNWY1VGlEeTVFeGJnMDNXVGRYYUlqZ1U0d3pxY2t5a3NBSENm?=
- =?utf-8?B?bFI0QVdUalBEbDlJbjNpMzJQU3M4STJBaGVaeHlUcjFWdWMrWFJJRk4vdmpT?=
- =?utf-8?B?K2NPWkwwdlNPL2IzVVFRdWpiR3pMbGN2NXpMaGQyM0w5SVFCbURHZk9rZERB?=
- =?utf-8?B?QVFEY2xKU3dYUERUTlU3cnljam0yazdBVTBGbTZSVGNXWlhjdk5JdGZlYVU4?=
- =?utf-8?B?MmVtK3BnV1RPL1pQMjZrTy94UVRybnFXaXc3NGRtMXd0T2lVSFRGaWlmRnNk?=
- =?utf-8?B?dlFKYy96cHE1azlvL01HOXY0akZYdHZHMzl1WTVSVlk4eWhUSEpmSGdVK3Bl?=
- =?utf-8?B?blAwS29iTWdFbUJoejJ4K2JaMWZ3WFdVNERoUkVMd2pxRTRwbElBMTlBaTRG?=
- =?utf-8?B?eE41RUdSdTg0WVN4cmh5T2FmeWVwbEQ3UkczbVNaS0ZnMGp2MFpVR2d5aFor?=
- =?utf-8?B?NkJ1L0JFNUcyL0JLVWpUREhoN3dtWTFDekFORjRtZTRyazZkOGp4QktpaC9C?=
- =?utf-8?B?Zi94VzQ5M1JIKy9BdjV5NkRlR1MxTVhkbndZOHNpNFlGQ1N0aDh6c0ZlTFVh?=
- =?utf-8?B?SmwyR3VESG50NU5UYzN6cU1GK2J4S1BtTkxvQzJoWEF1ZlhLcVZCTmo3a0JF?=
- =?utf-8?B?RjZBb0ovZVZpcE1jSzl1V0MzRXVPMk42MW5TMW5GVDdpMGk2Q01YNkZEdjBi?=
- =?utf-8?B?cFRpMFNsbDNZQldYNWlCME1HY3pNZDNRNHAyYXZYTXViSjNBZklqTG83Q3l5?=
- =?utf-8?B?MmcxblNxSGNOQkpjOFEzUVl0c08vWEhZYXZLNnduZERscUdweTZidGdjWC9U?=
- =?utf-8?B?ek1jQ2xNRG9rM2pYK1FyS2IzQWtmR0wreTNPMHNidEd1SmJ6aFV6TmFUWmlM?=
- =?utf-8?B?SURJcDhBZEhOSVdLWUlwR3pVaTRqdnpTK0JIT29DaU9jOTYzTUNlTjhOYnVB?=
- =?utf-8?B?TkY2THphWGV0eGhaQVZjb1U2YU1KYzZVU2tMcFk5YTc2YzlMenJKOGRNNytk?=
- =?utf-8?B?U3dwS0l0S0p2UUNlTGZxM0JkT3h3aG14elFsZW9la1pFOGp0b0xveFk2d05y?=
- =?utf-8?B?enNFWUdCQXdBUW5wQjE1NG9mRnh4QjhkOGpvRkVYSVlVVGpOV2JJWjU2aHRV?=
- =?utf-8?B?R21YZ014OW1CN3VNTUpkd0RKcDBUMi9DTnlOQm56V0gyUG44bHRFMk1nZmtw?=
- =?utf-8?B?bU5iWU1jaDJuT05nU1l4OE5lYlZpTmsrOVpsaVM4bWVYbXYvQXVOT0JMcHFX?=
- =?utf-8?B?L0Q4SGpxdWFnM21rSWdXRU12YWhRMWpzTVg1Y1RvU3B2QWhoMUkyVXRtU3JZ?=
- =?utf-8?B?YXRXTFd0WHhFc2dWdEthKzNCVkxsYmN6QUZsak9xODdzVHoxOTRnd2ROSWV6?=
- =?utf-8?B?QWIvc3BDZkRIUHdJVU03Wm4yMkZOUHhZWVk2ZEgwS1RtekVYbVNCWmtTTFFR?=
- =?utf-8?B?YkdpeFoybzQ1dkZOTWpzd0xtWDhOT1ZrR3Y1K1ZMVzZPQzlxV3ZVOVB5dmU5?=
- =?utf-8?B?d3M0eTJ1UGJxdmpQUTgrY1F2MXVtRmxERTNTUnZucE41Y2k4aFlvb00zbGhZ?=
- =?utf-8?B?MVQ5SGJXcDh3RXI3K2J4RTdySE9WR244VXJGSEc2LzlzQVpMbHZlZjBaam55?=
- =?utf-8?Q?YVBwonh6+QkZOxLEgY?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 17301f55-f1c0-4e8d-04fb-08df56e7deea
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB5673.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 18:03:18.9683
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NZrvzj8AZWusi6AoG6ctYNEFOaR08TD1yjOM8AoB0lXSo/W+0kpeRaA+tIq2VUS+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CC6PR12MB386350
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-ath11k-ahb-ce-ie-lock-v1-1-d396306c4fdb@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925840; l=5002;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=uKK6uMr30HMHTIJt7JZ0aSEzejquo/Vgy1KxPk7u9lQ=;
+ b=yUH8tVsNyhVlE5eifYyFTFiDuY1xvQegQnMhlxmzAFUYSI+T61wR4WW9gKUSTdBY2DCVkvbD3
+ ihqjwXEOuy/CrznCleonm6cY++naMyVRih2qsMz/p0YpDGkfA94jirP
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 12/10/26 17:52, Sumit Semwal wrote:
-> I'm moving into a new role outside Linaro, so update the email
-> address to sumits@kernel.org
-> 
-> While at it, remove myself from panel drivers where I don't
-> contribute anymore.
-> 
-> Signed-off-by: Sumit Semwal <sumit.semwal@linaro.org>
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Acked-by: Christian König <christian.koenig@amd.com>
+ath11k_ahb_ce_irq_enable() and ath11k_ahb_ce_irq_disable() set or clear
+a CE's bits in the CE interrupt enable registers with a read-modify-
+write. All CEs share these registers, and the updates run without a
+lock from each CE's interrupt handler (disable) and tasklet (enable).
 
-> ---
->  MAINTAINERS | 8 +++-----
->  1 file changed, 3 insertions(+), 5 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 2f49dfb82fa2..d8bc03dcbb67 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -7865,7 +7865,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/teigland/linux-dlm.git
->  F:	fs/dlm/
->  
->  DMA BUFFER SHARING FRAMEWORK
-> -M:	Sumit Semwal <sumit.semwal@linaro.org>
-> +M:	Sumit Semwal <sumits@kernel.org>
->  M:	Christian König <christian.koenig@amd.com>
->  M:	Philipp Stanner <phasta@kernel.org>
->  L:	linux-media@vger.kernel.org
-> @@ -7938,7 +7938,7 @@ F:	rust/kernel/scatterlist.rs
->  F:	samples/rust/rust_dma.rs
->  
->  DMA-BUF HEAPS FRAMEWORK
-> -M:	Sumit Semwal <sumit.semwal@linaro.org>
-> +M:	Sumit Semwal <sumits@kernel.org>
->  R:	Benjamin Gaignard <benjamin.gaignard@collabora.com>
->  R:	Brian Starkey <Brian.Starkey@arm.com>
->  R:	John Stultz <jstultz@google.com>
-> @@ -8409,7 +8409,6 @@ F:	Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml
->  F:	drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c
->  
->  DRM DRIVER FOR LG SW43408 PANELS
-> -M:	Sumit Semwal <sumit.semwal@linaro.org>
->  M:	Casey Connolly <casey.connolly@linaro.org>
->  S:	Maintained
->  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-> @@ -8542,8 +8541,7 @@ F:	Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
->  F:	drivers/gpu/drm/panel/panel-novatek-nt36532.c
->  
->  DRM DRIVER FOR NOVATEK NT36672A PANELS
-> -M:	Sumit Semwal <sumit.semwal@linaro.org>
-> -S:	Maintained
-> +S:	Orphan
->  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
->  F:	Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
->  F:	drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+While all CE interrupts are handled on one CPU, this does no harm: a
+handler that runs in the middle of a tasklet's update only clears a
+bit, and the tasklet's write can at worst enable that CE again early.
+Once the CE interrupts are spread over CPUs, by irqbalance or by hand,
+two CPUs can update a register at the same time and one CE's enable
+bit is lost. That CE never interrupts again.
+
+On an IPQ8074 AP, moving the CE1 interrupt to another CPU under load
+made WMI commands time out 14 seconds later ("failed to request fw
+stats: -110"). The firmware then asserted in hif_ce.c, and after each
+recovery the same happened again; the third recovery ended in a kernel
+oops.
+
+Take a spinlock around the updates.
+
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+
+The change, this message and the test were written with Claude, an AI
+coding assistant.
+
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+---
+Found on an Arista C-360 (IPQ8074) while spreading interrupts over the
+CPUs for a throughput test. With the change, the same CE1 interrupt
+move ran under two-radio load for several minutes (78k CE1 interrupts
+on CPU3) without a WMI timeout; without it the firmware asserted within
+a minute. irqbalance would hit the same race.
+---
+ drivers/net/wireless/ath/ath11k/ahb.c | 9 +++++++++
+ drivers/net/wireless/ath/ath11k/ahb.h | 2 ++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
+index 27d01411b6e9c..6d600c787596a 100644
+--- a/drivers/net/wireless/ath/ath11k/ahb.c
++++ b/drivers/net/wireless/ath/ath11k/ahb.c
+@@ -271,15 +271,18 @@ static void ath11k_ahb_clearbit32(struct ath11k_base *ab, u8 bit, u32 offset)
+ 
+ static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
+ {
++	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+ 	const struct ce_attr *ce_attr;
+ 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
+ 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
++	unsigned long flags;
+ 
+ 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
+ 
+ 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
++	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
+ 	if (ce_attr->src_nentries)
+ 		ath11k_ahb_setbit32(ab, ce_id, ie1_reg_addr);
+ 
+@@ -288,19 +291,23 @@ static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
+ 		ath11k_ahb_setbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
+ 				    ie3_reg_addr);
+ 	}
++	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
+ }
+ 
+ static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
+ {
++	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+ 	const struct ce_attr *ce_attr;
+ 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
+ 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
++	unsigned long flags;
+ 
+ 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
+ 
+ 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
++	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
+ 	if (ce_attr->src_nentries)
+ 		ath11k_ahb_clearbit32(ab, ce_id, ie1_reg_addr);
+ 
+@@ -309,6 +316,7 @@ static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
+ 		ath11k_ahb_clearbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
+ 				      ie3_reg_addr);
+ 	}
++	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
+ }
+ 
+ static void ath11k_ahb_sync_ce_irqs(struct ath11k_base *ab)
+@@ -1183,6 +1191,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	ab->hif.ops = hif_ops;
++	spin_lock_init(&ath11k_ahb_priv(ab)->ce_ie_lock);
+ 	ab->pdev = pdev;
+ 	ab->hw_rev = hw_rev;
+ 	ab->fw_mode = ATH11K_FIRMWARE_MODE_NORMAL;
+diff --git a/drivers/net/wireless/ath/ath11k/ahb.h b/drivers/net/wireless/ath/ath11k/ahb.h
+index 8c1eb1e8e6b13..91bd097ccb900 100644
+--- a/drivers/net/wireless/ath/ath11k/ahb.h
++++ b/drivers/net/wireless/ath/ath11k/ahb.h
+@@ -23,6 +23,8 @@ struct ath11k_base;
+ 
+ struct ath11k_ahb {
+ 	struct rproc *tgt_rproc;
++	/* protects the CE interrupt enable registers, shared by all CEs */
++	spinlock_t ce_ie_lock;
+ 	struct {
+ 		struct device *dev;
+ 		struct iommu_domain *iommu_domain;
+
+---
+base-commit: ad6bdd5f9030dbcf29a67f40ccdb3fa57afecff5
+change-id: 20261107-ath11k-ahb-ce-ie-lock-a3fba6270a34
+
+Best regards,
+--
+Christopher Griffin <christophergriffin05@gmail.com>
+-- 
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
