@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923615;
-	b=bI8q7+VzKqJLYzuFM062MTEgLi7/aTkF0LzNIisJq/cfb6tDBFrzVqDEawTE1ihZZnP4
-	 Qa6RAWxDd9wH9YdmJfHcl/xkp+eiVs0mY9BbNc9b+q3DxGUujjuZFtowiKzpjcc8oR8hz
-	 z6dmRNa/srSoNJI6LsQLJ6IhEVl3Ja6GrpkEFn7fqO8Sk1V4F979CNdG+HnvMms97d6rP
-	 dvEbfg4jloXP0knxBRdusgO4WUNv6fns7qn7TivBnIdPGOtPNAD1TOm8K8OYq1rzhwpRy
-	 gQJOvXNiZudETe0pbVOlMjk5w86rTI3Eul095wT5dkkIn1FEf2swtTkCRk5iKznPKBg==
+	t=1796923620;
+	b=CN73F8KcAr1VwFITDpw4Nyanfe7aw/IV9MILIQBoDgoqq8GSdqZZEebZj3WOV7oqJzIy
+	 NI/zt/wK3cWm07y4XZ5Gww+Mr97Z9FoLkvfKHeTl4bGujCpD1dKQdrxym7imEwAeiv6+G
+	 Tju096vEabtcEpR9ejOhT4epAIKhTuiPtjA8BqGw6/Ftifw3PEeaaw7fvbNy6uR1MDI5j
+	 T2A6rw9lEMoZW3522B70nYNkGMLNt/31yrYOMODL4gddjafiUqGmczdD+BnOKLWOWYT0P
+	 NJTi1FnPH+yjGSpbsMgrm5pKYyC2gpZRkfQQuA2XOzPwbWdA6C+zNzdzauFWqKt0/ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WlXyZ7Mon6sDVmHU1JQxDu33xkhaUeov87/RW3QzuNM=;
-	b=NwXCMzxyrNZnubU2U2ZzDEBDn0LAi3+Hi0n6XY6H/Okotc+G/bH/+Sq3swCtQiBD0d2z
-	 buHZkEBW4oZAZlDlWsjKprUfhiCsDk9pAgQfSkcYlSg98+4OAq4PKtIX9jH4vdyyRNDdP
-	 Z8Ovgzimeo7hojuyuNdSr67QESpm6NSzWD/qNv6myOGhz/b9JQxTMgIiz+F2Hb48f+pPw
-	 caJ0z/Vzy7oztXH1YjuTloc7ZztV4R8wyb9QrMfO1B4Lj+6tzF6saWE9lTHVqSq8uRL1M
-	 PQjNJEGt7GoMW9V0Rv+Hcw7fya88RXPj+gkwPQwHXgOeBOEa1FrGvd7m4HjxU2ikXpA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HF6mgCWMavokDr++TjRs67dUn1+66jgzPsz+3EiqmIE=;
+	b=o/Z9MZLXC9qTKThkTquyCFOyXLhm+3VomLIFTGbFH3v8KWzNeB1hM9voAkyU4MDn0E9O
+	 lLMPu7u/SUZCzrtqa0aKElsqVf5sHOBTpo5h+YS5idTW7aCmIXmzy2yIMhlrc7hnml7Wr
+	 L8XlgZtSd2SdYp9yQDkG2SIdMblsqRC5GjDJ3O7FReC3amV4pbrinZyGl1Ym3U2ZmpO2H
+	 UcTANpKD+99tTkmJ9/mHm+mpO/G5bb+ce+jmg1Xbx3279JIx0X/pC2D9eNk5FHuNBQH1n
+	 YBIMv+JKwQBzbmFLrkBH6zFKQnjU4Egn2U+I8SAUxx7jBUx7/2kguE71KBvccWf0sbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSZcjOoL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkPNdvhm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAAD606A31A;
-	Thu, 10 Dec 2026 17:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1185A606A69C;
+	Thu, 10 Dec 2026 17:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSZcjOoL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 226001F00936;
-	Thu, 10 Dec 2026 17:26:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkPNdvhm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0780E1F00936;
+	Thu, 10 Dec 2026 17:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923614;
-	bh=WlXyZ7Mon6sDVmHU1JQxDu33xkhaUeov87/RW3QzuNM=;
-	h=From:To:Cc:Subject:Date;
-	b=oSZcjOoLwUd9OhfykSsBG/QwHIJ/9DnavJ/ZhIySS2KI4TEsgRTLe4k4ZMkenfZ84
-	 OGM4JT2MCWOeQK7IG1zE5rs27GUKQ0choFx35AV86DIn6qs2KEYs5N5jiLsevqYKmt
-	 VcXXCreSZYlIqtmlxlMo0RHsFbuuKN/gXYXtcyNd39m/BY1tDxRyABNpuIZTSke/Hx
-	 SGr0QGap77uUPxi50RkfYSnruWWX+QWX79g4D6cgT8/pXDWdYREniz2a5RUt21iIol
-	 PCF+dBbsZlFzhbW6YLhqLdDregILUPpeiMjDr6TvzsXOQC/fhpf1kvRQtF4Sv07bVr
-	 JrxuRBF4b6GXQ==
+	s=k20260515; t=1796923619;
+	bh=HF6mgCWMavokDr++TjRs67dUn1+66jgzPsz+3EiqmIE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OkPNdvhm8q90buONAgiUkGZi8/J1sYpGEoYg5LjDQjaTUNU0QaE2LCQV3yO3p8MR1
+	 nIvcc0u+k/lkUTMDVLIPU6uCfi51bGTRd8GbWk1/C55vQUo68CqwwTcD+oefg5JqZG
+	 10LUYD3y/atxWBRQ94pzNE+f5EMHNoOMAsG+B+TVCe6j+F3GEohvIntOC1RzvaLoCZ
+	 G3UK3ge40K1vRnsgeodePs9l/B+a7uBkpwnup1KsjUNtvhB2daZKHGMG+vKBgbckPe
+	 q7mevNz7hYmnkRwJFZqHHB0lvwdAgNlGVmSk66XDSBBrAH8jHlWupRKaqM0DAECpJS
+	 JcLLAOluxGgVg==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Linus Walleij <linusw@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 0/5] pinctrl: berlin: add Synaptics SL2610 support
-Date: Fri, 11 Dec 2026 01:06:21 +0800
-Message-ID: <20261210170630.7887-1-jszhang@kernel.org>
+Subject: [PATCH 4/5] pinctrl: berlin: link consumers to their controller
+Date: Fri, 11 Dec 2026 01:06:25 +0800
+Message-ID: <20261210170630.7887-5-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210170630.7887-1-jszhang@kernel.org>
+References: <20261210170630.7887-1-jszhang@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,28 +60,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds Synaptics SL2610 pinctrl support. It is a subset of
-the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
+The Berlin drivers describe mux groups without registering individual
+pins, so pinmux does not acquire module references through
+pin_request(). For MFD-created controllers sharing their parent's
+firmware node, fw_devlink also cannot establish the required dependency
+on the child pinctrl device.
 
-Since the v4 of the above thread:
- - split as Linus Walleij suggested
- - address sashiko reported issues which are related with pinctrl
+As a result, unbinding the controller or unloading its SoC driver can
+release the pinctrl device and module-owned group data while consumers
+remain bound with references to them.
 
-Jisheng Zhang (5):
-  pinctrl: berlin: use u16 instead of u8 for the offset
-  pinctrl: berlin: enable module build support
-  pinctrl: berlin: add optional pinconf support
-  pinctrl: berlin: link consumers to their controller
-  pinctrl: berlin: add Synaptics SL2610 pin controller support
+Enable link_consumers so the pinctrl core creates managed device links
+from consumers to their controller. The driver core then unbinds linked
+consumers before releasing the controller's resources.
 
- drivers/pinctrl/berlin/Kconfig          |  17 +-
- drivers/pinctrl/berlin/Makefile         |   3 +-
- drivers/pinctrl/berlin/berlin.c         | 298 ++++++++--
- drivers/pinctrl/berlin/berlin.h         |  20 +-
- drivers/pinctrl/berlin/pinctrl-sl2610.c | 758 ++++++++++++++++++++++++
- 5 files changed, 1028 insertions(+), 68 deletions(-)
- create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
+ drivers/pinctrl/berlin/berlin.c | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+index e6fd2092b29b..27b401e0c7f1 100644
+--- a/drivers/pinctrl/berlin/berlin.c
++++ b/drivers/pinctrl/berlin/berlin.c
+@@ -453,6 +453,7 @@ static const struct pinctrl_desc berlin_pctrl_desc = {
+ 	.pmxops		= &berlin_pinmux_ops,
+ 	.confops	= &berlin_confops,
+ 	.owner		= THIS_MODULE,
++	.link_consumers	= true,
+ };
+ 
+ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
 -- 
 2.55.0
 
