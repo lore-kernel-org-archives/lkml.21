@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920119;
-	b=ACNp01YfXqoUo4+rYX3iK54QhiE3v0z4EGmSpnd1LSBXKvZOzOg6lpND/8acUNWrOaAy
-	 ose70rqTi4J9v5x9F9zcayJyG2sig4LB7Q3NHh5Ed9OMoB19DhWYaa3CnB47erqgxdS14
-	 XuoX8FyD7P9L2jCLk875nvtnsNS0hG2fkscNZoJ777vjIfVpa8sw5JsVdb/n0z322JvO1
-	 Gz0Gp21/AFMhVyGzHhqVWAUslcnC094Q1GxgQMvkvtUlwl8qdKZbof5g5LqavP8V1zwZl
-	 wJSkddBzLwOmPOLQTG6rnEBn68GtVLaNe8/OIDjXr0mdZ/7v2GJDgMN9fV/dNX4zU+Q==
+	t=1796920141;
+	b=fm38lnFBqGJ1XIj1JXY2zRKUfkzYwTBexYgyJa/UWVMfIsFoVJn/Y0+QLYwEIi1TDyF9
+	 CmkX8nbZbWAuBUV7ixtGEzuw+31V1R4SSsWFa8AQfXAMFRIeWS5Rl0e/9YC/jTA/yYhx0
+	 UftaAeUzSyz0xKx0KFWMRFoVRYCZMUBa4Eu/8bhbqiPLyxrFIBiigXYKAFsJkx9m3q7HB
+	 yKOqLoTWdasjUKUhFqrQCrcq84ufMHByem7Z1LPvu3y8CwWYGs0TWp4PSMY8hFgn98FYS
+	 /fR3poaDsmGEfaMvvxSoZCj0O9VN4OeRmCY9cvR8/SaTkTq8Z5Go3USC40b4vNnceFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920119;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ca1fwYQOQfgdW3q0zkTDU5UVo50zQcjqrVmvvUjAxOI=;
-	b=bCQUtE4wemJMBJcQIMT36fkvB+W3KPs2bVRlrohMchn9aboG1tB9CoZHhsPr9OOpQSLF
-	 Rc8rBfYXn+D+urG7OjBpIF4sppQtKeWry0Ow3y2Ufah8FY/p/e1hvBsESU0yFqg61s7yR
-	 Yev+dB5T0EENcxBqUMyW/NppXO3HeqBoGO2KtAwB6ICiyDL8ewnX/uobbBTGpa8rLPbbp
-	 Jn/rGnQ8LO1Q9g7tc7YTv0Sqf4G67+/fPoyaDsnPw0/f+uRzI4QEce/sVeM+JXw4XSLUW
-	 UeFcmu65MA8wkrK6OjRGsGlj3rAww6beqsyJGAbYVZj4CkdLBNbOK3gDkbhgx1H8Abg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920141;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Scanned-By;
+	bh=ID188e+y2UlMbLI8hEfbQhe2BKu0zmu0MAG3sHb70+s=;
+	b=kOGdsHbzvZzNqn4EYF7d+BGmU8ogLH5sIfmVotvoctC7+6AR7pq6L7NUhK+8r8SIS0lb
+	 Tgv9GMMUmqzXmZdkoK7CWkg8muHAdpYcMJiTFXYZ9CoTJq0roOjIggdG2q+cd2HyZ3EJu
+	 Oi5A4on9j47pBarTR0NW8wvj0Xt8uWMYG6eRkoWBzottwGGQfEk29cDFBilaQV7QTExrk
+	 SLKPPQe/MoABll8/ZZY/iuQOlqSPcOtImC4Toy+OWrQ4OPpf8DegjKvsYSBzR2NpTGclC
+	 YefnUKFI92jAeg2BO/z/b9xb1djrASBMuqfR6qKD/zWUgImiQDWSv/eaYHCU6N7jiPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d1e8PH12;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NLNS92hr;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FCD606A327;
-	Thu, 10 Dec 2026 16:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FCD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464BA606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:29:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 464BA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d1e8PH12
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796920119; x=1828456119;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ICCEEgnx0+I9EIamBmjgBW+cintvAG3lWZylSbX1X5M=;
-  b=d1e8PH122ROfXYscOLRGM2CEsq9aKqpEA7+g4uNwtdaVK5wLtj41eq7y
-   nTWu83m3JI09xDBaD5prJ8vhdGXIvHGr4qZOq1KaVuojklPrRb8fPoKxY
-   GEp0YxlOmDNPILR/fTjq5WZl3Dki9uWDpMshb5yFWZCjjJPdb11xKCMC+
-   pPrRiZczmiYRa/MaMXOoVIepGbvOUlqbWVnnDqOV0mLFNqx/9MQ0ym8pC
-   m4VB8u02eZjf/wR3mLnNKdOznzl1jLNh55xPQkWW1AhDzajwTyu4+XUBG
-   DWzIlk/tJVWvfECFPzXR2fob1A76bIF+XjF0NayXSyghUVvAt8wQWgR+n
-   Q==;
-X-CSE-ConnectionGUID: T8t0a6B9R1eGwCBf37clng==
-X-CSE-MsgGUID: HuWd93oPTMSdxCzohG73Mg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="680444"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="680444"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:28:27 -0800
-X-CSE-ConnectionGUID: cgpz9AquTY2DdIw43gUFZQ==
-X-CSE-MsgGUID: j4pORsAbQGarUjKkmdlWvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="7110895"
-Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:28:26 -0800
-Message-ID: <664381bd-8ceb-4335-a182-84fcccbd7339@linux.intel.com>
-Date: Thu, 10 Dec 2026 08:28:26 -0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NLNS92hr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796920141;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ID188e+y2UlMbLI8hEfbQhe2BKu0zmu0MAG3sHb70+s=;
+	b=NLNS92hrrZHN6UFpkN0st0+wghjHpOI/6JTnnB8kCRMY2O9hs6Z7p7YB+fOaUqvUxiQWtF
+	VJsStGKnZQhSyPSIfJDR4BajZBtygO+Gq4KOiJtAYm+DzR3lPOTY+AFkZDZ1NDSjPDoT/+
+	OJPzH6w0X1UjAPcK/tD3ymc3FHekO0U=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-685-ygqwuU8APLiTWPakDAATGA-1; Thu,
+ 10 Dec 2026 16:28:56 +0000
+X-MC-Unique: ygqwuU8APLiTWPakDAATGA-1
+X-Mimecast-MFC-AGG-ID: ygqwuU8APLiTWPakDAATGA_1796920135
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E77F91886BE7;
+	Thu, 10 Dec 2026 16:28:54 +0000 (UTC)
+Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D555718009B1;
+	Thu, 10 Dec 2026 16:28:52 +0000 (UTC)
+From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+To: mst@redhat.com
+Cc: virtualization@lists.linux.dev,
+	kdutta@redhat.com,
+	linux-kernel@vger.kernel.org,
+	Jason Wang <jasowangio@gmail.com>,
+	lvivier@redhat.com
+Subject: [PATCH] virtio_net: announce the link from its own work
+Date: Thu, 10 Dec 2026 17:28:51 +0100
+Message-ID: <20261210162851.743693-1-eperezma@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,69 +78,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] platform/x86: ISST: Add Coral Rapids to support list
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Hans de Goede <hansg@kernel.org>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-References: <20261203212823.1038385-1-sathyanarayanan.kuppuswamy@linux.intel.com>
- <9c3a0fab-9dfe-a69f-b802-7ab778441898@linux.intel.com>
-Content-Language: en-US
-From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-In-Reply-To: <9c3a0fab-9dfe-a69f-b802-7ab778441898@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Hi Ilpo,
+virtnet_config_changed_work() calls netdev_notify_peers(), which takes
+rtnl_lock. Since commit df28de7b0050 ("virtio-net: synchronize operstate
+with admin state on up/down"), virtnet_close() calls cancel_work_sync()
+on that work with rtnl_lock held. If the device raises
+VIRTIO_NET_S_ANNOUNCE right before the interface goes down, close waits
+for the work and the work waits for rtnl_lock. Both hang, together with
+every other task that needs rtnl_lock.
 
-On 12/10/26 01:48, Ilpo Järvinen wrote:
-> On Thu, 3 Dec 2026, Kuppuswamy Sathyanarayanan wrote:
-> 
->> Add Coral Rapids (INTEL_CORALRAPIDS_X) to isst_cpu_ids[] to support
->> Intel Speed Select Technology (SST) in virtual machines.
->>
->> On bare metal, a CPU model entry is not needed for Coral Rapids. The SST
->> common driver already loads on it through the family 19 server check in
->> isst_features_allowed(). That check is skipped when running as a guest,
->> so an explicit CPU model entry is required to enable SST in a VM.
->>
->> Reviewed-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
->> Signed-off-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
->> ---
->>  drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
->>  1 file changed, 1 insertion(+)
->>
->> diff --git a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
->> index 4c04f0bc9b47..2c128a17f882 100644
->> --- a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
->> +++ b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
->> @@ -836,6 +836,7 @@ static const struct x86_cpu_id isst_cpu_ids[] = {
->>  	X86_MATCH_VFM(INTEL_ICELAKE_D,		0),
->>  	X86_MATCH_VFM(INTEL_ICELAKE_X,		0),
->>  	X86_MATCH_VFM(INTEL_DIAMONDRAPIDS_X,	SST_HPM_SUPPORTED),
->> +	X86_MATCH_VFM(INTEL_CORALRAPIDS_X,	SST_HPM_SUPPORTED),
->>  	X86_MATCH_VFM(INTEL_SAPPHIRERAPIDS_X,	0),
->>  	X86_MATCH_VFM(INTEL_SKYLAKE_X,		SST_MBOX_SUPPORTED),
->>  	{}
-> 
-> I don't remember if I sent the automatic thankyou email after applying, 
-> but it seemed that these coral patches caused build fail so I dropped 
-> them.
+This can be reproduced with a QEMU virtio-net device. Start QEMU with
+"-monitor unix:/tmp/mon.sock,server,nowait" and run in the host:
 
-Thanks for checking, and sorry about that.
+  while true; do echo announce_self | \
+    socat - unix-connect:/tmp/mon.sock; done
 
-INTEL_CORALRAPIDS_X was added by commit e83cac046ded ("x86/cpu: Add
-Intel Coral Rapids and Razor Lake CPU models"), which went in through
-x86/urgent in v7.4-rc4. The pdx86 for-next branch is based on v7.4-rc2,
-so it does not have the define yet. This applies to both the ISST patch
-and the power-domains patch.
+while running in the guest:
 
-May I know how to proceed here?
+  while true; do ip link set eth0 down; ip link set eth0 up; done
 
-> 
+Move the announcement and its acknowledgment to a new work, and make the
+config work only queue it. The config work no longer takes rtnl_lock, so
+close can still wait for it. Nothing waits for the announce work with
+rtnl_lock held: virtnet_remove() and virtnet_freeze_down() flush it
+before taking rtnl_lock. They flush it after the config work, so an
+announcement queued by the config work still runs before the control
+virtqueue is freed, avoiding dangling pointers.
 
+Fixes: df28de7b0050 ("virtio-net: synchronize operstate with admin state on up/down")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Eugenio Pérez <eperezma@redhat.com>
+---
+ drivers/net/virtio_net.c | 35 +++++++++++++++++++++++++++++++----
+ 1 file changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..2c056d4e57bc 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -440,6 +440,9 @@ struct virtnet_info {
+ 	/* Work struct for config space updates */
+ 	struct work_struct config_work;
+ 
++	/* Work struct for link announcements, which need rtnl_lock */
++	struct work_struct announce_work;
++
+ 	/* Work struct for setting rx mode */
+ 	struct work_struct rx_mode_work;
+ 
+@@ -5783,6 +5786,7 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ 
+ 	/* Make sure no work handler is accessing the device */
+ 	flush_work(&vi->config_work);
++	flush_work(&vi->announce_work);
+ 	disable_rx_mode_work(vi);
+ 
+ 	if (netif_running(vi->dev)) {
+@@ -6327,6 +6331,29 @@ static const struct net_device_ops virtnet_netdev = {
+ 	.ndo_tx_timeout		= virtnet_tx_timeout,
+ };
+ 
++static void virtnet_announce_work(struct work_struct *work)
++{
++	struct virtnet_info *vi =
++		container_of(work, struct virtnet_info, announce_work);
++	u16 v;
++
++	/*
++	 * The config work can queue the announce work again while it is
++	 * running, before it acks. Read the status again and returns if
++	 * VIRTIO_NET_S_ANNOUNCE is already clear, so the device does not get a
++	 * second acknowledgment for the same announcement.
++	 */
++	if (virtio_cread_feature(vi->vdev, VIRTIO_NET_F_STATUS,
++				 struct virtio_net_config, status, &v) < 0)
++		return;
++
++	if (!(v & VIRTIO_NET_S_ANNOUNCE))
++		return;
++
++	netdev_notify_peers(vi->dev);
++	virtnet_ack_link_announce(vi);
++}
++
+ static void virtnet_config_changed_work(struct work_struct *work)
+ {
+ 	struct virtnet_info *vi =
+@@ -6337,10 +6364,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
+ 				 struct virtio_net_config, status, &v) < 0)
+ 		return;
+ 
+-	if (v & VIRTIO_NET_S_ANNOUNCE) {
+-		netdev_notify_peers(vi->dev);
+-		virtnet_ack_link_announce(vi);
+-	}
++	if (v & VIRTIO_NET_S_ANNOUNCE)
++		schedule_work(&vi->announce_work);
+ 
+ 	/* Ignore unknown (future) status bits */
+ 	v &= VIRTIO_NET_S_LINK_UP;
+@@ -6922,6 +6947,7 @@ static int virtnet_probe(struct virtio_device *vdev)
+ 	vdev->priv = vi;
+ 
+ 	INIT_WORK(&vi->config_work, virtnet_config_changed_work);
++	INIT_WORK(&vi->announce_work, virtnet_announce_work);
+ 	INIT_WORK(&vi->rx_mode_work, virtnet_rx_mode_work);
+ 	disable_work(&vi->rx_mode_work);
+ 
+@@ -7238,6 +7264,7 @@ static void virtnet_remove(struct virtio_device *vdev)
+ 
+ 	/* Make sure no work handler is accessing the device. */
+ 	flush_work(&vi->config_work);
++	flush_work(&vi->announce_work);
+ 	disable_rx_mode_work(vi);
+ 
+ 	virtnet_free_irq_moder(vi);
 -- 
-Sathyanarayanan Kuppuswamy
-Linux Kernel Developer
+2.56.1
 
