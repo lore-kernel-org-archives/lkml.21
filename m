@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874457;
-	b=rDIk2fdWc1kYxrQX5ANveEL2cpp6Uo0St6gbvzgXy8N9J9l6RK2V3D25t1z+jUTzvq/Q
-	 FJOOai3zr6xqFhHRQRerlbhyiiq9JMmS8VSrSWoGrbmPDFyg5hKqZwmJuMcZpMBtVzSoB
-	 XraMmLnmEOlk0+WYDjob0FvWkw+zuYDEOaoxhe2ySD5HpBehMmhnJwrBSDGBykwuJz+i1
-	 vCvl6XxfGclcLpYHEUcRbtcIy4e3ryCTIwbt4fVrkszwgSic+4lDaTay2yBvIjhr3kAPt
-	 j4B48pBHWFOY19/H9IUnpS0pHmXRotpAl0sWU5ydwmC1i1sCmJUql7RGYC3xCsJriMA==
+	t=1796874459;
+	b=AcGeiDw8BzzzRnqBAWe9oD8GSObzXrVEBSGN6EbIuibq6D2+FlO8EfJRfmEAeYpoBMOw
+	 STeoJ/DxEFWJ6Yz5PGoQ3Vgj6Yh7mBzi/RA8xiQCgLKHhKcbTr6sxdGpHtH6X8iWogPs7
+	 bxoyYnKVAfVNb6JaY3v6PDY89Kfjo11bUWHC/dHxpjueEut5UwmtCJhtsrwQ2oZ0vJ+Dh
+	 1zq+omFt9dv9lW74lTHLBlTT+6qPTUlqHs0XeTSuTfqtZzdSfvaOrvOe33SwXEj2adDsY
+	 K6X8GpylMbwBlpg3DN1Dv5wt9bCx5nsms5PA6SS5swJo5WJBD5KHxWhbysgnHOmnLaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874459;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=MtYDhGO0Dz1bAf1YtC7oGgpeaizPuxhWY9DqaPdJL+Q=;
-	b=k4gkVd3S+T8WZbf/NdNaSA4jqTxsACG5Mb9L/dbTJlKt7h+gkWsdM8uhZqQahIu48Eqg
-	 nVt+Ft8akBq/RNHe9qZpbw2JloZtKB4a7baLC6Kr1Nx1JVWIx2nZYZ5MVo+peS18qW6rI
-	 IZaE4QIkdzfnD5/WVrnlsuwsHBlmgoNXSCRgVd3iOoJX5v6jh3mLLnJj6xCvIvsDHY2OP
-	 XqBCgNS4dr4qY8CqrXcAvnghdQ7ejApdoiKpnaM9tWLv7FW63SeG6nfq2Z571ma/+lcyZ
-	 yfVHfnEAvJ4ioshcOemWR7TfotJY8MxP3Rqff87gtWTPLabmmatC2+XUWOh9xuPtoZg==
+	bh=6/rnzJH5AEGdjn6rvp7bIKy0+h7NW6C0XhlRTm2dRhg=;
+	b=rjkoGZsQYv4zCOMRJuEfLytuy5EH61vwa2kX+gGDur1oLXeQlxwEITTc+/Lx62Wixeob
+	 3D6A6FL69KclsgTYQ2ebJ9u7KyjUZb1XAZzAu5QjXMprNtVEVwsdSYESi5kuoJueLD+Dx
+	 TJblgLsnFssHoe3DUztDyGwhQ7P26/X7h57RwewSYRtGoWNtfee1Sz1YHqR3xW4sbd0Cu
+	 B7GdIadN6sIqISvVPuawwzuhv8OS5aaifNx2xewMLFxyHqo5mJ2DTqb5oj67wx/kLgByd
+	 T5PUuLrmnNdJfh5MaD8hAl0DpXnl1wsdDK9/cmifDEjp8HzQvob4fXURVpM7K4WRoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fCI8U9dq;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="4z/8SY9j";
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC149606A31A;
-	Thu, 10 Dec 2026 03:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC149606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26281606A335;
+	Thu, 10 Dec 2026 03:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26281606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fCI8U9dq
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4z/8SY9j
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=MtYDhGO0Dz1bAf1YtC7oGgpeaizPuxhWY9DqaPdJL+Q=;
-	b=fCI8U9dqFToz8GcVpf+RUmErLlfAWMpyCmNBNG+EohIXd+v1guyzreMNZMvMwEi4gxcCwbM2a
-	+laqQRbVQKvEQswXnyRgoj54mh7uxyUqHdpkAbXQ7bigfL8PWe0bkScBKYPB1fP150nFG5X40l+
-	be568RxSeeE5zYqx1o/+gNQ=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jlJX92jRhzcb0N;
-	Thu, 10 Dec 2026 11:46:01 +0800 (CST)
+	bh=6/rnzJH5AEGdjn6rvp7bIKy0+h7NW6C0XhlRTm2dRhg=;
+	b=4z/8SY9jQ4nRIRGAQ0AqV5qEkRqURGm7Dz4AKPy/ylfv4ZXyX/9oeUJWcLX7sT9DwHFmX87iw
+	GDocGre+KCv1Jcmgpoyc3U3PmBs0itcwwDaCdPGx9snxZkFItVT3RK0IUjLtp5XYmBHYqdjkVPJ
+	AOgkkLZEBjKmBY4JGqu8GGk=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jlJX82GsYzmVCs;
+	Thu, 10 Dec 2026 11:46:00 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 1D12E4056E;
-	Thu, 10 Dec 2026 11:47:34 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id B2D7D4055B;
+	Thu, 10 Dec 2026 11:47:35 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:33 +0800
+ 2026 11:47:34 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,9 +60,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 4/8] fs/resctrl: Clear the CDP state after the cleanup
-Date: Thu, 10 Dec 2026 11:47:34 +0800
-Message-ID: <20261210034738.4151622-5-ruanjinjie@huawei.com>
+Subject: [PATCH v9 7/8] fs/resctrl: Separate marking an RMID busy from arming the limbo handler
+Date: Thu, 10 Dec 2026 11:47:37 +0800
+Message-ID: <20261210034738.4151622-8-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
@@ -80,74 +80,90 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-To support CDP, resctrl halves the number of CLOSIDs available to
-resource groups and gives each remaining CLOSID two hardware
-configurations instead of one, distinguished by index: 2 * CLOSID for
-data and 2 * CLOSID + 1 for code. Without CDP a CLOSID has a single
-configuration, at index CLOSID. Every architecture computes these
-indices the same way.
+add_rmid_to_limbo() puts a freed RMID in limbo by marking it busy in
+every monitor domain. It also starts the limbo handler a second later
+on each domain that had no RMID in limbo yet to give the occupancy of
+a freshly freed RMID time to drop.
 
-Unmounting clears the CDP state before it undoes what the groups were
-given, so the cleanup computes index CLOSID where the group was set up
-with 2 * CLOSID and 2 * CLOSID + 1. The group's two configurations are
-left in place and index CLOSID is cleared instead, which with CDP
-enabled is a configuration of a different CLOSID.
+Putting many RMIDs in limbo at once, such as every RMID when a mount
+changes the CDP state, needs them marked busy without starting the
+limbo handler for each one. When they are all in place the handler can
+be started once, without that delay. add_rmid_to_limbo() always does
+both.
 
-Only MPAM can reach this today. Of everything the cleanup has to undo,
-MPAM addresses only the MBM counter assignment by the translated CLOSID,
-and it only began doing so when it implemented assignable counters. x86
-addresses its counters by RMID alone.
+Split marking an RMID busy out of add_rmid_to_limbo() into
+limbo_add_entry(), in preparation for that. Leave starting the handler
+in add_rmid_to_limbo() so that freeing an RMID behaves as before.
 
-Nothing visible goes wrong. resctrl keeps its own record of the counter
-assignments, discards it on unmount and only reads a counter it has
-assigned, and each new assignment overwrites the architecture's mapping.
-The architecture is still left holding assignments that resctrl no
-longer knows about.
-
-Clear the CDP state after the cleanup, so that the cleanup runs with the
-CDP state the groups were set up under.
-
-Fixes: 6e0e538a75ce ("arm_mpam: resctrl: Add resctrl_arch_config_cntr() for ABMC use")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
 ---
-v7:
-- State that the stale assignments have no visible effect (Ben).
-- Drop the stable tag, as nothing visible goes wrong.
-v6:
-- Describe the CDP indices as resctrl filesystem behavior that applies
-  to every architecture, and the flow instead of the code (Reinette).
-- Drop the stable version range, the Fixes tag already gives it.
+v9:
+- Reword the subject and the changelog: the helper marks an RMID busy
+  but is not symmetric with limbo_release_entry(), and the change is
+  preparation for batching rather than something "a later change"
+  needs (Reinette).
 ---
- fs/resctrl/rdtgroup.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ fs/resctrl/monitor.c | 33 +++++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 0d80f9d97d96..be009576d1c9 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -3150,13 +3150,19 @@ static void resctrl_unmount(void)
- 	cpus_read_lock();
- 	mutex_lock(&rdtgroup_mutex);
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 23621a7a01e6..dcc6e8db4e85 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -324,7 +324,8 @@ int alloc_rmid(u32 closid)
+ 	return entry->rmid;
+ }
  
--	rdt_disable_ctx();
--
- 	/* Put everything back to default values. */
- 	for_each_alloc_capable_rdt_resource(r)
- 		resctrl_arch_reset_all_ctrls(r);
+-static void add_rmid_to_limbo(struct rmid_entry *entry)
++/* Mark an RMID dirty in every domain, without arming the limbo handler. */
++static void limbo_add_entry(struct rmid_entry *entry)
+ {
+ 	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
+ 	struct rdt_l3_mon_domain *d;
+@@ -339,13 +340,6 @@ static void add_rmid_to_limbo(struct rmid_entry *entry)
  
- 	resctrl_fs_teardown();
+ 	entry->busy = 0;
+ 	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
+-		/*
+-		 * For the first limbo RMID in the domain,
+-		 * setup up the limbo worker.
+-		 */
+-		if (!has_busy_rmid(d))
+-			cqm_setup_limbo_handler(d, CQM_LIMBOCHECK_INTERVAL,
+-						RESCTRL_PICK_ANY_CPU);
+ 		set_bit(idx, d->rmid_busy_llc);
+ 		entry->busy++;
+ 	}
+@@ -355,6 +349,29 @@ static void add_rmid_to_limbo(struct rmid_entry *entry)
+ 		closid_num_dirty_rmid[entry->closid]++;
+ }
+ 
++static void add_rmid_to_limbo(struct rmid_entry *entry)
++{
++	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
++	struct rdt_l3_mon_domain *d;
++
++	lockdep_assert_held(&rdtgroup_mutex);
++
++	/* Walking r->domains, ensure it can't race with cpuhp */
++	lockdep_assert_cpus_held();
 +
 +	/*
-+	 * Clear the CDP state after the cleanup. The CDP state decides
-+	 * which hardware configuration a CLOSID refers to, so the teardown
-+	 * must run with the state the configuration was created under.
++	 * For the first limbo RMID in the domain, set up the limbo worker.
++	 * This has to happen before limbo_add_entry() sets the busy bits.
 +	 */
-+	rdt_disable_ctx();
++	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
++		if (!has_busy_rmid(d))
++			cqm_setup_limbo_handler(d, CQM_LIMBOCHECK_INTERVAL,
++						RESCTRL_PICK_ANY_CPU);
++	}
 +
- 	if (resctrl_arch_alloc_capable())
- 		resctrl_arch_disable_alloc();
- 	if (resctrl_arch_mon_capable())
++	limbo_add_entry(entry);
++}
++
+ void free_rmid(u32 closid, u32 rmid)
+ {
+ 	u32 idx = resctrl_arch_rmid_idx_encode(closid, rmid);
 -- 
 2.34.1
 
