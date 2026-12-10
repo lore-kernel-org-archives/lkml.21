@@ -1,103 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882397;
-	b=L6/dkJGWPgrjnEkH1y3yTTAw7HC/bWwuM8hScqCdGXDDXvf582JPsh8I1Iy3S5vPlSiI
-	 OqgeEnuWVwd1AGHrDsTSTk5dJbSfMdyzhJaRU2p3ppCEozmJbqeTJ8m0uHLg9KZfTR0AP
-	 oG96A7oHuyDAZDgKOkB0vYTB6TTcrbubQZvJr+IvtPDZQ1j3OXMchWuFzXbcylrV/tuhK
-	 f2XnrXExmEJy3OffXD33jyJ4fGWdRJMOSm3/E45xzZLPtffT0AoG1ukxSLaC6QA+rtbZ/
-	 Oz1GcoJzWrdnUu+PmvAn7P3FlPiuBOTAMvuQdvSo1pzUTueBq8T5r3TcZw8u5KgpnSQ==
+	t=1796882399;
+	b=vn+w3TfsemIuwpZKIYXaeqk9+FNhF1U8MMztifw08j8EaWQ+p4QHYukJRe1rcnQvCK0C
+	 gRBdNXHV91ucUNQz1hY8dnTHxAkQjaB+aQ8qIDhVO2bK5azs4cHPd8JZbbsTakZDwT1bg
+	 jxu8d+dlGGyeNuo9abJ5LZHC+oJja7iHRWj0bqJh2j9ot6EcrJZNifxzxsjvd/WNvynzQ
+	 7ON5uboj7eGRpJphtUyA6oabQwKnbQpSZrvqGsGwaIRei3MNKu5kEgLxPzhVCy+sE6qfC
+	 89LE8kjR9lzCEvGL+FyQFCdd6ksYAQvWFXhAXpmeIojpLEUykv/07+OJWO2IJ/AQJ4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882397;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=x6sj1Ho/b6dSQvdSHVxanQxv6S2i+6PdrE3rz4hUs7k=;
-	b=aS1TjPp4E8fkofMCK2L5qB+0peNdQprhndovE2+ec4jYgdc0Gtr3u1AiOyT8WiGi5SJM
-	 cYLLvrXC+6Jtyqt50JOSCYUPc6NLSHvpLd3kpkuufaPfwhiANrb8B41DTjHzwPtAmgDbS
-	 x34+hXCbQKwLs2wDPjbCIiQHkebqyBgH3xyIatbk8D8EM8513NJm8vcZOTSGGRYhfRoU2
-	 v6VPfLb5IKoMSNbUMUcwMJ4NPeEKra7YAy8acakx41U/diiXXmIuzb2resBAC+wMFU0WO
-	 9TesyIodhf2YBfgdDm/Hgh2aUkl8hI7Ww94V2Zh8mj6WcZpMgNLBL47BZOPdjKKY68A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882399;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=;
+	b=JN3gDn6cu+yS92FQ4yZbF7aojsbjBJXaQf1fO/54KIVqs/Fh1I7nKkvbW4qpT44vSnEX
+	 Xzil6ewmFGbEgPcjyD7EKRclhIijZ2n678veI/osazWSuSWZD0XHiQwLfAQwb/z3gJUoH
+	 /1GK38MfO0czJvsEiO5l9wap1zO2UIY+yJSGDfOZ67NVww9kgE+eVoE+xaS6trU98b+ed
+	 xzTmHPokFLZF32TNkkeguMsUXqLQOn20ynWc78Sw1CUz/lIgSrhNyMdewn6H6RuDH1iow
+	 MgLpZsJNWO67rqI2Ib9UP6mlWOf1YzduuZqBKBuat8+d1TgfAO1CxLmTsUGxnQPrfbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+fY4xSO;
-	arc=none smtp.remote-ip=74.125.227.202
-Received: from mail-pi2-f10.google.com (mail-pi2-f10.google.com [74.125.227.202])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="KBwo/NMW";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IyeDoyXv;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC441606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC441606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC24606A334
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC24606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+fY4xSO
-Received: by mail-pi2-f10.google.com with SMTP id 41be03b00d2f7-ce116651417so773891a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:59:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KBwo/NMW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IyeDoyXv
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA5nLGK218950
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=; b=KBwo/NMWy1pnQ1fY
+	Ofvf5qwwYWgl6KaV2Tj00MISMepE61xZIFRrxHf0GaJU6nQg2Jg68wjP3C8aYFEx
+	aXhVseGmjnJgmxy3UPXsO/s4ukJMZbr14p2/wPR1Hl7l1B6UjDkJXfYlPYUljNin
+	ZzAQpI27i6tSxZtL/Abp2YMcdNF78yuJmCDJAOOLtRgbmyeKg9ldP7HArIVzZs/b
+	7uoUUoemQLac4mSWG1RYIrcHGUSjB/G1xRGUBF0ZxjLq60AiNdtrb7B4nMmssvn0
+	edSkX8gMuyuXn9dSOEUYGYN7sqGgHyyUHwYkt8RrZ82ZyI9WKhwJDggxEqXRMHi1
+	ubOD2g==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pqk97e-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:58 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce1316d6d59so355064a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:59:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796882396; x=1797487196; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x6sj1Ho/b6dSQvdSHVxanQxv6S2i+6PdrE3rz4hUs7k=;
-        b=C+fY4xSOxYSVewBmb55dWjFgvlVciOgNQei32o6OakV//01DC4RDo3Gq+AuDmhwpj+
-         KoR1PBAvv0Eqga2KwTrVUHA5OGw0Kpln2u+89H2yLy4qtiGTOpALkahoINHFZGt/Hyht
-         PQ4VNqYmZCZ9UaYpmdfCzT8L9iRuN2HCcsOEmMStF+ysJKfBhZvzSJCNwBIMTfXzzC0+
-         Uq+g3WrSCW34Xca5S4791VQ6qGpZAVrgxnDCmSqFJI6/4tonLqInuUIbf+rmbzrpIzoW
-         2IRCEYvcnP/cH0AIoK4xWqrugouOUar/5y38T2SvTnqtgHEP+ccrXxhe+Uz9JoNsdoC8
-         tg8Q==
+        d=oss.qualcomm.com; s=google; t=1796882397; x=1797487197; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=;
+        b=IyeDoyXvUPTd25jpqTTfYTkXZa0ECHHN+/Z4G6+a6WZowH8x0HMYqrPQ5/vw90yClG
+         uOcfgPCfRPoFy+6RRTAzgYMDyf1Riyyb+MqUR2TZXe2IPMFfoV9FhACg9W1a1kbzVP7s
+         sTUhiHrUJ2lDAHmtrIimHN8OPt61/lS7JiZyqlkbeNWrzEs2WWnnfmanY0/uI6VXdZQR
+         FW3ZLRD33nVIkNaBszVLPFA5V31lYW4b/RXa7woDrpSBsjlTTtzc3RdahEKRROjlS6Zl
+         Cx2i8UEdczkgjvcmQQnlc1AteE9i7p30ix4kiSeCJfg6U3Bw0VnM02OGB/dSYWDMtp38
+         6tCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882396; x=1797487196;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x6sj1Ho/b6dSQvdSHVxanQxv6S2i+6PdrE3rz4hUs7k=;
-        b=momDik67umKDchzbgNBDm5HX5g/QOq/HWUm9aVp9STWOTbqXpdJzsbfuuhTXj2n40k
-         l89ICehZlQxD0rr1iWgN0psADGHyUYoK9vIo3hSs2+VOFFb/UNMvtJVncos2v+DOFs4g
-         bSW8Du9IAEIvMqyQtmboxmMV1KmsVLjr3OdBVHtGYw21MggIQpevnn3LmOtXjdCSDyuJ
-         1cSoL/TEmGXVvTRNlZFK5IQuUAoP2dcNXhClbCaBQdEG+EMHDwdN5zbVHCcrX80J/GXA
-         Twa10FP0jQWAaIDqXNTOYUwLX8eTwm/7gProGerg0IlcN3UlB5iCBZEJc/x6uSNjH4Cz
-         Q5HA==
-X-Forwarded-Encrypted: i=1; AL+hErF/OKlWEPQIIjzSgufgvN14B+NU7U+o/nrsS7MvH9wweMpxcjwSzIgrjtLG3i/fzkubEbz+gx5o6uV34Z8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGofKInq6gs5ExGZxyTu58PqYyqZzwtX0uL3bIyKXNqJaBm/grp
-	I62BBLUnIAa6oeyxDgn1ezKcWb9z6aWCbcC2XnHI1V+0IPLxhulob9xx
-X-Gm-Gg: AZFdTZd0cIy+AeAaY0wVxch77XsggR/3ivDG5GpHNaIpAxb3Kp+sAIXSTcvDZWTMx29
-	S+g+P5Htn5SmSVQuEfCOjNZfpwcaMysBQlDPNKJs3m7lnnlLkjR3Kp1q83ZcL8FexJ+db7k0ILM
-	7t3iRaaV96B4OiIRlQshR7OVwChM+WgO8u2tdIX0UOQ9Cp4CmTJOjd+v00ZDLBg0EZLa8fBApO/
-	/RBQh0zkHzbCct/9dfcVkI8RxusmDSVvg8813fYaG+uXPJo3rFrGlzW9sjTe6uIOyuloEgBcz+5
-	9vN5TZ8Xi+9eH0mnLgckbUmZNTjTdl0BSPA7leA5tMwpVhop0J6JBf3B6ke25IAdOoqTbK1YBsb
-	apH+Y0q5eF38BwZY6H/XVTlzvXa/Xc04n7E9uPrav+35C+3b87WvOyXnsJuuojTq1Qk2PLxaugB
-	1jgB3jlHiCEVtuArDiPDz1HgVvYUA8617HhKZGiXI8OmZh24oGy42EudjrW9QfPgd5DuIfwuKrn
-	PCdXydJPxmbLvSTRnFG/LKza38PwFE3kpk1R/Fua81kokplpOFEVuz6ZOXLk6FKeT0YzfdUm6j+
-	UkODKkNiLz9LmJy7tp8pUzp4AxevzBfbHJ9oG6CM7Rkoho/2stloONlx
-X-Received: by 2002:a05:6a00:1d15:b0:8bd:281a:5cb0 with SMTP id d2e1a72fcca58-8e4fb5c23dbmr5399018b3a.6.1796882396099;
+        d=1e100.net; s=20260707; t=1796882397; x=1797487197;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=;
+        b=ODBk0+Tb/S0FlOGPBz+JQ3k8zsEAzPKdB3tYIriyzlerUrXu8O+3Ll8ypSzv72c9FA
+         Tkv/ZBUIFMl6lFXe5ZYeEZ58tzxLvyX6vPcnFV08gNFNOFWoHrb3Wc6NtMeTWaFHxrP2
+         VGrvRTi1Uat2gzLdD7Wk0mITsgxabDO9p9Ak93reQJFKcuAEqDNaN1OYxnEzlat905XI
+         7wiQX0bUjSP4YQYO+2HfP5z7z85xm8AXUoxHYlVacmPPf+XoOwyqBTvSIhHCXDg1HjzA
+         0UYl3xcDS+b8WSZELKf1AFoS8o8xJk8FqXXGHekYnfHregVGaJ00CPJX3/sqHwxyCGKG
+         9qFw==
+X-Forwarded-Encrypted: i=1; AL+hErEetTloUtAxj3mUbwk8Ur/E412EbYxh0xB0b1uCDl/B2W9gYfPcjdf77oO7KPVCj8ligVUpRaMpYcvpdGQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XNxkASlPRcjIOKaW4EnXhhFmPI9nPlACmkPZ0fdvzUSK4POsw
+	k+9C1bR27dJ2nLgiqTEK+b5wyABC6+2g0Mi+6t69vjMKsEn20F0aakwJGEbdMzDMsQi4zlEeOBe
+	4K+Z+9WuJme0p8XBknreETWjrdfBhPYoxEKles1bPzvddmEuFL23eEaN5tEEYCZre0nY=
+X-Gm-Gg: AZFdTZdCe870Y3FZwQupkWpfTwoLVBHDaTiHackobigZmVoLQbZS30lNo9gP5Jbxl+L
+	fJrvXbInBvNupg8b7DSkEtpRr42rkOzUuWk/vwWeo5eWmo7J9Zl/Ay4G+isJlQGcI97boIXNymy
+	VwqRG3lDGO3yOMG1H3LODrcICx6K+mHHxdzBt2NDTQZi3DVuLaN7jlm5dv+UXUd6jUAL2A1gu9J
+	/1/wGeJrhCRgthIHfCQp8DysuKuIiln5nGGsS66Bl3HG682saInuUezbDEfyBtmxM89C5YC7mmj
+	UapEymjpEGzIWGpOrZ10YMDnsv2nlEGd6LZkBceCf/0Ih+ax2N9RwaTN6URIW4Cz8IGcaDk2c9H
+	AjP9SXieqPzZfyEUxuXtIQ39/F4cbwzu6HVlNmycdYW78b/i/DBglRDKF90xrECtE7qcbcfklHW
+	Lj
+X-Received: by 2002:a05:6a21:468a:b0:3e1:282b:b69 with SMTP id adf61e73a8af0-41c5abff982mr5399658637.28.1796882397495;
+        Wed, 09 Dec 2026 21:59:57 -0800 (PST)
+X-Received: by 2002:a05:6a21:468a:b0:3e1:282b:b69 with SMTP id adf61e73a8af0-41c5abff982mr5399641637.28.1796882397017;
+        Wed, 09 Dec 2026 21:59:57 -0800 (PST)
+Received: from [10.239.154.157] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17473f884sm2729362a12.20.2026.12.09.21.59.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
         Wed, 09 Dec 2026 21:59:56 -0800 (PST)
-Received: from lima-ubuntu.hz.ali.com ([47.246.98.222])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc865aeesm3034743b3a.47.2026.12.09.21.59.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:59:55 -0800 (PST)
-From: Qing Wang <wangqing7171@gmail.com>
-To: peterz@infradead.org
-Cc: acme@kernel.org,
-	adrian.hunter@intel.com,
-	alexander.shishkin@linux.intel.com,
-	irogers@google.com,
-	james.clark@linaro.org,
-	jolsa@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	mark.rutland@arm.com,
-	mingo@redhat.com,
-	namhyung@kernel.org,
-	wangqing7171@gmail.com
-Subject: [PATCH v2] perf/core: Preserve parent lost counts in inherited group reads
-Date: Thu, 10 Dec 2026 13:59:44 +0800
-Message-Id: <20261210055944.3521579-1-wangqing7171@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209110404.GD2668564@noisy.programming.kicks-ass.net>
-References: <20261209110404.GD2668564@noisy.programming.kicks-ass.net>
+Message-ID: <13ae34fc-b2a2-4c07-98d3-7392ad2abc76@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 13:59:49 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,52 +116,236 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/4] leds: rgb: leds-qcom-lpg: Fix single-entry LUT
+ leak
+To: Lee Jones <lee@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, Pavel Machek <pavel@kernel.org>,
+        Griffin Kroah-Hartman <griffin@kroah.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Anjelique Melendez <quic_amelende@quicinc.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        David Collins <david.collins@oss.qualcomm.com>,
+        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Pavel Machek <pavel@ucw.cz>, linux-leds@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org,
+        linux-doc@vger.kernel.org
+References: <20261122-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v3-0-f911edd40a31@oss.qualcomm.com>
+ <20261122-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v3-1-f911edd40a31@oss.qualcomm.com>
+ <179568565555.32537.11528409319338694015@kernel.org>
+Content-Language: en-US
+From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+In-Reply-To: <179568565555.32537.11528409319338694015@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=N+68hG9B c=1 sm=1 tr=0 ts=6b1a3fde cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=DytH9zaBnaumnARBFrQA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-GUID: WNaBww4HUd0AucXXaAkR3mtREHhMIBGs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMyBTYWx0ZWRfX4eqTSUDH9Ur+
+ ZKWX+QApYbcASdxWsw/k6LhNDzaHVS7lbLRE68xQ5vgDqaMV1x7Pgnyx67IgMmmN6RmieEdphiw
+ TDkxaisZRupyc8FMPlMljEjjnMnExBU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMyBTYWx0ZWRfX5bD/ZfF901p0
+ kWDhvXMNbnJzS7AOFVFc9dnf/i00hz3W2IyDKKlI88/taS34yAebeMWmCaj3/H3sxVTK4B8DBhw
+ UywZxpn4ZzqsoYHiuoh05W8iY8f5TUIUfbktEQCReInstrHWBNSVri3FHfExgODD73wFQ9ClqPZ
+ RX3acOKTcQ+dEM8ijR7o2d9STalUkwwmmIruOWCJhIYGR23H67/hnhcig313u0W9/Ok2BdOMFs/
+ bj3JG6k6YN3nV9NeUpK3iccoQe/jeqKMF/r+igyLApSKVSMfxtaqWzLnRd/ifLwIG/p3PFanoA+
+ bMWLsE5Q/acsOFG/YWeooQDpMEFTUCS/Xrah+mBok6FK/rLhj+RG4ySgkfCAtVu7Ggu7D1hccgt
+ GxcYPRj7IOUPADFuAV0towWPwPtSDhZsCNRF1hdxQ0D8yD3BBplPk52I22+2EqTOVHHGpJk9LOE
+ PP9ZkpVz1BDV1gvoWjQ==
+X-Proofpoint-ORIG-GUID: WNaBww4HUd0AucXXaAkR3mtREHhMIBGs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0
+ spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100023
 
-perf_read_group() first reads the parent group's lost counts, then
-reads the inherited child group's lost counts to the same slots in
-the read buffer, overwriting the parent group's values.
 
-__perf_output_begin() only increments the parent lost_samples count,
-and all the child lost_samples count should be 0. So fix it by the
-easier code '+='.
 
-Selftest result, by ARM64 qemu(task-clock event):
+On 12/1/2026 10:23 PM, Lee Jones wrote:
+> On Sun, 22 Nov 2026, Fenglin Wu wrote:
+> 
+>> The LUT resource cleanup path currently treats identical high and
+>> low indices as an unallocated range and skips clearing the bitmap
+>> allocation. However, with a 2-step palindrome pattern, the high
+>> and low indices are identical, which can leak the LUT resource
+>> because the bitmap allocation remains uncleared.
+>>
+>> Resolve this by tracking whether each channel uses a LUT separately
+>> from the index range. Mark every channel using the shared allocation,
+>> release the bitmap allocation once through the first channel, and clear
+>> the LUT state for all channels during cleanup.
+>>
+>> Also, avoid ping-pong compression for two-step patterns to prevent
+>> programming an unsafe single-entry LUT range.
+>>
+>> Fixes: 24e2d05d1b689 ("leds: Add driver for Qualcomm LPG")
+>> Closes: https://lore.kernel.org/linux-leds/7e474cdf-fcb2-468d-844d-f8afb5976d16@oss.qualcomm.com/
+>> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+>> ---
+>>  drivers/leds/rgb/leds-qcom-lpg.c | 30 +++++++++++++++++++-----------
+>>  1 file changed, 19 insertions(+), 11 deletions(-)
+>>
+>> diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
+>> index 24ffe079f221..5a63f3bc5dcf 100644
+>> --- a/drivers/leds/rgb/leds-qcom-lpg.c
+>> +++ b/drivers/leds/rgb/leds-qcom-lpg.c
+>> @@ -111,6 +111,7 @@ struct lpg_data;
+>>   * @ramp_hi_pause_ms: pause (in milliseconds) after iterating over pattern
+>>   * @pattern_lo_idx: start index of associated pattern
+>>   * @pattern_hi_idx: last index of associated pattern
+>> + * @has_lut: channel uses the associated LUT allocation
+>>   */
+>>  struct lpg_channel {
+>>  	struct lpg *lpg;
+>> @@ -147,6 +148,7 @@ struct lpg_channel {
+>>
+>>  	unsigned int pattern_lo_idx;
+>>  	unsigned int pattern_hi_idx;
+>> +	bool has_lut;
+>>  };
+>>
+>>  /**
+>> @@ -393,15 +395,19 @@ static int lpg_lut_store(struct lpg *lpg, struct led_pattern *pattern,
+>>  	return 0;
+>>  }
+>>
+>> -static void lpg_lut_free(struct lpg *lpg, unsigned int lo_idx, unsigned int hi_idx)
+>> +static void lpg_lut_free(struct lpg_channel *chan)
+>>  {
+>> +	struct lpg *lpg = chan->lpg;
+>>  	int len;
+>>
+>> -	len = hi_idx - lo_idx + 1;
+>> -	if (len == 1)
+>> -		return;
+>> +	if (chan->has_lut) {
+>> +		len = chan->pattern_hi_idx - chan->pattern_lo_idx + 1;
+>> +		bitmap_clear(lpg->lut_bitmap, chan->pattern_lo_idx, len);
+>> +	}
+>>
+>> -	bitmap_clear(lpg->lut_bitmap, lo_idx, len);
+>> +	chan->pattern_lo_idx = 0;
+>> +	chan->pattern_hi_idx = 0;
+>> +	chan->has_lut = false;
+>>  }
+>>
+>>  static int lpg_lut_sync(struct lpg *lpg, unsigned int mask)
+>> @@ -624,7 +630,7 @@ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+>>  	unsigned int hi_pause, lo_pause;
+>>  	struct lpg *lpg = chan->lpg;
+>>
+>> -	if (!chan->ramp_enabled || chan->pattern_lo_idx == chan->pattern_hi_idx)
+>> +	if (!chan->ramp_enabled || !chan->has_lut)
+>>  		return;
+>>
+>>  	hi_pause = DIV_ROUND_UP(chan->ramp_hi_pause_ms, chan->ramp_tick_ms);
+>> @@ -668,7 +674,7 @@ static void lpg_apply_lut_control(struct lpg_channel *chan)
+>>  	unsigned int hi_idx = chan->pattern_hi_idx;
+>>  	u16 step = chan->ramp_tick_ms;
+>>
+>> -	if (!chan->ramp_enabled || chan->pattern_lo_idx == chan->pattern_hi_idx)
+>> +	if (!chan->ramp_enabled || !chan->has_lut)
+>>  		return;
+>>
+>>  	hi_pause = DIV_ROUND_UP(chan->ramp_hi_pause_ms, step);
+>> @@ -709,7 +715,7 @@ static void lpg_apply_control(struct lpg_channel *chan)
+>>  	if (chan->enabled)
+>>  		ctrl |= LPG_ENABLE_CONTROL_OUTPUT;
+>>
+>> -	if (chan->pattern_lo_idx != chan->pattern_hi_idx)
+>> +	if (chan->has_lut)
+>>  		ctrl |= LPG_ENABLE_CONTROL_RAMP_GEN;
+>>  	else
+>>  		ctrl |= LPG_ENABLE_CONTROL_SRC_PWM;
+>> @@ -818,7 +824,7 @@ static void lpg_brightness_set(struct lpg_led *led, struct led_classdev *cdev,
+>>  		if (brightness == LED_OFF) {
+>>  			chan->enabled = false;
+>>  			chan->ramp_enabled = false;
+>> -		} else if (chan->pattern_lo_idx != chan->pattern_hi_idx) {
+>> +		} else if (chan->has_lut) {
+>>  			lpg_calc_freq(chan, NSEC_PER_MSEC);
+>>  			lpg_sdam_configure_triggers(chan, 1);
+>>
+>> @@ -1043,7 +1049,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
+>>  	 */
+>>
+>>  	/* Detect palindromes and use "ping pong" to reduce LUT usage */
+>> -	if (lpg->lut_base) {
+>> +	if (lpg->lut_base && len > 2) {
+> 
+> A concern from AI:
+> 
+> Wait, if we are only detecting palindromes when 'len > 2', then 'ping_pong'
+> remains initialized to 'true' for 2-step patterns when 'lpg->lut_base' is set,
+> which still compresses 'actual_len' to 1 right below.  Also, once 2-step
+> patterns are never compressed to a single LUT entry, is it ever possible for a
+> valid pattern to have 'pattern_lo_idx == pattern_hi_idx', or is the whole
+> 'has_lut' addition in this patch unnecessary?
+> 
 
-Version     before-fork forked  child-exit
-Base        495         0       495
-`+=`        496         496     496
+I see. It seems like the only fix needed here is adding the "len > 2"
+check when detecting palindromes.
 
-Fixes: 119a784c8127 ("perf/core: Add a new read format to get a number of lost samples")
-Suggestions-by: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Qing Wang <wangqing7171@gmail.com>
----
-v2: Use '+=' to preserve the parent lost counts in inherited group reads.
+The change aims to fix the issue where a 2-step palindrome pattern would
+be compressed to "len" to 1, causing "pattern_hi_idx" to equal
+"pattern_lo_idx" and resulting in LUT leakage. However, the code snippet
+and comment (pasted below) indicate that compressing a pattern to "len"
+1 shouldn't be allowed.
 
- kernel/events/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+        /*
+         * Specifying a pattern of length 1 causes the hardware to iterate
+         * through the entire LUT, so prohibit this.
+         */
+        if (len < 2)
+                return -EINVAL;
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index e870f12c3ad8..ef35cdb7548d 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -6173,14 +6173,14 @@ static int __perf_read_group_add(struct perf_event *leader,
- 	if (read_format & PERF_FORMAT_ID)
- 		values[n++] = primary_event_id(leader);
- 	if (read_format & PERF_FORMAT_LOST)
--		values[n++] = atomic64_read(&leader->lost_samples);
-+		values[n++] += atomic64_read(&leader->lost_samples);
- 
- 	for_each_sibling_event(sub, leader) {
- 		values[n++] += perf_event_count(sub, false);
- 		if (read_format & PERF_FORMAT_ID)
- 			values[n++] = primary_event_id(sub);
- 		if (read_format & PERF_FORMAT_LOST)
--			values[n++] = atomic64_read(&sub->lost_samples);
-+			values[n++] += atomic64_read(&sub->lost_samples);
- 	}
- 
- unlock:
--- 
-2.34.1
+I will drop the change but just add a minor fix to add this "len > 2" here.
+
+>>  		for (i = 0; i < len / 2; i++) {
+>>  			brightness_a = pattern[i].brightness;
+>>  			brightness_b = pattern[len - i - 1].brightness;
+>> @@ -1118,6 +1124,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
+>>
+>>  		chan->pattern_lo_idx = lo_idx;
+>>  		chan->pattern_hi_idx = hi_idx;
+>> +		chan->has_lut = true;
+>>  	}
+>>
+>>  out_unlock:
+>> @@ -1176,7 +1183,7 @@ static int lpg_pattern_clear(struct lpg_led *led)
+>>  	mutex_lock(&lpg->lock);
+>>
+>>  	chan = led->channels[0];
+>> -	lpg_lut_free(lpg, chan->pattern_lo_idx, chan->pattern_hi_idx);
+>> +	lpg_lut_free(chan);
+>>
+>>  	for (i = 0; i < led->num_channels; i++) {
+>>  		chan = led->channels[i];
+>> @@ -1184,6 +1191,7 @@ static int lpg_pattern_clear(struct lpg_led *led)
+>>  		lpg_clear_pbs_trigger(chan->lpg, chan->lut_mask);
+>>  		chan->pattern_lo_idx = 0;
+>>  		chan->pattern_hi_idx = 0;
+>> +		chan->has_lut = false;
+>>  	}
+>>
+>>  	mutex_unlock(&lpg->lock);
+>>
+>> -- 
+>> 2.43.0
+>>
+>>
+> 
 
