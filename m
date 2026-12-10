@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893165;
-	b=nOpL5T1KWYSHdt4RdyUkHskumP61H4LoTluv2woaYSUX6fxG7cfda8EactVE40KaqzcU
-	 Q6XfSjpy5BPuLEI0gwhRTzUA0VU2k6QMMhPbt7OupaBXvoTRfj/gySX5AeGot1M8SOO+q
-	 QifZiwUG8v5bfX2JiylSE95sUzMMPXOPvZi01S3+U7Nf298DhQGE5xbJodMPGObFJH2sa
-	 tv/+cuXi/6oocugd7qR34darwHDAa8zl1PMy+acLKs3qMVWPfwDq2VUVpj3e12MD9nP5d
-	 IlSMtH8HbzLJQuWKKe/ZB3qfBGvLn+Qaet6XDFjT0D2bwGZ0wpWMeTJmtV7V9CKehlw==
+	t=1796893172;
+	b=1P4wqo1qnqNnlcVz6kh9klBupPKea5SHlgX6T7jSNxYNoypC09rrNqepZFJFPdqSdtQH
+	 V0k+Xi9waOV88L4V9/pw0y5IUZgxB0hVNpTCezyWhoVG036NUypZCfrBROm+KZjlmG1C6
+	 SQKsC2QmsrV4ryneAKil63TPCemQevrTwNV75EkSX+TsiMgBi3wXzuPeyovDWoOSkptGf
+	 PMhLH4Ru3Oty/NYcSm8z5aQRfE7H80bI9Qtawle0XrOgkSBIuWVJMcaT7ZErxpSdQa9K6
+	 0YNA633Qwxc3C3UkAu6jDvZqRU+lCB4fbGfavnFHTrkOQYYpggicL+ned99C9J7qQ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893165;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fCR9nNIbfj5QHM8VUZ891eM8JRRECJeTAcD4G6Mp4cs=;
-	b=nbLDLMjsLv6l/n4ysaqrp4QLpeDVozEQzGGNy6alAd7TWOmpavLjCaYUjk9RnVM+D/bB
-	 glU0EdGpPBDYFG7TlYOpmaqz4/irn+24JI/ZluX/pIITNbyL0FGYySjXpAEbUNXtAyAF3
-	 Ghlt8Mxhp5NvHQmHGS+FK9ikLSiQV6V22mVnQ3GwjAv9Cwfs1MxXop1R95PWWP5TN7/uY
-	 hN3F9jWePPl3L60l2jqeYIRV6ujAsI2StkBfrv5Mc7IUFXpBWjWuPKRi7VeyBdMSwznM7
-	 eRagUeOelwr/fmzsoxdaR3YzWHfQ0cGXoFaxJ9cBJE9UvY/TWFBnNY/XT44uZqT70Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893172;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
+	b=18KsFy30KTQLnIzTIMLp0grE4EG1mmG1LxGGR1BbqJy5B5tLvchd0gYs2VaqBlSzyzHE
+	 VN09UFfngxqhp/waYZeFKsbSB9aQ/gD1SmxruqJF68i/T3r3Epb8WV9RtPOXTBWQINfiI
+	 yBhnjXSht6lB6p4sGRlGS5NH5nIUCV6MvoKs5NS94Ka+eUWrH7l5Z8zpctMxi6L7RkrGB
+	 cg8JSwornQuK4KrLqeHcuc784UdLbMixaG5hQCD8Iio8mr3h+8YqmuKCryNd0L5GD7q+f
+	 tGxsPs035QdIBLy+4J1DDIZEWOd4Ed05GrqadXcetXuMH2OK5XDODhUIRmtcR9+SKAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.73
-Received: from out28-73.mail.aliyun.com (out28-73.mail.aliyun.com [115.124.28.73])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D173E606A335;
-	Thu, 10 Dec 2026 08:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D173E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1338699|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14797684950474359459|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kKe1TB._1796893154;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kKe1TB._1796893154 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 16:59:15 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	daniel@dragonzap.com,
-	wangxiaolei01@kaihong.com,
-	andrea.porta@suse.com,
-	iivanov@suse.de,
-	phil@raspberrypi.com
-Cc: linux-gpio@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-Date: Thu, 10 Dec 2026 08:59:05 +0000
-Message-Id: <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
-References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F89606A6A7;
+	Thu, 10 Dec 2026 08:59:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0F89606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OomdykWp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=M599vIPe
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5D5A31F750;
+	Thu, 10 Dec 2026 08:59:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796893169; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
+	b=OomdykWpGem9qgrPwH4SYO9ZUfVhRYq7QZ/VIhcZv86fVn1fJdPQ2fm54FlW0gKFldpQUt
+	G4sy7DwfhrlsLCcUf9X3HDbqx88Gap2xIOtOglNW5faBCCnBJlanBOZWJGsTsrRKwu9DCs
+	RXWacjdkmhLsyDy09vBOlRFUNcZXL3E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796893169;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
+	b=M599vIPe7/nauWfHcxpy+XQ84StdVxGFKCxkxNal5Ub2zsXDkJAi/ls7jWzU6rWoh9eVNw
+	8j047kN2eeRnMlBw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=OomdykWp;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=M599vIPe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796893169; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
+	b=OomdykWpGem9qgrPwH4SYO9ZUfVhRYq7QZ/VIhcZv86fVn1fJdPQ2fm54FlW0gKFldpQUt
+	G4sy7DwfhrlsLCcUf9X3HDbqx88Gap2xIOtOglNW5faBCCnBJlanBOZWJGsTsrRKwu9DCs
+	RXWacjdkmhLsyDy09vBOlRFUNcZXL3E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796893169;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=67FGSJv5jc5zSNWM4DHioDGlU3XgsHcv7DKlvxP2Oik=;
+	b=M599vIPe7/nauWfHcxpy+XQ84StdVxGFKCxkxNal5Ub2zsXDkJAi/ls7jWzU6rWoh9eVNw
+	8j047kN2eeRnMlBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 09D3A132DD;
+	Thu, 10 Dec 2026 08:59:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id xgfRNPBpGmvgBQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:59:29 +0000
+Date: Thu, 10 Dec 2026 09:59:28 +0100
+Message-ID: <87se058qa7.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Shih-Yuan Lee <fourdollars@debian.org>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Andrea Righi <arighi@nvidia.com>,
+	linux-sound@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] ALSA: hda: Fix unbind PM/jack teardown ordering and skip blocked jacks on poll
+In-Reply-To: <20261209143431.19529-2-fourdollars@debian.org>
+References: <20261209143431.19529-1-fourdollars@debian.org>
+	<20261209143431.19529-2-fourdollars@debian.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,68 +115,83 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: 5D5A31F750
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_TLS_ALL(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Score: -12.51
 
-The rp1 driver open-codes a dt_free_map callback that frees the config
-arrays of pinctrl maps and the map array itself.  This duplicates
-pinctrl_utils_free_map(), which the pinctrl core already provides for
-exactly this purpose.
+On Wed, 09 Dec 2026 15:34:29 +0100,
+Shih-Yuan Lee wrote:
+> 
+> Fix three core HD-audio codec teardown and jack-polling races:
+> 
+> 1. In hda_codec_driver_remove(), driver->ops->remove() currently runs
+>    before snd_hda_codec_cleanup_for_unbind() calls pm_runtime_disable().
+>    Because __device_release_driver() drops its runtime PM reference before
+>    invoking device_remove(), pm_wq can run hda_codec_runtime_suspend() ->
+>    driver->ops->suspend() concurrently with or after ->remove() frees
+>    codec->spec, causing a use-after-free.  Pin runtime PM active with
+>    pm_runtime_get_sync() across ->remove() and
+>    snd_hda_codec_cleanup_for_unbind() (canceling jackpoll_work again in
+>    case resuming re-armed it), then drop the reference with
+>    pm_runtime_put_noidle() once runtime PM is disabled.
 
-The local copy only handles CONFIGS_PIN maps.  Because the driver can
-delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
-maps may also be produced, and their config arrays would be leaked by
-the open-coded version.  The core helper handles both types, so using
-it removes the duplicate code and closes that leak at the same time.
+This is OK, but if we do, the coverage of the runtime PM could be
+widen.
 
-Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
----
- drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+> 2. In hda_codec_driver_remove(), snd_hda_jack_tbl_disconnect() runs before
+>    driver->ops->remove(), unregistering jack->input_dev while codec-private
+>    delayed jack detection work (canceled in ->remove()) may still call
+>    snd_jack_report().  Move snd_hda_jack_tbl_disconnect() after
+>    driver->ops->remove().
 
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index 1cc037e38eb4..c37a8eed2c4a 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
- 		   irq, irq_type_names[pin->irq_type]);
- }
- 
--static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
--				 struct pinctrl_map *maps, unsigned int num_maps)
--{
--	int i;
--
--	for (i = 0; i < num_maps; i++)
--		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
--			kfree(maps[i].data.configs.configs);
--
--	kfree(maps);
--}
--
- static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
- 				    struct device_node *np, u32 pin, u32 fnum,
- 				    struct pinctrl_map *maps,
-@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	return 0;
- 
- out:
--	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
-+	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
- 	return err;
- }
- 
-@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
- 	.get_group_pins = rp1_pctl_get_group_pins,
- 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
- 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
--	.dt_free_map = rp1_pctl_dt_free_map,
-+	.dt_free_map = pinctrl_utils_free_map,
- };
- 
- static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
--- 
-2.34.1
+This looks like a wrong fix.  Conceptually, disconnecting before the
+remove is the right procedure.  The problem is rather the core jack
+layer calls input_unregister_device() that also releases the
+resources.
 
+I guess this should be changed in the core side.  e.g. take the
+refcount before calling input_unregister_device(), then
+input_put_device() at the device free callback for the jack.
+
+> 3. In snd_hda_jack_set_dirty_all() and snd_hda_jack_poll_all(), skip jack
+>    entries with block_report set so software-managed or transitional jacks
+>    are not overwritten with hardware pin sense during jackpoll_ms ticks or
+>    resume.
+
+This has nothing to do with the above two?  Better split.
+Overall, there is no reason to mix all those in a single patch at all.
+
+
+thanks,
+
+Takashi
