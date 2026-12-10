@@ -1,56 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900123;
-	b=M6qJgzQB8jHh8oxr6S5jGQVpeiKuRHgdp5mNiKUCQ6mDzRaMG04yrZGbixlVj49Vrd4j
-	 bqsdqzODlWGK+TCaCOT8lkNx7IT4Xg9dnDmzimwdYOd0tTqbxy8dh82WR9YzMsw5/Ac1h
-	 QifHHFP3PVw8d1gBH68s6sdSAIoePmsXlmKZe0l81ty2Th8NfUXFbZ0YAFBug5dN++eom
-	 yT+5e6zf93MZtBM2ZbrR2GoaS4Rhu24F1H2FxLO0DoNQALm8QwKfiktE0DhVFY2FFIkiO
-	 4nngBq9RFYkELTeYRqK/k7nF0TlUGDl1x8MKPLAtNMa9gm+UsmOeC7swkU//iMx3shA==
+	t=1796900124;
+	b=RriDdtJTpH9aB4+pvxfmho48Hr8cf/wlWcTY8ms6/h5+aXIJ82m1sR5ePqPKCNbPTnG0
+	 9hQJm0T51NBjKFUoMPupcotp3sxX59hfnPDr3D/LZF2nTLaeBsTmQIyenqfHcSi51e9Xb
+	 rtwGNF8cGQCptg3fT8HxZHIuP4B8n0sDtYB9rj0xFTMlSil4nf84rDIkOG0khR6szoYR0
+	 vbnRXNQO8nBMuzOQCYGcdHuRmhsb0KFuXLC7nBUozux7lM5XhsNgjCWS2B/pgxk7CYWIB
+	 NrQOKETnpeevYfo3ztKwADTagJf4M0uybCzD8nHdVOYKufZkS78MpvHAFHte9PiKJeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900123;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=75orfEGDriQiR8cjlALgqTCII1MWkSelGtF09NtmFgU=;
-	b=cFgC3Wkbl6zZcKWh5dlajCLbquYNOooVwVuymhCJ366m0QNeSvKFIFb4aq/l3M7hl3eL
-	 ZpIM3YDn+1z5I30DOXZUtNELAiJ+EliBvQASsR4C+mh7775qnpoadrZPed4aEgL82oV12
-	 DMzFibHb95OPO4FXXfvG9VRqxolOr/GJ/wDEOPhH7GOhyBchcd5w9yE90j3NsvlkARnGg
-	 NdI+/sv3JxEaqATnZLZnve9hVVkv4MfEW9kBqtvLFmvcqS6MouAM5eTAZLXuxsjPF8nP8
-	 CJvO6fveHNsGmP/r2GviV194pPXWk7146oZ7wBUF989qkkIhua8lEraGpsGcB+c7+xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900124;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pmm0so2ejWWU2o3kQniSaSrmTzg5kaALUKaBKl+EpnM=;
+	b=3k9YVyLPhPvf3JhFGnFvXZm84Z0a2X5x8h7i1IlGvnkvR/tzNkbd5/I5cvABjDKILkbk
+	 Oge8F2Y8X4H5v9vDnVbmfNGLyajhSVmdvcMvQ1FofwT3SD2PhZ2jO/VTq6xG12/L6BRiK
+	 dsYQuPF5ip19C72QN/omDkj3HO+oLUw0prqEZAiDVblX7PjtFlA0tes2AAqLBqAcpoDWv
+	 u6ImIIEVB1A59qesft5Sm15oWThmMzHb2Js0I8cEeV1rn3AEcsPJwtVuVfg5/Z8idW2oe
+	 fb2niZsqWdH7cQKVifkMIreeTE22AJl9UZvMMidYOhFVho2+35u+RhScoIc8J57cWnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdYgu0gZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QhG2JQWQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AuwbnQth;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11FA606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:55:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E87E606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E87E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdYgu0gZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D951F0092B;
-	Thu, 10 Dec 2026 10:55:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796900122;
-	bh=75orfEGDriQiR8cjlALgqTCII1MWkSelGtF09NtmFgU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cdYgu0gZsgLZCNHR5CBmdgkIWC7o98UlbftRyNd0uOsM0wX1X3YT3NZH9UIj7+Or6
-	 Zexb0W6ON1oZ9evb4gnfGkuk3ZISe97ozdnDqj2LTKKF22rZ2j/EvjAERJ50xV5mAh
-	 pgHwlHvoJnPOrhCltZMjR7ZjhxhpFuz4l44dKnd7cxOvx7j7vZhT/dgp8rIMBK8nAt
-	 qKEu/DPdLrrC7m5scUlBo/KfbRUNDactpeK70V9s/oJZjO40FiBoErHeYZ9IMYNIWE
-	 piUELwzPdCVhReL6Po/HrzalEKNc1xpAzpJR7My8KFgqTFZX5GBY+1l4ai+QvwlYPZ
-	 zZg7P1YgR6E7g==
-Date: Thu, 10 Dec 2026 11:55:19 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: =?utf-8?B?TcOgeGlt?= Pedraza Padilla <maximpedraza@gmail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v3 1/2] drm/tilcdc: Implement state readout support
-Message-ID: <axqCDfE2jGimTRKV@houat>
-References: <20261201092651.240295-1-maximpedraza@gmail.com>
- <20261201092651.240295-2-maximpedraza@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QhG2JQWQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AuwbnQth
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAK1192669097
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:55:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=pmm0so2ejWWU2o3kQniSaSrm
+	Tzg5kaALUKaBKl+EpnM=; b=QhG2JQWQRusUFFK5LoSLQhNF1zZ1eU5ryH7xm4t6
+	oIFc5Kfmf+oontxa/A/yLMm9M64IiW5BHRIgHVdo6q7+xCYgiTarPemDwgKoLlq6
+	4vuJQ5IqhJRxiHnyY35oJ8Qr92C6Mn+5IHtfXFdhqi4cmWZqK8LBJxvn7xj4xv/W
+	QjoNP5mc5KGBGhbrXlHkjsQQcR7VZV0qxw0zcpaLJLxVZ9aflEc6iWmG5I+Unw87
+	r6YMOUU7VD+CrXW34PWwoLVon5yQKctrhHJIquRHBrFo2G9AAF3k59LPXNuydehB
+	U8lqEQooCLAEzt9LdqcT9X3Topz3W031/+9jNFr66UmDyA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s03p0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:55:23 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d32f54d21so9789731cf.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:55:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796900122; x=1797504922; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pmm0so2ejWWU2o3kQniSaSrmTzg5kaALUKaBKl+EpnM=;
+        b=AuwbnQthdlI1TQStnUkwOTFpaaGjn2f8LJi51lOedvYXFPBXSeJqafj5T30gWo9fYR
+         fWPwkOXQhzOTebyYnG+hxSJ6CYu/Rry68SFkjghgzDpmo7U9152QY/sIeMANveic5SAJ
+         WhcBIK7TJJX9u2BM4PMtYg/y+3fvv7wmVMiJoTaaJLK4XCz9hgARf2mgWDJSavjVbTZy
+         sNcM9CRBwCMHHhf397Xu3Iw4swYNnTzz0pQhdIHgdWouv92a0j2ScAPgLuAUAC2+Dp5r
+         th3ThU3gPLC1iL45ra5tKn7QT3AlqgpOzeBwVLPA9PII3+oJIugkAzSxBboABNCZtuAI
+         VLLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796900122; x=1797504922;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pmm0so2ejWWU2o3kQniSaSrmTzg5kaALUKaBKl+EpnM=;
+        b=GWHCl9j3kZmM0Tt7GTa+m1qRGHTJduy3zhq9dl7dv9erVPV4yItVIB8rFLgQ0ET9Of
+         icC75pfqH1SUlQ95lMO/QLzNkI4hVBTr+i+ByzsfbUBoGjp/5+jHX2Jz06GO+aLBVmR+
+         Ah9x3yh1qkYpncwf32c+6qmLjzP0hQFTmeVEC4Lr8jnRLPRYlmgxq9QoyhP1ezI/u2Iu
+         Zh4dyLtv6xkRgoWN41i6c83sqjkK8AaCyiF/MvfqmmMYna2VZ6C/hPubxjePVULtPIez
+         J2q2CO8gqcPWxYxCcdIDYngfk1lLZgfYAwxnUmWoG8IPmFPzB9I25bNrL4nU4cIVxruL
+         3EIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBJohyO5LZBTQlHT3VhCTtrTLm8+GVFTrGqHi+qP2R/LCCV2pX3vhrMGu0xXXSlqDBlFUJB7kYfbNKvmE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tZzxRKhVi+FCa+IIRK+08eXzjvcIcISz0Kc//AR1m8y+TPxbK
+	vZ14aHCsXgyFHMhbBXrCrDTCepxgKvmAeVVjanFJmwuxokyvWAsaPi11sj+tZtU0pEu1pqjki37
+	KQDwQOSnS5Y7wucgNmbDe51sl7CFJe7NgPCqHEcf9Glu1J7zgMZTfniZ/WAM8Zh3BP+k=
+X-Gm-Gg: AZFdTZe9olwt53zpZfyC8bQlN3epft6fgvMdJ0JbX7IZMzEYIGnFTUOqiJTrjb5nC1W
+	skK395uAEBhJHm0uaJV3FnO8BwOhEE0vyqBkHj4yimsOHyZo8n+Ash3eWMlTxBi0gIBuwawI6DG
+	IKPO6ho4y5u+rPIghxeahJLXiVbUb1aLPmCcM03bhr2281WG3hfLhzkWyQHrINBWuj/KTs88sQf
+	orRtDA+PznqX4ulj2PhSYqi7AUdmbVvHqgyBMD2MqWWSfGNHwEXoGGDER1ZifPyBYdOkFZg/KPs
+	Ka1ufPdE+H1I7ePsjle89stevmxYvR0SkNWu+ZynmE9JcpJqh5HGFt1pp+sAF+PD/7Gn4V6kFd/
+	glRgXf+NjCMGCc7068+nW9l5ANnYXowAi6GNx76xsC7EbWHjZrsYC7UZc529DeUY=
+X-Received: by 2002:a05:622a:301:b0:55b:f621:e7ce with SMTP id d75a77b69052e-55e7da3b915mr81779041cf.25.1796900122204;
+        Thu, 10 Dec 2026 02:55:22 -0800 (PST)
+X-Received: by 2002:a05:622a:301:b0:55b:f621:e7ce with SMTP id d75a77b69052e-55e7da3b915mr81778871cf.25.1796900121672;
+        Thu, 10 Dec 2026 02:55:21 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19de62e7sm49977035e9.1.2026.12.10.02.55.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:55:20 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:55:19 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Tobias Heider <tobias.heider@canonical.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/5] arm64: dts: qcom: Add Kalambo LCD variant of the HP
+ EliteBook X G2q 14 AI
+Message-ID: <7kldoyeygflkwu2vefzam4kufiae2gle7ecrz6edpuk3hw5vgb@z7s2mm2gttrd>
+References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+ <20261130-hp-elitebook-split-v1-5-6b44d2dde1a8@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,394 +124,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="c2utnujvfyh5oovu"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201092651.240295-2-maximpedraza@gmail.com>
+In-Reply-To: <20261130-hp-elitebook-split-v1-5-6b44d2dde1a8@canonical.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX6G1UrxypJifg
+ WYOpcyN2g0lrt+0LT9gfIFQJAOHCyX7IXx0ktdI2NxcV2qh3uWCqcuX4l2R1NZK6DWSkbkPLrxO
+ 3lB6FFooAgoJvvGsAipao9XfQ01W+9KCREmtzMc0SS7nSeZVLDkYDM2TrKtnKJ9Kfvqfm8cH4Nf
+ 2BXPgtxj5/Ift3v4OBvek19C+KpgjVQPlVhKEaqH/o24VAdsJv1CfFF02wx6c7dca4MEQjtbjla
+ nTyTXWjMXoJhFSoMmWyg2fvTRBSV1DycI18jS0V/KaA/AsnTkrB543EBS8tp2aTAJMy9m/lZCT0
+ nnipI/55JjIOxEY6HCwak+CDZ+gqz+ZBzcy4D5NilYY4pvVEOhXbW4edw+dVWcDXb/jd9d1i/3S
+ ki5KaOYD9/h427cMdA0ALUYcWkyLVbaRqRwEq8T/jOaAv92+4ik/Tjgru+RcxxMAUUPYwwGd8vZ
+ GSq23qe4zELDZD6C3ag==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfXzu77VAYqe0qe
+ RZk9MBGbhAvcpbDM+7UXgF+ccAg2pmNVYsOcfCi5sIhAviLc/7CjLNSlJXfo+5QDosB4y65Q82Y
+ 10sPLl6wT/HrsBqMG4YK5zvOvMt+KzI=
+X-Proofpoint-ORIG-GUID: h6i-QCeIjkgXbcXpTHShfQmMkbQKAlSs
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1a851b cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=DfNHnWVPAAAA:8 a=EUspDBNiAAAA:8 a=R-frHqJ3Gu4wm2PUEFQA:9 a=CjuIK1q_8ugA:10
+ a=a_PwQJl-kcHnX1M80qC6:22 a=rjTVMONInIDnV1a_A2c_:22
+X-Proofpoint-GUID: h6i-QCeIjkgXbcXpTHShfQmMkbQKAlSs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100043
 
+On 26-11-30 19:19:14, Tobias Heider wrote:
+> The HP EliteBook X G2q 14 AI is also available with a Kalambo
+> (X2P42100) SoC and an LCD panel. Add a new device tree variant
+> reusing the shared x2-hp-elitebook-x-g2q.dtsi.
+> This model ships with a 1920x1200 eDP LCD (AUO 0x9db9).
+> 
+> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
 
---c2utnujvfyh5oovu
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RFC PATCH v3 1/2] drm/tilcdc: Implement state readout support
-MIME-Version: 1.0
-
-On Tue, Dec 01, 2026 at 10:26:50AM +0100, M=E0xim Pedraza Padilla wrote:
-> Reconstruct the display mode from the LCDC raster registers and read out
-> the primary plane, to build the initial KMS state from what the bootloader
-> left scanning out instead of resetting the controller. A splash drawn
-> before Linux takes over stays on screen, and the first commit replaces it,
-> with no modeset if it keeps the mode.
->=20
-> Some of the state needs interpreting:
-> - The pixel clock is the functional clock rate divided by the LCDC
->   divider. Since the clock tree rarely gives the exact rate a mode asks
->   for, it is matched against the standard refresh rates with
->   drm_atomic_helper_sro_find_refresh_from_clk(), and the mode gets the
->   pixel clock of the matching one. If none matches, nothing is adopted.
-> - The registers only encode the pixel size, not the channel order. The
->   order that displays correctly depends on the panel wiring, described by
->   blue-and-red-wiring, which already selects the formats the driver
->   exposes: the adopted framebuffer gets the one with that pixel size.
-> - tilcdc_crtc_mode_fixup() flips the HSYNC polarity of the adjusted mode,
->   and the readout undoes it. A mode with DRM_MODE_FLAG_PHSYNC and one with
->   no HSYNC flag program the same registers, so the latter is reported.
->=20
-> The adopted framebuffer is backed by a GEM object created with
-> drm_atomic_helper_sro_create_gem_dma_object() from the DMA address the
-> bootloader programmed, so that it can be scanned out again after the CRTC
-> is disabled and re-enabled.
->=20
-> If the raster isn't running there's nothing to adopt, and the CRTC and the
-> plane are read out as disabled.
->=20
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: M=E0xim Pedraza Padilla <maximpedraza@gmail.com>
-> ---
->  drivers/gpu/drm/tilcdc/tilcdc_crtc.c    | 182 ++++++++++++++++++++++++
->  drivers/gpu/drm/tilcdc/tilcdc_drv.c     |  12 ++
->  drivers/gpu/drm/tilcdc/tilcdc_encoder.c |  29 +++-
->  drivers/gpu/drm/tilcdc/tilcdc_plane.c   | 133 +++++++++++++++++
->  4 files changed, 353 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c b/drivers/gpu/drm/tilcd=
-c/tilcdc_crtc.c
-> index f619b7a6e70d..1647b8af7dbb 100644
-> --- a/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
-> +++ b/drivers/gpu/drm/tilcdc/tilcdc_crtc.c
-> @@ -4,6 +4,7 @@
->   * Author: Rob Clark <robdclark@gmail.com>
->   */
-> =20
-> +#include <linux/clk.h>
->  #include <linux/delay.h>
->  #include <linux/dma-mapping.h>
->  #include <linux/of_graph.h>
-> @@ -11,6 +12,8 @@
-> =20
->  #include <drm/drm_atomic.h>
->  #include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_atomic_state_readout_helper.h>
-> +#include <drm/drm_atomic_uapi.h>
->  #include <drm/drm_crtc.h>
->  #include <drm/drm_fb_dma_helper.h>
->  #include <drm/drm_fourcc.h>
-> @@ -711,10 +714,189 @@ static void tilcdc_crtc_hw_reset(struct drm_crtc *=
-crtc)
->  	pm_runtime_put_sync(dev->dev);
->  }
-> =20
-> +/*
-> + * Reconstruct the adjusted mode from the LCDC raster registers. This is=
- the
-> + * inverse of the register programming done in tilcdc_crtc_set_mode(): t=
-he
-> + * horizontal front/back porch and sync width are stored as (value - 1),=
- the
-> + * pixels-per-line and lines-per-panel as (value - 1) as well, while the
-> + * vertical front/back porch are stored verbatim. On the V2 controller a=
- few
-> + * high order bits live in RASTER_TIMING_2.
-> + *
-> + * tilcdc_crtc_mode_fixup() always sets a HSYNC polarity and the skew, s=
-o they
-> + * can be told from the registers. A positive VSYNC can't be told from a=
- mode
-> + * that doesn't specify it: the latter is assumed.
-> + */
-> +static int tilcdc_crtc_readout_mode(struct drm_crtc *crtc,
-> +				    struct drm_display_mode *mode)
-> +{
-> +	struct drm_device *dev =3D crtc->dev;
-> +	struct tilcdc_drm_private *priv =3D ddev_to_tilcdc_priv(dev);
-> +	u32 t0, t1, t2, ctrl;
-> +	u32 ppl, hsw, hfp, hbp;
-> +	u32 lpp, vsw, vfp, vbp;
-> +	unsigned long clk_rate;
-> +	unsigned int clkdiv;
-> +
-> +	t0 =3D tilcdc_read(dev, LCDC_RASTER_TIMING_0_REG);
-> +	t1 =3D tilcdc_read(dev, LCDC_RASTER_TIMING_1_REG);
-> +	t2 =3D tilcdc_read(dev, LCDC_RASTER_TIMING_2_REG);
-> +	ctrl =3D tilcdc_read(dev, LCDC_CTRL_REG);
-> +
-> +	/* Horizontal fields, low bits in TIMING_0, V2 high bits in TIMING_2. */
-> +	ppl =3D (t0 >> 4) & 0x3f;
-> +	hsw =3D (t0 >> 10) & 0x3f;
-> +	hfp =3D (t0 >> 16) & 0xff;
-> +	hbp =3D (t0 >> 24) & 0xff;
-> +	if (priv->rev =3D=3D 2) {
-> +		ppl |=3D ((t0 >> 3) & 0x1) << 6;
-> +		hsw |=3D ((t2 >> 27) & 0xf) << 6;
-> +		hfp |=3D (t2 & 0x3) << 8;
-> +		hbp |=3D ((t2 >> 4) & 0x3) << 8;
-> +	}
-> +	mode->hdisplay =3D (ppl + 1) << 4;
-> +	hsw +=3D 1;
-> +	hfp +=3D 1;
-> +	hbp +=3D 1;
-> +
-> +	/* Vertical fields, LPP high bit in TIMING_2 on V2. */
-> +	lpp =3D t1 & 0x3ff;
-> +	if (priv->rev =3D=3D 2 && (t2 & LCDC_LPP_B10))
-> +		lpp |=3D 0x400;
-> +	vsw =3D ((t1 >> 10) & 0x3f) + 1;
-> +	vfp =3D (t1 >> 16) & 0xff;
-> +	vbp =3D (t1 >> 24) & 0xff;
-> +	mode->vdisplay =3D lpp + 1;
-> +
-> +	mode->hsync_start =3D mode->hdisplay + hfp;
-> +	mode->hsync_end	  =3D mode->hsync_start + hsw;
-> +	mode->htotal	  =3D mode->hsync_end + hbp;
-> +
-> +	mode->vsync_start =3D mode->vdisplay + vfp;
-> +	mode->vsync_end	  =3D mode->vsync_start + vsw;
-> +	mode->vtotal	  =3D mode->vsync_end + vbp;
-> +
-> +	/*
-> +	 * The pixel clock is the functional clock divided by the CTRL divisor.
-> +	 * Match the functional clock against the standard refresh rates for a
-> +	 * line clkdiv times longer, which is the same as matching the pixel
-> +	 * clock, and report the pixel clock of the matching standard mode.
-> +	 */
-> +	clkdiv =3D (ctrl & LCDC_CLK_DIVISOR_MASK) >> 8;
-> +	if (!clkdiv)
-> +		return -EINVAL;
-> +	if (!drm_atomic_helper_sro_find_refresh_from_clk(dev, priv->clk,
-> +							 mode->htotal * clkdiv,
-> +							 mode->vtotal, &clk_rate))
-> +		return -EINVAL;
-> +	mode->clock =3D DIV_ROUND_CLOSEST(clk_rate / clkdiv, 1000);
-
-I'm not sure why you need to round down the clock rate here
-
-> +	mode->flags |=3D t2 & LCDC_INVERT_HSYNC ? DRM_MODE_FLAG_NHSYNC :
-> +						DRM_MODE_FLAG_PHSYNC;
-> +	if (t2 & LCDC_INVERT_VSYNC)
-> +		mode->flags |=3D DRM_MODE_FLAG_NVSYNC;
-> +
-> +	mode->hskew =3D hsw;
-> +	mode->flags |=3D DRM_MODE_FLAG_HSKEW;
-> +
-> +	mode->type |=3D DRM_MODE_TYPE_DRIVER;
-> +	drm_mode_set_name(mode);
-> +	drm_mode_set_crtcinfo(mode, 0);
-> +
-> +	return 0;
-> +}
-> +
-> +static int tilcdc_crtc_readout_state(struct drm_crtc *crtc,
-> +				     struct drm_atomic_sro_state *state,
-> +				     struct drm_crtc_state *crtc_state)
-> +{
-> +	struct drm_device *dev =3D crtc->dev;
-> +	struct drm_display_mode adjusted =3D {}, mode;
-> +	int ret;
-> +
-> +	pm_runtime_get_sync(dev->dev);
-> +
-> +	/* Nothing to adopt unless the bootloader left the raster running. */
-> +	if (!(tilcdc_read(dev, LCDC_RASTER_CTRL_REG) & LCDC_RASTER_ENABLE))
-> +		goto out;
-> +
-> +	ret =3D tilcdc_crtc_readout_mode(crtc, &adjusted);
-> +	if (ret)
-> +		goto err;
-> +
-> +	/* Undo tilcdc_crtc_mode_fixup(). */
-> +	drm_mode_init(&mode, &adjusted);
-> +	mode.hskew =3D 0;
-> +	mode.flags &=3D ~(DRM_MODE_FLAG_HSKEW | DRM_MODE_FLAG_NHSYNC |
-> +			DRM_MODE_FLAG_PHSYNC);
-> +	if (adjusted.flags & DRM_MODE_FLAG_PHSYNC)
-> +		mode.flags |=3D DRM_MODE_FLAG_NHSYNC;
-> +	drm_mode_set_crtcinfo(&mode, 0);
-> +
-> +	ret =3D drm_atomic_set_mode_for_crtc(crtc_state, &mode);
-> +	if (WARN_ON(ret))
-> +		goto err;
-> +
-> +	drm_mode_copy(&crtc_state->adjusted_mode, &adjusted);
-> +
-> +	crtc_state->active =3D true;
-> +	crtc_state->enable =3D true;
-> +
-> +	/* The active plane is filled in by tilcdc_plane_readout_state(). */
-> +
-> +out:
-> +	pm_runtime_put_sync(dev->dev);
-> +	return 0;
-> +
-> +err:
-> +	pm_runtime_put_sync(dev->dev);
-> +	return ret;
-> +}
-> +
-> +static void tilcdc_crtc_install_state(struct drm_crtc *crtc,
-> +				      struct drm_crtc_state *crtc_state)
-> +{
-> +	struct tilcdc_crtc *tilcdc_crtc =3D to_tilcdc_crtc(crtc);
-> +	struct drm_device *dev =3D crtc->dev;
-> +	struct tilcdc_drm_private *priv =3D ddev_to_tilcdc_priv(dev);
-> +
-> +	if (!crtc_state->active)
-> +		return;
-> +
-> +	/*
-> +	 * The display is already scanning out the bootloader's image. Do what
-> +	 * tilcdc_crtc_enable() and tilcdc_crtc_set_mode() would have done,
-> +	 * without touching the raster: keep the controller powered, enable its
-> +	 * interrupts and fill in the software state derived from the mode. A
-> +	 * commit that doesn't change the mode relies on it, since no modeset
-> +	 * will update it: set_scanout() uses crtc->mode for the DMA ceiling.
-> +	 */
-> +	pm_runtime_get_sync(dev->dev);
-
-pm_runtime_get_sync will call runtime_resume. I think you want
-pm_runtime_set_active?
-
-> +
-> +	mutex_lock(&tilcdc_crtc->enable_lock);
-
-You should use scoped mutex guard here.
-
-> +	drm_mode_copy(&crtc->mode, &crtc_state->mode);
-> +	drm_mode_copy(&crtc->hwmode, &crtc_state->adjusted_mode);
-
-This is only for legacy drivers, you shouldn't set them with atomic.
-
-> +	crtc->enabled =3D true;
-
-Ditto
-
-> +	tilcdc_crtc->hvtotal_us =3D tilcdc_mode_hvtotal(&crtc->hwmode);
-> +	tilcdc_crtc->lcd_fck_rate =3D clk_get_rate(priv->clk);
-> +	tilcdc_crtc->last_vblank =3D ktime_get();
-> +
-> +	tilcdc_crtc_enable_irqs(dev);
-> +
-> +	drm_calc_timestamping_constants(crtc, &crtc->hwmode);
-> +	drm_crtc_vblank_on(crtc);
-> +
-> +	tilcdc_crtc->enabled =3D true;
-
-Why do you need to duplicate whether it's enabled or not? Should the
-driver be simplified?
-
-> +	mutex_unlock(&tilcdc_crtc->enable_lock);
-> +}
-> +
->  static const struct drm_crtc_funcs tilcdc_crtc_funcs =3D {
->  	.set_config     =3D drm_atomic_helper_set_config,
->  	.page_flip      =3D drm_atomic_helper_page_flip,
->  	.atomic_create_state =3D drm_atomic_helper_crtc_create_state,
-> +	.atomic_sro_readout_state =3D tilcdc_crtc_readout_state,
-> +	.atomic_sro_install_state =3D tilcdc_crtc_install_state,
-> +	.atomic_sro_compare_state =3D drm_atomic_helper_crtc_compare_state,
->  	.atomic_duplicate_state =3D drm_atomic_helper_crtc_duplicate_state,
->  	.atomic_destroy_state =3D drm_atomic_helper_crtc_destroy_state,
->  	.enable_vblank	=3D tilcdc_crtc_enable_vblank,
-> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_drv.c b/drivers/gpu/drm/tilcdc=
-/tilcdc_drv.c
-> index da718d9cb1d6..09623c33906c 100644
-> --- a/drivers/gpu/drm/tilcdc/tilcdc_drv.c
-> +++ b/drivers/gpu/drm/tilcdc/tilcdc_drv.c
-> @@ -12,6 +12,8 @@
-> =20
->  #include <drm/clients/drm_client_setup.h>
->  #include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_atomic_state_readout.h>
-> +#include <drm/drm_atomic_state_readout_helper.h>
->  #include <drm/drm_debugfs.h>
->  #include <drm/drm_drv.h>
->  #include <drm/drm_fbdev_dma.h>
-> @@ -75,6 +77,13 @@ static const struct drm_mode_config_funcs mode_config_=
-funcs =3D {
->  	.fb_create =3D drm_gem_fb_create,
->  	.atomic_check =3D tilcdc_atomic_check,
->  	.atomic_commit =3D drm_atomic_helper_commit,
-> +	.atomic_sro_readout_state =3D drm_atomic_helper_sro_readout_state,
-> +	.hw_reset =3D drm_mode_config_helper_hw_reset,
-> +};
-> +
-> +static const struct drm_mode_config_helper_funcs mode_config_helper_func=
-s =3D {
-> +	.atomic_sro_build_state =3D drm_atomic_helper_sro_build_state,
-> +	.atomic_sro_install_state =3D drm_atomic_helper_sro_install_state,
->  };
-> =20
->  static void modeset_init(struct drm_device *dev)
-> @@ -86,6 +95,7 @@ static void modeset_init(struct drm_device *dev)
->  	dev->mode_config.max_width =3D priv->max_width;
->  	dev->mode_config.max_height =3D 2048;
->  	dev->mode_config.funcs =3D &mode_config_funcs;
-> +	dev->mode_config.helper_private =3D &mode_config_helper_funcs;
->  }
-> =20
->  #ifdef CONFIG_CPU_FREQ
-> @@ -438,6 +448,8 @@ static int tilcdc_pdev_probe(struct platform_device *=
-pdev)
-> =20
->  stop_poll:
->  	drm_kms_helper_poll_fini(ddev);
-> +	/* A CRTC adopted from the bootloader holds a runtime PM reference */
-> +	tilcdc_crtc_shutdown(priv->crtc);
->  	tilcdc_irq_uninstall(ddev);
->  unregister_cpufreq_notif:
->  #ifdef CONFIG_CPU_FREQ
-> diff --git a/drivers/gpu/drm/tilcdc/tilcdc_encoder.c b/drivers/gpu/drm/ti=
-lcdc/tilcdc_encoder.c
-> index ac4b5beb2dd5..b3fe18f69f17 100644
-> --- a/drivers/gpu/drm/tilcdc/tilcdc_encoder.c
-> +++ b/drivers/gpu/drm/tilcdc/tilcdc_encoder.c
-> @@ -9,12 +9,34 @@
->  #include <drm/drm_atomic_helper.h>
->  #include <drm/drm_bridge.h>
->  #include <drm/drm_bridge_connector.h>
-> +#	include <drm/drm_crtc.h>
-> +#include <drm/drm_encoder.h>
->  #include <drm/drm_of.h>
-> -#include <drm/drm_simple_kms_helper.h>
-> =20
->  #include "tilcdc_drv.h"
->  #include "tilcdc_encoder.h"
-> =20
-> +/*
-> + * State readout needs to know which CRTC drives this encoder so the con=
-nector
-> + * can be tied back to it. tilcdc has a single CRTC, so return the one t=
-he
-> + * encoder was made possible for.
-> + */
-> +static struct drm_crtc *
-> +tilcdc_encoder_get_current_crtc(struct drm_encoder *encoder)
-> +{
-> +	struct drm_crtc *crtc;
-> +
-> +	drm_for_each_crtc(crtc, encoder->dev)
-> +		if (encoder->possible_crtcs =3D=3D drm_crtc_mask(crtc))
-> +			return crtc;
-> +
-> +	return NULL;
-> +}
-
-My understanding of the driver is that there's a single encoder and
-single CRTC. So you can return tilcdc_drm_private.crtc here.
-
-Looks good otherwise
-Maxime
-
---c2utnujvfyh5oovu
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxqFEwAKCRAnX84Zoj2+
-dkhiAYC1h6UWu5UKvdxjbwwoR2kY3Y3VUqCneoY7/v9OmloCGLmChUWnD4OnwhiV
-unzPFTgBegOvOT4t/7DC0g0D4KFhPcUU2gPqqYVhd9KyggepTmGWBGz8nsVLiiAN
-X8KCdRbMoQ==
-=wf0K
------END PGP SIGNATURE-----
-
---c2utnujvfyh5oovu--
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
