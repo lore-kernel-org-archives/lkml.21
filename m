@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914969;
-	b=zLXCKvZMCtabIyndl8XUycvWpWn3dBjhazEn12GBRzypyteFnwT4v1ls2Hoz60jb6gfl
-	 XCuJakM+SogKiYRIChnWlPemWreFjXTteht3I02DFwZG8rcE0H8SrVRVf/O2DM0sav55y
-	 X4vYVqDCGJbyHkXC+hLPt6HVJJuUrMpb5tyyQv8wfdQ7MvzlEprgJO8fHKcd1fY8luZqL
-	 Fa1NvTNgqomtlJMKwyZ043+nod5fHpCgMnKOxkSZNHMnIlnNUBxq7X8+IyP0jPwkeEanZ
-	 LQPasTJ2B62RUbO45NKTVhVkXWeqVWBLxTnrTnUDwtEwvJGNRWqaWu215SOGptznGNg==
+	t=1796915026;
+	b=4prpHmDCqIMlgggjMz4sM4nJzvripTggLdXsJBYS9A8Dkxj5GLENd3xOeRFzpZB16jv/
+	 1fKGbFUu1N5FID2HDA17EydxdoqPxoYCTWqeZSiQcoZ1wasKU+It4DW8IWd+Tcb3NWkrK
+	 pZjUOmtZN5kZW4xWN0POPqLziGn4cln/rH5ljnPqvgopSBju2OZegWXrhlTu+VN+BxVlo
+	 WcwA4vwd09ElB/1kUg6zf8Cw+XdWOnlZX4bMOwPxW5sMfBm+4N+0KBVbSEMXViByZaYUY
+	 0b0vxkJR5MlQnzlbaDN92rFRTi0ZQ4LPe8IEzmkuVkIFf/zvnO8+xK9SuR9SPCdmFLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914969;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZptePbeZM6mzGNQob/BanxcqgOJuaj+r6O6tY2Aczwg=;
-	b=NFnZ2Tk1P8mZHsGLldy8VeOX+VJ2vdA8KlA5OPxHMh+gEmIBA64IBVMluUYA2gnAy2d9
-	 JK1DuadX4FKCcmLZ2xinaIWhnl89ZticzvadPWsMevCJruVbHfwGNBl5WYOHS7fwrwrm2
-	 0Mdt+bu8Nb4pUFxGyLlzoiLU46iA5HbloOX1eLMm4BXl5PC096nuq4TXaAKfauTJkRVbY
-	 ZmTHP+sBkKg1TgawNP78TFv5usuPkmcNSRtWpDkOBuu5uJU4LDHVMk0/UxwPcXNoIKIrv
-	 YCRnMVMayAnBC2o0b8pjbWs/VOw8ZmxZg2tFkVfsmQl+XBSdVxNAzeC26tBAfhcHZxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915026;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QGMKf8tT/C+sZb8vplqUyNIRCXc7oR6rdJra7AB5B9Q=;
+	b=M5AO/jHo1KcXqJHFNeAvjvr6RrM9qvCNoqJaARJp4szm8goOI7Td5jY2r5D3rvJbDZro
+	 SZrIE9qIwq3PES5ltxlsaJzhtZo78WJEnWne824fxa9J/Jk1QvPcafuyOMSh7siNhzcAJ
+	 92wHKpdeHCAnVDSmuo+05XLteJZ7lxLjobxVD3wrwHAd0rt5fPvBq0d5eIoAVO0SQNQht
+	 TFy5tJ/ZwkC0sl0RUNUyvqqfwXm5t/emnjt113Dg5BdZxe8OnTdKjyt24pFEpMoLm1II8
+	 /3QFJzoXOjHy4+cNsieqzyEKMgethCaBlh6cOaRgZDeZf2utWdXeDYi912ujrrERKhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m9DaqxnN;
-	arc=none smtp.remote-ip=91.218.175.71
-Received: from mta0.migadu.com (out-71.mta0.migadu.com [91.218.175.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtxUXbmC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3437606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3437606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682CD606A31D;
+	Thu, 10 Dec 2026 15:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m9DaqxnN
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MeXuxm8QqzhCzJWUq7f/JjWhEmmIKu5a/zyjX4momN8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796914966; v=1; x=1797519766;
- b=m9DaqxnNLKHP46abucj1ghOS5yAolsk4MjQe041uXo7tjKheOvzijmHtT78hinqa3E8nsMX1
- 1ji1T8xNHeu3Iuwe1kpT8N68F83t02FnIRrkyH9R5aUml93I3qd9AM3io29RpuWVBfURKF1pD0+
- KwzZN1MTHDPzdvzc1lAbC0S8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4a6e343bb02f8885;
-	Thu, 10 Dec 2026 15:02:46 +0000
-X-Mizu-Trace-ID: 4a6e343bb02f8885
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Mehmet Fide <mehmet.fide@gmail.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtxUXbmC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535441F0092B;
+	Thu, 10 Dec 2026 15:03:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796915026;
+	bh=QGMKf8tT/C+sZb8vplqUyNIRCXc7oR6rdJra7AB5B9Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CtxUXbmCPmedSqnEuMm/yX0641JEFwVNxnIoWz3UNgeC/CGYDWgADRKrK8mQD8fJM
+	 Ex5UaopR4ka38B+/6hDySx69IuZZxn3/OF8uLNl+Aq5Rkum2/lXLSfNXh9WtaAypsv
+	 FagDHaqAko51ye+5oRff2m3kwPF+dxi1Sg+11pHgEQ8nF70ueugToD6uptizECj3o0
+	 7fz/wy5vLAPokUSCDeHHjJBlsCiaSUOuwEsqf8I4su3Hs4/jnPC/8Yy7ajGZCdGZfm
+	 rgMAnGDs2Up7Qr0f1FUrXBRhwphs2RaemTyhpuvK4og7770qtNuK6rGwKXE7PzAkFR
+	 IrJP6hc964k/A==
+From: SJ Park <sj@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	stable@vger.kernel.org,
+	patches@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: raise the TBTT hold time while beaconing
-Date: Thu, 10 Dec 2026 16:02:44 +0100
-Message-ID: <179691495059.971568.5205298597462487538.rtw-tbtt-review@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207090431.3520796-1-mehmet.fide@gmail.com>
-References: <20261207090431.3520796-1-mehmet.fide@gmail.com>
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
+Date: Thu, 10 Dec 2026 07:03:37 -0800
+Message-ID: <20261210150338.99002-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,59 +78,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Mehmet,
+On Thu, 10 Dec 2026 14:31:11 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 
-Thanks for running the extra tests. I have two comments below.
+> This is the start of the stable review cycle for the 6.12.122 release.
+> There are 592 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-On December 7, 2026 10:04:31 AM GMT+01:00, Mehmet Fide
-<mehmet.fide@gmail.com> wrote:
+This rc kernel passes DAMON functionality test [1] on my test machine.
 
-[ ... ]
+Tested-by: SJ Park <sj@kernel.org>
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
-> index f13c68e622e7..a0b3ef0af321 100644
-> --- a/drivers/net/wireless/realtek/rtw88/fw.c
-> +++ b/drivers/net/wireless/realtek/rtw88/fw.c
+[1] https://github.com/damonitor/damon-tests/tree/next/corr
 
-[ ... ]
 
-> +static u32 rtw_fw_csa_guard(u32 interval)
-> +{
-> +	return rtw_tbtt_hold_us(interval) + RTW_CSA_BCN_AIRTIME_US;
-> +}
+Thanks,
+SJ
 
-As far as I can see, the reserved page descriptor still sends 2.4 GHz
-beacons at 1 Mb/s. A 400 byte beacon takes over 3.2 ms at that rate. If
-it starts 8 ms after TBTT, it could still be on the air when the worker
-runs at 10 ms with a 100 TU interval.
-
-Could we account for the actual beacon airtime here? The worker uses
-this check before downloading the reserved page. It also uses it before
-calling ieee80211_csa_finish() when the stored count is 1.
-
-[ ... ]
-
-> diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-> index e2fe5e303bae..c094d5716d8a 100644
-> --- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-> +++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-
-[ ... ]
-
-> @@ -484,6 +487,7 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
->  		else
->  			rtw_write32_clr(rtwdev, REG_FWHW_TXQ_CTRL,
->  					BIT_EN_BCNQ_DL);
-> +		rtw_core_set_tbtt_hold(rtwdev, conf->enable_beacon);
-
-I think a regular TIM update can also get into the longer hold window.
-rtw_ops_set_tim() queues rtw_fw_update_beacon_work(), which downloads the
-reserved page without checking TBTT. The download clears
-BIT_EN_BCN_FUNCTION while it writes the page.
-
-If a beacon is still waiting for the medium 6 ms after TBTT, could that
-write cost us the beacon the longer hold is meant to save? Could the TIM
-worker defer its download past the hold too?
-
-Best regards,
-Luka Gejak
+[...]
