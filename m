@@ -1,62 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909724;
-	b=5Ky7uadYb/StjuxQiD0R9FS73ParF4a1cv0muaxaJAvqcucwCYURK+yFzdMRMWENe8Lh
-	 r5YwD9gjPn2HL2NNuPOGtu44kcPO34WhlhH9ToBO6pc3J4i1E75bVaPswfGtOvyNG14gc
-	 xB+FT06OeD/WdI79Bdv0mieLm7obit9Ha8Hmv0ZLyaA/1QKBZBOoHVnfKuBxGXcCjxopg
-	 +VZ0D2DkmiSWNnQ/ZbAsVrZp3A8HAc1+TDWv4L1b9824jQh4tkZRoUL7FWz50d72AVGPP
-	 PN+1IoH6XliD6Kj9oB72wjxs8whaa7UjV4MMM6Ky/8aXH8AdH4l8ZXyd2S7zT1h+9FA==
+	t=1796909741;
+	b=Hl3PmvCBeWHsG/EPwwmIM3ZiUVPmHMZ+1xYaFdvUOEnCJ96UtyHcVVqzapU8hU4UQNbV
+	 moVXzCoFSABzAd3W+2SxyyzqRgLrx+2omU8ctVRCf4a6AQ7XPJWOWwaaiyzJYMO+zE4sY
+	 Ex1jSAX6uzj3Noq/F3gQxS4vwtXt8Ao7fA8lCYLHsSYIPAMuOOdBzY7X9WcRWCSPk1+H/
+	 si9b/nl0MSSm0Z/k9GBkMLxvi3KdYSeVVlOXJlbFnjLjJ+TNAGPkepG/IrPXYnxJeeCzf
+	 P/ePRKQ+LKz/ahTwR5a4ByOOPXzfuJ0/KX0Ms3g2emA/JrWjVmM3X+rotWS9CV+FatQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909724;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/tQkHkEJiiQHJxhnG473q1ySwNy4LoL68f2YpbJqwRw=;
-	b=F2G4NGysriXVNt23cwRLVmKW8U6L6zq1J+LWK1gy0c2PAnuI+E5DFzGFR+HihV9Y1o+j
-	 g0DDIM/kgSx8Rc8ToDOE8HrLN2gTelrj7DFdA/TuF0QTkZuqR+hgk341Ia5FAL2b4g+ug
-	 pq9pTeZr/7k4lUcLfUOh9O4yxtW4Vw3vZ5PqpXgbtUaI+st44gTTkHoAlpUxEEq7JfEfF
-	 k4APoClcaPtmSbYhbU5Ut/AyO+a8zXkZe9oDA2CNgOPaRVZH5U1ZjdCIo5oHECa8+QsNw
-	 MyF5QM//3Cb56mEeoS7/EiqAUabHkC6PQex7xzVy8B5ACA3CmedIozaAOeBsfw+XqTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909741;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=aw+OMEQY0l7XyRzY1Z4vqMpxXKjCvf45b9QxUjYY/aU=;
+	b=gAo3Er6q4NRUFBMS+8LG768/oxSo0Xf+wZbaDZ1nfgfS0/3nwKageqLnnzas8PQHjyFz
+	 Ivpd9dCTDTeA9PWlhG7wh0xbOW8xCu1zKnHG7tGMInuP4uaiiVCKEQlsjGKf0rZevTV2E
+	 1/w6fKtPrUetSyTP+cqn9a9WJjmmnYuukEqQu48mHOaPnar40VzYZrD4mvZ6qBmnH92G8
+	 XuQXnYDLNMxX9IRZVVKCHUAE/b1dvnLHJNGAN1bdpJywZuEUcK8q465QXL50mAlSIUowG
+	 OVqY3rksDdW8s0+56Ezdmff3JglHUEedU6UTcKvJiA0ryRKez5Y/duUXHtKUIah6Fhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahuSj8Xl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FS8XlfTK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2DD606A33B;
-	Thu, 10 Dec 2026 13:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F28606A325;
+	Thu, 10 Dec 2026 13:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahuSj8Xl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DC271F0092B;
-	Thu, 10 Dec 2026 13:35:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FS8XlfTK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD33C1F0092B;
+	Thu, 10 Dec 2026 13:35:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909724;
-	bh=/tQkHkEJiiQHJxhnG473q1ySwNy4LoL68f2YpbJqwRw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ahuSj8XlSIrPp8i1d+2AYxurJsWeMjEfY6Vvkgo7lsV/U6miNQh1bhDJANA+rWbcv
-	 4plDyDAOFxHGlckIIMt5i/5s4QWAy/YPksjTPUKzXYzQtHAoETOcV0M0OXlPR8bzp7
-	 0pDEUMRCcrL9WtQZqlxgoeQAeGIO1ybIKwyVvJ+ajRMwdBsQYdr+jj1dOYGnoQdSEV
-	 Ngx4VydEbGHxdzSzhGJBHOt2vdacNOxtkSk1nUhfEafm463qqUOW/D/t2BIqeXKqaS
-	 l+FS7Ze8NR9KlSK0knLEPKkCV0m35ri/Bpq9XjPTvlsH07qsCSXCRNjQpgYV9Ypci8
-	 hKdUVuCxJOecg==
-Date: Thu, 10 Dec 2026 14:35:17 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andrea Parri <parri.andrea@gmail.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	Anton Protopopov <a.s.protopopov@gmail.com>, linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-nfs@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] bpf: fs/xattr: bpf_set_dentry_xattr() hangs on path_link
- and on inode_getxattr from nfsd
-Message-ID: <20261210-gefertigt-teleobjektiv-tendieren-cf52429a26e7@brauner>
-References: <20261205143944.45754-1-parri.andrea@gmail.com>
+	s=k20260515; t=1796909741;
+	bh=aw+OMEQY0l7XyRzY1Z4vqMpxXKjCvf45b9QxUjYY/aU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=FS8XlfTKvwbY2WkXTVbcmPVm2TzvVCk+GW1CUO+cJm3PBOHjRXcquLgqT4JUi1G4S
+	 0BQn51dSs8yEZi9sYdO/FSLChgXrQgnFNu/7Q8qcUJDtkVZnLLxITJn4afE84JnzB3
+	 P1g/YmCRwjNtPhsVgx/ApSbStV9GHeobl0OgYLKm9fxaJbOXCWofy4z3VWAAqD7Fsh
+	 oVQ/ViHsCCy5zFpDEp4b8t2irgbqNVnVfhzlyXQgBqr1AnPaKJPQl+UH17MR0V8No1
+	 UkOIMBYrLJj18fO1WEVImXWOl3s0d67C1O+yWwZt3xHG4GN+2vvbICGSDkCo9AjOG+
+	 biySRRpUD6jQA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,52 +49,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261205143944.45754-1-parri.andrea@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/2] spi: dw: add Ambarella CV75 quirks
+From: Mark Brown <broonie@kernel.org>
+To: Long Zhao <longzhao@ambarella.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org, 
+ Serge Semin <fancer.lancer@gmail.com>, Long Zhao <zl020895@163.com>, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261210-cv75-spi-v2-2-8a2d99a83213@ambarella.com>
+References: <20261210-cv75-spi-v2-0-8a2d99a83213@ambarella.com>
+ <20261210-cv75-spi-v2-2-8a2d99a83213@ambarella.com>
+Date: Thu, 10 Dec 2026 13:35:37 +0000
+Message-Id: <179690973719.176092.1864193727101773475.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=957; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ytxfSoo06Zvcu2sE3UixtF1qzpKkydZtKN7Til2G4cA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlVq28qBCjmxJYPm/zszcsT8q3Mn/RC/mzhE/r74K8z
+ eLP9x4+11HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJZMQyMhxqnJXEL3P7UfWE
+ pBfMpsE+8eGn4+Z9XaKqV5szd+363QsY/hd3ffYuTLv9SXSu36Syky4mk1YUvs3gqkzRX/tz5vf
+ FeYwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, Dec 05, 2026 at 03:39:43PM +0100, Andrea Parri wrote:
-> On 7.4-rc5 and next-20261204 (x86_64), a sleepable BPF LSM program that
-> calls bpf_set_dentry_xattr() hangs the calling task in the two cases
-> below.
+> The Ambarella CV75 SPI controller is Ambarella IP, not a Synopsys
+> DesignWare licensed block, but close enough at the register level to
+> reuse spi-dw with a small platform hook.
+> 
+> IMR[10:8] are Ambarella-only and reset unmasked, while
+> dw_spi_mask_intr() and dw_spi_umask_intr() are read-modify-write on
+> the [7:0] byte. Bit 9 (transfer_done) is master only, fires at the
+> end of every transfer, and is never serviced by spi-dw, so leaving it
+> unmasked keeps the IRQ line asserted. Clear IMR in ->init() and on
+> resume instead of touching the shared IRQ paths.
 
-Yes, that's a known problem. I've been describing that at LSFMM, at LPC
-and on the list multiple times now. We need a generic bpf solution for
-this to annotate locking contexts meaningfully.
+Is there any downside to doing this for other devices, it seems safer to
+just ensure every possible bit is fully masked on startup so any new
+hardware like this will do the right thing?  It seems more likely that
+new bits will be added to IMR with consistent masking behaviour than
+that something wildly different will happen.
 
-LSM hooks are called from all kinds of contexts. Whether the inode is
-locked when a hook runs isn't a property of the hook. It depends on the
-caller:
-
-* nfsd calls vfs_getxattr() with the inode lock held shared
-* getxattr(2) calls it without
-* in path_link the source can be the very directory that filename_create() just locked
-* vfs_link() never locks a directory source because it fails with EPERM before that
-
-So with a BPF program like this loaded an unprivileged user gets an
-unkillable task that holds the inode lock of a directory forever with a
-single link() call.
-
-I warned about this.
-
-IOW, any kfunc that takes the inode lock from a hook has to know the
-locking context of every caller of that hook. A static list that
-guesses it based on the hook can't do that.
-
-d_inode_locked_hooks was already wrong in the other direction which is
-what 35d442ed1f86 ("bpf: fs/xattr: don't assume the inode is locked in
-path_unlink/path_rmdir") fixed. Fixing up the list for these two cases
-just means the next report will be about the next hook.
-
-I repeat: We need a proper solution for this.
-
-These are kfuncs so we're free to restrict them!
-
-bpf_set_dentry_xattr() and bpf_remove_dentry_xattr() should only be
-callable from an explicit list of hooks where the VFS guarantees the
-locking on every path the same way bpf_fs_kfuncs_filter() already does
-it for bpf_inode_init_xattr().
-
-Everything else gets rejected at load time.
-
-Song, or someone else on the BPF side, can you please take care of this?
+-- 
+Mark Brown <broonie@kernel.org>
