@@ -1,107 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916503;
-	b=VgCFZT8bOvETOWJXSAuyB0Z1PMHEMwRi0xF94wWXp6SvIraccVCJPKyVt+2wjnwsblUt
-	 OF0WrRrYYdRvD3OIm8uNN1bJzM9s5rn+IiFfLwuweSoiNvGb3/Y1A9CaulHX2jZI5w7wi
-	 kL1k2oyq5hQHa93D4MNEHfFtGGa94BLh8hAWJvfYhtIIJZq1tJeQMGTqN4eCyq0bzpkO1
-	 TSIdOmljQW/G1BbwpNaAcxoIwOGJOuJLJFY6o/lbh7WlCvNMdQBJf0gRmum1FsaH4Ixaa
-	 /jJ897GWgStm7GJnt446mIPp/Exn6YN6yjZlew76BM/B9kG2ypCOYdBJDm3LcfbzGsw==
+	t=1796916508;
+	b=EcV//24rCxHmpnhIdsgcpvvreS/762mrZ1KD+mQhNzuFSNY8E/OzTUg6l2XtaiiJcdnT
+	 TqYsW5RHgC385jWiRDLBstZzwlqzGNeFnOtb2MCDzpwUr0l1CHuTGtnY2SQWQxOPWXJg5
+	 IFeWG6eOpKEL/H60TAZ0FjGqNm57SrnbJcdT7Nr1gOYp5SjaNT5ShJ8eoKvBsr6SWremi
+	 eY1TornzdYG6O6ujb0HADIia1/JVQ5HlxPyQ8lNkMX/xPXwt90sgcaEMGs1/K7ON60odP
+	 ipNOzwnalYMImlflGITewcXoeUqqEyEXAObfQiogdiYA4nOMkHMnGPaFqnlOCW70f3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ERz+7d39QrWBXSIHaDb+h/HkiaxDRemKHbEpai5Bmg8=;
-	b=gb4Au9TO3N4CWqYkoBMlFABWEUvweW3LEBsQTROopUcHtC7gcXB2rf+a3hfM/ZLwucoD
-	 7tNeCfcibzhW3hfW5LYTkS6HOkpKgCZMSopJMGyaLDneZort3CgF1qisqbKhUkLgGjTxm
-	 kvS+lQWI/jC+xjFz/wL7Wx0RACR+fAuX7bi4RpMCHMXZ/gnR30OyvBAbcBvrn19Cg9jPt
-	 6sST9O2weN5IBc+KMf1J6r8Z702cGmyCGduHjC2os6TY3KSrRbKEe6u4W3cUs9J8IgW2H
-	 qX+IkAuKpjiD2mDpW7uYCAVaUbHfPs4Tf9lo+nMtYLfeQrNOPES3fkBhPsXh7EoPqpQ==
+	bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+	b=cbxUezLI2mBB+ofWwfg7hb3Pf3QQ+BXz2iYrX3YCybxuXN/bbChlcY9CGHr6luA55ei4
+	 +oYBhK4VRdrzXdHeqNd2tRpEiJ9+X9qgFV2KmIg2NbpahuciN5pL8NFc7Hib+Kx6FR3bh
+	 fr+RViZ4OaTeBSUOH9y5l/zCasHwp3zIPHzJl0twrwnQin+ZczMvrs6CFlM6qMPVR8CcF
+	 fUVr7lnOc3ZRoRfP7J3lAmfZI23iaOP+eKrrvkobvnkxQt6S46ftebkTQfTk0ivLnR0o3
+	 ZwtRpsDs0Oy+c9PIMLmuDPhSoUw6PcH3xC3CD0Qi7zZ9lolH5psynkmhCcAm04Jx3dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fpxgv0Bq;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKQ6wABw;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17102606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17102606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9669606A335
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9669606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fpxgv0Bq
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f037bc348dso19228915ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:28:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKQ6wABw
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386d1859e1cso907485eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:28:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916502; x=1797521302; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796916507; x=1797521307; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ERz+7d39QrWBXSIHaDb+h/HkiaxDRemKHbEpai5Bmg8=;
-        b=Fpxgv0Bqtj5MMxTskxsbE/F422ImlrcIUxvoDdTZK2RVh0+pF/nb8Ygkyl/PKUemuG
-         Tth9ZFEq1tZ07H0SKKADX1IH5rhS+47oIDitXRZcwacrUkM/cMRMCyt1PIvZPc5GsnIH
-         pSwgXg+VbgaS3FsGDIfXkOFshvx1LVyoaKavlQCgD0++V6hsN2f3w4Qa3iZkC1Ij2s86
-         L0X8dWbQMsVORRPzraRcWPgZpTrSideUWyjxu2t85z9nBzTbUpt8xzpV1fYfcXdiBuWx
-         RTTDcOPc2aQ5CaKtWuzGIaQ0DMmkOpV1MEyiEDbq4JJIsPShjkcBaUyxVRp1BAgosHQ1
-         v+1g==
+        bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+        b=GKQ6wABwMrE3le3HgzB5dvGsiB/ot8ocdvNt+4z9f6O+5fXyHXPelOKLh3skGNzjmn
+         3NJs8MTC4W8SxVYA4GnFV1/Wxguzb1IeLVy/9haDE9RSML+QeD9Vw423Axi6IkM6mTP8
+         6XSsmDhz62jqaiToVH0wCJqY1miTfGUQjRmRtNZHgPX0sQG6+IcPzsfc6Bki77zWeoh4
+         ScJ3E6f75z+tHg4Yat6nTUkIVqubZE3F+tftPa7blgb6kxcATz1wkIvS6XP+Ky570r7a
+         VScBZVaufEOJous1tlm5u1tqSTwSWHzm4ucQ/8XJi/ecJ0LfPRoI/PKTMX5Rv6HP6o2s
+         S46Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916502; x=1797521302;
+        d=1e100.net; s=20260707; t=1796916507; x=1797521307;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ERz+7d39QrWBXSIHaDb+h/HkiaxDRemKHbEpai5Bmg8=;
-        b=ZRYeGipLSSFqurcDUPbOtNDogEfMCjVEIGkIcKojSK4YxTRQqH3zMQMPmRbFKby/Ux
-         IvbrbVaTk/CVr+M5Pk4js67CybGKu1jhxhOO+Cp3QC1/og8poIKbOotZHZ0HI6DPqDi2
-         +zMaX/uq4itRWKYcVXvroqZ+3jG0QZnAdKT3u7tG5mCU/qSZ9IBuTTNzQeqKHjd4C1dC
-         jlSeMKZVflbme8elg2EU/bSEGuPxsZrkBZ4aWe8lQth8BEKZcAot3Yr+hH5CrjqaUC1D
-         sPbq+QbzNekudLypcJqizdAWlnt173hfKsaDtIUq9vbs+ZYJlxPPx3RziVXMxlem50Ak
-         07kg==
-X-Forwarded-Encrypted: i=1; AL+hErFpRAt0FlVXoN9my+K5H02uTmVTLMhAJyen/W3cJxT3HfkIsqgV9jmOW/v8VQVbqP4D1Wd3pwyQipnG0ns=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpDyY+SoZyLLITVuj2+TC9pKjJ4oiNPrUqCzljKBBPm2BYQuSK
-	8XQmauy/IHvd/qbyZMsm95WilQA7ou6/LySq3PhEHwHQPkKxKuW48S37
-X-Gm-Gg: AZFdTZdK6eAnueHx/tVIa1MmlTpABrApWr7wfaeEHQs5n8STrRK2ObZaA8Nu+4UgzYD
-	4REHZGVzhO+aSD8VMZYAw04AMBAZ3Qdo9tV2g8lsmBIuIHB6iEVaeCZL1HYIJB4mcRdqsw+Xr6Y
-	y8sjo1CxsCQC6Az1y5FNr8huQyU0E+mTjcdrKPdgSyRl1P1a/b/A/eh0uxvOHAoPfTxqVEOI4Fw
-	dtxbm7ZaWLtra3Rp+sIRcqsNJqT1QBJtakr9OH93LCa9Hd9CdWE9+ZdWgqV1qsrCr0Bqw3Ms0xB
-	mTNZXJKnIQMce2ks2vSN4zfJ8Le80oGCai+/zQ/mAV4O3LN6a04A5ES0CwTXy6XOqjvjUBnXEU+
-	UingXdgtEsGRmDUF/nCW5ze/DKzGtD3SX/EMBPNmaGmkmhaN4+SkzMtJ8uG5M5PW0UT1bZIPDIs
-	YBONJHtOJV1DwINCEfCYoDw7v53ApRTwpJx9XugutMZc//4I7C8ezUa9W0ERE5xQeRNTgZmRZM1
-	yEemsOhNcTSYUOoa7AX4qUGUoguBaOG19M5PEov71v/Zr5WbNl9NWY84umC4Qf0wfKiUe9hYleE
-	exZQs2OPy6hMrhijq1KhF/Y=
-X-Received: by 2002:a17:903:124f:b0:2ef:da10:bea3 with SMTP id d9443c01a7336-2f42c42f497mr74539105ad.11.1796916502253;
-        Thu, 10 Dec 2026 07:28:22 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm42142135ad.26.2026.12.10.07.28.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 07:28:21 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
+        bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+        b=AWJtBjHZXEmOR+kQa6DAnSvceqYIcvDtICvlWjSjj8AskLrImzP5Udjwrw9v9HjKyF
+         Q0/e0Iu4hAL15IsUQhoSfI91q3U4Xlf+6emApQrn+VeN2YSDPImCVKvyoQCsuRdeRWVj
+         MhDvd1b5ftXo+5dptFUKRVCmMkUgDM/eV2r92/lBWvkFrS9gvkftq/f32vU+avr0bPxJ
+         OYcrUvYD65arG+cvFFHrMBaS6gYslzzRgho/PBmE/Aptg4Irj1G4iU+CRYA2IRs8z9vv
+         WpgZZQ+HDclduJDyo+MzmbpDyLl0W3UbNoklw7xJ9J0j/hdfv3F2Gy+JVJ8RhyMfNgy2
+         bqLQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0RfrpE5H510ozGWbm0SJSoDt0HatcI9g25q0EgnSXM2Vg5TwnWbzub1sxlceMAbh24fjteQDOOqtVPwE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fgR7UYqOuALFlLlYikPZnxb5Z/EcFmcrYFhpOCCnI5CFnd7CY
+	YcOD47RL+6ykz+zgzCfW3bo9w5RWh14F+Fu+S/lxQFkx+AR291E7ahDUk9DvWjKK
+X-Gm-Gg: AZFdTZcjJdBHvNWIpYNxz2gC9olM5JsrcwRSX8Yo69Kfh3dPuH2/fgcvdZK7WH8AhX6
+	ddOQR5YUvD6ld9ox5dcm9Ocef4wKaK6UfvixRhtD13Q9wZfdjwmhRCnuGEo3NigLlM5jVY+qGk1
+	OfXAXX/f6rAvgMs+5IbEtL/AFhxyd8o45ktlqGUjTQFkNzEPLtnMkSBKeZcyTCUQV+rvTu2Qx19
+	RZcqXwbtI4E0XBeCDkKO3v82wHx7Fx/DmfJgPv3yjos9hRMmTNjyrzyzAZxeLJ+xnTH5BHyoTTz
+	NFfwXMyXkJWkmvY8yPwJ9H8jlnD0lOhy3rGpVVNAOK7d+A6g06j6t8ePcJWMup2rr2BsON76j8F
+	LWW5aCACcyqAQ091bzXtjwFeoSUBWVAF6w0xHUu94bZdbVY5zIFQkRH8WUjEFJlq8+YNKSB5rzx
+	5tnjTI2ADxAK0fQHKlqUt6Q/G7CW3OTkdefnQwSyQy+dipDcDzvrfjB0ltVNad0huLgqJYysILd
+	IhaTxjUTrsMKZ+ozGaFd5Al7syFnLLB2+3osl6OrG+hSh1hMuiMJESsMbdWFaI9BGy1rz++BBXC
+	9Hm4zPhcsAADbZ3UdgxVPaMxzMvY55qgyMN3ijwQeyhvgS9gAqM7UvDh0+I+MMQog5Bqcd6YnbT
+	U
+X-Received: by 2002:a05:7300:7c13:b0:36a:79cd:12df with SMTP id 5a478bee46e88-389ccb01989mr4428556eec.9.1796916506776;
+        Thu, 10 Dec 2026 07:28:26 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20780654eec.21.2026.12.10.07.28.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:28:26 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Vladislav Leonov <vlad@zlab.su>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v4 6/9] perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
-Date: Thu, 10 Dec 2026 23:27:28 +0800
-Message-ID: <20261210152731.95070-7-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210152731.95070-1-idleassetsd@gmail.com>
-References: <20261210152731.95070-1-idleassetsd@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
+Date: Thu, 10 Dec 2026 15:28:09 +0000
+Message-ID: <20261210152811.1489983-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-5-weihong.guan@gmail.com> <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,39 +110,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add PMUv3 device table entries and simple PMU init helpers for the
-Phytium FTC310 and FTC664 ARMv8 cores.
+Hi Angelo,
 
-Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+On Thursday, 10 December 2026, Angelo Compagnucci wrote:
+> This partition runs to the end of the flash, and that breaks the
+> second flashing with the Rockchip USB loader (rkdeveloptool in maskrom
+> mode). The loader reports a flash of 261120 sectors (rkdeveloptool
+> rfi), that is 0x7f80000 bytes, so it erases and writes the NAND only up
+> to there and never touches the last four blocks.
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
----
- drivers/perf/arm_pmuv3.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Thanks for testing 2/4 and this one, and for tracking this down. I see
+the same limit on a Luckfox Pico Plus (RV1103, also a 128 MiB SPI NAND):
+the rv1106 usbplug loader from rkbin reports 261120 sectors there too.
+Reads past it come back as 0xff without an error, even at sector
+1000000, far beyond a 128 MiB chip, so reads through the loader don't
+reach that region. I haven't tried writes.
 
-diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 03359e078301f..b19dccb1a9198 100644
---- a/drivers/perf/arm_pmuv3.c
-+++ b/drivers/perf/arm_pmuv3.c
-@@ -1559,6 +1559,9 @@ PMUV3_INIT_SIMPLE(armv8_rainier)
- PMUV3_INIT_SIMPLE(armv8_nvidia_carmel)
- PMUV3_INIT_SIMPLE(armv8_nvidia_denver)
- 
-+PMUV3_INIT_SIMPLE(armv8_phytium_ftc310)
-+PMUV3_INIT_SIMPLE(armv8_phytium_ftc664)
-+
- PMUV3_INIT_SIMPLE(armv8_samsung_mongoose)
- 
- PMUV3_INIT_MAP_EVENT(armv8_cortex_a35, armv8_a53_map_event)
-@@ -1614,6 +1617,8 @@ static const struct of_device_id armv8_pmu_of_device_ids[] = {
- 	{.compatible = "brcm,vulcan-pmu",	.data = armv8_brcm_vulcan_pmu_init},
- 	{.compatible = "nvidia,carmel-pmu",	.data = armv8_nvidia_carmel_pmu_init},
- 	{.compatible = "nvidia,denver-pmu",	.data = armv8_nvidia_denver_pmu_init},
-+	{.compatible = "phytium,ftc310-pmu",	.data = armv8_phytium_ftc310_pmu_init},
-+	{.compatible = "phytium,ftc664-pmu",	.data = armv8_phytium_ftc664_pmu_init},
- 	{.compatible = "samsung,mongoose-pmu",	.data = armv8_samsung_mongoose_pmu_init},
- 	{},
- };
--- 
-2.47.3
+> I end it 1 MiB before the end of the flash, which also keeps the two
+> blocks that are marked bad on my board out of it:
+>
+> 	reg = <0x00a40000 0x074c0000>;
 
+I'll take that into v5, with your Tested-by on this patch. The reason
+in the changelog will be the loader's limit: the partition then ends at
+0x7f00000, 512 KiB below what the loader can reach.
+
+2/4 changes in v5 only in the SARADC's reg size (0x100 to 0x200, from a
+review); I'll keep your Tested-by there unless you object.
+
+Simon, your U-Boot series for the Mini B has the same ubi partition
+(reg = <0x00a40000 0x075c0000>), so it would need the same end.
+
+Thanks,
+Weihong
