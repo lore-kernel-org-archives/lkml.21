@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912506;
-	b=o5QV1JjI7opqDPjYn1l713GaSEhISFtjVBLN5Lp+SK6/6mmWngnr/O/gYJcc5fLTFeK6
-	 l3js41D0WfR9AXZPVntnAnyXI1zwaKhA69x6fQFmcehqNhm61UWS7FSFuc5s6QRJDoEfU
-	 Mnf4vl/Pdcuh2l0Nk+I14v0lz4dh7//WQhQ17aekgdIg4N6r05krdNy0RaDuU5uEbLEn1
-	 /XzZK+Lj0UXXi7S+MhcOLW4O0crY/7nnmjDhhQTzegc1/D9Kn/DtXDqSYWaYXAPGwrgRI
-	 8tT9I0AO+6lZ1IbnvuPcTp4z7V1TmHxTY1EFTCphZwJH0KY4XhEE0LJ85gs79/eiXKA==
+	t=1796912510;
+	b=jWowZ7pFvicOHoJ5bQ4YBnawj5ybA9Jv5JIMozhCNxBgMTacZ12NPgjMoGUOdZck7Iy0
+	 pDkasIiApBX8bFvaPCSSgiIXqSAKU8vWtp4+I9QuY5kPppNtTQyILjl87wyouwUaRwrwk
+	 kV/htdB20jZ3+i2lvylHqnYSqMHtnZxXsVxk4hiHWRoLbBc574btCxWVefRIGk0qcDpIo
+	 emVhO0SW8Wd8pgh22rmBpFoaMm3CdJUUxcL0awwbf3UJ31qW2/OfyadseJAE6CqI1Th9H
+	 P3o+fgNPgeNyjDoGD/SSP1PMTN0W+hNQeyuFcFidgF/FoHIykFT25fcn3LzaKynm03w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912506;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=TnuJ/9nDNHnEyyDZoO4uBSVs3Sb64egQ7wZzQFQyuvk=;
-	b=n7pzSZXMzOMpqquUhtktLvKqgwCEZ8yTEOpgeOQknPDqiPBA10US8hQkNIYVl5D6V5aI
-	 N5IYcU0Tc7bZRGEnqgHftf9RhzZx6t8JroW93ulmSc+jb11mF42wn6xV2OPCu2VT/fMe2
-	 GAaudrEegnxg81mZ/Ar0wYA25SobwpwZLq6vv6+ra/Iru4tDjHDV3iz3s1IIiEPRvmBaq
-	 DFuc1KTkeLJ0d6lZzpnSu2TcbkLQpg9dyDAUweoTL8MI3ooAaMifyiDQGVGL4o370QmXz
-	 mRxjqeRjQJZv3R6VEgfHtzodwxe/iWem5D5+ilQ7fRibrvcXfnVW/3J9ajpdSWfSL4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912510;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lsoqeTBc46ZvlnX7Fr8/82bg82hkVSHLxx7DyTYL7AA=;
+	b=vF59E34JjKbD8pQdtu9Bb7x5sVeV9zUxkCoSiNqtjQ+DskgQHF28O3JKHKilK0BXMI/n
+	 1OQKQzoS6oethx4IXuHRABxiOaQhs5kXrZfhM3m/EmVfOx9v3GgwKb1FVV81Jq8tG4BI9
+	 37rfUSqf8xMwHVqL9BLfGqwbLrKOrsTVyNujYGThzjz5XGzbCF29SD4XnNBWOV7Rp7rDS
+	 qusXbljGenoRgkCLSHbvM8eKRgzYRSGs1fi4rrsjRBnE+wiXYPnXO0vw0c6KzTgjJW1bg
+	 kq8AnxwYYB35AoAMdNzk1lRDnhuxRm26YTjvGQnsO+i7O58neIhLY01ISDPRh3Vmnhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2Dt5ghx;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RleKfoW3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6C1606A6BF
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD6C1606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C87B606A325;
+	Thu, 10 Dec 2026 14:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b2Dt5ghx
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so4197195e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:21:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912504; x=1797517304; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TnuJ/9nDNHnEyyDZoO4uBSVs3Sb64egQ7wZzQFQyuvk=;
-        b=b2Dt5ghxAbxhoPSQ4Lk7ZJldA7ZwFPE5tWX4HktIMT0QVF6lwEULIHQPIErnI1Y42g
-         foSWNUIXUeF3VRZn8akQ0HpALHdY2I6Bj/RztjS95ZgJLVsMyaExEDb0Q5LQ7Zq2Gh0O
-         wDFzyAVq3FAqV4AN3EiTIg6hIhtXG7kA6stA9Rjgbc6zZLbb6vHDx0MQPriW90Cbk9Gy
-         ZBCPZJiW+hn2yiRyAnQAHaKRyw8zfbVZT2Om4ajf6Vg0XNyCqGMsY3PUarRJkmwjK2qO
-         CVyvr7diwyaSSSqVn+c8gCwhiCmrVkx/pC1mAgRHHz1GEtUfG7m0Bt3eX0ctNz1ENOZo
-         A+3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912504; x=1797517304;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TnuJ/9nDNHnEyyDZoO4uBSVs3Sb64egQ7wZzQFQyuvk=;
-        b=UbxpamBzsJb6JWcckzeI3riR6WtBiO7tMZ/JdNXKIJYcHyUAyWBvHJ0Zc2e2TaDWXu
-         Xqz4WO8Dr+5cy9OTewUs3hRLoiIxOrJtwZmvqK4u3x6eAcFDB6Dii1SQkuYXDDrDlEFB
-         Z/2eQlNFnx/N1pxG3kJHN3Nw4podILmwILWq/OPuAI863wwtj2l/CnBGv9zOzbSYBkuG
-         6gM4/EWFsFwxq/BADjN2lcy370Nf4/P2ME7n/JIR1ghtgCOrHtEx5DAnipyywxUK//nA
-         1y+c3YSDSRmMBbPxwI4344Vky8Z9AFreW3pNxktae3De68yOghpvb0QrOIbW70LnIhi+
-         IWBw==
-X-Forwarded-Encrypted: i=1; AL+hErGgsm3Tks2uYhSW0SgGQpvx2zqLUT3We/nmbbcsJe+yQ12m5S+8nYJa2ejjgKm0H7cObetiYlBf+my1OUo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uC7TGNcw3Lcip6PbklzyAjk44YzLFZKc20BlLyaVf5KDr7RK8
-	HGVaiS3Hu+VOLG+8IQyH2tAFKV6qIgQqYlSWN+itlydYQzIyTzSjVqCA
-X-Gm-Gg: AZFdTZe4T8w4iXTNcikj/LPCWOKV21ok716iQXgzlk/dJrMxMvOVOXn+uFgShVxpFpa
-	GLQW9Gzs6d8FKCXJPKPwmY85NVQexhr9qEuM9Ji3oxw85IGvHeJAXmMLMKcVuj7/AuUVN13VtSe
-	3Bu+HW+N8bqR8kdd0uzZTWxxdOusUDLUfvUR007cQKoiNS+dZ4Dlk7r/+BdFr3VpVd0zn6fge4N
-	9LzsHYrIu7wGZfFkRsKmMxma/ldN5EjY7jOL/Eh585pFYi+Cs/XGt6Q3joJ3WRzIN8L9+VXVgUT
-	vyd8uRkD29BxTvxb0a6IYbLZZrwslxeK7yFE8czOUnDcVa7CT3ZwQeL0lv1/l0+QKKu8gfa0szb
-	JuEFCRLG1ZuYASQjTF4MVCF7iqvj0kV8uq8qhO0XTsmQQ5v538kXEr/LXbFY32D6RjfOTuhFe1L
-	8u/wocseUzzr+3AQ2+lnlvqeMbs3xKImiwMtVyudKbbJ8SZedl51bnxuMKzqGLr6kNv5menKbtF
-	hO1PKQ1Pr40VSTi0lLmd0hh2RY6QWkeEXREL6l7qW+nAIEhogHpDW12UdUBdo58Uq2MCijknCzv
-	2/wEUk0J/lFJ+PU6AX1aYs5ImLfyo2AqOXp9PM7xUaQ3ti5T8gmIxfbrHcn894GuJFLLRi9S2Rq
-	J
-X-Received: by 2002:a05:600c:3b04:b0:4bb:d24b:91da with SMTP id 5b1f17b1804b1-4bc0ed66394mr106336275e9.33.1796912504076;
-        Thu, 10 Dec 2026 06:21:44 -0800 (PST)
-Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:43 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:48 +0000
-Subject: [PATCH v5 08/10] soc: qcom: socinfo: Add SXR2250P SoC ID
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RleKfoW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C39E1F00A13;
+	Thu, 10 Dec 2026 14:21:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912510;
+	bh=lsoqeTBc46ZvlnX7Fr8/82bg82hkVSHLxx7DyTYL7AA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RleKfoW38Ry9k+pe0AK25YKc3TK5smcIwXUnyCSaK3L8VkZ6VxBfOWOQInXNJlPEV
+	 e6h5KG8rrXQr5xAHCZJqwdmSGMUcpPSYOsWxsjsfBJnD+6cVJuQcPXzjFzdaVLpLKB
+	 m6uZVg7Vy4gcebyccxl6veSQZXA9b0+rni+LHAJsHd586VT9ZntPP4SKtPiiNnsjA4
+	 GItkKsEwtEBaV1MGv9CSXioOkwtkIDmkbH2wa/ZX3/ALbyOFVaMvvVrrdZH+p+Y4K8
+	 mjJQe4c6ngpXMTdPMFPr0VjMsv/VVtg/SvFY0y8oAvhc7F2r1DobQHYAvsk5qVQn2I
+	 2XJ5Lr6JP7cJg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 8/9] mailbox: arm_mhu_db: Initialise channel registers before controller registration
+Date: Thu, 10 Dec 2026 14:20:30 +0000
+Message-ID: <20261210142101.2525555-9-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
+References: <20261210142101.2525555-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,72 +60,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-halliday-dts-v5-8-43cdd5b695dd@gmail.com>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1280;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=0TEV+PmG2AXZY3/qzSypHYsOGcmB29liY3lBLwzGes8=;
- b=+pOSr7kkyFb9Was3xR4nGe5C4zX0iV5TuHY39gNpA6joJWl4GSxIEP1LXIYpiIx1xWjrdG6Wy
- acrUvC2+XdyBbmDeKGi3z2xQa5e0LeW5ynJD0C2AgDfSFLHy3IaW8Ph
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
+Content-Transfer-Encoding: 8bit
 
-Add the SoC ID for the Qualcomm SXR2250P (Snapdragon XR2+ Gen 2).
+mhu_db_probe() registers the mailbox controller via
+devm_mbox_controller_register() before populating mhu->mlink[].irq,
+rx_reg, and tx_reg.  A client binding immediately after controller
+registration can therefore dereference NULL rx_reg or tx_reg pointers
+in mhu_db_startup() or mhu_db_send_data().
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Populate mhu->mlink[].irq, rx_reg, and tx_reg before calling
+devm_mbox_controller_register(), while keeping
+devm_request_threaded_irq() after registration so devres continues to
+free all IRQs before unregistering the controller on unbind or probe
+failure.
+
+Fixes: 7002ca237b21 ("mailbox: arm_mhu: Add ARM MHU doorbell driver")
+Closes: https://sashiko.dev/#/bug/linux-2f1b809f-5c0c-4cd3-b99e-53265de37a3f
+Cc: stable@vger.kernel.org
+Reviewed-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/soc/qcom/socinfo.c       | 1 +
- include/linux/soc/qcom/socinfo.h | 1 +
- 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/soc/qcom/socinfo.c b/drivers/soc/qcom/socinfo.c
-index 1b18f3d7c061..d63d7864b7b1 100644
---- a/drivers/soc/qcom/socinfo.c
-+++ b/drivers/soc/qcom/socinfo.c
-@@ -553,6 +553,7 @@ static const struct soc_id soc_id[] = {
- 	{ qcom_board_id(SM7635) },
- 	{ qcom_board_id(SM6650) },
- 	{ qcom_board_id(SM6650P) },
-+	{ qcom_board_id(SXR2250P) },
- 	{ qcom_board_id(IPQ5321) },
- 	{ qcom_board_id(IPQ5424) },
- 	{ qcom_board_id(QCM6690) },
-diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
-index 1241a26008b6..d33b26d50754 100644
---- a/include/linux/soc/qcom/socinfo.h
-+++ b/include/linux/soc/qcom/socinfo.h
-@@ -170,6 +170,7 @@ enum qcom_socinfo_feature_code {
- #define QCOM_ID_SM7635			636
- #define QCOM_ID_SM6650			640
- #define QCOM_ID_SM6650P			641
-+#define QCOM_ID_SXR2250P		649
- #define QCOM_ID_IPQ5321			650
- #define QCOM_ID_IPQ5424			651
- #define QCOM_ID_QCM6690			657
+v1 => v2:
+ - Collect Reviewed-by tag from Sudeep Holla
+ drivers/mailbox/arm_mhu_db.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/mailbox/arm_mhu_db.c b/drivers/mailbox/arm_mhu_db.c
+index 9f1c7bcfdcb4..c825f4ec43cf 100644
+--- a/drivers/mailbox/arm_mhu_db.c
++++ b/drivers/mailbox/arm_mhu_db.c
+@@ -297,12 +297,6 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 	mhu->mbox.ops = &mhu_db_ops;
+ 
+-	err = devm_mbox_controller_register(dev, &mhu->mbox);
+-	if (err) {
+-		dev_err(dev, "Failed to register mailboxes %d\n", err);
+-		return err;
+-	}
+-
+ 	for (i = 0; i < MHU_CHANS; i++) {
+ 		int irq = mhu->mlink[i].irq = adev->irq[i];
+ 
+@@ -313,6 +307,19 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 		mhu->mlink[i].rx_reg = mhu->base + mhu_reg[i];
+ 		mhu->mlink[i].tx_reg = mhu->mlink[i].rx_reg + TX_REG_OFFSET;
++	}
++
++	err = devm_mbox_controller_register(dev, &mhu->mbox);
++	if (err) {
++		dev_err(dev, "Failed to register mailboxes %d\n", err);
++		return err;
++	}
++
++	for (i = 0; i < MHU_CHANS; i++) {
++		int irq = mhu->mlink[i].irq;
++
++		if (irq <= 0)
++			continue;
+ 
+ 		err = devm_request_threaded_irq(dev, irq, NULL,
+ 						mhu_db_mbox_rx_handler,
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
