@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903151;
-	b=2d+aSQUvrDqUEQ3J4EltYLy8YU2+zb0hvrjRgs5dDvqtNmRxttonDmqxk7b6oDdP6Hbx
-	 NtKPqnF7eHsO0iq67DU43B2wzoxPmzz+K5Wp+Dbq86BXQWINAN/OrKdwGdAQ6erByQr2D
-	 XBYQ4BN6gMZeRCSQ1qaaI9X2H0OnPFoTZKqFYxwZ7wg1H7c+pGwlora8pIbkpgiSFh929
-	 g2LlbpMUujXb265rvjxl/g+waNYyq1stkTYgXojcgBNpwoQiofkAD9QX8tSkXMZUDWHZ6
-	 obKHIG0QcRPwmsORo72kr+iCo+rsDMoNgS08ysKqfCOwCkigzb+pKXTfVGy+brSM2Fw==
+	t=1796903165;
+	b=M+vm772Mrth9Rtkd1l9P69ADeNxx1zxjkrKbhHkJs6FTR6u6qyaNeGyKV8OLoAotloFe
+	 foYhlU+5Dy6KLn+5TadI9cmGSwvouJ5z1yifiNvOjJYXm9CrDxrUsTOXGRfylxq2blgyc
+	 GqPJBYGkj3CmdL4/Zld8m7FuWzcoYcV25aR2Tso+QxNLJoV8X/0iXwPIio6rebPpdi9Gz
+	 nS0Wwxw/R60w795+TE2NkfLxUCWt/9yBIK69zecQytw6lc8LWxI4HA/l94rhfWr0mri4L
+	 R7yJrihUGIxTsx1GInL0oDTwQ6QAM/ak6MYh9mPDTmZZzAvwh1pgcmTcF6jsti6TIBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903151;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
-	b=eu/cPquCBZBS3Xje/jR809WpDTdg8LAAnFvIsAsUaZFmD+zeoxWzZowKCGlia1QqChzq
-	 rxjr7hjXm9812sQCuHV5l3tVWYkFoJADyYyNhESUigMLWihBt+iMhuCQYBMraFl6YAYGD
-	 hJGegibg7Z7EekUg1uKTVsoBGZ2pVKv8H8kgRtCB17MDSiK+PDFvICHc9OedQgICqoVM7
-	 J7UmVMo39Sd1XRyxSkleKNRGrgVdAeuVx/hIM7CJ3ITK4QaZh/Ymss1BpX0h85xife3wm
-	 2N2mTc9cqn4CEguHcttWSJiXuG/QxY32f1rABNniPlqAkQbSrYGfjEfg70f/K5Fx/Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903165;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vZdZguz4EHoY28kb9fN6JW4Kt1Jzw6NCIKP3QOCS0WY=;
+	b=3WHRR/31F/jlpiNYeAGp9fwPqM5TREikmNq4VLNkKu25xPU2mirLK4CIBGfpvj4UyLhs
+	 nd8wVoXrlVuF/lg7cf7MoAMOBAOj8nTTVf5xs9F2NZJHYCqtSL3KEW8AJkEJUa6B59v7S
+	 aG9Se/3wpDddiFP/zBVEXbqLvVqQEJu4mKaBPxcba5rGdpdoQ+vxdECeMKbiGnIWlvrUI
+	 T61JS8r//mml0Hyl/sCQdivZHo22Rh/lMBrZVbPJSjWFgGxQVD3k5buqIe8TeaEVsuCVY
+	 k8xH1yloEkczUYJAXvhqfwJ55f3BQbEtVCSS9sULmH9/Ds9hRYJCbserQBdxH/feyYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OIJtzKMZ;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC20E606A31A;
-	Thu, 10 Dec 2026 11:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC20E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FD0606A330
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FD0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OIJtzKMZ
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so492044f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:46:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796903151; x=1828439151;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
-  b=M1+9CnvRKNPComc3uLAXcVze4zKdV44dMBepw2TfmuyQeh05jPWUhHTj
-   pp6eL1SXitbqS8WnDNldQM4UPq1247VipiptuzLUW1hI92GVXdH8ml/Ij
-   oF8k5DdOeiKD2Jzfx+Cn65cJZ3z20cicRyqkqwbCT7SMY6ZD7igi+a5D2
-   VnPPFw5LQHVaBw362xNzOtOBWI8AGM0l97GH9hZz0oy10Q9pPSxPBA4p/
-   s8y6G6mhQvmmtbrG4LCjYGPbC4dGtE88n9dWNHq6YJgC4B7eFv8tL9Oyi
-   LoPGUfPY56LuQPJuPZNtqFsQVV9ISZ0iNUxFhVctJjx2kZIh/746v/CHG
-   A==;
-X-CSE-ConnectionGUID: Znv/iT85QnGITrabXGPcWg==
-X-CSE-MsgGUID: GYHS7EY4TrSSEULAeJSQ0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5816650"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5816650"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:45:50 -0800
-X-CSE-ConnectionGUID: QL4BscOsQ0yw8zC/vUhm6Q==
-X-CSE-MsgGUID: lkbCUoGyQJ2rdMhRJkQ+GQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="16173062"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 10 Dec 2026 03:45:46 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbcal-000000005ux-0Txy;
-	Thu, 10 Dec 2026 11:45:43 +0000
-Date: Thu, 10 Dec 2026 19:45:16 +0800
-From: kernel test robot <lkp@intel.com>
-To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: oe-kbuild-all@lists.linux.dev, Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
- register access after bus hang
-Message-ID: <20261210193936.i8gcNiK1-lkp@intel.com>
-References: <20261210001619.110708-5-rosenp@gmail.com>
+        d=suse.com; s=google; t=1796903163; x=1797507963; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vZdZguz4EHoY28kb9fN6JW4Kt1Jzw6NCIKP3QOCS0WY=;
+        b=OIJtzKMZdmau7L8bhk0hppOuv1zOp/5fZP4EvggmY67MF6DqStf0rECSp9m9RnAYlx
+         7hlmpHZ+wwrPTdTqTW/BTNam6A2n8bT4GUKeQl7yPqPmFfHLx+cDT/e8qsGuz7Rt9hwV
+         bUKxxfLWLUGd0pXKZXYRRtKBsir/MmNlfoTOQ5hCA5dkzL6bVYc6b0kSABSJza1TlQ+1
+         bTAg9Jxt9uctOJfGhrhuESBhvON5dhLhB6lRsqlrc0IknxPV1g/+BUHf/whO2vhmGHGB
+         6chp7MgXGqOqbuvutR1d+hyD8AhPVVyGngNodq/UYPTuOnhn8BHNgsAwFJcRJQym3CQa
+         ZIzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796903163; x=1797507963;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vZdZguz4EHoY28kb9fN6JW4Kt1Jzw6NCIKP3QOCS0WY=;
+        b=PzXz0vHuAm7E7Dp6psYz1LO7rfq2nZc28BxrYThXwy65m8hn7LLkuPwgNCGpo8yNfB
+         DW65kTgKH34DBvIVuGGNxBRkzSOkHb+533MFj9zKr2zSUH0PS/ZE/l0EE+WFcg++mFJi
+         bifG8a/rgxC8+RJOCcR3yzBblkCVEBnVLrSTiFf7n9W2Zi9d2FLf77uyvkU1ulvAYi0j
+         YsU75UL3hKLWoV3Y2U/EPMl66RR5llP+1GoD2T1xh56l/Nojtj1CYX4d19HVshcCrksc
+         GSrrLxjc2kS/iSdUJydgYJbfqOIDvuKVmyuNG5h7max8PFHkzLqmz5PSVrcDdr7b/oGi
+         JALA==
+X-Forwarded-Encrypted: i=1; AL+hErGZvlhn2coVDqcAmbpdyFXhn+i6Uej598H5ex7qq8wMEUSDllPnjCO2FPFLJMRKI7qh6+lHePGSxDAdKJA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVscVS1XWaOhrzqbndKClnHr4GJfVRDnDooL/Q3gP3WGK/isEP
+	D1oIRLxgpVed38pujixGALfO6tbhgCt70lf5W29aZ44OTsDVEwepWdldxSCeFeNaHqw=
+X-Gm-Gg: AZFdTZf9zimr78m91BC9vRX6tky0bwMYAVKw0mjh/ZgAbExSmNAOqcrD7o27Ec4hXJI
+	t8amkT0JexWLnVJcLmUSFOP6NIlglfzHUl1llLMy5aYFTOUDIFK1W9oeB8UxGG9SdOxTs3ISY8l
+	2CovTjMEQb8ws7j67epZ0BQWtcEQMWcxgblg3bDDaYukJy1bfwMqGFo8hgC+A2QuGXZcgVQWfVc
+	Idx3yE/xmNG9tu0T1ruI2m+MYccgBlFfLS8NSUcgFJMp5t48mkd8Elh7uWBaas5zde8CtrlUWzy
+	pPeLOfPIW/6hy1fRIwPEfsARKCUQr3zEG2AmVqObmVKJnmX4ZqXAIhKe0tFSg1NJvFIaIyJoKAh
+	afsfpRzx5wqsQdGHJ2dMgL0HEbB6hzSyq9SEU583iJPCwODbWGtCSxIgNy1YVKwGq5NHZs9+APp
+	3jIOvXxWFyZK/ZnAbXsMDwvBVJeATSQIPAGIk6I1qSNmXyDLST/iiz3e6Kk+6bHOEi7nvPRsKAP
+	HYI9Nn29lAI+N0M8Du9EK4Zwy/97YolKALuqIRtnQladmRq+ejvYBs5dKXqcbzlG+t1jm/9xqeW
+	Msd77meqRSp+xKQQlb6a4j3YkNGbloPAplicYCAM10+t8MZrifZXdniqfS/EDMvFAI8FLQ==
+X-Received: by 2002:a5d:584d:0:b0:4b6:28a0:2b2c with SMTP id ffacd0b85a97d-4e047fecdb6mr10396515f8f.21.1796903163146;
+        Thu, 10 Dec 2026 03:46:03 -0800 (PST)
+Received: from ?IPV6:2001:a61:139f:7d01:401d:742:6d71:beab? ([2001:a61:139f:7d01:401d:742:6d71:beab])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a6188edsm12663204f8f.59.2026.12.10.03.46.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:46:02 -0800 (PST)
+Message-ID: <38f411a8-ec1c-498b-95fe-4c257308c009@suse.com>
+Date: Thu, 10 Dec 2026 12:46:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,70 +92,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
-
-Hi Rosen,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on wireless/main]
-[also build test ERROR on linus/master v7.4-rc6]
-[cannot apply to wireless-next/main next-20261209]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
-patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
-patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
-config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210193936.i8gcNiK1-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c: In function 'mt76x2u_resume':
->> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: error: 'mdev' undeclared (first use in this function); did you mean 'dev'?
-     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-         |         ^~~~
-         |         dev
-   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: note: each undeclared identifier is reported only once for each function it appears in
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] USB: cdc-acm: do not delay TTY write wakeups behind RX
+ error cooldown
+To: Chinmay Singhania <chinmay.singhania@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261209220405.68881-1-chinmay.singhania@gmail.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <20261209220405.68881-1-chinmay.singhania@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
 
-   112	
-   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
-   114	{
-   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
-   116		int err;
-   117	
-   118		err = mt76u_resume_rx(&dev->mt76);
-   119		if (err < 0)
-   120			goto err;
-   121	
-   122		err = mt76x2u_init_hardware(dev);
-   123		if (err < 0)
-   124			goto err;
-   125	
- > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-   127	
-   128		return 0;
-   129	
-   130	err:
-   131		mt76x2u_cleanup(dev);
-   132		return err;
-   133	}
-   134	
+On 09.12.26 23:04, Chinmay Singhania wrote:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Hi,
+
+thank you for looking at this.
+  
+> Move tty_port_tty_wakeup() onto a dedicated struct work_struct
+> (acm->wakeup_work), matching usb_serial_port_work() in usb-serial.
+> Keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork, and
+> cancel acm->wakeup_work alongside acm->dwork in acm_disconnect() and
+> acm_suspend().  Because schedule_work() already re-queues running work
+> atomically, the EVENT_TTY_WAKEUP flag is no longer needed.
+
+There is an issue with that. Let me comment inline.
+
+> Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
+> ---
+>   drivers/usb/class/cdc-acm.c | 16 +++++++++++-----
+>   drivers/usb/class/cdc-acm.h | 10 +++++-----
+>   2 files changed, 16 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+> index 6281b18..94c2106 100644
+> --- a/drivers/usb/class/cdc-acm.c
+> +++ b/drivers/usb/class/cdc-acm.c
+> @@ -608,8 +608,14 @@ static void acm_write_bulk(struct urb *urb)
+>   	spin_lock_irqsave(&acm->write_lock, flags);
+>   	acm_write_done(acm, wb);
+>   	spin_unlock_irqrestore(&acm->write_lock, flags);
+> -	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
+> -	schedule_delayed_work(&acm->dwork, 0);
+> +	schedule_work(&acm->wakeup_work);
+
+This is the only record that tty_port_tty_wakeup()
+needs to be called.
+
+[..]
+
+> @@ -1650,6 +1654,7 @@ static void acm_disconnect(struct usb_interface *intf)
+>   	tty_port_tty_vhangup(&acm->port);
+>   
+>   	cancel_delayed_work_sync(&acm->dwork);
+> +	cancel_work_sync(&acm->wakeup_work);
+>   
+>   	tty_unregister_device(acm_tty_driver, acm->minor);
+>   
+> @@ -1692,6 +1697,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+>   
+>   	acm_poison_urbs(acm);
+>   	cancel_delayed_work_sync(&acm->dwork);
+> +	cancel_work_sync(&acm->wakeup_work);
+
+Here you cancel the work before it may have been executed,
+while the device is in operation.
+
+You cannot reschedule it in resume() because you don't know
+whether it needs to be rescheduled. Thus an event can be lost.
+I see two ways of fixing it.
+
+1) the conservative approach: keep the flag and check it
+for a reschedule in resume()
+
+2) let the work run on a suspended device
+
+What do you think? As is I am afraid the patch is not usable.
+We need to close this race condition.
+
+	Regards
+		Oliver
+
