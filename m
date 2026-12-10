@@ -1,71 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928439;
-	b=5Je5tox3c9Ai4BTlhOu6UICtJG11J/GUaN/djYnScSPfcNjP4ZfWp951Ahm9Zd41avth
-	 +7s8+/K2guFUoScaRTnhGr/BImLZu4pK+9qg6e+hx3P/H2wXQbgKYja4VG66Hwn80L2Ww
-	 46CbNZI+3Ehekw+vVXD57UZx0+7OhqqXvMIZ905vG9jrn2sfQw6mh0l0GWMTknRhfStOj
-	 GiYNJCzJMe1SC21cGTcgNRoXpZwPw9bPS5TX5n/b4Fnii0pb3mPYn/oVhbYF6SITwAMpj
-	 inu9yvupRYcv+9hGEB+cVKjSdNpJTzY1VTbEb79TgAu0xKRLYz6xJr/lBR5qqw1vXvA==
+	t=1796928450;
+	b=dDyQQeGpxYj/Lu0N2jK+q3cv1osA7cmnqINdDwrmS0wJZtzk+e8zckhIiL93QmMyYn7y
+	 XnmU1Hhnz2kIfbJEGfDTKmJ4fT4a3y504UVcNSkYSmDcFBvCAGjB2AYdgYMJ6/jDkZJHk
+	 kez3WJxJeYcHUr3C1pwCepuv8yYToGF1ESbPTkdm0oVc2UXdYdnhJCCVwJq6+AZiwjbQy
+	 z3+qR7LK+LheucQS+JHginwSKo5Yn2ikLNxTHTZpe112hzlQkULHiqXbYBnXZd0CnTCmC
+	 S4xsuoDJclGI5AGov+33fGYpKOYeWvXlOCFMyh+yM1zCcLy/NTiThYE50J9qclyfmvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928439;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=G3XqZwYvG6mWRGnEYbAa95SA/6rs99E7I+3LiWkjW8s=;
-	b=H08k2hCPg/H66frEnrN919pv0cX720/9L+P1TQC+kBFRrdyBa8vWQA4SndufsL3c9O8g
-	 l5rLEfrpyYZsBi8/XFYTlmqPcgNaLVaoYoeIKmHVNL2z4xwAGi2uc1V5UUj9j4xHc3mMf
-	 jyUk8vdfHkbaU4aWJ/jJC2Z9u0kKboa+dMvbXI1C1JHKkD0XVOeYtoLZi7mRmKHvyeekq
-	 fqPSJNgAdqMfmVK0O3WHbpQohl1azSV36ZAKOPW5OnkRaLEIcVkZgHUmHKH1K9EAusyRH
-	 O7Y3GANZH8rEtXGRQXVxWYzgK1B8sKhr2dQw2Q2VH7+X2da982VOgu3nRSAkfYx6u+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928450;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r8BG8tBEgv8kihajXFZi5djm9jWAiBENE1x/F9Cs45k=;
+	b=uu+Zm0cTjL/WR1Pwi2UJKtBysfy3rLjVoBIhVFWsikDCgkEYllRxDJvCNBSM5XrXA9aF
+	 nONGX+c9/mjHE7kEZE/4bcFvn1iEvjIrUO0W/4tpTa3yqc1/fqwlvW4f6jaiQD3s3aeFP
+	 101A+/LBhkWaWTyK+0M5ikyH0beIL4LTxkx5sCqeKf98hucVKUlSJXUsqguqKo8YfyRSX
+	 PNqylotYKrRH1kxDwg4NhzLwXuRu7hvU8HCemw5EDA4LLDNWQDel7PHR69HcnXyuhSGj3
+	 VXifK3W24MZIR7rv+SvCYgGF0vHkdhh3jBWa1rDredIpZvlJ1IdIhNn/vNoAxQDx25g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=SD7ZBtqw;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CV5ITIvD;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69404606A31A;
-	Thu, 10 Dec 2026 18:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69404606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F309606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F309606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=SD7ZBtqw
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 9FD3DFC2FE;
-	Thu, 10 Dec 2026 18:47:16 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eStoYvE5dwM8; Thu, 10 Dec 2026 18:47:14 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 83045FC00C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1796928434;
-	bh=G3XqZwYvG6mWRGnEYbAa95SA/6rs99E7I+3LiWkjW8s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SD7ZBtqwCTCXs9qcsPvBNrJrfWlvjKnx1MJx4i7QeCe8tbAi9FfNpmblLpQGWiAQj
-	 FUwzeJamcFVNedcDUZVQQN8GLM2FyNhjBjeB9mUcoI5VuN9YT3cTeCNXcyw1d6Vs1N
-	 mBW4bCRMCzP3hyMmjhTJ+dBrOlSmx6DAWo/NJarmWYg+p/A7thNEM16oBnmBGGT14P
-	 UcdPKbiHuLESN4A+EQTRkVLjPETQqthoVGnqHO/vH0KWYn5rWHTKAB/GhOBuVw+mg7
-	 UW92/iLKQe6skex9PnXnL5iU5M3Qndsp+UoNPJFn61V1RTJejZrOgxVfIQ3P14Wus4
-	 WnkTS0Dkj321w==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH 2/5] platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-Date: Thu, 10 Dec 2026 21:47:05 +0300
-Message-ID: <20261210184708.21734-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CV5ITIvD
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862b2e1885cso298816a34.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:47:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796928449; x=1797533249; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r8BG8tBEgv8kihajXFZi5djm9jWAiBENE1x/F9Cs45k=;
+        b=CV5ITIvDPnZNi1PnExME7CA3cIqZo90xKaw48ar1MfzeMSrEAGIyhFCwf+F3hGzs1L
+         hwVzInTHaMLquHnOk8y5EwdNj7nt5ExulnpdLK2HDFDHTSMO7VUUdA7lqpyaatfH6qTF
+         jmoctHRKTNkfE+lSYedEOXoDyxRqGYKYkwEORO+QhFmbwWaJ+XsRobZxwDM/QMarRWcd
+         h2kSTLF+g1zTZOZliP1LoQXLiLYlGOjA/oD8tm1C8aR7JXhPuFEWeHSccHjH/HOFsizb
+         UonD5NYez2yoPC3ePN6uFdul5tOi2s6BJjiYCUls4+Ej8fMN3T2c5ggsHNBSP5jcbtRt
+         /6gQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796928449; x=1797533249;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r8BG8tBEgv8kihajXFZi5djm9jWAiBENE1x/F9Cs45k=;
+        b=HsFTdkzb8xBZ/5qDYyu9y3ySyli3kdZUErHwwfNFZ66IjP5arsFTI/ZYu+JfAytMMm
+         yfdCuDhIeggtaQPBHvyIKaeE9+9rP0MlXFweRjFKBuxxSOv1FrPslEI1pwHts8SWdon+
+         J56KPLsXfjh0H8tS0CzD0IYylReJXTExvS4e3rw7BIgFAxLOrcIgmbesKxBRrBYh984v
+         NIyx/tGzft28VEOcOtFdRcQ1w+JQ9wafy2gSj6n0pAW2ySVh6hyrYG4eywkB6cgQ/s0D
+         uAHzI1LwE6H86Zo7a4FYLF544XJmX/cVaGs7P7DN6q1nQG776HY3zCJKezkQeNbhEJLh
+         8+jA==
+X-Forwarded-Encrypted: i=1; AL+hErHG2Ev28H4VgRsGVlM19nob1p2DriP+rYpLKFOadsjxb0/+YG/eKNYbCfq4ooKXZZZe6MFvyJTD2S3GQww=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8GxEBBPYSkWOxJe68mGP3CzJcVtta4/yUEmsYundtT0iNW8y4
+	Y1rHvavSNWUB6YCWQg2YspWoJ8jOMLhJN8cSZ0fOltxh5Ij/VjP9OmtBJxDJ7lwpEt9mdEkGhsD
+	/3UauSw==
+X-Received: from iljf19.prod.google.com ([2002:a05:6e02:c73:b0:54e:93f1:313b])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6904:b0:4f5:4eb5:1cd3
+ with SMTP id 5614622812f47-57fc635146emr208431b6e.61.1796928449049; Thu, 10
+ Dec 2026 10:47:29 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:47:27 -0800
+In-Reply-To: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,293 +79,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
+ <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
+ <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal> <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
+Message-ID: <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
-control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
-(0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
-0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+On Thu, Dec 10, 2026, Yosry Ahmed wrote:
+> On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@googl=
+e.com> wrote:
+> > > at me for how awful I am for clearing sev_vmcbs[] redundantly for
+> > > every single vCPU being destroyed. I thought about it for a bit, and
+> > > naturally made the decision that you wouldn't agree with (as usual).
+> > >
+> > > It is an optimization, but it fixes a "regression" introduced by this
+> > > patch, which is why I didn't add it separately. Previously
+> > > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] o=
+n
+> > > all pCPUs.
+> >
+> > > Now, it's called on every vCPU destruction
+> >
+> > Why?  I don't understand why the fix isn't:
+>=20
+> I think there's a window where the VMCB is freed but sev_vmcbs[]
+> didn't clear the pointer yet, and if the freed page is re-allocated as
+> a VMCB it can miss an ASID flush in the meantime. This can only happen
+> if the ASID is the same, so potentially with mirroring or something
+> like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
+> VM#2 is being mirrored again? I don't understand SEV enough to know
+> what is possible. I do it on vCPU freed because that's when the VMCB
+> is freed and can be reused.
+>=20
+> New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
+> and new migrations should be handled by the new call in
+> sev_migrate_from(). So maybe it's safe to just do it once in
+> sev_vm_destroy().
 
-Register a platform::kbd_backlight LED class device with max_brightness=2
-(0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED | LED_CORE_SUSPENDRESUME
-when \GKBM/\SKBM are present and report a known mode, and expose
-stop_timeout (auto-off timeout in seconds, 0 disables) when \GKBT/\SKBT
-are present.
+Oh.  I see.  The issue is that mirror VMs don't own the ASID and so the ASI=
+D
+(owned by the VM  being mirrored) can outlive vCPUs.  The flaw with hooking
+.vm_destroy() is that it runs after vCPUs are destroyed.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- .../testing/sysfs-class-led-driver-huawei-wmi |   8 +
- drivers/platform/x86/huawei-wmi.c             | 206 ++++++++++++++++++
- 2 files changed, 214 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
-diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-new file mode 100644
-index 000000000..bfc6f7a39
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-@@ -0,0 +1,8 @@
-+What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	platform-driver-x86@vger.kernel.org
-+Description:
-+		Read/write keyboard backlight auto-off timeout in seconds
-+		(0..65535). Writing 0 disables automatic turn-off. Exposed
-+		only when the ACPI \GKBT and \SKBT methods are present.
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 6671bdca1..059d808e2 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -39,6 +39,10 @@ enum {
- 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-+	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
-+	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
-+	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-+	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
- };
- 
- union hwmi_arg {
-@@ -65,6 +69,8 @@ struct huawei_wmi {
- 
- 	struct huawei_wmi_debug debug;
- 	struct led_classdev cdev;
-+	struct led_classdev kbd_cdev;
-+	bool kbd_available;
- 	struct device *dev;
- 
- 	struct mutex wmi_lock;
-@@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	/* Keyboard backlight mode changed by the EC (Fn+Space) */
-+	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
-@@ -311,6 +322,197 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
- 	}
- }
- 
-+#define HWMI_KBD_MODE_OFF	0x02
-+#define HWMI_KBD_MODE_LOW	0x03
-+#define HWMI_KBD_MODE_HIGH	0x04
-+#define HWMI_KBD_MODE_AUTO	0x10
-+
-+static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
-+{
-+	switch (mode) {
-+	case HWMI_KBD_MODE_OFF:
-+		return 0;
-+	case HWMI_KBD_MODE_LOW:
-+	case HWMI_KBD_MODE_AUTO:
-+		return 1;
-+	case HWMI_KBD_MODE_HIGH:
-+		return 2;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int huawei_wmi_kbd_mode_get(u8 *mode)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*mode = ret[1];
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_mode_set(u8 mode)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_MODE_SET;
-+	arg.args[2] = mode;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
-+{
-+	u8 mode;
-+	int b;
-+
-+	if (huawei_wmi_kbd_mode_get(&mode))
-+		return 0;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(mode);
-+	return b < 0 ? 0 : b;
-+}
-+
-+static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
-+				  enum led_brightness brightness)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
-+	};
-+
-+	if (brightness >= ARRAY_SIZE(modes))
-+		return -EINVAL;
-+
-+	return huawei_wmi_kbd_mode_set(modes[brightness]);
-+}
-+
-+static int huawei_wmi_kbd_timeout_get(u16 *seconds)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*seconds = ret[1] | (ret[2] << 8);
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_timeout_set(u16 seconds)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_TIMEOUT_SET;
-+	arg.args[2] = seconds & 0xff;
-+	arg.args[3] = (seconds >> 8) & 0xff;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static ssize_t stop_timeout_show(struct device *dev,
-+				 struct device_attribute *attr, char *buf)
-+{
-+	u16 seconds = 0;
-+	int err;
-+
-+	err = huawei_wmi_kbd_timeout_get(&seconds);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%u\n", seconds);
-+}
-+
-+static ssize_t stop_timeout_store(struct device *dev,
-+				  struct device_attribute *attr,
-+				  const char *buf, size_t count)
-+{
-+	u16 seconds;
-+	int err;
-+
-+	err = kstrtou16(buf, 0, &seconds);
-+	if (err)
-+		return err;
-+
-+	err = huawei_wmi_kbd_timeout_set(seconds);
-+	if (err)
-+		return err;
-+
-+	return count;
-+}
-+
-+static DEVICE_ATTR_RW(stop_timeout);
-+
-+static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
-+					      struct attribute *attr, int n)
-+{
-+	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+static struct attribute *huawei_wmi_kbd_attrs[] = {
-+	&dev_attr_stop_timeout.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group huawei_wmi_kbd_group = {
-+	.is_visible = huawei_wmi_kbd_attr_is_visible,
-+	.attrs = huawei_wmi_kbd_attrs,
-+};
-+
-+static const struct attribute_group *huawei_wmi_kbd_groups[] = {
-+	&huawei_wmi_kbd_group,
-+	NULL
-+};
-+
-+static void huawei_wmi_kbd_led_setup(struct device *dev)
-+{
-+	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-+	u8 mode = 0;
-+	int err;
-+
-+	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
-+		return;
-+
-+	err = huawei_wmi_kbd_mode_get(&mode);
-+	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
-+		return;
-+
-+	huawei->kbd_cdev.name = "platform::kbd_backlight";
-+	huawei->kbd_cdev.max_brightness = 2;
-+	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
-+	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
-+	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED | LED_CORE_SUSPENDRESUME;
-+	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
-+	huawei->kbd_cdev.dev = dev;
-+
-+	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
-+		huawei->kbd_available = true;
-+}
-+
-+static void huawei_wmi_kbd_led_notify(int code)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
-+		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
-+	};
-+	int b;
-+
-+	if (!huawei_wmi || !huawei_wmi->kbd_available)
-+		return;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
-+	if (b < 0)
-+		return;
-+
-+	huawei_wmi->kbd_cdev.brightness = b;
-+	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
-+}
-+
- static void huawei_wmi_leds_setup(struct device *dev)
- {
- 	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-@@ -323,6 +525,7 @@ static void huawei_wmi_leds_setup(struct device *dev)
- 	huawei->cdev.flags = LED_CORE_SUSPENDRESUME;
- 
- 	devm_led_classdev_register(dev, &huawei->cdev);
-+	huawei_wmi_kbd_led_setup(dev);
- }
- 
- /* Battery protection */
-@@ -827,6 +1030,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 		kfree(response.pointer);
- 	}
- 
-+	if (code >= 0x2b1 && code <= 0x2b4)
-+		huawei_wmi_kbd_led_notify(code);
-+
- 	key = sparse_keymap_entry_from_scancode(idev, code);
- 	if (!key) {
- 		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
--- 
-2.53.0
-
+Hook .vm_pre_destroy() and nuke the ASID there, problem solved.
