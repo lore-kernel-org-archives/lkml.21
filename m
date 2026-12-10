@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925573;
-	b=Qmic6E9Uvn+iQ/BVEJW85Ucw85G54vFzyf6kowvmp/vbXjF3eA7byVyMN/B4aTA0ihM4
-	 lxK7nAENGydgEMhVpP3NOpDl5oHJEMyz2XPgBcyZNojx+clWjwaFVUSx2oazcvL7/iMq+
-	 ALCgDHvRNAgfMEatKfO/09gZRk2pIItv6YiC9q65Gas6PnXc1aJ/UgBblIf7IFP/xe1TY
-	 JCOSkz+XyU2FDyvpMphExDTmjH9hL5mchDlqCUBQIh32MtLsbUEoXRD7TXyjL4YT5dXZ/
-	 njPzIwDfn9QfffL+IzJTXXcj2xhIvHEfLCrbc0KyKtUhjBg/xBkEICSSSoCHjzFjYzw==
+	t=1796925577;
+	b=nQcnLTGFb6eTqu0fT/hh7C494ZNY2dUuHlDv0z4i83lyLQRcaiWi/nSXnTl8aNsUoQ/Q
+	 331/Y6VljwdeYubGXUC7AnsfGF77zav7Gx7QUHxDD0slmRf7jCv28IDLuudvL0DpLELGi
+	 BHE2BekfDkSilssLLcBPmJiRvt77QwvDhFxu5dysDIgqu9+52/caZB6j1Dl3g0kZ6CgU/
+	 N4IHO/SnZ8tpg3RJuLfeG90atTnucildZg5C59dPsUmsHdmoJB/pEbUhLgSmnZBL7kVz6
+	 kdAzvDXuRjLci2e0MUEdLrP9chS0dViBi71U841NBCb6Q1v6pozAT4TEJ5YWTIIL6Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925577;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=y+7WF+STZbGNyHGbg/1WtjRgnKtDk/CK+9F65kAqW5Q=;
-	b=GRQqr6oFy///esDAYMNTnijtswkdSmQ4FghRIYAC8m5O4GLLN/Ig2mOJrbrCWeM5nGS3
-	 IsdE/cQM4r1IxG+YUxRzLByhsFWhD89mxcbKBSyKdDbzh/CsJEu5M9V7tUUX89lohpwmc
-	 s1aBe0UToPcWeroSmjGTEiC8TKK3arBdRpj8aW6mZo1LOH4AWJlPyH+2UpgNDB3Munkji
-	 gZsvnmJB37PvcMmvfwq8MsncVScbBAkKGtiIJx20ubyfIsFPqkODT4bRD/ifcJdwCT10b
-	 kae72jzuogmHAgULdSKlVOpzFxSDHm3v6Z2oyz31M8BxM2xN6wDnrvNUtC+r/c37XMw==
+	bh=5379CRQJx8I15aivicNrF0oYqHlT2w74jNzhiFSUHZA=;
+	b=SpqzlIMO27VXZtMt2Kb/fXmYU/psTsbVJoBBuJObFfaiwevdeqQiFkza+hrM/q9l6Pg/
+	 7ZYCROSLQEsxcTRknbKnmIbMUOoNdvZ7Hec18CYJ/2hrQLLD60KnR7syDVD3ztYNBtio/
+	 hki6NQU4gkObEy2r5e4VUlN8vUt9/W+7TIs7moQIj6qgK+zBiJe9pQU9BlqlgZK8fyZsu
+	 rFEQiGX7EFWpZWB+8GeR9QYuI8VZuKIxlIqe5YMYKBoTeA0A2VZ9amAIxsLc6gZw/MmQW
+	 vVmIw0GX/KQdCLvUT/0crEXmJVHzk9U5HHQ0bT7RX9AlF+yR9/End4R1sHueAD1esFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QGh18wav;
-	arc=none smtp.remote-ip=91.218.175.142
-Received: from mta0.migadu.com (out-142.mta0.migadu.com [91.218.175.142])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lbqR5CFX;
+	arc=none smtp.remote-ip=91.218.175.152
+Received: from mta0.migadu.com (out-152.mta0.migadu.com [91.218.175.152])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2581660A3806
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2581660A3806
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E05E60A260D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E05E60A260D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QGh18wav
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lbqR5CFX
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Mmgbuw/n5hXIjaSu7VUpgsNx5oKDV8zuxOOwOLdXXw4=;
+DKIM-Signature: a=rsa-sha256; bh=PzuoZhu6Eoqymm75/Wmyv8NSmRksFQncwoKiOhcjjSQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796925571; v=1; x=1797530371;
- b=QGh18wavCnBeV/l+MMXVwCqK1gG4C4VlN6CEIWlYx/aMDgUL/LoN3YzaTXbROqemOWuK3GtE
- 7BeuNC6o2wTamCWFFNp5N/XLjEIdPiOg27XaXP5OrjoMr6XGe7tTJj4QwEjRWwEato9lmMD0wZL
- lDtHdGipCx+gTOAQybR2eA8M=
+ t=1796925574; v=1; x=1797530374;
+ b=lbqR5CFXm2HIQ1HTFtgR6Dpy5T5hf9FaUwzaxClQxskqa0PBUyKExxlxoJAHxtoTRcsXMt3U
+ zJ1CtW2PrEAWR4uIim5eIoSN3DlOG+wWIyEJmkg2MkdUqVFjEYVP5/IEjC/us/BUsAP4pNdVJi1
+ A9kG84/RgC1qmDgMJdiqI39I=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ac6f4be8ebb3f2b;
-	Thu, 10 Dec 2026 17:59:19 +0000
-X-Mizu-Trace-ID: 5ac6f4be8ebb3f2b
+Received: by smtp.migadu.com with ESMTPS id 2d9084acf7a4941d;
+	Thu, 10 Dec 2026 17:59:22 +0000
+X-Mizu-Trace-ID: 2d9084acf7a4941d
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 14/19] HID: asus: identify XG Mobile stations and bind the LED to the reported model
-Date: Thu, 10 Dec 2026 17:58:53 +0000
-Message-ID: <20261210175858.68422-15-denis.benato@linux.dev>
+Subject: [PATCH v17 16/19] HID: asus: document ROG XG Mobile sysfs attributes
+Date: Thu, 10 Dec 2026 17:58:55 +0000
+Message-ID: <20261210175858.68422-17-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
@@ -85,310 +85,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The XG Mobile LED interface is currently bound to two USB product IDs
-(0x1970, 0x1a9a). The stations identify themselves through the vendor
-report 0x5E: after the usual "ASUS Tech.Inc." unlock, the 0xCE 0x01
-query answers with a NUL terminated string of the form
-
-  MB:<mainboard>;SN:<serial>;PRO:<model>;PNUM:<part number>;
-
-Run this query at probe time to initialize the LED interface only on
-supported models (GC31, GC32 and GC33). The LED name is the model
-followed by the bus identity (asus:xgm-<model>-<uniq>:led).
-The identity query is tried three times, one second apart, so one
-missed transfer does not leave the LED unregistered.
+The driver publishes the station's model, serial, mainboard identifier,
+part number, firmware version and hardware generation as read-only
+sysfs files. Document each file: when it is created, what a read
+returns, and when that read is an empty line.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 234 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 232 insertions(+), 2 deletions(-)
+ .../ABI/testing/sysfs-driver-hid-asus         | 95 +++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-asus
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 48dc33b0c015..f88b166e788c 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -26,6 +26,7 @@
- #include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
- #include <linux/ctype.h>
-+#include <linux/delay.h>
- #include <linux/dmi.h>
- #include <linux/err.h>
- #include <linux/hid.h>
-@@ -71,6 +72,29 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define FEATURE_KBD_LED_REPORT_ID1 0x5d
- #define FEATURE_KBD_LED_REPORT_ID2 0x5e
- 
-+/* XG Mobile station protocol on FEATURE_KBD_LED_REPORT_ID2. */
-+#define ASUS_XGM_CMD_QUERY 0xce
-+#define ASUS_XGM_QUERY_IDENTITY 0x01
-+#define ASUS_XGM_INFO_LEN 32
+diff --git a/Documentation/ABI/testing/sysfs-driver-hid-asus b/Documentation/ABI/testing/sysfs-driver-hid-asus
+new file mode 100644
+index 000000000000..30e0d17d4cec
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-driver-hid-asus
+@@ -0,0 +1,95 @@
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_model
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Model of the connected ASUS ROG XG Mobile station, as
++		reported by the station. An example is "GC33Y".
 +
-+/* Identity string fields, each "TAG:value;" inside the query answer. */
-+#define ASUS_XGM_TAG_MAINBOARD	"MB:"
-+#define ASUS_XGM_TAG_SERIAL	"SN:"
-+#define ASUS_XGM_TAG_MODEL	"PRO:"
-+#define ASUS_XGM_TAG_PART	"PNUM:"
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The value is one line and is never empty while the file
++		exists.
 +
-+/*
-+ * Every station answer echoes the report id, the opcode and the
-+ * subcommand, then the payload.
-+ */
-+enum {
-+	ASUS_XGM_RESP_REPORT_ID,
-+	ASUS_XGM_RESP_OPCODE,
-+	ASUS_XGM_RESP_SUBCMD,
-+	ASUS_XGM_RESP_PAYLOAD,
-+	ASUS_XGM_RESP_HDR_LEN = ASUS_XGM_RESP_PAYLOAD,
-+};
++		Access: Read only
++		Valid values: a single line of text
 +
- #define ROG_ALLY_X_MIN_MCU 313
- #define ROG_ALLY_MIN_MCU 319
- 
-@@ -220,6 +244,13 @@ struct asus_xgm_led {
- 	struct hid_device *hdev;
- };
- 
-+struct asus_xgm_info {
-+	char mainboard[ASUS_XGM_INFO_LEN];
-+	char serial[ASUS_XGM_INFO_LEN];
-+	char model[ASUS_XGM_INFO_LEN];
-+	char part_number[ASUS_XGM_INFO_LEN];
-+};
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_serial
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Serial number of the connected ASUS ROG XG Mobile station,
++		as reported by the station.
 +
- struct asus_touchpad_info {
- 	int max_x;
- 	int max_y;
-@@ -299,6 +330,7 @@ struct asus_drvdata {
- 	struct asus_hid_listener listener;
- 	bool fn_lock;
- 	struct asus_xgm_led *xgm_led;
-+	struct asus_xgm_info *xgm_info;
- };
- 
- /**
-@@ -4998,6 +5030,169 @@ static int asus_battery_probe(struct hid_device *hdev)
- 	return ret;
- }
- 
-+/**
-+ * asus_xgm_query() - Run a query command against an XG Mobile station
-+ * @hdev: HID device
-+ * @subcmd: query sub-command
-+ * @buf: buffer to store the answer in
-+ * @buf_size: size of @buf
-+ *
-+ * Windows re-sends the "ASUS Tech.Inc." unlock before every command
-+ * burst, so do the same.
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int asus_xgm_query(struct hid_device *hdev, u8 subcmd,
-+			  u8 *buf, size_t buf_size)
-+{
-+	const u8 unlock[] = {
-+		FEATURE_KBD_LED_REPORT_ID2,
-+		'A', 'S', 'U', 'S', ' ', 'T', 'e', 'c', 'h', '.', 'I', 'n', 'c', '.'
-+	};
-+	const u8 cmd[] = { FEATURE_KBD_LED_REPORT_ID2, ASUS_XGM_CMD_QUERY, subcmd };
-+	int ret;
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the station did not report a
++		serial number.
 +
-+	ret = asus_kbd_set_report(hdev, unlock, sizeof(unlock));
-+	if (ret < 0)
-+		return ret;
++		Access: Read only
++		Valid values: a single line of text
 +
-+	ret = asus_kbd_set_report(hdev, cmd, sizeof(cmd));
-+	if (ret < 0)
-+		return ret;
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_mainboard
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Mainboard identifier of the connected ASUS ROG XG Mobile
++		station, as reported by the station.
 +
-+	return asus_kbd_get_report(hdev, FEATURE_KBD_LED_REPORT_ID2, buf, buf_size);
-+}
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the station did not report a
++		mainboard identifier.
 +
-+/**
-+ * asus_xgm_info_assign() - Copy an identity field up to its ';'
-+ * terminator
-+ * @dst: destination buffer
-+ * @dst_len: size of @dst, including the trailing NUL
-+ * @src: start of the field inside the identity string
-+ * @src_len: number of bytes available at @src
-+ *
-+ * Copies up to @dst_len - 1 bytes from @src, stopping at the first ';'
-+ * field separator, and NUL terminates @dst.
-+ */
-+static void asus_xgm_info_assign(char *dst, size_t dst_len,
-+				 const char *src, size_t src_len)
-+{
-+	const char *sep = strnchr(src, src_len, ';');
-+	size_t n = sep ? (size_t)(sep - src) : src_len;
++		Access: Read only
++		Valid values: a single line of text
 +
-+	if (n >= dst_len)
-+		n = dst_len - 1;
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_part_number
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Part number of the connected ASUS ROG XG Mobile station, as
++		reported by the station.
 +
-+	memcpy(dst, src, n);
-+	dst[n] = '\0';
-+}
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the station did not report a
++		part number.
 +
-+/**
-+ * asus_xgm_take_field() - Copy one tagged field out of the identity string
-+ * @dst: destination buffer
-+ * @dst_len: size of @dst, including the trailing NUL
-+ * @identity: identity string returned by the station
-+ * @identity_len: number of bytes available at @identity
-+ * @tag: field tag, including the colon
-+ *
-+ * A tag that is absent leaves @dst untouched.
-+ */
-+static void asus_xgm_take_field(char *dst, size_t dst_len,
-+				const char *identity, size_t identity_len,
-+				const char *tag)
-+{
-+	size_t tag_len = strlen(tag);
-+	const char *found = strnstr(identity, tag, identity_len);
-+	size_t value_off;
++		Access: Read only
++		Valid values: a single line of text
 +
-+	if (!found)
-+		return;
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_firmware_version
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Firmware version of the connected ASUS ROG XG Mobile
++		station, as reported by the station.
 +
-+	value_off = (found - identity) + tag_len;
-+	if (value_off > identity_len)
-+		return;
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the version query failed or
++		the station did not report a firmware version.
 +
-+	asus_xgm_info_assign(dst, dst_len, identity + value_off,
-+			     identity_len - value_off);
-+}
++		Access: Read only
++		Valid values: a single line of text
 +
-+/**
-+ * asus_xgm_get_identity() - Query the identity of an XG Mobile station
-+ * @hdev: HID device
-+ * @info: identity structure to fill in
-+ *
-+ * The identity query answers with a NUL terminated string of the form
-+ * "MB:<mainboard>;SN:<serial>;PRO:<model>;PNUM:<part number>;", which is
-+ * split into the fields of @info. The model field is mandatory: a station
-+ * that does not report one is treated as absent.
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int asus_xgm_get_identity(struct hid_device *hdev,
-+				 struct asus_xgm_info *info)
-+{
-+	size_t len = asus_report_len(hdev, FEATURE_KBD_LED_REPORT_ID2);
-+	const char *payload;
-+	size_t payload_len;
-+	int ret;
++What:		/sys/bus/hid/drivers/asus/<dev>/xgm_generation
++Date:		October 2026
++Contact:	linux-input@vger.kernel.org
++Description:
++		Hardware generation of the connected ASUS ROG XG Mobile
++		station, as reported by the station.
 +
-+	if (!len)
-+		return -EINVAL;
++		The file is created only for a supported station, one whose
++		model name starts with GC31, GC32 or GC33, and only while that
++		station is bound.
++		The read is an empty line when the version query failed or
++		the station did not report a generation.
 +
-+	u8 *buf __free(kfree) = kzalloc(len, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	ret = asus_xgm_query(hdev, ASUS_XGM_QUERY_IDENTITY, buf, len);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (len <= ASUS_XGM_RESP_HDR_LEN ||
-+	    buf[ASUS_XGM_RESP_OPCODE] != ASUS_XGM_CMD_QUERY ||
-+	    buf[ASUS_XGM_RESP_SUBCMD] != ASUS_XGM_QUERY_IDENTITY)
-+		return -ENODEV;
-+
-+	payload = (const char *)buf + ASUS_XGM_RESP_PAYLOAD;
-+	payload_len = strnlen(payload, len - ASUS_XGM_RESP_HDR_LEN);
-+	if (!payload_len)
-+		return -ENODEV;
-+
-+	asus_xgm_take_field(info->mainboard, sizeof(info->mainboard),
-+			    payload, payload_len, ASUS_XGM_TAG_MAINBOARD);
-+	asus_xgm_take_field(info->serial, sizeof(info->serial),
-+			    payload, payload_len, ASUS_XGM_TAG_SERIAL);
-+	asus_xgm_take_field(info->model, sizeof(info->model),
-+			    payload, payload_len, ASUS_XGM_TAG_MODEL);
-+	asus_xgm_take_field(info->part_number, sizeof(info->part_number),
-+			    payload, payload_len, ASUS_XGM_TAG_PART);
-+
-+	if (!info->model[0])
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
-+static const char * const asus_xgm_models[] = { "GC31", "GC32", "GC33" };
-+
-+/**
-+ * asus_xgm_is_supported_model() - Check that a station is supported
-+ * @info: identity of the station
-+ *
-+ * The supported families are the GC31, GC32 and GC33 stations.
-+ *
-+ * Return: true if the reported model belongs to one of the supported
-+ * families, false otherwise.
-+ */
-+static bool asus_xgm_is_supported_model(const struct asus_xgm_info *info)
-+{
-+	for (size_t i = 0; i < ARRAY_SIZE(asus_xgm_models); i++)
-+		if (strncmp(info->model, asus_xgm_models[i],
-+			    strlen(asus_xgm_models[i])) == 0)
-+			return true;
-+
-+	return false;
-+}
-+
- static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness value)
- {
- 	const u8 buf[] = { FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00 };
-@@ -5268,14 +5463,49 @@ static void asus_initialize_reports(struct hid_device *hdev)
- 
- static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
- {
-+	struct asus_xgm_info *info;
- 	const char *name;
--	int ret;
-+	int attempt, ret;
-+
-+	info = devm_kzalloc(&hdev->dev, sizeof(*info), GFP_KERNEL);
-+	if (!info)
-+		return -ENOMEM;
-+
-+	/*
-+	 * The station reports its identity through the query protocol: the
-+	 * reported model decides whether the LED interface is registered.
-+	 * The LED name is that model, then the bus identity. One missed
-+	 * transfer used to leave that LED unregistered, so try three times
-+	 * and wait a second between attempts.
-+	 */
-+	for (attempt = 0; attempt < 3; attempt++) {
-+		ret = asus_xgm_get_identity(hdev, info);
-+		if (!ret)
-+			break;
-+		if (attempt < 2)
-+			ssleep(1);
-+	}
-+	if (ret < 0) {
-+		hid_warn(hdev, "Failed to query XG Mobile identity: %d\n", ret);
-+		return 0;
-+	}
-+
-+	hid_info(hdev, "XG Mobile: model %s, serial %s\n",
-+		 info->model, info->serial);
-+
-+	if (!asus_xgm_is_supported_model(info)) {
-+		hid_warn(hdev, "Unsupported XG Mobile model %s\n", info->model);
-+		return 0;
-+	}
-+
-+	drvdata->xgm_info = info;
- 
- 	drvdata->xgm_led = devm_kzalloc_obj(&hdev->dev, *drvdata->xgm_led);
- 	if (drvdata->xgm_led == NULL)
- 		return -ENOMEM;
- 
--	name = devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s:led",
-+	name = devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s-%s:led",
-+			      info->model,
- 			      strlen(hdev->uniq) ? hdev->uniq : dev_name(&hdev->dev));
- 
- 	if (name == NULL) {
++		Access: Read only
++		Valid values: a single line of text
 -- 
 2.47.3
 
