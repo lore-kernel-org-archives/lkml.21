@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914264;
-	b=4x/yFZcQuOUpM1Ym/bFK6WraFODakQh8sXgCgUQCZZcj5QL52J4Uohyq1xruFMKjd6bb
-	 ICAaIEG5/IgHc1gyaJ7UUSOkcd7RyNrV3nQ56kXe833j69e25qdcI791teamyRwyy/61o
-	 QWT30h/hMB4thIqR57ARulrWCJGLs4QHe4xtcA3UWbxAROKkq7b+Ni/6obV7tbQh+DOuO
-	 TVV7WydqV8cQLSSpCuH8qgI2OU+FjLsiIEtvx2EkCNhyVJwjMm97aTDYWbUCOo4ZJmlyy
-	 HejGuEutoM7+vfqF5YvslHMqd6TEKve6zcB6klcfXWqguvV1JmUYNY2cG/3buqzp8sQ==
+	t=1796914269;
+	b=Y5nbVggMr8Op6bmNqgAbqTp5ljdnWx3UUcTz2qP+xLg6ePJ/Zb4BWUbTT4/puJNrJtCe
+	 CiG4gBP3Rr93KC+RxY93lw4Z0nagITS2WTYjCJ/YBUnGvcn9oebkXfdXzmTV7rspU9nq2
+	 uwJaeLtny45YOUYXuG2cp7XeMcwC5vBEL42qcHv+PY7NEJZq+/hjx8MjnowWtFQBqlMoM
+	 EQIbt/PpYA2pMQE4xUBm/Xat19jai+DuAF3LxGcGMK72vAkBBweHigdzUs5n6g6lEkXuf
+	 XFwUecM5NX1eyEKuM1BKY1o74fGA05zZI18GPf2O0PclS0dLtgQssp11zHa7mSf+5JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914264;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=GxLP3+Zla5mA7vuF6iGJnS8qHuAW2LLwEbDee1qfjrQ=;
-	b=OTPQ40/kq3a5U1zt/fbQXbUVWqKc9RRxROT1WZctYFsumn2SZ/9tbCTZ51T3s+qeySMH
-	 plc+TtIwRkoyxN9B4cfuNtqcgaDRmBGqX0nwPlNclS1EyZNn1rgp9wG+8C9YIQAIs9Xrn
-	 yubivIYn1E/Mb8G4rySEj5EBUsmy7kM+2j1CJ/sz2J4HT/0FugxkN/dEYyDKS3eH8YfyC
-	 fQFoHkuakZZvJpf+7tsawuY7CEVZMcR6z3xdTQ1uEqUnInpte/c1sfJOfAby17I4MgHQS
-	 OeDViUuTB5glWXv1kUeCi2R8J+SJ+j00OhIgm5q5Fm+YvQo1sYlDrUmKNveGN3aMntA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914269;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	b=q7R8BNeDY/7PXVbYPmKykTjkaeAgzRNE37Zu9zR6bjWkxpLVx9SOPEFSdmQfZmdu9teh
+	 Z4goUvxnIhuW0+u79xrhJwHWVEvv8lXcOd5cXZGeeMCaXxeCByO+rgoundlxuX0/eq2IC
+	 c17BLOdsnMnyuJKMlValOlr8Jvg9tPbhKQg/yyYcMN+YjaJ16wAJFpsHjOeoBa6E6MRlA
+	 +PIXBskaxC9qYcI/4Nfn3SejcjNaz3KTHpUHbTBV+VIKvTkCKdzMMXuytrFgtWs36Trk9
+	 JLDOQ7VmgtAavsb2y3yFr50hFlLJustrzFGitqVXSOIt3qawrXwUKhFga+of/5ora3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y6YiZRx;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA263606A31A;
-	Thu, 10 Dec 2026 14:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA263606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A6606A33A;
+	Thu, 10 Dec 2026 14:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y6YiZRx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Transfer-Encoding
-	:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=GxLP3+Zla5mA7vuF6iGJnS8qHuAW2LLwEbDee1qfjrQ=; b=0Y6YiZRxVgo5iUYYMzo56udQXv
-	ZQs7F8780LnWIQzFBp6CNXYQpc3FE1QQLeuBeIdwZhsAGy7/10R1X4ns5OwjimKVYobLls75VOWBK
-	sprdDIxTr619NSJSNoGupUA04PGw9l/BozUvuEIKLJG0jxJ55/oXmDvSzvbkUEDZPKmlx9mr5fV9Z
-	LwxVnDz4Z4qFtmIpKL3lnB8iaiwGZGvsB7x3W6NAPDLHLdz6bf78G2Qr4gOl5MPo3dUcQnvFxWJ8Y
-	EJB9z0Pnh9lEJvxCZylfucVwvAOHtuQW4q6XlTqxJS6AAzkY0FyHDvjidTzQTTI2JIydIfiTjE/vn
-	s4S66+9w==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfTz-0000000Fai3-3y2S;
-	Thu, 10 Dec 2026 14:50:56 +0000
-Date: Thu, 10 Dec 2026 09:50:53 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: John Stultz <jstultz@google.com>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
-Message-ID: <ap45rgsbojf3e7hh5lb3bdjnfn6j6b5svz3fxc6pxkvq6ctmde@qnl3qykjs56k>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8D71F00A13;
+	Thu, 10 Dec 2026 14:51:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914269;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nt2BaprkFQpkKfGAxw3r4gnwB4JoQlWtRufPWvuCtNS/WR+zxCH9tUhX2odLoSAkt
+	 Pibz06Ads91uqIeoitKUc0O2mJJlpIama/Ccz4i3JmnX3je9GVaEbq9oy5j3W+JR3O
+	 7e0V1s/5CBLe37N/CSmBg7JjJfkb6BLhUYW+3ndwtUM0679lZ+7G4dXR2B3Y8QFiBS
+	 EfyeEkC47cin2LK+3BIXEpkMozBd8jlpZOMBrVR2sFKeLBKXTg3j+UJ6KBS7cSOvSW
+	 BHqMele0KRqj82zkJ2x+xgAt47nieXJ0kML3cVqj+qoHJb6vZQFq0ql/MZWqPM9NEX
+	 ZxvmvpYimwfWQ==
+Message-ID: <38eb65a0-222f-468c-a8cd-e822b8297452@kernel.org>
+Date: Thu, 10 Dec 2026 15:51:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,89 +51,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
+Subject: Re: [PATCH v6 1/4] unaligned: introduce be56 unaligned accessors
+To: Ariana Lazar <ariana.lazar@microchip.com>,
+ Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Marius Cristea <marius.cristea@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+ <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 26/12/09 12:56PM, John Stultz wrote:
-> On Wed, Dec 9, 2026 at 10:32 AM Liam R. Howlett (Google)
-> <liam@infradead.org> wrote:
-> >
-> > The volatile ranges RFC [1] wants a cache to be able to give buffers up
-> > to reclaim and take them back before use.  The replies pointed to
-> > MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
-> > MADV_FREE today is to write to every page.
-> >
-> > This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+On 10-Dec-26 15:34, Ariana Lazar wrote:
+> From: Marius Cristea <marius.cristea@microchip.com>
 > 
-> Very cool!
+> The MAX34417, IIO driver, is using some unaligned 56-bit registers.
+> Provide some helper accessors in preparation for the new driver.
 > 
-> > yet.  It marks the folios dirty, which reclaim already checks, so there
-> > is no vma flag, no vma split or merge, no TLB flush and no change to
-> > reclaim.  Pages that are already gone can be found with userfaultfd
-> > missing faults.
-> 
-> So, my involvement with volatile ranges was about a decade ago, and
-> the userfaultd work was just landing back then, so forgive some of my
-> ignorance!
+> Signed-off-by: Marius Cristea <marius.cristea@microchip.com>
+> [narmstrong: update commit message and move to include/linux/unaligned.h]
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
+> ---
 
-Thank you very much for taking the time to chime back in and
-provide a summary of your proposal outcome.
+You can drop this patch now, as it has been merged as part of Neil's series:
+https://lore.kernel.org/linux-iio/20261130-topic-sm8x50-iio-max34417-adc-v8-2-6efef2782816@linaro.org/
 
-> 
-> I suspect it might be worth adding some extra explanation here on
-> expected usage with userfaultd, since a source of contention with the
-> old volatile range series was around the different semantic modes it
-> might provide so that userland could know if it needed to re-generate
-> data.
-> 
-> Initially it was just a binary return value when the range was marked
-> non-volatile (UNFREE here) if the entirety of the range was in-tact or
-> not. So applications knew if they needed to re-fill the buffer before
-> they used it - lets call this the "simple" method..
-> 
-> Then folks proposed an optional "lazy" method where you didn't
-> necessarily need to mark a volatile marked range as  non-volatile, you
-> just used the range and we'd hit the task with SIGBUS if it traversed
-> a discarded page. From there in the signal handler the application
-> could mark the range non-volatile (which still would return that pages
-> were discarded) and re-fill.  This method seemed very useful, but also
-> was also pretty complex to explain and seemed to give reviewers the
-> most pause.
-> 
-> It looks with this series, working with userfaultd would require the
-> common usage be closer to the second lazy method, as (if I'm reading
-> it right) the UNFREE doesn't seem to return any detail as if a page in
-> the range was discarded.
-> 
-> This may be a little more complex for applications to utilize. As it
-> seems to require them to always have an async design around the task
-> being stopped on a fault (potentially even after UNFREE was called)
-> and having the userfautltd thread to id the buffer and do the re-fill
-> (or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
-> 
-> So I wonder if it might still be useful to have some return value from
-> MADV_UNFREE to signal pages had been discarded?
+-- 
+Kind regards,
+Joshua Crofts
 
-I don't think this is too difficult to add.
-
-...but the migration of entires will delay the call return.
-
-And never written pages would be reported as a lost page (does it
-matter?)
-
-> 
-> That might widen its use for folks who are more comfortable with the
-> "simple" method managing things on a per-buffer basis rather than the
-> more complex page granular "lazy" method.
-> 
-> Though, I may be just reading this wrong, so apologies for jumping in
-> with a very out-dated and foggy memory!  Either way, I'm excited to
-> see efforts on this sort of feature continue and very happy to see
-> others make progress where I couldn't.
-
-No apologies at all.  Thanks for chiming in!
-
-Cheers,
-Liam
