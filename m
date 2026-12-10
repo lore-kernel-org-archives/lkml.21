@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909051;
-	b=X186j60Mk9w7ZS0rorN/dQJLcxvaHGhgKxgaakaanbgohXZerGEVlw6bG6aaOa1dOhEV
-	 Xzg43moiLuiF7mTgRCSx8Khe6y9vJbquWIbuv6T3NruqYGEsCAST7Hbg2C+4ERkaffno4
-	 tYEfN3NAmIabzcr8ZwG3HW2/hKYJUGDGmgkdIPpRouE1LPwhHYpXIov4E+AKq87IjVxsz
-	 oD2ZQSC7KuQHGP7Z1XL2jVnpLV6MZjSFIi8v5JzqbJ0LyCwP8kmYx3w3rdZPUw14xSkQW
-	 OKE0a3EwKDzzJ4Dg5CmegdDDruwA9BoKIS/In2UxWCWgaJr245sDk/1VvftM3RiIXYQ==
+	t=1796909057;
+	b=SdtvrNP8qLGgglaO7p5V4VCoq9qjtWmtNSUmhvfhnPeHHFqSf7AcFwSPrl+p3LaKksfa
+	 G1clcJAy2yW+CtpB1NMgytX7AY8lClke+ZxI1MEFp1BXFRMPjwkMpk8k/TH2xyW/sI9DQ
+	 InULvCUb01Z+J32S/5115+LJS6ST/7ywDVh2kKnuk1qvu3hVoo7/Zrmucfex3MMa2yaGI
+	 Am/4s0ndpplJiCCSb5XoY9dYhBndobixsnm8bd6v+61efAOy9nJ5OcK3ispNspsn0SGOJ
+	 a/CgcTpQhlmfsjp+/hntW+dQZfj7xtNqDD1mWmzlL/u1L0r2r6T8kZFarbRx4tNC+ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909057;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=iIGCznXhTjwwAbtISLd9zxt6KkpRGg6tsCKG2gaFg90=;
-	b=FZewHlasxekphTGvpHurEaQ1Wu0TspXV925e3d/vjwiWUdnjsE9S/pGyB8XsxGGP5MTD
-	 UZTM2lCGuutvrdz3b8MQbt3ubZeVyd8+sWtpBcpI6uGiCYWCR8430UtVn/MVDXUW24mTb
-	 iHShiy440lGB5w16KxXFQIxOjxcU4/3ueSaNIgTaQFT5Uxnng0RG3o0GkHjlrMeXB+iXK
-	 zPRA05ajCInLbvHYAcglbVtlm2V5Ucfwf2Aah7moAuaaKOM+wojySASv8yo9kwBu9XF9j
-	 ohAvPagjwzHpODcVfgww3/s9jgnDMjz5sTtgauxR6jA985LxQez7DK2MbhnnudocF5A==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=W33EwOspgVwCKlnPXCG8PNiEaLcxmNOTvp2lheAx9DI=;
+	b=JWGrWnj2LZCjiA1NGF7rNEQYmKMKr/tnGp3fsli48PakEjMXTvWB22Z8xID/cRhukACi
+	 6n4QPSzXgkoPBeI2EyEQEpuyzgk/HlO8ziONcwf7YliN14yMmigNB7cktkeu94p+gQMb6
+	 nXligNCTHI+Gp8w4WNz50kuw7GeiyizZxaTnXPQvvkxuIU1Fh32WFvOMheGn2U8iA6N/S
+	 UB2HDlCa1hGviFqGIPEADsLLQvjXwnM7/ELKlibpoloZw0cAjxLuy0bANu3XYSIqKx9Qy
+	 ldFBOTh68nO+/NnSrow73q9Z2gKrxRf54TlnuomFDZoguhyQ+2237Ol3QM+O5eN92ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5asnNVU;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE49606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:24:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE49606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5asnNVU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iI
-	GCznXhTjwwAbtISLd9zxt6KkpRGg6tsCKG2gaFg90=; b=p5asnNVUXAb7L1Wmab
-	3MJiZzoXZcGnjvPf+tA1BLdLzYIiJAbQlGkuPg0mxVsg62MdIrInPoCIba2k1zU1
-	WYVBEdPUi2ayC38FtIdlk8ddDHeQvpNMzK1kDnqctnsmMrqB5dInxgpNt4Z/w5NQ
-	VPHZdwU/MrnHXTa3u88QxT4KM=
-Received: from SYPC (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3X7SwpxprKiQALA--.6948S2;
-	Thu, 10 Dec 2026 21:22:56 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Simona Vetter <simona@ffwll.ch>,
-	Samuel Holland <samuel@sholland.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND v2 0/2] drm/sun4i: report coverage blending for alpha-capable planes
-Date: Thu, 10 Dec 2026 21:22:14 +0800
-Message-ID: <20261210132216.1032735-1-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B440606A68F;
+	Thu, 10 Dec 2026 13:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B440606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=W33EwOspgV
+	wCKlnPXCG8PNiEaLcxmNOTvp2lheAx9DI=; b=ckb7HcVvKewV7WBB/hJi1k5c2g
+	adyPGGHPCE1uH6wy6NT6FVLceKNGebp2u7HifRqx/7Ow9eCSfVf6rQ4xUO0g2BHd
+	gpl/AFvtVA6EQsm7uEv6c/IY1EPQceINemjTDKAkDqn5D59pMTU1mMqsnpaxE/Wu
+	foXimCcbZVIr7wwi8=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW25HgpxprldEeAA--.22304S2;
+	Thu, 10 Dec 2026 21:23:56 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Craig Lamparter <craig.lamparter@hpe.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-watchdog@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] watchdog: hpwdt: Set parent before initializing the timeout
+Date: Thu, 10 Dec 2026 21:23:43 +0800
+Message-Id: <20261210132343.10678-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,40 +60,64 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgD3X7SwpxprKiQALA--.6948S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW8ZFy3Zw1rAw15ZFWUJwb_yoW8Jw18pF
-	WrG3Z8G34kGr4av3WfJa47XFy3ua1fGFWrWrnxJ3Z3Aw1DAFy5Gryjk3Wa9FWDJr4Ikw47
-	tws8ur9IkFyDC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0GQDUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hF3q2sap7FssQAA3Z
+X-CM-TRANSID:BLQMCkAW25HgpxprldEeAA--.22304S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7urW3Gw1xKw47Ww1xXw4xWFg_yoW8Cr45pF
+	Wakas0yFWDKrWUKw45Ja97Jw1rGayfZasrCryDGw1F9rsxKFn3Ary8CryDCa9FyrZ7AFy5
+	XFyUt34UWay5Gr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvj
+	DU0xZFpf9x07jnPEfUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUDCWsZa9+5IQAAsT
 
-Linux 7.3 added validate_blend_mode_for_alpha_formats(), which warns once
-per plane that exposes a pixel format with an alpha channel but has no
-blend mode property.  Neither the DE2+ mixer planes nor the DE1 backend
-planes create one.
+hpwdt_dev is static and keeps its parent pointer after device removal.
+If the PCI device is freed and another device is probed, the next probe
+calls watchdog_init_timeout() before replacing that pointer. The helper
+uses dev_name(wdd->parent) to prepare its diagnostic messages, causing a
+use-after-free read through the stale parent.
 
-Both engines blend a layer with its own alpha channel and do not
-premultiply, which is the DRM "coverage" equation, so advertise exactly
-DRM_MODE_BLEND_COVERAGE and leave the register programming unchanged.
+Set hpwdt_dev.parent to the current PCI device before initializing the
+watchdog timeout, so the helper always sees a live parent device.
 
-Changes in v2:
-- Drop the Fixes: tag.  860e748bddcc only added the generic check; it did
-  not change this driver.
-- Drop the code comments; they only restated the commit message.
-- Handle the DE1 backend planes too, in a separate patch, since they
-  expose alpha formats as well and still warned on A10/A20/A31/A33.
-- Link to v1: https://lore.kernel.org/dri-devel/20261117091932.12063-1-hsyysy@163.com/
+Fixes: e907972be381 ("watchdog: add error messages when initializing timeout fails")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/watchdog/hpwdt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Yang Siyuan (2):
-  drm/sun4i: mixer: report coverage blending for alpha-capable planes
-  drm/sun4i: backend: report coverage blending for alpha-capable planes
-
- drivers/gpu/drm/sun4i/sun4i_layer.c    | 7 +++++++
- drivers/gpu/drm/sun4i/sun8i_ui_layer.c | 7 +++++++
- drivers/gpu/drm/sun4i/sun8i_vi_layer.c | 9 +++++++++
- 3 files changed, 23 insertions(+)
-
-base-commit: 091b06388b117fefdcb63336ac09956a4914b961
+diff --git a/drivers/watchdog/hpwdt.c b/drivers/watchdog/hpwdt.c
+index 8af1fad2de0bd35aae80f24ca11fd9ef39c62eb2..22deafcd778dfa9ce07bf271eed89c7ebfa8dc19 100644
+--- a/drivers/watchdog/hpwdt.c
++++ b/drivers/watchdog/hpwdt.c
+@@ -339,6 +339,7 @@ static int hpwdt_init_one(struct pci_dev *dev,
+ 	if (retval != 0)
+ 		goto error_init_nmi_decoding;
+ 
++	hpwdt_dev.parent = &dev->dev;
+ 	watchdog_stop_on_unregister(&hpwdt_dev);
+ 	watchdog_set_nowayout(&hpwdt_dev, nowayout);
+ 	watchdog_init_timeout(&hpwdt_dev, soft_margin, NULL);
+@@ -355,7 +356,6 @@ static int hpwdt_init_one(struct pci_dev *dev,
+ 	hpwdt_dev.pretimeout = pretimeout ? PRETIMEOUT_SEC : 0;
+ 	kdumptimeout = min(kdumptimeout, HPWDT_MAX_TIMER);
+ 
+-	hpwdt_dev.parent = &dev->dev;
+ 	retval = watchdog_register_device(&hpwdt_dev);
+ 	if (retval < 0)
+ 		goto error_wd_register;
 -- 
-2.56.1
+2.34.1
 
