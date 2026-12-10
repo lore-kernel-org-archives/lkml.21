@@ -1,70 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897616;
-	b=tDILQXTN9XadLJGitewRumkf1D7D1YNFs9eOr83zk33tj+FlbFGySeNGhegoLstdKCIE
-	 /XV+/156dMPL0Bfqcgh7jGD5uArx713giKAXuj2CBFqO0tQn9IV+XpB7i+wll+CL0JzMI
-	 jJp7eKvRmuHH5PtJB/6mMOq4CKxq7doqdYF2VUbwChvArsfgWF/LBTOtIeom9wHLvk8as
-	 hiZ556RVCyFSBxxvJdzodX4+yKR+5nYJtLoXeNZwKXsDO8ypJBMJDzZ0f5vWUQEg3FHi3
-	 tLO+6pKZFiv5PsKo+37+ZVFgxFX62LMEJmhv6SHiypyemk21bYoLQ9uXI5uGM2aWLPA==
+	t=1796897638;
+	b=rpHexKLHs7jYXxXF26eAsNVcd2kZl5sqwK5r77WrwrekuM94QK3BUKIWI06/1Bancz62
+	 iVnOJzjCCFNiSTMD2e1MPdQsdQ1yQH70C1y7jisias79qAcw5lIftXUe3uNZFF0V2sGSR
+	 fcoAbkGCwn+wgzha06JLo+4RS5Lm+bdcgqNRDQm4KDvnjdl1083uTRtXOUna4dXRlaF3C
+	 oRQ12HQNmCQVGljsHWJfGLRv2ZIbUI/zmh8HkB/981y9f4VQK0bdcA9UL0Ww5hMGH1yjO
+	 wAifLpN4ozeuhYvnzFIPR1RnnnfYmxR9VWaUHzUO4urkB6rIyjFC8CSszshCHbUhYBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897616;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Igtyv3aj3YGw3SLliveXNEasElUKCVX1dJB3YwlNriI=;
-	b=zgXrZcvg4cxj8XSDwPhs5n1Aq27u6WYwQjyoAJuoVwvB8BLE05Suuz3o6kmUOTeqmUvC
-	 5ynalCdk7kjJh5rTTBx3mJuLrzlBPMCqBKwdE9ydASPj+D9HsMzJcEhvTKewXSkWuT8bf
-	 tpa5Pi3eJw4n8U53r3qp1RnFcs+Mg2m+E4JdxK728blrEnV+8a1A2bo+2/TKawyeaZKm3
-	 BXl0pF3Sf8UnklEWfYMhK89vRZm/o7K7cHb4PSsu6J7DVEfe9LavkYlr/v6h5d05jUWjR
-	 T8R+oJxTTjHJVx7hUnfo2yLGe082i2beVJ+Ioturt1tP+OX+4YjynMuwVesLIjrEhiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897638;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=;
+	b=vV4JsACoim3r64HgbRqkvcQFu1+5+dyA7KChZioEhjnDCfDYFhGjjaA3RPnn7mgkykZy
+	 QMmbFz8s5EHvJPd1TIwSJDPI8b77gKCqo9EqgqLQ/H8Kzg+DMRm46Pw8+1hhzkkwSTzwk
+	 E8ttTT8DD9aBrqy0ioxdWJaAQ4naMExahI3gBDL4E/2wcOnGTorpPdj9CvVugSKUTgqvu
+	 2gaU9WI1Xs3bnmphmzBHpO4T2vykRIfRKo1Jn7ZtcmfqfEKS1nBTa8OgHoFQSTJJ6BUKl
+	 2lQa1nmwFwcjvaLFgP/47GfISTFfqLh/RjR7dby3r2342IRQVuzAqp8ONGFnDjdMW+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mbA0lIn;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Xyvh1XuA;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v+jkum0C;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AFC606A68E;
-	Thu, 10 Dec 2026 10:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02AFC606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE883606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:13:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE883606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mbA0lIn;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Xyvh1XuA
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796897612;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Igtyv3aj3YGw3SLliveXNEasElUKCVX1dJB3YwlNriI=;
-	b=1mbA0lInWehyX1Mr7HScSsS9fXilUSKGsmikYoD5auExnbw26qXUg9OHvgIICv9pWfIdLb
-	st36onlNdXnRPa9R98mLiUhqq7dN1MQSRT1mJS7lzKLQrlblj6Pajro1xx/AdtKaj5fWoL
-	MhCG4FPPWqJIg+6huVWdKqu/MRjSVvIW/b/7ai064JtrAOmXGovqc4O9kb9wFvu4h2P2fm
-	1i+QyOM2SRzz3eyCGrFPCu4FzOe8somBCF3RtRdVocNXKNcRVxsLATmI7Wco0PorSL9d+A
-	z8Gz8GILU0sIySCzvBT53NQtNgkjz4HDbc6lCkzFOrPHgZuuqS+z+o2PAFbaIw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796897612;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Igtyv3aj3YGw3SLliveXNEasElUKCVX1dJB3YwlNriI=;
-	b=Xyvh1XuA3WdQHjUYNdCNmQgBCJuKq5xeO/7KRKL3kZPmDzIlHX3oTkZm3XjnIP/jT8e5CO
-	DQsoLfwfnJ0ujtDQ==
-To: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Petr Mladek
- <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
-Date: Thu, 10 Dec 2026 11:19:31 +0106
-Message-ID: <871p7pzbn8.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v+jkum0C
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 272FB4E4194F;
+	Thu, 10 Dec 2026 10:13:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F09B1604ED;
+	Thu, 10 Dec 2026 10:13:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DD05D11ED2737;
+	Thu, 10 Dec 2026 11:13:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796897634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=;
+	b=v+jkum0CqQOR9Cj0BkR2zjl253syhUEQDY95O7jqANfqGdWbaxoylMSe+0Q2/P6jDVDiKn
+	tTDC2D0b8Tw9lsmO66m1bcptSiiYE9H6565ljkFXoDZfDAp7TcoqIErRhA8H2UZqQwWX9n
+	iFEyHjq7x7VZuYXAkURwwUi6R0LMaD7vmF1tX37UR+9AcGVlMgpGTdmZgOyKrXuyWmusi3
+	7HRawZwy6OyYjfPXJsUJPtt88I28ojvsCwrJcyXt7Rs7bFw5H8FERTHcFUqK+rtMDYVCLa
+	7r/Tsd86xkLqWbTfKU0qPnfdtGl55YRapP4aJ5AqujuLw0InQR0fHsGTizVIRQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Date: Thu, 10 Dec 2026 11:13:40 +0100
+Subject: [PATCH v4 1/2] arm64: dts: nuvoton: ma35d1: Add LXT crystal and
+ clock-names
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,47 +64,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-1-67e778368c77@bootlin.com>
+References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
+In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
+ openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-09, Chris Down <chris@chrisdown.name> wrote:
-> Since commit c83a20662dd0 ("proc: Add nbcon support for
-> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-> console, but the table in proc.rst was never updated. Let's do so.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/filesystems/proc.rst | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index fa7a468e8edf..7286f02369e4 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
->  /dev/console, you may simply look into the file /proc/consoles::
->  
->    > cat /proc/consoles
-> -  tty0                 -WU (ECp)       4:7
-> -  ttyS0                -W- (Ep)        4:64
-> +  ttyS0                -W- (EC N  a)    4:64
+The clock controller takes its two crystal oscillator inputs from the
+board: HXT and LXT. The LXT crystal is not described at all: add the
+fixed clock node for it and reference both inputs from the clock
+controller node, with their respective clock-names.
 
-What example are you using where CON_PRINTBUFFER (p) is no longer set?
+Fixes: b69af0984732 ("arm64: dts: nuvoton: Add initial ma35d1 device tree")
+Cc: stable@vger.kernel.org
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+---
+---
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 6 ++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 6 ++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
+ 3 files changed, 14 insertions(+), 1 deletion(-)
 
-> +  tty0                 -WU (E   p  )    4:1
->  
->  The columns are:
->  
-> @@ -1685,6 +1685,7 @@ The columns are:
->  | flags              | * E = it is enabled                                   |
->  |                    | * C = it is preferred console                         |
->  |                    | * B = it is primary boot console                      |
-> +|                    | * N = it is an nbcon console                          |
->  |                    | * p = it is used for printk buffer                    |
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
+index 78534d613486..3838bdfdab83 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
+@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
+ 		clock-frequency = <24000000>;
+ 		clock-output-names = "clk_hxt";
+ 	};
++
++	clk_lxt: clock-lxt {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
+ };
+ 
+ &clk {
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
+index a029b660e8dc..ae9360f5449f 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
+@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
+ 		clock-frequency = <24000000>;
+ 		clock-output-names = "clk_hxt";
+ 	};
++
++	clk_lxt: clock-lxt {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
+ };
+ 
+ &clk {
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+index 9eec44128d28..28607b4535fd 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+@@ -92,7 +92,8 @@ clk: clock-controller@40460200 {
+ 			compatible = "nuvoton,ma35d1-clk";
+ 			reg = <0x00000000 0x40460200 0x0 0x100>;
+ 			#clock-cells = <1>;
+-			clocks = <&clk_hxt>;
++			clocks = <&clk_hxt>, <&clk_lxt>;
++			clock-names = "hxt", "lxt";
+ 		};
+ 
+ 		pinctrl: pinctrl@40040000 {
 
-And this description of p is pretty bad. It should be something like:
+-- 
+2.56.0
 
-   |                    | * p = it is replays printk backlog on registration
-
-But I suppose that should be in another patch?
-
-John Ogness
