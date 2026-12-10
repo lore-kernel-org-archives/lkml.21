@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925841;
-	b=yswiRSjO6+6GTEQTfR47mTB+0mwrZmRn+Km9ezfwyIG+TuV/Z0qxeZX+H1+sYXod9Ijw
-	 IA4hlRsj8je2q4ZdcqKw163767dAenIEhjUFBPgqaK5R3+enBb9mkfg/Q+ClNvqiUt108
-	 KbwpR9/ierYX4eznFaTa7sThajXKlbVfDaUYQSzAhxqRDw6jgafaM47zc9+aW5PeBZezY
-	 2QJMGCL7m+qVuDgGznSF/sODdBvsvcT2VIXGA/9Zz7bU1xgqV0QNBJi5wGRGJkvXrlhyJ
-	 GH21RH+gcJ5crSLwnqhyjOi71ZmgT6IGCd3ud2fvyeFw5cwEbgP9dQtQxpfcYXA1MGw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796925842;
+	b=PJvF/omEBY+QntPk/xPMlXJ2O/T1KcevaUdzQ6r+CS16jHA+LOA9qj91yjfhrXWv56LE
+	 UKgJ7rFU7CPGCzHioVJIOcH0SuVUJ2DOyt4f5hGS+fPkEft1w8SxYEUWExXRMC3LtJsoK
+	 gtfEnyO3HBGdoxgATqCgmuoGPCR4s+2ej/L4msE1WvOwJ1lL+MAXuSnQRzDtT3yVZ7lfj
+	 DzSKTYLqxxqU6lg6FAC+WRQOAkForNY7SanREw3pRKqdY+UORpN8sGW5kegef4w0+NBJi
+	 lA9UUGg8WdR27X8xFk8CwnpdG3PzO990r1v+GnUcGXDugBYZy3jfWPzLDE1sgSpa/Hg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925841;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
-	b=nCs6+9svjtfNtJovBooQW/HR4nFLH+7qxyZYJAB+0VWIhA5qNANyP7YKRQTdSv5tQkPd
-	 PbawqiTzLwgcmZQLRr1xzwJCLwZ3lLI4Wh0HaFIjE2xWw5GCS217lu3WtlgoaLTVUuQXC
-	 MkGLYRyGJ4RQjDm+fDJNg5Lt4pVzsS3LR155f1AlwcQfKuEx3r396io/nVF1cBxHpdQ6c
-	 kPaL5OjWdwTf/app6Er76HcGSRkm0OWBGT9XenXmZZKrky6/ixTPrAwB/VAiXvLrybGdK
-	 CnV4xHm5KWzuEZGVOHW4onQcKy/qVAhwlXGz3RS0wH0JqU6jr6MRCKFnQc/S/RJdx/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925842;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=7PTo/4XNkHOlzdtDZP9OhF8VnQFD4Z4iY+/qmpY6xV8=;
+	b=cG6ISnrS6N1drU0kqh8MyilgjV0lR+knaCFSE8a7taMzqfTdI3Bl6FohBYdVIiHYPxV9
+	 NK1Fnl6VbU7QImwA936XpPxhoFiQGmUnUYsmvv+PSC0cRyeVwm83IbveeNcSLeZPyjCEb
+	 Mve9dnS5z7jPPpNYTP+18Z0Z8+ymComuB04hUK6KEppg7GuhPxUidQffqVadWf0ab9dj4
+	 sGANDx7tcu1AOp1VPtpaYwI8mpaPS1B03Nbm2YucdbOfyLalA15p/9v0KCA9AhlDE7U0H
+	 HlBfyZVQpgupGAyzMZ0ZnodMbZ9hpsQG6EQlYjU2RPA1yX+bB8fWsgmdETG7fNAP2oQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A82606A31A;
-	Thu, 10 Dec 2026 18:04:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925841;
-	b=WDrEKNDMHlzk3BzVkVmq2AFzgCDLrD3gCRGz/9u6+dUbRbXXXIttRAvCXr9mbZh55RkI
-	 ix4oCRyUg1ue5C3tyRs/M1IgEP79OlN3d6BHB6jbu9FnjAsrt5chzJpufalK5ib1CzvLG
-	 peEcMbM23fNvfyo6cvcnhRPS2WWFL70rVLghbaxyiNPetldP479qQeFx35qy2IemREFZd
-	 moMQko8C7xzcsFQLptE8/z4d/a5ikeAVNcty9tVqHlJaG4TXvwE4uZ56caQuqgr/wpW+J
-	 wDNher3jwjAjevIlDYpZpgjcODjZSqRIiklkKkXJB6XWYcdrLTzcu1SBzE2vLurOo4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925841;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
-	b=Fm4j8o/PojhfMNumymzHp5AFk9T1Tz902Bp53/IMi1Mot8dAL5g5TCQsggRpR4ukhcV2
-	 eLRHhba1rCy10LYbhVeIxW/ujtieZfPJFS+nMYjZW+AuS0AKx58meEQMR3MBiDbuXxZP0
-	 v8kcLtNadH49g6vFGS17PiMHpotomghll6JtmahXvF58irdWcLkh303d2Cma09ogWihBq
-	 KXkJqogG4i3d1ACcISNELHcWqIGYxWQgQqZer2p7/2advwjVoj9Xpqh8Akafty7FL/WK3
-	 lFZmS6C5gLAHyasYGyhonx0Yf8bQODWmgYt4tOcR1oktAkRRO6AjZyH0BGGCWVHlvww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZrQx88JD;
+	arc=fail smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2B3F1F0092B;
-	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925841;
-	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=D0oan+F64NJ9rAqEyo15KDI5mNQ7jscfq1Yj9zE5+wrPa7eUSjGnxZL1ZFLF09ta5
-	 DOEWsFyrgXTCqLaQKiIURVcjwAnUTidOqBSfwF+E1Ktgmxvf8kdzHzHdLLuTLePG1V
-	 n15NWuM8UXvT/5doBy+K4nT4hrDy4KbbljT62TLSpPBX8eZgGJoaWlSVfnAJVh3FKj
-	 zqhp+b+CTdl4FDftIES93VqP6d8vBEsFNTVMkZBInHrFNTgOmu0/lyiyFVdPC8oLYA
-	 mAYzwNXIgNyFNVayk8xOCkBiw66wWy/Mngc1ZWu2l8FHBiAYyPvERsczzYj/xWnMKD
-	 Zj+4mB1u3cqOQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6207D52221;
-	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:04:00 -0600
-Subject: [PATCH RESEND] wifi: ath11k: serialize updates of the AHB CE
- interrupt enable registers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BA1606A681;
+	Thu, 10 Dec 2026 18:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66BA1606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZrQx88JD
+ARC-Seal: i=1; a=rsa-sha256; t=1796925819; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KvuytxtOkracnNEbcnuhPPaXojgK6HerQTMYU24/iLzJhfxoIsXbMpu3T3YFNYdeBJ5Vl/6eX7y2y0d0RFs4eIM3xit3+RVPbOOM1GKkw2yVpXCBFJbRInH6X+63Ojd/8HS3GvzMJqkq2HoGnmXbwZ+0CDdq9TL03N4L8TX/6bE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796925819; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=7PTo/4XNkHOlzdtDZP9OhF8VnQFD4Z4iY+/qmpY6xV8=; 
+	b=LGoVIuuWlFS55ARVAaaV/Esnzh341qouffDNMqrzB3BwCrM1r0Vbyd3ZMFbeemUltloSWHLTaWpT0hkyq0VSLEDDGVraw3McgpfXJCWt5mwKszMI6TuM82JTk7kKbMOCPLOJnIJ76yb4/oaogJpozpw3Ei8yXPmIKy1hSeEKEjE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=ZrQx88JDz3jjdQ7p4OvDJr9BYwVeKBXDDZAn1pwGHoAbugkdEbdamr4pC0ZkIJ/wEvkA/ngdEjKATx2qoI/rS1H4+JdGef6FClak6xwuce5acc0eckoCCzLPxR4PxdYaepcL4LST3Q4juY7CziVLYVzemaIy2yc2td9VT8IttrtUjZsZsNGVUwF2lDVcwo9mmunV0PmI5AKlNm73bJEgqH64exMp98oSvAVAEl+ETIyxLcwcag+zONLgoE9eEgIsfqyKRpWbDvtytiLbfGjvxiwfFFkbzRpvekSOFezfBL5M142Yv7XpEndbqEtO+WvM/k0HUTCl4AZH6CM1KPudew==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=7PTo/4XNkHOlzdtDZP9OhF8VnQFD4Z4iY+/qmpY6xV8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796925816630782.5307526048049;
+	Thu, 10 Dec 2026 10:03:36 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v8 00/15] HID: Add hid-plugin framework & convert
+ hid-haptic into a generic plugin
+Date: Fri, 11 Dec 2026 02:01:10 +0800
+Message-Id: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,150 +62,203 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-ath11k-ahb-ce-ie-lock-v1-1-d396306c4fdb@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925840; l=5002;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=uKK6uMr30HMHTIJt7JZ0aSEzejquo/Vgy1KxPk7u9lQ=;
- b=yUH8tVsNyhVlE5eifYyFTFiDuY1xvQegQnMhlxmzAFUYSI+T61wR4WW9gKUSTdBY2DCVkvbD3
- ihqjwXEOuy/CrznCleonm6cY++naMyVRih2qsMz/p0YpDGkfA94jirP
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23OQW7DIBAF0KtErEsFDAy4q96j6gLDENMqdmS7V
+ qvIdy9OF0V2ll+a9+ff2ERjpom9nG5spCVPeehLcE8nFjrfn4nnWDJrUGuNjeddjrzz1zkH/nk
+ ZItfkSCuRHJnEirqOlPL3vfHt/S9PX+0HhXmr2S66PM3D+HN/ucjtjimhUEqhDu2L5IJ7iGRQY
+ fSRXsehPz9fBmJb+aIqLsWRq8JbB8YLtKFFteNQczhyKJxsTN5ZxCDijuuKK3PkunABVoJ3TUK
+ DO24qDg/Gm8J1IyBZiC74sOP4z5V4MB4Lb4yXykLbkBY7bmuOR24LByKvrQDjoB6/rusvPQJxA
+ zkCAAA=
+X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+The hid-haptic already supports the Haptic usage page, but it only works
+with hid-multitouch. I am also working on adding support for the
+LampArray usage page recently [1].
 
-ath11k_ahb_ce_irq_enable() and ath11k_ahb_ce_irq_disable() set or clear
-a CE's bits in the CE interrupt enable registers with a read-modify-
-write. All CEs share these registers, and the updates run without a
-lock from each CE's interrupt handler (disable) and tasklet (enable).
+The two drivers have a common characteristic, i.e., they targets
+specific HID usage pages instead of specific devices. This leads to
+additional linkage dependences because the device drivers need to call
+functions provided by the usage page drivers.
 
-While all CE interrupts are handled on one CPU, this does no harm: a
-handler that runs in the middle of a tasklet's update only clears a
-bit, and the tasklet's write can at worst enable that CE again early.
-Once the CE interrupts are spread over CPUs, by irqbalance or by hand,
-two CPUs can update a register at the same time and one CE's enable
-bit is lost. That CE never interrupts again.
+Logically, the dependence should be reversed, i.e., a usage page driver
+should be an optional component of the associated device driver and is
+only loaded by the device driver when the device has the usage page.
 
-On an IPQ8074 AP, moving the CE1 interrupt to another CPU under load
-made WMI commands time out 14 seconds later ("failed to request fw
-stats: -110"). The firmware then asserted in hif_ce.c, and after each
-recovery the same happened again; the third recovery ended in a kernel
-oops.
+Introduce hid-plugin framework for loadable plugin modules to achieve
+the said logical dependence. Each plugin has a unique hid_plugin_id when
+enabled, so that HID drivers can connect to it accordingly.
 
-Take a spinlock around the updates.
+Plugins can be either builtin or modules. A plugin module is requested
+asynchronously when a HID device tries to use it. If the module is not
+available yet, the device is probed without the plugin and reprobed once
+the plugin registers itself. The reprobe procedure is inspired by commit
+c17a7476e4c4 ("HID: core: rewrite the hid-generic automatic unbind").
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+Once a plugin is fully loaded (or if the plugin is builtin), subsequent
+plugin connection attempts only require RCU dereferences and module
+refcount increments, without the need of requesting a module.
 
-The change, this message and the test were written with Claude, an AI
-coding assistant.
+The plugin's private data is automatically initialized on connection
+with its pointer stored into hid_device. Disconnection also frees it
+automatically. When the HID device is about to finish probe, unbound
+plugins are automatically disconnected, and HID driver removal
+disconnects all plugins. When a plugin turns out to be unsuitable for
+the associated HID device, it can also be disconnected early to prevent
+further use of the plugin.
 
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+to the plugin helper functions are eliminated by the compiler.
+
+With the framework, convert hid-haptic to the first plugin. After the
+conversion, it connects to hid-input and becomes a generic plugin.
+
+The first few patches fix pre-existing bugs in the input core, ff core,
+hid-haptic and hid-multitouch. Then the later patches refactor
+hid-haptic, implement the hid-plugin framework and finish the
+conversion. Finally, generalize hid-haptic.
+
+I volunteer to maintain the framework as well as its plugins, including
+hid-haptic and future ones.
+
+Thanks Benjamin Tissoires for the inspiration for the implementation.
+
+[1]: I know Texudo folks are working on adding hid-lamparray to connect
+it to hid-generic. I am not in favor of their design, so I decided to
+write a new one. In my local tree, I've had an independent
+implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+submit it once this series settles.
+
+Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-Found on an Arista C-360 (IPQ8074) while spreading interrupts over the
-CPUs for a throughput test. With the change, the same CE1 interrupt
-move ran under two-radio load for several minutes (78k CE1 interrupts
-on CPU3) without a WMI timeout; without it the firmware asserted within
-a minute. irqbalance would hit the same race.
----
- drivers/net/wireless/ath/ath11k/ahb.c | 9 +++++++++
- drivers/net/wireless/ath/ath11k/ahb.h | 2 ++
- 2 files changed, 11 insertions(+)
+Changes in v8:
+- Add several new patches to address Sashiko's concern
+- Rephrase commit messages (thanks Sashiko)
+- Check hid_has_ff_input() on every hidinput until an FF device is
+  found, instead of only on the first one, so a driver registering EV_FF
+  on a later input device is not overwritten (ditto)
+- Test hid_usage_map in hid_haptic_plugin_bound() since it is cleared
+  last (ditto)
+- Simplify some condition checks (ditto)
+- Fetch each unique report once when it is first collected in the
+  feature mapping callback, instead of in hid_haptic_init(). This keeps
+  the GET_REPORT where it has always been and avoids the race between
+  hid_device_io_start() and a previously registered and opened input
+  device (ditto)
+- Match the hid-input device's original application usage against
+  manual_trigger_report->application (ditto)
+- Link to v7: https://patch.msgid.link/20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe
 
-diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
-index 27d01411b6e9c..6d600c787596a 100644
---- a/drivers/net/wireless/ath/ath11k/ahb.c
-+++ b/drivers/net/wireless/ath/ath11k/ahb.c
-@@ -271,15 +271,18 @@ static void ath11k_ahb_clearbit32(struct ath11k_base *ab, u8 bit, u32 offset)
- 
- static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
- {
-+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
- 	const struct ce_attr *ce_attr;
- 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
- 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
-+	unsigned long flags;
- 
- 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
- 
- 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
-+	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
- 	if (ce_attr->src_nentries)
- 		ath11k_ahb_setbit32(ab, ce_id, ie1_reg_addr);
- 
-@@ -288,19 +291,23 @@ static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
- 		ath11k_ahb_setbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
- 				    ie3_reg_addr);
- 	}
-+	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
- }
- 
- static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
- {
-+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
- 	const struct ce_attr *ce_attr;
- 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
- 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
-+	unsigned long flags;
- 
- 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
- 
- 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
-+	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
- 	if (ce_attr->src_nentries)
- 		ath11k_ahb_clearbit32(ab, ce_id, ie1_reg_addr);
- 
-@@ -309,6 +316,7 @@ static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
- 		ath11k_ahb_clearbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
- 				      ie3_reg_addr);
- 	}
-+	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
- }
- 
- static void ath11k_ahb_sync_ce_irqs(struct ath11k_base *ab)
-@@ -1183,6 +1191,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
- 	}
- 
- 	ab->hif.ops = hif_ops;
-+	spin_lock_init(&ath11k_ahb_priv(ab)->ce_ie_lock);
- 	ab->pdev = pdev;
- 	ab->hw_rev = hw_rev;
- 	ab->fw_mode = ATH11K_FIRMWARE_MODE_NORMAL;
-diff --git a/drivers/net/wireless/ath/ath11k/ahb.h b/drivers/net/wireless/ath/ath11k/ahb.h
-index 8c1eb1e8e6b13..91bd097ccb900 100644
---- a/drivers/net/wireless/ath/ath11k/ahb.h
-+++ b/drivers/net/wireless/ath/ath11k/ahb.h
-@@ -23,6 +23,8 @@ struct ath11k_base;
- 
- struct ath11k_ahb {
- 	struct rproc *tgt_rproc;
-+	/* protects the CE interrupt enable registers, shared by all CEs */
-+	spinlock_t ce_ie_lock;
- 	struct {
- 		struct device *dev;
- 		struct iommu_domain *iommu_domain;
+Changes in v7:
+- Skip haptic/PIDFF registration in hidinput_connect() if the driver
+  (e.g., hid-multitouch) manages haptic (thanks Sashiko)
+- Link to v6: https://patch.msgid.link/20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe
+
+Changes in v6:
+- Rebase on top of hid/for-next
+- Name hid-haptic's workqueue with the input device's kobject name to
+  fix name collision and WQ_NAME_LEN warning
+- Fix inverted td->is_haptic_touchpad check (thanks Sashiko)
+- Use request_module_nowait() instead of request_module(), as the latter
+  can't be used within aysnc context where some i2c-hid drivers add
+  devices
+- Disconnect unbound plugins automatically by consulting the
+  newly-introduced bound() callback
+- Free plugins' private data in their disconnect() callback for correct
+  semantics, i.e., release resources wherever they were allocated
+- Check mandatory callbacks on registration
+- Add device_lock_assert() annotations
+- Constify struct hid_plugin
+- Do not attach haptic FF to unpopulated input (thanks Sashiko)
+- Prefer PIDFF over hid-haptic
+- Update the Kconfig help string to reflect the fact that hid-haptic
+  becomes generic
+- Link to v5: https://patch.msgid.link/20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe
+
+Changes in v5:
+- Manage HID plugins' private data in the framework
+- Disconnect all connected HID plugins on HID driver removal
+- Add debug printk()s to track (dis)connection and (un)registration
+- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+  plugins depend on it
+  - Enable HID_PLUGIN by default to ease Kconfig migration
+  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+    old value
+- Connect hid-haptic to hid-inpput
+- Convert hid-haptic to a generic plugin
+- Add a quirk flag for Logitech MX Master 4
+- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
+
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+- Drop synchronize_rcu() during registration as other drivers do, as
+  there is nothing to protect
+- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
+
+Changes in v3:
+- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+- Fix the return value of hid_haptic_connected_to_input() when
+  hid-haptic is disabled (ditto)
+- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
+
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
 
 ---
-base-commit: ad6bdd5f9030dbcf29a67f40ccdb3fa57afecff5
-change-id: 20261107-ath11k-ahb-ce-ie-lock-a3fba6270a34
+Rong Zhang (15):
+      Input: Destroy force feedback device in input_free_device()
+      Input: ff-core - Do not overwrite existing event and flush handlers
+      HID: haptic: Get rid of input_ff_destroy() in error paths
+      HID: haptic: Fix use-after-free when draining workqueue
+      HID: haptic, multitouch: Check haptic prerequisite properly
+      HID: Add hid-plugin framework for loadable plugin modules
+      HID: haptic: Convert to a loadable plugin module
+      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+      HID: Add Ordinal page defines
+      HID: haptic: Handle list reports separately and make auto trigger optional
+      HID: multitouch: Do not filter output reports
+      HID: haptic: Decouple from hid-multitouch and support other devices
+      HID: haptic: Add quirk table
+      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+      HID: haptic: Add quirk flag for Logitech MX Master 4
 
-Best regards,
---
-Christopher Griffin <christophergriffin05@gmail.com>
--- 
-Christopher Griffin <christophergriffin05@gmail.com>
+ MAINTAINERS                  |   7 +
+ drivers/hid/Kconfig          |  36 +++-
+ drivers/hid/Makefile         |   4 +-
+ drivers/hid/hid-core.c       |   6 +
+ drivers/hid/hid-haptic.c     | 464 ++++++++++++++++++++++++++++---------------
+ drivers/hid/hid-haptic.h     | 184 +++++++++++------
+ drivers/hid/hid-input.c      |  46 ++++-
+ drivers/hid/hid-multitouch.c |  49 ++---
+ drivers/hid/hid-plugin.c     | 331 ++++++++++++++++++++++++++++++
+ drivers/hid/hid-plugin.h     | 259 ++++++++++++++++++++++++
+ drivers/input/ff-core.c      |  10 +-
+ drivers/input/input.c        |   2 +
+ drivers/input/misc/uinput.c  |  17 +-
+ include/linux/hid.h          |  25 +++
+ 14 files changed, 1168 insertions(+), 272 deletions(-)
+---
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
 
+Thanks,
+Rong
 
