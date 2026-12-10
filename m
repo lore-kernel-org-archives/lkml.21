@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796874457;
-	b=qL1hxp+OaIpN+lsPPkUFqy2j+T9to0m6CuQMxQBBlKwH9FR7CCC1PWqGh6IPnXRASXPy
-	 M1Vmb0b9I2XhUQHkadcJc6JVsWZqtZ0Lnu8zcZn5dL2fV5c9cxeEDqOJXI6/z+C/GxmFW
-	 1gCl4L7KFMRRVPZGCDkgs+gicGRLwkJO92lZL/WpHkc0Cp1onVSWzQZYqThIyrc+hxD82
-	 XVUsI5zGCjFwDwULYLEeMRmnqiAPdBNQB7XdGfTqM1YgitkhWu22XM+CWuceH+NMizt44
-	 lK7j1MxCc+Gm+Bn0+oD+SXsWzI7aVut6GvYpUw5eFiF6x6hW/0pVMffsST3KzXkg9Ig==
+	b=rDIk2fdWc1kYxrQX5ANveEL2cpp6Uo0St6gbvzgXy8N9J9l6RK2V3D25t1z+jUTzvq/Q
+	 FJOOai3zr6xqFhHRQRerlbhyiiq9JMmS8VSrSWoGrbmPDFyg5hKqZwmJuMcZpMBtVzSoB
+	 XraMmLnmEOlk0+WYDjob0FvWkw+zuYDEOaoxhe2ySD5HpBehMmhnJwrBSDGBykwuJz+i1
+	 vCvl6XxfGclcLpYHEUcRbtcIy4e3ryCTIwbt4fVrkszwgSic+4lDaTay2yBvIjhr3kAPt
+	 j4B48pBHWFOY19/H9IUnpS0pHmXRotpAl0sWU5ydwmC1i1sCmJUql7RGYC3xCsJriMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796874457;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=fpgOPM1QxntGhH/DB8QPnXJy7etCIK6vRVeny1RVaIg=;
-	b=t+X9FvpVStRbyiWDH3GFtpn4GU3TDC/2k55k3GCWTyTg7nhTD6Ac7WqgBJ6W2kPCpdkr
-	 b2y2QhCslWruid8MO/f1NfQyki1zFFElzN42n+KbNEkSZIefBewG6N1cW7eIa9qmZyM1B
-	 /l5La2VUM+XsuGD5SWTNPolekPS2T3gc24HcPSGvgel2EvCtclpWa6A72VQagvUok6KVP
-	 9/NCdFxWMCKqxSRkn7G+S1c5arwWSA1Am7Y1Z0XO2FtsCP8gOwv7fHiaU7sAhpfFOFHRL
-	 V3Y3qsgL7aWQjpbH7RAdxjZZYFZQ/gqgNGOMd9faxX7yJ6rR2JHkcHiOzeQQ6SwLGeQ==
+	bh=MtYDhGO0Dz1bAf1YtC7oGgpeaizPuxhWY9DqaPdJL+Q=;
+	b=k4gkVd3S+T8WZbf/NdNaSA4jqTxsACG5Mb9L/dbTJlKt7h+gkWsdM8uhZqQahIu48Eqg
+	 nVt+Ft8akBq/RNHe9qZpbw2JloZtKB4a7baLC6Kr1Nx1JVWIx2nZYZ5MVo+peS18qW6rI
+	 IZaE4QIkdzfnD5/WVrnlsuwsHBlmgoNXSCRgVd3iOoJX5v6jh3mLLnJj6xCvIvsDHY2OP
+	 XqBCgNS4dr4qY8CqrXcAvnghdQ7ejApdoiKpnaM9tWLv7FW63SeG6nfq2Z571ma/+lcyZ
+	 yfVHfnEAvJ4ioshcOemWR7TfotJY8MxP3Rqff87gtWTPLabmmatC2+XUWOh9xuPtoZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PT+3tlvl;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fCI8U9dq;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F9E606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC149606A31A;
 	Thu, 10 Dec 2026 03:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F9E606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC149606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PT+3tlvl
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fCI8U9dq
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=fpgOPM1QxntGhH/DB8QPnXJy7etCIK6vRVeny1RVaIg=;
-	b=PT+3tlvl+D2OFGA4Wk2lXNoQlzivvuhwHXbOoE4xB0P+8mNEOIztqetBYbf2eJS3FOz0cn2HB
-	0TOGf8GYV7NQjosL7iSMp+CYktfau3LkZFpjGHVwWmtLylidHKjk1GWJPTkZJ6jdoAvVUIzI9qD
-	MUYtRZr85LB/4cDc/LKcuH4=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXC5G4FzKm6m;
-	Thu, 10 Dec 2026 11:46:03 +0800 (CST)
+	bh=MtYDhGO0Dz1bAf1YtC7oGgpeaizPuxhWY9DqaPdJL+Q=;
+	b=fCI8U9dqFToz8GcVpf+RUmErLlfAWMpyCmNBNG+EohIXd+v1guyzreMNZMvMwEi4gxcCwbM2a
+	+laqQRbVQKvEQswXnyRgoj54mh7uxyUqHdpkAbXQ7bigfL8PWe0bkScBKYPB1fP150nFG5X40l+
+	be568RxSeeE5zYqx1o/+gNQ=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jlJX92jRhzcb0N;
+	Thu, 10 Dec 2026 11:46:01 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 97B0F40561;
-	Thu, 10 Dec 2026 11:47:33 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 1D12E4056E;
+	Thu, 10 Dec 2026 11:47:34 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:32 +0800
+ 2026 11:47:33 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,9 +60,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 3/8] fs/resctrl: Do not allocate a monitor context when releasing limbo RMIDs
-Date: Thu, 10 Dec 2026 11:47:33 +0800
-Message-ID: <20261210034738.4151622-4-ruanjinjie@huawei.com>
+Subject: [PATCH v9 4/8] fs/resctrl: Clear the CDP state after the cleanup
+Date: Thu, 10 Dec 2026 11:47:34 +0800
+Message-ID: <20261210034738.4151622-5-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
@@ -80,180 +80,74 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-Busy RMIDs of a monitor domain are normally released by the limbo
-handler once their cache occupancy drops below the threshold. When a
-domain goes offline, its busy RMIDs are released without checking
-occupancy, since the domain is going away and the RMIDs would otherwise
-never return to the free list.
+To support CDP, resctrl halves the number of CLOSIDs available to
+resource groups and gives each remaining CLOSID two hardware
+configurations instead of one, distinguished by index: 2 * CLOSID for
+data and 2 * CLOSID + 1 for code. Without CDP a CLOSID has a single
+configuration, at index CLOSID. Every architecture computes these
+indices the same way.
 
-On the monitor domain offline path, __check_limbo() allocates the
-monitor context that an occupancy check needs before it scans the busy
-RMIDs, but without using it, and returns early when that allocation
-fails. Then the caller destroys the domain's monitoring state, including
-the bitmap that records which RMIDs are busy, so nothing can clear those
-bits afterwards and the busy counts never reach zero. Those RMIDs never
-return to the free list and, where the RMID depends on the CLOSID, the
-dirty count of their CLOSID never decreases. The allocation can also
-wait for a monitor to become free, which stalls the CPU offline path on
-a context that is not going to be used.
+Unmounting clears the CDP state before it undoes what the groups were
+given, so the cleanup computes index CLOSID where the group was set up
+with 2 * CLOSID and 2 * CLOSID + 1. The group's two configurations are
+left in place and index CLOSID is cleared instead, which with CDP
+enabled is a configuration of a different CLOSID.
 
-Only MPAM systems are affected. An architecture that can always read an
-RMID allocates nothing for the monitor context, so the allocation can
-neither fail nor wait there.
+Only MPAM can reach this today. Of everything the cleanup has to undo,
+MPAM addresses only the MBM counter assignment by the translated CLOSID,
+and it only began doing so when it implemented assignable counters. x86
+addresses its counters by RMID alone.
 
-Move the release of busy RMIDs into a separate function that does not
-take a monitor context and leave the occupancy check to __check_limbo().
+Nothing visible goes wrong. resctrl keeps its own record of the counter
+assignments, discards it on unmount and only reads a counter it has
+assigned, and each new assignment overwrites the architecture's mapping.
+The architecture is still left holding assignments that resctrl no
+longer knows about.
 
-Fixes: e557999f80a5 ("x86/resctrl: Allow arch to allocate memory needed in resctrl_arch_rmid_read()")
+Clear the CDP state after the cleanup, so that the cleanup runs with the
+CDP state the groups were set up under.
+
+Fixes: 6e0e538a75ce ("arm_mpam: resctrl: Add resctrl_arch_config_cntr() for ABMC use")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
-Reviewed-by: Ben Horgan <ben.horgan@arm.com>
-Cc: James Morse <james.morse@arm.com>
-Cc: Reinette Chatre <reinette.chatre@intel.com>
 ---
- fs/resctrl/internal.h |  2 +-
- fs/resctrl/monitor.c  | 72 ++++++++++++++++++++++++++++---------------
- fs/resctrl/rdtgroup.c |  2 +-
- 3 files changed, 49 insertions(+), 27 deletions(-)
+v7:
+- State that the stale assignments have no visible effect (Ben).
+- Drop the stable tag, as nothing visible goes wrong.
+v6:
+- Describe the CDP indices as resctrl filesystem behavior that applies
+  to every architecture, and the flow instead of the code (Reinette).
+- Drop the stable version range, the Fixes tag already gives it.
+---
+ fs/resctrl/rdtgroup.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
-index e62a277dee85..1c85e06f09bf 100644
---- a/fs/resctrl/internal.h
-+++ b/fs/resctrl/internal.h
-@@ -405,7 +405,7 @@ void cqm_handle_limbo(struct work_struct *work);
- 
- bool has_busy_rmid(struct rdt_l3_mon_domain *d);
- 
--void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free);
-+void release_limbo_rmids(struct rdt_l3_mon_domain *d);
- 
- void resctrl_file_fflags_init(const char *config, unsigned long fflags);
- 
-diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index 7fe0e32a916f..0aac9bf3647c 100644
---- a/fs/resctrl/monitor.c
-+++ b/fs/resctrl/monitor.c
-@@ -124,21 +124,45 @@ static void limbo_release_entry(struct rmid_entry *entry)
- 		closid_num_dirty_rmid[entry->closid]--;
- }
- 
-+/*
-+ * Release the RMIDs that are marked as busy for this domain without
-+ * checking their LLC occupancy. Cache lines may still be tagged with
-+ * these RMIDs and will be accounted to the next user of each RMID.
-+ */
-+void release_limbo_rmids(struct rdt_l3_mon_domain *d)
-+{
-+	u32 idx_limit = resctrl_arch_system_num_rmid_idx();
-+	struct rmid_entry *entry;
-+	u32 idx, cur_idx = 1;
-+
-+	for (;;) {
-+		idx = find_next_bit(d->rmid_busy_llc, idx_limit, cur_idx);
-+		if (idx >= idx_limit)
-+			break;
-+
-+		entry = __rmid_entry(idx);
-+		clear_bit(idx, d->rmid_busy_llc);
-+		if (!--entry->busy)
-+			limbo_release_entry(entry);
-+		cur_idx = idx + 1;
-+	}
-+}
-+
- /*
-  * Check the RMIDs that are marked as busy for this domain. If the
-  * reported LLC occupancy is below the threshold clear the busy bit and
-  * decrement the count. If the busy count gets to zero on an RMID, we
-  * free the RMID
-  */
--void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free)
-+static void __check_limbo(struct rdt_l3_mon_domain *d)
- {
- 	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
- 	u32 idx_limit = resctrl_arch_system_num_rmid_idx();
- 	struct rmid_entry *entry;
--	bool rmid_dirty = true;
- 	u32 idx, cur_idx = 1;
- 	void *arch_mon_ctx;
- 	void *arch_priv;
-+	bool rmid_dirty;
- 	u64 val = 0;
- 
- 	arch_priv = mon_event_all[QOS_L3_OCCUP_EVENT_ID].arch_priv;
-@@ -161,30 +185,28 @@ void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free)
- 			break;
- 
- 		entry = __rmid_entry(idx);
--		if (!force_free) {
--			if (resctrl_arch_rmid_read(r, &d->hdr, entry->closid,
--						   entry->rmid, QOS_L3_OCCUP_EVENT_ID,
--						   arch_priv, &val, arch_mon_ctx)) {
--				rmid_dirty = true;
--			} else {
--				rmid_dirty = (val >= resctrl_rmid_realloc_threshold);
--
--				/*
--				 * x86's CLOSID and RMID are independent numbers,
--				 * so the entry's CLOSID is an empty CLOSID
--				 * (X86_RESCTRL_EMPTY_CLOSID). On Arm the RMID
--				 * (PMG) extends the CLOSID (PARTID) space with
--				 * bits that aren't used to select the configuration.
--				 * It is thus necessary to track both CLOSID and
--				 * RMID because there may be dependencies between
--				 * them on some architectures.
--				 */
--				trace_mon_llc_occupancy_limbo(entry->closid, entry->rmid,
--							      d->hdr.id, val);
--			}
-+		if (resctrl_arch_rmid_read(r, &d->hdr, entry->closid,
-+					   entry->rmid, QOS_L3_OCCUP_EVENT_ID,
-+					   arch_priv, &val, arch_mon_ctx)) {
-+			rmid_dirty = true;
-+		} else {
-+			rmid_dirty = (val >= resctrl_rmid_realloc_threshold);
-+
-+			/*
-+			 * x86's CLOSID and RMID are independent numbers,
-+			 * so the entry's CLOSID is an empty CLOSID
-+			 * (X86_RESCTRL_EMPTY_CLOSID). On Arm the RMID
-+			 * (PMG) extends the CLOSID (PARTID) space with
-+			 * bits that aren't used to select the configuration.
-+			 * It is thus necessary to track both CLOSID and
-+			 * RMID because there may be dependencies between
-+			 * them on some architectures.
-+			 */
-+			trace_mon_llc_occupancy_limbo(entry->closid, entry->rmid,
-+						      d->hdr.id, val);
- 		}
- 
--		if (force_free || !rmid_dirty) {
-+		if (!rmid_dirty) {
- 			clear_bit(idx, d->rmid_busy_llc);
- 			if (!--entry->busy)
- 				limbo_release_entry(entry);
-@@ -843,7 +865,7 @@ void cqm_handle_limbo(struct work_struct *work)
- 	if (cpumask_empty(&d->hdr.cpu_mask))
- 		goto out_unlock;
- 
--	__check_limbo(d, false);
-+	__check_limbo(d);
- 
- 	if (has_busy_rmid(d)) {
- 		d->cqm_work_cpu = cpumask_any_housekeeping(&d->hdr.cpu_mask,
 diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 208382306bc6..0d80f9d97d96 100644
+index 0d80f9d97d96..be009576d1c9 100644
 --- a/fs/resctrl/rdtgroup.c
 +++ b/fs/resctrl/rdtgroup.c
-@@ -4603,7 +4603,7 @@ void resctrl_offline_mon_domain(struct rdt_resource *r, struct rdt_domain_hdr *h
- 		 * the RMID as busy creates RMID leaks if the
- 		 * package never comes back.
- 		 */
--		__check_limbo(d, true);
-+		release_limbo_rmids(d);
- 	}
+@@ -3150,13 +3150,19 @@ static void resctrl_unmount(void)
+ 	cpus_read_lock();
+ 	mutex_lock(&rdtgroup_mutex);
  
- 	domain_destroy_l3_mon_state(d);
+-	rdt_disable_ctx();
+-
+ 	/* Put everything back to default values. */
+ 	for_each_alloc_capable_rdt_resource(r)
+ 		resctrl_arch_reset_all_ctrls(r);
+ 
+ 	resctrl_fs_teardown();
++
++	/*
++	 * Clear the CDP state after the cleanup. The CDP state decides
++	 * which hardware configuration a CLOSID refers to, so the teardown
++	 * must run with the state the configuration was created under.
++	 */
++	rdt_disable_ctx();
++
+ 	if (resctrl_arch_alloc_capable())
+ 		resctrl_arch_disable_alloc();
+ 	if (resctrl_arch_mon_capable())
 -- 
 2.34.1
 
