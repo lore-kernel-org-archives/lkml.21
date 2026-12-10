@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918654;
-	b=ieIpmi/b5WyT6PYMIwDnS/W9QSBlqNlNUowfxQWK6iqwYFlnYYLpyejkst4HZTip6gev
-	 wc8JR+hGjooN52WMGa59mgJLUxh4vjRQbICK7f1K/omqCDDK+IlA6pWOEapmnU0MPRqbs
-	 Du8+4D8PQXELeHbjm63U5x6q7SJvOHf5goIMD0dYx2dwDPlzlXlzlRlAMANfWMUGPnZER
-	 Y5qgSs/NI77xUrittYKSdS4QWWWvtCXe862Tyu0wWC+NSNGLeLFQXUVmi6l99VVAUg3w/
-	 UAfgbGpdx9ed7No3FfniwNZwXBqtYbG2eDCeSnF96hJlGU6GcTDpNYgO2eAcie3KjSQ==
+	t=1796918734;
+	b=bvmMzEc29JyYBcSyAayJ5uJILdQfPWmv2bIUyOPEV9KQu/BeAIf1TNTsRFeAqiZXxlhS
+	 nkeGceYKDb8e6WzGQhGgG7ImEphc5TFVYHUdoDVT9KtbNFDEEn+0mVmq05y8vTD8Fmzm5
+	 1ZRjbAezj+0LbtQGS8+grdjKzKdJqbkXMfxAvGF40tpAnT5L/VFm3mHSXdkapaELoNM4+
+	 wU0Ho2IEVJfcwUqyfc3sNIsT9VbASlV3EiTjDW8su5Xl1v8u3MthJTCYhqyMmj14ekYIR
+	 2dJpqvwB9gAH+ODGNuxVsdSa+X2QrLOGJSepStI/V6ImE/Sb31JSwqHStrE9jnt58mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918654;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=alO518Ko7+xyk9pXUNisLBBqoBgpUlwestkIiaLRyyI=;
-	b=xhk7qBqNKqCwp8TGyJaL9GFMpzuCdZeswbUBfdC4um6xvN1NcQ46IWRmCW7mTP430Jru
-	 XHR9x2Wi/S5rRdH8wXU34gQXU4CMjvsnxsnGXeyLud0zoYMhP1emrafzaYgGexTUp1Ugh
-	 xWrzFPQqlzN9L1EptphReHZEQ+fi2vLMw493I4Zf/T515IQ858FgmdmBTmrSFpjvMg/7c
-	 rR+mSaRm+U8E2TvuIDRtRN4a0BYT3s4/bRSU0kkVrnZkVaxEv/8VYkmbmNqHfJ5mCgitG
-	 S0pvJVmwsX2zsCEu42PYEvpzd/XrtKWO6RP09lXJTMB2gTPXR9lYI1GVIdFCDIxU/VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918734;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=lbu9A1/IujytDSAOf4zrVeU/+5pcxdcnd5nC/EyVuF0=;
+	b=aWlcxjRbmUPdU7VlyknS9DkwSjd461ukxJduOhYfNTbpEILh/GNtv8KEPB3F84laP+il
+	 1dos/y0VQVKEP7YhpqVgVEVRsHiISkmFndIAxzkz/G69viDiiybCHO3B4VNOCrXLpc1Qj
+	 qySRbTFYspGpER7oX3izwlq/FfJMyQvXjpfybJvMj8YocJ2C1ZPcPbVJFdB/UPnxcAUzO
+	 +42GmoL87fLpxlslBTpZi8BU97PlKpyGAqj55NojaSNXY+eRBQ7ubHhx+DaXKNuUDD7Nd
+	 cFJm+sZjDvOkXWzBAX8OaO/FEJokGpnLP3/h1UdPITW6e+c4RaQba226Zp9qVRRaLPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="afvi/vvA";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF59F606A31A;
-	Thu, 10 Dec 2026 16:04:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afvi/vvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5711F0092B;
-	Thu, 10 Dec 2026 16:04:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918654;
-	bh=alO518Ko7+xyk9pXUNisLBBqoBgpUlwestkIiaLRyyI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=afvi/vvAgCUhnzZ6sYZkg2HWplSa8l1TllFdNE0q+SZytB7iAF1khICBxOZW0lpaH
-	 V3tEoGaOefd7XOG+zX5eewyA8sc+5QEammPmP6CbRcI9H8Z6VIKZVge5Jf694AqQqx
-	 8rBLXLBoIB7aObIz5hVpfAM9rsc340ozRhv13GEUE4E01CZ06554lpessplqpzJhj9
-	 +aat+fO7wIZpF/C+e9q6IHHchSs87ROVSDvTwNNKGDFkFipmgWAJjCOXZjOcjvD/WR
-	 3P6K4lghAm31o4bms6BuF/mCsQpaGIeO9OMrFT3kXY01N+fiel+eme7e9Qonq9Osg/
-	 7DMeY13JfHJ1w==
-Message-ID: <sashiko-outbox-261532@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] ipv6: bound VRF-local routing header recursion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dickson Wu" <dickson.wu@certik.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com>
-References: <20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3BC606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B3BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip2t1796918716t8ba984b2
+X-QQ-Originating-IP: 8Nu/j63m/5cSjlwvT9gdSuZVVWiUlJS2T1H8HK/eRDs=
+Received: from [192.168.30.244] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 00:05:12 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 11325395449424411734
+EX-QQ-RecipientCnt: 14
+From: Xilin Wu <sophon@radxa.com>
+Subject: [PATCH v2 00/10] arm64: dts: qcom: qcs6490: Radxa Dragon Q6A
+ feature enablement and fixes
+Date: Fri, 11 Dec 2026 00:05:06 +0800
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,113 +55,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:04:13 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7ZgWmoquvIdhMW0HqIlUWyQYw
+ t0teACXL/+//xdIHD0nuBQLRJ588mHIUB4KsD0NHaN3maEUpRZKnNBF6sKAL03YMo3Y+pkTaqp
+ Eqw3VRtaQ3WfkPcjqrflxeps723Eb2xq9T2OIn/14klvv38ckUaBUZEmdnePKXSO5mY42PKBZ1
+ /ULHCpHvswAAAA=
+X-Change-ID: 20260407-dragon-q6a-feat-fixes-6a30f6ba8b18
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
+ Stephen Chen <stephen@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3381; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=9YqL5+FQgGUWxqj4idEahKo6YsA9pA4FI1O0/6IktmI=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3cozS/Ja/kcvtLxuNuE+p8vD/zwcXt/7oPD8Z8bM
+ q9uevxqV0cpC4MYF4OsmCKLQjzDXPbK3GtPxUr1YOawMoEMYeDiFICJTLnF8N9pmnPlkbOrT83o
+ d7t/SGNp29/adw8OTcxTXnzPXUPmxLwVDH+lv7/23P/iberv6RuvXuWdqHJ/t+ppVvu/H6MdDl9
+ YtXUODwA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OTUHZG7Ulf3ms4jT5wxTEjWyxgLNCRFZDe8NgZHHyLFGJNS9r2JnNueV
+	3ppKG7qJxxOJ41D8ZtCVg90RoQHLIV6thVK0U1nrBBFhH3jnztqOo3wBYY3fHYsnhuSxsQ3
+	9q19SwmQ9Nprp2oZOQwZg9QsbszG15KelnM9VNa27GdhkTd2hxiOAoK0RVuRDFZxJNzgaRj
+	MZbZZoe5MKJfJ3EgY3bF58jO28cJOTdDpLGt3N+nsqIKjZZsVQX7CKWpOHNXmMJyByPQH7b
+	+fy+XEfndiJEv5kTXjV5gr9sqLEA2Eq83scD5bLJgQpTOKd37zCYku/6L8Vjlr4qMvhu8ic
+	4iEDzTqd9cbtsBaspUpr7xRrWbV3G0nmdKYjCok1U6M18zJbZpCY68jZEbL/SYmDKpSry6B
+	c3bFBahO+MBxFT6XUYgNeBmZdbJO0C+3cgtXqHc8jpdqApWBB8FYyXqf4ZqXi7baimHqiD7
+	J/C8WUcVjXtzYmWgJ0LNeEMWXbLYUUNcBTY70s7H3BfXUQdGUIpLa1EP1cyBjUpPk1yXBsz
+	qIFPPY2YjkmMoheXAtR9CT0N1n+XHGdLmrkG8MFIra0MZng4QlJkY1wODqja+zjjmhWF9mf
+	ZlpLfQBAlrrikuaDcczSFZOEW18eO7D9UUBcnE8l+dHlky+WgpzarSgGfEU6kQYEMwwrZM6
+	bI/LP84+50wN6H7e+Xmzea15EeehOKaVSI2nU9MhgW6LmaPQfQ1N3C98EBL9b2DQEK8EO9J
+	atUiuuhjIInQGkHnI7LCxfupAp/9DVU0QoZ/D7N+ZH0DH7Ms4PMDiNxxUdhFuiRLX8RwJ9H
+	bpIrkQxz5guIL/UfIJ2BjZdAhdUjf6MdjHIl9ARAdicnVNyAvY+hYwsdpVSYra4SMMmI5PG
+	gKTkLWOCDLdjnce4m+xDkOxIffA0X6PtwwF4Jq6p8f8bZgd6EeU/edKXAtP8h8AO20Je2ZD
+	lSCGMIiI7bt+IvxJ6UFqbbYG8zUlgfCUud9Mkd5oBTXQQ9O7sRHMMmFGtxGxYyRnQQHoOpO
+	IwSz5gtHV+8/qkuGtWf51M/dhZYeGvO90f7s5+Z8nitLx1tPwZ
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] ipv6: overly narrow guard in ipv6_rthdr_dst_input() allows
-  stack overflow
-- [High] ipv6: separate ipv6_rthdr_recursion allows lwtunnel_input()
-  stack stacking
-- [Low] ipv6: unannotated skb_dst(skb)->input read in
-  ipv6_rthdr_dst_input()
---
+This series brings the Radxa Dragon Q6A (QCS6490) board support up to
+date with the latest official firmware and enables additional hardware.
 
-commit d913750a98b265eaa58b45af8ecb22e3c6bdd14d
-Author: Dickson Wu <dickson.wu@certik.com>
+Fixes and alignment with latest firmware:
 
-ipv6: bound VRF-local routing header recursion
+- Allow QSEECOM for UEFI/efivars support
+- Align reserved-memory with the latest firmware memory map
+- Drop QSPI node now restricted by TrustZone
+- Switch to board-specific CDSP firmware matching new WP boot firmware
+- Correct GPIO_27 label
 
-This commit adds a per-task ipv6_rthdr_recursion counter and a helper
-ipv6_rthdr_dst_input() to bound nested dst_input() re-entry during
-VRF-local IPv6 SRH and RPL routing header processing.
+Hardware enablement:
 
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index e4f6323d78555..f59649ef54e55 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -1073,6 +1073,7 @@ struct task_struct {
->  	unsigned                        in_thrashing:1;
->  #endif
->  	unsigned			in_nf_duplicate:1;
-> +	unsigned			ipv6_rthdr_recursion:4;
->  #ifdef CONFIG_PREEMPT_RT
->  	struct netdev_xmit		net_xmit;
->  #endif
+- Enable UFS controller (Gear-4 Rate-A)
+- Enable USB 3.0 and HDMI (via DP-to-HDMI bridge)
+- Mark secondary USB controller as wakeup source
+- Add I2C aliases for CCI buses
+- Add the DisplayPort0 sound DAI prefix to the Kodiak DP controller
 
-[Severity: High]
-Can this separate ipv6_rthdr_recursion counter allow lwtunnel_input() and
-ipv6_rthdr_dst_input() to stack beyond the intended 4- or 8-level budget?
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+Changes in v2:
+- Rebase on next-20261126
+- Drop the LPASS CPU audio variant, its sound card binding and the
+  common dtsi split (patches 10-12 in v1), as the variant is not useful
+  enough to justify carrying it upstream
+- Patch 2: Merge the two single-line comments into one (Konrad)
+- Patch 3 (new): Add the DisplayPort0 sound DAI prefix in kodiak.dtsi
+  (Konrad)
+- Patch 4: Drop the unused connector label, add vbus-supply, and drop
+  the "Display Port0" prefix in favour of patch 3 (Konrad)
+- Patch 6: Reference the linux-firmware commit and state that the WP boot
+  firmware is the supported firmware going forward (Konrad)
+- Patch 7: State that the TrustZone restriction is permanent (Konrad)
+- Patch 10: Mention that the ADSP remote heap is a fixed carveout
+  reserved by the firmware (Konrad)
+- Pick up review tags
+- Link to v1: https://patch.msgid.link/20260407-dragon-q6a-feat-fixes-v1-0-14aca49dde3d@radxa.com
 
-lwtunnel_input() already bounds seg6local recursion with
-dev_xmit_recursion(), which uses the same 4/8 KASAN limit and per-task
-net_xmit on CONFIG_PREEMPT_RT.
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Xilin Wu <sophon@radxa.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Because ipv6_rthdr_dst_input() tracks a separate counter and skips it for
-lwtunnel_input(), an SRH packet alternating seg6local End SIDs with
-VRF-local segments pushes two dst_input() frames per bounce while charging
-only dev_xmit_recursion().
+---
+Stephen Chen (3):
+      arm64: dts: qcom: kodiak: Add I2C aliases for CCI
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label
+      arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source
 
-Once that limit is reached, ipv6_rthdr_recursion is still 0, allowing up to
-14 nested dst_input() frames under KASAN (26 without KASAN).  Reusing
-dev_xmit_recursion() would avoid a new task_struct field and enforce a
-single recursion budget across lwtunnel_input() and routing header re-entry.
+Xilin Wu (7):
+      firmware: qcom: scm: Allow QSEECOM for Radxa Dragon Q6A
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller
+      arm64: dts: qcom: kodiak: Add sound DAI prefix for DP
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map
 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index ccc549de3c8a0..9c3d313122c83 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               |   6 +
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 280 +++++++++++++++------
+ drivers/firmware/qcom/qcom_scm.c                   |   1 +
+ 3 files changed, 206 insertions(+), 81 deletions(-)
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20260407-dragon-q6a-feat-fixes-6a30f6ba8b18
 
-[ ... ]
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
-> @@ -368,6 +369,34 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
-> =20
-> +#ifdef CONFIG_KASAN
-> +#define IPV6_RTHDR_RECURSION_LIMIT 4
-> +#else
-> +#define IPV6_RTHDR_RECURSION_LIMIT 8
-> +#endif
-> +
-> +static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				struct inet6_dev *idev)
-> +{
-> +	int err;
-> +
-> +	if (skb_dst(skb)->input !=3D ip6_input ||
-> +	    !netif_is_l3_master(skb_dst_dev(skb)))
-> +		return dst_input(skb);
-
-[Severity: Critical]
-Does this filter leave non-VRF paths able to recurse synchronously up to
-127 times and overflow the kernel stack?
-
-An RTM_NEWROUTE RTN_ANYCAST route leaves RTF_ANYCAST unset in
-rtm_to_fib6_config(), so ip6_rt_get_dev_rcu() keeps a non-loopback,
-non-L3-master dst->dev while ip6_rt_init_dst() still sets dst.input to
-ip6_input().
-
-SIOCADDRT can similarly add RTN_LOCAL or RTN_ANYCAST routes without those
-flags, and CONFIG_NET_VRF=3Dn makes netif_is_l3_master() always false.
-
-The input !=3D ip6_input check is also bypassed with proxy_ndp enabled and a
-matching proxy neighbor entry: dst_input() enters ip6_forward(), where
-ip6_forward_proxy_check() skips the routing header and synchronously calls
-ip6_input(skb) without decrementing hop_limit.
-
-A 127-segment SRH or RPL packet hitting either path can overflow the kernel
-stack and panic the host, even from an unprivileged user namespace.
-Bounding the non-loopback dst_input(skb) call unconditionally in
-ipv6_rthdr_dst_input() would close these bypasses.
-
-[Severity: Low]
-Should skb_dst(skb)->input be read with READ_ONCE() here if this check is
-kept?  fib6_nh_release_dsts() -> dst_dev_put() updates dst->input via
-WRITE_ONCE(dst->input, dst_discard) without an RCU grace period, so this
-plain read is a KCSAN data race (unlike dst_input(), which uses READ_ONCE()=
-).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-ipv6-srh-v=
-rf-v2b-v2-1-c3d7de0a71a5@certik.com?part=3D1
