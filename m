@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912502;
-	b=yT4H7lrGoX5F7YiWZuAeBWpob2Gv0sErah6zp3bwIEntQrDwv/OzqxLERAFRIwFC1rO9
-	 Fo5o0croGcAzHyIatZwmlVttgypFsZ1UAEwFVf+fmjnehCQ7OG1k4JoucIRFDQFyAivsK
-	 4nCoeayhL3VHXLWQiLmHOEPs/BP9cofDQza2HQDg+886m5atd8r2iQcvxKqU/6oj2ioWx
-	 vmiEs46spXFWPe7cTu8UAVt84rwM/cMdz5dRNJXWW2Ukyc759fSTlDPmqS/TE67f/UNY9
-	 VFvFs3EGtCriRLxz5N/ZTZvIY6zdciIROk4nqPjnEg0qe+eh+Adog4bl7ZRWpfMIZew==
+	t=1796912504;
+	b=EKldIF7PxC+7bQ9YkYMRvFor1nC7uFnMQ+ttLKXFlKY+6HPPM9eOvRA5pgaG+64faKWf
+	 szZTqsTqyB3GYCYECmkQpMRphd+wlCE7h9RHrgvTvhg9zaUPHyZKER73OKmrgRwuVpxjf
+	 7FPeIiGzp7aIYlxv6GDoNDMTWZnZZjf8Pbs7ZK0Vy3EOzrDWlWffF5vSoczLH5Jo65bYX
+	 unpvr+2eCKr919D16t9mOaQw96UinpJP7JENNc2JOCRzYu0XENnaDfOEiCcD62/UoqIqj
+	 I2Gml2vIhSyCLbvFDOQLD/6S0B/sjiW2XwP31KuC2DEi7s7BwDwVAQSFHXhXClxdgrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=nXLN2CZC+bHtRKJnQMzu6RTUr9eespvOBbcrHpwzrpY=;
-	b=gyaNIY7mzjM5+h2VnXTFqCi++1J9ingFHV8rIu1GVB9zNWVGmnlYOuQzVd6NwxlYfe1O
-	 oW3ChJysia3g5N0CsYbbEHq4sQaq3W5972qVOoAfDpDjIJzlATCJ2KKlo7kj1AEgg6UWW
-	 Oy5CTHMd2bsF8WF54GVd8G0n54C1qM+MHMiqYCXnv4UK591VjJXzbF0/jIOLUZO2oiBKG
-	 4raAkjccOb4J/bPoZavxkYFhCmbWUzw2HQ2G2xsliIzPk+DHM7Ks05DXho/a7R7tJ3odv
-	 bhrssMT2j6A30YPe2Vnr+ku5cJ4dedZZRA3MT8XVPUDWU4l3vzGOA8VmDO4PV0lycnQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
+	b=rL++y8wYkjF47npWpVB9doS4GcqLJt3XSGyL8H1PWG2a3KjOOje6sFCj14qddsGWEhf9
+	 0XqDqVWIAYv1RaS1FoZyvZnmMUXUbGqjuvJsUN+kaBpiOrACTDfaDc6/R2hfB1/kvNchP
+	 VaPhm5TH9PX7AyLBHqg3yXgxOaT+xiEIKGDpVsI2zcThrqozRQ0acfDW3F2o59v62W/vG
+	 htjIfTLuq83YrBbk4jfM0piy45JiRI69OwyzvjPMwJGkx1yAlRj0kmMuo/hSF49kkpNr8
+	 t6Xr5LXrErzMeOIqdyMTIbJNW6Pnzcxhq8ttycUoCvNAYkJaQ9P+qghdEv7C+u1NRkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1LK4laD;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83F8606A681
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:21:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83F8606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D198606A339
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D198606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1LK4laD
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso4149535e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:21:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so4299721eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:21:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912500; x=1797517300; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nXLN2CZC+bHtRKJnQMzu6RTUr9eespvOBbcrHpwzrpY=;
-        b=H1LK4laDic13/Ogt9MwApo/ev3oEAFqqeBG9hBUn7PZFveofpRwcYSgqGDRiW4aJEP
-         /qdi15xvhKRDZvGO0g9ABIBigoV7bh5Z/aFTSF2JCn7PiCJd/IsE/+eK5Q3TY36qypKr
-         mzjM3HnIR/Q1AFAiBD0ZSGSSSZqJVXQ4FF9TrWcVM/843O/+RE511oLwcy/5T+RmLIL3
-         Y1EEz5RtffrLrYth44Ho67LB4SQ7M/YJu/ctzSTus5skYRPIFjPiwH1uBt6Z6oHTP94F
-         vfT0zfHj14F85Ad1t4kjTtH7YSGKcDSJ09PSWrmQPVtJRN4s3p3jnNoMbcfIoUGmxz/G
-         NnYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912500; x=1797517300;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1796912503; x=1797517303; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nXLN2CZC+bHtRKJnQMzu6RTUr9eespvOBbcrHpwzrpY=;
-        b=Ho+yFmD0kB/kOuXBpdf/tPISmQinvgQX7wSwu3RUYfF+vaxQg/En1um4ReAviiYh1C
-         gEAEaTop0mjmKKb9zpssCcBLg28vw37Ewzz7ZImJedYWeqqc5yjBD67Es+4RvRd+GWOX
-         6eTdHkWZttddY+VtX8S2K3KC0R2aetJ48A5tgTY7A/knCaD/4iElu8VvcSJrrOgZniV+
-         dk/zQj/7j7fvSP9n2RzBiWnea/ocy0CTWcwQp4aGkxo0fOVyypxJV+8nsGlKKZDYY+yM
-         WxsA14zrQOBDpfYbA9zzqsxDx0zIW3mJz2sNA0VJM74hlXoaC0QHwd3Vh6OT/fHlHQ9F
-         n5dQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIOW0RrJLnXPXIk2GZzP92+i4JHbsCc6SWPS8/ETMGf427oO7n3TMucbWpAE61hjW9abnI6uGPpX5Rl4c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DufSJXcwz+PIvqv2uog/hd/bOYhf/aPtTQDAhjdCs5YbjBtxe
-	nWecTpIo3zkqWe3guh5A+hgAEzK+XbSbwG1s+x03xgqiYXrVwvXvxA8x
-X-Gm-Gg: AZFdTZfpu37wrcbHcgeIRucNgxPUlxgSb4RtEe0jKMYnrdZlHFZSTSsQGu/LsPGZuA0
-	YCol5bm11fqf6no7kNo2S9CdDmv+gjuzQP4PeFYsAuxIGvIyLN0617R+Me9cw4UbVCphSKkET4K
-	djwPurk4HVDEiqKd/b/hrDXZBeldTtsFYnZzOcKh6M6qZDpWcT1hcodYFUXJKsRRGbUgpZWgIxq
-	E4xUf8JcRaIKq9mjKhetASM1RFCtsfByOjJBN+wQBLWuCEdUT0jXkfm7Y/ifu63T9PngudxjAKO
-	HJEB0PXl3SmHQzHXSd5MDkEHgnaYYYXywVlJ8CVj7MqHoojvz1rtmn97YV9+TeOrE6WvNrp/2HH
-	vc74lQj3ecpQ9Y+drgTXCC/yFryO+sbTW3Nh9HwrsrHiH6nhhTMTxjjTfLWJ1jmWTW/CRPHSoqq
-	tIumwlSzqJOy65Cwrlx3KSSj2l/jgr6US7S5rgdsubD+wOldAxOrZoVRQlrQWZAuuOcxuS7oq1W
-	2OypRJzWfAs78XojhcgCd5HB2q5Cxt7TT3VOchyT99WdGIro5dWZQDTTftXkMY+yQEeuN0fQWzp
-	pCbtIc/zz3T/WbDiW+cYR6btQ67zRAV+s5jzkI3djfSuYYP1zk0lQajl64Grep8K5i9cpaV18Aj
-	y
-X-Received: by 2002:a05:600c:34cd:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bc0ed594ebmr115869755e9.34.1796912500459;
-        Thu, 10 Dec 2026 06:21:40 -0800 (PST)
-Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:39 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:47 +0000
-Subject: [PATCH v5 07/10] dt-bindings: arm: qcom: Add Samsung Galaxy XR
+        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
+        b=SDLyQB0AZl8NhqEVydNWjgwhQ/74Grn52PLjwrw9F1Au+i+bIK0KEKSJ6Xf1aRMiFA
+         dJc6hah+7XWWZ+S6OQZSUVlIHbx1tTqgZJPfoTG/QJtGZHbEO5Z8rz+t6o2ZJ7PKnkR7
+         TFmb5u7DbSxztT1fGC/j28qj9qJ9BB9OnwjrUM/A7VdCbtzTxmo4fl1wQRm7p3q1ehXs
+         MoGGcmCX4QDfCYHzJkS6cqiVLVrRx1tswKvq1d+KG6AOgu7nycdtdVHNeHBaR28IrN2R
+         KIdANYr2bE55fRPJVFH6dONC5sMF33+3HcFprqt0froPCO0eTxLPAGcmuihCovzy5izP
+         y27Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912503; x=1797517303;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
+        b=mwKJa1o+JWh+zWbPHD9EKYelcfftKbdlIXT90qLpfqHelAdoEWlYyDnMBW+JKnotyY
+         iiuH2mLscpYbmVyMhNbMXf1G/95fC5H/iy9RMSPNFKiP3U2aF5v0nkZEXyCjVNJTkI5y
+         KslSITH1r+fhn7BfexNnSWqljV3JkAmBEp6GO6N4LzjDcrHIp7P0yKh5hO02ozn+4kwa
+         s/4Rlg3yF49S+B5B+yClEeKyWJETQqsQfO6ZiMoUEg4aWcO53lT19Jg6bati1hVI7ZJf
+         gcrU5Z1Sou52oZHo/c7o9EW5h6mb/fEvVmGtNlOM4bW80wlI11L6kAdEIvpdEOH4SIv2
+         BF6A==
+X-Forwarded-Encrypted: i=1; AL+hErFLr0Kz6XN9ECGfN23BC78Ym0b/HAWcQfEm8sdC/3U4FdKQimFSSpz5rJyim/3L9E/8Fg0H0HYCwQUf50c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUICcJVPBLj9GwwECeD0Oe0Kh3kq2yA10K5cY/2/snEx/tWK3w
+	SaiyIrf1+FJrj63qKv12BiJOky2W28ZnrvFFBYu0gyYP83JNA4NGkyn0IN76SZ0Ed+BX7lveQAW
+	9g5aS/P0=
+X-Gm-Gg: AZFdTZcnfU04+EiNZ1/Te/Gdj+3ctPCnMSz0asM1OfQDHifOAsg605x+Oh7XAwvpNjj
+	fn8+D2ROPuhDmI34dDD/eocV2YV/baSAcE7oXKVIxjrsKGZQsO1qWJJYH/jBsBWOjdZ5fGwe3wy
+	X8tFxzBdjSDUHGoXeRDhpnyxWSq7WtfeWIpAQB0kM9u/dkrTWFdoDQ9RHNmYsWeNG4Yc01LNEXM
+	E4j4ObmoWdOopVl0TzdCSowE5KCGis5YCXC8CZ5WsMMwM4N9QMHvM3ee9amTLj4NEtOyDmys19E
+	1u5ds6OnkfaU+2xqU/0i4VTcpCr/7RcafJlaogOPNAb90X7FhE98CxtGQbnCGdDxv/0d+eH4dop
+	ClemjlOKJYj9rHFL8xn7G47y/NIwJmEuiKjzmHyt0rfaKafcCJr9UC3PimNVhN5O2/Qru6+3wfo
+	AnHHbTaaFFYmMZodYW6qosh1GyXD5JRaJo/joboPCEvUqnPELbgdsSKqJhpsDnGixtwKQaIjenr
+	e2NDgC8W41Oe7Q/O5UeKvyQVyGuP0yHgjL/SK1R2RpJ6bOeRHV7uekJmEYfDBpFzu90GM0R7vRH
+	O7XMjQkCCKnSVtbL701OpsrwTtMFPS9cnDMyBKb65nuathuZ0R+yna+vwrlQlHUP3/xcyh3q0ek
+	uRGj1DGkI2kcFfTDUG7+PasV5y5yeeaCOFOls5uPJ8F9P6WRB
+X-Received: by 2002:a05:693c:87d1:10b0:387:5117:e0 with SMTP id 5a478bee46e88-389bc549de6mr6013005eec.7.1796912503358;
+        Thu, 10 Dec 2026 06:21:43 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20297806eec.21.2026.12.10.06.21.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 06:21:42 -0800 (PST)
+Message-ID: <22252011-59a1-4270-a06c-05a3cc3dcdd5@kernel.dk>
+Date: Thu, 10 Dec 2026 07:21:42 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,92 +94,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
+ QS, stalling RCU Tasks grace periods
+To: Silviu Daniel <silwhat96@gmail.com>
+Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
+ rostedt@goodmis.org, linux-kernel@vger.kernel.org
+References: <20261208141559.4153-1-silwhat96@gmail.com>
+ <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
+ <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-halliday-dts-v5-7-43cdd5b695dd@gmail.com>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=2499;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=fD1g7ijZwrRNPbW3Zn2XSZeoY07Chjvf/XUSuD18GGI=;
- b=pVUOt4bAdgaS/yQwCVUGHj6IRh9nPk7LnTKxTRrX/nNyJrJEYTHI4o5bJcbkcHL1lHyqK48NF
- X15R9sZS9kvCF+bbRJFgr0MsTsTq9Mp591QRgtaE4f/xXrHCHYWDU9E
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Document the Samsung Galaxy XR headset, which is based on the Qualcomm
-Halliday SoC (SXR2250P), and register the "halliday" codename in the
-SoC naming convention schema.
+On 12/10/26 6:20 AM, Silviu Daniel wrote:
+> Applied on top of v7.4-rc6, same box and reproducer as before.
+> 
+> Without the patch: rcu_tasks stall with iou-sqp as the only holdout, nvcsw 0/0.
+> 
+> With the patch: no rcu_tasks stall over 300 s, bpftrace attaches and
+> exits in ~4 s. The SQPOLL thread still runs at 100% on CPU 31 with 0
+> voluntary context switches, as expected. No throughput regression seen
+> in this (rough) fio test.
+> 
+> This seems to be the correct solution, as expected.
 
-The vendor firmware has separate device trees for rev22 and rev25.
-Each gets its own compatible, with "samsung,xrvst2" as the common
-fallback.
-
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
----
- Documentation/devicetree/bindings/arm/qcom-soc.yaml | 4 ++--
- Documentation/devicetree/bindings/arm/qcom.yaml     | 7 +++++++
- 2 files changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/arm/qcom-soc.yaml b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-index 179aadc86a9f..9d392329d437 100644
---- a/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-@@ -30,7 +30,7 @@ select:
-       contains:
-         oneOf:
-           - pattern: "^qcom,.*(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sar|sc|sd[amx]|sm|x1[ep])[0-9]+.*$"
--          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra).*$"
-+          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|halliday|hawi|mahua|maili|milos|nord|shikra).*$"
-   required:
-     - compatible
- 
-@@ -42,7 +42,7 @@ properties:
-         - pattern: "^qcom,(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sc|sd[amx]|sm|x1[ep])[0-9]+(pro)?-.*$"
-         - pattern: "^qcom,sar[0-9]+[a-z]?-.*$"
-         - pattern: "^qcom,(sa|sc)8[0-9]+[a-z][a-z]?-.*$"
--        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra)-.+$"
-+        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|halliday|hawi|mahua|maili|milos|nord|shikra)-.+$"
- 
-         # Legacy namings - variations of existing patterns/compatibles are OK,
-         # but do not add completely new entries to these:
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index d659fb000036..3bc66dff8c27 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -107,6 +107,13 @@ properties:
-               - qcom,glymur-sip-crd
-           - const: qcom,glymur
- 
-+      - items:
-+          - enum:
-+              - samsung,xrvst2-rev22
-+              - samsung,xrvst2-rev25
-+          - const: samsung,xrvst2
-+          - const: qcom,halliday
-+
-       - items:
-           - enum:
-               - 8dev,jalapeno
+Thanks for testing, sent out and queued for 7.4
 
 -- 
-2.56.1
+Jens Axboe
 
