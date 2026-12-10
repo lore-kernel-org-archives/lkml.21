@@ -1,102 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926821;
-	b=MgMriaDK87yn4gddllm9eedkvZ88ETyjAaTWLIAnFiIyr+vDnhdh1SZseEoH6ZqQ3fSM
-	 +0iiyFgrNzNpBN/AESfPDagDmWwKTkK8QEsW8ped/4C6IFU+dfBBgviysWZBTEX7Bk/BQ
-	 5xqyvg6ZF42nyKmX7KSVG1JelpnF2PlyR9TlJNKEwkc2auTdblH7Kba786W313v744wG0
-	 01PAi0sUP9jkJXVAhnxTY5TXuoBY2mjvMFueSDktCJVQJty6YwRgW0gdHYYffz76QYL3N
-	 nkkmyfFGsndzv3f8cb3+HQqz3PJGUFzC26QxIAP+i+IOPS5MyE/AvqdaTF6Gry7Lw6w==
+	t=1796927006;
+	b=EFYre1+prXgXvmrg/eq7zdaU3I2ViKzqNaQ8b3NemnzkXtUIXlUV6f8g9xaXPesXck9S
+	 /xCxRv/eSry7ZyrfhOWalXAmUAdG9oNvxF2tnwahEbTRIWXM4hIWExSKsx9WqAaPpsOzr
+	 I4VvJAkHsga1YSJ6EtxxdQUt+26cLkQet2Xbitf6A1tdOZg303n9g4Y5NoY703wuF3Dx9
+	 eJ3grhsoiFfbkvgj9kIjqLwKZ7NTIv+RXvX6bAQy+vGtW7JdGZIiQcDMn5FSmNa9kehYK
+	 D53xToNOpZeWaRABjm9g9v1/6EyNctDG08N4HVd3XW9tHalCLYG3NUqr8WGU8UPj79Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926821;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=OMO5XHPe5HfDnWCJqf0hq+jSQvEWrF+5tFkV6h8629g=;
-	b=XQHKDi+gN/5OpTdrYvJJFrMynz37zeDjxERNrcIEy2ETNtojl7MDQSVpvzLTNbNWGBzS
-	 DCwPZUF0obCzhSUEtN0x4H6b6dVzoKRM76vAvqfNJlZCZqcEyn/vhwn7Hy2JwjUp1DEET
-	 8oqC8siDpOYEqy8Kih0cl65R8yo0acS5z5bERGhGOOQlE3mg1YQyOccrYs4L/MoGzfK8T
-	 ltK1kF5Y151YM8EueBSedWyotaxGD+JfcoY7TTV6lXdl3BOmOzn9Tg5Y9l7akOkX1VNU0
-	 WLNsAZK8JhjTGGodCxpVwwXg14MIKviVXrlo1smxtX9ddlWK6dW1RVjJG3nnSQxe15w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927006;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=CAavBnzAtKU5OSnSFNuONc2VOy4RrwhxZn7jbHV+rCo=;
+	b=tV4hcbALNI9yZ+0hANTYes3CnQsCvPvmVJ1joChILyucoSrlH9KheQo8YtYw//JlLA6x
+	 gf6eyQO/w785QBaqG/kSbiEjjs0Ftm0yDRtrQNuh58JcRfMZz9tJNZ8qgf4yI8dS3hwv5
+	 ju7VUmYp9mrOYmN2UBCGdIb2ig73AgHNmdqliz9tHNVlzLJYsZIq36OATopCujCd6cD6i
+	 fuR5RCSFFoSEVbVlS5Xnk15iPsbSEWzfqE6hMjtH+Bt6IqGgtd+m+ttzCUvZnQEIv3Uf0
+	 xigTpMC2yAowJAyLoUGHVvt0+y+YEPeyKo/OaW0h91vye5aP59Dzm3froBW4nFFO1KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=job04Zea;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OM+fEzN1;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F1A606A331;
-	Thu, 10 Dec 2026 18:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F1A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E1B606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E1B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=job04Zea
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHnnJn1639333;
-	Thu, 10 Dec 2026 10:19:51 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=OMO5XHPe5Hf
-	DnWCJqf0hq+jSQvEWrF+5tFkV6h8629g=; b=job04Zea5vllSVk5XjwxNGzwecs
-	s1WA6CmvKFOejQ1JLUjEvqMwbYkHHppAJ23QkRzAZoIHjGB5af5b8c1zteUxiTUI
-	Pvfy/+8v65xmIJ3oAF7WoaiS6zjgKkLGWjZ91ZRVM2a/v7xKC7z3EXwwxhTcrWXT
-	hy7rwwhnzP08DysNDy7ZQkYXMFieEar9dq8FJF0jdW36cdnIBXCpeVdQLeGiJoEV
-	oCV1a2oycQjc13lTlLm/OVdsTi8NnbF6SsRd8pYEDDsC4Y32i41d39ANe47bNMVM
-	r853l3B3/snTiUjiT4amP2T7XY15xYqNHv3aBu22jpAxGTd2E7ZOZ4258dQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfxk1smwu-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 10 Dec 2026 10:19:51 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
- 2026 18:19:50 +0000
-Date: Thu, 10 Dec 2026 10:19:50 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
- <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
- <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OM+fEzN1
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id biR4xR8uWV16IbindxFQOU; Thu, 10 Dec 2026 18:23:25 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id binbxqJvhXduObinbxn5BE; Thu, 10 Dec 2026 18:23:24 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1aee1c
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
+ a=X-OC85guS-hPKEjU9sgA:9 a=CjuIK1q_8ugA:10 a=O8hF6Hzn-FEA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=CAavBnzAtKU5OSnSFNuONc2VOy4RrwhxZn7jbHV+rCo=; b=OM+fEzN1K8cEKrOZvUQ3aso6IN
+	wlBjDCPx4QLxtAweTmx7O5vjxd7sQb3fDW3tCmqQIq24Eey+AS5SO+cdo7GWmnDApanEPHhNy8Zrt
+	WJjnzY+viW6Yd59p/ij1ePWwQ6Q2+moFFlMXgdwBfBE9HwFf35eUJHWCQQfFxpPNtHZejZNGTMpjn
+	5Pbcxw5btpEH5Ya+KLs/38oJ1vgsf1sMc0JZWL/kzUNNFKHOeMm90rIvpERPfInmIGvtSfuhWbbPC
+	aCfRujAmhrbkfXY39IKLkbswGdjXqS6yETj0T44pkFZK36q1s6mwN/DFRB1sJEpgcecymHJND1Jlo
+	LhEW5Zeg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56218 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbina-000000005xk-1ybf;
+	Thu, 10 Dec 2026 23:53:22 +0530
+Date: Thu, 10 Dec 2026 10:23:21 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] watchdog: msc313e: add support for the M7642
+Message-ID: <44e441d8-1104-44a7-be7f-b6eedf354bbd@roeck-us.net>
+References: <20261210115236.7-1-emfox@debian.org>
+ <20261210115236.7-3-emfox@debian.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,72 +89,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfX5FxDX//aYcSM
- SFt4nAiw+Z2FD+fdfE6VggS3Z5JwDPx0zWrDVPJtAFU1dqC/me23BDtMZbSloKKb7JWGrZ9oO1Y
- cImVEC8OHHZjCE5V2KFSeh6JvuzVbQI=
-X-Proofpoint-ORIG-GUID: 6yTXp28M07sqdWo6J2sJE2v_yXZBl-TR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfXzAYMDU3OSh16
- XjWGzCi8+uIvPWjVnYjpF+3q6wdMTV9IJQUt89jE3K8yLRnqspeJL+P3Uww8YSMNXy4fJa/lZ3L
- XuXeqYxYddAGYC8QHykECLoNeAg+wAyDv3SYbcjwczZXCTnTnLmykzjp3VAYQDK0hsPnggxuSMm
- suZQaEYVIj7eCNKYT8s8agiLNaRMls+imWummyaQIxp6lpAClr9qQ4U454HUwN9EB9GdQlAO3CW
- oqihrcowS6vFmEBGCOqSCD2THRmEh+5Qz2L6Pyc2uAwjyAx0OImO02VnsPurf5QIPzaIx+BvDdS
- kR6/5o30LIhcmV/fa1Ls8n2r77aVm2wBrW9MhY4JQ1jSE5rDu1/YvfT3uJQBOrX/q57+qRF3Z0I
- 6ji01C+PKCeWaxz154UPYtZMyl4t5XTDH9i4L0qgdI6f2x/7oQZ9QVEzHD+V3EIuXzXqwAiDIUr
- OK6J0oHPoABqhD9i+gg==
-X-Proofpoint-GUID: 6yTXp28M07sqdWo6J2sJE2v_yXZBl-TR
-X-Authority-Analysis: v=2.4 cv=DvrDa2/+ c=1 sm=1 tr=0 ts=6b1aed47 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22 a=hs_87ohvKiGXc1efYU0A:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+In-Reply-To: <20261210115236.7-3-emfox@debian.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbina-000000005xk-1ybf
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56218
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfMc9cUjwIdh4LmCXnA2Ij/lslll2S9gwWFgMLXrWOtohbX5zXb8FB57rXenjjnSHUCoGnt3QoBqt1FoiQU1kNWR0N4bnAwHVchcHn1IgdqVWC3yzpuS7
+ FDvuobUY21DCrWjunAwmpculscMZ6gI9HzryftSpWL4UVr7kh0JzIfAPOac3bj4U/jiNSCsKgrm93oB5fAxjSQXSP+u4PsewUysiCthM+fuJGm2iMUq9vH5D
 
-On Wed, Dec 02, 2026 at 08:26:01PM +0100, Michal Luczaj wrote:
-> On 12/1/26 22:05, Bobby Eshleman wrote:
-> > On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
-> >> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
-> >> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
-> >> fix all those lockless transport resets. With this version, instead, we're
-> >> introducing more lockless socket state writes.
-> >>
-> >> thanks,
-> >> Michal
-> > 
-> > I definitely agree with that goal. But since the lockless resets are a
-> > broader vsock issue (virtio_vsock_reset_sock(),
-> > vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
-> > to treat them as pre-existing for this series and fix socket state
-> > handling across vsock in follow-up patches.
-> > 
-> > Long term I agree with using lock_sock(), but in this series AFAICT it
-> > mostly just prevents an inconsistent state that doesn't affect the user
-> > much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
-> > ECONNRESET). I'm just not sure I see a big enough win to justify the
-> > extra complexity of iterator functions, the extra mutex, etc...
-> > (additional ~75 lines of code) for this series in particular.
+On Thu, Dec 10, 2026 at 07:52:36PM +0800, Emfox Zhou wrote:
+> The watchdog on the M7642 (MediaTek MT9652) is the same block as the one
+> on the MSC313e: 0x00 loads the counter, 0x10 and 0x14 are the two halves
+> of the timeout, both sit at +0x6000 in their SoC, and xtal_div2 on the
+> MSC313e works out to the same 12 MHz this one counts at.
 > 
-> Ah, ok. I get your point. Let me know if you'll be following up on this
-> locklessness or I should give it a try. I just hope my questions were not
-> taken as an attempt to put more work on you.
+Functional details are irrelevant for the patch description.
+
+> So add the compatible rather than a second driver, and while here:
+
+This is not appropriate as part of the description. This should be after "---"
+as part of the change log.
+
 > 
-> Thanks,
-> Michal
+>  - allow ARCH_MSTAR as well as ARCH_MSTARV7, which is 32-bit only, so the
+>    driver can be built for the arm64 M7642 at all;
+>  - add the nowayout parameter the v1 driver had, since the driver declares
+>    WDIOF_MAGICCLOSE and a board that wants the watchdog to actually
+>    protect an unattended device had no way to ask for that;
+>  - stop the identity and the module description naming a single SoC,
+>    since one driver now serves two MStar parts.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+>  drivers/watchdog/Kconfig       |  2 +-
+>  drivers/watchdog/msc313e_wdt.c | 11 +++++++++--
+>  2 files changed, 10 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+> index 9123f72b2fae..c56bba8d8329 100644
+> --- a/drivers/watchdog/Kconfig
+> +++ b/drivers/watchdog/Kconfig
+> @@ -1150,7 +1150,7 @@ config VISCONTI_WATCHDOG
+>  
+>  config MSC313E_WATCHDOG
+>  	tristate "MStar MSC313e watchdog"
+> -	depends on ARCH_MSTARV7 || COMPILE_TEST
+> +	depends on ARCH_MSTARV7 || ARCH_MSTAR || COMPILE_TEST
 
-Hey Michal,
+Adding a dependency on a non-existing config option is a no-go.
+This will have to wait until after ARCH_MSTAR is actuially supported
+in the kernel.
 
-Sorry for the late reply. If you are interested in taking it up, then
-definitely feel free to do so! If not, I do have a queue of issues
-locally that I plan on addressing eventually and this is one of them.
-I'd bet you'll be faster than me though in getting to it. 
+>  	select WATCHDOG_CORE
+>  	help
+>  	  Say Y here to include support for the Watchdog timer embedded
+> diff --git a/drivers/watchdog/msc313e_wdt.c b/drivers/watchdog/msc313e_wdt.c
+> index a88825a17034..053ba896af9f 100644
+> --- a/drivers/watchdog/msc313e_wdt.c
+> +++ b/drivers/watchdog/msc313e_wdt.c
+> @@ -100,8 +100,13 @@ static int msc313e_wdt_settimeout(struct watchdog_device *wdev, unsigned int new
+>  	return 0;
+>  }
+>  
+> +static bool nowayout = WATCHDOG_NOWAYOUT;
+> +module_param(nowayout, bool, 0);
+> +MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started (default="
+> +		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
+> +
 
-WRT to putting more work on me, no not at all. Those are real concerns
-and worth bringing up. Similarly, I hope my responses are not too much
-of kicking the can down the road.
+Unrelated change. This needs to be a separate patch.
 
-Best,
-Bobby
+>  static const struct watchdog_info msc313e_wdt_ident = {
+> -	.identity = "MSC313e watchdog",
+> +	.identity = "MStar watchdog",
+
+I don't really see the point of this change. We don't normally change
+the name of a driver when adding support for a new chip to it.
+
+In this case, I don't strictly oppose it to make the descriptions
+more generic, but please keep it consistent: Kconfig still says
+"MStar MSC313e watchdog" and "... into MStar MSC313e chips". That is
+user visible, and updatign it would be much more important than this
+change and the MODULE_DESCRIPTION change below.
+
+Overall it seems to me that the only thing needed right now is the
+devicetree change to introduce the fallback. The name changes can wait
+until after ARCH_MSTAR is available. As mentioned above, introducing the
+nowayout parameter will need to be a separate patch.
+
+>  	.options = WDIOF_MAGICCLOSE | WDIOF_KEEPALIVEPING | WDIOF_SETTIMEOUT,
+>  };
+>  
+> @@ -115,6 +120,7 @@ static const struct watchdog_ops msc313e_wdt_ops = {
+>  
+>  static const struct of_device_id msc313e_wdt_of_match[] = {
+>  	{ .compatible = "mstar,msc313e-wdt", },
+> +	{ .compatible = "mstar,m7642-wdt", },
+
+Fallback as suggested by Sashiko ?
+
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, msc313e_wdt_of_match);
+> @@ -154,6 +160,7 @@ static int msc313e_wdt_probe(struct platform_device *pdev)
+>  	platform_set_drvdata(pdev, priv);
+>  
+>  	watchdog_init_timeout(&priv->wdev, timeout, dev);
+> +	watchdog_set_nowayout(&priv->wdev, nowayout);
+>  	watchdog_stop_on_reboot(&priv->wdev);
+>  	watchdog_stop_on_unregister(&priv->wdev);
+>  	watchdog_stop_ping_on_suspend(&priv->wdev);
+> @@ -221,5 +228,5 @@ static struct platform_driver msc313e_wdt_driver = {
+>  module_platform_driver(msc313e_wdt_driver);
+>  
+>  MODULE_AUTHOR("Daniel Palmer <daniel@thingy.jp>");
+> -MODULE_DESCRIPTION("Watchdog driver for MStar MSC313e");
+> +MODULE_DESCRIPTION("Watchdog driver for MStar SoCs");
+>  MODULE_LICENSE("GPL v2");
+> 
