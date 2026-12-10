@@ -1,76 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914520;
-	b=0mSQbjlpbcYaTB/V14htEKtwd/g7soLRjAc8Yt2x3JU6Rv4ANgB5PHX5upyQ17kBsmqE
-	 39EStHcpuYHapk3SSnlv4kbieI0xrlMgA8DCgFEHTLzOuAirevxjJt6vphqpOUP77EAFf
-	 dFVMUXNhPsbBYR+bFgsrqABDTVKhtKKh/BGlSDW7db1LFf3ZyOhOiJLdsHj6TiJgOhFY1
-	 rBxJjT9Uz6Ez3ufiYlX2lXuqA5GLZQUeG1OZj/zypy97DWElk3KSk+EpS4XeycYyAlJZ8
-	 Q6r6FBGTW8Lo8jX8OM4EzEKiluOjUQU86GGEkQei0ozOuEMFVrirKV3Iy1vEImy+UYA==
+	t=1796914527;
+	b=Zgi94AVMz1//Of4ZSwxiecBye17xzR9/XgSJj3VE0Ux8inxa6aojgYmYfjtCHzKueJY6
+	 XLNnrj0rhg37ZyWwdPi1Z7k82ABrMZhgozCI9UUUeYx+8I2Ddpe1llWQbsBqjdZI6jLkx
+	 hLzgxeIA9h7kE3qzoJzxvnxMQrJwkGNICJ3lWNbmSs4+x9olcIGkg2mJggsZqGjqlvrgc
+	 z0r8H6YglEv6VR6VWH11C2M5kHU31p7t10pkfDj01Ry07xMZ2/3Dq+bbdkseSbHkEbsJL
+	 T8imEfklXuu8k18sWphcR+F3PCz/0yfs4RXm9JsBzhQ4uTGjWKpCmrgCFmFQO5dovXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8H8Z7BwDRUufiENc3KEY4gkfQR/ajV0I/EoA2ILFo4M=;
-	b=r6kQTMFXcDplnyaFcBUvY94hGfCayxsc/VKXlyUifvS4s1wT9/c8mi1g6IrcakYgR2Lt
-	 M/zMwtASF+cjNOocAHcIyanR8uZbtdZal8KIMZZDHxAIKW+CA0LxFjZiBOZl+pRlT17sY
-	 B6bDXBg7aHdYL8qf24JYmlXb2Nv0+PxfRlD4E7c7q1+7WaHkuKiZadxSETVB6JEXiicuH
-	 UktEu7x40TbNYSUCUNebQ9H25hHdgGhsRGp89YEOYKM8Mw683qBHpHX1q6DP7fwaxI46L
-	 Lt15EAieJrHJyIJFOHYSIw/QEnMVTTM96rgfaKAZ6vn6lN6hvRBDa2GG75hdZHbDKvw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=EtrhyhXbuGqeMqNWB0kUS70KJS78TuSvfYztIAzXDJM=;
+	b=SVgsWhdYNs2n9eXceJCtEE/wHbT8OXHD78GVSW3J28iueimMRofUtE+dlJAvdSM5lhhB
+	 e24Ta70hoAjmrW8qSUHESoBzqjfPtwjUCwV1e1iilxn+OaBBDGbYiHwUZXIHZ+tU5MJhU
+	 qP/OwCOAwkypykYAy72AMjaeY6hFRqO1DWwVMm+CkIdh3vQPfEbc/7vcDzmp3UmcFv42W
+	 hsPYixzCMkTVfPGA5xISfnbNC2avnTZQ3hdDnWrRtxAuY8IZbJ4lZM2vuOWxRXTM3K19A
+	 4tBays151OI7YtV5XEVD/ZEOjwdyBJ5aIs6AgAaFDFRRcZc33lDkhUhK0LF8UD8xBYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jTB4Rw/W";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To15ovW2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745A2606A32F;
-	Thu, 10 Dec 2026 14:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE8A606A327;
+	Thu, 10 Dec 2026 14:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTB4Rw/W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5091F00A10;
-	Thu, 10 Dec 2026 14:55:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To15ovW2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41AAA1F00936;
+	Thu, 10 Dec 2026 14:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914520;
-	bh=8H8Z7BwDRUufiENc3KEY4gkfQR/ajV0I/EoA2ILFo4M=;
-	h=From:To:Cc:Subject:Date;
-	b=jTB4Rw/WUG6FVM7YYto4Zpbw7W3bhtc29DBcLuSaKZKNTbdDUo/j+ivVEBYXvXqR2
-	 dJXn/6cZ6qt9G1YZae7AK1/vvjR3RrtpEo3Jn4GDZ7BQIZT/WDsbmyRGuFPcTxCFlM
-	 etsT1kMy7EeeFPzj5uMHlclvQa87I3uehZHGpgUPKCcjeHYkl9fD2v1PrUtR60rmds
-	 VW0kYlXoiyeYpi06pL6gZnwkdUn8CAQPub6RdwEOOMGSpmUzo6KxgWUswHTiqVITPU
-	 c9LMXHFS31SpYS1nkwOkMjhihLuxedpMpTW8kDgl9d0HbFDJRUgfHdvWX1nw79JsLP
-	 Apb0oxey5nnLw==
+	s=k20260515; t=1796914527;
+	bh=EtrhyhXbuGqeMqNWB0kUS70KJS78TuSvfYztIAzXDJM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=To15ovW2VvpYgnB30044mzv5WsLXQYXiH5xR4j6V9pkySWqYHyVN3WhFBigiYM68A
+	 guf6Xh10ObUAKBiwdf98Eqqme5A2LRpv35rtJc+OVYl0U9B5WTwDS3Ue0jAxDu0DcZ
+	 Wsd0r30139cu6CJUs/9hxUbLqK9qaclRliJgaRHGspOz9+rtHRIcWy5oDNdTFLyIY+
+	 lnSSMR0LiaftbQHipZDCoJ9GO/fFnaCkRpHJq5ldrpGRMu/szOH8ClxAthVYOH5+0s
+	 FvZme+65JXLbaCcisdjTzt5PrBTpXmZ2zSdIN3scyOa7304YpUApmQGsIIae/4lNhZ
+	 BfxJtryyufylg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Alexey Charkov <alchark@flipper.net>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Corentin Labbe <clabbe@baylibre.com>,
-	Douglas Anderson <dianders@chromium.org>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Esteban Blanc <eblanc@baylibre.com>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Gyungoh Yoo <jack.yoo@maxim-ic.com>,
-	Jerome Neanne <jneanne@baylibre.com>,
-	Jin Park <jinyoungp@nvidia.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Laxman Dewangan <ldewangan@nvidia.com>,
+To: lee@kernel.org,
 	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-omap@vger.kernel.org,
-	Mal Nadar <m.nirmaladevi@ltts.com>,
 	Mark Brown <broonie@kernel.org>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
 	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Rajendra Nayak <rnayak@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Samuel Ortiz <sameo@linux.intel.com>,
-	Stephen Warren <swarren@nvidia.com>,
-	Tony Lindgren <tony@atomide.com>
-Subject: [PATCH v2 0/9] regulator: Fix locking, OOB read, lifetime, and global state bugs (batch 2)
-Date: Thu, 10 Dec 2026 14:54:15 +0000
-Message-ID: <20261210145513.2606807-1-lee@kernel.org>
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 1/9] regulator: core: Unregister event forwarding on regulator_register() error
+Date: Thu, 10 Dec 2026 14:54:16 +0000
+Message-ID: <20261210145513.2606807-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,80 +61,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+In regulator_register(), the wash error path releases rdev->supply and
+drops the device reference without calling
+unregister_regulator_event_forwarding().  If event forwarding was
+registered when the supply was resolved, a dangling notifier remains
+attached to the supply chain after rdev is freed.
 
-This series (batch 2) addresses nine Critical and High severity reports
-across regulator core, OF helpers, and regulator drivers, rebased onto
-linux-next.  The fixes cover event-forwarding teardown and deferred
-supply cleanup in regulator_register(), supply disable locking on
-enable failure, NULL device_node validation in
-of_regulator_bulk_get_all(), per-device state duplication in max8907
-and aat2870, tps65910 external sleep config OOB bounds, and tps6594
-external regulator IRQ handling and child platform device binding.
+Call unregister_regulator_event_forwarding() before regulator_put() on
+the wash error path whenever rdev->supply is set.
+
+Fixes: 433e294c3c5b ("regulator: core: forward undervoltage events downstream by default")
+Closes: https://sashiko.dev/#/bug/linux-c298f465-43b5-4d9a-a205-248c300f31e2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Split v1 patch 1/8 (regulator core) into two bisect-safe commits as
-   requested by Doug Anderson: unregister event forwarding on error
-   (patch 1) and defer rdev->supply cleanup on set_machine_constraints()
-   error while dropping the unused _regulator_put() forward declaration
-   (patch 2)
- - Rebase onto linux-next
+ - Split out from v1 patch 1/8 into its own bisect-safe commit per Doug Anderson
+ drivers/regulator/core.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Cc: "André Draszik" <andre.draszik@linaro.org>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
-Cc: Alexey Charkov <alchark@flipper.net>
-Cc: Andreas Kemnade <andreas@kemnade.info>
-Cc: Corentin Labbe <clabbe@baylibre.com>
-Cc: Douglas Anderson <dianders@chromium.org>
-Cc: Eduardo Candelaria <jedu@slimlogic.co.uk>
-Cc: Esteban Blanc <eblanc@baylibre.com>
-Cc: Graeme Gregory <gg@slimlogic.co.uk>
-Cc: Gyungoh Yoo <jack.yoo@maxim-ic.com>
-Cc: Jerome Neanne <jneanne@baylibre.com>
-Cc: Jin Park <jinyoungp@nvidia.com>
-Cc: Kevin Hilman <khilman@baylibre.com>
-Cc: Laxman Dewangan <ldewangan@nvidia.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>
-Cc: linux-omap@vger.kernel.org
-Cc: Mal Nadar <m.nirmaladevi@ltts.com>
-Cc: Mark Brown <broonie@kernel.org>
-Cc: Markus Schneider-Pargmann <msp@baylibre.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Rajendra Nayak <rnayak@ti.com>
-Cc: Roger Quadros <rogerq@kernel.org>
-Cc: Samuel Ortiz <sameo@linux.intel.com>
-Cc: Stephen Warren <swarren@nvidia.com>
-Cc: Tony Lindgren <tony@atomide.com>
-
-Lee Jones (9):
-  regulator: core: Unregister event forwarding on regulator_register()
-    error
-  regulator: core: Defer supply cleanup on set_machine_constraints()
-    error
-  regulator: max8907: Duplicate of_regulator_match table per device
-  regulator: tps6594-regulator: Use dedicated handler for external
-    regulator IRQs
-  regulator: tps65910: Fix OOB read and bit shift in external sleep
-    config
-  regulator: tps6594-regulator: Bind IRQ resources to child platform
-    device
-  regulator: core: Respect is_locked when disabling supply on enable
-    failure
-  regulator: of: Guard against NULL device_node in
-    of_regulator_bulk_get_all()
-  regulator: aat2870: Duplicate regulator data per device
-
- drivers/regulator/aat2870-regulator.c  | 30 +++++++++-----
- drivers/regulator/core.c               | 19 +++++----
- drivers/regulator/max8907-regulator.c  | 57 +++++++++++---------------
- drivers/regulator/of_regulator.c       |  3 ++
- drivers/regulator/tps65910-regulator.c | 20 +++++++--
- drivers/regulator/tps6594-regulator.c  | 27 +++++++++---
- 6 files changed, 95 insertions(+), 61 deletions(-)
-
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index 8b734c2d9c84..bdcb95009470 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -6392,7 +6392,10 @@ regulator_register(struct device *dev,
+ 	regulator_remove_coupling(rdev);
+ 	mutex_unlock(&regulator_list_mutex);
+ wash:
+-	regulator_put(rdev->supply);
++	if (rdev->supply) {
++		unregister_regulator_event_forwarding(rdev);
++		regulator_put(rdev->supply);
++	}
+ 	kfree(rdev->coupling_desc.coupled_rdevs);
+ 	mutex_lock(&regulator_list_mutex);
+ 	regulator_ena_gpio_free(rdev);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
