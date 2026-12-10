@@ -1,110 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.232.247.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909926;
-	b=kIlD8QhyLGUJ1weI7EoSDKyHyHjv6o8KNVw2dKW/rVeWUCiDtkki+N+tZEevJAhsAgjn
-	 NHs9YqHNOSfISlJyxCWyi371Kdab1jDL7JWJVs+77sz4M+yb1VRyu6IwU04cYgzoHY7u2
-	 dWz4OhRQ4nKpAaerLHwVUcbd34TNhmstsgIddQfqZkVirCOPr1psP3SlaWSI/HwLpONWv
-	 DpiBSQ8wWKpHO/t3VRIXcLAM3ZPCg8XTV4hyHzY+syfPjPTVWaJus9FxKpX0iyvur+cHo
-	 U4tAR/Hr/DzIgSWrS6krXiSdeaxwueFxi53xWH78/O2mKy6YJPV8L80Q+ETWoXvcxSw==
+	t=1796909919;
+	b=nyGWOdNXHgf7jyLzfp1X26eapJqcuU9qmxOQO1U0EriN1KvNWkjp0NtnmjVG0MKgijwI
+	 1bey1eCnifVJN94eEJSZwm+Zr9QHV8gBdmH1GfFGQlBSZBBXEOhnf0nY5TblvFWMFokgb
+	 KRgRYllcbdKbm5SsqW3mRd6/N4lEA40Lnn+cazzP+RVJnlcnutmtJtUQtdpB6PVlTLqNu
+	 ekUQZOdNnX2CSKZgj3NhPTav1QckIG7AeGmq+XXIjg3yC1cKrxv8a+6MeEvZl9W/6wucU
+	 zsddjUYmzfoExOFRZuXkPAlPOuDmNNsoUdAF9noMKHFmStPWfph/9mjsEiULUJmEfaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
-	b=hOwnsNDr/kPdmiNfLFTLZEC0i5+4DSQVlZpRabuSuakjzZB3AqNSOoUQGTmCJX1euvED
-	 KVbRQkOPpK50cW20pmsA8ZrtBEXKJBBDwuetgahaiKpZu16+Pm7PIH8rKDtP0qofAjnjh
-	 a4cpCYKz9BGB6s4qafWxCLV5H7NGc/uVMWlUQK92ZYRHv3uLlEw+RY/xppEfJh8xR4bmY
-	 7uK6r0SGCfbw6fm6ASGlheF9fIV/ocFHi0oGSZBIK9RsWjG6WVPAaC2i9ebQtkeJgbuxH
-	 DMZFyKHBSN3PGuob5e3yRllAcpnicgbpdH6zGsDeQCHaCozk2oCxxWI0OVjohs9cONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909919;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-FEAS-BEC-Info:X-FEAS-Client-IP:
+	 X-FE-Last-Public-Client-IP:X-FE-Policy-ID:X-FE-Hostname:
+	 DKIM-Signature;
+	bh=VYGQLEqLVG9dEmhLKTGf6vJKoS4GeJLGaFlGDD5sGUc=;
+	b=pH3nEFB4SD3ALZrp/t9DFLchu+D94S80p2r0dZ3jK2u2RyrvVWciCikCtYuLzGZXGyuI
+	 szlqKGr0i5l+qLC4JVBlv7yKNbKV6wDensKA3fB627SBDAPBIWvfVRyb3PPGYyxKM3POI
+	 TGKI/fLkVAgKIyb2aoUbRgcmuqkQ0gCaEOKUEPc3e9rYPC0fxT6VTYbKv66X6fXrk0+Td
+	 lptwY21qkKlt4mEDXdk85hL7mc/9fIY2nidPpX1L8nUGmExjP6ayQURpETo7WAHeeLfUR
+	 UmKmEJv9UIbxjCc0L95Wkde023ZR8p/m7LleOKAOJlhDeXPtevtylIR2QO7ewt62K4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=I7Uh+08h;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=utu.fi;
+	spf=pass smtp.mailfrom=utu.fi;
+	dkim=pass header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=N0dUOmxt;
+	arc=none smtp.remote-ip=130.232.247.4
+Received: from fortymile.utu.fi (fortymile.utu.fi [130.232.247.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF61606A686
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF61606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B292606A329;
+	Thu, 10 Dec 2026 13:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B292606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=utu.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=utu.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=I7Uh+08h
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so16768155e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:38:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796909924; x=1797514724; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
-        b=I7Uh+08hbm2uYYxgCjp8ISuB2J+SLYoREAOKocCuhfAwzrCRLw7B/jBISV4jBTO04G
-         d0vDGT6UTyYkBIu2D6A8HvrOpmbekLOfD1DVu++8m5mJn0QUygjnWjpVMa0saD5IoplP
-         3mgtuQBb8caMzl7PuN4nffFnlepCR1PhU1/DwnhnigzUUcdAMpGTDL5iHiHWI7jbE6oT
-         jgdw950I5slqxPilH8j9z9JQIz7J3abSnBI5NvnOyWHgVM4386jUjEH7flrZc2cLcBSk
-         absZFQougmbWw9YneQeDhwjxniYq4JDw/sK19SVph5+yFNXqSLyqomMjT0Yxxm2rp5zm
-         ABRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796909924; x=1797514724;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
-        b=bltwMJQnj0Y618dcb+h2Qv6xXxc07P18dexRf7Jy1yZRFJqLRKwtkFtzxbbrGa1Tat
-         zJfEQcqWVXHjO5I76LpLGl418PGt6yCSHVWzg0J/8DQI5u5NK0blWT1k0T4QbWblpdIE
-         MzCvrJCQd3ksNM+IXqZA5rO98J+XLKl6fiXmOI7dmWRah9LC4W0oSGiB1OKQPYG+U0Rl
-         +7gYhD4OhPgf4v4TnuyXXnSGZAFGTdpiMDeKhsU0ObNwHWGbiYv5kYDI/khpgPDMGnca
-         Y/tOxZP9JTGVPIeRFDG8ChcrhpxKNp+al2LgjyxIjEqntYHI1bHY1YMe/Q5X9zV7i3jq
-         DX6A==
-X-Forwarded-Encrypted: i=1; AL+hErGKL5mWUhZNNwUta18sBXBBUfVm1O8QMEKhbjfx/Cu8odBecTgAa2An1eXyCVzPxDy7JQMOkuBKnqevQhc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Onb5QdWY95Sb6lznwM4EwG11Esw68ILK3M9gN+YbJ8+wbe+qs
-	9qvSfUW4gEZk2meHqzpCbgnmbJces74ipDciHGSGjuh+LE6eRbxnJDgPqHNyn2LuWhw=
-X-Gm-Gg: AZFdTZfitH7c2Ibw1zSYpbxa1v+x4OKCYM3FTNhhikKw+LJG7PBqFZIXQddcdVCyqdi
-	kdiORuYq6zjmeQpYWVG4a+wfV09NZu6K7fvIwm/vCDD4UwBUZnN8+MiX46zbsea7y3zboStkG72
-	UZHg2qJ9Oz6dRXZCkHd2DhJcdX9jlyMj1EuCt1RuV1SESlBvdqCiSW7pundDViF54LiClwSRSV2
-	0DWaIurEw7YBMvcPfi5ZHfJF59HGu9PrweiI4XWoNh1xmilBCQU6ikX3UycVCUIUtdFV7rjibPG
-	ZA3o32M+osNE3ZhPgzQ1wUVc1YZGB7Gi9cylf86dMUK7QZLiZ9KwZeQXYKGsV7iXyQZZRSS70gM
-	Nz9kJNCX0tRmhujNcCbEsD40kuCnVWoHJQp9zqBI9j52WY7B+ILguj/0p/zAb8SrAfRLhS3v1UI
-	1s3UNXNO0FOTAPe7iWkwMnHOHYbSlzf8GWlgKCK93OEZp56b6FocXt9iPJvq9gIAicphkF5Ugr/
-	fWx/pNxzGVRIvuP2fWJ9nZgYHRvEaoP8UcGsQ2+tsWrHYFRLVJNba4FyeJwYqHVqODMC3tHrva1
-	KMZMJiRTYagRK/9HWHYvZoWRb5bYaetipiWvvA==
-X-Received: by 2002:a05:600c:699a:b0:4bc:1c3e:c345 with SMTP id 5b1f17b1804b1-4bc1c5d7632mr37631945e9.22.1796909923946;
-        Thu, 10 Dec 2026 05:38:43 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a9041eesm43809945e9.0.2026.12.10.05.38.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:38:43 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:38:39 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>, aik@amd.com
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axqq-zZT0WAZGpCa@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <aw16t1hwXcT89wRd@FV6GYCPJ69>
- <20261130203538.GB114472@nvidia.com>
- <axAlm15gTqRk45XI@FV6GYCPJ69>
- <20261202150802.GC868208@nvidia.com>
- <axErfyEaDkjcK5ri@FV6GYCPJ69>
- <20261208171629.GC139675@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=utu.fi header.i=@utu.fi header.a=rsa-sha256 header.s=out-utu-v3 header.b=N0dUOmxt
+Received: from smtp-04.utu.fi (smtp-04.utu.fi [130.232.207.47])
+	by fortymile.utu.fi  with ESMTPS id 6BADc25i026164-6BADc25k026164
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Thu, 10 Dec 2026 15:38:02 +0200
+Received: from ex19-16.utu.fi ([130.232.247.56])
+	by smtp-04.utu.fi with esmtps  (TLS1.2) tls TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <jaakko.ma.koivisto@utu.fi>)
+	id 1xbeLS-00EJ5s-CM;
+	Thu, 10 Dec 2026 15:38:02 +0200
+Received: from lorpotin (91.145.105.139) by ex19-16.utu.fi (130.232.247.56)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 15:38:02 +0200
+From: Jaakko Koivisto <jmatko@utu.fi>
+To: Andreas Klinger <ak@it-klinger.de>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?=
+	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
+CC: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Jaakko
+ Koivisto <jmatko@utu.fi>
+Subject: [PATCH v3 2/6] iio: chemical: sgp40: Add missing header files
+Date: Thu, 10 Dec 2026 15:37:52 +0200
+Message-ID: <20261210133756.1122466-3-jmatko@utu.fi>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210133756.1122466-1-jmatko@utu.fi>
+References: <20261210133756.1122466-1-jmatko@utu.fi>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,38 +71,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208171629.GC139675@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ex19-14.utu.fi (130.232.247.54) To ex19-16.utu.fi
+ (130.232.247.56)
+X-FEAS-BEC-Info: WlpIGw0aAQkEARIJHAEHBlJSCRoLAAEeDUhZUEhYSFhIWkhZXkguLT4lWFxYWFhYWFBeUVxfSFhISFpdSAIJCQMDB0YFCUYDBwEeARscBygdHB1GDgFIWUhZXkgJAygB
+ HEUDBAEGDw0aRgwNSFhIWkhZXEhZW1hGWltaRlpYX0ZcX0hQSFhIWEhdSFhIWEhYSFleSAkDKAEcRQMEAQYPDRpGDA1IWEhZXUgJBgwRKAMNGgYNBEYHGg9IWEhaWUgM
+ BA0LAAYNGigKCREEAQoaDUYLBwVIWEhaXUgEAQYdEEUBAQcoHg8NGkYDDRoGDQRGBxoPSFhIWVBIBh0GB0YbCSgJBgkEBw9GCwcFSFg=
+X-FEAS-Client-IP: 130.232.207.47
+X-FE-Last-Public-Client-IP: 130.232.207.47
+X-FE-Policy-ID: 3:5:2:SYSTEM
+X-FE-Hostname: fortymile.utu.fi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; d=utu.fi; s=out-utu-v3; c=relaxed/relaxed;
+ h=from:to:cc:subject:date:message-id:references:mime-version:content-type;
+ bh=VYGQLEqLVG9dEmhLKTGf6vJKoS4GeJLGaFlGDD5sGUc=;
+ b=N0dUOmxtnMNARNkpcHmxZG5+HIeKY4/gZn/T1AnzoDhbDFWtyveAMAh6X2g4vPUpCXg40dlCGyLN
+	6AJtxj+1rmicrOt4pGjzX2GmJDTI9hKhlvlDBu2FIliORscdZfEfwTbvwYveHNkr7avckCZLG7ZO
+	k6xFOHzyJXlBLnXJBBgDLVDHVB2ILMznWG0F0QwvTT/J4ebBYeQt8ybBsVGStTo3LIjLmRjNPHck
+	huXFUbtZNj5wAsjEA0Bz67dPW9rg/gjXYhx6R/feKFjn497nultdrUgsWuMUmDFjVSqwPJnhCdi1
+	Cmd9CCqrwcNOs330gx/WSix5rhf00eSf1NG2ig==
 
-Tue, Dec 08, 2026 at 06:16:29PM +0100, jgg@nvidia.com wrote:
->On Thu, Dec 03, 2026 at 10:14:32AM +0100, Jiri Pirko wrote:
->> >If the tpm-ek isn't signed I wonder why it should come out here?
->> 
->> It is what the report signs, one step removed. REPORT_DATA of the
->> SVSM's report is SHA-512(challenge || manifest), and for the vTPM
->> service the manifest is the EK's public area. The verifier cannot
->> recompute REPORT_DATA without those bytes, so the report does not
->> verify without them. They are also the point of that report: it
->> tells the verifier which EK the attested SVSM stands behind.
->> configfs-tsm hands them out as manifestblob for the same reason.
->
->manifestblob is terribly misnamed, manifest should be a *list* of
->things.
->
->Just cramming a raw ek public in TPM format in there is weird.
->
->We will have to make a yaml schema for AMD to see how all of this
->looks..
+Include missing header files to conform with include what you use
+(IWYU) principle, and sort includes in alphabetic order. Missing
+headers identified with the help of iwyu-tool.
 
-Any volunteer from AMD perhaps, Alexey?
+Signed-off-by: Jaakko Koivisto <jmatko@utu.fi>
+---
+ drivers/iio/chemical/sgp40.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/iio/chemical/sgp40.c b/drivers/iio/chemical/sgp40.c
+index 3a239fb6847f..c9e5a9b24a00 100644
+--- a/drivers/iio/chemical/sgp40.c
++++ b/drivers/iio/chemical/sgp40.c
+@@ -29,12 +29,23 @@
+  * by writing to the out values of temp and humidityrelative.
+  */
+ 
+-#include <linux/delay.h>
++#include <asm/byteorder.h>
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/compiler_attributes.h>
+ #include <linux/crc8.h>
+-#include <linux/module.h>
+-#include <linux/mutex.h>
++#include <linux/delay.h>
++#include <linux/dev_printk.h>
++#include <linux/device-id/i2c.h>
++#include <linux/device-id/of.h>
++#include <linux/device.h>
++#include <linux/errno.h>
+ #include <linux/i2c.h>
+ #include <linux/iio/iio.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/types.h>
+ 
+ /*
+  * floating point calculation of voc is done as integer
+-- 
+2.56.1
 
->
->It is tricky because the ROT is issuing several kinds of signed
->evidence and then the additional data helps to understand different
->kinds..
->
->There will be a signed pTPM EK as well..
->
->Jason
