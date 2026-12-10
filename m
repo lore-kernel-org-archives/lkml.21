@@ -1,82 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912172;
-	b=ickN+9vEV5EocGTRlFcBbXhbQ4jtoGiN2GSVH0s+V7rOjzKPPhy5zCurie//cVcamEtq
-	 xwnjzzdETxE+bAdDNol3c6TBgLXfbsh1I+Gv6rs45jbbV+r4DIzCGB3nnviY8LRbMnKB/
-	 X6AjBako7o88fRo/YeiNx0niIWiJpZJmDnEKvbIYBL0+HRivaDTBONOUcQvzokeQDAz7K
-	 QK6Wx3D7UiMDidhNncuoAX2AczRZ4JstGOV9JQ0P6e28D8GLP2YnJ6ILz45hVb/l3+Lwv
-	 i7oOrdhV/c3uoxVUThO2mNDN0pZhlY3wwEoIx6B5eTfFPIzZ+vYXDPpEgdLo+D3g0KA==
+	t=1796912362;
+	b=RoBNxqCIPAG1EtJ7ormzfHzhbvb+8XPmjjSHt1DihAkgLtDhMg+rO7+NsauVlFnMucce
+	 8DVI9D3QnlPOlPiEmjfHPOdCT3BcxxySD0C6d+xZS3yE22/BC2C/tHD7gNcHzGS/cyJNo
+	 zuxpYz5X7KzVWYAAQKFvsA8yD3TeE2DkpBXEGjayg8xQYrdOeNoDrWOPEr6aLuY7/283x
+	 80kwV9GIN9d1W9xcQfLVe7w1kE8xASyfyR4BMspcLzrwk0JgJlrtqUEzz05vUyqCgGqSr
+	 VK4mvWZz4F2+0UIoFrUWLZc/dZ87dKjNpxdYbfyOcQyOWh3NiIQYeU5sCN/Dr4rw1uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912172;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4kCFatliHDA+QDVkOYYxCB6R1ol3/dbAA1hf+51/ay0=;
-	b=UEdas+i2pBz9Z1OIGWXmbN+1jvsYTZY0pfe6YbpgT12iKEc251IntE+30lJl13UhLTIm
-	 8OYctcFZiMe0Fxar1vXxzO+Naz5kHbRaB0u+VSRUlu54U6MQ/Wcxkz9eMe+dk1YMV/ZnQ
-	 BRvStH6QWg8hhMpjCrXKRDb7Z8CLC1S354XdtzaIXdlt70JX3WnhUYmtpz3YJNcDqKEjc
-	 ij/n343hsUT2d+WxNDJK0dr+eVBSs8450J5Rbqph2P3ypydSvH6eYnAakayUXREqz2YwC
-	 VTvQ5N5nY1JQLO26YdCaPI6HolcobJoFlXqvkhz/rTLICEZj+w7SzICZMu7JZhIhIzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912362;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xtvBFmsveVa/NodLZhMmr5ifOJnuYYeLu7g2lhgV1eU=;
+	b=kFt+3s3kvWLyPO0UsEzI+3aNz81RKpn6YNjMBPnfZO7pwnG7a3CJroa6u/pbCzSVFpRw
+	 ezeRDss+8S0toukk35UsfHUDQbX4E495xsoDQnN2jGG4/DNMMCyRtAyh7U8QAmTzFxLcb
+	 MlivcOixw6IUPEsSyaMdR2p8okgyjGcXfh5NZNc0eWFlOo5jwsTnFkfJWLuQ7ylCfYBzY
+	 oqz3o3waQuVzNvGFgQQan3UAVBXb4KnBLsvJrh46+5h/7aW1bY40Mb7MCZeZyjMKxv1C8
+	 rq+XcnHo//Sf4GwR91qzb0cB7lhzAAc1JZtkt4RSDJIGIO3J8WLC1D/suYh+d2X/c9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WKeQzYq8;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJXTLURO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB894606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB894606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719CA606A327;
+	Thu, 10 Dec 2026 14:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WKeQzYq8
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEBCYh2219609;
-	Thu, 10 Dec 2026 14:15:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=4kCFat
-	liHDA+QDVkOYYxCB6R1ol3/dbAA1hf+51/ay0=; b=WKeQzYq8GRAjrttYs85lFy
-	cUfuYTNE71FYQVnU/yir6mHKNSzwJp0VFg6jLfMZcrrjsu8hQH1zOABmXZplrmXv
-	L6l7RHOR5+a/YU0i9QL8tHwpzLS4XHYTAs8RozkirTwurkASDFYMtAkrzyBxuw5h
-	Xe3rxmN2BjQor2bQxTIFRJ+/8f+aH5gAyfoelbIwxSTF6IyLaqukEeAGf1scw0gr
-	EMU8B1NMRu38+cHll4CwMHOTkdr1oRc8FORfJHotHkBJxKkeYek2aNAfSINdLw6c
-	zwlaKAoU62Voo4MxUjFXQGyGtsZxxhEl1UY0gl9YD8YCgEHx1GEKB6MnJYQZvSeA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7xe4k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 14:15:36 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAnaFZ2876931;
-	Thu, 10 Dec 2026 14:15:35 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxgntq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 14:15:35 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAEFYoZ58196318
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 14:15:34 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AB4725804E;
-	Thu, 10 Dec 2026 14:15:34 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C86C65803F;
-	Thu, 10 Dec 2026 14:15:31 +0000 (GMT)
-Received: from [9.123.7.57] (unknown [9.123.7.57])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 14:15:31 +0000 (GMT)
-Message-ID: <2f299e1a-08d7-4552-835b-7216a3e93d83@linux.ibm.com>
-Date: Thu, 10 Dec 2026 19:45:28 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJXTLURO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FC71F0092B;
+	Thu, 10 Dec 2026 14:19:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912362;
+	bh=xtvBFmsveVa/NodLZhMmr5ifOJnuYYeLu7g2lhgV1eU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EJXTLURO9fIsZKeJ0OPNS98fc6v2ZRNXFnbJ+sPWU2nx9o6Qym6xSgHO0uNy992be
+	 dQjCia+G7RM2Pb12be+QbAWu26qBOrQmVhY4gZwNlXgsjO5Ktj/I8OajhOYJDQx8Dy
+	 L3jdRNRl2miG/h0NMLUj6mYIrSr4I8cKp7u3siJK1PB3HyLiZhdO1wTHbVBRoyQLCw
+	 AKc1oNgmJsbRk9RyBc1H8oO0etF6dBPgq74arMYhWuemiV6YKrMH1sCMTXnt3IHUyA
+	 Ln4ekIZO4QNCLR/FTzVyo/GSAgCqcdVG9XoXmB0y9yEnwS6A+9guzSpYsGAj7eejhP
+	 eM1kNC9YTH65w==
+Date: Thu, 10 Dec 2026 15:19:14 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Andy Lutomirski <luto@kernel.org>, 
+	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
+	containers@lists.linux.dev, keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
+	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for
+ user namespaces
+Message-ID: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
+References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
+ <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner>
+ <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,108 +70,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] nvmet: fix passthru reference lifecycle and locking
- races
-To: luob87709@gmail.com, Christoph Hellwig <hch@lst.de>,
-        Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261210122630.497-1-luob87709@gmail.com>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261210122630.497-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfX0KYjqVTuQxuO
- 9HrMRpfFQVzwtuIINwU3hPgql35HGR2P2kyWSR/OtCPSDkNNiVyQc/4AOb+xY/bd+zcVs2qNw2+
- 9/Z6uLml/3LOfCwKt4N4lVYrP4UbcnqUHmc3nKvjwKGiCpQNkLwUJEoVRvp60/2V4aK6Q4kieIy
- ULKiWnPOO+gW2m+CAIvR2T4hkyEFpb/UvRlFrr291a3QLpULh+ebilxNP53CymqEWafNbIL9FOr
- cokp3QbU3fz6k9HNaHXyiDmlCIx/bEbN2AKSmb3MzD5izC7pypW0Q6XpuX9lw0Oow+XFLDZlEdZ
- iyLniokA0tYI3vqVfTVYKgG8xcWRy9xzIX3AgvFdHVRkV6nj4h3pBFpHn05KdfLbhUA3r6o2I7w
- ikQLDd/yHfoKfywBrNekDcJGyRkGUYLgkp68UKOZuwM2MRDGFP5ZwfB6bCmfrHA+O5xx+IOyQO7
- a7Ihk9HoT1bFlpLbclQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfXzXwPUkqXzo09
- oLNnvTOb2ZX50UubTkmgDEDdhk9cnG7e5rZPLkaIen+pMUQrRra78F4W9D9k6AwD2FJHSBZwlga
- 8EwbmUZAPr2SWqLHKB9qju0x768hJCY=
-X-Proofpoint-GUID: GmWU_tbq2W6GYKF5k6qg6X0EC-C8PYu1
-X-Proofpoint-ORIG-GUID: DIUcY44xfK4FSmZIPcL-Ib7HTXkHe7Rb
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1ab408 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=SSw2-B9WyzJjQl2wQ78A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100055
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
 
-On 12/10/26 5:56 PM, Bin Luo via B4 Relay wrote:
->   #define NVMET_MAX_MPOOL_BVEC		16
-> @@ -817,39 +817,63 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
->   u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
->   static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
->   {
-> -	return subsys->passthru &&
-> -		test_bit(NVMET_PASSTHRU_ENABLED, &subsys->passthru->flags);
-> +	/* Pairs with smp_store_release() in nvmet_subsys_passthru() */
-> +	struct nvmet_passthru *passthru = smp_load_acquire(&subsys->passthru);
-> +
+On Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
+> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
+> new bit using the existing capability system is straightforward.  I
+> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
+> have sort of the same issue as with NNP: there is lots of existing
+> code, including things that will live in containers, that wants
+> CAP_SYS_ADMIN and won't know how to handle having only a subset of
+> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
 
-I looked into the Sashiko comment about pairing smp_load_acquire() with the
-corresponding smp_store_release(). After going through the LKMM documentation,
-I think the point raised by Sashiko is worth considering.
+Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
+though. CAP_SYS_ADMIN keeps granting everything it grants today and the new
+capability grants only the subset.
 
-Accessing subsys->passthru using READ_ONCE() and subsequently dereferencing it
-creates an address dependency. Linux preserves such dependencies, which provides
-the necessary ordering between loading the pointer and accessing the object it
-references. This means that using smp_load_acquire() here should not be necessary.
+This means nothing that runs with CAP_SYS_ADMIN now changes. And code that
+insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
+capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up the
+container and it's on them to make sure their workload copes?
 
-So I think your earlier version using READ_ONCE() was correct. However, I'd
-suggest documenting the reasoning in the code, as otherwise this might be confusing
-to someone reviewing the code later. Something along these lines:
+And don't eprivs have the same problem, just worse? With eprivs a task
+has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
+is off. And since nothing looks at the capability sets yet can tell why.
+So with a split capability the task at least sees that it doesn't have
+CAP_SYS_ADMIN.
 
-/*
-  * Pair with smp_store_release() in nvmet_subsys_passthru().
-  * Loading @passthru using READ_ONCE() and subsequently
-  * dereferencing it creates an address dependency, which
-  * provides the required ordering.
-  */
-struct nvmet_passthru *passthru = READ_ONCE(subsys->passthru);
+> (Even people's fingers typing --cap-add=CAP_SYS_ADMIN will get
+> confused.  I even have a script that does that for reasons that I
+> consider to be utterly ludicrous.)
 
-> +	return passthru &&
-> +		test_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
-> +}
-> +
+--cap-add=CAP_SYS_ADMIN keeps doing exactly what it does today though?
 
-[...]
-
->   
->   static inline bool nvmet_get_passthru_ref(struct nvmet_req *req)
->   {
-> -	if (!percpu_ref_tryget_live(&nvmet_req_subsys(req)->passthru->ref))
-> -		return false;
-> -
-> -	req->p.ref_held = true;
-> -	return true;
-> +	struct nvmet_passthru *passthru;
-> +	bool ret = false;
-> +
-> +	rcu_read_lock();
-> +	/* Pairs with smp_store_release() in nvmet_subsys_passthru() */
-> +	passthru = smp_load_acquire(&nvmet_req_subsys(req)->passthru);
-
-And the same reasoning goes here as well.
-
-(BTW, my bad, asking you to add smp_load_acquire())
-
-Thanks,
---Nilay
-
-
+-- 
