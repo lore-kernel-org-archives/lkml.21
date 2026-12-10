@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895352;
-	b=5kUR+VskuhpCEebG7LJ2rniedt0WVWlL7YhhBeuEtbwCYHSY4Pkg/lTtQAaTTIb53u89
-	 V5saaeEVN/bmIcmzhn8zdjpuVgukh71osJ8R5NaeIdRW1FdXNla5mex+9mkZagEuGAjHp
-	 GQlI4CFC3yPsF6bYcqsOWa0Oqdfg+qwKVrAcGgS7GTFkqDKRQhXl783bvYGsn1CSytjzy
-	 I6k/bpXm6U/aT4SkcD3NV/GVcRVKaudyt044mSSSw6R/mF5LCnzp1aFQuKZbvcfRwvff1
-	 +7D2hb5DootjhdVVhgsJ5LRu3ooUHZ0rGX5sbQ2MMlVlf8gkkKRG/31uPE4TToHnNzw==
+	t=1796895370;
+	b=KBqpTbaDFkoF+Op7SFJMc4ptKs2yhAMuyxsoQLMsgXlclDIkQvmve8SaaPbvpC1fCnI1
+	 LCenjdT6WmbCR5m99uvW9nWHZjJOjTbRfPvsX1dlKQvRt/jZH1R50OWR5g5FeAsYA2jn+
+	 K7JJjzOyBseni4Y7kYOYY+/773/0DT8JqRzRpVgxu2PF4KBFfyMrZgZ+y0tCS3yIDC+EZ
+	 KMvjgDrk+Y/p9E+9Om8ZmCutM1z5bAVrS0gLTIpxVL9C7O/gXM0bDN1n2ZE+wQsdy8mVO
+	 o6K6Q26TMCQ5lXNTo+YO5ybykFm14kMa9EjVXccZGvYF3AD2Y9ZNmH5Y9LMSRUIxnYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895352;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TblnFGDe9OSk9ZxIerIvjPhNnK37wAb1zQPx/Y6Y/Mo=;
-	b=F7W2MQ3aNWNmX7rVg6Bz6gvrecNLN52SqU+H0TacjMPQdo7REGjpfRdHnaJeUobVGxM+
-	 b4IZpjCrATOE1mxm3O/02WsCW66+kEbT95ay5fCqHBR78A7tSUn1+7IytV8bLfzl0WUMf
-	 P4bLvnzRiY2PnwE3Vfo01iwFqqH829J1aJGjJj9HoyBi0SoqnrnUYKtQZlqX1/dM1OPOt
-	 a011uftgUptwrOCKaQOYqFx0dI2YWJu7xrsvmtfu6V4BPuFFij/Xvf9Ib5Esv+21ln+6W
-	 pdkSQhhfeuADCGihR/ZiKT2oclL+ZxyyCiFTgzQQ+jPmObqM6hfadaFUzajbQM2OFtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895370;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YSYg6PdgycBPvh1IDZ/kN3lfmMumLP+Ty0dE5GGDx7E=;
+	b=VRHGxeL5K2XcS30bcIXSY+vv/oRVZmV/vJfbbsc1sAb2NdKHfYMVqYLic5CASR6eairo
+	 BsWWRYMw0Zl0a+4fiJ8mRDckJs6FELo4k+b6P/yFWUruz97JgHqJujyPRPOB4RLBDFAN2
+	 GDbAEKT5MrXjv2bR0j6sA696scJJobRHkjVAqbJDtj+tWvRMvfepUsZJOE/QE2iWl682O
+	 0LSjjCYyEqdMgT4TAHQ3vQszIBxjXKwxIQTY3djATwZuX5eI8qFaxJo/fS1nuF3eg7Z90
+	 Fe0dTF7xnE5jqFHVqspRy6/z5oO4m1H9tsk7RIBmhjJ0qOJvyfZLbaMILsU2lhaPO+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hjou/iN/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfw9hYhV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FC6606A31A;
-	Thu, 10 Dec 2026 09:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55611606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjou/iN/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F3491F0092B;
-	Thu, 10 Dec 2026 09:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfw9hYhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C891F00A07
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895351;
-	bh=TblnFGDe9OSk9ZxIerIvjPhNnK37wAb1zQPx/Y6Y/Mo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hjou/iN/mqCKJshD+DnQ+8wbRM+RH4cTn+ePqWv8QtPrH+auHSZb5Xx6wg3o0Ou7q
-	 L80tF056MyytWNHnh4UZp91kqcRKtRtxd6uP3qzJXhngiaT2iaQA/RPho3sovucRKQ
-	 q49HRPLwso+G9jz09Ek/3kca/RCg2m6rg2Aph/t6YXt0k2ZpmxzJk4q1ZzuqCl+dV1
-	 3hSx0FIQT2T+0+LAvh41+dgt7zsQAY9/wQYfJCkXa0vq1QQcW8dlURuG2vpdGucyZl
-	 lVNUeWDYLQmMoqSn0iAs5dc/VA4ygk7JJDLA3XWJ1bnBOLAftYqHH38G6xnbELYFbe
-	 lZVv93EagSI2w==
-Date: Thu, 10 Dec 2026 10:35:47 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, kernel@collabora.com
-Subject: Re: [PATCH 1/2] dt-bindings: power: Add IDs for MediaTek MT8196
- Ethernet domains
-Message-ID: <20261210-glorious-tangerine-narwhal-3e8028@quoll>
-References: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
- <20261203-mt8196-net-pmdomain-v1-1-5a2afa7a2486@collabora.com>
+	s=k20260515; t=1796895370;
+	bh=YSYg6PdgycBPvh1IDZ/kN3lfmMumLP+Ty0dE5GGDx7E=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=gfw9hYhVqoUnUtfu6fT9zvXOQ2uNT+anMxZCfOL9gHWpW1AWfUh29kQNVDbt69uNH
+	 1cMhPfGVK7RXyR+z/a97tCSOPm7Ujf3xB2HjI9zUoZeK8NUgAzAfQp5A0uDaNNtSIh
+	 cJPQkXGeXAl4rVycIHfQptSv3GvaAQkMXfEaf/ITHNCFRGsTxPFmIhfkVun0u4KHTR
+	 /ZevAs4TeqJy+OvNHRzxqVEGs6faQwgigIMQn4PjKWIyDyn/W3g2SuN0d5JVp+FHkX
+	 Lntv0dcVb7kSnT9rWz11DZOfhXwcQKYRqkN4si2/jawsUTFkgHQhmjcGCLTt9V4SDB
+	 q5i7VMGiePviw==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so4497561fa.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:36:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEyklOXq2ZntJgwRajGvThk+tYjddB2KOeYNAT6XlzUnX8VD6QxGtJKoKmrzUtXEDOZlRAQPYwcZyC8AsE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEzgV7K/50FbwAgG3WgyUSYVTJT9R8WgntQ2WsiJX1pUYXnp4N
+	bBTwbfgd9jt9rajADtWPtYLw3FMnyc3l76DPvgKiX8XswUpU6Wnjf99Gi55mhlCkbL3w4PPsoCG
+	uaaLdE5GgFFmOCS3128lP3biJUkutito=
+X-Received: by 2002:a05:6512:3184:b0:5c0:160:6dae with SMTP id
+ 2adb3069b0e04-5c3b4bb20f5mr1475567e87.24.1796895368407; Thu, 10 Dec 2026
+ 01:36:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,20 +59,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203-mt8196-net-pmdomain-v1-1-5a2afa7a2486@collabora.com>
+References: <20261202103853.3885406-1-jjc@jclark.com> <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com> <axlxU3dL_SMTyOGo@arm.com>
+In-Reply-To: <axlxU3dL_SMTyOGo@arm.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 10 Dec 2026 17:35:54 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67yz2bZE_fL4zDSgig0mDjmz2bqXROiTvw6MCorwK--0Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rOyL0fCynz308kR2SYKP-TbxHNsbcRaKrq_GNvUfZNRuRZbgEGDmRBAvU
+Message-ID: <CAGb2v67yz2bZE_fL4zDSgig0mDjmz2bqXROiTvw6MCorwK--0Q@mail.gmail.com>
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: James Clark <jjc@jclark.com>, Bartosz Golaszewski <brgl@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 03:37:11PM +0100, Arnaud Ferraris wrote:
-> Add the missing power domains for Ethernet-related IPs in MT8196.
-> 
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-> ---
->  include/dt-bindings/power/mediatek,mt8196-power.h | 3 +++
->  1 file changed, 3 insertions(+)
+On Wed, Dec 9, 2026 at 11:18=E2=80=AFPM Catalin Marinas <catalin.marinas@ar=
+m.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 03:02:41PM +0700, James Clark wrote:
+> > On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+> > > I agree. Before this commit, HAVE_SHARED_GPIOS was already selected b=
+y
+> > > ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+> > > likely in most distro kernels). So I'd expect the BeagleY-AI to hit t=
+he
+> > > same problem with a 7.3 defconfig kernel.
+> >
+> > That is true of defconfig, but not of kernels built without ARCH_QCOM
+> > and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
+> > BeagleY-AI, and a 7.4 one does not. For those kernels this is a
+> > regression in 7.4.
+> >
+> > Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
+> > with the basic approach; 2/2 does what Johan suggested, dropping
+> > generic_subclass so that the driver's probe can defer before the
+> > device is configured; Sashiko found no issues; I have been running it
+> > for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
+> > not been reviewed by a USB developer, and USB is not my area of
+> > expertise.
+> >
+> > Bartosz and Catalin would rather not revert, Arnd has not commented,
+> > and Greg offered, as a fallback, to take the onboard_usb_dev fix for
+> > -final. But nothing is queued yet, neither the revert nor the fix.
+> > Thorsten, could you help get a decision?
+>
+> Before deciding on the revert, have you tried setting
+> CONFIG_GPIO_SHARED_PROXY=3Dy (default m)? It should remove the wait for
+> udev to load it.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I think that would equally work. That is what I did in my local config.
 
-Best regards,
-Krzysztof
+The problem with CONFIG_GPIO_SHARED_PROXY=3Dm is that USB when builtin
+scans and enumerates everything, and if say a USB hub has a shared reset
+GPIO, then the onboard device driver is going to request that and get
+deferred probe. The USB core then fails the whole USB port / parent hub
+probe, and retries again (almost instantly). This gives you an USB message
+storm and probably never gets to mounting the rootfs to get the shared
+proxy driver.
 
+I did send an email asking about this, but no one answered.
+
+
+ChenYu
