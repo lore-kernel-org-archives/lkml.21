@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903825;
-	b=vsPCXJKsqnPcS+NiZyw/LNcKienpPifL8i3D/EXOU50HqqnzrE1B1ygnYhV55tcrxdvM
-	 0qTKMHP4a0mn4wcrpzBWHlD5Y8BunXeVrif9ri8lEkpAGM65wCyEbQ+9ZnF8+zwcxEHy+
-	 9RD3g0OxbXJCD8uDhMxIOgbt9xCqI/JlOvoJmbiT+XK+sJBs4wskOj8ftKMHxlUDkKp/6
-	 XL1GJiyFdH9iUZLsmQ05vVcYfOkqdneRbuLwuKL8LWbccfHNd0ZbfdD7H2M3lphJ37SDH
-	 JwQEiVTUyiRr2Ln6HrnPKHug4eBjAhDidr2TzPWg5tKQDPExXJuzRSZNUsEAXw1BhHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903825;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=N+3GYSK/csOmHSTH5zEjP0UnPA+5CkV5US3fUJaf5ig=;
-	b=xgBfkD0VdEYrjNcOutVpFgtcrOe0/HLo2p7nQk2gV1yollGwoGGd4gM4tYcyZx7sW0lt
-	 EgN8MCgTDs7xFxR5odj1/G6YgtNX3LNYvTTflCqiB+Mv9EwSivkOCeG3qVaK6TMxcZuOc
-	 2MZ9ZnRQSVT9MH0jr/m7JWnGiQIrOvpKfGJia3BRA8fEqH+kMyWU1XZiUqSNeoq7jNsO7
-	 TUHls+5EEFUqFa5+PSRo3vWhkt5UpJ4URBPHSpyr6X7rT7Iz9cfxQKwSwhbbmTOlzSOux
-	 bT9xqIQLGLFlCE1yWltxE63SMPiR0YeCYa8j2ha6EQxnUuDLPWstxaEgQEwDME3fEYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tl9gYaop;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796903821;
+	b=PRGDpbYGabako0SeaNG2ZSAyiBLG/yLZXtCurT8Sxzc8j/dk8LXJls8fRuOGZTjzgtQE
+	 iS4rIqk0i0JhrGCd/wcpACr3z3y3o7C63sWkjELEefMDi46XenOWetTYAihKgCU4hf4d8
+	 oGHeyo+MgnMnx/wubvE4lfHkmzom9QVUGtRm0nNMM8afk4BaeXtWg7s8kg2R1qR5a5RO0
+	 ZUHpSlY7JGPKHKSc06Ai980N839AloMXkGk5FFvrkjp/E1wgg4lw+wir4ZSzuSJxi4dYK
+	 qoO+VKa346YZHSQjLKURQwMpYm8QdouZmMG0dBpKzF1jO4GxMD805dUAWA06O4gCKlg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903821;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4qAG93fjQbPFuEvTtfJ6q2BDCMupWVu0aZwdl2hb8nA=;
+	b=KHr43B8+Y1p29rLkC4Gi3HCuKaSzrFxoYWNMt5LPKuUiZkXCShwnbXns6jxiDrgxhaXT
+	 0QjBA7a1nYngROtuW9LJoU354TRA0NK4LA6ph68k7M39cF2aDzYacRPxpzSLyOC4nUf0X
+	 dhc7kwCpNZrUogkc1KPFjja7RwzaXf4XgOvNQ7rpC3PvtEMrMjxbxS5NuSCQ3W9tHQHIv
+	 j2dV6ciTFiKnXggHwyh5itiu+LUqmEqijFmE1DPUuyEQap9gN1O8gVFP/a+tXKCwYoJox
+	 NTO5nneMX7VranPlbaVt338fAwKqmjyUXCeUZwoY65agwZv3K+fGdgquPGhqxuDXwyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZaBYWrY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF428606A6AB;
+	Thu, 10 Dec 2026 11:57:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZaBYWrY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796903821;
+	b=skPGxEMA6XmgdqBzVRtsof/eKnGn+ADz4oRg2NZeuivKpzIL+7uAD60/w+JFhKi1RjjQ
+	 89HzaXuXxyrqzt/2i+Dfm7OXscF4TohO7zdVYMcbi4eF1qVSnl4qqMxjkT+954U69sm3s
+	 wxFCKZBwUV5FRLTyuvJ6IemjW+EfdGqLS6CC2cgYBOQanfHxzMBsertblVUm0pwYRnVnC
+	 YeqvZAau2q3igL+YTjv2KZFITvYvhZ99khtbSyYFzuejLC/6v2jnocWBbG740zEq/eId1
+	 Fd0R49rc8KGlznligM19rpN+XdteQRCgOaz8Qu3DZLbinD/tc9yXVnDMTuidxQRucGw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796903821;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=4qAG93fjQbPFuEvTtfJ6q2BDCMupWVu0aZwdl2hb8nA=;
+	b=iNfWp8iwGmwUVy7dupaw/jw6zltc2ptGDHeOLRWnj24kZ60uYyM/oQlxAs8rCHbTCWP/
+	 NGPKh40Wpi9FgXb6UTnGxWzdLpBfoM91ota/rGJwAzldjQY482X5SYXvQUdVPxEN7ueXc
+	 wjL0EKkzXtTvY76FFkn0hv6OXm4+xewfXrQM3R1w2ZBuGwtWIIi6rryxDps3f532abg7P
+	 D+OWPXZk9uapy/Ej1A8S34EvN2Ie3nJZumOI5nFZD2w176XApLFk7ql9vJyUi+uQO1B6Z
+	 TaMJcXno1Wu8grMick17PwvugRa4VQcUx/QMSWO+RJF6U7sktZw8ZFFIPqu0AdbgGnw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B10B606A6A8;
-	Thu, 10 Dec 2026 11:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B10B606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tl9gYaop
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA5XUb1073257;
-	Thu, 10 Dec 2026 11:56:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=N+3GYSK/csOmHSTH5
-	zEjP0UnPA+5CkV5US3fUJaf5ig=; b=tl9gYaop7TFepNqGioxL0UXmdRjPbX9pj
-	FNiiwyDRypPGHKgPx+P8eOgphKCG29BwkjCU2BY3V/oxRy/ZmmWIzM0oTPQx9cV5
-	NiNpP37YwfAzwUuOd5OxsXNaZUI5XSpn38fDXAOFNdai12C1yX2CuU4jrmdDXpfW
-	CoW7B7v8ep3UKhZ1vmHGiDDLpU84UzSU0OIGjPwP7nkn+LRRibhkyDEbSebUfCGx
-	I3XheYqgYR5ZCO23rtTfpw0NweNHlzvES1czGrSmQowiHoLAXcIShj0euPlHoLA0
-	3x17JhaVizaNSFLJxkbnftxx5hvioG7iYv4dzFN0Ihb14io+WCZLg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43h30u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:56:35 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7FKWc656036;
-	Thu, 10 Dec 2026 11:56:35 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84pxgn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:56:34 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABtdoO26608182
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 11:55:40 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D7E1D58051;
-	Thu, 10 Dec 2026 11:56:32 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 109495805A;
-	Thu, 10 Dec 2026 11:56:30 +0000 (GMT)
-Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 11:56:29 +0000 (GMT)
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-        Muchun Song <muchun.song@linux.dev>,
-        Oscar Salvador <osalvador@suse.de>,
-        David Hildenbrand <david@kernel.org>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: Luiz Capitulino <luizcap@redhat.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
-        kasan-dev@googlegroups.com, linux-mm@kvack.org,
-        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/7] mm/hugetlb_vmemmap: add hooks for live kernel page table replacements
-Date: Thu, 10 Dec 2026 12:56:11 +0100
-Message-ID: <20261210115613.2684136-6-hca@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2037F1F00A24;
+	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903821;
+	bh=4qAG93fjQbPFuEvTtfJ6q2BDCMupWVu0aZwdl2hb8nA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oZaBYWrYL91zaxpwDO+z85j2nk8TKv0+AAb5dDPfgaqSoJrpVXCqCbYniKAiCgN4g
+	 GgBiYa2RcI68HYDdahjnzVQ9h06qk2MugkNWLj46sy0yhBlBeSqc4HkO56b1JmIztc
+	 +KcDsI5ZldqhYSEwQ/7zrRnGKRekD+bVM36i7E6KO6kFlW5t1wErdIjHLIHxmEfp3X
+	 38w4XvWZpK4Tx+taXTxLiWd227C4/kqzrp7uhYXlKM6IPPNbXMXn+UY+/9p/8JVden
+	 Hn085WlBnnwTdUAhEG0eefkV7a8pkEGW4JbDTzkw5vYysNJvxfUsF48v9tsLC+kwa3
+	 fz2KlMrgm/C0g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1ABE51FD5;
+	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
+From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
+Date: Thu, 10 Dec 2026 13:56:46 +0200
+Subject: [PATCH v2 2/7] dt-bindings: interrupt-controller: Add NXP S32N79
+ MRU MSI controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,124 +83,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX9804kzU7iLhB
- f1YEXKiSDK6v44Xe582q6nnsXikEQLsb/VTn/x8VkMv0CzpX4E4+sg0Vmkv3jA00cc4fSS5KVtB
- VjVyZ6JL101FbhvZ60vySREP2g67nbkaaYEdFedADMPVm22gVMTpzPbrXaz9w/ejRWVfDR0fMdf
- NbiAM2MxQlZQreOQeYoef2jpsdGsmqGsYBGQhjAEV3sfMg8Hmi5J9N31kW1bRN9ZvoOkDuV4DNw
- XTxi4CSa4y5KQaLVGh6aecgZzoc82u7A30bdqCbu7ywG3/wm4qLmGPrp0EoyXhcQQXKTDraaktE
- qHLA1USNDPoyeYiTbohOFW0aozacNAD6ulQ+Wlq9Rn3E1MwkcenLVAVmSxAXao++mi5Eivjte+B
- mqQ2g/dRjBDeFeWsSTGvbmv5sTVNxI8m8dSFJ4vNoO0TTUDOGw1Kmt7obnP+5AXqJ3Qb/WSLhjA
- hGPX8YIok/kveAvUq/Q==
-X-Proofpoint-GUID: i-BX-lgs6XeZfZK8uHalYxhx1GDmOWz6
-X-Proofpoint-ORIG-GUID: i-BX-lgs6XeZfZK8uHalYxhx1GDmOWz6
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1a9373 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=4E0il4Xp6kO0EgcywMkA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfXzmf5gkwl9LbL
- wGqad7I71jo51e6c4PnvcmcKhXNV+fNip/e40QkpwZlaAnZ0IgP1vfg7jj31WFTpMjE3btWKzts
- qVfKHqze6009XPgECuHMwZ63t5+QQqI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-b4-s32n79-mru-msi-v2-2-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+ Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, 
+ ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, 
+ NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+ eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=4452;
+ i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
+ bh=j4iHUClSyLzdRvZQ+NPx5onJ7XF9/kHbxpi1VY6zOIM=;
+ b=/gtkPRLadYVuZhrEW0EWd9+YreCan3Ri7Ajj0nB1K+lQQJNrFraorbImIxbabGEOTo3ptqiV8
+ BhU99BJ/9cmCtvkVv96thcT1UcXLX/0cImyjJGTP0TC3aooR5mjqIGV
+X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
+ pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
+X-Endpoint-Received: by B4 Relay for
+ ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
+X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Reply-To: ghennadi.procopciuc@oss.nxp.com
+Content-Transfer-Encoding: 7bit
 
-The HVO code replaces live kernel (init_mm) page table entries when
-splitting huge PMDs or remapping/restoring vmemmap PTEs.
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Currently this is done via pmd_populate_kernel() and set_pte_at().
-However, architectures that do not permit direct valid-to-valid page table
-entry transitions need to perform the replacements differently, e.g. by
-using special instructions.
+Add the binding for the Message Receive Unit (MRU) MSI controller found on
+the NXP S32N79 SoC.
 
-Introduce overridable vmemmap_update_pmd() and vmemmap_update_pte()
-helpers for this purpose. The default implementations preserve existing
-behaviour.
+On S32N79, a hardware erratum prevents the MSI writes of the integrated
+NETC endpoints from being translated by the GIC ITS. The MSIs of these
+endpoints are therefore targeted at the mailboxes of MRU instances, and
+the MRUs raise GIC SPIs on their behalf.
 
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+The node holds the MRU instances used for this, one child node per
+instance. A child uses the nxp,s32n79-mru compatible with its own
+register space, interrupt and clock, and the parent node defines its use
+as an MSI frame. The children are not mailbox controllers, so they
+must not have the #mbox-cells property.
+
+All the frames form one MSI controller. The vectors of a PCI function
+come from a single MSI parent domain, and that domain has to span all the
+instances so that consecutive vectors land on different SPIs.
+
+The MSI specifier is empty, because the MRU does not use the requester ID
+of the device, so #msi-cells is required and must be 0.
+
+Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 ---
- mm/hugetlb_vmemmap.c | 34 ++++++++++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 4 deletions(-)
+ .../interrupt-controller/nxp,s32n79-mru-msi.yaml   | 103 +++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
 
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index b3d0a5c0127a..bcb58eed656b 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -21,6 +21,32 @@
- #include <asm/tlbflush.h>
- #include "hugetlb_vmemmap.h"
- 
-+/*
-+ * Replace a live vmemmap PTE with another valid entry. The entry may be in
-+ * use on other CPUs, so an override must not leave an invalid entry in
-+ * between. Architectures that cannot replace a valid entry with a plain
-+ * store must override it.
-+ */
-+#ifndef vmemmap_update_pte
-+static inline void vmemmap_update_pte(unsigned long addr, pte_t *ptep, pte_t pte)
-+{
-+	set_pte_at(&init_mm, addr, ptep, pte);
-+}
-+#endif
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
+new file mode 100644
+index 000000000000..59b71d1f7a93
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
+@@ -0,0 +1,103 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interrupt-controller/nxp,s32n79-mru-msi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+/*
-+ * Replace a leaf vmemmap PMD with a page table mapping the same range. The
-+ * PMD may be in use on other CPUs, so an override must not leave an invalid
-+ * entry in between. Architectures that cannot replace a valid entry with a
-+ * plain store must override it.
-+ */
-+#ifndef vmemmap_update_pmd
-+static inline void vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp, pte_t *ptep)
-+{
-+	pmd_populate_kernel(&init_mm, pmdp, ptep);
-+}
-+#endif
++title: NXP S32N79 Message Receive Unit (MRU) MSI controller
 +
- /**
-  * struct vmemmap_remap_walk - walk vmemmap page table
-  *
-@@ -79,7 +105,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 
- 		/* Make pte visible before pmd. See comment in pmd_install(). */
- 		smp_wmb();
--		pmd_populate_kernel(&init_mm, pmd, pgtable);
-+		vmemmap_update_pmd(start, pmd, pgtable);
- 		/*
- 		 * Modern MMUs allow overlapping TLB entries with different mapping
- 		 * granularities only if they map the same physical address. So
-@@ -223,7 +249,7 @@ static struct page *vmemmap_dup_page_from_list(const struct page *src,
- 	copy_page(page_address(dst), page_address(src));
- 	ClearPageVmemmapOptimized(page_address(dst));
- 
--	/* Ensure updates to @dst page are visible before set_pte_at(). */
-+	/* Ensure updates to @dst page are visible before vmemmap_update_pte(). */
- 	smp_wmb();
- 
- 	return dst;
-@@ -261,7 +287,7 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
- 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
- 	 * page unchanged.
- 	 */
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
- 
- 	return 0;
- }
-@@ -278,7 +304,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 
- 	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
- 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
- 
- 	return 0;
- }
++maintainers:
++  - Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
++
++description: |
++  A set of Message Receive Unit (MRU) instances used as one MSI controller.
++  PCIe endpoints target the mailboxes of the instances with their MSI and
++  MSI-X writes. The S32N79 integrated NETC endpoints need it, because a
++  hardware erratum keeps their MSI writes from being translated by the GIC
++  ITS.
++
++  Each child node is an MRU instance used as an MSI frame. All the frames
++  form one MSI controller, so that the vectors of one PCI function can be
++  spread over the instances and therefore over different interrupts.
++
++allOf:
++  - $ref: /schemas/interrupt-controller/msi-controller.yaml#
++
++properties:
++  compatible:
++    const: nxp,s32n79-mru-msi
++
++  ranges: true
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
++  msi-controller: true
++
++  "#msi-cells":
++    const: 0
++
++patternProperties:
++  "^mailbox@[0-9a-f]+$":
++    type: object
++    description:
++      An MRU instance used as an MSI frame. The first mailbox of each
++      channel is an MSI vector.
++    $ref: /schemas/mailbox/nxp,s32n79-mru.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      "#mbox-cells": false
++
++    required:
++      - interrupts
++
++required:
++  - compatible
++  - ranges
++  - "#address-cells"
++  - "#size-cells"
++  - msi-controller
++  - "#msi-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    msi-controller@40a40000 {
++        compatible = "nxp,s32n79-mru-msi";
++        ranges = <0x0 0x40a40000 0x1100000>;
++        #address-cells = <1>;
++        #size-cells = <1>;
++        msi-controller;
++        #msi-cells = <0>;
++
++        mailbox@0 {
++            compatible = "nxp,s32n79-mru";
++            reg = <0x0 0x40000>;
++            interrupts = <GIC_SPI 705 IRQ_TYPE_LEVEL_HIGH>;
++            clocks = <&clks 0x10a>;
++            clock-names = "ipg";
++        };
++
++        mailbox@40000 {
++            compatible = "nxp,s32n79-mru";
++            reg = <0x40000 0x40000>;
++            interrupts = <GIC_SPI 706 IRQ_TYPE_LEVEL_HIGH>;
++            clocks = <&clks 0x10a>;
++            clock-names = "ipg";
++        };
++
++        mailbox@1000000 {
++            compatible = "nxp,s32n79-mru";
++            reg = <0x1000000 0x40000>;
++            interrupts = <GIC_SPI 735 IRQ_TYPE_LEVEL_HIGH>;
++            clocks = <&clks 0x12e>;
++            clock-names = "ipg";
++        };
++    };
+
 -- 
-2.53.0
+2.43.0
+
 
