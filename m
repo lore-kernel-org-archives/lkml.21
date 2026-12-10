@@ -1,66 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912784;
-	b=0irkokm3tyEiH+EQc4EUwhtAKwBqW+fLqpUTYV4Kecet+bOTkIUR1q17fDqUb4YCii9X
-	 qVDE6QfxF1u6P5QHnPVmcREORfdgoRJOW7NMKjTeUu8DUWe9dkY4Ovy1+4l8I94GMNLbu
-	 VXtnxaSl7VzlQvB98DrJc/6JY3CT2JSrk2tw0/shPs/GTii/jTWnRTfXJH2bhOh4etT6S
-	 hAzbMW6h4nR3OZ3rm+HmraEU19nU7HLoCZdZ4hu8cAWc2lXR0h3ehpmzaYfxep04KSIsO
-	 jH1Dh3jwLfgJAGJgucd0PZrm0UG8MVgUi13yXWMqYE3upPRvwhAxpGZRcYa+hgQZ7Wg==
+	t=1796912785;
+	b=wWu3P6uaBHwYwXFp2BpZA7G5XTs/UeCnt/um7kQQOE9Qj1uEgSOPkqQgOrbk7LmnhTIX
+	 NAxWiF8nAHLSUYDGKumhaoKik/hd1ILG7xF2XSIjT06wSfk21wsumlluh84emp4/m5ywP
+	 mR0BEWQu5SUjbtwpqgCaSha7EJY/VY5TZqRLJ2A9iiuE6OyUm4ZaN5TqbGf2w/gbHrnT6
+	 osem5kcv0l8zjwiK4saJ1Nsl/tFHOE7ZpruFtdhm5ruCni4eeg6nZTOTes0b0QL6zkcl2
+	 zqZygbgvxsz2/5+vsBThwVxyWxnfD9FxUzOU80PTPCVd1dAtStqp7mnJwkbdL1aD56w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912784;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info;
-	bh=D9V7LjALRjAxJQV0DeXuoB73MfHkFRybuuSCkbqq6WU=;
-	b=DcaZktrZdiL4Ud+Y+nuqVe/QaHQIU9bWfaOkqItrSjfWZ38tB2s22TrzU0N3ddLgaFG9
-	 JobblcJ8TnUdQfQefFYUfXBe3m66NqzwTfDJ0ttYmMq81RvpgUXKL4Q+esR1/LoT6Fjbw
-	 6dMib+6StuHiB88BylzDtiLlTZm4cdGJytkV8JuFhHKtbx98azXV/ApWE2VEYdXssQnR0
-	 RlwDV7DRikf71gnIFyoctjuNhS8KOdEDO9rd8uveilo8v/ZzG2U1fTiYH6RJ4nMdNl56K
-	 AkloBkA6+kK/k6nQMINRSeZavpQ8JGwroZAkHy9pvNN1Z1b8ZD+602SByRri46y59Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912785;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info;
+	bh=bwCJBIZrR056KMgq2+fKj4P10Rt+7X0fbNoseu40y5o=;
+	b=VJZ/hpQ7HWo/HbsIosxVT0B9dDSinAaHKZ5Jydwfz3DX4c7xt0zwh11GXhMcFSMlrbFL
+	 9+B7lbHLvJfgHoD87dXnT7wTQYkR0v58aTHhXbo++5ltbNceXRgnY7U3se+DKKErquN5O
+	 14E+WnX922KqfMi3mhO224WbP481iCn8o93qPCU4TS3864jOc9k3JyVHZw5e3yGm/i/L9
+	 v5YMPXl7DSiTX8+r27iiwTf3Qw59aBBsH9xD4xs4RfyrtY4sEieimztM0sFTuh6nMYDQU
+	 LpJGVqPRUHW+/i3hLM88Phx66/sxzawpoL3asiVLu7qY6mjchIa7h+noOXl+Xg6kt2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=KxxTVYqX;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=FjQYDpTD;
 	arc=none smtp.remote-ip=185.132.180.163
 Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA1A606A33B;
-	Thu, 10 Dec 2026 14:26:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AA1A606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3748F606A682;
+	Thu, 10 Dec 2026 14:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3748F606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=KxxTVYqX
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=FjQYDpTD
 Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BAASIQr4121155;
-	Thu, 10 Dec 2026 14:25:43 GMT
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BA5Ogeq3555233;
+	Thu, 10 Dec 2026 14:25:41 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=D
-	9V7LjALRjAxJQV0DeXuoB73MfHkFRybuuSCkbqq6WU=; b=KxxTVYqXlt2eJf/03
-	DpOkytgPrSnBsmwmIInLYN++3mYZBQoKUFh9RgINJ84ksIi+d0C/5Hh3+lg/miD5
-	HOE71B03llpbgyl8/gIGSute5YHdsSNsV/ZyHdl3ppVVUoodaTArjQjbSgNvPDX3
-	uvBHgj5HPKj1HARXsothczDaW5QPBg1WvewgTxUoOn3hb5ViRCBdLhoDQZOakoio
-	4g6xzKcGxC8NhlyPb/HLEYMnnzbBSlXJS60sOOygEG9hZLTgwgk+6eNonccCztHN
-	VYf6eJe+DrulvYe6+oKlihXpyeVwjMEm7D6hG+4BHHNyBJNapV9MiPFHvQ70+E+p
-	KuIrA==
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=bwCJBIZrR056KMgq2+fKj4P
+	10Rt+7X0fbNoseu40y5o=; b=FjQYDpTDJHEbSxT1TmSKfb71JIPjZoZH/+5k6vF
+	J4G4RL1oYfFsrg2Jzd12yBvIlHK92gCBqoQdrQ4fLjytp0r4Xf+E94R82LIIwZEs
+	0MLzlzeONDpqMnXSoMxvL5jfiTXrlBu+4n80yvrp3y4Ta//hOQDrIzAxAdUWNTrN
+	rsCO50zpipKaWLBnunJhEI+9D1bu3knhAgdeYAToQfEfUQCyYnnvtZdV9xFqVt1c
+	4JOmcKZ0QCoHngQF3uIE2lZNIEum4i928MP4omIUpUfWNHhEOaRTHBJTOUzEZOWf
+	1s41Z13/GwVVD4fGyB3onCp/PTv0HJN6NIvIgRtpQQHu9HQ==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjjwy-1
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjjwu-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Thu, 10 Dec 2026 14:25:43 +0000 (GMT)
+	Thu, 10 Dec 2026 14:25:41 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 14:25:41 +0000
+ 2026 14:25:39 +0000
 From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Thu, 10 Dec 2026 16:25:19 +0200
-Subject: [PATCH v6 1/6] drm/imagination: Remove get_fw_obj_gpu_addr()
+Subject: [PATCH v6 0/6] drm/imagination: Commonize firmware segment loading
+Date: Thu, 10 Dec 2026 16:25:18 +0200
+Message-ID: <20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,9 +71,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-b4-commonize-fw-segment-loading-v6-1-0fa295634bfc@imgtec.com>
-References: <20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com>
-In-Reply-To: <20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com>
+X-B4-Tracking: v=1; b=H4sIAE+2GmsC/43Pz07EIBAG8FfZcBbDnxna3ZPvYfYAdOhiLDWld
+ tVN3126HqzpoV4gXzL8vuHGMg2RMjsdbmygKebYpxLMw4H5i00t8diUzJRQRkqF3AH3fdf1KX4
+ RD1eeqe0ojfy1t01MLZd13dRVCEi+YkV5GyjEj3vD8/kn53f3Qn5c2GXiEvPYD5/3FSa5zP2/b
+ ZJccHM0WAWLynr9FLt2JP9YXrGlblK/YDn2QVVAwNCgRO0FiA2o1yDsg7qANTgAjcEZDRsQ1mC
+ 1D0IBEYJyQFKWewPiGjzug1hAZ61UTgA16u+X53n+BgXOreMlAgAA
+X-Change-ID: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
 To: Alessio Belle <alessio.belle@imgtec.com>,
         Luigi Santivetti
 	<luigi.santivetti@imgtec.com>,
@@ -97,72 +99,97 @@ CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
 	<alexandru.dadu@imgtec.com>,
         Matt Coster <opensource@mtcoster.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912739; l=1490;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912739; l=2974;
  i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=2n6xXeVhU67GKwWE5tFTn5ym/HP5v72x0+V5POAUCQ0=;
- b=lrNAPeJh2ok2UN2lelBhaWY3moJgn4eF4DCyZBVdTZAwO/NkIAdrk53CQs0v2aXAhuBzOADbR
- i/TXaKrgkEgD0pt85HfZDclbZlCIs7BuaQRW5UYGufkbeqa/bNb82Lm
+ bh=bC3O5ZXlwN/Xl4o7PslmNYS7VYzNhiwFpVuSRi2DAqU=;
+ b=r2DKVuz7ELsVyTfkj4U2cKW4bPaZ5SN8E1nzOhq83DX3dBuCW2for8iLSBycoElDpBtQxzM27
+ wj7CqiiC1s5BMK2eU2olcmvwh+mtr+IV6RnTSOzErJQ3HgOQ+wVhd0k
 X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
  pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-GUID: -ZF3SGdVB2jjn9R7QkZSYZc324lx5G_4
-X-Proofpoint-ORIG-GUID: -ZF3SGdVB2jjn9R7QkZSYZc324lx5G_4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX6kmeUn4a2Fca
- 7h3YsbqthQrSTgeWgFOfWPAGIQb7/IcI9QwExy0X3/fgi/+etmL7zSAIzPrJAE+lCa+MFwcHQyz
- +aFztzUcjxEaIvwhKV5MComzVB6/wJnLQF+G30E4MYo3d+h3im5F73H0REDjHtJDTaID+qPrHeJ
- 3qZY4rYmmFhXCN7aAK7EsQcQsU8EjdSnpkhSSDuFktXkouD34W94yjxxmfZsaOi44TQYBJBp4sI
- xXIYx4TAW8VP7QS4N9QttFy8qorVS3O+yxAPfk9tNj2HsOeo6BNS4ywhN+I7g1a/7VIKjs0Njy4
- VXBUPMOwNuoh10PfIXXsCI6oHW4RhIYgZmGkpWNAj3X9lXhPmFhQiD+Zesgzwi6Dh9yOEnZftf0
- YzxatiYlxvGhsH0tMU0ApFoZHFMi1Mb6FnK/5Ms/LFDuu/jLZtADX/WDYNe53qd01kFaZTKKiwV
- t+4lYYF0v6TJrr65JqQ==
-X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1ab667 cx=c_pps
+X-Proofpoint-GUID: UdqlZYPyvdDRi5HKR0_Z7_-VuG1pZn2O
+X-Proofpoint-ORIG-GUID: UdqlZYPyvdDRi5HKR0_Z7_-VuG1pZn2O
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX03gtsvP5rXcD
+ CemAGRiGddqUcw7Tu2o2BYhNiSq0PrnR7K8Bm4vgha+FrnUbN6/9bZpM+fvnYIBB3GZPxtinvPJ
+ mYU0UClE+FxKB5wt1LJXzMv+TB2JCQ4Y+aYloP5iycOnkJN33/eKYzfGA5tfjup+yqJ8VVkSpkw
+ c4eyUvjlTZwO8/xhh+ZtFABp6ZFxveCsIXR+vepfZJSwayMX966u8KjLn8bJq9SJSx+Yfjachmb
+ NeIy6e/xugl1dWTKaiLXqmrVk5pZipqtOLF8pAJBz9LPNFKRhIk2EECHXpbZbyZaiY7mKqdhwQy
+ CSbO+hZb/zSTFIKTKNc9PJpPMYORqX/yFHWm9JR/fRB7K07Raqe0B0DCYRerACJ884onUWkpCPG
+ VqFXz0VwupyiCYQ/MOX8zXM0LpDuMKwPk7kfQ0cX/zsU1kpUpOLa6aiIixIUzoB9KJXDG4NkzsX
+ XvLQ880hE4ybsh6AmKA==
+X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1ab665 cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=IP9JAmHCEJnWvg-4tKgA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX0bJ18BElnSgf
- X+olF9fwZCnHtNVxoU+woVXF1dhIWC5BEzwa+q5+Hki6s4lAClak03ib4lc5qUIlbe8QgwqLqRZ
- aJbvjENzDmgeu0dUYOqnPBoCmE0og+Y=
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=bY6A6RxI0ycB90LytJAA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX7XBu/r3IYoa5
+ HxlnMwoD0g00plXHMv2raQyEg7ePnmbtsvfjvISfElf0nWKiIdVFHiiZAMUaL87oCRjiY8JP86o
+ ucNCFD2lc+BziDsXI5tTjPstgVGfiQI=
 
-From: Matt Coster <matt.coster@imgtec.com>
+- Clean up and refactor the PowerVR firmware-loading path.
+- Remove duplications in segment-loading logic and removes the firmware 
+  blob after processing.
+- Save firmware metadata at runtime in a kernel-internal format.
+- Fix the sizes of firmware header fields.
+- Remove duplicate GPU-address helper function.
+- Implement a direct lookup when configureing the segment MMU.
 
-This is just a duplicate of pvr_fw_obj_get_gpu_addr(); use that instead.
-
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
 Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+Changes in v6:
+- Rebase on a more recent drm-misc-next.
+- Link to v5: https://patch.msgid.link/20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 41f5e9ddc7f0..7b29c2f4257e 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -356,14 +356,6 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- 	*boot_conf_ptr = boot_conf;
- }
- 
--static u64 get_fw_obj_gpu_addr(struct pvr_fw_object *fw_obj)
--{
--	struct pvr_device *pvr_dev = to_pvr_device(gem_from_pvr_gem(fw_obj->gem)->dev);
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--
--	return fw_obj->fw_addr_offset + fw_dev->fw_heap_info.gpu_addr;
--}
--
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
-@@ -383,7 +375,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- 		 */
- 		if (layout_entries[i].type == FW_DATA) {
- 			u32 seg_id = PVR_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = get_fw_obj_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
- 
- 			seg_out_addr += layout_entries[i].alloc_offset;
- 			seg_out_addr |= seg_out_addr_top;
+Changes in v5:
+- Use an already existing function to decode firmware bvnc instead of PVR_GPU_ID_ macros.
+- Fix stray closing parenthesis in some pvr_fw_info.c drm_err() messages.
+- Make pvr_fw_segment_descs static and move the struct pvr_fw_segment_desc definition in the .c file.
 
--- 
-2.43.0
+- Link to v4: https://patch.msgid.link/20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com
+
+Changes in v4:
+- Remove ID field from pvr_fw_segment until it's actually needed.
+- Restore the original order of the function calls in pvr_remove().
+- Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
+
+Changes in v3:
+- Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
+- Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
+
+Changes in v2:
+- Added small updates to target some Sashiko remarks.
+- Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
+
+---
+Alessio Belle (1):
+      drm/imagination: Avoid loop in configure_seg_mmu()
+
+Alexandru Dadu (2):
+      drm/imagination: Fix size of FW header members
+      drm/imagination: Save metadata from firmware
+
+Matt Coster (3):
+      drm/imagination: Remove get_fw_obj_gpu_addr()
+      drm/imagination: Release firmware after init
+      drm/imagination: Generalize FW segment loading
+
+ drivers/gpu/drm/imagination/Makefile       |   1 +
+ drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
+ drivers/gpu/drm/imagination/pvr_device.h   |  15 -
+ drivers/gpu/drm/imagination/pvr_fw.c       | 542 +++++++++--------------------
+ drivers/gpu/drm/imagination/pvr_fw.h       | 184 ++++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 349 +++++++++++++++++++
+ drivers/gpu/drm/imagination/pvr_fw_info.h  |  16 +-
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 117 +++----
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  50 +--
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  44 ++-
+ drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
+ 11 files changed, 767 insertions(+), 632 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
