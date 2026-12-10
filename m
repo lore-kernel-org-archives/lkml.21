@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796872014;
-	b=mPy06xVra2gasSJtuCbrFx/tssNDTK1mWFLF3szoPilzGyfc9RDfrY42yzGCmyNAml1L
-	 cxj2SKB6sQmMImxcIeTv3NR75UnEEx3oy36lv2Zp4E/e8VdFqOGCeF6U5/2YPBnM8YuiD
-	 LwcYyXOUzTrpHCJIL25HNmfc8vC5zcX80DRWjbKP2K64RaXbTqyl5QOxIOK5w8lWehzFk
-	 izQyxr3bVP0rCMlSBDZs6S2fq+Deh9+jzu8GvU+8V1dbeytxEyAzQb5/8xqRsBV2poML+
-	 2Ezs4jf9l1c2TpzFhzUU2h/NVGQ84mTz6G8SJbJjjjiB4yQfU/Vzm8qcp9I4tcXzNeQ==
+	t=1796872013;
+	b=i+Cn4A/HTb3YkdiYlT5h+Q2vGUxHiVAsnlf2wC2ZHSRigKtg4GUpA7k2skpvJKze1QHW
+	 p1aEXspLF+F4n0BNhGgGTvZaxYCLLYw3YjiukQfKZIq5zlDSUDD78B7ZbQ0du376a6aKv
+	 6gf4ZqFAPO52omrQhn4YbfVH9EXvmen/kI74LwR5MHVTCAeig53hKx5PcVAn7Pp5jecvB
+	 dvlTfqLDJzPfq67rDihYVyGMAntLYnkxQKc5wHf6U4iz/61xuO796OQ1k44k0724QlPPr
+	 1gauz7tVQJfgx4q0tjN/3V/m0HxL7wCoascjPlGK0pS3WizlNmWPSPVnYuer01PrUDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872013;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	b=fnk9DKzV2s9ZKV8Ry6c6Z3M3mzmHGLs4TqN30QNIrDPQfHAvYeBmR/5gXBEi2Td9WYmP
-	 oY/vICau8YaRKsWffqI5WSB9mGvzoP+WMtg5O4dcMq3KjuL0/hoLZ6+2/xO0+7TL3U5t0
-	 5W2g4WLqfm6+F9mIGY7sO9wpmF673liC8PpPk41WZpYjZb95pxeCcYPk226pZRzDkbOvn
-	 97EcbLZeAgNSwLCzARNK4fzvZpZ2+p5Q249bHS8xMiEDqiq97TSCFgulWXMxWiqzs1aN9
-	 iw1sBEV+O/rx0eyRRHCqw0cFDI9HAVgD4jNrJ96OXamHU3GOFvq0j3Cf2y2uxkWv/Dg==
+	bh=3+wG5kFTa2g0Pj1RpOBAjaE5PCFCRs6HDVXskdYNnwQ=;
+	b=es2OpHIORytVKBbM+CmddacVNXlziZXOXENKUL/PhjaNKoV6fYirI4pO+tRidNc3Hg+F
+	 cChXibtXmN61kSzVioZL+5Yj63/tEaeGb6bgsaCjyrc5LbSPKBduNuKigK2Ft08P2geQZ
+	 VSxEZSS/UyJKZJOErOEG0t/EC8QB4gdUTuKFe9IzFNvdPuwrK6ImDUgg1E482JHV7MQF3
+	 WMoemkgDOJkbQ08JZOYol92W+oueVqRVfIqZpPfGCrbgGl2mBBe+b5/4TB/QxEcltidDH
+	 o+V5mJjXL8LDSJXKRYixfKuS3yNnTvMSgXce117Ukf5BpC1qguJ6uNTBy0+En2g3w8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSY8UFJk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPeS+b4T;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB4D606A331;
-	Thu, 10 Dec 2026 03:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D037606A33A;
+	Thu, 10 Dec 2026 03:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSY8UFJk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPeS+b4T
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796872014;
-	b=BEQTTm3STAqnPS//XpP+/+rAMrP7Fonws3ywKDbnkU2UKz1/wreLcxYUDAF9XWxf9lMb
-	 pCl4mt9E2rJCFr2Ey2cW2ez2Oo5OAjt+EC0qNy+/QxUDZsS+y5Ef17UFU+0w7LfIsPeoh
-	 dLKjfs/xGiMjHxT9vyCLdr1v+sow9BN40X3JgTrmHp2udLvTTc2sYRqYZzqz4g60yaDXd
-	 AXEiF9xnhSuScdzpMBlj8mPjmVw7losx5vCMjaxJ1vtk818bUoF3ytjSqPtb78+gX7ZtF
-	 6MOiC8GQOGzM7YCI/eK8oQpRELToZ4/LISf4VjWy/OYwlerwhnH4krDeDqlmEo35IVw==
+	t=1796872012;
+	b=e748awDWYhh6A1cwSmZ2FnjjGVLaVMKSvnSleY2EBDWgRmVeVkwWnO23/LqT/JFGOdC0
+	 f0xBAqWY04jsy6RBHnmTac1CbMSSn+f8zXstXBuqdIHPGm895RpCbVbmnAepwZh91h6hX
+	 O4yGhs0Qkc6o/I5Pne30IaqSYsIxvqvWx5z/nPzqWaKMRl3Rn/OzfCZHi2iMTWmylQTkD
+	 cTxXA830bZJ7m3ONBxQ9j/BIxSd8G7ScL0iQpRMLfyYCVEhD00/gAHnY0NsMp+Hfg0f4M
+	 p03akk+YNHbRuPjE8eu6afJbGSocJTZR+1NIDnflI1DvcQUWVRr4YHy35azBVBTOWEw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796872014;
+	c=relaxed/relaxed; t=1796872012;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	b=CB5z947gN6Hid/AIXiasxwCKI4+1TobIJNx8Je65qn55/cq30utH7JLMOZEEQV9tdLeC
-	 QAU57gwYpF1HmeN6g6BbeCOkGpku6LZnjm/3dXcxGLXoT6ZkKjwmcij+hNkLHz/sopisV
-	 B6IG4Muci3Ru0Is43uUMTSFbNR1GQA6HQQh5sQJAGiDoBd/ISat9TtY7vziG55vtJRVfn
-	 wT/01lpMMtw1g3TunA0lS5Juwo9O2mBCkxQZb3nF0wDXQsXYNWgCxRLfkqWwMhXTEeZom
-	 ur+empRcfrBvXPmnTKrsk+51dANxI3tZ4yNxfJkBgN1CReNharuoLyTHowyY9sAcKAA==
+	bh=3+wG5kFTa2g0Pj1RpOBAjaE5PCFCRs6HDVXskdYNnwQ=;
+	b=XeGZoT8Yw1CdDNXq1DwoRCfKNGR+WMxCVfBwUBrGjXUDbOGZsc4ao9ffy8d5yLjEE6Y9
+	 qRo1lzDVvJPjfHF9MG3oWjik4k0WUWDIoLDAlaGcu+wK88VN5lzhq2kjFmrNvCWYe3EF/
+	 xzGdPzp44b4sQrpHjJFDUx0d/7mHdiMyt359dtVWdW8kjgeCaMQoTqzsyg+9CUg1hqs7R
+	 4cJeXOqFk1Z/EjXXjijKUZhfgIvTx/uWcYefZ5wi9UQir75wbnVNGYrHaW4qg4SJDtOaE
+	 TX3T9bak9v3Ef35/y7ioL1yo81wM/CNvFcGztEROZRqMjzUIDyVkICIl5TgR97s4QoQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E183D1F00A11;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C2511F00A06;
 	Thu, 10 Dec 2026 03:06:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872014;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
+	s=k20260515; t=1796872012;
+	bh=3+wG5kFTa2g0Pj1RpOBAjaE5PCFCRs6HDVXskdYNnwQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RSY8UFJkQ5sPprnzMFZuZJ+GX/oFBAO+O8aHTSZ6VnUIaXq85MZwZxHF4wVGYGbZf
-	 mADJaOoINFSsc49HfZicg2jqBtJNCjdSkRhPQmeE8aHV8BpjpHd36pqVIqteY0DW5L
-	 mVla87AZCFHMgVV2gIpEaIsSaD2sdPntvxVq1STSYM3bOcUw7tAIfCoAq6MzoIXKOS
-	 b8i1Tsf6zywmTCfVStRTqciHwv3euAVgoRm4gz2B4FsXywLXJDF6D/5zK2DnWsOOi7
-	 xXu4lTbnf6IJiOpH6jKCRHlYJCEihfbZ84csjdUh80/8qMwfXuoIyhkc2f4U5pXw7T
-	 ChKXSolxTYtqQ==
+	b=YPeS+b4T5n3kvixXohWFLGMpnwGHwsjEVPYbj1XneNZTIkYcnjNv5ekELx7zdNIqA
+	 xDlKvffhGKEX273p0YGnUZqcSVIqfGWq+XXGtlgFxIKOS6E22BMZtE0pe/hCG6IyYR
+	 uYnY/r6BJFuoAlP94N1YXwKyri1dWCR5vEtGnCPzbLAJzD9DELNARSF9LCGnTMLpXV
+	 Hzf7TyEQS2j2wqjgDX2vCGSQvaXfIsLWqfsMWYi6hyQ7DaOu+30ZzN8tEll/cIM8zh
+	 e/4fWWMrdDujoB6xPCGxQl5aDI4x/8ipZhsrPNWac3PUasYanRp2YXt87s5Mc5f9CJ
+	 SkNu+895wvSWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CE2C51D54;
-	Thu, 10 Dec 2026 03:06:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DC5C451D49;
+	Thu, 10 Dec 2026 03:06:51 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 10 Dec 2026 04:03:31 +0100
-Subject: [PATCH v3 5/5] libceph: advertise SERVER_REEF
+Date: Thu, 10 Dec 2026 04:03:28 +0100
+Subject: [PATCH v3 2/5] libceph: don't leave the OSD arrays half resized on
+ -ENOMEM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-libceph-upmap-primary-v3-5-8d0bedf164bf@clyso.com>
+Message-Id: <20261210-b4-libceph-upmap-primary-v3-2-8d0bedf164bf@clyso.com>
 References: <20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com>
 In-Reply-To: <20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -91,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796872009; l=3156;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796872009; l=2797;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=UlSPXT5LKbM68fvpA3AoOqo5WRMIpeEmI8oGxpSoJEs=;
- b=3ZqP40iScM2651gf/+Lqw8lGId0aLrN5oUdlaLnpIwN9NgOsIVFdpIERpIUBAlaNLEyvhN7Oa
- WVG3G3t0Ql+B3UWJPneN/UhGXZsI+8AnUqVwo/76PEJ6c/yeSOK5Y1D
+ bh=WRmaEyjivb47KTO+LCaNLDUMoial2MhUdTFYQ+JGY1M=;
+ b=547Nk2UwWvUNfInhHkzZd7D6QlsJk1iyeBcg1oVPCFIsUqsqeWpfhq8FXhSgfCba9C54ZrP7C
+ PMqcZuLQUJxDBaO4WOBdMb/jKmkn9qYhnkWxyCQl1zs/uvhhlta5MDi
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -106,68 +107,83 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-Once the OSDMap holds a pg_upmap_primary entry, the monitors require
-the SERVER_REEF feature from every client, and "ceph osd
-set-require-min-compat-client reef", which pg-upmap-primary needs
-first, is refused while clients without it are connected.  So a
-cluster with kernel clients cannot use the read balancer, and a kernel
-client cannot connect to a cluster that already uses it.
+osdmap_set_max_osd() replaces osd_state, osd_weight and osd_addr with
+arrays of the new size before it allocates the new
+osd_primary_affinity.  If that allocation fails, it returns -ENOMEM
+with max_osd unchanged, so after a decrease of max_osd the three
+arrays are smaller than max_osd says, while the affinity array keeps
+the old size.  Everything that checks an OSD id against max_osd then
+reads and writes past the end of them, starting with
+ceph_pg_to_up_acting_osds() for every request, and the map is left
+like that until it is replaced.
 
-SERVER_REEF reuses bit 31, whose first incarnation MON_SINGLE_PAXOS is
-retired.  Towards clients it only selects the OSDMap encodings that
-carry pg_upmap_primary, which libceph decodes now, so advertise it.
+Allocate all four arrays before changing the map, so that a failure
+leaves it as it was.
 
-Tested on a 3-OSD tentacle cluster with the read balancer
-(osdmaptool --read) applied to its pools.  Without this series the
-monitors drop the session ("missing required protocol features",
-0x80000000), so neither a CephFS mount nor an rbd map succeeds.  With
-it, both work; after the full map at mount time and after a burst of
-22 incrementals the kernel's pg_upmap_primary list matches the
-cluster's, all reads and writes of a PG go to the chosen primary, and
-no OSD logs a misdirected op.
+Tested by failing the affinity allocation in a "ceph osd setmaxosd 5"
+incremental on a map with max_osd 10 and a primary affinity set:
+before, osd_state was left with 5 entries while max_osd stayed 10;
+after, all arrays keep their 10 entries until the full map replaces
+the map.
 
-krbd fio on a 128-PG pool whose primaries were split 40/48/40, and
-43/43/42 after the read balancer added 5 entries (O_DIRECT, 30 s,
-median of 3 runs, MiB/s with p99 latency):
-
-  +-----------------------------+------------------+------------------+
-  |                             | primary reads    | read balancer    |
-  +-----------------------------+------------------+------------------+
-  | 4M seq read, 4 x qd16       | 4713 (163 ms)    | 4995 (128 ms)    |
-  | 4K random read, 4 x qd32    |  586 (1.93 ms)   |  594 (1.73 ms)   |
-  +-----------------------------+------------------+------------------+
-
-4K random writes do not change beyond the run-to-run spread.  The gain
-follows how uneven the primaries were: the busiest OSD went from 37.5%
-to 33.6% of the primaries here.
-
+Fixes: 2cfa34f2d67a ("libceph: primary_affinity infrastructure")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- include/linux/ceph/ceph_features.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/ceph/osdmap.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
-index 1e4dce93a8a1..9202749a820d 100644
---- a/include/linux/ceph/ceph_features.h
-+++ b/include/linux/ceph/ceph_features.h
-@@ -118,7 +118,8 @@ DEFINE_CEPH_FEATURE_RETIRED(28, 1, OSD_HBMSGS, HAMMER, JEWEL)
- DEFINE_CEPH_FEATURE(28, 2, SERVER_MIMIC)
- DEFINE_CEPH_FEATURE(29, 1, MDSENC)
- DEFINE_CEPH_FEATURE(30, 1, OSDHASHPSPOOL)
--DEFINE_CEPH_FEATURE(31, 1, MON_SINGLE_PAXOS)  // deprecate me
-+DEFINE_CEPH_FEATURE_RETIRED(31, 1, MON_SINGLE_PAXOS, NAUTILUS, PACIFIC)
-+DEFINE_CEPH_FEATURE(31, 3, SERVER_REEF)
- DEFINE_CEPH_FEATURE_RETIRED(32, 1, OSD_SNAPMAPPER, JEWEL, LUMINOUS)
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index 0d418af9c5f6..32826282d87f 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -1217,6 +1217,7 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
+ 	u32 *state;
+ 	u32 *weight;
+ 	struct ceph_entity_addr *addr;
++	u32 *affinity = NULL;
+ 	u32 to_copy;
+ 	int i;
  
- DEFINE_CEPH_FEATURE_RETIRED(33, 1, MON_SCRUB, JEWEL, LUMINOUS)
-@@ -210,6 +211,7 @@ DEFINE_CEPH_FEATURE_DEPRECATED(63, 1, RESERVED_BROKEN, LUMINOUS) // client-facin
- 	 CEPH_FEATURE_CRUSH_TUNABLES2 |		\
- 	 CEPH_FEATURE_REPLY_CREATE_INODE |	\
- 	 CEPH_FEATURE_SERVER_MIMIC |		\
-+	 CEPH_FEATURE_SERVER_REEF |		\
- 	 CEPH_FEATURE_MDSENC |			\
- 	 CEPH_FEATURE_OSDHASHPSPOOL |		\
- 	 CEPH_FEATURE_OSD_CACHEPOOL |		\
+@@ -1224,13 +1225,22 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
+ 	if (max == map->max_osd)
+ 		return 0;
+ 
++	/*
++	 * Allocate everything first: the arrays must not be left with
++	 * different sizes, nor smaller than max_osd.
++	 */
+ 	state = kvmalloc(array_size(max, sizeof(*state)), GFP_NOFS);
+ 	weight = kvmalloc(array_size(max, sizeof(*weight)), GFP_NOFS);
+ 	addr = kvmalloc(array_size(max, sizeof(*addr)), GFP_NOFS);
+-	if (!state || !weight || !addr) {
++	if (map->osd_primary_affinity)
++		affinity = kvmalloc(array_size(max, sizeof(*affinity)),
++				    GFP_NOFS);
++	if (!state || !weight || !addr ||
++	    (map->osd_primary_affinity && !affinity)) {
+ 		kvfree(state);
+ 		kvfree(weight);
+ 		kvfree(addr);
++		kvfree(affinity);
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -1253,14 +1263,7 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
+ 		memset(map->osd_addr + i, 0, sizeof(*map->osd_addr));
+ 	}
+ 
+-	if (map->osd_primary_affinity) {
+-		u32 *affinity;
+-
+-		affinity = kvmalloc(array_size(max, sizeof(*affinity)),
+-					 GFP_NOFS);
+-		if (!affinity)
+-			return -ENOMEM;
+-
++	if (affinity) {
+ 		memcpy(affinity, map->osd_primary_affinity,
+ 		       to_copy * sizeof(*affinity));
+ 		kvfree(map->osd_primary_affinity);
 
 -- 
 2.53.0
