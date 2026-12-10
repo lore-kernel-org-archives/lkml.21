@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903360;
-	b=X3kzBTFXqKABVmsWaIk0U+y7CTT2xE+Y0K5MI9V/UrONXDH0WG9K3gpDGCjQy80i+EtI
-	 /A8/5fb6coeSXDPzQi730d1wezIs31leXYdZTawhWU78FqNx8XgWyeGApoigdJp/6Vq/b
-	 hHUzpnvyuF6/xz0HZSAF+qU45IDuoAsMiR2WfAEKPVChKa0XaczhT1EUJG1Wv/GVAwTs9
-	 gg3RW3QOXTQWGjIBetBW8XyAC4+cyVym/TaibSS8Lo8Z5/Gi5oeRGkSpQ2Dk3kqRyZnfR
-	 9psRLQeyLRb31WCCFl+apSBpKHv+/0Taydvqun66nV1a/JwKPVI/8ixJT8z7J/WCBYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903360;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796903403;
+	b=AcALejZg+ITHMjwVUiHas7CY17l2QRlIzeKw+nnXWRyoXTvxRJM4JL5Ca/DbSG05SNjY
+	 WbqeOBylnkOcr9MTsoSVmdhusL6uX/07AuuxTF/RRZ9Dyby1KbC2LI5HOo0TFQ3dUGcHe
+	 sEh8A/fqeCKCBfJ5VGM12n5sABq4vwOXp37B3Q1qIqSATI3ppDp/tue/7eR+w96kjj9pV
+	 I72w4km2StZCZTXcssEU+edXp8DceH0B+ohSkpIMDVKdPM99FiDHFpCCPVwhaZug+TWqX
+	 4572P8obsE7DJg5tQA9U7h5ANS28QPPbsI/1KxZhm1cqrCv7q8f+6J7GhG+L6Xdzlrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1whN8ZRbW3v5ODOoQofuNl1VrZ6t2N2q52iXVg17Zg8=;
-	b=nZHxkaazPFK6K//5GnR5xZMiCvkegzAbEUOCUGSFGM8WDnPzxPRr0AwpHMrqoaAEFdgR
-	 /pRNnjPVE+Nntr8jOg2y34CDavKEMRe8Zzp/x9wXhrIpIbJJF9OQpvEBXuNoxZ7fa1pPa
-	 sXaJzWD1ZUgq+mBFSSyEXwVeDsOTKasUuBK+kM1nIIe+f8JwkYBpLAA5iCFQiup0mwvnI
-	 3dT6aT4UtRMmeOvD4p1gCAcZMr/psJ38gGFJsiGpCJ+C9kG1288FNRPD0pzdtjyxw+Xly
-	 XTrOmFTMPOqf8y/eKc5WTFRo1HMojm1uxUZNuT9tTX0/iFYzNUt7nQzCgnRPAnAKd1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HlXLjOT2;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+	b=QH4mgA0E7eg5wveks3lyA40l6FZn/NADyyytJwz9BQ7JDbp9HwGJzrJ0dU9FLVJp72Iw
+	 if0cJJ6828OuKqb75ebhdqUsYi0IGi30+0Fz/ByQ+iPPPi2hsXuGJzfXqnKH36Rg0Kp3V
+	 K8TGFbzKA+llPTDy6shWxQi8U85F5wmVBLzh5WJYdNaG/0IhXqsXPlH4bbaxHLerNm51I
+	 utSdHXhAUIcJ3s/IUTlPjSeL/wu3Jm5H+9iZ+R7OVpAHZr6zADbfOKOv/adnGH1Yv8B1y
+	 Onzn6IvvrgHV+QCdM8Ubw+Yt7/0zDdhYtLrKlb3EU/khxDV7qyTUHF94+HPlYXCt6jw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=scylladb.com;
+	spf=pass smtp.mailfrom=scylladb.com;
+	dkim=pass header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=pDCKpWi6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.52
+Received: from mail-vs1-f52.google.com (mail-vs1-f52.google.com [209.85.217.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A3E606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A3E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73213606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73213606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=scylladb.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HlXLjOT2
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cded3aee68bso501073a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:49:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=pDCKpWi6
+Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7db1113ab5eso328279137.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:50:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796903402; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K5hIPDmxn4Ob5JqVrSCSkK8+l4idgzsA0ocFfTRlDHDyAZnUf86pp/UDyblz9GyjOi
+         xp8x/8oVTf8kT0PD/JCFvE3LVQOR2IegqHVgrxXaFrs1qDx1OEpfC9qZO2ZfmQ6ofiHC
+         OQgLU3lBnhZJWkD6TN/qOOMY3I7GshslaHrS4+w8D8RjvomqyfWd4wBLwiglnGGrKH7K
+         kOk4JBPzL99MDKB6uiIU9qaMIy3FtvMf9LvBXhboBnynMTptxz0k4AmkV+fYt6VhnbQc
+         ZY69EiSJRZU/yrLuQLSYoZv7LfbjddbuJ37qb3u16+D8EamRwIS2Ox3V7GIyvLnczIC1
+         d7UQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+        fh=SAtrARrRTOpf1qGMBIh4Dfxiz+Xf59I0JSEAku3+0Jg=;
+        b=cyJZBi9wvLeJcr+VC9+8mLhVjsxM60D/w69dW1ZHjK4I6vWyjTvrGYznj8xZ+599XB
+         53e3LMltzJX9wa4xWq9ub0EXYTZpbv1/fDhz+XHiwm6eKpityrIeJ3yz2GXBEWXOLWmp
+         nrFOp4xQFV5SiMhbtYO2HX0+QN7kq8qFWsH31f0ukeMiZrp2RHiPTWyxjKOSY6Jl8r1W
+         eRlCIdLcbcNi183RDQXG++VM82TwWr3W06l0oT7mOWdVw9qqO+X3xQNdRqYod9zWdb2X
+         SxSURE8GiatrynAE8V9CkrqeiMDVWipPk1t3hmXVNxwgirjmbNeUEsG+X3eNEq2sBXpO
+         d/HA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796903360; x=1797508160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1whN8ZRbW3v5ODOoQofuNl1VrZ6t2N2q52iXVg17Zg8=;
-        b=HlXLjOT2gXjo6G0aPyQ0E41WTxXQbHvngoMjjUMOVm8R8QbFS16VBekB62w6rO1W59
-         O4TvB5ECRJmNvnywmnfCCNCnh2V9NPxs61CWn28gDtf1m7zcy1ZmwNUZ3f2KGGgPP3I1
-         1uQz5ixP+dsJuVK+wSWSV2IaL65RatIdVEJr/inveo+CDFpe74TjPcHeNmz1J2hSFmNZ
-         B3yyui1t4joydqvSpYBDC2NcDNpTcbfR7T5trjATRK1Nzg+ZLfJ80VwVj0H+xwRsVlQZ
-         lchLrNn8PnfGFbbd9da2G7GehVSwjoKWG8r3J6deZUNaf8Cwkww8kUIkmSvyn56mH264
-         K+ZA==
+        d=scylladb.com; s=google; t=1796903402; x=1797508202; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+        b=pDCKpWi6LIUAVXOjnHL5lIikbQs7ajrbcTAOfa4GmzH5ED3vRto/8Gctq2aavMH4Nm
+         9UI6z1mdOMNjeopP++4bwcofnoq4+ORnsDcRliPwpan2F+hHU0F5rv4dLVqGEfH8FIaw
+         ni6NkvuuOCGAU1Tywb/o61tb5DvGyKLfR+LGp+3fEjc5jxOLMOcrFbzDYPuKR8u7sfmL
+         KkgbpIzxATsKH9qTRUAJ3GJeXH8+Wv/BWC987lFzvyPOydXqxLWN/t3h7i9dsH0GHH06
+         YYLOkuf+40/deh/WdSX8x0EHqgNMw/RRlWdVskojCyTNtaoPPGxX2RHOGmcuTp9/YnO3
+         NCiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796903360; x=1797508160;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1whN8ZRbW3v5ODOoQofuNl1VrZ6t2N2q52iXVg17Zg8=;
-        b=SiJ/OLH93Uyu+tjRi9oVqU8H7WhUkrqWhgZfCewV45AHxiyPE9T4S9WZyDd+W9BKZd
-         4uliXFhuEBNuaVT3o+1nhD6F4AddRqRk1OpGmvd9AP1n/0gdkVpu7qmwUXiSM8jrSobt
-         Z8gQGtfHgwGteakGgh/OBMck+Cuv0ejYck19IzeUI3vfCfEr2NxArFGHPEV4bFr/VLcS
-         tl7c4x9BdKeVKbiY5XrBjlfd18VDDPV3ik91KePXpi+JqvXn238fLwRo80Nh96ebQa3w
-         uYNJWKBg2mfqdBtm1TZ9GBijvHgC3umdPm5P5C4DeRFJoezPQsg50ls5RRl2e5eL69zL
-         Iv1w==
-X-Forwarded-Encrypted: i=1; AL+hErG6Ai/84T7AiFCYGy5/jcKr+Ks4vPvVOpjHT+3XEl22+KcwUs9ZsJM2eUKpttTxiOtk9m2iFd1qw1DPT84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9a+yNbS6e4wBNGlFblomSRQvuEFVD2KrRKcbARHmf6s8A6BWq
-	/K306D7EsVVqt+fkOm9J+exsmyQ0Cn2leacuwWkLzgF3bZsff3xjEBNC
-X-Gm-Gg: AZFdTZcsojtpF8+xMp1bJd63fud8BA6KMVD9/1JZn3F3BjZB1kw9INipzaWB0kENBMP
-	BLBzfksw+v5VmixiHpYrPZdVn0RFzW4elQIFOzUdXMKtgaouvrp+8tbESc1yOS1aRCBJXIonY6i
-	gI9mhbWOHlaq125IXpQMzWh4dKUIaqijVpwuJMNTProbwvedn+lYsXNkFVHrHsN/pT3ILwtWwct
-	iwE7or2srAEPTjW0ICe3jFsVk6yblNUAmQxdB+0QnYFD+v6M4jq0kBs94r1FDmEM99Xl02iDy19
-	FGWheXCSANMtuUVLkxC33WCPBIrBuombjcOHc9X4qKDrK0gSkNae4gGR9Z0IsnaoFhLJJ27WLHC
-	RUjtdb/2Ha+ypcEzMYkmhzNUfIHSMJ2bDAjIEvTeShaUHfo/SUo88RblDliNWE48ChHw7t4zPwS
-	9YIcPbm88vLNIFe7P+tkwBlsiShviFesaGDSgRJe7f17lVufsXHNUhn8FSBwC5+Z8hd/znjO+Q+
-	oTP4x+l+hh0QrbojeZKOvwQ6X7CKoWqcKAF+tl5SIZ6RZoc4v0o3TIfMj/w5CoRJX4GsKBPRrzj
-	1xCN6GNORrIyQqbAZyp0vgfhXYp5QyLX3m56IfV5+bGrkMoPW5w85XHS9EicXj2tjJL86ZxcaWT
-	vlCjd6SNFx+1p0YsprBNslcq8T0o/Cvi1xdiIuHcIa/nYseCLi25HSTU0ZJWtQp/fSQ==
-X-Received: by 2002:a17:90a:e188:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b89cf87d0emr1446997a91.17.1796903359746;
-        Thu, 10 Dec 2026 03:49:19 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58eesm38249895ad.34.2026.12.10.03.49.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:49:19 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Syed Saba Kareem <syed.sabakareem@amd.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	wangdicheng <wangdicheng@kylinos.cn>,
-	Chris Bainbridge <chris.bainbridge@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v5 10/10] ASoC: amd: yc: Simplify component registration
-Date: Thu, 10 Dec 2026 18:48:05 +0700
-Message-ID: <20261210114805.355101-11-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210114805.355101-1-phucduc.bui@gmail.com>
-References: <20261210114805.355101-1-phucduc.bui@gmail.com>
+        d=1e100.net; s=20260707; t=1796903402; x=1797508202;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+        b=rmUExFnLjuNqwmdLZxhR9xEpCfdHH4JrSBAApBsyyEIq8PYhK8F5v6KDxmVuWDUbQd
+         p2Gvh51NCuMGx4oA9WeRiZ+k8zQNN+LdjRC50tM5JP3OGPn2J6X3RismEAkem7V4mVWP
+         w/ZxgGlNNnCrYK2BZADapHOHZB6ZFGLUa50Y0akF8fWdESO/P4tTTguebhE49IT76Go+
+         8epAi090VzMjUSyrXFYmoABfnX/6LYKPmFpVy2AgayiQqmVOpHTuwCIppEc+8vjKTzvJ
+         uSLsNidUoyamqajjeDEZWQ9U6hYINWq6MjsV56wLvSL4E6eqOg311gw/C0yKDUZOXugj
+         tE/w==
+X-Forwarded-Encrypted: i=1; AL+hErFt2cu7lUeP2+pFL8Uj6ByCthK/DWgRGRjjkx8mKnsbETsanvlWotiw9yAxAT2Ra5EKdVGzFHFdrenqyRM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHA3vFRguJGkJOLi5aLIjzZa2LJRs+hFXhwK5usCtiXJRrDvVuz
+	spGQnjVe7NzWFL2PG0o+VxaJp8F8IxPowVFBYdJ59enGRaU3qFe6PsD4HcyZp+FYhuN1y0+6YWH
+	sOjymOi3FoHL+LdiipnbFvbB/pCK2NP0KNGK8myScCw==
+X-Gm-Gg: AZFdTZckh7MRjiJYsLWnfxU2ItERciq3B/J1uutoI/7LM/q8wFEmYXKwKoPGfOiJVhz
+	zhIDdj3WT3wb37us0sSF9Ms04eUiUh0F0x202dPHDg/itMkRpy//faM8lCLPkG3mrZaLCAq20JG
+	/1eRmZ7Qe/B1RQ2Tj5hYO9uUvbZcs1joOQQ6sfUlBwJXCBPs6uIGzfija7RgmH7tbSET8ksTeFK
+	+LjZz+GmZ0hLRp4IHMSiviEp5dQZGsb3KYcHi9yNv0StWlHrWoN6aiZFDbGDS5Aoc+WDI15bk3j
+	cnxkeTVvxtPclEpcH02AyqawRODfUK1mlvZMSMgjiwA/ydSF6izl9AlxWv6Xi01DBFjqk+gf3z5
+	pOT4l/h840ggCBsB67Nklh7puT4vkE/DV6J3SyFDLOWoCLBklmLu9QdXW1e10ocSM2QHv/ouIZi
+	ZYvr+GCIV+/A==
+X-Received: by 2002:a05:6102:32d2:b0:7db:2cf2:cf07 with SMTP id
+ ada2fe7eead31-7db4902c82amr3247063137.37.1796903402488; Thu, 10 Dec 2026
+ 03:50:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,43 +105,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com> <axqQpqETfz0db_qO@kernel.org>
+In-Reply-To: <axqQpqETfz0db_qO@kernel.org>
+From: Avi Kivity <avi@scylladb.com>
+Date: Thu, 10 Dec 2026 13:49:51 +0200
+X-Gm-Features: Aa3M54p3KWAdgkR2CjxDFp9rvkQ5NKV9iewijG3h6_mZkTNe9TB3fgXvq2_VbnI
+Message-ID: <CAF950WJk0_qx8NOVmMzcGeP9K8Rtnhw03JOg=fJqaa-G4_1Nyw@mail.gmail.com>
+Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
+To: Mike Rapoport <rppt@kernel.org>
+Cc: linux-mm@kvack.org, kexec@lists.infradead.org, 
+	Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+On Thu, Dec 10, 2026 at 1:44=E2=80=AFPM Mike Rapoport <rppt@kernel.org> wro=
+te:
+>
+> Hi Avi,
+>
+> On Thu, Dec 10, 2026 at 12:33:56PM +0200, Avi Kivity wrote:
+> > KHO requires a bunch of memory to be migrateable. This conflicts with
+> > applications that preallocate and mlock the majority of system memory;
+> > they may start, but any reserve they leave for the kernel will be
+> > shared with this reserved movable memory, and OOM will not be far away.
+> >
+> > Since distributions are moving to default KHO to enabled, add a way
+> > to back off without resorting to a lengthy system restart.
+>
+> They really shouldn't.
+> Which distros do that?
 
-Return the result of devm_snd_soc_register_component() directly
-instead of checking and converting the error to -ENODEV.
+Ubuntu 26.04.
 
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- sound/soc/amd/yc/acp6x-pdm-dma.c | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
-
-diff --git a/sound/soc/amd/yc/acp6x-pdm-dma.c b/sound/soc/amd/yc/acp6x-pdm-dma.c
-index 99977b44bc9e..057ac5b35894 100644
---- a/sound/soc/amd/yc/acp6x-pdm-dma.c
-+++ b/sound/soc/amd/yc/acp6x-pdm-dma.c
-@@ -390,16 +390,9 @@ static int acp6x_pdm_audio_probe(struct platform_device *pdev)
- 	if (status)
- 		return status;
- 
--	status = devm_snd_soc_register_component(&pdev->dev,
--						 &acp6x_pdm_component,
--						 &acp6x_pdm_dai_driver, 1);
--	if (status) {
--		dev_err(&pdev->dev, "Fail to register acp pdm dai\n");
--
--		return -ENODEV;
--	}
--
--	return 0;
-+	return devm_snd_soc_register_component(&pdev->dev,
-+					       &acp6x_pdm_component,
-+					       &acp6x_pdm_dai_driver, 1);
- }
- 
- static int acp6x_pdm_resume(struct device *dev)
--- 
-2.43.0
-
+>
+> > Best regards,
+> > --
+> > Avi Kivity <avi@scylladb.com>
+>
+> --
+> Sincerely yours,
+> Mike.
