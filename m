@@ -1,138 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796888071;
-	b=FLTnwwRqQyhphvwxZY6X3mPeixD6duB4nxy7l+Xev5ayOiU0a+gQMvYH46WsSutiipeg
-	 TmvCaVjZOApFFW7m6hc2qbQKvBt8yEWb0A5MP3mPt30jJcLQfbE4PAMFA9nGVMmjVUHcs
-	 Fwleg+tGN9OPLREZHFvV82joS7X07qFGzm50oZsE7Vwj1PVCF24PBZn5caRPKIftXjDcF
-	 YLrGxSMsPeu/tSEFhWlvMqwsdLDg3gZ90Vzyzij5+Bp7F+SDPZrkKl0R3hMFqNNKazy47
-	 FZAjZSLidAKoz/zP79fez5qL8jrRqM1XvZZBSFGvpeIYYWyPkz+BZCPCuWetIDeUZEA==
+	t=1796888131;
+	b=4mgFZbFGMMO5c4YT/lJ1XLo38XJMncJD79arkM52GKkZfJfgQxFKgzzBVnoq+WJIvSYR
+	 Z4hDtAOzkOnTD9JTUuZMFGpOjAg0bMgn48oe3ehPHjhEky10FAH4XL2PaOVr8ftnGBqWb
+	 A5en186lsw37ORCggG2nhDH6SGctHAT0nMVj++NdQT/z+YOUXVKe03/xaRDpKKLJSMYa0
+	 g/kAB4QzzBwY3/2U+yfssvRGktoLVcQVRugO4OoaETUKCxwDm5ta41RnI1jIFScgQAGXQ
+	 qBPzsCqP8oHr5YksRiUmtoI4FhHIkumXgHhagcpxWU/b9VuyMZG8ZlxRNHORLJqSzyg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888071;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VzeS5+sAKH1oTyMplG0VOJ4yoR89i+2gImcB3g/aqTU=;
-	b=xDGborysY34hTywDoLz7l2d70XELgYeemh1kPqzQQsHofqifMy3RaQW9VBPhax9X6hQL
-	 Go9SiBQFxqVlqCrJ2StrwD+oB5H09bm89/VyM5nrTdlqG3/GwQaX2UHmLHJ5ewFAWmTb5
-	 WNUTtEoU5Z0YnJF7j1a81juvAJzyVo8Skdohb5PKgfi+eQQocuWLC3phoRNMDA5Na73FK
-	 tpt267Rrxvx5wWDCUP3LkaGaTV274U7PF/Cr5/NPaAmZ7sLUGgO4g6kb/JuCiLMbx6LAM
-	 1/LeS0Xvzm5zxRyht/4EG7jRsYtR2TvUucUlVignANEaEsXjxLL1ewSOQvohAPqW3Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888131;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=67kd0cGBk/ZtjZvQiB1O1k4/TkXopi4owIvL7VR2/bM=;
+	b=iGe7Nf/bMuR6KTEGqVAkD3fqWY+S0sdsny1XwLCGlD8HxHZH99bdJP3m3/KY17egr1wz
+	 twODRQqLN18io1z2EdKe91CxcPb6+uz5AJfISbx58bEQK0AzNELKLUZ5EjOHhXbe9awG0
+	 wj0/beuatqUEjGhiAqC6oCKI4rYcWjNQZaDEjeI194doJ3FVcnLrCi2xYtm1MZeaQk4gD
+	 kvIxjyPNG5zoYpzPsUuX/ZF2CTmpG0UeIoKfhPvx57EyDL1C4G7KApDoQtPCqy1JRNurt
+	 YZ8WZ5jtcu5QGCeS2py82WjFE+CrcAe+CObFYMB9E3ihUEiXeooWOOS91lB72rzVc+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=N+jj4VDy;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=GdIEOHiq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUo5G3kq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86391606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:35:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUo5G3kq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796888131;
+	b=eMwuDrpmaIi+3ucEtf/qCYC3zUtZ4oXK2cjpTZ+AiA+Y7zLVyikbxP8QObGdOykVQ4KS
+	 rx4nVLI6qacv0MIN2KTvle2w/Lgh6i072Q/4uLw5tTfUjk2aAbU9tFJrdaoPn7xi4LNve
+	 ZSFCy88r6uzt46tOziTzh54P3BoWwEhG1FKTniQ/hHzWxkT05d3xN0rgxyHo9/nAs+nwt
+	 y/kAZSeqQd+II/nWkSfHS/BKz498yKepf5WUNtALh1ElBbpaWVIduNBlNWcg2U1SGJFh+
+	 sNLzYnZpDQkkoKHHRwkMlTq3xjg0xPo/f092NxTkm2TWEsTnz1fAPho0au8O1RHxifw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796888131;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=67kd0cGBk/ZtjZvQiB1O1k4/TkXopi4owIvL7VR2/bM=;
+	b=Lnf8BtZPsXQp43u+q8bhdyyXDVWWze8kfyERixcwchFxXoA6zoOQqRX1p83psWE2HJiq
+	 oxZ/LFKTzH9klJE+ntT7kJqhazmn/ggyzfag61z8i8Zro4/+XvdlxtcNdmjOi+232dKic
+	 PIrh+wRSrRvEnYhLYaU9BIwkrqal8hXXi4skBRD3Gro9wWEGTVes/V+fgpGwAl7rxEJ+8
+	 +InFTSR8T22Wk3W86H8KBKj3yxITHzDt3kWKl531Rf74PWZF5rHVa+p08zjhQhUAoJ5bE
+	 hbtGQBfBmYpZTsHuuSUp8plzNkFMEquQbJ03/HMILUkTtvC7nM/WZGDx3cpamcr1BTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA870606A31A;
-	Thu, 10 Dec 2026 07:34:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA870606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=N+jj4VDy;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=GdIEOHiq
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BA7HvFB2550759;
-	Thu, 10 Dec 2026 01:34:13 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=VzeS5+sAKH1oT
-	yMplG0VOJ4yoR89i+2gImcB3g/aqTU=; b=N+jj4VDyVJMpfI4yXLu6VcIxJp+PU
-	TjBiUAeXIRr6cmL3Obo9ukOMq/wkWjs7uLDf7bri2UY9IqtjuMXwPUxlTEf9VMrg
-	decgFFwKiTVaHqWipMw4zQjdwmmQUbUZiAF3us+nq9UCKtIcg3FCp7dwTX1j1ol8
-	7YGcZE6VojsgFgLmLSISN2lmuYeEGjDDAMhX0ciBoo5jIgtN0ITZTBRWzIyS5J1i
-	h8q0yXa6JcO039UbatjeRNU1l4nSLnWsWdjytnLH6O2i4hHSjPaxg/+Jv/9xahAH
-	F9M1A7tpnw9Kwmx1/UYlc8CBzA+X3fn8UY3dU0yQn+0Pfqdj6gKTp5viQ==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012033.outbound.protection.outlook.com [52.101.48.33])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jfqjrr2wf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 01:34:13 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BHEoF4A5tjoaPEXgR3br8T2t45Zdbz8MkRDzgiwHVN/C7XGKPTG/ui3ivVF0f1EDQ938tr2iOx2hAMmdOrEqDERkyIu9dYr+ySfINgq0CK53iyCqzB+4so7tfV3BnGxuHWKc+wKmbyvU+IWD3aPpsTFewYtXU+HvyD3Avq/hcRWBXrTn28b3bojo0kDaM5ZKuasPFe+qEvY8paKfUc3XKi4AZ8dQ7GqC/5oCrR8c6Ney87a6PPdQ+cJNSKIkH/sBNFdkZAyaoKIQp5SoZb9bo+sdMyjDqlkVBeUIff7HhRLdM5k6ek40CQXeIPO7yj5jzZ7KH+RHOFsI8OeyodkN0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VzeS5+sAKH1oTyMplG0VOJ4yoR89i+2gImcB3g/aqTU=;
- b=SIiaB5h0KqQ5jWNSn5zD3VjJEV5tUsF9u7b96CN2ZsZqgeu61nG/oV/9pqT3MYc9ntHfqJ9E4oP4BP7QUXwFhcQOysoNaIkXoIGi5XwZepw4q7w542fFa/zTsUhgBZZ/ekN5bD2VJvNRRdDNw5e358xw7e2WiP4UwR9dUvSdKjL4bjk2kR3xQBlTzPogaFL307Lq/0puJYOJ3XacGGbB7YsBo0t4fHJTT8A6/VAzEYhT8miRisYnlIJXbMkuJx2AFiYxVJnWR18Af7ZIvG9ZsRVUF1HZRXXC8Ch75w2E5FxOxCUn6Aepjw1j4eKz+Ltw+iYOV2dFliXxMGTuLHDNdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=linux.dev smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VzeS5+sAKH1oTyMplG0VOJ4yoR89i+2gImcB3g/aqTU=;
- b=GdIEOHiqtYBhr/9Uzr9F8O7q7yKPx+lbU0xTDWpOUasQEntkuhTI+ZJ06Q1XkUQ0mpKQlISz6MBIARjyJ0kDk0fi8swNqAfg6bT30k0k1AMry7Il8yC+QyO2gsYc7cfxtbsj5R9bVy83OPOlBGsUYyk5pVve1zgGBb6r3jIBeoU=
-Received: from PH8PR05CA0009.namprd05.prod.outlook.com (2603:10b6:510:2cc::26)
- by PH0PR10MB5659.namprd10.prod.outlook.com (2603:10b6:510:fe::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 07:34:06 +0000
-Received: from PH3PEPF0005961D.namprd05.prod.outlook.com
- (2603:10b6:510:2cc:cafe::2c) by PH8PR05CA0009.outlook.office365.com
- (2603:10b6:510:2cc::26) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.1 via Frontend Transport; Thu, 10
- Dec 2026 07:34:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- PH3PEPF0005961D.mail.protection.outlook.com (10.167.243.27) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 07:34:04 +0000
-Received: from DLEE209.ent.ti.com (157.170.170.98) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 01:33:48 -0600
-Received: from DLEE202.ent.ti.com (157.170.170.77) by DLEE209.ent.ti.com
- (157.170.170.98) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 01:33:48 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 10 Dec 2026 01:33:47 -0600
-Received: from LTPW0EX92E.dhcp.ti.com (ltpw0ex92e.dhcp.ti.com [10.82.26.37])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BA7XgXd695484;
-	Thu, 10 Dec 2026 01:33:43 -0600
-From: Niranjan H Y <niranjan.hy@ti.com>
-To: <linux-sound@vger.kernel.org>
-CC: <linux-kernel@vger.kernel.org>, <broonie@kernel.org>,
-        <ckeepax@opensource.cirrus.com>, <lgirdwood@gmail.com>,
-        <perex@perex.cz>, <tiwai@suse.com>, <cezary.rojewski@intel.com>,
-        <peter.ujfalusi@linux.intel.com>, <yung-chuan.liao@linux.intel.com>,
-        <kai.vehmanen@linux.intel.com>, <pierre-louis.bossart@linux.dev>,
-        <baojun.xu@ti.com>, <shenghao-ding@ti.com>, <sandeepk@ti.com>,
-        <v-hampiholi@ti.com>, Niranjan H Y <niranjan.hy@ti.com>
-Subject: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0 dBFS
-Date: Thu, 10 Dec 2026 13:03:11 +0530
-Message-ID: <20261210073311.3628-1-niranjan.hy@ti.com>
-X-Mailer: git-send-email 2.33.0.windows.2
+	by smtp.kernel.org (Postfix) with ESMTPS id 0EC9B1F00936;
+	Thu, 10 Dec 2026 07:35:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796888131;
+	bh=67kd0cGBk/ZtjZvQiB1O1k4/TkXopi4owIvL7VR2/bM=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=UUo5G3kq/AaLlnZdfvdXIk5PdFx+qRwRsiycK+mvzoAuneZtXixRuIb+Kd+fjqt1a
+	 Wa96xWQYE/POxM0413rj0MFSCEuFYOzwuI6QWyvIcyieDUr6C8EjDxjGhOgq3E0gMP
+	 VwRrNYQ3bCnqUW+3th8nPgZGXt7ummtblnQ/3gEBZjYEpEq2FKvHZg9KENBwGYE8kT
+	 ++8xe96ZXxSkYdcfjTDTRaXkGxMZQv+dhtlI1hKUwZGY7dCGnpMR63dTVYfXwqo8bm
+	 JHhuPsKM1TGhbqMdYioZUHbjq8qIBK3QivUZF89Pn0zuk9zORXuF26HdLLTyfFb1I6
+	 F4gt46/Kc7tMw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 65BBB51E5C;
+	Thu, 10 Dec 2026 07:35:29 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>, 
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] nvmet: fix passthru reference lifecycle and locking
+ races
+Date: Thu, 10 Dec 2026 15:35:25 +0800
+Message-ID: <20261210073525.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -142,124 +90,456 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PEPF0005961D:EE_|PH0PR10MB5659:EE_
-X-MS-Office365-Filtering-Correlation-Id: 018b3e65-0514-4041-162f-08df568ff800
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|7416014|376014|36860700016|56012099006|261009223027099003|6133799003|18002099003|261028144727099003|261021121427099003|10067099003|261102123227099003|261102130727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	4x4QSsD5Si54vrAlxEbNwcvrQ+GrQZWORPTP/fXSmR/RdzOkAcZsVxwtt0qfDBO4D1zbbMj8gaS67FnS98mfjMQUKmmo/5VvIBPvOieFKslrYp7iSOEx3r8iKNx1cDIS35Evm7OmARWP2XeM/uN17IrIQmWTQ50WwlI+WkmBRVNOip1QlItltbW74J0ohLofyUZA+ru78Km8BWZz8XWp/ciTq3HiCBC2tXpJtq450ZuFt0X/HWfUYHHF+OMwHtDKHvxNFgvUezCmqWUBkiCZuCyYYRVHT0tLTvgpQUJyS3jzaLyxJxvJn6RNnHcNpC6f77K1QELlnlYNAf9h4uQPdvmgZuRPVdJghoutRAWIVq3XZ+1GwjQ4fbVt0vvRnNufX6gAVNdRdpZUTm4TmP5b+//W+NFcxfAt0kb+MUA5WPQVq6KUWcFcFP7gDJJNXEPVogg78s0UbUdnFUU3PLKCmpNqFUaD3dghOSZ0j9RjJfUTEaPnrOhyQ91XDm4pD1QbxloFVh1jyYa5NHXaf0oZ2hkCS7JNJh/Fe+fx3O1rZIrCsYA522vITsSZ0RcQGdf74je5ulZ5+VpIXg0oMpzp7uWCdzD7AqDos//+ILuLx2EfDzT9g6WIzVdi1RtoUKux/drzOaN+Sgwt3lGcnu01J5QxbOUnN1GN+qKO1MMcmG2Ykd1AQ2FOToim273i1D6mIi2/mSYUMuvE82mdRgO02Q==
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(7416014)(376014)(36860700016)(56012099006)(261009223027099003)(6133799003)(18002099003)(261028144727099003)(261021121427099003)(10067099003)(261102123227099003)(261102130727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	+O3o1NaGfmYIAw46bwHmjiDYAeq31q30V5/lz42DbiUGqrG+RXRq4lq4ONcBWSRbWFXtlCvvbFYwTaclawBGRc+1q519A9XGEHwuNuChVZl/DjB70zB1s+pvkzZQ16PMbdu5+mjPAH/VimOl8woE2StPrr3mjaCuB7qzTpCO0c6grGGYny9Q+hbxQj9pecKjDpj1MFsJDWMszYO7ozcLy1irlfr+KMkjWixVIkEIwWlkQnHWtzJSI9aSkg7vrkMu7C2wkIV9M4oKeEABBWa+XVL3IFUn6io8YOy1+MDKJIu+qy4YrRZUxoXNZMqTr1/5eAENW9Fu0F3+WQSmN4yJ3zbShEFdNajqmz+3Vdn3XKwkg/C+vKbSfx7XuX1CXnLFXSLjDhR7RcHANLJHEAfDUDziVpTLIIrWUHL6mClXDcQBDkoZaGebcdZHb1/BwYa6
-X-Exchange-RoutingPolicyChecked:
-	P5L63dGkV3s887GOuAj2wv1nJ+Os+quJO2iLeFDLRW9EBnGCDVSKQ/82NBgzKpssukFP2rqXKY6o2pW+0oi/oWYaIEb6pWRTBned/q9h95dlIyM+B7gA9k5QqXQnIt3BwrnloZygAmwKF7rU3ei48/WLAtVTIkDZz7R/coTrbSuMBT9hcQnSsETtMtm8Z1yFNMtj8yWerSQTjpE1oO84JKS/eUtj1YjvrLHRdHZGKR9tKRoU+lo2yZtI6lLaw1vZtuJ2iQtyMyE/lpd/5I+7xdcyPMnSt6/jQHNLj/gaGg5/2t/KMdr/lMwI1oIKHoZ6/bV5t+wrmVRA8Axj3FqHhw==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:34:04.9946
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 018b3e65-0514-4041-162f-08df568ff800
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH3PEPF0005961D.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB5659
-X-Proofpoint-ORIG-GUID: tuNcJAn3oBTDeKGNhyI8YqofD_Ca4KCs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyOCBTYWx0ZWRfXxJHL9S4+4MhN
- dkF0ug00rU9ZlVWo2NzL+34tufPUb773J8y+/AciywpZ8o+cJkuoaxBMsSk8s51CY0pZTp3QRj9
- ZS7BK8ZJRWcSEvGb66JJ+Q+qfDv0Zo7kdxhkQPfgSev0Um6WeUIheW5TZQ4ZlfBw2wRYs/1YR1f
- t2NZWwdHxKRLmxsLfB8WjKg7Q/TOuXuhhw2CWYUAS8GVyRVedjIheN1kCT1E0yYSwCI0Hp5UYsD
- /66aeF7snQVntnNjU2pTe85u16YEMe36jwZxdZewwJ0ObN9evzNAN71nEQDilX3RWCAQaAamsM/
- IyAOLR8GOKaAbsGF48CtvVy7AuaQ3ia8sPjREmWOJbqpR79/LbcsjLHNEonTngHoFEcEhKoGiv0
- JbNIl9YwLjmWhJ8hQfYu7ysOBjeWDJNfJeLYvujS8gTXrqaFo0ssfNFGEcPqEVfJQO+OWUb6QES
- 7KEGfbA7aWT2Xa8V4oQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyOCBTYWx0ZWRfXxGvdHUU6R1vk
- Kg4dlQO/iaNTmXQQGmL9mZhzQ93/q0Z8BmL1buqoqP3GcW8XbwVvFPLfEWFHCVEmgeYmkJwqCeJ
- GzWP666Kq/2ArtfgCxePQ3fwIclfpIE=
-X-Authority-Analysis: v=2.4 cv=e4ST2qp/ c=1 sm=1 tr=0 ts=6b1a55f5 cx=c_pps
- a=Pvk2fBMKoGc+EtVHRePnOw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=taLDd7a_hP9WKsMzeGRc:22 a=sozttTNsAAAA:8 a=RNSg1zzompjSzvmA-W0A:9
-X-Proofpoint-GUID: tuNcJAn3oBTDeKGNhyI8YqofD_Ca4KCs
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 lowpriorityscore=0 suspectscore=0
- phishscore=0 adultscore=0 clxscore=1015 bulkscore=0 impostorscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100028
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888125; l=15720;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=GMdwWEYiv7IgPPr5gYeV+63Sog9qAkpQl3pfhYkCbL4=;
+ b=cxxnpvdMYmjv8ysbCU5D8kRJ4CQqpG9xrPNl21R6+IVWICjcedhyiGLaKIE33aYRfRoxlDUjq
+ LwYAYSGfvd2D/uQwmUiBBpl34iBjbs58TEg3t8Mr+1/bynUpegKdo8u
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-  tac5xx2 driver exposes the max speaker volume to 6dBFS
-via mixer control "tac<partid> Speaker Volume".
-Cap the max volume to 0dB to avoid clipping issues.
+From: Bin Luo <luob87709@gmail.com>
 
-Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
+Commit 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
+introduced a percpu_ref and NVMET_PASSTHRU_ENABLED flag to drain in-flight
+passthru I/Os during disable, but left three lifecycle and locking races:
+
+1. nvmet_get_passthru_ref() is deferred until req->execute runs in
+   nvmet_passthru_execute_cmd() or nvmet_passthru_set_host_behaviour(),
+   after nvmet_req_init() has already returned. If passthru is disabled
+   and re-enabled while a parsed request is still queued,
+   nvmet_passthru_ctrl_enable() calls percpu_ref_init(&passthru->ref)
+   before initializing passthru->ctrl, nvme_get_ctrl(), __module_get(),
+   or setting NVMET_PASSTHRU_ENABLED. A concurrent percpu_ref_tryget_live()
+   both violates the percpu_ref init/exit contract and can succeed while
+   passthru->ctrl is still NULL, leading to a NULL pointer dereference on
+   ctrl->admin_q.
+
+2. nvmet_alloc_ctrl() calls nvmet_init_cap() before taking subsys->lock,
+   so nvmet_passthrough_override_cap() dereferences
+   ctrl->subsys->passthru->ctrl without holding subsys->lock or a passthru
+   reference, racing with __nvmet_passthru_ctrl_disable() clearing and
+   releasing passthru->ctrl.
+
+3. __nvmet_passthru_ctrl_disable() clears NVMET_PASSTHRU_ENABLED and
+   unlocks subsys->lock while waiting for in-flight requests to drain,
+   leaving passthru->ctrl non-NULL. Callers holding subsys->lock
+   (nvmet_ns_enable() and nvmet_subsys_attr_version_store_locked()) still
+   checked nvmet_is_passthru_subsys(), allowing regular namespaces to be
+   enabled concurrently with a draining passthru controller and allowing
+   attr_version updates to be clobbered when disable finishes.
+
+Fix these by:
+- Publishing subsys->passthru with smp_store_release() and setting
+  NVMET_PASSTHRU_ENABLED with release ordering only after passthru->ref,
+  passthru->ctrl, and module/controller references are initialized.
+- Acquiring passthru->ref inside nvmet_req_init() (in
+  nvmet_setup_passthru_command() and nvmet_parse_passthru_admin_cmd())
+  under rcu_read_lock() after test_bit_acquire(NVMET_PASSTHRU_ENABLED),
+  mirroring nvmet_req_find_ns(), storing the pinned struct nvmet_passthru
+  pointer directly on struct nvmet_req (like req->ns and req->pc_ref),
+  and releasing it in nvmet_req_uninit() as well as __nvmet_req_complete().
+- Adding nvmet_is_passthru_subsys_locked() to check passthru->ctrl under
+  subsys->lock in nvmet_ns_enable(), nvmet_init_cap(), and
+  nvmet_subsys_attr_version_store_locked(), and moving nvmet_init_cap()
+  under subsys->lock in nvmet_alloc_ctrl().
+
+Fixes: 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- sound/soc/sdw_utils/soc_sdw_ti_amp.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Changes in v2:
+- Store a direct struct nvmet_passthru *passthru pointer on struct nvmet_req
+  (replacing req->p.ref_held) so __nvmet_req_complete() and nvmet_req_uninit()
+  never chase req->sq->ctrl when nvmet_req_init() fails percpu_ref_tryget_live(&sq->ref).
+- Keep percpu_ref_init() before updating subsys->ver in
+  nvmet_passthru_ctrl_enable() so an allocation failure does not clobber a
+  previously configured attr_version (still guarded from lockless readers by
+  NVMET_PASSTHRU_ENABLED being set last with release ordering).
+ drivers/nvme/target/configfs.c |  2 +-
+ drivers/nvme/target/core.c     | 12 ++++--
+ drivers/nvme/target/nvmet.h    | 59 +++++++++++++++++++++--------
+ drivers/nvme/target/passthru.c | 68 +++++++++++++++-------------------
+ 4 files changed, 82 insertions(+), 59 deletions(-)
 
-diff --git a/sound/soc/sdw_utils/soc_sdw_ti_amp.c b/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-index d0ae5d7ef..83b0ce381 100644
---- a/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-+++ b/sound/soc/sdw_utils/soc_sdw_ti_amp.c
-@@ -15,10 +15,11 @@
- #include <sound/soc_sdw_utils.h>
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 0e69aa2fd8c6..9c253a76ab22 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1357,7 +1357,7 @@ nvmet_subsys_attr_version_store_locked(struct nvmet_subsys *subsys,
+ 	}
  
- #define TIAMP_SPK_VOLUME_0DB		200
-+#define TITAC_SPK_VOLUME_0DB		144
- #define TAC5XX2_WIDGET_NAME_MAX		32
+ 	/* passthru subsystems use the underlying controller's version */
+-	if (nvmet_is_passthru_subsys(subsys))
++	if (nvmet_is_passthru_subsys_locked(subsys))
+ 		return -EINVAL;
  
--int asoc_sdw_ti_amp_initial_settings(struct snd_soc_card *card,
--				     const char *name_prefix)
-+static int ti_spk_limit_volume(struct snd_soc_card *card,
-+			       const char *name_prefix, int max_volume)
+ 	ret = sscanf(page, "%d.%d.%d\n", &major, &minor, &tertiary);
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c11..9e3c22a51711 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -592,7 +592,7 @@ int nvmet_ns_enable(struct nvmet_ns *ns)
+ 	mutex_lock(&subsys->lock);
+ 	ret = 0;
+ 
+-	if (nvmet_is_passthru_subsys(subsys)) {
++	if (nvmet_is_passthru_subsys_locked(subsys)) {
+ 		pr_info("cannot enable both passthru and regular namespaces for a single subsystem");
+ 		goto out_unlock;
+ 	}
+@@ -1203,7 +1203,7 @@ bool nvmet_req_init(struct nvmet_req *req, struct nvmet_sq *sq,
+ 	req->error_loc = NVMET_NO_ERROR_LOC;
+ 	req->error_slba = 0;
+ 	req->pc_ref = NULL;
+-	req->p.ref_held = false;
++	req->passthru = NULL;
+ 
+ 	/* no support for fused commands yet */
+ 	if (unlikely(flags & (NVME_CMD_FUSE_FIRST | NVME_CMD_FUSE_SECOND))) {
+@@ -1257,11 +1257,15 @@ EXPORT_SYMBOL_GPL(nvmet_req_init);
+ 
+ void nvmet_req_uninit(struct nvmet_req *req)
  {
- 	char *volume_ctl_name;
- 	int ret;
-@@ -28,16 +29,20 @@ int asoc_sdw_ti_amp_initial_settings(struct snd_soc_card *card,
- 	if (!volume_ctl_name)
- 		return -ENOMEM;
- 
--	ret = snd_soc_limit_volume(card, volume_ctl_name,
--				   TIAMP_SPK_VOLUME_0DB);
-+	ret = snd_soc_limit_volume(card, volume_ctl_name, max_volume);
- 	if (ret)
--		dev_err(card->dev,
--			"%s update failed %d\n",
-+		dev_err(card->dev, "%s update failed %d\n",
- 			volume_ctl_name, ret);
- 
- 	kfree(volume_ctl_name);
- 	return 0;
- }
++	struct nvmet_passthru *passthru = nvmet_passthru_ref_held(req);
 +
-+int asoc_sdw_ti_amp_initial_settings(struct snd_soc_card *card,
-+				     const char *name_prefix)
-+{
-+	return ti_spk_limit_volume(card, name_prefix, TIAMP_SPK_VOLUME_0DB);
-+}
- EXPORT_SYMBOL_NS(asoc_sdw_ti_amp_initial_settings, "SND_SOC_SDW_UTILS");
+ 	percpu_ref_put(&req->sq->ref);
+ 	if (req->pc_ref)
+ 		nvmet_pr_put_ns_pc_ref(req->pc_ref);
+ 	if (req->ns)
+ 		nvmet_put_namespace(req->ns);
++	if (passthru)
++		nvmet_put_passthru_ref(passthru);
+ }
+ EXPORT_SYMBOL_GPL(nvmet_req_uninit);
  
- int asoc_sdw_ti_spk_rtd_init(struct snd_soc_pcm_runtime *rtd,
-@@ -139,6 +144,7 @@ int asoc_sdw_ti_tac5xx2_spk_rtd_init(struct snd_soc_pcm_runtime *rtd,
- 				codec_dai->name);
- 			continue;
+@@ -1487,7 +1491,7 @@ static void nvmet_init_cap(struct nvmet_ctrl *ctrl)
+ 	else
+ 		ctrl->cap |= ctrl->port->max_queue_size - 1;
+ 
+-	if (nvmet_is_passthru_subsys(ctrl->subsys))
++	if (nvmet_is_passthru_subsys_locked(ctrl->subsys))
+ 		nvmet_passthrough_override_cap(ctrl);
+ }
+ 
+@@ -1685,7 +1689,6 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 	kref_init(&ctrl->ref);
+ 	ctrl->subsys = subsys;
+ 	ctrl->pi_support = ctrl->port->pi_enable && ctrl->subsys->pi_support;
+-	nvmet_init_cap(ctrl);
+ 	WRITE_ONCE(ctrl->aen_enabled, NVMET_AEN_CFG_OPTIONAL);
+ 
+ 	ctrl->changed_ns_list = kmalloc_objs(__le32,
+@@ -1709,6 +1712,7 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 	down_read(&nvmet_config_sem);
+ 	mutex_lock(&subsys->lock);
+ 
++	nvmet_init_cap(ctrl);
+ 	ctrl->max_qid = subsys->max_qid;
+ 	ctrl->tbkas = subsys->tbkas;
+ 
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e33884a81efc..f3ccc418b0c6 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -490,7 +490,6 @@ struct nvmet_req {
+ 			struct request		*rq;
+ 			struct work_struct      work;
+ 			bool			use_workqueue;
+-			bool			ref_held;
+ 		} p;
+ #ifdef CONFIG_BLK_DEV_ZONED
+ 		struct {
+@@ -518,6 +517,7 @@ struct nvmet_req {
+ 	u16			error_loc;
+ 	u64			error_slba;
+ 	struct nvmet_pr_per_ctrl_ref *pc_ref;
++	struct nvmet_passthru	*passthru;
+ };
+ 
+ #define NVMET_MAX_MPOOL_BVEC		16
+@@ -817,39 +817,61 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
+ u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
+ static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
+ {
+-	return subsys->passthru &&
+-		test_bit(NVMET_PASSTHRU_ENABLED, &subsys->passthru->flags);
++	struct nvmet_passthru *passthru = READ_ONCE(subsys->passthru);
++
++	return passthru &&
++		test_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
++}
++
++static inline bool nvmet_is_passthru_subsys_locked(struct nvmet_subsys *subsys)
++{
++	lockdep_assert_held(&subsys->lock);
++
++	return subsys->passthru && subsys->passthru->ctrl;
+ }
+ 
+ static inline struct nvmet_passthru *nvmet_subsys_passthru(
+ 		struct nvmet_subsys *subsys)
+ {
++	struct nvmet_passthru *passthru;
++
+ 	lockdep_assert_held(&subsys->lock);
+ 
+-	if (!subsys->passthru) {
+-		subsys->passthru = kzalloc_obj(*subsys->passthru);
+-		if (!subsys->passthru)
++	passthru = subsys->passthru;
++	if (!passthru) {
++		passthru = kzalloc_obj(*passthru);
++		if (!passthru)
+ 			return NULL;
++		/* Publish initialized struct before lockless readers see it */
++		smp_store_release(&subsys->passthru, passthru);
+ 	}
+-	return subsys->passthru;
++	return passthru;
+ }
+ 
+ static inline struct nvmet_passthru *nvmet_passthru_ref_held(
+ 		struct nvmet_req *req)
+ {
+-	if (req->p.ref_held)
+-		return nvmet_req_subsys(req)->passthru;
++	struct nvmet_passthru *passthru = req->passthru;
+ 
+-	return NULL;
++	req->passthru = NULL;
++	return passthru;
+ }
+ 
+ static inline bool nvmet_get_passthru_ref(struct nvmet_req *req)
+ {
+-	if (!percpu_ref_tryget_live(&nvmet_req_subsys(req)->passthru->ref))
+-		return false;
+-
+-	req->p.ref_held = true;
+-	return true;
++	struct nvmet_passthru *passthru;
++	bool ret = false;
++
++	rcu_read_lock();
++	passthru = READ_ONCE(nvmet_req_subsys(req)->passthru);
++	if (passthru &&
++	    test_bit_acquire(NVMET_PASSTHRU_ENABLED, &passthru->flags) &&
++	    percpu_ref_tryget_live_rcu(&passthru->ref)) {
++		req->passthru = passthru;
++		ret = true;
++	}
++	rcu_read_unlock();
++	return ret;
+ }
+ 
+ static inline void nvmet_put_passthru_ref(struct nvmet_passthru *passthru)
+@@ -873,7 +895,12 @@ static inline u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req)
+ }
+ static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
+ {
+-	return NULL;
++	return false;
++}
++
++static inline bool nvmet_is_passthru_subsys_locked(struct nvmet_subsys *subsys)
++{
++	return false;
+ }
+ static inline struct nvmet_passthru *nvmet_subsys_passthru(
+ 		struct nvmet_subsys *subsys)
+diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+index 2d1aeb84637c..67bf7b6fce90 100644
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -22,6 +22,8 @@ static DEFINE_XARRAY(passthru_subsystems);
+ 
+ void nvmet_passthrough_override_cap(struct nvmet_ctrl *ctrl)
+ {
++	lockdep_assert_held(&ctrl->subsys->lock);
++
+ 	/*
+ 	 * Multiple command set support can only be declared if the underlying
+ 	 * controller actually supports it.
+@@ -310,9 +312,9 @@ out_bio_put:
+ 
+ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
+ {
+-	struct nvmet_passthru *passthru;
+-	struct nvme_ctrl *ctrl;
+-	struct request_queue *q;
++	struct nvmet_passthru *passthru = req->passthru;
++	struct nvme_ctrl *ctrl = passthru->ctrl;
++	struct request_queue *q = ctrl->admin_q;
+ 	struct nvme_ns *ns = NULL;
+ 	struct request *rq = NULL;
+ 	unsigned int timeout;
+@@ -320,15 +322,6 @@ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
+ 	u16 status;
+ 	int ret;
+ 
+-	if (!nvmet_get_passthru_ref(req)) {
+-		status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
+-		goto out;
+-	}
+-
+-	passthru = nvmet_req_subsys(req)->passthru;
+-	ctrl = passthru->ctrl;
+-	q = ctrl->admin_q;
+-
+ 	if (likely(req->sq->qid != 0)) {
+ 		u32 nsid = le32_to_cpu(req->cmd->common.nsid);
+ 
+@@ -401,17 +394,11 @@ out:
+  */
+ static void nvmet_passthru_set_host_behaviour(struct nvmet_req *req)
+ {
+-	struct nvme_ctrl *ctrl;
++	struct nvme_ctrl *ctrl = req->passthru->ctrl;
+ 	struct nvme_feat_host_behavior *host;
+ 	u16 status = NVME_SC_INTERNAL;
+ 	int ret;
+ 
+-	if (!nvmet_get_passthru_ref(req)) {
+-		status |= NVME_STATUS_DNR;
+-		goto out_complete_req;
+-	}
+-	ctrl = nvmet_req_subsys(req)->passthru->ctrl;
+-
+ 	host = kzalloc(sizeof(*host) * 2, GFP_KERNEL);
+ 	if (!host)
+ 		goto out_complete_req;
+@@ -436,9 +423,12 @@ out_complete_req:
+ 	nvmet_req_complete(req, status);
+ }
+ 
+-static u16 nvmet_setup_passthru_command(struct nvmet_req *req)
++static u16 nvmet_setup_passthru_command(struct nvmet_req *req, bool use_wq)
+ {
+-	req->p.use_workqueue = false;
++	if (!nvmet_get_passthru_ref(req))
++		return NVME_SC_INTERNAL | NVME_STATUS_DNR;
++
++	req->p.use_workqueue = use_wq;
+ 	req->execute = nvmet_passthru_execute_cmd;
+ 	return NVME_SC_SUCCESS;
+ }
+@@ -464,7 +454,7 @@ u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req)
+ 		return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
+ 	}
+ 
+-	return nvmet_setup_passthru_command(req);
++	return nvmet_setup_passthru_command(req, false);
+ }
+ 
+ /*
+@@ -492,7 +482,7 @@ static u16 nvmet_passthru_get_set_features(struct nvmet_req *req)
+ 	case NVME_FEAT_HOST_BEHAVIOR:
+ 	case NVME_FEAT_SANITIZE:
+ 	case NVME_FEAT_VENDOR_START ... NVME_FEAT_VENDOR_END:
+-		return nvmet_setup_passthru_command(req);
++		return nvmet_setup_passthru_command(req, false);
+ 
+ 	case NVME_FEAT_ASYNC_EVENT:
+ 		/* There is no support for forwarding ASYNC events */
+@@ -527,7 +517,7 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 	 * Passthru all vendor specific commands
+ 	 */
+ 	if (req->cmd->common.opcode >= nvme_admin_vendor_start)
+-		return nvmet_setup_passthru_command(req);
++		return nvmet_setup_passthru_command(req, false);
+ 
+ 	switch (req->cmd->common.opcode) {
+ 	case nvme_admin_async_event:
+@@ -550,6 +540,8 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 			req->execute = nvmet_execute_set_features;
+ 			return NVME_SC_SUCCESS;
+ 		case NVME_FEAT_HOST_BEHAVIOR:
++			if (!nvmet_get_passthru_ref(req))
++				return NVME_SC_INTERNAL | NVME_STATUS_DNR;
+ 			req->execute = nvmet_passthru_set_host_behaviour;
+ 			return NVME_SC_SUCCESS;
+ 		default:
+@@ -564,7 +556,7 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 			req->execute = nvmet_execute_get_features;
+ 			return NVME_SC_SUCCESS;
+ 		case NVME_FEAT_FDP:
+-			return nvmet_setup_passthru_command(req);
++			return nvmet_setup_passthru_command(req, false);
+ 		default:
+ 			return nvmet_passthru_get_set_features(req);
  		}
-+		ti_spk_limit_volume(card, prefix, TITAC_SPK_VOLUME_0DB);
- 		ret = asoc_sdw_ti_add_tac5xx2_routes(dapm, prefix);
- 		if (ret) {
- 			dev_err(card->dev, "Failed to add routes for %s: %d\n",
+@@ -573,30 +565,24 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
+ 		case NVME_ID_CNS_CS_CTRL:
+ 			switch (req->cmd->identify.csi) {
+ 			case NVME_CSI_ZNS:
+-				req->execute = nvmet_passthru_execute_cmd;
+-				req->p.use_workqueue = true;
+-				return NVME_SC_SUCCESS;
++				return nvmet_setup_passthru_command(req, true);
+ 			}
+ 			return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
+ 		case NVME_ID_CNS_CTRL:
+ 		case NVME_ID_CNS_NS:
+ 		case NVME_ID_CNS_NS_DESC_LIST:
+-			req->execute = nvmet_passthru_execute_cmd;
+-			req->p.use_workqueue = true;
+-			return NVME_SC_SUCCESS;
++			return nvmet_setup_passthru_command(req, true);
+ 		case NVME_ID_CNS_CS_NS:
+ 			switch (req->cmd->identify.csi) {
+ 			case NVME_CSI_ZNS:
+-				req->execute = nvmet_passthru_execute_cmd;
+-				req->p.use_workqueue = true;
+-				return NVME_SC_SUCCESS;
++				return nvmet_setup_passthru_command(req, true);
+ 			}
+ 			return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
+ 		default:
+-			return nvmet_setup_passthru_command(req);
++			return nvmet_setup_passthru_command(req, false);
+ 		}
+ 	case nvme_admin_get_log_page:
+-		return nvmet_setup_passthru_command(req);
++		return nvmet_setup_passthru_command(req, false);
+ 	default:
+ 		/* Reject commands not in the allowlist above */
+ 		return nvmet_report_invalid_opcode(req);
+@@ -655,13 +641,13 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
+ 	if (old)
+ 		goto out_put_file;
+ 
++	init_completion(&passthru->disable_done);
+ 	ret = percpu_ref_init(&passthru->ref, nvmet_release_passthru_ctrl,
+-			0, GFP_KERNEL);
++			      0, GFP_KERNEL);
+ 	if (ret) {
+ 		xa_erase(&passthru_subsystems, ctrl->instance);
+ 		goto out_put_file;
+ 	}
+-	init_completion(&passthru->disable_done);
+ 	passthru->ctrl = ctrl;
+ 	subsys->ver = ctrl->vs;
+ 
+@@ -673,6 +659,12 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
+ 	}
+ 	nvme_get_ctrl(ctrl);
+ 	__module_get(passthru->ctrl->ops->module);
++
++	/*
++	 * Ensure passthru->ctrl and passthru->ref are initialized before
++	 * exposing NVMET_PASSTHRU_ENABLED to lockless RCU readers.
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
+ 	ret = 0;
+ 
 -- 
-2.34.1
+2.43.0
+
+
 
