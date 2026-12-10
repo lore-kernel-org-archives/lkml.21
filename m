@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939497;
-	b=IT+v5EoRu5xEksfRE0PekjpcTC5mW0bnG8JqS4oQgnB/JzcqoxLvi0VOa9Kza10fs6Pd
-	 ditVDgFApEIIyiBUJLT0MISleohkumJUJ620YZwJusxUy50yMuMKr8LtmovoUROZj9r/h
-	 tBtrmTfVPcNlCisA2uHVzd4nit/RBqNnX0Pl5Px6LYm2NYmHACwlua7sz2KCbhMrpqf/X
-	 PeupaUNieVs4QNX1JnSa9pIeWMBT8UmDKUXUFn9EMaCe3lP3as5gtfO3qBdSjIlM8NRLG
-	 Vk1kegzHHGVOy6GZY3BRN8NlIq8dh5sABb7d6gkLnYiNPrdBtFTuqsSipKNS5EQLX/Q==
+	t=1796939512;
+	b=HfEyl7nyql68/ZiKxRicmbAqgXrUfDPd+DxifVZVkMCIKo19+6cni3XTKVeA41bWIcvq
+	 DVP0Pm1LykByRjUqWxi4LLJX+oDtZo51XmsQ/Oi8Ro+AnInlthX+gKmXNEhhFq1D2vV0v
+	 y1LiIiHa2PyqWT5M+qeB0SgpzyRbHM/HNE8C0QFSz2FSw1jiKooepxNcj1e03oiP3GWhI
+	 Yw/gLgfdp0M0RdYNCEShnEASFeJXsWmVlHxsCR2ZICEfoWat4zhsvtacAlIZLrQN2ZVy6
+	 1w2Xvfj1Uh8+oVFBNswp3+mTnMUp64JAQY48byS2mYBTxz/0UUUt2lnVZw3W7fXmMcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3zlmmgl4tvfcW2EaiNIA05Qi8RxmocSx3YN+oj9YBhE=;
-	b=nFoTnUCXWzmyhma5DtnOzB738/dAzbF7dUtyHgr2Fh4Kze5YQh0eUOAcTQV/X17IhQD3
-	 fCMQShztBNNUGavdVi6LteyKB7clXMCYjb60eQwD16TKegKl/0GQDj6Ii2vl/NKaOVqxY
-	 YEFQXRbzzb2pBVJeilTkJyHUDuto1R155WSBc2VLVM47jAf2gimcOlW8O868YNdllLgr8
-	 cmDyR7TZOnBPjKbOn6PlumMWTD/TJxbue2bKnkTD1r3crDqVSRyuD/ak5YOSRKBGFLX0c
-	 pnZehCWnwzD2M2+t2mTlyCPrqjCm7SsHecj/CIPe5c+klXTorFqucfGHdvCL0Ptf58g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939512;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7BLq+iO+7sGMj6X9rAmAk5S2TmMVY4T6+24dUBHePVw=;
+	b=P8uaoiuQD4075/6d2fTl1TZA0/mhztt/7SQ39gkjS+ommKNgG07J6olaZg+AnTC2rJbo
+	 6IwaEaYZg1Clt7V0lfWCqC5oflt26FLqaMMvZ+ihf9g0awEOk3lV1etdp607cPVyL2A6S
+	 byFfhyTxvbLOUiA4TnHCC7kLfEzDLifrjY+0ubd6eNUO/YfKB+ysYvjUMqkN+J5L8jDhb
+	 c0dvYQG2PGUFBBrgh7pkHX5EpgU8CfAdgMcL9LZxF50llzKj9aUkbmkzs/SQ6UWq0DbMy
+	 BDgE5NnkT6HDBPsKndAQX38eHDlN0fMA/jD0CPqGtXANEe/kVxpHjoYWfhIcWYJ502Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U16rbgVv;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73155606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:51:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73155606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U16rbgVv
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f146d5607aso19185ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796939497; x=1797544297; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3zlmmgl4tvfcW2EaiNIA05Qi8RxmocSx3YN+oj9YBhE=;
-        b=U16rbgVvzjQK+cKONwGdNJb+XAVEP6kQfRL1+ueTwt1iBOgjZ1rR3aTCjMV2nkcHYD
-         r1ZvtambXGbsOKXBDVzL5fFSf/jFcgyf8SEcFibiaDp/Tcx9QOzPRuTi35dwB5LqLItg
-         b0FOHdRJ+RaMEoSQKW7fleP29vCmoXIksVHZ6Ha4QjwAWiLg/3EEu5H8lD7dVPY1xB7a
-         0r5jo/bcnoYMJgjpk9i+/krZwyRRKjO4/JcU1Zl5wn2/7ideRoEC3+46rbjmLe9LMtXv
-         H9YwRxWt0cUulZvUIhumyODe0DvfVoCCiKYPYFlKGd4nFZlBmDxx034od59FSznfwFSH
-         Eb/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796939497; x=1797544297;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3zlmmgl4tvfcW2EaiNIA05Qi8RxmocSx3YN+oj9YBhE=;
-        b=pmp7IsgUjUAtfMpl3IDOln3Ahz/+DYRjVNQpIRQg8vkFD4JxhlTZWjVR9ixlq1P6OI
-         XhFGAlA4vrZuLaW6pmHkHjekCzG4fx14IxD5qfio6zq64KIG0fY8lBUpvFI/CpUqG2pV
-         3tj5yDsV5KduiySWCgjPBawoeAC84ql++ggVgfzCOVewM+jFlIE5AlTR9r0zoEkr8xGF
-         iZys5XuDOyGG7a/pWnd9DDxtztj6Y6Q2I7tstlBN+CkmldeUToOzFL2ukaF6CkrWzzkC
-         zD7D0o9vNsAZDOGKcUgnFUzVevEEcaJomJGVCLRdJA3dsIKiQL3HyJXgASbhmP9y48zl
-         RQvw==
-X-Forwarded-Encrypted: i=1; AL+hErFkvUrlygUsLq1k84xFU0FMs/MZvK1AmN8nR8ICnSzy3AZ6cTAQe8J0UANHchQFLRjrsk/cgcoqBr7LnL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1j22qdPcqlBY8tuEO+tAbDDWHnfUV5xjIuD8Y4u6o+S+bYhvj
-	7Q6er7oKMvqOZi9ws2DrukI5Gs/+9GYKgH24ARGEKyLgHIDLRH73Uj9xzMHRXpx9Zw==
-X-Gm-Gg: AZFdTZekS2wTj9W3TRYckGRSpdwBKhszNjMHENCGJE+s3UsotwIhToRlV3XG8V4pmvQ
-	yDTqZjVZ0Hr787nrVBeIgLNNlF8Pi7z6/fj2oSh/FMikDL7v0eZDWKwJxKGZod/87lePNGyEHo7
-	v1+MuNUZjTqWXKG1PUIH3QxqxYUD6S+rKgpZ4MdOFSOasGRGtKBfBGqRDKcrY9mz6E18NNYvoFm
-	HmX330HW3wDK2pA5B2bOGdxdeFoA5vpiw0hpkMBfygi2ETB01BcF+Mt9xVskmZ2QuXvtv1wS/fB
-	2fv/SdyQGDCG3tNpxlBUbyfaoFCjY84r36bSSA4ZNKOcpggSWBQ1a/ypcLZmw0D7mXGo6igh7Jj
-	ixUPzh6dQmEqZu8gsWEVdJVkm7NiL4trHpUBwRzfpjSO21dMhnS+uX0/kCR2niaqS9jorByxDp/
-	JSM2arWfNLyWrUoKUZhyAiySs4idkNWjGnfb44YrGRN3Y58LwMVCYBbIlAKiu4UWO8x7mqOs112
-	YfLFXEGY5xYKVOLH9i2oyqxxV3TbQyvnPnYgB29Dw/V0pYDOBbt9DLrBa5ewQ8i/qBJ9GI+jTB1
-	a1VDXGyhd3RTpCfMlzlYRVL7zMk31v6tFEPyHzZkjFwZsRmDH2e9PRKvm/jqH/YdfBmeK+r0m+1
-	l3cB4TNA5+l/tyDPUyYotdEGaYhi6ARQA7ldFc9YMTzKeveLFwQWwUqzXbA7NmmuarsGE/YpT+y
-	YEvo7HGvt3nD4fz9I4+jAuduV4etQ/KsBsH0IszBCNsdDBwYafrdeuWR5wl25pfzJ/Zsl555EzT
-	Jd2SkXxrE0zlt76DQ==
-X-Received: by 2002:a17:903:124e:b0:2f1:b8a0:222e with SMTP id d9443c01a7336-2f47e26538fmr250545ad.26.1796939496219;
-        Thu, 10 Dec 2026 13:51:36 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5f66esm158310a12.7.2026.12.10.13.51.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:51:35 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:51:31 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Chao Huang <958028483@qq.com>, Chao Huang <huangchao@kylinos.cn>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5] rust_binder: free minor on binder-control creation
- failure
-Message-ID: <axse47DVnQHInn8F@google.com>
-References: <2026112915-cyclic-cadet-1924@gregkh>
- <tencent_1A58B9876E7CB92D87222EF73098C40AAF05@qq.com>
- <20261130090824.2980912-1-aliceryhl@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5D0606A31A;
+	Thu, 10 Dec 2026 21:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jlmbr1cdhztTn2;
+	Fri, 11 Dec 2026 05:50:48 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id 9A7D14055C;
+	Fri, 11 Dec 2026 05:51:47 +0800 (CST)
+Received: from [10.81.204.128] (unknown [10.81.204.128])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0C2U2PaHhtr6EUMAA--.5193S2;
+	Thu, 10 Dec 2026 22:51:46 +0100 (CET)
+Message-ID: <0c2eedd4-3c06-4679-a732-a483514694e6@huaweicloud.com>
+Date: Thu, 10 Dec 2026 22:51:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,29 +51,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130090824.2980912-1-aliceryhl@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
+ Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
+ <20261209025829.GB2380@sol>
+Content-Language: en-US
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261209025829.GB2380@sol>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:2hC2B0C2U2PaHhtr6EUMAA--.5193S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ary8Jr1fKFyDKrWDXr1kXwb_yoW8Kr18pa
+	yq9Fs8Kr4vkF1Ivr4xua1xXF4rKrZ8Kr47Xr1rXr90kr98Cr10v3WIkr45uFWj9r4UKFyI
+	qr4aqryakw4DJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xUVZ2-UUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt5ZgABsc
 
-On Mon, Nov 30, 2026 at 09:08:24AM +0000, Alice Ryhl wrote:
-> On Sun, Nov 29, 2026 at 10:45:19PM +0800, Chao Huang wrote:
-> > The binderfs_binder_ctl_create() implementation in rust_binderfs.c
-> > allocates a minor before creating the binder-control dentry. If
-> > d_alloc_name() fails, the error path frees the device and drops the
-> > inode, but leaves the minor allocated in binderfs_minors. Repeated
-> > failures can therefore exhaust the global minor IDA.
+On 12/9/2026 3:58 AM, Eric Biggers wrote:
+> On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
+>> From: Roberto Sassu <roberto.sassu@huawei.com>
+>>
+>> Add a parser of a generic Type-Length-Value (TLV) format:
 > 
-> Thanks for the v5, though this fix has already been picked up into
-> char-misc-next via commit 16ecdcab15fb ("rust_binderfs: fix minor number
-> leak on binder-control creation failure") [1].
-> 
-> [1] https://lore.kernel.org/r/20261102144532.123432-1-adhyanshverma2010@gmail.com
-> 
-> Alice
+> Will this be another case like lib/digsig.c where something pretends to
+> be generic library code when it's actually specific to IMA / EVM?
 
-We should have picked up Chao's patch as it was submitted first. Or at
-least asked for a rebase after "rm -rf binder.c". Sorry about this Chao,
-we'll watch out for this next time.
+The TLV parser in lib/ is generic enough to be used by other kernel 
+components, since it is the user of the parser that decides, via a 
+callback, how the parsed fields and data should be handled.
 
---
-Carlos Llamas
+If the concern is maintenance, I already added myself to the MAINTAINERS 
+file for it, and I will handle any bug report.
+
+Yes, you are right, for now its only user is the Integrity Digest Cache 
+(patch 10). If the recommendation is to move it to fs/digest_cache/, I'm 
+fine doing that.
+
+> The format also doesn't seem like a good choice for a security critical
+> digest list.  A simple flat format would likely be much better.
+
+Could you please explain why the TLV format is not a good choice for a 
+security critical digest list?
+
+A flat format is what I implemented first, in the IMA Digest Lists patch 
+set, as the compact digest list [1]. It has a header containing the 
+attributes of the digests (digest type, flags like immutability), and 
+all the digests are concatenated together in the data block. Multiple 
+header+data blocks are possible.
+
+It turned out that while this format is very efficient to store digests, 
+it is much less efficient in carrying other information, such as the 
+file path (used to apply the trusted.digest_cache.list xattr to the 
+files to verify), or file metadata (which will be needed for using the 
+Integrity Digest Cache with EVM).
+
+Actually, I got the opposite recommendation from Jani Nikula in v5 [2]. 
+The strength of TLV is that everything can be arranged in the same fixed 
+structure type/length/value. The parser in lib/ only checks that each 
+entry header and value fit in the remaining buffer, and leaves the 
+interpretation of each field to the caller (the tlv digest list parser 
+in patch 10).
+
+Thanks
+
+Roberto
+
+[1] 
+https://lore.kernel.org/linux-security-module/20190614175513.27097-7-roberto.sassu@huawei.com/
+[2] https://lore.kernel.org/linux-security-module/87ikvaovnf.fsf@intel.com/
+
