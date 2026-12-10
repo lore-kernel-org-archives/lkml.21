@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908736;
-	b=S5w4W4AUJ1CPjde/xv4yjKeIEtYlsd/ZJ6utey7l5T+uBxVr2OcvQQg3hvOa/J4HQ53C
-	 GOPt4C+OvdABt2sffoT6R9EJkwk9y2DFtNZZELjlYzq7G4SQRG8OV9yZdZOfs+H74iy2m
-	 u1oTHdwkwJMPRsPLKrV1EO/m547DPyjOSsB+eGL5WMqjAxs4sr2KVXLo6RwwG8XrxZnoe
-	 g2Jk8E8CEIVD3b6cVUdD5uFexd51OrxRhvgW+BJX0PvwBYeW1jG6bhMlW0brRm7V8X1gD
-	 JimH6YReJgEJM2968iKR6uYV2CUjewhGAqfRfbEDl0/Sdimdscc+6fd2DZYF5M4szDA==
+	t=1796908738;
+	b=24YvGOq+Ogv62RfJ9Ar9u2vBAtC55Rw0U2DkixZ/ralU2Na5WofA4YEkARLvmsUt8UIQ
+	 CgqT/HsDSFI4Z4ZdAyu8kix9VfVk1p09uNoqZJw3BPPV7s3FS3FnSPfmr5q0TbPfmyb5Y
+	 5yFn6yI0fV5iYIjqeWLsjOd6A6oT30VeQZEgbdyfSlDlNXqLzWBm1r/bQQRM+il1YNJLh
+	 OAh2O53zyZx53o6j6UCzJA9mRU2tSyKlAD+8gVJo7Hucjd7DRqREwHh5YfvZEXAWL3nTC
+	 Bdq7zosbNk2/c5GivwVqIYUaSm4zPciUclJvDV8Risz2HuQSujAPY5HXkPrZHEBIsqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908736;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=g8h83AlDITZU2Tbdy/LPS52B0HOyrRNpnt1wgjIu3k0=;
-	b=BVBOJBr+Uf3wuzYM9Vt9FjF/L/d+pnuycqwa/LzOOxzG6z/rpHZz1kD5WMfYjhY6Ojzk
-	 PujBJBfBCQYNZ5V5SeVab43RVKdhgwXd6Q7UPh0qyOkJWKZltMIag5kT3gJZ0gEsolZBg
-	 CIb/BUUi2QiTXLgqN55PPJUMZaMfCHVX5jr/+0eXQLYosBX7f11AIJwVwIEt8wGoR1Df8
-	 2di64URg1QrsLy6sQOJxa+c6TgPz958Wp/QZyxO7VIj+cQuri7td7/ce330WAYxu1Q+EO
-	 NzDrysfSD4uIBS677Y8VwsaQbmC1LkUVnzdgXfoTJrvqdOnyGc5NWoUhFdLMQmOoRCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908738;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=DXDuQv0NvPQISD03LpEZCd3CCSV00Ab9GPZNEWoz79U=;
+	b=U34uQlW8H1cple3VcQLCmq7DQHW1BVn2GR94Yeb/45WfPNAX8gAGf1GZ/iiyrTHf6UYr
+	 oz8R7TAG7QuOu1+Ok/c+4idz5zmdHB4itXq8SCTFIhbJNkyfshyngejkzASwYTgn77sUG
+	 XSaP/ypu8IhXk4j+XA3EZKZkkGORhBeNLfyinfwyGuu64lHXCoSBS0gOpPK3OQ2TzQt/d
+	 7rs9UH/ZZ9ywMjd38rpCpuza0hr87TQwyiU29+wRj5lLRL/zeZJnuFMeTGFXlY9k9TKqj
+	 QTo44tMgqZ+DovNqzSyMH+GFkmqzpmWtIHQgUR9E/HtHDNBr+sZeF/uuH77yZMjtNvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xtg1YenH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIgJoytN;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65043606A68A;
-	Thu, 10 Dec 2026 13:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5BA606A6A5
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC5BA606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xtg1YenH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037961F00A1C;
-	Thu, 10 Dec 2026 13:18:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908736;
-	bh=g8h83AlDITZU2Tbdy/LPS52B0HOyrRNpnt1wgjIu3k0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Xtg1YenHCSW9amSqhbqnBkoKZBFeT7c2j//QslDWz4UL2N4hNF31iYX3wC7xH+zOe
-	 VIzE158HXubqCT3Bi6k5gOoKG3agr+aUaJWK525zvUbtDCDijSVELbHy15QmLSuT8+
-	 ZIw3IFFegOqRCT5BdHO6xnwV2FQdByvUJGRg3LuZWY9v7PSZoBKiGUiGaHizw+bqNy
-	 5dphKzrqZ+fY9KO77toeBRDz3aYivtb75gFcD/morvtOeBiXKQNw5av9FLespj7/C9
-	 4Y7FJMdq6pRmUno0bVlzUuS3NKLdRclU92wuQghO2VqTsVJvPG4fSgX4QVNqDXY4yp
-	 2FEERyaQio0aQ==
-Subject:
- Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-From: netdev-bot+sashiko@kernel.org
-To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
- jonas.gorski@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- linux@armlinux.org.uk, rafal@milecki.pl,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 13:18:54 +0000
-Message-ID: <179690873454.3148.1949339044544269665@kernel.org>
-In-Reply-To: <20261207221352.64396-5-wafgo01@gmail.com>
-References: <20261207221352.64396-5-wafgo01@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIgJoytN
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6d68de53053so1592240eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:18:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796908737; x=1797513537; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DXDuQv0NvPQISD03LpEZCd3CCSV00Ab9GPZNEWoz79U=;
+        b=rIgJoytNP2+qt7TMhyxnXmv/SaE7OLaD7h3JtLyuRp0jzrSLBhTMT8cclQJRhlmHGK
+         yNT/YH8eXGwwafxb5iWXXzKJTPqciQlqRqw5DdgnBrgVjbF5ehDzO5OIHKdT7jybMoOd
+         NIBXxFcIU/CKmKPckqrqpRBUbjind+4W9DFqYMwLxKcECYGTicjzj4sc3YIn1taKHnJs
+         v/rm6DXCaWBXkuPax5B4JJp6UOUYFcsB4b1EFVijixe5XHItC2IOhz8i9KFJt8ePVBFW
+         pwKlgh1z7n9C03uvIUU7muwPy8Lvg9i/I3b6e924gANmEHn1kYuVQP2li7dz/Hrt75vN
+         Or6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908737; x=1797513537;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DXDuQv0NvPQISD03LpEZCd3CCSV00Ab9GPZNEWoz79U=;
+        b=O/ndbzJfI1GZjZG+KuL7oyggAJ4xGjk0peozlDovK988aZiUSKFT5ld+2HXS4Ksksl
+         QKhKhqwEyw9LllcD1QuUkMx0xCvGhjyEfQ/vEDT5leTmUm+r48eJZOOcczUxQQOoBbYa
+         /wdLKtaBgcHvqTDDkJARUxmA8OfbsfQS+7+xVQnLdWU4H0dRB/VT0kUL00JxhqKxTji+
+         8Yyq9aMxUtr/MbB7EO3/1I+URuyQ3WFzowqECJ3FcZ3Ptnls3N4yZ4VnhdYdyhialG8c
+         Plq9Mc3b7hBZZeoe8hJnFfnCXOZV8uFOYJK2o9df1ehWPcLKru5/k6QB1nuoTV6HWyfC
+         39Zg==
+X-Forwarded-Encrypted: i=1; AL+hErEnjiBeNIJmqYy4E0dSfSRuVLs679f3my+WZkevkiGlptgWiq5HXrUc9fHlbKLJETuNCe/qCn49pilLxNM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z83WZfdckqe3+ai/UXkjb5rJSXVwCE+GK1eHiOljdNjXUrQRu0k
+	qf5aUTXneShZh3BJpa0yv6WQ9+KQbCwU39Qvvz5HfzC4AN6ASw3Tdx2P
+X-Gm-Gg: AZFdTZd9l0N4SsKyJ75gQiMjxF5W1o/SK+afdQ3LrJEnKRgx9+eJ40/TofsnMMjXnKP
+	qcrvQ2uQ2Pxti3Q3UnZv7GOM8zMBbQ4OVDVW/g2d+rA2Qwue4sVaNNe6qhlpMoywDTBD5Nu8S7I
+	298dujsPCmxl2nVlzDdOM38jSxylQXaEcjl18VR4lO6A3ClqQOu4ofsfPjl5GAbERrlGF6mPTnj
+	oby8l7wZg0dxFhQpZHaQUUci8uMGHOPIlDjkclk1beOy7bRaXAAZnoR6t7ES1DBNwWfwMo7cBzr
+	ENmEyDhTegTB1/Nbv2yrubQPkRmIOSAl6Y4+QmdlsDUXrgUZj+xqFkj4E5z5Oln6eP3gtSD/lwc
+	RaAP7lSo+8IZpH/tQnZz5bQqbOE92ZQ5HeTSDt8rkUOTTlLy6r3GZ8QqNVSHE25WNW8acb3XI0W
+	FrtnEtBZv1mBHGiysVduqclcrQtZXLiP1VGcKV8uc2BLOOEW9dErmp+a8OJAMhpF2Fic26dMSIH
+	rWY3oPAWtpEPOugk7k+poVyvSTPtLWbZVFRXUA9goD+3bWLWfKJTDxj4i3wR9DuQjfLSGP5SyXm
+	UVyBv7zeDUydP26m+w/jIKRA4Sr6I+BB8WH1yeXI2mo9FZLWZyUlgWZW87sz
+X-Received: by 2002:a05:6820:2219:b0:71a:f5b7:e0c6 with SMTP id 006d021491bc7-71c29c20861mr4970601eaf.51.1796908736695;
+        Thu, 10 Dec 2026 05:18:56 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:66::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d936e8fsm5245827a34.5.2026.12.10.05.18.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:18:56 -0800 (PST)
+Date: Thu, 10 Dec 2026 05:18:55 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Krush Chavan <krushchavan@outlook.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH] mm/selftests: add a test for mempolicy
+Message-ID: <20261210131821.3155944-13-joshua.hahnjy@gmail.com>
+References: <20261210130042.3674640-1-joshua.hahnjy@gmail.com>
+ <d9d380d2-459c-42e9-b0fe-7183f9674a3c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,199 +102,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d9d380d2-459c-42e9-b0fe-7183f9674a3c@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Thu, Dec 10, 2026 at 02:11:30PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/10/26 14:00, Joshua Hahn wrote:
+> > Krush Chavan recently reported that the mm selftests barely cover
+> > mm/mempolicy.c. 
+> 
+> Yes, I like that.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+: -)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> I'll wait for detailed review (and will review myself), but this is stuff for 7.6.
 
-- [Medium] The SerDes BMCR write in b53_adjust_53134_serdes() does not go
-  through the block window that every other write in the sequence uses.
-- [Low] Series ordering leaves one commit where 2.5G boards have a broken
-  CPU port, and the commit message does not state the dependency.
-- [Low] The BCM53134 IMP SerDes bring-up is written into
-  b53_phylink_mac_config() as raw magic-number register writes, instead…
-- [Low] b53_adjust_53134_serdes() writes B53_53134_SGMII_IMP_EN (BIT(0))
-  to the whole 8-bit SGMII control register (page 0xe6, offset 0x00)…
-
---
-
-net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-
-When the BCM53134 CPU port is a 2500base-x fixed-link, this patch
-programs the IMP SerDes from b53_phylink_mac_config(). It sets the IMP
-enable bit in the SGMII control register. It then runs a sequence taken
-from the vendor driver that puts the lane into fiber mode and forces 2.5G.
-
-> The IMP port of BCM53134 is a SerDes. Until now it worked only
-> because CFE did set it up. After a switch reset it is in default
-> mode and no traffic passes.
-
-[Severity: Low]
-Should the commit message say that the switch reset it refers to was
-only added earlier in this series?
-
-Before this series, nothing reset a BCM53134 on non-BCM47xx platforms:
-
-- Without CONFIG_BCM47XX, b53_switch_get_reset_gpio() returned
-  ERR_PTR(-ENODEV), so b53_switch_reset_gpio() returned early.
-- b53_switch_reset() only soft-resets is539x() and BCM58XX/BCM583XX
-  chips.
-
-So the CFE SerDes setup always survived probe.
-
-The reset first becomes possible with "net: dsa: b53: Get reset GPIO from
-device tree". Then "net: dsa: b53: Allow 2.5G on BCM53134 IMP port" makes
-2500base-x a valid CPU port mode. Only this commit reprograms the SerDes.
-
-Take a DT with reset-gpios and a 2500base-x fixed-link CPU port. At "net:
-dsa: b53: Allow 2.5G on BCM53134 IMP port", wouldn't its CPU port pass no
-traffic?
-
-Could the patches be reordered or squashed to close this bisect hole?
-
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index 2a18a63931031..3b2ea282d00e1 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
-> @@ -1519,6 +1519,30 @@ static void b53_adjust_63xx_rgmii(struct dsa_switch *ds, int port,
->  		phy_modes(interface));
->  }
->  
-> +static void b53_53134_serdes_write(struct b53_device *dev, u16 reg, u16 val)
-> +{
-> +	b53_write16(dev, B53_53134_SERDES_PAGE, B53_53134_SERDES_BLKADDR,
-> +		    reg & 0xfff0);
-> +	b53_write16(dev, B53_53134_SERDES_PAGE, 0x20 + (reg & 0xf) * 2, val);
-> +}
-> +
-> +/* Force the IMP SerDes to 2.5G, sequence from the vendor driver */
-> +static void b53_adjust_53134_serdes(struct b53_device *dev)
-> +{
-> +	b53_write8(dev, B53_53134_SGMII_CTRL_PAGE, B53_53134_SGMII_CTRL,
-> +		   B53_53134_SGMII_IMP_EN);
-
-[Severity: Low]
-Is this meant to overwrite the whole 8-bit register at page 0xe6, offset
-0x00?
-
-b53_regs.h only defines BIT(0) of this register. Any other bits, whether
-set by straps, by CFE or reserved, would be cleared.
-
-The other port setup helpers in this driver all read before they write:
-b53_adjust_531x5_rgmii(), b53_adjust_63xx_rgmii(),
-b53_force_port_config() and b53_adjust_5325_mii().
-
-BCM53134 also has port 5 enabled besides the IMP. If this register holds
-fields for another SGMII-capable port, would those be silently cleared?
-
-Could this read the register with b53_read8() first, or add a comment on
-why the full write is needed?
-
-> +
-> +	b53_53134_serdes_write(dev, 0x8000, 0x0c2f);	/* stop PLL sequencer */
-> +	b53_53134_serdes_write(dev, 0x8300, 0x010d);	/* fiber mode */
-> +	b53_53134_serdes_write(dev, 0x8308, 0xc010);	/* force 2.5G */
-> +	b53_53134_serdes_write(dev, 0x834a, 0x0001);	/* os2 mode */
-> +	b53_write16(dev, B53_53134_SERDES_PAGE, B53_53134_SERDES_BLKADDR,
-> +		    0x8000);
-> +	b53_write16(dev, B53_53134_SERDES_PAGE, MII_BMCR * 2,
-> +		    BMCR_FULLDPLX | BMCR_SPEED1000);
-
-[Severity: Medium]
-Does this BMCR write actually reach the combo-core BMCR?
-
-Every other write in this sequence goes through 0x20 + (reg & 0xf) * 2,
-which is the block-mapped MII 0x10-0x1f window. This write selects block
-0x8000 and then writes raw page offset 0x00, which is MII register 0.
-
-The blocks used here belong to the same Broadcom XGXS/SerDes family that
-bnx2 (5709S) and b53_serdes.c drive:
-
-- 0x8000 is XGXSBLK0.
-- 0x8300 is the digital block.
-- 0x8308 is MISC1, and 0xc010 is FORCE | 2.5G.
-
-Both of those drivers reach the combo BMCR through the Combo-IEEE0 block
-0xffe0 at MII 0x10:
-
-drivers/net/ethernet/broadcom/bnx2.c:bnx2_init_5709s_phy() {
-    ...
-	bp->mii_bmcr = MII_BMCR + 0x10;
-    ...
-	bnx2_write_phy(bp, MII_BNX2_BLK_ADDR, MII_BNX2_BLK_ADDR_COMBO_IEEEB0);
-    ...
-}
-
-drivers/net/dsa/b53/b53_serdes.c:
-	reg = b53_serdes_read(dev, lane, B53_SERDES_MII_REG(MII_BMCR),
-			      SERDES_MII_BLK);
-
-drivers/net/dsa/b53/b53_serdes.h:
-#define B53_SERDES_MII_REG(x)		(0x20 + (x) * 2)
-#define SERDES_MII_BLK			0xffe0
-
-On 5709S, raw registers 0x00-0x0f are AER/MMD-mapped, not the combo
-BMCR. If BCM53134 works the same way, the combo BMCR keeps its reset
-default with CL37 autoneg enabled while MISC1 forces 2.5G.
-
-Could the IMP link then still fail to come up after a GPIO reset, which
-is the case this patch is meant to fix?
-
-Raw MII 0x00-0x0f is not block-mapped in this scheme, so the block 0x8000
-select just before it would have no effect. Could the vendor sequence
-have been transcribed differently at this step?
-
-> +	b53_53134_serdes_write(dev, 0x8000, 0x2c2f);	/* start PLL sequencer */
-> +}
-> +
-
-[ ... ]
-
-> @@ -1678,6 +1702,11 @@ static void b53_phylink_mac_config(struct phylink_config *config,
->  		if (is531x5(dev) && phy_interface_mode_is_rgmii(interface))
->  			b53_adjust_531x5_rgmii(ds, port, interface);
->  
-> +		if (dev->chip_id == BCM53134_DEVICE_ID &&
-> +		    port == B53_CPU_PORT &&
-> +		    interface == PHY_INTERFACE_MODE_2500BASEX)
-> +			b53_adjust_53134_serdes(dev);
-> +
-
-[Severity: Low]
-Would this SerDes bring-up fit better as a phylink_pcs than as raw
-register writes in b53_phylink_mac_config()?
-
-The call only runs inside the existing mode == MLO_AN_FIXED block.
-However, b53_phylink_get_caps() advertises 2500BASEX and MAC_2500FD for
-the BCM53134 CPU port in any AN mode:
-
-	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT) {
-		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
-			  config->supported_interfaces);
-		config->mac_capabilities |= MAC_2500FD;
-
-So a CPU port described with a phy-handle (MLO_AN_PHY) passes validation
-but never gets the SerDes init.
-
-b53_phylink_mac_select_pcs() returns no PCS for this chip, so phylink
-cannot see the SerDes state. In-band mode would always report link = 0.
-
-The patch also adds a second block-address accessor,
-b53_53134_serdes_write(), next to the existing b53_serdes_write_blk() in
-b53_serdes.c. That one is hardwired to page 0x16 and only built with
-CONFIG_B53_SERDES, so reusing it isn't trivial.
-
-Also, unlike b53_adjust_531x5_rgmii(), b53_adjust_53134_serdes() logs
-nothing, so a skipped setup leaves no trace.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207221352.64396-1-wafgo01%40gmail.com
+Great, thanks! Sorry, I'll be more clear that things are intended for
+7.6. Have a great day David!!
+Joshua
