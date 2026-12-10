@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891286;
-	b=A3CkgOV4YM84O/Mf3jpm+Fw0qTOPb5MMkcGdFKkHq0Ah2et5vS/W4vUfaiSW9502KoOq
-	 LmyHioKV9ifLToTHkJw0hDJDBk25Vo312EzNGa08K81zO7Jp4ThWowRPYSJE75YgGzMfz
-	 kzMHISps+N3xyTAvLVT3EdJbOvCENr1o5Km8uqSxwoP8/R1hCISemrhEW6LMIJwnBDEPX
-	 c2lLVbNwDW5GvONw3+Lf9znoFilCX3RzyFo2vKOva6SlyhSVe2qBYe6AQUy3Ei40LRcmN
-	 2nURBWVm/6Re+jHmbjIfdcATPONZqlpkzRUYTae53+DiJonFq/g4xesMv5bPK3UQUbw==
+	t=1796891355;
+	b=mULDStlEwYsEJizdiihVcnk5zn7fq8bXcKmrDaiyowObhp3w+46dgettYb4ksvlHZuiV
+	 1XbnEEmSuBCH+Vci1fQ+ZNQp47y2Un8H4KWeFR+kmAv26RUtQwb9OlXxR2bUcn9cfQgc9
+	 4h5j/cjMiirUn+5+yG4pT4LtXtkcrQSgZFDr2uhf84dwEehZgwSGrsZAoKUlrUjoH6go3
+	 Z/7cyaY5mp7yZkUvn2WmJqjtl6caR249/rb/kzWE9/NxwFgI18UqrD9LBbjckZHnBthsA
+	 /b+zv/xV8W5kOxQh6fmmXw00ikjHZwGzPSIIqtHTLmWNvcyYtbvZxeOaPRluh85wvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891286;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4ivgDSNCk3MgAuXw2sr1ogcanZekFlaDyBU2PBnCMw0=;
-	b=n0LsuH0zea8VMuIFxk1xw5R3UKXd2bRWwglyRQaUfLfb3pi23ERiYzQs9HU+Iuk6ANXZ
-	 pIF0L+tA03gbCxhPM/yLI9dOWf71waWeFmatE12mAED2VB+1hmGchWLnLO+DMw9aLFckN
-	 E1sYg2L7G5wHXr735KSxK0ZQkTLPjPspLLVpsKcwKVejQnXS7UmKtPJ5rkQ7+HYztEu2l
-	 Av6RSC9hBOLcq/4gnoG9X0TcNxhypnyLDLZFqSB3Z7sjed28bDoM6ethzF8p4TiC66Tlt
-	 taroCAoTFaFPLKKSJ8IJ1+bCowQmPyR5kDvFHkDmO97pOqFyj8yqt0cyhkYqlU9BpUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/1QHz7fvHLwL0h05TSBbfzmcNFGIriHOIC1PgEM8ROk=;
+	b=esqJfwDnyAwEyMTL40mK+ZjsJRDxNbRFlMMta7ne7PG25mmTB1UBuKHUssfdmCQokUAC
+	 H9pLzBGRqtSmdehXokAVMD2ovaOXl3snH29Ha/Fq7OV5Ls9c/XZc9wY+St0XbUbdC3mEg
+	 8NAJo0TJRY4WBxKru8h3ufPb8zBCrmOS5wfI9Mz+3g6uE9PeknywXYs5j8t2nmqIDliDO
+	 n7jotkXi/9QM8EiXSrn02fCGQPucDPBVdJ256hTo27jycFM5MktugIdph/UjvQJwo/wNO
+	 ETL2xf9ODQIf1hX6Q4ZoAgVwpqGm4hSqDV8vgb8/lpB5Yt3J/geceJc/gYehuOdmUYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Inr40j1r;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFJg93yW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B602606A688;
-	Thu, 10 Dec 2026 08:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B602606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F2A606A31A;
+	Thu, 10 Dec 2026 08:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Inr40j1r
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=4ivgDSNCk3MgAuXw2sr1ogcanZekFlaDyBU2PBnCMw0=; b=Inr40j1reR1nPauddfvr87Nu2i
-	OQQqq9MeM6JqCY/5uCoOHrpfEkfNoJH7CrhW0gS88pXbi50UV15RoXOWDy+AO9j0wrMCJFrv+JuxE
-	4DhGSwYgd/QGr7334latG2eXyEI44Tk51eka8upnuB7emms7VjWJCNbitLXAFlapC25cqgbUKkdL1
-	3nPPdmdnuWUO7D8HZbQMPGqsOqxxm/9FTLDL0tzVCk0F2pil/z4tU02VzQ4fLxFSWqiUjgJW3dvwh
-	Srz33zjWh/6NrgvQWitZ9U3KtOOJXPVSj5b6dI2nX24beIs1wozDJbPoZzoXiJGY8jbJTHx/4Pwks
-	mD7vKcMA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZVD-00000001QZI-0eI3;
-	Thu, 10 Dec 2026 08:27:47 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id D56DD3004CD; Thu, 10 Dec 2026 09:27:45 +0100 (CET)
-Date: Thu, 10 Dec 2026 09:27:45 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Petr Pavlu <petr.pavlu@suse.com>, linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind/orc: Avoid tracing the per-frame RCU read
- lock
-Message-ID: <20261210082745.GE2668564@noisy.programming.kicks-ass.net>
-References: <20261210045103.26247-1-zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFJg93yW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE231F0092B;
+	Thu, 10 Dec 2026 08:29:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891355;
+	bh=/1QHz7fvHLwL0h05TSBbfzmcNFGIriHOIC1PgEM8ROk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hFJg93yWn9zOhFEJq2LazFkuXLDCbqVP2XsszvQTOUBy2hrjRSu8WuZ47+zcXSDhp
+	 TZ8ByVTHCGhS8O67rpjtOqqaqZNM3gtNQ4wRE7ltebO/oGDnJLRW04bId0kN2hLqz8
+	 3Q/rWU7d7FrxLwfaBX0XWShGDZ/SrxzcoNOALe75nnD2cj+0mKxuTdQBjVrATf3c50
+	 H/o9vj4DdSR72rtG2Yquo9NK6potOTk7GYQzrA9vocaO8n31OaCD5azpcQ2FB7h7Ot
+	 wWj6wVQdjIRFYgObTZ0lOlbpFMcUZyNFmODPD2dtWFso/pvLOQep0gMaHpoKgKM3mC
+	 9e1L6/zcoJwCQ==
+Date: Thu, 10 Dec 2026 16:29:11 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Cc: Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, shivakumarmar@google.com
+Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Re-register cable on
+ late SOP' discovery
+Message-ID: <axpi1y__uIyQfVoh@tzungbi-laptop>
+References: <20261210064517.2061918-1-shivakumarmar@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,40 +64,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210045103.26247-1-zhaogongyi@bytedance.com>
+In-Reply-To: <20261210064517.2061918-1-shivakumarmar@chromium.org>
 
-On Thu, Dec 10, 2026 at 12:51:03PM +0800, Zhao Gongyi wrote:
-> ORC holds an RCU read lock while looking up and using a frame's unwind
-> data. With lockdep enabled, perf callchain sampling on the
-> lock:lock_acquire event can re-enter ORC in the same context. Perf's
-> recursion guard limits further sampling, but the first callchain can
-> already re-enter ORC.
+On Thu, Dec 10, 2026 at 06:45:17AM +0000, Shiva kumar Martalu Gachanti wrote:
+> When the EC negotiates with docks that trigger repeated VCONN swaps
+> (such as in DRP Try.SRC mode), SOP' cable discovery can be delayed.
+> Currently, cros_ec_typec registers the cable sysfs object early with
+> blank (0x0) identity VDOs and marks sop_prime_disc_done = true.
+> Subsequent SOP' discovery notifications are then ignored, leaving the
+> cable identity VDOs blank and core cable descriptor properties (active,
+> pd_revision, and plug type) stale.
 > 
-> In a lockdep-enabled QEMU run on 7.4-rc5, a backtrace taken by NMI during
-> an RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
-> 
->   <IRQ>
->   perf_trace_lock_acquire
->   lock_acquire
->   unwind_next_frame
->   perf_callchain_kernel
->   ...
->   perf_trace_lock_acquire
->   lock_acquire
->   unwind_next_frame
->   arch_stack_walk
-> 
-> Use an rcu_notrace guard for the per-frame read-side section. It retains
-> RCU read-side protection, static lock annotations and rcu_is_watching()
-> checks while omitting rcu_lock_map bookkeeping and the associated lock
-> tracepoints. The module latch tree uses rcu_dereference_raw() and the BPF
-> fallback has its own lockdep-tracked RCU reader.
-> 
-> Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
-> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-> ---
-> Changes in v2
-> - Add an rcu_notrace guard in rcuupdate.h and use it from ORC, as Peter
->   suggested. Retain the rcu_is_watching() checks and static annotations.
+> [...]
 
-This looks a lot better; I'll wait for Paul to chime in on the RCU bits.
+Applied to
+
+    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
+
+[1/1] platform/chrome: cros_ec_typec: Re-register cable on late SOP' discovery
+      commit: 25484d889f8eef3ca1aa5ee00b72d585569879f8
+
+Thanks!
