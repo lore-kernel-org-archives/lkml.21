@@ -1,105 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905922;
-	b=khCNiqo0zu764NpF/VoBVdG1JFg49oCtGuCFS6GF7zFBgxOm+yKUdYHa7ZVugfPOaOML
-	 aH/TBrrjnTVGlqzrS3WveRl5bcVKepru+eIZQxBPlb0o12EQwGWg+Q7dsS4I7O5Ob7spW
-	 HpafgBRtybkXWxD90cwd+uM21agU+j/NwN91TFixY+6fkkBI71SaceCXRKM9KaBkoeyV2
-	 qFTFKL2SaAJkNFaTtgtikAQ36YP6qm8km+gZWjz8MRbXhqaNkQ0HmKEASNqoBC4SdfIxa
-	 ABr+QMQnuwrh1I25v4x355KA8HZAVpZNcgIlOo+pZBxuDeYEHo3NvoWPNwcrjEEhGqw==
+	t=1796905993;
+	b=EefWRdflSe81SupgzmqJJbNe/8J//GmyLgHg3WvRTfJ6F8Gmribuii6BnU9uLw7fljae
+	 oL4jzwWyhlHRek3WC371SWkYGfdUuDeSYPadNWIzCArZT4tk9wYpTuAUfbKBUiXfjAI9C
+	 UhYFddAETRchkWA8cVaXCHawef+NRLNHAE24YZLHL5HyDgC/S+KqxCSNFDMdmberP2VMb
+	 CArjOHIoPlBDf44tmiwYrckcr8YyCUSkDRdNBTvqIR/lBQdnvyKNnaLQOKp1Aw48V87Tu
+	 wa/2JV8hVwwQtNFik+mwsBY1Z6X1P0ngfPEPS/W9D9uWH+vRGEazpa1jrNVmRXFVFdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905922;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZLpg9KKFYaeNdYX663UZpItyXffYKOLYLkgsDHGGl+8=;
-	b=kyj0wKQHvCUEDgZDR+HXOHlAkDlCGMVxRkIVQUW1wSF+4G49leRzQjvKfFTWH7yABf5O
-	 THF6E3LogjXWVEbP29LponTb1EQtVK7p1ub/lpYAfVHFDogYHVpM218hGBH22ydYoHKQ1
-	 4PFP0tH3MnsgYtTGFxz8t+tk2ir4tE22hU4IVX5QH7hEotEbDmNm3/CYWnmuUPlSGCHnw
-	 ofNdGZU50KgRS8IBq1IJfPuHxOYejYy6EOKRuIh4u5Tmn2BpU6gyXDnPB8PRDBBnKFKXY
-	 nLMo61a8NfG59A0y2d2KaulNcXe8lyX6IPpDkjdP8szup2rklB/k3JHGxjGWOeBNKqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905993;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+	b=DnFy8o6VEMpyMyQu4hjZ3oRijAnMsc21AEnie8jojvowXwCZVXb41SfMDVzRHKm9yOIi
+	 troE26szKYdLmUDFg/QNyWWzQRXEDoo5wAYJ1uvRPuXYER6X3IRYE8+o+H+ZheDEONu0Q
+	 0Eg4vKT99DobIEsNUObLNMob/KnXwBwuQzWqDLp1abKwPoJEVgtyZQZUhMHJ0Z807znRT
+	 T7dJ1pQpVTBAWJOM/ynGW+CNP+InRbFPUCu1Gur8Zw0KYxTeOr5VKxlwAJ1BFV62FJfSa
+	 k6+M6tGC5CawfxTtNQQ1xi4DPPOyIMMiDCaA52UFI73YBN82rvbdiUbfhF2viPR1DhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh27mF8k;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=irUJwp2E;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=d3WF99ho;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC85606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AC85606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A019606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A019606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gh27mF8k
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3869f03af6aso1012158eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:32:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=irUJwp2E;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=d3WF99ho
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796905992;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+	b=irUJwp2EKemOVxNcmL/q8BMx04SD0vPZbHejI+JXc9aecT6mIFzKBVZYym2sLUqDkvOsiB
+	hDVUpER/NNE0yx4DXWFeADhpn/Dzy2KF0Bzf5kgGjbVXLCm+8hK4KHzVRf+KXdcmWFQVMU
+	8kbHnUaDczGKRl6nttug1S1m+NfPZnA=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-416-cPVN8-gxOBeBm2N-tJ3Ubw-1; Thu, 10 Dec 2026 12:33:10 +0000
+X-MC-Unique: cPVN8-gxOBeBm2N-tJ3Ubw-1
+X-Mimecast-MFC-AGG-ID: cPVN8-gxOBeBm2N-tJ3Ubw_1796905989
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso5922895e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:33:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796905920; x=1797510720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZLpg9KKFYaeNdYX663UZpItyXffYKOLYLkgsDHGGl+8=;
-        b=Gh27mF8kXiRuPXWHKxksdZ0zM35fCnSVkJ7HIvSgp3Kuf5J5tOIOoBGvnOEmMzfCyo
-         kF2m9sgKCmtZyPlbqkUxWRmcIxX+h0UBJ8wIi31XMSU5p62E4Yfn+7VI+qFAthndGlyi
-         VSh1wIK+U3g/W7RaFwOnCtawCe9ZT2wbPKcJoTj+nJf+AsUHAz9ROlsA0q7K3TPeSeDY
-         Filjeo+0MsmaZnKUV3S1dJm5dPxKKkd3aZTIldacEwl3pqhHTeDuk/3g/+8LWXBmCRoK
-         B6ZuLbUgRYtqNDVfBBPXPVIiwbgS/3sjtGaP6qSzFSjqLtcS9iiZsVnuANe63h8UdyME
-         e6Mg==
+        d=redhat.com; s=google; t=1796905989; x=1797510789; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+        b=d3WF99hoeVO+gikJ0D4JLZJotwxD0FhuMrNTxSzhi9xtIDcdNqNcFCGqGxGeaPP5hE
+         p51NoL25s6uOew7XfLCfbe5azf2O6hODp319dc4hxDDHXb0M6Md9GgtMZpD4wFL+78U/
+         7WHYw4uTqnsiBzKgSJVdmWvY2P2D5mjIWaONkMglaI7yX+WucdlAAK5mhGn3vEHY3v4+
+         I42gj+KgSJnTJerN9krETiencPYbyC1CSvQxiUlC5N2+XjX5Cb+FZUBhqpJtQgc8S0Wn
+         5pd5msvH8ENnrzsQ3YQeHF7djy0Z6jst9nkankDBJtigWXcEoYhDWazPn8nnFWH4+h2Y
+         bCOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905920; x=1797510720;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZLpg9KKFYaeNdYX663UZpItyXffYKOLYLkgsDHGGl+8=;
-        b=R3arIM07s/HTyzHjFx9OEhVNPHGpfvVfsDM4OzWRbsorFSkJWtkdKLgbfGTg0il3hQ
-         zgmIGE0yAeHj8YsCzMHojyEcWX822By3nU1IBDX9ELLe1g8VtqAjZ8Fs/EVLvMpufpvF
-         YvKrhVsPMzqXUS1UKTXM0iE0kLUW3Xbha6VKX3JAfvi3SRmXvopZaRNAzy8HyD1KBOAj
-         Jp9lc7/Ge7J6RJDfcZXhBTVnc1UOOnbauv+9r0pdk+snooSIdnjWJoXvnbYBC8qUfUJ3
-         U1SwZ/ZFx6GXePf68Y3nd1sKMK5PwQt6D4wDqdlpnt6xrdSU6digJOd5cc89EAB6rAcc
-         nBUQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8BjFobG0Vkswgf1KCJGNWnHA7DGK8HEuQHkMsnaarwnQvdUfJVszYJFRz36KP7sxuiJPkaANfh8Hp8vM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zgecHP3+ZTIpruWzxDyRl7yNwk48+l7ivnp6uhahctI+JQe72
-	IzG4x4e1udD/sYMpDCzzc4cA2QRfrV//elLqlefKM3hjiFb3t4CTcH9h
-X-Gm-Gg: AZFdTZcJq3olzhMjT61TjUX6xZiExxmXS4CxmKCbKVytBhNTiua5ZWf96nU6aB9Cmyi
-	fQpNwDiJS7bNgLf+VaIyc8gcuB+TqE0vYdTqzhX6oBzuxDvYxjgnuFnVqRkKGutNyAmtM44eVVc
-	WcF5sHAqpr6BMilzAb50ijKj1RFRRbYS6F7ddwoVNhksnwKNMwlKlFwm6V/n+JFCeTiWxjIb5mU
-	O1uDMA1Nv8f909ozFAr9DZrsm/vQfOLMP6HTxTdkVeRh/Zetkw4hnSTBm7k84Y+zxlKd3h25YUI
-	1PU2IV/AjMYxu4G+KEv3i7T/42Tt6JVIdzZEBzXoozNMe9OGKQ00QN0D9KQLfwhKDueXPNDpMoe
-	4W2NGVy2glPfIPGWQ+m3X20wL1a8VN1XY8vYoJHpk8iswXCRM6LFddnMGKlPoHwKJtd5MfjdrLB
-	ty2h/lkOXw7Qk9xFK48/iIIt4+iAAzpoW3oA2EiITalz52nLnn+ZbZHBOgytfCFv/eiA+4hQ1JE
-	o4ceZ+EfnL9i4skaeRniWC1nmJz0yd98oGJgmOzxYG36f4dlMxPf4MLrelGWssfb1ThppkKa9VK
-	Cg2gvXvBEr6JLvYvGTg1uzMxXccn4rnwRrPIi4G+zzHLkTpy5mdPju20+MolHtG7lawCqyEA903
-	rn+TD99zg9D8VP7tRJ75sbEM=
-X-Received: by 2002:a05:7301:3d0d:b0:383:9f52:e54d with SMTP id 5a478bee46e88-389ccaf5fd7mr3566232eec.8.1796905919987;
-        Thu, 10 Dec 2026 04:31:59 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm19984471eec.2.2026.12.10.04.31.54
+        d=1e100.net; s=20260707; t=1796905989; x=1797510789;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uTZXIntl6De3Lp5qVTmxRVw/BTrYemA7B1LjoUdNQrw=;
+        b=z3zKk6Xvy7LJtNGOl3r+p1IlBUMqUyacbn7Jg/4Dn2hVlkGnq7EDUHfSRDDfJMWFAH
+         5Y8SXdXJ2lIjyvGmAEAvsR1CdTFphgfQbISzGNZPWfRsqUpT2N7O3ei07770bAMLid8q
+         yJqW0wygxLmCUEVbbyMRSTM2n2tDTzNG3m3ZPpYDjGlALGLCXzRkzJQ3zfzhqQIxHSDu
+         NWD0jX9T9Eegxy4356j3XrdUVZLrPG1i2pYYsCzCNWtNTRwJEaRjzNJyIIapDqnYPs0A
+         jfvliwqwPOTqh783i74ZPRcf+3eRbvOItmPmzKeUYBuPFIMRiUrwJ1w6nk2TIYtSVREG
+         HkDg==
+X-Forwarded-Encrypted: i=1; AL+hErGnEmU3hCN8HVYjfC9NafxHHsUsDYWiYeW1Zk9ZmsO//aHFrF+LDCVB0gnHu2OT3uCUr5nJbopK27iuMNg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CxK+L8ejLvnx80lAvlzqBwVaEP/oHQOtfFD8pr/1fHx7IIM2W
+	iVtlmSzZyLvWDfI3MMR1L8vKo+ndMea0U/+VLw/cn/3CqG/mAAg2CzZ8m9Xx3/px7JK2qSt/ZRK
+	DNDPY1N/rY8YjeBAGp6KDboC+9OpKRMpRELxWd5P1N7FFHpWX0TvjykhW9a3jptd5UyahHBffDQ
+	EN
+X-Gm-Gg: AZFdTZeyYQG7Qo8BpNfInwZq3g17b6akWdJHqKD22iXNn1iDjf+3CGO4Z68vhd3T0mG
+	o7Zx+yVxY9r6ieKfNeFmTzsLxie8jwNMOVVzEHEBEnKkx+eRHdd+PZng9McBDnigpPiNTHNXt49
+	KRmWMDXe6b/IoJHS/quVO5Npf5FdffFEKH9nt+vF+T0pPvyqw5ieprlaYJ7cczUgwBwyo7IaB7N
+	+FvRGg8UO77Qph4AtZcEIi1CnfSTBXvXr9BXUzvdQzxkDysk2RmWolHTn5gT+9UfjLqZQI770+l
+	d/K50NLs/XC3XFGErKFkQCegCnWVF2XsVCa7paCoubA5uC6TrtDO2CzufhT0j1X7Opt+DF/TyeJ
+	o0dcalhQDeDSL8FEPkHZ9l14QHuoFsAquHFCxiqtvYs1T5mZv7htVTUIKJeh0G/oN3Y3T3lJkgh
+	TOUHM=
+X-Received: by 2002:a05:600c:e549:20b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bc0ed27e40mr73987655e9.5.1796905988971;
+        Thu, 10 Dec 2026 04:33:08 -0800 (PST)
+X-Received: by 2002:a05:600c:e549:20b0:4bb:8701:bb14 with SMTP id 5b1f17b1804b1-4bc0ed27e40mr73987385e9.5.1796905988609;
+        Thu, 10 Dec 2026 04:33:08 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([178.243.218.115])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a00f40bsm49107485e9.5.2026.12.10.04.33.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:31:59 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	co+ee82944c9f40b611@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] perf/hw_breakpoint: Publish attr.bp_type under bp_constraints_lock()
-Date: Thu, 10 Dec 2026 04:31:04 -0800
-Message-ID: <20261210123103.1212333-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Thu, 10 Dec 2026 04:33:08 -0800 (PST)
+Message-ID: <d07a32d8cb0b90f459ed1364b63837a03519fafe.camel@redhat.com>
+Subject: Re: [PATCH] rv: Normalize opid IRQ state to a boolean
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Nam Cao <namcao@linutronix.de>, Karl Mehltretter
+ <kmehltretter@gmail.com>,  Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	 <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 13:32:36 +0100
+In-Reply-To: <87y0a1s35m.fsf@yellow.woof>
+References: <20261020035158.90190-1-kmehltretter@gmail.com>
+	 <87zeuixj7t.fsf@yellow.woof>
+	 <2ba80e37f3e5c025e5c0fb61a1a8d59c2859e741.camel@redhat.com>
+	 <87y0a1s35m.fsf@yellow.woof>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,99 +136,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-modify_user_hw_breakpoint_check() updates slot accounting under
-bp_constraints_lock() via modify_bp_slot(), drops the lock, and only
-then updates bp->attr.bp_type. A concurrent perf_event_open() for the
-same task reserves its slot before taking ctx->mutex, so against
-PERF_EVENT_IOC_MODIFY_ATTRIBUTES on !CONFIG_HAVE_MIXED_BREAKPOINTS_REGS
-architectures (e.g. arm64), task_bp_pinned() in that window classifies
-the breakpoint by its stale attr.bp_type and admits one slot past the
-limit. Releasing an event then indexes bp_slots_histogram::count[] out
-of bounds:
+On Mon, 2026-12-07 at 13:09 +0100, Nam Cao wrote:
+> Gabriele Monaco <gmonaco@redhat.com> writes:
+> > I think I would still send this patch in the next pull request, probabl=
+y in
+> > the
+> > next couple of days after a few public holidays.
+> >=20
+> > Do you believe this should be dropped for now until there's a clear Ack=
+/Nack
+> > to
+> > your change to bool?
+>=20
+> No, go for this one. Waiting for that will probably take a while.
+>=20
+> Although thinking about this again, I think perhaps we should do the
+> "usual" bool evaluation and not compare to 1, see the diff below. But
+> I'm okay with taking this patch for now, I will think about this later.
+>=20
 
-  BUG: KASAN: slab-out-of-bounds in bp_slots_histogram_add (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:662 kernel/events/hw_breakpoint.c:244)
-  Write of size 4 at addr fff000000703d410 by task init/72
-  Call trace:
-   ...
-   bp_slots_histogram_add (include/linux/instrumented.h:112 include/linux/atomic/atomic-instrumented.h:662 kernel/events/hw_breakpoint.c:244)
-   toggle_bp_slot.constprop.0 (kernel/events/hw_breakpoint.c:479)
-   __release_bp_slot (kernel/events/hw_breakpoint.c:615)
-   bp_perf_event_destroy (kernel/events/hw_breakpoint.c:622 kernel/events/hw_breakpoint.c:943)
-   __free_event (kernel/events/core.c:5808)
-   _free_event (kernel/events/core.c:5874)
-   put_event (kernel/events/core.c:5952)
-   perf_event_release_kernel (kernel/events/core.c:6062)
-   perf_release (kernel/events/core.c:6072)
-   __fput (fs/file_table.c:512)
-   fput_close_sync (fs/file_table.c:618)
-   __arm64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
-   invoke_syscall.constprop.0 (arch/arm64/kernel/syscall.c:35 arch/arm64/kernel/syscall.c:49)
-   el0_svc_common.constprop.0 (arch/arm64/kernel/syscall.c:121)
-   do_el0_svc (arch/arm64/kernel/syscall.c:140)
-   el0_svc (arch/arm64/kernel/entry-common.c:797)
-   el0t_64_sync_handler (arch/arm64/kernel/entry-common.c:816)
-   el0t_64_sync (arch/arm64/kernel/entry.S:606)
+Yeah good idea. The grammar in the theory probably doesn't mention this but=
+ it
+isn't a big stretch anyway.
 
-  The buggy address belongs to the object at fff000000703d400
-   which belongs to the cache kmalloc-16 of size 16
-  The buggy address is located 0 bytes to the right of
-   allocated 16-byte region [fff000000703d400, fff000000703d410)
+We can think about integrating it later.
 
-Inline modify_bp_slot() into modify_user_hw_breakpoint_check() and
-update bp->attr and bp->hw.info before releasing bp_constraints_lock(),
-leaving unchanged-bp_type callers unlocked for atomic ptrace paths.
+Thanks,
+Gabriele
 
-This change was developed with assistance from an LLM.
-
-Fixes: 26c6ccdf5c06 ("perf/hw_breakpoint: Clean up and consolidate modify_user_hw_breakpoint_check()")
-Reported-by: <co+ee82944c9f40b611@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Cc: stable@vger.kernel.org
----
- kernel/events/hw_breakpoint.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
-
-diff --git a/kernel/events/hw_breakpoint.c b/kernel/events/hw_breakpoint.c
-index 7a606213f33d..5c73bc155aae 100644
---- a/kernel/events/hw_breakpoint.c
-+++ b/kernel/events/hw_breakpoint.c
-@@ -645,15 +645,6 @@ static int __modify_bp_slot(struct perf_event *bp, u64 old_type, u64 new_type)
- 	return err;
- }
- 
--static int modify_bp_slot(struct perf_event *bp, u64 old_type, u64 new_type)
--{
--	struct mutex *mtx = bp_constraints_lock(bp);
--	int ret = __modify_bp_slot(bp, old_type, new_type);
--
--	bp_constraints_unlock(mtx);
--	return ret;
--}
--
- /*
-  * Allow the kernel debugger to reserve breakpoint slots without
-  * taking a lock using the dbg_* variant of for the reserve and
-@@ -779,9 +770,15 @@ modify_user_hw_breakpoint_check(struct perf_event *bp, struct perf_event_attr *a
- 	}
- 
- 	if (bp->attr.bp_type != attr->bp_type) {
--		err = modify_bp_slot(bp, bp->attr.bp_type, attr->bp_type);
--		if (err)
--			return err;
-+		struct mutex *mtx = bp_constraints_lock(bp);
-+
-+		err = __modify_bp_slot(bp, bp->attr.bp_type, attr->bp_type);
-+		if (!err) {
-+			hw_breakpoint_copy_attr(&bp->attr, attr);
-+			bp->hw.info = hw;
-+		}
-+		bp_constraints_unlock(mtx);
-+		return err;
- 	}
- 
- 	hw_breakpoint_copy_attr(&bp->attr, attr);
--- 
-2.56.1
-
+> diff --git a/Documentation/trace/rv/monitor_sched.rst
+> b/Documentation/trace/rv/monitor_sched.rst
+> index d3ba7edc202f..27b5784d9613 100644
+> --- a/Documentation/trace/rv/monitor_sched.rst
+> +++ b/Documentation/trace/rv/monitor_sched.rst
+> @@ -355,8 +355,8 @@ constraints when processing the events::
+> =C2=A0=C2=A0=C2=A0 |
+> =C2=A0=C2=A0=C2=A0 |
+> =C2=A0=C2=A0=C2=A0 v
+> - #=3D=3D=3D=3D=3D=3D=3D=3D=3D#=C2=A0=C2=A0 sched_need_resched;irq_off =
+=3D=3D 1
+> - H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H=C2=A0=C2=A0 sched_w=
+aking;irq_off =3D=3D 1 && preempt_off =3D=3D 1
+> + #=3D=3D=3D=3D=3D=3D=3D=3D=3D#=C2=A0=C2=A0 sched_need_resched;irq_off
+> + H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H=C2=A0=C2=A0 sched_w=
+aking;irq_off && preempt_off
+> =C2=A0 H=C2=A0=C2=A0 any=C2=A0=C2=A0 H ----------------------------------=
+--------------+
+> =C2=A0 H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |
+> =C2=A0 H=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 H <-------------=
+----------------------------------+
+> diff --git a/tools/verification/models/sched/opid.dot
+> b/tools/verification/models/sched/opid.dot
+> index 511051fce430..04192f709403 100644
+> --- a/tools/verification/models/sched/opid.dot
+> +++ b/tools/verification/models/sched/opid.dot
+> @@ -5,7 +5,7 @@ digraph state_automaton {
+> =C2=A0=09{node [shape =3D doublecircle] "any"};
+> =C2=A0=09"__init_any" -> "any";
+> =C2=A0=09"any" [label =3D "any", color =3D green3];
+> -=09"any" -> "any" [ label =3D "sched_need_resched;irq_off =3D=3D
+> 1\nsched_waking;irq_off =3D=3D 1 && preempt_off =3D=3D 1" ];
+> +=09"any" -> "any" [ label =3D
+> "sched_need_resched;irq_off\nsched_waking;irq_off && preempt_off" ];
+> =C2=A0=09{ rank =3D min ;
+> =C2=A0=09=09"__init_any";
+> =C2=A0=09=09"any";
+> diff --git a/tools/verification/rvgen/rvgen/automata.py
+> b/tools/verification/rvgen/rvgen/automata.py
+> index fd37ce304276..7d7a42329ba4 100644
+> --- a/tools/verification/rvgen/rvgen/automata.py
+> +++ b/tools/verification/rvgen/rvgen/automata.py
+> @@ -215,7 +215,7 @@ class ConstraintRule:
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 OP: "&&" | "||"
+> =C2=A0
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 condition: ENV CMP_OP VAL UNI=
+T?
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 condition: ENV (CMP_OP VAL UN=
+IT?)?
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ENV: CNAME
+> =C2=A0
