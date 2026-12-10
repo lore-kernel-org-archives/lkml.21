@@ -1,81 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922554;
-	b=ArguwDuS7F2NskNtK0BVN+Zog1FTDirpUE/x5O1zcUS6v4PA1R6CpLF0d+xh4FdxApbt
-	 GpMAz1iHyaDXVWLTb9mZ8UlHH0VOwtreEOVOtqFsQAfHYw0WvyLMubkyOtiI2vzkrc/TQ
-	 n8ql8H12MEWpYHaFlchVdH+r+AR+gDLq5Qmz6hyeXLqK8sb4J9rX/+dYaXceMkjOKCkNQ
-	 qOzuN7Mu657E6Jl8Ny7TrzZ5XB0uF+7fWCME7g+sZsRn+v+Jgvtpoxx6jRT70ZE7ogVbv
-	 KVgrOlkdRxL8GG17leN/n9eDuzUF1Pz6E2Ei/WLfG6hDUfr+1yHlpPA39vwRCEV1BWA==
+	t=1796922570;
+	b=ZhxP6Ajewcvvr215RBa5V7iVUI92ojClV6zxQrEUntkFaOEhlhyCYouuO5nfsxfXRyFs
+	 PWyH81Y8jjjgcuA1/0lSemCYg+7h+JYkr1Qv/NX3PAsqyhbteJNztq736Hx2ooCohQhWE
+	 Gm2+Kd+BlJFXGv2s4ex7lO0g8nPRpmx+BWj/sVTTXZQI/DsJdnXzwxS0czFB3xolSu/a4
+	 f23YV3SMQQJtmlXkrpt2OqT7hYwEsnlYX9kj7DWm6jmlAVMoi5/mKoUciqxhQW/SmQ7hy
+	 MvcvnHFch6ONXzmUM22zFqLru3ZIOeBXNZVhxkABzjlEHDAo5GsaCLF5MpKUgy6WkZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922554;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=tweorZ4h0B0TGUCVOfgPx+/5ixmMflM3VA/RZPORaeE=;
-	b=Ir3vGFZSSSpXyQAUV4lag+/YWgKf8sOE1hfavn6FNYL1N8LMa45kvZeBNSQyzrQcuzgP
-	 o0499J6W5IGAbcBF6j8GuQq9mR7X3CHvsdheemhDqkAOO41pgqsTycPcRW3bbbThJFu35
-	 ZFCc+emR2YrUc4ZTfbWe7fcNoqI1XKtCvu2kY1qbc4+DbQyrzzUJBcFxctpSSRx9baH+m
-	 iFSgg6rD4RvXCIUAmN3HaR37RAmP395/egvPlHyBLgzN3Fsucn0Ndgn8LpxZJ7yASMPoz
-	 xq2zTtTZwFtkSu7V8lLJNwY7VlsLYObkuYnKH6TyXiIIvbfrXUhFJrZNrjLVEhMcLDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
+	b=xUJQjwdGa9aGRHs84LENqWFapFD1u3voeeQOi12pZbWw2H4YwQdKXn/Bbcn02V3TgH4Q
+	 rSa1XkMD08o8SIfp7g3XzZ+hf/TrbDVCmNTchDYUm/cLyyQm7oo4z9H3OEioG8OKaMu1/
+	 v395TMWpDPUIMtYcNMk7jgmenbzK/VqTlTGcBO/cMGvttWlFcJZX7FOigtmeSukQa7XW8
+	 nxW18zVRJHYFgjqUwlknfGPechXVNrzDnYTiAthVtgCWQN54UOki7KSP164uJtVU/Ljec
+	 /wpfigpf4hzg/kvpmZAgdxEsG6oRJK/LGpPhS/bPwLOEJgz4jfLfnPNF5zhkPk18wmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rLNL1rsA;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MCQJcx+A;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4B8606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4B8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1629E606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1629E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rLNL1rsA
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id bXCExmV7wAR1ibhdpxxqZy; Thu, 10 Dec 2026 17:09:13 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bhdmxYfPjkya2bhdnxD7dy; Thu, 10 Dec 2026 17:09:11 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1adcb9
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=JI0XgEej8qAiPvZTOIMA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=tweorZ4h0B0TGUCVOfgPx+/5ixmMflM3VA/RZPORaeE=; b=rLNL1rsAQDm2xJf+v2BiuqP562
-	h342F/D3Jn+cqHK1V0DHMGnufN39uUX5+wlua7CfkBNOttY6nfHHjZfavsJmysg8hZp7hyCSTLwxC
-	YNvHwYYCf2ug6QnpTfrWLZT/kWMl7/JPZ1NTaGWpivIkoXZpnki6RcjyvRHFYlLptB5AQg+di64Sv
-	ptCUevZidpDTEtth7Ar/1yuTzzy48AJmhtfWRjHwvzvOHIoT80QdA1n4YKDGlkYUhT3tMpJVZYcez
-	xWZXSY6aEk5S7v1Abu6+4VfQhZucu8qZqHVyBVA1MlJBdeOZoj8X3xyoJoADdYgg93t18AA/jnUWv
-	8cBiOtRw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:32954 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbhdm-00000003ugQ-2DE5;
-	Thu, 10 Dec 2026 22:39:10 +0530
-Date: Thu, 10 Dec 2026 09:09:09 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: Craig Lamparter <craig.lamparter@hpe.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: Re: [PATCH] watchdog: hpwdt: Set parent before initializing the
- timeout
-Message-ID: <f1c40a91-14b6-4c53-8009-1637f14d94d4@roeck-us.net>
-References: <20261210132343.10678-1-23159100078@stu.xidian.edu.cn>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MCQJcx+A
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc20334795so378615e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:09:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796922567; x=1797527367; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
+        b=MCQJcx+A3Rm+FRQtuDCofplpJTcxvWy2PI6Nd/yN/K8B5gOUwFNicqmg61IqkMTedx
+         S15f+EBFAOsjfc6nPNP1qJr4qc+/jJMHwPYKdZtFv90vVJ+HJsnj3dpr4g8Evt1ReMoH
+         R86C8wX1E3ex2fIuH3295hgk7q5V4fP69nuOkckpT7SsXCbTfcz1ASYm/Lpczw/+k63M
+         O2rRtuQRpPLYgRXCvWiH8vXyjh0dB121O2wPsbXTO682GL+JUg5KKzyWWxyRoxrimAqG
+         zHXe7gtAr2MZGz/v9PPi/52W1lGd547qUOnKwwFCwoGxBKrMFoxlWgq0Hxow/R3H8RyW
+         7mXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922567; x=1797527367;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
+        b=aBR0TTpRq3jZ4Yr5JvsVDWeIAHdviKbgH05QeHQUTISPJZL8LvAFcih5FPJ7qP5gx0
+         QUGZcr06v35wP2g2AUwVXZuNlVnTXM8CU5eIH/SKR+Z9FqiuqIIA8G90g07oU/oiaWXU
+         nXF9ddUNx5P04I1Bcl6Eo/JhWYmL+h9o+2zi9586cpnZDRx+I0UIYI914sLIeBiwTUJQ
+         SyvEM/jur9LvuzRC/CshyiV0kqXadWHHeepLVzI6VZYXW6qSYN0nCKHVa8D1DJskotvK
+         hJO+4ViILiTVm5gU4caFg2ZSDvkRb9sN6FAFo39AtvCPFxEIi1dz9Wy8HahbupGa92I/
+         MKrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkiBhKxCMHqLK9Ue8vF0PveR9ND2aCrsz2jFXD3u3xGcyhUrAQwiqiG0PUCh2Q1HHIuAkn0F99amqemKM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95f2obTA2Lv6V5sgUZe628TxDfEoyvojOUkhS+CXVwTab0f9xU
+	qB+2YH+cTGv0DaoznNCfT/J9quk0y+pllHXzR2+h/gNr+WclK4E2jUiPEcRgXfg6XIk=
+X-Gm-Gg: AZFdTZexH0Cyo8pLBMaSiWYxW3XlSPFZiy3l8YIbtdibIUfAelxwDIFAepZpaHMRJKk
+	kgWtM625W0TS/dEbFU9CdDGFlpYyYFV7lmquetuu+wutzUAZ92JaZdlfakwIMD1i+JtRnMlLk96
+	3Pk9n/+npsspVkRjea74f4677G/RHC3sX9DSDv5hXc0uvHlPszOgLMeasJYx9DmkTGs0XvX/0wn
+	nOPS24KGU7kr2AeB7DrErXuVT440gG3wgqI2Wvn6mcUZaeYYk+GHi7ugr48ERUas3pkiUpGtKUu
+	0jirxiXpk9F+ZDip6j1bL5PW2nSxcYj+/i3TmQFisxKHxkoovo+sHnQAfOQimvSwCoUsTaJsFoA
+	7S4CokTvFD4iEy78wHnETTm5A6uDnV1Ttt7had0cWhs4eKRJOY7IfG/A/Y6zPzuvBr07aYzOMY4
+	jeHQ6olxMe1dBxzq7cl1eCvbB+MxfsBua4GJcWJgHwNFDl4mWkDt/t1ewyXIShjj90v9XuCpCGW
+	wFqTSsPcoyKxhBKVaNmBtFnI482l5M3yPusZbWOG5+Yo3UnxuQ3+/V5/M0+3Hrt6t+harhdhdKc
+	lobB9xMvWGV63qBrq/9TjueOIMsl
+X-Received: by 2002:a05:600c:698c:b0:4bb:ef0d:80ea with SMTP id 5b1f17b1804b1-4bc0ed14adcmr118078085e9.8.1796922567348;
+        Thu, 10 Dec 2026 09:09:27 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2704c668sm4281445e9.4.2026.12.10.09.09.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:09:26 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 18:13:29 +0100
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Subject: Re: [PATCH v4 15/28] spi: bcm2835: Pass the CPU physical address of
+ the FIFO to the DMA engine
+Message-ID: <axrduQnUtOfH5HYd@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-16-andrea.porta@suse.com>
+ <axDnQnO-R2jQOxB6@SMW015318>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,46 +118,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210132343.10678-1-23159100078@stu.xidian.edu.cn>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbhdm-00000003ugQ-2DE5
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:32954
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHOMtX804SAcEGtZL4ruB8catuQyVTzzLXfG9Ym09Rwgloe1l1aC1HS/NMiRsAwteAiOxPys2tU3FXvbj5MC0hxeK3mCI+FY4Z9UCC3oeMgNRvBQDxhf
- HXa6NIHnjSbItzILka+G+z7l+VQ9EREsAwbkQs6rzba4Mjg+VclpGDw4RY6oI9lNo+y4TCVBq9svKEneaZ7IQRsie4kI1+6rq8F4mnGX7zUqReE6e9cdfMiG
+In-Reply-To: <axDnQnO-R2jQOxB6@SMW015318>
 
-On Thu, Dec 10, 2026 at 09:23:43PM +0800, Shuo Qin wrote:
-> hpwdt_dev is static and keeps its parent pointer after device removal.
-> If the PCI device is freed and another device is probed, the next probe
-> calls watchdog_init_timeout() before replacing that pointer. The helper
-> uses dev_name(wdd->parent) to prepare its diagnostic messages, causing a
-> use-after-free read through the stale parent.
+Hi Frank,
+
+On 21:51 Wed 02 Dec     , Frank Li wrote:
+> On Fri, Nov 27, 2026 at 01:22:05PM +0100, Andrea della Porta wrote:
+> > The addresses in struct dma_slave_config are CPU physical addresses, and
+> > the DMA controller driver is responsible for translating them into its
+> > own view of the bus. The driver instead reads the untranslated address
+> > out of its reg property, which only happens to be what the BCM2835 DMA
+> > controller expects because the DMA engine driver used the address
+> > verbatim.
+> >
+> > Now that the DMA engine driver translates slave addresses itself, use the
+> > CPU physical address of the register resource, which also gets rid of
+> > the open coded parsing of the DT node.
+> >
+> > Also zero-initialize the slave configuration: the TX channel only sets
+> > the destination address, while the DMA engine driver now maps every
+> > address that is provided.
+> >
+> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > ---
 > 
-> Set hpwdt_dev.parent to the current PCI device before initializing the
-> watchdog timeout, so the helper always sees a live parent device.
+> This is correct direction. Does it break bisect? SPI function before this
+> commit?
+
+Bisectability is preserved, patch 14 implements bcm2835_dma_legacy_bus_addr()
+which will pass the bus address described in the DT as it is, making the old
+SPI driver work.
+
+Regards,
+Andrea
+
 > 
-> Fixes: e907972be381 ("watchdog: add error messages when initializing timeout fails")
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
-
-Applied.
-
-Thanks,
-Guenter
+> Frank
+> 
+> >  drivers/spi/spi-bcm2835.c | 27 ++++++++-------------------
+> >  1 file changed, 8 insertions(+), 19 deletions(-)
+> >
+> > diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
+> > index cc5748973281..c40157e4516a 100644
+> > --- a/drivers/spi/spi-bcm2835.c
+> > +++ b/drivers/spi/spi-bcm2835.c
+> > @@ -24,7 +24,6 @@
+> >  #include <linux/kernel.h>
+> >  #include <linux/module.h>
+> >  #include <linux/of.h>
+> > -#include <linux/of_address.h>
+> >  #include <linux/platform_device.h>
+> >  #include <linux/gpio/consumer.h>
+> >  #include <linux/gpio/machine.h> /* FIXME: using GPIO lookup tables */
+> > @@ -888,23 +887,12 @@ static void bcm2835_dma_release(struct spi_controller *ctlr,
+> >  }
+> >
+> >  static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
+> > -			    struct bcm2835_spi *bs)
+> > +			    struct bcm2835_spi *bs, phys_addr_t phys_base)
+> >  {
+> > -	struct dma_slave_config slave_config;
+> > +	struct dma_slave_config slave_config = {};
+> >  	struct device *tx_dma_dev;
+> > -	const __be32 *addr;
+> > -	dma_addr_t dma_reg_base;
+> >  	int ret;
+> >
+> > -	/* base address in dma-space */
+> > -	addr = of_get_address(ctlr->dev.of_node, 0, NULL, NULL);
+> > -	if (!addr) {
+> > -		dev_err(dev, "could not get DMA-register address - not using dma mode\n");
+> > -		/* Fall back to interrupt mode */
+> > -		return 0;
+> > -	}
+> > -	dma_reg_base = be32_to_cpup(addr);
+> > -
+> >  	/* get tx/rx dma */
+> >  	ctlr->dma_tx = dma_request_chan(dev, "tx");
+> >  	if (IS_ERR(ctlr->dma_tx)) {
+> > @@ -926,7 +914,7 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
+> >  	 * or, in case of an RX-only transfer, cyclically copies from the zero
+> >  	 * page to the FIFO using a preallocated, reusable descriptor.
+> >  	 */
+> > -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
+> > +	slave_config.dst_addr = phys_base + BCM2835_SPI_FIFO;
+> >  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
+> >
+> >  	ret = dmaengine_slave_config(ctlr->dma_tx, &slave_config);
+> > @@ -967,9 +955,9 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
+> >  	 * RX FIFO or, in case of a TX-only transfer, cyclically writes a
+> >  	 * precalculated value to the CS register to clear the RX FIFO.
+> >  	 */
+> > -	slave_config.src_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
+> > +	slave_config.src_addr = phys_base + BCM2835_SPI_FIFO;
+> >  	slave_config.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
+> > -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_CS);
+> > +	slave_config.dst_addr = phys_base + BCM2835_SPI_CS;
+> >  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
+> >
+> >  	ret = dmaengine_slave_config(ctlr->dma_rx, &slave_config);
+> > @@ -1355,6 +1343,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
+> >  {
+> >  	struct spi_controller *ctlr;
+> >  	struct bcm2835_spi *bs;
+> > +	struct resource *res;
+> >  	int err;
+> >
+> >  	ctlr = devm_spi_alloc_host(&pdev->dev, sizeof(*bs));
+> > @@ -1377,7 +1366,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
+> >  	bs = spi_controller_get_devdata(ctlr);
+> >  	bs->ctlr = ctlr;
+> >
+> > -	bs->regs = devm_platform_ioremap_resource(pdev, 0);
+> > +	bs->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+> >  	if (IS_ERR(bs->regs))
+> >  		return PTR_ERR(bs->regs);
+> >
+> > @@ -1394,7 +1383,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
+> >
+> >  	bs->clk_hz = clk_get_rate(bs->clk);
+> >
+> > -	err = bcm2835_dma_init(ctlr, &pdev->dev, bs);
+> > +	err = bcm2835_dma_init(ctlr, &pdev->dev, bs, res->start);
+> >  	if (err)
+> >  		return err;
+> >
+> > --
+> > 2.51.0
+> >
