@@ -1,47 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886979;
-	b=OjgGki9idsQbWYuz2MeqMSAUyaUWemJIgCkse9ng+sle31EJPR7h5C8wyGR9oKbKhQLM
-	 3sHzUuPmAH2M/8fnMGvzgOsEs6L98cFMdnVxFBclhjOqPl67N/JmWqMIZazlpYzadahO8
-	 ZAqSO1Izx3IooFZD8Tnk+2JntPcHgXUnACd1RbVchhX272iuP7i4mj8zu2ZqY5L6f5uYI
-	 YGGCQxDxjuqWfB2mbEO5gN/+k1ULNmW6alCoIH+8M/XkUfKIyq0bUI6dGj7ETmUwqCr/p
-	 AL+kPt/LbEUU0H9mFnpupwaJhmpCACxHFcSWsfYNE+6gP8svh9DztEBnVCPPd53g4xQ==
+	t=1796887049;
+	b=jDHQDiz6TQca0v0AhYvSd0rOlqegp/QsI87ens+dgqeHpcr3ERtDRMlmnVoMxNR/qdm5
+	 xNgYRVzkye2pAWNn2v/SzWJLdBB+AQoJ7cHwLkiPAt0nEmss9I8FXA2a77FsHKr+cMnqu
+	 kjelYvYS9EndCPVrJokOREtiz6+2WgHHkp/2yLxJ3P73JxewfRVi0Fig/IYZZy9xe5geU
+	 mDy++v/wPlOZnyCI5EeESQzjxjTdK12mtKo35kdA0q0zxkG1G9Nq9VYUWbZv1ayWsZ/Ao
+	 jeLewab/JCKxJ8lMRW6G9h39+EfriMORhrhnpPz8C6wM1wLdtbJCP80xgsB1/G6JCaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886979;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fC/db8lsTipThkb5Ua41p9I8yRriutvCrLuBZspU3jU=;
-	b=fQFEKJ2sHZYBlALicWyMQoOz5RgmOGesBF8XUR0SsEHuGFFCeaW2PYXwzKSh+4DtGA6B
-	 XmjDtVyJ9y/oPPd+Jkzcs6fTlH3R663+gxKY2hz3QtZ73nI5vGrGseX6QRg4QU4kObHz4
-	 BCyrcE8nwv6KD4AlqREwJEz6b8qGtBOZ35I/DmDQn3YdlI5UjkhUnyvq5rj1/Elb3Ovu7
-	 M1Yxq/dPN3Ixa4woFLJxDXNDOA37lNAYAb2YUzWRLVWR8qryG9X0DG7hfn2WmncPSCATB
-	 QxLN6rOE+E5UIBDNoQ35AeMc0w/JMp/6+tIbOLwgTow0KUIG9gP3QUS7hEC7Sods/yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887049;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=L4+BUPBK8V5ny8kQzPNr+XHfQ+uucal/EcEK9GlhkJQ=;
+	b=EOs9a+ZYDG02mjGi4DO+WX5UfYgJCoPSnHAIA3pjNCZcGPxt9wNO6z4CRV3BVnJ3zwB2
+	 iaKC99BqQEvKE9Kpr5/WYxL8JwWNI9hig/mEXB0qvKSLmL4Wj5e+dTSyd81d5CLLfBIia
+	 eXNhYtg3Mhz5hDGF09Ss3GmrIEfujCuEGXXd62MCAJfVs3ugKgROch6u3HVK6KeYg03dm
+	 dY0E8luP004jfWM5lI8KOjYGmE2KZyYNWuxHIz4jyuWQw9xT9ACLMXF9ktk4E1Wvqa2tM
+	 pSAbJKbHdC4h7VcqQUET8hTOh66Rw4govPv+A/w9FJxN9bcvs3Kt/y/nNMUGNTunDBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMKPOf1E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DpQc2gMl;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C640606A31D;
-	Thu, 10 Dec 2026 07:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6486606A31A;
+	Thu, 10 Dec 2026 07:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6486606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMKPOf1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE52B1F00936;
-	Thu, 10 Dec 2026 07:16:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886978;
-	bh=fC/db8lsTipThkb5Ua41p9I8yRriutvCrLuBZspU3jU=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=TMKPOf1EgKtGIKPxXmbXUP4C2dt56UQOLsxU+dOuzk3cZ3UKM9he2esJWrV5Uc7h3
-	 HvfGnPRWdQSKZM/UW0dsyPKvuUT02aF3HTnhNadBGmbBAe0qkYlaKuaPvNuDhJg5QQ
-	 6rEF+tjdXLU9hdpafqDy4zcccXmqj7pQU30ej+NXGkeFJY9C3SL3rXMkCd0bXgR6qX
-	 MQqa9hac0wjPcF9EXUEV4/uAlVvbHCabz5FK0LRJKwRSe3+jlZOs7PRrTYUVKL93Jm
-	 Pzh19bT3mozrsSojPiv7qcYVpXo3NDV/tvcbs5Fwqxal4byqabCltorN9frtbodZ/o
-	 1ZF0csr/xNEYg==
-Message-ID: <fa52aeae-e3f9-473a-ad1e-f47512a3b3c9@kernel.org>
-Date: Thu, 10 Dec 2026 15:16:16 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DpQc2gMl
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jlPD52LGbzMm4q;
+	Thu, 10 Dec 2026 08:17:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796887045;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=L4+BUPBK8V5ny8kQzPNr+XHfQ+uucal/EcEK9GlhkJQ=;
+	b=DpQc2gMl1Oqaqj4wAJCdbaLsBDUaLlruRpqEVW70ibaIDrU9GnI/tKj5nHyAXO38/G8+5Z
+	5izu49ADjlytTNDjoH1QoPYGs7cfpGkYOr19YLLiV4HTvKF+VfWu4cHaeRt85Nt8EmZNuk
+	d9pKcEcT9HaIaQbRD5Ad0luUj2Au5AiBBafoTJUSrS2pbRdDvLLoNlgEuScbFeFU0NbLrT
+	/4PrMAY7tCnGj9jlhmbBxLbwI02eCpo6XMjOMdg8UnHYDqHSTcOKiBzdbzy2/x4Y3hICHc
+	k5Q2Zjlz8xgFDCRzMW+Kgqt/sNw/x5NyaXggqFzBMNOnRrAuIkthnMnSRupO6g==
+Date: Thu, 10 Dec 2026 15:17:24 +0800 (CST)
+From: Ming Qing <a0yami@mailbox.org>
+To: Trond Myklebust <trondmy@kernel.org>, anna@kernel.org
+Cc: olga.kornievskaia@gmail.com, linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"ben.coddington@hammerspace.com" <ben.coddington@hammerspace.com>
+Message-ID: <1128347891.444581.1796887044673@app.mailbox.org>
+In-Reply-To: <da5c8e0939d3faea3c6a415f7d61a1977f8a4b1a.camel@kernel.org>
+References: <20261208132521.1098556-1-a0yami@mailbox.org>
+ <da5c8e0939d3faea3c6a415f7d61a1977f8a4b1a.camel@kernel.org>
+Subject: Re: [PATCH] nfs4: only remove switch members in
+ nfs4_test_session_trunk
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,63 +73,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] f2fs: reject non-directory parent inode during
- dentry recovery
-To: Cheng Yongkang <teel4res@gmail.com>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261026105042.1148554-1-teel4res@gmail.com>
- <20261026105042.1148554-2-teel4res@gmail.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261026105042.1148554-2-teel4res@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: com.openexchange.ox.gui.dhtml
+X-MBO-RS-ID: 8e59ceb5133e26ea33c
+X-MBO-RS-META: p8ybk9c1w8jw6t4xm4i9imuu44ibi8e7
 
-On 10/26/26 18:50, Cheng Yongkang wrote:
-> recover_dentry() takes i_pino from the on-disk inode and uses the
-> resulting inode as the directory for __f2fs_find_entry() and
-> f2fs_add_dentry().  A crafted image can set i_pino to a regular or
-> special inode; the recovery code does not check S_ISDIR() and then
-> writes a dentry into a non-directory inode, extending its i_size and
-> changing its directory-only metadata.
+
+> On 12/09/2026 10:47 PM CST Trond Myklebust <trondmy@kernel.org> wrote:
 > 
-> Reject the record with -EFSCORRUPTED and mark the filesystem for fsck:
-> 
->   F2FS-fs (loop0): recover_dentry: ino 4 is not a directory
->   F2FS-fs (loop0): Cannot recover all fsync data errno=-117
-> 
-> Fixes: d624c96fb324 ("f2fs: add recovery routines for roll-forward")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-> ---
->  fs/f2fs/recovery.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/fs/f2fs/recovery.c b/fs/f2fs/recovery.c
-> index 54b524660..3e8054324 100644
-> --- a/fs/f2fs/recovery.c
-> +++ b/fs/f2fs/recovery.c
-> @@ -209,6 +209,13 @@ static int recover_dentry(struct inode *inode, struct f2fs_cached_block *entry,
->  	}
->  
->  	dir = fsync_entry->inode;
-> +	if (!S_ISDIR(dir->i_mode)) {
-> +		f2fs_err(F2FS_I_SB(inode),
-> +			 "%s: ino %u is not a directory", __func__, pino);
-> +		set_sbi_flag(F2FS_I_SB(inode), SBI_NEED_FSCK);
+> Sorry, but 'malicious or compromised server' is not a threat that
+> clients can defend against.
+> If this is an issue that can be met when using an ordinary server and
+> that should be fixed on the client regardless, then please reformulate
+> your commit log entry.
 
-Needs to add f2fs_handle_error(sbi, ERROR_CORRUPTED_INODE) to record error into
-superblock as a hint for later fsck?
+Thanks Trond, and Ben.
 
-Thanks,
+The KASAN trace came from a wire-legal stub server emulating the 
+overlapping-device topology. I have no access to commercial 
+multi-address pNFS hardware.  I tried a stock FreeBSD pNFS setup instead, 
+but the trigger does not fire there.
 
-> +		err = -EFSCORRUPTED;
-> +		goto out;
-> +	}
->  	err = init_recovered_filename(dir, inode, raw_inode, &fname, &usr_fname);
->  	if (err)
->  		goto out;
+If anyone with a suitable rig is willing to test, I can share the
+reproducer.
 
+Regards,
+Qing Ming
