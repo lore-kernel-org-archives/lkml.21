@@ -1,100 +1,174 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920245;
-	b=WfohrV80fwqWxx9Y0jY3QtTYZ5f0b2NxIxSoNXmK6rTjAr0i/bRc/I4l5wwLjQYZe2bT
-	 0CtefrH3ZI8NmcaHX3RSTxV22aKmQKNTuayOgZsW/4XVqMj6ymkGbnPEjZvxXMGwEgiWM
-	 +HbT6MkOHeKEsuF+Ti/0X8OphVLSDSNerN5nNKLH4ja7Lw02kWQYI/VdKiMO5Hjru8Uh/
-	 iT0BvRnG197q80vF0KCD3/dtUDegZahQYWpPK3Kca5r95QY9X13RDqBsVcNO4T9nsoVUA
-	 QbHveosyeU+nQjkf2Ajt21ToPnBIe4ddoCns02udSbKEomYWQbiblAMUCjNUgNgDciA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
-	b=x7PIj/F2tio/I+r2IUFlqqcppdR7mH3reE8XbC3rJrVABYD3oTDYWds6HnnhxngvJr6d
-	 9qbrrhpl9nlsLPBS37hVPaYtmm1ukIf8/LhjEBPwMkoe6girwraHOp64ZUG2wzFQ4WFH1
-	 cofxYk+uglP2qFkqJiXK2Q59CQcwpK1G3ERABKCxq0A2o4/oP8ke8kQ5VLR/iVj7bqNeM
-	 lR69qu0Cg32T3LmkSSwwEj+TBwmQVM12vcOX0pR/Scvc2ItKvoo8HNljdobpwn+dAR4Kc
-	 Ci7ew4gfZ/2GdM/VvqTw66vC6RDal2xZLkgGA8P1Nrhnm5G/2/okXCq3LNVOSHmzwYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0ss+nX1;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796920256;
+	b=vThl/P6B3CyKZbb4gm1OCnbfFLOpqDRz+0pnU2tSLTRAHjmIhnOzzXZJIgLcddTG4tNy
+	 yYSMLutzKIEHKLRADN8JcQYhZeUlD/XZ06eS6gNID0qn1Gi6BWn87ILrB9rRI4GdYOPSp
+	 VU4H63XqXMWOTSLBX0Y9OaD7rYSKvc3JXjfbtn0koNbjjYIZalHq5bAX6AiLVh2c95OLX
+	 oUnm4XA7YuAHJFhj66zBHyIgEveUyfe+v43bOU2PvYrSx+CZLIjrYDVmjgJZPPqa/YnIt
+	 0h4yvKo/T2ZmZep1SUIP48x65CB9x0TJcFq5p9niMmcfG0QvVZ3eB2ORvtcr0MywW1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920256;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MB3mXJGPBF4jfhewkq9A032nOlLkzcihoyjcrDMYJ/E=;
+	b=PHXE35a4+5dixrAZg/6KD2RocqHH5dlCSQGWcHLH9ZwpHU6zh4wgRYqve1Qd8NF6wwVJ
+	 ehff4FGoS5My/NtZyJj1zTGK4ACkQYm8Rx6aUnmHBlQOaIiFWDKvQMNF2Aa19qdYPIIN8
+	 J1uqWMDzLZbrCucKCULmBnyw0T43j/1tXKh+AMn/uS10jav9V27zVuBbd4pZm2mKcJ6jo
+	 WLivE8dgqY3Axw/+FldVFDjeE9vAblEw45Wg78eCkwmnv3CYpLOEKTUDFJm7PeX6P93cI
+	 v0hoh2Vxx6mnRlnS1OKEaH1+Q6QbtqzfRamtaTZ9pc54EQFXFLGTJbBFeaEailMSxIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=oFA4sm8K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.30
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazolkn19011030.outbound.protection.outlook.com [52.103.14.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CBA606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CBA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1296C606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1296C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0ss+nX1
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so10030515e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920243; x=1797525043; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
-        b=N0ss+nX1Uy7kwSrVSGKjthzE6pZswPlwN4DcwIOCPiMs8H2YzxL9IKBIRDy1ljYvqJ
-         4I3fZyigac5qJbhmlHeWJZO1HXBmjCiYoCzlfzliEO2PUV3/y9ZAuGvZZCiWRo4prqCm
-         Z1mWkEbMPsAxRIkXBg76jweHQpIy5LLGQ5GcIedRN20Lhv2PvG/eBq1WaUmuxpBTIqtA
-         ipvoY4spm2Lw44xVzqlBNNy+ZGy/T5baRxQpLdEH5Yn2pm/IqVEVgd7ipwhVfucs9yWF
-         FQEafjxrQe/L0ZAHJhtZtOwHAfqV2EbLcK1SxKHQZM5xK+VaL/4jwT33br1CnEKNQ02V
-         2XQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920243; x=1797525043;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
-        b=yVbyJ/rorMo/0uN9J9GkR8tDZpAZ+GWcwhHqNWOgPKsLkC3/ImVsmGOkHBLfPttXbx
-         Ta5JfTSAyGSj32X5+Vb+25EVduUvdzcvtn4zC5sadDBjJqzOf1kEvmXFlghLdMRVmjm8
-         f/z9xlrgHbghf6elNSvNBxJBV3OY2DgtdHBopGS+YrHFFX80vWNEYtTEXAY0Ba49tlLH
-         sGLHduaSxnUWph2UdgiizDPUffc6+0on42CvATMP7fainAc8dNzt8jlKwG3GpWbAID7X
-         QslmvEjAWkLBQdPrJu5UQbVZHvjtWrwv6fk3h6UvMuC2DYtBWeN28sqL9XNzlmmJ9LMS
-         XuYA==
-X-Gm-Message-State: APuU4Z95MtR6ooWBTCANxLw8T//PNEZKwuQehOUOjIC/rgqQKKELtT9D
-	gsRe3zFFVFEjlNjJDMoiWFJ5bbLTQo17L5S3ZP+YP+hOvvLo2rihruYf
-X-Gm-Gg: AZFdTZdn+Y/+LtWpbI7VqkEYp2CDoJ90jDVud1sHx8f/h5W14VVaku3crt19ouXeat0
-	q2WXqptZF2k3c8ZLOqqXAO5f5As54YsNlqreJ8GbfbwQ81IOFnjWpcTNk3B+2UtllWwdvUO5+2T
-	bibceF3au72PbY/hNjdqh+5jF7dTz1O2d7NLuQqmmtPIHdNWVJKvKSUPhTUTVZR7XEGWeJmf0D2
-	BMAJzvT4pwQZ3JzJ2X2KI3C2+E99mb0JQBGghXrUWm+oDzcuZTU4tavWjtuZV7fukFbVLOO5HSf
-	yd4Qz0rvy+Scq0rjGLt85CH74TyYGjsOjIjEbhNI+CW0iXV8tQCjMx2G982iL4/83Ob9yIMVWzr
-	yZbRacRf0/r4qKa/aOLn7Memfj9J6rLRdkoZV7C5Ryr0UA/5GBwsQOM1q8vHqWlNB/Ez7XjeqXw
-	bHqTDiNLnDdMGjtCP8b3DkggcKp4sP+LibmuT3sLOgH1e7Df5DLoEEUB6w8vAabJrh9t1EYzXBR
-	48uEOd60L32afHBApaZDy/XNF4CwvzdVtIDQkf5TKZGnkAyO7I6eVPwuq3JtnExzB+qNp4KYUkK
-	otrY0w5iZLRJuIvBNz4B0GAoY5Mmb3IqBcyJgaupyYoQpmzFA5FDx6kDTGfQ/bcezkZuRqBMiXy
-	CoB9vHMA3U0OKYIgrKsRWMUgXuqnVyK8KSd/hxxchsxm+
-X-Received: by 2002:a05:600c:3b07:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bc0ed1901emr124115885e9.15.1796920242487;
-        Thu, 10 Dec 2026 08:30:42 -0800 (PST)
-Received: from ?IPv6:2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab? ([2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm15083297f8f.46.2026.12.10.08.30.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:30:42 -0800 (PST)
-Message-ID: <282a1c09a1cf5f426d5bda333b39b3a1c3fc207b.camel@gmail.com>
-Subject: Re: [PATCH v5 1/1] Bluetooth: btusb: support larger LE packets on
- TP-Link UB500
-From: Andrea Mastellone <artu72@gmail.com>
-To: Kyle Pepper <cochcoder@proton.me>, linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org
-Date: Thu, 10 Dec 2026 17:30:41 +0100
-In-Reply-To: <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-References: <20261013032742.497402-1-cochcoder@proton.me>
-	 <20261029023235.1280321-1-cochcoder@proton.me>
-	 <20261029023235.1280321-2-cochcoder@proton.me>
-	 <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me>
-	 <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=oFA4sm8K
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jdPDDsxgC5FM2cTDwUu/mieDGqGElUBH+tMOHRi9y5iV27vhIJJV6jo0z6+1IB5c/5XfTgRRrmhZMgZVaGPjqaqRJgtp6wHdAsg4rZph09IVs5YGWwSKFrYrUL6jWYzhm3RAwM1o9k51qfNGGpzg/KNwwbtFf1XYKvzRz8XLFFRyXUUyIps6JfFc0G9wYakar3LdQZsrDBJWDXmxDg1TanIpH58FtHskv87yhJLXIGFgpM79ZrgCRY6YW8IYa3JsLtYxAps9s6iJkHrfbgAcwJXCh8y5oHiGi9GN+HB4I2LRGY+B/KCxvWRytovdtq8PdaNK9ALcUwY5+LLbmBUP8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MB3mXJGPBF4jfhewkq9A032nOlLkzcihoyjcrDMYJ/E=;
+ b=GcXAZAElIGfBfNEdb2snLUc7znQ6xT+11nJniZex1GugkTZKP44dH3BYud4Ob/W+BN6Cf7W3BAY8fpqy6vePGmWfKWMAib3pE9WKLLTPLQFzw8k7YF2Vovw3LqITtddhHhjVO/M3pAn0QEHKQywO9hRvY1WwtiVA5449U1zT39nZWVmdvCrL5/AWxREhQNuMQOo8IFfgNzw8mfcvtgclqg5akBXVknwI0bUOaCKJcJwwjKeYPoEXXP/wHqcsgXHAR2Zj0vVF/tORxMdzJ4IstMPmbdeF+jB/gJsKFPSNejYIRPtrViHBsa83XQDhoIJylqnZtQr7PD7JFAh3pIuAYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MB3mXJGPBF4jfhewkq9A032nOlLkzcihoyjcrDMYJ/E=;
+ b=oFA4sm8KfNnFf0EmpwDKLdYnNHw5Nxgcun4RNvM2LL552cA/KPflYBIsZFOeG6jMFH9iW0ryEWzQz/byOTHLbsvhwSNQ5MBBaicgEhtIzgdWyMJdd+fJ/uU619BgMW4wDZARjwN6STcqkTziWmIFleIVhg7HZU3rMAvsrRxwzFJK3pCJ2ASx8xPqkDOeiNfQDlYA6RDcwz56n6hlLDGcm9TYslTs/Q5MUcJ2upg5ZIWCE9aHZL2dzVp5l61NX62xF8IxGdHSTAeoUqMI5iW6l9gsG4d/7ShdfzUrvJRB6Yoo/trxWgUu8JdbSB5sZMi+o4+VMjRi7ZWIr3Rme/SoCg==
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
+ PH7PR20MB5089.namprd20.prod.outlook.com (2603:10b6:510:1a7::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 16:30:50 +0000
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 16:30:50 +0000
+From: lite luna <NicoleBarnes6102@outlook.com>
+To: "pjw@kernel.org" <pjw@kernel.org>, "palmer@dabbelt.com"
+	<palmer@dabbelt.com>, "aou@eecs.berkeley.edu" <aou@eecs.berkeley.edu>,
+	"alex@ghiti.fr" <alex@ghiti.fr>, "linux-riscv@lists.infradead.org"
+	<linux-riscv@lists.infradead.org>
+CC: "akpm@linux-foundation.org" <akpm@linux-foundation.org>,
+	"baoquan.he@linux.dev" <baoquan.he@linux.dev>, "rppt@kernel.org"
+	<rppt@kernel.org>, "pasha.tatashin@soleen.com" <pasha.tatashin@soleen.com>,
+	"pratyush@kernel.org" <pratyush@kernel.org>, "kexec@lists.infradead.org"
+	<kexec@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 2/2] riscv: kexec_file: use 16-bit accesses for RVC
+ relocations
+Thread-Topic: [PATCH 2/2] riscv: kexec_file: use 16-bit accesses for RVC
+ relocations
+Thread-Index: AQHdiMPRNMt8D9PyeEGq42FFVDCV/A==
+Date: Thu, 10 Dec 2026 16:30:50 +0000
+Message-ID:
+ <DM5PR20MB21341D41C09926D7E2CBF70CD2542@DM5PR20MB2134.namprd20.prod.outlook.com>
+References:
+ <DM5PR20MB2134A2A82E6EA1D89EC1C0EFD2542@DM5PR20MB2134.namprd20.prod.outlook.com>
+In-Reply-To:
+ <DM5PR20MB2134A2A82E6EA1D89EC1C0EFD2542@DM5PR20MB2134.namprd20.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|PH7PR20MB5089:EE_
+x-ms-office365-filtering-correlation-id: ab2b61f2-47aa-4f26-b7d8-08df56daf3fa
+x-ms-exchange-slblob-mailprops:
+ jt3MPKJsIx9sQz0pu3WskAq89eF2IlSZAdFMgb2B3tWyVQNndLTgJjzJ4Qs+iDd3LXj8MANW+HGJ7coS5oV/nmudt6KTEjXeeqB8VGSp+7HZ6n1Wz8CesqmI93evpPv9+4mtBgJ23VWfw9ALOrpgaD0Wenpr6CpZKmUGw4Vr+nYrV7ctLl+n9/GGP1SvkCqEl8u2M4vSfjTW+l2vF7eT8JPU5tdu3W3utVmjC1lUZqA4RiON19Z1wSN0aFy9T23XUZyow8sLmB7Lkbaf6EnCZwBmDBQfUS9KmseaF9oWByMkQt7bEPVLXH/nruZ4rtCHYPezDd6vv7xRvQ+e9tRbNgdV4TmLt2/fa4a7FxgEdtndoS5CgL6WZHUJuc5lFAoaOb1sD/0wF1mecm26g5lBa2qMDJFAsk+pMrRtcW8qQFr28cyvgaEV0hvH/dwq0wz5VF/Riyg8kZr892ZKQLFk+k89YpBvwGdXrDtjcqy2LBNbKZtQLz4PmOjjWtW2Su8GFHJ1IDjSZUZgd1/Xf6MNiRPKlMhhJ4VMV70/kPDmLBsxDUGHyTC+5eHaF5ib0Uk+uC4KOBu/J+u3g4fjW/awhcy+RebuIz7vLUJjqCbZ34yxFU1E1ePnK7j3FhKGGWQa0PT9bkHm7kOfnrkUwoozOehv/Gh3qlLVZlcBe1W8gb3Q9hGotiwnVCIJr/oE3zgIHSySM+cD9tdJriCsAILQ+/IGtWqZ8ZsX53JKVskppDoior143VjGcG7SGXqDp7OH
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|19101099003|6140399003|31061999003|8062599012|51005399006|19110799012|8060799015|22091999003|15030799006|24121999003|15080799012|40105399003|26121999007|260806224601699006|3430499035|102099032|3412199025|440099028;
+x-microsoft-antispam-message-info:
+ =?gb2312?B?b0t6ZERrZjlwUnZ5NzlqVkZuZHVWRWtXL3VvQklsa0lRajdSQzAydjlSS08x?=
+ =?gb2312?B?NnROQWw1RlBGWng3bk52ZWZZamxxeUkySWpxOHZybis0K1dJZm85eGsxc3Nw?=
+ =?gb2312?B?SHVVUm5ISlE0bHEyUU93akM5dzlOeWVOV1JycjFzQ1J0eWpuRFhyOXkxNUlE?=
+ =?gb2312?B?UElEVWcxRFBhOVlkT29FSnFhN3lRK3ByYTFrNXlvbXp3eXFoKytSV0lUMzNB?=
+ =?gb2312?B?TktXVUlqT2FNWnBBZDNlSE5PUnB5dGFyNnZOcVVhMXhHd0g5ZHRyb0R6NUZF?=
+ =?gb2312?B?YTcvVE11VS9lQ3hxRkxjQXpralUyREVuRCtMVTRteEdYMk40NHRPUk5iRVdX?=
+ =?gb2312?B?ZU9zOFZtQjBZNUpjZmE5RE1Gd2F4ZWV3WnVRb3NnbFFuUGF1MDZaRnhVUWxR?=
+ =?gb2312?B?WDlwUmhNakpJRmdKZjJOWXRsSFB4S1kxQUFIYitscnJhVHo0SUI4em9lZk9x?=
+ =?gb2312?B?OTNDWFFOTGxaQ1R0Kzh1MVk2dHkrTCt6Z1RaOWxFRE4rOFl1a2JPN2VDVHFC?=
+ =?gb2312?B?UFFISldGRWFxZGg1ekFOUVlmMkZBMnJhVk9LVjd2SFpMV2NQd0VlckdtaGFY?=
+ =?gb2312?B?RXJhQVV2dzhnNHpxVTJvL0NVNHovU3F5dGU3WXQrQjB4VldKN0RsU1JGZGlS?=
+ =?gb2312?B?M2Jzck0xQ2ZLZ01kNUlkVmMreUx3dlVzUkFIL3JHeXJFZ2JMcCtpejdlelJm?=
+ =?gb2312?B?NnptdUM4Qmw0ZXk3ZGVFWlMva0hGR21McHlTb2VvZU5ZLzQrSEdKeHFWWkRL?=
+ =?gb2312?B?Q2k4SER1MXprNUhudm91MTJvZFhoZURtZktzenpvWm9LdWZWcE5WaWlLbE1h?=
+ =?gb2312?B?WjFCblczTDVOcGh3MzVHc3lPMkZxMmhubFJCbXhsMmR4U0hzYm1GdlV6K3Qv?=
+ =?gb2312?B?RFFnN01ONGU0U3NLb1Z4T0dWTFpsZ3Nxd1J4VmErSktvdStERVBaV004UTdo?=
+ =?gb2312?B?bnhOUU1NRitNUnR3MUllOGw1Y1BCaGxyaVI1T2M0Uk5DNzUreXlDdXV0bVF6?=
+ =?gb2312?B?UEVjNndqZ1prakNaRmcrbU9TZ01hRHl3QkpYb0tCamN4ZTN2cVdQV2dGS1RW?=
+ =?gb2312?B?S1QvL1BCKzJaam12cmcyeUVjeXkvZ29oRlQ2MlBnK0pmZUxlSU0wVEZ0bU5N?=
+ =?gb2312?B?T0dUbFVtbk5jelAvcnpzQVYvaWFqOTd1am82UmsvN0ZTamIxc0NjcXFEWGV4?=
+ =?gb2312?B?OXRjUVRFbCtoVm8yN1BqT3hySjVaN3V2aWwwMVFMRHpScy9hU01UbzNYaXZW?=
+ =?gb2312?B?dzlUcUwyL0p1RUNXY1RyLzRTbVBPaWlkaUJUM1NRdWRJTGxSK2dESndWeTZS?=
+ =?gb2312?B?Vk55bTh4OEpvNjZXRmthdFBmWjR1UWZPMGVZK0ZYb2JJdDNldUt3WDJWZUxZ?=
+ =?gb2312?B?cjQxNjhEcjJZUjhQR1Bmdm5kZkIvWks1SXZCM1ZaMVJrT0hML2VMUk84QlYx?=
+ =?gb2312?B?bUI0cllvRHBkZlo0ellOMmN5eHNLejhhK2IxaitXZDhibVJtRTVlUUwySEE1?=
+ =?gb2312?Q?tssH9w=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?MXllVFYxc3ZtaTRmbDMvYi8zNGptZG5JeHhjWnJ6UUdTRlhLU1dxaFZ4N3Rv?=
+ =?gb2312?B?cCtZVUFTZ2R5NGQrTGFCUHYvMVlwNzdiUk5LMUUyQTN6VVBxVGxSbW90RjBR?=
+ =?gb2312?B?clN5SUMzNlNlTEtHOFRmMkdPWW1OQmJhZVByS1RBRWc3Yks1bGI0WmZOSGls?=
+ =?gb2312?B?VlE3VVFBdDFVK0pKQXQ1TlVkdFNyRkV4OWQvbjBLYVNVNnpkdG5PSGhiUmFX?=
+ =?gb2312?B?VTVxZDlIeGpRMDJuaE0vRUhNUXpZTTNBZE94b0l0Z3g2SVdDU21Hd1RHUEZx?=
+ =?gb2312?B?YzFqaVVyU3N1OHAxbTlUS2E3U1FzemJkb2xqc3ZZS1d4NWFwVy9PQ25KdlZx?=
+ =?gb2312?B?U1RaSE5HRFVzRE9kbnJiRkw5V3ZLU0Q0YUFIZTZNY05wZ3JZeDZjRUVyQnd5?=
+ =?gb2312?B?RDkzeGFFdlhOQTROdWJ5c3V4NkF3a3BGNnM5YytOV20zeHpYaXQ2WEs0Mmc5?=
+ =?gb2312?B?ME56bTRWaHZra29KVFZNWm54Z1lxQmlBQkc0Y2pxWmIvRktlcy9ENjc5NG1t?=
+ =?gb2312?B?emRIcUtzUExSVVFpOTFtVUVaWUJjbE9iYis5S3pQbis1RzBKeHBnYmdYUDdK?=
+ =?gb2312?B?SVFHWk1qbmZ4eFpMcFd6bTduaVMxcWFELzgzYk5sdGhFSThzZFVCckYwb0tv?=
+ =?gb2312?B?VG5xSlNQQkd5c0gxck1yU3c3ejVFN1laK21wSm5lRzRNZFVxL0xqalRBSmwz?=
+ =?gb2312?B?ZHptellGK0dyRWRNUFBqZWI3YTU5cDk2YmpWczFMZGpkVlNubzNISU9seG50?=
+ =?gb2312?B?cjIvWmhKUnIzMHI4OUhSRFFBZWVHNk5MOE5YRkRtOWFOd1pqU1dWRmNRQmxz?=
+ =?gb2312?B?T1UyQmFXbHJtaVlXdGxJUVdGR00zTGIxYzc0SXBmRzBhRzNaUDhrTjZsVzhn?=
+ =?gb2312?B?bVZhK3VYL1crMEJHaytwUXFqQXBvUnl0TGlCbXJta2s1WS9nU1k2TzE2T21L?=
+ =?gb2312?B?MVkxMXlmVTdFK0FWQWc2emxuVit2Mkd6ZGpDQTZUK3dJSWJCMTZQMFhIV2tw?=
+ =?gb2312?B?eE1BSW1TeFFNelVKOWJaOU82dEFPUzQ4S3ZpNW5UWVI4YzN6WkZBMEE0WnM5?=
+ =?gb2312?B?NEllZ3JKWVBxK2hMMzk4MGhXM21kZTBHbjFGTXRhdHFIcENLdEs3Z1crQWpq?=
+ =?gb2312?B?ZnFwSldPMTQyZWNLTlAwc1VnUmFVWFo3VkJ1YW82ajNyMTNYNEJhakhsMHdq?=
+ =?gb2312?B?VTRoTWtWb01SclduWlQ4WDhhVzNKMkZpWmpVamNqRzFCZitYRUgrZUR4d1Jz?=
+ =?gb2312?B?ZW9yWnB1OUVRemtpMDhjcVRGclZYU21nVlB1RW4vTTYyS2RDVzhHNlVoN3c1?=
+ =?gb2312?B?N0g3OXdjTUdIQStTc3g2bVMxVnlaOWN0UjFMR290U29WZXJGRWo5bEtqU2JZ?=
+ =?gb2312?B?SURzRTdwZCt5SDNpZGNJS2NvZFA3WHpHdVo3eVR6bnh0d3VKaURyMCtPdm00?=
+ =?gb2312?B?aEV3d3FQbUFFeUd2OTZoVVJCQVJGZkhGRGZsNktkOGV3WEYxZXp2N29oWGpk?=
+ =?gb2312?B?RFIxclE1QUlibjBHOCtHSDMzamRldlI3bGlmUCt3UUtMU0x3M3NIenZoYmFl?=
+ =?gb2312?B?VmJSb3lZZVVaN0RWdjY1ZnpEaEorc0ticlJ0ZHBOd3hWMnppNGhuUHJIWGdm?=
+ =?gb2312?B?MzdkWC9aZEd5RTFvMXkyS3JNVE8yUk0wQ1ZkYk5ESG9zcGVMR2xpaTN0emd5?=
+ =?gb2312?B?Y3FNNWhyZXN1T29VMXRJanBybGUvWVk2V2pLclBiaU51czdESTMrcGx5cm1m?=
+ =?gb2312?B?ZWFvMVd0b2p4UUtWVVgvelptQWNkMXFTUm9mc1FGQXQ2V0hMQWFMODNsSTlF?=
+ =?gb2312?B?QnpQeXVFZ1k1ZlRUY3VzZC9KQXpHUi9iK1NiRUh2ZE8ySURhdWpYQjN3QkpM?=
+ =?gb2312?Q?E0U/rzZHAEz5P?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,172 +178,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab2b61f2-47aa-4f26-b7d8-08df56daf3fa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 16:30:50.5556
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR20MB5089
 
-On Thu, 2026-10-29 at 23:08 +0000, Kyle Pepper wrote:
-> The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL packet length
-> and
-> eight LE packets, although its reported maximum LE TX data length is
-> 251 bytes. The small HCI packet length fragments ASHA audio packets.
-> Direct controller testing received 251-byte LE HCI packets intact.
->=20
-> Set the host LE ACL MTU to the reported maximum after initialization
-> for
-> the observed 27/eight/eight-available/251 reports. Skip other reports
-> without failing controller initialization.
->=20
-> Keep the controller-reported packet count and available credits
-> unchanged
-> so transfers can use all eight credits. Leave BR/EDR accounting
-> unchanged.
->=20
-> Assisted-by: LLM
-> Signed-off-by: Kyle Pepper <cochcoder@proton.me>
-> ---
-> v5:
-> - Keep the reported eight LE packet credits instead of reducing them
-> to
-> =C2=A0 one, addressing Luiz's throughput concern.
-> - Keep automatic MTU selection and nonfatal handling of mismatched
-> reports.
->=20
-> Matched 60-second single-N8 playback tests on the UB500 passed at
-> host MTU
-> 167/eight and 251/eight, with CLEAR listening and verified stock
-> restoration
-> between tests. The control had 3,236 complete audio SDUs and
-> 3,262/3,262 HCI
-> completions; the 251-byte setting had 3,234 SDUs and 3,260/3,260
-> completions.
-> Both used whole 167-byte HCI audio packets, reached three outstanding
-> packets,
-> returned all credits and had no socket EAGAIN or disconnection.
-> PipeWire's
-> actual SO_SNDBUF stayed 4608. Tests used the exact callback ported to
-> the
-> Arch-based ASHA 7.2.9 kernel; fresh upstream object builds run before
-> sending.
->=20
-> An earlier 251/eight trial sounded clear but stalled after about 40
-> seconds
-> of audio transmission and ended with HCI Connection Timeout (0x08),
-> with seven
-> completions pending. Restoration succeeded. Its cause remains
-> unexplained;
-> the successful comparison does not erase that failure.
->=20
-> These are normal single-CI playback results. They do not establish
-> eight
-> physical 251-byte slots, mixed BR/EDR+LE capacity, bilateral
-> recovery,
-> exceptional congestion behavior, other firmware or long-duration
-> reliability.
->=20
-> =C2=A0drivers/bluetooth/btusb_main.c | 16 ++++++++++++++++
-> =C2=A01 file changed, 16 insertions(+)
->=20
->=20
-> base-commit: 1081a6ef8f1e0661fd52eb3f878691b0b96cdff9
->=20
-> diff --git a/drivers/bluetooth/btusb_main.c
-> b/drivers/bluetooth/btusb_main.c
-> index 92a78a7e6..9cc3dd240 100644
-> --- a/drivers/bluetooth/btusb_main.c
-> +++ b/drivers/bluetooth/btusb_main.c
-> @@ -2972,6 +2972,19 @@ static int btusb_setup_realtek(struct hci_dev
-> *hdev)
-> =C2=A0=09return ret;
-> =C2=A0}
-> =C2=A0
-> +static int btusb_ub500_post_init(struct hci_dev *hdev)
-> +{
-> +=09if (hdev->le_mtu !=3D 27 ||
-> +=09=C2=A0=C2=A0=C2=A0 hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8 ||
-> +=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len !=3D 251)
-> +=09=09return 0;
-> +
-> +=09bt_dev_info(hdev, "LE ACL MTU 27 -> %u; LE packets 8
-> unchanged",
-> +=09=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len);
-> +=09hdev->le_mtu =3D hdev->le_max_tx_len;
-> +=09return 0;
-> +}
-> +
-> =C2=A0static int btusb_recv_event_realtek(struct hci_dev *hdev, struct
-> sk_buff *skb)
-> =C2=A0{
-> =C2=A0=09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
-> @@ -4715,6 +4728,9 @@ static int btusb_probe(struct usb_interface
-> *intf,
-> =C2=A0=09=C2=A0=C2=A0=C2=A0 (id->driver_info & BTUSB_REALTEK)) {
-> =C2=A0=09=09btrtl_set_driver_name(hdev, btusb_driver.name);
-> =C2=A0=09=09hdev->setup =3D btusb_setup_realtek;
-> +=09=09if (le16_to_cpu(data->udev->descriptor.idVendor) =3D=3D
-> 0x2357 &&
-> +=09=09=C2=A0=C2=A0=C2=A0 le16_to_cpu(data->udev->descriptor.idProduct) =
-=3D=3D
-> 0x0604)
-> +=09=09=09hdev->post_init =3D btusb_ub500_post_init;
-> =C2=A0=09=09hdev->shutdown =3D btrtl_shutdown_realtek;
-> =C2=A0=09=09hdev->reset =3D btusb_rtl_reset;
-> =C2=A0=09=09hdev->hw_error =3D btusb_rtl_hw_error;
-
-Hi Kyle,
-
-I tested v5 on a UB500 with a binaural pair (Cochlear Nucleus 7 left,
-Nucleus 8 right). On the host side the patch does what it says, but
-with this unit the audio did not come through clean, so I cannot give
-a Tested-by. Details below in case they help.
-
-Setup: Fedora 45, Linux 7.3.8 with btusb rebuilt with v5 (and my
-bluetooth.ko with the ident-0 fix and a CE length of 3.75 ms), BlueZ
-5.88, PipeWire 1.6.12 with the ASHA code of master and !3234. The
-UB500 was on a USB extension cable about 30 cm from my head, RSSI
--50..-56 dBm. The internal AX210 was powered off. The same devices on
-the AX210 run at 50 packets/s per side with clean audio.
-
-Controller: RTL8761BU, fw 0xdfc6d922. LE Read Buffer Size returned
-27 x 8 and LE Read Maximum Data Length 251/251, so the patch applied:
-"hci1: LE ACL MTU 27 -> 251; LE packets 8 unchanged".
-
-Results (btmon, bpftrace on the L2CAP credits, listening):
-
-1. N7 + N8: every audio packet went out as one 167-byte ACL packet,
-   so no fragmentation any more. The N8 dropped with 0x08 one second
-   after the stream started. It was still on LE 1M, the same case as
-   the first-stream failure I described in PipeWire !3234, so not
-   related to this patch. The N7 ran at 50 packets/s with 50
-   completions and 50 credits returned per second, but I heard only
-   noise on that side.
-
-2. N7 alone (1M, it has no 2M): 50/50/50 for the whole test, no
-   expired packets, no EAGAIN. Speech was audible but very metallic.
-
-3. N8 alone, moved to 2M by hand with LE Set PHY before playing: no
-   disconnection, but only 30-34 packets/s were sent and completed
-   (every third packet expired in PipeWire), and the N8 returned 45-51
-   credits per second, about 1.5 credits per packet sent. On the AX210
-   credits always equal packets. Audio: a little noise, then silence.
-
-Also, with the UB500 the second LE connection did not come up while
-the first was active: the N8 stayed in LE Create Connection
-indefinitely while the N7 was connected, and connected as soon as I
-blocked the N7.
-
-So the link layer looks healthy and the host no longer fragments, but
-what reaches the devices seems damaged, and the N8 counts more L2CAP
-PDUs than were sent. This would fit the firmware still using 27-byte
-LE buffers for host data. I cannot see the air side, so that is only a
-guess. With more than one packet in flight, consecutive packets would
-then overwrite each other, which could explain why two devices were
-worse than one. Your single-N8 runs sounded clear, so firmware version
-or the number of packets in flight might make the difference. Your
-earlier 40-second stall may be the same thing.
-
-Differences from your setup that could matter: my host sets a channel
-classification (14 data channels) and a CE length of 3.75 ms, and my
-BlueZ does not request 2M. I can repeat the tests without these, or
-with a debug build if you have one, and I can share the captures.
-
-Thanks,
-
-Andrea
+Ul9SSVNDVl9SVkNfQlJBTkNIIGFuZCBSX1JJU0NWX1JWQ19KVU1QIHBhdGNoIGEgMTYtYml0IGlu
+c3RydWN0aW9uLApidXQgYXJjaF9rZXhlY19hcHBseV9yZWxvY2F0aW9uc19hZGQoKSByZWFkcyBh
+bmQgd3JpdGVzIDMyIGJpdHMgYXQKbG9jLiAgSWYgc3VjaCBhbiBpbnN0cnVjdGlvbiBlbmRzIHB1
+cmdhdG9yeV9idWYsIHRoZSBhY2Nlc3MgcnVucyAyCmJ5dGVzIHBhc3QgdGhlIGJ1ZmZlci4gIFRo
+ZSBpbi10cmVlIHB1cmdhdG9yeSBkb2VzIG5vdCBwbGFjZSBvbmUgdGhlcmUuCgpVc2UgMTYtYml0
+IGFjY2Vzc2VzLCBhcyBSX1JJU0NWX0FERDE2IGFuZCBSX1JJU0NWX1NVQjE2IGFscmVhZHkgZG8u
+CgpWZXJpZmllZCBpbiBRRU1VIHZpcnQgd2l0aCBLQVNBTiwga2V4ZWNfZmlsZV9sb2FkKCksIGFu
+ZCBhIHRlbXBvcmFyeQpLVW5pdCB0ZXN0IG9uIDItYnl0ZSBhbmQgNC1ieXRlIHN5bnRoZXRpYyBi
+dWZmZXJzIHdpdGggYWRqYWNlbnQgY2FuYXJ5CmJ5dGVzLgoKQXNzaXN0ZWQgYnkgQW50aWdyYXZp
+dHkgYW5kIEdlbWluaSBmb3IgYW5hbHlzaXMsIHBhdGNoIGRyYWZ0aW5nLCBhbmQKUUVNVSBLQVNB
+TiB0ZXN0aW5nLgoKU2lnbmVkLW9mZi1ieTogbHVuYSBsaXRlIDxuaWNvbGViYXJuZXM2MTAyQG91
+dGxvb2suY29tPgotLS0KIGFyY2gvcmlzY3Yva2VybmVsL21hY2hpbmVfa2V4ZWNfZmlsZS5jIHwg
+NCArKy0tCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQoK
+ZGlmZiAtLWdpdCBhL2FyY2gvcmlzY3Yva2VybmVsL21hY2hpbmVfa2V4ZWNfZmlsZS5jIGIvYXJj
+aC9yaXNjdi9rZXJuZWwvbWFjaGluZV9rZXhlY19maWxlLmMKaW5kZXggZWRlMTljZDcxYy4uMDJi
+ZWIyMWVhZSAxMDA2NDQKLS0tIGEvYXJjaC9yaXNjdi9rZXJuZWwvbWFjaGluZV9rZXhlY19maWxl
+LmMKKysrIGIvYXJjaC9yaXNjdi9rZXJuZWwvbWFjaGluZV9rZXhlY19maWxlLmMKQEAgLTIwMywx
+MSArMjAzLDExIEBAIGludCBhcmNoX2tleGVjX2FwcGx5X3JlbG9jYXRpb25zX2FkZChzdHJ1Y3Qg
+cHVyZ2F0b3J5X2luZm8gKnBpLAogCQkJCSBFTkNPREVfVUpUWVBFX0lNTSh2YWwgLSBhZGRyKTsK
+IAkJCWJyZWFrOwogCQljYXNlIFJfUklTQ1ZfUlZDX0JSQU5DSDoKLQkJCSoodTMyICopbG9jID0g
+Q0xFQU5fSU1NKENCVFlQRSwgKih1MzIgKilsb2MpIHwKKwkJCSoodTE2ICopbG9jID0gQ0xFQU5f
+SU1NKENCVFlQRSwgKih1MTYgKilsb2MpIHwKIAkJCQkgRU5DT0RFX0NCVFlQRV9JTU0odmFsIC0g
+YWRkcik7CiAJCQlicmVhazsKIAkJY2FzZSBSX1JJU0NWX1JWQ19KVU1QOgotCQkJKih1MzIgKils
+b2MgPSBDTEVBTl9JTU0oQ0pUWVBFLCAqKHUzMiAqKWxvYykgfAorCQkJKih1MTYgKilsb2MgPSBD
+TEVBTl9JTU0oQ0pUWVBFLCAqKHUxNiAqKWxvYykgfAogCQkJCSBFTkNPREVfQ0pUWVBFX0lNTSh2
+YWwgLSBhZGRyKTsKIAkJCWJyZWFrOwogCQljYXNlIFJfUklTQ1ZfQUREMTY6Cg==
