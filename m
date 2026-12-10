@@ -1,63 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937620;
-	b=k+dgn9h0Qa/84xXPopPV4BlrQs8LC8YWa/0chYYJ0boQfmf5gHQLk+b3VyHzPmMIStyr
-	 ab1n1Eq/TLmW9fdBgZ8+6mTcwjSqJO2WwgUF1fdwQayeVSrtxR++zk1Snzzk+SQZwNu92
-	 8m/V52lAWuydupKsYTxjHqqxQouJTn+w7GpPx9tCY5e1Wj/wqEJ88yrh1S9RZTHWsHs6C
-	 cdc4KYln3dqog7rs+SdU7DrdCIVLPA91UHuGEd/L63Iwb34Vq0OmB3jBPoxcpbRyQGCIH
-	 FL/OpimFVHnIJo1Mea/edKXnINdhyIqrWd2zfQDG30jeP0+wQ2cG4SKppRKqcSSHkmA==
+	t=1796937678;
+	b=TIbhjk4LjsmS9U5TzyR78XBqKrqyGH81ufOQ2S9gxd6mbEn6cyZBgyLiawA/Pwo0nis+
+	 z9LQg1R5yDmZT5y76LB2FjuuuTrSHIpWJUfIdB3yg9b8HKqQDmtc/D+ZktBsLgDuEv1PS
+	 ksDZnmXZodmU43UZosouzX5ONs+SRpPXpEecKUCO1K5+MKE4uJxS1/80Hlcmwm5115gqU
+	 cLsKh7m161aM83DBCDtM/Lwqhmsm9M45FZadh1MhEGegxTh6drCWnBo4fnDg1l9XvAgF4
+	 nj7D0Qg1iEe9hoS9D0FGMjxrZJSZ/yVyPwA/pChqqYzFQOZm2lDiNN3W8VBGnO0zNXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937620;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=c9VDW5cirQqhDFKS7tiY5UnVA3U2WP7Qg/buigfczWE=;
-	b=g2LnVTLNN2mtyY3TY9KpQIq2fuJ9F03lhVxvUob8ua9g/a9I1tu8xOEBnxc0oUjrzrIH
-	 N3q7J7M55EZGj7klpP3DfAIwv/u6gbd3b9yZaqe32XZ94FX90K+ElCx36b0+BUFRaC/ia
-	 i+Tlf9mXiqoFYanROJguE+aEw9H5OPMo0Lg6em9WHGD/TwcOOxrYPpaJH1j4cpexn3fv2
-	 VmjF8Yd3IKURvKStTYuY568NQeTowNFEtibtw9acJPWhTbFwrqrSezzL8FcM+6r8oduru
-	 7dS6s/1c5PPf47E9NTpGGBFTIqPoa3PxIy7g0+zZX5nLqgqsTb9ddPguB+Huf4vyssg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937678;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=TcwxkG0pLIem1ww5MHFxJq4cHE3zCLhIQIIvKxFpwrQ=;
+	b=TcwoVq6uGkfUa8cXyZ5Zp7BYhom1gpS322pd/M69VfC2Jd+ddg//DJJ01TsS/F63CC97
+	 yolvZBc2axDoHAbgHgL7JET+150BZSxXYIjNOhzTb4FIN7+NYY8KncU497BbR3g1unzbb
+	 S4H7ae0zIyGy7cvqk/lKSQXRioB6XtTEh4vkxaf+n/mkUuXGtdDU918+8d5js6L7l4a1b
+	 tZBU79oF0+A9qjGeE7xpjqcJYry5Sbl15vYKx3X40RBKDLVqqv6eipHyozHBBxSBmd1fd
+	 85Q3GaXitj8mAAdW4h+7WExiDl6jCmZgN1nhQCDCyvLepYhKf+Rig8tTqb98a9YQqhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2oFxHoC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=XdAkMH0i;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8E4606A687;
-	Thu, 10 Dec 2026 21:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639A8606A31A;
+	Thu, 10 Dec 2026 21:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639A8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2oFxHoC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEFF51F00A13;
-	Thu, 10 Dec 2026 21:20:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937620;
-	bh=c9VDW5cirQqhDFKS7tiY5UnVA3U2WP7Qg/buigfczWE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k2oFxHoCFzuPGY5IjwNH9ron5RehaOEwTg6u9CKIadSZggn8KBTN74fylMVMLcsUV
-	 DUYF4RTdP8+K3qC7dXnIHtqr1PE5wueuzDX3ZJAtHKNMRIQHqcfg6uZKQIrme1BokT
-	 1UTHtCgtCyUqaP5ObmShgDrDssdC8X27pjerbh2xCmDO9LLpT0WSyPxDyrHg1z/Wsj
-	 VLP4/NlYNSrR43TpYT8N7DzGo9GJ/4ug4hIj2f83uxvFedQSq8jV8BAqxiw1oY3ruB
-	 nfsXPAbXg0El36Jj3gjHtpPUrw3L54yik4jRQsZbwon4Bjob74oT8Cdq3E1QSgqhAT
-	 k6PXucoLDq8Pw==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v5 9/9] perf tests: Check perf list options
-Date: Thu, 10 Dec 2026 18:19:48 -0300
-Message-ID: <20261210211948.40826-10-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210211948.40826-1-acme@kernel.org>
-References: <20261210211948.40826-1-acme@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=XdAkMH0i
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5E76910248A;
+	Thu, 10 Dec 2026 22:21:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1796937670;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=TcwxkG0pLIem1ww5MHFxJq4cHE3zCLhIQIIvKxFpwrQ=;
+	b=XdAkMH0ieNBMtztnid2E5PxqKamgFjNe6/m0PPq2zhzN8yUkgmjDHXkdIIFvOacW7BqeG3
+	NSvA/1cTtzZhBeISJa2icvLHMOvpYtPHeMdz3YZejUap1eGvvoE71CYd1QVYjTYceMPsRd
+	Ux1G1m07YlLV4H+ytA0ZahaNCJBoR1+zXiVQiY2w7t18xXL+Mzkagw2VE55VdNIztrFdap
+	mtPymrijRX9R2GJ875/gJMb9gRvp9vuAIVAueaOnUm2oI6IdnRQrVqnE9Qfklpf2QUHlqx
+	pT85zyVZ/vrzSkJkh3mSc8UaU2RUKMXU2fFAT4npJ1MipWSpOuQZxjjPBNF8JQ==
+Date: Thu, 10 Dec 2026 22:21:05 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Brett A C Sheffield <bacs@librecast.net>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org,
+	patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org, akpm@linux-foundation.org,
+	linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+	lkft-triage@lists.linaro.org, pavel@nabladev.com,
+	jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
+Message-ID: <axsXwYvuOq173gTR@duo.ucw.cz>
+References: <20261210134019.829754986@linuxfoundation.org>
+ <axqzBHb25p6Tev8v@karahi.librecast.net>
+ <2026121002-automatic-undocked-c98c@gregkh>
+ <axq--3OK4tVnUPDd@karahi.librecast.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,177 +71,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="62e7k22cfz9YSknq"
+Content-Disposition: inline
+In-Reply-To: <axq--3OK4tVnUPDd@karahi.librecast.net>
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Verify that --unit restricts the listing to the events of one PMU, that
---details prints event encodings the default listing omits, and that
---deprecated is a superset of the default listing.
+--62e7k22cfz9YSknq
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Capture the plain listing, the deprecated listing and the plain
-listing again back to back, and require only the lines present in
-both plain captures to appear in the deprecated listing, so a
-tracepoint or DRM client that appears or disappears between the
-captures is not reported as lost by --deprecated.  The python setup
-for the JSON subtest now runs in a subshell, so only that subtest is
-skipped when python is missing.  A failed capture fails the options
-subtest instead of skipping it, and the script exits 2 when every
-subtest skips, so the harness reports TEST_SKIP rather than a pass.
+Hi!
 
-Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/tests/shell/list.sh | 120 ++++++++++++++++++++++++++++++++-
- 1 file changed, 117 insertions(+), 3 deletions(-)
+> > Ugh, why doesn't that show up in my builds?
+> >=20
+> > Anyway, now dropped.  Need me to push out a -rc2?
+>=20
+> I suppose lets see what others find.
+>=20
+> Hmmm. Dropping that commit manually, I get new and exciting errors:
+>=20
+>   CALL    scripts/checksyscalls.sh
+>   DESCEND objtool
+>   CC      fs/nfs/nfs4proc.o
+> fs/nfs/nfs4proc.c: In function =E2=80=98nfs4_proc_unlck=E2=80=99:
+> fs/nfs/nfs4proc.c:7115:24: error: variable =E2=80=98cbnl=E2=80=99 has ini=
+tializer but incomplete type
+>  7115 |                 struct cb_notify_lock_args cbnl =3D { .cbnl_valid=
+ =3D false };
+>       |                        ^~~~~~~~~~~~~~~~~~~
+> fs/nfs/nfs4proc.c:7115:54: error: =E2=80=98struct cb_notify_lock_args=E2=
+=80=99 has no member named =E2=80=98cbnl_valid=E2=80=99
+>  7115 |                 struct cb_notify_lock_args cbnl =3D { .cbnl_valid=
+ =3D false };
+>       |
+> > ^~~~~~~~~~
 
-diff --git a/tools/perf/tests/shell/list.sh b/tools/perf/tests/shell/list.sh
-index d4a0b04154d636f0..04952a6dbb43592e 100755
---- a/tools/perf/tests/shell/list.sh
-+++ b/tools/perf/tests/shell/list.sh
-@@ -5,12 +5,17 @@
- set -e
- 
- shelldir=$(dirname "$0")
--. "${shelldir}"/lib/setup_python.sh
- 
- list_output=$(mktemp /tmp/__perf_test.list_output.json.XXXXX)
-+list_options_dir=""
-+nr_passed=0
-+nr_skipped=0
- 
- cleanup() {
-   rm -f "${list_output}"
-+  if [ -n "${list_options_dir}" ]; then
-+    rm -rf "${list_options_dir}"
-+  fi
- 
-   trap - EXIT TERM INT
- }
-@@ -26,11 +31,120 @@ test_list_json() {
-   # Generate perf list json output into list_output file.
-   perf list -j -o "${list_output}"
-   # Validate the json using python, redirect the json copy to /dev/null as
--  # otherwise the test may block writing to stdout.
--  $PYTHON -m json.tool "${list_output}" /dev/null
-+  # otherwise the test may block writing to stdout.  The python setup
-+  # exits with 2 when python is missing, so run it in a subshell: only
-+  # this subtest needs python.
-+  local rc=0
-+  ( . "${shelldir}"/lib/setup_python.sh; $PYTHON -m json.tool "${list_output}" /dev/null ) || rc=$?
-+  if [ "${rc}" -eq 2 ]; then
-+    echo "[Skip] json: python not available"
-+    nr_skipped=$((nr_skipped + 1))
-+    return 0
-+  fi
-+  if [ "${rc}" -ne 0 ]; then
-+    return "${rc}"
-+  fi
-+  nr_passed=$((nr_passed + 1))
-   echo "Json output test [Success]"
- }
- 
-+test_list_options() {
-+  echo "Check perf list options"
-+  local dir="${list_options_dir}"
-+  local plain unit details deprecated
-+
-+  if [ -z "${dir}" ]; then
-+    dir=$(mktemp -d /tmp/__perf_test.list_options.XXXXXX)
-+    list_options_dir="${dir}"
-+  fi
-+  plain="${dir}/plain.txt"
-+  unit="${dir}/unit.txt"
-+  details="${dir}/details.txt"
-+  deprecated="${dir}/deprecated.txt"
-+
-+  # Capture the plain listing, the deprecated listing and the plain
-+  # listing again, back to back and before the other checks: dynamic
-+  # events (probe tracepoints, DRM clients) can appear or disappear
-+  # while other tests run in parallel, and a plain-only line would
-+  # then look like --deprecated lost events.  Only lines present in
-+  # both plain captures are required in the deprecated listing, so
-+  # an event that appears or disappears between the captures is not
-+  # reported as lost by --deprecated.
-+  if ! perf list --no-desc > "${plain}" 2>/dev/null; then
-+    echo "[Fail] list: perf list failed"
-+    return 1
-+  fi
-+  if [ ! -s "${plain}" ]; then
-+    echo "[Skip] list: perf list produced no events"
-+    nr_skipped=$((nr_skipped + 1))
-+    return 0
-+  fi
-+  perf list --no-desc --deprecated > "${deprecated}" 2>/dev/null ||
-+    { echo "[Fail] list: perf list --deprecated failed"; return 1; }
-+  if ! perf list --no-desc > "${dir}/plain2.txt" 2>/dev/null ||
-+     [ ! -s "${dir}/plain2.txt" ]; then
-+    echo "[Fail] list: perf list failed"
-+    return 1
-+  fi
-+
-+  sed '/^$/d' "${plain}" | sort > "${dir}/plain.sorted"
-+  sed '/^$/d' "${dir}/plain2.txt" | sort > "${dir}/plain2.sorted"
-+  sed '/^$/d' "${deprecated}" | sort > "${dir}/deprecated.sorted"
-+
-+  comm -12 "${dir}/plain.sorted" "${dir}/plain2.sorted" > "${dir}/plain_both.sorted"
-+
-+  if comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
-+    echo "[Fail] list: --deprecated lost events from the default listing"
-+    comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | head -5
-+    return 1
-+  fi
-+
-+  # --unit lists a single PMU.  The software PMU is part of perf, so
-+  # it is available on every architecture.
-+  if ! perf list --unit software > "${unit}" 2>/dev/null; then
-+    echo "[Fail] list: perf list --unit software failed"
-+    return 1
-+  fi
-+  if ! grep -qx '  task-clock' "${unit}"; then
-+    echo "[Fail] list: task-clock is not listed for the software PMU"
-+    return 1
-+  fi
-+  if grep 'Unit: ' "${unit}" | grep -qv 'Unit: software'; then
-+    echo "[Fail] list: --unit software printed an event from another unit"
-+    return 1
-+  fi
-+
-+  # --details prints the encoding used internally by each event, which
-+  # the default listing does not show.  task-clock is a software event
-+  # built into perf, so its encoding is seen on every architecture.
-+  perf list --details > "${details}" 2>/dev/null ||
-+    { echo "[Fail] list: perf list --details failed"; return 1; }
-+
-+  if ! grep -qx '        software/config=1/' "${details}"; then
-+    echo "[Fail] list: --details did not print the task-clock encoding"
-+    return 1
-+  fi
-+  if grep -qF '        software/config=1/' "${plain}"; then
-+    echo "[Fail] list: the default listing printed event details"
-+    return 1
-+  fi
-+  if ! grep -qx '  task-clock' "${plain}"; then
-+    echo "[Fail] list: task-clock is missing from the default listing"
-+    return 1
-+  fi
-+
-+  if ! comm -13 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
-+    echo "list: note: no deprecated events on this system"
-+  fi
-+
-+  nr_passed=$((nr_passed + 1))
-+  echo "Check perf list options [Success]"
-+}
-+
-+test_list_options
- test_list_json
- cleanup
-+if [ "${nr_passed}" -eq 0 ] && [ "${nr_skipped}" -gt 0 ]; then
-+  exit 2
-+fi
- exit 0
--- 
-2.56.0
+We see those, too, on -rc1:
 
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/jobs/188492=
+32206
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/pipelines/3=
+181228770
+
+Best regards,
+										Pavel
+
+--62e7k22cfz9YSknq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxsXwQAKCRAw5/Bqldv6
+8oBDAKCgrCkCl8hYKgs6DJKvw412pqOBxACePotynethw3MBoXDnj4ICXXwgkpE=
+=8umU
+-----END PGP SIGNATURE-----
+
+--62e7k22cfz9YSknq--
