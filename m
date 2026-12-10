@@ -1,70 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934714;
-	b=jUYZqn2EPzVx2xa/AWzCmbN0zDSVn3hkslNpJ3F+2XMM3CfsOGwKOqNEPtWosACcd7t4
-	 wzKl8MCSA1Byfe2UIWg4Sq7FKOwbD9ctGNiqQLmNF4/l+NBf5BuYarFr2E7SRRg8PhVQk
-	 BkUuqKMF0+B3OXTdha9HyER2/2DnTmJ+NjC5RBGX04sIsShhiu+TLERXzEQqFZKYvH+G5
-	 B7DKZhsJ1jckPHDNPHK1PzmCFAm7yw9Vf016THnU+wUvBmwoQsD3mR91TKbqc+Y5Dh5LO
-	 xxAmzUOv/8qp/5JX3vmCX+jgJ7uruCem4NyIPaoubGusq4ItM/INbs4vidRMrztd8Yg==
+	t=1796934748;
+	b=XhmGwTGEymZ0t8BwEyeV4BI/Ci6iV7avKi3VJ1PVX+/M4nGONVhvdotuP74eOVKQTi+e
+	 3IMzqf4AsmSOkhLEtf0O8/jjxUMZb5nIzkioUuu+cbpJtkTOjFCy4yRw41VPvGOoUUn5z
+	 22OfcQtoSdd276rSY276g0PH82ZTMqocYyFmH7DWWLR6ahH5vbDLaWOJBvHlD5QUQTtt5
+	 xVnrkwo0b8/6hbMDvGkMFtJFlMzcPvEda8t2NdNE8iB3/mAXL8AH0M25VvQljYPHLWmUA
+	 /0OxAeReksQqnApwDTtqFDoqX94o0NJ3nLEMzExGWx1Q24XMcW0fJgeJLP25ICKHRSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934714;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gAQGIk24dogXtl5ByQSCkUAxPA+E+0V+8Cbq7X5CLPU=;
-	b=Uo42ZgZgJ5Stfe8G4FT907/WvLiHEHeGgWhnGbvChPrU1H3Q4cYetd+c1FKikI/5GHIj
-	 CtXM5cwIxp9kl4h5WEAxQ9SdWVA8m4OeerW5+M1DicuVZjNgmFFIOpbywAwvlyVoYUoja
-	 0x0fGnNakdGhHp7YuNZl646W9OxlP9fv4O2P/15bXXecr8GIKAt0TyEOzlfGUUzKqs0sJ
-	 R28sEbZWOtEXQpaTCRHpvqXwD2tjJsDsPwvcjheMNM1CK5ET2MgSeNpiGJNqg04OkRxOs
-	 1sBK+J5qEByAgmyIvCWYZTkKMGsGcLKq16wwNIp2F739uvfCpdl9AMw9ImsDQuW4WZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=dfSg/iHOJ4KvCxL7Yl/gV2qglMNwpZjpXNl3dM49JVM=;
+	b=21gMfmY3a2iB9lJQ5ZEsNHz04+1aHhOm8zrkW1jA1aT5l8I3E/b3YKi544iGeQqfR21Y
+	 Dyj39wuPvSWgS+hqdO+4/7wjef8QBSUDW87CE9HjAesWYXKtWGnmLl5gpIEp6sf9R/FPJ
+	 0qYYdWUd5yofKhhgLG+sgfBbzXJJITI2Xo7foSfzAFxV42X2yRVVTyQJyCE4n/PsnrX55
+	 JWsJQj+sueNKjSSYC1OSWBcNg/lqiuB9VWitYvo4e8Lwf/aLKRtUXaVJql1BOoJl7Wyzj
+	 mHisEDWkfoGSEDluZqZyFwYmMvsb+UxOGoSt4XXU1c1GeFm++0+8jWnzx646O7xmEAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6LxWuAY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFTfI1hH;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB8E606A31A;
-	Thu, 10 Dec 2026 20:31:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0FE606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:32:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0FE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6LxWuAY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEA341F0092B;
-	Thu, 10 Dec 2026 20:31:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934713;
-	bh=gAQGIk24dogXtl5ByQSCkUAxPA+E+0V+8Cbq7X5CLPU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J6LxWuAY/a42QZxnhVA3Kzea86H7nGI6zn30+N8kxeOVkBnaMZ5T66DbdYVImw9dT
-	 IbJoq+qxazwCltX4H8+7z9Q6K7ArLZViUBdik9lkydsyf4wT9eT6+4VE0r9fpCoPfL
-	 sBJ5QY1R82CYXUiL+p7d1ZGGQ9VDTgCoxQRx1h82ZNvd2bOq/6mIAD1TyDhrV6gK3m
-	 ogjSESBU2RnEqZv7oTAykRH+O7tEH5ZO6HhlrrQkqwPhl/7DKemXdQXkEcN1lOZNJO
-	 MD9COS9bHNMj1nEmvNjBgOoLu5FJv5NDcn+Yc/fEcb5iM1uS8y8x0Yc7cL+3seBAon
-	 XwlhtyQh+e7dw==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org
-Subject: Re: [PATCH 6.6 000/502] 6.6.165-rc1 review
-Date: Thu, 10 Dec 2026 21:31:39 +0100
-Message-ID: <20261210203139.47917-1-ojeda@kernel.org>
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFTfI1hH
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c55995a9ca3so27756366b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:32:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796934746; x=1797539546; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dfSg/iHOJ4KvCxL7Yl/gV2qglMNwpZjpXNl3dM49JVM=;
+        b=mFTfI1hHbMKiq6/93WxcYz/bzcN/Q0lXxSQSUPfwJhHA8Rk0rKOrW4RzSzrx3I0pjn
+         +x62I3mlHgWBQe2QyJ4LT43niygZThir3HetYevfa8z/L8h988pvMZTr+S/S6ZLZk07q
+         SfNXnqZrN1hBFOrtY7La3eEvEVIEgziXHDOat/gQGv8qwjYHVjnjq77aWvrciJA2hhUb
+         9hw2GPmx4uSBQcO6vhvD9hq5fdvJPurf5dBwZS3W2/N8eFFZMKF2h6H08UETwZ7FfLE3
+         hnJGC5BQvrn8EoMsCnmVekQ2/6CBx4DGRCFn+bWZxoHcEh3TLkIz+NrmvAsK61WZV799
+         Xt0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796934746; x=1797539546;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dfSg/iHOJ4KvCxL7Yl/gV2qglMNwpZjpXNl3dM49JVM=;
+        b=REDmyuuUXlhGP8cYph9UIWu/FaEmVk38gyif7SeyY828GB4X72jzLYqqqiJfSplNiE
+         qCuZHcZ2WzMbCTQkkSC1M8mFQXVE9yTuu9Y9F/U4PHCpm15UGHS3q5KLHD0S6A1t/E6t
+         NVRA6l3FP0mn4Kt5ySZZoQ1wf61E1+eR8fg91KZ688reFx65gqNfI6mRmqVmPC2OKnQH
+         Vi429Ow9nDu5N914u63guiuX+raDqqpbrW7MJuXnRW6V8b3dD7tSWrHnVp4CGHB+yhB7
+         iCa6qtz6TZZZHQGxZqjKRboQaz60KF68EU4YDT8tAQqOhC2L/9Gukmiyesa9Ix7ieeTI
+         H+qA==
+X-Gm-Message-State: AB4q+uHH07mLlpqtJhtP+eJ+n61JeT36/+STyHphcnlXuvzc7baFNrZp
+	UDtaM5njWNDZ1/ZDMJrsQd4XsSnnju0OR/Wx2nLPBJVJrtUqoLjLVVYg
+X-Gm-Gg: AZFdTZeZCTm/VoR+8Q1EDdsIdlKCZzeUlOeeRvU3401bkP6SenrxJq9SUwhAA6T+nMN
+	uPcmzgdUF5RMOwHg2FbIZfsNPhk+FxQSuXKzjC6Ymp89Hd7SIAQOqGUMNYLDty1AjQkpcbR3ncB
+	RkHuo73ye0ZYUU3GF1HVzsTKNkkmHjboR4bApAHOPTWmm/bnYXacB0jRm7jL+p3+qDWrsrQ9Rgk
+	54cIDnEChQi5IpWgxSCZgT2/AgiFl78GWkultQ6pncwjXyAie1W+9hDkEYiRbZ1NwPhWF4DS6Gm
+	lSrkIo/VC42CqGzuo2L184EBc7CJOcwF3h8YaErO8KzGOtjXQsCzEEiNUS8UQXjG9r3VntvkRW4
+	kydBV0ZzepYs4C5BPGszTPP5mk/yGnuV2sCc6gYMPv1sT/WPvas9USOtwcnMQawG/hmlZNKrahf
+	Mi1eVjljq8joIpG8ZWM3fq8iGcmJE2cY+BORDiRB9mnwRiqcofopPkHXqWmoCHLMkWPf/B1Nje3
+	wD9HZZNrLaCKFIlSuH1nZdH9AvwLRQGGztEsrhVC5vK5VHJdMQL2uvV4qN08Oolo6Y+o+ln2Xyk
+	6HubMiWF+43/bqu5SgSC+0LTqZfqXK/7qcYj43DGyvXmdDJrxYYnqmeRFl5V9RGew6JU2rLJFhF
+	rUaMqug==
+X-Received: by 2002:a17:907:961c:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c55d1184a1dmr22183266b.42.1796934746348;
+        Thu, 10 Dec 2026 12:32:26 -0800 (PST)
+Received: from localhost ([188.146.170.161])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc66desm11156566b.71.2026.12.10.12.32.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:32:26 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:32:22 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: linux-media@vger.kernel.org, mchehab@kernel.org, liplianin@me.by
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	syzbot+d99f3a288cc7d8ef60fb@syzkaller.appspotmail.com
+Subject: [PATCH v2] media: dvb-usb: reject short SU3000 control messages
+Message-ID: <2le45gf4qacdaroyawu7brot4mp4gid4ivcqniyq3yfkpojklp@25whc6ohmtpb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,23 +93,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Thu, 10 Dec 2026 14:32:28 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.6.165 release.
-> There are 502 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sat, 12 Dec 2026 13:39:27 +0000.
-> Anything received after that time might be too late.
+The I2C character-device path accepts zero-length messages. For those
+messages, memdup_user() returns ZERO_SIZE_PTR. su3000_i2c_transfer()
+then reads msg[j].buf[0] for SU3000_STREAM_CTRL without checking the
+length, which can trigger a general protection fault.
 
-x86_64 fails to build in all my configs with the `fs/nfs/nfs4proc.c`
-error others reported (they have `CONFIG_NFS_V4=y` without
-`CONFIG_NFS_V4_1`).
+The DW2102_RC_QUERY branch also writes a two-byte response to the
+message buffer without checking that it is large enough.
 
-Thanks!
+Reject stream-control messages shorter than one byte and RC-query
+messages shorter than two bytes before accessing their buffers. Valid
+messages keep their existing behavior.
 
-Cheers,
-Miguel
+Fixes: d2ffc447cabb ("[media] dw2102: add support for Geniatech SU3000 USB DVB-S2 card")
+Reported-by: syzbot <syzbot+d99f3a288cc7d8ef60fb@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=d99f3a288cc7d8ef60fb
+Link: https://lore.kernel.org/r/7bb4083a-73d4-444f-a15b-25b936126de0@mail.kernel.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+---
+Changes in v2:
+- Add stable@vger.kernel.org to the mail Cc and commit trailer.
+- Remove the non-standard Assisted-by trailer rejected by Media CI.
+- Keep the code unchanged from v1.
+
+v1: https://lore.kernel.org/r/7bb4083a-73d4-444f-a15b-25b936126de0@mail.kernel.org
+
+ drivers/media/usb/dvb-usb/dw2102.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/media/usb/dvb-usb/dw2102.c b/drivers/media/usb/dvb-usb/dw2102.c
+index 4fecf2f965e9..ad9c0374b4cb 100644
+--- a/drivers/media/usb/dvb-usb/dw2102.c
++++ b/drivers/media/usb/dvb-usb/dw2102.c
+@@ -737,6 +737,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
+ 	while (j < num) {
+ 		switch (msg[j].addr) {
+ 		case SU3000_STREAM_CTRL:
++			if (msg[j].len < 1) {
++				num = -EOPNOTSUPP;
++				break;
++			}
+ 			state->data[0] = msg[j].buf[0] + 0x36;
+ 			state->data[1] = 3;
+ 			state->data[2] = 0;
+@@ -745,6 +749,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
+ 				err("i2c transfer failed.");
+ 			break;
+ 		case DW2102_RC_QUERY:
++			if (msg[j].len < 2) {
++				num = -EOPNOTSUPP;
++				break;
++			}
+ 			state->data[0] = 0x10;
+ 			if (dvb_usb_generic_rw(d, state->data, 1,
+ 					       state->data, 2, 0) < 0)
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+-- 
+2.43.0
+
