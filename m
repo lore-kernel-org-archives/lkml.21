@@ -1,65 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891157;
-	b=wwAYMiIm1ilKtVfxM60mMIya4i2f5/N/Pi9fd9vzQ27Cqg12wdjndE6OL394pktKzxMG
-	 k2k0CBlpWtzoXsi4aZ0ruWzOeOMFDyyosUhganQ/35ZcSXa6dvkm9EfYx/hyR7RuAMjqm
-	 AHhc2kYyYi9kNb7vHVyghQoimCfsVF7h6F+vVxmvirH6n2Wp4iOBf9DGT1mfNu0zoQ2zn
-	 3BOIZg21ooxvMX4lwi41eo4ojuGrDZlGQ6HoWf8XTesbZpHDmRmPxgeHO6ZRkZNmkzXC1
-	 a8hNN4925wmqGVhvWcIIcffdD6Am8rzbEIMgFO10TQ4FkoV/KqeYBrH+61lbuX9D3hA==
+	t=1796891244;
+	b=Szfo3VkjC1BFLwfWAie+VE1pwLQ/Z2fhxWMLwut7psPBnUPixG+Hv4JlT94yw8UmKuaD
+	 i/EbGQ2pwpq4PZ67rttx2Cms4IhG3SOUsPBqTa0onqDiAcWJ/POf2MjrAnBxdjH4hSRLB
+	 TFw8tVGyfsGXERDFzUB0Mxn6bLQnzDuveCKYkdvjEc3UAR1TNnnv8HfNSdCAaK8Po7Ads
+	 VVIA/5/oxOxR1wZODJymqHX2UTWm+UP/9vB3Q++mLfvfkTKBDJUjfLJv8z8j9D20Skndu
+	 0I2+MnQia0qTv2uDdvS6f/UTCCwjWtyIyKZEPtv3uNUGnjo9mn1cU0RoRRbAYYHua6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891157;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891244;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8Wp/FTrhr6KZX914zuKbB8kXgMcZxlRQdMCcRuls+YU=;
-	b=Bxq59UfHRTXkBx3F6QieNHaceK2jIYpFDVGGYxr5lxO3F/1wfyhpfXljpxbZtOsZrppt
-	 9bOPxGaYmDaZvOgqqHCFEJNnlElX69iRftgBc0bikdp6nzTcDip3H/J1phl5pF9jVVinf
-	 l+XxkIpuXxgKIR54AMYVCt3/x6ucunZjLZAsdHJRT37tT7OLEWUvXxNqCKqZ68u7d4ncL
-	 WNNpNlHmV/z3W/V2JmLCKjJLFs/j0RWg4gpKQYAmGorW1yuf4qlwe1iA0uoAQpmdsTy/d
-	 5VOzzOMISQrrtz/1J4kcH5fKL7h5Uai+SYcCfoMGgiVBrkEbu0vuJx8PQft2a7Gx2qw==
+	bh=KxgKXGtyj/c8tTO1VCtc5HiQmYbyb/k0sLVbSvu24/Q=;
+	b=mVqg8GiKWR0AGqWFFYjUS0KzRUsBLnUr0cQV2UE84O6VJnhmzkcjZwNN0JRBXnpdYq3R
+	 fZr6OhH/WAl4mndXJPS7Z3bcSf8eXCeJjoo9Enr1j1UXNx6slqU9NxfzfKSRx3swNvHp3
+	 Lpmp1fpEFcyMCO/x1Uq+gzYGjwRJumGL0sKAVVrnZ3rbs4gu/RJDOrMBtoXeIh+rV1v89
+	 5CjH7/s2q2IjzHyilHGpEU1jzEwPZECih5M8fa3Ji88+S/YD9xelQ1dcg5zPteNA0GOrc
+	 aqhZ7Q+u43mVX3ijugoi+KcavUJS8/pzytHgaobrEzx5P1WpfsIpSrePKEyhn4wpzhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=true.cz;
-	spf=pass smtp.mailfrom=true.cz;
-	arc=none smtp.remote-ip=178.217.244.18
-Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hB1vSQoq;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZRtejpGo;
+	arc=none smtp.remote-ip=104.30.0.203
+Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA357606A327;
-	Thu, 10 Dec 2026 08:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA357606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
-Received: from meh.true.cz (meh.true.cz [108.61.167.218])
-	(Authenticated sender: petr@true.cz)
-	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 1AA5218F01;
-	Thu, 10 Dec 2026 09:25:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
-	t=1796891152; bh=KcRI/yNAgS7sn87SLVA/CC4J0neHya4tbErhMwHK3k8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L9Ji8XjkBjqZqI+v4YqHAKBpCz3hzcPRZEqTHCW5dqCAi5TE85bsFPVkyZwkuIeRJ
-	 G+sE2GEqmyuDq2hMeChuPn4D8iY0G620ZJcjndEoCC7WdWfqa9KodBF6VCFZEAbrVB
-	 EOSgs2kykwmkjyWUEvVATH+dtWPfJw0n3CHWeoUM=
-Received: 
-	by meh.true.cz (OpenSMTPD) with ESMTP id 68af780d;
-	Thu, 10 Dec 2026 09:08:33 +0100 (CET)
-From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
-To: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Petr=20=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-Subject: [PATCH v2 1/2] dt-bindings: iio: pressure: add InvenSense ICP-20100
-Date: Thu, 10 Dec 2026 09:25:42 +0100
-Message-ID: <20261210082543.654036-2-ynezz@true.cz>
-In-Reply-To: <20261210082543.654036-1-ynezz@true.cz>
-References: <20261209165318.3819642-1-ynezz@true.cz>
- <20261210082543.654036-1-ynezz@true.cz>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B112606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B112606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hB1vSQoq;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ZRtejpGo
+DKIM2-Signature: i=1; m=1; t=1796891244; d=talkjune.com; mf=PGIxYXVqNWJj
+	M2dxdnFyM3J5amFkcHZnNGk2cHp1bmRlYW40YnBscGlyb2d1aG1sbWhtaWFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:hIJQICHn66mTb/NRn0OoaeyXl4PdOXspGFNXEVrCNSAwgLuU1Cir
+	pFzgKdJutU25kOzNCKJt+5eImZwlFGjnx8sB2ibUeLPBU9Yu6Heubv5ekcv7/J2SL8Mjfe54
+	6yPAgL15eRD4gSbaKwwAmTfx6FdsCOUz7IkMqaNUzAsjiri+kGNIyK7cYPkOwausIkMqff+m
+	FEwD8kKBlw6mRIfmWxg1hWJXPOV3Cez7rOtmFl2z2haPf4wam4wMkVGdzorb/iXIohVXUdcR
+	ba863PCREpJD/E+BGYfYxYJ5vH12c63XRd2Z6jzvCf5qR1kyjNUm7sGg+jX9hG2tbWSHSTHW
+	cQ==;
+Message-Instance: m=1; h=sha256:fBkc9Nr8bI5Wrp61mcc1VNFo24LzQU7mA3mnsnVl
+	mss=:DRJakoSznvVXcUYtteXHi5uGVij487lh65YIXnJTfZo=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796891244; x=1797496044; bh=
+	KxgKXGtyj/c8tTO1VCtc5HiQmYbyb/k0sLVbSvu24/Q=; b=hB1vSQoqPBksSO1DP9ChY81m7Vx
+	eaib/Kpq2GToNFZyb3REtRrenOxDm9SxoaBF1qPCGl7wPTKdhItIZr96Yo3eD/4tytvEaqpLSNY
+	PEFxvABPSUgNxx9T/baXYOVQyKxDCeVedZ7CnQYx5uwiGQSeW8XKTKDR4AhG6o8rwc7c/CdmyPo
+	B7aR7RXD6uSpAOlEnh5iJbHSmtLIoL2/eI/SnmMHriNsKCs/21GogxLuI+9P41mZK90F8j++mlJ
+	vgUD2AcZiWih8ibl6jJGGnmVYmDray3uio/SqREiKnwtFdXdkb3LR3alWyC7THUAKD2fRxiXtOv
+	6sxtMsgp+oSSn7w==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796891244; x=1797496044; bh=
+	KxgKXGtyj/c8tTO1VCtc5HiQmYbyb/k0sLVbSvu24/Q=; b=ZRtejpGoj1rXSqhwiJhTXfdUoH+
+	2bmg0W28Dzrr0JpNxmDJadPMiTdh6bTjPB0sEuXw7PbXXfyZxIvsG3L1S1xsFXejmY65n+ugT6o
+	/zD5BN+bXrpwMVd8JXhg1nVxqC0rjKm7u4edo3oXgnBjSsft/PR3GfHoJLVpoTQemVKEJYyiVc3
+	nfi0WijoQ+qWBBAxE0UavgCiinRWiNPyMlqueSOnUlBNUTaJp3qDrNH8OdMKhoDu88y2cjDiEaF
+	42UO1ElsroAP86K7YHPOvUnKh3Kv00pqwIW+F3oDYoyE4qwATOqlGGBD3gDtzu6rx1TnA0eKz0+
+	F1j2iJSy0gRtR6w==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <9Qw3fsM4ez7engIHq0t6JPrgM5U6ZDw2QXzI@talkjune.com>
+Date: Thu, 10 Dec 2026 08:27:21 +0000
+Subject: [PATCH v2 3/4] RDMA/rtrs-srv: zero the chunks when allocating them
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
+References: <AeNKJ93rUEoOmlxAbrw4ZjRHl8Zxomz2sPw7@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,105 +87,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Petr Štetiar <petr.stetiar@prplfoundation.org>
+get_or_create_srv() allocates the chunks of a new session with
+alloc_pages(GFP_KERNEL), so they start out with whatever the previous
+owners of those pages left in them. A client writes only the part of a
+chunk that holds its request, but rdma_write_sg() answers a READ with
+desc[0].len bytes from the start of the chunk, and that length comes
+from the client: up to max_chunk_size bytes of a chunk the session has
+not written yet can be sent to the client.
 
-The ICP-20100 measures barometric pressure and temperature. Describe
-its I2C connection and optional interrupt. Require both supplies
-because VDD powers the sensor core and VDDIO powers its digital
-interface.
+Allocate the chunks zeroed, so that a chunk only ever holds data of its
+own session. This costs one memset per chunk when the session is
+created, 64 MiB with the default queue depth and chunk size. Kernels
+booted with init_on_alloc=3D1 already get zeroed pages, but that is not
+the default.
 
-Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
+Tested with a KUnit test that frees pages filled with a marker and then
+calls get_or_create_srv() (x86_64, stand-in ib_device, init_on_alloc=3D0):
+both chunks of the new session held 131072 bytes of the marker before
+the patch and none after it. Not tested on RDMA hardware or with rxe.
+
+Sashiko's AI review of an earlier rtrs-srv patch had already asked
+whether the unzeroed chunks leak to the client through desc[0].len:
+
+Link: https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmai=
+l.com
+
+Found and written with an LLM coding assistant.
+
+Fixes: 9cb837480424 ("RDMA/rtrs: server: main functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
 ---
-Changes in v2:
-- Resend with the intended revision (v1 was sent by mistake from an older
-  snapshot).
-- Document supported bus interfaces (I2C, I3C, SPI) in description and
-  open-drain, active-low INT pin behavior under interrupts.
-- Drop Conor's v1 Acked-by due to the binding description changes.
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- .../iio/pressure/invensense,icp20100.yaml     | 55 +++++++++++++++++++
- MAINTAINERS                                   |  6 ++
- 2 files changed, 61 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+diff --git a/drivers/infiniband/ulp/rtrs/rtrs-srv.c b/drivers/infiniband/ul=
+p/rtrs/rtrs-srv.c
+index 100db932e..6d10bf874 100644
+--- a/drivers/infiniband/ulp/rtrs/rtrs-srv.c
++++ b/drivers/infiniband/ulp/rtrs/rtrs-srv.c
+@@ -1484,7 +1484,7 @@ static struct rtrs_srv_sess *get_or_create_srv(struct=
+ rtrs_srv_ctx *ctx,
+ 		goto err_free_srv;
+=20
+ 	for (i =3D 0; i < srv->queue_depth; i++) {
+-		srv->chunks[i] =3D alloc_pages(GFP_KERNEL,
++		srv->chunks[i] =3D alloc_pages(GFP_KERNEL | __GFP_ZERO,
+ 					     get_order(max_chunk_size));
+ 		if (!srv->chunks[i])
+ 			goto err_free_chunks;
+--=20
+2.53.0
 
-diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-new file mode 100644
-index 000000000000..433756884012
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-@@ -0,0 +1,55 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: InvenSense ICP-20100 Barometric Pressure Sensor
-+
-+maintainers:
-+  - Petr Štetiar <ynezz@true.cz>
-+
-+description: |
-+  The InvenSense ICP-20100 barometric pressure and temperature sensor
-+  supports I2C, I3C and SPI.
-+  Datasheet:
-+    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
-+
-+properties:
-+  compatible:
-+    const: invensense,icp20100
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    description: The INT pin is open-drain, active-low.
-+    maxItems: 1
-+
-+  vdd-supply:
-+    description: Sensor core power supply.
-+
-+  vddio-supply:
-+    description: Digital interface power supply.
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - vddio-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        pressure@63 {
-+            compatible = "invensense,icp20100";
-+            reg = <0x63>;
-+            vdd-supply = <&vdd>;
-+            vddio-supply = <&vddio>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d748974b429f..84441e8f7807 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
- F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
- F:	drivers/iio/imu/inv_icm45600/
- 
-+INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
-+M:	Petr Štetiar <ynezz@true.cz>
-+L:	linux-iio@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-+
- INVENSENSE MPU-3050 GYROSCOPE DRIVER
- M:	Linus Walleij <linusw@kernel.org>
- L:	linux-iio@vger.kernel.org
+
