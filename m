@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796921317;
-	b=yNCfexDxq16lJdUd0k6I2a3Z7PHU9oZn3+kskWIi57/sN6QBxvJUor9YXr8yc9mT9kv+
-	 aTIIR11OlihHjB9GdGlcGujJgLXbAlz44quxhMhL5mm54DWtutLvLHOha91Ts5y4aFLnX
-	 oY5Q632wnTs9EuDKZmZ1MVFA0CvVNbziP4TNi7NjsBMlnOy4M7ug/FPVaqm7pNqKyXML/
-	 F3b3AgvOeRS4AFMSSeHXm1FAsu9I028GP6L7+RyxeSo6vH4Ua3WP9+1IYNo/H3/kiyIkA
-	 C/gXkbsFIzdsjida5eNLZWalRBH1FYKbgaqfS1/d/sF2V6h/PBlw0IS4CWivhYhUJQA==
+	b=NJMBdmAdEOFfueu2AYw7KB9HgSd+yifc9ZWu3Eu849aO106N8YxBdxAzCSoViGvhrio2
+	 lqyWgvGFZPSxUZl0jYlsYctwQtq/0xGqPouFUibVwx+tQF+j3KZvJRIKWGPJ0K4ru6d48
+	 awk0esDWCI3VuTxZhs8beE6nfEwBNuX90dQMA75f3ckYKRCna9h92qlHOIvvtIVPRpJPI
+	 lIexwF0bgPSYXyaEL/P/0nvspfbNOxZTL0i1p+phn4xU0tO1al/8RWoNsjiiZHvyGPX9M
+	 ynJdMTrL9jcGjX9RSeWUnKxm6RO/Xlkkmc0kHCJk7jScUwr/diDH03OQiKrZw7sjePA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796921317;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=I1MJ9WWMYyoQiigUtlQALnqbRo3XT33gkDuwNuKK0eI=;
-	b=fiuRDSmN5xm+EB8XS5f07067siYvXakbWycKnFhmIaHpGzAkibwuJeXtuiYPQuU7d/1/
-	 83erAr+OGjPGuquCpxCycJbVEsy8R4u8w/aBcY50INHXpPD+KcFwoEftE+zR6nWfU/eGe
-	 4AsISVgBt/7UUkgbZtllG7LiqNd6m0hZYT2vN4Y792pL8wINTxBmaIvUCGC4myArmoe41
-	 mOh5s//3Npy0ze4+8AGwZNF1FvzvmVBsOQzcfQqIP0s5TXQ9E14iV4ZwznMKqFSBs09yG
-	 SJXXYt2j7mj0mDg2GBxh6Tev41NLNnorEqmM41X0chwIvhSt7mkAohfUmcIHb4YSOBg==
+	bh=pI1Hkxd351vcmmOgzEUlBqERoJgqcEvEq1O1+UIU0jU=;
+	b=ZyRhkDoCDkMVtj+lqFB3e2TAhmmeQZf2eaHcbqcdxPOvO7ymx5Vc/3EIqcGZr1gQYGl6
+	 nDu7u7uvyMRtjc92QSn8tUScX2eCIjUVMMPpr9FPKBgrr54sOj38vVxj7zsmisOaNRdA6
+	 EFNEZtWSfyAkfw201pNh6cVeyojG6RWJISzuq1923Fc9ox3F2OUmn2N8dDmq0Ix8FwbC3
+	 nB/mxPahQqk3TKh8MvOEP8/Moe7XYctgxtiDIebO7hs++V6XIwn3sfPlSIUblp5yAS/L/
+	 rdr4vBgalPmwvwNM87j0zmYQXtqiwo1QhknRkQYAexw+Mi/W4OanyYX1Zl6CXJiqhRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Gu4KO2V5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Wr7WCTui;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fE98j8BO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xkLWXF2b;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA81D606A6AB;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12D0606A6A4;
 	Thu, 10 Dec 2026 16:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA81D606A6AB
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B12D0606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Gu4KO2V5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Wr7WCTui
-Date: Thu, 10 Dec 2026 16:48:35 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fE98j8BO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xkLWXF2b
+Date: Thu, 10 Dec 2026 16:48:33 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796921315;
+	s=2020; t=1796921314;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=I1MJ9WWMYyoQiigUtlQALnqbRo3XT33gkDuwNuKK0eI=;
-	b=Gu4KO2V5o8/zUViHDkOpugxflyJzkVOu2RdWRuu4kLWCd0Tx13leBQ5PDzWbMIV4u2HcY1
-	WRxHwWa3AS6erXybqB/zjGm90A4LE99jkddzyIAkQ3TY5xDSCRnYSmSgXL3Ar1EMZzBN7c
-	9GIj1yMnSdrShvU9dUqRpkAgbQQiBp9PS6IPQXEZUuA8MeelukHpWnVOwXob9kbbfE1Nzo
-	2IfX889UfQYFFnY7dzpaHRbY6nqETlENV+DE/IqkVUjI1yQXkCme93GMoBrU+J4TLgVnVI
-	AL3xx0FY/g8eoCOuoCKky/k6zOiGxFwUlXHBZ03YYoSo8jvNl123C6vDO38ybw==
+	bh=pI1Hkxd351vcmmOgzEUlBqERoJgqcEvEq1O1+UIU0jU=;
+	b=fE98j8BOSPluRj2EeFGNHqLI7ORPiOPGzdQcFGBxXblP8YAEuYsMCyAiIlX48a831D1Pf0
+	Hu+d0Cdvb9HrPu0nxmTQHOLl5GcqrTzsHBnP7HX9utt+E8D9JXVdyW7LDPWu7cMHeZURfW
+	mpGKET971IGun0KiEUfXucA94pH04ELyPbbHfAVXTgnde0LDGdqv4fAJG+Rg5rXJ2B7UKS
+	incxCGAUnd5JtgVoLFhEHfeEZvyAzmMj79JNJlW0k6O7DytpdLwWQBrbnMi9KdTJpWz38R
+	8VVuHCIPCkgG5vNMf9H7YkFYeUcHMAPXIupq9YnZQ8qwUstEi6qh05Kb70HYnw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796921315;
+	s=2020e; t=1796921314;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=I1MJ9WWMYyoQiigUtlQALnqbRo3XT33gkDuwNuKK0eI=;
-	b=Wr7WCTui6DYn9Pp/z9Cv3ktIl+TcbmmZBOlyBZEus5Sq94MVyB/pa6N56cmBq6XqKCQm0r
-	RyurwYDxstOePMCQ==
+	bh=pI1Hkxd351vcmmOgzEUlBqERoJgqcEvEq1O1+UIU0jU=;
+	b=xkLWXF2bNjykJ+7h8DuXRjumgN4ryWDAg3rA+Sf5cTMmLFt8/ymL8AfXQmTHxynxhBXiSc
+	XpvqS9hMogHFVWCg==
 From: "tip-bot2 for Sascha Bischoff" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/gic-v5: Reject SPIs not backed by an IRS
+Subject: [tip: irq/drivers] irqchip/gic-v5: Invalidate ITS device cache before
+ freeing ITT
 Cc: Sascha Bischoff <sascha.bischoff@arm.com>,
  Thomas Gleixner <tglx@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
  Lorenzo Pieralisi <lpieralisi@kernel.org>, stable@vger.kernel.org,
  x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209-host_gicv5_fixes-v5-1-1adf97b363aa@arm.com>
-References: <20261209-host_gicv5_fixes-v5-1-1adf97b363aa@arm.com>
+In-Reply-To: <20261209-host_gicv5_fixes-v5-7-1adf97b363aa@arm.com>
+References: <20261209-host_gicv5_fixes-v5-7-1adf97b363aa@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,7 +80,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179692131506.3158169.9565136377010731678.tip-bot2@tip-bot2>
+Message-ID: <179692131358.3158169.9316918445291690274.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,56 +90,61 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the irq/drivers branch of tip:
 
-Commit-ID:     2d1412481e70f36ad5697dbb51f88ef4f0050f3c
-Gitweb:        https://git.kernel.org/tip/2d1412481e70f36ad5697dbb51f88ef4f00=
-50f3c
+Commit-ID:     c0ba6ad00c35bba95bfc668537c47f87c015630e
+Gitweb:        https://git.kernel.org/tip/c0ba6ad00c35bba95bfc668537c47f87c01=
+5630e
 Author:        Sascha Bischoff <sascha.bischoff@arm.com>
-AuthorDate:    Wed, 09 Dec 2026 16:40:54=20
+AuthorDate:    Wed, 09 Dec 2026 16:41:00=20
 Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Thu, 10 Dec 2026 16:21:01 +01:00
+CommitterDate: Thu, 10 Dec 2026 16:21:02 +01:00
 
-irqchip/gic-v5: Reject SPIs not backed by an IRS
+irqchip/gic-v5: Invalidate ITS device cache before freeing ITT
 
-It is possible to build a multi-IRS GICv5 system where there are gaps
-in the global SPI range that are not backed by any IRS. In the current
-incarnation, this results in dereferencing a null pointer.
+A cached device table entry can still reference the ITT after its
+memory is freed via kfree(), even if the DTE has been marked as
+invalid. Once the memory has been released, it could be reallocated,
+and it would be unfortunate for the hardware to interpret this as a
+valid ITT.
 
-Reject cases where the firmware attempts to use those SPIs during IRQ
-allocation by catching the case where there is no chip_data associated
-with the irq (meaning that there is no IRS to back it). Spit out a
-warning about broken firmware when this is encountered as it shouldn't
-be using non-existent SPIs in the first place.
+Invalidate the device cache and wait for completion before freeing the
+ITT during device teardown.
 
-Fixes: 5cb1b6dab2def ("irqchip/gic-v5: Add GICv5 IRS/SPI support")
+Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261209-host_gicv5_fixes-v5-1-1adf97b363aa@ar=
+Link: https://patch.msgid.link/20261209-host_gicv5_fixes-v5-7-1adf97b363aa@ar=
 m.com
 ---
- drivers/irqchip/irq-gic-v5.c |  9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/irqchip/irq-gic-v5-its.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
-index f51e94f..1bcae9c 100644
---- a/drivers/irqchip/irq-gic-v5.c
-+++ b/drivers/irqchip/irq-gic-v5.c
-@@ -728,6 +728,15 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain =
-*domain, unsigned int vi
+diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-it=
+s.c
+index 8628de3..4de07bb 100644
+--- a/drivers/irqchip/irq-gic-v5-its.c
++++ b/drivers/irqchip/irq-gic-v5-its.c
+@@ -556,6 +556,7 @@ static int gicv5_its_device_unregister(struct gicv5_its_c=
+hip_data *its,
+ 				       struct gicv5_its_dev *its_dev)
+ {
+ 	__le64 *dte;
++	int ret;
 =20
- 	irqd =3D irq_desc_get_irq_data(irq_to_desc(virq));
- 	chip_data =3D gicv5_irs_lookup_by_spi_id(hwirq);
-+	/*
-+	 * The global SPI range may contain IDs not covered by any IRS, i.e., it
-+	 * may have gaps, in which case there is no IRS to back the SPI. Catch
-+	 * broken firmware trying to use any of those SPIs.
-+	 */
-+	if (!chip_data) {
-+		pr_warn(FW_BUG "Unimplemented SPI (0x%lx)!\n", hwirq);
-+		return -EINVAL;
-+	}
+ 	dte =3D gicv5_its_devtab_get_dte_ref(its, its_dev->device_id, false);
 =20
- 	irq_domain_set_info(domain, virq, hwirq, &gicv5_spi_irq_chip, chip_data,
- 			    handle_fasteoi_irq, NULL, NULL);
+@@ -568,9 +569,10 @@ static int gicv5_its_device_unregister(struct gicv5_its_=
+chip_data *its,
+ 	/* Zero everything - make it clear that this is an invalid entry */
+ 	its_write_table_entry(its, dte, 0);
+=20
++	ret =3D gicv5_its_device_cache_inv(its, its_dev);
+ 	gicv5_its_free_itt(its_dev);
+=20
+-	return gicv5_its_device_cache_inv(its, its_dev);
++	return ret;
+ }
+=20
+ /*
