@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918741;
-	b=MO130OrPVj8xOoeKdJlligmzjkTpQma2QhWn8scvs/O84gbPRBFu0jPkhtl0PrwhGzJk
-	 BEZuHEYAvpdAGMCAABoa8xPmXUDsbdMXvzw1JjF4hNE/NRbNFg3hgW87UBVA3ScKqqOSQ
-	 gjnoxjpscpNdEU0yVE3+i5uUwtJaowg9Tm8W+DQzHzVyZd7rDQxoF5yPakTx+Q5iJXlDt
-	 nXREFrECtDwXuyvWahWW+0kIR6dzzyJ/OZnzp5PjKrT4P70ldc/00PHwkxO62IwkxS+Zo
-	 ZrjZE2LpEJsaNrXwkA6hBZUAkExlZBbjdL8eGw5bVbbgv+VL87CoZ48iJXyiOEHGphA==
+	t=1796918745;
+	b=qyjGvlVU+LUqA9AUX8gZEut5gAcRB7HbZLRifKoS7mH0Tu+2MchOysTEDxXLj9Y0ivwb
+	 /AONZKjamjkANRUKTCVJMeF8TkEXrqb/YBqbspyzMqbh6RmJnUMqJE9YmGEPUchBe+yvf
+	 m8MywDT6I8KN8an84ZaXTqu4mab80NVLOjmUytkIjFtYlq4/HfgTN5D6aAFccFNzbdijl
+	 1EkNtjuDFKfXbzJbGAAHYA1+aniF1e3CXAUreCNdKe7ZVQLdn9IS7RQSpszyuAqigZ00T
+	 lArY6sG+4Iuex46YrHsKTuJB4Wo9E6jB199vqvv03OxylJtMDzSz305IhKvbL2fztlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918745;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=qEmIqU1Wn0EX9VQWxgoCwWsQbCEb3kybBcTh9ypQy/4=;
-	b=zDUELaojpfwvuDxgL4NsfhEOs0EzWgpWcSRmlkiDwFnbL1OiJXAF67djYTPxaHNUt9td
-	 wU7rkPg090HTMII/XlVLqZw6o9wcCaDEaNMY0yhB/AtMvDMjApCxVdyS1mc4LZ7zYURUm
-	 T3284HAN/ewKSVUUYAupvxMJ6RvFH05CWQzUPP6C/76FoOIEhRPr7C991JbmesAyWZoMh
-	 kyJHUJDEVbd9t743B4Hp3OUhbm8s+OZUJCntv6a5Il0WwD197bjIja22DXQxhd0NHKLdH
-	 2C4a3lwJdKDXtJx8+9tcmqmMMwy/ZXsCI9TZ9xyXfB6aZ4Z7c2OhoSSf/9oCR/G8HxQ==
+	bh=t5IOtqMzUKg/xFauST5B0Szg3ZH1vg7zowh6DVM79Vo=;
+	b=gzURmAff9UufV192W4tFmPNJRiW/3kKYqPribOu++zQWhZxiueeAozoSfaNExCMJTJx0
+	 GO+EGNCBdd0coiR0OaUQj3QYQBXRnmluVXwD7qH/x+P55oDRexf/W/c+TBAr5AWV6uYry
+	 05SNDHxBql6ytq1k1wsjHh1OXFog0feKNWq1DQB1vWQjcEO1+972sfZvC8Z0+rUEXIPhq
+	 PKlZyAO4u16CWAgZGPBYqwKe3XzucWK9/J6fYLx/be445bckvHuWaDrcbOHo9dagmLVlI
+	 5b5lcdhR/VsHSE7rKHZnKw2mcn44nB7s6rjmqzdf9/2lyPrzhglBjKUrjGYT2qM4ISQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C64E606A339
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C64E606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E477A606A697
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E477A606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918724td0192fab
-X-QQ-Originating-IP: 1VwQOCFgEpRkodh/mmYVVlXa5+rJ0TeEEYF+2tNym7w=
+X-QQ-mid: zesmtpip2t1796918729tf0a5f721
+X-QQ-Originating-IP: GUbZOdPBpPh40ZAUIilPwg6sAc8NA7qNvax++cAJJJk=
 Received: from [192.168.30.244] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:22 +0800 (CST)
+	id ; Fri, 11 Dec 2026 00:05:27 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 576852689443966733
-EX-QQ-RecipientCnt: 13
+X-BIZMAIL-ID: 8826607399953311421
+EX-QQ-RecipientCnt: 14
 From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:09 +0800
-Subject: [PATCH v2 03/10] arm64: dts: qcom: kodiak: Add sound DAI prefix
- for DP
+Date: Fri, 11 Dec 2026 00:05:11 +0800
+Subject: [PATCH v2 05/10] arm64: dts: qcom: kodiak: Add I2C aliases for CCI
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-3-213d08b9c7df@radxa.com>
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-5-213d08b9c7df@radxa.com>
 References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -67,62 +66,65 @@ To: Bjorn Andersson <andersson@kernel.org>,
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
+ Stephen Chen <stephen@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=991; i=sophon@radxa.com;
- h=from:subject:message-id; bh=5OMKqCF75b14IO2b7H+WtmmG98fax4L/ZsXQ1x88dWs=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3cGc5XZv5zg+nC9kvnzG7nvwnVCi9fGR6lb+//RS
- ey0zrDoKGVhEONikBVTZFGIZ5jLXpl77alYqR7MHFYmkCEMXJwCMJFb6xkZtvXqCezgKdS5nrXC
- 8tX1KbrNW9/LW396MvHaqYUnr+1O0WBkmCvIFDF/zVnVKa4xnx2frXjtfclDpzQjuMrUyO6Yavp
- EbgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=820; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=N4QOa2Gch9X6lWJUop42ZXD9rtaqpdu7Y4Ep+TBnAmA=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3dOn3x7ouRhD72f3xJftHJxx3iJ3r04935/qlfJv
+ Vn2pRemd5SyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZiI+nSG/37Pzs/pcti68viq
+ tpkN9w8sf8sp2lktGJnbydpvt8NSeBfD/+jaV+LHN35WZX2/ym2ezu6Ggt6nW1sD/mnVdXz5zrH
+ zMRMA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: ND3CPZxVFFQcYwqv7ouPAIK7Jg27AHMIKVdV4Lb0vPR8TCy9kv6HL64O
-	0vsdvLtp171mHHy4gSrXuja0/d6bC8emNrfufgjpMODDM9ZL0okprhPd8Lq4x8McddiaVSe
-	tyQDC5JukgR1gmx4YbUEwi1uVwgWrNrj0zxUvpv2p+8GVJU7uXZs0UCpPeyEdy03p45SoBj
-	7ySQdkIhUm8rqCCbOTyusntsK7FVL0G22niM8/slRFCEImUd6voxANNCXAy7voNcG43lzuN
-	FIpEjQJm/7gwCvzyc/PmIfDPsJFWCG4QMaTwNG8M/cK+rVH5aMXlRoNUdydyi0ly0ecqU3l
-	pG8y63eNqEoL288l0nQw0BcixV/LX6VbwQjxR/jwzM0uCQZcHzG5ku520vshJTeVhVCVv0J
-	8NK8veg84W/r52kT9Vf63PfuQisnalHSdPuL750Hf10sXzxMZRcCYBo8pBMm0h4fwVnOjdx
-	gjc/5ADL5a8seTCONMsRt4BMJbeF86glqBW2ZKhfLQbXcs9Y0bNoZeBmp9Frjyv1pxEsNgc
-	gpVH7ogWeNNZEpWJc0CCgc5uK55satZZaMSpHVfukv11lRq9G9zW4h/d+0/TcXsf78MDn+R
-	7qeqrVfltWTvS+DX8ANWt5OVAVNC6tMhyzyQfr38oRi9xPCVupzbUawNNjszzRLkmXq9l0E
-	F42YJJPPKPPhdRbwzr8ymn9PYVEeCi7A61QQh/+lDN8/pRbT1gu3goeQJq9bUyW7L9vqxRV
-	UbiQ4ZQelEfCHWGQZV0GoDNHUTO1IOC+yFD982yG+At+I4JR7AMGGT0EhzADBhlM7ZaWDaA
-	X14oTE5OxnerGiXNkxkizIxKg+0Sm45A0loeS4XRluq2ULzVGpaIVDsOAzGU+XMmmHRvRee
-	56qoMf+T2I3B7IL+AOZxEkmXFxv/0Z/Ha4CE9vMO8L8/Nu0nhm/oBvp5c+e9j2jDSG3D5Rp
-	PlZPiNDhulzzJu3epOdT6QebIGoQ5mhH8tJ0PDlTR27c9hNkj536oPlLOjOQ6X2DFEqSgTL
-	uv8cp7dD3Dua4q20C65GYFFRA5QGM=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: MmIUUz9KGMMdU8M7KVS558Nwc8LtDN0EZsHY6WdAR2ywLIGauYxEWmi5
+	AHXf/6qMWCSHl8R/SRrMvN7lANuo6X7ZxEfpgu3RzIIfMJgomLTsbZCm4og1aXCmuWJR1oZ
+	BHTClqeq0fgUMUQtvwlbzeCVeIsvlWgkeMfCy9oqhFTBpIO5lRL2hLOKkeAA2xn3Z4hGIn5
+	DAwGg9dwZmymGclyYDAX2FhmY0xoJ1uoO/A0HNNy2Zks9maUtSt+yhTu1YCvdDOMS0hCMTy
+	HrKewUJmQazAsbAbdctD0mKo1MVUtX5psFTxh27P5zKwRryNHW3o+Ey4X3EyL+LYq9jKf1B
+	pUNpKt7GZ55jwqkjIAf5n8NIpTYnfuXfftqPqdq11Y7CftjmM7+EMlT+CjchDHiqbUVVUrA
+	pi86MU6+hEjssj5DEdjmMl+9XDQQsUBEn2vbVQHPrm+Oq5ZBKAMAFENAxB3POOuRG980t2M
+	u784HS37wicP5iZwITScVRhN+o5x0iC4lhI5raVyLy3tQxhs+Z4NNMfTGYcVyWowdzTC2eF
+	QThAO7gjBNMm5OTYsno0Axo9QMMI1mCYALCehYK+8eWAjRxIVQsSlTDWvTqUjVtdwqteQ0q
+	tKpD+kssLnBzU5yOOc5/eYAoeVeNo2zTwQgkCEm/yQrsgMA2rbSnj4BEhXsMQYohcyUILCj
+	Y9xfyomVzq4+ta/I4HKebjAMX+fxLEXnBxO7qh/ecY18f6twWf/vljVBW1oVAkM/KJczY5a
+	rQTbvPKqpzYsSHH0SvUVicDATaKV2erw9vOODWbjd5sQ7gB56Ol2yVJRjs2RJG3bV8VBO4g
+	2aLhZ6NqNg6VZKQMhzWCMHbPMm2fUVOuSTziZo6orddyLC5gGCMZ5irys4bgT4oKK2hjeG+
+	zU1SMaJow+KsdsKD6BRO/gK5ZXAJ9aKASKcjwAJeyfVLnT4kcHZT6fh9MrdGiia3Jn8Bf1r
+	n64I6FWLVtBxn6s7RWSsVh7TYhEsCyLRk0xpip7mpNA31I3OOMuQMP/bLX7pnzm0MrhKY5v
+	o39T+ZdhWAB81inCUvwJkXwbggjAuOhkXB2FF/zwMHEkJgeEk539XnoRWC8bE=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 X-QQ-RECHKSPAM: 0
 
-Sound DAI devices exposing the same set of mixers, e.g. each DisplayPort
-controller, need a dedicated prefix for these mixers to avoid conflicts
-and to allow ALSA to properly configure a given instance.
+From: Stephen Chen <stephen@radxa.com>
 
-Add the "DisplayPort0" prefix to the DP controller, as done on SM8650 and
-X1E80100. No Kodiak board references the DP DAPM widgets in its audio
-routing, so the existing sound cards are not affected.
+Add I2C bus aliases (i2c16-i2c19) for the CCI (Camera Control Interface)
+I2C buses, allowing a stable numbering of these buses independent of
+probe order.
 
+Signed-off-by: Stephen Chen <stephen@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- arch/arm64/boot/dts/qcom/kodiak.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/kodiak.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-index 10e9a5279ed6..b1d56f0b04bc 100644
+index b1d56f0b04bc..5ebaf63312f5 100644
 --- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
 +++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-@@ -5738,6 +5738,7 @@ mdss_dp: displayport-controller@ae90000 {
- 				power-domains = <&rpmhpd SC7280_CX>;
- 
- 				#sound-dai-cells = <0>;
-+				sound-name-prefix = "DisplayPort0";
- 
- 				status = "disabled";
- 
+@@ -58,6 +58,10 @@ aliases {
+ 		i2c13 = &i2c13;
+ 		i2c14 = &i2c14;
+ 		i2c15 = &i2c15;
++		i2c16 = &cci0_i2c0;
++		i2c17 = &cci0_i2c1;
++		i2c18 = &cci1_i2c0;
++		i2c19 = &cci1_i2c1;
+ 		mmc1 = &sdhc_1;
+ 		mmc2 = &sdhc_2;
+ 		spi0 = &spi0;
 
 -- 
 2.56.1
