@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796917632;
-	b=OcqX3C6vdFnxmBx+QSMvrgthwWbKQnLLj3TkBCdmQ38tnzcb5PNys2F45yuSUaSn2LBc
-	 SzhQAzqczWVcQN01mCzmhY+VVzvg68USC3twNf9QggmIYcP7tgtZjfm7QRcJQr7vyghLc
-	 zzVCKJPRPwG0DIP2wJnyGL2FYlzwtA+PdlD6uR5DSNAj5JqBVePq/lV5dTMtzJ0ptdi90
-	 hgyY4fqw9b+lsnVh3KQySKn9QrvuB6rB0KV6kzNLEe0g5tGN8fr6WMrhZsVVjjm2raHaJ
-	 U8jFktWRvf9Hho7rnH4ReRnhMWIqUm2L1xSHpzcaAP9Xulv5dWKt/vJTXtcukJrJvQQ==
+	t=1796917630;
+	b=lUWnjEZgUsGQiRuwy5QpfWx7qkGGTrzd7T15g0Zoium9pFA1zYb3nrT+j0lxDcAti3AK
+	 9Zpo+/hnLNpI5uRjl1VZlkT1BQwQTbrwGpF13OOX5RY7/uY+akTFVrAASt7VlmH9G2CNT
+	 5ObCirH9pXjG1ykbkfmxJHllyoXLizoaOQ1TsTfRbEdIWeiHHeHQN6iM0KKGZYRXtAurn
+	 1jvBQyIuXPJUYTvHWoh/apQj1ARdNYw8atlRbcoHkgk3oxGH9R1dTrBlvLdDyCr4T//DZ
+	 YTOJdjgVcS9dgudLKsL7DDpdIvqdfHzyj4rEA0JFq0wqPTmGq5ybnscOLQRBtVJG3Tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917630;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=a8U0dS3h/Al+OeLDvR8bxU4Mr8CgNdUoOfg/je46Rgs=;
-	b=wnjyeGW0JkGgLTL1R4xvWo3G0qLtqkV/yMZwTdm2j9Hy/94rajMFT0Mg9tlSTlJ5gHjK
-	 4z46GRSMKkbOffW5krm6THPyPtigv/fEzj1mOaHczBKqXaKdZXvqSJiBvpUh8UhnFndSO
-	 UnIl6qjMkf8xkIg2C2hTGru5tbwJCJtGMdi4gYopl9nQR0QD8snuK5tarlU3OOQFAg8Ok
-	 /vgM4UTXKc2krjXOiBqLMtgbhjsHWCmT73oY9cuuwjKtPg4J00o3yUaVmv2rY5tR8OrVi
-	 KtMMRlT/dIKBKuS4ZqQrMu1gu3qsg4daQKGoHxLnadEoY9mBuju5QDmkjiaRuPUANWw==
+	bh=FDRHuJteeN8ymYEgZY88vdZzyn7O5KwMlyn5UNjgAAs=;
+	b=bTEjsL/fLJz1xGVUMZMvSLwYkvWiyOTRYNN0bHELBnOOQyVY5cDWHN1ta9SY079mHUcM
+	 xdgKV0TVv8binK05yI+Qg0p10NLmMCfWcCHlqBgX5MgqMjDfSCIeWATpKQ9PyniHRczgw
+	 awbLZsvL/v/9PWCsNSE+IHO+EHmH+lcaa1w7rTCRbo/tqYaS2kCSL3jaxs2aey7/vpnVE
+	 Ls2U+snJjhTaa6dYefYNDJthAmWjmqXR54kRcJlDl7Txt673pIyajVfjOBiIm/eLXHMGd
+	 hyrPTduFyjK5N0ZGLb5Ph26x30ss6Ro3+2RRjW/Lac/fSowQmyBffJgmamjSSs/Tsiw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cHwOeaqV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.58
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010058.outbound.protection.outlook.com [52.101.201.58])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lcMWkdPr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.27
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012027.outbound.protection.outlook.com [40.107.200.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E41606A6B4;
-	Thu, 10 Dec 2026 15:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E41606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBA5606A6A5;
+	Thu, 10 Dec 2026 15:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBA5606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cHwOeaqV
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lcMWkdPr
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YSRG7Wa73kVjqcVNY73DaEj57d8bYQEWevNkFbwHKHnkxJMDuTsTDhMVC8fR2+FBkXPpektaddgRRkquynyd3E+X1Fx2Q5HVNL3+IC+t9HJ/Jra9wTZWEdHv6m/WqUfX3phuoH9ouviOfE6s9vL9E97XpoxiWYTLm+oHG2SqBww6pjl6RKYObNRHYaP6YcKxYMUK+RbPzqLkc+8p3QnLPPYYkiL/cz8g/aiqxhUczQBg0Kzq2uFMoHZ7krhZYtMYBY+Vhih/77XJaM28tVeNaITSnmL9I0lu6e1/Y8woSVM260Gm/8y11QKl+ZtmivGmwv+sxaP9/FjUEfHf76XOVw==
+ b=GJEicuo5kBoDfqwJvHMYFsysgLWhodOOu+Sa5Kj+X2p/xa4yJJJZBmjgfQbPrrAVGq5z6KN7BFo3ihOxwXVX124U1raduteGR7PfZVDh6CtCn0IAoiPz9Yhhu0GTqX8VO/cPkt+boftMC15TuaGLi6SycAQhNfAzOxoMKM3u0HRtxSr+QsmNNLvAC2BxN2IMGwJtbHcBgtgvNhS86eEDLj6IlXMePNeP3q8ts0/fubCvzCCWmfKy2eDR6sJLI6xx1ZjaZCEWqdt/mjCNptJF8zquzfnToz2hD9remyXBOXhFkZ+RSV2ZBsIk1438GWI6FvAKlncZmP1or2ROBwGzjg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a8U0dS3h/Al+OeLDvR8bxU4Mr8CgNdUoOfg/je46Rgs=;
- b=jdYeS1/kxfFCHLK7UdC2V+SWzuPWMx4RQ2Rb5qk70YA5J/a3M8C0zvXFNi9vU2FTGOuVDTSjgYqP0VB2XkE8j7JLJ/q06nSrZSdbXNTQ7boiTykaJI6dr7vB1n7ny2jbeXyemRemzniIxdWBv3az1YrN3kjlfHVVje8Xw/NrwgmnEUWzTG7YLSGACNgh67bInHRYTk7XlnkGtfszKoUlhQZn2S7ZpXFTp10gXzKg7p1WZ6MZXeRo7GVbtaP9KZ4jlkQ+IWDCbcXcY57gNKt6SF98GRvFQ8VGw6b7/ZNfYsNmDxAEJB9AYu95I4eXpybJC3ihugWyeVIA78gyCAeXxA==
+ bh=FDRHuJteeN8ymYEgZY88vdZzyn7O5KwMlyn5UNjgAAs=;
+ b=mdTaLliL64BpKnWk/cHdl2ZE7s7MZMKevNqcmEbKmNcFiAO2sJWx7mizYZ/3h492dG7WvK7LQazta6YNj8AeYQcsDrFvH/4FQVVx13h1qw9g6wCfWI72l1AX6PQ9nIF9BeQZqwOgF03gVLT6yxdkqip4Nqge6Q6XE/0/gr9dpDYNBEa3bx0eo6TcJupyT1r8AD2ii7iKDuBwi21wHEYc1SeHocbyuQI9lcWSwXO7AdoZLI/2Fv5avuG79kOaJXAGhMorLjGRDRqJGPr+tEl+r27UBq2lHb1IEF6I+e7r/zJbHuhBYo3jMduz+cLF9dURQVL2f3vXV3HKtsGP/SxDrg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a8U0dS3h/Al+OeLDvR8bxU4Mr8CgNdUoOfg/je46Rgs=;
- b=cHwOeaqV4eGQDS1s/enWcny5idiFK96YSorSqBm7zz9koLihu+ULboIcKJgiovA82euxAAQQsvCQDrWYemjG+KF6zCftQM1+Ty2YZEAQmAOwNymHqKktGywn3DuwkHACMX5u1cdx62XaiVuyzcH3aEcXTnpNmpk7Wmox0QrTvYTUU+zXR+U1GFWTEgAgKjfWxYPrVWS5LBbZahIrfZ89p6JT/+c7IYIu07Ysq/U6bxPgOCxrktnPpFGjUb1CuOcVvcss2FcKcy/hj6Q2AeoM6YbKKafeMpx1OZ4RVKzduOZGf1emUPO4ax1D+HTlwPxJzA4a9Cf81u6kF3bP0Q5yYw==
-Received: from PH8P221CA0014.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::32)
- by MW4PR12MB6976.namprd12.prod.outlook.com (2603:10b6:303:20a::21) with
+ bh=FDRHuJteeN8ymYEgZY88vdZzyn7O5KwMlyn5UNjgAAs=;
+ b=lcMWkdPr4RxT/NnxxyXTk5Hu8xFSRmIzdUDHNz36R2yJUntaJoGqTIENgaa/YdAO5LVGTf9pEz2Bb65nbPqCvIEVKKxKmyrOTzSs85tB8vJNAXGwvkHGpWKrNQ3qX34zq+BCRffa9kqEIyc78HnvCET1qvapqn+A7jB6/6JxExvMBQX8cS/MfiNKMuVGrRlW1NbtO1S1jVJhWhJypRpHKbDTcm25snSE0JjiUoOct4XirxhxAA7nR2hw0fkMhnZGk3vNP7hBVG9lcgRnEIckUOL49nHylZeujPeYQZfUR9ge7j/waxTyzJ2wtycX34+Wxyq34whIO18n38UdRpSxLg==
+Received: from MW4PR04CA0136.namprd04.prod.outlook.com (2603:10b6:303:84::21)
+ by SA1PR12MB6749.namprd12.prod.outlook.com (2603:10b6:806:255::22) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
  2026 15:47:00 +0000
-Received: from SJ5PEPF000001EF.namprd05.prod.outlook.com
- (2603:10b6:510:2d8:cafe::6) by PH8P221CA0014.outlook.office365.com
- (2603:10b6:510:2d8::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 15:46:58 +0000
+Received: from SJ5PEPF000001EE.namprd05.prod.outlook.com
+ (2603:10b6:303:84:cafe::31) by MW4PR04CA0136.outlook.office365.com
+ (2603:10b6:303:84::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Thu, 10
+ Dec 2026 15:47:00 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,17 +81,17 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.160 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.160) by
- SJ5PEPF000001EF.mail.protection.outlook.com (10.167.242.203) with Microsoft
+ SJ5PEPF000001EE.mail.protection.outlook.com (10.167.242.202) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 15:46:58 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 15:47:00 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 07:46:34 -0800
+ 2026 07:46:36 -0800
 Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.231.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 07:46:32 -0800
+ 15.2.2562.57; Thu, 10 Dec 2026 07:46:34 -0800
 From: Simon Song <xinmengs@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
 	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -111,9 +111,9 @@ CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
 	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
 	<peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
 	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
-Subject: [PATCH v6 5/7] rust: pci: add checks on the driver bound to a device
-Date: Thu, 10 Dec 2026 07:46:06 -0800
-Message-ID: <20261210154611.2648364-6-xinmengs@nvidia.com>
+Subject: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
+Date: Thu, 10 Dec 2026 07:46:08 -0800
+Message-ID: <20261210154611.2648364-8-xinmengs@nvidia.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261210154611.2648364-1-xinmengs@nvidia.com>
 References: <20261210154611.2648364-1-xinmengs@nvidia.com>
@@ -132,81 +132,255 @@ X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EF:EE_|MW4PR12MB6976:EE_
-X-MS-Office365-Filtering-Correlation-Id: b29aa964-d7d9-4afd-88fa-08df56d4d2e3
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EE:EE_|SA1PR12MB6749:EE_
+X-MS-Office365-Filtering-Correlation-Id: 414e890d-cd88-4188-943b-08df56d4d46f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|376014|82310400026|1800799024|36860700016|11063799006|6133799003|261021121427099003|261009223027099003|22082099003|18002099003|261102123227099003|56012099006|261026121527099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|376014|23010399003|7416014|18002099003|22082099003|10067099003|261102123227099003|56012099006|261102130727099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261026140227099003|261009223027099003|261021121427099003|5023799004|11063799006|6133799003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	+u6vHyO8y2tK12PdAxMrR1l66hZY3iYEslzDkigA5pBL4qXc81erUntde3p3lwHfnFoeUECR9tV69K6qgpzb5JHqwBMqn9uM8gLRdvK+bbsadEcPZIIHGA7KjUf7Z1CXZx8Auw3l6xw651qri3TRP42z+jN4moRh/AnxTaKJGWGHNWh2Y7YZg/hq9e6CWRXsp54fUYnuNnS8EAwWR86Jx3oLqsF4T8bu7qG5QKmSfwp8O8AEv/m/TilBwwgpgVXT8/K6WEVv51mmITnB5rckL6GpO6MyHRX/iMsmuCq9FhOJzdXZ4Kyw66Pwvf5vlEEc2/YHMGRAtc97a23KjG2QqPHw3giWNidRBE79Bf5QR0MLPA7r60BSMcbHmB/1ZFINvMAQJZVhLbnAeYns3eME8RNdMr9UeUT9MtWDxdV2TOuquYJ60g5DITqWs74TzgXpWO2Ymbc9EcIpqrVSiHOdkULMPCptoG/FbZ/45rBewT6nO01doeIxzeC8GtTaOmp/+Cf6iPQwQAS/cnGZ0ciK/dSOZ1Hgh4C16k5vcSRwXPNGtzdYciMCQuJXrcMDlKFkXCEu1/D/umM8Z+eF+STTGhqNRPhdUcfSMScRG9PHp5wHvLmsUGFNdUG+vFm3u9cWy6U9Z4r3fIRTnUHgDsQqs9dXLZyg23F2YrKQlO+VLg5woq027xDarD9Vqn9DegmhrGuDMruAey67+yyzkwSWWQ==
+	VJBT4GxWTI7r4Pd9+L5xIZjJST2K3hzxM/RUVfRhjOW7nXh8dxoTe2ZynEN/l0dy2t41pH/p+w+DPM5nQ2Z2jP9cYoTCZvW10GQ0IWUJJq88WVRODk3bitRHkWskkJ/1gr9P5giwHTo9mv4kEvABqwNgbQm/IbGgpPAqjBQuQkfD05ES6gF8XQ9icOFJu5IiMx5dzb6Jd8ezcVLzCOvjnqujYmsChMZIE4rL7HyQuUn+6aiQhroQ5WL4o4+4LAFrftTUjAoHDKTn1Nt96YrRpgRgvk7We/f2ZRf6Z+38AAwi39SSXO6ebgrgQQGdJkNcNfx4MQyN2rlAf6sPTh3a9xJb/w1aXiJE1KQK4IpTYRoBd3ZaMA6qP+jx6nAxKDiuKTnSk53LfIzvumWuhNn9ZqKTYYSmJmmLYBSAUDuYlYWkqFZAFydWwh08AQuaG2xkT465z0C5kfz5X3E5jTNJL5lje6UIGd98J1fb4Ayp/QQgP6tYbp3x1bUhKAtxllKPO+qbqoSdEUzY+KZHR1AgTBK7yk+CgjUqz9zpDpPg3ekhuUSsuAnasro7MgIAwSm7lWodLjrL/0g7fNymKAHvixnuzwHqm3jzUObBeUqRZJ3vbO29OPblw4iWXO0r4KckXA+HhHouY8ILagW/jZTKkUwarwMYMWOmD/BcG9pw7p+pdTnWdAalx7Z2IFNtsV+4EOTzHUFbmtGKo9RucLhyUw==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(82310400026)(1800799024)(36860700016)(11063799006)(6133799003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026121527099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(376014)(23010399003)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261102130727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261026140227099003)(261009223027099003)(261021121427099003)(5023799004)(11063799006)(6133799003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	I5p/+cu20/fXxJ7XFhOaiDq0BbZaCe05MpDwTq7EJaHukaNwod1Jug96XOEumwl97X2tpfHSOImlk6MybZiElPp24Ddq1XBtZMAG2BtycJHJXFMfrEhSm5wryN0Ccpf8Bnqypgt6vjLxfScQ4k327lqPARFea1PTF0Yv4yGCEg6T9/3Ly7O3EKrPalbLZdKHflkRxXsmh8NmQpcDeyFquE0Qqq/L2E3nEcjoBd+5Do4NBDqRlwKAKcKhpwDbmB2eJcUTPq97DSYwqHvtXXZYG8aGIctPTV7u6I/TUmVR5OroXfJRg36Jl+wN38PUMaGU/OFwMPvbcxmi+eASeyxkJ2dsEuL1SE/OZZBLSO779gI5NiLt2cEWX4lKZObQjgCZ31jbm935bV0/6qRHOmqzoBJg0HXwXysUBtITDpXpgsYd9OZhuQN/t0FBYnHDff31
+	a13S3diyZSEfOV8dN4TfmWPNELfDED6iFz2ak+44KZKEyRXlK60/bcNWnyAyS8P1OWoaThZ4xKkpx88l6jnCVX+NGkr41bAvuYfTG9gmGx4Kr9OgQH1pb15MJGKrvj+MwG0WABahP10XU1NjCZiRJNA/4m7zt5k+pJfqSH3h/d8krKIT2uV62iZnCu3Wph1WDN4CIUEmvBD46T/Ukms/fdzh8HWpnulS+/cfGbH5qMIdD8jvQycmFvaSyQ+A7SwSOlFl5brje2VOYpjtH8Nb7LmlsAtB+ndEJjkqutwbh5gk7qOQS/LLQSS332MYi+LlZdMQcTtrHeLo+kaLAwp+ASarFl+RIvkwpwBk9T3jZ9l/y3A+Hl96L2kD5D7otypatNC2nh5Ds1k8SfxN3ShnugYBA+dXTBWx+o4qpQWUgPOcLmtsznJMSxkMtIWwtow5
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 15:46:58.0832
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 15:47:00.6792
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b29aa964-d7d9-4afd-88fa-08df56d4d2e3
+X-MS-Exchange-CrossTenant-Network-Message-Id: 414e890d-cd88-4188-943b-08df56d4d46f
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001EF.namprd05.prod.outlook.com
+	SJ5PEPF000001EE.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6976
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6749
 
-The Rust VFIO PCI abstraction has to refuse a device whose bound PCI
-driver does not manage DMA ownership by itself, or provides an SR-IOV
-configuration callback, which the abstraction does not support.
+A variant driver can present a BAR to userspace that is smaller than the
+BAR of the hardware. The VFIO PCI core provides the get_bar_len()
+callback for that and uses the returned size wherever it presents the
+BAR or checks an access to it.
 
-Add Device::driver_has_managed_dma() and
-Device::driver_has_sriov_configure() for a bound PCI device.
+Add Operations::bar_len() to report a BAR's size through get_bar_len(),
+capped at the size of the PCI resource, and apply the same cap in the
+DMA buffer export path.
 
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
+The core first calls get_bar_len() from vfio_pci_core_finish_enable(),
+after open_device() has created the open data, and again from later BAR
+operations. Add a private DataQuery context to access the callback data
+from both, because none of the per-operation callback contexts covers
+the first-open call.
+
 Signed-off-by: Simon Song <xinmengs@nvidia.com>
 ---
- rust/kernel/pci.rs | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ rust/kernel/vfio.rs     | 23 +++++++++---
+ rust/kernel/vfio/pci.rs | 82 +++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 95 insertions(+), 10 deletions(-)
 
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index b16185ee7288..b66d06bf149c 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -800,6 +800,32 @@ pub fn domain_nr(&self) -> u32 {
-         // handle.
-         domain_nr as u32
-     }
+diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
+index ca83a6a56cd3..471ee926bec8 100644
+--- a/rust/kernel/vfio.rs
++++ b/rust/kernel/vfio.rs
+@@ -44,9 +44,10 @@
+ /// They cannot be refcounted or shared across threads.
+ pub trait DeviceContext: private::Sealed {}
+ 
+-/// A callback context in which VFIO keeps the device open.
++/// A context in which the open data exists: a callback during which VFIO keeps the device
++/// open, or the part of the first open that follows the creation of the open data.
+ ///
+-/// Registration data and open data are available throughout such a callback.
++/// Registration data and open data are available throughout such a borrow.
+ pub trait IoContext: DeviceContext {}
+ 
+ /// An ordinary device reference, without callback-specific operations.
+@@ -70,6 +71,12 @@ pub trait IoContext: DeviceContext {}
+ /// The device is borrowed for a VFIO region-info callback on the current thread.
+ pub struct GetRegionInfo;
+ 
++/// The device is borrowed by the bus-specific layer to read the callback data, while VFIO
++/// keeps the device open or after the first open has created the open data.
++///
++/// Drivers do not get a reference in this context.
++struct DataQuery;
 +
-+    /// Returns whether the bound driver manages DMA ownership.
-+    #[inline]
-+    pub fn driver_has_managed_dma(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchanged.
-+        let driver = unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci_driver`.
-+        let driver = unsafe { crate::container_of!(driver, bindings::pci_driver, driver) };
-+
-+        // SAFETY: `driver` is valid and `driver_managed_dma` is immutable while registered.
-+        unsafe { (*driver).driver_managed_dma }
-+    }
-+
-+    /// Returns whether the bound driver provides an SR-IOV configuration callback.
-+    #[inline]
-+    pub fn driver_has_sriov_configure(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchanged.
-+        let driver = unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci_driver`.
-+        let driver = unsafe { crate::container_of!(driver, bindings::pci_driver, driver) };
-+
-+        // SAFETY: `driver` is valid and `sriov_configure` is immutable while registered.
-+        unsafe { (*driver).sriov_configure }.is_some()
-+    }
+ mod private {
+     pub trait Sealed {}
+ 
+@@ -80,6 +87,7 @@ impl Sealed for super::Mmap {}
+     impl Sealed for super::Ioctl {}
+     impl Sealed for super::Read {}
+     impl Sealed for super::GetRegionInfo {}
++    impl Sealed for super::DataQuery {}
  }
  
- impl<'a> Device<device::Core<'a>> {
+ impl DeviceContext for Normal {}
+@@ -89,12 +97,14 @@ impl DeviceContext for Mmap {}
+ impl DeviceContext for Ioctl {}
+ impl DeviceContext for Read {}
+ impl DeviceContext for GetRegionInfo {}
++impl DeviceContext for DataQuery {}
+ 
+ impl IoContext for Write {}
+ impl IoContext for Mmap {}
+ impl IoContext for Ioctl {}
+ impl IoContext for Read {}
+ impl IoContext for GetRegionInfo {}
++impl IoContext for DataQuery {}
+ 
+ /// The data the driver of a [`Device`] shares with its callbacks.
+ ///
+@@ -298,10 +308,11 @@ unsafe fn callback_data(
+         &T::RegistrationData<'static>,
+         Pin<&T::OpenData<'static, 'static>>,
+     ) {
+-        // SAFETY: By the type invariants, an `IoContext` reference only exists during an I/O
+-        // callback on an open, registered device. VFIO excludes the last close and
+-        // unregistration for its duration, so by the type invariants of `CallbackData` both
+-        // slots hold valid data that nothing changes, and the open data is pinned.
++        // SAFETY: By the type invariants, an `IoContext` reference only exists on a registered
++        // device whose open data exists: during an I/O callback, or in the first open after
++        // the open data was created. VFIO excludes the last close and unregistration for its
++        // duration, so by the type invariants of `CallbackData` both slots hold valid data
++        // that nothing changes, and the open data is pinned.
+         let reg_data = unsafe { *self.data.reg_data.get() }
+             .expect("VFIO registration data is expected to be published.");
+         // SAFETY: By the same reasoning above, nothing changes the open data slot.
+diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
+index 460ac2937bd9..9da50b191a83 100644
+--- a/rust/kernel/vfio/pci.rs
++++ b/rust/kernel/vfio/pci.rs
+@@ -10,6 +10,7 @@
+ //! C header: [`include/linux/vfio_pci_core.h`](srctree/include/linux/vfio_pci_core.h)
+ 
+ use super::{
++    DataQuery,
+     DeviceBase,
+     InfoCap, //
+ };
+@@ -34,6 +35,7 @@
+         from_result,
+         to_result, //
+     },
++    io::ResourceSize,
+     mm::virt::VmaNew,
+     pci,
+     prelude::*,
+@@ -226,14 +228,36 @@ fn get_region_info<'res>(
+ 
+     /// Returns a limit on the length of a region that may be exported as a DMA buffer.
+     ///
+-    /// `None` selects the length of the PCI resource, which also caps a returned limit. A
+-    /// device without this callback does not support DMA buffer export.
++    /// `None` selects the size of the BAR as userspace sees it, see [`Self::bar_len`], which
++    /// also caps a returned limit. A device without this callback does not support DMA buffer
++    /// export.
+     #[optional]
+     fn dmabuf_len<'res>(
+         _reg_data: &Self::RegistrationData<'res>,
+         _open_data: Pin<&Self::OpenData<'_, 'res>>,
+         _region_index: u32,
+     ) -> Result<Option<u64>>;
++
++    /// Returns the size of the standard BAR `bar` as userspace sees it, for a device that
++    /// presents less of a BAR than the hardware has.
++    ///
++    /// The VFIO PCI core uses the size for the region info, for the BAR sizing in the
++    /// configuration space, and as the bound of read, write, mmap, ioeventfd and DMA buffer
++    /// export.
++    ///
++    /// `None` selects the size of the PCI resource. A returned size is zero, which presents
++    /// the BAR as not implemented, or a power of two from the page size up to the size of the
++    /// resource, and it must leave the MSI-X table and pending bit array inside the BAR that
++    /// holds them. A size above the size of the resource is capped to it.
++    ///
++    /// The first call follows [`Self::open_device`] in the first open. The size must not
++    /// change while the device is open, and calls can run concurrently.
++    #[optional]
++    fn bar_len<'res>(
++        _reg_data: &Self::RegistrationData<'res>,
++        _open_data: Pin<&Self::OpenData<'_, 'res>>,
++        _bar: u32,
++    ) -> Option<ResourceSize>;
+ }
+ 
+ /// A VFIO PCI file position, encoding a region index and an offset within that region.
+@@ -674,8 +698,9 @@ pub fn core_get_region_info(&self, info: &mut RegionInfo, caps: &mut InfoCap) ->
+         unsafe { provider.write(p2pdma) };
+         // SAFETY: By the same reasoning above, `pdev` and its BAR `region_index` are valid.
+         let start = unsafe { bindings::pci_resource_start(pdev, region_index as c_int) };
+-        // SAFETY: By the same reasoning above, `pdev` and its BAR `region_index` are valid.
+-        let bar_len = unsafe { bindings::pci_resource_len(pdev, region_index as c_int) };
++        // SAFETY: The device is open for this ioctl, and the PCI core validated `region_index`
++        // as one of the standard BARs.
++        let bar_len = unsafe { presented_bar_len::<T>(vdev, region_index as c_int) };
+         let len = len.min(bar_len);
+         // SAFETY: `phys_vec` and `dma_ranges` hold `nr_ranges` entries, as passed by the PCI
+         // core, and `len` is within the BAR.
+@@ -686,6 +711,50 @@ pub fn core_get_region_info(&self, info: &mut RegionInfo, caps: &mut InfoCap) ->
+     })
+ }
+ 
++/// Returns the size of BAR `bar` as userspace sees it: the size from [`Operations::bar_len`],
++/// capped at the size of the PCI resource, or else the size of the resource.
++///
++/// # Safety
++///
++/// `vdev` must belong to a registered `Device<T>` whose open data exists and is not destroyed
++/// before return, and `bar` must be the index of a standard BAR.
++unsafe fn presented_bar_len<T: Operations>(
++    vdev: *mut bindings::vfio_pci_core_device,
++    bar: c_int,
++) -> bindings::resource_size_t {
++    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is the device bound to
++    // this driver, and `bar` is one of its standard BARs.
++    let physical = unsafe { bindings::pci_resource_len((*vdev).pdev, bar) };
++    if !T::HAS_BAR_LEN {
++        return physical;
++    }
++    // SAFETY: `vdev` begins with the `vfio_device` of a live `Device<T>`, and by the safety
++    // requirements the open data exists for the duration of this borrow.
++    let dev = unsafe { Device::<T, DataQuery>::from_raw_vfio(vdev.cast()) };
++    match dev.callback_data_with(|rd, od| T::bar_len(rd, od, bar as u32)) {
++        // The size bounds the accesses to the BAR, so it must not exceed the resource.
++        Some(len) => len.into_raw().min(physical),
++        None => physical,
++    }
++}
++
++/// # Safety
++///
++/// `vdev` must belong to a registered `Device<T>` whose open data exists and is not destroyed
++/// before return. The PCI core calls this from `vfio_pci_core_finish_enable()`, which follows
++/// `T::open_device()` in the first open, and from its handling of the BARs of an open device.
++unsafe extern "C" fn get_bar_len_cb<T: Operations>(
++    vdev: *mut bindings::vfio_pci_core_device,
++    bar: c_int,
++) -> bindings::resource_size_t {
++    // The PCI core only asks about the standard BARs.
++    if bar < 0 || bar >= bindings::PCI_STD_NUM_BARS as c_int {
++        return 0;
++    }
++    // SAFETY: By the safety requirements of this function; `bar` was checked above.
++    unsafe { presented_bar_len::<T>(vdev, bar) }
++}
++
+ /// Build the `vfio_device_ops` vtable for a variant driver `T`.
+ ///
+ /// The open callback and the implemented I/O callbacks dispatch to `T`; unimplemented I/O
+@@ -766,6 +835,11 @@ impl<T: Operations> Device<T> {
+         } else {
+             None
+         },
++        get_bar_len: if T::HAS_BAR_LEN {
++            Some(get_bar_len_cb::<T>)
++        } else {
++            None
++        },
+         ..pin_init::zeroed()
+     };
+ }
 -- 
 2.43.7
 
