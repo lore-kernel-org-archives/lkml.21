@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917131;
-	b=x40jJTfY3NYjYkKmr+TX0UMKCCjYogJtIaI/pniLjvrhXLLWdSJIW35Geeg1BqqR7DT8
-	 OBrzvnff8PUvaJTKkMT9J5AMqdFa0/CyQzH7prErN/SyJz4lLKunRoq74d3rgz+V6zl+j
-	 tP5xqeUyWggpFG8EouXOiaoTcFWbenE+FiUBkcFRq8R6ANbob8KdIX6p8FkhagMDyik5B
-	 FmSwRCMRo7XtTBLRBdiMtL2jXLNbFZvIM2dva+or73vu94i31QAFJ+lQk3Z16q06RpS9g
-	 OthxuZnUhdVQ/M6Zv8YA2HL14FKwtF4BTij9+7lOtSZP+v2vNInP6GcsbZyY7vOc8bQ==
+	t=1796917134;
+	b=GWUrdQegh12T51dVsps7SUH+xuZU1o5Q4k7yiFsvOJjSL3foYJFO9qvsbt9EKtW9KTFX
+	 gR2xfyngddgEoP/wu0vG4LCk+YywUY3XzONGFG7GVdq8SC8tlaKdLxVsuGG8+ZPtIpn5q
+	 cpsPVVekjqM/XBD40JkUl3eu7+bo4OvJRPw8vw9lPSQ3A5BgM+uVrVqjpL2BQq/Lvz8UH
+	 mX5mzug9roopTTm5we97L40Nt2XsDeNAe0l4eRTr9348E+ZrBH2Uz/tW74r8vVZsJCwHh
+	 9Ws0Dodazc0/LnduKr1PReJEQqUGVQedpf/fxdh5Zb8AwpwXz7QLpR27PqgYecsYSRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=rCRj+MkDx9tWSEaEU3cHSOBNRvtXovlouJeZ4k+0lVk=;
-	b=mrw6mP+JC1zMVadTks6pDupYsZDfFbX0ZfXa+6L8kJTdQjUG9qmgnKJx4QnY3iM5rAhc
-	 O4yNDfTvAwSw4IpcgpF7uJBgn1b/KDvuwwfXSFvYYfR4MWxH+SKjxrn2mIKCtolNv8cGs
-	 ONQJuXU3U7ArGuZfzZ+GQeugW0G67W0OtHIGfbzGxViICIzuPLbezQ2zGZ6U1oEUbxICm
-	 VCriBFZFJdagOH44ATF60kdIp/7gYbfBtUX/dv5e7H+maJ+Xfg0tg4lm11FMTnlYp799v
-	 diRrIlco9xwK0V6iHF5QnoATjSQD+5LnjlXpebEuj8F9RvP1ULtMGoebRYJfbdqydsg==
+	bh=nLn+qqDQsMZYR0LStWxAdi60L9YErMAnNtRNoq/fIXw=;
+	b=psBL13Hv3TRW9g9fsCaPpYdNwyi8FdO0P6GlOLzEJmb9P27BwUBtIOQGFEpQ6VCE4kP+
+	 4/5+MscpktYzf54b/G5hjWycv9l0AaM1nrKLkV/8oaBJsGhi//FyTmwJXZ2NIifQHplYR
+	 iIgZqF30cgKlEhz+RMVFCndibcTZ8AszdfECkVFK5mTlRXqbaKUN1Kd9LNaDsXnDJpx7e
+	 5hsJOl89lPyC4TgcnNYL2/PkHJlznGTL6at7iw8Pj3+7xh5UTNcISIy7Bi5/cgGPFPY6J
+	 RhS4lBDjFSnlwwnskGiBDDIPkaSa9UV71xa++cZxMKhNkfq5zGKDl0CSptFwe9w2RGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oyMEAOGi;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="CtYy/scp";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B77606A68B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B77606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77583606A6AA
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77583606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oyMEAOGi
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491971ac844so555875f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:38:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CtYy/scp
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so10542415e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:38:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796917129; x=1797521929; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796917132; x=1797521932; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rCRj+MkDx9tWSEaEU3cHSOBNRvtXovlouJeZ4k+0lVk=;
-        b=oyMEAOGi0GS6cL555z7s2OrS/cXNlYPZpMioimouFzJ/sXkCqgAz6yA3fG80GzXU3V
-         /kN5+xmoYuT23aUC2pRlRdOG63fwr/MHtrGpdRyeqUog0+fKBiR1/ONg5W7GqylJK7rU
-         TomK9owVSF5W+b+Nk/ridS1Yd+h8BAkyPmwNP0mdMmw9xh7qWK2LU9OYXezcPEBH+P4Z
-         p78YJBMEISUyffSzWJltGFy5NdcmxQbtuqz09s1XAl0LyBJrRNJ2RSMFZvfukfJu695+
-         mH3EEkv2PRWo08imgyDHeYHa9gbH8XIqplYTv6WIjERk4RBqQRDbjFZq9zhjLIoqXGu3
-         X/cw==
+        bh=nLn+qqDQsMZYR0LStWxAdi60L9YErMAnNtRNoq/fIXw=;
+        b=CtYy/scpR6Ws6ZRDeApp1x7PTgisIydTGVrhdzqL7VkjXsWFDonqZWeUlapCiWGQFw
+         ZM/wZ2g5ATCaR65cJOywsJ2RedZDOGibP2q/1y8KBnJeSyDpmVfSsMqi3tnccl6ErjJW
+         thlfo+rdSSotbrljFQ0MAQEQmwnaGWj1LAXwN3VUdVK+CaQome+HufB/Dja5HTQJay3q
+         Hq5pHLY1aPjeSjREHamWamAIx79DGMaoTgp8CVr8s5B8ijvpwhuXDo96G+Gvf90pERw1
+         Ea0TGrjybPKvbwGgqEERe2J3awQbQ+hankiNjO5Z33ib9UAC8K6jrOuDFlVZkaNqt0XU
+         +TtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917129; x=1797521929;
+        d=1e100.net; s=20260707; t=1796917132; x=1797521932;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rCRj+MkDx9tWSEaEU3cHSOBNRvtXovlouJeZ4k+0lVk=;
-        b=Fp0Ho90xui2V5rUxZAXP7u9Fklm8RjlcmiF2wq4yDgDeLiy2cyH6VZmRehCXXxkp0B
-         gj3DkOJ8p5gSYbHI2su1CI07IXjk14w6AGVMYCZkbUBxAUgkzc8dY8XxyAAvcU+8gwxE
-         HWY6E/fnEZcKPVECXvm9x0Rj8FZjiRUxam0yY9jMo4rY74XJJrBnQ7VXgvFa6ud14kT1
-         sD4nuG4Iirz+tP03gGujabYwN5Xf+zBG5vGrmnB2+ZwUgtfYlg1JnTU+3wLvTHgRg7cA
-         36auSRGiZWOzZr09DQm8yHifFucTnwg5fTP2sDwj1Bm6qA4OlVkPHJ2WtGEvUZSfXHRd
-         iu8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGWfG6AtRytgJvd1p9oIJ3ybtJRQVVlraRt9zdEGUizZWp3jrg1d+kI5ztYc6Pxodsu9jz6Nadl+L26ODw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXTL38xzSvfFNoLg/O//hYMXcJjA4fwZ7HYrojzWsvPmCahmIZ
-	n5nrlVV3+GkMlxroRom3WWGgHDzEDpfnSw2j3J85kbkQXFO51c+xkXWjMa4sW8mnpjY=
-X-Gm-Gg: AZFdTZcb1GphCBV+ab8FGr5Ja14OQuQ5ha5CojkqvzBuNQFF54jTxBd4hRMW8XjEkV8
-	2oDmu3xNRz/LdkEYvUQxWq+qf47JKjBwGLMvuoCAkABUz7X3R9LjAfz3wz5p6KA3fliyJNLZpwg
-	qRwZAj6mDafpd0Tavu6hyRvRudsOx6/UhAo6pj5BZdRscwFrKITkUCduVclXbUXyJFSjlVeM8wq
-	OxnKs5DZDXxc4Qhp+B3bBLZVKwOab5iMx8J6qXhrx6N0GYFdhZW/ArjKg40yL/oviLIuVDIHvPe
-	ZcrhEn/E8cXJ/Ih/hHuEMrRrwnHMeJ1file2gqa81lY8tXGJHcHdtli22QnVlMdASj0OTDqQjCK
-	kBfIDWoQsjhLblwjug95gZUdLxX6OzIYb7xTnz9DFdSW89GvdHBdPFbjJj3SEWqlboPVX3580Sm
-	C/u2aslPTRu+sUZHz57YElytlnwb8U2WxVZMbrvzb9Ym1/ukuhTZuoMjQNKHVqbzgvLGexr8K1V
-	MN8SpFIqb+JSjEm/zRUkJ3moMNT1H3tPW2qwBTIejjjrRfBZKLrDT+2Z75sCmgugNvcCHELWJ8w
-	0Z9W3WqPNyUpbrFt3ivE0dlBZ9+3+svx
-X-Received: by 2002:a05:6000:613:b0:4ce:31be:15d with SMTP id ffacd0b85a97d-4e04737d6a5mr10712887f8f.11.1796917129092;
-        Thu, 10 Dec 2026 07:38:49 -0800 (PST)
+        bh=nLn+qqDQsMZYR0LStWxAdi60L9YErMAnNtRNoq/fIXw=;
+        b=wTqN6ckS1raHSKzKVqdPqzNgbwt6jCoJ7lFZjdF9bQSWARUnJ6jvQfer8+tcgvVQad
+         RE+fwxtU7CNWxWu7fXi8+bj1sy7CCL3p6+WnpbHSPBIcrYKCBhG0fTGo/i6aMororsLf
+         b0ZtkThHb+G3pi/+S2afPRZBCvbHoeRd5v1SFp8hI7jxT4RFFsexh/ukr4ePY4s6pUfh
+         NYlKvbDXeRoDVg4ZFYgmUQn79wBkI4W4STYe9M1M20e9SCprkQEKKLBsIj1dXaxqx8Jw
+         yzntQ5CzK1z1TXA7h0G/4S3OPFfXZgildQg73B5/fF/zM5lykNh1uZIOLTfuyXdFCNlf
+         q1oQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5f9lzOhuLUyr2PrC2EI/xc/c01D8ND+F5MK2xh6aDpciVViqIDsQib9+FXwX3XnFvw/H7e31++boSJQM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Wvr+OiVgfJBf+2434fQXueIWeeQN53YhOP9BngE6BR6TPZqEc
+	jE+8ewXAe17x9xAnpOvlN4/62DhT27BKHTPEd00Hc5DRfx5lsbJ+TQWfORPA4v3Grbo=
+X-Gm-Gg: AZFdTZdPeCfBBNoOOgEcUigFQVeS9Lq6+wkP7tv9nRPgVgV/rKuEjPRgNVHYbHCHr1I
+	N584RFIPluM1TIJ4lBQqOPTgW7yRLvQlR6tDwhM6HFcrtC9LfLzXvXXHnYF7Yx8OlFfWVntx7kt
+	KJqR1j78NSKBvVz49ebJIVw2dUXbyDiCHMK0v9U2jdJQnCAyDh85vJzS2dg3iSgRT6SHZvLm3st
+	WzLQhnzxahD9WG5mK13n3KhkgtDYj4EOVncxbQhP0TyQsDt+iiA7VOObQShUvKi852MATC4Pm9C
+	1IXYyprM6Mad1dL377MHE0KFvCknaBPHPZmCsD6UIp1wERXQOt0DV4MqVjikkaTgf5SrpK9Vtn1
+	mZKVQ1zGwEHbCtaB/grK5B/AzNdcReWTqtk+x+Y9kA99FRjsU4yuv8Xu/mtszEHsZc8CeNvWnEL
+	NoYp9Hud2hSYRApYf1lCXGne55bjoP7Qxn3Z+eQ9Ekjy3WwWUqoHnm7VZgs6ajxDZkKaHTh2Ufp
+	SmDAwXvZi5m/wyX92wZXBn2eoU0aqJ8Yr4k7md9/9ptI0oLAwBT0Jmr2e6cJGArRAOEchq98ZP5
+	kg5bU4OpjVBmiP+rb7StuwrEkjigT+3u
+X-Received: by 2002:a05:600c:1988:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bc19d60831mr58929455e9.6.1796917131423;
+        Thu, 10 Dec 2026 07:38:51 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c2bsm14372511f8f.5.2026.12.10.07.38.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:38:48 -0800 (PST)
+        Thu, 10 Dec 2026 07:38:51 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 15:38:30 +0000
-Subject: [PATCH 01/13] perf vendor events arm64: Add correct Neoverse V3
- MIDR
+Date: Thu, 10 Dec 2026 15:38:32 +0000
+Subject: [PATCH 03/13] perf vendor events arm64: Update N3 events and
+ metrics
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-perf-c1-events-v1-1-cd73d5864fa1@linaro.org>
+Message-Id: <20261210-james-perf-c1-events-v1-3-cd73d5864fa1@linaro.org>
 References: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 In-Reply-To: <20261210-james-perf-c1-events-v1-0-cd73d5864fa1@linaro.org>
 To: Leo Yan <leo.yan@arm.com>, John Garry <john.garry@linux.dev>, 
@@ -108,32 +108,330 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Originally the telemetry repo defined V3 as 0xd83, but that is the part
-number for Neoverse V3AE. That was later fixed in that repo in commit
-58986297938e ("Update CPU JSON files to version 6687b72").
+Update using the latest data from the telemetry-solution repo [1] which
+mostly adds clarifications to event descriptions and fixes a typo in the
+backend_mem_store_bound metric description.
 
-Add V3 with its correct 0xd84 ID, but also leave the old V3AE in place.
-V3AE events are pretty similar to V3 and we'll update them to the new
-ones in the next commit anyway.
+The following command was used to generate this commit:
 
-Fixes: 66e99fd5a1a6 ("perf vendor events arm64: Add V3 events/metrics")
+$ telemetry-solution/tools/perf_json_generator/generate.py \
+  tools/perf/ --telemetry-files \
+  telemetry-solution/data/pmu/cpu/specifications/neoverse/neoverse_n3_r0p0_pmu.json
+
+[1]: https://gitlab.arm.com/telemetry-solution/telemetry-solution
+
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/pmu-events/arch/arm64/mapfile.csv | 1 +
- 1 file changed, 1 insertion(+)
+ .../arch/arm64/arm/neoverse-n3/l1d_cache.json      | 10 +++++-----
+ .../arch/arm64/arm/neoverse-n3/l1i_cache.json      |  2 +-
+ .../arch/arm64/arm/neoverse-n3/l2_cache.json       | 22 +++++++++++-----------
+ .../arch/arm64/arm/neoverse-n3/l3_cache.json       |  6 +++---
+ .../arch/arm64/arm/neoverse-n3/ll_cache.json       |  6 +++---
+ .../arch/arm64/arm/neoverse-n3/memory.json         |  4 ++--
+ .../arch/arm64/arm/neoverse-n3/metrics.json        |  2 +-
+ .../arch/arm64/arm/neoverse-n3/stall.json          | 14 +++++++-------
+ .../pmu-events/arch/arm64/arm/neoverse-n3/tlb.json |  6 +++---
+ 9 files changed, 36 insertions(+), 36 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/arm64/mapfile.csv b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-index 7f0eaa702048..5c068e3aafc9 100644
---- a/tools/perf/pmu-events/arch/arm64/mapfile.csv
-+++ b/tools/perf/pmu-events/arch/arm64/mapfile.csv
-@@ -37,6 +37,7 @@
- 0x00000000410fd490,v1,arm/neoverse-n2-v2,core
- 0x00000000410fd4f0,v1,arm/neoverse-n2-v2,core
- 0x00000000410fd830,v1,arm/neoverse-v3,core
-+0x00000000410fd840,v1,arm/neoverse-v3,core
- 0x00000000410fd8e0,v1,arm/neoverse-n3,core
- 0x00000000420f5160,v1,cavium/thunderx2,core
- 0x00000000430f0af0,v1,cavium/thunderx2,core
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1d_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1d_cache.json
+index ee04d9fe1a70..d264ccef718a 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1d_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1d_cache.json
+@@ -1,7 +1,7 @@
+ [
+     {
+         "ArchStdEvent": "L1D_CACHE_REFILL",
+-        "PublicDescription": "Counts level 1 data cache refills caused by speculatively executed load or store operations that missed in the level 1 data cache. This event only counts one event per cache line."
++        "PublicDescription": "Counts level 1 data cache refills caused by speculatively executed load or store operations that missed in the level 1 data cache. This event only counts one event per cache line. Since the caches are write-back only for this processor, there are no write-through cache accesses."
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE",
+@@ -9,11 +9,11 @@
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_WB",
+-        "PublicDescription": "Counts write-backs of dirty data from the L1 data cache to the L2 cache. This occurs when either a dirty cache line is evicted from L1 data cache and allocated in the L2 cache or dirty data is written to the L2 and possibly to the next level of cache. This event counts both victim cache line evictions and cache write-backs from snoops or cache maintenance operations. The following cache operations are not counted:\n\n1. Invalidations which do not result in data being transferred out of the L1 (such as evictions of clean data),\n2. Full line writes which write to L2 without writing L1, such as write streaming mode."
++        "PublicDescription": "Counts write-backs of dirty data from the L1 data cache to the L2 cache. This occurs when either a dirty cache line is evicted from L1 data cache and allocated in the L2 cache or dirty data is written to the L2 and possibly to the next level of cache. This event counts both victim cache line evictions and cache write-backs from snoops or cache maintenance operations. The following cache operations are not counted:\n\n1. Invalidations which do not result in data being transferred out of the L1 (such as evictions of clean data),\n2. Full line writes which write to L2 without writing L1, such as write streaming mode. This event is the sum of the L1D_CACHE_WB_CLEAN and L1D_CACHE_WB_VICTIM events."
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_LMISS_RD",
+-        "PublicDescription": "Counts cache line refills into the level 1 data cache from any memory read operations, that incurred additional latency."
++        "PublicDescription": "Counts cache line refills into the level 1 data cache from any memory read operations, that incurred additional latency. Counts same as L1D_CACHE_REFILL_RD on this CPU."
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_RD",
+@@ -21,7 +21,7 @@
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_WR",
+-        "PublicDescription": "Counts level 1 data cache accesses generated by store operations. This event also counts accesses caused by a DC ZVA (data cache zero, specified by virtual address) instruction. Near atomic operations that resolve in the CPUs caches count as a write access and read access."
++        "PublicDescription": "Counts level 1 data cache accesses generated by store operations. This event also counts accesses caused by a DC ZVA (data cache zero, specified by virtual address) instruction. Near atomic operations that resolve in the CPUs caches count as a write access and read access. This event is a subset of the L1D_CACHE event, except this event only counts memory-write operations."
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_REFILL_INNER",
+@@ -37,7 +37,7 @@
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_RW",
+-        "PublicDescription": "Counts level 1 data demand cache accesses from any load or store operation. Near atomic operations that resolve in the CPUs caches counts as both a write access and read access."
++        "PublicDescription": "Counts level 1 data demand cache accesses from any load or store operation. Near atomic operations that resolve in the CPUs caches counts as both a write access and read access. This event is implemented as L1D_CACHE_RD + L1D_CACHE_WR"
+     },
+     {
+         "ArchStdEvent": "L1D_CACHE_HWPRF",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1i_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1i_cache.json
+index 633f1030359d..f4f60e3140ed 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1i_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l1i_cache.json
+@@ -9,6 +9,6 @@
+     },
+     {
+         "ArchStdEvent": "L1I_CACHE_LMISS",
+-        "PublicDescription": "Counts cache line refills into the level 1 instruction cache, that incurred additional latency."
++        "PublicDescription": "Counts cache line refills into the level 1 instruction cache, that incurred additional latency. Counts the same as L1I_CACHE_REFILL in this CPU."
+     }
+ ]
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l2_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l2_cache.json
+index e6cce710c560..6074e468a62c 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l2_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l2_cache.json
+@@ -1,15 +1,15 @@
+ [
+     {
+         "ArchStdEvent": "L2D_CACHE",
+-        "PublicDescription": "Counts accesses to the level 2 cache due to data accesses. Level 2 cache is a unified cache for data and instruction accesses. Accesses are for misses in the first level data cache or translation resolutions due to accesses. This event also counts write back of dirty data from level 1 data cache to the L2 cache."
++        "PublicDescription": "Counts accesses to the level 2 cache due to data accesses. Level 2 cache is a unified cache for data and instruction accesses. Accesses are for misses in the first level data cache or translation resolutions due to accesses. This event also counts write back of dirty data from level 1 data cache to the L2 cache. This event is the sum of the L2D_CACHE_RD, L2D_CACHE_WR, and L2D_CACHE_PRF events."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_REFILL",
+-        "PublicDescription": "Counts cache line refills into the level 2 cache. Level 2 cache is a unified cache for data and instruction accesses. Accesses are for misses in the level 1 data cache or translation resolutions due to accesses."
++        "PublicDescription": "Counts cache line refills into the level 2 cache. Level 2 cache is a unified cache for data and instruction accesses. Accesses are for misses in the level 1 data cache or translation resolutions due to accesses. This event is the sum of L2D_CACHE_REFILL_RD, L2D_CACHE_REFILL_WR, L2D_CACHE_REFILL_PRF events."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_WB",
+-        "PublicDescription": "Counts write-backs of data from the L2 cache to outside the CPU. This includes snoops to the L2 (from other CPUs) which return data even if the snoops cause an invalidation. L2 cache line invalidations which do not write data outside the CPU and snoops which return data from an L1 cache are not counted. Data would not be written outside the cache when invalidating a clean cache line."
++        "PublicDescription": "Counts write-backs of data from the L2 cache to outside the CPU. This includes snoops to the L2 (from other CPUs) which return data even if the snoops cause an invalidation. L2 cache line invalidations which do not write data outside the CPU and snoops which return data from an L1 cache are not counted. Data would not be written outside the cache when invalidating a clean cache line. This event is the sum of the L2D_CACHE_WB_VICTIM and L2D_CACHE_WB_CLEAN events."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_ALLOCATE",
+@@ -25,27 +25,27 @@
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_RD",
+-        "PublicDescription": "Counts level 2 data cache accesses due to memory read operations. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses."
++        "PublicDescription": "Counts level 2 data cache accesses due to memory read operations. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses. This event is a subset of the L2D_CACHE event, but this event only counts memory read operations."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_WR",
+-        "PublicDescription": "Counts level 2 cache accesses due to memory write operations. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses."
++        "PublicDescription": "Counts level 2 cache accesses due to memory write operations. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses. This event is a subset of the L2D_CACHE event, but this event only counts memory write operations."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_REFILL_RD",
+-        "PublicDescription": "Counts refills for memory accesses due to memory read operation counted by L2D_CACHE_RD. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses."
++        "PublicDescription": "Counts refills for memory accesses due to memory read operation counted by L2D_CACHE_RD. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses. This event is a subset of the L2D_CACHE_REFILL event. This event does not count L2 refills caused by stashes into L2."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_REFILL_WR",
+-        "PublicDescription": "Counts refills for memory accesses due to memory write operation counted by L2D_CACHE_WR. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses."
++        "PublicDescription": "Counts refills for memory accesses due to memory write operation counted by L2D_CACHE_WR. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses. This event does not count on this CPU"
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_WB_VICTIM",
+-        "PublicDescription": "Counts evictions from the level 2 cache because of a line being allocated into the L2 cache."
++        "PublicDescription": "Counts evictions from the level 2 cache because of a line being allocated into the L2 cache. This event is a subset of the L2D_CACHE_WB event."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_WB_CLEAN",
+-        "PublicDescription": "Counts write-backs from the level 2 cache that are a result of either:\n\n1. Cache maintenance operations,\n\n2. Snoop responses or,\n\n3. Direct cache transfers to another CPU due to a forwarding snoop request."
++        "PublicDescription": "Counts write-backs from the level 2 cache that are a result of either:\n\n1. Cache maintenance operations,\n\n2. Snoop responses or,\n\n3. Direct cache transfers to another CPU due to a forwarding snoop request. This event is a subset of the L2D_CACHE_WB event."
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_INVAL",
+@@ -53,7 +53,7 @@
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_LMISS_RD",
+-        "PublicDescription": "Counts cache line refills into the level 2 unified cache from any memory read operations that incurred additional latency."
++        "PublicDescription": "Counts cache line refills into the level 2 unified cache from any memory read operations that incurred additional latency. Counts the same as L2D_CACHE_REFILL_RD in this CPU"
+     },
+     {
+         "ArchStdEvent": "L2I_CACHE_LMISS",
+@@ -61,7 +61,7 @@
+     },
+     {
+         "ArchStdEvent": "L2D_CACHE_RW",
+-        "PublicDescription": "Counts level 2 cache demand accesses from any load/store operations. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses."
++        "PublicDescription": "Counts level 2 cache demand accesses from any load/store operations. Level 2 cache is a unified cache for data and instruction accesses, accesses are for misses in the level 1 data cache or translation resolutions due to accesses. This event is the sum of the L2D_CACHE_RD and L2D_CACHE_WR events."
+     },
+     {
+         "ArchStdEvent": "L2I_CACHE_RD",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l3_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l3_cache.json
+index 8fe51a628419..c6408d29b070 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l3_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/l3_cache.json
+@@ -5,11 +5,11 @@
+     },
+     {
+         "ArchStdEvent": "L3D_CACHE_REFILL",
+-        "PublicDescription": "Counts level 3 accesses that receive data from outside the L3 cache."
++        "PublicDescription": "Counts level 3 accesses that receive data from outside the L3 cache. This is implemented as the sum of L3D_CACHE_MISS and L3D_CACHE_REFILL_PRFM"
+     },
+     {
+         "ArchStdEvent": "L3D_CACHE",
+-        "PublicDescription": "Counts level 3 cache accesses. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses."
++        "PublicDescription": "Counts level 3 cache accesses. Level 3 cache is a unified cache for data and instruction accesses. Accesses are for misses in the lower level caches or translation resolutions due to accesses. This is implemented as the sum of L3D_CACHE_RD, L3D_CACHE_PRFM and L3D_CACHE_ALLOCATE."
+     },
+     {
+         "ArchStdEvent": "L3D_CACHE_RD",
+@@ -17,7 +17,7 @@
+     },
+     {
+         "ArchStdEvent": "L3D_CACHE_LMISS_RD",
+-        "PublicDescription": "Counts any cache line refill into the level 3 cache from memory read operations that incurred additional latency."
++        "PublicDescription": "Counts any cache line refill into the level 3 cache from memory read operations that incurred additional latency. This event counts the same as L3D_CACHE_REFILL for this CPU."
+     },
+     {
+         "ArchStdEvent": "L3D_CACHE_MISS",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/ll_cache.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/ll_cache.json
+index c9259682d39e..40a20218feff 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/ll_cache.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/ll_cache.json
+@@ -1,7 +1,7 @@
+ [
+     {
+         "ArchStdEvent": "LL_CACHE",
+-        "PublicDescription": "Counts transactions that were returned from outside the core cluster. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set, otherwise it counts transactions for L3 cache."
++        "PublicDescription": "Counts transactions that were returned from outside the core cluster. This event counts transactions for external last level cache when the system register CPUECTLR.EXTLLC bit is set."
+     },
+     {
+         "ArchStdEvent": "LL_CACHE_MISS",
+@@ -9,11 +9,11 @@
+     },
+     {
+         "ArchStdEvent": "LL_CACHE_RD",
+-        "PublicDescription": "Counts read transactions that were returned from outside the core cluster. This event counts for external last level cache  when the system register CPUECTLR.EXTLLC bit is set, otherwise it counts for the L3 cache. This event counts read transactions returned from outside the core if those transactions are either hit in the system level cache or missed in the SLC and are returned from any other external sources."
++        "PublicDescription": "Counts read transactions that were returned from outside the core cluster. This event counts for external last level cache  when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are either hit in the system level cache or missed in the SLC and are returned from any other external sources. This event counts the same as the L3D_CACHE event if CPUECTLR.EXTLLC bit is not set. This event is a superset of the LL_CACHE_MISS_RD event."
+     },
+     {
+         "ArchStdEvent": "LL_CACHE_MISS_RD",
+-        "PublicDescription": "Counts read transactions that were returned from outside the core cluster but missed in the system level cache. This event counts for external last level cache when the system register CPUECTLR.EXTLLC bit is set, otherwise it counts for L3 cache. This event counts read transactions returned from outside the core if those transactions are missed in the System level Cache. The data source of the transaction is indicated by a field in the CHI transaction returning to the CPU. This event does not count reads caused by cache maintenance operations."
++        "PublicDescription": "Counts read transactions that were returned from outside the core cluster but missed in the system level cache. This event counts for external last level cache when the system register CPUECTLR.EXTLLC bit is set. This event counts read transactions returned from outside the core if those transactions are missed in the System level Cache. The data source of the transaction is indicated by a field in the CHI transaction returning to the CPU. This event does not count reads caused by cache maintenance operations. This event counts the same as the L3D_CACHE_REFILL event if CPUECTLR.EXTLLC bit is not set. This event is a subset of the LL_CACHE_RD event."
+     },
+     {
+         "ArchStdEvent": "LL_CACHE_REFILL",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/memory.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/memory.json
+index f19204a5faae..6cbd7f8768ae 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/memory.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/memory.json
+@@ -1,7 +1,7 @@
+ [
+     {
+         "ArchStdEvent": "MEM_ACCESS",
+-        "PublicDescription": "Counts memory accesses issued by the CPU load store unit, where those accesses are issued due to load or store operations. This event counts memory accesses no matter whether the data is received from any level of cache hierarchy or external memory. If memory accesses are broken up into smaller transactions than what were specified in the load or store instructions, then the event counts those smaller memory transactions."
++        "PublicDescription": "Counts memory accesses issued by the CPU load store unit, where those accesses are issued due to load or store operations. This event counts memory accesses no matter whether the data is received from any level of cache hierarchy or external memory. If memory accesses are broken up into smaller transactions than what were specified in the load or store instructions, then the event counts those smaller memory transactions. Memory accesses generated by the following instructions or activity are not counted:  Instruction fetches, Cache maintenance\ninstructions, Translation table walks or prefetches, Memory prefetch operations. This event counts the sum of the MEM_ACCESS_RD and MEM_ACCESS_WR events."
+     },
+     {
+         "ArchStdEvent": "REMOTE_ACCESS",
+@@ -9,7 +9,7 @@
+     },
+     {
+         "ArchStdEvent": "MEM_ACCESS_RD",
+-        "PublicDescription": "Counts memory accesses issued by the CPU due to load operations. The event counts any memory load access, no matter whether the data is received from any level of cache hierarchy or external memory. The event also counts atomic load operations. If memory accesses are broken up by the load/store unit into smaller transactions that are issued by the bus interface, then the event counts those smaller transactions."
++        "PublicDescription": "Counts memory accesses issued by the CPU due to load operations. The event counts any memory load access, no matter whether the data is received from any level of cache hierarchy or external memory. The event also counts atomic load operations. If memory accesses are broken up by the load/store unit into smaller transactions that are issued by the bus interface, then the event counts those smaller transactions. The following instructions are not counted: 1) Instruction fetches, 2) Cache maintenance instructions,\n3) Translation table walks or prefetches, 4) Memory prefetch operations. This event is a subset of the MEM_ACCESS event\nbut the event only counts memory-read operations."
+     },
+     {
+         "ArchStdEvent": "MEM_ACCESS_WR",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/metrics.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/metrics.json
+index eb3a35f244e7..bc343fb7d7ed 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/metrics.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/metrics.json
+@@ -54,7 +54,7 @@
+     {
+         "MetricName": "backend_mem_store_bound",
+         "MetricExpr": "STALL_BACKEND_ST / STALL_BACKEND_MEMBOUND * 100",
+-        "BriefDescription": "This metric is the percentage of total cycles stalled in the frontend due to memory write pending caused by stores stalled in the pre-commit stage.",
++        "BriefDescription": "This metric is the percentage of total cycles stalled in the backend due to memory write pending caused by stores stalled in the pre-commit stage.",
+         "MetricGroup": "Topdown_Backend",
+         "ScaleUnit": "1percent of cycles"
+     },
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/stall.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/stall.json
+index 51cda27880b9..003de6d77002 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/stall.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/stall.json
+@@ -1,7 +1,7 @@
+ [
+     {
+         "ArchStdEvent": "STALL_FRONTEND",
+-        "PublicDescription": "Counts cycles when frontend could not send any micro-operations to the rename stage because of frontend resource stalls caused by fetch memory latency or branch prediction flow stalls. STALL_FRONTEND_SLOTS counts SLOTS during the cycle when this event counts."
++        "PublicDescription": "Counts cycles when frontend could not send any micro-operations to the rename stage because of frontend resource stalls caused by fetch memory latency or branch prediction flow stalls. STALL_FRONTEND_SLOTS counts SLOTS during the cycle when this event counts. STALL_SLOT_FRONTEND will count SLOTS when this event is counted on this CPU."
+     },
+     {
+         "ArchStdEvent": "STALL_BACKEND",
+@@ -9,23 +9,23 @@
+     },
+     {
+         "ArchStdEvent": "STALL",
+-        "PublicDescription": "Counts cycles when no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). This event is the sum of STALL_FRONTEND and STALL_BACKEND"
++        "PublicDescription": "Counts cycles when no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). This event is the sum of STALL_FRONTEND and STALL_BACKEND STALL is a sum of STALL_FRONTEND and STALL_BACKEND on this CPU"
+     },
+     {
+         "ArchStdEvent": "STALL_SLOT_BACKEND",
+-        "PublicDescription": "Counts slots per cycle in which no operations are sent from the rename unit to the backend due to backend resource constraints. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND counts at least 1."
++        "PublicDescription": "Counts slots per cycle in which no operations are sent from the rename unit to the backend due to backend resource constraints. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND counts at least 1. STALL_BACKEND counts during the cycle when STALL_SLOT_BACKEND is SLOTS"
+     },
+     {
+         "ArchStdEvent": "STALL_SLOT_FRONTEND",
+-        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend due to frontend resource constraints."
++        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend due to frontend resource constraints. STALL_FRONTEND counts during the cycle when STALL_SLOT_FRONTEND is SLOTS"
+     },
+     {
+         "ArchStdEvent": "STALL_SLOT",
+-        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). STALL_SLOT is the sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND."
++        "PublicDescription": "Counts slots per cycle in which no operations are sent to the rename unit from the frontend or from the rename unit to the backend for any reason (either frontend or backend stall). STALL_SLOT is the sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND. STALL_SLOT is a sum of STALL_SLOT_FRONTEND and STALL_SLOT_BACKEND on this CPU"
+     },
+     {
+         "ArchStdEvent": "STALL_BACKEND_MEM",
+-        "PublicDescription": "Counts cycles when the backend is stalled because there is a pending demand load request in progress in the last level core cache."
++        "PublicDescription": "Counts cycles when the backend is stalled because there is a demand data miss in the last level core cache."
+     },
+     {
+         "ArchStdEvent": "STALL_FRONTEND_MEMBOUND",
+@@ -61,7 +61,7 @@
+     },
+     {
+         "ArchStdEvent": "STALL_BACKEND_L1D",
+-        "PublicDescription": "Counts cycles when the backend is stalled because there is a pending demand load request in progress in the level 1 data cache."
++        "PublicDescription": "Counts cycles when the backend is stalled because there is a demand data miss in the level 1 data cache."
+     },
+     {
+         "ArchStdEvent": "STALL_BACKEND_TLB",
+diff --git a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/tlb.json b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/tlb.json
+index c7aa89c2f19f..d3db524a2611 100644
+--- a/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/tlb.json
++++ b/tools/perf/pmu-events/arch/arm64/arm/neoverse-n3/tlb.json
+@@ -13,7 +13,7 @@
+     },
+     {
+         "ArchStdEvent": "L1I_TLB",
+-        "PublicDescription": "Counts level 1 instruction TLB accesses, whether the access hits or misses in the TLB. This event counts both demand accesses and prefetch or preload generated accesses."
++        "PublicDescription": "Counts level 1 instruction TLB accesses, whether the access hits or misses in the TLB. This event counts both demand accesses and prefetch or preload generated accesses. This event is a superset of the L1I_TLB_REFILL event."
+     },
+     {
+         "ArchStdEvent": "L2D_TLB_REFILL",
+@@ -25,11 +25,11 @@
+     },
+     {
+         "ArchStdEvent": "DTLB_WALK",
+-        "PublicDescription": "Counts number of demand data translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event counts walks triggered by software preloads, but not walks triggered by hardware prefetchers, and that this event does not count walks triggered by TLB maintenance operations."
++        "PublicDescription": "Counts number of demand data translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event counts walks triggered by software preloads, but not walks triggered by hardware prefetchers, and that this event does not count walks triggered by TLB maintenance operations. This event does not include prefetches."
+     },
+     {
+         "ArchStdEvent": "ITLB_WALK",
+-        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations."
++        "PublicDescription": "Counts number of instruction translation table walks caused by a miss in the L2 TLB and performing at least one memory access. Translation table walks are counted even if the translation ended up taking a translation fault for reasons different than EPD, E0PD and NFD. Note that partial translations that cause a translation table walk are also counted. Also note that this event does not count walks triggered by TLB maintenance operations. This event does not include prefetches."
+     },
+     {
+         "ArchStdEvent": "DTLB_WALK_PERCYC",
 
 -- 
 2.43.0
