@@ -1,82 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897534;
-	b=vZkwR7Sz3sdSjAaSmopjGGUTsuDwua359cBTes1b6UkTonDMG9nXbCTKcLBjmHCMLYZn
-	 r6C5F58JEyzLgKXhk5XVdGpvn23FYrlbtoG3XVaZYNyGhU1twl3flVXGn+yG9B584rY3l
-	 4yNnIpn42KX3Bi1IKFqD2X3rnamRbWSw9xX8sFGXhBp8LouuJ4fO394ZzVHwO5tVasOCm
-	 105XLsLEZ+TKDxB4c2QCM/M2EwvCT6M04JrhaQZTsk8tMEyMWGpxP20Je/HQ13ZeJmCAg
-	 QK1n4KN6RTDZ8Ber6KXMMNOGBdMbFCQg/cSVRwoZ/z8P76SveBe4p90GykQju2aaQnA==
+	t=1796897584;
+	b=OFPBFTQrUD+t/fowC6NT9sfA9xJZstdDanZdXQJmZ2OhtPTcx2NJ1AvFZN4ItfrpWH1r
+	 xR6L0hPeosnbhkOUqa8q2fql8yK3kg0DKi8kfrsmtL/9CaO4Wved2V25H4ckpva+vJnev
+	 GqRb/RjW2bSLCzIIAHKRX2n4XNKGi4QDynT0F4f7fbuZ0ZEU9v8D27E84PiPMthXkCIJy
+	 5NtLRPO7u5e9oWu2FSrxQAeZZFJFJAQMbTSCtZotV6oRIV/iEIKWoTAEtxt3+S76+gBew
+	 wCjzziMEK0/rYAI+YmZBK3kcDyfnjp5Cs1rJ1q/alVj7Ln2EXaKIfdzkwnRUQAfPp4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897534;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=SLgZkoY+W1uMSq3Q9AR+V8mf4cKRq1p+q34YzljxZNs=;
-	b=v5W61M1hjCBFAAKt+GxoEW/n60kD6PVGKqovkNPAFTiroHsOEaMFnzR2GMyxUF35obIR
-	 jDu3YDyDWfqTaqscDGZKmLxByNQzL6WDfKCRLar3STNLwlMQaf78VhG5IC3FAcXiMjS5B
-	 e+WPKWd65myHfyvIn7hGK0Q8SWdPs7So6IS9Wtc6DShGyibfjzHhslPCJb5xZXVDFsD00
-	 JoAsIbALL8sMMyBGXmI1zpmN3VNqCPWGlEeKELSzDK5rEva4cQ+QBTeYXc4qy7CO9PskW
-	 EqruWfv+V5f+VN6qbciD3SW6jpjJj07vdfhY0C/BornaHGMmE3bBAyAkyJmTsLAXVGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897584;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ikjMMjBWOuXZS4SKFc9TTCGl2/EuYbtFnC90BMTL/Dg=;
+	b=JG0YUrlS1b8QmSHgYOsE9SbPMNKke6Ml0zUVV4CIddRVRFrBxwBziwyl44HEnTlWqFs0
+	 PRgvRpXkQahBJH5m8whs5SR/eg884WJaPiQOzOgtUmP3t2fosG/IcOsWjcd8T1/1klqrS
+	 +Df3/bxObnjv0qBTg0orNYcI916MV4u9FZ6XdRvRZpdfowvpYQHkmtSqR+lvuUeyO0R/Q
+	 ZqCh7fJS+8r3wNEZTw3NlEm/S9ebhwZkbsYjd4XKhIeFW4PNdUHt7RVddNRaDxKXN7dwB
+	 SF+9UYPUXdgJNxMiXi1aVtr2J8pEivskfWEjG0DbkmylSYgZNmOFShgXgghzXNOwQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WRb9xvjH;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="QDE/NiBP";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C119E606A682;
-	Thu, 10 Dec 2026 10:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C119E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE01606A690;
+	Thu, 10 Dec 2026 10:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE01606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WRb9xvjH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796897534; x=1828433534;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=SLgZkoY+W1uMSq3Q9AR+V8mf4cKRq1p+q34YzljxZNs=;
-  b=WRb9xvjHwSGvhjkZvj3Wc+22UYOQrXzT+fiD6Dg4w//ls01IBr4arXwF
-   MQ2fO4RjmDAZjEno7/IzhOEGMxANpxBdKtlL7Dk421ErXvr15Hxp7zmpy
-   zcwZQGcK43+uWfUw85r1isCe2hvCcSIAU1DVcDclfGUR8iD/z5RVlWLt3
-   UC6r2i3S1ka5LzyWgDJpSVvwVs709FuPb0pJCbYvIPGKT9XsAn3s8cNd5
-   P0rGOiusSziTf9EFfaoGahnug5slyepUjrPnUz/8R7So1QfOARQhKIqt/
-   dw8U+KQiNHAFsayAk1Bh0gVL5I4TwGLg8Ja8jOnat0m+Zbf82ww8l240D
-   g==;
-X-CSE-ConnectionGUID: IiqoLMJDT+uN5FsePfFyWQ==
-X-CSE-MsgGUID: +oQvQNiMRBGyw2eAnJtgOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5934218"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5934218"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:12:13 -0800
-X-CSE-ConnectionGUID: 57pBh8d3QR6F/jFkf7jvFw==
-X-CSE-MsgGUID: wGfUfSOSQXaeWsEODWubUg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15577557"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:12:08 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Thu, 10 Dec 2026 12:12:04 +0200 (EET)
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-In-Reply-To: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
-Message-ID: <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QDE/NiBP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796897580;
+	bh=Y3Xd37+0KffHEv4kxHXUoo66dFHKpSO+SRnVO+U2aj4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=QDE/NiBPIiCMLLCzy8VZSoZ/G+4hXgUcwcsxmd1DzfmMN3hG3P/Jytrbh1q/ezuwA
+	 29489+CQ35yPgFWWtb/XNsghUiX1R1nMWD9OZs+1sGbb1EqDHKQefGrcLJI2+9dMBq
+	 U0duRYk7zMOWfvlh5cCYx/Tnpg2IbjhePQLx+m3w5iP3uGJ1uVOM/6QVnxLrRAoHRm
+	 RpVo5S7Uths3srGjyr23Im63EJy7J2JNy7PJ+oRSyQPZ03jnXfr84Va1ZFt7cFUzkx
+	 JXSNFGEWstS94at7ftSfkv2bP/eb/DUSyZg3K8gVSFsNCtpPd7DZsE5+hkwLUExdyc
+	 GoL1fJD5z9csA==
+Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2D5A817E0B72;
+	Thu, 10 Dec 2026 11:13:00 +0100 (CET)
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: lgirdwood@gmail.com
+Cc: broonie@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH v13 1/2] regulator: dt-bindings: Document MediaTek MT6373 PMIC Regulators
+Date: Thu, 10 Dec 2026 11:12:18 +0100
+Message-ID: <20261210101219.9931-2-angelogioacchino.delregno@collabora.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210101219.9931-1-angelogioacchino.delregno@collabora.com>
+References: <20261210101219.9931-1-angelogioacchino.delregno@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,111 +77,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026, Qiling Zhu wrote:
+Add bindings for the regulators found in the MediaTek MT6363 PMIC,
+usually found in board designs using the MT6991 Dimensity 9400 and
+on MT8196 Kompanio SoC for Chromebooks, along with the MT6316 and
+MT6363 PMICs.
 
-> Hi all,
-> 
-> On supported ThinkPads, Fn+Space can select automatic keyboard
-> backlight control.  This series exposes that mode through the private
-> LED trigger "tpacpi-kbd-auto", following the hw control trigger
-> framework and its ideapad-laptop example.  The first patch fixes an
-> out-of-range brightness value that was reported to make UPower stop
-> tracking hotkey changes on a ThinkPad X9-14 Gen 1.
-> 
-> The patches:
-> 
->   1/6  Report auto keyboard backlight mode as off          (stable)
->   2/6  Extract kbdlight notify helpers                  (refactor)
->   3/6  Don't poke keyboard backlight's LED core brightness (writes)
->   4/6  Restore keyboard backlight level ourselves       (sleep/wake)
->   5/6  Detect auto-mode capability via MLCG             (groundwork)
->   6/6  Add a keyboard backlight auto-mode trigger         (feature)
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+---
+ .../regulator/mediatek,mt6373-regulator.yaml  | 137 ++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
 
-Please check what sashiko has to say about this series.
-
---
- i.
-
-> A few notes on the design:
-> 
-> - The auto mode is EC level 3 and not a brightness, so it is reported
->   as 0 to the LED core.  The trigger is registered when MLCG bit 20
->   says the EC supports the auto mode, and it is attached by default if
->   the EC is already in auto mode when the driver loads.
-> 
-> - 4/6 drops kbdlight_suspend() and has kbdlight_resume() write the
->   cached EC level back on every model: with thinkpad_acpi unloaded,
->   the firmware turned the backlight off for s2idle and hibernation on
->   my machine, and the EC came back at its previous level after s2idle
->   and at 0 after hibernation.  No LED_SUSPENDED gate is kept: this LED
->   does not set LED_CORE_SUSPENDRESUME, and with the suspend callback
->   gone I do not see what would set the flag for it.  With 1/6 on its
->   own, a backlight that went to sleep in auto mode comes back off
->   after resume on kernels that still use the LED core suspend/resume
->   path; the rest of the series restores the level the EC had.
-> 
-> - kbdlight_brightness now holds the raw EC level, including the auto
->   mode, rather than a brightness; a comment above the variable says
->   so, and the name is unchanged.
-> 
-> Changes since v5:
-> 
-> - 5/6 defines TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT with BIT(), as Ilpo
->   suggested; the name is kept.  No other code change, and the
->   Reviewed-by tags are unchanged.  Sent following Ilpo's suggestion on
->   the timing.
-> 
-> Changes since v4, in short: 2/6 now contains the changes to the notify
-> helpers that 4/6 used to make, 4/6 shrank accordingly, and 5/6 dropped
-> a redundant comment.  Details are in the v5 thread:
-> 
->   https://lore.kernel.org/r/20261130131252.80436-1-kmatzkaczor244@gmail.com/
-> 
-> Testing was done on a ThinkPad X1 Carbon Gen 14 (linux-next
-> next-20261030): the software paths, the trigger following Fn+Space in
-> and out of auto mode, and suspend/resume from manual levels and from
-> auto mode.  S3-capable models and other models are still untested, and
-> testing there would be very welcome.  One observation from testing
-> with a desktop session: KDE's power management can write back the
-> keyboard brightness it last knew about after resume, so a level
-> written directly through sysfs may be replaced by it.  The series also
-> applies cleanly to the current linux-next.
-> 
-> The checkpatch.pl --strict warnings I see are for three commit IDs that
-> are missing from my shallow clone.
-> 
-> This series was developed with LLM assistance; I reviewed every design
-> decision against the framework sources and validated the behavior on
-> real hardware myself.
-> 
-> Thank you all for your time and for the reviews of the earlier
-> versions.
-> 
-> Regards,
-> Qiling Zhu
-> 
-> Qiling Zhu (6):
->   platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as
->     off
->   platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
->   platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core
->     brightness
->   platform/x86: thinkpad_acpi: Restore keyboard backlight level
->     ourselves
->   platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
->   platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode
->     trigger
-> 
->  drivers/platform/x86/lenovo/Kconfig         |   1 +
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 183 +++++++++++++++-----
->  2 files changed, 142 insertions(+), 42 deletions(-)
-> 
-> 
-> base-commit: 7649ba73f9e7e1e04d0b46213e39c79ae09dd55c
-> 
-
+diff --git a/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml b/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
+new file mode 100644
+index 000000000000..f5bbed54102f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
+@@ -0,0 +1,137 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/mediatek,mt6373-regulator.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek MT6373 PMIC Regulators
++
++maintainers:
++  - AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
++
++description:
++  The MT6373 SPMI PMIC provides 10 BUCK and 23 LDO (Low DropOut) regulators
++  and can optionally provide overcurrent warnings with one ocp interrupt
++  for each voltage regulator.
++
++properties:
++  compatible:
++    const: mediatek,mt6373-regulator
++
++  reg:
++    maxItems: 1
++
++  vsys-vbuck0-supply:
++    description: Input supply for vbuck0
++
++  vsys-vbuck1-supply:
++    description: Input supply for vbuck1
++
++  vsys-vbuck2-supply:
++    description: Input supply for vbuck2
++
++  vsys-vbuck3-supply:
++    description: Input supply for vbuck3
++
++  vsys-vbuck4-supply:
++    description: Input supply for vbuck4
++
++  vsys-vbuck5-supply:
++    description: Input supply for vbuck5
++
++  vsys-vbuck6-supply:
++    description: Input supply for vbuck6
++
++  vsys-vbuck7-supply:
++    description: Input supply for vbuck7
++
++  vsys-vbuck8-supply:
++    description: Input supply for vbuck8
++
++  vsys-vbuck9-supply:
++    description: Input supply for vbuck9
++
++  vs1-ldo1-supply:
++    description: Input supply for vant18, vaud18, vcn18io, vrf18-aif, vrfio18-aif
++
++  vs2-ldo1-supply:
++    description: Input supply for vrf12-aif, vrf13-aif
++
++  vs3-ldo1-supply:
++    description: Input supply for vrf09-aif, vsram-digrf-aif
++
++  vsys-ldo1-supply:
++    description: Input supply for vcn33-1, vcn33-2, vmc
++
++  vsys-ldo2-supply:
++    description:
++      Input supply for vaux18, vcn33-3, vefuse, vfp, vibr, vio28, vtp, vusb
++
++  vsys-ldo3-supply:
++    description: Input supply for vmch, vmch-eint-high/low
++
++patternProperties:
++  "^v(ant|aud|aux)18$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vbuck[0-9]$":
++    type: object
++    $ref: regulator.yaml#
++    properties:
++      regulator-allowed-modes:
++        description: |
++          Allowed Buck regulator operating modes. Valid values below.
++            0 - Normal mode with automatic power saving, reducing the switching
++                frequency when light load conditions are detected
++            1 - Forced Continuous Conduction mode (FCCM) for improved voltage
++                regulation accuracy with constant switching frequency but lower
++                regulator efficiency
++            2 - Forced Low Power mode for improved regulator efficiency, used
++                when no heavy load is expected, does not limit the maximum out
++                current but unless only a light load is applied, there will be
++                regulation accuracy and efficiency losses.
++            3 - Forced Ultra Low Power mode for ultra low load, this greatly
++                reduces the maximum output power, makes the regulator to be
++                efficient only for ultra light load, and greatly reduces the
++                quiescent current (Iq) of the buck.
++        maxItems: 4
++        items:
++          enum: [ 0, 1, 2, 3 ]
++    unevaluatedProperties: false
++
++  "^v(cn18io|cn33-[123]|efuse|fp|tp|ibr|io28|sram-digrf-aif|usb)$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vmc(h)?$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vmch-eint-(low|high)$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vrf(09|12|13|18|io18)-aif$":
++    $ref: "#/$defs/ldo-common"
++
++$defs:
++  ldo-common:
++    type: object
++    $ref: regulator.yaml#
++    unevaluatedProperties: false
++    properties:
++      regulator-allowed-modes:
++        description: |
++          Allowed LDO regulator operating modes. Valid values below.
++            0 - Normal mode with automatic power saving, reducing the switching
++                frequency when light load conditions are detected
++            2 - Forced Low Power mode for improved regulator efficiency, used
++                when no heavy load is expected, does not limit the maximum out
++                current but unless only a light load is applied, there will be
++                regulation accuracy and efficiency losses.
++        maxItems: 2
++        items:
++          enum: [ 0, 2 ]
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
 -- 
- i.
+2.56.1
 
