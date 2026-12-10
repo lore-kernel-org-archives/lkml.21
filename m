@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872693;
-	b=OCA5SyYgH9wTXx/igkX0t51gP20/1VhycAyL9WIaSXvuG5MtOAigKo5LXWQKrghuSFAh
-	 Qk/3B4lngSzL2ltqn9f1c7PmKsoyxjnDSEaKAZVD9NcC/2IoR99C1Zth/GwQUPI/LiGTZ
-	 X3DgJonA//AwPLiiVS5Nb1ELei1fJ3Hk8H5dKdyfxur7bRrJcOOIIW4FyL1+9brNDcBe2
-	 3d/mY8lHBvhVmE8zvC4Q8HpdbMwpNlCKgzGD4541uEjQDWRfm2y/2x7WeMt8EqKv9haN8
-	 lF8Q1glnkiiIAF9LdiYMkYuOQ3GP2MfNVwrFsHrwIkWP2rHHX2KYIXljsYukF5WSTyA==
+	t=1796872690;
+	b=zSGQSxLBddIYTF17L4brYr/R4+NSLgL1G6HgNzOMgxZuWgFn9+fhg9PMiiZPRUHSkS40
+	 Ffqh2hxzyh5jkC3fg7uqUM/ocUSZVwcdn5R1u18iJc0sq5wyCKAwF7+iygxlkmFmEyqb/
+	 KzXYOH3gRwrty3WMSoHz5uai8GJ7c60ButT5BzwpYUQL/hqWEJt67klhn3dQIQH7S3ZWk
+	 r6rxnK2zmUEw1fdrP9T/LBQ5ndnzc2GtiVvf6eIh7D8kY5tDPOV5VNZC8OyFKKaq0AZ69
+	 QnHXxgS5cztvvEg98BDrnOIWl1t4zmlFeOS69PbDWa47uf3UOwidOo0Th6s+hs9UZqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872690;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=C83P3o2UWO4v8NXDFjDMYzwy/CTx98cxg8tHaWlKrxU=;
-	b=GPUIHjaXcu3Zuunzhq7a3MEPbdGoB3UUluE4JJVuTlvqbOoJ4aBcVOi7xvRvvJC2/wsE
-	 6qduAaMCQ7FSYDg1cXRiDHLicY9tDE3pYwg9BQUq5auPYKcJwZGZw4YhajQaqi34bCq2b
-	 tv4d980jcJXGRKDhafSTlrKsR4OhD/tLHmNh4fywAgVoPQrisbSLPzJupPmmKZbFz5ndv
-	 PHQZNpbGi4qBKbEaBqgN+upKGsXK6gVYhog9R8CEnwQIIk+ItZUwWGtfDjgMtw/oOyVyK
-	 cmYSHmkJbIifORib0TuqOkc92pYBhIsp/ZrUtcvFJNafiBYTKqY9cdktCdGJ0VnTnAg==
+	bh=YqVjsZSVZqTRyLPhOhFHvlSGqMxVQESebOIiCsPhHxI=;
+	b=awW96JYOTGYBdvlKARC7owd6c1UY6OZRrNgv6/ajts7WcdYGvx+q00Z57ZdFv4hehyTm
+	 IghFJKucfvB13SItKHGyUQIEDb0yCLj/m/2WOJDkIyUTB0p/yR3c7tFG+tj+ya/TPEc3l
+	 X3xaD4jV1SWkhwAuv3Wm48rnHUuNlaJbmXmcRmreQDh3lEIfMjwezjQIITo4jeiie9y3s
+	 vAoh93zNFuRk/MSLNI/DYkmwGIWWjJ+3FAk3PwQ+G6/Pg4RhLe8fNyq6Zzuf7ZRKSylgN
+	 ovBRNSOPR/I94STkPuMkBvVgNHVJ6WBE1WXut2TVVNRl2e/wxeRE1EuqOC/0QlcHThg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OVQfgskw;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CmFhlSK2;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E78606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E78606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B2E606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B2E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OVQfgskw
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso1390146a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:18:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CmFhlSK2
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so23663105ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:18:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796872692; x=1797477492; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796872689; x=1797477489; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C83P3o2UWO4v8NXDFjDMYzwy/CTx98cxg8tHaWlKrxU=;
-        b=OVQfgskwcTDbg03vEST0dgP0P1Bu+OPELX2z5yDvWT1HJ4aSD2PnGf89KZoNHNnHBg
-         ZEJT9zyDNy4d1q96PM1zjxBMcxh10UirP1G05wYBkNmmpYxdhAOWmp1iUMGW0EVQFc/d
-         SSM3OerkcBpiZBCLL3AETNYebNt26Rp4LBZeyKm9mnWJbLVefcKOKAxVGpfqVISM4hj1
-         KPMIw7UoOhmyzHXOGTS2aUVn2SuiZ34OHmINCMSH29TggeWekJi9l2IXkN0iAKWSU9SE
-         HcUiCm3p8qsqu8tgpxX8OszD+6fprEVF9Y+1vLaKLJr6xqEdqQkxUrun5A3pxR0ImlQA
-         rNSw==
+        bh=YqVjsZSVZqTRyLPhOhFHvlSGqMxVQESebOIiCsPhHxI=;
+        b=CmFhlSK2SZFb3sZk15Gxvc3w8wtIIWVWKRTlClr5ZZ5CThWfuoZozGE92w0hcEM+Mv
+         FDGVq4iKnovUv16ZSTA6juqistaLccg5yHAg9GVx9hLSNvxkum3pNqN1EQ0URvHWU4bJ
+         FHaTwYzrv/kSjQriS0/rcw89vrZl5Yw3clLfwnXpEtLD9umG6xtNa+ItpmRgcUIKjoEo
+         Nlw8Qp2dePxfP50GdDK6ugnTvNMxW0v8twvqTalALRhRI/y/k8IDWmYNCZ6sqeDK03Jo
+         Wmyr4mGHXBw6xd7UuehjE+urWXPZMKLNeMLeD/y1I2S/fWXFGQwihqGpwWH8X2CoMYLv
+         9lFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796872692; x=1797477492;
+        d=1e100.net; s=20260707; t=1796872689; x=1797477489;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C83P3o2UWO4v8NXDFjDMYzwy/CTx98cxg8tHaWlKrxU=;
-        b=SZirhrKptqtMk/VE6frA9XomIcXpETT1Gq1doXUWv4H4iIcvVZicou/KG6XLL2vqDg
-         NFqxet3g9wfhX77TUI6wN/WtK7C2LG8GsNNHmgH8RhP0XLhi35HKK50X2brdD3T/zOVT
-         bQl2SWxUMSda/ff7ym4XR9Cw4Dv01p287k+2/hiUyL1L5U7ZB3RVoTwlPDM3HNRvS82c
-         daSbVIsUuiIJDITn1uZbluNBycJWWsBBmqPXAuQnVVC6JZ1+3QEZAs3thhk+LaNuEjA2
-         z96ihMwe0WU0B01fx0yP3y5UxLrX0pRAXPGr7TEPxNIuBO3SakFNzYy22VMdeQrzVbcn
-         HJFg==
-X-Forwarded-Encrypted: i=1; AL+hErHhFvrlM77cmsQ4j1xwms447qOJmbbHlu7VXwN58Bzsf0i3wZI5q1hChMyA/gKsbx/Vv0YNY1TYPImAOYs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1760D05JC1Cs3vkKlGKQpQNk5T2O1fB5SHXKVYvR+m7GZdMsX
-	asHtvJxYfyrPdW5cI8KWyMc95wlgq3TmTqR/JrPRz6TljxnLEHFFVvNj5lb4IGiV+VeY3X5l5+1
-	Ea7B/k/6Qd2VnIlyJRnYhvubQrQ==
-X-Received: from pjbpc16.prod.google.com ([2002:a17:90b:3b90:b0:3b8:484f:eafd])
+        bh=YqVjsZSVZqTRyLPhOhFHvlSGqMxVQESebOIiCsPhHxI=;
+        b=IfL8vV0Vz4rVy4vrABJ6sCvmu8HT0Rh0D62Yz8w7oOPvs/phIOEXmNFgECUDkz+lrE
+         BCiBz4DVp0U8CflLdbVhlc83zEOzTY7pRRbsrAasMUQRDAnarPKWNUJX11vnZIm7EmuB
+         5QmZ2fRE2jBaYxvmGCYYifh2oTT4YwhPyJgaB7okj/XYghi/nAfrv03Atef/XL5/gb4N
+         u2xmoDpll1zjv0jXG0a8mTftthb8EyeYblpAZjBuPDv/tSRhGaEORBSwKQp/YKwuxpeW
+         CG9+Qt0cKxYmDoIfLmjukgFn8LgjSPZOBiwSLFR/7JtzqfXRBoLS2duTKtxwEKJppXna
+         363w==
+X-Forwarded-Encrypted: i=1; AL+hErFHCzkd2fEh+e/YzCJ6F26jO7xNuFxuCNqQ/bNMCowvMb37y3yChwX9y5GhuuWIyjhxJDApOGFSvNIDGro=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0RcVPb7NDwQqvg6+SuHooI45MKHkuNt9btV+VrWL2x6xiMbos
+	aCjpgrFacIh6XRWYKisfA9jENeBr8rv4+hYrSWBJAyCPD2nPhk0DYsAiyXB66qdu+8vJFnv689y
+	cyhx0LKiSC50KgfSsKiHD04amiA==
+X-Received: from plfu5.prod.google.com ([2002:a17:902:e5c5:b0:2ed:54b5:6689])
  (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:4fd0:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3b86f39393dmr4674568a91.62.1796872691775;
- Wed, 09 Dec 2026 19:18:11 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:17:59 +0000
+ 2002:a17:902:fdab:b0:2f0:dbe8:bb7d with SMTP id d9443c01a7336-2f42c57d61amr51141635ad.53.1796872688841;
+ Wed, 09 Dec 2026 19:18:08 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:17:57 +0000
 In-Reply-To: <20261210031759.1376541-1-dylanbhatch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261210031759.1376541-1-dylanbhatch@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210031759.1376541-8-dylanbhatch@google.com>
-Subject: [PATCH 7/7] objtool/klp: Add test for non-local/local sympos collisions
+Message-ID: <20261210031759.1376541-6-dylanbhatch@google.com>
+Subject: [PATCH 5/7] objtool/klp: Add test for __bug_table entry checksums
 From: Dylan Hatch <dylanbhatch@google.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
 	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
@@ -91,502 +91,479 @@ Cc: xur@google.com, live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org, Dylan Hatch <dylanbhatch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a unit test verifying sympos calculation when STB_GLOBAL or STB_WEAK
-symbols collide in name with STB_LOCAL symbols across translation units.
+Add a unit test verifying that __bug_table metadata-only changes move the
+owning function's checksum and cause "objtool klp diff" to clone the
+function and its __bug_table entry, while leaving untouched functions and
+entries out.
 
-Covers three paths:
-
-  1. Linked vmlinux (default visibility), with section reordering so
-     address order disagrees with symbol table order for both data and
-     patched function symbols, testing both the non-local and local
-     halves of the collision, STB_WEAK, cross-type FUNC/OBJECT collisions
-     mirroring event_function, same-object EXPORT_SYMBOL_FOR_MODULES(),
-     and unique globals staying at sympos 0.
-  2. Linked vmlinux built with -fvisibility=hidden and linked with
-     -shared -Bsymbolic -z notext (modeling CONFIG_LTO_CLANG_THIN and
-     shared/symbolic vmlinux links where hidden globals and weaks are
-     demoted to STB_LOCAL in vmlinux), verifying .klp.symid disambiguates
-     localized non-locals and unique localized globals stay at sympos 0.
-  3. Loadable module path (symbol table order), testing both non-local
-     and local halves, patched global functions in .init.klp_funcs,
-     same-object vs cross-module exports, and SHN_UNDEF and .init.*
-     symbols not being counted as duplicates.
+Covers seven scenarios in a freestanding generic fixture:
+- Flags-only change (WARN_ON_ONCE -> WARN_ON) with ANNOTATE_DATA_SPECIAL
+  and byte-identical .text instructions.
+- Format-string-only change in .rodata.str1.1 (HAVE_ARCH_BUG_FORMAT /
+  CONFIG_DEBUG_BUGVERBOSE_DETAILED).
+- Non-verbose 8-byte layout (!CONFIG_DEBUG_BUGVERBOSE).
+- sh_entsize-framed __bug_table without ANNOTATE_DATA_SPECIAL.
+- 64-bit absolute pointer layout (!CONFIG_GENERIC_BUG_RELATIVE_POINTERS).
+- Out-of-order ANNOTATE_DATA_SPECIAL records with a leading sparse
+  un-relocated .discard.annotate_data entry (r_offset != reloc_idx * 8).
+- Position independence when spacer() shifts .text, __bug_table, and
+  .rodata.str offsets ahead of other() (-fno-function-sections).
 
 Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
 ---
- .../generic/fixtures/sympos_global_local.c    | 114 ++++++
- .../tests/generic/test-sympos-global-local.sh | 341 ++++++++++++++++++
- 2 files changed, 455 insertions(+)
- create mode 100644 tools/objtool/tests/generic/fixtures/sympos_global_local.c
- create mode 100755 tools/objtool/tests/generic/test-sympos-global-local.sh
+ .../generic/fixtures/checksum_bug_table.c     | 193 ++++++++++++++
+ .../tests/generic/test-checksum-bug-table.sh  | 242 ++++++++++++++++++
+ 2 files changed, 435 insertions(+)
+ create mode 100644 tools/objtool/tests/generic/fixtures/checksum_bug_table.c
+ create mode 100755 tools/objtool/tests/generic/test-checksum-bug-table.sh
 
-diff --git a/tools/objtool/tests/generic/fixtures/sympos_global_local.c b/tools/objtool/tests/generic/fixtures/sympos_global_local.c
+diff --git a/tools/objtool/tests/generic/fixtures/checksum_bug_table.c b/tools/objtool/tests/generic/fixtures/checksum_bug_table.c
 new file mode 100644
-index 0000000000000..db8c0b107c8a3
+index 0000000000000..95ff01b1e814b
 --- /dev/null
-+++ b/tools/objtool/tests/generic/fixtures/sympos_global_local.c
-@@ -0,0 +1,114 @@
++++ b/tools/objtool/tests/generic/fixtures/checksum_bug_table.c
+@@ -0,0 +1,193 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Two translation units where non-local (STB_GLOBAL / STB_WEAK) symbols share
-+ * names with STB_LOCAL symbols in the other TU.
++ * __bug_table entries whose metadata changes without modifying the owning
++ * function's .text instructions.
 + *
-+ *   - TU_LOCAL defines the STB_LOCAL counterparts: data symbols placed in
-+ *     SEC_LOCAL / SEC_LOCAL_LO, a static function event_fn (mirroring
-+ *     kernel/events/core.c's static event_function() colliding with
-+ *     trace_export.c's global event_function object), and a static function
-+ *     dup_target colliding with the patched global function of the same name.
++ * When a patch changes WARN_ON_ONCE() to WARN_ON(), or updates a bug_entry
++ * format string or condition string carried in struct bug_entry, the trap
++ * instruction in .text stays byte-identical and only the __bug_table entry
++ * changes.
 + *
-+ *   - TU_GLOBAL defines the STB_GLOBAL and STB_WEAK symbols (placed in
-+ *     SEC_GLOBAL / SEC_GLOBAL_HI) and the patched global function dup_target()
-+ *     that references them.  When TEST_MODULE_EXTRA is set, TU_LOCAL also
-+ *     defines a local variable whose name appears as SHN_UNDEF in TU_GLOBAL
-+ *     (local_vs_undef), a local sharing a name with another module's export
-+ *     (ext_export), and an .init.data local sharing a name with a non-init
-+ *     global (global_vs_init).
++ * Layout selectors (applied to both original and patched builds):
 + *
-+ * SEC_GLOBAL and SEC_LOCAL place globals in ".data.aaa" and locals in
-+ * ".data.zzz" (reversed for dup_second) so link_vmlinux()'s
-+ * SORT_BY_NAME(.data.*) reverses address order relative to symbol table order
-+ * in the vmlinux segments.
++ *   (default)       16-byte verbose layout with format + file + line + flags
++ *                   and ANNOTATE_DATA_SPECIAL
++ *   BUG_NONVERBOSE  8-byte !CONFIG_DEBUG_BUGVERBOSE layout (flags + pad only)
++ *   BUG_ENTSIZE     12-byte sh_entsize-framed __bug_table without
++ *                   ANNOTATE_DATA_SPECIAL
++ *   BUG_ABS64       24-byte !CONFIG_GENERIC_BUG_RELATIVE_POINTERS 64-bit
++ *                   absolute pointer layout (.quad bug_addr, file)
++ *   BUG_UNSORTED    out-of-order ANNOTATE_DATA_SPECIAL annotations plus a
++ *                   leading sparse un-relocated .discard.annotate_data entry
++ *
++ * Patched-only variants (gated on PATCHED):
++ *
++ *   BUG_FLAGS       changes only the entry's flags field (WARN_ON_ONCE -> WARN_ON)
++ *   BUG_FORMAT      changes only the format string referenced by the entry
++ *   BUG_SHIFT       adds an entry, string, and alignment in spacer() to shift
++ *                   .text, __bug_table, and .rodata.str offsets ahead of other()
 + */
 +
-+#ifdef MODNAME
 +static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) =
-+	"\0name=" MODNAME;
-+#endif
++	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
 +
-+#ifdef TU_LOCAL
-+
-+#define SEC_LOCAL	".data.zzz"
-+#define SEC_LOCAL_LO	".data.aaa"
-+
-+/* volatile keeps reads and STT_OBJECT symbols from being constant-folded */
-+static volatile int dup_global __attribute__((section(SEC_LOCAL))) = 1;
-+static volatile int dup_second __attribute__((section(SEC_LOCAL_LO))) = 2;
-+static volatile int dup_weak __attribute__((section(SEC_LOCAL))) = 3;
-+static volatile int dup_export __attribute__((section(SEC_LOCAL))) = 4;
-+
-+#ifdef TEST_MODULE_EXTRA
-+static volatile int ext_export = 5;
-+static volatile int local_vs_undef = 7;
-+static volatile int global_vs_init
-+	__attribute__((section(".init.data"), used)) = 9;
-+#endif
-+
-+static __attribute__((noinline)) int event_fn(int x)
-+{
-+	return x + dup_global + dup_second + dup_weak + dup_export;
-+}
-+
-+static __attribute__((noinline)) int dup_target(int x)
-+{
-+	return event_fn(x) + 1;
-+}
-+
-+int local_tu_entry(int x)
-+{
-+#if defined(PATCHED) && defined(PATCH_LOCAL_TU)
-+	int r = dup_target(x) + dup_global + dup_second +
-+		dup_weak + dup_export;
-+#ifdef TEST_MODULE_EXTRA
-+	r += ext_export + local_vs_undef;
-+#endif
-+	return r + 1;
-+#elif defined(TEST_MODULE_EXTRA)
-+	return dup_target(x) + ext_export + local_vs_undef;
++#if defined(PATCHED) && defined(BUG_FLAGS)
++#define TARGET_FLAGS "0x0901"
 +#else
-+	return dup_target(x);
-+#endif
-+}
-+
-+#else /* TU_GLOBAL */
-+
-+#define SEC_GLOBAL	".data.aaa"
-+#define SEC_GLOBAL_HI	".data.zzz"
-+
-+/* volatile keeps reads and STT_OBJECT symbols from being constant-folded */
-+volatile int dup_global __attribute__((section(SEC_GLOBAL))) = 10;
-+volatile int dup_second __attribute__((section(SEC_GLOBAL_HI))) = 20;
-+volatile int dup_weak __attribute__((weak, section(SEC_GLOBAL))) = 30;
-+volatile int dup_export __attribute__((section(SEC_GLOBAL))) = 40;
-+volatile int event_fn __attribute__((section(SEC_GLOBAL))) = 50;
-+volatile int unique_global = 60;
-+
-+#ifdef TEST_MODULE_EXTRA
-+extern volatile int local_vs_undef;
-+extern volatile int ext_export;
-+volatile int global_vs_init = 70;
-+
-+int ref_undef_sym(void)
-+{
-+	return local_vs_undef;
-+}
++#define TARGET_FLAGS "0x0903"
 +#endif
 +
-+int dup_target(int x)
-+{
-+	int r = dup_global + dup_second + dup_weak +
-+		dup_export + event_fn + unique_global;
-+#ifdef TEST_MODULE_EXTRA
-+	r += ext_export + global_vs_init;
-+#endif
-+#ifdef PATCHED
-+	return r + x + 1;
++#if defined(PATCHED) && defined(BUG_FORMAT)
++#define TARGET_FMT "updated warning format string"
 +#else
-+	return r + x;
++#define TARGET_FMT "old warning format"
 +#endif
-+}
 +
++#if defined(BUG_NONVERBOSE)
++#define ENTRY_ASM(flags)						\
++	"1:	nop\n\t"						\
++	".pushsection __bug_table, \"aw\"\n\t"				\
++	".balign 4\n\t"							\
++	"2:\n\t"							\
++	".pushsection .discard.annotate_data, \"M\", @progbits, 8\n\t"	\
++	".long 2b - ., 1\n\t"						\
++	".popsection\n\t"						\
++	".long 1b - .\n\t"						\
++	".short " flags "\n\t"						\
++	".short 0\n\t"							\
++	".popsection\n\t"
++
++#define SPACER_ASM	ENTRY_ASM("0x0903")
++#define TARGET_ASM	ENTRY_ASM(TARGET_FLAGS)
++#define OTHER_ASM	ENTRY_ASM("0x0903")
++#elif defined(BUG_ENTSIZE)
++#define ENTRY_ASM(file, line, flags)					\
++	"1:	nop\n\t"						\
++	".pushsection .rodata.str1.1, \"aMS\", @progbits, 1\n\t"	\
++	"3:	.asciz \"" file "\"\n\t"				\
++	".popsection\n\t"						\
++	".pushsection __bug_table, \"aM\", @progbits, 12\n\t"		\
++	".balign 4\n\t"							\
++	".long 1b - .\n\t"						\
++	".long 3b - .\n\t"						\
++	".short " line "\n\t"						\
++	".short " flags "\n\t"						\
++	".popsection\n\t"
++
++#define SPACER_ASM	ENTRY_ASM("spacer_file_padding.c", "10", "0x0903")
++#define TARGET_ASM	ENTRY_ASM("test_bug.c", "42", TARGET_FLAGS)
++#define OTHER_ASM	ENTRY_ASM("test_bug.c", "99", "0x0903")
++#elif defined(BUG_ABS64)
++#define ENTRY_ASM(file, line, flags)					\
++	"1:	nop\n\t"						\
++	".pushsection .rodata.str1.1, \"aMS\", @progbits, 1\n\t"	\
++	"3:	.asciz \"" file "\"\n\t"				\
++	".popsection\n\t"						\
++	".pushsection __bug_table, \"aw\"\n\t"				\
++	".balign 8\n\t"							\
++	"2:\n\t"							\
++	".pushsection .discard.annotate_data, \"M\", @progbits, 8\n\t"	\
++	".long 2b - ., 1\n\t"						\
++	".popsection\n\t"						\
++	".quad 1b\n\t"							\
++	".quad 3b\n\t"							\
++	".short " line "\n\t"						\
++	".short " flags "\n\t"						\
++	".long 0\n\t"							\
++	".popsection\n\t"
++
++#define SPACER_ASM	ENTRY_ASM("spacer_file_padding.c", "10", "0x0903")
++#define TARGET_ASM	ENTRY_ASM("test_bug.c", "42", TARGET_FLAGS)
++#define OTHER_ASM	ENTRY_ASM("test_bug.c", "99", "0x0903")
++#else
++#define ENTRY_ASM(fmt, file, line, flags)				\
++	"1:	nop\n\t"						\
++	".pushsection .rodata.str1.1, \"aMS\", @progbits, 1\n\t"	\
++	"3:	.asciz \"" fmt "\"\n\t"					\
++	"4:	.asciz \"" file "\"\n\t"				\
++	".popsection\n\t"						\
++	".pushsection __bug_table, \"aw\"\n\t"				\
++	".balign 4\n\t"							\
++	"2:\n\t"							\
++	".pushsection .discard.annotate_data, \"M\", @progbits, 8\n\t"	\
++	".long 2b - ., 1\n\t"						\
++	".popsection\n\t"						\
++	".long 1b - .\n\t"						\
++	".long 3b - .\n\t"						\
++	".long 4b - .\n\t"						\
++	".short " line "\n\t"						\
++	".short " flags "\n\t"						\
++	".popsection\n\t"
++
++#define SPACER_ASM \
++	ENTRY_ASM("spacer format padding string", "spacer_file_padding.c", "10", "0x0903")
++#define TARGET_ASM \
++	ENTRY_ASM(TARGET_FMT, "test_bug.c", "42", TARGET_FLAGS)
++#define OTHER_ASM \
++	ENTRY_ASM("other warning format", "test_bug.c", "99", "0x0903")
 +#endif
-diff --git a/tools/objtool/tests/generic/test-sympos-global-local.sh b/tools/objtool/tests/generic/test-sympos-global-local.sh
++
++#if defined(PATCHED) && defined(BUG_SHIFT)
++#define SHIFT_ALIGN	__attribute__((aligned(64)))
++__attribute__((noinline)) SHIFT_ALIGN int spacer(int x)
++{
++	asm volatile(SPACER_ASM);
++	return x + 17;
++}
++#else
++#define SHIFT_ALIGN
++__attribute__((noinline)) int spacer(int x)
++{
++	return x + 1;
++}
++#endif
++
++#ifdef BUG_UNSORTED
++__attribute__((noinline)) int target(int x)
++{
++	/*
++	 * Emit an un-owned dummy __bug_table entry (20:, no bug_addr reloc)
++	 * followed by target()'s real entry carrying TARGET_FLAGS (21:), with
++	 * .discard.annotate_data emitting a leading un-relocated 8-byte record
++	 * (type 99, so r_offset != reloc_idx * 8) then 21b before 20b.  If
++	 * either r_offset-based type lookup or offset sorting breaks, 21: is
++	 * dropped and absorbed into un-owned 20:, leaving target()'s checksum
++	 * unchanged.
++	 */
++	asm volatile("11:	nop\n\t"
++		     ".pushsection .rodata.str1.1, \"aMS\", @progbits, 1\n\t"
++		     "31:	.asciz \"second entry\"\n\t"
++		     "32:	.asciz \"test_bug.c\"\n\t"
++		     ".popsection\n\t"
++		     ".pushsection __bug_table, \"aw\"\n\t"
++		     ".balign 4\n\t"
++		     "20:\n\t"
++		     ".long 0, 0, 0\n\t"
++		     ".short 0, 0\n\t"
++		     "21:\n\t"
++		     ".long 11b - .\n\t"
++		     ".long 31b - .\n\t"
++		     ".long 32b - .\n\t"
++		     ".short 43\n\t"
++		     ".short " TARGET_FLAGS "\n\t"
++		     ".popsection\n\t"
++		     ".pushsection .discard.annotate_data, \"M\", @progbits, 8\n\t"
++		     ".long 0, 99\n\t"
++		     ".long 21b - ., 1\n\t"
++		     ".long 20b - ., 1\n\t"
++		     ".popsection\n\t");
++	return x + 2;
++}
++#else
++__attribute__((noinline)) SHIFT_ALIGN int target(int x)
++{
++	asm volatile(TARGET_ASM);
++	return x + 2;
++}
++#endif
++
++__attribute__((noinline)) SHIFT_ALIGN int other(int x)
++{
++	asm volatile(OTHER_ASM);
++	return x + 3;
++}
+diff --git a/tools/objtool/tests/generic/test-checksum-bug-table.sh b/tools/objtool/tests/generic/test-checksum-bug-table.sh
 new file mode 100755
-index 0000000000000..fa259d7b4482f
+index 0000000000000..4f0a46aa0be25
 --- /dev/null
-+++ b/tools/objtool/tests/generic/test-sympos-global-local.sh
-@@ -0,0 +1,341 @@
++++ b/tools/objtool/tests/generic/test-checksum-bug-table.sh
+@@ -0,0 +1,242 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# Livepatch looks up symbols in kallsyms (and module_kallsyms) by name alone,
-+# regardless of ELF binding or type.  When an STB_GLOBAL or STB_WEAK symbol
-+# shares a name with an STB_LOCAL symbol in another translation unit (for
-+# example, trace_export.c's global event_function object colliding with
-+# kernel/events/core.c's static event_function() function), emitting sympos 0
-+# causes klp_find_object_symbol() to fail at patch load time with
-+# "unresolvable ambiguity".
++# __bug_table entry metadata counts towards the owning function's checksum.
++# Guards "objtool/klp: Checksum __bug_table entries".
 +#
-+# Nothing fails at build time when sympos is 0, so cover:
-+#   1. Linked vmlinux (default visibility, section reordering makes address
-+#      order disagree with symbol table order, both non-local and local halves).
-+#   2. Linked vmlinux with -fvisibility=hidden (standing in for
-+#      CONFIG_LTO_CLANG_THIN and arm64 -shared -Bsymbolic, where the linker
-+#      demotes hidden globals/weaks to STB_LOCAL in vmlinux so .klp.symid is
-+#      required for colliding non-locals and unique globals must not fail).
-+#   3. Module path (symbol table order, both non-local and local halves,
-+#      SHN_UNDEF and .init.* symbols not counted as duplicates, and
-+#      cross-module exports).
++# A patch that changes WARN_ON_ONCE() to WARN_ON() or updates a bug_entry
++# format string leaves the function's .text instructions byte-identical and
++# modifies only __bug_table.  Without hashing __bug_table entries into their
++# owning instruction's function checksum, klp diff treats the function as
++# unchanged and silently drops it from the livepatch module.
++#
++# Conversely, shifting a function's .text offset, its __bug_table entry offset,
++# or its .rodata.str string offset due to edits in another function must not
++# change an untouched function's checksum, or unchanged functions are dragged
++# into the patch unnecessarily.
 +
 +. "$(dirname "$0")/../lib.sh"
 +
-+# Read the 64-bit little-endian sympos field of a klp_func_ext entry in
-+# .init.klp_funcs, located via the relocation for its new_func pointer (at
-+# offset 8, immediately preceding the 8-byte sympos field at offset 16).
-+klp_func_sympos()
++assert_sec_bytes_equal()
 +{
-+	local sym="$1" off
++	local sec="$1"
 +
-+	off="$(section_relocs .init.klp_funcs |
-+	       awk -v s="$sym" '$5 == s { print $1; exit }')"
-+	[ -n "$off" ] || return 1
-+
-+	$OBJCOPY -O binary --only-section=.init.klp_funcs \
-+		"$workdir/out.o" "$workdir/klp_funcs.bin" 2>/dev/null || return 1
-+
-+	dd if="$workdir/klp_funcs.bin" bs=1 skip=$((16#$off + 8)) count=8 \
-+		status=none | od -An -tu8 | tr -d ' \n'
++	assert_input_section "$sec"
++	$OBJCOPY -O binary --only-section="$sec" \
++		"$workdir/$orig_obj" "$workdir/orig.bin" ||
++		fail "objcopy failed on $orig_obj ($sec)"
++	$OBJCOPY -O binary --only-section="$sec" \
++		"$workdir/$patched_obj" "$workdir/patched.bin" ||
++		fail "objcopy failed on $patched_obj ($sec)"
++	cmp -s "$workdir/orig.bin" "$workdir/patched.bin" ||
++		fail "premise failed: '$sec' bytes changed unexpectedly"
 +}
 +
-+# Match the name against $NF rather than $8: readelf may print an extra
-+# visibility annotation token (e.g. "[VARIANT_PCS]" on arm64) before the name.
-+has_in_sym() # $1 object, $2 bind, $3 type, $4 name
-+{
-+	in_symbols "$1" |
-+		awk -v b="$2" -v t="$3" -v n="$4" \
-+			'$5 == b && $4 == t && $NF == n' | grep -q .
-+}
-+
-+vmlinux_sym_addr() # $1 bind, $2 name
-+{
-+	in_symbols vmlinux |
-+		awk -v b="$1" -v n="$2" '$5 == b && $NF == n { print $2; exit }'
-+}
-+
-+# Assert that in vmlinux, <lo_bind>'s copy of <sym> was placed at a strictly
-+# lower address than <hi_bind>'s copy.
-+require_addr_lt() # $1 lo_bind, $2 hi_bind, $3 sym
-+{
-+	local lo hi
-+
-+	lo="$(vmlinux_sym_addr "$1" "$3")"
-+	hi="$(vmlinux_sym_addr "$2" "$3")"
-+	[ -n "$lo" ] && [ -n "$hi" ] || fail "missing $3 in vmlinux"
-+	[ "$lo" \< "$hi" ] ||
-+		probe_skip "linker did not place $1 $3 below $2 $3"
-+}
-+
-+# Link vmlinux with -shared -Bsymbolic -z notext (matching arm64's
-+# LDFLAGS_vmlinux and forcing both ld.bfd and ld.lld to demote STV_HIDDEN
-+# globals/weaks to STB_LOCAL).
-+link_hidden_vmlinux()
-+{
-+	local out="$1" lds="$workdir/sort.lds"; shift
-+
-+	echo 'SECTIONS { .data : { *(SORT_BY_NAME(.data.*)) } }' > "$lds"
-+
-+	$LD -shared -Bsymbolic -z notext -T "$lds" -o "$out" "$@" 2>/dev/null ||
-+		$CC -shared -nostdlib -Wl,-Bsymbolic -Wl,-z,notext \
-+			-Wl,-T,"$lds" -o "$out" "$@" 2>/dev/null ||
-+		$CC -shared -nostdlib -fuse-ld=lld -Wl,-Bsymbolic \
-+			-Wl,-z,notext -Wl,-T,"$lds" -o "$out" "$@" 2>/dev/null
-+}
-+
-+# --- Segment 1: linked vmlinux (default visibility, address order) ---
-+
++# 1) Flags-only change with ANNOTATE_DATA_SPECIAL (WARN_ON_ONCE -> WARN_ON).
 +setup
-+# EXPORT_SYMBOL_FOR_MODULES ("module:...") is load-bearing: a plain vmlinux
-+# EXPORT_SYMBOL uses a normal relocation and never enters clone_reloc_klp().
-+add_exports_ns vmlinux module:kvm dup_export
-+
-+build_one sympos_global_local.c local.o \
-+	-DTU_LOCAL -DMODNAME='"vmlinux"'
-+build_one sympos_global_local.c orig_global.o
-+build_one sympos_global_local.c patched_global.o -DPATCHED
-+
-+# Pass orig_global.o before local.o so global .text.dup_target links at a lower
-+# address (sympos 1) than local .text.dup_target (sympos 2), disagreeing with
-+# ELF symbol table order where STB_LOCAL always precedes STB_GLOBAL.
-+make_vmlinux_pair "$workdir/orig_global.o" "$workdir/local.o" \
-+	       -- "$workdir/patched_global.o" "$workdir/local.o"
-+
-+# Premises: both bindings exist in vmlinux.o and link_vmlinux() reordered them
-+# so address order disagrees with symbol table order (LOCAL < GLOBAL/WEAK).
-+has_in_sym vmlinux.o LOCAL  OBJECT dup_global || fail "no LOCAL dup_global in vmlinux.o"
-+has_in_sym vmlinux.o GLOBAL OBJECT dup_global || fail "no GLOBAL dup_global in vmlinux.o"
-+has_in_sym vmlinux.o LOCAL  OBJECT dup_second || fail "no LOCAL dup_second in vmlinux.o"
-+has_in_sym vmlinux.o GLOBAL OBJECT dup_second || fail "no GLOBAL dup_second in vmlinux.o"
-+has_in_sym vmlinux.o LOCAL  OBJECT dup_weak   || fail "no LOCAL dup_weak in vmlinux.o"
-+has_in_sym vmlinux.o WEAK   OBJECT dup_weak   || fail "no WEAK dup_weak in vmlinux.o"
-+has_in_sym vmlinux.o LOCAL  OBJECT dup_export || fail "no LOCAL dup_export in vmlinux.o"
-+has_in_sym vmlinux.o GLOBAL OBJECT dup_export || fail "no GLOBAL dup_export in vmlinux.o"
-+has_in_sym vmlinux.o LOCAL  FUNC   event_fn   || fail "no LOCAL FUNC event_fn in vmlinux.o"
-+has_in_sym vmlinux.o GLOBAL OBJECT event_fn   || fail "no GLOBAL OBJECT event_fn in vmlinux.o"
-+has_in_sym vmlinux.o LOCAL  FUNC   dup_target || fail "no LOCAL FUNC dup_target in vmlinux.o"
-+has_in_sym vmlinux.o GLOBAL FUNC   dup_target || fail "no GLOBAL FUNC dup_target in vmlinux.o"
-+
-+require_addr_lt GLOBAL LOCAL  dup_global
-+require_addr_lt LOCAL  GLOBAL dup_second
-+require_addr_lt WEAK   LOCAL  dup_weak
-+require_addr_lt GLOBAL LOCAL  dup_export
-+require_addr_lt GLOBAL LOCAL  dup_target
-+
-+ev_g="$(vmlinux_sym_addr GLOBAL event_fn)"
-+ev_l="$(vmlinux_sym_addr LOCAL  event_fn)"
-+[ -n "$ev_g" ] && [ -n "$ev_l" ] || fail "missing event_fn in vmlinux"
-+[ "$ev_g" != "$ev_l" ] || fail "event_fn GLOBAL and LOCAL share an address"
-+if [ "$ev_g" \< "$ev_l" ]; then
-+	expect_event_fn=1
-+else
-+	expect_event_fn=2
-+fi
-+
++build_pair checksum_bug_table.c -DBUG_FLAGS
++assert_input_section __bug_table
++assert_input_section .discard.annotate_data
++assert_sec_bytes_equal .text.target
 +run_diff
 +
-+# Address order gives 1 for dup_global/dup_weak/dup_export/dup_target (symtab
-+# order would give 2) and 2 for dup_second.  Unique global stays 0.
-+assert_klp_sympos dup_global 1
-+assert_klp_sympos dup_second 2
-+assert_klp_sympos dup_weak 1
-+assert_klp_sympos dup_export 1
-+assert_klp_sympos event_fn "$expect_event_fn"
-+assert_klp_sympos unique_global 0
-+
-+# Assert the opposite positions were not emitted either.
-+for pair in "dup_global,2" "dup_second,1" "dup_weak,2" "dup_export,2"; do
-+	out_symbols | grep -qE "\.klp\.sym\.[^.]+\.$pair([[:space:]]|\$)" &&
-+		fail "vmlinux: wrong sympos emitted ($pair)"
-+done
-+
-+for s in dup_global dup_second dup_weak dup_export event_fn; do
-+	out_symbols | grep -qE "\.klp\.sym\.[^.]+\.$s,0([[:space:]]|\$)" &&
-+		fail "vmlinux: sympos 0 emitted for duplicated non-local '$s'"
-+done
-+
-+got_sympos="$(klp_func_sympos dup_target)" ||
-+	fail "vmlinux: could not read sympos for dup_target in .init.klp_funcs"
-+[ "$got_sympos" = 1 ] ||
-+	fail "vmlinux: expected dup_target klp_func sympos 1, got $got_sympos"
-+
-+# Also check the local half of the same vmlinux collision: local_tu_entry()
-+# references the STB_LOCAL copies, which must get the complementary positions
-+# via .klp.symid (2 for dup_global/dup_weak/dup_export, 1 for dup_second).
-+build_one sympos_global_local.c patched_local.o \
-+	-DTU_LOCAL -DPATCH_LOCAL_TU -DMODNAME='"vmlinux"' -DPATCHED
-+make_vmlinux_pair "$workdir/orig_global.o" "$workdir/local.o" \
-+	       -- "$workdir/orig_global.o" "$workdir/patched_local.o"
-+run_diff
-+
-+assert_klp_sympos dup_global 2
-+assert_klp_sympos dup_second 1
-+assert_klp_sympos dup_weak 2
-+assert_klp_sympos dup_export 2
-+
-+for pair in "dup_global,1" "dup_second,2" "dup_weak,1" "dup_export,1"; do
-+	out_symbols | grep -qE "\.klp\.sym\.[^.]+\.$pair([[:space:]]|\$)" &&
-+		fail "vmlinux (local side): wrong sympos emitted ($pair)"
-+done
-+
-+# --- Segment 2: linked vmlinux with -fvisibility=hidden ---
-+#
-+# Stands in for CONFIG_LTO_CLANG_THIN (Makefile sets -fvisibility=hidden) and
-+# arm64's -shared -Bsymbolic vmlinux link, where the linker demotes STV_HIDDEN
-+# STB_GLOBAL/STB_WEAK symbols to STB_LOCAL in vmlinux.  .klp.symid must
-+# disambiguate colliding non-locals even after localization, and unique
-+# localized globals must stay at sympos 0 without a binding-mismatch error.
-+
++assert_checksum_differs target
++assert_checksum_matches other
++assert_patched target
++assert_not_patched other
++assert_section __bug_table
++assert_reloc_sym __bug_table target
++assert_no_reloc_sym __bug_table other
 +cleanup
++
++# 2) Format-string-only change (HAVE_ARCH_BUG_FORMAT / BUGVERBOSE_DETAILED).
++# Both .text.target and raw __bug_table bytes stay identical; the string also
++# changes length so other()'s .rodata.str1.1 offset shifts without changing
++# other()'s checksum.
 +setup
-+add_exports_ns vmlinux module:kvm dup_export
-+
-+build_one sympos_global_local.c local.o \
-+	-DTU_LOCAL -DMODNAME='"vmlinux"' -fvisibility=hidden
-+build_one sympos_global_local.c orig_global.o -fvisibility=hidden
-+build_one sympos_global_local.c patched_global.o -fvisibility=hidden -DPATCHED
-+
-+partial_link "$workdir/vmlinux.o" \
-+	"$workdir/orig_global.o" "$workdir/local.o" ||
-+	probe_skip "partial link unavailable"
-+partial_link "$workdir/patched.o" \
-+	"$workdir/patched_global.o" "$workdir/local.o" ||
-+	probe_skip "partial link unavailable"
-+
-+"$OBJTOOL" --klp-symids --link "$workdir/vmlinux.o" ||
-+	fail "hidden vmlinux: objtool --klp-symids failed"
-+
-+link_hidden_vmlinux "$workdir/vmlinux" "$workdir/vmlinux.o" ||
-+	probe_skip "cannot link -shared -Bsymbolic vmlinux here"
-+
-+orig_obj=vmlinux.o
-+patched_obj=patched.o
-+
-+# Premise: every STV_HIDDEN non-local was actually demoted to STB_LOCAL in
-+# vmlinux, and two LOCAL copies of each colliding name exist.
-+for s in dup_global dup_second dup_weak dup_export unique_global; do
-+	in_symbols vmlinux |
-+		awk -v n="$s" '$5 != "LOCAL" && $NF == n' | grep -q . &&
-+		probe_skip "linker did not localize hidden symbol '$s' in vmlinux"
-+done
-+[ "$(count_input_symbols vmlinux dup_global)" = 2 ] ||
-+	fail "hidden vmlinux: expected 2 dup_global symbols in vmlinux"
-+
++build_pair checksum_bug_table.c -DBUG_FORMAT
++assert_input_section __bug_table
++assert_input_section .discard.annotate_data
++assert_input_section .rodata.str1.1
++assert_sec_bytes_equal .text.target
++assert_sec_bytes_equal __bug_table
 +run_diff
 +
-+assert_klp_sympos dup_global 1
-+assert_klp_sympos dup_second 2
-+assert_klp_sympos dup_weak 1
-+assert_klp_sympos dup_export 1
-+assert_klp_sympos unique_global 0
-+
-+for pair in "dup_global,0" "dup_global,2" "dup_second,0" "dup_second,1" \
-+	    "dup_weak,0" "dup_weak,2" "dup_export,0" "dup_export,2"; do
-+	out_symbols | grep -qE "\.klp\.sym\.[^.]+\.$pair([[:space:]]|\$)" &&
-+		fail "hidden vmlinux: wrong sympos emitted ($pair)"
-+done
-+
-+got_sympos="$(klp_func_sympos dup_target)" ||
-+	fail "hidden vmlinux: could not read sympos for dup_target in .init.klp_funcs"
-+[ "$got_sympos" = 1 ] ||
-+	fail "hidden vmlinux: expected dup_target klp_func sympos 1, got $got_sympos"
-+
-+# --- Segment 3: module (symbol table order: LOCAL precedes GLOBAL/WEAK) ---
-+
++assert_checksum_differs target
++assert_checksum_matches other
++assert_patched target
++assert_not_patched other
++assert_section __bug_table
++assert_reloc_sym __bug_table target
++assert_no_reloc_sym __bug_table other
 +cleanup
++
++# 3) Non-verbose layout (!CONFIG_DEBUG_BUGVERBOSE: bug_addr + flags + pad).
 +setup
-+add_exports klp_testmod dup_export
-+add_exports other_mod ext_export
-+
-+# make_vmlinux_pair() / Segment 2 left orig_obj=vmlinux.o; reset for module diff.
-+orig_obj=orig.o
-+patched_obj=patched.o
-+
-+build_one sympos_global_local.c orig_local.o \
-+	-DTU_LOCAL -DTEST_MODULE_EXTRA -DMODNAME='"klp_testmod"'
-+build_one sympos_global_local.c orig_global.o -DTEST_MODULE_EXTRA
-+build_one sympos_global_local.c patched_global.o -DTEST_MODULE_EXTRA -DPATCHED
-+
-+partial_link "$workdir/orig.o" "$workdir/orig_local.o" "$workdir/orig_global.o" ||
-+	probe_skip "partial link unavailable"
-+partial_link "$workdir/patched.o" "$workdir/orig_local.o" "$workdir/patched_global.o" ||
-+	probe_skip "partial link unavailable"
-+
-+has_in_sym orig.o LOCAL  OBJECT dup_global     || fail "module: no LOCAL dup_global"
-+has_in_sym orig.o GLOBAL OBJECT dup_global     || fail "module: no GLOBAL dup_global"
-+has_in_sym orig.o LOCAL  OBJECT dup_second     || fail "module: no LOCAL dup_second"
-+has_in_sym orig.o GLOBAL OBJECT dup_second     || fail "module: no GLOBAL dup_second"
-+has_in_sym orig.o LOCAL  OBJECT dup_weak       || fail "module: no LOCAL dup_weak"
-+has_in_sym orig.o WEAK   OBJECT dup_weak       || fail "module: no WEAK dup_weak"
-+has_in_sym orig.o LOCAL  OBJECT dup_export     || fail "module: no LOCAL dup_export"
-+has_in_sym orig.o GLOBAL OBJECT dup_export     || fail "module: no GLOBAL dup_export"
-+has_in_sym orig.o LOCAL  FUNC   event_fn       || fail "module: no LOCAL FUNC event_fn"
-+has_in_sym orig.o GLOBAL OBJECT event_fn       || fail "module: no GLOBAL OBJECT event_fn"
-+has_in_sym orig.o LOCAL  FUNC   dup_target     || fail "module: no LOCAL FUNC dup_target"
-+has_in_sym orig.o GLOBAL FUNC   dup_target     || fail "module: no GLOBAL FUNC dup_target"
-+has_in_sym orig.o LOCAL  OBJECT ext_export     || fail "module: no LOCAL ext_export"
-+in_symbols orig.o | awk '$7 == "UND" && $NF == "ext_export"' | grep -q . ||
-+	fail "module: no SHN_UNDEF ext_export"
-+has_in_sym orig.o LOCAL  OBJECT local_vs_undef || fail "module: no LOCAL local_vs_undef"
-+in_symbols orig.o | awk '$7 == "UND" && $NF == "local_vs_undef"' | grep -q . ||
-+	fail "module: no SHN_UNDEF local_vs_undef"
-+has_in_sym orig.o LOCAL  OBJECT global_vs_init || fail "module: no LOCAL .init.data global_vs_init"
-+has_in_sym orig.o GLOBAL OBJECT global_vs_init || fail "module: no GLOBAL global_vs_init"
-+has_input_section orig.o .init.data || fail "module: no .init.data section"
-+
++build_pair checksum_bug_table.c -DBUG_NONVERBOSE -DBUG_FLAGS
++assert_input_section __bug_table
++assert_input_section .discard.annotate_data
++assert_sec_bytes_equal .text.target
 +run_diff
 +
-+# ELF places all STB_LOCAL symbols before STB_GLOBAL/STB_WEAK, so every
-+# colliding non-local is at sympos 2 in the module symtab.  Cross-module
-+# ext_export belongs to other_mod (not klp_testmod), so it must stay at 0.
-+# global_vs_init only collides with an .init.data local dropped from
-+# core_kallsyms, so it must also stay at 0.
-+assert_klp_sympos dup_global 2
-+assert_klp_sympos dup_second 2
-+assert_klp_sympos dup_weak 2
-+assert_klp_sympos dup_export 2
-+assert_klp_sympos event_fn 2
-+assert_klp_sympos unique_global 0
-+assert_klp_sympos global_vs_init 0
-+assert_klp_sym ext_export other_mod
-+assert_klp_sympos ext_export 0
-+assert_no_klp_sym ext_export klp_testmod
++assert_checksum_differs target
++assert_checksum_matches other
++assert_patched target
++assert_not_patched other
++assert_section __bug_table
++assert_reloc_sym __bug_table target
++assert_no_reloc_sym __bug_table other
++cleanup
 +
-+for s in dup_global dup_second dup_weak dup_export event_fn; do
-+	out_symbols | grep -qE "\.klp\.sym\.[^.]+\.$s,[01]([[:space:]]|\$)" &&
-+		fail "module: wrong sympos (0 or 1) emitted for duplicated non-local '$s'"
-+done
-+
-+got_sympos="$(klp_func_sympos dup_target)" ||
-+	fail "module: could not read sympos for dup_target in .init.klp_funcs"
-+[ "$got_sympos" = 2 ] ||
-+	fail "module: expected dup_target klp_func sympos 2, got $got_sympos"
-+
-+# Also check the local half in the module: STB_LOCAL copies precede STB_GLOBAL
-+# and must get sympos 1, while local_vs_undef and local ext_export (whose only
-+# same-named peers in orig.o are SHN_UNDEF) must stay unique at sympos 0.
-+build_one sympos_global_local.c patched_local.o \
-+	-DTU_LOCAL -DPATCH_LOCAL_TU -DTEST_MODULE_EXTRA \
-+	-DMODNAME='"klp_testmod"' -DPATCHED
-+partial_link "$workdir/orig.o" "$workdir/orig_local.o" "$workdir/orig_global.o" ||
-+	probe_skip "partial link unavailable"
-+partial_link "$workdir/patched.o" "$workdir/patched_local.o" "$workdir/orig_global.o" ||
-+	probe_skip "partial link unavailable"
-+
++# 4) sh_entsize-framed __bug_table without ANNOTATE_DATA_SPECIAL.
++setup
++build_pair checksum_bug_table.c -DBUG_ENTSIZE -DBUG_FLAGS
++assert_input_section __bug_table
++has_input_section orig.o .discard.annotate_data &&
++	fail "premise failed: .discard.annotate_data present under -DBUG_ENTSIZE"
++has_input_section patched.o .discard.annotate_data &&
++	fail "premise failed: .discard.annotate_data present under -DBUG_ENTSIZE"
++in_sections orig.o | awk '$2 == "__bug_table" || $3 == "__bug_table" {
++	for (i = 1; i <= NF; i++) if ($i == "__bug_table") { print $(i+5); exit }
++}' | grep -qxE '0*c' ||
++	fail "premise failed: __bug_table sh_entsize is not 12 under -DBUG_ENTSIZE"
++assert_sec_bytes_equal .text.target
 +run_diff
 +
-+assert_klp_sympos dup_global 1
-+assert_klp_sympos dup_second 1
-+assert_klp_sympos dup_weak 1
-+assert_klp_sympos dup_export 1
-+assert_klp_sympos local_vs_undef 0
-+assert_klp_sym ext_export klp_testmod
-+assert_klp_sympos ext_export 0
++assert_checksum_differs target
++assert_checksum_matches other
++assert_patched target
++assert_not_patched other
++assert_section __bug_table
++assert_reloc_sym __bug_table target
++assert_no_reloc_sym __bug_table other
++cleanup
 +
-+for s in dup_global dup_second dup_weak dup_export; do
-+	out_symbols | grep -qE "\.klp\.sym\.[^.]+\.$s,[02]([[:space:]]|\$)" &&
-+		fail "module (local side): wrong sympos (0 or 2) emitted for '$s'"
-+done
++# 5) 64-bit absolute pointer layout (!CONFIG_GENERIC_BUG_RELATIVE_POINTERS).
++setup
++build_pair checksum_bug_table.c -DBUG_ABS64 -DBUG_FLAGS
++assert_input_section __bug_table
++assert_input_section .discard.annotate_data
++assert_sec_bytes_equal .text.target
++run_diff
 +
-+pass "sympos computed for global and weak symbols colliding with locals in vmlinux and modules"
++assert_checksum_differs target
++assert_checksum_matches other
++assert_patched target
++assert_not_patched other
++assert_section __bug_table
++assert_reloc_sym __bug_table target
++assert_no_reloc_sym __bug_table other
++cleanup
++
++# 6) Out-of-order ANNOTATE_DATA_SPECIAL entries with a leading sparse
++# un-relocated .discard.annotate_data record (r_offset != reloc_idx * 8).
++setup
++build_pair checksum_bug_table.c -DBUG_UNSORTED -DBUG_FLAGS
++assert_input_section __bug_table
++assert_input_section .discard.annotate_data
++ann_size_hex="$(in_sections orig.o | awk '{
++	for (i = 1; i <= NF; i++) if ($i == ".discard.annotate_data") { print $(i+4); exit }
++}')"
++ann_relocs="$(in_relocs orig.o |
++	awk '/rela\.discard\.annotate_data/,/^$/' |
++	grep -cE '^[0-9a-f]{8,}')"
++[ -n "$ann_size_hex" ] && [ "$((16#$ann_size_hex / 8))" -gt "$ann_relocs" ] ||
++	fail "premise failed: annotate_data not sparse (0x$ann_size_hex vs $ann_relocs)"
++assert_sec_bytes_equal .text.target
++run_checksum
++
++assert_checksum_differs target
++assert_checksum_matches other
++cleanup
++
++# 7) Position independence: shifting .text, __bug_table, and .rodata.str
++# offsets in spacer() must not perturb untouched functions' checksums.
++# -fno-function-sections puts spacer(), target(), and other() in one .text
++# section so growing spacer() shifts target() and other()'s .text offsets.
++setup
++build_pair checksum_bug_table.c -DBUG_SHIFT -fno-function-sections
++assert_input_section __bug_table
++
++sym_range()
++{
++	in_symbols "$1" | awk -v n="$2" '$NF == n { print $2, $3; exit }'
++}
++
++# Return "<bug_entry_r_offset> <fmt_str_offset>" for the __bug_table entry
++# whose bug_addr relocation falls inside symbol $2's [start, start+size) range.
++bug_entry_loc()
++{
++	local obj="$1" sym="$2" start size
++	read -r start size <<EOF
++$(sym_range "$obj" "$sym")
++EOF
++	[ -n "$start" ] && [ -n "$size" ] || return 1
++
++	in_relocs "$obj" | awk -v s="$((16#$start))" -v sz="$((size))" -v sym="$sym" '
++		function hex(x,    i, c, v) {
++			sub(/^0[xX]/, "", x)
++			v = 0
++			for (i = 1; i <= length(x); i++) {
++				c = index("0123456789abcdef", tolower(substr(x, i, 1))) - 1
++				if (c < 0)
++					return v
++				v = v * 16 + c
++			}
++			return v
++		}
++		/rela__bug_table/,/^$/ {
++			if ($1 !~ /^[0-9a-f]{8,}$/)
++				next
++			roff = hex($1)
++			add = ($(NF-1) == "+") ? hex($NF) : 0
++			if (found) {
++				if (roff == entry_off + 4) {
++					printf "%x %x\n", entry_off, hex($4) + add
++					exit
++				}
++				next
++			}
++			if ($5 == ".text" || $5 == sym) {
++				target = hex($4) + add
++				if (target >= s && target < s + sz) {
++					found = 1
++					entry_off = roff
++				}
++			}
++		}'
++}
++
++read -r orig_other_off _ <<EOF
++$(sym_range orig.o other)
++EOF
++read -r patched_other_off _ <<EOF
++$(sym_range patched.o other)
++EOF
++[ -n "$orig_other_off" ] && [ -n "$patched_other_off" ] ||
++	fail "missing symbol 'other' in orig.o or patched.o"
++[ "$orig_other_off" != "$patched_other_off" ] ||
++	fail "premise failed: other() did not move in .text ($orig_other_off)"
++
++read -r orig_bug_off orig_str_off <<EOF
++$(bug_entry_loc orig.o other)
++EOF
++read -r patched_bug_off patched_str_off <<EOF
++$(bug_entry_loc patched.o other)
++EOF
++[ -n "$orig_bug_off" ] && [ -n "$patched_bug_off" ] ||
++	fail "premise failed: could not locate other()'s __bug_table entry"
++[ "$orig_bug_off" != "$patched_bug_off" ] ||
++	fail "premise failed: other()'s __bug_table entry offset did not shift ($orig_bug_off)"
++[ "$orig_str_off" != "$patched_str_off" ] ||
++	fail "premise failed: other()'s .rodata.str1.1 offset did not shift ($orig_str_off)"
++
++run_diff
++assert_checksum_differs spacer
++assert_checksum_matches target
++assert_checksum_matches other
++assert_symbol spacer
++assert_no_symbol target
++assert_no_symbol other
++
++pass "__bug_table metadata changes move function checksums without position false positives"
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
