@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873102;
-	b=snmoelv3krid3Vq0+xX1x5I4bgTBYC/jSul917DFMl0TKHuf3ye125X7V++vJo0YPm0O
-	 qqGIoXkIgY2gMBTwHhuDoEVdiFvABYQuU8wbjmwxMW8NVjWyLP77C6L5HFbpojIKshQL8
-	 W9Fi3/1ktaKsjBE9gtcFoJIXbgi1gtGXgupjEM4CvNXTF9dG1Snwu4xLJ+1VzmVxki2MH
-	 9uzI8Fv1BFKWhBsBLmKsDZpUyuLxCePG0UzVCvRZ/X8VjQDVuI+khSxvfIR7YT0zW3qt3
-	 evu96+OIuqeQ2ZvTjKE1o9df3rEtQhASNxT5fxPNidmBrmWaxnraI1ZCf4fi19Oj7Cw==
+	t=1796873146;
+	b=tONP8LuWPTfRez7kJINC3+lKKRB9HR78p6OorerQjtf23i+TpuV81EFWSr9IdGQun5bN
+	 Miiyh5AYtpNPmqieBBkXzr2ZQbp0aVuvovRfAdYOMX4MnF9J/nGI61xx00qexhMO65GIX
+	 6pyWTkQ5ykqEKlPIDZG5jyGjAcohDWmPbtJTCtCFGA9h6cN1hTgzk9esr+kHYOGRwE8T5
+	 /ydK5macVHFec+cLemkcwcGORc+E1ODOqfqOur4fElJVk8y8l5E5idw0t2cSnSJtMuQz8
+	 aATGSaFm3mtmqt/C992kzRw971r34q2g8YXjecQyahhfuq4qDScdSoACkQVx4iojcew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=FGj2VgRB9JA+7rqRImjJNlHxDgkeJRrYgUpYHaLmi+A=;
-	b=ykGKIhinS6OudNWdQmsJeAfh+fDkBza6jujYKN2SPWPUbYGUg2Yod/fG/1hgmP4yJTnX
-	 nkcyT1KK3ja5f8jcgfE3aOWJKgJwIfbz7EXkdCl7ZBdaCpbRbaoGwSz2CuCiFaq8tyDx8
-	 Vy+uso0n4hRoUseChVnkseotJG39/7vZuvE3bdmPYQzifGPEiCAjx0PSh72wy5EHHmccI
-	 2T5jnw0iEKWdegd92aWkzS3pIlQNusa7pMA+Ryduhx2+eb+sLjYSV26JpCFrwMAldI9yU
-	 KL/dhn/DEU3so3j2bU7eHLgT4zF9VB9xTsRQsLVJH0+M0VcVCI+L8tfBiGUNsHytTIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873146;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IUgnaWeQetmu4i/8xB/mm+ymSpc//qD4VKYm/bppRw0=;
+	b=zH2bPmZfeNlyLru1MUPZ3mnT2JCaioM23pdmkievZmfHYotv1h4Gj90wTCVk0RMD0XF/
+	 hPdDZJJa59LAM1uEfVp3D5wR/EeKuecOME5/YyUxHoZO6wm5rRGocHAOpIutntkYCpscW
+	 VuaoSzlel0R8oQjV05hING0lCvatPRfaGXFSAEsOYo+MGJO8VzeVYFMFrv3JsB6lLJyO1
+	 dYrN1KXzyWFhwpjRp/qxkURkGNmVoO14aHMeOXNYQaf/Elk8J2wg3QQeUxWXGdqfSvRWt
+	 R/fdAVNg8YGGpKZpPXxWQ/oPeMGhpv/WKuYMgCNMAQBymQU0oVV3X2EK08GBpMEdjUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p3cOswss;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XZEhknWv;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F69B606A6BB
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:25:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F69B606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625EC606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 625EC606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p3cOswss
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-49e379ab077so1354463fac.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:25:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873101; x=1797477901; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FGj2VgRB9JA+7rqRImjJNlHxDgkeJRrYgUpYHaLmi+A=;
-        b=p3cOswssNCkqWEy63jmTCkNiE+sGI3j67mYsnehQBp5T4gCD8svSC25cXT8ZKRRy9G
-         q3usxyjEwGb5CUNFzaOCfMD4rP1/FJQXtJIqGUrtEfDagvpkvJ7Ssqm6Ss01qNImRgB6
-         RQAnQESiXGmIMjkopPhpOGtLQjdLkIr3hSE7gwRqqgcI5bQDnIYdFHBfHyiACXTnSdTP
-         a2hdt7Mah7MmwXCwudMcf4fSLJxeV6ijj/intHOmhcttwdeO0l/3U+JiMza3bqQNGFtP
-         hkAjRCuY2rIymdaHNflrktzzi56jR6665aV5HAS9LTky2Ni1AIPK4+9tKCbgyNrysI3r
-         hWgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873101; x=1797477901;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FGj2VgRB9JA+7rqRImjJNlHxDgkeJRrYgUpYHaLmi+A=;
-        b=LPdb+NasFGf7eM/UY2iqC+EE3KXgRamfHxpxoPSx14bkzLhOA88HnSf7VQqwAJBT8H
-         rC/Aq5NJAOYwjwsPzwDjDSQiSJW6sQNCx00zKqBMf1QKP2am5g0/bop4KXbbGf7ODyK3
-         GBzY9ZR6cGWFAftIHyFaQ6x/E0fiLX53vMTuvSVi1yZ9FQfI/ChVPwhX0zB/MZDWZqs9
-         9J2gYKxzt+ePPdJiN1y9dLoOhcPIGRmYI+xcWyW4Wmj8x4HG4Wl7SHCqPHu5cFZkf22C
-         ook+3GGDd5w7cX7GDVzwBe8GlMVFLL1HJPHIrqv3usoQbVxmQ2vTCIwsFSJ+XDkdpCTq
-         eK2A==
-X-Forwarded-Encrypted: i=1; AL+hErHiVyEGiWlBBVcB0bZ7WKX+0Zj4MsP0bM9Yxcbjv1QKlnhb2bIzGXwjupQu4U9Obgr+53vjF4WlK95gpl8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+i4IBWjVGqEuN2lvJeOy2XncVEr7CnxsT4SXSyT0vOY7O3sXw
-	m/dekRZh8MJZQ4Gj9MpjEeKcCnXvhSynYm411tRIz87uXn1SP7IJmfywuIhaMO7yqI3V5LzwW6E
-	RQKuLmlVj3E8HISaBXbqAmQ==
-X-Received: from oaclc20-n2.prod.google.com ([2002:a05:687c:3394:20b0:495:bb4d:1619])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6870:3233:b0:4ad:62ef:a6b9 with SMTP id 586e51a60fabf-4f50efe1fe0mr3295144fac.6.1796873101287;
- Wed, 09 Dec 2026 19:25:01 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:23 +0000
-In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XZEhknWv
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796873142; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=IUgnaWeQetmu4i/8xB/mm+ymSpc//qD4VKYm/bppRw0=;
+	b=XZEhknWv+7Q2F6X1dx2w0n+56jg+C+9uuD/5iLHFOWLI7mTF6y6bS+TGO4N/lQ6pVicMWUcNRoR2VxMSERuZX6gdWvJnr3dlBUEv6M2wKmLwIRlZSBvaT9UHO0kN2it203hImyY2JD/MYR04hI15aH9jH6VvwhB5zx0mHGXi5nM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=shijing.wuqi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGvFT65_1796873125;
+Received: from localhost.localdomain(mailfrom:shijing.wuqi@linux.alibaba.com fp:SMTPD_---0XGvFT65_1796873125 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 11:25:41 +0800
+From: Qi Wu <shijing.wuqi@linux.alibaba.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	linux-mm@kvack.org
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] mm/secretmem: avoid spurious SIGBUS on concurrent faults
+Date: Thu, 10 Dec 2026 11:25:22 +0800
+Message-ID: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,114 +61,165 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210032427.1373164-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-16-jthoughton@google.com>
-Subject: [RFC PATCH v5 15/18] arm64: Implement vmemmap_update_pmd using AF trick
-From: James Houghton <jthoughton@google.com>
-To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@arm.com>, 
-	Linu Cherian <linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
-	David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Nanyong Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, 
-	Frank van der Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>, 
-	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-This routine is to be used for updating in-use, leaf-level PMDs in the
-vmemmap without introducing a window where vmemmap accesses might fault.
+secretmem_fault() charges a folio against the user's RLIMIT_MEMLOCK
+allowance before adding it to the page cache.  The page cache only
+serialises the insertion itself, and filemap_invalidate_lock_shared() is
+a shared lock, so two faults on the same pgoff of the same inode can
+both find the offset empty and both try to charge.
 
-Implementing this on arm64 requires some care: use the same access flag
-trick that is used for vmemmap PTE updates. HAFT is not needed and the
-TLB flushing routine remains identical, as we are not overwriting a
-non-leaf PMD.
+When the remaining allowance covers one page but not two, the second
+fault fails at secretmem_account_folio() and returns VM_FAULT_SIGBUS
+while the first fault goes on to insert its folio.  Both faults only
+ever need a single page, so the second one is rejected spuriously; a
+retry afterwards succeeds, because the folio is in the cache by then
+and needs no further allowance.
 
-For systems that support BBML3, there is no need to use the AF
-trick.
+Add a per-inode mutex covering allocation, charging and insertion, and
+re-check the page cache under it.  A fault that waited for the lock
+then finds the winner's folio and reuses it instead of charging again.
+Faults that find a folio already cached never take the lock, so
+re-faulting an existing offset stays parallel.
 
-As with vmemmap_update_pte(), the TLBI loop defeats deferred TLB
-flushing in HVO and issues TLBIs per update. This has not been an issue
-in practice (and each vmemmap PMD is only split once); it can be further
-optimized later if needed.
+Accounting is unchanged: the allowance is still charged once per folio
+inserted and every error path still refunds.
 
-Signed-off-by: James Houghton <jthoughton@google.com>
+A reproducer maps one memfd_secret fd MAP_SHARED into several
+processes, leaves room for a single page of RLIMIT_MEMLOCK allowance
+and faults on the same offset simultaneously.  A control run faults
+distinct offsets, where no folio can be shared and a SIGBUS is a
+genuine over-limit failure.  64 children over 50 rounds for the shared
+case, 8 children over 5 rounds for the control:
+
+                              faults   SIGBUS  retry_ok  retry_fail
+  before, shared pgoff          3200      939       939           0
+  before, distinct pgoff          40       35         0          35
+  after,  shared pgoff          3200        0         0           0
+  after,  distinct pgoff          40       35         0          35
+
+All 939 SIGBUS in the "before, shared pgoff" row succeeded on retry,
+which shows the folio was available and no extra allowance was needed.
+All 35 in the control rows failed on retry, which is what an over-limit
+fault looks like.
+
+Disclosure: an AI coding assistant helped analyse the race, write the
+reproducer and draft this changelog.  The fix and all measurements were
+reviewed and run by the author.
+
+Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
+Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
 ---
- arch/arm64/include/asm/pgalloc.h | 58 ++++++++++++++++++++++++++++++--
- 1 file changed, 55 insertions(+), 3 deletions(-)
+This is an RFC because the mutex serialises first-time allocation across
+all offsets of an inode rather than only the same offset.  A per-offset
+wait would be finer but needs more machinery, so feedback on whether the
+coarser scope is acceptable would be welcome.
 
-diff --git a/arch/arm64/include/asm/pgalloc.h b/arch/arm64/include/asm/pgalloc.h
-index 421e07545cfd..54a68f7bdb53 100644
---- a/arch/arm64/include/asm/pgalloc.h
-+++ b/arch/arm64/include/asm/pgalloc.h
-@@ -125,9 +125,61 @@ pmd_populate(struct mm_struct *mm, pmd_t *pmdp, pgtable_t ptep)
- static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
- 				     pte_t *pgtable)
- {
--	/* BBLM3 is required. Its presence has been checked. */
--	pmd_populate_kernel(&init_mm, pmdp, pgtable);
--	return 0;
-+	const int max_attempts = 16;
-+	int attempts = 0;
-+	pmd_t old_pmd, new_pmd;
-+
-+	if (!system_supports_bbm_through_af())
-+		return -EOPNOTSUPP;
-+
-+	if (system_supports_bbml3()) {
-+		/*
-+		 * BBML3 allows block->table transitions if the PTEs underneath
-+		 * do not conflict with existing, potentially cached
-+		 * translations.
-+		 */
-+		pmd_populate_kernel(&init_mm, pmdp, pgtable);
-+		return 0;
-+	}
-+
-+	new_pmd = __pmd(__phys_to_pmd_val(__pa(pgtable)) |
-+			PMD_TYPE_TABLE | PMD_TABLE_AF | PMD_TABLE_UXN);
-+
-+	old_pmd = pmdp_get(pmdp);
-+
-+	do {
-+		if (WARN_ON_ONCE(!pmd_valid(old_pmd)))
-+			return -EINVAL;
-+
-+		if (WARN_ON_ONCE(!pmd_leaf(old_pmd)))
-+			return -EINVAL;
-+
-+		/* We should never get a contiguous PMD here. */
-+		if (WARN_ON_ONCE(pmd_cont(old_pmd)))
-+			return -EINVAL;
-+
-+		if (pmd_young(old_pmd)) {
-+			/* __ptep_clear_young() returns the overwritten PTE */
-+			old_pmd = pte_pmd(pte_mkold(__ptep_clear_young((pte_t *)pmdp)));
-+
-+			/*
-+			 * A non-contiguous block entry is cached as a single
-+			 * TLB entry, and invalidating any address it maps
-+			 * removes it (see unmap_hotplug_pmd_range()). Flushing
-+			 * the whole PMD_SIZE range is unnecessary and may
-+			 * escalate to flush_tlb_all().
-+			 */
-+			flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
-+		}
-+	/*
-+	 * Translations without AF cannot be cached, so we can replace
-+	 * them without BBM.
-+	 */
-+	} while (!try_cmpxchg_relaxed(&pmd_val(*pmdp), &pmd_val(old_pmd),
-+				      pmd_val(new_pmd)) &&
-+		 ++attempts < max_attempts);
-+
-+	return attempts == max_attempts ? -EAGAIN : 0;
- }
+Note: the reproducer measurements above were run on 7.3.7 with the
+equivalent patch; this patch is compile-tested on mainline b83b037f934e.
+
+ mm/secretmem.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+diff --git a/mm/secretmem.c b/mm/secretmem.c
+index b3f79ad56790..d977db890ba7 100644
+--- a/mm/secretmem.c
++++ b/mm/secretmem.c
+@@ -11,6 +11,7 @@
+ #include <linux/mount.h>
+ #include <linux/memfd.h>
+ #include <linux/bitops.h>
++#include <linux/mutex.h>
+ #include <linux/printk.h>
+ #include <linux/pagemap.h>
+ #include <linux/syscalls.h>
+@@ -52,6 +53,8 @@ bool secretmem_active(void)
+ struct secretmem_inode_state {
+ 	struct user_struct	*user;
+ 	atomic_long_t		nr_pages_accounted;
++	/* Serialises allocation, charging and insertion in secretmem_fault(). */
++	struct mutex		alloc_lock;
+ };
  
- #endif
+ static bool __secretmem_account_pages(struct user_struct *user,
+@@ -127,14 +130,41 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
+ retry:
+ 	folio = filemap_lock_folio(mapping, offset);
+ 	if (IS_ERR(folio)) {
++		/*
++		 * Serialise allocation, charging and insertion against other
++		 * faults on this inode.  The page cache only serialises the
++		 * insertion itself, so without this a fault that looks up the
++		 * cache while another fault sits between charging the
++		 * allowance and adding its folio finds nothing, charges a
++		 * folio of its own, fails and reports SIGBUS, even though both
++		 * faults only ever need a single page of allowance.
++		 *
++		 * Faults that find a folio already in the page cache never
++		 * take this lock, so re-faulting an existing offset stays
++		 * parallel.
++		 */
++		mutex_lock(&state->alloc_lock);
++
++		/*
++		 * Another fault may have inserted a folio while we waited,
++		 * in which case it charged the allowance already.
++		 */
++		folio = filemap_lock_folio(mapping, offset);
++		if (!IS_ERR(folio)) {
++			mutex_unlock(&state->alloc_lock);
++			goto mapped;
++		}
++
+ 		folio = folio_alloc(gfp | __GFP_ZERO, 0);
+ 		if (!folio) {
++			mutex_unlock(&state->alloc_lock);
+ 			ret = VM_FAULT_OOM;
+ 			goto out;
+ 		}
+ 
+ 		if (!secretmem_account_folio(state, folio)) {
+ 			folio_put(folio);
++			mutex_unlock(&state->alloc_lock);
+ 			ret = VM_FAULT_SIGBUS;
+ 			goto out;
+ 		}
+@@ -143,6 +173,7 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
+ 		if (err) {
+ 			secretmem_unaccount_folio(state, folio);
+ 			folio_put(folio);
++			mutex_unlock(&state->alloc_lock);
+ 			ret = vmf_error(err);
+ 			goto out;
+ 		}
+@@ -158,6 +189,7 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
+ 			 */
+ 			set_direct_map_default_noflush(folio_page(folio, 0), 1);
+ 			folio_put(folio);
++			mutex_unlock(&state->alloc_lock);
+ 			if (err == -EEXIST)
+ 				goto retry;
+ 
+@@ -167,8 +199,10 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
+ 
+ 		addr = (unsigned long)folio_address(folio);
+ 		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++		mutex_unlock(&state->alloc_lock);
+ 	}
+ 
++mapped:
+ 	vmf->page = folio_file_page(folio, vmf->pgoff);
+ 	ret = VM_FAULT_LOCKED;
+ 
+@@ -273,6 +307,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
+ 		return -ENOMEM;
+ 
+ 	state->user = get_uid(current_user());
++	mutex_init(&state->alloc_lock);
+ 	inode->i_private = state;
+ 	return 0;
+ }
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.47.3
 
