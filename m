@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796912880;
-	b=ZR4IlywDeqwDZ0+Vd8V1EbXm7B9K6+l1Njr52bzdl4FGMVrxVYLR2Ym/6I7Y/NnAv7nf
-	 r7kfgQOKGPDBBJW0IbBRFAiTirOvw+1ebzoxs+sV1Ua0cUKhON01fYhavZuwI55AQ5U+y
-	 ZxPuCDKTm7d5aFW7g++rz7ds/7uCUXSk8pmwnwscolGH5hdMVX4bKsfeSp3B32tGCVeUY
-	 t+ZDzm7PZ3verIeX1sxKkoSlSaFfuIRXkaYC+AquelpG2FvEfyNtOxP+X/aDDmnV4wruN
-	 wZK8SQVAmgzOkEudJS+/aJQiZjyPHVs7JDov69LuenUIZObTZhUfsIgalUrsFlk/7Zw==
+	b=TpnxzAovrzhw5OnLQQ767+re5+tEgGALSg19ycIxr0JMriPM6/PKs3mCPYO/6rd5JGXU
+	 pK0A+cVa29dcCLwKKYyEanhU/hEBlgB+mUt7gp02xRi4h733mhG310zONutE/89upw5ah
+	 QxWGiBouKZIcK4dfF9rzKn1dVF5IV8KIqgGgx9OxFF/yEe0HyvxrFbieSDSG4YoGA7AIh
+	 eBn6WgJcP7kO4wwRDfA90xSVO0uiPTGkU7iL/HvMgGi8calT7x9uVyM3kDP9aJsYFgIsx
+	 SPN06rEfEVXPnJ1YBNegCy5TITZPIZD9hjXlntOZ0Yw8Vxeb2Z4ETCjZ1QDyPYKRkLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796912880;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=z3cA3JWSWSuMYAGL+M5nZbPJOqSM3KHXOMRNZuqnWpM=;
-	b=L56Owv9AGy+xkv4sPLEIEEZ4Sborww2SxjvryxkO1R8Ph36eVHJlC0YTH9fvMlgknaA9
-	 zaBbJseyXovLZ2FSfvcaOXIW6ctTYQwtknLWCbQEAuvM0hHguUg/A+ZwPYGa2hs7VMQ0j
-	 6MGjK8/kivA3oOCH0ZHp4/s2WlGs3p9aHYVrVcx3aU69oaM4WeWB+ZlMtQ/J6IO0NE9+U
-	 U5YQX7eMNKrJxYyM79n8SlGpBIeLpSkVXwKJZCh5qKxlf99PTg6/ihtyMhA6Nyl0xf4bW
-	 a/SLR60BXYzVXd3RsUafWlenvASHgs+uRei/1pE5DnjW/D2/iZ36XuQ6rU/2VmVWlDQ==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GBfMb4hhIQfTzHMOIWR9EasFxTvXtpzAQsQM7ZGh9XQ=;
+	b=LNtj5uHidebGAKTbW061pGlglAudynamcq+W6sQ0GaEM+EadPSEjGkwTVeOnhZPke4l9
+	 amGT3DpN1UcNLAz+0UJbc+R/Cb1+fngC/DkzHbq3Eiid21gqLH+THQicr3NdbawXG6tbU
+	 YX3FR6oxTYuZejAJszYDBhyrAX7ykkOiDGeAxouqZFj0hnfK9azkIpe7ZX7a9RBGT8L1L
+	 QY/W1VctQLEhRC7Do6vzQ/FZt3AG9yiSt+aptT5hGUzVqwv5sIxMefi1AEqYKe2Fk74wN
+	 el2rDEcN9yTgDTS3BIrd08FQOnVMMmqojhfBeWGPSJt2dZesZw4RKwwYyE0fGUAo6Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQaUzzeJ;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQEeFBLI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4F0606A31D;
-	Thu, 10 Dec 2026 14:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B4F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BFF606A32F;
+	Thu, 10 Dec 2026 14:28:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQaUzzeJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796912880; x=1828448880;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=z3cA3JWSWSuMYAGL+M5nZbPJOqSM3KHXOMRNZuqnWpM=;
-  b=SQaUzzeJMKMGkOIXi1i4WO87rV0hMdKf5tP+43e/NEpsg24TvmfUzTap
-   cyznXrO9dCsBm171MOXUsnZl1gpmif8vnYl55r7O97YhOj/101sxLIbDC
-   YcoPbr2uwKNqezVLmQE4Fn7PGuM2jD5fY6FRgQvmUP3gF6YzTUfU5ClRN
-   DcaDTQYq709P6t7MFg1kQsT0J4XAeMBXaksJpX4wjfB/uZB5bBdDCda7v
-   MhHsrQ99yGpZa/rxy8a/WSE9Vd5sb13hAY2t2VospE13NBp8Q3jM+9jE4
-   R4KZzbLYEE0/IIdOzoDdPbGD+LFZ6TZSVzAlpwaJF/43x2cNnJV0dHdB4
-   A==;
-X-CSE-ConnectionGUID: Oibc3OJtQGej7TdSE4d6sw==
-X-CSE-MsgGUID: Ym89wQg1QF6nGzzHEXN/rA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021671"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="6021671"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:27:46 -0800
-X-CSE-ConnectionGUID: noGvHtt2QYC5SMD9gsG89g==
-X-CSE-MsgGUID: IejK893TQi6QKofg5tTYPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15553496"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:27:42 -0800
-Date: Thu, 10 Dec 2026 16:27:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Petr Mladek <pmladek@suse.com>,
-	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
-	kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-Message-ID: <axq23AxeeYscXREW@ashevche-desk.local>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQEeFBLI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755361F0092B;
+	Thu, 10 Dec 2026 14:27:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912880;
+	bh=GBfMb4hhIQfTzHMOIWR9EasFxTvXtpzAQsQM7ZGh9XQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BQEeFBLIix90iCbygclyrNFmPqTfgqXEKSvLmAzjCd1PWzU5pfCM44ngQo2ZH9hpS
+	 lEaBWw65cGzbju5V7zL7rU3nvxh7GKHB4hE7GCzNTHv9HIYl72iWUCxLNluA18RiFH
+	 Eac/wICdtGWpLsyqc/qZNMzGdtUWbhm8X7Bofr0uZIr8EXsXGIvzR4clAfOJ2dMDqw
+	 i/Ry1K9C8LSMjnmgRCxtEU1WLlWd1K5iCWlsGTp/Nz3DHCZfEQpwvZ/0IItEp2hrtl
+	 /RHqOmw81sR0nENm37WknwCUo3JEzQyV1kame/bQeShB1OuJorncquywxDb4Fm4sSa
+	 RyHr443we+7TA==
+Subject:
+ Re: [PATCH] netdevsim: bound port_count and num_queues in new_device_store()
+From: netdev-bot+sashiko@kernel.org
+To: r772577952@gmail.com
+Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ horms@kernel.org, cong.wang@bytedance.com, peilin.ye@bytedance.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 10 Dec 2026 14:27:58 +0000
+Message-ID: <179691287899.3148.15635878986190132274@kernel.org>
+In-Reply-To: <20261206141144.713822-1-r772577952@gmail.com>
+References: <20261206141144.713822-1-r772577952@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,29 +64,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 09, 2026 at 04:26:48PM -0500, Chris Down wrote:
-> Since commit c83a20662dd0 ("proc: Add nbcon support for
-> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-> console, but the table in proc.rst was never updated. Let's do so.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-...
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
->    > cat /proc/consoles
-> -  tty0                 -WU (ECp)       4:7
-> -  ttyS0                -W- (Ep)        4:64
-> +  ttyS0                -W- (EC N  a)    4:64
-> +  tty0                 -WU (E   p  )    4:1
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Does this excerpt hold the syntax (exact tab and/or spaces, et cetera)?
+- [High] The new NSIM_BUS_DEV_MAX_PORTS cap applies only to the initial
+  port_count in new_device_store().
+- [Medium] new_device_store() in drivers/net/netdevsim/bus.c checks
+  port_count and num_queues one at a time (port_count <= 256, 1 <=…
+
+--
+
+netdevsim: bound port_count and num_queues in new_device_store()
+
+This patch adds NSIM_BUS_DEV_MAX_PORTS (256) and NSIM_BUS_DEV_MAX_QUEUES
+(4096). Writes to /sys/bus/netdevsim/new_device with port_count or
+num_queues outside those limits are now rejected. The aim is to avoid
+long rtnl, bus and devlink lock hold times when large devices are
+created.
+
+Closes: https://lore.kernel.org/lkml/CANypQFb9VpwKA2ipZ32fddoehVvn5fBKqMYGOwXPjNQ7j3N_RA@mail.gmail.com/
+
+> diff --git a/drivers/net/netdevsim/bus.c b/drivers/net/netdevsim/bus.c
+> index b792ee10b1c1a..39bcca0cd2b9f 100644
+> --- a/drivers/net/netdevsim/bus.c
+> +++ b/drivers/net/netdevsim/bus.c
+> @@ -175,6 +175,14 @@ new_device_store(const struct bus_type *bus, const char *buf, size_t count)
+>  			pr_err("Value of \"id\" is too big.\n");
+>  			return -EINVAL;
+>  		}
+> +		if (port_count > NSIM_BUS_DEV_MAX_PORTS) {
+> +			pr_err("Value of \"port_count\" is too big.\n");
+> +			return -EINVAL;
+> +		}
+
+[Severity: High]
+Is new_device_store() the only place that enforces the per-device port
+limit? The commit message says ports "can be added later through
+new_port_store()". That path never checks NSIM_BUS_DEV_MAX_PORTS:
+
+drivers/net/netdevsim/bus.c:new_port_store() {
+    ...
+	ret = nsim_drv_port_add(nsim_bus_dev, NSIM_DEV_PORT_TYPE_PF, port_index,
+				addr_set ? eth_addr : NULL);
+    ...
+}
+
+drivers/net/netdevsim/dev.c:nsim_drv_port_add() {
+    ...
+	devl_lock(priv_to_devlink(nsim_dev));
+	if (__nsim_dev_port_lookup(nsim_dev, type, port_index))
+		err = -EEXIST;
+	else
+		err = __nsim_dev_port_add(nsim_dev, type, port_index, perm_addr);
+	devl_unlock(priv_to_devlink(nsim_dev));
+    ...
+}
+
+Only duplicate indices are rejected. After creating a device with
+"id 1 1", root can write 1, 2, ... N to netdevsimN/new_port. Any
+port_index up to UINT_MAX is accepted, and each port gets num_queues
+queues.
+
+Each new_port write holds devl_lock for only one port. Teardown,
+however, walks the whole port list in one critical section:
+
+del_device_store()               /* nsim_bus_dev_list_lock held */
+  nsim_bus_dev_del()
+    nsim_drv_remove()            /* devl_lock held */
+      nsim_dev_reload_destroy()
+        nsim_dev_port_del_all()
+          list_for_each_entry_safe(...)
+            __nsim_dev_port_del()
+
+Devlink reload-down uses the same nsim_dev_reload_destroy() path.
+
+Doesn't this leave the case described as "An unbounded port_count
+likewise loops ... under bus and devlink locks" still reachable? Should
+nsim_drv_port_add() also enforce the limit for PF ports?
+
+> +		if (num_queues < 1 || num_queues > NSIM_BUS_DEV_MAX_QUEUES) {
+> +			pr_err("Value of \"num_queues\" is out of range.\n");
+> +			return -EINVAL;
+> +		}
+
+[Severity: Medium]
+port_count and num_queues are checked separately, so writing
+"<id> 256 4096" to new_device is still accepted. Can that still hold
+devl_lock and nsim_bus_dev_list_lock long enough to trigger hung-task
+warnings?
+
+nsim_drv_probe() calls devl_register() and then keeps devl_lock held
+across the whole port loop:
+
+drivers/net/netdevsim/dev.c:nsim_drv_probe() {
+    ...
+	err = nsim_dev_port_add_all(nsim_dev, nsim_bus_dev->port_count);
+	if (err)
+		goto err_hwstats_exit;
+
+	nsim_dev->esw_mode = DEVLINK_ESWITCH_MODE_LEGACY;
+	devl_unlock(devlink);
+    ...
+}
+
+Each of the 256 iterations calls __nsim_dev_port_add() -> nsim_create().
+Each port then:
+
+  - calls alloc_netdev_mq() with 4096 queues
+  - allocates 4096 nsim_rq in nsim_queue_init()
+  - registers 4096 rx-* and 4096 tx-* queue kobjects in
+    register_netdevice()
+
+In total that is about 2M queue kobjects and 1M nsim_rq allocations
+while devl_lock, the device lock and nsim_bus_dev_list_lock are held.
+The commit message says the 65535-queue single-port case is enough to
+exceed the hung-task timeout, and this is roughly 16 times that.
+
+nsim_init_netdevsim() takes rtnl_lock per port, so the rtnl hold time
+is bounded. Devlink netlink requests on this instance and other
+new_device/del_device writers would still block for the whole
+operation.
+
+Would it help to cap port_count * num_queues, or to use a smaller
+per-port queue limit when port_count > 1?
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206141144.713822-1-r772577952%40gmail.com
