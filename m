@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891804;
-	b=dqEz9cAp9F/8rWmC7r9oXvsCL2LXnXxUilqpc/XFVoZ0KlogvhscAnBiIBYBy54pJvA1
-	 AIS3jTM9Uj5UbZ2X1xlpFltg4BIdkFzEu542ZwCAq4cikvLk0TUQ0MAkhmaRsMH2GHJrt
-	 ete/SbxKZxl+8zLtCwIFmHxY6+xDIVhOG4LRymOgcsCmsL7M7PCutqbHvESO1XxRjfVd4
-	 BRl6NOfg2x1YO15ovLUFDoBjS1Yim0d/EHeOOHt33myuR6hxuFeETs7k+VPeNRc8lnTEf
-	 dvp33jX26XTlH+P0qE26av3v2jt6hjPWTRvhmxlPhSQxD+eEdsniolM7ZFaE1sOtA0w==
+	t=1796891796;
+	b=EN0YpHfI1nVE6CNstQyMCFtlld4Aqob+ZH9hoylkjhSc5OfKotu9Jo/nHZWMIAI2liqM
+	 /dPHd6pAJ1RSdc9A9hHgSBtL8p54SJioeD7XfI1I1cJulUVK3VkLbNGMkxT93OVCKvfcm
+	 68gAIfOp5cT/vKTOvCdieBzq77nCY7OV8HXmWllR2lk2UoBrQGnxpPumkCw/Eyy3cMw1Z
+	 /vfeapV38XIQzSJ+YIpMzWL4DbT6+2sAbqfn174uqhwwA2HBXGH/m5ybiT1z01iEtA6gh
+	 xwCL0kBqQbBM5mQ5BbOPSov3ehEYCQ5rluQAHyMxRRtGhnGpT4KFnFMBLROHkZdtoDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891796;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=iKlhxIsMqZbMj3IpKlsdOXIE5ayVEzkfPOkc8DO/OgM=;
-	b=wVbTepFiUIyETE8+CpeCkVjyCbMvSxO9y/eF5mTsTnmnIF/9ClcgrefE+1ZN5deD7btg
-	 CENaKansLi7kgQgwoGC3lN8COkH52yclfUpEB7+/VP/FvCaEqaZZbi+VTVfvgQwIIRePA
-	 Nz6sD7PlsX9YzFt/qtUAxoEdCgBHQcsMbxAjBOTEFYJ58DVlwpqmNUAnjClRVQZwPfSF3
-	 /sYL96tX0hSZErtQQRl3rmZiS9UeV7z9LjX8IXvG4wGSiMyjcRYkuk+rXv7aPzP5F3mpC
-	 hknjVOMw7S95HE2SIPi22W9DW581T8OgSo/EYja5KnVkJR+s650eD/Lwua0u14TzlcA==
+	bh=8II7aPtnGJz5mmtIdeBUkBZesKohK6F+h9ODTxoE7AI=;
+	b=M58OyhNIAzDvL8973lCASFu6Is8CqSEwUCGTT/lIHbx5PKxqIAR/FRMBPzauRcFwGKjx
+	 BC2sqtHY1V+wG3Aq4wDOlqK4YRK5qYxNZib5Y7dHTalpcOOvjJG+lY/eCFK5gFFa6RXDr
+	 9R4jc9bRhNZU4/ZAxw80Oz0to6AjvVTGXJ+fDaWnwLhgGq40C9vzVNUjy/+MeezfVNx51
+	 NBiTqKOnNdaH38XcGIrVmmfo1ksiEPmIH3w1s4qopQNVhTUkwfWz49Y77by6yChPvJi8D
+	 Ngaa5mWEfqkYBCVcgbz/SeartIX80kbEm4URwKAJW81Yude2WsIy/Ny12fbFU2hKGkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hji2rnye;
-	arc=none smtp.remote-ip=95.215.58.235
-Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FD4q/4/K";
+	arc=none smtp.remote-ip=95.215.58.209
+Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0835606A33E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0835606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DF2606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0DF2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hji2rnye
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FD4q/4/K
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fSeyETCm8LeE3as8/S7npPy2fpeDKW+HwYugh6KfKcA=;
+DKIM-Signature: a=rsa-sha256; bh=i8bNak3VfKL8+uR4RLlWShwvGAYgahqi+luVopjVCrI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891801; v=1; x=1797496601;
- b=Hji2rnyePtwjsUtVJpGtw70cqb68vhgOIE0pp6dqwXofhKWFCMM9MAqYnjEODMuqiZDdyiJ0
- viUF6ztX/wRV+h7NWm9LzZ+JiV0UKpf7l4yourtmJ3j1sYO9Dq02fYn2QN02V/JaUtfywqBHgiL
- 8tBJG94o6aqAXHQS1L64439s=
+ t=1796891793; v=1; x=1797496593;
+ b=FD4q/4/KFqIX98gtzyXThUAHM0V1lwmGHSL06JkMR1oC3tYosoKq4HDYcv5u2KQbwQKOIrn+
+ jq/ppBJK8bC11LSl+3zacjMcXPCEjs84iT56ODhhD8JDwfLe1XTFl+Jihmr2JavinZDjhc60TUb
+ OM7Dy8IrLevaJ4gdZthhPaLw=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5284cbc96667ff3d;
-	Thu, 10 Dec 2026 08:36:41 +0000
-X-Mizu-Trace-ID: 5284cbc96667ff3d
+Received: by smtp.migadu.com with ESMTPS id ab30c9bc533c785d;
+	Thu, 10 Dec 2026 08:36:33 +0000
+X-Mizu-Trace-ID: ab30c9bc533c785d
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 14/18] KVM: arm64: selftests: Add pkvm_isolation host-access test
-Date: Thu, 10 Dec 2026 08:35:09 +0000
-Message-ID: <20261210083513.2257593-15-fuad.tabba@linux.dev>
+Subject: [PATCH v3 10/18] KVM: arm64: selftests: Add pkvm_smccc hypercall test
+Date: Thu, 10 Dec 2026 08:35:05 +0000
+Message-ID: <20261210083513.2257593-11-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,264 +86,154 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The host keeps its userspace mapping of a protected guest's memory, but
-can't reach the data through it. The host kernel's copy_to_user() and
-copy_from_user() on the mapping fail. When the host kernel pins a page
-and accesses it through its own mapping, as process_vm_readv() does,
-EL2 zeroes and reclaims the page, and the guest loses it.
+EL2 handles a protected guest's SMCCC calls other than PSCI rather than
+forward them to the host. The vendor-hyp feature bitmap advertises only
+FEATURES and the three memory calls.
 
-Test these, and that MADV_DONTNEED and munmap() leave the guest's pages
-pinned and accounted, and that a non-protected VM backed by the same
-memory can't fault them in.
+Check SMCCC_VERSION, the vendor-hyp UID and feature bitmap, that the
+calls EL2 doesn't implement (FF-A, TRNG, an unknown function) return
+NOT_SUPPORTED, and that an SMC makes the guest take an UNDEF.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_isolation.c      | 224 ++++++++++++++++++
- 2 files changed, 225 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+ .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++++++++++++++++
+ 2 files changed, 117 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 2bd18282de15a..e607e7c5f22c3 100644
+index b70bb4a8740df..c41be01a2f27d 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
 @@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
  TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
- TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
- TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
- TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_isolation.c b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
++TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
+ TEST_GEN_PROGS_arm64 += arm64/psci_test
+ TEST_GEN_PROGS_arm64 += arm64/sea_to_user
+ TEST_GEN_PROGS_arm64 += arm64/set_id_regs
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
 new file mode 100644
-index 0000000000000..f4dcfa8bbc1b9
+index 0000000000000..a07e8db56b6f2
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
-@@ -0,0 +1,224 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+@@ -0,0 +1,116 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_isolation - what the host can and can't do with a protected VM's memory.
++ * pkvm_smccc - the SMCCC calls EL2 handles for a protected VM, and an SMC from the guest.
 + *
-+ * Copyright (C) 2026 Google LLC
++ * Copyright (C) 2025 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
 +
-+#include <errno.h>
-+#include <sys/mman.h>
-+#include <sys/uio.h>
-+#include <unistd.h>
++#include <linux/arm-smccc.h>
++#include <linux/bits.h>
 +
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+#define DATA_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define DATA_GPA	BIT_ULL(30)
-+#define DATA_PAGES	16
-+#define DATA_SIZE	((size_t)DATA_PAGES * MIN_PAGE_SIZE)
++/* The vendor-hyp feature bitmap EL2 advertises to protected guests. */
++#define KVM_FEATURES (					\
++	BIT(ARM_SMCCC_KVM_FUNC_FEATURES) |		\
++	BIT(ARM_SMCCC_KVM_FUNC_HYP_MEMINFO) |		\
++	BIT(ARM_SMCCC_KVM_FUNC_MEM_SHARE) |		\
++	BIT(ARM_SMCCC_KVM_FUNC_MEM_UNSHARE))
 +
-+#define GUEST_VAL	0x0badf00ddeadbeefUL
-+#define HOST_VAL	0x0123456789abcdefUL
++#define FFA_VERSION_FUNC_ID						\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_32,	\
++			   ARM_SMCCC_OWNER_STANDARD, 0x63)
++#define FFA_VERSION_1_0		BIT(16)
 +
-+static volatile u64 *page_va(int idx)
-+{
-+	return (volatile u64 *)(DATA_GPA + (u64)idx * MIN_PAGE_SIZE);
-+}
++/* An unallocated vendor-hyp function id. */
++#define UNKNOWN_FUNC_ID							\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64,	\
++			   ARM_SMCCC_OWNER_VENDOR_HYP, 30)
 +
-+/* The host acts on the guest's memory at the sync, then the guest checks it. */
++extern unsigned char smc_insn;
++
++static volatile u64 undef_pc;
++
 +static void guest_code(void)
 +{
-+	int i;
++	struct arm_smccc_res res;
++	unsigned long ret;
 +
 +	pkvm_guest_init();
 +
-+	for (i = 0; i < DATA_PAGES; i++)
-+		*page_va(i) = GUEST_VAL + i;
++	/* The vendor-hyp calls require SMCCC 1.1. */
++	ret = pkvm_hvc(ARM_SMCCC_VERSION_FUNC_ID, 0, 0, 0);
++	__GUEST_ASSERT((s32)ret >= ARM_SMCCC_VERSION_1_1, "SMCCC_VERSION 0x%lx", ret);
 +
-+	GUEST_SYNC(0);
++	smccc_hvc(ARM_SMCCC_VENDOR_HYP_CALL_UID_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
++	GUEST_ASSERT_EQ(res.a0, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_0);
++	GUEST_ASSERT_EQ(res.a1, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_1);
++	GUEST_ASSERT_EQ(res.a2, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_2);
++	GUEST_ASSERT_EQ(res.a3, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_3);
 +
-+	for (i = 0; i < DATA_PAGES; i++)
-+		GUEST_ASSERT_EQ(*page_va(i), GUEST_VAL + i);
++	smccc_hvc(ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
++	GUEST_ASSERT_EQ(res.a0, KVM_FEATURES);
++	GUEST_ASSERT_EQ(res.a1, 0);
++	GUEST_ASSERT_EQ(res.a2, 0);
++	GUEST_ASSERT_EQ(res.a3, 0);
++
++	/* EL2 returns NOT_SUPPORTED for a call it doesn't implement, rather than forward it. */
++	ret = pkvm_hvc(FFA_VERSION_FUNC_ID, FFA_VERSION_1_0, 0, 0);
++	GUEST_ASSERT_EQ(ret, SMCCC_RET_NOT_SUPPORTED);
++	GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_TRNG_VERSION, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
++	GUEST_ASSERT_EQ(pkvm_hvc(UNKNOWN_FUNC_ID, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
 +
 +	GUEST_DONE();
 +}
 +
-+static void guest_np_read(void)
++static void undef_handler(struct ex_regs *regs)
 +{
-+	*page_va(0);
++	undef_pc = regs->pc;
++	regs->pc += 4;
++}
++
++/* EL2 injects an UNDEF for a protected guest's SMC. */
++static void guest_smc(void)
++{
++	pkvm_guest_init();
++
++	{
++		register u64 x0 asm("x0") = ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID;
++
++		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "memory");
++	}
++	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
 +	GUEST_DONE();
 +}
 +
-+/* The host kernel's copy to or from private memory faults, and the uaccess fixup fails it. */
-+static void host_write_from_private(void *hva)
-+{
-+	ssize_t ret;
-+	int fds[2];
-+
-+	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
-+
-+	ret = write(fds[1], hva, MIN_PAGE_SIZE);
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "write() from private memory: rc %zd errno %d", ret, errno);
-+
-+	close(fds[0]);
-+	close(fds[1]);
-+}
-+
-+static void host_read_into_private(void *hva)
-+{
-+	u64 val = HOST_VAL;
-+	ssize_t ret;
-+	int fds[2];
-+
-+	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
-+	TEST_ASSERT_EQ(write(fds[1], &val, sizeof(val)), sizeof(val));
-+
-+	ret = read(fds[0], hva, sizeof(val));
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "read() into private memory: rc %zd errno %d", ret, errno);
-+
-+	close(fds[0]);
-+	close(fds[1]);
-+}
-+
-+/* The guest's pages stay pinned and accounted as locked across MADV_DONTNEED. */
-+static void host_dontneed(void *hva)
-+{
-+	size_t locked = pkvm_host_locked_vm();
-+
-+	kvm_madvise(hva, DATA_SIZE, MADV_DONTNEED);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
-+
-+	/* The host's mapping now has a new page, which the guest doesn't see. */
-+	TEST_ASSERT_EQ(*(u64 *)hva, 0);
-+	*(u64 *)hva = HOST_VAL;
-+}
-+
-+static void host_munmap(void *hva)
-+{
-+	size_t locked = pkvm_host_locked_vm();
-+
-+	kvm_munmap(hva, DATA_SIZE);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
-+}
-+
-+/* A non-protected VM's fault on private memory fails, and the protected guest keeps its data. */
-+static void host_np_vm_on_private(void *hva)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_np_read);
-+	vm_set_user_memory_region(vm, DATA_MEMSLOT, 0, DATA_GPA, getpagesize(), hva);
-+	virt_map(vm, DATA_GPA, DATA_GPA, 1);
-+
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "non-protected VM's fault on private memory: rc %d errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void (*host_action)(void *hva);
-+
-+static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	host_action(addr_gpa2hva(vcpu->vm, DATA_GPA));
-+}
-+
-+static struct kvm_vm *vm_create_with_data(struct kvm_vcpu **vcpu)
-+{
-+	struct kvm_vm *vm = pkvm_vm_create_with_one_vcpu(vcpu, guest_code);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, DATA_GPA, DATA_MEMSLOT,
-+				    DATA_PAGES, 0);
-+	virt_map(vm, DATA_GPA, DATA_GPA, DATA_PAGES);
-+	return vm;
-+}
-+
-+static void test_host_access(void (*action)(void *hva), const char *name)
++static void run_guest(void *guest_code, bool smc)
 +{
 +	struct kvm_vcpu *vcpu;
 +	struct kvm_vm *vm;
 +
-+	vm = vm_create_with_data(&vcpu);
-+
-+	host_action = action;
-+	pkvm_run_loop(vcpu, on_sync);
-+
++	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
++	if (smc)
++		vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
++	pkvm_run_loop(vcpu, NULL);
 +	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("%s\n", name);
 +}
-+
-+/*
-+ * process_vm_readv() of private memory reads zeros, and the guest's next access
-+ * to the page fails.
-+ */
-+static void test_process_vm_readv(void)
-+{
-+	u64 buf[2] = { HOST_VAL, HOST_VAL };
-+	struct iovec local = { .iov_base = buf, .iov_len = sizeof(buf) };
-+	struct kvm_vcpu *vcpu;
-+	struct iovec remote;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	ssize_t ret;
-+	int i;
-+
-+	vm = vm_create_with_data(&vcpu);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
-+
-+	remote = (struct iovec){ .iov_base = addr_gpa2hva(vm, DATA_GPA), .iov_len = sizeof(buf) };
-+	ret = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
-+	TEST_ASSERT_EQ(ret, sizeof(buf));
-+	for (i = 0; i < ARRAY_SIZE(buf); i++)
-+		TEST_ASSERT(!buf[i], "process_vm_readv() of private memory read 0x%lx", buf[i]);
-+
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "guest access after process_vm_readv(): rc %zd errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("process_vm_readv() of private memory reads no guest data\n");
-+}
-+
-+static const struct {
-+	void (*action)(void *hva);
-+	const char *name;
-+} host_accesses[] = {
-+	{ host_write_from_private, "write() from private memory fails with EFAULT" },
-+	{ host_read_into_private, "read() into private memory fails with EFAULT" },
-+	{ host_dontneed, "MADV_DONTNEED of private memory leaves the guest's data" },
-+	{ host_munmap, "munmap() of private memory leaves the guest's data" },
-+};
 +
 +int main(void)
 +{
-+	const char *np_vm = "a non-protected VM's fault on private memory fails with EPERM";
-+	int i;
-+
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(ARRAY_SIZE(host_accesses) + 2);
++	ksft_set_plan(2);
 +
-+	for (i = 0; i < ARRAY_SIZE(host_accesses); i++)
-+		test_host_access(host_accesses[i].action, host_accesses[i].name);
++	run_guest(guest_code, false);
++	ksft_test_result_pass("SMCCC surface\n");
 +
-+	test_process_vm_readv();
-+
-+	test_host_access(host_np_vm_on_private, np_vm);
++	run_guest(guest_smc, true);
++	ksft_test_result_pass("SMC takes an UNDEF\n");
 +
 +	ksft_finished();
 +}
