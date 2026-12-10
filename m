@@ -1,113 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914498;
-	b=QVlvMw8SMPV+HhWfWQJRNRaNNC3xeAmD0ld6GyEXHTryMmSz9IedgabgccMkPEPafJch
-	 rFQbVUmCRboax83gWu2IsFwpdOa5MaYlYlbr5QodUZ/2j1Ve55jU2bMdqLzA6JAD71Egb
-	 acwur6Cgd4/Cosoc83es5z8ApHJE/FYFECPik/2dVdDmuYYpFKwDBDJEmDVwfds2n4hX2
-	 fPh5G9Lk/vWLLXZny1exPJYO829ee5YMpPlZ1+OwvIl422Ijjp6kTf6fk6144HfmuCxJb
-	 u9USznYrwW1NcoHc3dW/VNZARO+tAS+D2IBOwRIL/LlBTD0r3oOo15owd9XPC58HFrw==
+	t=1796914514;
+	b=swbegGr9uvCSogdIgAUKsl8iDN/3/JUMq/JdUKCPFq4gFtvzPXFo7rgRHEkjHpg7XiwP
+	 zD6HK/6dKy9iqa7qWeId5h++7++Awn7LMjbZ3BNhu4Ajc6VYeH9bVHOvgBZ52EjyNjHvD
+	 PiABJ8mXM9oOx9dk/Prt5CtrKMS1v4LhH1j5YHIrEAK5GQiwegB/XW/ZGyA2/lyEdQxut
+	 J3PNUqATcLhSny3LXM937lSFy8p5lV6gtTDh4dd5YaBlM1Dcuzh5A2p7QWioEe2Qa22Vf
+	 SnTqLmBrwWlob6d1fOUmaaG3nye8eyYdsSttZZ2NAlIXnVB3EyN/3Es29fDfmJr287w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
-	b=Rl8RKY+5YH0mc+Pm8Ms+oyXToyrCAhFAKItJu+q6AtgLT1fBLqPogVp2Zx4LLYIxNeHz
-	 5WUbPgV78IjFFpJDlfoCr55Lhu/ImDt14ZlvFi7MJ4j42l4WwKunAoJK0dNANZHFhAQLT
-	 GL3c2+KMjGJdwEV1gnt+vfPFqOq5z4gQlYIZfvGpuFRZj1thbpVkJ1tZmpaAp9+hTRIwP
-	 yMmeOqQ75YDPt8Y01TKXAFiMvZqssrwa47nqWCMk+Xax/G2RZIsMs3htpApDAEvSDylkU
-	 7Sgi08AGNVl0KwN/HMYekn88ugeN7AehRk/NJpgH058i3hXKgz90+QEXOk+tYfsXygw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914514;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info;
+	bh=i7Kd8EqlyvSc9CO4M3Xrivei9UnNN+cYDbpR8XQhNSQ=;
+	b=3qA3EzUv8DsUWHRvJOkIuZTrWhXxql4AsDkjWO+WFtGoOg+PYFuXdpeHDj3bgPFHj9Ij
+	 5INBvIiMmcGergkpIV/FiOP0K13HaN2dxHMlm1+Onot3U7e2pgKMFe8LSdfBrtrDlQ3bu
+	 YrkTEaj5IpMfZKhZbBMVmX5izAKTIXlY8mUCVWtlIqx7OJPPZ+kx1ZU5iRZJXAde3h63P
+	 RJDXOwRiQ2IFStSj3F/MEE6SOs1pBZvncXaFjTZR/A6Vk4iL6NYHUt6YwgjW7j+KTKHtS
+	 B11pgD4mU8IFSJsoVWaJwV/ycHreM5IE3F0tudVAA5qoMbHhy5DV2D3znlDzNfVLxcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VEJhs6CN;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=V62IJg5U;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA532606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA532606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D89606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D89606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VEJhs6CN
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15442945e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:54:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796914496; x=1797519296; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
-        b=VEJhs6CN0RsMgrNs5gAPjxilFp71r8Lu3sXqF8jrqR7u8A8ZhNl3zYaXCjNYtLHmyA
-         ad/0Woy6MxQBgxUi6Vsjx2/ocfQS6BcQHIRMkZDff63tqZ6QubN0FJd3otOpFE7pR7vk
-         g02kYSmmUYdi0wSTgTG9WxbuaBpU8TpjXj56VK72YPqpb21DbBVKIfLqe+//3gxVH3KL
-         Vc8EpykbFa5qNYa22qcBhFtvmoMDmTNsO0fDfRledTgXWx/ya5oTePZW4Ljr8hMH3fCn
-         VserEDjtXTLp1yVo3Nz7Wq6Kqm0q1CELf/PnYj2yaPZ1Oh9J956wUZxuB1+bvmd4j4Q3
-         nl1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914496; x=1797519296;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
-        b=YHbZRAfgBtIz5H/O22nUshUQSd/5kI62B6N1UcsZx19KXXRPRANqyPejMckBc37jBa
-         nyQdxhF3eswPE1t2Fz333hyI/7bBB5vV2Xz61hQCfziPHNur8Uedm5HxjvEVSD3arOCz
-         YQBGlsW/70OScXQTdAUxOYho3G5No4TzcDkZVQpsD54olO/RDT2iwIdjBxlkDXtfCE7s
-         WPeMeuEhiDh6s6lUSx7yak9p3TT5Q1c3ZYwaOelkusnZEmr1QjtiB9+94fwjpWqBQVTD
-         0JhpLXBCVMT0HXLrTH1SK9bpYb8dai6Wr8OWO3qfq1XO0Jfn40qMYhn9YcQaXjCfpEMC
-         xiFQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDyaWKoh9tDJHc0dKkuF9xF/VNTM2apMGjBuP6BcPPC+le+z2fxU964IJFOsai82xuBe1ATk7o8iuuM8U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kDlYbHDsIFYFnRJF3LlqovwrxQJx50j8dx/YdD/hQ/Ge1RK/k
-	wohJ1fb58hmMGrUAwvEVfAtwEZg2vsmp+HPGCOFau7iF7g5PHZJ0wiJEPwBgDsgR2qw=
-X-Gm-Gg: AZFdTZdg9bQ701ePWbex8bZtKAdJC9py44lbFLguR2USDP3T18VRW8dYAXrn8q9V/A1
-	lwAaz/YjIx6/TxmitGVpCum1NWgGPUaEX3wHtSPJHd3ipy/2kioMVtry5x1xWHDcMqhDSRbAS59
-	+OLZzjDQxxcpylSxokOm26/pNctPBwj1DMdVdE01rg1tyxUJjKC4cENFX9XKZW+T48qIXvdz9g2
-	pBf4GabVP8JC/KJ5MuGRKcJSTEKn9tEhEHML/SqXIZblJcFTyMJiU4uk0GT0Ez97ePOE50Z9yK9
-	rhbhKOodHEeFtzixDzGPtCsPd+z1yEgcEyCplBmemyduxZ1j4e9jh4xnhWEOLxHK1nLze+PNx6y
-	2r3MUpVMoMaOp2JWr9ib4KITjHA9kn3bHMo0Y3EVf1C84FmpKfnXrMhSul+PMstcE2l1ewVRMC3
-	igLnNzv4XNjhE3Q4K5jRRuJcoAad9OmtTA+gotjyLWvPANXamCnv76StN7CNmGLbt3LrbDvYZXY
-	ocAAJc09mdy+xKZ5pnB9E/TG2ZHn3yx2Qx4izywPnply4BZftLmK2x3vXk3l2Q4ZPJ0GPKGZ1SA
-	6fz3WV5jqyYBOyPRTWoOid4PjDDe8VDHY7QPxAWweSc=
-X-Received: by 2002:a05:600c:3b89:b0:4bb:e287:f4ca with SMTP id 5b1f17b1804b1-4bc19d9d88cmr50312775e9.19.1796914495791;
-        Thu, 10 Dec 2026 06:54:55 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm14568174f8f.1.2026.12.10.06.54.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:54:55 -0800 (PST)
-Date: Thu, 10 Dec 2026 15:54:54 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: tarunsahu@google.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com,
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org,
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	David Rientjes <rientjes@google.com>,
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Kairui Song <kasong@tencent.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Wei Xu <weixugc@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Baoquan He <baoquan.he@linux.dev>,
-	kexec@lists.infradead.org
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA
- (no non-CMA -> CMA migration)
-Message-ID: <axq9PthA3hlN6G3V@tiehlicka>
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
- <axG0Aq0mUmK82OuC@tiehlicka>
- <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=V62IJg5U
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BA5Ogg13555233;
+	Thu, 10 Dec 2026 14:54:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=i
+	7Kd8EqlyvSc9CO4M3Xrivei9UnNN+cYDbpR8XQhNSQ=; b=V62IJg5U/qXvnqVcO
+	utoBF3MwbfRqwpBrKXIFQhqRDJmDzGkEUF9w7HnfN8N/VVyzVgKiEQHMyHiouAut
+	wsIFNjsUkSrQulMjd7xk8eW9tyg3sf/vKjKAsBuVkMqqv8KuAfP5+zjjG1NG5S0C
+	90scy3aR6HNM3FKzHiRZhyspDVXs8TmVp0oCan4AWAI/PpDKpsH8O3bxiOlgibNo
+	J+MJ0CKztiTYAYEYE2lp+dgi8drruxlbcLGRf0WqK5OlspxVIGzUDUmAmiXlaQPA
+	dPyFSj6scyRtmDeGQwhXznga5OqD2rbV6dR4wpTB+sTZEmhTrqn/t2PI5lggPIWO
+	kTZiw==
+Received: from hhmail02.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4je0ffjkk8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 10 Dec 2026 14:54:52 +0000 (GMT)
+Received: from NP-A-BELLE.kl.imgtec.org (172.25.2.98) by
+ HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 14:54:51 +0000
+From: Alessio Belle <alessio.belle@imgtec.com>
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>,
+        David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        Karl Mehltretter
+	<kmehltretter@gmail.com>
+CC: Faith Ekstrand <faith.ekstrand@collabora.com>,
+        Sarah Walker
+	<sarah.walker@imgtec.com>,
+        Frank Binns <frank.binns@imgtec.com>,
+        <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>
+In-Reply-To: <20260912063021.43076-1-kmehltretter@gmail.com>
+References: <20260912063021.43076-1-kmehltretter@gmail.com>
+Subject: Re: [PATCH] drm/imagination: Fix PowerVR UAPI constant references
+ in kernel-doc
+Message-ID: <179691449107.185841.10006366187849284090.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:54:51 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,64 +88,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-GUID: 1rNM2tdzpB1li0cmt3glZkrlldd6J15Y
+X-Proofpoint-ORIG-GUID: 1rNM2tdzpB1li0cmt3glZkrlldd6J15Y
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX+LVW2X8hOtzn
+ oHUvyRYDQBmUQzkSwundVPaF68BSfMZYkxDlo6cpOZdaDRABBxZF3o0vbqefusSqmTPQWslE9vp
+ kZKr0aaGKgdlelCJt5oiTkYrQid6z6v8PM2O28rwMOAiEI+cHBnNnomclLsYofkFQ5VLiOJbK76
+ 9HEg020uXErkdOky5eV7LffyNGYMyUq5bZKiYOva8/YYEhflgyRYySq4LMceg/NV6Ud0k/JEh/z
+ PRaRFYhhKnveuk+/gLEyJCI87PauVFdR7cnEA3rjBBzCQkpf4XY16QeR0HtNYxBHTSaDLg+ORes
+ Xy23rD8nFnDMt5J3+aJY0w0o8KgMtnFt8FK8jp1SsDcTyT6IVpi0gfZjUAj5gtBFSLmAg3WU3hs
+ fxgAV6uYSxdwiZvtXLA15jHrEEJwhBEQPtnw/2J0CJyj8VV3YotvOiYqM7hnsBDSAUNAFXZmhcH
+ 4lQnyqpORc5Rwrlnxlw==
+X-Authority-Analysis: v=2.4 cv=G6uJgNk5 c=1 sm=1 tr=0 ts=6b1abd3c cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=YuoiNoESggIA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=3vK7UadtuwA7WpSuRLUA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX0bPyGbXya3U1
+ sHLdmdeM/uSYghM2RkUvLBPlHuMvu5tIjnIooNEuqkrR5fYWf9t3tcj+iXxSYZl4asRfM3jlvlm
+ ux4GqCKq7OymemrDZCUlBd9HWfdMt90=
 
-On Sun 06-12-26 23:07:20, tarunsahu@google.com wrote:
-> Michal Hocko <mhocko@suse.com> writes:
+On Sat, 12 Sep 2026 08:30:21 +0200, Karl Mehltretter wrote:
+> The PowerVR UAPI comments contain misspellings of the enhancement query
+> selector, two buffer object flags, and the job submission ioctl. The
+> correct names were already present in the UAPI definitions when these
+> comments were introduced.
 > 
-> Hi Michal,
+> Use DRM_PVR_DEV_QUERY_ENHANCEMENTS_GET, DRM_PVR_BO_PM_FW_PROTECT,
+> DRM_PVR_BO_ALLOW_CPU_USERSPACE_ACCESS, and DRM_IOCTL_PVR_SUBMIT_JOBS in
+> the corresponding comments.
 > 
-> I have tried responding to your both comments in one big comment below.
-> Please take a look.
-> 
-> > Sorry for cutting your message somehow aggressively but I suspect that
-> > with the current CMA semantics there is not really much you can do about
-> > your problem. You have reservations and expect you size them to your
-> > known users. From that POV you are effectively creating a restricted
-> > resource (similar to 32b low/high mem situation). You can (ab)use CMA
-> > ranges for movable allocations as an optimization but at the end of the
-> > day those need to be migrateable away to preserve the original intention
-> > for the CMA.
-> >
-> > On Thu 03-12-26 17:58:37, tarunsahu@google.com wrote:
-> >> 3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
-> >>    to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
-> >>    CMA pageblocks when non-CMA is exhausted. Without swap (or before
-> >>    swap-out makes progress), the zone is declared all_unreclaimable and
-> >>    the OOM killer fires despite large free_cma.
-> >
-> > So what happens when you have your real CMA user to request the reserved
-> > CMA and it is occupied by movable allocation that simply cannot be moved
-> > because there is no target to move it.
-> >
-> > In other words isn't this just moving the problem around?
-> 
-> Not necessarily.
-> 
-> Ther is a CMA user that does not need CMA till the end of kernel
-> life. They use it only just before kernel performs kexec. This is KHO.
-> and KHO reserve CMA at the beginning of the boot and this CMA memory
-> remains till the end of the kernel life.
+> [...]
 
-OK, this is similar to crashdump kernel cma reservation.
+Applied to drm-misc-next, thanks!
 
-> CMA area currently anyway are used for movable pages. It is just
-> allocated based on some conditional rules. What I am proposing is to
-> conditionally enable (which will also be configurable) [0] the migration of
-> movable pages to CMA area. This will utilize the memory properly and
-> avoid unnecessary OOM caused by non-movable pages when certain CMA area
-> never going to be used till the end of the kernel lifetime.
+[1/1] drm/imagination: Fix PowerVR UAPI constant references in kernel-doc
+      commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
 
-So essentially you would like to consider (some) CMAs as a memory tier
-and allow demotion to them, right?
+The propagation of these fixes to the rest of the driver will be done
+separately.
 
-Whether that is a viable plan I cannot tell. It seems that kho and kdump
-are mostly piggy backing on CMA just because it is an existing mechanims
-to have a reusable memory with some constrains. Anyway I would look into
-how/whether memory tiering approach could be leveraged for this purpose
-first rather than inventing a copletely new approach.
+Best regards,
 -- 
-Michal Hocko
-SUSE Labs
+Alessio Belle <alessio.belle@imgtec.com>
+
