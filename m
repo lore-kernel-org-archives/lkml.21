@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913494;
-	b=bSpRsHvGigGA6GnHs4KAhDPfLKtUSmKYZT92jlAsDCVaOzOut8OJInigGEITBatBBoG+
-	 leUF12dA7k+r7KXxUtyEgGVRAWuuN9VkgPofXxnUhO17ATarsSJhSGB20wwShrYLivoo+
-	 CwT0UAovFtPI2MCbiTbyF+qboioNxbtGIcBuoz41KtmGVqGUgl8vX7spDqHQqIOn8Cddw
-	 9ve+XyATyEK5fxw9CMIHwC2WpQftllTVSm0ZMvKIj6NL2YeEWA5hYaboGBSgAtFBBJcj9
-	 ye1THMIpnlJXiyG2tJdXeHYx15ydS6Ug1rSaapgUBCrVI6Xxu4ecfd+sAu9ldHAdTRg==
+	t=1796913504;
+	b=Pz9Ws5B5rDxnWovabYZERORqvWB8TkBrT7vHCkJMGR/pA/Jypm/V/UE2qbTVgkYgXJ+M
+	 nPtC00W9GyHpIOt/i7L3ZChB7Wd5HvXBUEcsrUjsRdFuAJ10q5lUUjXN3JmSeTf/+gV0V
+	 kA+qrjvltfDdCwD516urZV9GuwcD3Z7ls79zZMG8S8SV2+5Jk+b9oE7WNO88/NDMVDIMu
+	 tP7PTOh9yAskywp6m2uME0rRuqZXgIVSxUjSu0GvXnCKJaKMFnChvtCVucvv5uOwXJewr
+	 Af5W94EmUbVgo0QqDMrbOVTUqYU5BaYrxQiAlBfesYE2fRjdxsmlERhBrGzjxVMitXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913494;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Omeie0LD0aaImzRsRd6EAw20aUN8KycsdomsCqQa+88=;
-	b=Hnt5mD6J8ckfjFWpGW/3ghSovKGB+4Ar+6NP4K74WGtBUQnQXFN7zKf9neHWz33Ae8Dl
-	 IOViQ5TzRKCi+1VLssZq77VxuLDJGIIKKk6igLTosI+UQRbQGYLw8ur48hAQt0fPqwpeR
-	 i4b7/zXJnKnAtHr+om1UBJgxz8+gbIONVB9u6pKjXSqEqO+N9vxxNYMcsRYtd1mxjnnU7
-	 nBRvbj7y68o3F179ZITcLo60voABQATuXRioysebruM4il8XAMtsbSznfEzIzgt3bAbno
-	 R6oNR37W7/C6sLtWsdqRcrenL+E46orzawtF8d9lMwF5ueCh7H8sGviK1wdYNsyypag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913504;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=;
+	b=NVdlBZQ/eqJQ/Eqb2visU1BOtqaGBkw7AGBUZXkqojTDyVyuJT9fTgPQ0fZd61b0w/GS
+	 2PZGL4Rgd2TWddNrsQZLIEvXr12/5Nom1OKtyq4uN+XSReFHPqtBCRZXuaVZOL8VQ23QD
+	 sK8O0Z5iGGWHVWCEH/sppam+eZzTcL7aRhaRrhbVXqAcsPmfdiLkReGMYtdDO8+eGqZFa
+	 T9nJBv2EX3plTRHWgdhirQcgGYnx90sVCtITMKUdwIehUj0TazsR0BohcLezU+DgW5U+L
+	 4VvXrsjRJYdRjaYBn2XjUD4ye+VIspXRGbUvjbTFyAmoqXySfluQm/k73mXWd8yasGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1w4IRLg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="z12B/pnh";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D503D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32419606A31A;
+	Thu, 10 Dec 2026 14:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32419606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1w4IRLg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551061F0092B;
-	Thu, 10 Dec 2026 14:38:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913494;
-	bh=Omeie0LD0aaImzRsRd6EAw20aUN8KycsdomsCqQa+88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R1w4IRLgcMLVAu8drr+ZVzwbcgwtu4+N5fk8Yrbiyvemn/OZH5pBRJRkBEOXo2Hhp
-	 4a4A2Sib7pbZMIlZDeIAS017AzTYHJaql0dLDTt2uDTjZAbVw/weH9IkAhQOWPcv9F
-	 xB5tejKn8QTp65xsbWUF5xqM3k3D2gK0t95sZ+gDOlF8Dde7rCdZW8AX0DV2Bk7Cp+
-	 fbgliSDHSYplAYCSIHaJNvplFwUZA4dHDmuOaTSz/0nrsGhCBDUcGz9ywgfkKWqXtC
-	 1RsbTZHjv79v1mA6I9DWjBMrgyFDbNPihsHxoQvaWfOB9eYXhAo0OOoa3ufqzxVZkP
-	 ouTFC5civIM1g==
-Date: Thu, 10 Dec 2026 14:38:12 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, hao.li@linux.dev, cl@gentwo.org, 
-	rientjes@google.com, roman.gushchin@linux.dev, david@kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
- __GFP_NOFAIL
-Message-ID: <axq4QHNOsF2dkE36@minisforum>
-References: <20261209050705.18210-1-mason@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z12B/pnh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=uZFUsa1N1Se48pOh4QtCY7T0NR7VahQaZdk1T+4Rlo4=; b=z12B/pnhuQ1w8KjE56psJyma32
+	TeTU4lsMCWoqRWkYJyEpOxWIGS8fXhcOvEADp5GtLJ2zn5fI8qsfkcIzJ+DNbBPzhgbLg9ldDAs60
+	mODC+SSZqO9vFC6ECsEh4r74JFyC+GYdMkzA5yKLyj08VeurrwyXg6XuzyOZHaDn6rON14iaRzjm3
+	H23KRm9XJ/CLM+udS+USI515hb8wCo3tm0t0C/bT0wcZ5gdmtD7gt6pbqv/h/c2Dw9WY4bPAeZBMq
+	tRv4p7jNs10DYDFbjIsP0T3z4qitocLATheWZEFo9kMj4f+YB1nVRHLhZ8esMQQxBC0hYaL7YnbrX
+	4HBHhdUg==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbfHk-0000000FYEk-2f9I;
+	Thu, 10 Dec 2026 14:38:16 +0000
+Date: Thu, 10 Dec 2026 09:38:10 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,56 +75,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209050705.18210-1-mason@kernel.org>
+In-Reply-To: <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
 
-On Wed, Dec 09, 2026 at 02:44:52PM -0500, Chris Mason wrote:
-> If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
-> another task frees memory, instead of using the reserves.
+On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> > index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> > +++ b/mm/madvise.c
+> > @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >  		return -EINVAL;
+> >  }
+> >  
+> > +/*
+> > + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> > + * @folio: The folio
+> > + *
+> > + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> > + * marked even if it is not lazyfree yet.
+> > + */
+> > +static void madvise_unfree_folio(struct folio *folio)
+> > +{
+> > +	if (!folio_test_anon(folio))
+> > +		return;
+> > +
+> > +	if (!folio_test_dirty(folio))
+> > +		folio_mark_dirty(folio);
 > 
-> A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
-> short. Then the fallback can use the reserves. But the page allocator
-> keeps retrying small allocations even without __GFP_NOFAIL. So the
-> refill doesn't fail, and the fallback isn't reached.
+> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
 > 
-> alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
-> For an OOM victim, it can even fail, because the page allocator stops
-> retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
-> NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
-> that, and frees VMAs that are still in the maple tree.
-> 
-> The fix used here is to let the refill fail early with __GFP_NORETRY,
-> and to keep __GFP_NOFAIL where there is no fallback.
-> 
-> Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
-> Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
-> Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of slab/for-next.
-> 
->  mm/slub.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index c0068a7e47398..e68057b6a9d8a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4849,7 +4850,12 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	/*
->  	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
->  	 * succeed, nor to warn on failure. Leave that to the fallback.
-> +	 *
-> +	 * Dropping __GFP_NOFAIL isn't enough to get there: without
-> +	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
->  	 */
-> +	if (gfp & __GFP_NOFAIL)
-> +		gfp |= __GFP_NORETRY;
 
-Why not set __GFP_NORETRY always if the page allocator keeps retrying
-small allocations?
+It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+will now use one.
 
-Whether @gfp has __GFP_NOFAIL or not doesn't matter here?
+                               pte dirty   folio dirty   folio dirty
+                                                          + patch 5
+    64K                              922           683           490
+    1M                              2902          6493          4089
+    16M                            38996        102127         62346
+    64K, 3 other threads           10303          1377          1003
+    1M,  3 other threads           12191         11341          7440
+    16M, 3 other threads           65322        139170         87777
 
--- 
-Cheers,
-Harry / Hyeonggon
+
+
+The pte is cheaper for a large buffer in a single threaded task, but it
+costs a TLB flush on the next MADV_FREE.  With other threads running
+that is ~9us per call regardless of size, so 64K goes from 1.0us to
+10.3us.  The use case in the volatile ranges cover letter is many small
+buffers in a threaded process, so folios seemed to fit better.
+
+I don't have a user for this myself.  Hirotaka, John, does this work for
+what you need?
+
+Faster chromium wbn.. less vma code to do it would also be nice.
+
+Thanks,
+Liam
