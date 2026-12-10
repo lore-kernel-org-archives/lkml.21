@@ -1,51 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944169;
-	b=vddP8fjjSkuL9pB9nj3wTiHceBac/PvEFm7nbb/SASwihytoLuCphEelp/nOu/zrGP2m
-	 5y5B9CkVQ579WvuP6P2CdToGkhANWf0rRAzJfE7gboU9R0L2EtM0+P2RUITLcn6nEDsnb
-	 J/8jUpMmpuSZZRRjPM1Gm0oe3aVoWGkWAiMyJgFfRfCOXkN1lTfUvUSIBnyAkcQMGsZMc
-	 Qj7cPcCDHYQ8My1Bpuoi2Db2x9w+SNUpiZnPtfa9OkXcqAE+YREOFWA6PUhUFLVcR8lZo
-	 iqJmnxygQu+LQurvaBSGYmAfqA8UnDMm6gWY4GRdvarb78XVwMUQe6kIghKYKK17wbQ==
+	t=1796944177;
+	b=c+mf5T2uUfpnrwrozHikDjT98pBDEKXlbTTfCyh6JLJTjd9CH0mGFmiFt34d9zslgm56
+	 fiEy1WkMOby+YjO5cWiJSM/i9x3PokZcMEDKCMrMeZegOqca5armXQwxnEAAYSHeeKII9
+	 +n+MsS5Y6r161w5ZKSC2g8rXMSLJcWUID6gmFrKsb5jUg2AJaUl9PnZApMl81/DW591Cm
+	 q4/PLjQvrZEFlk2/HaKB0Z8kvAImhH7KxJrwkjYPK64ntfSuHDgcZYY5h3qVaklZgb+BR
+	 h8FP/loavgRIkJD+bLKUy8LjyJN1AcFuSblZteJpfDCQ+pJA5mOC5g0lYZMpJvETxWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944169;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=6ZNDlzOo5ONFIz/l1Wfu30CkqkqyY031AgEUctMJpRo=;
-	b=tNu6AULqgdu8Cz3406Vemzt3cPEQbqY0BeDO2pvg9vIsTv2KfruzeJzsaDsmYVeblUNf
-	 WOI5VZbE/hQUILwYNvIx2lh81t4SfM+JJbf9v3l3RSyHqZF4Zs76eDC6PurrvSWtYPNY9
-	 +Z3BAHJ2ELlkQCbNbtIjnjqUxNxOea5Lb1ihfAwgE86jgNXVw0iqLlY/EQN2pojmiY4fr
-	 RHZYeOOjWIOqJQI0tqnlYU9PWv8BBFOK5XKJl9iQd6R5Asee2bYJ6yjct8TH9QdC1C/TN
-	 ARkDMZVBZb2ChprBXyYBVbIamZ57uqIAlSdk7grDRN7n0u46MRstMWN0649pj7RJa7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XUWiEoVJzJz90RlS3QKHacKrWmVABUqNjqiezU0Ub+8=;
+	b=QtWT0jyUIL25jLO25YdP7dg6bVQ0K/fJJKsVLl1YrpBxn5plqjDSmMh/ctjMKGPyxvw4
+	 KFacAWbZg9Ly63J6KCt6E4w2QS3lYbayDPI+pRmRc+v9DdnDM3cpi1SIbi/1XSNzioGaz
+	 dxAloWpDJ3IhEeabh3iqyVz7QOoHQrm+Grg35A6W7F3oXTP3hY2s1u5sHcf1fM+LD2gwH
+	 686ph/Q4Xd2WFcBaxkAcaEJ3f5WTG1aEERt0baWiygrAEG404If4GEdFrBT9fcMX5oUP/
+	 gdVJKB23loNDSrk3qHI235gZYbdrI/DZUvJmc1YsxKhnZqrpUpSNJpypcKa3wvYJ2ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+btPi9U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XpfwRFMo;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB63606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:09:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40057606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40057606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+btPi9U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91ADC1F00A04;
-	Thu, 10 Dec 2026 23:09:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944168;
-	bh=6ZNDlzOo5ONFIz/l1Wfu30CkqkqyY031AgEUctMJpRo=;
-	h=Date:From:To:Cc:Subject;
-	b=c+btPi9UM8WJ1E1kZw1pcsLXmKiSu7o+/JnrLf4DEPkBNQR3LxEieoE1JImpSX21T
-	 q85qgx72oUJ0go0XESMjiu729dscpmUbopZddYBn5BCD4vlzZuvo14KiPD4NvI8pwg
-	 h1inZjm0Xcy2wEMCSqywiHZily96hFkJ0V2nrzIgt+jCt/EUlsUGGlMpboVhu+3eZP
-	 PDX2f3i1TfxMo2Qwczq4efh2Td7Eu/dHIRIOhhXmZs6V8Tcfi2rqhqgsncqhDUIJMq
-	 9YJiOQMtLJXY6LOpKTu1Id9mVJLAKb2T244qX7KPXbt6IxLVt5p5GcTkhN98Xjuyat
-	 WNSQfZrZJ5OCg==
-Date: Thu, 10 Dec 2026 23:09:25 +0000
-From: Conor Dooley <conor@kernel.org>
-To: soc@kernel.org
-Cc: conor@kernel.org, jic23@kernel.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 1/5?] RISC-V soc fixes for v7.5
-Message-ID: <20261210-skillful-opt-ab6b1eb1680b@spud>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XpfwRFMo
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a41f145599so22436f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:09:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796944176; x=1797548976; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XUWiEoVJzJz90RlS3QKHacKrWmVABUqNjqiezU0Ub+8=;
+        b=XpfwRFMo9SpruUPTz3Dw3XmUUdZN+XvofSaxeqCIaQQK05Vbb0Lfvz/JjSI/yju6Hy
+         OYX+Gyq15SMCkoDCfkDpki4ZFFTzHo39q+g2oE/MZS4FeJ60xSDTLesKW7OSf8Zf3WYX
+         yjtf5e6hwlZeMTPCRlYqmUMFteFs+pRIZY2jYLiHfKHeuzpBnZZPreXgtA00x1jXkGmX
+         U4xzWyBqWJ51brkiN/qzbt1t+sgEiXH34sQVu9RjRfscveYNmG7IHc/g3vPGRkiL4nmj
+         wClmLqJZ+Y+/HM1TJySZjZHxa/ycu/1sXxpLkxaH6fCqnf0t3Yp+Lai0AHsoKAYaKVo5
+         ew0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796944176; x=1797548976;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XUWiEoVJzJz90RlS3QKHacKrWmVABUqNjqiezU0Ub+8=;
+        b=MZcWctCZULcsLhwG7Rs+VlthK0b/kaBzrSG3oUbwwM1emAwfJBN9PlSu4V81Xpu8tM
+         RrNAH95z6hlI6mu0Rxnd30Q/3bPo9LL7CEqaI1e0P27lvHMAPyYEdoXREq4otDE2rfwL
+         Z2pnt3soKeIhuTpAs3LGNzsPrVg8+yV3u8A52pYxwaeKb7xykml0XGVt559v2/BXqkqj
+         beXGWMHlCwcqoKQSJiVxHSz2P9405SYKC+2CYYscuurqjFxXGG5BuRiTY/TCPjRW9675
+         lnsehl7xsT74qQcPEgt8FiQNzV+CJqQIj3fCPi5jEMxz7sPE1mMitmLF8J4b27I+OOp1
+         dCxg==
+X-Forwarded-Encrypted: i=1; AL+hErHD/XA2WXqh43uSb16lrEUoFKGJyH9zzYZ10khK2E7IH74wsIH7k4U3xx/hLDsgWt4elsJeRmZMlS72O2o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yMZKBVV3+Gyz0xspTWcVXOiFdrXIPgPLIA2+jQnS2TQIlpls7
+	X90YNfaK6k4wCc7QouXJ6SKgD8UBfU9WM7A8Qn9nV1cS2AB+OEyQMrk0
+X-Gm-Gg: AZFdTZdM3Tvje2oIrl4mFT4HV/gxAvuiXfVxRtdwcGlKDb4hEqBx8pD0GWQLsitdZaX
+	SA42FLq8Beqmh+qg/swaXAd3+oe8VdWjuLOhs1ISwYI7bxHHkRwuvLGJdGpbJxRmJxu1xuij5jY
+	hahNNMWF7zfvsuvdKJrgO8pC85/49K0GmuTgOAblkACYgfBWtCaeKPmscvuaCuaRvVYz2TZKToW
+	onxgz55z1UHXXwh4SGT/PPv2URE3rDlWmAmy8eaDUuD0f3Otj3Kqr40nZ1wGj5mdMyc5idl5oKn
+	G6XCmSdzLefE1qglxdXW4X8ZmCNBz0EM28ZxhVAcxubZ+pLhOngQqtl62glbqUwY/+JUwulFvuD
+	jWmhJk8PNE0ohb4OtdgiJhqqMoeTWt+si1eeI1R8WyvKV5uveYBOue+/17QXdST/Vz9RJwq+K20
+	s/VXbShGYo/k5VkAeDB/Mxdzxe2AjvY4MF4oEkku93RoYDcGG/ZWvLfXxmR3VGx56/q1GrRzZD2
+	xI5eNkpVzcx/x+yVJn23oiCu626/QIqhCP1sgUY2wwr5XNoIrPqORlbV6/+S22e1ZlliT6CIXF/
+	KY/PoGeOw6pEmJxs5+FV/btLdClh+p02aUT/mMDsU0CIOqcQATtvhZb9N2o4a4jcK0fJjEZkcbA
+	IskwJXLvVKnQddJD1dxe7K8QyJ8JQrAliGm0HJRtHU653Gt/oGG9j6HhkD5ao4LmRWPnAXwa2i0
+	X6SOl4+rQxLEoXqKizw4f/eh8gAakJiprvL6gSt3DBCu1OHkl5cHYztlYarIri05U/K4df
+X-Received: by 2002:a05:600c:c10f:b0:4bb:bf7e:e264 with SMTP id 5b1f17b1804b1-4bc279e907dmr9409975e9.2.1796944175503;
+        Thu, 10 Dec 2026 15:09:35 -0800 (PST)
+Received: from ?IPV6:2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc? (dynamic-2a02-3100-67b0-d2fc-6cff-2223-0f7a-b1bc.310.pool.telefonica.de. [2a02:3100:67b0:d2fc:6cff:2223:f7a:b1bc])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm6982615e9.4.2026.12.10.15.09.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:09:35 -0800 (PST)
+Message-ID: <8463d730-464c-4b64-9dbf-3d9d58322031@gmail.com>
+Date: Fri, 11 Dec 2026 00:09:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,67 +94,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NKk1K59A1tZce7Px"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v11 0/3] net: hsr: fix super-packet forwarding
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, shuah@kernel.org, kees@kernel.org,
+ petr.wozniak@gmail.com, qingfang.deng@linux.dev, fmaurer@redhat.com,
+ luka.gejak@linux.dev, bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com,
+ skhawaja@google.com, liuhangbin@gmail.com, stable@vger.kernel.org,
+ sdf.kernel@gmail.com, lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+References: <20261207213652.1989-1-xiexinet@gmail.com>
+ <179667978591.3307.1766115082988706789@kernel.org>
+Content-Language: en-GB
+From: Xin Xie <xiexinet@gmail.com>
+Autocrypt: addr=xiexinet@gmail.com; keydata=
+ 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
+ sNySbH3veZ/55EtlXA==
+In-Reply-To: <179667978591.3307.1766115082988706789@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---NKk1K59A1tZce7Px
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On 07/12/2026 22:43, netdev-bot+sinfo@kernel.org wrote:
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+Patch 1: I found this in testing. TCP through a PRP RedBox on a
+100 Mbit/s path only reached about 30 Mbit/s with many retransmits,
+while UDP at the same rate had no loss. This was on x86 with igb ports
+on 7.2-rc2. Turning GRO off on the interlink port brought TCP back to
+about 94 Mbit/s, and from there I found that hsr forwards a GSO skb as
+one frame.
 
-Hey folks,
+Patch 2: the lockdep report is from syzbot, see the Reported-by in the
+patch. The deadlock with a tc redirect from a port back to the master
+was raised by the netdev AI review of v10.
 
-This is basically a fixes PR that never got sent because I never got a fix
-that I deemed required sending the PR post-haste, and can be merged as a
-normal part of the merge window.
-
-Cheers,
-Conor.
-
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git/ riscv-soc-fixes-for-v7.5
-
-for you to fetch changes up to 6fdd47bf37367d2b5fa4318a8ab5b7477e71c8f0:
-
-  soc: microchip: mpfs-sys-controller: put the flash device reference (2026-11-05 18:38:35 +0000)
-
-----------------------------------------------------------------
-RISC-V soc fixes for v7.5
-
-Couple of fixes for drivers that probably came people using LLMs or
-other tools, hence I judged to be low priority. Two for SiFive's ccache,
-one for the system controller bits on Microchip's PolarFire SoC.
-
-Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      cache: sifive_ccache: propagate IRQ count errors
-
-Wentao Liang (1):
-      soc: microchip: mpfs-sys-controller: put the flash device reference
-
-zhang jiao (1):
-      cache: sifive: Add bounds check for interrupt count in probe
-
- drivers/cache/sifive_ccache.c               | 10 ++++++++--
- drivers/soc/microchip/mpfs-sys-controller.c |  4 ++++
- 2 files changed, 12 insertions(+), 2 deletions(-)
-
---NKk1K59A1tZce7Px
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxsxJQAKCRB4tDGHoIJi
-0mqKAQCGpWfGNzsESFVJ8wKQ4LR1Jc8DwqEqY2vvQ9EaJwCSvgD9GhHdf/eXi27u
-MmYqz74phiQamSndZJx9oKYrEqcQiQc=
-=FyBp
------END PGP SIGNATURE-----
-
---NKk1K59A1tZce7Px--
+-- 
+Xin
