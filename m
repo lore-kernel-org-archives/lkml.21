@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936972;
-	b=PqbhJP7yDGgnlsMQ1z5+pHNGWFWTDdX+QORUZiquvyeogD+ybnXaQlu2iQihvv2BjJ6p
-	 CEwRGKjj2cVJPez7Ksrsilq2lnIaZPeI2is18Q4jkeSyzmvneliFqfRwdIwTNqwX8K9It
-	 9qfPqjWdaQys7I+wEeolS8m3Wc52oNsBrZdXiYb+hqAY5v9p9R4re0s33w2KY4gb2E94i
-	 N4N1DXQgV2rfV8COkiVd5rrEkwoBoClFajVtHVIy8ZBpppwiV44t6F/K4E/Cn+hJbMRXS
-	 LOOBOyNeeoTxnykBXm0n1yBNGDbqYwW6ODkgh6QD/4yD3rzAGFXnlt/GPSS84FPMqOA==
+	t=1796937004;
+	b=Vj3MbmGM62uNzLzDc396YEZ9IAFNpw9vc6fMqMoWGl83qyRyAESnvPauDXuo6oUUIkmt
+	 5EchUzZXq26vOFQXfecph8HSsDrkjNm86gvK1GaGs66UbJFcsUoibMh4WoSzqh1ckkFmG
+	 lBUtc9j51ximAdVGD9MaUcZUvnt+EwKgLOS8d0JV/j868uN51s51ojgKeNLJXA5q9wi5j
+	 9P8ZkL9bGExtBZ17w8eOTYy3k6ZnW4MNylLrt6KxHc8QmIqsiUVHXDuqy5gObjS0/diXI
+	 gZ1KBf0m2SlWpcPFTZzRKZmi1/upYeRUze1/wS7MMLuKguZx9n1indbHu+1xjyLXs9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937004;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=F2Kh/s5W36XndOg7MGJIX0+euFplpA1LKV7DpAz0HOw=;
-	b=lI4qLxJc8N0IwLV9xsvkkDWb41/Skx+bI4CyH5sqEDgES6Zjl5zfIh9qZmtcs2K/S41E
-	 b1rGebU/lR53+56FCmTF6+phSlYyvmJWskCjjt2soXOS7T58Hw4/15vtHpGFwfy4A8LsB
-	 i/u1E3a9x3bnYMkodePxvjZEKnFLBhNBFZ13AjK8bn1wBsqcg2jNCLyrDHTh2GN2omd+6
-	 jbG1m5N7S61QJoFCxZGuYm2BLwF0edyMw8kFS+5CB/PsDpX/0dGBigmnCgEqinYMCy2Hy
-	 EY4yGuEJbn7En55cUqhsX68N6k/nF4hf3lyn1mJ/4lSZbh8VWcVdsF87LBUn9OFl73w==
+	bh=42Qza3uS5Hj87am45gQIO9khP1lAUftFYTLhij8ZzbM=;
+	b=QLjoboXXK/VFzuqQ0WNEREjCBB+vZe8J1XXhJvLkdeFnCbbAFXbywewYwuoxTyIZ7fuq
+	 vH5KILPoQPA/exd9qpBulQAQ8qFWl/kJ6afRkXAPF8yGuJ1oD4PX97BKauFxl96+ocjN5
+	 M6JFLIwuSJbJpImdWPx0dM7Tt6XieFoNSny5QXJQqOEIE0G2GLaKXpycZQ7L5h9uuaZP0
+	 xt/f+vMHzWfPNU9P6AVe7URUNWBxoaxzDdwngTUGJrgoetYQCpiH1CWcw7U0wlH6V9bwW
+	 fZlrs2+v4yAdPQWfs9PF1n76glZGPm1jI/L0OLL5E9FET1PB0qVn/MJ7bBGErIjeIuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV4rUjkQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K+gY/lud";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5C9606A335
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEADF606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV4rUjkQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42CBE1F0092B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:09:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+gY/lud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B037F1F00A13
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:10:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936972;
-	bh=F2Kh/s5W36XndOg7MGJIX0+euFplpA1LKV7DpAz0HOw=;
+	s=k20260515; t=1796937004;
+	bh=42Qza3uS5Hj87am45gQIO9khP1lAUftFYTLhij8ZzbM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QV4rUjkQZRWbMuiB3lhxZLBv5l40FFEG2oZPa6aiMYj7dgxGPV9m2f2nQuVhu5Ykc
-	 Yo1jOQOSGZXfYnaNIyS9jaPO2K7aBQBxjCg86Tw+LSqfzllA9CdpQ6zVHF2TFnkB7E
-	 5gxoYq2VRJVpXstBqxjuRn37Mlzbq1jw7YFLRrRsdD7i6ZEtptdSX60eA0CEKq87px
-	 a2uvG3Wp5wjrSidKPTClEZLJUnAssktD6aCkOzXmb19wGtrOQSoeVSZiUJZwmO3AmB
-	 30Ar+2Zsp29zYP7dqYEIRvXH4WwwbnUVEDiCAeTLzIWqhul7SWKiaV5+487QEfgsFL
-	 hQw96hjcSvOPw==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b049886bb1so2059201fa.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:09:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFM7o5NErL5Dx4wtvYQ81c24F/jQNbqiKwAFSWrVVe5SENE+YWuTwuYsrT62GV9aADaERzlntNQKFjxwtI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzWNMOITIRTzpPCZXu0TzErANeuR5OrAyZiwKYfGTMsqotq/Bs
-	t5sQYU6BhbkTh5mTaKAZSNlbAarvN98LRqkAwm9S/HARh7/G6bYnh6Wq4GKUQKrQy84rG+6kpUw
-	v6sDswvKTatsbOWQjCypC0ilzSkABN2Q=
-X-Received: by 2002:a05:6512:3e08:b0:5bf:cf80:dfd8 with SMTP id
- 2adb3069b0e04-5c505524f39mr113622e87.23.1796936970750; Thu, 10 Dec 2026
- 13:09:30 -0800 (PST)
+	b=K+gY/lud6QaKH20b0JDf2bT/tGKrnnggsuZoPLOm+Lm3sCKah2xG1cc++ahP4lrDv
+	 wE1Lfcu1MhCBJz7wOMUBdfRYh+Zkpda7zCld/n2q41blp4tGSfFImqoO+C/Hdc6cpl
+	 YEKTRa9ew8TxD93GzROI1XrxBxSJlTfZ98FGzeEfOhZS0XOUkD1awdMgknxINM+0aT
+	 gC2kK5pLP2Ym7QgGb0ZW8fCdY5kpIfRvEfXXqafH5w3B1VRy7JZfy2XnRnaNAo57/+
+	 EWFCyN9I1pr8MRk1GYO0Y7GhGJZqRrx3rxZdOKYQXwio1DgREz0Kyg8yRtng8czzUA
+	 BJJVM7IEopq5g==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so92274e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:10:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE5YZ8eMf9KbF+lBakKWzxeJP/74K63bCMxzwCdJIHe0P8mr4qoiOlbIRAlOvedgcvuZfH7fSv8fgM3hGk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZpxQTotM/u/mwOTKNfuf6YoIsTF1OsvI7CfkzsR0wgZUnSiKH
+	uDmTKUBWzxNzxiG/9fc2WcrL/5SlowceMFPKJ1HptkSwumKL2lAPp3T5DS9kwpGzNulMPClAUvv
+	mLDHVCFMQb45+rqzkLIwY4X2Vi9wWI2Q=
+X-Received: by 2002:a05:6512:b9a:b0:5bf:b144:fcbd with SMTP id
+ 2adb3069b0e04-5c505536404mr98691e87.42.1796937003496; Thu, 10 Dec 2026
+ 13:10:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,44 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208061140.48723-1-zhongqiu.han@oss.qualcomm.com> <axejqgU72nVuYqCi@vireshk-B250M-D3H>
-In-Reply-To: <axejqgU72nVuYqCi@vireshk-B250M-D3H>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 10 Dec 2026 22:09:15 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gWrHQqhLym=obie5gXOv3b_QRhFR+aQp5xAAUdW2-LGQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pCgicrgCVxnIcyMC7L6y9bfAXLGcOzlXjdqYP3bWIxV3s3T0eEO4VXznw
-Message-ID: <CAJZ5v0gWrHQqhLym=obie5gXOv3b_QRhFR+aQp5xAAUdW2-LGQ@mail.gmail.com>
-Subject: Re: [PATCH] MAINTAINERS: Add myself as cpufreq reviewer
-To: Viresh Kumar <viresh.kumar@linaro.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261124100746.3887616-1-john@phrozen.org>
+In-Reply-To: <20261124100746.3887616-1-john@phrozen.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:09:48 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkRqhVg_QZLuuct9k=kUJJBQv9EA_7FhOBM9GbNdA4pPA@mail.gmail.com>
+X-Gm-Features: Aa3M54qw9F0ouK1_T4rPeaES9Hk6mkJpV-1IKvvpFfXZpSGslo7sKRLY7W4y_Sw
+Message-ID: <CAD++jLkRqhVg_QZLuuct9k=kUJJBQv9EA_7FhOBM9GbNdA4pPA@mail.gmail.com>
+Subject: Re: [PATCH] dt-bindings: pinctrl: airoha: limit the conf pins to the
+ largest pin group
+To: John Crispin <john@phrozen.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Lorenzo Bianconi <lorenzo@kernel.org>, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	Christian Marangi <ansuelsmth@gmail.com>, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
+	zhengping.zhang@airoha.com, linux-kernel@vger.kernel.org, 
+	Conor Dooley <conor.dooley@microchip.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 7:29=E2=80=AFAM Viresh Kumar <viresh.kumar@linaro.or=
-g> wrote:
->
-> On 08-12-26, 14:11, Zhongqiu Han wrote:
-> > I've been actively reviewing cpufreq changes across the core, governors
-> > and drivers, and will continue to do so.
-> >
-> > Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> > ---
-> >  MAINTAINERS | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 0b3804f6b3a5..b9f86c425593 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -7085,6 +7085,7 @@ F:      drivers/cpufreq/virtual-cpufreq.c
-> >  CPU FREQUENCY SCALING FRAMEWORK
-> >  M:   "Rafael J. Wysocki" <rafael@kernel.org>
-> >  M:   Viresh Kumar <viresh.kumar@linaro.org>
-> > +R:   Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> >  L:   linux-pm@vger.kernel.org
-> >  S:   Maintained
-> >  B:   https://bugzilla.kernel.org
->
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+On Tue, Nov 24, 2026 at 11:07=E2=80=AFAM John Crispin <john@phrozen.org> wr=
+ote:
 
-Applied as 7.5 material, thanks!
+> A conf node holds the pins of one peripheral. The bindings allow as
+> many pins as the SoC has, so a node can name pins that do not belong
+> to its peripheral.
+>
+> Use the size of the largest pin group of each SoC as the limit: the 17
+> pins of pnand on the AN7563, AN7583 and EN7581, and the 8 pins of
+> pcm_spi on the EN7523.
+>
+> Suggested-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: John Crispin <john@phrozen.org>
+
+Patch applied!
+
+Yours,
+Linus Walleij
