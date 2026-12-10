@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888760;
-	b=Ab1PA19yP8WB2w6CSfQRAUDtl410TcLJZ+jhgyo6IbdT/ngGOM4ANzsd91JRk4Anuoep
-	 z7z21YpQxG7XfTSRPTW0ewfz2IdQGzVbuV4KohCxr8kg4AYwYsqwQR9ZSydfM8FoNBBhK
-	 EKqHLKtfQOFMOWD6NtPi1NJIdnkN5BgF/whC3OyG9BaEjsjwMViQkIUDs0uDHr6/wchMz
-	 f9BOGQctMhej4KaD1KRKpG5winaCvu8k8tgOQTIrgJi2XFpfqcbo8b0yo6Rb9GVTiRfAJ
-	 zMbkMHso0jEoZDzWXPK2OKpWydIYuEzpWbzQdYWd98Ayc8sMIddsJRkx9oM8KnbQA4w==
+	t=1796888782;
+	b=REEehNRnnf7pOcF9f+/kyCWUmyAK0mOs0c9Yk4cfo13T+vs3QLfyHpeLBBgdAscRpynW
+	 RQf/MulGzy0UJ2O2LNZ3ooDClWC4dGDMnFtptrgiV/w4wEzcZssq0y8q5ArR/m0bFp9qm
+	 CIuduebs8TwzsU129W3ZQPKYV/0kHrrqKN2Y9WisB5WTONkMViIjcQiI89RitxM3NKjxs
+	 Mr3gebBqE/+hSf1zEOm4MK8XteWekoyVZzW1UqY90Tfv7lqg/OAHMNmExIDpGnHctpzTu
+	 pZ3ZxqKFn4g2Fa56m2USjz8fmGaKt3AmpOBZTlSNdDPuuIswjMLuGNqamURpgPkXy1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888760;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pu5yNuTkA6Hb+mZAuOZDHzC7A5mcwPPY1Q2a2/3dvt0=;
-	b=DtuLXbt6J3auG2Lkwt5hUeGSZMpxzJwN3sHz/HJNLkf83KeiXMnFRqAZIouf6AGz4LAd
-	 btzOIknR5mzfyfCZATGRtlvhAYHucSL9pI5MfIpHmTeTAu48s03dax+Z28UXlXffssEh8
-	 yH6l6N/eHPNjoGjO/ytWvbgrNkb2zEDQN1D+Y3x9fZ9Tp6virwbqXK8wYdOwnkGkNooAC
-	 0jVjpa0zA74mJ7WpjHobqndm/bJT16eoBV2pD6YnUQVpjaxfkcL2d1iIrpdUh1pJDDpE8
-	 s8ar1kVn/H7sy7Ln6jhT0wQROO7FK1S4fQ/dKbq+q3jPtavqJ2CPlIQsSyse/msesow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=si8EjTbbD8BOfyoX7wYDXR3Utz9tJTxswO2nLb99260=;
+	b=SfoG0M9gPSShhYyYeUAN8FVyymVwAHfqmky0h1MnW8xN4+rGieFCPI++u3tlvnXsFNt8
+	 Ib1dJSUjxRKkVdKhR2beAzZiaIJIEbtBUhtMtGSxeWjz6l8mY9ZU4v8qhauS8qZliC2RS
+	 YRuQsxFqHar5EhzzWLEwahvThxZ2M8rSM8gNxdyz5/7mNqlLdQwsKgpjl57ndR/M6gXPc
+	 jhl9jp0pXtxP1mqrBWfBMOafdKO45HnuCk7s5l5WK9Ptwtx+Ubm2VR5BWUrhVijqkduP7
+	 zQTGa3pmvZ8ibO53vrvvD2zGdxfB2XHLaWl162rkPgoPzki3Gg7y1RgHVynb/pkVrJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U79+PqhK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="PsZs/HYM";
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430DC606A31A;
-	Thu, 10 Dec 2026 07:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0257C606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0257C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U79+PqhK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599D11F00936;
-	Thu, 10 Dec 2026 07:45:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888759;
-	bh=Pu5yNuTkA6Hb+mZAuOZDHzC7A5mcwPPY1Q2a2/3dvt0=;
-	h=From:To:Cc:Subject:Date;
-	b=U79+PqhKt1xkPI7eyBYoTMpLHAOz36xWxIWMdAfiowLuphUkHZ+SqPrH3ZFmpw5RR
-	 JUX83vgItzBaYGUJHNOv5LvwPnfKwgAD0xEzrtuWRCilIXNEKb1ITRGp1PUZc9FM0J
-	 TtddGQBxQ1cSqTQK9nJybJqeBQivUWWPtY/+FbEHbHRK4APPfQWsgjayVAV843/GnT
-	 9Mh7+zyu7NhU2SyjPD8tRec8aTCIEl5sJp+hKBXSUACBr7v6uNVTxnkPvZeragmHBn
-	 kr0X5opKcxzcRnT/I+ntjfXyZ9wOFoY2SPmhEZkOqjQXaaGcsDEVHCbgsim7/hgZNT
-	 yO7wwlWyZZqiw==
-From: Eric Biggers <ebiggers@kernel.org>
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	linux-kernel@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] random: fix missed callback race in execute_with_initialized_rng()
-Date: Wed,  9 Dec 2026 23:45:48 -0800
-Message-ID: <20261210074548.49503-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PsZs/HYM
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so1645165f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 23:46:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796888780; x=1797493580; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=si8EjTbbD8BOfyoX7wYDXR3Utz9tJTxswO2nLb99260=;
+        b=PsZs/HYMj4L/NPCZrF3B1ai7QqL5vafxZbr7ERlfnPk3iQZENJDjU374wVApLTzPwd
+         WnfeSpwNJKxrud4dngdCSotJTRFzBRc4PjMMT+LgNtt07Dr30xGbjK2k/ooqX1BDkdvI
+         KZBHsgd4vtzOrWVoGLf8T47+9umlENXn9EI9vsQixJsrCYNvcdDb16uP70SRkO9wPGHm
+         YPJlZXfA8zVduO91DtRxVloeGYqW+zRMnx/Z6N5mWyYOXdNaeKAa/dsA1ok71LY9lVwj
+         /SLTcFKY7ZTSQt88OTOgulMfvyV7dl0JPvp/MXrypTKHdImnOz9sIDPaWd4812FnkHGw
+         K1sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796888780; x=1797493580;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=si8EjTbbD8BOfyoX7wYDXR3Utz9tJTxswO2nLb99260=;
+        b=sNQQf899Hz2I1HZ6FHKVZVRqW1S3bsC6S+b67usyKRFgM4LLq6dCWEO02tW5rW8ZgO
+         Zu7zwMO6IZWg37sEgu1UxUY68vn8DfKBjXbJFAoPNL0xNMGGxG81rDhoGSSvsul4dzA/
+         zd+jjJUMA66iuQbQnFq1u0nFn54c9iNWywiShMvNlL4E9GqRJL/tzqMmmNXqjOd5DPfn
+         /6ENN7sK8tY9TKklYWsIoFtTzV8IZ9xUqvuEHbQn3cbBuhEcRkmvHqoIv5gnn3m/UayZ
+         Dy6bBfIWZwIeRolU5KGgHouXqkF4bRXvLOdSuXmh5lctNt0FtsAioE45NwfDlcjKig/5
+         9xlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnsV5B6sSMgJinGIbybL5rL5sGLucTUpOszP8s0/VzQcNJ+Q2DATHbNvoNYrv3g0mHwX2chd25PdZq2+o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZD/LLZ6RZet68pMX8PJTV8Benvb3sv6I+aPL+tGRBABtQVTQ5
+	kHXBGGNHCpNqQFpZb+xwcSllqMzkb9CWqF2+I7Tr4pa61bUFK5oCZkxB3Se4wZH72McwoNqnmdC
+	Zu4rybWCh5kpospiWQQ==
+X-Received: from wroh3.prod.google.com ([2002:adf:f183:0:b0:4a4:9532:3736])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:4205:b0:4de:e73b:d356 with SMTP id ffacd0b85a97d-4e04b781e39mr8670573f8f.26.1796888779991;
+ Wed, 09 Dec 2026 23:46:19 -0800 (PST)
+Date: Thu, 10 Dec 2026 07:46:17 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,75 +75,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210074617.442306-1-tarunsahu@google.com>
+Subject: [PATCH] mm/memfd_luo: avoid invoking OOM killer when migrating folios
+ out of CMA
+From: Tarun Sahu <tarunsahu@google.com>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, Mike Rapoport <rppt@kernel.org>
+Cc: kexec@lists.infradead.org, chris@chrisdown.name, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Tarun Sahu <tarunsahu@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-execute_with_initialized_rng() checks crng_ready() and registers the
-callback under random_ready_notifier.lock.  However, _credit_init_bits()
-calls atomic_notifier_call_chain(), which does not take that lock.
+memfd_luo_migrate_folio() migrates existing folios out of ZONE_MOVABLE
+and MIGRATE_CMA (including KHO bootmem) before preservation using
+GFP_USER | __GFP_NOWARN.
 
-Thus, _credit_init_bits() can mark the CRNG ready and run the notifier
-chain after execute_with_initialized_rng() sees !crng_ready() but before
-it registers the callback.  The callback would then never run.
+Because neither __GFP_RETRY_MAYFAIL nor __GFP_NORETRY is set, an order-0
+migration target allocation (including order-0 folios produced after
+splitting a large folio) can enter __alloc_pages_may_oom() and invoke
+the global OOM killer when non-CMA ZONE_NORMAL has no reclaimable pages
+left.
 
-Fix this by changing random_ready_notifier to a raw notifier chain
-protected by a spinlock held in both functions.  This also removes the
-cast to struct raw_notifier_head *.
+Preservation is a recoverable control-plane operation. If non-CMA memory
+cannot be freed through direct reclaim and compaction, failing
+preservation with -ENOMEM allows userspace to handle the failure
+gracefully instead of killing unrelated tasks.
 
-With this change, callbacks invoked by _credit_init_bits() now run with
-IRQs disabled.  That's fine, since execute_with_initialized_rng()
-already invokes them with IRQs disabled when the CRNG is already ready.
+Add __GFP_RETRY_MAYFAIL to mtc.gfp_mask so the allocator still attempts
+full direct reclaim, compaction, and retries, but skips the OOM killer
+and returns -ENOMEM to the caller.
 
-Fixes: bbc7e1bed1f5 ("random: add back async readiness notifier")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Fixes: db8da4fd667e ("mm/memfd_luo: don't use memfd_pin_folios()")
+Signed-off-by: Tarun Sahu <tarunsahu@google.com>
 ---
- drivers/char/random.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ mm/memfd_luo.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/random.c b/drivers/char/random.c
-index b4da1fb976c11..12428681ff695 100644
---- a/drivers/char/random.c
-+++ b/drivers/char/random.c
-@@ -87,7 +87,8 @@ static DEFINE_STATIC_KEY_FALSE(crng_is_ready);
- /* Various types of waiters for crng_init->CRNG_READY transition. */
- static DECLARE_WAIT_QUEUE_HEAD(crng_init_wait);
- static struct fasync_struct *fasync;
--static ATOMIC_NOTIFIER_HEAD(random_ready_notifier);
-+static RAW_NOTIFIER_HEAD(random_ready_notifier);
-+static DEFINE_SPINLOCK(random_ready_lock);
- 
- /* Control how we warn userspace. */
- static struct ratelimit_state urandom_warning =
-@@ -154,12 +155,12 @@ int __cold execute_with_initialized_rng(struct notifier_block *nb)
- 	unsigned long flags;
- 	int ret = 0;
- 
--	spin_lock_irqsave(&random_ready_notifier.lock, flags);
-+	spin_lock_irqsave(&random_ready_lock, flags);
- 	if (crng_ready())
- 		nb->notifier_call(nb, 0, NULL);
- 	else
--		ret = raw_notifier_chain_register((struct raw_notifier_head *)&random_ready_notifier.head, nb);
--	spin_unlock_irqrestore(&random_ready_notifier.lock, flags);
-+		ret = raw_notifier_chain_register(&random_ready_notifier, nb);
-+	spin_unlock_irqrestore(&random_ready_lock, flags);
- 	return ret;
- }
- 
-@@ -730,7 +731,9 @@ static void __cold _credit_init_bits(size_t bits)
- 		crng_reseed(NULL); /* Sets crng_init to CRNG_READY under base_crng.lock. */
- 		if (system_dfl_wq)
- 			queue_work(system_dfl_wq, &set_ready);
--		atomic_notifier_call_chain(&random_ready_notifier, 0, NULL);
-+		spin_lock_irqsave(&random_ready_lock, flags);
-+		raw_notifier_call_chain(&random_ready_notifier, 0, NULL);
-+		spin_unlock_irqrestore(&random_ready_lock, flags);
- 		if (IS_ENABLED(CONFIG_VDSO_GETRANDOM))
- 			WRITE_ONCE(vdso_k_rng_data->is_ready, true);
- 		wake_up_interruptible(&crng_init_wait);
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..91aa938299b8 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -138,8 +138,12 @@ static int memfd_luo_migrate_folio(struct folio *folio)
+ {
+ 	struct migration_target_control mtc = {
+ 		.nid = NUMA_NO_NODE,
+-		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
+-		.gfp_mask = GFP_USER | __GFP_NOWARN,
++		/*
++		 * Not movable, so the target is neither in ZONE_MOVABLE nor
++		 * CMA. Exhaust reclaim and compaction, but fail with -ENOMEM
++		 * instead of invoking the OOM killer.
++		 */
++		.gfp_mask = GFP_USER | __GFP_NOWARN | __GFP_RETRY_MAYFAIL,
+ 		.reason = MR_LONGTERM_PIN,
+ 	};
+ 	LIST_HEAD(source);
 -- 
-2.98.0.rc0.2.g460126620f
+2.56.1.915.g69d5ec7298-goog
 
