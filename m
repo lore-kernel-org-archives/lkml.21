@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896921;
-	b=Qd8SzI21cYo6dztbcYK8Wr9swxDJwQZfYt5SnYEjUcOel+hXFEIKpF2j6f317ONOeODZ
-	 57SXJZV/Rvs4fwt2PlzSfe2iT/sgYcngBYtU5cBzl+GqwwETMg6Ljlh0D4dF5FM5Zi18Q
-	 oSvI8Y+u6L4rVB0EVWGiLAiQ6Q1y3Ik5UobEWn5HYY8leoo6LJkTQhVvBd7+0aIUfrcgx
-	 ab0b1Trn88oo9kk50ZwaZKRdclIF5HpjyitG9MyKvMojiEMJ9QMf8JSfY4RM0/yRYuN2e
-	 7ND2sfrnSvxtDuvFH/YOAbCQZg2j0hjpABHxKhRx+eWLSFaEoA1cHZ2LejXtt3Jq9Ew==
+	t=1796896918;
+	b=Ces0pseqDz745QJEh22fETGhMv/T4YxXj36rQkN5Ju1sXVXO4P7EFAR4jv72ALRRG41l
+	 P7c5WZw/sQCnodnVilx04XRMNWITdjQNtZQK1pbX3yeDJBe0h0VDXIP22boBqe27eP/bN
+	 94gZisaeD11BGJbDJ/IO9+BweoppFTfYtU/kxSqef7P21ty5RgJMR5EEyeZgKvgImJIsM
+	 LstHPmybcGzreMQU29P3oOSZ96/y4r7mc882QSJCHule5EMUemq1OSOlqptxOLKATWZnp
+	 +H4z8Jg7w3pO5EuaJ60bB64ur+cs6D8bkaCm4wk/fDK0MiTYUdmeC1jry2/TlFVOmrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896921;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=hniYdWUTCndP1NeuqQIr7LqO5Iq4wCMz8s58QmzZUnM=;
-	b=1gb98PjvXOkuT+Kl48LqMiLkEkvYfnxtp+RKit8IxZldyLHtLk10Zfo+yWpdC2k+Qdez
-	 wGWwHYL2LjywY/UdkInLl9iNew4NMTcy55F1elfbEZmeElQYRzBJb5uAbD6muTYz0stQR
-	 Cl1vMSmMc2BUy0DqW4mnXPRjMf/PDiOxgWsW9mtLhGenFeL/aHic2mCUbcF5u+bL0xR1w
-	 /TCmZfGJqHVREcz7Ejx2peRZZDl/o5Xdsx36lU4nyrHxb8ZFhZtFJ+Q9hhLozRcwvqCsJ
-	 DKjVrbMv3ydIFp0o2uJVI8EFVFxhEY7XSUEFiTYinatyErjpBQSzf2Q7kT2kA5Hyd0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896918;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=lbhTM8rmq2LqE6BvYpubS3bqgHm/PsCd+pBpKnCoWDs=;
+	b=AgvwE5WSLcTfXcSd4VSoE1iX/2tb+aBcBoPr3JYjspsYWW7v+fHQ1aODPhpNTuLANre5
+	 KlBCjx5y7RWqUadHF2BBtXOOV2aGlOhWMoEjj9Q+N7SyZ+NpQHgSuyL/KuBoNHpKS6MEV
+	 F8hn1oDJCQ5qOu74dXG9ti41YB2ZX0NRoDC3Q9OUedqxEuqiOTEVhQED0Rd/rmDOOoa1y
+	 kff+og3AkxLXMi353CeWhJRZlQhbtmYNZNnS8+bBkTaDSBvDXzZwrKLfzjCBuq8A9C529
+	 HcaiO1JDk452y/VMQPRJopeHCD35Ro/0ppu06murvLgz2m9bIpVOngdgHLHCe+fr7KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andestech.com;
-	spf=pass smtp.mailfrom=andestech.com;
-	arc=none smtp.remote-ip=220.128.198.184
-Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=isGczI34;
+	arc=none smtp.remote-ip=47.251.158.174
+Received: from mail-m158174.netease.com (mail-m158174.netease.com [47.251.158.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AA260A2601;
-	Thu, 10 Dec 2026 10:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AA260A2601
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0dja065761
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 10 Dec 2026 18:00:39 +0800 (+08)
-	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
- (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
- 2026 18:00:39 +0800
-Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
- (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
- 2026 18:00:39 +0800
-From: Randolph Lin <randolph@andestech.com>
-To: Conor Dooley <conor@kernel.org>
-CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-        Geert Uytterhoeven
-	<geert+renesas@glider.be>,
-        Magnus Damm <magnus.damm@gmail.com>,
-        Lad Prabhakar
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
-        Randolph Lin
-	<randolph.sklin@gmail.com>,
-        <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Mina Hui-Min Chou <minachou@andestech.com>,
-        Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 02/16] cache: ax45mp_cache: rename AX45MP-specific identifiers to generic ANDES
-Date: Thu, 10 Dec 2026 17:59:54 +0800
-Message-ID: <20261210100008.3628967-3-randolph@andestech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41449606A6B8;
+	Thu, 10 Dec 2026 10:01:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41449606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=isGczI34
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 707278ddb;
+	Thu, 10 Dec 2026 18:01:44 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v7 3/5] pwm: rockchip: Add support for PWMv4
+Date: Thu, 10 Dec 2026 18:01:29 +0800
+Message-Id: <20261210100131.2726134-4-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
+In-Reply-To: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,367 +77,536 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
- ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0dja065761
+X-HM-Tid: 0aa25f66d5f603a8kunm07bfe31b135fb2
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBhPVh0dTU9CHk1CSk4ZTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=isGczI34ONXoAHTf9TyPlyQZAVw0u9F2I9+JMLzQ2uJ0bv9iIh7r2fsKsooE5J8BPk9m50/npoqb1DrTHZCg7NgMDmx9W1uWrFpF/9P4QbQGX/d4Jr6FNB3q+hMjQmA1UZK//lQzB8y7XzxoMDuFryc2kP4PFsHh/Q7QqA3PDao=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=lbhTM8rmq2LqE6BvYpubS3bqgHm/PsCd+pBpKnCoWDs=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Mina Hui-Min Chou <minachou@andestech.com>
+The Rockchip RK3576 brings with it a new PWM IP, in downstream code
+referred to as "v4". This new IP is different enough from the previous
+Rockchip IP that it warrants its own set of driver data.
 
-The Andes cache driver is not limited to AX45MP; it can also be used
-with other Andes CPUs such as the A27L2. To prepare for SoC support
-(Allwinner V821 with an A27L2 CPU), rename all AX45MP-specific
-identifiers to use generic ANDES prefixes.
+Merge its support into the existing pwm-rockchip driver. The PWMv4
+generation function is driven through the PWM core's waveform API. The
+shared regmap and clocks are obtained from the PWMv4 core device.
 
-This is a mechanical rename with no functional change:
-- Kconfig: AX45MP_L2_CACHE -> ANDES_LLCACHE
-- struct: ax45mp_priv -> andes_priv
-- macros: AX45MP_* -> ANDES_*
-- functions: ax45mp_cpu_* -> andes_cpu_*
+Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
-Update the Kconfig prompt and help text to match, and re-align the
-continuation lines affected by the shorter function names.
-
-Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- drivers/cache/Kconfig        |   9 ++-
- drivers/cache/Makefile       |   2 +-
- drivers/cache/ax45mp_cache.c | 142 +++++++++++++++++------------------
- drivers/soc/renesas/Kconfig  |   2 +-
- 4 files changed, 79 insertions(+), 76 deletions(-)
 
-diff --git a/drivers/cache/Kconfig b/drivers/cache/Kconfig
-index 1518449d47b5..68e6e4aead21 100644
---- a/drivers/cache/Kconfig
-+++ b/drivers/cache/Kconfig
-@@ -10,11 +10,14 @@ menuconfig CACHEMAINT_FOR_DMA
- 
- if CACHEMAINT_FOR_DMA
- 
--config AX45MP_L2_CACHE
--	bool "Andes Technology AX45MP L2 Cache controller"
-+config ANDES_LLCACHE
-+	bool "Andes last level cache controller"
- 	select RISCV_NONSTANDARD_CACHE_OPS
+Changes in v6:
+- Merge the PWMv4 support into the existing pwm-rockchip driver instead
+  of adding a separate pwm-rockchip-v4 driver.
+- Drive PWMv4 through the waveform API, keeping the legacy revisions on
+  their apply/get_state callbacks and selecting the ops per compatible.
+- Bind to the "rockchip,rk3576-pwm-output" function child and use the
+  parent's regmap and clocks instead of mapping registers directly.
+- Drop the manual pclk enable/disable around register accesses; the
+  parent's regmap gates pclk for each access.
+- Remove the PWMv4 debug prints and include the shared
+  rockchip-pwm-v4.h header.
+- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
+  the period/duty/offset constraints.
+- Enable the functional clock and take the rate lock before writing the
+  registers, and disable the clock after the writes.
+- Wait one full PWM period before disabling the functional clock, so the
+  output settles at the inactive polarity (as done downstream).
+- Latch the parameter registers with the CTRL_UPDATE strobe before
+  setting PWM_EN/PWM_CLK_EN.
+
+Changes in v7:
+- Bind to the "rockchip-pwm-v4-output" MFD cell instead of an OF
+  compatible, following the single-node binding rework. (Conor)
+- Select REGMAP, as the driver uses the regmap API. (Sashiko)
+- Zero the duty offset when the duty rounds to zero, avoiding offset
+  equal to period. (Sashiko)
+- Use DIV64_U64_ROUND_UP() for the unit conversions and the disable
+  delay, as DIV_ROUND_UP_ULL() truncates its divisor to 32 bits.
+  (Sashiko)
+- Keep the clock and rate-exclusivity accounting balanced via
+  pc->rate_exclusive when firmware left the channel enabled in another
+  mode. (Sashiko)
+- Compute the disable delay before updating the registers. (Sashiko)
+- Read the registers into locals before storing them into the packed
+  waveform struct. (Sashiko)
+---
+ drivers/pwm/Kconfig        |   1 +
+ drivers/pwm/pwm-rockchip.c | 346 ++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 344 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+index 729776086879..237936d8c177 100644
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -633,6 +633,7 @@ config PWM_ROCKCHIP
+ 	tristate "Rockchip PWM support"
+ 	depends on ARCH_ROCKCHIP || COMPILE_TEST
+ 	depends on HAS_IOMEM
++	select REGMAP
  	help
--	  Support for the L2 cache controller on Andes Technology AX45MP platforms.
-+	  Support for the cache controller of Andes CPU cores such as the
-+	  AX45MP and A27L2. It provides cache maintenance operations on the
-+	  L1 data cache and the last level cache (LLC), which are needed for
-+	  non-coherent DMA on cores without the standard Zicbom extension.
- 
- config SIFIVE_CCACHE
- 	bool "Sifive Composable Cache controller"
-diff --git a/drivers/cache/Makefile b/drivers/cache/Makefile
-index b3362b15d6c1..290aa238b2e2 100644
---- a/drivers/cache/Makefile
-+++ b/drivers/cache/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
--obj-$(CONFIG_AX45MP_L2_CACHE)		+= ax45mp_cache.o
-+obj-$(CONFIG_ANDES_LLCACHE)		+= ax45mp_cache.o
- obj-$(CONFIG_SIFIVE_CCACHE)		+= sifive_ccache.o
- obj-$(CONFIG_STARFIVE_STARLINK_CACHE)	+= starfive_starlink_cache.o
- 
-diff --git a/drivers/cache/ax45mp_cache.c b/drivers/cache/ax45mp_cache.c
-index df40dea7b0d9..4f9b8a9ad969 100644
---- a/drivers/cache/ax45mp_cache.c
-+++ b/drivers/cache/ax45mp_cache.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * non-coherent cache functions for Andes AX45MP
-+ * non-coherent cache operations for Andes Platform CPUs
-  *
-  * Copyright (C) 2023 Renesas Electronics Corp.
+ 	  Generic PWM framework driver for the PWM controller found on
+ 	  Rockchip SoCs.
+diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
+index 050ca8aad0ca..1e45d692daf8 100644
+--- a/drivers/pwm/pwm-rockchip.c
++++ b/drivers/pwm/pwm-rockchip.c
+@@ -7,14 +7,17 @@
   */
-@@ -14,72 +14,72 @@
- #include <asm/dma-noncoherent.h>
  
- /* L2 cache registers */
--#define AX45MP_L2C_REG_CTL_OFFSET		0x8
-+#define ANDES_L2C_REG_CTL_OFFSET		0x8
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/io.h>
+ #include <linux/limits.h>
+ #include <linux/math64.h>
++#include <linux/mfd/rockchip-pwm-v4.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/pwm.h>
++#include <linux/regmap.h>
+ #include <linux/time.h>
  
--#define AX45MP_L2C_REG_C0_CMD_OFFSET		0x40
--#define AX45MP_L2C_REG_C0_ACC_OFFSET		0x48
--#define AX45MP_L2C_REG_STATUS_OFFSET		0x80
-+#define ANDES_L2C_REG_C0_CMD_OFFSET		0x40
-+#define ANDES_L2C_REG_C0_ACC_OFFSET		0x48
-+#define ANDES_L2C_REG_STATUS_OFFSET		0x80
- 
- /* D-cache operation */
--#define AX45MP_CCTL_L1D_VA_INVAL		0 /* Invalidate an L1 cache entry */
--#define AX45MP_CCTL_L1D_VA_WB			1 /* Write-back an L1 cache entry */
-+#define ANDES_CCTL_L1D_VA_INVAL		0 /* Invalidate an L1 cache entry */
-+#define ANDES_CCTL_L1D_VA_WB			1 /* Write-back an L1 cache entry */
- 
- /* L2 CCTL status */
--#define AX45MP_CCTL_L2_STATUS_IDLE		0
-+#define ANDES_CCTL_L2_STATUS_IDLE		0
- 
- /* L2 CCTL status cores mask */
--#define AX45MP_CCTL_L2_STATUS_C0_MASK		0xf
-+#define ANDES_CCTL_L2_STATUS_C0_MASK		0xf
- 
- /* L2 cache operation */
--#define AX45MP_CCTL_L2_PA_INVAL			0x8 /* Invalidate an L2 cache entry */
--#define AX45MP_CCTL_L2_PA_WB			0x9 /* Write-back an L2 cache entry */
-+#define ANDES_CCTL_L2_PA_INVAL			0x8 /* Invalidate an L2 cache entry */
-+#define ANDES_CCTL_L2_PA_WB			0x9 /* Write-back an L2 cache entry */
- 
--#define AX45MP_L2C_REG_PER_CORE_OFFSET		0x10
--#define AX45MP_CCTL_L2_STATUS_PER_CORE_OFFSET	4
-+#define ANDES_L2C_REG_PER_CORE_OFFSET		0x10
-+#define ANDES_CCTL_L2_STATUS_PER_CORE_OFFSET	4
- 
--#define AX45MP_L2C_REG_CN_CMD_OFFSET(n)	\
--	(AX45MP_L2C_REG_C0_CMD_OFFSET + ((n) * AX45MP_L2C_REG_PER_CORE_OFFSET))
--#define AX45MP_L2C_REG_CN_ACC_OFFSET(n)	\
--	(AX45MP_L2C_REG_C0_ACC_OFFSET + ((n) * AX45MP_L2C_REG_PER_CORE_OFFSET))
--#define AX45MP_CCTL_L2_STATUS_CN_MASK(n)	\
--	(AX45MP_CCTL_L2_STATUS_C0_MASK << ((n) * AX45MP_CCTL_L2_STATUS_PER_CORE_OFFSET))
-+#define ANDES_L2C_REG_CN_CMD_OFFSET(n)	\
-+	(ANDES_L2C_REG_C0_CMD_OFFSET + ((n) * ANDES_L2C_REG_PER_CORE_OFFSET))
-+#define ANDES_L2C_REG_CN_ACC_OFFSET(n)	\
-+	(ANDES_L2C_REG_C0_ACC_OFFSET + ((n) * ANDES_L2C_REG_PER_CORE_OFFSET))
-+#define ANDES_CCTL_L2_STATUS_CN_MASK(n)	\
-+	(ANDES_CCTL_L2_STATUS_C0_MASK << ((n) * ANDES_CCTL_L2_STATUS_PER_CORE_OFFSET))
- 
--#define AX45MP_CCTL_REG_UCCTLBEGINADDR_NUM	0x80b
--#define AX45MP_CCTL_REG_UCCTLCOMMAND_NUM	0x80c
-+#define ANDES_CCTL_REG_UCCTLBEGINADDR_NUM	0x80b
-+#define ANDES_CCTL_REG_UCCTLCOMMAND_NUM	0x80c
- 
--#define AX45MP_CACHE_LINE_SIZE			64
-+#define ANDES_CACHE_LINE_SIZE			64
- 
--struct ax45mp_priv {
-+struct andes_priv {
- 	void __iomem *l2c_base;
--	u32 ax45mp_cache_line_size;
-+	u32 andes_cache_line_size;
+ #define PWM_CTRL_TIMER_EN	(1 << 0)
+@@ -36,6 +39,9 @@ struct rockchip_pwm_chip {
+ 	struct clk *pclk;
+ 	const struct rockchip_pwm_data *data;
+ 	void __iomem *base;
++	/* Only used on PWMv4 and later */
++	struct rockchip_pwm_v4 *v4;
++	bool rate_exclusive;
  };
  
--static struct ax45mp_priv ax45mp_priv;
-+static struct andes_priv andes_priv;
- 
- /* L2 Cache operations */
--static inline uint32_t ax45mp_cpu_l2c_get_cctl_status(void)
-+static inline uint32_t andes_cpu_l2c_get_cctl_status(void)
- {
--	return readl(ax45mp_priv.l2c_base + AX45MP_L2C_REG_STATUS_OFFSET);
-+	return readl(andes_priv.l2c_base + ANDES_L2C_REG_STATUS_OFFSET);
- }
- 
--static void ax45mp_cpu_cache_operation(unsigned long start, unsigned long end,
--				       unsigned int l1_op, unsigned int l2_op)
-+static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
-+				      unsigned int l1_op, unsigned int l2_op)
- {
--	unsigned long line_size = ax45mp_priv.ax45mp_cache_line_size;
--	void __iomem *base = ax45mp_priv.l2c_base;
-+	unsigned long line_size = andes_priv.andes_cache_line_size;
-+	void __iomem *base = andes_priv.l2c_base;
- 	int mhartid = smp_processor_id();
- 	unsigned long pa;
- 
- 	while (end > start) {
--		csr_write(AX45MP_CCTL_REG_UCCTLBEGINADDR_NUM, start);
--		csr_write(AX45MP_CCTL_REG_UCCTLCOMMAND_NUM, l1_op);
-+		csr_write(ANDES_CCTL_REG_UCCTLBEGINADDR_NUM, start);
-+		csr_write(ANDES_CCTL_REG_UCCTLCOMMAND_NUM, l1_op);
- 
- 		pa = virt_to_phys((void *)start);
--		writel(pa, base + AX45MP_L2C_REG_CN_ACC_OFFSET(mhartid));
--		writel(l2_op, base + AX45MP_L2C_REG_CN_CMD_OFFSET(mhartid));
--		while ((ax45mp_cpu_l2c_get_cctl_status() &
--			AX45MP_CCTL_L2_STATUS_CN_MASK(mhartid)) !=
--			AX45MP_CCTL_L2_STATUS_IDLE)
-+		writel(pa, base + ANDES_L2C_REG_CN_ACC_OFFSET(mhartid));
-+		writel(l2_op, base + ANDES_L2C_REG_CN_CMD_OFFSET(mhartid));
-+		while ((andes_cpu_l2c_get_cctl_status() &
-+			ANDES_CCTL_L2_STATUS_CN_MASK(mhartid)) !=
-+			ANDES_CCTL_L2_STATUS_IDLE)
- 			;
- 
- 		start += line_size;
-@@ -87,20 +87,20 @@ static void ax45mp_cpu_cache_operation(unsigned long start, unsigned long end,
- }
- 
- /* Write-back L1 and L2 cache entry */
--static inline void ax45mp_cpu_dcache_wb_range(unsigned long start, unsigned long end)
-+static inline void andes_cpu_dcache_wb_range(unsigned long start, unsigned long end)
- {
--	ax45mp_cpu_cache_operation(start, end, AX45MP_CCTL_L1D_VA_WB,
--				   AX45MP_CCTL_L2_PA_WB);
-+	andes_cpu_cache_operation(start, end, ANDES_CCTL_L1D_VA_WB,
-+				  ANDES_CCTL_L2_PA_WB);
- }
- 
- /* Invalidate the L1 and L2 cache entry */
--static inline void ax45mp_cpu_dcache_inval_range(unsigned long start, unsigned long end)
-+static inline void andes_cpu_dcache_inval_range(unsigned long start, unsigned long end)
- {
--	ax45mp_cpu_cache_operation(start, end, AX45MP_CCTL_L1D_VA_INVAL,
--				   AX45MP_CCTL_L2_PA_INVAL);
-+	andes_cpu_cache_operation(start, end, ANDES_CCTL_L1D_VA_INVAL,
-+				  ANDES_CCTL_L2_PA_INVAL);
- }
- 
--static void ax45mp_dma_cache_inv(phys_addr_t paddr, size_t size)
-+static void andes_dma_cache_inv(phys_addr_t paddr, size_t size)
- {
- 	unsigned long start = (unsigned long)phys_to_virt(paddr);
- 	unsigned long end = start + size;
-@@ -110,19 +110,19 @@ static void ax45mp_dma_cache_inv(phys_addr_t paddr, size_t size)
- 	if (unlikely(start == end))
- 		return;
- 
--	line_size = ax45mp_priv.ax45mp_cache_line_size;
-+	line_size = andes_priv.andes_cache_line_size;
- 
- 	start = start & (~(line_size - 1));
- 	end = ((end + line_size - 1) & (~(line_size - 1)));
- 
- 	local_irq_save(flags);
- 
--	ax45mp_cpu_dcache_inval_range(start, end);
-+	andes_cpu_dcache_inval_range(start, end);
- 
- 	local_irq_restore(flags);
- }
- 
--static void ax45mp_dma_cache_wback(phys_addr_t paddr, size_t size)
-+static void andes_dma_cache_wback(phys_addr_t paddr, size_t size)
- {
- 	unsigned long start = (unsigned long)phys_to_virt(paddr);
- 	unsigned long end = start + size;
-@@ -132,57 +132,57 @@ static void ax45mp_dma_cache_wback(phys_addr_t paddr, size_t size)
- 	if (unlikely(start == end))
- 		return;
- 
--	line_size = ax45mp_priv.ax45mp_cache_line_size;
-+	line_size = andes_priv.andes_cache_line_size;
- 	start = start & (~(line_size - 1));
- 	end = ((end + line_size - 1) & (~(line_size - 1)));
- 	local_irq_save(flags);
--	ax45mp_cpu_dcache_wb_range(start, end);
-+	andes_cpu_dcache_wb_range(start, end);
- 	local_irq_restore(flags);
- }
- 
--static void ax45mp_dma_cache_wback_inv(phys_addr_t paddr, size_t size)
-+static void andes_dma_cache_wback_inv(phys_addr_t paddr, size_t size)
- {
--	ax45mp_dma_cache_wback(paddr, size);
--	ax45mp_dma_cache_inv(paddr, size);
-+	andes_dma_cache_wback(paddr, size);
-+	andes_dma_cache_inv(paddr, size);
- }
- 
--static int ax45mp_get_l2_line_size(struct device_node *np)
-+static int andes_get_l2_line_size(struct device_node *np)
- {
- 	int ret;
- 
--	ret = of_property_read_u32(np, "cache-line-size", &ax45mp_priv.ax45mp_cache_line_size);
-+	ret = of_property_read_u32(np, "cache-line-size", &andes_priv.andes_cache_line_size);
- 	if (ret) {
- 		pr_err("Failed to get cache-line-size, defaulting to 64 bytes\n");
- 		return ret;
- 	}
- 
--	if (ax45mp_priv.ax45mp_cache_line_size != AX45MP_CACHE_LINE_SIZE) {
-+	if (andes_priv.andes_cache_line_size != ANDES_CACHE_LINE_SIZE) {
- 		pr_err("Expected cache-line-size to be 64 bytes (found:%u)\n",
--		       ax45mp_priv.ax45mp_cache_line_size);
-+		       andes_priv.andes_cache_line_size);
- 		return -EINVAL;
- 	}
- 
- 	return 0;
- }
- 
--static const struct riscv_nonstd_cache_ops ax45mp_cmo_ops __initconst = {
--	.wback = &ax45mp_dma_cache_wback,
--	.inv = &ax45mp_dma_cache_inv,
--	.wback_inv = &ax45mp_dma_cache_wback_inv,
-+static const struct riscv_nonstd_cache_ops andes_cmo_ops __initconst = {
-+	.wback = &andes_dma_cache_wback,
-+	.inv = &andes_dma_cache_inv,
-+	.wback_inv = &andes_dma_cache_wback_inv,
+ struct rockchip_pwm_regs {
+@@ -51,6 +57,14 @@ struct rockchip_pwm_data {
+ 	bool supports_polarity;
+ 	bool supports_lock;
+ 	u32 enable_conf;
++	const struct pwm_ops *ops;
++};
++
++struct __packed rockchip_pwm_v4_wf {
++	u32 period;
++	u32 duty;
++	u32 offset;
++	unsigned long rate;
  };
  
--static const struct of_device_id ax45mp_cache_ids[] = {
-+static const struct of_device_id andes_cache_ids[] = {
- 	{ .compatible = "andestech,ax45mp-cache" },
- 	{ /* sentinel */ }
+ static inline struct rockchip_pwm_chip *to_rockchip_pwm_chip(struct pwm_chip *chip)
+@@ -236,6 +250,248 @@ static const struct pwm_ops rockchip_pwm_ops = {
+ 	.apply = rockchip_pwm_apply,
  };
  
--static int __init ax45mp_cache_init(void)
-+static int __init andes_cache_init(void)
++/**
++ * rockchip_pwm_v4_ns_to_ticks - convert nanoseconds to hardware ticks
++ * @rate: clock rate of the PWM clock, as per clk_get_rate
++ *        Assumed to be <= 1GHz for overflow considerations
++ * @in_val: parameter in nanoseconds to convert
++ *
++ * Returns the rounded value, saturating at U32_MAX if too large
++ */
++static u32 rockchip_pwm_v4_ns_to_ticks(unsigned long rate, u64 in_val)
++{
++	u64 tmp;
++
++	tmp = mul_u64_u64_div_u64(rate, in_val, NSEC_PER_SEC);
++	if (tmp > U32_MAX)
++		tmp = U32_MAX;
++
++	return tmp;
++}
++
++/**
++ * rockchip_pwm_v4_round_params - convert PWM parameters to hardware
++ * @rate: PWM clock rate to do the calculations at
++ * @wf: pointer to the generic &struct pwm_waveform input parameters
++ * @wfhw: pointer to the hardware-specific &struct rockchip_pwm_v4_wf output
++ *        parameters that the results will be stored in
++ *
++ * Convert nanosecond-based duty/period/offset parameters to the PWM hardware's
++ * native rounded representation in number of cycles at clock rate @rate.
++ * Should any of the input parameters be out of range for the hardware, the
++ * corresponding output parameter is the maximum permissible value for said
++ * parameter with considerations to the others.
++ */
++static void rockchip_pwm_v4_round_params(unsigned long rate, const struct pwm_waveform *wf,
++					 struct rockchip_pwm_v4_wf *wfhw)
++{
++	wfhw->period = rockchip_pwm_v4_ns_to_ticks(rate, wf->period_length_ns);
++
++	wfhw->duty = rockchip_pwm_v4_ns_to_ticks(rate, wf->duty_length_ns);
++	if (wfhw->duty > wfhw->period)
++		wfhw->duty = wfhw->period;
++
++	wfhw->offset = rockchip_pwm_v4_ns_to_ticks(rate, wf->duty_offset_ns);
++	if (!wfhw->duty)
++		wfhw->offset = 0;
++	else if (wfhw->offset > wfhw->period - wfhw->duty)
++		wfhw->offset = wfhw->period - wfhw->duty;
++}
++
++static int rockchip_pwm_v4_round_wf_tohw(struct pwm_chip *chip, struct pwm_device *pwm,
++					 const struct pwm_waveform *wf, void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	unsigned long rate;
++
++	if (wf->period_length_ns > 0) {
++		rate = clk_get_rate(v4->core);
++
++		/*
++		 * It's unlikely this code path is ever taken, as current
++		 * hardware does not expose a clock that comes anywhere close
++		 * to 1GHz. However, in order to avoid even a theoretical
++		 * overflow in parameter rounding, error out if this ever
++		 * happens to be the case.
++		 */
++		if (!rate || rate > NSEC_PER_SEC)
++			return -EINVAL;
++
++		rockchip_pwm_v4_round_params(rate, wf, wfhw);
++
++		wfhw->rate = rate;
++	} else {
++		wfhw->period = 0;
++		wfhw->duty = 0;
++		wfhw->offset = 0;
++		wfhw->rate = 0;
++	}
++
++	return 0;
++}
++
++static int rockchip_pwm_v4_round_wf_fromhw(struct pwm_chip *chip, struct pwm_device *pwm,
++					   const void *_wfhw, struct pwm_waveform *wf)
++{
++	const struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	unsigned long rate = wfhw->rate;
++
++	if (rate) {
++		wf->period_length_ns = DIV64_U64_ROUND_UP((u64)wfhw->period * NSEC_PER_SEC, rate);
++		wf->duty_length_ns = DIV64_U64_ROUND_UP((u64)wfhw->duty * NSEC_PER_SEC, rate);
++		wf->duty_offset_ns = DIV64_U64_ROUND_UP((u64)wfhw->offset * NSEC_PER_SEC, rate);
++	} else {
++		wf->period_length_ns = 0;
++		wf->duty_length_ns = 0;
++		wf->duty_offset_ns = 0;
++	}
++
++	return 0;
++}
++
++static int rockchip_pwm_v4_read_wf(struct pwm_chip *chip, struct pwm_device *pwm,
++				   void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	u32 val;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_PERIOD, &val);
++	if (ret)
++		return ret;
++	wfhw->period = val;
++
++	ret = regmap_read(v4->map, PWMV4_REG_DUTY, &val);
++	if (ret)
++		return ret;
++	wfhw->duty = val;
++
++	ret = regmap_read(v4->map, PWMV4_REG_OFFSET, &val);
++	if (ret)
++		return ret;
++	wfhw->offset = val;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &val);
++	if (ret)
++		return ret;
++
++	if (rockchip_pwm_v4_is_enabled(val))
++		wfhw->rate = clk_get_rate(v4->core);
++	else
++		wfhw->rate = 0;
++
++	return 0;
++}
++
++static int rockchip_pwm_v4_write_wf(struct pwm_chip *chip, struct pwm_device *pwm,
++				    const void *_wfhw)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	const struct rockchip_pwm_v4_wf *wfhw = _wfhw;
++	u64 delay_us = 0;
++	unsigned long rate;
++	bool was_enabled;
++	u32 period;
++	u32 enable;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &enable);
++	if (ret)
++		return ret;
++
++	was_enabled = rockchip_pwm_v4_is_enabled(enable);
++
++	if (!wfhw->rate && was_enabled) {
++		ret = regmap_read(v4->map, PWMV4_REG_PERIOD, &period);
++		if (ret)
++			return ret;
++
++		rate = clk_get_rate(v4->core);
++		if (period && rate)
++			delay_us = DIV64_U64_ROUND_UP((u64)period * USEC_PER_SEC, rate);
++	}
++
++	if (wfhw->rate && !pc->rate_exclusive) {
++		ret = clk_enable(v4->core);
++		if (ret)
++			return ret;
++
++		ret = clk_set_rate_exclusive(v4->core, wfhw->rate);
++		if (ret) {
++			clk_disable(v4->core);
++			return ret;
++		}
++
++		pc->rate_exclusive = true;
++	}
++
++	if (wfhw->rate)
++		enable = FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, PWMV4_EN_BOTH_MASK);
++	else
++		enable = FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, 0);
++
++	if (wfhw->rate) {
++		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
++		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
++		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
++	}
++	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
++	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
++	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
++
++	if (!wfhw->rate && was_enabled) {
++		/*
++		 * In continuous mode, disabling only takes effect at the end
++		 * of the current period. Wait for it before gating the clock,
++		 * so the output settles at the configured inactive polarity.
++		 */
++		if (delay_us)
++			fsleep(delay_us);
++
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(v4->core);
++			clk_disable(v4->core);
++			pc->rate_exclusive = false;
++		}
++	}
++
++	return 0;
++}
++
++static const struct pwm_ops rockchip_pwm_v4_ops = {
++	.sizeof_wfhw = sizeof(struct rockchip_pwm_v4_wf),
++	.round_waveform_tohw = rockchip_pwm_v4_round_wf_tohw,
++	.round_waveform_fromhw = rockchip_pwm_v4_round_wf_fromhw,
++	.read_waveform = rockchip_pwm_v4_read_wf,
++	.write_waveform = rockchip_pwm_v4_write_wf,
++};
++
++static int rockchip_pwm_v4_on_and_continuous(struct rockchip_pwm_chip *pc, bool *running)
++{
++	struct rockchip_pwm_v4 *v4 = pc->v4;
++	u32 enable;
++	u32 ctrl;
++	int ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_ENABLE, &enable);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
++	if (ret)
++		return ret;
++
++	*running = rockchip_pwm_v4_is_enabled(enable) &&
++		   (ctrl & PWMV4_MODE_MASK) == PWMV4_MODE_CONT;
++
++	return 0;
++}
++
+ static const struct rockchip_pwm_data pwm_data_v1 = {
+ 	.regs = {
+ 		.duty = 0x04,
+@@ -247,6 +503,7 @@ static const struct rockchip_pwm_data pwm_data_v1 = {
+ 	.supports_polarity = false,
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_CTRL_OUTPUT_EN | PWM_CTRL_TIMER_EN,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_v2 = {
+@@ -261,6 +518,7 @@ static const struct rockchip_pwm_data pwm_data_v2 = {
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_vop = {
+@@ -275,6 +533,7 @@ static const struct rockchip_pwm_data pwm_data_vop = {
+ 	.supports_lock = false,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
+ };
+ 
+ static const struct rockchip_pwm_data pwm_data_v3 = {
+@@ -289,6 +548,11 @@ static const struct rockchip_pwm_data pwm_data_v3 = {
+ 	.supports_lock = true,
+ 	.enable_conf = PWM_OUTPUT_LEFT | PWM_LP_DISABLE | PWM_ENABLE |
+ 		       PWM_CONTINUOUS,
++	.ops = &rockchip_pwm_ops,
++};
++
++static const struct rockchip_pwm_data pwm_data_v4 = {
++	.ops = &rockchip_pwm_v4_ops,
+ };
+ 
+ static const struct of_device_id rockchip_pwm_dt_ids[] = {
+@@ -300,10 +564,65 @@ static const struct of_device_id rockchip_pwm_dt_ids[] = {
+ };
+ MODULE_DEVICE_TABLE(of, rockchip_pwm_dt_ids);
+ 
++static const struct platform_device_id rockchip_pwm_driver_ids[] = {
++	{ .name = "rockchip-pwm-v4-output", .driver_data = (kernel_ulong_t)&pwm_data_v4 },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(platform, rockchip_pwm_driver_ids);
++
++static int rockchip_pwm_probe_v4(struct platform_device *pdev,
++				 struct pwm_chip *chip)
++{
++	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
++	struct rockchip_pwm_v4 *v4 = dev_get_drvdata(pdev->dev.parent);
++	struct device *dev = &pdev->dev;
++	bool running;
++	int ret;
++
++	if (!v4)
++		return dev_err_probe(dev, -ENODEV, "missing parent PWMv4 core data\n");
++
++	pc->v4 = v4;
++
++	ret = rockchip_pwm_v4_on_and_continuous(pc, &running);
++	if (ret)
++		return ret;
++
++	if (running) {
++		ret = clk_enable(v4->core);
++		if (ret)
++			return ret;
++
++		ret = clk_rate_exclusive_get(v4->core);
++		if (ret) {
++			clk_disable(v4->core);
++			return ret;
++		}
++
++		pc->rate_exclusive = true;
++	}
++
++	platform_set_drvdata(pdev, chip);
++
++	ret = pwmchip_add(chip);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "pwmchip_add() failed\n");
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(v4->core);
++			clk_disable(v4->core);
++			pc->rate_exclusive = false;
++		}
++		return ret;
++	}
++
++	return 0;
++}
++
+ static int rockchip_pwm_probe(struct platform_device *pdev)
  {
- 	struct resource res;
- 	int ret;
+ 	struct pwm_chip *chip;
+ 	struct rockchip_pwm_chip *pc;
++	const struct platform_device_id *id;
+ 	u32 enable_conf, ctrl;
+ 	bool enabled;
+ 	int ret, count;
+@@ -313,6 +632,19 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
+ 		return PTR_ERR(chip);
+ 	pc = to_rockchip_pwm_chip(chip);
  
- 	struct device_node *np __free(device_node) =
--		of_find_matching_node(NULL, ax45mp_cache_ids);
-+		of_find_matching_node(NULL, andes_cache_ids);
- 	if (!of_device_is_available(np))
- 		return -ENODEV;
++	pc->data = device_get_match_data(&pdev->dev);
++	if (!pc->data) {
++		id = platform_get_device_id(pdev);
++		if (!id)
++			return -ENODEV;
++
++		pc->data = (const void *)id->driver_data;
++	}
++	chip->ops = pc->data->ops;
++
++	if (chip->ops == &rockchip_pwm_v4_ops)
++		return rockchip_pwm_probe_v4(pdev, chip);
++
+ 	pc->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(pc->base))
+ 		return PTR_ERR(pc->base);
+@@ -347,9 +679,6 @@ static int rockchip_pwm_probe(struct platform_device *pdev)
  
-@@ -191,7 +191,7 @@ static int __init ax45mp_cache_init(void)
- 		return ret;
+ 	platform_set_drvdata(pdev, chip);
  
- 	/*
--	 * If IOCP is present on the Andes AX45MP core riscv_cbom_block_size
-+	 * If IOCP is present on the Andes core riscv_cbom_block_size
- 	 * will be 0 for sure, so we can definitely rely on it. If
- 	 * riscv_cbom_block_size = 0 we don't need to handle CMO using SW any
- 	 * more so we just return success here and only if its being set we
-@@ -200,18 +200,18 @@ static int __init ax45mp_cache_init(void)
- 	if (!riscv_cbom_block_size)
- 		return 0;
+-	pc->data = device_get_match_data(&pdev->dev);
+-	chip->ops = &rockchip_pwm_ops;
+-
+ 	enable_conf = pc->data->enable_conf;
+ 	ctrl = readl_relaxed(pc->base + pc->data->regs.ctrl);
+ 	enabled = (ctrl & enable_conf) == enable_conf;
+@@ -383,6 +712,16 @@ static void rockchip_pwm_remove(struct platform_device *pdev)
  
--	ax45mp_priv.l2c_base = ioremap(res.start, resource_size(&res));
--	if (!ax45mp_priv.l2c_base)
-+	andes_priv.l2c_base = ioremap(res.start, resource_size(&res));
-+	if (!andes_priv.l2c_base)
- 		return -ENOMEM;
+ 	pwmchip_remove(chip);
  
--	ret = ax45mp_get_l2_line_size(np);
-+	ret = andes_get_l2_line_size(np);
- 	if (ret) {
--		iounmap(ax45mp_priv.l2c_base);
-+		iounmap(andes_priv.l2c_base);
- 		return ret;
- 	}
- 
--	riscv_noncoherent_register_cache_ops(&ax45mp_cmo_ops);
-+	riscv_noncoherent_register_cache_ops(&andes_cmo_ops);
- 
- 	return 0;
++	if (chip->ops == &rockchip_pwm_v4_ops) {
++		if (pc->rate_exclusive) {
++			clk_rate_exclusive_put(pc->v4->core);
++			clk_disable(pc->v4->core);
++			pc->rate_exclusive = false;
++		}
++
++		return;
++	}
++
+ 	clk_unprepare(pc->pclk);
+ 	clk_unprepare(pc->clk);
  }
--early_initcall(ax45mp_cache_init);
-+early_initcall(andes_cache_init);
-diff --git a/drivers/soc/renesas/Kconfig b/drivers/soc/renesas/Kconfig
-index 0b6876ef6dca..0649bd03bbce 100644
---- a/drivers/soc/renesas/Kconfig
-+++ b/drivers/soc/renesas/Kconfig
-@@ -464,7 +464,7 @@ config ARCH_R9A07G043
- 	depends on !RISCV_ISA_ZICBOM
- 	depends on RISCV_SBI
- 	select ARCH_RZG2L
--	select AX45MP_L2_CACHE
-+	select ANDES_LLCACHE
- 	select CACHEMAINT_FOR_DMA
- 	select DMA_GLOBAL_POOL
- 	select ERRATA_ANDES
+@@ -394,6 +733,7 @@ static struct platform_driver rockchip_pwm_driver = {
+ 	},
+ 	.probe = rockchip_pwm_probe,
+ 	.remove = rockchip_pwm_remove,
++	.id_table = rockchip_pwm_driver_ids,
+ };
+ module_platform_driver(rockchip_pwm_driver);
+ 
 -- 
 2.34.1
 
