@@ -1,51 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944625;
-	b=3KZVeihIAKOYYgKPk7mAmpZcVvlCutnyAmxGYde5A6RBut20dgXrPVjt0cxkeuK12SKX
-	 QY+VPR2oAdJxVxHZpg62hW+BS1PMnQnO4Ygz++qBIaJcAxUdU7Sp00ECH+J24iFPLTH01
-	 XEWQFs1kWMHmMilEGS0iGHyFREizsOuXsnXXzaliXa39v1nyKP0rz1p+0liBN7QkTQut8
-	 0Qw8kEeGezfheXTtYEbUD8042ywxKWAHV3Atmd8VIfPch+K8gd3J6uCkxOWWs281ustCU
-	 ZtvnU1cPFumIe6t1i4321HSaafoL02qHlTqQcQ/qw46lU+wVeTEdAxIiQwC4qmvK3aw==
+	t=1796944785;
+	b=QyvufpVPxMXeqpUiuRq510VCl2Eadv7NzltO79ilQMxTGHEdwyhALrF2Q9PvOALjHMGI
+	 +NSIkcLbLMXiMNsJ8HE1Kl+F9uI7ahuMJCwRmG4z+HOKjjVr9ZxpL/0dfD2RgXHuripEa
+	 VY1ORf5jcOFmlyMdLb70ZqqY7CaOns0ttSXGEUz8F7Fn9AvX5MxSQugPktC/LaeEfW6su
+	 g3gBgKFHbDYlr0IoBY2G95B8kYR/oOayl3s/KX6M8B0qyzl6jfnjbzoi7XTbxiAFlgSJT
+	 6aQGfXchwIUjabkUmuzGZHfhyWOrd52B6jlwXThuWfQ0lZC6XD9kzpSJ8MmPiNg1+Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944625;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=x/ozkckvKik202Z27mnRQ0QaK8YJ8ILZQsX0+j9A75o=;
-	b=4huGx0uEZFnxAR/M6K/NSAQ8RqqVI0SfzFelimQchrlLo+ZuqjXPYeUz706/Ru6QjAmU
-	 Kv2S+dgiM6kUw+uQ3UjGFn4GhIdGpvpsOc363OTMlPf4PJwPGG5g6hwl4o9RIr6Juy4a3
-	 yI0Q4DQkureg7CAvJcE7KaxAwnVVGyWFssd1MyUmpALWOsCv3NC+erLH1kEN16Ntef4vA
-	 3aIFOlJrk9SqaESCUsNO06TGpyBcPpGRRDjPhBWP+v7/sSN8sG7W6nsXYHUJg1XOxM/da
-	 ydL48bEKNc/fwR+75psCA+b+JGMKBr/u11fKd3elA1qmBhhkCxZbWkfz/lFTxJEKTLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944785;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OHBUb+vKcuqg+NmDJfmX1ov/OMdT4lUHiiW6IWD4wy0=;
+	b=kdRW1bqfctYuTaELgLbcdbdVKpSG4dadEa2Zl2frOnmU5XdchczKEifcoxMsAepsTNhd
+	 YoGKS4NTukfmcoGfMkG7g/NMaiTB4LiFXjbHUcttnn8/K4tWdrBP7lbHtdKks6ELCCcRZ
+	 C5tYoWuGrkaGNEub4dFcq/YN/VN2B45TX4IePXnLImuDB4d8oQFdc/epznNYpsPMHWHpX
+	 g0VOq1TlWgTdqa2hxHFmKsymPyqoSX2/Xxtw7tcMDX65ebqYj0yT7Mfux+swye0vOl7c7
+	 xuOan5vdqdDDwVtStfwlIvTV+35BhI7zqUmdISicViShFdfB5QD6+YsW2UJJnMaQBnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W545RCc0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b="t185k/w7";
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76542606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A45F606A684;
+	Thu, 10 Dec 2026 23:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A45F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W545RCc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3161F0092B;
-	Thu, 10 Dec 2026 23:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944625;
-	bh=x/ozkckvKik202Z27mnRQ0QaK8YJ8ILZQsX0+j9A75o=;
-	h=Date:From:To:Cc:Subject;
-	b=W545RCc0fHrCVFS/BvbQmG2cZ0+KX6HnbEEN8obokQFIu4YB0xTVfAQlQihxuq1Za
-	 ydF9w83ykM2kNt6FgYDSpwhu6GnUiM6zg6AWEn+ekarDXnPl1s2fZ7wlrlIx4Ch87p
-	 cDz7urd7n8insIygDkwUpAujK6xSJcI10/W2WWktnrNxUgLkoG6BAwA0bk4qOL2wxF
-	 UttSxs7OY8Z7j9fZ4rIAT0gjUFTzLOBbGSNYBsBEjZNnCUOlqiKgqfghUOoHdtvHEZ
-	 ELHQ0/Miygg5HbV0anDNKg0CWI7ZbuhTso4K5o7Q6hB7fzmw8YW99PQYOmGnWBXMtV
-	 NVw+1nFoMosQg==
-Date: Thu, 10 Dec 2026 23:17:02 +0000
-From: Conor Dooley <conor@kernel.org>
-To: soc@kernel.org
-Cc: conor@kernel.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 3/4] RISC-V config for v7.5
-Message-ID: <20261210-tusk-lifter-a0e659c563bf@spud>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=t185k/w7
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 33659214F2;
+	Fri, 11 Dec 2026 00:19:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796944780;
+	bh=OHBUb+vKcuqg+NmDJfmX1ov/OMdT4lUHiiW6IWD4wy0=; h=From:To:Subject;
+	b=t185k/w7rP9JIjtidzjOx5gbAW2WWRiBOMTKnVZkIjNaFWOLhx7n/7ZeFpnZksPAd
+	 3IYtZyND8JRSItyegqfUJlnsfe8dg1GbyC0Kohd5XI2B7j4860LmxA/AJI9Mc8QvoN
+	 m1eca/Kku7BNawlMB1IX30LWi4fHg/4DKbReuJw082A/YnZTnOPLJGlN1RNWy3NlzK
+	 fYaUwbPYX7y5MUSi/WlZfb5U1glv52D1ZAfJbalarkM12A+p9VrvexowHR6CvRowhg
+	 ucacNKMonfVePQM+u4tVP2nLdO40qqgWfJfcYrJlGA1VNKkhTUruhp6hEfu5jRFS8x
+	 zunnNeUicj5LA==
+Date: Fri, 11 Dec 2026 00:19:33 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
+Message-ID: <20261210231933.GA241439@francesco-nb>
+References: <20261210134032.263532301@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,56 +68,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="WYf74E39/qoMorh4"
-Content-Disposition: inline
-
---WYf74E39/qoMorh4
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 
-Hey folks,
+On Thu, Dec 10, 2026 at 02:31:11PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.12.122 release.
+> There are 592 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Another trivial one...
+Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Cheers,
-Conor.
-
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git/ riscv-config-for-v7.5
-
-for you to fetch changes up to 58baba6fc2ec6235f79c1e6ef4c1ce1a8173f51a:
-
-  riscv: defconfig: enable OpenHW Group CVA6 APU support (2026-11-27 18:34:34 +0000)
-
-----------------------------------------------------------------
-RISC-V config for v7.5
-
-Enable the to-be-added OpenHW Group platform in the riscv defconfig.
-
-Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
-
-----------------------------------------------------------------
-Marouene Boubakri (1):
-      riscv: defconfig: enable OpenHW Group CVA6 APU support
-
- arch/riscv/configs/defconfig | 3 +++
- 1 file changed, 3 insertions(+)
-
---WYf74E39/qoMorh4
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxsy7gAKCRB4tDGHoIJi
-0k8jAPwI5YMXRrOkHLcB/YaYP6WbqzLieTTNOx4xmQ4It8ATtgEAkWwACbYZkVJX
-UZpJ14efD6e9P5upGBwyAubd0ADKkwc=
-=V+9n
------END PGP SIGNATURE-----
-
---WYf74E39/qoMorh4--
