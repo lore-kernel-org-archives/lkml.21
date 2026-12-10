@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912500;
-	b=EsrOnK7spsemQdWDG6yljKIyeGq5orCndF22fQ3O9xn1L24SCdKnTiOS1IqDFGbyQm6G
-	 LLjXubnvbk9jySS6Ulud1iZMgADIZvXg9Kq7dsEuLCfsyxJSWQ/8Dz+JC4AgBJ1WIMv7r
-	 neYEB1Rf8jGwd8hkhcxUZDEg2lAiNaEhgWedxC/s2M2b2ogT65xzUFcWDkx9xxNEQuY0b
-	 hucRwRR5zRWIMnxWZyXJ/BhfWMHHnsTbHbDbvFgkN9XXow5oPM7lOb1SxWMJTknFoxmyT
-	 Xv8gNehFdtaDppIoGYh0GXDL7eAFdVUJxX9Gt/Xh2KeDpw5RVcTixLLMh/NvYUlUQZg==
+	t=1796912502;
+	b=yT4H7lrGoX5F7YiWZuAeBWpob2Gv0sErah6zp3bwIEntQrDwv/OzqxLERAFRIwFC1rO9
+	 Fo5o0croGcAzHyIatZwmlVttgypFsZ1UAEwFVf+fmjnehCQ7OG1k4JoucIRFDQFyAivsK
+	 4nCoeayhL3VHXLWQiLmHOEPs/BP9cofDQza2HQDg+886m5atd8r2iQcvxKqU/6oj2ioWx
+	 vmiEs46spXFWPe7cTu8UAVt84rwM/cMdz5dRNJXWW2Ukyc759fSTlDPmqS/TE67f/UNY9
+	 VFvFs3EGtCriRLxz5N/ZTZvIY6zdciIROk4nqPjnEg0qe+eh+Adog4bl7ZRWpfMIZew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=55WuaqqZYqO/zI+xS33gcxfPlMejCeZ2wQCRjkitUUM=;
-	b=0sT1BhMsf8VH6cSK4HE8dKc3uXU/w5UZvxRGbfyFlNz8kHLY1sIUrbzRUJMioQ3xEKmT
-	 TmviD5QuiCPXKPxqb8wSOL/uvk/q3arbGpuFsQHddyMzkhnebmR06Hh2NYveDBp4ty65x
-	 xcFCRKJB9mCzvKDq1q06ivmsZQejloy75fHdYV/B7NNAV9XovyevB8MEwaR4q6w8ud/+0
-	 uA5v9gRE8zZLV4fnPmqeBbj/6O7ZFGL4r1GG9RFK8E336I5a+RbW9lTLQ1no8FBWb5K22
-	 AkP4ZnRkq7M1WWnyUmCdTG1Z3lJ/BhOp1SuxMvnFcJv0Lbv5sasoNXy3hN9Sr3HqJ9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912502;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=nXLN2CZC+bHtRKJnQMzu6RTUr9eespvOBbcrHpwzrpY=;
+	b=gyaNIY7mzjM5+h2VnXTFqCi++1J9ingFHV8rIu1GVB9zNWVGmnlYOuQzVd6NwxlYfe1O
+	 oW3ChJysia3g5N0CsYbbEHq4sQaq3W5972qVOoAfDpDjIJzlATCJ2KKlo7kj1AEgg6UWW
+	 Oy5CTHMd2bsF8WF54GVd8G0n54C1qM+MHMiqYCXnv4UK591VjJXzbF0/jIOLUZO2oiBKG
+	 4raAkjccOb4J/bPoZavxkYFhCmbWUzw2HQ2G2xsliIzPk+DHM7Ks05DXho/a7R7tJ3odv
+	 bhrssMT2j6A30YPe2Vnr+ku5cJ4dedZZRA3MT8XVPUDWU4l3vzGOA8VmDO4PV0lycnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YSo7J/nM";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1LK4laD;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86300606A689;
-	Thu, 10 Dec 2026 14:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83F8606A681
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83F8606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSo7J/nM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2CB1F00A14;
-	Thu, 10 Dec 2026 14:21:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912500;
-	bh=55WuaqqZYqO/zI+xS33gcxfPlMejCeZ2wQCRjkitUUM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YSo7J/nMh/aibzRu2vGMde3ywrDv8qcGKIFaag50FQSM9253EjUl1SWuNA3DS89pj
-	 2F+JTJXMxcYdLRRmMMTUXF064Jmt/YcSpOS/gcPtIFgy2kH/UDS8pYBsK9KxcqiVIF
-	 kW7etyij5DjVp7LyRokh7WmNotzLEQXYP1LFicNtIOjOJBp1zvhN9ot8KsIAHwZD5l
-	 /YV/caaKnsd9akH4IbhMtRLsUxYlXm9Jr4k3+FgAQXsx+im3hZqQXg/Xu0ZZA5rRof
-	 7F4axSngXCprWHC7L+dMF5KNAbbGVypmWLULZYdXNFmBhYBecfsEPGeCeuw+L/4h5r
-	 A0CfVFCGSjDZg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 6/9] mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
-Date: Thu, 10 Dec 2026 14:20:28 +0000
-Message-ID: <20261210142101.2525555-7-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
-References: <20261210142101.2525555-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1LK4laD
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso4149535e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:21:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796912500; x=1797517300; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nXLN2CZC+bHtRKJnQMzu6RTUr9eespvOBbcrHpwzrpY=;
+        b=H1LK4laDic13/Ogt9MwApo/ev3oEAFqqeBG9hBUn7PZFveofpRwcYSgqGDRiW4aJEP
+         /qdi15xvhKRDZvGO0g9ABIBigoV7bh5Z/aFTSF2JCn7PiCJd/IsE/+eK5Q3TY36qypKr
+         mzjM3HnIR/Q1AFAiBD0ZSGSSSZqJVXQ4FF9TrWcVM/843O/+RE511oLwcy/5T+RmLIL3
+         Y1EEz5RtffrLrYth44Ho67LB4SQ7M/YJu/ctzSTus5skYRPIFjPiwH1uBt6Z6oHTP94F
+         vfT0zfHj14F85Ad1t4kjTtH7YSGKcDSJ09PSWrmQPVtJRN4s3p3jnNoMbcfIoUGmxz/G
+         NnYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912500; x=1797517300;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nXLN2CZC+bHtRKJnQMzu6RTUr9eespvOBbcrHpwzrpY=;
+        b=Ho+yFmD0kB/kOuXBpdf/tPISmQinvgQX7wSwu3RUYfF+vaxQg/En1um4ReAviiYh1C
+         gEAEaTop0mjmKKb9zpssCcBLg28vw37Ewzz7ZImJedYWeqqc5yjBD67Es+4RvRd+GWOX
+         6eTdHkWZttddY+VtX8S2K3KC0R2aetJ48A5tgTY7A/knCaD/4iElu8VvcSJrrOgZniV+
+         dk/zQj/7j7fvSP9n2RzBiWnea/ocy0CTWcwQp4aGkxo0fOVyypxJV+8nsGlKKZDYY+yM
+         WxsA14zrQOBDpfYbA9zzqsxDx0zIW3mJz2sNA0VJM74hlXoaC0QHwd3Vh6OT/fHlHQ9F
+         n5dQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIOW0RrJLnXPXIk2GZzP92+i4JHbsCc6SWPS8/ETMGf427oO7n3TMucbWpAE61hjW9abnI6uGPpX5Rl4c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DufSJXcwz+PIvqv2uog/hd/bOYhf/aPtTQDAhjdCs5YbjBtxe
+	nWecTpIo3zkqWe3guh5A+hgAEzK+XbSbwG1s+x03xgqiYXrVwvXvxA8x
+X-Gm-Gg: AZFdTZfpu37wrcbHcgeIRucNgxPUlxgSb4RtEe0jKMYnrdZlHFZSTSsQGu/LsPGZuA0
+	YCol5bm11fqf6no7kNo2S9CdDmv+gjuzQP4PeFYsAuxIGvIyLN0617R+Me9cw4UbVCphSKkET4K
+	djwPurk4HVDEiqKd/b/hrDXZBeldTtsFYnZzOcKh6M6qZDpWcT1hcodYFUXJKsRRGbUgpZWgIxq
+	E4xUf8JcRaIKq9mjKhetASM1RFCtsfByOjJBN+wQBLWuCEdUT0jXkfm7Y/ifu63T9PngudxjAKO
+	HJEB0PXl3SmHQzHXSd5MDkEHgnaYYYXywVlJ8CVj7MqHoojvz1rtmn97YV9+TeOrE6WvNrp/2HH
+	vc74lQj3ecpQ9Y+drgTXCC/yFryO+sbTW3Nh9HwrsrHiH6nhhTMTxjjTfLWJ1jmWTW/CRPHSoqq
+	tIumwlSzqJOy65Cwrlx3KSSj2l/jgr6US7S5rgdsubD+wOldAxOrZoVRQlrQWZAuuOcxuS7oq1W
+	2OypRJzWfAs78XojhcgCd5HB2q5Cxt7TT3VOchyT99WdGIro5dWZQDTTftXkMY+yQEeuN0fQWzp
+	pCbtIc/zz3T/WbDiW+cYR6btQ67zRAV+s5jzkI3djfSuYYP1zk0lQajl64Grep8K5i9cpaV18Aj
+	y
+X-Received: by 2002:a05:600c:34cd:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bc0ed594ebmr115869755e9.34.1796912500459;
+        Thu, 10 Dec 2026 06:21:40 -0800 (PST)
+Received: from [192.168.10.105] ([212.58.121.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:21:39 -0800 (PST)
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Date: Thu, 10 Dec 2026 14:20:47 +0000
+Subject: [PATCH v5 07/10] dt-bindings: arm: qcom: Add Samsung Galaxy XR
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,100 +93,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-halliday-dts-v5-7-43cdd5b695dd@gmail.com>
+References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
+ Stanislav Aleksandrov <lightofmysoul@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=2499;
+ i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
+ bh=fD1g7ijZwrRNPbW3Zn2XSZeoY07Chjvf/XUSuD18GGI=;
+ b=pVUOt4bAdgaS/yQwCVUGHj6IRh9nPk7LnTKxTRrX/nNyJrJEYTHI4o5bJcbkcHL1lHyqK48NF
+ X15R9sZS9kvCF+bbRJFgr0MsTsTq9Mp591QRgtaE4f/xXrHCHYWDU9E
+X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
+ pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-sun6i_msgbox_probe() requests the interrupt using devm_request_irq()
-before initialising mbox->controller and mbox->lock, while
-sun6i_msgbox_remove() manually calls mbox_controller_unregister() and
-clk_disable_unprepare() before devres frees the IRQ.  An interrupt
-arriving during probe failure or device removal can access unclocked
-MMIO registers or freed controller data in sun6i_msgbox_irq().
+Document the Samsung Galaxy XR headset, which is based on the Qualcomm
+Halliday SoC (SXR2250P), and register the "halliday" codename in the
+SoC naming convention schema.
 
-Retrieve the IRQ via platform_get_irq() and register it with
-request_irq() after initialising mbox->controller and mbox->lock, then
-explicitly call free_irq() before disabling the clock in both the probe
-error path and sun6i_msgbox_remove().
+The vendor firmware has separate device trees for rev22 and rev25.
+Each gets its own compatible, with "samsung,xrvst2" as the common
+fallback.
 
-Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-Closes: https://sashiko.dev/#/bug/linux-b10c9846-995f-40c3-a18c-97b9cb0d0611
-Cc: stable@vger.kernel.org
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
+ Documentation/devicetree/bindings/arm/qcom-soc.yaml | 4 ++--
+ Documentation/devicetree/bindings/arm/qcom.yaml     | 7 +++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-v1 => v2:
- - Collect Reviewed-by tag from Chen-Yu Tsai
- drivers/mailbox/sun6i-msgbox.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+diff --git a/Documentation/devicetree/bindings/arm/qcom-soc.yaml b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
+index 179aadc86a9f..9d392329d437 100644
+--- a/Documentation/devicetree/bindings/arm/qcom-soc.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
+@@ -30,7 +30,7 @@ select:
+       contains:
+         oneOf:
+           - pattern: "^qcom,.*(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sar|sc|sd[amx]|sm|x1[ep])[0-9]+.*$"
+-          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra).*$"
++          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|halliday|hawi|mahua|maili|milos|nord|shikra).*$"
+   required:
+     - compatible
+ 
+@@ -42,7 +42,7 @@ properties:
+         - pattern: "^qcom,(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sc|sd[amx]|sm|x1[ep])[0-9]+(pro)?-.*$"
+         - pattern: "^qcom,sar[0-9]+[a-z]?-.*$"
+         - pattern: "^qcom,(sa|sc)8[0-9]+[a-z][a-z]?-.*$"
+-        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra)-.+$"
++        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|halliday|hawi|mahua|maili|milos|nord|shikra)-.+$"
+ 
+         # Legacy namings - variations of existing patterns/compatibles are OK,
+         # but do not add completely new entries to these:
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000036..3bc66dff8c27 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -107,6 +107,13 @@ properties:
+               - qcom,glymur-sip-crd
+           - const: qcom,glymur
+ 
++      - items:
++          - enum:
++              - samsung,xrvst2-rev22
++              - samsung,xrvst2-rev25
++          - const: samsung,xrvst2
++          - const: qcom,halliday
++
+       - items:
+           - enum:
+               - 8dev,jalapeno
 
-diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
-index 1cbc4d478beb..4c5669035420 100644
---- a/drivers/mailbox/sun6i-msgbox.c
-+++ b/drivers/mailbox/sun6i-msgbox.c
-@@ -12,7 +12,6 @@
- #include <linux/mailbox_controller.h>
- #include <linux/module.h>
- #include <linux/of.h>
--#include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
- #include <linux/spinlock.h>
-@@ -48,6 +47,7 @@ struct sun6i_msgbox {
- 	struct clk *clk;
- 	spinlock_t lock;
- 	void __iomem *regs;
-+	int irq;
- };
- 
- static bool sun6i_msgbox_last_tx_done(struct mbox_chan *chan);
-@@ -255,11 +255,6 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
- 	/* Disable all IRQs for this end of the msgbox. */
- 	writel(0, mbox->regs + LOCAL_IRQ_EN_REG);
- 
--	ret = devm_request_irq(dev, irq_of_parse_and_map(dev->of_node, 0),
--			       sun6i_msgbox_irq, 0, dev_name(dev), mbox);
--	if (ret)
--		goto err_disable_unprepare;
--
- 	mbox->controller.dev           = dev;
- 	mbox->controller.ops           = &sun6i_msgbox_chan_ops;
- 	mbox->controller.chans         = chans;
-@@ -271,14 +266,26 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
- 	spin_lock_init(&mbox->lock);
- 	platform_set_drvdata(pdev, mbox);
- 
-+	mbox->irq = platform_get_irq(pdev, 0);
-+	if (mbox->irq < 0) {
-+		ret = mbox->irq;
-+		goto err_disable_unprepare;
-+	}
-+
-+	ret = request_irq(mbox->irq, sun6i_msgbox_irq, 0, dev_name(dev), mbox);
-+	if (ret)
-+		goto err_disable_unprepare;
-+
- 	ret = mbox_controller_register(&mbox->controller);
- 	if (ret) {
- 		dev_err(dev, "Failed to register controller: %d\n", ret);
--		goto err_disable_unprepare;
-+		goto err_free_irq;
- 	}
- 
- 	return 0;
- 
-+err_free_irq:
-+	free_irq(mbox->irq, mbox);
- err_disable_unprepare:
- 	clk_disable_unprepare(mbox->clk);
- 
-@@ -290,6 +297,7 @@ static void sun6i_msgbox_remove(struct platform_device *pdev)
- 	struct sun6i_msgbox *mbox = platform_get_drvdata(pdev);
- 
- 	mbox_controller_unregister(&mbox->controller);
-+	free_irq(mbox->irq, mbox);
- 	/* See the comment in sun6i_msgbox_probe about the reset line. */
- 	clk_disable_unprepare(mbox->clk);
- }
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
 
