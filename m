@@ -1,82 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933407;
-	b=DY9cv1z1Y6DiuZdGgoAzHaQOyk5DE3PEyPXji+zroSs1HsH0iZP0NAIoe3wLP8xYCRgC
-	 PQlMcc6i3O9qtBLjhn1+bfnYIVdQ5dee+/9UzOsG7pyewiXQemUCXkGyS+k+RkE69vRgQ
-	 88pWFx7+9HsyLnsICXbTE0cfZRDvApXDBaRxZPcGFpGG5zl6WErh+/+N2Odf3AGDls5Yi
-	 6Xpve6NXozY4ROJHgbfRyowUl75vFT/BpPcQpwCUDPnHgocHVh/s2vnBxnJcf3zjDlt8I
-	 QFCs7OrHykCVgBvEziFZOLgvRl4cNxlvj6iimuc5VhThNkneX20OJA2LDiTbZH/HavA==
+	t=1796933422;
+	b=V4nIVnhgpzeobX+8gB5K6JWt5DNNK92+7pJNRayEifDSKOP6n3DiLEaOg8mnqtacXJa+
+	 bdcpWJmhuZhcf05pVGnoRSMaSZngdC3vKt526sig567hPEza9nWfshWvk2tGTA/G8DYmZ
+	 QSabyA3LVr4Rce/gzkONgk1uQpdp9I4oDVYAyLTLjv2M2Sen1ZV5s5M18z3DP7+IZuK4W
+	 IpyEC4CdkPERFwJIhnl1dGkaDc1exWQ+fYRmrfJ+EuMD0q9qoYY4q4/zJc2yTsvR08xvy
+	 ISEuExz2UKiHYVPTzSyNyfA8IM72nTn2RvkWa12Gsozw4q1ymD8Zs2UsJYd3By+NfGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933407;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=dk6Fk/JWRyycW9kIx0Kk8MSMs5RFBbc5TSsK63FpD9k=;
-	b=dVsIXy4Kh1yUZTRF1V4E472MBOqKZjlkyZFIC28Zoh1wjk8M7Dys8iu3IekSkt/TiG+7
-	 XMufEZqejMl1JGcWA010oosVfI6VLa+/+FoD4nyUfCq2ShKUyV3Z5CV2Veg/bC3FqK/oj
-	 GWFGD3XvIUbKUVmGieWxY+czX6q39XTEpRN2tS4nNwLaVWxC33zavtc1Gk3DGe9LWV+ux
-	 0uO0SR4Q51dag9aIUW7as24CVWItRtoKlrcKDBTkxpzN/W790Tj8G1QT70cH+rgUY6zpD
-	 XGMHr6jQV6SVGQXIILhIrHZvPXzxjJ/fT/Ad3knMsF18bMDuq7nSME+pUtIj378eLFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933422;
+	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=ur0wK4jIjrm+SZ3Cc9d8DyUr9jbYqjZr6yKwFJk5GN8=;
+	b=R9uAF5bDO++R7C+K6tAASDmn5UKp5fNH7Fl1d+v9aDOsPy30s6D0Mosi1urCTNko1mPk
+	 a7pOdyBtrNF8PdkXgYCrMuuWwaH2WK+yVVm12IeWb5vaEmax9zXYGK7tE+gQaH1kmjbJg
+	 E21pZNFvvGNb+qa3hVyA/Bukcqi1EZORct/4ZCyl06sLuIjNlPddxUe7VfsSfsD6kE9er
+	 O2hVgqyxlHdFeLF6Exw9ho3D8agLB/B9dyI4McsAFKgFyGR8rhQa5Z8z2cp0kX9bi4dTn
+	 fCxjS0i1Gni8YtG9AQjpnXhZg8u50HC/UKkj2hv4Zd1oR2amN5EaoIcluGru2aSgBiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fg9x0Qfx;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=none header.from=korsgaard.com;
+	spf=pass smtp.mailfrom=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=PaUueVaQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FDF606A336;
-	Thu, 10 Dec 2026 20:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FDF606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5135C606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5135C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fg9x0Qfx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id AF1EC4E41961;
-	Thu, 10 Dec 2026 20:10:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7312C60861;
-	Thu, 10 Dec 2026 20:10:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6731011ED136A;
-	Thu, 10 Dec 2026 21:09:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796933399; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dk6Fk/JWRyycW9kIx0Kk8MSMs5RFBbc5TSsK63FpD9k=;
-	b=fg9x0QfxqAkPmUSlSQav1YhxlMBWycDxrd5fDWPU4ThaUs6cugYUwwfDw16Kf1on22oURm
-	by0eVqgxOmEmEpTjAsIarpnEyTkiZHscft7FIvS/zOYIl3M4Xlah8EgUw0K1xN9hLpofqu
-	vMjz5MaB0ZBZGdKjPKRJiO7ZEZyllNSgtdqjo2u2ExfpzLg1fm512ub4WE5+9PBW2K/Dfm
-	KyQDOpKhdh4m/LmhZIKF5oqLqlHNr/DkEuGHbrS/NQOmdyGDKx6idKaAp1DgAsW52kggsO
-	vFVW+IbILKVhz6QV6JwJIwpWdZIuDBYWeWa/J08wpa6unK9N7+0gqTw6/ib5MA==
-Date: Thu, 10 Dec 2026 21:09:52 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Kieran Bingham <kieran.bingham@ideasonboard.com>
-Cc: David Gibson <david@gibson.dropbear.id.au>, Riccardo Mereu
- <r.mereu.kernel@arduino.cc>, Srinivas Kandagatla <srini@kernel.org>, Loic
- Poulain <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>,
- Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven
- <geert@linux-m68k.org>, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
- <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
- devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon
- device-trees
-Message-ID: <20261210210952.33997d79@bootlin.com>
-In-Reply-To: <20261210205617.0214da7e@bootlin.com>
-References: <20260826094950.1088288-1-herve.codina@bootlin.com>
-	<20261210164033.645863-1-r.mereu.kernel@arduino.cc>
-	<20261210183801.247a46d1@bootlin.com>
-	<179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
-	<20261210205617.0214da7e@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=PaUueVaQ
+DKIM-Signature: a=rsa-sha256; b=PaUueVaQ9uBoi6edKoiljGC6GiJxqpD/pNs2ZQpo6q6h9YyEM5hZlDubh4MFT9lZZW2G5C+8Lcs10+oP0GZJyEc4wiNc4fHW3uqgv6aqkwepGCyGdhuCc2OgWfkgWAuO8w6Ef9rNP2f468ab05KNtI0SL1UrpVawXNNM8AGApwqlrt6ZEQ2nFoaZxqUO4Q/aJseLTc49LMSui3nEWdBWnihmfOVYytlU/hMuCCab2PL/adC4XAkBf3sMnlbR3wVG55lRHbIcZ8s0SRS+eumS6oADQfhFFbJ2MM3wdncPS3+qIGujpIaD5bQcn6ABag5cFGTODTuEJ0fM9XGzmYGwAA==; s=purelymail2; d=purelymail.com; v=1; bh=ZhDI3K9h0TIKZRW5m8ZasqDxAyBGSXVWNBsMplkwgkE=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -718217786;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Thu, 10 Dec 2026 20:09:53 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+	(envelope-from <peter@korsgaard.com>)
+	id 1xbkSd-000000001nK-2Ehm;
+	Thu, 10 Dec 2026 21:09:51 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,  Jiri Kosina <jikos@kernel.org>,  Benjamin
+ Tissoires <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?=
+ <lains@riseup.net>,  Bastien
+ Nocera <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason
+ Gerecke <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,
+  Johan Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>,  "Mario Limonciello (AMD)"
+ <superm1@kernel.org>,  Kwok Kin Ming <kenkinming2002@gmail.com>,
+  linux-input@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-usb@vger.kernel.org,  greybus-dev@lists.linaro.org,
+  linux-staging@lists.linux.dev,  bpf@vger.kernel.org,
+  stable@vger.kernel.org,  Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+In-Reply-To: <2026-12-10-1-daily-reply-0008@kernel.org> (Sasha Levin's message
+	of "Thu, 10 Dec 2026 13:40:32 -0500")
+References: <87tsklwiek.fsf@dell.be.48ers.dk>
+	<2026-12-10-1-daily-reply-0008@kernel.org>
+Date: Thu, 10 Dec 2026 21:09:51 +0100
+Message-ID: <875wx05240.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,56 +75,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 
-Hi Kieran,
+>>>>> "Sasha" == Sasha Levin <sashal@kernel.org> writes:
 
-On Thu, 10 Dec 2026 20:56:17 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
+Hi,
 
-...
-> > Well - I guess I should share what I have worked on too.
-> > 
-> >  - https://git.ideasonboard.com/camera/dt-overlays/pulls/25
-> > 
-> > I got stuck for a while with things not compiling, but that pr now has a
-> > compiling dt-addon for the imx708, but I haven't got as far as testing
-> > on hardware or applying yet.  
-> 
-> Be careful, "FATAL ERROR: generation of symbols not supported without a root node"
-> is related to the fact you compile your dtsa with -@ option.
-> 
-> You don't need the -@ option when you compile your dtsa (nor you dts).
-> 
-> The -@ option allows to add the __symbols__ node used in overlay context.
-> No overlay, no -@. New keywords /export/ and /import/ replace overlays
-> mechanism that need a __symbols__ node and so a root node as a parent of
-> this __symbols__ node.
-> 
-> With -@ and so __symbols__ node, you export all possible symbols with a
-> global visibility.
-> 
-> With /export/ you export only the set of symbols you want to export at a given
-> node. On the addon side, you import (/import/) what your really need.
-> 
-> Remove your unneeded root node from your dtsa and remove the -@ option
-> (probably set in DTC_FLAGS when you call dtc).
-> 
-> Best regards,
-> Hervé
+ >> Any ideas?
 
-And don't forget the multiple /import/ you need in your dtsa :)
-For each external symbol used by the dtsa, a /import/ is needed.
+ > On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
+ > The June backport of
+ > 2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
+ > went in first and kept the memset() of short reports. Then the October
+ > backport of
+ > 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
+ > (6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
+ > reject again. So hid_report_raw_event() on those trees drops short
+ > reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
+ > are seeing.
 
-I use conn_5v symbol:
-https://github.com/bootlin/dtc/blob/c68038e0ff4cde5de37a21419df8a082032ef994/tests/fdtaddon_realistic_addon.dtsa#L31
+Ahh yes, that makes sense - Thanks!
 
-I import conn_5v symbol:
-https://github.com/bootlin/dtc/blob/c68038e0ff4cde5de37a21419df8a082032ef994/tests/fdtaddon_realistic_addon.dtsa#L10
-
-Without that the dtba will not apply.
-
-Best regards,
-Hervé
+-- 
+Bye, Peter Korsgaard
