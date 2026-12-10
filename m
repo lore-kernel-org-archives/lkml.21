@@ -1,148 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.84
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796893957;
-	b=dwYwR6fgh7P3H+5zJGOLl2+d922l2gHw4Ae5gMoRajvklYv36HFNCjwniMMnyoBeVHz7
-	 H1u3hm2RYBDIvm22qEXxuhd44zlEhhejPYXxDyBrQWqh6Ew26mcIe+2sZBsjqN0Pi7Xfr
-	 QHrri79K5JOXRsogyw/0X9XNP5YJP+kQ5LQ2/ZomX0U1DmKrTmPvE3qholcbuj2s8oX+K
-	 RNTuZ5RAiKomyN2EhgGKbZ+PB29GxnMoLBX7C0w4JmYeQ9dhiBD9u3aX1SedSlxh8XVr8
-	 RgCUSDOz4Y15+RA8CNAQu+z9lX1FNF1NjGVb/JRZgNF72J1+ckGxvmmHp7fZHPs7uiQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893957;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zt94IWS/dzq/AESlZ52e4NfNeDOb7ShyiDZ1gzQJAnY=;
-	b=UI6wmr7Idu0mN8Vi+exdHhHFJ+Jo8x4Wkhj8U48APmU2PLbRSvARoMDIewNKaBIDn2Gp
-	 ZbykzX2yC620UYXyVOsXiWSEPba8FARzTGaqHe/UZf1MQidh8NWniPEVAzoMgScLQiSkU
-	 BLEawuLCBBNJRpIuRwmtZ8ShwRVNM6GDfYG5RzErwA3QZSd9Ms2A3tLOWTCNY451P7891
-	 FFIGcMmL+4F/sufm53kWIDOiPZGHYxjiEhJQskALOIAR6u2mQHgjRdEAbro+Ii4vgXSji
-	 FyAbkP5vXuyXJLU32h7wnXpbcXFvCq2ayix1W4ICjw+BtJNP/1ASAO12DcE6bYzLKVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.etsu.edu;
-	spf=pass smtp.mailfrom=mail.etsu.edu;
-	dkim=pass header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=ZiN0jxp+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.84
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11021084.outbound.protection.outlook.com [40.93.194.84])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796894013;
+	b=HQ4NLIsKSV+fUyOeViIH57BHE4IPGANHA9r4/JyOKPeZAMyEBF9/4aCCPXJFGK9dbk2a
+	 SWyJ8/Nx6x1CRv2m2HNOc+CpjpQTz5fSQ5F2O+k0bgqHCtbDskvnf9BrTv+4p/4hzjwSI
+	 OpyPUPRqQCE6gfLfsK20AN7pC8mH1nnGaV7L7MLxB5bk1qd7Kvlvn2DBwOFKZv0qkcNcN
+	 y/eE4xEIYBO1YnRBjxJZJC8urdDJx5bjzDCv5tMbyENWaCiUxJGX4giGP4UIZ8PX2gQFj
+	 Sj9NF7YzSUATbAyywY7kLzNuq1/gyQNf/gqLB7oJ2BcCN4gi0gFXQt8D2qZzGJFrtZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894013;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=lBZsxW9apBAZX4c2RCP31bSljhVf92CsDDxcYOgESQQ=;
+	b=3Tf1e7yXXgpRr/3WFrDq3apBR435pIKDo35QW+iTnhNSIosUHUyn9woc2JRReTr2fXLu
+	 rMAIFFql4H7T2VAW4M50kH4c+hHks89ZBwBdmnVqVj7/hNQ5tiQaS0+MOSEB7JhfEffeY
+	 UeT2OqJ69SCtEV6XK62ur9qP0eRs2NI95jSIzY69cUAK208Ri6vOL1oP156aNfB+HfPDc
+	 0Ccalm/h1CpnpyPAXz2acpshztz8IM5XOfRQ7WdJGyKDb1nOIQ32H+CH+Y9RDm9FaRd/O
+	 ixfzcwvutKAaP7z7YhkbZt97U8uG2coMAWyUsLLccMGn9Fdsyg3TlXed8hlJT46Kquw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Lnt83h30;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8620606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:12:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8620606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.etsu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.etsu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E6A606A31A;
+	Thu, 10 Dec 2026 09:13:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E6A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=ZiN0jxp+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VWaQjBQv24LimdKDYSbUt+E/WCVzdMyDScDAACOqssK7kB3ybPKV/NlWZqPXOcizsEUjHhcwEyI0GJ2Z0hv64d92z2uY5rNmTLoce9tldSMeAUJd7QZyqCd6xIQ4LyiKnQUiXckIvX9A1JrPaPs5Tbtm4dcN019xwuHOzWwscpXYczkMdWtj3SFIVHEbayjwwTRHoUcuBzgtmlS9QjkY+NJ0driDD6ZzwcRqrQG3GH2SkGE4VIwx5Ynj1oamzJQQnghtrripBCLVBzRJMftDxdwKdXG2c8AR+8L062leBBGMg0/nykkRgI28McAl3ZrU8as4fiEoyXjOdl7Zy8yajw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zt94IWS/dzq/AESlZ52e4NfNeDOb7ShyiDZ1gzQJAnY=;
- b=o3l6UtX0Si0eeVp4WdKHia8ZbJJoehznx5m+EC36Or4HIEhKEsDMHbUDEnOKgsT28AcYAh49aXpn0R+i0cEtDzypDoFCVgwr6eyUkt1Cuo2uNhsFRPwHmKOPV10MqfgI2V1VsKjNFArmtJ0MxPk3NyNnE0BnYH7llunz1BeSin3x+ESynzvRPYZZKmuT1yM1uSJGQIDnvxFMponX+gegRSUgsWPOTxe9Ax/xOtIc2HEXF+/LFJyKPQmNjY5xcmU9pkq2qHxUvj9k8ot9b4kSU3XE5cyqn5pRTZovh9ZcDKIV0GLzuHScMsGvERCbuAxa3+Op3LDzVQJDKY4Y6pkZMw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.etsu.edu; dmarc=pass action=none
- header.from=mail.etsu.edu; dkim=pass header.d=mail.etsu.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.etsu.edu;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zt94IWS/dzq/AESlZ52e4NfNeDOb7ShyiDZ1gzQJAnY=;
- b=ZiN0jxp+T5NQWgI9GC41Vg1hcapmUGL5fIPScDF1IMgxC0UrGTa5CdvWXa4O2Q0uo9j62zQ6J8sfSS00+hKSV52j8YQ0LIGZ6dgRLpqsRPdOFQXA2nGo/Vp/RbL738NjIXz1abZHYhh0wCD1/Aq9Zk2PDQ6pBfYEWN1eJHHBBCWTPn/Qh2WKwOmdE0OxxOGe+JadXJR0ymahxVJYCYry1aGpouCsdcpNpbJyqSl10Y65APCLxs9F18q9GfOKVZGzzpYyKf3eY2C2O8PrOwHHhV2F2JdxYokaqPiTzgA+BL/K1KzFXVV/Z5eia9TYIImOufkoU6V64DEHqOJSylkNmw==
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:24f::13)
- by SAWP222MB1371.NAMP222.PROD.OUTLOOK.COM (2603:10b6:806:54a::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 09:12:34 +0000
-Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab]) by EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
- ([fe80::273:2936:ba29:b9ab%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 09:12:33 +0000
-From: "Horne, Joshua David" <HORNEJD@mail.etsu.edu>
-To: =?iso-8859-1?Q?Timur_Krist=F3f?= <timur.kristof@gmail.com>, Alex Deucher
-	<alexander.deucher@amd.com>, Kenneth Feng <kenneth.feng@amd.com>
-CC: =?iso-8859-1?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lijo Lazar
-	<lijo.lazar@amd.com>, "amd-gfx@lists.freedesktop.org"
-	<amd-gfx@lists.freedesktop.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [EXTERNAL] Re: [PATCH] drm/amd/pm: keep smu8 sclk level lookups
- within the table
-Thread-Topic: [EXTERNAL] Re: [PATCH] drm/amd/pm: keep smu8 sclk level lookups
- within the table
-Thread-Index: AQHdh8xDhipqsMfVH0C9p3OINC8DUbdV+eb1
-Date: Thu, 10 Dec 2026 09:12:33 +0000
-Message-ID:
- <EA2P222MB0664EBA6DCFFBBF8232C22EDE0542@EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM>
-References: <20261205-smu8-sclk-lookup-fix-v1-1-e16f35ce434c@etsu.edu>
- <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
-In-Reply-To: <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.etsu.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: EA2P222MB0664:EE_|SAWP222MB1371:EE_
-x-ms-office365-filtering-correlation-id: 8f46aa55-4561-4841-dc72-08df569db9d6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|786006|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|38070700021|56012099006|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- 7+F1tUIhY4QI8mBI3g+aSQ5/Goc2CYVhU2yWLs6yIujSNE/6k7mbdfQ/46CymPk3ok2+YhUnDKu3qFJmGUVIJnuEvcSyyFlI5Wh/nE7vMKygtomgOhmKbbgxBKUAASn2bD2zhcMJbHcybDWrnBTlb08sqfqdiNW2jH3APwAd3SMw9cUUYW8yviywrpmG76+KyvoQng8vREW+3u+skFXg8kyuTSZfEGQafJoDthb9Igno43xH7/MPLG/5UEDKSC8kHj+3lUNY4MfCsb+xCdH6ypnE4/UnDA6JeYjC7Lp9e2+gb7ts8u4Af7nTIbP1ryhxpzV+n1GwateYwR6ajM3VjH+Ra8S5vbvc5sDKxGtmKLen5QsOJHyuT3gJ7NdehGWKV/GO6mvEOuqk9ao3c5WLaVosymT8xvmzMiLoXMBAUeJ4bBCi/vnKrBz6wyMio++etRu4P9ECQAwt+Sk9+GpuZsse7IcKaKBTThOmoY/0cO3Kt2FtEcbY5Y1X62XARBQnR6UEVSc6vk9ssY70VTXkJ96qlyou1rayfa1V//5gP6pHE+eQISGEV28dntEOlzd0rLcsGcKErE/o11no5p/Zcz06pAWsbff79l+brcjR2wCae3EmVhHc/xB08y0gfIYt4etWCa+FXHQ6yN8aJKrjimxcX17YgR1V0dNuUhylZewHFEsLoQ8xL/vit55wBuv1LaIxqD4+G0TNZdaD/eZIh1BoNaSu2X9aulqr5R+0l3k=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(786006)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(38070700021)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?+dgPVsGgAX3v0ZsZPB/wnmpaDuj9MrJe+rrYGHNooxYaajE2wq5JrvrXsR?=
- =?iso-8859-1?Q?0hgSnBxuaTAQ9gQuIqMy2uUqwOjj6QKMH0us06rCYBYnbe/T/cII6Whhxa?=
- =?iso-8859-1?Q?t5RfymP0glSWlfZZ1bJMczTOKHVRphhzzkiVnYO430cz2jHhkBWNyc4+FQ?=
- =?iso-8859-1?Q?Ef94iG1ZNCp/PIlYHQgKPqBWAb2gJaLs8t0CoKUmyzbwKN4jdV492a8hZY?=
- =?iso-8859-1?Q?1q2OdCyGoF8UdgHaF/chAKC74vwMgDR9cp9CULSzyBD6Meycyt0x4ALJAC?=
- =?iso-8859-1?Q?diTHqBSStdZ05dfY2ncgMTDD5OES2NHF3YXcG8JAoONeKzPk4xvXWbvdlN?=
- =?iso-8859-1?Q?xnO2HrOB26mvC6C34uhxtsuwtbLQWMBA2lcFT1xg72+fIvkvoZCqZ0dp1Z?=
- =?iso-8859-1?Q?Un1d1gzpTK+ZD5pwM85AciW8BqrA6bwocNyiW2Y6sU0InxXrvRES2lV6VX?=
- =?iso-8859-1?Q?c65g23aeAzTj9zphe5CP0qdF5MXhkp7egT6/+2D/mphywXiH7y0YV3b9EW?=
- =?iso-8859-1?Q?uv38f1DvrjP8AtYCCUfrJN30wGJZy2ZGEgzji5yrm5sFobouBwDzRRTDXi?=
- =?iso-8859-1?Q?+HkD6n+neWigYPolH6kG3yfmuuAPKdZ+fFLF6UuX7BOQw1Ret4/crmGyeF?=
- =?iso-8859-1?Q?fIijG1DCh2HznnHE+tMOfninOK6EglbpOSz3bODRhWThEI6v2FBqKVgVIS?=
- =?iso-8859-1?Q?Fa8fympECzXwXGnPz3ygqBucqKdYyVI9Boz2a4VSZ4qZMKX7JeJMdoM2az?=
- =?iso-8859-1?Q?V47KUphnHagf2cyUulji4VdEjoD16vGUkRrOzqf5a4tVhPkIppqWqdI5uR?=
- =?iso-8859-1?Q?as0/dmoAkSv24nDpPR1+ori2WeN2MUwB3vhnokM+qjiRQQqYptJ9zwfnUP?=
- =?iso-8859-1?Q?YIAk6U6FI8RH5keWOjjEImmVl+3pavo4E7omKY47MYJlkoHogK/C3E7ko8?=
- =?iso-8859-1?Q?6c0yN4sRGhOCE7uemAHNKGc5bzDqeSCQ54no8EVKftDbuEQO68cQJ4MjhS?=
- =?iso-8859-1?Q?RMQDewcHYScJ/RSMjqvd601KMto32J7HgQ5R7M+WEg2KDcNxR6pgwPjMdm?=
- =?iso-8859-1?Q?U3wk2EorR/9fBnKgdJpAhhZ2ftQnaop2hh/rTrQJDo9SedPqcgp9Ha+tOc?=
- =?iso-8859-1?Q?NgercewMuZ6eI47LmwB/K3ZNLv9Tf9LWIa4hILSe3zc5DJkSvYEcllUFbj?=
- =?iso-8859-1?Q?jGIBQJFpxBC31TY6t5Iu3M3rn6x4K1JUlEeLnnmwLfU9NAXKSfipGR6nHS?=
- =?iso-8859-1?Q?fJR0N0vA33UvzOBpVmW+31SMQaeR7El4hU5y8U8SoihzHnI3w57y2+OgAK?=
- =?iso-8859-1?Q?DX3wucvBTaVwuo5nmBWqRwmVAmDvEzFtzjMkWP42b7E/VW9vV9kds42nGb?=
- =?iso-8859-1?Q?BiUAZVM2Mafa3IyudsQDbuxXAjSDe2N2Xnr2xIst/AndOH4/CHFJApvzG8?=
- =?iso-8859-1?Q?IFG1QQWVaYQzNvmEjRTs5Cxwu5+XUBMmV+PunzUnR9TbHvTtcGDZ7Kqruw?=
- =?iso-8859-1?Q?iG5jIzzi2ZLQHUmyxc6jQPkIqtH8uvI9SCT93uN9BJBasFFiyng/RUP3++?=
- =?iso-8859-1?Q?W1JQE+0PTNt3+1viFh3sAcnWk64EKZR2MRiCjepqLZ/Ay+cZ3Y0JNlq1C5?=
- =?iso-8859-1?Q?BYDS1QeMK7hzRt3LDypgMOwi9UA+CbZVqrMqPxyxzBC+9O4tvb5O1FeeaR?=
- =?iso-8859-1?Q?FQvAjI5G2TDJaUm4MxHunnpBR/bbTBUgvWq5Pyv83JzVKwUrYqXrOQ6IUg?=
- =?iso-8859-1?Q?dwUQYDMYZ9VjRh1L/FlXnzzF2viugbjBcJzEiOKWqrYjkH?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Lnt83h30
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=lBZsxW9apBAZX4c2RCP31bSljhVf92CsDDxcYOgESQQ=; b=Lnt83h30G2xLHSXI2G4Ym1VGTL
+	MepOrGHuBzvgksAmj1gIbmKksYXcfvYXMLmm4odgYNgqQBwDrJl/yHvWp+Yjr/BB0kK+IThf5+gnD
+	mjpTDHVhAt9OqupMRWGWDZCIrt0l5xslT/X1VIZklqfEiBvJ6TXA7Lnq2xq7eFOuiwNvDk+l8/9g+
+	r7XxfU452fSqIzoIf7QHzZ9kN56nSCZjks2ffWQRsFnUkJRpvDngsRyXCVgtvbq4l7mR01MOcpEbn
+	TByXJxokSm8KxC6+D8pUaGnfknq7vplOscWDS+eUCKss0n2PaHkrrjMVuNazdrj1G1gKujX9kT14J
+	aZe2LLPw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Lee Jones <lee@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Eric Anderson <ejona86@gmail.com>, mfd@lists.linux.dev,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Weihong Guan <weihong.guan@gmail.com>
+Subject:
+ Re: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
+Date: Thu, 10 Dec 2026 10:13:25 +0100
+Message-ID: <3L_JAPuKRd6vUV2gKjd6UQ@sntech.de>
+In-Reply-To: <20261210014155.1436295-1-weihong.guan@gmail.com>
+References: <20261210014155.1436295-1-weihong.guan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,34 +63,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: mail.etsu.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f46aa55-4561-4841-dc72-08df569db9d6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:12:33.7040
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 962441d5-5055-4349-bad3-baec43c3d741
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: dBdWdFlpy6e/LYhZte7XcCRJEnL/9VPirFmGSL1bV6PEAIt9BZs6ypxcTkSJWByxNUTDmvb58q/z44Ajyrbp2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAWP222MB1371
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-> Why are you mentioning the display engine's minimum clock?=0A=
-> How does this patch affect that?=0A=
-=0A=
-With the VBIOS levels it doesn't. DC rounds the display's minimum=0A=
-engine clock up to one of the sclk levels it gets from powerplay=0A=
-(determine_sclk_from_bounding_box()), so it never exceeds the table.=0A=
-From the code, it can once the levels change after DC has read them,=0A=
-after an overdrive underclock of the top level; the overdrive series=0A=
-covers that case and names this fix as a dependency. Here the sentence=0A=
-is wrong, and v2 drops it. The case this patch fixes is the bootup=0A=
-clock (200 MHz here, below the 300 MHz lowest level). A trace after a=0A=
-resume shows: 6.18 sends SetSclkSoftMax with level 0xffffffff, and v2=0A=
-sends level 0.=0A=
-=0A=
-> Why do you cast the table count to int? Is that necessary?=0A=
-=0A=
-Yes, without it clamp() fails to build with a "signedness error": i is=0A=
-a signed int and can be -1, table->count is unsigned. v2 uses=0A=
-clamp_t(int, i, 0, table->count - 1) instead.=
+Hi,
+
+Am Donnerstag, 10. Dezember 2026, 02:41:55 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Weihong Guan:
+> Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
+> atomic phase") rk808_power_off() runs in the final power-off stage, with
+> interrupts disabled and from an atomic notifier chain. That is right for
+> the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
+> RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
+> transfer. Every power-off of an RK3588 board with an RK806 now warns:
+>=20
+>   reboot: Power down
+>   Voluntary context switch within RCU read-side critical section!
+>   WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/=
+0x3e4, CPU#0: shutdown/1
+>   Call trace:
+>    rcu_note_context_switch+0x39c/0x3e4 (P)
+>    __schedule+0x9c/0xddc
+
+[...]
+
+> Keep the I2C PMICs in the final stage, and register an SPI-attached
+> one in the prepare stage, which may sleep, as it was before that
+> commit. Sebastian Reichel proposed the same split in 2024 [1].
+>=20
+> Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
+>=20
+> Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebas=
+tian.reichel@collabora.com/ [1]
+> Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic pha=
+se")
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+
+
+We have had that back and forth for a while now. First going to the
+prepare stage for all, then recently back for all, with a patch trying
+to handle things differently for i2c and spi.
+
+With a recent change to the SPI framework [0], we now can also do atomic
+transfers - so this late poweroff for example natively.
+
+So this is definitly not needed.
+
+Heiko
+
+[0] https://lore.kernel.org/all/20261119135808.2377849-1-heiko@sntech.de/
+
+
+
