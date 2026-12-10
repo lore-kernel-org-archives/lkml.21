@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892888;
-	b=KuGNFsQ0NXnJrC20hyfK2z8sGfPQNuXtVQ5EcjJ8kNgyxiWv6CpTg2rGJUK9zJJdbvQw
-	 ZQ5BD4F7IsOdBEsEH3+dtQcgHzouTd54eFpK8GrP1kipqK3em8qstCftl323lmTfwEuSC
-	 zU3ub8V/gxlOTezonEPgRuervWS9y1Rp46tcJyHdFM+igozgqtPbUsPtQ9waQHN/fCeq6
-	 dpO3ud/Rn+vFiMZnvd9+WhTejl2PjY7ZnB8dNnhU5x87U7SdcbGB4w4iHkYj1LcXfUB2u
-	 WiMHJhUX/N/gW8vCPNjVfKENJH8oqo3GcvrsyH7n66Hweb7F4poUI9Z9iHLRGJDvx0Q==
+	t=1796892894;
+	b=zzLPLe4ruHrOhIyusK6mAFZVl4AeDO76rNGMw0LTeYXpGFSIk1SezOZ2sWaOJZZLE3fm
+	 MxMXiBQ/8FVXzK1+099eWDvS0Dx+j1dBfrXn9BHPbKUbgTIRMj8NUBQKmdqxVnNKRYI1y
+	 3RNIy2y7SX7ARLR0VCej2A89XdYTbIPJjXsRIv2KJFOf9dOPTLqVtso6hUFKZk1+tA/ge
+	 8WwGPzF0nZWx42N/WQ7w1IFolUJf9zxm9z4b7xgxNQH4CXVz3w/iWNmr/0b0JmfwgZliN
+	 h3GkzpyaqjIcLsI5qX87/xYjoBWy4F17Mr0Pd8Sr0B05jb8Px3AewfM0UiUq+6a6RZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892888;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sZmjbS1+ZZ/g3lTT95VdnL9aUauFZFfValDEa8fzfPo=;
-	b=Lpo+SgOEGu8JVkdLLeOe+0eKgBFJzUd6JQ/2hdt6aib6/QJKZH+OuqY1Igq8KZh0PD/+
-	 cvH50EyscI1rWJvRwx/PCBd3A2dzaoa45zX6Or2ewNEluKmg+m19s/FKf3sNDjE5h20ee
-	 sykn+Ip6190dckUtG4vEPi2JQOKy3cKTIGsWfKxI44MYB8DFoAeIQIDTextLTWlZ+FkLc
-	 CejwxxSG6diWs5u51tYsCVqXV+kTKHzFxBuUc4KbHcVDT6hQsX/Cg60GaLFI3RyJJORKz
-	 HiDhBeRF/MnEjnfhPiDytcNibuqzAUYey429ixRDHW/ESv2YSEzcujSadBm3DPhiVXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892894;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=QYuJ79rmdJ3N9xGW44jLOomk96Xbn/3QgpU4rb/Yxoo=;
+	b=wK2gYupZrFlIVtZU9fm8Zn2Xim2crgF95bDJeK+vhl9+mBkLNy4H2RnbodYBQxf6G/UT
+	 qmiCmE60mhc7T4QEmyZOcJ0La0ho0srqEPzFUzTZILhrLWDHa7j+7F6D4tSjgm2X9pgsD
+	 ENz0XzA0bnsUZaAflZKAGLBTlX7Fq6vGb2ahjuyEKmGa6iyh6OEmqB2IeErQlNCW5hHEs
+	 fjeRwV8So3JKLwhitvljPwOW9qLM23Di9YljsxmlZU/F68HC6DehZLoCqn9zxFgtuinEe
+	 tGGDVO0YDm/Iiri/zRfiJqy64NK4SQHM/1zuWfsCVe68yZdVoQvz32OlHT7tEgH0zwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf+1MHh8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MRlzRWr8;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="k/XHvoRS";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2490C60A383E;
-	Thu, 10 Dec 2026 08:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0E560A6F45;
+	Thu, 10 Dec 2026 08:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B0E560A6F45
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf+1MHh8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2802D1F00A15;
-	Thu, 10 Dec 2026 08:54:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892887;
-	bh=sZmjbS1+ZZ/g3lTT95VdnL9aUauFZFfValDEa8fzfPo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jf+1MHh8lP7M9ysit7LeD78KrPB3tvz5/fzPqhqfBcilZj0DuEJPnsjJWcpoNQZqR
-	 pD7wy8yAEh2/OT9WW3c3tfftgBg4RIKvUowCfScr4WtKRuWO7WB2H/9G+2CE/NSbdX
-	 Kr6iE7AE1urzpPna+NHpKUJSW9JBqAvBKhpr6QRrhZ0KqmkfS2Ur44Cx/4Uvr1o2Kj
-	 KQdHgqd4BYoa2y94cwjElDOKkKbMQSihekAX/7bgbrj53QHpOkfL/ljxWbvGpNTZTy
-	 JCmKsEx2CqaONKEi5hvSustpPVmUgwxh0UjNDnMkYpZkqUrbPBSLkvLNEIO35peyVD
-	 kfITSusmZqAUw==
-From: Yu Kuai <yukuai@kernel.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>
-Cc: linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
-Date: Thu, 10 Dec 2026 16:53:53 +0800
-Message-ID: <20261210085356.413116-23-yukuai@kernel.org>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
-References: <20261210085356.413116-1-yukuai@kernel.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MRlzRWr8;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k/XHvoRS
+Date: Thu, 10 Dec 2026 08:54:49 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796892891;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QYuJ79rmdJ3N9xGW44jLOomk96Xbn/3QgpU4rb/Yxoo=;
+	b=MRlzRWr8eSouB8cmXt6wPtgXw1K1tPq1QaNbKZo7gJU3J17hS6prhQKl95EP1zxseRsbT6
+	LHyeLkrU5k3ZWSjZS/1mXxtj0SdjpQ9vjmWGLnKtp/o2dGcGOmh/LlEaDsN2Tg6RlLMB/u
+	p4BwOaXalX0Wqj2/RMOqt3GFXlg9vUZCUsZel0tqdspP/jCs6/raFIzQl2wPHO+u80r1Ta
+	4Qot0bwLf8lTfJAU47PBSQGy1ZW7KFv1qPj1ikYHaqUyCdbshQLoi1LBA0qSH+MQKAMZj2
+	q+O0KR9oiLjvctkKuEHRO01d/JioPkTn3ZT0Gd8qZOPNKuv//8O85nCc7jpiRQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796892891;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QYuJ79rmdJ3N9xGW44jLOomk96Xbn/3QgpU4rb/Yxoo=;
+	b=k/XHvoRS3TVZ4fv28cXDj5c1yoih1SngnsRP4ZsiAkQivQLCiZ/u0bfiamPIxxz6oVg9Fq
+	M9VsMgbdXQlJcSDQ==
+From: "tip-bot2 for Kwonyong Lee (Null2Root)" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: perf/urgent] perf: Fix use-after-free read of ctx->task in
+ event_function_call()
+Cc: "Kwonyong Lee (Null2Root)" <larips950@gmail.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261208152038.GT2883950@noisy.programming.kicks-ass.net>
+References: <20261208152038.GT2883950@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,89 +79,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <179689288990.2286038.9170901759009114918.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Yu Kuai <yukuai@fygo.io>
+The following commit has been merged into the perf/urgent branch of tip:
 
-RAID5 and RAID6 currently process discard requests through the stripe
-engine even when a request covers complete data stripes and can be
-translated directly for every member.
+Commit-ID:     6f85bca6e8f038ddcd82e79e2b139e35a239446c
+Gitweb:        https://git.kernel.org/tip/6f85bca6e8f038ddcd82e79e2b139e35a23=
+9446c
+Author:        Kwonyong Lee (Null2Root) <larips950@gmail.com>
+AuthorDate:    Tue, 08 Dec 2026 16:20:38 +01:00
+Committer:     Peter Zijlstra <peterz@infradead.org>
+CommitterDate: Thu, 10 Dec 2026 09:30:03 +01:00
 
-Add a ->map_sector() callback that maps full-stripe array boundaries to
-the corresponding member chunk. This lets the MD core submit the mapped
-discard directly to each active member.
+perf: Fix use-after-free read of ctx->task in event_function_call()
 
-Signed-off-by: Yu Kuai <yukuai@fygo.io>
+event_function_call() loads ctx->task without taking a reference and
+passes the pointer to task_function_call(), which reads task_cpu() of
+it on every round of its retry loop. remote_function() reads it once
+more from the IPI.
+
+ctx::mutex, which the callers hold, does not keep that task around.
+perf_event_context_sched_out() hands a context to the next task without
+taking ctx::mutex when the two contexts are clones of each other. The
+task that was loaded then owns the other context, so it can exit, be
+reaped and have its task_struct freed while event_function_call() is
+still using the pointer. The reload of ctx->task under ctx::lock has
+the same problem once the lock is dropped for the "goto again".
+
+event_function_call() has used ctx->task this way since it was added,
+and the open-coded loops it replaced did the same.
+
+KASAN reports the stale read:
+
+  BUG: KASAN: slab-use-after-free in event_function_call+0x32f/0x3a0
+  Read of size 4 at addr ffff888103340014 by task poc/62
+
+A second report for the same object comes from remote_function().
+
+The context holds a reference on ctx->task and the pointer only changes
+under ctx::lock. Take a reference under that lock, for the initial load
+as well as for the reload, and drop it after task_function_call().
+
+The problem was found by LLM-based code review and confirmed with a
+KASAN reproducer. Tested with that reproducer on KASAN and on KASAN +
+PROVE_LOCKING kernels: the reports are gone and lockdep stays quiet.
+
+[peterz: cleanup patch]
+Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
+Signed-off-by: Kwonyong Lee (Null2Root) <larips950@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261208152038.GT2883950@noisy.programming.kic=
+ks-ass.net
 ---
- drivers/md/raid5.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ kernel/events/core.c | 44 +++++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 3a2222d66089..18894ca32494 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -8453,10 +8453,13 @@ static int raid5_run(struct mddev *mddev)
- 
- 	ret = log_init(conf, journal_dev, raid5_has_ppl(conf));
- 	if (ret)
- 		goto abort;
- 
-+	assign_bit(MD_FAST_DISCARD, &mddev->flags,
-+		   !conf->log && !raid5_has_ppl(conf));
-+
- 	return 0;
- abort:
- 	md_unregister_thread(mddev, &mddev->thread);
- 	print_raid5_conf(conf);
- 	free_conf(conf);
-@@ -9412,20 +9415,36 @@ static sector_t raid5_bitmap_array_sectors(struct mddev *mddev, bool previous)
- 		return raid5_size(mddev, mddev->dev_sectors,
- 				  conf->previous_raid_disks);
- 	return raid5_size(mddev, mddev->dev_sectors, conf->raid_disks);
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index ef2a0e3..aa60e71 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -334,6 +334,7 @@ static void event_function_call(struct perf_event *event,=
+ event_f func, void *da
+ 		.func =3D func,
+ 		.data =3D data,
+ 	};
++	int ret;
+=20
+ 	if (!event->parent) {
+ 		/*
+@@ -353,28 +354,31 @@ static void event_function_call(struct perf_event *even=
+t, event_f func, void *da
+ 		return;
+=20
+ again:
+-	if (!task_function_call(task, event_function, &efs))
+-		return;
++	scoped_guard (irq) {
++		cpuctx =3D this_cpu_ptr(&perf_cpu_context);
++		guard(perf_ctx_lock)(cpuctx, ctx);
++		/*
++		 * Reload the task pointer, it might have been changed by
++		 * a concurrent perf_event_context_sched_out().
++		 */
++		task =3D ctx->task;
++		if (task =3D=3D TASK_TOMBSTONE)
++			return;
++		if (ctx->is_active) {
++			/*
++			 * event_function() will double-check/validate
++			 * the task <-> ctx relation.
++			 */
++			get_task_struct(task);
++			break;
++		}
++		return func(event, NULL, ctx, data);
++	}
+=20
+-	local_irq_disable();
+-	cpuctx =3D this_cpu_ptr(&perf_cpu_context);
+-	perf_ctx_lock(cpuctx, ctx);
+-	/*
+-	 * Reload the task pointer, it might have been changed by
+-	 * a concurrent perf_event_context_sched_out().
+-	 */
+-	task =3D ctx->task;
+-	if (task =3D=3D TASK_TOMBSTONE)
+-		goto unlock;
+-	if (ctx->is_active) {
+-		perf_ctx_unlock(cpuctx, ctx);
+-		local_irq_enable();
++	ret =3D task_function_call(task, event_function, &efs);
++	put_task_struct(task);
++	if (ret)
+ 		goto again;
+-	}
+-	func(event, NULL, ctx, data);
+-unlock:
+-	perf_ctx_unlock(cpuctx, ctx);
+-	local_irq_enable();
  }
- 
-+static sector_t raid5_map_sector(struct mddev *mddev, struct md_rdev *rdev,
-+				 sector_t offset)
-+{
-+	struct r5conf *conf = mddev->private;
-+	sector_t stripe_sectors = conf->chunk_sectors *
-+				 (conf->raid_disks - conf->max_degraded);
-+	sector_t stripe = offset;
-+
-+	if (sector_div(stripe, stripe_sectors))
-+		return MaxSector;
-+
-+	/* A complete data stripe occupies one chunk on every member. */
-+	return stripe * conf->chunk_sectors + rdev->data_offset;
-+}
-+
- static struct md_personality raid6_personality =
- {
- 	.head = {
- 		.type	= MD_PERSONALITY,
- 		.id	= ID_RAID6,
- 		.name	= "raid6",
- 		.owner	= THIS_MODULE,
- 	},
- 
- 	.make_request	= raid5_make_request,
-+	.map_sector	= raid5_map_sector,
- 	.run		= raid5_run,
- 	.start		= raid5_start,
- 	.free		= raid5_free,
- 	.status		= raid5_status,
- 	.error_handler	= raid5_error,
-@@ -9455,10 +9474,11 @@ static struct md_personality raid5_personality =
- 		.name	= "raid5",
- 		.owner	= THIS_MODULE,
- 	},
- 
- 	.make_request	= raid5_make_request,
-+	.map_sector	= raid5_map_sector,
- 	.run		= raid5_run,
- 	.start		= raid5_start,
- 	.free		= raid5_free,
- 	.status		= raid5_status,
- 	.error_handler	= raid5_error,
--- 
-2.51.0
+=20
+ /*
