@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796929892;
-	b=SLindUZFa4sonnA0JD+RkcyOqNUwwiRI/TL5FMsvO2oe3o5Du5YEu/qOOVmLAhBSj6a+
-	 CdZ66voTJ3/KECXLlP9Jpy21k2BzcIpwCmAoVbjK1fjvK/QoQgWogFVWdEv0aq75/pCJq
-	 KHmsrhGCE3OaJUafdH04yXEmenFkQfFaOyy/7UQKeTTTUuMvc0NQUoQz548VJzTKqQre/
-	 6Qd72UVldZk/BS0wLFqH3PvlGbV44Sdj0a9mSzGN57QcFIjQ1hOi5iYRwpF0PdeNliDRS
-	 8gEjda87k5SQ3yNxt2drwVIi/+QeiBPypL9rGITVGGv3Xk67W9caXXBXdhk1j1/xBqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929892;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=S421W4rhEEMg9fl5N602FOAhYWJ1qEfwTK7scOYX0q0=;
-	b=a142L1Nta+uZU63KMKGGZdNT2jtthe4hK/OutA04LpqR/QKZ0m07sithF64x6PD+bg3U
-	 xQDWe/Dl7ANroEEhtXOdTMNdrzBF+RsxXWWgzWyDOPqrITWf9TgNla++b9rCjIjvhTrb4
-	 s4JaMc+Qm/p3sRzb4YgE+AlhhGlxBeWOs3aFagqQ2r1oL8YzXoCtM9Id8nrr8FKF7w3D7
-	 FTCMhir+8UWmhH30mwOcC39VXfSY6srN6fVaKz50aRIaecsfm1WoRhHf8khk4V5Zh7KW/
-	 HSUDxa1gp5ZJWh5u9AP6FyciQn5UGuYjDJtNf4I/wfX3ckvatysSn0ADAJJcPy6qevw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOQ53sVe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCE5606A330;
-	Thu, 10 Dec 2026 19:11:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOQ53sVe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796929891;
-	b=rDTqIySdxAZ6eh9mVEXl8yTNNOivwjDfWpWxDzJAwtaKiQ7f8vIxZba/bLyOeVgzmpzo
-	 3aMLMJG2tAfA+l3AcE53Ovy3uGG3Silj3zT7Zb6qMaGGowtTOZQLuaFdj5tTbj4gU1Y9k
-	 C0pDS4Rgq09kNlQp7/5Ys0tKvXy5FzfenQkLMTKEdX5WlNMLRZ8wGry+bZLa3EU/7lbuU
-	 TWMDoaM1SsdFf0YvYBGrL2cAWIVqBrQW3S0f+T2dvhxKODbLIuI9FWVaPnQpbKUGaOSHI
-	 GuLxyUDcj2V2O5ySIOuVhqiK+LPqbD8AuBpUvKTNbIcIegkeVfXnkWI9jQntqy2nCog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796929891;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=S421W4rhEEMg9fl5N602FOAhYWJ1qEfwTK7scOYX0q0=;
-	b=GSKbgPHICcd0kJRZgQ+FB8Zdx5kvrgvXslmyf+g0rT2nWIFh35aZ3G5050Op8tCLvo7s
-	 ZVX76RFnQx+0DhU+XT9/2+HXEwjK0Gwx8skPDjof/I3cmOvrCyFzJbZYfENi81olnk1vI
-	 q6A6+YppGtLyfqZs1k8R4UnJjRAIyLSspSoTsqz9MTAZZh1QyMOXafaU7+LRVQ4cNZPXn
-	 tB1Cxr/D/7MVmq5vo8Q0Vym26yVuRrHukp6iuUmpeRUls0VicmQIBEruA4fXDG5CLjnzz
-	 wuvVbf1hXqhWZbLnMHPwJ5Qp54YkeBcCM/qaptYRuJFDJXHWKBOI/L3wud6UmfnLpcg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796929908;
+	b=43butGI8uEj0MoItKuQQifCS3a0z8PHnxCcCRB4bsWuAfm/QvXySCllTHEKlRiHYA8fz
+	 GAUYxK7BgvkWWSagFcvaTvb6wjDKvAAdD53Tu3AqHn1CoYHjUdpBNTXWrPmJq//VIHFty
+	 ua51gE3AacmicyWz+VcIKCJmtgX371oiOtHiNOLhoE6gwBFSg3tdWjp3TDCEexVqncIh2
+	 bRR0VuDCod4xm0zH5UBcLAHtKakyXb54b0ljGp6F5GpTgFlkhc/8ZKfjXngiffHcmB9Lk
+	 QNz2QWI193zBGuMOEahJ6YlhHJRhu5iNVRP5bIbA8VOAyhd+FJvH+gJaVmTyp/BXLrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929908;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
+	b=PCcw7kOxn8MVvxg/UxFbPtCpLFog8MOP79Ahabxy73KcDvTIKnx2P3jhF+5vtX7xcW8l
+	 ZKFGD+S+a3Zi6XQ/S5t2qJUTxF0PK6NopKRnP1bslYhm4VcS2ai5QHPIHAngW3eDqHyfz
+	 p7q9SAw3eIwwiN7pXv4ZZczCDSrIoR2Av1ZNrgklFuQ5Vz24Bc4atan2PQzDTcl1qJwe+
+	 43zI1r4ijjjBAYr1x3hpW92te1cK7PF6141QqwbOl+p/guY//GJRM1lptpPn1aIojStXQ
+	 xQDd4n+czm+hNMkbRsxBDuuEdrHLTtOO+8WcpnDN8qGJdT6Z0MI1W4pGCLpiWyDS72A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6lQMdZy;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0E1D41F00936;
-	Thu, 10 Dec 2026 19:11:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929891;
-	bh=S421W4rhEEMg9fl5N602FOAhYWJ1qEfwTK7scOYX0q0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EOQ53sVeWxqz43E8gYa+wsE0S+p0mW1LicE1xt02vOpVxJeLxWVc3kl52jRI6pJ94
-	 wZZiw+bb7RU3WjqxZTOCTTt3aYUR2lxP6h/VukUqGDZlx4JIhCTG1ZYde83tush4lF
-	 AIbTOv16wajUWk9vV4ONMvoAwSRiqpgfsn0W54GJAWwo/cijLQh46elYuMfCsIEILI
-	 ZtmoilRTYt6RlPuDdOBvPEAySPWArPwaAiAz5bR+iCEuZAcMaFp4R3uow1kJGAm525
-	 QOCps7WKnVuc2/A+LwdrLR3E2FX34PVYQMMy/a7LsWqv30ejqqycAa8+jrofNtijxp
-	 N2OlVGCdMu/5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9248A5227E;
-	Thu, 10 Dec 2026 19:11:30 +0000 (UTC)
-From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:11:28 -0500
-Subject: [PATCH RFC net-next 1/4] tls: move the key install out of
- do_tls_setsockopt_conf()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AFF606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5AFF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6lQMdZy
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f048bc09d7so7745ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:11:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796929907; x=1797534707; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
+        b=X6lQMdZyhQioNqJ4UZ8JkZ2koVvjlLkSmhXSRB4xWjeTuDtmD5EmoRQQZDNN3YwXnX
+         8XgDAj9t/u1U+ioQkvZawb/8xZolw2NVKh7oaIHeXjCrnkTkVjIokOmh4/46e9Wje9uo
+         cLLPFQrVqphAEUpbK6o5YZoOGrTnVnh/LNLe9DJDskK2ELtqybnnUNqRvgJoKEKPOrS3
+         Nh4rRu7y4mjtzAToY5DoKSDXwnq+bAq57zYD5atT4lkjmr4rgxMVIDPzvwRJym0tvVC8
+         dClWEVXGQgQUnPzee8IOeceXgGTN4ywNRBifEBbRe8van+tFZygw97u2k5PuXvWhCT4A
+         O9aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796929907; x=1797534707;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
+        b=vcp1pNTydwu9HceeL3vQWR509j8lBdAAY+haZK/eY4IyIHyqvMdevinhKQZXdWtnYs
+         /l5N7KCpodra3C4VhhEVptD4qtQ8AXLAE9bslyoHnFHf4X82UnkR+lhG9MUhZNRRKlog
+         dPY9LNjXqRxOi2ooinzs/p8dpfUMMRocAFxq0RVxyFqeTCnopFTEKRmn8hLHXpIytOQq
+         qRBBv01fzbDhOpnGCbwph7HcuCJD9QpsMLBott77vnqlO5FWcNwQsyUZhdhGWl//BvWe
+         q5NphiIMjyklraj1pkoZBOrZPh1cWM1ssolicdIM/XLhxEPNgUu80FpmifhN/e6WKcGO
+         X4Sw==
+X-Forwarded-Encrypted: i=1; AL+hErH9JsHs5lOqbIFhZ28wgoqS5Ki8My0uaEUTDDo1jtSRSEK1yfOXKOGuGOLMh6ByACyYEJRZeEyhziSe1bo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGocOGrHV18cI+78yTZ0QqL5DvIJraiYCDxeMYq+3ESEb8oCfyO
+	QNmxl65/zyYNQqteISfbZqH189O19Di3KIXWspqgyJydvVRJdtd0DeuOe8lTi/cP2w==
+X-Gm-Gg: AZFdTZcaCsr++TDso7pdKQ2ev99449RM1Boz1PY6yB/q+b75yJW83qT3miB6/f+dSxp
+	cPnfoiuaGUiQNtNtMIXGbrpB3U5wS63d00TGa1eVhP8fJcrKpC47XuJwbhLjg9lh4CbvSM4TEoL
+	SjumF9BtdEgLVSr/zzCOdAT3aACY7LYgnhQFqKF5MFzR7YjsdD39NlrVNZ0LsM5TXcLFdmtq6ij
+	RUCBtiFZ8d5r9dCyKUXKxvs/e7kKwOp5LwPDq8GMp2c9Hz5H9Ag4QCLVwsKcxdhzNk75O9cncuW
+	Ia8dERLQbQcAHQwbLsFu6Cqv9537NkgGGiCHckal+l16O3dVMlUHCFRLhJGNY3tzwwjF0k/GR2X
+	2mw3rQA4/Ms4LO4eEApOl1i9xUJ4tClqZKuyOF7/cjIDc/jhZrX2hWBIBH7MPx+73+fXEVjmETq
+	7yrk6x+e4ku71cxzlsMRH32luSXt+Q9nlsKKiWfMpLKuBUasGUItD79TD/qOw6lFBh9fXF0OiOx
+	KjyyJdVovb7Nyrffdio6Sk6AHXBYsxDB6pQo5kUSlwsRu6iHkp8HfKmIohKkTNXNLCc3hwu7rVE
+	wndGQrWK0u7vjakwkHbkPuP70yBE9sEuNJh8AGx4zdeKy/91dQZvJw9On9AfZGW7EoVOrp8kJ5+
+	7apfZecebblPFXD6sAAkiqoacQMsIaygsZpXWSymuYv34HCRWcqbD5MVg+ETJSE1OhADLZzgq6o
+	o/P9sZ+kbUQ80/5eGfSUSJbsVcbUY08UuTjGdwoo7C55dVwZP9S1Zd3eOLVy6pozZwQvemcxZYZ
+	eEriH7BdIcK3hBCvw==
+X-Received: by 2002:a17:902:d552:b0:2f0:a102:c16e with SMTP id d9443c01a7336-2f47cf48bdfmr310405ad.18.1796929906492;
+        Thu, 10 Dec 2026 11:11:46 -0800 (PST)
+Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b957d7f4sm243016a91.14.2026.12.10.11.11.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:11:45 -0800 (PST)
+Date: Thu, 10 Dec 2026 19:11:40 +0000
+From: Carlos Llamas <cmllamas@google.com>
+To: Nicholas Giunta <grahalt@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Lyude Paul <lyude@redhat.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org
+Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
+Message-ID: <axr5bEyVO41Yl9Ne@google.com>
+References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,215 +116,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
-In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
-To: Sabrina Dubroca <sd@queasysnail.net>, 
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>, 
- Donald Hunter <donald.hunter@gmail.com>, 
- =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
- Hannes Reinecke <hare@kernel.org>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
- Alistair Francis <alistair.francis@wdc.com>, 
- Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796929889; l=5172;
- i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
- bh=NjivbYbno15UMpGT8F/I93H3dmTY/7c5Lh246mHzp+0=;
- b=8EExoyOHhJ6jMunkulLLHLAqASuDXPugmhs/Wf+rlIOJ+9TGmkD79mgvwY1ULBINcfh33TcU0
- tfsYPQLXsgvDBH2bU37jyiKpY5Rki+olbl2HcFOnv9s8SkTAXr+5ADJ
-X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
- pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
-X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
- with auth_id=1176
-X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
-Reply-To: martin.nvme.dev@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 
-From: Martin Belanger <martin.belanger@dell.com>
+On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
+> This series adds opt-in per-process idle thread timeout support to the
+> Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+> BR_FINISHED return command, along with kselftest coverage in
+> binderfs_test.
+> 
+> Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+> blocked waiting for work indefinitely even after bursts of IPC traffic
+> subside, preventing userspace from terminating idle threads and
+> reclaiming their resources. With Android's libbinder default of 15 max
+> threads, this can leave up to 15 extra threads per process parked in the
+> binder driver.
+> 
+> With this series, a process can opt into idle thread spin-down by
+> configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
+> to disabled, Delta::ZERO). Only registered looper threads spawned via
+> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+> BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+> ready thread warm for incoming work, a thread whose timeout expires while
+> it is the sole entry in ready_threads defers its timeout until either a
+> peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+> it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+> incoming work arrives (waking it via push_work_inner() to deliver the
+> transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
+> and Process::remove_thread() decrements started_thread_count on
+> BINDER_THREAD_EXIT so threads can be respawned when demand returns.
+> 
+> Series overview:
+>   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+>      Adds a freezable interruptible condvar wait with timeout so Rust
+>      Binder threads can time out while still allowing process freeze.
+>   2. rust_binder: add support for thread timeout
+>      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+>      sole-ready-thread timeout deferral, started_thread_count accounting
+>      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+>      include/uapi/linux/android/binder.h.
+>   3. selftests/binderfs: extract shared namespace and mount helpers
+>      Factors out duplicated userns, binderfs mount/unmount, and
+>      binder-control device allocation helpers across existing tests.
+>   4. selftests/binderfs: add idle timeout tests
+>      Adds FIXTURE(binderfs_idle) tests covering default-disabled
+>      behavior, ioctl validation and runtime reset, spin-down/respawn
+>      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+>      (with automatic SKIP on kernels without idle timeout support).
 
-The next patch lets the kernel install TLS 1.3 keys for KeyUpdate.
-Use one function for both, so that such a key takes the same path as
-a key set with the TLS_TX or TLS_RX socket option, including device
-offload.
+Please drop patches 3/4. selftests/binderfs is not the place to test
+this feature IMO. The amount of refactoring needed also proves this
+point. Can we please move these to internal libbinder tests?
 
-No functional change.
-
-Signed-off-by: Martin Belanger <martin.belanger@dell.com>
----
- net/tls/tls.h      |   3 ++
- net/tls/tls_main.c | 117 +++++++++++++++++++++++++++++++----------------------
- 2 files changed, 71 insertions(+), 49 deletions(-)
-
-diff --git a/net/tls/tls.h b/net/tls/tls.h
-index 60a37bdaaa25..1e7b2d1568ad 100644
---- a/net/tls/tls.h
-+++ b/net/tls/tls.h
-@@ -147,6 +147,9 @@ void tls_strp_abort_strp(struct tls_strparser *strp, int err);
- int init_prot_info(struct tls_prot_info *prot,
- 		   const struct tls_crypto_info *crypto_info,
- 		   const struct tls_cipher_desc *cipher_desc);
-+int tls_install_crypto_info(struct sock *sk,
-+			    struct tls_crypto_info *crypto_info, int tx,
-+			    bool update);
- int tls_set_sw_offload(struct sock *sk, int tx,
- 		       struct tls_crypto_info *new_crypto_info);
- void tls_update_rx_zc_capable(struct tls_context *tls_ctx);
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index d24e86e7f42d..71977a8f4860 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -618,6 +618,71 @@ static int validate_crypto_info(const struct tls_crypto_info *crypto_info,
- 	return 0;
- }
- 
-+/* Install the key in @crypto_info for one direction: offload it to the
-+ * device if possible, in software otherwise. With @update, replace the
-+ * current TLS 1.3 key, else @crypto_info is ctx->crypto_send or
-+ * ctx->crypto_recv. Called with the socket locked.
-+ */
-+int tls_install_crypto_info(struct sock *sk,
-+			    struct tls_crypto_info *crypto_info, int tx,
-+			    bool update)
-+{
-+	struct tls_context *ctx = tls_get_ctx(sk);
-+	int conf, rc;
-+
-+	if (tx) {
-+		rc = tls_set_device_offload(sk);
-+		conf = TLS_HW;
-+		if (!rc) {
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
-+		} else {
-+			rc = tls_set_sw_offload(sk, 1,
-+						update ? crypto_info : NULL);
-+			if (rc)
-+				return rc;
-+
-+			if (update) {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
-+			} else {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
-+			}
-+			conf = TLS_SW;
-+		}
-+	} else {
-+		rc = tls_set_device_offload_rx(sk, ctx);
-+		conf = TLS_HW;
-+		if (!rc) {
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
-+			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
-+		} else {
-+			rc = tls_set_sw_offload(sk, 0,
-+						update ? crypto_info : NULL);
-+			if (rc)
-+				return rc;
-+
-+			if (update) {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
-+			} else {
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
-+				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
-+			}
-+			conf = TLS_SW;
-+		}
-+		if (!update)
-+			tls_sw_strparser_arm(sk, ctx);
-+	}
-+
-+	if (tx)
-+		ctx->tx_conf = conf;
-+	else
-+		ctx->rx_conf = conf;
-+	update_sk_prot(sk, ctx);
-+
-+	return 0;
-+}
-+
- static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 				  unsigned int optlen, int tx)
- {
-@@ -629,7 +694,6 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 	union tls_crypto_context tmp = {};
- 	bool update = false;
- 	int rc = 0;
--	int conf;
- 
- 	/* TLS and sockmap are mutually exclusive. A socket already in a
- 	 * sockmap (i.e. with a psock attached) cannot be upgraded to TLS.
-@@ -707,55 +771,10 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 		goto err_crypto_info;
- 	}
- 
--	if (tx) {
--		rc = tls_set_device_offload(sk);
--		conf = TLS_HW;
--		if (!rc) {
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
--		} else {
--			rc = tls_set_sw_offload(sk, 1,
--						update ? crypto_info : NULL);
--			if (rc)
--				goto err_crypto_info;
--
--			if (update) {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
--			} else {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
--			}
--			conf = TLS_SW;
--		}
--	} else {
--		rc = tls_set_device_offload_rx(sk, ctx);
--		conf = TLS_HW;
--		if (!rc) {
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
--			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
--		} else {
--			rc = tls_set_sw_offload(sk, 0,
--						update ? crypto_info : NULL);
--			if (rc)
--				goto err_crypto_info;
--
--			if (update) {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
--			} else {
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
--				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
--			}
--			conf = TLS_SW;
--		}
--		if (!update)
--			tls_sw_strparser_arm(sk, ctx);
--	}
-+	rc = tls_install_crypto_info(sk, crypto_info, tx, update);
-+	if (rc)
-+		goto err_crypto_info;
- 
--	if (tx)
--		ctx->tx_conf = conf;
--	else
--		ctx->rx_conf = conf;
--	update_sk_prot(sk, ctx);
- 
- 	if (update)
- 		return 0;
-
--- 
-2.55.0
-
-
+> 
+> Base and routing:
+> This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
+> fix process leak on proc file creation failure"). Patch 1 touches
+> rust/kernel/sync/condvar.rs and Patches 3-4 touch
+> tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
+> acceptable to the Rust sync and kselftest maintainers, Acked-by tags
+> would allow the full series to go through char-misc-next together.
+> 
+> Testing:
+> - scripts/checkpatch.pl --strict (clean except for the expected
+>   Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
+>   and make LLVM=1 rusttest (6 passed; 0 failed).
+> - x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
+>   (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
+>   CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
+>   - rust_kernel_time KUnit suite passed (2/2, covering
+>     Delta::to_jiffies_timeout()).
+>   - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
+>     (binderfs_stress, binderfs_test_privileged,
+>     binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
+>     runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
+>     1 expected privileged skip each) with zero lockdep or atomic-sleep
+>     warnings.
+> - Cuttlefish Android GKI runs and Android binder integration test suites
+>   (default-disabled regression coverage).
+> 
+> Tooling disclosure (Documentation/process/generated-content.rst):
+> An AI coding assistant (Gemini) was used to help review concurrency edge
+> cases (including sole-ready-thread timeout deferral), refactor and write
+> the binderfs_test.c selftests, and draft commit messages and this cover
+> letter. All code and descriptions were reviewed, built, and verified by
+> the submitter.
+> 
+> Signed-off-by: Nicholas Giunta <grahalt@google.com>
+> ---
+> Nicholas Giunta (4):
+>       rust: sync: condvar: add wait_interruptible_freezable_timeout()
+>       rust_binder: add support for thread timeout
+>       selftests/binderfs: extract shared namespace and mount helpers
+>       selftests/binderfs: add idle timeout tests
+> 
+>  drivers/android/binder/defs.rs                     |   1 +
+>  drivers/android/binder/process.rs                  | 110 ++-
+>  drivers/android/binder/thread.rs                   | 117 ++-
+>  include/uapi/linux/android/binder.h                |  14 +-
+>  rust/kernel/sync/condvar.rs                        |  47 +-
+>  .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
+>  6 files changed, 881 insertions(+), 270 deletions(-)
+> ---
+> base-commit: 86266f137b5c18d477a2df8168149203852b037d
+> change-id: 20261028-rust-binder-thread-spindown-414875686392
+> 
+> Best regards,
+> -- 
+> Nicholas Giunta <grahalt@google.com>
+> 
