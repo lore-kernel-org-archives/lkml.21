@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908081;
-	b=JEsQhvsNjb+nfOJoqQyVApUSShD3d1ccmcN2y9ExGDlXnz3japHC1n455gGPKkdbsxBK
-	 gAvM1CIgm/rJ7yYuY1ybY0OEayvNkZzWImb/wsFRYS6t0FxOzOw8vcpFA71ZLDnCc7PAt
-	 3CchViJxnY7Bg3NEJ75yuVsf8i4+7m48Bi2Sx6OHwjp+BasH5cXY4qTW19arCD/Y/ABcK
-	 ik3+9HHPuSEhIMgBscdfP4OcIIdtWrRsBg2g7Ws/kVI4xliEgGqDr8Xs7ag0FeaBDVB3X
-	 jPIFrM43LGgEUX3UNUTwrn0aSV2E0EDFgXx72reWP3ZoNP72sTfs2r1mFZ9EzuYImgw==
+	t=1796908106;
+	b=DgRbqxBNqDL8NcEYXoMVqvUHCnDRDzwRuBeF9UIGj116az/c5muWbqp6BxUP9JZxlUXP
+	 ZfIsZkaVYQFY5pQU576bz/Hx0IRvD5lbCo0hG4lcW5VRbMzghMJlbPdfGI88p4zgEbn0C
+	 g9a+UTeZZ0v35EpET9HvCgCJHvHYlHlFr5QceOiXFRpRNXYVlKJQ87TPKexU/b2ki0VTl
+	 Z7+v5ssVRgghredbbZDlX20ynwINpS/Kvl+v72/8adD24/5R7e21zjgmXePCf0vU0QLCx
+	 zXI7qBSeltm9Y+BUafWAhQKrcJFUBiqjgLObWpkK7nl9BZK6DH33b0uyJ23mbG9MP1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908081;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OgZQjPoQWSPJzGxF43KohZyaIFxpSNJjlj7n4c1eu0M=;
-	b=OB3qRmGwPNO7zfXtplN/nWu6nN4TeV6b2Tw3SQkVhLkhTmPcYLq8oUwTrsX6YMx66TDQ
-	 PfLBXS7lwDAQwLkFQJMreSpYZWzIxjkFAglgvcpPjsFB4Ll1LQ5n2h+csWQ0nidFeG6n0
-	 eqdP4bJfbvSeh6t4QcsJAiAvnU9DU3H1XUjMA+5aO4sdl3Cl8DdniJKqsD/BmVZ4WfEM0
-	 k5iRAG6doHnPZleYGhhyQ62GDvKeaSxTgrzuA/VMCbE8U2huiX/cg0MoNXcoESaRpnZKZ
-	 x5BHBo1fWD3Mj/j8Lao4xvoSxKFfFAiGyM1sLYNJImLXMfWqxp3hE45Ow/MPyC1gtTg==
+	bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+	b=ZoUOy01x40cqrb/qUG2exhKPN49RQtQ5Ro2BueLPc/ChOcAj102nyM2oeoquJgp8K5tw
+	 w9jKL27zx2nzWoeC6LGtcDq16jk+xRy6FNQ6h1dpYs7wc1EAk7t/H5Z2HUidHfIMCNKBp
+	 PwUiMd/RyzmH41aKi9d2nRLUzbAsXW+kTgOQkhesEVveBu3d1AxumGoE0Tl0kGLv00l0k
+	 30ZT2y9SW9dkLdN46hq52MlrOrMxhqWbLDsp9MW9QlthyVi3HFYa3quHvIwHD3gTB4nYJ
+	 irykQmhkFhnHymukRRo+E1kIT5lgjIueCVhaI+vAlJmBoM719OTJALSuzkdUUnyLFOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMwMM4HL;
-	arc=none smtp.remote-ip=91.218.175.219
-Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqvfpY7h;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DC8606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DC8606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F26606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F26606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMwMM4HL
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ST7jdhqTUtqPpJa5QQ7cSMyNH6ZMU6jE34mRRS55nrw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796908079; v=1; x=1797512879;
- b=CMwMM4HLU5dv5SiT6IiqcDlitapuA61ALJuef5pBKX94oBvshcAH7AManKPSPfvJ3mElXkIs
- lVZvaOF3Jzsl/iYj9XAhdx0rxg5/rfFepOMTW1FRcJpsWMYUbwyZkPVWrVbf5jHkFRgnSN0vRkv
- 662zDq4JWrwcrm1q5WVlz/vU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id deb5605b6f23ed99;
-	Thu, 10 Dec 2026 13:07:59 +0000
-X-Mizu-Trace-ID: deb5605b6f23ed99
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <57e1a836-ce34-4d4f-9ec5-9b97cf440cd0@linux.dev>
-Date: Thu, 10 Dec 2026 21:07:51 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqvfpY7h
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so18326255e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:08:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796908104; x=1797512904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+        b=WqvfpY7hXjXUGcPuWzPMdUd1zZYRIpdMJwsHO9ArENpkBzUCoRrob0wG4ghUoDQOOn
+         a/G2oTi2Tsqs/vutslPkcLnzSiFzSV141QV6R4W6mJwS5RqBDVyGYPHB0HcFqhqfU/f0
+         L74lgGGLqQztgOvk8CQHaCPSXiZ8Tw7Ffk8yZKPHX6deqEVt10wAhBk36XNB8eV8F34r
+         RRGT9A+SQVHWB89O+631WmEzyVR3HWyc1tDNOl8TSiRX/cF6kAkvQ5vaF18R46qqoAZf
+         nyr8Lvp3FxMUui1iAf3twO0tDDj3M8W7zuB2WngrmqO/V1Xk5gc8ZlAgaTQ+bwIUtzcN
+         ZCRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908104; x=1797512904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+        b=sqzD5eAuQ7Ci5DERfajTmDw5uV32ZDkA7NOXH8VN+KyqF8onbkstXEaFW6VrH81GNJ
+         l1l1J9HwOcE3trVC90oxVd/91wN66lVegChxzvveq4BhVRkpx/cVTtKVf0L1n6jYThf3
+         x0ob9aimY9BfAsj/Kqeceuee1rD9sZC/VhZ80lgPrz9lNOirpkEIdwl0rDLDzYotyK5H
+         byHS5YOtJa/Prlm8Nb1gGWUsM7M0eKuoufX6RoT+o3R7ObOQk/nl/9/tecm8JsuMBWDY
+         OAkMFuS5qG1Gu7Vs3m2TE08lm62BUx4mJ+Nrp0jbbm0FOQZSleWRr2P/MIeSj4aL1DyZ
+         kVyg==
+X-Forwarded-Encrypted: i=1; AL+hErG/OZkWpLEF8boLUIq6UR41LhyxWTzM4hwe75pXuJ6PjDgqzwHJ96X7KqsdB8xhV2HpZfmT3+Q/EEgAOf8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5ay0cvc7Nw7j4jspwMc98TjkVyaejuLBX+orS5EHtv4X8QQO6
+	cq8oF8+eZNOGpVT5up1ohgYQQsdrVQqOzKL6F14m9qNoScYmoLImMPJR
+X-Gm-Gg: AZFdTZd2e4mGgLnV7PvNnD1nx723SH1YTO4ZQcyLLpuFjX6rosTtQ3wRV5zTfzqY+Ox
+	zIVMGTd5rN6ehf0oRFTkFNTUYeBgGGF6wBDK1LVnJSFXAlwwYlTEo4NTKHFkdFt0wfwOSplvlgr
+	5CHzj67e9wtRHq/aX7zsj5bxPgBEfezULt4KMAGe8jcFGgt5WHqxbIyySkdsR+WtfomXjXb+1GE
+	sq0OmfB17DrpFifkxZ2xi5CiNKWltpDTwOGdXFx9xQBE5ugMMhoFHGUoq6o81qCnHyL2WvDU0XY
+	xiMBDAMhFEnCAFQiCSZvl9Qsa8JnxlKrmsgHEd2j2CHTgPx73KOHDKF6gel0EM5RSxl8CLaifyn
+	7s78OhXSgiKp9qMMjIUoaIJwJgUycTEvj0CROO6Wzek3u1r4JvWuLg8KQd0O6gg0ek+rpMWC65o
+	QpqYMqEukhBgZQnyaT5VkzeN/bv6fmAu2KrIyBhhQHbEVOdtpXef49m59tjvgNcviJa6b7od49x
+	RrhstIzS+a9x/iKqmuNTNTDXDLuTm1/tKevaeaWpDR3QaCC74LYQ6caxZwSVUWspT/xVju4zBhe
+	ndrp2/X81jR2KSQEQP4/JAOhoqpYdAyaI6OchqeEXd2Y5eegMb4=
+X-Received: by 2002:a05:600c:800e:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bc0ed31000mr116421155e9.28.1796908104294;
+        Thu, 10 Dec 2026 05:08:24 -0800 (PST)
+Received: from angelo-Precision-7550 ([2.58.136.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4e5613sm80900785e9.15.2026.12.10.05.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:08:23 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Weihong Guan <weihong.guan@gmail.com>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 0/2] ARM: dts: rockchip: Add Luckfox Pico Mini A
+Date: Thu, 10 Dec 2026 14:08:19 +0100
+Message-ID: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,52 +103,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, josef@toxicopanda.com, axboe@kernel.dk,
- ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com,
- daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn,
- ameryhung@gmail.com
-Subject: Re: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
-To: Tejun Heo <tj@kernel.org>
-References: <20261203150338.2625598-1-cui.tao@linux.dev>
- <da5360172da991a2944d15e5a677f2f8@kernel.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <da5360172da991a2944d15e5a677f2f8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, Tejun,
+This series adds the Luckfox Pico Mini A, the Pico Mini B without the
+SPI NAND. It boots from the microSD card.
 
-在 2026/12/9 14:04, Tejun Heo 写道:
-> Hello, Tao.
-> 
-> On Thu, Dec 03, 2026 at 11:03:34PM +0800, Tao Cui wrote:
->> This series lets a BPF program take over the cost model of one
->> device. The BPF model provides calc_cost() for charged IOs plus two
->> transfer coefficients for the completion-time sizing, io.cost.model
->> selects between the attached model and the builtin one, and enabling
->> and disabling the controller stays with io.cost.qos.
-> 
-> I think this is a useful feature, but I don't think developing it through
-> review like this works. This is the fifteenth version and each round of
-> rework still brings new bugs into the basic attach, detach and switch
-> paths, which then get caught by the bots or in review, and the next
-> version repeats the same. I'm out on this series.
-> 
+It applies on top of v4 of the RV1106/RV1103 series from Weihong Guan
+[1], which adds the SoC devicetree and the Pico Mini B. The binding
+patch turns the Pico Mini B entry of that series into an enum of the
+two boards.
 
-That's fair. I should have worked out the design and made sure the basic paths were sound before submission, rather than through repeated rounds of review. Sorry for taking up so much of your time and keeping the bots busy.
+Tested on v7.4-rc6 with that series, on a Pico Mini B with an erased SPI
+NAND: the board boots from the microSD card with the root filesystem on
+ext4, read and write. dt_binding_check and dtbs_check with W=1 are
+clean.
 
-I'll stop respinning this series and go back over the attach, detach and switch paths and validate them more thoroughly on my side.
+[1] https://lore.kernel.org/r/20261208165948.1280063-1-weihong.guan@gmail.com
 
-Thanks again to you and Alexei for all the reviews.
+Angelo Compagnucci (2):
+  dt-bindings: arm: rockchip: Add Luckfox Pico Mini A
+  ARM: dts: rockchip: Add Luckfox Pico Mini A
 
-Thanks,
-Tao
+ .../devicetree/bindings/arm/rockchip.yaml     |  6 ++-
+ arch/arm/boot/dts/rockchip/Makefile           |  1 +
+ .../rockchip/rv1103-luckfox-pico-mini-a.dts   | 44 +++++++++++++++++++
+ 3 files changed, 49 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts
 
-> Thanks.
-> 
-> --
-> tejun
+-- 
+2.53.0
 
