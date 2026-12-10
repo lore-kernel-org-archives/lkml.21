@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796907146;
-	b=dKtxPyRFedL4/LXeV/842WE/JuZZYOxTBu6ediNRP9DMKQ4LUjKvQsVCULIoPRqzEpok
-	 6ewrKVWQRIddRjl6lQ8PokL2CLQDaSJdAgppfVTF6nTt3eGKXQq2JSAw3niYorBwHnZlv
-	 BtGiDtAAhBFR1tF78S5VkEF3jPRPcOaTOmuI7lb5n7b/Azj8ff/rNZb4lUDg6wz40jXcO
-	 J4WM7kJwMyHdQVwMfvmFCH2TFuKmJPbyXvN22Hm7aKDN/piaEMZpHLB2ziJOZ8SiZ1yJo
-	 c2KD93VVG9mAur9KRPEO1YRyx/tWyeNCprgORfJHo9kowJvAWlUE6XH6RFD2npU2CEg==
+	b=LbysAlHUTpuHmzFmJOXru/sYPFpwU9Gns6kmLM7R27IjDC2SpxVJnGcmmX5mDwZMXO+3
+	 16sRsLaaLEMrn1QuTR8U0ILCRUj986S7xurfNQryGGOIz8UfpdeEWtHVm5v5X1VlvMjZv
+	 nqiUWBrd0Cww8Xdk2eRM8h9EAN2V2uiIgzroOz6cqkrOVQDXwicFJuXdXXlTbUWo6cYd+
+	 vYShDe4z13onGpf3q02/QGH9g0tuQBVxZ1sZJ2Aj6roCQbT5o3zc07CzFk/KX0XJCOFOv
+	 8CvZ9pNJIyz83UBi9rQ34sC39MNyZtqYkfgd8+wiqzexx5QfLUNeDykeGfjVWY1eG4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796907146;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
-	b=IXLbIPeUSysYXg8t7OJ4KIXKLAud3mE4njjPdWy9m/SI/DvZvblN6l31Egl8dJOKICwE
-	 1QxO8VsYcQRTTM0kGUm4M6V4d5WjEIbN1vhk4Ns6Lx2AdnvgFssYxico+hxVfPJhXb4t+
-	 2pC/toSVtblmq1CbU44sv5OKXP+inJqhWWjmrJmtkQ679Sfjh+DAj6z8ygna6UhhR1DZ8
-	 zN3Ezv5rK8dJmXfbCyifK9k2ES/u8HA1zgHYyyRJSIuP/RL49Tx+rxK17BpumeGg0eryq
-	 gb/c2tiaYF5LRi4gQByOUuE8eHvKJe//ft4KgjqJwTZZKYL9zpI+kXgd5F7MJ77Lvfw==
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=GgTGMG8c+bILlv9rIUh4ME2Jp1mlVUcf2xcbnTiZSFI=;
+	b=ZgQQSueaxauvg4SuO2Q1l6bRynT+Hda7SkW4xHA18GktTdw5FaWual+/1Zoahks6Cr/K
+	 ArTNU1MLFeVPMX1GBQbEw06RpFThNRXUT5GaSHaSDMbxyULddDvssdGeVDIDHEzlGm7Qa
+	 uVYQahsKENDqGQm1RwAR6nSeVJq075v+AhLZPLOSBELRc7y2ETGaGdZy3s+NMKzZOcGAc
+	 FbLXXw6UeUU+yjH163zgjWUCiWOPKQUKdf+m3y/QQBwKQbJLfifFnr9gzHbC2eNpCauyd
+	 CIesHE9PjCAtqwIkxUt8XdB42TC8AqnlhVo7RZpJq4v/8h/+RN3mfQZVantsdF72SFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhMB9jcY;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0285606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF09606A31A;
+	Thu, 10 Dec 2026 12:52:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF09606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD671F00A1E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907146;
-	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VbOa4L7Hxh/ebMqUxqZlo79hqSGiucfCTocOL7znCYt3SqEUH8PMe5YjMNUZ/aMfO
-	 ug59v/zfC87ZuL3Mjm9EJ+bYRami7qEq8KanBghAX0mMkOPLSsQi7lXNT/sFUcZson
-	 pJ6w/4rNac75J5wnBjyFdCqZhGxVHQ70Lu9M0GTZo4byF3iS80bG7DQcRaTv9OMI8k
-	 beJwrOdX6PATJdvcc6IwBRustJN+C4zDEmE+z7t76g//PXNAGkiuAVZwcMvazWh2Wh
-	 2HDqL/OKtRNrK4GQYs3M7SDI7OVGDcizvYbvjU82E0C4opPI/I0wWxyLBOoc6RQVPr
-	 aeDYotvlb5v8w==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so705431e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:52:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGz9M+pyHRsTAjt3WTN7jo784A2evRKSUdkKIi9QsMEQFAh0yt1GZKvXPulyU68YmtswcmWsUHahG4a6U0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLkUQ80+a2U1qcZKJsnBb/oFLtHrv47Rzb8jm140wM0GC2tzOx
-	YorO6igbPnT2X9+8j7LlNEbqfTLHIjNglFnlotwdw4J7WDjfOdBb+Q30W3wS8QjnTcYWFs5TfUm
-	2cUcO29f6+g8am6fbQDwpd2jpJIcideU=
-X-Received: by 2002:a05:6512:128b:b0:5c1:ae60:9b12 with SMTP id
- 2adb3069b0e04-5c3b4c1a6e0mr1547179e87.60.1796907145332; Thu, 10 Dec 2026
- 04:52:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhMB9jcY
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076c66c5;
+	Thu, 10 Dec 2026 20:52:20 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: netdev@vger.kernel.org,
+	s-vadapalli@ti.com,
+	rogerq@kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	r-gunasekaran@ti.com,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	daniel.machon@microchip.com
+Subject: [PATCH net v2] net: ethernet: ti: davinci_mdio: Fix potential MDIO bus leak on probe failure
+Date: Thu, 10 Dec 2026 20:52:19 +0800
+Message-ID: <20261210125219.181745-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,41 +62,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-5-jszhang@kernel.org>
-In-Reply-To: <20261204140732.31223-5-jszhang@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:52:12 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
-X-Gm-Features: Aa3M54rxu477uVeVoyalwh2ihgvOQFPlEcsY_PmAT1gv3ZfBpT0L99vD-IDykDU
-Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
-Subject: Re: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
-	Richard GENOUD <richard.genoud@posteo.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2600303c503a1kunm0e32854f9399f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk8YVkpPHxpMTR9OTk9PT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=EhMB9jcYSYQVBi8io09iG+rv89oUZBIZH7tA600gV9Amkia/u46E+tD2ngylctlKvWpvhpsIbSc2g38VIMudvw8dDTY4GH/u+JJleDOzWvSkCNEshmXyd75KNIi4RHzY8JDaRZLj9HSRIddPu2qwXbx148wiCVIuwPfGQpcmeEw=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=GgTGMG8c+bILlv9rIUh4ME2Jp1mlVUcf2xcbnTiZSFI=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Jisheng,
+In manual mode, alloc_mdio_bitbang() allocates the bus and takes a
+module reference. If of_mdiobus_register() fails, the error path
+disables runtime PM and returns without freeing the bus. Earlier
+probe failures after allocation can also leak it.
 
-thanks for your patch!
+Manage the bitbang bus with a cleanup action so probe failure and
+normal removal both release it.
 
-On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
-rote:
+This issue was found by our static analysis tool under development.
+Table VII of the APISpecGen paper previously reported the same leak.
 
-> Add pin configuration support for newer Synaptics SoCs.
->
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-(...)
+I checked the error path in the source and built davinci_mdio.o on arm64
+with W=1 under allyesconfig and allmodconfig. I did not trigger the
+failure on hardware or run networking selftests.
 
-Look into Sashiko's comments on this patch especially the
- [Medium] ones. They look relevant.
+Fixes: d04807b80691 ("net: ethernet: ti: davinci_mdio: Add workaround for errata i2329")
+Link: https://www.ndss-symposium.org/wp-content/uploads/2025-2001-paper.pdf#page=16
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+Changes in v2:
+  - Wrap the cleanup registration to keep it under 80 columns.
+  - Link to v1: https://lore.kernel.org/r/20261208105718.2841615-1-liguangshuo@mail.sdu.edu.cn
 
-Yours,
-Linus Walleij
+ drivers/net/ethernet/ti/davinci_mdio.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/ethernet/ti/davinci_mdio.c b/drivers/net/ethernet/ti/davinci_mdio.c
+index c413887657e9..2e66a414d861 100644
+--- a/drivers/net/ethernet/ti/davinci_mdio.c
++++ b/drivers/net/ethernet/ti/davinci_mdio.c
+@@ -534,6 +534,11 @@ static const struct mdiobb_ops davinci_mdiobb_ops = {
+ 	.get_mdio_data = davinci_get_mdio_data,
+ };
+ 
++static void davinci_mdio_free_bitbang(void *bus)
++{
++	free_mdio_bitbang(bus);
++}
++
+ static int davinci_mdio_probe(struct platform_device *pdev)
+ {
+ 	struct mdio_platform_data *pdata = dev_get_platdata(&pdev->dev);
+@@ -573,6 +578,13 @@ static int davinci_mdio_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 	}
+ 
++	if (data->manual_mode) {
++		ret = devm_add_action_or_reset(dev, davinci_mdio_free_bitbang,
++					       data->bus);
++		if (ret)
++			return ret;
++	}
++
+ 	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
+ 		const struct davinci_mdio_of_param *of_mdio_data;
+ 
+@@ -662,12 +674,7 @@ static void davinci_mdio_remove(struct platform_device *pdev)
+ {
+ 	struct davinci_mdio_data *data = platform_get_drvdata(pdev);
+ 
+-	if (data->bus) {
+-		mdiobus_unregister(data->bus);
+-
+-		if (data->manual_mode)
+-			free_mdio_bitbang(data->bus);
+-	}
++	mdiobus_unregister(data->bus);
+ 
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
+
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
