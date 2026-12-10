@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796882000;
-	b=1bSeU5Fv6K8b+RzAUYCKSAUqN1RHXJYXTRtlrOPseGbfyL3izrAEi6hmeXUt+lc3t83J
-	 8E0dJNOnAX2MH7ypjs4ibJWSPdjJEK+ibrPKlkMw9X7TEZ+ysYlRF5z2MNvniFER1+U2K
-	 TzA9BWVK2tWr8xG1CLGLdnsRIfjxEuUAWNGzUXcuo//t0g0wIO9qRfaQlpNinYqhY13Uc
-	 FKS8sZyUzz/uAyjPta+GvG4w9+I0lFPu/qI37i/WKZswI1o+Et8KgjeE2RNN9XKcVgA/G
-	 8UlaCSIdISTzuclhRdE9tnmpqqonRYkOCf8hoqWcsajlBYfGR/3cS/yqSOgsRLHVkRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882000;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796882058;
+	b=1/psSaolVri1OnqkdkYDlG7I1Akh+SRhqX1NPONdjqFvbA0s1NsZZTQUa5PY5PRgczmJ
+	 v7uwlS1IGANzloHizwpe/ws2EGGFEn8FVpht7Hp9dWV9Jas1nXmAMpTqqTqC8IQARA0Lg
+	 tQS+F/seh5cvY34h/IZNGLF6jhhvZ/IZ6ehwmZEhvghrHDq9Jekpy9r9XEzQw3cGu0nlz
+	 MGrGclJ3h/t6fCvKPJSD/JFYkJCxvV5+LaA8hg9AmXmfKHH9qVllSGoyLEMyutwTAskSL
+	 I/U2uiRgJ/wQEuivMBX6Icbu9KSMTeZbL/j9Dv1+rXnyDUSkQuo47lzc55oCZFbHGsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882058;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
-	b=MbDMlaD9OuWuIBRSj0r2AruuWVFK0IVAc2Ed5nM1FLxhRoH38FxqpXqHKVVfTkb+vli0
-	 fAc1IlRPt5qk8B2LDplJJtCSAGqypw83Mb8a2gtnQfLpXDcaoCx9NkSIZ6ScJY88bb264
-	 0n1yEfHhWYdmF+u5mA64ZYBKOH6EBiAQA/MfTin3rVlVztprv45wcASoXGjPUUv36WxxO
-	 Zu1fj2GNHzq6Q1N7QpnjfQh8RpsAxBNYPoR3tv+uiBQNjsOJHAHErHwy//KjLE+rWomYv
-	 djzBszVAp5Bq8jjSNF23SdeXARhdtBh3wdRGGgtYm6PS/KiLMB9/hMvTXPprIl7XKZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qs7LimCn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o/iC/1fevHNDcpR+ZrxtJwfyUffHjZCjbloAtDXBf/I=;
+	b=MLCawhzH4oG4tgeD7ZjMd6ea3eKdI3hKTEgkiVe/N5/sENCeCC+7WbjUngXNh/mX/TJU
+	 WgRmkY7MX0FaUzGosys0DDHVwm9Utahuh+I5o51bQW+3k0fguwpT5/BnIThLVWoxfrpP7
+	 1XliN7PzcbeIPh2tF+aAox8Kn0+wbz8pXWiZ+sVRP363T8SnllgqJZ0QUs/KWoUpYkQNO
+	 dV5WBoReQavgzltD1XqK6ZywZoxYVgE8bXUyEH5YSBFXrs+ttM2Zifg6JnaUB6PZJp6a5
+	 mRBXtigwoRVq1B+HhjvLkdwGNkuBqKS9kC1T9zLpSIzzD/tc7uFuxM2+Cb1p5EMXyVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=IO8FkjhC;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8099F606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:53:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8099F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B687606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B687606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qs7LimCn
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55435ba668so269010366b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:53:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796881999; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qAYHeBo+lGHtuWkViGQ3F3tMTDNn/X+RGDHdrTCMyjzLwQYhJZuBuVFl6IQHfjasd5
-         JNX7q3Wz1Je2BIA7zF5r5Vio5L7gEKcHtnEKbDiJV7YdGD28SNOAaFSSIK1fsXWy74SF
-         /xTr7xzsz4K5X1x42PKgcrcnEncVw4O1+ov/9/mxA9dKGkQsNZpx/LpLsI91KYtF7qhL
-         dKM+z9v7NWt7xAjC17LhO3SSF80HaWDBpiJYYCbudMSbdEp7aZYlFf/tNohI4W2p4FTj
-         WWbgriNzup1eqEya3wN8mVXvz+DBvec2vsbCLjir6MiQKRXZRbmTSAowrxcRPUfUgYG8
-         gQ3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
-        fh=01Tpd/sldQVp3ePJlMjwetvONYDN9+ExWpvtd0pS8iM=;
-        b=jvD4sXrCkzubojeVWPpq+iXATNKSaxxBrFz1Hbdj11M097ccEqC3NfcclPrY1y9c/x
-         eua9DbtVXdFrZzNBHUFeOtxpyztCRws5XJIsv6GA0Oi+BKMs4qUjCPLThr/8zbTaO+/5
-         Tgu8mE9d9E9XdGr5lG2+WJkQ2BIzVEBHOet9I0wWop0pLqVkIFPKUSUfpTZtxMBMJcBR
-         6VaMwflgxTTS7aq+KOFdSCJCV8iLaQxuc4IVzbhpmFu5Vq63I6nwGJndlIwyjv/vb08T
-         BFO4vuOu3ap9ca8dYvhnvtGaa9sponQKc12DT9jfbzZonLQpArPUwoOnFg4x/MspI+qk
-         2x0A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=IO8FkjhC
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38190551625so2746995eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:54:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796881999; x=1797486799; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
-        b=qs7LimCn8Jy1JMnOLBYmu1Wpwxhhu3Fvac2Wk0AAFBHJU88Bed2x+ribr+Ihts+CaH
-         cEcHrKfd6xNlh4VMbACje6+GtpHPov+t+5XdYCQikejVcJefYpXrCjG2Vly4RdnnFxX+
-         m0DXNVXve6n9TVeslY+IgvjBPZWai/sS3HDMoPIO+YFWgs2CQmXIq89UPvMVB/0VGF1m
-         0QZeWlR1apET25L7XfMI72yi6Q1rkRvvFayrnfHoj7s8YqMtG2jn+5WIc0kfyf66NUAE
-         845bq6cpc8jc+uihxF+YioyAv1v8Pl2ij6EvMb8iXcnthECbnquaNz1vtv90GSjLlpgT
-         4T7w==
+        d=bytedance.com; s=google; t=1796882056; x=1797486856; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o/iC/1fevHNDcpR+ZrxtJwfyUffHjZCjbloAtDXBf/I=;
+        b=IO8FkjhC7u6OCPICo0TO+6AYzzLH4sW7nf4WQzmKOWQ1vUIFmSi1E3SW8LBclpGeYq
+         gC/1ljPloDiHIXHFsFnV2nqfhVnSqoSIFBDGxujAhQ6SDaX+aMHyHppVie/bIRU+x7wG
+         7JPiR0oI5gi4gqnNW/0mYVEvw2HeAqw0qmaXmZeW3JMzlqGnZb7nkOoYNUXaFnsFLttZ
+         +6GgIn3GYKbhniI0BTpIAQV6t1l/mwbO2GDwjqL6PbzZ5WdJwQqKVEBFfjjacQlXMQdM
+         YYFzhwIknzMcNtbstFQ8oZ5BKaUe0c+qZHw9eL9Qt/24kokO1o28SmPDTdopxXk9Dfaq
+         DLug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881999; x=1797486799;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EI7G4Q/V3+62jFIXDIrVP1EF5eKSYynbY3bw5WPvl8E=;
-        b=oK2bl6IZ427uJXHApMRNhnPljO7cz8u9sc/8KWUFtgNxeY/8H/iX2P0oB5Ph+r94g6
-         rSWxAGtJWbpcpdu+eecfak3IXcsodO6aXTbrsriJcmQIAHO3PPsy+bHr+ymRqMWw7IWE
-         j2TDvoLJFZcXz2d2r/lf5HxC226zvYPO81zqLKZtKyIm1pl6wEPJ1HH4XGYpI/EumD35
-         UG4dcwT2Z7vs1wHt+6of2zg1HqPpQhHEwhfP2GKqmUufNTCC9aHaYF/3e3PpRlZRH0es
-         wakySJpCYmEZvk/KUT+a4/xo6FbmYkGhwxmYtNpBWYftaobAkPHla7Xy6VtsC5Db0FXR
-         J2cA==
-X-Forwarded-Encrypted: i=1; AL+hErG6iZRpzwjThn70GUohiAgvTjTffwk6XWdBKSd/wOnebvcEz5JLhRQ0XRftyj9gQR5QWuGZGm+CdMQGQqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCOop+IOWUaRL6tb57WyQUK+GXLcXVFrkSeOHf7CwUFyoKdij9
-	OCFPW/uiL9FHqMBMCPQlFhyd6hgx2w9Ntzta1haBYbGcY/qB5sFHGXdHI96Bd0/I/Ex4uVyipmv
-	76K0ChqTIi1934shxUxl1f817dsaL/a49sa7t8R0ADQ==
-X-Gm-Gg: AZFdTZc7Munh2MjD17KjNL9dGcmi7uv8dKRtuDfqXOAfVt9/pa6JRiPghZP7PQzUygJ
-	+dQtlWdLZAtUfQczt0GQ43kDFgHQZ6iBPQLnpWnHcZUsHQYSQztCnhIuiVx68qY8PRcKEOBvJlM
-	6FLqO0N3CApvcioJUkbOXyDhB1exAEVb/VsOw3vM42mKs7TaOBXB2zITruV3MxIvJK8gnqJf6CJ
-	CrYdW1kC/LeyNM5AhlSvg0XvKkN7UnPixS5tWiSrvf4kM0atk4zxR9RgV+fgPLbnVMwcMcYwqE1
-	YrH79zYr/K5/e6MbAVEoeO3kLMKe2XxTpfWDOVo9a81/jO+jp8KjAogflja2rr5buAObH3Z8Adl
-	FAp135iHAVpW+UroopNQGHveSNelj0L1wZaaugFVWPfU9CnM5ftl4rs1Ddz85rcxNfVvtxg==
-X-Received: by 2002:a17:907:a4ca:b0:c24:4128:c19f with SMTP id
- a640c23a62f3a-c559645612emr396623166b.11.1796881998957; Wed, 09 Dec 2026
- 21:53:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796882056; x=1797486856;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o/iC/1fevHNDcpR+ZrxtJwfyUffHjZCjbloAtDXBf/I=;
+        b=q2cJx9bctMhoizT32JG8aqS/IoMTaueaqbmeuTSJm/fXEyKZQ9C1kESmtdYvv1lc/t
+         BLmhe0LQu+bL9dFxOCJZQs5HN07vTVmdsemna6CBXIBgoI6XLhFKGxDYenS5ZBHna7NP
+         NwbOIqGMEBUZ0diIP+wrRRYvZj+pHzyMcFhlfcz2euXCU810wz7L6xQ/2MpovWcFcThE
+         z0uoKwymkK4uYbdm5tfHlGB3CKuXXc4hys88np84Pm/AxUy6rGOamu0tnWtWBVV6IVmG
+         DmTdenplvNAYyR4bSiC3xbQyUyWC5drk1Rxs+4cA9sKbpzBXStuBJbyB5IPzZeAIdptY
+         tPEA==
+X-Forwarded-Encrypted: i=1; AL+hErH09D8AJT17+jg5Nl2MbcWc9WIamRQ2cEgTVYeJBCOHochEW/Fn1LFGLnJad8XH8vcXeedKDQemaSDzORE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEs+gFGVC1Unns1nJtOrGGhvbt5g2qYB2Ryr26+Beg1Q8zilmYZ
+	MT+N13VxnUiRd7dnFFfoW6j6daw0CTCWJ3ndo6lDet51mBnSoqVRf/JeSoGzOnip7gA=
+X-Gm-Gg: AZFdTZeXzwSG5L3CLvVbFFt3NeCf3FBgsjbX6NlzLdq029EAIgF5bOcJ6cPrVhZNUUT
+	BHIHdWFucJh0f3xbWzZquFyW8cGq8hVfztuR0yeSCXBZMglmmdb0UTLYInxWTJHygvczZxy4wCY
+	SnGGZCLaQ4mReJ3xSPBkAZQqwybex5ZqKtxtbsrYsMJUyzMidOyCRVOx/mHS1ndEKFb6B/THOpZ
+	aZxsBVIVO0N4VJR5DosgY6UkEF4sYwQ8DNBYVamu7ou/1I3z3ZBbjBnO1vMJLkew2AQdG26PneZ
+	36A8h8sjmzsfzTjgZVd3+ajH3e+xUmnZvW27R8aUicvRxLIFJir/a9uKRoxV0BtemF1CtDdsJpj
+	kB5XcEaBZZgtsBej59kuEvDENQdjcFAoQxAgeavmr5QrAqcz++V5ULNX3emn8LcX8o7wZOOBC7O
+	JdFtm5X5mfgu8+HD+NGWDvylky6J+QCyp/zskhf9Km4dFYZC2eEqUsZdBNCk97eh/Ojj9DLBkKB
+	kWAxTY7wsqJ11sm9gROI1SEoelyNL2NPZ1AUz8mV50a0jj9NudiQNxtgWUxsK9zQPtV66SS2h/k
+	jGj0OVw4WKiQUYUg9HQUc6Wr8uFaqrzuD+hhJZfqRgWXW6Fq8cj9Y+4B8haGUtBq2MM=
+X-Received: by 2002:a05:7301:348f:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-389bc5d9c59mr5074255eec.31.1796882056448;
+        Wed, 09 Dec 2026 21:54:16 -0800 (PST)
+Received: from G6L4RL2QG9.bytedance.net ([61.213.176.6])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm13965136eec.23.2026.12.09.21.54.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 21:54:15 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] s390/vmemmap: Use the generic vmemmap population
+Date: Thu, 10 Dec 2026 13:54:05 +0800
+Message-ID: <20261210055409.21985-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208133219.1559914-1-hca@linux.ibm.com>
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,71 +111,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net> <axlveP__WUTct3uJ@ashevche-desk.local>
-In-Reply-To: <axlveP__WUTct3uJ@ashevche-desk.local>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 10 Dec 2026 09:53:10 +0400
-X-Gm-Features: Aa3M54oyTtsvJfnla_-kHj2_g4gwSYafvDB3DS11GK1C4lguKNIjQizK9wfEXCY
-Message-ID: <CAKTNdwHWELc+E310BjvfesTPqqnFPhP4uhPje4PSeKK_hT3uGg@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] gpio: pca953x: Re-check level-triggered interrupts
- that stay active
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Potin Lai <potin.lai.pt@gmail.com>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Andy,
+Hi,
 
-On Wed, Dec 9, 2026 at 7:10=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Wed, Dec 09, 2026 at 03:37:07PM +0400, Alexey Charkov wrote:
-> > The pca953x-family expanders only interrupt when an input changes, so
-> > the driver's emulation of level-triggered interrupts misses a level tha=
-t
-> > is still active once its handler has run, or once its consumer enables
-> > it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
-> > USB PD controller goes through a TCA6416, this loses messages in most
-> > USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
-> > thread [1], the driver stops getting interrupts altogether after a burs=
-t
-> > of USB PD messages.
-> >
-> > Patch 2 makes the expander read its inputs again after handling a
-> > level-triggered interrupt that is still enabled, and when one is
-> > enabled, as a level-sensitive interrupt controller would raise it again
-> > for as long as it stays active.
-> >
-> > Patch 1 fixes a deadlock that is already there: suspend calls
-> > disable_irq() with i2c_lock held, which waits for the IRQ thread, which
-> > takes i2c_lock to read the inputs. Sashiko found it in review of v1,
-> > which made it far easier to hit, and patch 2 relies on the fix.
-> >
-> > Patch 2 does not cap the rescan. A consumer that returns IRQ_HANDLED
-> > with its line still active storms on any level-sensitive interrupt
-> > controller as well, and a cap would drop a level that is still active,
-> > with nothing to retry it for an expander nested behind another one.
-> >
-> > Tested on a Flipper One with the FUSB302 interrupt going through a
-> > TCA6416: Ping floods from another board at either power role, suspend
-> > to RAM woken by a single Ping and under a Ping flood, and USB PD
-> > negotiation with an iPhone 17 Pro. With a 50ms delay added after each
-> > nested handler to widen the window, v1 hangs in suspend under a Ping
-> > flood, and v2 does not.
->
-> Do you need to add anything to the documentation?
-> Documentation/driver-api/gpio/pca953x.rst
+Patches 1-3 make the generic early page-table paths honor
+architecture-specific allocation orders and initialization. Patch 4
+then converts s390 to the generic vmemmap population path.
 
-Not that I can see. The documentation file describes the hardware and
-the driver's intent; my series here only closes a couple of gaps at
-the edge cases of that intended behavior. I believe implementation
-details are better explained by the code itself.
+This series is based on mm/mm-new at 74c1390e0574, which includes its
+prerequisite, "mm: Generalize HVO vmemmap population" [1].
 
-But let me know if there is any particular aspect you had in mind -
-I'd be happy to expand on the doc, too.
+Heiko's HVO series needs to be rebased onto this series before testing.
+Luiz, could you then retest the boot-time case with:
 
-Best regards,
-Alexey
+	hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
+
+[1] https://lore.kernel.org/all/20261205032627.4745-1-songmuchun@bytedance.com/
+
+Thanks,
+Muchun
+
+Muchun Song (4):
+  mm: make page-table allocation orders generally available
+  mm/sparse-vmemmap: honor page-table allocation orders
+  mm/kasan: honor page-table allocation orders
+  s390/vmemmap: use the generic vmemmap population
+
+ arch/s390/include/asm/pgalloc.h |   7 --
+ arch/s390/include/asm/pgtable.h |  40 +++++++++++
+ arch/s390/mm/vmem.c             | 113 ++++++++++++++------------------
+ include/asm-generic/pgalloc.h   |  11 +---
+ include/linux/pgtable.h         |  24 +++++++
+ mm/kasan/init.c                 |  13 ++--
+ mm/sparse-vmemmap.c             |  18 ++---
+ 7 files changed, 134 insertions(+), 92 deletions(-)
+
+
+base-commit: 74c1390e0574681adae307a67dbdb867a5ebda47
+-- 
+2.54.0
+
