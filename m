@@ -1,61 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928176;
-	b=3DNWoLi9S3vuGb+XGYCj/xBICfLf7yr7YVYT5Jp+dWmvn7ZFjEDhBHNgTiS4ZQuq0jmz
-	 8YeqjO9w2Brsmnuh92e9FDnsQXBEy7O/vcT8A2H6cxHZSwvfKGSwsVLOB6MSrVBKrph/D
-	 6u9+548C308OOxCQK9lauYHmdNzDNs6rivxyThF3vJ/koJbtDTEMXVyozNdkuHpYKkKfL
-	 7uKZ+qAI162HnDmclNZtfmng24QiKdtzbgeZX2vNXwwn3MlxbBxPMqNbJJid5l3fmIoiZ
-	 QC14Dc98uiexqV57rnfoyWfXUVpV874ucsucp+PTMjuha/uA1jlSJeFng0SWkC7Lflw==
+	t=1796928209;
+	b=sQriRbimMFhtA/d8Qbf/vtjNC0jKDVWWx+FEaCTfiLRfHZT1E1Lf2ngrZrMkqJIzAsgL
+	 k5/8lYlWHj5drkV4lRczJY3C9MzEAWSj1IFDuvSY70YPC6k0bd3s7E/Q2+4Xn1zBhs6ax
+	 UOdbuK4rZ0nxDpkJ1nY8dl8ei4N08CfVsyJ4W45kDDPIJf2kXG2TLuXQ9rjl3lN/47EvR
+	 A8SBRsloEDE2//30KrFJ33DL93HZuZLAN8EULNm1vUrwvmaDbtUKqTwdIhS7/iumHZx4g
+	 wqf2k2SlbwfbjCNPwy/DVJLYMkSkXSReMh0ajxXaIZycFbUQ/UByxwJIlRqXsUx1j1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928176;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=v9mSLh3kfwkT/yynAUSN1GrLy7M0drHkds/rKDxUfS8=;
-	b=ioNRuDkC6ggu50/yaRnOfsOljrgPEwUZMYcWk+KwIrFyylddFh1nt3+c5hSicEc7RjwH
-	 oJ1id7LLz4Bo9P28W6tRgntzVMZAFrnof0m7mlxK/tN3zkaynGo3Q7B7qDiBFbGxqqDyP
-	 MoV4hflLtHFBJls27y8HmL5kB7ySQDhz2f545gh3sS7E8mKkx1hAHAIku8jSTC2exc0yU
-	 syRxLQ/L24fQ2JxkrLsUkeb4nXg7aaYqO8yuV7qe2g2L2cO+EEuuiC+rEgh8QN2sozAd7
-	 bBa/sSoHK+6aZ51sdQDK8ZdMv3p4NzoGldQMoITw62gGobaasAnE3Z4NQBHEIGQwEbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928209;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=1DrmUXEmZUVPmaQ+GrVKTLAMyCeiHlaCY+YozOssupU=;
+	b=NPJoM/1OAaHqy1vNtdsmba08qvwDx/KsYtGXERtehfQr5X/Cue/7933eKd5fvPeuRAe5
+	 pnhT7AMYHu7Og7wLZOs6g7xQokMlre0mMi8KbfSiw7KC166NSoi4argeWNX7P4gKuUr7p
+	 FdV1PUN4LI3XDu2TQ+wU4r4Etz/wrbMSUjYt+SkOVGp2ns4WDlNh/wi+NtkQhUW0IPDUB
+	 3ra+0AUJh9HEgF3pfRlOh4SEf3VAjBVWx41KmWTkB5ma+alXaL6sOze1Dwg8yUu+PlK18
+	 q70P+MMYhtlDSL2qFq/TjZcaGgsp/2IALxyJKa0XEogSWXiS7i9QGDc5BJTS2E2YFNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUHR+tCk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=RnX6EFjF;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B130606A31A;
-	Thu, 10 Dec 2026 18:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BF8606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BF8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUHR+tCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A106F1F0092B;
-	Thu, 10 Dec 2026 18:42:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928176;
-	bh=v9mSLh3kfwkT/yynAUSN1GrLy7M0drHkds/rKDxUfS8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XUHR+tCkXot/YFdgPfil5P1Ww6FsEgVE3+QzdSYh6V5zSQrlO6emjE/04FF7ZZiY2
-	 HSRtHbaMKw4eXQb/7bGfA2ncHflSDziQXIHrPMJBxcpbcf/RJg+Ih0gdTImDJzJgOc
-	 3O5iCoY7+lmLq1KOoWgd17i+NhvihUx6JkD0kpBHv0v4Sa5VeSZC2JGmU95PrUhvJB
-	 MHl/3K0DFI3faBPo7fKz1pRtsY6sj6BxDYpabtdlTAq0Sw2h0K7s9Uu/sqQk/7idk9
-	 jHlxC5j8xDu0BsL+Da9Z8E/xxBpE2YXGpcrh5bY+gKbGrX+SF8kzmHEgLFwx4xk06e
-	 fjGyRV9/XeOgw==
-Subject:
- Re: [PATCH net v2 3/3] net/packet: reject oversized skb head allocations
-From: netdev-bot+sashiko@kernel.org
-To: zhaogongyi@bytedance.com
-Cc: netdev@vger.kernel.org, willemb@google.com, jasowangio@gmail.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- yanhaishuang@cmss.chinamobile.com, narcisav.kernel@gmail.com,
- linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 18:42:55 +0000
-Message-ID: <179692817518.3148.17898212834002749448@kernel.org>
-In-Reply-To: <20261208064041.21819-4-zhaogongyi@bytedance.com>
-References: <20261208064041.21819-4-zhaogongyi@bytedance.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=RnX6EFjF
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so51637a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:43:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1796928206; x=1797533006; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:user-agent:references
+         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1DrmUXEmZUVPmaQ+GrVKTLAMyCeiHlaCY+YozOssupU=;
+        b=RnX6EFjF8Pux6d3RJ9GnnfcQ6DfT0Fqk3sTKONVGxeuMfH9sSofs/fAHEGMEuJ0fPV
+         WB09Ub2Pky6PB+Im8I9fZlAqEWfSQQHBnZJBljP64cYuah2Ia4XkL1mPLWk9EwcLfJy7
+         oHeNT8M713GSfdAAtiClSbfrRLtew+9H0DHAJvpya0vH6/3RdoYHiEGo/Di4Ot0JMHBV
+         mhkEv9ki/VLjjbyxLZoad8bUA/QgiKFjoqMNjkYI0o1PiU8TMJYSCOF2Br58g5Xba5W+
+         38Xk7QLtMlm8cKeFRhvBffCorfol3o/IJPFPt1mbSfJm2/2zDkKTGzQjPalyWn/6Ymi0
+         Nixw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796928206; x=1797533006;
+        h=content-type:mime-version:message-id:date:user-agent:references
+         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=1DrmUXEmZUVPmaQ+GrVKTLAMyCeiHlaCY+YozOssupU=;
+        b=o+7qm/QN3jZ/XoIEzxNzMZJvR9//ZmgIDO/g7VXZMOWxEy774A99tboXBR8TdB2F6N
+         zrACDl2MJIVbTbYafFM4CgcuyePxtmz6B9K2C92W82Hh/HZvN3a9fy5ZxodLw8lOsy90
+         8PRvzIhxZq3VG9PGON6qKcElP3JxSi7Cug7y2m070nYVaXho+3DJYgzWr2h/31rxxstF
+         jFwhukb5caHA0tUYW4YqMXKaU7Z7qf4nE677dkB5NvhH9Lbco2HfS7BCPW4EFTYXttSN
+         QsMPEZXJ0LhpWzRe7aNL6gFoAFbo0Id8cY6bEPiS1BaYFs6rkCwtbmlqkonqNrcfzSiR
+         CKtg==
+X-Forwarded-Encrypted: i=1; AL+hErGN23g/qMkgb62L84vEkKz0oakaIwVCqUJCqtzfhAHIoTanX4GG7qK35ki65/ZyjgPQYp6B7heNYgs033s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErwTsENeBEKo5WGNTKoPXSdYE2LHCQrl6oTiElTO0qgmIFwoPQ
+	NoUoH84mDPK2wcAS7mfyCDp/bosIEJ5D1WiySAwo50SNG3IslZd1rMeRRLny98tdVXE=
+X-Gm-Gg: AZFdTZfY+SsSMMF5tF8FmOFCujJDgi1DWX1CSzqH3sout0XjQvy1YAGmmpEtrfqEMzP
+	2llcpjr3+WalbeCFUlygKb2awP9+PvlU1LsCsjlHH52uvqAQLnDk/mxot2I80/9lE9MGrpDwx+W
+	YgriFPgLMHvNjBzrKKZ6DQGfJMX7RuN3MGpH0jkyXMmxaLwYMHOgYlt6j1J9XjLNUYn+d19i3R6
+	JqUmYgbENBr32vuPgm1QZiYyUwtOIka7qCFV+mhbvHx5PJ/XbTd0ImJjVDdYDAONrVTNOeSU6lJ
+	qHoM109Fv09am5M8Lc8Lh0L05rlaIhM4D64JocJBlcm89exPzT6XM1I2moTO1Wni2rs6/t3RvCt
+	mu4NgGLgzS1w6a9suqt4LFtXwKQgx3tF1ZFBmkfVvUeiq/bVak/mVlFRQn097Kv908Xtz+0WAbZ
+	5622x7+SDA7XpIiiQtMXjRsQMALURpTR9RKG/56rV0NpbtIyoQaDNPdvUEuR3f5FDaIRN2xk+u8
+	b9ccv4utESc4e+hSxzfV/aTKlzAIxU9sdkdrllilp33gcklnlkrKVlUMBN5ExvXUWGZexixJmO7
+	rEmQH8XBW26LDzOrcKwB
+X-Received: by 2002:aa7:d14a:0:b0:6bd:69a:6290 with SMTP id 4fb4d7f45d1cf-6c16c7bcc20mr142048a12.33.1796928206446;
+        Thu, 10 Dec 2026 10:43:26 -0800 (PST)
+Received: from cloudflare.com ([2a09:bac6:506a:2432::39b:cd])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046ae47sm89607a12.16.2026.12.10.10.43.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 10:43:26 -0800 (PST)
+From: Jakub Sitnicki <jakub@cloudflare.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: bpf@vger.kernel.org,  "David S. Miller" <davem@davemloft.net>,  Eric
+ Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo
+ Abeni <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon
+ Horman <horms@kernel.org>,  Alexei Starovoitov <ast@kernel.org>,  Daniel
+ Borkmann <daniel@iogearbox.net>,  Andrii Nakryiko <andrii@kernel.org>,
+  Eduard Zingerman <eddyz87@gmail.com>,  Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>,  Martin KaFai Lau <martin.lau@linux.dev>,  Song Liu
+ <song@kernel.org>,  Yonghong Song <yonghong.song@linux.dev>,  Jiri Olsa
+ <jolsa@kernel.org>,  Emil Tsalapatis <emil@etsalapatis.com>,  Ihor
+ Solodrai <ihor.solodrai@linux.dev>,  Shuah Khan <shuah@kernel.org>,
+  Sechang Lim <rhkrqnwk98@gmail.com>,  Michal Luczaj <mhal@rbox.co>,
+  Mattia Meleleo <mattia.meleleo@coralogix.com>,  Kuniyuki Iwashima
+ <kuniyu@google.com>,  linux-kernel@vger.kernel.org,
+  netdev@vger.kernel.org,  linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev> (Jiayuan Chen's
+	message of "Wed, 9 Dec 2026 17:44:59 +0800")
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+User-Agent: mu4e 1.14.1; emacs 30.2
+Date: Thu, 10 Dec 2026 19:43:24 +0100
+Message-ID: <87ld5xugc3.fsf@cloudflare.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,96 +110,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 09, 2026 at 05:44 PM +08, Jiayuan Chen wrote:
+> The stream parser of sockmap keeps producing bugs, and the fixes for
+> them keep uncovering new ones [1]. A verdict prog works without a parser.
+>
+> Mark BPF_STREAM_PARSER as BROKEN, so it can't be enabled anymore.
+> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
+> as it does today on a kernel built without the option. The rest of
+> sockmap is not affected.
+>
+> The code is left in place and will be removed in bpf-next.
+>
+> There is no Fixes tag on purpose. This does not need to be backported,
+> older kernels can keep the parser as it is.
+>
+> In selftests, remove sockmap_strp, which only tests the parser, and the
+> parser cases of sockmap_basic, sockmap_listen and test_sockmap. The
+> redirect tests of sockmap_listen and test_maps keep running with the
+> verdict prog only.
+>
+> [1] https://lore.kernel.org/bpf/DNATQZRSALHZ.3VEYGIOVIMDFN@gmail.com/
+>
+> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> ---
+> v1 -> v2: Fix CI failure.
+> ---
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+That's definitely fine by me.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The Fixes: tag and the commit message name the wrong root
-  cause, so stable trees older than v6.6 will not get this fix.
-
---
-
-net/packet: reject oversized skb head allocations
-
-This commit adds a check in packet_alloc_skb() that rejects requests whose
-aligned linear head size, including skb_shared_info, exceeds
-KMALLOC_MAX_SIZE. Such requests fail with -EMSGSIZE before
-sock_alloc_send_pskb() is called. This avoids the warning from the
-pfmemalloc retry in kmalloc_reserve().
-
-> packet_alloc_skb() moves payload beyond the page-fragment capacity into
-> the linear head. If the resulting allocation exceeds KMALLOC_MAX_SIZE,
-> the retry in kmalloc_reserve() for pfmemalloc reserves can warn.
-
-[ ... ]
-
-> Fixes: ae6db08f8b56 ("net/packet: change packet_alloc_skb() to allow bigger paged allocations")
-> Suggested-by: Willem de Bruijn <willemb@google.com>
-> Cc: stable@vger.kernel.org
-
-[Severity: Medium]
-Is ae6db08f8b56 the only way to get an oversized linear head here?
-packet_alloc_skb() has an older branch that puts the whole payload into
-the head:
-
-net/packet/af_packet.c:packet_alloc_skb() {
-    ...
-	/* Under a page?  Don't bother with paged skb. */
-	if (prepad + len < PAGE_SIZE || !linear)
-		linear = len;
-    ...
-}
-
-This branch dates from bfd5f4a3d605 ("packet: Add GSO/csum offload
-support").
-
-In packet_snd(), linear is computed as:
-
-	linear = __virtio16_to_cpu(vio_le(), vnet_hdr.hdr_len);
-	linear = max(linear, min_t(int, len, hard_header_len));
-
-On a device with hard_header_len == 0, such as an IFF_TUN tun device,
-linear is 0 when the vnet header also has hdr_len == 0.
-__packet_snd_vnet_parse() only rejects hdr_len > len, and it raises hdr_len
-only when VIRTIO_NET_HDR_F_NEEDS_CSUM is set. So hdr_len == 0 is accepted.
-
-With a non-zero gso_type, packet_snd() skips the MTU check:
-
-	if (!vnet_hdr.gso_type &&
-	    (len > dev->mtu + reserve + VLAN_HLEN + extra_len))
-		goto out_unlock;
-
-That leaves len bounded only by the sendmsg iov size. The !linear branch
-then sets linear = len, so a head of prepad + len bytes is requested along
-this path:
-
-packet_snd()
-  packet_alloc_skb()
-    sock_alloc_send_pskb()
-      alloc_skb_with_frags()
-        kmalloc_reserve()
-
-The tree before ae6db08f8b56 has the same linear computation in
-packet_snd(), the same !linear branch, and the same pfmemalloc retry in
-kmalloc_reserve(). It looks like the warning can be triggered there too.
-
-The new SKB_HEAD_ALIGN() check comes after both assignments, so in mainline
-it covers both paths. However, ae6db08f8b56 was first released in v6.6 and
-it is the only Fixes: tag. Would stable backports then skip older trees
-such as 6.1, which stay exposed through the !linear path? Those trees would
-also need an adapted backport, because the ae6db08f8b56 context lines are
-missing there.
-
-Should the Fixes: tag also reference bfd5f4a3d605? Should the commit message
-also mention the linear == 0 case?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064041.21819-1-zhaogongyi%40bytedance.com
+Acked-by: Jakub Sitnicki <jakub@cloudflare.com>
