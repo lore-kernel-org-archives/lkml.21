@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896924;
-	b=YWOIyBl/Ox3PwOyetMgVQmv8OMiLYCwd9MM9HQVD2hSbPlKHVRqLgdaeMFvsHW3rMuqJ
-	 GhVaPOB02QqFqdzPA3Z+vwVE3m91i0I6dA/f2WTg+Ae/FfG4+OmxYnpN5PTsMmNwB8QK3
-	 gQP66rEuGcTNpQiZbCsCaJf6RtvlAZDBJpzTBpi43z5T/8GC0azVJaZz2NJafxLWGIGmE
-	 OKUps6bDdp7KOBWqTAHZJVmenmDw37aSxcm/bJn2jFhVj5d4XZVQ0x/P2Mgf3286I4GRX
-	 gSc+aFU/BNDkaIiz3592vjYBVF94OaH+jmOi1p5j//070xs9L0oOY3YhsMZu/upmFlQ==
+	t=1796896932;
+	b=gEYEZu4RsJqyD+m5ui/BJttY2FGkWZkE+Ruw3Glp1ayM0SEx9udH+ggF5+W3Ug0+ZTIT
+	 7ktyXN4UHrBIaRjOfnKvRfuQb2WFGBAbEYBiEbQ+ABkwO8Tzo6J2fCFbA8ay1/iz1yZ0C
+	 GaD8aIigecl0KfunIBmsq1g3N5rby/q9mUcUXkrEuBu4IuqzJLIRMxWoxdveMKLHuZjK5
+	 mBD5nF+PSbE84g9AXgktm/JMs+hdHdIuf/BYX13J1Ht3rJFa+dMxl5CTGctU9fI0ROQHv
+	 xL2aNPM+YHYlfO3tl8z9qS6U30WygAv6O8bfBjxOZgN9m8TaFLzOkvZoRevIL3h5lYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896932;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=H4LXkUUhRjsopxCkftX6PVSbaIoNLSr7XVqpEhBcP5k=;
-	b=l/SV+oDoiG+2gEsTYfyfGsxWa0Yt3WgN8g/7IUNrFpUXa1svTW/zNObJzQ2sTxPBGt/v
-	 iodO8vtT0DhetXIW30Hj6mDrlaHqdqnLXqJWKJMorfV2YG3VfIeCBISUYYdcqtsEVBLGM
-	 UKIZ7lLCAl3XGEC2VIaSKdeOERkhXbtd3jhC2BFKuPAPZUlpegQB2F66swH3vsmFyjzbS
-	 6ZYxh7o2fr9heLgdZgIaQs82zWTb61UDs7qgDHjI1NyEmhzo6RMs7mK9FUdlsygHZycyL
-	 8jbHtj8P+P/aKsKRaTqiML9qXHU5REu0r4kForZSYw2W0jdTKY3+8T8HhSv8reEY4iA==
+	bh=WurOxumVLcROZ24LHT+2zuNB2i3G30g4Xu66M5/lFg4=;
+	b=iyvKuNM8PcNAlFBUVdMR8/a43ezV5pw1sw8OfqNCOhcA9JPHBMnKbpB1pw/9PhZv7iYK
+	 KA0m1jSfSGbq8WnfrX3pMyB9CRAeqWHzMw61+cjZM0/ByfX9ir2u7iRh+B96tXLPD9dr+
+	 80+93QrzPbJjrEsGcucExY+BfAGcVhCsJUlvCHNfm68uZdOTh2m8f/zpCEnM2EYhxYvQZ
+	 hfytw66t3TApZ9+LSrSB82KpYdvJbjbwp+ovJGJzFTYfXNa0YlLft5BCHNT9y9LsS4S4x
+	 lMYvWlzmC2qT1TQvlQN4UQpWMd+vUiEpfq1pmYW9wgfF0vGKAW6A/ixwb/wZVaLiXKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,24 +26,24 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78A260A3832;
-	Thu, 10 Dec 2026 10:01:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A78A260A3832
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1498A60A3820;
+	Thu, 10 Dec 2026 10:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1498A60A3820
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0ec2065763
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0eRr065767
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
 	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
- (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
  2026 18:00:40 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
- 2026 18:00:39 +0800
+ 2026 18:00:40 +0800
 From: Randolph Lin <randolph@andestech.com>
 To: Conor Dooley <conor@kernel.org>
 CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -61,9 +61,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 05/16] cache: ax45mp_cache: standardize macro naming for LLC and L1D registers
-Date: Thu, 10 Dec 2026 17:59:57 +0800
-Message-ID: <20261210100008.3628967-6-randolph@andestech.com>
+Subject: [PATCH v3 09/16] cache: andes_llcache: write the full physical address for CCTL
+Date: Thu, 10 Dec 2026 18:00:01 +0800
+Message-ID: <20261210100008.3628967-10-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -80,135 +80,52 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0ec2065763
+X-MAIL:Atcsqr.andestech.com 6BAA0eRr065767
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-Rename macros to follow a consistent naming convention:
-ANDES_{LLC|L1D}_{REG_}CCTL_{operation}_{target}
-- LLC or L1D: which cache level
-- REG_: present for register offset macros
-- CCTL: cache control operation
-- target: C0 for core 0 base, BY_CORE(n) for per-core variants
+The CCTL access line registers are 64 bits wide and hold the physical
+address for PA-type CCTL operations, but the driver writes them with
+writel(). On RV64, a physical address above 4 GiB loses its upper 32
+bits, and the LLC operates on the wrong line.
 
-This is a mechanical rename with no functional change:
-- ANDES_LLC_REG_C0_* -> ANDES_LLC_REG_CCTL_*_C0
-- ANDES_LLC_REG_CN_* -> ANDES_LLC_REG_CCTL_*_BY_CORE(n)
-- ANDES_CCTL_L1D_*   -> ANDES_L1D_CCTL_*
-- ANDES_CCTL_LLC_*   -> ANDES_LLC_CCTL_*
-- Use GENMASK(3, 0) instead of 0xf for ANDES_LLC_CCTL_STATUS_MASK_C0
+Write the register with writeq(), using the lo-hi helper on RV32, so
+that the whole physical address is always written.
+
+RZ/Five has its DRAM below 4 GiB, so it is not affected. QiLai has its
+DRAM at 16 GiB and needs this change before it can use the driver.
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- drivers/cache/ax45mp_cache.c | 55 ++++++++++++++++++------------------
- 1 file changed, 27 insertions(+), 28 deletions(-)
+ drivers/cache/andes_llcache.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cache/ax45mp_cache.c b/drivers/cache/ax45mp_cache.c
-index abd571cc438f..bfa22cedbfb8 100644
---- a/drivers/cache/ax45mp_cache.c
-+++ b/drivers/cache/ax45mp_cache.c
-@@ -16,34 +16,33 @@
- 
- /* LLC registers */
- #define ANDES_LLC_REG_CTL_OFFSET		0x8
-+#define ANDES_LLC_REG_CCTL_CMD_OFFSET_C0	0x40
-+#define ANDES_LLC_REG_CCTL_ACC_OFFSET_C0	0x48
-+#define ANDES_LLC_REG_CCTL_STATUS_OFFSET_C0	0x80
- 
--#define ANDES_LLC_REG_C0_CMD_OFFSET		0x40
--#define ANDES_LLC_REG_C0_ACC_OFFSET		0x48
--#define ANDES_LLC_REG_STATUS_OFFSET		0x80
--
--/* D-cache operation */
--#define ANDES_CCTL_L1D_VA_INVAL		0 /* Invalidate an L1 cache entry */
--#define ANDES_CCTL_L1D_VA_WB			1 /* Write-back an L1 cache entry */
-+/* L1 D-cache operation */
-+#define ANDES_L1D_CCTL_VA_INVAL			0x0 /* Invalidate an L1 cache entry */
-+#define ANDES_L1D_CCTL_VA_WB			0x1 /* Write-back an L1 cache entry */
- 
- /* LLC CCTL status */
--#define ANDES_CCTL_LLC_STATUS_IDLE		0
-+#define ANDES_LLC_CCTL_STATUS_IDLE		0x0
- 
- /* LLC CCTL status cores mask */
--#define ANDES_CCTL_LLC_STATUS_C0_MASK		0xf
-+#define ANDES_LLC_CCTL_STATUS_MASK_C0		GENMASK(3, 0)
- 
- /* LLC operation */
--#define ANDES_CCTL_LLC_PA_INVAL			0x8 /* Invalidate an LLC entry */
--#define ANDES_CCTL_LLC_PA_WB			0x9 /* Write-back an LLC entry */
-+#define ANDES_LLC_CCTL_PA_INVAL			0x8 /* Invalidate an LLC entry */
-+#define ANDES_LLC_CCTL_PA_WB			0x9 /* Write-back an LLC entry */
- 
--#define ANDES_LLC_REG_PER_CORE_OFFSET		0x10
--#define ANDES_CCTL_LLC_STATUS_PER_CORE_OFFSET	4
-+#define ANDES_LLC_REG_CCTL_CORE_OFFSET		0x10
-+#define ANDES_LLC_CCTL_STATUS_MASK_CORE_OFFSET	0x4
- 
--#define ANDES_LLC_REG_CN_CMD_OFFSET(n)	\
--	(ANDES_LLC_REG_C0_CMD_OFFSET + ((n) * ANDES_LLC_REG_PER_CORE_OFFSET))
--#define ANDES_LLC_REG_CN_ACC_OFFSET(n)	\
--	(ANDES_LLC_REG_C0_ACC_OFFSET + ((n) * ANDES_LLC_REG_PER_CORE_OFFSET))
--#define ANDES_CCTL_LLC_STATUS_CN_MASK(n)	\
--	(ANDES_CCTL_LLC_STATUS_C0_MASK << ((n) * ANDES_CCTL_LLC_STATUS_PER_CORE_OFFSET))
-+#define ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(n)	\
-+	(ANDES_LLC_REG_CCTL_CMD_OFFSET_C0 + ((n) * ANDES_LLC_REG_CCTL_CORE_OFFSET))
-+#define ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(n)	\
-+	(ANDES_LLC_REG_CCTL_ACC_OFFSET_C0 + ((n) * ANDES_LLC_REG_CCTL_CORE_OFFSET))
-+#define ANDES_LLC_CCTL_STATUS_MASK_BY_CORE(n)	\
-+	(ANDES_LLC_CCTL_STATUS_MASK_C0 << ((n) * ANDES_LLC_CCTL_STATUS_MASK_CORE_OFFSET))
- 
- #define ANDES_CACHE_LINE_SIZE			64
- 
-@@ -57,7 +56,7 @@ static struct andes_priv andes_priv;
- /* LLC operations */
- static inline uint32_t andes_cpu_llc_get_cctl_status(void)
- {
--	return readl(andes_priv.llc_base + ANDES_LLC_REG_STATUS_OFFSET);
-+	return readl(andes_priv.llc_base + ANDES_LLC_REG_CCTL_STATUS_OFFSET_C0);
- }
- 
- static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
-@@ -73,11 +72,11 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+diff --git a/drivers/cache/andes_llcache.c b/drivers/cache/andes_llcache.c
+index 003c7e5ef2ec..117e2fba474b 100644
+--- a/drivers/cache/andes_llcache.c
++++ b/drivers/cache/andes_llcache.c
+@@ -8,6 +8,7 @@
+ #include <linux/cacheflush.h>
+ #include <linux/cacheinfo.h>
+ #include <linux/dma-direction.h>
++#include <linux/io-64-nonatomic-lo-hi.h>
+ #include <linux/of_address.h>
+ #include <linux/of_platform.h>
+ #include <linux/soc/andes/csr.h>
+@@ -72,7 +73,8 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
  		csr_write(ANDES_CSR_UCCTLCOMMAND, l1_op);
  
  		pa = virt_to_phys((void *)start);
--		writel(pa, base + ANDES_LLC_REG_CN_ACC_OFFSET(mhartid));
--		writel(llc_op, base + ANDES_LLC_REG_CN_CMD_OFFSET(mhartid));
-+		writel(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(mhartid));
-+		writel(llc_op, base + ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(mhartid));
+-		writel(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(mhartid));
++		/* The access line register is 64 bits; written lo-hi on RV32 */
++		writeq(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(mhartid));
+ 		writel(llc_op, base + ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(mhartid));
  		while ((andes_cpu_llc_get_cctl_status() &
--			ANDES_CCTL_LLC_STATUS_CN_MASK(mhartid)) !=
--			ANDES_CCTL_LLC_STATUS_IDLE)
-+			ANDES_LLC_CCTL_STATUS_MASK_BY_CORE(mhartid)) !=
-+			ANDES_LLC_CCTL_STATUS_IDLE)
- 			;
- 
- 		start += line_size;
-@@ -87,15 +86,15 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
- /* Write-back L1 and LLC entry */
- static inline void andes_cpu_dcache_wb_range(unsigned long start, unsigned long end)
- {
--	andes_cpu_cache_operation(start, end, ANDES_CCTL_L1D_VA_WB,
--				  ANDES_CCTL_LLC_PA_WB);
-+	andes_cpu_cache_operation(start, end, ANDES_L1D_CCTL_VA_WB,
-+				  ANDES_LLC_CCTL_PA_WB);
- }
- 
- /* Invalidate the L1 and LLC entry */
- static inline void andes_cpu_dcache_inval_range(unsigned long start, unsigned long end)
- {
--	andes_cpu_cache_operation(start, end, ANDES_CCTL_L1D_VA_INVAL,
--				  ANDES_CCTL_LLC_PA_INVAL);
-+	andes_cpu_cache_operation(start, end, ANDES_L1D_CCTL_VA_INVAL,
-+				  ANDES_LLC_CCTL_PA_INVAL);
- }
- 
- static void andes_dma_cache_inv(phys_addr_t paddr, size_t size)
+ 			ANDES_LLC_CCTL_STATUS_MASK_BY_CORE(mhartid)) !=
 -- 
 2.34.1
 
