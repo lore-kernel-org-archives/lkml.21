@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940994;
-	b=T5CrqIUaFJNOk9zJoXPA3uhpehv2kgxeEFnNRgfrJuF6Ak9kobDUAPfV2B+J48x+YH1/
-	 X4z/n1szKAvsYRx3GksZxbbM5vMzB4itoXCQ/AKdtUszqYyInluQ3aXWzxias652XUWOx
-	 cq12BLSQdoUtusvum5qD8cLyj9iRj+1yQ4xxoA1by1uUPdqut4G8dwjC1L5qPA0J5gnrV
-	 CQweKzISNDnHsZw9kGmYOiOI1I1NNjcbxrndOlFTUw+eAQQfg78pl9A2Xaii9pALZ3pUd
-	 56G9zx/3gPvhmoOJhKDUfeSqfhv6is4T2m1F+V1UzttPovkICl3USh4ZOtdQgITiN8A==
+	t=1796941063;
+	b=cgwoUTMpnzuOdjYlI3o/4XKh85W2R7r0kWg0yJ6eVwzvX4K6lT1kiI9p8DyW+QBJApXO
+	 ActH1Z9KU1q+VOKAsK+JdU03Pg/ixyoFH2E0m0TrgYIE77V2OGinn/Jr1MbOLKfrPeQQD
+	 uBwX7z3LgwAoorlRJVj2zzemx/bpIK2aAEct0vwS1mxziiDYqirzETrTI63fNruNRHk43
+	 8gTstALfcAON4TSmrfqC61Raxd6Hzi8jkkVsCHzS6ndo80w1xTF3VdzW1c+m5zY+joVdS
+	 nODhvvHJmxUnPBo7u0qu+RaTf9aJ63axMhX2ZlCcqtDxHodt/VHdLPJiC1LhZFFQq1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940994;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E5B/nV2tJWIh0eqMSW7e11ZGac30TQ6QQmo3DBWz+jo=;
-	b=UH7NeIv60+8k9FIU2y9kjynkZ3MwJbkb0YQN91oR2sujiXgoepDx50mG4DMk0vqiK2Zk
-	 lRYa8enzBo92DEohWiGMFHDpDr9b/0UhL7WEZ/ukWrNdHx3JQjjmrtcQXcpo42/TVwlwq
-	 O1NCrjsvv0L4nnEV1ZOlNnSOFDyS6HLhN6HKjNrTkXEV/7GxYkh9QHXUkFupqnfAOShtP
-	 gNrVL+1DBqN/b8IR+xGWfjq/RHXHHPCIGGiHdhO8yKH0S8t1peLtcZZ5VnHMUI1LbNE7r
-	 J0+HvZNfEFbpBxgrY+3y2MHepjzqxE/gkJPHLco53Z7hBC4Ut5Lv/cgX60vMDc4BuUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941063;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=wKh6j6mxNZCQkmEkURgGA+Jax2LyMDmW/ByR7dbjTVY=;
+	b=TtIEWIO0ANlONdBpvCe4rRgwrxM3dpn4E4WuU3vNa/poZBpFFMaQ4fbAdiCXfIE6UCJO
+	 hfsZfpqBz0ldK7xLRDZCJ+UXxPcpWeNTrmzlXsbDumW3e5YljyJrDnydap9Zn7FOnDkNb
+	 3rL3BCeyASQjwqVyM/J7LDsaCthPa5u4HwKsB06s0ZDYA8WTIjlS0Qpi7P0GrqYHYoHgY
+	 rStmbXGJlA8IbuSPLQD5b4sc8qVBX1GD+/iK0pjeQDlr1EeYIItG78w4egGUjFW7D6nzi
+	 ZSjmKFHbqNyDoeLuu3p98d4fnrx0WFIzxKLftNJdJk3pCflbK/OrNaMxWRj4PRdxZ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krpwXg4I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgoz1Med;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F742606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86462606A31A;
+	Thu, 10 Dec 2026 22:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krpwXg4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBAF81F00A10
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:16:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgoz1Med
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F861F00936;
+	Thu, 10 Dec 2026 22:17:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796940993;
-	bh=E5B/nV2tJWIh0eqMSW7e11ZGac30TQ6QQmo3DBWz+jo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=krpwXg4IEQR3p9EfYzLILQLyrqKxWE7geKhpe5RgDgnEVAo2OsUKSI8Tva/yuDZ8P
-	 5eT1Z+dLto6JpuptqQk7wWwbG/WmY0/TC+kbl3uJ+W1KRvisXAw3XLxB3+/GnSkwV4
-	 oVuE98c8YEcevjB+ZmrOWxHT1eaXDXXjj+pvc0QYvGFOKMc3MjelZKtbXTzztpCGGN
-	 sLLxbVJ6QrDupcFfcGOREO3qShpj23RjO2wBoiEt8DyA4/yxLPVWKHdEHimFoMsxRg
-	 4CHEJNnUJdC75HUMY5dfkSNwG49WM9es4RCCkQfNVSUJbqNsRiDEq/D53+fHPRI9wY
-	 fL4lzLWmKDPjw==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39f43238fso146380e87.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:16:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG0zXMFVoXzAnCNTvY62Rkr8vWHIkvtISdUze5+qnNFnmXFMt4wGfo6gUhilLH2Bpqhq6tdsQMYBNpNFkA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLDVFWeyGEfbIMrBJicdvCq+mL3MkwywqCW48fBLO0EfnE+jPh
-	5nSdPrK4UW6Xb+ykwNLHGYD25YRe4SUSaccLjvjH42Ut8oqWFvgPEL3gmJbZiTHcqcjBlVzw7KR
-	SSHTeEp2hL+nr6RR/VhZAnAYXYJlrnBk=
-X-Received: by 2002:a05:6512:1107:b0:5c3:97bf:f3a4 with SMTP id
- 2adb3069b0e04-5c5055653b2mr142447e87.60.1796940992687; Thu, 10 Dec 2026
- 14:16:32 -0800 (PST)
+	s=k20260515; t=1796941063;
+	bh=wKh6j6mxNZCQkmEkURgGA+Jax2LyMDmW/ByR7dbjTVY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Mgoz1Medf3oELAhagnKCYWD4+OPWc60L3fYzmIOLY0x4KQ66Zm2MD9n5wiTcbElgd
+	 s1qsLRlCoHOhxPJW+gDhXE2MVhI26XtHUCBWV3ndmS2512h+x05FfXJ3jRkwOKg/ke
+	 Vnuqn69CQKmv4tuoG/s037l2awjoYcetTmdKi31UPgt8+pPE4iMa+gcCrro25nRXTy
+	 tx0vzufJCqHvqsgqO9Wa8T+VcYb0YO9zc67pxBw/A5UHLRSUtYgyi8Qp4+UxqTx80K
+	 IL6AvVbKxQS0uadS4SGd3fSUmLosdfqtcN4zyiRiyfBuOx8Yh1dipmCcMeN7DvZmD8
+	 LfZj+jdlss05w==
+From: Mark Brown <broonie@kernel.org>
+To: lgirdwood@gmail.com, Suyuan Wang <shyckless@gmail.com>
+Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com, 
+ hansg@kernel.org, linux-kernel@vger.kernel.org, cezary.rojewski@intel.com, 
+ tiwai@suse.com, pierre-louis.bossart@linux.dev, 
+ kai.vehmanen@linux.intel.com, linux-sound@vger.kernel.org, 
+ oder_chiou@realtek.com, perex@perex.cz, peter.ujfalusi@linux.intel.com
+In-Reply-To: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
+References: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
+Subject: Re: [PATCH v2 0/5] ASoC: Intel: Disable jack detection on exit in
+ BYT/CHT boards
+Message-Id: <179690898266.176092.11429821429166800436.b4-ty@b4>
+Date: Thu, 10 Dec 2026 13:23:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,43 +62,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <5b55cc9b-bbe3-425d-9eae-18f6274bfeae.ref@aol.com> <5b55cc9b-bbe3-425d-9eae-18f6274bfeae@aol.com>
-In-Reply-To: <5b55cc9b-bbe3-425d-9eae-18f6274bfeae@aol.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 23:16:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=anVqX3P=g-P=ryBrCvtFWji6023Uu2Y1a4XdYsOCkmg@mail.gmail.com>
-X-Gm-Features: Aa3M54rfsLy_BeqwB9HrrDXKceegdKqGQI9uzi9Wb9o2GduBEQHKyn5QjIs_vC0
-Message-ID: <CAD++jL=anVqX3P=g-P=ryBrCvtFWji6023Uu2Y1a4XdYsOCkmg@mail.gmail.com>
-Subject: Re: [PATCH 0/2] pinctrl: xway: add xRX200 TDM pin groups
-To: AOL <matthiaspeterw@aol.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, John Crispin <john@phrozen.org>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2120; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=28Xr4q8278v6x9BURcoHn6k5x3INnPpJhrkdTKPNYBg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlVZk8c/grK/Q0bH01KgXuHvDZw/v66YZEQdcNvjbaR
+ xuWLPnTUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIk81GJkWPc7U8yLQ5nb/nlU
+ zba9Jiap0Tb8PlH1W97dvLX2vrKANiPDNP+Z8w/c45xdeqqvtVJA/YD6x5yjbg+WTFOLzSm7HnC
+ XCQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, Dec 7, 2026 at 11:20=E2=80=AFPM AOL <matthiaspeterw@aol.com> wrote:
+On Wed, 09 Dec 2026 12:38:59 +0000, Suyuan Wang wrote:
+> ASoC: Intel: Disable jack detection on exit in BYT/CHT boards
+> 
+> These machine drivers enable jack detection with
+> snd_soc_component_set_jack() in their dai_link init callback, but never
+> clear the jack on teardown. bytcht_es8316, bytcr_rt5640 and
+> bytcr_rt5651 only clear it on suspend. The ASoC core did this for them
+> until commit 7db53c21b1c3 ("ASoC: core: Remove invalid
+> snd_soc_component_set_jack call"). Since then the codec can keep
+> reporting jack events to a jack that was freed with the card.
+> 
+> [...]
 
-> The xRX200 pin table has the TDM alternate function, but no group
-> selects it. Add the groups and document them.
->
-> The user is a driver for the analog phone port of the AVM FRITZ!Box
-> Fon WLAN 7360 SL, currently proposed to OpenWrt:
-> https://github.com/openwrt/openwrt/pull/27176
-> The groups are tested there on a 6.18 kernel.
->
-> Matthias P. Walther (2):
-> dt-bindings: pinctrl: lantiq: add xRX200 TDM groups
-> pinctrl: xway: add xRX200 TDM pin groups
+Applied to
 
-I wondered why I didn't get these patches.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-It's because you sent them as attachments.
+Thanks!
 
-Don't sen patches as attachments. We can't review
-that.
+[1/5] ASoC: Intel: bytcht_cx2072x: Disable jack detection on exit
+      https://git.kernel.org/broonie/sound/c/64a6afeec31e
+[2/5] ASoC: Intel: bytcht_es8316: Disable jack detection on exit
+      https://git.kernel.org/broonie/sound/c/2a0b69241f53
+[3/5] ASoC: Intel: bytcr_rt5640: Disable jack detection on exit
+      https://git.kernel.org/broonie/sound/c/1420621cf66a
+[4/5] ASoC: rt5651: Don't disable the IRQ twice when disabling jack detection
+      https://git.kernel.org/broonie/sound/c/f5f05cbbcda0
+[5/5] ASoC: Intel: bytcr_rt5651: Disable jack detection on exit
+      https://git.kernel.org/broonie/sound/c/0d62b30c4be8
 
-Preferably use the b4 tool to send patches.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Yours,
-Linus Walleij
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
