@@ -1,87 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796933499;
-	b=CqF5NHZH4ggznCywruy4G5Hzz2hTtCKqntzlkKbdbQB3NqVyA1nsiZ2zNO30xJmbpak/
-	 sHBmikpWUi+ZtYbQ/kwSI22n3D4cJg3OOBvWlFqXud5SR/+adFbBSuT+fntjgLZrYXQF6
-	 4QWwWYlc16BRlmZIj6z/PAygWgjXOlXKqX+Uq0jbNfoBv0HWRmJGKcX3SmGY9DTNm88Y3
-	 ZfGWUvk4zlFdtp+pmzYxizMlyfbWedel0T2vll8tIWoiJ+seNYbxYROZOGDRQWU+exZeX
-	 uKj8oTeMyjdz1jfZG7eHLQ1N8Ju2jTbtoJi0DTE8DbV9i2TlTyuiR+Tdd4AznGwZBRg==
+	b=j+GwtYho6uzQ3InZ47yc5/D4aOZJLaHYk+u5BDRhF/2TqT3EUX0f5uPTsxedxEIP8MPk
+	 UnIrz33DgtqBEWvuskrDXoFSVVYEY5FSdVQtwuaZIAPzRtLycOFQwRsNno9PVxG+VQcx9
+	 UhBHI04wD3Y655dURpAb1P3u/hvYPnI+tPM2k5r0zYQ50wXsGFgJTg8o4bXz+/nYXQKu1
+	 nsdL32ibvawbHL9eVGX2k4JVNkrOeQ1D/1A9nXEjfPPjm+xi8pg2zobQNeUHsG1jcq+Yr
+	 QjiaIXH2ScZ3eI7Mfzx8dI4dF3swDiI6MvdRB21rVgBjfYSg4MB3mvHU2LS+1qnYGpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796933499;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1VwQrS0IY0mAVck6HxVruRhEZY030O7Wci1zcAEAWgo=;
-	b=S0zqlzceOiawXgefXaPBZO3oQf5rIWdxwe7hn1/7VNnvY8G5JvsG8pFBjxC9t7dDYnTe
-	 Rum/7Bop+0ywN/d5wky1WBB3HOffkT0GxeuwLbtHwI/Cim4Iidow/Ba9kBpiH+g3FJyhx
-	 ChtlyzzY+0qd6onrXjiBTOqq6akDbXIWSNa70wNgtss6T1wGPOj84lmkpH+1LAjYlXTvR
-	 dMw/9QwqHiOEsUb2Hpe3wWIjSEwwxaODkm5Q6uUYTDbn1uZdJKcGnamxNnYZOn59paR55
-	 OKV0teaBZHicJWw44XQOQQHTZ47fyAiygbfWkM4jZH9460JVloW1j26dpeP3egzT7dA==
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0MNW1PTU3eu6HqJtprI/qdJcK/i7M+HEgkV+FonGUG0=;
+	b=JFEP1BqEc1Z+OjFhaGe0vyQ0XUCff4xJXKNYWc6CKFTdUh0lMSJN0WZkpPTw+KfI5ziz
+	 cyGtJNFIzm0Nxsewy7bs6//GuziOsCDXnjxISMLIeBZ0gxUMfZqFDr6rt03o8Kb9Q/htD
+	 u0PRwFh0UCliTdU4ifcSNDv2wbGNhVdmJPBLQfLzhk8iRrmq7vl2mYBkywM/hMhmVIe/1
+	 koMyrhbdQ1dFEfY23Faxq20XJCnYFBMJsnS4ZjxTEJWgn+/WIB2koD2GHeDQpSYi5wJKy
+	 1yZNcdVWNa1d4iWhEl/S996H3ou2YYrJKzhzvxjqg5KnQDQWjEpC08iqRGnvGGn0JcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5HcUVWT;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bcNPE8vp;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD76606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD76606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EDE606A336;
+	Thu, 10 Dec 2026 20:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EDE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5HcUVWT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796933498; x=1828469498;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=1VwQrS0IY0mAVck6HxVruRhEZY030O7Wci1zcAEAWgo=;
-  b=P5HcUVWTwry6tP8nfBT15y06B8fGZ8p2Zp0OedbmAWrS59PE4SvQxnkZ
-   bA2DFbXl3f1Y/EkJk71526JML0W4HWSkilpxYtELMG4H+1SF+kJU1ZMGY
-   AmaoWX/ebn/5c8KncxzQNihr/wTua3kJDqFnDUmDa5xT9ded6cSypJMoS
-   2givGPab8Xxx/VAgGFFpg0rdRCDwVVHG/PUWvIqVakpaRS8pm2m8qje7g
-   hHWXa5lkdUObp7z5QknSL8YtJqHqwS+mbewp7ajGA8gVoklwj9PUtNoZv
-   /zxd8YJ8rZDV5J43wfkieygAGs3Q10HaS8EWJRccOwvJ2nGbsLZbCPZV6
-   g==;
-X-CSE-ConnectionGUID: Zb6M623eQrKN4ECd7kT3Cw==
-X-CSE-MsgGUID: tGWYUcuOS1aIxycQSVaznw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5929102"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5929102"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:36 -0800
-X-CSE-ConnectionGUID: L+qxIx7iQKCfRprwY/gy2w==
-X-CSE-MsgGUID: hhBNeli9QqaeT9uBKMX1fA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17638077"
-Received: from rchatre-desk1.jf.intel.com ([10.165.154.99])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:36 -0800
-From: Reinette Chatre <reinette.chatre@intel.com>
-To: ben.horgan@arm.com,
-	james.morse@arm.com,
-	Dave.Martin@arm.com,
-	fenghuay@nvidia.com
-Cc: ruanjinjie@huawei.com,
-	tony.luck@intel.com,
-	yu.c.chen@intel.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tan.shaopeng@jp.fujitsu.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	patches@lists.linux.dev,
-	reinette.chatre@intel.com
-Subject: [PATCH v4 1/8] arm_mpam: resctrl: Add a helper to find the component counting an event
-Date: Thu, 10 Dec 2026 12:11:24 -0800
-Message-ID: <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796932700.git.reinette.chatre@intel.com>
-References: <cover.1796932700.git.reinette.chatre@intel.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bcNPE8vp
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 01CBF40E01D2;
+	Thu, 10 Dec 2026 20:11:36 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id L_n5KtkxoBVA; Thu, 10 Dec 2026 20:11:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796933494; bh=0MNW1PTU3eu6HqJtprI/qdJcK/i7M+HEgkV+FonGUG0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bcNPE8vprUqicvlU4qsAOzHfxFplXJTRb/GBe4dA4AzYmqP8oRrBxxUy+448OKr1B
+	 ZCer9qUFiQffC7hKeNEnC9++3fk8vABuwR3McZGBj5pg+NXQsKj4CAo1dmAN2nL1Rb
+	 IxfignI6drmuq/x0850hnjEKJw+6/xszU9iQg+F+jlkWA8FZYjQqHNGn2eUIDveeuJ
+	 GubxeqBgKR+VtitfDwX+KBhRnUbgZInSyjR2qGP/EWc9tTggISamfkaduhNp6n8UIM
+	 REXRVYn/hB7hNA1yHnZ57J3UyDDqkTfsAA0WRJxsOzCjshN2Mq+h1JgJ/JGCHUcl4l
+	 oqVMLXxLiGYbR1rWHWCede2Q3OUXDKOcxi7kYq1mmILWB0Amr3mJZqoq4AVguTvVJ0
+	 5nX/ms9PUWrKA5dMMi52gqa7rYdP/odbAtvWtCTtjnlCuT6yicVyAzkwuw1TAWACS3
+	 kETOQR3TvKci6RwLx3Hz9tz/ts4UwSCWTpDMjxzmOmO0tCdFZETiIS6VYucuZT4PIO
+	 2zvJKO2zxVwddkobwDQHGv2QP7cZ0iosP7R2Yt+GwM2Nja2I/+J9jyGT287kHlrJ17
+	 uKamPCbu+8BL0dTSUYCO4TGHQEDvVGmQNPTBZIXUN/lQTyoL9WdtJ9r4+4rbHnSKFx
+	 IYb/10AZQNcwQOUWgZt4J2KI=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id E2D2F40E0222;
+	Thu, 10 Dec 2026 20:10:31 +0000 (UTC)
+Date: Thu, 10 Dec 2026 12:10:28 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+ <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+ <axqUSAgGO8BFUKu3@gremlin>
+ <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+ <axrr8RUUPC7VEBL6@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,114 +124,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axrr8RUUPC7VEBL6@gremlin>
 
-resctrl_arch_rmid_read(), resctrl_arch_cntr_read() and
-resctrl_arch_reset_cntr() each find the component counting an event by
-converting the resctrl monitoring domain, or its header, to the MPAM
-domain that contains it and indexing that domain's per-event components.
+On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
+> I agree with you wholeheartedly, as somebody who does
+> disproportionately-more-review-than-most in mm, and who has been burned badly by
+> the AI slop wave, I'd like to see more of a balance.
 
-Each copy depends on how the MPAM domain embeds the resctrl monitoring
-domain, so all three have to be kept in sync by hand when that structure
-changes.
+Agreed 100%.
+ 
+> But sloppers in general are not going to do that. They're not going to do
+> anything you want. They just need to be ignored, long-term, it's the only
+> solution.
 
-Add find_mon_comp() to do this lookup in one place and use it in all
-three. Leave the checks of which events each function accepts in the
-callers since they differ: resctrl_arch_rmid_read() only reads cache
-occupancy, while resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
-only handle bandwidth.
+Yap, doing it already. IDGF if someone is pinging. People need to understand
+that this cannot work this way.
 
-No functional change intended.
+> 'Write-only' developers need to step up though, especially now.
 
-Suggested-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
-Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
----
-Changes since v3:
-- Add Ben's Suggested-by tag.
-- Replace find_mbwu_mon_comp() with find_mon_comp(), which only does the
-  lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
-- Rework changelog.
+Absolutely.
 
-Changes since RFC v2:
-- New patch.
----
- drivers/resctrl/mpam_resctrl.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+> I already dropped my reviewerships because I simply don't have the bandwidth for
+> this any more,
 
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 5468367776e2..242dc1552b89 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -510,12 +510,21 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
- 			  CDP_NONE, closid, rmid, val);
- }
- 
-+static struct mpam_component *find_mon_comp(struct rdt_domain_hdr *hdr,
-+					    enum resctrl_event_id eventid)
-+{
-+	struct mpam_resctrl_dom *l3_dom;
-+
-+	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
-+
-+	return l3_dom->mon_comp[eventid];
-+}
-+
- /* MBWU when not in ABMC mode (not supported), and CSU counters. */
- int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
- 			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
- 			   void *arch_priv, u64 *val, void *arch_mon_ctx)
- {
--	struct mpam_resctrl_dom *l3_dom;
- 	struct mpam_component *mon_comp;
- 	u32 mon_idx = *(u32 *)arch_mon_ctx;
- 	enum mpam_device_features mon_type;
-@@ -529,8 +538,7 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
- 	if (eventid >= QOS_NUM_EVENTS || !mon->class)
- 		return -EINVAL;
- 
--	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
--	mon_comp = l3_dom->mon_comp[eventid];
-+	mon_comp = find_mon_comp(hdr, eventid);
- 
- 	if (eventid != QOS_L3_OCCUP_EVENT_ID)
- 		return -EINVAL;
-@@ -547,7 +555,6 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
- 			   enum resctrl_event_id eventid, u64 *val)
- {
- 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
--	struct mpam_resctrl_dom *l3_dom;
- 	struct mpam_component *mon_comp;
- 
- 	if (!mpam_is_enabled())
-@@ -556,8 +563,7 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
- 	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
- 		return -EINVAL;
- 
--	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
--	mon_comp = l3_dom->mon_comp[eventid];
-+	mon_comp = find_mon_comp(&d->hdr, eventid);
- 
- 	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
- 				 USE_PRE_ALLOCATED, closid, rmid, val);
-@@ -604,7 +610,6 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
- 			     enum resctrl_event_id eventid)
- {
- 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
--	struct mpam_resctrl_dom *l3_dom;
- 	struct mpam_component *mon_comp;
- 
- 	if (!mpam_is_enabled())
-@@ -613,8 +618,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
- 	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
- 		return;
- 
--	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
--	mon_comp = l3_dom->mon_comp[eventid];
-+	mon_comp = find_mon_comp(&d->hdr, eventid);
- 
- 	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
- }
+Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
+
+> I know many people who've stepped back from review who used to it
+> more, it's really a time that people need to step up.
+> 
+> The silently relying on the 'usual suspects' to do the work thanklessly is just
+> not working any more.
+
+The networking people are doing something like a scoring system: whoever does
+review, gets her patches reviewed first. I really like that approach. I am
+trying it in a poorman's way, on a piece of paper.
+
 -- 
-2.56.0
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
