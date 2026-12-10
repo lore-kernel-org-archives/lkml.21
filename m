@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922864;
-	b=Y6h/MVdw/LyEOfKoGmZVNuABTMkPXyS/MID42NaKB+ADVnjlfhubCUynKZl+4l1K/duK
-	 EEmpKXbZF9u3x9Wfs39sVWFWH0vg4F3/xCxCcu4PdmccXHZrJcRv3ViYP2Ejsbe8WDZIk
-	 /yO1Itk5k/iyK+DGh/Zi+HBJ+aus+fQoqop0W7vg/Y2m92SKGUG+F08gkH1k/mVdSc6+e
-	 HNPyP9crNo/CDC6HlomwKQi/5FOKTsb34X26CNna+7ChmP7jMV/xtBhJzgeesv8KqXvql
-	 0xVsg6VZUQU41tej60DE2VT3zWKOZnfPc6zyo6FXujiZGbXWBrj//nA6374IlyyJY6A==
+	t=1796922899;
+	b=kF2zZ1gukjZGtn3XCYjy7lRTGKCisRX1lftdi4naO2U2MsRaYSq8XWaUD8492kali8pN
+	 2gqcyzf81A7tym/wm5dK3Je69besMAWETylrATO5+VUPgswWrF7t4M4mRuz2MQib375mJ
+	 I2J4IuAbkSbGtLEZGqUCjxV0mqq2buVhLb78xUBfX3/qbDqFu6cvJCzoJdWEwlUtOHjgu
+	 BnFvylg5Edef6voCFrWox6wH8Huc8K19wzj+JKx2siKpzXqYaOfbjK60v32B+IMWnZniW
+	 Snvl8NSoMGCa4VBwbz5sMpElYbJN8tn/uKBWMVWXEyo40MHjsOcURbeNyz/Ld2rrWpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922864;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dhMyS4ucGHTCKMND/G7MdRes9FOHpJxldCI23Kjo8WQ=;
-	b=GsvH1J6nMQ5C8EkUYr2Yi/nL0h0kUUkYj8H06N4ImWhTSTGFBWU48RrUwQBZ/rqyWqt5
-	 vPAXLDNJi+4S6sIhue19QEPcoSkMHKwY/53PMBaDsczOIND6IkmwsM29CcMAsg52PL2IP
-	 fyYbIyjcQJeTZXbkP1fguW1Q4KXGQsB1KWUOY/PAPJAnKF60Cs8bDIrYnykg0ITN/WiJU
-	 QMbFNCLdAgGSZuqebab1RuIaIbZKbxUUlUBmo2567/ip3mMAiwaetdxh+ngpwFMaMUb0X
-	 R7FLNoAlCKahVmj7Cs3+P6jxq5uzn2Nl6abBMlMQ8KstaIa8WWWO3LpjU+HnCuIjcDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922899;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=R5qzAvAJuiEspXULz49PoIoYKLO0CEmFpdXzdJVg8bg=;
+	b=KR9hdtncNxdgUbG8y68Vg6vVtka/XOTGepR+tYgkW+1pKHM1Y1e47RtMfXWxH+JEqzGy
+	 NW+asuYCDi+/QFLB32l74Soaat/jFJpAjrrgBMjKhJfpsmmnhTz8Yb4BYgu4LfeulFq7d
+	 uxKyqzvXjFjvJsrAtub2eWPj73itnEkBBHAgTkT8jL8RkP8syQLMtemOrGscA67fWn5lC
+	 gKn05m8bq1LhSbBQ+xfBQvD3pK94hjjuJslYicL6cB3ItCjArU3Y7H3/PLSisHOrPeKHw
+	 2ysjZ/9IqkkYdH65HK0+aKYSyll8NgDMaG8vidkC7IVlssiY0Ftwc3X9yXnWsbyIakQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IkVIVxJS;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0C7ccpCY;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B82606A31A;
-	Thu, 10 Dec 2026 17:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB86606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB86606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IkVIVxJS
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0C7ccpCY
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id bf4cxQnNc4vCDbhjOxaBtE; Thu, 10 Dec 2026 17:14:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bhjMx0lV54QrnbhjNxw7ig; Thu, 10 Dec 2026 17:14:57 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1ade12
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=uzYGrQXAdCDlzfqtGPwA:9 a=CjuIK1q_8ugA:10
+ a=GvGzcOZaWPEFPQC_NcjD:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=dhMyS4ucGHTCKMND/G7MdRes9FOHpJxldCI23Kjo8WQ=; b=IkVIVxJSNjW9cR3wbS2DXAAYuw
-	5v86t8f7UOF0CByRDWAom92u02AMMkPjwq1eCjgHK6Aj6JHvr5wpbvmeRWa69csr1pkmtiedLSW0C
-	3gfgmmEmL5S04bQ34kLiLl90QjvGmdqsMhY1qE2XURdKbzF4Dasrcl3xMRS9fOgSrDDn236RmPhHM
-	Vzi0kM1OpkOIdv+sbkBmJN6I7723Mg53sZc6PYbi3UOhsQh8K9tW/241le1VEm5UF0GkjBdN3F9l3
-	hGkRXqpwLKQ4vyNzQ4ouvZ+Zmkw5Tyu1bpGhH8jqfyRpRxWBX23JZYyvk6BMCDkiSWvTKXVpyPIVy
-	c1eWLjgw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhip-0000000G6pG-05x2;
-	Thu, 10 Dec 2026 17:14:23 +0000
-Message-ID: <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
-Date: Thu, 10 Dec 2026 09:14:22 -0800
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=R5qzAvAJuiEspXULz49PoIoYKLO0CEmFpdXzdJVg8bg=; b=0C7ccpCYw4vYQ1+/TSesFGSX2N
+	Fs2IUwkWgxWFE7xN2MDm53pBQ56mPtiSftjCq787wnjl31/jJv479SyJaZEHDqUJsRSsAH6+ClxPs
+	YQb6TpJlt4CfDQ+NNqOcELVQT14wttC/59JTfZKmcK9NNb4Vg5zc2TSrQb/GGVpQiu5LZklrUc1K4
+	/XqsPqqdBo5Emm68jagcesCH++kY6E8GKCCTiLlZSNp52eyfwIxymWtThd/yk0pIe/01zfnvvKfaV
+	6//I0Z6JzJ7Ai9lis8lPNcVXgMEGxgwJVe1HkjwV7/5Q55fxu9sHWEOColU7eEOFlvddCKL6CyuSL
+	SbKT7zVg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53598 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbhjM-00000003xet-1rHU;
+	Thu, 10 Dec 2026 22:44:56 +0530
+Date: Thu, 10 Dec 2026 09:14:55 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Lee Jones <lee@kernel.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
+	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] watchdog: dw_wdt: Guard shared IRQ handler during
+ system suspend and resume
+Message-ID: <bb7fd5e0-7ca2-4592-9fe9-1c35a6351cd7@roeck-us.net>
+References: <20261210113032.2108990-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,73 +85,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-To: John Ogness <john.ogness@linutronix.de>, Chris Down
- <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Petr Mladek <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
- <871p7pzbn8.fsf@jogness.linutronix.de>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <871p7pzbn8.fsf@jogness.linutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113032.2108990-1-lee@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbhjM-00000003xet-1rHU
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:53598
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 21
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNy2rRbuDqKF50w/ldTJaXV+P+58+3ej1rUV6ggQdxOuSaUPvDg0Ti2H2c4aHQPfwG5rZDv6M+skR0uz2fboFSvwBwl8Nas6VbTpxGej+Oc6UNyzM/Jr
+ kMe6vWJZA4BnHUh6zPbTaxVAWetjxa3aJMsBOPq0CNYFVH+WVWh7wWB7IO9FlS3AsJdM3rmhIzxOdh+KuT1fI+pEK6zwbiZcKcyQk5SXnd5bbnufPhbVFEGa
 
-
-
-On 12/10/26 2:13 AM, John Ogness wrote:
-> On 2026-12-09, Chris Down <chris@chrisdown.name> wrote:
->> Since commit c83a20662dd0 ("proc: Add nbcon support for
->> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
->> console, but the table in proc.rst was never updated. Let's do so.
->>
->> Signed-off-by: Chris Down <chris@chrisdown.name>
->> ---
->>  Documentation/filesystems/proc.rst | 5 +++--
->>  1 file changed, 3 insertions(+), 2 deletions(-)
->>
->> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
->> index fa7a468e8edf..7286f02369e4 100644
->> --- a/Documentation/filesystems/proc.rst
->> +++ b/Documentation/filesystems/proc.rst
->> @@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
->>  /dev/console, you may simply look into the file /proc/consoles::
->>  
->>    > cat /proc/consoles
->> -  tty0                 -WU (ECp)       4:7
->> -  ttyS0                -W- (Ep)        4:64
->> +  ttyS0                -W- (EC N  a)    4:64
+On Thu, Dec 10, 2026 at 11:30:23AM +0000, Lee Jones wrote:
+> dw_wdt_irq() is registered with IRQF_SHARED and unconditionally reads
+> WDOG_INTERRUPT_STATUS_REG_OFFSET.  Because dw_wdt_suspend() asserts
+> reset and disables the clocks during normal dpm_suspend() before
+> suspend_device_irqs() runs (and resume_device_irqs() runs before
+> dw_wdt_resume() re-enables them), a shared interrupt firing in either
+> window causes an unclocked register read while the watchdog is in reset.
 > 
-> What example are you using where CON_PRINTBUFFER (p) is no longer set?
+> Track suspended state with WRITE_ONCE()/READ_ONCE() and full I/O-capable
+> barriers (mb()/rmb()) so the posted MMIO read-back flush in
+> dw_wdt_resume() and the status register read in dw_wdt_irq() are ordered
+> portably across weakly-ordered architectures such as RISC-V, and
+> synchronise with any in-flight IRQ handler via synchronize_irq() before
+> asserting reset and gating clocks in dw_wdt_suspend().
 > 
->> +  tty0                 -WU (E   p  )    4:1
->>  
->>  The columns are:
->>  
->> @@ -1685,6 +1685,7 @@ The columns are:
->>  | flags              | * E = it is enabled                                   |
->>  |                    | * C = it is preferred console                         |
->>  |                    | * B = it is primary boot console                      |
->> +|                    | * N = it is an nbcon console                          |
->>  |                    | * p = it is used for printk buffer                    |
-> 
-> And this description of p is pretty bad. It should be something like:
-> 
->    |                    | * p = it is replays printk backlog on registration
+> Fixes: 46a1946314bf ("watchdog: dw_wdt: Add pre-timeouts support")
+> Closes: https://sashiko.dev/#/bug/linux-f2a43bc3-4f5e-47b2-8d47-8fd4d6ed485f
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-                                  it is used to replay ...
-or
-                                  it replays ...
+Applied.
 
-> 
-> But I suppose that should be in another patch?
-
-
-
--- 
-~Randy
-
+Thanks,
+Guenter
