@@ -1,73 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891262;
-	b=N23htkDgC6eFwf9kf3GE1NdGKbQ0lzRAce4WlmcM7easCAJnyxiHZ8Ht64cGcNahWh9N
-	 fMuXfyxsVmMjoMjc7nwyrF9lBgktlO/HV0TE9yd7KXg50o0pk7j8BRE4dg5kosCH1s5QF
-	 EGNt8Q39SStm80jNR3qgqYB0BWzAxopxab4Jgw+1Hpb4wKl9Z3QY8WN7ogwv7uEyiXhfy
-	 n7dRhHmmKxMuTP1F+EqbDmOYGQgDI7ndwSWQ8XOK/9MUbzstShxKdzqCEwJgE6qbAXFAT
-	 Y+fwgWXS8mgwnHoyXKB1szkLsGO+PGQnuD4JEYYHN1nyEv8/C1rgagcLQZzl6EDEqcw==
+	t=1796891274;
+	b=OHLVQn0Ly/6cAUNE30iFrLvG1FkH+m8ewKDh7qINOi1AEmudPfGzRLIehXTdMMhvKnoL
+	 X9oDirUl9TwYQNwA2gRe017i7ZKcesEl+V7w7R5nMqDizEcl82dM2rrVi4CBzh+mDv5vc
+	 bTjPXjiFeR5zpcVpcAtS+ejJoP0CibvvfP8j9Rmy0sLCCz9gjpqGEh6z7uoVzApuOH+lE
+	 ArHPJY+o3P7dHmhOxWCaNlU4b5AAAVt+YjKw+IgN8qbMtV0+Yhexuc84LKSveTPfDbt9j
+	 ZXrNfRGz5NfaTJW83RGHo5MiAUj2/lYFjPsXh+EgGX20t4d+SHXHTxjcw+RMxHdNR0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891262;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=Muv5DH6dfg1QeqLTnByagHtpIy+AZ7CK5gTdnbRZHOQ=;
-	b=VGLMRdKaNNHyBqE0Tm0e+6bfDvSR8BakTOe9izzIgGmrDNXTbewFPtygU6NxZdzpwZ+t
-	 3VhPavrn3/92u41rp39C/digB69M/1ZtktmHWlOb7uO2Za1YRS1Q70ZjLsNSC6mAzn7TH
-	 YgP70BKfYb7X2avQNxY/IfSAVtVNuvX+xyYByKkH+sFttOAy5XFcawOidMXZaeMvJ6ypI
-	 e+55EQTxFD1QBbqv1N3ZZHkD5rvOUpTyhO1apdfTk4GNacmLwq69fZ7ryr9pYUbsi9b//
-	 nlumMxJ3uqUumb3bitRn4XHXjr+RviiopkAYmbn5mJrSf7UzzfkuRWdQCqvPco9067w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891274;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=;
+	b=J9UVzJH8b6gL1VWN0apurFPqakGUDZR9Q/lQhEkjDgWzDVC8x/kHmur0z1bJDcdgsUh8
+	 iHj2ZMQbC3Wu/e4Fl9AzllY940BjM9d8+oqdFNzMrSUXq4BUMYT9/RDKssQ49uxSNWSYL
+	 gNQwp2iXaef+ZKIs7plfaoiO2fmIC5onWay6R+Qfst1aOlP9w8fhsFY/9/hVHotilG4wB
+	 IK7G+OumJwBxDFScQYhUjEWibMHgp5uRkSefCXb7DdRyBbeAYw2ATJHk++pHiREOcv5nY
+	 I0ipDx/lwPkfbP3uHOifJH+n7SmvOvm1qV1w2BuoSZRO7vV6+DCzfdbk6SlgBSU3VHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Rx7sDwFs;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWLTRrEo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fE7xY6cj;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570FD606A331;
-	Thu, 10 Dec 2026 08:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 570FD606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C459606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C459606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Rx7sDwFs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=Muv5DH6dfg1QeqLTnByagHtpIy+AZ7CK5gTdnbRZHOQ=; b=Rx7sDwFs8KA2Tx6dguM8paTRRb
-	zJmFwwZi2jkaJKRBZ2ZKf7U1becII375TwNIr99oyWiP9CjUu0/T0LIPTTvRWu2K8R2wGLT9ztmEN
-	nKTFMTBHzpEw1QX4wN/W31njo1klxORbsP0WWk24zfIj7dwkj36dmQ7s6b26jNqZV1yhXpupxsSAR
-	evdT0n0JzsxeqovMprf2gis6btGJlC/CWTOgJaurtRI44CUEH7x9bqZmcIZ9DdMCqERwv1LfGcljH
-	zxCq7TgXqzrbNFpJgi0I9e1j8Gom5Dn3jDF0SAc1cT1F3WMVh5xVRVOj3j8cJgs9MXDTHhnpTwup8
-	ZzBJq9QQ==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbZV1-000Osg-2k;
-	Thu, 10 Dec 2026 08:27:36 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Daniel Palmer <daniel@thingy.jp>
-Cc: Romain Perier <romain.perier@gmail.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] clk: mstar: add the M7642 eMMC PLL driver
-Date: Thu, 10 Dec 2026 16:27:10 +0800
-Message-ID: <20261210082710.7-3-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210082710.7-1-emfox@debian.org>
-References: <20261210082710.7-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWLTRrEo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fE7xY6cj
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6AgSg2749118
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:27:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=; b=nWLTRrEoCSCnESoj
+	+oxhXs44jt0O0O42SRJNe86ZeOKlkG6QcE8HCx8f6VPndFf5MIJ19wS5NMNi8VTw
+	tmUoNCoZ+4sc5K+LHOs7QpnLb66hrD/QG72ZHDsTe41fEgAuNCTKmKj+kr4FCoDn
+	o7UoESBuUm3umVHGhP2pfVB9hbDppqi5M3+gua3fbhFWfxp3KWEo6izWSdhC5M/2
+	GVMCYci1tfn88y6RimIPCGLeJgYO+Jk7tMnUhiNVu8t4JIxPDwIZhgkdgn08Jv9U
+	SJosF5GslcU+kEWU8gfmEdZ3D4X4k8xPrexs4Po9UgtPnkSzEqHxtp30vcQhcr6+
+	WAs+xg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb3bb9d5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:27:52 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so607386a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:27:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796891272; x=1797496072; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=;
+        b=fE7xY6cjmPqoukOy/p9DFnfow/5MEEZqw2qxQwopfp8ozEydszUQorqf2g0T+XQqqq
+         fqNnavXu7c5HWMYyk8EX0lEH2bb/c+4lw0aDB6McKbhKQvLbS6i3iSROPEFJUFmhqUfv
+         8pItAYvxlaohVeaQYeZZPhm1MjNiMJUJp7swlL4+TbZdQAidxPD5s2rHEORUg6rqTKO9
+         T4ufqQnDK49vWcdyejuhFp4nAf23PcWuaDQkY8GM3DooSrYq0Z7zjsmphCocXAl3Hmuj
+         i0w4fLqxEuhp/cPLPpEeL5Pq9emNchovR/6AkuBe6cdLc4RYgVGqwfpkqGpABIyMF/71
+         6k8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796891272; x=1797496072;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=;
+        b=ffNlTEZ7rMMng4tgFYbv3eerCVUW7su/7N9xacx7ZW97UNYBFF2B6UaKOd5JXnBx5z
+         XjLF0fkXizFROdCq0WQ7WpNurOLFkOscUrPtK4x14h3rmVpC8tzBIqJQSN7Dzz7swrpD
+         +uK5HIyvdRiZefFlfzFhvmfBtdsotAxOhn4ndJmP0k+e5j3CCHC71PfDISF1QcpwTz/T
+         xYuIC/KgwBcExkRH28iv9ZN041nINRDoOhuHJyA33ZFiXlUAXDp0fWnq1EZQb4qwTsEp
+         iO6r7vm01cm2Y22PQSl/2SgAfpVLfp3YhwDHl6MjMouU32LEdllnavMlxt17OlsREkv/
+         5A1w==
+X-Gm-Message-State: AB4q+uHOpxfcUkx1R16vFMn0Pr++84kxgUQr++JXeHG8I+XFX2WILR1p
+	nDYIXXAmf16EibbFXVWJ0zrJFUf0mvuvEOYqG9+M70Q542KbDeTA+AwF6Hz2roFZD0AfDU7feL7
+	4wMqYPSr5CzX/d53xsV9Aeal+A7nCbCj/Nl4HSQZleXFCpgcNrUQ4Lpaq9MSP7BQTTI0=
+X-Gm-Gg: AZFdTZezN8l+sw2YKaYQUvoYJC/ya3k6/W7vb5xtroGKUXgRh8DQ6qG1MNatBAlafuD
+	FJMg3/GfJz8WFy3gz3XWHjYwel6ejVL7gFksrpwXsoLuY7o0n24DQ80StcT+I4p/vPtzEdxPJf9
+	Z1XzkytiFYtreGLW4ss5VTqQ38Zk6N5VhSep4pxbDFe9PClXecq+GHSDZT0hvqWzDsBEX1RGTAr
+	hd3dm6VpG2IXrJ7nlJuRPbZH5Vx/ZZWt22H8HG+/SDRcLLkLkqBUn45QunT8r5ZmbPnZ6VRFKLe
+	Pjw9sg1aFUNol2IVblRAxZDL7eSnFiLW+HYYWavvGb+46tkohef0Cc8iEtrwcr+6AYGoAunTwn+
+	pDiS4+lbXj2H0o9prglkqX5xjv8CSJR8HUlrZAVCN3w44cT4yrk5bxveF0NKpQsVBsQxomHQvkz
+	0zgJY=
+X-Received: by 2002:a17:90a:4ca2:b0:3b8:adcd:d078 with SMTP id 98e67ed59e1d1-3b8adcddc8emr35798a91.8.1796891272004;
+        Thu, 10 Dec 2026 00:27:52 -0800 (PST)
+X-Received: by 2002:a17:90a:4ca2:b0:3b8:adcd:d078 with SMTP id 98e67ed59e1d1-3b8adcddc8emr35778a91.8.1796891271520;
+        Thu, 10 Dec 2026 00:27:51 -0800 (PST)
+Received: from [10.239.133.243] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm2888227a91.13.2026.12.10.00.27.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:27:50 -0800 (PST)
+Message-ID: <f0dce641-b990-4cbb-8ee9-b848fcdd09be@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 16:27:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,360 +114,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 3/8] qcom-tgu: Add TGU driver
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, andersson@kernel.org,
+        alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+        konrad.dybcio@oss.qualcomm.com, james.clark@arm.com,
+        krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+        devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+        songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-4-songwei.chai@oss.qualcomm.com>
+ <3dd2526d-9970-41ad-bcf4-594566c7837b@arm.com>
+Content-Language: en-US
+From: "Songwei.Chai" <songwei.chai@oss.qualcomm.com>
+In-Reply-To: <3dd2526d-9970-41ad-bcf4-594566c7837b@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX5lHslw/aSwx2
+ 8/s+0zvS8qDJnl0dvnquqXhV7rba9XBQ25JQV+Xp+e1SykG/vo5wKiL9pb10Qv51I8suuOp031l
+ mEmSXHazh2EjwewrzVpSZxZCtjgfMts=
+X-Authority-Analysis: v=2.4 cv=WYSZ+EhX c=1 sm=1 tr=0 ts=6b1a6288 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=ZDCVP6VgcaMs57-pd70A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: Q6DdWSYlV9IaCV35nykGNNbYcPLZEJnI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfXyCjGnwz3M2mq
+ m1++eyUoA1vFkPjYNHPomxfeHuMBwQHz/oFzLbm33rePoWONCQau2Zmkx/BzaROzVJnxU7Y81au
+ 4DF5T1xGNwHg20XDzyS+zjPBtN4XWTgyP95/GScrkb35Qt3oTCxZjS1V8zWQis4HklJQfqfVdYx
+ sJysVxDBKloiX81D4JD9I9p+jm5Zi9nl9LtcwCzZQKWuYAyfoS36VBNH4dCBL0JbsWFWK8Fd4uk
+ mVErKYmHBuWMaSRUTaGbFXmdcyIdKx6qNcgbahfoqsFzuDi+CTV0u0fzxXaGjvwAxNWPRxqza7b
+ Co7UdcICbod0A1T5V9H5X0PwrufoY77HkyLx9AGIMpvjvteERzSK8H4xEacbaRMUJtACcGCQYho
+ AGeBFZNP8WkRmKpLQcHSN2Dm5VZwkLDCv6HxmigpAzqWCgbTLoZLfj0Uk3ivvz1azur/S7s6z/i
+ Bj8Br6rB0IVfPJA8Y1A==
+X-Proofpoint-ORIG-GUID: Q6DdWSYlV9IaCV35nykGNNbYcPLZEJnI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 suspectscore=0 lowpriorityscore=0
+ impostorscore=0 adultscore=0 phishscore=0 priorityscore=1501 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100033
 
-The PLL offers discrete frequencies, not a continuous divider: it is
-programmed from a table of sixteen settings.
 
-The gate lives in CLKGEN0, so the binding takes two register ranges.
-
-Tested on the FFALCON 65S535D Pro (M7642, arm64) with 7.4-rc6: the clock
-appears in clk_summary, reports 200000000 Hz, hardware enable reads back as
-Y from the gate bit, and eMMC throughput is unchanged.
-
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- drivers/clk/mstar/Kconfig              |  10 +
- drivers/clk/mstar/Makefile             |   1 +
- drivers/clk/mstar/clk-m7642-emmc-pll.c | 304 +++++++++++++++++++++++++
- 3 files changed, 315 insertions(+)
- create mode 100644 drivers/clk/mstar/clk-m7642-emmc-pll.c
-
-diff --git a/drivers/clk/mstar/Kconfig b/drivers/clk/mstar/Kconfig
-index b9bcb5e02814..de3f5d254155 100644
---- a/drivers/clk/mstar/Kconfig
-+++ b/drivers/clk/mstar/Kconfig
-@@ -14,3 +14,13 @@ config MSTAR_MSC313_MPLL
- 	help
- 	  Support for the MPLL PLL and dividers block present on
- 	  MStar/Sigmastar SoCs.
-+
-+config MSTAR_M7642_EMMC_PLL
-+	bool "MStar M7642 eMMC PLL driver"
-+	depends on ARCH_MSTAR || COMPILE_TEST
-+	help
-+	  Support for the eMMC PLL on the MStar M7642 SoC.  The block has no
-+	  continuous frequency control: it is programmed from a table of
-+	  enumerated settings.
-+
-+	  Say M here if you have an M7642 based board.
-diff --git a/drivers/clk/mstar/Makefile b/drivers/clk/mstar/Makefile
-index 17d97eedcd36..1513aecad94b 100644
---- a/drivers/clk/mstar/Makefile
-+++ b/drivers/clk/mstar/Makefile
-@@ -5,3 +5,4 @@
- 
- obj-$(CONFIG_MSTAR_MSC313_CPUPLL) += clk-msc313-cpupll.o
- obj-$(CONFIG_MSTAR_MSC313_MPLL) += clk-msc313-mpll.o
-+obj-$(CONFIG_MSTAR_M7642_EMMC_PLL) += clk-m7642-emmc-pll.o
-diff --git a/drivers/clk/mstar/clk-m7642-emmc-pll.c b/drivers/clk/mstar/clk-m7642-emmc-pll.c
-new file mode 100644
-index 000000000000..ef8634471ba8
---- /dev/null
-+++ b/drivers/clk/mstar/clk-m7642-emmc-pll.c
-@@ -0,0 +1,304 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MStar M7642 eMMC PLL clock.
-+ *
-+ * The PLL offers discrete frequencies, not a continuous divider: it is
-+ * programmed from a table of sixteen settings, each an integer part, a 16-bit
-+ * fractional part and a post divider.
-+ *
-+ * Byte offsets in the PLL bank: 0x10 feedback divider, 0x14 post divider,
-+ * 0x18 reset, 0x1c test, 0x60 fractional part, 0x64 integer part.
-+ *
-+ * The gate is in CLKGEN0, so it is a second register range.
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+
-+#define M7642_PLL_FBDIV		0x10
-+#define M7642_PLL_PDIV		0x14
-+#define M7642_PLL_RESET		0x18
-+#define M7642_PLL_TEST		0x1c
-+#define M7642_PLL_DDFSET_LO	0x60
-+#define M7642_PLL_DDFSET_HI	0x64
-+
-+#define M7642_PLL_FBDIV_VAL	6
-+#define M7642_PLL_PDIV_MASK	GENMASK(2, 0)
-+#define M7642_PLL_RESET_BIT	BIT(0)
-+#define M7642_PLL_TEST_BIT	BIT(10)
-+#define M7642_PLL_SETTLE_US	100
-+
-+/*
-+ * Gate: CLKGEN0 register index 0x64, i.e. byte offset 0x190 in that window
-+ * (0x64 << 2).  Bit 6 selects the PLL as the eMMC clock source.
-+ */
-+#define M7642_CKG_EMMC_PLL	BIT(6)
-+
-+struct m7642_pll_setting {
-+	unsigned long	rate;
-+	u8		ddfset_hi;
-+	u16		ddfset_lo;
-+	u8		pdiv;
-+};
-+
-+/*
-+ * The 200 MHz row was read back from a running board; the others come from the
-+ * programming table and have not been checked against hardware.
-+ */
-+static const struct m7642_pll_setting m7642_pll_table[] = {
-+	{ 200000000, 0x24, 0x03d8, 1 },
-+	{ 160000000, 0x2b, 0x3333, 1 },
-+	{ 140000000, 0x31, 0x5f15, 1 },
-+	{ 120000000, 0x39, 0x9999, 1 },
-+	{ 100000000, 0x45, 0x1eb8, 1 },
-+	{  86000000, 0x28, 0x2fa0, 2 },
-+	{  80000000, 0x2b, 0x3333, 2 },
-+	{  72000000, 0x30, 0x0000, 2 },
-+	{  62000000, 0x37, 0xbdef, 2 },
-+	{  52000000, 0x42, 0x7627, 2 },
-+	{  48000000, 0x48, 0x0000, 2 },
-+	{  40000000, 0x2b, 0x3333, 4 },
-+	{  36000000, 0x30, 0x0000, 4 },
-+	{  32000000, 0x36, 0x0000, 4 },
-+	{  27000000, 0x40, 0x0000, 4 },
-+	{  20000000, 0x2b, 0x3333, 7 },
-+};
-+
-+struct m7642_pll {
-+	void __iomem			*base;
-+	void __iomem			*gate;
-+	struct clk_hw			hw;
-+};
-+
-+static inline struct m7642_pll *to_m7642_pll(struct clk_hw *hw)
-+{
-+	return container_of(hw, struct m7642_pll, hw);
-+}
-+
-+/* NULL when the PLL cannot produce that rate. */
-+static const struct m7642_pll_setting *m7642_pll_find(unsigned long rate)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(m7642_pll_table); i++)
-+		if (m7642_pll_table[i].rate == rate)
-+			return &m7642_pll_table[i];
-+	return NULL;
-+}
-+
-+/**
-+ * m7642_pll_recalc_rate - Report the rate the block is programmed to
-+ * @hw: clock whose rate is wanted
-+ * @parent_rate: crystal rate, reported back when the row is unknown
-+ *
-+ * The row is recovered from the fractional and post divider registers, so
-+ * this only reads the block.  A row the table does not describe -- the
-+ * bootloader may have left one -- is reported as @parent_rate; zero would
-+ * claim the clock runs at no frequency at all.
-+ *
-+ * Context: Any context.
-+ * Return: the rate in Hz.
-+ */
-+static unsigned long m7642_pll_recalc_rate(struct clk_hw *hw,
-+					   unsigned long parent_rate)
-+{
-+	struct m7642_pll *pll = to_m7642_pll(hw);
-+	u32 lo = readl(pll->base + M7642_PLL_DDFSET_LO);
-+	u32 hi = readl(pll->base + M7642_PLL_DDFSET_HI);
-+	u32 pdiv = readl(pll->base + M7642_PLL_PDIV) & M7642_PLL_PDIV_MASK;
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(m7642_pll_table); i++) {
-+		const struct m7642_pll_setting *s = &m7642_pll_table[i];
-+
-+		if (s->ddfset_hi == (hi & 0xff) && s->ddfset_lo == (lo & 0xffff) &&
-+		    s->pdiv == pdiv)
-+			return s->rate;
-+	}
-+
-+	return parent_rate;
-+}
-+
-+/**
-+ * m7642_pll_determine_rate - Confirm a rate is one the block can produce
-+ * @hw: clock being asked
-+ * @req: request whose rate is checked, left unchanged when accepted
-+ *
-+ * Only exact table matches are accepted.  Answering with the nearest supported
-+ * rate instead would change the timing of whoever asked, and this clock drives
-+ * an eMMC card.
-+ *
-+ * Return: 0 if @req->rate names a table row, -EINVAL otherwise.
-+ */
-+static int m7642_pll_determine_rate(struct clk_hw *hw,
-+				    struct clk_rate_request *req)
-+{
-+	const struct m7642_pll_setting *s = m7642_pll_find(req->rate);
-+
-+	if (!s)
-+		return -EINVAL;
-+
-+	req->rate = s->rate;
-+	return 0;
-+}
-+
-+/**
-+ * m7642_pll_set_rate - Program one table row into the PLL
-+ * @hw: clock being changed
-+ * @rate: row to program, must be one m7642_pll_find() accepts
-+ * @parent_rate: crystal rate, unused because the rows are absolute
-+ *
-+ * Reprogramming the PLL while it drives the card corrupts the eMMC clock, so
-+ * the clock is registered with CLK_SET_RATE_GATE and clk_set_rate() returns
-+ * -EBUSY while it is enabled.  The gate itself is not touched here: the caller
-+ * owns the disable / set / enable sequence.  The reset and settle delay are
-+ * part of the row change.
-+ *
-+ * Context: Any context, but the caller must have disabled the clock.
-+ * Return: 0 on success, -EINVAL if @rate is not a table row.
-+ */
-+static int m7642_pll_set_rate(struct clk_hw *hw, unsigned long rate,
-+			      unsigned long parent_rate)
-+{
-+	struct m7642_pll *pll = to_m7642_pll(hw);
-+	const struct m7642_pll_setting *s = m7642_pll_find(rate);
-+
-+	if (!s)
-+		return -EINVAL;
-+
-+	/* Reset first: a write into a running PLL does not latch. */
-+	writel(M7642_PLL_RESET_BIT, pll->base + M7642_PLL_RESET);
-+	writel(0, pll->base + M7642_PLL_RESET);
-+
-+	writel(s->ddfset_hi, pll->base + M7642_PLL_DDFSET_HI);
-+	writel(s->ddfset_lo, pll->base + M7642_PLL_DDFSET_LO);
-+
-+	writel(M7642_PLL_FBDIV_VAL, pll->base + M7642_PLL_FBDIV);
-+
-+	writel((readl(pll->base + M7642_PLL_PDIV) & ~M7642_PLL_PDIV_MASK) |
-+	       (s->pdiv & M7642_PLL_PDIV_MASK),
-+	       pll->base + M7642_PLL_PDIV);
-+
-+	/*
-+	 * Only the 20 MHz row needs the test bit; every other row clears it, so
-+	 * the bit is derived from the row rather than remembered in the table.
-+	 */
-+	if (s->rate == 20000000)
-+		writel(readl(pll->base + M7642_PLL_TEST) | M7642_PLL_TEST_BIT,
-+		       pll->base + M7642_PLL_TEST);
-+	else
-+		writel(readl(pll->base + M7642_PLL_TEST) & ~M7642_PLL_TEST_BIT,
-+		       pll->base + M7642_PLL_TEST);
-+
-+	udelay(M7642_PLL_SETTLE_US);
-+
-+	return 0;
-+}
-+
-+/*
-+ * The gate lives in CLKGEN0, not in the PLL block: bit 6 selects the PLL as
-+ * the eMMC clock source.  Reprogramming the PLL while it drives the card is
-+ * not safe, so callers disable, set the rate and enable again.  Without an
-+ * enable op clk_prepare_enable() would do nothing and the controller would keep
-+ * running on whatever clock source the bootloader picked.
-+ */
-+static int m7642_pll_enable(struct clk_hw *hw)
-+{
-+	struct m7642_pll *pll = to_m7642_pll(hw);
-+
-+	writel(readl(pll->gate) | M7642_CKG_EMMC_PLL, pll->gate);
-+	return 0;
-+}
-+
-+static void m7642_pll_disable(struct clk_hw *hw)
-+{
-+	struct m7642_pll *pll = to_m7642_pll(hw);
-+
-+	writel(readl(pll->gate) & ~M7642_CKG_EMMC_PLL, pll->gate);
-+}
-+
-+static int m7642_pll_is_enabled(struct clk_hw *hw)
-+{
-+	struct m7642_pll *pll = to_m7642_pll(hw);
-+
-+	return !!(readl(pll->gate) & M7642_CKG_EMMC_PLL);
-+}
-+
-+/* The crystal the rows are derived from, resolved from the clocks property. */
-+static const struct clk_parent_data m7642_pll_parent = { .index = 0 };
-+
-+static const struct clk_ops m7642_pll_ops = {
-+	.recalc_rate	= m7642_pll_recalc_rate,
-+	.determine_rate	= m7642_pll_determine_rate,
-+	.set_rate	= m7642_pll_set_rate,
-+	.enable		= m7642_pll_enable,
-+	.disable	= m7642_pll_disable,
-+	.is_enabled	= m7642_pll_is_enabled,
-+};
-+
-+static int m7642_pll_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct clk_init_data init = { };
-+	struct m7642_pll *pll;
-+	const char *name;
-+	int ret;
-+
-+	pll = devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
-+	if (!pll)
-+		return -ENOMEM;
-+
-+	pll->base = devm_platform_ioremap_resource_byname(pdev, "pll");
-+	if (IS_ERR(pll->base))
-+		return PTR_ERR(pll->base);
-+
-+	pll->gate = devm_platform_ioremap_resource_byname(pdev, "gate");
-+	if (IS_ERR(pll->gate))
-+		return PTR_ERR(pll->gate);
-+
-+	name = devm_kstrdup(dev, dev_name(dev), GFP_KERNEL);
-+	if (!name)
-+		return -ENOMEM;
-+
-+	init.name = name;
-+	init.ops = &m7642_pll_ops;
-+	/*
-+	 * The PLL must not be reprogrammed while it is driving the card: refuse
-+	 * clk_set_rate() while the clock is enabled instead of trusting callers to
-+	 * disable it first.
-+	 */
-+	init.flags = CLK_SET_RATE_GATE;
-+	init.parent_data = &m7642_pll_parent;
-+	init.num_parents = 1;
-+	pll->hw.init = &init;
-+
-+	ret = devm_clk_hw_register(dev, &pll->hw);
-+	if (ret)
-+		return ret;
-+
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &pll->hw);
-+}
-+
-+static const struct of_device_id m7642_pll_of_match[] = {
-+	{ .compatible = "mstar,m7642-emmc-pll" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, m7642_pll_of_match);
-+
-+static struct platform_driver m7642_pll_driver = {
-+	.probe	= m7642_pll_probe,
-+	.driver	= {
-+		.name		= "mstar-m7642-emmc-pll",
-+		.of_match_table	= m7642_pll_of_match,
-+	},
-+};
-+module_platform_driver(m7642_pll_driver);
-+
-+MODULE_AUTHOR("Emfox Zhou <emfox@debian.org>");
-+MODULE_DESCRIPTION("MStar M7642 eMMC PLL clock");
-+MODULE_LICENSE("GPL");
+On 12/9/2026 6:55 PM, Suzuki K Poulose wrote:
+> On 17/11/2026 07:33, Songwei Chai wrote:
+>> Add driver to support device TGU (Trigger Generation Unit).
+>> TGU is a Data Engine which can be utilized to sense a plurality of
+>> signals and create a trigger into the CTI or generate interrupts to
+>> processors. Add probe/enable/disable functions for tgu.
+>>
+>> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+>> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
+>> ---
+>
+> ...
+>
+>> +
+>> +static const struct amba_id tgu_ids[] = {
+>> +    {
+>> +        .id = 0x000f0e00,
+>> +        .mask = 0x000fffff,
+>> +    },
+>
+> AI review complains about this :
+>
+> " [P1] TGU can bind to TPDM devices — 
+> drivers/hwtracing/qcom/tgu.c:821, introduced by 0463370b7707.
+>      TPDM’s ID 0x001f0e00, masked with 0x000fffff, matches TGU’s 
+> 0x000f0e00. If TGU registers first, it can claim TPDM and expose the 
+> wrong register programming interface. AMBA does not use the DT 
+> compatible to disambiguate. Preserve bits 23:20 in the mask."
+>
+> Please could you fix this ?
+Fixed with ".mask = 0x00ffffff"
+>
+> Suzuki
