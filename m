@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914557;
-	b=Hhtbqer4Qj87jjX2UUA4UKBzvUnNs3uB6EyNohjXTUHIQk603iYQv77ZqpFDOW1rspgE
-	 k4My3u/1f4+HkJcAaszYuTBYlY06UaV8VpzQLkcMD5tIiLtGUMovmU56Ow+DaDjTS9H6M
-	 wlEN6zza9S5Y0SnNnPPrGUe5K+rHuCU2XAe5QtHnV/gQCGXrAhWCGupNMqyG7GWCx1nsX
-	 Spf2xZuyozQHJwt5/GL8Y5okokCBeKO71BS2EF/9fdpCe4bQG1pR8ghGIlHpPpyDty1fY
-	 7K/Fc9iHDEZnnMMzkJP9WFMRKN15LXTxzE2Biy5MJC0gK2X963eohWF9TcXY3CxYyYw==
+	t=1796914564;
+	b=wpmUaYNfRl6BZRtArraLL1h51Yc6+NYHpNqK4l60qX1CPm8XWeE6LX9gWhOpLy6DtXSl
+	 ZjMHpxxNs152tes3d3HCYwo7tmRsB5SerodImxtzl0Cz0tO+aoS3B4qeMjdBYIaIxClY3
+	 d3yY1hhZJleBdHLiJkhTeqgLDUn0SMMjWFAMQT3MskXPPCm6Eanot++nHQ/7uot85NLOQ
+	 dmEqpXkek4vOIeQMZT7RNMdB0griNxEXnmpLfuHflBbYG9x0ta2K+3fgnr2XYReE3Cf1T
+	 SKgqvC229j6xNyW2xBjf/i2Dpas/6L0e0MZEvHEojlHAi3Z4aoAQqfzlvwlN+K/5rUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=edng7AmDLfk4pJTA88bqS8gFPEgA9BBKD8YE9G9b4IM=;
-	b=V9T4J4ZaSAXM0/vuh4toYX1mOrRumhnzxNOPSlxXWtVNC9Ks7xIrPdZZBtApkuDML4T2
-	 e7jUAS1V0p/cWwq9twql1/UmULLhUMIISjYBFI9PXjtemhjZma1p/JbEg1L+juPEYS13M
-	 cPkg0UpuOScQSBF42xrB6Ysk5wcEfiROC7wh3ax418Un8pN+/bd0m7C8cfypORCii72/f
-	 R4Rgx65sxIY+BbUbGj+vE+ugrzxTeQqXXoYAOpaGnjiEpLMWuY41LcqTnlQbQ484Ft8Af
-	 7V3K1ny3RzOanB+PJeWwPvUrl6Y2W1NkNayrhGNI7F32tn7PmBaKXFWN5CuomWNpWjw==
+	bh=FyhAxtGUIa5qlxuJrZ0sO0rX7ZkRYAKXJ4ssQd/6W/8=;
+	b=0hkivHreQG+dSWnj/uEcc/E7ja/i9jMhPmEcakUiE0YT4BzZiwkcrfBbKC1vNKAFKnG3
+	 d/20Y9jDD8vpJVIpBVV/NzeMP5OGxT1fbC2uyDvkHK5ztFYmlBnSoEtsFGMWixDjFVZD0
+	 aOcaMm/A9YMdm3ueqi4bOluwrwlwdg2WYp40oJFnseyUfM6NQmoD7XqfZKXShuMRvpi43
+	 XjgeLZ44lGxv8UnsIXzd5mrvmMG2rfWMzrIfVMoPdHk42JAFcpONS2slqy1+3qh7dGBsr
+	 eksteudYuoT+LiPDiJtjnWzW6Pl9xvsbs/lH0l4jSWIQpcNAO+kXIIaN46C+VoLRoxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHOKTyT5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiLSvvUO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841BE606A32D;
-	Thu, 10 Dec 2026 14:55:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5730A606A327;
+	Thu, 10 Dec 2026 14:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHOKTyT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC391F00A07;
-	Thu, 10 Dec 2026 14:55:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiLSvvUO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0AD1F00A10;
+	Thu, 10 Dec 2026 14:56:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914557;
-	bh=edng7AmDLfk4pJTA88bqS8gFPEgA9BBKD8YE9G9b4IM=;
+	s=k20260515; t=1796914564;
+	bh=FyhAxtGUIa5qlxuJrZ0sO0rX7ZkRYAKXJ4ssQd/6W/8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OHOKTyT5pKrlJOHbmTRdUWJcffRGQW1pBMmDKo4aLhgh4vXr9s0UOKnyovr3+eTZ8
-	 T60pX9fjPScG+RDHUssHT0dWcwnz1rCHNMK7V78qyxzJnUtd+l37+WE7Vbaw+F+6r/
-	 MG8Inn2T4xqvbdlfFPsFHlYzrxyJz8wRtGgdhdIKe3S7n0Q1zy9ahwrlkQaL2kas8k
-	 vWhDMY5L9vphsRWeikjerPcXUEUPi+5Ei28DbSF/vW/GivHo2Nb6IPGfo1cvbsEmff
-	 LLwghs7Kt1HaxGjlju8kzW4vIZUJKRxUzD/vhxbBnwmzYQOLMSxeP7wZC3/k4QXFnt
-	 j+2TwuNbCXdCg==
+	b=MiLSvvUOtBwkcapMKwwCMkTDJn2XMLH38wFErezFyTvo+WBdvdFJ7YgscGxzOKCpG
+	 VsFz4PpcWP/jlpcdC4D9jwyqXzhM8zPZEOgdz+zULQsbUJad6Sq8+dXWx+/7+/ZbFJ
+	 46hsSUuuyunpF+VwRs2F0DfoUwJLIO1sjje4NeoVbxHuYPMUCZTEb/j8FxolG4sl4L
+	 uQPLTa6J+s7AoJoABSl7oAKRL+SG/oCu7Q3nqi0f+o7a1KAsis1wGqd+yCj/FpvDN4
+	 8TGHwSr19LCr5yde5gYiw/MKyeXAukeiUfA/LNHkYBb7Uzu8iPrJXsrDzf6wOYhd67
+	 TrWIO8CxdP/FA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
-	Graeme Gregory <gg@slimlogic.co.uk>,
-	Eduardo Candelaria <jedu@slimlogic.co.uk>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	linux-omap@vger.kernel.org,
+	Jerome Neanne <jneanne@baylibre.com>,
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Esteban Blanc <eblanc@baylibre.com>,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v2 5/9] regulator: tps65910: Fix OOB read and bit shift in external sleep config
-Date: Thu, 10 Dec 2026 14:54:20 +0000
-Message-ID: <20261210145513.2606807-6-lee@kernel.org>
+Subject: [PATCH v2 6/9] regulator: tps6594-regulator: Bind IRQ resources to child platform device
+Date: Thu, 10 Dec 2026 14:54:21 +0000
+Message-ID: <20261210145513.2606807-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
 References: <20261210145513.2606807-1-lee@kernel.org>
@@ -71,95 +65,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tps65910_regs contains 14 regulators including VBB at index 13, whereas
-tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
-and tps65910_shutdown() iterate up to pmic->num_regulators and index
-pmic->ext_sleep_control[id] out of bounds for VBB.
+tps6594_regulator_probe() and tps6594_request_reg_irqs() allocate IRQ
+data and request threaded IRQs using devres attached to the parent MFD
+device tps->dev, while registering the regulators with &pdev->dev.  If
+probe fails partway through or the regulator platform device is unbound,
+the regulators are unregistered and freed while the threaded IRQs remain
+active with dangling rdev pointers and block subsequent probes.
 
-In addition, unsupported rails such as VRTC use 0, which collides with
-VMMC and LDO6 (offset 0, bit 0), and computing
-(1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
-whenever regs_offs is non-zero because << binds tighter than &.
+Attach the devm_kmalloc_objs() allocations and devm_request_threaded_irq()
+handlers to &pdev->dev so LIFO devres teardown frees the IRQs before
+unregistering the regulators and freeing the IRQ data.
 
-Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
-external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
-checks, return early in tps65910_set_ext_sleep_config() for unsupported
-rails, and use BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
-
-Fixes: 03746dcbde75 ("regulator: tps65910: Add backup battery regulator")
-Closes: https://sashiko.dev/#/bug/linux-ed3bcc60-149e-497b-93aa-50138953c49a
+Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
+Closes: https://sashiko.dev/#/bug/linux-5557312d-1058-44ee-a8e4-cb48dab3566f
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/regulator/tps65910-regulator.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ drivers/regulator/tps6594-regulator.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/regulator/tps65910-regulator.c b/drivers/regulator/tps65910-regulator.c
-index b99923773701..d42ffc237bf4 100644
---- a/drivers/regulator/tps65910-regulator.c
-+++ b/drivers/regulator/tps65910-regulator.c
-@@ -271,9 +271,10 @@ static struct tps_info tps65911_regs[] = {
- 	},
- };
+diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
+index 1dc20aedeb64..ab7f3ba942a2 100644
+--- a/drivers/regulator/tps6594-regulator.c
++++ b/drivers/regulator/tps6594-regulator.c
+@@ -550,7 +550,7 @@ static int tps6594_request_reg_irqs(struct platform_device *pdev,
+ 		irq_data[*irq_idx].type = irq_type;
+ 		irq_data[*irq_idx].rdev = rdev;
  
-+#define EXT_CONTROL_REG_NONE			(~0U)
- #define EXT_CONTROL_REG_BITS(id, regs_offs, bits) (((regs_offs) << 8) | (bits))
- static unsigned int tps65910_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,    1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,   1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,   1, 2),
-@@ -286,10 +287,11 @@ static unsigned int tps65910_ext_sleep_control[] = {
- 	EXT_CONTROL_REG_BITS(VAUX2,  0, 4),
- 	EXT_CONTROL_REG_BITS(VAUX33, 0, 5),
- 	EXT_CONTROL_REG_BITS(VMMC,   0, 0),
-+	EXT_CONTROL_REG_NONE,
- };
+-		error = devm_request_threaded_irq(tps->dev, irq, NULL,
++		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+ 						  tps6594_regulator_irq_handler, IRQF_ONESHOT,
+ 						  irq_type->irq_name, &irq_data[*irq_idx]);
+ 		if (error) {
+@@ -739,7 +739,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
  
- static unsigned int tps65911_ext_sleep_control[] = {
--	0,
-+	EXT_CONTROL_REG_NONE,
- 	EXT_CONTROL_REG_BITS(VIO,     1, 0),
- 	EXT_CONTROL_REG_BITS(VDD1,    1, 1),
- 	EXT_CONTROL_REG_BITS(VDD2,    1, 2),
-@@ -822,10 +824,16 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
- 		int id, int ext_sleep_config)
- {
- 	struct tps65910 *mfd = pmic->mfd;
--	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
--	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
-+	u8 regoffs;
-+	u8 bit_pos;
- 	int ret;
+ 	reg_irq_nb = desc->num_irq_types * (desc->num_buck_regs + desc->num_ldo_regs);
  
-+	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE)
-+		return 0;
-+
-+	regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
-+	bit_pos = BIT(pmic->ext_sleep_control[id] & 0xFF);
-+
- 	/*
- 	 * Regulator can not be control from multiple external input EN1, EN2
- 	 * and EN3 together.
-@@ -1104,6 +1112,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 	switch (tps65910_chip_id(tps65910)) {
- 	case TPS65910:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65910_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65910_regs) !=
-+			     ARRAY_SIZE(tps65910_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65910_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65910_regs);
- 		pmic->ext_sleep_control = tps65910_ext_sleep_control;
-@@ -1117,6 +1127,8 @@ static int tps65910_probe(struct platform_device *pdev)
- 		break;
- 	case TPS65911:
- 		BUILD_BUG_ON(TPS65910_NUM_REGS < ARRAY_SIZE(tps65911_regs));
-+		BUILD_BUG_ON(ARRAY_SIZE(tps65911_regs) !=
-+			     ARRAY_SIZE(tps65911_ext_sleep_control));
- 		pmic->get_ctrl_reg = &tps65911_get_ctrl_register;
- 		pmic->num_regulators = ARRAY_SIZE(tps65911_regs);
- 		pmic->ext_sleep_control = tps65911_ext_sleep_control;
+-	irq_data = devm_kmalloc_objs(tps->dev,
++	irq_data = devm_kmalloc_objs(&pdev->dev,
+ 				     struct tps6594_regulator_irq_data,
+ 				     reg_irq_nb);
+ 	if (!irq_data)
+@@ -829,7 +829,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 			return error;
+ 	}
+ 
+-	irq_ext_reg_data = devm_kmalloc_objs(tps->dev,
++	irq_ext_reg_data = devm_kmalloc_objs(&pdev->dev,
+ 					     struct tps6594_ext_regulator_irq_data,
+ 					     desc->num_ext_irqs);
+ 	if (!irq_ext_reg_data)
+@@ -844,7 +844,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 		irq_ext_reg_data[i].dev = tps->dev;
+ 		irq_ext_reg_data[i].type = irq_type;
+ 
+-		error = devm_request_threaded_irq(tps->dev, irq, NULL,
++		error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+ 						  tps6594_ext_regulator_irq_handler,
+ 						  IRQF_ONESHOT,
+ 						  irq_type->irq_name,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
