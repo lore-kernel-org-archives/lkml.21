@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944991;
-	b=V/lt89QfxfSKxXKhhaYcTwI+Q9K0l/qLirOSET1CB2gBSQnbzsY8H32KGNrQL3hrINlX
-	 6ptfFw3yZruB6QNvKnH7/MvlhODG/E4/A3GHdC3wEFYqiNlzFHzw4kSkVRwXNH3kFyOdV
-	 osSxCJlfpWw+tf2lVM8QjslgvV/bK89Dw4Tp1Hg2318jTztecLTz3yhBFmKyfgOrOwwPS
-	 EjwuD8ym80i3f5giTfoUGHS6w7Vvf3e/1UmFYTgkmx1kyLD9If2E/kmUGhwIzZC88Uuma
-	 xNFgIhTPllhZQ3LYrEZtxiGAiX9rEcT6bbROh0s35CtzOYcmVlfzLxeNks1Uc79uOyQ==
+	t=1796944993;
+	b=Llob2bezWB0cgcpJ9kJr7OqTfB6+LAQwD70z96+CWYyxG9tV0AdFX1TP78SsL267kZNS
+	 3y+b+L6mgSIErFVAg6NCl6WMS4GCsVi0iz5kDBvMwq9LTwWXYGDuR2kdaJMgbveiPhhFD
+	 JoPFiPiKpopvKsA15tYwEzBGGyjR9s20tqAy7ptTN0ahtKZNgi76nLv6YeYmcJyRHlBPX
+	 P3UO/gKmk3LI+Jao1ZtEHfqETR2ZLUhvn6vrmlKlNYMpBXahDfUnY8OkRDrB8ev/+bQ4G
+	 K7o6uQFNHuwzyWscKhQxDf/89Dyv1/TxxeEKSHMrwVJFMUGRhU+AyUQevXbVUBvnKIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944993;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DNJewnvC8j9goBXZv2glPeyPTx3EeOO8xm1EAm1nrVI=;
-	b=WArke1Np2KiHWBx3aIOePi2cv85CgV0j3OYdrr/L4vPyMI1hFuqH9ocew5D2o1007CQ8
-	 SGsT/027OrcvT7Hw1GlCmZK3v7awkZ1qtb+rDPX4fzxBXLbEXkE2NWRYBPeoa2TqvmolL
-	 PvbaqsjNvGI396Wx3nLLO5533bHhqrexbZqtaB6WcBPOKtSRs18zX3iIXmVzO1EXIZM9J
-	 LASgmsuDVqulbJFC0JNqdBmdspCuWmc23P1LOTgCJOlByyf76PfMbgoOyJAN+ifZRb3Oy
-	 RciaBifKuAyHiGKHxOxJS6ER/bapstbHD+UA+foymLp9PvstdeGKeV/jgAXZX6XdqGg==
+	bh=poiqDWt0T0x6r287N0PcUMx7vh/JCC/sldL81V/s8FI=;
+	b=j4P9NNAHQoNj7eC+xUrKvjdVofUSFOQE0BgBxvX5LbNAvG2c7w7YZadlEKtYQgOWYgzF
+	 79tR8iUR2wDSCsS0WuiOl0EiAv1r6+3F4lG0jgbbXAPtv4lcMdFclenmSMvVg370QVOmu
+	 zel3RJEJuLaphsdf/nzY3GFNybNnl0qdepkWxSXyctjT68Xgon+uODKSjJELll0V2Ohkz
+	 Jc96FCr6SzMcCw/BT4ClhB5qQqXCndwmxabH7O2GMldvA2LFZF1SOczrt/vcc1MooGdSI
+	 Akib8xMblJgzP4s2OMdTjgYq/ya/4BT4+iX9JjPQReIiijk3oBWhDATgds0Cz/xyuGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q26pm/Xn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwUHNBgV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7C1606A339;
-	Thu, 10 Dec 2026 23:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33033606A338;
+	Thu, 10 Dec 2026 23:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q26pm/Xn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29EED1F00A06;
-	Thu, 10 Dec 2026 23:23:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwUHNBgV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BED81F00A14;
+	Thu, 10 Dec 2026 23:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944991;
-	bh=DNJewnvC8j9goBXZv2glPeyPTx3EeOO8xm1EAm1nrVI=;
+	s=k20260515; t=1796944992;
+	bh=poiqDWt0T0x6r287N0PcUMx7vh/JCC/sldL81V/s8FI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q26pm/XnGUAH+vYaV+ko57qdlxdyZ5PDL0uqtcsdpy8z/Lgj5qQpnJ3yxiwzCRC60
-	 /y9Ej1kylnYn0Smq7X459znQNmxHUkNXr9i+1Az2YalKuMI78XhjzSnEVRTiU3UJ/a
-	 KIODAltynPf2oKJgfzI2LAu2CrwHGBCpOepoMyXcYgEcdcbTu/qK9kxNgOVpy7EzZf
-	 WoShdn3gY2fmH9mvMpIi0Lbn+sCqkhgS7hamIX2NpK2A2+4Za3tnjEanum2/oxWVPr
-	 BjMe8IxhGni6zDzcF57x3DYZDEjz/0w4V6y0Q2yoIB8QZldsB1n1rQy9E6VyXFBO0L
-	 ZjOz4q/UtTMxg==
+	b=ZwUHNBgVF8f0LTZVli4/ugcgCdyuiUk3vtppd/x+g8plH0kVQ8ELbX75jT7fgwg1P
+	 vHUtbPqSwKHwuOo48hfTzQSxpcsp9+xpB2foVDrQBzkxWLWfYRY4pJUdHjzaZMN5e/
+	 6+/GaovBMlMhpwQHJyDIiKPv9NaqVIAJP0s9Ktn/jhPpawY/knBuzqCQL19kqikkCf
+	 UxxXrchzMzYDZd+Ebz83zOMkPc3aR+N9Hg4EO0Vd+RYyF/ZGoFfH5JSQlglavvOl2D
+	 vx5z8zDL1st3X4W9CRaVUWziz2tbBKggeDGG4tg5mYx6wAGPa1w9RocYA1A6h9O7nr
+	 5Jv/0p3ji5U+A==
 From: Bjorn Helgaas <helgaas@kernel.org>
 To: linux-pci@vger.kernel.org
 Cc: Manivannan Sadhasivam <mani@kernel.org>,
@@ -49,9 +49,9 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
 	Bjorn Helgaas <bhelgaas@google.com>
-Subject: [PATCH v1 1/3] PCI/P2PDMA: Rename whitelist -> allowlist, blacklist -> denylist
-Date: Thu, 10 Dec 2026 17:22:54 -0600
-Message-ID: <20261210232256.2020426-2-bhelgaas@google.com>
+Subject: [PATCH v1 2/3] PCI: Rename whitelist -> allowlist, blacklist -> denylist
+Date: Thu, 10 Dec 2026 17:22:55 -0600
+Message-ID: <20261210232256.2020426-3-bhelgaas@google.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210232256.2020426-1-bhelgaas@google.com>
 References: <20261210232256.2020426-1-bhelgaas@google.com>
@@ -71,182 +71,144 @@ No functional changes intended.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 ---
- drivers/pci/p2pdma.c | 50 ++++++++++++++++++++++----------------------
- 1 file changed, 25 insertions(+), 25 deletions(-)
+ drivers/pci/controller/vmd.c |  2 +-
+ drivers/pci/pci-pf-stub.c    | 10 +++++-----
+ drivers/pci/pci.c            |  4 ++--
+ drivers/pci/vpd.c            | 30 +++++++++++++++---------------
+ 4 files changed, 23 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index 16626bbc0bf9..00b9644626da 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -1055,13 +1055,13 @@ static bool cpu_supports_p2pdma(void)
- }
- #endif /* CONFIG_X86 */
+diff --git a/drivers/pci/controller/vmd.c b/drivers/pci/controller/vmd.c
+index 9d97a832785e..06fd592e5c31 100644
+--- a/drivers/pci/controller/vmd.c
++++ b/drivers/pci/controller/vmd.c
+@@ -283,7 +283,7 @@ static struct vmd_irq_list *vmd_next_irq(struct vmd_dev *vmd, struct msi_desc *d
+ 		return &vmd->irqs[vmd->first_vec];
  
--static const struct pci_p2pdma_whitelist_entry {
-+static const struct pci_p2pdma_allowlist_entry {
- 	unsigned short vendor;
- 	int device;
- 	enum {
- 		REQ_SAME_HOST_BRIDGE	= 1 << 0,
- 	} flags;
--} pci_p2pdma_whitelist[] = {
-+} pci_p2pdma_allowlist[] = {
- 	/* Intel Xeon E5/Core i7 */
- 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_INTEL,	0x3c01, REQ_SAME_HOST_BRIDGE},
-@@ -1111,13 +1111,13 @@ static const struct pci_p2pdma_whitelist_entry {
-  * If the first device on host's root bus is either devfn 00.0 or a PCIe
-  * Root Port, return it.  Otherwise return NULL.
+ 	/*
+-	 * White list for fast-interrupt handlers. All others will share the
++	 * Allowlist for fast-interrupt handlers. All others will share the
+ 	 * "slow" interrupt vector.
+ 	 */
+ 	switch (msi_desc_to_pci_dev(desc)->class) {
+diff --git a/drivers/pci/pci-pf-stub.c b/drivers/pci/pci-pf-stub.c
+index da4db4928907..f95ca0a61ea0 100644
+--- a/drivers/pci/pci-pf-stub.c
++++ b/drivers/pci/pci-pf-stub.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* pci-pf-stub - simple stub driver for PCI SR-IOV PF device
   *
-- * We often use a devfn 00.0 "host bridge" in the pci_p2pdma_whitelist[]
-+ * We often use a devfn 00.0 "host bridge" in the pci_p2pdma_allowlist[]
-  * (though there is no PCI/PCIe requirement for such a device).  On some
-  * platforms, e.g., Intel Skylake, there is no such host bridge device, and
-- * pci_p2pdma_whitelist[] may contain a Root Port at any devfn.
-+ * pci_p2pdma_allowlist[] may contain a Root Port at any devfn.
-  *
-  * This function is similar to pci_get_slot(host->bus, 0), but it does
-- * not take the pci_bus_sem lock since __host_bridge_whitelist() must not
-+ * not take the pci_bus_sem lock since __host_bridge_allowlist() must not
-  * sleep.
-  *
-  * For this to be safe, the caller should hold a reference to a device on the
-@@ -1143,11 +1143,11 @@ static struct pci_dev *pci_host_bridge_dev(struct pci_host_bridge *host)
- 	return NULL;
- }
- 
--static bool __host_bridge_whitelist(struct pci_host_bridge *host,
-+static bool __host_bridge_allowlist(struct pci_host_bridge *host,
- 				    bool same_host_bridge, bool warn)
- {
- 	struct pci_dev *root = pci_host_bridge_dev(host);
--	const struct pci_p2pdma_whitelist_entry *entry;
-+	const struct pci_p2pdma_allowlist_entry *entry;
- 	unsigned short vendor, device;
- 
- 	if (!root)
-@@ -1156,7 +1156,7 @@ static bool __host_bridge_whitelist(struct pci_host_bridge *host,
- 	vendor = root->vendor;
- 	device = root->device;
- 
--	for (entry = pci_p2pdma_whitelist; entry->vendor; entry++) {
-+	for (entry = pci_p2pdma_allowlist; entry->vendor; entry++) {
- 		if (vendor != entry->vendor)
- 			continue;
- 
-@@ -1170,7 +1170,7 @@ static bool __host_bridge_whitelist(struct pci_host_bridge *host,
- 	}
- 
- 	if (warn)
--		pci_warn(root, "Host bridge not in P2PDMA whitelist: %04x:%04x\n",
-+		pci_warn(root, "Host bridge not in P2PDMA allowlist: %04x:%04x\n",
- 			 vendor, device);
- 
- 	return false;
-@@ -1178,19 +1178,19 @@ static bool __host_bridge_whitelist(struct pci_host_bridge *host,
+- * This driver is meant to act as a "whitelist" for devices that provide
++ * This driver is meant to act as an "allowlist" for devices that provide
+  * SR-IOV functionality while at the same time not actually needing a
+  * driver of their own.
+  */
+@@ -10,19 +10,19 @@
+ #include <linux/pci.h>
  
  /*
-  * If we can't find a common upstream bridge take a look at the root
-- * complex and compare it to a whitelist of known good hardware.
-+ * complex and compare it to an allowlist of known good hardware.
+- * pci_pf_stub_whitelist - White list of devices to bind pci-pf-stub onto
++ * pci_pf_stub_allowlist - Allowlist of devices to bind pci-pf-stub onto
+  *
+  * This table provides the list of IDs this driver is supposed to bind
+  * onto.  You could think of this as a list of "quirked" devices where we
+  * are adding support for SR-IOV here since there are no other drivers
+  * that they would be running under.
   */
--static bool host_bridge_whitelist(struct pci_dev *a, struct pci_dev *b,
-+static bool host_bridge_allowlist(struct pci_dev *a, struct pci_dev *b,
- 				  bool warn)
+-static const struct pci_device_id pci_pf_stub_whitelist[] = {
++static const struct pci_device_id pci_pf_stub_allowlist[] = {
+ 	{ PCI_VDEVICE(AMAZON, 0x0053) },
+ 	/* required last entry */
+ 	{ 0 }
+ };
+-MODULE_DEVICE_TABLE(pci, pci_pf_stub_whitelist);
++MODULE_DEVICE_TABLE(pci, pci_pf_stub_allowlist);
+ 
+ static int pci_pf_stub_probe(struct pci_dev *dev,
+ 			     const struct pci_device_id *id)
+@@ -33,7 +33,7 @@ static int pci_pf_stub_probe(struct pci_dev *dev,
+ 
+ static struct pci_driver pf_stub_driver = {
+ 	.name			= "pci-pf-stub",
+-	.id_table		= pci_pf_stub_whitelist,
++	.id_table		= pci_pf_stub_allowlist,
+ 	.probe			= pci_pf_stub_probe,
+ 	.sriov_configure	= pci_sriov_configure_simple,
+ };
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 930c35fcca69..711b7a25d073 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -2989,7 +2989,7 @@ bool pci_suspend_retains_context(struct pci_dev *pdev)
+ }
+ EXPORT_SYMBOL_GPL(pci_suspend_retains_context);
+ 
+-static const struct dmi_system_id bridge_d3_blacklist[] = {
++static const struct dmi_system_id bridge_d3_denylist[] = {
+ #ifdef CONFIG_X86
+ 	{
+ 		/*
+@@ -3085,7 +3085,7 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+ 		if (IS_ENABLED(CONFIG_X86) && bridge->is_pciehp)
+ 			return false;
+ 
+-		if (dmi_check_system(bridge_d3_blacklist))
++		if (dmi_check_system(bridge_d3_denylist))
+ 			return false;
+ 
+ 		/*
+diff --git a/drivers/pci/vpd.c b/drivers/pci/vpd.c
+index 153394a652d3..5bc0c23b0dec 100644
+--- a/drivers/pci/vpd.c
++++ b/drivers/pci/vpd.c
+@@ -570,32 +570,32 @@ DECLARE_PCI_FIXUP_CLASS_EARLY(PCI_VENDOR_ID_INTEL, PCI_ANY_ID,
+  * If a device follows the VPD format spec, the PCI core will not read or
+  * write past the VPD End Tag.  But some vendors do not follow the VPD
+  * format spec, so we can't tell how much data is safe to access.  Devices
+- * may behave unpredictably if we access too much.  Blacklist these devices
++ * may behave unpredictably if we access too much.  Denylist these devices
+  * so we don't touch VPD at all.
+  */
+-static void quirk_blacklist_vpd(struct pci_dev *dev)
++static void quirk_denylist_vpd(struct pci_dev *dev)
  {
- 	struct pci_host_bridge *host_a = pci_find_host_bridge(a->bus);
- 	struct pci_host_bridge *host_b = pci_find_host_bridge(b->bus);
- 
- 	if (host_a == host_b)
--		return __host_bridge_whitelist(host_a, true, warn);
-+		return __host_bridge_allowlist(host_a, true, warn);
- 
--	if (__host_bridge_whitelist(host_a, false, warn) &&
--	    __host_bridge_whitelist(host_b, false, warn))
-+	if (__host_bridge_allowlist(host_a, false, warn) &&
-+	    __host_bridge_allowlist(host_b, false, warn))
- 		return true;
- 
- 	return false;
-@@ -1271,9 +1271,9 @@ EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_map_types_unpack);
-  * PCI_P2PDMA_MAP_NOT_SUPPORTED. Otherwise, return PCI_P2PDMA_MAP_BUS_ADDR.
-  *
-  * Any two devices that have a data path that goes through the host bridge
-- * will consult a whitelist. If the host bridge is in the whitelist, return
-+ * will consult an allowlist. If the host bridge is in the allowlist, return
-  * PCI_P2PDMA_MAP_THRU_HOST_BRIDGE with the distance set to the number of
-- * ports per above. If the device is not in the whitelist, return
-+ * ports per above. If the device is not in the allowlist, return
-  * PCI_P2PDMA_MAP_NOT_SUPPORTED.
+ 	dev->vpd.len = PCI_VPD_SZ_INVALID;
+ 	pci_warn(dev, FW_BUG "disabling VPD access (can't determine size of non-standard VPD format)\n");
+ }
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0060, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x007c, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0413, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0078, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0079, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0073, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0071, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x005b, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x002f, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x005d, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x005f, quirk_blacklist_vpd);
+-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATTANSIC, PCI_ANY_ID, quirk_blacklist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0060, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x007c, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0413, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0078, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0079, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0073, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x0071, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x005b, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x002f, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x005d, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_LSI_LOGIC, 0x005f, quirk_denylist_vpd);
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATTANSIC, PCI_ANY_ID, quirk_denylist_vpd);
+ /*
+  * The Amazon Annapurna Labs 0x0031 device id is reused for other non Root Port
+  * device types, so the quirk is registered for the PCI_CLASS_BRIDGE_PCI class.
   */
- VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
-@@ -1286,7 +1286,7 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 	struct pci_host_bridge *provider_host, *client_host;
- 	struct pci_p2pdma_acs_path path = {};
- 	struct pci_p2pdma *p2pdma;
--	bool cpu_p2pdma, host_whitelisted = false;
-+	bool cpu_p2pdma, host_allowlisted = false;
- 	bool cache_store = false;
- 	bool host_fallback = false;
- 	unsigned int flags;
-@@ -1436,25 +1436,25 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- map_through_host_bridge:
- 	cpu_p2pdma = cpu_supports_p2pdma();
- 	if (!cpu_p2pdma)
--		host_whitelisted = host_bridge_whitelist(provider, client,
-+		host_allowlisted = host_bridge_allowlist(provider, client,
- 							  verbose);
+ DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_AMAZON_ANNAPURNA_LABS, 0x0031,
+-			       PCI_CLASS_BRIDGE_PCI, 8, quirk_blacklist_vpd);
++			       PCI_CLASS_BRIDGE_PCI, 8, quirk_denylist_vpd);
  
- 	if (verbose) {
- 		provider_host = pci_find_host_bridge(provider->bus);
- 		client_host = pci_find_host_bridge(client->bus);
- 		pci_dbg(client,
--			"P2PDMA ACS: host fallback cpu-support=%u whitelist=%s provider-host=%s client-host=%s same-host=%u\n",
-+			"P2PDMA ACS: host fallback cpu-support=%u allowlist=%s provider-host=%s client-host=%s same-host=%u\n",
- 			 cpu_p2pdma,
- 			 cpu_p2pdma ? "not-consulted" :
--					(host_whitelisted ? "yes" : "no"),
-+					(host_allowlisted ? "yes" : "no"),
- 			 provider_host ? dev_name(&provider_host->dev) : "<none>",
- 			 client_host ? dev_name(&client_host->dev) : "<none>",
- 			 provider_host && provider_host == client_host);
- 	}
- 
--	if (!cpu_p2pdma && !host_whitelisted) {
-+	if (!cpu_p2pdma && !host_allowlisted) {
- 		if (verbose)
--			pci_warn(client, "cannot be used for peer-to-peer DMA as the client and provider (%s) do not share an upstream bridge or whitelisted host bridge\n",
-+			pci_warn(client, "cannot be used for peer-to-peer DMA as the client and provider (%s) do not share an upstream bridge or allowlisted host bridge\n",
- 				 pci_name(provider));
- 		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
- 			if (map_type[flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
-@@ -1527,7 +1527,7 @@ pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
- 		 pci_name(provider));
- 
- 	if (cpu_supports_p2pdma() ||
--	    host_bridge_whitelist(provider, client, false))
-+	    host_bridge_allowlist(provider, client, false))
- 		return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
- 
- 	return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-@@ -1563,7 +1563,7 @@ static bool pci_p2pdma_client_per_mapping(struct pci_dev *client)
-  *
-  * "compatible" means the provider and the clients are either all behind
-  * the same PCI root port or the host bridges connected to each of the devices
-- * are listed in the 'pci_p2pdma_whitelist'. Each client is judged the way
-+ * are listed in the 'pci_p2pdma_allowlist'. Each client is judged the way
-  * pci_p2pdma_map_type() maps it, so one with ATS enabled for the whole device
-  * also needs a host bridge that supports peer-to-peer DMA.
-  */
-@@ -1600,7 +1600,7 @@ int pci_p2pdma_distance_many(struct pci_dev *provider, struct device **clients,
- 		if (verbose && map != type &&
- 		    map == PCI_P2PDMA_MAP_NOT_SUPPORTED)
- 			pci_warn(pci_client,
--				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for the whole device and the host bridge is not whitelisted\n",
-+				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for the whole device and the host bridge is not allowlisted\n",
- 				 pci_name(provider));
- 
- 		pci_dev_put(pci_client);
+ static void quirk_chelsio_extend_vpd(struct pci_dev *dev)
+ {
 -- 
 2.53.0
 
