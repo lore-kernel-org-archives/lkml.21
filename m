@@ -1,74 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889617;
-	b=Xr5DWSQOmoFn/6egbYxJsViZZgLxmma+9UvWEXRZXhC/tOEmgP8ddm7nYJbVoCEi4ACg
-	 uRgbIiR5hzvXa/AvXnwSFOK+4hkxB6k45urIu9+37ROwLtzAVVwlPJ/M8Yv8T6Pbl5e4M
-	 RBb4x43p3zuswSgBPA404EsR8A+uaDNiCDwNTIldE6q12BnFlG4HTr8o3ykACsO8VXt8a
-	 AgVpoHRRdkwoJg/1c6IkIvS+eh0x+ikF0Tqh+/y7DlJagH39el4y9rsHZw0l4l47Qysa7
-	 Git/STwOtiUMiNYPNUeJCIW0ss62G/gln+CwXOs2QcxjGpdy8aKUCTpAV2RQYb6tC9A==
+	t=1796889653;
+	b=r/7AlKO+lJI8ppKiRhNQUaZaM46QcJJf5x+sfg9tNx1rxaKE2EKStMK0LPSQBDUlQ2A2
+	 qXXm6yBPf7QCgrt+l+5KNAB3ZYfEJ6LuzBlD+5Tqr9SJtFODUVqYgZIAQu/co7pIKUSgo
+	 +AK+/LzZBLUPl9Nh1ke1sPyqiAgxYwF4D98RGSy7jCXiym2IEVhwMCdoqKCiFMarlHT7+
+	 6dG67VhIRSNI1kjlFchskP0VoI600kfbvPfJV0HJMGEeoCGlOi4eaFUaZEYGOSi4tvJmB
+	 sIgJI0i/XbGXhUqFsj9LnGT8Cnc2BlGq6Dt24h0M9Q8aabvIzossjZgaCH5gjXYJh1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889617;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IOBtkvMzCqrgvesoYKi8YqhWOISVMw19Q0LqENXs6Ew=;
-	b=eI+lclSd2M9TBRq3uR4g0bfTpPnCpzvO7YZSuzOAyBnjDfjXB71cfW1iAgT5sob+r6BN
-	 O/z2+Ol0eOrlP0UWteMEnlwEn4+6aF1cXZeq9E+W5Rv5dNKrlpzcTEM5O7az00hWNioeK
-	 CyIcewakBfjd4qTrqB+UVJk3NyhPYY3PAeRrDZMBYtVHRcKI4LXTVrAKxisGHGRUuTClZ
-	 g9rXxjahtqmuyvsr2EV5Ek41nr9NSPxXBHSDTKGjY/uq6yUyBDD1sUkZU0ZXkinMlxH/u
-	 Uz57ByOoML9LtZx5yVPyI+dvzS7aXUUVWS9IJkgGYC6MyKrrpe85zDL3cBahUQU4UBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889653;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=8GA8QdItYEdK1/ye0+dr0BWXp0WgaTMifMNQWONLd6E=;
+	b=AoQOPN6YF4KdlfXL2DlUEnK0Su28aQ74Y+vjoOJuylF+3pmr+b3HhCQL42efS+K0MpoI
+	 v94bv+HFBoL2vXZ1RFwdIbwyed8AB3w63o/EYRoan4By180JhnajF26IygiDIR8qz4tbT
+	 eBX40Fxf4nN9mUsnrfZxkGjvMtHKmLef7hDq78Btq6/yBjXEmYsZiOVX/E/rEVwbqD8Ip
+	 z1VsN3uW0w1LVEYOw1Qy/zSCPbulP4t0rUsDN68UAHPqK5lDWltxdn8IZlvNXdbZcrij/
+	 jV6ZRgXLhaADvP3b1HX6t19axrLm826rSuihfjk/pAhgxqViDyjSneToSGohj+ZWmuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=B90o3ulD;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=E7V3I2wG;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1ABB606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1ABB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85D0606A31D;
+	Thu, 10 Dec 2026 08:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=B90o3ulD
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id CD79B240104
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:00:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796889614;
-	bh=IOBtkvMzCqrgvesoYKi8YqhWOISVMw19Q0LqENXs6Ew=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=B90o3ulDMhjUs+r89gnrRW0M+ovBS9uolgxsQbhDUsyiS+0yaa9L84J7KZnKamuoa
-	 Jmb+xuQglXhEevi1AaC79c4ayLaf5s0QKr7LJft1VJKBAx1lNHiBU/K61Y/mRlgbGR
-	 5ypXhdo0w5nohvfcgC9QYUfgO7hjGq0dfR9KRinZpjcIjs962sY81sEgs74bRTm3Ey
-	 BbIYsQrzv2yRP6UFB+nDkS81mmTzgFq9qe/6IduYrUFeUhbb4DTZjLFG9h34jrlKzI
-	 GCZLgyiF78bAW4zWjG4E1lkntvvA1BcUOJFKdJED1wPLtowXJ8DNYAYyErOBtpKTBi
-	 WHvHLM2HwnbOg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jlQ9S4QQtz9rxB;
-	Thu, 10 Dec 2026 09:00:12 +0100 (CET)
-Date: Thu, 10 Dec 2026 08:00:14 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-CC: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
- Johnathan Chan <johnathanc@novasilicon.dev>,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
- regressions@lists.linux.dev
-Subject: =?US-ASCII?Q?=5BPATCH_v4=5D_iommu/vt-d=3A_Disable_superpages_on?=
- =?US-ASCII?Q?_Haswell_when_integrated_graphics_is_enabled?=
-In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-Message-ID: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=E7V3I2wG
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d2c106;
+	Thu, 10 Dec 2026 16:00:47 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Hans Verkuil <hverkuil@kernel.org>
+Subject: [PATCH] media: vpif_display: free channel objects after the IRQ is freed
+Date: Thu, 10 Dec 2026 16:00:43 +0800
+Message-ID: <20261210080045.4187745-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,159 +56,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25ef817b003a1kunm76ba306c82dcb
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHU4fVktMHk1CShlNHU0ZTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=E7V3I2wGnPMLSMMSom5/WjGCSuU/tMH9stvl8vM2ipUzCVhX2K7UeyHO7mvUQ9u9vRP5pY1UwDGKg5MRcQu1AyNb1AZTarFZ/m5rPirigbzSmC6soURtgUDsTBWOMU2+sn9G0Wk2RSveo24m+DUOSsTnkKt66yhHv7Nip0f9yvM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=8GA8QdItYEdK1/ye0+dr0BWXp0WgaTMifMNQWONLd6E=;
+	h=date:mime-version:subject:message-id:from;
 
-Intel Haswell client processors have two DMAR units, one for the
-integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
-the latter supports superpages, they must be disabled when the integrated
-graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
-volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-and 329001-007), the BIOS is required to disable superpages in this case,
-but unfortunately some implementations fail to do so=2E
+vpif_probe() registers vpif_channel_isr() with devm_request_irq(),
+passing &vpif_obj.dev[res_idx]->channel_id as the dev_id cookie.
+That pointer points into a struct channel_obj allocated with
+kzalloc_obj() by initialize_vpif() and freed by free_vpif_objs(),
+which kfree()s every vpif_obj.dev[i].
 
-This can result in DMAR faults such as:
-DMAR: DRHD: handling fault status reg 3
-DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
-0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+vpif_remove() calls free_vpif_objs() before returning, and the probe
+error path does the same at the vpif_free label.  The devm-allocated
+IRQ action is only released afterwards, when the driver core runs
+devres_release_all() -> free_irq().  With CONFIG_DEBUG_SHIRQ enabled,
+free_irq() invokes the handler once with the dev_id cookie, so
+vpif_channel_isr() reads *(int *)dev_id from memory that
+free_vpif_objs() has already freed.  Every driver unbind takes this
+path; with KASAN it reports a slab-use-after-free:
 
-Before v6=2E13-rc1, the superpage level used was the smallest common
-denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
-reports SLLPS =3D 0, superpages were not used when the integrated graphics
-was enabled=2E In this case, the BIOS exposes two DMAR units; it only
-exposes one DMAR unit when integrated graphics is disabled=2E
+  BUG: KASAN: slab-use-after-free in vpif_channel_isr [vpif_display]
+  Read of size 4 at addr ffff8880090206b8 by task rmmod/86
+  Call Trace:
+    vpif_channel_isr [vpif_display]
+    free_irq
+    release_nodes
+    devres_release_all
+    device_unbind_cleanup
+    device_release_driver_internal
+    driver_detach
+    bus_remove_driver
+  Freed by task 86:
+    kfree
+    vpif_remove [vpif_display]
 
-Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-changed this by determining the supported superpage level independently
-for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
-mappings even though the graphics DMAR unit does not support them,
-resulting in the faults described above=2E
+Fix this by allocating the channel objects with
+devm_kzalloc_obj() in initialize_vpif() instead of kzalloc_obj(),
+so they are released from the same devres list as the IRQ, and by
+dropping free_vpif_objs() and the vpif_free label.  Device-managed
+resources are released in reverse order of registration, so
+free_irq() -- including its DEBUG_SHIRQ synthetic callback -- now
+runs before the channel objects are freed.  The success path is
+unchanged.
 
-Various non-graphics devices can trigger these when intel_iommu=3Don,
-including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
-
-The issue is more easily triggered with commit 9b8b84879d4a ("block:
-Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
-max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
-ed
-for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
- problem
-on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-connected to the Intel AHCI controller due to DMAR faults=2E
-
-The issue can also be reproduced with the following commands:
-echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-                                                # v6=2E17-rc1
-echo 64 > /proc/sys/vm/nr_hugepages
-fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
-baio \
-    --runtime=3D30 --time_based
-
-Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-superpages early during boot with a PCI class fixup when a Haswell
-integrated graphics device is present (using INTEL_HSW_IDS from
-include/drm/intel/pciids=2Eh )=2E
-
-The issue appears to be limited to Haswell client processors: earlier
-Intel Core generations do not support superpages in their IOMMUs, while
-both DMAR units support superpages starting with Broadwell=2E
-
-Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
-i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
-
-Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
-vasilicon=2Edev
-Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Reported-by: Aigeus <info@aigeus=2Enet>
-Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
-inux=2Eintel=2Ecom
-Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
-Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
-o=2Ede
-Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
-Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
-Link: https://askubuntu=2Ecom/q/1565093
-Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
-Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
-Link: https://bugs=2Edebian=2Eorg/1112627
-Link: https://github=2Ecom/omacom/omarchy/issues/12550
-Assisted-by: LLM
-Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
-Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
-Cc: stable@vger=2Ekernel=2Eorg
+Fixes: 9c63e01e2b67 ("[media] media: davinci: vpif_display: Convert to devm_* api")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Changes in v4:
-- Resending because my email client broke the lines incorrectly
-Changes in v3:
-- Minor update of the loop to only call risky_device when there is a match
-  to avoid warnings for devices where the quirk does not apply
-  (identified by Sashiko AI review)
-Changes in v2:
-- Fixed a logical error in the description identified by Sashiko AI review
-- Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-  DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-  include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
+Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on a debug kernel
+config with CONFIG_KASAN, CONFIG_DEBUG_SHIRQ=y, CONFIG_PROVE_LOCKING,
+CONFIG_DEBUG_OBJECTS_TIMERS and CONFIG_DEBUG_OBJECTS_WORK enabled.
+vpif.ko and vpif_display.ko were built unmodified out of tree against
+that tree; a stub module registers a vpif_display platform device with
+platform_data (subdev_count=0) and an IRQ resource so that probe
+succeeds, and another stub module plus a reserved memory page
+(memmap=4K$0x10000000) provides the vpif.ko register window.  The
+free_irq() DEBUG_SHIRQ synthetic callback is synchronous in the rmmod
+thread.  Before the patch, rmmod hit the KASAN slab-use-after-free
+below in 3 out of 3 runs.  With the patched module and an identical
+test setup, probe and rmmod complete and no KASAN or other warning
+appears in 1 out of 1 runs.
+scripts/checkpatch.pl --strict reports no errors or warnings for this
+patch, and the patched module builds and loads.
+
+A reproducer is available privately on request.
+
+[    6.677860] BUG: KASAN: slab-use-after-free in vpif_channel_isr+0x1e/0x330 [vpif_display]
+[    6.677866] Read of size 4 at addr ffff8880090206b8 by task rmmod/86
+	...
+[    6.677877] Call Trace:
+[    6.677916]  vpif_channel_isr+0x1e/0x330 [vpif_display]
+[    6.677920]  free_irq+0x350/0x4c0
+[    6.677926]  release_nodes+0x5a/0x90
+[    6.677930]  devres_release_all+0xec/0x140
+[    6.677942]  device_unbind_cleanup+0x4d/0x120
+[    6.677945]  device_release_driver_internal+0x25a/0x2f0
+[    6.677949]  driver_detach+0x80/0xf0
+[    6.677953]  bus_remove_driver+0xa8/0x110
+[    6.677956]  __do_sys_delete_module+0x25e/0x3b0
+	...
+[    6.678075] Freed by task 86:
+[    6.678084]  kfree+0x324/0x510
+[    6.678086]  vpif_remove+0x45/0x60 [vpif_display]
 ---
- drivers/iommu/intel/iommu=2Ec | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ .../media/platform/ti/davinci/vpif_display.c  | 34 ++++---------------
+ 1 file changed, 7 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
-index 5a2e705a2f2e=2E=2E4121656cb269 100644
---- a/drivers/iommu/intel/iommu=2Ec
-+++ b/drivers/iommu/intel/iommu=2Ec
-@@ -23,6 +23,7 @@
- #include <linux/syscore_ops=2Eh>
- #include <linux/tboot=2Eh>
- #include <uapi/linux/iommufd=2Eh>
-+#include <drm/intel/pciids=2Eh>
-
- #include "iommu=2Eh"
- #include "=2E=2E/dma-iommu=2Eh"
-@@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
-0, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
-
-+#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
-+static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-+	INTEL_HSW_IDS(INTEL_DEV_ID)
-+};
-+
-+static void quirk_iommu_no_superpage(struct pci_dev *dev)
-+{
+diff --git a/drivers/media/platform/ti/davinci/vpif_display.c b/drivers/media/platform/ti/davinci/vpif_display.c
+index 8bea1de6ccc8..22b4ad8a4370 100644
+--- a/drivers/media/platform/ti/davinci/vpif_display.c
++++ b/drivers/media/platform/ti/davinci/vpif_display.c
+@@ -1081,37 +1081,20 @@ static const struct v4l2_file_operations vpif_fops = {
+ };
+ 
+ /*Configure the channels, buffer sizei, request irq */
+-static int initialize_vpif(void)
++static int initialize_vpif(struct device *dev)
+ {
+-	int free_channel_objects_index;
+-	int err, i, j;
 +	int i;
-+	/*
-+	 * Haswell requires superpages to be disabled when integrated
-+	 * graphics is enabled
-+	 */
-+	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-+		    && (intel_iommu_superpage !=3D 0); i++) {
-+		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-+			if (risky_device(dev))
-+				return;
-+
-+			pci_info(dev, "Disabling IOMMU superpages\n");
-+			intel_iommu_superpage =3D 0;
-+			break;
-+		}
-+	}
-+}
-+
-+DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-+	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
-+
- #define GGC 0x52
- #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
- #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
---=20
-2=2E47=2E3
+ 
+ 	/* Allocate memory for six channel objects */
+ 	for (i = 0; i < VPIF_DISPLAY_MAX_DEVICES; i++) {
+ 		vpif_obj.dev[i] =
+-		    kzalloc_obj(struct channel_obj);
++			devm_kzalloc_obj(dev, struct channel_obj);
+ 		/* If memory allocation fails, return error */
+-		if (!vpif_obj.dev[i]) {
+-			free_channel_objects_index = i;
+-			err = -ENOMEM;
+-			goto vpif_init_free_channel_objects;
+-		}
++		if (!vpif_obj.dev[i])
++			return -ENOMEM;
+ 	}
+ 
+ 	return 0;
+-
+-vpif_init_free_channel_objects:
+-	for (j = 0; j < free_channel_objects_index; j++)
+-		kfree(vpif_obj.dev[j]);
+-	return err;
+-}
+-
+-static void free_vpif_objs(void)
+-{
+-	int i;
+-
+-	for (i = 0; i < VPIF_DISPLAY_MAX_DEVICES; i++)
+-		kfree(vpif_obj.dev[i]);
+ }
+ 
+ static int vpif_probe_complete(void)
+@@ -1228,7 +1211,7 @@ static int vpif_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	vpif_dev = &pdev->dev;
+-	err = initialize_vpif();
++	err = initialize_vpif(vpif_dev);
+ 
+ 	if (err) {
+ 		v4l2_err(vpif_dev->driver, "Error initializing vpif\n");
+@@ -1238,7 +1221,7 @@ static int vpif_probe(struct platform_device *pdev)
+ 	err = v4l2_device_register(vpif_dev, &vpif_obj.v4l2_dev);
+ 	if (err) {
+ 		v4l2_err(vpif_dev->driver, "Error registering v4l2 device\n");
+-		goto vpif_free;
++		return err;
+ 	}
+ 
+ 	do {
+@@ -1298,8 +1281,6 @@ probe_subdev_out:
+ 	kfree(vpif_obj.sd);
+ vpif_unregister:
+ 	v4l2_device_unregister(&vpif_obj.v4l2_dev);
+-vpif_free:
+-	free_vpif_objs();
+ 
+ 	return err;
+ }
+@@ -1322,7 +1303,6 @@ static void vpif_remove(struct platform_device *device)
+ 		/* Unregister video device */
+ 		video_unregister_device(&ch->video_dev);
+ 	}
+-	free_vpif_objs();
+ }
+ 
+ #ifdef CONFIG_PM_SLEEP
+-- 
+2.43.0
 
