@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914552;
-	b=UBgqsNjzJoBRXcAXbhoH58GnMQCT8WVWPw+/b6cMZbLNp5VocgGNwJFmIoNvLU5ZeZ75
-	 ENm4L4K0PPnJmT+SCImv4GGZ6d/sih+egG0MV0I6iHEUG8eISWhRqgxFrXM8nWY8G8esG
-	 8Z87ZgDceNv0GW31nVoBdTA9ob6rqeKO+HaEilREELV4rmnQJSovIt2tvfakHUCCkrug8
-	 nky4uvAbLDqNi2Mvfmj0zmB/K7GKKlX3ogc5K00dBAFqgLXeTuMFehEma5RKBYADz0hWC
-	 AeBkdRxLBC4KSTcAv+6c4w83gYQR+1nzF+C/c6a4NhZ6n4zvsXH6zG620jvKmVkSfMA==
+	t=1796914549;
+	b=XMwpBLazLjJFh4vXBce0lYq4NIENg5w7jC4oC5OAtgX5Q0/4GsurRkHMn28STb3Z/QIy
+	 XkXk5iqbAJBQC7af9kU2ayUZ8KOgDlSJOWd8sZ2WtZ4iufrNN+ukB+PnyNlql48pt7VSG
+	 cJ41+MIRnzPMZu9nZZX8+8mVMKK/jEImjyPJOAQkM6JlNgyfNS+99PV0EmJOD8oeVpVy4
+	 kexLLMyRIACKhudfqNeVMDZiBtpDIIFQOT/xuZK2aYLpKtNUgBsXFKelz9n6nNZWPlZ3F
+	 XOweh8RwbwQVvS4M5ycduxKLTkNcTnU+RlRiaAFsPoACZanOsGaLyDdGMpWlmFyQ+Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=vrCxVtD0eXcqkligAUaV1EDZ9WYq6w8TXxWc/QFbwqg=;
-	b=ZUDYsW27SCG4EGD+MiJKFYtnZG/Dwk+uLMK8TQRE3DtiewOL1m4gijFBBlB1pz2Jk/n+
-	 NV2+y6TcA6GCNKB9WiC6BuxfK6FAO9d2WD62N8nZ0Q4tb/u/eWTIlZ0QWYD7SCt7aTKMo
-	 8yK4PNrbG3dTZR6Xr8TgBIGmAWuNqZT7QMuYWXzhL5qL0XmUiUpmqxdfIBFAd89bAkTbc
-	 4a8PBmvASAxbwSYFFlbYpRET1wz+flYRBth2WcLUyISVmVng+3cF91xArtQRynN+tXC7y
-	 T1ky7mlknN7z3g4c+0SR8CQUzVbyrsqR0Cjyw9jK5q//8AZ6KhNhVLEIRT+mXM4Ydqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914549;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VTD0zZk0JF/6ARXCQPZ2mGJ6Kx7P7WjERPTCe04gYZ0=;
+	b=Sb4QpK0MhWnplqDZOQBaAwIUts6qN0rh4rN97Rn8eULdU7+OprfB6evPBidYgBlFf7AT
+	 YETKgxs1lVwz8fiUUqs9B7NVdC26LE5RyvMzvcDlfzAls3X8lB+FoiJmsX6o/AO62mOF8
+	 nvuI3s39y5mCF+9DWNPwqgmbQYMaWUOfadx/g932ZhEPXWpzd/bbiAwKMJf4lCW9idPjy
+	 uviDXYYEbiXH5AE3WTccUQkcHqU+X7mkbf+IxA0IOaiHIn8ymfj7sk7RZmVDGFWCzoz7L
+	 r19obt9xmnZ1nKhawbT+ATAEUQv5+0oaG9M6c1D1EeE6qV5/u8c0nBXOVPzemoU4n+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=0Kic+x0C;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMFM9uyD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4BB606A335
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:55:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F4BB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D66606A331;
+	Thu, 10 Dec 2026 14:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=0Kic+x0C
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b0082525edso6936691fa.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:55:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796914551; x=1797519351; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vrCxVtD0eXcqkligAUaV1EDZ9WYq6w8TXxWc/QFbwqg=;
-        b=0Kic+x0CcutFjeKKfvLVkDQfS1AHMwdbIWQpzNuYje0g+IlJRD7jBwLxKxi/LH+hQa
-         LRqqwlX6eIpMxqBC7BTKXdrPzvqszZLw1X10g0R63QhpcNig9HlBnrelaCBShp5cuOuA
-         dKO4X9ihedplebRhEfwTGijdYJiW8nAFIr/rhUQXjFeRditkoX3RlwoZsxy403ALbYVs
-         YxxfyUs6H4ZsmhKlrUeGhfmLY4XGptc/feoDuK3rwE6IeFH3TjgvSV5WZQWgEullYvkW
-         QX2W9w87V03nJyLekXE7fbSAv6bYNWtJ2sNIBqberhh5tvUQjL8nO6TD3TECEM650ofm
-         0ztQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914551; x=1797519351;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vrCxVtD0eXcqkligAUaV1EDZ9WYq6w8TXxWc/QFbwqg=;
-        b=jtH6sAXrnOO0lJHI3BZYUI6fDk6z8H/ASQgb3PXT67YA9TU3qwEuYfD55CF/8gDtLm
-         AJnW4DRg5Ms5WLV+7f3i9bBxqQSkWJvr4DiChtp9WshcOLbFi+mpiuFQPFEjoYRkkv+J
-         qfMAqOH+qkIMvfJCYWDV8e3qrkYZ5eLAsuZ7z91bsDP4OdwBgYbTzi02LVl6kxSp9aHx
-         cs/VUDlb/p/OMTZH4cFIwbGORd0NeYSCB6arOHHMU2ka4iJ6rQaO9w+7Dn9LXKO14ssh
-         IMfkNz8OjvMMgIKeq4cU6agMaj0OIWNNCFl4WDSI9CsJZoYM7kDWq23PJpNfcm9yujS8
-         vIWA==
-X-Forwarded-Encrypted: i=1; AL+hErEJMxtaDbD1jrouqSWyF3n3ddn/ogRK9WxVAW2dI5Ij4AmOfuQxJihth2c4WMsL0JBbiE0suGjYy4Ekhhk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQRKYJHC1FxhPNi9/ccEvKbGPyeD1zr7tMRXJNe1lTnIgqRGSg
-	/K0dZhpaX7hMgoq+xE+WJ//b5x1C/59GjL1gAEk4RW4VmwNyFe7wbo+4BuVeZm3t6yj3C52Wl4d
-	P2nhlWzQ=
-X-Gm-Gg: AZFdTZeQHx1MvHwAH7C5P7VBhyikdzhIDXkpdotnWdfPN3AzdG19txETbY7fsvNLwf0
-	PFOb+dYXaKOnKCRJi6zWksIK6397juBY9gwfhnx+tK3RSMOWWp5QEVcrn+sXKUiamFo3IiNrtWS
-	s8M8LaY3RyAhPXNzc3hEIRp95Cr0PSeacz1q+c6bFlesMc3yRN/wykQLUoFHZonFT89rzW81pJj
-	ODjZ6A56mtVL/jvsyymTUVgP8XFSratbSH428FZnDpFZKhYi8yD+WuhXnujn+CD8faouruH5txo
-	bGG7ou0Nx+x1ZkpRuFNXZQUS1KKMcPxyHBB1+NcB32+jrqj5KCmSniguc9srThs4oKDWvu8dCTb
-	/asKVdXpjtNGmJ0XkOrJ7itgYT2fh6hH5VAHZXcmuLmKmq6D2SGS8dO+ne2WxqNI3YkX+/O72H8
-	RYgZXJrzC/FE2fv5+hFjv5P/bm7noUWnaIwXnceG+VoInfNrk0MQGm0gwwAPPqfNGfbJ96Mg/I6
-	KoZ9z0OJburYu8Mmv5tJvs80y4vIh2+FaNJ9vOSZvjEJzQGhYiVq0hYgrCl8BOy5eatjeK8Yz7t
-	b6IRbR2IuAw7edsdHulnRyGHpTJm/TAJDHSCHALYI8ua1aBHfKe7YoZtiB6IFcxAM+4iWmHD
-X-Received: by 2002:a05:600c:c093:b0:4bb:a5e1:8288 with SMTP id 5b1f17b1804b1-4bc0ed27e28mr91594105e9.6.1796914539190;
-        Thu, 10 Dec 2026 06:55:39 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4e5613sm90010555e9.15.2026.12.10.06.55.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:55:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMFM9uyD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6AC1F00A12;
+	Thu, 10 Dec 2026 14:55:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914549;
+	bh=VTD0zZk0JF/6ARXCQPZ2mGJ6Kx7P7WjERPTCe04gYZ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JMFM9uyDb++RTk1tHt8cyOORG4q6qqPlsA2bNoF7JJnzP7Ey+C4GwzRcr7VIsmT0+
+	 b1jZryHAAueWdZku1X3EAwpDv7O6Nvt4Gi6wjkogYnR0di0On7dld8pXOKincZ4o6V
+	 Z0PRsKyeVcAKL5B5f4WVIMF9jkvf2/SUkmWM7TdCln8jywQSJXkqMWOej+6pqsO8bR
+	 0LRaIE3+zp1jJMqaaCWJLZ192nsBneZBcSEyKd6pYphPu3MLJJQnA1JZd/X1wkfOqx
+	 Z5orV1GIRLuBI7HfyvjKR7XllwWsplrdfigqxgV8vJQmx/q9G/5fbeVdG259D/Z4jS
+	 fxk0KKMIi3HKw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jerome Neanne <jneanne@baylibre.com>,
+	Mal Nadar <m.nirmaladevi@ltts.com>,
+	Esteban Blanc <eblanc@baylibre.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 4/9] regulator: tps6594-regulator: Use dedicated handler for external regulator IRQs
+Date: Thu, 10 Dec 2026 14:54:19 +0000
+Message-ID: <20261210145513.2606807-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210145513.2606807-1-lee@kernel.org>
+References: <20261210145513.2606807-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,27 +62,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 15:55:37 +0100
-Message-Id: <DNH51IMQLSGN.2ZB4YGBTUTCQN@linbit.com>
-Subject: Re: [PATCH v1] drbd: fix use-after-frees of disk_conf and rs_plan_s
- in chg-disk-opts
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>
-To: "Binbin Deng" <18983559317@163.com>, <philipp.reisner@linbit.com>,
- <lars.ellenberg@linbit.com>, <christoph.boehmwalder@linbit.com>,
- <axboe@kernel.dk>
-Cc: <drbd-dev@lists.linux.dev>, <linux-block@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20260922150104.156635-1-18983559317@163.com>
-In-Reply-To: <20260922150104.156635-1-18983559317@163.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply, but looks good.
+External regulator and VMON interrupts are registered with a pointer to
+struct tps6594_ext_regulator_irq_data, which has no rdev member, yet
+they reuse tps6594_regulator_irq_handler().  That handler casts the
+pointer to struct tps6594_regulator_irq_data and reads irq_data->rdev
+out of bounds before passing it to regulator_notifier_call_chain().
 
-Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
+Add a dedicated tps6594_ext_regulator_irq_handler() that operates on
+struct tps6594_ext_regulator_irq_data and logs the trap without calling
+regulator_notifier_call_chain().
 
-Thanks,
-Christoph
+Fixes: f17ccc5deb4d ("regulator: tps6594-regulator: Add driver for TI TPS6594 regulators")
+Closes: https://sashiko.dev/#/bug/linux-e6806c5e-76ed-41e2-924e-7110aa9f7d58
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/regulator/tps6594-regulator.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/regulator/tps6594-regulator.c b/drivers/regulator/tps6594-regulator.c
+index fb61a63c77b1..1dc20aedeb64 100644
+--- a/drivers/regulator/tps6594-regulator.c
++++ b/drivers/regulator/tps6594-regulator.c
+@@ -510,6 +510,23 @@ static irqreturn_t tps6594_regulator_irq_handler(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++static irqreturn_t tps6594_ext_regulator_irq_handler(int irq, void *data)
++{
++	struct tps6594_ext_regulator_irq_data *irq_data = data;
++
++	if (irq_data->type->event_name[0] == '\0') {
++		/* This is the timeout interrupt no specific regulator */
++		dev_err(irq_data->dev,
++			"System was put in shutdown due to timeout during an active or standby transition.\n");
++		return IRQ_HANDLED;
++	}
++
++	dev_err(irq_data->dev, "Error IRQ trap %s for %s\n",
++		irq_data->type->event_name, irq_data->type->regulator_name);
++
++	return IRQ_HANDLED;
++}
++
+ static int tps6594_request_reg_irqs(struct platform_device *pdev,
+ 				    struct regulator_dev *rdev,
+ 				    struct tps6594_regulator_irq_data *irq_data,
+@@ -828,7 +845,7 @@ static int tps6594_regulator_probe(struct platform_device *pdev)
+ 		irq_ext_reg_data[i].type = irq_type;
+ 
+ 		error = devm_request_threaded_irq(tps->dev, irq, NULL,
+-						  tps6594_regulator_irq_handler,
++						  tps6594_ext_regulator_irq_handler,
+ 						  IRQF_ONESHOT,
+ 						  irq_type->irq_name,
+ 						  &irq_ext_reg_data[i]);
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
