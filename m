@@ -1,69 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874465;
-	b=vP2JQ3makyizoWAe29/WxUZAB9xT56mt6xEjM0n++P8lR+KGc+6UvV20Lo2zDot2wgIO
-	 cP9WLAesAfzQwAtZQVS+lR8BMMdekrYOi8q7i+c86BH2L95kEdnoS+tcoim43/ke7881u
-	 4+5rWQa58ug2SHWQEgCt4VeT4sIg4tGHxF0N+qdL6rvHE7ScT4Pt2/zHd/xl9H5715LPq
-	 tffsScGlq/sUg8Td3pmftrWg1eECVJBQwGl7eABFL+Jwkec4VYc6nUOCzk6Fn8NDgnqup
-	 4p3+M8rGBe4cNeqdeltLGh17kFLxvnuoBxKOGhzmGZaAw68rjs6t2QM+1sLbd/uDnSA==
+	t=1796874475;
+	b=pgwtm2BDu5dfsjwd7J1UgIFe26Da5zGmJKiDHoinIQziQ7nQmQ0P2tYJ+yQaG8UVi6Ed
+	 DxD0azRW9+WMEg3DxoIrypOSzuR1FY7UAUe8tRcUvu8TftuRFLb0X8i/NTW3Qtf2DznPn
+	 YnZgwQD0eDLuDKKU3DMahMbKlhDeCHuLYFplAMPFgs62b+u6IwHkgwFMkWZG7uH/b2PPu
+	 1bNYl8BXOccd4xyupmAiZa4LNvU5/iVZi2Gwc+6NYt/iXzvCphgkg+eI5zllO25PytEE+
+	 l+cjqFr6cKHuDH3GJDsrjG9JqcEW7ud2UFx1sIDCdO2z+4mg1V1zmkY3r0JAsOtCH4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874465;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=s7Hf4NkOos6L8KZotbzb2qlCh00Tvibipi27YjyKPMY=;
-	b=ZMyL/uYpCpbKSmNSHPya6hWfiMc3L7N4vRZHM3PSgpEl/fOB2eNJrggwtmh6aDvxQWC2
-	 kGNYtcrQeGKSpu7VWRJ55Iba3azpzx9jbEnDpf3+0RRTgHtpLN3y+56cnve1uhHvb8apS
-	 ZxQzAmCI87HxZNPnUx1ls9duw9h963NBdnKw8zhQ3Q+YsZey2GdWeN59J7Afs1gPkQqj1
-	 WhGWQ29DW80+ubHLLlBdt+/sDZA4tv8Y60TfJSIYjVYcgE/K48zjqd2Hp6DBq/JcSvJ77
-	 q9ubUklDp3jIeGBJzBo/BWJd4uyBg1aJz0JVTKFA+hCV1X9IBxawAXysnSN6H/O+LeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874475;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jSIGTlJXbo4C9/Wg5BSlcnmreAuShjPGTHGX/u5Aofw=;
+	b=KbzSGHf0VWLhPYQdkzxKiarkEFqeCdjTemMBUq/r0kmIa271CjdHlxn6qTuL7ERRgRNn
+	 6XPpmG4+OHXC9XJtmYFxWh4oU1fo4+UzwxhYcZpNztGdJ41x9sDZmO9xmHMxNmGPkdG07
+	 3iyaGBa13f7/opoCqqktytk9RymL0mJqQITL4S6ZfUfOS6p7pB65np5e1ySbBqrqr+8AV
+	 H3+/4y3UzQFZhZ2ymMDtvAsfv+d1Kjjo9TeAVt1qNC9z4PYTiVmOsmGCdCYUMQPY3QD3P
+	 KvO+vX7nyzNrbMoSgRMYPK1FxuwaRpB/Z2Y/bMa+mXlptjYrPTEOGxUuuhtRsBZKTlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LeQwdDz5;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mu7VbqIP;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADC1606A32F;
-	Thu, 10 Dec 2026 03:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADC1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07EF3606A330
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07EF3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LeQwdDz5
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=s7Hf4NkOos6L8KZotbzb2qlCh00Tvibipi27YjyKPMY=;
-	b=LeQwdDz5FC7reOl3E5A+VCrAvCrm6r6kS7YbtcZvRikfjbgL23DDKhueaEb/7PED16xVJQNls
-	+eI/NdgPShHGmhae07DmIPsb6VBndEr476tnU034sRfYbzhEtF3rEIGpkh9IgJ5+K0/8fgFz5GA
-	ZVSRCMSHXopwyUyE8NX8ogw=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXC3p6Bz1K96w;
-	Thu, 10 Dec 2026 11:46:03 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id F36964057C;
-	Thu, 10 Dec 2026 11:47:31 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:31 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <bp@alien8.de>, <tan.shaopeng@fujitsu.com>,
-	<jic23@kernel.org>, <zengheng4@huawei.com>, <gshan@redhat.com>,
-	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 0/8] fs/resctrl: Fix some resctl bugs related to mpam
-Date: Thu, 10 Dec 2026 11:47:30 +0800
-Message-ID: <20261210034738.4151622-1-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mu7VbqIP
+Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f1900fdf04so457875ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:47:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796874473; x=1797479273; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jSIGTlJXbo4C9/Wg5BSlcnmreAuShjPGTHGX/u5Aofw=;
+        b=Mu7VbqIPZsSeCP5tEtrSuZxo/PtytgQzBK8xLVojpVikvX+JJuk6RTnPR7hQu4VmRR
+         nCusvy/RyhDDdvJKIoBkjQjiC8T1a4BjtY4USbit9ahNnQlHC10P1PP4+OD//RsLck3O
+         q0MFJG7rvHJOQY+gKnc8zorpfvOCUs4oOZZD+YognJsdaWaaJZwvE5cNmONP5WBv+zJZ
+         Q9QZw3sPC5KsiplFB4/XxhraDR7Rj8NJJlXMWWPaIDmAcc7TNFGJR94eamh7aZ4f+fel
+         jB4EGDA3n0tsMHNplLiWgD8kcwnlQcO+O1oHDaqdwtxxiSU1iTT329JPmcfkjBmTcnTL
+         Clag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796874473; x=1797479273;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jSIGTlJXbo4C9/Wg5BSlcnmreAuShjPGTHGX/u5Aofw=;
+        b=WZ+yaV8ksib7RTdl3hU/dbJfwwZX6Le+F2rVBqTB3HYAx0OfqI0Z+ZYFBHYW3teKQh
+         Wx7Qwp0ipahZ0uRWSGhxP0P1oETyHpWD7pJ5ZFLbmPhoiFyLGu/fLdv3oxWGYIyODjkc
+         qmMjOeMtd14/uJHpLD3h6VtRVdqvszL/7ytghE5n2OgjL1FalDSUcl0KcvgIdbWIS1MZ
+         V9JAT5oPrBJE45zTbwnl0IXxijq8YFHOaHKomh0Pk7BF0WN7n6eMCXQRF5uZtAKjakJB
+         hvVgoqYvouOat7r+AwkOCftunwxJU0S4thZdJqo8H/wb8FDBTkTp0SJdHiylChS5g45m
+         dDrw==
+X-Forwarded-Encrypted: i=1; AL+hErGIhq6IJ4jmSaD9M8KxVUwhV9dog9nbDFGVpUnifcNibR6h162g3ygU5cugShWEPfmzRfX/hpq9EYd6TUQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbsycajWqt2MpbWDvoRy1BPhcNn7+s7qO9eF/ubhtd7TjJDigU
+	l2nAEMbJKq1Ag728DLgoTPiu/GOuf2RS6viSdB+JVDTZaHVbQgAhjJHL
+X-Gm-Gg: AZFdTZe7O38SboI+9t03KxFtONAfPi0Flnkn3qJHD7209ZlTMLnav3UAGKAfFRe/aKs
+	v9Re1HCQoAm9Fjp1ZaEtlIMZK3jHHun0+OEhCb4y4ANuQBIHB0zRWCqtfcovLsuqV6i0ZSdYeLI
+	jI6O9ddAIKm3bYDitzeMBbbBAiAOsDTW0F6jgcLNPeP4Dj291LBWH3I5HxQmTOhlNbWpPmvv1CV
+	SAioTp6b/v1/SMGqZMa/u0d67krSHmmKcqm+KnV35XB+aMn91M7UNLgBt9p5xl7lqtkQ6pqn4yD
+	ylsgEAk7au+5r/b0N+gua/zxRnxpZBJyVuueuSnaYHQNUmCJY+GTeMAqk/W2FoGn1G0Oz7mMUyb
+	6J/WOFinGTcuX4OudsLfomJf/9n5Q08bcWuQX9d6VMLP7RsLPmmpdiOar94Dxei+74w/IKNirUS
+	tfPwhjIBVKDomKp8wXeBTg9i1K10r0xn7BmYML3v8cUrxX9wp2Z6fNqbUiLWQHJnwJXMtADzqmT
+	Gaq4sbTRd85THDuyFYz9TtPdMxSq0tcNX0iRxi/He3j7pCVISKTqVWlbrr/MDpd3FmCJu9XqKuQ
+	UPQ4Cr3peO/NfBepmWsLxy5Vyx5pNyi0fBuMQjE6d8hare94b8BhNsnD
+X-Received: by 2002:a17:903:1207:b0:2ef:d7ed:80dc with SMTP id d9443c01a7336-2f42c55da9fmr50915555ad.49.1796874473256;
+        Wed, 09 Dec 2026 19:47:53 -0800 (PST)
+Received: from lima-ubuntu.hz.ali.com ([47.246.98.222])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3fdf46sm28868575ad.69.2026.12.09.19.47.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 19:47:52 -0800 (PST)
+From: Qing Wang <wangqing7171@gmail.com>
+To: peterz@infradead.org
+Cc: acme@kernel.org,
+	adrian.hunter@intel.com,
+	alexander.shishkin@linux.intel.com,
+	irogers@google.com,
+	james.clark@linaro.org,
+	jolsa@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	mark.rutland@arm.com,
+	mingo@redhat.com,
+	namhyung@kernel.org,
+	wangqing7171@gmail.com
+Subject: Re: [PATCH] perf/core: Preserve parent lost counts in inherited group reads
+Date: Thu, 10 Dec 2026 11:47:44 +0800
+Message-Id: <20261210034744.3515340-1-wangqing7171@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209110404.GD2668564@noisy.programming.kicks-ass.net>
+References: <20261209110404.GD2668564@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,108 +108,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
-Fix resctrl RMID allocation to report a retryable -EBUSY only when
-the target CLOSID actually has RMIDs in limbo.
+On Wed, 09 Dec 2026 at 19:04, Peter Zijlstra <peterz@infradead.org> wrote:
+> Oh, nice one.
+> 
+> But, given how __perf_output_begin() only ever increments the parent
+> lost_samples count, all the child lost_samples count should be 0.
 
-Split the domain-offline path out so it releases busy RMIDs without
-allocating a monitor context it never uses.
+I agree with you, __perf_output_begin() only write parent event and child
+should be 0.
 
-Also unmount resctrl with the CDP state it was mounted with to fix
-another bug with mpam cdp.
+> Which is probably how you found this in the first place, righT? A 0
+> value where you expected a !0 value (is this worth a selftest?)
+> 
+> But since they are zero, can't we simply write it like a sum? that gets
+> us easier code.
+> 
+> ---
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index b9053434ad0a..d9a57eb974be 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -6179,14 +6179,14 @@ static int __perf_read_group_add(struct perf_event *leader,
+>  	if (read_format & PERF_FORMAT_ID)
+>  		values[n++] = primary_event_id(leader);
+>  	if (read_format & PERF_FORMAT_LOST)
+> -		values[n++] = atomic64_read(&leader->lost_samples);
+> +		values[n++] += atomic64_read(&leader->lost_samples);
+>  
+>  	for_each_sibling_event(sub, leader) {
+>  		values[n++] += perf_event_count(sub, false);
+>  		if (read_format & PERF_FORMAT_ID)
+>  			values[n++] = primary_event_id(sub);
+>  		if (read_format & PERF_FORMAT_LOST)
+> -			values[n++] = atomic64_read(&sub->lost_samples);
+> +			values[n++] += atomic64_read(&sub->lost_samples);
+>  	}
 
-And do not allow monitor group move when the RMID index changes.
+This easier code is better.
 
-These fixes are split out of the v10 Narrow-PARTID series below.
-        https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+Selftest result(with your "sum" idea), by ARM64 qemu(task-clock event):
 
-Changes in v9:
-- Add "fs/resctrl: Serialize mount and unmount", so the unmount's drain
-  cannot cancel a worker a new mount has queued (Reinette).
-- Stop the limbo handler for the whole unmount: drain it at the end of
-  the unmount and do not queue it again until the next mount (Reinette).
-- Decide RMID rebuild from the CDP state the mount asks for, before it
-  is applied, so a mount that fails after enabling CDP is not missed
-  (Reinette).
-- Skip the rebuild without a monitor domain or the occupancy event, and
-  drop the leftover v7 comment (sashiko).
-- Drop "fs/resctrl: Set up the RMIDs after the CLOSIDs when mounting";
-  the rebuild no longer runs from setup_rmid_lru_list().
-- Rebuild the dirty RMIDs from cqm_resume_limbo_handler(), before it
-  restarts the handler, so a mount that fails earlier leaves the request
-  for the next one.
-- Describe the cost of checking every RMID (Reinette).
-- Reword the subject and changelog of "Separate from arming the limbo
-  handler" (Reinette).
-- v8: https://lore.kernel.org/all/20261208120853.4042454-1-ruanjinjie@huawei.com/#t
+Version     before-fork forked  child-exit
+Base        495         0       495
+Patch `+=`  496         496     496
+Patch `if`  491         491     491
 
-Changes in v8:
-- Allocate the RMID LRU list after the CLOSIDs are set up (Reinette).
-- Record the CDP state when the RMID LRU list is first built, and keep
-  it as a bool (Reinette).
-- Mark the RMIDs dirty without arming the limbo handler (Reinette).
-- Walk the free list instead of all RMID index (Reinette).
-- Cancel any limbo worker the unmount left queued on every domain (Reinette).
-- Drop unnecessary cc stable for mpam CDP related bugfix (Reinette).
-- Adjust the patch order to make cc stable patch first (Reinette).
-- Update the commit message and comment (Reinette).
-- v7: https://lore.kernel.org/all/20261126095038.2276975-1-ruanjinjie@huawei.com/
-
-Changes in v7:
-- State that the stale assignments have no visible effect for clear
-  the CDP state after the cleanup (Ben).
-- Remove unnecessary line break (Ben).
-- Recreate the dirty RMIDs when the CDP state changes (Ben, Reinette).
-- Add reviewed-bys.
-- v6: https://lore.kernel.org/all/20261119094858.813874-1-ruanjinjie@huawei.com/
-
-Changes in v6:
-- Drop the moveable_mon_group interface to be discussed widely.
-- Updated variable and function name, commit message, comments (Reinette).
-- Remove cdp hook and instead check whether all resource CDPs are
-  enabled and add a comment (Reinette, Ben).
-- Add reviewed-by.
-- v5 RESEND: https://lore.kernel.org/all/20261110133938.3768632-1-ruanjinjie@huawei.com/
-
-Changes in v5:
-- Update and split the patch as Reinette and Ben suggested.
-- Adjust the commit message.
-- Add Reviewed-by.
-- Link to v4:
-  - https://lore.kernel.org/all/20261105070934.2258613-1-ruanjinjie@huawei.com/
-  - https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
-
-Changes in v4:
-- Fix the unmount resctrl bug as Reinette suggested.
-- Adjust the commit message.
-- Add Reviewed-bys.
-- Link to v3:
-  - https://lore.kernel.org/all/20261031063634.1678345-1-ruanjinjie@huawei.com/
-  - https://lore.kernel.org/all/20261031094616.1691026-1-ruanjinjie@huawei.com/
-
-Jinjie Ruan (7):
-  fs/resctrl: Report a temporary RMID shortage per CLOSID
-  fs/resctrl: Do not allocate a monitor context when releasing limbo
-    RMIDs
-  fs/resctrl: Clear the CDP state after the cleanup
-  fs/resctrl: Serialize mount and unmount
-  fs/resctrl: Stop the limbo handler while resctrl is unmounted
-  fs/resctrl: Separate marking an RMID busy from arming the limbo
-    handler
-  fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
-
-Peter Newman (1):
-  fs/resctrl: Disallow monitor group move when the RMID index changes
-
- Documentation/filesystems/resctrl.rst |   8 +-
- fs/resctrl/internal.h                 |   8 +-
- fs/resctrl/monitor.c                  | 267 ++++++++++++++++++++++----
- fs/resctrl/rdtgroup.c                 |  47 ++++-
- 4 files changed, 282 insertions(+), 48 deletions(-)
-
--- 
-2.34.1
-
+--
+Best regards,
+Qing
