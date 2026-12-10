@@ -1,102 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881906;
-	b=xtdk12+Hq4AzpoQe7as8yQsKy6TADQFdBeB9FCvpPhtGbmv3rDTV7v5YcegVcV0Z0XY2
-	 KxX4dqWXffRV8XWoWieYaOFSNs+n8fPjol5VEldqqliMo1VxEhpSxTtcYWVl+0QclKdAM
-	 I8Sqcz2L1vESZ7/QJVKO2oIqTMC4/Q6eE2F3w00NnVQqWpjbFnv0pO5G9/r9eH6nOPrgh
-	 fgrKsv4R7UxJOBVoeurAb7ccqNWydL2zBNUEUe/ul77FDLrB2vcSMqM1rK22m9zhlIr6F
-	 gcwicm2HBdKb1loIL1JGPJV6dflFzhqa+s1/QUEULtjwAU+2V05/iw+O5kTEvuJsGyg==
+	t=1796881913;
+	b=E1cgmPyoupxIaKy98fNKv2pgORBDEbnXqI2ixbzvQzasAP5aLAQWZXz/nJouUimXS2J5
+	 xf7vXbchc2p5BIITyx+GxggH0vbn/ewURpPgLZKlyI9bZMvnWSt/ZCBWXIw6n5MyAq+Lg
+	 EiiXBTeL2LYS6fP3whEIhDZyw/m4sC505rwDfdyPdFbhuEEtcGd4X05DNwsQlE2qoFKDE
+	 Yt3fPFuz9J62TWNvOVCQ5fMdI5XLr00FK2mRBu4n2TGvJbdEV2rJnKe1z6UPMWs5/qSnG
+	 NYQgponzDCD7SzWAMP8Vz9fUMUkqndQ7BccBv1FR2yyxjrOCJvQxbIMWHpOodasHyuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881906;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-	b=Qmm8LtNByYS4JLhUChZhrlBik/xIK8xnQOw5mF5P7VUTpO9rlfDxqJHo5oGfEj3XEKOG
-	 AEhbZ3o52aaQ4s5E4x16uzcXBErCIhyvHgOfnZrXbX07olsGG4tXWR8C8zokXRzv/TW7O
-	 bujZQ99F7ywn92rQVf+j8099TWRTpm7IOThgRLKMBYorwmUPnmoqYh6VwBHikaxvJJA0k
-	 nsI6U5Ld4q+XKC4ZFp9EcsgjBUL7GzTkAm2dTQ+e7haMSO2E2CZ+dUiUGxZoOUWj7oIKA
-	 SLkYLGWioKpu05JCbwmMwC8m+Eh1ElZYEgEMR5+6HUEi6OqBmElGYGSOVAmrRx1V3Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881913;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=4oAY4gAycg6ZGLx4u5x+AD24emDLRX6qNgFrkXGWYyM=;
+	b=YvBvYIRV6hCe04w6lHrGjaNwKq0DIKTPB/AJaLc+AfzJ+ZZikMSak/V1UD907Khp0Au3
+	 NnRGliy5kx2oaqQNuexUuoHSyqMmK+gvhr9DPjcTBHwZfOwPIXr+ItvGfXidu3kb3+0vK
+	 lhFTDzXDHgpJ6k6kVsS5bPXjK5ZSumIHwhNRqyvXxdkKEk7jXq46kFSISQ21sRYqHyv0b
+	 VLlcuLKLnTJdCGpelPFZyhajOYNL6DpWZyna0Iummu+j1qQGXaEg/RZrwAxu8ku0e9hOP
+	 geTx51rcjthy9NqMZPNfpVGh/D4HDY/ELx3vmXpSz1aSrEU4fxjnDAQK1oDkZIJjvVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DUjDrtl6;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JzeysrH3;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B953F606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B953F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54935606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:51:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54935606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DUjDrtl6
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so802021b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:51:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796881905; x=1797486705; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-        b=DUjDrtl6Kzu1DzEez+8GZ2ddInsl0J5QRJ+F0i4qvbfvxyN06AZBwVO6KHMjuJCQy1
-         GFl4E7qvatdiLu7ovbc0t6R3TUCDqIB4v+s9V8psnUc4NTmXvY4pbJdew/6aXKvAooC1
-         qJE4AHvDGoZ3Cagv9e+dLnQ8h6WVZKjG6uF44TEOomLzaqnON9bP9KIBFXryKf6DvWnu
-         4vvTnIffNN0XWH5JBEDTTfFKqo+r1eoLzZ9NQri+QG2yFsCTL9SGgPSgWiJw14vEiNys
-         uGJ6DVTcWo4la5ClYRT6JOX7d04jb+rWxqjZ8CnAtUfdibJGg+TyCaLcsFc5HlTlnIm1
-         TReg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881905; x=1797486705;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-        b=L3XTD2jlXb+/S8MEnHtLdXwunoqVFwk/Kl2i9fn+62YmbX0zvmrANUV9G7cLZIUz1T
-         nKYFqPIy03ysOIFoN+x6kge+Eg81jdHdoIfGQwEThsmjbIzf2W8pUrMKdfz3/F1vkBH1
-         ugwQCZBswc4936eMMvj0r2hZIvirpbMQ18nSxFGSPETRLSjelBKPi2/K/EsjT77E8BJS
-         t2x/eIto9hPG/AAu2+cSftI4zsqoK1wof2l8YssSWRRN4mCACfsUbyOVDGWjTdJdv+sr
-         /sMHEwNACF8mNen8ds/wyhnAuhoOHcO5zoYnOTHUyBS1OvzkYP5deEw9JdCZ65vpIfyO
-         MlEA==
-X-Forwarded-Encrypted: i=1; AL+hErHyJqQr9VyEPrhp2hFlQp48am74l32kMrrM74YrFtogI50uDiTMwme/QyOpvZdSdAaFXmcJnTC+KJsLVAc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzBc2wcuEcTzobKxp3vf7OPOfwvfPIYpgl4ukXJmJw081UKt0e
-	neLt4nWQtOO1ZV6onHvN0ll7/hZ0J3Yp6yjEdJmmofVWqrxOEhSZ9RAC9xqbKFr8uQs=
-X-Gm-Gg: AZFdTZcehvw6OiwdMjHDlhSkZi5cps5qLMDsAMLM+q5RY+fsTv9+eyH6L3KGfYqCC8T
-	XXXxhfYYm4mLkj6BPgAyCc7DCUL31yfWVoHU0D80l9lDj/P2ecADMS+QF9BK1VK+QanL6Rrnjag
-	b7vfzuOgZh3lTj80FEccOdjwFM3+OXPIPNBl6TSA5v+4QkTbn7qzkL2qZCNWQqTGJ57rcJjuiCv
-	pu7Fuc9Ycp36q/lDRO0ZIPqElAFo5KK1acktB6j3euQsXf9BR6uX71gruDOvqaHZLmUaVxxoSLk
-	UgVn3IlhbB+aLcHYH2AV+MsXFFpgn3xsAfzhhG8gIs604jJtV9jxMwp+TugxfW7RoXO3E365ej9
-	7d6ZKMvzsMV/24favlGAoj39YiBpQ+d6EjN37fcFHcmOADsogzTdir9hGHMJiD/4P+xUaEsVMoY
-	hhPZ8OIyH8Hs3IHx9awDYhEqd3jGKMMEitKT44rPnNKPtVwHyiqt9PB34kA2THZsgkw3MxYsgFH
-	gE3dK1Wm2K8pAS3XxRefgFxomM/MBL7Rqugzae8a7oIwerkAyYXeE9EAlun4/QD12gJJVTfzQvv
-	/Uh/IjeIWCw5VaCMGNIW4L48WghhHXYQob8YO2TzJ1NUsNdjYrB+MCw6YkijmJyGuCs=
-X-Received: by 2002:a05:6a00:1741:b0:8e1:d974:cd9c with SMTP id d2e1a72fcca58-8e4fc477376mr4900334b3a.44.1796881905010;
-        Wed, 09 Dec 2026 21:51:45 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm2724772b3a.5.2026.12.09.21.51.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 21:51:42 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: atish.patra@linux.dev,
-	anup@brainfault.org,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	thecharlesjenkins@gmail.com,
-	linux-riscv@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH] drivers/perf: riscv: Fix crash after PMU driver unbind/rebind
-Date: Thu, 10 Dec 2026 13:50:41 +0800
-Message-Id: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JzeysrH3
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LEkW53494915;
+	Thu, 10 Dec 2026 05:51:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=4oAY4gAycg6ZGLx4u5x+AD24emDLRX6qNgFrkXGWY
+	yM=; b=JzeysrH3pvkGoiYhOQStkZLsKddnVFQL10AyqL/VFYPA1ZXcebxY+bxpy
+	4LQ7OhmT851QpV9qy/G3iWCxBLx0835+80LjKfeCt/EBgTYnOhllRGHp3LpIxSxt
+	pe7Zp3JqlAortLSpz14pnyBklGrAPQwyW4FDjTnTRcNCrZWjckv78Mq+GQLMmVkg
+	B2LI97aq7DmMIeo8eS53AH/RG4hw35lclrIgoiZU/GQxchK/l34LrkBR7DKhLp6n
+	fTmiVVq84c79nAD9yIOcH5vRG1or+BHuTR3wJR3HtWGy551aAss9F3/4v3uIsuFn
+	qAVtxAJoeRKHAwVwcQjAjAsBEDVfQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qm759-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 05:51:32 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA22QDr3523612;
+	Thu, 10 Dec 2026 05:51:31 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxurm1e-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 05:51:31 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA5pU8n30868202
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 05:51:30 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 720D758055;
+	Thu, 10 Dec 2026 05:51:30 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7987358067;
+	Thu, 10 Dec 2026 05:51:26 +0000 (GMT)
+Received: from sapthagiri.in.ibm.com (unknown [9.87.157.173])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 05:51:26 +0000 (GMT)
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/7] powerpc/numa: Enable coregroup support for shared LPARs
+Date: Thu, 10 Dec 2026 11:20:39 +0530
+Message-ID: <20261210055039.876844-9-srikar@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,33 +96,125 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: IM24OZGKvbx4VjDJm4uQ93ejwv7gq2Zr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfXzhgMq++FGlEQ
+ 7D5c9YdaGvDnz5AVmjL7AOMU1Ezdnkf77uXQEb7EOyImM037pWuy4g+GgUFDjCMpGFJupC8/Raj
+ 7d3pzWK56+6K24hB9l0HOAuGj0jfE8an1dhK79h4l4aVmZGp3oLZFC+RlnVJMyNVohQxejrD0JB
+ AmQl1eULYngu3g4ZG/+ynlntRYPDwTnzaYr9YAbMFbwESL9i8b4rrWafbv7EWIMIQJwwTjz6SgW
+ 92CalhZO9jro8CLSOB+cwnMU+7xNQt28c4VnrK+0XIWe1an+2VR0YxKPD7AWwaohLe51TwZTCcg
+ Ih4dSxmNfsdRN7gHSZuZjLPReo8OpRtvQ7Y7n6yRw5kwV9mXykualco/56j0j9t5bWDpr+bf/UT
+ h1naactQCHu59pPuPVApLThtSy8ieF7GustjDPB2sYhWv4PnoWZtELE+QcLqSnh6lt6Vbx/VDqY
+ KMGFxElUpB8Dx5sCw8w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX7s/2i8+nJUOX
+ wfU9o4jP4G8Et2vyI5WyeuNbWnzj/BkejjjDnrZ3l3r+F/u5SyG24Q++quzKTI/zquRf+iToznN
+ PFGh8DWORiDzS9sAsxQGdh6bAc8Jluk=
+X-Proofpoint-GUID: qEraWLa-gD9qK_GaHSjr3hfSvPTtncNC
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1a3de4 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=ifyiEVUEZtj5hR_i-WMA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100021
 
-After unbinding the riscv-pmu-sbi driver and attempting to bind it again
-through sysfs, a subsequent perf_event_open() dereferences NULL in
-pmu_sbi_ctr_get_width().
+Coregroup topology is currently disabled for shared LPARs even when
+coregroup information is available through the associativity hierarchy.
 
-The built-in driver initializes a single PMU at boot and has no remove
-callback. Unbinding therefore leaves the original PMU registered.
-Rebinding fails with -EEXIST, and the probe failure path frees and clears
-the global pmu_ctr_list still used by the original PMU.
+The associativity hierarchy differs between shared and dedicated LPARs.
+For dedicated LPARs, a coregroup level is present when the hierarchy
+extends beyond primary_domain_index + 1. For shared LPARs, the hierarchy
+has one fewer level and coregroup information is available when it
+extends beyond primary_domain_index.
 
-CPU PMU drivers generally do not need manual binding or unbinding. Set
-suppress_bind_attrs to disable these sysfs interfaces.
+The processor sharing mode is not known when NUMA properties are
+initially parsed. It is determined later in pSeries_setup_arch().
+CPU associativity therefore initially uses the dedicated-LPAR
+interpretation. Once shared processor mode is known, reprocess CPU
+associativity to detect the coregroup level using the shared-LPAR
+hierarchy.
 
-Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- drivers/perf/riscv_pmu_sbi.c | 1 +
- 1 file changed, 1 insertion(+)
+The series also separates coregroup discovery from NUMA enablement.
+CPU associativity is processed even with numa=disabled, while NUMA node,
+memory and PCI processing remain disabled.
 
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1587,6 +1587,7 @@
- 	.probe		= pmu_sbi_device_probe,
- 	.driver		= {
- 		.name	= RISCV_PMU_SBI_PDEV_NAME,
-+		.suppress_bind_attrs = true,
- 	},
- };
- 
+Patches 1-3 prepare the coregroup detection code by removing redundant
+coregroup detection, consolidating the VPHN associativity lookup, and
+factoring out the coregroup-level check.
+
+Patches 4-6 allow coregroup discovery with NUMA disabled and restructure
+CPU associativity processing so that it can be reused after processor
+sharing mode is known.
+
+Patch 7 accounts for the shared-LPAR associativity hierarchy and
+reprocesses CPU associativity after shared processor mode has been
+identified.
+
+Tested on:
+  - Dedicated LPAR
+  - Shared LPAR
+  - numa=disabled
+  - CPU hotplug
+  - Memory hotplug
+
+On a shared LPAR, /proc/schedstat did not contain an MC domain before
+the series:
+
+  domain0 SMT 00000000,00000000,00000055 ...
+  domain1 PKG 000000ff,000000ff,000000ff ...
+  domain2 NUMA ffffffff,ffffffff,ffffffff ...
+
+After the series, an MC domain is present between SMT and PKG:
+
+  domain0 SMT 00000000,00000000,00000055 ...
+  domain1 MC 00000000,00000000,000000ff ...
+  domain2 PKG 000000ff,000000ff,000000ff ...
+  domain3 NUMA ffffffff,ffffffff,ffffffff ...
+
+Changes in v2:
+
+Thanks to Shrikanth Hegde for reviewing v1 and providing feedback.
+Patch 2: Added back error messages on failure.
+Patch 3: Add inline keyword to has_coregroup_level()
+Patch 4: Remove check for numa_enabled
+Patch 5: Rename variable 'cpu' to 'cpu_node' for clarity
+Patch 6: Capitalize 'CPUs' in comment for consistency
+Patch 7: Updated changelog to provide ibm,associativity and
+ibm,associativity-reference-points
+Patch 1,3-6: Add Reviewed-by tags from Shrikanth Hegde
+[ Shrikanth: I have dropped your reviewed-by for patch 2, since there were
+some changes since last version. Feel free to add back ]
+
+
+Apart from Shrikanth's review comment.
+Patch 2: Reduced scope of local variables.
+Patch 4: Dont initialize numa distance for !numa_enabled.
+Patch 6-7: Add __init annotation for memory optimization.
+Patch 7: Correct check for nr_cpu_ids.
+Patch 7: Move declaration of tmp to function scope.
+
+Srikar Dronamraju (7):
+  powerpc/numa: Remove redundant coregroup enablement
+  powerpc/numa: Consolidate VPHN associativity lookup
+  powerpc/numa: Factor out coregroup availability check
+  powerpc/numa: Allow coregroup detection when NUMA is disabled
+  powerpc/numa: Consolidate associativity lookup in parse_numa_properties
+  powerpc/numa: Extract CPU associativity processing into separate function
+  powerpc/numa: Enable coregroup support for shared LPARs
+
+ arch/powerpc/include/asm/topology.h    |   2 +
+ arch/powerpc/kernel/smp.c              |   4 -
+ arch/powerpc/mm/numa.c                 | 226 ++++++++++++-------------
+ arch/powerpc/platforms/pseries/setup.c |   6 +
+ 4 files changed, 114 insertions(+), 124 deletions(-)
+
+-- 
+2.52.0
+
