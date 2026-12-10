@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919990;
-	b=XYxLsZbzWhay6JBbi+y0UhCdbO8rNw3+cEJ1xwRJ6kStISE9vR9jdPFtbUUfVzCeJHlL
-	 HYfcySgPkRONHppfJVOmYlrcbTq+HHsUCnqA4KvwdwTLdVGexnQdWaK8hdECAkVMZ2lGk
-	 en5TQmb8O3zY3P7PfI289LMnnwJKowEA51yDoCPJgg4Zi7KB4hMblnkA4NlQj3prx9QqP
-	 zDGaSGWGj67rBWQ5Aks10A9eodp/jU23C3p2g2e4a7nldrZkYg3AZ9hJij4+qJtWCWEZp
-	 C4bY+21nP8/mbab3588qsFTuYJJT8QWfXUPJx04lcNZgGxj3/7c3Wx3Fzo/mXukyTcA==
+	t=1796919996;
+	b=EmFCLm6VbhMi0OIt//imdwfBwBh1bEvvZ8jaBdFyh5XuSTQfrwAvME1iiO+vcN0I3QH8
+	 M/fI9PYOJJWrj+rP6h7ByOajuskfq2tV7DbCcpmXehig3VBSfNzjJUYq1re0tWWk/e1fB
+	 Ogm7ai5Uu6SQx+77DqX9mC3jTlNNnNlbGFQMeoiYdiAZ9vYRZBVoldKkO11vwmlGOwdyH
+	 +yD0Lcn+X7FcqInAKJiO8IV9y7vX9dtc4t+m0HlcZbfhzr8WPVzoGnjYO9268IBYZKUAh
+	 yFpB6lzS1CkG9LguedDdneyb9S1q7yc2VUjQnverHQ1YH73PmhdmzzyqrI0tgmFWV4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=psoG7bsx6wpkqdpDHxmXnhYkVbWqlkCyXNn5mB1Rsp8=;
-	b=TUzveL0lG7CQTkXxIwZsegNH/dwY2BVcN1NLeif6UrDztKpWf+9Yy4DxXYIAdXKDS3k7
-	 miL7V3ikm0vgHZ0jl1EYnrdrbOqB5VWHSWmKju5uMo/ZmHytlqGzlxAHE8/vapLHX2wSB
-	 zTzKEiM7YZtOOnH3ZvvjafWSJJt5nLBkAKoHFMuWJzKOdU3ox/SNq+nIpySpv8rPqH2bi
-	 jjY43F6iUm5yxx1tjOhnWWu3ft850ldWTzLGyFotxnzU5yUcFXjoGV/bbcvRN7vPsoo/I
-	 pGQW2DfPgHKoiqyyNVLQ2F1hTEQKNRs6cfill5l1+jmT4iGrESaQJoahF+tgWDzZmwA==
+	bh=/t6sAyhXV+Vqw5vC1GWv+bWZLMMBHZOuQkI2oHK1Vto=;
+	b=zp1DvQBav32lhg53B9/9heFvs9hrP7LxGEmOXe2Xu/hbt/3oMIWsf8u/Ym9lUUgufo9S
+	 UbmwCj3RsmE1yRSCuz2P0hc5RoRbXYsF3YnpyJDB/M0P2yrpsk73G56wk1Jk/DPN2Srxk
+	 7vyzz5ZwRo5/5omDIYeLr96u2Betzb+ycEpEcrwh6Ty8xedVF85gofBJjEVRYvzyMi82m
+	 R6PYaVDzuxE9GiKgUU3SKbXo9x27vjGJHTFw/AhqRzwve2saUFm5JfiS723GeJDrFeNWM
+	 3wk0dfgu9tSTvI+Zj8hJAEHNobeak/Fzj/Zst/P0ry4sEWGVhnigjBw15Qgti8oSW6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=csbWRrVA;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LO+xwlk3;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857CE60A5BE9
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857CE60A5BE9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70720606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70720606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=csbWRrVA
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1473251f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LO+xwlk3
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491846221ffso2187958f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919988; x=1797524788; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919994; x=1797524794; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=psoG7bsx6wpkqdpDHxmXnhYkVbWqlkCyXNn5mB1Rsp8=;
-        b=csbWRrVAPp2MsS3nvGZ0RWtCp4fhB4AQRieVAK7UsBWFxDIbQKTa3ku05Qka9GSzlW
-         0GJQHp+L3/K3LS/CCJ2g7nDz69mrqwsbJ9/5r9mU3x959gYHNBRRh6zOuHoq2Cv/ZaJ6
-         Crwrhs58dt54cc4jyAmXBYGJ5ddN/e4kVwrRBNk0JWi1V8HpL0MnMI5hgQMxbzxGxXya
-         udrmFD88nrqwUz19iO7uSxAXqk860EUiCrybLgLLSL+feNkRn8WNlOUoY86rI/VL0VDO
-         +bpNAtW5xi/JdFsWPj8OjxtQMyRy1MDMZ+/mrTpuWIJaNuv6UgErgW8lD09K+akl1RKq
-         nIYQ==
+        bh=/t6sAyhXV+Vqw5vC1GWv+bWZLMMBHZOuQkI2oHK1Vto=;
+        b=LO+xwlk3ppsziSkYn3aTTMnnGRUpW/vnGGE7ICMyJ5CbDXd0YSKztFQdTBUzogvrta
+         P5bwgCvRX6ojD7eHFh3dab2ZyiBdDiIz/I+/VHTwnNBcgoMUVRa2gMEv8ld4z4uPzBzI
+         XdG6vEXxjHO+57g82SEp5gWl+3Xq5THaiokjzzkUQsnKDtxiiyQekkleJwNRwMEUF52/
+         IqJFCAuwLM2e0qXeXxY87DPu7b3azd+pq223ovoVpnXmbI7ylRv4kNv9TfyHSj/VjAQO
+         y8oayqSKoJtUjYQuF1G1z9352KckDTIe4dSSxqU4yxRJLzGlaZXhcaCLcUEcMynB9HKS
+         XNVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919988; x=1797524788;
+        d=1e100.net; s=20260707; t=1796919994; x=1797524794;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=psoG7bsx6wpkqdpDHxmXnhYkVbWqlkCyXNn5mB1Rsp8=;
-        b=HO1o74Z/PZY1xAAESluLx7HjUwdW2spmHvtKwUVuw3cOIKacP7mLzJ6v016bpT/0Im
-         Gm5XxwtZq9LWMi2TWhu+ClYgeuPvkMHKSs3t19PcBuujvtDobshOD8i9hU7ZrX3POBik
-         5HOe+IXJZja+kGK8zBT/UxwgqBCiE/pp5TtnuSI8eh2fDY1xGKqRlE9Fddw4Nfqo6op6
-         LY+EBcSYa8x7fMoUbbYvE+evyvsWwhar90ghTk0GhtOqYiH/zxnWaFxSs15mUjd4aFWm
-         PWAMqtbNyBqwHwDgW/sIxXTKA7V966OaI+3nAj5cnH5s2GZyB6sczlpHO7oVuCddUDkG
-         AaUA==
-X-Forwarded-Encrypted: i=1; AL+hErEYpu7krHWKtHRi+5RYuJbu67Bnw7W2sgOfDOAlg/rdEnOOJVmFVMFIHZs2JEeXtkDczof9Amfr8RJrnMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE+F0kUEXLgRAxE6+WA7IgGgSqQJndd3k4f3pNypeW2tpIjNls
-	EI4ehGqUrLAlXpOuuM/Dpb48WuJGI7+wXIbntXUy6aTxJplzwKHaJIQz7QllsL3HIvU=
-X-Gm-Gg: AZFdTZdsurY2c8uq6ZWskJpWvP68UWV4JgHLQyB0G3U+Jgc4K2UT1kHG3Hjpxba/ld5
-	2bz3NjECpGL1Bk/O3JChK318JGGemEU1Z7UvonCxQpIGAZF/qTki4Z2ICu8I9CDzsFcv6K72P/K
-	m61g7wuHZ3vQ01j321wvCsNnRLwEpmv0g6hJgP/bPVvnBTolTApLxbeOAH25Xs182+t3EHYzJ4A
-	46x17KebVwHG8MzV/bsIahjQcTT5ieZ0BgKRPzjx+TAFhUgLpqrbJoe3Izz3xQVQOiISBmzRKmx
-	XmrB4nTtN5VX05lCaYzjApqmexFLztE67JntqN4uG/6UObAqbOm/bx6qs3BU0dA6T2dgLEAop0z
-	eddU3+IxMeujBZxABDcXfIZN2bON3NOU+RDMVtzAIx8Nu7oYHhgNd7OM4xABFS3Mf6nZ2j7JMP/
-	KeD/ASoTBgvClYqPBMJOV6MFI6L7dm0/B4PYELDxNx+86DlOK5rBjWe9PGmdBN6R2PjZUEpdh+e
-	/qxAYPj+4PBM+/Ja8LyIzsQtK3LiSOdODJREPoYBjd8RQhVRz6E7f0ANmfQBGOAjoJZeZwTo4Ns
-	4HbMa2n59HFWBeadDnRPGDcCjSKSCE50
-X-Received: by 2002:a05:6000:38a:b0:48d:ff0d:cfa5 with SMTP id ffacd0b85a97d-4e049317223mr11961488f8f.47.1796919987996;
-        Thu, 10 Dec 2026 08:26:27 -0800 (PST)
+        bh=/t6sAyhXV+Vqw5vC1GWv+bWZLMMBHZOuQkI2oHK1Vto=;
+        b=Sby2VvItyW70ZRM3WZo/JVsMnPNgukOZX7kgwQmc8lqHctBtVzFDs5CcAsuPtsIXLt
+         vPbFwbZjEtjSanWkvRUerWn5fzB1rCZEoF8xbnvk8skLJRnPDp67mmD46DW2EfTtL2vS
+         wgUPX600r4d4phOOk014DaM75EmBz2JzHHbLNeCYU+qdlZwkbsxknMPUuJOjskPFB09j
+         wlYV32JRnisx0XWrLkkXDJqL3GI3OW/xGJY/P6QyjhC3dLsxq6mIfikzoVzdSk8e3rdq
+         PYrEG3fbJujw2zTfHxJgrymQuxMx0vL05gY3ncnfd0o6X3Y7rrRHenMmDleDLGbgTB6j
+         TY9g==
+X-Forwarded-Encrypted: i=1; AL+hErH0UeIQSCzdYAuwU8T/JwvdIgB4xZ87CjAaTvo1r62WBV0epO05wI3c4NnrCTbT5qi3wjkvmfkRcVWoqK8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGl+pwa5uvMPzvW57cjRzfdVIr4NDIoZLivhf7kjTZfnbvneC7u
+	Hg/HxxPZ/Srg9DRvyxaUsamrQTdzu70+agjs7knIr+Q407VWe76iO3+pjfLDJ89mhD0=
+X-Gm-Gg: AZFdTZcubLaLA1G8qFb9bFvzRBUoou4clrB/vFPJMC+UxMb8UsZ38g/qUybpkQWTDM2
+	Ys3KLRHk9tJr6KH/Kk2e0O05Z7hwL6RKgaH3rAMOrR0J2cz9PJq0huod74XNauThFSCVY18y58a
+	BGxmysKuZcpPEED1/23PNZTVYzble2nb0Y8N9Rvt+VS+rpJMTqglvJb41d9E68gSbfrzdeS5I1A
+	cAKTBnjzXPk8EM1fe1ixcfOeZhBCaXs/UeUCu/1SJwIIK/7gQQojsCVtkK/GiCdcE63YNikxR7K
+	XOaHEF2O39Q+0ieC1izQ5DTxkwcIp2JsuGjbf5pWmU9Kw7mOYmMLkMXbs7MW7gdpNwrt4hddaQ4
+	alUb4BEnK1nEjgqJ/JXHnwEV3VZ+wlE+OUKn3BT3emKgkimZm4z/bWH39e92hWPC4p/ETFvefcF
+	bY6UMuLiUzM6imU5dNR8+xmGZ7wEVPhM4fPWIUc1A7A8mzoNnAkLTSObj7STRUlWZwTbpwIgFH+
+	auUYUFhDKWCkm9ZJv2DV893QxLrMLtBqTia4baQ69kNwlrCtmB9OTFxuIJ4f0OdYMWgkLPBc8m9
+	5RjcssFib2Qer4R22+ZG4Fqr9ZAa7N0+FwBi/Ml52DCwTATl1WqTVQ==
+X-Received: by 2002:a05:6000:200f:b0:493:f3f2:2241 with SMTP id ffacd0b85a97d-4e04b781dcfmr11042413f8f.23.1796919990107;
+        Thu, 10 Dec 2026 08:26:30 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:27 -0800 (PST)
+        Thu, 10 Dec 2026 08:26:29 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:49 +0000
-Subject: [PATCH v2 29/35] perf cs-etm: Invalidate OpenCSD's cache on MMAPs
+Date: Thu, 10 Dec 2026 16:25:51 +0000
+Subject: [PATCH v2 31/35] perf test cs-etm: Add a Java JIT source-line test
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-29-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-31-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -106,111 +106,194 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-OpenCSD caches instruction bytes, but with a JIT runtime a new jitdump
-mmap can replace code at a cached address without changing the context,
-so subsequent decoding can use stale instructions.
+Record a deterministic Java workload using the JVMTI agent and check
+that the decoded source lines match the expected sequence.
 
-Invalidate the decoder's caches on MMAPs when virtual timestamps
-are enabled. Without virtual timestamps there's no proper ordering so
-this wouldn't increase accuracy. This is unlikely to cause any
-significant increase in overhead because MMAPs should be relatively rare
-and OpenCSD invalidates the cache on context switches anyway.
-
-Use the cache invalidation operation that was added in OpenCSD 1.9.0.
+Alternate fresh class loaders and request garbage collection to
+encourage address re-use so that we can test if trace timestamps match
+up to jitdump events.
 
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.c |  9 +++++++
- tools/perf/util/cs-etm-decoder/cs-etm-decoder.h |  1 +
- tools/perf/util/cs-etm.c                        | 36 +++++++++++++++++++++++--
- 3 files changed, 44 insertions(+), 2 deletions(-)
+ tools/perf/Makefile.perf                          |  4 +-
+ tools/perf/tests/shell/coresight/java-jit.sh      | 65 ++++++++++++++++++
+ tools/perf/tests/shell/coresight/lib/PerfJit.java | 82 +++++++++++++++++++++++
+ 3 files changed, 150 insertions(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-index f7d61f85c853..752fb11e7253 100644
---- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-+++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.c
-@@ -74,6 +74,15 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
- 	return 0;
- }
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index 74228d1d81ca..344a7574d405 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -1015,7 +1015,9 @@ install-tests: all install-gtk
+ 		$(INSTALL) tests/shell/base_report/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
+ 		$(INSTALL) -m 644 tests/shell/base_report/*.txt '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/base_report'; \
+ 		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight' ; \
+-		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'
++		$(INSTALL) tests/shell/coresight/*.sh '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight'; \
++		$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight/lib'; \
++		$(INSTALL) tests/shell/coresight/lib/*.java -m 644 '$(DESTDIR_SQ)$(perfexec_instdir_SQ)/tests/shell/coresight/lib'
  
-+int cs_etm_decoder__invalidate_cache(struct cs_etm_decoder *decoder)
-+{
-+	if (ocsd_dt_set_mem_acc_cacheing(decoder->dcd_tree,
-+					 OCSD_MEM_ACC_CACHE_INVALIDATE, 0, 0))
-+		return -1;
+ install-bin: install-tools install-tests
+ 
+diff --git a/tools/perf/tests/shell/coresight/java-jit.sh b/tools/perf/tests/shell/coresight/java-jit.sh
+new file mode 100755
+index 000000000000..4c47a5e9eca7
+--- /dev/null
++++ b/tools/perf/tests/shell/coresight/java-jit.sh
+@@ -0,0 +1,65 @@
++#!/bin/bash
++# CoreSight Java JIT source lines and code address reuse
++# SPDX-License-Identifier: GPL-2.0
 +
-+	return 0;
++set -e
++set -o pipefail
++
++script_dir=$(dirname "$0")
++
++# perf inject needs libdw to add source lines to the JIT ELF files.
++perf check feature -q dwarf || exit 2
++perf list pmu | grep cs_etm > /dev/null || exit 2
++
++# Require TRBE so that the trace always has virtual timestamps.
++if ! ls /sys/bus/coresight/devices/trbe* > /dev/null 2>&1; then
++	echo "No TRBE sinks, skipping"
++	exit 2
++fi
++command -v java > /dev/null || exit 2
++command -v javac > /dev/null || exit 2
++command -v timeout > /dev/null || exit 2
++for lib in "${LIBJVMTI:-}" \
++	"$(dirname "$(readlink -f "$(type -P perf)")")/libperf-jvmti.so" \
++	"${PREFIX:-/usr}/lib64/libperf-jvmti.so" "${PREFIX:-/usr}/lib/libperf-jvmti.so"; do
++	if [ -f "$lib" ]; then
++		LIBJVMTI=$(readlink -f "$lib")
++		break
++	fi
++done
++[ -f "${LIBJVMTI:-}" ] || { echo "SKIP: missing libperf-jvmti.so"; exit 2; }
++
++tmpdir=$(mktemp -d /tmp/__perf_test.coresight_java_jit.XXXXX)
++trap '[ "$?" -eq 0 ] && rm -rf "$tmpdir" || echo "Java JIT test files retained in $tmpdir"' EXIT
++trap 'exit 1' TERM INT
++
++javac -g --release 11 -d "$tmpdir" "$script_dir/lib/PerfJit.java"
++mkfifo "$tmpdir/ctl" "$tmpdir/ack"
++export JITDUMPDIR="$tmpdir" JITDUMP_USE_ARCH_TIMESTAMP=1
++
++# A small code cache and class unloading encourage address reuse.
++perf record -o "$tmpdir/data" -e cs_etm//u -D -1 \
++	--control "fifo:$tmpdir/ctl,$tmpdir/ack" -- \
++	java -Xbatch -XX:-TieredCompilation -XX:CompileThreshold=100 \
++	-XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints \
++	'-XX:CompileCommand=compileonly,PerfJit$*::run' \
++	-XX:ReservedCodeCacheSize=4m -XX:+UseSerialGC \
++	-agentpath:"$LIBJVMTI" -cp "$tmpdir" PerfJit "$tmpdir/ctl" "$tmpdir/ack"
++
++perf inject --jit -b \
++	-i "$tmpdir/data" -o "$tmpdir/injected.data"
++
++perf script \
++	-i "$tmpdir/injected.data" --itrace=i1i -F ip,srcline \
++	--symbols 'PerfJit$First.run(),PerfJit$Second.run()' > "$tmpdir/script"
++
++# The workload runs eight pairs of First.run() and Second.run().
++awk '/\/\/ TRACE$/ { lines = lines "PerfJit.java:" NR "\n" }
++     END { for (i = 0; i < 8; i++) printf "%s", lines }' \
++	"$script_dir/lib/PerfJit.java" > "$tmpdir/expected"
++
++# Ignore entry/return lines and retain the order of the marked Java lines.
++sed -n 's/^.*PerfJit\.java:/PerfJit.java:/p' "$tmpdir/script" | uniq > "$tmpdir/lines"
++grep -Fxf "$tmpdir/expected" "$tmpdir/lines" > "$tmpdir/actual" || true
++diff -u "$tmpdir/expected" "$tmpdir/actual"
++echo "Java JIT source lines match the expected sequence"
+diff --git a/tools/perf/tests/shell/coresight/lib/PerfJit.java b/tools/perf/tests/shell/coresight/lib/PerfJit.java
+new file mode 100644
+index 000000000000..30b22e952bd4
+--- /dev/null
++++ b/tools/perf/tests/shell/coresight/lib/PerfJit.java
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: GPL-2.0
++import java.io.FileInputStream;
++import java.io.FileWriter;
++import java.io.InputStream;
++import java.util.Arrays;
++
++public class PerfJit {
++    public static class First implements Runnable {
++        public static volatile int value;
++        public void run() {
++            value += 1; // TRACE
++            value += 2; // TRACE
++            value += 3; // TRACE
++            value += 0; // Give the last checked line a DWARF end address.
++        }
++    }
++
++    public static class Second implements Runnable {
++        public static volatile int value;
++        public void run() {
++            value += 4; // TRACE
++            value += 5; // TRACE
++            value += 6; // TRACE
++            value += 0; // Give the last checked line a DWARF end address.
++        }
++    }
++
++    static FileWriter control;
++    static FileInputStream ack;
++
++    static void command(String command) throws Exception {
++        if (control != null) {
++            control.write(command + "\n");
++            control.flush();
++            // perf writes sizeof("ack\n"), including the trailing NUL.
++            byte[] reply = new byte[5];
++            if (ack.readNBytes(reply, 0, reply.length) != reply.length ||
++                !Arrays.equals(reply, new byte[] {'a', 'c', 'k', '\n', 0}))
++                throw new Exception("Missing perf control ack");
++        }
++    }
++
++    static void phase(String name, int repeats) throws Exception {
++        byte[] code;
++        try (InputStream in = PerfJit.class.getResourceAsStream("PerfJit$" + name + ".class")) {
++            code = in.readAllBytes();
++        }
++        // A fresh loader allows this class and its compiled code to be reclaimed.
++        Class<?> block = new ClassLoader(null) {
++            Class<?> load() { return defineClass(null, code, 0, code.length); }
++        }.load();
++        Runnable work = (Runnable) block.getConstructor().newInstance();
++        for (int i = 0; i < 20000; i++)
++            work.run();
++        command("enable");
++        for (int i = 0; i < repeats; i++)
++            work.run();
++        command("disable");
++    }
++
++    public static void main(String[] args) throws Exception {
++        if (args.length >= 2) {
++            control = new FileWriter(args[0]);
++            ack = new FileInputStream(args[1]);
++        }
++        int rounds = args.length >= 3 ? Integer.parseInt(args[2]) : 8;
++        int repeats = args.length >= 4 ? Integer.parseInt(args[3]) : 1;
++        // Warm up the FIFO path before enabling trace for the first method.
++        command("disable");
++        for (int i = 0; i < rounds * 2; i++) {
++            phase(i % 2 == 0 ? "First" : "Second", repeats);
++            for (int gc = 0; gc < 3; gc++) {
++                System.gc();
++                Thread.sleep(20);
++            }
++        }
++        if (control != null) {
++            control.close();
++            ack.close();
++        }
++    }
 +}
-+
- static int cs_etm_decoder__reset(struct cs_etm_decoder *decoder)
- {
- 	ocsd_datapath_resp_t dp_ret;
-diff --git a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
-index 663e3bbb2e2c..f058bd9b5ef7 100644
---- a/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
-+++ b/tools/perf/util/cs-etm-decoder/cs-etm-decoder.h
-@@ -103,6 +103,7 @@ int cs_etm_decoder__add_mem_access_cb(struct cs_etm_decoder *decoder,
- 				      u64 start, u64 end,
- 				      cs_etm_mem_cb_type cb_func);
- 
-+int cs_etm_decoder__invalidate_cache(struct cs_etm_decoder *decoder);
- 
- const char *cs_etm_decoder__get_name(struct cs_etm_decoder *decoder);
- 
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index f8a2b3eaa730..15657d7d8b44 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -2675,6 +2675,25 @@ static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
- 	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
- }
- 
-+static int cs_etm__invalidate_cache(struct cs_etm_auxtrace *etm)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	for (i = 0; i < etm->queues.nr_queues; i++) {
-+		struct cs_etm_queue *etmq = etm->queues.queue_array[i].priv;
-+
-+		if (!etmq || !etmq->decoder)
-+			continue;
-+
-+		ret = cs_etm_decoder__invalidate_cache(etmq->decoder);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int cs_etm__process_event(struct perf_session *session,
- 				 union perf_event *event,
- 				 struct perf_sample *sample,
-@@ -2716,8 +2735,21 @@ static int cs_etm__process_event(struct perf_session *session,
- 		break;
- 	}
- 
--	if (sample->time && sample->time != (u64)-1)
--		return cs_etm__pop_heap(etm, sample->time);
-+	if (sample->time && sample->time != (u64)-1) {
-+		ret = cs_etm__pop_heap(etm, sample->time);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/*
-+	 * Invalidate _after_ popping and decoding. Perf only updates the map
-+	 * after returning from this function, so that way decoding doesn't pull
-+	 * the old map back into the cache again.
-+	 */
-+	if (etm->has_virtual_ts &&
-+	    (event->header.type == PERF_RECORD_MMAP ||
-+	     event->header.type == PERF_RECORD_MMAP2))
-+		return cs_etm__invalidate_cache(etm);
- 
- 	return 0;
- }
 
 -- 
 2.43.0
