@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935358;
-	b=3zKp3rcLdq6Sm6MeJ5yz5erWpYdGkk83OeZeYcEYzmj1/OTAYOg9C1q/W7DtOxaT5kFH
-	 RaSxnvHt7ilFDw+dTSaXhP7PBWAkkMj2TbxzT7GIi7ajD9mjlX2X1wCwm5zN/NcpZzjvW
-	 4VPkxcZoqFCMBgRf4GIUXc41VqIewzQbkX132gX95d/AlwjqrVWnhLIGUuH/Dlk+As4o6
-	 ms5CJhOpezrQ0Q/CDemXBxxWqPskDUhRTbO44QC55JzE2KUcB2HFl69uYgQg7c+LgHNqj
-	 ev5hxPmw/Y68JdUAG2N4UXuoNq/RPyijLAXoTdikghVwfxi8fX1khpR0kyY/EcibPNA==
+	t=1796935384;
+	b=yOx8Ot9Pd7y6Vd+GZaZ1DAWBNDsENBOJ1jsIx3Wyd0u37KwxyEdZ9leje+fPO5SIDtTD
+	 mfp27kKqcwGkZivDhSM4ULdBUtup/Fv/WYsNYNbyjNPZh6yf+hxD/CcZChPmA7F9M9T3g
+	 gEL4lVYMiv/yHG09yvUBs/E8cK9B36oEv6aHlm+28e1MhGAzULDmt84m66loLW+YEnjDP
+	 qtUBPPq5YW8ouLICXCke17gH5uyFc3GS3kXAtNQHRIQirxwsQKDqYQsO0z21k/1HB86Cg
+	 fgM9W/kUIjfOjgfR42NqI4C/tCNAuPCm2XkBDk7Uj248Ai84DKck+0Uhs1QS+zX/qoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935358;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=gK3AeOUzmCfA/ykVOap3GWlHWwm/2MyuuDBm49RnFrg=;
-	b=oki52aXQ2xS3e0MiB/sl3mtC/QvdnIApdtLuRFvhfXrVdUs+2ogB0BqzfEVcd2AcI0EP
-	 xrrqrccqmFKnTBj33IsdlG8ByjNZdX80wtFV+k90kiLLShLautdGKr+roNMaGiEeIEbj2
-	 8FuqLSBihOX2FCbsJLmOGvrRv9t/DUFQ6fs4o79Gd4zzUHLnaJobkZ8hj/0CyhoihSIqw
-	 XxdZ0nJeGm55hrDEuUusYU3BXey1ESHr6n407sN7HvInG/k9uPqCwqSNT2FIEYwHPEHkG
-	 2OiM/B6iC5aDMAmxaHK4gpt6btKm5p8w7DlNPhN6NSqHKnI+5NpEy48uxCJVRr7tHqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935384;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LMgbEQLuI1+L2xSS7SO++s0mzUDKWq9oza4Jg1tLrQs=;
+	b=xdAV+KCz+OUJsb1pKua0rLFYGOHzoPAbm4v4/uBArzgQzPI3ao5IJkF59ML0clmA/X5m
+	 0gARzWedBi7R246F/A2MpDaGfC/i411DJ16wzXdWYjdQrN8+pwfUQ7xLMuQ1gl7s/dVxt
+	 Ai0mdxRqOs2Mmzn/Sri8NmxQoxNa/KIsnygBQqIVlx4nC+O7YiffBzWdlzanvRRUlqjWE
+	 kbhaPzskLB/hzdGZ7QkJTW1rS3ph4WC/OJru1buQZPeeK6ZSIXqzjQPybqNzRgjQ7W1CS
+	 +uxpuxcL2+FVK8zfhcceRPIex1vn4oBf/NWGpewJKmAfC8GUlqgXxy9sRBtF+9FLAtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIVBooBK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTWwnTrB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D64606A31A;
-	Thu, 10 Dec 2026 20:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7407606A31D;
+	Thu, 10 Dec 2026 20:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIVBooBK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02AC21F0092B;
-	Thu, 10 Dec 2026 20:42:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTWwnTrB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57D321F00936;
+	Thu, 10 Dec 2026 20:43:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935358;
-	bh=gK3AeOUzmCfA/ykVOap3GWlHWwm/2MyuuDBm49RnFrg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=GIVBooBKqktnFL+aFMgJR2rhhII5e90nlGT1a09z8waGRBt6FfE3IDIe9lAnUdkr5
-	 J7MxTfHSKJaygvZQTY+Vvw4HDKOwWbtTElR/vdRS1bmz3KCSYWswUy5yIpQ/izv6bE
-	 nUnrJdKqRefGSeuGNpJe3CZ0K1KCWjdCdjyaEtcjOr2rTAWqvUE3U0hdboeQtDuEKj
-	 uBPSlkjocW39/JTLHNAagrj+2MGWi255lM6AHwoxQXbKq3AtqdW9wf4O+99lCAGbCH
-	 6zX+ODnLDC8jBG04nBB9rBGLVRh7QyqOXFlEGeSpc8idKsLyK/f4lDGo7Dourtd9vT
-	 jC5WKtU01hseA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D63293805CC5;
-	Thu, 10 Dec 2026 20:42:37 +0000 (UTC)
-Subject: Re: [GIT PULL for v7.4-rc7] media fixes
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261210205134.36203e79@foz.lan>
-References: <20261210205134.36203e79@foz.lan>
-X-PR-Tracked-List-Id: <linux-media.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261210205134.36203e79@foz.lan>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media.git media/v7.4-4
-X-PR-Tracked-Commit-Id: 870d766e75582759e2cb3d214a4c39aad4b031ea
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-Message-Id: <179693535704.3858542.16844767426441675752.pr-tracker-bot@kernel.org>
-Date: Thu, 10 Dec 2026 20:42:37 +0000
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton <akpm@linux-foundation.org>, Linux Media Mailing List <linux-media@vger.kernel.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+	s=k20260515; t=1796935384;
+	bh=LMgbEQLuI1+L2xSS7SO++s0mzUDKWq9oza4Jg1tLrQs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HTWwnTrBdF6kTzYsrN5zKiQnvrMVPnQL60Jr4CuyRpbYpDuxim4PdHhXV3xTCjB3T
+	 4r6W/SW4oOJ5Hq6vKkmNbvsvzbipk2lJluQUp7tkkVJW6XLSomz8VDmGxvpvN4yXVj
+	 FPRH27S1h4X/WTA7mQMbMX0Jbet0WE4g5bBl7LWBpA60atVaQl9j0gVPbf1upWY76K
+	 xJOK7AvOCH9idBR9ksZI3MpahY7Ki+rUYt1z/sBuxyMKtJczU8/s9J6XVou8B5roo+
+	 RzyWcazcDLtm3/C1ZPmsZ4EJH9wXnJj2jyJSc8a8vHDW8xZSInTq8FOq75pz2CFOYq
+	 rmvNUNPt7Ctfg==
+Date: Thu, 10 Dec 2026 14:43:02 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: netdev@vger.kernel.org, Russell King <linux@armlinux.org.uk>,
+	linux-kernel@vger.kernel.org, Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	devicetree@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Subject: Re: [PATCH net-next v8 1/3] dt-bindings: net: Add Cortina CS7542
+ MDIO controller
+Message-ID: <179693538232.1880676.12249002567303336839.robh@kernel.org>
+References: <20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com>
+ <20261209-b4-cs7542-mdio-v8-1-d94db449281a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +65,22 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-b4-cs7542-mdio-v8-1-d94db449281a@gmail.com>
 
-The pull request you sent on Thu, 10 Dec 2026 20:51:34 +0100:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media.git media/v7.4-4
+On Wed, 09 Dec 2026 21:56:40 +0300, Fil Dunsky wrote:
+> Describe the CS7542 MDIO controller and the APB input to its
+> 16-bit MDC divider. Accept the common clock-frequency property. The
+> controller has no preamble suppression setting.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/net/cortina,cs7542-mdio.yaml          | 56 ++++++++++++++++++++++
+>  1 file changed, 56 insertions(+)
+> 
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
