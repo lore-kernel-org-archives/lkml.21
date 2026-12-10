@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862711;
-	b=so7MUVg5Ug0EKV9DmnRo22PcthnSQaABMIBE+idOud2XtFPkcLbOurp97stRj8bzPkAI
-	 XHQFZXM/IxpMvtQYMjjNSu+c4VagYqnUty7oJTq76s8gpn63Yy7a9oBY8zmGqfXYzkVS5
-	 zr9vPpftyssEGcXIYB305bzJWl7r6LPPw+VR3q/QnyHh14cpIicYGKL2SdLqGG+Ew9oOJ
-	 VW76pKHAaazkQzWgiFOMo6yuRihbLN0f3ZCc3GNjgmEW7xwmsI/j3LCiLWpuCee2JqKgy
-	 0SCVB4whKX4zv8X0IzywOWfOF7W1oO7BZ0duzUIYmEuQqIE0SW4YgQ/bIVOAq9AIhmQ==
+	t=1796862726;
+	b=d91cM5Snzf7VEriUDal1q08LVL48yuT+NTUdc3GCi1uj4uKGFtIPNCfh3oY1DA2umNc2
+	 l3sQFca3lt4QDYh/vPxD98ryRjFfiD0Q0XuL65wn9F+/7IXcW97Mc3Q4AWSobXs9jPEL+
+	 VGVYprIq4yXuSfRZBH6O4EtQL4yx0gT/wYag/2tr2If7yTp5SNY8SBz4RD2OCBdSQm8CK
+	 ZbaUQcDdzO3P/a2E2l+3J/L2da4qFZ5PAAF3bxLsT2t47g2Xr6dRyEjpAQqza5Yn/ddp8
+	 /UWvgnApDQXOo6WnvjWv3xl1OqVsco/kFRjJnCvW6piHf6pnQa49opQKq17alLb/z5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862726;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=MTvcV9V/VqAAUxyRGjhEZtLY+WDjtYrRvK5rY6YL8SM=;
-	b=CHf7WbZigptigGwZuyGQe4qNCFpFOVv0WAyOgYYES9+CZNugPBEo6L7dB4XwVIT384r7
-	 3a0wE+q1AuMxDwtLnUh4tyFw0cBvU2PrDSVSXrRbYk7giY6DQb9AYnoATaf9JoC0y0QOU
-	 WMNmxl//HDT7sj4lsr90InLAhO8xt1ubFWFn3beieKgcQbzCCjq8SWjktRqgNDDj6C1LI
-	 sADcjhPbGNCEtheQxRYOUU68f09J1OsusgWEhuRz53yQbGD8OQqkefecPnE4o9+KPm3mm
-	 iJ5oYGaHmzLZmwncSFj/1sfnzBNc6kICrGz9RDyposR9EJ/pXN7QAOsC1/OsTKyivVA==
+	bh=e27JC8Ii+3MezVS+1ZKIWEu77rggqoTZD0IKtgH64I8=;
+	b=xyEaa8xyWnlwAak8SKTazZcZ7e7O7jjEhyplW08H535T0/KBeq0e5CnvIT/WK81StLR3
+	 QIa3Z4ar1zXggT3M7X1y+eTkCrCZdR+G2X+NZpFoRGF8roZ9KheKvnEZrabjso3a9b7dG
+	 sLoo4XMj36miYUyHanRaoPNSfZtmg1NtD/XBAzmF0FUtLga4/51kzxh3Q+3S1iHAUM/5V
+	 C3FY634zDi1JmbF7djyReqnLafQqayW6tK5FA1I0gCmls4lD9Ydgp/7luGvdp6ugQi3ou
+	 HYkT8+JHukOpWwSXTX9ou7mysX45ChKMRAcoQtpL1R3Q/y0dAvwLLr5wnrJPB+ZyyAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANPSbmvm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zirp6arc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C17606A31D;
-	Thu, 10 Dec 2026 00:31:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD4E606A31A;
+	Thu, 10 Dec 2026 00:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANPSbmvm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CA41F0092B;
-	Thu, 10 Dec 2026 00:31:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zirp6arc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC711F0092B;
+	Thu, 10 Dec 2026 00:32:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796862710;
-	bh=MTvcV9V/VqAAUxyRGjhEZtLY+WDjtYrRvK5rY6YL8SM=;
+	s=k20260515; t=1796862725;
+	bh=e27JC8Ii+3MezVS+1ZKIWEu77rggqoTZD0IKtgH64I8=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=ANPSbmvmJo1VOi43Jeh83zx8M1DkXKPIfCxdsylRMdUGJkXhF0+m+rGSXr2u1XwN8
-	 RzxJyzN46TocgnYGwBU3WMWisZOi1l7nVO+qOvil1SpaZuge6Tfet0+RqJegqRp/fR
-	 iXkmFdWT5ioz43WK07BW1tEE95HM72JnmJg3Li05acfrGfCSgTjhRvycIuAblW52T3
-	 RAoiZPvylalK9MaRG/8xbephWQDjGs882s7TVpwRezy3jvKCGIZyaEvA39VHb5+TRt
-	 01BWLtP24dYArq0GCyt5wYU8xESmatGl0ZDKIkAT2dieJEBv5Hz0ucsCyYRUOGUCbl
-	 aehbUvH4zE0nQ==
+	b=Zirp6arcgb/nWjjWPtBrvR5+HChiWEZhDTBofevEojsYF5IE7VvvD4lVE+16wj0VS
+	 8fmbh/oeBZ7AKjWk6D9fTIUnAWGaCertDrkdmLfseqiFtA4/8C3CICyVDIBMZRBnfH
+	 Oe/ZxxZ2CcfrfLLPj20KoB+iTaNzYU7owBbS9D/niktuiNJTnrVBrD+aXIjqRMyzxs
+	 bwry4YFCEqp+wXge0l9vB03qq3K3NXWg14jHwmf74gtOafJU45sVu7IlV+ifhgyFnl
+	 D/c/es2hVkE4d4jkftZ9eutrjNd+845sWDrtG0FRzh1/TjjU9IU4erswshtCuz6IqZ
+	 FUgXRcjvARdWA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3EA9380AA52;
-	Thu, 10 Dec 2026 00:31:50 +0000 (UTC)
-Subject: Re: [GIT PULL] sched_ext: Fixes for v7.4-rc6
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B68380AA52;
+	Thu, 10 Dec 2026 00:32:05 +0000 (UTC)
+Subject: Re: [GIT PULL] cgroup: Fixes for v7.4-rc6
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <6276fb7baf7a4ab50e0e717d781fa512@kernel.org>
-References: <6276fb7baf7a4ab50e0e717d781fa512@kernel.org>
-X-PR-Tracked-List-Id: <sched-ext.lists.linux.dev>
-X-PR-Tracked-Message-Id: <6276fb7baf7a4ab50e0e717d781fa512@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.4-rc6-fixes
-X-PR-Tracked-Commit-Id: c65f28c86c4b80643df67e5835c2f6fc3e9dbefa
+In-Reply-To: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
+References: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
+X-PR-Tracked-List-Id: <cgroups.vger.kernel.org>
+X-PR-Tracked-Message-Id: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.4-rc6-fixes
+X-PR-Tracked-Commit-Id: 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 1746acc780bfdb79d27e0dfbba66c6a737d89396
-Message-Id: <179686270934.2720135.8357787732174535226.pr-tracker-bot@kernel.org>
-Date: Thu, 10 Dec 2026 00:31:49 +0000
+X-PR-Merge-Commit-Id: 469d8be630a2ade5da000b06bd1e12412400af36
+Message-Id: <179686272444.2720135.1354334342536246020.pr-tracker-bot@kernel.org>
+Date: Thu, 10 Dec 2026 00:32:04 +0000
 To: Tejun Heo <tj@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, David Dai <david.dai@linux.dev>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Waiman Long <longman@redhat.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Wed, 09 Dec 2026 13:44:37 -1000:
+The pull request you sent on Wed, 09 Dec 2026 13:46:22 -1000:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git tags/sched_ext-for-7.4-rc6-fixes
+> https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.4-rc6-fixes
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/1746acc780bfdb79d27e0dfbba66c6a737d89396
+https://git.kernel.org/torvalds/c/469d8be630a2ade5da000b06bd1e12412400af36
 
 Thank you!
 
