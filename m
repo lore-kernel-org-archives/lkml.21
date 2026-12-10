@@ -1,143 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796946241;
-	b=f0adF7HFZXgnMwXCVl1uc51jE7cfFBN3TFphTHUHRMNI/wiJwq5oSD3InlQtRYRN4pNK
-	 OFjQ86E5iFWHSy1HvKX4lyRMBjFgWeCVRoqdYprmN2769kU6UADfIlPKST/YBsRWm4V1P
-	 0K1SATX2gtnn2Ffx/YwbuANYswd9Vjm6JIYpIs3r8Nu/MKRLg5fJDwWEG23fkNallyAUL
-	 JTe/rBzbGuBPh2Qd5xGJ99LRlNxEv2aR36DDJrbPV24awqPmgzKBjSfL7MKlHMkxET0J2
-	 vaLZqB9a7bnv5tP/oOF+aT1Z1yVJ4CTUNbOd6RKdKwLaw3GMJlhO1rE8g3DJbQd0SSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946241;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=h+9b8d6Wly0u4cPCipnDBQPRVLNCNA8G5EOC47bVWwU=;
-	b=ZNsXpM89P2RYrjLhvIC5EbukViX7Sb0of68meVh1WJOSv+6MTpagdLT7z0zEUGsSkVTG
-	 pl1QkcXpGSUK6xBjK7cGuz7d0t5RDVgPyIj93UH45RfTmgsX2caFfC+vqMqPps4E/x4f7
-	 5eGexHFbX0H0gkKn2FsUtECvVdRpYyaSVF9xmnHFE/kUVEJNO9G1A+xHUHVYAWB/9k7uQ
-	 h8h51QlprhHzYHcEEZHlnbFVR5p1Tl2771SmhqE0Uh/8oi03g6nqo1oh549h/gDQ05NUE
-	 SQsAU76BE3a4EcmDYuPzLMSnX0cNQfQpJsYMTc4GnTX5WkDG3l+hRyuR6Q80tbPqEIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4eBVSPw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796946303;
+	b=whYox2Vct9Eb3pnKrcZQ4URwtyQ4y0qW8Sz7chqg5TmoqVSriAQ9kBJFdp6rOKhVa9Az
+	 tmFAeSlSExzi7oh1XKtNtcgfavyFnOPgCnHN0Dob/VE3KCZPrWL2N4LJJ9CFAKEw3qM0K
+	 qGIJLHQTPriwdSxJposNPDkyqT3E87zgGACaX6IwOHvs60xA8t5aEJk3kikH2MVbOxvKw
+	 z2rpeu0DyHtRIaa0WI+oEbSW19XekIZIgPf3rMfwTaLd1QbXWMM9biM0bCjIoevoSmXW0
+	 CxmRG3TZbNcIv3szlobVOEsST4EAbPaBRPTl3lSEbUQOJhjmCyPZfZfPmQxnp/eRPYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946303;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
+	b=jp95rQOx/OViR9CwTYdkKzXoNEp7nqhBimm0O/L8zP3A5LhglFn8EKfu3ASkjut5iwH7
+	 qK09o5zbyp6wzmgU7o9vKVWdIqngJy3byQG8gBT5eSfx92Rt0tt+sc1UIyZiD/PU9f/LL
+	 KOwKRZh2ZW3+l2tovXbcKX3dVzorqofvrne371sSL3O59BlyIz3JpZ3mBrFWHixyudGUI
+	 76ifXDGvNNQdAr5CjiBECeeYEZabqioyjmiXexB+X5IfpNu0JQiGawmPcl9/Nt5MKoNMr
+	 O9Wv0e7XQIEUjHCGCguA8ZZuVHH1YX5kPdgyGpqyRmolNbg7Ba6yXX72uJC1dzPoDXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D6D606A330
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D6D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15847606A31A;
+	Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4eBVSPw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796946237; x=1828482237;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=7+9/bmwMU5DfZiJFN0h8LX66FJm+b5XEcYKEvO8c4aw=;
-  b=R4eBVSPwANrXEs96wbHfvAtvoDJ+mx5NAR26W9CKtfbB/v+TUxr77czP
-   mKkmAlWaLtTKKgpzPlSBMEScDQC0j2VPfR27Pc1e6HwukOsDZa/Py7Vi/
-   Pi9jPKFoB4+0MuorQ2POyC0Q8tppuJKsYiDAkTNkCvdjyqRtTF6CtaSNc
-   ImUZTV/E10W0WfRxicr6SVn8Z/8xdr3EenBaJn1ywC9EWADUfP4JiqIWd
-   qjFujla1ByfoUcGdYUeeUfGraKUgeJztNzuR20qY58utACHiVNb6jtIcs
-   TXWN3Sl5XPk58mcKZKeM4BrJT1pu4feVrAqyO4A4EhuCz7nHZXARGi3wj
-   Q==;
-X-CSE-ConnectionGUID: 1hjIkcC4RvqnkJdXb/otxw==
-X-CSE-MsgGUID: vLKU7NO0ReWPUf6EDf5g+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="717423"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="717423"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 15:43:55 -0800
-X-CSE-ConnectionGUID: +4nv7Wz8T5mPcyDO4S/9Yw==
-X-CSE-MsgGUID: BtzjQS5tRKmX1sVqSaLCyQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15628293"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 15:43:53 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 15:43:53 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 15:43:53 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.66) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 15:43:50 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a5KrNStcvko/VeBf6QXbS8CLdarjNNz3j9qSwm2HRH3cq/ITULj63ZjobtfWURJ7ExQMwYzWVMdd69FT38vunMRihVDTAyoVP+bXq57a95HgHqCNIg+Ao7aYQOz874tXjgcHoYLZ9k5Hu9a+GxAWz8iLhKR5Z+kFbQbeHOJVuUBtNVbewuSJRsokY0jY8DSCUEn9PYXL/25EJfNvjy+raeWDYOahYJxw2rQp8eaFdjP1Wx7MRCYIDjTWKW1oeMCXA23cXFuJ/nq8PFoae12UyBtJRmfh66/KdERSCK0ACg5F00Qd8yG3ko0qYaj2virYfyFTVq012Xt5Srqtdk0dyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h+9b8d6Wly0u4cPCipnDBQPRVLNCNA8G5EOC47bVWwU=;
- b=pT6zk/xCuHw64XENFqKan8q5Sc8kCmhwgC/ovg90wwqVVWaa0JdsY4WzvFqRq94EjQMarKovtNht3Smr/V/oDkdBc9u8qPabwlSRqeeSxTLFr59/BR0IUCZ94la8VAqG1jODJ/S6+UaMcfugAv/PO687uGqYk/ojMp/SrVCD26Xoy6HU3kglP1SkSfoyra06jGgTmrE/wlfjX01Yb0K36xe93crSWMQeDkFMeb811ybHs1ED1tSUQ4g1yv+n553nk8P0QPIon4DFJge7ZuGisfjIAylvNtvg8lzfKTsXojoNLqMa53nX+ZIJ6IwHWhRkP9c9ES89BAYdbHs6BCsmgw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by IA1PR11MB8787.namprd11.prod.outlook.com (2603:10b6:208:598::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 23:43:40 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 23:43:40 +0000
-Message-ID: <fdf15675-5042-44ca-a964-ad1cca07f6f6@intel.com>
-Date: Thu, 10 Dec 2026 15:43:37 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] fork,arm,x86,fs/resctrl: Fix stale resource group
- assignment vs copy_process()
-To: Fenghua Yu <fenghuay@nvidia.com>, <kees@kernel.org>, <mingo@redhat.com>,
-	<peterz@infradead.org>, <juri.lelli@redhat.com>,
-	<vincent.guittot@linaro.org>, <dietmar.eggemann@arm.com>,
-	<rostedt@goodmis.org>, <bsegall@google.com>, <mgorman@suse.de>,
-	<vschneid@redhat.com>, <kprateek.nayak@amd.com>, <david@kernel.org>,
-	<ljs@kernel.org>, <liam@infradead.org>, <vbabka@kernel.org>,
-	<rppt@kernel.org>, <surenb@google.com>, <mhocko@suse.com>,
-	<tony.luck@intel.com>, <ben.horgan@arm.com>, <bp@alien8.de>,
-	<tglx@linutronix.de>, Dave Hansen <dave.hansen@linux.intel.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <jedrzej.wasiukiewicz@intel.com>
-CC: <peternewman@google.com>, <yu.c.chen@intel.com>, <x86@kernel.org>,
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>,
-	<patches@lists.linux.dev>
-References: <cover.1796411500.git.reinette.chatre@intel.com>
- <a157cbf2e2db3ef6a1d81e99395845b4c96681b7.1796411500.git.reinette.chatre@intel.com>
- <2b83a2c2-4814-4d9b-bc9d-54b43faaacba@nvidia.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <2b83a2c2-4814-4d9b-bc9d-54b43faaacba@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4P220CA0015.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:303:115::20) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8531F0092B;
+	Thu, 10 Dec 2026 23:44:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946302;
+	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=N95gm+5c7er1HmCjbYVcJLFmVrxDV2FOroUPWkU23bnuoqxSMwPsTtJpTM+B32juY
+	 M2fb+MN11Gq5r19I0jlY8QMe0dpy94ZZXh0WhgHBb+3bKB+55UB2TFSE0NctP60j0S
+	 W0jLJ+VVaWB6tLg9yp2cy7uZn52YmNEKerCLTj21Mb7PMpczkWvtcD1Hxoo8/ik1ft
+	 EZZco2kNTlEPWrz1+TCf4k/nQU6EDs1SrMa8UhHEt214uk/uDMINFGbrE95wbvcsHe
+	 bEqgLrHW241RunoYHjGo3G1eF6flgsf2hjJy90guUsi9I9KbpKPn9Fg3kdIWAN0Hw9
+	 eizMtvnQbFrzA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -146,111 +48,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|IA1PR11MB8787:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4467e644-b1be-433b-3248-08df57176b2c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|18002099003|22082099003|921020|10067099003|56012099006|261026121527099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: hmfwVaU40XkpeowSu32SvutsyMLgKxBpDb46JFNdWjptSulhtlQ4c5x8aVZ1SsKxRvFLT72KI2n23sfcPFuvpHhI9TSbpjDy29GNkRi46XV+kPID/6pqai/u9qqu1qprRzy1VxO3YAiUeKDeQWu/Kr0UENYDV2/aDoLHVtEy3skpURAXltQBkfLjjlbljHVTdrL2U8afvwxeuyRSjCJx+r/YVrs5e11Ng++/MpEsML+yhC4tVUqEbsyvS3f5USPoj+Va9psuVNxCC1/b4Pypavj0i26BWx2BMbROAiViQkhoQHaIbvViI7Dhn0ZGenHcnR8Dwj7Ysv426SrLFOxjvC0Pg7jEUfbWyu5+cexLT6/aNAWsmJdLMcPyLLKz81+pGstytgkibyAJKqQTkfbzbkWi0VQbc7DM4QpGslAA9KYQCl+Feu6/fdpbm+P21OgFGPuVcwhmorCfZcPT9h7yBhtrQ/LjZI3YkXU8MCHDtD4J9RG771oyl4SrFgOLrFxfhG5ALfRJwUgz9Of1/1g+RJT/D2XSiDrbF6jMV+fa4auPd/LG/vvHmOKPyh4ShIlOAlcuIQmj92JpaYX958tWPN9GE4zAby4+vwb2v6o/6heW/oBAVW09i52Xtzgmy02vzRVjbZhUctVBoJVhNbo+N8OHF0rwd6MEERPnVNcKyAP79rwtQj4Uw1rZvaZdRSgtw1mjtLV1foEeMgcwLlshoA==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261026121527099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YXdUc2M1WVpNOG5RUmJVYjZKVzFPS0tnejNtNHhDNEdxMHloMTY0QVMyclVS?=
- =?utf-8?B?MWJiU1hBYmdWZXdJNmE2TnB2cEpSTDJiMFIzbmR4ZGZwUnYvc0g4MitpUzdW?=
- =?utf-8?B?RGJkdm9ycTFTODBqUEpmZEhaRlhNcWplOWJsd3dOdk0wZmNqSTJvM1dlc3da?=
- =?utf-8?B?YmlUYUFjMDBZTHlwR2VuRTUyMzVpZFo2Tk1kRmhOQ3FxQUZPa25Sa2M0UHhp?=
- =?utf-8?B?azZiWDgwU3FhY0FDRGtzTFFQbjVxbmhpQy9SNmdSbkE3MU85VTIwd2NWM3Z4?=
- =?utf-8?B?UHgvVGFDc294eHFNdThkc1dKWmxyZUFPN1VxRkhQTWtvTWNBblM5MHpJSHlK?=
- =?utf-8?B?NjVGVXVwZzk0eS9VdUtHMWpDeGN2U0tsTjhmd1RWSEpIZC9yamx3ZlZ1SGxX?=
- =?utf-8?B?V29nZ2FnbytobG9ENmU5K2svbzBtUUIwNE8rcTBwZXBiaGprL2laL0MwZmJT?=
- =?utf-8?B?RkhZL2h1UFNKNzZ0SFlUSEhxQitKTWxMYmpGT09oODNBRnEzREViaWx4M1hw?=
- =?utf-8?B?cVduNGxsRVFZYnBOTE5sazArRjlXdFdZT2F3dXBNcDZVcmZNRmt1WC9ySlpP?=
- =?utf-8?B?MDIzNlpMbVB3aTdTMDkrT1V4RVNCR2JKbUNXYnhCRStPN2d2WEtIZ2tydjRx?=
- =?utf-8?B?T25jMER4SG0wTGRpLzY2N1BUMDlyRGU0OFVWTlJFelhWRVBaWmdESTI2RmFQ?=
- =?utf-8?B?TmUzUGJYM2g2bDJZM0xnS0VTaUNmbyttT3pXK3dUTTYyQmZLTVFZeEpjOXhC?=
- =?utf-8?B?WkcrZFltYTNlTy8zaFgxd1o3VWxzd1kzcUtydi9SRlNCOW1WVVlwdUdlaWVK?=
- =?utf-8?B?RzRVbDNQSXQvTVJSL2pHNU9ncUdaeVF3Y0NQNVN2Vkp2ODc3SXpsdGEwZi9R?=
- =?utf-8?B?dHE5YmxtTHVXMytObGgvM1IwYm1PRzhRUVM1N1pJWjNKTXZzbGhiZzZsNG8z?=
- =?utf-8?B?RGhjMW1BRy9Wb2hGRmdsdWkzdytTQjJMZGZGT2tCVEdWSERqdVY3R21Kazhp?=
- =?utf-8?B?Z1h4aXlsdVJ1TUlVZjkvVTVveU5PYzlNM3RnN0U5ZmJwTWRuTndHblg4THV0?=
- =?utf-8?B?eWxSNENXYjl4b0UxUGRDUmNmbHFqbTA5OUNCRklUd1hMQ1c3VDNiWjVIdjFR?=
- =?utf-8?B?dlpSUm92Znp6NkNGZTBwV1Q5a241eU5WRHZseWsrL0RnUEszbnl6R0FBb3p1?=
- =?utf-8?B?M1htWW9teUVoeER4V0wvTFl6ek8xdjJhUkw0Wi9kU3VxZDMwdGl4MXRRQjNE?=
- =?utf-8?B?UGl1UERBdk03cWkwWmsxLzRYOXQwV0NBQldaeERLYmk1eGVHd3ZnUk8rT3Nq?=
- =?utf-8?B?Y3k4K3VWSjUxT2JDUERhZ0M2ZVhUWm0xY0NHRkZ5NW5FN0JEbVEwbFFrV3Ro?=
- =?utf-8?B?WFhqSHRwNzFhV0xpMTZwVEpvcmJWYnA3QXdLdnBuT0FOcDlnb3A1YU5MV1RE?=
- =?utf-8?B?b25kUWkycndKSVA4SEV5ZzZKSXU5aUdyaUdXUVlhQ2tNb3BDUXR2c1RnVmRM?=
- =?utf-8?B?U2NTdGZxUVB0TGU4UGl6bU82ZTBXVWh2QzhMclRhYXhZcE1xYUcvWjk4OENG?=
- =?utf-8?B?Ti9XQURJQndKTFgwaTF6eVhKdjE0MWZSREZxekVhRkg4aHNxeTVTZ3Z4Mnlz?=
- =?utf-8?B?Q1RNRTFHSlFQS3o2RTBjNVJBc3NNeFVheFBUV25BVGF5RUVHQkZ0UEpndE80?=
- =?utf-8?B?SjI4TzFISno2MWdVTC90SFVNS2RDUmZsNTZ1SE91THVDUDI5cHpXR01vVDgv?=
- =?utf-8?B?eFlBMTh1ZGdkMDhWN2xRMVpCN0xrTi93NVZPclFmNkMxeThUeVIzSFc4MSt1?=
- =?utf-8?B?MEdpY05sUXRsOTBYMCt6WVV2SUxRTWlnNFV2S2RIWnZRRDY5WFlTb2xHdERY?=
- =?utf-8?B?RVdBNkdDSmVVWjBZUGF1VmhKUnVqajBJL1E2MEt3dkJUMG5iWmJkZmp0bXRO?=
- =?utf-8?B?aElJVUZ4b3R6eWgwQmUwVlVvTzZMK01OSzF0bisyY1pIVU82WVZjYUtjWkNl?=
- =?utf-8?B?OEp3ZHBSbE5wWHlLQ3l2UDhnNCtKbjcxVm9GdDNLSjI0RFFjejVMQVdRd0JV?=
- =?utf-8?B?L2FKb1p5aGdCcUZxTExyV3R3QzF5MEZpM1MyYlBEYjBZWG9xNnZNZkkvZ0lJ?=
- =?utf-8?B?UlUzNkFHK3IzU3FkOEFKK2VySndLUDRpWHJVQXBhc0l1WjJmcTloRFNlRGVu?=
- =?utf-8?B?MkZkMng3YkF1LzRqZyt2N2dqM0tBSjlzdE40c2pic0FRYldDbUxOalhzYi9H?=
- =?utf-8?B?L2N5ZGlPbkluT1A5RHFJQmR6WXl1dGEwVmRZOHFYRU5lcE1ySUtGdXBoWWxt?=
- =?utf-8?B?M3dBa2wycVo3Zkg5NWtsTVRaU3k1YnhJd2RadW9vbXVoMEVOWkhGWUxPV1cz?=
- =?utf-8?Q?ZpcJHxhlFWUHLYas=3D?=
-X-Exchange-RoutingPolicyChecked: T/oeGv13vIfubGDx0lE5ImJd+1DV+6SfrbOSOS9JHnZvUFZj2t4eh8ROSD3IuQAFuVhrLlnABwdVTevDTkU/9NTpTtnIO8FHG2NAX80mkYI7AlArEiBvrikx7o3bwRY7RMsXWx+APxGBeCw8CBW6JBRyEOUJNIA1K0TxjNsud1XEpn5xx6izCXvBS1mtKwzgUfrhDh9RReNY1p0Og2b+N4obnXp9OcLU9PfgagfeYKRle45eqzB83UbkroJyCSZlWcV+GgT/S3Pc8KExA0lUiNKU+GhE2nUy3qb65YAxv4yp7laeTON9vLUGUPWqySUoQ4wimH192ivy+6hIBz0Kgg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4467e644-b1be-433b-3248-08df57176b2c
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 23:43:40.6259
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yN1zlbZQSFzQRv1OUy06xWctKZn3TLtCkkolb9I9FZmWJbaicFn28YSU4HPPuj2IwrU/mRHwZB/kam6viauJpNYgOJsJTwePtTiX2NJXMjk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8787
-X-OriginatorOrg: intel.com
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 00:44:53 +0100
+Message-Id: <DNHGAQY4DNC5.3160IK87MIZDJ@kernel.org>
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
+References: <20261210154611.2648364-1-xinmengs@nvidia.com>
+ <20261210154611.2648364-8-xinmengs@nvidia.com>
+In-Reply-To: <20261210154611.2648364-8-xinmengs@nvidia.com>
 
-Hi Fenghua,
+On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
+> +    #[optional]
+> +    fn bar_len<'res>(
+> +        _reg_data: &Self::RegistrationData<'res>,
+> +        _open_data: Pin<&Self::OpenData<'_, 'res>>,
+> +        _bar: u32,
 
-Thank you very much for taking a look.
+IIUC, this is already guaranteed to be < PCI_STD_NUM_BARS, so it would be n=
+ice
+to capture this invariant with a new type, maybe pci::StandardBarIndex in
+pci/io.rs with a re-export from pci.rs.  It can have both an unsafe constru=
+ctor
+and a fallible safe constructor that checks the range.
 
-On 12/10/26 2:00 PM, Fenghua Yu wrote:
->> diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
->> index 8f6edcdcfd87..199ca9af0089 100644
->> --- a/arch/x86/include/asm/resctrl.h
->> +++ b/arch/x86/include/asm/resctrl.h
->> @@ -153,6 +153,13 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
->>       WRITE_ONCE(tsk->rmid, rmid);
->>   }
->>   +static inline void resctrl_arch_copy_closid_rmid(struct task_struct *dst,
->> +                         struct task_struct *src)
->> +{
->> +    WRITE_ONCE(dst->closid, READ_ONCE(src->closid));
->> +    WRITE_ONCE(dst->rmid, READ_ONCE(src->rmid));
-> Is there a reason not to call resctrl_arch_set_closid_rmid() here?
->     resctrl_arch_set_closid_rmid(dst, READ_ONCE(src->closid),
->                      READ_ONCE(src->rmid));
-> 
-I find that making it clear that this is a direct copy makes the code easier
-to follow while preparing it for a smooth transition to the x86 conversion 
-to an u64 used for storing the CLOSID and RMID within struct task_struct.
+> +/// Returns the size of BAR `bar` as userspace sees it: the size from [`=
+Operations::bar_len`],
+> +/// capped at the size of the PCI resource, or else the size of the reso=
+urce.
+> +///
+> +/// # Safety
+> +///
+> +/// `vdev` must belong to a registered `Device<T>` whose open data exist=
+s and is not destroyed
+> +/// before return, and `bar` must be the index of a standard BAR.
+> +unsafe fn presented_bar_len<T: Operations>(
+> +    vdev: *mut bindings::vfio_pci_core_device,
+> +    bar: c_int,
+> +) -> bindings::resource_size_t {
 
-The direct copy is easier to read because it does not mix the "assign this
-group to a task" and "fork-time copy" semantics. Avoiding this coupling
-prevents any changes to "assign this group to a task" (tracepoints, accounting,
-any checks) from being inherited by the fork flow. 
-Another way the x86 direct copy makes the code easier to read is that x86 calling
-resctrl_arch_set_closid_rmid() while MPAM continues doing a direct copy makes
-one look like an oversight. 
+I think the function can be safe, consider this signature.
 
-When looking ahead at the planned conversion to u64 the copy code becomes
-a single:
-	WRITE_ONCE(dst->closid_rmid, READ_ONCE(src->closid_rmid))
-Cycling the copy code through the setter would result in an unnecessary
-split and recombine.
+	impl<T: Operations> Device<T, DataQuery> {
+	    fn presented_bar_len(&self, bar: pci::StandardBarIndex) -> ResourceSiz=
+e {}
+	}
 
-The only functional change between the two solutions is that the suggestion
-performs both loads before either store while the current implementation alternates
-load and store. That does not matter since the destination is unreachable
-and the source is ensured to be consistent via tasklist_lock.
+> +    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is =
+the device bound to
+> +    // this driver, and `bar` is one of its standard BARs.
+> +    let physical =3D unsafe { bindings::pci_resource_len((*vdev).pdev, b=
+ar) };
 
-Reinette
+If we add
+
+	impl<T: Operations, Ctx: DeviceContext> Device<T, Ctx> {
+	    fn pci_device(&self) -> &pci::Device {}
+	}
+
+this just becomes
+
+	vdev.pci_device().resource_len()
+
+Thanks,
+Danilo
