@@ -1,92 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796904784;
-	b=EvVSc8DCloOw9FOcxaRXwluhE5UDDDjIq8Xh8frYqEFA2AlVcueeTAsCwrDBv07W2Jb5
-	 ky/tdlKzLRj569pr3zMcBzayTfppmkDIziH+3KjuTcsenMjza7vAVwkMhZrrPIv2Z1T/w
-	 ciZo4eVC4MvbOnHw1Cbxyx7tFKnHH7ijrrTq8/iIJck0rIdO97wXhauNPAB0/vNrkp/ng
-	 GQZazsI4Xp3ETjUQHHqSTnwFwO3IlNHtHtGogbGzHcOnK9NKKjGKGxsKqpk/0pcd5W4Eo
-	 o8QEUpvYiJaN4TxwQufNg1BY0khf+7ylStyU6MBFyQX9Arl+aA72JaFROK5nuQIJcNg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904784;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bPxKfiB5mFQ6C+5H6Ee0KgS6NDauA/ZsQWLyeMKsy1k=;
-	b=etdnaNNKaKauNGmTv5UPMJX2cPLaSkhbUC0p26RlzNOsLbsMX/NPJ2vlgYV4Dc49zoz1
-	 ApRuodNoS9ewLQeZh5rfX0olPrJJxrON0FrKQHiGb6Sn6AtoRV6LrMvgBfedyfzX9vR3i
-	 wGErEUJVoW4Z7JAr7mKJcv5RZgAPJClf+3aWcF1KoHGEdDRjtpK6gXQmxlZ0CzZAQH2LC
-	 WRSsoMD30bqjaWzbtjQxW3lPwYLJ9DgsPpNjnOyiCrb+UQqymNeq0QDfmjWvg7/nIffFr
-	 +Zm6ftXmESooEmTybubmsVaTl7jQweBtnunmgeoodFc9HGLlgwcBq3KCZ+kTaU7vNSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mt.com;
-	spf=fail smtp.mailfrom=mt.com;
-	dkim=pass header.d=mt.com header.i=@mt.com header.a=rsa-sha256 header.s=selector2 header.b=OZweMWIJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.46
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011046.outbound.protection.outlook.com [52.101.70.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796904840;
+	b=4/n1vv24iiUQr/yZ6Sh4sWangaDT8NDiUvcNcDTSShXDgS+EXpJ+GbS0gZ2Pl8Ihb7IG
+	 RRYCoElxO4R4QFxlDPQqDj3vINlFGyaG5oEV1hCG1iuQDBzQJV5tK1nM/2xpJQDJDWFXt
+	 97bwRm0EuLnxwwCY0K9AY9Gc/aDaGhvPNp1fORfCt/uMbT3wMTaZW9G3jZt5iFHRgrwh3
+	 qarNxeBe5QGMSbGLpQWSeIBMwLoqUa3UyPM9QOuzcE3K/UVLyXMjj0p0uZXuK7ygxiPbm
+	 mWEi3nG5vl6ZJsbGWDZ+yLPRw7j//hEjH5X/T6obsU8nUjejYA9Ky5es6nndEXnMGJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904840;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=trqq+OOFdru/BoUAU8C+yAALrG0YCyslrsJ9MmDJzk0=;
+	b=mE53ZRJgofgi49qClR6d5+52c7jB4pxB+MI18UKI0bpML/fPKZbxlH9B5NuwB3M/mPQY
+	 2TSHo8VVvoEspso5WmJqnw2p+C65oO/twUggMuLL5BPj1PFfRKTz/LT4jEcrwv8E3JAgx
+	 4p/7hkbVXoGEha6oNd3JpuKYsDSru69npsZSXdzMO7gS6NGEPBCIxdEJ94GTs1baZ092X
+	 RQPLe1EJIYqoQlcscSJdQU3beOPHy0oncj7KlJJXbma5vG7tMHOZPD9QD2RRiLbo4QVWj
+	 RD/dHpCwuKQyt2eDzTq1YPcdfsK+vHEkGpyBazkf0mVoEZHbq4bxMm1ZW3OclwF/7Tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGnua5zk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5D2606A31A;
-	Thu, 10 Dec 2026 12:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=mt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0DA606A31A;
+	Thu, 10 Dec 2026 12:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mt.com header.i=@mt.com header.a=rsa-sha256 header.s=selector2 header.b=OZweMWIJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i4G86CuxBc4/OSrDRpPopba11l8Jbw+0t9Ky7n7cfRZ+ZbZvOJfgNjqZK8+FgXOaosN8oojdGQZtAQ8U7jpfzHAmirWIXrP2CmKyd0TcekGBuEZNCL5yFOXZlWc4OfnRpWlQSW/kmnoHYYRnlQa657Qbx6kOpCXtn7+ZlcOBsXf2UQVnD2FAs2cpyuqy6kRE6wWDOAOQQ1XOyVcFX5fu6ssxGC44mW+2kygN6phhahEgZvyGsUWtwspy6zOoXmHmVkm9SslbuH3FOKKmKjH8VIidkB7xrSS9LcHp/sUQJP3i95t3qLORW55lzzwtcvQDZS19rF5e47mZI/cG5YsG6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bPxKfiB5mFQ6C+5H6Ee0KgS6NDauA/ZsQWLyeMKsy1k=;
- b=VMJKbRiCBFXFvofwVwcDGQ5As6eYpHuUhB2fJxJ9xzRsHhw8vqeRwlVstkhGoztnYkbwMyr5JlDCVaEs9O/ID6gWNLkm5rZqPKj7h/q6zwQm7t8Cag1US3JBORoKShSBftPvWA2a5ayEqeOUnWzov+hVcJgWNCwhOsr0EtkrN8lWGWh9UctYOKL9FG0L+REyS3TBO6UF9M43CaLpc6QJQ9+hPbcvw2BJd3XAbWfh21XfoTXWywnS2iYulK1Ks/aszP/3AuQAUxGx+iSZfnifX5xuk/zm+PKiaUQbKsYEY4XtEQX2T9atoiu4QL7VEeNK2fcYAtD3UtkqA26jgRBK6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mt.com; dmarc=pass action=none header.from=mt.com; dkim=pass
- header.d=mt.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mt.com; s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bPxKfiB5mFQ6C+5H6Ee0KgS6NDauA/ZsQWLyeMKsy1k=;
- b=OZweMWIJGSEp21REn4QxGinb+3qN9mOP+FMyhjNyzXJ2SvNFtFzgS3jolZvgGk3i11u6ylfJZp3RG7mddMsHDECf+GOMsPnR5AaEKL8CpyBuoD80DMa2/z18wwPoe+dDSfuyjg/qJaKBimV/K+Zf8FJrqKFB3Go687ZGPAb/35V07WuYq5ZpnnFbBGX+B0IlE3JDsXkQxvlgwU3PM3gpVK2vM6ZOLnuQqoRm5aLpmu/20xy3k/CfFd0p1wiM7ByJkyZ5ElPw6nkZlnmpkubl3ZTmhzX1BJ0kOD9AWY/Jbj+eshR/tbH9NMZ2PyWyCXMsVa3vfnF1srxNTy2rFfmrnA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mt.com;
-Received: from MMZPR03MB835777.eurprd03.prod.outlook.com (2603:10a6:190:32::7)
- by DU0PR03MB9730.eurprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 12:12:55 +0000
-Received: from MMZPR03MB835777.eurprd03.prod.outlook.com
- ([fe80::cd34:342e:3a1c:c570]) by MMZPR03MB835777.eurprd03.prod.outlook.com
- ([fe80::cd34:342e:3a1c:c570%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 12:12:55 +0000
-From: Manuel Traut <manuel.traut@mt.com>
-To: linux-kernel@vger.kernel.org
-Cc: Manuel Traut <manuel.traut@mt.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Kamil Debski <k.debski@samsung.com>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: coda: remove debugfs entry on coda_open() failure
-Date: Thu, 10 Dec 2026 13:12:49 +0100
-Message-ID: <20261210121252.1434599-1-manuel.traut@mt.com>
-X-Mailer: git-send-email 2.47.3
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR5P281CA0055.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f0::17) To MMZPR03MB835777.eurprd03.prod.outlook.com
- (2603:10a6:190:32::7)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGnua5zk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A13F1F0092B;
+	Thu, 10 Dec 2026 12:13:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904839;
+	bh=trqq+OOFdru/BoUAU8C+yAALrG0YCyslrsJ9MmDJzk0=;
+	h=From:Date:Subject:To:Cc;
+	b=OGnua5zkNYRXkqHaNly+CRconvkZuyHoRK/Wr5ntRjFGqxECdkydjMsGf6uAmrg6b
+	 wgupjy4aojOaNuSOKo6rk7c10pBiDd2yBziK6cyrKANS2RZLjlgw3CJU1BIQj/b1LB
+	 PqtCFLbLfNugrfJHl+5xwMFxa23XAiE7xEA3eKDR8pg1GRosT5Axew3ToVdm3CoCMj
+	 J2kDKa7sMmoc8cGMsq7oIMjmt6l0JWBPKhcKmjorENsWr1A/LOCISWon81PSvNYoVz
+	 CysolGwqc83QklRYNxNmDYcCjuZ6+0mWXDzR91TpZcswNzXMNOsfr4AWe1LYpNQmP5
+	 8FajvciMWC0OA==
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Date: Thu, 10 Dec 2026 14:13:52 +0200
+Subject: [PATCH] kho: clarify that KHO is an expert feature
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,97 +52,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MMZPR03MB835777:EE_|DU0PR03MB9730:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: fea4d137-01e8-4fd0-8b45-c93bfc69194e
-request-id: 9292c387-1d2b-4d09-47f6-08df56b6ec11
-X-MS-Office365-Filtering-Correlation-Id: 9292c387-1d2b-4d09-47f6-08df56b6ec11
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|55112099003|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261102130727099003|261028144727099003|261026121527099003|261026140227099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	NzY3OG6e6mz1nZvLSdTTlWebGhAA816gdJr09XRNEx55Biyv9/wkbSTEo4qqz8YadYdqvSR2Y6QeQRMUkgc6xTm9TAlyk21zEaHKKIA9qjUKZAyMYo8Gry8vzNs2dMYEehTMftvnAb804RhYLSkDjui/9n6ydp0e3KPallpgMLie4gzJ0HKoIzi1/9iFqUGRE/ATY5TSWDHDTGHVUkDFauHXa210omHoHi2+vnj6Pfm+z+AzaCwlilTiSER+jK+NDjgX9YhZohclCFbfw3gD3eM1nHOVdOlpvWrhpIN22/hp/tLCmMUAcBKR91l/fHau5wB2sHGHM1Zn3/B6EVzYnbiNKp5unGSQ85eIPakfTgCKL+nXwBsTxg77FcE3F5+IYWtoTBad9USJI1tRGnUGUIliARX2UJwQnfRMFnn4RjfQHIvwCL6U0xDQCKqdnFn1V8DVVE4nqwQQ08eXhHJzUteCorRC0x8M6CsRWoIazd5Q5cvS+OSiY0JNJ01sSRFPDKFXZweNZYaSGkwhFFmecMWzHCbZY5EBIaFnVcWsxbRBinAghIdRhaJMDMc0Y2YiEYBXmS8pU/rcuODXQPXiMMz9Fn8y+BNc+TrR5YiW0Y4UnQ7w1Tze/cpqn8oc6b/oizS/nxPyzRydyqP2cEBc/+k5Qsb4TmHb17WX9puSFZc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(55112099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ZgYvfbJIlYEAvBK90VEuwtqe1wOXn9lGLOt0ZIU27X4GF16FzAeNBkqyz79e?=
- =?us-ascii?Q?fzSvOpl49PTlauNDN54riiQdY//mOZ7L8PXXcDIED/IfUqCPnzYreZscdqVh?=
- =?us-ascii?Q?uiC61ruE6SYVC8YXc02AS6CeV9mHQwawA588U7Q1IJSdV/IsQ4dnb5kLUFM+?=
- =?us-ascii?Q?V3V8oWIAIdkiWxY5ZRG5pkKR3yte2p7knE5uPW6pKtQ/KYcaS6PsaqNiSnm/?=
- =?us-ascii?Q?x2z6mX9pJSGyfPWR3/qtny0SOvtv1y/15STKMKrLLgTOOv7OQ74N/dx7kpPr?=
- =?us-ascii?Q?P78ZoYSXgFK1px0hGg3P36zBsIXak5Vf8It+HGWyhiocAamJ5ScfjnVm86gK?=
- =?us-ascii?Q?oEl5BIhJEYTXtICMaSL9sFONeeJQx/HdzOFP9S8a3UnHS+8kzUTI85IlS7jc?=
- =?us-ascii?Q?vlhW1JoYNnI31S43nFMHi/FTJLlqXEX11JG47PJSyf7BajcysHt4gfPGwOwK?=
- =?us-ascii?Q?myJGvQGnx8ZiuhhpdFn5G1GsUBXRwyq4oaiE2jyWWlu5sEJrg9OTAU/VywcJ?=
- =?us-ascii?Q?FCOXgMjF2CKp1oeV718wLa7GVX87RWnZ0Zw4ou7P20MlkXl09/8A269emvRs?=
- =?us-ascii?Q?5KlfeAogRb4biRIlVC28cxd4cgBOmhf+HsiZpF3bFRNZ2gctiwAP8hi8nThH?=
- =?us-ascii?Q?tOWWddD1SJxP3ZCV1FQPASeYgy9HolHYrmKkiQtaDRwG9jUS3YLJLzDq9VRb?=
- =?us-ascii?Q?EZCTiGd1chlHSOTT4uBeCpdKeBfvsYOoiZYES8e2sI0Q302zeUGJ72lrsu+a?=
- =?us-ascii?Q?twC8LJxzMwOob+a2D+UZB18jtyEtoaZi7+AddFnkmg9M4E/TKnhPeBZV2ICa?=
- =?us-ascii?Q?mf7c3oAdrAAv8r8ARR+Ele92Wg3IvZspn3Yo3mNJiOnj+DfF8md5266SJw58?=
- =?us-ascii?Q?kZMNeSgaXGS8Ap+JyzA2QSeSthECjYvron1BDsyw9nkS8+3QpZrHfZe5Xrno?=
- =?us-ascii?Q?H6UjRjg0eeKlr3zqXjNd2cXnsat/s33UVZIg11VL5K/krXFkP1RhQtgd9mhA?=
- =?us-ascii?Q?hRs+fgxCsqS+xWxBTfPQ0P1cbTmbu3zEkUCjIQLGoDpR8RiCHv63VOVyACTr?=
- =?us-ascii?Q?r/zR0TRIg4PGEH5ezU0OWR7gOTIneLOCYi0T4aYc84Udj/xwqj1urz8Uik03?=
- =?us-ascii?Q?GuWJIEsqYzUuzxAxJpFxaMzq4jakfk41xXr8m5AmNKKlB7aNRzlL8KWvphIB?=
- =?us-ascii?Q?dKIwzQQwS1iBTuNBTI6SIHqmunS+LGloEoCfwZ4/eR45Y3YNdJhOgNO/jkoQ?=
- =?us-ascii?Q?0mdpMxld9pnR6JAQLBXRbmNeDjJf32CyG/bnVGL2NDuFI51jVZc4J8Taw7ny?=
- =?us-ascii?Q?ef513p6o/mZSMsQCB0VoUFW6GbFo2UjipXrsLRWoj9/PARyllrCY4ShI3et4?=
- =?us-ascii?Q?JK0hfZt3Zx/7NXMcxUCTCeAE1dEX12RpeoFwEla8B9Ybz0BdKhQhYt59UIC3?=
- =?us-ascii?Q?IYN6QK+Q5owCmKrF24l0HBZPuMmB9s3dQ6X7MOOBV8F/5tqbLE5GRfd0eNDq?=
- =?us-ascii?Q?MHRQfy0WynDDu9NpT0tGtlDEYPzrWmi7p8VGH21lWjzhH1QxnbC5PbmIjk6c?=
- =?us-ascii?Q?M8aeoWG7qkRG/qFI3+1ArJRkP2CWyYjo9b68YJbxj3nkSVBuaKhT2CutkNoO?=
- =?us-ascii?Q?Rxqy6OKROl9WRxMwHxDGD8L4cnX7ELth9tvNahU6HQy8jps3aT+QO/uE2avg?=
- =?us-ascii?Q?jRhRATlT5kt4yh7b37eH/MRXiUz9Ugn7J9nChP7V/zurR+O+xmwcTAtbEVYs?=
- =?us-ascii?Q?bBgnsS3XKw=3D=3D?=
-X-OriginatorOrg: mt.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9292c387-1d2b-4d09-47f6-08df56b6ec11
-X-MS-Exchange-CrossTenant-AuthSource: MMZPR03MB835777.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:12:55.5335
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fb4c0aee-6cd2-482f-a1a5-717e7c02496b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mBRQeaqUyOBGF0fD+F6TW/TeWKeSV+6Uqon6T0HmuSVTzpl5R9sKfvaI6ECIn7fgEhDITGMNXqEH40G1atmE6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR03MB9730
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oEkUKX+irjIY2pGISmZKIHSf
+ zfR5bncc3YQKkwC12mHQh8WzqmDPk3go00PQg6dwShz1kYrfMWM1DYqFUP2guvsFkt6voRFQbe
+ 2Qiu3X/F2/7O83ZN8HZnxcFYIXbHJxzElahWO4wsDJxvuigAAAA==
+X-Change-ID: 20261210-kho-expert-docs-f5b9ae157d90
+To: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Cc: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <tatashin@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+X-Mailer: b4 0.16.1-dev
 
-coda_open() creates a per-context debugfs directory right after
-allocating the context index, but the error paths that jump to
-err_pm_get only free the context and never remove that directory.
-coda_release() does remove it, but release is only reached when open
-succeeds, so every failed open leaks the dentry, its inode, and the
-debugfs mount reference taken by debugfs_create_dir().
+KHO can affect workloads even when no KHO kexec is performed, but the
+documentation and Kconfig help do not warn against enabling it by default
+on general-purpose systems.
 
-The leaked directory also keeps the "contextN" name occupied. Since the
-index is returned to the ida, a later open can be assigned the same
-index, and debugfs_create_dir() then fails with -EEXIST. That context
-ends up without a debugfs directory for its whole lifetime, so its
-auxiliary buffers are no longer exported.
+Make it explicit that KHO is an expert feature for controlled environments
+where its impact on the system and workloads is understood and tested.
 
-Remove the directory in the error path, in reverse order of creation.
-
-Fixes: f61c0b148cb4 ("[media] coda: export auxiliary buffers via debugfs")
-Signed-off-by: Manuel Traut <manuel.traut@mt.com>
+Link: https://lore.kernel.org/all/CAF950WJk0_qx8NOVmMzcGeP9K8Rtnhw03JOg=fJqaa-G4_1Nyw@mail.gmail.com/
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- drivers/media/platform/chips-media/coda/coda-common.c | 1 +
- 1 file changed, 1 insertion(+)
+To: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+---
+ Documentation/admin-guide/kernel-parameters.txt |  5 +++++
+ Documentation/admin-guide/mm/kho.rst            | 15 ++++++++++++++-
+ kernel/liveupdate/Kconfig                       | 15 +++++++++++++++
+ 3 files changed, 34 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/chips-media/coda/coda-common.c b/drivers/media/platform/chips-media/coda/coda-common.c
-index 3fe33c4dc6ea7..7edd717112812 100644
---- a/drivers/media/platform/chips-media/coda/coda-common.c
-+++ b/drivers/media/platform/chips-media/coda/coda-common.c
-@@ -2723,6 +2723,7 @@ static int coda_open(struct file *file)
- err_pm_get:
- 	v4l2_fh_del(&ctx->fh, file);
- 	v4l2_fh_exit(&ctx->fh);
-+	debugfs_remove_recursive(ctx->debugfs_entry);
- err_coda_name_init:
- 	ida_free(&dev->ida, ctx->idx);
- err_coda_max:
--- 
-2.47.3
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index cfa5f18a6fb52..dc6ff8068c350 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3021,6 +3021,11 @@ Kernel parameters
+ 			"0" | "off" | "n" - kexec handover is disabled
+ 			"1" | "on" | "y" - kexec handover is enabled
+ 
++			KHO is an expert feature and should not be enabled on
++			general-purpose systems by default. Enabling it restricts
++			memory use even if no KHO kexec is performed.
++			See Documentation/admin-guide/mm/kho.rst.
++
+ 	kho_bootmem=	[KEXEC,EARLY]
+ 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
+ 
+diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+index 902d171a780af..72806d7e24ed2 100644
+--- a/Documentation/admin-guide/mm/kho.rst
++++ b/Documentation/admin-guide/mm/kho.rst
+@@ -7,6 +7,15 @@ Kexec Handover Usage
+ Kexec HandOver (KHO) is a mechanism that allows Linux to preserve memory
+ regions, which could contain serialized system states, across kexec.
+ 
++.. warning::
++
++   KHO is an expert feature for controlled environments where its impact on
++   the system and workloads is understood and tested. It should not be
++   enabled by default on general-purpose systems.
++
++   Enabling KHO changes how the kernel manages memory and can affect
++   workloads even if no KHO kexec is performed.
++
+ This document expects that you are familiar with the base KHO
+ :ref:`concepts <kho-concepts>`. If you have not read
+ them yet, please do so now.
+@@ -20,7 +29,11 @@ need to enable if you would like to preserve their respective state across
+ kexec.
+ 
+ To use KHO, please boot the kernel with the ``kho=on`` command line
+-parameter. You may use ``kho_bootmem`` parameter to define size of the
++parameter. KHO is disabled by default unless the kernel is built with
++``CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT=y``. Use ``kho=off`` to disable it
++at boot regardless of this configuration option.
++
++You may use ``kho_bootmem`` parameter to define size of the
+ boot memory regions. For example ``kho_bootmem=16M,512M,256M`` will reserve a
+ 16 MiB low memory bootmem area, a 512 MiB global bootmem region, and 256 MiB
+ per NUMA node bootmem regions on boot.
+diff --git a/kernel/liveupdate/Kconfig b/kernel/liveupdate/Kconfig
+index f50daee8eff07..12cd1792e5dba 100644
+--- a/kernel/liveupdate/Kconfig
++++ b/kernel/liveupdate/Kconfig
+@@ -14,6 +14,15 @@ config KEXEC_HANDOVER
+ 	  to keep data or state alive across the kexec. For this to work,
+ 	  both source and target kernels need to have this option enabled.
+ 
++	  KHO is an expert feature for controlled environments where its
++	  impact on the system and workloads is understood and tested.
++	  When activated, it changes how the kernel manages memory and can
++	  affect workloads even if no KHO kexec is performed.
++
++	  See Documentation/admin-guide/mm/kho.rst.
++
++	  If unsure, say N.
++
+ config KEXEC_HANDOVER_DEBUG
+ 	bool "Enable Kexec Handover debug checks"
+ 	depends on KEXEC_HANDOVER
+@@ -45,9 +54,15 @@ config KEXEC_HANDOVER_ENABLE_DEFAULT
+ 	  features, such as Live Update, ensuring the mechanism is always
+ 	  active.
+ 
++	  This option is intended for expert use in controlled environments.
++	  Do not enable it for general-purpose kernels: KHO restricts memory
++	  use even if no KHO kexec is performed.
++
+ 	  The default behavior can still be overridden at boot time by
+ 	  passing 'kho=off'.
+ 
++	  If unsure, say N.
++
+ config LIVEUPDATE
+ 	bool "Live Update Orchestrator"
+ 	depends on KEXEC_HANDOVER
+
+---
+base-commit: a478b8f3ad4a31ae8b4e1d97f13768cf82e3e56e
+change-id: 20261210-kho-expert-docs-f5b9ae157d90
+
+--
+Sincerely yours,
+Mike.
 
