@@ -1,124 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884172;
-	b=3GEFlsOz+dOB54BHIIMvNjnL5ZaqH8CfE21C98tzVo5wTMwadcPgp4KdbgaPkNsciAtc
-	 XB4s91pPLj2oXV/XHfTa+TiiWdzdg/BtiwU23B/4e7C2Peu+yvTbP1VkCcx7Kmf6qCgTq
-	 HfhmKFS8h0YLL3zA4d3vEJqHd09oiFMnei/9ZhQDdhqivfVJ+KX++nfVj0ozlBIgZjo43
-	 bxAhM4ak+KNMbpP6/4dT2j4JSJ7Qu8Qaw0Gnwchl1BhJNwomGu7dChczmvE3iZm2lrZo8
-	 BqPqv1mlEypBxSKPTTqK4cVzZVi4OqKTGSZzCis0LRkqKbYaw4rFK1adcai+cgpenfg==
+	t=1796884230;
+	b=ZDt4XOVbXQkkH4LROce3LVKjFmQWeQmTqUMUlIX6yTvJrpA+Xz073sPVVpl909Dsof2+
+	 AO2EjqD15SNUvFAdjOre5pMKbZc4IYljOGSU5PRBlOdEL3YdTVOVbTLcPbiYcdnExiBji
+	 T2foTouqKnf5+du4Mf5OpgryAEBDTUB6fxztB5YMm/RTw0YINdFnqAMCKM9MLOScOLaNB
+	 DXNaLI7+FMy6g3bqCwpXR3K86Ma2FxeiUnMEgdzSHNn7sNvhYrQ7ITMyD8nS4+uLvPBZZ
+	 WSwb7NoBCCzadLATQmbRu9GoP8I6edDI1yJE3+VjZweW0Mc9pi9C3yCqGEkKUuHBNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884172;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=eFI0UbJKR/isQdX7LRBZk0QqcFxAtbd+sFxVPTbqKgk=;
-	b=Xi61bFQmX9A497vKx845u7yAH1Wi0xTDY15PAiquX9HWrYOmHNEosgzXa4KExGnNOz//
-	 uUehnvYsTYt7lMDWyvNrtjpyuh1saY4NyX96H1wuJDjpSfqaJmXXOmFW+nQlaMb6tz8W4
-	 EulvH5aV3BBwfJwls6uIapsfz4P/IB0AyZM6uILrRjBrOw8kA24PPVZFFeaq/P5OxgHLd
-	 Y/5p/0TY0LsQIM23p4+DJ4BlyVECBXC0qg9V0g+sNZR0IouIHTuJetFAUJnSkdrm/yZOp
-	 V5TMl7BfsIZHFebA92qJFEkSJiexzpZICb28clEDjwTLq0EySQhstqfpVXcwYjdU2sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884230;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
+	 X-GND-Cause:X-GND-State;
+	bh=si7k8CEWMRzpC1hgpgDvSiHjuwTlLEHUQTkKLZLLLTc=;
+	b=H+BTU5ofAthlG27FutMxmm0mqJrqkFiyXSEcr2911/gdcqnFAOKizg3N1aDR7z3A5iHD
+	 r2dyGesCdsg2ohzww9fdPKSVQ+wURs5eBPv6I1SnMBqpWq1AQwDiBcF/X03kRmq1zRHb6
+	 ENeqiw28EPXUZhIBgTCRe3xLXICGp2U4b6hYBS55ttDPOnK54RtWfa8z5XiVyhosfFvun
+	 o74+l+WwByoWSoXltseZ+Wk/ZUCMQ5Re8XAvhyKwkywS8G7Y1Kt/4jAC3hpNI0mQMTWKR
+	 3zlKcEicA2s6r6lzlknqKjrEFXQDnlfTBWYe/LxVWa1o3tBuVbF84tMAcqKoPDyOWpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b2V56qye;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KCiExdv+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=yoseli.org;
+	spf=pass smtp.mailfrom=yoseli.org;
+	dkim=pass header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=XEhEM4kV;
+	arc=none smtp.remote-ip=217.70.183.193
+Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9904606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9904606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB932606A31A;
+	Thu, 10 Dec 2026 06:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB932606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yoseli.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoseli.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b2V56qye;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KCiExdv+
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA004JE3135545
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:29:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=eFI0UbJKR/isQdX7LRBZk0Qq
-	cFxAtbd+sFxVPTbqKgk=; b=b2V56qyeebkAncLivnKpANiVdL/I9EuwrMSPyy3J
-	cZDMn4Nd+Gv1gltpycxUDrY7Tmimycm0x38GDmkQAMJaunxPu/7TLNGS7Xu8+hwZ
-	PFq1o9q9kCpHmisi7DSX4rYkU+neladivk5gQqBXPEU4k4pIaHM7/zYxpqI+erVO
-	Qw6h1rS1WjZ5UCLhsT7GrnFt4wO6V/4k2OoVB8gwqCfoRgn9MKHrsEx5YDgmSh3d
-	cBOssDwoPhyJRlwV33Ol2Fqz6TNzS0GH96MfqmV6CXS18kL/XqB3GTvnO7EFtBLW
-	rH6tgD6bXzhh4et3MzhB5byoEUH2Gr38vtI/laoVfSBF4A==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb522s5t-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:29:30 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce16011b004so623785a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 22:29:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796884168; x=1797488968; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eFI0UbJKR/isQdX7LRBZk0QqcFxAtbd+sFxVPTbqKgk=;
-        b=KCiExdv+JIyaj05/pFYqSGXuhEK7FMCa15jXVleD42m5E/sN0AkSSodU3jsrnYWxTn
-         OjuSUjOlWHcrjn2EENE2XUGM5ha1RkQkejO2v+twPIuSohUJw8SlpmFlXUMyo75UKsiK
-         3o92u6P2VS+FK4Y9P4UgGWXq3wCt1x3N/dh1Bu1AIXR0D6jy9rs/umbVWoZaGz2eonR0
-         F4fzgR/ofpwmk9xHgfw61YIyq36j+ZF05X7SdpqUSO+iz8d4e8x22Com7Ww/SxhCBTfd
-         Z4Iii5HDa9P42CRsY915GjU4+ZIv7jnuiMsbn1kYpPdKpvyRy8Kdx8qH0CTZHzE9MKpx
-         KyQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796884168; x=1797488968;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eFI0UbJKR/isQdX7LRBZk0QqcFxAtbd+sFxVPTbqKgk=;
-        b=1PKXN72wVeHANXWA0kAL3GJNuLiJulzHqshCkmvVRComNeNJlQclMhJyGdcpzMQ3qH
-         XRcBusDSaBwDbUrwMyppRomEI1NxpB0+JvZLMTudw0kS7xgLTetlpi1tOQwrVbyXMHVp
-         peVGcFfE9tM4pVYmOW3UrqYOybsA0+9kQuVLWktQEorQfRNkTzNrSj+c/Wmu9EcCMVt3
-         WDJgKhRp/xriWD1kXDsIdRyxzeyU2H1D0YIwg0zvCtmm2sAC6qU7g7Lf5rmPLie7ZyHK
-         lMmcLnqmCIPM1gNGmS/byuqXHDksQLSXSwVPAOU8zoWlaM3z0BQtFYw8Xx0g5hajvhw/
-         U8oQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdb1w9DfY0TvOgOwfr2RfhA8FuYs2/IoDDSLi0odwxOYZDLmAZhjZj4hEyoz5Pag+u2myCFF38AZGgMcU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9h41k+VuNXzhIlE3pcBpejV78JjPGpbrRnJRY+IJRkM3AR9gL7
-	iEomFJDDnhe4DImLBqzxq/4BBd4OTuZIi+RBf0n+ZV0XmDVVsKmcyKmIu/BvKNRqN0zgvDEyF57
-	/Crl15q8XO+6+1Pob/R6YEnLOkwh3RnjCWs6q4uwzYKl2VQ4XLZuXAMotLs0Z8MHSBXk=
-X-Gm-Gg: AZFdTZeiVAFp8E5ijnn5iaUXUus/Qhwu4Gtwf95tIvRVSGOUhLkyvw9qLN3gE2i3VuD
-	sm4kO8mH1zyTmnb16yRHzlz28xvoTyamueqQvPZN8pdBoJe7kGPVfCzBHQBRCclibMueRob8Nhs
-	TQTChvrNno46fS+4w4fN9TFuuGH64Uhjhq9D/tiDC/uV391LTF5jAZ/Ojq6uZGOypB7YRXMikWs
-	klyflEb5Avyk0GZcPSoFueaPkAPYMZbnJ9GL6h8M0PEGnT8+0F9LjLWyqWMaXRN+fUSs3P8/ET+
-	YtIstL+dts3OeUL9zUXtuliXsTS5ZPVsFdJ/8VvvnQqTkCt47evmqK0CKCWSYjsXWUSftJ8/NYA
-	MZ23dO8YPU1Cfq9DAGJ8I6jiSm1d7ReRqpOCv9pOjCMb3ecJmSgRtmoCi4it1nN/XjOvenZizIi
-	2Fg0kDmTnmk4GoTaM=
-X-Received: by 2002:a05:6a21:4d89:b0:3e2:91f1:387d with SMTP id adf61e73a8af0-41dae6b2f47mr1298752637.19.1796884168494;
-        Wed, 09 Dec 2026 22:29:28 -0800 (PST)
-X-Received: by 2002:a05:6a21:4d89:b0:3e2:91f1:387d with SMTP id adf61e73a8af0-41dae6b2f47mr1298724637.19.1796884168028;
-        Wed, 09 Dec 2026 22:29:28 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1746e81c0sm2810056a12.6.2026.12.09.22.29.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:29:27 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:29:21 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-remoteproc@vger.kernel.org,
-        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: nord: Add EL2 overlay for
- remoteproc SMMU mappings
-Message-ID: <axpGwaUF08fGOtHN@QCOM-aGQu4IUr3Y>
-References: <20261203-nord_soccp_el2_dt_change-v2-0-93a7dfcae3e0@oss.qualcomm.com>
- <20261203-nord_soccp_el2_dt_change-v2-1-93a7dfcae3e0@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=XEhEM4kV
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 05BAB3F62E;
+	Thu, 10 Dec 2026 06:30:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoseli.org; s=gm1;
+	t=1796884220;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=si7k8CEWMRzpC1hgpgDvSiHjuwTlLEHUQTkKLZLLLTc=;
+	b=XEhEM4kVmSyQKHcTJypYbTd8J8gDnR3LVefxF7+zVLxzLqWYpg1+U6+vFFvCj2F7axCFV4
+	Ld/kP2PnOUqQqvz+ti1iTtHHvaqzwpFuhGasd4qF31NicX/RvuQuKLeXeraCpZBu4/5qA7
+	z33lJ2WClzXalqD5j/vKW8E61tu3Oh/Tgb+LuR4L4/Kcbb493VgZ2H+TglJE6BIv1frRNO
+	xzoymlozaZ3lkFiJMh5DrKOkc8dQM6X4FhZDd8vDelxMSj9H8GiL/y7mS4KECfAeGIhF0O
+	8uih3SvHRWx3VAmK+gZcaXMz/8CLKLZ+n17MT0NMoimSq9OEWaYnJlBLIpGlLw==
+Message-ID: <9aae9a25-fafa-4c4d-b356-eedff6ee7129@yoseli.org>
+Date: Thu, 10 Dec 2026 07:30:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,67 +59,566 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-nord_soccp_el2_dt_change-v2-1-93a7dfcae3e0@oss.qualcomm.com>
-X-Proofpoint-GUID: -SsSAUgvEx365PqLG_iVP6tWgGgrCavo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyNSBTYWx0ZWRfX+Sd2S36Ze+Sr
- qEhanqfga33rAXRX3hpAPldIKvDTSlJzX8LKX73uTizQh9CkMRdXHU5yH4G7YggVxuxFcf1aDqQ
- f9wlKPcon2HMZPlQ1O2jKWVPi1bwutDBuj4wZHogmhky8nRdKp+w6KZZJkDk5CK3NwBySCvEnxi
- kPuVSWmI34VdK/ZeMIWvDNQFwzrDTCFtp3NVDsCDn6YliT8TYljWVqLaZ40OJXZJOgmsMicMSav
- 4MS1HpmTfKwaCMDaoOqCI5M3ANj/eICcGIacrwr8FKsELyZ6dSU2PQJHCwKo0GsNiKsIWfEYSDD
- ZBwTiEnKp9wFhnVqhNOX265A6w9v0HNB+aprxdOeN3c4hG8f69MkAQfx7RxUlKg/dVkZlyNgvch
- 167nB9JgZMIppoxzjrqMFRIoIP64V9qAFmu/kqi5QlM1snujjMeQJRERq9XNfSbzxTPB1PsKbFW
- ipkYT78m8hIUHb+lLKA==
-X-Proofpoint-ORIG-GUID: -SsSAUgvEx365PqLG_iVP6tWgGgrCavo
-X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a46ca cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=Rtikj8gkjaPrLKLVVY4A:9 a=CjuIK1q_8ugA:10
- a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyNSBTYWx0ZWRfX/mC4TxOdMJRU
- lAsI2c4RZlK1FigjTogZ6mjlzO5tEJxTM8uz6GVHzQ59P6mmzmPGGwKWy4YqnQ51GkqCMVVyYsD
- YXsmpbXkku04WpT0Ie0aerfMy++kE6M=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
- clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100025
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] hwrng: socfpga-fcs - Add FCS random number
+ generator driver
+To: hang.suan.wang@altera.com, Dinh Nguyen <dinguyen@kernel.org>,
+ linux-kernel@vger.kernel.org, Olivia Mackall <olivia@selenic.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Eric Biggers
+ <ebiggers@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, Frank Li
+ <Frank.Li@nxp.com>, linux-crypto@vger.kernel.org
+Cc: muhammad.nazim.amirul.nazle.asmade@altera.com, tze.yee.ng@altera.com,
+ chee.nouk.phoon@altera.com, genevieve.chan@altera.com,
+ adrian.ho.yin.ng@altera.com
+References: <20261210044711.21178-1-hang.suan.wang@altera.com>
+ <20261210044711.21178-3-hang.suan.wang@altera.com>
+From: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Content-Language: fr-FR, en-US, en-GB
+In-Reply-To: <20261210044711.21178-3-hang.suan.wang@altera.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-GND-Sasl: jeanmichel.hautbois@yoseli.org
+X-GND-Score: -100
+X-GND-Cause: dmFkZTGeC8tQ33/NKfm/lx3ixR10K0MpjouqOhC9wZK3TfCZHkEgESLnYwSw/AvVdUIAJxp2Xe8JuktWWRljNeYwzNWd+msuCMTONLCrfFYOrfayrn2VDIALPMhhNaXjKu40gg95GtwRxk+eKzJuSIpaYr+rleaMgekZJFTC94HIYd1LAHwzCNAMbaBSlNiPVFPZYMAfmyZ36mT5+l4xJooM3Lcysgkp6+0ONX4CPluGSC0Y2YxTzjQDlfrdX8FUr43irBJZR1qinEK/47MFGnxjrFi4ynT0dUpuhHib4qA3/9UY0NL6fWZQMY3DEROOlbwn+Erx/4VY9DNOqYjjTuleGwN+XA0S2NPqvQl7JYoG3L8HXBv7itDGVNqrd+gyL0XLZGLKBBq9FjGsUK3Q0udZDL6hLnn3KHOxX4Zn3m9AxYdgAvZhLRT34bZhT3/Kf6LTtcPgQ1nJa2NkQ6MgRiVMZfxGJYDhg/5QDWNHk0NJ7id1FxBUEuIkdmHX7ple0WUm+IOZD69FiUumdEnjmnboXtcQbIb/uUBTHF5BG7PzkhkeQ9m25aHwdhGNQEJo6EE+RDf+FOD9nBfaxw8/Kg/gkEgQiMA6jBOSlVy1kAIfzMdqoiT/L8fIEQUPEDtZkaIAzWDObI2xfIjCRX8rZsAsGcDLy3G4UUEH//3ySS16NYV3Gg
+X-GND-State: clean
 
-On Thu, Dec 03, 2026 at 08:23:24PM +0530, Anurag Pateriya wrote:
-> Nord boards currently boot Linux under a hypervisor that manages the
-> IOMMU streams of the remote processor firmware. When Linux boots
-> directly at EL2 without the hypervisor, it owns the SMMU and must
-> describe the remoteproc firmware streams itself.
+Hi Hang Suan,
+
+Thanks for your patch !
+
+Le 10/12/2026 à 05:47, hang.suan.wang@altera.com a écrit :
+> From: Hang Suan Wang <hang.suan.wang@altera.com>
 > 
-> Add nord-embedded-el2.dtso carrying the iommus of the ADSP, CDSPs
-
-I can understand that el2.dtso will be used by "embedded" boards only.
-But from the essence of DT describing hardware, I'm not sure we need
-to have "embedded" in naming of EL2 overlay which just adds iommu
-description for remoteprocs defined in nord.dtsi.
-
-I suggest we simply name it nord-el2.dtso to stay sync with other SoCs,
-including Lemans which has gearvm vs. embedded variant but also names
-EL2 overlay as lemans-el2.dtso.
-
-Shawn
-
-> and SoCCP, and apply it to nord-ride-embedded and nord-rrd to build
-> the -el2.dtb variants.
+> Add a hw_random front-end for the SoCFPGA FCS random-number service.
+> The driver owns no session or service-layer state: every request goes
+> through the FCS core, which serializes access to the SDM crypto session
+> and forwards it to the SDM through ATF.
 > 
-> The base DTBs are unchanged, so the existing hypervisor boot flow
-> is unaffected.
+> The Agilex FPGA series generator is an SP 800-90A compliant DRNG hardware
+> block in the SDM, in particular, Agilex 7 is SP 800-90A compliant DRBG
+> generation flow and is seeded with the TRNG hardware block.
 > 
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Signed-off-by: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
+> Unlike existing hw_random drivers, this RNG produces data only if SDM
+> crypto session is open (for example via FCS_IOC_OPEN_SESSION
+> on /dev/socfpga-fcs). The session is held by the FCS service, not by this
+> driver. With no session open, socfpga_fcs_core_engine() returns -ENOTCONN
+> and the error is passed through unchanged: read() on /dev/hwrng fails with
+> it, and the hw_random entropy thread treats it as a transient failure and
+> retries.
+> 
+> The ATF accepts only a non-zero, 4-byte-aligned length, from 4 bytes up to
+> 4080 bytes per request.
+> 
+> The hwrng.quality is left unset. The hw_random core treats 0 as the maximum
+> (1024 bits of entropy per 1024 bits of input), which matches a
+> conditioned SP 800-90A DRNG, so the driver claims no separate estimate.
+> 
+> Signed-off-by: Hang Suan Wang <hang.suan.wang@altera.com>
 > ---
->  arch/arm64/boot/dts/qcom/Makefile               |  8 +++++++
->  arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso | 32 +++++++++++++++++++++++++
->  2 files changed, 40 insertions(+)
+>   MAINTAINERS                                |   1 +
+>   drivers/char/hw_random/Kconfig             |  12 ++
+>   drivers/char/hw_random/Makefile            |   1 +
+>   drivers/char/hw_random/socfpga-fcs-rng.c   | 133 +++++++++++++++++++++
+>   drivers/firmware/socfpga-fcs-core.c        |  71 +++++++----
+>   drivers/firmware/socfpga-fcs.c             |  33 +++++
+>   include/linux/firmware/intel/socfpga-fcs.h |  23 ++--
+>   7 files changed, 245 insertions(+), 29 deletions(-)
+>   create mode 100644 drivers/char/hw_random/socfpga-fcs-rng.c
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 8fed8012195a..52e8650d22eb 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -981,6 +981,7 @@ L:	linux-kernel@vger.kernel.org
+>   S:	Maintained
+>   F:	Documentation/ABI/testing/sysfs-devices-platform-stratix10-fcs
+>   F:	Documentation/misc-devices/socfpga-fcs.rst
+> +F:	drivers/char/hw_random/socfpga-fcs-rng.c
+>   F:	drivers/firmware/socfpga-fcs*
+>   F:	include/linux/firmware/intel/socfpga-fcs*
+>   F:	include/uapi/misc/socfpga-fcs*
+> diff --git a/drivers/char/hw_random/Kconfig b/drivers/char/hw_random/Kconfig
+> index d3108991c251..9ebb52536854 100644
+> --- a/drivers/char/hw_random/Kconfig
+> +++ b/drivers/char/hw_random/Kconfig
+> @@ -648,6 +648,18 @@ config HW_RANDOM_QCOM
+>   	  To compile this driver as a module, choose M here. The
+>   	  module will be called qcom-rng. If unsure, say N.
+>   
+> +config HW_RANDOM_SOCFPGA_FCS
+> +	tristate "Altera SoCFPGA FCS Random Number Generator support"
+> +	depends on ALTERA_SOCFPGA_FCS
+> +	help
+> +	  This driver provides support for the random number generator
+> +	  of the Altera SoCFPGA FPGA Crypto Service (FCS) in the Secure
+> +	  Device Manager, through the FCS core engine. It can only be
+> +	  used while an FCS crypto session is open.
+> +
+> +	  To compile this driver as a module, choose M here. The
+> +	  module will be called socfpga-fcs-rng. If unsure, say N.
+> +
+>   endif # HW_RANDOM
+>   
+>   config UML_RANDOM
+> diff --git a/drivers/char/hw_random/Makefile b/drivers/char/hw_random/Makefile
+> index 8fce2aa6cf7d..8496471d568b 100644
+> --- a/drivers/char/hw_random/Makefile
+> +++ b/drivers/char/hw_random/Makefile
+> @@ -55,3 +55,4 @@ obj-$(CONFIG_HW_RANDOM_ROCKCHIP) += rockchip-rng.o
+>   obj-$(CONFIG_HW_RANDOM_JH7110) += jh7110-trng.o
+>   obj-$(CONFIG_HW_RANDOM_XILINX) += xilinx-trng.o
+>   obj-$(CONFIG_HW_RANDOM_QCOM) += qcom-rng.o
+> +obj-$(CONFIG_HW_RANDOM_SOCFPGA_FCS) += socfpga-fcs-rng.o
+> diff --git a/drivers/char/hw_random/socfpga-fcs-rng.c b/drivers/char/hw_random/socfpga-fcs-rng.c
+> new file mode 100644
+> index 000000000000..17b91b5d63fb
+> --- /dev/null
+> +++ b/drivers/char/hw_random/socfpga-fcs-rng.c
+> @@ -0,0 +1,133 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Altera SoCFPGA hardware random number generator driver
+> + *
+> + * Copyright (c) 2026 Altera Corporation
+> + *
+> + * Front-end for the FCS random number service. This driver contains no
+> + * session, locking or service-layer logic: the FCS core
+> + * (drivers/firmware/socfpga-fcs-core.c) is the sole owner of the SDM
+> + * crypto session and serializes every request. The RNG can only be
+> + * used while a session is open (e.g. via FCS_IOC_OPEN_SESSION on
+> + * /dev/socfpga-fcs); socfpga_fcs_core_engine() reports -ENOTCONN otherwise.
+> + * The error is passed through unchanged. The hwrng core's background
+> + * entropy thread treats it as a transient failure and retries after a
+> + * delay, while a read() on /dev/hwrng fails with it.
+> + */
+> +
+> +#include <linux/err.h>
+> +#include <linux/firmware/intel/socfpga-fcs.h>
+> +#include <linux/hw_random.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/random.h>
+> +#include <linux/slab.h>
+> +#include <linux/unaligned.h>
+> +
+> +/* Maximum bytes returned by one FCS_DEV_RANDOM_NUMBER_GEN_EXT request. */
+> +#define FCS_RANDOM_EXT_MAX_BYTES	(1020 * 4)
+> +
+> +/*
+> + * The Agilex family SDM prefixes the random data with a 12-byte response
+> + * header that consists of session ID (4), context ID (4), crypto parameter
+> + * size (2), DRNG output type (1), crypto process stage (1).
+> + */
+> +#define FCS_AGILEX_RNG_RESP_HDR_SIZE	12
+> +
+> +/* Offset of the context ID in the response header. */
+> +#define FCS_AGILEX_RNG_CONTEXT_ID_OFFSET	4
+> +
+> +struct socfpga_fcs_rng {
+> +	struct socfpga_fcs_priv *fcs;
+> +	struct hwrng rng;
+> +};
+> +
+> +static int socfpga_fcs_rng_read(struct hwrng *rng, void *buf, size_t max,
+> +				bool wait)
+> +{
+> +	struct socfpga_fcs_rng *frng = container_of(rng, struct socfpga_fcs_rng,
+> +						    rng);
+> +	struct fcs_cmd_params params = { };
+> +	size_t len;
+> +	int ret;
+> +
+> +	/* ATF requires a non-zero, 4-byte aligned request size. */
+> +	len = min_t(size_t, max, FCS_RANDOM_EXT_MAX_BYTES) & ~3UL;
+> +	if (!len)
+> +		return -EINVAL;
+> +
+> +	params.dst = buf;
+> +	params.dst_len = len;
+> +	/*
+> +	 * SDM requires a non-zero context ID per request; this wrapper
+> +	 * generates it.
+> +	 */
+> +	params.context_id = get_random_u32_above(0);
+> +
+> +	/*
+> +	 * No file owns this read. NULL is accepted only for the RNG
+> +	 * command; the session must already be open.
+> +	 */
+> +	ret = socfpga_fcs_core_engine(frng->fcs, NULL,
+> +				      FCS_DEV_RANDOM_NUMBER_GEN_EXT,
+> +				      &params, wait);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (params.status || params.dst_len <= FCS_AGILEX_RNG_RESP_HDR_SIZE)
+> +		return -EIO;
+> +
+> +	if (get_unaligned_le32(buf + FCS_AGILEX_RNG_CONTEXT_ID_OFFSET) !=
+> +	    params.context_id)
+> +		return -EIO;
+> +
+> +	/* Pass random number data to the caller */
+> +	params.dst_len -= FCS_AGILEX_RNG_RESP_HDR_SIZE;
+> +	memmove(buf, buf + FCS_AGILEX_RNG_RESP_HDR_SIZE, params.dst_len);
+> +
+> +	return params.dst_len;
+> +}
+> +
+> +static void socfpga_fcs_rng_put(void *data)
+> +{
+> +	socfpga_fcs_put(data);
+> +}
+> +
+> +static int socfpga_fcs_rng_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct socfpga_fcs_rng *frng;
+> +	int ret;
+> +
+> +	frng = devm_kzalloc(dev, sizeof(*frng), GFP_KERNEL);
+> +	if (!frng)
+> +		return -ENOMEM;
+> +
+> +	/* The parent (stratix10-fcs) publishes its state as drvdata. */
+> +	frng->fcs = dev_get_drvdata(dev->parent);
+> +	if (!frng->fcs)
+> +		return -EPROBE_DEFER;
+> +
+> +	socfpga_fcs_get(frng->fcs);
+> +	ret = devm_add_action_or_reset(dev, socfpga_fcs_rng_put, frng->fcs);
+> +	if (ret)
+> +		return ret;
+> +
+> +	frng->rng.name = "socfpga-fcs-rng";
+> +	frng->rng.read = socfpga_fcs_rng_read;
+> +
+> +	return devm_hwrng_register(dev, &frng->rng);
+
+With quality left at 0, hwrng_register() sets it to 1024, so this driver 
+becomes the current rng as soon as it probes, ahead of any hwrng with a 
+lower quality.
+
+As long as no process holds a session on /dev/socfpga-fcs, every read 
+fails with -ENOTCONN, you said it on top of this mail: hwrng_fillfn() 
+sleeps 10 seconds and retries forever, and reads on /dev/hwrng return 
+the error.
+
+Since only one session can be open at a time, keeping one open just to 
+feed /dev/hwrng would also lock out the SDOS users. The entropy source 
+then depends on what an unrelated process does with /dev/socfpga-fcs.
+
+The service layer already has COMMAND_FCS_RANDOM_NUMBER_GEN 
+(INTEL_SIP_SMC_FCS_RANDOM_NUMBER), which needs no session and has no 
+in-tree user today. Is it not available on Agilex 5? If it is, would it 
+not be a better fit for a hwrng?
+
+If the session is really required, the driver could open its own session 
+in .init and close it in .cleanup. With quality at 1024 it becomes the 
+current rng at probe, though, so it would hold the session from then 
+on... I suspect the single session limit rules that out with SDOS?
+
+> +}
+> +
+> +static struct platform_driver socfpga_fcs_rng_driver = {
+> +	.driver = {
+> +		.name = "socfpga-fcs-rng",
+> +	},
+> +	.probe = socfpga_fcs_rng_probe,
+> +};
+> +module_platform_driver(socfpga_fcs_rng_driver);
+> +
+> +MODULE_LICENSE("GPL");
+> +MODULE_AUTHOR("Hang Suan Wang <hang.suan.wang@altera.com>");
+> +MODULE_DESCRIPTION("Altera SoCFPGA FCS Random Number Generator (RNG) driver");
+> +MODULE_ALIAS("platform:socfpga-fcs-rng");
+> diff --git a/drivers/firmware/socfpga-fcs-core.c b/drivers/firmware/socfpga-fcs-core.c
+> index 365cafb46545..b40877d3782d 100644
+> --- a/drivers/firmware/socfpga-fcs-core.c
+> +++ b/drivers/firmware/socfpga-fcs-core.c
+> @@ -99,7 +99,8 @@ static int fcs_svc_send_sync(struct socfpga_fcs_priv *priv,
+>    * @msg: service-layer message to send
+>    * @timeout: time to wait for the response
+>    *
+> - * Return: 0 on success, negative errno on failure.
+> + * Return: 0 once the transaction completed, negative errno on transport
+> + *         failure or timeout.
+>    */
+>   static int fcs_svc_send_async(struct socfpga_fcs_priv *priv,
+>   			      struct stratix10_svc_client_msg *msg,
+> @@ -238,6 +239,22 @@ static int fcs_svc_send_request(struct socfpga_fcs_priv *priv,
+>   		msg->command = COMMAND_FCS_SDOS_DATA_EXT;
+>   		break;
+>   
+> +	case FCS_DEV_RANDOM_NUMBER_GEN_EXT:
+> +		if (!params) {
+> +			ret = -EINVAL;
+> +			break;
+> +		}
+> +		dev_dbg(priv->client.dev, "Sending command: COMMAND_FCS_RANDOM_NUMBER_GEN_EXT with session_id: 0x%x, context_id: 0x%x, len: 0x%x\n",
+> +			priv->session_id, params->context_id,
+> +			params->dst_len);
+> +		msg->arg[0] = priv->session_id;
+> +		msg->arg[1] = params->context_id;
+> +		/* The svc layer passes msg->payload as the destination. */
+> +		msg->payload = params->dst;
+> +		msg->payload_length = params->dst_len;
+> +		msg->command = COMMAND_FCS_RANDOM_NUMBER_GEN_EXT;
+> +		break;
+> +
+>   	default:
+>   		dev_err(priv->client.dev, "Unknown command: 0x%x\n", command);
+>   		ret = -EINVAL;
+> @@ -257,17 +274,30 @@ static int fcs_svc_send_request(struct socfpga_fcs_priv *priv,
+>   	return ret;
+>   }
+>   
+> +/*
+> + * fcs_non_owner_command() - commands that may run without the session owner
+> + *
+> + * The caller does not hold the file that opened the session. Every other
+> + * command must be issued by that file.
+> + */
+> +static bool fcs_non_owner_command(enum fcs_command_code command)
+> +{
+> +	return command == FCS_DEV_RANDOM_NUMBER_GEN_EXT;
+> +}
+> +
+>   /*
+>    * fcs_seq_begin() - start a serialized FCS request
+>    *
+>    * Takes @priv->lock and checks the device is present, a session is
+> - * open and @owner owns it.
+> + * open, and @owner may run @command. A caller that is not the session
+> + * owner is accepted only for commands from fcs_non_owner_command().
+> + * Any other caller must be the file that opened the session.
+>    *
+>    * Return: 0 on success, with @priv->lock held; negative errno on
+>    * failure, with the lock dropped.
+>    */
+> -static int fcs_seq_begin(struct socfpga_fcs_priv *priv,
+> -			 const void *owner, bool wait)
+> +static int fcs_seq_begin(struct socfpga_fcs_priv *priv, const void *owner,
+> +			 enum fcs_command_code command, bool wait)
+>   {
+>   	int ret;
+>   
+> @@ -288,7 +318,12 @@ static int fcs_seq_begin(struct socfpga_fcs_priv *priv,
+>   		goto unlock;
+>   	}
+>   
+> -	if (priv->session_owner != owner) {
+> +	if (!owner) {
+> +		if (!fcs_non_owner_command(command)) {
+
+This lets any in-kernel caller run the RNG command on a session opened 
+by a userspace process, which until now only its owner could use. Is the 
+SDM fine with requests from two different parties interleaving on the 
+same session? If so, it would be worth saying it explicitly in the 
+commit message, as it relaxes the ownership rule added in the previous 
+series.
+
+> +			ret = -EPERM;
+> +			goto unlock;
+> +		}
+> +	} else if (priv->session_owner != owner) {
+>   		ret = -EPERM;
+>   		goto unlock;
+>   	}
+> @@ -327,18 +362,6 @@ static int fcs_engine_step_locked(struct socfpga_fcs_priv *priv,
+>   	if (!params->context_id)
+>   		return -EINVAL;
+>   
+> -	/*
+> -	 * Copy-out below treats the firmware response value as a byte
+> -	 * count, which is only defined for SDOS. Reject
+> -	 * an output buffer for any other command instead of silently
+> -	 * misinterpreting that value.
+> -	 */
+> -	if (params->dst && command != FCS_DEV_SDOS_DATA_EXT) {
+> -		dev_err(priv->client.dev,
+> -			"copy-out not supported for command %d\n", command);
+> -		return -EINVAL;
+> -	}
+> -
+>   	params->status = 0;
+>   	params->status_valid = false;
+>   
+> @@ -393,14 +416,15 @@ static int fcs_engine_step_locked(struct socfpga_fcs_priv *priv,
+>   /**
+>    * socfpga_fcs_core_engine() - run one FCS command
+>    * @priv: state returned by fcs_init()
+> - * @owner: token passed to fcs_ctx_begin() when the session was opened
+> + * @owner: token passed to fcs_ctx_begin() when the session was opened.
+> + *         NULL is accepted only for FCS_DEV_RANDOM_NUMBER_GEN_EXT.
+>    * @command: FCS command code to send
+>    * @params: command parameters, with a caller-generated context ID
+>    * @wait: true to wait for the lock, false to return -EAGAIN if busy
+>    *
+> - * Takes @priv->lock, checks the session, sends the command and copies
+> - * the output back. The SDM status is stored in @params->status, valid
+> - * only when @params->status_valid is set.
+> + * Takes @priv->lock, checks the session and the owner, sends the command
+> + * and copies the output back. The SDM status is stored in
+> + * @params->status, valid only when @params->status_valid is set.
+>    *
+>    * Return: 0 if the transaction completed, negative errno otherwise.
+>    */
+> @@ -410,7 +434,7 @@ int socfpga_fcs_core_engine(struct socfpga_fcs_priv *priv, const void *owner,
+>   {
+>   	int ret;
+>   
+> -	ret = fcs_seq_begin(priv, owner, wait);
+> +	ret = fcs_seq_begin(priv, owner, command, wait);
+>   	if (ret)
+>   		return ret;
+>   
+> @@ -419,6 +443,7 @@ int socfpga_fcs_core_engine(struct socfpga_fcs_priv *priv, const void *owner,
+>   
+>   	return ret;
+>   }
+> +EXPORT_SYMBOL_GPL(socfpga_fcs_core_engine);
+>   
+>   /**
+>    * fcs_open_session_locked() - open a crypto session on the SDM
+> @@ -771,6 +796,7 @@ void socfpga_fcs_get(struct socfpga_fcs_priv *priv)
+>   {
+>   	kref_get(&priv->refcount);
+>   }
+> +EXPORT_SYMBOL_GPL(socfpga_fcs_get);
+>   
+>   /**
+>    * socfpga_fcs_put() - drop a reference on the FCS state
+> @@ -780,6 +806,7 @@ void socfpga_fcs_put(struct socfpga_fcs_priv *priv)
+>   {
+>   	kref_put(&priv->refcount, fcs_kref_release);
+>   }
+> +EXPORT_SYMBOL_GPL(socfpga_fcs_put);
+>   
+>   /**
+>    * fcs_mark_removed() - refuse further operations after the device is gone
+> diff --git a/drivers/firmware/socfpga-fcs.c b/drivers/firmware/socfpga-fcs.c
+> index c4a0c96ccca9..51812d409304 100644
+> --- a/drivers/firmware/socfpga-fcs.c
+> +++ b/drivers/firmware/socfpga-fcs.c
+> @@ -235,6 +235,30 @@ static int fcs_driver_probe(struct platform_device *pdev)
+>   		return dev_err_probe(dev, ret, "Failed to register misc device\n");
+>   	}
+>   
+> +	/*
+> +	 * Spawn the hwrng front-end as a child device. It discovers this
+> +	 * state through dev_get_drvdata(dev->parent) and only ever calls
+> +	 * socfpga_fcs_core_engine(); a failure here is non-fatal, SDOS keeps
+> +	 * working without the RNG.
+> +	 */
+> +	if (!IS_ENABLED(CONFIG_HW_RANDOM_SOCFPGA_FCS))
+> +		return 0;
+> +
+> +	priv->rng_pdev = platform_device_alloc("socfpga-fcs-rng",
+> +					       PLATFORM_DEVID_NONE);
+> +	if (!priv->rng_pdev) {
+> +		dev_warn(dev, "failed to allocate socfpga-fcs-rng device\n");
+> +	} else {
+> +		priv->rng_pdev->dev.parent = dev;
+> +		ret = platform_device_add(priv->rng_pdev);
+> +		if (ret) {
+> +			dev_warn(dev, "failed to add socfpga-fcs-rng device: %d\n",
+> +				 ret);
+> +			platform_device_put(priv->rng_pdev);
+> +			priv->rng_pdev = NULL;
+> +		}
+> +	}
+> +
+>   	return 0;
+>   }
+>   
+> @@ -246,6 +270,12 @@ static void fcs_driver_remove(struct platform_device *pdev)
+>   {
+>   	struct socfpga_fcs_priv *priv = platform_get_drvdata(pdev);
+>   
+> +	/* Unregister the hwrng child first so it stops calling the engine. */
+> +	if (priv->rng_pdev) {
+> +		platform_device_unregister(priv->rng_pdev);
+> +		priv->rng_pdev = NULL;
+> +	}
+> +
+>   	/*
+>   	 * misc_deregister() does not wait for open files. Tear the svc
+>   	 * channel down here (parent may free it as soon as remove returns);
+> @@ -295,3 +325,6 @@ MODULE_LICENSE("GPL");
+>   MODULE_DESCRIPTION("Altera SoCFPGA FCS SDOS encrypt/decrypt driver");
+>   MODULE_AUTHOR("Altera Corporation");
+>   MODULE_ALIAS("platform:stratix10-fcs");
+> +#if IS_ENABLED(CONFIG_HW_RANDOM_SOCFPGA_FCS)
+> +MODULE_SOFTDEP("post: socfpga-fcs-rng");
+> +#endif
+> diff --git a/include/linux/firmware/intel/socfpga-fcs.h b/include/linux/firmware/intel/socfpga-fcs.h
+> index 4d2d9f538b16..8ddc5d434e3c 100644
+> --- a/include/linux/firmware/intel/socfpga-fcs.h
+> +++ b/include/linux/firmware/intel/socfpga-fcs.h
+> @@ -57,8 +57,10 @@ struct fcs_sdos_req {
+>    *                         socfpga_fcs_core_engine()
+>    * @src: kernel input buffer, or NULL for output-only commands
+>    * @src_len: bytes in @src
+> - * @dst: kernel output buffer, or NULL for input-only commands; only
+> - *       FCS_DEV_SDOS_DATA_EXT supports one in this series
+> + * @dst: kernel output buffer, or NULL for input-only commands.
+> + *       FCS_DEV_SDOS_DATA_EXT and FCS_DEV_RANDOM_NUMBER_GEN_EXT use one;
+> + *       the engine treats the firmware response value as the number of
+> + *       bytes produced.
+>    * @dst_len: on entry the capacity of @dst, on return the bytes produced
+>    * @context_id: SDM context ID, generated by the caller
+>    * @arg: per-command scalars, passed as message arg[2]/arg[3]
+> @@ -85,6 +87,8 @@ struct socfpga_fcs_priv {
+>   	struct stratix10_svc_chan *chan;
+>   	struct stratix10_svc_client client;
+>   	struct miscdevice miscdev;
+> +	/* Child device for the hwrng front-end, owned by socfpga-fcs.c. */
+> +	struct platform_device *rng_pdev;
+>   	/*
+>   	 * Held by the driver and by every open file. An fd may outlive
+>   	 * driver detach, so this state is not devm-managed: the firmware
+> @@ -114,8 +118,9 @@ struct socfpga_fcs_priv {
+>   	bool session_opened;
+>   	/*
+>   	 * Opaque token of whoever opened the session (the struct file for
+> -	 * the ioctl front end); guarded by @lock. Only the owner may run
+> -	 * commands on the session or close it. Compared, never dereferenced.
+> +	 * the ioctl front end); guarded by @lock. Only that owner may run
+> +	 * ioctl commands on the session or close it. A NULL owner is
+> +	 * accepted only for the RNG command. Compared, never dereferenced.
+>   	 */
+>   	const void *session_owner;
+>   	u32 atf_version[3];
+> @@ -126,6 +131,7 @@ enum fcs_command_code {
+>   	FCS_DEV_CRYPTO_OPEN_SESSION,
+>   	FCS_DEV_CRYPTO_CLOSE_SESSION,
+>   	FCS_DEV_SDOS_DATA_EXT,
+> +	FCS_DEV_RANDOM_NUMBER_GEN_EXT,
+>   	FCS_DEV_ATF_VERSION,
+>   };
+>   
+> @@ -144,15 +150,18 @@ void fcs_mark_removed(struct socfpga_fcs_priv *priv);
+>   int fcs_get_atf_version(struct socfpga_fcs_priv *priv, u32 *version);
+>   
+>   /*
+> - * Open/close a session. Only one session may be open, and only its
+> - * owner may use or close it. Each takes @priv->lock itself.
+> + * Open/close a session. Only one session may be open, and only the same
+> + * owner that opened the session can close the session. Each takes @priv->lock
+> + * itself.
+>    */
+>   int fcs_ctx_begin(struct socfpga_fcs_priv *priv, const void *owner);
+>   int fcs_ctx_end(struct socfpga_fcs_priv *priv, const void *owner);
+>   
+>   /*
+>    * Run one FCS command on the core engine. @owner must be the session
+> - * owner; see the kernel-doc in socfpga-fcs-core.c.
+> + * owner, except for FCS_DEV_RANDOM_NUMBER_GEN_EXT, which accepts NULL.
+> + * The session must already be open. See the kernel-doc in
+> + * socfpga-fcs-core.c.
+>    */
+>   int socfpga_fcs_core_engine(struct socfpga_fcs_priv *priv, const void *owner,
+>   			    enum fcs_command_code command,
 
