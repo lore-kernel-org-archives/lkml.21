@@ -1,98 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908685;
-	b=arB6pkoDUi/WpoA8EgP+7kTSdmwANAxxUDPiM4SjDZ5799RH41zRkG8PkKKd5XTVHXnN
-	 y6eJiBOSOXj0EUi/kZEis+tFGaUVyVwmHjzn5jelojpmwzt9c9avMENuyn7bG8BLCCFqu
-	 8yWPJFT3GXPeiThHiIEN999Mer2LWla6ObhFH1p5H2Sb1LA4L3tJvzt399sqMNRvVQ5Jk
-	 kGL5vYnQUvucBr+qX/3rqlCfiANYhHloOP7BhJ3IvhyzLpMyR9PTlXEtefMviimLmVpJT
-	 brVPo85P5L6W2f9B1ak/fFMYS5v6SLb+HVO8xlx8U/DxUYPHK10vBlNm8Vuna3Ivj2g==
+	t=1796908726;
+	b=oC0EYsF+2S+yPKgiU4MksM2OrEUo1HT6nFQO9nuzcTOVdZWS+ZIutqscNfwN3SbLWuz4
+	 9WMpD8NAlsyCgbev1JFw/JKn2W7wi/d+nQElUkW6VoRVDUreKMnTWxkzdIbOsINss1SAs
+	 xEx13mWu61vOjc9WzgmIyGQg9YhntJzkBVDj7sIq1kvUbG1/ZxmVxWzA3F9wu85IzOO/v
+	 lba5CMfseBn9TTbW3gghbrVa6qRzAERMFuacscN1zebuauVRUTXhIk8JUBR8ql1fqyxPt
+	 vnOb0ry0UbysKZ3p0hnhMH2fNv5tTvJ7FMHdtDrq+lK0xRo+YdSsrxLK+0bbbCjBU9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908685;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ezi1UImVMve3ejsJnrgmeir5WNK18qNwKzfhd45T52U=;
-	b=rFFmPzTQ8TfzFfxlEOGoglnGfUWWFAVk41kBVgIX25WDUCcohdCsRrE8l4EkW8shwdc2
-	 xQ9xCd1cAv5G06kcZwJANAueTm2kutyZnVMCqFKBM6PdcH2RwbPBcLUmosv4s0pne8J22
-	 kaHZYU6fm8WoPpJlMGglVWOdYKKmkltsexz3gX0xwzcf+bhJCuKrfmGKpfdi23HKtu3i+
-	 nox4QK9hCvVVXOISIEh372pQt0IYtuoE/L2kKffx1P9lWIKeDRkkqFBpiYas5nlo1P+Gy
-	 7a5aLCfw9L7s5P8WvbvxpaX90j5KHyryuWi+HsRAMwNLmyad6WWhZVRq1/lZLQOznGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908726;
+	h=DMARC-Filter:DKIM-Signature:Date:Content-Transfer-Encoding:
+	 Message-Id:From:Mime-Version:X-Lms-Return-Path:X-Original-From:Cc:
+	 Subject:X-Mailer:Content-Type:To;
+	bh=yl85lvcyx12GnJk4XCORytG+wolgTZtlchV/SNMPjBY=;
+	b=MS8/b9mvyiK4spVfvv4gwRs/p0AJiaUeiIJTqXZw5Mkuuagce6XM5gMnK7wQtvQmiLqN
+	 6HPjPPUUCeiHqqPsKrpx9BrOpe3O1Ufe53sWLO+tdN6qNe23ScWkaW/Ee3s4EaDJOBT8R
+	 rZbp/Ek8e1KneepeaBY78mYkuJip5S2egnDYw074bRnIihZqRfUbSSvJQ56kOagyJDILW
+	 l/GaEzJhYldRhlIc/0nyvWYxpNoXy88gkCGDavdRfT4q4A8AmVycd1eV43lFdSMrbw42M
+	 KeVHMuitbwTQpgH6HDj1V6MYxnI2liEoqy9tsqGUt49CeSyPl5g+yyN9PPZODqy+Ocw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=b1x6FV0g;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJXJEGkD;
+	arc=none smtp.remote-ip=209.127.231.111
+Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFBD606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEFBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D43D9606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D43D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=b1x6FV0g
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a32576da88so1303348f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:18:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796908683; x=1797513483; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ezi1UImVMve3ejsJnrgmeir5WNK18qNwKzfhd45T52U=;
-        b=b1x6FV0gEHjkGIpbTaL2eLXsb4zEr9NLKfNgnoOtt/tAfXDgHOeVRbexr3SVsQp+CG
-         9HfX9CLavLujmVJTJo2uIk/s3PVkpLp8Wjgzw+fU3OxtzC1OploFEhIwRQ+EI0Qh7pSi
-         V0OU+czu5OXQMV8f5MG9bW2gVfdE4UOFnhdH9unhpjU2XT60F2eqdEY4GNStOMI/AccX
-         f4ce3+nqQOqaYyl90tiB6UzgCgiF6pkQ2YYG1ymaStM8VDVW/dYEe1VmnqNuk3Vf7mMq
-         WXwDOvMTPV9duWhCRKzfzxN2BU9Rvm0eOemU9+2ayK6KP26YlISpUW+yjCNd92+Wf4JG
-         8xUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908683; x=1797513483;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ezi1UImVMve3ejsJnrgmeir5WNK18qNwKzfhd45T52U=;
-        b=sy6TK8zYKCoJA5gncnMPXSHlGCPj6oIku/wXgmR7MeZUmNQUnqYjSOPGJrbAZPQUtI
-         T45u6hw41r8t0pXC7sUFRqeEofNLBB3emBPKZs+4Hxh3dWJXMzhMA5LYqxpm/lt/z8Bi
-         SZ9j0UlNN99IbKFHuKSY/Sg3apvwCDBYvXP9UJYQbniK4KQ7iEAMjAdTiKjROe/33eZs
-         eYmS1P1W1SYUU4Pxx2kVgcuIqosSEY6AO2jBd0ew5IRocFlcNdKAtpabdbLFcF2Jqo1D
-         QZcQktwyyhXKa6WICDnwlWx9ox57xsGEdriJg5Ms/B6MkXaocyFOSo19wHDgbdmcIrw5
-         FH3g==
-X-Forwarded-Encrypted: i=1; AL+hErHQtgc2pMSTHxaiJ/ly/QcE7T7D60syWVuQZhv8F7vx7PCFWSuNP+ZMScFCRjJaUsN3zS0N8uhWITApm5Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEv81LRcy5nU1+ozRU14naLyJjwGf/D4c2kh+oiUgJMW7LV0Fge
-	fpAwaPKGcRhYwKuT0DlufLa0bcleUHZQZNKHdYTkaPh/hi6UukuTYRC7mXrjkFGHFn8=
-X-Gm-Gg: AZFdTZeLdqFq9p0TYvF+z5SVSY3oXcIQ4YXP63W8Wy09Ga3bp0Jrab+6e8WzmV3GSbN
-	X0iGqlXUmbMd/pqiW5a8+DncB3BVzaESignYqtJ7mXTnB5PXrne1+CPCPKJoVLDy+JxXQqgecN1
-	Y/CttAOzoCQMQwitSXnAlqWLz73IngeCYw6VqqBlPrJq8S/U5xQny7gSkYJXvmPGnKkFyVLXMHz
-	JSkQ5DuaIBRWLIkNiOnnVZBiwZhRyMyAruYZmpigKR2HXe83KmpwBbPgT+QWY6Lhm8J8wW8J9f9
-	pAmja4yGE1CGI8Ld3t92C1cCmllJpln8KuzDymNg4khNdDwQroi4AOPHaNUD/AtOnRg0QpOwaaJ
-	LS40ufDK3ugXIsp4RQfq5G3oB9LRO4vZCLHUXDa3nY/7U5ueU6nAxIWkvdXJzHFU2kkIdE0mcvx
-	qYL28Z/BTwacliOod3M+jG/HKf2exI14Ai+n7CX4U0Q2Rb32suxhxUWEUkCoX6t06KJ/Iws6TF6
-	p8Tn+B8E4sMheFF36HdsXp8/pQGfKWj76GJEOl7BiVGGcnHBu3e+Y3z5vxwXQccOglHQ9iuqN/E
-	gL91gzY1Xnvv+Q8oxRMb7wRm3n0tAKgQ5eP9K/aC8e0=
-X-Received: by 2002:a05:6000:188e:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e046db9a4cmr11952583f8f.11.1796908683252;
-        Thu, 10 Dec 2026 05:18:03 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm12276251f8f.35.2026.12.10.05.18.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:18:02 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:18:01 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: SJ Park <sj@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <guroan@gmail.com>, linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] mm, memcg: memcg is tracking changes through a
- dedictated git tree
-Message-ID: <axqmiapQMdRk-zYn@tiehlicka>
-References: <20261207140755.25489-1-mhocko@kernel.org>
- <20261208013953.94048-1-sj@kernel.org>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJXJEGkD
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796908720; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=yl85lvcyx12GnJk4XCORytG+wolgTZtlchV/SNMPjBY=;
+ b=dJXJEGkDhZOK1i8OIx1ATwC/4mZiUYMe2/eMXpPC0tjFHp9pJBnJVnu8mXTxLjpQJPFetU
+ e0PJ+/aVLEjBGZlye9E8NwtIVDKBhzBYj8JQ0JjCsRTL8IHNYck2eaLTRJ2Vt/qFRyU4ld
+ nKpuZd64HTPUGWpgn7Ou4olu2fJO1C0RcLwmErGXaHi1Yl0fzX3FiqgaXKft+7sxApwPQ2
+ XE0f13AyhUO6gscAOiFFJPsA6RVaz2bx3pvAun4WXkcjVWI2CAclml94ruZNDg4MlbMaMa
+ NFTwdBjE+MdcEGgfmXf7bEw6RGx0zR0Rf5Dx9MALe+bK0swXz3wxPAMac67Blw==
+Date: Thu, 10 Dec 2026 13:18:14 +0000
+Content-Transfer-Encoding: 7bit
+Message-Id: <cover.1796907506.git.changfengnan@bytedance.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,46 +55,139 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208013953.94048-1-sj@kernel.org>
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b1aa6ae+bdd727+vger.kernel.org+changfengnan@bytedance.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+Cc: "Josef Bacik" <josef@toxicpanda.com>, "Yu Kuai" <yukuai@fygo.io>, 
+	"Christoph Hellwig" <hch@lst.de>, 
+	"Christian Brauner" <brauner@kernel.org>, 
+	"Nilay Shroff" <nilay@linux.ibm.com>, 
+	"Paul E. McKenney" <paulmck@kernel.org>, <linux-block@vger.kernel.org>, 
+	<cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
+Subject: [PATCH v2 0/4] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
+X-Mailer: git-send-email 2.39.5
+Content-Type: text/plain; charset=UTF-8
+To: "Tejun Heo" <tj@kernel.org>, "Jens Axboe" <axboe@kernel.dk>
 
-On Mon 07-12-26 17:39:52, SJ Park wrote:
-> On Mon,  7 Dec 2026 15:07:55 +0100 Michal Hocko <mhocko@kernel.org> wrote:
-> 
-> > From: Michal Hocko <mhocko@suse.com>
-> > 
-> > memcg related changes (those that are covered by "CONTROL GROUP - MEMORY
-> > RESOURCE CONTROLLER (MEMCG)" MAINTAINERS entries) are maintained through
-> > a dedicated git (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git)
-> > tree. PRs will then be routed through David's mm tree.
-> > 
-> > This is effective since 7.4 release cycle concludes.
-> > 
-> > Signed-off-by: Michal Hocko <mhocko@suse.com>
-> > ---
-> >  MAINTAINERS | 1 +
-> >  1 file changed, 1 insertion(+)
-> > 
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 9b112419e48b..87fd8c40cad4 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -6870,6 +6870,7 @@ R:	Muchun Song <muchun.song@linux.dev>
-> >  R:	Harry Yoo <harry@kernel.org>
-> >  L:	cgroups@vger.kernel.org
-> >  L:	linux-mm@kvack.org
-> > +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
-> 
-> FWIW, I found most other mm component sections have branch names, too.  Would
-> it makes sense to add the suggested patch baseline branch here?
+Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
+BLK_CGROUP=y is on in every MEMCG=y build with BLOCK=y.  On single-CPU
+io_uring 4K random reads, BLK_CGROUP=n gets up to ~12% more IOPS in a
+non-root cgroup and up to ~7% more in the root cgroup (root-only;
+2.4-5.9% with active cgroups) than BLK_CGROUP=y.  This series reduces
+that overhead both when only the root blkcg exists and when non-root
+blkcgs are active.
 
-Thos are mostly auto-generated branches for linux next. They can be
-rebased so I do not see a particular need to mention them. Most of the
-development should be either based on the last upstream release or
-on top of other changes if there are dependencies.
+Changes since v1:
+- Added patch 1: gate bio blkg association behind a file-local one-way
+  static key blkcg_active_key enabled when the first non-root blkcg
+  comes online, leaving bio->bi_blkg NULL until then and treating NULL
+  as root_blkg at consumers whose NULL behavior differs from root (per
+  Tejun Heo).  Note that on systemd hosts where the io controller is
+  enabled in the root cgroup.subtree_control, or where legacy cgroup v1
+  blkio is mounted, a non-root blkcg is created at boot so the key turns
+  on during boot (which is why the root-only measurements below boot
+  with cgroup_no_v1=blkio).
+- Reworked patch 2 (was v1 patch 1): restructured blkg_tryget_closest()
+  in place to take a non-NULL struct blkcg * and handle both root and
+  non-root lookups under the caller's single rcu_read_lock() using
+  percpu_ref_tryget_live_rcu(), moving q->queue_lock into
+  blkg_lookup_create() and removing blkg_lookup_tryget() and the
+  temporary css_tryget_online()/css_put() pair (per Tejun Heo).
+- Extended patch 3 (was v1 patch 2): update blkcg->blkg_hint from the
+  I/O path on lookup misses via blkg_update_hint() (rate-limited to once
+  per 100 ms once populated, using spin_trylock_irqsave on
+  q->queue_lock), so both newly created blkgs and cgroups switching
+  across disks converge to hint hits without bouncing cachelines (per
+  Tejun Heo).
+- Kept patch 4 (was v1 patch 3) code unchanged; re-measured on top of
+  patches 1-3.
 
+Relation to Yu Kuai's pending v4 series [1] ("blk-cgroup: store blkcg in
+bio before blkcg_mutex conversion"): patches 1 and 4 are orthogonal,
+while patches 2-3 optimize the current blkg_hint / radix-tree lookup
+path on v7.4-rc4 and conflict with v4's removal of blkg_hint and the
+radix tree.  If [1] is merged first, patches 2-3 can be dropped or
+adapted on top of it as appropriate.
+
+Test setup: 2x Xeon 8457C, PREEMPT_RCU, gcc 8.3, t/io_uring 4K random
+reads pinned to one CPU on NVMe SSDs: raw bdev polled QD512 and IRQ
+QD128, and polled QD512 on ext4 (second NVMe SSD) and xfs (first NVMe
+SSD, exercising multi-disk blkg_hint switching).  All BLK_CGROUP=y
+kernels use an identical .config (diff 0 outside LOCALVERSION);
+BLK_CGROUP=n kernels revert 7693e1350b06 and disable only BLK_CGROUP and
+options depending on it.  Every comparison uses two boots per kernel
+(forward and reverse order) with 3 runs per case per boot; boot-to-boot
+spread is at most 2.3% (median 0.3%).
+
+1) Root-only (no non-root blkcg created; booted with cgroup_no_v1=blkio
+   so num_cgroups == 1 and blkcg_active_key stays disabled):
+
+                 v7.4-rc4 patch 1 BLK_CGROUP=n patches 1-4 BLK_CGROUP=n+P4
+  raw, polled     2.748M  2.875M     2.932M      2.949M        2.949M
+  raw, IRQ        1.613M  1.676M     1.689M      1.709M        1.710M
+  ext4, polled    2.083M  2.135M     2.147M      2.191M        2.159M
+  xfs, polled     1.975M  2.024M     2.031M      2.078M        2.058M
+
+   Patch 1 alone delivers +2.5% to +4.7% over v7.4-rc4 (186-226 fewer
+   insn/IO); patches 1-4 deliver +5.2% to +7.3% (280-446 fewer insn/IO),
+   matching BLK_CGROUP=n + patch 4 across all four workloads.
+
+2) Active cgroups (non-root blkcgs present; blkcg_active_key enabled),
+   whole series (patches 1-4) IOPS and instructions/IO against v7.4-rc4:
+
+                  non-root cgroup              root cgroup
+                  cgroup v1     cgroup v2      cgroup v1     cgroup v2
+  raw, polled  +11.8% (-485) +11.0% (-369)  +6.2% (-318)  +6.1% (-322)
+  raw, IRQ      +6.4% (-318)  +6.7% (-316)  +3.4% (-162)  +3.7% (-164)
+  ext4, polled  +9.2% (-347)  +9.2% (-331)  +4.6% (-167)  +4.5% (-166)
+  xfs, polled   +6.7% (-342)  +6.4% (-323)  +3.0% (-162)  +2.6% (-164)
+
+   Remaining gap on active cgroup v2 against BLK_CGROUP=n + patch 4:
+   -1.3% (raw polled), -3.0% (raw IRQ), +1.0% (ext4), -1.9% (xfs) in a
+   non-root cgroup, and -2.1% to +1.8% in the root cgroup.
+
+   What is left in a non-root cgroup on cgroup v2 is spread over several
+   places.  In the raw bdev polled profile (patches 1-4 vs BLK_CGROUP=n
+   + patch 4), __rcu_read_lock() + __rcu_read_unlock() take about 1.3%
+   more cycles (2.16% vs 0.87%), bio_associate_blkg() + kthread_blkcg()
+   about 1.05%, blk_cgroup_bio_start() + __css_rstat_updated() about
+   0.9%, and blkg_put() in bio_endio() + bio_uninit() about 0.55% more
+   (1.57% vs 1.02%).
+
+3) Concurrency and lifetime stress: tested in 16-vCPU KVM VMs with KASAN,
+   PROVE_LOCKING, PROVE_RCU, all blkcg policies enabled, and BFQ=m loaded
+   on both cgroup v1 and v2 (~193.5M bios total): root-only phase
+   (blkg_create == 0, blkg_lookup_create == 0, blkg_update_hint == 0),
+   live static-key FALSE->TRUE transition under concurrent in-flight I/O,
+   multi-disk blkg_hint switching with exact cgroup v2 io.stat
+   verification, and 180s cgroup churn + subtree +io/-io toggling +
+   null_blk hotplug + ext4/loop writeback + merge data integrity
+   verification (0 splats, 0 ext4 errors, 0 miscompares, debug_locks=1,
+   0 leaked cgroups/blkgs).
+
+v1: https://lore.kernel.org/r/cover.1796614246.git.changfengnan@bytedance.com
+Original report: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@bytedance.com
+[1] https://lore.kernel.org/r/20260920092351.2434283-1-yukuai@kernel.org
+
+
+Fengnan Chang (4):
+  blk-cgroup: skip bio association until a non-root blkcg is created
+  blk-cgroup: unify bio blkg lookup into a single RCU path
+  blk-cgroup: update the blkg lookup hint from the I/O path
+  block: check request adjacency before blk_rq_merge_ok()
+
+ block/bfq-cgroup.c          |   2 +-
+ block/blk-cgroup-fc-appid.c |   6 +-
+ block/blk-cgroup.c          | 185 +++++++++++++++++++++---------------
+ block/blk-cgroup.h          |   7 ++
+ block/blk-ioprio.c          |   4 +-
+ block/blk-merge.c           |  11 ++-
+ block/blk-throttle.c        |   2 +-
+ block/blk-throttle.h        |   2 +-
+ 8 files changed, 134 insertions(+), 85 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-Michal Hocko
-SUSE Labs
+2.39.5
