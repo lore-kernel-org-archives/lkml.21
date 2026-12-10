@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882399;
-	b=vn+w3TfsemIuwpZKIYXaeqk9+FNhF1U8MMztifw08j8EaWQ+p4QHYukJRe1rcnQvCK0C
-	 gRBdNXHV91ucUNQz1hY8dnTHxAkQjaB+aQ8qIDhVO2bK5azs4cHPd8JZbbsTakZDwT1bg
-	 jxu8d+dlGGyeNuo9abJ5LZHC+oJja7iHRWj0bqJh2j9ot6EcrJZNifxzxsjvd/WNvynzQ
-	 7ON5uboj7eGRpJphtUyA6oabQwKnbQpSZrvqGsGwaIRei3MNKu5kEgLxPzhVCy+sE6qfC
-	 89LE8kjR9lzCEvGL+FyQFCdd6ksYAQvWFXhAXpmeIojpLEUykv/07+OJWO2IJ/AQJ4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882399;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=;
-	b=JN3gDn6cu+yS92FQ4yZbF7aojsbjBJXaQf1fO/54KIVqs/Fh1I7nKkvbW4qpT44vSnEX
-	 Xzil6ewmFGbEgPcjyD7EKRclhIijZ2n678veI/osazWSuSWZD0XHiQwLfAQwb/z3gJUoH
-	 /1GK38MfO0czJvsEiO5l9wap1zO2UIY+yJSGDfOZ67NVww9kgE+eVoE+xaS6trU98b+ed
-	 xzTmHPokFLZF32TNkkeguMsUXqLQOn20ynWc78Sw1CUz/lIgSrhNyMdewn6H6RuDH1iow
-	 MgLpZsJNWO67rqI2Ib9UP6mlWOf1YzduuZqBKBuat8+d1TgfAO1CxLmTsUGxnQPrfbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="KBwo/NMW";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IyeDoyXv;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796882409;
+	b=dGTLOOvQqoo6Uv3ZgEBcdEx+WufMLrOlLjT0okHFL/EMErHzb3fKYNuy4C8U2O2HbNvo
+	 D4XrAonEdp/AgJEPREvH9ehrJpmSU/LHUAtO9qf5J8P5sInhfUvaQ5f5MkGrS8JVPuWNl
+	 TZJtg8GGt0JIkrhyQvWJSQG8Kbo293CW3/paGIITnrie5XrWkYuHqnFNzGhVwQ2QeiYQC
+	 hZ4PZRK6CzPf4r3nFccAY4RjxkvuJJyC4HVu44Sqje1HGc3mW5G/uK/JtGbS74WNlN6E0
+	 RX65i0I82NlrJqXoyU3ciOMjf5ugS8cNtoK3qKvxSGN9Surorj/taUsmzR9vP45U/bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882409;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0W4UkIGshLm7Rp4ue4OFqKx0FYwgkaUwqH73zw6UWYE=;
+	b=IakAwYZ9UQf6Rpg0i7CnnuVdqBRFpcGxMxeYKndED1lDoKPTsMWz533kGBhXtN15JC7A
+	 q9k5JL8KObgyJCnWOLy0GjI/h9OHr6LMjvfwPp4BsUjZ+grW91X9u+yRp6QAU0pq2rIM5
+	 R2yasPfkPzbJud/fDn+s07+/Nv72gmcHDhaWEfK1ahlzE789IuMiZ2tQGILviYDNO8NNI
+	 TsFspbCdKwkWMnIe+Rb/uyptDZxhB8W3TOVBvC/cjZN0L+Bn+jHZzJ/1JaZ3y3JGideIE
+	 tMlWBF+ZqQpGnmpgvt9V8BIBeiPciiUzOK+adNeBlwSmwyy9TnNXk1F2cw0DnJ6D8yw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyB0MAHG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7F6606A327;
+	Thu, 10 Dec 2026 06:00:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyB0MAHG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796882409;
+	b=Fo+CRa3ozbalLT4aiRyn3Mn6mphpyGvBJOPH9/gqlT4KpcgFk2jhLGoqIEVSjQXJA/Pg
+	 pPtvJAfOU3NQZ3+KRqZrdvPC5ksCzxR2LfX/NrG8xEQKztWdH6PKlk1LafOVEMfLwF3op
+	 vNTRR0/mHXxeCmv6nAVB4JlKgz6APmawFwRUMgSrvbNTPX4GqSW2xSr20AX/ahW0d8VUV
+	 c5A5eIiRLH7GAX+bIjSoDkFZY2YoXWTxKXy6afBS59Vejq3fVgwWNPWw52Vc/4hrmyoIs
+	 CGft5sgzHUEXekgpgIF7E/3Ob8WTyccD2I7H6Zu9k+sZfobe413vJ3uXEEVIdHjZk7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796882409;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0W4UkIGshLm7Rp4ue4OFqKx0FYwgkaUwqH73zw6UWYE=;
+	b=vcy/dXdNkxCUfSD8ynLPPrcUm7vGcfaGsnWMCiHsCbh82r8yVqjjvy7DJ+6Vfo/dCJcp
+	 +iYx6Rkfg7S2aiURoXkzp1oXsaqle1hzLG0qxt/W6VL2GgPvo4ZQAuhccyt+V6lJp5Yss
+	 Twqr5o8q8xr9BBNTjHSq2FFDuH4ry6U93XNDLqNwT9f2DFwrhZOX8iiqpT43bqvQJZwV3
+	 Le/s5dkhWCkZQs0CfBMhuVLSzDI2xzkIc3aB4Hw+foD+DI2wC7bBj6Yi4ewdH9WRg9YxU
+	 1FVyneaCk61E+pMaTGoOBsCXa2A7d/r004v/7LtewvGLF8svpT5a00Mlsxhjy9i5nbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC24606A334
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC24606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KBwo/NMW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IyeDoyXv
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA5nLGK218950
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=; b=KBwo/NMWy1pnQ1fY
-	Ofvf5qwwYWgl6KaV2Tj00MISMepE61xZIFRrxHf0GaJU6nQg2Jg68wjP3C8aYFEx
-	aXhVseGmjnJgmxy3UPXsO/s4ukJMZbr14p2/wPR1Hl7l1B6UjDkJXfYlPYUljNin
-	ZzAQpI27i6tSxZtL/Abp2YMcdNF78yuJmCDJAOOLtRgbmyeKg9ldP7HArIVzZs/b
-	7uoUUoemQLac4mSWG1RYIrcHGUSjB/G1xRGUBF0ZxjLq60AiNdtrb7B4nMmssvn0
-	edSkX8gMuyuXn9dSOEUYGYN7sqGgHyyUHwYkt8RrZ82ZyI9WKhwJDggxEqXRMHi1
-	ubOD2g==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pqk97e-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:59:58 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce1316d6d59so355064a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:59:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796882397; x=1797487197; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=;
-        b=IyeDoyXvUPTd25jpqTTfYTkXZa0ECHHN+/Z4G6+a6WZowH8x0HMYqrPQ5/vw90yClG
-         uOcfgPCfRPoFy+6RRTAzgYMDyf1Riyyb+MqUR2TZXe2IPMFfoV9FhACg9W1a1kbzVP7s
-         sTUhiHrUJ2lDAHmtrIimHN8OPt61/lS7JiZyqlkbeNWrzEs2WWnnfmanY0/uI6VXdZQR
-         FW3ZLRD33nVIkNaBszVLPFA5V31lYW4b/RXa7woDrpSBsjlTTtzc3RdahEKRROjlS6Zl
-         Cx2i8UEdczkgjvcmQQnlc1AteE9i7p30ix4kiSeCJfg6U3Bw0VnM02OGB/dSYWDMtp38
-         6tCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882397; x=1797487197;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kfm8V7go3zXXfy7rlY1LLr+/QEhBrPq2+ZMQesDNcIA=;
-        b=ODBk0+Tb/S0FlOGPBz+JQ3k8zsEAzPKdB3tYIriyzlerUrXu8O+3Ll8ypSzv72c9FA
-         Tkv/ZBUIFMl6lFXe5ZYeEZ58tzxLvyX6vPcnFV08gNFNOFWoHrb3Wc6NtMeTWaFHxrP2
-         VGrvRTi1Uat2gzLdD7Wk0mITsgxabDO9p9Ak93reQJFKcuAEqDNaN1OYxnEzlat905XI
-         7wiQX0bUjSP4YQYO+2HfP5z7z85xm8AXUoxHYlVacmPPf+XoOwyqBTvSIhHCXDg1HjzA
-         0UYl3xcDS+b8WSZELKf1AFoS8o8xJk8FqXXGHekYnfHregVGaJ00CPJX3/sqHwxyCGKG
-         9qFw==
-X-Forwarded-Encrypted: i=1; AL+hErEetTloUtAxj3mUbwk8Ur/E412EbYxh0xB0b1uCDl/B2W9gYfPcjdf77oO7KPVCj8ligVUpRaMpYcvpdGQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/XNxkASlPRcjIOKaW4EnXhhFmPI9nPlACmkPZ0fdvzUSK4POsw
-	k+9C1bR27dJ2nLgiqTEK+b5wyABC6+2g0Mi+6t69vjMKsEn20F0aakwJGEbdMzDMsQi4zlEeOBe
-	4K+Z+9WuJme0p8XBknreETWjrdfBhPYoxEKles1bPzvddmEuFL23eEaN5tEEYCZre0nY=
-X-Gm-Gg: AZFdTZdCe870Y3FZwQupkWpfTwoLVBHDaTiHackobigZmVoLQbZS30lNo9gP5Jbxl+L
-	fJrvXbInBvNupg8b7DSkEtpRr42rkOzUuWk/vwWeo5eWmo7J9Zl/Ay4G+isJlQGcI97boIXNymy
-	VwqRG3lDGO3yOMG1H3LODrcICx6K+mHHxdzBt2NDTQZi3DVuLaN7jlm5dv+UXUd6jUAL2A1gu9J
-	/1/wGeJrhCRgthIHfCQp8DysuKuIiln5nGGsS66Bl3HG682saInuUezbDEfyBtmxM89C5YC7mmj
-	UapEymjpEGzIWGpOrZ10YMDnsv2nlEGd6LZkBceCf/0Ih+ax2N9RwaTN6URIW4Cz8IGcaDk2c9H
-	AjP9SXieqPzZfyEUxuXtIQ39/F4cbwzu6HVlNmycdYW78b/i/DBglRDKF90xrECtE7qcbcfklHW
-	Lj
-X-Received: by 2002:a05:6a21:468a:b0:3e1:282b:b69 with SMTP id adf61e73a8af0-41c5abff982mr5399658637.28.1796882397495;
-        Wed, 09 Dec 2026 21:59:57 -0800 (PST)
-X-Received: by 2002:a05:6a21:468a:b0:3e1:282b:b69 with SMTP id adf61e73a8af0-41c5abff982mr5399641637.28.1796882397017;
-        Wed, 09 Dec 2026 21:59:57 -0800 (PST)
-Received: from [10.239.154.157] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17473f884sm2729362a12.20.2026.12.09.21.59.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 21:59:56 -0800 (PST)
-Message-ID: <13ae34fc-b2a2-4c07-98d3-7392ad2abc76@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 13:59:49 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A8461F0092B;
+	Thu, 10 Dec 2026 06:00:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796882409;
+	bh=0W4UkIGshLm7Rp4ue4OFqKx0FYwgkaUwqH73zw6UWYE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HyB0MAHGEL6aEDZNpYdJ/RWdbpljkXYIWu61PX2JT089RJEoe4DikZ5MzPuc/dCTH
+	 Yp4eqdsQP8IM/+zhEqkYEaBtv4/fHKRQ9vxbyYVlLD6ar9FssC1jxNF8fU+W5gDbxe
+	 yAk5IJq4Px+Se0gIB7TgwJcaYlr49Pyex3uyIDxjeND5uvROaDSSf43YxKkERwtEEg
+	 MeMpDWFok/BEh2yGaoNUmUvJnLG3XfPR+wjVHAahgrCve4T96fGbDMPlbkHHlyZ4gx
+	 Gg4bMeKnZJ0WPj/GC62H1CnEYR9H2ioCcJ44OyECiecMXG/WuCBSL/Kwweiwd1PWAi
+	 74itJvyzolZUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F9BD51DED;
+	Thu, 10 Dec 2026 06:00:08 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v4 0/2] thermal: Support Amlogic C3 thermal
+Date: Thu, 10 Dec 2026 05:59:48 +0000
+Message-Id: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,236 +83,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/4] leds: rgb: leds-qcom-lpg: Fix single-entry LUT
- leak
-To: Lee Jones <lee@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Anjelique Melendez <quic_amelende@quicinc.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        David Collins <david.collins@oss.qualcomm.com>,
-        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        Pavel Machek <pavel@ucw.cz>, linux-leds@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org,
-        linux-doc@vger.kernel.org
-References: <20261122-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v3-0-f911edd40a31@oss.qualcomm.com>
- <20261122-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v3-1-f911edd40a31@oss.qualcomm.com>
- <179568565555.32537.11528409319338694015@kernel.org>
-Content-Language: en-US
-From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-In-Reply-To: <179568565555.32537.11528409319338694015@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=N+68hG9B c=1 sm=1 tr=0 ts=6b1a3fde cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=DytH9zaBnaumnARBFrQA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-GUID: WNaBww4HUd0AucXXaAkR3mtREHhMIBGs
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMyBTYWx0ZWRfX4eqTSUDH9Ur+
- ZKWX+QApYbcASdxWsw/k6LhNDzaHVS7lbLRE68xQ5vgDqaMV1x7Pgnyx67IgMmmN6RmieEdphiw
- TDkxaisZRupyc8FMPlMljEjjnMnExBU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMyBTYWx0ZWRfX5bD/ZfF901p0
- kWDhvXMNbnJzS7AOFVFc9dnf/i00hz3W2IyDKKlI88/taS34yAebeMWmCaj3/H3sxVTK4B8DBhw
- UywZxpn4ZzqsoYHiuoh05W8iY8f5TUIUfbktEQCReInstrHWBNSVri3FHfExgODD73wFQ9ClqPZ
- RX3acOKTcQ+dEM8ijR7o2d9STalUkwwmmIruOWCJhIYGR23H67/hnhcig313u0W9/Ok2BdOMFs/
- bj3JG6k6YN3nV9NeUpK3iccoQe/jeqKMF/r+igyLApSKVSMfxtaqWzLnRd/ifLwIG/p3PFanoA+
- bMWLsE5Q/acsOFG/YWeooQDpMEFTUCS/Xrah+mBok6FK/rLhj+RG4ySgkfCAtVu7Ggu7D1hccgt
- GxcYPRj7IOUPADFuAV0towWPwPtSDhZsCNRF1hdxQ0D8yD3BBplPk52I22+2EqTOVHHGpJk9LOE
- PP9ZkpVz1BDV1gvoWjQ==
-X-Proofpoint-ORIG-GUID: WNaBww4HUd0AucXXaAkR3mtREHhMIBGs
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0
- spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100023
+X-B4-Tracking: v=1; b=H4sIANQ/GmsC/23MSwrDIBSF4a0Ex7XozdOOuo/SgZprIiSxaJCWk
+ L3XBAoN7fAc+P6FBPQWA7lkC/EYbbBuSqM4ZUT3cuqQ2jZtAgxKVvOG6pzOPfpRDlSb1jAJSpk
+ SSAIPj8Y+99jtnnZvw+z8a29Hvr1/M5FTRqu6MEIKwSvBrnIcXGf1WbuRbKEIXxjggCFhBZBzV
+ SisBf7i/IMrDkwccJ6wVqYqRNlAWesjXtf1DU6UKtwgAQAA
+X-Change-ID: 20250718-c3-thermal-cfdf0a2bbf52
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Liming Xue <liming.xue@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796882404; l=1588;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=nYFjdkLZ8MNOz+gAvLSWOjwiyeofih6bxCEBcKsodyQ=;
+ b=c9+t+B4YQmhC3vfD/YI3QKAiJqMwrrS6nYp1zjVspSBdaNUGUWRZTNNqarp7Q2Aej2L99qddY
+ JE3d1wxkGNcAKI9RoDN761mHqnVm6qLhG/CMlQnVqJ2Q1a6TJmKSAZ0
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
+Add Amlogic C3 thermal compatible string, and device node. Use
+amlogic,c3-cpu-thermal with amlogic,t7-thermal as a fallback compatible.
 
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v4:
+- T7 introduced the use_sm method for accessing data, and C3 now follows the same approach as T7.
+  This allows the existing driver to meet the requirements without any driver changes.
+- Accordingly, the related binding and DTS changes have been updated, and the driver patch has been dropped.
+- Since the changes are relatively substantial, the previous tags have been removed, and the patches need to be reviewed again.
+- Link to v3: https://lore.kernel.org/r/20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com
 
-On 12/1/2026 10:23 PM, Lee Jones wrote:
-> On Sun, 22 Nov 2026, Fenglin Wu wrote:
-> 
->> The LUT resource cleanup path currently treats identical high and
->> low indices as an unallocated range and skips clearing the bitmap
->> allocation. However, with a 2-step palindrome pattern, the high
->> and low indices are identical, which can leak the LUT resource
->> because the bitmap allocation remains uncleared.
->>
->> Resolve this by tracking whether each channel uses a LUT separately
->> from the index range. Mark every channel using the shared allocation,
->> release the bitmap allocation once through the first channel, and clear
->> the LUT state for all channels during cleanup.
->>
->> Also, avoid ping-pong compression for two-step patterns to prevent
->> programming an unsafe single-entry LUT range.
->>
->> Fixes: 24e2d05d1b689 ("leds: Add driver for Qualcomm LPG")
->> Closes: https://lore.kernel.org/linux-leds/7e474cdf-fcb2-468d-844d-f8afb5976d16@oss.qualcomm.com/
->> Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
->> ---
->>  drivers/leds/rgb/leds-qcom-lpg.c | 30 +++++++++++++++++++-----------
->>  1 file changed, 19 insertions(+), 11 deletions(-)
->>
->> diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
->> index 24ffe079f221..5a63f3bc5dcf 100644
->> --- a/drivers/leds/rgb/leds-qcom-lpg.c
->> +++ b/drivers/leds/rgb/leds-qcom-lpg.c
->> @@ -111,6 +111,7 @@ struct lpg_data;
->>   * @ramp_hi_pause_ms: pause (in milliseconds) after iterating over pattern
->>   * @pattern_lo_idx: start index of associated pattern
->>   * @pattern_hi_idx: last index of associated pattern
->> + * @has_lut: channel uses the associated LUT allocation
->>   */
->>  struct lpg_channel {
->>  	struct lpg *lpg;
->> @@ -147,6 +148,7 @@ struct lpg_channel {
->>
->>  	unsigned int pattern_lo_idx;
->>  	unsigned int pattern_hi_idx;
->> +	bool has_lut;
->>  };
->>
->>  /**
->> @@ -393,15 +395,19 @@ static int lpg_lut_store(struct lpg *lpg, struct led_pattern *pattern,
->>  	return 0;
->>  }
->>
->> -static void lpg_lut_free(struct lpg *lpg, unsigned int lo_idx, unsigned int hi_idx)
->> +static void lpg_lut_free(struct lpg_channel *chan)
->>  {
->> +	struct lpg *lpg = chan->lpg;
->>  	int len;
->>
->> -	len = hi_idx - lo_idx + 1;
->> -	if (len == 1)
->> -		return;
->> +	if (chan->has_lut) {
->> +		len = chan->pattern_hi_idx - chan->pattern_lo_idx + 1;
->> +		bitmap_clear(lpg->lut_bitmap, chan->pattern_lo_idx, len);
->> +	}
->>
->> -	bitmap_clear(lpg->lut_bitmap, lo_idx, len);
->> +	chan->pattern_lo_idx = 0;
->> +	chan->pattern_hi_idx = 0;
->> +	chan->has_lut = false;
->>  }
->>
->>  static int lpg_lut_sync(struct lpg *lpg, unsigned int mask)
->> @@ -624,7 +630,7 @@ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
->>  	unsigned int hi_pause, lo_pause;
->>  	struct lpg *lpg = chan->lpg;
->>
->> -	if (!chan->ramp_enabled || chan->pattern_lo_idx == chan->pattern_hi_idx)
->> +	if (!chan->ramp_enabled || !chan->has_lut)
->>  		return;
->>
->>  	hi_pause = DIV_ROUND_UP(chan->ramp_hi_pause_ms, chan->ramp_tick_ms);
->> @@ -668,7 +674,7 @@ static void lpg_apply_lut_control(struct lpg_channel *chan)
->>  	unsigned int hi_idx = chan->pattern_hi_idx;
->>  	u16 step = chan->ramp_tick_ms;
->>
->> -	if (!chan->ramp_enabled || chan->pattern_lo_idx == chan->pattern_hi_idx)
->> +	if (!chan->ramp_enabled || !chan->has_lut)
->>  		return;
->>
->>  	hi_pause = DIV_ROUND_UP(chan->ramp_hi_pause_ms, step);
->> @@ -709,7 +715,7 @@ static void lpg_apply_control(struct lpg_channel *chan)
->>  	if (chan->enabled)
->>  		ctrl |= LPG_ENABLE_CONTROL_OUTPUT;
->>
->> -	if (chan->pattern_lo_idx != chan->pattern_hi_idx)
->> +	if (chan->has_lut)
->>  		ctrl |= LPG_ENABLE_CONTROL_RAMP_GEN;
->>  	else
->>  		ctrl |= LPG_ENABLE_CONTROL_SRC_PWM;
->> @@ -818,7 +824,7 @@ static void lpg_brightness_set(struct lpg_led *led, struct led_classdev *cdev,
->>  		if (brightness == LED_OFF) {
->>  			chan->enabled = false;
->>  			chan->ramp_enabled = false;
->> -		} else if (chan->pattern_lo_idx != chan->pattern_hi_idx) {
->> +		} else if (chan->has_lut) {
->>  			lpg_calc_freq(chan, NSEC_PER_MSEC);
->>  			lpg_sdam_configure_triggers(chan, 1);
->>
->> @@ -1043,7 +1049,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
->>  	 */
->>
->>  	/* Detect palindromes and use "ping pong" to reduce LUT usage */
->> -	if (lpg->lut_base) {
->> +	if (lpg->lut_base && len > 2) {
-> 
-> A concern from AI:
-> 
-> Wait, if we are only detecting palindromes when 'len > 2', then 'ping_pong'
-> remains initialized to 'true' for 2-step patterns when 'lpg->lut_base' is set,
-> which still compresses 'actual_len' to 1 right below.  Also, once 2-step
-> patterns are never compressed to a single LUT entry, is it ever possible for a
-> valid pattern to have 'pattern_lo_idx == pattern_hi_idx', or is the whole
-> 'has_lut' addition in this patch unnecessary?
-> 
+Changes in v3:
+- No code change, only rebase code and add reviewed-by tags.
+- Link to v2: https://lore.kernel.org/r/20250722-c3-thermal-v2-0-b2231b4be79e@amlogic.com
 
-I see. It seems like the only fix needed here is adding the "len > 2"
-check when detecting palindromes.
+Changes in v2:
+- Modify the binding file according to Rob's suggestion.
+- Link to v1: https://lore.kernel.org/r/20250718-c3-thermal-v1-0-674f9a991690@amlogic.com
 
-The change aims to fix the issue where a 2-step palindrome pattern would
-be compressed to "len" to 1, causing "pattern_hi_idx" to equal
-"pattern_lo_idx" and resulting in LUT leakage. However, the code snippet
-and comment (pasted below) indicate that compressing a pattern to "len"
-1 shouldn't be allowed.
+---
+Xianwei Zhao (2):
+      dt-bindings: thermal: amlogic: Add C3 CPU thermal compatible
+      arm64: dts: amlogic: c3: Add tempsensor controller node
 
-        /*
-         * Specifying a pattern of length 1 causes the hardware to iterate
-         * through the entire LUT, so prohibit this.
-         */
-        if (len < 2)
-                return -EINVAL;
+ .../devicetree/bindings/thermal/amlogic,thermal.yaml        |  4 ++++
+ arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi                 | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+---
+base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
+change-id: 20250718-c3-thermal-cfdf0a2bbf52
 
-I will drop the change but just add a minor fix to add this "len > 2" here.
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
 
->>  		for (i = 0; i < len / 2; i++) {
->>  			brightness_a = pattern[i].brightness;
->>  			brightness_b = pattern[len - i - 1].brightness;
->> @@ -1118,6 +1124,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
->>
->>  		chan->pattern_lo_idx = lo_idx;
->>  		chan->pattern_hi_idx = hi_idx;
->> +		chan->has_lut = true;
->>  	}
->>
->>  out_unlock:
->> @@ -1176,7 +1183,7 @@ static int lpg_pattern_clear(struct lpg_led *led)
->>  	mutex_lock(&lpg->lock);
->>
->>  	chan = led->channels[0];
->> -	lpg_lut_free(lpg, chan->pattern_lo_idx, chan->pattern_hi_idx);
->> +	lpg_lut_free(chan);
->>
->>  	for (i = 0; i < led->num_channels; i++) {
->>  		chan = led->channels[i];
->> @@ -1184,6 +1191,7 @@ static int lpg_pattern_clear(struct lpg_led *led)
->>  		lpg_clear_pbs_trigger(chan->lpg, chan->lut_mask);
->>  		chan->pattern_lo_idx = 0;
->>  		chan->pattern_hi_idx = 0;
->> +		chan->has_lut = false;
->>  	}
->>
->>  	mutex_unlock(&lpg->lock);
->>
->> -- 
->> 2.43.0
->>
->>
-> 
 
