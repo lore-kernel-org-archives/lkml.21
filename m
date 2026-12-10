@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896854;
-	b=Jjwo8t6XcvjmI94SU1r45AjF6KrokkENC2tO78RqUphOmMWD5l/6O30CwL1aSRtMWk0a
-	 Ya/GkKWNTIVKbHudIHBtyW0yqQTI9QYFw8kBb+7lRQ0/thQwfLboRJulMbH2imO6NiO8V
-	 6zXWsxqIR9/GBcXEVplaCFcHUIE0OVmaA7kEl/UB70Ravo1DgY9FZvCpqI/fjOa9VcF0z
-	 rWtp2xEKIdJt31EFBYcQmE2hKDgzK0S9Nkv7eD15a3yzkH+8CRhW9wYJLZnEnT4fXwZNo
-	 B26HngBCUbWkeBkw6OC7n4SDSBEVnlftjMxYKrqq/Vi0CVnte7Pa1mdBMoYPdbQPouQ==
+	t=1796896911;
+	b=wnsoJ4nifym7wmjCAezPD+pVZdITRfkMttYeippVU7ZDNDu8r+ehCuNmFz9vjl8HwzUP
+	 3jvoMsNvdjxWt74B4Xe297wVgYhjdG1yBPRiggK118aNz9Ba9tryvzsDIjO7n0wmOhi9w
+	 VHOTMsUllby7FP3rPMIwXJ6SdoM1BDDjr/tM74SA4tzZRvixOzh0SYKlOsTfO/DfguAb2
+	 nBPdUyOg4OdbFGfO96T6RbvG73llQIypuwcQZ0VxgBnAhrZcgceJQ7IXxEbW2salfKb0x
+	 ACoRhyp65SicnjYBIQLnma3P/fEYybxpTjJZKv+yHET944Ve+FH7pZkm4R6AueAaBHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896854;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
-	 X-Content-Kind-Code:In-Reply-To:X-CPGS-Detection:X-Drm-Type:
-	 X-Msg-Generator:X-Msg-Type:X-Reply-Demand:Message-ID:Date:
-	 X-CMS-MailID:Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:
-	 CMS-TYPE:X-CPGSPASS:X-CPGSPASS:cpgsPolicy:X-CFilter-Loop:
-	 X-CMS-RootMailID:References;
-	bh=LrMs304GB/WbHAGCkx8XZspGWFNVHcskV6b+ktDO1J0=;
-	b=TcDBdE6Nt5x70V3OCeYJWo1GQy6tjtuls9lOrFC8GHdgX3GzbiY6g5l44mkpxGZ1Ovrp
-	 zyA0b3ImV4abh9utsoY3YfHipZde9CiDSEJUdLzrgOnR3B2kMLBMz7VVgNooRAbDphdrD
-	 UOZDH1susSmxHhPzi8tLKQLtx9heIruT/I6yj3R8xcGYc8V8tu6XoIlRlfSsavlC6Aq+A
-	 HF1cgJwaixbtPPPANbnaaX3SJq/O06F8lAq0usC7T/s6s/4VproKe/QfRyQkPz+Bm7dzu
-	 SStp92QpY8YMpGfeKdIFw9t9GBHQMNwAvuQbsXYjzlrWY2Szs1cgyBecxMlMsooOl1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896911;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=obefGC9g+0vKnjpREdOy0W0SCxukM9ztAdYTGf9hDvQ=;
+	b=4qiQcES8GGYIfSD+iC8CPAjjJQK30/90S4qVEYifPRv7RgQq01ck3DOLiWFRy6RGB2o8
+	 WkVNbs3iYammiDLdt3p36zMhM7H1oo9PmOkS1kYRcOL/sMararQru/fWOUpZGzhpVh7XU
+	 8DrsE1I7bQRZpvkqSHOJF0Bykn2f3kmhJ5A6pcvyt9COjzNU/Ly+A8+bcPOWFFC/Y9/fG
+	 Wjn176bI77WPVERKWWv5Z+8DCdU0D4PksA7H0g94GRld9fIN8rs5JAo/RMCqe9dijq2F7
+	 gyLSxfIhioJsKE/XY38nF+/45QpGwHPyhkph7FdzTUqgE7/lWZWvjSCxACrmQp6B6DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=P8OE9S4O;
-	arc=none smtp.remote-ip=203.254.224.33
-Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9D7606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9D7606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=P8OE9S4O
-Received: from epcas2p3.samsung.com (unknown [182.195.41.55])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261210100050epoutp034811428514f87c6d859a1593abb8a081~v3Co2diLk1701417014epoutp03U
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:00:50 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261210100050epoutp034811428514f87c6d859a1593abb8a081~v3Co2diLk1701417014epoutp03U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796896850;
-	bh=LrMs304GB/WbHAGCkx8XZspGWFNVHcskV6b+ktDO1J0=;
-	h=Subject:Reply-To:From:To:CC:In-Reply-To:Date:References:From;
-	b=P8OE9S4OwHXK85aWbAhq7Y88BOad9Gj1Z9ty5/lVn6SUIH584/btwU3Uq0bDv+fql
-	 d3OkrCb92iCYi4Zu4i2QzxBfE3IK+mGXacEcUlNghhvFgEenHdHLVcSq4E9j/i1H5+
-	 3jsw1WNoAl7lFOIJT/pJ8Oxza2gpxLlHolyvwRIQ=
-Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
-	epcas2p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261210100049epcas2p1f8d39ff3a966869e2c0f8ecdb44559c3~v3CohvmHd0456404564epcas2p13;
-	Thu, 10 Dec 2026 10:00:49 +0000 (GMT)
-Received: from epcas2p2.samsung.com (unknown [182.195.38.203]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jlSrd4Zf3z6B9mF; Thu, 10 Dec
-	2026 10:00:49 +0000 (GMT)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FE2606A31A;
+	Thu, 10 Dec 2026 10:01:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FE2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0egW065765
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
+	(envelope-from randolph@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
+ (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
+ 2026 18:00:40 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
+ 2026 18:00:40 +0800
+From: Randolph Lin <randolph@andestech.com>
+To: Conor Dooley <conor@kernel.org>
+CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+        Geert Uytterhoeven
+	<geert+renesas@glider.be>,
+        Magnus Damm <magnus.damm@gmail.com>,
+        Lad Prabhakar
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
+        Randolph Lin
+	<randolph.sklin@gmail.com>,
+        <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>,
+        <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        Mina Hui-Min Chou <minachou@andestech.com>,
+        Randolph Lin <randolph@andestech.com>
+Subject: [PATCH v3 07/16] cache: andes_llcache: clean up cache inv/wback functions
+Date: Thu, 10 Dec 2026 17:59:59 +0800
+Message-ID: <20261210100008.3628967-8-randolph@andestech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
+References: <20261210100008.3628967-1-randolph@andestech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,47 +75,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: RE: [PATCH] f2fs: fix to keep m_last_pblk across direct write
- mappings
-Reply-To: keosung.park@samsung.com
-Sender: Keoseong Park <keosung.park@samsung.com>
-From: Keoseong Park <keosung.park@samsung.com>
-To: Chao Yu <chao@kernel.org>, "jaegeuk@kernel.org" <jaegeuk@kernel.org>
-CC: "linux-f2fs-devel@lists.sourceforge.net"
-	<linux-f2fs-devel@lists.sourceforge.net>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Jinyoung Choi <j-young.choi@samsung.com>
-X-Priority: 3
-X-Content-Kind-Code: NORMAL
-In-Reply-To: <06e0d2ca-0c0e-4f06-afa0-cc2c93c26507@kernel.org>
-X-CPGS-Detection: blocking_info_exchange
-X-Drm-Type: N,general
-X-Msg-Generator: Mail
-X-Msg-Type: PERSONAL
-X-Reply-Demand: N
-Message-ID: <20261210100049epcms2p5103ad42327c7a3e7c62372669d167550@epcms2p5>
-Date: Thu, 10 Dec 2026 19:00:49 +0900
-X-CMS-MailID: 20261210100049epcms2p5103ad42327c7a3e7c62372669d167550
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-X-CPGSPASS: Y
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-223,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6
-References: <06e0d2ca-0c0e-4f06-afa0-cc2c93c26507@kernel.org>
-	<20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p8>
-	<CGME20261026043535epcms2p875f882afc533a2d9a450cdd567f197c6@epcms2p5>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6BAA0egW065765
 
-On 12/10/26 17:08, Chao Yu wrote:
-> 	if ((flags & dio_write) == dio_write)
->
-> It needs to update type of map.m_last_pblk from unsigned long to block_t?
+From: Mina Hui-Min Chou <minachou@andestech.com>
 
-Thanks for the review. I'll fix both in v2. The mask will be named
-dio_write_flags, since dio_write is already used for the pointer.
+Replace open-coded cache line alignment with ALIGN_DOWN/ALIGN helpers,
+initialize line_size at declaration site, and use !size instead of
+start == end for the early-out check. Drop redundant blank lines.
 
-Thanks,
-Keoseong
+Also declare pa in andes_cpu_cache_operation() as phys_addr_t, the type
+virt_to_phys() returns.
+
+No functional change intended.
+
+Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+Signed-off-by: Randolph Lin <randolph@andestech.com>
+---
+ drivers/cache/andes_llcache.c | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/cache/andes_llcache.c b/drivers/cache/andes_llcache.c
+index bfa22cedbfb8..42c544ed8b4f 100644
+--- a/drivers/cache/andes_llcache.c
++++ b/drivers/cache/andes_llcache.c
+@@ -65,7 +65,7 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+ 	unsigned long line_size = andes_priv.andes_cache_line_size;
+ 	void __iomem *base = andes_priv.llc_base;
+ 	int mhartid = smp_processor_id();
+-	unsigned long pa;
++	phys_addr_t pa;
+ 
+ 	while (end > start) {
+ 		csr_write(ANDES_CSR_UCCTLBEGINADDR, start);
+@@ -101,21 +101,17 @@ static void andes_dma_cache_inv(phys_addr_t paddr, size_t size)
+ {
+ 	unsigned long start = (unsigned long)phys_to_virt(paddr);
+ 	unsigned long end = start + size;
+-	unsigned long line_size;
++	unsigned long line_size = andes_priv.andes_cache_line_size;
+ 	unsigned long flags;
+ 
+-	if (unlikely(start == end))
++	if (unlikely(!size))
+ 		return;
+ 
+-	line_size = andes_priv.andes_cache_line_size;
+-
+-	start = start & (~(line_size - 1));
+-	end = ((end + line_size - 1) & (~(line_size - 1)));
++	start = ALIGN_DOWN(start, line_size);
++	end = ALIGN(end, line_size);
+ 
+ 	local_irq_save(flags);
+-
+ 	andes_cpu_dcache_inval_range(start, end);
+-
+ 	local_irq_restore(flags);
+ }
+ 
+@@ -123,15 +119,15 @@ static void andes_dma_cache_wback(phys_addr_t paddr, size_t size)
+ {
+ 	unsigned long start = (unsigned long)phys_to_virt(paddr);
+ 	unsigned long end = start + size;
+-	unsigned long line_size;
++	unsigned long line_size = andes_priv.andes_cache_line_size;
+ 	unsigned long flags;
+ 
+-	if (unlikely(start == end))
++	if (unlikely(!size))
+ 		return;
+ 
+-	line_size = andes_priv.andes_cache_line_size;
+-	start = start & (~(line_size - 1));
+-	end = ((end + line_size - 1) & (~(line_size - 1)));
++	start = ALIGN_DOWN(start, line_size);
++	end = ALIGN(end, line_size);
++
+ 	local_irq_save(flags);
+ 	andes_cpu_dcache_wb_range(start, end);
+ 	local_irq_restore(flags);
+-- 
+2.34.1
+
