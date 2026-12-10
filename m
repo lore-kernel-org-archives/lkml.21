@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929585;
-	b=ERupJA4AYPM9T86zEJWPBNagMHfr19EBnND3tRBhFT/Nsp1cK4pDTXcDx7jb/qeMafSV
-	 xRuwk+x/hzi3DPsJHaF/I7ZI6/MAwZ2k3tGf+cQuo6cpWJUab7jlQUpLn8NtfYdbtMEdK
-	 7mPJYfU6vFRa4vHLCW04uzIPyBMHrLTDiymFNDdIRB11c5HkxeDtwvL+EHkuHAGrEDwad
-	 Lbo0VyK0ve38mpc/ElbwM4Ccjcj+6PIZXl+nm8bSwvXRXGLJ2p8VKHUQXUSNf/98pmsPC
-	 +NVNybevDPkkeGbY/O+Ez50Q6oYmpvloPDJZ+46MzEaOyfVZC2neCXnYnMgb+yTdifw==
+	t=1796929614;
+	b=tqQDSH212OZOlwdBSNb6SiQTBlpg2Pg/L8bAbGr4NytDbKOVbCLAu8m9o89obgS8w+BB
+	 JAfPkNmvRLCOtlAMBEvZRggyfZk5q1mgSbiAgqzFnJy5EGXeDgw+QvqCDYYJ2EyQJnqjq
+	 IwMBTmK8wh6JJRAgMXOEh3Q4aXYxyk8BXYQI8oMna6kB/NErSBWRKbaL6OE4ysJrFjP7+
+	 5xao5oVwRIp4LF/3MMcJaYD3I5Fo5KcO/FEG2GbT3+FmgPjTjkAthoJK+ycJEG/14crtI
+	 FbPckgifmb4NG+UcQkWTZSmyN72z06nqbIWOwseaCuAv+tSzpi7WDUQ1YNjiDrxOwlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929585;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
-	b=gBZvzw13XjZCuBvBGWls6E3U7AUpajeGccP969MA7EHLx39B7iMJb9xCwZ7WGOisOLAF
-	 3sMvJeE7y4O46wmOQIk6n3e2cCwIexotEw3YHEr+OIXDzs08EpIbLThu8iNvAsPFtjfIG
-	 odNlG0cnfjGPucp4tlp98dRXht5NDnMMczHBjL6rmAxEepigK/sXtfK00fmMUs6/aM2yt
-	 MjM2I1GO+k+E11guvc93IQZL34KsDNkqGC2wHOl/YRtqoU9jCRIjKJ02Wirc+T3hLVT+e
-	 1jt9LNZlSwKQO7UnaNgcK0rvyNzDmxqlmeDNk+mjjMlvwLltPlE8nOQDpaIOKLiHZwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929614;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ofsfo6/LsD+sw+DJppLjMlYsODahBGJUb6Ekpt03djw=;
+	b=I2aVNM3UrgS77Fmhyw9sAvSk1NBgJy9SWMAA/IhlvEIH90pl07P6H8nFInQ7cXbXmUCF
+	 9r4QWXUrtCqcmkF7ULQ8G/HVZuWyyi3BqeLt3wwgcsA9I9lOTt3LVBcSQOvQEToKx+PYw
+	 tCAimDMHq9Pff7qJOFGEHtd+F2SqGNBYBaKILWoE7Plu0Fvyyjv94kmI8jP91aZiU7aVp
+	 LxKIQbs9gtEthCK8LF1ADH5k4BEBCrC0coK1pjdCTB6t9kD2KXE4CtLvPqjFtJwNqk6bw
+	 RUNrcUM/Km8D44sn+2YB9F2BJhUnc1tvfI7hyDVQzu8Cn5Z7SMUPsSrL4JxPMYfH4Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXk63xfJ;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSBPDK8N;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB19606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB19606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E363D606A31A;
+	Thu, 10 Dec 2026 19:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXk63xfJ
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-46617932071so1758fac.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:06:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796929584; x=1797534384; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
-        b=ZXk63xfJwNFahIMmZoWZo7UZgyUAGVKXma2U7bgcFCbRs4koEc3n1XUifx+0ApqGB1
-         BOw0qajtKQalKYYvDFb0pqdav6EC2EeRIacM4qBpqNsOs55mIZj1h5GLOUiZajtW57XD
-         9CHmom9Bsobun+KNTwt1Z1kbWjCBHHR2U0XViL/I4ARfC7k2yU1CqKufftIm7R7kXRif
-         Ld+1BjtpZX0lJRwtByYzRxZ7PoNbt/tcrCLHk1VR8rNioFHdJ4ZEHeJbmTXw7uqcnBwp
-         0xXRE7DrubPbHWlyv0zRMMrt7NFoQsO+R1Pv3tZ3g5uDIPT5BP515Y2xG+7/zl4r6sJH
-         pxHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796929584; x=1797534384;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
-        b=RzIdEEDPGk7LRvEZSLnGpr6AhVj3RFxq95YIIA93z/cYYdKJDTkCwomoNZNo+CpsB7
-         W04GuwztYPyJhykB28OjQ01DEtkjBPLAkGhPKsyTn38ttDPzCna54Cyi34R+07NO2tz+
-         uoB8W6Ybw8ZOk8DQSitvp9LwZEMdixjzP62IHzsMyv5yl8D86PfOJ0Xrl1v87kB1R8Cw
-         7Rb8Mo6QtiIyYjRXfY4o3uqKwQTOZwgcZ6X4sD2+AM0brlSsNZrJE1qtlbTsbZgVBhkP
-         GvvWgEebyWcRKz/O7w+Pp0vbrXbN2BFG1odo3O05zJJdUsy2OH9JbYKY8jPqS9A6CU3B
-         WfsA==
-X-Forwarded-Encrypted: i=1; AL+hErE58wIhxlvzxdGbRGkAgGXL1BC+4Gi5wlrsiPSnKJjt50klK1PCI0Z0Dun8D1Dgmg1fUkubyUPqbiZMfnU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/G57ivcZmW+4MUuZZE3daLCEjyCkRgSDGk4HrdS6Zr6kW6BGY0
-	iOnne22iC0l5Nm3EG1EkiRrrRx9p7WOkdhhdoDaOLK48ppe3IfWgb2IXge3h0oCudjT8amKJmUD
-	UdeXThG0IsWjmDA==
-X-Received: from ilnt16.prod.google.com ([2002:a92:dc10:0:b0:549:da41:90bc])
- (user=jmattson job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c2aa:b0:55c:928:6a0f with SMTP id 5614622812f47-57fc6386640mr317257b6e.52.1796929584030;
- Thu, 10 Dec 2026 11:06:24 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:06:15 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSBPDK8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD871F0092B;
+	Thu, 10 Dec 2026 19:06:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929613;
+	bh=ofsfo6/LsD+sw+DJppLjMlYsODahBGJUb6Ekpt03djw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fSBPDK8NUCAOv9O3Kgtjscz59WEk0TSpPecQcw1zMKseuLnA7EYA9JwDLqh1Chit1
+	 beki7aCm73GZ1W1GO223i4ME85WdvqM8vD830wM9x3seYKwAHkLcdCSJlnLdsc5+Em
+	 R4+cuyctFvwB73mefASHwow16wHKPbGtrk6ZjTSgDPt9G95JeMkQw7+Uk1C6jKaJXj
+	 8fmMrUd84krTH5A5h2mymdZFemn/CTHoQ+OvWQZH6PcCm65s0Atrw9KqvZMyzNhvS0
+	 ej+JzGExaBA275wS4lWXgBScskU0heOGeLp1HiuggEQi7NGu+zRoPFu223aMtWe1pz
+	 Ak6NQmAL+8ing==
+Date: Thu, 10 Dec 2026 19:06:49 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH v2 1/2] dt-bindings: iio: pressure: add InvenSense
+ ICP-20100
+Message-ID: <20261210-pediatric-curler-0bea1c9bfa84@spud>
+References: <20261209165318.3819642-1-ynezz@true.cz>
+ <20261210082543.654036-1-ynezz@true.cz>
+ <20261210082543.654036-2-ynezz@true.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,48 +64,141 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210190615.1152287-1-jmattson@google.com>
-Subject: [PATCH] KVM: x86/mmu: Use _sptep_ parameter in for_each_rmap_spte_lockless()
-From: Jim Mattson <jmattson@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="KNkUcx5s7PQOhYVd"
+Content-Disposition: inline
+In-Reply-To: <20261210082543.654036-2-ynezz@true.cz>
 
-Pass the macro parameter _sptep_ to mmu_spte_get_lockless() instead of
-hardcoding the identifier "sptep".
+--KNkUcx5s7PQOhYVd
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This currently compiles and works only because the sole caller,
-kvm_rmap_age_gfn_range(), happens to name its iterator variable "sptep".
+On Thu, Dec 10, 2026 at 09:25:42AM +0100, Petr =C5=A0tetiar wrote:
+> From: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+>=20
+> The ICP-20100 measures barometric pressure and temperature. Describe
+> its I2C connection and optional interrupt. Require both supplies
+> because VDD powers the sensor core and VDDIO powers its digital
+> interface.
+>=20
+> Signed-off-by: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+> ---
+> Changes in v2:
+> - Resend with the intended revision (v1 was sent by mistake from an older
+>   snapshot).
+> - Document supported bus interfaces (I2C, I3C, SPI) in description and
+>   open-drain, active-low INT pin behavior under interrupts.
+> - Drop Conor's v1 Acked-by due to the binding description changes.
+>=20
+>  .../iio/pressure/invensense,icp20100.yaml     | 55 +++++++++++++++++++
+>  MAINTAINERS                                   |  6 ++
+>  2 files changed, 61 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/iio/pressure/invens=
+ense,icp20100.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,ic=
+p20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp=
+20100.yaml
+> new file mode 100644
+> index 000000000000..433756884012
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.=
+yaml
+> @@ -0,0 +1,55 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: InvenSense ICP-20100 Barometric Pressure Sensor
+> +
+> +maintainers:
+> +  - Petr =C5=A0tetiar <ynezz@true.cz>
+> +
+> +description: |
+> +  The InvenSense ICP-20100 barometric pressure and temperature sensor
+> +  supports I2C, I3C and SPI.
 
-While touching the macro, also move the assignment to _spte_ out of the
-if-condition and into the for-loop condition (matching
-for_each_shadow_entry_lockless()) to satisfy checkpatch.pl.
+Does nothing from spi-peripheral-properties.yaml apply here?
+spi-max-frequency is often a bit of a freebie since it can depend on
+things other than the capability of the device..
 
-Fixes: bb6c7749ccee ("KVM: x86/mmu: Add support for lockless walks of rmap SPTEs")
-Signed-off-by: Jim Mattson <jmattson@google.com>
----
- arch/x86/kvm/mmu/mmu.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Cheers,
+Conor.
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 842945fb18d2..3c43a5b563a2 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1349,8 +1349,9 @@ static u64 *rmap_get_next(struct rmap_iterator *iter)
- 
- #define for_each_rmap_spte_lockless(_rmap_val_, _iter_, _sptep_, _spte_)	\
- 	for (_sptep_ = __rmap_get_first(_rmap_val_, _iter_);			\
--	     _sptep_; _sptep_ = rmap_get_next(_iter_))				\
--		if (is_shadow_present_pte(_spte_ = mmu_spte_get_lockless(sptep)))
-+	     _sptep_ && ({ _spte_ = mmu_spte_get_lockless(_sptep_); 1; });	\
-+	     _sptep_ = rmap_get_next(_iter_))					\
-+		if (is_shadow_present_pte(_spte_))
- 
- static void drop_spte(struct kvm *kvm, u64 *sptep)
- {
--- 
-2.56.1.987.g2ec0ab4260-goog
+> +  Datasheet:
+> +    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure=
+/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
+> +
+> +properties:
+> +  compatible:
+> +    const: invensense,icp20100
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    description: The INT pin is open-drain, active-low.
+> +    maxItems: 1
+> +
+> +  vdd-supply:
+> +    description: Sensor core power supply.
+> +
+> +  vddio-supply:
+> +    description: Digital interface power supply.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - vdd-supply
+> +  - vddio-supply
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        pressure@63 {
+> +            compatible =3D "invensense,icp20100";
+> +            reg =3D <0x63>;
+> +            vdd-supply =3D <&vdd>;
+> +            vddio-supply =3D <&vddio>;
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d748974b429f..84441e8f7807 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+>  F:	drivers/iio/imu/inv_icm45600/
+> =20
+> +INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
+> +M:	Petr =C5=A0tetiar <ynezz@true.cz>
+> +L:	linux-iio@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.ya=
+ml
+> +
+>  INVENSENSE MPU-3050 GYROSCOPE DRIVER
+>  M:	Linus Walleij <linusw@kernel.org>
+>  L:	linux-iio@vger.kernel.org
 
+--KNkUcx5s7PQOhYVd
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr4SAAKCRB4tDGHoIJi
+0lo2AQCALtzLFjoCEhX7iFUhRx1eW/TtwrkUrcZ8CzJbOhH+ywEAvKwq5SyRQ+sJ
+vDQLc07ExCxhFPyaqSvxnYbBWNkjYAA=
+=RkUh
+-----END PGP SIGNATURE-----
+
+--KNkUcx5s7PQOhYVd--
