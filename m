@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943089;
-	b=aTpuRCCxaK5k5X7jgHKwYAVjhskQ1dlaaChGAWP5m6GMpIarEF7Qhf5Wlz0hsHqs53Nv
-	 QCbVvfaFQ1yc/qirHfc4m4b/Gz4jGptFqaAkrDSTTL/sqFwWezmqm3rVEVZJxQFQfeKx5
-	 NgULtnEZLa0UrdlmbH3TKJoWw3i5rHs/2KNn2h3W6k5e7gOaG4RSIP/gfGesw6/u1cg10
-	 JlhzXmqoaQyzVQZULi1zmqnfX1eUNk0Uuf2SE2DrL0wwXv4yuazLF+S/m3xdsjm098RoE
-	 HLScISe6rBY4QpqHSz2RbnbzHiBB9h/d7tAy4y2gl3K1MdEnejX6F1Ip6DpMjsNa6ug==
+	t=1796943168;
+	b=t9mmdSeaqmEzHRgBUtY0GYN8glb/hcQGA6GyPkArxmKbJENh9Cf3cAg8NRZV7qDhomsT
+	 +TulVPaMHvbYWzMQfEqqqgztLi6z1PLuN1jdVi3HIuL2RXxigInfkK/9DVVIhv0jxgF8Z
+	 9yw1Vv9EbYPxXVshCRbknU+94JkFEl862aaERiVrzQN6kFYVkLvngdr14u11+Mz3E22mg
+	 44pxPtIOP97r72WOhch1YE/0IPgJd1bBfUM9gpWx15AFIqO121dn8EsUi7qHKyqYtv7mY
+	 Yt01mG+aJdr7vTDjpUYXpFTrMufUEJq7DWb8GrvZWb3nWXOrUu8hW6hDLkej0QdWVfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943089;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=4n+y+NRJa01eZTQznXJpw+NdSmqTJ84bDVoLt5/WiBU=;
-	b=0O88Y5pVkMGlFsvB1AHD1NhbVX82CVithv51Tvtf723WvH7dknASTcaV9vlACvoJiU/B
-	 Uh9Fzy3l7R1Sdp4vRPDTL0LHiyH5FAnQk8PJRyzxXOFJljwlshTAjGXN83ru6PNs2JOpr
-	 8N5xU0Grg7plHd8wau2Cz7CwheGaygefeLp4euv076V99anMw7/f8bPfpUQ4FygwMbX14
-	 24PXQv6iVVrz6ghYMwa0ZUAZ64CYytc6F1jqrgWK+aYR069H3Fk72NiXGzLEB/FkWEHqk
-	 9iMAMGZqXi0Oguh62B0aPwy23VReDF9lRSEz1jNPQNKULV9J7PcUEzi2oMWeS3NxKww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943168;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4kimT4wBZ2L/cd8YtwrEjwIbNOUOCCSFWNRNPgArtcM=;
+	b=YQGO9rvAM1PMzf6cQIHTg3DN06uL+Gu5l8RGHmxmilTSSRQ8e/I/elBkYOFDPU2xjrXJ
+	 yxLyK05lAP0YMK1X65Mu5EgypAGM4A9unVpi1RFFjqHv3MmnrRIczAGGVT7m7Zbtn1yEH
+	 qPbPQLGztibfDxq9ImsTo/XPnl5ryUAunqdzr7FFl6Pc6vlS/mWxoSAMQD3Z42NxoCKo7
+	 tK0wV666KlyiBKa+9kURI5RRbSDxi3yg5wkcuqBXSzWDrWpypid8aZbyIeng6QY6JhTE7
+	 H2nBqbM42kuE9JACAhg0MZdIAPzVSOZ7hw8COEBE2lN17aE5bK/mFciVUoknMk6r73w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LR+iWml1;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdnxL245;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A73F606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A73F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF5F606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LR+iWml1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:content-transfer-encoding
-	:in-reply-to; s=k1; bh=4n+y+NRJa01eZTQznXJpw+NdSmqTJ84bDVoLt5/Wi
-	BU=; b=LR+iWml1A8UPaQq77kXQMbMCiSNStyN2F5t2BUDVvvcUM2g1OyuXAozrr
-	Gb0yv3omXKqhiiQ5IPNsaiTQYMyXRQGTCGuHaplddJ4bI2KuWNzdS2ZOyzeeFyrm
-	yTeSiKSyFFyya/73st+ZH7UIjTE1LwoN4UPk1lW+BYBoQ1R2AHdC2MiaHwM6uwVx
-	sZX+JAoUvJy1za84Q1zvfrFGi4tQUJKxPheELZGCI58+eyE07ae59GEMWVwXaf5Q
-	2hFzn2HkTqrJ8SzMatiiZCcUmnMtdIzbhlB8hbEgNBLnALen/VBsUi46yzCLEdKq
-	zAIBL1woA/s/tKmnOIqd/wATYzsuQ==
-Received: (qmail 944136 invoked from network); 10 Dec 2026 23:51:25 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:51:25 +0100
-X-UD-Smtp-Session: l3s3148p1@W99Hak9i1pkujnuq
-Date: Thu, 10 Dec 2026 23:51:25 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Benjamin =?utf-8?B?Q2Fiw6k=?= <kartben@gmail.com>
-Cc: Till Harbaum <till@harbaum.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Fabio Baltieri <fabiobaltieri@chromium.org>,
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RESEND] i2c: tiny-usb: add Zephyr Project VID/PID pair
-Message-ID: <axss7cRmeGkEdtX5@shikoro>
-References: <20261125195236.95816-1-kartben@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdnxL245
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81B01F00A12
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:52:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796943167;
+	bh=4kimT4wBZ2L/cd8YtwrEjwIbNOUOCCSFWNRNPgArtcM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=JdnxL2459eez89g1Bu300uP3mm4KYbaijbI7+BUzA6ooARCF1KhpDFrYawzaJr13+
+	 X6MChU/yzDaB9ufD3kqRikNGoW4+BGGd6S+OkPg/3BtslSHiTE7LoxEGyblLK4nQyx
+	 SmvFAceCLJVtka8xMNh1/+xOCofZbqDF0ncw2Tk+sHrZhhKizmIvR+zMaZRzRmpsEl
+	 2psET3ywPUvZPPYE0skFyFL5AZh2XM1MBjI1moqAlsmPV28l6HM3uWkL/8lhPH7Y8F
+	 YyJTFd+i5YdPvhNLjyxaSHMrSL5nvoxib6yNdXP78N0s9pXALx1u6CYpHx6gpqo4ow
+	 cktUkOEUyTHPw==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso10991e87.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:52:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFbqEYWw5V5zxtFy1RrhRx9JGQabBXV4NlGuGSPlATDTSSF5yvvpLetznwZudwg2sDmBFsM+TyCo4rmn1U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6PHOkvOG1OIFqPyrqCma/op+LpseJOT4s5CV/oXUWI0nd5M7V
+	oHU0qLXhGFGoHSG+SNs98ICe3Xmy5jXikmNgsvPOhmcjiOE02qmqNR8+C4Z7531nEu3Tho1zj6O
+	ZNVjoYq7+cb7yt6sNJ+GmDOEfJQlogWg=
+X-Received: by 2002:a05:6512:224b:b0:5c3:17b3:3772 with SMTP id
+ 2adb3069b0e04-5c5055696f7mr144872e87.63.1796943166544; Thu, 10 Dec 2026
+ 14:52:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,28 +59,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261125195236.95816-1-kartben@gmail.com>
+References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-3-wafgo01@gmail.com>
+In-Reply-To: <20261209080629.24676-3-wafgo01@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 23:52:34 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
+X-Gm-Features: Aa3M54oqKC2CWJfs4XwuK0FraitRp3nsQ5x7uxDkHAZopd2juwZBwmq8ldEl9Vo
+Message-ID: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 08:52:35PM +0100, Benjamin Cabé wrote:
-> The Zephyr Project ships an i2c-tiny-usb sample with its USB device
-> stack, which turns any supported board into a USB-to-I2C bridge. The
-> sample implements the same vendor request protocol as the original
-> i2c-tiny-usb firmware, exposing a single vendor-specific interface
-> with no endpoints, so it can be driven by this driver as-is.
-> 
-> Zephyr in-tree samples must use the project's own USB vendor ID
-> (0x2fe3) rather than a donated or third-party one, and product ID
-> 0x0013 is reserved for this sample in the project's VID/PID list.
-> Without an entry here, users have to bind the device by hand through
-> the driver's dynamic ID sysfs attribute.
-> 
-> Link: https://github.com/zephyrproject-rtos/zephyr/commit/281b5743d183
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Benjamin Cabé <kartben@gmail.com>
-> Reviewed-by: Fabio Baltieri <fabiobaltieri@chromium.org>
+Hi Wadim,
 
-Applied to my for-andi branch, thanks!
+thanks for your patch!
 
+On Wed, Dec 9, 2026 at 9:06=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> wr=
+ote:
+
+>         axi@81000000 {
+>                 compatible =3D "simple-bus";
+>                 #address-cells =3D <1>;
+> @@ -126,6 +134,19 @@ bus@ff800000 {
+>                 #size-cells =3D <1>;
+>                 ranges =3D <0 0xff800000 0x800000>;
+>
+> +               twd: timer-mfd@400 {
+> +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd",=
+ "syscon";
+> +                       reg =3D <0x400 0x100>;
+> +                       ranges =3D <0x0 0x400 0x100>;
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <1>;
+> +
+> +                       watchdog@80 {
+> +                               compatible =3D "brcm,bcm6345-wdt";
+> +                               reg =3D <0x80 0xc>;
+> +                       };
+> +               };
+
+Is the watchdog really inside the timer like that?
+
+Other BCMBCA platforms do this:
+
+                watchdog@480 {
+                        compatible =3D "brcm,bcm6345-wdt";
+                        reg =3D <0x480 0x10>;
+                };
+
+There are indeed a timer at 0x400 as well but no-one
+bothered to register it yet.
+
+The Broadcom people should confirm whether the watchdog
+and timer are really related or separate units, because if this
+is better all other device trees should look like this as well.
+
+Yours,
+Linus Walleij
