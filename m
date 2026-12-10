@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892886;
-	b=0kmhtlwhlttxhenQHoucl5SbUvtCvIT1hNmrlKZ622D182WmzYJo7eZahNwmt/TERoJD
-	 cMDmQoaSBt8Zy2bpkXA84va5PwGBwX+9rwzdGKxwOz9UVI5mg33wzV77zw1IoGXHxSuy5
-	 AD5wKfgyyC/UgsK9aAq6mb5A4rIHnPfw3fxnUb7o2EPabDEgXvyl1Mik9yLReonRkbVSG
-	 vfemanbmyUb6bvLpYq9JVcea7kpNmBelQxNGvGLhwIpg7k4K0s0xiCcWikzCkLiB23ect
-	 s+f20V8pxrzHekBKGot5fZ6x7NF1uwUtQOj3Ngm9X/WC58HxAKEy2ujaqAOQUtbdx6A==
+	t=1796892877;
+	b=o1kgTEbL32aYEOR5V6Kfes8uvAOJVbTl2Na07PIHBwoUctqorFHxRIF+JbBbFCEKDlKI
+	 jsLrDJOhxEAtVBBqs3cmxntLAl71WB9Y4kP3LVdCTGma7UeKQlQzQqSS10vN2qiL1NEdx
+	 pjEsFLXHYxNw86/1sLdmE+3KF4/n9OoINEcbTisL2Za0MQbGUpcJmxK4eFiNeynFITSPj
+	 mieRp4bMnQI/dRi4Y2zBravI7tuCm6iPXbog4l4Ey+mhUAgqQmfev2wbLCP+TgsZ0TSl8
+	 nBW8d/Te7M0DYuO/EEPxQIY8kb/xxy3igdXFfvb3IUmhbsUCbASGe0781yLzvmH7WFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=3fw5TQ0VnfByHT2zXTqnIwnO11RNAwCUETCrkxrdMFw=;
-	b=YJzMzSCpLKqWoxxUu+oOs2Ri8nN/ul5dgL1EL1ZGzrc2nntmgHFq6Lllvs0WoKuq+Afw
-	 tYBd1qJeVIBfrDJfwPuDKbeGxQpx3i0ixA4RgbAdCpJ8YS9UUR/ealiA66lp3gc+UBUEX
-	 9ZoPWLlZBa/uw0QZtfTPJkWgaUigjZYn5xF9H3S4G7VPoPctX3fv67GwyQudfnxqeynW/
-	 kTvZUTzP7LFGtfmintp4qf78tv993DTpfB+6ik6+s8tvLzozL0GsydhLOu6FRw3VZRqAO
-	 f9T4J6n/JJYfwdidzRbIdNq4/KPY6cGKv2BwHSJS1Rb/+dvSJgH60hw+DexjDurLwTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892877;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=I6XAKnI4HHrYuEIVkSHV0WTLkXGTPSK7aodUqoiUs8Y=;
+	b=MZKVHcXjdaaaxIC9/403RXoi7m3HhxmyXG1BY8rFk4KDBuebTMQMpHNaQuHlgddv5j+G
+	 QFH4/StlBZEMl1mz+67khU1hWGQI3ozpxCU4hyMJskd8h4XC1B5CvqZkg+MrT4Lgp0Yo0
+	 DpAusAbb0RiQjhBHc3ch9m6PJx+hAzJ7oJb9wRzaW7uZPm1KTrbOMPnu12tCAivujVe6L
+	 ctSevkv8R0fe6O7cGmD12WfrgUceY4l85ZEZMdszxjV+bbUiJpJcWMiIWWHuYfW815sEW
+	 oamyo26xJBTQ6JAtNHzTgplCTlZ5cb1RWcBHgBWB66sE9JtJf4Hy50JwuF5oJv+2U5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTsAvOoM;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTuXd0s5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58EC60A2600
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58EC60A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4487B60A3802;
+	Thu, 10 Dec 2026 08:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTsAvOoM
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86156cf8a7eso532920a34.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:54:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796892884; x=1797497684; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3fw5TQ0VnfByHT2zXTqnIwnO11RNAwCUETCrkxrdMFw=;
-        b=OTsAvOoMvtubiUHskJPeEixaJtIxn+3oPOGZgp5yIARenau0/4Gn3cm1e6xTTjzBdd
-         dD4KtEbGANJAO6HhUhgVwesP4+O4Zqr1RsNUGTousGjvdPfOLnpgDljQqMLPuLSwuNDD
-         8PpSTfdnnKYJ6HySdZFaNnC6M3gIEwbRJE/GP0EuP7onVDhZgf7ak5cvGtRnc1asa5qy
-         HO3k6G/TpGuT+T8LZw+gDm/4A0tcY2PlcV0oWY6pDNJuV5P2Cx+t5KBW50MrRCPQTmMx
-         2g0kuIPFLYIhF6Ylou12GxCNRLrSClQe/mD0NxWLhowXWEeJl0Ws268NNvxSVgpJhrXY
-         E3FQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796892884; x=1797497684;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=3fw5TQ0VnfByHT2zXTqnIwnO11RNAwCUETCrkxrdMFw=;
-        b=2geh2l6yEWiAaB0xMVRjOOL6aGuZ1IDTfGyKVGmpPRer3D8+s+0MRBbmNQ2ZlRQQrl
-         ilXT52na2c+/EkT2Q4zSS0LjjDA/KDZmg9LoYjLCuMIYjEtYDTkblaVkYIc/iDepMZ7q
-         Vr5ufCfynA/d6RCXKw3mCGPQzNCfQDb9RcgXPWSX3ZEaGXHG5MSZ0pagTlnvNuFNGqt+
-         q2oNg70nGgaSLg2S+jet4useCInDOQGEbk9m1qtSHUSxIwd2bRmUhUWEtByCxxIOaq9h
-         QaPACsi7R0GcfEZJQ2HnUjM+cXRubxSCkCaWsH494Nr1SkKF/r77LQ4DjhEE5Borh+57
-         1ppA==
-X-Forwarded-Encrypted: i=1; AL+hErGpiwsN8bfJcEwzG89h9wg1h1z2nRS01nD8ye6WgC9NmVKipALRuWk7IP1SeaSc/hXsxPkF4N3kf2/xYqM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4pHDs7EBFBIDwwvdnzTEx2m20WTkp/gm98IV/dFkNVQP5oxAb
-	6zKOgOaY9R8GtZakyndOUXlNJDqDUxEky5J7Bc8lwEaplImsnLwcbXhY
-X-Gm-Gg: AZFdTZewp6pdgAXT7HSL4h9FmzfG1gkxYd6t0Ncm9qV6DpILwVR0RuG4wROXhgJ0qA1
-	of6dXn6TCCX2VUJ41vBrZOpTgs9x2Q6Eo8yM5ePauyQyPqSGDJ/VZtFdtlggmZyrK3yKhC/4T4I
-	1caeT8/hdoI8zp2wyB5Xcb+NH+vpLsciFPelG9AKc69ypa1gZyBaZDgaIh+WwmfUuFST4kWvA3I
-	zGLZxqtUm0ZEjVl+G6wKqhCnLEDetDAcoMsbNMGjEfvDbo6a96NDpHEMrDCgJfRTFFH9aBHYvii
-	WcYJ8QQGqluum9aCD5WhCPNUYpp9gsnHauCs9a5fQkRMUil74ZXraJNWiAuIDmpFslvGfSPjThE
-	gNPFJp61hhGaGVl4NcJsTUdDaKbKCSfcc7zbImGdQxK+z91zu+9ZlGMsQer0OtyEqjMzM+frK7b
-	7MBp3FmT/QIdpDiHXRUI9yMEb29O774tY3ZMzUxFmRzsByE7kfwPyKI0A+x1G/mAX7reTdd2ZBt
-	WVeHNs7EuMXYL4L7Wh66KhBN9+ea3XL4DwVWilLjGiGNdpWW0NX1ld7Bp3EEGccsTI/2rIAY7yn
-	q2Ofy8OZz7XZAB0qvdQNESiGs3roATvg//vOfic/BcsvkAFUfuFfYPNAjRzpoddwnYzE+kHcIYX
-	GLElMoNo+otbgt7R1+Lwg4IgJe84ydB0h0e+y38sJkyhgdmXeIEB6R1mLtwO+cNrEmA9dG8SKbX
-	wkTCb1bspZHDXl6+J+XGR5uiBI/KTgR3lsDiOi+QSYPbUq6MaQeKaXC0bpDiwj/fTpuldZe4aZw
-	F8=
-X-Received: by 2002:a05:6808:c3f2:b0:546:306d:45eb with SMTP id 5614622812f47-57fab025884mr1363313b6e.35.1796892884585;
-        Thu, 10 Dec 2026 00:54:44 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960542desm3705066b6e.9.2026.12.10.00.54.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:54:44 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 01:54:39 -0700
-Subject: [PATCH v3] serial: 8250: clear RX trigger callbacks when removing
- a port
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTuXd0s5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8048C1F00A18;
+	Thu, 10 Dec 2026 08:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892877;
+	bh=I6XAKnI4HHrYuEIVkSHV0WTLkXGTPSK7aodUqoiUs8Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iTuXd0s5cnQzYa2fxIx4NqlPMc+4aUyCyS4ZHac2dI3qjZPdPaeTMbVZL4KZ1kQ5N
+	 n7bcUEv8OaSBnOBfzNLLXYifnuak+xXPOkCirnpaU87t4uJKqXhVTPQ83e9FuayVcx
+	 kiOlRgWTX6SOKjRijqjX/+vv7/doInVibB/UEbH7zEplsTu6zwTN43MyTvQEUpFQBC
+	 up/FNdPvuzsLFg+WZojMC+5wJclDf0yGOV6OmYrA4EV2s69McIMDR0ZpU99yVGdW4m
+	 iO6HsSPr/Ux4T3KnvWETF+Pn1xdVDDurTG+7tbQJE79X00BkE96su91SnWcODMv47W
+	 dTGwTlsEhG3rg==
+From: Yu Kuai <yukuai@kernel.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] md: cache write zeroes support
+Date: Thu, 10 Dec 2026 16:53:48 +0800
+Message-ID: <20261210085356.413116-18-yukuai@kernel.org>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
+References: <20261210085356.413116-1-yukuai@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,92 +61,206 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WQy27DIBBFf8ViXQzG+Lnqf1RZAB5jGr8K2HIU5
- d8LsZR22UqwuMxwZu69IwfWgENtckcWduPMMgeRvyVIDWLWgE0XNGKUlRllHLtNTsbj+E2MuGY
- Fxfbw1mg8mh68mQDvGea9aDhltBJQoMBaLfTmeM75uJw6gD5B+QiPHVI4wNKKWQ3xyfsbCRfPc
- PhYHozzi70999yziPnvSuFkuMozWdVdQWnevetJmDFVy4TiSjv7oTL6ZyoL1LpkJe/LXEEvflM
- fp1MLX1sI1p/2T6ehHuhtQnvF8q7umk7WkGeMN1VRiKopeMHLiuYCGJN1RV8ReQvQJoP3q2sJ0
- canV7AzjOliNVk3SZyayGjm7SBnIfYQbUFfh5hoGmTySvbyeHwDLyufUgMCAAA=
-X-Change-ID: 20261024-submit-serial-8250-rxtrig-lifetime-v1-4fa940207ae5
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- Crescent Hsieh <crescentcy.hsieh@moxa.com>
-Cc: =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-serial8250_unregister_port() removes the device supplied by a driver and
-normally re-registers the persistent slot as an unknown legacy port. The
-slot retains its RX trigger callbacks and sysfs attribute group, so the
-replacement rx_trig_bytes attribute can still call the removed driver's
-code. Reading or writing this attribute does not require opening the
-port. Unloading the driver therefore leaves sysfs able to call into freed
-module text.
+From: Yu Kuai <yukuai@fygo.io>
 
-Clear both callbacks after uart_remove_one_port() has drained the old
-sysfs users and before registering the fallback port. Its RX trigger
-attribute then uses the generic handlers, which reject a port without
-FIFO capabilities.
+raid5_discard_limits() walks the active member set for every llbitmap
+discard to determine whether write zeroes with unmap can be used. This is
+configuration state, so checking it in the I/O path is unnecessary.
 
-Also copy the callbacks unconditionally during registration. A replacement
-port without custom handlers must use the generic implementation instead
-of inheriting callbacks from the previous owner of the slot.
+Add MD_HAS_WRITE_ZEROES as a transient mddev flag. Recompute member
+capabilities when an array is loaded and after a personality successfully
+adds or removes a member, the points where the active configuration
+changes.
 
-Fixes: 8a6c543cf8b3 ("serial: 8250: allow UART drivers to override rx_trig_bytes handling")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Use the cached flag in the RAID5 llbitmap discard path.
+
+Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
-Changes in v3:
-- Rebase on tty-next after c7f84eab214a, keeping its GPIO cleanup
-  before clearing the RX trigger callbacks.
-- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-rxtrig-lifetime-v1-v2-1-86264f63cefa@gmail.com
+ drivers/md/md.c    | 22 +++++++++++++++++++++-
+ drivers/md/md.h    |  3 +++
+ drivers/md/raid5.c | 15 ++-------------
+ 3 files changed, 26 insertions(+), 14 deletions(-)
 
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Explain why access through sysfs does not require an open port.
-- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-rxtrig-lifetime-v1-v1-1-731b78d5003d@gmail.com
----
- drivers/tty/serial/8250/8250_core.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index f79306d2f558..08d3d6b04643 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -823,10 +823,8 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 		uart->port.get_divisor = up->port.get_divisor;
- 	if (up->port.set_divisor)
- 		uart->port.set_divisor = up->port.set_divisor;
--	if (up->port.get_rxtrig)
--		uart->port.get_rxtrig = up->port.get_rxtrig;
--	if (up->port.set_rxtrig)
--		uart->port.set_rxtrig = up->port.set_rxtrig;
-+	uart->port.get_rxtrig = up->port.get_rxtrig;
-+	uart->port.set_rxtrig = up->port.set_rxtrig;
- 	if (up->port.startup)
- 		uart->port.startup = up->port.startup;
- 	if (up->port.shutdown)
-@@ -948,6 +946,9 @@ void serial8250_unregister_port(struct uart_8250_port *uart)
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index e1d645d969ed..fac64e1ee237 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -438,10 +438,24 @@ bool md_handle_request(struct mddev *mddev, struct bio *bio)
+ 	percpu_ref_put(&mddev->active_io);
+ 	return true;
+ }
+ EXPORT_SYMBOL(md_handle_request);
  
- 	uart_remove_one_port(&serial8250_reg, &uart->port);
- 	uart->gpios = NULL;
-+	/* The fallback port must use the generic RX trigger handlers. */
-+	uart->port.get_rxtrig = NULL;
-+	uart->port.set_rxtrig = NULL;
- 	if (serial8250_isa_devs) {
- 		uart->port.flags &= ~UPF_BOOT_AUTOCONF;
- 		uart->port.type = PORT_UNKNOWN;
-
----
-base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261024-submit-serial-8250-rxtrig-lifetime-v1-4fa940207ae5
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
-
++void md_update_rdev_capabilities(struct mddev *mddev)
++{
++	struct md_rdev *rdev;
++	bool write_zeroes = true;
++
++	lockdep_assert_held(&mddev->reconfig_mutex);
++
++	rdev_for_each_active(rdev, mddev)
++		write_zeroes &= bdev_write_zeroes_unmap_sectors(rdev->bdev) > 0;
++
++	assign_bit(MD_HAS_WRITE_ZEROES, &mddev->flags, write_zeroes);
++}
++EXPORT_SYMBOL_GPL(md_update_rdev_capabilities);
++
+ static void md_submit_bio(struct bio *bio)
+ {
+ 	const int rw = bio_data_dir(bio);
+ 	struct mddev *mddev = bio->bi_bdev->bd_disk->private_data;
+ 
+@@ -3060,10 +3074,11 @@ static int add_bound_rdev(struct md_rdev *rdev)
+ 		err = mddev->pers->hot_add_disk(mddev, rdev);
+ 		if (err) {
+ 			md_kick_rdev_from_array(rdev);
+ 			return err;
+ 		}
++		md_update_rdev_capabilities(mddev);
+ 	}
+ 	sysfs_notify_dirent_safe(rdev->sysfs_state);
+ 
+ 	set_bit(MD_SB_CHANGE_DEVS, &mddev->sb_flags);
+ 	if (mddev->degraded)
+@@ -3409,12 +3424,14 @@ slot_store(struct md_rdev *rdev, const char *buf, size_t len)
+ 		clear_bit(Bitmap_sync, &rdev->flags);
+ 		err = rdev->mddev->pers->hot_add_disk(rdev->mddev, rdev);
+ 		if (err) {
+ 			rdev->raid_disk = -1;
+ 			return err;
+-		} else
++		} else {
++			md_update_rdev_capabilities(rdev->mddev);
+ 			sysfs_notify_dirent_safe(rdev->sysfs_state);
++		}
+ 		/* failure here is OK */;
+ 		sysfs_link_rdev(rdev->mddev, rdev);
+ 		/* don't wakeup anyone, leave that to userspace. */
+ 	} else {
+ 		if (slot >= rdev->mddev->raid_disks &&
+@@ -6939,10 +6956,11 @@ int md_run(struct mddev *mddev)
+ 		mddev->sysfs_completed = sysfs_get_dirent_safe(mddev->kobj.sd, "sync_completed");
+ 		mddev->sysfs_degraded = sysfs_get_dirent_safe(mddev->kobj.sd, "degraded");
+ 	} else if (mddev->ro == MD_AUTO_READ)
+ 		mddev->ro = MD_RDWR;
+ 
++	md_update_rdev_capabilities(mddev);
+ 	atomic_set(&mddev->max_corr_read_errors,
+ 		   MD_DEFAULT_MAX_CORRECTED_READ_ERRORS);
+ 	mddev->safemode = 0;
+ 	if (mddev_is_clustered(mddev))
+ 		mddev->safemode_delay = 0;
+@@ -10263,10 +10281,11 @@ static int remove_spares(struct mddev *mddev, struct md_rdev *this)
+ 		if ((this == NULL || rdev == this) && rdev_removeable(rdev) &&
+ 		    !mddev->pers->hot_remove_disk(mddev, rdev)) {
+ 			sysfs_unlink_rdev(mddev, rdev);
+ 			rdev->saved_raid_disk = rdev->raid_disk;
+ 			rdev->raid_disk = -1;
++			md_update_rdev_capabilities(mddev);
+ 			removed++;
+ 		}
+ 	}
+ 
+ 	if (removed && mddev->kobj.sd)
+@@ -10299,10 +10318,11 @@ static int remove_and_add_spares(struct mddev *mddev,
+ 			continue;
+ 		if (!test_bit(Journal, &rdev->flags))
+ 			rdev->recovery_offset = 0;
+ 		if (mddev->pers->hot_add_disk(mddev, rdev) == 0) {
+ 			/* failure here is OK */
++			md_update_rdev_capabilities(mddev);
+ 			sysfs_link_rdev(mddev, rdev);
+ 			if (!test_bit(Journal, &rdev->flags))
+ 				spares++;
+ 			md_new_event();
+ 			set_bit(MD_SB_CHANGE_DEVS, &mddev->sb_flags);
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index db7d336786fe..503f10f448dd 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -346,10 +346,11 @@ struct md_cluster_operations;
+  * @MD_DELETED: This device is being deleted
+  * @MD_HAS_SUPERBLOCK: There is persistence sb in member disks.
+  * @MD_FAILLAST_DEV: Allow last rdev to be removed.
+  * @MD_SERIALIZE_POLICY: Enforce write IO is not reordered, just used by raid1.
+  * @MD_DM_SUSPENDING: This DM raid device is suspending.
++ * @MD_HAS_WRITE_ZEROES: All active members support write zeroes with unmap.
+  *
+  * change UNSUPPORTED_MDDEV_FLAGS for each array type if new flag is added
+  */
+ enum mddev_flags {
+ 	MD_ARRAY_FIRST_USE,
+@@ -366,10 +367,11 @@ enum mddev_flags {
+ 	MD_DELETED,
+ 	MD_HAS_SUPERBLOCK,
+ 	MD_FAILLAST_DEV,
+ 	MD_SERIALIZE_POLICY,
+ 	MD_DM_SUSPENDING,
++	MD_HAS_WRITE_ZEROES,
+ };
+ 
+ enum mddev_sb_flags {
+ 	MD_SB_CHANGE_DEVS,		/* Some device status has changed */
+ 	MD_SB_CHANGE_CLEAN,	/* transition to or from 'clean' */
+@@ -969,10 +971,11 @@ struct mddev *md_alloc(dev_t dev, char *name);
+ void mddev_put(struct mddev *mddev);
+ extern int md_run(struct mddev *mddev);
+ extern int md_start(struct mddev *mddev);
+ extern void md_stop(struct mddev *mddev);
+ extern void md_stop_writes(struct mddev *mddev);
++void md_update_rdev_capabilities(struct mddev *mddev);
+ extern int md_rdev_init(struct md_rdev *rdev);
+ extern void md_rdev_clear(struct md_rdev *rdev);
+ 
+ extern bool md_handle_request(struct mddev *mddev, struct bio *bio);
+ extern int mddev_suspend(struct mddev *mddev, bool interruptible);
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 241c2c75df91..3a2222d66089 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -1132,28 +1132,16 @@ static void defer_issue_bios(struct r5conf *conf, sector_t sector,
+ 	spin_unlock(&conf->pending_bios_lock);
+ 
+ 	dispatch_bio_list(&tmp);
+ }
+ 
+-static bool raid5_all_disks_support_wzeroes_unmap(struct mddev *mddev)
+-{
+-	struct md_rdev *rdev;
+-
+-	rdev_for_each_active(rdev, mddev) {
+-		if (!bdev_write_zeroes_unmap_sectors(rdev->bdev))
+-			return false;
+-	}
+-
+-	return true;
+-}
+-
+ static bool raid5_discard_limits(struct mddev *mddev, struct bio *bi)
+ {
+ 	struct r5conf *conf = mddev->private;
+ 
+ 	if (mddev->bitmap_id == ID_LLBITMAP)
+-		return raid5_all_disks_support_wzeroes_unmap(mddev);
++		return test_bit(MD_HAS_WRITE_ZEROES, &mddev->flags);
+ 
+ 	if (!conf->raid5_discard_unsupported)
+ 		return true;
+ 
+ 	/*
+@@ -8946,10 +8934,11 @@ static int raid5_start_reshape(struct mddev *mddev)
+ 					else
+ 						WRITE_ONCE(rdev->recovery_offset, 0);
+ 
+ 					/* Failure here is OK */
+ 					sysfs_link_rdev(mddev, rdev);
++					md_update_rdev_capabilities(mddev);
+ 				}
+ 			} else if (rdev->raid_disk >= conf->previous_raid_disks
+ 				   && !test_bit(Faulty, &rdev->flags)) {
+ 				/* This is a spare that was manually added */
+ 				set_bit(In_sync, &rdev->flags);
+-- 
+2.51.0
