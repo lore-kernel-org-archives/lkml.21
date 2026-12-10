@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869810;
-	b=A58L4xEOnzR3jnzjr8pD1F3WOsMqoESIJThkPe1xKiKJfYfHgfkjktt2XNSy+SCzI87p
-	 kT3S6R9epG9tT4CT+l8uj21m4fWL8guFYy8fijy25D2Cf1apkhpVWdVVR8sYKALoX1fLZ
-	 wOT/ltUPaMUiH/bOm469JBST0WSVS9aE5J39HyaeRYaaJ5Et9NBercvKqLSeq3g7HaZUS
-	 /oNJQEjOVyY1Aa/i/QrIUkvT+esnxXxRr5mlegWWzHVi1L1xh3LE2ZFZGeimT6ebH3w4v
-	 jtXY369RJdyH+s6Pyo71sz3ZrX8kiRTGgpHNcuuqh0Dt9/oI3DfSavznq5Oh+stoQZA==
+	t=1796869808;
+	b=ojUdao42UX0t26f4+ijRPCVLVjA1I0WrrHDyLQ/SxkXFaFh1DL9Ux/g/1c9+I4/D55SP
+	 eL769wTH+chHQInxcHDwjq/IbyhWtSWehkKptDbsmMpn2/BJ+95/1wlT470MnCtdiSj3p
+	 HC2b815WH7cMDcQPth2vGohnuic1N2zyRC7lfYK2bZM4S4R4stVoWU4X6ssm6bfuPZaZJ
+	 D55vyJuVF/lKm49pEzVgDbaFQtes9bC2L9kizGjgZiuwALwcIUZujve9n/INxD69uAiz/
+	 U2qkO9XT0Da8VNJxkcLyGTdrbjueZcPkp3UtkaR8W3NQaOda6usKgTD8LMcLDxdS+uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869808;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=44CGIjIanNTnoo7AtPLZ+gcFx7Li3+ylqYWn/WEkmgc=;
-	b=TWwdz0MwZVJeHP9hUsvFiEc3H++081IcSOAw7wnPPTmo8RlU8WOyvRdW6E8bLy0PLuXc
-	 6VakDDgLwdie3RJFF79jUrZEH4dUXYbxu3R7b33sEjAdBwqIZHMqT6UluVvIaT+i2kIpB
-	 ic2/7E/3co34Y/pTV1zEsVXaoIRMeXH7nIKETgww+Icks/d2gFJl3wQCcwHEXEABzAaRY
-	 Ul8fvuqK4+bai/cuzlAgmUBAiJr2oTf/vP1etBBmnmTfhZov6xNvsMFXhyQaYw1wVR6Lg
-	 UD6YLmEG9xWOqQEmyoLVJLwvB+NHsJt9xueKnIv2p44LpqtQmtFyELJWlzgBTjl5DZQ==
+	bh=tJFwaY0e5970dqOm3W2n/YCDHwpbCUDbOim34pP5oyQ=;
+	b=3wwLNiHyqL1VKTgAV29HiCJqNp0l1S00WqSocPUBtMTZBMaZ1Mot6iCmbImw4s5+6vC+
+	 3wK1wuig/qVy+GZq//rqz6x7cukU0y/L04U/DmRfF+2up8D3ajjFqTlNROxK93vywyBh+
+	 f84ksxgxeKvRql7LYOK1V91zPupUEnKj8ktNaOqQVaJtWcWXjtl2+AYUDsDxpoXRkIwN6
+	 LhMNHzfRro1YOcHPMw8RMl3PXtzdW3NQ6E46nPfLIE5TKoWyRYUPXJ2qBmWuL8o/sY5oZ
+	 gQSJqXYV99nEXk7clyF4hriGKCsRaCNoW0nLs35NPbMO4CH/qgcMcjZA9ndETdrJrtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZIKzWYY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbbWpHhK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E22606A336;
-	Thu, 10 Dec 2026 02:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C364C606A681;
+	Thu, 10 Dec 2026 02:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZIKzWYY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4341F0092B;
-	Thu, 10 Dec 2026 02:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbbWpHhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64F571F0092B;
+	Thu, 10 Dec 2026 02:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869809;
-	bh=44CGIjIanNTnoo7AtPLZ+gcFx7Li3+ylqYWn/WEkmgc=;
+	s=k20260515; t=1796869808;
+	bh=tJFwaY0e5970dqOm3W2n/YCDHwpbCUDbOim34pP5oyQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=BZIKzWYYmahI0wEKdLjg+3l9++Zug/RTsf+pxCWhsh8R09G8raJEKVT7iBs2ioZhr
-	 Qqcs5yZ1j5pbmRkgPhPbZjok59l7WrWI8xNcen72XSvKCbBsUQ6k3ks1am0z8jB3Jd
-	 kgpscrCakIxrZERTvV2DNrIKW9ZAEbirn1Zlt/wfkNiXMs7RNCgYT8pBNoNXWVbRbZ
-	 RKOO9PFh9W3JtYFhw7IJJh0JpQzKwM9xdyqnjMf5T0T+/DNwEA1rpXvMYJd4aL1Zup
-	 KbABsGNffR4Ksk94gmSYYbS/bJNbaAJoDlbB1j37kb8WNzh3dFMOs8Wz+VFy27KEq7
-	 CsokWoHbVxgdQ==
+	b=IbbWpHhKMLhfm1dWZ08RB26ThlQmP+DtBhTuha0ODGs7IN9MLd8TKOdCe7jb6YMj5
+	 ooclwtZAnE32O/mpgaECy7Pffw3mEZOc6JsLVz9rgIv/8hUFVL1ZU/Jjlg2BBBnUIM
+	 DC4GlRjJDdwLhe4KkaShd0atHXYUdEedyEKt9aARmkxmUaqHO+IKl7i9dttuqGN8rG
+	 KwN7XQ5WhKS+Fd936a+UZkQJ65oi0fDbzjihXMjHcNF0AfWcj8SHi6ytlTcYBc1cLm
+	 l1xkPyF1FK8p8Zh1AOJAAy7V1Kd0tIMzIqdl2+1Znoy3yQXZulrJQdDBp+QHto3DGE
+	 lV58fHVIEhPPQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C34380AA5D;
-	Thu, 10 Dec 2026 02:30:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AAA380AA5D;
+	Thu, 10 Dec 2026 02:30:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,37 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] MAINTAINERS: Update Eelco Chaudron's and Aaron
- Conole's
- email addresses.
+Subject: Re: [PATCH net] fou: unclone skb before changing the outer header on
+ receive
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686980840.2773679.13810978449211625430.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:08 +0000
-References: <20261203135126.3842055-1-aconole@redhat.com>
-In-Reply-To: <20261203135126.3842055-1-aconole@redhat.com>
-To: Aaron Conole <aconole@redhat.com>
-Cc: netdev@vger.kernel.org, dev@openvswitch.org, echaudro@redhat.com,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ <179686980690.2773679.13939058346858856029.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:06 +0000
+References: <20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com>
+In-Reply-To: <20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com>
+To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- i.maximets@ovn.org
+ kuniyu@google.com, alice.kernel@fastmail.im, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 08:51:26 -0500 you wrote:
-> We will use our ovn.org addresses for future review and discussion.
+On Thu,  3 Dec 2026 02:03:11 -0800 you wrote:
+> fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
+> payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
+> holds a copy), that copy sees a wrong outer length.
 > 
-> Signed-off-by: Aaron Conole <aconole@redhat.com>
-> ---
->  .mailmap    | 2 ++
->  MAINTAINERS | 4 ++--
->  2 files changed, 4 insertions(+), 2 deletions(-)
+> Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
+> guehdr afterwards in gue_udp_recv().
+> 
+> [...]
 
 Here is the summary with links:
-  - [net] MAINTAINERS: Update Eelco Chaudron's and Aaron Conole's email addresses.
-    https://git.kernel.org/netdev/net/c/7a3f0e01cd32
+  - [net] fou: unclone skb before changing the outer header on receive
+    https://git.kernel.org/netdev/net/c/89ca1693647d
 
 You are awesome, thank you!
 -- 
