@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921429;
-	b=SGxqiL73F4m6PS5ZLdVg3ynRwU668FO5NwgqMNQU/NqwybdzKz/kNdEpv6MjTQs8rD5W
-	 f/fz7NucBKbQuuLYo1ecD8NItkSA36woluExkRu5D3ILMhSc0fDVCj+EU7fNDqR9prggf
-	 tGsDDlzeUxZG3AOvFvkLa9Pj3bEpWclSaI2zyIwYqpL6bXynR+8tDbScquQTVq8i4H0rj
-	 DQKJTgZ6UG7e4pgCDj7Vt5WmpgbyqLGySIM7TEv+/1kJrGA8X+22L70OPzi1RAYMrT19f
-	 fQT9tohWP/8l5F4kAKMUmiRt865THrJdltwHF6r9XOkz5S3O+H3kUd3fwuFz0V2NkJg==
+	t=1796921457;
+	b=ZwIefunZ6o9kgGZL0RFcjF9ZrhpOXdvpsS+OGPnr6E4yqWCzG2HNCowc0u4/FbbsBHn/
+	 e31i2VxDqOnJ2BhuKaXFgoYkQ6a9LnHSJwHdnmVpF2V+LYv5KOm5YpZk09rtChVdNzrlP
+	 byvryG3zg5QflJ5Nq7x4Kl4hZ6GuC6M3asimPwSXrO2G+4bVT/mGXDmrnPwAgrWzh6JY+
+	 hLrFMPWz1diF6GqpJ3hr1NlB5lBgjlfF+wIlq7lhEBTzKZXkOCQrkyyfEDjXr6lu/93SZ
+	 mDfxTfU5+5xo057wfeY+YZR8L/ffG4zB4NMmzzAedGToVxFiC42F5U6JhhAqS8q4vng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921457;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dN3vliOQiRV+X0uSP1qsFQCFzrEY1Xc0aM0dz6xP11o=;
-	b=KGYQVaa5WDgUpQFRhCAomBHbsQCpYohVa97bmMrxwIimISeA5hzpfZhgocBPbhe3a4wG
-	 mLHc32jib4LV4mtD5jdBbUho3mzqkCQR7NmR+4dcby4UDikjvdsfJc4sYNt7yLVxbgk5K
-	 z4GWoVommNEjZCrnS1WeAJvDukA35A6Y4MlrMSC6T5tAeWHyouzp9kG/oVEhXaS7Xg1nV
-	 leCXaS6NpSgtnkQEI2ROIwulMtL+4Cl9QrLY/KLPssqiwn0F148LtQDh5jLwoC6rY9kX/
-	 RjfnCIntUXwsEuGiu2GbxjMJvzL6CzPeEnEHbZSUJarXA8la3giasS5ZCYK7CQ6NwWg==
+	 Date:Message-Id:X-Mailer;
+	bh=DLd2WOd8h3IOHvmgvygMbIGAXNMBJNRMxKiC2Dl3BOw=;
+	b=wY20f83q220p9IEvDcy0ekNFKxiTPCulkTjv1J8Tk2tS4h8vcfhyAlBMcJQbuXRreDER
+	 K0cxLl0miTgw5UhcGmQgBpo88usWxFR4QpmfLXu+NF3iLda2RprgzGb4aTQLXmvUixPRI
+	 TQintd5fSf1/uKVm4HE8Q3W1EZaE2rsF5ZjOVOBDc3lFXHxwIpNxJw5qw2/YaWXxE24nj
+	 T2rSAOEOa/32xUIMqGBfW417yqA8mEGVNg2q/bXQC7F6WkhWdRwACtcYBKW0QJTTNvccT
+	 XzZ7YmNE6cbOp5kLgR+M0VX83Ra6e0Yzu271E/1CcolXHMjxhe+eymxYDz8e9inY5tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NB0VzFBu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUu9+VkX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE5F606A329;
-	Thu, 10 Dec 2026 16:50:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6284A606A327;
+	Thu, 10 Dec 2026 16:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NB0VzFBu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6591F0092B;
-	Thu, 10 Dec 2026 16:50:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUu9+VkX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DCF31F0092B;
+	Thu, 10 Dec 2026 16:50:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921429;
-	bh=dN3vliOQiRV+X0uSP1qsFQCFzrEY1Xc0aM0dz6xP11o=;
+	s=k20260515; t=1796921457;
+	bh=DLd2WOd8h3IOHvmgvygMbIGAXNMBJNRMxKiC2Dl3BOw=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NB0VzFBuVNEH2pgORTAr8XxSu82+wNdT/sxhPrm4277tWYi8Me0Gmbpg6lSCALa1W
-	 T27k+ONFjDgcx7Xd6/aPT9Lgk4YVmCLBCoAZUwb4uEi3w2KEJOrb9c776iOxsZQS0D
-	 rSC6E0Wa3q2utVgnQEjh4/1fGrotXWtyHcl1pfTr1UfEO89Fh6RP3RnxjuKFmro3cB
-	 zginMToi0g2bCVRj2lbNJ3863QMScclsI/ffviSlAbFQ+ZJQkD0yeOtVK+ttgGb5YW
-	 9QnXzijVdeuW84IYqGSreOmqJczofyRzAgzwlksksOEgX2moThXS+YfIxpsRNLZuus
-	 A7/yLIkOYD8BA==
+	b=SUu9+VkXzFcXkCyUWnTmrNYnQ1xJvJr2onrsFBhZNSfBbMm+jHxgeIH0MSlyFdsw+
+	 J9coKZERhvRfSVAVSB1S0O7MyF2gyGgTlv2wm/t/AL8UDjQvGuFDrkzGK1nw1balPD
+	 WTIhaiVxagHwyAuueUnrtJM2uE7pQreI9InJ2ttlAbw98pO8yTwrlcGsGISjiWcyRz
+	 6UothYlTugYWB84BhZbAksF3cdQUUfZaCPQnNvqXQyhcK2niYOMYNzWSQrLh0iaEG7
+	 U07gpjAU3YwmzadXHWMKc0yBqIymGRmJncoIKdCd55pJzGgtLdpPE3SzEGNn+0UxG2
+	 8o/1zFDjskhng==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,62 +51,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO
- transfers
-From: Mark Brown <broonie@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Mark Brown <broonie@kernel.org>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Steam Lin <stlin2@winbond.com>, linux-spi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
-References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
- <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
-Date: Thu, 10 Dec 2026 16:50:24 +0000
-Message-Id: <179692142444.176092.15328537165369399840.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1540; i=broonie@kernel.org;
- h=from:subject:message-id; bh=KLofQRgOw1XT27QCzdGU2d8pA7WckjutvzWa5T+zHTU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlbgTmiW2ezKk644eB8bYnPVsVojZt/9vpvdd/c1ibX
- KiVfsWejlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkxlyG/7lLXt36o7BZ4f2e
- gp9y6hWTZBx3V5xZ/rvDZKbUcuVnejsZGf43O6aezlxw4kHLziXGxT+W/1O+19jUXTD/7Qmnpt9
- pumwA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Subject: Re: [PATCH v3 17/19] s390/execmem: Add EXECMEM_KPROBES range
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Mike Rapoport <rppt@kernel.org>, 
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
+ linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+In-Reply-To: <20261207150127.1701117-18-hca@linux.ibm.com>
+References: <20261207150127.1701117-1-hca@linux.ibm.com>
+ <20261207150127.1701117-18-hca@linux.ibm.com>
+Date: Thu, 10 Dec 2026 18:50:48 +0200
+Message-Id: <179692144863.4191794.1669971877083894381.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-> The driver performs every transfer byte by byte in PIO mode, polling the
-> FIFO status between each byte. Since spi-mem operations can span over an
-> entire block (128 or 256 kiB), the CPU may be kept in this loop for a
-> long time.
+Hi Heiko,
+
+> Add an EXECMEM_KPROBES range with PAGE_KERNEL_ROX protection, so that
+> execmem_alloc(EXECMEM_KPROBES, ...) returns ROX memory. This makes the
+> s390 specific alloc_insn_page(), which calls set_memory_rox(),
+> obsolete. Remove it in favor of the generic implementation.
 > 
-> The spi-mem ->exec_op() path does not go through __spi_pump_messages(),
-> which is where the SPI core adds a cond_resched() after a transfer. On
-> kernels without involuntary preemption (unlikely on embedded systems
-> with this controller, but still), nothing would yield in between. To
-> avoid keeping the CPU for ourselves for too long in these cases, add a
-> cond_resched() point every 4 KiB in the data loop.
+> All supported machines support EDAT1. For hypervisors which do not
+> pass through EDAT1, EXECMEM_ROX_CACHE is disabled, and the direct-map
+> alias is left writable for the sake of simplicity.
 > 
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> This needs to be addressed probably in common code execmem.
+
+I'm not sure I follow what exactly needs to be addressed in the common
+code.
+
+> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 > ---
->  drivers/spi/spi-ma35d1-qspi.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  arch/s390/kernel/kprobes.c | 16 ----------------
+>  arch/s390/mm/init.c        |  7 +++++++
+>  2 files changed, 7 insertions(+), 16 deletions(-)
 >
-> diff --git a/drivers/spi/spi-ma35d1-qspi.c b/drivers/spi/spi-ma35d1-qspi.c
-> index 1ec631afa403..65dbad6f63c7 100644
-> --- a/drivers/spi/spi-ma35d1-qspi.c
-> +++ b/drivers/spi/spi-ma35d1-qspi.c
-> @@ -328,6 +328,9 @@ static int nuvoton_qspi_txrx(struct nuvoton_qspi *qspi, const void *txbuf,
->  		val = nuvoton_qspi_read(qspi, NUVOTON_QSPI_RX_OFFSET);
->  		if (rxbuf)
->  			nuvoton_qspi_rx_byte(rxbuf, i, val);
-> +
-> +		if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
-> +			cond_resched();
+> diff --git a/arch/s390/kernel/kprobes.c b/arch/s390/kernel/kprobes.c
+> index 9bfff628c9bf1..d97fd3b9e3dbb 100644
+> --- a/arch/s390/kernel/kprobes.c
+> +++ b/arch/s390/kernel/kprobes.c
+> @@ -21,9 +21,7 @@
+>  #include <linux/slab.h>
+>  #include <linux/hardirq.h>
+>  #include <linux/ftrace.h>
+> -#include <linux/execmem.h>
+>  #include <asm/text-patching.h>
+> -#include <asm/set_memory.h>
+>  #include <asm/sections.h>
+>  #include <asm/dis.h>
+>  #include "entry.h"
+> @@ -33,20 +31,6 @@ DEFINE_PER_CPU(struct kprobe_ctlblk, kprobe_ctlblk);
+>  
+>  struct kretprobe_blackpoint kretprobe_blacklist[] = { };
+>  
+> -void *alloc_insn_page(void)
+> -{
+> -	void *page;
+> -
+> -	page = execmem_alloc(EXECMEM_KPROBES, PAGE_SIZE);
+> -	if (!page)
+> -		return NULL;
+> -	if (set_memory_rox((unsigned long)page, 1)) {
+> -		execmem_free(page);
+> -		return NULL;
+> -	}
+> -	return page;
+> -}
+> -
+>  static void copy_instruction(struct kprobe *p)
+>  {
+>  	kprobe_opcode_t insn[MAX_INSN_SIZE];
+> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+> index 18ce7ea2f6537..e12c69e73cb93 100644
+> --- a/arch/s390/mm/init.c
+> +++ b/arch/s390/mm/init.c
+> @@ -332,6 +332,13 @@ struct execmem_info __init *execmem_arch_setup(void)
+>  				.pgprot	= PAGE_KERNEL,
+>  				.alignment = MODULE_ALIGN,
+>  			},
+> +			[EXECMEM_KPROBES] = {
+> +				.flags	= EXECMEM_KASAN_SHADOW,
+> +				.start	= start,
+> +				.end	= MODULES_END,
+> +				.pgprot	= PAGE_KERNEL_ROX,
+> +				.alignment = MODULE_ALIGN,
+> +			},
+>  		},
+>  	};
+>  
 
-This won't trigger for NUVOTON_QSPI_MAX_TRANSFER_SIZE or smaller
-transfers but the driver asks the core to split the message into chunks
-of that size so it should never trigger.
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 -- 
-Mark Brown <broonie@kernel.org>
+Sincerely yours,
+Mike.
+
