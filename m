@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944785;
-	b=QyvufpVPxMXeqpUiuRq510VCl2Eadv7NzltO79ilQMxTGHEdwyhALrF2Q9PvOALjHMGI
-	 +NSIkcLbLMXiMNsJ8HE1Kl+F9uI7ahuMJCwRmG4z+HOKjjVr9ZxpL/0dfD2RgXHuripEa
-	 VY1ORf5jcOFmlyMdLb70ZqqY7CaOns0ttSXGEUz8F7Fn9AvX5MxSQugPktC/LaeEfW6su
-	 g3gBgKFHbDYlr0IoBY2G95B8kYR/oOayl3s/KX6M8B0qyzl6jfnjbzoi7XTbxiAFlgSJT
-	 6aQGfXchwIUjabkUmuzGZHfhyWOrd52B6jlwXThuWfQ0lZC6XD9kzpSJ8MmPiNg1+Gw==
+	t=1796944807;
+	b=Rnbp+AKXEd2C+aS8oGOluXDOsLqDKYhFQ3m8IeASYVeB4yiQHfGNpoJgKu238stmDVXN
+	 skbhT7/sBruWsE1B+/GorBdwVebu+n0ehM4GftekjqFAQ+V3p/9uX+qihNKVS97ego5CP
+	 2Umk5mrN8nC4+kSB9e/UqDPt9kiA8NIpYnzzHQWZ4dj4AXQaplKIws2dEGrG3l4I4jhfJ
+	 yXfSBsJfOv58xhhbS3L1ArZ/us+pW8nBtdxwnn6m6cW5MJwa1Z6N/6yvsoV5rRY5vF8Dj
+	 cYgvc6pJbENwXjV2bgihP9wxMYa8o6PZv7g+X1JuZXRmt2nWumRAEEEyQa3x5SkwOcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944807;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=OHBUb+vKcuqg+NmDJfmX1ov/OMdT4lUHiiW6IWD4wy0=;
-	b=kdRW1bqfctYuTaELgLbcdbdVKpSG4dadEa2Zl2frOnmU5XdchczKEifcoxMsAepsTNhd
-	 YoGKS4NTukfmcoGfMkG7g/NMaiTB4LiFXjbHUcttnn8/K4tWdrBP7lbHtdKks6ELCCcRZ
-	 C5tYoWuGrkaGNEub4dFcq/YN/VN2B45TX4IePXnLImuDB4d8oQFdc/epznNYpsPMHWHpX
-	 g0VOq1TlWgTdqa2hxHFmKsymPyqoSX2/Xxtw7tcMDX65ebqYj0yT7Mfux+swye0vOl7c7
-	 xuOan5vdqdDDwVtStfwlIvTV+35BhI7zqUmdISicViShFdfB5QD6+YsW2UJJnMaQBnQ==
+	bh=QYYRWisn8lwZZbWNb7b2HrFYviTQtCvWNi5jGBdSzfI=;
+	b=Ssf+HgPOyBjTEn50+P/0Jq7dflev76C3feVsC5AnGeoHBdWaguQceu4AZZoSA8Fi3v6A
+	 HN25P5S/9d3JNoeFtQhqv8W3+l6OpZqg9Z1mwE+/G4RWcUSXv2d7ds7CcBg7GVJdPEaof
+	 7CLwfiTJro/nzN7Lv7ARWtavfvbvljRgD5MnBSVI47THEoH8pU4YNjONbfZuz66s+IobK
+	 ia3TrlgJfiYdEYfhNl6/ghDvibNPdw/1uStDFjyqWKToLRIRcCNLpKLSjUQp8lCKkkMIK
+	 pKHGk+rMftNH/FMbnPj8+sjVC6SSoBjXwv3Rq5lCRwaHZjurT7FQB6z5U6rQrfUPolw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b="t185k/w7";
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=pX0D4hdW;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A45F606A684;
-	Thu, 10 Dec 2026 23:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A45F606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62F2606A325;
+	Thu, 10 Dec 2026 23:20:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62F2606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=t185k/w7
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=pX0D4hdW
 Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 33659214F2;
-	Fri, 11 Dec 2026 00:19:40 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 5BCA41FB97;
+	Fri, 11 Dec 2026 00:20:04 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796944780;
-	bh=OHBUb+vKcuqg+NmDJfmX1ov/OMdT4lUHiiW6IWD4wy0=; h=From:To:Subject;
-	b=t185k/w7rP9JIjtidzjOx5gbAW2WWRiBOMTKnVZkIjNaFWOLhx7n/7ZeFpnZksPAd
-	 3IYtZyND8JRSItyegqfUJlnsfe8dg1GbyC0Kohd5XI2B7j4860LmxA/AJI9Mc8QvoN
-	 m1eca/Kku7BNawlMB1IX30LWi4fHg/4DKbReuJw082A/YnZTnOPLJGlN1RNWy3NlzK
-	 fYaUwbPYX7y5MUSi/WlZfb5U1glv52D1ZAfJbalarkM12A+p9VrvexowHR6CvRowhg
-	 ucacNKMonfVePQM+u4tVP2nLdO40qqgWfJfcYrJlGA1VNKkhTUruhp6hEfu5jRFS8x
-	 zunnNeUicj5LA==
-Date: Fri, 11 Dec 2026 00:19:33 +0100
+	s=default; t=1796944805;
+	bh=QYYRWisn8lwZZbWNb7b2HrFYviTQtCvWNi5jGBdSzfI=; h=From:To:Subject;
+	b=pX0D4hdWSwRqcNgXDE5SEOR+VFMSFMO3BS5Dw/bvUK08JCQhIs2ThEMEPFE5U94B3
+	 AlVEztgNG6nCP8MqMhKguJo4f/UklnHNFa8Ctl9+7ijityatQirj8Okh1l8vuaMgen
+	 BAbldrgWVnIWw4FXtswd60jqNB+WnFeHi2XlL3cYQ5aDan0elJT5jHG//icTPZMEZr
+	 dK3A3U6Iy5nPPjDlQig9pmBvSMe+JGWTp/Cao3+daetzfy9bt178e/P35bpm84wSYF
+	 WK4ts5m436Fp1HwVKJrFlcQ5gRsPDfwHamOSzZbZxto/6B3hRgYUN+37Ff3K/i++1n
+	 JgK8u/ZfbXD/w==
+Date: Fri, 11 Dec 2026 00:20:03 +0100
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: stable@vger.kernel.org, patches@lists.linux.dev,
@@ -56,9 +56,9 @@ Cc: stable@vger.kernel.org, patches@lists.linux.dev,
 	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
 	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
 	sr@sladewatkins.com
-Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
-Message-ID: <20261210231933.GA241439@francesco-nb>
-References: <20261210134032.263532301@linuxfoundation.org>
+Subject: Re: [PATCH 6.6 000/502] 6.6.165-rc1 review
+Message-ID: <20261210232003.GB241439@francesco-nb>
+References: <20261210134023.102649807@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,13 +70,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 
-On Thu, Dec 10, 2026 at 02:31:11PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.122 release.
-> There are 592 patches in this series, all will be posted as a response
+On Thu, Dec 10, 2026 at 02:32:28PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.165 release.
+> There are 502 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 
 Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-
