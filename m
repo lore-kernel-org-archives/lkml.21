@@ -1,66 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936744;
-	b=NV5aPy5DpnqYe87ejl4fFR3TtOTpK0MAHwthYb2Ptsd510maSs6pT5pddWXgGlEZ6fkO
-	 by/RbTv3ByB3sUVCUt6l8HOYp7z5oJt+qArQc+BUGNvmV1OdjjtClvC5QIWmciO0cMjSq
-	 I1Gi1oMgrIczka8LPJn0Zz0LsYQRZCUQ0iyIxgTWeH8ztQrAL5zFfTAqOe68oLL1p91Wx
-	 DBc0WkEMxjQEpHYS14+PehcxRv95XNxEQPujqKX9H0D+a+iR8lnwMyPlSjSFTA/Fc2XfN
-	 3Cxh0KFwvx6LFTtWfDsPR6duFaRXpxmFxfFWd9VQNpzE7lUActBR92WXZpt1TAjomiw==
+	t=1796936759;
+	b=X+dAOscUItI1zedlMCgLmHLvdOZo3H8rX90u6DYpONy78xlCy7Tm41Jzhi6YsqkR3Cpv
+	 v9qPx+mHpwWvSBNmTW2LBcPghHEqVUhQbHkfhi4ISs+06bVjVbCzijQzM9nT09hS0yMYc
+	 DRiIfUhu7ADhiWNFJj7TtxrI2PUYXwMV6lrvwotyMYlsdcXOTFLfWjbTVPz0Vb5bgzaMh
+	 wgIqz2FOpY3LAz+ms6ITMmrsZ3rCDtdBw1oXWlYhEbRzr5h29Z0W5tWI9TwRePsx2B7wj
+	 rsRBRBSti0uw/xvYoR1qZ9FjB6hyIEHxE1bHraB1xWMY36PdWqtH4Js9QmiK94uwirA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936744;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wQyjuEqsxfQrI72g1ovpsT+p4q4eX5ozrF1Nw0Tk/Sg=;
-	b=dyH/waNRSV4L6gZyGyL8IFU8IIJs3h8DK/DCCFANxV3BWLvU4+Av7MYTFkDjUmGvLff2
-	 yE6HkYbIpQyo//1wKTJhJ4Jln3MGDYVqHwWvkGuPBFSIURoIZzZlV+5xyotX3Mu7LjPA6
-	 UWMiR+EGV/ngGfFHAgRrLYdLtyrFCkY+rCJObGCkYu0ozb1WZq9PkWag0em7COOw2EQiP
-	 NX/SlVICYHAHqM1Q89YlDrrhjRmfNkXrwKhRXLII7fhoahGVvjEbVUzsdO4qZ3KwkxaiV
-	 amsCk5HvD+9+E4sQgwjmhAjZo3z4bneGipOToXBP+G8z5abGGEKubnu4tGcHAwDLcXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936759;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0qmJa48tONg7spHYds2szp5SPmOVlrQPYx2i/o+QcEk=;
+	b=svW9+A9QunwufQ35gUQIGM4dG6SePOzLsfMD5ExaMo2dGpLIYDZj4HnAGoSfcNUSx1+S
+	 gFZr58oc+D703+ZJM2gfTDUL1u8cVcedEleUsjPXrNPCwGhMN9J+ts3LXcXOgixSSIEXI
+	 4KLVTw3afWg7cPvIag9x8lg4oS/YWN+6u2b0ZeTH8KhRDPlBi/jE5RvQEMR8B+qjmpodu
+	 8JwIU8KDteIMwEej4lJpfTJstv1nlhHAqpCxxS8EX0ZBMs1juUPv3srJmoiAs4/FJRB3z
+	 +jnEWDhI+qY6d66JGMAa/obGwm4ZljSt6BnSgzVWRl0R1VF215RqIoC2fW6mJSTmtUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctTUqJs0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgQXKYXy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44018606AE06;
-	Thu, 10 Dec 2026 21:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAC5606A696
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctTUqJs0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F3E1F00A1A;
-	Thu, 10 Dec 2026 21:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgQXKYXy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54CAF1F00A12
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936743;
-	bh=wQyjuEqsxfQrI72g1ovpsT+p4q4eX5ozrF1Nw0Tk/Sg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ctTUqJs0PK6lTiPZXNRyCmmHyiZfiqlG4Qb9T/S8A1k4hZ+Dv1vaZwNqASNRbGFYo
-	 JIbYJaqx72PHGAwbRPfU3BfTTaHPrJoWKTBvd6aDUTppdvhDD6fPDoUBsODwefLo95
-	 qUTzlozs0QK8lUpo7T6Rs6kBG4ye0RSa4gZ8JtppbvEEPPku1wcgSVI1j5uuY4K+Zs
-	 88yyYkk4Div39NXqs7lnfBtsM/DEPNGS2bC70Kr9PxjzNlPRaMR/pyUe4CWQchKft4
-	 FbCKNZN3cN2wykqZ45HTjt++/MXoCmIPS5Eq600ueuq8SimV8NKqfm59VPTyWXuuva
-	 ZDvy3uhz55F8A==
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>, 
- Ravi Hothi <ravi.hothi@oss.qualcomm.com>, 
- Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>, 
- Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
-In-Reply-To: <20261207-add_shikra_support-v9-0-0de030b0b6d0@oss.qualcomm.com>
-References: <20261207-add_shikra_support-v9-0-0de030b0b6d0@oss.qualcomm.com>
-Subject: Re: [PATCH v9 0/9] ASoC: qcom: Add shikra and Hawi LPASS macro
- support
-Message-Id: <179686018094.65207.18330060267911457258.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:49:40 +0000
+	s=k20260515; t=1796936759;
+	bh=0qmJa48tONg7spHYds2szp5SPmOVlrQPYx2i/o+QcEk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=SgQXKYXy3Clge+D/0eHZ6kI6SF+ZW4PYxWMtnZBZzyqhx+1vf3enY8iC4stXd35ZZ
+	 zaMgUj8phaanS/dl9+7LyrsFz9Y2UnjgPM2LGdq50c2Vr0nEeYwrAOHaEiotH9niMz
+	 0TeVpmHKXvQWm7+ypjxhK/hj22aTnwf7EsUp8KxUQA46qva57bfAjuRiCeEbA03zSl
+	 oEwZlf5TJIh/1n70FKyvkedR70ZxToaYhj0XrD8fzoANn3ETa+Y2YbP5jNVLDjv3K+
+	 3q+Ey1Hj70+gRQtyhNe1qTjxSSIgmT5fGmKI+EsJZ0q3/tG95ieT0I/JO1JrSrmgJZ
+	 AO7kiFOp9comQ==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso138607e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:05:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHGIpmucTy1eJCQKsK5vuSNiXkVRYcITQQFKvsBjUd/q0oAitkQGvuE+t7SMzu4P6uaZQpqp+pZ77FxXkE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl/tKufIPxuy8dX4G0zB8Oo8Eo4+kX1bNq+c2HKOvKLs2tqzZM
+	2Wyn5fvV5vpcAUYIYcz5j1T9Dn5BMjngVoLIAtv/A4CAjUiJNAWAl7F3Bt05Z6WKAOb9gePbt17
+	ejzIKwZ68e7oh9KKIyPWPVHJMkOjIsAg=
+X-Received: by 2002:a05:6512:3a87:b0:5bf:b7d8:dc0c with SMTP id
+ 2adb3069b0e04-5c50556a003mr96581e87.56.1796936757712; Thu, 10 Dec 2026
+ 13:05:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,75 +59,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2657; i=broonie@kernel.org;
- h=from:subject:message-id; bh=OcxN+ncmcC7i+3SsgecArpbxkgJFD+vjkS5zZyS8Bvw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlRZQeC2Zt4LKdmTmZMzvHSGa3laMN/1p/FjbVkP072
- pV3b7rUUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIlM+c7IsDBPM1zM9VW9iYdn
- qb6ugvE6v+WMV9eZ/BbbsWEzR5v/S0aGO4+v7XYTrtgV3bfebIbnlr7GBSnzzpt3RK7cLfBqUvM
- sPgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+References: <9b41acfd-7e41-4327-b7b3-62c9db484feb@gmail.com>
+In-Reply-To: <9b41acfd-7e41-4327-b7b3-62c9db484feb@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 10 Dec 2026 22:05:45 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jhBH2cS67BKZOAxwREFpsEud1GZwYwXM-81GgHcSjYpQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q5eE_GgEl4g_fNcX4tGOgma2tSiijM85hgx4yQUdhiDZMj4D16eCr-kCc
+Message-ID: <CAJZ5v0jhBH2cS67BKZOAxwREFpsEud1GZwYwXM-81GgHcSjYpQ@mail.gmail.com>
+Subject: Re: [GIT PULL] devfreq next for 7.5
+To: chanwoo@kernel.org
+Cc: rafael@kernel.org, 
+	"open list:MEMORY FREQUENCY SCALING DRIVERS FOR NVIDIA TEGRA" <linux-pm@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 07 Dec 2026 23:31:38 +0530, Mohammad Rafi Shaik wrote:
-> ASoC: qcom: Add shikra and Hawi LPASS macro support
-> 
-> This series adds audio support for two Qualcomm SoC platforms — Shikra
-> and Hawi — by extending the LPASS codec macro drivers for version 4.0,
-> and by adding SoundWire microphone capture support to the VA macro.
-> 
-> Shikra (LPASS codec v4.0)
-> --------------------------
-> The first part of the series targets the Shikra platform, which
-> integrates LPASS codec version 4.0. This is not backwards-compatible
-> with previously described compatibles, so new DT bindings and
-> standalone compatibles are introduced for the RX and VA macros.
-> 
-> [...]
+Hi Chanwoo,
 
-Applied to
+On Thu, Dec 10, 2026 at 1:43=E2=80=AFPM Chanwoo Choi <cwchoi00@gmail.com> w=
+rote:
+>
+> Dear Rafael,
+>
+> This is devfreq-next pull request. I add detailed description of
+> this pull request on the following tag. Please pull devfreq with
+> following updates.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Pulled and added to linux-pm.git/linux-next.
 
 Thanks!
 
-[1/9] ASoC: dt-bindings: qcom: Add Shikra RX and VA macro codecs
-      https://git.kernel.org/broonie/sound/c/b458e973947f
-[2/9] ASoC: qcom: lpass-macro-common: Add missing v2.9 version string
-      https://git.kernel.org/broonie/sound/c/bd0b9c6a53a0
-[3/9] ASoC: qcom: lpass-rx-macro: Add shikra compatible
-      https://git.kernel.org/broonie/sound/c/19e774f07485
-[4/9] ASoC: qcom: lpass-va-macro: Add shikra compatible
-      https://git.kernel.org/broonie/sound/c/864a85b74ba4
-[5/9] ASoC: qcom: lpass-va-macro: Add SoundWire microphone support
-      https://git.kernel.org/broonie/sound/c/7ae4e8bbf366
-[6/9] ASoC: dt-bindings: qcom: Add Hawi LPASS macro codecs
-      https://git.kernel.org/broonie/sound/c/0492f141ea07
-[7/9] ASoC: dt-bindings: qcom: Add Maili LPASS macro codecs
-      https://git.kernel.org/broonie/sound/c/d9fb04259876
-[8/9] ASoC: qcom: lpass-tx-macro: Add support for Hawi
-      https://git.kernel.org/broonie/sound/c/8569a217a23c
-[9/9] ASoC: qcom: lpass: Add support for Hawi
-      https://git.kernel.org/broonie/sound/c/44a253183f87
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63=
+fb:
+>
+>   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+>
+> are available in the Git repository at:
+>
+>   git://git.kernel.org/pub/scm/linux/kernel/git/chanwoo/linux.git tags/de=
+vfreq-next-for-7.5
+>
+> for you to fetch changes up to e7c25197980f6edcf38a8167996eb4626a0a5c0d:
+>
+>   PM / devfreq: Add more details to the get_cur_freq() comment (2026-11-2=
+7 16:57:22 +0900)
+>
+>
+> ----------------------------------------------------------------
+> Update devfreq next for v7.5
+>
+> Detailed description for this pull request:
+> - Fix governor handling when the device has no current governor on devfre=
+q.c
+>  : Fix NULL pointer dereference in devfreq_add_governor() when a governor
+>    is registered again after the governor used by a device was removed
+>  : Fix available_governors_show() and governor_store() which returned
+>    -EINVAL when the device has no current governor
+>  : Return -ENOENT instead of -EINVAL on governor_show() when no governor
+>    is set
+>
+> - Fix frequency handling on devfreq.c
+>  : Keep the frequency from before the suspend transition as resume_freq
+>    so that the device resumes at the frequency from before suspend
+>  : Fall back to previous_freq when ->get_cur_freq() fails on
+>    devfreq_set_target() so that an uninitialized value isn't passed
+>    to the transition notifiers
+>  : Add more details (unit, return value and @freq_table) to the comment
+>    of ->get_cur_freq() on devfreq.h
+>
+> - Fix memory leak in userspace_init() when sysfs_create_group() fails
+>   on governor_userspace.c
+>
+> - Use trace_call__##name() at guarded tracepoint call site on devfreq.c
+>
+> - Add RK3576 support and fix issues on rockchip-dfi devfreq-event driver
+>  : Add RK3576 support which uses the newer DDRMON controller (v0x40)
+>  : Move the variant constants and register offsets to per-variant
+>    const structs and prepare support for v4 DDRMON
+>  : Use bulk clock APIs and make RK3588 use its per-channel pclks
+>    with keeping the old device trees working
+>  : Fix missing clk_disable_unprepare() on error path, drop the incorrect
+>    double shift of LP5 bank mode and initialize dmc_count structs
+>  : Add PERF_PMU_CAP_NO_INTERRUPT capability to the perf pmu
+>
+> - Update rockchip,dfi dt-binding document
+>  : Add rk3576 compatible and add the per-channel clocks to rk3588
+>
+> - Clean up devfreq drivers
+>  : Convert rk3399_dmc.c and sun8i-a33-mbus.c to DEFINE_SIMPLE_DEV_PM_OPS(=
+)
+>  : Use %pe to print error pointers on imx-bus.c and imx8m-ddrc.c
+>  : Remove redundant dev_err() after devm_request_threaded_irq()
+>    on tegra30-devfreq.c
+>
+> ----------------------------------------------------------------
+> Anas Iqbal (1):
+>       PM / devfreq: event: rockchip-dfi: Fix missing clk_disable_unprepar=
+e() on error
+>
+> Arun Iyengar (1):
+>       PM / devfreq: Resume at the frequency from before suspend
+>
+> Bean Huo (2):
+>       PM / devfreq: Fall back to previous_freq when get_cur_freq() fails
+>       PM / devfreq: Add more details to the get_cur_freq() comment
+>
+> Malaya Kumar Rout (1):
+>       PM / devfreq: userspace: Fix memory leak in userspace_init()
+>
+> Nicolas Frattaroli (6):
+>       dt-bindings: devfreq: event: rockchip,dfi: add clocks to rk3588
+>       dt-bindings: devfreq: event: rockchip,dfi: add rk3576
+>       PM / devfreq: rockchip-dfi: move to per-variant const structs
+>       PM / devfreq: rockchip-dfi: add NO_INTERRUPT perf capability
+>       PM / devfreq: rockchip-dfi: use bulk clock APIs
+>       PM / devfreq: rockchip-dfi: make RK3588 use its clocks
+>
+> Pan Chuang (1):
+>       PM / devfreq: tegra30: Remove redundant dev_err()
+>
+> Sebastian Reichel (5):
+>       PM / devfreq: rockchip-dfi: drop incorrect shift of LP5 bank mode
+>       PM / devfreq: rockchip-dfi: initialize dmc_count structs
+>       PM / devfreq: rockchip-dfi: move register offsets to variant struct
+>       PM / devfreq: rockchip-dfi: prepare support for v4 DDRMON
+>       PM / devfreq: rockchip-dfi: add RK3576 support
+>
+> Sumeet Pawnikar (1):
+>       PM / devfreq: Use %pe to print error pointers symbolically
+>
+> Triet Hoang (1):
+>       PM / devfreq: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
+>
+> Vineeth Pillai (1):
+>       PM / devfreq: Use trace_call__##name() at guarded tracepoint call s=
+ites
+>
+> Yaxiong Tian (4):
+>       PM / devfreq: Fix possible null pointer issue in devfreq_add_govern=
+or()
+>       PM / devfreq: Fix available_governors_show() when no governor is se=
+t
+>       PM / devfreq: Optimize error return value of governor_show()
+>       PM / devfreq: Fix governor_store() failing when device has no curre=
+nt governor
+>
+>  .../bindings/devfreq/event/rockchip,dfi.yaml       |  89 +++++-
+>  drivers/devfreq/devfreq.c                          |  68 ++---
+>  drivers/devfreq/event/rockchip-dfi.c               | 299 +++++++++++++++=
+------
+>  drivers/devfreq/governor_userspace.c               |  13 +-
+>  drivers/devfreq/imx-bus.c                          |   4 +-
+>  drivers/devfreq/imx8m-ddrc.c                       |   3 +-
+>  drivers/devfreq/rk3399_dmc.c                       |   8 +-
+>  drivers/devfreq/sun8i-a33-mbus.c                   |   8 +-
+>  drivers/devfreq/tegra30-devfreq.c                  |   4 +-
+>  include/linux/devfreq.h                            |   7 +-
+>  10 files changed, 338 insertions(+), 165 deletions(-)
