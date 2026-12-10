@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796874466;
-	b=VIwiXVayyNHlQUdQ5sbTMNVwAnLjif5qGNf4G/UJfz6qj29KmKRydhUU+gQjkj5KaBAl
-	 GoSLpHSwSfMGW7O3KEYxzOwtoirLHE+6QsEdMue5QuscDnt7WXCLmXY4glM5Qe0Vc7DdR
-	 CocBiMYQ2pCRyrW9uYyY2zHbIZx/ZWONOeb4Cog/TLQMxrWeLCYveNYfW77daa9I0CmxC
-	 hL6IPuC0I+jkzrXf+GXCaYGd75O87qEzDqbjQlHJsXWIAwWKFIbtctOc4GGIn7p/siv1w
-	 R36JGWBpYByifSBvHD8uK/sfRvXen72REvAV2IgaAKilfsWQYL+SYRIOFDcnOlphA7g==
+	b=bsTpItRasHQp27Bj0sLM3Z+gC/450+TQQZb/H7cYA+xnr8jZhh5rw2IJn81kUi7oa2V7
+	 PBfEHeZas13WDEcJLJwivxRIB5zd94amlKxejvkEDqsl2LeUwyDfWGeMbOGom5WCnoQsV
+	 /6QkJYlZeecCCSSKC5Zf1FbcWz6FDjbKOAeO7+qLvs9F+Lzxg1DuaBaR2JJJyEsH130Xz
+	 wFR9h967H2TWzI6jN7GEIWcSpLzh9EMyz2RCVWDs9mJ3ZPbINMqWsAa++/ngo15Upl06J
+	 5II6IV3iT0osoKmqId/ToEDlr3tD2iwTUYXa3a6PavBxf3qwgl/FWQgSrry6Svv2P7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796874466;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=inb5Qmgzr3k4BotOvpMNbneUbot3u8VopK5mfGmeJIE=;
-	b=jKkVnxHzcF5cdPIBohk0yv+wRpEO17NnzObIyPGT1bgF/Akg/OdHWxWtd9ro7fQJTPwd
-	 KGCPC7DQv6tCBbyDWi8cgJImI9Vcd88rAzXhyFgWqxvS3xhud65n6PMaq+1qIIrrCBob+
-	 F6C1w4pii5dmCsC/pg7+bcnE3LJZYluVIHaVYEpA/YCwsj8PixJd5ogS1zQrt+z4VcvhU
-	 XFDJz0xDYdJ10+CJ0f43LgccYsHkJBLBJj5T0XYz258ZmbGr3Mx9H6ErPezIihZ5uBUF5
-	 uul6aUEYeYDRcrNiNpofMggePD7SkJsDBFWxK5Po+pi68qRCzO1rOKRGvFeVFCM5MDQ==
+	bh=i+iZMUeeTgKmCqJuNox77DMPWDhKsAtw941O8wbg3pQ=;
+	b=LrSJXhZqq+rCazykBO59flfc8NJpavyf7mQWV3TvOu3UXjBKCBZ7alGBaOCZS5JqW00p
+	 ywewwrjADEZnlIXu69TfINqSh5Lh4wO9rNtHCxYPDI3zwm0LQk3j7Lg32BqW2BogCGqjI
+	 4r0g3cbMssBWJVm+TCVrF2xMhEdYCnBOLDC78+smL98rqagrgJ+sPvUEmlxWp5jYn1cwL
+	 lfUBkkrt9vQ5rCxi6hGGewoMsW8kOHdsekJM8jLdPMD+neGXbrxTJxKGcTHrKyKrTT+bP
+	 Pq4dYdGThx+YYGdxUQxmikCzWimWYh08XF/mW0oUp6V5IGzUG+fKFFT11m9rfvePnPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="20GENtz/";
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z9MDRGP8;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD8C606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8417E606A32D;
 	Thu, 10 Dec 2026 03:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD8C606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8417E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=20GENtz/
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z9MDRGP8
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=inb5Qmgzr3k4BotOvpMNbneUbot3u8VopK5mfGmeJIE=;
-	b=20GENtz/19DMIHWjgEXgRr88dJTYcb/E/8CXvFd+sBQg/zIDddPuImQMgeFh5jegbleGrrdst
-	V0EYoBpmPPEtKeHJxFnAHEBs8iba6MPORDBRlZl535J7xGKDItH0QSEXPOCcZJj/dZ5KWwevsKO
-	UWptcQreIwyR7t0J+53aLP0=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXH6CNjz1K9b3;
-	Thu, 10 Dec 2026 11:46:07 +0800 (CST)
+	bh=i+iZMUeeTgKmCqJuNox77DMPWDhKsAtw941O8wbg3pQ=;
+	b=Z9MDRGP80T4iHbBnmCiArQnAofOaKoys4W+gToVJi1yeTYU6eLiTRKW+wNF4NlrhCoifChtsz
+	EQ3fHTH6BcjmKOLcs+9NQD+FWbQefYkazCLEkxxDnTanIZxtVDqPWgIec8oV7ztDwBsoyGnVQOs
+	/d8gXCBapiWw91pxcFDsZ3U=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXD32XZz1prML;
+	Thu, 10 Dec 2026 11:46:04 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4FD634055B;
-	Thu, 10 Dec 2026 11:47:36 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 15D7240561;
+	Thu, 10 Dec 2026 11:47:33 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:35 +0800
+ 2026 11:47:32 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,9 +60,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 8/8] fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
-Date: Thu, 10 Dec 2026 11:47:38 +0800
-Message-ID: <20261210034738.4151622-9-ruanjinjie@huawei.com>
+Subject: [PATCH v9 2/8] fs/resctrl: Disallow monitor group move when the RMID index changes
+Date: Thu, 10 Dec 2026 11:47:32 +0800
+Message-ID: <20261210034738.4151622-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
@@ -80,232 +80,125 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-On MPAM an RMID is read through the PARTIDs of its CLOSID: CLOSID c is
-PARTID c without CDP, and PARTIDs 2c and 2c+1 with CDP. A mount that
-changes the CDP state changes how every RMID is read, but the RMIDs keep
-the dirty state they had under the previous CDP state.
+From: Peter Newman <peternewman@google.com>
 
-With 5 PARTIDs:
+A MON group can be moved into the mon_groups directory of another
+CTRL_MON group to move its tasks to that group's allocation while
+keeping their monitoring data. Where the RMID is only meaningful
+together with the CLOSID, as on arm64 MPAM where the RMID is a PMG that
+extends the PARTID, the move changes the RMID index of the group. The
+move succeeds, but:
 
-  mount                  CDP off, CLOSID c -> PARTID c
-  mkdir g1..g4           CLOSIDs 1..4
-  umount                 RMIDs enter limbo with CLOSIDs 1..4
-  mount -o cdp           CDP on, CLOSID c -> PARTIDs 2c, 2c+1
-  limbo handler          reads CLOSID 2 as PARTID 5 > PARTID_MAX 4
+- The group's monitoring data is reset. Its counters are identified by
+  the CLOSID and RMID together, so after the move the group reads the
+  counters of the new CLOSID instead of the ones its tasks used.
 
-  mpam:__mpam_irq_handler: error irq from msc:1 'MSMONCFG_ID_RANGE', partid:5, pmg: 0, ris: 0
-  mpam:mpam_disable: MPAM disabled due to hardware error interrupt
+- The group uses an RMID index that was never allocated to it. When
+  the group is removed, free_rmid() puts an RMID index of the new CLOSID
+  into limbo without checking that the group owns it. If another group
+  of that CLOSID holds the index, the limbo handler tests and frees an
+  RMID that is still in use, while the RMID index allocated to the
+  moved group is never freed. If no other group holds it, the index is
+  in use while it is considered free for allocation.
 
-The other direction fails silently, and the free RMIDs are affected too.
-With CDP the default group's code accesses tag cache lines with PARTID 1.
-Mounted again without CDP, a new group given CLOSID 1 and RMID 0 starts
-out counting those lines, although that RMID was never in limbo.
+- The tasks are not moved. mongrp_reparent() sets the new parent and
+  CLOSID of the group before rdt_move_group_tasks() looks for the tasks
+  to update, and the search then matches on the new CLOSID, which none
+  of the tasks carries yet. The tasks keep the old CLOSID and the old
+  CTRL_MON group's allocation, and the group does not count them.
 
-When a mount changes the CDP state, put every RMID that can be allocated
-in limbo, so that each one is checked as it is now read before it is
-reused. Until then, creating a group may fail with -EBUSY. The RMIDs of
-a CLOSID that is out of range under the new CDP state can neither be
-read nor allocated, and stay free. Compare the CDP state of every
-resource, since CDP on any resource changes how every CLOSID is
-monitored. Leave the limbo handling unchanged where the RMID does not
-depend on the CLOSID, as on x86.
+Fixing the task move does not make the move work. The RMID index is the
+hardware ID the counters count for, so a group whose CLOSID changes
+cannot keep its monitoring data, and it would need a new RMID index
+allocated for the new CLOSID, which fails when every RMID index of that
+CLOSID is in use. The documentation promises that a move keeps the
+monitoring data, so the move cannot be supported, as decided in the
+thread at the Link tag.
 
-Checking every RMID takes as long as the MPAM implementation needs to
-read each counter, which can be slow where a read programs a monitor or
-sleeps. The limbo handler holds rdtgroup_mutex for the whole pass, so
-resctrl operations wait for the check as well.
+Reject the move with -EOPNOTSUPP when it changes the RMID index of the
+group, and document that a move is not allowed when the monitoring data
+or assigned tasks would be impacted. Leave the move allowed where the
+RMID does not depend on the CLOSID, such as on x86, and leave renaming
+within the same CTRL_MON group allowed everywhere; neither changes the
+RMID index.
 
-Record the request to check the RMIDs from the CDP state a mount asks
-for, before it applies anything. A mount that fails after enabling CDP
-has already made the CPUs tag cache lines, so it must leave the request
-for the next mount. Check the RMIDs from cqm_resume_limbo_handler()
-before it restarts the handler, at the end of the mount, once the CDP
-state and the number of CLOSIDs are known. A mount that fails earlier
-leaves the request in place, so the RMIDs are never recorded as checked
-without a worker queued to check them.
-
-Fixes: 6789fb99282c ("arm_mpam: resctrl: Add CDP emulation")
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
-Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
+Fixes: 3e9b35823aab ("arm_mpam: resctrl: Add rmid index helpers")
+Signed-off-by: Peter Newman <peternewman@google.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+Cc: <stable@vger.kernel.org>
+Link: https://lore.kernel.org/lkml/3a637631-c8ec-4e26-a03c-5ac80d16fab3@arm.com/
 ---
-v9:
-- Decide the check from the CDP state the mount asks for, before it is
-  applied, and keep the request until the check has run, so that a mount
-  that fails after enabling CDP is not missed (Reinette).
-- Check the RMIDs from cqm_resume_limbo_handler(), before it restarts
-  the handler, so a mount that fails earlier leaves the request for the
-  next one and the RMIDs are never recorded as checked without a worker.
-- Skip the check without a monitor domain, where the RMIDs would be
-  marked busy in no domain and never released, and without the occupancy
-  event (sashiko).
-- Describe the cost of checking every RMID (Reinette).
-- Drop the leftover comment about the default RMID.
-v8:
-- Record the CDP state when the RMID LRU list is first built, and keep
-  it as a bool now that the list is set up after closid_init().
-- Mark the RMIDs dirty without arming the limbo handler, using the new
-  limbo_add_entry().
-- Walk the free list instead of every RMID index.
-- Link to v7: <v7-link>
+v6:
+- Describe the RMID index that is used while it is considered free, and
+  keep the last paragraph imperative (Reinette).
+v5:
+- Retitle as the RMID index changes, not the RMID, and a rename within
+  the same CTRL_MON group is still allowed.
+- Describe the RMID index that is freed without having been allocated,
+  and why the move cannot be fixed instead of being rejected.
+- Drop the parent and resctrl_arch_mon_capable() checks, which the RMID
+  index comparison and the MON group check already cover.
+- Use the resctrl.rst terms in the last_cmd_status message.
+- Drop the stable version range and the Link tags the changelog did not
+  refer to, and link the decision to reject the move instead.
+- Link to v2: https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
+v2:
+- Drop the Suggested-by tag.
+- Describe the systems by whether the RMID depends on the CLOSID rather
+  than by MPAM, in both the changelog and resctrl.rst.
+- Explain that moving a monitor group is already broken on these systems
+  because the tasks are not moved, so no existing user relies on it.
+- v1: https://lore.kernel.org/all/20261104101913.586595-1-ruanjinjie@huawei.com/
 ---
- fs/resctrl/internal.h |  2 +
- fs/resctrl/monitor.c  | 90 ++++++++++++++++++++++++++++++++++++++++++-
- fs/resctrl/rdtgroup.c |  3 ++
- 3 files changed, 93 insertions(+), 2 deletions(-)
+ Documentation/filesystems/resctrl.rst |  8 ++++----
+ fs/resctrl/rdtgroup.c                 | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
-index 2887cc58c219..31ceb72ae82a 100644
---- a/fs/resctrl/internal.h
-+++ b/fs/resctrl/internal.h
-@@ -405,6 +405,8 @@ void cqm_resume_limbo_handler(void);
+diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+index 2750f2eabf70..5a4d62c55895 100644
+--- a/Documentation/filesystems/resctrl.rst
++++ b/Documentation/filesystems/resctrl.rst
+@@ -566,10 +566,10 @@ will automatically remove all MON groups below it.
  
- void cqm_drain_limbo_handler(void);
+ Moving MON group directories to a new parent CTRL_MON group is supported
+ for the purpose of changing the resource allocations of a MON group
+-without impacting its monitoring data or assigned tasks. This operation
+-is not allowed for MON groups which monitor CPUs. No other move
+-operation is currently allowed other than simply renaming a CTRL_MON or
+-MON group.
++without impacting its monitoring data or assigned tasks. This operation is
++not allowed for MON groups which monitor CPUs, or when the monitoring data
++or assigned tasks would be impacted. No other move operation is currently
++allowed other than simply renaming a CTRL_MON or MON group.
  
-+void cqm_request_cdp_rebuild(bool cdp_enabled);
-+
- void cqm_handle_limbo(struct work_struct *work);
+ All groups contain the following files:
  
- bool has_busy_rmid(struct rdt_l3_mon_domain *d);
-diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index dcc6e8db4e85..85f0b9d9f26b 100644
---- a/fs/resctrl/monitor.c
-+++ b/fs/resctrl/monitor.c
-@@ -70,6 +70,15 @@ static u32 *closid_num_dirty_rmid;
-  */
- static unsigned int rmid_limbo_count;
- 
-+/*
-+ * Only used when CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID is defined.
-+ *
-+ * @limbo_cdp_enabled - The CDP state the RMIDs were last checked under.
-+ * @limbo_cdp_rebuild - True if the mount asked for a different CDP state.
-+ */
-+static bool limbo_cdp_enabled;
-+static bool limbo_cdp_rebuild;
-+
- /*
-  * @rmid_entry - The entry in the limbo and free lists.
-  */
-@@ -1039,6 +1048,59 @@ void mbm_setup_overflow_handler(struct rdt_l3_mon_domain *dom, unsigned long del
- 		schedule_delayed_work_on(cpu, &dom->mbm_over, delay);
- }
- 
-+/*
-+ * A change of the CDP state changes how every RMID is read, so any RMID, free
-+ * or in limbo, may now count cache lines left by another. Put every RMID that
-+ * can be allocated in limbo. The others can neither be read nor allocated
-+ * until the CDP state changes back. Without a resource that can allocate, only
-+ * the default CLOSID is used.
-+ */
-+static void limbo_redirty_all(void)
-+{
-+	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
-+	u32 num_closid = resctrl_arch_alloc_capable() ? closids_supported() : 1;
-+	struct rmid_entry *entry, *tmp;
-+	struct rdt_l3_mon_domain *d;
-+
-+	lockdep_assert_cpus_held();
-+	lockdep_assert_held(&rdtgroup_mutex);
-+
-+	if (!resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID) ||
-+	    list_empty(&r->mon_domains))
-+		return;
-+
-+	/* Only the default group exists, so this frees every other RMID. */
-+	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held())
-+		release_limbo_rmids(d);
-+
-+	/* The walk below relies on every RMID being on the free list. */
-+	WARN_ON_ONCE(rmid_limbo_count);
-+
-+	list_for_each_entry_safe(entry, tmp, &rmid_free_lru, list) {
-+		if (entry->closid >= num_closid)
-+			continue;
-+
-+		list_del(&entry->list);
-+		limbo_add_entry(entry);
-+	}
-+}
-+
-+/**
-+ * cqm_request_cdp_rebuild() - Record that the RMIDs may need a rebuild.
-+ * @cdp_enabled: True if the mount asks for CDP on any resource.
-+ *
-+ * The rebuild runs at the end of the mount, so a mount that fails before it
-+ * leaves the request in place for the next one.
-+ */
-+void cqm_request_cdp_rebuild(bool cdp_enabled)
-+{
-+	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
-+		return;
-+
-+	if (cdp_enabled != limbo_cdp_enabled)
-+		limbo_cdp_rebuild = true;
-+}
-+
- int setup_rmid_lru_list(void)
- {
- 	struct rmid_entry *entry = NULL;
-@@ -1084,11 +1146,33 @@ int setup_rmid_lru_list(void)
- 	return 0;
- }
- 
-+/**
-+ * cqm_rebuild_rmids() - Rebuild the dirty RMIDs for the mount's CDP state.
-+ *
-+ * Called from cqm_resume_limbo_handler() before it restarts the handler.
-+ */
-+static void cqm_rebuild_rmids(void)
-+{
-+	struct rdt_resource *res;
-+
-+	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) ||
-+	    !limbo_cdp_rebuild)
-+		return;
-+
-+	limbo_redirty_all();
-+
-+	limbo_cdp_enabled = false;
-+	for_each_rdt_resource(res)
-+		limbo_cdp_enabled |= resctrl_arch_get_cdp_enabled(res->rid);
-+	limbo_cdp_rebuild = false;
-+}
-+
- /**
-  * cqm_resume_limbo_handler() - Restart the limbo handler after a mount.
-  *
-- * The limbo handler stops while resctrl is unmounted. Restart it on every
-- * domain that still has RMIDs in limbo.
-+ * The limbo handler stops while resctrl is unmounted. Rebuild the dirty
-+ * RMIDs if the mount changed how they are read, then restart the handler
-+ * on every domain that still has RMIDs in limbo.
-  */
- void cqm_resume_limbo_handler(void)
- {
-@@ -1101,6 +1185,8 @@ void cqm_resume_limbo_handler(void)
- 	if (!r->mon_capable || !resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID))
- 		return;
- 
-+	cqm_rebuild_rmids();
-+
- 	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
- 		if (has_busy_rmid(d))
- 			cqm_setup_limbo_handler(d, 0, RESCTRL_PICK_ANY_CPU);
 diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 4fad4ef15897..6051b60b6355 100644
+index 57ab090072c2..208382306bc6 100644
 --- a/fs/resctrl/rdtgroup.c
 +++ b/fs/resctrl/rdtgroup.c
-@@ -3220,6 +3220,9 @@ static int rdt_get_tree(struct fs_context *fc)
- 	if (ret)
+@@ -4395,6 +4395,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
  		goto out;
+ 	}
  
-+	/* Record the requested state before rdt_enable_ctx() applies it. */
-+	cqm_request_cdp_rebuild(ctx->enable_cdpl2 || ctx->enable_cdpl3);
++	/*
++	 * Moving the group to another CTRL_MON group changes its CLOSID.
++	 * Where the RMID is only meaningful together with the CLOSID, this
++	 * changes the RMID index and the monitor state cannot follow the
++	 * move. A rename within the same CTRL_MON group keeps the index.
++	 */
++	if (resctrl_arch_rmid_idx_encode(rdtgrp->closid, rdtgrp->mon.rmid) !=
++	    resctrl_arch_rmid_idx_encode(new_prdtgrp->closid, rdtgrp->mon.rmid)) {
++		rdt_last_cmd_puts("Moving a MON group to a new CTRL_MON group is not supported\n");
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
 +
- 	ret = rdt_enable_ctx(ctx);
- 	if (ret)
- 		goto out_root;
+ 	/*
+ 	 * If the MON group is monitoring CPUs, the CPUs must be assigned to the
+ 	 * current parent CTRL_MON group and therefore cannot be assigned to
 -- 
 2.34.1
 
