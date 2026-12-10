@@ -1,49 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869830;
-	b=VOwqs4rYn/E92iJjHNAA61DcW8m+5gdBPsr1iBXNRj151D4PsFsh2/fNg00B9SoXd2oD
-	 MbC7SMrppRSjyYoy0QheSrHL3oE6urVakyxAOw7MWK53mUdd4FwLa8lPeJO148lEHey+n
-	 rRxt+umWpdBur9jmf5I4uWUAYaOWtWGy9BDZg719iCuZaE+rk+Z47sXlvOySRw6VZATKZ
-	 eAg3WenQmt1o+e5m3BCg2N6wheZ58mmalHQpyHYP2jI/EQW1c0P49nTPELDpt1DFb1rYa
-	 Ov7sldqMJ6hyG+zNTU+OjFjhCZYOZogUY2DkM4t17qonPz5b1qDy9Nn7VIpgJA4u6Wg==
+	t=1796869921;
+	b=TTnjJeoSYr30WJIterpk6xNeItzidX2+YKU2lMaGk5ClA8ttr5hN+Bm+3jRvqqMl7dwK
+	 KUfBRI658xvDMcuK01RgRMErtNS21mg+dSO6cYHyQ20b1BBcjkMx8U47sYPEMoLToCxJS
+	 hMmj/sUQTvO5k38IpUyT5BhIGCH8nkH1MWG0vVLiO3jRkHn0Ze/CwuV3b1+adOiSPE1eG
+	 iJdkY97etZvAhBTfBMy0Yng56AexkaIDdGxpfYRhlHhbNwssPrYSCaADPPo22AkSmY1yd
+	 ufROOT8xn8SX/DNTnJSRcYybYI7Zlmi2zoyINGgNzXbMqOVQpu0crsH5SfAzUndifxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869830;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
-	b=X/9SSmhVTp0YEo11dPdf1365sl9FGJjyv9GiOo3tmRndb9S9uJyXcIDNMq/mv4Jx//cp
-	 8nxAO5q97MwhJN5odjWJPBvuBV231zvJkPdJbESU8TdjKB9s9/jUhcvwdgrg4zXcbqlZo
-	 tjGdRwhcVZ14rp6EbqX8OcRjDUHcNkGUxLBCe7tEx8uHc0GTq2xitcEzIenLAO8tf7Ot2
-	 f1dgZeXQRGChi8L7E/WSF7BAVjsMLl9rtQHqj0uzw73A0KUZ07gzek0XVqFqO5FbPSjz8
-	 Br8YDgRRtEPmP39oh114POvlyRTmzGj5CfQNIk+8MH1ERe2bwjQNc9aEe+Z+kCCVFCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ui9k863Z/f9+KTkNFfLUebNMyxJ9jLbI7l44zlxwOv0=;
+	b=DcyzHy+yjgLVhiEzzjBxUHDclulPKs5FPe3+i/o8C5cD4cM6zDT+BXTFbHVFIhzNrJPl
+	 cBr1VJh+gBLSrKcetorqhLzvXnpbyCTkUxA2sv9vJQfyY+Rn0aU0yBezNrrrakkQEc6vn
+	 VXPTAFL5J9l/NU+0ZlL9/yOZibhR8mDaEF3ZGvm9qEs8w+rHuhwus1y30BlkBXgnX8OTW
+	 mNYQtZP31gbOfZ1ve5zZ/gM0YS/4mvPb6GMFEKRud6qfRPbqqwqBljD2dhPOIM6vzgFIt
+	 bSvIkAw2zE5ZkV+4vwhyz0aRZGjhuGlpYP7cGJf0uSpXeG20Qysamobo9btWVkSAD3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsmjDRjK;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961FE606A33A;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27F1606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2874F1F00A10;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869830;
-	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cV2OyiH++/rKVPeUgWg/yTDtXpCXhiwDfaqWsxld2oClH1aKHErd9h+D6WEjmFmQN
-	 DvdN7Njd1MKq7ocPJqA4trKNXHp2xHYgq7S3qJZMMKtAqaW7FPPOmxo2z0ModK4kmv
-	 bpM9Yh8TqMKbr/XHGjDvwNV3c3Hg0e4dR708S5XaEqNZOJ7ULAiR5ogd0bTo/tVZXR
-	 HBtUKXqC2hfOCug+BSYOEngBA99SmZZGrWTzGKaEnlPZ6K9Gr29/vqc2kwFeC8/29Z
-	 /+/JJrrLF1WeQFxov1ynRRG2+28uMg8OBybtKYl7dZbIzqbk3YWVnHs2qQt1jqGazn
-	 ekyFEh/NmNgTw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CC64380AA5D;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsmjDRjK
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso623659a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:32:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796869920; x=1797474720; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ui9k863Z/f9+KTkNFfLUebNMyxJ9jLbI7l44zlxwOv0=;
+        b=ZsmjDRjKQ/MigSyAZWF6cLQra4oP+EW6H9JDW1tM1p9id/aQHEYJnNnL++KpVMt6Re
+         W8bweEGit+A9H9tgLYKSSpukk8DRJtiv3FMIsu7iYEu1gmZoN8bhCoTDN5jXdLwkqfB+
+         W+5VtVIAabFf2YP0B0tIzd5aOmnKFdSF67BY8+9SjsUSDe9UZkENFtDAOfVzVbgmu6oi
+         JqEzLeDPz7gF1DSqLnwPSG58Ppaal2Wo511yqqxeI3FZbKOCy8so3y2Wy5HG6xaRt2Rd
+         YyPWQ5aY9LqQ87KQ+70mgms55FAE+wDYZgMV5KOLj9MHKYELat1M5RfR77wh5SZYnMEA
+         W7Dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796869920; x=1797474720;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ui9k863Z/f9+KTkNFfLUebNMyxJ9jLbI7l44zlxwOv0=;
+        b=mihTZlrQskMh2uZI/RHPXujieI5cCvIMfVwA3t0LmOi+9Fso4xB4CSRgKe2uLRrFzc
+         GclTaervGJ8LiUP2iAbYW+T7uxtxtsCD6KJX4iRRb1mJDuG3EdsACKM4h8NJKpGqlJ1E
+         mfHLF9vnYLECja9THwGAFYtugmgXv/DMRNnIgKq8qOo+HLu0unlow1mnNKLfY33LOnn7
+         uMvarm7kQJvXvGpLWObRyRB+K80lLHPHwva36CbZQ0CuwEA9GalKmkiZeligzeoT7Sdb
+         u8YiSmU92h7pYMH06I8aRRu5YCmxnW9NGN5CCDZPCr0MGrLzq9ShoQwCtgNo2aLoUB7N
+         Nh0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEo4EIlUnDu7PQxwDMS3ZJHaVt7FI6drfbOwV+zGdxIVSE0dr+y+3cRCyUHjRc2n/RUwfVEooocQYHofPU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uED/gCLI4HJlBN4Fj5Ff8e3m8y/bIwm5aDAOMshugsdOhbHcncq
+	va0L5DKv3knfLe/dMlEinrb56R72NQS9DURvzCe4PLLECTGjLuatK9/P
+X-Gm-Gg: AZFdTZeoSrgBj6SeBw0Bz5+I9u7V37mo3BjOU26a1E3j5KZx47p5zRrHktEJ/QxzLed
+	HF6+hMKZn6aizcGXd7ojlQLL/zqMUr944UnvtyWiO54Zq4s2xdoK9zb5RDWI2uPzRpU60gQELCJ
+	Y8VOgd6OsSea6ofwT5ihfvmEpzAJ69+1j8LXwnmRrC8TgGY11WEWAC0nv7JAL6VYyn2jhMYAKHF
+	O/fr+iDkAXR9pkfu0UUNZgbhrOoJzf15G8RrXscv8jkmID7Bn4lOWk1rvT97gZ8xf6B5SSxg18f
+	SWNDEzMmv8bBAceCh7+hXh4GHCBSA5ndhv3tNuSruW4C8xxlJ1svllXd2DQGP+5wDZPBnFWdd5M
+	LQAbpiGAELs0UHmBp3LoYlsFcleRvS2TFi6wqeXC8x0g3wIrCIXp87pInYtj/ikxc/UWgw70SiA
+	2g2wRW7IYAcyeBOlEDcrVZ8/EvMkpXQyL++9aIsooTZWjojMjuy/nt7DsnYh9EMbjLAums1hfYa
+	jqAWPl64wlkXe+2/9oOFCesdhE6voDgQ+GWxqyeqlt3L8vctkpA+d0B2/QnoWOlqZqGneURE9Xb
+	0IZO+qP+vZ5MhOw2dzJuui84siVixal2My5apn+NN2xhVZMPaZ9JK2rVf+U=
+X-Received: by 2002:a17:90b:4c0a:b0:3ac:ffb8:1809 with SMTP id 98e67ed59e1d1-3b86f6dc5f5mr4570953a91.39.1796869920105;
+        Wed, 09 Dec 2026 18:32:00 -0800 (PST)
+Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05289f6sm993900a91.3.2026.12.09.18.31.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:31:59 -0800 (PST)
+From: Baineng Shou <shoubaineng@gmail.com>
+To: vkoul@kernel.org
+Cc: Eugeniy.Paltsev@synopsys.com,
+	Frank.Li@kernel.org,
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baineng Shou <shoubaineng@gmail.com>
+Subject: [PATCH v3] dmaengine: dw-axi-dmac: configure memcpy outstanding requests
+Date: Thu, 10 Dec 2026 10:31:50 +0800
+Message-Id: <20261210023150.2809716-1-shoubaineng@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,46 +98,95 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] eth: funeth: Include FEC stats in
- fun_free_stats_area()
- DMA free size
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179686982866.2773679.17105959830360551984.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:28 +0000
-References: <20261203170126.408134-1-irogers@google.com>
-In-Reply-To: <20261203170126.408134-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: dmichail@fungible.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- daniel.machon@microchip.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
 
-Hello:
+Add a per-instance outstanding-request limit for memory-to-memory
+transfers, programmed through the CHx_CFG SRC/DST_OSR_LMT fields
+(count-1 encoding) for both read and write directions. Peripheral
+transfers keep the reset limit of one.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+The reset-equivalent limit of one outstanding request remains the
+default for the generic SNPS platforms, with a slot for SoC teams to
+raise it on their specific compatible.
 
-On Thu,  3 Dec 2026 09:01:26 -0800 you wrote:
-> fun_init_stats_area() allocates coherent DMA memory for
-> (PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
-> 64-bit counters (632 bytes), whereas fun_free_stats_area() omits
-> PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
-> triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
-> 
-> Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
-> to unsigned int to avoid cross-enum arithmetic) and use it in both
-> fun_init_stats_area() and fun_free_stats_area().
-> 
-> [...]
+X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
+  outstanding=1: 1175.693 MB/s
+  outstanding=8: 2960.436 MB/s (+151.8%)
 
-Here is the summary with links:
-  - [net,v2] eth: funeth: Include FEC stats in fun_free_stats_area() DMA free size
-    https://git.kernel.org/netdev/net-next/c/00ca5ba5d50e
+Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
+---
+ .../dma/dw-axi-dmac/dw-axi-dmac-platform.c    |  9 +++++++
+ drivers/dma/dw-axi-dmac/dw-axi-dmac.h         | 24 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
-You are awesome, thank you!
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+index 940b196b69d1..5cfaf7adbf08 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+@@ -122,6 +122,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
+ 			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
+ 			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
+ 	}
++	if (chan->direction == DMA_MEM_TO_MEM) {
++		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
++
++		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
++			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
++	}
+ 	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
+ 	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
+ }
+@@ -1518,6 +1524,9 @@ static int dw_probe(struct platform_device *pdev)
+ 
+ 	chip->dw->hdata->use_cfg2 = !!(flags & AXI_DMA_FLAG_USE_CFG2);
+ 
++	/* memcpy outstanding request limit, encoded as count minus one */
++	chip->dw->hdata->axi_rw_osr_lmt = DWAXIDMAC_OSR_LMT_1;
++
+ 	chip->clks[0].id = "core-clk";
+ 	chip->clks[1].id = "cfgr-clk";
+ 	ret = devm_clk_bulk_get(chip->dev, ARRAY_SIZE(chip->clks), chip->clks);
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+index d8dd07efe60f..3907d0f5ef80 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+@@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
+ 	u32	priority[DMAC_MAX_CHANNELS];
+ 	/* maximum supported axi burst length */
+ 	u32	axi_rw_burst_len;
++	/* memcpy outstanding request limit, encoded as count minus one */
++	u32	axi_rw_osr_lmt;
+ 	/* Register map for DMAX_NUM_CHANNELS <= 8 */
+ 	bool	reg_map_8_channels;
+ 	bool	restrict_axi_burst_len;
+@@ -287,6 +289,28 @@ enum {
+ 	DWAXIDMAC_HS_SEL_SW
+ };
+ 
++/* CH_CFG SRC/DST_OSR_LMT fields: outstanding requests = field value + 1 */
++#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
++#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
++enum {
++	DWAXIDMAC_OSR_LMT_1		= 0,
++	DWAXIDMAC_OSR_LMT_2,
++	DWAXIDMAC_OSR_LMT_3,
++	DWAXIDMAC_OSR_LMT_4,
++	DWAXIDMAC_OSR_LMT_5,
++	DWAXIDMAC_OSR_LMT_6,
++	DWAXIDMAC_OSR_LMT_7,
++	DWAXIDMAC_OSR_LMT_8,
++	DWAXIDMAC_OSR_LMT_9,
++	DWAXIDMAC_OSR_LMT_10,
++	DWAXIDMAC_OSR_LMT_11,
++	DWAXIDMAC_OSR_LMT_12,
++	DWAXIDMAC_OSR_LMT_13,
++	DWAXIDMAC_OSR_LMT_14,
++	DWAXIDMAC_OSR_LMT_15,
++	DWAXIDMAC_OSR_LMT_16,
++};
++
+ #define CH_CFG_H_TT_FC			GENMASK(2, 0)
+ enum {
+ 	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.34.1
 
