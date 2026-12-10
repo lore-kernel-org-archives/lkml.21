@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865069;
-	b=xaxbA+BB4BQMpAIrEsJenregMyUFNWX8GFbh73NpGjJRsRrFvdBC3wxhF+UpaNxmQajR
-	 jK8d7FfHlsgTZKq4tqrjmV6OjVrxE1OB12OK8OsMhx+wnd1wlYu7HL1K3SfppZU6DSg2e
-	 qaGupIqXnSXRxlJRWpL8ybsP3TLLkA+yEJUmQBM259AJ2v/Uulzs2mgqV/SI7kpK43KSz
-	 1uO71D7DFqk6kO1H0zkprkOxrgixYSZVAHMor6MGDtbRoaXmAqqwUAQh7W8EXrzHgDlos
-	 KVVnhGs1CAvpT69zATEjQUgZiaB7HI9/KI5DJg4ABWK9uC6XIY6hOPyeXOoriaccYrw==
+	t=1796865071;
+	b=Z7+GpUkPEmNpvFFwWEYxpbq2H1/LlKx6XW2Ks4mLspJdh6AXMLznmt6UFRZ+wxFRvTKY
+	 5ahyS8rzhZRc74N37AQC9WPdcuaQuwQUkxeRkntVEAqghuWH7L6dIcvBKuWudqk82hsyJ
+	 c5Xrme2W3GsUc3Uad4USRROdqhqHUaEld4v/aBuuhPNmGLe4lZxCfD386bNI9l2378BzG
+	 NJ4eEqBsVox6deU9bbfdAPhSsaWoufOskDi3QSrutuT/g03ADaSR6/icM3ewlrowWHB9P
+	 dApPtH4gh9VeGP54EcHNUnuiNIEHEsU0Hq/vHFZD7H9SkRRaOmUy6XFEvJ4vmvr6hrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865071;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TElV4yvK5DP54p8pTJbqMyDPSzOomHL652K7RzY5OKg=;
-	b=1NiTE89m3SaThK+YYoxtiqGOsfhCC2ZyP2bbFsB8h0dlBI0eZBZiXpqb7lT+nwdDwjxO
-	 G4OWlj8zfhCaWXA9Qv71aQ+FhqTPdcrdqvDyVaVR5ySjJcD3aSFgx9l8aXs94wVYheP9L
-	 Of7AjW47WqMg4As/qpXrHUwYaSALe2DSgBqYm01MGu2w04IFTGHmN+PyK+zfwRiAqb/ZK
-	 IvifwMKkxx39neSEAuIACmgcPzFIxtJHWFrf9tst3LiCUVLjGVE6qQxzsLun7O7uQYhU8
-	 P8OPAra7qD2WyceYiaOyWlgbchRmMj/VLchBWVzVYC/q5cao59PJCZpNcOVZPCmbhNQ==
+	bh=RP+Zk6bc1F1tAQBObNsB4/TzKkwcnKTZQ+bjvZPzHx8=;
+	b=nDC0W43dqMU8bJ5JWkinVCHgbpoNcWRNpg5TOE94b0PFm4DlQh5us/GaBg/a6cMLrkhd
+	 9zC+5ctsiKNRtPw+eodoG2Ic4Dy4pf6co+bCbMe2GoC837qxtXQVwlNYQmE9j7+qmwmeA
+	 QYl2GhQu18GOm8QEBwVbwH6YV05+l4HYapoQGUasrXQ8GPl/Q7cXHz7PCdk5gr1Jt2+Sz
+	 bYglVZD1oOWBNKXnvQQpuKM6Vs1A/a7Z8PpiSy1E/qCUJPqou2QV8WZdWpTG0caF9YBz5
+	 bAcR62xAen4b/CY/h24N9NqP+MaKuBcEpIEslOuoSY2JYEOqbsQRleawCaWdkLqjB6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEPiWwn9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElYBetVU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C0A606A31A;
-	Thu, 10 Dec 2026 01:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193CC606A33E;
+	Thu, 10 Dec 2026 01:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEPiWwn9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336471F0092B;
-	Thu, 10 Dec 2026 01:11:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElYBetVU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA79A1F0092B;
+	Thu, 10 Dec 2026 01:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796865069;
-	bh=TElV4yvK5DP54p8pTJbqMyDPSzOomHL652K7RzY5OKg=;
+	s=k20260515; t=1796865070;
+	bh=RP+Zk6bc1F1tAQBObNsB4/TzKkwcnKTZQ+bjvZPzHx8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UEPiWwn9prpJ93qEyy6qnQTnOjd7vz9zML3TKnWfW7m/EwQGTbY57lcHwdsJr5f/t
-	 jes5GcNGNGaVe7KjXZE3569nVBKAf+mPS93iYeb2JSBoI//ve+KcUEj1TT1B6I0iKH
-	 XSz3bBzFwGEdhgdPwjr1E4VlD4ZJxHPTedS/JQUZO2HNqXv2dXLbryRDGtk+G8Cpy2
-	 Mu0Whp4Rd4SeM9c3HnMaysUQO/O/HDNRwNW70gfPX0sG8binuQAC/RTjm+wgOtTVKU
-	 IN1F7FDYy6yBBa5WJEK7OzR/GgDMnXEUi0poPjy8+w5ahGtGbLCVY6qTYrH5YDnx0E
-	 ixL6890kVjFDg==
-Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert
- between mW and uA
+	b=ElYBetVUFCnTbTbCa4hMDk/ancOcpxv51s06ajd0oTv5JpAYdt6vY2VdH/lxNf0jk
+	 7UyVSWWqPWMIzw1gDtk5kIqhkQufjhsJ8iuMdMP7rfqdZapodpda42w5c2WZPzmA5T
+	 j0iXoOOypuha55A2LIQi9ExI5XinJNgj07ngUq97mHHsMz5zQviV6quLn3b+vcKaOw
+	 mJt92bCPRiCkLyi7z5sEybN5fdTjVBo+cQYDucdBiw5UaNfgiWUmutA4LtcnjeHo6T
+	 QpxAoETGI2slupAezIG4V7tjcH6k7JajFBFEOdCG6fez2Noq7AyzZ+XkWMKlfXY33l
+	 rSRO1UCC0rF2Q==
+Subject: Re: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for
+ Vdd and Vpwr power supply
 From: netdev-bot+sashiko@kernel.org
 To: kory.maincent@bootlin.com
 Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -50,11 +50,11 @@ Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
  maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Date: Thu, 10 Dec 2026 01:11:07 +0000
-Message-ID: <179686506770.3148.2838849342671972061@kernel.org>
-In-Reply-To: <20261207-feat_tps23861-v2-2-56cd36af4767@bootlin.com>
-References: <20261207-feat_tps23861-v2-2-56cd36af4767@bootlin.com>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 01:11:09 +0000
+Message-ID: <179686506930.3148.9071867293891350714@kernel.org>
+In-Reply-To: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
+References: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,97 +67,107 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message names helpers that are not in the patch.
-- [Low] Baseline decision: false positive, resolved later in the series.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [Medium] Baseline decision: false (pre-existing, speculative, not
-  introduced by this patch).
+- [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
+  uses devm_regulator_bulk_get_enable() for the "vdd" (3.3V logic) and…
+- [Low] net: pse-pd: tps23881: missing direct linux/regulator/consumer.h
+  include
 
 --
 
-net: pse-pd: Add helpers to convert between mW and uA
+net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
 
-This commit adds two inline helpers to include/linux/pse-pd/pse.h:
-pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
-pse_pi_get_current_limit(), pse_pi_set_current_limit() and
-pse_ethtool_set_pw_limit() now use these helpers.
+This commit adds devm-managed enabling of the vdd and vpwr supplies in
+tps23881_i2c_probe(). It also moves the 50ms post-reset delay out of the
+reset GPIO branch, so the delay now also applies after the supplies are
+powered up.
 
-> The conversion between power in mW and current in uA for a given
-> voltage in uV is done several times in the PSE core and drivers.
-
-[Severity: Low]
-This isn't a bug, but this patch only converts pse_core.c.
-
-The driver sites in si3474_pi_get_actual_pw() and
-tps23881_pi_get_actual_pw() are converted by later patches in this
-series:
-
-  net: pse-pd: si3474: Use new mW/uA conversion helpers
-  net: pse-pd: tps23881: Use new mW/uA conversion helpers
-
-By the end of the series no open-coded conversion is left in
-drivers/net/pse-pd/. Would it help to say in the commit message that the
-drivers are converted in follow-up patches?
-
-> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
-> conversion code.
-
-[Severity: Low]
-This isn't a bug, but the patch actually adds pse_uA_to_mW() and
-pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems
-to still use the names from before the v2 "Rename helpers" change. Could
-it be updated to match?
-
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index ae31175921a07..864a7fdc94b21 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
+> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+> index 8348545dc7ad0..be65bdf7b5467 100644
+> --- a/drivers/net/pse-pd/tps23881.c
+> +++ b/drivers/net/pse-pd/tps23881.c
 
 [ ... ]
 
-> @@ -1976,12 +1965,7 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
->  			       "Error reading PSE voltage");
->  		return ret;
->  	}
-> -	uV = ret;
-> -
-> -	tmp_64 = pw_limit;
-> -	tmp_64 *= 1000000000ull;
-> -	/* uA = mW * 1000000000 / uV */
-> -	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
-> +	uA = pse_mW_to_uA(pw_limit, ret);
+> @@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>  	if (!priv)
+>  		return -ENOMEM;
+>  
+> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+> +					     regulators);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "Failed to enable regulators\n");
+> +
+>  	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+>  	if (IS_ERR(reset))
+>  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+> @@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>  		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
+>  		usleep_range(5, 10);
+>  		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
+
+[Severity: Low]
+This adds the first regulator consumer API call to tps23881.c, but
+the file does not include linux/regulator/consumer.h. It only builds
+today through a transitive chain: linux/pse-pd/pse.h includes
+linux/regulator/driver.h, which in turn includes consumer.h.
+
+pse.h only refers to struct regulator_dev, as a pointer member of
+struct pse_pi. A later header cleanup could reasonably replace that
+include with a forward declaration. tps23881.c would then fail to
+build on devm_regulator_bulk_get_enable() in tps23881_i2c_probe().
+
+pse_regulator.c already includes linux/regulator/consumer.h directly,
+next to linux/pse-pd/pse.h. Could tps23881.c add the same include so
+it does not depend on what pse.h happens to pull in?
 
 [Severity: Medium]
-This is a pre-existing issue, and this patch didn't introduce it. Can the
-result of pse_mW_to_uA() overflow the int uA here?
+Because this uses devm_regulator_bulk_get_enable(), devres will now turn
+off vpwr and then vdd on driver unbind and on every probe failure after
+this point. Is the chip put into a defined state before that happens?
 
-pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
-rejected above are 0 and negative values. If the voltage is non-zero but
-below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
-and the truncated value can be negative.
+The reset GPIO is requested after the regulators and de-asserted here.
+Nothing asserts it again before teardown, so the devres release order
+would be roughly:
 
-For example, tps23881_pi_get_voltage() reports voltage in steps of
-TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
-range.
+  pse_controller_unregister()
+  reset GPIO put (line keeps its last, de-asserted value)
+  regulator_bulk_disable()   (vpwr off, then vdd off)
 
-The truncated uA is then passed as max_uA with min_uA = 0:
+pse_controller_unregister() in pse_core.c only disables the IRQ, cancels
+ntf_work, flushes the power domains and frees the kfifo. It does not power
+down the PIs through the chip either.
 
-pse_ethtool_set_pw_limit()
-    regulator_set_current_limit(psec->ps, 0, uA)
-        regulator_check_current_limit()
-            BUG_ON(*min_uA > *max_uA);
+Could this leave the host driving the active-low RESET input high after
+VDD has been removed, and back-power the chip through its I/O pins? Could
+VPWR also be cut while the port registers still show ports powering their
+PDs?
 
-The open-coded version this replaces behaved the same way.
-pse_mW_to_uA() is now a shared helper in include/linux/pse-pd/pse.h.
-Would it make sense to document its valid input range, or clamp the
-result?
+This path runs on unbind. It also runs on any probe error after the
+regulators are enabled: -EPROBE_DEFER on the reset GPIO, a wrong DEVID, a
+tps23881_flash_sram_fw() failure, safe mode (FWREV 0xFF), a
+devm_pse_controller_register() failure, or a tps23881_setup_irq()
+failure. It only affects boards whose DT describes real switchable
+vdd/vpwr supplies. DTs without these properties get dummy regulators.
+
+Would it make sense to register a devm action right after the reset GPIO
+is acquired? The action would assert reset, and ideally also turn the
+ports off. Devres runs in reverse order, so it would run before the GPIO
+is released and before the supplies are disabled.
+
+>  	}
+>  
 
 [ ... ]
 
