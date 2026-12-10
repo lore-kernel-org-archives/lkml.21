@@ -1,85 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926255;
-	b=bqcRhF3Z7mQoZ1qWocvjcU8PDTHeqOhI/y/YR099713nAiTyH8ZFk33XRArmr2TOb9/3
-	 NFhFbk22r/dJCau7NJTP/4I9vHg8zuNwMSnjFSXRH0Ic7uncdNQgjvtxf7c1tbUaeTkGP
-	 jzkP2bwgwPQO2C0Olrpg0XjkEiI2acDlRjKwSbszKXwae/mNnGkLZzGUw4aUfKf/vn5OK
-	 81mTORpd4y6/xe94VEneQ+F78dkculQHRjy2V1WYTWKcbxk7l0JdeVCG/4t79mko1fAsZ
-	 qnXE2DmVsQiP8hkdtoVB75hfoR0a/IZIr2JreXQe7FrAmIWeYRFcq2M3kmOFWrReIUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=uH/cyN6CPyKwbhz7bwSi786oA3NSCFZA0wdWJKQ1Z/k=;
-	b=gdmB5EDXKB1/YrkyFFBRRP0v2dl0cbcMsLoa0QhNG8rHzaodi3d41CZ5U+9M1kU4fsRe
-	 jpEuFW5BZyVxc91CQDqhS/a6gTYKb4NaCn58uC6JfzEcwCwBbLNICuIZB+GoBTyGTiKRn
-	 2ytZI81shkv2tw/zwRVgg5Azy+2U5Ig+upOWtlMGWUOaPjKMW+PMctIxkV5e/UFuyYMJ2
-	 CskbmU9YYQVkQFFuafKuiXvi8UDQzOkb4zqFvTw1LBV0DS5gnE3YkP+k3sAS5CJEtG/wO
-	 i9gpWoV/7ap5qTOezB+QZn2tynU8NvMEfK5zHNDwvby057xXxr63YQoJ/w0ejWVnK/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="A+Y5/wQu";
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796926271;
+	b=udJcuz5I90RyB2sx07D16VlCR/tN6faLM0oYb2n4YalvzjOXnmP4NPQ9I+SGRd44WlBt
+	 DsdC0rURnvdnfXWxYvfBtKC8tykI3VBXMPlUUheHI/+6XTFroZx6AIa3xo09zA5sLLHUf
+	 ldl8QfhJ/ClUzMt1tAiTS2svUBstCJVHBgZF+TujnZZcrLhZR/7nDZGWM+ass5l6yY3S9
+	 qwbzV8A9Cx2KGG/Zwp3bO+uAJ8yvEQJBTv+I+JHxiiZFIqVQEa3YnZ8N3E4YBRVJYagbc
+	 op03BZbfPUyPxoZtnumOUJ3FobeninhBAQ3JDpRWKBzL6zx122KTReg47/OnpvOa1QQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926271;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+	b=XfTTLit8Xoz9PxGZPDDfBNs8vUvKy+a3Qyp/mzS/VPuYURA1v5orvPgLeTS6rpxq5ojZ
+	 4zucB2wKn5ZRw5jNZJQf7n/hG5esfO+Ks4UXVkpO3w7KW+i4zlfP3OBy7lw/gKgPKxGen
+	 TuqoGNe1RJwIgVbbG5bdvP17I7TFMcrBm6SjrfDImCePxa2p0Iz37YdQUJYZCDvmtZ/dR
+	 o/BJ9bI/pl2049A6ambLN+z6YBMYyT3mG+4xcmBA51CciRe6NTCNLKajMfNGaqNAYAEwF
+	 AxR+CF0GALgckd4AYZS4NWPp54nSgC0AIoTxvQiMg1s2IegrXSh+upUEZDMzSXL/3zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Dazdr0pU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ADsuDURr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70671606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:10:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70671606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3452606A689
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3452606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=A+Y5/wQu
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f20b304c0so4887185a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:10:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Dazdr0pU;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ADsuDURr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796926261;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+	b=Dazdr0pUIUuDVrrsrroTMduPczsqqGgE+x2E2t8MVKxWIQ6+RONqhXopVQtTPSxfTF3CUa
+	1PkBAquPLyhYa7kFkcIA+LFL3cEFObQ/SaE3OBc40Czk4B3dtf09UD94JfuOndvOZACEgs
+	Hgx+90m2H308H+yYr0FYRF5P/mFfuTc=
+Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
+ [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-571-yzQCLVZ8PfSauqRVdLz3Nw-1; Thu, 10 Dec 2026 18:10:59 +0000
+X-MC-Unique: yzQCLVZ8PfSauqRVdLz3Nw-1
+X-Mimecast-MFC-AGG-ID: yzQCLVZ8PfSauqRVdLz3Nw_1796926258
+Received: by mail-lf1-f70.google.com with SMTP id 2adb3069b0e04-5bff2a0a112so185954e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:10:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796926258; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BGHy9Rm5+GoZE4fi6GOdsQBgCic8wUnUBlqg/LVI5DeX2IpkTXng/tX+6btLnTUYmv
+         ZnBjd0/L+ezuG21MIDF9xuDk/X1DQzFBvL4bKna/VM+Xo7Hm8MhPcYdcwMBUunMbQIqg
+         dLW0MivctnxQh5LIxZv0oghnNnLqAPLNbsUI6OatV75MeOTxXyFrzk49oFA/jpBdsSWv
+         ZNjvz861tvHokvR9jyMJvfl6K3Cq/R4pbpIS9Im4M3QHjfwOgBtwTtfwEPa7Wbj7jUFr
+         7lvIOes1FGPLqJMVVoree9SbNC6ncsTvsxZWgvp4GzP+AZ4kVbYykFLU4H81f8Vs7xml
+         nrxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+        fh=Aa/1VNcnh+dk49AABtE5YOYhIVSiKq6vkPy0lEIVxbQ=;
+        b=orGbwS+zRegUptelIU1UouKiE+ll56dGbT2YtRJdH5bz3O2MCwcYvcM/+zjMfvk3AS
+         Z0jK+vu1j+kkv94P1eh4cBWm8vuKd9ZDlwO93ZySp2sdbMNpIEiwSUcmT1WE6l57h0aV
+         OTFNAwLxkgo92+z/5lHANRLEsBTMk2c0sGbN7DCSIjZjFcgrDhPUvFqew14z7AJzeoE7
+         UAXWamJO+sRCr+E3dFWahkshZ2n2hpXJiNkV9XwwCVoFlmsq/oM9fba9St6a7sYqqckh
+         6DP42+6uPZBvvu41pYeAwNr+LnSUgdMPRBWDTIVLZR9Jz+xXiNfFSU+sh+tL1BS/NR1C
+         zGJA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796926254; x=1797531054; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uH/cyN6CPyKwbhz7bwSi786oA3NSCFZA0wdWJKQ1Z/k=;
-        b=A+Y5/wQukCZvjLjRgYNEa5wvLBUaCfsjWTeRsL2+P1vSqOKeupY5NQN8cHuX8QtLqI
-         /We11XLhvpZbmWs8RDBs50jy4EbcNX393/qw1azyqymCb/QgWq7pCKZWZNzVy9lKtLt1
-         vboQP/lzsREW7igpB0PxCpD3ZdUzJusPw4SKoOs0SdrWdGxKxdHyJbxnk0b45tiBjnKR
-         HITWbppunUSxARJ/BtaeOZ/8hDGdAV7iNh9to3D1P0OVbP4OWPa6a8if1cjPDDgsuR+M
-         z3i83ydWj2cDTWJOByduNCegQnb/u4sLttiTK6kovwWv2lIRLSfMq6m2duoeiSe408y3
-         nBJQ==
+        d=redhat.com; s=google; t=1796926258; x=1797531058; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+        b=ADsuDURrwg2DtJ9LKVCKq2QesxhgcI+RW1/aVzhIMe0YNaxUXcPV2m8X/ZzrWH2XNF
+         n9QBCJWRlRifRZMNZQd9qdB/odR2MWK/ptrxFgoNsLZoPasvnV/XQOgeA4edYsOkIiwH
+         nrwAKsgTQxwzPqeIKMgHNugfE24JUoxk0T3bpewg86RnNKIICyw/qV25+FOKpQmsY2Xb
+         IX1ceeudS+ZrgKiehOUKNLP4SHiAxJvDol/SqYU7/Y33+o5TRRtgbGOvrNnuDtg9c0qo
+         1A2T13qNIpVf+J4g1DZPxaOyiL5GJuufMX4CB66sglziJga5HNCg4sNsyN80rinjK5+F
+         XrNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926254; x=1797531054;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796926258; x=1797531058;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uH/cyN6CPyKwbhz7bwSi786oA3NSCFZA0wdWJKQ1Z/k=;
-        b=RfyOcHCd5wq1ntFNmiZdAX6kJ34s/IgHkNIm5nK+kGxOkepZdUVs9b6PG6sCPOG/zA
-         Xj/kwMxHBDgzjmXWPm0KmuQoQx84InkU3jqKm/F8YdzKbRdjs8keWTaiDr8ckztgcCrb
-         9hqTen2luzSUAQNffTcoSTEmL9h1YeT19oSUKBlzpOzIxjb1z/32Z5VqxL3yZrohCalQ
-         RwolGFRF4vQhHu3gRV7ig0VDPwYWj/fRV7p9nww4/DUlEMtblGovj+iHOYT6kSNHZPQ8
-         qUOJal8jm9vIbFJtUd/u3qbqfYoGKI3t+kxbJriALYRwutca1eVZNcY81O0/MlDVKway
-         7aNA==
-X-Forwarded-Encrypted: i=1; AL+hErHlxqRWy2PNtzQBtdbbg4YueWyYatcxyyn6/f2S7+NQcj5KCjY6e74TIUemyu+1WW068HBhSRrRmQo92qs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9io9jvpvqxfDh4sYaUkgMRhzs50ovZZWssWVcwO6gbla0ImZA5
-	wl8GO5fybv2we/rU27K9na0ov5QOmoaqJDcoM/xKsXNxfbZYrxyJNieZNxdfQrvrdSU=
-X-Gm-Gg: AZFdTZeyn6vb/7g3oqSCCY9OeVD5sHj6HijzvbBRL3fevx+J5RXrLZJqdFwwwdtWVlu
-	BWvR+PhdIVtZ4M3GY3mSs8rtCc4YOhLRjkIhLfr/Ec4wEXctJXIiWBaTi6DinucFm+BWrBSjEdT
-	BVbnJCCO9vMVxd0hHbNlWBqabeZhyNoyWgDkl28hKsF/CP03xel+jpt76dp4v5v9N6hch6fGW6/
-	ERtoD8lWWMxzYiImmpxgPA/oSM7zg+LsoXzF75nki+APahFvFqNcEt0kIOVBu/P2FiWte4K3GvB
-	iix60aD04FbK1+UveVcOvC7S1bn5E0pMZ30gW0P/pR7CrigQsThkJBdwmF/YosnPJ2sa72+orui
-	VUFuyEZTZJUDIezffOMwPFkh92RGYNK+UMnNSlRt1L0wT5a6ha3eMaIjH/OnJzOgfO6Oa4qzhSg
-	GrsCfz1+alrVdqMdor5I34SQKKVyU1flST2V4A0AutWPAWdlWqdDLtm/gShuppALmPZieEkm1kH
-	dIpcz1BM7uWneX62HVMVTc9CBPusNWzVwsifFIkV2cfn+bHJgaPVSb4iuE8zo2FhB5iL8DRHsm/
-	lhBi7g7jRImo/jlAjwi3gXdWBpTORmP28CmrOkhSi0Pfk6lET2EfCJh1w+M7UcuTTVyBviF20+1
-	mIgYZ1ho=
-X-Received: by 2002:a05:620a:4510:b0:949:569a:a3ed with SMTP id af79cd13be357-94ac2ebf635mr1199174385a.1.1796926254289;
-        Thu, 10 Dec 2026 10:10:54 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae50f31a8sm20056785a.34.2026.12.10.10.10.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:10:53 -0800 (PST)
+        bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+        b=qV88CUfqlh6ljjwjTPm6LJcr/sdOJBg0fr7SHvPQB+eENuE6VAJ6W+9BpJ3ko5rhzA
+         meFfTjh/J3j9xn8fAOjx9pK5UwkU2ml+Og01+2C83lkrLlZ1Zr6X0kU9F9zjSwrntAAA
+         3obxg40y5a4+lSWozcaIe3puNA59AnQc9eoGxePQii2+bHXgKxhA3ZSs0IC8ZnSd0NWX
+         SU72RFE+nh1Mwnn4QVIqwtSSg3HsLxuReZAqyP8UtI7APVlAWlEUqDvnrpS6ceOB2vd7
+         rR2v8ns/9QUtyignTyp82T3I9JORQf6etmq/v/OuZpNlixEYZrmNWr/CUpntA0cVdrSa
+         upXA==
+X-Forwarded-Encrypted: i=1; AL+hErGb1r8KPcT5Ii1dolr79HLsnVIww4k324wPa7TJs33zILXoEVH9aHneGiY08KYi+iEmTnid0FfV3lnkFKQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrAXmxb6AZ5ulqRQwKWntN98IuXLF7LyF9P11Kwf4WDp1tdsQP
+	HcQA2io8lBEFRsU3qx3OKwZVAdqo7lNWoDTeXKihNH+7Mhs/M4zRKSuBlRcPLb3/W+izNtR/ZKW
+	oHb3UFxsFDOcFhUNmcb0nHnfig3XBlLpS4H/iDE2U35lKuXIdITwk3d/8Akqt5RayU61+foim5V
+	/JarL3c72Fj+6dABW+if+7hI1luEYJ3cfNEhJUIWDZ
+X-Gm-Gg: AZFdTZckuWtn1iv5EHtXOSB7yZ7bbigUZ/vbmYS6rP3kt0eVwW/Cr9UxshsG0R0TFtk
+	Cu3HxyA58NgRU8jK1nc29dAu0ke7vo9AF3jSfLWNBOK267Ra1x+uZ1pC6H1qnNRsh5d825fe+sV
+	gVeuk9SYE8cbd6RxazwIqW6ALCkHRRCyFlP49xatwJ9osHFZLqWx/3K7QZ
+X-Received: by 2002:a05:651c:a10c:10b0:3b0:19ed:2bfd with SMTP id 38308e7fff4ca-3b2ab573a4fmr23771fa.1.1796926258307;
+        Thu, 10 Dec 2026 10:10:58 -0800 (PST)
+X-Received: by 2002:a05:651c:a10c:10b0:3b0:19ed:2bfd with SMTP id
+ 38308e7fff4ca-3b2ab573a4fmr23681fa.1.1796926257830; Thu, 10 Dec 2026 10:10:57
+ -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,75 +124,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] mm/slub: Respect MPOL_BIND when taking remote
- partial slabs
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- Vlastimil Babka <vbabka@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Quan Liu <qualiu@nvidia.com>, Lee Trager <ltrager@nvidia.com>, 
- Seth Forshee <sforshee@nvidia.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <axq5d65aEZqFoiWs@gpd4>
-References: <20261119160430.1113397-1-arighi@nvidia.com>
- <179519202192.412063.10960263756664574511.b4-reply@b4>
- <axpWoaMu4f2TbPHV@gpd4>
- <179689504791.3270528.16745644462893659237.b4-reply@b4>
- <axq5d65aEZqFoiWs@gpd4>
-Date: Thu, 10 Dec 2026 13:10:52 -0500
-Message-Id: <179692625292.3270528.7214820295321107161.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-5-1a6a67d990c8@oss.nxp.com>
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-5-1a6a67d990c8@oss.nxp.com>
+From: Enric Balletbo i Serra <eballetb@redhat.com>
+Date: Thu, 10 Dec 2026 19:10:45 +0100
+X-Gm-Features: Aa3M54rj-gk4TWS3OvNoN6YEQnxaw3gEzAnxem0k6zi3pNAhMT_u9F6bO1bRf8Q
+Message-ID: <CALE0LRsrC3Zupr6TLJ_7cxVz6DPxJefPTXO9ehjWdpgVqwONwg@mail.gmail.com>
+Subject: Re: [PATCH v2 5/7] arm64: dts: s32n79: add the MRU MSI controller
+To: ghennadi.procopciuc@oss.nxp.com
+Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, echanude@redhat.com, aruizrui@redhat.com, 
+	Radu Rendec <radu@rendec.net>, clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>, 
+	linux-kernel@vger.kernel.org, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-10 15:38 +0100, Andrea Righi wrote:
-> On Thu, Dec 10, 2026 at 04:30:47AM -0500, Gregory Price (Meta) wrote:
-> > > 
-> > > Whether this should be default for MPOL_BIND in general or only with
-> > > slab_strict_numa is the open question from Harry's reply, I'll follow
-> > > up there.
-> > > 
-> > 
-> > this all seems reasonable to me, but i sort of hate the interaction
-> > set_mempolicy() creates here.  At the very least we're externalizing
-> > fallback logic from the page allocator to now slub.
-> 
-> The ordering between partial slabs and new slabs can only be decided in
-> slub, since the page allocator doesn't know anything about partials.
+Hi Ghennadi,
 
-This is a fair point.  I think don't worry too much about trying to
-solve my gripe here, I just thinking about how to avoid 10 different
-fallback solutions showing up in the future.
+Thank you for your patches.
 
-I've been finding similar issues with zonelist walks elsewhere, and
-the answer might be addressing it at the zonelist level.  This doesn't
-need to hold up your fix.
+On Thu, Dec 10, 2026 at 12:57=E2=80=AFPM Ghennadi Procopciuc via B4 Relay
+<devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org> wrote:
+>
+> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+>
+> Add the MRU MSI controller node with eight MRU instances as its children,
+> four from APS0 and four from APS2, each with its register space, SPI and
+> register interface clock. The other MRU instances are not part of the
+> node.
+>
+> The node sits in a new bus@40a00000 that covers the APS MRU address
+> range. The controller node and its children are disabled by default.
+>
+> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-> the "try the preferred nodes without reclaim, then fall back" part could
-> live in mempolicy.c, next to alloc_pages_preferred_many(), and slub
-> would just call it. That would keep the policy/fallback logic in one
-> place. Do you think this could be a reasonable compromise?
-> 
+I tested this on S32N79-RDB with all the series applied. Those nodes
+are enabled in a follow up patch and  I locally enabled the NETC IEP18
+node
+(status =3D "okay") to exercise the MRU MSI path end-to-end =E2=80=94 ENETC
+interfaces come up and network traffic flows with interrupts delivered
+through the MRU MSI domain.
 
-Eh the fallback logic is really in page_alloc so i don't think that
-makes it much better.  
+Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
 
-> Also, this was reported using numactl --membind, which is what most
-> users rely on to keep a workload local, so it'd be nice if that worked
-> for kernel objects too (when possible).
-> 
 
-Maybe for SLAB_ACCOUNT / __GFP_ACCOUNT?  That can probably be handled
-in page_alloc.  for non-accounted objects, we most likely do not want
-to use the task mempolicy.
-
--- 
-~Gregory
-
+> ---
+>  arch/arm64/boot/dts/freescale/s32n79.dtsi | 97 +++++++++++++++++++++++++=
+++++++
+>  1 file changed, 97 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/freescale/s32n79.dtsi b/arch/arm64/boot/=
+dts/freescale/s32n79.dtsi
+> index 65cf65e82832..7d36c19d1f0e 100644
+> --- a/arch/arm64/boot/dts/freescale/s32n79.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/s32n79.dtsi
+> @@ -12,6 +12,103 @@ / {
+>         #address-cells =3D <2>;
+>         #size-cells =3D <2>;
+>
+> +       bus@40a00000 {
+> +               compatible =3D "simple-bus";
+> +               ranges =3D <0x40a00000 0x0 0x40a00000 0x2000000>;
+> +               #address-cells =3D <1>;
+> +               #size-cells =3D <1>;
+> +
+> +               mru_msi: msi-controller@40a40000 {
+> +                       compatible =3D "nxp,s32n79-mru-msi";
+> +                       ranges =3D <0x0 0x40a40000 0x1100000>;
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <1>;
+> +                       msi-controller;
+> +                       #msi-cells =3D <0>;
+> +                       status =3D "disabled";
+> +
+> +                       /* APS0 mru1 */
+> +                       mailbox@0 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x0 0x40000>;
+> +                               interrupts =3D <GIC_SPI 705 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS0 mru2 */
+> +                       mailbox@40000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x40000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 706 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS0 mru3 */
+> +                       mailbox@80000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x80000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 707 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS0 mru4 */
+> +                       mailbox@c0000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0xc0000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 708 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru1 */
+> +                       mailbox@1000000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x1000000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 735 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru2 */
+> +                       mailbox@1040000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x1040000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 736 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru3 */
+> +                       mailbox@1080000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x1080000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 737 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru4 */
+> +                       mailbox@10c0000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x10c0000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 738 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +               };
+> +       };
+> +
+>         cis-bus {
+>                 compatible =3D "simple-bus";
+>                 ranges =3D <0x4f200000 0x0 0x4f200000 0xc00000>;
+>
+> --
+> 2.43.0
+>
+>
