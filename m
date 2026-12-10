@@ -1,82 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932074;
-	b=TlLF2vRJEYPPi2sakxhXihXwOqhH8aEDlnEsUi8WBM63nFPtumFlKcpOkr7aVewezM8R
-	 6uAyPvfeZx2aMrbTaxBFXhAzC4T3uhMX/qvc2VTdIbZYRrPX/h9VS3/6ftg+S01G9wET4
-	 mMogwll09lrui8eU6TVbbL+MdoqX46eGo7TRG3UoeOD+GLhnTf4yMxzGIniV06sj2RkCi
-	 xrtGfuGoJU4/lyRQGVr+jgB7aR6s12/p9N92PRYhNZ9BsXhj7FBR0U6/eF0BXV1awaYJn
-	 H/H78cuTPbSOHTu2RFxl5rcQ90NSeHdTKvpKPT2LvZGbTu3ZfbafAfNpvsWDxWBdW6g==
+	t=1796932093;
+	b=XOM7lp5tpasU8UyotBrwvl9wVwL5LXNtSxh44dJGbL4OpdkVmqGqvyt4uRiWeCONnEY9
+	 Avt2AtxU+WeSG1JxdesXeD7Jh1zHRlo6lcbmVsGW7BtfUcxwAvDdGMqYsJRSWo0smaoHJ
+	 cY/pcyiGSmouHr45F24+4L04dZstpw0FFPZxOH1UnD1dXUssESCdtFKz+LBWVTdHMWdpR
+	 g5Y79Owh24Yq5ZgFi0CwOSWGu+JJUfePUV5I+0qkMNTcclnGaCfBQWcPNksF5tri9mUZW
+	 wl9/i2r8r4GCsOd8rNYicpzMm5ZTBLrs/2OJEsIp6JZRZevDPB+iqLmpqsieDaBIDHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932074;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GNygTkXHpTgCxhD9fAYPPiXPTyO2ac3VCODuVdDbjsc=;
-	b=4ulwSODjOS+Sx53128mYx2KkXCBopSV+zPxCmu0VbuaDQLQfQ7HGp3ZhBXUsSyGhZ7+m
-	 ku5IYLTq65WX0t0C5e+MpM0uS9ytzMXbXvqp/E6+bV/7g9VJkgKb3gJfDByFP/s9emzQ7
-	 +Rgdyeil91R0wtyCQrzrVlyW46+uvR+moTc2epUJ5d3TT5PxeaZy9TuTSrzyiiJONTriL
-	 tcISj7MZsDb5XB0N1UN3c5UI5Lw3O/8updUQDsAkGdi4XfSB49m54/5v33niFAD4NlH/t
-	 cRhoaPx26kr2Wl73/W1brUuBdVH2nTe5IfVs7AAUmH9OA40RdwDpOHOv/3ecGY8B6KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932093;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=/1UH7EslroMZYHdO9Nix//qY8qAPSi/6zmPVUf6g+k0=;
+	b=GupcCQKit5WgsumJCFhOC3dgQsDwEduhC7RzFpAST/54q2bloY/MvjIqYb9HG/imusVE
+	 h1WvYWZ/onUhkRj5yf2f6INFeAdlPxNcAzcUXMhMqLDtr118Q2nqZWFMi9R0uMydbLGGh
+	 iDJNDKyBXk2CEjuLN9xmn5zxxpNnSANO8uNeagE4z5N8iUAIXcIM6qBmVBbJeQgaszwCM
+	 bcmiH+/QOWbCs2ajpa5pl4wttrGTfnGWiWBs6ix/W3Ht9XBE8ycuzgxdmv0sUXcRP2wSF
+	 k3e3MyhIqQ5Lj1lRbtYMx8f6bp7xZ2tAMKx5GFBzmDsuB/Hd7iGJx/lX2d5GwTzVZLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZB0PQia;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/jK7wwc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2AC9606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3A9606A31A;
+	Thu, 10 Dec 2026 19:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZB0PQia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1AB1F00936;
-	Thu, 10 Dec 2026 19:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/jK7wwc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFEC61F00936;
+	Thu, 10 Dec 2026 19:48:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932073;
-	bh=GNygTkXHpTgCxhD9fAYPPiXPTyO2ac3VCODuVdDbjsc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XZB0PQia3+YO5dFb43aS93WOh7N+zn73NnYiF7IygweJ+CCI06Vzv0AVIVVRrjmvi
-	 RRgInw1ng6dMET6LxSxY4qnYqOj0M5zX6MGwsDePTknlxHfa6cGdLhoJJoa86r3y5F
-	 ZBe5TbkJQvpB3s/ufit0+FQIdfL2qypFV9DhBqdeDiksCLqevrbAhFBcIEZQQL8Jaf
-	 /JRIxr4zQbAjzH9lr0CqmuExfbHZIX2nftflEZl21Q26vDXHCYwtS+Fp9MgRSWT16N
-	 lII07EmJvcJIHO72CQJy2dVxCSpmoJ39wh3Ai4Qh97hW9ZSotNDZSPeFiE2HVVplxZ
-	 KvrlQ8Kbcc46A==
-Date: Thu, 10 Dec 2026 19:47:33 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Roman Gushchin <roman@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin <linmiaohe@huawei.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Alexander Graf <graf@amazon.com>, David Hildenbrand <david@kernel.org>, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, David Rientjes <rientjes@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-Message-ID: <axr9LN5GvcCUEzPq@gremlin>
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
- <axHNXbFRzigP0e5I@linux.dev>
- <axcDUOjhaLGK3-0c@gremlin>
- <7ia4cxrcizu4.fsf@castle.c.googlers.com>
- <axrj5JJbBDtYRdjU@tiehlicka>
- <axrlo3Bt1EnMX7gN@gremlin>
- <7ia4wlph6iu8.fsf@castle.c.googlers.com>
+	s=k20260515; t=1796932092;
+	bh=/1UH7EslroMZYHdO9Nix//qY8qAPSi/6zmPVUf6g+k0=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=O/jK7wwcxyHeNrfF8rcvOrDpyQjko/sL+BETvEgbxKeQOekmf+lnJaiIB58BNUy5s
+	 Llpb/p0CkwkJ8Z43FGgVk/tjBO6NTktiguEOKhueg/kq3G0wfds4KJVd7i4mnISeaX
+	 rgatnst+HPMxFdUrnUy1wRyN54bHyhdzttsO/kmWkFOQ2pA/1VwDPqT9Z72PP4tQKC
+	 Zo/Eh6KHhyE+AP4cHmxeieihBAGPzVIGebkH3JpkTToaDfzmxa7vYvZkxenxfGX2Qq
+	 O7rd+yvFz98R9aWZpZtuLWbSeEojloNHNMUX1nZmLw8XitTrGgW5yB/o/OXcMOxGcB
+	 /RL2JYqRuTxYQ==
+Content-Type: multipart/mixed; boundary="===============6769736720014774599=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,66 +49,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7ia4wlph6iu8.fsf@castle.c.googlers.com>
+Message-Id: <d704a32aabdbfd8a9c9a6fbc301be0ea9310d421020dfa56e02ddecf36fad354@mail.kernel.org>
+In-Reply-To: <20261210185254.555018-3-stjepan.poljak@gmail.com>
+References: <20261210185254.555018-3-stjepan.poljak@gmail.com>
+Subject: Re: [RFC PATCH 2/2] vsock: Add an experimental BPF loader for the host
+From: bot+bpf-ci@kernel.org
+To: stjepan.poljak@gmail.com,sgarzare@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org
+Cc: eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,bobbyeshleman@meta.com,stefanha@redhat.com,mst@redhat.com,joelagnelf@nvidia.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org,bpf@vger.kernel.org,netdev@vger.kernel.org,virtualization@lists.linux.dev,kvm@vger.kernel.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu, 10 Dec 2026 19:48:09 +0000 (UTC)
 
-On Thu, Dec 10, 2026 at 07:23:11PM +0000, Roman Gushchin wrote:
-> I feel a bit uncomfortable to comment here, but 2c from me:
-> 1) I agree in theory with the statement above; but the way it was
-> handled wasn't great. You very publicly kicking out a lot of very respectable
-> developers who literally authored corresponding subsystems (I don't mean
-> myself). Without any prior private communication, without touching
-> CREDITS. And it's based on expectations, which were never explicitly
-> stated or communicated before. This *feels* disrespectful no matter if
-> it's "just bookkeeping".
+--===============6769736720014774599==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-In collaboration with David, we were trying to establish a baseline which
-amounted to 'has any bandwidth whatsoever to do the work', as fairly as
-possible.
+> vsock: Add an experimental BPF loader for the host
 
-Prior private discussion would defeat this - inevitably people would argue
-the case in one direction or another and then any sensible baseline would
-likely be overridden.
+TL;DR:
+- New vsock_bpf.h uapi header has no MAINTAINERS F: entry, so changes won't
+  reach vsock maintainers
+- Initcall comment cites a stale x86 JIT reason; init_trampolines() is the
+  real dependency (code works)
 
-Doing something like this unfortunately risks causing upset no matter how
-it is done, but not doing it means the M and R roles lose meaning.
+> diff --git a/include/uapi/linux/vsock_bpf.h b/include/uapi/linux/vsock_bpf.h
+> new file mode 100644
+> index 000000000000..f0dd87ef824b
+> --- /dev/null
+> +++ b/include/uapi/linux/vsock_bpf.h
+> @@ -0,0 +1,78 @@
+> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+> +#ifndef _UAPI_LINUX_VSOCK_BPF_H
+> +#define _UAPI_LINUX_VSOCK_BPF_H
 
-So the intent was to serve the community, by establishing that in mm,
-maintainers and reviewers are responsive, and that the entries in
-MAINTAINERS reflect current bandwidth.
+The "VM SOCKETS (AF_VSOCK)" entry in MAINTAINERS lists each vsock uapi
+header by name (include/uapi/linux/vm_sockets.h, vm_sockets_diag.h,
+vsockmon.h), and only net/vmw_vsock/ by directory.
 
-It was a conundrum basically, and this was the chosen resolution.
+The new include/uapi/linux/vsock_bpf.h matches no F: pattern, so
+get_maintainer.pl will not route later changes to this ABI to the vsock
+maintainers or lists.
 
-It was not intended to be disrespectful. It was an attempt to solve a
-difficult problem in mm governance, at a time of peak review load.
+Should an F: line be added for it?
 
-The CREDITS thing was intended to follow discussions as to the series. I
-will look to doing that in the follow-up.
+[ ... ]
 
->
-> 2) Entries in the text file are free, so are cc in emails. I guess there
-> are no doubts that we need more people reviewing patches, not less. So
-> setting certain expectations upfront makes sense - it creates a pressure
-> to people to review more. Kicking out people retroactively has an
-> opposite effect.
+> diff --git a/net/vmw_vsock/bpf_loader.c b/net/vmw_vsock/bpf_loader.c
+> new file mode 100644
 
-I think it was already fairly clear that M: and R: entries imply at least
-minimal contribution, so I'm not sure stating that up front would have
-changed much.
+[ ... ]
 
-And if you never remove entries, then the roles essentially don't mean
-anything.
+> +/*
+> + * After the late initcalls: fentry and fexit programs attach through a
+> + * BPF trampoline, and the x86 JIT sizes trampolines in a page it
+> + * allocates in a late initcall.
+> + */
+> +static int __init vsock_bpf_init(void)
 
->
-> 3) I really appreciate support from Shakeel, Harry and Michal. But as I
-> said previously, if David and you feel strongly about this new policy,
-> I'm totally fine with this personally - I'll have less work to do.
+This comment gives a reason that does not hold in this tree.
+arch_bpf_trampoline_size() in arch/x86/net/bpf_jit_comp.c allocates nothing
+("No image: emit_code() counts."), and arch/x86/net/ has no initcall.
 
-As I said in reply to Yosry, I think front-loading the past 6 months was
-an error here. For v2 I'll assess at the same level over the course of a
-full year with no front-loading, and on that basis you meet the bar, so
-this patch will be dropped, in any case.
+Commit 71531b583c94 ("bpf, x86: Count the size of a trampoline, do not emit
+it") removed the scratch page that commit 29fcf9ce4bbd had added.
 
---
-Cheers, Lorenzo
+The late-initcall dependency that fentry/fexit actually have is
+init_trampolines() in kernel/bpf/trampoline.c:
+
+    late_initcall(init_trampolines);
+
+It initialises trampoline_key_table, trampoline_ip_table and the
+trampoline_locks mutexes.  late_initcall_sync still runs after it, so the
+code works, but the comment names an x86-only cause.
+
+Could the comment name init_trampolines() instead?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48625462219
+--===============6769736720014774599==--
