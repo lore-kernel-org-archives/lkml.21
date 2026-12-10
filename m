@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868824;
-	b=iHrix0gA4suKd4vb9GurKvveqaW6hZTsWg5VHsr+L0Her+pqyu04ZxCVe5GKU7F+8qGC
-	 7uiIyqgM68iij+W8RvMV5oRT9YH+SQG9soZyJpplVc/9a+MFl5CgrynmZA8jVpzyOE528
-	 XFGB1sztqbXPskF8rw2Wk2Bn+37AxA9o9BCRUcrni4cmmr0OHzH335SmAerT4DQ5Ea5jp
-	 Y4Gl90DMobaN6jaIj41a5jmd6XM+0n7OPLyh+8leev/kB7XUBZt2HAv9JZCUQwE3cnA4+
-	 qiRca+6l/CGN9wgkPWtq4z5ULLUFc4gyxnSCJI7adUGyXQ6wr6El9F+aIqViQyxoK0Q==
+	t=1796868827;
+	b=IrqCEDgEblH5XTenLVNdd2yqMRISUBZR51tJErY0l6mqnEu+4LgHbrABVHbaCL5K+w5m
+	 RveajJ2xiuCeECj/xLIsT0Ah8jXfxySF6Lv1wGx6gPJ2xt1RwZW8EY2YBTHtz0ieHxbUy
+	 +REbzNkqn/7RU9g0GXVMYJbJ/IbsciASGAqokfrXbXYfBinKHgYsm93xzV+892VKLrzJV
+	 s6xlm+cdD0nfWM1ACqcDr48PRXmPxUvmGekuJMzhmLLogRIRTvtVVgkakNuoV3WwAAnJq
+	 uOc3djdD2Tm+xT/vh3zl/BsRW/Zt9Px5cgX4jlIZ8vJ0DsC5G6JOspuqxb8cj/THg6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868827;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=L4hT3aujNnZ+yYfDAUQ7niRzoIoj0f/L+HIBUnBQP2Q=;
-	b=mxApQsJrDY2rFeqHBtAvLNS2Ksa9oSyqBWcL4LZK8HqGIuwnElR7v6NL1Wvx+GbH2KFi
-	 zkhYcY1Bbk8bEuQcvororqgFsHjyG1bfs7Q2UYSpfBcdYTw3WPbnluHV/KqSkj3QXkg7E
-	 o+E1y33r/V2s9abaYunoFqu9AkvypBsz7hV7Nl9zYppdUsomhl+uVXHmnkEf7WeYk7Z8/
-	 thFJ6hG9b2yk8PudewE0IOdkbEtcXrXnes7FAa+ajfMty7lTIn71174qEtn0QDSwXSbAR
-	 IPcPOdwISBXubdOPoaUvO1SlXTJc3ht/RaidFjx2cnD/DuwNwKChjUfimRbmDXucdBw==
+	bh=KEjO3Zbl+dvMExYdIajdDAJIIFKmehjF5oVAgJsl0pA=;
+	b=2QNOx6Q4mFKeAtnqsaxReDoSLaLI+PsGka4Ghx40iq9EZB4sWgWNVCprMQjNq4Dw7NUa
+	 ubBxxiqqe8tWmQQD15xbCfb8TlJ44rXfp5nRBssz5lxA2EvvrKBMfzNl77usqshqXcoQr
+	 cOxY1JjM7miT/uTGMbe40qSFxOYuMYGzoRoCCGBPRdg33eKSPFOrI4TUgg0L9vSxSDgqK
+	 qf/3ndytmS0/h1e/5ERKQ2r7bvxy987prpMskL7APZ7gvk3Cfnrq7O9C8G+2CExoZhOhU
+	 PNHiZK/KTWK/Qw9+59WYVggqlVj5rBw6FRhu4O5V5z8U9je6Mt3euXF36MZCnED8lAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fetq+GuA;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="ilhw/KWE";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD180606A31A;
-	Thu, 10 Dec 2026 02:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD180606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AFD4606A32E;
+	Thu, 10 Dec 2026 02:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AFD4606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fetq+GuA
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ilhw/KWE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=L4
-	hT3aujNnZ+yYfDAUQ7niRzoIoj0f/L+HIBUnBQP2Q=; b=Fetq+GuA4tZT5PcHGR
-	DzaN0Rh3ksB41dLRqvccs3KGqmQDnJaNxAbMUM8C7MMOVq3sDblKo+SIWE95bxCJ
-	AUl4a3D+xlcHF/R52cYIE4a1Y0PBX2BJivGeMTbR2ais0vrxiwQ68FwbURRNSI0r
-	RAvPzDoMHAJUMG9H49k7MtCC0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KE
+	jO3Zbl+dvMExYdIajdDAJIIFKmehjF5oVAgJsl0pA=; b=ilhw/KWEFeXqzQ7jk2
+	FoyVZzdy9fDwVZqCVq3pxJ4gV84ZDlamzrw4rm0B+dOhVBBhl5kQ3Aco+xyBdh32
+	q3D1eCcQ82xOaGNfkwCWtmDLT98R5xeJdZyGpyWDPUclfqZxyMFULSpGmTt0eRF7
+	TGsymfml+moqWTVtMqgbIhYe8=
 Received: from Precision-7960.. (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgC3p3uxChprEDsvJw--.41190S3;
-	Thu, 10 Dec 2026 10:13:07 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgC3p3uxChprEDsvJw--.41190S4;
+	Thu, 10 Dec 2026 10:13:08 +0800 (CST)
 From: Hans Zhang <18255117159@163.com>
 To: lpieralisi@kernel.org,
 	kwilczynski@kernel.org,
@@ -58,9 +58,9 @@ Cc: neil.armstrong@linaro.org,
 	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hans Zhang <18255117159@163.com>
-Subject: [PATCH 1/2] PCI: meson: Remove dangerous MPS configuration
-Date: Thu, 10 Dec 2026 10:12:59 +0800
-Message-ID: <20261210021300.1804221-2-18255117159@163.com>
+Subject: [PATCH 2/2] PCI: meson: Rename meson_size_to_payload() to meson_size_to_mrrs()
+Date: Thu, 10 Dec 2026 10:13:00 +0800
+Message-ID: <20261210021300.1804221-3-18255117159@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210021300.1804221-1-18255117159@163.com>
 References: <20261210021300.1804221-1-18255117159@163.com>
@@ -74,85 +74,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgC3p3uxChprEDsvJw--.41190S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxur45Gr1UWw1rGFWxWF15Jwb_yoW5Xr47pF
-	y3XFs5tF4fJF45Gr4qka1rua13Jas3Cw17JFZIg3yfuFnIk3yUXa42kFWrGryxXrW8Xa4F
-	grn8Jw4UZ3WYqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRBWl9UUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xMQs2saCrNolAAA3v
+X-CM-TRANSID:PCgvCgC3p3uxChprEDsvJw--.41190S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar45ZrWDGFW5ur18AFWxtFb_yoW8CrWkpF
+	W5WFs5CF4rAr4Fgw4qka1rCayaq3Z7Ary7J3sxuw1S9F9FkFnrJFyfKFW09ayxWFsrW3WS
+	yFn8try8XFs5AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pROdbbUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BQRtGsaCrRuTAAA3w
 
-meson_pcie_host_init() previously set the Root Port Max_Payload_Size
-to 256, which was an optimization as long as downstream devices had
-Max_Payload_Size Supported of at least 256.
+meson_size_to_payload() is now only used to configure the Max Read
+Request Size, so rename it to meson_size_to_mrrs() and update its
+comment and warning message to match.
 
-But if a downstream device with MPSS=128 issued a MemRd larger than
-128, it could receive a completion larger than it could handle,
-resulting in a Malformed TLP error.
+No functional change intended.
 
-The PCI core now increases the Root Port MPS as long as it remains
-less than or equal to the MPSS of all downstream devices, so the
-dangerous meson optimization is no longer necessary.
-
-Remove meson_set_max_payload() and related code.
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
 Signed-off-by: Hans Zhang <18255117159@163.com>
 Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
 ---
- drivers/pci/controller/dwc/pci-meson.c | 19 -------------------
- 1 file changed, 19 deletions(-)
+ drivers/pci/controller/dwc/pci-meson.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fbc3485e070e..2cdbc56fb21e 100644
+index 2cdbc56fb21e..77df0cef5e8c 100644
 --- a/drivers/pci/controller/dwc/pci-meson.c
 +++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -21,7 +21,6 @@
- 
- #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
- 
--#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
- #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
- 
- /* PCIe specific config registers */
-@@ -37,7 +36,6 @@
- #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
- 
- #define PORT_CLK_RATE			100000000UL
--#define MAX_PAYLOAD_SIZE		256
- #define MAX_READ_REQ_SIZE		256
- #define PCIE_RESET_DELAY		500
- #define PCIE_SHARED_RESET		1
-@@ -273,22 +271,6 @@ static int meson_size_to_payload(struct meson_pcie *mp, int size)
- 	return fls(size) - 8;
+@@ -254,17 +254,17 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
+ 	meson_cfg_writel(mp, val, PCIE_CFG0);
  }
  
--static void meson_set_max_payload(struct meson_pcie *mp, int size)
--{
--	struct dw_pcie *pci = &mp->pci;
--	u32 val;
--	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
--	int max_payload_size = meson_size_to_payload(mp, size);
--
--	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
--	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
--	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
--
--	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
--	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
--	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
--}
--
- static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+-static int meson_size_to_payload(struct meson_pcie *mp, int size)
++static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
  {
+ 	struct device *dev = mp->pci.dev;
+ 
+ 	/*
+-	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
++	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
+ 	 * So if input size is not 2^order alignment or less than 2^7 or bigger
+ 	 * than 2^12, just set to default size 2^(1+7).
+ 	 */
+ 	if (!is_power_of_2(size) || size < 128 || size > 4096) {
+-		dev_warn(dev, "payload size %d, set to default 256\n", size);
++		dev_warn(dev, "MRRS %d, set to default 256\n", size);
+ 		return 1;
+ 	}
+ 
+@@ -276,7 +276,7 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
  	struct dw_pcie *pci = &mp->pci;
-@@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+ 	u32 val;
+ 	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+-	int max_rd_req_size = meson_size_to_payload(mp, size);
++	int max_rd_req_size = meson_size_to_mrrs(mp, size);
  
- 	pp->bridge->ops = &meson_pci_ops;
- 
--	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
- 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
- 
- 	return 0;
+ 	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+ 	val &= ~PCI_EXP_DEVCTL_READRQ;
 -- 
 2.43.0
 
