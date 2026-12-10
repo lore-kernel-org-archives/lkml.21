@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893816;
-	b=tWxAOTtrzVAGtomc0jo3036uBgzJTQr5Wb3Z4I4x1vFkk8MKGdq1KAVec5WUIhyUqGgC
-	 fFbWuWxpVCYrPFn1lpcOImqBLzdHYfkXP/Fsx1uuVkVbgook0ZC+l4NtHKdNl1AP1K9HE
-	 xA7j+8VytMPhWoqoPZDGtGgyA/yat8XyCZIcOEAPXdG9ub/lNXXQzdguqraaucb7g+OOa
-	 okG6t6dABfrpahz8NDLMEu5xA1W9t9bJoJbtmY19hpRTW245kmZzSxnrlcbvuU0+tHoQY
-	 pHWgr92dg/Ej50m9biGqzYwWJ2hPcsCUc8GERFi+5tuo6NVetH1fcvP9YRbudA4BToA==
+	t=1796893907;
+	b=XcoefTLfjJlgMxX3EnDSZh2IJllNn1ELV7zUo5PKmy4yqx6+oXcizIDspdzYYmukDVA1
+	 kBk+BlT1aMGRKm6pKu/21+RxbycxLwBphHNyBC1NF0cHLM1uWAODSeW/bvUGt6R0wPMOJ
+	 4kEaGD66GIWp+6WEXg3P/Se2M3BCZbNifVzo0FwvPX8liw6qhJWvrzioen5x36oYC1nn5
+	 Lfqj9Gutn/J0qSUNtrtwkY9Cex0dFOlaULkZowc4y1GBE0Ba5+2k0LOPEciOUwwZ1p374
+	 R16fA7BTsWYrAgKcnLgZpRdQKZfhzXUj9pO1/kDftNt4hnr6LmB7xiInlw4j3hoIH1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893816;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
-	b=vsf/LRHIKOyQztDBK2/JoES+XmbWtDrY5beGYKd6CEuvrTYNpU2mbOEsUO+jtBD5BBIj
-	 ugCgoLSY37zm3bF6pt47BkarNQH3qW0uyahDmG1gCceZNEZzGTtvZ5PG/iE+Q40281WtM
-	 QTQMY7COWDcq87LKt3AtrVredHe6L3wTfdLS5W4yPjAK5SY6Gw/LEXXTDkuWDLtyuZxF8
-	 h3czCmaWHH0KTxg2agxD0a2Na8VIOIPH8Sd+Km7S2QZ3Ws3NRS/rmmwbFpzyL0IjYlx4T
-	 BGTLG1N73ZzESG7mzvLWF1fM6VAiYGDbENuPiJPCh1+MVHTK7KfqD5FoanDJp1EspPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893907;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pmcj5daXFL03Ixhg6FfuLMSp5I1uXL0Y2mPNS0mTnZw=;
+	b=khuH14JZegjtqkKqGxkRtt+3C+rp47JUh9ayOQ0Pi0Ud7lOZteVPBlCyAEF5KX7Ouq1S
+	 MtDwwR13mLVxBxK1ZQJFeNDFtcgzOtbqYLaglzEct0TsH/s4HW6huJlzu3LGda56mym0Q
+	 zVCiF2xAXyudyUHIdnm2jwEW4duc+PbJc+obHH09ebB/NrJtBX9s0abXPGEgh+dzXMYV3
+	 94/kPib3roOjYnzszwPPS/FtyPFo9SGdvq6QGDDERgX536zEE9B7GhO/yA5+d9gAUiUb2
+	 cT16rd2MFPFDz0fjgspiyXKOBXPju4jwnM1sacU/x7E6j0QGW1SrL2dOCGppKJ1e03Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0099606A329;
-	Thu, 10 Dec 2026 09:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0099606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jlRk33XVGzKpB2;
-	Thu, 10 Dec 2026 10:10:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796893804;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
-	b=bYFgRkx4sKwaCEB4mSRUTlvXwcUUOuFHA6jzNziE2p5omj/VfteQD7JzL5hNssRIWQ4De6
-	ZsMxkPeniNoebTb3F5GFab/sl1LB4F1SeRk6mysE/K/9Q8chfUlSEKeSVAZbUuus2wSFOT
-	2IcbmmrSo01uPbn1tZQ3ZWk3nNccxXsRmi+edJqQcpxK/20rlexofOZB/4w2wW8/lIrOqa
-	eS2tYHch/HqPapkKqzoPeoMAswyNrLuw40QhMZTVR+3CpzrrAjE+WXYqRoPVeFIn00OAK8
-	uoaNRlMvMbZ1pkMvLIxudZW8Y0gdf09bW3Ohu7f3RuJhU3nUExcxZDoPEpK8cQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F40606A31A;
+	Thu, 10 Dec 2026 09:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F40606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: b5f40fa8f47911f19a56ed5b684f684d-20261210
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:6d717f5d-f0e6-4754-89b7-6d7495b01ced,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:20
+X-CID-META: VersionHash:7db8b62,CLOUDID:e3780f799372b525e8088d62a870123e,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|850|865|898,TC:nil,Content:0|15|50|99
+	|100|102|151,EDM:5,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,CO
+	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b5f40fa8f47911f19a56ed5b684f684d-20261210
+X-User: wangyibo@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <wangyibo@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 564762785; Thu, 10 Dec 2026 17:11:40 +0800
+From: Wang Yibo <wangyibo@kylinos.cn>
+To: Bart Van Assche <bvanassche@acm.org>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ming Lei <ming.lei@redhat.com>,
+	David Gow <david@davidgow.net>,
+	Keith Teeple <keithrteeple@gmail.com>,
+	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] lib/sbitmap: test that free() clears alloc_hint and ws
+Date: Thu, 10 Dec 2026 17:11:37 +0800
+Message-Id: <20261210091137.242559-1-wangyibo@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210090523.241907-1-wangyibo@kylinos.cn>
+References: <20261210090523.241907-1-wangyibo@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,107 +75,24 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 17:09:36 +0800
-Message-Id: <DNGXOL48GUTL.120GOBLLD2STI@mailbox.org>
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Jiayu Du" <duge1256@gmail.com>, <daniel.lezcano@kernel.org>,
- <rafael@kernel.org>
-Cc: <rui.zhang@intel.com>, <lukasz.luba@arm.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <dlan@kernel.org>,
- <troy.mitchell@linux.spacemit.com>, <pjw@kernel.org>, <palmer@dabbelt.com>,
- <aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <p.zabel@pengutronix.de>,
- <me@ziyao.cc>, <linux.amoon@gmail.com>, <shuwei.wu@mailbox.org>,
- <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <ipedrosa@redhat.com>,
- <aurelien@aurel32.net>, <srini@kernel.org>
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-X-Mailer: aerc 0.21.0
-References: <20261204142313.137015-1-duge1256@gmail.com>
-In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
-X-MBO-RS-ID: 8810c2b880dae3aa584
-X-MBO-RS-META: brs7os6ac4ekdzo8tb4dh6g15ectsqkx
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Jiayu,
+Hi Bart,
 
-On Fri Dec 4, 2026 at 10:23 PM CST, Jiayu Du wrote:
-> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
-> It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
-> clusters through the thermal and hwmon interfaces. It does not add
-> thermal trips, cooling maps or interrupt-driven updates.
->
-> This series depends on the K3 eFuse v4 series [1], which provides the
-> NVMEM driver and the primary and backup voltage reference calibration
-> cells.
->
-> Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
-> reported temperatures through both the thermal and hwmon interfaces.
-> The test kernel also included the separate SoC information patches,
-> which are not required by this series.
->
-> TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
-> the downstream driver [2] sets both bits, reads back CFG, clears both
-> bits and reads it back again. This RFC leaves those bits unchanged.
-> I have asked SpacemiT what these bits control, whether this sequence is
-> required, and whether there are any timing or readback requirements.
-> I am waiting for their reply.
->
-> Feedback on the initialization sequence and testing on other K3 boards,
-> including the Pico-ITX, would be welcome.
->
-> [1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.c=
-om/
-> [2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/=
-thermal/k3-thermal.c#L242-L251
->
-> Jiayu Du (3):
->   dt-bindings: thermal: Add SpacemiT K3 temperature sensor
->   thermal/drivers/spacemit/k3: Add temperature sensor support
->   riscv: dts: spacemit: Describe K3 temperature monitoring
->
->  .../bindings/thermal/spacemit,k3-tsensor.yaml |  82 +++++++
->  MAINTAINERS                                   |   6 +
->  arch/riscv/boot/dts/spacemit/k3.dtsi          |  51 ++++
->  drivers/thermal/spacemit/Kconfig              |  11 +
->  drivers/thermal/spacemit/Makefile             |   1 +
->  drivers/thermal/spacemit/k3_tsensor.c         | 224 ++++++++++++++++++
->  6 files changed, 375 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3=
--tsensor.yaml
->  create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
->
->
-> base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
-> prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
-> prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
-> prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
+Thank you very much for taking the time to review this patch in such
+detail. All of your comments were correct, and I have addressed every
+one of them in v4, which I am posting as a follow-up to this thread.
 
-Tested on SpacemiT K3 Pico-ITX board running mainline kernel 7.4.0-rc6.
-All seven thermal zones reported temperatures between 22.5 and 26.4 =C2=B0C=
-.
+In particular, thanks for pointing out that the SCSI error-cleanup path
+frees only once and relies on sbitmap_init_node() clearing alloc_hint on
+its failure path, and for catching the bare commit hash in the commit
+message. I have also added the sb.map, sbq.sb.alloc_hint and sbq.sb.map
+checks you suggested, switched sbq.ws to KUNIT_EXPECT_NOT_NULL(), and
+included the zero-depth poisoning test.
 
-~ # grep -H . /sys/class/thermal/thermal_zone*/type
-/sys/class/thermal/thermal_zone0/type:soc-thermal
-/sys/class/thermal/thermal_zone1/type:vpu-thermal
-/sys/class/thermal/thermal_zone2/type:gpu-thermal
-/sys/class/thermal/thermal_zone3/type:cluster0-thermal
-/sys/class/thermal/thermal_zone4/type:cluster1-thermal
-/sys/class/thermal/thermal_zone5/type:cluster2-thermal
-/sys/class/thermal/thermal_zone6/type:cluster3-thermal
+I really appreciate the careful review. Please let me know if anything
+in v4 still needs adjustment.
 
-~ # grep -H . /sys/class/thermal/thermal_zone*/temp
-/sys/class/thermal/thermal_zone0/temp:24750
-/sys/class/thermal/thermal_zone1/temp:22500
-/sys/class/thermal/thermal_zone2/temp:25750
-/sys/class/thermal/thermal_zone3/temp:26375
-/sys/class/thermal/thermal_zone4/temp:23125
-/sys/class/thermal/thermal_zone5/temp:24750
-/sys/class/thermal/thermal_zone6/temp:23375
-
-Thanks!
-
-Tested-by: Shuwei Wu <shuwei.wu@mailbox.org>
+Best regards,
+Wang Yibo
