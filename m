@@ -1,87 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.196.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940204;
-	b=PuTGmSeKS/fP/QFBGzOBnt2/sy7wEAq54XHod9FPvUI37eJGAt528TNCM4G8rnHixYNS
-	 Bf9b+xuB3v+s+1q8aJ/cJDcUsclSq6M0kCf5m2zlzL+b106ex4M37o14nrhfjcIHLf2CQ
-	 O94aksXoMnVwLbX/yr4kMnWGWGzDpi77qven0FgDCN1x2ANwRaM6H8zpBY+YljjacvCB9
-	 cJpiOXthjT1MwpnFa3C+y9iiQefyPNlV/HzJVblQnuFc9/DkBfpmckNrXnX6F7j+2iwUO
-	 8RxWvSHQMcZNtcNfFWDzrB9L111RzqrBB1mIFb8pcJOXCJCt2LigFz+9MfQcAyey2KQ==
+	t=1796940337;
+	b=h9NxX25O5ypNYLDqyCuVUpEO8vlTf3BuhVDNPts5D0zfHDuYT0HLU3jmkWt9o/cabdhv
+	 f5rer7hgxq8Xp/PzgYHolxzmhGtVkrBvNl6/kbmyGPEbubQJR1qvPkEbmxxmdgkK7qmev
+	 UxncUwTskD8scd97GbVMKnTlu66LamnXpUR+P13t/gdj7W58fNiD1VtOLCVtg22jPVtH4
+	 zgy/WlJKQ6pDQ/HsLEyMq4GZjTpBED9q4Q3wXhU7WZ+iLxOnSkqKqXbSbN51AcpmGDFyB
+	 +L4ArvsuFV0iUiwzwiI/0TNn3ikkxrmItWmPizKiwfHsTO6qLhnIXKNqPtJ3UFUqoNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=spFDBQPS64f6TH8sg1D+heOmmSPjaDqEd7fXZnE++mY=;
-	b=XP/9yAKAU0zJPTGK8JpCVOM6+muk47A5yQVbS7yJoGmJC+Xl1SUKDeAZSWME2dNdV61e
-	 5GlABS1kdUoYbt0Y+s+KAkw7z0YJKvkhxXUtBvEu3zAssOTbp9mr0QyjI7b2YiHVpkLGd
-	 EGPUFkRaFoshjaNVSb9xDHQYwfm7BN77ktkqG+PK2Sb3A6YWTj+4v3b3XlOo+3NPAnq36
-	 wAhQAeIPVpQ5eKgg2YShqybhmLc0dV5i8Vh35yYcHeRhD/BKXe5j8+wZDrarhXbFtqDJT
-	 1fEaIMIbIhTd8VPC092ZAWkgJVV9DvciD1JJsnlkEStv+S54Ajx7GOOyssjn4WAZRGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940337;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=o0OzPDvtYOdfAs4p0pqOyGpSf8ZJioItfg7ioAnt0Jw=;
+	b=jMVBzQCHH6x7q/MKs2yUUkvADlIqDAt872xHNdV1as8sbj20OE/LLxO+JoqhX3P0VCZ8
+	 o6BL4HkREINrA01vJLbFtudkwzfJ5dyl8GRuNlzODicmMRsRbIsOmoF073pLW1873Lal5
+	 9dmDkaZo/Im6M/DIazaq5ae9pYK0tbFu3AW7SQSSpEm1L6eHPmcUh7P2D6nJurQjfl2Ba
+	 lhXPYwr7dIdFBZYWv5ocrKNBd8UEUl3D94HVJpOdpjVtsvCm4eWFZLAFAnsV/3JrHzgpF
+	 kPh+Wzr/hSee+4j93PcAmnRD5wW0fKojDymj6Km0axV8dNnvXO0aMiVFnVRLV6cF/cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KpfRHxOK;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=corebit.ru;
+	spf=pass smtp.mailfrom=corebit.ru;
+	dkim=pass header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=T9YkbQ7y;
+	arc=none smtp.remote-ip=31.31.196.101
+Received: from server138.hosting.reg.ru (server138.hosting.reg.ru [31.31.196.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C8A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FD6606A31A;
+	Thu, 10 Dec 2026 22:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FD6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corebit.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corebit.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KpfRHxOK
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc28257948so1905215e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796940202; x=1797545002; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=spFDBQPS64f6TH8sg1D+heOmmSPjaDqEd7fXZnE++mY=;
-        b=KpfRHxOKHpX/SYoAv4f9nEX4CclN1ecfL28oGGseSSw2dUGC6zXvCJuZR4/Ov2Vun2
-         CMQj/ZslRA7KasjPEiJ2pk0DiUWITtUqAlYs7lCD5xsW2Mk6wOQKBidjOXPBFzwESFgX
-         H/eJuX4qui0s3AKg66Fkd2a/SXUTtZ2LW7dTgBmoWM8q/Jj3yFnLkBPf7TJ6u5H/eepI
-         TIdk94Tt7A2eczSTkk/C82bMbALGykwxKWQ2zMWXU4jXH3C2VafWa/l1z/AbwFvEvupt
-         YD2t8Nive4L8qwWERKSBUemqxXCeax7gBEPXTNCNuAr2oS32iTmPTEdozYEhG12ZFNFf
-         +Dbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796940202; x=1797545002;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=spFDBQPS64f6TH8sg1D+heOmmSPjaDqEd7fXZnE++mY=;
-        b=DA/+pZgAjZxpXVo3bk6UWiSXCrU6bTQCToN64R8/e0U9lg55KFsGMT3cRqOepv+DNU
-         f9bg2YIX1t93tLDuZ8ZSxzeGh0VxDbKfb7TCVqG9PRXVu0tmqVOrqTSbZaYHMsoHtnFB
-         r+AVzAdVlUtTZBFdwsankTQc68chlOWwZp4ubhNj/Y/mIO76aFSprsSMvA6TSMqlOFdg
-         kxsmnqr63W6tSyqiEb3kFoVTZDg9kUOUxk5Ir1xDdNyrXFxedirEH9avBNWksGWyvKjr
-         A7cceUkxwwLTBAXeHBCrqPrfwTh8tXZnYC9Ytz1faXp3Wr2KP0i6rlAtbcl7RAMCzapC
-         rtvw==
-X-Forwarded-Encrypted: i=1; AL+hErGrlr0Pd2xXnylvYG5XnerJl+C9M4SjK5ua3J/OhbIlviADCOAR97QHrTFp7+4BUgmogUvwqfVBdUO7I3c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ej79zae96z4W9Wgp60Yci1QVl9T9+FK6PmVVxqKGdrDhNJRTz
-	b3VxOR3vGZrpOWIAfVjX6tq/1RnypLQhWkNrwHuA2AWqpUivfMEpyJt9jXsV+c8YGSmPciCcBrO
-	mR4s444s=
-X-Gm-Gg: AZFdTZcdj1A2HPAdKeYpwZbq0Fq4kZhTpcr0+n7ZhiVgNYTCe6v0f5DQbbmkSx6bdVh
-	2CdKyyV/tCygs5qbPQWX/mKAGXB6mFZVXgURLXb1mzpOmI3zzJMjdqDiN44SD1IrQyfqSG/D1WQ
-	QZ5+9g9SU4FZsesbxObfjm0ERFFsR4C6mRXunH+KJcPdWEulJYfymUnvnZqTIZv8p7CLYqSedga
-	595L1a/omzNejRXL7P//ueJN9jHn5g7p6tCLCha9Tadb43NF279zSUhiMYWDQYnwbSAKb3HutOw
-	6UyCvttus1798z58ocpmOdgez0EjXs0McoLxRX9l5ztrSFgtfWGKdv7q5ov4UJe2V1YWcy/23/s
-	SEOQ+lyOlS9aEOLgJwuJ6cTJWkzYSi2xF32SKbyGp7/LzjyU+l6xAabZDtv9qVxyxuAiaOnHPcb
-	p8jZc/YYH3LJA/PXWY4RoV6nmwcYoMBG/FsCQ4GOz62jIKf8gUZEQNEqi1nrRQDELX9G7vC7daB
-	PRYMtHOyW7EqbbS6KqEkIcY4InSr3hIUWzCkk8N0+ESxRMvz3BAn2667re7Ftt6Z04LS1bd7uFs
-	kUSGEmU4mlhPNsnrbefpMWq3iDt0OHr7IASA7RxH
-X-Received: by 2002:a05:600d:112:b0:4bb:d24b:91da with SMTP id 5b1f17b1804b1-4bc27a40fb3mr7227565e9.33.1796940201823;
-        Thu, 10 Dec 2026 14:03:21 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm967876f8f.11.2026.12.10.14.03.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:03:21 -0800 (PST)
-Message-ID: <517c9739-832f-4fdd-95d6-b3255a5c33f5@linaro.org>
-Date: Thu, 10 Dec 2026 22:03:20 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=T9YkbQ7y
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=corebit.ru;
+	s=dkim; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
+	To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=o0OzPDvtYOdfAs4p0pqOyGpSf8ZJioItfg7ioAnt0Jw=; b=T9YkbQ7yw5EyCpwdgcMnD55rqj
+	9927uB2JvGGsfCsp+gv7A5rOpywayjB8xdVI5aCu6hXEXZaQrH6pEUEBb6z0WMxbonSQ7ibioVnOu
+	/to2eKfgNH6vZKoWgyhtEXUoeApHtvWoi6K5nMoKJW+Z4fWXdtC/X026RjKKejf5QHvU=;
+Received: from mail4.hosting.reg.ru ([31.31.194.19] helo=mail.hosting.reg.ru)
+	by server138.hosting.reg.ru with esmtp  
+	(envelope-from <aivanov@corebit.ru>)
+	id 1xbmGN-000000072wA-23xM;
+	Fri, 11 Dec 2026 01:05:20 +0300
+From: Anton Ivanov <aivanov@corebit.ru>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: lvc-project@linuxtesting.ru,
+	Ratnaker Gautam <ratnaker.gautam@kuleuven.be>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Steve French <sfrench@samba.org>,
+	Paulo Alcantara <pc@manguebit.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.1/6.6/6.12] smb: client: validate NT transaction response layout and offsets
+Date: Fri, 11 Dec 2026 01:04:38 +0300
+Message-ID: <20261210220440.102109-1-aivanov@corebit.ru>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,30 +75,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 01/14] media: qcom: camss: Add csid pad to port helper
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-1-c271022b4b0d@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261203-camss-hw-ts-v4-1-c271022b4b0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 16:53, Loic Poulain wrote:
-> From: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-> 
-> The function to convert a source pad number to its port
-> index, and use it in csid_get_sof_seq instead of the inline
-> subtraction.
-> 
-> Signed-off-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+From: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>
+
+commit 83d0d5e0ca22233c75daf139ec0063b9d2ff1ac7 upstream.
+
+validate_ntransact() assumes that the response uses the fixed 18-word NT
+transaction layout. A different WordCount makes get_bcc() locate the byte
+count at a different offset from pSMBr->ByteCount, allowing the subsequent
+bounds checks to use inconsistent response boundaries.
+
+The function also turns the 32-bit ParameterOffset and DataOffset fields
+into pointers before checking their bounds. On a 32-bit client, a large
+offset can wrap the pointer below end_of_smb and pass the one-sided pointer
+comparison. The caller then dereferences the parameter pointer or copies
+from the data pointer.
+
+Require the expected WordCount before reading the byte count. Check each
+offset and count against the received SMB length as integers before forming
+either pointer. Use subtraction after validating the offset so that the
+range checks cannot overflow.
+
+Reported-by: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>
+Fixes: 0a4b92c05ed0 ("[CIFS] Add worker function for Get ACL cifs style")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Anton Ivanov <aivanov@corebit.ru>
+---
+Backport fix for CVE-2026-99380
+ fs/smb/client/cifssmb.c | 32 +++++++++++++++++++-------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 3ab798341f0f0..4a06923b2efa4 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -3313,9 +3313,10 @@ static int
+ validate_ntransact(char *buf, char **ppparm, char **ppdata,
+ 		   __u32 *pparmlen, __u32 *pdatalen)
+ {
+-	char *end_of_smb;
+ 	__u32 data_count, data_offset, parm_count, parm_offset;
+ 	struct smb_com_ntransact_rsp *pSMBr;
++	size_t buflen;
++	char *end_buf;
+ 	u16 bcc;
+ 
+ 	*pdatalen = 0;
+@@ -3326,37 +3327,42 @@ validate_ntransact(char *buf, char **ppparm, char **ppdata,
+ 
+ 	pSMBr = (struct smb_com_ntransact_rsp *)buf;
+ 
++	if (pSMBr->hdr.WordCount != 18) {
++		cifs_dbg(FYI, "invalid NT transaction WordCount %u\n",
++			 pSMBr->hdr.WordCount);
++		return -EINVAL;
++	}
++
+ 	bcc = get_bcc(&pSMBr->hdr);
+-	end_of_smb = 2 /* sizeof byte count */ + bcc +
+-			(char *)&pSMBr->ByteCount;
++	end_buf = 2 /* sizeof byte count */ + bcc + (char *)&pSMBr->ByteCount;
++	buflen = end_buf - buf;
+ 
+ 	data_offset = le32_to_cpu(pSMBr->DataOffset);
+ 	data_count = le32_to_cpu(pSMBr->DataCount);
+ 	parm_offset = le32_to_cpu(pSMBr->ParameterOffset);
+ 	parm_count = le32_to_cpu(pSMBr->ParameterCount);
+ 
+-	*ppparm = (char *)&pSMBr->hdr.Protocol + parm_offset;
+-	*ppdata = (char *)&pSMBr->hdr.Protocol + data_offset;
+-
+ 	/* should we also check that parm and data areas do not overlap? */
+-	if (*ppparm > end_of_smb) {
++	if (parm_offset > buflen) {
+ 		cifs_dbg(FYI, "parms start after end of smb\n");
+ 		return -EINVAL;
+-	} else if (parm_count + *ppparm > end_of_smb) {
++	} else if (parm_count > buflen - parm_offset) {
+ 		cifs_dbg(FYI, "parm end after end of smb\n");
+ 		return -EINVAL;
+-	} else if (*ppdata > end_of_smb) {
++	} else if (data_offset > buflen) {
+ 		cifs_dbg(FYI, "data starts after end of smb\n");
+ 		return -EINVAL;
+-	} else if (data_count + *ppdata > end_of_smb) {
+-		cifs_dbg(FYI, "data %p + count %d (%p) past smb end %p start %p\n",
+-			 *ppdata, data_count, (data_count + *ppdata),
+-			 end_of_smb, pSMBr);
++	} else if (data_count > buflen - data_offset) {
++		cifs_dbg(FYI, "data offset %u + count %u past smb length %zu\n",
++			 data_offset, data_count, buflen);
+ 		return -EINVAL;
+ 	} else if (parm_count + data_count > bcc) {
+ 		cifs_dbg(FYI, "parm count and data count larger than SMB\n");
+ 		return -EINVAL;
+ 	}
++
++	*ppparm = buf + parm_offset;
++	*ppdata = buf + data_offset;
+ 	*pdatalen = data_count;
+ 	*pparmlen = parm_count;
+ 	return 0;
+-- 
+2.47.3
+
