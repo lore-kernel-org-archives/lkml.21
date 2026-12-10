@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896420;
-	b=AAUv6WII+LwbPNIY2AjP6/Exxv68988ZsHstjjlzBO16Ru659YcoMSCnPlSqZ7htLY2g
-	 /JLx3Qdidn4Wyf+p6zsg8eLcKh3a6PcVqANcqijB/Sz/4fkX1gz/g0/IYQibVsBOLetQ+
-	 GM8YK8BaDyLqY/CWBNRD2ZW/VX9Vis46qvRaxt5gxmRuUk5OW7PFT8okdkEag4KcZk0Ha
-	 B31wDui5T89VjHaUXkum7kX7XiOMfadSS0cVLTsjYtJQbYM3j/RNKfqAQXbIxMb1J23n8
-	 MJVYlilkmW4Qwml386/wwb53lNAwlwvj9PWS6c1ZtnR6MrFx6dyXO8LtYemzAdV3P5g==
+	t=1796896498;
+	b=Q3jdKHRWOiwhL2mwB837s1Bi/nTDFE8phzq0s2prwaGH4lJ5Pvlo7331tXEsrO+VkQWD
+	 GV34mD8BCPQCQlAjevv3QlWJgVX3OxHMLq+n4TigiBJqZINb0AmOngsQ5J/6DBeYc1gNX
+	 h+WvVsPPjUnX+qGvBgTkI+gF/s3e2+xdGZghs7rnASWQHjODIn7IxppCwz9HnW0dLXVQD
+	 p+4dcuNMibzCt9sjA6Napx9z5l+7tM41K4vdqgJNxWuLpAy3FIwG5+LJ7zYbkBp8AiyYM
+	 j1iiUJDazC/UebMqx4TVNBtAKvLuVcHpFGWyv5XgxR0WLSptOnCxQlhbLmxfLmLivIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896420;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=gOziywhWREsmj4WSVBuvbBiOLtiY9C6hji/zXteeYzY=;
-	b=nXSqVZMOZi+3/RpWf5foC4+z5uVcP1Re/sO3Lxd+asBTOb9uYqrh+s5NE2IwaGoGj9S5
-	 m84qseoRZN0W8UlgzPBIUv8rd6+1iGB+pHILn9sB7GI17Dorif5lG0i5zFxVykstz9QUj
-	 XvXx43961Lfk8Zlevi/QEosaopjaFsEwbSa89ZJ77a4SdzjDo+OVknEkdqfV0KygVKN+K
-	 CAKsL0CpvbBkBHmlNuQng9AyRjCSUue+Yu81vJP/Mfl8Ya9la9fFu+ZvAmvADn8Br0LXR
-	 dAoyrRQ36HA0tr0k597HCDyVkjJLwbBZGAblWqvb3tFxd73va6QMg3CfgnFGm1lzcCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896498;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
+	b=d+My6k5eERp3DmaXQs2bqNgLzZHNzE3Lgpqhxy8yK2hG/bUNNSy1Fjt9XtaJd0iNttXj
+	 C5dl4EsATB0pqJrUX/AbLY9WOwGZwlhC/CT+wB4EVNKh3hw4IetAt/+1twGYs0hH4teg9
+	 8dkZ8rSv/vS5UmSiZwB2ieZVgDesiiiCAfDyZyYk5KUlyIaLGcNypPVAgSZggoxe2GS8Y
+	 CSNggZMdx9/s2JBTd7bCW0ZGfEFdqsOwZgS8FYTlmxTURLDhS590r+Wi2uXLB5cB8bpvk
+	 prn9C4at2s+fREQLbiFjYh2/kf4Ie/KE82njx6QG+4BTgKA2iO7eTAZToRjDesVa9CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJKRUUrx;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F0A606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F0A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB32606A31A;
+	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PJKRUUrx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796896420; x=1828432420;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=gOziywhWREsmj4WSVBuvbBiOLtiY9C6hji/zXteeYzY=;
-  b=PJKRUUrxUO6LVIVWtfk9z8DZlYg9ohLJk4bl5HpuVktUXpYHQQoUzXyK
-   VNjyb+19k6mwTsaLMQRpmpP7SakcjK+3BxDvQVLXlomPfnFGyz8T7JqS8
-   /hZfacuAz2cUe4uHC6HAhaBNgh/JsVgH4MG3S6hI+H7cutYBRsIDbPKOx
-   GRLHdUwN/6rfcK+tZG9OA2upIon5958G7o4daMyM5rfVUzz3NQPGdsmyc
-   C3s8hBjfhDrsSgeMjxfJXJJo6s9YAx14aLOoNfpLzkbW5syesbZPEgvkz
-   Ko5BIe1Jav+wuvAM0z2AwSa0PPqo7sxaObYvyWHCH5BEQLlPiMcekpY7A
-   A==;
-X-CSE-ConnectionGUID: uclvfmbtTjOYy8WrienMiQ==
-X-CSE-MsgGUID: JLwGRL04RNyhI2DvAjCnNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5932743"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5932743"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:53:38 -0800
-X-CSE-ConnectionGUID: xnyqS1DsT6WOkYMShkubWw==
-X-CSE-MsgGUID: 053mhdvPQP6PXKP1fjAUjw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15573732"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:53:36 -0800
-Date: Thu, 10 Dec 2026 11:53:33 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Ziran Zhang <zhangcoder@yeah.net>
-Cc: "Paul E . McKenney" <paulmck@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jordan R Abrahams-Whitehead <ajordanr@google.com>,
-	Marco Elver <elver@google.com>, Nilay Shroff <nilay@linux.ibm.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] list: make list_count_nodes() take a const head
-Message-ID: <axp2nUfxyDcSpIIh@ashevche-desk.local>
-References: <20261210035253.15653-1-zhangcoder@yeah.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE74A1F0092B;
+	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896497;
+	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MOf2oxCikZEA3wWi1FUrIatFqkbGD171xgB3/x8h6t0h0TuM7HMf2JXDYf0SvzMHT
+	 z81gI4GqVjXYfK94KKbk1QCYGOGmSZIpJXR961qujC+pCfJpvT1knWJt3ku0Ejq5eE
+	 Q7GTRwVADbW9oZ0o/Mumq2CvG9cO/nJP0pyXKOUUQfnQiGEhrgbKTYGEmI1BPyBR8K
+	 nwgSwoGc6cMwg5Q5D//+6eW9Xo5g+AvhOlHCVBwsbKsh4AUE+veHwksH4ggQgCdqy0
+	 JtsoxUX3Bfk0HyVFiLbU+4K+QfXy44LcshB75gabLHgEynkANMLao1uyLN3OQpQ57L
+	 QneojXBjJUJkA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbarX-00000009WXy-1kYl;
+	Thu, 10 Dec 2026 09:54:55 +0000
+Date: Thu, 10 Dec 2026 09:54:54 +0000
+Message-ID: <86y09xv4sx.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	tglx@kernel.org,
+	radu@rendec.net,
+	sascha.bischoff@arm.com,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	wangzhigang17@huawei.com
+Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+In-Reply-To: <axptcp8LWUyysHLs@red-moon>
+References: <20261208130904.643-1-yuzenghui@huawei.com>
+	<20261208130904.643-3-yuzenghui@huawei.com>
+	<axk42VnJmO_C7KY4@red-moon>
+	<7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
+	<axptcp8LWUyysHLs@red-moon>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,24 +82,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210035253.15653-1-zhangcoder@yeah.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: lpieralisi@kernel.org, yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, tglx@kernel.org, radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, wangzhigang17@huawei.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, Dec 10, 2026 at 11:52:53AM +0800, Ziran Zhang wrote:
-> list_count_nodes() never modifies the head it traverses,
-> so make the head argument const.
+On Thu, 10 Dec 2026 09:14:26 +0000,
+Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
 > 
-> No functional change.
+> On Thu, Dec 10, 2026 at 03:40:56PM +0800, Zenghui Yu wrote:
+> > Hi Lorenzo,
+> > 
+> > On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
+> > > On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
+> > > > @@ -15,11 +14,22 @@
+> > > >  #include <linux/irqchip/arm-gic-v5.h>
+> > > >  
+> > > >  /*
+> > > > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> > > > - * table. Systems supporting only a 1-level IST table aren't expected
+> > > > - * to require more than 2^12 LPIs. Tweak as required.
+> > > > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+> > > > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+> > > > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
+> > > > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
+> > > 
+> > > You should not mentioned 2^12 because you are making the check generic on the
+> > > macro value right ?
+> > > 
+> > > > + * as per the architecture, so currently the table is at most 256KB (with
+> > > 
+> > > Remove "currently" and I think you should also remove "at most 256KB" because
+> > > that depends on the static defined value.
+> > > 
+> > > The current values belong to the commit log, the comment is there to stay
+> > > and should be clear independently.
+> > > 
+> > > Make it generic and explain the reasoning behind it, that's it.
+> > > 
+> > > > + * 16-byte ISTEs).
+> > > > + *
+> > > > + * On hardware with 2-level IST support, it uses a linear table only when the
+> > > 
+> > > s/it uses/the driver opts into/
+> > > 
+> > > > + * whole ID space fits in one L2 table. The table is then at most 64KB.
+> > > 
+> > > "which is smaller than the size required in the linear table worst case scenario
+> > > outline above".
+> > 
+> > Do you suggest something like:
+> > 
+> > /*
+> >  * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+> >  * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+> >  * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+> >  * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
+> >  * architecture.
+> 
+> Replace:
+> 
+> "LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+> expected to require too many LPIs."
+> 
+> With:
+> 
+> "LPI_ID_BITS_LINEAR represents the default number of LPI bits for such systems
+> and it is set as a compile time constant that can be tweaked if needed."
 
-Makes sense!
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Absolutely NOT.
+
+The moment you say this, you'll get an avalanche of AI-kiddies adding
+random config options for that purpose, or bump it up for no reason.
+This is a *reasonable* value, and that's all there is to say.
+
+I really wish we'd stop bickering about this sort of stuff and get
+this patch merged instead.
+
+Thanks,
+
+	M.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Without deviation from the norm, progress is not possible.
