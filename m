@@ -1,47 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891421;
-	b=skkIhnoMEc801HWQpt7DjF44orbJ1v+g6HpBt6li/F3i2eqNTVQ8unqzsqM83q/C7msB
-	 mbpfp/ycC0nly0xW6azqkKm313tntirwnSHOPFpetFtOtvc1fZe4mpwWY+5F6mfUWcf+q
-	 5NOQdwCcI6IHQZEw8dCIjfRsCYUFL/U1n+wbn0v37IXByxg/yaPYEkrsRG1R3ADFLuBvg
-	 RCr+kpKYINb/Oz/JFv3Hj0BSCQw6Sn7GMfGVMVG3TFtjkII/Q85WmFFDC9vSO/jNPMDil
-	 nm9plETd+mmVr9uMGayCqg/SZqopyh0eXCkiUAbrSgm90pwH2UlyrkeUKJXWMjz7xqw==
+	t=1796891425;
+	b=W2DnCO+ToNj8OjuqDKsMybbSpyPXMpRhcLJ7xehqOQtxIvEGW02zWUfcZjql0AZeq6kY
+	 iteXoQpwSpPg/psienoLJ/cuRjsYfcIFuNDbXXX6me0z2tr9LVc6fQPJGpFvkQjAPTYL7
+	 5UTjDDnsB5OP5zCcC55zosKDgIHjgpIN76IVxmjcEGG44w5OVHt9S5Vt+2sROryVCTY1p
+	 w2kL1wyRusb4yk1RsaNgdMt0P1VQ3Bk+wXO4xw+nqlmEWys3k06bp6cFlcyaT+KIjQJqi
+	 pQGjzJwB5yf1VicfbEcvefRfwqqearjK08QeQDxWhw+NOwCEjmTYiqwdDPtfPc015qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891421;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xlZ2k40wKOvHFh7HzyhunMALPe3kg5n6F4qscu6kTV4=;
-	b=gjXYJTU426R48e/nAtuScyLxH0DfknrIPHtErF0JMuB9uKyZ58KjY+ILJ+5Z17SMoacu
-	 /vjuZmODlqdatwVeZj6IFa7yFL69q6uhvi1G/ra3CWmQpBQ7Tmky9SZRy3WYQRemqrznL
-	 ifrk4blNOLx83pnVRl7plZyZ0q9gK3lNlNOgkGAbtocWD7ro6ljKdW84dSIj1j9jL4noV
-	 zmkhK6z3zCJiFNuT7EUWtJ4jum54xMwML1KIOHSt3zWMOFLgC2osLzLTt19Vsa4hhcHRg
-	 lL1DOM96NQljT95X+3Cio8dZJfeL+EAa2wIWU+hhvMSRcppbKeWplseQkA10Mb6Myaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891425;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=T8SEjlCL/Ujjk2hQCOgUwTQ35tvCEfQdbMLiXkviKy4=;
+	b=lFQgLECPYzZC7pusn4vag+rrEcuhqUttVnonCmhWaxJft/cRiVspPZSzT7TtSqXVNOFB
+	 YAmB77s482C2L0T9QsyR5dTNRCbLt34AOBGJbnR9lGONibSDbvxnzBcd7PDG6wzuR4zvy
+	 m1ci82560tx/RlMjRr9Uiiow5RSiKNWQdEIxe11aNo0etoauy4k/+bzfnldlHXHpXWhEZ
+	 Dpd4tVKV3XgsB9QT2kNioY2S3DhcXygPQT3n6m09PUwGK1/EoT00Qi5JIh0tm2Z1SsCX9
+	 rkuQRcBM3URuNH5+iQ0d3nJ4WFx54DmIn5RRdJJx8auie6DwpdvYJAXhUiRU79nkrYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KO6/DXQl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Bw3wcTC/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P8fmm3Zj;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB376606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BEB606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BEB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KO6/DXQl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31D301F00936;
-	Thu, 10 Dec 2026 08:30:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891421;
-	bh=xlZ2k40wKOvHFh7HzyhunMALPe3kg5n6F4qscu6kTV4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KO6/DXQlYv381foiNNf7IRJ7pSpog/KdX2CXG9cLYMHULByO1HFoJeH0wxS66N7Ik
-	 LOwboJnwHL3MdrZhWWxk7Hfeg5ayYuWoR1pOaiLuStWiki+4OWUFB7Y/V2lUy3xnRx
-	 DuCGi4A/6kC7cAgMsAgbwXXB90QQd4mnbm36gycgKjNFq0F++vhzJdYvaAKRxh+J+h
-	 e7cNZ6z/ZreuqdR/hQ4kabXbrETgAacBmXCvQYsDgZJkrajZqzUr6oy1Wy2jLbBYm5
-	 JX4GcNNFmtu73bZ0gVBDr1QGrZ/Sq/mWy3200r8pffEpARRKWLR3HkYobUZDclk99U
-	 vRdk9kIaInlag==
-Message-ID: <d93d3bd5-187b-4872-be5c-8f36e2254ec4@kernel.org>
-Date: Thu, 10 Dec 2026 09:30:17 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bw3wcTC/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P8fmm3Zj
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA69CqN4013303
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	T8SEjlCL/Ujjk2hQCOgUwTQ35tvCEfQdbMLiXkviKy4=; b=Bw3wcTC/axdT2zEx
+	fNzNntHhV7y5BasMyB56KiGW1tSd2floj5tHZ6AuaiNgpNqCCEASxOrbxQbhe73d
+	ChU9Rz2UlyRrrQDzt1dBPA18Sk0enqP21Pw7xgeegw+BfGP85UdFWym+vNfz0RBn
+	yF0IBEQ9iJNEkSIhvO5oTdDY4RDffaTTxXz8UTqs4Delq3OwwNLSWoeTb2lvXrga
+	119KB2RcvM3C1k/RbCPRNYZIOcp3ouHQMwqnS6HyOB+h2lNV1DHlGpg1ta+0Tf3D
+	V5C9Q36B8K0Zz3+/MVA8rMQxYrDhZQurAFpBzVHB7bbogqbaHaDn+w3Wv+D+FPUH
+	pnjx0g==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfpje8g0r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:11 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b63224f15cso2570705a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:30:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796891411; x=1797496211; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T8SEjlCL/Ujjk2hQCOgUwTQ35tvCEfQdbMLiXkviKy4=;
+        b=P8fmm3ZjqssvGd4uyojCiN+IF5nMCsmMCuBwrWr+2A7h/iJfJ4O1SvUXoEEYTEXc+X
+         OtTDhGa9jpT6mOW5ZtsU9OQozd40L3PZmxqHrhfkozxQ7/8+xTMHhG2yWC6NOYN+17L6
+         88HfRzQ2aLUqanqR7I02q9hK13KuVnetXr3lwdrPtB28JEO+5oeqa+beGcU21HyNPgVn
+         SJwsLULSzzUYVlDz5RZ5IlW3qj11McdxSNC5dxNcMhWjealtaE2I7xjYYdyPeTAIXzXj
+         TOAZ7oLwEJnCcKlS414SgQkuuiKu3scXKHjBzLn1TOxfg0ZxWRGdirVY9rq8Ye6v3Li0
+         Y7uA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796891411; x=1797496211;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T8SEjlCL/Ujjk2hQCOgUwTQ35tvCEfQdbMLiXkviKy4=;
+        b=Ei9O3L9aDmmISddgx9w3YVHH9d38a8UuR9wiegd7MkOLLrgc+6MKuDULEfNQEiryJo
+         TyjBZqB87FG3UM0e8J5UufV8maApb9QQE6rsqNjwjnhXF1VPHHTL6sRvwaDCd+1gqryO
+         nKeYveU2BBHRobSMsGyd4bB01/qlEAuipQsSE3p5qXNOXzNwjByjgo8A178LeK3NdlVf
+         KvViXMDfUMsVW1veM09yDhmvT/xO71Qmd3zV0u3i688xx9cJMfsZQoxVWpR9ackfpWhT
+         6Oub9uG56KoF22wRLQeU2d8HCjxk4YIS5cFssobxsHdnAseSX3lS0394/9TXccGrkSxs
+         saBg==
+X-Gm-Message-State: AB4q+uH9nZ0nhK3FpUcPPltyvwqruQFrf9ha3hZ4SEjBJodA/d66O/MA
+	xEbiqD0f+Z/+87YljIGjfdfw3U+UcZR3WO7zQuoffEDKdTPfcprrnklFJXu7pybB4e1E+CcVO8D
+	0TtvXxo7znSTB3jP4Fd76i8r5tgJ3f5i+QC2dxkVTKcHkbrC2T5Vejvs4ZH1vdtIn8Ak=
+X-Gm-Gg: AZFdTZfMT7PDgNXmakVs4IjyMVpKmwBJQPWiZWzJts0y19iVnGkdYDyOzEwKohNRqTD
+	CMSNJRxM4J9xadhyfxVO2yQBMx73T4clR4DFhPWytAc4gGGs0qY2gM1URNcSp9ZTkpA3JKvMvvI
+	2SNAOmgVkd0weME1z5EqgkT5Ccn3V64D3LU80FV460kg2KPBtMmXX1ufbfHpE0jUhWpgoEQ1zVj
+	IZMLdwzWY0LjCZOkoTHnzOPqHgtgoTX0QzTEji6y1s17RlnCcoYMDYz/Xk5DWfITVPWC5iPzTc6
+	IpCsza3kDN4Lr+MTWw8MUC3jBRFnKZEFciGUXba/hVnbQgrrRCz5GsMZvOV5tFkiSYaH5GcabXB
+	HxLxUsMTSitWjP9ySqzvUXREkW67Ky+KOSPrH9R2ujMgehbVn4ZE+snBkLSfSdA9zEW92npa5ze
+	DSGaY=
+X-Received: by 2002:a17:90b:5886:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3b86f555e56mr5422988a91.58.1796891411013;
+        Thu, 10 Dec 2026 00:30:11 -0800 (PST)
+X-Received: by 2002:a17:90b:5886:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3b86f555e56mr5422946a91.58.1796891410101;
+        Thu, 10 Dec 2026 00:30:10 -0800 (PST)
+Received: from [10.239.133.243] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f9436f2sm1327911a91.4.2026.12.10.00.30.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:30:09 -0800 (PST)
+Message-ID: <a03fa0b8-6112-4982-a96b-5a609d334ceb@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 16:30:04 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,168 +115,120 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
- get_from_any_partial()
+Subject: Re: [PATCH v19 4/8] qcom-tgu: Add signal priority support
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, andersson@kernel.org,
+        alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+        konrad.dybcio@oss.qualcomm.com, james.clark@arm.com,
+        krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+        devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+        songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+ <d299db24-c140-45e8-b712-700be8ef2324@arm.com>
 Content-Language: en-US
-To: "Harry Yoo (Meta)" <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexei Starovoitov <ast@kernel.org>
-Cc: kernel-team@meta.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: "Songwei.Chai" <songwei.chai@oss.qualcomm.com>
+In-Reply-To: <d299db24-c140-45e8-b712-700be8ef2324@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=EdJd0/mC c=1 sm=1 tr=0 ts=6b1a6313 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=g0MoZ9GjrM9kK2AaFwwA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-ORIG-GUID: gpy4Rh4OQoMlHpW-7w3YILbRCydopafg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfXzALSWFfzh+ef
+ I/SiXI1K3yAlVSfphTveWx3KgsIjMdb2OxXnGVh39mBGm4dHR8/0vguE7MAaggXTcAWa5i8yUOO
+ qjX3hiN0OSA8QHrx3QargACQmt28qGwGpjWTXzV65VmFw9BVUL/7zqDCEU6V6pqEbhtPj75nanR
+ YIXGL636Om28Sco8+4KwxTiHstc+IfzX2CKGxjwVMIphQ/Pq2Mw+nfo/NxinIUL1pVqlMQPHD+s
+ JoZ7GfhLg0OrEr26/ueUvZzZx/AHBcd2l9h5NpqRIjqoJfhTXGqD7WMEvL8dLfNdkSGFEsZ67zt
+ PeUeFKijpeQ9cCcHdydDNzTKs33iIUoi9yjUMgMQDffEezlXIj5jbECBTZVGeLAF38zWN4JJ5yK
+ Bl3YkSu6lDqGroPwmBfH5r9+6aJbqXeAGcP4wwZAffu/hPJHvXFVkxdP8IweEzQMT8tCvl/X2Cz
+ A7Drylx431DICXehjRw==
+X-Proofpoint-GUID: gpy4Rh4OQoMlHpW-7w3YILbRCydopafg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfXzd07r70Kkx3T
+ cQhtNPNdjE16SC1r82t+L1eCmX6+DbWlSuvGALqb9QynGSeI7Y8sAm9RI780KPTGoxU4LdiUHnD
+ 6zZhHJykA2arU6wpN4jPhZnxODdlzns=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 adultscore=0
+ priorityscore=1501 suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100033
 
-On 12/8/26 23:36, Harry Yoo (Meta) wrote:
-> kmalloc_nolock() allocations may acquire a spinlock (callback_lock)
-> when checking whether a NUMA node is allowed in the cpuset:
-> 
->   kmalloc_nolock()
->   -> ___slab_alloc()
->   -> get_from_any_partial()
->   -> cpuset_zone_allowed()
->   -> cpuset_current_node_allowed()
->   -> spin_lock_irqsave(&callback_lock, flags)
-> 
-> Calling kmalloc_nolock() in the critical section protected by
-> callback_lock produces a lockdep warning:
-> 
->   WARNING: possible recursive locking detected
->   bash/125 is trying to acquire lock:
->   (callback_lock){....}-{3:3}, at: cpuset_current_node_allowed+0x8b/0x1c0
-> 
->   but task is already holding lock:
->   (callback_lock){....}-{3:3}, at: arch_rethook_trampoline+0x0/0x60
->   [...]
->   Call Trace:
->    _raw_spin_lock_irqsave+0x3f/0x70
->    cpuset_current_node_allowed+0x8b/0x1c0
->    ___slab_alloc+0x334/0x750
-> 
-> Fix this by not calling cpuset_zone_allowed() in get_from_any_partial()
-> when spinning is not allowed. kmalloc_nolock() is mostly called by BPF
-> and it does not have much to do with the task like interrupt handlers.
-> 
-> While at it, restructure the loop to avoid complicating the if
-> condition further.
-> 
-> kmalloc_nolock() can now take partial slabs from nodes outside the
-> cpuset of the current task.
-> 
-> Link: https://lore.kernel.org/linux-mm/aw7BfOwVJ0ghUIHT@minisforum
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/bug/linux-8c5a158f-912b-470d-aec0-8abe8a5d329d
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Applied to slab/for-7.5/kmalloc-nolock
-
-> ---
->  mm/slub.c | 37 ++++++++++++++++++++-----------------
->  1 file changed, 20 insertions(+), 17 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index c0068a7e4739..300c5053241a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4075,26 +4075,29 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
->  		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
-> +			void *object;
->  
->  			n = get_node(s, zone_to_nid(zone));
-> +			if (!n)
-> +				continue;
->  
-> -			if (n && cpuset_zone_allowed(zone, gfp_flags) &&
-> -					n->nr_partial > s->min_partial) {
-> -
-> -				void *object = get_from_partial_node(s, n,
-> -								gfp_flags, ac);
-> -
-> -				if (object) {
-> -					/*
-> -					 * Don't check read_mems_allowed_retry()
-> -					 * here - if mems_allowed was updated in
-> -					 * parallel, that was a harmless race
-> -					 * between allocation and the cpuset
-> -					 * update
-> -					 */
-> -					return object;
-> -				}
-> -			}
-> +			/* Avoid acquiring callback_lock in kmalloc_nolock() */
-> +			if (allow_spin && !cpuset_zone_allowed(zone, gfp_flags))
-> +				continue;
-> +
-> +			if (n->nr_partial <= s->min_partial)
-> +				continue;
-> +
-> +			object = get_from_partial_node(s, n, gfp_flags, ac);
-> +			if (object)
-> +				/*
-> +				 * Don't check read_mems_allowed_retry()
-> +				 * here - if mems_allowed was updated in
-> +				 * parallel, that was a harmless race
-> +				 * between allocation and the cpuset
-> +				 * update.
-> +				 */
-> +				return object;
->  		}
->  	} while (allow_spin && read_mems_allowed_retry(cpuset_mems_cookie));
->  #endif	/* CONFIG_NUMA */
-> 
-> ---
-> base-commit: 57b34986b6968a1c8b76361e83f4586dbe586b18
-> change-id: 20261208-cpuset-nolock-fix-0e8795cccaaf
-> 
-> Best regards,
-> --  
-> Cheers,
-> Harry / Hyeonggon
-> 
-
+On 12/9/2026 3:20 AM, Suzuki K Poulose wrote:
+> On 17/11/2026 07:33, Songwei Chai wrote:
+>> Like circuit of a Logic analyzer, in TGU, the requirement could be
+>> configured in each step and the trigger will be created once the
+>> requirements are met. Add priority functionality here to sort the
+>> signals into different priorities. The signal which is wanted could
+>> be configured in each step's priority node, the larger number means
+>> the higher priority and the signal with higher priority will be sensed
+>> more preferentially.
+>>
+>> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+>> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
+>> ---
+>>   .../ABI/testing/sysfs-bus-amba-devices-tgu    |   7 +
+>>   drivers/hwtracing/qcom/tgu.c                  | 211 ++++++++++++++++++
+>>   drivers/hwtracing/qcom/tgu.h                  |  79 +++++++
+>>   3 files changed, 297 insertions(+)
+>>
+>> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu 
+>> b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+>> index 798a0e51e27a..3be0b912c937 100644
+>> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+>> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+>> @@ -7,3 +7,10 @@ Description:
+>>           Accepts only one of the 2 values -  0 or 1.
+>>           0 : disable TGU.
+>>           1 : enable TGU.
+>
+> ...
+>
+>>   +#define tgu_dataset_rw(name, step_index, priority, 
+>> reg_num)              \
+>> +    (&((struct tgu_attribute[]){ {                                   \
+>> +        __ATTR(name, 0644, tgu_dataset_show, tgu_dataset_store), \
+>> + step_index,                                              \
+>> + priority,                                                \
+>> + reg_num,                                                 \
+>> +    } })[0].attr.attr)
+>> +
+>> +#define STEP_PRIORITY(step_index, reg_num, priority)              \
+>> +    tgu_dataset_rw(reg##reg_num, step_index, priority, reg_num)
+>> +
+>> +#define STEP_PRIORITY_LIST(step_index, priority) \
+> > +    {STEP_PRIORITY(step_index, 0, priority), \
+>
+> nit:
+>
+>     (struct attribute*[]) {                \
+>      STEP_PRIORITY(step_index, 0, priority),     \
+>
+>> +     STEP_PRIORITY(step_index, 1, priority),  \
+>> +     STEP_PRIORITY(step_index, 2, priority),     \
+>
+> ...
+>
+>> +     NULL                   \
+>> +    }
+>> +
+>> +#define PRIORITY_ATTRIBUTE_GROUP_INIT(step, priority)\
+>> +    (&(const struct attribute_group){\
+>> +        .attrs = (struct attribute*[])STEP_PRIORITY_LIST(step, 
+>> priority),\
+>
+> and:
+>         .attrs = STEP_PRIORITY_LIST(step, priority),    \
+Fixed, and made consistent across the other patches.
+>
+>
+> With those addressed
+>
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
