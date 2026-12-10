@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874495;
-	b=MtZd9wl49rq4gLngwlYT7vJTsT1rYGVPzsB/qADzGDGipdLbWnlbI0rHyZSUlIxWOX2C
-	 AeRI7r1milFsThZ3O6ln66CAUeilvH9LUCSOAw5jucAus574fwvabnGzebszLcT0velFp
-	 hfllqbsYM8YatKK4HdRXwtcLTrn2vp9GZYO+A75ArbnWFDSj+DsnRHGarb93l99fzFJXQ
-	 VSFClbDjwerzz3dgWMrRLIL9KA7QOadIiSY7/9rDAWPSoGnaOUxoeHTlGEzzXynM042nH
-	 V1FxgCxFrvwEn8BtDEwuhqpL3LWa9iGXuCYAmWNUISv+dYvK/jmBT6IiqPQ7ekSPrmA==
+	t=1796874499;
+	b=SQRH2BcLYGs3hsGdjtaQkqKHNsMtWbgopLTo33Iqn8vGn4m41/OqzdGLqQ3iRBBk6BNv
+	 twJOI+y6NPGaQJbTD6eVl6yZ4hIIxY02Bj06Gr85VFqUH5OlJ23a9sUo0iMHLk6Au9fO4
+	 PiKFjoRNTI3ZXzi7TxDdJW+DaBnFgaksdoHKiw5aTYibYhmtgmU7qZ8fYCy255WS3iseH
+	 vlYz/Sy88VjJwkVxoPf2gyClZIOzFCF5RMBbxifKps55TgQLgwZGGd8M6AqqpwFxUA50P
+	 DqaDKeIyguep8bght0dx+ffdyT4cPxuEZ5bVk7DNkxd5UmX2GUwz7GEw+gtgIRUdMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874495;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FtC9iheZkEWoDetgD0RsMseeAuZWllAKAyBAw+8XgDI=;
-	b=malzrU8PqffaI6MDLaNVe8nHfomJquCOGLGlcQeT23B4bnolDcPkd7Dih4O5bG1/SUeV
-	 EdiQ89mdsRUjMl5wrQznQ5UNi6ZYOfiv8frTM5QEFnw8igIe1+P1X9LLJx7ZEyCtGQwVu
-	 6Jm9o+uCVXLr1SzDTax5mLidEmT8lLMI/HUHcT8giNHwJ7Fzjboyy1WK6bCNGwB2kkLEd
-	 Y/rsJ9eS4FgVkqkOaQza3x8wtSdArsCtgsmH8MyMaWgfMgElZ7vWXkNNY5GCFkpdmmOub
-	 e5oRcH150qSKMSmhH4Wv4v+6jzDBFhDYGqZiQCV7it1cNhY7+Pcrv4hPdtQ0Yvn8Uxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874499;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mpmcnoQAUd5gLl/LeG9iYTD0EYywu3xTDOh/eY9JXcs=;
+	b=M4/dlgoaJ6Ku0Z7b8d8uguuWYMGN2MUULjdlnFeXUFGwJNL5krmAkqVZhWIAj2537kJv
+	 /yQbMmJ6ZoF2WC5Tgt9162E+PMq+uoLuIoNUoo8zjH5ud253usro4PXde65vWVJNIILrR
+	 fZdoeFv+fCeXFzJRDJXPDFdC16aBnlEuZVYilxqRPx2XyrsJXgrdZlWhk/PHwKzktWZZv
+	 1rfpTrxQGyeXL+CvsNoYC5Zkgk+tZKAcKUmtfeByq+47JWL7NxGkIh4dMBMhXMjl1sP6X
+	 vnbGNAuIfUYFCi4tFUIrTGE9rMXEiL8PHDYLJc/ISTLYXnKLCP2yXLgYQ3FUGaFd6Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p6ZO72JT;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="xC0j/3O/";
+	arc=none smtp.remote-ip=95.215.58.241
+Received: from mta1.migadu.com (out-241.mta1.migadu.com [95.215.58.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE957606A32D;
-	Thu, 10 Dec 2026 03:48:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE957606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D9B606A68F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:48:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D9B606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p6ZO72JT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ft
-	C9iheZkEWoDetgD0RsMseeAuZWllAKAyBAw+8XgDI=; b=p6ZO72JTggr/LsDkg5
-	mKP7V/nV4q4Y3Qt8ney/YX/Hp4g2Y6e9xFoZyOceLgmstbqDJWcNb8fEDJ/RYg8/
-	CbmwzKRj+52eun7KA37YLXnWL2AuNHWpvVzZ8nxJ2FA43q7HxcImQKN22FuoLDwu
-	WsULI8RBLiFUNOhaM42d7Z2vU=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S5;
-	Thu, 10 Dec 2026 11:47:59 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH 3/3] fs/ntfs3: reject short redo/undo data for fixed-size operations
-Date: Thu, 10 Dec 2026 11:47:55 +0800
-Message-ID: <20261210034755.18-4-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210034755.18-1-shxzhaosr@163.com>
-References: <20261210034755.18-1-shxzhaosr@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xC0j/3O/
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oXF4KKDp1MbAg3hGJKgzy90tgoIBX3kEwjZ3knKIxOY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796874496; v=1; x=1797479296;
+ b=xC0j/3O/YtvpcZIQwLW0GMOiPYfDeTiH56pjy05R4v7bjMBLKZm3tKcjYUBd9rmfY7qPJAI8
+ fZyL4Ef21MIwb+RqxKLkPg/2v4JHClvxNyusSBOoPnkEd/hN3ITluVPcVRh5H1KU9k2N3CMehN+
+ jqFXbQu0mcxCJVreKjCfAXVw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2127081b1882f23c;
+	Thu, 10 Dec 2026 03:48:16 +0000
+X-Mizu-Trace-ID: 2127081b1882f23c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6c7674f9-6bcf-47ba-a3b7-99f58c407c7e@linux.dev>
+Date: Thu, 10 Dec 2026 11:48:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,152 +58,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 14/14] cpuset: revive invalid local partitions like new
+ ones
+To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-15-ridong.chen@linux.dev>
+ <6644d6ff-467a-47f9-aec4-1ba910934b3a@redhat.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <6644d6ff-467a-47f9-aec4-1ba910934b3a@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw1kJw47Wry7Jr4kAFWkJFb_yoWrXF1rpF
-	Z8uFW5Jr4fJw12gwn3Jws5u39a9Fn7AF1Ut34jvw12yrW3Kr1fu3s0qFyFva4jyrZ8Gwn7
-	JrWqqa17GFnxuaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UOFxbUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g+k4msaIO+CHQAA3G
 
-The first patch bounds redo_off + redo_len and undo_off + undo_len
-against the client data, but several operations in do_action() do not
-consume their data as a byte range: they read a fixed-size structure
-at the start of the redo/undo buffer and can still cross the end of
-the record when the writer supplied a short length.  For example
-SetNewAttributeSizes reads three sizes from the buffer before checking
-dlen, and UpdateFileNameRoot copies sizeof(fname->dup) bytes
-unconditionally.  A crafted $LogFile with redo_off == client_data_len
-and redo_len == 0 passes check_log_rec() and do_action() reads past
-the kmalloc()ed multi-page record buffer (or past the log page for a
-single-page record).
 
-Reject data that is too short for the fixed-size structure that each
-operation consumes:
 
- - CreateAttribute: the size field (8 bytes)
- - AddIndexEntryRoot/AddIndexEntryAllocation: the NTFS_DE size field
- - SetIndexEntryVcnRoot/SetIndexEntryVcnAllocation: the 8-byte VCN
- - UpdateFileNameRoot/UpdateFileNameAllocation: sizeof(dup)
- - SetNewAttributeSizes: the three size fields; total_size stays
-   guarded by its existing check
- - SetBitsInNonresidentBitMap/ClearBitsInNonresidentBitMap:
-   struct BITMAP_RANGE
+On 12/10/2026 5:31 AM, Waiman Long wrote:
+> On 12/8/26 6:29 AM, Ridong Chen wrote:
+>> From: Ridong Chen <chenridong@xiaomi.com>
+>>
+>> An invalid local partition with an empty cpuset.cpus.exclusive has to
+>> pass an exclusivity check to become valid again: its cpuset.cpus must
+>> not overlap with the cpuset.cpus or cpuset.cpus.exclusive of any
+>> sibling. Creating a new local partition has no such check.
+>> local_partition_enable() just takes the CPUs not used exclusively by
+>> its siblings, as computed by compute_excpus(), and fails only if none
+>> is left.
+>>
+>> The check came with the CS_CPU_EXCLUSIVE flag, which used to be set on
+>> a partition root and required its cpuset.cpus not to overlap with any
+>> sibling, both when it was created and when it was revived. The flag was
+>> removed from v2 by commit 85ad3963de96 ("cgroup/cpuset: Remove
+>> CS_CPU_EXCLUSIVE handling code from v2"), so a new partition no longer
+>> has the check, but the revival path kept it.
+>>
+>> So a partition invalidated by CPU hotplug can stay invalid after its
+>> CPUs come back, while the same configuration could be created anew.
+>> For example, A1 and A2 are siblings under the root cgroup. A1 is a
+>> root partition with cpuset.cpus 4-5, an empty cpuset.cpus.exclusive
+>> and a task in it, and A2 is a member with cpuset.cpus 6:
+>>
+>>    # echo 0 > /sys/devices/system/cpu/cpu4/online
+>>    # echo 0 > /sys/devices/system/cpu/cpu5/online
+>>    A1: root invalid, cpuset.cpus.exclusive.effective is empty
+>>    # echo 4 > A2/cpuset.cpus.exclusive
+>>    # echo 1 > /sys/devices/system/cpu/cpu4/online
+>>    # echo 1 > /sys/devices/system/cpu/cpu5/online
+>>    A1: root invalid (Cpu list in cpuset.cpus not exclusive)
+>>
+>> A1 can't be revived, as its cpuset.cpus overlaps with the
+>> cpuset.cpus.exclusive of A2, though a new partition with the same
+>> cpuset.cpus would be created with CPU 5.
+>>
+>> The check is also done before the other checks, so it may report
+>> PERR_NOTEXCL while the partition can't be revived for another reason,
+>> e.g. PERR_NOCPUS.
+>>
+>> Drop the exclusivity check, so that an invalid partition is revived
+>> with the same rule as a new one, with the CPUs not used exclusively by
+>> its siblings. In the example, A1 becomes a valid partition of CPU 5
+>> when the CPUs come back, and A2 keeps CPU 4.
+>>
+>> With no check left, remove is_user_xcpus_exclusive() and
+>> cpusets_are_exclusive(). PERR_NOTEXCL is no longer reported, but is
+>> kept as its string is part of the user interface.
+>>
+>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+>> ---
+>>   kernel/cgroup/cpuset.c | 45 ------------------------------------------
+>>   1 file changed, 45 deletions(-)
+>>
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 0fb08ad3eb9b..92eb276c8e32 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -690,21 +690,6 @@ static inline bool xcpus_empty(struct cpuset *cs)
+>>              cpumask_empty(cs->exclusive_cpus);
+>>   }
+>> -/*
+>> - * cpusets_are_exclusive() - check if two cpusets are exclusive
+>> - *
+>> - * Return true if exclusive, false if not
+>> - */
+>> -static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
+>> -{
+>> -    struct cpumask *xcpus1 = user_xcpus(cs1);
+>> -    struct cpumask *xcpus2 = user_xcpus(cs2);
+>> -
+>> -    if (cpumask_intersects(xcpus1, xcpus2))
+>> -        return false;
+>> -    return true;
+>> -}
+>> -
+>>   /**
+>>    * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
+>>    * @trial:    the trial cpuset to be checked
+>> @@ -2132,38 +2117,8 @@ static int __local_partition_update(struct cpuset *cs, 
+>> struct cpumask *xcpus,
+>>       return PERR_NONE;
+>>   }
+>> -static bool is_user_xcpus_exclusive(struct cpuset *cs)
+>> -{
+>> -    struct cpuset *parent = parent_cs(cs);
+>> -    struct cgroup_subsys_state *css;
+>> -    struct cpuset *child;
+>> -    bool exclusive = true;
+>> -
+>> -    rcu_read_lock();
+>> -    cpuset_for_each_child(child, css, parent) {
+>> -        if (child == cs)
+>> -            continue;
+>> -        if (!cpusets_are_exclusive(cs, child)) {
+>> -            exclusive = false;
+>> -            break;
+>> -        }
+>> -    }
+>> -    rcu_read_unlock();
+>> -    return exclusive;
+>> -}
+>> -
+>>   static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>>   {
+>> -    /*
+>> -     * Reviving an invalid partition without cpuset.cpus.exclusive also
+>> -     * requires its cpuset.cpus not to overlap with any sibling.
+>> -     */
+>> -    if (is_partition_invalid(cs) && cpumask_empty(cs->exclusive_cpus) &&
+>> -        is_partition_valid(parent_cs(cs)) && !is_user_xcpus_exclusive(cs)) {
+>> -        WRITE_ONCE(cs->prs_err, PERR_NOTEXCL);
+>> -        return PERR_NOTEXCL;
+>> -    }
+>> -
+>>       compute_excpus(cs, tmp->new_cpus);
+>>       return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
+>>   }
+> 
+> I have no objection to remove the exclusivity check. While at it, could you also 
+> remove the now  obsolete PERR_NOTEXCL error code and message?
+> 
+Thanks, will remove PERR_NOTEXCL and its message in the next version.
 
-The minimum for each operation matches the on-disk layout of its
-redo/undo data, so valid records are unaffected.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- fs/ntfs3/fslog.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index 3dae638..a397bbe 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -3326,6 +3326,9 @@ skip_load_parent:
- 		break;
- 
- 	case CreateAttribute:
-+		if (dlen < offsetof(struct ATTRIB, non_res))
-+			goto dirty_vol;
-+
- 		attr2 = (struct ATTRIB *)data;
- 		asize = le32_to_cpu(attr2->size);
- 		used = le32_to_cpu(rec->used);
-@@ -3479,6 +3482,9 @@ move_data:
- 		break;
- 
- 	case SetNewAttributeSizes:
-+		if (dlen < offsetof(struct NEW_ATTRIBUTE_SIZES, total_size))
-+			goto dirty_vol;
-+
- 		new_sz = data;
- 		if (!check_if_attr(rec, lrh) || !attr->non_res)
- 			goto dirty_vol;
-@@ -3498,6 +3504,9 @@ move_data:
- 		break;
- 
- 	case AddIndexEntryRoot:
-+		if (dlen < sizeof(e->size))
-+			goto dirty_vol;
-+
- 		e = (struct NTFS_DE *)data;
- 		esize = le16_to_cpu(e->size);
- 		root = resident_data(attr);
-@@ -3555,6 +3564,9 @@ move_data:
- 		break;
- 
- 	case SetIndexEntryVcnRoot:
-+		if (dlen < sizeof(__le64))
-+			goto dirty_vol;
-+
- 		root = resident_data(attr);
- 		hdr = &root->ihdr;
- 
-@@ -3570,6 +3582,9 @@ move_data:
- 		break;
- 
- 	case UpdateFileNameRoot:
-+		if (dlen < sizeof(fname->dup))
-+			goto dirty_vol;
-+
- 		root = resident_data(attr);
- 		hdr = &root->ihdr;
- 
-@@ -3631,6 +3646,9 @@ move_data:
- 		break;
- 
- 	case AddIndexEntryAllocation:
-+		if (dlen < sizeof(e->size))
-+			goto dirty_vol;
-+
- 		ib = Add2Ptr(buffer_le, roff);
- 		hdr = &ib->ihdr;
- 		e = data;
-@@ -3729,6 +3747,9 @@ move_data:
- 		break;
- 
- 	case SetIndexEntryVcnAllocation:
-+		if (dlen < sizeof(__le64))
-+			goto dirty_vol;
-+
- 		ib = Add2Ptr(buffer_le, roff);
- 		hdr = &ib->ihdr;
- 		e = Add2Ptr(ib, aoff);
-@@ -3750,6 +3771,9 @@ move_data:
- 		break;
- 
- 	case UpdateFileNameAllocation:
-+		if (dlen < sizeof(fname->dup))
-+			goto dirty_vol;
-+
- 		ib = Add2Ptr(buffer_le, roff);
- 		hdr = &ib->ihdr;
- 		e = Add2Ptr(ib, aoff);
-@@ -3772,6 +3796,9 @@ move_data:
- 		break;
- 
- 	case SetBitsInNonresidentBitMap:
-+		if (dlen < sizeof(struct BITMAP_RANGE))
-+			goto dirty_vol;
-+
- 		off = le32_to_cpu(((struct BITMAP_RANGE *)data)->bitmap_off);
- 		bits = le32_to_cpu(((struct BITMAP_RANGE *)data)->bits);
- 
-@@ -3785,6 +3812,9 @@ move_data:
- 		break;
- 
- 	case ClearBitsInNonresidentBitMap:
-+		if (dlen < sizeof(struct BITMAP_RANGE))
-+			goto dirty_vol;
-+
- 		off = le32_to_cpu(((struct BITMAP_RANGE *)data)->bitmap_off);
- 		bits = le32_to_cpu(((struct BITMAP_RANGE *)data)->bits);
- 
 -- 
-2.53.0
+Best regards
+Ridong
 
