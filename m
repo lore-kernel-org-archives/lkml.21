@@ -1,67 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929042;
-	b=C6OjvXdD7PKEPmistR35CNWkR2psMmx52N+1TBtybMt8TTCHdOH55nxRYxK4weMwNVXa
-	 fvQFVJvZ8nw74jCNaB2cMij2paJ0XeEqIAFnNgBsgXAX8Tx2zK+XWRc4hamCoXM+00MBA
-	 oVXtj4tliPCethMSmuBJ1U43gIkKr8W+ZtR9FAC+nS0548b0GkJPMPZEEmufGLLqXfkEK
-	 euVnu9tW67KzvsY1xTFSkic39Y0uTXVzv2r/caMxZ+QZrzumn35w/IJVuwTVV9PKyIRGr
-	 RCx+pp0UlC2qsXlXw0HDucEb26uWjftvsIlRJaQoPZbQiVvt3CaftDwdYCuW02ESXZw==
+	t=1796929069;
+	b=yaa/Hiex8g2Lm01AtaWamUJ2GG0IYinMFrcpTT/1XyXvW7zdp6UUkNIOfV8u1gcmn+Vx
+	 +DsM7o7IspYvPx7b+mUFaJNlp/brD67Ja0uC0R6MEoCAP3gWpZgnaAqBUX0injgsxYHqR
+	 DocjscKCxOG0kpkqiwdZ/IbmdrdDz6v3QgCLKB6jnuG04Fa57BAMGPI0Sma0f6nybf1Q7
+	 0xctLll0+mUf9FP+YW/MUjmtSXqs9RDZGaR4/Td56WntlosI1mc5G6sKqGnc4LfByAFb5
+	 HFI+Bn7xLgrmDQRK0PQP0FyvFLbtF2e2o9gOOdM+PkSZ2RhvYskCqLlyBPvBX5tHzvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929042;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mSYazyAmN5rFF05tQ18pRzVj8o7Mf0pVDfXhyMKIwrI=;
-	b=2mWXuWzlpN0h8Es+7buTz2iocax/720Fii/ooKtEKj4ufAkWuDhB4Vbk4fLwcVwpLQiK
-	 2f9Sr5XfXGlcHqJoLM4gmj+yKBaJ3qCqBb/PynMX+e94I7UvD4KQQHWMVq5L8jzMBN201
-	 +wOhozlO7809JbK5F6lYU3g/ZkE4Ofp9gLdILo5qZrCL1JOpZkQoO4/l04GfX6hFWwy1Q
-	 HBUfLYqyExUk/mg5cOrhj5QKBCBkx2owyNKdz5oU11wXEjvCFleM/bwZBvYG5PsVAVuZp
-	 Ji5Lis1uPjCO015ynBnF8ZfePzXrI6TVYz4EeoaP1N+PX8hP3fpW35+55T1s2PBrlOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929069;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=ofEr1EPGODLqlEJJIRJBpXD06YdGamOrRPhG372py2s=;
+	b=nwBRr/Y5BqCpsO117DINNsJg82/fhjdc0KE4s0a1+DI1DHfJNq3cJ7BEZRwVbet7iPb2
+	 qES84ZfMw8GnNOnDYXmLMB5ul79/i0nxHC3vChijoUBF+kJny8KRaa4ESTdXNHEn/e5aT
+	 e3jRT0kh0OxVWUHRUXnRXEb18phPCQAoY+C2NyDJI5l1scpJYINVdoVzz/hxMXtRYMYhi
+	 y4QOKM7j6Fvzei1ztoX3C63G93MFyoL7uvOhAGqUP0+ZJC3JTYGroRSAGXSShseGnYPM3
+	 JkmnsmkIVzIzeqv76irF6ovJdwZ8AEP/uh3ydVC6+ws7JT3vKpn1jw74lIsgSSjcIdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGENJGJq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="ty4v2v/z";
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B64606A31D;
-	Thu, 10 Dec 2026 18:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 150CB606A31A;
+	Thu, 10 Dec 2026 18:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 150CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGENJGJq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BAB1F00936;
-	Thu, 10 Dec 2026 18:57:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929042;
-	bh=mSYazyAmN5rFF05tQ18pRzVj8o7Mf0pVDfXhyMKIwrI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DGENJGJqBJ5hWTc0/9u/SKz+Mq+Dzw3lYESFbviPnSG506+B5Q+j6h86ojeFgHCRe
-	 aSIQeoqThvlLF7f0oaoPfdm7doZxZ4R4ySSsH8FKYs2GBCTSeklEi686lAdtJDSNhi
-	 1tRqP1VwcrdDtSC5cjafJgbhRkF3EeTdTFpaoTlfMOsRU2wrhVs0hzC4NKn1mTocmC
-	 VcdjIONQYm3CHhfCkz4H89SSQi/XIjE5yx4EhcVLfs/3Ca8yNJCqyO2eDHLhWYyE6B
-	 foN5/rlNvuYm34uxwO65EVWWQ3ClxtyUyemBcKsyb3tqmsXfiqtBt3yXfUZqTjguCX
-	 W9wNjOButAFfw==
-Date: Thu, 10 Dec 2026 18:57:17 +0000
-From: Conor Dooley <conor@kernel.org>
-To: xianwei.zhao@amlogic.com
-Cc: Guillaume La Roque <glaroque@baylibre.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Liming Xue <liming.xue@amlogic.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
- compatible
-Message-ID: <20261210-transpose-preachy-279a708743c6@spud>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ty4v2v/z
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id B54A6FC0B7;
+	Thu, 10 Dec 2026 18:57:46 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2zE4UrtTuGC8; Thu, 10 Dec 2026 18:57:44 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 73D28FCE35
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1796929064;
+	bh=ofEr1EPGODLqlEJJIRJBpXD06YdGamOrRPhG372py2s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=ty4v2v/z2eS4bRnIKhbcwZj+i063RgMuhwc7rAduQeqlkpVsuzfdO/1A2it8PayFc
+	 83/k2ByrHMb74y+w5T6+FpAiLADOmOiKpqlYwuh29ZuXMHNUimnmo/p4QE8AjxQaBT
+	 Y1detpmZuc0U9nIQk/KHxPOZNyWqeFwuxqVckSReHCQsm8G3VqJI+Sam4wJZ1D+frE
+	 VSf9PM2Irld1eXG9cIBNplVdk5bKQ8inFvmjnZQz0ATYY3G3c/40YLtHLgYTMIW1kc
+	 ITHenN77xRnUeDEKWxMNZNvVNf76z8aLGNA9pcTVN2ck5ofSbzU7wexcQieqVzTzrq
+	 lgcVDk6NISRkQ==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH 3/5] platform/x86: huawei-wmi: add refresh rate toggle key
+Date: Thu, 10 Dec 2026 21:57:39 +0300
+Message-ID: <20261210185741.22939-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,70 +74,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="I0GUIsxfR4Q+Ln6R"
-Content-Disposition: inline
-In-Reply-To: <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
 
---I0GUIsxfR4Q+Ln6R
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On the HONOR MagicBook Pro 16 (2024, DRA-XX) pressing Fn+R emits
+HWMI event 0x2a7 to toggle the display refresh rate.
 
-On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wrote:
-> From: Xianwei Zhao <xianwei.zhao@amlogic.com>
->=20
-> Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
-> thermal binding.
->=20
-> C3 follows the same thermal data access method as T7, allowing it to reuse
-> the existing driver implementation without additional driver changes.
->=20
-> Signed-off-by: Liming Xue <liming.xue@amlogic.com>
+Map 0x2a7 to KEY_REFRESH_RATE_TOGGLE so userspace can switch
+panel refresh rates.
 
-What did Liming Xue do? You're submitter and author, are you missing a
-co-developed-by?
+Tested on HONOR MagicBook Pro 16 DRA-XX.
 
-> Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
-> ---
->  Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.ya=
-ml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> index e72cb39ac635..d125e92742a0 100644
-> --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> @@ -21,6 +21,10 @@ properties:
->                - amlogic,g12a-cpu-thermal
->                - amlogic,g12a-ddr-thermal
->            - const: amlogic,g12a-thermal
-> +      - items:
-> +          - enum:
-> +              - amlogic,c3-cpu-thermal
-> +          - const: amlogic,t7-thermal
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
->        - enum:
->            - amlogic,a1-cpu-thermal
->            - amlogic,t7-thermal
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 059d808e2..48db6e19b 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -100,6 +100,7 @@ static const struct key_entry huawei_wmi_keymap[] = {
+ 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
+ 	/* Touchpad disabled by the EC, see 0x283 */
+ 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
++	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
+ 	/* Keyboard backlight mode changed by the EC (Fn+Space) */
+ 	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
+ 	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+-- 
+2.53.0
 
-The a1 falls back to t7 too, so please combine the entries.
-
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
---I0GUIsxfR4Q+Ln6R
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr2DAAKCRB4tDGHoIJi
-0ltrAQCVNNslh6FQ0ECwAJKncxaf7KtqhMl+a+vQyLIeZzT/ngEA66a21euL+C26
-Wshb8LK/U/m/cOfRZbFlg0LJy7WAYAw=
-=Wcf0
------END PGP SIGNATURE-----
-
---I0GUIsxfR4Q+Ln6R--
