@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879193;
-	b=Zl438ZDdd3Sqmio2yeLNAMwM0gsI8E3mkJGO63nV2nPn9of7KxUpMlE84D6ZdA2JUvK9
-	 iZNht16+Z6bKkyezbR99pRXBZstkXJm1JnhB3marTIWCF01n01+Bk+rN9mclbCkTqwRUS
-	 dTW1rVIMNDPAmtuCuoKVTaGubAbf667pUtSIlPapa1Hri2Kfzr1mxG7fbil9LsLGaBRcc
-	 Y0W6lgUoFEdlH5ELv5d3J+5FCXaK6ydlJqAXcvAAl/XvMoXb9PFTNUb6xTiVB3FJE6Tdd
-	 0jm6bOic+1pu7VSxyJBIoSknztjfijMhuS7tIjUqsPa3rvHyRcPckRNQ8y7xOjh3Dkg==
+	t=1796879194;
+	b=qgSPQ/UfRxHAO2U9FKmWgYjJN44DxdxM9ZYS8yUeB2NFSe7B57tUN0XX7Ffte2lEdD0X
+	 8tOF5LjvCbBqz1idKOl164dvAnnBVdEr61AFuz8cRH2cgoEpcYIQo7FWuBNBcmyuRHE5j
+	 YU2IBF+3ta5DRo3AglXZtPTlZGh0/rCTavF46qeSzyrqyE9wii3LJI+tFonDZHE8GSfVk
+	 f3QOaYjgy1/nzzFqGefK/WK7q/NtmX+4xJGA7r0+r6IAb9hCb2hrYx3DTRiAd+ZWFu0+Y
+	 ew4PcdKUUtViQUt79pnUH/kbHFtjn8MGLBkQskokUFbUJOH9ySS542dpS9QFot3dbWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879193;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=irc2VdvCVAGnPgejZ6JN+VjEdC/U01K0XQwKlA1asVk=;
-	b=f+Qv3X/+UIBWq74BzSXOdarWUFa2SxAQJAjgkDXIi8I+NtmfV/FrEQLvZ8m1/mrBaJwW
-	 TrTiU4y/GaHSocJ/tpTt3GkUUNa0uK4+89+xQs33jbP8nzsDjaKV5KtvLQps/vrdoQYI6
-	 XqA8NuUI828qFqTn3zGhE+1EHKMnUPzxeS7k5HI7Xzvavmlbh22p4+JAjkUWfR9oq0P/J
-	 JKmglzKpacsOIncGzim2NsRBlGmoYc6C51Wh250PbxjVyW7HlrZMXODXZat+BjzAjpDRy
-	 jFChUQwb3kPaRUAgAWKcWW4lXscgypeZnekaMbLxcrIQrLzpAe1CXMgrFmKkvEu2DLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796879194;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gaAx7X2cinVz3fhlyJdccA/Px7Dp+BMBfAGCm4AYS0k=;
+	b=korOkpTUzkKFFi03ufJviZDr/7gnF7qOsn2MYXqNUnEgT2Y7/kMAvHP0BVFtmmS3avAj
+	 yGWhNfk64uxHZsLAm7gFjssJqlGPN8i3+WpSUU8fX/aXiNzSZ1mWPgqgnQOogm3hV7IbX
+	 r10V/rp0VccZUTwdy+Y9gUWKC9YogSlGbRlBnWfQTV8bH1Bm+IwQn2JgMi/FFvUeDG57b
+	 swQahPmpMnaMA4yctePpGFQxGGUS5ZsJEa42lBalaXxX6yUjO4BtnLbvaSVaAoeDxamCT
+	 /eEWaaKPGPmvOSli0wU8fshlc5aMf2h3OtuQqtLkVaLS0unHy3higKo6j3tJUDhQkuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aab2zWNy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaxgc5vN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC06606A31A;
-	Thu, 10 Dec 2026 05:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A6F606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aab2zWNy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EF881F00936;
-	Thu, 10 Dec 2026 05:06:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaxgc5vN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0005D1F00A10
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796879192;
-	bh=irc2VdvCVAGnPgejZ6JN+VjEdC/U01K0XQwKlA1asVk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aab2zWNyzsSsiOFrX1pjiGC98w0UTjCXRxhZXl/r/nb57JrqomrCuL02BhX2BDjaG
-	 oZZl2W4EtUWjfvt/H1n0vfi2gpT3LxamWKEVGFqJ8gdDCDV6+Ii1IfSsl3WyLXqsLx
-	 YLXnKSWNi/qqtvmmCFoVCEYDDtcMQGyyFOmR+m8E7O0cmiDoUJfSbGBdFjSnR8XXul
-	 JIeC4Jd+QJLbddcVqzcmlnQH5kmydVc8UknSGlfQlKUKESLuqg/zOFXFgChPjHPkr1
-	 v1VDex8uDSrzP6eT62fPg/HsrtHLzcfSihf7O+/iXVMm6xVIqpX0uWMXrc6P+xxRD7
-	 xp86twLedmY1Q==
-Date: Wed, 9 Dec 2026 21:06:30 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Alireza Haghdoost <haghdoost@uber.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v1 20/21] perf symbols: Use dso data cache in
- dso__load_symbol_names()
-Message-ID: <axozVsfliP5Rz03Q@google.com>
-References: <20261206224731.3306351-1-namhyung@kernel.org>
- <20261206224731.3306351-21-namhyung@kernel.org>
- <CA+w=M=QWccO=P+rEXukugtpz3UmJvSDa3hOtNYWjZ4nvJc=xtQ@mail.gmail.com>
+	s=k20260515; t=1796879194;
+	bh=gaAx7X2cinVz3fhlyJdccA/Px7Dp+BMBfAGCm4AYS0k=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oaxgc5vNRAqsOu2hSjwd1erTKtafBCXeKE6VGgHVKCRxtWvvq8rjVM3MP5GTIIUqX
+	 CKjPW/qzDYDWjv+4XpSMJyPDrkZhIs+fZ3zmI/RYSZYMe3+Pim0PaaN7tzvXp4xwSM
+	 5sQqOtFYeM/sDUbbr1Qf8fukyd0OTYjD3aile/SwC34eXhTjXtfV0kEW9qe2bZWWvV
+	 DOJ7OW9uHEzyyOSraoy4Jr1nZY8AyB4Llz76wHKWkCvX4jJ77Ev96ijKv7Hzr0Y9cj
+	 F0T44Ue4XqOjUTOMFry0kUwNAET8Yz7l51VZXcUZRS4Wzdg2dUa+8PGuf9aL70LY+c
+	 qKTddLd0nEt7g==
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso1873070a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:06:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE6xVZyJrqNCspje8BmP5hAnR92+Pta6TGwubRZT/IxGzEPSIx3eGJl4G7aF9MxZsKyB6uz8Y2lbiJrJxo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGK+w+Sto9QljRGlBH0D57H387vjPMR3HNpRX6sWv2gu8uIRini
+	tB5B4d2JqL2/P5alp1SUSW1w77j3WKffHFMKByREtJWAEbKYsvwroalgVMwQvtXce9/DMGRFP8S
+	bZNj7b4zHAmKmlgaKh+fUIztT5iVgAPE=
+X-Received: by 2002:a05:6402:2115:b0:6bb:579a:c53f with SMTP id
+ 4fb4d7f45d1cf-6be65f9e094mr2724734a12.18.1796879192637; Wed, 09 Dec 2026
+ 21:06:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,81 +59,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CA+w=M=QWccO=P+rEXukugtpz3UmJvSDa3hOtNYWjZ4nvJc=xtQ@mail.gmail.com>
+References: <20261202013328.23122-1-yangtiezhu@loongson.cn>
+In-Reply-To: <20261202013328.23122-1-yangtiezhu@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 10 Dec 2026 13:06:25 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5TGDH=nnt5gGv_UTcJ7BvOG_xnxngr9mF=GOcR9si0Ag@mail.gmail.com>
+X-Gm-Features: Aa3M54opacZ8URUgCyOX-0ylQVTlfvDrxRQjh0TpCWptDupKHzQAbN4eieuMRHM
+Message-ID: <CAAhV-H5TGDH=nnt5gGv_UTcJ7BvOG_xnxngr9mF=GOcR9si0Ag@mail.gmail.com>
+Subject: Re: [PATCH v2] LoongArch: Show AVEC interrupts in /proc/interrupts
+To: Tiezhu Yang <yangtiezhu@loongson.cn>
+Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 12:31:16PM -0800, Alireza Haghdoost wrote:
-> On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim wrote:
-> > +static ssize_t read_name_bytes(struct dso *dso, int fd, u64 off,
-> > +       char *buf, size_t size)
-> > +{
-> > + if (fd >= 0)
-> > + return pread(fd, buf, size, off);
-> > +
-> > + return dso__data_read_offset(dso, /*machine=*/NULL,
-> > +     dso__symtab_type(dso), off,
-> > +     (u8 *)buf, size);
-> > +}
-> 
-> Once a name is strdup()ed into sym->name, we don't read it from the
-> file again. The 4 KiB blocks still sit in the cache until dso__delete().
-> That's small for sample-time lookups: max RSS on my recording was
-> 182 MiB with or without this patch. But dso__named_symbols() reads
-> every name. After a full walk the cache holds most of .strtab and
-> .dynstr in addition to the copies. For the 338 MiB binary that's up
-> to 35.9 MiB + 20.3 MiB.
-> 
-> Since the blocks don't get reused, could we pread() directly from the
-> cached fd? dso__data_get_fd() returns with dso__data_open_lock held.
-> For a full walk I'd dup() the fd under the lock and pread() outside
-> it, or take and drop the lock for each chunk of names. That way other
-> DSO data readers don't have to wait for the whole batch. We'd keep the
-> openat reduction (1,223 -> 52 on my recording) and drop
-> read_name_bytes().
+Hi, Tiezhu,
 
-I feel like it's ok to leave it.  Normal lazy lookups will benefit from
-cached buffers for the next symbol.  The full symbol name loading would
-be a problem only, maybe we can close the data cache after loading then.
+On Wed, Dec 2, 2026 at 9:33=E2=80=AFAM Tiezhu Yang <yangtiezhu@loongson.cn>=
+ wrote:
+>
+> Currently, AVEC (Advanced Vector Interrupt) shares the "PCH-" MSI
+> parent domain prefix with legacy PCH-MSI controllers, making it
+> difficult for userspace to tell whether AVEC is actually enabled
+> by firmware and active on the system, or to observe per-CPU AVEC
+> interrupt distribution.
+>
+> Add CSR_ESTAT_MSGINT, track per-CPU avec_irqs in do_vint(), and
+> display the AVEC line in /proc/interrupts if cpu_has_avecint is
+> enabled.
+Entries listed in /proc/interrupts are "interrupt sources", in other
+word, "interrupts for end users (devices)", not "interrupts for a
+specific irqchip".
 
-> 
-> >  /*
-> > - * A name that cannot be read becomes "[unknown]". The file name is built
-> > - * again and opened in perf's mount namespace, so lazy names must only be
-> > - * created for a symbol table file that perf opened there by that name.
-> > + * A name that cannot be read becomes "[unknown]". Reading via the DSO data
-> > + * cache opens the file in perf's mount namespace unless dso_binary_type
-> > + * requires nsenter, so lazy names must only be created for a symbol table
-> > + * file that perf opened there by that name.
-> >   */
-> 
-> Before this patch we'd always reopen in perf's namespace.
-> dso__can_reopen_symtab() only allows lazy names if the load-time open
-> was there too. With the cache, open_dso() enters dso__nsinfo(dso) if
-> the type needs it, and map__new() can replace the DSO's nsinfo on a
-> later mmap. That means we can load a DSO in perf's namespace and read
-> its names later in the target namespace. Is that what you want? I
-> don't think it needs a guard, but the comment above
-> dso__can_reopen_symtab() still says the reopen is in perf's namespace,
+Your real goal is to distinguish AVEC platform and non-AVEC platform,
+I think you can simply check the number of "IPI3:   ....  Clear vector
+interrupts" on your machine.
 
-Ok, will update the comment.  I'm not sure what we need to do.  Probably
-it's ok to read from other namespace as long as the contents are the
-same and I believe we guarantee that with dso-ID (i.e. build-ID).
+Huacai
 
-> 
-> One small thing: dso__load_symbol_names() now runs under lazy_lock only,
-> so read_name_bytes() reads dso__symtab_type(dso) without
-> dso__lock(dso). symtab_type shares a bitfield word with binary_type,
-> which dso__find_binary_type_locked() writes under dso__lock(dso).
-> TSan would flag that as a data race. The value is always right since
-> symtab_type doesn't change after load. We could read it once under
-> dso__lock(dso) at the top of dso__load_symbol_names() and pass it down
-> to avoid the race.
-
-Right, as Ian said, it'd be better to split the field and access it
-atomically.  But regardless of the change, I think it should read the
-type once and pass it down.
-
-Thanks,
-Namhyung
-
+>
+> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+> ---
+> Using ECFGF(INT_AVEC) to check regs->csr_estat is a bit confusing,
+> since ECFGF_* macros are defined for CSR_ECFG (where bits 15:13
+> are reserved), whereas bit 14 in CSR_ESTAT is the MsgInt status
+> bit according to the LoongArch architecture manual. Thus, define
+> and use CSR_ESTAT_MSGINT instead of ECFGF(INT_AVEC).
+>
+>  arch/loongarch/include/asm/hardirq.h   | 1 +
+>  arch/loongarch/include/asm/loongarch.h | 2 ++
+>  arch/loongarch/kernel/irq.c            | 8 ++++++++
+>  arch/loongarch/kernel/traps.c          | 3 +++
+>  4 files changed, 14 insertions(+)
+>
+> diff --git a/arch/loongarch/include/asm/hardirq.h b/arch/loongarch/includ=
+e/asm/hardirq.h
+> index 10da8d6961cb..e6152d2044e7 100644
+> --- a/arch/loongarch/include/asm/hardirq.h
+> +++ b/arch/loongarch/include/asm/hardirq.h
+> @@ -24,6 +24,7 @@ enum ipi_msg_type {
+>  typedef struct {
+>         unsigned int ipi_irqs[NR_IPI];
+>         unsigned int __softirq_pending;
+> +       unsigned int avec_irqs;
+>         atomic_t message ____cacheline_aligned_in_smp;
+>  } ____cacheline_aligned irq_cpustat_t;
+>
+> diff --git a/arch/loongarch/include/asm/loongarch.h b/arch/loongarch/incl=
+ude/asm/loongarch.h
+> index b26d0e1b2634..8e227fbbf0f8 100644
+> --- a/arch/loongarch/include/asm/loongarch.h
+> +++ b/arch/loongarch/include/asm/loongarch.h
+> @@ -273,6 +273,8 @@
+>  #define  CSR_ESTAT_EXC_SHIFT           16
+>  #define  CSR_ESTAT_EXC_WIDTH           6
+>  #define  CSR_ESTAT_EXC                 (_ULCAST_(0x3f) << CSR_ESTAT_EXC_=
+SHIFT)
+> +#define  CSR_ESTAT_MSGINT_SHIFT                14
+> +#define  CSR_ESTAT_MSGINT              (_ULCAST_(1) << CSR_ESTAT_MSGINT_=
+SHIFT)
+>  #define  CSR_ESTAT_IS_SHIFT            0
+>  #define  CSR_ESTAT_IS_WIDTH            15
+>  #define  CSR_ESTAT_IS                  (_ULCAST_(0x7fff) << CSR_ESTAT_IS=
+_SHIFT)
+> diff --git a/arch/loongarch/kernel/irq.c b/arch/loongarch/kernel/irq.c
+> index 29e0f2baaa8c..c250d1601e75 100644
+> --- a/arch/loongarch/kernel/irq.c
+> +++ b/arch/loongarch/kernel/irq.c
+> @@ -47,9 +47,17 @@ asmlinkage void spurious_interrupt(void)
+>
+>  int arch_show_interrupts(struct seq_file *p, int prec)
+>  {
+> +       unsigned int cpu;
+> +
+>  #ifdef CONFIG_SMP
+>         show_ipi_list(p, prec);
+>  #endif
+> +       if (cpu_has_avecint) {
+> +               seq_printf(p, "%*s:", prec, "AVEC");
+> +               for_each_online_cpu(cpu)
+> +                       seq_put_decimal_ull_width(p, " ", per_cpu(irq_sta=
+t, cpu).avec_irqs, 10);
+> +               seq_puts(p, " LoongArch  Advanced Vector Interrupts\n");
+> +       }
+>         seq_printf(p, "%*s: %10u\n", prec, "ERR", atomic_read(&irq_err_co=
+unt));
+>         return 0;
+>  }
+> diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.=
+c
+> index 20ce2c8d77a1..6cdf7ae5cc5e 100644
+> --- a/arch/loongarch/kernel/traps.c
+> +++ b/arch/loongarch/kernel/traps.c
+> @@ -1113,6 +1113,9 @@ asmlinkage void noinstr do_vint(struct pt_regs *reg=
+s, unsigned long sp)
+>         register unsigned long stack;
+>         irqentry_state_t state =3D irqentry_enter(regs);
+>
+> +       if (regs->csr_estat & CSR_ESTAT_MSGINT)
+> +               __this_cpu_inc(irq_stat.avec_irqs);
+> +
+>         cpu =3D smp_processor_id();
+>
+>         if (on_irq_stack(cpu, sp))
+> --
+> 2.42.0
+>
+>
