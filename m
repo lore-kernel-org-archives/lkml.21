@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941075;
-	b=VhCIO1MfUJSHpjWotzacRz8bNUVnks+tCcyGHffuepG45RTR7jDxB1zczkblvdX1p8AA
-	 gNKVqW84rW45B3NLTr+fnjXbaIyRUJ0gNfqLtNHwL+I+fO+DfxYq8mB5tNKfngYL1NgzG
-	 8OPubWJxwLAeQzPHf2DDB/BSjkBEYXv5IXYbe5WFzOpiw+X0S+0mn4XR4LEhWImr0JYmj
-	 WdWtF4nKv4qkkITWl0WCuTTLb8QC97DxEq8/B8HcH99WeVaWKQ21X0ggGMixXXUY2OHWn
-	 vtqqh+v071UI9tP8yclV2zVfF6V6D2jcOmaVi4K69K53+bSpc5vW4iaeY7svsjOCTiA==
+	t=1796941140;
+	b=iV7IXjZNObCw/DcMMXhpc1qBELrKFPtqpK2v3RK7YJBGbh/4qFwqsHFhulDjVWirY9Ty
+	 DrFKXONr+IrjKAYkf1wqLBZR1BmpgOQkHRTWvhOlmPBo88G3kB5JshkPNFedm+K06Fd/f
+	 QQL9j5cPaNK/J+8RCZ7nWVe6itleRJgbFhW55q2HX/MA2Ju/ODE5BwvH2h3fKpF7SXc3c
+	 DgfA2lWMpuzFtRl6TEy2mVoLWV49NPERQc0KUfM34uFEaJkvEr1/Ni1HLG0uFEktjeFGX
+	 cvbcJnjRYqty7Hm5Mj+YYFGo/ZLDXyL6yYvae96XNeagiYjQOWLVwaW3GRNAj9sOfMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941075;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QpGuenvCDg7FdNO1U32QpFuWKohaSMWdKmlg4+OhF5c=;
-	b=roiWg34SRb7yQLU+8Kzwl3MJ4dCjbing8tY4iSabxEjyFliZXjkXuO9NqzwEI6o5DEm2
-	 G2sq9fSeu4pa4yuvsPcCMFdHAQwFtMvN7hS4CX8cE3IEpZQ+kYdnjBci8ITx+X7Mq8v7W
-	 dJqe4Gf++Z8Mezq/7G05tSewEH2xcC1Fj5A+WgUxx3AyhddgD25YWcPdRYH2qXgGyNMdm
-	 6Dufp4J1Jx1q3sGOSpzKF3MHsTCSz1/7BgbhHGYZobs2p/etDL+Bm7somQ9VJvshTqkB9
-	 97JRSFCAKfX9DqbiRdjXE1j9zRtBEY21GdEo4fuBJv0+v4GtTnTrokMTpxHTBCNxbzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941140;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fYKKp16E3J81/eMpQhGtepIb/R7q90qEdUuhfd2XK8I=;
+	b=2VckGjLRpsEezUsdHGEUHl+ZXxxuzZcxOC28JjD+pgWDSJSxGMdYx/tE/Ob/BUnxOqhJ
+	 zk+OA5qWZ2jFeoDgJ2Gnv6gLXQsj31JUu9KZqdcHcYWe0szLI8McifbJ/Q0uSl6fKmTIm
+	 0HjDBUcYVx/TDukRuqCp4BTCU2RjYsxyUcS7Yhl4o24QmAkpP4GG8tIjaC1L8KJpoWNz8
+	 10ie1dqzGrcnL/o9ccm1pJqlCRpsPZo2/NvpirKTDJeIvZ3dWpt3+4LsGhaTOrJD4MTAW
+	 rtF+s0/GvyTuJaCQ6MHJCo7GcpL2u7d9jbzyjIZT22v4DyjT+3XAVV9ZZxD+02S25qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Kme9HLo1;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dmarc=pass header.from=linuxtx.org;
+	spf=pass smtp.mailfrom=linuxtx.org;
+	dkim=pass header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=p5mAH6gY;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E6E606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:17:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92362606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92362606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxtx.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxtx.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Kme9HLo1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=QpGu
-	envCDg7FdNO1U32QpFuWKohaSMWdKmlg4+OhF5c=; b=Kme9HLo1mr5LC2Nnl54e
-	b0VpIFZlOnkZRr5IU72HSNahWv9RlAua8Tp6U/XrJzUZcuIYvZlVW4NjtSFIFILc
-	kjBVWRUzor0Nl5Vh8ZinZWiyaG3gkjXAB69jOxLR/z7PmD3cZA9NYJkMSSYb5v8c
-	CBfF4ifJfURuwT6olZYzn0Jtbn9DGE7mPOdDED/mUuwBlgKuxXImopZbZ+Wiea2W
-	yezbZ7AXjPo1Z8CUei3PC5WMuXSlPepRZ0As/9DQ5h4KGBBx+XcCCI3lizFdQSam
-	nZk3TYGwUInlhh+JZrgoYX8aYRmpnqyQhg4QnTFDywWcfdgY8FHoiQUk9tXZW8Ec
-	Vg==
-Received: (qmail 933803 invoked from network); 10 Dec 2026 23:17:49 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:17:49 +0100
-X-UD-Smtp-Session: l3s3148p1@Ufkb8k5i7scujnuq
-Date: Thu, 10 Dec 2026 23:17:49 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	Allan Nielsen <allan.nielsen@microchip.com>,
-	Horatiu Vultur <horatiu.vultur@microchip.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Steen Hegelund <steen.hegelund@microchip.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v10 2/6] i2c: core: Introduce i2c_get_adapter_physdev()
-Message-ID: <axslCCxj-DavQg63@shikoro>
-References: <20261118133927.366482-1-herve.codina@bootlin.com>
- <20261118133927.366482-3-herve.codina@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=p5mAH6gY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxtx.org;
+	s=protonmail; t=1796941135; x=1797200335;
+	bh=fYKKp16E3J81/eMpQhGtepIb/R7q90qEdUuhfd2XK8I=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=p5mAH6gYloeLjk7nt3pS8uX73JbgMcaF8IEEXq/e+g53KfMlvMv2ug43lq3pO5H5q
+	 wO+4naYGBasMZwdHVPFoO486vXUwm0GEQ3MEpjgZHLZaEOV+OaiexELPFofJ8SHYEY
+	 1MvfYgyCgfvTM9HmenYePQUNj4IUY8y70cnXdYCOCCSFR0MA36HHuYMTebJBJEyVdF
+	 sftMN34pVXdGWU9lE24HM2N3KRXQpfXQjBDx8Piljt37eA38yIqQJ5d16K7YviCE6u
+	 WQCaIevY2RLtR0lmXSxL+I0u+WckVLvU0eq1/lL+uWa6p2SXtoWZhzizF2Td3K1XPX
+	 532KmGMC9VcnQ==
+Date: Thu, 10 Dec 2026 22:18:48 +0000
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Justin Forbes <jmforbes@linuxtx.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev, linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+Message-ID: <axslQAX6Tve_oC2d@fedora64.linuxtx.org>
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
+Feedback-ID: 225434474:user:proton
+X-Pm-Message-ID: 28ffaf397b1c4f9b5b2cd104f24864e19a459827
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,58 +64,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vU9lgV61ehdPPCOD"
-Content-Disposition: inline
-In-Reply-To: <20261118133927.366482-3-herve.codina@bootlin.com>
-
---vU9lgV61ehdPPCOD
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 18, 2026 at 02:39:11PM +0100, Herve Codina wrote:
-> The physical device providing an I2C adapter is the device that calls
-> i2c_add_adapter() or variants and i2c_del_adapter().
+On Thu, Dec 10, 2026 at 02:32:27PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.9 release.
+> There are 509 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 >=20
-> Most of the time this physical device is the parent of the adapter
-> device.
+> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
+> Anything received after that time might be too late.
 >=20
-> Exceptions exist with i2c muxes. Indeed, in case of i2c muxes, the
-> parent of the mux adapter device points to the adapter device the mux is
-> connected to instead of the physical of this mux adapter.
+> The whole patch series can be found in one patch at:
+> =09https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9=
+-rc1.gz
+> or in the git tree and branch at:
+> =09git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.g=
+it linux-7.3.y
+> and the diffstat can be found below.
 >=20
-> Introduce i2c_get_adapter_physdev() and a new physdev field in the
-> adapter structure in order to ease the adapter physical device
-> retrieval.
+> thanks,
 >=20
-> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+> greg k-h
 
-Sorry for being late to the game but why can't we use
-'i2c_parent_is_i2c_adapter()' in a loop until it returns NULL? It could
-be implemented as a helper function. That would save us from managing
-the field in the struct adapter.
+Tested rc1 against the Fedora build system (aarch64, ppc64le, s390x,
+x86_64), and boot tested x86_64. No regressions noted.
 
+Tested-by: Justin M. Forbes <jforbes@fedoraproject.org>
 
---vU9lgV61ehdPPCOD
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsbJQgACgkQFA3kzBSg
-KbaRFhAAoXOzyfnjtT7rKvv1HoJbMYDYKbw7Tgrdps3Rf3TtFM5jqMo46zVNJYxJ
-ETfoauNj5ZT4T+9TIXMBMYXosUDgPV7YwG4pzVnW3uNFl7AsV0reogWSiTd4lRWr
-bFPjqZ6frnK7OfV8vAnpHz6+whmX1M5Dl7ybtQRvLhiVKkco3EdVPm65NEr4UYGe
-vE85+oYnfweOUDUjUAsgApVkWHrYGNjILA6iI3G68MsTReK0PucukNKYtLuvbK/a
-tbRblzCmdwB1zXCyI2g2CA3NfaOVTFYXM4p0U/n9arA+vlzk0pm97dJISkBm3uMD
-VfydxU6ezfiIjTkHE/aENhiGoJk2espq9K7IoiNYBwIDzih6HIWc2oF3AmPMk1hk
-t8tI9op06BEFNppkIE8SOEea96DUvQSGIyRa90oYjL+3GdG7zMY9T1ZbzHI/P9Te
-o7unO6M84I6Onj5hCI2rg0YAu6h2yGzAGzSjl8QanBtsPlRoo/k+Tsyob/oZnsXa
-YD4wRskNeWGIaulYZ7bavUKXVx2XUAnOu/IfooLEdjr0XzOpBREs/oS8VFapORar
-hIAT8asurYVHxLZUy9Lad8ZNw3R0cGoRSofJRTGYHTwjTb0yKFy1GFB4gl1e9lvv
-sNZ0rWeVBIUyQJLbo8v5IW5GlD/bKbNSNdgtFNr7CBXU9nJyJrM=
-=QCWv
------END PGP SIGNATURE-----
-
---vU9lgV61ehdPPCOD--
