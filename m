@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897826;
-	b=RmijbZWn8jpaq1vJa7qzB9SzivxumYxlzE5aAtE+19DTiqF6xslEuZKZ5kET513nx3BM
-	 odUpl2lBdXjLDviJHVdT/fo9LRCUcf+4UcYS7WLyDiQiTLU+f4d9WP70BsOomMSN42sFF
-	 S3+q6NaQKZ0nQjqieiVsqROjfZpsRKTI2DFa7APYiqre+pTPSchdnXKad7jBKyHClYwNG
-	 FMArevFzn6Tg6VEQdboH2kNv1/DvavQdv6OISIZYNrLe+7CgKIrKNi2YmfJ61iJqjufCF
-	 dpZKuT4VsPf9QxSDlsKUsOu/OPFsE6dq4Ez0xmLARp2yCtHAm1K9wcu7VYxzf3FpuUw==
+	t=1796897833;
+	b=dAHYFC9YDAE7B8jVyFCFKGpAFW1P6daSoKYqVs9CnAdodRuTQe/YOJgxyxOhHFpkLRCz
+	 U+6nlFfoDFdVR1j83Br04TWExixrtNf2Hg9Wuczqc0opWgrmkEkhINXX40mAEIavhFgx5
+	 kbQkjMrzATfJ/cElTZxry5iZxg3inLj1yYrSwjJaEqPCDgMpHN+1se0JiHRifWRefzGUZ
+	 HdNlLUjTv4lIfGDvH2cq1/VMpPrOaIP7HKvbqTWdLaHsWtejolT+WjjI/JCNW4iUn5sGo
+	 yz0iHHnA2EeLGjGNjU1CjEg+Ien5lbpJf5t2aZgDM56F97c42Gk45KObiFKP/IDX5jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897826;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ieS9O6fSs357iZ1jxeLUfgoc3g3uR6nh8CHVUm1ejXg=;
-	b=r6TQIwZgCExqEkY5Ouvk47noaHeA9NI7EQMKlHC9T9LRKgEdzGoyCtk46twa8Mwhopnk
-	 oRG+MzMZaexRVEjyEp1+ONqilzfoVxLn3evBYGVtafcZ/Pl4RRKLG7KIk9TeR7Px4RFKk
-	 ZHqWqW/MBDAIX9oSnetWHE1sx0plDFwsfqKxkqrlSzag8ozff3F5Pwo4YX5GByVH0H6UH
-	 8T5xf3MhhX5Qmyq4tv7diXd6rKy5moacFaNfA5US1zHfbAEIdZ5WPM0bWfMMc9pwFdY0X
-	 IL363uVow40B6VRfVlcojGsBmuyt4Y7uSxGZ+g9fCd00ZsEpVe+6zKJbh5gjcVjdPdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897833;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=FKEQ93B6Q/fVLvA6SaNS8kvTr5y8vKmttqJNv5L0kU0=;
+	b=37B2/1MKXnE4HlymmTOS7rSZl5pJAB3darvB11m1Tpv8Bj4Ki9D2Am74qYgsGTjOYlMj
+	 zwM3+zIKCnHFIypP9V7dT3vhR5ceWyJm1xSGXVzuvSh0ziwgDZoTMhcr8LUX91MuqEnIS
+	 NWR2bA/1oIp/IHwRLALYn78ypRZtaNx6oKqbWHbhpVM/OBX168p55sG8VNkmA4o1eWZ/x
+	 oUJzQNSBuvxz+KF4XH/Hjo3TAJ93dmbrwiM6S99SvtZgG1leEFUsCNXzJ3nBTvgut7D5+
+	 ucgI5ujZiC018zjbTsZ2isumToR16vX4ZcDWCVljtyGzy21oYManHGk2q4pkQp0fqxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s5dYSCCm;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b="tfQNTB/o";
+	arc=none smtp.remote-ip=57.103.88.158
+Received: from outbound.ci.icloud.com (ci-2002c-snip4-7.eps.apple.com [57.103.88.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CFD606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58CFD606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4FD606A680
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C4FD606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s5dYSCCm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7D86AC08CB7;
-	Thu, 10 Dec 2026 10:17:18 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E3475604ED;
-	Thu, 10 Dec 2026 10:17:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 842FA11ED1B57;
-	Thu, 10 Dec 2026 11:16:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796897822; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ieS9O6fSs357iZ1jxeLUfgoc3g3uR6nh8CHVUm1ejXg=;
-	b=s5dYSCCmfSSM4J9U5ioy9EtBlFFLKiOKeivn45PKM8Jl+by2jLoMvbem1L57VvDBJQUzvN
-	bEGoYk/t1QyvPrjgjLQ8AlrXYztEKfm7l61esvZIRV5LdUXUg+bbXfm11KEIT8zZe9CnaF
-	HbmNV1d4O4zRuZRcVUtALcpUQ1gNPZl0VwWtiyDZ/dDf22r06lg7vLP2cGuUUqPhSJLjMK
-	3upHYPEA/WxK0HhoRUfcszQytQCd8uiy7ppruUTK/QbbVwdb93aoPQl4JIpFh0IrWcOAIb
-	uKeoyRFZ80M7GQzkYzsNsJTuhsuTl2U24W1++JKRtpn0vTTvZjqO0Vdyxg+hsQ==
-Message-ID: <e6586ba2-dd3e-4167-a6ef-ebc803209685@bootlin.com>
-Date: Thu, 10 Dec 2026 11:16:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=tfQNTB/o
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-20-percent-1 (Postfix) with ESMTPS id 93E8A1809C80;
+	Thu, 10 Dec 2026 10:17:09 +0000 (UTC)
+X-ICL-RepId: 01a25f74-f219-769d-9508-a19014573489
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796897831; x=1828433831; bh=FKEQ93B6Q/fVLvA6SaNS8kvTr5y8vKmttqJNv5L0kU0=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=tfQNTB/oIV6N+Q+Z2QHKu+Y1zD9R3eymSaJTWDA4OT/zrL8RPyjt+gSTE0KOHdmOZoa+n3okcCPT7VrwtMAWG0LUaPtR7n46g9BVlLKERMOVIIf+3livOow0tHYTwwdy5g9dIzqtXj94iOkkEwZEhaZuKpP3/MVLnkogavgUNZt+yMwdbWWo/LaNeoHoV/WyxA4q37fYGbmeXW4qdh+jQGogsWfafD1OICmX5zpUVVGu9tYVrw+8kldqIEITXCIEV5XrdkDU/YhjqUunGrLpJGw9Q/JzxeswXGaDfy3gtBe20cN/3F5HP2b2mRvC0OJSzMXiEE/nBPCB8aBkInr3Cw==
+mail-alias-created-date: 1621344842221
+Received: from DelNac.mail.msk (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-20-percent-1 (Postfix) with ESMTPSA id BA66E1800AF7;
+	Thu, 10 Dec 2026 10:17:07 +0000 (UTC)
+From: Vladimir Vdovin <deliran@verdict.gg>
+To: david@kernel.org
+Cc: akpm@linux-foundation.org,
+	chengming.zhou@linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	pedrodemargomes@gmail.com,
+	xu.xin16@zte.com.cn
+Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
+Date: Thu, 10 Dec 2026 13:17:04 +0300
+Message-ID: <20261210101704.54507-1-deliran@verdict.gg>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
+References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,126 +68,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
-To: netdev-bot+sashiko@kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-References: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
- <179686506930.3148.9071867293891350714@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179686506930.3148.9071867293891350714@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfXwo74JK+Xspi3
+ kmUUC0PqTUVkufGrzbrqyXIzFm11ZsJij4Jcbqu/sNwDmeEhQohCsapdOuBWU/x4bSUrf/TosX3
+ BTda5wmK+wykGLlIg3NJSG0RO5q1erU=
+X-Authority-Info-Out: v=2.4 cv=KcJHIgYD c=1 sm=1 tr=0 ts=6b1a7c25
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=wbbCu9YnSpm8ZdSLOl1R:22 a=RwuFXZ2R_MmAvR3-S1nW:22 a=NEo9hPIX8xuL9zIVVQEA:9
+X-Proofpoint-GUID: lH3rTwNfRBXXHKt9398Ql6QdGHLh4yYw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfX15BI0eKN+L8F
+ prOHOFIRN2WSXrH7a2qWpHGWXMlQxk8UR7imO515/lSDu0i6JJdaSU/0GzFiPD+0e+/Xuo+wdER
+ XDvHd9wIs8/rjbfPJ1gRf6/Ybw2I/Fj9usTgtY1Xg56Ct5NB/OKFLY9ZGdyFHOw4xqSlPjadJUZ
+ 3+nz8wUB5Vf/78B2+kvSGblL3fcmsBpCPHKGsmm40YfcIFnzYdNojL2jOQJIny0/qIFVEccEkxC
+ VT3ba8kihKkZ13+snypIdknOvBtQnjiSBCrYSoM5kVtJYVwSNDC6SRsbTWyWWOINfWd7gKoHkAk
+ pV+edq90ed6ckvnGCB9hb5L0jSVQpX/kQifokibvejJZk+xOXN65Q3LSSnyIEk=
+X-Proofpoint-ORIG-GUID: lH3rTwNfRBXXHKt9398Ql6QdGHLh4yYw
+X-JNJ: AAAAAAABDHH6In+aVU1d6sgWr95T8bvrwiB0aKa6k+zkJsMxeTk1HwrZjziIpCpI1o1NcY
+ gP6a5xT3c1zkjz5nVmgn2pz4jPHerysV2FhmPad04jTlez11g2fx8xeHPh3HMQ1S3u57AI
+ AWS36KEO0HCy1BWRo7QJpYI4/x+VnWBIgLMFacWsMOcPfsE4zYSD7bLDeyw/fe3z0AQ+Vo
+ auSGi240hnfsm8lPiOxa3hVC/awmBRk1y/IbYlrsUe+n+mi0FOlQpRD9IQRobi4QZQAl8o
+ 6hfR8Okk2VqAkTWzZ50fWbq8wM3F/O0p9XPD6rq+v6x//y4pcpptzyMyPM/JTHbxw0VpGM
+ TZuQexfsOHhGR2g7VvD2Pa9gPeElcwzIIDQ+HxVHN0VJKdob1f60AOkBlIxVlHoUdA+abP
+ trchaqn6GeJNdLl8ETpstcjfEriBrY0bAv/aFyegUv7gJ2ZhSf9qtgXO5brutiXEItKI89
+ Vw21Ck8c+WnuEISiYYl4H7GKxq/lO/vD+/jrm68/zv3yyBwEPaYSMOlsp+m22YrK3tGYnI
+ aMFm0EVM6yFs0ony7f6ZiH9/A3yW5vGrpvwPHmwLS7s+p2/M9btEKSi82xkFP+MOByXoLo
+ A13nKwXtMQhix1zViBQTjX590RFahy0558jcURxacwT9sCfXMvisuqL4jzKEiGPVUat8Mn
+ SoDBF0A/8/D32tDNxj1rctsh83BERNVdbEJO/kv6HWA3Fn7lJQZ9wBEzAFIp8DVPQaFtVG
+ 2PrbiLi0MnyxLzIkmA/gmagVdZ3fjTDqaoVW/EH2Kk/MuHcnvxTUXO3Y319vU/0Gt/ABLt
+ Bk+1Crm1YxUIL+SK7OrFMHHH6HsQpYBTTppq+iPwu6FbW+XIC3W/JRDj8ExvvWpVnq5on7
+ QU7waGxohaRWsoBMX6FB6yo4LfMAE1yRnLueNzufdmWzvqQ03+a6Ap/FJjaDO1n3IOiEoe
+ u/wX7ekVKODSGJVpv8JxbEwQzEMsZ7aJ7kY3T9qGGcKugj+S66XsPbtSNv9KWXgKbBGtk2
+ 8lWjvmtKYNUcA8Qjm5A6zipVfKOBUFFeBTsJjS0xM5xRmDE+chV/0Zc2Lk5TSfWug8tMx4
+ BKj2fwH/3LuhOcEkNAXA/ZbQU1JrtIdug7QYPWOZZPjkFffnSSAMJJ0UeQuuirfQrDawFB
+ ISkkgrqpxhlveiiN0fuhCtWtyTf4dzbUw7Ixs01DJcE7H4moN5R9UwI09Qz4q8hTVWhyFA
+ LVM2zvCzJoZ+lXDvcElWHlxhvORD77kCKjqwtlub4Sqh1vsj
 
+Hi Pedro, David,
 
+David asked whether the lookup cost matters with realistic scan settings.
+I'm not really sure how representative my setup is, but here are my
+results.
 
-On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
->    uses devm_regulator_bulk_get_enable() for the "vdd" (3.3V logic) and…
-> - [Low] net: pse-pd: tps23881: missing direct linux/regulator/consumer.h
->    include
-> 
-> --
-> 
-> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
-> 
-> This commit adds devm-managed enabling of the vdd and vpwr supplies in
-> tps23881_i2c_probe(). It also moves the 50ms post-reset delay out of the
-> reset GPIO branch, so the delay now also applies after the supplies are
-> powered up.
-> 
->> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
->> index 8348545dc7ad0..be65bdf7b5467 100644
->> --- a/drivers/net/pse-pd/tps23881.c
->> +++ b/drivers/net/pse-pd/tps23881.c
-> 
-> [ ... ]
-> 
->> @@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->>   	if (!priv)
->>   		return -ENOMEM;
->>   
->> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
->> +					     regulators);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret,
->> +				     "Failed to enable regulators\n");
->> +
->>   	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
->>   	if (IS_ERR(reset))
->>   		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
->> @@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->>   		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
->>   		usleep_range(5, 10);
->>   		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
-> 
-> [Severity: Low]
-> This adds the first regulator consumer API call to tps23881.c, but
-> the file does not include linux/regulator/consumer.h. It only builds
-> today through a transitive chain: linux/pse-pd/pse.h includes
-> linux/regulator/driver.h, which in turn includes consumer.h.
+I tested Pedro's RFC as posted on our 6.18.66 kernel. For the static
+test I kept 64 MiB of distinct 4 KiB pages unchanged in an x86-64 QEMU
+guest under TCG. I measured ksmd CPU time over four full scans after
+warm-up and took the median of three paired runs. Then I added two
+copies of the data to check deduplication.
 
-Ok I will update it in the next version.
+Config:
+    pages_to_scan=512
+    sleep_millisecs=1
+    smart_scan=0
+    advisor_mode=none
 
-> [Severity: Medium]
-> Because this uses devm_regulator_bulk_get_enable(), devres will now turn
-> off vpwr and then vdd on driver unbind and on every probe failure after
-> this point. Is the chip put into a defined state before that happens?
-> 
-> The reset GPIO is requested after the regulators and de-asserted here.
-> Nothing asserts it again before teardown, so the devres release order
-> would be roughly:
-> 
->    pse_controller_unregister()
->    reset GPIO put (line keeps its last, de-asserted value)
->    regulator_bulk_disable()   (vpwr off, then vdd off)
-> 
-> pse_controller_unregister() in pse_core.c only disables the IRQ, cancels
-> ntf_work, flushes the power domains and frees the kfifo. It does not power
-> down the PIs through the chip either.
-> 
-> Could this leave the host driving the active-low RESET input high after
-> VDD has been removed, and back-power the chip through its I/O pins? Could
-> VPWR also be cut while the port registers still show ports powering their
-> PDs?
-> 
-> This path runs on unbind. It also runs on any probe error after the
-> regulators are enabled: -EPROBE_DEFER on the reset GPIO, a wrong DEVID, a
-> tps23881_flash_sram_fw() failure, safe mode (FWREV 0xFF), a
-> devm_pse_controller_register() failure, or a tps23881_setup_irq()
-> failure. It only affects boards whose DT describes real switchable
-> vdd/vpwr supplies. DTs without these properties get dummy regulators.
-> 
-> Would it make sense to register a devm action right after the reset GPIO
-> is acquired? The action would assert reset, and ideally also turn the
-> ports off. Devres runs in reverse order, so it would run before the GPIO
-> is released and before the supplies are disabled.
+Test results:
+    Metric                             Baseline  With RFC
+    ksmd CPU seconds per million pages     11.69      5.07
+    pages_sharing after adding copies     32768     32768
 
-I have already replied that the RESET input is fail safe in last version 
-but well, I can implement this devm action anyway to force the port to 
-be turned off.
+I also tested on a hypervisor running real VMs with dynamic
+workloads. On each kernel I measured ksmd CPU time and the increase in
+pages_scanned over 15 minutes after warm-up. The VM mix and memory
+demand varied between the two windows.
 
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Config:
+    pages_to_scan=20000
+    sleep_millisecs=300
+    smart_scan=1
+    advisor_mode=none
 
+Test results:
+    Metric                             Baseline  With RFC
+    ksmd CPU seconds per million pages     1.599     0.825
+
+Pedro, are you planning a v2? Would separate measurements for the
+stable and unstable trees help with review, to see how much each
+contributes on a VM host?
+
+Thanks,
+Vladimir
