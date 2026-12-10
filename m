@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872599;
-	b=dTY4u4wmSVfzKd1G4ZaCkjgq25polu0j8M1XzRh+TZ7sw9hIeave8sxQ1EQM0KSIto6L
-	 233xla6b920OO6Z94eZUNV5vDyYlV8Azo4RjpqGpyBdOEDxOqbzf06LZmEKLMLXELuTES
-	 K4OP8AU6la+9wgJKC/O1PcCF42CqzOaMZA1x6F+RBVW/upR0UJslsMzN5W6zIqXJI+ktl
-	 RO+sz+b9k7BTf9NH0l+fWMLDLUaVtoKPgUWGpEPUNJNOV6YFb1D1PPgTI43tJgormVxw/
-	 8yxXxbFkyJBF14snYRFucjgCrV32CNKkPY46230NUNUj8o3ee2LsZLOQUu6eabpHXmA==
+	t=1796872628;
+	b=KqeFdXV+ieUOHcCEI9yLQUVBY+358/FljTO3Z5+AjOjQtcnHM9oSF+GmfN25kw1u5NU9
+	 EJnu8rfk7qfvlIwbB9IeUXn7sM1kzfSf+VYUHWFrMzG+r8p7HBeb0D630rfpFpQ9yUSRK
+	 gS4DHRt45+cshpsUFPXXg/VpBSxA0lSYXOzqjfOzJklivrS/YxKg2kElpsFvwclgfRfqz
+	 22RDEIN6Rg0IxgCjYhcydTmx3u5r/s8aYYY3/gbjw9JsLNtSZL7s7YYDvxQPzTyydVVbe
+	 hIyLPhpxq7UAvA4eDyk1rHcniYMS+exkGSiCAvucvYIXWiWGNR5W0LeKml2tIZfVMlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872599;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type;
-	bh=yNXqPAxKuMziKxx8tZvoFgKvAA+p085Mj5p2xu8reJ4=;
-	b=ijQOcah1XhJyQNTZuUzmeZumOTx9gQ4xWk7ewvJ3C5VLVv7SE8pCnS/PaNKK0V0p01Vj
-	 qYvQPjPZh/jRnv4rdIr95+Nm+qpv7wTsprcowcE+IE/TijvTgPR4F8PRzTAekwFKcl0eU
-	 MLq9jmCFFN69p9p7Vrsb89zQUcpo5oSLNzkfMii4naiw42YkZ/uJAKRKJMC5U25hwKDjz
-	 c9Im4HP71J4r3ZPgYWFhvjo/6bwU7L+GyCC1SSoN0Asr1j6peijgjLLqW5lj1gVNnvFLL
-	 W6Bs3ybt0Y9RvQ//VqikIms8DY4e6sQJ1PKLraxKeD29wMuK25jlDMy3e7iED+tZ1QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872628;
+	h=DMARC-Filter:DKIM-Signature:In-Reply-To:X-Original-From:User-Agent:
+	 References:Content-Transfer-Encoding:Content-Type:From:Subject:Date:
+	 Message-Id:To:Cc:Mime-Version:X-Lms-Return-Path;
+	bh=SJPs+a25hoikcdrgxCOW8ly6X5KQYtnxgXLrzOvSQ4c=;
+	b=aWFDqeN9KDZuPBug8xA08UMEKMIYk93DHU84mnOu2+tWSvlEEBReBgHRdXE6jYWAi7nz
+	 XndfhAKxqFcCijjMstqilJRF+8Hroh1fsWfQsaDjLaI04KMmITMrlP0pQHcXyVsVaNJgE
+	 2TXRGCpGiEvveaDW1NlYGCKMU7AyNvtodTjUfUg49qBLxkr7kEHLRp6G10LueQlvXAVq1
+	 zZQxIwB0vYl0cVzRWy3UfQEX7gTU+1NDzfeIaxWClAG72+iYP/bih32Umu5LOPGEamuU+
+	 0VkSbiQpI30q2v66tRpBTr3pf00luxDTOe1oHd2HOTGIIMYkMD4cWK/CBxkPCEeDWqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NQT+SVJK;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dbupmQkK;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87895606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87895606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5224606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5224606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NQT+SVJK
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796872590; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=yNXqPAxKuMziKxx8tZvoFgKvAA+p085Mj5p2xu8reJ4=;
-	b=NQT+SVJKgN0xSTFiM5efibNa2tHDWmGfxAywwVtLjylIYUqsi8VJZ5bvjTiXiFhpE0/Tg8OcMnSv/oVNibkMdoNVIzW1YPvpqF/1WHZOUfnA2r1QDMM4KJt3sB0wkREB10qOCkUtJaVwT2k0xUcNIhXPZtZ4wwMn9UEDKy9jZI8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGvM2JH_1796872587;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGvM2JH_1796872587 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 11:16:28 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>,  Johannes Weiner
- <hannes@cmpxchg.org>,  Dave Hansen <dave.hansen@linux.intel.com>,  Andrew
- Morton <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,
-  Shakeel Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,
-  David Hildenbrand <david@kernel.org>,  Zi Yan <ziy@nvidia.com>,  Rakie
- Kim <rakie.kim@sk.com>,  Kairui Song <kasong@tencent.com>,  Barry Song
- <baohua@kernel.org>,  Axel Rasmussen <axelrasmussen@google.com>,  Yuanchu
- Xie <yuanchu@google.com>,  Wei Xu <weixugc@google.com>,  Baoquan He
- <baoquan.he@linux.dev>,  Baolin Wang <baolin.wang@linux.alibaba.com>,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [RFC PATCH 1/2] mm/memory-tiers: move pgdat_free_space_enough()
- out of the scheduler
-In-Reply-To: <179685702971.3270528.10469465011601788209.b4-reply@b4> (Gregory
-	Price's message of "Wed, 09 Dec 2026 17:57:09 -0500")
-References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
-	<20261130215258.2202513-2-joshua.hahnjy@gmail.com>
-	<179685702971.3270528.10469465011601788209.b4-reply@b4>
-Date: Thu, 10 Dec 2026 11:16:25 +0800
-Message-ID: <87o6at7rli.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dbupmQkK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796872621; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=SJPs+a25hoikcdrgxCOW8ly6X5KQYtnxgXLrzOvSQ4c=;
+ b=dbupmQkKvJMNkIGJoyOxQmhUfA2KJ9rP+Lr+jAfUp1ubyZ22ZWHwf3FzAKSOe6x2glnQej
+ 2DmWnVWwVtXj0Ui9ufCqqBnnNjVP+PYhhlzklvhH58TPXDXn2V69cvlP80nQxfL/5ZMhrJ
+ dBKMYut3u9rgqJoI2d4Gnz3HJeVDGa7n1eLV7bx5i7hk0StlV7Y/tPu050cSFnFwZtdMBG
+ fsbewE3yqTrACmAREd49DA4EtJdSG1LebJYlG8ntsa4//Z6fU5rmdkuUT4CC2/L3hm2lku
+ WzyDn//nQf6ZDoXWLsyTrUTU3sr+BmG/elZrddMtgjs3cE6ghm+wZ54FhuTW8A==
+In-Reply-To: <1f3280f8-e2e5-4668-8db2-11c9579c4ab7@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+User-Agent: Mozilla Thunderbird
+References: <cover.1796202058.git.zhouchuyi@bytedance.com> <fc2977a8dab92954e1663a161ba6110178f50726.1796202058.git.zhouchuyi@bytedance.com> <d762fc19-1aad-4100-894a-bd7b42c49109@linux.dev> <1f3280f8-e2e5-4668-8db2-11c9579c4ab7@bytedance.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+Subject: Re: [PATCH 1/2] cgroup/cpuset: Skip v2 sibling checks with an empty exclusive CPU mask
+Date: Thu, 10 Dec 2026 11:16:45 +0800
+Message-Id: <15fdd8ca-f904-42bb-ae63-4c5fef7108a4@bytedance.com>
+To: "Ridong Chen" <ridong.chen@linux.dev>, <longman@redhat.com>, 
+	<tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Cc: <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,38 +64,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b1a19ab+2db276+vger.kernel.org+zhouchuyi@bytedance.com>
 
-"Gregory Price (Meta)" <gourry@gourry.net> writes:
+On 2026-12-03 8:59 p.m., Chuyi Zhou wrote:
+> On 2026-12-03 8:54 p.m., Ridong Chen wrote:
+>>
+>>
+>> On 12/2/2026 6:44 PM, Chuyi Zhou wrote:
+>>> validate_change() skips the sibling walk on v2 only for members whose
+>>> exclusive CPU mask stays empty. It still scans siblings when a partitio=
+n
+>>> root has no explicit exclusive CPUs or when a cpuset clears its mask.
+>>>
+>>> An empty exclusive CPU mask can neither intersect a sibling's exclusive
+>>> CPUs nor contain a sibling's nonempty allowed CPU mask. Only the top
+>>> cpuset is memory-exclusive on v2, and it has no siblings.
+>>>
+>>> Skip the walk whenever the trial exclusive CPU mask is empty. For a
+>>> partition root, compute_trialcs_excpus() still accounts for CPUs held
+>>> by siblings when computing the effective exclusive mask.
+>>>
+>>> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+>>> Link: https://lore.kernel.org/
+>>> r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
+>>> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+>>> ---
+>>>  =C2=A0 kernel/cgroup/cpuset.c | 8 +++-----
+>>>  =C2=A0 1 file changed, 3 insertions(+), 5 deletions(-)
+>>>
+>>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>>> index fb6359d72b68..d2337f817568 100644
+>>> --- a/kernel/cgroup/cpuset.c
+>>> +++ b/kernel/cgroup/cpuset.c
+>>> @@ -805,14 +805,11 @@ int validate_change(struct cpuset *cur, struct
+>>> cpuset *trial)
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 !cpuset_cpumask=
+_can_shrink(cur->effective_cpus,
+>>> user_xcpus(trial)))
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto out;
+>>> -=C2=A0=C2=A0=C2=A0 xcpus_changed =3D !cpumask_equal(cur->exclusive_cpu=
+s, trial-
+>>>> exclusive_cpus);
+>>> -
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /*
+>>> -=C2=A0=C2=A0=C2=A0=C2=A0 * On v2 an unchanged, empty exclusive CPU mas=
+k cannot conflict with
+>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * On v2 an empty exclusive CPU mask cannot co=
+nflict with
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * a sibling's CPU masks. Only the=
+ top cpuset is memory-exclusive.
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
+>>> -=C2=A0=C2=A0=C2=A0 if (cpuset_v2() && cs_is_member(cur) && !xcpus_chan=
+ged &&
+>>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpumask_empty(trial->exclus=
+ive_cpus))
+>>> +=C2=A0=C2=A0=C2=A0 if (cpuset_v2() && cpumask_empty(trial->exclusive_c=
+pus))
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto valid;
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /*
+>>> @@ -820,6 +817,7 @@ int validate_change(struct cpuset *cur, struct
+>>> cpuset *trial)
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * overlap. exclusive_cpus cannot =
+overlap with each other if set.
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D -EINVAL;
+>>> +=C2=A0=C2=A0=C2=A0 xcpus_changed =3D !cpumask_equal(cur->exclusive_cpu=
+s, trial-
+>>>> exclusive_cpus);
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpuset_for_each_child(c, css, par) {
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (c =3D=3D cu=
+r)
+>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 continue;
+>>
+>> Hi Chuyi,
+>>
+>> Thank you for patches.
+>>
+>> I don't think this should be a separate patch. I know Tejun has
+>> already accepted patch 4 of your previous series, but if he can
+>> update or drop it, a cleaner way would be to do patch 2 of this
+>> series first, and then filter out the cpumask_empty(trial->exclusive_cpu=
+s)
+>> case on top of it. That would make the changes easier to follow.
+>>
+>=20
+> Thanks for the suggestion. I agree that splitting the v1 and v2 checks
+> first would make the empty-mask case easier to follow.
+>=20
+> Tejun, would you be willing to drop patch 4 of the previous series? If
+> so, I'll rebase on top of patch 3 and send the split first, followed by
+> the v2 empty-mask check.
+>=20
+> Thanks.
 
-> On 2026-11-30 13:52 -0800, Joshua Hahn wrote:
->> pgdat_free_space_enough() decides when a top tier node has enough free
->> memory that NUMA balancing promotes slow memory pages without applying
->> the hot threshold. It is a memory tiering policy, but it lives in
->> kernel/sched/fair.c as a static helper, so mm cannot use it.
->> 
->> Move it to mm/memory-tiers.c and declare it in <linux/memory-tiers.h>,
->> next to node_is_toptier(), with a stub that returns false when
->> !CONFIG_NUMA_MIGRATION. NUMA balancing depends on CONFIG_NUMA_MIGRATION,
->> so its caller always gets the real function.
->> 
->> The next patch uses it in reclaim, so that memcg limit reclaim and
->> promotion share one definition of a top tier node with room.
->> 
->> No functional changes intended.
->> 
->> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
->
->
-> Debating whether we should just rename this to something like
->
->   node_above_promo_wmark()
->
-> or something.  "free space enough" is not very descriptive
+friendly ping...
 
-Or something like should_skip_rate_limit()?
-
----
-Best Regards,
-Huang, Ying
+If patch 4 stays in cgroup/for-7.5, I'll base v2 on that branch, split=20
+the v1 and v2 checks first, and then simplify the v2 empty-mask check in=20
+the second patch.
