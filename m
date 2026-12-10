@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918745;
-	b=qyjGvlVU+LUqA9AUX8gZEut5gAcRB7HbZLRifKoS7mH0Tu+2MchOysTEDxXLj9Y0ivwb
-	 /AONZKjamjkANRUKTCVJMeF8TkEXrqb/YBqbspyzMqbh6RmJnUMqJE9YmGEPUchBe+yvf
-	 m8MywDT6I8KN8an84ZaXTqu4mab80NVLOjmUytkIjFtYlq4/HfgTN5D6aAFccFNzbdijl
-	 1EkNtjuDFKfXbzJbGAAHYA1+aniF1e3CXAUreCNdKe7ZVQLdn9IS7RQSpszyuAqigZ00T
-	 lArY6sG+4Iuex46YrHsKTuJB4Wo9E6jB199vqvv03OxylJtMDzSz305IhKvbL2fztlA==
+	b=iAPs1dV//fs430JZzVgVJZE2r7rDfFOZD2zC3r5osYnOuv3ocEujm4+yz0i9Ycgzfq4x
+	 ydlcx+sjVAEQZmcCk0nhyGJZQ5vSObohL9cxLmhjnRCyV/hDzjw65WfohqDFxsXInYl2G
+	 bgjunfWcBnRn0LT6ukT953xQJPKBURoUuQg42vbkIV3iRoZucNKZXoSB9TqULCl/cORra
+	 FrFz7QCpMInf/VXjHi1akuXUI5khZG9QPYAKVUTfbe1kv9pOg0BxOEHgaPCyjVsPZQuoU
+	 lG0g5YDRBdLSnSQW1/iD2nv4t3R3lGT0nm7/jf+bPWCOHS4DVkExs1vO+Bb+7VFgRag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918745;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
@@ -14,36 +14,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=t5IOtqMzUKg/xFauST5B0Szg3ZH1vg7zowh6DVM79Vo=;
-	b=gzURmAff9UufV192W4tFmPNJRiW/3kKYqPribOu++zQWhZxiueeAozoSfaNExCMJTJx0
-	 GO+EGNCBdd0coiR0OaUQj3QYQBXRnmluVXwD7qH/x+P55oDRexf/W/c+TBAr5AWV6uYry
-	 05SNDHxBql6ytq1k1wsjHh1OXFog0feKNWq1DQB1vWQjcEO1+972sfZvC8Z0+rUEXIPhq
-	 PKlZyAO4u16CWAgZGPBYqwKe3XzucWK9/J6fYLx/be445bckvHuWaDrcbOHo9dagmLVlI
-	 5b5lcdhR/VsHSE7rKHZnKw2mcn44nB7s6rjmqzdf9/2lyPrzhglBjKUrjGYT2qM4ISQ==
+	bh=nmsSrrbr3/yHSgYtLN+eeqh+Sr9SSyUgQoepM+DzrIM=;
+	b=YdSnDrx+zYB+srwSs9eDj9NljPNzP1u/N9MAwdC+2n5LiJlp0bXzJce9gwJu4su9iMLY
+	 157+GG19p5y/T7MBMJW4o7X6q1tLyIj3OuNQ22W+Esjjz/cVkI1k1dFfVs23VsiDT/QkE
+	 ricMt5dwrtrjyfsOcIP7qQUgQoDVfgm3NnkJd4NWd8ARYWsDNQ81UjbvCQJXLMUp3hMp4
+	 jhGvpGtrEPQu5mOb1P0SnYJ4VzJ2Ve67kTRim3Bksol54efdJ0OmwLz4icatzoqoS4eu1
+	 LTChr3s6ODJ+saqbWVun4rJxGitbubI/W2X6sRQPlcvWx+1TiK12VPfIgXzBbQwxmxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.206.34.216
-Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E477A606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FAE606A335
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E477A606A697
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FAE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918729tf0a5f721
-X-QQ-Originating-IP: GUbZOdPBpPh40ZAUIilPwg6sAc8NA7qNvax++cAJJJk=
+X-QQ-mid: zesmtpip2t1796918734t4958453b
+X-QQ-Originating-IP: bhd3lu7SmDk99SCXmaK1KSiAtPMXZPBUcqEkuYmeIrQ=
 Received: from [192.168.30.244] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:27 +0800 (CST)
+	id ; Fri, 11 Dec 2026 00:05:32 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 8826607399953311421
-EX-QQ-RecipientCnt: 14
+X-BIZMAIL-ID: 8552557344845321366
+EX-QQ-RecipientCnt: 13
 From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:11 +0800
-Subject: [PATCH v2 05/10] arm64: dts: qcom: kodiak: Add I2C aliases for CCI
+Date: Fri, 11 Dec 2026 00:05:13 +0800
+Subject: [PATCH v2 07/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop
+ QSPI node and reserve its pins
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-5-213d08b9c7df@radxa.com>
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-7-213d08b9c7df@radxa.com>
 References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -66,65 +67,152 @@ To: Bjorn Andersson <andersson@kernel.org>,
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
- Stephen Chen <stephen@radxa.com>
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=820; i=sophon@radxa.com;
- h=from:subject:message-id; bh=N4QOa2Gch9X6lWJUop42ZXD9rtaqpdu7Y4Ep+TBnAmA=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3dOn3x7ouRhD72f3xJftHJxx3iJ3r04935/qlfJv
- Vn2pRemd5SyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZiI+nSG/37Pzs/pcti68viq
- tpkN9w8sf8sp2lktGJnbydpvt8NSeBfD/+jaV+LHN35WZX2/ym2ezu6Ggt6nW1sD/mnVdXz5zrH
- zMRMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3047; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=oWchjB6JGSbxfLuhavGyo0ofi4sXtMS89bSzNT76BO4=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3fpS23t03l8yOs5u0RFebKiaG3F1fLpE8S5bsf0G
+ i/3cJDpKGVhEONikBVTZFGIZ5jLXpl77alYqR7MHFYmkCEMXJwCMJGwSkaG6ac7RfXqLNS+3V7n
+ 0nx3UtgWtgc7r/3eJd52d6e9B8++QkaGV0JPT1jIpImsPrzFsPPXxOdzmcrVHRo/+EtJxRxJlWL
+ gBQA=
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MmIUUz9KGMMdU8M7KVS558Nwc8LtDN0EZsHY6WdAR2ywLIGauYxEWmi5
-	AHXf/6qMWCSHl8R/SRrMvN7lANuo6X7ZxEfpgu3RzIIfMJgomLTsbZCm4og1aXCmuWJR1oZ
-	BHTClqeq0fgUMUQtvwlbzeCVeIsvlWgkeMfCy9oqhFTBpIO5lRL2hLOKkeAA2xn3Z4hGIn5
-	DAwGg9dwZmymGclyYDAX2FhmY0xoJ1uoO/A0HNNy2Zks9maUtSt+yhTu1YCvdDOMS0hCMTy
-	HrKewUJmQazAsbAbdctD0mKo1MVUtX5psFTxh27P5zKwRryNHW3o+Ey4X3EyL+LYq9jKf1B
-	pUNpKt7GZ55jwqkjIAf5n8NIpTYnfuXfftqPqdq11Y7CftjmM7+EMlT+CjchDHiqbUVVUrA
-	pi86MU6+hEjssj5DEdjmMl+9XDQQsUBEn2vbVQHPrm+Oq5ZBKAMAFENAxB3POOuRG980t2M
-	u784HS37wicP5iZwITScVRhN+o5x0iC4lhI5raVyLy3tQxhs+Z4NNMfTGYcVyWowdzTC2eF
-	QThAO7gjBNMm5OTYsno0Axo9QMMI1mCYALCehYK+8eWAjRxIVQsSlTDWvTqUjVtdwqteQ0q
-	tKpD+kssLnBzU5yOOc5/eYAoeVeNo2zTwQgkCEm/yQrsgMA2rbSnj4BEhXsMQYohcyUILCj
-	Y9xfyomVzq4+ta/I4HKebjAMX+fxLEXnBxO7qh/ecY18f6twWf/vljVBW1oVAkM/KJczY5a
-	rQTbvPKqpzYsSHH0SvUVicDATaKV2erw9vOODWbjd5sQ7gB56Ol2yVJRjs2RJG3bV8VBO4g
-	2aLhZ6NqNg6VZKQMhzWCMHbPMm2fUVOuSTziZo6orddyLC5gGCMZ5irys4bgT4oKK2hjeG+
-	zU1SMaJow+KsdsKD6BRO/gK5ZXAJ9aKASKcjwAJeyfVLnT4kcHZT6fh9MrdGiia3Jn8Bf1r
-	n64I6FWLVtBxn6s7RWSsVh7TYhEsCyLRk0xpip7mpNA31I3OOMuQMP/bLX7pnzm0MrhKY5v
-	o39T+ZdhWAB81inCUvwJkXwbggjAuOhkXB2FF/zwMHEkJgeEk539XnoRWC8bE=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-XMAILINFO: OaUS/vBL36Pc17Q3naQ/JFukEAcN+AJrcVySiPUWUMIiTw62i8g/uUog
+	Z2kPvtqPpn5C1aHqLLRhd2KurA68VOP3hnNAiFuT+2nmoAKow7ZIo08mggsN8/gE5zhepIS
+	z8NvvuUXQQCmFde9bx9WhYzTztKFbP2l9dLDnCx0HaTHAMBx0QFwL9DcrEOJyVLeaWVBa+m
+	VwPxRtB/rEZ1L0mjaktfFVqXHcakTXEBIPxs18V32ONU/iyPCoKhH9tVk4NT0FrfWctqjlX
+	x24nGmT8RphK6kNKWw9HxdLhKGcP4j9WTyXE+OjlaIlQEUtVTTwzcncfzasDcRp2ed7LZxc
+	zdfJpZt8deW9XRAvMQH7GU9GDyuSZbcmz8zHoHXWw/DJl5yYXnbnW/fkSvbzGMAZMGx6TNA
+	p9+xVxJA0W3wTDkVOmfZ0vHgyL2/AmaqKh9is9/qMlg0FKwGq7PNkQKLJclE+ouUmizSc+M
+	ZuTvufqNm+fGIjfNGRsaJp5GhAHxPvIyN21b+FxQO7WvonB86Ps4rQkNe+AQXjFkhWKUJ85
+	8wNUSlYwcFXiFu8u+aWTHJLXVzI0x8stlNX+Xv8notPOTCzy62SOb15/MGbytlqryKtNA0Z
+	CNIPjTKYeO9h1to/NXnGxNF81y68hjF+ZfS++5KHNMHRd/6pCZs09rBziPvAMOErlttBKDW
+	gjU39Qot0s/JY/SLow3tMn1yWjWJgWpf53ZFLU1jbFe/lV+rHwhpeACQKW3m8L340/c/lSp
+	c5IxSiMgb9sADmT8MNHCnsLDrpwz4aHnR/SzhEeOkY7Zl05ZAHwnxy98TQ74Uy2wTILM05O
+	puU8k26Vbuadky+uUUoqxmR1FnDJQXpxb1+Nu6DSHks2anDCobOj0KToG8MroTiFdOKf2pb
+	yfyVCsn2EOpxbWuB89zLeIfpNuqWb+6Vrmqhl9Ndlq8q5WpfQ0ki1o2u3k61Kw8ps2rhCqM
+	INuk957vrhQtOus4E8vtdWluI9yDHSSxEOGqkkiiGhjCI5B1W37odE+wen2TyPnWAt5MbCh
+	pMzuw405OADW7gMgOHGrg1FzlNOssk+/8R5kn1muKSt/Q7cgEi
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 
-From: Stephen Chen <stephen@radxa.com>
+The latest official boot firmware configures TrustZone to restrict
+direct access to the QSPI controller. Any attempt to access it from
+the non-secure world causes an immediate board reset. This is the
+firmware Radxa ships and supports for this board going forward, so the
+restriction is permanent.
 
-Add I2C bus aliases (i2c16-i2c19) for the CCI (Camera Control Interface)
-I2C buses, allowing a stable numbering of these buses independent of
-probe order.
+Remove the QSPI flash node and its associated pinctrl states, mark
+GPIOs 12-17 as reserved, and protect the QSPI clocks in the GCC
+node to prevent the kernel from touching this hardware.
 
-Signed-off-by: Stephen Chen <stephen@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/kodiak.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 60 +++-------------------
+ 1 file changed, 7 insertions(+), 53 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-index b1d56f0b04bc..5ebaf63312f5 100644
---- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-@@ -58,6 +58,10 @@ aliases {
- 		i2c13 = &i2c13;
- 		i2c14 = &i2c14;
- 		i2c15 = &i2c15;
-+		i2c16 = &cci0_i2c0;
-+		i2c17 = &cci0_i2c1;
-+		i2c18 = &cci1_i2c0;
-+		i2c19 = &cci1_i2c1;
- 		mmc1 = &sdhc_1;
- 		mmc2 = &sdhc_2;
- 		spi0 = &spi0;
+diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+index efb14702ad5e..a31daac54c6a 100644
+--- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
++++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+@@ -522,6 +522,9 @@ &gcc {
+ 			   <GCC_MSS_Q6SS_BOOT_CLK_SRC>,
+ 			   <GCC_MSS_Q6_MEMNOC_AXI_CLK>,
+ 			   <GCC_MSS_SNOC_AXI_CLK>,
++			   <GCC_QSPI_CNOC_PERIPH_AHB_CLK>,
++			   <GCC_QSPI_CORE_CLK>,
++			   <GCC_QSPI_CORE_CLK_SRC>,
+ 			   <GCC_SEC_CTRL_CLK_SRC>,
+ 			   <GCC_WPSS_AHB_BDG_MST_CLK>,
+ 			   <GCC_WPSS_AHB_CLK>,
+@@ -760,28 +763,6 @@ &pon_pwrkey {
+ 	status = "okay";
+ };
+ 
+-&qspi {
+-	/* It's not possible to use QSPI with iommu */
+-	/* due to an error in qcom_smmu_write_s2cr */
+-	/delete-property/ iommus;
+-
+-	pinctrl-0 = <&qspi_clk>, <&qspi_cs0>, <&qspi_data0>,
+-				<&qspi_data1>, <&qspi_data23>;
+-	pinctrl-1 = <&qspi_sleep>;
+-	pinctrl-names = "default", "sleep";
+-
+-	status = "okay";
+-
+-	spi_flash: flash@0 {
+-		compatible = "winbond,w25q256", "jedec,spi-nor";
+-		reg = <0>;
+-
+-		spi-max-frequency = <104000000>;
+-		spi-tx-bus-width = <4>;
+-		spi-rx-bus-width = <4>;
+-	};
+-};
+-
+ &qupv3_id_0 {
+ 	firmware-name = "qcom/qcm6490/qupv3fw.elf";
+ 	status = "okay";
+@@ -921,6 +902,10 @@ wcd_tx: codec@0,3 {
+ };
+ 
+ &tlmm {
++	/*
++	 * 12-17: reserved for QSPI flash
++	 */
++	gpio-reserved-ranges = <12 6>;
+ 	gpio-line-names =
+ 		/* GPIO_0 ~ GPIO_3 */
+ 		"PIN_13", "PIN_15", "", "",
+@@ -1039,12 +1024,6 @@ pcie1_wake_n: pcie1-wake-n-state {
+ 		bias-pull-up;
+ 	};
+ 
+-	qspi_sleep: qspi-sleep-state {
+-		pins = "gpio12", "gpio13", "gpio14", "gpio15", "gpio16", "gpio17";
+-		function = "gpio";
+-		output-disable;
+-	};
+-
+ 	sd_cd: sd-cd-state {
+ 		pins = "gpio91";
+ 		function = "gpio";
+@@ -1224,31 +1203,6 @@ &pcie1_clkreq_n {
+ 	drive-strength = <2>;
+ };
+ 
+-&qspi_clk {
+-	bias-disable;
+-	drive-strength = <16>;
+-};
+-
+-&qspi_cs0 {
+-	bias-disable;
+-	drive-strength = <8>;
+-};
+-
+-&qspi_data0 {
+-	bias-disable;
+-	drive-strength = <8>;
+-};
+-
+-&qspi_data1 {
+-	bias-disable;
+-	drive-strength = <8>;
+-};
+-
+-&qspi_data23 {
+-	bias-disable;
+-	drive-strength = <8>;
+-};
+-
+ &sdc1_clk {
+ 	bias-disable;
+ 	drive-strength = <16>;
 
 -- 
 2.56.1
