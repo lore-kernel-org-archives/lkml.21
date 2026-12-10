@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910493;
-	b=5Q2OH4VzBmF9QbMXqJCCZyav7Vju6tznPRoqy8/BOO2bRqs2nCZR8l/p6GdJZAcNx2FN
-	 7uEkYl66KRQKpsA4xqd0d3qTxuZuln4e0mjVgwiz00LQ/BaOddsohhKEf9xb604YARKRP
-	 wzAZI2efCctdCwjhjpXcus104OP8hddlgrob89BWkXFeLVxJtGU1i0wDo7wdoWfU2Ld/C
-	 WQfFw4Yc3tbvT21mt8Xp8YbPXQYb1AAMastJjCoHTOo0ey4tzyxBxi66Xfn8VZEAsUHl+
-	 hTTc5a9Lr2aBYSN5ohtTYnhg80ycMvOkgyc8sjqfR18Bn/V7V4Wzlrfe0Rf6w4K5FLQ==
+	t=1796910501;
+	b=J8jAzgDjCD0FJXm4z2V3VAT6EN33AUS2P71y73kgBAYf35MAG4Z7f2A7vrNVrv8AnkpG
+	 +FNtvepr24J4ftz4P51YKh3bEYs7RidEURNE55JNWw0Z0tWiJtU70t2ctB9bV5qPtbY1/
+	 oEw5ZQPFVRtzYtkuWWRy7BC0h4PG05qCurSUwk9D/wmpYdEZPCF89/vCYi4B5eQ7rUvOS
+	 U2rRbTMNyoLLcO3S2FgR3o6X9268MO21YOxACpAuOI2+Z1yLGQFYbY0sxgnJe1iDD+A6H
+	 PHKlRB7gX5PFNsWHnVVvsvOBmPfNvFZfO/mnKSpvVgqmlG8iEHthVBN/6A6UY7+JiXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910501;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Gp7NEjD0awfQctBJ9dS+i3ieN66WawU5v6/TTHWCtt0=;
-	b=ETGvD6dNIlmwD90UAaiTwwE82ZRP3TotAViQx7KLckmEt78rIgiFPd6T0Xlaql2trFYn
-	 Cg6iU42hpc4+bL1wvhLyWKlAbhid5ag8Z7mMB3rwAueWKCdKNv1tj2WBOLaaAg0cf8A5/
-	 a3ChUba6fT3CHeA6JDRMZ/y7haCCr9IB8FdzKM965P12SyQwu8NA5USISA0P9xYqb5VDy
-	 LMNnngR0myp2aEghhkvWICC+woGfUXQgTZw4pKg2VxXE/RPDthtsFqtpWjL6WPn+ctoBb
-	 BpzXk7DWInfwiZSlpUWZWVOx1kMtdPh6aVkPauBW8oFdxLv4RHmfIKTUCglD/dGstlw==
+	bh=5NW3O0Y+X2hV/3T22Bf+G7d7aTCUH1s0ryAyFBLsWBo=;
+	b=srbmv92OTNWCE3M8GQhe1FBI6hVlNtW1wX/dDWcw627Oy4Fj9jkQUfJ95ITvkoCnN5cd
+	 6F9xLGEw0g4AIDONHklHKrCmZtVnpZJsYL7kgbx7gP+l6ebItI2KtCPqwzm0+kfLQRoSE
+	 Baz9ugrc4gfJ9JUw6S//9wzUSpYvNBezhv9zQZZ960KuHrDbLwHS/HL+r17wFz13B4iXJ
+	 rsvo5oNMNpRNP80P/+m6poT0GTKRLIB+hKRZhJq82p3NRotIrvDdurFUtsoT0WHvbTzTN
+	 YvvdoC2GyknZX0Cn70chl+/vSsN4CG2jDOaVxanCFnPHb1WLsorMLkuUnwH/xNL/rFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvZLRmZD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxI0IXnu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E473606A325;
-	Thu, 10 Dec 2026 13:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5889B606A329;
+	Thu, 10 Dec 2026 13:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvZLRmZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30EE91F0092B;
-	Thu, 10 Dec 2026 13:48:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxI0IXnu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFCC51F00A07;
+	Thu, 10 Dec 2026 13:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910493;
-	bh=Gp7NEjD0awfQctBJ9dS+i3ieN66WawU5v6/TTHWCtt0=;
+	s=k20260515; t=1796910501;
+	bh=5NW3O0Y+X2hV/3T22Bf+G7d7aTCUH1s0ryAyFBLsWBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QvZLRmZDcIgw7SgTyR11ElyTk3eSlmBaBqtx1CoS/sxi0G9Z7AIjlOYAF6eG37ui4
-	 Xr0c1ibd4MoSE3O2+oHHU9Tdbfq/1AWiYhvd3Y2bno6+AStOWteRKdTGsuK1u1IHnA
-	 zSSuL2pN64jYqtU+xZXeXX26hujux92QZ/q0G7OqNwjuWv28C9LCbVImnTQwWQTbdS
-	 Se9nwYIBZxNI3lCT6Y/bqT+GtX+8o46k0rT2WT1zk7tr/CSd/7sncCEvnIndc+c95t
-	 nPbcr4I2xc7PudzzzPYgchiKs5qYesTSLsl3pwIunyPoQWFsJS2QalSbGpoD7NxTBH
-	 BieDZdlw4Icuw==
+	b=PxI0IXnuDrmV7JTCvBmek4Ael7LEwxOtBKaGVT9VzdRmwf/JwuKPsHU2wrB5jsRVj
+	 MqyuE6JUqnlYJcljZ4NQaH3o9vqweKN2TToYPgTMGqtzm3GBDcUzFGIaUu7hWlBJv0
+	 1nK2T2OXyjhEW5ndPKf4GoXqcoUdmL6H/xMaPvKjogFRRQnm/eGTeIHczGcBKFJy91
+	 lX7PhAkTbxDPPMuyk9w18Ei4AKJ1983B7DmI1VCRzJqCFMREkDAzzxZmlFlhxJ9Uva
+	 x2Tupvqzl2rxTCHV7KTNQZY43oHWOv/C2XPR8u5YV6PUrvpHHStxlkJEHLDO/q34jD
+	 DTTqASNcpaeag==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Srinivas Kandagatla <srini@kernel.org>,
-	Anatolij Gustschin <agust@denx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 7/9] nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
-Date: Thu, 10 Dec 2026 13:46:27 +0000
-Message-ID: <20261210134717.2443039-8-lee@kernel.org>
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Carlo Caione <carlo@endlessm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Joy Chakraborty <joychakr@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 8/9] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
+Date: Thu, 10 Dec 2026 13:46:28 +0000
+Message-ID: <20261210134717.2443039-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
 References: <20261210134717.2443039-1-lee@kernel.org>
@@ -64,189 +71,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-eeprom_93xx46_read(), eeprom_93xx46_ew(), eeprom_93xx46_write_word(),
-and eeprom_93xx46_eral() all pass a stack-allocated u16 cmd_addr as
-tx_buf to spi_sync().  Stack memory is not DMA-safe under
-CONFIG_VMAP_STACK or DMA-capable SPI controllers.
+meson_efuse_read() and meson_efuse_write() only check for negative
+errors returned by meson_sm_call_read() and meson_sm_call_write(),
+silently returning 0 even when the Secure Monitor transfers fewer bytes
+than requested.  On a short read, the caller receives uninitialised or
+stale buffer contents.
 
-Move cmd_addr into the heap-allocated struct eeprom_93xx46_dev with
-cacheline alignment, serialised under edev->lock across all four SPI
-operations.
+Because SM_EFUSE_READ and SM_EFUSE_WRITE report the number of bytes
+transferred on success (the 0-return fallback in meson_sm_call_read()
+exists only for commands such as SM_GET_CHIP_ID that do not return a
+length), return -EIO whenever the returned byte count does not match
+bytes.
 
-Fixes: 06b4501e88ad ("misc/eeprom: add driver for microwire 93xx46 EEPROMs")
-Closes: https://sashiko.dev/#/bug/linux-d67d0811-56d4-4dbc-a558-75418ab48ad0
+Fixes: 7a0a6d0a7c80 ("nvmem: meson-efuse: Fix return value of nvmem callbacks")
+Closes: https://sashiko.dev/#/bug/linux-71835fd0-5997-41b3-b243-5008941c13c2
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvmem/eeprom_93xx46.c | 58 ++++++++++++++++++-----------------
- 1 file changed, 30 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/nvmem/eeprom_93xx46.c b/drivers/nvmem/eeprom_93xx46.c
-index 01c3c43095c8..8d67f92a2f8a 100644
---- a/drivers/nvmem/eeprom_93xx46.c
-+++ b/drivers/nvmem/eeprom_93xx46.c
-@@ -7,6 +7,7 @@
+v1 => v2:
+ - Reject any Secure Monitor return count != bytes with -EIO and update
+   the commit message to match
+ drivers/nvmem/meson-efuse.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
+index 029cad70a0af..c4e457c5ccc0 100644
+--- a/drivers/nvmem/meson-efuse.c
++++ b/drivers/nvmem/meson-efuse.c
+@@ -22,8 +22,12 @@ static int meson_efuse_read(void *context, unsigned int offset,
  
- #include <linux/array_size.h>
- #include <linux/bits.h>
-+#include <linux/cache.h>
- #include <linux/cleanup.h>
- #include <linux/delay.h>
- #include <linux/device.h>
-@@ -87,6 +88,7 @@ struct eeprom_93xx46_dev {
- 	struct nvmem_device *nvmem;
- 	int addrlen;
- 	int size;
-+	u16 cmd_addr ____cacheline_aligned;
- };
+ 	ret = meson_sm_call_read(fw, (u8 *)val, bytes, SM_EFUSE_READ, offset,
+ 				 bytes, 0, 0, 0);
++	if (ret < 0)
++		return ret;
++	if (ret != bytes)
++		return -EIO;
  
- static inline bool has_quirk_single_word_read(struct eeprom_93xx46_dev *edev)
-@@ -129,28 +131,29 @@ static int eeprom_93xx46_read(void *priv, unsigned int off,
- 	while (count) {
- 		struct spi_message m;
- 		struct spi_transfer t[2] = {};
--		u16 cmd_addr = OP_READ << edev->addrlen;
- 		size_t nbytes = count;
+-	return ret < 0 ? ret : 0;
++	return 0;
+ }
  
-+		edev->cmd_addr = OP_READ << edev->addrlen;
-+
- 		if (edev->pdata->flags & EE_ADDR8) {
--			cmd_addr |= off;
-+			edev->cmd_addr |= off;
- 			if (has_quirk_single_word_read(edev))
- 				nbytes = 1;
- 		} else {
--			cmd_addr |= (off >> 1);
-+			edev->cmd_addr |= (off >> 1);
- 			if (has_quirk_single_word_read(edev))
- 				nbytes = 2;
- 		}
+ static int meson_efuse_write(void *context, unsigned int offset,
+@@ -34,8 +38,12 @@ static int meson_efuse_write(void *context, unsigned int offset,
  
- 		dev_dbg(&edev->spi->dev, "read cmd 0x%x, %d Hz\n",
--			cmd_addr, edev->spi->max_speed_hz);
-+			edev->cmd_addr, edev->spi->max_speed_hz);
+ 	ret = meson_sm_call_write(fw, (u8 *)val, bytes, SM_EFUSE_WRITE, offset,
+ 				  bytes, 0, 0, 0);
++	if (ret < 0)
++		return ret;
++	if (ret != bytes)
++		return -EIO;
  
- 		if (has_quirk_extra_read_cycle(edev)) {
--			cmd_addr <<= 1;
-+			edev->cmd_addr <<= 1;
- 			bits += 1;
- 		}
+-	return ret < 0 ? ret : 0;
++	return 0;
+ }
  
--		t[0].tx_buf = (char *)&cmd_addr;
-+		t[0].tx_buf = &edev->cmd_addr;
- 		t[0].len = 2;
- 		t[0].bits_per_word = bits;
- 
-@@ -187,30 +190,29 @@ static int eeprom_93xx46_ew(struct eeprom_93xx46_dev *edev, int is_on)
- 	struct spi_message m;
- 	struct spi_transfer t = {};
- 	int bits, ret;
--	u16 cmd_addr;
-+
-+	lockdep_assert_held(&edev->lock);
- 
- 	/* The opcode in front of the address is three bits. */
- 	bits = edev->addrlen + 3;
- 
--	cmd_addr = OP_START << edev->addrlen;
--	cmd_addr |= (is_on ? ADDR_EWEN : ADDR_EWDS) << (edev->addrlen - 6);
-+	edev->cmd_addr = OP_START << edev->addrlen;
-+	edev->cmd_addr |= (is_on ? ADDR_EWEN : ADDR_EWDS) << (edev->addrlen - 6);
- 
- 	if (has_quirk_instruction_length(edev)) {
--		cmd_addr <<= 2;
-+		edev->cmd_addr <<= 2;
- 		bits += 2;
- 	}
- 
- 	dev_dbg(&edev->spi->dev, "ew %s cmd 0x%04x, %d bits\n",
--		str_enable_disable(is_on), cmd_addr, bits);
-+		str_enable_disable(is_on), edev->cmd_addr, bits);
- 
--	t.tx_buf = &cmd_addr;
-+	t.tx_buf = &edev->cmd_addr;
- 	t.len = 2;
- 	t.bits_per_word = bits;
- 
- 	spi_message_init_with_transfers(&m, &t, 1);
- 
--	lockdep_assert_held(&edev->lock);
--
- 	gpiod_set_value_cansleep(edev->pdata->select, 1);
- 
- 	ret = spi_sync(edev->spi, &m);
-@@ -232,7 +234,8 @@ eeprom_93xx46_write_word(struct eeprom_93xx46_dev *edev,
- 	struct spi_message m;
- 	struct spi_transfer t[2] = {};
- 	int bits, data_len, ret;
--	u16 cmd_addr;
-+
-+	lockdep_assert_held(&edev->lock);
- 
- 	if (unlikely(off >= edev->size))
- 		return -EINVAL;
-@@ -240,19 +243,19 @@ eeprom_93xx46_write_word(struct eeprom_93xx46_dev *edev,
- 	/* The opcode in front of the address is three bits. */
- 	bits = edev->addrlen + 3;
- 
--	cmd_addr = OP_WRITE << edev->addrlen;
-+	edev->cmd_addr = OP_WRITE << edev->addrlen;
- 
- 	if (edev->pdata->flags & EE_ADDR8) {
--		cmd_addr |= off;
-+		edev->cmd_addr |= off;
- 		data_len = 1;
- 	} else {
--		cmd_addr |= (off >> 1);
-+		edev->cmd_addr |= (off >> 1);
- 		data_len = 2;
- 	}
- 
--	dev_dbg(&edev->spi->dev, "write cmd 0x%x\n", cmd_addr);
-+	dev_dbg(&edev->spi->dev, "write cmd 0x%x\n", edev->cmd_addr);
- 
--	t[0].tx_buf = (char *)&cmd_addr;
-+	t[0].tx_buf = &edev->cmd_addr;
- 	t[0].len = 2;
- 	t[0].bits_per_word = bits;
- 
-@@ -319,29 +322,28 @@ static int eeprom_93xx46_eral(struct eeprom_93xx46_dev *edev)
- 	struct spi_message m;
- 	struct spi_transfer t = {};
- 	int bits, ret;
--	u16 cmd_addr;
-+
-+	lockdep_assert_held(&edev->lock);
- 
- 	/* The opcode in front of the address is three bits. */
- 	bits = edev->addrlen + 3;
- 
--	cmd_addr = OP_START << edev->addrlen;
--	cmd_addr |= ADDR_ERAL << (edev->addrlen - 6);
-+	edev->cmd_addr = OP_START << edev->addrlen;
-+	edev->cmd_addr |= ADDR_ERAL << (edev->addrlen - 6);
- 
- 	if (has_quirk_instruction_length(edev)) {
--		cmd_addr <<= 2;
-+		edev->cmd_addr <<= 2;
- 		bits += 2;
- 	}
- 
--	dev_dbg(&edev->spi->dev, "eral cmd 0x%04x, %d bits\n", cmd_addr, bits);
-+	dev_dbg(&edev->spi->dev, "eral cmd 0x%04x, %d bits\n", edev->cmd_addr, bits);
- 
--	t.tx_buf = &cmd_addr;
-+	t.tx_buf = &edev->cmd_addr;
- 	t.len = 2;
- 	t.bits_per_word = bits;
- 
- 	spi_message_init_with_transfers(&m, &t, 1);
- 
--	lockdep_assert_held(&edev->lock);
--
- 	gpiod_set_value_cansleep(edev->pdata->select, 1);
- 
- 	ret = spi_sync(edev->spi, &m);
+ static const struct of_device_id meson_efuse_match[] = {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
