@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902664;
-	b=vn5tC4Cs2GvSbKm28MwrIFaFeK7FkaE7Ij7UwHH3zmx8jYgsX/jSulC4ARK8qxhcABl7
-	 iQnuuu90NRxXasLedOQJpiNWI/5tS8N49/4+mlU2JCOpQdcbpEaiA3E3B5RSufjtK73t4
-	 PCOAGjDbUSC+ZfzVaYbicb9zHHt0eBLVDHX0RbYlRZHMysXjGUeXAZKx7Y0RUJm0x7Uax
-	 MnGlEJUWCBa1h0c2KJcQqxtzrTQaojhv7sTpuXdzUNg0Y0Hq/N0inug5WAnxUHsaIoj12
-	 cUkWnCseyp9lBg/FfkOs+Pt0r3QFQuUlChTBGq3Ob48BfdmbcTimakm9Z3l3AlkumiA==
+	t=1796902665;
+	b=zS0AVeNDcfshig6iEzMMwmqR0Lxgsr4Oxd9C9hAhsuogHBwVxeY/u+oIM+kFWL4KeCoL
+	 a497t9BHN2X0aYp7PJ4OFwC7n21ueYJaaWh2TcJFpsLGtLt7xFZd18zjZxADDOCJGiZ8W
+	 3nEMe1KzYCUFq+kvecRj2CMuQ9FZ5zttOlY2iiM3AXGMr/YO4zk6Sk4LN/7jeDXqWxXQg
+	 RbLGZHyLxDGUxCP9e+Hq1NteCjADwuiSObjEdAr5mnHBHURsb5TELweXMc9BcMTmNxFa6
+	 ZDXqUdV+VYEHa5uzNHSWR7XQzfXvFWV/DH44gfYZAqAoicH3tIAJFzkGxPsUVG6goug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902665;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=WofhM2RvYFc50SWDUsGHYvQz/LDwhRuVI1otjU5tVlE=;
-	b=RIj2RwyQCdCXLRcfhvfJ8LtDeZFTvo9OshKMcyNEPXOpKOxIgW3zDq2YOn7fe8E/USOy
-	 frjT0D0get3mFGX79j+gMCl1+KZkakxhD7zH3M1WJt57DiHY372c5ZqV4rTa3S/VVvCbe
-	 uS4bMKOp6qcvDlRtR4a3vHTwcZhel4Fq36Fe5XpfBxqfj8EFICbHG+yKqBUSISZbGTWpN
-	 AFpEMmNPdzn9X4+C+GBcFt11KiggNXEcJj6QI3/v+RLkCenPgYl0bEJdm7zwszcB7jFyK
-	 Pvddr1toGl4baHFecCggJ8e3vtNorJPdkgbyO1bIP4hDURJlqWtqEcm3IIT4A7lKgTg==
+	bh=gSbquskPr2xnl5LHMoYgUCPaLe0pbEOItLQXRXsn1y8=;
+	b=CeZr8vvkMDlZEmlpNs983yKKGeHAEqoiyIWh7rbRvNfvO6yDX2OQ8Kk2DIFVBRL2ENhs
+	 CxLQOMd7i3jSLTzC+WqtgCFrB69Su5MmRBiHRPdXbbpyYSQns60ltj9eBeTap9mUpDyV6
+	 arSJBV1u5k1ujnUH6Q0S4p8LRxalH0UJLy77Liyhs0fOPJCGuxJ0TI+b3xWhVq17Sw2Vw
+	 CAn0YyW1ECd4ozI5h1YyotirEUs5KHpDyXH3HZhKrblgJUqTi1bN6l3UKrBoOYxpjohQj
+	 pMr44eXWmkdufHPvnwwSRSsH8Wmq0/GMPxwkIntMmRmE6sAHGb86fNTsR8vnfFFeNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v7h0bBvx;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BkaNnDPb;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AF5606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67AF5606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195C5606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195C5606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v7h0bBvx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BkaNnDPb
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 5F803C08CBA;
-	Thu, 10 Dec 2026 11:37:56 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id CA3371A1A13;
+	Thu, 10 Dec 2026 11:37:43 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DFED4604ED;
-	Thu, 10 Dec 2026 11:37:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E075F11ED2758;
-	Thu, 10 Dec 2026 12:37:39 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9F875604ED;
+	Thu, 10 Dec 2026 11:37:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 45A0411ED1F9B;
+	Thu, 10 Dec 2026 12:37:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796902660; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796902662; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=WofhM2RvYFc50SWDUsGHYvQz/LDwhRuVI1otjU5tVlE=;
-	b=v7h0bBvxFOIEZV/BS3C80W5PpNve2KUlhZfBmRrx3g0AJ5h5NIvJhnDlivGyoRSLmFpAug
-	evLIdTWo8peD5QxK6ubmrBnfVZRoDk0KDFll3cVveAWRFnPwynNOA9RjQ6ppT4XKr6aOhQ
-	zekiXH/qoLxyhR47hmcksYoEW5ncuyAkrOkTE+iBK5ZseruKCSzhB3TOnrYS18Ok/oR+01
-	AhfnlOPxfU8dNlIyPH/9BiicB5TZgr0RgNGaZN5jZTuJiIHr9fGs6aCGW6X1Uze8rTM1tR
-	3oYpmrcW28m0snChmzx5AkhbGjTSEmd9xXAeU1wq5h6d0pkYu6bjyVXMNOeN7A==
+	bh=gSbquskPr2xnl5LHMoYgUCPaLe0pbEOItLQXRXsn1y8=;
+	b=BkaNnDPbxuceBjCwj/S/Xp3+/jvrDZjOPqpQviZ83CFY9yHLG3LN5nTdXOfnUAYDQx1bok
+	MUJxKz0o7pDqhNQV0GyrOwq6/sPSOkQFVLez3zWKDnZ2aG6e4x84e1YBzlZatgc88OQIOF
+	Ql8m33u0aiA97pncOSQWojPmG7yCnlvffyEK5UpuDlK9COpNjft3hq1m5DH6X4uRVENPR8
+	jNecJi+24u4GXwNI47fiFnXaKU+qgvH5Yowfa4PIgC7rhbSuVWoAyHAqqPWUkvbkGxAQed
+	4c31hFoRgJQE7kdSouBR/dbbEgqgwY4qJ34WkNI03PQyPapyWekXtffYFb6kdg==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Thu, 10 Dec 2026 12:37:23 +0100
-Subject: [PATCH v4 3/4] mtd: rawnand: cadence: Size the bounce buffer
- correctly
+Date: Thu, 10 Dec 2026 12:37:24 +0100
+Subject: [PATCH v4 4/4] mtd: rawnand: cadence: Serialize the bounce buffer
+ resize
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-perso-upstreaming-rawnand-fixes-v4-3-242fb5974d29@bootlin.com>
+Message-Id: <20261210-perso-upstreaming-rawnand-fixes-v4-4-242fb5974d29@bootlin.com>
 References: <20261210-perso-upstreaming-rawnand-fixes-v4-0-242fb5974d29@bootlin.com>
 In-Reply-To: <20261210-perso-upstreaming-rawnand-fixes-v4-0-242fb5974d29@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
@@ -75,82 +75,52 @@ To: Richard Weinberger <richard@nod.at>,
  Piotr Sroka <piotrs@cadence.com>
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
+ Miquel Raynal <miquel.raynal@bootlin.com>
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-A 16kiB default is pretty big. Many devices feature 2 or 4kiB pages,
-which would be wasting several kiB or RAM for no good reason.
+The ->attach_chip() hook may replace the controller driver buffer. This
+has always been done without any paricular care (now with krealloc(),
+formerly using kfree() and kmalloc()). On a multi-chip controller, chips
+are registered as soon as they are scanned, offering an access to the
+driver's buffer while a second chip could be attached and force resizing
+of the buffer. In case the former chip is already in use, an UAF may
+happen.
 
-Even though 16kiB is big, Sahiko complained that this buffer is only
-resized after the BBT scan, which might be problematic if a chip had
-pages bigger than 16kiB. As of today, I know no device like that, but
-keeping this situation is not future proof.
-
-Since this buffer is first used during the identification phase (few
-hundred bytes needed), we can use 2kiB as a pretty safe default, which
-would also cover all the usual small chips. Resizing this buffer is
-therefore only needed for pages > 2kiB (or OOB > 64B) and should happen
-before BBT scran.
+Serialize the resize with cdns_ctrl->controller.lock, which is already
+taken around every data transfer.
 
 Fixes: ec4ba01e894d ("mtd: rawnand: Add new Cadence NAND driver to MTD subsystem")
-Cc: stable@vger.kernel.org
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- drivers/mtd/nand/raw/cadence-nand-controller.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ drivers/mtd/nand/raw/cadence-nand-controller.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mtd/nand/raw/cadence-nand-controller.c
-index 346d4775f6ef..49c500118819 100644
+index 49c500118819..3e49a1ccdfd0 100644
 --- a/drivers/mtd/nand/raw/cadence-nand-controller.c
 +++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
-@@ -2973,8 +2973,17 @@ static int cadence_nand_attach_chip(struct nand_chip *chip)
- 	chip->ecc.read_oob_raw = cadence_nand_read_oob_raw;
- 	chip->ecc.write_oob_raw = cadence_nand_write_oob_raw;
+@@ -2976,13 +2976,17 @@ static int cadence_nand_attach_chip(struct nand_chip *chip)
+ 	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size) {
+ 		u8 *buf;
  
--	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size)
-+	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size) {
-+		u8 *buf;
++		mutex_lock(&cdns_ctrl->controller.lock);
+ 		buf = krealloc(cdns_ctrl->buf, mtd->writesize + mtd->oobsize,
+ 			       GFP_KERNEL);
++		if (buf) {
++			cdns_ctrl->buf = buf;
++			cdns_ctrl->buf_size = mtd->writesize + mtd->oobsize;
++		}
++		mutex_unlock(&cdns_ctrl->controller.lock);
 +
-+		buf = krealloc(cdns_ctrl->buf, mtd->writesize + mtd->oobsize,
-+			       GFP_KERNEL);
-+		if (!buf)
-+			return -ENOMEM;
-+
-+		cdns_ctrl->buf = buf;
- 		cdns_ctrl->buf_size = mtd->writesize + mtd->oobsize;
-+	}
- 
- 	/* Is 32-bit DMA supported? */
- 	ret = dma_set_mask(cdns_ctrl->dev, DMA_BIT_MASK(32));
-@@ -3139,7 +3148,12 @@ static int cadence_nand_init(struct cdns_nand_ctrl *cdns_ctrl)
- 	if (!cdns_ctrl->cdma_desc)
- 		return -ENOMEM;
- 
--	cdns_ctrl->buf_size = SZ_16K;
-+	/*
-+	 * Allocate a scratch buffer for the identification phase which already
-+	 * covers the typical case of a 2kiB pages chip. This buffer can (only)
-+	 * grow when chips with a bigger geometry are attached.
-+	 */
-+	cdns_ctrl->buf_size = SZ_2K + SZ_64;
- 	cdns_ctrl->buf = kmalloc(cdns_ctrl->buf_size, GFP_KERNEL);
- 	if (!cdns_ctrl->buf) {
- 		ret = -ENOMEM;
-@@ -3197,13 +3211,6 @@ static int cadence_nand_init(struct cdns_nand_ctrl *cdns_ctrl)
- 		goto unmap_dma_resource;
+ 		if (!buf)
+ 			return -ENOMEM;
+-
+-		cdns_ctrl->buf = buf;
+-		cdns_ctrl->buf_size = mtd->writesize + mtd->oobsize;
  	}
  
--	kfree(cdns_ctrl->buf);
--	cdns_ctrl->buf = kzalloc(cdns_ctrl->buf_size, GFP_KERNEL);
--	if (!cdns_ctrl->buf) {
--		ret = -ENOMEM;
--		goto unmap_dma_resource;
--	}
--
- 	return 0;
- 
- unmap_dma_resource:
+ 	/* Is 32-bit DMA supported? */
 
 -- 
 2.56.0
