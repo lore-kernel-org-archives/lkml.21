@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796877317;
-	b=pj6e4O+Z7JIA0aJGhm/VgL+RAnmhxPs1t7IIYIrriCNWcOKLkmweA/k9J3FGXGGZAVY2
-	 zxkx45rWOuBjznxltjhKk4us8YWc0KFICUOZ7jFb2FMA+Xb5OGlFPlWtRRND91ROnR8XN
-	 2cmdOKpa+u3A8M8B6PL9ke4ehivnHwj/HkY4ZpIQSIzlTxGw6LmAta0NrKT0itZr4VVs0
-	 BURZcjXeHG8GFVCUbKDafDZpIz5+F5mEuHckmNaHHifFiBfBJy2z07yhdp4kpL05ZQuR2
-	 ThpS5+oi1H7gdKm6DePLyXtoCNsntOfbUKAU7SMk28e01YLHWPVys2XYS2cCgMqcHfQ==
+	t=1796877385;
+	b=Tc0Dij30GLMOdHpQm/VMV5oRsTe7EufN9ythhFXWojE0hBU+QgZGmdO9YwErDaxSaMoJ
+	 PXPKceUwWqxo/E1VgIuPPpmE0nTst3Oy3jruFQJfSXvemLa+2XorB7IEtWs8Gfj8DzT17
+	 f5Z06RlFvE4jJLyJektKQD2+S/73/gbkN6n/7j3f9wyXV/QlTIl6Cid55hMdyHYnIqUKd
+	 nFLeDE/E062Re70iPodjQkt2ETpKl+3prbH8jJTFnANu9GIPQO9SWtRMC7wmDLDK02uEN
+	 TkVbW6cKSJpgCJzqkPb2LIMXen3scn8vESHhL+vFibtrtRjT6LMbI4YPip1AnXibmXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877317;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877385;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q3Q7e4P/RfDMOL3tje6pGutC0Hpcl+mrTWtvtwoPaaU=;
-	b=yalKw9Ado08vGL8zpWpSXpuUHVJKACv7kX+nbDHTdzuGwm+wUiIbL1qiKEyWOUPblZTa
-	 Rp6whV0X0za59fIpfdiHMeVzjBFfhk6gU+hASrMTpkr/F+4YaYmBGjwFrLCJYR18rHZ05
-	 DvMNTuU+QB5F2FskD49nfd+nPYD0Miu3/Zg4L3sOet6tIHujuDHU/R32R5cQPo7oGGdJ1
-	 DcQFR1pogCSU5PjwdV23d20398HTSkz5RSIjgnUvRNf0cGHlBwvHqSDyYYbvR1C2lmT5R
-	 nJROkl5xRcefcyuycUdpcSExFiVcxgsPrWgP8/0VLjmsZAPlKV0piP28Kaiey6JAmpw==
+	bh=PhXhSqhMa6JLkbZ9l/Lmjcd6rWrcG/Opn2dV728L01E=;
+	b=AwutAiZFzy2zxifRj26DMpLt6epLnHQftCPquGWO/HF0PjXhjG9xHCD0lZ2tdtKxZEOC
+	 zfuorFgsWp/gpQkqI577RaKS7QRdCdIyBMrA6KmbU1Fi8eJTHWhoUo67TNvXzSjK7xoe3
+	 JVIQvpBIkO4lx/BtQlakWHIdAkjAYjBpZYwPuZXrCMOivoW8Uom+M2eIoZjx54JHdvu56
+	 jMpdQ9Fnqq6lwaBWGz5ZnerBfgQSdZfVERXTN+3nazFCjeyBF5q0aiACIZdMZnGzY2gZC
+	 Iv2PaKxUr1S13m/3i3pci/prmBj5oF/kjeEaGrhs1UNhTB6DccPwMBthhH9GXaw+ASw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJAJGNVq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P8caCQQo;
+	arc=none smtp.remote-ip=95.215.58.122
+Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8432606A31A;
-	Thu, 10 Dec 2026 04:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A787A606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A787A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJAJGNVq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C561F0092B;
-	Thu, 10 Dec 2026 04:35:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796877317;
-	bh=q3Q7e4P/RfDMOL3tje6pGutC0Hpcl+mrTWtvtwoPaaU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NJAJGNVqrw9dTd2e4wZwPxu6vyDd2/3B5IrU4Gm5bT7seWVu6QkvvW9UCyZ3sy2PZ
-	 X5J15UzTQBc1BLFq4RyolfKh7DJa3L/9fuJkpNX+xPyr680UyREfNiBDlUc1EwBk98
-	 adu+ICaKEZCzEX/8f80/CX9L/l0a0m+wkLf5bymE+rNnsCrB7nNiCbqlvqgcUmvN8F
-	 YondTPoH4WkfVgK449IlIy4+HOWJ0zlJEeeGRjXMjh/AganwdNxXhS1Dukl7X77pfd
-	 dHGCxggFFn+TCeqr+DD5XnqBaTx7N6wsed9W3qKyte5j+7s2Def/Fc2DH9E6K3jMUY
-	 o+OHus2+eQ7FA==
-Date: Wed, 9 Dec 2026 20:35:15 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Alireza Haghdoost <haghdoost@uber.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 00/21] perf dso: Per-binary-type DSO data cache for
- lazy symbols
-Message-ID: <axosA1-B1JseJKWc@google.com>
-References: <20261206224731.3306351-1-namhyung@kernel.org>
- <CA+w=M=QMQBwoFN5KVEc8MmsNShi1hZZD1douVYKBxSF0xYkwkg@mail.gmail.com>
- <20261208214526.2301690-1-irogers@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P8caCQQo
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fCGezpL3vhUiFb1H6/AIQmqT0YLCZJ/hNL3BShXqf8Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796877382; v=1; x=1797482182;
+ b=P8caCQQoilpNGOVx4NEGcjd6XT4jGKBoCOQgadBVD03H/7pQcyZOT6qDYt8hXlLVEALsKQ7U
+ YHSjgLUdVF+Ipg9m1d+o0UnEp4VkLKSdxxi1PWSFXhds2F+Gaa1o//q2ugfjpG0bUzk0ZklAtwv
+ e5NdILJd7KeLb29e1rKmKSjI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8fe5e0e627652b8b;
+	Thu, 10 Dec 2026 04:36:22 +0000
+X-Mizu-Trace-ID: 8fe5e0e627652b8b
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 04:36:11 +0000
+From: Hao Li <hao.li@linux.dev>
+To: Junseo Lim <zirajs7@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
+Message-ID: <axoo1mM5wfP4HA31@fedora>
+References: <20261208140254.6380-1-zirajs7@gmail.com>
+ <axggXZKGbHx-nUXi@thinkstation>
+ <axjpX7iENU4Dx_6K@srsys-zirajs>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,50 +65,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208214526.2301690-1-irogers@google.com>
+In-Reply-To: <axjpX7iENU4Dx_6K@srsys-zirajs>
 
-On Tue, Dec 08, 2026 at 01:45:26PM -0800, Ian Rogers wrote:
-> On Tue, Dec 8, 2026 at 12:20 PM Alireza Haghdoost <haghdoost@uber.com> wrote:
-> >
-> > Almost all the pread64 calls left are from the load-time alias pass.
-> > dso__load_alias_names() reads both names of each .symtab/.dynsym pair
-> > through syms_ss->fd. The 338 MiB binary has 429k .dynsym entries. This
-> > series doesn't touch that path.
-> >
-> > My earlier cache prototype didn't help at sample time either.
-> > Buffering the alias pass did. Based on my measurements, a short-lived
-> > buffer on the loader's open fd took perf script from
-> > 2.65 s to 1.90 s for about 1.5 MiB more RSS. I can send that as a
-> > follow-up on top of this series if you think it's worth it.
+On Wed, Dec 09, 2026 at 02:40:18PM +0900, Junseo Lim wrote:
+> On Tue, Dec 08, 2026 at 04:00:16PM +0000, Harry Yoo wrote:
+
+[...]
 > 
-> Just a heads-up so we don't duplicate work: in v13 of my symbol-shrinking
-> series (sending shortly), I have a patch addressing this exact load-time
-> alias path directly from syms_ss's already-loaded .strtab/.dynstr Elf_Data
-> buffers instead of issuing pread()s at all.
-
-Right, it should use the already available data.
-
+> > IMHO it's enough for barn_put_full/empty_sheaf() to handle this by
+> > racily reading nr_empty/nr_full to solve the problem (just like what
+> > rcu_free_sheaf() does now) or am I missing something?
+> > 
 > 
-> For non-IFUNC groups it deduplicates identical .symtab/.dynsym entries
-> in-place by comparing the raw ELF names in Elf_Data, so surviving exported
-> symbols stay lazy with zero pread(), zero extra buffer allocation, and
-> zero load-time demangling. For true distinct aliases and IFUNCs it reads
-> the names from Elf_Data without pread(), and for bulk dso__named_symbols()
-> walks (like perf probe --funcs) it sorts pending symbols by name_off and
-> reads through a 32 KiB sequential pread() buffer.
+> The problem is that the task can be preempted/migrated after the check,
+> and other CPUs can pass the same check concurrently.
 
-Sounds good, but for lazy loading, I think the data cache would do the
-work transparently although it uses only 4 KiB buffer.  It seems your
-version would perform better though, but not sure how much.
+Maybe we could add a MAX_FULL_SHEAVES check inside the critical section of
+barn_put_full_sheaf to keep the full sheaves within the limit. That seems like
+a simple way to limit the full sheaves.
 
+(There is still a corner case though. For example, if the barn happens to be
+empty, one CPU might end up adding a full sheaf via
+__pcs_replace_empty_main->barn_put_full_sheaf due to contention, and another
+CPU could immediately replace the full sheaf with a empty sheaf via
+barn_replace_empty_sheaf. That would increase the empty sheaf count by one and
+leave the full list empty again. If a lot of these sequences happen in
+parallel, the empty sheaves could go over the limit with no hard upper bound,
+even though the number of full sheaves stays within the limit.)
+
+I feel like empty sheaves have very little memory overhead, so maybe letting
+them go over the limit would be more flexible?
+
+-- 
 Thanks,
-Namhyung
-
-> 
-> I'd be curious to hear what that does to the 891k pread64 count and RSS on
-> your 338 MiB binary!
-> 
-> Thanks,
-> Ian
+Hao
