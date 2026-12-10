@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891501;
-	b=SwpLUwSo4sWCOoQ4qbbgaZc7vQCJYBS4u17OumLBCuDpVjhLQopcjoqR+0QIrvK46q/W
-	 rMenjtL4Xa18J39i0xpae3XYXK7Sg/vUthR4n3j32WAxZbgsuxkLVQdELy7Gjw58sk8Ua
-	 b+hqQVDfVrbgLI0MELevZImqt1e3Fn7BMiEIEFFQfPCzO0UOenKN8OYLQ0ST5yu3w0tug
-	 fbhAJFCz+ZNhjh6Qivp7UhQtCue9C81UiUTUVeIo49lYfcELPTd77mENg+4z5GbsIaDKq
-	 NYcmF7+zZbSGeC2TPwlfSDPd8Of31xec7rXKpFlI3jqTKFqNABarnIzufPQP4MUiJwg==
+	t=1796891517;
+	b=UPvxYE6B9pCJFotFulWapOvynGoz9XuFz4bVEeT+gaGEyQOMWCVN1EyB+fPR2yjOJa/r
+	 0TkQU7vFXYZh1H191nXwQ41Ume50BmBg1Uk4G01VEvRJGx98zvplBg/V4T6yuYmlc3R7l
+	 Q0Z5LwHhIO0LLD8G+JRSkcMxlEAfs7rpPQrbSGq+9frqoQwJryI4JkuPYLeNcHypGqGC3
+	 YmhOYrzMYilS3FBiaJhFTz+1EaGUi/5PLbBnOKWNyBz3WiqYCw7JiBuPBY+IOdW3d8IVz
+	 Prfu6CEmMzRnU6poco0UaGPOYRNhNZKgX2D+vi1hAXZriFdWUDu9R3VxWtjrmfREjkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891501;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=RH36KhHc9qSjPs++bgCtKUH6bUBtOiprhlTi/0TYeF0=;
-	b=qJqEUH2bQSwfKQ6d5c17V7avWBMhLls3Vj/oLz/k7fojmNNnMIjxSq5bs4ImL5d4HnwM
-	 sWnogePotZjQGTlxMfxmbmUoOADAQrdWKBavJeHNC9cGn6p/VwGkjVcUJSkuQci+cp+Zl
-	 ADYjEMaQ41pSZpfGB9a04ianZ4SsFGJ970Z/AO5ttPSQVFlsYMqVDZE9ST9xIfq6Z61iG
-	 bKZuSw5MSGBEGp2oANX4SNrEz4gKnaioDxMxNNZtHxulpI8axBf81KMlytp0qotXXALUg
-	 YtlHr+p0WM8Id026pSQ1kX8fxy8a2edfWNqnfYJojMJ67HiQHSjJlYylBaFVVUTConA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891517;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=tkSqe8FBnvHp2FOyYV1rAWyBQ97git3Pr8ZiyHqnJaY=;
+	b=bv6U9/CYOUKBh+XzZq8p6jQRx8XTZIQdrea24C5YacBM2qJlxQti2G1e0L6sPRv/yEyQ
+	 6wbrBxVxDsjKdESnXUFL0OPhmhl4FlR+IzTvLeae6PX7iV2HRQzBFmXK1/ri2p9VcY4OO
+	 vcotNGj8fruE8XgzyW9v/1ZntFhPa3z6X/kcc97zRxkuD8jYmGAKiK33royJOu3DSGXaN
+	 lIgF9Sus5FOcA2evKdxlVAWmF+arrv9+e3icgswbpO50C19laZhCFCja7cS4qz94yhN0s
+	 gszq1CZ54ga/hx6rdUjJ7slh1bb0sVF5D0LvLde60k1+9QcqQlErjwrOdB5G6ZWMkOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=x1ztbRVk;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="ufGJHD/I";
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A55606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A55606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD3D606A31A;
+	Thu, 10 Dec 2026 08:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD3D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=x1ztbRVk
-DKIM-Signature: a=rsa-sha256; b=x1ztbRVk8p3md8h6/L2F4NHqwkoBKuj8Rx9NJeKP0Ha8+GbNIERxNSM+dn9nMf7YkTku7aRjbHfGJHQl0RcUNO7MTLaH99tFMcRalH+p1ogTbRC7LNfzzV90fQWAyDCu1Zrih55kQYhEgMJevCezYs/LaGuttKJ59Ga0I9j1p5HBGUVJKttkgGmRnkHwO7exI12iwEpdVGJ5m1ySAoOOvm6KLGfVGalUlKpvLRuP+Juds9Er6JVSD1I343T1J6GmP8rj1mqZ6mSPBFQ/ljouaE9yMj7KMzzn85jvnEHTyLlFNY4kewjT/oS3BFAATywGHpog5a1h8yLShKKXPSGKZw==; s=purelymail2; d=purelymail.com; v=1; bh=f+VWjPC3eyzVse3QdihbXu/92XRQe/PMBEypdwrbVMs=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1007661824;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 08:31:08 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbZYR-00000002icK-14oS;
-	Thu, 10 Dec 2026 09:31:07 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>,  Benjamin Tissoires
- <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?= <lains@riseup.net>,
-  Bastien Nocera
- <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason Gerecke
- <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,  Johan
- Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,  Sasha Levin
- <sashal@kernel.org>,  "Mario Limonciello (AMD)" <superm1@kernel.org>,
-  Kwok Kin Ming <kenkinming2002@gmail.com>,  linux-input@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  linux-usb@vger.kernel.org,
-  greybus-dev@lists.linaro.org,  linux-staging@lists.linux.dev,
-  bpf@vger.kernel.org,  stable@vger.kernel.org,  Jiri Kosina
- <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <20260601083642.908433-3-lee@kernel.org> (Lee Jones's message of
-	"Mon, 1 Jun 2026 09:36:11 +0100")
-References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-Date: Thu, 10 Dec 2026 09:31:07 +0100
-Message-ID: <877bhhy1tg.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ufGJHD/I
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jlQsz5fCQzKnyh;
+	Thu, 10 Dec 2026 09:31:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796891511;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tkSqe8FBnvHp2FOyYV1rAWyBQ97git3Pr8ZiyHqnJaY=;
+	b=ufGJHD/Ixyw0RhGdAHBDUrhTwZVhn3qmAA7WAoLLpzUQJIq+tsY+RHWN33tdGI95jmvFFj
+	TOxz9c40RRlEdxhuU404rvcyJJ1XhmF9Jkb3JuRallPdod7UpS6WOL0fwt2i0hemEUbcub
+	5Z2nkVzVNY9xOXHFBg4ngBesgLkjlPUMQHro0m9/HXJShJDixNXyvrXAJ0dfwYGlytTFls
+	X/eS3rmtwWSCFTpXSk+0wVMWEexEnxctKWlB4kH0Bi3u1Zoldl4S1sVL48KwLxQ86bszz9
+	LwyYWHwSerRcEXsvEvEKzLABOFVYqKI5Y9nOWi7ttWWbWjqpuzt1vo/NvsYyHg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com
+Subject: Re: [PATCH net-next v2 1/2] ipv6: stamp the default route node with a fresh serial on link failure
+Date: Thu, 10 Dec 2026 09:31:43 +0100
+Message-ID: <20261210083143.85872-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179687483346.3148.17680599486416040956@kernel.org>
+References: <6b9d3777898764fe065d87be4aeb42e89dcd4b32.1796737684.git.ralf@mandelbit.com> <179687483346.3148.17680599486416040956@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,37 +82,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlQsz5fCQzKnyh
 
->>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+On Thu, 10 Dec 2026 03:53:53 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Does taking tb6_lock and allocating a new serial on every call turn
+> these error paths into a contention point?
+>
 
- > From: Benjamin Tissoires <bentiss@kernel.org>
- > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
+As on v1 [1]: the section under tb6_lock is a single node update, and
+netlink routes do not carry RTF_DEFAULT (in practice only RA default
+routes do), so this takes an RA default route over a tunnel and a peer
+keeping its error count up. Skipping the update for a dst that is
+already older than its node's serial needs the per-dst serials of the
+follow-up series, where I'll add it.
 
- > hid_input_report() is used in too many places to have a commit that
- > doesn't cross subsystem borders. Instead of changing the API, introduce
- > a new one when things matters in the transport layers:
- > - usbhid
- > - i2chid
-
- > This effectively revert to the old behavior for those two transport
- > layers.
-
- > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
- > bogus memset()")
- > Cc: stable@vger.kernel.org
- > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
- > Signed-off-by: Jiri Kosina <jkosina@suse.com>
- > Signed-off-by: Sasha Levin <sashal@kernel.org>
- > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
- > Signed-off-by: Lee Jones <lee@kernel.org>
-
-What happened to this? I do not see it in linux-6.12.y yet, and without
-this USB HID devices sending reports shorter than their report
-descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
-potential OOB by removing bogus memset()") was backported (in v6.12.114).
-
-Same for linux-6.6.y since v6.6.160.
+[1] https://lore.kernel.org/netdev/20261206102204.190695-1-ralf@mandelbit.com/
 
 -- 
-Bye, Peter Korsgaard
+Ralf Lici
+Mandelbit Srl
