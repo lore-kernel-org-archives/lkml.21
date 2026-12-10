@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888968;
-	b=NcAg185jqlkyjoDkvnKoFN52knLXV1hN136v/AahhROA4qninNrQU0nly4+L2jEVCy9T
-	 ZUVUY3dewsQzEf2j3s7p7UOzcFGzBRDDlvgSJljNLQ5KOYcgkyM4bysJmNjDuekXXrC3S
-	 EIiFbvSLY2PtTGdC3qscga3RxrJbRYUVsbc+oUMYOJCcQMH2Npza1djdVE78iUR+y7IBv
-	 7Oi5oNz5HBM+zRPXNTeZ1GJXuF8ddIVnnPYSm8oSntHhzmdB8NP2IvINxb7rdBRlk2tjw
-	 ezCbtqvHTJfr3Rc1h0A7WFivtULI1WntMgr6nyZXVjeWPfpJmJ8O3LQQzyzH8N3B1Tg==
+	t=1796888980;
+	b=0ijWKS9HPs31nvdU/bsL3YxUcOBwpzYlo+AXZ2rA7ab4ckXvKInwgEr1zYmWXgmZ2vb6
+	 OLHBruMzNN+0SfOXIhDw/EPPwHVDuf9iveacmVoZdzkPE2Uk2JIyG9QrncfYH3DBq+IPw
+	 RKmSgJga5orO/8cyNwUnvD2TZZdXUg/xocXgA3ncwaDscXZL+fpg044qB6OgsFRfcfcf9
+	 4eecP4WvMZKGEB7F4qbHVveA9nAH61O8q3t92saeQvRv3iqXawceppKT7zwBw9xLG/76k
+	 mnvFNXZ8wcvIYEmxQkGFa/+5sceGJ0vdxFUC+SC+k+TmZDXUDkFAMRYRi+vt3E8ZM3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vMTKdsI6r4GPpXJRZqisMgmidrHhh4DlnAagFlA9usE=;
-	b=NP+4qQvGZGwcy5i7rV81S2LUUIbDy9fprFTUbj+GcgkXVQY7GaXktEgzV//AMOmr+gmr
-	 XHtJNRZznx5Ai8V7XjtLDFaJDCr0evoDsiSxyNAwLIfVoY/bX4vv/w4oMraQbspBV45jl
-	 chLvhGbGkEFfBFd2LCMxJikLSBeO5M20Wn5e117aHul63Mr/kSCpbLVAE7BeBNtvw1kuV
-	 UrT8S4W0+xOWLmUfaOPc0yLrR8eTitt9Bin9aG0SpBXO0nFOK4PbLAyEqZ0spouOheDgn
-	 hAMgz1QqXuDQj+1eEtSyyTXi/lAXdAFwa7VyM8533Ic7urlhxKqDnexo1v84H1brQyg==
+	bh=0J3XS6v5techYkYfvWzKMCPxP+KivozAOHVsiKkN1LQ=;
+	b=ziVeFG1ztHrCgBCGOaWO17kMHDcj0a2qoIL1t7o5CU5U7+cPb+cRDTHrXuzZuQPFh9c5
+	 BL1LC5Kgg++thxtFKoKzyRMu0xBooVqOlI0w+A7RcH483LJmTHMl4Xx70kU+erQBKHfxH
+	 /3r6Og8Mr63ynW5taUVFpOyhT7YWIIwvOgkqSt+4Z3mKiXuT8evUVvIOC+yQBI9nzfBjS
+	 nv7hHnzRi14rgFcHSGOIoBuwkcOvlnKQRU21yblprxyjiGZ5xtaWrzjyMAh3MFvsXeTP6
+	 vhw9n8s01zO3Ws4FPRuy3BthC9f40zwCHtbDLk6tG3POEK/OMqO+svgstAZeWPZ7koA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmyLVbXU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+lCAYWm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6142B606A681;
-	Thu, 10 Dec 2026 07:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678F460A2605;
+	Thu, 10 Dec 2026 07:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmyLVbXU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7A61F0092B;
-	Thu, 10 Dec 2026 07:49:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+lCAYWm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72E21F00A07;
+	Thu, 10 Dec 2026 07:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888968;
-	bh=vMTKdsI6r4GPpXJRZqisMgmidrHhh4DlnAagFlA9usE=;
+	s=k20260515; t=1796888980;
+	bh=0J3XS6v5techYkYfvWzKMCPxP+KivozAOHVsiKkN1LQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gmyLVbXU7hbNRR7YYK779tFtjuzlTCpn/bmz9pAmckpRygfqtl1xWEYIM/1addQOG
-	 9G/1QFHVtcRT9tItVoci6HWpVLkngEqcZdOtWGC+khIksgdmPDzRVwuvLYlIUAug2R
-	 BWjUcc+tmQr0lPDkyrNZtyucyQ4sXz1qQqElo5tiasQpG+Nf4WmSfUPZ76kqJCWnsf
-	 UQTNgTzWSUeI35r/WXFuTNKF9D4zh3/X6sxM8U5Mabl4aK3NGalKO5cDpJ/HVu+Idg
-	 PC7TLjZwJLuAm9O0yFcel7DgimE2OWHRGfFtHRGIIy6WZIL39VmBt04fEqXDcEdbmZ
-	 nrTOM+X9WU3OQ==
+	b=Q+lCAYWmAl4Vm+y1HiT86DJGjqiTSks+cyPGVGxZCN2PYHQsKt49YmallPpSb1d+s
+	 Kb7l1nW5uXwRAY1IzQ6awx7RlBRMn7ybLrP+Ypglq+jWK3ZN7lLPiggCHGsNT8EFHl
+	 f59KLFuL3jvcIRKs7XEULYp6HmEzpru8pKr5QAv7pSeS95T7kar8Mw8/+vXbRxuSeB
+	 Mdo5nu2ckKh9yZZwBEOwaCwtneK3zdB4TtyCbBji8wxhCpEFB1RqSwOSATY3poH/SL
+	 wZxvIkEIDCK36yNg5/r6AgO+zsUWlYx9K5Us+EECf8FY0xxO7i2p+bxgWyPxre2fTw
+	 K9zRRTH8GwlsA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 01/26] perf dso: Add lockless fast path in dso__find_binary_type()
-Date: Wed,  9 Dec 2026 23:49:01 -0800
-Message-ID: <20261210074926.84472-2-namhyung@kernel.org>
+Subject: [PATCH v2 21/26] perf dso: Order dso__lock() before dso__data_open_lock
+Date: Wed,  9 Dec 2026 23:49:21 -0800
+Message-ID: <20261210074926.84472-22-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,160 +67,267 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dso__find_binary_type() unconditionally acquires dso__data_open_lock and
-dso__lock(dso) before checking whether dso__bintype_searched(dso) is
-already set.  It also marks bintype_searched before the search loop and
-updates dso->binary_type in place during each candidate check, which
-along with sharing the non-atomic bitfield word prevents a lockless
-check from being race-free.
+Previously, dso__data_open_lock was held while acquiring dso__lock(dso)
+in __open_dso(), open_dso(), and __dso__find_binary_type(), which
+prevented callers holding dso__lock(dso) from using the DSO data cache
+without risking a lock-order inversion.
 
-Move binary_type and bintype_searched out of the bitfield block in
-struct dso, defer setting them until the binary type search completes,
-and use acquire/release ordering on bintype_searched so
-dso__find_binary_type() can return dso__binary_type(dso) locklessly
-once bintype_searched is set.
+Resolve the filename and take a reference on dso__nsinfo(dso) under
+dso__lock(dso) after temporarily dropping dso__data_open_lock in
+try_to_open_dso(), then re-check entry->status and entry->fd after
+re-acquiring dso__data_open_lock before opening.  Also narrow
+dso__data_open_lock in __dso__find_binary_type() to only guard
+close_first_dso() on EMFILE retries, and guard the fallback NOT_FOUND
+write with dso__bintype_searched() so a concurrent lookup result is not
+overwritten.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c | 29 +++++++++++++++++------------
- tools/perf/util/dso.h |  8 ++++----
- 2 files changed, 21 insertions(+), 16 deletions(-)
+ tools/perf/util/dso.c | 159 ++++++++++++++++++++++++++++--------------
+ 1 file changed, 106 insertions(+), 53 deletions(-)
 
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 5a549c7feca6b4cf..3785d7e75c80e413 100644
+index 5aa9c99cf8260244..0cc20f9dbba2994c 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -855,6 +855,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 		dso__symtab_type(dso),
- 		DSO_BINARY_TYPE__NOT_FOUND,
- 	};
-+	enum dso_binary_type type;
- 	int i = 0;
- 	char *path;
- 	bool found = false;
-@@ -863,9 +864,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 
- 	if (dso__bintype_searched(dso))
- 		return dso__binary_type(dso);
--	dso__set_bintype_searched(dso);
- 
--	switch (dso__binary_type(dso)) {
-+	type = dso__binary_type(dso);
-+	switch (type) {
- 	case DSO_BINARY_TYPE__KALLSYMS:
- 	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
- 	case DSO_BINARY_TYPE__VMLINUX:
-@@ -874,13 +875,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 	case DSO_BINARY_TYPE__GUEST_KCORE:
- 		/* Nothing to do with kernel images */
- 		WARN_ON(!dso__kernel(dso));
--		return dso__binary_type(dso);
-+		goto out;
- 	case DSO_BINARY_TYPE__BPF_PROG_INFO:
- 	case DSO_BINARY_TYPE__BPF_IMAGE:
- 	case DSO_BINARY_TYPE__OOL:
- 	case DSO_BINARY_TYPE__JAVA_JIT:
- 		/* Same for the special DSOs */
--		return dso__binary_type(dso);
-+		goto out;
- 	case DSO_BINARY_TYPE__GUEST_KMODULE:
- 	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
- 	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
-@@ -906,10 +907,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 
- 	do {
- 		struct nscookie nsc;
--		enum dso_binary_type type = binary_type_data[i++];
- 		bool nsenter = false;
- 
--		dso__set_binary_type(dso, type);
-+		type = binary_type_data[i++];
- 
- 		errno = 0;
- 		path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
-@@ -928,18 +928,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
- 			nsinfo__mountns_exit(&nsc);
- 
- 		if (found)
--			return type;
-+			break;
- 		else if (saved_errno == EMFILE)
- 			goto open_err;
- 
--	} while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
-+	} while (type != DSO_BINARY_TYPE__NOT_FOUND);
- 
--	return dso__binary_type(dso);
-+	dso__set_binary_type(dso, type);
-+out:
-+	dso__set_bintype_searched(dso);
-+	return type;
- 
- open_err:
- 	/* Too many open files.  Allow retry after closing one. */
--	RC_CHK_ACCESS(dso)->bintype_searched = 0;
--	dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
- 	return -1;
+@@ -694,8 +694,9 @@ static char *__dso__get_filename(struct dso *dso, const char *root_dir,
+ 			/*
+ 			 * Use a standard errno value, not the negative custom
+ 			 * DSO_LOAD_ERRNO stored in dso__load_errno(dso):
+-			 * __open_dso() computes fd = -errno, so a negative
+-			 * errno produces a positive fd that looks valid.
++			 * dso__prepare_open_locked() computes err = -errno, so
++			 * a negative errno produces a positive fd that looks
++			 * valid.
+ 			 */
+ 			errno = EIO;
+ 			goto out;
+@@ -742,59 +743,82 @@ void dso__put_filename(struct dso *dso __maybe_unused, char *filename, bool deco
+ 	free(filename);
  }
  
-@@ -964,7 +965,8 @@ static int __dso__find_binary_type(struct dso *dso)
+-static int __open_dso(struct dso *dso, struct machine *machine,
+-		      enum dso_binary_type type)
+-	__must_hold(&dso__data_open_lock)
+-{
+-	int fd = -EINVAL;
++struct dso_open_path {
+ 	char *name;
+-	bool decomp = false;
++	struct nsinfo *nsi;
++	bool decomp;
++	int err;
++};
+ 
+-	mutex_lock(dso__lock(dso));
++static void dso__prepare_open_locked(struct dso *dso, struct machine *machine,
++				     enum dso_binary_type type,
++				     struct dso_open_path *path)
++	__must_hold(dso__lock(dso))
++{
++	struct nscookie nsc;
++	bool nsenter = dso_binary_type__needs_ns(type);
+ 
++	path->nsi = nsenter ? nsinfo__get(dso__nsinfo(dso)) : NULL;
++	path->decomp = false;
++	path->err = 0;
++
++	if (path->nsi)
++		nsinfo__mountns_enter(path->nsi, &nsc);
+ 	errno = 0;
+-	name = dso__get_filename(dso, machine ? machine->root_dir : "", &decomp,
+-				 type);
+-	if (name) {
+-		fd = do_open(name);
+-	} else {
+-		if (errno == 0)
+-			errno = ENOENT;
+-		fd = -errno;
+-	}
++	path->name = dso__get_filename(dso, machine ? machine->root_dir : "",
++				       &path->decomp, type);
++	if (!path->name)
++		path->err = errno ? -errno : -ENOENT;
++	if (path->nsi)
++		nsinfo__mountns_exit(&nsc);
++}
+ 
+-	dso__put_filename(dso, name, decomp);
+-	mutex_unlock(dso__lock(dso));
+-	return fd;
++static void cleanup_open_path(struct dso *dso, struct dso_open_path *path)
++{
++	struct nscookie nsc;
++	bool nsenter = path->decomp && path->nsi != NULL;
++
++	if (nsenter)
++		nsinfo__mountns_enter(path->nsi, &nsc);
++	dso__put_filename(dso, path->name, path->decomp);
++	if (nsenter)
++		nsinfo__mountns_exit(&nsc);
++	nsinfo__zput(path->nsi);
++	path->name = NULL;
++	path->decomp = false;
+ }
+ 
+ static void check_data_close(struct dso_data_entry *keep);
+ 
+ /**
+- * open_dso - Open DSO data file
++ * open_dso_path - Open DSO data file from a resolved path
+  * @dso: dso object
+- * @machine: machine object
+  * @entry: DSO data entry for the target binary type
++ * @path: pre-resolved filename and mount namespace snapshot
+  *
+- * Open @dso's data file descriptor and updates
++ * Open @dso's data file descriptor and update the
+  * list/count of open DSO objects.
+  */
+-static int open_dso(struct dso *dso, struct machine *machine,
+-		    struct dso_data_entry *entry)
++static int open_dso_path(struct dso *dso, struct dso_data_entry *entry,
++			 struct dso_open_path *path)
+ 	__must_hold(&dso__data_open_lock)
+ {
+-	int fd;
+ 	struct nscookie nsc;
+-	bool nsenter = dso_binary_type__needs_ns(entry->type);
++	bool nsenter = path->nsi != NULL;
++	int fd;
+ 
+-	if (nsenter) {
+-		mutex_lock(dso__lock(dso));
+-		nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
+-		mutex_unlock(dso__lock(dso));
+-	}
+-	fd = __open_dso(dso, machine, entry->type);
++	if (nsenter)
++		nsinfo__mountns_enter(path->nsi, &nsc);
++	if (path->name)
++		fd = do_open(path->name);
++	else
++		fd = path->err;
++	dso__put_filename(dso, path->name, path->decomp);
+ 	if (nsenter)
+ 		nsinfo__mountns_exit(&nsc);
++	nsinfo__zput(path->nsi);
++	path->name = NULL;
++	path->decomp = false;
+ 
+ 	if (fd >= 0) {
+ 		entry->fd = fd;
+@@ -1037,7 +1061,6 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 
+ #define FIND_MAX_RETRY  3
+ static int __dso__find_binary_type(struct dso *dso)
+-	__must_hold(&dso__data_open_lock)
+ {
+ 	int ret;
+ 	int retry = 0;
+@@ -1048,17 +1071,22 @@ static int __dso__find_binary_type(struct dso *dso)
+ 	mutex_unlock(dso__lock(dso));
+ 
+ 	if (ret == -1 && retry++ < FIND_MAX_RETRY) {
++		mutex_lock(&dso__data_open_lock);
+ 		if (dso__data_open_cnt) {
+ 			close_first_dso(NULL);
++			mutex_unlock(&dso__data_open_lock);
+ 			goto again;
+ 		}
++		mutex_unlock(&dso__data_open_lock);
+ 	}
  
  	if (ret == -1) {
  		mutex_lock(dso__lock(dso));
--		ret = dso__binary_type(dso);
-+		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-+		ret = DSO_BINARY_TYPE__NOT_FOUND;
- 		dso__set_bintype_searched(dso);
+-		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+-		ret = DSO_BINARY_TYPE__NOT_FOUND;
+-		dso__set_bintype_searched(dso);
++		if (!dso__bintype_searched(dso)) {
++			dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
++			dso__set_bintype_searched(dso);
++		}
++		ret = dso__binary_type(dso);
  		mutex_unlock(dso__lock(dso));
  	}
-@@ -977,6 +979,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
- {
- 	int ret;
  
-+	if (dso__bintype_searched(dso))
-+		return dso__binary_type(dso);
+@@ -1068,29 +1096,16 @@ static int __dso__find_binary_type(struct dso *dso)
+ 
+ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ {
+-	int ret;
+-
+ 	if (dso__bintype_searched(dso))
+ 		return dso__binary_type(dso);
+ 
+-	mutex_lock(&dso__data_open_lock);
+-	ret = __dso__find_binary_type(dso);
+-	mutex_unlock(&dso__data_open_lock);
+-
+-	return ret;
++	return __dso__find_binary_type(dso);
+ }
+ 
+-static int try_to_open_dso(struct dso *dso, struct machine *machine,
+-			   struct dso_data_entry *entry)
+-	__must_hold(&dso__data_open_lock)
++static int set_open_status(struct dso *dso, struct dso_data_entry *entry, int fd)
+ {
+-	int fd;
+ 	enum dso_data_status status;
+ 
+-	if (entry->fd >= 0)
+-		return 0;
+-
+-	fd = open_dso(dso, machine, entry);
+ 	if (fd >= 0)
+ 		status = DSO_DATA_STATUS_OK;
+ 	else if (fd == -EMFILE)
+@@ -1105,6 +1120,44 @@ static int try_to_open_dso(struct dso *dso, struct machine *machine,
+ 	return fd >= 0 ? 0 : fd;
+ }
+ 
++static int try_to_open_dso(struct dso *dso, struct machine *machine,
++			   struct dso_data_entry *entry)
++	__must_hold(&dso__data_open_lock)
++{
++	struct dso_open_path path;
++	enum dso_data_status status;
++	int fd;
 +
- 	mutex_lock(&dso__data_open_lock);
- 	ret = __dso__find_binary_type(dso);
- 	mutex_unlock(&dso__data_open_lock);
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 75483598e093fb1b..207e62dd86635659 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
- 	 * the binary or the debug file.  Let's separate them.
- 	 */
- 	enum dso_binary_type	symtab_type:8;
--	enum dso_binary_type	binary_type:8;
- 	enum dso_binary_type	dbginfo_type:8;
- 	enum dso_space_type	kernel:2;
- 	enum dso_swap_type	needs_swap:2;
-@@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
- 	u8		 short_name_allocated:1;
- 	u8		 long_name_allocated:1;
- 	u8		 is_64_bit:1;
--	u8		 bintype_searched:1;
- 	u8		 debuginfo_searched:1;
-+	u8		 binary_type;
-+	bool		 bintype_searched;
- 	bool		 loaded;
- 	/* Under the DSO lock. */
- 	enum dso_lazy_names lazy_names;
-@@ -989,12 +989,12 @@ static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt
- 
- static inline bool dso__bintype_searched(const struct dso *dso)
++	if (entry->fd >= 0)
++		return 0;
++
++	/*
++	 * Keep lock ordering as dso__lock() -> dso__data_open_lock.
++	 * Drop dso__data_open_lock while resolving the filename under
++	 * dso__lock(), then re-check status and fd after re-acquiring it.
++	 */
++	mutex_unlock(&dso__data_open_lock);
++	mutex_lock(dso__lock(dso));
++	dso__prepare_open_locked(dso, machine, entry->type, &path);
++	mutex_unlock(dso__lock(dso));
++	mutex_lock(&dso__data_open_lock);
++
++	down_read(&dso__data(dso)->lock);
++	status = entry->status;
++	up_read(&dso__data(dso)->lock);
++	if (status == DSO_DATA_STATUS_ERROR) {
++		cleanup_open_path(dso, &path);
++		return -1;
++	}
++	if (entry->fd >= 0) {
++		cleanup_open_path(dso, &path);
++		return 0;
++	}
++
++	fd = open_dso_path(dso, entry, &path);
++	return set_open_status(dso, entry, fd);
++}
++
+ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
  {
--	return RC_CHK_ACCESS(dso)->bintype_searched;
-+	return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
- }
- 
- static inline void dso__set_bintype_searched(struct dso *dso)
- {
--	RC_CHK_ACCESS(dso)->bintype_searched = 1;
-+	__atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
- }
- 
- static inline bool dso__is_vmlinux(const struct dso *dso)
+ 	struct dso_data_entry *entry;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
