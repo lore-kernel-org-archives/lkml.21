@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916297;
-	b=ngpFj9g1HsXQnuSbh9kGxu1FfH2Qwsdo5W+xk41tz5agvTgXsuucHvnwrsIcKJslkPai
-	 SgnbiTkPj/ZigfIiuOD0pyTWjjEzNJsPisBrjnH28+8EPHSKSVM/jYPEZBbJ9WUerktKg
-	 LVfkCp+/DAnE33RV4wQ8Y0PKHtcOJxrGsNcXpKiD4PVHfCI1RoipAL/nQqjp90kCbbzqY
-	 iMQWSXvXzW6DCkWSry/jTVojeDMYXMIM412Wboy5/HP4vGgdgV+zD/wzYZklSPy97jbag
-	 5rDJWqE9bfoktNzGg5xWPOgTSqBqEyr2kdftdbeRXD8V54xoyyzsUd2Izo6WCHhaKsQ==
+	t=1796916305;
+	b=nASSsiUyv/gi+1TibBaQ6AJSxd2OJhDbiBno9B4AuzFFxHsftp/Lofq81JKHsxsR0zAG
+	 fExJolAq/g1OI78sypJHJcvULHU6WngPHDuJ96NX6hevHkAjNjnN+/zgbO6DHWUzcBW7z
+	 pqeqEqjoBrYx4Ju+EfvdJ7sMFsX9Dvd7JMDL2uHTuImOIegnKqup+RBncHFGI7TvYTTrA
+	 KUTqNaZOoOPj5nRM3A+g7xgBZyJvoIbhKm+bgxvXAfwy5zJqssAQoHac1PNgAa9+zTNXQ
+	 GISXZowTVRFZ4dMERFni4Hr/ak4hi0YT3mnw2BtUHfIaC1f4ZKNlgIrPzHUcCXQYpzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916297;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TnPAWA0DCN6vUtSsMPqYBZl63Ri5yseJxjBno0NG9Ro=;
-	b=3zPZRPr/b8zfFB3gphSX+5F5iCTCbpRcS4leh5l0PFANFuRCNAShmuxSIfApjrlyzmQO
-	 H7NwU5NcVZTyeiT3cKRN06HcOR1Z8skeT47Tmv654opiw85ktSIQ4E8KRBLoug4HSwJQj
-	 RE+cHR7VhdFRZCvAHYnoCFT9E8jLxmAg2hXYJWL3mrqtjL/sVTq3yxTMzHIPl+4yxsL1H
-	 50zTi64FX6/uAivkTnnty7Kf/soz8vbioZZBn0LDmxO+VDG+4eyT6nl44nVhdu1St2quZ
-	 3jyr8/ZimiDrltoj7B0PvmDc/XUwmcHvYaHg1pqkDwkajkpR8MKIlPoKX85iTnCUDiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916305;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=TCwgARPRHrTfsD/YzQyKTmUksZ1FqXFWbBvL0DK5RAQ=;
+	b=TBYDa//zAoM/8tvxfimAYuCgMugvLsj8iYmsDH8hK043xHhGce/ZtResQy/sTKeK3ny1
+	 Q92QedJ1dYqR7BNCR3G6uABcVdNp5UfXcNdA4Tc65ooPxSqyMGi7+2JWUqWSAhp4LyfPY
+	 nzECr9fiAl+NIar3D8i8s8Pj+LapK6hneApLMcZRS93mYL7IR36GGSy0e5n0gjwpwGM0B
+	 rpVHWRzqpj+qej0n/Q9fmXCKO3F5HZgmM3+uTamCUtkIBRAI1eyg3Et380ey8tgT0mT6Z
+	 Kwdcfn9NgdawcUnGlGEzfTU7NPbjqSDHletku/KFYjL9dPNEHLA8yrDjznAoVD3mB4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b="lpoEV/IC";
-	arc=none smtp.remote-ip=185.128.211.58
-Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F3zoIToq;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E242606A325;
-	Thu, 10 Dec 2026 15:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E242606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7F3606A334;
+	Thu, 10 Dec 2026 15:25:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7F3606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=lpoEV/IC
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=TnPAWA0DCN6vUtSsMPqYBZl63Ri5yseJxjBno0NG9Ro=; t=1796916297; x=1797780297; 
-	b=lpoEV/ICL+WCfu76Wv4mZL4H2Vce7qg/9sLXVDocWj9yLV+++jK0wm92uCmZZ98xi55dQDG8n0/
-	+uBWRxyr1RXIWATikB6X6F2BPoG5qmrn34EjXX9IMwrqBR3K1f0ruEZmZA53+qk0un24XbbCehnut
-	NG1ZBhwRtuP3hJcXbUR/ukYEkJyK05ICol8AMpNnAHiJ9el7PDUBB6Tg6UpByINr3ApLWxRsCV2ca
-	J378deZoEwOM1q6WBnEfyS5Q4sLfS329RFyN+IXe4v7Cv6mJ2qurgaOuZhTFWIAk8bGaD2/369iFR
-	4JPS0qh062c4w2nXYKTkpN9iVJJKMohMEZZQ==;
-From: Brett A C Sheffield <bacs@librecast.net>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/588] 6.18.68-rc1 review
-Date: Thu, 10 Dec 2026 15:24:41 +0000
-Message-ID: <20261210152451.50026-1-bacs@librecast.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F3zoIToq
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 94A70289;
+	Thu, 10 Dec 2026 16:22:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796916138;
+	bh=LueLdRJjwBci/51n40XAUhpeZH7/lJ/PhdU3b5B7fyU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=F3zoIToqijHR1/ZdEa/YcRKRvL8DyXT96zewhPtsAaAGL2vHMaTmuHCLkibX40ELS
+	 lj3XnBgMpcamaMYqqU2HLvdfKEjEddz0Ik+EpoabAiqm12COArAzmJbkrKMVilHIBq
+	 K6hBNCg8VRHmjZ3/Y28vXRq3kIAHdCI9z/EbCN9M=
+Date: Fri, 11 Dec 2026 00:24:58 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: kieran.bingham+renesas@ideasonboard.com, mchehab@kernel.org,
+	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] media-vsp1: Fix resource lifetime and error-unwind
+ issues
+Message-ID: <20261210152458.GA2111496@killaraus.ideasonboard.com>
+References: <20261210152236.445219-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,40 +62,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=8bit
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210152236.445219-1-202300460064@mail.sdu.edu.cn>
 
-Build failure:
+On Thu, Dec 10, 2026 at 11:22:33PM +0800, Tian Xuechen wrote:
+> Fix the resource lifetime and error-unwind issues described in the
+> individual patches.
+> 
+> The changes were statically audited against Linux 7.3-rc7 (24a19b953e2a).
+> Target object build results and limitations are recorded in the accompanying
+> review manifest; no runtime or hardware test is claimed.
 
-  CALL    scripts/checksyscalls.sh
-  DESCEND objtool
-  INSTALL libsubcmd_headers
-  CC      fs/nfs/nfs4proc.o
-fs/nfs/nfs4proc.c: In function ‘nfs4_proc_unlck’:
-fs/nfs/nfs4proc.c:7333:24: error: variable ‘cbnl’ has initializer but incomplete type
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                        ^~~~~~~~~~~~~~~~~~~
-fs/nfs/nfs4proc.c:7333:54: error: ‘struct cb_notify_lock_args’ has no member named ‘cbnl_valid’
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                                      ^~~~~~~~~~
-fs/nfs/nfs4proc.c:7333:67: error: excess elements in struct initializer [-Werror]
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                                                   ^~~~~
-fs/nfs/nfs4proc.c:7333:67: note: (near initialization for ‘cbnl’)
-fs/nfs/nfs4proc.c:7333:44: error: storage size of ‘cbnl’ isn’t known
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^~~~
-fs/nfs/nfs4proc.c:7337:33: error: ‘struct nfs_client’ has no member named ‘cl_lock_waitq’; did you mean ‘cl_rpcwaitq’?
- 7337 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
-      |                                 ^~~~~~~~~~~~~
-      |                                 cl_rpcwaitq
-fs/nfs/nfs4proc.c:7333:44: error: unused variable ‘cbnl’ [-Werror=unused-variable]
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^~~~
-cc1: all warnings being treated as errors
-make[4]: *** [scripts/Makefile.build:287: fs/nfs/nfs4proc.o] Error 1
-make[3]: *** [scripts/Makefile.build:544: fs/nfs] Error 2
-make[2]: *** [scripts/Makefile.build:544: fs] Error 2
-make[1]: *** [/usr/src/linux-stable-rc/Makefile:2051: .] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
+Stop wasting maintainers' time with untested patches.
 
+> Guangshuo Li (2):
+>   media: vsp1: Fix potential LUT entity leak on pool failure
+>   media: vsp1: Fix potential CLU entity leak on pool failure
+> 
+>  drivers/media/platform/renesas/vsp1/vsp1_clu.c | 4 +++-
+>  drivers/media/platform/renesas/vsp1/vsp1_lut.c | 4 +++-
+>  2 files changed, 6 insertions(+), 2 deletions(-)
+> 
+> 
+> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+
+-- 
+Regards,
+
+Laurent Pinchart
