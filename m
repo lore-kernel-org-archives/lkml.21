@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892877;
-	b=o1kgTEbL32aYEOR5V6Kfes8uvAOJVbTl2Na07PIHBwoUctqorFHxRIF+JbBbFCEKDlKI
-	 jsLrDJOhxEAtVBBqs3cmxntLAl71WB9Y4kP3LVdCTGma7UeKQlQzQqSS10vN2qiL1NEdx
-	 pjEsFLXHYxNw86/1sLdmE+3KF4/n9OoINEcbTisL2Za0MQbGUpcJmxK4eFiNeynFITSPj
-	 mieRp4bMnQI/dRi4Y2zBravI7tuCm6iPXbog4l4Ey+mhUAgqQmfev2wbLCP+TgsZ0TSl8
-	 nBW8d/Te7M0DYuO/EEPxQIY8kb/xxy3igdXFfvb3IUmhbsUCbASGe0781yLzvmH7WFQ==
+	t=1796892890;
+	b=VPjxhBZepmqwZyWcC0suEDtSF7q3yF30E2Clu5KYvMLG8rZJAZEL7fPGQspS4Xhh/8Co
+	 w/N6JShg4QR9BYmqxQ111TPWk0sDOK5UDriGTvxPNlauSLyP6oiySfE/YgE7+6BsjzL0j
+	 XyzFbr5CNskfuT5Ea+AegGpkGI7A72Lnnkc3plGRYDx/sbHIIPVAwNB1B6dJ8EDsxpe2a
+	 AEjEtdP7B7cVkfIEZpfsy9dEMi91dbczBpbfB6N77xRBWiflsJqA4m6J+NqkEXPNWsLnM
+	 qDCUs4WDSxIRC8K2npPR8X2faUP/4cHioYp2ARURyIwfvkZkZUFio+Be0CCjw+0ZwlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=I6XAKnI4HHrYuEIVkSHV0WTLkXGTPSK7aodUqoiUs8Y=;
-	b=MZKVHcXjdaaaxIC9/403RXoi7m3HhxmyXG1BY8rFk4KDBuebTMQMpHNaQuHlgddv5j+G
-	 QFH4/StlBZEMl1mz+67khU1hWGQI3ozpxCU4hyMJskd8h4XC1B5CvqZkg+MrT4Lgp0Yo0
-	 DpAusAbb0RiQjhBHc3ch9m6PJx+hAzJ7oJb9wRzaW7uZPm1KTrbOMPnu12tCAivujVe6L
-	 ctSevkv8R0fe6O7cGmD12WfrgUceY4l85ZEZMdszxjV+bbUiJpJcWMiIWWHuYfW815sEW
-	 oamyo26xJBTQ6JAtNHzTgplCTlZ5cb1RWcBHgBWB66sE9JtJf4Hy50JwuF5oJv+2U5w==
+	bh=Ku3D8ai5I4hyPP3ms2a14fLv0Aa+KlDPQgKpzWYyEF4=;
+	b=clBYrHUmdz/UOtfi+TEkeMugDG2ZnoUbaKW6rEM6DyehGJ/b7Hi2VolBCjq6Yy7FqCLa
+	 +fGpdZsNHjZfg5WinC8hqpGE+0fTdBIt53fFavHCUto3hStXRHiiGrGRjVP1axHmZwTmE
+	 tRwbpKjD0j5CwTxoLAHY3WdCUPPY9NMsmzWPcu/nj+G1f3hKz4py4oWjFmWho53DWUw0x
+	 uhKLD2JahNHFzZ17usDKInt2zusXiCVco1ZrWRcWiRwtw+8sCCa590dhTtQHsGlsrgwXS
+	 L+LZdjXrqkBeiD5v5IT9gVya9j+rmDpRGXyhRuiDF6I+tbWR/+fah9vnQJK0CoJLHvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTuXd0s5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEO5hHy9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4487B60A3802;
-	Thu, 10 Dec 2026 08:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F7B60A3802;
+	Thu, 10 Dec 2026 08:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTuXd0s5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8048C1F00A18;
-	Thu, 10 Dec 2026 08:54:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEO5hHy9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469C81F00A04;
+	Thu, 10 Dec 2026 08:54:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892877;
-	bh=I6XAKnI4HHrYuEIVkSHV0WTLkXGTPSK7aodUqoiUs8Y=;
+	s=k20260515; t=1796892889;
+	bh=Ku3D8ai5I4hyPP3ms2a14fLv0Aa+KlDPQgKpzWYyEF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iTuXd0s5cnQzYa2fxIx4NqlPMc+4aUyCyS4ZHac2dI3qjZPdPaeTMbVZL4KZ1kQ5N
-	 n7bcUEv8OaSBnOBfzNLLXYifnuak+xXPOkCirnpaU87t4uJKqXhVTPQ83e9FuayVcx
-	 kiOlRgWTX6SOKjRijqjX/+vv7/doInVibB/UEbH7zEplsTu6zwTN43MyTvQEUpFQBC
-	 up/FNdPvuzsLFg+WZojMC+5wJclDf0yGOV6OmYrA4EV2s69McIMDR0ZpU99yVGdW4m
-	 iO6HsSPr/Ux4T3KnvWETF+Pn1xdVDDurTG+7tbQJE79X00BkE96su91SnWcODMv47W
-	 dTGwTlsEhG3rg==
+	b=SEO5hHy9ZW0ieWFslhHJGAJcFTDCGSAXt+TWncqKvpArka3PJgjtcXCAMxB3YPGud
+	 vlUwq4yWwavRv4R6hbeORsKREBUh6mwDBq/pSasD4oMvgEZC3F69osIyk45FMboia3
+	 VrB5cknUfrg/rrlVMfuxelnHkZNiGDcyvaTTJ7rxc0tERX6iy+sCIGctsOO4fcDxN6
+	 InBNLLewCiFNO3lLRDOXMygE/2ASuJo9LarAg2ZSU3D2+esmkW64nyA03JNSQxuDIu
+	 0RfgF+u+fLMd/iDOZ3bHQjAveo1V24hBsiuZUkw4oPLrSPkNLLwTjSLcrjjGaqbPmM
+	 c58wcNBVKKSkQ==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md: cache write zeroes support
-Date: Thu, 10 Dec 2026 16:53:48 +0800
-Message-ID: <20261210085356.413116-18-yukuai@kernel.org>
+Subject: [PATCH] md: require unlimited write zeroes unmap support
+Date: Thu, 10 Dec 2026 16:53:54 +0800
+Message-ID: <20261210085356.413116-24-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,202 +65,126 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-raid5_discard_limits() walks the active member set for every llbitmap
-discard to determine whether write zeroes with unmap can be used. This is
-configuration state, so checking it in the I/O path is unnecessary.
+MD_HAS_WRITE_ZEROES currently accepts any nonzero write zeroes unmap
+limit. Require every active member's limit to be UINT_MAX so the RAID456
+discard path only uses disks with unlimited unmap support.
 
-Add MD_HAS_WRITE_ZEROES as a transient mddev flag. Recompute member
-capabilities when an array is loaded and after a personality successfully
-adds or removes a member, the points where the active configuration
-changes.
+llbitmap initialization also checks member capabilities and zeroes every
+disk before marking the bitmap BitCleanUnwritten. Newly created arrays
+in this workflow are always formatted, and mkfs discards already use the
+MD core's write-zeroes-with-unmap handling and update the bitmap state.
 
-Use the cached flag in the RAID5 llbitmap discard path.
+Remove the llbitmap capability check, whole-device zeroing helper and
+initialization branch. Rely on the existing initialization states and let
+mkfs discards establish BitCleanUnwritten through the MD core instead.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/md.c    | 22 +++++++++++++++++++++-
- drivers/md/md.h    |  3 +++
- drivers/md/raid5.c | 15 ++-------------
- 3 files changed, 26 insertions(+), 14 deletions(-)
+ drivers/md/md-llbitmap.c | 53 ----------------------------------------
+ drivers/md/md.c          |  3 ++-
+ 2 files changed, 2 insertions(+), 54 deletions(-)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index e1d645d969ed..fac64e1ee237 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -438,10 +438,24 @@ bool md_handle_request(struct mddev *mddev, struct bio *bio)
- 	percpu_ref_put(&mddev->active_io);
- 	return true;
- }
- EXPORT_SYMBOL(md_handle_request);
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 38525c479d76..2d2cdc6aa285 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -971,53 +971,10 @@ static int llbitmap_alloc_pages(struct llbitmap *llbitmap)
  
-+void md_update_rdev_capabilities(struct mddev *mddev)
-+{
-+	struct md_rdev *rdev;
-+	bool write_zeroes = true;
-+
-+	lockdep_assert_held(&mddev->reconfig_mutex);
-+
-+	rdev_for_each_active(rdev, mddev)
-+		write_zeroes &= bdev_write_zeroes_unmap_sectors(rdev->bdev) > 0;
-+
-+	assign_bit(MD_HAS_WRITE_ZEROES, &mddev->flags, write_zeroes);
-+}
-+EXPORT_SYMBOL_GPL(md_update_rdev_capabilities);
-+
- static void md_submit_bio(struct bio *bio)
- {
- 	const int rw = bio_data_dir(bio);
- 	struct mddev *mddev = bio->bi_bdev->bd_disk->private_data;
- 
-@@ -3060,10 +3074,11 @@ static int add_bound_rdev(struct md_rdev *rdev)
- 		err = mddev->pers->hot_add_disk(mddev, rdev);
- 		if (err) {
- 			md_kick_rdev_from_array(rdev);
- 			return err;
- 		}
-+		md_update_rdev_capabilities(mddev);
- 	}
- 	sysfs_notify_dirent_safe(rdev->sysfs_state);
- 
- 	set_bit(MD_SB_CHANGE_DEVS, &mddev->sb_flags);
- 	if (mddev->degraded)
-@@ -3409,12 +3424,14 @@ slot_store(struct md_rdev *rdev, const char *buf, size_t len)
- 		clear_bit(Bitmap_sync, &rdev->flags);
- 		err = rdev->mddev->pers->hot_add_disk(rdev->mddev, rdev);
- 		if (err) {
- 			rdev->raid_disk = -1;
- 			return err;
--		} else
-+		} else {
-+			md_update_rdev_capabilities(rdev->mddev);
- 			sysfs_notify_dirent_safe(rdev->sysfs_state);
-+		}
- 		/* failure here is OK */;
- 		sysfs_link_rdev(rdev->mddev, rdev);
- 		/* don't wakeup anyone, leave that to userspace. */
- 	} else {
- 		if (slot >= rdev->mddev->raid_disks &&
-@@ -6939,10 +6956,11 @@ int md_run(struct mddev *mddev)
- 		mddev->sysfs_completed = sysfs_get_dirent_safe(mddev->kobj.sd, "sync_completed");
- 		mddev->sysfs_degraded = sysfs_get_dirent_safe(mddev->kobj.sd, "degraded");
- 	} else if (mddev->ro == MD_AUTO_READ)
- 		mddev->ro = MD_RDWR;
- 
-+	md_update_rdev_capabilities(mddev);
- 	atomic_set(&mddev->max_corr_read_errors,
- 		   MD_DEFAULT_MAX_CORRECTED_READ_ERRORS);
- 	mddev->safemode = 0;
- 	if (mddev_is_clustered(mddev))
- 		mddev->safemode_delay = 0;
-@@ -10263,10 +10281,11 @@ static int remove_spares(struct mddev *mddev, struct md_rdev *this)
- 		if ((this == NULL || rdev == this) && rdev_removeable(rdev) &&
- 		    !mddev->pers->hot_remove_disk(mddev, rdev)) {
- 			sysfs_unlink_rdev(mddev, rdev);
- 			rdev->saved_raid_disk = rdev->raid_disk;
- 			rdev->raid_disk = -1;
-+			md_update_rdev_capabilities(mddev);
- 			removed++;
- 		}
- 	}
- 
- 	if (removed && mddev->kobj.sd)
-@@ -10299,10 +10318,11 @@ static int remove_and_add_spares(struct mddev *mddev,
- 			continue;
- 		if (!test_bit(Journal, &rdev->flags))
- 			rdev->recovery_offset = 0;
- 		if (mddev->pers->hot_add_disk(mddev, rdev) == 0) {
- 			/* failure here is OK */
-+			md_update_rdev_capabilities(mddev);
- 			sysfs_link_rdev(mddev, rdev);
- 			if (!test_bit(Journal, &rdev->flags))
- 				spares++;
- 			md_new_event();
- 			set_bit(MD_SB_CHANGE_DEVS, &mddev->sb_flags);
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index db7d336786fe..503f10f448dd 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -346,10 +346,11 @@ struct md_cluster_operations;
-  * @MD_DELETED: This device is being deleted
-  * @MD_HAS_SUPERBLOCK: There is persistence sb in member disks.
-  * @MD_FAILLAST_DEV: Allow last rdev to be removed.
-  * @MD_SERIALIZE_POLICY: Enforce write IO is not reordered, just used by raid1.
-  * @MD_DM_SUSPENDING: This DM raid device is suspending.
-+ * @MD_HAS_WRITE_ZEROES: All active members support write zeroes with unmap.
-  *
-  * change UNSUPPORTED_MDDEV_FLAGS for each array type if new flag is added
-  */
- enum mddev_flags {
- 	MD_ARRAY_FIRST_USE,
-@@ -366,10 +367,11 @@ enum mddev_flags {
- 	MD_DELETED,
- 	MD_HAS_SUPERBLOCK,
- 	MD_FAILLAST_DEV,
- 	MD_SERIALIZE_POLICY,
- 	MD_DM_SUSPENDING,
-+	MD_HAS_WRITE_ZEROES,
- };
- 
- enum mddev_sb_flags {
- 	MD_SB_CHANGE_DEVS,		/* Some device status has changed */
- 	MD_SB_CHANGE_CLEAN,	/* transition to or from 'clean' */
-@@ -969,10 +971,11 @@ struct mddev *md_alloc(dev_t dev, char *name);
- void mddev_put(struct mddev *mddev);
- extern int md_run(struct mddev *mddev);
- extern int md_start(struct mddev *mddev);
- extern void md_stop(struct mddev *mddev);
- extern void md_stop_writes(struct mddev *mddev);
-+void md_update_rdev_capabilities(struct mddev *mddev);
- extern int md_rdev_init(struct md_rdev *rdev);
- extern void md_rdev_clear(struct md_rdev *rdev);
- 
- extern bool md_handle_request(struct mddev *mddev, struct bio *bio);
- extern int mddev_suspend(struct mddev *mddev, bool interruptible);
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 241c2c75df91..3a2222d66089 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -1132,28 +1132,16 @@ static void defer_issue_bios(struct r5conf *conf, sector_t sector,
- 	spin_unlock(&conf->pending_bios_lock);
- 
- 	dispatch_bio_list(&tmp);
+ 	llbitmap_count_bits(llbitmap);
+ 	return 0;
  }
  
--static bool raid5_all_disks_support_wzeroes_unmap(struct mddev *mddev)
+-/*
+- * Check if all underlying disks support write_zeroes with unmap.
+- */
+-static bool llbitmap_all_disks_support_wzeroes_unmap(struct llbitmap *llbitmap)
 -{
+-	struct mddev *mddev = llbitmap->mddev;
 -	struct md_rdev *rdev;
 -
 -	rdev_for_each_active(rdev, mddev) {
--		if (!bdev_write_zeroes_unmap_sectors(rdev->bdev))
+-		if (bdev_write_zeroes_unmap_sectors(rdev->bdev) == 0)
 -			return false;
 -	}
 -
 -	return true;
 -}
 -
- static bool raid5_discard_limits(struct mddev *mddev, struct bio *bi)
+-/*
+- * Issue write_zeroes to all underlying disks to zero their data regions.
+- * This ensures parity consistency for RAID-456 (0 XOR 0 = 0).
+- * Returns true if all disks were successfully zeroed.
+- */
+-static bool llbitmap_zero_all_disks(struct llbitmap *llbitmap)
+-{
+-	struct mddev *mddev = llbitmap->mddev;
+-	struct md_rdev *rdev;
+-	sector_t dev_sectors = mddev->dev_sectors;
+-	int ret;
+-
+-	rdev_for_each_active(rdev, mddev) {
+-		ret = blkdev_issue_zeroout(rdev->bdev,
+-					   rdev->data_offset,
+-					   dev_sectors,
+-					   GFP_KERNEL, 0);
+-		if (ret) {
+-			pr_warn("md/llbitmap: failed to zero disk %pg: %d\n",
+-				rdev->bdev, ret);
+-			return false;
+-		}
+-	}
+-
+-	return true;
+-}
+-
+ static void llbitmap_mark_range(struct llbitmap *llbitmap,
+ 				unsigned long start,
+ 				unsigned long end,
+ 				enum llbitmap_state state)
  {
- 	struct r5conf *conf = mddev->private;
+@@ -1071,25 +1028,15 @@ llbitmap_rmerge_state(struct llbitmap *llbitmap,
+ 	return BitUnwritten;
+ }
  
- 	if (mddev->bitmap_id == ID_LLBITMAP)
--		return raid5_all_disks_support_wzeroes_unmap(mddev);
-+		return test_bit(MD_HAS_WRITE_ZEROES, &mddev->flags);
+ static void llbitmap_init_state(struct llbitmap *llbitmap)
+ {
+-	struct mddev *mddev = llbitmap->mddev;
+ 	enum llbitmap_state state = BitUnwritten;
+ 	unsigned long i;
  
- 	if (!conf->raid5_discard_unsupported)
- 		return true;
+ 	if (test_and_clear_bit(BITMAP_CLEAN, &llbitmap->flags)) {
+ 		state = BitClean;
+-	} else if (raid_is_456(mddev) &&
+-		   llbitmap_all_disks_support_wzeroes_unmap(llbitmap)) {
+-		/*
+-		 * All disks support write_zeroes with unmap. Zero all disks
+-		 * to ensure parity consistency, then set BitCleanUnwritten
+-		 * to skip initial sync.
+-		 */
+-		if (llbitmap_zero_all_disks(llbitmap))
+-			state = BitCleanUnwritten;
+ 	}
  
- 	/*
-@@ -8946,10 +8934,11 @@ static int raid5_start_reshape(struct mddev *mddev)
- 					else
- 						WRITE_ONCE(rdev->recovery_offset, 0);
+ 	for (i = 0; i < llbitmap->chunks; i++)
+ 		llbitmap_write(llbitmap, state, i);
+ }
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 038444bf0915..0eaa7d77c081 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -468,11 +468,12 @@ void md_update_rdev_capabilities(struct mddev *mddev)
+ 	bool discard = false;
  
- 					/* Failure here is OK */
- 					sysfs_link_rdev(mddev, rdev);
-+					md_update_rdev_capabilities(mddev);
- 				}
- 			} else if (rdev->raid_disk >= conf->previous_raid_disks
- 				   && !test_bit(Faulty, &rdev->flags)) {
- 				/* This is a spare that was manually added */
- 				set_bit(In_sync, &rdev->flags);
+ 	lockdep_assert_held(&mddev->reconfig_mutex);
+ 
+ 	rdev_for_each_active(rdev, mddev) {
+-		write_zeroes &= bdev_write_zeroes_unmap_sectors(rdev->bdev) > 0;
++		write_zeroes &=
++			bdev_write_zeroes_unmap_sectors(rdev->bdev) == UINT_MAX;
+ 		discard |= bdev_max_discard_sectors(rdev->bdev) > 0;
+ 	}
+ 
+ 	assign_bit(MD_HAS_WRITE_ZEROES, &mddev->flags, write_zeroes);
+ 	assign_bit(MD_NO_DISCARD, &mddev->flags, !discard);
 -- 
 2.51.0
