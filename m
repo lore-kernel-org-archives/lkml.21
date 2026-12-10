@@ -1,66 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909764;
-	b=s1WGz4qscXxc92e5WXiZcsvEZaTbEDhogguf2t6ym3DT9hSmJ7OXNs+o4rMNZdN5E8XS
-	 oYmiLImuriM/cDy2iJv2q0t3cT05R15yChWnl68QLadsqWM0h2nLz2B79E44yuPEt+nU5
-	 G7tUNjcChViCVCVxVlsLkLEPxmZDwu22j5qLBf4PU3HmpeKqVvOeAuh6BiYXwYcuePVSi
-	 ILa6SMnx+qhnxKl25wXK1TIWTQkWqtDxnLCv43lWxHf3K9UOl+VS2DE5dd1jK4HS4cZfI
-	 ITjJIgdJjB3N70BN6QFqM0P0MVPCa1KxzMs3DK5uUwoGNktKxq4WDAHHJRx6FOOdUFQ==
+	t=1796909767;
+	b=mKEBBBzNJIVsbJsneMaXmfSIEn2XzwoH9+pUY0LMOJBG/Igv89MrZ1+TQlEWDK77kp1o
+	 tP+6oh4wo8q6NbGpczNCaDIUo3m1zheo3JPDVD9pfIVfU+IXoh71NvqdGENIr5kzhvKMz
+	 iOVnM0ADD+hl0g5ozilQ4+W4zq5nyv37Ar/etHbZ7YYYDxN4qwu2Rm6QiHSDl/OA5rwuw
+	 AInHBqLDQf8dHGboVRYoXqsmSsODdXISXXKTxhIIcKGy/8tPMCexZcvWT/vFPAJ/Z6F3b
+	 ygOA0mxg6U65dqya5sC/cWM8Quqj59H043TzmIdAiRab0oPi75UWms/CnfWxiKEwGpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909767;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Wg6oUs42c0W5/kwabxZgP00F40N8CUGcFBO0cao86KY=;
-	b=u3FMw/kd+F8xnO7lNWv67ueb1A7MKlpcsIoS/4sO7QBwirvY4ffoHf94YVM58tVLNP7n
-	 OZqiWEk5xVqGBOngQ0h708uba0REiGRnO+uVI9Xz4SYKQZrGCPIz7pU6beFMIUutTKl0t
-	 Bjz9gI6nfSlHo2QkZR57/7rrxVlECYrcGhDVjKld6xb41QY0zVxoca5qOqYAtJhn/wU/9
-	 GTocxtbUKtX1pV7zbTR/tSQkuhvGTOGw4bs0wIM4PTkO06PVaqPa3xRVnJMRlWd3NiEn2
-	 g3raEh9/lbos0mcf+8wrRSsqLx5TDTlSj94RfIUcMXRvMb/b5+qldtJd/52/rnD6h4A==
+	 X-CSE-MsgGUID:X-Ironport-Invalid-End-Of-Message:X-ExtLoop1:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wfB/aufFl05p3HHfePsTesKf/G+UGRGje+A16fluqTQ=;
+	b=0RUk1hzsPSz6WP5ROZRMRuE7jGvWAYcyeoHZVdIltjMUEia8HVH2vXKCfQd4OJaOezIF
+	 zyN02FUWjY+RcMgOdWstNxd3+ZCtNPQ9y5G3NCN/igTz/1GdUjWvAsx46W9+ha6ZYX+xS
+	 48prs0MctjuZNoylSCmRWgHGbNuELy5dBYN7H08iYwJtDnx9qjGtcLK1BEZOpJm8AtS+H
+	 EIqvqXkhuSjutboHgiMapWphC3vwgmb/s5O/kTs0c2UgmFFIC7TFxuoA9mozFiNIN/mFK
+	 leLdEN8V1nT/E8Vhsf8D+iXAMJD9p0SHTIiTVL22EbSlxMGQ+E8RXIKLG9UfxrtvRJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BO6fhZWm;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OC9a5Nid;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1715606A335
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1715606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0778606A33A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0778606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BO6fhZWm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OC9a5Nid
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796909764; x=1828445764;
+  t=1796909767; x=1828445767;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Wg6oUs42c0W5/kwabxZgP00F40N8CUGcFBO0cao86KY=;
-  b=BO6fhZWmf+0VGNz3YdtESmijJdGcGe10OjhCe2FgXhthqydZwxpy/FPI
-   0pMDrvIioSlxURWyn0gfFVmF24WiC62RWS6q9W5OLhMJzEyG7kptWOkr2
-   sTd/qA4J94vqU5pKyDacWVOt4OQ4Ie0yU1kJlANrC0jXEYvPVi7Z0c/n+
-   XwbPxroAab7bXGLOYvfxwT2JemkFqRzlZ1dJuuna4mEuz5XTrzZhiPaBu
-   7kTdCrRDe+CQSyMv/7BgoZC0b/dyoccOqUXiqU8HMtIDFxIFBLZva86dW
-   2GLUwilt/0d/BLDI48is1dCs69wVXKC4i3XQY5cWbFARWPRAlRLMAmL6n
-   Q==;
-X-CSE-ConnectionGUID: FlXbVHJ7RFGUAJL1yTbZEw==
-X-CSE-MsgGUID: GSB011DJTp2ETY5RV5pRZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891135"
+  bh=wfB/aufFl05p3HHfePsTesKf/G+UGRGje+A16fluqTQ=;
+  b=OC9a5NidDBUR44Sy+afXVGIuw1F/CQSKVCryib0d+FXoOwp3Sx19/LIM
+   Y5fJuWXGTM8TJvnXdGlVNxO4fCk/9oqYNOXuDfU1grorbVGrQnlG5eyec
+   Q5O6CEym2pUkhWIStzGRRuDi9aXZbjV9haDKpaKezC3PFLdQL6jq6XaUP
+   XRH97uh5QLg1BfwWBSui3O382UNMw+cZUghVl1gIouzcy9ILA6nk8YBD/
+   qnFVzRYd7HlXM7B0hpUADNiTaUTA0jNTInHxCWOpRcoJ/k/MO+mWPqdZY
+   FPo/MbML/x3tVEgX8kE3/dhtaUnUAUfaEulsEsZflQGzJLf29FFTTWp4n
+   w==;
+X-CSE-ConnectionGUID: vtPbiHozTDSUQykRQ8kcZg==
+X-CSE-MsgGUID: K3hSkqtOTcmrtnm0H+KFLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891153"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5891135"
+   d="scan'208";a="5891153"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:04 -0800
-X-CSE-ConnectionGUID: nen4TvJ0Tyq+oI4C4iPK4g==
-X-CSE-MsgGUID: l844ood1QIGr3nYOWXpN6g==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:36:07 -0800
+X-CSE-ConnectionGUID: FUPdzSHEQGGYcMwou6h0rg==
+X-CSE-MsgGUID: 3NiOfS4uSaqGMMri+tS2Cw==
+X-Ironport-Invalid-End-Of-Message: True
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15699272"
+   d="scan'208";a="15699299"
 Received: from chenyu-dev.sh.intel.com ([10.239.62.184])
-  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:36:01 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 05:36:04 -0800
 From: Chen Yu <yu.c.chen@intel.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com
@@ -75,9 +76,9 @@ Cc: tglx@kernel.org,
 	chen.yu@linux.dev,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 06/13] x86/resctrl: Detect Sub-NUMA Cluster mode before enumerating resources
-Date: Thu, 10 Dec 2026 21:24:46 +0800
-Message-Id: <b1bac41d6fbb0c0107ae0c9c05a57a8183740b57.1796906740.git.yu.c.chen@intel.com>
+Subject: [PATCH v11 07/13] x86/resctrl: Introduce erdt_cpu_has() and erdt_support()
+Date: Thu, 10 Dec 2026 21:24:47 +0800
+Message-Id: <55f0fb85cfefd21f82f2da1dd099f91be0343939.1796906740.git.yu.c.chen@intel.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796906740.git.yu.c.chen@intel.com>
 References: <cover.1796906740.git.yu.c.chen@intel.com>
@@ -92,105 +93,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Sub-NUMA Cluster (SNC) configuration is currently detected only while
-setting up L3 monitoring, so it is unknown to code that runs earlier during
-resctrl initialization. Upcoming Enhanced RDT (ERDT) support needs to know
-whether SNC is enabled while parsing its ACPI table, before the monitoring
-resources are set up.
+Introduce erdt_cpu_has() to verify if a specific RDT feature is backed by an
+Enhanced RDT (ERDT) table. A feature is only reported as ERDT backed when the
+CPU enumerates it via CPUID and firmware describes it in the ERDT table (and its
+sub-tables). erdt_cpu_has() also considers userspace input like "rdt=!cmt".
+Similar to rdt_cpu_has(), erdt_cpu_has() expects an x86 feature flag as
+parameter.
 
-Detect SNC once at the start of resource enumeration so that its configuration
-is available to all of resctrl initialization. SNC is now also detected on
-systems without L3 monitoring, which is harmless because only monitoring
-depends on the SNC configuration.
+Introduce erdt_support() as a helper called by erdt_cpu_has() to check whether
+the ERDT firmware supports a given feature.
 
-Suggested-by: Tony Luck <tony.luck@intel.com>
+erdt_support() deliberately claims no feature yet and returns false. Features
+should be added to erdt_support() as their MMIO implementations are introduced.
+
 Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
 Tested-by: Hongyu Ning <hongyu.ning@linux.intel.com>
-Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
 Signed-off-by: Chen Yu <yu.c.chen@intel.com>
 ---
 Changes since v10:
-- Move this patch from patch 4 to patch 6. No code change.
-- Add Reinette's Reviewed-by.
+- Move this patch from patch 10 to patch 7, before the ERDT table
+  parsing, because erdt_init() now uses erdt_cpu_has(). This patch now
+  creates erdt.c and adds it to the Makefile. (Reinette Chatre)
+- Changelog: spell out Enhanced RDT (ERDT).
 
- arch/x86/kernel/cpu/resctrl/core.c     | 3 +++
- arch/x86/kernel/cpu/resctrl/internal.h | 3 +++
- arch/x86/kernel/cpu/resctrl/monitor.c  | 6 +-----
- 3 files changed, 7 insertions(+), 5 deletions(-)
+ arch/x86/kernel/cpu/resctrl/Makefile   |  2 +-
+ arch/x86/kernel/cpu/resctrl/core.c     | 13 +++++++++++--
+ arch/x86/kernel/cpu/resctrl/erdt.c     | 18 ++++++++++++++++++
+ arch/x86/kernel/cpu/resctrl/internal.h |  3 +++
+ 4 files changed, 33 insertions(+), 3 deletions(-)
+ create mode 100644 arch/x86/kernel/cpu/resctrl/erdt.c
 
+diff --git a/arch/x86/kernel/cpu/resctrl/Makefile b/arch/x86/kernel/cpu/resctrl/Makefile
+index 273ddfa30836..4f206add01a1 100644
+--- a/arch/x86/kernel/cpu/resctrl/Makefile
++++ b/arch/x86/kernel/cpu/resctrl/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_X86_CPU_RESCTRL)		+= core.o rdtgroup.o monitor.o
+-obj-$(CONFIG_X86_CPU_RESCTRL)		+= ctrlmondata.o
++obj-$(CONFIG_X86_CPU_RESCTRL)		+= ctrlmondata.o erdt.o
+ obj-$(CONFIG_X86_CPU_RESCTRL_INTEL_AET)	+= intel_aet.o
+ obj-$(CONFIG_RESCTRL_FS_PSEUDO_LOCK)	+= pseudo_lock.o
+ 
 diff --git a/arch/x86/kernel/cpu/resctrl/core.c b/arch/x86/kernel/cpu/resctrl/core.c
-index 77cc2f987f6e..6e131088a202 100644
+index 6e131088a202..10b1b339067f 100644
 --- a/arch/x86/kernel/cpu/resctrl/core.c
 +++ b/arch/x86/kernel/cpu/resctrl/core.c
-@@ -51,6 +51,8 @@ DEFINE_PER_CPU(struct resctrl_pqr_state, pqr_state);
-  */
- bool rdt_alloc_capable;
+@@ -832,9 +832,8 @@ static int __init set_rdt_options(char *str)
+ }
+ __setup("rdt", set_rdt_options);
  
-+int snc_nodes_per_l3_cache = 1;
-+
- static void mba_wrmsr_intel(struct msr_param *m);
- static void cat_wrmsr(struct msr_param *m);
- static void mba_wrmsr_amd(struct msr_param *m);
-@@ -985,6 +987,7 @@ static __init void check_quirks(void)
- 
- static __init bool get_rdt_resources(void)
+-bool rdt_cpu_has(int flag)
++static bool apply_rdt_options(int flag, bool ret)
  {
-+	snc_nodes_per_l3_cache = snc_get_config();
- 	rdt_alloc_capable = get_rdt_alloc_resources();
- 	rdt_mon_capable = get_rdt_mon_resources();
+-	bool ret = boot_cpu_has(flag);
+ 	struct rdt_options *o;
  
+ 	if (!ret)
+@@ -852,6 +851,16 @@ bool rdt_cpu_has(int flag)
+ 	return ret;
+ }
+ 
++bool rdt_cpu_has(int flag)
++{
++	return apply_rdt_options(flag, boot_cpu_has(flag));
++}
++
++bool erdt_cpu_has(int flag)
++{
++	return apply_rdt_options(flag, boot_cpu_has(flag) && erdt_support(flag));
++}
++
+ bool resctrl_arch_is_evt_configurable(enum resctrl_event_id evt)
+ {
+ 	if (!rdt_cpu_has(X86_FEATURE_BMEC))
+diff --git a/arch/x86/kernel/cpu/resctrl/erdt.c b/arch/x86/kernel/cpu/resctrl/erdt.c
+new file mode 100644
+index 000000000000..f4b02be1a765
+--- /dev/null
++++ b/arch/x86/kernel/cpu/resctrl/erdt.c
+@@ -0,0 +1,18 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Enhanced Resource Director Technology (ERDT)
++ *
++ * Copyright (C) 2026 Intel Corporation
++ */
++
++#define pr_fmt(fmt)	"resctrl: ERDT: " fmt
++
++#include <linux/acpi.h>
++#include <linux/resctrl.h>
++
++#include "internal.h"
++
++bool erdt_support(int flag)
++{
++	return false;
++}
 diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
-index 9bb0407d6a23..102c891e1392 100644
+index 102c891e1392..d36acfe067bd 100644
 --- a/arch/x86/kernel/cpu/resctrl/internal.h
 +++ b/arch/x86/kernel/cpu/resctrl/internal.h
-@@ -155,6 +155,8 @@ static inline struct rdt_hw_resource *resctrl_to_arch_res(struct rdt_resource *r
+@@ -260,4 +260,7 @@ static inline void intel_aet_mon_domain_setup(int cpu, int id, struct rdt_resour
+ static inline bool intel_handle_aet_option(bool force_off, char *tok) { return false; }
+ #endif
  
- extern struct rdt_hw_resource rdt_resources_all[];
- 
-+extern int snc_nodes_per_l3_cache;
++bool erdt_cpu_has(int flag);
++bool erdt_support(int flag);
 +
- void arch_mon_domain_online(struct rdt_resource *r, struct rdt_l3_mon_domain *d);
- 
- /* CPUID.(EAX=10H, ECX=ResID=1).EAX */
-@@ -229,6 +231,7 @@ union l3_qos_abmc_cfg {
- void rdt_ctrl_update(void *arg);
- 
- int rdt_get_l3_mon_config(struct rdt_resource *r);
-+__init int snc_get_config(void);
- 
- bool rdt_cpu_has(int flag);
- 
-diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
-index b954371e00e1..47891d9c7383 100644
---- a/arch/x86/kernel/cpu/resctrl/monitor.c
-+++ b/arch/x86/kernel/cpu/resctrl/monitor.c
-@@ -34,8 +34,6 @@ bool rdt_mon_capable;
- 
- #define CF(cf)	((unsigned long)(1048576 * (cf) + 0.5))
- 
--static int snc_nodes_per_l3_cache = 1;
--
- /*
-  * The correction factor table is documented in Documentation/filesystems/resctrl.rst.
-  * If rmid > rmid threshold, MBM total and local values should be multiplied
-@@ -385,7 +383,7 @@ static const struct x86_cpu_id snc_cpu_ids[] __initconst = {
- 	{}
- };
- 
--static __init int snc_get_config(void)
-+__init int snc_get_config(void)
- {
- 	int ret;
- 
-@@ -433,8 +431,6 @@ int __init rdt_get_l3_mon_config(struct rdt_resource *r)
- 	unsigned int threshold;
- 	u32 eax, ebx, ecx, edx;
- 
--	snc_nodes_per_l3_cache = snc_get_config();
--
- 	resctrl_rmid_realloc_limit = boot_cpu_data.x86_cache_size * 1024;
- 	hw_res->mon_scale = boot_cpu_data.x86_cache_occ_scale / snc_nodes_per_l3_cache;
- 	r->mon.num_rmid = (boot_cpu_data.x86_cache_max_rmid + 1) / snc_nodes_per_l3_cache;
+ #endif /* _ASM_X86_RESCTRL_INTERNAL_H */
 -- 
 2.25.1
 
