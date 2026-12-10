@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925151;
-	b=AEBC9pzCT9ohBwCIQG2Nq54KYUTNaZwQxO/4bB0+t5uwKTx+c3YUxhex9BEquWRuxMuF
-	 EEAyCw2y49IIe5K5CS0dl0qDRn5CbQHYeubEnLOx9Naf+4CvwB1yWuAeFWvD7HszfqXxe
-	 IpRZ3XRmCoV6vllkRHeIzzow1tlzcqk9IYQWXCXOq0sYgpy26ZfJn5ctIt+5vaFsDZUNF
-	 nJ60IixbHCISsGgVzG0Iipt+XGtYIicAB/DFLhV+ZFsvgUNg1HjbQ5ymKvPL9oVLXNPdY
-	 OnHVy4htyyKfsmXLWPebgu2WhRJIjPTQehCCg03YvjEG+7NQK89BoRyftbuuGMGKUWA==
+	t=1796925269;
+	b=s7wOXUzvRf0BhEUs0DTMAEvGqs08IYBiJTZLK9tlLRIkwF8yQwBun6DzvkWiJ7s1nlj9
+	 eEa4r58m1n9IpNGzznaTJ4MrYg2QaOFKSSm/DJK4s3mYOM0WBlb1/Sx/CWr92HpcRFkbQ
+	 Tizmy0TdnMJyDkFscEa6Q9lsPTy6aTsKyboRDBhV/8e6rJTLRHqVAN8TA6QAGnCZZbVfz
+	 eY6quNc8shBsEvAoydlzpXGKNrlhbfow/yPtZ50L4mLQWL81KkmHngVEf4a+nqs0r679Y
+	 ECKsRnCtwfnIncxYXwD9ALDEPB1yTO5Rb20GG1FN5Zq5j7eitM+RdG2ZKlTG8iShkwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925151;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=k37FiiL2B7WOO0pNXKZVVf+8ZK9hH+O18Fct7wbNRU4=;
-	b=5IHhg2vwIOEl6dvjCiGub0ZRtGrNMoE+A7vjGc6LFoGRVAcjTGNpVmGfUzo+c8s1PeTW
-	 JwDXDEWmmX1HshnE+kVI3AoPlkn1sJUuVAxOZtLtmv0ieUqRdOg01X3krtCXWsvo0mt6k
-	 59q/14snWy92jnwOszcOxe2m57YtS0YZxccQr6fb/Ffj4bN05TyMsd2WTHmbkaGULsy/D
-	 HeVCZLDZWXHFSL9hQUxw9nCek7tw3TpLp0IhOokMwtbEuIuiK4SDalAuCiFIFrMgM0S5R
-	 FJbnKPYgbYgq5io3UgzEoboRKkyuEOmq0RCjahR1+sdOCgW7GFUlv5Z44wMnS0GYm1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925269;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/ZB359qppEY8mrdAAq9B2RdjvvrL034uhs6waamwKG8=;
+	b=HQiLUUH891x5kVmtd4a3dBoF7oDG1/RXwCEylXGnjz0Y9zj/xiBmw/3fYZHC0UC1qge9
+	 R2h3yKnSrY5pu2XM7ss65CaIpL/edIj0rmdK+4wB2HS6qlKSLp0acXTVggUz4wHhBq5m2
+	 ZQep+zqiqWgr4XqoojzZq5yPnB823MzrNp5oiW0sLStfC/U+0j62P7wgQPI6zEju3f1Kf
+	 JTSKkyAQzC9QQzGgnZS0loaoRbXNt5xZUtZXqDBtYGcyqJ2Aryc6Pe7+e9+PRDjLg/Tdo
+	 PD5eOisIvpaVvGMiVz7AQ9pSKOalQLfIBtMTR6HRxWC168MJC0n6f0p48D7Hyao5dXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPF1u19a;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcHnOXL2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2C260A2604
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2C260A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D153606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPF1u19a
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso365685e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:52:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796925149; x=1797529949; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k37FiiL2B7WOO0pNXKZVVf+8ZK9hH+O18Fct7wbNRU4=;
-        b=GPF1u19aAets6lnqE9SBVC6KqLg/LtWHU1xorGiGK6yKGL4oGSB7AVx/2DmPR65a9Q
-         hr8K4pYW5v7+hH0GEgZKvY0JWoCQ5s7WWa/GVRw+rpZPt8s5A0t0uu4e4mYUnfvzQ+al
-         t+Xmh26ZcN1/M4ooEf+DRe0Lprvp+VhfUxMTPkkc/huT8BdtfjaA1cSzF1TxZj0JVJcs
-         nmED0PVz6qGyt6ZpWzohU3f74RJ/b1AhItveGzAY0wRQLZzONhZu5usKOKs6PxaiRL05
-         vtFbPQL+34jAJblSLM44nG+db5rD5jLeuIBPvQa0ru3fkv0Zh2F6eY28V3XG01ZZXboG
-         Ei4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925149; x=1797529949;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k37FiiL2B7WOO0pNXKZVVf+8ZK9hH+O18Fct7wbNRU4=;
-        b=mfonLyJVieJTwpLmahe/x+FWV34Wg4+dJYqtDz5wXHlg1HUlIUMuhZ/KPROIokK0yi
-         2DaCRehSPqvCOwFtmcN7OIxZtYCYhUKT/JHWxbn7HeXKeV2nVSGXO0kH97KCI5/HVvLU
-         fKI0tfgcAxe3vgbGySEhwamgm6e7Jel5CZglbaghFyNZvEe/1b9jo62KaCr3WX3lV9NG
-         z8Kk/jZiAqFEWAMEL1RgFB+G25Pi+5k2vEefeGp8Lq2C8uR0DQoxfuUQScbheSYW5NzM
-         PmSIsDgsxsyo0uODpX4Ne2ABWJzPIVjL4TyzgQHlqZWCdXROtbH0KAa0c3AvpbsJR3AW
-         TSbw==
-X-Forwarded-Encrypted: i=1; AL+hErEBPuFTR8XbqQsr8ngzFor0jpJVghiimYAOR67nNJjvUDva2htarXLQQPTq9FDWRw4i2Iw+R5bPfbKps+g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7JsXua+4ZbwGeVNXqXNnQaTGTAhNFD6+i9B0OVcC4T/NcqcB0
-	Z3i7RJZ8yokcOCvsv70UMvDsEbSvpt1kuv4xl1eT83nwNRQBNWCXFICKmv2KRr73u1nrzmN7wcS
-	EKy5JwSOkQ5KLmH/Mj56nRw==
-X-Received: from wmbh14.prod.google.com ([2002:a05:600c:a10e:b0:4bc:20fd:176e])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a210:b0:4bc:1dce:fa57 with SMTP id 5b1f17b1804b1-4bc27a54411mr933745e9.35.1796925149066;
- Thu, 10 Dec 2026 09:52:29 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:06 +0000
-In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcHnOXL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C921F00A11
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:54:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796925269;
+	bh=/ZB359qppEY8mrdAAq9B2RdjvvrL034uhs6waamwKG8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=XcHnOXL2HY3UyWPlFEy9jGrKav18skI/yyMeX9ZS8L1TQwEunDO/R+4ExLHNRWCGY
+	 ugEHTdXJewxPnUoZSxnpqQoiYGYSvyr6ITs63jDLEyFx/PV6Hw1XJYBiMas4rIVQV0
+	 RYSxQA1k+enExCCDnF+9C1RGRNFh1GiNEvVWZBLEgVqkgPUG2QkDx8PORADT8Zfeys
+	 Ms8Jiu4Tep+e91SYWrS3+AeN68KxL7YuSERoTZggNSZnp2BwO1rPGvv4PMr9m91reu
+	 OKzMxkyGMcsf1kzaEohukQOccQZPZfe2O1lkpTgcTs9OEmDebMCIHfiFK5a824qkuB
+	 E2U1Le5bsRXdg==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c530a7692bcso12579666b.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:54:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHdr3jhD+JX5jF15oLCpnrosqLsnheOSuwbhHDf1+LUvVuzuSsNEZHhUYiXqadFheJY0ttlGB90MBx7QD8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIt55eM+58K+uZ5rr9UBIBo0qCgD8ULj9TBtj7CD6hE223BIjM
+	ctVjesz3pC9k5eWG6SBYuW526tm6MT+5F/010yBMYYxjPRCrkKF4aPvPUyUmlmb6YWasUNNkxEk
+	HHS2W96ep7uMsxawURl70Vejy5zzC7WM=
+X-Received: by 2002:a17:907:96a1:b0:c55:699c:f193 with SMTP id
+ a640c23a62f3a-c55961d5963mr489081866b.48.1796925267986; Thu, 10 Dec 2026
+ 09:54:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,133 +58,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210175209.224169-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-7-vdonnefort@google.com>
-Subject: [PATCH v4 6/9] arm64: Introduce direct_map_is_ptemap()
-From: Vincent Donnefort <vdonnefort@google.com>
-To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
-	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, 
-	sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, 
-	thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
-	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vincent Donnefort <vdonnefort@google.com>
+MIME-Version: 1.0
+References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
+ <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com> <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
+In-Reply-To: <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 09:54:14 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
+X-Gm-Features: Aa3M54oHvUMyNztPdgjyMUPCcP7EgEUNxzzxaIUwrgJdXr5yGNMSvj_mbY8FHno
+Message-ID: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Regions marked with MEMBLOCK_PTEMAP are mapped at page granularity so
-their direct mapping can be modified without splitting blocks at
-runtime. Introduce direct_map_is_ptemap(), which walks the kernel page
-tables during init to verify that every page in a range is backed by a
-present non-contiguous PTE.
+On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@google.=
+com> wrote:
+>
+> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
+> > > > Since sev_vmcbs[] can now be written/read concurrently from remote =
+CPUs,
+> > > > use READ_ONCE()/WRITE_ONCE() for accesses.
+> > > >
+> > > > Note that resetting the tracked VMCB pointers is always safe. It ca=
+n
+> > > > cause extra TLB flushes, but never missing a flush.
+> > > >
+> > > > Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context=
+")
+> > > > Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migr=
+ation")
+> > > > Cc: stable@vger.kernel.org
+> > > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> > > > ---
+> > > >  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
+> > > >  1 file changed, 26 insertions(+), 10 deletions(-)
+> > > >
+> > > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> > > > index f91a477fbbbbb..d71856b8d3235 100644
+> > > > --- a/arch/x86/kvm/svm/sev.c
+> > > > +++ b/arch/x86/kvm/svm/sev.c
+> > > > @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *=
+kvm)
+> > > >       return to_kvm_sev_info(kvm)->asid;
+> > > >  }
+> > > >
+> > > > -static void sev_asid_free(struct kvm_sev_info *sev)
+> > > > +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, stru=
+ct vmcb *vmcb)
+> > > >  {
+> > > >       struct svm_cpu_data *sd;
+> > > >       int cpu;
+> > > >
+> > > > +     for_each_possible_cpu(cpu) {
+> > > > +             sd =3D per_cpu_ptr(&svm_data, cpu);
+> > > > +             if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) =3D=3D vm=
+cb)
+> > > > +                     WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
+> > >
+> > > Doesn't this need to be an atomic RMW?  If the assertion it that ther=
+e can be
+> > > concurrent writes, then the READ_ONCE() can effectively get a false p=
+ositive.
+> > > If the "resetting the tracked VMCB pointers is always safe" is assert=
+ing that
+> > > clobbering the cache is functionally ok, then plumbing in the @vmcb i=
+s a
+> > > performance optimization that can and should go on top, especially si=
+nce it
+> > > sounds like that code is buggy.  Or we can just drop the optimization=
+ entirely,
+> > > which honestly probably has my vote.
+> >
+> > I had it without the optimization first, and Sashiko (locally) shouted
+>
+> This is why I dislike off-list review, even when it comes from agents.  I=
+ get that
+> people want to avoid posting broken code (I am one of those people), but
+>
+> > at me for how awful I am for clearing sev_vmcbs[] redundantly for
+> > every single vCPU being destroyed. I thought about it for a bit, and
+> > naturally made the decision that you wouldn't agree with (as usual).
+> >
+> > It is an optimization, but it fixes a "regression" introduced by this
+> > patch, which is why I didn't add it separately. Previously
+> > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] on
+> > all pCPUs.
+>
+> > Now, it's called on every vCPU destruction
+>
+> Why?  I don't understand why the fix isn't:
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- arch/arm64/include/asm/set_memory.h |  4 ++
- arch/arm64/mm/pageattr.c            | 65 +++++++++++++++++++++++++++++
- 2 files changed, 69 insertions(+)
+I think there's a window where the VMCB is freed but sev_vmcbs[]
+didn't clear the pointer yet, and if the freed page is re-allocated as
+a VMCB it can miss an ASID flush in the meantime. This can only happen
+if the ASID is the same, so potentially with mirroring or something
+like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
+VM#2 is being mirrored again? I don't understand SEV enough to know
+what is possible. I do it on vCPU freed because that's when the VMCB
+is freed and can be reused.
 
-diff --git a/arch/arm64/include/asm/set_memory.h b/arch/arm64/include/asm/set_memory.h
-index 0091ba12200e..a8200f9d05c3 100644
---- a/arch/arm64/include/asm/set_memory.h
-+++ b/arch/arm64/include/asm/set_memory.h
-@@ -3,12 +3,16 @@
- #ifndef _ASM_ARM64_SET_MEMORY_H
- #define _ASM_ARM64_SET_MEMORY_H
- 
-+#include <linux/init.h>
-+
- #include <asm/mem_encrypt.h>
- #include <asm-generic/set_memory.h>
- 
- bool can_set_direct_map(void);
- #define can_set_direct_map can_set_direct_map
- 
-+bool __init direct_map_is_ptemap(struct page *page, unsigned long numpages);
-+
- int set_memory_valid(unsigned long addr, int numpages, int enable);
- 
- int set_direct_map_invalid_noflush(struct page *page, unsigned int numpages);
-diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-index de7bf95003ea..7e476caafd5e 100644
---- a/arch/arm64/mm/pageattr.c
-+++ b/arch/arm64/mm/pageattr.c
-@@ -102,6 +102,71 @@ bool can_set_direct_map(void)
- 		arm64_kfence_can_set_direct_map() || is_realm_world();
- }
- 
-+static int __init direct_map_is_ptemap_pud_entry(pud_t *pud, unsigned long addr,
-+						 unsigned long next,
-+						 struct mm_walk *walk)
-+{
-+	if (pud_leaf(pudp_get(pud)))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int __init direct_map_is_ptemap_pmd_entry(pmd_t *pmd, unsigned long addr,
-+						 unsigned long next,
-+						 struct mm_walk *walk)
-+{
-+	if (pmd_leaf(pmdp_get(pmd)))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int __init direct_map_is_ptemap_pte_entry(pte_t *pte, unsigned long addr,
-+						 unsigned long next,
-+						 struct mm_walk *walk)
-+{
-+	pte_t val = __ptep_get(pte);
-+
-+	if (!pte_present(val) || pte_cont(val))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int __init direct_map_is_ptemap_pte_hole(unsigned long addr,
-+						unsigned long next, int depth,
-+						struct mm_walk *walk)
-+{
-+	return -EINVAL;
-+}
-+
-+static const struct mm_walk_ops direct_map_is_ptemap_ops __initconst = {
-+	.pud_entry	= direct_map_is_ptemap_pud_entry,
-+	.pmd_entry	= direct_map_is_ptemap_pmd_entry,
-+	.pte_entry	= direct_map_is_ptemap_pte_entry,
-+	.pte_hole	= direct_map_is_ptemap_pte_hole,
-+};
-+
-+bool __init direct_map_is_ptemap(struct page *page, unsigned long numpages)
-+{
-+	unsigned long addr, end;
-+
-+	if (!pfn_valid(page_to_pfn(page)) || !numpages)
-+		return false;
-+
-+	addr = (unsigned long)page_address(page);
-+	end = addr + PAGE_SIZE * numpages;
-+
-+	/*
-+	 * Called during boot before runtime linear-map splitting, so it is
-+	 * safe to walk the page-table lockless.
-+	 */
-+	return !walk_kernel_page_table_range_lockless(addr, end,
-+						      &direct_map_is_ptemap_ops,
-+						      NULL, NULL);
-+}
-+
- static int update_range_prot(unsigned long start, unsigned long size,
- 			     pgprot_t set_mask, pgprot_t clear_mask)
- {
--- 
-2.56.1.987.g2ec0ab4260-goog
+New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
+and new migrations should be handled by the new call in
+sev_migrate_from(). So maybe it's safe to just do it once in
+sev_vm_destroy().m
 
+>
+> diff --git arch/x86/kvm/svm/sev.c arch/x86/kvm/svm/sev.c
+> index b90c5f14c1ac..90fe8355e378 100644
+> --- arch/x86/kvm/svm/sev.c
+> +++ arch/x86/kvm/svm/sev.c
+> @@ -3029,6 +3029,7 @@ void sev_vm_destroy(struct kvm *kvm)
+>                  */
+>                 mutex_unlock(&sev_mirror_lock);
+>                 kvm_put_kvm(owner_kvm);
+> +               <nuke asids>
+
+I would honestly just do it before the is_mirroring_enc_context()
+block, then we can drop it from sev_free_asid(). WDYT?
+
+>                 return;
+>         }
