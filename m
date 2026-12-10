@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796931089;
-	b=rOqOWM2s/KgrQVPUYeAddHOY/UwEVvCDktZMSFZbHH602SbI8Lt1bZ7k2VOytl1QYgc9
-	 0NTEQrc8bH05SpoqwnmixWJhiOjtTHpSKxWWeflM5w0BOJTrUmsjCWtl30+t1kehHeZPa
-	 HDMNcNhaiWZW7Ox535Kykzs8QNxvAR0af0VWIavT/aaxDleJOtUWCkciRnrUVubdfoG5W
-	 SDhTcjGayhC8cN77vZln2Z5S9zi7n6QFtP0blS4/wGh9hBKtBW3+RtM7WoApehOCM4JOP
-	 Uj7nBNejOsEnB+aq35vKgBEcAf+jJy1PCs5prALOD/Bby9370hMD8V92+g/fVHw3MIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
-	b=UozWkXYSW4JkNTr8ZxuefUc3hDBS7uPU+6HWYb8QdS7zi8xHsRYUfLM7SZ0iX8yyyN0n
-	 VJ8ZMY19U4/nce8OzGYYuDbZ/vNmxSJ8aPzLl6QFsdiNixnIh8aqSIloDE0lfA7foYzZz
-	 nak1VcE9E4Zc4xDmuwAzXufIqQxjB0jYRRA8lCcPe3i+mguAAcE1GFM/ZllQUiaoiSKRN
-	 8fMtIhpGGdvHVXzBskfAGZfiC9qXb/reXPY6kAo9Rh0mPj05zdPw0TYRFsZobjwHwH2k2
-	 gS0PsQ5sb0LVvwi5gahpidiW21X6l05X0lCm9xY8XEdmQ+gQq63tZP6xeEp3UzVwGOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RrLUDnbR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796931212;
+	b=SQ56/BH91wiwIcY1kxxLUpLnhQbje6IPMU+7fu+5Nz9iytoykz6K7qgf2zZ9s+osfyap
+	 5gIRxu8XhD/8FZ+ynq6zITnkYmjcfB1/KVKrtX/F5AXEbsEfNxtBWqJcT/3+J2vvf+P08
+	 8Y+RUQg26XA59odpgKGniBROfI5v/GMcVRcFWjewwW8eBvPlhLRTI8XojDBazSOc8g+o5
+	 FO+gU6GQ3S6xBi/s1YSJWZEXJ45zKXUUuXV3wHzikOK0rHoUQAnx6wxiS30Erh+DflKBT
+	 PWj45qu2PhTFc0X54yn/0alGAp7/+Lp8qqCKj055GapMjPubD2vy5cWsO5skQhrAM5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931212;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZcUjpPCNYzBxhF8+Eqe5hv8QXYCID8ZaPrSfQ7uGakc=;
+	b=qKIw0+0I9N9kwPG0CMUwnJdLydGVXTa7jRKtXVqsJlT8VEFz4mcn8GxymNC31YxsmBkB
+	 dg60OeLhfN3BfZ+0tfdCXcYzSsJapaFK9nWzD13leKmpA9Yts3uuj4igGiFgBpFalOiIN
+	 PBYSemcB8asH3agVbHgTkQbmBDEB5vdZ+SX3id0E4Ujh63qWO07lsy/Aehvrxc8uCD7jt
+	 +pmuyCzAtSTExkSxBxbPegq/6hUHQrB4MHOB+DoNotF9g3rOORcEEvo/eZOsDIaAvJYWV
+	 HPKaHtWW5Qo62CrhSgJpO2ZSCJr+wXvn0WxuoGa9/Pednawuux7t4zFYSHGBNbdEPlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPh4WxjL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82294606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82294606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5E0606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RrLUDnbR
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so1905a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:31:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796931088; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pPCGHA5xmX9QXqWgJDp9IOoBwfFm7uZoEXgpnn4JZtuCI3LN0I1NUryOf4QVY6tahA
-         A2oaIov4Vs1+YyH2vKzvoGV0WuG+iMMP/6XZ3w9cf4BmzewbzPYGuzlDy1Rb8XcEToRZ
-         qFhuPQuxtwA8GJpu66s/HgP91uoG1w3DHWmO7sFft73a2qOvA/rzmdYGoP6abn2tOrQY
-         H6lxMrEM2Ut4hiRvNwBD2z48xwEx0yp2229U+m4tX/VfRACAndpsy4jMEYgEjnql8uhe
-         ACESsiwjmlqiMWR2sT9spwKRqmM882CVFSrir3t9COwPyeBn/D8Wxfu054fQ70g3MbVU
-         BfLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
-        fh=UI4exqTICkwUitG7O1/3ab1GqvZKf+W1/LHKtM9F1Hg=;
-        b=IfGBXjW8uhhcfkqO8fyrQlQxjfDpM3ICRljuRrYL9tIIkCwfFarqMF2zmwq31qldQB
-         J4eHKOIbjbjJQlmIFqtrc3T9Vpe60PlStjpIuy7cjiyNFKs/90DY4PKT9LMnEzt8tV24
-         Zj7ASpZsxXp0IPKI2wQJcZ7+0FQwDZndy2vrMdE8nxHwsb1Lm++QYs1OK1d4qbXmN29p
-         hT565UtbjOPbpCt3f3NcMLPB+BBc51z5Todzpei45T2k/idb0Hp3+3GA5WYdiBRCTWAV
-         SbWFve4JGKjQqAwJ3m3ZMJaL5rVmwos73483ZbdjaHDwO06G71Nv6J6Tfoe3TXrbYabS
-         0dRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796931088; x=1797535888; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
-        b=RrLUDnbRojV+zRT4nusHNPVbiEOexMDQDaTBgr+KZZDqE0FPlscbWlADaBjIXFbxvO
-         LUjdBVStCxKeljazMuU4iZiFyTgM9/N5t8YPLBVZQsb+2T60ASKY+pCztPditu1VLE16
-         LoUwIyQ8G7GClUpHSIz79xes8DDf38sXtAhC8lG64zH8cz8CIVhx2MkmCFJkiYbZx4s1
-         9iy6PqtVft+y0mFkf3jX9hb+DAJ7mcggbWlcApClHgUE7cpyVNwCuCYxWfmEsykck6hN
-         W8oy4sCkBJEoFSRulLV6u2lCH1XYsGwhHEIHx4mYy3r67m3SmMOpVkXxl0/aJtLnZ4vq
-         b47Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931088; x=1797535888;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6QKTpSojEnAR+m8+OwewY025nCKThXvXEoxq1RXdgFw=;
-        b=XLb5nVtNaFic4pJ01nXVC4mHJdFjD2YUmPsLzwOHFJN2EfsH5KKZb9DxC32+cuFZ/A
-         jhTFeasOX1PQGJnTWlIVrIVOMppFdoMdEGxgsqM3xgkiZ10OcdfPzrY3D4np1oFtkS9/
-         BCNk62BfsoyJJaGFheBwxWgQlWmgt4wQupnu1dzAvrS4dhH6zKKwxeyc06lLYfaD/uZa
-         90BmidVzfBHVy7qcVj/P1ZE0RK8jPlavD3N3T6Fp+WosOCRYFPEYpiyvLbUj6Bw6990h
-         H5LJt/JCJLOfRlhvp9zyb3cG6ORMcA+2l0kz8XsYnNsqYwFih3Ln9Rdm5l9CfRRORbp5
-         eX9g==
-X-Forwarded-Encrypted: i=1; AL+hErHRYg8Ji8HiMj5OWIwLs2RttwkaISqw+yXkJmWGeSNd5sDexfE2p1kiieUQn6r3KB00xzEvw8ij5F7oH1Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQdFGNmf/qvucql7EEnFxVUAn9pl+iT4aS3YLEDo/ZhUHjD1d6
-	3Okzl4WvZz8tgqbvGMK6HNIQyEO0acBtSSlyC5NFrb6xKNjZ/0X+13ffXgsjHJYlOIEMfD+7Wkw
-	qgGXjSfZIbEh46m7kFeJfbR/U7XKNclsyfPprcy2v
-X-Gm-Gg: AZFdTZeKjojFXLTIs/0PQff26YJi4cL8DqMQleRHcD6zkfcj2ReBYLQ5fYt6jw6zKGe
-	zl5cDMMGy7MAWN8SRzdwE6sWhiXf1CSUUXqJQhqze249PY+86JvGf2HJMGxDfJO463UELpOW9hj
-	mjUdTIcsR3ri4Zqn4GYqtH0FPgIeUhj0Z5995fjiKsa1ug27prUN0dpAhPRRXD3OlwWyYW4At4J
-	FFOeR3ZWJr5gkjPaw5bSwCKUIVStRIiVDfgOHVm1TcdSu9P4Nv+U1h/hRq/6UgrCB0aHfkiF6IN
-	MLq2jIlHA1WUV3R8P8OgyZoCCqQQYRxyf4Z0so8ozQ6qmUCerr/fvL8C/x9F8Di7F48b/ndgkm3
-	dMPfiv2Jze91XOJrnAjAKPH444WlWVQ7AyeIfMsYU5we+kvgaewF05QVdzjC5nLCRMs9+0f8H5h
-	67LloFH+06K1YBmwrrpVCAzYzwPHIVfEHgLsJRsASEaIK+bOYdRsFLG9oed6tU4LtjkmxOaA==
-X-Received: by 2002:a05:6402:c6d2:20b0:6bb:c9ea:bb82 with SMTP id
- 4fb4d7f45d1cf-6c17719c074mr4727a12.2.1796931087348; Thu, 10 Dec 2026 11:31:27
- -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPh4WxjL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF981F00A3F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:33:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796931212;
+	bh=ZcUjpPCNYzBxhF8+Eqe5hv8QXYCID8ZaPrSfQ7uGakc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HPh4WxjLDX8IbKapG5AS46E+vq6sprbqPPpVDeQi61ZYboxFAD1a6QcedokU90Wr8
+	 Kl9A/iJDP2HB3Q632tbY5lrEKasu1l3sdDyrydie0S7yMilYXuAFnvvNYFSP5kfb37
+	 DpNiFZ7zzu40feVJyUAmpzokbN8ar+UMk/8uFpid+XcwZFXX/3c18HI2jXPYFoHDJd
+	 YfgofNOqMKtN1JTWrNtmR8erR3dDUvT3T10lJ3I5mberLl3RyfFMBZkQkXw+ddLED7
+	 HHVsE372ijX51HVecv1DLwil///EipJQPvZAP6yijyzB93l/59pFyGBNATMu2LBR1e
+	 tlGhksXq/tJ4A==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5545be03b2so31274266b.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:33:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGFd4KNylaM1VHbOY4E6+0LP4rMewOLrveDTOooiAB95430Tf6ciN/pqxgTmSqnYYHPjnd8smNBG03cRCY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MSN+bQJEQ1aEEyb7wew/uzUOzSneLFYvWNYqDw1V+mlWuwbk8
+	OXBXLgz2UKdlF2riCZo9N4LQJxW2tWrc4gE4cjoUX5txoJlFcqp8X5U/BhZN/Nrqo+7uUydm8gG
+	nE61i3EvGHGF/XQ0yNggCg3ZDLEPpwIc=
+X-Received: by 2002:a17:907:7291:b0:c42:2d07:4c38 with SMTP id
+ a640c23a62f3a-c55d1165e3bmr16059866b.26.1796931210783; Thu, 10 Dec 2026
+ 11:33:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,62 +59,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206141144.713822-1-r772577952@gmail.com>
-In-Reply-To: <20261206141144.713822-1-r772577952@gmail.com>
-From: Mina Almasry <almasrymina@google.com>
-Date: Thu, 10 Dec 2026 11:31:15 -0800
-X-Gm-Features: Aa3M54oxU83cdmkKyWBTj_7Sn1kwHI75LM98MdDWKtY-wAcwjmY-kbzcpxxxp3M
-Message-ID: <CAHS8izNs2S3QfDoaE2DqvzifXsWb+NuepezC7DCOTBBK3uhN1Q@mail.gmail.com>
-Subject: Re: [PATCH] netdevsim: bound port_count and num_queues in new_device_store()
-To: Jiaming Zhang <r772577952@gmail.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Cong Wang <cong.wang@bytedance.com>, Peilin Ye <peilin.ye@bytedance.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+ <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin> <7ia4cxrcizu4.fsf@castle.c.googlers.com>
+ <axrj5JJbBDtYRdjU@tiehlicka> <axrlo3Bt1EnMX7gN@gremlin> <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
+ <axr09x_uHPbyGMqF@gremlin>
+In-Reply-To: <axr09x_uHPbyGMqF@gremlin>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 11:33:17 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qv1H_jaoqQPr-3qg8-CfztGuGK4jkWokI0cPig3UVWuB2mOLA29V-lt0c
+Message-ID: <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, 6 Dec 2026 22:11:44 +0800, Jiaming Zhang wrote:
-> +             if (port_count > NSIM_BUS_DEV_MAX_PORTS) {
-> +                     pr_err("Value of \"port_count\" is too big.\n");
-> +                     return -EINVAL;
-> +             }
-> +             if (num_queues < 1 || num_queues > NSIM_BUS_DEV_MAX_QUEUES)=
- {
-> +                     pr_err("Value of \"num_queues\" is out of range.\n"=
-);
-> +                     return -EINVAL;
-> +             }
+On Thu, Dec 10, 2026 at 11:26=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.=
+org> wrote:
+>
+> On Thu, Dec 10, 2026 at 10:24:30AM -0800, Yosry Ahmed wrote:
+> > > > That being said, I do back up Roman as a co-maintainer and I am not=
+ a
+> > > > huge fan of stats based nominations and more imporatantly
+> > > > de-nominations. Stats might be good to start discussion but it shou=
+ld be
+> > > > a personal decision of anybody involved.
+> > >
+> > > The problem is, if it comes down to personal decision only, that's th=
+e same
+> > > as saying an M: entry is for life, and at that point it stops being
+> > > meaningful.
+> > >
+> > > I think establishing that maintainers are at least minimally active d=
+uring
+> > > a year is a sensible minimum, and stats are the fairest way of doing =
+that.
+> > >
+> > > And nothing prevents somebody who finds more bandwidth from being
+> > > reinstated as maintainer in any case.
+> >
+> > FWIW, I agree with Michal here. We can certainly use stats to start a
+> > discussion, but I don't think it should be the ultimate decider. It
+> > should be the people maintaining/working in the area, who probably
+> > have a lot more context about why certain people could be inactive.
+> >
+> > Yes, maintainers can be reinstated, but it might feel like an uphill
+> > battle that isn't worth it for a lot of people. If someone has to step
+> > away for a while and then have capacity again, it might be
+> > discouraging (or just not worth it) to have to fight their way back.
+> > It's easy to lose people this way.
+> >
+> > Not saying maintainers should be for life, but that people should talk
+> > about it and decide, not solely based on the stats.
+> >
+> > Just my 2c.
+>
+> My feeling was that over a year you'd even out the totally understandable
+> situations in which a maintainer might temporarily not be able to engage.
+>
+> However, thinking about it more, I think I was wrong to front-loaded thin=
+gs
+> here for 6 months (I was hoping to get a sort of rough trend that way).
+>
+> So I will send a v2 which considers only a year without the 6 month
+> front-loading.
+>
+> I think in light of this in particular, that will leave Roman excluded fr=
+om
+> the series in any case, as it's clear that such an agreement does indeed
+> exist between him and his co-maintainers.
+>
+> Again, to highlight, this is purely a statistical thing + not intended to
+> be a negative reflection on anybody whatsoever :)
 
-Wait, bounding port_count (256) and num_queues (4096) independently still
-lets "0 256 4096" create 256 * 4096 =3D 1,048,576 queue pairs (>2M rx/tx
-sysfs kobjects) in a single nsim_drv_probe() -> nsim_dev_port_add_all()
-while holding both nsim_bus_dev_list_lock and devl_lock(devlink). That'll
-still stall concurrent devlink dumps and devlink_pernet_pre_exit() past
-the hung-task timeout. (Same concern with Hangbin's suggestion to double
-them =E2=80=94 without also capping port_count * num_queues or picking much
-tighter limits, the worst case just gets 4x worse; AFAICT the highest
-queue count used by any in-tree selftest is 256 in tc-tests/qdiscs/mq.json.=
-)
-
->  #define NSIM_BUS_DEV_MAX_VFS 4
-> +#define NSIM_BUS_DEV_MAX_PORTS 256
-> +#define NSIM_BUS_DEV_MAX_QUEUES 4096
->  struct nsim_bus_dev {
-
-Two things here:
-
-1. AFAICT new_port_store() -> nsim_drv_port_add() completely bypasses
-NSIM_BUS_DEV_MAX_PORTS. Writing "0 0 4096" to new_device and then adding
-ports via new_port only checks for duplicate port_index in
-__nsim_dev_port_lookup() and never caps nsim_dev->port_list, leaving
-nsim_dev_port_del_all() unbounded under nsim_bus_dev_list_lock and
-devl_lock() on teardown. Shouldn't nsim_drv_port_add() enforce the port
-(and total-queue) cap too?
-
-2. This hunk fails to apply on net-next (which broke NIPA contest),
-because commit c153da399354 ("netdevsim: support devmem RX and TX
-bindings") added `struct device_dma_parameters dma_parms;` right below
-`struct device dev;`. Please rebase cleanly (and if NSIM_BUS_DEV_MAX_QUEUES
-is only needed in bus.c, it can live there instead of netdevsim.h).
+Thanks for reconsidering, but please see Roman's other response (which
+I also whole-heartedly agree with). It's not just about the time
+window.
