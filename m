@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862827;
-	b=XXBypb2ITHfJJycSCPkddqifcToxk2RN4v5QfQbgwgzhjqsvvTXwO70wpqqCE3pifI1j
-	 uCw+o3QTnlgICfW+K1cjnrGI41QYAdbH2s02snxt4T8hNJZ8YMqVL4vBLrCFLegjmJ2G7
-	 i1idSJECJWi9gJinUuHU0GZWb3nQShh/MzvzXPe88wmRE47RLpaT05ziI91GAMaKt+RJU
-	 H+CnqIHmaPFWRW4l0oALrxmjg1hEG/UWwHrI41/teSSYH1FR3VcQ6c/YhZoyHOg34TXUO
-	 fEQs96VdDNdQut3zXJghwDyc28jWI//UtYkICZD7wJBc8Hilhuxg5+KhKh+IhYAv9OQ==
+	t=1796862829;
+	b=IKWMpwwRpW6S+oc0UmSWHW3kOl6+iArQ/lEP34awRw14DAj3l6z2yi9po/XOeOj8RD72
+	 zqF7HfyAjKsNJPiIRarPDgcZf5/iQPp30l6OpINzF4tmrRidlrGGbbwQN97cfI9icrUYZ
+	 j44qQiFh4d+dzslwqP/OCJy2R0ObNaVxUZ8nZ+heImn64mR0ivkhsJNiK2O1fIoNA9oN2
+	 uuqQECcGsuq0XnZnuJ/8BK7QRfhrevByaV/3eTJ8akaVtvp3kHTGuA73AOO7bX1TToNHa
+	 5d35Ym1rzE6Qbj3Oa8w0E7jMSNeQAj2Y4EPs6l8Q7SARDtL14po2hZ2CM0l05BmxsdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862829;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=fHZ8uVt7BMwn17Bmt2RgvuJwj3ROEzALTyyN7gsEI0I=;
-	b=ReZVdfCMn2T2nXk5Ns1mYNL44NiXcKKzzPZOXdHY3Hd9/FkVR616j9pmZwbJqSk+u36k
-	 LYhgaO1fGfQuKm+GGHcWAtNNwpKqgDz+tVrptd9CtQJuNOaE1XttnPa6M3tccPUfNuio3
-	 aov1w4dPH7KvZ/hm7LXItPzpH54bj4n+LwFKtXHgHjGxDzD12PJ1b0VkX2grRpU8Zgmlp
-	 MUWMGBfjRrPsriFArS+Ad2PtIb+p5dQNXCJ3eYLQeMeVuy9B2oUWud6mwv/BVotylsld0
-	 UfTobqunKG/vRobrqfg7GRWqikoUZS60wcy1j4OKCNMn/eBU1Cq/5tWB1GSpEC2MGDA==
+	bh=Em4Hoi7t/iLP2w7wVU7qevZLNVMfCSu+WR4Qn5gh+aw=;
+	b=r4NJVqjd19956CaGqEODpqdNipTCt/ZjXMPha13U9y2uOih7xD8/B0pCIzdLzvPTwhar
+	 UwhklkLVgZAth+gkcObuq7oMpdLbDWr/kLWJ/dqEWDV7wbaFawZU35YpAKkX2fw5suZe5
+	 fbRPb6FFVE8FPVp0f2CtyqHbOLW/JTWiH1JbckFaQoimS8RAY1GaMtPlAJ+Qyd1CZxjf7
+	 v5CmbyaMOJTckH5yOG/+H2ew8GGY6V7Z1z3bTt2FK1vKXF01zuqX1IXeMxnXzjCwLxwi4
+	 6WR1J8meB6SjVo2QVNaKgRxuWlLLkMDb8Lgi6gg40iKrg6b5IkjarI1L41yJnuVA+dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnZwkKlS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK8MVBRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC72606A31A;
-	Thu, 10 Dec 2026 00:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964DE606A33B
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnZwkKlS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1571F00936;
-	Thu, 10 Dec 2026 00:33:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK8MVBRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6B01F00A12;
+	Thu, 10 Dec 2026 00:33:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796862827;
-	bh=fHZ8uVt7BMwn17Bmt2RgvuJwj3ROEzALTyyN7gsEI0I=;
+	s=k20260515; t=1796862829;
+	bh=Em4Hoi7t/iLP2w7wVU7qevZLNVMfCSu+WR4Qn5gh+aw=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=VnZwkKlSOQOFRPc89E/VJR4xZr56Ce1o3bZlCXGYH61OIf7fnktdxFhdPhV6Ptg4i
-	 JkUFfzy0G2w5pBH89Kn9FQGf13CBjGcvXhIJezmEPgLoppd9Oyjshz7wcx4tlvxJEm
-	 aatHRiMT55Dj3SvRzA8nTOAM5WWh6hsHdsutjxKScT21yy7T/wbpaOUSt8v8NA6vHn
-	 8kNc5mKoff06sYzyHF4TzCbgGV/+MeTnRZZPcbeY18lesPNfeJbflLJ0DaKU2yO+Xa
-	 lOakLu+iz5flugJpZ/QMkoF35O0TKdhAAvTLD1ICbhXA20iZxL4ub+6/UwYOA5Eo32
-	 Bi4gGJek7AR0g==
+	b=DK8MVBRk48ME2aWPViZFJ4RYZ4AmZrcOw2pBrJ1TxxI7kwPn9Km0QChAO/IdWiKeh
+	 7z0wmzxoUA3GKChwtcRT6gw3IkasXEpH/O9LW5+ixJ6rMGjx4Ux7CmCNXyJOdsZ/l2
+	 7Jdy1v3oF8+OxD08Yl/ZhF4fAHHQuptTJBgFgV8+DCc/zJhCOQ1gv7BxrReso8cq7Y
+	 HXyiA1QzLheS8WeG6ASS64JNTTmbu+SsFXN4TyZ0oilpby8txDv+6JvrvKOUHIbfgD
+	 6upJwz31TeCkWSfHOtDMwP3rFJlvQFTrpfWpq/pHe0eT9wPh4J/hnLuLzWZaPJuKKO
+	 GowIisMoAbs/w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D6358380AA5D;
-	Thu, 10 Dec 2026 00:33:46 +0000 (UTC)
-Subject: Re: [GIT PULL] Crypto library fixes for v7.4-rc7
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C4D380AA52;
+	Thu, 10 Dec 2026 00:33:49 +0000 (UTC)
+Subject: Re: [GIT PULL] workqueue: Fixes for v7.4-rc6
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261209223013.GA2029@quark>
-References: <20261209223013.GA2029@quark>
-X-PR-Tracked-List-Id: <linux-crypto.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261209223013.GA2029@quark>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/libcrypto-fixes-for-linus
-X-PR-Tracked-Commit-Id: bfe0952fd05673193cf5fafab8c2e2c5899b9d69
+In-Reply-To: <d305db8e246e1157e31aea62c16f90dc@kernel.org>
+References: <d305db8e246e1157e31aea62c16f90dc@kernel.org>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <d305db8e246e1157e31aea62c16f90dc@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/tj/wq.git tags/wq-for-7.4-rc6-fixes
+X-PR-Tracked-Commit-Id: 587aacc3f2b9c29cd9ded3f20b223f4357f50789
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: c19bf10219fda08c9dcaa8aea6a9d324e2348789
-Message-Id: <179686282540.2721114.16074344676923317153.pr-tracker-bot@kernel.org>
-Date: Thu, 10 Dec 2026 00:33:45 +0000
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, Herbert Xu <herbert@gondor.apana.org.au>
+X-PR-Merge-Commit-Id: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+Message-Id: <179686282783.2720135.11926559496446198872.pr-tracker-bot@kernel.org>
+Date: Thu, 10 Dec 2026 00:33:47 +0000
+To: Tejun Heo <tj@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Lai Jiangshan <jiangshanlai@gmail.com>, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Wed, 9 Dec 2026 14:30:13 -0800:
+The pull request you sent on Wed, 09 Dec 2026 13:48:29 -1000:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/libcrypto-fixes-for-linus
+> https://git.kernel.org/pub/scm/linux/kernel/git/tj/wq.git tags/wq-for-7.4-rc6-fixes
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/c19bf10219fda08c9dcaa8aea6a9d324e2348789
+https://git.kernel.org/torvalds/c/07aa4b02beee4a457f4d96b3a26d1a51faa2538f
 
 Thank you!
 
