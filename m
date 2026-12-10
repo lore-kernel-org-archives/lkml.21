@@ -1,57 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861028;
-	b=gXINZmMpdcief7Lmy9dytVsUpyCq2rl9q13cylz7/wqWaiDu3sg660xvCrRIB/49JBjl
-	 hiEsvaTUG0bBPmKtc+rAy25YmjZgOsAM46SmB8AKtgN77gOy/if/ejEfsHj+2phF2dxsM
-	 A0vo2uZ7lp/9s2uZi+5HqRmRGZ4szeKPsuRieQ3mwjuj8bdsyuFQig5b76E3sXR7ToHKx
-	 jfAlgQrxQlRdYUrRagTK/HyEcrr+YbpPH6Ci7CUyReoLIv85zcbbA/xch3Jf5xL/aE0OT
-	 8z1EuKFRwYsYZUdvsXDDlnE0+/k1bKWFgjmGYrdhu3EDNMJXh4gYhrv9qbJDTKWYkMQ==
+	t=1796861035;
+	b=05ydg7IidbFWVWxNvMc0H2px6D8+V+c7ERrAeegoSJvtG29MYS3H0H93gyeHjE7eJJR5
+	 zEagv9KUc5W+0S2UnLGHLyqvg/IAdP2ofHH2ybBUmCNm2fX7kbYlOeGPNqjFAPJaEnDFD
+	 CoxV55kT/i1qpFEbjN1Lw+cdHteJFaHtEnQB9h544jgrigJAyHV20v6FHe/8eSzrkfgvQ
+	 VM3QdbWmUBxGCa22Z+s8fmshtXebfbNjb554Mz7M5s65nrDzMtyLCGqVBDzzLWerF/Ogg
+	 961A/Wns7BikyaNSm28R3xH+2yScdnpQ1oE9VmYm7ve8PfFqg3c+5qT9VQCR8m9swWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861028;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Rn9M+cbQ01eHnuy+xa3SSDgChQYeyEzNOS/nrMJB3fk=;
-	b=Lud2PgrB9v/8936zLHsBIpJo5AUh0aAhTwliTliWDTUr3F17uYaSlumT6ZYl+tzFcLxv
-	 GV3jMbtLtQYXLZQcrb0LQFxVRz3WSSrWvpSVJr3hdICSGkbcFGXb8sDRiTAUl8hsBtuR4
-	 Cz8EsgVkGZWq3pMqTfb7tmNC/ej1narwYI1YPsBQnJCacBwDJIPZnnA3h8j575MWl40pY
-	 ATwMYWQ3YCZOn9vIb4p+yx73q9ofFiXV7udfsha6PD5S5ePVYJJDjDoak4T4/mE+yFvtz
-	 4Ye5zp6MBKArBCtKirJTjp3tCmacxtJL4j7Mm4TQCOuW9XQCLatKkuHemeFcpYZn/Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+	b=O2ZHTa0rph4O9JrYNDHXGgJNhK7+4MiJDj9E8znklqCbqnyZp65N/tTFgwYGMlGMIZM4
+	 ApjnVbEyL3UndcYTpDaAG7ikC9huZxLfLZIeIZIKIfIHpX2C9d56DdOYewOMCDwgKsBCS
+	 dXrA0atDv1dfndO6xbdn5UyHeB575SCESWb/cv0hTica71C0c1Hu49Y8VqT34N9BZUPC0
+	 ZU44tBQEl+y051roFa0KH5btjf1846wSYL3jmuc6tSYQFJOKoLVFXr5IdDdOEAKASBP0F
+	 gT1LUsP69cB0FrKQ0ovjgZzqrq1pBkp2N1wNI6EZksK2iyz4LWEEHNqEtKlVUT9u7zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHZoPexB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwB9EIXo;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F932606A31A;
-	Thu, 10 Dec 2026 00:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9309F606A339
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9309F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHZoPexB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20D821F0092B;
-	Thu, 10 Dec 2026 00:03:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861028;
-	bh=Rn9M+cbQ01eHnuy+xa3SSDgChQYeyEzNOS/nrMJB3fk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HHZoPexBU8HSN5VEKb7mR0Hea5jvMRzEYvNFkq9DXOnvnA3s6neOsB8DJSeaumtGC
-	 Xsjhe5McRhISYg8XU1rU6RCB/RZdMlnrSE1hN5XDb5BqtT7Y30Ygi8vPMFn+fmJeHA
-	 kRgzCdr0g3p0EjPe7EE3PtF9H42mTFtn8KiEE4xfOvKtTjjHLTY7XNlabydo9d/hsY
-	 4b7KFGZFaza1AVKsw+SWCRh+C6gc38HFns48ROdpGrI6CdsZu4KCK+7ByG3DHoet6w
-	 QcjBtpEa+aQ9rCmlqfuZPfffEWWu1Z4KqSYgAlOeSSzCjAdqIXhW10anrx3tPg2iLY
-	 PMh+ggcnRYQnQ==
-From: Tejun Heo <tj@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwB9EIXo
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e2e3488d66so24949b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:03:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796861034; x=1797465834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+        b=nwB9EIXoEQ8h0Du5by2YkuymWkFCgt6RHK7Z0H2bATtHAej6Pp0g6MSSGqluKtBtiY
+         Trfwzysij63Bgi7g5uUBlOQVcj9yk9des6tFKBLFakSFPty/uTvehyVuIvJKdjnIm2sA
+         qJuJ+LY+O9BHfQs/oyahk8T0dLEa+wXnCrcJWGanyhZO+fLL/oI6HIodvtV16XzVo+l4
+         7ZYfHpO18vbpNhBM16Ovdd5ShuQzPMoQKoM0mPV/qTMxMEiITprCfJ5NeUziIKAu+TvB
+         E1p+nkzW4hXh6nMEE5nh1lIqSsjME49sueC7nw0MrzlmsCr4iHAHfzLNUbAqcVH9pZrg
+         oHSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796861034; x=1797465834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+        b=EY37OOlishBKNDDNoiwXFz9a/WwkUUYb2INKzsXXJ1dOfwhZfR0KCa80FUnkI10lDU
+         dKvLh5HzOLZhJTCn431LCDELQsWjdtWN5yKWRSMxeceLI38H8WXWDoc+yJLl0QkxQGjl
+         doE1uwA58o6QWaW6F9O44vM57u3QI3Ohg133fkZ4IS5uIWxrgXFQLY6h9DoCnp+7kC2e
+         erKn2e6g5ngLUwYbzgAMfLrYySTj0mjEg+jSlK8w1o0EnwkmTFRfNupoRZnEI+TZWEYV
+         wmnAMAaxvJKD9LgJQlzGWlYJz+t1HX6rjrFz7Ik46x7gcuFI/gsHAF3aYRewPk3pAfPM
+         D8Uw==
+X-Forwarded-Encrypted: i=1; AL+hErFVPf6znD+dNonjv2gZBbWprH92TxhmVkQ2JkU3Y4SarASmwacLHKWUEirOrYv4OPbYNTDtdsa0QoAZd/0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF73JvOoxbRB8+u7sn7s7PYyeZRL7AVuNioj0+KYAfM4Soakr0s
+	3keT5zZamlsEQwEOAq1rCVgSrGmMnyQIytJwqxzamOlj0P2sicW6Qbch
+X-Gm-Gg: AZFdTZdrW2XGyKwa39oWD0hPr0GwcsoPbPGo+mwL7BxwHAQiFamZIW/vUMmWD9RApM0
+	nwBGu0yDdNuk2mwUPyBbEJWPBBxku5n+ENnliQm10FLuREswDSTIDpTeZ4IB2nZrfqlKM2NNbE9
+	aG1t4k7MNDQPTob4qHTytxG7xDkQ9yxu7mkuMT3SBuEzgnyIDsU6PTNnBiLPVnwbJX9cOd0Kovs
+	nXGTGwSE6ico/97GXzLmO0ganVgfcJsOt+IYK1WEZo5tMPCVErmLP/oS3v2alXzYiSVYXKRjH7O
+	sdVulncyrHv2jepDcWSRdREiWNixa7AZD1GnZRmFr78Fsjrp+q4e9FymPhOe+jFLvwdhEVqp5eI
+	FJCp2Uy2Q5ILgw+dOBVKZhq3VJej3QLJxXyqnQCIvdfg7A04/bmDahIg0wBKgM+76mHCdPToy/s
+	J0+a8uT7RIT17GDB1TMICNGbR5Lics5Ujc4oc2D29onPq6wDQEmyx0aDpBoeZBRZG8ItIuv+TkT
+	DZkxXcgf0Thx9vEqNUmktQ+Kr+mnXutkA93RPRL/wvFbUGgAG3OS+yy97mWP7RESjBulWL7y6V+
+	q9qMRnJ52GtRtKPq3VSCkuMXg2Hs+DAquagteubE8eJhU/zqfKAvy5uhR3gXmT8C5g2zDIWqfYt
+	3PVNB7CVQJj7srHE=
+X-Received: by 2002:a05:6a00:94d3:b0:8e3:ff18:ccb7 with SMTP id d2e1a72fcca58-8e5003a2f40mr5136314b3a.51.1796861033712;
+        Wed, 09 Dec 2026 16:03:53 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e63e9cb7ecsm845569b3a.57.2026.12.09.16.03.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 16:03:53 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Tejun Heo <tj@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v2 3/2] cgroup: Keep a task count in the cgroup for the freezer
-Date: Wed,  9 Dec 2026 14:03:47 -1000
-Message-ID: <20261210000347.2121686-1-tj@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209234400.2077422-1-tj@kernel.org>
-References: <20261209234400.2077422-1-tj@kernel.org>
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Frank Li <Frank.Li@nxp.com>
+Subject: [PATCH v4 1/2] dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+Date: Thu, 10 Dec 2026 08:03:41 +0800
+Message-Id: <20261210000342.1841100-2-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210000342.1841100-1-shanchun1218@gmail.com>
+References: <20261210000342.1841100-1-shanchun1218@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,138 +114,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cgroup_frozen_state() compares the number of frozen tasks with
-__cgroup_task_count(), which adds up ->nr_tasks over all css_sets of the
-cgroup under css_set_lock. It runs for every task which enters the frozen
-state and for every exiting task of a cgroup which is being frozen.
+Add binding for Nuvoton MA35D1 PDMA controller.
 
-A cgroup used to have one css_set, or a few with cgroup1 hierarchies in use.
-Now that a migration moves tasks only to css_sets created for it, a cgroup
-has a css_set for each migration into it, so freezing a cgroup which N tasks
-were migrated into, or killing it while it is frozen, walks N css_sets N
-times.
-
-Keep the number of tasks in the cgroup itself. ->freezer.nr_tasks of a
-cgroup on the default hierarchy is updated together with ->nr_tasks of its
-css_sets on fork, exit and migration, all of which hold css_set_lock, and
-the freezer reads that. __cgroup_task_count() is left with
-cgroup_task_count() as its only user, which sizes the cgroup1 pidlist and
-serves the debug controller, and becomes static.
-
-v2: Move the count into cgroup_freezer_state, away from the read-mostly
-    fields at the head of struct cgroup. (Sashiko)
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
 ---
- include/linux/cgroup-defs.h     |  6 ++++++
- kernel/cgroup/cgroup-internal.h |  1 -
- kernel/cgroup/cgroup.c          | 19 ++++++++++++++-----
- kernel/cgroup/freezer.c         |  3 +--
- 4 files changed, 21 insertions(+), 8 deletions(-)
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
 
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 2fa9360d5d01..01b7b6ae1a07 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -474,6 +474,12 @@ struct cgroup_freezer_state {
- 	 */
- 	int nr_frozen_tasks;
- 
-+	/*
-+	 * Number of tasks in the cgroup, the sum of ->nr_tasks of its
-+	 * css_sets. Only kept on the default hierarchy.
-+	 */
-+	int nr_tasks;
+diff --git a/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+new file mode 100644
+index 000000000000..d05971662a5d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/dma/nuvoton,ma35d1-pdma.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	/* Freeze time data consistency protection */
- 	seqcount_spinlock_t freeze_seq;
- 
-diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
-index 233fb8b45d2c..8c6da05ee9bb 100644
---- a/kernel/cgroup/cgroup-internal.h
-+++ b/kernel/cgroup/cgroup-internal.h
-@@ -261,7 +261,6 @@ int cgroup_rmdir(struct kernfs_node *kn);
- int cgroup_show_path(struct seq_file *sf, struct kernfs_node *kf_node,
- 		     struct kernfs_root *kf_root);
- 
--int __cgroup_task_count(const struct cgroup *cgrp);
- int cgroup_task_count(const struct cgroup *cgrp);
- 
- /*
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index a08080927d7a..cbe7112f49a1 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -594,12 +594,21 @@ static void cgroup_get_live(struct cgroup *cgrp)
- 	cgroup_get(cgrp);
- }
- 
-+/* @cset gained or lost tasks, its cgroup on the default hierarchy did too */
-+static void css_set_add_nr_tasks(struct css_set *cset, int delta)
-+{
-+	lockdep_assert_held(&css_set_lock);
++title: Nuvoton MA35D1 PDMA controller
 +
-+	cset->nr_tasks += delta;
-+	cset->dfl_cgrp->freezer.nr_tasks += delta;
-+}
++description:
++  The MA35D1 SoC has four Peripheral DMA (PDMA) controllers. Each controller
++  has 10 channels and performs memory-to-memory, memory-to-peripheral and
++  peripheral-to-memory transfers.
 +
- /**
-  * __cgroup_task_count - count the number of tasks in a cgroup. The caller
-  * is responsible for taking the css_set_lock.
-  * @cgrp: the cgroup in question
-  */
--int __cgroup_task_count(const struct cgroup *cgrp)
-+static int __cgroup_task_count(const struct cgroup *cgrp)
- {
- 	int count = 0;
- 	struct cgrp_cset_link *link;
-@@ -2971,9 +2980,9 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
- 			struct css_set *to_cset = cset->mg_dst_cset;
- 
- 			get_css_set(to_cset);
--			to_cset->nr_tasks++;
-+			css_set_add_nr_tasks(to_cset, 1);
- 			css_set_move_task(task, from_cset, to_cset, true);
--			from_cset->nr_tasks--;
-+			css_set_add_nr_tasks(from_cset, -1);
- 			/*
- 			 * If the source or destination cgroup is frozen,
- 			 * the task might require to change its state.
-@@ -7346,7 +7355,7 @@ void cgroup_post_fork(struct task_struct *child,
- 		}
- 
- 		WARN_ON_ONCE(!list_empty(&child->cg_list));
--		cset->nr_tasks++;
-+		css_set_add_nr_tasks(cset, 1);
- 		css_set_move_task(child, NULL, cset, false);
- 	} else {
- 		put_css_set(cset);
-@@ -7437,7 +7446,7 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 	WARN_ON_ONCE(list_empty(&tsk->cg_list));
- 	cset = task_css_set(tsk);
- 	css_set_move_task(tsk, cset, NULL, false);
--	cset->nr_tasks--;
-+	css_set_add_nr_tasks(cset, -1);
- 	/* matches the signal->live check in css_task_iter_advance() */
- 	if (thread_group_leader(tsk) && atomic_read(&tsk->signal->live))
- 		list_add_tail(&tsk->cg_list, &cset->dying_tasks);
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index e2bba2842475..5d6c47271497 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -36,10 +36,9 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
-  */
- static bool cgroup_frozen_state(struct cgroup *cgrp)
- {
--	/* __cgroup_task_count() walks the css_sets, test it last */
- 	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
- 	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
--	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
-+	       cgrp->freezer.nr_frozen_tasks == cgrp->freezer.nr_tasks;
- }
- 
- /*
++maintainers:
++  - Shan-Chun Hung <shanchun1218@gmail.com>
++
++allOf:
++  - $ref: dma-controller.yaml#
++
++properties:
++  compatible:
++    const: nuvoton,ma35d1-pdma
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  "#dma-cells":
++    const: 2
++    description:
++      The first cell is the PDMA channel number. The second cell is the
++      peripheral request source number, as listed in the reference manual.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++  - "#dma-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/nuvoton,ma35d1-clk.h>
++    #include <dt-bindings/reset/nuvoton,ma35d1-reset.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        dma-controller@40080000 {
++            compatible = "nuvoton,ma35d1-pdma";
++            reg = <0x0 0x40080000 0x0 0x2000>;
++            interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++            clocks = <&clk PDMA0_GATE>;
++            resets = <&sys MA35D1_RESET_PDMA0>;
++            #dma-cells = <2>;
++        };
++    };
++
++...
 -- 
-2.56.1
+2.25.1
 
