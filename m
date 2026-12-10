@@ -1,130 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900640;
-	b=Km5FWdkgp0ub3iZQDGYfGOap+uF6myU2892fVvOm9LaKHZ1bMWkZjCrXlneHXrnriH7G
-	 Fqr89Iq39KTpiB0oFrm6qE9gUXPKysYLoRddf6BYqDS12xMbFo1fV40/b/RZ58USDJFPU
-	 RV+PLSNvv2SCGhE15KRb3/xxTMYE6QdO/HaDiNZMAJ/2kBwJ3dDLZG6QCeJe3f6t1+jJt
-	 XGTbySb88FajcksRPchkwyWnFYFMy4XAf1GjiaahT+njyLhGQKcKhigcBdsVVJEhEGkjJ
-	 CP17JosL+i7WS7CdpyIl29tKJESegIV0/MafjVjEZeby5D+pQF9L76Mkm0mEA7En1Fg==
+	t=1796900684;
+	b=SK+KrB83gCKqNUmrBILuKdyOpIbg6dFwjBRX+cc2XLiYuyZB6uXsCN9and+rqKSNna4m
+	 4+tQyQG1tZzJQkoy0+bv2B230f77II7PpyFPcLTmLzcOlksDSi4DKXojHpEkxgv4/GIGl
+	 fVj8/2xDjNMYhXyw0ZPsrwX+pBj9CaNgnShN6eIQ4VhaWe6gvGQQZd8jsYeINhWCDG4EG
+	 waYfLiYNBNAUVrZhW9fXPwmVmaugK7UtVbsOoBbh5UC7pHKd3St1SrIf5dCUo3aAogs3U
+	 sGtvXFFRTIg9MBDA29P8NgfoyZ4nw0ilMKLoTcdCtiMLXp7YdLUg1rflos13sfsLy6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900640;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SkIHZKwGRVOBnv6YKj79H4Cme6LnCzJPyDwYa3bVy2c=;
-	b=gyZg3/6h+4bkzj//JWq2zaIVlOAa+UFav7WYslPmll5OACt19A8hxG/WtFo9Nelj+xS4
-	 CfoWVQYmw/pgYP8txkWx4TzJGFU1lZ/05xl4v4odi1mRyUaBPZ4lTRv6z14JNkF5irtFa
-	 Kvv4bg1oorI9UAEkaUmpiYFuYG+BehdjYDAZL3kDxYP0pnrhQICs/RNozWC4bOPhhatO1
-	 SaqCbWT6tgpg0AozhfXbAsPE8G5SwmmLo+ArM+ybP8920jKhmZa64umkofYxZysgNHMnu
-	 EjMJY/DuOQ7ViWesH3uXenbwywErjn29HLnvbAZM6d22kom9gdcNIsapksP/jspjXpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900684;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=iIjLZimYaMNB9Xl8RaQ1syqoqG6w05w7w4N/tRTaKEc=;
+	b=dNEjcTEhJT9/YHtrxWNFZEvRnCPykfv4xQg1UaPZxIJ1cwYNbVBbKd9I23YFOZAgR+tz
+	 JDfGb/MY/1WJuezcsq7QJ6dIFibkT8fi9+dtZRn8IrXVypVwT+Mb1cFGS3IRyKajOkzgV
+	 dD6Sw81Sqc9ULsQFvW+7Ez5JpzceUwTFDiVC7l0hZhc1ysIqYBS6qtCIZYXQgHSeEaq/g
+	 vp3A87Dn3aVS6Tlie3UtThbmPcKD2uQPcjjrhDneZD5w1K4BsMdvInpRT1OfceI5PuO1K
+	 r0WqnvU7pcit9IaKqwE4qtJ+3FOv3yksz6Vhnnn9rp9GVAzhKzik/RiBL0FgYKlBXcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=D9D1g8lR;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D5j2djbK;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0;
+	arc=none smtp.remote-ip=95.215.58.80
+Received: from mta1.migadu.com (out-80.mta1.migadu.com [95.215.58.80])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0242F606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0242F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8E5606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:04:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=D9D1g8lR;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D5j2djbK
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 34F70140026A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:03:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Thu, 10 Dec 2026 06:03:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796900637;
-	 x=1796987037; bh=SkIHZKwGRVOBnv6YKj79H4Cme6LnCzJPyDwYa3bVy2c=; b=
-	D9D1g8lRsUvu+oa1WeMF1P7o1idKTYH6B1JYn7LvNJ5IKkzem8Xi9lS2vhqcM7Mm
-	5m9q42vJhw3AIZk67ZiqvPf8YXOft9ix+lXQTOtQZdULG+apbeCP+NBnHgVoCpcs
-	f3LKkxmD3Y3xXoK6ZvDR74xcLXy6UEfBUTVsYyAha0m7T8yVkbISaSPUhCQvExl3
-	Yg+VR+Gb+ivVm4Z2W0fbU/c5gahXRHz4J6kSDBV2kw27qSGftjGbra4awph9x0Yl
-	o0N3zb3GyEqQsMos7qUBrraTT9fH44vlLAR7szptQ2y935DNAtB38qsg3T4YfsTT
-	wRCWwgEspanvAQFmVSrMHQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796900637; x=
-	1796987037; bh=SkIHZKwGRVOBnv6YKj79H4Cme6LnCzJPyDwYa3bVy2c=; b=D
-	5j2djbKq0llNA+T1yUXOrzdjLpxm3nbY6CWmVQPzDahUwgBhqKVgEfsgLCkEuDGm
-	SAuattgBXxAUFQPcwe7WEqmFXMV6OmH+vk6hYbbSFqzYO8Hh28KblbDqH1GcgVZ+
-	iWlqovFYBFyWmFxUmSBU8FZ/eE/M4JsBj+DmA6r1DRQ4a7JDG4ASqfQODhuq+L11
-	3TP5CHfeAa2Z8pHmeGUODWDdkq5cgvzoC7/0XXUIfF8Kq8XNx93FZTGXrWqypfie
-	U8DuMK+7J8mDWd1bYPPF/PtMntCJjSrH+TqZOxBeJOSckItEMbgC9M2tIr+J32Xc
-	Gb8pZxyWRxcB8BtvJxZmQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796900637; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:PlW73D49Nn6WFHzA1N69uXnsqO9e0MJqYadigWPvy07DXkx
-	VpSe+rTJM9sFwzN7v3OH3EyO1pS6pLjzT5TTWPI+ofLjbU+mnY9hLnGfoAiOE5LI
-	VrxBmRn2Ks7jDoj0F/31pY9CEKxon1hOT5uNTcb+2YWqhWDS2Id8UvwXtnB6jnRF
-	LOVBUmCAVBSIzxQCeBPKe4139j1KdCxzZ8VB4932ph32gTa/1+Y+qwAUFyOk8ZWV
-	p1iM01Kfo8ZjhQdDp/48kpQaxAOgwXkQJvgCVcp+lDt/A2JjcXjkX854hHc+lgOT
-	nWeQx3FY3IL2JKNAFQLYaJvCt2X2P//TUpTWqLQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:0ewhgWlsDT8h+jUasw8mHnXQHmQQRSOX4TFLaRfG94E=:SkIHZKwGRVOBnv6YKj79H4Cme6LnCzJPyDwYa3bVy2c=;
-X-ME-Sender: <xms:G4caa8IgcSTGp7Cu7EC0C7fyts2gEj8t1B6GXEfdSzIOopSvoPSyhQ>
-    <xme:G4caa0jXtQDDa3a_o4PnDlXfCCP5vvNqbpc2_Xc9UCJeBUPtiReHL6YZKtuJcOxv7
-    4V21hTOy-ifJP7sPqatFql-rQR7IlDjtQOhEPAQP000P7CV-Lf8b3Vd>
-X-ME-Received: <xmr:G4caa-6x-73EOuauulgIORhGQEntKoYjPWJuA2qFewpMeKfIG74fcSr_y7mhUv4N6_k8aGqFixD54Y5_MnJaPv58>
-X-ME-Proxy-Cause: dmFkZTEzP/lxnUroKggO8VcH2GF/UfoHWeY+symu1cv7D/uW31zqMTEtWC+2Dfxl2Dh8hw
-    SVjYyPsHPPNljxKjQ5YWHujCXO91LhS27+X6A7VDDIyD/ftbttY5AZGGjBSVOB97Nkmrxh
-    NCWW84K7qDrcCcCd5vbnptZmKBjO4qGDn+aQis2yft43vdRNmqWrla6PedqCvD33M5dzYk
-    clwt4GZ9f77pV5bgfjgOH5tY2fPev62bx+YzXh/sJ9Tw0GNCKcq34VYI1Rh+pn7T4Ld9Xp
-    ByHiir1YJSf29K38jxOAoFyFXYpQt7LpB3RJvpZDsAgIQLTDR3hBlhFdZFgZjdOh8WLytk
-    nUobR74AITJmw+Z18fIUzdYRWRp+i3qb0Zw+97oNuQOQIsZ3ynkPNB2RoR+F+QRVjEMw8D
-    OMJp5U98/QEgQhyyN06QsMzOxBirvyNB1hf3FvoANcLYVD0e393FjeW1jDdj4toaqihOZ+
-    vCpviNd4cJWv+3h39nhDIGbkf5e9sXQMMvgELOmGrfeT36k6g97P6Tle3pzTZ0W6NAMkyD
-    vDh4dMZJr8Ovedpq/p8LnJbg0V30q/YV63ztA2TeiX3RGfssGbyhJ+H9rtkMydPkaLYFlj
-    3iYtp/0T5Gy8L7mooejVa8RqqMg/72xJ7QWntx4x4ZjHHIMkDlxAwioRIaWQ
-X-ME-Proxy: <xmx:G4caaxPIzGLggf79o8Hp9-cB1Oxb5QFEKX7x3EcFWP0c9npiAvkeag>
-    <xmx:G4caa1erR0KFEtcbAmxika15_hG2uTv_1jU6uHtefdGAh2ruNUksTg>
-    <xmx:G4caa019t0bSxbN2-0a88XCD8fxno4rcQhttjGGtpbUDhPnMjU_ydA>
-    <xmx:G4caa9MxoeOZyLpTYqqjJ0eVY35PHllmziC5SoZr5qFKWbBetLjgXg>
-    <xmx:HYcaazJXZYB8D3CVH3mczT7aubnEkQ8Riy-V1KGEYK4dfyAzZLr931oi>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 06:03:49 -0500 (EST)
-Date: Thu, 10 Dec 2026 20:03:47 +0900 (JST)
-Message-Id: <20261210.200347.1024745166724936352.tomo@flapping.org>
-To: aliceryhl@google.com
-Cc: engineer.jjhama@gmail.com, fujita.tomonori@gmail.com,
- tmgross@umich.edu, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6 1/2] rust: net: phy: make &mut Device mean
- exclusive access
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <CAH5fLghhLL_gx64-G6gO5zD3Cr6KomMucS1KMO1NZ8kMA-NiPw@mail.gmail.com>
-References: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
-	<20261210-exp-phy-rs-maybelocked-v6-1-9906ef758ec7@gmail.com>
-	<CAH5fLghhLL_gx64-G6gO5zD3Cr6KomMucS1KMO1NZ8kMA-NiPw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YRilSSRdCbPAGJCKqDJ3HtZXeJStzDt0JZJAg+o3GN8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796900681; v=1; x=1797505481;
+ b=ISnJONR0/8it7qdbp9gymlUrwZVNKnOqW7mHDMjsJpMh+qbxbANfqndafysNMx/npeRf9FJv
+ pu7WuM7EH8sd9qOaXchok8Rw0Epj5VfvcQBj8jcw5EBAt8hvUI5bGEdjELYhvmozFGf0yp5CQxd
+ CdyEj60HkRhKgvj/Fl4bKhP4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id aeb526237807f02b;
+	Thu, 10 Dec 2026 11:04:40 +0000
+X-Mizu-Trace-ID: aeb526237807f02b
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 19:04:36 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>,
+	Luka Bai <lukafocus@icloud.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, Barry Song <baohua@kernel.org>,
+	YoungJun Park <youngjun.park@lge.com>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren =?utf-8?B?QmFnaGRhc2FyeWFu77+8?= <surenb@google.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>,
+	Wenchao Hao <haowenchao22@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Tejun Heo <tj@kernel.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Kunwu Chan <kunwu.chan@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: Re: Virtual Swap Sync
+Message-ID: <axqHN68Kjq-KuSau@fedora>
+References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+ <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+ <awfLp4H_pyefSM5v@fedora>
+ <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
+ <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
+ <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
+ <CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com>
+ <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,21 +101,136 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
 
-On Thu, 10 Dec 2026 11:43:54 +0100
-Alice Ryhl <aliceryhl@google.com> wrote:
+Hi Nhat,
 
-> Unfortunately we can't make use of &mut to C structs because the user
-> could call mem::swap() on it.
+On 12/04/26 at 11:58am, Nhat Pham wrote:
+> On Wed, Dec 2, 2026 at 5:47 PM Chris Li <chrisl@kernel.org> wrote:
+> >
+> >
+> > First of all, I want to apologize for the spamming created by the
+> > repeated event invite. Bad idea. Never again.
+> >
+> > For tomorrow's discussion agenda:
+> >
+> > Chris & Kairui: SEE principle:
+> > 1) Simple: Keep things as simple as possible
+> > 2) Enablement: Enable and serve more real-world use cases.
+> > 3) Efficient: If everything else is equal, faster execution and lower
+> > memory usage are better.
+> 
+> Hi folks, thanks for showing up yesterday, and thanks Chris for hosting.
+> 
+> Regarding our resolution yesterday to come up with a list of core
+> usecases and feature - I'll reach out to Baoquan to see if we can
+> build a consensus on the core set of features first, or at least the
+> non-controversial ones :)
 
-Thanks for pointing this out. This is an existing problem. Most of the
-callbacks in the Driver trait already take a &mut Device.
 
-In practice, there is no API to get a second Device, so a driver
-cannot call mem::swap() on it today.
+I am glad you say so and agree to collaborate. I am waiting for your
+message on the proposal this week, hope you didn't go off on vacation
+for Christmas.
 
-A few more changes are needed after this series (the MDIO bus lock and
-match_phy_device()), so I'll fix this together with them.
+(TL,DR)
+
+While waiting, I spent half day to adjust the xswap interface as vswap,
+retesting the whole series. Because you said that's very important to you.
+As I's said always, adjusting interface is quite easy, now xswap is
+created at boot and kept always, and it's 8PB big.
+
+As David suggested, we two will work together, so I reset some patches
+credit to you as author including foundation (phase I), writeback (phase II).
+I believe nobody knows xswap/vswap better than we do currently. Any issue
+reported to you or me later via patch contact, we can take care of it. By
+the way, I set all charging patches author to you, and I own zswap removing
+xarray part (phase IV), you can also take phase IV over since you are
+zswap maintainer, I believe you can handle it better.
+
+About size tuning interface, I own it now, we can discuss later. For
+turning xswap/vswap on/off, I still suggest adding one knob for now.
+Because it's new feature and not so stable, porting it to distros or
+production environment may risk. With a knob to turn it off when serious
+issue emerged and change to take the normal swap device, that will be
+more helpful. And back porting it to my company's distros is my plan.
+But w/o a knob, either I have to stop until one year or two years later
+xswap/vswap become stable enough, or I need add distros ONLY patches to
+add the knob.
+
+In last meeting, you asked me in what condition you can win. In fact, what
+I want to say is that I've never thought of a total win. Community collaboration
+isn't a zero-sum game, where someone wins everything or loses everything.
+It can be a double win. The approach I've always offered is win-win: I provide
+the foundation which is the phase I, and you do the writeback afterward, phase II
+and III. As for removing xarray from zswap, we can discuss who does it. Right
+now what I have in mind is that we can work on each stage together. The
+foundation can be changed to your interface, name can be discussed. I am
+totally open minded. I never want you to lose, whenever you contact me to 
+talk about collaboration, this is my plan. I don't want to own this
+alone, we can work together to make it, it belongs to community. There
+are a lot of tasks in front of us, swap tier, swap ops adding, etc, etc.
+
+Please feel free to send me message privately or publicly, I will be on
+standby. If you agree with my proposal, we can start now. You choose to
+take over which stage of patches to post. I have no other plan in kernel
+for now, if you do go off on vacation, please let me know. 
+
+Below is the patch list you and me own just for your and your team's
+reference, the v9 code can be found at below. As you can see, except of
+three VM_SPARSE related patches, I leave some trivial patches and phase
+IV to myself.
+
+https://github.com/baoquan-he/linux.git xswap-v9
+
+Baoquan He (21):
+  mm/vmalloc: support vmalloc-backed VM_SPARSE areas
+  mm, swap: refactor free_swap_cluster_info to take swap_info_struct
+  mm, swap: use a VM_SPARSE cluster array for xswap devices
+  mm, swap: let the command line set the xswap device size
+  mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
+  mm, swap: add xswap grow trigger on cluster allocation
+  mm, swap: add debugfs counters for xswap
+  mm, swap: prepare the folio-less allocation path for xswap
+  mm, swap: drop swap_folio_sector()
+  mm, swap: drop a stale xswap physical slot range before reallocating
+  mm, swap: publish the xswap backend owner before its reverse map
+  mm, swap: skip a NOFS backend for xswap physical writeback
+  mm, swap: pass the folio order through the swap slot allocator
+  mm, swap: allocate a multi-slot range without a folio
+  mm, swap: pass the folio order to the xswap physical backend
+  mm, swap: keep a per-cluster backend record for every swap device
+  mm, swap: encode the per-slot backend record
+  mm, swap: add accessors for the backend record
+  mm, zswap: index entries in the swap device's backend table
+  mm, swap: release a range of backend handles at once
+  mm, swap: only run the xswap backend hooks on xswap devices
+
+Nhat Pham (22):
+  mm: xswap support for zswap
+  mm, swap: widen swap_info_struct max/pages to unsigned long
+  mm, swap: create the xswap device at boot
+  mm, swap: do not give an xswap slot to a cgroup that cannot zswap
+  mm, swap: prepare the swap IO path for xswap backends
+  mm, swap: tag a swap table entry with its owning xswap entry
+  mm, swap: add a physical backend for xswap slots
+  mm, swap: support swapoff of an xswap physical backend
+  mm, swap: use the xswap physical backend
+  mm, swap: fall back to disk when zswap refuses an xswap page
+  mm, swap: reclaim physical slots backing cache-only xswap entries
+  mm, swap: enable large xswap folios with a contiguous physical slot
+    range
+  mm, swap: enable THP swapin for xswap entries
+  mm, swap: split the swap memcg charge helpers
+  mm, swap: do not charge zswap-backed xswap entries
+  mm, swap: charge an xswap entry when it gets physical backing
+  mm, swap: don't gate xswap on the physical swap free count
+  mm, swap: do not retake the cluster lock when uncharging an xswap slot
+  mm, swap: uncharge an xswap backend where its record is cleared
+  mm, swap: account xswap backends for cgroup v1
+  mm, swap: drop a refused xswap backend slot range directly
+  mm, swap: route xswap by the zswap eligibility without flushing
+
