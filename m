@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900293;
-	b=zTVzu/SyctpplTI+d7QzQRiJu9CVzeooM9hODA8j0XDg21KCJYqsCPZ86l3WQfVOI7a4
-	 /IODKcSiTpjKm3cvVb+AhbsZVpZ9Rjxko/gFtEKxistm0ivDx3/DnceBSpuuAjkFlc4Eg
-	 JeFTnw97X8bfL1EJtXEWx7GluMy6O1Aco+rDBBI7a6I2mdm+ppoCWmXaAUbvr8rbWD5+E
-	 pV34+FOilH5d/AWl9SxeEOoHrIT6aVh0QBhBdNUb/nr/c6FzemJjztv3QXRNDBp8dSvhP
-	 d6EYeM/1RrkAeVzRae/m1AXysExjqaNoPBHmyqoOBoxJ+Km+0Ff9TVPglQ6PsN2sbJw==
+	t=1796900294;
+	b=wL9SwyzTD93lLnWdcRh/skJ7dwgT6XCczYZeIUPH9BtACAThcsxyOxbbbz33AE0+uJnF
+	 H43Vhc+WXc9WI79VhPfq3VEvcb0dcWlUI9SrgJSIwHKPiRYHMkNGlQj3Nm9eBTfsFJdBe
+	 tVE4WN+STUplh4G1yi5BFDpYJlr2WuL1FqHvSiilZL/sEN70GbNXvXS4oINJECwaR1hHK
+	 iNadRk9GeJ0efyBhXrAAmF48jCuRJZPEogS9n4u7jZcVmwRC4drocUXEwUdYyJ/utAC6Y
+	 a1RkQ8SLTXlOpUon17mCYcohLWpjXdAhkCN2MTOg1PUzgpLf2jjTGA38iAyQuHawL0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900294;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=I7f+cj0hKHB+T2AhCQpT2b9VhPI9cFUgODteJBISCTM=;
-	b=CslYJedXVkvrQPiEWrELbPV1hZV7S3/g2X3B4j1ibVw6AxUuUcWp42pkGWGKupM69jn4
-	 XqAhirfY9+aJdWzMslXoqTGLsMrLkADZtZa1f3GMWO5Pz+csRnBZ0Rq6wrE+o+bMDYjeT
-	 cW66fNVTM76+9oRuWJv/+uPJS2O8bb2x8oGRwu+Tvk0hgjMgTjCxpJ+v3T45yCHQvSMbB
-	 IffFM0Z1kwleEH36Vdh9NPAXMm9vWYdnIUPfuMt9OVH/tVnbnaRuOCJ8zeZJlBRR1sHrZ
-	 K9P5pm2IVWQGYVEV5uromgtfPbZA+IgSuD50/yGNu3YUjyDl1+lfCy0LvgyIbmnSreA==
+	bh=EnPxseqMOT1NTyydXeTCkqvnaYHSimTqG6JQm7+dEy0=;
+	b=O7U8SbvjalpyY10zikmoGE5P6XJUedDJlyNrZ1nRNOuH/L0THq+vVohsOPj8N5bq5JRd
+	 QYVsNM0iKi+OTQAZmraiMoEtgEp4y8bH3k7gi7npwOQSLFfw5syshdCAIiUD6oUiDRhF2
+	 S/MFNyuy25iheNpOtvvhEvmlS+3m6nPVb+J1Fzk0/gnQbu8VO6NOizyGQFwOlI82EEuVL
+	 qDKU7W24LlKBOrzAGjrd/LYOVds62Vqirr8GNqH/Zjqk16QQB8Q3rFM9a2Q/5xntl1GEa
+	 RuNeTefZUtv4H5chSq00dtNRjEeANr0hJ6wErlen0YIk5IscwtgH3Cr46PQGchAEPeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RilEsNxK;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ccbE8Gbn;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F5A606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:58:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F5A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197EE606A335
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 197EE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RilEsNxK
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ccbE8Gbn
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 5E1804E4194C;
-	Thu, 10 Dec 2026 10:58:11 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id D5AD91A1A12;
+	Thu, 10 Dec 2026 10:58:12 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 28CD5604ED;
-	Thu, 10 Dec 2026 10:58:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 446B411ED225D;
-	Thu, 10 Dec 2026 11:58:04 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AA63A604ED;
+	Thu, 10 Dec 2026 10:58:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 426FA11ED2757;
+	Thu, 10 Dec 2026 11:58:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796900285; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796900291; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=I7f+cj0hKHB+T2AhCQpT2b9VhPI9cFUgODteJBISCTM=;
-	b=RilEsNxK+5g4ymZBGrkMLqbhMGn/rK3VcY+KStPEDv4LnWTpkozjz+ePsqN/xsP67MC/xk
-	c1vnaInV89mBobw9Zusaaic3FXadFROcxqqDkhDdUwxfhF8Zqa8xCwgWiRayIUAw1eTy6s
-	Iu0qcRFeFUxGd1mMrbhqcoVacgrNj1QmilnDOEKRAId2O1kO4u3jYXRXxj1a0xFoGY7OoA
-	4Dj/k9x8viR3g9COZR2gykItz/O3NRLbjIrqI6eU6sC/PnuX5CYS0dtvbM0mWCjlrSDMKX
-	fV1UbZjKEkAb3HTh4H46MgM9O5YITe4oDEMNQhn/D5laYC6bF/PrxhvPe73m3Q==
+	bh=EnPxseqMOT1NTyydXeTCkqvnaYHSimTqG6JQm7+dEy0=;
+	b=ccbE8Gbnp2+NFIN4zh6LPQ6MzaVK+Ya5SzpUAFMRFgsOPGgFq8TzgSfhqgSY2W/PcFWgSZ
+	1urL1Ck2CJ+zPAoIBpdAG4SRdIBhTyH0By0Q9np5riUW+A1ct6a8Z+M6sua0tEF6CsKu4q
+	Ne2TRArAfn/ZHPdvp9hcBBNB6v19Pfkb19idqtGt1ockigeVns627LbbcJRWaGblFPJ11U
+	SzTNH1TyfBnX3ZYWKp4A11T5y+jfK791hHBoRkzhC1gkoGEMMNDLcBdXRiEJEz/0LTIm6z
+	UhZ/tr6kOny7a6cNKaeZFJwDzG4nmuI6mv7/eE5xSv7iIdlfmW1VqxFpxCEgQw==
 From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Thu, 10 Dec 2026 11:57:32 +0100
-Subject: [PATCH 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
+Date: Thu, 10 Dec 2026 11:57:33 +0100
+Subject: [PATCH 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate
+ clocks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261210-mt2824-clk-v1-1-3b9858947189@bootlin.com>
+Message-Id: <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
 References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
 In-Reply-To: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -80,102 +81,132 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Document the MT2824 PLL clock controller. It takes the external
-reference clock and generates the platform clocks (pclk, pclk/2,
-pclk/4, and the PLL out3 clock). The rates are programmed by the boot
-firmware and are read-only from Linux.
+Document the MT2824 CFG clock gate provider. In hardware the gates are
+a sub-block at offset 0x404 of the shared CFG system controller. The
+gate provider consumes the platform clock pclk/2 and pclk/4 dividers
+and exposes the peripheral gates.
 
 Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
 Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
 Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
- .../bindings/clock/metanoia,mt2824-pll.yaml        | 55 ++++++++++++++++++++++
- include/dt-bindings/clock/metanoia,mt2824-pll.h    | 16 +++++++
- 2 files changed, 71 insertions(+)
+ .../bindings/clock/metanoia,mt2824-cfg-clk.yaml    | 64 ++++++++++++++++++++++
+ .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 37 +++++++++++++
+ 2 files changed, 101 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml
 new file mode 100644
-index 000000000000..83ad8a08fa20
+index 000000000000..dc6f49c75a34
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
-@@ -0,0 +1,55 @@
++++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml
+@@ -0,0 +1,64 @@
 +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/clock/metanoia,mt2824-pll.yaml#
++$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg-clk.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: Metanoia MT2824 PLL Clock Controller
++title: Metanoia MT2824 CFG Clock Gates
 +
 +maintainers:
 +  - Jun Chang <jun.chang@metanoia-comm.com>
 +
-+description: |
-+  The MT2824 PLL block generates the platform clocks from the external
-+  reference: pclk, pclk/2, pclk/4 and pll-out3.
++description:
++  The MT2824 CFG block is a shared system controller (syscon/simple-mfd).
++  The clock gates described here are a sub-block of the CFG register
++  space. The gate provider consumes the platform clock dividers and
++  exposes one gate clock per peripheral.
 +
-+  The clock rates are read-only; the boot firmware programs the PLL.
++  The parent "metanoia,mt2824-cfg" syscon node is described by its own
++  binding.
 +
 +properties:
 +  compatible:
-+    const: metanoia,mt2824-pll
++    const: metanoia,mt2824-cfg-clk
 +
 +  reg:
 +    maxItems: 1
 +
 +  clocks:
-+    maxItems: 1
-+    description: external reference clock.
++    items:
++      - description: platform clock divided by 2
++      - description: platform clock divided by 4
++
++  clock-names:
++    items:
++      - const: pclk-div2
++      - const: pclk-div4
 +
 +  '#clock-cells':
 +    const: 1
 +    description:
-+      See <dt-bindings/clock/metanoia,mt2824-pll.h> for the valid indices.
++      See <dt-bindings/clock/metanoia,mt2824-cfg-clk.h> for the valid indices.
 +
 +required:
 +  - compatible
 +  - reg
 +  - clocks
++  - clock-names
 +  - '#clock-cells'
 +
 +additionalProperties: false
 +
 +examples:
 +  - |
-+    ext_clk: ext-clk {
-+        compatible = "fixed-clock";
-+        #clock-cells = <0>;
-+        clock-frequency = <20000000>;
-+    };
++    #include <dt-bindings/clock/metanoia,mt2824-pll.h>
 +
-+    clock-controller@10040000 {
-+        compatible = "metanoia,mt2824-pll";
-+        reg = <0x10040000 0x20>;
-+        clocks = <&ext_clk>;
++    /* Child at offset 0x404 of the MT2824 CFG system controller */
++    clock-controller@404 {
++        compatible = "metanoia,mt2824-cfg-clk";
++        reg = <0x404 0x4>;
++        clocks = <&pll MT2824_PLL_PCLK_DIV2>,
++                 <&pll MT2824_PLL_PCLK_DIV4>;
++        clock-names = "pclk-div2", "pclk-div4";
 +        #clock-cells = <1>;
 +    };
-diff --git a/include/dt-bindings/clock/metanoia,mt2824-pll.h b/include/dt-bindings/clock/metanoia,mt2824-pll.h
+diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
 new file mode 100644
-index 000000000000..2abe657eff4d
+index 000000000000..5557373b0c0e
 --- /dev/null
-+++ b/include/dt-bindings/clock/metanoia,mt2824-pll.h
-@@ -0,0 +1,16 @@
++++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
+@@ -0,0 +1,37 @@
 +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
 +/*
 + * Copyright (C) 2026 Metanoia Communications Inc.
 + */
 +
-+#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
-+#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H
++#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
++#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
 +
-+#define MT2824_PLL_PCLK		0
-+#define MT2824_PLL_PCLK_DIV2	1
-+#define MT2824_PLL_PCLK_DIV4	2
-+#define MT2824_PLL_OUT3		3
++#define MT2824_CLK_GPIO		0
++#define MT2824_CLK_DMA		1
++#define MT2824_CLK_QSPI		2
++#define MT2824_CLK_SPI0		3
++#define MT2824_CLK_SPI1		4
++#define MT2824_CLK_SPI2		5
++#define MT2824_CLK_SPI3		6
++#define MT2824_CLK_SPI4		7
++#define MT2824_CLK_SPI5		8
++#define MT2824_CLK_SPI6		9
++#define MT2824_CLK_SPI7		10
++#define MT2824_CLK_I2C0		11
++#define MT2824_CLK_I2C1		12
++#define MT2824_CLK_I2C2		13
++#define MT2824_CLK_UART0	14
++#define MT2824_CLK_UART1	15
++#define MT2824_CLK_UART2	16
++#define MT2824_CLK_UART3	17
++#define MT2824_CLK_LVDS0	18
++#define MT2824_CLK_LVDS1	19
++#define MT2824_CLK_IQB		20
++#define MT2824_CLK_DPD0		21
++#define MT2824_CLK_DPD1		22
++#define MT2824_CLK_OTG		23
++#define MT2824_CLK_MSHC		24
 +
-+#define MT2824_PLL_NR_CLKS	4
++#define MT2824_CLK_NR_CLKS	25
 +
-+#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_PLL_H */
++#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H */
 
 -- 
 2.56.1
