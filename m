@@ -1,111 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924505;
-	b=bUtGekvqgfRaeRXsHvmnIJ8DG6nIV/+MnT1RCrsmom3bhfiH6cEunN4H/qfLVN49nDKN
-	 4If2SHaWFaR2MzoPcvpMcgybCGk3uOfUA2db9ib5tt1H9KOSvgJ2KpC/t+RIKWkOYKab7
-	 B3aH6IzyljlXbqxdtkxlUZLer8H9nxnAylmqdRFPqmJu2k8NySDKGGTaokAn1h2/3L8mC
-	 Yg0rCostwt8gnH1aXt5ijc3NyYEjrJtHhoQaSMjsyz2OhX00r/GQStaNmBA+aiSN1BCpz
-	 7gTH92cldGiyHrYWXj70cMHBg4YqGBujfJ8iT6enKMTouQLoMdhBxawef7Id9SPVmPQ==
+	t=1796924610;
+	b=WIO1jahZ3/k1YvxveE2eWScK8lJpl4poDhnHYdGf332xDy4GpRdJN+r0IS1SRZdOW39P
+	 tZ1B8c1538HDZMStcmKfmdo2BXzvUx+EIyE3lvwhtrCfnylj5W0u/+dCsPc7UGuX8AIQH
+	 +REqBnQxu2BTgG88kGRSMT4WCwkuJseVeR9l3/dVA0sc+9c2Eg2IeAxTYJJenYsFx/A4C
+	 4XJhiricBJTvAShZvsSxX2bHCAXxN04dwbJEdFjgXhg7sG6yTk2QAFEbJNCeazT6i3xsx
+	 5qmHL9ywGVHrktHQUbThC7+zSqxXJur8l7qdqxEnKKL+VduoVjk+IyiqPeGjveyYpjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924505;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=gMQALmJC6ayQ6m2rK+5M7EJ3ibDwd9+AdUKxpuMfXe0=;
-	b=nS/ctzpR/NQ4aHzfUgSatRQTAS2lu2FwuBdSRaxIx8/B9HnXXy9fVgI/V5wNPqn9rF9S
-	 y6sMYH/uXrj+fjdK5QPXRBqdPjhA4RKO8eumD1bn6x9pC3FKl5ssxKND9MYGb4MuUrrEz
-	 eg7YQvChPUZYV+me6WGMMS29tXbgOrW92b4b3K1QqW/KfLfON24J/4ZhUPJbfaLV1neJb
-	 UEf3Tlnne4pM/njWvyxW+HoKn6y7+FxsyBkuhhSlaDBaVlIGEZT1J99WfiD2G+KFic6yc
-	 MeFPL248CpYMOkLM1zrueznZ/4cqFhgb4a4oA3pJtCpemGMsrh7rKMcZrbft6hOmvKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4gUNY5SalVPZJb07JpyL4B86c2HyD6XAnMrTTkrTKxU=;
+	b=yPLPbGuIltAHOWZPzdxoHRZawfvbi0exaBlxN4qY2LXPVwWoYYrJsubltf8nX15crQFv
+	 k9oYFDWyhDkID70/eaqRiCSZ7Hoa2Me58YQadFJb4i9MeuGDfE5iHD4E7/t52sDGt7C1q
+	 RMu6h3U9RAAx0qwAeaC0zWK3ycSun3BR7j4/mJBZNdHUUCdLeFTUalrdoOyHLjiGqbP1x
+	 W+toYDCeVeeFfZlO9vl29LU6gn6LsKz95nbt7Sst2+S3s31z6BiSdLwXsSWkzwSW0OrS1
+	 AF6fTddGFP2n2eQGzr5Ag5KUPjF9iQwZUxEi/MJbk5W1oPiS4VaErSnw5hVajuFus9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=e6sxDK18;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TpbkssFk;
-	arc=none smtp.remote-ip=202.12.124.148
-Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsOE6d8m;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D2F606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D2F606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B11606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:43:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B11606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=e6sxDK18;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TpbkssFk
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 5D6D11D000B5
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:41:44 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:41:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796924494;
-	 x=1797010894; bh=gMQALmJC6ayQ6m2rK+5M7EJ3ibDwd9+AdUKxpuMfXe0=; b=
-	e6sxDK18K+fQlkl9KfMQcDEppBWOqFvaAi2O3kkwOTkXjyeoJvYEcRY3tlzW2R22
-	pXk8hBPBnYkOh82++W0kPTceHgXsXUM4tGm6RCM1jzjA7EMJbQeCnvs6GMGfWCQK
-	DAZBJyuCaG/oy20LRnZkFu4EC0iWbR6M4kl7wRuMWnv7eQE+6lts8l6LP80DGort
-	Ygh3HmK4sJLPGt8qvDOTbZVGXK++4AMySZEwFz9kHEFwknZsDWmY/kb8OzKrUIT/
-	zu/RfRr7OMRUgbbbrvBjsWkwBmpHjen1rVpCo9+eClDgQyr28Sf1EaiO0PHEL6Yb
-	+rxCKO5MDry/aEOh+Z01bw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796924494; x=
-	1797010894; bh=gMQALmJC6ayQ6m2rK+5M7EJ3ibDwd9+AdUKxpuMfXe0=; b=T
-	pbkssFk8m6hxWQVqB7xwiXqqQwUZYvl78mRGw0/m8+FOzP+Cjn/eaPdiVlMv+EVC
-	mncN8oE1uf/LPNCfQ/aw9lGL/90RF+QJWQwsazMapnjdgbrxsnP7qccqqW7T8HZ6
-	yCfXXJj7J08OXvksaQUsEr04ed834R+I3hVV3L/F2UKrBDnlA/X6XdqlZI0ddIQ0
-	7F59X4tkfyHSO3SpVCT5AtUsaZpoIcsga777dyZKNOPy+cXa7SgvU33vlD3wmUzz
-	9gjmKMvMTyAoOgJb73Po8JhY3u1PE+CIv+uph0Tzwf1O6UNrL844AG5RzzwQ2p3o
-	n99gOeMUByLOCi2f15jTw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796924494; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:oGGMFpzQvbVylLqC1YbPz8nTwUMQhO1dk6xT9zyJVX7198T
-	d2tHXJIXAB1amJmiOEJRjKxOxKkBOeZYvZpSeG8bDO5r57HbjIvvnz/mJDC+fvKn
-	YOFzMXwJqjW9hK944BSISxbIEuklmQKW9vOQSaKbbyjWP4mM3GzQzGr9hF1l2gG5
-	PrNsaO6oRAsisAFGIuUPqOLL6CgtiHAolp2ahU/EnsLKZAYuEZE+dBgRAjCWaOKa
-	r+8CyL/DOAa/0j855KDrnpFrK9ZPtTLqyWa8pMrV7P8YLOJIaz3A38dd+ydMk35R
-	fS9M17hPsjUmjNRl1uF9W4M2PhXIyF4+49atVGA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:n7wOwGq41KvuJei9x0mJ0+MLyzqDkhbwgdinrB+DuKY=:OJA+HmLxFtXFO11L4a43Om4FMtjyL9qmNPyla35O4LI=;
-X-ME-Sender: <xms:SeQaa8rOnMsaGNeK8BP6hBIvkkxAC5ynvZA7nizS53ygLtu3oEw7BQ>
-    <xme:SeQaa9dbVD2l6xOSCn2Wy9PLWSzxW__2bxgpABD2t4HWwCEziSx8IoFuhQVzGnLZI
-    nzpcQyx-PGTk1yi9aJYzwz23unb8XxGw8f8ZbfPMvXy8euhm_dcB-68>
-X-ME-Proxy-Cause: dmFkZTGR6kZ7v1YOTNd3i+VJoZ1bewD/OVk/y6h+zADjDEpYJEYqW7mjjGismmiImkurTS
-    GDavRvoCYC/NyicnGyvTDzJNbSFhzWIN0Qe+mjzGquovsvnRGGFwF72TVZ7hhph+Ei5PhZ
-    xxIKU06Gn3u3uABcO/8tk3wC1caNTr3xXPi5agCTHRhA91MhT4f/3WBZ7YcASsAWXhgNQl
-    0fB0/esLDNyKB/n9u2q4es54ThIa32X/ezGCWaF9H8+1irGMsjE3AwfQz4XX5HUfHHTB1S
-    1CS7j1i8kZtuWQw6Bbq5wULUWB+amGyEmfwKSVXTrgGw1M4Nul+HmybkJiUvz3mBFVAQHH
-    gOsV573l0PXXEF5J179cGTo4/hTwyiE3id93imweL0t4GGUrw8Z0kvpsNUpslf2GjOCb9Y
-    8BYdzIeQllLmpdHjnLzEiHjj4YthCKHEAssuPiFCk+L9juwSJGBUR6bb4XeHBm/l9s2K3u
-    BNNm9Mdz8XCygBTW3e4BaLJjJqib1rWre6SmaSikAZjE8J1W6+6wxCGIuWkLg9UzCRRRwk
-    nqS/XxYlDxB5wmz9SLJglS6F3ZSeeGWB4HPwVc10HwLjWosI0utMfQF3JY7ubIt6iD+1/R
-    VPIosvTrMNgPwVNl/e3gIycwvGDv/brrD7xH1G8v2Rr6KITte+CfPhiTq8VQ
-X-ME-Proxy: <xmx:TOQaa3BLpzfjIT5bA1qKCpocLrKYhmEMOq_Js_bRwglAzARz_ufcXA>
-    <xmx:TOQaa4OX583tIEzyXTAaCt-7v9tCldzdbTlmiaVOUhF4BnUO1OBE0A>
-    <xmx:TOQaa5PnPhGwBhg6ZhkFCvJiJl769kocBIXxKm_5Or7Sp7_RiEfGsw>
-    <xmx:TOQaa0tHg24gfwzSoN578zefZjFz8YnhRFqhXjYRSzzzuBjw1CNA7Q>
-    <xmx:TuQaax9TqKKQoW-D-MCqUwIh4aiSxWznTO7eTK5JvTmwXKIxwwZgD390>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id C351C32A009C; Thu, 10 Dec 2026 12:41:29 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsOE6d8m
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93a40a9a01aso147076185a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:43:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796924608; x=1797529408; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4gUNY5SalVPZJb07JpyL4B86c2HyD6XAnMrTTkrTKxU=;
+        b=FsOE6d8mH26lrJciyPGYDPwUIb7g+/rY4JUwXI1WWlXKJIWWrWA1K4QlXspK4zIDK3
+         5/+Wh/SYW2erSeXWMLCbqFA3Df59iNkASjwBd52V6lwu7unEOaw5yO5sdv06N1JPBlZ6
+         x1a5JG0v72um9wOebSCQ3mXzgrJuZ8Sq0RkGMZr4vpMmri2NSXnYT3MnPUEyMAY2FTMS
+         U1pCPbYx3cfF0s1HP9Pq0fidEw5ol/0y5t3x+Bx+m6H0VHW9iJ/aeI5PPJeMWbSrE7IG
+         9MAX1p0YoAW/5t5iIjLW0hGrqFAxihUZAD7I3g1m8oijjvvHD5PCdgcJ93iUhafmUaXu
+         P36Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796924608; x=1797529408;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4gUNY5SalVPZJb07JpyL4B86c2HyD6XAnMrTTkrTKxU=;
+        b=KC1kegm+PcYYpKxbu+iaTOCkdb6HUQAprzqfZAYYqKCB21pgDK97vE1vcBIhvcy+my
+         HiUMCEYO0laR8OOgsIp6nv5O7Y2/1Nfa9Js3sr0u/w/UPYV7m5P4+vVKFyH58bbwFPC+
+         pT1zSpi7KRrQbVXFK4n7sxZl10eNbihdeNEsosW5DVP9gi8TIy1917nm4gsJMVu61Mc8
+         ntXkIRLiSued7DitC36Fdl2k97oZir+3+U7RcXyZVzb383h24GtCQ4CNFD7Ae8WxJUAH
+         gGLWXNgtr9nEgKx8XotF+DdCxwYOess1kXfhqrre4T0zij/FXb4dsnsZje7YNVTnuwQa
+         eovQ==
+X-Forwarded-Encrypted: i=1; AL+hErFcI1VkPN6pMxc7Oy4ZjQQtaAwsAljEDYrW17TDW52d3xFsihSJrXe6dmyE37XQPmGJBVa3dNNzP7vtwVk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH37Mm0R1E8LnmSmf0td7lS/Vh1vhoVkECGFFHaBVFqSHG4RRg+
+	RiW6yqMA3IdUJB7sMCBMrS51s/8w9svkYR76xTBI/+7xphXhdpaXNdik
+X-Gm-Gg: AZFdTZdbUOUP5BWvHmGiY51elhOWzEy9FX6yl7K44JkFXqgWS3b9Oev37ZGXPx8hZF3
+	Pr3kSO3OeD5hnyyj4AInEEtu6u2tDVQopjBDr6TEKQFrGGkYwYWDA4myWuIrkcczcQycC7CaqXA
+	uBKMizhOKFVDUd2RJUUXd/pWcKrpfysZfab0YZtKNdoYkRn4heZsqmUZF7rBtjsuSKVEC2z+JFo
+	/lpjrqhior3UUcXX6pjepBfPV+ZNZJF0s1c+UrBSYY0NVeMbzJa97U+T9E7aS7eNmnvghvAPHjA
+	Wd/7pCct+XW8hQg+7E0C14/cPLgcX2nD71gKaDVxWHITOFIJdPpU+ka0wDv6RX2AQwsHdwlzrTp
+	Fuy+ZlxfJ6SXn43MtW6DwtJXC+PxG+Gib2dKUQMjMiMuUq8Wl0TFpDNIbO4XSZP26K17T5U2qDX
+	vN+R5RwA6yqYcDkE0yEL07rtuYvup7XVq917GvBalQlh++qKhx8vMbZu3/oKt94mN1QcPAa02GR
+	NcjwxkQehvA2ER8ylLG9yquDcBWgU6mFCJN77UAe6jvj/77HGMzubxk1gqA+4XOB5k7PeAzOztk
+	R5TkWSw4HUxPf1v2PHzBgbpMK87Ql+GgEhlQJy7YXElrI0ohfs32prhp4pmmzy7jfO4fg75y3UM
+	75ErXgZcdNHglwsw4YnvwD67/ovqpY2sXZAH0VD/fSpLRcGZEgs/as3I0PgY99l1dbtMJxVntxw
+	==
+X-Received: by 2002:ad4:5f8b:0:b0:91e:a483:3f3a with SMTP id 6a1803df08f44-923d27ae6bbmr54211676d6.32.1796924608185;
+        Thu, 10 Dec 2026 09:43:28 -0800 (PST)
+Received: from derinbox4.internal.hgci.org ([18.10.132.175])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1198bsm67806d6.38.2026.12.10.09.43.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:43:27 -0800 (PST)
+From: Derin Eryilmaz <derineryilmaz0@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Derin Eryilmaz <derineryilmaz0@gmail.com>
+Subject: [PATCH v2] ALSA: hda/realtek: Enable mic-mute LED on HP OmniBook X 16-bg0xxx
+Date: Thu, 10 Dec 2026 12:43:24 -0500
+Message-ID: <20261210174324.153032-1-derineryilmaz0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,44 +98,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AxCIM4loqCzg
-Date: Thu, 10 Dec 2026 18:40:08 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Robin Murphy" <robin.murphy@arm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
- "Will Deacon" <will@kernel.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Hendrik Brueckner" <brueckner@linux.ibm.com>,
- "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-Message-Id: <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-In-Reply-To: <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-4-svens@linux.ibm.com>
- <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator driver
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
-> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
->
-> As far as the rest of the driver goes, the lack of any kind of 
-> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going 
-> out-of-context while the accelerator is... accelerating? Certainly not 
-> SVA, that's for sure.
+The HP OmniBook X Laptop 16-bg0xxx has an ALC245 codec and reports PCI
+SSID 103c:8e60. That SSID is already listed for the HP OmniBook 7
+Laptop 16-bh0xxx. The current entry sets up the speaker mute LED
+through COEF 0x0b, but it does not configure the microphone mute LED.
+There is no micmute entry in /sys/class/leds and the LED never lights.
 
-The st64bv0 instruction in this case is safe because it is executed
-synchronously and there are no background memory accesses once the
-instruction is completed.
+This fix makes the microphone LED work properly, confirmed on my device.
+The same SSID is shared with the 16-bh0xxx, which I do not have.
 
-It is SVA in the sense that there is actual hardware using the
-process page table to access its memory transparently, but it is
-different from PCI SVA in the way it gets there, in particular
-not using ATS or SMMU.
+Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-      Arnd
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2d436bf..ce57514 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8347,7 +8347,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
+ 	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK),
+-	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED),
++	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e75, "HP Trekker G7JC", ALC287_FIXUP_CS35L41_I2C_2),
+-- 
+2.56.1
+
