@@ -1,65 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896066;
-	b=Ai2fPS/hHO9uhGWtbxRP1qMmuX4XneQY4eFzYB8z7IVAyCOpzMjzSDpd9RD9wHCj5pc+
-	 7Jfl7qiocPAzx9em9/T0sRNgEpOFbIJqQnKciAWDls4OO8kM8BI0Z8nul4DdRJWXbeaMF
-	 pXEgBKQYs4Y5j9OZtXT1qZkMWh1F3rb3QIad7+fovhZICqCdNb4fepyGpLPrAfsxIGMuC
-	 UwZiU6wv4wb3D7idZuyzx2Nq+Cc1Aij1+fwHOhujw/F7LEiOzeAkkN8PvaWFtTcMNEkXI
-	 lDsI4T0MuRd0rZ6A/klYzKx2UJDLbZ9nInt75eakCs3eEJeJjCXA/w20vilTNFfPOxg==
+	t=1796896127;
+	b=J/Sek21fDBsE3H+sSmFGaoBdqipf7sOEyMFIliwHgsg86/WCUIPahEppB20b/aAQZshK
+	 V+Fh+3XzO0hQADCuQE0dZUeBeONMum9dthiLASBhAVeWJwWnPagX7DS+CfSlQcxWn2Fli
+	 VOzSCTJBw7tr5n4sgxsAmjPhIlN76mNOb9HMsC2aWKyFpv5Kn/WDHm5mRuaRlNZYKHz6i
+	 gGhhOmJtXU0EgpCdIJAb3nfYrnPwnykczjrK54EAlfzKJBchxtgcaQ9hbhUQX+OX/Y0fS
+	 jBWIjbPGeW/kTHA4zTXoDkBFyTp3UXjlmExQ75kbGkfE57kxji9kT5dj7jzm7i5adow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896066;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=l27eegzYWCQbdeoVcCgfFz7gCMRpTDmFKD9irOrtjn4=;
-	b=hb8WAbEPzCUBKnefS1V2LyjsMnbsHsZrfiXl5QBVNiMAE7CcJ4EKjUaCVLaGrZl9kU4f
-	 lRll8AHCb60gynxMnXKxS2tnLEVzSA6NvIZWe0+wqR6OYkwGvfDfq8Bds+wKS6DDkrOyn
-	 RBtYFpltXK3FN9XjPe5Gw004mAt0Ei/LgJU34R0J3j4QW/uRNUFJhxgdpqcyxdNDHHQYF
-	 sQ1fJzjIYzoV3ulS0Lx6/1pEINl93aQavmOFwCPtW9GEabh1XYZl4Odh+zEmPFr5WWJD+
-	 33IMyCpMUVb4mbnflAAWTHXQVg57vzANbZHYkxnZNLVi7aNE6QtKIPiWjH+fG4jcVNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896127;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=6frnkCa1VawqAUegFPkx/gx9GojE52Np3YhtFs4sA24=;
+	b=x4x6px9HnXn8q3+C0s0KZf6wzmx8nRo2brQ5onfxTPadgrig4R5VWcFFH1zSgcgUgIM7
+	 0wB2SZKSlJqeUDtwSgXEYDzll/R+qQRXIzdvYJCI9vlV+kVXQ+YAr3F06jUsTcuIihsRt
+	 ICt9ICqcJqSWLNCwm6C4fB5Yc+SQ87fv+Hf0dZW7rjN0Og7wOPUoimc6zZqnPJQ1x7DT5
+	 neGxKOI41/jF9oc59nqbYSNVH4tl6IKLjk9VsyWuIy1m6+9N7GZZ1HTURKSqMQ0jQetl4
+	 I60TBhjaspmQovHYsWuujqksmw3RKalp/VNijvhAqIbn+RBcPLzjHW9XiTsldKmdJwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BjeiVKr3;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88138606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88138606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A2+jM1wo;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BCC606A323;
+	Thu, 10 Dec 2026 09:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BCC606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BjeiVKr3
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4C8101476;
-	Thu, 10 Dec 2026 01:47:37 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4F4973F86F;
-	Thu, 10 Dec 2026 01:47:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796896060; bh=u6sXAh9Q4SOcVPUbB6g6yXNF2RegmAF1JxuoOiuzWCM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=BjeiVKr3SxMV5mkOe8EWM7QIxnpdUEi/MQPMKp7ScATUM1gwXpztRgd/uW2mWsLdk
-	 +o58VALozkS95JdoO9p7wyTxtrkXYWjy8MUA9yyB+jxGirQLBVrs9jsdM6zohl/J+e
-	 XdlMKa5P/Uhq+tgSef9tkSY92wNAjTV1UDDfRlOk=
-Date: Thu, 10 Dec 2026 09:47:35 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
- compat vDSO
-Message-ID: <axp1Ny1zqFzmAPIv@arm.com>
-References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
- <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
- <axmg3oYcGYkp9Z0w@arm.com>
- <CA+EHjTx2FZWr8Swg4s5_pWaRPhtGBKu6e86TLjjP1YB9_76CGg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A2+jM1wo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796896127; x=1828432127;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=6frnkCa1VawqAUegFPkx/gx9GojE52Np3YhtFs4sA24=;
+  b=A2+jM1wo56uOiEtP6BIXDN3MBNgA/AhSJiw/UazE8x5nbWARAuQYuRBc
+   du0iwhFS4tsfq7IgslvxVvq2TVnJRtbkn5MuRRr0mVy05JhpvBX0HupAt
+   2Xu4T7zKJ7nWSMI4p3BkeWheIFfZk+JL+KPBnN6HNYIiPGBXxIgSODVZj
+   HSWZ+XG/i30c0mt/MwzRBvmXgnw5SoFgC/AA4399K3A49uozYKRDGOp06
+   OarF/wsitPxat0ud9gCOlPvOOiujrYSFHx4JEF97xQpxaGYCnD+xpgMrI
+   ifGlK3nz0LUNCvzxn3Kn26kUCuH3kKz7MSsXrH70Bvc+YosSPX8A/GQYe
+   w==;
+X-CSE-ConnectionGUID: v3pV+8oTQ1i+3bNafoUQPQ==
+X-CSE-MsgGUID: frIWWRUZTumwVCgWi7qzvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5797394"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5797394"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:48:47 -0800
+X-CSE-ConnectionGUID: 4pP+hHZXSly283JnCoABBA==
+X-CSE-MsgGUID: 9+ZemfIBQwGgyXfGbdtxuQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="7030803"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:48:44 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Thu, 10 Dec 2026 11:48:40 +0200 (EET)
+To: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+cc: Hans de Goede <hansg@kernel.org>, 
+    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v1] platform/x86: ISST: Add Coral Rapids to support
+ list
+In-Reply-To: <20261203212823.1038385-1-sathyanarayanan.kuppuswamy@linux.intel.com>
+Message-ID: <9c3a0fab-9dfe-a69f-b802-7ab778441898@linux.intel.com>
+References: <20261203212823.1038385-1-sathyanarayanan.kuppuswamy@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,28 +80,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+EHjTx2FZWr8Swg4s5_pWaRPhtGBKu6e86TLjjP1YB9_76CGg@mail.gmail.com>
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Fuad,
+On Thu, 3 Dec 2026, Kuppuswamy Sathyanarayanan wrote:
 
-On Thu, Dec 10, 2026 at 06:55:42AM +0000, Fuad Tabba wrote:
-> On Wed, 09 Dec 2026 18:41:34 +0000, Catalin Marinas
-> <catalin.marinas@arm.com> wrote:
-> [...]
-> > I think we should limit how much we include in the vdso, or at least the
-> > compat one. Something like below (claude helped crafting it and
-> > testing). Not a fan of the guard in asm/barrier.h but we could introduce
-> > a generic vdso/barrier.h and include that instead of asm/barrier.h in
-> > the vdso code. Anyway, the quick hack, without dedicated vdso/barrier.h:
+> Add Coral Rapids (INTEL_CORALRAPIDS_X) to isst_cpu_ids[] to support
+> Intel Speed Select Technology (SST) in virtual machines.
 > 
-> FWIW, I built your diff with clang 23.1.4 on top of mainline, which
-> now has this patch, and again with this patch reverted. The compat
-> vDSO builds both ways, and its disassembly is unchanged from mainline.
+> On bare metal, a CPU model entry is not needed for Coral Rapids. The SST
+> common driver already loads on it through the family 19 server check in
+> isst_features_allowed(). That check is skipped when running as a guest,
+> so an explicit CPU model entry is required to enable SST in a VM.
+> 
+> Reviewed-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+> Signed-off-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+> ---
+>  drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
+> index 4c04f0bc9b47..2c128a17f882 100644
+> --- a/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
+> +++ b/drivers/platform/x86/intel/speed_select_if/isst_if_common.c
+> @@ -836,6 +836,7 @@ static const struct x86_cpu_id isst_cpu_ids[] = {
+>  	X86_MATCH_VFM(INTEL_ICELAKE_D,		0),
+>  	X86_MATCH_VFM(INTEL_ICELAKE_X,		0),
+>  	X86_MATCH_VFM(INTEL_DIAMONDRAPIDS_X,	SST_HPM_SUPPORTED),
+> +	X86_MATCH_VFM(INTEL_CORALRAPIDS_X,	SST_HPM_SUPPORTED),
+>  	X86_MATCH_VFM(INTEL_SAPPHIRERAPIDS_X,	0),
+>  	X86_MATCH_VFM(INTEL_SKYLAKE_X,		SST_MBOX_SUPPORTED),
+>  	{}
 
-Thanks for testing. I'll post some cleanup here after the merging
-window, it's not urgent now.
+I don't remember if I sent the automatic thankyou email after applying, 
+but it seemed that these coral patches caused build fail so I dropped 
+them.
 
 -- 
-Catalin
+ i.
+
