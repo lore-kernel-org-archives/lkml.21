@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906771;
-	b=T2CtXIFKhaxHpz1LAsq83AiFR7pyjeufDceWJCd0691u+PUt0is1a3KI3vdLv+XW3sLD
-	 KttUgTPMTeHb7VBz4l0tmKWe1TavBJaANerpMqUJ396Zpkwkbm2/IzDsm1GEGjVyL+kc0
-	 90u7qOl8sZ4rOwq2j+vQt5HnO02+Z9NO1Fc2UY7ndOrd7tL/H9r9CDnzIN78I+f5suv9u
-	 AeIppSBEyAy6ZcHAGweZq86anJP8ck50l6Kh6iRXGPOjbSkBGuNqS5y/f4Nf3nPz7yZRZ
-	 7a3QjpHV81pOPpeYb10lAGiLc+IjUtXlBPewtoLxFjkeyBGjXkNiu/0JIiXzYY2k8GQ==
+	t=1796906791;
+	b=KXKJhFcKtSDnb6y5po/Qc/Yr//KsKHufwUuyJKCsaJMN9yJ6C+CAeecqwUKFfBYtQWgc
+	 QwJSHsTB5/KgH9zvfQ7zyf9YjNZ8VdZnRvtWfCJkP/6edTjzMbo4StaXEul+SDNaSBDJn
+	 rWAxOUS1X5MO+6VRc2yIXrNnApsF79YwyJ9GOfPKp/9P3uLEy/hN/BtkcB/BJbIN3HT0c
+	 H5VxhXvdQxLo2wNJVh1glsaHrGCgY+lIFjeC4mTU2jAXISafPSgctiwSAIZWp8SfpTgMe
+	 rdjSQw1BxKDj0HdN33TyAMohet8M9cySTMtTuqupJmPtt/oCjCwj8EaZcPjcfS+DsqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906791;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
 	 DKIM-Signature;
-	bh=Eg7sNRv2Ry1CGYMrbcTTSifuT5UcnZTWXcfszRk5cd4=;
-	b=hVzBNRKzb9eEjOzcwmMJHtNExtPanNDvYSYhORWKItdYHPNWZCAljrvUQkwCzeGidlKV
-	 hbat1OR3RFRxqG0qV20n6RwiBSHGQfhqbIrTXc2s1qWkMEVq5X3OFE6lvaK35RPW5TcJ3
-	 15cDMy3Cq5GVTFtV0t62teJJYTPMpBHHyWRysU2kH/KkUZJNBWhwM9RrZPoQv5bKtv/mr
-	 +YHlJz5Gw2vh0FWPntk9VFfFkEm+VQjEQO0KMu5sbHU5Rr0bdA9ckW70pqXMMxgurVgIX
-	 PujNlaZDsj079Bu+zEe9k5hnIL0nD9SQVkcdO2dHK/yMi0IWtjA6dqxgJg8GC15Vtdg==
+	bh=HYZXmGLGMG40bLYHAFCFC8MsTD4SLkquydQmLsaw5yw=;
+	b=eTiUqV8yaTYS9KxqlCo2ODoALvHBUPf/bKKtIebxw673PiqKYVpKVwTtFCJKngQCD1Jg
+	 94Ne1r1HpbasfBRD8JGUo4xSHWApqVe2I2v3fiLyImVhGITAHwVf4U3lumcJJHDysRCV3
+	 7oh7Kce6/V9YzRvczQ5rSjPqvrSf/L6obTgc8mv7ENaEjfhaKjWyjaKIO4vleAWkO1ZWv
+	 tpxWtJhO7nud6/qPzBwGdLTKznMOBaBfBCpxOSt6AvgrfTGmlK/2JQQi8mj0ReUdk0M8y
+	 md9X/F0J5fV+LR1DObJ9O4noR/xQbMbFXRyhIHAH5eql7nYc4ecV2t6aa/tY+aHZOog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="ZvFO/YZg";
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=eKkWL6ZV;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4280606A31D;
-	Thu, 10 Dec 2026 12:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4280606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549C1606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 549C1606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZvFO/YZg
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=eKkWL6ZV
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a6992;
-	Thu, 10 Dec 2026 20:46:06 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a8884;
+	Thu, 10 Dec 2026 20:46:26 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: netdev-bot+sinfo@kernel.org
-Cc: boon.khai.ng@altera.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	michal.simek@amd.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net 0/2] net: Keep MDIO resources until netdev removal completes
-Date: Thu, 10 Dec 2026 20:46:05 +0800
-Message-ID: <20261210124605.151740-1-liguangshuo@mail.sdu.edu.cn>
+To: krzk@kernel.org
+Cc: cw00.choi@samsung.com,
+	myungjoo.ham@samsung.com,
+	kyungmin.park@samsung.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] extcon: max14577: Fix potential use-after-free on removal
+Date: Thu, 10 Dec 2026 20:46:25 +0800
+Message-ID: <20261210124625.151928-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179492685179.3291.7664135046736995469@kernel.org>
-References: <20261117-571e631490-net-0@mail.sdu.edu.cn> <179492685179.3291.7664135046736995469@kernel.org>
+In-Reply-To: <dd97fe24-aa23-47d7-9940-3dab1c52e597@kernel.org>
+References: <20261126-a35bb25eb5-u60-0@mail.sdu.edu.cn> <dd97fe24-aa23-47d7-9940-3dab1c52e597@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,21 +60,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ffd519b03a1kunm81904ac993476
+X-HM-Tid: 0aa25ffd9d2d03a1kunm183d848b934b4
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQx9LVklJHRhDHRlISU9NHVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk1MVk5JSkJJHhkfHUhLQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
 	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=ZvFO/YZggv1X5rn87zzfcdsHQ+wZz3txrYY+EozrMkCb0FXFwtkM4GF1s+Qt0/JSq83yOeQe+MYwidZff094D6MjcYTOVpZiaDSEPaLXh3KtMCCgCmF7xcf/ChYodydw4cBFI4HEZ0NlfpXNiBxgxOO0hVPI6BehPEJWz3mCYlM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=Eg7sNRv2Ry1CGYMrbcTTSifuT5UcnZTWXcfszRk5cd4=;
+	b=eKkWL6ZVdJdZrGlS8i7FilaEuNA0oKFjhvV9EHu6qd3bkrNLHfMBFHIYm2PlNdRML8w7cLw2KjDr4WvFdjqQpjLL94xWLb11Esmwi12/u/u/a6a3mXgL/GC0A2zbHa/2jyFXeRuq9mqKWQQpdaxbjNZWAShDQfMVTfXHTMzSiaI=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=HYZXmGLGMG40bLYHAFCFC8MsTD4SLkquydQmLsaw5yw=;
 	h=date:mime-version:subject:message-id:from;
 
-Hi,
+Hi Krzysztof,
 
-Sorry, I don't have the Altera or EmacLite hardware here. I haven't
-tested either patch on a board.
+Thanks for pointing that out. The line in the commit message doesn't
+explain what the tool actually did. I'll make that distinction clear
+when describing how the issue was found.
 
 Thanks,
 Guangshuo
