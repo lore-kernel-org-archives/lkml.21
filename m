@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908079;
-	b=CrAQcMgxNxYtiyz4wEtI8aPoI1Z9RUQI3gm5RE98HVEDrlNCdnzznVVB8LkXWJSVYtWn
-	 56Tkfod/E+39xmg9WDyMZB0m39xZ7lCQIKFe1UMMtm63XB2XikX8CCZQMK3lb9wy2s7Nd
-	 n+4QuwHGvdzr/i0LKMTEBDYBC3R/X5/DeQGBE1/fD8avjaZSB76Mx2iSRinEV5lZfaRGv
-	 kIhcJWW0hACXNZLB5dOM1+mJVu/9BwKcCMifh1WLm80SBOS2tXl7A1iKi78XLUAM4uHZH
-	 /dKBL1N7uqJ0ojP1EEj2pZlHPbu6dSPrlrNGsXVSWfSs/z1nBK+D+wrcKndPT4jH5pw==
+	t=1796908081;
+	b=JEsQhvsNjb+nfOJoqQyVApUSShD3d1ccmcN2y9ExGDlXnz3japHC1n455gGPKkdbsxBK
+	 gAvM1CIgm/rJ7yYuY1ybY0OEayvNkZzWImb/wsFRYS6t0FxOzOw8vcpFA71ZLDnCc7PAt
+	 3CchViJxnY7Bg3NEJ75yuVsf8i4+7m48Bi2Sx6OHwjp+BasH5cXY4qTW19arCD/Y/ABcK
+	 ik3+9HHPuSEhIMgBscdfP4OcIIdtWrRsBg2g7Ws/kVI4xliEgGqDr8Xs7ag0FeaBDVB3X
+	 jPIFrM43LGgEUX3UNUTwrn0aSV2E0EDFgXx72reWP3ZoNP72sTfs2r1mFZ9EzuYImgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908079;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xeguEnXyRcEidHyYSxYcqUbTVg3J3hoyoQLYF/LEi2c=;
-	b=4Uxc/AzKZi1QYEKwDBBwCeuJU2LwXyqNT+Zt/pWMVtQ0l6gE1L926HE0zndYw331cLNU
-	 ylpvLBiIw3OE/OJgBf/2UZOgt5vUrV+4xOgfvHjSMeCkPPf6GZnV6v9yriLpOF5Xsdm1/
-	 KinJx1l9+wKB8PIsC2M2mFWoRHcUy/2gt4JyP17ITj6jy2zhDTi8k3Sq88KPzgTX50zU1
-	 9xmUMt2OJp8TJSxBDJMQpThOUiSgrTpA7aSOJwUWSvbvgCzejGf2CNCBoCtQxWRkyiyHQ
-	 RkOuNGPaBnYFlOc3Kh6YBYGwebhbvfuBn5Sbwc7UiE2UHEk3mXIx3Q8H/eGeCLK4n9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908081;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OgZQjPoQWSPJzGxF43KohZyaIFxpSNJjlj7n4c1eu0M=;
+	b=OB3qRmGwPNO7zfXtplN/nWu6nN4TeV6b2Tw3SQkVhLkhTmPcYLq8oUwTrsX6YMx66TDQ
+	 PfLBXS7lwDAQwLkFQJMreSpYZWzIxjkFAglgvcpPjsFB4Ll1LQ5n2h+csWQ0nidFeG6n0
+	 eqdP4bJfbvSeh6t4QcsJAiAvnU9DU3H1XUjMA+5aO4sdl3Cl8DdniJKqsD/BmVZ4WfEM0
+	 k5iRAG6doHnPZleYGhhyQ62GDvKeaSxTgrzuA/VMCbE8U2huiX/cg0MoNXcoESaRpnZKZ
+	 x5BHBo1fWD3Mj/j8Lao4xvoSxKFfFAiGyM1sLYNJImLXMfWqxp3hE45Ow/MPyC1gtTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkm6ibcE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMwMM4HL;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B069606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:07:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DC8606A33B
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DC8606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkm6ibcE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05CA1F00A04
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:07:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908078;
-	bh=xeguEnXyRcEidHyYSxYcqUbTVg3J3hoyoQLYF/LEi2c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Fkm6ibcEvuamxZ3xIhiOn89A8q1RUrauc4leWO6g3HjIx018Mkq0AU3ANYDnD7TBV
-	 9NP7PGZQYGmFQnMMI/A3BhBdSaBixA6IJAcUhbLJpJM/riiz+O5xcRd48kOmTK/YxT
-	 0EBKpw0k43LPAV3XJ35HTx8xtcwqcTW1qjxhvS6iQ48+DJFjYXgf7kWdcNlKxO+Gyy
-	 O34Amc7hur1U67HHIvvqO/9/06FfPs6ZDY0u1+3DCAT/OOQmYJwvz4u/CmqpNZ8b9/
-	 DFtnpHjijW+Z5Q2pHEqxLGksocYkAXkDd0YwU6BlIYOxIm+EJ/r5imR9rRgg3szvd2
-	 1gOF7gdkkn0Dw==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso394494e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:07:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErED8DPxrXDNGpqTXD3wPGuX68jO/85lm35J+verylL+QiNWu+yRDVGVxr/kD8EUqASbC1Sj3tbE01mvR6I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxRcljmPGxZOYKEv2UDFDGVRPE3zzKSSGQCkmcDoMRTuCfiHwi
-	QcpWd3s89CHS4vfjv7sRmxM2mMvH4X/v3W15mNgkxPMauJ2HRJnUopVRptAiQU5yAred3KC96ET
-	aIQ0EVPzVKAyobizeZBctFGcL5lEYCgI=
-X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
- 2adb3069b0e04-5c3b4b31822mr1762136e87.13.1796908077677; Thu, 10 Dec 2026
- 05:07:57 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMwMM4HL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ST7jdhqTUtqPpJa5QQ7cSMyNH6ZMU6jE34mRRS55nrw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796908079; v=1; x=1797512879;
+ b=CMwMM4HLU5dv5SiT6IiqcDlitapuA61ALJuef5pBKX94oBvshcAH7AManKPSPfvJ3mElXkIs
+ lVZvaOF3Jzsl/iYj9XAhdx0rxg5/rfFepOMTW1FRcJpsWMYUbwyZkPVWrVbf5jHkFRgnSN0vRkv
+ 662zDq4JWrwcrm1q5WVlz/vU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id deb5605b6f23ed99;
+	Thu, 10 Dec 2026 13:07:59 +0000
+X-Mizu-Trace-ID: deb5605b6f23ed99
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <57e1a836-ce34-4d4f-9ec5-9b97cf440cd0@linux.dev>
+Date: Thu, 10 Dec 2026 21:07:51 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,74 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106-egpio_fix-v1-0-569d220a4748@oss.qualcomm.com>
- <20261106-egpio_fix-v1-1-569d220a4748@oss.qualcomm.com> <20261110-modest-significant-ostrich-8dd408@quoll>
- <CAD++jLkpFWWSV55LkhAa4YfckDvzB6PrHWugX0Mth=cQRYkMDg@mail.gmail.com> <6493f02a-5880-4245-86f4-1e1bf00da017@oss.qualcomm.com>
-In-Reply-To: <6493f02a-5880-4245-86f4-1e1bf00da017@oss.qualcomm.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:07:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=MEFqXBXiCUuuoJypjaqWbLoNAZfv=cdJr=XsWncuOcg@mail.gmail.com>
-X-Gm-Features: Aa3M54rwlnA2B33KzWC9xPS24xhzYG04R-xK9TdBMTrFEptS5y6jDhhZdQXUom8
-Message-ID: <CAD++jL=MEFqXBXiCUuuoJypjaqWbLoNAZfv=cdJr=XsWncuOcg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add qcom,remote-owned for
- ownership update
-To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Prasad Sodagudi <quic_psodagud@quicinc.com>, Rajendra Nayak <quic_rjendra@quicinc.com>, 
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, josef@toxicopanda.com, axboe@kernel.dk,
+ ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com,
+ daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn,
+ ameryhung@gmail.com
+Subject: Re: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
+To: Tejun Heo <tj@kernel.org>
+References: <20261203150338.2625598-1-cui.tao@linux.dev>
+ <da5360172da991a2944d15e5a677f2f8@kernel.org>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <da5360172da991a2944d15e5a677f2f8@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Pankaj,
+Hello, Tejun,
 
-sorry I have a hard time understanding the patch set but I count
-on Bartosz to give the authoritative advice on this TLMM
-problem.
+在 2026/12/9 14:04, Tejun Heo 写道:
+> Hello, Tao.
+> 
+> On Thu, Dec 03, 2026 at 11:03:34PM +0800, Tao Cui wrote:
+>> This series lets a BPF program take over the cost model of one
+>> device. The BPF model provides calc_cost() for charged IOs plus two
+>> transfer coefficients for the completion-time sizing, io.cost.model
+>> selects between the attached model and the builtin one, and enabling
+>> and disabling the controller stays with io.cost.qos.
+> 
+> I think this is a useful feature, but I don't think developing it through
+> review like this works. This is the fifteenth version and each round of
+> rework still brings new bugs into the basic attach, detach and switch
+> paths, which then get caught by the bots or in review, and the next
+> version repeats the same. I'm out on this series.
+> 
 
-On Wed, Nov 25, 2026 at 12:24=E2=80=AFPM Pankaj Patil
-<pankaj.patil@oss.qualcomm.com> wrote:
+That's fair. I should have worked out the design and made sure the basic paths were sound before submission, rather than through repeated rounds of review. Sorry for taking up so much of your time and keeping the bots busy.
 
-> > We have instances of device trees which are maintained in Linux
-> > being used by e.g. secure world, U-Boot...
-> > So something else is using it perhaps?
-> >
-> > But I don't think the device tree should decide system partitioning
-> > like that. I think the boot loader should set gpio-reserved-ranges =3D =
-...
-> > before passing the devicetree to Linux instead, then pass
-> > other reserved ranges to other operating systems in the
-> > same physical system etc.
-> >
-> > Yours,
-> > Linus Walleij
->
-> It's being used by a downstream driver
+I'll stop respinning this series and go back over the attach, detach and switch paths and validate them more thoroughly on my side.
 
-We do not care about downstream drivers, all we tell downstream
-drivers is to stop being downstream drivers and work upstream.
+Thanks again to you and Alexei for all the reviews.
 
-> which cannot update the pin
-> muxing in any way and starts accessing the gpio's assuming the
-> configuration to be as expected and the property is set in the dt node
-> in overlay. More dt nodes will start using this property as the
-> upstreaming of those drivers begins.
+Thanks,
+Tao
 
-The this should be discussed together with these upstream
-patches and not in isolation.
+> Thanks.
+> 
+> --
+> tejun
 
-> TLMM is a reconfigurable block and the bootloader is common across
-> multiple soc's hence it can't be responsible for platform dependent
-> peripherals enabled in kernel device tree.
-
-So maybe the idea of using a common bootloader across multiple
-SoCs is a really bad idea?
-
-I don't get it really. In U-Boot for example FIT (firmware image tree)
-makes it possible to bake all device trees into a boot loader and
-have it select the relevant one at runtime. Surely you could do this?
-
-Yours,
-Linus Walleij
