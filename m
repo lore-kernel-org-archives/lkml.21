@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944049;
-	b=fAm8LQunpe48TZrgCsTAdNgZRvN/pEX5qC2Ch+2kerVGp0SK357LjDDHUOkzRappbDnz
-	 9DDJTGRHFlQoUdBIDcW8jaQ1ASmXYjTrxGpy6nunorh6B3YwXUskGnTe19GlW4GMsXplm
-	 nGLfu6obdlQxmVZLTwGp330FmNGBfhOq46+EdQUSrUvmVsGFm/CL7gPVjYttquTmzrPSQ
-	 mYNrfJRmaeh4f5pD0iNGRfh9U37GOPY12Sgsk/9kIuYYfAv8bpGNE/jc3tbyPmjNyhqbH
-	 fG+VaQ81o1wDyyH0grIPjvHcyu4XZr7VqNmnNn89UdSDsbC9pOX/pdK+hNBugZ/lhaw==
+	t=1796944060;
+	b=ax6SWYZIqFBCIY2mGKfvC0FmuG52NZV/W9K3/Sagn/N4ZEhceqtTGivNH6wbqFoYMKTK
+	 gtcVTKz9i90cFssGsZ4/f9n+jYno9gNb5rs6tfHWuzJNUFambYyQ19dg71DMlSieAtHnS
+	 6+b237Abo6hKDjMmUo/EY7rDbuYc8g1ItrFT4eQoALutaXddFKBjt0i5omz7cn94tH6vn
+	 F39W9H8cj94kOl+wgb2uki/Y6dUAKqhc79Qpwe1sBX6dN6KeswQf6O2gJ0NPFXlyqaDJX
+	 Yp7XeT+IBS9MteyTYylpRg4J4UYY++lmcwietd1VWxUZO4sc6ZAKQ9luEXUxKTgTY9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944049;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JU6VsCQGhIHdGs5cjOwQINk9qdIAq6/sCxmF6mHbGhM=;
-	b=zPhmSXXAiuZo13DgkUI1JPfa2eDfLujx0q06Bu+G+uqSjltzb7OeD5bb1KAjeC2UkQDe
-	 RSeAv9uENqSxu1ON4YSpo/u9vvtNvuzy/Ufo9QiELTQYS6Zi5MPTb+LI2J/j4PFvN52fp
-	 2u/Ji6224+LV7evW3AqzY1VZOrcP5pmxOYw5Bfbi/3hUkDz8oMC0uh04vxyBNTUp5j0qh
-	 W5s8Mp3CMphHUdyoCZ5E/l6nA9Y1m0+BUs0ET3dRI5nQfCzsAM+r8rzHqcxUmO6XJ6y41
-	 jUjjrh3cDY3KInR2/Dw46cpNgqNfNJXvKPqHVLq9z32XcJ3mnSTlyk9JyNwn7qvUMXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944060;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=kzib8pTFhPQ2rf67B/obLA5eavaPAAp2G6WMbr/y7AY=;
+	b=QscCOHbLskO4lSuHPzZObLK6TQp14tAynKopYsqENV63P1z09Mh2lHEBCjbKr907uKWf
+	 10eg1ZyyEVWAAOZWL3zApBl2yPxG4hvPZJh+qwXjtMMKyH4eJNMRGWdRx1scbfiKNZd3T
+	 Rlxb52oqa5qEcx8dP0IRL5zqlJ8k8aW66UZmlMsQIiGg1LluwvIdqOLtn8outCVie73IT
+	 qxUbY/R1EQQTblV+t5VOevu9thKVrC4jUjvqKMXNMoixD+eHK1SZ57mOZ8sFAbMvq3kG0
+	 5ZnJb4sIrsGCBcBKV0kj33bBWzLZ9rROtI774sjT3PHudnhLxdF3Qpb4CS10CklyUqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Zz2kBYv6;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b="ZvR7/W0S";
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44193606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44193606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DAD606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45DAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Zz2kBYv6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=JU6V
-	sCQGhIHdGs5cjOwQINk9qdIAq6/sCxmF6mHbGhM=; b=Zz2kBYv6DPmIea8noUaV
-	Lz9EWC8I6nB6BiAoVBhYsDZ4yfFcNnm1HuxcifzFXSQFFaOaDlDVns30+D/VaLwX
-	edtFmn4rVFMhQMr8wQ+ifSw1lsoaUaePb9s5EIm6B7cZibvuBEZi8i2WjQIuOr6n
-	ZDT/9AS1fxGutJ2Mw+FK8UPscpYSiLtiEzZn2dAXyTsCKC2nTriOhENM92kW2/QP
-	7oYUu54lfHMG0zrDQQU/c7GvFRZPO45TX0/Lo4dTXlGbvJDPg29K1UxJl7BcgWGY
-	Qvg5QcL+0q5xB6DnWZvFyReWKhift9i4XWQA+ctBtdoJiKI/E4/Km7J+nTME9eg4
-	uw==
-Received: (qmail 947868 invoked from network); 11 Dec 2026 00:07:25 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 00:07:25 +0100
-X-UD-Smtp-Session: l3s3148p1@oGqEo09iWIUujnuq
-Date: Fri, 11 Dec 2026 00:07:25 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Luc Bertho <luc.bertho.kernel@gmail.com>
-Cc: jdelvare@suse.com, andi.shyti@kernel.org, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: i801: Add Dell Latitude E5510 to accelerometer
- allowlist
-Message-ID: <axswrTeuVHPLjFzF@shikoro>
-References: <20261107222911.36830-1-luc.bertho.kernel@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=ZvR7/W0S
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c553eed3da8so50702266b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:07:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796944058; x=1797548858; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kzib8pTFhPQ2rf67B/obLA5eavaPAAp2G6WMbr/y7AY=;
+        b=ZvR7/W0SpYtYlGd+4iGzPB0lD1yOMxtalFCO3Pa9qmvfM5c3RsGrC3Jk6NlC0iTtKJ
+         Jg9PViFr53YEmwqCa1jeJgND7Y9oDjo2G2yAjptCUao2lcxaSNa7melvLsuWdFvqXwPx
+         MDM+kHos5cWyHWjX/+KabktufD9ZmCwliQQZo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796944058; x=1797548858;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kzib8pTFhPQ2rf67B/obLA5eavaPAAp2G6WMbr/y7AY=;
+        b=NAODnen9hsJGca6BrwVWNZZEalrJ6hBUjUVhTjouDWB2PXZW1TjdjBT8AhtP9Nrihh
+         JUTLj2SnpzXSjvu2C6Ni7zq7zEXQDB5H69/udf6cQP1esGxFO+sw9H/Bdu2o7UMv43NO
+         SQ9WEccngy1lhaTpkbFFA6z61zn6rTR4HIcDycM3ISQFivUciSzplvmw1fq9CG/DQtzS
+         l3IRewlLiBR5c5iqM1Q5uUm+kPOKsDN2Ifmifv2onoF9joK6gh+5G8HisuQGPQEDeQE8
+         fZRcbEhQwC41uHRDPPmrFs07kTaCPyCvz4a0Yk8fWpYZlBdibjaFsXdweJtBpoL+zgXt
+         7xmA==
+X-Forwarded-Encrypted: i=1; AL+hErEjj1PgFrNY6EVInO3cJiR8pFBlvVLKILOwr0XiMebfJ4CiJG2ByMqwLHs+yw/JiYGQ/ozeubRFbFbSx0k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yCH2t592M5E9Ok+6LDEIQ93Az0U76JEnQupIPZu6VRB3lghKS
+	udJsBPhbvplTMiLArWLoSIy3grdEZpBYglcgPQPyE6Dzo6UjjA7b8ADgflOSZPnc5evZNAF97r8
+	qsDLxoos=
+X-Gm-Gg: AZFdTZdvv5UKfbTPymXCKJQygtZ9NPlL8l3pmYrJgY6hRZgEnlp4cPgyEAjF1vRYAMf
+	/REDGYEZjhSxlaKyChO6M9YFzZ64C5WdnVMqWe20XeXyJagS2SmYV/TRSRJRpJ0nJjQDyioKVLd
+	Fbd2C4Fg7jZE+pLqlZmet4WfHZpolTgZy9JJwG67EE3qrtllT0xfZKrl487cYHA1qFSY+GJvDvN
+	VtESjzZG++9U1oxpnUuF2XL9D5x56gjwppA75DnOjQP0Rr3FDJ/O05LdPyN1PhUxOsLnakay8/n
+	Jctho8DqKXzQdEKnJcwmqZj7MSr9E5bImxNtx+SXHqTQwYWepE3bmX2kdN9GtZ1IV9PFIpCYNYg
+	Gx/V/CMKM0WorAIIL6xwYqnAox8A+kl/fLo3/3HmWMvRoZtBtqwFwxvdOb2bw4EGs9Vdi0aiCLc
+	4yeRWrgKBbbo2BeaN8yec2LGoblKjFCXBD/536xFbvMMamRlcD/gdITS0xZ6hxIy7229jD9gFHW
+	hOQt/bD1OFYFrqTdsWD1nfjJILCwk+8Fxo+FGDlpDVueduGLgG5qKBOoyjeRTcqWQs6sguBbIcp
+	NZpwjeEyajCXxRqSgUtv0sllb9tYyERPu89TNd+TvYrs5jkCCPd+EiOu9kpWGbHVDtHtp5rYdWA
+	PdFs=
+X-Received: by 2002:a17:907:608d:b0:c55:4633:c206 with SMTP id a640c23a62f3a-c55d117802emr39641266b.31.1796944057633;
+        Thu, 10 Dec 2026 15:07:37 -0800 (PST)
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com. [209.85.208.42])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950130sm21201166b.19.2026.12.10.15.07.37
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:07:37 -0800 (PST)
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso337466a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:07:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEIVWScK90yvJzvBD0LmHibGnHZfibjoagVNKMZd7P+1tmW9ObiFeamIkQa3dATZdPmTGXlQw/iJAy+he8=@vger.kernel.org
+X-Received: by 2002:aa7:c508:0:b0:6ba:90b8:6584 with SMTP id
+ 4fb4d7f45d1cf-6c16be0a880mr363893a12.27.1796944056723; Thu, 10 Dec 2026
+ 15:07:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,18 +94,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261107222911.36830-1-luc.bertho.kernel@gmail.com>
+References: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
+In-Reply-To: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Thu, 10 Dec 2026 15:07:20 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wj3knYw9QrA_pD2uGJ3GiiwrzzU9tVJ_Sh+q4ZOAfA9kg@mail.gmail.com>
+X-Gm-Features: Aa3M54oM5vTI7HJyDlbpnpxoRESz-G-3II43pTcLuqxpnsjDdttExx9ONWfm8HI
+Message-ID: <CAHk-=wj3knYw9QrA_pD2uGJ3GiiwrzzU9tVJ_Sh+q4ZOAfA9kg@mail.gmail.com>
+Subject: Re: [GIT PULL] SCSI fixes for 7.4-rc6+
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, 
+	linux-kernel <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Nov 07, 2026 at 11:29:11PM +0100, Luc Bertho wrote:
-> Add the Dell Latitude E5510 to the i2c-i801 driver's allowlist for the
-> LIS3LV02D accelerometer. This model features the same accelerometer setup
-> as neighboring Latitude models, enabling proper sensor initialization and
-> functionality on kernels ranging from 5.15, 6.1 up to 6.12+.
+On Thu, 10 Dec 2026 at 13:56, James Bottomley
+<James.Bottomley@hansenpartnership.com> wrote:
+>
+> Note: my signing key has changed from P-256 to P-384 but the new key
+> should be in the kernel keyring (if not you can do DANE auto locate
+> again).  I know you are prone to yelling at people for changing gpg
+> keys, so I got AI to prod the NSA into thinking someone had found a
+> viable cube root attack and issue the P-256 warning so you couldn't
+> blame me for being forced to do this.
 
-Useful, but with 6.13 this code has moved to
-drivers/platform/x86/dell/dell-lis3lv02d.c. E5510 is still missing, so
-adding it there is still a valuable contribution. Do you want to send an
-updated patch?
+I'd like to note that if you hadn't been the crypto twat and just
+stayed with good old RSA, this wouldn't have happened in the first
+place.
 
+Christ, people
+
+And yes, the make-believe people will force us off that due to -
+checks magic 8-ball - those non-existent quantum computer improvements
+in a few years.
+
+               Linus
