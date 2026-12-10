@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898305;
-	b=o4EHfqjSqHyStU/fl4mvlhyyPqch+SAdEMwNhYbLJjQ/WpwS43XLgu0AYOPXu9Jukl4e
-	 Vgyv5vOg0JdHk99VWmu4sYPwmp3Sjy7ChpGYrB//MGwWk6jU59ZvUgYl1mrTktYtsAH4l
-	 JOm+LI+MCODTypaJe49/ytLAml/71Jte2Yy/gwjB8ujfF5nD8U4wAwhOjRGIK/NCdYp5M
-	 Lt93rTC4k8KbF8lgQ4fgzy5Dnzd8bJP3PQp6LuKvHgPGBDVI7mjdMpDL9HE6haFLSGL/h
-	 CN3+s9U8wqDdfb7E4GtycbeUmL13t4VtUAdO+C83wBAb8vODGyKZ9dalYwA+qpiReAA==
+	t=1796898307;
+	b=sp5Ieg7w1m99QUEFnvgb5U225Vm8sm2dnhq4vQlkHdH++wT1hs3pzhMNv6dOw01j25Tv
+	 x+Jaoaznwgo8QmVHV9KA1w29tKybNk1zEj/QWtb0aWDvQqlFe7B6d95QvhyZdZe1U3G/f
+	 lw1j76k8nNMDuRDUv0rU2HWk1QDTgMsHHL95uhDoNF1WO3c72C6Dh/Nu6yuH1tuIZjPJX
+	 83rpwK9qzsk9z3gLUPGwtrLJusfUuyXwafEIIkImJgBgoCHp7GQg7ksr15zMtxzs5YipG
+	 9O8M490tUxP4HUOtvleNd9kynac7AcDXT0ewz5w5wFXMkIPBP+Q4PSeAZOMdV+keVJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898305;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=fXxk7vt+e1u0nd05rOBNqkb00d8RBl0o9fPa4bfHpW4=;
-	b=xGwuo4DQjpwMsJEiv695M/hsUeX2rntBlc5mUwC4yaIMssXDfSfFf7UACkbn7NS1vFid
-	 x2uwaH1C/smFqFn4iIzWUbVnvF8YTxyvZhNTG/Qkj7RDmC3GEdLa4R+G5nV6nFmlCDAjU
-	 xjmp0FP7F38ozUba0WW1njRzOLz2wuc6eSenurczNlyFgkO12jnpaGEuMoTggUYCOC2qs
-	 65EWblqY24hPS1FT2wrqZO8iSMjfaJ/2b/R+fdmu9Gc8H1qvvbpys7vM55fXf1Vv8Drg/
-	 rS5zkZ+cUbZxDGEp9MUfBWG+aEYNpFv1XKUr88T8+bpC9CMSJsivk18syf7FR7NLGUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898307;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EgOu7ipQYsOjXzcPm6TLJHfa7gtLvWtmiL9GC9knN9w=;
+	b=XX1s7qGoIqePCc3SswhAc3wEE23npnBk+1/XNIRBHp6ACyS+thSdAOKpxPHhTyFstRpJ
+	 lvaekajML0DmfyhIKpSzM4L+Af+vjNJ1ha5KGpdKU74ruHwyzXCohQAcz499BSqdL+/A3
+	 TWf9PNWaO0NtNBDhPBDkU5IiVSrWUz3Od00JNTiom+IOb6vDoiDHv3l05CTHN+lgWNvHO
+	 rqOxcTOzIzWhRRtuvYKJxgm6tep5/fpEZJ17LhQU3adeLHXGFym4Z0Q+ZZXIc3mbD/dug
+	 mKNUuOAlu12VgFg1pqvQH+jUimBUYV72VOjyyyOA5VHJ219snhMe9kZd5gNOXZUg4xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDxEmutH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRBz1zBS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F773606A31D;
-	Thu, 10 Dec 2026 10:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A47D606A33B;
+	Thu, 10 Dec 2026 10:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDxEmutH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07521F00936;
-	Thu, 10 Dec 2026 10:25:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRBz1zBS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274E01F0092B;
+	Thu, 10 Dec 2026 10:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796898305;
-	bh=fXxk7vt+e1u0nd05rOBNqkb00d8RBl0o9fPa4bfHpW4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=VDxEmutHqLhfdxZb0yNSP8X9X/ikckKmQldcPR+V7FDmQatPnbj0CNDf8he4Muc+R
-	 0JCSzH56eQ90sR6OmUdo0lAea5dQrnfD2cASvyBovtio+P+a7tMfOS2Ppfil4dO0Zt
-	 dkwqc/V6DIETI526csTa0w3SW+zj4C73MtMbrwD7zdVzcgib3ndZTybAD5/FVKI35d
-	 n8mwc4R1w8rSMacaduikRME7S9cO1w+HnaQxQNqGcspC1BqYSn6DMyZdK861QPLSn8
-	 TrGLGoRnTYJ3Hi7nthY6ZGJ81lIDv+P1UzP6Fk3oOZSIxc7WN+SObiS9qbHluYvdwK
-	 329lGm22d2g6A==
-From: Christian Brauner <brauner@kernel.org>
-To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
- Bryanna Marihugh <bryannamarihugh@manhattantech.edu>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
-References: <20261208-fat-flush-isync-v2-1-4c3a831e5c97@manhattantech.edu>
-Subject: Re: [PATCH v2] fat: flush with new writeback_inode() helper that
- sets I_SYNC
-Message-Id: <20261210-tongebung-betrug-misskredit-956642c5d6d4@brauner>
-Date: Thu, 10 Dec 2026 11:25:02 +0100
+	s=k20260515; t=1796898307;
+	bh=EgOu7ipQYsOjXzcPm6TLJHfa7gtLvWtmiL9GC9knN9w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hRBz1zBS6+/ctfSNgwu0zODW6eOBryXsbXP62Deo6eoWMGR0rNdiF3uIJfKb3KfJU
+	 ytVybimzmHJFLPXJG60BNBLwo6ne6keXYmpGjH8p4H5Ve8sv21oSQsa+tjWL5uuuRv
+	 VSx9Et53aue3Qq+Yh1oanaXOBfe4AD/0vGF3qtARcM/HOVD+JbpmC7WaLFL5DhuPK7
+	 yCaIeIEX9E4yVjgqVQ5L+ea191Slz6cyB70CEYa3KWq2AzmrXCKjXe5LeoKcJkXwQQ
+	 tgPalZ0QrYeDev09fgasAFr0pWjrSFffr1Wk8bRaC2kqnWrbhwqLleFwDwsqWgdecP
+	 +p2Pxho3MScyQ==
+Date: Thu, 10 Dec 2026 10:25:00 +0000
+From: Lee Jones <lee@kernel.org>
+To: Peter Korsgaard <peter@korsgaard.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
+	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Message-ID: <20261210102500.GA49569@kernel.org>
+References: <20260601083642.908433-1-lee@kernel.org>
+ <20260601083642.908433-3-lee@kernel.org>
+ <877bhhy1tg.fsf@dell.be.48ers.dk>
+ <20261210091803.GX12361@kernel.org>
+ <87tsklwiek.fsf@dell.be.48ers.dk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,36 +73,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87tsklwiek.fsf@dell.be.48ers.dk>
 
-On Tue, 08 Dec 2026 02:29:12 -0600, Bryanna Marihugh wrote:
-> When FAT is mounted with flush, the current FAT writeback_inode()
-> does not set I_SYNC. The background flusher can begin writing the same
-> inode as the flush on close, causing request sizes to shrink.
+> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
 > 
-> udisks mounts FAT with flush. With cheap USB 3.0 drives this
-> behavior causes write speeds to drop by 2-3x.
-> Nicer drives with UASP and SATA SSD handle smaller writes without issue.
+> Hi,
 > 
-> [...]
+>  >> What happened to this? I do not see it in linux-6.12.y yet, and without
+>  >> this USB HID devices sending reports shorter than their report
+>  >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
+>  >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
+>  >> 
+>  >> Same for linux-6.6.y since v6.6.160.
+> 
+>  > How are you looking?  I see it everywhere.
+> 
+> Yes, sorry about the noise - I got confused by the fact that this got
+> backported before the commit it references in its Fixes tag.
+> 
+> I started looking because I have a HID (-abusing) device that sometimes
+> sends short reports, and those are now dropped with:
+> 
+> hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
+> 
+> On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
+> based).
+> 
+> Any ideas?
 
-Applied to the vfs-7.5.writeback branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.writeback branch should appear in linux-next soon.
+I pointed my little friend at it - does this help?
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+"
+The warning message from line 22 comes from the check added in
+hid_report_raw_event():
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+    if (rsize != size)
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+which logs:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.writeback
+    hid_warn(hid, "Event data for report %u was too short (%u vs %u)\n", report->id, rsize, size);
 
-[1/1] fat: flush with new writeback_inode() helper that sets I_SYNC
-      https://git.kernel.org/vfs/vfs/c/4e5e1c6a26a7
+Previously, hid_report_raw_event() padded short reports ('size < rsize')
+with zeroes via memset() up to 'rsize' (or up to 'HID_MAX_BUFFER_SIZE'),
+allowing devices that send variable-length or truncated reports smaller
+than the size declared in the report descriptor ('rsize = 1023', actual
+'size = 31') to still be processed (or passed to hidraw / drivers).
 
+When commit 0a3fe972a7 ("HID: core: Mitigate potential OOB by removing
+bogus memset()") removed the zero-padding and rejected reports where
+'size < rsize', and the subsequent USB HID fix ensured the caller's
+buffer was zero-allocated/sized to the descriptor maximum ('max_size')
+rather than passing the raw USB transfer length or clamping incorrectly,
+the difference between the two kernels comes down to one of two things:
+
+1. In the newer tree (7.0.14-based), the transport driver (e.g.
+'usbhid') or hid_input_report() is either zero-padding the buffer in the
+transport layer and passing the padded size, or a follow-up fix relaxed
+the check for 'hidraw'-only / unparsed reports (when '!(hid->claimed &
+HID_CLAIMED_INPUT)'), since 'hidraw' only copies 'size' bytes anyway and
+doesn't parse fields out of 'data' up to 'rsize'. 2. Alternatively, check
+whether the follow-up commit fixing USB HID buffer zeroing (which zeroes
+the 'usbhid' input buffer of size 'max_size') vs.  hid_report_raw_event()
+checking 'size < rsize' differs between 6.12.121 and 7.0.14.
+Specifically, if a device only uses 'hidraw' (typical for vendor
+HID-abusing devices with 1024-byte reports like report ID 125 + 1023
+bytes), rejecting 'size < rsize' before reaching hidraw_report_event()
+breaks 'hidraw' consumers that expect short transfers, OR the transport
+buffer was zero-padded in hid_report_raw_event() using the allocated
+buffer capacity rather than rejecting short reports.
+"
+
+-- 
+Lee Jones
