@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866613;
-	b=2iM0to6VACY34EzQJqsqxRHc6jzdouxToC2DVp+qtKQrirCJoEOoV2hhMmpqPOhOXayH
-	 Eo3IJcl7hAwEO7thpIA8mEq/6eAtiR8ua2O4PepM/g/wmF206lw8WmFdF7ux7kXpIzPGJ
-	 homa6EnBvKAQZKVUdm1JKH0mUROD5oN5+JzQDcdjEki9wxEiSqCmCqlLlFDFO1jJieHaw
-	 VkHXQXpQ5tDOtiGYSAXoeDXaQ9QiDASTGN/2njU8O++3rtRFtkpYa4KH39b1nxTXaGCKw
-	 ubq4hc2Xd8XRB9A8+7BcjKALbDN2TeHKoVVdrg9ifrHYxTr44vTrlhGiQcFZPxZQbOQ==
+	t=1796866619;
+	b=w9tObjXJSJBtZpFb+SMIY5bTRtENGG3kZvHvytq2oRVjY65pb4SdMUDqegs+81HbetvQ
+	 k7LJ285UGEH+jhdgrCE7BIo4+JLrdNCj+NpQ/FMG1aLLppHuuAO5ClDyb5w39dkFe0BX9
+	 mlmshdK4gY0VhoK4EkKKWBwOyDYuj2oSJDDtDjs34WufLDMzxDua3/LMyyrYQ1025MqsG
+	 xGsg54KYHq2f6ou3LYQXpNzCkeyrzg8yjk5qJ5ENewpsNwiXdVmuy40pFti9r4hoBfttR
+	 09b1UQYJug5QSxSLBIDduH5yeeq535gvb7mib8RYMfbcj/vZTaDiJ6aO+uVgAifI9Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866619;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6UrkCmv8gl6D/EKrsWXlTAKnpyPn6VKcKHpOeMkbvks=;
-	b=iC5T2GeQJb3lwHvwqfkUN8ypbtIw1RcPIidWTd/fJuKQrWXSvgtXT67JKWHstBPjni2G
-	 gDJVw+BPdFdNQuy3nWdz5J2eYKT2zQ24tW7q2MDh8Jhfe3WcH7yDapvbk9N6YzfNprZjt
-	 M1oSVwinBV8/k+3Kw/i85WK5qvyzsq8Tei3uqKiJ9CY4XSK+Q3T6M4SXQXdBhQUyiYO8N
-	 qq01u8/+dWcO7coInx5EJ2FC/VdKY1ZL86YpfRnqVlfNysfnp+Q2PFtJyr+RqeRD3RbjZ
-	 7rEIOo9gufcqp1h9EMBm5rv5eTrPzpe7wSRCmhXm+G19rIhPLLIx2ZWUg2DwjjJ60kg==
+	bh=AnVN7Abdj8MRJud5XkUQqcTUyF3XFKfwYcKz2ytpyT0=;
+	b=ucmhnjCLA0YMrhBQ9O+dGWtwg37dCeD6uWyCPFALdjViV5JcO0mxxkmsJhAc0GD8sDnL
+	 lBXSxXQdjVsTIDLxTJitZFUeRfeaoHNA3trcR5CZuhUZ8loy7X8/WbjFnqztERwBXSsXi
+	 ytjX4Zv2EgOwe5sfatP6q04a8F9ZKvlgrKMbdT9A5Umly3haYg3ylZUpo3Mjw5pesvqs0
+	 Dboo517bJe2qowgMBdduWOui4Rg6QQZEH9NlhSEoUvx/UxVJFuwQ7u38dYan4QjAlyXlx
+	 ZXDGY8C8ylthFXTp4a/cZCtQX1ZUisMtQqTMzT1psZTF1KYZu/eE5e5HcolfUn30Nfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HzhcDmqB;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="paD/eoT6";
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202AC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:36:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202AC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DC9606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:36:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33DC9606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HzhcDmqB
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=paD/eoT6
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796866609; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6UrkCmv8gl6D/EKrsWXlTAKnpyPn6VKcKHpOeMkbvks=;
-	b=HzhcDmqBaJEtH1QuZq3UZaisdlC4ZzH6uvZGhimcF/brshV6Jlp/DtDtQqQyXS1VHaLh5oKFPB2dyTmFlcxAtOITSEyp0f/A74tvMqLZHrxSdPM5mxTRCpaDrJGK/GTYbH2F9LFystCNFGLd+714EJs2mL9vUk0IVpUW6hWUFhs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGuxumq_1796866607;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGuxumq_1796866607 cluster:ay36)
+	t=1796866615; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=AnVN7Abdj8MRJud5XkUQqcTUyF3XFKfwYcKz2ytpyT0=;
+	b=paD/eoT6vaD32dWECgPPkAW+DNLpKB0j54XPRtKl4gqHtFtO4zLUusZDO78tNfbXKL9K71vn8sT0GvL9Im8xd7tmSuw0IsDrPSsOLo0t5zNLRnhvHD93dVtWKRwZ3JcIB84Na/53cSXwrceYCeVtuhwxCVY0w+SFeBse0828lu0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGuxupp_1796866613;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGuxupp_1796866613 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 09:36:49 +0800
+          Thu, 10 Dec 2026 09:36:55 +0800
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
 To: akpm@linux-foundation.org,
 	david@kernel.org,
@@ -56,10 +56,12 @@ Cc: chrisl@kernel.org,
 	baolin.wang@linux.alibaba.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/4] various fixes for shmem
-Date: Thu, 10 Dec 2026 09:36:33 +0800
-Message-ID: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
+Subject: [PATCH v3 3/4] mm: shmem: retry swapin when the swap slot disappears
+Date: Thu, 10 Dec 2026 09:36:36 +0800
+Message-ID: <1b57d2173d15c596d205b357d582165c20d27fdb.1796866196.git.baolin.wang@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
+References: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,32 +73,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These are various fixes for shmem reported by sashiko, and most are hard
-to hit in practice, so there is no urgency. Please see the details in
-each patch. Thanks.
+On SWP_SYNCHRONOUS_IO devices, concurrent swapin can free a slot before
+swap-cache allocation checks it, returning -ENOENT. Reclaim can reuse the
+slot at the same shmem index before the final mapping check:
 
-Did various shmem testing: swapin, swapout, swapin-error injection, and
-the mm selftests. No issues found.
+  CPU0                    CPU1                    CPU2
+  shmem_swapin_folio()
+    shmem_confirm_swap(..., S)
+    shmem_swap_alloc_folio()
+                          shmem_swapin_folio()
+                            ...
+                            folio_put_swap()
+                            swap_cache_del_folio()
+      ...
+      __swap_cache_add_check()
+        -> -ENOENT
+                                                  shmem_writeout()
+                                                    folio_alloc_swap()
+                                                    ... (publish S)
+    failed:
+    shmem_confirm_swap(..., S)  <-- matches; error remains -ENOENT
+    return -ENOENT
 
-Changes from v2:
- - Collect reviewed tag from David. Thanks.
- - Rebase on the core.git/shmem-7.5.misc branch.
+Callers retry only -EEXIST, so this causes spurious SIGBUS or skips
+partial truncate/hole-punch zeroing. Convert -ENOENT to -EEXIST even when
+the swap value matches again, forcing callers to reload the mapping.
 
-Changes from v1:
- - Collect reviewed tags from Nhat and Jose. Thanks.
- - Propagate errors from shmem_set_folio_swapin_error(), reported by
-   sashiko.
- - Use xas_nomem() to avoid xas_store() failure, reported by sashiko.
+Again, the race is hard to hit in practice, so it's not urgent.
 
-Baolin Wang (4):
-  mm: shmem: exclude swapin-error markers from swap usage
-  mm: shmem: poison the full folio range on swapin error
-  mm: shmem: retry swapin when the swap slot disappears
-  mm: shmem: avoid NULL pointer arithmetic for casefold flag
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-e239709d-95e2-4d9b-bd59-263488f32879
+Fixes: 02d733a7ec1d ("mm, swap: unify large folio allocation")
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+---
+ mm/shmem.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- mm/shmem.c | 75 +++++++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 57 insertions(+), 18 deletions(-)
-
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 50ebd49a0cc7..e469ead6f860 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2760,7 +2760,9 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	*foliop = folio;
+ 	return 0;
+ failed:
+-	if (shmem_confirm_swap(mapping, index, swap) < 0)
++	/* A freed swap slot may have been reused by the time we get here. */
++	if (error == -ENOENT ||
++	    shmem_confirm_swap(mapping, index, swap) < 0)
+ 		error = -EEXIST;
+ 	if (error == -EIO) {
+ 		int ret;
 -- 
 2.47.3
 
