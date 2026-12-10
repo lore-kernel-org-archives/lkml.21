@@ -1,107 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907631;
-	b=0v+N5JmUhGoFjOORWhar/UzRCdYRC5pkXfrev29mqyVNMjkopZa9Od7nOFffSXwUpYYz
-	 m1aYDbIR0PrRNkYxLVxh0mX5M1ZvbNLPt9/GeqTm5AJ6tACTg32+QqbsD8RUMvDITLFgw
-	 R2VoRgs3JBLqwKqj43nVpjNx8MHfwchdskqOqAAoDkQwiJXc7dlmKg4aHirDUlNvx2LFc
-	 WB9pfIrzcHbMOCmFOsDOHTLUcnhplaiXQJy61tHc7MkRWe5qDXjKlMokKgZpcY4S0/doJ
-	 LG0+k3T3husJWStfPRQjRM27fA/rxdTJLKNKqY1k85N0DQHdS5kSq/RqPrlWrjR5U5g==
+	t=1796907645;
+	b=ueBFuoJWYqXzSN8NonQE15EsvKHFyryFwcMDKxCTMMn6ZTj29SFlEYG5C3nwnbno7hdt
+	 Iv1aWz0wHOvQaoLFf1Yb8rliL1myahsWpX+WHAqRKA+3ReYfrkJxpL4C8dbrKGbKMYnHm
+	 zirsqeM1JUelGlk/iE7wuvSOBtaU9HSQzpz4Hb/JWMXiwqQU+Uat4RJDEAw1TmC5AM1nG
+	 Hy5CxVqaCK9GWATPb/doQnjylsMzd3tKpfZN93YgSU+yrANijgrAgpugnBk4lVLKejrTd
+	 3KdR9LWsAHVvtpOsR+HW7BCyVpS8myEIm7ttt51tiMIb8FeRwbfaTSzjGI8Ww62n6Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907631;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=Rd0kThMMa8rS75ClXNxZ4ktOeHc/L008bm9QO+MFSfo=;
-	b=E8zMu06bOnwxedb7tk8AAX/NUgeFbDqwgoNhAHvQNWmK7wnzzrUFyk3sY9BQp89v84oG
-	 jD88uc5AYKtwDQJ49Ap3di7fAl+tDJIVUAtkl9p9w1bzYkC2yVjnUiV0dv9bgibwS4Byt
-	 AEJ7uv3cgs2P5cHrF8WrPh2fy2/J1mzuni3Ev1aHJ7jF6tzN1Ofv8k+VOJfXqTyIRWlDG
-	 swG2W1DWpQCu8hxCOwn2b0YpZm5R+1T8fxIwfPIqkq7qMMv59A7jkQzESplzQdyYUs9X5
-	 q0U+m1t6VGYl0op/OlIx9WV1OXXFFnxF+HUAHwnjONuE6l7Ljykf8e6Kz3KH+CJ4w5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MFntligQ4JDHbWj3k4yoRbblfdAEiR75E4qFtJiRqic=;
+	b=Mc4s8x0bZBo+KrK8Mwt8YXiZq9bUO+5rqwSOUrjATxlskzh5K3wuRWuaU48/+wk91Dak
+	 u6lkMtZGMclHBz0GLDd7/WcjAEEC5LtD6cJEPZxITEe9IzgC6mRKFV1vymMhJ/jkV5HFf
+	 FMUiGBv2r6VBg9MvKLJ29gve4RCrdTrOZvbzyqBGUyEBQ0QJHnhbuK+Kb/8/gt9MPoNG1
+	 Rnn6c6nR4o94kLs+AiEc30K6NZVlUjStLCpRGhSsWy/41Clhjyl/1GJ+ibQduV4fCN5g7
+	 n2LqGZ12MlkEK9/IeDkIby5hNTwIlq5qcTOTPf/h/a7kP1b2Plz4DzOBhwhVeJAQN+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V51QsqaC;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=epArUUmu;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUPdCDYX;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9A8606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:00:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E9A8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36384606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36384606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V51QsqaC;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=epArUUmu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796907630;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rd0kThMMa8rS75ClXNxZ4ktOeHc/L008bm9QO+MFSfo=;
-	b=V51QsqaCbEwLfeVJursWUKAq+tdTgWH22EveppEEt4f66kAZLzq8Zn/oCd4aoPf1364Pa8
-	3QnrDcMH1F7ZhDMfhP3pLfj++3Ra5lFvq4cq20cHQgfpLkqHaMQOBjNsp5wco7vcGmPQsj
-	4mPtq4XJ8Plhs4S4e71OMJ26C7+gb0I=
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
- [209.85.214.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-173-RZ063LIuOuyS3oEg880h3w-1; Thu, 10 Dec 2026 13:00:28 +0000
-X-MC-Unique: RZ063LIuOuyS3oEg880h3w-1
-X-Mimecast-MFC-AGG-ID: RZ063LIuOuyS3oEg880h3w_1796907627
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f398eed127so26790095ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:00:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUPdCDYX
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8629fc8ad64so289641a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:00:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796907627; x=1797512427; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rd0kThMMa8rS75ClXNxZ4ktOeHc/L008bm9QO+MFSfo=;
-        b=epArUUmuI5lrone++ro59aGZE65yP7eNr87WNghGU78vMwiIOOsL7mRPMgPAtJlleJ
-         9Gd7KJo+KWJfNjtgybffBZDO3TqOhME5rBLhXndJaAZuEEqMtdSFdUNAEJKtTsuqC/M8
-         EnWwXqfInhoFhf+rtzfg4McA6FMEH+7Nj/LUZbQstTX+v16u08sotU40Si5S2GebmWRU
-         j9cbwCijt20WOOa4H8i739xKAKJXCOM/lK2JkLgYR0ANGsfZtHgRWP1EGOGhy7R0pM3v
-         EdT7HJJg3KS/d/jErSZTcJ9fHLA0NubIgg8qc7SjaF2xZpEqJ2RDtiIMBfncFuPPGbrD
-         hTZw==
+        d=gmail.com; s=20260707; t=1796907644; x=1797512444; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MFntligQ4JDHbWj3k4yoRbblfdAEiR75E4qFtJiRqic=;
+        b=GUPdCDYXSDdPd00c3lP/m85JGbXGrht9juf+ZvGTJSwlj7gxRmeGcS9GGS5ip0T6HL
+         5F2uzXeN5G6LNZ+FEZS1DQgl4LsceriECnRyqxD1pHwJjHh92nyFn1i94uMpLxs8qzGL
+         VFJJJCZ5eaC62z8XlYsRI2ofesdhQ4TpCPn9DRiKO4KaTOOub1D8p8Os2Sxeo08UfI9Y
+         wlf6f3LM0v9pk1unZJTmMNn4FmPRpxev7OilTNbP/SJCli155cywHAw5feR6F8lba5Y8
+         nsQkyqw7Feb07pb0QVOoNctIs5sr8yNk/q95bWwqa5ZdeAdHlNNiU6pr+IlKKoAhR7xf
+         YKcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796907627; x=1797512427;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rd0kThMMa8rS75ClXNxZ4ktOeHc/L008bm9QO+MFSfo=;
-        b=OlvjgwqfNlGdACcgtf0+5m0kgOV48zW2S7KjE9x3aYSIszIjv2lTceoaIVA8/VZmaM
-         61tADwftd6dhz/KgpoXL4IN/sr5vzH7YZT2pxnJ/y7DKjoQnLwpdu2otkqWlXK6o2r1K
-         gQIW+/oA06KFiG/ulZPLN/5+/jFUGpr9TKzbLD3RpjG9h0dNL3YjQW0z4B06CxcDj4oZ
-         C0IulQL/OVAFw4I+u6lOdWg0rbRhXCg25MnocQ0M4rOps82+4DE+XB3LSm9NF0i3ngRC
-         Sos2GaAof8icAC5ZUaQulSgYTs4MD4enBiygjOy1DJD1y/uqJxbbApyezx1hyD6Tc5Fo
-         kcqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEj5L4JO+78ZTjjOdsMSn+dnUfh9TwysH9jETimPGC+PR1sigOWZC/h8JJQ7txEJEXeWrwAvKhf4FzKTco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1NWLVuNKK8HvNdo4+c27knCH1lWqVcTvlasCraf72YuR+riBW
-	OCZl4c8+TXTXq40WItHeiopq89cohcbrgGg6eP1hvmDC7BHBB3zPLcAB3vBdXo10FOzR+o8tcDC
-	i4XRY/9VP61FoYfQ1jjd3mFKCcUJ48WKF4z4t7eBlfedBQxY++j6Xo+KkI6SbFUGimg==
-X-Gm-Gg: AZFdTZfR4wkVU4lIKmKI9LTdwdJZvdtdJycThdUBNEMDU3TthYaX02jP5vr8gPwTR0E
-	JuS1gImPHqQK8iw/7f13tdl4CCnEBSoZOk/zwwIJIMtDV7qmjLfiXFhg3XCGr7pFpeNlRNWD6hv
-	msfpvyrYK77ZxNq/ZywFEX6Nymfnuyt8i3l3jFnLA4E3MWJBkaNH5M6JnZEVosbTUX2hKMR8eAQ
-	v2/HmXj1ii6TAdPoZa8DX1Ogv2exfO9XHmh4rTCElLHkSoyz8WunjT2F3nUECz6zfyN94WPhHSU
-	U+UnLCcL7cMYJr6EcPJUiR7JQPWXz/8Hmwt+2RrUgCrSU4GtBg2x+jl663uy0t6ODQfU+qCBKZ6
-	IuGGPozpvphmSRL7+k40hE87wZzCcVy7h6E+xaBs=
-X-Received: by 2002:a17:903:32c2:b0:2ed:379:158d with SMTP id d9443c01a7336-2f42c3ebd9amr63311615ad.9.1796907623888;
-        Thu, 10 Dec 2026 05:00:23 -0800 (PST)
-X-Received: by 2002:a17:903:32c2:b0:2ed:379:158d with SMTP id d9443c01a7336-2f42c3ebd9amr63310535ad.9.1796907622734;
-        Thu, 10 Dec 2026 05:00:22 -0800 (PST)
-Received: from [127.0.0.1] ([2401:4900:1cc5:ceb6:58a1:b4c0:e18a:84ef])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f3b31sm39437345ad.60.2026.12.10.05.00.17
+        d=1e100.net; s=20260707; t=1796907644; x=1797512444;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MFntligQ4JDHbWj3k4yoRbblfdAEiR75E4qFtJiRqic=;
+        b=X60Gz/7quNIdoZCEIuSRBfFcp4kSHwTXE0cAHY2De7nvi3RM0LI0VUTgGVQNj+Z6st
+         EHIx3+sp5yJrfDTVMwxp7glIJxEx9HXDTzkgAGrz1gKeUgb69VI1NilcAIqXrvzIC38J
+         gfy2QYYmhqBrZHIa9FKxegt8RtPtYfmgFIjD0ZiazEtfPKmHICUazKdp1329q7Wz4CcV
+         OuPJm4Cle6SH/26oPm9O1yGvFcLW+2cM6ZI7ZTHxG5ePpo+fk/PKG1NiZNPh5OEyavqb
+         GnlfQfzC3ujSwIhXSZ7UWc6Pw6Ap/TDm+dg+ChRLWXmRxyF8k6PVygVJju++E5+P6epE
+         7CsQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2uYbmkoWq0WOkEphrXEq+rmobfarqv2SRopnQ1gUcAaIM+Ao1+b6gV5e2rDh3UCnjPJVFE7u6fjRSJvg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QUKfya2jAtBhE4qR6wimyzBIdwhUtXV/Js9mm52DdVYSlAYSk
+	4QParZTv/MdOw++GXW8cpP5BDD6GzJOHAh7fGfQmb+RUu2R7dX5YR1de
+X-Gm-Gg: AZFdTZfvwc1/XK4kjfZfJ5L3f7YNMcBXrt7pVW4XwxfDzSm3nneiGWA+/b75OmVfXXn
+	GxQJytm80ih9GApcXbWOIXQlzGb7/uyNaINbZx/4ol419GG9VHEq2/CFnfwOkS2J76DsCPkkwMi
+	tABKgHkPCO6W0JODMJjWfQUSvvYd6gMe9I/Z767HiXcyJpv6EBSv/OJaWTKeHS8cGRylpg3kqoe
+	PU5rMpyx/W8bd8oXRxMo+NLIl3ZpEFmHTmt+q0BLp2KBbrJOeWAoN6OTFFbUIe/1pTp5q8tCmRJ
+	FxpsxZVquEFhZLgdltrT0adIPD1a8SlomKEQyR7auSnzlzV5vE+Sl8/tV8fh6EDlFS3Rm3hAHzU
+	BQmu6DtDWwLRHVXGm9Q3QgdO0da7kRebdKKA4DaJ4eRP4va1M2OGBN3pTLmeZM6CanQzwInwbK5
+	T2+bJEHu0GwoJfDKMLySxiWsT6HKqrZVdQe5y1QJnFfHMx8oESU7iLvyOMJPkqF9zSHRyXLokcX
+	jsLHqswuOIKfvU/yj5kffIGODnEcZSOWzZeIQmM2lig0UmIsFQAfgLsrQ5Ptr7tK2igBQduqREW
+	gzap6zeKPK87UW5nri8H6gIBadm+XIX6RhC/204L95MW/YlY1pYFR2JKE03AUg==
+X-Received: by 2002:a05:6830:6414:b0:863:acd7:a749 with SMTP id 46e09a7af769-8643c35b8fdmr5406997a34.7.1796907643237;
+        Thu, 10 Dec 2026 05:00:43 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:14::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9666f6sm5219276a34.15.2026.12.10.05.00.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:00:22 -0800 (PST)
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-Date: Thu, 10 Dec 2026 18:29:46 +0530
-Subject: [PATCH v2 3/3] arm64: kexec_file: support zstd zboot images
+        Thu, 10 Dec 2026 05:00:42 -0800 (PST)
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Krush Chavan <krushchavan@outlook.com>
+Cc: David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Gregory Price <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com
+Subject: [PATCH] mm/selftests: add a test for mempolicy
+Date: Thu, 10 Dec 2026 05:00:41 -0800
+Message-ID: <20261210130042.3674640-1-joshua.hahnjy@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,276 +107,456 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-zboot-loader-v2-3-e1a0fffacd19@redhat.com>
-References: <20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com>
-In-Reply-To: <20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
- Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
- Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- kexec@lists.infradead.org, Mukesh Pilaniya <mpilaniy@redhat.com>, 
- linux-doc@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-A kernel built with CONFIG_KERNEL_ZSTD is packaged as a zstd rather than
-a gzip zboot image. Recognise the "zstd" compression type and decompress
-it with the in-kernel zstd decompressor. The uncompressed size is taken
-from the frame header, falling back to the trailing word of older
-images; ZSTD_DECOMPRESS is selected so a gzip host kernel can load a
-zstd target.
+Krush Chavan recently reported that the mm selftests barely cover
+mm/mempolicy.c. Given that there are many ways that userspace interacts
+with mempolicies, let's add a mempolicy selftest to cover the many
+user-visible mempolicy changes that can be made.
 
-Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+We can start simple by checking the basic operations, like
+get_mempolicy(), set_mempolicy(), and mbind(). Add mempolicy.c to the
+selftest files, and check that those three functions behave as expected
+for each policy mode, for the task and for the policy of a VMA. It also
+checks a few invalid arguments.
+
+Also add a "mempolicy" category to run_vmtests.sh and CONFIG_NUMA to the
+config of the mm selftests. Finally, add this as an entry in the NUMA
+placement section of MAINTAINERS.
+
+These tests can be run on one node and need no privileges. If the kernel
+lacks NUMA support, the tests are skipped.
+
+These tests were written with the help of an LLM. I reviewed and tested
+the tests myself.
+
+Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 ---
- arch/arm64/kernel/kexec_zboot.c | 116 ++++++++++++++++++++++++++++++++++------
- kernel/Kconfig.kexec            |  13 ++---
- 2 files changed, 107 insertions(+), 22 deletions(-)
+ MAINTAINERS                                  |   1 +
+ tools/testing/selftests/mm/Makefile          |   2 +
+ tools/testing/selftests/mm/config            |   1 +
+ tools/testing/selftests/mm/ksft_mempolicy.sh |   4 +
+ tools/testing/selftests/mm/mempolicy.c       | 336 +++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh    |   4 +
+ 6 files changed, 348 insertions(+)
+ create mode 100755 tools/testing/selftests/mm/ksft_mempolicy.sh
+ create mode 100644 tools/testing/selftests/mm/mempolicy.c
 
-diff --git a/arch/arm64/kernel/kexec_zboot.c b/arch/arm64/kernel/kexec_zboot.c
-index 0fc743b2d781..51383c5b0f47 100644
---- a/arch/arm64/kernel/kexec_zboot.c
-+++ b/arch/arm64/kernel/kexec_zboot.c
-@@ -1,14 +1,15 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-  * Kexec loader for EFI zboot images (vmlinuz.efi): a signed PE/COFF wrapper
-- * around a gzip-compressed bare arm64 Image. The bare-Image loader does not
-+ * around a compressed bare arm64 Image. The bare-Image loader does not
-  * recognise the wrapper, so without this loader a signed zboot image is
-  * rejected at probe (-ENOEXEC) and is unusable for kexec/kdump under Secure
-  * Boot.
-  *
-- * Verify the PE signature over the whole file, decompress the payload in the
-- * kernel, and load the Image via the normal arm64 Image loader. zlib is used
-- * directly as the lib/decompress_* helpers are __init only.
-+ * Verify the PE signature over the whole file, decompress the payload (gzip
-+ * or zstd) in the kernel, and load the Image via the normal arm64 Image
-+ * loader. zlib/zstd are used directly as the lib/decompress_* helpers are
-+ * __init only.
-  */
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 87fd8c40cad4f..d4798d6d68953 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17752,6 +17752,7 @@ F:	include/linux/mempolicy.h
+ F:	include/uapi/linux/mempolicy.h
+ F:	mm/memory-tiers.c
+ F:	mm/mempolicy.c
++F:	tools/testing/selftests/mm/mempolicy.c
  
- #define pr_fmt(fmt)	"kexec_file(zboot): " fmt
-@@ -27,6 +28,7 @@
- #include <linux/unaligned.h>
- #include <linux/vmalloc.h>
- #include <linux/zlib.h>
-+#include <linux/zstd.h>
- 
- #include <asm/image.h>
- 
-@@ -37,7 +39,7 @@ struct arm64_zboot_header {
- 	__le32	payload_offset;
- 	__le32	payload_size;
- 	__le64	load_size;		/* decompressed Image size */
--	char	compression_type[32];	/* "gzip" */
-+	char	compression_type[32];	/* "gzip" or "zstd" */
- 	__le32	linux_magic;		/* LINUX_PE_MAGIC */
- 	__le32	pe_header_offset;
- };
-@@ -51,16 +53,23 @@ static_assert(sizeof(struct arm64_zboot_header) == 0x40);
- /* Sanity bound on the decompressed Image size. */
- #define ZBOOT_MAX_IMAGE_SIZE	SZ_1G
- 
-+enum zboot_comp {
-+	ZBOOT_COMP_GZIP,
-+	ZBOOT_COMP_ZSTD,
+ MEMORY MANAGEMENT - OOM KILLER
+ M:	Michal Hocko <mhocko@suse.com>
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 675ec57d47dec..f0399ddb5acc9 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -76,6 +76,7 @@ ifneq (,$(filter $(ARCH),arm64 riscv riscv64 x86 x86_64 loongarch32 loongarch64)
+ TEST_GEN_FILES += memfd_secret
+ endif
+ TEST_GEN_FILES += memory-failure
++TEST_GEN_FILES += mempolicy
+ TEST_GEN_FILES += migration
+ TEST_GEN_FILES += mkdirty
+ TEST_GEN_FILES += mlock-random-test
+@@ -160,6 +161,7 @@ TEST_PROGS += ksft_madv_guard.sh
+ TEST_PROGS += ksft_madv_populate.sh
+ TEST_PROGS += ksft_memfd_secret.sh
+ TEST_PROGS += ksft_memory_failure.sh
++TEST_PROGS += ksft_mempolicy.sh
+ TEST_PROGS += ksft_migration.sh
+ TEST_PROGS += ksft_mkdirty.sh
+ TEST_PROGS += ksft_mlock.sh
+diff --git a/tools/testing/selftests/mm/config b/tools/testing/selftests/mm/config
+index 06f78bd232e2e..f21bb33518387 100644
+--- a/tools/testing/selftests/mm/config
++++ b/tools/testing/selftests/mm/config
+@@ -14,3 +14,4 @@ CONFIG_UPROBES=y
+ CONFIG_MEMORY_FAILURE=y
+ CONFIG_HWPOISON_INJECT=m
+ CONFIG_PROC_MEM_ALWAYS_FORCE=y
++CONFIG_NUMA=y
+diff --git a/tools/testing/selftests/mm/ksft_mempolicy.sh b/tools/testing/selftests/mm/ksft_mempolicy.sh
+new file mode 100755
+index 0000000000000..e1c5641aa2793
+--- /dev/null
++++ b/tools/testing/selftests/mm/ksft_mempolicy.sh
+@@ -0,0 +1,4 @@
++#!/bin/sh -e
++# SPDX-License-Identifier: GPL-2.0
++
++./run_vmtests.sh -t mempolicy
+diff --git a/tools/testing/selftests/mm/mempolicy.c b/tools/testing/selftests/mm/mempolicy.c
+new file mode 100644
+index 0000000000000..0c958a4aa2a8c
+--- /dev/null
++++ b/tools/testing/selftests/mm/mempolicy.c
+@@ -0,0 +1,336 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Basic testing for NUMA memory policies.
++ */
++
++#define _GNU_SOURCE
++#include <errno.h>
++#include <limits.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <linux/mempolicy.h>
++
++#include "kselftest_harness.h"
++#include "vm_util.h"
++
++/* The largest MAX_NUMNODES the kernel can have */
++#define MAX_NODES	1024
++#define LONG_BITS	(8 * sizeof(unsigned long))
++#define MASK_LONGS	(MAX_NODES / LONG_BITS)
++/* The kernel reads one bit less than maxnode */
++#define MAXNODE		(MAX_NODES + 1)
++
++/* How many times interleaving goes around the nodes. */
++#define ROUNDS		4
++
++/* The system call wrappers return 0 or -errno. */
++static long sys_set_mempolicy(int mode, const unsigned long *nmask,
++			      unsigned long maxnode)
++{
++	return syscall(__NR_set_mempolicy, mode, nmask, maxnode) ? -errno : 0;
++}
++
++static long sys_mbind(void *start, unsigned long len, int mode,
++		      const unsigned long *nmask, unsigned long maxnode,
++		      unsigned int flags)
++{
++	return syscall(__NR_mbind, start, len, mode, nmask, maxnode, flags) ?
++		-errno : 0;
++}
++
++static long sys_get_mempolicy(int *mode, unsigned long *nmask,
++			      unsigned long maxnode, void *addr,
++			      unsigned long flags)
++{
++	return syscall(__NR_get_mempolicy, mode, nmask, maxnode, addr, flags) ?
++		-errno : 0;
++}
++
++static void set_node(unsigned long *mask, int node)
++{
++	mask[node / LONG_BITS] |= 1UL << (node % LONG_BITS);
++}
++
++static bool test_node(const unsigned long *mask, int node)
++{
++	return mask[node / LONG_BITS] & (1UL << (node % LONG_BITS));
++}
++
++/* The weight of node for weighted interleaving. */
++static int il_weight(int node)
++{
++	char path[PATH_MAX];
++	unsigned long weight;
++
++	snprintf(path, sizeof(path),
++		 "/sys/kernel/mm/mempolicy/weighted_interleave/node%d", node);
++	if (read_num(path, &weight))
++		return 1;
++	return weight;
++}
++
++enum nodes {
++	NO_NODES,	/* an empty nodemask */
++	LAST_NODE,	/* the last node the task may allocate from */
++	ALL_NODES,	/* all the nodes the task may allocate from */
 +};
 +
- /* Kept alive until the loaded segments have been copied. */
- struct arm64_zboot_loader_data {
- 	void *image_buf;
- };
- 
--/* Validate the header and, on success, locate the embedded gzip payload. */
-+/* Validate the header; on success locate the payload and its compression. */
- static int zboot_parse(const char *buf, unsigned long len,
--		       const u8 **payload, unsigned long *payload_len)
-+		       const u8 **payload, unsigned long *payload_len,
-+		       enum zboot_comp *comp)
- {
- 	const struct arm64_zboot_header *h = (const void *)buf;
-+	enum zboot_comp c;
- 	u32 off, size;
- 
- 	if (!buf || len < sizeof(*h))
-@@ -73,27 +82,35 @@ static int zboot_parse(const char *buf, unsigned long len,
- 	    le32_to_cpu(h->pe_header_offset) >= len)
- 		return -ENOEXEC;
- 
--	if (strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
-+	if (!strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
-+		c = ZBOOT_COMP_GZIP;
-+	else if (!strncmp(h->compression_type, "zstd", sizeof(h->compression_type)))
-+		c = ZBOOT_COMP_ZSTD;
-+	else
- 		return -ENOEXEC;
- 
- 	off = le32_to_cpu(h->payload_offset);
- 	size = le32_to_cpu(h->payload_size);
- 
--	/* Payload (with gzip framing) must lie within the file. */
--	if (off < sizeof(*h) || off > len || size > len - off ||
--	    size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN)
-+	/* The payload must lie within the file. */
-+	if (off < sizeof(*h) || off > len || size > len - off)
-+		return -ENOEXEC;
-+	if (c == ZBOOT_COMP_GZIP ? size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN
-+				 : size < 8)
- 		return -ENOEXEC;
- 
- 	if (payload) {
- 		*payload = (const u8 *)buf + off;
- 		*payload_len = size;
- 	}
-+	if (comp)
-+		*comp = c;
- 	return 0;
- }
- 
- static int zboot_probe(const char *kernel_buf, unsigned long kernel_len)
- {
--	return zboot_parse(kernel_buf, kernel_len, NULL, NULL);
-+	return zboot_parse(kernel_buf, kernel_len, NULL, NULL, NULL);
- }
- 
- /* Inflate a gzip stream into a pre-sized buffer and verify the trailer CRC. */
-@@ -168,6 +185,59 @@ static int zboot_gunzip(const u8 *in, unsigned long in_len,
- 	return 0;
- }
- 
-+/* Decompress one zstd frame; it carries its own integrity checksum. */
-+static int zboot_unzstd(const u8 *in, unsigned long in_len,
-+			void *out, unsigned long out_len)
++FIXTURE(mempolicy)
 +{
-+	zstd_dctx *dctx;
-+	void *workspace;
-+	size_t wslen, rc;
-+	int ret = -EIO;
++	int nodes[MAX_NODES];		/* the nodes the task may allocate from */
++	int nr_nodes;
++	unsigned long mask[MASK_LONGS];	/* the nodemask of the policy */
++	int expected[MAX_NODES];	/* pages per node, -1 for any number */
++	int nr_pages;
++	size_t page_size;
++};
 +
-+	wslen = zstd_dctx_workspace_bound();
-+	workspace = vmalloc(wslen);
-+	if (!workspace)
-+		return -ENOMEM;
++FIXTURE_VARIANT(mempolicy)
++{
++	int mode;	/* the mode, with any mode flags */
++	enum nodes nodes;
++	int shown;	/* the mode that get_mempolicy() reports */
++};
 +
-+	dctx = zstd_init_dctx(workspace, wslen);
-+	if (dctx) {
-+		rc = zstd_decompress_dctx(dctx, out, out_len, in, in_len);
-+		if (!zstd_is_error(rc) && rc == out_len)
-+			ret = 0;
++#define POLICY(_name, _mode, _nodes, _shown)			\
++	FIXTURE_VARIANT_ADD(mempolicy, _name) {			\
++		.mode = _mode,					\
++		.nodes = _nodes,				\
++		.shown = _shown,				\
 +	}
 +
-+	vfree(workspace);
-+	return ret;
++POLICY(default,		MPOL_DEFAULT,		NO_NODES,  MPOL_DEFAULT);
++POLICY(local,		MPOL_LOCAL,		NO_NODES,  MPOL_LOCAL);
++POLICY(preferred,	MPOL_PREFERRED,		LAST_NODE, MPOL_PREFERRED);
++POLICY(preferred_local,	MPOL_PREFERRED,		NO_NODES,  MPOL_LOCAL);
++POLICY(preferred_many,	MPOL_PREFERRED_MANY,	LAST_NODE, MPOL_PREFERRED_MANY);
++POLICY(bind,		MPOL_BIND,		LAST_NODE, MPOL_BIND);
++POLICY(bind_static,	MPOL_BIND | MPOL_F_STATIC_NODES, LAST_NODE,
++			MPOL_BIND | MPOL_F_STATIC_NODES);
++POLICY(bind_relative,	MPOL_BIND | MPOL_F_RELATIVE_NODES, LAST_NODE,
++			MPOL_BIND | MPOL_F_RELATIVE_NODES);
++POLICY(bind_balancing,	MPOL_BIND | MPOL_F_NUMA_BALANCING, LAST_NODE,
++			MPOL_BIND | MPOL_F_NUMA_BALANCING);
++POLICY(interleave,	MPOL_INTERLEAVE,	ALL_NODES, MPOL_INTERLEAVE);
++POLICY(weighted_interleave, MPOL_WEIGHTED_INTERLEAVE, ALL_NODES,
++			MPOL_WEIGHTED_INTERLEAVE);
++
++FIXTURE_SETUP(mempolicy)
++{
++	unsigned long allowed[MASK_LONGS] = {};
++	int mode, last, i, n;
++	long ret;
++
++	ret = sys_get_mempolicy(&mode, allowed, MAXNODE, NULL,
++				MPOL_F_MEMS_ALLOWED);
++	if (ret == -ENOSYS)
++		SKIP(return, "NUMA memory policies are not supported");
++	ASSERT_EQ(ret, 0);
++	for (n = 0; n < MAX_NODES; n++)
++		if (test_node(allowed, n))
++			self->nodes[self->nr_nodes++] = n;
++	ASSERT_GT(self->nr_nodes, 0);
++	last = self->nr_nodes - 1;
++
++	/* A relative nodemask numbers the nodes the task may allocate from. */
++	if (variant->nodes == LAST_NODE)
++		set_node(self->mask, variant->mode & MPOL_F_RELATIVE_NODES ?
++			 last : self->nodes[last]);
++	else if (variant->nodes == ALL_NODES)
++		for (i = 0; i < self->nr_nodes; i++)
++			set_node(self->mask, self->nodes[i]);
++
++	self->nr_pages = ROUNDS * self->nr_nodes;
++	for (i = 0; i < self->nr_nodes; i++) {
++		if (variant->nodes == NO_NODES)
++			self->expected[i] = -1;
++		else if (variant->nodes == LAST_NODE)
++			self->expected[i] = i == last ? self->nr_pages : 0;
++		else if (variant->mode == MPOL_WEIGHTED_INTERLEAVE)
++			self->expected[i] = ROUNDS * il_weight(self->nodes[i]);
++		else
++			self->expected[i] = ROUNDS;
++	}
++	if (variant->nodes == ALL_NODES)
++		for (self->nr_pages = 0, i = 0; i < self->nr_nodes; i++)
++			self->nr_pages += self->expected[i];
++
++	self->page_size = getpagesize();
++}
++
++FIXTURE_TEARDOWN(mempolicy)
++{
 +}
 +
 +/*
-+ * A zstd frame records the uncompressed size in its frame header. Kernels
-+ * before commit 9bb15b6bedd5 appended it as a le32 after the frame rather
-+ * than inside it, so zboot_parse() reports the frame size only; accept that
-+ * form too when loading an older image.
++ * Check that get_mempolicy() reports mode and mask for the policy of addr,
++ * or for the policy of the task if addr is NULL.
 + */
-+static int zboot_zstd_isize(const u8 *payload, unsigned long payload_len,
-+			    const u8 *buf_end, u32 *isize)
++static bool policy_ok(void *addr, int mode, const unsigned long *mask)
 +{
-+	zstd_frame_header hdr;
-+	size_t rc;
++	unsigned long got[MASK_LONGS];
++	int got_mode;
++	long ret;
 +
-+	rc = zstd_get_frame_header(&hdr, payload, payload_len);
-+	if (rc == 0 && hdr.frameContentSize != 0 &&
-+	    hdr.frameContentSize != ZSTD_CONTENTSIZE_UNKNOWN) {
-+		if (hdr.frameContentSize > ZBOOT_MAX_IMAGE_SIZE)
-+			return -EINVAL;
-+		*isize = hdr.frameContentSize;
-+		return 0;
++	ret = sys_get_mempolicy(&got_mode, got, MAXNODE, addr,
++				addr ? MPOL_F_ADDR : 0);
++	if (ret) {
++		ksft_print_msg("get_mempolicy() failed: %s\n", strerror(-ret));
++		return false;
 +	}
-+
-+	if (buf_end - payload < payload_len + sizeof(*isize))
-+		return -EINVAL;
-+
-+	*isize = get_unaligned_le32(payload + payload_len);
-+	return 0;
++	if (got_mode != mode) {
++		ksft_print_msg("Mode is %#x instead of %#x\n", got_mode, mode);
++		return false;
++	}
++	if (memcmp(got, mask, sizeof(got))) {
++		ksft_print_msg("Nodemask is %#lx... instead of %#lx...\n",
++			       got[0], mask[0]);
++		return false;
++	}
++	return true;
 +}
 +
- static void *zboot_load(struct kimage *image,
- 			char *kernel, unsigned long kernel_len,
- 			char *initrd, unsigned long initrd_len,
-@@ -177,17 +247,28 @@ static void *zboot_load(struct kimage *image,
- 	struct arm64_image_header *h;
- 	const u8 *payload;
- 	unsigned long payload_len;
-+	enum zboot_comp comp;
- 	void *image_buf, *ret;
- 	u64 memsz;
- 	u32 isize;
- 	int rc;
- 
--	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len);
-+	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len, &comp);
- 	if (rc)
- 		return ERR_PTR(rc);
- 
--	/* The gzip trailer's last 4 bytes hold the uncompressed size. */
--	isize = get_unaligned_le32(payload + payload_len - 4);
-+	if (comp == ZBOOT_COMP_GZIP) {
-+		/* The gzip trailer's last 4 bytes hold the uncompressed size. */
-+		isize = get_unaligned_le32(payload + payload_len - 4);
-+	} else {
-+		rc = zboot_zstd_isize(payload, payload_len,
-+				      kernel + kernel_len, &isize);
-+		if (rc) {
-+			pr_err("zstd payload has no recorded size\n");
-+			return ERR_PTR(rc);
-+		}
-+	}
++/*
++ * Fault in the pages at mem, and check that they are on the nodes that the
++ * policy picks.
++ */
++static bool pages_ok(FIXTURE_DATA(mempolicy) *self, char *mem)
++{
++	int count[MAX_NODES] = {};
++	bool ok = true;
++	int node, i, p;
++	long ret;
 +
- 	if (isize < sizeof(struct arm64_image_header) ||
- 	    isize > ZBOOT_MAX_IMAGE_SIZE) {
- 		pr_err("Implausible decompressed size %u\n", isize);
-@@ -198,7 +279,10 @@ static void *zboot_load(struct kimage *image,
- 	if (!image_buf)
- 		return ERR_PTR(-ENOMEM);
++	memset(mem, 1, self->nr_pages * self->page_size);
++	for (p = 0; p < self->nr_pages; p++) {
++		ret = sys_get_mempolicy(&node, NULL, 0, mem + p * self->page_size,
++					MPOL_F_NODE | MPOL_F_ADDR);
++		if (ret) {
++			ksft_print_msg("get_mempolicy() failed: %s\n",
++				       strerror(-ret));
++			return false;
++		}
++		for (i = 0; i < self->nr_nodes && self->nodes[i] != node; i++)
++			;
++		if (i == self->nr_nodes) {
++			ksft_print_msg("Page %d is on node %d\n", p, node);
++			return false;
++		}
++		count[i]++;
++	}
++	for (i = 0; i < self->nr_nodes; i++) {
++		if (self->expected[i] < 0 || count[i] == self->expected[i])
++			continue;
++		ksft_print_msg("Node %d has %d pages instead of %d\n",
++			       self->nodes[i], count[i], self->expected[i]);
++		ok = false;
++	}
++	return ok;
++}
++
++static char *map_pages(FIXTURE_DATA(mempolicy) *self)
++{
++	size_t len = self->nr_pages * self->page_size;
++	char *mem;
++
++	mem = mmap(NULL, len, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	/* Interleaving goes by folio, so keep to small ones. */
++	if (mem != MAP_FAILED)
++		madvise(mem, len, MADV_NOHUGEPAGE);
++	return mem;
++}
++
++TEST_F(mempolicy, task_policy)
++{
++	char *mem;
++
++	ASSERT_EQ(sys_set_mempolicy(variant->mode, self->mask, MAXNODE), 0);
++	EXPECT_TRUE(policy_ok(NULL, variant->shown, self->mask));
++
++	mem = map_pages(self);
++	ASSERT_NE(mem, MAP_FAILED);
++	EXPECT_TRUE(pages_ok(self, mem));
++}
++
++TEST_F(mempolicy, vma_policy)
++{
++	char *mem;
++
++	mem = map_pages(self);
++	ASSERT_NE(mem, MAP_FAILED);
++	ASSERT_EQ(sys_mbind(mem, self->nr_pages * self->page_size,
++			    variant->mode, self->mask, MAXNODE, 0), 0);
++	EXPECT_TRUE(policy_ok(mem, variant->shown, self->mask));
++	EXPECT_TRUE(pages_ok(self, mem));
++}
++
++TEST_F(mempolicy, fork)
++{
++	int status;
++	char *mem;
++	pid_t pid;
++
++	mem = map_pages(self);
++	ASSERT_NE(mem, MAP_FAILED);
++	ASSERT_EQ(sys_set_mempolicy(variant->mode, self->mask, MAXNODE), 0);
++	ASSERT_EQ(sys_mbind(mem, self->nr_pages * self->page_size,
++			    variant->mode, self->mask, MAXNODE, 0), 0);
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid)
++		_exit(!(policy_ok(NULL, variant->shown, self->mask) &&
++			policy_ok(mem, variant->shown, self->mask) &&
++			pages_ok(self, mem)));
++
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	EXPECT_EQ(WEXITSTATUS(status), 0);
++}
++
++TEST(invalid_arguments)
++{
++	unsigned long mask[MASK_LONGS] = {};
++	size_t page_size = getpagesize();
++	char *mem, *hole;
++	int mode;
++
++	if (sys_set_mempolicy(MPOL_DEFAULT, NULL, 0) == -ENOSYS)
++		SKIP(return, "NUMA memory policies are not supported");
++
++	mem = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(mem, MAP_FAILED);
++	hole = mem + page_size;
++	ASSERT_EQ(munmap(hole, page_size), 0);
++
++	/* Unknown modes, and mode flags that exclude each other. */
++	EXPECT_EQ(sys_set_mempolicy(MPOL_MAX, NULL, 0), -EINVAL);
++	EXPECT_EQ(sys_set_mempolicy(MPOL_BIND | MPOL_F_STATIC_NODES |
++				    MPOL_F_RELATIVE_NODES, NULL, 0), -EINVAL);
++
++	/* MPOL_BIND needs nodes, and MPOL_LOCAL takes none. */
++	EXPECT_EQ(sys_set_mempolicy(MPOL_BIND, mask, MAXNODE), -EINVAL);
++	set_node(mask, 0);
++	EXPECT_EQ(sys_set_mempolicy(MPOL_LOCAL, mask, MAXNODE), -EINVAL);
++
++	/* mbind() needs a page aligned range that is mapped. */
++	EXPECT_EQ(sys_mbind(mem + 1, page_size, MPOL_LOCAL, NULL, 0, 0),
++		  -EINVAL);
++	EXPECT_EQ(sys_mbind(hole, page_size, MPOL_LOCAL, NULL, 0, 0), -EFAULT);
++
++	/* An address needs MPOL_F_ADDR, and must be mapped. */
++	EXPECT_EQ(sys_get_mempolicy(&mode, NULL, 0, mem, 0), -EINVAL);
++	EXPECT_EQ(sys_get_mempolicy(&mode, NULL, 0, hole, MPOL_F_ADDR),
++		  -EFAULT);
++
++	munmap(mem, page_size);
++}
++
++TEST_HARNESS_MAIN
+diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+index 973cb715b3266..d10fab766b916 100755
+--- a/tools/testing/selftests/mm/run_vmtests.sh
++++ b/tools/testing/selftests/mm/run_vmtests.sh
+@@ -79,6 +79,8 @@ separated by spaces:
+ 	test transparent huge pages
+ - hugetlb
+ 	test hugetlbfs huge pages
++- mempolicy
++	test NUMA memory policies
+ - migration
+ 	invoke move_pages(2) to exercise the migration entry code
+ 	paths in the kernel
+@@ -452,6 +454,8 @@ CATEGORY="thp" run_test ./transhuge-stress -d 20
  
--	rc = zboot_gunzip(payload, payload_len, image_buf, isize);
-+	if (comp == ZBOOT_COMP_GZIP)
-+		rc = zboot_gunzip(payload, payload_len, image_buf, isize);
-+	else
-+		rc = zboot_unzstd(payload, payload_len, image_buf, isize);
- 	if (rc) {
- 		pr_err("Failed to decompress payload: %d\n", rc);
- 		goto err_free_buf;
-diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
-index efb137be38f0..27fa9920bfe5 100644
---- a/kernel/Kconfig.kexec
-+++ b/kernel/Kconfig.kexec
-@@ -130,14 +130,15 @@ config KEXEC_ZBOOT
- 	depends on KEXEC_FILE
- 	select CRC32
- 	select ZLIB_INFLATE
-+	select ZSTD_DECOMPRESS
- 	help
- 	  Let kexec_file_load() accept an EFI zboot image (vmlinuz.efi): the
--	  PE/COFF wrapper around a gzip-compressed Image that distributions sign
--	  for Secure Boot. When kernel image signature verification is enabled,
--	  the signature is verified over the whole file, and the payload is
--	  decompressed in the kernel, so the signed kernel image a distribution
--	  ships can be kexec'ed, and used for kdump, without user space first
--	  unwrapping an unsigned Image.
-+	  PE/COFF wrapper around a gzip- or zstd-compressed Image that
-+	  distributions sign for Secure Boot. When kernel image signature
-+	  verification is enabled, the signature is verified over the whole
-+	  file, and the payload is decompressed in the kernel, so the signed
-+	  kernel image a distribution ships can be kexec'ed, and used for
-+	  kdump, without user space first unwrapping an unsigned Image.
+ CATEGORY="thp" run_test ./folio_split_race_test
  
- config ARCH_SUPPORTS_KEXEC_JUMP
- 	bool
-
++CATEGORY="mempolicy" run_test ./mempolicy
++
+ CATEGORY="migration" run_test ./migration
+ 
+ CATEGORY="mkdirty" run_test ./mkdirty
 -- 
-Git-155)
+2.53.1-Meta
 
