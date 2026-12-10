@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901500;
-	b=yM4/VC4xGuLQhJCpax9BzMrMXMOcM4tiHxXTGplzY9Fi44Trk4dFvqFIcnJ9pe1VMoiQ
-	 4zjTqoq/BOC4B2YTpN21u242Lhq+eHB/GngIUC/60EzWDHfZg8bgVA+AylO9cQCEC07CK
-	 41Usx5aiXB3FwB32Pycw8d6jrowtSFjPEaSqR0pvH4C5PIeDrMMBaXXeHcpN2GCj3AdV1
-	 ljRCz42HNxx0t0GxT+arIDQoX/fHSPNqcD7heOkwiuvoU0mKzhoxHnB6z+k+MwAbNLc2I
-	 9tM+mDBoc+noKG6TkB1gt4c9hM9U1scl9cMz2i2J3Ht/IEaAnU0djdwbgC5C/t8CjGA==
+	t=1796901513;
+	b=bAHZZO2xsbzjvT8xyErSAEjvp61RiO6RFW7ARa4NpDehmWOy0FONLqwqvv0Sc6g/Fdr6
+	 Mnsy9yE9fYPep48OiePfVF7D+pHEWq+nbyLTVQArhRQJMvx2ExYQoqk4Hv0H5njjhxlco
+	 V1I90kZKVMx9UNFqwzavQDrugbUJJSNnQNiMeFYuSfxx3w+9nZOqG6icfuJicW5uHDQ4g
+	 HU6y1h5zweglWefKshkS9QOzL1zC2TWNcLAQvHAJjV7T6zNSe++7fW40/KW6fiRcTIK7S
+	 kMXHDPsCYtihRSLNMGacxsrd/B1mfzp/wir64ZkROLJhSqD6vlx/VnG+T/ebn+hilgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901500;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wVeSbk0gYyUu15cVU13oO09nzPb9Y130EepXkvrPz9E=;
-	b=19HfjhXLRBKM97s62w0kr7Bh3ALAyquIP0tr99ye+o3fDCfJuWtMN99AYiHZ3Y6+1x1Z
-	 lFjtfB84kF2wl/UuHMI6xnINS7dJo/ESXUY7ycOLwZHkM+wZ/JS28PbJJYlu1UUpp7AAr
-	 Sw7/BUklfzsVWmbw0Y0w2BpPA9Y9IUfz4E7NxqjU6H2H0UsCDRfQYKqfKcPQfpBsAhDkm
-	 969/GPREJh3WverjWKKnQ9BKarneKMkxxbiaS6WtkpFTxOmgmiZfo1ghDG6K75awILcMp
-	 k45ba1yRzO1l4ZOQGkjduZmOvWj3t7+ObRNMktahpqEzMyr/ZU1Ru+E+/9dkumP6eIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901513;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=IFnC78lkg4gXKHSUgIFjcUZh7jHxuUIYbxinV4gzrUY=;
+	b=SlxMs52cK/ZrZ0rqDhKD3ZfPSr+nBh8WsCbdxL9jH7zkkkyFGJ0sCCoRJlfmaDZ5qbNX
+	 q6mLkez3Zp0J4NBijCiW6vG+jpxFI3qvISHy+VaCL9WBjxxYftlVJCPWcW+OElRGDlVfr
+	 uTbDdS9QHQz1GuXf4AAyY5J3nwRT0yKvusk2bld+R3DBBM3PQEDJA7V/OvlnwuqzYAK1U
+	 TYL29rZ3iqbZ+d59iHFui29jIr9pUq21q0MANldvNEohpZs2Zffs2YwmSahKzYY8MNsA2
+	 jiwP1hNdlcBVESLIEOVZfuXDWosxrVPh/yotT4njzEeNnJLAOI4qHEYY57mWBMaoImQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FFQ744Gi;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT51yIf8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1486606A31A;
-	Thu, 10 Dec 2026 11:18:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1486606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59050606A336;
+	Thu, 10 Dec 2026 11:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FFQ744Gi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796901499; x=1828437499;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bv1dF6soJbOT7vzrYT8vVntHtSFIXfa6NhpJ91aKCRw=;
-  b=FFQ744GiXSlBWR1Z0UAL4Hs8mPfIc2CXHpTmBcFKeOIhAWWS9mJJkXTw
-   XA8LIBepQEJ3uMcse+m5BDzjdnOUhczSTJg66/Pmf/e6H+7KBh3vd/wqg
-   9b/F7T5p8fA28ImkZ16nuTxiJ4cX5G0xwPv+yyCKpv1EloW60blbGmF5W
-   8C4P5Mqhm/3JxAtisSG7dtM0lI8SStiX3V74ukN2VmTpxJXbwKCAWOzR4
-   UNTMq4LSIYYDUhiZUb73hMA24oetBlOTT3bvsb05q6hoO277yuyLfnvSj
-   zvfmyeWwurDZzhVP23t2NbbEUjMOlkJ75uk21sWkElwzZXR2o0BjqFrll
-   w==;
-X-CSE-ConnectionGUID: hwhVZBXTQKCGvDGy2FHJjA==
-X-CSE-MsgGUID: +aFG7BPCTt28MtKQQ+JZvg==
-X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
-   d="scan'208";a="234740111"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:18:18 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 04:18:18 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 04:18:15 -0700
-Date: Thu, 10 Dec 2026 12:18:14 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, <g@DEN-DL-M70577>
-CC: <netdev@vger.kernel.org>, <s-vadapalli@ti.com>, <rogerq@kernel.org>,
-	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <r-gunasekaran@ti.com>,
-	<linux-omap@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] net: ethernet: ti: davinci_mdio: Fix potential MDIO
- bus leak on probe failure
-Message-ID: <20261210111814.zu7ev5jledxyokx7@DEN-DL-M70577>
-References: <20261208105718.2841615-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT51yIf8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04E91F00936;
+	Thu, 10 Dec 2026 11:18:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901513;
+	bh=IFnC78lkg4gXKHSUgIFjcUZh7jHxuUIYbxinV4gzrUY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OT51yIf8852eTiY9M2CTOW1wUPDAR12LGJy8zJBKGhrW7OVY0T/Xtgr3IWjIfbqiD
+	 +G4+uSAHFu03cqGRkFj0CLgjx7D0Wbwu5+UuaqliPyFMLTZ8IfsWd7Tex8li4Zmqcf
+	 tH5PIHvOKAHGrebz5b5yaMVFuE7Wvq/O8Q8G95Y7e9quZ+jupY3r+VG5gTduZiwetF
+	 +1JxKdV1n07QcPrM5ELGdhpnCiWNsVZaT4y+ukFrYcv5tBS4ntcdi6HFlVZA6R1X20
+	 5fFStt1gH4VGxURdkFUtsqmMY5b0hYBwKvGKghNYIVyuacPdEW7073BeMlwE0evthp
+	 Dap8tcheqvOIA==
+Date: Thu, 10 Dec 2026 12:18:29 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, 
+	Shashank Gupta <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] i2c: octeon: Fix infinite loop in clock divisor
+ calculation
+Message-ID: <axqKUZAGfjOoCjZX@zenone.zhora.eu>
+References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
+ <20261113134128.58826-2-paul.cercueil@bootlin.com>
+ <5879612808355316fb7ac7a0a7749f6ea96484cd.camel@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,80 +62,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=iso-8859-15
 Content-Disposition: inline
-In-Reply-To: <20261208105718.2841615-1-liguangshuo@mail.sdu.edu.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <5879612808355316fb7ac7a0a7749f6ea96484cd.camel@bootlin.com>
 
-> In manual mode, alloc_mdio_bitbang() allocates the bus and takes a
-> module reference. If of_mdiobus_register() fails, the error path
-> disables runtime PM and returns without freeing the bus. Earlier
-> probe failures after allocation can also leak it.
-> 
-> Manage the bitbang bus with a cleanup action so probe failure and
-> normal removal both release it.
-> 
-> This issue was found by our static analysis tool under development.
-> Table VII of the APISpecGen paper previously reported the same leak.
-> 
-> I checked the error path in the source and built davinci_mdio.o on arm64
-> with W=1 under allyesconfig and allmodconfig. I did not trigger the
-> failure on hardware or run networking selftests.
-> 
-> Fixes: d04807b80691 ("net: ethernet: ti: davinci_mdio: Add workaround for errata i2329")
-> Link: https://www.ndss-symposium.org/wp-content/uploads/2025-2001-paper.pdf#page=16
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/net/ethernet/ti/davinci_mdio.c | 18 ++++++++++++------
->  1 file changed, 12 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/ti/davinci_mdio.c b/drivers/net/ethernet/ti/davinci_mdio.c
-> index c413887657e9..9215a7d09f98 100644
-> --- a/drivers/net/ethernet/ti/davinci_mdio.c
-> +++ b/drivers/net/ethernet/ti/davinci_mdio.c
-> @@ -534,6 +534,11 @@ static const struct mdiobb_ops davinci_mdiobb_ops = {
->  	.get_mdio_data = davinci_get_mdio_data,
->  };
->  
-> +static void davinci_mdio_free_bitbang(void *bus)
-> +{
-> +	free_mdio_bitbang(bus);
-> +}
-> +
->  static int davinci_mdio_probe(struct platform_device *pdev)
->  {
->  	struct mdio_platform_data *pdata = dev_get_platdata(&pdev->dev);
-> @@ -573,6 +578,12 @@ static int davinci_mdio_probe(struct platform_device *pdev)
->  		return -ENOMEM;
->  	}
->  
-> +	if (data->manual_mode) {
-> +		ret = devm_add_action_or_reset(dev, davinci_mdio_free_bitbang, data->bus);
+Hi Paul,
 
-Looks like this file sticks to <80 chars - maybe this change should too.
-
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
->  		const struct davinci_mdio_of_param *of_mdio_data;
->  
-> @@ -662,12 +673,7 @@ static void davinci_mdio_remove(struct platform_device *pdev)
->  {
->  	struct davinci_mdio_data *data = platform_get_drvdata(pdev);
->  
-> -	if (data->bus) {
-> -		mdiobus_unregister(data->bus);
-> -
-> -		if (data->manual_mode)
-> -			free_mdio_bitbang(data->bus);
-> -	}
-> +	mdiobus_unregister(data->bus);
->  
->  	pm_runtime_dont_use_autosuspend(&pdev->dev);
->  	pm_runtime_disable(&pdev->dev);
+On Mon, Nov 23, 2026 at 01:58:14PM +0100, Paul Cercueil wrote:
+> Hi Robert, Andi,
 > 
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
+> Le vendredi 13 novembre 2026 à 14:41 +0100, Paul Cercueil a écrit :
+> > From: Tanmay Jagdale <tanmay@marvell.com>
+> > 
+> > When mdiv_min is unsigned, the signed mdiv_idx variable is cast to
+> > unsigned as well in the inner loop condition comparison, leading to an
+> > infinite loop.
+> > 
+> > Fixes: 03240f826b02 ("i2c: thunderx: Support for High speed mode")
+> 
+> I get only one complaint from Sashiko on this patchset, which is that the Fixes:
+> tag should actually point to 114c69f4be3f ("i2c: thunderx: Clock
+> divisor logic changes").
+> 
+> Do you want a v3 with that addressed?
 
+No, no worries! Normally I check the Fixes tag myself before
+applying and I fix it before merging.
 
-
+Thanks,
+Andi
