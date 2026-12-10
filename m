@@ -1,98 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939052;
-	b=lNhr27SfuNecacXlUffNkyo+dwvPkB3XSZ24D0nNI/os71jkwcQ5RpLOckn0tKP9oaWb
-	 ZFhDtWZhFtDPEij+ghhv+ficgole6KdP/c0tK4zfcPS0WtGbCUcvzWroZt0pFAwl0DC6/
-	 +2yK9GjgPiMhYiscCI1bKNMGckeX5JXlaLhDU/jzt9CtX15VUQKLQFs42qHJdsKE7PfUr
-	 xGLyva9mlTG1VaXLj1zvhVXr6Atre8+SYVCBPFhOXLPZ+R4Up2jOgAErAijWO2pcujN03
-	 IMMS4ia3gaCZ3VugKHrgeB0+GAsx+vaxZQA9gHsPRrUsBIipOzVFTAlBxnEKYlowk5w==
+	t=1796939142;
+	b=RfX5mcGUPY8Hjq4DRVy5bSv/QrryUYhDKgrQFpr2rpSTSPz5z8myjfwR7tLMOMuTNAio
+	 +K+qhoRSLVkwkne1Cjn/dowLy6KVNsH8yHvpt0NQAgRi+SWsJ/ZPbT5Jzn2unh63EwG1b
+	 Gv+RdrmnFzyuy6xFqjLdyeYrKySVXfvOZKL+eIaMPMOIarY3dBnab5eAn9kW86VK38U32
+	 pUJ+0kfwUn09XDn8wC09mkvxhfC7hmvbwT04XaDvaqrxvTLj+rUYQVYXbX//ofuYdMQkC
+	 lKAOXFyH8a7139zH348uHg2l+0mw6eGQ6jJHQM29N+D+yZxYtihqfNwHzZpSgKaFcXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:X-Rvlab-Draft:Date:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=JUG3y74kjIdWWPQlaymhHkwpADI0eC292VFSmD8vFrU=;
-	b=QpqtWebIEBcuyeDyPrkG2Zki/yLGzYXV5pIswpdHZaL1ZQmWy72Z8PdjrvYeeqptQ26y
-	 ElXcWDXhRy0a1hJm8Yn6O7KGa5q5Sy8jTIFz7ndV8MzWgaGK9/lt9eJZI7X5oNT+T+0zz
-	 RiKeMr7bDKSCU/9bepeWk49WddvtkHUVcb0YzkHnBBiJ5QccX4E03z03oDxc83Kqc2sgW
-	 xPPSr0rv1PLHR1x0YMeYjM1NAbX+14GjaGLSMosl5baHkFoAr6hGr9rVksLpvqziUSUsI
-	 wCtPebK43aa6QS3ead6NRUrqzmU1FHvLmm+n2c3RF54tr6nWO0zHsEztlNddXrSNBiw==
+	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=NcUbtkfOLYjlfwqZ0JWAdHjUkrHTGwa9ZrGM3p8GZME=;
+	b=soPt2YcGrsj2ueKH3wACFRdBBL33f75hoSKcV01fqT/bQX5vzsCUXGDwdIHBqYq9YUAo
+	 kO8pc6k5BU1zFYjMrIaYjEIw3YQ3+he91TAyXIvJiAOh8pSBc7T/TaSHktbMZ69x4cjR5
+	 1W29VmE5QrtsWG+AQSFfp57q8ccAHcFQCKXAkhbrucWj/BE96LMYNohcsSNhHiMUR53VK
+	 rnhmwwNn1bTeJZo9RcEus/6fRk7NOpbIqZZa9ju9w5R7gXQ+FbeQ4/PSerlgS4OwGZjWl
+	 KdEZOizcYOH49tVStLQTr4x+U2AgnzTDs4haeWhk90n2fQYHZRa+ITiQAm0pIdRWoZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=X3EgsAff;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DXAnhiYt;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B690D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B690D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0753F606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0753F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=X3EgsAff
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b6b22be970so54953b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:44:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DXAnhiYt
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso111631a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:45:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796939051; x=1797543851; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JUG3y74kjIdWWPQlaymhHkwpADI0eC292VFSmD8vFrU=;
-        b=X3EgsAffWU5Ig4OibAJoB3eyWSlhi19rhA53h2Egu+UWxSbLFrfOSLzXpRTqlnyYTg
-         HQkRSIwPmMlOG5oJgJ6mlTdsXAlArkCNaSg6w7ikGhi0e80WaV53hnTcZjzsHEH6Y5L9
-         t9paBuiVwnOcyp3cFHPyAh6vlSe4Od1OpzJlxfBP1GIXoE7Rhgew8EXlAoN4dWYbRVg8
-         vC1GF07GWl0HTJbcCsf/nzBAxzaTyhCJuyIDBv/1/ywi3CqZrKg9hlyWbnJyYffIvMdn
-         TChaRdABtDOuS9zuVYKkS+u/QDxzMM3HSbbCeu0yTEZpAlotDgecAFps4/lfkePD/dFP
-         X6LA==
+        d=baylibre.com; s=google; t=1796939141; x=1797543941; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NcUbtkfOLYjlfwqZ0JWAdHjUkrHTGwa9ZrGM3p8GZME=;
+        b=DXAnhiYt1uTv/0X35Z6dBdnVKu7YphvseiRueqIWZqbhoFOg64Q8OxvDuaupaJnaUc
+         XxAyyRXa9/wjwImzOwgBpMBd6S6PiJpKPJfOy/fAneNfvC6C7EaquqdHZB+jlbVkJ/Ug
+         m60sE5aIKwX9DQNt6exmbJZP/IsOsxq+fC1sW7sNy7XnVgkT6x5NvxM8g7G9xWzvqKIy
+         rw150HJuSw7nOnbe8q4uzTz76Q/PETiXOFs7cy3+M/WpG774HEnob8J0a7s4QQ83Zo+q
+         S0JY6MSvOHMkemLx1GJ/B58Qbg+f1EAGJHDv5APwm9F6ul+oKTd4Esbk/yFSfVb6WDty
+         cegg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796939051; x=1797543851;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JUG3y74kjIdWWPQlaymhHkwpADI0eC292VFSmD8vFrU=;
-        b=WgCwrRUKKOKRQNABOEuy/I403nmKPeMcdzX8WqIQdOWxhN/8BAvTi20Kblw3wqdvXU
-         FKO4u5RGKMQ1rKQJKa0AYF5vZa6iTIJga8WvU5X+KiYRH2OopQrD+sPYtqE7fbnfBRpC
-         t9chLHoV2fDBJJggssCviWwo4vacYCu8PWcvaUI5E6BbBp0dStu+NyqpoTGcOXJjoJ3l
-         ISbxv7RQiHXgI48PHQZQy2b09FX9Hqgc5yJ1LtKt48dlxkFyVEDRIp5fMjASsUqy6Glw
-         WgC9oqNR68di5JZtpA0DpMm+DKWcVGugg8/dX/cHjP6CTnVMHmseFpOWCBUUXTk/Yvb5
-         S8iw==
-X-Forwarded-Encrypted: i=1; AL+hErGX29mxVbhmm5sVhCDdvmmscZ39ryDjJZibKRFtmQ9cqsI3CuLrc6NL78cNQ7P5Qb1HrZ8acUbBNaJwUYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPyOMgBoXbW2GvCj8IFsA02DXMbxSDmZlJyAZYU5mLkjhyG3VY
-	Keyd8Dp0IIDQ0nN6YjhE+qOXJqu+py3ERkaugB6768hlh3AxX3XYS+NHPNUa5MG/dY0=
-X-Gm-Gg: AZFdTZdcFJXZvFiWCGcmn9pHqvszViEpiBfISk2sWP8ZWaDIqTIodOq7R/a1pyGFPsf
-	tKWvhstJEbhVh+rQxh0OLD13RMnp0NxRlLm3cbfTyAllFs4ljJc/YnWBMzit8C2sD6daFeoPi0k
-	Sp2YeFaJ4slQtuLy7h5KvUx8xKj588Bv3O8hKTW/lLLN/qYvzWM8MSpmGVxgjkwsVXAEn6kzGYC
-	Jtl0Ge+LLa6FPwq7JDZ+fqjauerqYRdHtXDtt6RpzWSMslWjm8xBwQe9mbwnVnvUb7zLqV3Ih0S
-	RcfWvUYU1COlsl8VB6m+hJO+JWRcUcFMDuvyjED+gF6nt8zagJzNgiVpu9nUopQ3IwXmdMLEtk9
-	qjOyms3QJIec7wNfHisyHV8b5hFGDCFg0Qxat0ot5eSZLqzQF+j9pYvuqgiNM7i/aXpV7PNAnd7
-	Aq3FVNFqkd/cloukmHcG5tG0N+FuJubEQPJ+78nE/FnYAEEEeWOwmPUOHV9lnrWnukyRSONF2Bt
-	M1/vGk1jWnFSuSYdGmeWgcEWa83NGwfWb1hRTbFN2rpRtxfGO97t7amvmR+FWC9IQS3xR1CyKEs
-	BEWJeHDAnoQOoA0Mea/3oT9F6Q==
-X-Received: by 2002:a05:6a00:23c7:b0:8a0:7c97:52a1 with SMTP id d2e1a72fcca58-8e7c5b3b496mr749244b3a.48.1796939050906;
-        Thu, 10 Dec 2026 13:44:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796939141; x=1797543941;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NcUbtkfOLYjlfwqZ0JWAdHjUkrHTGwa9ZrGM3p8GZME=;
+        b=B436X6P6aAwOU/FNHlp2Rs1ou/8QPm/Q8zzh/5NsX7U4ejY18lcFF6CwjcfNHikcEm
+         tso55aNh0f/mCPJfwTWBR6DFUHO2kH5i8qe+2S7BBwTHQdg6rC+RI/g9ywhQQuZqmCCu
+         sWAVXL7THVG6111BkF1nAOwm/2H9+26GifanpNA5tc9vM7EEupI+YEePPjD4o4eCYxl1
+         8GkM6J6rt0ICw1vSt8hy3qAY/3mRmB4P5cVgEsfJHvEUtJUi9eJuKuKepWrRSA7O13ya
+         +vL47mBQWPRXv4+pH9lhBG+pQvtUHSZZd7L3EDNpSXHeRZAR+1Q04sUyMpXmLAtQj6+p
+         Dq9g==
+X-Forwarded-Encrypted: i=1; AL+hErHzIJJPwClUnLfC64XQ6zermtOPiN4at0bmWZwIRWulLjo7oJSZyFx1hVVzFRmf38QXpqalLXyAOXXT1FE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7nsN2RWE9/Bo7npj2/cYDeAlo/K19z1LyWwH+7Ec77fC8n1ui
+	m06hmcGz81mthTdo35IAwn/AAUUJ2dFbSUpUeIghztgJGv66GF4a8ONic+vs/KvMZME=
+X-Gm-Gg: AZFdTZcNMt3nGWAWZ9ddM/42bZdFEmeTd8Lv3jvjviBOuNkKicDVSIU0mHM/A8VNH2+
+	E2FXC7LycevmCDrOk0eJ+LmYRDNatLET4BtvMVZQ5IVz3ocGC7F7s63+jYKxgA+HQ1Bw2VR+EzK
+	anq6sWC1O7xYOh9BtneJV7Qne+effi/yt1GaZkK9T/TZHYZCj8vMJUY+wcbZoe+OLb1TUhiv3r2
+	2Hdy2ohjEWxB81tCQb6afv7eHixnRbIaYrmonBLe9qc4A0DSdgUZu7IzD/BLaK2OGs500YMdHeo
+	mwco4v0Zubj8/iZhoHHzk3KhDVSr4Yj6SeuOodhkgKsjMy47f6NTVCYeSs2Ecdr5x8xCmt2Crl0
+	M/mjT0fNvFpo7cdca6mdR7F1Ml7kh1SB/g9R+7fbcjciD5xfSwhH/bFGhfJdJ9pfY8YdlsL6mAF
+	XtEY++tGgrWaeHtluGeBUxHw0rUVdHN0deZlkIbt7cgiH5zb+sqRAG5Epp/ru7bG2GfqE/VGM4B
+	TRSU3BWSJyCgl+//W4Lv9awyUPeg46O0UvQRfnqv6JfkVOnVKXrBU3VuqvlaNjWQR3mqvnc4MxM
+	Jsp1Rh2qlvraYKhqcou+vqWg9w==
+X-Received: by 2002:a17:90b:1646:b0:3b0:96b4:ceb7 with SMTP id 98e67ed59e1d1-3b8ba1c6699mr374632a91.8.1796939141353;
+        Thu, 10 Dec 2026 13:45:41 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8e7f24565f7sm197221b3a.35.2026.12.10.13.44.10
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b8bea306c1sm43419a91.0.2026.12.10.13.45.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:44:10 -0800 (PST)
+        Thu, 10 Dec 2026 13:45:40 -0800 (PST)
 From: Kevin Hilman <khilman@baylibre.com>
 To: Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>,
-    Li Zhengyu <lizhengyu3@huawei.com>,
-    Han Gao <gaohan@iscas.ac.cn>,
-    Nathan Chancellor <nathan@kernel.org>,
-    linux-riscv@lists.infradead.org,
-    kexec@lists.infradead.org,
-    llvm@lists.linux.dev,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH] riscv/purgatory: move the stack to .bss to keep it aligned
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Yao Zi <me@ziyao.cc>
+Cc: Han Gao <rabenda.cn@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH 0/5] riscv: kexec: fix kexec_file with CMA-backed segments
+In-Reply-To: <7hik10na8q.fsf@baylibre.com>
+References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
+	<7ho6asnbpj.fsf@baylibre.com> <7hik10na8q.fsf@baylibre.com>
 X-Rvlab-Draft: True
-Date: Thu, 10 Dec 2026 13:44:10 -0800
-Message-ID: <7hh5gkn74l.fsf@baylibre.com>
+Date: Thu, 10 Dec 2026 13:45:40 -0800
+Message-ID: <7hfqw4n723.fsf@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,57 +117,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-The purgatory stack lives in .text behind an ".align 4".  With linker
-relaxation, that is only NOP padding plus an R_RISCV_ALIGN relocation,
-which nothing resolves: purgatory.ro is linked with "ld -r", and
-arch_kexec_apply_relocations_add() ignores R_RISCV_ALIGN.  So the
-stack's alignment depends on the toolchain, and with clang 22 it ends
-up 4 mod 8.
+Kevin Hilman <khilman@baylibre.com> writes:
 
-Every 8-byte stack access is then misaligned.  On SiFive U54 cores
-each one traps to firmware for emulation, and the purgatory's sha256
-check takes ~3.5 minutes instead of seconds, so kexec appears to hang
-after "Bye...".
+[...]
 
-Move the stack to .bss, whose alignment the kexec loader honours.
+> The slowness is unrelated to this series.
+>
+> Why the clang-built sha256 is so slow on the FU540 needs further
+> investigation.
 
-Tested with kexec_file_load on HiFive Unleashed, VisionFive 2 and
-SpacemiT K1/K3, built with GCC 14 and clang 22.
+Found it: the purgatory stack is misaligned with clang, so on the U54
+every 8-byte stack access traps to OpenSBI for emulation.  Fix posted
+here:
 
-Fixes: 736e30af583f ("RISC-V: Add purgatory")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kevin Hilman <khilman@baylibre.com>
----
-Found while testing Han Gao's kexec_file series on a HiFive Unleashed:
-https://lore.kernel.org/r/20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn
-This patch is independent of that series.
-Found and fixed with the help of an AI coding assistant (Claude).
+https://lore.kernel.org/r/7hh5gkn74l.fsf@baylibre.com
 
- arch/riscv/purgatory/entry.S | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+With that applied, the clang-built purgatory on the HiFive Unleashed is
+as fast as the GCC-built one.
 
-diff --git a/arch/riscv/purgatory/entry.S b/arch/riscv/purgatory/entry.S
-index c5db2f072c34..816d31079989 100644
---- a/arch/riscv/purgatory/entry.S
-+++ b/arch/riscv/purgatory/entry.S
-@@ -28,10 +28,11 @@ SYM_CODE_START(purgatory_start)
- 	jr	a2
- SYM_CODE_END(purgatory_start)
- 
--.align 4
--	.rept	256
--	.quad	0
--	.endr
-+/* Not in .text: .align there relies on R_RISCV_ALIGN, never resolved here */
-+.bss
-+
-+.balign 16
-+	.skip	2048
- .Lstack:
- 
- .data
-
-base-commit: b06114f8e74680fa61f5f3fd403ab9f21c01e5f7
--- 
-2.47.3
-
+Kevin
