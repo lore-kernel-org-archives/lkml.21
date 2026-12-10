@@ -1,85 +1,189 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796886284;
-	b=orn2w3EHX0wzE409xNoo089wjvJfsbYL6NNp/Eiw2F/rjfuYkmRYSTGuuysfb+5dntnh
-	 5jhPqMNPwZPPITlKgNDCA/KWZYSgfDUZPqp2k37CJkFlnF/UEMiUMVm3MME1l17VgjSKq
-	 JRF/BHQvL+YCvhZ4Ba1AaFiEZFt4uYKtZYO1jXDsKsZZVRTOgKdJuW3cObZYjKZMAWpom
-	 Mk+SG3DibCT2myjf8Bt1ZsFcH8z4didKomRqBq8j4eGkfD4MrFA13/nJKUmptuhMNwNNU
-	 ACPm8MkJmRNR8nsqdzd3hD4pAXxk2c3p20eyerCcc7QmGYtvcy6If2ShusZkIriMMHw==
+	t=1796886470;
+	b=Iwny9d6TJwRLNS0EbsDrvct+OnTcGPJtPkCu+b5SlGs2V6eMHN98dJBvf9Z308OUewk3
+	 RidzEpJdVwBg/bcGx/6chSlUdu16dT6VQ0LtuldWn4WlwZ2hiftCKgRHOkKP1gEBqLGxE
+	 DQwfCNLA/vzkjLFsUx/eefgNI571pBd+x319CFLUHNulZCnCbFyRR+kqkTFXLDwNcNeZk
+	 z1YcRGn1f4WJGE9UYA2dyT8Guncl4lrQL8kr2Gl0lk6eZZvYo4nI/d2WErSBfuCrMHgJa
+	 aR0mITqWobCcHrvrkcopPkpQBYMyAAXhpxwBTsTYgU5sQl1+JUU9ZguPWr/bPjOPV3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886284;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=RTfGUf7RsSebLrXkodz8SlTw1fG6E+YejYI8neIWoT8=;
-	b=OnOX/OqjuWl7rFzzQjzcGJWBQ0mXdINOalSaA4QlefLxGS+9k7UmUGo3hGnl0y8u3R5N
-	 gsRuiWixoxkll8xmaN+SGLL7oqvZqqs+LfucYbUfU1Yt39bbltKYPqwMtkFczC9NW4TaQ
-	 RAjjBI78j4WWbemEMpRF9+c2VvfCGGrnaFrbxFtB+H8E+MYvAAkQ1E2zVAcJqI97smYJx
-	 zYuntnhUDH70RFM1IajW8gOHfBzuGcx1+TvGu22FPzOrlWOhmAimz2o1znYyILfvFCmoM
-	 O7foQwmsoEi1e7lOyYmEIswzIMvI4/mVg0I+lHACeJHIsClmg77qRnapeNtrFcRnMMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796886470;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ld-processed:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+	b=AhM0dqh358Wb7iLh8iZC+G2GFOXdunmMw9xZJ0KQZ47rLDJY2Fez0aD5oZbLBA5goIKZ
+	 wIHuQlG8CJDuv6teKfTfDf1qIecx29m1UwoXcR0e/MDoaYf07rc6TG83NgctG93esW0Ct
+	 eEoCD+TuEnZYny8vT0+DAMkVBcEgmAdWtvt/JpgWw2MqgVnszMe5GQhfyAqovi4TrUKW9
+	 aDq6eTnUJztbV2K8LCR+BOYMXpMlE640NIsrjOSStMYopMmIvE2swHCRHvw6I5wo0dlA0
+	 nnqWIYG2Zm/8780X8lwHu7rh+y6ssSvLhnsNKD8n2TjI6ZJRECWvAuS3wrRpqevx+Yg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/Aa+v6O";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F7C606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:04:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/Aa+v6O
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796886283;
-	b=OJF1nJVdE60hiVTi1lAqeDs6IOZ1IE3ox03VcT4tVpWJwoQwhTMNjxLmHumN0taSn/WK
-	 YpKaNPQNkH47EXUKDVTQ6MVg3+SCNprwkUdz1qJRDb6C9bAL+SgGc8drebGYztkevZRh+
-	 DfeeBlnAurva9+Jckv/APTZEl2FiYzGhD7JxesL1sB7Y+imeiGOG82t+7AH1nWyGgHGPI
-	 yFNYKdV2acXXGdAS4Ty0u2EdEvrcYH09RnkytSGnaOxcYz3zN0Y7Jsxj7JynQIhutmmKe
-	 qNKAcppWg2FKjJbeoKGzyyYx8WpA/VQ8Y1i0mvyCC30+NfSwgNsgahwba0i55Ddfb1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796886283;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=RTfGUf7RsSebLrXkodz8SlTw1fG6E+YejYI8neIWoT8=;
-	b=nLEYQ+Teg3a2+soe+93onw0eeMj5etqRlTEdUESzPGp1mRpurb/YSa0ITULeA1Eyzjkd
-	 M/37X9+5f93FgkitiC20iNRqwX7qph5QpNEBIK5KucxDiy/GfN4UNeT9C5RZAuiMde19U
-	 n1lQS1Ly3gVmpZG05RacAQ5mk1PSpNBv6Ri6PrF6HOFn9Q5xxcMofW42+IFaeF0EGvFSl
-	 8kSarvWD+IfbXAqhXpJwpxrR/aLgJSueO/UrC0Ka1wDPOpGNvd6IWrLBeifexGTb88Tw4
-	 ua7khjumk4d4HoInlXNzg5lyRo5fkoAzTRHyKm1yOE9f+Iz8GBlhPhklZYfAZK/49tw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YtR0xI0o;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=fxa55n56;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E42BD1F00A11;
-	Thu, 10 Dec 2026 07:04:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886283;
-	bh=RTfGUf7RsSebLrXkodz8SlTw1fG6E+YejYI8neIWoT8=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=A/Aa+v6OLLOH+vulbAtB7Zj4TqecWpR/09Csudm9k1xHJCZcQKdt9MNCDxnA+mXr1
-	 aMzpfRCuhqTMWueuugU12hG7KaBwxr2sPUOMUzELoBKkf4DyxSmsCIR0xU52Xfa5qm
-	 N8WYNjwMkZxZ9MC/ZJmEdQp72grJAlajVbZIXdwDkLeAeWqOQNfEwkziY/r7VgEHVK
-	 bzu9PZqsxN72PpFW3mzcsmoqKBYvl18Qc2rLPoyQcQo6/eiocskV6OB6++IOdID6Vk
-	 jxN+kfASGssDKbb1mC7dZgT0c18XIfabzM469AjXqBgAJlflI4MRcWH9moeQmTTTRh
-	 fzzMQxxrsjvpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 489CC51E30;
-	Thu, 10 Dec 2026 07:04:42 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>, 
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet: fix passthru reference lifecycle and locking races
-Date: Thu, 10 Dec 2026 15:04:41 +0800
-Message-ID: <20261210070441.514-1-luob87709@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227F9606A327;
+	Thu, 10 Dec 2026 07:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227F9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YtR0xI0o;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=fxa55n56
+X-UUID: 6209d370f46811f1a7aecdb2598be72c-20261210
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+	b=YtR0xI0okjVDpw2ur/R+XBTgvILZof82Nw+zYn2hucHNznsU7A9kXc8MHmN4cotUmvCyw9wjn4muv6cf06HFrfL9a/iYuoqxCGksWxRVpSJHCF+0wZs/XY1cr9FFmRvKFGAW1zA+GAeDis8gIYn1A95YrB3/VOFhA6dwjyVw1Sw=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:a635e5cd-f0f2-4a44-bbb2-0e4753b4abb7,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:ea8a5640-93f9-4c99-9ffa-572a80d130da,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
+	:-5,Content:0|15|51|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6209d370f46811f1a7aecdb2598be72c-20261210
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 439553001; Thu, 10 Dec 2026 15:07:38 +0800
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 15:07:37 +0800
+Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Thu, 10 Dec 2026 15:07:37 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FNkXg+yibAW0Rblb6H97SBRZhRi/TFb3/HPGjNo6fOAN6W4Yi61NUNuAufTDQbHIq3DMelX9wyJXQwJyK3gygsptcz673SXvR8CoYfswkuNnTHPBm0GgA2qAbGAgCgw8Da1yw50Wv30RrvFjHW3du45ffDoRNTbKDvOHYgEiIl2rM0KmU5BzjbDG3jhsK1nOESEAHmTgG9iE0otpK3EOe6Sb/7FjfPtINtvDxOQff+U38HOKYmrIqiYU6yulO26j16Ep8gEILN88Gko7N44/sO0pN7aSo5Kahw2fCtUiVXUrXPABnvUoBHx8jutaYVs4D560wYz0B9w5vLBhg8DgIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+ b=XeVJY+VdYZGasvig0GYFU1Zw+Ck8ig/lJlqccHCA5GVLCXRkuSWZvToYcMcKI2U5SbbEC+3PJPXQsYtJqOyOyfCQRtK9DayPY4E1TEHVGkqlK0IDOK5iNyRXBkDPMNzBya4KF2ApIQzur4OhgYnJ0pEe2ndDkYQMJB0AYvR6Br/OtnR9TxAs5TzZKB+wowSA1TebHeRyHKs8OJjWmDAJcG6/b/eI3N8Kom5VkXcJSE7AzCpBCEM+YpQiINWDAqC0WB2CIrY2V40scMRQqoUNqszm8aVX81xmzk9eBaASrcCUo96kj2FUtP526JtepKWwEjXNX9ZhzyloZy8l3iM0zA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=z9oiDz5Q/hXMlfnreghKM3zlWE6ITmR+EXVAP5RxwhY=;
+ b=fxa55n56JJ61Oe0JbQl20CJNfjk9DJmqg2vsJLFMezYY6L1D5G3FVabqPwRt+KsNaohuf2kTyZinyWPrBauHp4VLgEwn2yAUYyZ548eVgIWHHOFyC/Js/w0liRNF13ixOQLRnweDJbvqNOErx5BaytbQmSrp01NmeMUS8HK6TxM=
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
+ by SE3PR03MB9356.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 07:07:24 +0000
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 07:07:24 +0000
+From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
+To: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
+CC: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, "westeri@kernel.org"
+	<westeri@kernel.org>, "gregkh@linuxfoundation.org"
+	<gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, "YehezkelShB@gmail.com"
+	<YehezkelShB@gmail.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "andreas.noever@gmail.com"
+	<andreas.noever@gmail.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
+Thread-Topic: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
+Thread-Index: AQHdhJNnrS9lFEkYhECghNVXb+FR67dUP4UAgAGgPAA=
+Date: Thu, 10 Dec 2026 07:07:24 +0000
+Message-ID: <a6b3ef8ed1aef85fa421cb46792357ca9b591a51.camel@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	 <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+	 <20261209061258.GC210128@black.igk.intel.com>
+In-Reply-To: <20261209061258.GC210128@black.igk.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|SE3PR03MB9356:EE_
+x-ms-publictraffictype: Email
+client-request-id: 7f7cc42e-5c90-4dda-99a1-27a562654b39
+request-id: 0f9dd9a1-a522-4186-4a39-08df568c3dc9
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|366016|1800799024|56012099006|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|261102123227099003|261102130727099003|10067099003|261021121427099003|261026121527099003;
+x-microsoft-antispam-message-info: Tm/hd7bRDAuF1JL6ugfE5SLEeU+Rf7c8QptqJiGGN0pf82+EwJw+8X/4yZciqwDor8pmRgzGYb00NvWyf8lzgz7o7K2X4d3YKLmTq8wazjAr5BPfli5+6FFDGRHKSv4D7RO0Ty8hX5NdX+IVpA/fZBT5th5WtFYCVUTSEjqCxhJkro6xWD2YGHdTZI2m6Xl8uUwu59ZKwER4o8eLPj1Sj+UjXaY1S72G+cnuJGmCRytOZSqh2ij8ejvpcGx3lmMLi+FLVPDjtZaYxT8mQEfZFVCgTy85Pxq3IFvjeHOTGG6kaIkX7cjrq0a8aySnv58PRz2nCM7nK0QeH+zZeykB+Y/jQmVpwJ7AnbfWaZsAbFPgIkQXH33w4/Oum+UxO9A6i3WHRxv1sxmHneOHCbsCSVC7FiPXZVvbxUw3FOukmh4Q7ZOXbG0ltl7P0C+I/exGibFY7lJSNzzVAbJ0F5lElweKRmHf8tK98l1tnjyz/Oaj9ey66VkUv/Bhjhuo96ywwor3LfBSdGgI8vMYyFV1+AMMYfl7KMBuSdTSIQhlfSysJ9jqCelsPzMWzJXtu32KzWNT1aCm0ml6ZwGCEQeSlZvG26R3OGKnuoOGsNLY3AXgA+Q3RtWrSDkO9JlGVlaMZKucG1xF06VTM2kz2ahYnCPEKQ61j55Wvc5rVCmtl7c=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261102130727099003)(10067099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?eWRkUVFQOFVnQUcxT3RHd2lHTEk0QmVwZWpyOW1KWllmbWJIQ0cwd2I3UitP?=
+ =?utf-8?B?QkFLZzk0SGd3SW9WaXZhUWtKWG1UVExwQlhjbGNkOEo3YXpSRFJaQTFQcElZ?=
+ =?utf-8?B?bnZvTWFnRnQ0WktKSUVzeEhWMUErU21PRDRZLzkrbm1Td0pId1pVMmhWUCtL?=
+ =?utf-8?B?cjFNZEJzNkJUUkQ0R2dQYklmcEtic3lGbW44M0dBYmRwNXoxT1I3Yng3YzVF?=
+ =?utf-8?B?eXRHYWs4emIzUTQvZmpyeG9Wc3AvU0FPdjNEN2JEbkgxcW93U2N1Y1g5eGNE?=
+ =?utf-8?B?VVBHOHVoeEVibjVWRjlBQ1Z0ZW1QSEdGb1I0ZzNmSUpLb2d4b2xLSlZIWjlO?=
+ =?utf-8?B?NU1kR1FicTNMV1AwRVZOVENsaUJPbGZCazgzWU9lWlgvUEY5VWVjZDVCZXlC?=
+ =?utf-8?B?VEhaYzZ5ZmlzaDYzQmNNRkxUNDY5KzFWWXR2VyszNE1zTlpKZVpBcGRDblps?=
+ =?utf-8?B?U1pxclg2eVVNaitTMDlUMG80MVh5NTJLK2VFK2JLVXkyeXY4dHVTYytpVjhx?=
+ =?utf-8?B?SjBscCtqMklNOUkyMk5RZVpvLzhOVkgwZzl6NkQ5T01CWXpGQzNZM0NiOHFo?=
+ =?utf-8?B?YjVaZDZYUElqcDBiRklFNTgvc0tjTys1cGVVMmNiYUNRZi93MVRJVURmbTh1?=
+ =?utf-8?B?aE9pRzMvdHEwQmVISW8vMTMzaDJRbkUxY0RxWGFMZG1oOWkxYzlqNGtWcVA0?=
+ =?utf-8?B?OVJvd2RHbmliWWJMeTdXU3QwazdDTXN6NjJ3QVZEdzI1M25GVHI3MldnSHpR?=
+ =?utf-8?B?OEJaa2R6SjAzb2dGSHA2Mng2ZGxUL0MycDluejJWZkFQRjI1RGJ5QTVEWlpt?=
+ =?utf-8?B?Ri9vT1JUTStNOXVqbmVSQUhpTlRxSUVCNitDMlpIRWpoM3IwdWIyNkFjLzZ5?=
+ =?utf-8?B?enpodzI5NHAyNEVDTG9xc3hJUmM0Ym1hWUYvVHEyaXpndlhoRlozOWduOG9l?=
+ =?utf-8?B?RUN4enhMQ3dQWWdDTkM1Q01SdG9wS3FTZkZWYmRDcUx3NG1YeFdUS0U3Qm13?=
+ =?utf-8?B?OWZ1TkJacFBHVGQ4cytjWENnd3BNeHBjWTBGR1d1OS8wT2syUFE0bXlvT0p6?=
+ =?utf-8?B?Q1ppeDd5dis3NHpNSGZjTi9LNTRHbVdCYmQwUUZUTUNvQWVFWEpWd3o1VzFm?=
+ =?utf-8?B?SHJiR0w0b2NMc0RxRXJvWEw0dzJHZnRKN2hLbmJIWUJvU1VCbTBpdnJIbjR2?=
+ =?utf-8?B?eXpseWlzdVliTTRnWDU5Ui93MnBSSUNUNEYyVnF2WXEwTGNqSDdMMUUyMnhq?=
+ =?utf-8?B?ajIwUGxRL0V4cDkxK3ZQbU9YdlpMaUdPM3JFSCtucHcwci9NaWVMR3RnYWNj?=
+ =?utf-8?B?OUlML1VGS0lKT25MM2VvY1JuYlBpbkZFdWdWTDY2YW83cFE4NnFwMi83N2pL?=
+ =?utf-8?B?WFNYVjZrZnVROG8reTZ2c25lVSthU0huRGtyK3dZOWZucEdIRnpWMmdkT1h3?=
+ =?utf-8?B?dHRPMlV2cGJpcHlaL0dDbitpZ0E2cVZmVzhOUndtaWxJQjdMM050SlJRQ2hU?=
+ =?utf-8?B?M3lwNGlpaktaZFR2eEhWSGhZMnd6dmc5VE5qRXAzTURRTzZNZ3prNTZSWUF3?=
+ =?utf-8?B?MDRCSEQ0dCtiUmp0ZTFIc2cxOGF5SEpwa2lCdStjM1B4bDNXdW44U2ZiZFBE?=
+ =?utf-8?B?SUxmVXR1UTVsWEdZUHliaURqZ3dBRk00Skd3ZjNDTkNSNFVZaU1CNk9jRnVz?=
+ =?utf-8?B?MzNhMzZvYlI4b21RbXA2Mk1xZzFOTWVDbUhocXlVK1lTb29kRkg5WDVjZVBh?=
+ =?utf-8?B?M2E3Ykg2T1duN1k4RmZGU05jTVVlTTMrdFY5eVBWYk5OcDNFc0ovWVdUSlFE?=
+ =?utf-8?B?UHRjSXdEUXNsR2dqbWFkaVpFd1FVbkpSUGZnWjc4NTl2VlRPYjQyWTN1MzRF?=
+ =?utf-8?B?QVlsVEZBVTJxK3g3VnMvWU9FeCtBdFpBMTYwd3NtcXBzWG9KUTNJRkFoeWJG?=
+ =?utf-8?B?c0NGNVloQlhJaVNGWExmWjBlQjdrbGNQU0hza3RJcG9IMERCaTgzais4TGQw?=
+ =?utf-8?B?TzA5NFVxcGlWdmppUnZEVTF0d3J4QUJ2WVZZM3BvMHFHcTdwMXlRcEhyMjRC?=
+ =?utf-8?B?Y1BwQTNjUzN5ZGdxUnh2eGVtK0tON2lRZ1VXYmxDOHROR3RlL0dGcUlGMlh5?=
+ =?utf-8?B?ak1kUk1SdnJHQkxIWXVJL010bmhpdEJrQkFib3Z1c2kwQ01kTERXOXJGZUZZ?=
+ =?utf-8?B?NHF1NnRqYVlJdDUzMkZiUlV2LzZSbHZrODJJMkluTzlHRTZPZVVpSTJObG54?=
+ =?utf-8?B?SlFPU0pWRjZORmFYNHZlWVlrLytDMDVLRCsyMFFkRDg5NjhRenFDMjQ3K2Y4?=
+ =?utf-8?B?ZG1OandvVXNjNkkyY3VWODNsSUhEV3JWUlZvWFBWamd5Y3FxMmpGU1paZkdN?=
+ =?utf-8?Q?Qx4G/iHMTceASfM4=3D?=
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-ID: <739EB636EAEF714EB64A03F27B7DEDA8@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,430 +193,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796886281; l=14581;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=E9/kWHYbP/F5LrilBAUEVinxULNVfNhxjmy1AnWfYok=;
- b=Km3Sb51ZA6ZuFzGkVAHdSu1XsW4wE+nL4qhi1R/aU3J3BwNU+4MQn9aTKMjbA0PTJJx5NCVH5
- 27UH5wxbc6mBVrUo0i1bkGh6ce9ZIpm8V9lLw3TgKcSWKTKVcsMLNh8
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+X-Exchange-RoutingPolicyChecked: Ev0PmKx1lHfxZjG2rBLYD+igCXGgFcG7oNDOiDu6AIA4WLDrJCh9y9nBaV8k3pl6yjo6sM5c+d1eDRp512E3IG8yGbDCy76MXh/ow+xNetZzgRex40FeVAA+1TNVIrhGcfE8EwjPz+UyU6GBGFopenKH3aBmWcTyXFWyQQzWsRr3CkPkYiFp74R3Ex1Wx+PL01s+zmLCcQhG2nbS7hm1n9dq7LRM0DIzkQoNdO0XNA2sQE0Quy9h03xJjzrgrmMhOKtXXTPUGnhosjjo0PeR3eHRVottQKOD92jqgDVqeg84nJLS5wWDEn9A8bkfWnw711WmmPzol82L5EdNLiEjbg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f9dd9a1-a522-4186-4a39-08df568c3dc9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 07:07:24.1755
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 3WfDjtRuzMpvVMqN4kt8zZIQdJAfSTYiloSLeyqWDC3lvcuDCto57m4F9Z5yHJ/35xLNyeH0k2A7quHjtYyZfA5blet6IBwissPSh3aqF6w=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR03MB9356
+X-MTK: N
 
-From: Bin Luo <luob87709@gmail.com>
-
-Commit 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
-introduced a percpu_ref and NVMET_PASSTHRU_ENABLED flag to drain in-flight
-passthru I/Os during disable, but left three lifecycle and locking races:
-
-1. nvmet_get_passthru_ref() is deferred until req->execute runs in
-   nvmet_passthru_execute_cmd() or nvmet_passthru_set_host_behaviour(),
-   after nvmet_req_init() has already returned. If passthru is disabled
-   and re-enabled while a parsed request is still queued,
-   nvmet_passthru_ctrl_enable() calls percpu_ref_init(&passthru->ref)
-   before initializing passthru->ctrl, nvme_get_ctrl(), __module_get(),
-   or setting NVMET_PASSTHRU_ENABLED. A concurrent percpu_ref_tryget_live()
-   both violates the percpu_ref init/exit contract and can succeed while
-   passthru->ctrl is still NULL, leading to a NULL pointer dereference on
-   ctrl->admin_q.
-
-2. nvmet_alloc_ctrl() calls nvmet_init_cap() before taking subsys->lock,
-   so nvmet_passthrough_override_cap() dereferences
-   ctrl->subsys->passthru->ctrl without holding subsys->lock or a passthru
-   reference, racing with __nvmet_passthru_ctrl_disable() clearing and
-   releasing passthru->ctrl.
-
-3. __nvmet_passthru_ctrl_disable() clears NVMET_PASSTHRU_ENABLED and
-   unlocks subsys->lock while waiting for in-flight requests to drain,
-   leaving passthru->ctrl non-NULL. Callers holding subsys->lock
-   (nvmet_ns_enable() and nvmet_subsys_attr_version_store_locked()) still
-   checked nvmet_is_passthru_subsys(), allowing regular namespaces to be
-   enabled concurrently with a draining passthru controller and allowing
-   attr_version updates to be clobbered when disable finishes.
-
-Fix these by:
-- Publishing subsys->passthru with smp_store_release() and initializing
-  passthru->ctrl, module/controller references, and percpu_ref_init()
-  before setting NVMET_PASSTHRU_ENABLED with release ordering.
-- Acquiring passthru->ref inside nvmet_req_init() (in
-  nvmet_setup_passthru_command() and nvmet_parse_passthru_admin_cmd())
-  under rcu_read_lock() after test_bit_acquire(NVMET_PASSTHRU_ENABLED),
-  mirroring nvmet_req_find_ns(), and releasing any held reference in
-  nvmet_req_uninit() as well as __nvmet_req_complete().
-- Adding nvmet_is_passthru_subsys_locked() to check passthru->ctrl under
-  subsys->lock in nvmet_ns_enable(), nvmet_init_cap(), and
-  nvmet_subsys_attr_version_store_locked(), and moving nvmet_init_cap()
-  under subsys->lock in nvmet_alloc_ctrl().
-
-Fixes: 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/nvme/target/configfs.c |  2 +-
- drivers/nvme/target/core.c     | 10 +++--
- drivers/nvme/target/nvmet.h    | 55 +++++++++++++++++------
- drivers/nvme/target/passthru.c | 81 ++++++++++++++++------------------
- 4 files changed, 89 insertions(+), 59 deletions(-)
-
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 0e69aa2fd8c6..9c253a76ab22 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -1357,7 +1357,7 @@ nvmet_subsys_attr_version_store_locked(struct nvmet_subsys *subsys,
- 	}
- 
- 	/* passthru subsystems use the underlying controller's version */
--	if (nvmet_is_passthru_subsys(subsys))
-+	if (nvmet_is_passthru_subsys_locked(subsys))
- 		return -EINVAL;
- 
- 	ret = sscanf(page, "%d.%d.%d\n", &major, &minor, &tertiary);
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index e31d65228c11..ab9612f03df9 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -592,7 +592,7 @@ int nvmet_ns_enable(struct nvmet_ns *ns)
- 	mutex_lock(&subsys->lock);
- 	ret = 0;
- 
--	if (nvmet_is_passthru_subsys(subsys)) {
-+	if (nvmet_is_passthru_subsys_locked(subsys)) {
- 		pr_info("cannot enable both passthru and regular namespaces for a single subsystem");
- 		goto out_unlock;
- 	}
-@@ -1257,11 +1257,15 @@ EXPORT_SYMBOL_GPL(nvmet_req_init);
- 
- void nvmet_req_uninit(struct nvmet_req *req)
- {
-+	struct nvmet_passthru *passthru = nvmet_passthru_ref_held(req);
-+
- 	percpu_ref_put(&req->sq->ref);
- 	if (req->pc_ref)
- 		nvmet_pr_put_ns_pc_ref(req->pc_ref);
- 	if (req->ns)
- 		nvmet_put_namespace(req->ns);
-+	if (passthru)
-+		nvmet_put_passthru_ref(passthru);
- }
- EXPORT_SYMBOL_GPL(nvmet_req_uninit);
- 
-@@ -1487,7 +1491,7 @@ static void nvmet_init_cap(struct nvmet_ctrl *ctrl)
- 	else
- 		ctrl->cap |= ctrl->port->max_queue_size - 1;
- 
--	if (nvmet_is_passthru_subsys(ctrl->subsys))
-+	if (nvmet_is_passthru_subsys_locked(ctrl->subsys))
- 		nvmet_passthrough_override_cap(ctrl);
- }
- 
-@@ -1685,7 +1689,6 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 	kref_init(&ctrl->ref);
- 	ctrl->subsys = subsys;
- 	ctrl->pi_support = ctrl->port->pi_enable && ctrl->subsys->pi_support;
--	nvmet_init_cap(ctrl);
- 	WRITE_ONCE(ctrl->aen_enabled, NVMET_AEN_CFG_OPTIONAL);
- 
- 	ctrl->changed_ns_list = kmalloc_objs(__le32,
-@@ -1709,6 +1712,7 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 	down_read(&nvmet_config_sem);
- 	mutex_lock(&subsys->lock);
- 
-+	nvmet_init_cap(ctrl);
- 	ctrl->max_qid = subsys->max_qid;
- 	ctrl->tbkas = subsys->tbkas;
- 
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index e33884a81efc..644593ef1362 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -817,39 +817,63 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
- u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
- static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
- {
--	return subsys->passthru &&
--		test_bit(NVMET_PASSTHRU_ENABLED, &subsys->passthru->flags);
-+	struct nvmet_passthru *passthru = READ_ONCE(subsys->passthru);
-+
-+	return passthru &&
-+		test_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
-+}
-+
-+static inline bool nvmet_is_passthru_subsys_locked(struct nvmet_subsys *subsys)
-+{
-+	lockdep_assert_held(&subsys->lock);
-+
-+	return subsys->passthru && subsys->passthru->ctrl;
- }
- 
- static inline struct nvmet_passthru *nvmet_subsys_passthru(
- 		struct nvmet_subsys *subsys)
- {
-+	struct nvmet_passthru *passthru;
-+
- 	lockdep_assert_held(&subsys->lock);
- 
--	if (!subsys->passthru) {
--		subsys->passthru = kzalloc_obj(*subsys->passthru);
--		if (!subsys->passthru)
-+	passthru = subsys->passthru;
-+	if (!passthru) {
-+		passthru = kzalloc_obj(*passthru);
-+		if (!passthru)
- 			return NULL;
-+		/* Publish initialized struct before lockless readers see it */
-+		smp_store_release(&subsys->passthru, passthru);
- 	}
--	return subsys->passthru;
-+	return passthru;
- }
- 
- static inline struct nvmet_passthru *nvmet_passthru_ref_held(
- 		struct nvmet_req *req)
- {
--	if (req->p.ref_held)
-+	if (req->p.ref_held) {
-+		req->p.ref_held = false;
- 		return nvmet_req_subsys(req)->passthru;
-+	}
- 
- 	return NULL;
- }
- 
- static inline bool nvmet_get_passthru_ref(struct nvmet_req *req)
- {
--	if (!percpu_ref_tryget_live(&nvmet_req_subsys(req)->passthru->ref))
--		return false;
--
--	req->p.ref_held = true;
--	return true;
-+	struct nvmet_passthru *passthru;
-+	bool ret = false;
-+
-+	rcu_read_lock();
-+	passthru = READ_ONCE(nvmet_req_subsys(req)->passthru);
-+	if (passthru &&
-+	    test_bit_acquire(NVMET_PASSTHRU_ENABLED, &passthru->flags) &&
-+	    percpu_ref_tryget_live_rcu(&passthru->ref)) {
-+		req->p.ref_held = true;
-+		ret = true;
-+	}
-+	rcu_read_unlock();
-+	return ret;
- }
- 
- static inline void nvmet_put_passthru_ref(struct nvmet_passthru *passthru)
-@@ -873,7 +897,12 @@ static inline u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req)
- }
- static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
- {
--	return NULL;
-+	return false;
-+}
-+
-+static inline bool nvmet_is_passthru_subsys_locked(struct nvmet_subsys *subsys)
-+{
-+	return false;
- }
- static inline struct nvmet_passthru *nvmet_subsys_passthru(
- 		struct nvmet_subsys *subsys)
-diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
-index 2d1aeb84637c..9b28d1237bba 100644
---- a/drivers/nvme/target/passthru.c
-+++ b/drivers/nvme/target/passthru.c
-@@ -22,6 +22,8 @@ static DEFINE_XARRAY(passthru_subsystems);
- 
- void nvmet_passthrough_override_cap(struct nvmet_ctrl *ctrl)
- {
-+	lockdep_assert_held(&ctrl->subsys->lock);
-+
- 	/*
- 	 * Multiple command set support can only be declared if the underlying
- 	 * controller actually supports it.
-@@ -310,9 +312,9 @@ out_bio_put:
- 
- static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
- {
--	struct nvmet_passthru *passthru;
--	struct nvme_ctrl *ctrl;
--	struct request_queue *q;
-+	struct nvmet_passthru *passthru = nvmet_req_subsys(req)->passthru;
-+	struct nvme_ctrl *ctrl = passthru->ctrl;
-+	struct request_queue *q = ctrl->admin_q;
- 	struct nvme_ns *ns = NULL;
- 	struct request *rq = NULL;
- 	unsigned int timeout;
-@@ -320,15 +322,6 @@ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
- 	u16 status;
- 	int ret;
- 
--	if (!nvmet_get_passthru_ref(req)) {
--		status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
--		goto out;
--	}
--
--	passthru = nvmet_req_subsys(req)->passthru;
--	ctrl = passthru->ctrl;
--	q = ctrl->admin_q;
--
- 	if (likely(req->sq->qid != 0)) {
- 		u32 nsid = le32_to_cpu(req->cmd->common.nsid);
- 
-@@ -401,17 +394,11 @@ out:
-  */
- static void nvmet_passthru_set_host_behaviour(struct nvmet_req *req)
- {
--	struct nvme_ctrl *ctrl;
-+	struct nvme_ctrl *ctrl = nvmet_req_subsys(req)->passthru->ctrl;
- 	struct nvme_feat_host_behavior *host;
- 	u16 status = NVME_SC_INTERNAL;
- 	int ret;
- 
--	if (!nvmet_get_passthru_ref(req)) {
--		status |= NVME_STATUS_DNR;
--		goto out_complete_req;
--	}
--	ctrl = nvmet_req_subsys(req)->passthru->ctrl;
--
- 	host = kzalloc(sizeof(*host) * 2, GFP_KERNEL);
- 	if (!host)
- 		goto out_complete_req;
-@@ -436,9 +423,12 @@ out_complete_req:
- 	nvmet_req_complete(req, status);
- }
- 
--static u16 nvmet_setup_passthru_command(struct nvmet_req *req)
-+static u16 nvmet_setup_passthru_command(struct nvmet_req *req, bool use_wq)
- {
--	req->p.use_workqueue = false;
-+	if (!nvmet_get_passthru_ref(req))
-+		return NVME_SC_INTERNAL | NVME_STATUS_DNR;
-+
-+	req->p.use_workqueue = use_wq;
- 	req->execute = nvmet_passthru_execute_cmd;
- 	return NVME_SC_SUCCESS;
- }
-@@ -464,7 +454,7 @@ u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req)
- 		return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
- 	}
- 
--	return nvmet_setup_passthru_command(req);
-+	return nvmet_setup_passthru_command(req, false);
- }
- 
- /*
-@@ -492,7 +482,7 @@ static u16 nvmet_passthru_get_set_features(struct nvmet_req *req)
- 	case NVME_FEAT_HOST_BEHAVIOR:
- 	case NVME_FEAT_SANITIZE:
- 	case NVME_FEAT_VENDOR_START ... NVME_FEAT_VENDOR_END:
--		return nvmet_setup_passthru_command(req);
-+		return nvmet_setup_passthru_command(req, false);
- 
- 	case NVME_FEAT_ASYNC_EVENT:
- 		/* There is no support for forwarding ASYNC events */
-@@ -527,7 +517,7 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
- 	 * Passthru all vendor specific commands
- 	 */
- 	if (req->cmd->common.opcode >= nvme_admin_vendor_start)
--		return nvmet_setup_passthru_command(req);
-+		return nvmet_setup_passthru_command(req, false);
- 
- 	switch (req->cmd->common.opcode) {
- 	case nvme_admin_async_event:
-@@ -550,6 +540,8 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
- 			req->execute = nvmet_execute_set_features;
- 			return NVME_SC_SUCCESS;
- 		case NVME_FEAT_HOST_BEHAVIOR:
-+			if (!nvmet_get_passthru_ref(req))
-+				return NVME_SC_INTERNAL | NVME_STATUS_DNR;
- 			req->execute = nvmet_passthru_set_host_behaviour;
- 			return NVME_SC_SUCCESS;
- 		default:
-@@ -564,7 +556,7 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
- 			req->execute = nvmet_execute_get_features;
- 			return NVME_SC_SUCCESS;
- 		case NVME_FEAT_FDP:
--			return nvmet_setup_passthru_command(req);
-+			return nvmet_setup_passthru_command(req, false);
- 		default:
- 			return nvmet_passthru_get_set_features(req);
- 		}
-@@ -573,30 +565,24 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
- 		case NVME_ID_CNS_CS_CTRL:
- 			switch (req->cmd->identify.csi) {
- 			case NVME_CSI_ZNS:
--				req->execute = nvmet_passthru_execute_cmd;
--				req->p.use_workqueue = true;
--				return NVME_SC_SUCCESS;
-+				return nvmet_setup_passthru_command(req, true);
- 			}
- 			return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
- 		case NVME_ID_CNS_CTRL:
- 		case NVME_ID_CNS_NS:
- 		case NVME_ID_CNS_NS_DESC_LIST:
--			req->execute = nvmet_passthru_execute_cmd;
--			req->p.use_workqueue = true;
--			return NVME_SC_SUCCESS;
-+			return nvmet_setup_passthru_command(req, true);
- 		case NVME_ID_CNS_CS_NS:
- 			switch (req->cmd->identify.csi) {
- 			case NVME_CSI_ZNS:
--				req->execute = nvmet_passthru_execute_cmd;
--				req->p.use_workqueue = true;
--				return NVME_SC_SUCCESS;
-+				return nvmet_setup_passthru_command(req, true);
- 			}
- 			return NVME_SC_INVALID_OPCODE | NVME_STATUS_DNR;
- 		default:
--			return nvmet_setup_passthru_command(req);
-+			return nvmet_setup_passthru_command(req, false);
- 		}
- 	case nvme_admin_get_log_page:
--		return nvmet_setup_passthru_command(req);
-+		return nvmet_setup_passthru_command(req, false);
- 	default:
- 		/* Reject commands not in the allowlist above */
- 		return nvmet_report_invalid_opcode(req);
-@@ -655,12 +641,6 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 	if (old)
- 		goto out_put_file;
- 
--	ret = percpu_ref_init(&passthru->ref, nvmet_release_passthru_ctrl,
--			0, GFP_KERNEL);
--	if (ret) {
--		xa_erase(&passthru_subsystems, ctrl->instance);
--		goto out_put_file;
--	}
- 	init_completion(&passthru->disable_done);
- 	passthru->ctrl = ctrl;
- 	subsys->ver = ctrl->vs;
-@@ -673,6 +653,23 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 	}
- 	nvme_get_ctrl(ctrl);
- 	__module_get(passthru->ctrl->ops->module);
-+
-+	ret = percpu_ref_init(&passthru->ref, nvmet_release_passthru_ctrl,
-+			      0, GFP_KERNEL);
-+	if (ret) {
-+		module_put(passthru->ctrl->ops->module);
-+		nvme_put_ctrl(passthru->ctrl);
-+		passthru->ctrl = NULL;
-+		subsys->ver = NVMET_DEFAULT_VS;
-+		xa_erase(&passthru_subsystems, ctrl->instance);
-+		goto out_put_file;
-+	}
-+
-+	/*
-+	 * Ensure passthru->ctrl and passthru->ref are initialized before
-+	 * exposing NVMET_PASSTHRU_ENABLED to lockless RCU readers.
-+	 */
-+	smp_mb__before_atomic();
- 	set_bit(NVMET_PASSTHRU_ENABLED, &passthru->flags);
- 	ret = 0;
- 
--- 
-2.43.0
-
-
-
+SGksDQoNCk9uIOS4iSwgMjAyNi0xMi0wOSBhdCAwNzoxMiArMDEwMCwgTWlrYSBXZXN0ZXJiZXJn
+IHdyb3RlOg0KPiBIaSwNCj4gDQo+IE9uIFNhdCwgRGVjIDA1LCAyMDI2IGF0IDA0OjMzOjM0UE0g
+KzA4MDAsIENodW5mZW5nIFl1biB3cm90ZToNCj4gPiBGcm9tOiBLb25yYWQgRHliY2lvIDxrb25y
+YWQuZHliY2lvQG9zcy5xdWFsY29tbS5jb20+DQo+ID4gDQo+ID4gwqANCj4gPiArb2JqLSR7Q09O
+RklHX1VTQjRfUENJfSArPSB0aHVuZGVyYm9sdF9wY2kubw0KPiA+ICt0aHVuZGVyYm9sdF9wY2kt
+eSA6PSBwY2kubyBpY20ubw0KPiA+ICsNCj4gPiDCoHRodW5kZXJib2x0LSR7Q09ORklHX0FDUEl9
+ICs9IGFjcGkubw0KPiA+IMKgdGh1bmRlcmJvbHQtJChDT05GSUdfREVCVUdfRlMpICs9IGRlYnVn
+ZnMubw0KPiA+IMKgdGh1bmRlcmJvbHQtJChDT05GSUdfVVNCNF9DT05GSUdGUykgKz0gY29uZmln
+ZnMubw0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3RodW5kZXJib2x0L2N0bC5jIGIvZHJpdmVy
+cy90aHVuZGVyYm9sdC9jdGwuYw0KPiA+IGluZGV4IDk2NTk4OGIxODYwOC4uOTY3MTdhMGE5NGIx
+IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvdGh1bmRlcmJvbHQvY3RsLmMNCj4gPiArKysgYi9k
+cml2ZXJzL3RodW5kZXJib2x0L2N0bC5jDQo+ID4gQEAgLTksNyArOSw2IEBADQo+ID4gwqAjaW5j
+bHVkZSA8bGludXgvY3JjMzIuaD4NCj4gPiDCoCNpbmNsdWRlIDxsaW51eC9kZWxheS5oPg0KPiA+
+IMKgI2luY2x1ZGUgPGxpbnV4L3NsYWIuaD4NCj4gPiAtI2luY2x1ZGUgPGxpbnV4L3BjaS5oPg0K
+PiA+IMKgI2luY2x1ZGUgPGxpbnV4L2RtYXBvb2wuaD4NCj4gPiDCoCNpbmNsdWRlIDxsaW51eC93
+b3JrcXVldWUuaD4NCj4gPiDCoA0KPiA+IEBAIC05Niw2ICs5NSw3IEBAIHN0cnVjdCB0Yl9jZmdf
+cmVxdWVzdCAqdGJfY2ZnX3JlcXVlc3RfYWxsb2Modm9pZCkNCj4gPiDCoA0KPiA+IMKgCXJldHVy
+biByZXE7DQo+ID4gwqB9DQo+ID4gK0VYUE9SVF9TWU1CT0xfR1BMKHRiX2NmZ19yZXF1ZXN0X2Fs
+bG9jKTsNCj4gDQo+IEkgdGhpbmsgSSBjb21tZW50ZWQgdGhpcyBsYXN0IHRpbWUgYnV0IHdlIHNo
+b3VsZCBub3QgbmVlZCB0byBleHBvc2UNCj4gdGhlc2UNCj4gdG8gdGhlIGdsdWUgY29kZSBhdCBh
+bGwuDQpJIGZpbmQgaXQgaXMgY2FsbGVkIGJ5IGljbV9yZXF1ZXN0KCkuDQoNCj4gDQo+IFBsZWFz
+ZSBhc2sgeW91ciBsb2NhbCBMTE0gdG8gZHJvcCBhbGwgdW5uZWNlc3NhcnkgZXhwb3J0cyAtIGl0
+IHNob3VsZA0KPiBiZQ0KPiBtaW5pbWFsIHNldCB0aGF0IGlzIGFic29sdXRlbHkgbmVlZGVkLiBF
+dmVyeXRoaW5nIGVsc2UgaXMga2VwdA0KPiBvdXRzaWRlIG9mDQo+IGdsdWUgY29kZSB0byBhY2Nl
+c3MuDQpJIGRvdWJsZSBjaGVjayBhbGwgdGhlIGV4cG9ydHMsIGRvIG5vdCBmaW5kIHVubmVjZXNz
+YXJ5IGV4cG9ydHMuDQoNClRoYW5rcw0KDQoNCg==
