@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796921115;
-	b=V0icOpkhn91iZrpA2QYBI5DyY40727vn44djTUxhfka4NckX+qD9STz2ndWvAKskMqJU
-	 OoZ1NB+T1yOQ+8QPRbgj2VQZas6VmZR3laWqR55Ot4UFRcq7+47EjoUhp9NRmD3bpnEG/
-	 Be1XeBjFqn3Wig+h/khOHe8TRu4uPlhXwo/SpOOnw6lB7cu7CA/m+xtYfuhhfTFerbnOk
-	 /bCDHydADdjF/fthayBhtdJCJwNx0MLZgWygONUE6PINY14vcyG7M8jo6Qb6/T8VRPPGi
-	 cQC3LJtkC3NSwkkVFP4wJOMOD+NvSsXX5P9Y+w8yYrGoUIvdyIbR6aFo2SmEr8KMo+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921115;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JRybsg8tL70MjTibpK74939HpIQPe8Vi77/99gR4Gyk=;
-	b=TlKIoVJ1tpYZV0teg2guRKTO/C+xpK0gPJe5YrI4NbzquZO+azHug4RpmkZYx9rt6Mbm
-	 TvxaPCKR2DLJ3h7DYn7D8gN9m+Y0493cWto8xDxdXx9czi1c9xIuPjbeQFHfGyf3w51P+
-	 BvH9XzEhfEkz8I8tK0wDhS+Fdmrm2p7SKtbLPBRtqwwVMf7BD4xWCnlNUiS0Erimtft4+
-	 K4NgNzIVZjHfmd3otzkNlJxQmY87MQEPNHpWrNQbVHhw3FPDBaJ/EEuCEVVvC5r8pkPv9
-	 pvCmEsZLvMcKVOsO0RhVuIxpbP9/risUOrPIkYVoAZdSaX2xO4L6U2heFMCP7yLPCsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Gm1AYz5h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013070.outbound.protection.outlook.com [52.101.83.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796921129;
+	b=T4Hlgmd0kfIqfLfYk3U+iw1eWw1GC0HWZQyBYDtK8eHut9bGzVog2ndNlz0IZk3+G421
+	 ebtPn2L7sjEKstmbsSBhAYQlHL05kvjXoXL+dj0doNiU70+qyzy5p4w+JMQ76skETOG5x
+	 B/VhVx8IGOiqC2PLZkaPkff0QmroDJIeY4xSjoiK24PTMw2cb1+ooe56gqM8RfE3PfdGM
+	 qeZ+kvcCX7uic0rQTV1HysVYKvzTSgZ5dIqGOpjJrE0Aw+89ArF0o7YiUTJCG6faDTdom
+	 KatYAAANtewm7xWfVAW+DiRxXVZKOewn7R7J0YIXRfFx0AjGTqRVOY29DX8MyDkDhaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+	b=SBnhrmuGslYZJM8rXqiU5HdkyAdLzStjQpH96EmsYVXPv+cKrgg0U37Nhq/aWvkcxhDA
+	 QllijGlaRuofm6uvBrdVOoIEhlgX2wRfBL4eimuYk72IS2RuHbfo+qDHpTe0Iqd4YFOfS
+	 UlQdmyZz37OViWAPnAAbAUhOE4qmkTQdVwgfi7bPBtMS4BszOjIATEt0//PdcPlY+Nq4T
+	 c1vw3dFP5s3u9qvwTgJ/MTJepvvbZfmcc8fb5AUJOl5rktRdixnptTz48m8wMu3v0o6Pj
+	 WiX9GT6wAd1b40aXknd0624T0ETLMCr1kFmlUGT0R7KSYrKoC/vDmAPE6piCId8TN3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi;
+	arc=none smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE0D606A31A;
-	Thu, 10 Dec 2026 16:45:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE0D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86188606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86188606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Gm1AYz5h
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xqc73BCmrIX45Qzu7R+fASeaPxxFemtflbD2TKpmBbbBtryJU4erpqSCstlg+BHyWmbqPBeK1bIMKI5VHprZPGkmsw8giu+hlbOT5KFIi/sKjzGn4ZPIsZgXhX1XyATWZqFszAPaPcggmIz8lZw56eAWTIyG/oZCykoLBpFFOqFyjCk+PhAuf2tkbbdopP9Px2WiRGSmu6xzkcngILjmJ1AUXnQP3rOaeuBx4Z2nzYoGrHIt+iRV59w96l9W3dBsLUy+EoIEdSRHbsBKRSmtgcEbX4R2EOArKDhfCPnRU6qzE6ZCuIzSqV7ZkABELMcKcK6vYA6Liu1455vE5fr+7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JRybsg8tL70MjTibpK74939HpIQPe8Vi77/99gR4Gyk=;
- b=bt+HR23S/REmRV9pJ6EdatisgdGwzGtd7f1oVE8fdCSePmZUsbLxbFaROl96Rj/kK/GOcfcaLkTcnRyE0m4YEJJ2ff9okno0EcfshJkkb+OOXx14y/AfJH5kskwkKHbWyOzFEzh/eDziaxP7NmjK/gnlZ50A/gd68CP3nHp8qukpua+TerdfKRrVvyNIn3LxoZoEOrLKZBDqVm+7Yh1uvbZYKknL6nkzrAdfhMxAHhwXs/LrsZTv+V3lI0K9HeynesSfgijJac0tQfAkLQytJwhqoLKKUWLY/7QFUWQZ2Z9dtQhD5vz5mtO6vl89sKuPiKqm1K9p5mWX6bSC+RkUmw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JRybsg8tL70MjTibpK74939HpIQPe8Vi77/99gR4Gyk=;
- b=Gm1AYz5hv6FqseoXpvbP3QzLlNTUucHRYHRFvQK27TJBZdVAElqLfrNyzq9MMe6lW6MXq/Ab33Z3rp6fVtssz2JzicszHHsZQozECtmZ6iwyQ6JxsU33X8ah1CVhXlmhh6rHMpDUB8L9QBrcuaJS1z3KyilyYpzYYqh6Y3wdNp/+vyo/u0jY7MOZB5Lw2a2gBiY+VPZbu3p5ahnA0tiGLa0gq8zrYBVPL7gl4GqgYR5FaTDAv5is4v44obGCGsxmbFfO0RvcD4HblabSPPgZx22hu5ZEfU/SqYCN/kkHaimGEJ06DL1fJ2bo/fZUW0Jy/DSrBUk/mtxfhweWjZr6CQ==
-Received: from DUZPR01CA0047.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:469::16) by PA3PR10MB9270.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:102:4da::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 16:45:10 +0000
-Received: from DB1PEPF000509E9.eurprd03.prod.outlook.com
- (2603:10a6:10:469:cafe::3d) by DUZPR01CA0047.outlook.office365.com
- (2603:10a6:10:469::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 10 Dec 2026 16:45:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- DB1PEPF000509E9.mail.protection.outlook.com (10.167.242.59) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 16:45:10 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 17:46:21 +0100
-Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 17:45:09 +0100
-From: Christophe Kerello <christophe.kerello@foss.st.com>
-Date: Thu, 10 Dec 2026 17:39:27 +0100
-Subject: [PATCH v3 6/7] mmc: mmci: stm32: fail the probe if the private
- structure can't be allocated
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CXiDHOKi
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4a76f63b243so865422fac.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:45:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796921127; x=1797525927; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+        b=CXiDHOKiuHHBUfELYZzLTvUlz0wezuwzm5n2WMv5+L4bqTWMfJ+0m21atJiBQNloqm
+         o5Zz4dBXEG0kKJYv12wjCZSi3G7/ecCbtomDFVqoexlpRdrWxfmVdufRoXnJuOi2Edyj
+         FWUGzb39Em6U+itt4SQoBJsVQK4QKM8EmvnrJDnqXksoWnB8cHGbn9/V1DBd1jn7EUjn
+         WKho6mcLm3yOU6HGZt4IOCTSggskVpzn3PBMX4L2gxZ7Mvdwfixizl1XMmiUtDTG2V06
+         jbqcbOCpeFOGaFK40rPeR1AxeHp2hu9cO4EXswGZdhNl/RDw6cJZtdtLB/JLnFuJuyhu
+         rfIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921127; x=1797525927;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BB4M9hooN85teZtObWnHyKp+JILYcAlhLU5tumpzvOY=;
+        b=W4Aw9O6FJAMFDFOES1CYCmEJLz9i9dFTV3tjCxN4iiSyvGzvIjdM3hz2xmcMSR9Dpe
+         1qgDSs0HT4EH8tdM6XdzjET+xLWqhrgTaHBkYYgBoCIIqKmK7ErSYXuvRMTT2N0/q6pM
+         LIo9KtTb+Hl3Xbon5CGqsR7E9Sg8XqU4yFQEwCFkNEooGmJ1oHM7HQkIflIlZphh/TBd
+         ZIxVtcQPnJcYavcnF54Uu+eGUuhvseStWveK476z8xOeaeTY6uJzNLXlKw8uSYVEWG6+
+         OlfGv61POHZSuLoFIRYd2kn++3CfbwS+K8BMUOiKYiBPb2flWx4Xh3kltGwoUhvaXqIX
+         X+Lg==
+X-Forwarded-Encrypted: i=1; AL+hErGk15zO2uS3apKYP3lV+2/SzEfD9HibU7g176HqQ8ML+DGr8JHtzj60NcO/JodG5oRLGWuQmu2FdTBDljo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fUFfS0rkh5u8AZHquT6V3AAf6bo5ec9MPyscN2z2rc/a/S+b9
+	RPgV/YROCdRS8CKDQB7PWKqt5RbRQoPNwqlNP55SK7mecPxtSa5JmqBk
+X-Gm-Gg: AZFdTZd5poIPyWPMwv7WPcEgM+J+6kloS3Z2cOZL5sJx3CKCeHGFtFQ12JKhcCuaLjz
+	JqPJTFuyH+9XESmLsBTm58OraNZMgrw2W5aYObYXDl8FHBF8BQ3kkzG4vNiFKYT8xcBnuugvxG9
+	f94pWzn6BMtAPkZ/uJSwM30BXSWEaSIRpa3JFBTtOvm2Kaw28NIoyZ4DcWyrr3Mehy20SiDk0/N
+	MlMt4JJnRo7bpF6fyoSvsE99A0G3vzhOlDkAw/tiesSZR9sQGvwS82FUJT4JWUjyuZY/bZci/vq
+	S3X5wBtFI7G388VXL0bFTHNVWO5d/Ox6CBguR3dBn4qxGTmL8NNhnfPUleicfrIMzphchcSXJ1o
+	QWNqE05Kh1nplTC28mxZTfhlRRECpUc+gxDfZt/l1DoxBO6WNd4RDWgYR4BDg/80eB6C6+ux31x
+	LTOLFPL75XXODSclRuGCSFbYZqk6bbY636sVPRMqP4co+F4Lwj3I/pwHmG5cRG4+iSpK3m9RceZ
+	vv/jgBaj6ZEV42mAhmcglSjYMzAPJGPG47eaEghp5AJUnjXWwNQg4Jyfh8YcCg2NcveigmrHryR
+	FPjJ/TlItmWltI+Lgm1vMdpNq+m/yHr1U/lpFk/PcOxAGT0o4nYiJGlEKK4ED1m/VexKBOvIkD3
+	O4D2WTt6QGWLZi8odGSV1O1yWsMs/JjKFx5otp+tAVvFrZRkD3KG4wqRiW7lTW/XVnHhXPuH97j
+	SyWTMlyFZvZ2w/L2jQRnk=
+X-Received: by 2002:a05:6808:11cb:b0:544:9281:a3a9 with SMTP id 5614622812f47-57faacc8dadmr2036161b6e.19.1796921127167;
+        Thu, 10 Dec 2026 08:45:27 -0800 (PST)
+Received: from localhost.localdomain ([66.244.70.40])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960d276csm4152585b6e.17.2026.12.10.08.45.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 08:45:26 -0800 (PST)
+From: Chinmay Singhania <chinmay.singhania@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
+Date: Thu, 10 Dec 2026 11:45:24 -0500
+Message-Id: <20261210164524.16269-1-chinmay.singhania@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,77 +98,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-stm32mp21-sdmmc-remap-v3-6-025f882cf760@foss.st.com>
-References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com>
-In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com>
-To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
- Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
-	<linux@armlinux.org.uk>
-CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
-	Christophe Kerello <christophe.kerello@foss.st.com>
-X-Mailer: b4 0.17-dev-a1972
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509E9:EE_|PA3PR10MB9270:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07cde823-d48a-4949-d1fc-08df56dcf495
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|376014|36860700016|23010399003|7416014|11063799006|18002099003|22082099003|10067099003|261102123227099003|261021123027099003|261022105027099003|261009223027099003|56012099006|261026140227099003|261021121427099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	8lMolP5lGOzIJMDJTcIhR7RUpS0v9iYItEXQP2ib7oP80fHflRRwxIRefHG2+vMHSNSXyMsTji6mFs95cjzg0HgPViqFe6OtOylBjF3ver8dMCMUqu2AWTC6cKU53Od9wsRaGBzXE0mOgKjrlqy+15u4CtRWBo6uh+hy/Y5vCiysxHtURieG0kYQeL/btaCd0dWFKU9CyCtoVUsdFxljHkYL79nlfmZCsuLXtQEcUzZR2S3VQ0l49nmJ+R1l290LKyIHL3PoeTcpLn+ynA0PHvR3AwmmUXc25gCzd/uMNysw7hwdxZkMGzHZ5RPpg5XSrhw9cH9pGqQorLSYTdaY5I/HqM/xcMxZmpxlf+D6qgvXgo5sUot0F7fhlQuNVgVqMeFSHYlaMT9NKjQfo5FHjW84PmBBOnQD/Mvfaz6wTiB/MhorwREsGpPrJIkq5L5RQzh8CoIrmcsXZZ9cKKZGWtc9A6sSGncb2nJGvBQouchIMpXh8fhuJlGeKW6ggsDV2cggPIdJ58Dm98V5+y0+LZ/EVUw55lJFeBn+RxjXlFX39nv/4XhmSzOnOT/NO7L0BE0IGsy5uHyaCtGJYxRCMZ6jo1BU2zxL4p6exM/0F5ejM3HxxtH86PX2tn6fWJegDj1hb2OxY8Zld8iktRqaYEJlfBcbfFOQ2zq15Wil73PtlNPmFh3GWPVGvj07xQ54IaddPCrf8GMe5U26en3B2g==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(376014)(36860700016)(23010399003)(7416014)(11063799006)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021123027099003)(261022105027099003)(261009223027099003)(56012099006)(261026140227099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	hkyWqJUfhFc5hzIj/9ttbVCT2ANVz3q/M3sSUsMkDDWdov3lXTI+Yy8WVnQCSgeney2Li8FfBQ/OmUDtEnsNKjY+1SJEXOS5EfVCIsoelqutTc4RJH7JnnDR9mwK5uPcjhmkBS0MuSLBHKPaBCFL6ojQvtyTzptuQ6W0lMIulS7Rh/RNIgrLtLcXMemM20JB2UMVDFAjwoaQiYOI58/N53LkKXWzu2KxB2yc96lnsmggO10rrqUmPIFpekRX1DKU+8Ad8iVRXE8eoEZ0CFBewyNP8I9gIeg0HgqeCATi4QljTdL0FJ7FNPdE5pxj42x0mvkbab7IfTJE+s309a/TR3t+pU4PKMr9+4AZd2LdWP4owc0Yv0jgpcoNHD3yQjnMb/st4I8Fr/8hbQuk6BbYdV0DnOZ6OpclvFooZ7G50Op7f1TxLitC9iUxIvDfG5Om
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:45:10.4993
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07cde823-d48a-4949-d1fc-08df56dcf495
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509E9.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA3PR10MB9270
+Content-Transfer-Encoding: 8bit
 
-When the private structure can't be allocated, sdmmc_variant_init()
-continues without the delay block, so tuning silently stops being
-available.
+Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
+acm->work into the single delayed work acm->dwork so that RX stall
+recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
+acm->dwork.
 
-Now that the variant init can return an error, fail the probe with
--ENOMEM instead. A missing or unmappable delay block region is still
-silently ignored, as the delay block is optional.
+When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
+acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
+(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
+pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
+schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
+is already set on acm->dwork, queue_delayed_work_on() is a no-op and
+leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
+to 500 ms.
 
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+Because acm_tty_chars_in_buffer() returns
+(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (typically >=
+WAKEUP_CHARS while even a single write URB is in flight, e.g. 1280 bytes
+on 64-byte full-speed bulk endpoints), any userspace writer polling for
+EPOLLOUT (such as pyserial with a write timeout shorter than 500 ms)
+sleeps on tty->write_wait and suffers a spurious write timeout even
+after the URB has completed.  Sharing acm->dwork also stalls TX wakeups
+behind synchronous usb_clear_halt() calls during EVENT_RX_STALL
+recovery.
+
+Move tty_port_tty_wakeup() onto a dedicated struct work_struct
+(acm->wakeup_work), matching usb_serial_port_work() in usb-serial, and
+keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork.
+
+Keep EVENT_TTY_WAKEUP in acm->flags and transfer one write URB's
+autopm reference to it on the 0 -> 1 transition so that suspend and
+disconnect never lose a wakeup event or wedge runtime PM:
+- In acm_write_bulk(), mark wb unused and decrement acm->transmitting
+  under acm->write_lock, keeping the URB's autopm reference when
+  test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags) transitions 0 -> 1
+  (and dropping it immediately if EVENT_TTY_WAKEUP was already set).
+- In acm_wakeup_work(), clear EVENT_TTY_WAKEUP via test_and_clear_bit(),
+  call tty_port_tty_wakeup(), and drop the transferred autopm reference
+  via usb_autopm_put_interface_async(), cleanly re-arming autosuspend
+  even when autosuspend_delay_ms is 0.
+- In acm_suspend(), also return -EBUSY on autosuspend while
+  EVENT_TTY_WAKEUP is pending, and cancel acm->wakeup_work leaving
+  EVENT_TTY_WAKEUP and its autopm reference intact across system sleep.
+- In acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
+  and EVENT_TTY_WAKEUP is still set; otherwise clear EVENT_TTY_WAKEUP
+  and drop its autopm reference.
+- In acm_disconnect(), after cancelling acm->wakeup_work, clear any
+  pending EVENT_TTY_WAKEUP and drop its autopm reference via
+  usb_autopm_put_interface_no_suspend().
+
+Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
 ---
- drivers/mmc/host/mmci_stm32_sdmmc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v3:
+- Transfer one write URB's autopm reference to EVENT_TTY_WAKEUP on the
+  0 -> 1 transition in acm_write_bulk() and release it in
+  acm_wakeup_work() (after tty_port_tty_wakeup()), acm_resume() (when
+  the port is not initialized), and acm_disconnect() (after
+  cancel_work_sync()). This avoids wedging zero-delay runtime PM
+  (autosuspend_delay_ms == 0) if acm_suspend(PMSG_IS_AUTO) returns
+  -EBUSY while EVENT_TTY_WAKEUP is pending (reported by Sashiko review).
+- Link to v2: https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
 
-diff --git a/drivers/mmc/host/mmci_stm32_sdmmc.c b/drivers/mmc/host/mmci_stm32_sdmmc.c
-index 9c4098ce9b73..322bfe0a0945 100644
---- a/drivers/mmc/host/mmci_stm32_sdmmc.c
-+++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
-@@ -761,7 +761,7 @@ int sdmmc_variant_init(struct mmci_host *host)
- 
- 	priv = devm_kzalloc(mmc_dev(host->mmc), sizeof(*priv), GFP_KERNEL);
- 	if (!priv)
--		return 0;
-+		return -ENOMEM;
- 
- 	dlyb = &priv->dlyb;
- 	dlyb->base = base;
+Changes in v2:
+- Keep EVENT_TTY_WAKEUP in acm->flags and reschedule acm->wakeup_work in
+  acm_resume() across suspend/resume (reported by Oliver Neukum).
+- Link to v1: https://lore.kernel.org/r/20261209220405.68881-1-chinmay.singhania@gmail.com
 
+ drivers/usb/class/cdc-acm.c | 39 ++++++++++++++++++++++++++++++-------
+ drivers/usb/class/cdc-acm.h |  3 ++-
+ 2 files changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 6281b18..ce81a0a 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -606,10 +606,26 @@ static void acm_write_bulk(struct urb *urb)
+ 			status);
+ 
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+-	acm_write_done(acm, wb);
++	wb->use = false;
++	acm->transmitting--;
++	/*
++	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so the
++	 * device cannot autosuspend before acm_wakeup_work() runs.
++	 */
++	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		usb_autopm_put_interface_async(acm->control);
+ 	spin_unlock_irqrestore(&acm->write_lock, flags);
+-	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
+-	schedule_delayed_work(&acm->dwork, 0);
++	schedule_work(&acm->wakeup_work);
++}
++
++static void acm_wakeup_work(struct work_struct *work)
++{
++	struct acm *acm = container_of(work, struct acm, wakeup_work);
++
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
++		tty_port_tty_wakeup(&acm->port);
++		usb_autopm_put_interface_async(acm->control);
++	}
+ }
+ 
+ static void acm_softint(struct work_struct *work)
+@@ -633,9 +649,6 @@ static void acm_softint(struct work_struct *work)
+ 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
+ 				acm_submit_read_urb(acm, i, GFP_KERNEL);
+ 	}
+-
+-	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
+-		tty_port_tty_wakeup(&acm->port);
+ }
+ 
+ /*
+@@ -1418,6 +1431,7 @@ made_compressed_probe:
+ 	acm->ctrlsize = ctrlsize;
+ 	acm->readsize = readsize;
+ 	acm->rx_buflimit = num_rx_buf;
++	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
+ 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
+ 	init_waitqueue_head(&acm->wioctl);
+ 	spin_lock_init(&acm->write_lock);
+@@ -1650,6 +1664,9 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	tty_port_tty_vhangup(&acm->port);
+ 
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
++	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
++		usb_autopm_put_interface_no_suspend(acm->control);
+ 
+ 	tty_unregister_device(acm_tty_driver, acm->minor);
+ 
+@@ -1679,7 +1696,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	spin_lock_irq(&acm->write_lock);
+ 	if (PMSG_IS_AUTO(message)) {
+-		if (acm->transmitting) {
++		if (acm->transmitting || test_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
+ 			spin_unlock_irq(&acm->write_lock);
+ 			return -EBUSY;
+ 		}
+@@ -1692,6 +1709,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
+ 
+ 	acm_poison_urbs(acm);
+ 	cancel_delayed_work_sync(&acm->dwork);
++	cancel_work_sync(&acm->wakeup_work);
+ 	acm->urbs_in_error_delay = 0;
+ 
+ 	return 0;
+@@ -1710,6 +1728,13 @@ static int acm_resume(struct usb_interface *intf)
+ 
+ 	acm_unpoison_urbs(acm);
+ 
++	if (tty_port_initialized(&acm->port)) {
++		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
++			schedule_work(&acm->wakeup_work);
++	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
++		usb_autopm_put_interface_async(acm->control);
++	}
++
+ 	if (tty_port_initialized(&acm->port) || (acm->quirks & ALWAYS_POLL_CTRL)) {
+ 		rv = usb_submit_urb(acm->ctrlurb, GFP_ATOMIC);
+ 
+diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
+index d245e60..6291c61 100644
+--- a/drivers/usb/class/cdc-acm.h
++++ b/drivers/usb/class/cdc-acm.h
+@@ -86,7 +86,8 @@ struct acm {
+ #		define ACM_ERROR_DELAY	3
+ 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
+ 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
+-	struct delayed_work dwork;		        /* work queue entry for various purposes */
++	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
++	struct delayed_work dwork;			/* work queue entry for error recovery */
+ 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
+ 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
+ 	struct async_icount iocount;			/* counters for control line changes */
 -- 
-2.43.0
+2.39.5 (Apple Git-154)
 
