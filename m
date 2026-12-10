@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918232;
-	b=S/sq1bHrdKvAp3M8YUX2uoKndTXbLfkLDJmkAfq0gCGqNEl4z0DCTx3E/J2ECSWqidZa
-	 BnwQkOCR4BFwCv7ErOjaAP4hOFBdCVGWS0sM6i9F7REPQhq2nGADIwiTvIXP+fL5o2RWi
-	 1MUVmXGRayveB9KKlchKSpcdlsO1zdEr1JAY7lH9+0SIXCyYu4m9E/Ht96WvDVrFIYPYG
-	 yNqT/cTgQLRMwpmIRITBiyEUQ9gsykz5GXOTBg50cWxuBuwx7ldVRU3nx3nHhczu/aj7P
-	 WP635JPFMUwjsfkRa6LdcB+/NO1VFQdXVFG8/3pA0+F8lLRZ6LMJRIj8r+eWFAct2tg==
+	t=1796918242;
+	b=DOv5nPo6HFQL+qqIArw5mPSG7gwXmwUVvS6E9GKjtQdiG1slO2/HR9tUnjUN9EMZ4/Eb
+	 2ORCnp0zvwf0q/E6VZul6Gmsv2HYWKvuy2sP6QJrbBXkLKksgMLObvsBVCk9nFd5Si0sY
+	 Wj/tqGITClYYZKgt5+df9+e4wl6anTCEu3Ox2StuxCcTFT4/7pLawkeS0m22g0jxYkNKb
+	 xOD3CkeNja1JmIVc4duUihyIFNCiAJG+kguhoVNvbo8Hi8pImbWcRfCtMMZA1fPUxHgXx
+	 +XTa8xejDwhSCqjCuBrYZ0dDn5icBPOMvkmy9PdJgAjmkl/smUYwtfWPgGt3FM9zzfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918232;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
-	b=SzEPskzVBMPUV1wvI3K1/hp7l252FP3ROTr8fh8RSfRv+Rr2X499FtK0tRVkq1fa2kHS
-	 25mEY7bkYUyXeL2JcqF6f2vjGfAsWBoEeNa2RFyYIgmY2DRlzskLkq9aInhCXpKkt5pig
-	 RUilYRit+XsuhIrM1ijZWEmeSdRCvAlVBRgLBpvYW4Vza0b73KRXOgET79XWWEq5b5DO3
-	 5vFjYzJARPF7aQYZ+Dd9gNeLpcFM6x+E4dAgZO+LcDWyqym8CbgrGOHc2bWDYTLSEUTjq
-	 6eBsXYtlt2UN3+e8CQnmcqSK4plAUDbDsEpQfCQcjMTWLQJ1cQiZGkaWmYwglYwyvhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918242;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=r0SzNfl31r8nbmlT28SMQpjnkFQEkWWGjduEDCCzYuY=;
+	b=lSmtz/uoGtDfHaW6PbCzbwr7eL7tdE3V/nUw31+LkrS/UCG97155jF0K+i+wIweBpv2h
+	 TIGCFAiJHJwqf1F4C3qaIpYvbbL+hwns+Tun2S8X1+FAFr9c1JX12jMOe2ymSxBDB9hRZ
+	 paculhLxNn6u1i8LUCe+WLfCii8UXyZaLJJxjyaDQKuAtwaLRDTTqfQu+/jSfgVrH1SxC
+	 62y9LMw2B+aqrYyQRY/2MGWxE0A3ii+7CRqKoTdC40xLIPgza6di6a6uaV9RddeKS6z+M
+	 3/V6gBQdTzPSZkUHEQJ28AGyhPmTgSZTG911wQsH9Ze3cIXcH8eQ8GAE6R2/tExL2aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=mdjGKI5q;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=cXhd6LKe;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FB8606A31A;
-	Thu, 10 Dec 2026 15:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FB8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9986C606A32E;
+	Thu, 10 Dec 2026 15:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9986C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 5770B4E4194F;
-	Thu, 10 Dec 2026 15:57:10 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2394160861;
-	Thu, 10 Dec 2026 15:57:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DB4E11ED130C;
-	Thu, 10 Dec 2026 16:57:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796918224; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
-	b=u5y5e4i3s86IJRRDviThZFIz1SMhjXN9E0liSlJ1fIF/Vin7V/NO+jqvdKSKslCwtKsFA3
-	YmslRpOs8OUXDB/nypinDrgJJsfrOPrrUf+QXW0QrHtaaOb67dBtaV+byGtLjOKot61BTx
-	qi/UJVOARzGNKoJ/ra7IhyRgNdAFadKLnenYN+u9u61hZNnsF+qvJAbWCtaCmmI78z/UCT
-	Z43yr9hSxA2A4c+1ctf9pe82AD/LK57tno3ekD1wJ1qnlim0s5Wsp8nMOCopyAmp6hL0jl
-	GyMLurXDbo0DT3XNLdZxl+YkJJmdUWMCftNhaEfJPOfYGOulnviJk3w2gygvIQ==
-From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	davem@davemloft.net,
-	Willem de Bruijn <willemb@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	thomas.petazzoni@bootlin.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for ethtool EEE
-Date: Thu, 10 Dec 2026 16:56:29 +0100
-Message-ID: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=mdjGKI5q;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=cXhd6LKe
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADHmvu071705;
+	Thu, 10 Dec 2026 10:57:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=r0SzNfl31r8nbmlT28SMQpjnkFQEkWWGjduEDCCzYuY=; b=mdjGKI5
+	q1ySz+MANsz2vaN11Z9Tcr4bfPq1q96Xpc7HgmEZXk3Pg/3lgFkV/a3ydwZ3ezZ7
+	CzzYdVNsYIMCn9yvy6pEiQcuoqL3ws/DllT6QMttHhqrWP6OK5hxI6/Zt2gfGl9O
+	a3yw8YQsP5IgXz6GRN/cxU+M6m/me9OaaJxIJ0yVkAyxf4pDmnMj5hmf7AIiw75C
+	4TKi4ZnNBa0MOJBKhDjsxblZsiZmN43LAuCnwzYyZ9MMnWNg2tPDaKaP85wMYOQN
+	XLx20efpBqVol2da12lFTeYXNRaLVFSyoty9agZEcgxVrt5ptbGmlRj6XZHeAyFb
+	9DPPTb7F8cLhmeA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=r0SzN
+	fl31r8nbmlT28SMQpjnkFQEkWWGjduEDCCzYuY=; b=cXhd6LKe9BhUQOZ7k1a1M
+	fisXGFJppogjCq2LO+QYjmo8jvPic4lt1YRPkftMLEuJWumhbH3ML88sb09Ofpea
+	LOkLiW+orQb2cvspwaZuctobeWjkFFj/oQdLn6YnZCoAeK0lcJjI1aFk8fJCHAHk
+	MkKrjsH5taNS1LcciKd/e1mptoJSxmtfNKAKJ8keKZ3gMHC3vce7IV3qRow7l6eu
+	J8CxAiBn8Am5+u/GVqMF6oZ5xnsDQPTkUsCKzmcNaHNsSfKEFz1BtwvTUu2DU5AJ
+	Tj0b9c7BqpwQ4zO7ooBLDrX0P1Z+N8eRJ3hX2BoTj+YSIWlZlTkFdzyWO2rj28b1
+	Q==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jew8hject-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 10:57:17 -0500 (EST)
+Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BAFvGIp044425
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 10:57:16 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 10:57:16 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 10:57:16 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Thu, 10 Dec 2026 10:57:16 -0500
+Received: from HYB-e1y2fvUQ3cx ([10.66.6.191])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BAFv3P0014116;
+	Thu, 10 Dec 2026 10:57:05 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Date: Thu, 10 Dec 2026 16:52:30 +0100
+Subject: [PATCH v2 18/18] iio: adc: ad4170-4: Add support for AD4171-8,
+ AD4190-8 and AD4195-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,595 +98,344 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Message-ID: <20261210-ad419x-release-v2-18-f51041539ebe@analog.com>
+References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
+In-Reply-To: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+        =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
+        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796917961; l=11105;
+ i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
+ bh=HEydg5T3CLdvFWfMWDC9AxLRO8e5Lce2N8qIVqm/vgQ=;
+ b=IrVYwXZ5ngbGbRrLBh/klerR9KE4Mqv7oaFDqy+DBxaK+G+kNr7rsUAs9JPjYpRzo8mi4NS53
+ 3Wwr0G0TDMWBkd0F/VF679eGEOCfx0FwwnWbrUCzdAD9xoDrM40fF09
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-GUID: GQnTxfsXWlJDTTXvocnvCxZAovo757IT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX693UWeMnG9/J
+ gkmtP0JFw9Aqdc8hojDf5qhY5MjRjEKKeLeBipGS/hE3QsoW04fyqkQCpGNFUAjLojDT9vENS2V
+ 5PwH3RSHVE7zmyL4uj7cX5Z8y69CBo0rR2QVB20IVwEHEB7J7TJuqPosDUH2Fke8dp4oleNzvtT
+ 5lxnZdMwOnaHf4uukMCmuUq15PMhP0p+VDBgkhb0z3QP5fr1nGN/Im1orEfJj1Bv1nRETbidvYM
+ WyzClp3g6u9oCrGMLnu/pqXOtjd2GOCGZCEloHrxWLVtygh1JyBtN2U8lrYrDooRYQ15rvhAYfI
+ RPtq+FVbQ75AsGdNyNfMa87OQRUpZ7oo+lnh2QRt8rdIMn/OjHD83X2s74EYq0xPq7mIE2jA4Sf
+ 0LY/7JrVK5kS3LTwEFSHc4nnPht4hjuUT86ytnXDIOo85K9gOQuicAheYtgY8RJocwF51bLO1Z5
+ 8Mhn9YaGolUFG2hXJog==
+X-Authority-Analysis: v=2.4 cv=e8GT2qp/ c=1 sm=1 tr=0 ts=6b1acbdd cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8
+ a=D28nho7qLnZghlVwDV0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX1lu3NNTjvATk
+ klJv7Q77IXBIfRnMIFk7d6kKhOsmYMvsDHPvj3PscQU8lyhZf67DMLlvu5+uG0euh4Y7RufT/iA
+ YMVfkVcQUbvvIVAmONE9rzSktg3edRLctdYPl7Q1Xu19StjY1/7r
+X-Proofpoint-ORIG-GUID: GQnTxfsXWlJDTTXvocnvCxZAovo757IT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
+ phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100063
 
-Implement EEE kselftests to validate driver's EEE behaviour. It
-validates how they report their EEE settings, react to configuration,
-and that the HW negotiates and advertises EEE as expected and documented
-in 802.3 C78.
+The AD4171-8, AD4190-8, and AD4195-8 are eight differential input members
+of the AD4170 family. They expose analog inputs AIN0 to AIN15 plus a
+dedicated AINCOM pin. The AD4190-8 and AD4195-8 have no integrated DAC and
+share the AD4190-4 sinc5 FS range and clock divider, while the AD4171-8
+keeps the AD4170-4 feature set, so its maximum output data rate is
+500 kSPS.
 
-No traffic tests are implemented, we only validate the ethtool behaviour
-and not that we actually enter LPI.
+Move the remaining per-device difference, the analog pin count, into
+chip_info so input validation adapts at runtime. That also lifts the
+adi,vbias-pins count limit to the nine analog input pins the four input
+devices actually have.
 
-Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+AINCOM (input number 16) can be the positive or negative input of a
+channel on these parts. Accept it during channel input validation, and
+track its use separately from pins_fn[], which only tracks the regular
+analog input pins, so that AINCOM follows the same rules as those pins
+when shared between channel inputs and excitation current outputs.
+
+CURRENT_SOURCEn I_OUT_PIN accepts the same set of inputs, so excitation
+pin validation follows the analog pin count as well and accepts AINCOM
+where it exists.
+
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- .../testing/selftests/drivers/net/hw/Makefile |   1 +
- tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
- 2 files changed, 554 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
+ drivers/iio/adc/Kconfig    | 10 ++++--
+ drivers/iio/adc/ad4170-4.c | 90 ++++++++++++++++++++++++++++++++++++++--------
+ 2 files changed, 84 insertions(+), 16 deletions(-)
 
-diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
-index 429cb545a4f0..dc777efed82d 100644
---- a/tools/testing/selftests/drivers/net/hw/Makefile
-+++ b/tools/testing/selftests/drivers/net/hw/Makefile
-@@ -23,6 +23,7 @@ TEST_PROGS = \
- 	devlink_rate_cross_esw.py \
- 	devlink_rate_tc_bw.py \
- 	devmem.py \
-+	eee.py \
- 	ethtool.sh \
- 	ethtool_extended_state.sh \
- 	ethtool_mm.sh \
-diff --git a/tools/testing/selftests/drivers/net/hw/eee.py b/tools/testing/selftests/drivers/net/hw/eee.py
-new file mode 100755
-index 000000000000..4aad43b8ffb0
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/hw/eee.py
-@@ -0,0 +1,553 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+Driver-related behavior tests for Energy Efficient Ethernet (EEE).
-+"""
-+
-+import errno
-+
-+from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
-+from lib.py import NetDrvEpEnv
-+from lib.py import cmd, defer, ethtool, ip
-+from lib.py import ksft_disruptive, ksft_variants, ksft_run
-+from lib.py import ksft_eq, ksft_exit, ksft_pr
-+from lib.py import ethtool_ret, forced_link_settings, onoff
-+from lib.py import peer_carrier_changes, wait_for_peer_link_change
-+from lib.py import require_controllable_lp, require_link_autoneg
-+from lib.py import wait_for_aneg, wait_for_link
-+
-+def _get_eee(ifname, host=None):
-+    """ get eee : ethtool --show-eee """
-+    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
-+    if ret != 0:
-+        return ret, None
-+
-+    status = data.get("status", "not supported")
-+    return 0, {
-+        "supported": set(data.get("supported-eee-link-modes", [])),
-+        "advertised": set(data.get("advertised-eee-link-modes", [])),
-+        "enabled": status in ("active", "inactive"),
-+        "active": status == "active",
-+        # ethtool only shows the tx timer when tx-lpi is enabled
-+        "tx_lpi": "tx-lpi" in data,
-+        "tx_timer": data.get("tx-lpi"),
-+    }
-+
-+def _get_eee_lp_advertising(ifname, host=None):
-+    """ Return the errcode and the EEE lp_advertised linkmodes, if any. """
-+    ret, link = ethtool_ret(f"{ifname}", host=host)
-+    if ret != 0:
-+        raise KsftFailEx(f"ethtool {ifname} failed: {errno.errorcode.get(ret, ret)}")
-+
-+    if "link-partner-advertised-link-modes" not in link:
-+        ksft_pr(f"Warning: {ifname} does not report the LP's advertising")
-+        return errno.EOPNOTSUPP, None
-+
-+    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
-+    if ret != 0:
-+        return ret, None
-+
-+    return 0, set(data.get("link-partner-advertised-eee-link-modes", []))
-+
-+def get_local_eee_lp_advertising(cfg):
-+    """ Return the errcode and the local EEE lp_advertised linkmodes, if any. """
-+    return _get_eee_lp_advertising(cfg.ifname)
-+
-+def get_peer_eee_lp_advertising(cfg):
-+    """ Return the errcode and the peer EEE lp_advertised linkmodes, if any. """
-+    return _get_eee_lp_advertising(cfg.remote_ifname, host=cfg.remote)
-+
-+def get_local_eee(cfg):
-+    """ get eee on the local device """
-+    return _get_eee(cfg.ifname)
-+
-+def get_peer_eee(cfg):
-+    """ get eee on peer """
-+    return _get_eee(cfg.remote_ifname, host=cfg.remote)
-+
-+def set_local_eee(cfg, eee=None, tx_lpi=None, advertise=None):
-+    """ set eee : ethtool --set-eee """
-+    params = ""
-+    if eee is not None:
-+        params += f" eee {onoff(eee)}"
-+    if tx_lpi is not None:
-+        params += f" tx-lpi {onoff(tx_lpi)}"
-+    if advertise is not None:
-+        # The modes we don't want have to be turned off explicitly
-+        _, cur = get_local_eee(cfg)
-+        modes = sorted(cur["supported"] | advertise)
-+        params += " advertise " + " ".join(f"{m} {onoff(m in advertise)}"
-+                                           for m in modes)
-+
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    ret, _ = ethtool_ret(f"--set-eee {cfg.ifname}{params}", is_get=False)
-+    if ret not in (0, errno.EOPNOTSUPP, errno.EINVAL):
-+        raise KsftFailEx(f"EEE set on {cfg.ifname} failed: {ret}")
-+
-+    return ret
-+
-+def set_peer_eee(cfg, eee):
-+    """ set eee on peer : ethtool --set-eee """
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    ret, _ = ethtool_ret(f"--set-eee {cfg.remote_ifname} eee {onoff(eee)}",
-+                         is_get=False, host=cfg.remote)
-+    if ret != 0:
-+        raise KsftSkipEx(f"Can't set eee {onoff(eee)} on peer: "
-+                         f"{errno.errorcode.get(ret, ret)}")
-+
-+def wait_for_eee_aneg(cfg):
-+    """ Wait for a renegotiation to complete, on both ends """
-+    wait_for_aneg(cfg)
-+
-+    # An EEE change doesn't always renegotiate the link, so it's fine if the
-+    # peer doesn't see a link change.
-+    wait_for_peer_link_change(cfg, cfg.lp_carrier_changes)
-+    wait_for_link(cfg)
-+
-+def eee_modes_in_use(cfg, modes):
-+    """ Return the modes that match the current speed, on a full-duplex link """
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+    if "speed" not in link or link.get("duplex", "Full") != "Full":
-+        return set()
-+
-+    return {m for m in modes
-+            if m.endswith("/Full") and m.startswith(f"{link['speed']}base")}
-+
-+def require_eee_in_use(cfg, eee, peer):
-+    """ Skip if both ends can't do EEE at the current link speed """
-+    if not eee_modes_in_use(cfg, eee["supported"] & peer["supported"]):
-+        raise KsftSkipEx("No common EEE mode at the current link speed")
-+
-+def check_local_eee_config(cfg, expected, note):
-+    """ Check that the local EEE configuration is the passed one """
-+    _, eee = get_local_eee(cfg)
-+    for param in ("enabled", "tx_lpi", "tx_timer", "advertised"):
-+        ksft_eq(eee[param], expected[param], f"{param}, {note}")
-+
-+def restore_local_eee(cfg, eee):
-+    """ Restore the local EEE configuration """
-+    if eee["advertised"]:
-+        set_local_eee(cfg, eee=True, advertise=eee["advertised"])
-+    set_local_eee(cfg, eee=eee["enabled"], tx_lpi=eee["tx_lpi"])
-+    try:
-+        wait_for_aneg(cfg)
-+    except TimeoutError:
-+        pass
-+
-+def restore_peer_eee(cfg, eee):
-+    """ Restore the peer's EEE configuration """
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    cmd(f"ethtool --set-eee {cfg.remote_ifname} eee {onoff(eee)}",
-+        host=cfg.remote, fail=False)
-+    try:
-+        wait_for_eee_aneg(cfg)
-+    except TimeoutError:
-+        pass
-+
-+def link_setup(cfg):
-+    """ Local interface admin up, link aneg on, carrier on """
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+    if "auto-negotiation" not in link:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't report its link modes")
-+
-+    ip(f"link set {cfg.ifname} up")
-+    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
-+        ethtool(f"-s {cfg.ifname} autoneg on")
-+        if "speed" in link and "duplex" in link:
-+            defer(cmd, f"ethtool -s {cfg.ifname} autoneg off speed {link['speed']} "
-+                       f"duplex {link['duplex'].lower()}")
-+
-+    wait_for_link(cfg)
-+
-+def peer_link_setup(cfg):
-+    """ Remote interface admin up, link aneg on, carrier on """
-+    link = ethtool(f"{cfg.remote_ifname}", json=True, host=cfg.remote)[0]
-+    if "auto-negotiation" not in link:
-+        raise KsftSkipEx(f"{cfg.remote_ifname} doesn't report its link modes")
-+
-+    ip(f"link set {cfg.remote_ifname} up", host=cfg.remote)
-+    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
-+        ethtool(f"-s {cfg.remote_ifname} autoneg on", host=cfg.remote)
-+        if "speed" in link and "duplex" in link:
-+            defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg off "
-+                       f"speed {link['speed']} duplex {link['duplex'].lower()}",
-+                       host=cfg.remote)
-+
-+    wait_for_link(cfg)
-+
-+def eee_setup(cfg):
-+    """ The starting conditions every test counts on, restored on exit:
-+        - local device supports EEE
-+        - local port admin up, link autoneg on if supported
-+        - carrier on
-+
-+    Returns the local EEE parameters
-+    """
-+    ret, eee = get_local_eee(cfg)
-+    if ret == errno.EOPNOTSUPP:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't allow getting EEE")
-+    if ret != 0:
-+        raise KsftFailEx(f"EEE get on {cfg.ifname} failed: {ret}")
-+    if not eee["supported"]:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't support EEE")
-+
-+    defer(restore_local_eee, cfg, eee)
-+    link_setup(cfg)
-+
-+    return eee
-+
-+def eee_peer_setup(cfg):
-+    """ For the tests that need the link partner, restored on exit:
-+        - peer is directly connected, link autoneg on both ends
-+        - peer supports EEE, and has it enabled
-+
-+    Returns the peer's EEE parameters
-+    """
-+    peer_link_setup(cfg)
-+    require_controllable_lp(cfg)
-+    require_link_autoneg(cfg)
-+
-+    ret, peer = get_peer_eee(cfg)
-+    if ret != 0 or not peer["supported"]:
-+        raise KsftSkipEx(f"Remote {cfg.remote_ifname} doesn't support EEE")
-+
-+    defer(restore_peer_eee, cfg, peer["enabled"])
-+    if not peer["enabled"]:
-+        set_peer_eee(cfg, True)
-+        wait_for_eee_aneg(cfg)
-+        _, peer = get_peer_eee(cfg)
-+
-+    return peer
-+
-+def eee_test_supported(cfg):
-+    """ Validate that the supported EEE modes are consistent.
-+
-+    The supported EEE modes are a subset of the supported linkmodes.
-+
-+    Failing this test can happen if the MAC driver fills the supported EEE
-+    modes on its own, with the wrong linkmodes.
-+    """
-+
-+    eee = eee_setup(cfg)
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+
-+    ksft_eq(eee["supported"] - set(link.get("supported-link-modes", [])), set(),
-+            "unsupported linkmodes in supported EEE modes")
-+
-+def eee_test_advertised(cfg):
-+    """ Validate that the advertised EEE modes are consistent.
-+
-+    The local device can only advertise EEE for the modes it supports.
-+
-+    Failing this test can happen if the MAC driver fills the advertised EEE
-+    modes on its own, with the wrong linkmodes.
-+    """
-+
-+    eee = eee_setup(cfg)
-+
-+    ksft_eq(eee["advertised"] - eee["supported"], set(),
-+            "unsupported EEE modes in advertised EEE modes")
-+
-+def eee_test_active(cfg):
-+    """ Validate that the EEE status matches what both ends advertise.
-+
-+    EEE is reported as active only when it's enabled, and when both the local
-+    device and the peer advertise it for the speed the link runs at.
-+
-+    Failing this test can happen if the MAC driver reports EEE as active
-+    without looking at the negotiation result.
-+    """
-+
-+    eee = eee_setup(cfg)
-+    link = ethtool(f"{cfg.ifname}", json=True)[0]
-+
-+    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-+    if ret != 0:
-+        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
-+
-+    common = eee["advertised"] & lp_adv
-+    active = eee["enabled"] and link.get("auto-negotiation") and \
-+             eee_modes_in_use(cfg, common)
-+    ksft_eq(eee["active"], bool(active), "EEE active")
-+
-+@ksft_variants([
-+    KsftNamedVariant("eee off tx-lpi off", {"eee": False, "tx_lpi": False}),
-+    KsftNamedVariant("eee off tx-lpi on", {"eee": False, "tx_lpi": True}),
-+    KsftNamedVariant("eee on tx-lpi off", {"eee": True, "tx_lpi": False}),
-+    KsftNamedVariant("eee on tx-lpi on", {"eee": True, "tx_lpi": True}),
-+])
-+@ksft_disruptive
-+def eee_test_set_param(cfg, settings):
-+    """ Validate that the 'eee' and 'tx-lpi' parameters can be configured
-+        independently.
-+
-+    'eee' controls whether we advertise EEE to the link partner, while 'tx-lpi'
-+    controls whether the MAC asserts LPI on its TX path once EEE is negotiated.
-+
-+    Both are the user intent : we must read back what was configured, even if
-+    EEE doesn't end up being active on the link.
-+
-+    phylib and phylink keep track of these parameters. MAC drivers are expected
-+    to call phy_ethtool_set_eee() or phylink_ethtool_set_eee() in their
-+    .set_eee() ops, and to only enable LPI when told to, through
-+    phydev->enable_tx_lpi or phylink's .mac_enable_tx_lpi().
-+
-+    Failing this test can happen if :
-+     - The MAC driver keeps its own copy of the EEE configuration
-+     - The MAC driver reports the negotiated EEE status in .get_eee() instead
-+       of the configured parameters
-+     - The MAC driver uses the same control bit for both 'eee' and 'tx-lpi'
-+    """
-+
-+    before = eee_setup(cfg)
-+
-+    # Set 'eee', then 'tx-lpi'
-+    if set_local_eee(cfg, eee=settings["eee"]) != 0:
-+        raise KsftSkipEx(f"eee {onoff(settings['eee'])} not supported")
-+    wait_for_aneg(cfg)
-+
-+    if set_local_eee(cfg, tx_lpi=settings["tx_lpi"]) != 0:
-+        raise KsftSkipEx(f"tx-lpi {onoff(settings['tx_lpi'])} not supported")
-+    wait_for_aneg(cfg)
-+
-+    # We must read back what we configured
-+    _, eee = get_local_eee(cfg)
-+    ksft_eq(eee["enabled"], settings["eee"], "eee")
-+    ksft_eq(eee["tx_lpi"], settings["tx_lpi"], "tx-lpi")
-+
-+    # The other parameters must not change
-+    if eee["tx_lpi"] and before["tx_lpi"]:
-+        ksft_eq(eee["tx_timer"], before["tx_timer"], "tx-timer")
-+    if before["advertised"]:
-+        ksft_eq(eee["advertised"], before["advertised"],
-+                "advertised EEE modes")
-+
-+    # EEE can't be active when disabled
-+    if not settings["eee"]:
-+        ksft_eq(eee["active"], False, "EEE active")
-+
-+    # Setting the same parameters again must work, and change nothing
-+    ksft_eq(set_local_eee(cfg, eee=settings["eee"], tx_lpi=settings["tx_lpi"]), 0)
-+    check_local_eee_config(cfg, eee, "same params set again")
-+
-+def check_eee_advertising(cfg):
-+    """ Check that each end sees the EEE modes the other one advertises """
-+    _, local = get_local_eee(cfg)
-+    _, peer = get_peer_eee(cfg)
-+    adv = local["advertised"]
-+
-+    # check lp_adv on remote
-+    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
-+    if ret == 0:
-+        ksft_eq(lp_adv - adv, set(),
-+                "EEE modes seen by the LP, not advertised")
-+        ksft_eq((adv & peer["supported"]) - lp_adv, set(),
-+                "EEE modes advertised, not seen by the LP")
-+
-+    # check lp_adv if available
-+    if not peer["advertised"]:
-+        ksft_pr(f"Warning: {cfg.remote_ifname} does not report its EEE advertising")
-+        return
-+
-+    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-+    if ret == 0:
-+        ksft_eq(lp_adv & local["supported"],
-+                peer["advertised"] & local["supported"],
-+                "link partner advertised EEE modes")
-+
-+@ksft_disruptive
-+def eee_test_advertise(cfg):
-+    """ Validate that the peer sees the EEE modes advertised by the local
-+        device, and vice versa.
-+
-+    We advertise one EEE mode at a time. The LP must report that mode, and no
-+    other, in its lp_advertised modes. On our side, lp_advertised must show
-+    what the LP advertises.
-+
-+    Failing this test can happen if :
-+     - The driver ignores the requested modes, and advertises all it supports
-+     - There's a bug in the PHY driver's configuration of the advertised EEE
-+       modes.
-+    """
-+
-+    eee = eee_setup(cfg)
-+    eee_peer_setup(cfg)
-+
-+    for mode in eee["supported"]:
-+        # Advertise that EEE mode only
-+        ksft_eq(set_local_eee(cfg, eee=True, advertise={mode}), 0)
-+        wait_for_eee_aneg(cfg)
-+
-+        _, cur = get_local_eee(cfg)
-+        ksft_eq(cur["advertised"], {mode}, "advertised EEE modes")
-+        check_eee_advertising(cfg)
-+
-+@ksft_disruptive
-+def eee_test_advertise_disabled(cfg):
-+    """ Validate that we don't advertise EEE when it's disabled.
-+
-+    This runs with 'eee off', or as-is on devices that don't support EEE at
-+    all. In both cases the LP must not see any EEE mode from us.
-+
-+    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
-+    EEE is disabled, which is also the case when the MAC driver never called
-+    phy_support_eee().
-+
-+    Failing this test likely means that the PHY keeps advertising EEE on its
-+    own, either because nothing clears its advertisement, or because the PHY
-+    driver uses the wrong register for it.
-+    """
-+
-+    ret, eee = get_local_eee(cfg)
-+    has_eee = ret == 0 and bool(eee["supported"])
-+    if has_eee:
-+        eee_setup(cfg)
-+    else:
-+        link_setup(cfg)
-+    eee_peer_setup(cfg)
-+
-+    # Disable EEE, if we have it
-+    if has_eee:
-+        ksft_eq(set_local_eee(cfg, eee=False), 0)
-+        wait_for_eee_aneg(cfg)
-+
-+    # check lp_adv on remote
-+    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
-+    if ret != 0:
-+        raise KsftSkipEx("Remote device doesn't report the LP's advertising")
-+    ksft_eq(lp_adv, set(), "EEE modes seen by the LP")
-+
-+@ksft_disruptive
-+def eee_test_autoneg_resolution(cfg):
-+    """ Validate that the EEE status follows what the LP advertises.
-+
-+    EEE can't work without negociation, so when the peer stops advertising it,
-+    EEE can't be active on our side anymore, and it must be active again once
-+    the peer re-enables it.
-+    In the meantime, the local device must save the user intent and must not
-+    change.
-+
-+    phylib re-evaluates the EEE status every time the link comes up, and tells
-+    the MAC whether to use LPI through phydev->enable_tx_lpi, or through
-+    phylink's .mac_enable_tx_lpi() and .mac_disable_tx_lpi().
-+
-+    Failing this test can happen if :
-+     - The MAC driver only sets EEE up once, e.g. at open time
-+     - The MAC driver overwrites the user configuration with the negotiation
-+       result
-+    """
-+
-+    eee = eee_setup(cfg)
-+    peer = eee_peer_setup(cfg)
-+    require_eee_in_use(cfg, eee, peer)
-+
-+    # Enable EEE and advertise all the supported EEE modes
-+    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
-+        raise KsftSkipEx("eee on tx-lpi on not supported")
-+    wait_for_eee_aneg(cfg)
-+
-+    _, config = get_local_eee(cfg)
-+    ksft_eq(config["active"], True, "EEE active")
-+
-+    # Disable EEE on the LP
-+    set_peer_eee(cfg, False)
-+    wait_for_eee_aneg(cfg)
-+
-+    # EEE isn't active anymore, and our configuration is still the same
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], False, "EEE active, LP eee off")
-+    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-+    if ret == 0:
-+        ksft_eq(lp_adv, set(), "link partner advertised EEE modes")
-+    check_local_eee_config(cfg, config, "LP eee off")
-+
-+    # Re-enable EEE on the LP
-+    set_peer_eee(cfg, True)
-+    wait_for_eee_aneg(cfg)
-+
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], True, "EEE active, LP eee on")
-+
-+@ksft_disruptive
-+def eee_test_forced_link(cfg):
-+    """ Validate that EEE isn't active when the link isn't negotiated.
-+
-+    The EEE abilities are exchanged during the link autonegotiation (802.3
-+    Clause 78.3). With link autoneg off we don't know what the LP supports, so
-+    EEE can't be active, even if both ends are configured for it. Our
-+    configuration is the user intent and must not change, and EEE must be
-+    active again when link autoneg is re-enabled.
-+
-+    Failing this test can happen if :
-+     - The EEE status isn't re-evaluated when the link comes up without autoneg
-+     - The EEE status relies on what the LP advertised before autoneg was
-+       disabled
-+    """
-+
-+    eee = eee_setup(cfg)
-+    peer = eee_peer_setup(cfg)
-+    require_eee_in_use(cfg, eee, peer)
-+
-+    # Enable EEE and advertise all the supported EEE modes
-+    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
-+        raise KsftSkipEx("eee on tx-lpi on not supported")
-+    wait_for_eee_aneg(cfg)
-+
-+    _, config = get_local_eee(cfg)
-+    ksft_eq(config["active"], True, "EEE active")
-+
-+    # Disable link autoneg, at the speed and duplex the link runs at
-+    forced = forced_link_settings(cfg)
-+    if not forced:
-+        raise KsftSkipEx("Can't tell what to force the link at")
-+
-+    ret, _ = ethtool_ret(f"-s {cfg.remote_ifname} autoneg off {forced}",
-+                         is_get=False, host=cfg.remote)
-+    if ret != 0:
-+        raise KsftSkipEx(f"Can't force the peer's link at {forced}")
-+    remote_restore = defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg on",
-+                           host=cfg.remote)
-+
-+    ret, _ = ethtool_ret(f"-s {cfg.ifname} autoneg off {forced}",
-+                         is_get=False)
-+    if ret != 0:
-+        raise KsftSkipEx(f"Can't force the link at {forced}")
-+    local_restore = defer(cmd, f"ethtool -s {cfg.ifname} autoneg on")
-+
-+    try:
-+        wait_for_aneg(cfg)
-+    except TimeoutError as e:
-+        raise KsftSkipEx(f"No link when forced at {forced}") from e
-+
-+    # EEE isn't active anymore, and our configuration is still the same
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], False, "EEE active, link autoneg off")
-+    check_local_eee_config(cfg, config, "link autoneg off")
-+
-+    # Re-enable autoneg
-+    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-+    remote_restore.exec()
-+    local_restore.exec()
-+    wait_for_eee_aneg(cfg)
-+
-+    _, cur = get_local_eee(cfg)
-+    ksft_eq(cur["active"], True, "EEE active, link autoneg on")
-+
-+def main():
-+    """ Entry point """
-+    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
-+        ksft_run([eee_test_supported,
-+                  eee_test_advertised,
-+                  eee_test_active,
-+                  eee_test_set_param,
-+                  eee_test_advertise,
-+                  eee_test_advertise_disabled,
-+                  eee_test_autoneg_resolution,
-+                  eee_test_forced_link,
-+                  ],
-+                 args=(cfg, ))
-+    ksft_exit()
-+
-+if __name__ == "__main__":
-+    main()
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index 82e2eb652e16..8721a5383d14 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -149,8 +149,14 @@ config AD4170_4
+ 	depends on COMMON_CLK
+ 	depends on GPIOLIB
+ 	help
+-	  Say yes here to build support for Analog Devices AD4170-4 SPI analog
+-	  to digital converters (ADC).
++	  This driver supports the following Analog Devices SPI ADCs.
++
++	    - AD4170-4
++	    - AD4171-8
++	    - AD4190-4
++	    - AD4190-8
++	    - AD4195-4
++	    - AD4195-8
+ 
+ 	  To compile this driver as a module, choose M here: the module will be
+ 	  called ad4170-4.
+diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+index aea4e74b9e53..96e4aff8d9b5 100644
+--- a/drivers/iio/adc/ad4170-4.c
++++ b/drivers/iio/adc/ad4170-4.c
+@@ -139,6 +139,7 @@
+ 
+ /* AD4170_CHAN_MAP_REG constants */
+ #define AD4170_CHAN_MAP_AIN(x)			(x)
++#define AD4170_CHAN_MAP_AINCOM			16
+ #define AD4170_CHAN_MAP_TEMP_SENSOR		17
+ #define AD4170_CHAN_MAP_AVDD_AVSS_P		18
+ #define AD4170_CHAN_MAP_AVDD_AVSS_N		18
+@@ -184,11 +185,10 @@
+ 
+ /* Device properties and auxiliary constants */
+ 
+-#define AD4170_NUM_ANALOG_PINS				9
+ #define AD4170_NUM_GPIO_PINS				4
+ #define AD4170_MAX_ADC_CHANNELS				16
+ #define AD4170_MAX_IIO_CHANNELS				(AD4170_MAX_ADC_CHANNELS + 1)
+-#define AD4170_MAX_ANALOG_PINS				8
++#define AD4170_MAX_ANALOG_PINS				16
+ #define AD4170_MAX_SETUPS				8
+ #define AD4170_INVALID_SETUP				9
+ #define AD4170_SPI_INST_PHASE_LEN			2
+@@ -363,8 +363,10 @@ struct ad4170_chip_info {
+ 	const char *name;
+ 	const unsigned int *sinc5_filt_fs_tbl;
+ 	unsigned int sinc5_filt_fs_tbl_size;
++	unsigned int num_analog_pins;
+ 	unsigned int clock_div;
+ 	unsigned int num_current_src;
++	bool has_aincom;
+ 	bool has_gpio_ac_excitation;
+ };
+ 
+@@ -372,15 +374,28 @@ static const struct ad4170_chip_info ad4170_chip_info = {
+ 	.name = "ad4170-4",
+ 	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
+ 	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
++	.num_analog_pins = 9,
+ 	.clock_div = 1,
+ 	.num_current_src = 4,
+ 	.has_gpio_ac_excitation = true,
+ };
+ 
++static const struct ad4170_chip_info ad4171_8_chip_info = {
++	.name = "ad4171-8",
++	.sinc5_filt_fs_tbl = ad4170_sinc5_filt_fs_tbl,
++	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl),
++	.num_analog_pins = 16,
++	.clock_div = 1,
++	.num_current_src = 4,
++	.has_aincom = true,
++	.has_gpio_ac_excitation = true,
++};
++
+ static const struct ad4170_chip_info ad4190_chip_info = {
+ 	.name = "ad4190-4",
+ 	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
+ 	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
++	.num_analog_pins = 9,
+ 	.clock_div = 2,
+ 	.num_current_src = 2,
+ };
+@@ -389,8 +404,29 @@ static const struct ad4170_chip_info ad4195_chip_info = {
+ 	.name = "ad4195-4",
+ 	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
+ 	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
++	.num_analog_pins = 9,
++	.clock_div = 2,
++	.num_current_src = 2,
++};
++
++static const struct ad4170_chip_info ad4190_8_chip_info = {
++	.name = "ad4190-8",
++	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
++	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
++	.num_analog_pins = 16,
++	.clock_div = 2,
++	.num_current_src = 2,
++	.has_aincom = true,
++};
++
++static const struct ad4170_chip_info ad4195_8_chip_info = {
++	.name = "ad4195-8",
++	.sinc5_filt_fs_tbl = ad4190_sinc5_filt_fs_tbl,
++	.sinc5_filt_fs_tbl_size = ARRAY_SIZE(ad4190_sinc5_filt_fs_tbl),
++	.num_analog_pins = 16,
+ 	.clock_div = 2,
+ 	.num_current_src = 2,
++	.has_aincom = true,
+ };
+ 
+ /*
+@@ -458,7 +494,8 @@ struct ad4170_state {
+ 	struct iio_trigger *trig;
+ 	struct clk_hw int_clk_hw;
+ 	unsigned int clock_ctrl;
+-	unsigned int pins_fn[AD4170_NUM_ANALOG_PINS];
++	unsigned int pins_fn[AD4170_MAX_ANALOG_PINS];
++	unsigned int aincom_fn;
+ 	int gpio_fn[AD4170_NUM_GPIO_PINS];
+ 	unsigned int cur_src_pins[AD4170_NUM_CURRENT_SRC];
+ 	struct gpio_chip gpiochip;
+@@ -970,9 +1007,9 @@ static const struct iio_chan_spec ad4170_temp_channel_template = {
+ /*
+  * Receives the number of a multiplexed AD4170 input (ain_n), and stores the
+  * voltage (in µV) of the specified input into ain_voltage. If the input number
+- * is a ordinary analog input (AIN0 to AIN8), stores zero into ain_voltage.
+- * If a voltage regulator required by a special input is unavailable, return
+- * error code. Return 0 on success.
++ * is an ordinary analog input pin, AINCOM, or the temperature sensor, stores
++ * zero into ain_voltage. If a voltage regulator required by a special input is
++ * unavailable, return error code. Return 0 on success.
+  */
+ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
+ 				     int *ain_voltage)
+@@ -982,7 +1019,7 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
+ 
+ 	*ain_voltage = 0;
+ 	/* VBIAS is the midpoint between AVDD and the signed AVSS. */
+-	if (ain_n < AD4170_NUM_ANALOG_PINS &&
++	if (ain_n < st->chip->num_analog_pins &&
+ 	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
+ 		*ain_voltage = (st->vrefs_uv[AD4170_AVDD_SUP] +
+ 				st->vrefs_uv[AD4170_AVSS_SUP]) / 2;
+@@ -1045,7 +1082,7 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
+ 
+ static int ad4170_validate_analog_input(struct ad4170_state *st, int pin)
+ {
+-	if (pin <= AD4170_MAX_ANALOG_PINS) {
++	if (pin < st->chip->num_analog_pins) {
+ 		if (st->pins_fn[pin] & AD4170_PIN_CURRENT_OUT)
+ 			return dev_err_probe(&st->spi->dev, -EINVAL,
+ 					     "Pin %d already used with fn %u.\n",
+@@ -1058,15 +1095,27 @@ static int ad4170_validate_analog_input(struct ad4170_state *st, int pin)
+ 
+ static int ad4170_validate_channel_input(struct ad4170_state *st, int pin, bool com)
+ {
++	struct device *dev = &st->spi->dev;
++
++	if (st->chip->has_aincom && pin == AD4170_CHAN_MAP_AINCOM) {
++		if (st->aincom_fn & AD4170_PIN_CURRENT_OUT)
++			return dev_err_probe(dev, -EINVAL,
++					     "AINCOM already used with fn %u.\n",
++					     st->aincom_fn);
++
++		st->aincom_fn |= AD4170_PIN_ANALOG_IN;
++		return 0;
++	}
++
+ 	/* Check common-mode input pin is mapped to a special input. */
+ 	if (com && (pin < AD4170_CHAN_MAP_AVDD_AVSS_P || pin > AD4170_CHAN_MAP_REFOUT))
+-		return dev_err_probe(&st->spi->dev, -EINVAL,
++		return dev_err_probe(dev, -EINVAL,
+ 				     "Invalid common-mode input pin number. %d\n",
+ 				     pin);
+ 
+ 	/* Check differential input pin is mapped to a analog input pin. */
+-	if (!com && pin > AD4170_MAX_ANALOG_PINS)
+-		return dev_err_probe(&st->spi->dev, -EINVAL,
++	if (!com && pin >= st->chip->num_analog_pins)
++		return dev_err_probe(dev, -EINVAL,
+ 				     "Invalid analog input pin number. %d\n",
+ 				     pin);
+ 
+@@ -1803,7 +1852,7 @@ static int ad4170_validate_excitation_pin(struct ad4170_state *st, u32 pin)
+ 	struct device *dev = &st->spi->dev;
+ 
+ 	/* Check the pin number is valid and the pin is available */
+-	if (pin <= AD4170_MAX_ANALOG_PINS) {
++	if (pin < st->chip->num_analog_pins) {
+ 		if (st->pins_fn[pin] != AD4170_PIN_UNASSIGNED)
+ 			return dev_err_probe(dev, -EINVAL,
+ 					     "Pin %u already used with fn %u\n",
+@@ -1820,6 +1869,13 @@ static int ad4170_validate_excitation_pin(struct ad4170_state *st, u32 pin)
+ 					     gpio, st->gpio_fn[gpio]);
+ 
+ 		st->gpio_fn[gpio] |= AD4170_GPIO_AC_EXCITATION;
++	} else if (st->chip->has_aincom && pin == AD4170_CHAN_MAP_AINCOM) {
++		if (st->aincom_fn != AD4170_PIN_UNASSIGNED)
++			return dev_err_probe(dev, -EINVAL,
++					     "AINCOM already used with fn %u\n",
++					     st->aincom_fn);
++
++		st->aincom_fn |= AD4170_PIN_CURRENT_OUT;
+ 	} else {
+ 		return dev_err_probe(dev, -EINVAL, "Invalid excitation pin: %u\n", pin);
+ 	}
+@@ -2554,7 +2610,7 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+ 
+ 	ret = device_property_count_u32(dev, "adi,vbias-pins");
+ 	if (ret > 0) {
+-		if (ret > AD4170_MAX_ANALOG_PINS)
++		if (ret > st->chip->num_analog_pins)
+ 			return dev_err_probe(dev, -EINVAL,
+ 					     "Too many vbias pins %u\n", ret);
+ 
+@@ -2568,7 +2624,7 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
+ 					     "Failed to read vbias pins\n");
+ 
+ 		for (i = 0; i < num_vbias_pins; i++) {
+-			if (vbias_pins[i] >= AD4170_NUM_ANALOG_PINS)
++			if (vbias_pins[i] >= st->chip->num_analog_pins)
+ 				return dev_err_probe(dev, -EINVAL,
+ 						     "Invalid vbias pin %u\n",
+ 						     vbias_pins[i]);
+@@ -2986,16 +3042,22 @@ static int ad4170_probe(struct spi_device *spi)
+ 
+ static const struct spi_device_id ad4170_id_table[] = {
+ 	{ .name = "ad4170-4", .driver_data = (kernel_ulong_t)&ad4170_chip_info },
++	{ .name = "ad4171-8", .driver_data = (kernel_ulong_t)&ad4171_8_chip_info },
+ 	{ .name = "ad4190-4", .driver_data = (kernel_ulong_t)&ad4190_chip_info },
++	{ .name = "ad4190-8", .driver_data = (kernel_ulong_t)&ad4190_8_chip_info },
+ 	{ .name = "ad4195-4", .driver_data = (kernel_ulong_t)&ad4195_chip_info },
++	{ .name = "ad4195-8", .driver_data = (kernel_ulong_t)&ad4195_8_chip_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, ad4170_id_table);
+ 
+ static const struct of_device_id ad4170_of_match[] = {
+ 	{ .compatible = "adi,ad4170-4", .data = &ad4170_chip_info },
++	{ .compatible = "adi,ad4171-8", .data = &ad4171_8_chip_info },
+ 	{ .compatible = "adi,ad4190-4", .data = &ad4190_chip_info },
++	{ .compatible = "adi,ad4190-8", .data = &ad4190_8_chip_info },
+ 	{ .compatible = "adi,ad4195-4", .data = &ad4195_chip_info },
++	{ .compatible = "adi,ad4195-8", .data = &ad4195_8_chip_info },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, ad4170_of_match);
+
 -- 
-2.56.1
+2.43.0
 
