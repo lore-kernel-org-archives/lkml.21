@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923583;
-	b=K2L/8yEF9Sw+T+XGLeeYGkwbm1PjicVuslU2s9dZ4H0rRiWsvd+5ngzN8z4OXjm7/a4g
-	 GYvqKmyaXXEw6DSBIv9ZAo68XzF09LYXWrVvXGJuNT90KtovKXJCmNsUvV7p7Oj9x261+
-	 kYrNradenkBEYtMN1oSM1j6FrSarIclVagyD1Pw/UQIlCANxSOER52RZZ9M9NeWJWBKq7
-	 dhp9p/Y5IRTbjKcEe36+uMQ+c7hwInc6cEwt08CadiWPxy37hMEd85vXl7uhba1HHmwXw
-	 V/RfJjD4zTTwUh+2r/+E1NPCObqaMOhovV6iUYxvMTQ/2rVioLRQ7lGqOQkacZpEusg==
+	t=1796923581;
+	b=f9OrDNffDCzSqLh4YMBpFynVwfTenNRRp+qx5qD1OXFsyM2cVqlxBpDNdQ384GxxJRPo
+	 X9tyrxUrfFFSDWmesMvR7HbQMpNVt5qOadcBFS7pGo0bSIRHe7zdluTWxqNYXR/TDYjez
+	 MKDIdfNwLgGbuLcS0Lk9IrF2Y7H6bp05/E0DPN+ZMufmbpZvF7WU+rL79gRPPCzPJjD2E
+	 po8VXzDWyvgfzHNGHdCQXPHZGznIhaZ1B8as5CDHfoVAlP2xxuZVTdN0k/Y1DFw3QD3Vm
+	 OyykF3ZU7MYY1q67rESh2FtO3t6fWj9ZQe6hmVC7i+kNk/orzgH1nqY6j1RNKbsl9BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923581;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
-	b=dVWAomSME1Fg3eeGkA0XePlajwtVpS5IzfeGa+WpBQ+7Y2B1riRs6ptsSH6MYUeU+Dst
-	 oGB3uZkVMsE7P+U1ltnIz07qK0x58BLhxnPBXbeVfwfRp7cJJuGKSI9WtTdJWgXl8xERa
-	 ijA5MAZu4PkWUqChi03XS3vRXmk3842ZKufuEWplGiXeZKIRrCSmU+f2vObHquHry+Ya2
-	 5H3+40MzByKGJvfMPkxvauylpgzqDxcV4vk2vkrjTTotPA6LUqVBD4mk0oes1rjVdMcJm
-	 3/47Q4ZM3kbPPeZv85+UqZI0xfel/hzhoOPnqnaWFHFr42UUA0gsUQqqLttGKaCm1IQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qgsZ+9L2JGwv7Ye/H6EP6SPUONbTZ5GJ2V75O8xfInA=;
+	b=DZ3uaGzWtD/BYF3QgmkKMfpgfnjOrq7nC9a/Y3dO30pW+U9B9HXxaKK4mCf7VQs7K9gR
+	 xFI6qPXKzOkx/r8zSHjLtDCEnAhb37ANbwj+fPcvZURGBvzN2ALQ8KVYpluLjCuYQ4ZQH
+	 WVB29JqpPMuELNMnVemS5qYOoqZOiak4cRMbcBQGbH+c11UcAK2ooMdvGeeucxjh2oITK
+	 LKM2t9AAyv9KjW3/37MnY7i/g1x4A1134OKnygtV9WL4c4y4+4YKWpb83Tq4gBMD9klLC
+	 qM0MoStovcklNGw1JotRorZ3Vvq1l4SIowDAQkn7sp4QA78G8q5Ns38h8klvAStIxpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DyCdRuvv;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FkWRQuS8;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F52B606A339
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F52B606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5EE606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5EE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DyCdRuvv
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd0cf3b1c70so68490a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:26:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FkWRQuS8
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2275e4a0so380325e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:26:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796923582; x=1797528382; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
-        b=DyCdRuvvz43Vhup9OH8Byc/ViSFo23yQcODAnl35BfBBuyfalQNVLbBW22Yfj6YI+r
-         jabtHV+qkQORuwZBU+i5eLpIVFGJ5DnmrVSJ+ytx0WNE4u1ETAafBfmQbtP9nrm5n3Zx
-         lSPyvQFCq9KJf2RJ7bIHYGq3Lyt/ipEnMEsuUCtS9eDr02ETIM2byGOiRRxRSsxb+HnF
-         bmmYKC/KJNARYj1mHKYamUMiEyb3ntNl1w4DHlFmnquNejq6GqGN65wkun4D8egLfJiC
-         s9xjZBYABuQqqr62WmUR5G5T7QnoMr5F0TsaOYSCqmy/MAgllcb64EgA3vS37PcQbz7U
-         knhQ==
+        d=suse.com; s=google; t=1796923580; x=1797528380; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qgsZ+9L2JGwv7Ye/H6EP6SPUONbTZ5GJ2V75O8xfInA=;
+        b=FkWRQuS8mEoqnWb/p3s0wRo5oS21qJiQxhApGwLRWMhZnmpq98oY8j1b8DoonIjo2l
+         vFmPcQULUSwfi8m3+IuYmBi8TsfiwCt9jzPwS71CbFQd4QPJNbqkKf/pvUNQfDiAUWoM
+         +W8hmWeWBwJX9jXvd3Rn/OhWd9ZPc1xUznIqx+ae4BPpsCbvlw7VArCGLeTQpNCPEspY
+         EwUAaR/hkXVUU8SgHdbf3773dkhf9xWqOLxQyBn/Or0SMXrrJpqPb91qifLPXoyd8IAD
+         eVTuvt6iCse0xZILJFS4UcD/TsgrJFaV+kj9be06i2HQ8i+YGl/q6SvxOu82AG8uBYwy
+         HFZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923582; x=1797528382;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
-        b=rQBJkEMD5hphIuNLH4yUU3hOyl6TcPwqimkxqlvwPBZL+FMK9FXwgLqJd9jP6zhxil
-         VCxyjIRGSYF+xfaN9Xhnp/U8BvBAHY1GDForoqv2bMBB25mueptBgnq38wdlYqK1Gv5b
-         NwOprL4Lg8/9D4+7pwomodSSEeuhLoGcHHDNWxqOABD9DpdLU6HFvYRSKoUzHO+4CZ9i
-         e0i0uDG5q6idLVnU2ELyyXvTG5LOwBQfTZ9AibUfU97ARyqgtGGsTPwTrz/sJ5OE9tNW
-         6h9YYJmJ2kNV9MyxX5VhQycniy29dqCe2yV19ieSigHsCToDJ6HCAblrNPG0++ldpRcc
-         WGdg==
-X-Forwarded-Encrypted: i=1; AL+hErFJA0Sdfi9tEmxwkNjkrjGTWciwCTNJi/OY+eN6eXIY32puyAKAj1Rv5OtcW78bzum6an2MC6vIVqHBQFA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/xonF1biWlxqbgh786whbtQmcoJgeNOGQaaw58mJnr12268hG
-	pj75+wTiZakYLtWV1NB5xVvrqcspIRv6g8NPk0PnZZ9U0V1O56xP3bu/6MskhhCGJcVfhhq7MRr
-	CIsBCUQ==
-X-Received: from pgckw2-n1.prod.google.com ([2002:a05:6a02:8d02:10b0:ce1:4595:4071])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:7f94:b0:3f9:da1e:970b
- with SMTP id adf61e73a8af0-41c5c7a22c6mr7929747637.52.1796923582291; Thu, 10
- Dec 2026 09:26:22 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:26:21 -0800
-In-Reply-To: <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796923580; x=1797528380;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qgsZ+9L2JGwv7Ye/H6EP6SPUONbTZ5GJ2V75O8xfInA=;
+        b=gcSadp14w9QcqjjoYPS8GjvAbTlNRczOPecohVacl1Zz+dDBeyABellIiiW4Lx+Xr7
+         wdCI1+4NBSPRt0a+YZYDWgebuz+ae9r1hNroOxxS+9PZ6jXiQHgPznqu0Ll3d38n/ZuM
+         noFqUPSHWoSoE2Sq1WlhI0GvBlEmZjEYXNuRH0DULZOWEw7+7DvGnK5kh07tkHMc57DS
+         2QTt2anuSXW2Gf+RDFBM/7CSumS1aXdMk/LQZhJemq/jbke/h83+WunRJHC9c+ro/+Gs
+         1/0t3WfGnM+J4yEuNnuthlyjUPhh1dMiQpw1uHYCjw6NeOFfhu1yTjodkpyi0Eu9KMEI
+         19wg==
+X-Forwarded-Encrypted: i=1; AL+hErG6FvcSHqFp51nFy5cKktZKfM2O/Q9MINGdvWsdPZdDNM+dM+DRqeecIeQwpwoveZqAEQSHrbbeAPPDe4Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wnshUAMK4mwPScPFTj7mBjCxqnsi7IXTOjROjNW48i/s+pE3l
+	e99ExwuyzKVEmm7be8ZhFsjAyM+I513KDenhRPmxNJwKZlPJDU7MV+J/zvqO1DBdpO0=
+X-Gm-Gg: AZFdTZeC5yZHxNR6h+kbSOcKzzKdNTHhCmqByqRnED5LH724KUsstVASq8VA4jUJ0ty
+	OW+fbJNi+FBAsreCZjl8edb4FSk2wF16BE4c+ZaOYcTqc7xC0UZbNs7CMhMwMcyzUXvs7K61evE
+	FnWwctIlbzYfGSY+gWRpq5SQ02cpWxzO8U1bwRx0/3zhkDiF3nT7qTKsOiLA1mUkQjtBaeob/6W
+	6iqmhq3eUQlo17AfSDadK9OOaHEN7nwUwzUdjT7u7QcJDXy+6t+WUQ3yUPqNetVLKdHwhOsugR3
+	qku0Qf9sJ6F/iFWtp1PW2rE6EtTk3Vw5o6dxqznga00BE9l5GYgIYPUlGeBX6aJwskJxwnYT7xb
+	Q8jAvpAqAKwQMtm+elvg86K4ZFNF7trw/7x4nPUU7XMvOHLE5Z563mYNj2EEZt/6tAvo4ekaOPG
+	wmgfpqGh3d9wcuuCwH+frxqwolB2kcs9SQf7PvSJyWuabtqda3yZ0l0iavRN8a1WJCUx3CZC5hX
+	aGYMk9xP4l3y54BOWj2bCle1Ck3B9Wj6PCznDhM08n+I9eRcQLI6txgwk6Uf+dyIYbSIkxNBji6
+	ecPrCOQ0ly6gif0vwCcYmqFtHEIo
+X-Received: by 2002:a05:600c:19cc:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bc27a40ea1mr321765e9.33.1796923579804;
+        Thu, 10 Dec 2026 09:26:19 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e192e12b29sm7988776f8f.8.2026.12.10.09.26.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:26:19 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 18:30:23 +0100
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Cc: linusw@kernel.org, florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com, daniel@dragonzap.com,
+	andrea.porta@suse.com, iivanov@suse.de, phil@raspberrypi.com,
+	linux-gpio@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for
+ map cleanup
+Message-ID: <axrhr41Qo7FNunww@apocalypse>
+References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
+ <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,87 +102,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
-Message-ID: <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
 
-On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> > > Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
-> > > use READ_ONCE()/WRITE_ONCE() for accesses.
-> > >
-> > > Note that resetting the tracked VMCB pointers is always safe. It can
-> > > cause extra TLB flushes, but never missing a flush.
-> > >
-> > > Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
-> > > Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> > > ---
-> > >  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
-> > >  1 file changed, 26 insertions(+), 10 deletions(-)
-> > >
-> > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > > index f91a477fbbbbb..d71856b8d3235 100644
-> > > --- a/arch/x86/kvm/svm/sev.c
-> > > +++ b/arch/x86/kvm/svm/sev.c
-> > > @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
-> > >       return to_kvm_sev_info(kvm)->asid;
-> > >  }
-> > >
-> > > -static void sev_asid_free(struct kvm_sev_info *sev)
-> > > +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
-> > >  {
-> > >       struct svm_cpu_data *sd;
-> > >       int cpu;
-> > >
-> > > +     for_each_possible_cpu(cpu) {
-> > > +             sd = per_cpu_ptr(&svm_data, cpu);
-> > > +             if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
-> > > +                     WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
-> >
-> > Doesn't this need to be an atomic RMW?  If the assertion it that there can be
-> > concurrent writes, then the READ_ONCE() can effectively get a false positive.
-> > If the "resetting the tracked VMCB pointers is always safe" is asserting that
-> > clobbering the cache is functionally ok, then plumbing in the @vmcb is a
-> > performance optimization that can and should go on top, especially since it
-> > sounds like that code is buggy.  Or we can just drop the optimization entirely,
-> > which honestly probably has my vote.
+Hi,
+
+On 08:59 Thu 10 Dec     , Xiaolei Wang wrote:
+> The rp1 driver open-codes a dt_free_map callback that frees the config
+> arrays of pinctrl maps and the map array itself.  This duplicates
+> pinctrl_utils_free_map(), which the pinctrl core already provides for
+> exactly this purpose.
 > 
-> I had it without the optimization first, and Sashiko (locally) shouted
-
-This is why I dislike off-list review, even when it comes from agents.  I get that
-people want to avoid posting broken code (I am one of those people), but 
-
-> at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> every single vCPU being destroyed. I thought about it for a bit, and
-> naturally made the decision that you wouldn't agree with (as usual).
+> The local copy only handles CONFIGS_PIN maps.  Because the driver can
+> delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
+> maps may also be produced, and their config arrays would be leaked by
+> the open-coded version.  The core helper handles both types, so using
+> it removes the duplicate code and closes that leak at the same time.
 > 
-> It is an optimization, but it fixes a "regression" introduced by this
-> patch, which is why I didn't add it separately. Previously
-> sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] on
-> all pCPUs.
+> Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 
-> Now, it's called on every vCPU destruction
+Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
 
-Why?  I don't understand why the fix isn't:
+Many thanks,
+Andrea
 
-diff --git arch/x86/kvm/svm/sev.c arch/x86/kvm/svm/sev.c
-index b90c5f14c1ac..90fe8355e378 100644
---- arch/x86/kvm/svm/sev.c
-+++ arch/x86/kvm/svm/sev.c
-@@ -3029,6 +3029,7 @@ void sev_vm_destroy(struct kvm *kvm)
-                 */
-                mutex_unlock(&sev_mirror_lock);
-                kvm_put_kvm(owner_kvm);
-+               <nuke asids>
-                return;
-        }
+> ---
+>  drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
+>  1 file changed, 2 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
+> index 1cc037e38eb4..c37a8eed2c4a 100644
+> --- a/drivers/pinctrl/pinctrl-rp1.c
+> +++ b/drivers/pinctrl/pinctrl-rp1.c
+> @@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
+>  		   irq, irq_type_names[pin->irq_type]);
+>  }
+>  
+> -static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
+> -				 struct pinctrl_map *maps, unsigned int num_maps)
+> -{
+> -	int i;
+> -
+> -	for (i = 0; i < num_maps; i++)
+> -		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
+> -			kfree(maps[i].data.configs.configs);
+> -
+> -	kfree(maps);
+> -}
+> -
+>  static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
+>  				    struct device_node *np, u32 pin, u32 fnum,
+>  				    struct pinctrl_map *maps,
+> @@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
+>  	return 0;
+>  
+>  out:
+> -	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
+> +	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
+>  	return err;
+>  }
+>  
+> @@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
+>  	.get_group_pins = rp1_pctl_get_group_pins,
+>  	.pin_dbg_show = rp1_pctl_pin_dbg_show,
+>  	.dt_node_to_map = rp1_pctl_dt_node_to_map,
+> -	.dt_free_map = rp1_pctl_dt_free_map,
+> +	.dt_free_map = pinctrl_utils_free_map,
+>  };
+>  
+>  static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
+> -- 
+> 2.34.1
+> 
