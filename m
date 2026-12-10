@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881919;
-	b=4N0OyUG8MaesTePUXqjeBaDWxhAY+5qr7pzeJrDhQryXZUdeeHdE9BRoqTZ4Kczkevr9
-	 W1Ij/ZpGVgDOd48c680WAYkaJrJluElTSH5n4XVSV8RxjyTJjPasjXoeM2SmGTwPrJA08
-	 AzgSaL/DWLl8BHy4MRcfMogfZQFuf9XrMXdZKX48Y3ATGd6bfO1M5btR/M6mYtU8Xls4w
-	 Df6IsF2+GDqPjE/zlce6TW7fBedaNjgiUAoD2eQR+qemEzUKTwidLXWLzxkVRJ2usKfUs
-	 GjBqqwgb5bRMh+JHcbnZl4LThdl+W/LbyJ8mYfXmt3YlVKnvS3O/TZ6erUHTxwP7IqA==
+	t=1796881915;
+	b=tWRrFc3uSfTsgcf0AslbVuahp7gc3E7KRQbwnwmtYPQoV5gU1L/svaFpiUrhMHrw2rma
+	 vISChayvI6gpBWh8hdMVN4UQ4TbEogL5igw33Lx5klAcCJxGDlR94J3PScbBhMTwBacAI
+	 39MpoUYpLqE0Dxl01GF2+5ZEvyMcQnsnsZf37oj34XDvSy3ZfK93Yi3g0H56JXH0l5y5E
+	 /7SbJ3tFamXYQ1/DALevZiuwYKpn9yhZlHUoFNgNPuS3cm8mhLFmfqLAGwbSZZIhzP0tW
+	 xdu8zYai7X+G6vKW/gV9XnaSuUUf4tT1x8Nd72BvdscUja8qFLutLQQSwejjeI75GFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881915;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qmcuUoONjfekuIfhLtN7LlakBeCkpDOqVy9e4UsebNs=;
-	b=z7XzX0f0/2BSmGfAlvyvqhVq1xoMqpJp5mPqdkGtoEjTepXLv1NORlcN7390UzpPBqi8
-	 rJU2aZwUKn5v2YYuT9SzrVdGC0qTJKqQEL56ARPuq3NZ9wVKPSVOoqBbSBnkpJ25TpjeK
-	 V22q8wMLYj69NOnLO938pGcq7teM+QQPi3pD0voe4xt79hqGYSNqaiBDUCPzB0huG1PPt
-	 AYnGwR/3RGFhgP2RhrrRNUdcWes2VBULY5MaoiG2fTFdt5jcodHsB/4UchsNMd/9y9iS/
-	 qHgRlOdyiP57eTGVbXF/OG+Wm6gvofgkAh7lt/msSCfBkVaKrwqAbnhxTpZwazzoGoQ==
+	bh=C1EF/uLXLfRRa1gm1D4Q/0S7o4FDIpwYjvHlSxfftO8=;
+	b=LVahCM7gjsUQMJn30+oXdsXOyCJT3z270gaEfjoP4a2o4006T5xD6OtSsNVyJZL5ia9m
+	 zEpfMLA/DPuJrbexEGfZv/2TG5dXzpsyYziCNMOX79b8OI2fPP6WP29KlYoWrrgDoGVbA
+	 cZklB85F86p7DYZwOpQUX2AibIXBBMLROV4OC856vaq+rihkW2heZhcQGtXkL1f/0fjOi
+	 3F9k+ScaTRxZXWdvZyBSXObFE4rEV0KoyDC3hHMSb0qGJzCeQR3wi46sixpPEg/hY7SjE
+	 brbm3RJljCG7VN/88LSa/kbvRsQ1+Fd2EIJq3uMIcrCRfptFr2eEXhJ91j7HAv2fW3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rvdwUxKQ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I0uWpFru;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68625606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68625606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1FC606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D1FC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rvdwUxKQ
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9N5tpp1844435;
-	Thu, 10 Dec 2026 05:51:48 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I0uWpFru
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LpbTh2219732;
+	Thu, 10 Dec 2026 05:51:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=qmcuUoONjfekuIfhL
-	tN7LlakBeCkpDOqVy9e4UsebNs=; b=rvdwUxKQtcDYLxw7iaxFaV4LpyaRvuLrB
-	VhrD80PH9U9o4+kA8aeStebZ3htMNCCLVPusHYU6zBKcsBgIkKRD0JkMEm9mTXja
-	VniXEvwtgUqghq4DzP4nCkQ4x3WvamvrhXOyzAK7DfaJyn2D8qquD7XoYaNQuMxq
-	/9rTcIFLAjSSRKqz/A9qChmBbPD7HinTSqPD/9f98x07EuXK8oQkjwfKqel1ZCF3
-	zv2NvAMYpmihb6aZoQ/MbTJVDASgM1iIcOesztICScAyajd+GOis+i83sStcj00h
-	fpnu7m7VNw7r2nPAjuM2GzGtgNBVMuevkZjKJqqtWaxjVDUrtO9IA==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qyqps-1
+	:mime-version:references:subject:to; s=pp1; bh=C1EF/uLXLfRRa1gm1
+	D4Q/0S7o4FDIpwYjvHlSxfftO8=; b=I0uWpFru5D7pkijvePZIzzELBEEq9EC2x
+	j9vXXsdRbwNa/qKXh/toUhOBZSwah8lax1sTHDwd+imlMS4ClNEPY37lgKDaRHZz
+	hLBnTG3+URImmavXtI3Pq8AK01JTkMSMnib/IdLah2oYszl+bq3ygc8kByr9HNyS
+	Vcv32aPkLf0BNn1Rx/rhIX1N6OsSRcCuslMNrCm7x3Jje9ZCDN2TBh7Vl5pRSxvw
+	v17GKtciFMlXKKeza4I491syJvu2dP0iXi/SQGBGiNd+vwm8kuLNAWY3VPM7NjUN
+	bkgZZJFow4cdD5sF845NV5Ng7o3tE7IvR9eiHVutl98X4TgUml4uA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7vmna-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 05:51:47 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA22WTj3523662;
-	Thu, 10 Dec 2026 05:51:46 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxurm1w-1
+	Thu, 10 Dec 2026 05:51:37 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA253Zb3210518;
+	Thu, 10 Dec 2026 05:51:36 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee288f6c-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 05:51:46 +0000 (GMT)
+	Thu, 10 Dec 2026 05:51:36 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA5pj3e41353820
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA5pZ5413566584
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 05:51:45 GMT
+	Thu, 10 Dec 2026 05:51:35 GMT
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A674B58065;
-	Thu, 10 Dec 2026 05:51:45 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 7F7A458055;
+	Thu, 10 Dec 2026 05:51:35 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B163C58063;
-	Thu, 10 Dec 2026 05:51:41 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 8851758059;
+	Thu, 10 Dec 2026 05:51:31 +0000 (GMT)
 Received: from sapthagiri.in.ibm.com (unknown [9.87.157.173])
 	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 05:51:41 +0000 (GMT)
+	Thu, 10 Dec 2026 05:51:31 +0000 (GMT)
 From: Srikar Dronamraju <srikar@linux.ibm.com>
 To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
         Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -82,9 +82,9 @@ To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
 Cc: Ritesh Harjani <ritesh.list@gmail.com>,
         Shrikanth Hegde <sshegde@linux.ibm.com>,
         Srikar Dronamraju <srikar@linux.ibm.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/7] powerpc/numa: Factor out coregroup availability check
-Date: Thu, 10 Dec 2026 11:20:42 +0530
-Message-ID: <20261210055039.876844-12-srikar@linux.ibm.com>
+Subject: [PATCH v2 1/7] powerpc/numa: Remove redundant coregroup enablement
+Date: Thu, 10 Dec 2026 11:20:40 +0530
+Message-ID: <20261210055039.876844-10-srikar@linux.ibm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261210055039.876844-9-srikar@linux.ibm.com>
 References: <20261210055039.876844-9-srikar@linux.ibm.com>
@@ -100,81 +100,86 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: wGO7KQEVP8u9t1KDn7P_oU2mQ50h-wfq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfXxK927pCun8Aa
- Ynphg42mHrk5XT2bwZk0kEsc6HtY/V+3jtGgcbv/nFHU0DC451vC0X+0r5KwqlbmoLpx0mC3vF6
- +8h58kLkAICzTkII3BYmzhy1C3YKJEq7/2u3qYqqSLDQ+h4u+rNhgVRCSlSRSqVmQR2LGpgzBD/
- OPc2fRZWhr2YRj3jWFoFWz8rcn/ZRa2xlFQyvmAeCqrNUNS+doJZsc2YhHonXka+0fExmVkgbyF
- upNf48hPOb5b2zH79VvPtFKLfv9M/on+KGZQTMVI55tw3v1SsKwJE4vR5o+Lkd+pMtFGms9Wu6p
- 31WkYDW/VfL17LhYKvUQfKzsPlf0VLZ0Ergih5whfFDQAq+hGquLI7y36Ov46ATDY6FdoZCxlsq
- DkYFVWpFSfTgViVmlDyB63SC2Zs2uvYJAf/hBT11RAosgxdFT/JoVXHt0Ar7cHjVAGTJb6quLYV
- wPv7mK2bZgo/8ahWoXg==
-X-Proofpoint-ORIG-GUID: ZSbS2ILqP_nEpnLVfPfn7yy1vkc8s638
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX0bFLApmJFAfR
- rcGqspan9Qt/Bf4fznPwTIbI7ncWRJO2wNg1NuPEcao9ptR6JdcbHJKFVKa663hOVtWFDvl/Nrq
- s876Fryd7BcAVXCf/4oa8xIFRYsj7AY=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1a3df4 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX4H+fYb58U0IP
+ Dw72pgalkemIjfRheJi3K9Fo9TfgU+WCho4/9yxZDrjx9g185a0HaoZExw9hqsjtIvYRvA4wO6Y
+ 7z4qxk/QfUQIVVJddgzU3nQ1EPBFFVwetdcvaK5yr950ZHMXL9BIkUvJVOkQ8wi7bJLZzr/ge08
+ JfP3r8nBHqK+yfesBKL5iNI1VE7+2vfZhPKX+8mKNVZT08bBgPvplyaE9AivFlteIMN9Tqkbsv8
+ oNpp+mr08NPcr2PRKLbDAstqVnqu1sg3i0AIAZ0fw+oLJLxnoGOGbUgUPBF7iZ/Atp/0dwIYAGL
+ enhxFVvQO6XN0TjF97ww2l5R3StKDkgLcNsNVBXlSXyaLw4z7HMWw3uSZ+ANeb9qL2A8mfpH66S
+ pDsbK0nMaKeAXshzPpO9Bul89rtm5o3EAqq0Zx6OombZH6xo1FFexhX29x51f3H1odlgsmTyf1Y
+ 8Y9yMEDLqJoSoO4RjHw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX/uGoOTur0Las
+ cNQ9BwqN8kFyAsd4I8iqj9g4zwMyUUtiBaSETXs9sJ2ue+PUbSvN4iaRjIhBPFUSKu1w+Dc5L4m
+ w434vjJybOVsYNeMAOW+tT/ZVHGz83g=
+X-Proofpoint-GUID: _Xi9zvFCgt3Iw6KEfzg_o6n1OUSPGsvu
+X-Proofpoint-ORIG-GUID: N_d78Xhk_zLciHr-NLLS4LKevuFW5gu7
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1a3de9 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=4ndiwvc5_TsPzkbv8BsA:9
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=CDgvEfb8gciP4XstMcMA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100021
 
-Coregroup information is present in the associativity hierarchy when
-there is an associativity level beyond the primary NUMA domain.
+parse_numa_properties() determines whether the coregroup associativity
+level is present and sets coregroup_enabled before find_possible_nodes()
+is called.
 
-Factor out the check for the presence of the coregroup associativity
-level into a helper so that it can be reused when determining
-coregroup availability.
-
-No functional change intended.
+Therefore, there is no need for find_possible_nodes() to determine the
+same information again from the length of the associativity domain
+property.
 
 Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
 ---
-Changes in v2:
-- Add inline to has_coregroup_level (Shrikanth)
-
- arch/powerpc/mm/numa.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ arch/powerpc/mm/numa.c | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-index 57b224dd1e38..c9befb32d23f 100644
+index e97b624203ea..09f7e7b2b192 100644
 --- a/arch/powerpc/mm/numa.c
 +++ b/arch/powerpc/mm/numa.c
-@@ -905,6 +905,16 @@ static int __init numa_setup_drmem_lmb(struct drmem_lmb *lmb,
- 	return 0;
- }
+@@ -1124,7 +1124,7 @@ static void __init find_possible_nodes(void)
+ {
+ 	struct device_node *rtas, *root;
+ 	const __be32 *domains = NULL;
+-	int prop_length, max_nodes;
++	int max_nodes;
+ 	u32 i;
  
-+/*
-+ * Coregroup info is present in associativity property just after
-+ * primary_domain_index. In dedicated LPARs, coregroup info is present only
-+ * if primary_domain_index is third from the last or earlier.
-+ */
-+static inline bool has_coregroup_level(int index)
-+{
-+	return index > primary_domain_index + 1;
-+}
-+
- /*
-  * If hierarchy extends beyond primary_domain_index + 1, then next
-  * level corresponds to coregroup.
-@@ -915,8 +925,7 @@ static int detect_and_enable_coregroup(const __be32 *associativity, int index)
- 		goto out;
- 
- 	index = of_read_number(associativity, 1);
--
--	if (index > primary_domain_index + 1) {
-+	if (has_coregroup_level(index)) {
- 		coregroup_enabled = 1;
- 		return index;
+ 	if (!numa_enabled)
+@@ -1145,13 +1145,10 @@ static void __init find_possible_nodes(void)
+ 	 */
+ 	root = of_find_node_by_path("/");
+ 	if (!of_get_property(root, "ibm,migratable-partition", NULL))
+-		domains = of_get_property(rtas,
+-					  "ibm,current-associativity-domains",
+-					  &prop_length);
++		domains = of_get_property(rtas, "ibm,current-associativity-domains", NULL);
+ 	of_node_put(root);
+ 	if (!domains) {
+-		domains = of_get_property(rtas, "ibm,max-associativity-domains",
+-					&prop_length);
++		domains = of_get_property(rtas, "ibm,max-associativity-domains", NULL);
+ 		if (!domains)
+ 			goto out;
  	}
+@@ -1164,10 +1161,6 @@ static void __init find_possible_nodes(void)
+ 			node_set(i, node_possible_map);
+ 	}
+ 
+-	prop_length /= sizeof(int);
+-	if (prop_length > primary_domain_index + 2)
+-		coregroup_enabled = 1;
+-
+ out:
+ 	of_node_put(rtas);
+ }
 -- 
 2.52.0
 
