@@ -1,73 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930485;
-	b=rW6gozV0TdOTZGfvWUodbotwLIGrxYpaLkbp6iwW3QyXbiJ7scsZuqKTsb5EXh6U3cJt
-	 w7LiwPd4BS4LNXwrOzqh5xckvejhDwwwtyazxy3/jiyGxm+cifu48r5eqa+wkyN/2BCMx
-	 lvAB1EcClx2XC52LEMh4O8IXk4t4eq9TSKBBxYxqrGVHsunxqqKm29uqra2VsYN6CtZya
-	 TmZHMUANV+xbHrp9AMXiWVI9d8WO/mBwgTwUp6WNsymOdqVGR10ECcXRhaJjyY+sQzGD0
-	 KKtA4EmM+x0eusgLsE3q3Yoq1uYf5yKwSGQZT1cREdfBYBBlNs0c/s6YtzSt0X6tACQ==
+	t=1796930592;
+	b=gjKDHLfk/Kau2Xn1ZCPb8LBvxb6Ad5kDx1ns2sukBOtDTrwqxcu6Du1KMwzdBUlFDMnf
+	 bEgn5/TK5gh2RcyH5/DraEsjXbxpPmRzAAxOjItZawh28hKsLB35HDgj5FH0aCkuDUtsy
+	 xcTzt3zFNBGFS0RHZ3M8Fk1xPeT8POH38+1EZArrUHxIyCBxFz0LFsy9s6VHNt5KFAlTF
+	 vE+EInTA0/FZvDFWAruW2dk0uuKLXHNXDau4N171gYdfFyExwzpHu5vxcrosqIRc4RZh9
+	 DwgHctcx5N6lW2bh0QPzmDvJcGHrWp8KaqnKr8gaDWBj6c6WqkffCp/2OM3UngrzsuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930485;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ocSH6gV/MkjZbgfL2OlUHnE5s66j5weE9qcsE7qaDGs=;
-	b=WQW2Nn9hDZKdTSmpJyt0jg+jcaREQV6PxqHlwFIz5OFXWRDihaMw1aYCTImUmkyN5Nmp
-	 Ec2N2P9QbIG5UE4GRxsJX9UBc+k3jOZ0/y+WOnwzDv9xcRNv10OON4ODR1DV6ZDpL2OVt
-	 zn2esFTmjEDQ3ETllBeAZPhUnUa3a+fPg6ErGhaw+ukrTl3kP21BoEFYaBLJ2As8hbdLB
-	 zW7JjIDIR7qPZorlgXjZy0rxmdaSDgRBx1YUzl0+S5A7d58C4YrbuAjWSRgo4GrVEd1y2
-	 lJtHXqwHRU/XChEFuOAHo5uo+PZAuR2QArmr2h1dihOsFom9/2aI0KsazeAODVnOdMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930592;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=kjH7OBac5mq8/DK0DyME+mYb3r2uJM218R8sWwuTLus=;
+	b=Nb+jSwFeBW5X8WtSv+fw0Zqy/SeTfGuXQ/jZ99osanvszbzPx6rKQl940CsEsYaIl72H
+	 jqeHfElwq38DniPiq3Bnkr0Bo2gYU5kG7VfGgDbrKoveD2Ml2iOCmsvr1w6nivH3IOJ2f
+	 w8vnRD2XECrIBeTvTgul9qOCJxJjNyr5HneYwIXWuzBBZITqsZ1TOzHVUKvjYV1VpJfwg
+	 LUgCqXdfqdR7oREDqExDDpIV61J+mKJCurWZHCBPxXycCAPzMUC1ve0IUYD5EoAEA7Tgi
+	 wWpyfOBDs5nMjptV//txbg12Av8I3AcANHdS7EpzuQ0Re/vLgX3YfyLofUke+eRgTuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gr3VBbQq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMeBrr4s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD13606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D961F606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gr3VBbQq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144FA1F00A06;
-	Thu, 10 Dec 2026 19:21:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMeBrr4s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB07F1F00936;
+	Thu, 10 Dec 2026 19:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930485;
-	bh=ocSH6gV/MkjZbgfL2OlUHnE5s66j5weE9qcsE7qaDGs=;
-	h=Date:From:To:Cc:Subject;
-	b=Gr3VBbQqbTwkeviD7kszaHdB90kDJFni08VikdejbqF3d3LwXPEMwF+F6Dn9kVQjP
-	 k0f0tzfB0/8PK+qLpyGWtAP3EOm5qIdiVfICJuNVZ9tNRRWPb7HJdTiuw9nRHid2Pz
-	 vUDWQPrRaVFtZGcn+y8R0yotYt4Sk70/iHs89LuMTng0e6YCORm684RKRj9SEvxlrs
-	 0F5xVMQ3Gm9HhBh7GOLLyX7er+qrpMLtCRl/MJ3iQsxMCUS24wAmTLhNOHDCyE+qeP
-	 Ivwhez8SD/Yf3/hEYPGlEioFGr1zGCn9QChMmIYZlpD60v6qwtOjExsr9co1wNR5mg
-	 CcCn7OiNrIW2Q==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 9E805780069;
-	Thu, 10 Dec 2026 14:21:24 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 14:21:24 -0500
-X-ME-Sender: <xms:tPsaa1gNGP6dJ2nfgxKK-MKIup_9SSsru-0vApADwZbYvyXsfQ1s8w>
-    <xme:tPsaa02S6USaekplBMa09ncXl6odllaMMlo8KHL2RAMZyhscIuLvp6dwaVQjIJcYU
-    d6kzo3pJw9cbjtZ_PjuLNDgZoVWXRa4GNmMU9IrzYUgOb60ao9yOtDK>
-X-ME-Proxy-Cause: dmFkZTFoSZ46v+WQS5EMDIQYh9Nb0RF7bFgKXwdpe7MceEfGqGetShG/wf32LMC9Tij/gV
-    jGRd578ts/1V4MFrEBjySGWKlAWhgYzltLtua4xYWTQ0WBJ1Ll/Ddzgv4nf4sYwL4xepgF
-    k9pTrrylnvdZsG4hovBxv+64xGrQ8CovMmOTqGQr7w0PVleG0NOITnJ/Yfo8r0hNZmiF8C
-    OFMBAkVA20str7pwo56GrkQCOfM6Yle38icouaG27uJwaKbmNUMVXRRF8hqzBo5GuQjROZ
-    y9pJ2JZgOYJYgNCpu29IPVtHlVUZHUdr/YQL3smPMAooY5XwK9A4j7b+E1LmkXArw7yuie
-    17gySHImrKjrGWBLaQ6PkMeT/St8xRuTH2m/7A2Itml0Nez9ALvzlFU2neruM6vHZM1WHU
-    fT/uSYo47I0Ey7ZuIZFIWQaB2M/mf0/afrkkOVSx5EzRpRbSW+NfFtuc/OCAFllHiOrv3N
-    fZ0fBlzJj3oiJleLWYh9rFTwHN3muTTNYb2RpXcTkZp7TrOV0k8j1HadSH2OGaNk6n/zeQ
-    58lLxohRBsrp906mzWJ7fHi3rb9BBuG25pD90jVcNTc0grzNe+VMQ8qI65Ct6g8oIxIOSx
-    Sebka1f1ncnf/fhkj+HDzsXiFTho2+C0a1dr4nRENwFlP/4FtytfFoG2BZ+Q
-X-ME-Proxy: <xmx:tPsaa3P4SBeHJUHsaYMR_WIfKpRlTL_49iRu6RI2PDM8qXdQGYfthQ>
-    <xmx:tPsaa3-STxb0yGRDim0shpP6cAqaXexrvMXUXJT-eaR0B7OJqBZqGg>
-    <xmx:tPsaaxHjU8AeXowQiQdvVY7WLZoHYsVfVbSLKeGUeL4ykn8VdTK5LA>
-    <xmx:tPsaa-gE1xWpl1o3PVagtJ6eJ9LUOfd1fZ7bWejSutnrlWtFKrjnuA>
-    <xmx:tPsaa-tIULqMLe38sV30kmuRZIpduJiDFF_x2HdrurJe1cQNfTqV2QeG>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 35943F60088; Thu, 10 Dec 2026 14:21:24 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796930592;
+	bh=kjH7OBac5mq8/DK0DyME+mYb3r2uJM218R8sWwuTLus=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=JMeBrr4suR4fd8c2srgyl5HG2QyzWnNApSpE+ESJp7LDFIvin+2ss2cd8r20wRpbd
+	 +HOjB2iGujivuCDMG+pZ865CYolLr2lMyS5k0566SeHkUsUZl2CzToeQouudJbv9rs
+	 c/8t5jbcL2lkSazBIssStbdBmIC3ojZQn6qC857Tn7h4OIj/SGk+KfpM4g7DnP+UR8
+	 BQE9YmGkLkD4ZZHRMEywwA7lrvaw1uW+JWlZL2stv3PxVYGMq6rkEpkDUfdG+mXOZY
+	 iHp+8QF+ffQeEKZlWXxsSZTM5yMDQqzI0jdtKOeMuf+VOKBGPTSdU5Difv1DUQz6p1
+	 wRv2ceFzPs9/Q==
+From: Roman Gushchin <roman@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>,  Shakeel Butt <shakeel.butt@linux.dev>,
+  Andrew Morton <akpm@linux-foundation.org>,  Miaohe Lin
+ <linmiaohe@huawei.com>,  Naoya Horiguchi <nao.horiguchi@gmail.com>,  Mike
+ Rapoport <rppt@kernel.org>,  Pasha Tatashin <pasha.tatashin@soleen.com>,
+  Pratyush Yadav <pratyush@kernel.org>,  Alexander Graf <graf@amazon.com>,
+  David Hildenbrand <david@kernel.org>,  John Hubbard
+ <jhubbard@nvidia.com>,  Peter Xu <peterx@redhat.com>,  Xu Xin
+ <xu.xin@linux.dev>,  Chengming Zhou <chengming.zhou@linux.dev>,  Kairui
+ Song <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Qi Zheng
+ <qi.zheng@linux.dev>,  Axel Rasmussen <axelrasmussen@google.com>,  Yuanchu
+ Xie <yuanchu@google.com>,  Wei Xu <weixugc@google.com>,  Baoquan He
+ <baoquan.he@linux.dev>,  Baolin Wang <baolin.wang@linux.alibaba.com>,  Zi
+ Yan <ziy@nvidia.com>,  Matthew Brost <matthew.brost@intel.com>,  Joshua
+ Hahn <joshua.hahnjy@gmail.com>,  Byungchul Park <byungchul@sk.com>,
+  Gregory Price <gourry@gourry.net>,  Ying Huang
+ <ying.huang@linux.alibaba.com>,  Alistair Popple <apopple@nvidia.com>,
+  David Rientjes <rientjes@google.com>,  Vlastimil Babka
+ <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
+ <hao.li@linux.dev>,  Christoph Lameter <cl@gentwo.org>,  Roman Gushchin
+ <roman.gushchin@linux.dev>,  Chris Li <chrisl@kernel.org>,  Kemeng Shi
+ <shikemeng@huaweicloud.com>,  Nhat Pham <nphamcs@gmail.com>,  Youngjun
+ Park <youngjun.park@lge.com>,  "Liam R. Howlett" <liam@infradead.org>,
+  Nico Pache <nico.pache@linux.dev>,  Ryan Roberts <ryan.roberts@arm.com>,
+  Dev Jain <dev.jain@arm.com>,  Lance Yang <lance.yang@linux.dev>,  Usama
+ Arif <usama.arif@linux.dev>,  Kiryl Shutsemau <kas@kernel.org>,  Dennis
+ Zhou <dennis@kernel.org>,  Tejun Heo <tj@kernel.org>,  Johannes Weiner
+ <hannes@cmpxchg.org>,  Yosry Ahmed <yosry@kernel.org>,  Muchun Song
+ <muchun.song@linux.dev>,  Suren Baghdasaryan <surenb@google.com>,  Pedro
+ Falcato <pfalcato@suse.de>,  Jann Horn <jannh@google.com>,  Rik van Riel
+ <riel@surriel.com>,  Jason Gunthorpe <jgg@ziepe.ca>,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+In-Reply-To: <axrlo3Bt1EnMX7gN@gremlin> (Lorenzo Stoakes's message of "Thu, 10
+	Dec 2026 18:17:49 +0000")
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+	<20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+	<axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin>
+	<7ia4cxrcizu4.fsf@castle.c.googlers.com> <axrj5JJbBDtYRdjU@tiehlicka>
+	<axrlo3Bt1EnMX7gN@gremlin>
+User-Agent: mu4e 1.12.15; emacs 30.2
+Date: Thu, 10 Dec 2026 19:23:11 +0000
+Message-ID: <7ia4wlph6iu8.fsf@castle.c.googlers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,154 +92,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AhJsTuRoKwKR
-Date: Thu, 10 Dec 2026 14:21:04 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Joerg Roedel" <joro@8bytes.org>, "Vasant Hegde" <vasant.hegde@amd.com>,
- iommu@lists.linux.dev
-Cc: "Mario Limonciello" <mario.limonciello@amd.com>,
- "Suravee Suthikulpanit" <suravee.suthikulpanit@amd.com>,
- "Alex Deucher" <alexander.deucher@amd.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Will Deacon" <will@kernel.org>, "Robin Murphy" <robin.murphy@arm.com>,
- linux-kernel@vger.kernel.org
-Message-Id: <20261210190452.31717-1-mason@kernel.org>
-Subject: [PATCH] iommu/amd: Keep PerfOpt off while an iGPU is assigned
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-The driver turns off translation for a guest's integrated GPU when an
-older discrete AMD GPU is returned to the host.
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
 
-set_device_perfopt() assumes that only the integrated GPU toggles
-PerfOpt, a per-IOMMU bit that lets this GPU bypass translation. But the
-driver misidentifies older discrete GPUs as integrated, so they toggle
-it too:
+> On Thu, Dec 10, 2026 at 06:39:48PM +0100, Michal Hocko wrote:
+>> I do agree it is hard to predict anything at this stage. I can say just
+>> one thing. It is better to have a committed (even if not active
+>> recently) maintainer than not having one.
+>>
+>> Now that memcg is moving to a dedicated git tree we will see how things
+>> work out. If we are not keeping up we might need to reconsider our M
+>> entries on our own.
+>
+> As David said, this is about expectations both within mm and outside of mm
+> as to what maintainership means.
+>
+> It's a serious commitment, and the purpose of the stats was to assess
+> whether somebody really has any bandwidth at all to do the job, a.k.a. "Am
+> I likely to get a response from this person if I send a series or ask a
+> question".
+>
+> To be clear, this is not a comment on Roman's suitability for the role,
+> and I have the utmost respect for him. It is purely about bandwidth.
+>
+>>
+>> That being said, I do back up Roman as a co-maintainer and I am not a
+>> huge fan of stats based nominations and more imporatantly
+>> de-nominations. Stats might be good to start discussion but it should be
+>> a personal decision of anybody involved.
+>
+> The problem is, if it comes down to personal decision only, that's the same
+> as saying an M: entry is for life, and at that point it stops being
+> meaningful.
+>
+> I think establishing that maintainers are at least minimally active during
+> a year is a sensible minimum, and stats are the fairest way of doing that.
 
-    integrated GPU is assigned to a guest
-      blocked_domain_attach_device()    /* PerfOpt off */
-    discrete GPU is returned to the host
-      amd_iommu_identity_attach()       /* PerfOpt on again */
+I feel a bit uncomfortable to comment here, but 2c from me:
+1) I agree in theory with the statement above; but the way it was
+handled wasn't great. You very publicly kicking out a lot of very respectable
+developers who literally authored corresponding subsystems (I don't mean
+myself). Without any prior private communication, without touching
+CREDITS. And it's based on expectations, which were never explicitly
+stated or communicated before. This *feels* disrespectful no matter if
+it's "just bookkeeping".
 
-The fix used here is to keep PerfOpt off unless every GPU that might be
-integrated is in the identity domain. The discrete GPUs that radeon and
-amdgpu list are recognized by device ID, and no longer turn PerfOpt on
-or off.
+2) Entries in the text file are free, so are cc in emails. I guess there
+are no doubts that we need more people reviewing patches, not less. So
+setting certain expectations upfront makes sense - it creates a pressure
+to people to review more. Kicking out people retroactively has an
+opposite effect.
 
-Fixes: b32ecac779bb ("iommu/amd: Enable PerfOpt automatically for integrated GPUs")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix for a regression in v7.4-rc2.  It was only
-tested in QEMU with an emulated PerfOpt bit, not on real hardware.
-
-Mario's "iommu/amd: Don't force identity mode for dGPUs with a ROM BAR"
-also avoids the bug for cards that have a ROM BAR, but it looks like it
-misses cards without one, and virtual functions.  The two patches don't
-conflict.
-
-https://lore.kernel.org/all/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
-
- drivers/iommu/amd/amd_iommu_types.h |  7 ++++-
- drivers/iommu/amd/iommu.c           | 40 ++++++++++++++++++++++++++---
- 2 files changed, 42 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/iommu/amd/amd_iommu_types.h b/drivers/iommu/amd/amd_iommu_types.h
-index f98770db00902..eae0dc18aa641 100644
---- a/drivers/iommu/amd/amd_iommu_types.h
-+++ b/drivers/iommu/amd/amd_iommu_types.h
-@@ -663,6 +663,9 @@ struct amd_iommu {
- 	/* Saved PerfOpt activation state, protected by @lock. */
- 	bool perfopt_enabled;
- 
-+	/* APU GPUs that are blocked or translated, protected by @lock. */
-+	unsigned int perfopt_blockers;
-+
- 	/* PCI device id of the IOMMU device */
- 	u16 devid;
- 
-@@ -824,7 +827,9 @@ struct iommu_dev_data {
- 	u8 ppr          :1;		  /* Enable device PPR support */
- 	bool use_vapic;			  /* Enable device to use vapic mode */
- 	bool defer_attach;
--	bool perfopt;			  /* Device is eligible for PerfOpt */
-+	bool perfopt;			  /* No ATS/PRI/PASID in identity */
-+	bool apu_gpu;			  /* PerfOpt may affect this GPU */
-+	bool blocks_perfopt;		  /* Counted in perfopt_blockers */
- 
- 	struct ratelimit_state rs;        /* Ratelimit IOPF messages */
- };
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 0f04013f590d4..e03cfc0064679 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -2931,19 +2931,34 @@ void amd_iommu_domain_free(struct iommu_domain *dom)
- 	kfree(domain);
- }
- 
--/* Each IOMMU has at most one PerfOpt-eligible GPU. */
-+/*
-+ * PerfOpt lets the GPU in an APU bypass translation. So it must be off unless
-+ * every GPU that could be that one is in identity mode.
-+ */
- static int set_device_perfopt(struct iommu_dev_data *dev_data, bool enable)
- {
- 	struct amd_iommu *iommu = get_amd_iommu_from_dev_data(dev_data);
-+	int ret;
- 
--	if (!dev_data->perfopt)
-+	if (!dev_data->apu_gpu)
- 		return 0;
- 
- 	guard(raw_spinlock_irqsave)(&iommu->lock);
--	if (iommu->perfopt_enabled == enable)
-+	if (!enable && iommu->perfopt_enabled) {
-+		ret = amd_iommu_perfopt_set(iommu, false);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (dev_data->blocks_perfopt == enable) {
-+		dev_data->blocks_perfopt = !enable;
-+		iommu->perfopt_blockers += enable ? -1 : 1;
-+	}
-+
-+	if (iommu->perfopt_enabled || iommu->perfopt_blockers)
- 		return 0;
- 
--	return amd_iommu_perfopt_set(iommu, enable);
-+	return amd_iommu_perfopt_set(iommu, true);
- }
- 
- static int blocked_domain_attach_device(struct iommu_domain *domain,
-@@ -3227,6 +3242,21 @@ static bool quirks_force_identity_mapping(struct pci_dev *pdev)
- 	return true;
- }
- 
-+/*
-+ * Discrete GPUs can pass the test above too. No APU's GPU has a device ID in
-+ * these ranges.
-+ */
-+static bool is_apu_gpu(struct pci_dev *pdev)
-+{
-+	switch (pdev->device) {
-+	case 0x3000 ... 0x743f:
-+	case 0x9400 ... 0x95ff:
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static int amd_iommu_def_domain_type(struct device *dev)
- {
- 	struct iommu_dev_data *dev_data;
-@@ -3254,6 +3284,8 @@ static int amd_iommu_def_domain_type(struct device *dev)
- 
- 		dev_data->perfopt = get_amd_iommu_from_dev_data(dev_data)->features &
- 				    FEATURE_PERF_OPT;
-+		dev_data->apu_gpu = dev_data->perfopt &&
-+				    is_apu_gpu(to_pci_dev(dev));
- 
- 		return IOMMU_DOMAIN_IDENTITY;
- 	}
-
-base-commit: 15e8f9651c2027eaee7a0db01a8a219876f47287
+3) I really appreciate support from Shakeel, Harry and Michal. But as I
+said previously, if David and you feel strongly about this new policy,
+I'm totally fine with this personally - I'll have less work to do.
