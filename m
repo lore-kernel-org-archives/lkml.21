@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919975;
-	b=Ju731NsXlfB3QzeVYYNVy0+l/3BPzp1A3ey6leWGrb5+eHk2tzwRsmd7ho/NF+cQ6z9v
-	 pj21w6BksAvkRM6QwppE2IeHe0R5DVRJfU/hpI7YEcWCy7plaputE2+pSuXj+BtwAkoLW
-	 QyOb1EIiurv+/9tS5A7tfKIvLE94EynNotCyGAWc3KC9DCA5nM13xh+qUvB9il9dbhw1D
-	 UV4YEx6g3tt7UFZMbIjgZTPpw1HN5NTtAfDuzX3Qk+oVR1zx9MaBQNWLZEqQsAJAMpMF5
-	 fV8G6MVgA7fPzZJ3PilypdBZbylZQaUSLE5gAIVZhJqP2g5vwRsgtzhTuct5hg+7iiA==
+	t=1796919972;
+	b=YtLT/i8EqOEaYph6q2dkp56uAb9rbp54wKHA6yzCx3YaNzYaUpTyydcn8UV5CURRPeRH
+	 zA/orwifnTXZFOKFDD1+DDtFVsSKPQwEoKyO/c77+usLGHmWeSPEwGwqV6dK4eAX0uV6N
+	 +u04lB6KB0//91YGdcMYSovcEVxgU18r8cMrv82eHjE4AUXNxKLqVddLZIrNY2TQUQ+aT
+	 U7pdh/KAulTWrgRzysdjhGEWqEl9BFmxyEvrK3chtHbU0eUHIyyjySf0gB6uix/aWIEeg
+	 Jnno8KXBTw6XD2NLfuJkek4Q/ZWHH/43byRNqPqHuKYtakd26ksqd6QQPSdbOcEsukQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919972;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=LgJ8rjvYkBYBkoWffggbcRDgyGHjF5UUVD3pCXNPiIQ=;
-	b=bUSIBYlqgtm49e7AC/ISszq3LUuYqKhUxnIzRY67Y4neRxs2D83xZ9NC/03PZMasBglH
-	 prRRz8Jitvj9EBT1E38fJZxVLzjr8BvXW40wcE4fGWno4BqVXgKmOu3WEF4WBQ6HdwV2y
-	 eiTDHGIM2yO+DsFlQjz/KhVO1TkCQ6DyDekl3yfNDi4qKC80HgenYfO7iXT35wWgy1a3j
-	 7sbkDLwjxcAsNabj+SqR754TWQ2ORACsqeNFjjQl48WXIYfWcWW7h8gf1pFDT7vRnoPg9
-	 zOjt7ooC41NrJ/GYuqm6zXA4sagW9gVcJ7cXXfEH5827QAd2A+J3P+2CWuPQW1iX62g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qNiZMgHAjp4FycTeiQLNeIVcrZf5c369rurA70XO4a0=;
+	b=5NoBxzbhEHSTw6NgeRMQGiNchBoa7diM0oR+Yab/gPMVsc9Cn3kSG2epD5NbwI9jlNqw
+	 hTxOE9I2UhYkWsq6+0p8X+5QqIRsE0PIi0UvwuMG4n2Y+Bw/cpU0MEugjv4wCLZ7sYait
+	 XgZoTTnmyN4xjwJs1UeYHD36n6efJYgwVbcuiYdYFMNImJ6hcXUbR1oEClWrSIIrXgddk
+	 7hr1DCaAn80ENwVG/OzaoUukewxnuvEz+w/P8BtvFc8Z+kTcw1l38VSI+a1QrhqaGJgdS
+	 FoIJa8/pg0IYgF7g9xdjPoljhofALPtG+1lz9wCJLHbQDJVvMACAzcuYYbJQwimPZXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=W8Qx99IF;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9PUMeoC;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C77606A6AF
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C77606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8654D606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8654D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=W8Qx99IF
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so111815e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9PUMeoC
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso719573a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919973; x=1797524773; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LgJ8rjvYkBYBkoWffggbcRDgyGHjF5UUVD3pCXNPiIQ=;
-        b=W8Qx99IFCWG/JWck7Z0bR/cYJffTBe7oxg7KKT6iixEJHnenCFPzsyOcHAMjCqYVmV
-         6+xTgAkffWrJ6Av5i8I8u8iX2VtFlS5jzgEqaHWllJa1sI0aA24Nb6+nOX92LODcWLuO
-         DGxRA/CItsd/z9Hk1RI8npt23pl6upqzs7msABJF1NdJoG8o3D06dJ1zPrdgKpwHYDA/
-         H4md+dSNUb7kZ5mQo2042fw30LvYJqaoGmR9M51oBYcAoNiPsDHJUItHfH7H7d75woDT
-         6HwyDnB4DXYS5fKgw8eCds0tZXsH7uQ++jnzLfu/Pgl3X5riYI5fWidWpfWq6ig5ohpz
-         lF5A==
+        d=gmail.com; s=20260707; t=1796919971; x=1797524771; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qNiZMgHAjp4FycTeiQLNeIVcrZf5c369rurA70XO4a0=;
+        b=j9PUMeoCCGFb5Intx0kkryofKsxtiqgoy5QdGWr1qwCd2R8lEfN41ZeVS102BOAFSY
+         89Jc8pjTWIHE4/LKxfLadoJxXFHSdvrrC3ZJvYuxXEY4lOY8eh4rMFGfswlze1QeYYJj
+         oU20F2pni3Q77GoG7DdarHrwL95qQ7eIh8fc6BDdo+nQ7C/5iTfc+lnikDJoc01SM1fj
+         mEOrhc3J0RUePZJv7rfFWh6co6sh1622THrHUEwp6UzruxZhq/R8zrCIHDUXMzsYTvy1
+         p6TOivXIQC+85T8fztGHB9SLppQHe6gufpCydeZrA+LffKrB+VKSqiArxnmqr40hOhsb
+         DhCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919973; x=1797524773;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LgJ8rjvYkBYBkoWffggbcRDgyGHjF5UUVD3pCXNPiIQ=;
-        b=FbreILoGITl01QcsWZO7NlpfmmJumsHLX1ddVQnc9Q+XeYf5SeplCyVmhFBLknkBxy
-         yTdVuWDcV0aqC7lKzBbevf6ErHAv8RleWAaJGPmkmZRtFHqoV8iCF3yKjCkULgWfDNgz
-         wUyUbh5U0Nyt69BTirySnuDBfNbzM2bdYmKcraOMUPCnitT25SQ95lJ1wW/QaUZYwVic
-         /n6MODzOioUPrwuRg1L+/xXfmwb7UpEWaD6aM2xa3ta0XzMcLsfqjqdXGlQv0wmHkxPe
-         1dr/Bf5DUQCTnHFpZNkDIyBm5H0pAE3eWWdkwvpJblorZok7FQRgQ0ljvAUuWCbEgxmG
-         /7fw==
-X-Forwarded-Encrypted: i=1; AL+hErElsyHfsy5vq103EC1+3fABQyzqE/iZmb6Vq9cx98XxGmLkDFBfPXl4ePsXKXitIO+/GrNmI70qeI4NVPI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85TBNnxUbyV3uf0xX9Ep6/O1RWoJW6SrcWZQ6kQycDJkQr0DMg
-	J5HUTOhhMntHenY1sxRI478sEEL5GLpYdLTKlYCtRlfwpyORv34zoHBo76MIb6vApfQ=
-X-Gm-Gg: AZFdTZcHijaQNnTVdJe53+vGdkV4cjopWmCAKMGF2nOU1RuvUO9DQrs5r3EHMaw0Ofm
-	EfwE1tvrvIgQR9u12QxOzDtzFw96JCz5Zoos2jg3bxaGtOqZApnypPnMjpUoJTq7zlq94CLLUND
-	G+4mgDgX7JQJAkBhEgKDMokUPzagBNaD7ln3KTRzMlP6GhO0Aex+n6kFiR7xpIirOXBZTNE17JX
-	X0B66A3CRDSRNtkYX+XGIVKcngph4OCuFwzFxb3TPVqKK2rDYEWJvKmiZxaG1itmMEV/Yj4Nyln
-	y4rxc3XA/3ThRdxvzpVlZpVxzh+3naaWGxEaa30/V9/g8IHphgjkP3iFhzaY5iF7R8wqjpNPGUN
-	5qu7Tpl6hYlJzMK9L6Y+0aGWcvkfHus84/BYBcbyy1/gL13iHz3lKoEn+RAFz+8SIJ6OTxTAaWe
-	SQOWCvD1/B6qqcYGFKONh3ZX9OAmSipMEh8Zf0N3NagXABPL3j+R+tFz9sJ/ZlURt9e/94WhhHl
-	g0W5ZlsZA5B3dW8MBq8VZYTtUV7NuGXa42oVXMamwomfzAZcmIBAfitIifFRR9WxO0y61nqgkAA
-	lLAl3VMy2GB102LbYTcdbBp+7oEdkYcF
-X-Received: by 2002:a05:600c:c4a7:b0:4bb:b0d8:333c with SMTP id 5b1f17b1804b1-4bc0ed3913bmr124547795e9.31.1796919973212;
-        Thu, 10 Dec 2026 08:26:13 -0800 (PST)
-Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:12 -0800 (PST)
-From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:35 +0000
-Subject: [PATCH v2 15/35] perf cs-etm: Always enable Perf event timestamps
+        d=1e100.net; s=20260707; t=1796919971; x=1797524771;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qNiZMgHAjp4FycTeiQLNeIVcrZf5c369rurA70XO4a0=;
+        b=kL78/lSe8lgtDqnCiE77aB+9SZ1OsIdU1a+KbuEYkoKjQQhxz9zLu8q4LW89hWTb1c
+         iEcJUJ9JlXZtl9ozvq/p1lhJ0MiBSdCzyo/B7WKneB7Cma+ZQfPJtZqAizxRaHP0dqdf
+         SJRyu32jnIz9XrPRS4iYNrWviAvS5wQ+w34KAqC2ifVjApg8ZAbXBnRP+n3yIb6w9+ne
+         ff0ElawF6xRSYYNyPEobvOwxFVUClwLHqiV2JYW3RT3XXEEH1MNVIIHAn8z+WpyGANjO
+         I2/5hrjZxxNRVlTLB+0BEx2b9I+Fh97TQFNpGFJQVmlvXpe5iVjXKwSuyKNdpqh8tVKg
+         tYEg==
+X-Gm-Message-State: AB4q+uEX6iBzqQOpcEVKpzJROHTZ8SAVeAjRY9OnBho5eBRQxQn3Y5Ah
+	cDiLdJbaiXx0QNTXl7k7yiAJ4H32hBZzN6k9snvmeTE+bNhhxrcJiKlg
+X-Gm-Gg: AZFdTZcEji5HBzK9pViKYhnPlL0Pz1yzRbLwdvXcqHKPtqNHAkWKMaeqPuKHtuLmjJk
+	m/lt2Yw6HIB+u459QIZdBdUKcM0ZWPo5G0+mCEZ72PWj7HiZuGsxTx2+ITD4CQwXN2sqLK4CEom
+	BfCKUD9W98S04M2UPK8cYqQFKYzqSRZNBOcd4E5Kkr6NY3xzPP3t5RB3e+qxrz+CSMOwjC7CSSB
+	YUT6FCAgWBhhvRnQYnPZSE9SwuEdvZnZpG5DnTV6/gqbEo5/y0eJlavRb/5MPTj0R61h2FOj1Bd
+	WrjgSQ5OeUuiYdGqO4yN7ZCxeS3LQXlcE/fssF1/Yq/rYvIfqlqvI24VP2b4cHr9RrCBW6aAMSC
+	cGCUN0rbCAc9PsJImevM7eP2rHfapN/ZT1YmZviaMiOX04EWwXuFmkDwRiR5hEtED1jhBbpSOmi
+	lj/lFYb9yPs4gwcxO68EHtQMRebViA58byhemB7Q2mXvtJbJ126YN1Ed9Heu6vLrMkH0Drf+uQq
+	bMGox6pt2xLx8ilHhFdgXRar6gsg+Ctay0rIbLgO5fl3tvreuLoq/GuArbGn0Ymlgrf8y57jS4F
+	PUPmeXZys3AEkjcEfbkap/+dnRNfbVP880w5AadfyVGcdzdfvqLYrdzdSXkpM0co6UY3nmGtExt
+	1NqG2MT8hiIXE0N3uT+Q=
+X-Received: by 2002:a17:90b:518f:b0:3b1:bd6d:fcc2 with SMTP id 98e67ed59e1d1-3b89d152f2amr1896382a91.40.1796919970657;
+        Thu, 10 Dec 2026 08:26:10 -0800 (PST)
+Received: from localhost.localdomain (123-195-37-19.dynamic.kbronet.com.tw. [123.195.37.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f97e252sm2286226a91.3.2026.12.10.08.26.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 08:26:10 -0800 (PST)
+From: Jyun-An Chen <jun930436@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org,
+	Jyun-An Chen <jun930436@gmail.com>
+Subject: [PATCH] lib/rbtree_test: keep the compiler from dropping the first-node loops
+Date: Fri, 11 Dec 2026 00:25:48 +0800
+Message-ID: <20261210162548.24201-1-jun930436@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,71 +93,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-15-981dc795deb0@linaro.org>
-References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
-In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
- Leo Yan <leo.yan@arm.com>, Amir Ayupov <aaupov@fb.com>, 
- Suyash Mahar <smahar@meta.com>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-We still need MMAP timestamps in per-thread mode for overlapping mmaps,
-so always enable them. Also update the comment above to reflect the fact
-that Coresight timestamps are on by default, -T just gives more frequent
-ones.
+Test 4 times perf_loops calls of rb_first() and of rb_first_cached().
+Both are inline and have no side effects, and the result is assigned to
+node and never used, so the compiler is free to drop the loops.  It
+does: GCC removes the rb_first_cached() loop, and clang removes both
+loops.  The two get_cycles() calls then end up back to back, and the
+test reports the cost of reading the cycle counter instead of the cost
+of fetching the first node.
 
-Signed-off-by: James Clark <james.clark@linaro.org>
+Pass node to barrier_data() in both loops, so that every iteration has
+to fetch it again.
+
+Fixes: b10d43f9898e ("lib/rbtree_test.c: support rb_root_cached")
+Signed-off-by: Jyun-An Chen <jun930436@gmail.com>
 ---
- tools/perf/arch/arm/util/cs-etm.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+I built lib/rbtree_test.o from v7.4-rc1 (defconfig plus
+CONFIG_RBTREE_TEST=m) with GCC 14.2 and clang 19.1.7, for x86-64 and
+arm64, and read the code generated for test 4.  Without this patch,
+GCC (x86-64) leaves nothing between the two get_cycles() calls around
+the rb_first_cached() loop:
 
-diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/cs-etm.c
-index 5a64c17cf254..28aaaabf36bc 100644
---- a/tools/perf/arch/arm/util/cs-etm.c
-+++ b/tools/perf/arch/arm/util/cs-etm.c
-@@ -456,6 +456,9 @@ static int cs_etm_recording_options(struct auxtrace_record *itr,
- 	 */
- 	evsel__set_sample_bit(cs_etm_evsel, CPU);
- 
-+	/* Need the time of AUX events */
-+	evsel__set_sample_bit(cs_etm_evsel, TIME);
-+
- 	if (!perf_cpu_map__is_any_cpu_or_is_empty(cpus)) {
- 		/*
- 		 * Timestamps are required to interleave samples from different
-@@ -479,9 +482,9 @@ static int cs_etm_recording_options(struct auxtrace_record *itr,
- 	}
- 
- 	/*
--	 * When the option '--timestamp' or '-T' is enabled, the PERF_SAMPLE_TIME
--	 * bit is set for all events.  In this case, always enable Arm CoreSight
--	 * timestamp tracing.
-+	 * When the Perf option '--timestamp' or '-T' is enabled, expect that
-+	 * the user also wants more frequent Coresight timestamps than only
-+	 * context packet ones.
- 	 */
- 	if (opts->sample_time_set)
- 		evsel__set_config_if_unset(cs_etm_evsel, "timestamp", DEFAULT_TS);
-@@ -495,9 +498,8 @@ static int cs_etm_recording_options(struct auxtrace_record *itr,
- 	evsel->core.attr.freq = 0;
- 	evsel->core.attr.sample_period = 1;
- 
--	/* In per-cpu case, always need the time of mmap events etc */
--	if (!perf_cpu_map__is_any_cpu_or_is_empty(cpus))
--		evsel__set_sample_bit(evsel, TIME);
-+	/* Need the time of mmap and sched events etc */
-+	evsel__set_sample_bit(evsel, TIME);
- 
- 	err = cs_etm_validate_config(cs_etm_pmu, cs_etm_evsel);
- out:
+	call	get_cycles
+	movl	perf_loops(%rip), %ebx
+	movq	%rax, %rbp
+	call	get_cycles
 
--- 
-2.43.0
+and clang (x86-64) does the same with the rb_first() loop (trimmed):
 
+	rdtsc
+	movq	%rdx, %rbx
+	shlq	$32, %rbx
+	orq	%rax, %rbx
+	xorl	%eax, %eax
+	rdtsc
+
+GCC keeps the rb_first() loop, but loads root->rb_node only once,
+before the loop.  arm64 shows the same pattern with both compilers.
+
+This is not new with recent compilers: a reduced copy of test 4 built
+with GCC 7 also drops the rb_first_cached() loop, so the "cached"
+number has not measured anything since the test was added.
+
+The patch uses barrier_data() rather than OPTIMIZER_HIDE_VAR() because
+its "memory" clobber is what makes the compiler read root->rb_node and
+root.rb_leftmost again on every iteration; without it the lookup could
+still be hoisted out of the loop.  With the patch, all four builds
+contain both loops and do a full lookup per iteration.  The clobber
+also makes the loop re-read perf_loops each time, which adds the same
+L1 hit to both loops.
+
+I used an AI coding assistant (Claude Code) to help analyze the
+generated code.
+
+ lib/rbtree_test.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/lib/rbtree_test.c b/lib/rbtree_test.c
+index 00f62e4f9d10..6e715c6c5e25 100644
+--- a/lib/rbtree_test.c
++++ b/lib/rbtree_test.c
+@@ -259,8 +259,10 @@ static int basic_check(void)
+ 
+ 	time1 = get_cycles();
+ 
+-	for (i = 0; i < perf_loops; i++)
++	for (i = 0; i < perf_loops; i++) {
+ 		node = rb_first(&root.rb_root);
++		barrier_data(node);
++	}
+ 
+ 	time2 = get_cycles();
+ 	time = time2 - time1;
+@@ -271,8 +273,10 @@ static int basic_check(void)
+ 
+ 	time1 = get_cycles();
+ 
+-	for (i = 0; i < perf_loops; i++)
++	for (i = 0; i < perf_loops; i++) {
+ 		node = rb_first_cached(&root);
++		barrier_data(node);
++	}
+ 
+ 	time2 = get_cycles();
+ 	time = time2 - time1;
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
