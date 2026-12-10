@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863543;
-	b=mYyGNcNbwXCK5qFWvQD7wE3TZ/vub4yPmfdLOPpdaxCofGweyaOphHk2bk1cSMLJoBml
-	 a3PGYb9pLgn04b3eUi469is3jjn2cOvzBCO4LooN8JSe3ClbMeW7Jx0Qwvmeqr1Vr9JM+
-	 5PkrmrswCB8LzSj5tYki9L8kM5W2PclViU/eaS6A8BHpgecbMpRgkrHO3D2nZyY+gmBFX
-	 PsbmQ4L7tSHtLSRKs+BrdxbYjZPu3QShs5tzgi4kiViEBI78N+pLPKNxfrO76/6iE53wH
-	 LLyBz2zDacmBNtUUAHO6H7r5Wkxjoaqbeu5V1DDTCO1xtKLwsuX8oCVYvV/5QsneuWg==
+	t=1796863606;
+	b=E3QTk87ktABOJpy8GWHh/HckuAxB+f4yPt4Bf92nZz590WfnyQwhdYutfkQsq1ZuZ2iA
+	 sJL8hzTQHiOj0/DUJd604jTGhrItO4DljsTcrXU+nFWy5JuSUErZ/JXzOX1XbFmtlmIq+
+	 z0hpWVDGz64FGDC3FMJX+2IxGGEYeKwUczD8h7DtzCF/sHFvmmFd2BncppfG2Td4URFw8
+	 psj4XaU3jtNuB91dHIEBsNHMe6IPzds2y8IvOZWTBfIKY7q4fh3LRbWz46JQ950Dl1AxI
+	 DHOC//B2qXo9nBq/qp4jCqdsX4WRJaMQBxWiaNhzWi7BTK1sb7q8a9z4eRMELTVWG0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863543;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PQRwqi6diHuKjDeu4IK2KnnSKIPPQfE+ku1mWx04HZI=;
-	b=faUSH6pLp59B88mZ6M41XgKamf9QsJ4yQmiImYl7V76G5ciUiTYoKcI1ygxC3UwvCyr0
-	 SqzarZIHgFycxgY60/wHZAVR5b0EXpdqDdrnNYFCNk0JHGoxEofVQmZyGQTeSkEi3DERz
-	 nXCoIjbbjWBA2Wnq9rPt008gZqPhKQxPdh0UHcP6S8bIpLWpqIACoUo5986duZRmYh+Uf
-	 kFh5AQ7bAq8qvZaTNBC0P2cegDrQs740BXDCHCNBr7kalQOZ9WNAUI8EuIWZzqFLYo2MP
-	 +Fc60L5aAy5B3hfYP31quI55SXT7q/CmcGHTm1exyVXoWIWcpSVN53FMrWrndu2JCDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863606;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=4ERGI5WRxOEkV1SwWhLefNKNr67faZ5tfyuvQMg/dUg=;
+	b=dxJFwoXEXS2SDsQi+G16J9P9csblh63aHrwowrKeqO8FFqFSDtnfRduGMRJd06VQkZTM
+	 QsOE7TN0I/mRiC/UPzam+9V5JVZ4w8Q0oKBmL3zWgc8Q9UMijjGJ6fb+OLDSrdozSX8VK
+	 xdK79VopO34mTJQ6f7bhHWNmhKmQPUm/UJKOGdmodiQbcvulsa0CKBWpILxtGGRbckTwE
+	 yxfBoIjA6ODnEXy39DB2J3NblXpfNgcm38MKDFzSusX3o5cU6C4Q5Neb5pMvluWrT8j7F
+	 B5spb+gs06cSqOEt3x201HAOroC1kFHOPFK+huZBg/6J3atrrXhFlq0A9it0UQKrFLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbcaR2j2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D26B606A31A;
-	Thu, 10 Dec 2026 00:45:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbcaR2j2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302041F0092B;
-	Thu, 10 Dec 2026 00:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796863542;
-	bh=PQRwqi6diHuKjDeu4IK2KnnSKIPPQfE+ku1mWx04HZI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PbcaR2j28lSmwdlNZM73cDVsliuuk9Ke0bXHVWXrzxAb733LtcYA9GWHgeRIrLaF4
-	 NEEYiLNWHdpEylVSLvWnLYUBn0oAQ0bi+qDda5gWMPY10S4M0mpEl2Yn4bC4bzcwY7
-	 6vcCZ5ouausy+Tfy7muDgKb8dTJVovm5C2d9VfRoiD62ETxNTsFbEzmNPNYr6RMj+I
-	 u16Qveiqp9++3ulgLcFrLSl2elw9NFRmiVuQyKmmxr/ay7owr16IggPqxJrQkitY7P
-	 q40/8js2bIT8RjNx0w79Ygs+y1bCQN77tZo/ebGLe+8xmr+XkNUw3CXEoMRQA3T6Sm
-	 uC34y0yFT3SiQ==
-Subject: Re: [PATCH net] selftests: fib_nexthops: Reset rc before the no valid
- neighbor tests
-From: netdev-bot+sashiko@kernel.org
-To: tmenninger@everpuredata.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:45:41 +0000
-Message-ID: <179686354167.3148.10421241615953483058@kernel.org>
-In-Reply-To: <20261206154325.791727-1-tmenninger@everpuredata.com>
-References: <20261206154325.791727-1-tmenninger@everpuredata.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6727606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6727606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c734afb8deso160529b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:46:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796863605; x=1797468405;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4ERGI5WRxOEkV1SwWhLefNKNr67faZ5tfyuvQMg/dUg=;
+        b=r/T7jvvWXJszLcDrdUNEPveL5AAfLxsnlN7YF7JkdbfLO4qjxXnWSMZkamrLLr7UW+
+         2nJDwUvp+9/g4XnKIuv4d19Ry6llfwx7Co7LDKsCflnvMGG25Q0DZcjfWqaTQlFeyr4X
+         sH3w4lo9rQ7mtUcrxde01oaYx5pXFrhQ/LUj1tRbRVvSrW27lD0dcvhawxa6tE5HiFC7
+         Meuwz2x1K/ml1C/4iTNlstVEC9x85lWXg0KZ33oZyamr/HCNuCuRVrFj7IW1sq6a+kA7
+         +37VXeqM2Z8Cp8Tlj/zjMN/mMUVwDxu6olOi+EP7dS7aQ9BGjY5tybeDQZkyI7jdWRno
+         /kIg==
+X-Forwarded-Encrypted: i=1; AL+hErE+28YVMWrNwFLHFFu/GqTmg3koDrRcjvdEKGHGzeLPf21wSEvtnO9YT1ivlpMUjh7JItu4wz0e7VhEWRM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGV/4aIJQfh41BN3UYyK7ZKw67eNflb0+R+L0EWg+p222yD3iac
+	s9a+Zzn2wqPSG8pTdDBGy+KsJrIzK8zlMcxsGKc5MeXw/02ouqrZeI37QLkRLfV7KyHdjZmJWK3
+	1jXMKPKyZ8IPWivLrCe8lkeIHr0zkwPJBypRpXW47WSiTHwqy8xacySLGNT8=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,96 +58,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:4fec:b0:4c3:7695:1177 with SMTP id
+ 5614622812f47-57f93b42231mr4613338b6e.6.1796863604885; Wed, 09 Dec 2026
+ 16:46:44 -0800 (PST)
+Date: Wed, 09 Dec 2026 16:46:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b19f674.032c4f57.1554a0.0007.GAE@google.com>
+Subject: [syzbot] [net?] general protection fault in napi_disable
+From: syzbot <syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com>
+To: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	pabeni@redhat.com, syzkaller-bugs@googlegroups.com, tianyi@cloudflare.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+syzbot found the following issue on:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+HEAD commit:    e5aad2bdbbee Add linux-next specific files for 20261127
+git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=160148e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=dd78c4df5859e446
+dashboard link: https://syzkaller.appspot.com/bug?extid=7e247f00fa813c05826b
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16a91b4d580000
 
-- [Medium] The patch has no effect, and its commit message describes a
-  bug that does not exist.
+The issue was bisected by AI to candidate commits (most relevant first):
 
---
+commit 774a5a756d204000fb574f6b3c6064cad8ad787c
+Author: Tianyi Gao <tianyi@cloudflare.com>
+Date:   Sun Nov 15 19:35:27 2026 +0000
 
-selftests: fib_nexthops: Reset rc before the no valid neighbor tests
+    veth: refactor NAPI enable paths
 
-The commit adds rc=0 before the "Multipath selection with no valid
-neighbor" sub-tests in ipv4_mpath_select() and ipv6_mpath_select(). The
-commit message says those sub-tests otherwise report the result of the
-"Use valid neighbor" sub-test that runs before them.
+commit d3256efd8e8b234a6251e4d4580bd2c3c31fdc4c
+Author: Paolo Abeni <pabeni@redhat.com>
+Date:   Fri Apr 9 11:04:38 2021 +0000
 
-> diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
-> index adbec51917eb8..264ac202d188a 100755
-> --- a/tools/testing/selftests/net/fib_nexthops.sh
-> +++ b/tools/testing/selftests/net/fib_nexthops.sh
-> @@ -814,6 +814,7 @@ ipv4_mpath_select()
->  	done
->  	log_test $rc 0 "Use valid neighbor during multipath selection"
->  
-> +	rc=0
->  	run_cmd "$IP neigh add 172.16.1.2 dev veth1 nud incomplete"
->  	run_cmd "$IP neigh add 172.16.2.2 dev veth3 nud incomplete"
->  	run_cmd "$IP route get 172.16.101.1"
+    veth: allow enabling NAPI even without XDP
 
-[Severity: Medium]
-Is the new rc=0 overwritten before log_test reads it?
+reasoning:      https://syzkaller.appspot.com/ai_job?id=d6a1ca8d-5a2b-461a-8f4e-41cddcdfe682
 
-The commit message says:
+AI-generated root cause summary:
+In drivers/net/veth.c, veth_gro_requested() checks dev->wanted_features &
+NETIF_F_GRO instead of dev->features & NETIF_F_GRO (or an explicit NAPI state).
+Ethtool feature-setting paths update dev->wanted_features before calling
+__netdev_update_features() and leave dev->wanted_features set even if
+ndo_set_features (veth_set_features()) fails. If enabling NETIF_F_GRO on an up
+veth device fails inside veth_set_features() -> veth_napi_enable() ->
+veth_napi_enable_range() (e.g., ENOMEM in veth_create_page_pool() or
+ptr_ring_init()) before netif_napi_add_config() sets rq->xdp_napi.dev,
+dev->features remains without NETIF_F_GRO while veth_gro_requested() returns
+true. When the device is later closed (such as during cleanup_net), veth_close()
+sees veth_gro_requested(dev) == true and calls veth_napi_del(), causing
+napi_disable(&rq->xdp_napi) -> netdev_lock(n->dev) to dereference NULL.
 
-  The "Multipath selection with no valid neighbor" tests in
-  ipv4_mpath_select() and ipv6_mpath_select() don't set rc themselves,
-  so they report the result of the test before them.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=7e247f00fa813c05826b
 
-In this file, run_cmd() declares only cmd, out and stderr as local. It
-assigns rc without a local declaration:
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
 
-tools/testing/selftests/net/fib_nexthops.sh:run_cmd() {
-    ...
-	out=$(eval $cmd $stderr)
-	rc=$?
-    ...
-	return $rc
-}
+RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000005
+R13: 0000000000000003 R14: 00007ffdc140c6b0 R15: 00007f85ea6952e0
+ </TASK>
+veth0: set_features() failed (-12); wanted 0x0000612e4fdd49e9, left 0x0000612e4fdd09e9
+Oops: general protection fault, probably for non-canonical address 0xdffffc00000001ce: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000e70-0x0000000000000e77]
+CPU: 0 UID: 0 PID: 6056 Comm: syz-executor194 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:__mutex_lock_common kernel/locking/mutex.c:625 [inline]
+RIP: 0010:__mutex_lock+0x143/0x15a0 kernel/locking/mutex.c:821
+Code: c0 80 7a 3c 9c 48 c1 e8 03 0f b6 04 18 84 c0 0f 85 8d 12 00 00 83 3d eb f3 04 10 00 75 22 49 8d 7c 24 58 48 89 f8 48 c1 e8 03 <80> 3c 18 00 74 05 e8 e2 ab 15 f6 4d 39 64 24 58 0f 85 a0 11 00 00
+RSP: 0018:ffffc90003417560 EFLAGS: 00010202
+RAX: 00000000000001ce RBX: dffffc0000000000 RCX: ffffffff9c3c7a03
+RDX: 0000000000000000 RSI: ffffffff8eccbc42 RDI: 0000000000000e70
+RBP: ffffc900034176e8 R08: ffffc90003417667 R09: 0000000000000000
+R10: ffffc90003417640 R11: fffff52000682ecd R12: 0000000000000e18
+R13: 0000000000000000 R14: 1ffff92000682ec0 R15: 0000000000000000
+FS:  000055557ce4e400(0000) GS:ffff888122eed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffdc140afd8 CR3: 000000007647e000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ netdev_lock include/linux/netdevice.h:2900 [inline]
+ napi_disable+0x4e/0x80 net/core/dev.c:8023
+ veth_napi_del_range+0xd7/0x4f0 drivers/net/veth.c:1103
+ veth_napi_del drivers/net/veth.c:1130 [inline]
+ veth_close+0x17a/0x1a0 drivers/net/veth.c:1409
+ __dev_close_many+0x361/0x6e0 net/core/dev.c:1839
+ __dev_close net/core/dev.c:1852 [inline]
+ __dev_change_flags+0x3f5/0x820 net/core/dev.c:10136
+ netif_change_flags+0x7c/0x1b0 net/core/dev.c:10203
+ dev_change_flags+0x128/0x260 net/core/dev_api.c:68
+ devinet_ioctl+0x966/0x1c50 net/ipv4/devinet.c:1189
+ inet_ioctl+0x42a/0x560 net/ipv4/af_inet.c:1009
+ sock_do_ioctl+0x101/0x320 net/socket.c:1328
+ sock_ioctl+0x57a/0x7e0 net/socket.c:1449
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007f85ea63626b
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007ffdc140c5c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f85ea6952e0 RCX: 00007f85ea63626b
+RDX: 00007ffdc140c620 RSI: 0000000000008914 RDI: 0000000000000004
+RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000003 R14: 0000000000000000 R15: 00007f85ea6952e0
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:__mutex_lock_common kernel/locking/mutex.c:625 [inline]
+RIP: 0010:__mutex_lock+0x143/0x15a0 kernel/locking/mutex.c:821
+Code: c0 80 7a 3c 9c 48 c1 e8 03 0f b6 04 18 84 c0 0f 85 8d 12 00 00 83 3d eb f3 04 10 00 75 22 49 8d 7c 24 58 48 89 f8 48 c1 e8 03 <80> 3c 18 00 74 05 e8 e2 ab 15 f6 4d 39 64 24 58 0f 85 a0 11 00 00
+RSP: 0018:ffffc90003417560 EFLAGS: 00010202
+RAX: 00000000000001ce RBX: dffffc0000000000 RCX: ffffffff9c3c7a03
+RDX: 0000000000000000 RSI: ffffffff8eccbc42 RDI: 0000000000000e70
+RBP: ffffc900034176e8 R08: ffffc90003417667 R09: 0000000000000000
+R10: ffffc90003417640 R11: fffff52000682ecd R12: 0000000000000e18
+R13: 0000000000000000 R14: 1ffff92000682ec0 R15: 0000000000000000
+FS:  000055557ce4e400(0000) GS:ffff888122eed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffdc140afd8 CR3: 000000007647e000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	c0 80 7a 3c 9c 48 c1 	rolb   $0xc1,0x489c3c7a(%rax)
+   7:	e8 03 0f b6 04       	call   0x4b60f0f
+   c:	18 84 c0 0f 85 8d 12 	sbb    %al,0x128d850f(%rax,%rax,8)
+  13:	00 00                	add    %al,(%rax)
+  15:	83 3d eb f3 04 10 00 	cmpl   $0x0,0x1004f3eb(%rip)        # 0x1004f407
+  1c:	75 22                	jne    0x40
+  1e:	49 8d 7c 24 58       	lea    0x58(%r12),%rdi
+  23:	48 89 f8             	mov    %rdi,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	80 3c 18 00          	cmpb   $0x0,(%rax,%rbx,1) <-- trapping instruction
+  2e:	74 05                	je     0x35
+  30:	e8 e2 ab 15 f6       	call   0xf615ac17
+  35:	4d 39 64 24 58       	cmp    %r12,0x58(%r12)
+  3a:	0f 85 a0 11 00 00    	jne    0x11e0
 
-ipv4_mpath_select() and ipv6_mpath_select() both declare "local rc".
-Bash uses dynamic scoping, so every run_cmd() call writes the caller's
-rc.
 
-Here that means the two "ip neigh add" calls and the "ip route get" call
-each overwrite rc. When this runs:
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-	log_test $rc 0 "Multipath selection with no valid neighbor"
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-rc already holds the exit status of "ip route get", both with and
-without this patch.
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-So the rc left by the "Use valid neighbor" sub-test, including the
-rc=1; break path, never seems to reach the second log_test. If that is
-right, the added rc=0 is a dead store, and the Fixes: tag on
-c7e95bbda822 points at a misreport that commit does not cause.
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-There is also a side effect if run_cmd() is ever changed to use
-"local rc". The new rc=0 would then make this sub-test pass every time,
-even when "ip route get" fails.
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-Was a wrong PASS/FAIL actually seen here? If so, could the cause be
-elsewhere?
-
-If the goal is to report the route lookup result explicitly, would
-something like this be clearer?
-
-	run_cmd "$IP route get 172.16.101.1"
-	log_test $? 0 "Multipath selection with no valid neighbor"
-
-The same applies to the rc=0 added in ipv6_mpath_select().
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206154325.791727-1-tmenninger%40everpuredata.com
+If you want to undo deduplication, reply with:
+#syz undup
