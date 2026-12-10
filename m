@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796927262;
-	b=Avm86tnQVGpIkKUsO3UADA4S2wCH6SXLpHsoFcS+iGUr1Ha6ruS3XV82Nqj6Lw6/qGnC
-	 PzF2ZpKIuwi9DaRy6bS1booLNjYomFYzg6dPs7qFrW0SRoZ2KZKJ+oD9eHd5W9IU/4RZj
-	 EkZJxQX1/aOqJEB66I6qVkT5oIilCaso9e069kBGlh8bPVTGXw1dJAWIND7XM309wtBxU
-	 pR5X7eMt53OuqkIcLoqZf6yQC5Hib9cRFNjn7L8Y/rmHXqzljU2HRx89kiSLhfr/fVJ1y
-	 pF+ego5/ptPAmP2aH1PvyXKr3taWPTIfFTu85PZxsy0aWt0ZUTPQvyrkllWKPjXsEew==
+	t=1796927314;
+	b=hE1HMrz87cICcnlL3RA0y6nxLEj/1x1x/zoDV19yUJoiouiUip8e3+GRMaiy3/Uf/8eC
+	 PQIqfGJ7PTtbZpJqygADWGVd9GC2w78RDfSzC8KXXtjq2m4OZ09yLh3WNKqFB9F28mmUL
+	 PIur7APEh8xKsZzBEj+nyG/sYZ2aQdB9nM/qFUM/CztJR/f1J1m50h8yIRphipOkXecYU
+	 Ri/XAi+6JwFEJo1nuOnRNtu3MCuAE7XaBgNvTP7U4YlvAfTKLquuKsatz0zhJiSIzpjKo
+	 SCmzCJn/s+wIbC98jTX8r/UNhQ30QHEInhIVwfiDJBQKG0eIo9VlRpmJ2V7pD3za2hg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1FaNUXktP5vxFIkpifXTU76Ogd/pO0ivMg8K9WI4M6Q=;
-	b=U8ZbDZdIuf3iIE2BW9svlzNO4cUOeNPrXRO7dMSvibP+T/PdIuZuhaNqlm+C63JP7BI3
-	 2Y/X7YItq1BwD12qneZNG+t8iAwvr6yRXDfPs65CaSfFgre+xWJOX7kZL6Kq/4kKRVRg8
-	 yFy4Bx0kEkE8OHRmXxlJ3IqMxnVJB/+gAcv/RsKC12f4ZUa5VJRc5Q3Qx6ykInBcqpVGd
-	 uitPQ2oFzorooOGmqp6/Ru11eD5Fvm9zA1kcbYQxoxUFfgM17kwB5++tDdXRrh5aOGvOZ
-	 p+BvfK6Pi8EnhBowJKz+yq/Fu0tKZHEguAZyZr23ul/Tw/MGbL8OkQ4/94e6E6mzGhA==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+	b=C0wOp8nvGokSPGl4+bYyEdddxC58kDS70zNHKnsXeq8NP9g3EPzdw+W/YO4QuLKzlgHw
+	 Rqc1ituztlvSzcDqp5s244nB1TAEBQedYpJDISCdo+Lgh5GjYUxq57X8c9+zniVN25J0e
+	 6w6XIVIBl6Gv6fH/YLZYHFCC27hEqcw7ErdOXg292RWZuxtucEIAmqz8y2ou3Jf1Or8Ad
+	 yzZZA2wC449IMb8U82m/NDyseBVTOqhsXIwG9NPI2prjOclCIN80WwSaX4jYwJaYuNFVa
+	 cs/yvTBp1dCAMUL5zEUd5HsEAVNCrJf/YHr5wXrXvqES0/4e2fRsQh+FnGAZLXE+8kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMvK9Sph;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dmarc=pass header.from=blockcast.net;
+	spf=pass smtp.mailfrom=blockcast.net;
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E25D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E25D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61231606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61231606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMvK9Sph
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1234674b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:27:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796927262; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4e2fcc300so667977b3.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:28:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796927313; cv=none;
         d=google.com; s=arc-20260327;
-        b=Wgi+QzAViU/H1Uajt6seW3USK+39GICT54XNq8NOC+c9FEcmPgLNWiA4CQ/gfSq5vT
-         s2IXJNIHtiDyf8Z/0wZlqNIbOaJoKHXtxrY2yGvgLdYsdgX6qG8HS4WFK58LMu8cZf27
-         Q/UNxABQr5qF3COuMTBKzdnj9c55iXU/Prx1nEVOvQCpabHC1gbJbosRdgf/hlJwdq0a
-         0ve8dhgXpLjHEe2kQZn/MixzqvoR+7g8pX58XUQP6XIUkk2rG1v2LZ7OmM2YU6xWnzku
-         5uxkc6KvFexYiTEhb9YCDjlrw1HL6eB572NAaJe3JajKCzjqD5j5G+/kh0FhsE2+fdyF
-         kUwQ==
+        b=TVsmX+G+hy2Tr7kI/MbvG6SRy7yiGO/CRJdHlTBGeIn51r4DOAafq/vfRYJfhk61xu
+         ahDkZKFmy6nyv+pek24CjFC51a6GdNgWXozVpj2gr+LwHmtg6snhNscP6h7c9iXv7UXz
+         uRrVRDMWTbcylNE6gz2mr9wIxGGltE30nBuhZlHZ0R+28gFmqMyEgmVt9gQf6s3t5ig9
+         BqoiBynsvtRvqR1eIJetcClETMhbOYJ5eQcBP4HIgZgmhitpN5Sy3lcP8c+pGirGW9Gz
+         NJ8z8fh+6B62XNLVVwwDC7ljEgafW0DmjL/vwiQNaVWfGl6jN7yNfgt0myHLndxK9Pte
+         O7sQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1FaNUXktP5vxFIkpifXTU76Ogd/pO0ivMg8K9WI4M6Q=;
-        fh=6+9bQBY1pvXbgF9hbBFomC/iYlL5g2BTJztOduvAIXw=;
-        b=axlyQkN5E0RJZBlVD6IJcZdD4Rk/ihi/XMWj1gRmghqLEKGRVGI0PEIulYLRTmekID
-         gngNBkrHemEFP/gt73B5739Apzp3XV7AIGAddPAic8mYIdGX/+M3TY1tqVJlmrhUke5D
-         LjdbB/My88EusptNqnxrngfh6Gd81eCj9jpg+cvx2fkdlqZ9cURFY7oFh9Ec9QcA5QJB
-         5evnZRjhEhm1itygj4RJXDHRRF03y/kXyhfMlUi0b9uUC4qsjqkkBG+QUjU+P5N+7Pul
-         AOsoHTQuMJyvkA+hgsQXeJT2Zo64BeRt2jxNzCdi5Aj8mLuG2jyO4Mr9QFV4XvVy1wRW
-         jOtw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+        fh=aDWBu/L4Lb9XN+qutc1ixkjYH60jstem8N5eXP9GegQ=;
+        b=bHrn5VH3VK+DrjrZ0F2bS9C4tWlehE4yziYlX/iPpM+xFmPbq484hAcLO1RqGHdwvb
+         huIya2alaIOjGXqE6YfxYw63vwCDlizA6IIDUD3hDpcPivhGcMBeDAEtHw4kkR1PuBdu
+         84okbxjo2O7SXW3eLTaWt09PfwRmiIFzDQYK3M9qqj2bsztVrSkY1F8SAxury42iBovR
+         XBzXb6HcuPetiWkh9senCwEGik1HvNyQTVfEIy9scQpVK+XJzflof1zXgJ8rOwNSk3Dh
+         3n4/OLzRamx86fAt0EOEGP5fDqg3VudfxKLFzgvODgq0tTNKIsb7JHdVC/shq2JARgCm
+         U31Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796927262; x=1797532062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1FaNUXktP5vxFIkpifXTU76Ogd/pO0ivMg8K9WI4M6Q=;
-        b=dMvK9SphB4ifPOsORU2/amFZwof9eFOhHmq6jn1BkrkkYbe78KIWz3LiX2Qq7+/NXU
-         wQedmE/xuZsmDWGVBuKXcC5OUU1cy2aYgF00IOY1Oo5Ctrec/WDenY7xew+8IMK+NI5n
-         FMzkAovz505pi0fB5VxWPMsbsRzHvezLiwAHST3u7pvYzk71o9RRt9/Y6sSQ/oX1kR48
-         aDN/KnTRZf+gTKmHAv9mP7pEYd6O8tKwYukBXXcvJJThr1VEX2mEkhipS1rhWkFq3ITp
-         A3dprMc2tTWHO6qJBmxaokjzd/PzfM/YWIPike/OnqObtb2g/LVjEJnvbHEKB6YXbdY+
-         IaJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796927262; x=1797532062;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=blockcast.net; s=google; t=1796927313; x=1797532113; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1FaNUXktP5vxFIkpifXTU76Ogd/pO0ivMg8K9WI4M6Q=;
-        b=pZbd+JXgYyNYKjz1EuYCo8olfOIn8TSxprN/NjHrlF71TQ+0ltPjnIe50YDWSqOtOC
-         fn5glFBwTH5JbrJEa++6qGucgCx0libyuXbjTlQ81pxsXiq5Jb2hmCLYRx7LKtpfyvgj
-         bm51jAVqELKEM0Tvbbs06Cr/+qTkIoBcLKvmfdAxkTODdCdIjntYgMqO2BAvh2L625Gv
-         HNTFRKbEEe8m8Rr5wvDRpUjvMMPfdstNHhGVzD8UQt/jOBC0YZIl8oq0MyrE59YRJHAd
-         9+8xewBIw0ZZdimWJA/AarrsGwzIiuj2xaT/Ml38YcUsMhFJ+2Xu7zjYIi7ntmmQi5EX
-         N/4A==
-X-Forwarded-Encrypted: i=1; AL+hErG/rI7K9fHC3wQ61IKvodwYbV/Tuy1cSXbbQABBzeENLjim+HhRcXC45tO5/WbK0RcEYYRYlEj2i8AgwEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/eQkKShD1LdNlJ1Vh8XbOSWBJJ40OZOhAFtoS1etqPboM8eZO
-	POtoJuJleaZEX+/Ewmx/H9uuFNjg10AIJRTmfGWITwxJ1dC9xg9jR0tgW6LUqD9BwpK0ktemZdY
-	W1IdJUG3yYs9MTb462vmDLB4aVOaQTu8=
-X-Gm-Gg: AZFdTZchPrL5M5U0m6vNcmLYvg7UoNwtVZCcNQquIUIIN7c4AfzCX+WU5rgL9DPM2Dx
-	7z6Wyar0khsmxeFeK/m5coHpe25UMSONIfXh2Pl39xe1g0QkGUABC74Yy3LRbnrLY33afADVfnu
-	RGk/9WQaG0Bl/3HwZAnlAy34Sy5Imar6MTw8JP+Kuw6dTTt25WN+dpVAL0Kj5FsPxTOT1eXOtK8
-	T7WGO9V7ZwAluJvvrBRp0vCshsvowz2kyZg61gRBgbkboNENr14x0FZYF+P5GE71s+coj73VSsP
-	pDaQA2FSWQJmZ+lsb9GJTIpZYHZYQhja9CntUfjD9q1pdYlRG6y+jwmmKu64vUikGOde8bFd12N
-	vzPITMX94SIEhEzMSfexQ97dvd9JXSDCVXDATZ0+PqLPUuLRvXo+pZWtaVWAmiUPCi6YUlA==
-X-Received: by 2002:a05:6a00:4f81:b0:8e1:6fcb:ebfc with SMTP id
- d2e1a72fcca58-8e7c8c51130mr348517b3a.60.1796927261778; Thu, 10 Dec 2026
- 10:27:41 -0800 (PST)
+        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+        b=hQTeL4BNWO4G0aHhy8NUOPGzG6Yulva+wYm6G/19QekBYxu0Xnh5TKa1oHYG8BxcXg
+         Y6HV+Lc8sSvAcLmzRaL0OM4lULBs9+ePzwUFE6vkp69z2QJFvg01M9MGgs6OuylcXVe4
+         8VPr0plJrXtheZMde/E00UPzvbO9vA6qrQhjMhs9F0p0pw1f8fF93Lx1mUkhlvSgldRo
+         NyGkLjVotyoDy0N0e2gt8FRQAxyr6xhz2ct1aN+c5aX8vzFmbaVg2Au1cPrul7v19prC
+         sX+qWAwPvYEMouyp/RD3cykKz7BrKQ1bC4XyypqhT7j0vGjnTWhTXKtxedMoPi5XPE3v
+         awxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927313; x=1797532113;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+        b=bWe3hT6vZkqjIODa7GHdiqxetGxi1z+rIlO01b+cdqfxHK6OOBkhE7R0V+viOy9RFx
+         z5bwtQVWcqc1Jsin9IigvpZZfI5z7otWvVm1zYsYNm2+tE8XaOfuW/3rPnglM110zmTo
+         zqRfw6Z8o1lIM6us0MFNOvIkyjQjhpPLP/iuDS2KyLj89IrOnxR/3hM2OxahskoYJDUG
+         X0ao4pstpA4sDoBjexIm3WSImrwQm7CYTCXBDDzoNzQRIacNEI/hrt1XhxFRf7sC+8pF
+         LNOzvTDWHGxjmaoLjdBRa0Wa1jHKznckRAMoG7hvXuRE2EQ9IZrSqbWA42bLO0Tm/sGB
+         tUFA==
+X-Forwarded-Encrypted: i=1; AL+hErE4mKsXGG9JtFZ5Z2iUjvHaf9KNTveI6k00f9mKnVdBpTPcuHV0XfJsiC9P2oMC0WsaGF480q1mvKqo6jM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ybpit2W8kR3s6c4V8eIk5y+vpPyEvYpk+4f/pE1otUPd7HTB8
+	BCySKaGimkwsDr07rfbLJp/N7MwV9eZjdNWD8ie3G7jywGx1IBNbxNsAOParg4fji0/DKbyieaP
+	U/noOYOf8AC/x5Cxohzjf4HZUhyXX9fVlI2hIQPUTsQ==
+X-Gm-Gg: AZFdTZcnf3xCpa17sIaxz81EZ3viJWRKohksH1yxm3riRfrGaFXlh+VpIJKagW+DlAr
+	PM/RcJiKVJNkbQ50FAyFno2LgyQUrARdLSHnebC2OUeWyeAlvDnyNBk9pR6Ys2bQZkQqzyl68mg
+	AD3766hzRa+9px1bW8Uq6Z0ttdci76rWmnBx1/LQmeZy64Q8G2KRTdLZizQjhLxLHvn0Mdvx16y
+	cR3HrfYCxYIMonqqNE/EhB2aPyuFZvpJF2E1OP6yaAkisj4l0leBFaXQFIfVqngF8UajOMZUP08
+	mNcwi1WVkkeSPfaoI1RngJ/2ZEBNy9U7jLMQNovK1F1eaHD6wrK7cz5isddyjLttnNrHuDA8a0D
+	s2m7zCkHDMu7DZps3aEFi71ghfmByg1nRYXvXTf+jKTpGqPo8VaWNKdURzGt1Sep1l8kAC7hO2a
+	tFgFAmZMlNetjT8SPF5PZBV4jePCxJcTbfFaKNxPprg2aYCuFQ09SJPyYRNi6fda68OBHDX5ltV
+	cG50bdDzf0E9xXYwiCDxD9/PUcl+Q==
+X-Received: by 2002:a05:690c:7442:b0:8b5:9561:c874 with SMTP id
+ 00721157ae682-8b735af1e1amr28078987b3.59.1796927313236; Thu, 10 Dec 2026
+ 10:28:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,59 +105,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com> <e1103b8e-e943-4b95-a223-b68447a24da3@kernel.org>
-In-Reply-To: <e1103b8e-e943-4b95-a223-b68447a24da3@kernel.org>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Fri, 11 Dec 2026 02:27:03 +0800
-X-Gm-Features: Aa3M54oCPKtGGoYkbl-Xlg1yCNgG74NYVspLfXcKbBKpkvplVGdfag_HAUw3CnQ
-Message-ID: <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
-Subject: Re: [PATCH] mm/mglru: clear the idle flag on explicit folio accesses
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Aveline Noir <jm5905938@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Mike Rapoport <rppt@kernel.org>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng <qi.zheng@linux.dev>, 
-	Wei Xu <weixugc@google.com>, damon@lists.linux.dev, 
-	Suleiman Souhlal <suleiman@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Michal Hocko <mhocko@suse.com>, Yu Zhao <yuzhao@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org, 
-	"Liam R. Howlett" <liam@infradead.org>, SJ Park <sj@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, linux-kernel@vger.kernel.org, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Steven Barrett <steven@liquorix.net>, Vlastimil Babka <vbabka@kernel.org>, Barry Song <baohua@kernel.org>
+References: <20261107184437.2783174-1-omar@blockcast.net> <20261201003458.3731956-1-antonio@mandelbit.com>
+In-Reply-To: <20261201003458.3731956-1-antonio@mandelbit.com>
+From: Omar Ramadan <omar@blockcast.net>
+Date: Thu, 10 Dec 2026 10:28:21 -0800
+X-Gm-Features: Aa3M54pFwtAX26TbWqBnid-aVugqNx5dplBqrMUVqSTi3uytjptWxHKfQIgpxqk
+Message-ID: <CAEx2XGz_Us1PAX61ikuw74UYXh=5rG+mQYUy8yVN5d746zJbnw@mail.gmail.com>
+Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider
+ contract (RFC, not for merge, seeking a provider)
+To: Antonio Quartulli <antonio@mandelbit.com>
+Cc: Taehee Yoo <ap420073@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	michael.chan@broadcom.com, pavan.chebbi@broadcom.com, saeedm@nvidia.com, 
+	leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com, brett.creeley@amd.com, 
+	sgoutham@marvell.com, anthony.l.nguyen@intel.com, 
+	przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org, 
+	Ido Schimmel <idosch@nvidia.com>, Satish Kharat <satishkh@cisco.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 1:45=E2=80=AFAM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
->
-> On 12/10/26 18:10, Aveline Noir wrote:
-> > With MGLRU, folio_mark_accessed() returns right after updating the LRU
-> > refs and never clears the idle flag. A buffered read of an unmapped
-> > file folio leaves no young PTE either, so page idle tracking and DAMON
-> > paddr monitoring miss the access.
-> >
-> > Fall through to the existing idle clear for MGLRU as well.
-> >
-> > Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-> > Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-> > ---
-> > Depends on MGLRU-FG v9 in mm-unstable.
->
-> In that case it should be squashed into the relevant commit. Usually we r=
-eply to
-> the relevant patch set.
+On Tue, 01 Dec 2026 01:34:47 +0100, Antonio Quartulli wrote:
+> I'd shrink it to "member added/removed" notifications plus an
+> offloaded state, and leave retry and capacity decisions to the driver
 
-I think it's not related, it's patching a 4 years old commit.
+Agreed, and thank you for building it. I checked your points against
+the branch: all held, in whole or in part.
 
-Someone posted a similar patch years ago and got refused:
-https://lore.kernel.org/linux-mm/951fb7edab535cf522def4f5f2613947ed7b7d28.1=
-701853894.git.henry.hj@antgroup.com/
+v2 will be rebased on net-next once the amt series it depends on
+(limits and IPv6 respins, on the list) have applied, so that NIPA and
+Sashiko can review it. It will:
 
-And with the FG helpers I think we can do it in a much cleaner way now.
+- put an ops pointer in struct net_device, no registry: bind, unbind,
+  member_add, member_del and xmit (consumed or fallback);
+- drop epochs, generations, op_timeout_ms, the op budget, the ENOSPC
+  hysteresis, replay, ingress and the punt rule;
+- go netlink only: NLA_POLICY_MAX on the mode, read-only state, counters
+  in IFLA_STATS_LINK_XSTATS and OFFLOAD_XSTATS, health in the driver's
+  devlink, no sysfs or module parameters, with the rt-link.yaml entry
+  for amt as a separate first patch;
+- move the selftest to drivers/net/netdevsim with lib.sh and YNL, and
+  KUnit to its own file. The AMT=y, KUNIT=m link failure is only in v1,
+  not in the posted series.
 
-Hi, Aveline, I think we might still have missed the page table walking
-part? Maybe folio_inc_lru_refs* can handle these, but adding too many
-idle flag cleaner/setter looks kind of ugly. I'm thinking that with
-FG, will we be able to simply get rid of the idle bit, set idle will
-be just a folio_inc_lru_refs with a special flag as parameter (lazy
-promote that folio directly), just an idea, will that work?
+One part is still more than you asked for. So that a joining gateway
+is not left without traffic, amt serves a group in software while a
+member change is queued, which needs a small relay-owned object per
+(family, group) and a bounded per-relay event queue. Is that too much
+for the core?
+
+> Please explain in the cover letter why neither fits.
+
+I will. v1's claim that nothing models one-to-N replication was wrong:
+TC flower with N tunnel_key and mirred does it, and so does the VXLAN
+MDB for VXLAN. What they do not model is membership learned in-band from
+IGMPv3/MLDv2 inside authenticated Membership Updates and expiring on a
+timer. Only that is fundamental, and I will say what building on flower
+would cost.
+
+Two questions, since there is no real driver yet:
+
+- amt has no changelink, so switching a relay to offload recreates it
+  and drops its tunnels. Acceptable for v1?
+- For a stream_dev that is a VLAN, bond or macvlan over the capable
+  port: forward the ops pointer, walk the lower devices, or no offload
+  in v1?
+
+
+--
+Omar
