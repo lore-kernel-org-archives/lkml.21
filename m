@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932476;
-	b=awLjKAiHXqSViXqp6mH3eXc629BYl94eB2tFx6gzkwbjEYrQ2bcv2ATuNGugq6kt+Cus
-	 uTuDQluMfBxhAT2YdiMw4ko3ljYGlYV4121e5K9HYEO9WVsa+zz/wAUxI6upFlxnzPEAg
-	 xYKrC9uViXbPtUylQ1FszJqvw6gTSjbaU4GwB23LgX1g9vSSHxLXlS+ZtuzrrG9YPy/H1
-	 z16TbedMR1jYnht/JhCfTIN5LUtoAIgNfZlzOAnOS/hS9VjpdVxaw7ohR2gJFXdpqThx9
-	 bDrdjupakcMnPc2GqQxDnB2MjbFWgWoTluGgeTa7U6axU7qbcZcpA4g4ygCaKWPUCyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932476;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jw3pETOJF+LemglsMQ0MXCGeYaxzOzUyonVIZfFgHWA=;
-	b=2hkTNh98oIJLCSiOUFRHUV9PWRZI+6ngg6FpD+6CKCDb9OotZwGW5Xb1LtQwOa0WNvRq
-	 hIbLk5ojPKoGS5/XiTNP18y+Ag0ne+Dfc9UajdLqxy5R4wUM6G7v8PMOxltbYoQiXb+R1
-	 Qp2hV83BW+fC3/+u0VZEmjOPe2ERcprg4pa0qKdtLV60LUkbY+Qz8NpQM2fBUDBc1amlL
-	 iJ6hxo2VIStvpATmupHF5OGZhV0MGGyvLDBjLpa32BR7zeMIVkt0qUfVtBIML6zEyAyp+
-	 uMdaxvbcT7UlNGt9HUZ+Qhho8g2zkSRVlID/drPlcoWJW1mVTFtLbyI5xMq7TofH8JQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4YEMFjR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3983D606A335;
-	Thu, 10 Dec 2026 19:54:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4YEMFjR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796932476;
-	b=LBciLJCKpFVo0yEosncmOZYG/tAyKYYhqP6t0VxZfXvXhraNkoNtwVmw1w6hpj8Lkh+P
-	 4KHiSnWzsEFuZ5yD6g3whNFC6dQFcBLFIQZ3FbjXEgHWg+jk/x9sEJYGOwPy97uyXUqs9
-	 5huEx38U6sTYlj46PTA4zPc5A5VmHblE4NLfEvgOBFE57wu51LywjAqJUeX2ttS+DYf/K
-	 U5tHb7d7ZXIHLjrZl0Av+8x/HdoyWhqP4+Mkf8mbQncLlcgBX/73ijD8TGc5cNYhkeN3a
-	 1TdY0f+mKwswk1+LuiDoDwK7tORMXAu3fGfW3x4bhQL3SLfP6oitPBbJwzk8sjqRWAQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796932476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jw3pETOJF+LemglsMQ0MXCGeYaxzOzUyonVIZfFgHWA=;
-	b=eGXnWhTSWKOWooAI0Ea9AK1A8B5W3tLxwOENi9LH5zw2lvpuY/3ZCVVDa+spefB058+s
-	 4bqjPXlh/fSvYMkpcZKIQESqJT5HVV4vEWJN92KT7DnKVb0Hoiydu1osHI2T1b+GiC44+
-	 USJG6Hc1PkSp8r3ACKR30zMKt3UkazDQDyhn+Oe6aAPNRZE7oS0Tdnj6IysNOeD6ChNST
-	 GzFk3EZk/U//TZk1asZEAvD1GI7ds0GMH0LsvFwv2Ql0og5pV0vmTkOVXagdVSqV34ffS
-	 gHP23hD9eYw7xrVYL0xdFYFuh4Il0akQyDL6JKIkehRycZ2UqyFmuslJS3J+wuVKquA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.67
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796932534;
+	b=iowpKt/NEGKYSPXuZT9nFhWqyZP8rrYZmamsw0L25H+d/ukroWVDRLYnY6GmxdWgTeuN
+	 GWjdvSIY2rrWdo0Kv3bW1meDqspBIIRLUChdkRl7XC5RrmswJ4tUzLNfsK3WeneitYg8U
+	 m/Wrg9RzCGr/DCN5kRkcPflIf2I+H0LK5vkPBoejA+M/cEfj/i25vQgAXM+4HewVBJmLE
+	 I3yFlCg5nvQXZrj0n3w/v82eB6VkWav+6kjaoZ9w/Th6D3QGREkO0L6lmgljgRXD+HeRq
+	 DKv/V1S8i1dUgTOpvRncXwRKrxWid3bwXOVty7n8c4qrSgM5Aq7qLdIKKt8bGdZcEFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
+	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=o792ie8RKorhYxfJJbLhln4dnxWpacUk9RrLUJZe4j8=;
+	b=A/GH2o/tUtBCdjoCzNB4g057jH76QbPNyBwQSxtDB9Kuq4kTfsquRfQYjA0alFVzpM+W
+	 pXN2fN0z9/T/sCB7KgyRT3MLWcb5F2s3FfG95CaR3aCZ51Sw5zma6HuS/MQvAZVpSTv15
+	 Jpo2MT+qH0Jurikvm+4UnIba5AcfvAJyUR/uEwcxzIxQQD7HHx7z2fbqDSeLLyPASZhzY
+	 eH688udbzCYb8X3LBK7wLnyS8t6nivIchX7q0UXBtKjvb8bcAny1XqXgEIq+ZJ6uX8MEz
+	 vTfPWYH0ShaUIjTZasEAxePTCjlIehovsn+yijJ61VpKjSZZOlMU4xIp396CVT8cGdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wanadoo.fr;
+	spf=pass smtp.mailfrom=wanadoo.fr;
+	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=sWptGLwW;
+	arc=none smtp.remote-ip=80.12.242.67
+Received: from smtp.smtpout.orange.fr (smtp-67.smtpout.orange.fr [80.12.242.67])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E97C1F00A04;
-	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932476;
-	bh=jw3pETOJF+LemglsMQ0MXCGeYaxzOzUyonVIZfFgHWA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n4YEMFjROTLIlZJ57/0hGZSQXc3SfMIxOKxfTv2R7PVLs2LT2boC2TzqDqVsxdfJQ
-	 tz7JMXsoMwSq4+s9BMr2xiKryc7a1kY+4UjduG4uVEKrik0aWjwqn7vFttiww2ngmR
-	 svLTUtExLEP34NqvpBY+23mFlmLcGBj3p/B3hXWni/mV01IUjEqxU4P2Qwm3B/8V3M
-	 4FHZJn0Ad86dpdVZ2Rlu+XsyMtrIbDgVY2mLMtc7xQAO0/3rXoraz7lRO8A0l6avl0
-	 ItMFbSQW+yRpNy2EE1Z43u3gOmsIy+6sBl88mIUqdlkbUG85NH+2Quumo7SJgN1eo0
-	 OTFqSOT9TWvPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1FC9052294;
-	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 22:54:33 +0300
-Subject: [PATCH RFC 1/3] drm/mipi-dbi: Handle command errors on non-SPI
- buses
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46FF606A31A;
+	Thu, 10 Dec 2026 19:55:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B46FF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=sWptGLwW
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id bkEZxERlpDxV3bkEZxPOZ3; Thu, 10 Dec 2026 20:55:24 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1796932524;
+	bh=o792ie8RKorhYxfJJbLhln4dnxWpacUk9RrLUJZe4j8=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=sWptGLwW9SvzlbBDlbwXkTvAtPCgM8N7zYPbbPQQEijws719t1DtjaykAt/Ux2QKQ
+	 kwekYz1tlOwCbg8+Qf+hmGp9Tk/Qk4Rret6tKHayK4w66qPBmKE5SbhaqeP1Fb/+1W
+	 Rkdp4qFpZ7PBEVhYQRVaeUtdw0+lpgrnNQT958HhIV+iC3EpTVZWQO3ON78pKnci2O
+	 E0QNhiBASESTGPuH4OIM5HIsravl8nbZIFiCDk9RBFVhJ9Qjo+YT8p0Q9qDAPrIv+K
+	 laeNiEDtqlvU4RZxPI1zQeWOFAA8RZWCFE0GuND74Qex9iAUYWm7SD2ceS6ROxeDWt
+	 UOFXpiVPK5qrw==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Thu, 10 Dec 2026 20:55:24 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Pedro Sousa <pedrom.sousa@synopsys.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+	Ajay Neeli <ajay.neeli@amd.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Minda Chen <minda.chen@starfivetech.com>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-scsi@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] scsi: ufs: Constify struct ufs_hba_variant_ops
+Date: Thu, 10 Dec 2026 20:55:11 +0100
+Message-ID: <c351653b340c576070c8654cbd626562a66b49df.1796932493.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,129 +79,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-almondplus-drm-gpio-rfc-v1-1-fe9a4d2abd2f@gmail.com>
-References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
-In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796932472; l=3716;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=FJ5D/mYd3S6XQFgwtuUxEavNQR5MX1U5vPb7dh6GTBI=;
- b=LFp1wDWTjaI2dD16aOUSH3+18Nzv+O/myBJB2h0XzecQgeCzGntz7k7qKu3fOxjcJ/ok07RgX
- LYVQxP/784aB/jYridoLFFdnzEKb7kD9ru8Z+XpwNCpDf1PSJlt1n6U
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+'struct ufs_hba_variant_ops' is not modified in these drivers.
 
-The DBI command callback is independent of SPI. Only use the SPI
-struct device for command error logging when there is a SPI device.
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-Stop a frame or blanking transfer when a column or page address command
-fails. Writing pixels in that case can corrupt the previous window.
+On a x86_64, with allmodconfig, as an example:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  19751	   6896	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  21671	   4976	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
+
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 ---
- drivers/gpu/drm/drm_mipi_dbi.c | 30 ++++++++++++++++++------------
- include/drm/drm_mipi_dbi.h     |  6 +++---
- 2 files changed, 21 insertions(+), 15 deletions(-)
+Compile tested only.
+---
+ drivers/ufs/host/tc-dwc-g210-pltfrm.c |  4 ++--
+ drivers/ufs/host/ufs-amd-versal2.c    |  2 +-
+ drivers/ufs/host/ufs-exynos.c         |  2 +-
+ drivers/ufs/host/ufs-starfive.c       |  2 +-
+ drivers/ufs/host/ufshcd-pci.c         | 14 +++++++-------
+ 5 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_mipi_dbi.c b/drivers/gpu/drm/drm_mipi_dbi.c
-index 25cf04d029f7..8b6d6d993ed2 100644
---- a/drivers/gpu/drm/drm_mipi_dbi.c
-+++ b/drivers/gpu/drm/drm_mipi_dbi.c
-@@ -253,21 +253,25 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- }
- EXPORT_SYMBOL(mipi_dbi_buf_copy);
+diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+index 454ac88c357d..10a139dd8a0a 100644
+--- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
++++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+@@ -21,13 +21,13 @@
+ /*
+  * UFS DWC specific variant operations
+  */
+-static struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
++static const struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
+ 	.name                   = "tc-dwc-g210-pltfm",
+ 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
+ 	.phy_initialization = tc_dwc_g210_config_20_bit,
+ };
  
--static void mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
--					unsigned int xs, unsigned int xe,
--					unsigned int ys, unsigned int ye)
-+static int mipi_dbi_set_window_address(struct mipi_dbi_dev *dbidev,
-+				       unsigned int xs, unsigned int xe,
-+				       unsigned int ys, unsigned int ye)
- {
- 	struct mipi_dbi *dbi = &dbidev->dbi;
-+	int ret;
- 
- 	xs += dbidev->left_offset;
- 	xe += dbidev->left_offset;
- 	ys += dbidev->top_offset;
- 	ye += dbidev->top_offset;
- 
--	mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
--			 xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
--	mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
--			 ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
-+	ret = mipi_dbi_command(dbi, MIPI_DCS_SET_COLUMN_ADDRESS, (xs >> 8) & 0xff,
-+			       xs & 0xff, (xe >> 8) & 0xff, xe & 0xff);
-+	if (ret)
-+		return ret;
-+
-+	return mipi_dbi_command(dbi, MIPI_DCS_SET_PAGE_ADDRESS, (ys >> 8) & 0xff,
-+				ys & 0xff, (ye >> 8) & 0xff, ye & 0xff);
+-static struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
++static const struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
+ 	.name                   = "tc-dwc-g210-pltfm",
+ 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
+ 	.phy_initialization = tc_dwc_g210_config_40_bit,
+diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
+index 299486bff568..29f2b72a3128 100644
+--- a/drivers/ufs/host/ufs-amd-versal2.c
++++ b/drivers/ufs/host/ufs-amd-versal2.c
+@@ -428,7 +428,7 @@ static int ufs_versal2_pwr_change_notify(struct ufs_hba *hba, enum ufs_notify_ch
+ 	return ret;
  }
  
- static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
-@@ -298,8 +302,10 @@ static void mipi_dbi_fb_dirty(struct iosys_map *src, struct drm_framebuffer *fb,
- 		tr = src->vaddr; /* TODO: Use mapping abstraction properly */
+-static struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
+ 	.name			= "ufs-versal2-pltfm",
+ 	.init			= ufs_versal2_init,
+ 	.link_startup_notify	= ufs_versal2_link_startup_notify,
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+index 265e01467a9b..eaef2b83ce65 100644
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -2120,7 +2120,7 @@ static const struct ufs_hba_variant_ops ufs_hba_exynos_ops = {
+ 	.fill_crypto_prdt		= exynos_ufs_fmp_fill_prdt,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
++static const struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
+ 	.name				= "exynosauto_ufs_vh",
+ 	.init				= exynosauto_ufs_vh_init,
+ 	.link_startup_notify		= exynosauto_ufs_vh_link_startup_notify,
+diff --git a/drivers/ufs/host/ufs-starfive.c b/drivers/ufs/host/ufs-starfive.c
+index de7a882d29f2..b20bef98f3fe 100644
+--- a/drivers/ufs/host/ufs-starfive.c
++++ b/drivers/ufs/host/ufs-starfive.c
+@@ -232,7 +232,7 @@ static int ufs_starfive_hce_enable_notify(struct ufs_hba *hba,
+ 	return 0;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_hba_vops = {
+ 	.name                   = "ufs_starfive_platform",
+ 	.init			= ufs_starfive_init,
+ 	.exit			= ufs_starfive_exit,
+diff --git a/drivers/ufs/host/ufshcd-pci.c b/drivers/ufs/host/ufshcd-pci.c
+index be6ad88b4f2f..a47182802202 100644
+--- a/drivers/ufs/host/ufshcd-pci.c
++++ b/drivers/ufs/host/ufshcd-pci.c
+@@ -534,14 +534,14 @@ static int ufs_qemu_op_runtime_config(struct ufs_hba *hba)
+ 	return 0;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
+ 	.name                   = "qemu-pci",
+ 	.get_hba_mac		= ufs_qemu_get_hba_mac,
+ 	.mcq_config_resource	= ufs_qemu_mcq_config_resource,
+ 	.op_runtime_config	= ufs_qemu_op_runtime_config,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_common_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -549,7 +549,7 @@ static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
+ 	.resume			= ufs_intel_resume,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_ehl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -557,7 +557,7 @@ static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
+ 	.resume			= ufs_intel_resume,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_lkf_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -569,7 +569,7 @@ static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
+ 	.device_reset		= ufs_intel_device_reset,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
+ 	.name			= "intel-pci",
+ 	.init			= ufs_intel_adl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -578,7 +578,7 @@ static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
+ 	.device_reset		= ufs_intel_device_reset,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_mtl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -711,7 +711,7 @@ ufshcd_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		return err;
  	}
  
--	mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1, rect->y1,
--				    rect->y2 - 1);
-+	ret = mipi_dbi_set_window_address(dbidev, rect->x1, rect->x2 - 1,
-+					  rect->y1, rect->y2 - 1);
-+	if (ret)
-+		goto err_msg;
+-	hba->vops = (struct ufs_hba_variant_ops *)id->driver_data;
++	hba->vops = (const struct ufs_hba_variant_ops *)id->driver_data;
  
- 	if (fb->format->format == DRM_FORMAT_XRGB8888)
- 		dst_format = drm_format_info(dbidev->pixel_format);
-@@ -414,9 +420,9 @@ static void mipi_dbi_blank(struct mipi_dbi_dev *dbidev)
- 
- 	memset(dbidev->tx_buf, 0, len);
- 
--	mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1);
--	mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
--			     (u8 *)dbidev->tx_buf, len);
-+	if (!mipi_dbi_set_window_address(dbidev, 0, width - 1, 0, height - 1))
-+		mipi_dbi_command_buf(dbi, MIPI_DCS_WRITE_MEMORY_START,
-+				     (u8 *)dbidev->tx_buf, len);
- 
- 	drm_dev_exit(idx);
- }
-diff --git a/include/drm/drm_mipi_dbi.h b/include/drm/drm_mipi_dbi.h
-index d93e25fdc2e1..e63d0cdb5853 100644
---- a/include/drm/drm_mipi_dbi.h
-+++ b/include/drm/drm_mipi_dbi.h
-@@ -194,11 +194,11 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *src, struct drm_framebuffer *
- #define mipi_dbi_command(dbi, cmd, seq...) \
- ({ \
- 	const u8 d[] = { seq }; \
--	struct device *dev = &(dbi)->spi->dev;	\
- 	int ret; \
- 	ret = mipi_dbi_command_stackbuf(dbi, cmd, d, ARRAY_SIZE(d)); \
--	if (ret) \
--		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
-+	if (ret && (dbi)->spi) \
-+		dev_err_ratelimited(&(dbi)->spi->dev, \
-+				    "error %d when sending command %#02x\n", ret, cmd); \
- 	ret; \
- })
- 
-
+ 	err = ufshcd_init(hba, mmio_base, pdev->irq);
+ 	if (err) {
 -- 
-2.53.0
-
+2.56.1
 
