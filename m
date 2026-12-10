@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873694;
-	b=ksYaUN0o+dnh132VCNhDO9FG5kKlFqEOPy38ypkcTFaQ0zKC9itoSPgI6o15zTmMuGQo
-	 UEdP6LhUtKRehmxB/TZGr2HoUskGr/1Kf1tRUSAFV5lg5iVyVmRWAOIwZdxKzXW5UeLt+
-	 SINdedMjryJmTM7MW3wkmW7Y4oDG8Xl/tBhJKyDBKyNNUssX9Y86FfjAQ+xbZ5smYqNn4
-	 gz/34S8EBLa0dUZFnzHOs3xQbIfG6uXnm3GabM6g9fq1K8dIyby7ysRn8CJkwwf2hoS6x
-	 j42h86ESSF4Oaz3PfocjkMLdPEZnvQJhGqcOrMJi+npxYrgumhyA3ZX7Ht5FzSZJcnA==
+	t=1796873869;
+	b=x/5KD2nBb2KT3lcGy26blG+lnDqkhB2LT40d5mnv+KY8pQDWYsp6Y3lZKJLCunJu3vC/
+	 uxRhlQuv9WgPStDtTLBkxou9SlS+3QW30lXHjMy/wdHtwr3LAGuZEcc8WE8LZxc8yPMyF
+	 QOV74pBWmq+1TafIwJ0P9/2/2TNbFBwEWpH3zOiW9m1OnAz1b6GfKewQWUGYojdavjlsk
+	 oNlwb8spQi9ZyMvWoUfHUbsHEZl661/WPUTL4E9sJyNl7biAknUGX9gk+RHwFnpdwj3Z+
+	 /0Ci2dNcd/OzOev2KTSz6voJMXZOkL55rOu6M7uC200Hs0qRzzGkp4gvgznBjk1ACTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=17B19CBt7fmylR1nLD0cKLMKmh1B0B2JLopyjcmFsRU=;
-	b=FH80EQ1BslRV0Szc0/T3lRDhOL0rDd+SJbTPH6NYuX6wbwsgGSSi8DhEF0iJ+PCHm6i4
-	 yrm1TyeK9GD1uZE+QCG3vLgX8Wt160+Tt7lQlWOltGlLCCaMX5saBLkS6pxTX2sn6dofQ
-	 Px9orstQdoRZNmAIcnI3HWs8NpBDO6KTNwqiDlks0TkK+wNSuSmaLHXzC7IAvOH8gegIS
-	 Asasmght5cYCqilqD0loBOmdkeJlnn9xWCPR+z+KcNGKhmD9w5mxoFsbfcE+kiNdz1jMf
-	 hH+KccTon9wwLq7LgZgSRm0dTp0aD5fB5betLJqnnYKmJnbBz6Hoscz78QdrCnyiXFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873869;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ykCI9R6b+aURcFD5//PHomMvPtd54WCqzR1AjCbxcIA=;
+	b=oe/M23qXhAb1IKfkO66Fe41c12szJgf8UGCYG+zdbS0oOpKkYpn5WJNPCdFHH7Cwabig
+	 O/+iW8W30T7QfuSxuGDLdHb9CvX4Az6BSFIe5SSsA9UK8hr9PuLEYH+6dFK0hXmSNmW+U
+	 /rgmn9lqw3Ob75eZTH8/wgLnr9LmKETlPlBVJY+hs2QQ+dqDVJKZ4wzffucbcWO9ShT+b
+	 CEwViVe9DlpSvVFV/J0W9o4Pt7iL96X1sFjp5oGHn9q3I4C/Jd47bZmdhSngiKzvBl+dO
+	 sY34CeHREs6Wub+RHNToMJX8u3xLgiLjTrUZDN/7hij1xvRfUG6Eu9B+QNDGWHkiHxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDXeqIDf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUaWX+ut;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4935606A31A;
-	Thu, 10 Dec 2026 03:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C28606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDXeqIDf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4CB1F00936;
-	Thu, 10 Dec 2026 03:34:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUaWX+ut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4BAA1F0092B;
+	Thu, 10 Dec 2026 03:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796873693;
-	bh=17B19CBt7fmylR1nLD0cKLMKmh1B0B2JLopyjcmFsRU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MDXeqIDfzUdxZD4fOXEuq4hVRZib8DDLCKGA+8w6ebWjM+sUs+BXSRLanuF+PABjK
-	 G1aAwNn3EM0GG5uPD4zSr3ezSW1P6iFK5PFFCA6ejx2dsD6AXBgRkntkCyIbp6Zbu2
-	 JhSJmSnpQVeB5lWG2CBjq1kgifzkHN9K6G3D0t7/mny9yIuFipx9lLmbrsCZoENPRH
-	 B8Fq7eFcdZqjs5IMpVveFMK8yE2ry+9MWugSUcCIfTdanf7K5Tdv1bEjAUq2hD+8AO
-	 0vA9aDnjlxUMxlCJdKZWdQ+/QlPQeBZz0STBia2Om0YERI1vYcLAtFJ76BvxdW03mD
-	 b7ICbYpleF9zg==
-Date: Thu, 10 Dec 2026 03:34:46 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Yu-Ti Kuo <yuti@eastwillow.dev>, David Lechner <dlechner@baylibre.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- Stefan =?UTF-8?B?QnLDvG5z?= <stefan.bruens@rwth-aachen.de>, Arnav Kapoor
- <kapoorarnav43@gmail.com>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v3 0/2] iio: adc: ina2xx: Fix capture thread delay math
-Message-ID: <20261210033446.7eeb22bc@jic23-hlaptop>
-In-Reply-To: <0436a455-f964-4225-a75f-13e4709a1a47@kernel.org>
-References: <20261208143119.679788-1-yuti@eastwillow.dev>
-	<0436a455-f964-4225-a75f-13e4709a1a47@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796873868;
+	bh=ykCI9R6b+aURcFD5//PHomMvPtd54WCqzR1AjCbxcIA=;
+	h=From:To:Cc:Subject:Date;
+	b=EUaWX+utljTnTuU9T2+424HhvZHUsUWmzW1w0Cux4q9bCkgguT6qT/RfvRHQNzpJI
+	 YQg9Sg9lxbtDJ/BYEZRXoIPZbAW+CE76XLinjJBd/iSDfefY3HllrnQZ4U3VX7v4G+
+	 yPn0VqnSwTuNkT/LsCK8e/SiVDat5ixZu5/f4GddfUicXbZx5JAziSxFr6wzrLsvIa
+	 NeJqScUqhz6xmInZvghuXc0l1tMLW0rhReRVBpFoba0zx/XLJ0Zc+34MnuouX7DrXt
+	 tna7t68OmbCW/XKDb9gblp6AmSLwkagkBUagrrIQk2MrYojMD5tmMQCKAmfvb81hKV
+	 J8CTGGi/nYitA==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	Joshua Liu <josliu@google.com>
+Subject: [PATCH] f2fs: make num_compress_pages independent of PAGE_SIZE
+Date: Thu, 10 Dec 2026 11:37:41 +0800
+Message-ID: <20261210033741.2932904-1-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,44 +58,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 8 Dec 2026 16:24:27 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+From: Chao Yu <chao@kernel.org>
 
-> On 08-Dec-26 15:31, Yu-Ti Kuo wrote:
-> > Fix two delay calculation bugs in ina2xx_capture_thread() that can
-> > stall the capture thread and hang buffer teardown.
-> > 
-> > Changes in v3:
-> > - Put timespec64_add_ns() in patch 1 on a single line (Andy).
-> > - Replace 1000 with NSEC_PER_USEC in patch 1 for consistency (Andy).
-> > 
-> > Changes in v2:
-> > - Split into two patches and shorten commit messages.
-> > - Explain and add an inline comment for halving short sampling periods.
-> > - Drop v1 Reviewed-by tag due to splitting the patch.
-> > 
-> > v2: https://lore.kernel.org/linux-iio/20261207141441.7488-1-yuti@eastwillow.dev/
-> > v1: https://lore.kernel.org/linux-iio/20261201172037.107305-1-yuti@eastwillow.dev/
-> > 
-> > Yu-Ti Kuo (2):
-> >   iio: adc: ina2xx: Fix 32-bit overflow in delay
-> >   iio: adc: ina2xx: Avoid negative sync poll delay
-> > 
-> >  drivers/iio/adc/ina2xx-adc.c | 17 +++++++++++++----
-> >  1 file changed, 13 insertions(+), 4 deletions(-)
-> > 
-> > 
-> > base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646  
-> 
-> LGTM.
-> 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
+num_compress_pages counts pages, so the same value preallocates 4x more
+memory on a 16KB page kernel than on a 4KB one. Android devices can
+switch between both kernels at runtime with the same kernel cmdline,
+so the value tuned for 4KB pages wastes memory on 16KB pages.
 
-Applied to the togreg branch of iio.git.
-Thanks,
+Let's make num_compress_pages count 4KB units instead. Nothing changes
+on 4KB page kernels.
 
-Jonathan
+Reported-by: Joshua Liu <josliu@google.com>
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ Documentation/filesystems/f2fs.rst |  2 +-
+ fs/f2fs/compress.c                 | 10 +++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/filesystems/f2fs.rst b/Documentation/filesystems/f2fs.rst
+index 08cafd6d558a..9e296f187369 100644
+--- a/Documentation/filesystems/f2fs.rst
++++ b/Documentation/filesystems/f2fs.rst
+@@ -469,7 +469,7 @@ max_write_bio_folio_cnt	 Maximum number of pagecache folios in a write bio whose
+ max_write_bio_entry_cnt	 Same as max_write_bio_folio_cnt, but for write bios of
+ 			 cached metadata blocks.
+ 			 Default: UINT_MAX, i.e. disabled.
+-num_compress_pages	 Number of pages preallocated in the mempool for the
++num_compress_pages	 Number of 4KB pages preallocated in the mempool for the
+ 			 intermediate pages of compression and decompression, i.e.
+ 			 the compressed pages of a cluster being written back, and
+ 			 the temporary pages of a cluster being read. Only available
+diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
+index b8001953be15..84cd5c686d5c 100644
+--- a/fs/f2fs/compress.c
++++ b/fs/f2fs/compress.c
+@@ -577,14 +577,18 @@ bool f2fs_is_compress_level_valid(int alg, int lvl)
+ }
+ 
+ static mempool_t *compress_page_pool;
+-static int num_compress_pages = 512;
++/* in units of 4KB, so the mempool size doesn't depend on PAGE_SIZE */
++static unsigned int num_compress_pages = 512;
+ module_param(num_compress_pages, uint, 0444);
+ MODULE_PARM_DESC(num_compress_pages,
+-		"Number of intermediate compress pages to preallocate");
++		"Number of 4KB intermediate compress pages to preallocate");
+ 
+ int __init f2fs_init_compress_mempool(void)
+ {
+-	compress_page_pool = mempool_create_page_pool(num_compress_pages, 0);
++	unsigned int nr_pages = DIV_ROUND_UP(num_compress_pages,
++					     PAGE_SIZE / SZ_4K);
++
++	compress_page_pool = mempool_create_page_pool(nr_pages, 0);
+ 	return compress_page_pool ? 0 : -ENOMEM;
+ }
+ 
+-- 
+2.49.0
+
