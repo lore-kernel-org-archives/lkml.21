@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898423;
-	b=jEWOQyFZqF6e8aEZwKyi/a1ByYEYkwP3T9HeCq//+0d7AEAyq2BFtv3+VMwKixy2/MJJ
-	 LfPT7ObfFeL3CLPI+rRgTBJ+rherCv0sI/q/qGsGqMiIimFP69qeMkJC6qiQpjBBm76my
-	 pBT2MRUuaeeNfue64U5OPTMWbOH6Dl9yDxDzgtckukjoHC0TdmbDxW+ZO/sPYtg+3GZxC
-	 Y/QLnIJfzFl0cTF04mGUK8RFaLjeZtcTWrS7862sLI72Pyjv2hu9FaSce6gQpeD8W5XXt
-	 6opvaQSrST54t72MNycjPvDmbKZnU4OufrZSzSv1XCNequLIZZMN8OLQMhZ6c8GGeiA==
+	t=1796898438;
+	b=A2KJBmpuyKohX1BDkn6Yu22fP7LK0/fxmUFqFZCJ0R5L2sTH3ccNc5Mviuu5XbOSywJR
+	 f21S4XBQ26WV4EBeEEeHbgO5w6Q7hFtm9me8zCYKf+VzSTvLO/GrKC1k9klD4xfKvL++1
+	 u3ZlT6S3AybkgIIIKYA257FtFLGJ9a5sjVQhIKxgS4PY0kPjmVYzwzsuwADIrEEb3GM+C
+	 9OYlEHCtSumt4FGnNrk9ZeAIsZbaJxLz6zaPXsBhjN6x4vsTYTbkX3aWDDdBgBAcWxDdi
+	 evuYz3Z81YU3HvAV+jcOZxloEF+2f+vM/27Z/GGoJAvhdEV7+Liue5JM/6LI8yaA1xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898423;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=ZCzI+vBmybB2YrP/J1Wyjp+QI7BZiHcj9EYeo2RVaVs=;
-	b=0FqE7d66smQePkGPeNlPwyHHoYcbZm1l5PYzgYeHYtQuGfOQLJ4b5guYgYfAynwqR7rV
-	 0tcdcJVMR+RBZsyGi5s7kzTgiLbqRQaUD3xdHzcOlGTyCaOr2KJCRQ59X+OGEtwgvaARd
-	 yXV1VtLh2wdhXCdKPRdww1arXcONdiCTuuZf6lPYJ2LNbGf5IHLVTvJayRPW72f/LRQFK
-	 C/FBIxxj+qXLXfennm+qQTpcE+0GvbL1pIp4O8cf7aCLsI6Kyg69wrSAEi0ZthNpDrbiK
-	 VZeexZWL1JxX4Ls4IO1ALRxiv+sE+p9vURwX3YBXQd8c9an0w23wJjBYvoD788PN9Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/ZkSjFSswcuGRno8l1Wv3mGKfcix1SU36vupFfI7yzk=;
+	b=JwVnnlblV6lxQyik710RCx0gZx1Vki/Ri8JstCcZZM8DXaU76V8E70+NDwM3lonFFipA
+	 ah8NLIABY8WzhWDjfA+PSo0v9StmsciEKAaC3nI9j+S//RHY5cFBak4IxcVho4QOhNVtm
+	 fF/lMV9svsmilwmLSxAlDGV3T6uMb+ryErOeyAh3EK5/JmF2SPdLI8LSvU8gJaUkxbXMM
+	 jZUNO1rd8L+AorpGdHdMoDNVvLhGd3y94iZyKj2yVN4qoj9uFKQ9yTD5lSMo1bLz/+wPd
+	 uNoZQBUFhJvXWEa0egju2cdnp7Mp8AvrXtxpZcYwsBiKjFc/MptkfmY/AqQMcPZebgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.217.46
-Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=D5c5CmqI;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63668606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63668606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7db23484485so642974137.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:27:02 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBD4606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DBD4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=D5c5CmqI
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1067766a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:27:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1796898436; x=1797503236; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/ZkSjFSswcuGRno8l1Wv3mGKfcix1SU36vupFfI7yzk=;
+        b=D5c5CmqIHDLKjSDaMT9hiNQSkTqZVRKDMQDQNdDh1WQs/KOK1UUaoAZm6iAlxbw8gE
+         W8Y1QHEn1oCkWXnzk0cd6fpfzxOVXJ7EsAerOgNfKKmp0gTHgHq3UCwFL9mFil/fsNux
+         66oE0junqpvE6y4XQMof2Du4VuIFaq/dYyd5Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898421; x=1797503221;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZCzI+vBmybB2YrP/J1Wyjp+QI7BZiHcj9EYeo2RVaVs=;
-        b=ktGo7jHb8aO26aEtMyOSDPlbSP8Be+CQUn/kMo7OV8bC0AHtDRj6yWMnWvVZO9UEsN
-         KINyVPOwfLY+b4W4QcbHTYrGBnYYzlZxpycqZ+tTfuM9R6J85Bt0t3Oga/2IWOKuFU/K
-         xFrc0t2svlqoh3sEcJ/jloGteCCFnffaTpR86P6Z2CV6mo6smXAApGaPJH99RJzFHUej
-         V9V37nP0RC+P3L2XFHvruFH/FwRN5mjyqJQ00cAvkhmHr9PB5sA2HGyUapXbrTXGYL+V
-         yBp7gN8yOdMEO0yAAe3etk1O7Jcw0Yli1OVbLy+Dbqld7GGRCuVlZQ9kvs/PAezBp1LE
-         t/4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFpGSs8Azi1GXOx8zohDqS/z2mesyfkuG+2QV9UsmVSh0mfwsx3ZirpxoOmukxHZGGP+/QCdM+epMPmDns=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQilkURbaTsBBa1rcPUhSL/kw2Lvkb0emwJo+qqzWRhd/yKTDE
-	R0CLItiwKik3HHg1fkcXxF4oAHQWtJQqBzM43715HvvYstjDhBImWNBECn6XHVGc
-X-Gm-Gg: AZFdTZenicMhtnzVCzcYm0eLpfJR6mcVCuNgvJ5Z0jNPLC0HROmXcwstoXCKduYGPjO
-	37Ffc7tEY6Zn6J9B9OYr2/Pjc77fEMdweiiMPrHRK8WJglSUut70TfhWO/z4WgiEuRVRErHdDdY
-	xs5O1BQw1ITWdv1cDPmIqg48KFiFd82rY5n+y9Bx+2WFRsj2fjWT6nRid2hlNZABa29XXkKkyOf
-	+mN4fptvqZYvth/3B03g0hj0xTCJzWBeBHQI5WOPQ6mo7KAPtGXe3Cqx94h2WYz5p+w/ljYSOIx
-	N5tX2xtZ4DsDAOCmMXPNNSK4IvMl0J1ZRv4wwjBRZbxZxGDZl6aXYkRDKXe9RHWLbzK0Y2XOh6q
-	fv7n0Kx5E2BsugRnEtZpT429MXGYXRvy9Vla8B10QJ2PMkI2r+pDACwNf0cFfAF3l0TfYiw4Op+
-	4vkw1SWmN+S+P3wYbEsc3QL/ghYxieeygTTzekn7Nm9EHkUfrUeXSvK+Mb+ATgXG0ptLnAoJg6x
-	x9bTDOXHB/yxWW7fvueKq3+ozWl3w+ZDy2WGR6tWqdvz5YGPQwinBS20hA23hYMJcpBSzvjMiq1
-	uEHHPoOXacORzOGKolYglpqnXlNGuWpkBONgQAfdY0Wr8wH0Gk+weII6vYhEGe9DpH7oJS9oglM
-	fNno5gDSvufiI
-X-Received: by 2002:a05:6102:390a:b0:7cc:b162:ea33 with SMTP id ada2fe7eead31-7db48f7e0e3mr2929072137.27.1796898421321;
-        Thu, 10 Dec 2026 02:27:01 -0800 (PST)
-Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com. [209.85.217.45])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db485d6a7bsm2076301137.11.2026.12.10.02.27.00
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:27:00 -0800 (PST)
-Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7db23484485so642970137.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:27:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHXBUx6pldDP4RAPVadrHf0uzrQEPJK6oQA3FREz8HNnORzoEQo0EZ9o9e8PVSXzf8t04/nuaFxmNcofb8=@vger.kernel.org
-X-Received: by 2002:a05:6102:943:b0:7cc:2daa:90ee with SMTP id
- ada2fe7eead31-7db48ee0944mr3708124137.15.1796898420737; Thu, 10 Dec 2026
- 02:27:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796898436; x=1797503236;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/ZkSjFSswcuGRno8l1Wv3mGKfcix1SU36vupFfI7yzk=;
+        b=O/mPZ2AjC5iYIqJASTDU9WHIeVh/wu5dnJMI6tEgpX/aPLZCxqujNopD9WI1HrBa5g
+         dLSWFrHNepjjZnE3fjVDP9WWXBXAQ5a2I8RomydvOy26hI0EgpZVqoiLrk/QpsaiT9RU
+         Imgufgip7SbGguxlmPujlNC1Z8ZJ9PKVaAv9oA53d9ReFkp5UZWkdiDyFP+hlC1zpswX
+         346XyOJvUc99G7GFaNEFD1aZ/93WcUY7Ht/xR/tmUwlrEPzUQn5QqBV+rAXVC/89wKn7
+         T/SXwDEEQpiPEBGlKtoI/wEzvM9HFO1M5tee6vVvVMJloAt8TWqAfFM6RjvwOAMr1aog
+         BbLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyBOTy+xMJCmAtpMp06b6kTHVdXFer1U1+Ku/FzvMMsQZDGJnuFjq16hoawMPZhifF5y0OLhsP9pUSo1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEZS/yFHnR7YTvG/7TRGbOHNxEwXxvzRHbwJJ1Rp7lAx4N+7sT
+	NZxD+b9C33qwmGKGfkUvUiSSQNphpdEA2jyWv0bLVHlnsCCsecjpLvrEO4FRuRrV4Nb5tGlF7Qq
+	mXIM6GDI=
+X-Gm-Gg: AZFdTZfiHdvLKF4xnDdi52zeydfu2322/vmM/RnHWBSHdLV9PuoQH2+sdAwS0p2YGhR
+	vCj6bfp/qxOZFZinnPR/+Qcyevydei8NE6AOuK3D69l0tDb/wwG7thHkP7fmn14dFxEIRJmpVif
+	GYbZCVIqynNwIZUhCgjy9ELQ34AjvRK3DcQ6o+74Y4+QlDuiev2hm2FVzNKcqN+ogwiVvp1dMHN
+	uruGNelKu/skK/46GwH2OcjgbLrRarjCimh6bXOL0EPaxg6X/kHMaYhiiuvcaSH1hsbK8p+0F1r
+	Mbt4U6+uwOoRMyP+rmsnYTFT6tWUnaYdYph+YoiW8/qgaNhPg5SOWNBditYDNTryozbunuW00Zz
+	KZFJIZIY4eUWeyEwHkJ6A/3OAi77NswUH6Vj6Oo+qtqK3MYOrXKNT7/swmo/KWYtMQISph2OZB+
+	YPhzo8J1e6eSbS5V0IonEch0weUaqNWNDy+W8PTBnBW36B/Ja6cJ+2/Mjv58YFV0wxUc8AhrDZQ
+	kxlDi4RR/drXhlTuifspNcKjob1Gx31vjp139KURpyD8rhnaDhE/4/ciPBzyprE7ETNRsQWH1N4
+	vq5prXA3UuE0aoliPLjA4a7nQ8t9zs4B9BoYlxMKM4R8m59MV3RgpxMeGQmbUdAv67h1qw==
+X-Received: by 2002:a17:90b:2d84:b0:3aa:f875:3385 with SMTP id 98e67ed59e1d1-3b86f310e12mr5638021a91.26.1796898436449;
+        Thu, 10 Dec 2026 02:27:16 -0800 (PST)
+Received: from shiro (p1780023-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.207.120.23])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b89d35857csm3472449a91.3.2026.12.10.02.27.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:27:15 -0800 (PST)
+From: Daniel Palmer <daniel@0x0f.com>
+To: geert@linux-m68k.org
+Cc: gerg@linux-m68k.org,
+	linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	Daniel Palmer <daniel@0x0f.com>
+Subject: [PATCH v2 0/4] m68k: Add 060 PCR info to /proc/cpuinfo
+Date: Thu, 10 Dec 2026 19:26:40 +0900
+Message-ID: <20261210102644.3643649-1-daniel@0x0f.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,66 +94,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210101755.2043272-1-johan@kernel.org>
-In-Reply-To: <20261210101755.2043272-1-johan@kernel.org>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Thu, 10 Dec 2026 11:26:48 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdX-8SQqgJd-dM6C2H1qJsDHgek=JNWMkbfxPimi2QcnuQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qbvGzhBtuXMYY9xNJzvqhwMeCuYFxt3ie0ZdyJ7v0kAIu4qu8reiSOxjo
-Message-ID: <CAMuHMdX-8SQqgJd-dM6C2H1qJsDHgek=JNWMkbfxPimi2QcnuQ@mail.gmail.com>
-Subject: Re: [PATCH] docs: security-bugs: add key points section
-To: Johan Hovold <johan@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, security@kernel.org, Willy Tarreau <w@1wt.eu>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Johan,
+Apparently the rev6 060 can overclock to ~100MHz
+but mine seems to only manage ~60MHz (I wonder if some part
+of it that other OSes don't use doesn't actually like
+overclocking...).
 
-On Thu, 10 Dec 2026 at 11:19, Johan Hovold <johan@kernel.org> wrote:
-> Add an introductory key points (tl;dr) section to highlight some
-> important but commonly overlooked instructions when reporting potential
-> security issues.
->
-> Acked-by: Willy Tarreau <w@1wt.eu>
-> Signed-off-by: Johan Hovold <johan@kernel.org>
+I started to wonder if I actually had a rev6 and noticed
+you can't see this info from /proc/cpuinfo right now.
 
-Thanks for your patch!
+So I added it. The only messy part I think is the FPU
+asm changes to stop m68060.h from breaking the build.
 
-> --- a/Documentation/process/security-bugs.rst
-> +++ b/Documentation/process/security-bugs.rst
-> @@ -8,6 +8,17 @@ like to know when a security bug is found so that it can be fixed and
->  disclosed as quickly as possible. If you are a maintainer and received
->  a report, there is a section dedicated to you below.
->
-> +Key points (tl;dr)
+changelog:
 
-Upper-case "TL;DR" is more common.
+v2: Address the style issues from Geert.
 
-> +------------------
-> +* Always verify findings against Documentation/process/threat-model.rst
-> +* Always verify findings against mainline (or latest kernel.org stable)
-> +* Always include a properly formatted patch with LLM-assisted reports
+Daniel Palmer (4):
+  m68k: Add and use wrapper for FPU inline asm
+  m68k: Add and use defines for 68060 PCR register
+  m68k: Add helpers to read and write the 68060's PCR
+  m68k: show the 68060's PCR in /proc/cpuinfo
 
-Shouldn't LLM-assisted reports be optional?
-
-> +* Always send reports in plain text
-> +* Always CC maintainers
-> +* Never send exploit information to a public list
-> +* Never CC the security team when sending messages to a public list
-> +* Make sure to read the rest of this document
-> +
->  What qualifies as a security bug
->  --------------------------------
-
-Gr{oetje,eeting}s,
-
-                        Geert
+ arch/m68k/atari/config.c       |  7 ++--
+ arch/m68k/include/asm/fpu.h    |  6 ++++
+ arch/m68k/include/asm/m68060.h | 36 +++++++++++++++++++
+ arch/m68k/kernel/head.S        |  3 +-
+ arch/m68k/kernel/process.c     | 19 +++++-----
+ arch/m68k/kernel/setup_mm.c    | 24 +++++++++----
+ arch/m68k/kernel/signal.c      | 63 ++++++++--------------------------
+ 7 files changed, 88 insertions(+), 70 deletions(-)
+ create mode 100644 arch/m68k/include/asm/m68060.h
 
 -- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+2.55.0
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
