@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925149;
-	b=4ZNsZE4B1WjApgsL9N202WcKc315B4FEScuQ37i3BSlObzjp1vonWVLsZoL6luJRXGvQ
-	 grSi+/T/S1gDQnNbpkLmmZVGlQlbUWoqiToo1K+wQhAMFsMoU3C5BnsaOs3DyEJ8QVo+S
-	 dvIqH74PQSzl7myyRf2yDz5EF8x997MeppZhYOUURWq6ftdY6xD8xkP9HpO3L1GGhZ/6K
-	 mLJ/bs3lBYDmu6QXfk7wWi/XZ1prjlyLXi6ctcxJ4B18t6yc6B9bggqaqrvYfNkG7pGBi
-	 YZY26QuzD2kh2BPOQS4yTvEja/SywTobYvVkkUTdnhxWrmXBRATJJWXAGY5dpyCwYgg==
+	t=1796925151;
+	b=AEBC9pzCT9ohBwCIQG2Nq54KYUTNaZwQxO/4bB0+t5uwKTx+c3YUxhex9BEquWRuxMuF
+	 EEAyCw2y49IIe5K5CS0dl0qDRn5CbQHYeubEnLOx9Naf+4CvwB1yWuAeFWvD7HszfqXxe
+	 IpRZ3XRmCoV6vllkRHeIzzow1tlzcqk9IYQWXCXOq0sYgpy26ZfJn5ctIt+5vaFsDZUNF
+	 nJ60IixbHCISsGgVzG0Iipt+XGtYIicAB/DFLhV+ZFsvgUNg1HjbQ5ymKvPL9oVLXNPdY
+	 OnHVy4htyyKfsmXLWPebgu2WhRJIjPTQehCCg03YvjEG+7NQK89BoRyftbuuGMGKUWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925151;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=yXiiywiOulW7bagSOlu1vTvJpsDSOyFyLg7v7LpQdYI=;
-	b=Z8t2JIaCaRHWR5jgCY0fR4omhPxK1WPAqaXwAde5eF1Si9U+zh4uXtXaAajEDOVgTvya
-	 CeZyG9K9NiNzYHBVM7xux0Uv5lISasaZYqshNmAtZrakHgJmw9tILGtZUaRwMNUqxjeMW
-	 B0CfYn/r3HYMgmBzx3ZvFzlSAT3SAkhQVnzBDnTUowt45xFQKJz/MQ2Argj1SSmwvU2Re
-	 szh8EULUjSN6xXOg9MR+zommIAeeZkA+XUaURADAqak7TptRIVSP3+iaUgLFPwgA7UPV3
-	 jasDgM/F9MTj+zmEbE1TT/p4vUphlWSvZKaE/PgsXGnAT6XgMtCDCJg8PQ2jTZR68KA==
+	bh=k37FiiL2B7WOO0pNXKZVVf+8ZK9hH+O18Fct7wbNRU4=;
+	b=5IHhg2vwIOEl6dvjCiGub0ZRtGrNMoE+A7vjGc6LFoGRVAcjTGNpVmGfUzo+c8s1PeTW
+	 JwDXDEWmmX1HshnE+kVI3AoPlkn1sJUuVAxOZtLtmv0ieUqRdOg01X3krtCXWsvo0mt6k
+	 59q/14snWy92jnwOszcOxe2m57YtS0YZxccQr6fb/Ffj4bN05TyMsd2WTHmbkaGULsy/D
+	 HeVCZLDZWXHFSL9hQUxw9nCek7tw3TpLp0IhOokMwtbEuIuiK4SDalAuCiFIFrMgM0S5R
+	 FJbnKPYgbYgq5io3UgzEoboRKkyuEOmq0RCjahR1+sdOCgW7GFUlv5Z44wMnS0GYm1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ewDcyOT9;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPF1u19a;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0519F606A6A5
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0519F606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2C260A2604
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2C260A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ewDcyOT9
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb66fc3aa6so720115e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:52:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPF1u19a
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso365685e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:52:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796925147; x=1797529947; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796925149; x=1797529949; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yXiiywiOulW7bagSOlu1vTvJpsDSOyFyLg7v7LpQdYI=;
-        b=ewDcyOT9WNmsQ8ekaQzYM4iz+4ZQothpf0OsrVzuEcJ6C1vVPghtjr/kS+oNiAgQnf
-         3FoQ8DbUKPy2Os/4b9MC+sMSl31w/p0BBf31co61tDg1PyNfBAgbO6USVu3IzbcfbjDN
-         SbunI3fFbqph5QQFpXMxLnN/6o8k6zZs+1r+Ni6mEUD2IEw3eFmW3wzqXMWKREDGraNw
-         fPhIAanD7qxGzufvCO0B0Iy8RvQRGrsZrxbC7E2YmZuGi4LQZpxNiu4YcF7AD0ddGcj1
-         EyLHBwphetjNaBUbG3ypD080o0VNcBOyX/ii0QtmvUnw2pawx1k3U9MpUmt6atd6uks/
-         Y9gQ==
+        bh=k37FiiL2B7WOO0pNXKZVVf+8ZK9hH+O18Fct7wbNRU4=;
+        b=GPF1u19aAets6lnqE9SBVC6KqLg/LtWHU1xorGiGK6yKGL4oGSB7AVx/2DmPR65a9Q
+         hr8K4pYW5v7+hH0GEgZKvY0JWoCQ5s7WWa/GVRw+rpZPt8s5A0t0uu4e4mYUnfvzQ+al
+         t+Xmh26ZcN1/M4ooEf+DRe0Lprvp+VhfUxMTPkkc/huT8BdtfjaA1cSzF1TxZj0JVJcs
+         nmED0PVz6qGyt6ZpWzohU3f74RJ/b1AhItveGzAY0wRQLZzONhZu5usKOKs6PxaiRL05
+         vtFbPQL+34jAJblSLM44nG+db5rD5jLeuIBPvQa0ru3fkv0Zh2F6eY28V3XG01ZZXboG
+         Ei4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925147; x=1797529947;
+        d=1e100.net; s=20260707; t=1796925149; x=1797529949;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yXiiywiOulW7bagSOlu1vTvJpsDSOyFyLg7v7LpQdYI=;
-        b=V4VewKAzD+B+4KkI4a6kfy3As78vHPUKMJTlmGUyiYP52Mraj9Da1/kNBWQawcrIJA
-         5igr6P545ps9G4YV7H4pCb5ZNsLTNGkD2/TeCLJQT3sSlR8aDh0jVHqtnazLCrO1crBU
-         FYCftpBzPn9oFtC8FcqZPGWjxTL5lONocXrYp1V6OhXy4rUoijBVhAN3+5todqvPUgDT
-         1e5Vffzt1K8sW2ardxYPldgPxpB9ZWND9l9pSQsR/btMyXrhl4Ga3Y3sx8g+fIClmuUP
-         FC+wxziObIhQYrm4e5EcgeTbxa7ZsFJKrAT6XwFu5qpKJLePrMTNBKr/6Lk/+4ff2JF3
-         nGyg==
-X-Forwarded-Encrypted: i=1; AL+hErEPH75SFR1bxvolNkQBNmMVVksEp/y3QrXgOCxGbIOX+3bDFy93oRW2lzSgfv+7+TH2UNXXQFgRnHVHmGs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85XOPpBr5n3xv2GPz9s1lQyzEfFHq+4WhLCZBlcHotNsfUlg28
-	+o5aHo25xUFcY4P2+Hea71c9XR2ULYa5gfSEha+HpSlcVN2z7S21U4G+hJV9ox9STTfConpjjVn
-	3d4WH94fJQ0v4BV+ZDvm4jw==
-X-Received: from wmbc19.prod.google.com ([2002:a7b:c013:0:b0:4a1:f1e1:c6d6])
+        bh=k37FiiL2B7WOO0pNXKZVVf+8ZK9hH+O18Fct7wbNRU4=;
+        b=mfonLyJVieJTwpLmahe/x+FWV34Wg4+dJYqtDz5wXHlg1HUlIUMuhZ/KPROIokK0yi
+         2DaCRehSPqvCOwFtmcN7OIxZtYCYhUKT/JHWxbn7HeXKeV2nVSGXO0kH97KCI5/HVvLU
+         fKI0tfgcAxe3vgbGySEhwamgm6e7Jel5CZglbaghFyNZvEe/1b9jo62KaCr3WX3lV9NG
+         z8Kk/jZiAqFEWAMEL1RgFB+G25Pi+5k2vEefeGp8Lq2C8uR0DQoxfuUQScbheSYW5NzM
+         PmSIsDgsxsyo0uODpX4Ne2ABWJzPIVjL4TyzgQHlqZWCdXROtbH0KAa0c3AvpbsJR3AW
+         TSbw==
+X-Forwarded-Encrypted: i=1; AL+hErEBPuFTR8XbqQsr8ngzFor0jpJVghiimYAOR67nNJjvUDva2htarXLQQPTq9FDWRw4i2Iw+R5bPfbKps+g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7JsXua+4ZbwGeVNXqXNnQaTGTAhNFD6+i9B0OVcC4T/NcqcB0
+	Z3i7RJZ8yokcOCvsv70UMvDsEbSvpt1kuv4xl1eT83nwNRQBNWCXFICKmv2KRr73u1nrzmN7wcS
+	EKy5JwSOkQ5KLmH/Mj56nRw==
+X-Received: from wmbh14.prod.google.com ([2002:a05:600c:a10e:b0:4bc:20fd:176e])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:354b:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bc27a4e4c5mr1805045e9.29.1796925147338;
- Thu, 10 Dec 2026 09:52:27 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:04 +0000
+ 2002:a05:600c:a210:b0:4bc:1dce:fa57 with SMTP id 5b1f17b1804b1-4bc27a54411mr933745e9.35.1796925149066;
+ Thu, 10 Dec 2026 09:52:29 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:52:06 +0000
 In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-5-vdonnefort@google.com>
-Subject: [PATCH v4 4/9] dt-bindings: reserved-memory: Add lendable-dma-pool
+Message-ID: <20261210175209.224169-7-vdonnefort@google.com>
+Subject: [PATCH v4 6/9] arm64: Introduce direct_map_is_ptemap()
 From: Vincent Donnefort <vdonnefort@google.com>
 To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
 	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
@@ -96,81 +96,115 @@ Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com,
 	Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add bindings for the "lendable-dma-pool" reserved-memory CMA pool, used
-to dynamically unmap pages from the kernel direct map before lending
-them to a secure world.
+Regions marked with MEMBLOCK_PTEMAP are mapped at page granularity so
+their direct mapping can be modified without splitting blocks at
+runtime. Introduce direct_map_is_ptemap(), which walks the kernel page
+tables during init to verify that every page in a range is backed by a
+present non-contiguous PTE.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- .../reserved-memory/lendable-dma-pool.yaml    | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+ arch/arm64/include/asm/set_memory.h |  4 ++
+ arch/arm64/mm/pageattr.c            | 65 +++++++++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml b/Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
-new file mode 100644
-index 000000000000..6c9aef45eff2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
-@@ -0,0 +1,58 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/reserved-memory/lendable-dma-pool.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/arch/arm64/include/asm/set_memory.h b/arch/arm64/include/asm/set_memory.h
+index 0091ba12200e..a8200f9d05c3 100644
+--- a/arch/arm64/include/asm/set_memory.h
++++ b/arch/arm64/include/asm/set_memory.h
+@@ -3,12 +3,16 @@
+ #ifndef _ASM_ARM64_SET_MEMORY_H
+ #define _ASM_ARM64_SET_MEMORY_H
+ 
++#include <linux/init.h>
 +
-+title: /reserved-memory Lendable DMA Pool
+ #include <asm/mem_encrypt.h>
+ #include <asm-generic/set_memory.h>
+ 
+ bool can_set_direct_map(void);
+ #define can_set_direct_map can_set_direct_map
+ 
++bool __init direct_map_is_ptemap(struct page *page, unsigned long numpages);
 +
-+maintainers:
-+  - Vincent Donnefort <vdonnefort@google.com>
+ int set_memory_valid(unsigned long addr, int numpages, int enable);
+ 
+ int set_direct_map_invalid_noflush(struct page *page, unsigned int numpages);
+diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
+index de7bf95003ea..7e476caafd5e 100644
+--- a/arch/arm64/mm/pageattr.c
++++ b/arch/arm64/mm/pageattr.c
+@@ -102,6 +102,71 @@ bool can_set_direct_map(void)
+ 		arm64_kfence_can_set_direct_map() || is_realm_world();
+ }
+ 
++static int __init direct_map_is_ptemap_pud_entry(pud_t *pud, unsigned long addr,
++						 unsigned long next,
++						 struct mm_walk *walk)
++{
++	if (pud_leaf(pudp_get(pud)))
++		return -EINVAL;
 +
-+description: |
-+  This indicates a region of memory meant to be used as a pool of DMA buffers
-+  that can be dynamically unmapped from the kernel direct map (e.g. before
-+  lending to a secure world such as via Arm FF-A).
++	return 0;
++}
 +
-+  On architectures where the direct map cannot be arbitrarily modified at
-+  runtime (such as arm64 without rodata=on), the operating system ensures this
-+  pool is mapped using last-level (PTE) page table entries.
++static int __init direct_map_is_ptemap_pmd_entry(pmd_t *pmd, unsigned long addr,
++						 unsigned long next,
++						 struct mm_walk *walk)
++{
++	if (pmd_leaf(pmdp_get(pmd)))
++		return -EINVAL;
 +
-+  The reusable property must be set, and no-map must not be set.
++	return 0;
++}
 +
-+allOf:
-+  - $ref: reserved-memory.yaml
++static int __init direct_map_is_ptemap_pte_entry(pte_t *pte, unsigned long addr,
++						 unsigned long next,
++						 struct mm_walk *walk)
++{
++	pte_t val = __ptep_get(pte);
 +
-+properties:
-+  compatible:
-+    const: lendable-dma-pool
++	if (!pte_present(val) || pte_cont(val))
++		return -EINVAL;
 +
-+  linux,cma-default:
-+    type: boolean
-+    description: >
-+      If this property is present, then Linux will use the region for
-+      the default pool of the contiguous memory allocator.
++	return 0;
++}
 +
-+  no-map: false
++static int __init direct_map_is_ptemap_pte_hole(unsigned long addr,
++						unsigned long next, int depth,
++						struct mm_walk *walk)
++{
++	return -EINVAL;
++}
 +
-+required:
-+  - compatible
-+  - reusable
++static const struct mm_walk_ops direct_map_is_ptemap_ops __initconst = {
++	.pud_entry	= direct_map_is_ptemap_pud_entry,
++	.pmd_entry	= direct_map_is_ptemap_pmd_entry,
++	.pte_entry	= direct_map_is_ptemap_pte_entry,
++	.pte_hole	= direct_map_is_ptemap_pte_hole,
++};
 +
-+unevaluatedProperties: false
++bool __init direct_map_is_ptemap(struct page *page, unsigned long numpages)
++{
++	unsigned long addr, end;
 +
-+examples:
-+  - |
-+    reserved-memory {
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        ranges;
++	if (!pfn_valid(page_to_pfn(page)) || !numpages)
++		return false;
 +
-+        linux,cma {
-+            compatible = "lendable-dma-pool";
-+            reusable;
-+            size = <0x4000000>;
-+            alignment = <0x200000>;
-+            linux,cma-default;
-+        };
-+    };
++	addr = (unsigned long)page_address(page);
++	end = addr + PAGE_SIZE * numpages;
++
++	/*
++	 * Called during boot before runtime linear-map splitting, so it is
++	 * safe to walk the page-table lockless.
++	 */
++	return !walk_kernel_page_table_range_lockless(addr, end,
++						      &direct_map_is_ptemap_ops,
++						      NULL, NULL);
++}
++
+ static int update_range_prot(unsigned long start, unsigned long size,
+ 			     pgprot_t set_mask, pgprot_t clear_mask)
+ {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
