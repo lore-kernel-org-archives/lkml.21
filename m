@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903113;
-	b=00gR14LXZZT7HlvKDw937BuiEraq64e6ip/fRwYc+3gtLm26dCy03KT9dd3KlcX8iR5t
-	 GdP+h004oNaMOfv8OklYHLB4lhuYwpMaiq3fqOGWYCChF/Vp9PeUS7Asbvkdl8VlW8C77
-	 6I4HKnEIOiJWtnKRtOtwTdmoCVX2AjP0euL6WpgKq5QT9cwQ3Tfmza5fnY3xOu4bkt5wn
-	 1JcXqswDiGm1zw8eArmylLsmiIMYHG6JBOhLPdgQbRxCMc3uBsLXhdqS/wn8QmKRmOUNk
-	 lfYFMJFor8yWbafUsjNc8OIfNC5ABvOofLxlkueytyQ1XWRgjZEY6iYPQQqldFMTOsg==
+	t=1796903151;
+	b=2d+aSQUvrDqUEQ3J4EltYLy8YU2+zb0hvrjRgs5dDvqtNmRxttonDmqxk7b6oDdP6Hbx
+	 NtKPqnF7eHsO0iq67DU43B2wzoxPmzz+K5Wp+Dbq86BXQWINAN/OrKdwGdAQ6erByQr2D
+	 XBYQ4BN6gMZeRCSQ1qaaI9X2H0OnPFoTZKqFYxwZ7wg1H7c+pGwlora8pIbkpgiSFh929
+	 g2LlbpMUujXb265rvjxl/g+waNYyq1stkTYgXojcgBNpwoQiofkAD9QX8tSkXMZUDWHZ6
+	 obKHIG0QcRPwmsORo72kr+iCo+rsDMoNgS08ysKqfCOwCkigzb+pKXTfVGy+brSM2Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903113;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
-	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=DZ5OKnZyO3bwnvdmyMWcpacfqDyQMb0VuwtEeCK/moo=;
-	b=Jx7AGsJ7lGtZ02oIr26HcNw0uMP3ijzlkJA4iWMwD6mNGDdU5w39JEewTCGbwVPNF+OV
-	 C7g4iJvhSuEJJ+OV8994eKbifpU5dLOhXjLWgYAeir+lqReKYto26QOCFbGOKuRbGBbMJ
-	 LKB8rpr0i5okuaI6VV/rAM/5cUGhmnrLbvLgbo2yVPOrcWBCAPHeEMJk43VBSoWFhvyob
-	 vCYGPBOux1v214+Kom+UNBPhlJnH1kiaNKlQJKT7eV/lS0NTvWD486jm5UJrXWSw4Zywg
-	 RUAWTkf8S3cdyYHcltBle7SADG+KnZ93FZ8YRb2JyfkescN3CTL1/a+S0o9DF5H0mkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903151;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
+	b=eu/cPquCBZBS3Xje/jR809WpDTdg8LAAnFvIsAsUaZFmD+zeoxWzZowKCGlia1QqChzq
+	 rxjr7hjXm9812sQCuHV5l3tVWYkFoJADyYyNhESUigMLWihBt+iMhuCQYBMraFl6YAYGD
+	 hJGegibg7Z7EekUg1uKTVsoBGZ2pVKv8H8kgRtCB17MDSiK+PDFvICHc9OedQgICqoVM7
+	 J7UmVMo39Sd1XRyxSkleKNRGrgVdAeuVx/hIM7CJ3ITK4QaZh/Ymss1BpX0h85xife3wm
+	 2N2mTc9cqn4CEguHcttWSJiXuG/QxY32f1rABNniPlqAkQbSrYGfjEfg70f/K5Fx/Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0F3606A31A;
-	Thu, 10 Dec 2026 11:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: esmtpsz10t1796903017t7d9287ce
-X-QQ-Originating-IP: UWBdos/nlNJSXvl2wSnkfkTTEDaWQrJ/m3x4/Z1hayQ=
-Received: from [127.0.0.1] ( [180.159.160.209])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 10 Dec 2026 19:43:33 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13464666976083004731
-EX-QQ-RecipientCnt: 32
-Message-ID: <33BEAC2641A440DC+ecaacc1f-d13f-4fea-b6b5-2bbc79135190@radxa.com>
-Date: Thu, 10 Dec 2026 19:43:32 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC20E606A31A;
+	Thu, 10 Dec 2026 11:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC20E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796903151; x=1828439151;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
+  b=M1+9CnvRKNPComc3uLAXcVze4zKdV44dMBepw2TfmuyQeh05jPWUhHTj
+   pp6eL1SXitbqS8WnDNldQM4UPq1247VipiptuzLUW1hI92GVXdH8ml/Ij
+   oF8k5DdOeiKD2Jzfx+Cn65cJZ3z20cicRyqkqwbCT7SMY6ZD7igi+a5D2
+   VnPPFw5LQHVaBw362xNzOtOBWI8AGM0l97GH9hZz0oy10Q9pPSxPBA4p/
+   s8y6G6mhQvmmtbrG4LCjYGPbC4dGtE88n9dWNHq6YJgC4B7eFv8tL9Oyi
+   LoPGUfPY56LuQPJuPZNtqFsQVV9ISZ0iNUxFhVctJjx2kZIh/746v/CHG
+   A==;
+X-CSE-ConnectionGUID: Znv/iT85QnGITrabXGPcWg==
+X-CSE-MsgGUID: GYHS7EY4TrSSEULAeJSQ0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5816650"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5816650"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:45:50 -0800
+X-CSE-ConnectionGUID: QL4BscOsQ0yw8zC/vUhm6Q==
+X-CSE-MsgGUID: lkbCUoGyQJ2rdMhRJkQ+GQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="16173062"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 10 Dec 2026 03:45:46 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbcal-000000005ux-0Txy;
+	Thu, 10 Dec 2026 11:45:43 +0000
+Date: Thu, 10 Dec 2026 19:45:16 +0800
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>
+Cc: oe-kbuild-all@lists.linux.dev, Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
+ register access after bus hang
+Message-ID: <20261210193936.i8gcNiK1-lkp@intel.com>
+References: <20261210001619.110708-5-rosenp@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,137 +91,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: sophon@radxa.com
-Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: sc8280xp: add Radxa Dragon Q8B
-To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-gpio@vger.kernel.org, Stephen Chen <stephen@radxa.com>,
- Junhao Xie <bigfoot@radxa.com>, dragon@radxa.com,
- Daniele Briguglio <hello@superkali.me>
-References: <20261029-q8b-dts-v4-0-e8e7438f5545@radxa.com>
- <20261029-q8b-dts-v4-3-e8e7438f5545@radxa.com>
- <179581156894.3905807.15541615145912093878.b4-review@b4>
-From: Xilin Wu <sophon@radxa.com>
-Organization: Radxa Computer (Shenzhen) Co., Ltd
-In-Reply-To: <179581156894.3905807.15541615145912093878.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MGJGmSOirBlJzFzu0ArF+s1Nec6QfQJXNR6/sxFZQvj9q6hSKSGu/soB
-	QXiR7hQzVaVCbnApLbpFO4UD6nMbc+fsbuI9Qkp50Vh30Ue3tkdoYtCJ+EkXJ4jBLgjqMzg
-	nx8yvGiLvANkagXfseIsHsEYA79we4sUKTShPB/R+trwwC4oNW3RqX6wDXmSDx1+A18ySOI
-	UpjAXaBv/jMfyP3imb1EbNqeOBxw6SKtuR2qEUPj7uphsfxEfNCgMl88ev6YcQ04QWy+3TQ
-	SglgYiQOkD95rKHnEtCGjF3bsjoWHOYKsz1YXX9vsM7w/x6osKRNC42+AwF7rJoWWikZLWJ
-	tRi38FPLwAhU8IO2SwHrCwnK25CYb8yvNI6kuuXCBEWTWpBol8qZAyxTXqC5AIXWXEwfmlW
-	7ghZTCTQe82G8B6OvYSDsWu6/d+HDe5gC2Zr6mDuz0PTozIRIQx0QJN+qV6CXVzw1uWJwKv
-	xixFM1JOvTxxOQyWpwyr851SHPbRjGk0forN4E7ZRG3HKK5Wy2QN4+tuLVe16y+WMV3XMe4
-	R4A3D/ZqHRiZtHKfT7RJQUr6fTtqxQvkHGLrz42oN0LzTe0f021xDRWRKDftTLYM5f6nvuc
-	jDhzCUmcQKO/xrj3UC6OhYthZyhllWIpYxYXw/zXeXgF0tilQ4TnaVD10cR1TCoA8Tc9v4k
-	Q/FusEjw/IPUfEf7ESxH2DBhYeI6gGJzgPrn+PdbFxLAKBglaWGiC185o4CwTjWEcjXmKxA
-	yVXQ97ukMiDJvtgFjuuBhyVVoTuRXmpzKLlo4JLvnXJTljpH2e73P4JLTJPgwUy3keCLNaF
-	0X+brFnBTK3UsBVLz2cUddtKPjVWb34hGQk4D54j3rTzIIh6r2FIx9OZ5VFOAfZb1UIZXcR
-	7IWTU8iKPCl3Tm1MBtFB/IaRB/l0HqaPB+QXFBsv0hV7NKigvZeI075vjC5hza3PXxzjZ0I
-	hWIq6cheSMDGP6NviQxY2tuvkIs/KHRBgbHjbv1vDMCpZoExJ4HPmtqoQQsSZmmQ6+EX4NB
-	sT2dWJwXw/rx/CwRMpDLb1MEngy1A=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
 
-On 11/28/2026 4:32 AM, Christopher Obbard wrote:
->> Add initial device tree support for the Radxa Dragon Q8B,
->> a single-board computer based on the Qualcomm Snapdragon 8cx Gen 3
->> SC8280XP platform.
->>
->> Describe the following hardware:
->>
->> - UFS and microSD storage
->> - Two M.2 M-key PCIe connectors
->> - An M.2 E-key connector for Wi-Fi and Bluetooth
->> - The TC9563 (QPS615) PCIe switch and its downstream topology
->> - Two USB-C ports with DisplayPort alternate mode
->> - USB Type-A ports
->> - HDMI 2.1 output through the Chrontel CH7218A bridge
->> - WCD9385 headset audio
->> - GPU, video, ADSP and CDSP remote processors
->> - RTC, EEPROM, thermal sensors and the 40-pin expansion header
->>
->> Co-developed-by: Stephen Chen <stephen@radxa.com>
->> Signed-off-by: Stephen Chen <stephen@radxa.com>
->> Co-developed-by: Junhao Xie <bigfoot@radxa.com>
->> Signed-off-by: Junhao Xie <bigfoot@radxa.com>
->> Tested-by: Daniele Briguglio <hello@superkali.me>
->> Signed-off-by: Xilin Wu <sophon@radxa.com>
->>
->> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
->> index 88230c4e00ea9..cab70c36e420b 100644
->> --- a/arch/arm64/boot/dts/qcom/Makefile
->> +++ b/arch/arm64/boot/dts/qcom/Makefile
->> @@ -335,6 +335,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
->>   sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
->> +sc8280xp-radxa-dragon-q8b-el2-dtbs	:= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-el2.dtbo
->> +dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-radxa-dragon-q8b-el2.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
->>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
->> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
->> new file mode 100644
->> index 0000000000000..e0fae337ab667
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
->> @@ -0,0 +1,2053 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
->> + */
->> +
->> +/dts-v1/;
->> +
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/leds/common.h>
->> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->> +
->> +#include "sc8280xp.dtsi"
->> +#include "sc8280xp-pmics.dtsi"
->> +
->> +/delete-node/ &pil_video_mem;
->> +/delete-node/ &pil_nsp1_mem;
->> +/delete-node/ &remoteproc_nsp1;
->> +
->> +/ {
->> +	model = "Radxa Dragon Q8B";
->> +	compatible = "radxa,dragon-q8b", "qcom,sc8280xp";
->> +	chassis-type = "embedded";
->> +
->> +	aliases {
->> +		serial0 = &uart17;
->> +		serial1 = &uart2;
->> +	};
-> 
-> It would be good to include stdout-path so that userspace knows the
-> default serial console.
-> 
+Hi Rosen,
 
-I believe that would slow down the boot process even when the serial 
-console is not needed.
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on wireless/main]
+[also build test ERROR on linus/master v7.4-rc6]
+[cannot apply to wireless-next/main next-20261209]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
+patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210193936.i8gcNiK1-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c: In function 'mt76x2u_resume':
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: error: 'mdev' undeclared (first use in this function); did you mean 'dev'?
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ^~~~
+         |         dev
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: note: each undeclared identifier is reported only once for each function it appears in
+
+
+vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+
+   112	
+   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+   114	{
+   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
+   116		int err;
+   117	
+   118		err = mt76u_resume_rx(&dev->mt76);
+   119		if (err < 0)
+   120			goto err;
+   121	
+   122		err = mt76x2u_init_hardware(dev);
+   123		if (err < 0)
+   124			goto err;
+   125	
+ > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+   127	
+   128		return 0;
+   129	
+   130	err:
+   131		mt76x2u_cleanup(dev);
+   132		return err;
+   133	}
+   134	
 
 -- 
-Best regards,
-Xilin Wu <sophon@radxa.com>
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
