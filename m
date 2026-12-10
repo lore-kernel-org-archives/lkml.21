@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925557;
-	b=iKR/wL4vdcX5nRC4carshYyVeeOGhScBYR5kn+QZx3aDvwH9EfBQ3g8OSM8Xvr3eKmDp
-	 pC1cMdJS6EtrPhGSWm4WXWDObZ+rr6nNYZZAroOW4p28ANK9IOMuZLW3aprVPZ0X2d2Qp
-	 272kFrs/wcmWjH5ymF1Xmg3FAIsHcbEaNOo9qgTyAXGEPUU9RYDxYoA/eg/0SRKC3+PbY
-	 0CAaHLAUlaNMYcWeExbquJopm+tIYglnnalZIacuuruW+kVjpHQ8jQ9ilu0zg5cxp75RP
-	 CqqChzqTDSw7HURYnyeRxfLKPOzyRLlSyKncCeQp1MT5Fq6lTof/n2p9fk+rvATQ7Tw==
+	t=1796925561;
+	b=EBxUU7TmI5wuVm0zBeWo28fL71OhWwuyckfDUmVLeNrkpO4Et6GiuYEdmHg53wE5int6
+	 GMlItEwipipdID6PiJ29ogXKFdp4VJEs0RE26MKSeg/yz+UrTKpMwVcxuqUuoWo18XDOC
+	 viVrywM++1Ax/0KC378TWKQpB9jExyzOZ3zqKmyw4rpbCoqXbOXvVoatyoMcjmK7/hwfy
+	 2qEbY4PzSy9RGOUT5hbrRQImnEEzK5jx+92Kwa803GsVRZSAhSecIpHrEhyg0H6zhsXId
+	 wUhX1DirKh8EeyXPlxQj4LKDTgA2n1fDEoNcUbm314isrcehUL2oTNGGy9SoUYuGNig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925561;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vRu3KVuvuu9MTl7XZ3RsDpGKqOcVRbm1V4MQpwnM1jE=;
-	b=TQizZ2dfn6wFnYKDAhdWHIaJEbNgmxFX5tCgd5j4UZoX5m9Y2HrEgcJD2warC/WHEBWz
-	 fzhj8gDd2I3hLZrEkDUwrkRSZF6H8DwvKbMnw7wKaBZtQGJOJJXwZHqQQfJjFqJXtzzTR
-	 dlxA/N2fVUXn5benbn0c7EVbwClXsfKTQc9UMG177aqc3hZe17RklCgCLzeeOgog2EfBK
-	 iYYDatCOurFaLOqQ2Bd6k6my2YXsvByj3eG5enUg/U5/OXRoq1qLRUME0zSWwlLGatpsi
-	 n7eAQGGiJ77sgqpRVq8CsbJEirBITiM7cmYAHDd8CPYoAI9yDggxWtXVA6e9Lg8SsMw==
+	bh=jzf00e0d5FdsgNH02Wsu0Khg2i+mcjeUs6/i9QGMoFI=;
+	b=nDIPEGwcB8JULKvaOjOP74+RVuCGefXM1hIieJkaN//oYkiB0e4A1rI3bAgYjZK83vDp
+	 WNyY1TgBGaqGNVzjeb8o1HHl/jj2tNaoa7zsGnI9N2kBt42doZtT/8ZgDBpoLIQodb9dT
+	 UfRmhVeqmeJdPph9slx3R0a8a/dQGIM4eK/tMTVJghYib1XviRpX7HmBEf6SOmNH5jFkT
+	 EdHMnG19ZOZkxDx1UHodTqstCiHl4sNuSwtITLw/Qm9Pc85qF+tFA9UquFl0L6y9Ejjs4
+	 3cKSMGvv8/Exdw6JGoXRQl8n1bUKf9pVLvxmLbsRnoGCAhEB1ghMSjQVD9rkqhIQV5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lb3En7la;
-	arc=none smtp.remote-ip=91.218.175.79
-Received: from mta0.migadu.com (out-79.mta0.migadu.com [91.218.175.79])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wbSI5CPb;
+	arc=none smtp.remote-ip=95.215.58.175
+Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2596F606A6BD
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2596F606A6BD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213D8606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213D8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lb3En7la
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wbSI5CPb
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gdK4cna3Mhzg/DHcGZ6EXEPjOQ80CZsOafLfXAMjiAw=;
+DKIM-Signature: a=rsa-sha256; bh=9y3ZMzAr4h2l/+a3QRl9O25f4lNM9zMF4k39J5CxQ/g=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796925553; v=1; x=1797530353;
- b=Lb3En7laWS9i9r200MQdH0euIrYXRhi2pzNS1xdC8MOiceD7VZnd75YqqtWyuI4/ERkFJkvX
- khIqeRMIyIwB4z327sT+oF+filaxYhdB57hiPuk/Vrs+rXsUz3ZRnLiHzkg+de9QeFqcdfecbc0
- VLOkadmKvMoTSR5RCfGIjfoU=
+ t=1796925559; v=1; x=1797530359;
+ b=wbSI5CPbwjvsP59FdUcIo0xmzuMxgy1A3LG/FbEom7K3ZCRvplJ8h6s4MBkgE4kFogmGrJ/c
+ FYrJL4ziAn9oF3Pz1af/kX6hpJkz87t/NkXOIRgLHUGf6zkL6rqWK+D2VMQ+YPoCCjHUjTscR5A
+ Lwg8GRY4ZYQDMGIQx31Djj9A=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7453489e29605bff;
-	Thu, 10 Dec 2026 17:59:09 +0000
-X-Mizu-Trace-ID: 7453489e29605bff
+Received: by smtp.migadu.com with ESMTPS id 36acaf115a37afac;
+	Thu, 10 Dec 2026 17:59:12 +0000
+X-Mizu-Trace-ID: 36acaf115a37afac
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 05/19] HID: asus: add vibration strength configuration
-Date: Thu, 10 Dec 2026 17:58:44 +0000
-Message-ID: <20261210175858.68422-6-denis.benato@linux.dev>
+Subject: [PATCH v17 08/19] HID: asus: add joysticks anti-deadzone configuration
+Date: Thu, 10 Dec 2026 17:58:47 +0000
+Message-ID: <20261210175858.68422-9-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
@@ -85,229 +85,214 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ASUS ROG Ally handhelds support the vibration strength to be configured:
-add sysfs attributes to allow userspace configure motors vibration
-intensity.
+ROG Ally devices allow configuring the anti-deadzone parameter for
+the resistive joysticks devices as over time those develops drift,
+therefore allow userspace to configure the anti-deadzone by exposing
+relevant sysfs attributes.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
 ---
- drivers/hid/hid-asus.c | 171 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 171 insertions(+)
+ drivers/hid/hid-asus.c | 157 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 157 insertions(+)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 08465666b49c..28ed44b490ea 100644
+index 3e20efd6b6f7..0cdd3b3886a9 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -99,6 +99,9 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+@@ -108,6 +108,9 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define ASUS_ALLY_INNER_THRESHOLD_MIN 0
+ #define ASUS_ALLY_INNER_THRESHOLD_MAX 50
  
- #define ASUS_HID_INPUT_KBD_REPORT_ID 0x01
- 
-+#define ASUS_ALLY_VIBRATION_INTENSITY_MIN 0
-+#define ASUS_ALLY_VIBRATION_INTENSITY_MAX 100
++#define ASUS_ALLY_ANTI_DEADZONE_MIN 0
++#define ASUS_ALLY_ANTI_DEADZONE_MAX 100
 +
- /* Spurious HID codes sent by QUIRK_ROG_NKEY_KEYBOARD devices */
- #define ASUS_SPURIOUS_CODE_0XEA 0xea
- #define ASUS_SPURIOUS_CODE_0XEC 0xec
-@@ -845,6 +848,9 @@ static struct ally_prefs {
- 
- 	bool xbox_controller_enabled;
- 	u8 gamepad_mode;
+ #define ASUS_ALLY_TRIGGER_RANGE_LOWER_MIN 0
+ #define ASUS_ALLY_TRIGGER_RANGE_LOWER_MAX 50
+ #define ASUS_ALLY_TRIGGER_RANGE_UPPER_MIN 70
+@@ -872,6 +875,9 @@ static struct ally_prefs {
+ 	u8 left_trigger_max;
+ 	u8 right_trigger_min;
+ 	u8 right_trigger_max;
 +
-+	u8 vibration_intensity_left;
-+	u8 vibration_intensity_right;
++	u8 left_anti_deadzone;
++	u8 right_anti_deadzone;
  } ally_prefs = {
  	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
  };
-@@ -1014,6 +1020,149 @@ static ssize_t xbox_controller_store(struct device *dev,
- 
- static DEVICE_ATTR_RW(xbox_controller);
+@@ -1355,11 +1361,153 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
+ static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
+ 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
  
 +/**
-+ * ally_set_vibration_intensity() - Set the gamepad vibration intensity
-+ * @hdev: HID device the command packet is sent on
-+ * @left: left motor intensity
-+ * @right: right motor intensity
++ * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
++ * @hdev: HID device the packet is sent on
++ * @left: Anti-deadzone of the left joystick
++ * @right: Anti-deadzone of the right joystick
 + *
-+ * Context: Caller holds ally_prefs.lock.
-+ * Return: 0 on success, negative errno on failure.
++ * Context: Caller must hold ally_prefs.lock.
++ *
++ * Return: 0 on success, -%EOPNOTSUPP if the device does not support
++ * anti-deadzone, -%ENOMEM if the command buffer cannot be allocated, or a
++ * negative error code if sending the packet fails.
 + */
-+static int ally_set_vibration_intensity(struct hid_device *hdev, u8 left, u8 right)
++static int ally_set_anti_deadzone(struct hid_device *hdev, u8 left, u8 right)
 +{
-+	const u8 data[] = { left, right };
++	const u8 payload[] = { left, right };
 +	size_t buf_len;
 +	int ret;
 +
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_VIBRATION_INTENSITY,
-+					       data, sizeof(data), &buf_len);
++	if (!ally_prefs.anti_deadzone_support) {
++		hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
++		return -EOPNOTSUPP;
++	}
 +
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_ANTI_DEADZONE,
++					       payload, sizeof(payload),
++					       &buf_len);
 +	if (!buf)
 +		return -ENOMEM;
 +
 +	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
 +	if (ret < 0) {
-+		hid_err(hdev, "Failed to set vibration intensity: %d\n", ret);
++		hid_err(hdev, "Failed to set anti-deadzone values: %d\n", ret);
 +		return ret;
 +	}
 +
 +	return 0;
 +}
 +
-+static void ally_vibration_defaults(void)
++/* Indices into ally_anti_deadzones[] */
++enum ally_joystick {
++	ALLY_LEFT_JOYSTICK,
++	ALLY_RIGHT_JOYSTICK,
++};
++
++static u8 *const ally_anti_deadzones[] = {
++	[ALLY_LEFT_JOYSTICK]  = &ally_prefs.left_anti_deadzone,
++	[ALLY_RIGHT_JOYSTICK] = &ally_prefs.right_anti_deadzone,
++};
++
++static ssize_t ally_anti_deadzone_show(struct device *dev, char *buf,
++				       enum ally_joystick which)
 +{
 +	guard(mutex)(&ally_prefs.lock);
 +
-+	if (ally_prefs.initialized)
-+		return;
++	if (!ally_prefs.anti_deadzone_support) {
++		hid_dbg(to_hid_device(dev), "Anti-deadzone not supported on this device\n");
++		return -EOPNOTSUPP;
++	}
 +
-+	ally_prefs.vibration_intensity_left = 100;
-+	ally_prefs.vibration_intensity_right = 100;
++	return sysfs_emit(buf, "%u\n", *ally_anti_deadzones[which]);
 +}
 +
-+/* Indices into ally_vibration[], in the order ally_set_vibration_intensity() takes them. */
-+enum ally_vibration {
-+	ALLY_VIBRATION_LEFT,
-+	ALLY_VIBRATION_RIGHT,
-+};
-+
-+static u8 *const ally_vibration[] = {
-+	[ALLY_VIBRATION_LEFT]  = &ally_prefs.vibration_intensity_left,
-+	[ALLY_VIBRATION_RIGHT] = &ally_prefs.vibration_intensity_right,
-+};
-+
-+static ssize_t ally_vibration_intensity_show(char *buf, enum ally_vibration which)
++static ssize_t ally_anti_deadzone_store(struct device *dev, const char *buf,
++					size_t count, enum ally_joystick which,
++					const char *group)
 +{
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	return sysfs_emit(buf, "%u\n", *ally_vibration[which]);
-+}
-+
-+static ssize_t ally_vibration_intensity_store(struct device *dev, const char *buf,
-+					      size_t count, enum ally_vibration which,
-+					      const char *group)
-+{
-+	u8 value, v[ARRAY_SIZE(ally_vibration)];
++	u8 value, dz[ARRAY_SIZE(ally_anti_deadzones)];
 +	struct hid_device *hdev = to_hid_device(dev);
-+	size_t i;
++	unsigned int i;
 +	int ret;
 +
 +	ret = kstrtou8(buf, 10, &value);
-+	if (ret || value > ASUS_ALLY_VIBRATION_INTENSITY_MAX)
++	if (ret || value > ASUS_ALLY_ANTI_DEADZONE_MAX)
 +		return -EINVAL;
 +
 +	scoped_guard(mutex, &ally_prefs.lock) {
-+		for (i = 0; i < ARRAY_SIZE(v); i++)
-+			v[i] = *ally_vibration[i];
-+		v[which] = value;
++		if (!ally_prefs.anti_deadzone_support) {
++			hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
++			return -EOPNOTSUPP;
++		}
 +
-+		ret = ally_set_vibration_intensity(hdev,
-+						   v[ALLY_VIBRATION_LEFT],
-+						   v[ALLY_VIBRATION_RIGHT]);
-+		if (ret < 0)
++		for (i = 0; i < ARRAY_SIZE(dz); i++)
++			dz[i] = *ally_anti_deadzones[i];
++		dz[which] = value;
++
++		ret = ally_set_anti_deadzone(hdev, dz[ALLY_LEFT_JOYSTICK],
++					dz[ALLY_RIGHT_JOYSTICK]);
++		if (ret)
 +			return ret;
 +
-+		*ally_vibration[which] = value;
++		*ally_anti_deadzones[which] = value;
 +	}
 +
-+	sysfs_notify(&dev->kobj, group, "intensity");
++	sysfs_notify(&dev->kobj, group, "anti_deadzone");
 +
 +	return count;
 +}
 +
-+/* Generates <side>_vibration_intensity_{show,store,range_show}. */
-+#define ALLY_VIBRATION_FUNCS(side, SIDE)						\
-+static ssize_t side##_vibration_intensity_show(struct device *dev,			\
-+					       struct device_attribute *attr,		\
-+					       char *buf)				\
++/* Generates <side>_joystick_anti_deadzone_{show,store,range_show}. */
++#define ALLY_ANTI_DEADZONE_FUNCS(side, SIDE)						\
++static ssize_t side##_joystick_anti_deadzone_show(struct device *dev,			\
++						struct device_attribute *attr,		\
++						char *buf)				\
 +{											\
-+	return ally_vibration_intensity_show(buf, ALLY_VIBRATION_##SIDE);		\
++	return ally_anti_deadzone_show(dev, buf, ALLY_##SIDE##_JOYSTICK);		\
 +}											\
 +											\
-+static ssize_t side##_vibration_intensity_store(struct device *dev,			\
++static ssize_t side##_joystick_anti_deadzone_store(struct device *dev,			\
 +						struct device_attribute *attr,		\
 +						const char *buf, size_t count)		\
 +{											\
-+	return ally_vibration_intensity_store(dev, buf, count, ALLY_VIBRATION_##SIDE,	\
-+					      #side "_vibration");			\
++	return ally_anti_deadzone_store(dev, buf, count, ALLY_##SIDE##_JOYSTICK,	\
++					#side "_joystick_axis");			\
 +}											\
 +											\
-+static ssize_t side##_vibration_intensity_range_show(struct device *dev,		\
-+						     struct device_attribute *attr,	\
-+						     char *buf)				\
++static ssize_t side##_joystick_anti_deadzone_range_show(struct device *dev,		\
++							struct device_attribute *attr,	\
++							char *buf)			\
 +{											\
-+	return sysfs_emit(buf, "%u %u\n", ASUS_ALLY_VIBRATION_INTENSITY_MIN,		\
-+			  ASUS_ALLY_VIBRATION_INTENSITY_MAX);				\
++	return sysfs_emit(buf, "%u %u\n", ASUS_ALLY_ANTI_DEADZONE_MIN,			\
++			  ASUS_ALLY_ANTI_DEADZONE_MAX);					\
 +}
 +
-+ALLY_VIBRATION_FUNCS(left,  LEFT)
-+ALLY_VIBRATION_FUNCS(right, RIGHT)
++ALLY_ANTI_DEADZONE_FUNCS(left, LEFT)
++ALLY_ANTI_DEADZONE_FUNCS(right, RIGHT)
 +
-+static struct device_attribute dev_attr_left_vibration_intensity =
-+	__ATTR(intensity, 0644, left_vibration_intensity_show, left_vibration_intensity_store);
++static struct device_attribute dev_attr_left_joystick_anti_deadzone =
++	__ATTR(anti_deadzone, 0644, left_joystick_anti_deadzone_show,
++	       left_joystick_anti_deadzone_store);
 +
-+static struct device_attribute dev_attr_left_vibration_intensity_range =
-+	__ATTR(intensity_range, 0444, left_vibration_intensity_range_show, NULL);
++static struct device_attribute dev_attr_left_joystick_anti_deadzone_range =
++	__ATTR(anti_deadzone_range, 0444, left_joystick_anti_deadzone_range_show, NULL);
 +
-+static struct device_attribute dev_attr_right_vibration_intensity =
-+	__ATTR(intensity, 0644, right_vibration_intensity_show, right_vibration_intensity_store);
++static struct device_attribute dev_attr_right_joystick_anti_deadzone =
++	__ATTR(anti_deadzone, 0644, right_joystick_anti_deadzone_show,
++	       right_joystick_anti_deadzone_store);
 +
-+static struct device_attribute dev_attr_right_vibration_intensity_range =
-+	__ATTR(intensity_range, 0444, right_vibration_intensity_range_show, NULL);
++static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
++	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
 +
-+static struct attribute *ally_left_vibration_attrs[] = {
-+	&dev_attr_left_vibration_intensity.attr,
-+	&dev_attr_left_vibration_intensity_range.attr,
-+	NULL
-+};
-+
-+static struct attribute *ally_right_vibration_attrs[] = {
-+	&dev_attr_right_vibration_intensity.attr,
-+	&dev_attr_right_vibration_intensity_range.attr,
-+	NULL
-+};
-+
- static struct attribute *ally_config_attrs[] = {
- 	&dev_attr_xbox_controller.attr,
+ static struct attribute *left_joystick_axis_attrs[] = {
+ 	&dev_attr_left_joystick_inner_threshold.attr,
+ 	&dev_attr_left_joystick_outer_threshold.attr,
+ 	&dev_attr_left_joystick_inner_threshold_range.attr,
+ 	&dev_attr_left_joystick_outer_threshold_range.attr,
++	&dev_attr_left_joystick_anti_deadzone.attr,
++	&dev_attr_left_joystick_anti_deadzone_range.attr,
  	NULL
-@@ -1023,6 +1172,14 @@ static const struct attribute_group ally_attr_groups[] = {
- 	{
- 		.attrs = ally_config_attrs,
- 	},
-+	{
-+		.name = "left_vibration",
-+		.attrs = ally_left_vibration_attrs,
-+	},
-+	{
-+		.name = "right_vibration",
-+		.attrs = ally_right_vibration_attrs,
-+	},
  };
  
- static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
-@@ -1035,6 +1192,8 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- 		return ret;
+@@ -1368,6 +1516,8 @@ static struct attribute *right_joystick_axis_attrs[] = {
+ 	&dev_attr_right_joystick_outer_threshold.attr,
+ 	&dev_attr_right_joystick_inner_threshold_range.attr,
+ 	&dev_attr_right_joystick_outer_threshold_range.attr,
++	&dev_attr_right_joystick_anti_deadzone.attr,
++	&dev_attr_right_joystick_anti_deadzone_range.attr,
+ 	NULL
+ };
+ 
+@@ -1946,6 +2096,13 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+ 			hid_warn(hdev, "Failed to restore trigger ranges: %d\n", ret);
  	}
  
-+	ally_vibration_defaults();
-+
- 	scoped_guard(mutex, &ally_prefs.lock) {
- 		if (!ally_prefs.initialized) {
- 			ally_prefs.gamepad_mode = 0x01;
-@@ -1286,6 +1445,18 @@ static int hid_asus_ally_init(struct hid_device *hdev)
- 			hid_warn(hdev, "Failed to apply Xbox controller mode: %d\n", ret);
- 	}
- 
-+	/*
-+	 * The MCU does not keep the vibration intensity across a reset:
-+	 * send the recorded values again.
-+	 */
-+	if (ally_prefs.initialized) {
-+		ret = ally_set_vibration_intensity(hdev,
-+						   ally_prefs.vibration_intensity_left,
-+						   ally_prefs.vibration_intensity_right);
++	if (ally_prefs.initialized && ally_prefs.anti_deadzone_support) {
++		ret = ally_set_anti_deadzone(hdev, ally_prefs.left_anti_deadzone,
++					     ally_prefs.right_anti_deadzone);
 +		if (ret < 0)
-+			hid_warn(hdev, "Failed to restore vibration intensity: %d\n", ret);
++			hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
 +	}
 +
  	return 0;
