@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929069;
-	b=yaa/Hiex8g2Lm01AtaWamUJ2GG0IYinMFrcpTT/1XyXvW7zdp6UUkNIOfV8u1gcmn+Vx
-	 +DsM7o7IspYvPx7b+mUFaJNlp/brD67Ja0uC0R6MEoCAP3gWpZgnaAqBUX0injgsxYHqR
-	 DocjscKCxOG0kpkqiwdZ/IbmdrdDz6v3QgCLKB6jnuG04Fa57BAMGPI0Sma0f6nybf1Q7
-	 0xctLll0+mUf9FP+YW/MUjmtSXqs9RDZGaR4/Td56WntlosI1mc5G6sKqGnc4LfByAFb5
-	 HFI+Bn7xLgrmDQRK0PQP0FyvFLbtF2e2o9gOOdM+PkSZ2RhvYskCqLlyBPvBX5tHzvA==
+	t=1796929079;
+	b=DIlnM4Tc9YZwCEwyE5W5bzg58tz3JkvMGuUWmB+GyNHK3T3tZqORKxf42Xi2JA7jkAa+
+	 y05ovYQdbXq5ik9Wrqe2MevND8lc++kxwZ5IohZ4HmQRVqVbEoQYW7roUb2XAP7Nf2xGO
+	 2fkubdVQLSP803ayQ+mU/BECx4xcKwQzDxlKtQM4U/k9qNgMAUuWSpZbpezkZOXzSFcvs
+	 QV243B+xDoZ3McKU6qisx8zPVfVvYw+R6Te3cBkMe/g66RJUZtJdWa3ZJaETUPGu3kVNY
+	 aq2yuXDnYc/8QYzRlbgTLeLvL8uc5S4N469t1/80QT9dLsuQlO4muoBEJi0oRyo2bXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929069;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=ofEr1EPGODLqlEJJIRJBpXD06YdGamOrRPhG372py2s=;
-	b=nwBRr/Y5BqCpsO117DINNsJg82/fhjdc0KE4s0a1+DI1DHfJNq3cJ7BEZRwVbet7iPb2
-	 qES84ZfMw8GnNOnDYXmLMB5ul79/i0nxHC3vChijoUBF+kJny8KRaa4ESTdXNHEn/e5aT
-	 e3jRT0kh0OxVWUHRUXnRXEb18phPCQAoY+C2NyDJI5l1scpJYINVdoVzz/hxMXtRYMYhi
-	 y4QOKM7j6Fvzei1ztoX3C63G93MFyoL7uvOhAGqUP0+ZJC3JTYGroRSAGXSShseGnYPM3
-	 JkmnsmkIVzIzeqv76irF6ovJdwZ8AEP/uh3ydVC6+ws7JT3vKpn1jw74lIsgSSjcIdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CqYIx/17nk4/vO+9ilRPheiIQp/3oP94gGO+qPcoeic=;
+	b=GqX0Yvij44AO9thilq2gQ4fwHskeisI5J/DtcZ/YMpqD21fJi1eHxdaZ52Q0KdakxZiM
+	 ORT8GXYICsks9o7gTun9jL1lZPKZSM6bFRQg8neV2NVT/v0y+3qMFJMJpPstp6AgEZUNR
+	 LacZsHCRSAjU91y0gM5Vo58Vi3bt7LSx22K5LjNFrx4qv4qV0nQhhOV2xDBx7pAcaN9N9
+	 c46aSLod/t+gj/2Ny8gIfIUbfx0mnPA6fo4Y68ilkBKM7ASpnqw3WLhZry9Uo1IvUfyQi
+	 /SuWbtdJe2q2l1lptNU4/hcD3vahfU+qKfYk7dhjeydTxZ0W0W35t2q+WzfpAwKkAsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="ty4v2v/z";
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBpCwiYB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 150CB606A31A;
-	Thu, 10 Dec 2026 18:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 150CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586DF606A31A;
+	Thu, 10 Dec 2026 18:57:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ty4v2v/z
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id B54A6FC0B7;
-	Thu, 10 Dec 2026 18:57:46 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2zE4UrtTuGC8; Thu, 10 Dec 2026 18:57:44 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 73D28FCE35
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1796929064;
-	bh=ofEr1EPGODLqlEJJIRJBpXD06YdGamOrRPhG372py2s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ty4v2v/z2eS4bRnIKhbcwZj+i063RgMuhwc7rAduQeqlkpVsuzfdO/1A2it8PayFc
-	 83/k2ByrHMb74y+w5T6+FpAiLADOmOiKpqlYwuh29ZuXMHNUimnmo/p4QE8AjxQaBT
-	 Y1detpmZuc0U9nIQk/KHxPOZNyWqeFwuxqVckSReHCQsm8G3VqJI+Sam4wJZ1D+frE
-	 VSf9PM2Irld1eXG9cIBNplVdk5bKQ8inFvmjnZQz0ATYY3G3c/40YLtHLgYTMIW1kc
-	 ITHenN77xRnUeDEKWxMNZNvVNf76z8aLGNA9pcTVN2ck5ofSbzU7wexcQieqVzTzrq
-	 lgcVDk6NISRkQ==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH 3/5] platform/x86: huawei-wmi: add refresh rate toggle key
-Date: Thu, 10 Dec 2026 21:57:39 +0300
-Message-ID: <20261210185741.22939-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBpCwiYB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD3041F0092B;
+	Thu, 10 Dec 2026 18:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929078;
+	bh=CqYIx/17nk4/vO+9ilRPheiIQp/3oP94gGO+qPcoeic=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CBpCwiYB8ck4i5+N4Vfoax5tSeyfIoy4fn8Zh/juaxf1tRMwVE+o+H2XF+bk+nYw6
+	 wuo2XhPdNiynpf+JcerpO71YDDWijrtC63xyasDtA8EAycACYe4kQw2Zy1035Bax27
+	 43LJ8LqSqRIoeuxv6e1CSUZB08c6aT7VxSt6N2CgG+j+D9gux6PtpIdVf7gKBiH1lx
+	 dHAvQR+iNFInv6K9IpYeLuqTQ7y5edWWjLzOz7QYMzIaAcfrJDh5uxXm5rEd1775he
+	 zoW7LDlI5YoZnmc30cvBqVUT2NRhTUKp5O7Nh3JFrlYQsRCaAI1KLS1+EfKWsKqVTw
+	 Io0k6+p4sdulg==
+Date: Thu, 10 Dec 2026 18:57:54 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: arm: rockchip: Add LCKFB TaishanPi 4M
+Message-ID: <20261210-theft-manmade-92b06c84d761@spud>
+References: <20261210034624.430113-1-gahing@gahingwoo.com>
+ <20261210034624.430113-2-gahing@gahingwoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,32 +59,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="n948IkJg0t5DoPCk"
+Content-Disposition: inline
+In-Reply-To: <20261210034624.430113-2-gahing@gahingwoo.com>
 
-On the HONOR MagicBook Pro 16 (2024, DRA-XX) pressing Fn+R emits
-HWMI event 0x2a7 to toggle the display refresh rate.
+--n948IkJg0t5DoPCk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Map 0x2a7 to KEY_REFRESH_RATE_TOGGLE so userspace can switch
-panel refresh rates.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+--n948IkJg0t5DoPCk
+Content-Type: application/pgp-signature; name=signature.asc
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/huawei-wmi.c | 1 +
- 1 file changed, 1 insertion(+)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 059d808e2..48db6e19b 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -100,6 +100,7 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
- 	/* Keyboard backlight mode changed by the EC (Fn+Space) */
- 	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
--- 
-2.53.0
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr2MgAKCRB4tDGHoIJi
+0qVtAP4s7KLbgqV+X0+Dsi0jJOqBcMfLusjHIcAKjG4OO+q6GgD/avuMQWYuushJ
+Jdbj3QQQBDKcjcebCqHggAWARnRaUQ4=
+=MYxh
+-----END PGP SIGNATURE-----
 
+--n948IkJg0t5DoPCk--
