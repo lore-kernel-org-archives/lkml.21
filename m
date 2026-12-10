@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942569;
-	b=c0eb+K0/odrMwIikLUZyRXtVJNhMq8gThu9KQWZ6+DiYGD6e7BwKgQXXej30OAnbwcGF
-	 rrrEDdfUubCi1dbCX5vPt3le1+IxP346+70ojFPj0/bp+JLDty9z/N9BiPRE3ZTB+I9aV
-	 vfu9c6O8r6CzwQYxr5bHubYtampFjoLbSvz60/M43U2C+5SuLeFwOF9mLMRh2cVSqLvqO
-	 lfhehKvK1HfLxhnHeEwWmEp7cD58DhAGuYYDDvEjvmEc+MgtBXHK//OZam/UkDgyILCMy
-	 02erQmIf13QJvoM/4scGeuAtBWTQc7FE2x0asqVyY8WZS7Rqqbf1P28NdFy52DFNckA==
+	t=1796942697;
+	b=yqDF6fwIuJPM4v4GYG808BqRIFr4YgsYYy/2zM+6tr+pEzuMq5w3OoaLPYGpQv7O8mu2
+	 OJref8ZtugNBK6F7f6q+i/xIw/ct83U042amlHy4wuKMLSVoSeNigasrr/UGmUoMRZWc/
+	 9fMbjFMQYYroMgDHuGmBNnBVuMAnxtSNgilQG+3MXWT8CgZCG5tfqbBU20Eu6V5gJkpYN
+	 Y9Adwlswk/mWZ7tMu1bT01fO7Fhm14GdsRe4t2M5XRdqWs+6QjcAmRUiBbowJTAwpsjcb
+	 rUK6bULuaI4bEh82CjAdbEwV1oIa952ZvG1A5j2Yj1O4+XmakR3oAuuWwxW3MVSFQ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942569;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=j/+Rq4QyhhFCzAUB2BpPrZqNZYPNqShWzcMLIuZ2Wfs=;
-	b=gDSoldbzS4KxvTkGGo2rw++/O5cx6frcAQJx/jSxYfuH8uffc9EPNOMr+xnMvHNkDVs5
-	 cwsvPmAeSyq65o4Fm7I0KIQFqzxW5DMDtWEwW2jIIZBpqseL8///ap3Ql6pNB7ZhqxpKX
-	 kKBYUqh6XivSC/2UX01M8M5E1s6G4OQjMB+cWzfxlFP0eURDNWNia+i6a7bZhhtOJzr/d
-	 wPocMYc2dTiMn40anYM+bnxiFF4/sS3A2YNNrU1VXTgQUtsahfhrcNDyyq6IKDAifZWMk
-	 mbhOvSCz5ZQk+wHEBNYMQkCALNNwBpGxUMrbbrBQGlHaMEdp2my5GuAv/ab/Uw5sJMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942697;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oB9vEshPnmt05q8qkTUjox1g5gX96lUDFoz4hUNiCn0=;
+	b=Yjw5HSqIp/t8qerZlfcBIph8T9FeX6faN6FjUPO3mRZVzzFKj9oTee3Khlfe6kshH5QO
+	 hQB0OKBvdcA5WYoHurfsu5sTVZhqxq1X25M7zDX1UFLL23fgUM2vGDypaNjG3rp2i2eZW
+	 Bm98k9zUAhtq7VSlrcBgBw+UHaJL/6rM1IgA7M5lqHNz3RB+bmDAmIiudSAg5SMkpFE1+
+	 R8NwfrSiRNLq3ZOTpv2OkVjpiX+X02iSRWjeKTYLisEMc5lV0RKQypfCpO9SavS4+fVXy
+	 jX/Yle0h+5UDoqkhSBTx5pJNA9luWIDraHbSJ/2JyWzOxXCWvThmNvcXsc0gwjZheAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=efTZxwdH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="kBr/aGIT";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BnuXP1kE;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C878606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C878606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C9A606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9C9A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=efTZxwdH;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kBr/aGIT
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAKtK4H1376071
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:42:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	j/+Rq4QyhhFCzAUB2BpPrZqNZYPNqShWzcMLIuZ2Wfs=; b=efTZxwdHacuTTQEg
-	PsgDr7HqIM5vtUPnAI+hnADNIl28ntO4dpPJSJEkagREUXDhM8JnVU6xyc8NtPEP
-	jgkcbLKADrQe915V+pOOcRrmKGdO0ul2+CgOXUgqTqC/7YRYi/3OmU+u2IxKjfl8
-	2jDbmDB/dIj4KFsBKKh3dW3cOpIj9ZueWXbva5RACru6Lx18l7rEKbPK3IhoHduA
-	pnXh4V5K/dXkZRB1HU49fykNNJcTEc781p6lzz68PZkdK81xNw/61qvPi0uxtqwC
-	At6tCN/BmU3RpwiYt8a3CFiP3FuxemuajLsTXBNxF1oL/vVJoEaDESPQjpdNzAdl
-	32PHuw==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw0b32-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:42:47 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so428335eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:42:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796942567; x=1797547367; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j/+Rq4QyhhFCzAUB2BpPrZqNZYPNqShWzcMLIuZ2Wfs=;
-        b=kBr/aGITB1t++kSOHe/71Ztf/ItiaI/NhJ9J5frJHmoXbGAsXHwCgtaoefnNBqhpLs
-         TUDOXT2Pwm5/++rK1YVU2/YeImL6wah/FQz5BP36s37zME7qmi8JgXT9aMYlkbtNlBh3
-         Oi0GaE6GjL+4E53JFR9OBKufE7FI+3zu86NQjxRFQuO5yJzDYlyxjHHsu6TS04S3PJpk
-         i8fof8//OSD1gD90S0PmkiRrMLswwEMAj0ZOIsp78ZDcEkZHXFs9If7cSCtM1eCXdvs0
-         EhfZEV4Wz4LB+yXBk4SeDx5X8IBwYm08+eyZVHy86od8XJtt/aD6BNEjcRWm1EABIasp
-         xrGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796942567; x=1797547367;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j/+Rq4QyhhFCzAUB2BpPrZqNZYPNqShWzcMLIuZ2Wfs=;
-        b=H7JjQPGhqJYcK3pUVPGBwAZG+Q3MhQ+4H251ySo4j56w2hEGs4L1JdnTr0mEMm9bWA
-         KYz6qp3kmY638hr0oI1SrqrSkLVPCxOU7mkpnIYmq2VHAM48PnBj0dgLdbc0Qon6birT
-         sgIPqQKTxl8M4Xvxiq0I+ZEWH23zuNXH3MyTHdSghr4Ya8TaQEluALGajf0D2em00dCn
-         yJO59vUCDYMZ984UeylgEMgMjrJoEivxhE0+Uy03dx6Me3g/TTpirG3VE/3Xk5079DJ5
-         bBZ/bRTKhwRYZFxi+VcZ94pD1MAAGJX42Vz2cCFrqGnbLVlcBt0wA/qmNZV9zUFQwYtY
-         aJkA==
-X-Forwarded-Encrypted: i=1; AL+hErH0kbV0jdFiysNBMFFphsN1HCrsK7pLoOL5fo3RKIRvaW23PaTfzp/4ZMqTbK2TfV/Cf134sne3RG95Iws=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBiWCXRALUBoDTK/wDgTu28eHrGVpNlLn8VJxOhV4XGxyQgoy1
-	9GRQ2mjjfqxqnl5EDWCcoyOYBizaE9D890/O2FnxKAtJvr60gNdTn75GtjBJ5ZYNvWlsSUFkIs5
-	6MrAcKtpoDC5bLJvoOn/Menr/HBerBwskXtJBOiVfAMBJogIvxi0B0iWZN7gP5dxTYVE=
-X-Gm-Gg: AZFdTZdp4BSfwEJ+WInIbRcjYbpCVK1GWbswrBYAkHpZdM9RG4O2BLX4lItuswOPm7J
-	nRagZi/CWzQRdG9RhmY/kWq+hkA4WLy3chytwfDwhMd+tpgqz+v/Pahmk10E6IDS1qihTLLR1s0
-	iz1Imk6BiXgM3tXHDTtuQ4oA4gm2s1/lmGqzmNy+YMnTdFacHqKL04mpiZXfWg0FTJXtAO60LPY
-	XMCfZqlkqD8Wxfp8z9pnhtxwKp8322G0EQSlpOZmgc8e9XUk3jekf+GkglaGopaObrQKtns6eFY
-	LXmJPgaMsSZIeidozHp4fP9SmY0Ru0it04bcevtCkf7HA5sQWl/PtvU67G1g7IUg4noXhvnGLE6
-	bc/3OfsFNsqAJeSa+uoACp5xkJpvtEm9BVZSC8WDEHedfYSfQzaSiI3Yl+6GJt3i/ZylH7atViu
-	GDkM8iBCgX0YBUs4HcyxOfdx8xtmp7naOEZEPErg==
-X-Received: by 2002:a05:7300:8191:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-389e35db7damr632823eec.6.1796942566840;
-        Thu, 10 Dec 2026 14:42:46 -0800 (PST)
-X-Received: by 2002:a05:7300:8191:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-389e35db7damr632788eec.6.1796942566227;
-        Thu, 10 Dec 2026 14:42:46 -0800 (PST)
-Received: from [10.71.45.247] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e46e6cd6sm1019291eec.25.2026.12.10.14.42.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 14:42:45 -0800 (PST)
-Message-ID: <cbf026c1-899a-497a-8861-e0cdb9493c41@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 14:42:44 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BnuXP1kE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796942694;
+	bh=pWNkb8pkHtBWzgcCqQ7/377l1muy4tviumHAFylw4AI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=BnuXP1kEjX+ms/JG0+Npf3ST0onjHzBeqXEEt28cDU/2Q2E1RG8b1vYZWLjOlA70M
+	 zM5fgNZk1qFF7bI7RHPtJBE5cLmFUe4MgcDAj+ZcziBJteUjoJbRPt5Ls9DG9YJXhq
+	 QW9ga3QsMiEwZJiM6FixOIa8PS0hnPBCI4PmSoMdwggipcYR7nO2Yi7wh/Iz8uIK0C
+	 8avgT4A7zPyclqnNarDDqd80aweHQNLftxdGKU9Q9Yl3gbnySk3ozHHlTl4ESU6bUo
+	 tVTQ6UjUXuSHkY0AmB8A5Iqp0ax40BPOvCpB0Kz6h3kGuFWDaOKRb5+gq32EcDyTBc
+	 PdfL2uXRNtf0w==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D72AE17E03FF;
+	Thu, 10 Dec 2026 23:44:53 +0100 (CET)
+Message-ID: <5cd21fa4-fac1-4d36-97c4-19b6f64daeae@collabora.com>
+Date: Fri, 11 Dec 2026 00:44:53 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,102 +62,94 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/8] net: stmmac: Add support for the dcbnl
- interface
-To: Daniel Thompson <daniel@riscstar.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        James Hilliard <james.hilliard1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Jakub Raczynski <j.raczynski@samsung.com>, netdev@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Alex Elder <elder@kernel.org>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-        mohd.anwar@oss.qualcomm.com
-References: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
- <1eab8ca2-d010-4312-bcf3-b5b674e669bf@bootlin.com>
- <axmEHndFqdMIrDTk@aspen.lan>
+Subject: Re: [PATCH] drm/bridge: dw-hdmi-qp: Skip audio infoframe clear when
+ off
+To: Daniel Golle <daniel@makrotopia.org>, sashiko-bot@kernel.org
+Cc: Frank Zhang <rmxpzlb@gmail.com>, Sandy Huang <hjc@rock-chips.com>,
+ =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
+ <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Sugar Zhang <sugar.zhang@rock-chips.com>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <0a97c0848f480651ae1cc53ca461f0373d5fa481.1796609448.git.daniel@makrotopia.org>
+ <sashiko-outbox-258570@kernel.org>
+ <179692929240.1375443.1580997866861419125@makrotopia.org>
 Content-Language: en-US
-From: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
-In-Reply-To: <axmEHndFqdMIrDTk@aspen.lan>
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <179692929240.1375443.1580997866861419125@makrotopia.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA5MCBTYWx0ZWRfX9wWSim2+0OKO
- qjIDB2SFyf8qlNvC5lDQIUeIEWcZqcwnUoqPBaIIAWpaQ/LyinakG2DO+yADqJxY8+UBFj/F+IP
- xp5ZkdGZ401nxp5meaTu5/bnPq+DPeHdC5Pyz8VkeL2HwocH+hn3KQDYeh5kGR2ilhOX55Od8IR
- jXwaQg5k4eaTJdVeWLhy5szGX0r8K1qp1U/ovwcay0G6YoovqTjLagBkXE08tS38/Ab1WIL+B8O
- SYgJxAc0EXTAGNvLb+Aky+Yg8Bn8/qlvOTE3mVSDb7TwpzZHb08ev7DsCsgdBwx/2nedChCQxHz
- 78JqHlXXIef5XAuo2dwPmb6Ko9NPFN1qH5Uv7OWuS/AwCHo8Iw/vmyoQ4iafj++8jSnIz/VsM5/
- hK7X07cWKjHhEXbMLTqXc9yf5kTBMCSJ+54eu2O0B1FJv4+UofaSb4/uHvxOR/+Ukp/wO4cDIWX
- SUrtFdaV4hR4Ng0799A==
-X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1b2ae8 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=MrQRnQ5VlPFXM1QLsK4A:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: hBjsDwUhXU4JkX4-KbqzA45_rwGmXj9e
-X-Proofpoint-GUID: hBjsDwUhXU4JkX4-KbqzA45_rwGmXj9e
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA5MCBTYWx0ZWRfX0a3WmVgOpp1a
- o2Q5l707E/+hmXOM84oXoAlU5s42HgLm0CeAa4niXRff/V89udzVdmCvN6W1/G9jIO2ka3EJw6T
- Xy7vnHQ3p5QyEtTee7tgHlrr0mik6DE=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015 spamscore=0
- malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100090
 
+On 12/10/26 9:07 PM, Daniel Golle wrote:
+> On Wed, Dec 09, 2026 at 11:16:37AM +0000, sashiko-bot@kernel.org wrote:
+>> [Severity: High]
+>> Can this unlocked check on hdmi->tmds_char_rate race with PHY power-off
+>> in dw_hdmi_qp_bridge_atomic_disable() or PHY power-on in
+>> dw_hdmi_qp_bridge_atomic_enable()?
+> 
+> Yes. The test only narrows the window. atomic_disable() clears
+> tmds_char_rate and calls phy.ops->disable() without taking any lock the
+> ALSA path holds, so a PCM close running at the same time can pass the
+> test and still reach PKTSCHED_PKT_EN after the PHY is off. The existing
+> tests in dw_hdmi_qp_audio_enable(), dw_hdmi_qp_audio_prepare() and
+> dw_hdmi_qp_audio_disable() have the same gap, and atomic_enable()
+> publishes tmds_char_rate before phy.ops->init().
+> 
+>> Publishing hdmi->tmds_char_rate only after a successful
+>> hdmi->phy.ops->init() and serializing it with PHY power transitions under
+>> a lock ordered consistently with connector->hdmi.infoframes.lock would
+>> close both windows.
+> 
+> Frank Zhang's v8 [1] does that. It writes tmds_char_rate under
+> hdmi->mutex after phy.ops->init() and clears it under the same mutex
+> before phy.ops->disable(), and every audio and audio infoframe callback
+> tests it with hdmi->mutex held around its register accesses. The
+> infoframe paths take connector->hdmi.infoframes.lock first and
+> hdmi->mutex inside it, and atomic_enable() releases hdmi->mutex before
+> drm_atomic_helper_connector_hdmi_update_infoframes(), so the order is
+> the same everywhere.
+> 
+> Its dw_hdmi_qp_bridge_clear_audio_infoframe() contains the early return
+> this patch adds, under the lock. v8 was posted two days before this
+> patch and I missed it. Please consider this patch withdrawn in favour of
+> Frank's.
+> 
+>> [Severity: Medium]
+>> Does returning early here leave stale audio packet enable bits in
+>> PKTSCHED_PKT_EN active after the next DPMS wake?
+> 
+> As far as the code goes, yes, provided PKTSCHED_PKT_EN keeps its value
+> while the HDPTX PHY is off. I have not checked that on hardware. After a
+> PCM close during DPMS off, the clear callback returns early and
+> dw_hdmi_qp_audio_disable_regs() is skipped as well, so on wake the ACR,
+> AUDS and AUDI enables are still set while no stream is open. v8 returns
+> early in the same place and behaves the same way.
+> 
+> The next prepare goes through dw_hdmi_qp_bridge_write_audio_infoframe(),
+> which clears and rewrites the infoframe and the enables, so the stale
+> state lasts until audio is opened again. Which state is intended after a
+> close is not clear from the driver either: the comment in
+> dw_hdmi_qp_audio_disable_regs() says ACR, AUDI and AUDS stay on after a
+> close for sink compatibility, while the clear callback switches them off
+> on every close with the display on.
+> 
+> Frank, Cristian: which of the two do you consider correct? If it is
+> "off", clearing the three bits in atomic_disable() before
+> phy.ops->disable() would make the DPMS case match, and it could go on
+> top of v8.
 
-On 12/9/2026 8:38 AM, Daniel Thompson wrote:
-> On Wed, Dec 09, 2026 at 02:20:48PM +0100, Maxime Chevallier wrote:
->> Hi Daniel,
->>
->> + Sagar and Jakub R.
->>
->> On 12/9/26 13:18, Daniel Thompson wrote:
->>> This series provides support for the dcbnl interface. It is motivated
->>> by PFC. However since the PFC interfaces are not standalone a lot of
->>> additional infrastructure had to be added.
->>>
->>> As a result this patchset is larger than I'd like but I've arrange
->>> it to introduce things gradually. In fact I think it could be partially
->>> applied anywhere in the patchset and still offer some improvements
->>> (especially patch #1 which is bug fix for something queued for the next
->>> kernel).
->>>
->>> The first three patches are foundational fixes, although admitedly
->>> these fixes also make it easier to add dcbnl support on top. For
->>> these patches I hope the individual commit messages are sufficient
->>> to justify each change even if it was not laying foundations for
->>> the dcbnl code.
->> Thanks for this work :)
->>
->> It seems some of it conflicts a bit with Sagar's ongoing work on
->> multi-queue support :
->>
->> https://lore.kernel.org/r/20261124000415.4067701-1-sagar.cheluvegowda@oss.qualcomm.com
->>
->> Mainly it seems your series has assumptions on the 1:1 mapping between
->> the queues and TCs, but it also will likely conflict a lot.
->>
->> Sagar, do you plan to send a new iteration soon so that Daniel can base
->> his work on ? Or maybe Daniel you can pick these up ?
-> Thanks for the heads up. I'll take a look at this work and see if I can
-> see how best to align with it.
->
-> Is that Sagar's patchset likely to move this kernel cycle or the next?
+I think that's an inconsistency that should be handled separately, i.e. decide
+based on some extensive testing and/or additional research whether the clear
+hook should keep ACR/AUDS/AUDI enabled, as the comment says, or whether the
+comment should go.
 
-|Hi Daniel, Maxime, My multi-queue work is on hold while I sort out the queue-to-TC mapping on 25GMAC, so it won't make this cycle. Please don't wait for it. Whichever series lands first, the other can rebase. On the 1:1 queue/TC assumption Maxime mentioned: in patch 4 it is netdev_set_tc_queue(ndev, i, 1, i), the prio_tc[p] == queue comparisons and ets_cap = min(tx, rx queues). That is correct for everything upstream today. It stops holding once HDMA support for 25GMAC is added, where the netdev TX queue is a VDMA channel, the VDMA to TC map is a platform property, and several VDMAs can share a TC. On our board, for example, TC0 covers queues 0-3 and TC1 is queue 4. HDMA is not in the driver yet, so I don't think Daniel needs to solve this now. Maxime, would you prefer to: a) take the series as is, and I add the TC to queue mapping when the HDMA support goes in, or b) have Daniel keep that lookup behind a small helper now (identity for now), to make the later change smaller?
-I'm fine with either. My preference is (a), unless (b) is nearly free. Regards, Sagar|
-
-
+Cristian
