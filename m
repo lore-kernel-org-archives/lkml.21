@@ -1,109 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911054;
-	b=nWJ3eODepnNAZFPi89+t3c3BKzko62rvZC2RL0jjWWkYgYB6mXnJ0mwdnFJyVjCpLwNF
-	 wH+LMOwWFpBq887ewUjmdedekptunsTfkIy3InuzafI2fTdrf4J9mN1RdNugNPPujx5Uf
-	 u+Qc2JOarQu+O+LkhXKk3S/sH6xwLWB3aWkbIDXMR1B4V024hj3glgyTjMxFfNhpErDKp
-	 k2/DGXfGfUT3+5jbk8pfoXECzSHEftq5QW2MkXZG9lf3jVuQJcdCayY6/fxbeOpf6zHqy
-	 FIY+1cejYoLLOPob5Q9zY84a2ISpQ6SRIDdr3pmSrjxc+5eE9w0n4rVB/llzv7eUo2w==
+	t=1796911104;
+	b=AG0rl/faum1XH2iFl67TEhA2Rghiug75M5W2lPUyBSoFwAngV+16rwLRvvo2aMgRXoGf
+	 /kCDo8jdSzdBgtBmG15NepVo9XwkhAgaZ3Jlo8P1LKHo99Pvpe2qky9eV162scdJBfU2W
+	 xd3QuaEbBcAYqUr6Kt4KUJzhHtMYvZwCgjJo5KK94mRZqwBUqADLQuQAbxl4x/UsCnIFt
+	 QRZHDxNbn6GWB0EvBQ/E2yonsiWXFA1m5RIhrirU78VfxQgujaIr/kXIikqFlifO2JItm
+	 x57DM5OprANkC1sF7BSWxC/cvwlfB0AEhs6H7dfiRRoxipSZLE0q5DBX1o1NZLbJ6qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911054;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=r9w4Ng00kyIUhTxLMIT1CZx4DTTy6SpT7ODFfNIkgaE=;
-	b=kSM17Ez+X/C6L+pEa/xkNPj4GtxaV0zeubgaSPILyN4zicaQUs4JUzWnzDrYYCjwLNmD
-	 JFONjwkoiP1639aHkjd7E1j0K0Y5Dd5jXuTUMJCDTMEYMdW5vymoYPM1zzn6rHDngetao
-	 fTkThn1umm6onzLdJba4aBAm7+peMarlTv/o9NNleC1XLNY89YDvz3CEnU1Q22JhUPg75
-	 0Ea1isBbBAmvOgH/diNekGE1Z/pKv3HluVEKjqPuRB3l/oi/SfznNvx/r4Q0mH/b/xjv8
-	 ddzxCok2arxQWx+/PvYxCrj6A2Jj1+ummorlRT7X+gtRsfukskE49aY+HQ/hm1UUmBQ==
+	bh=aQ3SQl6okTL4xhAE0SVXY7ZFwu58Se9hqJTOZhkr0/M=;
+	b=1muN0oed2Oh/MwkeRkEb0d4vZns/bh47mIAvkbcDnqWNJq5s573S1EmstEsrKcH4IHKn
+	 scYUGCIrDGvHUMxuK8adzGNcaOKvOu2Kvrz9yeF6VjLk2G22SQAvzqn01IAZB3US3v5vN
+	 pAHnkOVzTXq8w/bcs0nDa+eNPYruaYmgngeY+G68fAdV4zmX2S1H6aYGH2opt4+7XzTZB
+	 bl3Wo6eBSU5O86aY44vbFctahBCLXTwzQB4u7TJDhggAugNTlrSUbZah6Gr7niXzZYp2m
+	 gSVyhHr1rSSLANjXhAfW9tIq7adMCqV5LH+1wACk3BxhCUEZhprMJeLvTEy8oydOoJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iN61+eEE;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EXiRqzHq;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnNo0s1w;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268D0606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268D0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62279606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62279606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iN61+eEE;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EXiRqzHq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796911053;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=r9w4Ng00kyIUhTxLMIT1CZx4DTTy6SpT7ODFfNIkgaE=;
-	b=iN61+eEEM6z07Q/04FLu0lttMC7Uk5/mgKYNZ4zHMgcmfPDx1oareZonBvuKbUcLK5a+KY
-	n3OnmIr96VqgdwISblZIzLX4IXW6Lo7gpyp9bzYdK6egvL9/I/N5DRVbamEAPVONqESmjN
-	16hBRl/nSbWM6vcmBR4WVJ2DQS/usaA=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-663-sSPFWvHrOYGE-4E-kJ1P-w-1; Thu, 10 Dec 2026 13:57:31 +0000
-X-MC-Unique: sSPFWvHrOYGE-4E-kJ1P-w-1
-X-Mimecast-MFC-AGG-ID: sSPFWvHrOYGE-4E-kJ1P-w_1796911050
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0af48c18so1466401f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:57:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TnNo0s1w
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so7615755e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:58:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796911050; x=1797515850; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r9w4Ng00kyIUhTxLMIT1CZx4DTTy6SpT7ODFfNIkgaE=;
-        b=EXiRqzHqVnOuvyQlNOXT5km51JcWnbNtnkNdUz2cy+HbncuPbSKmqT6ZWjqnDJqg4X
-         aiRPZWWCLWDCe0WMtXDVA/tKBKYD9M0/HcJan4+P1mD9FEGxFw1eXMmLNwCC1b6Z+crU
-         fKcJZXqCYbgHwPa0g5Myi9xeitRE3oKf+wWYLWrRSGjF45Lwp1f7h/CBLOhhw2T73UGO
-         vepOo8Reu5/9fjskw7erdJMpwFl/b0wF2AQA93Y98crJnGiOiuF2dsMaIsA6T/O9yL1I
-         3usX9ZdeXu5LOQmm7fWmixyVTBbjHMD/fYDLerkcgeP9axFM4wlgY/whsUPB5MSabNBY
-         ETTA==
+        d=gmail.com; s=20260707; t=1796911103; x=1797515903; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aQ3SQl6okTL4xhAE0SVXY7ZFwu58Se9hqJTOZhkr0/M=;
+        b=TnNo0s1wdZ4bGQZdP/lfm7yHopI89B4N4a/rviCnnhh+CexbF1cYGirikhVTzIjDsp
+         RyHKIuENxDjOUqW0L6anBnFdz0CheVXmWgXnS1PyEbx6LDlk0/12iY04ary/dtNt3UQ/
+         w5lusZ0ZPyKn15j6WwOabH8kBtEAgzZ9UiG1tL+FynLzXEN1F+0EMzKxQNeKliYdJtFM
+         NGhhgy+lXLGa1BDqhmdZpUaRKGW+arwiWerdIjauqJH/gsfEGFF9co0O8zF+0Ldqirr/
+         0DnYG6AQx0r5fesCXJaGkL5Rr4tPww7e/GkVblYEcUAxUu0kaZS04HIcv4oIvOslisZj
+         wUGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911050; x=1797515850;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796911103; x=1797515903;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r9w4Ng00kyIUhTxLMIT1CZx4DTTy6SpT7ODFfNIkgaE=;
-        b=pwFFX8jTj8eTizXT+VaP7EfxZdSBv2T7RfvTkBe+0qrYwOkHdqQhHC7nWuZFPGD9h5
-         OKsgItP8x/dN82F/caZSy34X7P4qANMhp8RoPgR4VT4H3Vl8YgXLn/GYmeqITeHYotIJ
-         Yv3QWh0GJftFOsSTSfQXi87/zF7EyblaPr0WoZJxqnSwDYR1V6F8H/K2hrhDnvkA97oT
-         F6GkWOtypcWZ9Hbnp/uYFrww34AtkoYlJxE6mFfm03a1vpANXt3koBm5F2SlzGLEAa2R
-         dpG5G5KNBGhoQkCypZ8rPKIL/0BVCJ0OC+8/rPfny9Ae1gLrG9Xqc5MWSU2EBBt/BD9j
-         WGTQ==
-X-Forwarded-Encrypted: i=1; AL+hErFcbszlduB8yS68xEa+uQBAQW5EdOxA7FluFWx/NC46PnNxCaWf8eb27ib8CXnsw+xp8ADynUcU6BLIihs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGloWlufz6zlYDw0/Z+LUeMOnZlOgjrJnmi/FsJiew52fPpCi+Q
-	VeHkxugbtht4PKtQuEJAmyFUDoYwKFntYSPLB14YWJjr2VRDco61TRBg7bWc2OHgVP5s149XLhz
-	wcgVR72mepKfnSTgNN2kvQTs4YoxghqEgj6q1r7Vt5zcczsMjPcqznZf9GjyFghpJmw==
-X-Gm-Gg: AZFdTZeF1xjvPbhh+3q6G3kQjViduPqjYn/bAPtXPPSZKwssTs0D+gvUbfGyp8LhbgY
-	UWHp3B+vHVb8dgxTp0eyaNaYBHNqryWeU2PfKr1vnjYLCMBMcuYII3cJgr9FkmsXIEsEayUOFas
-	QIqQHwa/fKymFAyVzc+L00Hma1Xil/1Rrnx7iSdcxI5U8DT6kSrcM21vzWh2hSSN4z2SeH0bh83
-	sIE1ctv5jyqDAvRog1msMtWi+fTjm3uwi299s3JYwxzIS5QhxuokujDfxQjeBxebYS851xI6T4P
-	CpWrOcz5/zcotKeTgeGDzn5Lk+q7uDEWkce4BQ4ad2yODoK3Qb9FAMJ7rnyMH2dbdMZPwGPAVk9
-	2Z+KNTxjvQPQ2lDbtC2ZQBhE1hxibp60+zV0OqWufxgAjPRDQPd0zNOUiaNqv0zFlVWtuxNmFgw
-	1xpytR3zoEaPYL9gHCWTQ90Z4JDsspqAJsCdsyU6LiAKPzmXWxZS/5kYRwsLshls5Q4Kp53cOAm
-	q5pEZmMeTlwVH5VUFkeWjlz8asSJgpWjBaxk0YrarpvVZ9dwDiQ2Uo=
-X-Received: by 2002:a05:6000:607:b0:4de:fe2:1cc2 with SMTP id ffacd0b85a97d-4e04b4a2861mr11199935f8f.54.1796911050194;
-        Thu, 10 Dec 2026 05:57:30 -0800 (PST)
-X-Received: by 2002:a05:6000:607:b0:4de:fe2:1cc2 with SMTP id ffacd0b85a97d-4e04b4a2861mr11199907f8f.54.1796911049786;
-        Thu, 10 Dec 2026 05:57:29 -0800 (PST)
-Received: from [192.168.1.10] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm12917322f8f.48.2026.12.10.05.57.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 05:57:29 -0800 (PST)
-Message-ID: <8bba5fc6-3f69-4a31-9cf5-b08ec9bdd35c@redhat.com>
-Date: Thu, 10 Dec 2026 14:57:28 +0100
+        bh=aQ3SQl6okTL4xhAE0SVXY7ZFwu58Se9hqJTOZhkr0/M=;
+        b=HvS7YCJX5PPPhky3rpz+SASZYTpeoIVr9cXsj6TLEA1R0IFkccC+iQtNl5flIkEvib
+         smzcwcL7k3JT/YMZCK59RXgY3XaX/gimHqaQML4wIzvYiP86HrcEpkFXnYXBfXF2E5Ft
+         waMpbb6rwbCcm2Nhq25EsusLxWPqUdV1k4Rve/3HDPctlQ8oo4T1Z+rOG60UzT4bbqEg
+         +vfSEssloC0l2OqZ5DAjKPIZTQT/FgWVNrefFrjnKti6xDQAXa4LC86Ak9HBr6lVs0Gn
+         L9YQIGBUykfFsgc8X93tf8v6+63s3IpqPgxPK8I5Swv+SJ7fZnBKysidKeena1l1OwBb
+         RT+w==
+X-Forwarded-Encrypted: i=1; AL+hErH4XnplceGrCvVrG/IGTIGbNXRK59gVDFq12csu6WXunluCja6FN2/qKJv+1v9bRsa3BeJxgY2NZd1e0Is=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/pD7P8iby7+hmLZu4ck3XytOe8frHDnjVP+IiZHLy1yXJ4FbH
+	AjxIawl/V8m6nBgmLHvNebtFnUfPCe3j4z/iHG4mexlQqYaioVhD29dE
+X-Gm-Gg: AZFdTZdynXNdYV+ehSW4b4c/nJdKyam/C+Vrya147GIfRdFHFXMUI4WnSoZ9oEMVJAi
+	BRWEBu+/OK3eM5hpd4bVjNLWkjx5AI+LDDmQQpcYPHWuBCUDmeC7NQhVgsRYmgzDYkw0FggmDwO
+	EIq2rKExI8lAFw77YSaAKyoDjSwgvwwwRJnw6SG1CvhVKTSzxgR8lDVmmlBd986+wIdjfWAp0X9
+	XTAyfbisHTAXXJIkj6GCslJSh8kKpuWOweSN+YTM/6WZFCQ373MlVjx/gd45r0gT2Gx4JxPOMxx
+	qwm05ETkeSbc4aKdUf94IZ+aruH4XGDpCtsebyaPMp/AvjZqvjlzT2laISsGWlX9/zxLOX14YJ0
+	JlYX3BdEFhXXs6mabcVSQs1YWupz3S5rDR1Fy8SLQIJNoxDQTrNtLAjSTUheRwnRd+nSoPumryQ
+	EzhUg02UiAhwc82BaVQCY2IV6Diqf3kX/doBJr0KKNgl7wMelL8SLvDwnSGlgzeoK/iThvKxGHS
+	vey6PuGU5LyvaE7Zx3kaYHvZLtDnHIe0/BlaZCKkICl1GTfE2zjeKf9pzjAb3MR7cBRZcgWqfMV
+	MW/J5uKbTM2UHuUV6PrcJ/Cht43h57R72Auu64HBcc15BxFpHgTdtvcZEg==
+X-Received: by 2002:a05:600c:c48f:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bc0ec7006fmr117027995e9.0.1796911102366;
+        Thu, 10 Dec 2026 05:58:22 -0800 (PST)
+Received: from SMW032656.wbi.nxp.com ([128.77.115.158])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc22d52ecbsm26185425e9.3.2026.12.10.05.58.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:58:22 -0800 (PST)
+From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	elena.popa@nxp.com,
+	cosmin.stoica@nxp.com
+Cc: patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v2 0/2] ASoC: wm8962: make GPIO-based HP detection work
+Date: Thu, 10 Dec 2026 15:56:25 +0200
+Message-ID: <20261210135627.1031-1-laurentiumihalcea111@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,30 +103,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/3] riscv: dts: spacemit: Add K3 eFuse and temperature
- trim cells
-To: Jiayu Du <duge1256@gmail.com>, srini@kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- dlan@kernel.org, troy.mitchell@linux.spacemit.com, me@ziyao.cc,
- aurelien@aurel32.net, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261129144250.3212056-1-duge1256@gmail.com>
- <20261129144250.3212056-4-duge1256@gmail.com>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261129144250.3212056-4-duge1256@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 29/11/26 15:42, Jiayu Du wrote:
-> Add the K3 eFuse controller and NVMEM cells for the temperature
-> calibration data in bank 0 and bank 7.
-Tested-by: Iker Pedrosa <ipedrosa@redhat.com> # SpacemiT K3 Pico-ITX
-Reviewed-by: Iker Pedrosa <ipedrosa@redhat.com>
+From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+
+Hello everyone,
+
+This series contains a little bit of a mix of patches (2 features and 1
+bug fix) that are needed to (partially) make the headphone detection
+using the GPIO2 and GPIO5 pins work on NXP's MR-NAVQ95 board.
+
+A little bit about the setup:
+
+I'm using a MR-NAVQ95 board. This uses the codec's GPIO5 pin to detect
+if the headphones are plugged into the jack and the GPIO2 pin to signal
+if a codec interrupt has occurred.
+
+Also, the WM8962 codec has an external XTAL tied to the XTI/MCLK pins and
+is configured to use the FLL as the MCLK source.
+
+For this to work, I've confiured GPIO5 as a GPIO input and GPIO2 to
+operate in IRQ mode (i.e. IRQ function) using the "gpio-cfg" DT property.
+
+About the patches:
+
+1) ASoC: wm8962: implement GPIO .get callback
+
+- needed because the soc-jack core needs to be able to read the value of
+the headphone detection pin (i.e. GPIO5).
+
+2) ASoC: wm8962: add GPIO interrupt controller support
+
+- needed because the soc-jack core needs to be notified whenever an IRQ
+was raised by the codec (which would happen if GPIO5 changes its state).
+
+3) ASoC: wm8962: fix interrupt mis-firing during runtime_resume()
+
+- fixes an annoying issue that would cause some unwanted transitions on
+the codec's IRQ line. This would sometimes make the downstream IRQ
+controller think an interrupt was raised by the codec.
+
+Apart from this, there's still an issue with the FLL lock interrupt, which
+I haven't managed to get working right yet. What I've tried is enabling
+SYSCLK after configuring and enabling the FLL but this doesn't seem to do
+the trick all the time since there's still some cases in which the IRQ
+doesn't fire. The datasheet doesn't seem to specify the conditions under
+which said interrupt should fire?
+
+---
+
+v1 -> v2:
+
+* removed patch 3 for now. Said patch was supposed to fix an issue with the
+downstream PCAL (i.e. because of the ~50% DBVDD codec IRQ line transitions,
+the PCAL IRQ would remain forever asserted), which, lately I haven't been
+able to reproduce using the NEXT tree. Still need to fix the FLL lock IRQ
+issue so will do more testing in the meantime and see if we still need it.
+
+* link to v1: https://lore.kernel.org/linux-sound/20261127170039.663-1-laurentiumihalcea111@gmail.com/
+
+---
+
+Laurentiu Mihalcea (2):
+  ASoC: wm8962: implement GPIO .get/.direction_input callbacks
+  ASoC: wm8962: add GPIO interrupt controller support
+
+ sound/soc/codecs/Kconfig  |   7 ++
+ sound/soc/codecs/wm8962.c | 233 +++++++++++++++++++++++++++++++++++---
+ 2 files changed, 224 insertions(+), 16 deletions(-)
 
 -- 
-Best regards,
-Iker Pedrosa
+2.53.0
+
