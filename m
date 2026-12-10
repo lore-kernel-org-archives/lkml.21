@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931799;
-	b=lcFSp5CtV2aGyml42LdaT1A1mFeQyhx0ZVaY4JBGHZ8TXbgAcTLWzOG6I14QkwuSK9QD
-	 1RF47WltklWB4CAqAbVYV/vfVQ3ZCjDb7GaFkVd5uEpWQETRrhScqzEaamgPGIdpZXRjk
-	 +NwAdg6PoNK99yCk0rvj8683CophnRaAF+5MmJVmMPu/D4lIdJjSfJ2415zB8OKeI0Gz9
-	 xI72fLoagvR0hipXj3E0uVgtX8ZX+fFSrCbO7HdaV+rFXOIN8kCCKqlatuOlvumKjtW9Y
-	 uepSGLwk4CiTBJFnx5vxPdAAJD3r/CFOAG/5eEpzwyeoI5vidBfLNYpyrr+Ahu+BKPQ==
+	t=1796931804;
+	b=i6rMYZwSl085B2ZywhUkmrODzRXCJk6kaTfa+lzj/UQkFvJmlOazZRcPLhNHQAVzy4yL
+	 /dZTFxfyu0lGEMHVn/HzKy/paC76kMxfxcojUjSJ88ILwSz4XyQuDr9vDZXlQphB0uW8x
+	 AtB86vViT8rFtuSsAOeC8AMvY/ex5TjO5DleM458oNlpg7xm3K07RbQ5hxCdsuV//vqjs
+	 1fsd4xZBKnyFg2zjschT/zvD5zYZHNplngvO8EnAFPZF76bKOg7xA1Aq3Vfh7YVnl+21f
+	 YU18GCi1FAPuyhskCh8sxZH8KvIAjv0cSTN0Imp/w5nowL4QVRQeeQLyBNpFxZFo3Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931804;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gUfxnxgBqBmFtRQa5P7RgVBWdyYwqXGY89LQoegpunQ=;
-	b=dBEA3R3U4KoqPNyoEeFN/HwJ+ll+7PZdLlUynEj7dOArWM+vfZrACkMtTpF+k9KBY12l
-	 9AuM0oZnTcaLSUtRO9PiEkmPGZV6GgBKz0o3vfQkcU9Ov0KEdcBmCdN7rcKOHAcynchkk
-	 dj+BzEXprHa68JXR7j40WTpaTtDQjEXHiw/W8yas0IvAbd9UKiAR1HyfjeoApPX331Dqu
-	 wnMOJtQSCl7bGHLy2wg929EYFzj6akClU73jhnHLXN6V9omZbyrtH4dHhQA6MYoNuM7jg
-	 TpGk4AmE0NaVdrIU2XfN3tmSTLrOc/MZXEgzHHI/McdqtTOjTzaCgtlk0qCVHRudjaQ==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=pIEiA+JeZf7aAhmgRPeujPyL8+W9/d4jJD0Gcqd9of0=;
+	b=bWfHlh4vRHhcB86KzfkeJShdarigTVgN/JzsoweO6BM5w2AaGnGRLCg+/k8yP1MrxPfu
+	 Bm5pY/SoZj6ClZkmkjGSPOzBRS2wOx+8I6XxkosWT73EbTDnUbXagcvlMxJtq3eCk4+hz
+	 TfRCfCA+CaUr05cVdpzO4GIZHdjU7TiY+ifxdJVUds0DPIW1L89Jur5cp1oP/W2iql4zT
+	 l/m2Kk5Uns1GlwkhCBUIiUakzjfdooqVQd1feOofMtllEUiRmZA46uDQSJSVdef8XU+TW
+	 cLqOKLkRLUBQgM0Z4SBrRnBhDXnHUJ5g7oV1zPuxlaQzFpkCLyyk0pM9pbo8qQH8iqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZ021SX1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+RPT3RN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E87606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609A8606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZ021SX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F1F1F0092B;
-	Thu, 10 Dec 2026 19:43:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+RPT3RN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3E661F00A07;
+	Thu, 10 Dec 2026 19:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796931798;
-	bh=gUfxnxgBqBmFtRQa5P7RgVBWdyYwqXGY89LQoegpunQ=;
-	h=Date:From:To:Cc:Subject;
-	b=GZ021SX1IbKAtDK27dt1KDSou23Sjbp3pJO4QomtscygEknHC97Cy8wLgJTb8rVah
-	 z+l+GOKx9Q4M8Z5exiqZubFVphNd22NRC2E8bHCt+sOXA6lLfzUG2EM8esT8OScvb9
-	 jRqpcJ+RgMAjKkTs+jzdP7YvHSi0WVU9OaAaqgPM0XNex5hjk/6A4EYzMpf8e2Toub
-	 oVwqvhXdRlq77AEZf17BcitQ5aAf+8TrUsTNROZRuyO4NAmZLNAtZ8w5ersU29X2di
-	 CfRRZt9hq3tvGqH9ajnQi9i0GZrGPTJjDX+yczaDqfl+1VFCQGSbcg6BN7cI150gjk
-	 Ot5WBVtczhmuA==
+	s=k20260515; t=1796931804;
+	bh=pIEiA+JeZf7aAhmgRPeujPyL8+W9/d4jJD0Gcqd9of0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=P+RPT3RNoyOvXesH+O1U4O0V85ICqm55prl5WeD/Sn+TfaywXlnCJx4MF5rtSoF4F
+	 eowOV52VAKKZXw7UsyQnAdTLR4coS8qc7b78Af9Fu3jZXwC9iShDRY1C3VhdVNxacW
+	 EXzUQ+aivA90rfr92hvAb5pxnXsY1Y1b6/qbO4mkmHoJZc7hx/+Q2yAm9QWleWZdgZ
+	 KGOsYhcUY+SriCNpicO4fZQi5KJ6h7SgZG4c8tiuZyBB5Dl+759V9gQIUziYjuaFBm
+	 CfxIsFRiXnQYNPf0xzgWGKJLj2Md05cJNOFGWJfifPu32oeXHOLdHXelg0qpgqLXhw
+	 dfloxgiGGsl2w==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 3B84F780043;
-	Thu, 10 Dec 2026 14:43:18 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 5EBD1780043;
+	Thu, 10 Dec 2026 14:43:23 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 14:43:18 -0500
-X-ME-Sender: <xms:1QAbazFfTaUcOT2Z9McClWBhL1HU78q6I79sFClNQPmdUXV70EiSWA>
-    <xme:1QAba7JhMgAXWt5JMByYrx2Nq0N-X8SncvFyge0Wtzg32zOmBnG32R_zbgnYV4Cwa
-    mfpWfUg-br8Q5nF_EiyRTCVbzFL491WSDr-PmuwJQy4tBiZ70wC0lWa>
-X-ME-Proxy-Cause: dmFkZTEerqEgxPEurMsfEchMg6/4b23vc0d/lgoDRMpoGp+Ej7inX5CXuqca5/elpa3/vz
-    3qLsU9QLAnVCrNCJpKOiT3jrK3HGJlNGZSmIOcz5Xd1xYCz8acAA5TYXVEypOyA/7RoQSO
-    v82YJLekQUlyeRaXpOS6Ruwm58cLJpYY5y/OeimG1Nomda7yTLKvKaFNAfKWHNqOlBV72Z
-    BaJHcHypxtrnganOUTvw2SupnjgojwQ+PTmf80jwkjyRJ0arQMimTEsR8jLGuuP10403eI
-    m0J5iHcY3T3d44HHdGSanqsnoDRtikAL9VOlRgUwtdEg6gpCCA23tFWW8gtWdDJv5HVLi3
-    QIfTnDD0hQFKisV3r8WGnMKB90+yFpN1OrC7gCSuMokUM9ZwXv0Uk/SnX5ppbHHkOgjyQE
-    TTlBNJ+Y9lXQMjaFnnECpHy+6YhsYg6IYYNvZB9p8nI9BHl0i09MsdJzgBukkGGXNFRCo5
-    FJvEx7C4ek+zOiaeRtpyxAB/rKh2I5diLH/dMkkufh3h9HXFgzphcDUFfboCWRgkTHZ3Li
-    SCO2edvNkYJZalwJGQ5+Av1u785m3NujKRhaA27zNj/t+1n2W/TwnQ7xP2QhZXiq8vwNXS
-    GR3578FyQelYfeEbTU+6duiWr268COJC40aooDC5iP1Xnmn2/JaDkwaYM2Hg
-X-ME-Proxy: <xmx:1gAbazUuOOPhgwu-BMGt7L01L068rtoNr2QrZXNlyuZjH-mOkhEHzA>
-    <xmx:1gAba8AA7dhzMnU8MT127D-5EYE10r2UDBmbVblqX_KZtdmq23fjrg>
-    <xmx:1gAbawHOnEWMvgMtiLuiYfPK4zkP2TN6OePX2xiIEkI1aH-UqLoeWA>
-    <xmx:1gAba16DkMOvNVja9NxFQK03Y1hiqBg3F3OvH93oE5R17WzFYV3Xug>
-    <xmx:1gAba-mb3CweQCb675qiEjTtsOpPpNM3h-4KjTlc3evBpI-OdHLWPis5>
+  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 14:43:23 -0500
+X-ME-Sender: <xms:2wAba7_39hZAJPtTk-t6vHNAEzv5ztZXU_fL3-hfco2LbKO7DfJG4g>
+    <xme:2wAbayjqX4tdtUwvIWc1jwloD0dQzITkYCPhpUJKv_JeHU-_xPNQlyZ2jVpCCKIGW
+    XPSv8TRYvvr0p5CC4qKd-oxbeftxAw__qyTvkdztE0IT8yWjCDaja4R>
+X-ME-Proxy-Cause: dmFkZTGetjftcX4dPB7QtgvqCD6GhJ581dDerFL1/Ln3yY2yiWxEkT0nQ0PdWQNdZuex3r
+    4pcX0stWVcLYOuaMamGCNDNvIdTBkwS6Ja+etpfRzDbo5ZLMklHjoPcIG988X+T+8xZd9H
+    gMhODrn3cxfgSTlRCzlq1/hwqRbcVB1EvbSdnV3VThyPbHKOHXPERKIvzax7gBDqbQiIfr
+    hQBKVHN9Gxd2AeOiL6C2VLjAtKA2KddRpNq7zfmusliA09ECh9oxJIhAde8GhSlvqL8dvd
+    cvF3qd5YntD+74Fr6Q8IYqdnw13XMeR4pMiqg5Y0nr5wjMuAYM+u+qs3mdX3FCLx2KzTLn
+    nbYWZrV/WSoDwmyj5z6FUWlT6EOMvQ4V/m2sid4L5WpJePH6AMwzT3bT83Zk8kSnl0+DXR
+    DpSouusB41Z+SuRGG0bpTx9Hu6zWMU33OSAlTy3vdgu2Fm+aFWrroGarcNX2y2KR4yOqhI
+    gM6suIhxYfJquziJTYgCh3kmnWii1ZFQ/sYtO+ZMwDlx5zlL/HfaSHFQoXV1+LHrfEz5lC
+    hLJLhbM72XsmXxdBTzh7mvgmeds3QLepv2OE69+8apDAwBxwMKXMuouTEM5M4Rjdsr80iq
+    2K7h9lqxTQ2QvQAkgHMpD7F5jwO8QoaqPiZhfm8EGtcU2X3zrMHQjs/8WvRA
+X-ME-Proxy: <xmx:2wAba-PXHa7w2msUyqRw5kzk6231gxKqX0HZr3wqkm6Sv0WYr9tAow>
+    <xmx:2wAba9aTkONBv6eXMlASwJaN0jwkaoJ8jHDM-s6OJX3DMBi3wdIIUw>
+    <xmx:2wAba18ysG_eVCqHYRXnkfsJJbxkSV-43XGSGOGDVhlUhRliNALVnA>
+    <xmx:2wAba2SzpiQWE2U1kOVIeIKiKAU3ApDTDdCgQNcSw9BWNoDMsDML_g>
+    <xmx:2wAba3dy_OvNQTbg1vNPEyjHsTy3t-VSyzvO70V0PuW7VQzqhDr8tiW0>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id CE032F60088; Thu, 10 Dec 2026 14:43:17 -0500 (EST)
+	id 142DFF60088; Thu, 10 Dec 2026 14:43:23 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -78,60 +78,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AjZGq0g2lqTs
-Date: Thu, 10 Dec 2026 14:42:57 -0500
+Date: Thu, 10 Dec 2026 14:43:02 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: "Keith Busch" <kbusch@kernel.org>, "Sagi Grimberg" <sagi@grimberg.me>,
  "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>,
  linux-nvme@lists.infradead.org
 Cc: "David Hildenbrand" <david@kernel.org>, "Josef Bacik" <josef@bacik.io>,
  "Hannes Reinecke" <hare@kernel.org>, linux-kernel@vger.kernel.org
-Message-Id: <20261210192717.31744-1-mason@kernel.org>
-Subject: [PATCH 0/3] nvme-tcp: fix data corruption after a failed send
+Message-Id: <20261210192717.31744-2-mason@kernel.org>
+In-Reply-To: <20261210192717.31744-1-mason@kernel.org>
+References: <20261210192717.31744-1-mason@kernel.org>
+Subject: [PATCH 1/3] nvme-tcp: copy data if splicing it fails
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hi everyone,
+nvme-tcp corrupts data on disk when writing a page that has reached the
+folio refcount limit.
 
-These are AI generated fixes for data corruption in nvme-tcp.  If a send
-fails in the middle of a PDU, we move on to the next request, and the
-controller takes it for the rest of that PDU.
+TCP refuses to splice such a page, so nvme-tcp sends the PDU header but
+not the data:
 
-Patch 1 is for a regression in v7.4-rc6.  Since commit 7cdb6670b716
-("net: skbuff: limit folio refcount when splicing pages into skbs"), an
-unprivileged user can make the send fail.  Patch 1 alone is enough to
-stop that.  It looks like iscsi_tcp and drbd get the same -EFAULT, but
-they drop the connection, so I left them alone.
+    nvme_tcp_try_send()
+      nvme_tcp_try_send_cmd_pdu()   /* sends the header */
+      nvme_tcp_try_send_data()
+        tcp_sendmsg()
+          skb_splice_from_iter()    /* -EFAULT */
+      nvme_tcp_fail_request()
 
-Patches 2 and 3 fix older bugs.  A send can also fail on a live
-connection for other reasons, like kTLS running out of memory.
+The controller then treats the next PDU as the data.
 
-Patch 3 looks a lot like Josef's "nvme-tcp: start error recovery when a
-send fails" [1], but it doesn't replace it.  It leaves closed
-connections alone, and blktests md/001 passes.
+The fix used here is to let TCP copy the data if it can't splice it.
 
-Two existing hangs aren't fixed here:
+Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ drivers/nvme/host/tcp.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-- nvmet can hang if a connection ends between a write's data and its
-  digest [2].  Patch 3 adds a way to get there, because we now drop the
-  connection when the digest can't be sent.
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 8a5040b3cb7ac..0d5b75b992bce 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -1235,6 +1235,7 @@ static int nvme_tcp_try_send_data(struct nvme_tcp_request *req)
+ 	struct nvme_tcp_queue *queue = req->queue;
+ 	int req_data_len = req->data_len;
+ 	u32 h2cdata_left = req->h2cdata_left;
++	bool copy = false;
+ 
+ 	while (true) {
+ 		struct bio_vec bvec;
+@@ -1253,12 +1254,17 @@ static int nvme_tcp_try_send_data(struct nvme_tcp_request *req)
+ 		else
+ 			msg.msg_flags |= MSG_MORE;
+ 
+-		if (!sendpages_ok(page, len, offset))
++		if (copy || !sendpages_ok(page, len, offset))
+ 			msg.msg_flags &= ~MSG_SPLICE_PAGES;
+ 
+ 		bvec_set_page(&bvec, page, len, offset);
+ 		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
+ 		ret = sock_sendmsg(queue->sock, &msg);
++		if (unlikely(ret == -EFAULT && !copy)) {
++			/* TCP can't take a page reference, so copy the data */
++			copy = true;
++			continue;
++		}
+ 		if (ret <= 0)
+ 			return ret;
+ 
 
-- It looks like a reconnect can hang in blk_mq_update_nr_hw_queues() if
-  a queue stops working while a rescan removes several namespaces.  A
-  truncated PDU can still trigger that.
-
-The bots tested these with reproducers, injected send failures, and the
-blktests nvme group over tcp.
-
-[1] https://lore.kernel.org/all/20261029155252.2332266-9-kbusch@meta.com/
-[2] https://lore.kernel.org/all/20260912053921.49151-1-kumar.shivam43666@gmail.com/
-
-Chris Mason (3):
-  nvme-tcp: copy data if splicing it fails
-  nvme-tcp: don't splice the header of a PDU with data
-  nvme-tcp: stop sending after a truncated PDU
-
- drivers/nvme/host/tcp.c | 47 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 43 insertions(+), 4 deletions(-)
-
-
-base-commit: 15e8f9651c2027eaee7a0db01a8a219876f47287
