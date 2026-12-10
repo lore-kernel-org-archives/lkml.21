@@ -1,112 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929908;
-	b=43butGI8uEj0MoItKuQQifCS3a0z8PHnxCcCRB4bsWuAfm/QvXySCllTHEKlRiHYA8fz
-	 GAUYxK7BgvkWWSagFcvaTvb6wjDKvAAdD53Tu3AqHn1CoYHjUdpBNTXWrPmJq//VIHFty
-	 ua51gE3AacmicyWz+VcIKCJmtgX371oiOtHiNOLhoE6gwBFSg3tdWjp3TDCEexVqncIh2
-	 bRR0VuDCod4xm0zH5UBcLAHtKakyXb54b0ljGp6F5GpTgFlkhc/8ZKfjXngiffHcmB9Lk
-	 QNz2QWI193zBGuMOEahJ6YlhHJRhu5iNVRP5bIbA8VOAyhd+FJvH+gJaVmTyp/BXLrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929908;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
-	b=PCcw7kOxn8MVvxg/UxFbPtCpLFog8MOP79Ahabxy73KcDvTIKnx2P3jhF+5vtX7xcW8l
-	 ZKFGD+S+a3Zi6XQ/S5t2qJUTxF0PK6NopKRnP1bslYhm4VcS2ai5QHPIHAngW3eDqHyfz
-	 p7q9SAw3eIwwiN7pXv4ZZczCDSrIoR2Av1ZNrgklFuQ5Vz24Bc4atan2PQzDTcl1qJwe+
-	 43zI1r4ijjjBAYr1x3hpW92te1cK7PF6141QqwbOl+p/guY//GJRM1lptpPn1aIojStXQ
-	 xQDd4n+czm+hNMkbRsxBDuuEdrHLTtOO+8WcpnDN8qGJdT6Z0MI1W4pGCLpiWyDS72A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6lQMdZy;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796929951;
+	b=nmbHuJZP5D0+51rvE4oBovHzBw30AD8F9o3DnX0TwAuipSB1dHG5KILZ1SK6vg95nTex
+	 CVkh0aJgLjTAOe+Dx+jtzr+XzdzKeywEBeAGFDmd1e6Sl0IeNTN9mdJpW1Yr1eoAj+17S
+	 m4+ZiVbmoK7fBZ4+ACWsGJ5HX2weR4M3KWZaJ8SDToaG7ZBvIUzAy1vo+spTcSLKCZT7I
+	 w6VWXIu9y7rmGppTWfGTdThXsA0DrOiqc4FSz+J9NdUXamTWBLwNL/LU9eSyKmfcSvMKB
+	 cDKdc0Ew+oN/PtUGxGygT1YBc5G8q+lYI93368awDmUbHAPBCnl/GCJI2vQPUUvSD2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929951;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OY4eJ8T6rWNGMfLd/xFTXnuu5tIF3R76rpRFZHB1zmo=;
+	b=eCJKB4YAWU7VnOzlfhHgx4ktZkCXIpBefLBjzybjA5je3YFkVlxaadatyvPGSbKx2Szw
+	 WtdShSWBGAJEHzdG+OYsj9/uBGKaSYUXJZhFDcC9Ib4lmpWMppUIVFtQIsi+izRRcafnK
+	 kcsRYBWSPEcaEpCPWOkP43PFyUVLHjWTikhMZx4NoAuHfEf1N/+PJlQRlcqFathcgfXrL
+	 Bpa9/Dam2k6Qz0eUzGcPje5MJPU3ZIpKHHjmN2OKe4y68NAPXp2xNJ8xY3iw6tJOQDc1k
+	 wtEoDKjpY1RrdFEl9v0hySBsb0LW5zvHy0584I9P4WbKm5ZHnUbVvvYETiFiVHXcR4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SyK8lSPy;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=p4oH1HTA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AFF606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5AFF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6035606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6035606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6lQMdZy
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f048bc09d7so7745ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:11:47 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SyK8lSPy;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=p4oH1HTA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796929949;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OY4eJ8T6rWNGMfLd/xFTXnuu5tIF3R76rpRFZHB1zmo=;
+	b=SyK8lSPyRzY5Bn/IwRYvM0vJya8WnuBnMWFGhTvPDi10UqC4bZyHzxKTIQUU6Dvhzmhoya
+	XdRaF3fwXb5zblsTuwn3FXcWQTT0/Kp92598SCGF1Cpenj3/Vb5ZwHfUPcm1Ch4dmAQKK2
+	J3Wl/thCCLUM+Nj4FOEInHWkDHXDFT8=
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-361-EqzGcnFQPPWid54EepnIgw-1; Thu, 10 Dec 2026 19:12:27 +0000
+X-MC-Unique: EqzGcnFQPPWid54EepnIgw-1
+X-Mimecast-MFC-AGG-ID: EqzGcnFQPPWid54EepnIgw_1796929947
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55db3f05536so1283821cf.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:12:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796929947; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a8aqLLxc0etgzHXRbjvbMt76pVU/dkYIvmt/nML7o+CZUhfN/26yRfSIok7Eess2kJ
+         I4rmSpn55T1sTTqMD9YXlwWyJ36QQ89+Fz2YS7Qg5NZE+dCTl1YfCJZv1iMUZ0njvYMN
+         Pi8UjHSEXy/AnsuJqt7z392Wm0QC7W/EgLPprzeeVTwpH+eFjZlFi4tyLKbuu6f2F/Vl
+         9emgB7mmE8HsPJT0fGppbrA4IG31GY+arabwTNNPWG+O82iqPhejShw0KcIvqVhW5qDV
+         Kg2SE2B6I8itr2F0g/2s5rbNdzj4KQz22oGX5lIaT3h+zaK+qNM02YGffSkKjEjXofqA
+         A0Hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OY4eJ8T6rWNGMfLd/xFTXnuu5tIF3R76rpRFZHB1zmo=;
+        fh=HQ7DwbuF1um0ktvzIUeu451TyPLrmmxXvV3QE/2I1eo=;
+        b=F7rSRZ+qTO+pVAwD/vKBvoQDleHTSzJxfdUybvF3KsCZM2+V+GKn7/HgjoEErump5/
+         J9s/KnOFi0GFdMX3b3ng7DLw6auFXpw/ZXxqof/UeSwWajVxJr7aK2SGyRTRq60Zdr+V
+         VAijCTR6S+5lrBdOgV79DbdSN5z2n9tl99I7yBJE1/tdff2nrMKnBzMXqR5xC9V+/vsX
+         /7NeWEwT81I/NBljLqE6Fh+gTVpxVTBBiufbjuOyVlvF24kiBfdtohtiC7RTSqrscrDl
+         cTAXrHOPszNPPTWAly92BAmY3GM8CRLs9OAhTuWpmheYjX9frgyNA3vjhi88inJNlMKe
+         +mYg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796929907; x=1797534707; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=redhat.com; s=google; t=1796929947; x=1797534747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
-        b=X6lQMdZyhQioNqJ4UZ8JkZ2koVvjlLkSmhXSRB4xWjeTuDtmD5EmoRQQZDNN3YwXnX
-         8XgDAj9t/u1U+ioQkvZawb/8xZolw2NVKh7oaIHeXjCrnkTkVjIokOmh4/46e9Wje9uo
-         cLLPFQrVqphAEUpbK6o5YZoOGrTnVnh/LNLe9DJDskK2ELtqybnnUNqRvgJoKEKPOrS3
-         Nh4rRu7y4mjtzAToY5DoKSDXwnq+bAq57zYD5atT4lkjmr4rgxMVIDPzvwRJym0tvVC8
-         dClWEVXGQgQUnPzee8IOeceXgGTN4ywNRBifEBbRe8van+tFZygw97u2k5PuXvWhCT4A
-         O9aw==
+        bh=OY4eJ8T6rWNGMfLd/xFTXnuu5tIF3R76rpRFZHB1zmo=;
+        b=p4oH1HTAAYpQjJ/aaF8DonRm/BoD1RhwQ6BsVWoaEwS1xAFT43xX8lFBnDa7Pc6QPt
+         efZWugAsxlEKsZpifN/dk+7WdWFyAbbgYnmoFpSxk/7HmSX+PeHMgAT2iCZ0KjDqK2TP
+         k7XHmj/NFkkLRNXLd5WieqOa5x16Dgj0AfemFcyPKX4dQs5td8zzlwaCeYzwlPwAFwIu
+         9bRa5iN9fZNiV+R5EqMMedzejI9QU1Tpm7Ktc+GOC1+qAoHTs4hjTmt1yurJMjBedAzA
+         2+8XELJJGVh/oXzFaqRiscTdoNbi7aKF/unJZuIpFK7duALxONeRuykowf6q3o+lN5kU
+         9UcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796929907; x=1797534707;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796929947; x=1797534747;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
-        b=vcp1pNTydwu9HceeL3vQWR509j8lBdAAY+haZK/eY4IyIHyqvMdevinhKQZXdWtnYs
-         /l5N7KCpodra3C4VhhEVptD4qtQ8AXLAE9bslyoHnFHf4X82UnkR+lhG9MUhZNRRKlog
-         dPY9LNjXqRxOi2ooinzs/p8dpfUMMRocAFxq0RVxyFqeTCnopFTEKRmn8hLHXpIytOQq
-         qRBBv01fzbDhOpnGCbwph7HcuCJD9QpsMLBott77vnqlO5FWcNwQsyUZhdhGWl//BvWe
-         q5NphiIMjyklraj1pkoZBOrZPh1cWM1ssolicdIM/XLhxEPNgUu80FpmifhN/e6WKcGO
-         X4Sw==
-X-Forwarded-Encrypted: i=1; AL+hErH9JsHs5lOqbIFhZ28wgoqS5Ki8My0uaEUTDDo1jtSRSEK1yfOXKOGuGOLMh6ByACyYEJRZeEyhziSe1bo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGocOGrHV18cI+78yTZ0QqL5DvIJraiYCDxeMYq+3ESEb8oCfyO
-	QNmxl65/zyYNQqteISfbZqH189O19Di3KIXWspqgyJydvVRJdtd0DeuOe8lTi/cP2w==
-X-Gm-Gg: AZFdTZcaCsr++TDso7pdKQ2ev99449RM1Boz1PY6yB/q+b75yJW83qT3miB6/f+dSxp
-	cPnfoiuaGUiQNtNtMIXGbrpB3U5wS63d00TGa1eVhP8fJcrKpC47XuJwbhLjg9lh4CbvSM4TEoL
-	SjumF9BtdEgLVSr/zzCOdAT3aACY7LYgnhQFqKF5MFzR7YjsdD39NlrVNZ0LsM5TXcLFdmtq6ij
-	RUCBtiFZ8d5r9dCyKUXKxvs/e7kKwOp5LwPDq8GMp2c9Hz5H9Ag4QCLVwsKcxdhzNk75O9cncuW
-	Ia8dERLQbQcAHQwbLsFu6Cqv9537NkgGGiCHckal+l16O3dVMlUHCFRLhJGNY3tzwwjF0k/GR2X
-	2mw3rQA4/Ms4LO4eEApOl1i9xUJ4tClqZKuyOF7/cjIDc/jhZrX2hWBIBH7MPx+73+fXEVjmETq
-	7yrk6x+e4ku71cxzlsMRH32luSXt+Q9nlsKKiWfMpLKuBUasGUItD79TD/qOw6lFBh9fXF0OiOx
-	KjyyJdVovb7Nyrffdio6Sk6AHXBYsxDB6pQo5kUSlwsRu6iHkp8HfKmIohKkTNXNLCc3hwu7rVE
-	wndGQrWK0u7vjakwkHbkPuP70yBE9sEuNJh8AGx4zdeKy/91dQZvJw9On9AfZGW7EoVOrp8kJ5+
-	7apfZecebblPFXD6sAAkiqoacQMsIaygsZpXWSymuYv34HCRWcqbD5MVg+ETJSE1OhADLZzgq6o
-	o/P9sZ+kbUQ80/5eGfSUSJbsVcbUY08UuTjGdwoo7C55dVwZP9S1Zd3eOLVy6pozZwQvemcxZYZ
-	eEriH7BdIcK3hBCvw==
-X-Received: by 2002:a17:902:d552:b0:2f0:a102:c16e with SMTP id d9443c01a7336-2f47cf48bdfmr310405ad.18.1796929906492;
-        Thu, 10 Dec 2026 11:11:46 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b957d7f4sm243016a91.14.2026.12.10.11.11.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:11:45 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:11:40 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Nicholas Giunta <grahalt@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org
-Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
-Message-ID: <axr5bEyVO41Yl9Ne@google.com>
-References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+        bh=OY4eJ8T6rWNGMfLd/xFTXnuu5tIF3R76rpRFZHB1zmo=;
+        b=XWzNBP++mNoF6WOl3/DcIWIuIxU+/+l6S6VkU9pXUR0lleqxUyZGkXLmoeilceWRMT
+         +VPw3A3AgS9lym3Y1vYGdfa/39WEQLbe16aezeJM0qiLm0WHCzirO2+33QI2r4cO2M3B
+         2HuKFiJCOzUxbjifzHRtxjuoNSbVqJ9w4H7LOSGzphRbar9ebLLIFdhC9UHJFRoIhwPl
+         DNP5NyVRgcxY2swC+VeSEDWnJwQBEby7KMDoRNZf59ejKQxCGA1v7ZC5NSs3Jilu0NA6
+         0dImxdMTAuJlSRSVBW9d2VKVuQA8oMBam7lgxYwJNUbGkkHOIUFhd5Ce0Fis2ILYwnZA
+         G7Gg==
+X-Forwarded-Encrypted: i=1; AL+hErFuH/YXFV44WQkrdb0tmOibIUG9viRZFEhV2pZvZPBNijL8EePBduq4ZElSEFa5ZXZdv8uY7OGND5eXepI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HGpCzn+y5xM+Zl88jntK0fcDzQQfHrMwe5naqpM1z0dj8Z+kd
+	su6vUu0VG86DFGhd5nNCyus6LTcZe+iqaFIQsC9Flu2dwERrfB6oOqpOgdPT8Rx+Hno1j3/46Vw
+	JH/8af/vV9htitazDsGnqXYvTiRQyTDtQbsoF8GlclwtUE+WYnBTX0S+LW+dGPTmp1RidIuIH3E
+	Pj4Rp8+/FHRHFVaq3c2rW/XHP2P3ZZvUKqGNYsrO6a
+X-Gm-Gg: AZFdTZcaujPsYcRAGfCf2wVgqsHmQk4sNjK0BWg8QyS5NZr60OlZdCHaHoZ9ftp30QJ
+	zXWu8KmIwjccYo4iIkDcXIwSl5kmMWhrGgGhYemZyZ7+y050ffKHc/OVa5w/b2Twr6UKuptG0yO
+	3R0oHMTGJ2gzdoirPDu2quHsyx4D7Pxndcz7FW8/9vo/lWmJ9cm29e+91+HA==
+X-Received: by 2002:a05:622a:313:b0:55d:3721:872e with SMTP id d75a77b69052e-55e9921b2b9mr10221411cf.69.1796929946639;
+        Thu, 10 Dec 2026 11:12:26 -0800 (PST)
+X-Received: by 2002:a05:622a:313:b0:55d:3721:872e with SMTP id
+ d75a77b69052e-55e9921b2b9mr10220891cf.69.1796929946057; Thu, 10 Dec 2026
+ 11:12:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,113 +124,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+References: <20261130073409.232816-1-snishika@redhat.com> <CA+dkvxQ7t52q5iyRd=uLrQrP+7paGY=6GQq48O2gOJGKUXHWyg@mail.gmail.com>
+ <20261210044858.2960240-1-snishika@redhat.com>
+In-Reply-To: <20261210044858.2960240-1-snishika@redhat.com>
+From: Paul Ely <paely@redhat.com>
+Date: Thu, 10 Dec 2026 14:12:14 -0500
+X-Gm-Features: Aa3M54pm5Kcd3qVGImKeG1VJrDiRndsx-OYZK3d9LeWLE90h5Id5AbzXh511dt8
+Message-ID: <CA+dkvxT7rfK8noQixax_4fuYu4Z6sOSpQqXfQ64WdqiDAwJfWQ@mail.gmail.com>
+Subject: Re: [PATCH] scsi: lpfc: Put Fabric Controller ndlp initial kref only
+ in UNUSED state
+To: Seiji Nishikawa <snishika@redhat.com>
+Cc: paul.ely@broadcom.com, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mkp@kernel.org, 
+	James.Bottomley@hansenpartnership.com, Nigel.Kirkland@broadcom.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
-> This series adds opt-in per-process idle thread timeout support to the
-> Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
-> BR_FINISHED return command, along with kselftest coverage in
-> binderfs_test.
-> 
-> Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
-> blocked waiting for work indefinitely even after bursts of IPC traffic
-> subside, preventing userspace from terminating idle threads and
-> reclaiming their resources. With Android's libbinder default of 15 max
-> threads, this can leave up to 15 extra threads per process parked in the
-> binder driver.
-> 
-> With this series, a process can opt into idle thread spin-down by
-> configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
-> to disabled, Delta::ZERO). Only registered looper threads spawned via
-> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-> BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
-> ready thread warm for incoming work, a thread whose timeout expires while
-> it is the sole entry in ready_threads defers its timeout until either a
-> peer joins ready_threads (waking it via notify_if_deferred_timeout() so
-> it exits with BR_FINISHED, unless timeout was disabled at runtime) or
-> incoming work arrives (waking it via push_work_inner() to deliver the
-> transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
-> and Process::remove_thread() decrements started_thread_count on
-> BINDER_THREAD_EXIT so threads can be respawned when demand returns.
-> 
-> Series overview:
->   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
->      Adds a freezable interruptible condvar wait with timeout so Rust
->      Binder threads can time out while still allowing process freeze.
->   2. rust_binder: add support for thread timeout
->      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
->      sole-ready-thread timeout deferral, started_thread_count accounting
->      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
->      include/uapi/linux/android/binder.h.
->   3. selftests/binderfs: extract shared namespace and mount helpers
->      Factors out duplicated userns, binderfs mount/unmount, and
->      binder-control device allocation helpers across existing tests.
->   4. selftests/binderfs: add idle timeout tests
->      Adds FIXTURE(binderfs_idle) tests covering default-disabled
->      behavior, ioctl validation and runtime reset, spin-down/respawn
->      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
->      (with automatic SKIP on kernels without idle timeout support).
+Hello Seiji,
 
-Please drop patches 3/4. selftests/binderfs is not the place to test
-this feature IMO. The amount of refactoring needed also proves this
-point. Can we please move these to internal libbinder tests?
+We have a fix for this bug planned for our 15.0.0.2 release. We are
+trying to push this out as soon as we can.
 
-> 
-> Base and routing:
-> This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
-> fix process leak on proc file creation failure"). Patch 1 touches
-> rust/kernel/sync/condvar.rs and Patches 3-4 touch
-> tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
-> acceptable to the Rust sync and kselftest maintainers, Acked-by tags
-> would allow the full series to go through char-misc-next together.
-> 
-> Testing:
-> - scripts/checkpatch.pl --strict (clean except for the expected
->   Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
->   and make LLVM=1 rusttest (6 passed; 0 failed).
-> - x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
->   (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
->   CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
->   - rust_kernel_time KUnit suite passed (2/2, covering
->     Delta::to_jiffies_timeout()).
->   - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
->     (binderfs_stress, binderfs_test_privileged,
->     binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
->     runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
->     1 expected privileged skip each) with zero lockdep or atomic-sleep
->     warnings.
-> - Cuttlefish Android GKI runs and Android binder integration test suites
->   (default-disabled regression coverage).
-> 
-> Tooling disclosure (Documentation/process/generated-content.rst):
-> An AI coding assistant (Gemini) was used to help review concurrency edge
-> cases (including sole-ready-thread timeout deferral), refactor and write
-> the binderfs_test.c selftests, and draft commit messages and this cover
-> letter. All code and descriptions were reviewed, built, and verified by
-> the submitter.
-> 
-> Signed-off-by: Nicholas Giunta <grahalt@google.com>
-> ---
-> Nicholas Giunta (4):
->       rust: sync: condvar: add wait_interruptible_freezable_timeout()
->       rust_binder: add support for thread timeout
->       selftests/binderfs: extract shared namespace and mount helpers
->       selftests/binderfs: add idle timeout tests
-> 
->  drivers/android/binder/defs.rs                     |   1 +
->  drivers/android/binder/process.rs                  | 110 ++-
->  drivers/android/binder/thread.rs                   | 117 ++-
->  include/uapi/linux/android/binder.h                |  14 +-
->  rust/kernel/sync/condvar.rs                        |  47 +-
->  .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
->  6 files changed, 881 insertions(+), 270 deletions(-)
-> ---
-> base-commit: 86266f137b5c18d477a2df8168149203852b037d
-> change-id: 20261028-rust-binder-thread-spindown-414875686392
-> 
-> Best regards,
-> -- 
-> Nicholas Giunta <grahalt@google.com>
-> 
+The real issue is that a node for the domain controller is not like a
+traditional node that goes through PLOGI/REG_RPI/PRLI. But it is the
+node that get EDC and RDF.  So the real issue is that the block you
+fixed doesn't belong there.  Our fix just removes it.
+This fix tests successfully at other customer sites.
+
+Please watch for 15.0.0.2.
+
+Thanks
+
+Paul
+
+
+On Wed, Dec 9, 2026 at 11:49=E2=80=AFPM Seiji Nishikawa <snishika@redhat.co=
+m> wrote:
+>
+> > How was this uncovered and how did you test the fix? This has been an
+> > area of focus for Broadcom and I need to test it.
+>
+> Hi Paul,
+>
+> The vmcore analysis revealed that lpfc_dev_loss_tmo_callbk() hit the
+> NULL pointer dereference for DID xfffffd. The log shows that the Fabric
+> Controller ndlp on the crashing port had NLP_DROPPED set and refcnt 2 at
+> rport unregister, while the one on the other port had refcnt 3. The
+> missing reference comes from the path in lpfc_cmpl_els_disc_cmd() that
+> puts the initial reference while the REG_LOGIN is not finished.
+>
+> This path was found while looking into the NULL pointer dereference
+> fixed by commit 8dbdaf88f4b9 ("scsi: lpfc: Update correct ndlp refcnt
+> when rejecting an unsolicited PLOGI"). The NULL pointer dereference in
+> lpfc_dev_loss_tmo_callbk() happened again on a kernel that already has
+> 8dbdaf88f4b9. The vmcore of that crash showed DID xfffffd, not DID
+> xfffc01 as in the crash fixed by 8dbdaf88f4b9. Starting from this, the
+> crash was found to be a use-after-free that comes from commit
+> 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric Controller
+> ndlps").
+>
+> I tested the fix by building it only. I do not have lpfc hardware to
+> reproduce the crash or to test the fix.
+>
+> Thanks,
+> Seiji
+>
