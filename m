@@ -1,51 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894543;
-	b=DrToTm0SascyXl0npWsHy2SNvVyJESoyXhrBQLd3TQpvAgbPFsb87dyvMWZrK536Iiw0
-	 +Iir9eIYopseHlQcTjqFpgH4qQGbzo12XD61TDayFTYz3zkVRE7f6Xiwl6shU5aP3rpZ4
-	 rWBpORKljYr78VVig4haMWc5eMUma9Gro475QdrfMYWpwr/a7oe/v7szafoWB2+xJ+moe
-	 zc5h8L9JewMMnm/mWTZp0sU6d7O543J6QpR5ZRu1uEoxEVgiDc2uxTcbFW7DZ4Zdvu2/H
-	 r6CwL5iMWOBCGUwYjwTzUk3ebfLR2iTPfjlX/yc796uxPf5zmO3/ISojhVpo9Qfkrww==
+	t=1796894553;
+	b=5PbHEC/aBaXfuYEHq7DwKxdVqjO2vwbDcmmoOuKwNNy4VRDDhu1ui+H/mBOTxTkV9++e
+	 lCcwJLA7CL7F7pP/ci1fCZ4beRCxr1+ZTZscZRCx6XS3HVi+l4I5qH1g/p9inbvJWDSC+
+	 zBHdJHsxNM9F3whTj0FOmG4bOuWqqHbBJUTd/vRua3pN06kcnLxBczMhaS5ats+tVIKsa
+	 ugPRxWVTE4bl3hlCh6etO1XdA/wberLmx4T7nLPyftYG6Y5EebKes0WVa1fq3Nsdy/25r
+	 6DjpvAZHiSP79Zw1jcq9hxljd0gddFP+3z1SMHVfqa4gmPzsYFHS3aX3fRrUgoLi3PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894543;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=mkEu/SO+FtVmL5MffEpEiF87+isG2ObSG8UufVg1o+8=;
-	b=U50mAmuD9AqgqFm8qWjS4wE5x54LSsIMU3rBJpch0CSUqyKANEz28YpJbX+RBJDN4u7o
-	 9CuCtObhwrlua1JiTC3AiGrWMafzhCRXg6aIjdyX0K4EjkuwW+SQtqpPqSrrn7S4LYOJu
-	 fO9r295tnXYCGG14Y6WQkZILa/QDO9A8Jm9uz1w6f+xXirnvAp3Aa5o9WgMaH/pb2NXFQ
-	 O0qJhS+BPui4t6dkfSp6S7vuXYOhkGjnz+OrpYDg6Bzrk7RG/HW4f82mX+T6zgKTVDTO0
-	 Tzr0xxzPOA8UYLdBkfhX0+QP4pvbAMspTchPH+OXrzHVvaPTCxQUTUinducNjLg9jMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894553;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+7dm0uJlPCjYpGGvsnFU8SdPUE5MaewLR5pEtDy+dro=;
+	b=HV5W/v9XuU9cZozT4ZqCSd/z4/+4VpYPwJhzf9tO4Z6QOInFmz8cN2mf6+WPEm1Krm/g
+	 rYLOpO6pE+85xoCriuzCNh7aSYfSGXjx03iUy7L5e2SVdC13axoEn+5wIxZdN0CD6wBRx
+	 eYNFYUf/iFKNJotR1gO53QUp9MePh+1IEkoHQpjDFN/GQ4KbpqorBekOWMxBGz1v9EN/3
+	 mlETPdfZ+qvDH5jTVYUlgsmCBimC827pNs16Xb14ob74b2efwmgj7Eim5aVFZIUYUFog7
+	 bU8GVK906IziSxOeipI5dOBixMm2ClIGIhPR4bk89Ndta6LmSV293LucnJzsqcOd9uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74FE6606A31D;
-	Thu, 10 Dec 2026 09:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74FE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.2.5.185])
-	by gateway (Coremail) with SMTP id _____8AxX9NLbxprDlcnAA--.43520S3;
-	Thu, 10 Dec 2026 17:22:19 +0800 (CST)
-Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJDxE+RKbxpr94E7AA--.51010S2;
-	Thu, 10 Dec 2026 17:22:19 +0800 (CST)
-From: Xianglai Li <lixianglai@loongson.cn>
-To: loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	lixianglai@loongson.cn
-Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>
-Subject: [PATCH] LoongArch: KVM: Delete the `kvm_is_ifetch_fault` function
-Date: Thu, 10 Dec 2026 17:02:05 +0800
-Message-ID: <20261210090206.3696467-1-lixianglai@loongson.cn>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KyBx39Io;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BE6F606A323;
+	Thu, 10 Dec 2026 09:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE6F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KyBx39Io
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1214816F8;
+	Thu, 10 Dec 2026 01:22:29 -0800 (PST)
+Received: from [10.57.18.105] (unknown [10.57.18.105])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E5D9D3F86F;
+	Thu, 10 Dec 2026 01:22:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796894551; bh=4L7XFu4h8UWNhpNTsnOGWIIStSEQTIPVSTD6NlFULJ4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=KyBx39IoUHGbyBJ41FxtZb3ifPf73LFuNURujM8GCPl2v3roTvC21pJHnPz96ZWMu
+	 quWLtLqf9lNpslKZtNXR1Qy3AC6j0PA3fZYxVNOdN48L+druwD6RWUvaVUMrpR6CL5
+	 C4Nj+BKupthomcp9/o5ku3Y56WTHSYxLBe7IcdQM=
+Message-ID: <73b992f0-dac4-4d43-a939-d9ffa4b1372b@arm.com>
+Date: Thu, 10 Dec 2026 09:23:03 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,72 +53,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] thermal/drivers/rcar_thermal: fail probe when no
+ sensors are probed
+To: Wang Haoran <haoranwangsec@gmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ Magnus Damm <magnus.damm@gmail.com>, linux-renesas-soc@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179663162752.24100.13035726939700918674@gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <179663162752.24100.13035726939700918674@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxE+RKbxpr94E7AA--.51010S2
-X-CM-SenderInfo: 5ol0xt5qjotxo6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
 
-The exit occurs during the second MMU, at which point badv is a GPA while
-pc is a GVA. In the host model, it is difficult to obtain whether page
-table mappings exist for the GVA and GPA, and thus we cannot determine
-whether the current problem is caused by instruction prefetch. Therefore,
-the original invalid flow needs to be removed.
+Hi Wang,
 
-Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
----
-Cc: Tianrui Zhao <zhaotianrui@loongson.cn> 
-Cc: Bibo Mao <maobibo@loongson.cn> 
-Cc: Huacai Chen <chenhuacai@kernel.org> 
-Cc: WANG Xuerui <kernel@xen0n.name> 
+On 12/7/26 08:20, Wang Haoran wrote:
+> rcar_thermal_probe() returns success even when no sensor was probed,
+> leaving common->head empty. suspend and resume then call
+> list_first_entry() on the empty list, which returns a wild pointer into
+> struct rcar_thermal_common rather than NULL and crashes on every
+> suspend/resume cycle for a malformed DT node with no MEM resource.
+> 
+> Fail probe with -ENODEV when common->head is empty, and count the
+> sensors with list_count_nodes() instead of the loop variable.
+> 
+> This was found by static analysis and is compile-tested only.
+> 
+> Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
+> Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+> ---
+> v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
+> v2: completely rework the fix per Niklas Söderlund's review: fail probe
+> with -ENODEV when no sensors are probed instead of guarding
+> suspend/resume.
+> v3: check common->head with list_empty() and count the sensors with
+> list_count_nodes() instead of the loop variable.
+> 
+>   drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> index af6d09a75bb6..d0695325703f 100644
+> --- a/drivers/thermal/renesas/rcar_thermal.c
+> +++ b/drivers/thermal/renesas/rcar_thermal.c
+> @@ -517,7 +517,13 @@ static int rcar_thermal_probe(struct platform_device *pdev)
 
- arch/loongarch/include/asm/kvm_host.h | 12 ------------
- arch/loongarch/kvm/exit.c             |  6 ------
- 2 files changed, 18 deletions(-)
+I would put this list_empty() check before this
+write function. There is no point to poke
+those registers in such case and should also be avoided
+when there are no sensors.
 
-diff --git a/arch/loongarch/include/asm/kvm_host.h b/arch/loongarch/include/asm/kvm_host.h
-index b0692f89b243..957f50a6f186 100644
---- a/arch/loongarch/include/asm/kvm_host.h
-+++ b/arch/loongarch/include/asm/kvm_host.h
-@@ -339,18 +339,6 @@ static inline void update_pc(struct kvm_vcpu_arch *arch)
- 	arch->pc += 4;
- }
- 
--/*
-- * kvm_is_ifetch_fault() - Find whether a TLBL exception is due to ifetch fault.
-- * @vcpu:	Virtual CPU.
-- *
-- * Returns:	Whether the TLBL exception was likely due to an instruction
-- *		fetch fault rather than a data load fault.
-- */
--static inline bool kvm_is_ifetch_fault(struct kvm_vcpu_arch *arch)
--{
--	return arch->pc == arch->badv;
--}
--
- /* Misc */
- static inline void kvm_arch_hardware_unsetup(void) {}
- static inline void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen) {}
-diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
-index 3b6daa946c76..d661593abefe 100644
---- a/arch/loongarch/kvm/exit.c
-+++ b/arch/loongarch/kvm/exit.c
-@@ -684,12 +684,6 @@ static int kvm_handle_rdwr_fault(struct kvm_vcpu *vcpu, bool write, int ecode)
- 		if (write) {
- 			er = kvm_emu_mmio_write(vcpu, inst);
- 		} else {
--			/* A code fetch fault doesn't count as an MMIO */
--			if (kvm_is_ifetch_fault(&vcpu->arch)) {
--				kvm_queue_exception(vcpu, EXCCODE_ADE, EXSUBCODE_ADEF);
--				return RESUME_GUEST;
--			}
--
- 			er = kvm_emu_mmio_read(vcpu, inst);
- 		}
- 	}
+For chip->irq_per_ch, enr_bits is set in the IRQ loop, so
+would enter that if condition.
+In the goto error_unregister calling rcar_thermal_remove()
+we won't clean that register bits, since the list is empty.
 
-base-commit: 2076c0591c1f232f3c1e6ce047f189bcf59610b4
--- 
-2.43.0
 
+>   	if (common->base && enr_bits)
+>   		rcar_thermal_common_write(common, ENR, enr_bits);
+> 
+> -	dev_info(dev, "%d sensor probed\n", i);
+> +	if (list_empty(&common->head)) {
+> +		dev_err(dev, "no thermal sensor probed\n");
+> +		ret = -ENODEV;
+> +		goto error_unregister;
+> +	}
+> +
+> +	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
+
+The rest is fine in this code. Just call it earlier.
+
+Regards,
+Lukasz
