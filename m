@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870668;
-	b=sfBD9UBTFdLqHguJfiJhtzTX0V5Q47+hh2usYpI4wgtp/a92zm56d3Ve+Gk4do/v3Uxo
-	 PV2DNeAxI5/2/s9+RU46oVnKroNxqP/J2WAfbIfvSFfGeeEVBfZ4YDKjzbZR5FO0z1+tf
-	 D4bHeI+GJPscKalzWyQ0SqNzkgU7NVNTSXbkddUENaEJqI4uAMsJ3eC5h9IHI9GzeVCZQ
-	 83Dvj/s7uaEVHkjpKjdZMNtBFTqZ/tbLHFJ9zR13/77zCvdit38eKJECLUzEk7a1qh6hm
-	 sxgiWQUtuXilNvFwB9tS/86hDgLGBqZrPioVZEx4InqtVy8M3dvZ/Xrx+jgWNP/PPVA==
+	t=1796870718;
+	b=AGK2/9xlBEAeMWdS3SQl6iqIs+Zscstot+RwCpOQEm9QfjvAh+L5LKE+1m+8IHxy3fw2
+	 XOwwvOyqM2EtLkYVxsivH8dPX66wOwKXnzEyk5S6wdagatsOdm3pqhTo39ktfLieGDaQB
+	 tRwWJbk96bPs4W21wpL33OJ6AAjTwsz/7cAZq6nHlJIe8vPzCQt24zVjOlFabDWl0TEKs
+	 gbo7lh6OVgjWbzhUMF8iv0F7GOEUpwHaBajHU/jTG/+fThUqHn01OfKDs9Rt+AcXKc25i
+	 tl87dUoUETM51cxHCbs1gpWxEcjJH3bIlTfns1fzVCK0wt5tuxBThzS71J4MaTyEgMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870668;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type;
-	bh=msl/SHUTKJpWYjvadLf/jYBc0KsumjMa6B9hV1n4gYI=;
-	b=5ip2o7LngD1G59gIMB8GWlRSycXMkbuzE7fRE6ysZw6P4ogiZPtVix0JCOLwNJr25PnH
-	 VH20OCP5tLuMRnBNViH0x+1dXkO5vfDghtvy4OJdNrV5ZoLDPhA4RBF94JoKTLUs/w+Uj
-	 QtyyqaH869h+ibRfQQeUvQqRs/yQrTlSJukDyvvhTLIY+d9t9Q9pSGlbF+JDxWcvis5Hx
-	 HTnM3bi6MMMi0LMSkFF6NCNgcCWtq+D3Anrg8wW+5BUK/HooTG1+aQv3kvAVBwYQpJ6Nb
-	 gy6H39QItciJWn/X0D02ZRd6nvxi0wwgHfRA/a6vbtFvIV0ugpTpY/eZ+9B13nwQ8sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870718;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
+	b=q0tkPXVhnqaY4lqF91JA2IawVvmRSsDcMNA0O6oMblXiPxisLXkXSZbf6tPSbpnly1tL
+	 5NwWxIxydMgJmBOnLZaVRoeYZPdeoMXmw9Q2xxE02uS1u3OgIjd8UGYcrr+sq3c/6dzIC
+	 bvw0kgToHBOV1SQy/xkfmLGn2DTiaL7LkeTH6EwTfeFpLmTpVDZ4nyRbS/MGZ4iBNpE0R
+	 bJOnY24SlJo93f52C1Wnz7bCCa4mwSJ2E8aBWjhNyiOJ0nw5FhchnHqhF4mNAJ81wQGOe
+	 ExS6O3+ZEMjQaSn4oPvqmRxqvAMA0wTOFYwZdOI9XAXj5ARTNzqFzMOoZdjCt0yZP6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jP0+SocX;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl;
+	arc=none smtp.remote-ip=91.218.175.186
+Received: from mta0.migadu.com (out-186.mta0.migadu.com [91.218.175.186])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197DC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 197DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBB6606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:45:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FBB6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jP0+SocX
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796870664; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=msl/SHUTKJpWYjvadLf/jYBc0KsumjMa6B9hV1n4gYI=;
-	b=jP0+SocXA2+0JQl4w/qqRv+j+mDs4cfBiVCzlwFkwOWAuvwrDmlOKuUj9a0GKrZMye/FgXHpTDpNCbZq1p+PHm85aGlbnANaincCdT9uC1Mu3rQQoCTB2cxiTI/4miTpo1IfUhkKDvbh5Tp6D0b54VZBz7Oe239iWcKoC37aerQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R261e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGv9fai_1796870661;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGv9fai_1796870661 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 10:44:22 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,  Dave Hansen
- <dave.hansen@linux.intel.com>,  Andrew Morton <akpm@linux-foundation.org>,
-  Michal Hocko <mhocko@kernel.org>,  Shakeel Butt <shakeel.butt@linux.dev>,
-  Qi Zheng <qi.zheng@linux.dev>,  David Hildenbrand <david@kernel.org>,
-  Gregory Price <gourry@gourry.net>,  Zi Yan <ziy@nvidia.com>,  Rakie Kim
- <rakie.kim@sk.com>,  Kairui Song <kasong@tencent.com>,  Barry Song
- <baohua@kernel.org>,  Axel Rasmussen <axelrasmussen@google.com>,  Yuanchu
- Xie <yuanchu@google.com>,  Wei Xu <weixugc@google.com>,  Baoquan He
- <baoquan.he@linux.dev>,  Baolin Wang <baolin.wang@linux.alibaba.com>,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
-In-Reply-To: <20261208121446.2571154-1-joshua.hahnjy@gmail.com> (Joshua Hahn's
-	message of "Tue, 8 Dec 2026 04:14:45 -0800")
-References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
-Date: Thu, 10 Dec 2026 10:44:20 +0800
-Message-ID: <874icl97nf.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796870716; v=1; x=1797475516;
+ b=nzly20Xl55p5zjD2Fx1i2nYJ7tbTkUaY2Sk8l33WNTm6LS/+zIwWxzLOYPn8rab3eQvDuhXw
+ csRkESBlndioa6g0yM6G04aXMHoPFDLdSD3AOELlPw1C/j+RBRL3Zz1HJ/HuXF5D5cpoR3H/R5V
+ AzNR71G/i+YKBdnGZzVrTqWU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f69b036b15901f32;
+	Thu, 10 Dec 2026 02:45:15 +0000
+X-Mizu-Trace-ID: f69b036b15901f32
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,119 +57,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 3/4] selftests: cgroup: check the initial memory.current
+ read in tcp_client()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
+Date: Thu, 10 Dec 2026 10:44:55 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Tejun Heo <tj@kernel.org>,
+ =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Shuah Khan <shuah@kernel.org>,
+ Mike Rapoport <rppt@linux.vnet.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Haifeng Xu <haifeng.xu@shopee.com>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Hongfu Li <lihongfu@kylinos.cn>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <A280CF54-1B80-4947-AC56-43A1A63B9BC0@linux.dev>
+References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
+ <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
+To: Hongfu Li <hongfu.li@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-> When a memcg hits a memory limit, reclaim demotes folios from toptier
-> nodes and only swaps out the ones it fails to demote. This is so that
-> limit reclaim participates in the cross-node LRU aging process.
->
-> But demoted folios still stay charged, so it does not bring the memcg
-> closer to the limit. It still counts towards reclaim progress though:
-> - try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
->   the pages are not swapped out.
-> - try_charge_memcg(): Demoted pages count towards progress, so retries
->   are not used up.
->
-> When toptier nodes have room, this is the undercommit case that commit
-> 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
-> describes at the end. A memcg at its limit keeps demoting its own memory
-> to the lower tier with no bound, as long as demotion target nodes have
-> capacity to take the demotions. This leads to memcg-limit bound
-> workloads on otherwise empty machines to run mostly out of the lower
-> tier. If NUMA balancing tiering mode is on, the demotions constantly
-> churn against promotion that then brings those pages back to DRAM.
->
-> This has been observed in Meta production workloads, where we see
-> pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
-> continuously being hammered while DRAM still has 60% of its memory free.
->
-> In can_demote(), for non-proactive cgroup reclaim, don't demote from a
-> node whose free pages are above WMARK_PROMO plus a watermark step, as
-> long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
-> tiering mode. The extra step keeps a node that kswapd has just balanced
-> from immediately counting as having room.
->
-> The tradeoff is that while the toptier node has room, cold pages that
-> the memcg already has on the lower tier (e.g. from proactive reclaim
-> or earlier pressure on the node) can stay resident while warmer toptier
-> pages get swapped out first.
->
-> This still leaves 3 participants in the cross-node aging process:
-> proactive reclaim, kswapd / global direct reclaim, and memcgs that
-> cannot swap out.
->
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-> ---
-> v2 --> v3:
-> ==========
-> - Made sure not to let the watermark underflow. I opted to leave a
->   comment there since it wasn't really obvious to me that this could
->   happen.
-> - Wordsmithing
->
->  mm/vmscan.c | 34 ++++++++++++++++++++++++++++++++++
->  1 file changed, 34 insertions(+)
->
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 3db55735b8628..ddaca0d4806f0 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -235,6 +235,37 @@ static void flush_reclaim_state(struct scan_control *sc)
->  	}
->  }
->  
-> +/*
-> + * Demoted folios stay charged, so demotion for a memcg at its memory limit does
-> + * not reduce the memcg's usage. Prefer swap over demotions when the node has
-> + * more free pages than the promotion watermark, plus one extra step. The extra
-> + * step keeps a node that kswapd just balanced from counting as having room.
-> + * Proactive reclaim and memcgs that cannot swap still demote.
-> + */
-> +static bool prefer_swap_to_demotion(pg_data_t *pgdat, struct scan_control *sc,
-> +				    struct mem_cgroup *memcg)
 
-The function name feels a little too general to me.  Could we make it
-more specific -- for example, demote_for_cgroup() or something similar?
+> On Dec 10, 2026, at 09:25, Hongfu Li <hongfu.li@linux.dev> wrote:
+>=20
+> From: Hongfu Li <lihongfu@kylinos.cn>
+>=20
+> tcp_client() stores the result of cg_read_long(cgroup,
+> "memory.current") in the local variable allocated without checking
+> it. cg_read_long() returns -1 on a failed read, and that value is
+> then used as the baseline in "current - allocated", which becomes
+> current + 1 and shifts the socket accounting comparison by one byte.
+>=20
+> Bail out with KSFT_FAIL if the baseline could not be read.
+>=20
+> Fixes: 3360cd30a4c5 ("selftests: cgroup: fix unexpected failure on =
+test_memcg_sock")
+> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 
-> +{
-> +	struct zone *zone;
-> +	int z;
-> +
-> +	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
-> +		return false;
-> +	if (mem_cgroup_get_nr_swap_pages(memcg) <= 0)
-> +		return false;
-> +
-> +	for_each_managed_zone_pgdat(zone, pgdat, z, ZONE_MOVABLE) {
-> +		unsigned long promo = promo_wmark_pages(zone);
-> +		unsigned long high = high_wmark_pages(zone);
-> +		/* A concurrent watermark update can leave promo < high */
-> +		unsigned long mark = promo + (promo > high ? promo - high : 0);
-> +
-> +		if (zone_watermark_ok(zone, 0, mark, ZONE_MOVABLE, 0))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  static bool can_demote(int nid, struct scan_control *sc,
->  		       struct mem_cgroup *memcg)
->  {
-> @@ -250,6 +281,9 @@ static bool can_demote(int nid, struct scan_control *sc,
->  	if (nodes_empty(allowed_mask))
->  		return false;
->  
-> +	if (prefer_swap_to_demotion(pgdat, sc, memcg))
-> +		return false;
-> +
->  	/* Filter out nodes that are not in cgroup's mems_allowed. */
->  	mem_cgroup_node_filter_allowed(memcg, &allowed_mask);
->  	return !nodes_empty(allowed_mask);
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
----
-Best Regards,
-Huang, Ying
+Thanks.=
