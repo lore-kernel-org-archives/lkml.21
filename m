@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796912870;
-	b=rArjqBgiDIMJVOKNxDwHimrC/YjxPG34tCgQiyTMFkiShreG0cc4yPfd9eLdYBn1BneT
-	 jBapb5ADDHr0sHBTdviuO75I/bBCOlfNesjBbeb6oCRfiD4BzlMxUwKDUizGoUiP/xJRp
-	 A3Be+n6bDM/Zrd+KXE+PWlQN8EzTBvblQVlZ1+JBNrQqPrtqkXan9KGplFv9NUrbOMvVQ
-	 q73/oBxyMpkWBwCjRjjEqrnB68hLMMHMSeb3Tvv5IMD9vX9zr3InnTs010FSIVX5I/zBF
-	 J7MghQK23c/cB/4MQxS6VrB3tuYeSmMfLfo2+S2ESt8sYZznwThOfjP8V4lvQfZJx+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912870;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=nl186xigEz6tTP+pOMTmj75VRvO89Yu/4UBv6+QBmF4=;
-	b=clTojL9z+5bjchdaG2juRAHW/zNfkZEQkQeHxphmbzn273IPigQvc4V8e2ESFvU8cTYK
-	 sq+fj9QOFz6pJpaKCfNHDHxmyNb/Fc439TUXCKnGQ1idJ9b9XlJ+hEzxZTs8k/gEc6EEV
-	 PPoQDl3YREM+RaAHVXT2fLbgDKEXLDjbAhu0OWFdKfhiWOs1FYCFAf+42orE6twxT/PrS
-	 4sU7Y/oZeUUFNakvin4aWuqFLypi7eZ38mNd2cszRiT8vohTE7c60YGZr87SIZiwSujM7
-	 9Qb97ubUWtV9UyYXdogJWWjnOG0lBCt8jaEDPw4MCm4wfd5gmdIF+XHttMMc6eA8jBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZ+VBd2p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796912880;
+	b=ZR4IlywDeqwDZ0+Vd8V1EbXm7B9K6+l1Njr52bzdl4FGMVrxVYLR2Ym/6I7Y/NnAv7nf
+	 r7kfgQOKGPDBBJW0IbBRFAiTirOvw+1ebzoxs+sV1Ua0cUKhON01fYhavZuwI55AQ5U+y
+	 ZxPuCDKTm7d5aFW7g++rz7ds/7uCUXSk8pmwnwscolGH5hdMVX4bKsfeSp3B32tGCVeUY
+	 t+ZDzm7PZ3verIeX1sxKkoSlSaFfuIRXkaYC+AquelpG2FvEfyNtOxP+X/aDDmnV4wruN
+	 wZK8SQVAmgzOkEudJS+/aJQiZjyPHVs7JDov69LuenUIZObTZhUfsIgalUrsFlk/7Zw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912880;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=z3cA3JWSWSuMYAGL+M5nZbPJOqSM3KHXOMRNZuqnWpM=;
+	b=L56Owv9AGy+xkv4sPLEIEEZ4Sborww2SxjvryxkO1R8Ph36eVHJlC0YTH9fvMlgknaA9
+	 zaBbJseyXovLZ2FSfvcaOXIW6ctTYQwtknLWCbQEAuvM0hHguUg/A+ZwPYGa2hs7VMQ0j
+	 6MGjK8/kivA3oOCH0ZHp4/s2WlGs3p9aHYVrVcx3aU69oaM4WeWB+ZlMtQ/J6IO0NE9+U
+	 U5YQX7eMNKrJxYyM79n8SlGpBIeLpSkVXwKJZCh5qKxlf99PTg6/ihtyMhA6Nyl0xf4bW
+	 a/SLR60BXYzVXd3RsUafWlenvASHgs+uRei/1pE5DnjW/D2/iZ36XuQ6rU/2VmVWlDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQaUzzeJ;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1D3606A327;
-	Thu, 10 Dec 2026 14:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4F0606A31D;
+	Thu, 10 Dec 2026 14:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B4F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZ+VBd2p
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796912869;
-	b=jxT1QGv4uvcIkbT7CdZCzkFV0o1FUFMAOYeJKVe0DuUG2SzpsLszPf1Yi2KVl3uVIZ5l
-	 +mBHzYEYTBTcGQwur4JbjRY2DIpT296nqPP8XPH4f3v+Pr+c+gs8u8NdhQTxMaEpGt/Zl
-	 eEyxWOlKlEzmo9JHQuDqDdIgJx8yW/1z1xHFPAfC06rdeMhw6sYM/hY6+oxRgqhVNLzJS
-	 Y8VgAiAEdkpbNFa1r2KiqjgoywXreGmkneaeHH1juAM+rXrRVaKVAar3mCv/Jr1ijn/v6
-	 TDAezbF1+YmQ6r09TdnfjNNZXlaLHC7aIW0L+QS/KEqwQAE8wW2LgXxl6YIOtwll8xQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796912869;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=nl186xigEz6tTP+pOMTmj75VRvO89Yu/4UBv6+QBmF4=;
-	b=Zp/nXeiDMdnr6jX5Bn92G11kXyfYIOSMzUoJoYEpU6JY7Ku9NUo6Ba2skIjXvMQYt9Ni
-	 IS0DTadRL3eeRzSuuPHkBY7icB/mpTyw8ckNTJurDoe+CXkerLue5wK/2Rnw4YycKNIs4
-	 9Oyi8uQzfj6tqDHuYtswAlTgKwNWTOCKSV3WnJIIIK3acqyV3WsnJ9xGVMH0V7GAnSuip
-	 ZAyLrhctAr6ULrzvI1PPwaYEhS6EA+ybbDBTTbKswkoEvgRdBE0kVAjuFksc58j7e3tz0
-	 zY8YRFbVlqPE4Ho+puGE/Rcqt//zi4jbaZa7phEPanJB3wKmf7RWPYXnAL76WGfkSwg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 529B11F00A06;
-	Thu, 10 Dec 2026 14:27:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912869;
-	bh=nl186xigEz6tTP+pOMTmj75VRvO89Yu/4UBv6+QBmF4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mZ+VBd2pMfp1nuTDXodWrhLhkvmo/tOp2jNQQi1j7ChUMgbutvoT1KD95LVFIhMPj
-	 4/BFKZ2X/ZuKJBOnBwrNuALGBq/bClsnsbxMcP/yoQ+8bZN82q8BD8SUT9uwDx55Tw
-	 c/pOGrCKLENLbo3VBngv9+IBG3p5oJJLBU9MDcFVrqoHoVfH3ge9C0XvjO0kaugnKm
-	 uyy08Wp0wRuCeLws77xmOuKHJucI4EuYp+V2yQXE6KNSQnJ4LWdrVModdM95Wz5ni2
-	 qsrkJY+kEmeaqeWrW77bneszSzZosX2CJHp0b6kqLbOSEXI+WqIkmrapbXR5Cs+isy
-	 LoQ/vGIp/Mnfg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D212D520ED;
-	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:27:49 +0000
-Subject: [PATCH 3/4] clocksource/drivers/sh_tmu: Disable runtime PM on
- probe failure
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQaUzzeJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796912880; x=1828448880;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=z3cA3JWSWSuMYAGL+M5nZbPJOqSM3KHXOMRNZuqnWpM=;
+  b=SQaUzzeJMKMGkOIXi1i4WO87rV0hMdKf5tP+43e/NEpsg24TvmfUzTap
+   cyznXrO9dCsBm171MOXUsnZl1gpmif8vnYl55r7O97YhOj/101sxLIbDC
+   YcoPbr2uwKNqezVLmQE4Fn7PGuM2jD5fY6FRgQvmUP3gF6YzTUfU5ClRN
+   DcaDTQYq709P6t7MFg1kQsT0J4XAeMBXaksJpX4wjfB/uZB5bBdDCda7v
+   MhHsrQ99yGpZa/rxy8a/WSE9Vd5sb13hAY2t2VospE13NBp8Q3jM+9jE4
+   R4KZzbLYEE0/IIdOzoDdPbGD+LFZ6TZSVzAlpwaJF/43x2cNnJV0dHdB4
+   A==;
+X-CSE-ConnectionGUID: Oibc3OJtQGej7TdSE4d6sw==
+X-CSE-MsgGUID: Ym89wQg1QF6nGzzHEXN/rA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6021671"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="6021671"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:27:46 -0800
+X-CSE-ConnectionGUID: noGvHtt2QYC5SMD9gsG89g==
+X-CSE-MsgGUID: IejK893TQi6QKofg5tTYPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15553496"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:27:42 -0800
+Date: Thu, 10 Dec 2026 16:27:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Petr Mladek <pmladek@suse.com>,
+	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+Message-ID: <axq23AxeeYscXREW@ashevche-desk.local>
+References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,91 +84,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-sh-timers-v1-3-b3725a0b28cd@gmail.com>
-References: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
-In-Reply-To: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
-To: daniel.lezcano@kernel.org, tglx@kernel.org
-Cc: niklas.soderlund+renesas@ragnatech.se, linux-kernel@vger.kernel.org, 
- damm@opensource.se, linux-renesas-soc@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912867; l=1886;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=tntXFSgI84dS2BF6AppJnqbdz5KLkRpBRnc4bQUhC/Y=;
- b=J0zJ1Db3maz7E9rNhgUBlijXyGcTAnic73HgWpDuzmKDbkna+syMP/L43FS64d5hOMcxTxj0x
- 5zyW0Pqe67CADCvuOzL8ugVFUHQXguTmhB3ACASxIWJ77ircnQtFvjd
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+On Wed, Dec 09, 2026 at 04:26:48PM -0500, Chris Down wrote:
+> Since commit c83a20662dd0 ("proc: Add nbcon support for
+> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
+> console, but the table in proc.rst was never updated. Let's do so.
 
-sh_tmu_probe() enables runtime PM for non-early devices at the start:
+...
 
-	pm_runtime_set_active(&pdev->dev);
-	pm_runtime_enable(&pdev->dev);
+>    > cat /proc/consoles
+> -  tty0                 -WU (ECp)       4:7
+> -  ttyS0                -W- (Ep)        4:64
+> +  ttyS0                -W- (EC N  a)    4:64
+> +  tty0                 -WU (E   p  )    4:1
 
-If the kzalloc() or sh_tmu_setup() fails, probe returns without calling
-pm_runtime_disable(). When probe runs again, for example after
--EPROBE_DEFER from clk_get(), pm_runtime_set_active() fails with -EAGAIN
-because runtime PM is still enabled, and pm_runtime_enable() warns about
-an unbalanced enable.
-
-Disable runtime PM on these error paths. Early platform devices never
-enabled it, so skip them like the enable path does.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 61a53bfaa116 ("sh: TMU: Basic runtime PM support")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
- drivers/clocksource/sh_tmu.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/clocksource/sh_tmu.c b/drivers/clocksource/sh_tmu.c
-index 8b3cfa6727bd..763d42b6ffe7 100644
---- a/drivers/clocksource/sh_tmu.c
-+++ b/drivers/clocksource/sh_tmu.c
-@@ -593,14 +593,16 @@ static int sh_tmu_probe(struct platform_device *pdev)
- 	}
- 
- 	tmu = kzalloc_obj(*tmu);
--	if (tmu == NULL)
--		return -ENOMEM;
-+	if (!tmu) {
-+		ret = -ENOMEM;
-+		goto err_pm_disable;
-+	}
- 
- 	ret = sh_tmu_setup(tmu, pdev);
- 	if (ret) {
- 		kfree(tmu);
- 		pm_runtime_idle(&pdev->dev);
--		return ret;
-+		goto err_pm_disable;
- 	}
- 
- 	if (is_sh_early_platform_device(pdev))
-@@ -611,6 +613,11 @@ static int sh_tmu_probe(struct platform_device *pdev)
- 		pm_runtime_irq_safe(&pdev->dev);
- 
- 	return 0;
-+
-+err_pm_disable:
-+	if (!is_sh_early_platform_device(pdev))
-+		pm_runtime_disable(&pdev->dev);
-+	return ret;
- }
- 
- static const struct platform_device_id sh_tmu_id_table[] = {
+Does this excerpt hold the syntax (exact tab and/or spaces, et cetera)?
 
 -- 
-2.34.1
+With Best Regards,
+Andy Shevchenko
 
 
