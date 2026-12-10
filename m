@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919968;
-	b=C7hvVvs0beF+8p2+2JSbk7v7kw2p1sPVBeOUUgqEyncxQKkyiV67t/1+tieIhjeUk1Rc
-	 nEbJdvBIeQTAGV5DeYcNEeB96QsYADP7jrAQ02inLh7JrsPo3AnZh5NEuhS38YfsmLxDT
-	 WC1vtLAeqNhGvZVBc1SL9aUyz4WZn3BAK0+QiqQTSgviPgDEq/PhryTqM8lZqiifeIjo1
-	 dnA96rhmgelw7FxzxE92ciH7gBprLHUjFoBibpUGPBjM5rTjRS5HnCa9yLGI3vLr6lScq
-	 Ic9yD0GyZ3P5iZbS23kqpVe/5BCgHvVgdd2a0vte6gkdYMmqkSA+cgV7j/hpjxULVtg==
+	t=1796919964;
+	b=Yr3lRzKicOEDdb4Su8IPCrJOPsSNYX/hcwc+aUYj2/NJwwzoW1TbryrczCcLiDm+cZeh
+	 6P68XE4LWDNdDA4zOwfZiYiDvokpp6qlDaQHepoorgW6fwcx/bmGMreVISEOa/SHHsPl1
+	 YF1otMOCe6iEMjmJjeiJ2sIS/KB1SU5SjmATq9AL1A5SzTIh+TFztBId+uH0eQm4i1rfF
+	 jMtYG49Ls47USsgwfDzPIIC3AQjDCyxku1LGwdjosG07jXmoBrn710wFbJef8e6tOg4r8
+	 2J10BkbTUgA7XUQAU94BtXyZn9mYLZQ2W+sknlQZW5UFr54QSqxOCUhXZmcAQOhJH3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919964;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=XqjkmMfgNZGBMzqUNuESUkbxBno+SUpnXC2EkRATNvQ=;
-	b=H1HvmytBLPObO/XlDjhANCyKp/JbHLFNTWdLDGhF7e5y3rhgtTA8IgrnVyo5cxY/7x+B
-	 wUJ4PH0OediExGBjXdBo+exwpCQsNIDg4MFWjHyVUDAmcTn0ErSr+osWLuqDRFzM25180
-	 fLPOHch5URkE/zLMsvtn4TRzsqkVXL8PkpCHDeEpH5Ot+y2sg0BoAIA7GAPkwNCX16msk
-	 FaNHRc1lw52x6Bz8vgHGfk4jDlnADFjKFINVcjgJ793w5I5yR5fcD+WEBsbwxypy7D4x6
-	 U8Mx1azeB7SL/fKxP0G+6vo8mvsANQXH9NCrL0YGMDOXyhHNiiHO0pt9spp9cXXGZHA==
+	bh=C6QwT2YMWEj/+FPOZ3iHSM4LhBWzaDMTU9J7FGp1hoo=;
+	b=Ku2AJK3pmLz8vpnQut/K9tladQs0bCl5+VKmD3XXc7d36MiiuxYDiPFz+K/WNAHckAiU
+	 oGG94e6fB3MMxPuzfXfiCmORTRCtdIGEFyZH75VP+uWuZKXH9tf6vOs9Uuli4mNmuUKKD
+	 2StnsJum++BkmdSeS3cOI0h253hS4SbXF8J/woBn3dn9aXtx/JRy/YfMLGSnSUHFwQb2Z
+	 D99NIbqijStqdGdQYYI3e/bKMQvDZk7X44JoXRsfcKn+Mk3ZoKXJs9bC2c0GBtuK2ZkMS
+	 h2/ZHh7jgZJKSq0R5AfmbWfmoe0vEY1LOIuIsVvzei2+v9gx+07dXt55pOz4CroTGmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fKxteERe;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=O8f5Bgo7;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D162460A2603
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D162460A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE38606A6B4
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:26:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE38606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fKxteERe
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1395938f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=O8f5Bgo7
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so16365425e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:26:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919966; x=1797524766; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796919962; x=1797524762; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XqjkmMfgNZGBMzqUNuESUkbxBno+SUpnXC2EkRATNvQ=;
-        b=fKxteEReZObarA5hvHJEdYdULmYVlx9YCVNCAYUqX1eCgrkHj/MUG8UGusohzgFxV2
-         j74c8ntL3QUBd5FhlSflgLVZ7pyQipUmX6OioBW1vmmuo0+904QChdwLHNPxzy9C2uYG
-         Hrs4ngOvDQiI57nXfH2FHKeTmPRkxlNZyfeMPjLOOzDARbAiwp1u4oc8EdqHNnoiOcoM
-         CUpeD+TJNESBI7ynshiTjZ0TIargIUvfyYQ/MSzKRyEZfI4FwtJGeK9spTpDTfTP5TYC
-         EdBFuaaxMzQL6I7kCYYrPiZ3UevkQ5rMd3hUzHe8X6KuTI3rOu59o2R7AemeqkyeFPDX
-         +gUw==
+        bh=C6QwT2YMWEj/+FPOZ3iHSM4LhBWzaDMTU9J7FGp1hoo=;
+        b=O8f5Bgo71aX/vAfSKXpdQD1BVHjFE8xHZFS+FFwnOYdm7giuI+VFcsgNl7Sp8ZNS53
+         +RET7BMIx1+5fvQdCUcUnWm+kWclJjA7PGFlUcApvFBv3+rvF9sGS5uPi2/oOB0NHoV0
+         LWocIXviIzaOeg2JyTqXoxtePE/TFtqOh0HGNfOCVVoiwm4ObT0+Ae2PnuNjM0o9XQ0o
+         Onr6HwFnKWVfyFM9o+ucfHOUWN/IEF/uK/V0+VB7Nm7ES7KHZ5TNISvMtBQ6RIs1bbUY
+         uKgMp/uZtAjo9T9INz1AW4jjbz+MjnGEYEeeWi+mWyYiuiD2b8AjIhPcPikr8hKiKCBw
+         yasQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919966; x=1797524766;
+        d=1e100.net; s=20260707; t=1796919962; x=1797524762;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XqjkmMfgNZGBMzqUNuESUkbxBno+SUpnXC2EkRATNvQ=;
-        b=OeSP4I+4YH7Al18c6cjr5NhUZBkBTptSV/oEcz2GHfi7UlLq9MQNEaJwykYeaQANoQ
-         eCtQ69qEo+otkW+FchO7jyzr7aBovgSSxqQBZ/tmtBwvSXEVFnmXML7w2rMoyWpYZgi/
-         kEhijZqaIucJ3LP43GPjvS0M0jsFxwMuLt2jxaroRCFXpeStU+qJCg5jwu8oeHYZFfxe
-         i83C7xzDF1uKY/QunuP5xmqQ3WksQ6xQuChU3J/u0QrCazc0HaKyNvDQQdnyjdJmqPkX
-         mGyCbBOpAQtvhc3btg4tzeLK+nzQYtJ1l8k6gaEf0+sVgpb0K2ed2zH+r4920anaUaXl
-         8/lg==
-X-Forwarded-Encrypted: i=1; AL+hErFJY3peMDKhtqIY/qaV57E6MeGCaTI/c1x5p6jblIKapMZSGoSweaPYRo5i1Bj0wPMsjmKtIoWIZLrNIUE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtnwD6fT/W8MjN1J2D0fYCYCMXWL7jaUfUqM0fLXvTDJsrRsLu
-	k8q/jopxE07ZKg2fMZnL0tMSGoL+CADCh52qpx2r+EpvnDHoyHydF0qfmc/t2XhG4G0=
-X-Gm-Gg: AZFdTZdF4SwdqismiDDop0TbpLKLQMtjwnoQHPhHs0sfxdxb377wiogPiqz/z32xMbh
-	Fb9YDXGAA3k+bSfJp6y+oaGam+k6jznhI1KJ+GEiSUHUvEcsfiCOnPwPtje2jzpETx+6vXbyB3+
-	IbEubs4TrHPv2fm/UrS3L9KjlzfJrV6irnp9I2N0n3GFwGN1+Ka48kwo80kb7wJMOkeHEZv02k7
-	5ObXmjgufQGH2VDKHDaP6bafaFHXw4i3gY4HPF65g1lYp7vOX56+a8GrYr/pQkwItYsoesfPbHH
-	FGYpsVFwXcZ1GC5GDggcsWlFIW9FxMr7FBcei9C7tiBz1sUkTUbPFJdIE3TSG3ilWA3fXqJWum8
-	HABnAw4h71sIAdUsRafARwIUEHx4rQ8fQobAVL814w5wacHQLWQxU35ME3CfcE7upkzRUQrrAFU
-	F4MA6zT7gMjh1SxzREveCGNhDU3PwRjkgaxrITKrUaI7cVEW1o+s9kXQws2wRwbCSLlOkvwyntT
-	rTlYHMJoS51Wq/U0r1JwinVz85D7wbSkwRoJzs3VoZ9b/DDPYWiU6bzsbAXfLrHJlQGvOao3pQQ
-	V5CWOLJIqVHIp+y53coaqRmcg1Xa66B7
-X-Received: by 2002:a05:6000:24c4:b0:4df:487:a850 with SMTP id ffacd0b85a97d-4e046db9a25mr12772759f8f.16.1796919966039;
-        Thu, 10 Dec 2026 08:26:06 -0800 (PST)
+        bh=C6QwT2YMWEj/+FPOZ3iHSM4LhBWzaDMTU9J7FGp1hoo=;
+        b=2mWWz+Ihh1ovwOd3AeoIST3T2BghLEHgrb7FNkPRih6IGYHFY9Ww7mN6/0v4H09XP7
+         wyJPyIF/YPZPkjnOm/LIkaUXZedYsm/Ar0/+PIMcEH/tbu3E+lATqpAt/nOpnGtKzg2Q
+         +4ztuzVUp8ynJFnFrNOO5R+ryY4DJX1Y1ahW6eO5+hAn/CZylGk8kR7ElRs6OiSn36eN
+         +oeoGNJ5UBYNzDmcLUFK2GSwYxHm3F6YJCetB67d+Y2ZWqqCHkJ6U1hi19B11B+2Hh04
+         3Ubm8uvVXxazt5TM8zPZ/DNn8+yOCdlvpLvbfHQuaBOoeR4RNmmBagZUISanLJAokjmJ
+         5FFw==
+X-Forwarded-Encrypted: i=1; AL+hErFMDQwsBPqJye4YVUEXEfDw08yFjBnMowSshxf+8VKHwBE4dHTQ36PCByuWfBydud8SbBzC9yO9jWLfZGg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bGceuw10AhYMh5/9xIuaQWlYxQRQBppSvlTURQOUJY1X7yO+9
+	SYbjSxXMEg5mSdrPJnI1sTIFze/r7bHAJumxKkMc0abZszODisR6F7ZqKNjv1OIVDrE=
+X-Gm-Gg: AZFdTZdR8DPKo4OFZV+Lf5kStu2y0bU364xzutf94meOD1oT6U1hi031NfBmHa7kxES
+	31XbWy8GkK/hEQKdOp/ISl2nfioU9ID17h2YVb0fDbbPqWM/c7/1pBlwqf0001xOlQgZX6KA+wy
+	tgofv7v7u+PrctEuzczIpNWZjpTtlWg5V8+nOwoFvqn0ZQX5wl0muyYG0zyPS9pys3AKlHcRMVA
+	9dtSvOLDPA0YdyBppXOPdfwwFB5n0kl3Q+/bDvmuCBOohYrnL3wIBQmEtck6B6oiDrk141ZMX29
+	yEMcEZbfPgEUjjRzL1vfRhqsDYwSEqiYV1H+G/wxS9zpHNgnU4pmIIHCjgBA12vQu1nILH53WQw
+	RJs/y7wS5CNzlQ7gduvxcLG14l6hMRYTuv3R/DIblc87ifmMg6KSMu04R37jd1VlCc5RDOdcbAJ
+	lRRJPHVVpJ8LEq4J/M8YRdiXfo9KeJgLllY3uZVAbd28K2xWxTnIz2sWgv/Ug1H/r/CQKj1w+4X
+	YIj+DkkBqgzFNOjfQmQ7PuSwM54xMiEDoRBBOwl5zZCq0r+5kN39dNOwpy3P/Ru2N1SEpbV5ia2
+	IBPBF/iF7yQptEuhbupQvN/d/kAHpTnjMM6BXMsGWH6lwLdoCIfTAA==
+X-Received: by 2002:a05:600c:354c:b0:4a6:30c3:1114 with SMTP id 5b1f17b1804b1-4bc0ed1dec9mr135864505e9.12.1796919962004;
+        Thu, 10 Dec 2026 08:26:02 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14402434f8f.17.2026.12.10.08.26.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:26:05 -0800 (PST)
+        Thu, 10 Dec 2026 08:26:01 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Thu, 10 Dec 2026 16:25:30 +0000
-Subject: [PATCH v2 10/35] perf cs-etm: arm-spe: Report error if default
- clock isn't used
+Date: Thu, 10 Dec 2026 16:25:26 +0000
+Subject: [PATCH v2 06/35] perf cs-etm: Don't read past the end of the map
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-james-coresight-jit-v2-10-981dc795deb0@linaro.org>
+Message-Id: <20261210-james-coresight-jit-v2-6-981dc795deb0@linaro.org>
 References: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 In-Reply-To: <20261210-james-coresight-jit-v2-0-981dc795deb0@linaro.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -107,44 +106,38 @@ Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
  coresight@lists.linaro.org, James Clark <james.clark@linaro.org>
 X-Mailer: b4 0.16.0
 
-Coresight already reported an error if a different clock was used, but
-this also applies to SPE so add the same error there.
+OpenCSD caches instruction memory one page size at a time. Perf reads
+this requested size from the file on disk without limiting it to the end
+of the map, so the page can contain ELF metadata from the file that
+wasn't mapped. If a subsequent read for a different .so file falls into
+this range, then it won't be decoded properly.
 
+Fix it by clamping the read size to the end of the map. Now when OpenCSD
+requests an address outside of that range, Perf will load the next .so
+file rather than OpenCSD using the mis-cached data.
+
+Fixes: c9a01a11dfe6 ("perf tools: Add support for decoding CoreSight trace data")
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/arch/arm/util/cs-etm.c    | 2 +-
- tools/perf/arch/arm64/util/arm-spe.c | 6 ++++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ tools/perf/util/cs-etm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/cs-etm.c
-index 809da6f1a892..5a64c17cf254 100644
---- a/tools/perf/arch/arm/util/cs-etm.c
-+++ b/tools/perf/arch/arm/util/cs-etm.c
-@@ -365,7 +365,7 @@ static int cs_etm_recording_options(struct auxtrace_record *itr,
- 		return ret;
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index 0bc54c281ad4..0cc525e88b06 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -1215,6 +1215,12 @@ static u32 __cs_etm__mem_access(struct cs_etm_queue *etmq,
  
- 	if (opts->use_clockid) {
--		pr_err("Cannot use clockid (-k option) with %s\n",
-+		pr_err("Cannot use clockid (-k option) with %s, can only correlate samples with the default clock.\n",
- 		       CORESIGHT_ETM_PMU_NAME);
- 		return -EINVAL;
- 	}
-diff --git a/tools/perf/arch/arm64/util/arm-spe.c b/tools/perf/arch/arm64/util/arm-spe.c
-index 53899c7de846..834419f04617 100644
---- a/tools/perf/arch/arm64/util/arm-spe.c
-+++ b/tools/perf/arch/arm64/util/arm-spe.c
-@@ -416,6 +416,12 @@ static int arm_spe_recording_options(struct auxtrace_record *itr,
- 				       evsel->pmu->name);
- 				return -EINVAL;
- 			}
+ 	map__load(al.map);
+ 
++	/*
++	 * Clamp to the map size to avoid putting unmapped ELF file data from
++	 * the .so into OpenCSD's cache as map data.
++	 */
++	size = min_t(u64, size, map__end(al.map) - address);
 +
-+			if (opts->use_clockid) {
-+				pr_err("Cannot use clockid (-k option) with %s, can only correlate samples with the default clock.\n",
-+				       evsel->pmu->name);
-+				return -EINVAL;
-+			}
- 		}
- 	}
+ 	len = dso__data_read_offset(dso, maps__machine(thread__maps(thread)),
+ 				    offset, buffer, size);
  
 
 -- 
