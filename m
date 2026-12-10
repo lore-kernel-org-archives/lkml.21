@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884406;
-	b=mmHGrc7ngibI76GO2Y0k2AsBUeLobXRrrb1VnQ6BTwCBYlGf8G/9WyhF+/Kt8bmgwgez
-	 BQ4clwZq1xQ2DlrG6QDD5UjvONep32PNgs6AQHLeVz1tjrYJOu0SElHHmdKb9uLaMyF1k
-	 JcTZ3i1YszRtV8L9m6nPVhNx1hLm4rdZwA/GwvoqaUodU1pDSfJLCplxFbs9ZVdmDn+aC
-	 m+UF6yaAygVRT71qXIDu9VJMvt6GpMh1dL/ewUVfIcVr3evUNiS7yIoCH7rxYG0d8J3Ya
-	 upUHKHluvGjj4dWhVM+GA8jlF5UhIdNSrB6B7D0ZdVbKCcJT69HpqgZO4HBzp15Qq7w==
+	t=1796884426;
+	b=rbp7pLUW+cS9BLlkyMKKjwAvjCLQFnvnA1ATox3ATUrQj5YwH2s3+AvWdjWH++U9NEFv
+	 RoFy9vfMxMJuXJeQmZXdYtU2OANhXBANZUVixDIRZCfRmtMWqmwkQ2lQHaL97lzzR4BXi
+	 3dXVLnYseTw/uXOtLWAZlelfm8Hd6d1YeeeNUqxTjXE8Tv5o6O8hkQiwdgp1UG6sE7+XM
+	 XlW31sdprr06h9d7w4jzZUdGLqnfQ2+EhfxpsYcf/DjCEs7Wk58wgewLsVFaSRQ4Djq0E
+	 RIyNnfhozjtQ2qlnWeYjlgKgTiE0o89QyOFRnEuuZLcxjddRc4tG1BGkNY8Aa0MROBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884406;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=a8lJHr2ag3oTjGDhm7piyZUr+Me81rQJ4TQ0uQ5IpdA=;
-	b=rOLLcN0LSEd4K8HnWjF3rw5fcf63YHs/sHsJGKzTXskjz3QQWz3M9NcDAXKVJa1vWWfv
-	 xQzEbKnu8H9RNuWTVPDbkwG9W8hU4gWGK45uvfZBMgG/fVuKhuM6YOwsAbJylbLtvaufT
-	 Yb+V0OQkxCEV/EeeAsRg7UZKbLeDkJcgZANKx1OhMw7rk5U3LvvqLdZYhd1EeRdNhH6w+
-	 aXy7sIWCAFx/31S6xId45EEWo/16VFMG3HWhAMHB4U5lURerofLmbjhnskbsR1npzCja/
-	 N097Sa2hX3UD654mg+zE3MlzwZsVzfDQRwZqAI9FncRrLvS3l73vBGd4nG+7yAXMY7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884426;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=Bevl3ptabgFcrdvcPCY/g4bInXkQmSEFUOyUVk/ep3o=;
+	b=eQc8kPeYEUGFQzNE9Yjhrzg7NkyctUfUMuH2F/7Od1Y8ptrbbG3SDp1kEVB/YPBxpzJ9
+	 Kji6HwZepRKYlSzT4Dofp2y5RbsC48UmjHxkPtrbk4i5tUtEk9VEE06MCUNcRFH7LSk1R
+	 lnBqB8Mdz9uJkO/OFFBgpxbytrpZQPSY0EtT/S+Fb5DwVAPkofuKy5LobYgPvXtawFHH8
+	 dTpyvpFhMCC/QyxN9l4gowTIO3tuEyRfvz5+sHcFlYdGyqUT/uGUsjq4DoLmae7HJqJzb
+	 63aGA/DtrQkrWUxmg8BKC+62iZXCZtLdlPY+i7+ob2I20uUisAD/essSeDOwyLFaWBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JMFYbAGr;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GwoSsrek;
+	arc=none smtp.remote-ip=203.254.224.33
+Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCA606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:33:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53BCA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5021606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:33:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5021606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=JMFYbAGr
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796884403; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=a8lJHr2ag3oTjGDhm7piyZUr+Me81rQJ4TQ0uQ5IpdA=;
-	b=JMFYbAGry7dSjhgjz/cCaoTCEbYkOTqYEXTIi7pbFpiNtXipcGSB2o3LLledjK5ofBbE8OxdN7zqMHXcbO02GwPtxmTt6O8tbzSvt3SJfvGoxMhiEXDpw/zV3w9bMBtHRQt+vcr+LPX0Tw7gWm5XKpt369auOmuSsszy626ZcA4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGvppQE_1796884402;
-Received: from 30.221.145.144(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGvppQE_1796884402 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 14:33:22 +0800
-Message-ID: <0b62b99a-eec0-47e3-b345-1d8d87d65e72@linux.alibaba.com>
-Date: Thu, 10 Dec 2026 14:33:21 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GwoSsrek
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261210063336epoutp034e9023d6ac269c19bc34ab06d310560a~v0Ns2yYq03244332443epoutp03R
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:33:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261210063336epoutp034e9023d6ac269c19bc34ab06d310560a~v0Ns2yYq03244332443epoutp03R
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796884416;
+	bh=Bevl3ptabgFcrdvcPCY/g4bInXkQmSEFUOyUVk/ep3o=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=GwoSsrekBuC5Y21C5CpGinWCmX6UynEUgiJ1CSYkBV5xLmZOZSbhES/z6nXbThU56
+	 QhVoKrEhIf3xEIMgG8CVjN7jtYWlQMSkOy0VuZcZgir2qkyCYsItf1+XOT8YYQzs9F
+	 mxYPnw8bheRhr1JjPl3XlHOB575OVNGqVSGU61Ts=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261210063335epcas5p45b8de7aa2d1e8f35b2476b04f62de57c~v0NsVpJnk1004110041epcas5p4y;
+	Thu, 10 Dec 2026 06:33:35 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.95]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jlNFW01q6z2SSKd; Thu, 10 Dec
+	2026 06:33:35 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc~v0M86nMC00201902019epcas5p1l;
+	Thu, 10 Dec 2026 06:32:44 +0000 (GMT)
+Received: from bose.samsungds.net (unknown [107.108.83.9]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210063242epsmtip17ffddfbc0dea05d3e4b9b68d3ff24f1a~v0M6e4QLW1538815388epsmtip1g;
+	Thu, 10 Dec 2026 06:32:42 +0000 (GMT)
+From: Raghav Sharma <raghav.s@samsung.com>
+To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	conor+dt@kernel.org, raghav.s@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+	pokala.reddy@samsung.com
+Subject: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
+Date: Thu, 10 Dec 2026 12:20:09 +0530
+Message-Id: <20261210065023.3056582-1-raghav.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,62 +82,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2: check target superblock in ocfs2_reflink_ioctl()
-To: Peter Graham <petegeeg@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261209193359.c112a36fd1763c69@gmail.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261209193359.c112a36fd1763c69@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
+
+This patch series adds clock support for below blocks
+found in Exynos8855 SoC
+TOP & PERIC
+PERIS
+HSI
+USB
+There are many other blocks, for which the support will be
+added in a forthcoming patch series.
+Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+---
+Changes in v5:
+- Addressed Peter comments about name mangling 
+- Addressed Sashiko review comments
+- collected Rb tag on patch-5
+Changes in V4:
+- Addressed Peter Griffin comments about adding QCH clocks etc
+- splited CMU_PERIC to a seperate patch
+- collected Reviewed-by tags
+- no change in dt-binding, only .h in include/dt-binding is
+  updated with new clock defination, so kept all earlier Rb tags
+Chanegs in v3:
+ - Addressed Sashiko review comments
+ - Collected Reviewed-by tags
+ - In patch#2, added samsung,sysreg property to the binding,
+   somehow this was not cought by dt_binding_check
+   Have kept reviewed-by of Krzysztof on this patch  
+Changes in v2:
+- Removed name duplicates login, as pointed by Krzysztof Kozlowski
+-Corrected the sequence of binding, driver and DT entries
+- Removed <linux/mod_devicetable.h>, as pointed by Uwe
+- Added all the TOP clocks in single patch
+- Organised the patches in the order: dt-bindings → clk-driver → dtsi
+- Added Automatic Clock Gating, as suggested by Peter Griffin
+-Since we are adding ACG, we need to add SYSREG, hence, added that
+- Followed the name mangling strategy as mentioned in clk-gs101
+
+link to v4: https://lore.kernel.org/all/20261203151046.1562399-1-raghav.s@samsung.com/
+Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-raghav.s@samsung.com/
+Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-raghav.s@samsung.com/
+Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-raghav.s@samsung.com/
+
+Alim Akhtar (2):
+  clk: samsung: clk-pll: Add support for pll_4313
+  clk: samsung: exynos8855: add block peric clock
+
+Raghav Sharma (12):
+  dt-bindings: clock: exynos8855: add top & peric clock definitions
+  dt-bindings: clock: exynos8855: add peris clock definitions
+  dt-bindings: clock: exynos8855: add hsi clock definitions
+  dt-bindings: clock: exynos8855: add usb clock definitions
+  clk: samsung: exynos8855: add block top clock support
+  clk: samsung: exynos8855: add block peris clock support
+  clk: samsung: exynos8855: add block hsi clock support
+  clk: samsung: exynos8855: add block usb clock support
+  arm64: dts: exynos8855: add cmu_top & cmu_peric clock DT nodes
+  arm64: dts: exynos8855: add cmu_peris clock DT nodes
+  arm64: dts: exynos8855: add cmu_hsi clock DT nodes
+  arm64: dts: exynos8855: add cmu_usb clock DT nodes
+
+ .../clock/samsung,exynos8855-clock.yaml       |  196 ++
+ arch/arm64/boot/dts/exynos/exynos8855.dtsi    |   95 +
+ drivers/clk/samsung/Makefile                  |    1 +
+ drivers/clk/samsung/clk-exynos8855.c          | 2612 +++++++++++++++++
+ drivers/clk/samsung/clk-pll.c                 |   11 +-
+ drivers/clk/samsung/clk-pll.h                 |    1 +
+ .../dt-bindings/clock/samsung,exynos8855.h    |  377 +++
+ 7 files changed, 3292 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
+ create mode 100644 drivers/clk/samsung/clk-exynos8855.c
+ create mode 100644 include/dt-bindings/clock/samsung,exynos8855.h
 
 
-
-On 12/10/26 3:33 AM, Peter Graham wrote:
-> ocfs2_reflink_ioctl() resolves the user-supplied oldname and newname
-> paths and checks only that both reside on the same mount, without
-> verifying that they belong to the OCFS2 superblock of the ioctl file
-> descriptor. On an OCFS2 mount with refcount support enabled, passing
-> paths on another filesystem causes ocfs2_reflink() to interpret the
-> foreign superblock's s_fs_info as struct ocfs2_super, resulting in a
-> slab-out-of-bounds read in ocfs2_refcount_tree() (or further
-> type-confused superblock and inode access if the refcount feature bit
-> happens to be set). Reject cross-superblock paths with -EXDEV by
-> checking old_path.dentry->d_sb != inode->i_sb alongside the mount check.
-> 
-> Fixes: bd50873dc725 ("ocfs2: Add ioctl for reflink.")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Gemini:gemini-4-neon
-> Signed-off-by: Peter Graham <petegeeg@gmail.com>
-
-Good catch. Thanks.
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-
-> ---
-> Tested in a QEMU x86_64 KASAN VM on mainline b83b037f934e (v7.4-rc6+):
-> cross-filesystem OCFS2_IOC_REFLINK calls now fail cleanly with -EXDEV
-> with no KASAN report, while same-filesystem OCFS2 reflinks still succeed.
-> A minimal reproducer is available privately to maintainers on request.
-> 
->  fs/ocfs2/refcounttree.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-> index 4f13b5a6f..56aa222b8 100644
-> --- a/fs/ocfs2/refcounttree.c
-> +++ b/fs/ocfs2/refcounttree.c
-> @@ -4485,7 +4485,8 @@ int ocfs2_reflink_ioctl(struct inode *inode,
->  	}
->  
->  	error = -EXDEV;
-> -	if (old_path.mnt != new_path.mnt) {
-> +	if (old_path.mnt != new_path.mnt ||
-> +	    old_path.dentry->d_sb != inode->i_sb) {
->  		mlog_errno(error);
->  		goto out_dput;
->  	}
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.34.1
 
