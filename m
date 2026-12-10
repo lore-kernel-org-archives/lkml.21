@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939908;
-	b=O3fC5JyxU4GN0Xfg62+RkRsKxAyA7VUvTC0biiA6l6lxCo0eNvLSAc+L5KyXMzAssJle
-	 NBIqqN9P1hAGNLKfYvhm2E68s33q8wxj6G5jW5uyGGJeGyri1sGwC8lRdbrtQ8SSDF1U2
-	 qtpezDq6fiUXiaNBwUqCbzfqNPAAqLBgt+3dNFsPuaudOy+ZEiCQiB10NbwEeL9U3dtyg
-	 CITVUowiYU9hZCqzTaDH12bp6o8V7HwBUn89Y2U/vNb5gyQmIrYcgGX/dA6MlZx7oKbxJ
-	 7qvNxS4OqY5PrrBOmWp0Vz7uJ/VLzACkS+PGuXKswktzaBjpW5V36PuxVlJMupo4K3w==
+	t=1796939919;
+	b=5DUCywNn9FiEtlVQOqc3b8z3BpazhLddeG8KYzOL5r9UFPekvZiS03IUVxZIWYXkeQny
+	 UGism7W3usb5As4av2VzXYETaKa99L9knZUcJdiTRuSot2vzUWrZzCyszMRXi/hK5MkL6
+	 +moRi5X4eM/G0qR1iMbOaKSLWnAoMbOdxXfDx116CywARjagID4ejpuezKRXKzOAiRtgg
+	 G0O5NtkA0VDHkYhv75YgdTXaceMaMJe1Vkp3RKziZpbNGGch1B7MKSVu5ZEfB3vQf4Qqe
+	 JBakhap+xhwW5wwK+74GdqGuDB6wP+MyJO8w9M+2pvSF2bL9QAR4Re/Xrt9f98Tr6ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939908;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dNItB+/baukr564CKyDlk7jETS5MAj1foRiR2GSsiPI=;
-	b=ZQFkNvALDvki2SOhbTB3eE5CTIjdIAH00XeqLteRIs2mKg6JlynMVqcHLoXxFg8/xEdp
-	 lTVc+6MYgSZ16MgE2M2UElyhoQgUz5h9UEO7QJmy4uJdnEyBIGBolD/SAfCv1qngCgiNa
-	 OuTvPJUKYNvy2k2O7ZK2sxVnLJmHmUIJeKkxXIjxbGaMev7nEblWggJuJ6UjEs+kopYv4
-	 B+QdjHyAKILbU+872XVpKZQFHAcW6QCMtfhitX4MrbafL4Vlf/j/LsnaIZ6JNOftjtmjD
-	 4M5oK5a2DykkqiekmgHTnXWgu2LkNdO+PWBAWBH+trd8x4wL2Z36V+CU3P0wh1OhAAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tZCbNZFdnStMQ3CwjT5bHCWrhGaA1k+QQj/6r/Z0e4s=;
+	b=3a25+7HwN5ranDUM6z5A1CZ0c+vmpEb9mxBApM6W+Y7yeMKed3ygZPAUOtvwJFNPCKQH
+	 iaFhfVrmSx9VJD91IA1yvzun/3UIGs+GgqVuTfuB1LU/UFIYKhKJMBrkMUScEdVAbJmD+
+	 D9gzj2hoOsCpWZ78sNQP5J4vQuDQv/IIenbHz4IQfIfhOdJL09+Neoa2fR/LITa6sA4i7
+	 bItNZvYHNIrky4yqEQ2hnBR/g+n8fIOb1gZSFca72Kfywyt0V38sXTtshMUrZI9CuJMZR
+	 JzGdTRWig9EAIj5K/NJCclNvS6PpEIaKRkc9k8LZV7KWx9qtIQg1U64TIdfOlIYyL/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQquq7Im;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZX41Ajo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E70606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E70606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 174F4606A31D;
+	Thu, 10 Dec 2026 21:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQquq7Im
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f146d5607aso19685ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:58:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796939907; x=1797544707; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dNItB+/baukr564CKyDlk7jETS5MAj1foRiR2GSsiPI=;
-        b=qQquq7ImyURcnu8GWj20tLWhq/C+T7YXqUTHk2JbXEG0RMZLYocGToOUhE7ZMiDVfB
-         4nnIoK67Y/oQSmi99+17zZOQMVMN9OJJ6z/3yEamxLM+eovP7VKMSDHS3x3ld86WtRsU
-         9l+pvJEzClMd2huF3ZRLlDpcXgWgAD4Fsmz6hKELvetlH+NdTf4L34HToGslr1hi5xG4
-         edVLUSqDM6Pw0aWnGsuyNaocGZe0csv+bz9/98y9Jnk3ARCJVN4LLeHQFk4tCWW4iKxa
-         XpsrpdYNh5mzeKtcktgTdUKVrsJ9/8yuoVtUeri+ioVbuWzn6/bQsIRhcmHHL0PPk5Iq
-         DSHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796939907; x=1797544707;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dNItB+/baukr564CKyDlk7jETS5MAj1foRiR2GSsiPI=;
-        b=rc2gfV4m5DrK7CKOEMPKPXoeIcKLlaRVCcUOfWLMyS6gpSQ0OesaV14ZSHr+/gGRs+
-         XadL0FlAON43kqdGqpggKTSRDhX4X8di13x0FUikxwdlHU6sEipiCW7GUx2TESf91FDR
-         QAJjUAWCJmVncR9jrCQo9PmcLkIXVQcLBolGdFSmz04TvtcgmELEDJl3sIS/fk2awtgo
-         0SJBQrGYqNWffgKkRI1/UY3uPqkCEU2ZHHAHSZbm4iVYOrgZtU7o05u53U3Zz+JeS2FT
-         h6fJ1bb2tPeCDV9bdYUF1a0ZFp+9Qq7Pw0ZEypAQ13Z8RjaXoMXOdi0IbBcUsNpuHIWL
-         +aDw==
-X-Forwarded-Encrypted: i=1; AL+hErFYhELNMJyQv0wwAVpR5NBuuNyLWlunUV2gre7hY17YM5b8ba8NRiFAb26u+NgokJIEH0m0QMDr/ROhfCU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGapkjPtwuYV0nKyiVU25kkupeYPrB5fRq8uZC8JSdX7fwnZHSk
-	qLc6ssqNFk0TApq5n7mJjFiJVnzHWia6czbFGNWK+QmGzLnWtyxwhafFtWdfKe6VvA==
-X-Gm-Gg: AZFdTZdePS3OqRURgABANpzS1zjl4i/htRYZ89A4KasKPV9CYfy882lcG3c1lMy3JEW
-	mquqFV+IDxtsQm2t5xX9pZPV1GbnkY0way1JhKdtm4vIcUmjt7LnSODzBpHekMN2Wx+I5k1fY67
-	u+743QvRmFWeqrrBT0kgCFxlnwT5FCszx4dPxWziv52cnO/k+ALX6kR6jUPV1Y9rjlrqAT4g+I2
-	6qBwYWIifdpqQrW+pFCeFYW8+c66LH2G+5RlodwfQ8qiWZEnXbO5HRcjQT26CoIYGrQQTdEQgQH
-	Sy8qZnLWLfV9HFDgT+Z1wisb2J/DyKvWX0A+cLDnGuzvmkHqOtovs+5CaEtz27M4TKzKI3rl4ZS
-	pTsBP77GUIcwUQbRzsT3CIOqdJb2qoNyeWMYsAHcEtdVdGOz1jqInS4jmJrjXamFYGXsE0yqpB7
-	7w+POlkBQNF+wO0trsn/tRTedylfVKzizWKFi9L5uIxTwlMjZk6E3GTZQHDOZWfUxSrn+LFHXuq
-	ikEYxx1Hm+n2IylC4JLCE4HSf3lWPyiwrzIGdr0kkW9lTwTrkMME6Wg7nfv9xy8ntB8KD5E1mhM
-	Qfxj2eCPey+uvX0+dBsnywBreyrjTx+VngfDNqR9AyFqH0I15LF2sCqAWcZpQ7DzJA3DfLt2UsD
-	QMW7CsTWIacsa/zORUCEbbZ8JnKxq5uZr40YUZaSgvUGZvo10uIl7AVEITlqewAJQMF+5JLdFxM
-	g5KN3ENbs2yCiWeDlhDY404pna2GM2KdqIAj/a1EAr1+kVtKLr1I9fLqJiK9sW0Ca4jltAhLXvX
-	2GFbOzYEUBJvy7cAg==
-X-Received: by 2002:a17:903:2443:b0:2f2:1120:ffbf with SMTP id d9443c01a7336-2f47ce3deefmr931565ad.2.1796939906236;
-        Thu, 10 Dec 2026 13:58:26 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f19a1e24sm207455b3a.10.2026.12.10.13.58.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:58:25 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:58:22 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Liu <847807867@qq.com>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v5] rust_binder: unregister shrinker if binderfs
- initialization fails
-Message-ID: <axsgfn4H0GmPvFC2@google.com>
-References: <20261203134353.528455-1-poilandgginchi@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZX41Ajo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60BB21F0092B;
+	Thu, 10 Dec 2026 21:58:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939918;
+	bh=tZCbNZFdnStMQ3CwjT5bHCWrhGaA1k+QQj/6r/Z0e4s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oZX41Ajol6vmX0Toi7XCqL31NMH3TQFc1bP/Rm7HitkOPUpGQLLmUowCVyHF1T8mB
+	 2tlr7vFyG8zJDEN0eG5Dz1N8pwjnBxpZm0BY02QvJjDWk5ujw0qLeec/7QnucCFtIU
+	 d62vVOBL/+JX1xKLJis8IpuyZSANZj8WMtQBBoLcU/YVpiNdXkcFDUqzO3gwn2nVwG
+	 qPcNw/lrcH5ztGCnF0y+YruK2Y+IF42AATAwXenQL5RMcRcCkugJbCf5PtImGaELzW
+	 1FBaVNSkN4JYTTOzkLErr5juQACO/omBIsF8oxCjWiQvEhU3MxuuRTZlDFKxSZuKNm
+	 eqnv690GKtlcA==
+Date: Thu, 10 Dec 2026 21:58:36 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Avri Altman <avri.altman@sandisk.com>,
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Aurelien Jarno <aurelien@aurel32.net>,
+	Jennifer Berringer <jberring@redhat.com>,
+	Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host Controller
+ driver
+Message-ID: <20261210215836-GKF94693@kernel.org>
+References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+ <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
+ <03f99ae1992a421386576c364b339a27ac5fe443.camel@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,113 +73,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203134353.528455-1-poilandgginchi@gmail.com>
+In-Reply-To: <03f99ae1992a421386576c364b339a27ac5fe443.camel@pengutronix.de>
 
-On Thu, Dec 03, 2026 at 09:43:53PM +0800, Shengqiang Zeng wrote:
-> BinderModule::init() registers the Binder shrinker before initializing
-> binderfs. If init_rust_binderfs() fails, the driver returns an error
-> but leaves the shrinker registered and its list_lru allocated.
-> 
-> Unregister the shrinker on this error path before destroying its
-> list_lru so that active reclaim callbacks finish before teardown.
-> Return the original binderfs error.
-> 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Hi Philipp,
 
-I'm not sure what the rules these days are but if you have a Fixes: you
-may want to add the Cc: stable@vger.kernel.org too?
+On 14:02 Thu 10 Dec     , Philipp Zabel wrote:
+> On Do, 2026-12-10 at 11:06 +0000, Yixun Lan wrote:
+> > SpacemiT K3 SoC consist of UFS (Universal Flash Storage) Host Controller
+> > which has features compatible with JEDEC UFS 2.2, MIPI UniPro v1.61 and
+> > M-PHY v3.0 standard.
+> > 
+> > Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> > Tested-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> > Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
+> > Signed-off-by: Yixun Lan <dlan@kernel.org>
+> > ---
+> >  drivers/ufs/host/Kconfig        |  13 +
+> >  drivers/ufs/host/Makefile       |   1 +
+> >  drivers/ufs/host/ufs-spacemit.c | 610 ++++++++++++++++++++++++++++++++++++++++
+> >  drivers/ufs/host/ufs-spacemit.h |  52 ++++
+> >  4 files changed, 676 insertions(+)
+> > 
+> > diff --git a/drivers/ufs/host/Kconfig b/drivers/ufs/host/Kconfig
+> > index ff170c0b6da0..fbc0ecaa3bb4 100644
+> > --- a/drivers/ufs/host/Kconfig
+> > +++ b/drivers/ufs/host/Kconfig
+> > @@ -132,6 +132,19 @@ config SCSI_UFS_VARIABLE_SG_ENTRY_SIZE
+> >  	bool
+> >  	default y if SCSI_UFS_EXYNOS && SCSI_UFS_CRYPTO
+> >  
+> > +config SCSI_UFS_SPACEMIT
+> > +	tristate "SpacemiT UFS controller driver"
+> > +	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPACEMIT || COMPILE_TEST)
+> > +	depends on RESET_CONTROLLER
+> 
+> This is not a reset controller driver, please drop the dependency.
+> 
+Right, indeed it's not a reset controller, I got a false report from sashiko.
 
-> Reviewed-by: Shuai Liu <847807867@qq.com>
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> ---
-> Changes in v5:
-> - Use Shengqiang Zeng in From and Signed-off-by, as requested by Greg.
-
-Did you see Greg's:
-https://lore.kernel.org/all/2026120427-suing-railroad-b0d7@gregkh/
-
-> - Alice suggested extending the safety contract on Shrinker::new() or
->   making unregister() unsafe. I chose the latter: only the caller knows
->   whether a Binder page range can still use the LRU.
-> - Document the preconditions on unregister() and explain why the
->   binderfs init failure path satisfies them. This follows
->   ShrinkablePageRange::fill_zero() in drivers/android/binder/page_range.rs,
->   which also leaves a page-lifetime check to the caller.
-> 
-> Review: https://lore.kernel.org/r/CAH5fLgjDuAi6-QQ9q9X20oKZdOPr_j71Ncnzpyzmk+dY2jhbxQ@mail.gmail.com/
-> Rust safety documentation: https://docs.kernel.org/rust/coding-guidelines.html
-> 
-> Changes in v4:
-> - Resend with git send-email to preserve the diff headers.
-> 
-> Changes in v3:
-> - Match the From and Signed-off-by names.
-> - Use Error::from_errno() via the prelude (Alice).
-> 
-> Previous revision: build-tested the Rust Binder object on x86_64 at
-> 89a312991dc6 with CONFIG_ANDROID_BINDER_IPC_RUST=y and checked the
-> failure path by source inspection on v7.4-rc5 (fe6ff8d5d675).
-> 
->  drivers/android/binder/page_range.rs       |   20 ++++++++++++++++++++
->  drivers/android/binder/rust_binder_main.rs |    9 ++++++++-
->  2 files changed, 28 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
-> --- a/drivers/android/binder/page_range.rs
-> +++ b/drivers/android/binder/page_range.rs
-> @@ -103,6 +103,26 @@ impl Shrinker {
->  
->          Ok(())
->      }
-> +
-> +    /// Unregister this shrinker and destroy its LRU.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The shrinker must be registered. The caller must ensure it is
-> +    /// unregistered only once and that no `ShrinkablePageRange` can use it
-> +    /// during or after this call.
-> +    pub(crate) unsafe fn unregister(&'static self) {
-> +        // SAFETY: A successful register initialized list_lru and
-> +        // stored the registered shrinker in inner.
-> +        unsafe {
-> +            let shrinker = *self.inner.get();
-> +            if !shrinker.is_null() {
-> +                bindings::shrinker_free(shrinker);
-> +                self.inner.get().write(ptr::null_mut());
-> +            }
-> +            bindings::list_lru_destroy(self.list_lru.get());
-> +        }
-> +    }
->  }
->  
->  /// A container that manages a page range in a vma.
-> diff --git a/drivers/android/binder/rust_binder_main.rs b/drivers/android/binder/rust_binder_main.rs
-> --- a/drivers/android/binder/rust_binder_main.rs
-> +++ b/drivers/android/binder/rust_binder_main.rs
-> @@ -309,7 +309,14 @@ impl kernel::Module for BinderModule {
->          BINDER_SHRINKER.register(c"android-binder")?;
->  
->          // SAFETY: The module is being loaded, so we can initialize binderfs.
-> -        unsafe { kernel::error::to_result(binderfs::init_rust_binderfs())? };
-> +        let ret = unsafe { binderfs::init_rust_binderfs() };
-> +        if ret != 0 {
-> +            // SAFETY: We registered the shrinker above. Binderfs registration
-> +            // did not succeed, so no Binder device was exposed and no page range
-> +            // can use the shrinker.
-> +            unsafe { BINDER_SHRINKER.unregister() };
-> +            return Err(Error::from_errno(ret));
-> +        }
->  
->          Ok(Self { _netlink: netlink })
->      }
-> 
-> base-commit: 89a312991dc6e638a36adc43ccb91dbc25504c04
-> -- 
-> Shengqiang Zeng
-
-The change itself LGTM so:
-
-Reviewed-by: Carlos Llamas <cmllamas@google.com>
+-- 
+Yixun Lan (dlan)
