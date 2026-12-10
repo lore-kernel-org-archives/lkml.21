@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.97.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.57.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796908250;
-	b=V2uZjfO63DtUMJM538Mk26TVFnv9CGHqF3mXA4R+deeWZAoFcHWWj7f0ZeCvz/ZQHSd/
-	 JZZc/KA7zvAccnKeySDxz9AOSH73cAwS33hVtTt5vVFrYfltd1Jo6PrwK8/dhr9F+02HB
-	 9cSvrClJHVeOQvqhwNNkmjnauRdWK17/1assJuBkHSiJMbFF1YRJplbI0jRkQEv/TksC2
-	 mjzTdIKkQvbbdmCaj1qZ6UMYY//Cd1bztf5UgyIzfRLiagWNXV+nauDo37suaAfo5I+Hf
-	 aIlqxi7hnB3EXZmVp1Drc793lt5YWnImLTO3JduGOEhMEpp/RSbP9ePIUht00xp3+9Q==
+	b=oMNxVy5sRxO9Wus95QUs9A24l5/UCjg1120f90briI8W+kCbKn3jiKg2PNtzgnqLiPpd
+	 tRUUOpp1d6JB3o7wPhRBjOuPIRAt1YQYPlwId2zKUAVS57hruLO9Gye28xawDB6+HOdh/
+	 eyyWoq4ZCWuPnreOJXxki29vfo8JFCtjDXy6f4UMo+6wrrrPqSCQwWeOo6IVJwiaRrdYF
+	 udwVwVqsqxU82P0omO+jtwUekH+ecBYvwvJjxbRnQSRYBjwoTCqHaNbYPegwCTAHT5+Ne
+	 xPFMyXwIbe5Umx7EOMZ8xeA0m66C9WBEImE/aZ8HyJAUnLJh7a+b9y/GEz5bFZX84cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796908250;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=mTqyZbewxzzOufuYVkkZvum8NT8MmMuODEqcR1sSH+Q=;
-	b=HKf4tgaMQEZ8x6NfYarnHxIm3BOppSZlsnvUD0k6PdSNNWogkY4CD9BkpWg7WddWK/nt
-	 B9rPU+X7fgKD9TkHBNDOsHiZvwBz6O1Pg45qNrD2zxjJid27C+JccfMyTlqlvPfSkxvKp
-	 uwhbE8+6P/HepcXZpBuXWVEqwiE4y8dpdJLZrT5KRHupz9cPkhOcQ6SpCYruN+zUNWCA5
-	 P5W6DxCSl3FtWESjcAJv+g+4PhHMwxHgv70inB7uTnUQdGVSxc7fcRgBZcus9SxSmd+V8
-	 iI80swyolt2E3cArZwG8Ca5xlJnvBZ6R2kOAbiCZ3wkGl3LZ/fsfy7cAkCa0rBWYiNg==
+	bh=no0njn+cL+f7vXCrGqvRprQiQRabVM+EkjDuKbByygQ=;
+	b=ZPj2zuDcwrR0X40PKvcNfJVg4qGI9k8kNTDbtz21i3pblCmZm1Png2fgTOCWKu7CqX1t
+	 JJ8Y5vcfmaFFnXSUzw7OMdwPbcHAw11fyhzTMdnAxIx8aK9iK8CnE/N6rgc72I88R6Wuz
+	 x9iALPzGez2FgLZeCd0Fs+3RGdCexjI4hGnGTYz0bJvy2Wo/U7zdh5VEoilFc+pbmZfcT
+	 3sv7sh5zRq9KrpG7Jc8k4Xdr2iLl1uPJSbX2Pib2RI1hdjpZ595MjsvkdMP3PzYT+4cSX
+	 sUc6Vm8CpGNwPLym//iTS3YWjvNPznhY3ayNSF8OVbkJs2ZHoxy0qq8ufCqXzI1k4ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=3mdeb.com;
 	spf=pass smtp.mailfrom=3mdeb.com;
-	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=YfmfjQ23;
-	arc=none smtp.remote-ip=178.32.97.206
-Received: from 19.mo550.mail-out.ovh.net (19.mo550.mail-out.ovh.net [178.32.97.206])
+	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=XC6BPuwN;
+	arc=none smtp.remote-ip=188.165.57.91
+Received: from 1.mo583.mail-out.ovh.net (1.mo583.mail-out.ovh.net [188.165.57.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84281606A681
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:10:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84281606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8D1606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:10:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8D1606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=YfmfjQ23
-Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.37.89])
-	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jlY3h0LsKz60DZ
+	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=XC6BPuwN
+Received: from director8.ghost.mail-out.ovh.net (unknown [10.109.231.250])
+	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jlY3h6XHDz5wl8
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:10:40 +0000 (UTC)
 Received: from ghost-submission-7ccd8bbbb6-tf6cn (unknown [10.110.164.244])
-	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 032F1C016A;
-	Thu, 10 Dec 2026 13:10:38 +0000 (UTC)
+	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 33C6BC017D;
+	Thu, 10 Dec 2026 13:10:40 +0000 (UTC)
 Received: from 3mdeb.com ([37.59.142.105])
 	by ghost-submission-7ccd8bbbb6-tf6cn with ESMTPSA
-	id VB+ANM6kGmuxlS4A4PxpTw
-	(envelope-from <filip.golas@3mdeb.com>); Thu, 10 Dec 2026 13:10:38 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-105G006589fee24-2389-4c46-888c-0c4ee9053ab5,
+	id VB+ANM6kGmuxlS4A4PxpTw:T2
+	(envelope-from <filip.golas@3mdeb.com>); Thu, 10 Dec 2026 13:10:40 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-105G006643b47cb-c51a-497f-927a-0cde1053a734,
                     AD663B9FAB5E71DF863D96EEC03FBF91451632FD) smtp.auth=filip.golas@3mdeb.com
 X-OVh-ClientIp:213.192.77.249
 From: =?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
@@ -56,10 +56,12 @@ Cc: platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Guenter Roeck <linux@roeck-us.net>,
 	=?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
-Subject: [PATCH v6 0/3] platform/x86: dasharo-acpi: Add fan control
-Date: Thu, 10 Dec 2026 14:10:32 +0100
-Message-ID: <20261210131035.1884261-1-filip.golas@3mdeb.com>
+Subject: [PATCH v6 1/3] platform/x86: dasharo-acpi: Extract dasharo_call() from dasharo_read_channel()
+Date: Thu, 10 Dec 2026 14:10:33 +0100
+Message-ID: <20261210131035.1884261-2-filip.golas@3mdeb.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210131035.1884261-1-filip.golas@3mdeb.com>
+References: <20261210131035.1884261-1-filip.golas@3mdeb.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,41 +73,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 11875992221210636271
+x-ovh-tracer-id: 11875992217983709167
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTF/Ila4Q6vXYd/TQ3p7VPRTtmWsL7geLb1YyGaalJwbuixmS7uYuAA6G8CyOOY5pPdEeQAeNC17rBrC2gFGawKM8RN80ENlMzpqs/9SbglH4xu8TInBWjeAaFgJTKyZubSNfibAv3iTOeo2ye96BzePsKT6R7vJtd0qCKb9qP+fKnAjJP2DA6fWmWXErWaDwSAbKrI2D9/ZM8zY1pPzfrIUdtpjbPYZXQ4KuHglv7ELbbw3+RePkla1UYSihiOjVKd7Ka0sobzD674LJkXfdoR1NRt0JQuPdZ0ENGYfpq5xNpJX7fPd2urLSQNe1K+76ugXQg+D8v8RjiqauBQxFfgLA/CmvCjcg46dBpai7zDYl2JR/o2ySo//Kz3deK8+7bBZIudsNPP17Bv9jZ8K/3k4Lti8jqHz164jkoZAW3ItS3gcz0abRLdTmO9ZHrCnN8EtnJ5CQie48kTGl+1eHYvs//IYh1yGE5scJWT68RjiV7686MqYmoW8LvnR8opmI6G0P+qUYQFLGZn2FycbykOjNANkK/m4nAtTh+wOpEhcV+zCHp9vBvNIGUxnCqdmQAnw73hSgM4FvVcsoA8KcJmqTRkL9r4bZi95nqnxMQ6b8YG5giUUo0K4HbplUxiC0nQTTEkTuqyxyOUNzeIn6+/0dUuH8/V5HDhf22n7padYLw
-DKIM-Signature: a=rsa-sha256; bh=mTqyZbewxzzOufuYVkkZvum8NT8MmMuODEqcR1sSH+Q=;
+X-VR-SPAMCAUSE: dmFkZTGpnO3+Lj4O7zZWoltPjTsg/2eAUlIHvXIHNtMV/nJVEZ3SEwmW+v6rLYVes+V7QvMdnoQr17DnR33+FCZvF+sEgLpgVFJ2F6zae3Pzm+aJT5P4JItN4Ht0Drf5zlKzOIW9XZNfTMiuHmoosriA0hhKbRSXJha+15ME5y3UoyWjMb6H4BdFavU88BTD2GK/72AAQ7VEMgUZXjUSGI6p6uY0Ji4dRaL2vFuO+Ny+YrvJ8uYgjshEWuO8lb4mJ/U6bBuipN986JkZAUsu9vy6aAK/72C5VXkmXlCpFD6Xj6d4y/LelWq4uhfXLR5c/N1Rdot3Icy/QaE3oVcnXSqHk7qsYTMHanKTgzp8mnGNl4YPt+lPndU6tZANSmJa+lOMvs8wWP/lxUp+t9geZgagPvIB5V/R4Hs+VABenygnRS2gfGzpXqN71G1mBFgLhC5y3GM8QyJYbFyjd5gEXl1KLXEKvfzTkBSsugkW39Hr/3EAOD0TRRLz26a0bPszR+0iNN0PS5SMh4v0vFYZkRgkrx9LtX8ouQMFncjzQmhHKn80GPoZyH+hYgTi1yx5m/0V9vkos4ZFvO48FL5Bh3t9kitDJL1G3pnbH3mgP1ByL8ZIEfAF054gAApnR4c41OVqHSKW94Du0WYG0iHTw9tQzNom0npMskqGGablglSxoJ8jsA
+DKIM-Signature: a=rsa-sha256; bh=no0njn+cL+f7vXCrGqvRprQiQRabVM+EkjDuKbByygQ=;
  c=relaxed/relaxed; d=3mdeb.com; h=From; s=ovhmo3617313-selector1;
  t=1796908240; v=1;
- b=YfmfjQ23h9mJtJeM5S7zhZmApCc77FUrIej2XqamXMeqtxvuDOAcdRZJYj707CeupYsChLE+
- tPBijebC4lqnfnDfzzciciCqOhJR2lI915d9LQl4Iz1qrxzzA4u6pC17y6Ms6yPl+oU01W8XQR/
- dHobH5IBoas8XvUQCWNqNcG7d4z2D5Nb83/k12MvxLIYqaWivDH49vmmaKvaG62zZgxmuhQ0S1T
- UgWK31eu2t+6gjxJdBCRY6piYPXBNMqE+/gr16O0P5YaUXpSMvfzeCJUpWKB1Ap+y0z3mLhglQV
- d49fGThrTO8pUWNgoBrLUeIzgjxnC5IDJJJF4baxzRpFw==
+ b=XC6BPuwNxPWdy70NlOUPQb7Q48c2J8zPcl62in6goN/2cfhUBZeQIQjtSFVg2Dw+vGe0/Hh4
+ 2pN7yFqk/vNbDdWwAlJIr5E9geFXPZyB2M0SXJ95mYI8c5mO2fkfryH25xE9osLkNX5AupaYPGC
+ 68DKtsWFJmLNDI+P4IpzoPxXdK5V0dsZMDIxzjj0RIRW60RJK5MTwgp2GcRsAfu1VFIb0EfzYNw
+ 30Rp4NFkPMBZT31sHCeHJdtB8rY23xMeBd2SfjBhof1prBIAconl+MezdfcFXHLaa7oOPk0zZwg
+ IUmMiUhgc9QoYv5TNlnVfCNp+us09R2gxhp5zA0U6dFfg==
 
-Add the capability to directly control fan PWM and configure the fan
-curves. The initial version of the driver only supported monitoring
-the fans.
+Move the ACPI method evaluation out of dasharo_read_channel() into a new
+dasharo_call() helper, which additionally accepts up to two extra integer
+arguments after the channel's group and index. This allows the upcoming
+write and fan curve support to reuse the same code path.
 
-Tested on a NovaCustom V560TU laptop with a pre-release
-Dasharo firmware implementing the relevant methods.
+No functional change intended.
 
-Link to v1: https://lore.kernel.org/platform-driver-x86/20261113074347.2301465-1-filip.golas@3mdeb.com/
-Link to v2: https://lore.kernel.org/platform-driver-x86/20261123105821.305527-4-filip.golas@3mdeb.com/
-Link to v3: https://lore.kernel.org/all/20261127074518.3244152-4-filip.golas@3mdeb.com/
-Link to v4: https://lore.kernel.org/platform-driver-x86/20261127084910.3355833-1-filip.golas@3mdeb.com/
-Link to v5: https://lore.kernel.org/all/20261207064819.1981211-1-filip.golas@3mdeb.com/
+Signed-off-by: Filip Gołaś <filip.golas@3mdeb.com>
+---
+ drivers/platform/x86/dasharo-acpi.c | 40 +++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-Filip Gołaś (3):
-  platform/x86: dasharo-acpi: Extract dasharo_call() from
-    dasharo_read_channel()
-  platform/x86: dasharo-acpi: Add fan mode and PWM write support
-  platform/x86: dasharo-acpi: Add EC fan curve support
-
- drivers/platform/x86/dasharo-acpi.c | 427 +++++++++++++++++++++++++---
- 1 file changed, 386 insertions(+), 41 deletions(-)
-
---
+diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/dasharo-acpi.c
+index dfea00cdde18..13d97eb43511 100644
+--- a/drivers/platform/x86/dasharo-acpi.c
++++ b/drivers/platform/x86/dasharo-acpi.c
+@@ -93,13 +93,18 @@ static int dasharo_get_feature_cap_count(struct dasharo_data *data, enum dasharo
+ 	return count;
+ }
+ 
+-static int dasharo_read_channel(struct dasharo_data *data, char *method, enum dasharo_feature feat, int channel, long *value)
++/*
++ * Evaluate a DASH method taking the group and index of a channel, followed by
++ * up to two more integer arguments, and returning an integer.
++ */
++static int dasharo_call(struct dasharo_data *data, const char *method, enum dasharo_feature feat,
++			int channel, const u64 *args, unsigned int n_args, u64 *ret)
+ {
+ 	struct acpi_object_list obj_list;
+-	union acpi_object obj[2];
++	union acpi_object obj[4];
+ 	acpi_handle handle;
+ 	acpi_status status;
+-	u64 val;
++	unsigned int i;
+ 
+ 	if (feat >= ARRAY_SIZE(data->capabilities))
+ 		return -EINVAL;
+@@ -107,20 +112,35 @@ static int dasharo_read_channel(struct dasharo_data *data, char *method, enum da
+ 	if (channel >= data->caps_found[feat])
+ 		return -EINVAL;
+ 
++	if (n_args > ARRAY_SIZE(obj) - 2) // 2 fixed args always at obj[0] and obj[1]
++		return -EINVAL;
++
+ 	obj[0].type = ACPI_TYPE_INTEGER;
+ 	obj[0].integer.value = data->capabilities[feat][channel].group;
+ 	obj[1].type = ACPI_TYPE_INTEGER;
+ 	obj[1].integer.value = data->capabilities[feat][channel].index;
+-	obj_list.count = 2;
+-	obj_list.pointer = &obj[0];
++	for (i = 0; i < n_args; ++i) {
++		obj[2 + i].type = ACPI_TYPE_INTEGER;
++		obj[2 + i].integer.value = args[i];
++	}
++	obj_list.count = 2 + n_args;
++	obj_list.pointer = obj;
+ 
+ 	handle = ACPI_HANDLE(&data->pdev->dev);
+-	status = acpi_evaluate_integer(handle, method, &obj_list, &val);
+-	if (ACPI_FAILURE(status))
+-		return -ENODEV;
++	status = acpi_evaluate_integer(handle, (acpi_string)method, &obj_list, ret);
++	return ACPI_FAILURE(status) ? -ENODEV : 0;
++}
+ 
+-	*value = val;
+-	return 0;
++static int dasharo_read_channel(struct dasharo_data *data, const char *method,
++				enum dasharo_feature feat, int channel, long *value)
++{
++	u64 val;
++	int ret;
++
++	ret = dasharo_call(data, method, feat, channel, NULL, 0, &val);
++	if (!ret)
++		*value = val;
++	return ret;
+ }
+ 
+ static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+-- 
 2.56.1
 
