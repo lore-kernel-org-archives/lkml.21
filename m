@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932637;
-	b=pCxWJBIDDb/niM3lINDUbs3g//I8inI+qdgG0yxhUugKMX3Mmsn+NwuYDLQxweRCnAyd
-	 sGLEW+uBLDXgMxtuskpxf4FPOV1/MnoFaYLfuTeFszfdCZlaBbhQBioEGcpGnOHLUdaCe
-	 okfsV0CpJdxwnA1hmkZuhHPnuXtbPD22q40iCfWpM44Fil/U110tDKrf8Oeqa6zUFSYgS
-	 NeJjcmxu4xWoLPZDpe1rjiT4Kj8AkjSt8afKEnYMvllq1gayTbOcAkK9U07px3TQkSYoE
-	 VRrnAw7D9BfzVAgS68ODiznkxpfDh4CmslNc4jZ+ZpJ7v7CFAdirSVc+x02B+EfXKxw==
+	t=1796932691;
+	b=q5Pq/Jcs+e56jhc/aQyOXIsHP985U5mf9Qr7/FqP+1BD1uCSQTTnTgPtUYJrks5d6eBL
+	 qPI3S/lW2ZuDzQsLXodOkZZdh3yq/CfZ77IQaN8P3KplCJY/5z9DbZsXP4/R29Il1JBgK
+	 ind4jMyzfeGfNfY3wmBLrWpmmA5hSr1g72pqrvgeFn8IYVnPlWWh2ZMNifLJy79dhyjZW
+	 3hF99PDrqfNBKoWfTPG61V2XksMIzNeZvJn5j4SoDtH7ypDgrsAitfKGZFalDekoLFcKU
+	 ZIkCUgy+vC8iqd7nIzI8qUh4jv2PhioEsKyLeWN4Kt2/KZ9bA793GwAXLQriaYq1k1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932637;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bVmB7WdMqgywhQLRr+p6tvomVyrAkpgYO94TXVYPx/U=;
-	b=ieYC9R1LU7IPJwYnl3UjNCfSLe8w+hq6yxZaOdR8D+DEBMrEsZ1TMAct2QIv2OUujoyF
-	 MDf6OJZGQX11cLLSmeAe8FdHFyKibxOz7BRrJD+pw9dE8T2JoEcVy60HNdnOC2H4wabGQ
-	 6vayDMCfsM6KRzsuKlELo1rCHDGtLBpLMxaLhVcokuKvpsFKMOJ0LBMiYEEZXqCpGWHHm
-	 iSR6ObRClziO8AJmT+JIPNZm95DGAfQma1+iqqFiQdykvxwqw8Nk1ZhVzW3G8P33n93Fr
-	 7jC8HwIF1JgICWNsCs2Y7dOJRT0UpTVLzathiHVXZbJmOzK3fTIeDrex2Wgphvh9xpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V/+ai6yWbxtTpHgRnz3MaKd2EVDLhKmPIMeLyx2fsjs=;
+	b=RIGZ9sci5x0vrhG6cLLrh2nwNLbL25bR6BbRdli5hdknqO5yy/E5UmaUfTWeL8kaw2oa
+	 lcUL6txIi1lkazvDUNu2EpXG/8F1LaBCVNCqF4faMuqOvWq0RCxLGeJBP9ubSFXXfblY6
+	 LknOwWQknd7bTVtjHVXkWYBwOjZLIYRJI+F/sJN0Gb6tCiarTmHLNHtJXw8YY7sIG1IJz
+	 dGE9hIiQqrdD81ws4PXZMUVPojzihQ+fNGLICDgRrvrKNmMctRXYY2Vq9I8UlkrcXAKYN
+	 zzEFvMinRWpbb848GNDmZfLpS2U1JL3Ij3njOsUlkGxNaO9xzEVFcWUh8PX3m9G71ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hatEkoK/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BTjFhgML;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31939606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA2A606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA2A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hatEkoK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F771F00A12
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:57:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932636;
-	bh=bVmB7WdMqgywhQLRr+p6tvomVyrAkpgYO94TXVYPx/U=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hatEkoK/4yIbOI5pFMSoLTIzH0tEEFc/28dKxLoQBbQ3pcnR2wHCF1Rwrbb6B7bJk
-	 VEC4tBTy+VnSGLE0hfYzlexOrUyMJkN5Kgv4tCcHOxafc/3shaTuVaZ8dgqpQCXzH9
-	 YNfq4++EyD3EZxFUVwONMq28JAtBzxHQYIF/p95ewYIOYW71VR5yEyJbLq29vHVlc2
-	 AG8XVxf0Uy2lmmfs8X+CW0TF6qNwMM4kVSGmi8VwTQonToPN1aW7ZXGiwH7+urI+Tc
-	 bZ5KQ/xFBwnD+5v0nFNulZSehauqlQuo4dc0OtPdsdi/yxl07A/3Wab8Xh7humF35f
-	 KNCCELV0aDKlg==
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5552751333so32775366b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:57:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHpgA68/Y+oW1VQOp3dE9fnHS7a7RVj6jVFJQ4PJoLYy5Wak3tGlgwxOyc5ySJIXDhn+J3W74th/1uLKjY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEd9DJEalituLDb7j6v1Ghrj3SrpqP+LkqOXzBlIH2A+gSx6kD5
-	YUi+kIrf0m+uQCWk3ROghRUblSi8tjJt0tYFpzwxSRVvwuQluEwgLCQptq8BZ69gsEBeewIC2nT
-	zem8154iaYGvUQL0A1A7x0sOZGgFz4Xg=
-X-Received: by 2002:a17:907:930a:b0:c55:6b54:5ed8 with SMTP id
- a640c23a62f3a-c55d10e6c05mr22451566b.12.1796932635625; Thu, 10 Dec 2026
- 11:57:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BTjFhgML
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a4128725so60063e87.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:58:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796932689; x=1797537489; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V/+ai6yWbxtTpHgRnz3MaKd2EVDLhKmPIMeLyx2fsjs=;
+        b=BTjFhgMLgS9qu0g122KRfKinMLqNZNr8FOgaIdcwcFGaq+pThiy2ftQTOlO22m3mfi
+         tWHRX4N+EWcl2hAwFV7cVPSTb/nCN1bQLb9Yy3S6EHXmd9ow6yFRVM5ja+kdwmGOvLnI
+         aWNtP2O+c3XFCgcOyol4tEkfWjTjdh2dRZ0emlWh2RHXX+X+LaBxWvrXidryTBnkRrvI
+         SB9Q3FvUvLYvJ++f5a0Lz/sk7K1nk/zkLc+DiMLyYxU2NRJvDzuzQUxt+QMyuIY1QsfY
+         RmxZZLWe6s/qAbRtn40T2jywqJtAgtwX72y2VIUKsc7rwKxRX+5qo6idlkMTj/xfW/A/
+         U4cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796932689; x=1797537489;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V/+ai6yWbxtTpHgRnz3MaKd2EVDLhKmPIMeLyx2fsjs=;
+        b=gJmaiXnesEdj5bVvTRWc+PKM9FuC1urm7u9h7/jDk4LPKgYuNktINmWCx/UWlCd0S2
+         nKxS/bEMSaiSUOO3KcRP3Zt7dHlvAzSeH+8Uy+9Ch5NKG6gm2JQ9sLK6ygrqCl/tpWOQ
+         4XF8WkwSF5lLAJMxpM1eky08olqxkJ6f/RXqNbaynBtHKKRY3KlXzn6hviV8tn7Dh86K
+         jAIKh03qFTzIM55pru/zAyYnF6k9NBKIVb/qY/vjwidiIMhraBNbGXdoxI0M9umzF/c9
+         whV6d5owyA9DTc7+OZBcLbUrZP4Q1+2Z0tXnIOr+gIoH1r8qpM3Bg3YV0YsN62I5jqsc
+         r4kg==
+X-Forwarded-Encrypted: i=1; AL+hErHQI1BuXh+l+k1qa7E7/LpacpnCvSYoV4Fmj7kLK/CNyTj62TZNLXI6CrkeYInXr3xndVYGuYd9CBdPh1c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmAuFJu+AVGLrqPd4pORQd3lH5gZBCmhZKnBbxAGVFoSXTd8CM
+	jg4AcNK1d8yESwMQtbAieSjh1rS96k+Bnc+mp1MoC0rVmgYMldD493uk
+X-Gm-Gg: AZFdTZeSCqODFi8PAb5FWFW6mcAJPwPoqwa/CkkV54TUo6yQEXaJJqFjlPw65bc/Lci
+	sOvTbv+4+eKwvxyjp1dQpuHFl0SJprwIxGdjC9bavIgZad2ZiUj43j1u+uGCx5H5cpUID4L6G4T
+	Nq2AeGrnDE73sVJWCGj2fVFvDj8a3oHhcIxF9Xg/C99Oa2ZXD9XMStXtXWg/4KTt8+kcLONm/9j
+	ODjO85hFIYipSp2GvJBirREBaed6jlcCItg80Q+PlMggctkuYg5S533X1Im3I4uu9XQ6euC6eFn
+	pZjQZgmNYakVDn8fwrQL5UzHbe21mDU498QCIrW2tUPkw44uIPaklAEPrJztnHh1Kl3nv0Z6g2H
+	PV1SHEqpYvwfkCkx0tnEWgaTd1vPTfjPHMuE5yKWpR7qTElY115RIK9Raf7brS089s1HhYeo7ow
+	s4flVBkUUdxRSKDYBpAjQNroBLRxDmFozp/zOsT4w2xh18Jr5JYKsKw5+jcpiG0YTfxxU4+8YYO
+	spOteWgq21eO8LokluKyaEgFvHl/wdwWiifhuMlGmGg0DQPYE/f966hlQMnwNsz/99Q89lclkdk
+	yL+d5BNNW+m0wSLd8sVQYxA3BVmU4HMDr3rtVucMYvUPrOnc
+X-Received: by 2002:a05:6512:a8a:b0:5b7:f75a:ea68 with SMTP id 2adb3069b0e04-5c505533d95mr68712e87.35.1796932688860;
+        Thu, 10 Dec 2026 11:58:08 -0800 (PST)
+Received: from i-use-arch-btw ([195.131.203.227])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a14987sm87958e87.13.2026.12.10.11.58.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:58:08 -0800 (PST)
+From: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] fs/ntfs3: accept $BadClus:$Bad one cluster past volume end
+Date: Thu, 10 Dec 2026 22:57:57 +0300
+Message-ID: <20261210195757.9654-1-svechnikovstanislav8@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,130 +95,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
- <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin> <7ia4cxrcizu4.fsf@castle.c.googlers.com>
- <axrj5JJbBDtYRdjU@tiehlicka> <axrlo3Bt1EnMX7gN@gremlin> <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
- <axr09x_uHPbyGMqF@gremlin> <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
- <6b61a4e0-40eb-49b7-9473-2e067111adb3@kernel.org>
-In-Reply-To: <6b61a4e0-40eb-49b7-9473-2e067111adb3@kernel.org>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 11:57:03 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMUDJxtSR08ZmXS1QFnP_NPhkoORXnTaRsx0nWwfHGb1w@mail.gmail.com>
-X-Gm-Features: Aa3M54rIAHqLRnzOU4dBgiFKpPRngjr8F0FLhwH0vPdenL9CqtQi4nDG1YN-Onw
-Message-ID: <CAO9r8zMUDJxtSR08ZmXS1QFnP_NPhkoORXnTaRsx0nWwfHGb1w@mail.gmail.com>
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:52=E2=80=AFAM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
->
-> On 12/10/26 20:33, Yosry Ahmed wrote:
-> > On Thu, Dec 10, 2026 at 11:26=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@ker=
-nel.org> wrote:
-> >>
-> >> On Thu, Dec 10, 2026 at 10:24:30AM -0800, Yosry Ahmed wrote:
-> >>>
-> >>> FWIW, I agree with Michal here. We can certainly use stats to start a
-> >>> discussion, but I don't think it should be the ultimate decider. It
-> >>> should be the people maintaining/working in the area, who probably
-> >>> have a lot more context about why certain people could be inactive.
-> >>>
-> >>> Yes, maintainers can be reinstated, but it might feel like an uphill
-> >>> battle that isn't worth it for a lot of people. If someone has to ste=
-p
-> >>> away for a while and then have capacity again, it might be
-> >>> discouraging (or just not worth it) to have to fight their way back.
-> >>> It's easy to lose people this way.
-> >>>
-> >>> Not saying maintainers should be for life, but that people should tal=
-k
-> >>> about it and decide, not solely based on the stats.
-> >>>
-> >>> Just my 2c.
-> >>
-> >> My feeling was that over a year you'd even out the totally understanda=
-ble
-> >> situations in which a maintainer might temporarily not be able to enga=
-ge.
-> >>
-> >> However, thinking about it more, I think I was wrong to front-loaded t=
-hings
-> >> here for 6 months (I was hoping to get a sort of rough trend that way)=
-.
-> >>
-> >> So I will send a v2 which considers only a year without the 6 month
-> >> front-loading.
-> >>
-> >> I think in light of this in particular, that will leave Roman excluded=
- from
-> >> the series in any case, as it's clear that such an agreement does inde=
-ed
-> >> exist between him and his co-maintainers.
-> >>
-> >> Again, to highlight, this is purely a statistical thing + not intended=
- to
-> >> be a negative reflection on anybody whatsoever :)
-> >
-> > Thanks for reconsidering, but please see Roman's other response (which
-> > I also whole-heartedly agree with). It's not just about the time
-> > window.
->
-> Well, to a big degree it is.
->
-> As I wrote in my other reply:
->
-> "
-> Maintainers that are permanently inactive are not maintainers anymore, I =
-think
-> that's clear. I'd consider 6 months already borderline ... but life is fu=
-ll of
-> surprises so there can be valid cases where that's not the case.
-> "
->
-> So sure, if we expect people to actually maintain again soon, there are
-> certainly cases where we should have exactly this discussion.
->
-> If this whole discussion encourages people to actually maintain again or =
-review
-> more, that is *great success*. Lorenzo's push then actually helped remind=
- people
-> what they signed up for.
->
-> You say "that people should talk about it and decide, not solely based on=
- the
-> stats." -- and that's precisely what we are doing here I would say?
->
-> I mean, this is patch review. This stuff is not committed upstream yet.
+Windows may create a volume whose size in sectors is not a multiple of
+the cluster size.  In that case the size of the $BadClus:$Bad stream is
+taken from the sector count and its allocation is rounded up to a cluster
+boundary, so the stream legitimately ends one cluster past the last
+cluster of the volume.
 
-Some comments on the series made it seem like this was a data-driven
-decision that was kinda already made, not a discussion. Maybe I
-misread the room :)
+For example, a volume with 512-byte sectors and 4096-byte clusters can
+report 500101401 sectors, that is 62512675 full clusters plus one
+leftover sector.  Windows sizes $BadClus:$Bad as usual:
+
+    Data size:        256051917312  (500101401 sectors)
+    Allocated size:   256051920896  (62512676 clusters)
+
+Such a volume is valid and both Windows and ntfs-3g mount it without
+complaints.  Two strict checks reject this stream:
+
+    commit c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
+    commit 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()")
+
+so mounting fails with:
+
+    ntfs3(nvme0n1p1): ino=8, mi_enum_attr
+    ntfs3(nvme0n1p1): Mark volume as dirty due to NTFS errors
+    ntfs3(nvme0n1p1): Failed to load $BadClus (-22).
+
+chkdsk, including "chkdsk /f /b", does not change the stream: for
+Windows the volume is not corrupt.
+
+Allow the one-cluster overshoot for the $BadClus:$Bad stream only.  All
+other attributes keep the strict volume boundary checks.  The stream is
+sparse and its initialized size is zero, so no cluster outside the volume
+is ever read or written.
+
+Fixes: c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
+Fixes: 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
+---
+ fs/ntfs3/record.c | 30 +++++++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
+index d7785f9..68826be 100644
+--- a/fs/ntfs3/record.c
++++ b/fs/ntfs3/record.c
+@@ -189,6 +189,22 @@ out:
+ 	return err;
+ }
+ 
++/*
++ * Windows may create a volume whose size in sectors is not a multiple of
++ * the cluster size.  The size of the $BadClus:$Bad stream is then taken
++ * from the sector count and rounded up to a cluster boundary, so the
++ * stream ends one cluster past the volume.  Windows and ntfs-3g accept
++ * such volumes, so tolerate that single-cluster overshoot for this stream.
++ */
++static bool is_badclus_data(const struct mft_inode *mi,
++			    const struct ATTRIB *attr)
++{
++	return mi->rno == MFT_REC_BADCLUST &&
++	       le32_to_cpu(attr->type) == ATTR_DATA &&
++	       attr->name_len == ARRAY_SIZE(BAD_NAME) &&
++	       !memcmp(attr_name(attr), BAD_NAME, sizeof(BAD_NAME));
++}
++
+ /*
+  * mi_enum_attr - start/continue attributes enumeration in record.
+  *
+@@ -202,7 +218,8 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	u32 used = le32_to_cpu(rec->used);
+ 	u32 t32, off, asize, prev_type;
+ 	u16 t16;
+-	u64 svcn, evcn, data_size, alloc_size, tot_size;
++	u64 svcn, evcn, data_size, alloc_size, tot_size, limit;
++	bool badclus;
+ 
+ 	if (!attr) {
+ 		u32 total = le32_to_cpu(rec->total);
+@@ -310,6 +327,12 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	if (t32 && le16_to_cpu(attr->name_off) + t32 > t16)
+ 		goto out;
+ 
++	badclus = is_badclus_data(mi, attr);
++
++	limit = mi->sbi->volume.size;
++	if (badclus)
++		limit = ALIGN(limit, mi->sbi->cluster_size);
++
+ 	/*
+ 	 * Check start/end vcn.  svcn == 0 with evcn == -1 (U64_MAX) is the
+ 	 * sentinel for an empty non-resident attribute (no allocated
+@@ -338,7 +361,8 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ #endif
+ 	} else {
+ 		/* Check out of volume for normal attribute. */
+-		if (evcn != U64_MAX && evcn >= mi->sbi->used.bitmap.nbits)
++		if (evcn != U64_MAX &&
++		    evcn >= limit >> mi->sbi->cluster_bits)
+ 			goto out;
+ 	}
+ 
+@@ -370,7 +394,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 		if (attr->nres.c_unit)
+ 			goto out;
+ 
+-		if (alloc_size > mi->sbi->volume.size)
++		if (alloc_size > limit)
+ 			goto out;
+ 	}
+ 
+-- 
+2.56.1
+
