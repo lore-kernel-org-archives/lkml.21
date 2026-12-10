@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864682;
-	b=4pUsaaGjtCgAEu/ftNzeLDBDjh5CXEZpIfFQrW9a1OOg3EuiH/ZPWK0vi7QVfp/2JjJ9
-	 3Z32zzbhEguigqfZ9T9C8sQe0QeDlYx3lPlvCmXwP5VBnwwaIntnB8eTnNmEgIYWeBId1
-	 5vSRhdK0kR1gHcFdEiH0nCUJ/pIq8tW7lEKkiQ1aHAAg4MUjpM+yE9nAgK7bow9/unD1G
-	 fMALW6Q/xi97oqnn7kamacwrj0l8RIwSSjljCf30yX815RBe0tdbYVrrEqbGUPM1aKaRN
-	 tvKq6y+l99quHs9/OQEJwb/JPJdO3N5/oKp/HIJD1X6a7nSBGtmxHVAA9c1Na1YcMWg==
+	t=1796864684;
+	b=UEn2SYSf9NKfiqj5A9Xw5h+fv1UqZ0XTw3yXI0OnDDdERpN3BwhkeVkg3hDXVqJMNAkh
+	 atXvRn6Nrbj3dB9T3HxOUzeC7jCod5mQF3F05iYM1wyo/q38unwz2ZIgw4ItYtPbbWPbZ
+	 LXGqHn06kwReiNnx/+GDBjvrpy4oGbMnFj71bB88gJzeZT2fldzIT49zHz01A+Mr6n8L/
+	 ut9ibSFl6K2Jk4GYsxwL2n78UC2GYDD5Nug76nRXvLvfN6Dh318Hd1GB0dPlrTAK5Hiax
+	 nFeNFeE3pf2NM25WECQrV3QCfZ8APqz+5RO7yhT697R+7H7bmGl7K0JRZa50YvZCPIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864684;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wFMTDNTos2s3/jJaiN5JIdK1kVFrwZMsyu+C9wwSfKA=;
-	b=ok9WxF4HtMap+1UeruynIOYJ/8ezWZf+6Jbedq9jBPNLiyeLdoO1s4cwNYkrgpMYEJ9v
-	 WV7tltAZCeUnCDe7W06fKk0oWNdlhwnoBKx6kyQlWW5akM1Q7XbWvqODIHWYqCGGekyrr
-	 O9nW142hgEmxuo3V0Os7ZdeixbgrNxcADfamZndLxDASL1PipY56F/ShUwUF4AwlnGjxA
-	 myQxPHvoaeoPZe92165TA+R22coj437K6DZLyOvLdzCQp06FNhEuwZffoBPg3MAKhN88b
-	 MA4zvJUB8mtl5ogF+gtOfV01oyMVfUh08FZXZOVe5V09UTWfB3ohVqm8aBO6a81Yopw==
+	bh=qU2FZAs7jNmhjwhloAeK9+qwk2/XUUpJoQb1sK3i8/4=;
+	b=lbyMvnvRq0yCIB6ZF7cgHadiT6KWFrRvg0TV+c4vKckVtOIKReEuBb7z0yPqccJsYRsV
+	 P2b0z7xNhgA8hjaZubu0+qG/IRgh90TwPy9zmdBmEqjOUi2/suKqHlIdEfcGQLQDpJ+xH
+	 lbYyzKjetLbOp7GeXquH35K9E0UqyjFKf8ZjR79U+gbeZNegCv83mFyfhHSIZ8dRaXUzT
+	 53M/P9C27+ddfei3odOCwrUqOLDc/sWocWFMawmvFPjRdvL8HDmJTFg06aBNTQc6g3Ksp
+	 hu2KpC9bLMhJQv8xlJ7AIE44U93px1juEXTHJkUDnbOyU0B19ajuHHdbJBmpXoxzKQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJrg5vQA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkzbUK0G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A02E606A338;
-	Thu, 10 Dec 2026 01:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2560A606A331;
+	Thu, 10 Dec 2026 01:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJrg5vQA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE8F1F0092B;
-	Thu, 10 Dec 2026 01:04:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkzbUK0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0FF01F00A12;
+	Thu, 10 Dec 2026 01:04:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864682;
-	bh=wFMTDNTos2s3/jJaiN5JIdK1kVFrwZMsyu+C9wwSfKA=;
+	s=k20260515; t=1796864684;
+	bh=qU2FZAs7jNmhjwhloAeK9+qwk2/XUUpJoQb1sK3i8/4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SJrg5vQAlzo4wXHTOzX146Qeei2yT0996CJjcIa6I0lSAndhNJjgImR3YcaP5aDnt
-	 Sr+p3LHYcfWznb4N+xQrX7pFWLRDFaBy/rU99M3uFruT8XmmhwOC2lqiSoSXmQ8qUK
-	 kv7CMP6Y9mf10GkH4umz1FpPWWGAnNZmmxn1gFiG/wW0QFbGC3rPuGGIpf/kFea/KK
-	 6okL1BBlXNjQFIghRbGEDjNlmcezmm/dT0voi6z9SCJD33Vtod7JfVbruBEVjx8ctw
-	 ISmv46fpbtOKR6k/Wdy3W+Jmtmm4kOMW45esXzCKvhufjQZqnTdIyjUm6+5vud7wqi
-	 jMxKWfjMVp1dw==
-Subject: Re: [PATCH net-next v11 2/5] net: phy: fix three paths that unbalance
- a postponed PHY interrupt line
+	b=GkzbUK0G7vSp8MP1Kd/9ZAgiPeSTQIhkp2F0THS53lBxx1roqg+8g84TrWXKsiQsT
+	 lQnlNC867ilx36ZnEIU7dVI3j54helkPdpsb64JzSAiBK1SJ5MQnLSB3qEaoH8Jb9H
+	 Zamroxk0LVqTa0op+GHal+9mtvOarO5mUmSTSv8kcLh/uhfQkkPwpRC2Txzm0B5ZSQ
+	 Z+WBSfW12aZkUq97lQUpLYP9AeAE9hBbBvWruP8U1PfP114yRnE3B0MG2pvvUCHQ8s
+	 QczGuGKzKaVtfhT4iXYh+SM4QpWmhyL1Fq3w8MxbaYemEVv5Hag46T8Oy5q7JQfopo
+	 o5cZaBy2Y36FQ==
+Subject: Re: [PATCH net-next v11 3/5] net: phy: stop postponing PHY interrupts
+ when phy_suspend() fails
 From: netdev-bot+sashiko@kernel.org
 To: iav@iav.lv
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
@@ -53,10 +53,10 @@ Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
  netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 01:04:40 +0000
-Message-ID: <179686468035.3148.16097536036334260040@kernel.org>
-In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-2-599e85d37092@iav.lv>
-References: <20261207-b4-phylib-mac-pm-irq-v3-v11-2-599e85d37092@iav.lv>
+Date: Thu, 10 Dec 2026 01:04:42 +0000
+Message-ID: <179686468219.3148.2414302734350991211@kernel.org>
+In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-3-599e85d37092@iav.lv>
+References: <20261207-b4-phylib-mac-pm-irq-v3-v11-3-599e85d37092@iav.lv>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -81,117 +81,89 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] On a shared interrupt line, mdio_bus_phy_resume_irq()
-  (drivers/net/phy/phy_device.c) can still call an unbalanced…
+- [Medium] The new error path in mdio_bus_phy_suspend()
+  (drivers/net/phy/phy_device.c, the `if (ret)` branch after `ret =…
 
 --
 
-net: phy: fix three paths that unbalance a postponed PHY interrupt line
+net: phy: stop postponing PHY interrupts when phy_suspend() fails
 
-This patch fixes three ways a postponed PHY interrupt can leave its line
-unbalanced. These are a second thread run that disables the line again,
-phy_free_interrupt() before resume dropping the line to depth 0, and a
-polling fallback skipping enable_irq(). It records the disabled line and
-adds irq_pm_lock around the request, free and resume paths. It also
-clears irq_rerun when irq_has_action() shows the line has no users.
+This patch changes mdio_bus_phy_suspend() so that a phy_suspend() failure
+is handled. On failure it undoes the interrupt postponing and restarts the
+state machine, since the PM core will not call the resume callback. It also
+sets suspended_by_mdio_bus only after phy_suspend() succeeds.
 
-> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-> index 4c415766f7ba7..85d1b7e10d512 100644
-> --- a/drivers/net/phy/phy.c
-> +++ b/drivers/net/phy/phy.c
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index a608910a2eb62..ca9b7bc4e06a9 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
 
 [ ... ]
 
-> @@ -1487,6 +1491,12 @@ void phy_request_interrupt(struct phy_device *phydev)
->  {
->  	int err;
+> @@ -385,9 +386,20 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+>  	if (!mdio_bus_phy_may_suspend(phydev))
+>  		return 0;
 >  
-> +	/* A line without users restarts at depth 0, so our disable is gone */
-> +	mutex_lock(&phydev->irq_pm_lock);
-> +	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-> +		phydev->irq_rerun = false;
-> +	mutex_unlock(&phydev->irq_pm_lock);
-> +
->  	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
->  				   IRQF_ONESHOT | IRQF_SHARED,
->  				   phydev_name(phydev), phydev);
-> @@ -1514,7 +1524,15 @@ EXPORT_SYMBOL(phy_request_interrupt);
->  void phy_free_interrupt(struct phy_device *phydev)
->  {
->  	phy_disable_interrupts(phydev);
-> +
-> +	mutex_lock(&phydev->irq_pm_lock);
->  	free_irq(phydev->irq, phydev);
-> +	/* free_irq() shuts down a line left without users and the next request
-> +	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
-> +	 */
-> +	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-> +		phydev->irq_rerun = false;
-> +	mutex_unlock(&phydev->irq_pm_lock);
->  }
+> +	ret = phy_suspend(phydev);
+> +	if (ret) {
+> +		/* The PM core skips the resume callback of a device whose
+> +		 * suspend callback failed.
+> +		 */
+> +		mdio_bus_phy_resume_irq(phydev);
+> +		if (phy_uses_state_machine(phydev))
+> +			phy_start_machine(phydev);
+> +		return ret;
+> +	}
 
 [Severity: Medium]
-On a shared line, can this irq_has_action() result be out of date by the
-time mdio_bus_phy_resume_irq() runs?
+This failure path restores phylib's software state. Does it also need to
+undo hardware changes that the driver's ->suspend() made before it failed?
 
-The only places that decide whether this PHY's disable_irq_nosync() still
-counts in the line's depth are here and phy_request_interrupt().
-irq_pm_lock only serialises this phydev's own paths. Nothing updates
-irq_rerun when another user of the line frees it and requests it again.
+Since mdio_bus_phy_resume() will not run, nothing here calls
+phy_init_hw(), which re-runs config_intr, or __phy_resume(), which calls
+drv->resume.
 
-Take two users A and B of line L. They can be two PHYs, or a PHY and
-another device:
+Take dp83867 as an example:
 
-1. A postponed interrupt makes A set irq_rerun and call
-   disable_irq_nosync(L).
+drivers/net/phy/dp83867.c:dp83867_suspend() {
+	/* Disable PHY Interrupts */
+	if (phy_interrupt_is_valid(phydev)) {
+		phydev->interrupts = PHY_INTERRUPT_DISABLED;
+		dp83867_config_intr(phydev);
+	}
 
-2. The MAC suspend path calls phy_disconnect()->phy_free_interrupt() for
-   A. B still holds L, so irq_has_action() is true and irq_rerun stays
-   set.
+	return genphy_suspend(phydev);
+}
 
-3. B frees L. It was the last action, so irq_shutdown() runs.
+dp83867_config_intr() writes MICR = 0, which masks every PHY interrupt
+source. genphy_suspend() then does:
 
-4. B requests L again in the MAC resume, which runs before the PHY
-   resume, and __setup_irq()->irq_startup() sets desc->depth = 0.
+	return phy_set_bits(phydev, MII_BMCR, BMCR_PDOWN);
 
-5. phy_request_interrupt() for A sees irq_has_action() true and keeps
-   irq_rerun.
+Suppose that MDIO read-modify-write fails. Then phy_suspend() returns the
+error, and the new branch unmasks the host IRQ and restarts the state
+machine in interrupt mode. The PHY's own interrupt mask stays all-off, and
+phydev->interrupts stays PHY_INTERRUPT_DISABLED.
 
-6. mdio_bus_phy_resume_irq() for A then does this at depth 0:
+Would link up/down events then be lost after the first state machine pass,
+until an ifdown/ifup calls phy_start()->__phy_resume()->dp83867_resume()?
 
-	if (phydev->irq_rerun) {
-		phydev->irq_rerun = false;
-		enable_irq(phydev->irq_rerun_line);
+Before this patch the PHY was also unusable after a failed suspend, so
+this is not a new breakage. The -EBUSY WoL return from phy_suspend()
+happens before drv->suspend runs, and this change fully handles it. The
+gap is only for drivers whose ->suspend() changes several registers and
+fails partway through.
 
-Wouldn't that hit the "Unbalanced enable for IRQ" WARN in __enable_irq()?
-If a third driver had called disable_irq(L) in the meantime, this enable
-would cancel that driver's disable without any warning.
+Would it make sense for this branch to also reinitialize the PHY, for
+example through phy_init_hw() and phy_resume(), or should drivers be
+expected to roll back their own partial changes on failure?
 
-If nobody requests L again, irq_shutdown() increments depth, so A's enable
-is harmless in that case.
-
-This looks like the same "phy_free_interrupt() before resume" case that
-the commit message describes, reached through a second user of the line.
-The commit message says:
-
-    Races with another user requesting or freeing a shared line can still
-    leave the enable unbalanced.
-
-Is that wording accurate? No timing race seems to be needed here. The
-normal free and request order across one suspend/resume cycle is enough.
-
-Later in the series, "net: phy: run a postponed PHY interrupt handler
-directly on resume" holds irq_pm_lock across request_threaded_irq() and
-checks irq_requested. That covers the same phydev being requested again
-while it resumes.
-
-At the end of the series, phy_request_interrupt() and phy_free_interrupt()
-still use the same irq_has_action() check. So this sequence still seems
-to be open.
-
->  EXPORT_SYMBOL(phy_free_interrupt);
-
-[ ... ]
+> +
+>  	phydev->suspended_by_mdio_bus = 1;
+>  
+> -	return phy_suspend(phydev);
+> +	return 0;
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092%40iav.lv
