@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890105;
-	b=Kv+7jZa4azqoB0By+gG86ghC39WRPo/UkeO5E/iW7z8tDhquu5ouVwhWZ9LTxciJuVY5
-	 qrkSmobXGCLfsGMBCMjk3BmeWl2CpT2Hn2sOnZxRDCvv9kRLk+0ddQ2moH1ThgnbZiQEQ
-	 GyEiEXMRthOBfP6Qislah09McmNTpoDMqctZQDDM5a+WtuGh/hon/Vml8sD/6NYEzWskC
-	 Y41/lrNcTJZmWkbDM4HBuepJoaS0Ri8PTtU6XTOzJtJJ5DbQgwajhP4qRGUSZqPUUrRdy
-	 iC32EYetax2Bs7+7vCyVOtisX5+wgTghtm051KFBJXjpfryBBSopg/5PrFiIT6PtXrw==
+	t=1796890106;
+	b=o1r3DO4JeJn3HNbU7kmoYa1wxHPqJ03qrwn2GywHYztgE65Mo3jZVFIk7XXVQGvfxR54
+	 x3yb032+DWaZxu+posx8Q4G8huCTanQrCcfcsGJtzq5hqyTmtyRH9SJG3X9HWCYMrvAYm
+	 A9UsckQFnGVSFhqfFqQtIerC7QjZb8Dw1Hw90NRiRO4gw3BPOSqQHqrZkFvKcEYZgpJ5q
+	 kYzuPY+lJBnnhO5IAuoXIGYwRsxFJAhAzyeQriXv8M/+1nVOZq+AjpsVHgtg8pRwv6h6x
+	 yhVwY5tPwYrocb0dgZzXuhiQF+/EbQA6kx2c7wkuiA254DN44z9OFh+HUel0tMA6BnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=;
-	b=BP+GtwHWy99U126KN/fWo5lYn4+xnQTHpWLCv5p2STbVNCYxIB0zDVfP2FMCVBZKeiw9
-	 JWSqfZPw1PEdbV4jBPxD8jg1X1lG4TcykJ6WQVBiXZGzYehUf0xlDrlCGfzeu7OMpYHgH
-	 gREeDKOQ+yY82AZsFiLpY5PYKLzAVxJ8zo/zYarDwMCp62tKDTpD9a9aD2/Mhh7BZEaV2
-	 qi4SV63pTgT0OdX15l+VILOmmRKQgB0RDjmwhEeh+N4Kku/aoRg8QAn8TGb5e46mA/533
-	 5TirmzNH7D991HshWv882tQ9rCp3WriL97fNT8ovGrs4CPhRR3rXSjyWB/F1nVAaNHA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yK5ImXpcA6ttddT+ChZbfXHJtIsrUNAmi4azoIbN9jA=;
+	b=RmG5zCyNYK/eusY/T4NnfJQjHgi63svzDLEmRnqQ5156k1Cm11n/OY8w7lY83Cbo7geg
+	 L/FqZUHPVD/e9fMpk4eej/3ezBLVSLW/Y3X9fHg0KLN+EDPV5PVg+ygamE4Ec0/mNG3Oz
+	 jOxhnHBD3OuRzu8edS6fR9eLVyTDmnBTgs5iRMV6Y/kvqFwT1L+9ANbS2pAEKmDOhPHxL
+	 puIjEdWvpjHSGOK+ZOV8enWRQzWFoGh0cWCnbuvzIjDqsnm8z9Gb9Nqj7UWTKg9o3Xjln
+	 52AJBbG4Q03EAwMSybrPcut19WjieORhssYVbDSfQ5DiPlu7jW2k3H4j13MveBZ8Lkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJiT3XOs;
-	arc=none smtp.remote-ip=74.125.227.199
-Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOyhBY2P;
+	arc=none smtp.remote-ip=74.125.227.129
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67370606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67370606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB1E606A330
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:08:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB1E606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJiT3XOs
-Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce14f6ba48bso330506a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:08:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOyhBY2P
+Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b83df6aef6so832314a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:08:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890104; x=1797494904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=;
-        b=gJiT3XOsisULGUPr3KQcbOl2iW+l5PuvSrcqM+LzeGyfV+C9L5jbEIAXYaboEZTGPr
-         H3y6ILwIXTuDYE6HvbKDFM/kJovTkgRYO1bvsjIazOesiudO1fCJKF24dGfPZs+mTGsY
-         hOHUIC8P10L7bkhhcWFpnxaNeJLtiQkvB7uQmxL6QBSnatxdD8G758uS0AUis1uDaO4M
-         nfU8SWL5HZ2N/mg3H+acy0diohJXuKJPUmCkk319HJFkpkFfq+FjIPjj6ydHw4MQ0+Qv
-         jNzbwpLB4QYq1VjOOkd+4lXSHQinIdYs5EYT7ma2fBSPkibJkP9cCIhsVAKpHJNn2jg9
-         Uvfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890104; x=1797494904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796890106; x=1797494906; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JKjxNwc4JA32Mbb3SEtl9aagusvyWh696rW9onQmpnQ=;
-        b=Iby0W5Hsd1B+8BRVq04plh069KPDYskuusJ8jZjZUD94xAOBnm40ydOXhNiZvAtBN1
-         q8rOnMayGXIrPNxmSO/r3UJa08amUTziTIG95r/NC4dNqC5mtZG/flg5lNG8B/4N8djK
-         Ff3NlsvMbYvhXhuzCoHj0sf5GiCD7qb8yWa4k1/yaBZ1uFfAzE2cCfzlkp1kaeM1bb9u
-         HOnCFz+Tlkw4FW+MnQoUs7CT6wn10TDT3KkW7LhU5KxtCWEdRdVgxURLglyudxqG5tBq
-         KoiKw9MqDYbqNYM6dSSgXj5XrgQyoDuFb+2dRzepAPecOZvPDvWetivtJYmkPfTqKJkK
-         ReXw==
-X-Forwarded-Encrypted: i=1; AL+hErFwjU5eJdH/bl/31yxd1mFUKhVD5NhMAdMhJnIxTmKO35kVNZf8Ph80KwYA304ij0HxOh+B2SPtEvvQt7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHncJKhcHs+dj2MWX/iZvTCEfw14aiu7XKE6+94SrRKj6q4yVl4
-	plvwe56hu9XqFXSXEIqGjOFbQT/eXZhZDzRvONWhHKPGumMD/HHI34pV
-X-Gm-Gg: AZFdTZddoISSih7RjsUSpR3pIV6Z2b42iS4xl07sllZNy7gpJj3oumIBJzPbLkzV2Qm
-	zIKmFNlQ2PxxEbf/0yzbB818/ulkIqqPXCVqrDaY+6fhIgfMwSPL2KITWIR3pqwvACyqunwqKYg
-	Yb5Lkc8pNNS5RQdFoElyzmg5yVqHKT7d/zxJAaVX2wwUKbSRmk0bfbUgAvUy4lUgnpuuRUQ6gHI
-	Oh/rl6JSiW19koHwrAD+7xtQxkYHHo+C5dZP3KRijMaM7U9m/juZTALmnozqVr/vlAq/LBCyqZq
-	u+2AnmjEYO9u9+DzWyAeMB6L6kZNXCbnC40zDJUSngWW6lE6EcWgHdSRyDxDSl/ro/hxtKUL8By
-	1g/3dlGR2lCZ7aB3SBLpIGIv/oXSZDbfPnTVJlB+Vbbp3nLsKhPpck8xmLr1cgp7bnmKxUOC33S
-	wZYsR7xieJ+kXKRcTVUCkWbpHuIchXoxeDysHLq4Z/A2+cTCVCyt3itSd4hcCb2k08A+gOoQIGZ
-	yuME+2XyB96xsd/KdHSbZj3HNlOB3R79zEIrOQ3KkJvJu6wPO1APKFUiF0T6meJP09o5JZkpn1O
-	01BihMJ1cvcYqiMnkaPQ6k44VUcIVQe0tNTGGsGxhg==
-X-Received: by 2002:a05:6a00:2906:b0:8e1:77d0:a674 with SMTP id d2e1a72fcca58-8e4ff9d018bmr6184303b3a.32.1796890103631;
-        Thu, 10 Dec 2026 00:08:23 -0800 (PST)
+        bh=yK5ImXpcA6ttddT+ChZbfXHJtIsrUNAmi4azoIbN9jA=;
+        b=dOyhBY2PCzGt5tuVeOVpuQLDOOx4JjvDWLt8n92ilAe6qagrRWWMhX8lYGPiwEG4YJ
+         rye8+78H6spk6eE3r1Y029QYfc2kADLVB3Foj/M8xElFdrfDq9WAsZdq5r3VXHUUtqvv
+         xqLZDDMXd+7/MSCYqyyr9APmQPyqbiF4noPEaeMjbFRIwyUdmhiiVTabZI6aNH/dQPjY
+         bSSxtEbphXvg/zaSB61+s1jMpOeDHqCAjsGrVFcbt9LA1n4JejSMJ+MNcYMwUiNZVqbA
+         Rr21+O0ZtbGV+RReYAvz1v5LRHTzoxjh4np4bpztWHeS/bszmrkA01oIRWZqjgWco4IM
+         PC5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890106; x=1797494906;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yK5ImXpcA6ttddT+ChZbfXHJtIsrUNAmi4azoIbN9jA=;
+        b=C7WLO14uv+aOoK+QBkah7XTDgLvYZEjzaz+WBk/OJ3iMWQe4o/PLeCb1NmVdZVGpxU
+         H0COrXex3AS2jnkCcSwYalQ/v4UKp9ioJUA0/wEJkA/OmHU+DnFdKNFkNqohTUWcT55p
+         6BAjHE0ClubQD2eL+DGbyZYWTRw4UuwpDKdSYzCEV5c6sKovv/iypbWGwsAMB8YK9MYI
+         2ro4pCzcp96uQqHmMGbQqrQ3n5uqCSk59r10gciqYtfYwDjCcU813jxLuwxgM64Sv0Pu
+         qaPvxKbtxgnEWse528WmqCgvSO+esvaERTcLBPHKpnWa8xEDKvJAO5Wo7jXSuS6WYsTm
+         gy7A==
+X-Forwarded-Encrypted: i=1; AL+hErHIDM+c8v572ypW0cvQoHPDD1nEuCumFjF3fXsM/tWJHt8kbNnwSkRRArlw2Vjtt8saPGB3stkWOBttigQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGglPixg9K1lJrXej4apQGod5ELEmDer5AJf1wHGhxLAYxQU+2M
+	o6njNBfn+wpS2J89uFLTa9xyi3ByvzlGk3gPc6+nu8UFQI+qTQJHzzCh
+X-Gm-Gg: AZFdTZfiSWOiXPpFqZ96nrd5DRNnH7kSfVRa/VJooP8rcgQpd2u0+tDcP+tIYUxKmfZ
+	KJ/xtPBdiBLmXwyNhhu3x5Sg0lQhsK7cQJ/cmt0rlAvgPIVn7y3PctR8jR2IRpZ+Dizg8h3Bdak
+	xThZeZyDaIzMzido5kKVFOBdHMrijv++dXO1WSx7Ep0RjdJwKThofqHwFvsCBcQdjKdihloTA2o
+	nPxBzynRi6hDVSGx02VOk53PfqvA3V3zdzGqlT0vhylNf0OUPdGw62OQjvKH1SqshLEA2tAT5y0
+	uZ7/T1U0XsPg1rxmsbjNCJpLCQdu0eyk6Wq/d3cEhAa3O8ziKRh/uX1vl/ckzIRiIN2X/fjLCTa
+	zzjWb/kSC8QOYJibJNIoGFZiMHadbu44Kw2kqZBo93Rf2PEobMsjK0LsL/jztC5dVIjwYB1ANI8
+	AbmwBgM2k3yIfiVZwDRGGJJ145Dz+vnHLS1eEWNj0kJE81dvCsRbBRudtg/VziYLqKXqMAUITFF
+	BpnkORpE3XovwwwFtvK8FCUxzxdNqzCku299T8EKG6lujFSXwvaeKtK5ONfxxS0b+qDXnInmgBS
+	+/gww4iLN+ygJohf3WBh4brRZ5eWInzKU9V39ou05+fQw/Ow75w0O/NybHOo2u0=
+X-Received: by 2002:a17:90b:270b:b0:3b3:b373:6a6a with SMTP id 98e67ed59e1d1-3b86f387371mr5285424a91.28.1796890105732;
+        Thu, 10 Dec 2026 00:08:25 -0800 (PST)
 Received: from localhost.localdomain ([61.149.15.167])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e65a03b286sm1382704b3a.6.2026.12.10.00.08.21
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e65a03b286sm1382704b3a.6.2026.12.10.00.08.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:08:23 -0800 (PST)
+        Thu, 10 Dec 2026 00:08:25 -0800 (PST)
 From: Yifei Chu <yifeichu24@gmail.com>
 To: linux-f2fs-devel@lists.sourceforge.net
 Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
 	Chao Yu <chao@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	Yifei Chu <yifeichu24@gmail.com>
-Subject: [PATCH 0/3] f2fs: don't drop errors on the namei error paths
-Date: Thu, 10 Dec 2026 08:08:17 +0000
-Message-Id: <20261210080820.538533-1-yifeichu24@gmail.com>
+Subject: [PATCH 1/3] f2fs: return an error when the entry to unlink is not found
+Date: Thu, 10 Dec 2026 08:08:18 +0000
+Message-Id: <20261210080820.538533-2-yifeichu24@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210080820.538533-1-yifeichu24@gmail.com>
+References: <20261210080820.538533-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,45 +101,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three error paths in fs/f2fs/namei.c lose the failure of the operation they
-depend on, all of them while a name is being created or removed:
+f2fs_find_entry() can return NULL with a folio that is not an error
+pointer, and in that case @err is still the result of the previous
+f2fs_dquot_initialize() calls, so f2fs_unlink() returns 0 without having
+removed anything.
 
-  1/3 f2fs_unlink() returns 0 when f2fs_find_entry() finds nothing,
-      because @err is still the result of f2fs_dquot_initialize().  That 0
-      cannot be told apart from a successful removal, so return -ENOENT and
-      let the rollback path below distinguish the two cases.
+That 0 is indistinguishable from a successful removal for the caller.
+Through ->unlink() it is hard to reach, because the VFS looks the entry up
+first, but f2fs_symlink() calls the function directly and the rollback
+added by the next patch has to tell "the removal was performed" from
+"there was nothing to remove": return -ENOENT when the entry is not found.
 
-  2/3 f2fs_symlink() discards the return value of that rollback.  When the
-      rollback fails (cp_error, quota, orphan slots), the entry may stay
-      behind pointing at an inode with no symlink body; the caller is not
-      told about the leftover.
+This says nothing about whether an entry may be left behind; that is what
+the rollback path in f2fs_symlink() deals with.
 
-  3/3 f2fs_unlink() drops the result of the sync it issues on a dirsync
-      mount.  The error cannot be returned from ->unlink() at that point
-      (the entry is gone and vfs_unlink() would skip the dcache and mount
-      cleanup), so the patch reports it instead of dropping it.
+Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
 
-What was actually observed on 7.2.4:
+---
+ fs/f2fs/namei.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-  - 2/3, with FAULT_PAGE_GET and FAULT_ORPHAN set so that page_symlink()
-    fails with -ENOMEM and f2fs_acquire_orphan_inode() fails with
-    -ENOSPC: symlink(2) failed, the entry was still present after a
-    remount, and readlink(2) on it failed.
-
-  - 3/3, with fail_make_request failing the writes: the sync call returned
-    -EIO and unlink(2) returned 0.
-
-Whether a power cut after such a failure brings the entry back, and
-whether the leftover in 2/3 survives other sequences, was not tested and
-is not claimed here.
-
-base-commit: 6779b50faa562e6cca1aa6a4649a4d764c6c7e28
-
-Yifei Chu (3):
-  f2fs: return an error when the entry to unlink is not found
-  f2fs: don't hide a failed symlink rollback
-  f2fs: report a failed sync in f2fs_unlink()
-
- fs/f2fs/namei.c | 38 +++++++++++++++++++++++++++++++++-----
- 1 file changed, 33 insertions(+), 5 deletions(-)
-
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index cac03b8..4f93e1e 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -582,8 +582,12 @@ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ 
+ 	de = f2fs_find_entry(dir, &dentry->d_name, &folio);
+ 	if (!de) {
+-		if (IS_ERR(folio))
+-			err = PTR_ERR(folio);
++		/*
++		 * f2fs_symlink() uses this function to roll back a name it has
++		 * just created, so a missing entry means the removal did not
++		 * happen and must not be reported as success.
++		 */
++		err = IS_ERR(folio) ? PTR_ERR(folio) : -ENOENT;
+ 		goto out;
+ 	}
+ 
