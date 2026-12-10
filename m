@@ -1,131 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796875290;
-	b=Hm+FQ03RtWEVYWa9rwAnNvecHWhDNhMW9sUaxFKXOoGepRrPqGEvxNQDDmHx5AsT/vLX
-	 A1otgzBg8fdRhrbYqd8rAkr25pibGyoTLvum1SyAtRiawJC8qo05QexYrsnqTcYV0Kl6D
-	 9FI7LQhfbPCqoxceWiV+i2/tTRNEGMkm8WtI6RMalsO7NeXWFBpLYD/6vGXG3splv0jiF
-	 A1ajB4z35cc+hGEG9QYa3t5PaKPNNY09N1Ng3eNitXSIRFRr6drTryTMdOkBh+9MvPlZQ
-	 lWCtBQHZ/xyzmfPdpBOcpuKBmprDA5ebCjzygfIEF3Q0QAw5B6qZdGGSNSoJGfxBNlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875290;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=iKirczU75fUYjfiAkizQHnctk2UCtTqXuxeZAAmRYmw=;
-	b=FOdCW17Dt4c+V3ljGthBp8WdB+HYrwJ1CmWV4VJU1Cs3JoyWtUTyKMzalzVeJ+1rC6An
-	 w8gDmdZnD8yGf8XAMYRThmSpkktvYao5CdGQ8dPTAf87F/O6e9JtT7S8T6TfOqLmoX0C7
-	 jjdE+Bcb/W0lFM0pgzEcBqGZHn3wRUR70S8ANI5EpEQKEn5KfloXNP/0Y9sFnOP8ly3oY
-	 YEyQ4t/9gwyBtN4yzAZpYJMBBj4/OZIMHCQim13N7THA4at4sOpYJH+i4RC5570jhTmtx
-	 Kmre6+wHDckQfcCFLkpW6YsNAb8mUAFzjA1fXF0zCBklf08dZ1xZFdQe/1rLoA6vGFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P6JMMjKc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796875501;
+	b=b1UKnQXq6xKeWbXt0vuYj+9N2fzTipJ1dgAuiFzxtjiilcOb04V+TtHsohIi8ClC9z5o
+	 jh3KbNSTGNnkZ5PsO8FG/g0wlNU+h2yxKM1rMhz+W4Fhzgvuy7aAPg+BzfOoEt4tSQj2o
+	 KK27DTXyiZCjIBqIkoWyb2Jgf4p17cleKeakKsS1IxhVLO/t3/SC4MoavEq4DKIS9mPEA
+	 aqsoEvwiPDhsl4P+NNSHmSBKqp2xDvv3LRJlOIH2kmrZrV+n1MkrtJaOywBfrrH3Px7rX
+	 zxE7loSpuwXSoeTKzIFwCagpTpAUKSin8KSaLXpaNI/Lgci6dNbWKvxcxdXJMubM//A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875501;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Sm6MKP9QwfblW9idjKKo2VVqBFdhPYMScm7HGskILhk=;
+	b=KjfF9LrnwBTmpTfY2G8Rrv+xzJvdpoWOeMVOvBpfZJSwPTt17dvHLQdyLs0By3lqP9jK
+	 5jxpbMdq15DpJ1LaK2aWk8R8OqEoruzQSiyFQRVTKjB+xx7HkD68b3I/pPpfirAkEHUiL
+	 R32UlIxS4YBrHjzFw9s/o5rxbDM85g+1NQDY3Xr5xQ0X8m15TiHwyUWK5YSMt9Cm5Ydsj
+	 LM/IQpsyyAryw/5qEzDACK2Mq8NRNN/V/Ev5GtasvEKlIXjnd/EYPzDLUi+OuGvrv5pJU
+	 QOs4ttljtALSjNJo2dYI698Cm2YZ043eewHdiuUwdl1ZDx9EWfpY/R/oidYdOC9lSsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amM1lc76;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24069606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24069606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2396606A31D;
+	Thu, 10 Dec 2026 04:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P6JMMjKc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796875290; x=1828411290;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=iKirczU75fUYjfiAkizQHnctk2UCtTqXuxeZAAmRYmw=;
-  b=P6JMMjKcmOm38I5moMYFNpsAiQdR2pjGrtoynCYAmQIb4gnuU+MYwovN
-   RbtF7+NJfo3mu5/lhF2HTS3v2TM1yNhAaHhuahR9hvEHtc18Ghbzr3Thb
-   oyPeJNCwD5azxdcn1/x7GBokhvKUkGP7TcVVlVowKflmTT26FzwJespEP
-   KUseOag41t/mBXHm0Mm92MfgLhKgTIeeLGVb2pvJiAAIPevQQXuusqQSc
-   Bt1lParjM7NHmfEzfjrWj8Hq5CSb9FxFIW2/FS3VMZDAOSSy9sw0BpzST
-   9mk3v/jgKy/PWFM8aHo4tyHrveUnNCNR0Uh79vi4RvRarxSwRxfr06+CQ
-   A==;
-X-CSE-ConnectionGUID: 3sKiYpcsQ6ChZ2GGePzzVw==
-X-CSE-MsgGUID: Btcwlm1NR3ely5Gvo187rw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5713777"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5713777"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:01:30 -0800
-X-CSE-ConnectionGUID: 3VQ/hUezRFWM4tPVWnxHsA==
-X-CSE-MsgGUID: 4YjrDuKQRxafHi/N3AFBZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15691502"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:01:29 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 20:01:28 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 20:01:28 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.24) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 20:01:27 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BcOIcRFgbxa57RkW7Z58NqytTPOLqHxGj1uA0CQt43ei8DOjsk3lHP+551DrOggnSpQnFfobnwd2VbkoTl9ygCrm9vJZ3n2XZsyVAYJM38PBQJB7KD4ND7j1lRfs8aL2kQvvBKf1AfdTyjU6i16scYchHo9mVZySkbk8aMAhcExiDuAIUXLjFSL3SRMDXTZ4eLO+tS+8GIeVXGbhWHk0ddIeBm+C6yOIyZ5noYkukiAJ6RMpbP3FlaN+ufQ5cLY32nxpJ2Nh9K5ZGVmbwrLmvW0SEJU56MWgUFPKWCTJpcVsIFaxisDVIGjw2ChpBBG+dQ8Mz0jx+XC7g7T3bCcm3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iKirczU75fUYjfiAkizQHnctk2UCtTqXuxeZAAmRYmw=;
- b=fP+XiuSyA7I9O3B3nQSP4JGw6ng5OlRxopMX9o1xd5Q9OBoCoaxlrWnPnV9EqVBvt0+puRHsz2E4iz7Zkg+t4QoQZwDT6Oo+UTcaYKfewEx6aHfsF7VSUCL87kviwX/skkP5fACN+LqCunK54yW9ZU311uZeoSZh78EwazcbWu3iGRz30a+3i/sJnvQIq5hBlLdMP6t3EBiMdKOt3bo/oyoZP2pvT4/brn9+N+Jk/mPLWyri+VgQb31eq0QJBCIDni6CxORHGWcq/pKD8lzhPWGHe7zdv/h7l/N0QCDWItl6V7eJwFL40mkm3+oNJdsMXYkxVXKz8SLvA7w1bB+sHw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by MN0PR11MB6208.namprd11.prod.outlook.com (2603:10b6:208:3c4::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 04:01:12 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 04:01:12 +0000
-Date: Wed, 9 Dec 2026 20:01:10 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <hanindhito@bagus.my.id>
-CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, <intel-xe@lists.freedesktop.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/2] drm/xe: Return the mapping error from
- xe_dma_buf_map()
-Message-ID: <axokBm96mSGiYdIz@gsse-cloud1.jf.intel.com>
-References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
- <20261208-xe-dmabuf-segsize-v1-2-e2c3d54001b5@bagus.my.id>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-xe-dmabuf-segsize-v1-2-e2c3d54001b5@bagus.my.id>
-X-ClientProxiedBy: MW4PR03CA0131.namprd03.prod.outlook.com
- (2603:10b6:303:8c::16) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amM1lc76
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B201F00936;
+	Thu, 10 Dec 2026 04:05:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796875501;
+	bh=Sm6MKP9QwfblW9idjKKo2VVqBFdhPYMScm7HGskILhk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=amM1lc760Zhl91Vkb3YaQOaQSSFjGnjloR4/IPiaBpBbOKpEJw5SASm+8CAT+rqjF
+	 aiuohzR5cJa99S3siyLbFyxtgRiSZ3FbUZwrFI5ds2uzSct5SfZPpSsWmA/my/o1aR
+	 HwHVlny4siDO0a988LLUog7yNPni7cf9OCc0LgChMNk/eMDFxyuZB3U44LIXeT06Ok
+	 w7uIarllJ7s97psfY2PRqv0A1jBZYb9E2Q8XAc9JhBv0X5AtvVV0pXZ7Mxv0WDeIAs
+	 bxCSKrjS6T5jFQ+GSCshpY+4RPfpHRq3rFWOKpz1qxMTGGh8+n7TR0lC9dDso7SV1c
+	 9wvGsKUdnwCuw==
+Date: Wed, 9 Dec 2026 20:04:59 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 05/11] perf build: Avoid copying pmu-events JSON files
+ into OUTPUT
+Message-ID: <axok6zez9Jhft5az@google.com>
+References: <20261208204900.2063768-1-irogers@google.com>
+ <20261208204900.2063768-6-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,107 +62,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|MN0PR11MB6208:EE_
-X-MS-Office365-Filtering-Correlation-Id: bfa0496a-9ce4-4d0e-b1ca-08df56723ab4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|10067099003|261028144727099003|261026140227099003|56012099006|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261022075727099003|261022105027099003|18002099003|22082099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: Ygp8gemD/no+PkHmOQB3SYQeK/zq5psD5EYLHgS62onVI1AbTjf/lJT6g4lOCB0jDTeE4hQr0Wa/IfxLBOtf6cv9fFUQ1WQ/Q8zlvfBdSKKhxSRETEmaQXGg3XatmGpmdK9Ld0VN4TeHipW1kPMPOyYuzst2AxLJ6o9xfqz0MIv4WhSYxk9dqY52cKu7MdtLqIgog53jq3yVfll20EvwQf3RgMSO+P/4821Sa6ZhM0UkrZuguH3CZWD1Od0aa85F9jHsjp4SipMaFFjI2lnXoAf0+M1z9Nk5N1b3XSueHNX2t98fk7zYdPhiBmoiAS81q4HkQkVt/9xQ0j6d5AolegNRXPWyIVSKJAXOzWyUbQoqSznFL5ihmNXQ+1+ncN3QahhDMDqZYf5UwOtLxO45hzbGWSUHti6wk/NL/wzdzKL+q31xHYC2fL8zYZSFPMF9l+sXBFOjFM9y1VluBYJpi74GH1PAJu/ti7kCdfRexfx/qGVQjND1R944Nd3WloopGYm5Xg4TCJpTILpRiq7XbZPKxi/AJ7L197cgRptfa3JTaaGJlSE6r+MRcccGtltybOAkwI3EhsTXjEPuJPJwXlhOAdMaXQJGZ88dlaCwuBQ6HpUSvoqVMOyyXgZZoK1SEkoy8JoTvw1hmwMmngkmcIeta4qHvvDmyuKkq935a3w=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(10067099003)(261028144727099003)(261026140227099003)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261022105027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?z4ZNWx9Zi9L/W2bXYNk/Qre1pz+WpI+rTfcf2jybBGby1jS6djrSLRZ3nZ7i?=
- =?us-ascii?Q?yXGaqp0hidMSev348tWbFAGlklzxr31aBa3hWDgZnESz38p69Pq5Xr3ShJZT?=
- =?us-ascii?Q?m4UvSJjBxQXzQvlbR6+EwMzxiCvfDcLqXmeUPAyjAaiV0M15PQ2XVYwpp60j?=
- =?us-ascii?Q?4JCBhqy4uzounBNHqoFiKQWny05DFJLiewtc58PQxZlIyrt4NCKXqjBinfEG?=
- =?us-ascii?Q?w0HmcFIusz0CNYqX7bjwM1CKLSHqX2i7kP63b2E9XppxboJbktsVebyscyyJ?=
- =?us-ascii?Q?dmNFT77PhXih8iwBV+YL/15vqAa0LQGVlRLlTgr2QtkzCyWWFJJXk29VN3Jf?=
- =?us-ascii?Q?tSCV9Sy+exWzCxuNJaRFIsn2LAyTjkW1WovIDfP2bd3XegVjfhS9irC7AIqi?=
- =?us-ascii?Q?e1H7QJCGcJMXibbYnotZyOcBTlKfAYasa1F/aJqEn9qFl8VQ/W1NoWsCGNTQ?=
- =?us-ascii?Q?M3rZpRlsjwNXBHMrdLeTjVF2Lae1PtiKPdK0O/TrRQOzfeWSi/v1FppGWFIM?=
- =?us-ascii?Q?kmozJQ7qRuDlAQiybzdTajaIhK2uDzmok4SRgpEH13fAN2m81utF67L2MQXk?=
- =?us-ascii?Q?QvlH7ISXmHK3s0+sGcQ+s3uz21vGqUaF+OuMEwwliX8C/HTM4nUVH7+aaSem?=
- =?us-ascii?Q?UPCWKzKk3RfeWl058MRklUY6dOxU+YOAnztR68GWW83O5XREyHO0JBcGP13A?=
- =?us-ascii?Q?ix2uW4BrCW15zXHzwHxTA1RzLckgRODB+u1rRphYcPRX/KpZeY5WdXdHK8RD?=
- =?us-ascii?Q?XSa1DXTyaTGgswl/c9jvDbGy+0qaH9pN94eevTWyauq6mZe4OB0f2Os3a5Bv?=
- =?us-ascii?Q?0inOSxsyN0BIwQPkxccDq57xjmPJtuawwwkqOZDg2dnKQBZA2viKB9BrtYOt?=
- =?us-ascii?Q?7CbkuViH8HGUgnk8HRbDqdPCrAwLMYIThzgCpty2WJoiM+N2H8YKZqyhgfea?=
- =?us-ascii?Q?KztLn3fv4CJS4gSsA1COaaux9hICETPOyzZWg55SYDCLgW2cJUsP2JXnLEPI?=
- =?us-ascii?Q?ILncTwgWlRTNDRbXEagheoLSNpCPv+9Id+jR+BssBAVumzHLCSILWZSK+6oH?=
- =?us-ascii?Q?VK2KiQjC05FNXyqrxn1dNsPP8aH/Nh1h8yRD38WFepg+PExUA1MVQHX40wGg?=
- =?us-ascii?Q?TF11xD7B1/54xv56GzFGmV2pIymSSnZqKz/Y8XJnf8W23jsCcfnmbQKDQ8jO?=
- =?us-ascii?Q?LPOIRpekZmTwa8zSokRcBJ4SNjXVwi3kaaYGvvSnIgCtGVUBK9aVRq/hO4Z2?=
- =?us-ascii?Q?FUv0E7S9P5J2XdzHJfFv0LUAewFhx4a+PpxoPmHfj155LIlQohlKR4gfZnz4?=
- =?us-ascii?Q?amOzqocCHdmYKDwVolOgmjlZvArZPS0/49WDM745SXGqOgviaqHQGtJ9Oxac?=
- =?us-ascii?Q?Aqmhzw1vfLvmg5Y5dfHolgjuZVcYU1wiF41lp8CvZPYOPjeyvaADrAoIa8Sl?=
- =?us-ascii?Q?wFKehnyQxPcb9+EIs39lvMb8QY65Zpsk5OX3PtkJYjNEIyHiDRDEaEUnU6xD?=
- =?us-ascii?Q?Qr63kQOZUQA1yUi9yZ1xSoflFCPipk6S6Mfr2Tu5UcUtpUJ2vgVqgmxv427+?=
- =?us-ascii?Q?7NlxiwFdl8cdeUTy2gok7HbiU0OEu+hV+mbzmRaQg8F1nMUG7C5TvpGe4imE?=
- =?us-ascii?Q?wyqc3DoRmXqKD1zKlRe9a3WtRdVtCCPWYganMrHCOWaiIabe7nQjV2zn6MNo?=
- =?us-ascii?Q?JqlH/sHnEoEcWSzSw8Esu9sStUPSug+OabABK2gpXNNNgsCDCEOZLOMBbdvP?=
- =?us-ascii?Q?ejYNPIDBVR62Br8shBSf+FutGCH3eNI=3D?=
-X-Exchange-RoutingPolicyChecked: oKnxp7fV/mf5L3+4lPmAI/jtZPKoyLxKn5Y6Oa6NMN+uotS1icLeX9HtWCZZSwH/uLPJc8pohLwb0S/SJcuCEUFLpL1Ni7PlAKgiGohEFAmp827l2HgRYwzMpqa3oUyJ0ASgEejoviGhfI5vpFcAd7YKGIP7EiHDAWiiII+7b1iZofwpGXrik2Ed9KCBF1wBxLBcxCzcZiuVlCprNB8zJUf8XGTOcweRA5xrfI5U2oTIUtw5mdU+fW6juC4VZvL2WbJ6+PrDTqYKlLRvCxT/PVnMYrMWAbWxLQnOizjbaX2F7tdCV+vvDF5a0yZrV3YQ+vBJZxs2oIOM1vfDM/0PbQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: bfa0496a-9ce4-4d0e-b1ca-08df56723ab4
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:01:12.2763
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jlz0S2CycNnqHSBkcQq4CEkZcvUMIHqMSGCXyiY0gTm1xcoothT01tNh6dw3QLxwZw0U5Vb0z+SP6EmKLnbgEg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6208
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208204900.2063768-6-irogers@google.com>
 
-On Tue, Dec 08, 2026 at 07:55:25PM +0000, Bagus Hanindhito via B4 Relay wrote:
-> From: Bagus Hanindhito <hanindhito@bagus.my.id>
-> 
-> xe_dma_buf_map() returns -EBUSY when dma_map_sgtable() fails. The error
-> reaches userspace from DRM_IOCTL_XE_VM_BIND when the BO being bound is
-> an imported dma-buf whose attachment gets mapped during validation.
-> For VM_BIND, -EBUSY means that a user fence is still busy, and
-> userspace drivers retry the ioctl on it: Intel's compute runtime
-> retries without limit, so a mapping that cannot succeed leaves the
-> process stuck in the retry loop.
-> 
-> Return the error from dma_map_sgtable() instead.
-> 
-> Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-> Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
+Hi Ian,
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+On Tue, Dec 08, 2026 at 12:48:54PM -0800, Ian Rogers wrote:
+> Out-of-tree perf builds previously copied all ~1,013 checked-in JSON
+> and CSV files from pmu-events/arch/ into $(OUTPUT)pmu-events/arch/ via
+> dynamically generated Make rules solely so jevents.py could read them
+> alongside the 137 generated JSON files (legacy-cache.json and
+> extra-metric{s,groups}.json). That also required scanning $(OUT_DIR)
+> and running a prune_orphans rule (which needed multiple ARG_MAX fixes),
+> while in-tree builds wrote generated JSONs directly into
+> pmu-events/arch/ and forgot to remove legacy-cache.json on clean.
 
+This kind of change introduced headaches during bisect in the past.
+I'm not sure how it'd work this time but please make sure that in-tree
+builds would work across the change (like checking out an old version
+without calling make clean and/or vice versa).
+
+Thanks,
+Namhyung
+
+> 
+> Write generated JSON files into GEN_DIR := $(OUTPUT)pmu-events/gen for
+> both in-tree and out-of-tree builds and pass them to jevents.py via
+> --gen-dir and --gen-manifest (or --gen-file for
+> test-empty-pmu-events.c):
+> - Remove OUT_DIR, OUT_JSON, OUT_DIRS, COPY_RULE, CUR_OUT_JSON,
+>   ORPHAN_FILES, and prune_orphans from tools/perf/pmu-events/Build.
+> - Track input lists in write-if-changed manifests (jevents-gen-files,
+>   jevents-src-files, jevents-empty-src-files) using GNU Make's built-in
+>   $(file ...) (guarded for make -n/-q/-t and avoiding shell ARG_MAX)
+>   so deleting or checking out older source JSONs triggers rebuilds for
+>   both in-tree and out-of-tree builds, while stale files in GEN_DIR are
+>   never read by jevents.py.
+> - Derive ZENS, INTELS, and ARMS from mapfile.csv (escaping # via
+>   $(pound) for GNU Make 4.0-4.2 compatibility) instead of ls globs so
+>   stray files or backup directories cannot be treated as CPU models, and
+>   filter backup/hidden/generated JSONs in FIND_SRC_EXPR while preserving
+>   valid symlinks (e.g. riscv/sifive/).
+> - Narrow TEST_EMPTY_PMU_EVENTS_C prerequisites to common/, test/, and
+>   legacy-cache.json instead of all arch JSONs and metric generators.
+> - Simplify pmu-events-clean in tools/perf/Makefile.perf (including
+>   cleaning leftover jevents-*-files.tmp files, and guarding cleanup of
+>   legacy $(OUTPUT)pmu-events/arch with realpath so in-tree cleans like
+>   "make tools/perf_clean" or "make O=. clean" where OUTPUT points at
+>   the source tree never delete checked-in pmu-events/arch/) and update
+>   tools/perf/.gitignore for pmu-events/gen/ and the manifest files.
+> 
+> For an out-of-tree libpmu-events.a build with default JEVENTS_ARCH=all,
+> COPY lines drop from 1,013 to 0, MKDIR lines from 120 to 75, and total
+> build log lines from 1,330 to 272 (-79.5%), while generating
+> byte-for-byte identical pmu-events.c and pmu-events-string.c outputs.
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
 > ---
->  drivers/gpu/drm/xe/xe_dma_buf.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-> index 1339b0b48..da40beb79 100644
-> --- a/drivers/gpu/drm/xe/xe_dma_buf.c
-> +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-> @@ -158,8 +158,9 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
->  			return ERR_PTR(r);
->  		}
->  
-> -		if (dma_map_sgtable(attach->dev, sgt, dir,
-> -				    DMA_ATTR_SKIP_CPU_SYNC))
-> +		r = dma_map_sgtable(attach->dev, sgt, dir,
-> +				    DMA_ATTR_SKIP_CPU_SYNC);
-> +		if (r)
->  			goto error_free;
->  		break;
->  
-> @@ -181,7 +182,7 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
->  error_free:
->  	sg_free_table(sgt);
->  	kfree(sgt);
-> -	return ERR_PTR(-EBUSY);
-> +	return ERR_PTR(r);
->  }
->  
->  static void xe_dma_buf_unmap(struct dma_buf_attachment *attach,
-> 
-> -- 
-> 2.51.0
-> 
-> 
