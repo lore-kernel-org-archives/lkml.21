@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910205;
-	b=vuwmJA/TZKI51VpZNEALq0uatKrN+De1tQ2EEOQNIcGJY7cQM9DKODI2RE3iOaFnX6XO
-	 3c2GWsgrdhYl+jvG2BZSm7zCQ8uEDoiopUWmhl8Wns/x78FTZikwWwIJ2gLD0liho2D4H
-	 zWAklw4P9sm026xSnv3JvDHSf24rA7kg9+FiHjeuRdFKVZdn9xe6vnBY/5jPXaU1G5tgx
-	 mXCAKxratvs9m6ecRSlp/eab7FauV+iDxboMNugG9fh+Wx+Wmu1XsHJ3tQP6Nxq2to8Aq
-	 wd+brvxZdkBoWXjH911/1rm7K04ZRvnC/11FdIV0XgoZb2hG7yTJ6F6k8ZYI739t+5A==
+	t=1796910214;
+	b=g9t7v4Rn8nducNI4NxRAJPYMnTXJw8ky4GsYG+qEznhpJ0tnvJpW3mRr/XWfPfezH2yq
+	 x2SI335OP2sL1k3fj6I3HCg9Oq6paic0JIVurJ1VfNijSlPOhfe0n00KM4u772YRCGT3A
+	 OtXAKIkyCsIxNiq9xgkt4Pn/SBOWryEhzosmTpMqdQMtS+HNafYb8/ZLXDfZnivDnTV8m
+	 xuAKhhUCEd3KE1SmAHA+Pqq41Sd5+VQGOm70oItPZLykTJNAOm5Tqe9JNCFkVf3IVwGzH
+	 0Ny/ZSeMqfFzJ3bbYQ+KiRWFFs2n8eba7/drxRc46Ogww8AtlxGQB1QaSp/JaUW7Jrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910205;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=mY3rRlKB2hALv3yLXrPpRiypwSCCNeekePIEo/5UgLM=;
-	b=no0EI37XMG5TikidGWTf0lkU3Qjmg40BsZX/DliUBbgRhg6vy9125lDjR8//4QaQgtsb
-	 e3/kOAMXFZHn8W9tb05DFOmu6MrNU+6dHnIq6kRsSa1WmGzB5VPdzq7zh46cSdFtzOcg5
-	 IPXxcDXKv/xz8d/tGgVPdPLYB996DM+kOAiLA20asgVxkSZnMnM9x9DL0jUrXKU+6g+2q
-	 cZ0e1MGx7pPhf5G1U8/5nKOgv8ndA822IAIw7TSeMYnZkgRe7EIGQGZ+Cfqh6tT8fiNRi
-	 WcxKSbBoOkjN+evqgvsWANxdzXW/Ddk+2msbAi4XJ0/wWCPZHq7qXGK8TcZ+ZiTTshw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910214;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=T90axLgE4fTsxjvQ+nakRNEM0px1dlwp1GHaM7/BZvc=;
+	b=3p85jk4UbYVZmgeYIGqPnRuL+UFLXKOICNRQQqDUQvYMq+sOxS7lZwvvkDv/gmbvnk5O
+	 ATi1PbvyjM/OvLxyJNT+UAmdc1MyxqzjFHFCi1nwJ1xIXRZ/KXGFvDywdRkXpcNciavZ8
+	 j2Rpj2Gyu/n9TsYYXdGLrLGta7f5d2bJH1OZHFWKu1uIareONTrKBhLGdNKhbQ4Pqz8Es
+	 701WzWie8r7CGJXr2BOLNPtVgziwPALcFwDMgyZ7hGrMXpqdRqq0rg71xk90o94mEpL8a
+	 S9cWwFLmUPi5W06C3pqAcV0CZRsr7u6srb6AWsN/T3xiTU6iE4SjTfJPhgCKc4ZU/mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDgCpuk4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NT7UIRKj;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7747B606A31A;
-	Thu, 10 Dec 2026 13:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FC8606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FC8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDgCpuk4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C276B1F00A06;
-	Thu, 10 Dec 2026 13:43:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910205;
-	bh=mY3rRlKB2hALv3yLXrPpRiypwSCCNeekePIEo/5UgLM=;
-	h=From:To:Cc:Subject:Date;
-	b=kDgCpuk4/6K3wKHB06bqPZ2S1hNW12Ma3gKag4/82XxVSChyt5Fe/tl23InlT6B0q
-	 q4RnAzGGxz4F84MGXkYgvxcx11U08CCbaV3Ag4nG+NhElpaJZrYANVSeVwgNRWFYjV
-	 IzmmUvfG0E9dyXpYlWbx/Wrml6MtEeazwed9fV2XQU4MQvhI+3/8g/zcnW0SeLW5rs
-	 hcK82LXFrBDY6/saVZxMXqHIkzI3ZiAeXPB9fm5MojsF8khNYOt2h4CT7S29IOOqU+
-	 7/Gc3wsWKGqx+w5sbIUwwcnJ3j5Ot0qyMHfRhZlvnHPFJ3UDabjOdAxmk9M30VDhfa
-	 AVJhp9kIgSxpw==
-From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Hans Verkuil <hverkuil+cisco@kernel.org>, Michael Riesch
- <michael.riesch@collabora.com>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, Kieran Bingham
- <kieran.bingham@ideasonboard.com>, Sakari Ailus
- <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, Hans de Goede
- <hansg@kernel.org>, Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [RFC v3] media: Fault-Tolerant V4L2
-Date: Thu, 10 Dec 2026 14:43:22 +0100
-Message-ID: <xhkdbpkv9ntdx.fsf@mkorpers-koolstof.csb>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NT7UIRKj
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABq6c73495389;
+	Thu, 10 Dec 2026 13:43:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=T90axLgE4fTsxjvQ+
+	nakRNEM0px1dlwp1GHaM7/BZvc=; b=NT7UIRKjYrqVyijRZDlkYBg4HTa+eDHzC
+	knC8TYthY2OwzbCQABi/cueM3v4BPNEywADZMMobmC2yCsz/KUsM0Xytt5E8hTC4
+	mOUUJ3OJ4frIVRCOBqdSeUvXa1l/KiLdUOmOXV87ZvGHbKJkxgVCjlkeF+HMdQdV
+	76EuGhBSTcR0Qd/WqGiyVEjxAJXCiqdppViJnksgEMhs17r10c4d1Y5DH+nU0fB9
+	vaCASIJxIBLDIsZTgZTNOC+S7Iu/HzCuXQnbI+/1pdEKpOMbh3qkEayC7OOXWWdK
+	+AaZjC+VHpsgk7XQrO39JH3Lye9328tgBq5skcvsySDfAdKlapZdw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qnv98-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 13:43:09 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABvsRA1803881;
+	Thu, 10 Dec 2026 13:43:08 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6se04-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 13:43:08 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BADh72c13304398
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 13:43:07 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D7ECB58059;
+	Thu, 10 Dec 2026 13:43:06 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E45AE58062;
+	Thu, 10 Dec 2026 13:42:57 +0000 (GMT)
+Received: from li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com.com (unknown [9.43.84.74])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 13:42:57 +0000 (GMT)
+From: "Nysal Jan K.A." <nysal@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+        David Laight <david.laight.linux@gmail.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
+        "Nysal Jan K.A." <nysal@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev
+Subject: [PATCH v2 1/3] powerpc: Add support for 128-bit cmpxchg
+Date: Thu, 10 Dec 2026 19:11:47 +0530
+Message-ID: <20261210134202.1595683-2-nysal@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,226 +110,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: euTH20RSJp6W6Nzd1B8grvIOT5buagSD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfXxIk4P246sdZz
+ KQ94cxHDxqeRaS1XhsFwzY2tLWt5VRdH3+DEeGayqN0TJ5yBFgmkUtzb3xhD0Sj5bykU9wWMasc
+ Uta8LbDY5RmVso4iyItCLVJ00egRfemp+eaU1sseyaTF6F1JvRb3CiO7EHnV0bQcrWxvlulTK+o
+ IdD9tXr4f7evi9vTZSuvLuYPJdQ95yH8HngeNbl1SRc+fbqTibhJSuqTAiFuYSpM3HXrXT+aAAS
+ rAJ2zTIapbxPk9IURirUjskcsyuekeuf0HFoY5Jlo3W+vAbKaHMhr7ifX9rrUXyRAYYgy6vtCi7
+ vqTkj0XMH6L+huP/Qt94kYBHxFaLDxSgvZ+yYV8DSl98d1I7JL07knGeLdXSRp9nxjBdMcjvu3c
+ 3ecXbFK1/mVCkvfTQVdgAFsb/pB0jagn5hAuAU9s+e4TAGzg19IieXqkpFOv/0hklCiS9FKF/fM
+ sEOOkrxJ0WKkRSYxhMQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX/qSTn0ZsonWD
+ 0cKhgCeIa+nX/rMKaGxD33FS3pqAx5dE8MTM4RrIZ+64xwkxx4rAKkzX39zZHibCI5KkrBh0qF3
+ 6lcxkLCgeP4i/Kz4Xvo1awF88cAluHo=
+X-Proofpoint-GUID: l9Nt3lUZ5rUHwP2611jx3vX0A8V2VeHU
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1aac6e cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=NEAV23lmAAAA:8 a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8
+ a=dLrBD1H_gdV4_ObNnMQA:9 a=FBDQ_9kEivOruIPM:21
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100053
 
-Hi everyone,
+Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
+little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
+instructions.
 
-Here is the RFC for Fault-Tolerant V4l2
+This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
+__update_freelist_fast() path and provides kmalloc_nolock() required by
+BPF task-local storage and arena allocations.
 
-# The problem
+Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
+page as required by quadword load/store instructions.
 
-On media-centric camera pipelines, every entity is known at boot time
-and described statically (for example via device-tree).
+The lqarx and stqcx. instructions require a consecutive even/odd
+register pair, with the most significant 64 bits in the even register
+and the least significant 64 bits in the odd register. Leverage GCC's
+PTI mode variable attribute to allow the compiler to allocate suitable
+register pairs. On little-endian, the halves are swapped to match the
+memory layout.
 
-The V4L2 framework assumes that every entity of the camera
-pipeline is always present. This is a reasonable assumption for
-integrated cameras in laptops or phones. However, in automotive systems,
-cameras (e.g. rear-view or surround-view) can be damaged or disconnected.
-When the framework assumes all sensors are present, a single missing
-camera can prevent the entire pipeline from operating.
+Link: https://github.com/linuxppc/issues/issues/463
+Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+Link: https://github.com/llvm/llvm-project/issues/246292
+Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+---
+ arch/powerpc/Kconfig                   | 11 ++++
+ arch/powerpc/include/asm/cmpxchg.h     | 78 ++++++++++++++++++++++++++
+ arch/powerpc/platforms/Kconfig.cputype |  4 ++
+ 3 files changed, 93 insertions(+)
 
-This is a known problem and has been discussed at various conferences:
-* https://www.linuxtv.org/downloads/presentations/media_summit_2026/Michael%20-%20The%20Butterfly%20Effect.pdf
-* https://www.linuxtv.org/news.php?entry=2022-11-14-0.hverkuil
-* https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index c3b6cd655606..fc6350c733d2 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
+@@ -15,6 +15,12 @@ config CC_HAS_PCREL
+ 	# do pcrel yet.
+ 	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=power10 -mpcrel)
+ 
++config CC_HAS_PTI_MODE_VAR_ATTR
++	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __attribute__((__mode__(PTI))); }' | $(CC) $(CLANG_FLAGS) -x c - -c -o /dev/null)
++	# gcc: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895 - first fixed in
++	# 17.0.0, backported in 16.2.0, 15.4.0, and 14.5.0
++	# clang: not supported - https://github.com/llvm/llvm-project/issues/246292
++
+ config 32BIT
+ 	bool
+ 	default y if PPC32
+@@ -214,6 +220,7 @@ config PPC
+ 	select GENERIC_PCI_IOMAP		if PCI
+ 	select GENERIC_SMP_IDLE_THREAD
+ 	select HAS_IOPORT			if PCI
++	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+ 	select HAVE_ARCH_AUDITSYSCALL
+ 	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+ 	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+@@ -234,6 +241,7 @@ config PPC
+ 	select HAVE_ARCH_SECCOMP_FILTER
+ 	select HAVE_ARCH_TRACEHOOK
+ 	select HAVE_ASM_MODVERSIONS
++	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+ 	select HAVE_CONTEXT_TRACKING_USER
+ 	select HAVE_C_RECORDMCOUNT
+ 	select HAVE_DEBUG_KMEMLEAK
+@@ -341,6 +349,9 @@ config PPC_BARRIER_NOSPEC
+ config PPC_HAS_LBARX_LHARX
+ 	bool
+ 
++config PPC_HAS_LQARX
++	bool
++
+ config EARLY_PRINTK
+ 	bool
+ 	default y
+diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+index dbb50c06f0bf..f57478ccdfff 100644
+--- a/arch/powerpc/include/asm/cmpxchg.h
++++ b/arch/powerpc/include/asm/cmpxchg.h
+@@ -6,6 +6,7 @@
+ #include <linux/compiler.h>
+ #include <asm/synch.h>
+ #include <linux/bug.h>
++#include <linux/types.h>
+ 
+ #ifdef __BIG_ENDIAN
+ #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_BYTE)
+@@ -617,6 +618,83 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+ }
+ #endif
+ 
++#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
++
++union __u128_halves {
++	u128 full;
++	struct {
++		u64 low, high;
++	};
++};
++
++#define __CMPXCHG128(name, entry_mb, exit_mb)			\
++static __always_inline u128					\
++__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
++{								\
++	/*							\
++	 * lqarx/stqcx. require a consecutive even/odd register \
++	 * pair for the operand, where the most and least	\
++	 * significant 64-bits are in the even and odd		\
++	 * registers respectively (Big-endian register layout). \
++	 * PTI mode attribute gets us a register pair that	\
++	 * meets these conditions. The field names in the below	\
++	 * union refer to the register pair view, not memory	\
++	 * order.						\
++	 */							\
++	union {							\
++		u128 full __mode(PTI);				\
++		struct {					\
++			u64 high, low;				\
++		};						\
++	} tmp, ret;						\
++								\
++	__asm__ __volatile__ (					\
++	entry_mb						\
++"1:     lqarx   %[ret],0,%[ptr]\n"				\
++"       xor     %L[tmp],%L[ret],%[old]\n"			\
++"       xor     %[tmp],%[ret],%L[old]\n"			\
++"       or.     %[tmp],%[tmp],%L[tmp]\n"			\
++"       bne-    2f\n"						\
++"       mr      %L[tmp],%[new]\n"				\
++"       mr      %[tmp],%L[new]\n"				\
++"       stqcx.  %[tmp],0,%[ptr]\n"				\
++"       bne-    1b\n"						\
++	exit_mb							\
++"2:\n"								\
++	: [ret] "=&r" (ret.full),                               \
++	  [tmp] "=&r" (tmp.full), "+m" (*p)                     \
++	: [ptr] "r" (p),					\
++	  [old] "r" (old),					\
++	  [new] "r" (new)					\
++	: "cc", "memory");					\
++								\
++	union __u128_halves retval = {				\
++		.low  = ret.low,				\
++		.high = ret.high				\
++	};							\
++	return retval.full;					\
++}
++
++__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
++__CMPXCHG128(_local, ,)
++
++#undef __CMPXCHG128
++
++#define system_has_cmpxchg128() 1
++
++#define arch_cmpxchg128(ptr, o, n)				\
++({								\
++	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
++	__cmpxchg_u128((ptr), (o), (n));			\
++})
++
++#define arch_cmpxchg128_local(ptr, o, n)			\
++({								\
++	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
++	__cmpxchg_u128_local((ptr), (o), (n));			\
++})
++#endif
++
+ static __always_inline unsigned long
+ __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+ 	  unsigned int size)
+diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+index f0adbf7ecb7f..f9b5e22dba36 100644
+--- a/arch/powerpc/platforms/Kconfig.cputype
++++ b/arch/powerpc/platforms/Kconfig.cputype
+@@ -129,6 +129,7 @@ config POWERPC64_CPU
+ 	select ARCH_HAS_FAST_MULTIPLIER if CPU_LITTLE_ENDIAN
+ 	select PPC_64S_HASH_MMU
+ 	select PPC_HAS_LBARX_LHARX if CPU_LITTLE_ENDIAN
++	select PPC_HAS_LQARX if CPU_LITTLE_ENDIAN
+ 
+ config POWERPC_CPU
+ 	bool "Generic 32 bits powerpc"
+@@ -163,12 +164,14 @@ config POWER8_CPU
+ 	select ARCH_HAS_FAST_MULTIPLIER
+ 	select PPC_64S_HASH_MMU
+ 	select PPC_HAS_LBARX_LHARX
++	select PPC_HAS_LQARX
+ 
+ config POWER9_CPU
+ 	bool "POWER9"
+ 	depends on PPC_BOOK3S_64
+ 	select ARCH_HAS_FAST_MULTIPLIER
+ 	select PPC_HAS_LBARX_LHARX
++	select PPC_HAS_LQARX
+ 
+ config POWER10_CPU
+ 	bool "POWER10"
+@@ -176,6 +179,7 @@ config POWER10_CPU
+ 	select ARCH_HAS_FAST_MULTIPLIER
+ 	select PPC_HAVE_PREFIXED_SUPPORT
+ 	select PPC_HAVE_PCREL_SUPPORT
++	select PPC_HAS_LQARX
+ 
+ config E5500_CPU
+ 	bool "Freescale e5500"
+-- 
+2.52.0
 
-For example, in the following pipeline:
-"""
-  imx219  9-0010 -> ds90ub953 7-0044 -> ds90ub960 pad0 -+
-                                                        |-- pad4 -> cdns_csi2rx -> ticsi2rx
-  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-"""
-
-If imx219 9-0010 fails to probe, media-ctl -p will show:
-"""
-                    ds90ub953 7-0044 -> ds90ub960 pad0 -+
-                                                        |-- pad4 -> cdns_csi2rx    ticsi2rx
-  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-"""
-
-But we would expect to see:
-"""
-                    ds90ub953 7-0044 -> ds90ub960 pad0 -+
-                                                        |-- pad4 -> cdns_csi2rx -> ticsi2rx
-  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-"""
-Notice the missing link between cdns_csi2rx and ticsi2rx.
-This happens because v4l2-async has not called all notifiers.
-
-Now, if ds90ub953 7-0044 fails to probe(), media-ctl -p will only show the
-following topology:
-"""
-                                                                    cdns_csi2rx -> ticsi2rx
-"""
-Whereas we would expect the following:
-"""
-
-                                                        +-- pad4 -> cdns_csi2rx -> ticsi2rx
-  imx219 10-0010 -> ds90ub953 7-0045 -> ds90ub960 pad1 -+
-"""
-
-## The scope
-
-There are related challenges. For example, by loading/unloading a kernel
-module, or by binding/unbinding a device, media entities could
-appear/disappear any time, resulting in a completely dynamic graph. Same
-holds in principle for any hotpluggable hardware, if any. This is beyond
-the scope of this RFC.
-
-In this RFC, let us consider hardware that is static and well-known
-(based on information from e.g., device tree) but may or may not be
-available/functional/ready-to-use. There is no limitation w.r.t.
-hardware type. Any camera sensor, camera flash chip, lens driver, video
-converter hardware, ... driver can support fault-tolerant operation.
-
-## Related work
-
-An (only remotely) related issue is currently discussed in the scope of
-the shared media graph RFC
-(https://lore.kernel.org/all/20260619052637.1110672-1-paul.elder@ideasonboard.com/#r).
-For a long time, the assumption has been that there is exactly one
-top-level device in every media pipeline.
-This assumption does not hold anymore in modern camera/video capture
-hardware.
-
-There are at least two ways to solve this:
-
-1. One could imagine a single media device for the complete system.
-   This would require a completely dynamic graph.
-
-2. Alternatively, there could be one media device that covers all hardware
-   that is connected together with hardware paths. This is what the shared
-   media graph RFC covers. If there is a decision to follow the latter
-   concept, the approach described in the RFC at hand can be considered to
-   be completely orthogonal and can be readily implemented.
-
-
-# The envisaged solution
-
-To solve this, let us go for a simple solution inspired by DRM
-connectors. We envisage an ioctl for media entities to report their
-current status (connected, available, ready to use, ...).
-
-This allows applications to discover an entity state when discovering
-the graph (using media-ctl -p, for example). The entity status is then cached.
-
-When applications start streaming, the status is polled on a regular
-basis and reported as a media event every time it changes.
-This mandates that the driver can probe even when the device is not
-connected. And that the driver reports the initial status to the media
-core.
-
-With the many use cases that recent hardware offers, only userspace can
-know which hardware is relevant. It is the responsibility of the
-userspace application or library to decide this and keep track of the
-status of the relevant hardware. To that end, userspace can query the
-status of any media entity, and is notified about any changes. The
-userspace then decides what the reasonable reaction to any status change
-is.
-
-The job of the kernel is only to monitor the hardware and report its
-status to the userspace. The media controller framework provides the
-generic means to communicate this information and a component that polls
-the hardware. The individual driver provide the hardware specific means
-to derive the entity status from any hardware information (e.g., I2C
-timeout, hardware interrupt, ...).
-
-## Examples
-
-Here are a couple of examples:
-
-1. When a driver probes and the device does not come up, the probe()
-   function will mark the entity as disconnected. It's up to each driver to
-   decide how to check for a missing device. For example, we could try to
-   read over I2C. The media core reports the status (disconnected) to
-   userspace.
-
-2. If a device breaks after bring up, the entity status can be updated via
-   multiple paths:
-   - Userspace queries explicitely for entity status: driver calls
-     .detect() and reports new status
-   - Userspace starts streaming: media core will call .detect() to report
-     new status and will refuse streaming if that entity is disconnected
-     and is part of the video pipeline.
-
-3. If a device breaks while streaming is ongoing, the media core will
-   detect this. On the start of streaming, the core starts a poll worker
-   which calls .detect() on each entity that has registered itself as part
-   of the streaming pipeline.
-   If an entity transitions state (connected -> disconnected), userspace
-   is notified and can act upon the change (e.g., by interrupting the stream).
-
-## What does the userspace API (uAPI) look like?
-
-### Entity status
-
-- media_v2_entity gets a "status" field which can be set to CONNECTED (default) or DISCONNECTED
-- status is populated by driver at probe time
-- status is updated when userspace calls MEDIA_IOC_G_ENTITY_STATUS
-- status is updated when userspace starts streaming. If streaming fails, -ENOLINK is returned.
-
-### Media Controller notifications
-
-- userspace can subscribe to events at media device level (similarly to v4l2 events but via /dev/media*)
-- userspace can retrieve events via MEDIA_IOC_DQEVENT
-- uerspace gets MEDIA_EVENT_ENTITY_STATUS_CHANGE with (unique) entity ID when an entity's status change
-
-We believe that this UAPI was the consensus of a discussion we had at
-Linux Plumbers in Prague (See:
-https://lore.kernel.org/linux-media/20261021224119.GA383235@killaraus.ideasonboard.com/T/#u)
-
-
-## Compatibility considerations
-
-As of today, applications expects that hardware is fully operational
-once the device node is available in the user space (See:
-https://lore.kernel.org/all/5bb26065-d876-4ed9-bb80-a9567a369b5c@kernel.org/).
-This promise does not hold anymore, but any attempt start a pipeline
-that contains disconnected entities will return an error code.
-Applications should be prepared for that eventuality, and nothing bad
-should happen in the case of old user space using new kernel space.
-
-We acknowledge that the behavior may not be desired in all cases, and
-thus users can opt-in via a module parameter for the media controller
-called mc.fault_tolerance.
-
-mc.fault_tolerance defaults to false and can only be enabled at module
-load time. It cannot be changed at run-time because that would lead to
-additional (complex) questions such as:
-- When mc.fault_tolerance=true, drivers can probe without a device. What
-  happens to the driver when a user sets fault_tolerance to false later?
-  And what happens to the media graph? Do we need to update/rebuild it?
-
-- When mc.fault_tolerant=false and userspace enables it, we need to look
-  for a list of drivers that fail to probe and retry probing.
-
-Additionally, we considered it is possible to disable the fault tolerant
-behavior with a kernel config option, which could also be implemented at
-a later stage.
-
-We picked a MC module level parameter because we believe that the
-top-level bridge is a concept that does not hold with modern hardware
-(see:
-https://lore.kernel.org/all/3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com/)
-
-
-# The rationale
-
-This approach has the following benefits:
-- being fairly simple to implement, understand and support in drivers.
-  It is not too invasive, and provides a solution for the exact problem
-  (considering the scope above).
-- Keeping the media graph links static makes it simple. Entities will
-  always be there (and thus reflect the hardware description from DT).
-  This keeps the code much simpler than doing dynamic graph updates.
-- No policy decisions in the kernel. Userspace can decide how to handle
-  missing entities
-
-Please let us know what you think.
-
-Mattijs
-Michael
-
-Note: As requested, this is an RFC without any code. For the curious, v2
-RFC has some code here:
-https://lore.kernel.org/all/20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org/
