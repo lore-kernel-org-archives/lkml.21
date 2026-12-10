@@ -1,74 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868652;
-	b=MiKwVDnWxfP0YffMuW0e+uNHE0YK0pEucvtWH7yYz4enTUwU0LcPkCrmfAG64KKv37Lt
-	 otwZbG5i59TEvjMbhCEnuk/pOMVlvt6B8XEJgpGzP8twBtwNNImxggG5Y5WpbAW87G7/b
-	 Ng6Th7y6fkvHVxKimLKFuAUpl0O0bPvgBnN2I71dZBN4VWPB5k1Z2nCj0yD+xfwN3eFEJ
-	 cEMefAz2ktbHFotLSrPerxryLFsoOu1iPJa2K82roiEF9gfFvPNa2/WfbZ+MZmbE3xAAw
-	 1lTEUpTetqeezGl+vucHi1QnzrUmqOdKTWwGp0d2qn3gxlCOQ6X2yZfrT62GyqwYjhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868652;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ogIAv3npJlNJSClcCWJzXGtU1DPUulmrm18v/P5W0VA=;
-	b=IopAkmnp0mQl4F8SIVKe6gAtTrbNkOW7yAgR82t4jXfWmn0JjBRCyrl2FwzKk3UbeJp4
-	 d8ACdNC4Hinq8o3X54ndRyXMO0kMJBPR9baCmMyh5kGHYSUAUFsrN0OemEcj7e19p+Vmb
-	 XpOfq+6GODlcS9jPO8cYrTrxzhMbgoasTqdoV5XGXuliuRNyoo/tRRkWnERXhFtBji9fm
-	 6EZfICHR8oUSYBDJeCoJKy9kuL+wpvL3GwA63OUwpJ/87SJBsXNX96jTfvUQp9BW0cjBZ
-	 z9OxoaY5DN26rcKWRNvuYA8uqcSzFldxGXgYD/65G9or3vXuud5BkzS+ApSOVkIlQfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=xFTX75LN;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796868720;
+	b=hYxdv9xgEINkHTbzgn1x4eY0KkVoKQpiMj93NLfBatWVH2v1JdCAt9iEhLQliIkAzxoH
+	 wJmHqhtEHlw0rvalW6N3RE+TTC8ru3O482zuXgfeVHmP7QF1mgGokThHr4saE9u+2rJc2
+	 RQL59YyAWthnWEtCMPpGvl1PKAUOcPjfQx+T04sAh7oxyHM7kJf+UCMJzAjZVQApag0G8
+	 ODpwOg5cXQJLOshX0vweRAg77mYK/O4FRBf9xn/1yVjKUd0mOr8Zj9b8WoNaO4lBPnxAx
+	 bZgUVmug0glI3oOCfWafNemvGarae3iGFWwJr/q9ChOrJdweMfDMCwFOikvqjevpBnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IwruIEeWEMEZAv4jn2zmWjvdSPWJF4zsZHKKx6mIdI4=;
+	b=iC+McA+74n1UyNUXuI+L4dnJBgQ90OvyeCMjw3B5YINLG78ks36Fmf1TlGARs7CtBZMg
+	 uHq43pjk2U/twLALUQnQFzfmS5flODhcu01ysY2KFiflINGvcL1WVrICfvtYw7KE7W57M
+	 V1lR5OE9GYZ+++3pVa++V9A9yjYB9cpRsQVN4+9SRbVFKPsTZ292j42TUGpqFCo9OE+0V
+	 ppzJaSLZ6F2Bap7LROoTjwKI1qXcCITwX2PCUvlZqJBJFXHlwLtzKSqvydKDHP9vj7+ep
+	 yGrIenXpvTKAw2bNivzQbRafxCVhHMkwZUaGySY/ENC5bax5kMlpAI6rIxXrUwc+9ig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avnJ6N4K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39309606A31A;
-	Thu, 10 Dec 2026 02:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39309606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95191606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:11:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95191606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=xFTX75LN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796868626;
-	bh=ogIAv3npJlNJSClcCWJzXGtU1DPUulmrm18v/P5W0VA=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=xFTX75LN5cpxeyFFkxAZJxcoRKO+LV4qEEXhndsDwP55j93kYzj3hrpsJ0bewAfvD
-	 jMDEyUWk3EdCJBaD3osDy4GMLchODGrzRF2PCuhfTSaPo0w10Oat9IPohvnRF99UXH
-	 DCArwEuIM9M749zhu9xe1wYZaueWoi7IdOpqoLP8=
-X-QQ-mid: esmtpsz11t1796868621t62ccbd5b
-X-QQ-Originating-IP: 5B+ikuOxeM6rnlf48xDFWI2i7QXxfef3ZuzRnUKjJWc=
-Received: from snode5.dc.com ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 10 Dec 2026 10:10:18 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 8328810487399920174
-EX-QQ-RecipientCnt: 14
-From: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
-To: Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: spacemit@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH V2] riscv: dts: spacemit: sort K1/K3 pinctrl configs alphabetically
-Date: Thu, 10 Dec 2026 10:10:11 +0800
-Message-Id: <20261210021011.4136442-1-chunyan.zhang@linux.spacemit.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avnJ6N4K
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so2152954a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:11:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796868717; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DaiYAg/50nZdzYBEnATtEbC/Xmtdqa1RcAEt/d2b31XJVlWjjQjY1bMjpNTLC9y14J
+         q9Xydr2kEuUi3kPVgZcx+Va8+gBwQOnrc6AJYJg46dwedAYhiFLpulySWSVVJbuZDboI
+         ZJ4LrSY8j92WLrKmhbAeKlLbgABi1rtEi5VYHVIfgJRczTplLutiwiGGOxKVBpdlXfax
+         XAQQhc3BqF2X5L3uZS/cd4PGJ0Aidle5SWtFHpaWzo9E0a9mvBV8i1rrLfbpc/FCwWAX
+         MeS87f1xYYhg6qFJhxCaNN+G51fHUTzgYxBET7KG5zN9NPxEBCp0X3i6EnosxIe+Qfbx
+         M6cg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IwruIEeWEMEZAv4jn2zmWjvdSPWJF4zsZHKKx6mIdI4=;
+        fh=L9pluA9/REi+eM+2gmoJz6LresfuU8TZM0PdNY90E9Q=;
+        b=Oo5r8CDctnrwc0qXd9xidLz+xV3TXkvvw6o066/ICwwtu5Oe2EtwkUmAaVFQ04ZNqO
+         LYLVFWpPvnO6BRdK+d45KO3nLP1K/16gvf9Z3Wj7mBEiCIEzBESb36QNWf9+S1l9Sszg
+         XQ5Psd2jSkHvNCvWD+MjAI48j7dSEqqDVBC7WJkKuVPTpiQGxCj0Sxwg9vWFiL9Hl82G
+         ZkGqJqxScjH7/x42GFkg/Ym654wayzDTTGXdteUqC5IgqXgU1aSFAoJie+wkLhiWkULc
+         eXWbkvn7W/vqyWAsrVIyIjNDAJk3jDF7KLpBnRXxyMfLbwe3WpptEvgXKz6teinZ+IZJ
+         08fw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796868717; x=1797473517; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IwruIEeWEMEZAv4jn2zmWjvdSPWJF4zsZHKKx6mIdI4=;
+        b=avnJ6N4KDYsZF6ZAZumt2JTlXIc6lq5cTb+o7JEp+xTQZN+qAQEcZZCNctHAT5CUUq
+         bytbK47vhcvGJkE14j6gh86PmCxgYpq+DS9YcSLnUyNyyMqj1BNPDr5/R+1rPWOitc8d
+         ekedxVSj9Ubks1e6OaZ68lYMG7Zmms91gXtwg4A07YPIxmhztIeOTSG4toUjjm/ryHlU
+         WJu96F3ghA46DgImdBI9smV414vJ53HuHRIfPtlPJ+ga/e7rT+Po+saLqeeWLgLDO0zZ
+         qESkq3A2EyjYSDhnfsRU/+Rjufmya/HmgxiGRLT5NVnAWE8NLJsGsvP63S+JkrJpb/H1
+         bz9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796868717; x=1797473517;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IwruIEeWEMEZAv4jn2zmWjvdSPWJF4zsZHKKx6mIdI4=;
+        b=xRABZluD5cTNIrKjhyjTxMrOiAFGBP6KZIhfbfvHRPeJji7tmZ4i6gvgsO9JNclnEY
+         v9/JX+RAeopxoNRWFC/YSdxDVenAM4PjZ9ns0I2fUCVTwb+7f5RTKWWcw/vJVW1yXfkR
+         LroH5CVNyH/QNmVG3Y1udIzDz1p/4bpinYftFgeyyp/QNKmcjGMkj/WYrszu4Dssaw/2
+         q0mX2/8JEuSEcsWlkf4QgCLzr4nHkB7jjj0ARH2RY198iuBNhS5PCSqSx1S40K/Np9nb
+         MsYJHo19PT9EQhLKzKzAODZC8rdinCJNqlaQZ7PNg8Z975P7i/sBALWbriFNsYKHRDfN
+         m3bQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBTHNg544yruxp45+llr7GbtrBiiCLXlAdAW2pM1B8t4LbJOlvHHIsG0WNjhFcrlTbfCbuUvwzkMDyJLo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHONSLZoqIaZLVJ8dH2CAdlxVKgrzvATXq4qLfh4zLyrkoLiuhe
+	WEHXDOxRKHca8f9kHGrY+V2QtMvNGtorVIYg2wUzBSIHpiuJM4gG6wXN7KMCID7rs/WUTU4wZjS
+	3SBiDG2lDMTDfUJAy7SS+oWXC9K59qNo=
+X-Gm-Gg: AZFdTZcgL2f81YFFaBHj4uKHotrQgipAYEyVqBjXD9gIzjkvGjZwNkpFdZGsuXWMBcL
+	F6ZmKp/7DTHV4mqSvGIFpMcr5wFCJzFrKO+N2CVsytNAYGEQGpJz1bCQFP/tm+9tEBLhtRjZNih
+	OmRf6HA+Vlurnd3sJSsg1NlVr3GOvmmxk/OKKSZ4VpQMUb9WiEsHWlZi+Zuze10EncYJP8Rk4sU
+	lL0WJz/2Mh5mzzifBdLkARUTOaexAB9w2ohIrRmjZXyuzFpHZgzpe9PahF0M5jlu3QdSuh72Dgk
+	aw+A5SPg23+NBc6Fdj686eIUyd8X3v07ZtettJtzJkUDc2sAsDiloqyLyfMA9iXGX/zTTm5EC4y
+	IJtoFxcmXTtON2uPbiS+Vtj2nH9TJKVbFZY9FzEmtQwZKufYq9lFotmvdu9ks1TBFglnK3s8blI
+	GpMbcieeKWTopCA+z7882jz/A08Az45ldLeXFL9JXgQ5nMRxxMyGiN4dw/LTG6nnEW+sIZHCsLU
+	XqaS52DtHTaZLCpDjU05B8muDrDPQbnx9rCppiFyjaCunHQmtSzWsymU5hOi5etebnlR28=
+X-Received: by 2002:a05:6402:2788:b0:6bb:db98:d973 with SMTP id
+ 4fb4d7f45d1cf-6be65e16e77mr3003354a12.22.1796868717326; Wed, 09 Dec 2026
+ 18:11:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,421 +106,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: Ns4SmXjqbGH3vZNHVWj7JlXANVPxudcWVXFaQFFqzGOL0AyoXIPM4zBz
-	axLHKdwgNZxIGEdBiRR5NVn6+ggavHs4NAzBtG3fhqGNmCKwBMqN6w2lQQ/CqJo10u83c9W
-	Tlc6ManPrLv+HAuKu8gk38MdBW98YtdOxwqRiQvUHp3OIFjCYUCtdCBT0LKvI1YOOhMR+6+
-	RJjAwbUs4IIMzMjKSZOHDSKhc21Uo1E6Q3cltXA7U7pDlPfc7aCCwRb7kbSnjP0//uSiyGy
-	q6koTm1gO5wttdzX/3fqok/f6tiGwqFo3aveaBt+SUdxEMzswEQKH9ZWhlJABp3aDwW4yBs
-	GDd2nLNZwG5P4PcWtoA6fVHR/UYuEbUTwBopWWiXpuqj6jDLxtu7JY/ny4p77Pw2+5Z7gXz
-	r/yTg12YAASBA1cei/F7MCxovvbBdtPSyoNrew3Tzg2i0wrMacHk2yBe6HZ+wwdB9SQ2FWW
-	lkDImrM7kUwy9JMXq9ig1Za0YKNYYaNPqapIQoyvpfCLrRPjB4W1YYlvRvUqxrK25GqQR+Y
-	nmfl1NuqdR2+wdpnE2yORf4hk4dvXcdNj0SGyvwL6cEb1P6aMRgWr+2U9AZ5ebQvTMJ9hv3
-	RHBe4gwSmy7TXWtt5LjQE9IcTp0B2S+sFDTJFSgxoEO0V+za3oMzhdgVsRLAr5DvFvqdQGQ
-	uYn9x5DElcoHxQVlc/7GC3sQZOs2kG4nQ7bTSpoyPdXanMbPJumVHqm6KK/MZihcoRlptih
-	GAnZohz26ndlCCZ+tvrFnkio+Po5KQtzeqJPJaQA0ZaGiXk9+6guQH+42YIcNc9wif7PPat
-	wqdH33AIVW1O6So8VCONy3uUxgFnIS1x9ZtX/9kRSYcY5SXlMu+aNZHNFOCsz8fQRg7RW/S
-	+tuTbn88BMbuVA+P21f5rGtCspLDTPMdq3WyS1TzDlaY7GXQq7ImOvsitkOtp3L0VT7gobg
-	Sp0m/RfcuydhmwdQwQjzNV1aq6PiHrPkr1uqSUrORyYC4ss085EHMUONrOWuDTMYDWf1TT9
-	LJTOHwh+bqb99SyRgYr1LtK+4NRiG+TK1o+A3CsazSCebh/CWBRYcScwt9znxUPk8YtxacA
-	ERBlQkiAaguQbtjgndl1aLbiwVfJZMkGA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+References: <20261208232309.156415-1-rosenp@gmail.com> <axoGL6B8q5x8Teko@x1g10>
+In-Reply-To: <axoGL6B8q5x8Teko@x1g10>
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 9 Dec 2026 18:11:46 -0800
+X-Gm-Features: Aa3M54rJeLm72w_cjfg0jAfQWsZP08PgofIFt9dmPN-RFl2cp91444JmTQw0e2Y
+Message-ID: <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
+Subject: Re: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
+To: Brian Masney <masneyb@kernel.org>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Alban Bedel <albeu@free.fr>, Antony Pavlov <antonynpavlov@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, Nicolas Thibert <nithibert@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sort the pin configuration nodes alphabetically in the K1 and K3
-pinctrl files.
-
-No functional change.
-
-Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>
----
-V2:
-- Place gmac0/1 phy nodes before rgmii in k3-pinctrl.dtsi.
-
-V1: https://lore.kernel.org/all/20261209113116.1460442-1-chunyan.zhang@linux.spacemit.com/
----
- arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi | 202 +++++++++----------
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 114 +++++------
- 2 files changed, 158 insertions(+), 158 deletions(-)
-
-diff --git a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-index 8c57ca05dabd..5cf245703bdf 100644
---- a/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k1-pinctrl.dtsi
-@@ -89,6 +89,87 @@ i2c8-0-pins {
- 		};
- 	};
- 
-+	mmc1_cfg: mmc1-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
-+				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
-+				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
-+				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
-+				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
-+			bias-pull-up = <1>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
-+			bias-pull-down = <1>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	mmc1_uhs_cfg: mmc1-uhs-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
-+				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
-+				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
-+				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
-+				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
-+			bias-pull-up = <1>;
-+			drive-strength = <42>;
-+			power-source = <1800>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
-+			bias-pull-down = <1>;
-+			drive-strength = <42>;
-+			power-source = <1800>;
-+		};
-+	};
-+
-+	pcie0_3_cfg: pcie0-3-cfg {
-+		pcie0-3-pins {
-+			pinmux = <K1_PADCONF(54, 3)>,	/* PERST# */
-+				 <K1_PADCONF(55, 3)>,	/* WAKE# */
-+				 <K1_PADCONF(53, 3)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pcie1_3_cfg: pcie1-3-cfg {
-+		pcie1-3-pins {
-+			pinmux = <K1_PADCONF(59, 4)>,	/* PERST# */
-+				 <K1_PADCONF(60, 4)>,	/* WAKE# */
-+				 <K1_PADCONF(61, 4)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pcie2_4_cfg: pcie2-4-cfg {
-+		pcie2-4-pins {
-+			pinmux = <K1_PADCONF(62, 4)>,	/* PERST# */
-+				 <K1_PADCONF(112, 3)>,	/* WAKE# */
-+				 <K1_PADCONF(117, 4)>;	/* CLKREQ# */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+		};
-+	};
-+
-+	pwm14_1_cfg: pwm14-1-cfg {
-+		pwm14-1-pins {
-+			pinmux = <K1_PADCONF(44, 4)>;
-+			bias-pull-up = <0>;
-+			drive-strength = <32>;
-+		};
-+	};
-+
- 	qspi_cfg: qspi-cfg {
- 		qspi-pins {
- 			pinmux = <K1_PADCONF(98, 0)>,    /* QSPI_DATA3 */
-@@ -110,6 +191,26 @@ qspi-cs1-pins {
- 		};
- 	};
- 
-+	ssp3_0_cfg: ssp3-0-cfg {
-+		ssp3-0-pins {
-+			pinmux = <K1_PADCONF(75, 2)>,	/* SCLK */
-+				 <K1_PADCONF(77, 2)>,	/* MOSI  */
-+				 <K1_PADCONF(78, 2)>;	/* MISO */
-+
-+			bias-disable;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+
-+		ssp3-0-frm-pins {
-+			pinmux = <K1_PADCONF(76, 2)>;	/* FRM (frame) */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <19>;
-+			power-source = <3300>;
-+		};
-+	};
-+
- 	/omit-if-no-ref/
- 	uart0_0_cfg: uart0-0-cfg {
- 		uart0-0-pins {
-@@ -545,105 +646,4 @@ uart9-2-pins {
- 			drive-strength = <32>;
- 		};
- 	};
--
--	pcie0_3_cfg: pcie0-3-cfg {
--		pcie0-3-pins {
--			pinmux = <K1_PADCONF(54, 3)>,	/* PERST# */
--				 <K1_PADCONF(55, 3)>,	/* WAKE# */
--				 <K1_PADCONF(53, 3)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pcie1_3_cfg: pcie1-3-cfg {
--		pcie1-3-pins {
--			pinmux = <K1_PADCONF(59, 4)>,	/* PERST# */
--				 <K1_PADCONF(60, 4)>,	/* WAKE# */
--				 <K1_PADCONF(61, 4)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pcie2_4_cfg: pcie2-4-cfg {
--		pcie2-4-pins {
--			pinmux = <K1_PADCONF(62, 4)>,	/* PERST# */
--				 <K1_PADCONF(112, 3)>,	/* WAKE# */
--				 <K1_PADCONF(117, 4)>;	/* CLKREQ# */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--		};
--	};
--
--	pwm14_1_cfg: pwm14-1-cfg {
--		pwm14-1-pins {
--			pinmux = <K1_PADCONF(44, 4)>;
--			bias-pull-up = <0>;
--			drive-strength = <32>;
--		};
--	};
--
--	ssp3_0_cfg: ssp3-0-cfg {
--		ssp3-0-pins {
--			pinmux = <K1_PADCONF(75, 2)>,	/* SCLK */
--				 <K1_PADCONF(77, 2)>,	/* MOSI  */
--				 <K1_PADCONF(78, 2)>;	/* MISO */
--
--			bias-disable;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--
--		ssp3-0-frm-pins {
--			pinmux = <K1_PADCONF(76, 2)>;	/* FRM (frame) */
--
--			bias-pull-up = <0>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_cfg: mmc1-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
--				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
--				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
--				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
--				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
--			bias-pull-up = <1>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
--			bias-pull-down = <1>;
--			drive-strength = <19>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_uhs_cfg: mmc1-uhs-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K1_PADCONF(104, 0)>,   /* mmc1_d3 */
--				 <K1_PADCONF(105, 0)>,   /* mmc1_d2 */
--				 <K1_PADCONF(106, 0)>,   /* mmc1_d1 */
--				 <K1_PADCONF(107, 0)>,   /* mmc1_d0 */
--				 <K1_PADCONF(108, 0)>;   /* mmc1_cmd */
--			bias-pull-up = <1>;
--			drive-strength = <42>;
--			power-source = <1800>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K1_PADCONF(109, 0)>;   /* mmc1_clk */
--			bias-pull-down = <1>;
--			drive-strength = <42>;
--			power-source = <1800>;
--		};
--	};
- };
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index cb4f4f4e33af..5a8ae84da34d 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -11,6 +11,16 @@
- #define K3_GPIO(x)	(x / 32) (x % 32)
- 
- &pinctrl {
-+	gmac0_phy_0_cfg: gmac0-phy-0-cfg {
-+		gmac0-phy-0-pins {
-+			pinmux = <K3_PADCONF(14, 1)>;   /* gmac0_int */
-+
-+			bias-disable;
-+			drive-strength = <25>;
-+			power-source = <1800>;
-+		};
-+	};
-+
- 	gmac0_rgmii_0_cfg: gmac0-rgmii-0-cfg {
- 		gmac0-rgmii-0-pins {
- 			pinmux = <K3_PADCONF(0, 1)>,	/* gmac0_rxdv */
-@@ -35,9 +45,9 @@ gmac0-rgmii-0-pins {
- 
- 	};
- 
--	gmac0_phy_0_cfg: gmac0-phy-0-cfg {
--		gmac0-phy-0-pins {
--			pinmux = <K3_PADCONF(14, 1)>;   /* gmac0_int */
-+	gmac1_phy_0_cfg: gmac1-phy-0-cfg {
-+		gmac1-phy-0-pins {
-+			pinmux = <K3_PADCONF(35, 1)>;	/* gmac1 int */
- 
- 			bias-disable;
- 			drive-strength = <25>;
-@@ -68,16 +78,6 @@ gmac1-rgmii-0-pins {
- 		};
- 	};
- 
--	gmac1_phy_0_cfg: gmac1-phy-0-cfg {
--		gmac1-phy-0-pins {
--			pinmux = <K3_PADCONF(35, 1)>;	/* gmac1 int */
--
--			bias-disable;
--			drive-strength = <25>;
--			power-source = <1800>;
--		};
--	};
--
- 	/omit-if-no-ref/
- 	i2c1_1_cfg: i2c1-1-cfg {
- 		i2c1-1-pins {
-@@ -123,6 +123,50 @@ i2c8-pins {
- 		};
- 	};
- 
-+	mmc1_cfg: mmc1-cfg {
-+		mmc1-data-cmd-pins {
-+			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
-+				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
-+				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
-+				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
-+				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+
-+		mmc1-clk-pins {
-+			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
-+
-+			bias-pull-down;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	mmc1_uhs_cfg: mmc1-uhs-cfg {
-+		mmc1-uhs-data-cmd-pins {
-+			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
-+				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
-+				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
-+				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
-+				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
-+
-+			bias-pull-up = <0>;
-+			drive-strength = <21>;
-+			power-source = <1800>;
-+		};
-+
-+		mmc1-uhs-clk-pins {
-+			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
-+
-+			bias-pull-down;
-+			drive-strength = <21>;
-+			power-source = <1800>;
-+		};
-+	};
-+
- 	/omit-if-no-ref/
- 	pwm0_0_cfg: pwm0-0-cfg {
- 		pwm0-0-pins {
-@@ -744,48 +788,4 @@ uart0-0-pins {
- 			drive-strength = <25>;
- 		};
- 	};
--
--	mmc1_cfg: mmc1-cfg {
--		mmc1-data-cmd-pins {
--			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
--				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
--				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
--				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
--				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
--
--			bias-pull-up = <0>;
--			drive-strength = <25>;
--			power-source = <3300>;
--		};
--
--		mmc1-clk-pins {
--			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
--
--			bias-pull-down;
--			drive-strength = <25>;
--			power-source = <3300>;
--		};
--	};
--
--	mmc1_uhs_cfg: mmc1-uhs-cfg {
--		mmc1-uhs-data-cmd-pins {
--			pinmux = <K3_PADCONF(132, 0)>,	/* mmc1 dat3 */
--				 <K3_PADCONF(133, 0)>,	/* mmc1 dat2 */
--				 <K3_PADCONF(134, 0)>,	/* mmc1 dat1 */
--				 <K3_PADCONF(135, 0)>,	/* mmc1 dat0 */
--				 <K3_PADCONF(136, 0)>;	/* mmc1 cmd */
--
--			bias-pull-up = <0>;
--			drive-strength = <21>;
--			power-source = <1800>;
--		};
--
--		mmc1-uhs-clk-pins {
--			pinmux = <K3_PADCONF(137, 0)>;	/* mmc1 clk */
--
--			bias-pull-down;
--			drive-strength = <21>;
--			power-source = <1800>;
--		};
--	};
- };
--- 
-2.34.1
-
+On Wed, Dec 9, 2026 at 5:53=E2=80=AFPM Brian Masney <masneyb@kernel.org> wr=
+ote:
+>
+> Hi Rosen,
+>
+> On Tue, Dec 08, 2026 at 03:23:02PM -0800, Rosen Penev wrote:
+> > The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
+> > arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
+> > clock before the driver core is up. This series replaces it with a new
+> > driver in drivers/clk.
+> >
+> > Only the reference and CPU clocks are registered early, with
+> > CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
+> > plat_time_init(). A platform driver bound to the same node registers th=
+e
+> > DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provide=
+r
+> > returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
+> >
+> > Patches 1 and 2 move the two remaining non-clock duties out of the arch
+> > clock code, so that it only uses its own registers and the clk API: the
+> > QCA956x timer interrupt workaround, and the reference clock that is
+> > read from the bootstrap pins when the device tree has no rate. Patches =
+3
+> > and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, an=
+d
+> > patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
+> > driver, and patch 7 removes the old code.
+> >
+> > Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
+> > DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
+> > of the old code. The serial console, both GMACs, the PCIe PLL with a
+> > QCA9880 behind it, and the WMAC all work, and no devices are left
+> > deferred. The debugfs clk_summary, consumers included, is the same as
+> > with v2, and stays the same when the clock-frequency of the reference
+> > clock node is removed. These results are from v3; v4 only changes the
+> > QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
+> > use. v6 was booted on the C7 again: same rates and clk_summary, no
+> > deferred devices, and the PLL and watchdog drivers bound. The other SoC=
+s are
+> > not tested on hardware. For each SoC the rate calculation was compiled
+> > in userspace together with the old code and fed 2 million random
+> > register sets. The results are identical, except where the old code
+> > overflowed 32 bits with register values that no real setup uses, and on
+> > QCA956x, where v4 fixes the upper fractional part of the PLLs.
+> >
+> > The series is based on next-20261207, which has commit ee9a78f4e103
+> > ("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
+> > from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
+> > 7 removes, so patch 6 carries it over to the new driver.
+> >
+> > Changes in v6:
+> > - Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
+> >   COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
+> >   make it depend on HAS_IOMEM (review feedback).
+> > - Take the early provider down while the platform driver fills in its
+> >   clocks, and register it again, so that no lookup races with the
+> >   update and orphans of the new clocks are reparented (review feedback)=
+.
+> > - Register the platform driver at arch_initcall, so that the DDR and
+> >   AHB clocks are there before the drivers that use them probe (review
+> >   feedback). The ath79 watchdog, which got stuck at -EBUSY after a
+> >   deferred probe, is fixed in a separate patch to the watchdog tree.
+> > - Register the reference clock from the bootstrap pins only for an
+> >   available fixed-clock node without a rate, and skip disabled PLL node=
+s
+> >   (review feedback). A PLL node without the clocks property, which the
+> >   binding has always required, is reported and not handled; the commit
+> >   message of patch 2 now says so.
+> >
+> > v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gma=
+il.com
+> >
+> > Changes in v5:
+> > - Rebase on next-20261207.
+> > - Use the mean of the dithered QCA953x CPU PLL fraction in the new
+> >   driver, as commit ee9a78f4e103 now does in the arch code. Not tested
+> >   on QCA953x hardware.
+> >
+> > v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com=
+/
+> >
+> > Changes in v4:
+> > - Fix the upper fractional part of the QCA956x PLLs, which the old
+> >   code computed as (hfrac >> 13), always 0, and follow the formula in
+> >   the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
+> >   differ from the old code on QCA956x (review feedback). This part test=
+ed on
+> >   Archer C7 v4.
+> >
+> > v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gma=
+il.com/
+> >
+> > Changes in v3:
+> > - Register the reference clock read from the bootstrap pins as the
+> >   provider of the reference clock node instead of with clkdev, so that
+> >   its other consumers, such as the AR933x UART, find it and fw_devlink
+> >   doesn't hold the platform driver back when the device tree has no
+> >   rate. Drop the clk_get_sys() fallbacks (review feedback).
+> > - Wait for the PCIe PLL update to finish after each write in unprepare
+> >   too (review feedback).
+> > - Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
+> > - Drop ATH79_CLK_END from the binding header instead of growing it, as
+> >   the number of clocks is not ABI, after moving the old clock code off
+> >   it (review feedback).
+> >
+> > v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@g=
+mail.com/
+> >
+> > Changes in v2:
+> > - Post the new driver as one patch, instead of moving
+> >   arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
+> >   patches (review feedback).
+> > - Register only the reference and CPU clocks with CLK_OF_DECLARE, and
+> >   the others from a platform driver (review feedback).
+> > - Describe the SoCs with match data, and read the CPU, DDR and AHB
+> >   selection of AR934x and later with one function.
+> > - Keep mapping the AR934x SRIF block from its fixed address. It lies
+> >   inside the wireless MAC registers, which ath9k claims, so it can't be
+> >   a reg entry of the PLL node.
+> > - Drop the clkdev registrations, which have no users.
+> >
+> > Claude Code (Claude Opus 5.5) was used while preparing this series. It
+> > wrote most of the new driver from the old one, together with the
+> > userspace test of the rate calculation. I reviewed and tested every
+> > change and take responsibility for it.
+> >
+> > Rosen Penev (7):
+> >   MIPS: ath79: apply the QCA956x timer workaround in setup
+> >   MIPS: ath79: move the bootstrap reference clock to setup
+> >   MIPS: ath79: stop using ATH79_CLK_END
+> >   dt-bindings: clock: ath79: drop ATH79_CLK_END
+> >   dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
+> >   clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+> >   MIPS: ath79: remove the old clock code
+> >
+> >  MAINTAINERS                           |   8 +
+> >  arch/mips/ath79/Makefile              |   2 +-
+> >  arch/mips/ath79/clock.c               | 688 ---------------------
+> >  arch/mips/ath79/setup.c               | 119 ++++
+> >  drivers/clk/Kconfig                   |  12 +
+> >  drivers/clk/Makefile                  |   1 +
+> >  drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
+> >  include/dt-bindings/clock/ath79-clk.h |   4 +-
+> >  8 files changed, 966 insertions(+), 691 deletions(-)
+> >  delete mode 100644 arch/mips/ath79/clock.c
+> >  create mode 100644 drivers/clk/clk-ath79.c
+> >
+> >
+> > base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+>
+> This series doesn't apply to my tree, and I don't know which tree the
+> commit 065bc586f60ad077f3887e9d1ebf3b8b9600aecf is from.
+linux-next
+Turns out, it doesn't apply to clk-next since it's missing a commit
+from arch/mips . I'll just include it in the new driver.
+>
+> I have a clk.md file that you can use with your LLM to help with some of
+> the rules of the subsystem. Once this is merged, Sashiko will start to
+> use this. I suggest using this on your new clk driver and see if it
+> identifies anything.
+>
+> https://github.com/masoncl/review-prompts/pull/123/
+>
+> Brian
