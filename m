@@ -1,113 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943915;
-	b=Y3EB2zpk0E7JB2wL7SIMr69ka6U5LCZSZ9225ILDORf0Fk5UZlyIDgLmu/2wu7ETfjWh
-	 oZ1g/rARPRXPvNHK4ovE8CfwE2VzT73xvZ1QaUtTJ/8rpfSMOW0b8a36sYhnYj2tTIHJY
-	 TOUOn79m4ZwEZBAAa5n8Wibx0RuwUiZ6fgu9YMb/dXTuSTAZKBy/HHXJzVfACP0Mui+K2
-	 mXwdhZDbPXntp6nq9d5MfX3s5koMm3kLRuuMlJFBQnZrug72JL68QerqB+ZS8hP0uzFk+
-	 Fl+jELpQcXnhh8U6TO3hwjuID2Ti/5DnS13/c37Om4P06lHbAcdkFgypE4XfwXgVZlQ==
+	t=1796943942;
+	b=ma5cYVIY+oAOYcv93M3uHHSelWHIqM5VQZFDHhsF5lfewMMknRfp3cXXqkf4K0MBvpNu
+	 63Ebbsc4YxslTHMi8G+DFp/mUwnHJ297g4ufbox1forh20nVFdp3Z5TS7IDPw1srHFM3a
+	 ocE2GrW8uSALO/hSmMbMY5QmxMwnflUbXsMOIUPD8rs8pWuZysLQ9/F4JnCiPZGqA5rrO
+	 9xK3EXpNw7uhErFdqhxx4SA+igKcwTcCyTlCmKwAp4KMfY4d7NBmAfXYs2mmkRone+Z4l
+	 ZRvNZFK8BufhwNAJZH0fOIm5ylK0R+/R8Lcyj2lHcvdDbrDETmzC2yB51q32dsOdGAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943915;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=Qw/aZdN0p9j1rVFGqkpDhaY+/GuhB8MgGpefduqZgcM=;
-	b=ryXzosfi+3UDT6r4sP/B20Gp5H9rRArXURbS+3V351Rb2akOjjzMMrU+TBttmtrXDgbB
-	 G1wm0/bJ+jxJEos8qr71YOcEK0kWcXYFU9JX9WmOt6A/M1y1/vfsfyYQa5UVn944LYVfr
-	 u9Ac9oSjmakZ1VV8Z025VjU4xVivDz699/3aWuWA29MbnL/saMTwRCXSEQQNr9ut3kqgO
-	 YZ8cXogoEVIwuwHp81Q5kZ1WTyuGgvfAp62NjVZq3chd9ae/+uX1+SBxwZ1C8h2oXbSry
-	 IzPf9v3aUnBEvpLxWfMnqQn9dV/f/htehutK8BpU9SbRwxKBGwVCNaahPQhnRogD4wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=X4HpJBkR8O+OurZaozSso6fd1i3xM7+NBDH/9fQxbNU=;
+	b=OAgcL/ywTGGbEZnjb8fq4BXK64eeBVpLjlOWQwDeE0SKm959MeVPLDvatKeY5vDtXmBK
+	 sh8DfHa0qq+qzbUdrhCQJBEzzzW6a3aaH6loT97kvC/ju+c6l1Tm4kXJaXrZi/kTCBW3s
+	 uC6fYpGRXUvBcpNAwycypCnRnP0P8G5g5naDYx4cNzCK3iMzZjTLisZoNMWfLWgqbJwpj
+	 AER/jSH+8tOqkXqTqBu7T3VfxBBaXynQZqZG1V1ZIX9yiIw31T+nKRSXQvDVIXRKuJZYD
+	 Mayi/NYlJ2HG2DFCF2UEgRCKD6XPz3w5esOvLZS8FKTnCSrlE4mTzU5KhBen5Q8+sNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TdIeGgwK;
-	arc=none smtp.remote-ip=74.125.82.225
-Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=FQsvDoUG;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51619606A6A4
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51619606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DE6606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:05:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7DE6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TdIeGgwK
-Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-389abda70cbso136864eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:05:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796943913; x=1797548713;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qw/aZdN0p9j1rVFGqkpDhaY+/GuhB8MgGpefduqZgcM=;
-        b=A/iiBINyLwkQV5hLvQ0DLofUkGzgoXiheGB5cYOPxeg26FOj/P/2ZW/J9IsN3c1HoJ
-         9uOf1Z/03HkWCS3EW9mC0y/xowMPRacur01tN7xxqf+Po+tuKzKH84ofKhBiCev7yONw
-         iePK+2yRJ0Q8htpvd6NPEb7PHMPogk/1lGLvV0z0NDG4qhJkJwGA+z46oIiaEQ3zFnLh
-         L1Ssm8lO/Q8p3+qvfHhKV85SgH2/OA+yhxrA9+Pzy0QJeAiraLGhnss3hL7n53OkBfB2
-         oCcDWsyDT9/NTshmN0GyFq2HNG/lrjvOYaYB9T34LM39yh43CY63F0SIGeq3v8JrwuVt
-         bWcg==
-X-Forwarded-Encrypted: i=1; AL+hErFRkGbRg4/Q/lSto88IJrSet0BR7Q4k0usJHl7wfmqmytp9Bl4lUvOgI5+vbBnnm5EkvMV2iEW18Kfll4k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj8MMaAe6FvfrBpqoZuVoBcbmHZGPt0ltCFi5YrpdELg7vjNbM
-	OmyIZsR1Ytpjpo7sM9WX6ifFlc+GEhNPS2Ug7OXhdlq100MVRaY0P12gV3yQedsiFik0va8sFpo
-	xq0mKGhcbcGfDfVhYr3K/TsiV3Muy9wBt0qKZV8MhyOwFr3Sf54qbmxMPl00AzfWq+KMd6/r/UH
-	7ec+3x4RlvyeiOVqJz3Eq5z04g2ikH0sFNp3mygFbXuiSSxrzY40Egh3d4t5f57Qj2Z72Q4gvYc
-	bgPnHpWR9VVnpgK
-X-Gm-Gg: AZFdTZfcp8rohUhs470yIf0kUMaMnd9DfBmLvh/38JlbKkwHARZsbIZ+lIIGGoffb90
-	GdfjgvXeHrnuiYFx9TUKBlUFTAc+dd2bWYyudL0s4TZiD9h4S92D3js8+C3zSu8SKBPh0VlmIhW
-	uwgbXbqff3Q0qNF9V7fuF93ODCPsoHjvRe0zaB2o1cfU/KuuIFUZ7h6vY2tzKYwDMMRms6WVgXX
-	VLElRBKxjvHjFPFK3oT/1hpAS/uYEyb8RnYUPy+ne0Mk7TyqsHgixG63EqT+TYDwXDMc0oIVYA1
-	Hsxvg2YHtHcDjR0sQnT4kAlkvS3RW4cKDgLKQb3F1mDQpzvV1+qGKzPzIB6M/hXlWSx5/i5l/Y5
-	2spbszkn2p5MacM+5lkIs47aqg0SXzYk64SVr2xZAPLjK9/BzkevMhX5S
-X-Received: by 2002:a05:7300:b591:b0:387:5245:6943 with SMTP id 5a478bee46e88-389e36af8b9mr603622eec.39.1796943912918;
-        Thu, 10 Dec 2026 15:05:12 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389e466a734sm45170eec.4.2026.12.10.15.05.12
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 15:05:12 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso101652eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:05:12 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=FQsvDoUG
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862df509ccbso44749a34.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:05:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796943911; x=1797548711; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=linuxfoundation.org; s=google; t=1796943940; x=1797548740; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X4HpJBkR8O+OurZaozSso6fd1i3xM7+NBDH/9fQxbNU=;
+        b=FQsvDoUGiWav0Jx1YSXKcDjsP/7jgE3k7BcPF3lTXLVHeKL6ytdgRC2Td9kFCWdWo1
+         k+Tm2rLLsWkOWr3j3evBDLFmjOettYiv51aG1/pkoaeiKV/kG8sSxUIViQkHRlogmjl0
+         7Tare9SugyR+je4vSr06WNuzYCbDTPS7roq6Q=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796943940; x=1797548740;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qw/aZdN0p9j1rVFGqkpDhaY+/GuhB8MgGpefduqZgcM=;
-        b=TdIeGgwKMgtOnRnDYLIcc/8OhzBy1eCycObqA1+7iolKVlHQlDQKldXHOw3SL9aOJQ
-         DE43fpazgohBQcXg9Y+my/cDM3PZ7FNquUX/2PIutN9S/hjepz4GDUKtUsIVdCOc04vy
-         0uAdKK+GbyE8A2qg/Sq62MPVhMlVCRCp1TPyM=
-X-Forwarded-Encrypted: i=1; AL+hErE7NT/yo98BQBSGs+xwaLZW3RWf6/0a2qnRuoi7IXfUXky180ciibzk3XkQ37rcZTF0QPSes18JXMk9bhk=@vger.kernel.org
-X-Received: by 2002:a05:7300:b90b:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-389e3683e07mr610734eec.30.1796943910676;
-        Thu, 10 Dec 2026 15:05:10 -0800 (PST)
-X-Received: by 2002:a05:7300:b90b:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-389e3683e07mr610687eec.30.1796943909662;
-        Thu, 10 Dec 2026 15:05:09 -0800 (PST)
-Received: from mail.broadcom.net ([192.19.144.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e434677fsm895462eec.0.2026.12.10.15.05.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 15:05:09 -0800 (PST)
-From: Kamal Dasu <kamal.dasu@broadcom.com>
-To: linux-mmc@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Kamal Dasu <kamal.dasu@broadcom.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
-Date: Thu, 10 Dec 2026 18:04:57 -0500
-Message-Id: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1796941054.git.kamal.dasu@broadcom.com>
-References: <cover.1796941054.git.kamal.dasu@broadcom.com>
+        bh=X4HpJBkR8O+OurZaozSso6fd1i3xM7+NBDH/9fQxbNU=;
+        b=yr0GaqFDr01xWhQz9q0rJm71uZwAg2iGiQfkxsnhgxpezIDTW/JPPDWTzp/1p4hx0x
+         eb0D85Y7DVaPAgAmBbN8FWZRQ/CBQZUUMvQiZv7UyTb7kxVMsQD45KChc2NkISjFM8fo
+         iBbOcwItIhMSw0/hLZ+2kAFx+yZ1xTKDPlDcl26mwj/35fyv6/mmbIfOTqI8nwKv/WTp
+         LM3PdWsM8tN2jFmnIWDEgyA0uweDbPz0O81hCrLcumyBgBOk4/+iHrjb9hdgTVRRSo4B
+         mRrlmBnL2uqx9vcowT0fZaf2+w95AxDEfrC9cmrUcgmJ0U63DXbArtwp30yf0hOwSasX
+         m6rw==
+X-Forwarded-Encrypted: i=1; AL+hErGKCCGngVXrjf6i68eL4o6AsvnRnZ0/MKakoUUk/OQILkNCgVuE4DTEXnuLBtPfDUwD7yZh+URX59NYkeg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BFBKejtUq1rxY4YwrxshOTb6TT89NNgHbDWq3wIY4q8qV6Rfz
+	8urV977B6tF7x0rEMqR+929ZDQ8XwhpepV+GJYzT9MUoTQP/3/3HhtsioRj6BNJwbm0=
+X-Gm-Gg: AZFdTZenwWKQiTV2VBxfZ5bBC+Tj03tsTI/2w78jDF/XbWufnxOsG0kCWAPY/P//oFi
+	j0iEQLCNCKZbeRa68hzIrD/1U4o1FLJxn0yG8LfuG7F7Jwxzl2zhWoDO04vdTfk+WPFNQHKWGyi
+	kn6MLNP8V0cQjNSXLNFMfEbZiwQFN5TXTG+kjmL3NLdrTkBtaWAMsUfUkzlVr0PK1T1TOUnTF3P
+	nMEVDKgeUmoItWuJ9AKF5sjMfAtQOYvwBjmHch01eqjT/0dslhWKAAY4nJKh/xRcQ58r21EGyvB
+	59qms94kSJ/6J7ZHO65DAhmqkBfiTuoBEi/7Z20ym8v8BroDcIsQ6/cD4txw2ZfdcdSkHzgwUfB
+	IsiluelaGSFG0RRKj8olvN2YFkc1kxmSIXJbruZ9UfSZT12aEW8hVryFPAvCw3ckDzY/L2Pg/B/
+	rt/Z6RSuvhI53Sv4GBE/9Pj72qbAG8wlID8aZZENAxCWyUTskIXu4bw4h9WW2miTm90Dhghk1ZW
+	v327+sRgwAnGzRFJfcHM8naA6sx769DZNRLm4Ek2R5lVftV6CAyu/owRP22h0X9gN/uncyL4EP4
+	AesmjmdYld92P32je2g881vua3aLHIkjbnsC6Mg=
+X-Received: by 2002:a05:6830:4488:b0:864:4c2b:1439 with SMTP id 46e09a7af769-8645bf95b07mr1159983a34.27.1796943939872;
+        Thu, 10 Dec 2026 15:05:39 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8645db4b1ffsm320656a34.17.2026.12.10.15.05.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:05:39 -0800 (PST)
+Message-ID: <5676e5c0-8550-4b80-bdd0-281f2291a813@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 16:05:36 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,953 +89,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add mmcpstore, a pstore/zone backend that stores kernel crash logs,
-console and pmsg data on a partition of a non-removable eMMC.
+On 12/10/26 06:33, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.1.195 release.
+> There are 443 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
 
-pstore_blk can attach to an mmc block device, but it has no
-panic_write and its write path returns -EBUSY once interrupts are
-disabled, so nothing is saved from panic(). mmcpstore provides
-panic_write and builds its own requests instead of going through the
-block layer.
+Compiled and booted on my test system. No dmesg regressions.
 
-Reads and writes in normal context, such as recovery, pmsg and
-console, use mmc_get_card() and mmc_wait_for_req(). They disable the
-command queue engine and switch to the user area through the block
-driver for the access, so its record of the current partition stays
-correct. Partial blocks at either end of a transfer go through a
-one-block bounce buffer, and the rest is transferred directly. Writes
-use CMD23 with forced programming so that they bypass the eMMC cache.
-A write from atomic context returns -EBUSY, so that pstore_zone retries
-it from its workqueue.
+Tested-by: Shuah Khan <skhan@linuxfoundation.org>
 
-Panic writes claim the host with mmc_panic_claim_host(), leave the
-card's command queue mode, select the user area if needed, checking
-the card's status after each switch, and poll for completion through
-the host's panic ops. Neither the card nor the host can be resumed from
-there, so the driver holds a runtime PM reference on the card and on
-the host controller while it is registered. A panic write is skipped if
-either is suspended anyway. The driver also keeps the partition open
-while it is registered, so the partition cannot be deleted or claimed
-by a filesystem underneath it. The card is left with the
-command queue off and the user area selected, as the system is about
-to reboot.
-
-The driver can be built in or as a module. It learns about the card
-from the MMC_BLK_CARD_ADDED event, which a module also gets for cards
-that were probed before it loaded, and unregisters on
-MMC_BLK_CARD_REMOVED. It holds a reference on the card while it is
-registered. It only supports non-removable cards on hosts that
-implement the panic ops, which currently means SDHCI controllers using
-ADMA and auto-CMD23. Writes are blocked between PM_*_PREPARE and
-PM_POST_*, after waiting for I/O that was already admitted, and the
-backend is unregistered at reboot so that printk.always_kmsg_dump does
-not hang the shutdown.
-
-Example, built in, on the kernel command line:
-
-  pstore_blk.blkdev=/dev/mmcblk1p5 pstore_blk.kmsg_size=64 \
-      pstore_blk.pmsg_size=32
-
-Example, as modules:
-
-  modprobe pstore_blk blkdev=/dev/mmcblk1p5 kmsg_size=64 pmsg_size=32
-  modprobe mmcpstore
-
-sector_offset= and sector_count= select a range within the partition.
-After a panic and reboot the dump is available with:
-
-  mount -t pstore pstore /sys/fs/pstore
-
-Signed-off-by: Kamal Dasu <kamal.dasu@broadcom.com>
----
- MAINTAINERS                  |   6 +
- drivers/mmc/core/Kconfig     |  17 +
- drivers/mmc/core/Makefile    |   1 +
- drivers/mmc/core/mmcpstore.c | 818 +++++++++++++++++++++++++++++++++++
- 4 files changed, 842 insertions(+)
- create mode 100644 drivers/mmc/core/mmcpstore.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 4c827e30138c..b1e71e73f389 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19113,6 +19113,12 @@ F:	drivers/mmc/
- F:	include/linux/mmc/
- F:	include/uapi/linux/mmc/
- 
-+MULTIMEDIA CARD (MMC) PSTORE BACKEND
-+M:	Kamal Dasu <kamal.dasu@broadcom.com>
-+L:	linux-mmc@vger.kernel.org
-+S:	Maintained
-+F:	drivers/mmc/core/mmcpstore.c
-+
- MULTIPLEXER SUBSYSTEM
- M:	Peter Rosin <peda@lysator.liu.se>
- S:	Odd Fixes
-diff --git a/drivers/mmc/core/Kconfig b/drivers/mmc/core/Kconfig
-index 03061b1045a8..8b42f2a87f12 100644
---- a/drivers/mmc/core/Kconfig
-+++ b/drivers/mmc/core/Kconfig
-@@ -23,6 +23,23 @@ config PWRSEQ_SD8787
- 	  This driver can also be built as a module. If so, the module
- 	  will be called pwrseq_sd8787.
- 
-+config MMC_PSTORE
-+	tristate "MMC pstore backend support"
-+	depends on MMC_BLOCK && PSTORE
-+	select PSTORE_BLK
-+	help
-+	  Use a partition of a non-removable eMMC as a pstore backend, so
-+	  that kernel crash logs, console and pmsg data survive a reboot.
-+
-+	  The partition is selected with the pstore_blk.blkdev parameter.
-+	  Crash dumps are written with polled I/O from the panic path, which
-+	  needs a host driver that implements the panic ops, currently SDHCI
-+	  controllers using ADMA and auto-CMD23.
-+
-+	  This can also be built as a module, called mmcpstore.
-+
-+	  If unsure, say N.
-+
- config PWRSEQ_SIMPLE
- 	tristate "Simple HW reset support for MMC"
- 	default y
-diff --git a/drivers/mmc/core/Makefile b/drivers/mmc/core/Makefile
-index 0fa4abada538..10391df170de 100644
---- a/drivers/mmc/core/Makefile
-+++ b/drivers/mmc/core/Makefile
-@@ -18,3 +18,4 @@ obj-$(CONFIG_MMC_BLOCK)		+= mmc_block.o
- mmc_block-objs			:= block.o queue.o
- obj-$(CONFIG_MMC_TEST)		+= mmc_test.o
- mmc_core-$(CONFIG_MMC_CRYPTO)	+= crypto.o
-+obj-$(CONFIG_MMC_PSTORE)	+= mmcpstore.o
-diff --git a/drivers/mmc/core/mmcpstore.c b/drivers/mmc/core/mmcpstore.c
-new file mode 100644
-index 000000000000..d2a79ee99509
---- /dev/null
-+++ b/drivers/mmc/core/mmcpstore.c
-@@ -0,0 +1,818 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * MMC pstore backend for non-removable cards (eMMC), built on pstore/zone.
-+ */
-+
-+#define pr_fmt(fmt) "mmcpstore: " fmt
-+
-+#include <linux/blkdev.h>
-+#include <linux/ctype.h>
-+#include <linux/delay.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/notifier.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/pstore_blk.h>
-+#include <linux/pstore_zone.h>
-+#include <linux/reboot.h>
-+#include <linux/scatterlist.h>
-+#include <linux/slab.h>
-+#include <linux/suspend.h>
-+#include <linux/mmc/card.h>
-+#include <linux/mmc/host.h>
-+#include <linux/mmc/mmc.h>
-+
-+#include "block.h"
-+#include "card.h"
-+#include "core.h"
-+#include "mmc_ops.h"
-+
-+#define MMC_PSTORE_SECTOR_SIZE		512
-+#define MMC_PSTORE_DATA_TIMEOUT_NS	2000000000U
-+#define MMC_PSTORE_DEVICE_NAME_SIZE	32
-+#define MMC_PSTORE_DEV_PREFIX		"/dev/"
-+#define MMC_PSTORE_BUSY_POLL_US		100
-+#define MMC_PSTORE_BUSY_TIMEOUT_MS	1000
-+
-+static unsigned long part_sect_ofs;
-+module_param_named(sector_offset, part_sect_ofs, ulong, 0444);
-+MODULE_PARM_DESC(sector_offset, "Sector offset within partition to start pstore storage");
-+
-+static unsigned long part_sect_cnt;
-+module_param_named(sector_count, part_sect_cnt, ulong, 0444);
-+MODULE_PARM_DESC(sector_count, "Number of sectors to use for pstore storage");
-+
-+enum mmcpstore_state {
-+	MMCPSTORE_STATE_UNREGISTERED,
-+	MMCPSTORE_STATE_READY,
-+	MMCPSTORE_STATE_SUSPENDED,
-+};
-+
-+/**
-+ * struct mmcpstore_context - MMC pstore context
-+ * @dev: pstore device info for registration
-+ * @card: MMC card backing the pstore partition
-+ * @bdev_file: open file of the partition, held while registered so that it
-+ *	cannot be deleted or claimed by a filesystem
-+ * @start_sect: first sector of the pstore area on the card
-+ * @size: size of the pstore area in bytes
-+ * @gran: access granularity in bytes, the logical block size of the disk
-+ * @lock: serializes normal-context I/O and use of @buffer
-+ * @buffer: one-block bounce buffer for unaligned accesses
-+ * @state: driver state, changed under mmcpstore_global_lock
-+ *
-+ * The context is static so that a writer still running when the card goes
-+ * away only ever sees an unregistered state, never freed memory.
-+ */
-+struct mmcpstore_context {
-+	struct pstore_device_info dev;
-+	struct mmc_card *card;
-+	struct file *bdev_file;
-+	sector_t start_sect;
-+	sector_t size;
-+	unsigned int gran;
-+	struct mutex lock; /* serializes normal-context I/O and @buffer */
-+	char *buffer;
-+	enum mmcpstore_state state;
-+};
-+
-+static struct mmcpstore_context mmcpstore_cxt = {
-+	.lock = __MUTEX_INITIALIZER(mmcpstore_cxt.lock),
-+};
-+
-+static DEFINE_MUTEX(mmcpstore_global_lock);
-+
-+static bool mmcpstore_ready(struct mmcpstore_context *cxt)
-+{
-+	return READ_ONCE(cxt->state) == MMCPSTORE_STATE_READY;
-+}
-+
-+static int mmcpstore_request_error(struct mmc_request *mrq)
-+{
-+	if (mrq->sbc && mrq->sbc->error)
-+		return mrq->sbc->error;
-+	if (mrq->cmd->error)
-+		return mrq->cmd->error;
-+	if (mrq->data && mrq->data->error)
-+		return mrq->data->error;
-+
-+	return 0;
-+}
-+
-+static int mmcpstore_panic_run(struct mmc_host *host, struct mmc_request *mrq)
-+{
-+	int ret;
-+
-+	mrq->done = NULL;
-+	ret = mmc_start_request(host, mrq);
-+	if (ret)
-+		return ret;
-+
-+	host->ops->panic_poll_completion(host, mrq);
-+	host->ops->panic_complete(host, mrq);
-+
-+	return mmcpstore_request_error(mrq);
-+}
-+
-+static int mmcpstore_panic_wait_ready(struct mmc_card *card, u32 *status)
-+{
-+	int loops = MMC_PSTORE_BUSY_TIMEOUT_MS * 1000 / MMC_PSTORE_BUSY_POLL_US;
-+	int i, ret;
-+
-+	for (i = 0; i < loops; i++) {
-+		struct mmc_request mrq = {};
-+		struct mmc_command cmd = {};
-+
-+		cmd.opcode = MMC_SEND_STATUS;
-+		cmd.arg = card->rca << 16;
-+		cmd.flags = MMC_RSP_R1 | MMC_CMD_AC;
-+		mrq.cmd = &cmd;
-+
-+		ret = mmcpstore_panic_run(card->host, &mrq);
-+		if (ret)
-+			return ret;
-+
-+		if ((cmd.resp[0] & R1_READY_FOR_DATA) &&
-+		    R1_CURRENT_STATE(cmd.resp[0]) != R1_STATE_PRG) {
-+			if (status)
-+				*status = cmd.resp[0];
-+			return (cmd.resp[0] & (R1_ERROR | R1_CC_ERROR)) ?
-+				-EIO : 0;
-+		}
-+		udelay(MMC_PSTORE_BUSY_POLL_US);
-+	}
-+
-+	return -ETIMEDOUT;
-+}
-+
-+static int mmcpstore_panic_switch(struct mmc_card *card, u8 index, u8 value)
-+{
-+	struct mmc_request mrq = {};
-+	struct mmc_command cmd = {};
-+	u32 status;
-+	int ret;
-+
-+	cmd.opcode = MMC_SWITCH;
-+	cmd.arg = (MMC_SWITCH_MODE_WRITE_BYTE << 24) | (index << 16) |
-+		  (value << 8) | EXT_CSD_CMD_SET_NORMAL;
-+	cmd.flags = MMC_RSP_R1B | MMC_CMD_AC;
-+	mrq.cmd = &cmd;
-+
-+	ret = mmcpstore_panic_run(card->host, &mrq);
-+	if (ret)
-+		return ret;
-+
-+	ret = mmcpstore_panic_wait_ready(card, &status);
-+	if (ret)
-+		return ret;
-+
-+	return status & R1_SWITCH_ERROR ? -EIO : 0;
-+}
-+
-+static void mmcpstore_setup_request(struct mmcpstore_context *cxt,
-+				    struct mmc_request *mrq,
-+				    struct mmc_command *cmd,
-+				    struct mmc_command *sbc,
-+				    struct mmc_data *data,
-+				    struct scatterlist *sg, char *buf,
-+				    size_t size, loff_t sect_offset, bool write)
-+{
-+	struct mmc_card *card = cxt->card;
-+	u32 blocks = size / MMC_PSTORE_SECTOR_SIZE;
-+	sector_t sect = cxt->start_sect + sect_offset;
-+
-+	/*
-+	 * Always the multiple block opcodes, as that is what makes the
-+	 * controller send the CMD23 that carries the forced programming bit.
-+	 */
-+	cmd->opcode = write ? MMC_WRITE_MULTIPLE_BLOCK : MMC_READ_MULTIPLE_BLOCK;
-+	data->flags = write ? MMC_DATA_WRITE : MMC_DATA_READ;
-+
-+	cmd->arg = mmc_card_is_blockaddr(card) ? sect : sect * MMC_PSTORE_SECTOR_SIZE;
-+	cmd->flags = MMC_RSP_R1 | MMC_CMD_ADTC;
-+
-+	/* Forced programming (bit 24) makes writes bypass the eMMC cache */
-+	sbc->opcode = MMC_SET_BLOCK_COUNT;
-+	sbc->arg = blocks | (write ? BIT(24) : 0);
-+	sbc->flags = MMC_RSP_R1 | MMC_CMD_AC;
-+	mrq->sbc = sbc;
-+
-+	data->blksz = MMC_PSTORE_SECTOR_SIZE;
-+	data->blocks = blocks;
-+	sg_init_one(sg, buf, size);
-+	data->sg = sg;
-+	data->sg_len = 1;
-+	mrq->cmd = cmd;
-+	mrq->data = data;
-+
-+	mmc_set_data_timeout(data, card);
-+	data->timeout_ns = MMC_PSTORE_DATA_TIMEOUT_NS;
-+}
-+
-+static int mmcpstore_request_panic(struct mmcpstore_context *cxt,
-+				   struct mmc_request *mrq)
-+{
-+	struct mmc_card *card = cxt->card;
-+	u8 config = card->ext_csd.part_config & ~EXT_CSD_PART_CONFIG_ACC_MASK;
-+	int ret;
-+
-+	if (card->ext_csd.cmdq_en) {
-+		ret = mmcpstore_panic_switch(card, EXT_CSD_CMDQ_MODE_EN, 0);
-+		if (ret)
-+			return ret;
-+		card->ext_csd.cmdq_en = false;
-+	}
-+
-+	if (card->ext_csd.part_config & EXT_CSD_PART_CONFIG_ACC_MASK) {
-+		ret = mmcpstore_panic_switch(card, EXT_CSD_PART_CONFIG, config);
-+		if (ret)
-+			return ret;
-+		card->ext_csd.part_config = config;
-+	}
-+
-+	return mmcpstore_panic_run(card->host, mrq);
-+}
-+
-+static int mmcpstore_request_normal(struct mmcpstore_context *cxt,
-+				    struct mmc_request *mrq)
-+{
-+	struct mmc_card *card = cxt->card;
-+	bool cqe_disabled = false;
-+	int ret = 0;
-+
-+	mmc_get_card(card, NULL);
-+
-+	if (card->ext_csd.cmdq_en) {
-+		ret = mmc_cmdq_disable(card);
-+		if (ret)
-+			goto put_card;
-+		cqe_disabled = true;
-+		card->reenable_cmdq = true;
-+	}
-+
-+	ret = mmc_blk_select_user_area(card);
-+	if (!ret) {
-+		mmc_wait_for_req(card->host, mrq);
-+		ret = mmcpstore_request_error(mrq);
-+	}
-+
-+	if (cqe_disabled && !card->ext_csd.cmdq_en && mmc_cmdq_enable(card))
-+		pr_err("failed to re-enable the command queue\n");
-+put_card:
-+	mmc_put_card(card, NULL);
-+	return ret;
-+}
-+
-+static int mmcpstore_do_request_one(struct mmcpstore_context *cxt, char *buf,
-+				    size_t size, loff_t sect_offset,
-+				    bool write, bool panic)
-+{
-+	struct mmc_request mrq = {};
-+	struct mmc_command cmd = {};
-+	struct mmc_command sbc = {};
-+	struct mmc_data data = {};
-+	struct scatterlist sg;
-+
-+	mmcpstore_setup_request(cxt, &mrq, &cmd, &sbc, &data, &sg, buf, size,
-+				sect_offset, write);
-+
-+	if (panic)
-+		return mmcpstore_request_panic(cxt, &mrq);
-+
-+	return mmcpstore_request_normal(cxt, &mrq);
-+}
-+
-+/* Transfers whole blocks, split as the block layer is bypassed */
-+static int mmcpstore_do_request(struct mmcpstore_context *cxt, char *buf,
-+				size_t size, loff_t sect_offset, bool write,
-+				bool panic)
-+{
-+	struct mmc_host *host = cxt->card->host;
-+	size_t max_chunk = min3((size_t)host->max_req_size,
-+				(size_t)host->max_seg_size,
-+				(size_t)host->max_blk_count * MMC_PSTORE_SECTOR_SIZE);
-+	size_t offset = 0;
-+	int ret;
-+
-+	max_chunk = ALIGN_DOWN(max_chunk, cxt->gran);
-+	if (!max_chunk)
-+		return -EINVAL;
-+
-+	while (offset < size) {
-+		size_t chunk = min(size - offset, max_chunk);
-+
-+		ret = mmcpstore_do_request_one(cxt, buf + offset, chunk,
-+					       sect_offset + offset / MMC_PSTORE_SECTOR_SIZE,
-+					       write, panic);
-+		if (ret)
-+			return ret;
-+		offset += chunk;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Reads or writes part of the block starting at @blk_start */
-+static int mmcpstore_partial(struct mmcpstore_context *cxt, char *buf,
-+			     size_t len, loff_t blk_start, size_t in_off,
-+			     bool write, bool panic)
-+{
-+	int ret;
-+
-+	ret = mmcpstore_do_request(cxt, cxt->buffer, cxt->gran,
-+				   blk_start / MMC_PSTORE_SECTOR_SIZE, false, panic);
-+	if (ret)
-+		return ret;
-+
-+	if (!write) {
-+		memcpy(buf, cxt->buffer + in_off, len);
-+		return 0;
-+	}
-+
-+	memcpy(cxt->buffer + in_off, buf, len);
-+
-+	return mmcpstore_do_request(cxt, cxt->buffer, cxt->gran,
-+				    blk_start / MMC_PSTORE_SECTOR_SIZE, true, panic);
-+}
-+
-+/*
-+ * Transfers an arbitrary range: a partial block at each end through the
-+ * bounce buffer, and the whole blocks in between directly.
-+ */
-+static int mmcpstore_rw(struct mmcpstore_context *cxt, char *buf, size_t size,
-+			loff_t offset, bool write, bool panic)
-+{
-+	loff_t end = offset + size;
-+	size_t head = offset % cxt->gran;
-+	size_t tail;
-+	size_t done = 0;
-+	int ret;
-+
-+	if (end > cxt->size)
-+		return -EINVAL;
-+
-+	if (head) {
-+		size_t len = min(size, cxt->gran - head);
-+
-+		ret = mmcpstore_partial(cxt, buf, len, offset - head, head,
-+					write, panic);
-+		if (ret)
-+			return ret;
-+		done = len;
-+	}
-+
-+	tail = (size - done) % cxt->gran;
-+	if (size - done > tail) {
-+		ret = mmcpstore_do_request(cxt, buf + done, size - done - tail,
-+					   (offset + done) / MMC_PSTORE_SECTOR_SIZE,
-+					   write, panic);
-+		if (ret)
-+			return ret;
-+		done = size - tail;
-+	}
-+
-+	if (tail)
-+		return mmcpstore_partial(cxt, buf + done, tail, offset + done,
-+					 0, write, panic);
-+
-+	return 0;
-+}
-+
-+static ssize_t mmcpstore_read_zone(char *buf, size_t size, loff_t offset)
-+{
-+	struct mmcpstore_context *cxt = &mmcpstore_cxt;
-+	int ret;
-+
-+	mutex_lock(&cxt->lock);
-+	if (mmcpstore_ready(cxt))
-+		ret = mmcpstore_rw(cxt, buf, size, offset, false, false);
-+	else
-+		ret = -ENODEV;
-+	mutex_unlock(&cxt->lock);
-+
-+	if (ret == -EIO || ret == -ETIMEDOUT)
-+		return -ENOMSG;
-+
-+	return ret ?: size;
-+}
-+
-+static ssize_t mmcpstore_write_common(const char *buf, size_t size,
-+				      loff_t offset, bool panic)
-+{
-+	struct mmcpstore_context *cxt = &mmcpstore_cxt;
-+	int ret;
-+
-+	if (!panic)
-+		mutex_lock(&cxt->lock);
-+
-+	if (mmcpstore_ready(cxt))
-+		ret = mmcpstore_rw(cxt, (char *)buf, size, offset, true, panic);
-+	else
-+		ret = -ENODEV;
-+
-+	if (!panic)
-+		mutex_unlock(&cxt->lock);
-+
-+	return ret ?: size;
-+}
-+
-+/*
-+ * pstore_zone retries from its workqueue when a write returns -EBUSY, which
-+ * is how console writes from atomic context are deferred.
-+ */
-+static ssize_t mmcpstore_write(const char *buf, size_t size, loff_t offset)
-+{
-+	if (in_interrupt() || irqs_disabled())
-+		return -EBUSY;
-+
-+	return mmcpstore_write_common(buf, size, offset, false);
-+}
-+
-+static ssize_t mmcpstore_panic_write(const char *buf, size_t size, loff_t offset)
-+{
-+	struct mmcpstore_context *cxt = &mmcpstore_cxt;
-+	struct mmc_card *card = cxt->card;
-+	ssize_t ret;
-+
-+	if (!mmcpstore_ready(cxt))
-+		return -ENODEV;
-+
-+	if (!pm_runtime_active(&card->dev)) {
-+		pr_emerg("card is runtime suspended, panic write skipped\n");
-+		return -EBUSY;
-+	}
-+
-+	ret = mmc_panic_claim_host(card->host);
-+	if (ret) {
-+		pr_emerg("cannot use host for panic write: %zd\n", ret);
-+		return ret;
-+	}
-+
-+	ret = mmcpstore_write_common(buf, size, offset, true);
-+	if (ret < 0) {
-+		pr_emerg("panic write failed: %zd\n", ret);
-+		return ret;
-+	}
-+
-+	if (mmcpstore_panic_wait_ready(card, NULL)) {
-+		pr_emerg("card not ready after panic write\n");
-+		return -EIO;
-+	}
-+
-+	return ret;
-+}
-+
-+/*
-+ * Split "[/dev/]mmcblkXpY" into the disk name and partition number (-1 if
-+ * @devname names a whole disk).
-+ */
-+static int mmcpstore_parse_devname(const char *devname, char *base,
-+				   size_t base_size, int *partno)
-+{
-+	const char *p = devname;
-+	const char *sep;
-+	size_t len;
-+	int n;
-+
-+	if (strstarts(p, MMC_PSTORE_DEV_PREFIX))
-+		p += strlen(MMC_PSTORE_DEV_PREFIX);
-+
-+	len = strlen(p);
-+	*partno = -1;
-+
-+	sep = strrchr(p, 'p');
-+	if (sep && sep > p && isdigit(sep[-1]) && isdigit(sep[1]) &&
-+	    !kstrtoint(sep + 1, 10, &n)) {
-+		len = sep - p;
-+		*partno = n;
-+	}
-+
-+	if (len >= base_size)
-+		return -ENAMETOOLONG;
-+
-+	memcpy(base, p, len);
-+	base[len] = '\0';
-+
-+	return 0;
-+}
-+
-+/*
-+ * Find the partition in the gendisk rather than through /dev, which may not
-+ * have the node yet when the card is probed. This also covers partitions
-+ * numbered beyond the disk's minors, which get extended device numbers.
-+ */
-+static struct file *mmcpstore_open_bdev(struct gendisk *disk, int partno)
-+{
-+	struct block_device *part;
-+	dev_t devt = 0;
-+
-+	rcu_read_lock();
-+	part = xa_load(&disk->part_tbl, partno);
-+	if (part)
-+		devt = part->bd_dev;
-+	rcu_read_unlock();
-+	if (!devt)
-+		return ERR_PTR(-ENODEV);
-+
-+	return bdev_file_open_by_dev(devt, BLK_OPEN_READ | BLK_OPEN_WRITE,
-+				     NULL, NULL);
-+}
-+
-+static int mmcpstore_apply_sector_range(struct mmcpstore_context *cxt)
-+{
-+	sector_t sectors = cxt->size / MMC_PSTORE_SECTOR_SIZE;
-+	sector_t unit = cxt->gran / MMC_PSTORE_SECTOR_SIZE;
-+
-+	if (!part_sect_ofs && !part_sect_cnt)
-+		return 0;
-+
-+	if (!part_sect_cnt || part_sect_ofs >= sectors ||
-+	    part_sect_cnt > sectors - part_sect_ofs ||
-+	    part_sect_ofs % unit || part_sect_cnt % unit) {
-+		pr_err("invalid sector range %lu+%lu for a %llu sector partition\n",
-+		       part_sect_ofs, part_sect_cnt, (u64)sectors);
-+		return -EINVAL;
-+	}
-+
-+	cxt->start_sect += part_sect_ofs;
-+	cxt->size = (sector_t)part_sect_cnt * MMC_PSTORE_SECTOR_SIZE;
-+
-+	return 0;
-+}
-+
-+/* Caller holds mmcpstore_global_lock */
-+static int mmcpstore_register(struct mmc_card *card, const char *devname,
-+			      struct gendisk *disk, int partno)
-+{
-+	struct mmcpstore_context *cxt = &mmcpstore_cxt;
-+	struct pstore_blk_config conf = {};
-+	struct block_device *bdev;
-+	struct file *bdev_file;
-+	int ret;
-+
-+	if (!(card->host->caps & MMC_CAP_NONREMOVABLE) || !mmc_card_mmc(card) ||
-+	    !(card->host->caps & MMC_CAP_CMD23) ||
-+	    !card->host->ops->panic_prepare ||
-+	    !card->host->ops->panic_poll_completion ||
-+	    !card->host->ops->panic_complete) {
-+		dev_info(&card->dev, "not usable for pstore\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (partno < 0)
-+		return -EINVAL;
-+
-+	bdev_file = mmcpstore_open_bdev(disk, partno);
-+	if (IS_ERR(bdev_file)) {
-+		dev_warn(&card->dev, "cannot open %s for writing: %ld\n",
-+			 devname, PTR_ERR(bdev_file));
-+		return PTR_ERR(bdev_file);
-+	}
-+
-+	bdev = file_bdev(bdev_file);
-+	cxt->card = card;
-+	cxt->bdev_file = bdev_file;
-+	get_device(&card->dev);
-+	/* A panic write cannot resume the card or the host, so keep them active */
-+	pm_runtime_get_sync(&card->dev);
-+	pm_runtime_get_sync(mmc_dev(card->host));
-+	cxt->start_sect = bdev->bd_start_sect;
-+	cxt->size = bdev_nr_bytes(bdev);
-+	cxt->gran = max_t(unsigned int, bdev_logical_block_size(bdev),
-+			  MMC_PSTORE_SECTOR_SIZE);
-+
-+	ret = mmcpstore_apply_sector_range(cxt);
-+	if (ret)
-+		goto err_card;
-+
-+	strscpy(conf.device, devname, sizeof(conf.device));
-+	conf.max_reason = KMSG_DUMP_PANIC;
-+	ret = pstore_blk_get_config(&conf);
-+	if (ret)
-+		goto err_card;
-+
-+	if (cxt->size < conf.kmsg_size + conf.pmsg_size + conf.console_size +
-+			conf.ftrace_size) {
-+		dev_err(&card->dev, "pstore area too small: %llu bytes\n",
-+			(u64)cxt->size);
-+		ret = -EINVAL;
-+		goto err_card;
-+	}
-+
-+	cxt->buffer = kmalloc(cxt->gran, GFP_KERNEL);
-+	if (!cxt->buffer) {
-+		ret = -ENOMEM;
-+		goto err_card;
-+	}
-+
-+	memset(&cxt->dev, 0, sizeof(cxt->dev));
-+	if (conf.kmsg_size)
-+		cxt->dev.flags |= PSTORE_FLAGS_DMESG;
-+	if (conf.pmsg_size)
-+		cxt->dev.flags |= PSTORE_FLAGS_PMSG;
-+	if (conf.console_size)
-+		cxt->dev.flags |= PSTORE_FLAGS_CONSOLE;
-+	if (conf.ftrace_size)
-+		cxt->dev.flags |= PSTORE_FLAGS_FTRACE;
-+
-+	cxt->dev.zone.read = mmcpstore_read_zone;
-+	cxt->dev.zone.write = mmcpstore_write;
-+	cxt->dev.zone.panic_write = mmcpstore_panic_write;
-+	cxt->dev.zone.total_size = cxt->size;
-+	cxt->dev.zone.kmsg_size = conf.kmsg_size;
-+	cxt->dev.zone.pmsg_size = conf.pmsg_size;
-+	cxt->dev.zone.console_size = conf.console_size;
-+	cxt->dev.zone.ftrace_size = conf.ftrace_size;
-+	cxt->dev.zone.max_reason = conf.max_reason;
-+	cxt->dev.zone.name = "mmcpstore";
-+	cxt->dev.zone.owner = THIS_MODULE;
-+
-+	/* Registration triggers recovery reads, which need a ready context */
-+	WRITE_ONCE(cxt->state, MMCPSTORE_STATE_READY);
-+
-+	ret = register_pstore_device(&cxt->dev);
-+	if (ret) {
-+		dev_err(&card->dev, "failed to register pstore device: %d\n", ret);
-+		WRITE_ONCE(cxt->state, MMCPSTORE_STATE_UNREGISTERED);
-+		kfree(cxt->buffer);
-+		cxt->buffer = NULL;
-+		goto err_card;
-+	}
-+
-+	dev_info(&card->dev, "pstore on %s: %llu KB at sector %llu\n", devname,
-+		 (u64)cxt->size / 1024, (u64)cxt->start_sect);
-+
-+	return 0;
-+
-+err_card:
-+	pm_runtime_put(mmc_dev(card->host));
-+	pm_runtime_put(&card->dev);
-+	put_device(&card->dev);
-+	fput(cxt->bdev_file);
-+	cxt->bdev_file = NULL;
-+	cxt->card = NULL;
-+	return ret;
-+}
-+
-+/* Caller holds mmcpstore_global_lock */
-+static void mmcpstore_unregister_locked(void)
-+{
-+	struct mmcpstore_context *cxt = &mmcpstore_cxt;
-+
-+	if (cxt->state == MMCPSTORE_STATE_UNREGISTERED)
-+		return;
-+
-+	/* Flushes dirty zones, so the context must still be ready */
-+	unregister_pstore_device(&cxt->dev);
-+	WRITE_ONCE(cxt->state, MMCPSTORE_STATE_UNREGISTERED);
-+
-+	/* Wait for a writer that got in before the state change */
-+	mutex_lock(&cxt->lock);
-+	kfree(cxt->buffer);
-+	cxt->buffer = NULL;
-+	pm_runtime_put(mmc_dev(cxt->card->host));
-+	pm_runtime_put(&cxt->card->dev);
-+	put_device(&cxt->card->dev);
-+	fput(cxt->bdev_file);
-+	cxt->bdev_file = NULL;
-+	cxt->card = NULL;
-+	mutex_unlock(&cxt->lock);
-+}
-+
-+static void mmcpstore_card_add(struct mmc_card *card, struct gendisk *disk)
-+{
-+	struct pstore_blk_config conf = {};
-+	char base[MMC_PSTORE_DEVICE_NAME_SIZE];
-+	int partno;
-+
-+	if (pstore_blk_get_config(&conf) || !conf.device[0])
-+		return;
-+
-+	if (mmcpstore_parse_devname(conf.device, base, sizeof(base), &partno) ||
-+	    strcmp(base, disk->disk_name))
-+		return;
-+
-+	mutex_lock(&mmcpstore_global_lock);
-+	if (mmcpstore_cxt.state == MMCPSTORE_STATE_UNREGISTERED)
-+		mmcpstore_register(card, conf.device, disk, partno);
-+	mutex_unlock(&mmcpstore_global_lock);
-+}
-+
-+static void mmcpstore_card_remove(struct mmc_card *card)
-+{
-+	mutex_lock(&mmcpstore_global_lock);
-+	if (mmcpstore_cxt.card == card)
-+		mmcpstore_unregister_locked();
-+	mutex_unlock(&mmcpstore_global_lock);
-+}
-+
-+static int mmcpstore_blk_notifier(struct notifier_block *nb,
-+				  unsigned long event, void *data)
-+{
-+	struct mmc_blk_event_data *ev = data;
-+
-+	if (event == MMC_BLK_CARD_ADDED)
-+		mmcpstore_card_add(ev->card, ev->disk);
-+	else if (event == MMC_BLK_CARD_REMOVED)
-+		mmcpstore_card_remove(ev->card);
-+
-+	return NOTIFY_OK;
-+}
-+
-+static struct notifier_block mmcpstore_blk_nb = {
-+	.notifier_call = mmcpstore_blk_notifier,
-+};
-+
-+static int mmcpstore_pm_notifier(struct notifier_block *nb,
-+				 unsigned long action, void *unused)
-+{
-+	struct mmcpstore_context *cxt = &mmcpstore_cxt;
-+
-+	mutex_lock(&mmcpstore_global_lock);
-+	switch (action) {
-+	case PM_SUSPEND_PREPARE:
-+	case PM_HIBERNATION_PREPARE:
-+	case PM_RESTORE_PREPARE:
-+		if (cxt->state == MMCPSTORE_STATE_READY) {
-+			WRITE_ONCE(cxt->state, MMCPSTORE_STATE_SUSPENDED);
-+			/* Let I/O that was already admitted finish */
-+			mutex_lock(&cxt->lock);
-+			mutex_unlock(&cxt->lock);
-+		}
-+		break;
-+	case PM_POST_SUSPEND:
-+	case PM_POST_HIBERNATION:
-+	case PM_POST_RESTORE:
-+		if (cxt->state == MMCPSTORE_STATE_SUSPENDED)
-+			WRITE_ONCE(cxt->state, MMCPSTORE_STATE_READY);
-+		break;
-+	}
-+	mutex_unlock(&mmcpstore_global_lock);
-+
-+	return NOTIFY_OK;
-+}
-+
-+static struct notifier_block mmcpstore_pm_nb = {
-+	.notifier_call = mmcpstore_pm_notifier,
-+	.priority = INT_MAX,
-+};
-+
-+/* Avoids hanging at shutdown when printk.always_kmsg_dump=1 */
-+static int mmcpstore_reboot_notifier(struct notifier_block *nb,
-+				     unsigned long action, void *data)
-+{
-+	mutex_lock(&mmcpstore_global_lock);
-+	mmcpstore_unregister_locked();
-+	mutex_unlock(&mmcpstore_global_lock);
-+
-+	return NOTIFY_DONE;
-+}
-+
-+static struct notifier_block mmcpstore_reboot_nb = {
-+	.notifier_call = mmcpstore_reboot_notifier,
-+};
-+
-+static int __init mmcpstore_init(void)
-+{
-+	int ret;
-+
-+	ret = register_reboot_notifier(&mmcpstore_reboot_nb);
-+	if (ret)
-+		return ret;
-+
-+	ret = register_pm_notifier(&mmcpstore_pm_nb);
-+	if (ret)
-+		goto err_reboot;
-+
-+	/* Cards that are already probed are reported before this returns */
-+	ret = mmc_blk_register_notifier(&mmcpstore_blk_nb);
-+	if (ret)
-+		goto err_pm;
-+
-+	return 0;
-+
-+err_pm:
-+	unregister_pm_notifier(&mmcpstore_pm_nb);
-+err_reboot:
-+	unregister_reboot_notifier(&mmcpstore_reboot_nb);
-+	return ret;
-+}
-+
-+static void __exit mmcpstore_exit(void)
-+{
-+	mmc_blk_unregister_notifier(&mmcpstore_blk_nb);
-+	unregister_pm_notifier(&mmcpstore_pm_nb);
-+	unregister_reboot_notifier(&mmcpstore_reboot_nb);
-+
-+	mutex_lock(&mmcpstore_global_lock);
-+	mmcpstore_unregister_locked();
-+	mutex_unlock(&mmcpstore_global_lock);
-+}
-+
-+module_init(mmcpstore_init);
-+module_exit(mmcpstore_exit);
-+
-+MODULE_AUTHOR("Kamal Dasu <kamal.dasu@broadcom.com>");
-+MODULE_DESCRIPTION("MMC pstore backend driver for non-removable cards (eMMC)");
-+MODULE_LICENSE("GPL");
--- 
-2.34.1
-
+thanks,
+-- Shuah
