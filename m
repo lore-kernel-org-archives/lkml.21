@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910681;
-	b=BCcV8Nab0LbfAaOkpz2ykAT5fXTBzEFh5/8ufD5G91AVwBbS5bx349rAThpd/x8Np9W1
-	 mKqTCIP/kVeiPKuEM+40JNOxGyn+HdDIuHWutla2BBtiRsAr2bS7TEpmYd4zC8HERjzUe
-	 bF7vAEB3G/YCyDtNqL15NK/BNUpTxNHJYuLdj8RuiZXhKN18t1eQQbK1xHvFzmk9pemYK
-	 uJHuXrDr2kbdrDyc5pnI8UZsJhsZ9+wu0vgz9kZkTCWDRXrN/uvy+oDna3GxEN4h0oFzn
-	 VArEeNZDW1/XidryMZ2qjJz3wSfq/3/bQj1iLFvSPkZMWmyqfyPPvNNG5+tFcrYs5Ig==
+	t=1796910684;
+	b=La94Y6HY1u/YVn8P+GaVfXcxudST/pJMsjkgFQypNeyImmdROUoM/GyWzZ/rAxvojwE0
+	 GVsBY6sLQeX60fjTdbE+OITAJUxImbIO70Nlgwewb7bEFyuanjr/ZX/w7ftpI93p9rD4x
+	 bOhprIMmXIDGpy4pp2FW94d9SW/yU8V1nKEIdlMHXyTciZEFLdB8wpxxxbiYTxXRV4ERq
+	 Np68BIwnyPHUDDqxbrskz/LnwQt1oIE7TgFlQIAJ49YB2F1GxdvsniW1AOiq3ESHst/H8
+	 QBJhriICChaEdH9VlXpP/nqQuL1iK5UOXpivrG788D30JTPHgF0hKl8QfyuFey9ErnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910684;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xlF7/hGIswlwuTf/3O82iPGkmbuNXFeLHRTd6Q4CK+Q=;
-	b=H/fB1K3w9/SIIOgSDHlEAr1bwyL+VdxItT9m2z6q6nVrAd1FMeQ0SA2l3//T/3V0KUBY
-	 Rh7FgSZB+5Ugp0A+LJzHlJaTkvyyFrn56FBV0K/A44bKUQ7rB+OD9a1Ea90eSUQaPJMOB
-	 x+qRXSJwVMpIzxH/ZjJd8wjsWNdDQlSftgwJJ2FAWpFsswM2mKLd5nDPX4SBTUq2h0+en
-	 K5EwXPv8oRWvD1c6eVejQGF9+RG6kUtmuhxytQjDEFCFqsXTUgRztxOvlZoDCVDik+S4H
-	 Gk7uVN8e/TuQapimiKt4sRkpoeUPJdx3hw1w+kvPJFKR4U7isl8UU03NX0v3ERxClQA==
+	bh=L7nyEyulkh83KQxkSOLA26dfUTmVzFEVt1GSUDYgPpo=;
+	b=0+ErHRf580vCXFy7IXfwMSzHHugv1BqpwjBVR9IYmi0qlKVJIfZx2GG2qbWlHtev75g5
+	 kmnyXEFKeb7ThgsKO6xeXeCJb2eEyzdMEM5k1n7lL5v0xEw3iwf3n9UMeC2EPVPvSDHND
+	 bbL11p+07Iw7D4ttSzmKwi4Q7z9ONwSkF8zX4ak+vIHtbSDdHBK28Cz7Ji57UZ3HUJcfB
+	 +79ofMFOOZpby4SGxREu50HaFPe5syOtZuSss7Ngkz0FtMF1lHKVQnkmdLyKGBrIzfMov
+	 DYGv0fMeVrz4+BFZTeH2NjmXoWiMDxdNqVDWLNwr5lhUINTVF+qPploesBeHNbHJMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Vm2lt8cg;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZwDAbjK3;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62543606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62543606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F88A606A33B
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F88A606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Vm2lt8cg
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ZwDAbjK3
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796910672; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=xlF7/hGIswlwuTf/3O82iPGkmbuNXFeLHRTd6Q4CK+Q=;
-	b=Vm2lt8cgC7Rq/I91hJxVeZUZAbFc1kjTXz9/oDgzp6l2pXqgTwXn3CBrazr2ttfmPeuzOj5FAcx0opzBeAFkSNSPYncaLt+OiDBF0RmaLVI3ujDqySDneGR+gzPxBtQftr1tfcwzyNaj5QneRNEvP0Mu+tz00UO5rdC+FuEsVaY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=30;SR=0;TI=SMTPD_---0XGwpMmV_1796910668;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMmV_1796910668 cluster:ay36)
+	t=1796910675; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=L7nyEyulkh83KQxkSOLA26dfUTmVzFEVt1GSUDYgPpo=;
+	b=ZwDAbjK3OKaRpgSJ80vh8ui3ToMwrOCM44KB9QmT51nmC+9MgNUtzqedGlf9xuaXmOhzo+NvQm8ON8tMVKNljW4rvk5BqsdEmEx3p/o+smT0VQQdJi2jn0E9awhuurcmHQ7XCTpeNmuAd1L8bFo/eA+uZv3k65a3N/3E8zDpBW8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R421e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=28;SR=0;TI=SMTPD_---0XGwpMnt_1796910671;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMnt_1796910671 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 21:51:09 +0800
+          Thu, 10 Dec 2026 21:51:12 +0800
 From: fangyu.yu@linux.alibaba.com
 To: tomasz.jeznach@linux.dev,
 	joro@8bytes.org,
@@ -70,12 +70,10 @@ Cc: fangyu.yu@linux.alibaba.com,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	kvm-riscv@lists.infradead.org,
-	Andrew Jones <andrew.jones@oss.qualcomm.com>,
-	Nutty Liu <nutty.liu@hotmail.com>
-Subject: [PATCH v8 01/10] iommu/generic_pt: Fix the RISC-V supported feature mask
-Date: Thu, 10 Dec 2026 21:50:50 +0800
-Message-Id: <20261210135059.47699-2-fangyu.yu@linux.alibaba.com>
+	kvm-riscv@lists.infradead.org
+Subject: [PATCH v8 03/10] iommupt: Add RISC-V dirty tracking PTE ops
+Date: Thu, 10 Dec 2026 21:50:52 +0800
+Message-Id: <20261210135059.47699-4-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
 References: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
@@ -90,36 +88,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Jones <andrew.jones@oss.qualcomm.com>
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-The RISC-V format advertises Svpbmt to its users, but omits the feature
-from PT_SUPPORTED_FEATURES. Add it there so configurations which enable
-Svpbmt pass generic page-table feature validation.
+Implement the three dirty-tracking hooks required by the generic page
+table framework for the RISC-V format:
 
-Fixes: f196a8668797 ("iommu/riscv: Advertise Svpbmt support to generic page table")
-Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>
-Tested-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+  pt_entry_is_write_dirty():
+    Check the D bit (bit 7) in the PTE.
+
+  pt_entry_make_write_clean():
+    Clear the D bit across the full contiguous range.
+
+  pt_entry_make_write_dirty():
+    Atomically set D via try_cmpxchg64() on a single PTE.
+
 Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
 ---
- drivers/iommu/generic_pt/fmt/iommu_riscv64.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/iommu/generic_pt/fmt/riscv.h | 49 ++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-diff --git a/drivers/iommu/generic_pt/fmt/iommu_riscv64.c b/drivers/iommu/generic_pt/fmt/iommu_riscv64.c
-index b18fc4d109f5..1bb74114fb02 100644
---- a/drivers/iommu/generic_pt/fmt/iommu_riscv64.c
-+++ b/drivers/iommu/generic_pt/fmt/iommu_riscv64.c
-@@ -7,7 +7,8 @@
- #define PT_SUPPORTED_FEATURES                                  \
- 	(BIT(PT_FEAT_SIGN_EXTEND) | BIT(PT_FEAT_FLUSH_RANGE) | \
- 	 BIT(PT_FEAT_RISCV_SVNAPOT_64K) |                      \
--	 BIT(PT_FEAT_DETAILED_GATHER))
-+	 BIT(PT_FEAT_DETAILED_GATHER) |                        \
-+	 BIT(PT_FEAT_RISCV_SVPBMT))
- #define PT_FORCE_ENABLED_FEATURES BIT(PT_FEAT_DETAILED_GATHER)
+diff --git a/drivers/iommu/generic_pt/fmt/riscv.h b/drivers/iommu/generic_pt/fmt/riscv.h
+index d4445e463fa9..2f4838eb44af 100644
+--- a/drivers/iommu/generic_pt/fmt/riscv.h
++++ b/drivers/iommu/generic_pt/fmt/riscv.h
+@@ -223,6 +223,55 @@ static inline void riscvpt_attr_from_entry(const struct pt_state *pts,
+ }
+ #define pt_attr_from_entry riscvpt_attr_from_entry
  
- #include "iommu_template.h"
++/*
++ * Dirty tracking: RISC-V PTEs use D (bit 7) as the hardware dirty bit.
++ * When Svnapot 64K is active a leaf entry spans 16 consecutive PTEs; we
++ * must check / clear all of them so that no dirty indication is lost.
++ */
++static inline bool riscvpt_entry_is_write_dirty(const struct pt_state *pts)
++{
++	unsigned int num_contig_lg2 = riscvpt_entry_num_contig_lg2(pts);
++	const pt_riscv_entry_t *tablep =
++		pt_cur_table(pts, pt_riscv_entry_t) +
++		log2_set_mod(pts->index, 0, num_contig_lg2);
++	const pt_riscv_entry_t *end = tablep + log2_to_int(num_contig_lg2);
++
++	for (; tablep != end; tablep++)
++		if (READ_ONCE(*tablep) & RISCVPT_D)
++			return true;
++	return false;
++}
++#define pt_entry_is_write_dirty riscvpt_entry_is_write_dirty
++
++static inline void riscvpt_entry_make_write_clean(struct pt_state *pts)
++{
++	unsigned int num_contig_lg2 = riscvpt_entry_num_contig_lg2(pts);
++	pt_riscv_entry_t *tablep =
++		pt_cur_table(pts, pt_riscv_entry_t) +
++		log2_set_mod(pts->index, 0, num_contig_lg2);
++	pt_riscv_entry_t *end = tablep + log2_to_int(num_contig_lg2);
++
++	for (; tablep != end; tablep++)
++		WRITE_ONCE(*tablep, READ_ONCE(*tablep) & ~(pt_riscv_entry_t)RISCVPT_D);
++}
++#define pt_entry_make_write_clean riscvpt_entry_make_write_clean
++
++static inline bool riscvpt_entry_make_write_dirty(struct pt_state *pts)
++{
++	pt_riscv_entry_t *tablep =
++		pt_cur_table(pts, pt_riscv_entry_t) + pts->index;
++	pt_riscv_entry_t new = pts->entry | RISCVPT_D;
++
++	return try_cmpxchg64(tablep, &pts->entry, new);
++}
++#define pt_entry_make_write_dirty riscvpt_entry_make_write_dirty
++
++static inline bool riscvpt_dirty_supported(struct pt_common *common)
++{
++	return pt_feature(common, PT_FEAT_RISCV_S2);
++}
++#define pt_dirty_supported riscvpt_dirty_supported
++
+ /* --- iommu */
+ #include <linux/generic_pt/iommu.h>
+ #include <linux/iommu.h>
 -- 
 2.50.1
 
