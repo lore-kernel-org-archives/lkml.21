@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896975;
-	b=FwgTGxJojyvFbj1CBUQ8Qf245aDaLDBLn+ADLX2O/Oqa+zUW/KW3j69dyazX4K/3PNFS
-	 quqnA/PJmvjUxED8D9sttG5sJ8ZlCMqVFs3BBUB3VFsJTvWFq+6KOcA1w0C0HeoxPqPn4
-	 KRJLgDRhS881mzV38ZayemBig3eaTAiyh4eiBx3lC9Djm5iyK1iT3H9ye/e2dB2AD/rpr
-	 /zvJe+W1CsJDV4qFhr1m3lyQxF3Tr2xEmzazEz6OCtNgwIfKqgNKXoSz+rH8tXy80fbWP
-	 s2SbsctSN/buW+h/nx1/AGreWJFR7HLsIExTH3qxtbZRV+kxLM5tIHkEaa9SKshTXmA==
+	t=1796896996;
+	b=AZx847//DOLxEku3RwJw3WDfzedAy8ggJ3eNsMAZ055VMu+3DqV4zAH6M3++pRNi0m6Q
+	 PRv25oDtWhBivpHHZOnVabvNjg7GmLHkuGqsVRnkoGngrH54rLUoc4YzrOIyJy6gqBpq2
+	 lIUExiSgg/xMYuur440uxd43tQFmPnJXuqV8+pkmynOmt126f/S5zin5a8YdJsfYmAxcF
+	 TU7IDfQnBVzLyUP2DgfF08enUW4gA1iLKqYfkROeYPIEBTJ/CJGCsuxt//1BfJkZJWljr
+	 MoQp6vOn/i0Vsw8J5I9CIvpLMi18cbBaj0kwV9GSVEUk7LS4x4tRsoXSERypPFtShSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896996;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=K237APiw3c4vecOs962QwKIGs/pwi9svDT3dkXKBsdg=;
-	b=rxzORPqjxF+hdaRnXdEywFDMQHD8aEG8gZzva6UiKj7yRmZLhUWSyaPOWvmLYD8dPp5v
-	 EOhCmJQv77u+T4CJ7bTAR+kwCZ/HN6hEzmiW7T67uKuZnH07k7BOmi5UVkYVBSrwBaSGD
-	 TF3l5OvsgEdLuEay6iwhkfk3yRPawl1MVnS871BCfpFi75sv705dV0RAwAcDBZ4SUMelQ
-	 YLLsa6knSK/tB0yJEXDnbN7QRnZGBivdZ/GqacKT09yqZ5d3TsjUhFIpHush7kO0ypuPB
-	 Be8F9qBWbUM4cmglNYUqUc6GqEhp3qg8DtWTP55i/+yvz+NTwm7ZFGd2nAdFiwwzWUw==
+	bh=4fMZt7Mxn+VSNzKI0yMUjGifdzwMQNqZd3KLI/3y5MI=;
+	b=PJtUOpHibpiE7mdUMu9+FAMoUTxoyUbPA9ri96bYu63XwU7OArddRJI6aIYJew6tqaMY
+	 aATJwNGcK4n078v1uh2AqUbRlfhwI4CObiZjIa5hf0rODTNK6trqEidgKrfkG509nWJKR
+	 cinNDcsvxC52NzoGYyV4aYcv/YsqW4d1YwlUorjrTuIl+SUbEzPLJHq4bUVAPTrGLkx/o
+	 e3FaB8UlsAffb4WanN9S2k+2+oAOT63AlU5piAT+Gxod8NoTZ8tq9nbzsbxahEFMyf7NV
+	 hMxd/pKXojvuMw/3U3cN9WsMMC+XtGgiym1xPYc4kBJNGHdUu4Dbo3XjF69iVGWalxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,13 +26,13 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C5E606C249;
-	Thu, 10 Dec 2026 10:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C5E606C249
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32BA606A6B3;
+	Thu, 10 Dec 2026 10:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A32BA606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
 Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0fg8065785
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0fFM065797
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:41 +0800 (+08)
 	(envelope-from randolph@andestech.com)
@@ -61,9 +61,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 15/16] riscv: errata: andes: probe errata through an errata list
-Date: Thu, 10 Dec 2026 18:00:07 +0800
-Message-ID: <20261210100008.3628967-16-randolph@andestech.com>
+Subject: [PATCH v3 16/16] riscv: errata: andes: limit the IOCP workaround to RZ/Five
+Date: Thu, 10 Dec 2026 18:00:08 +0800
+Message-ID: <20261210100008.3628967-17-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -83,139 +83,79 @@ X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
 X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0fg8065785
+X-MAIL:Atcsqr.andestech.com 6BAA0fFM065797
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-Probe the Andes errata through an errata list, as other vendors do, so
-that more errata can be added easily.
+The SBI-based IOCP check was added for RZ/Five, whose AX45MP has IOCP
+disabled, but it matches the AX45MP marchid and mimpid, so it also runs
+on other SoCs with the same core.
 
-As the erratum is no longer only about IOCP, rename ERRATA_ANDES_NO_IOCP
-to ERRATA_ANDES_CACHE and name its check function after it.
+Check for RZ/Five instead, with the renesas,r9a07g043 root compatible,
+which on RISC-V is only used by RZ/Five. Other SoCs then take the
+generic Andes cache errata path.
 
-No functional change intended.
+Drop the now unused marchid and mimpid definitions, and rename
+ax45mp_iocp_sw_workaround() to r9a07g043f_iocp_sw_workaround().
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+[randolph@andestech.com: drop the ARCH_R9A07G043 check]
+Co-developed-by: Randolph Lin <randolph@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- arch/riscv/errata/andes/errata.c             | 65 +++++++++++++++++---
- arch/riscv/include/asm/errata_list_vendors.h |  2 +-
- 2 files changed, 57 insertions(+), 10 deletions(-)
+ arch/riscv/errata/andes/errata.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/arch/riscv/errata/andes/errata.c b/arch/riscv/errata/andes/errata.c
-index 9840a0de9a33..777e8c111c6e 100644
+index 777e8c111c6e..588d3ff1df84 100644
 --- a/arch/riscv/errata/andes/errata.c
 +++ b/arch/riscv/errata/andes/errata.c
-@@ -40,23 +40,28 @@ static long ax45mp_iocp_sw_workaround(void)
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/memory.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/soc/andes/cache.h>
+ 
+ #include <asm/alternative.h>
+@@ -20,13 +21,11 @@
+ #include <asm/vendorid_list.h>
+ #include <asm/vendor_extensions.h>
+ 
+-#define ANDES_AX45MP_MARCHID		0x8000000000008a45UL
+-#define ANDES_AX45MP_MIMPID		0x500UL
+ #define ANDES_SBI_EXT_ANDES		0x0900031E
+ 
+ #define ANDES_SBI_EXT_IOCP_SW_WORKAROUND	1
+ 
+-static long ax45mp_iocp_sw_workaround(void)
++static long r9a07g043f_iocp_sw_workaround(void)
+ {
+ 	struct sbiret ret;
+ 
+@@ -40,6 +39,11 @@ static long ax45mp_iocp_sw_workaround(void)
  	return ret.error ? 0 : ret.value;
  }
  
--static void errata_probe_iocp(unsigned int stage, unsigned long arch_id, unsigned long impid)
-+struct errata_info_t {
-+	char name[32];
-+	bool (*check_func)(unsigned long arch_id, unsigned long impid);
-+};
++static bool soc_is_r9a07g043f(void)
++{
++	return of_machine_is_compatible("renesas,r9a07g043");
++}
 +
-+static bool errata_cache_check_func(unsigned long arch_id, unsigned long impid)
- {
--	static bool done;
-+	static bool done, needed;
- 
- 	if (!IS_ENABLED(CONFIG_ERRATA_ANDES_CMO))
--		return;
-+		return false;
- 
- 	if (done)
--		return;
-+		return needed;
+ struct errata_info_t {
+ 	char name[32];
+ 	bool (*check_func)(unsigned long arch_id, unsigned long impid);
+@@ -57,8 +61,8 @@ static bool errata_cache_check_func(unsigned long arch_id, unsigned long impid)
  
  	done = true;
  
- 	if (arch_id == ANDES_AX45MP_MARCHID && impid == ANDES_AX45MP_MIMPID) {
- 		if (!ax45mp_iocp_sw_workaround())
--			return;
-+			return false;
+-	if (arch_id == ANDES_AX45MP_MARCHID && impid == ANDES_AX45MP_MIMPID) {
+-		if (!ax45mp_iocp_sw_workaround())
++	if (soc_is_r9a07g043f()) {
++		if (!r9a07g043f_iocp_sw_workaround())
+ 			return false;
  	} else if (riscv_isa_extension_available(NULL, ZICBOM)) {
--		return;
-+		return false;
- 	}
- 
- 	/*
-@@ -65,16 +70,58 @@ static void errata_probe_iocp(unsigned int stage, unsigned long arch_id, unsigne
- 	 */
- 	andes_set_cctl_cmo_needed();
- 	riscv_noncoherent_supported();
-+	needed = true;
-+
-+	return true;
-+}
-+
-+static struct errata_info_t errata_list[ERRATA_ANDES_NUMBER] = {
-+	{
-+		.name = "cache",
-+		.check_func = errata_cache_check_func
-+	},
-+};
-+
-+static u32 __init_or_module andes_errata_probe(unsigned long archid,
-+					       unsigned long impid)
-+{
-+	u32 cpu_req_errata = 0;
-+	int idx;
-+
-+	for (idx = 0; idx < ERRATA_ANDES_NUMBER; idx++)
-+		if (errata_list[idx].check_func(archid, impid))
-+			cpu_req_errata |= (1U << idx);
-+
-+	return cpu_req_errata;
- }
- 
- void __init_or_module andes_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
- 					      unsigned long archid, unsigned long impid,
- 					      unsigned int stage)
- {
-+	struct alt_entry *alt;
-+	u32 cpu_req_errata;
-+	u32 tmp;
-+
- 	BUILD_BUG_ON(ERRATA_ANDES_NUMBER >= RISCV_VENDOR_EXT_ALTERNATIVES_BASE);
- 
--	if (stage == RISCV_ALTERNATIVES_BOOT)
--		errata_probe_iocp(stage, archid, impid);
-+	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
-+		return;
- 
--	/* we have nothing to patch here ATM so just return back */
-+	cpu_req_errata = andes_errata_probe(archid, impid);
-+
-+	for (alt = begin; alt < end; alt++) {
-+		if (alt->vendor_id != ANDES_VENDOR_ID)
-+			continue;
-+		if (alt->patch_id >= ERRATA_ANDES_NUMBER)
-+			continue;
-+
-+		tmp = (1U << alt->patch_id);
-+		if (cpu_req_errata & tmp) {
-+			mutex_lock(&text_mutex);
-+			patch_text_nosync(ALT_OLD_PTR(alt), ALT_ALT_PTR(alt),
-+					  alt->alt_len);
-+			mutex_unlock(&text_mutex);
-+		}
-+	}
- }
-diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/include/asm/errata_list_vendors.h
-index 02b5ab0d23a8..d2fbef69f421 100644
---- a/arch/riscv/include/asm/errata_list_vendors.h
-+++ b/arch/riscv/include/asm/errata_list_vendors.h
-@@ -4,7 +4,7 @@
- #define ASM_ERRATA_LIST_VENDORS_H
- 
- #ifdef CONFIG_ERRATA_ANDES
--#define	ERRATA_ANDES_NO_IOCP 0
-+#define	ERRATA_ANDES_CACHE 0
- #define	ERRATA_ANDES_NUMBER 1
- #endif
- 
+ 		return false;
 -- 
 2.34.1
 
