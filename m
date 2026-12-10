@@ -1,84 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914254;
-	b=yjeueWcxYYLeFdbJpC+HGqdOKfo34YJospOr74Snbn8VUhN6NrDXcp5Tdpd3rT0NxFjr
-	 nME615I9w6FaxWRarps2AUIamyRAKg0BMF5a9U4XadI9T1MhY6jJiEs0xxP6XJMgpOntb
-	 mXCn5oNWkaBpahGfqJ7MnUn74E934ZCAHZRR+kO4UNbjbxUR3+b6wjttr5ynK6jjg4/iy
-	 nOJ8W5S+oTmblCm7N52zylxY7SZJTQ/DQVY5bkF+hFfnVgzcq75qkYb9RrUWiCTQTAO9j
-	 hnyEUlLhxlNUXeOtsawcwhBg2Ez4qQ6O/9kak0aFkLPMyESRvETSrWlHZ4+/elOEjxQ==
+	t=1796914264;
+	b=4x/yFZcQuOUpM1Ym/bFK6WraFODakQh8sXgCgUQCZZcj5QL52J4Uohyq1xruFMKjd6bb
+	 ICAaIEG5/IgHc1gyaJ7UUSOkcd7RyNrV3nQ56kXe833j69e25qdcI791teamyRwyy/61o
+	 QWT30h/hMB4thIqR57ARulrWCJGLs4QHe4xtcA3UWbxAROKkq7b+Ni/6obV7tbQh+DOuO
+	 TVV7WydqV8cQLSSpCuH8qgI2OU+FjLsiIEtvx2EkCNhyVJwjMm97aTDYWbUCOo4ZJmlyy
+	 HejGuEutoM7+vfqF5YvslHMqd6TEKve6zcB6klcfXWqguvV1JmUYNY2cG/3buqzp8sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914254;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jLn4nwj/EEOg4BVm2WcAQrulJis4UJZspBjodl3hGIA=;
-	b=QGyWKvCNojftPOWDv8CvQpOzzopubCDpC/NPBDIngsTu4vHeTd8hhIQSd+mR7Qd1A+kl
-	 y0X2Y81BdRCN9Vu6NPTXdmy1dPWO7yENMVDdmrP8S3oNzoiri8EpySLQbZRC7MONpurO+
-	 BShmq0QVf6gUOYtb2rDAY4EJQw9izF7fDvfz/N7FdoTwl5OiIO+RqGosTEncSvKBQ8ogk
-	 a6fLqIMVJmFJSZOkJ5rk+LnUVkHEloq9SWMi/jK+UGKdMtJn3uXwM1RcT69lEO3Tlq40t
-	 vsHKoo9HBWdxgUhEs4ZnL2r1u6fcaHD9Mubtmo/B0BbCswygwt2IgBMYveFR2wZKy5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914264;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=GxLP3+Zla5mA7vuF6iGJnS8qHuAW2LLwEbDee1qfjrQ=;
+	b=OTPQ40/kq3a5U1zt/fbQXbUVWqKc9RRxROT1WZctYFsumn2SZ/9tbCTZ51T3s+qeySMH
+	 plc+TtIwRkoyxN9B4cfuNtqcgaDRmBGqX0nwPlNclS1EyZNn1rgp9wG+8C9YIQAIs9Xrn
+	 yubivIYn1E/Mb8G4rySEj5EBUsmy7kM+2j1CJ/sz2J4HT/0FugxkN/dEYyDKS3eH8YfyC
+	 fQFoHkuakZZvJpf+7tsawuY7CEVZMcR6z3xdTQ1uEqUnInpte/c1sfJOfAby17I4MgHQS
+	 OeDViUuTB5glWXv1kUeCi2R8J+SJ+j00OhIgm5q5Fm+YvQo1sYlDrUmKNveGN3aMntA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IGnS84wg;
-	arc=none smtp.remote-ip=192.134.164.81
-Received: from mail2-smtp-roc.national.inria.fr (mail2-smtp-roc.national.inria.fr [192.134.164.81])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y6YiZRx;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB856606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:50:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB856606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA263606A31A;
+	Thu, 10 Dec 2026 14:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA263606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IGnS84wg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=jLn4nwj/EEOg4BVm2WcAQrulJis4UJZspBjodl3hGIA=;
-  b=IGnS84wgvUzepGyIi5GhVwu5cSys/2XgI6OCwp/Xq+MnR1ytWPaKJ8j8
-   1wGyEmhop7IMRp+xbKApDON+2qmdOIXUJhKJTuXeH5ZsHz/Fw4ku2QZ1x
-   AEiheFN0BFVMJEmBdBSlOQtpvhLMCJ4vZpmb22PCH1TWo7jE8/hxfTHwY
-   A=;
-X-CSE-ConnectionGUID: SSBMNOz4Rl2UjN5L0reu6Q==
-X-CSE-MsgGUID: De/0LZz4RcWijpMSakCzpQ==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,90,1794870000"; 
-   d="scan'208";a="309906376"
-Received: from nr-lil-536.grid5000.fr (HELO gros-12.nancy.grid5000.fr) ([194.254.60.35])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 15:50:44 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Kees Cook <kees@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Wanpeng Li <wanpeng.li@hotmail.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Rik van Riel <riel@redhat.com>,
-	Frederic Weisbecker <fweisbec@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH] sched/cputime: Fix leaked and duplicated vtime at switch and fork
-Date: Thu, 10 Dec 2026 15:49:49 +0100
-Message-Id: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y6YiZRx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Transfer-Encoding
+	:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=GxLP3+Zla5mA7vuF6iGJnS8qHuAW2LLwEbDee1qfjrQ=; b=0Y6YiZRxVgo5iUYYMzo56udQXv
+	ZQs7F8780LnWIQzFBp6CNXYQpc3FE1QQLeuBeIdwZhsAGy7/10R1X4ns5OwjimKVYobLls75VOWBK
+	sprdDIxTr619NSJSNoGupUA04PGw9l/BozUvuEIKLJG0jxJ55/oXmDvSzvbkUEDZPKmlx9mr5fV9Z
+	LwxVnDz4Z4qFtmIpKL3lnB8iaiwGZGvsB7x3W6NAPDLHLdz6bf78G2Qr4gOl5MPo3dUcQnvFxWJ8Y
+	EJB9z0Pnh9lEJvxCZylfucVwvAOHtuQW4q6XlTqxJS6AAzkY0FyHDvjidTzQTTI2JIydIfiTjE/vn
+	s4S66+9w==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbfTz-0000000Fai3-3y2S;
+	Thu, 10 Dec 2026 14:50:56 +0000
+Date: Thu, 10 Dec 2026 09:50:53 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: John Stultz <jstultz@google.com>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, david@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
+Message-ID: <ap45rgsbojf3e7hh5lb3bdjnfn6j6b5svz3fxc6pxkvq6ctmde@qnl3qykjs56k>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,91 +71,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANDhNCqPNt9bYZeOOu5TLQn1Xjxa8TQ08P3_E8jdqt1EGcS9qw@mail.gmail.com>
 
-With generic vtime, CPU time below TICK_NSEC stays pending in
-task_struct->vtime. A forked child inherits the parent's pending vtime,
-which is then accounted twice. As pointed out in a previous discussion
-[1], prev's pending vtime is not accounted to the CPU's kcpustat at
-context switch, and it is discarded at exit. The duplication at fork and
-the loss at exit have opposite effects and can partly cancel out.
+On 26/12/09 12:56PM, John Stultz wrote:
+> On Wed, Dec 9, 2026 at 10:32 AM Liam R. Howlett (Google)
+> <liam@infradead.org> wrote:
+> >
+> > The volatile ranges RFC [1] wants a cache to be able to give buffers up
+> > to reclaim and take them back before use.  The replies pointed to
+> > MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
+> > MADV_FREE today is to write to every page.
+> >
+> > This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
+> 
+> Very cool!
+> 
+> > yet.  It marks the folios dirty, which reclaim already checks, so there
+> > is no vma flag, no vma split or merge, no TLB flush and no change to
+> > reclaim.  Pages that are already gone can be found with userfaultfd
+> > missing faults.
+> 
+> So, my involvement with volatile ranges was about a decade ago, and
+> the userfaultd work was just landing back then, so forgive some of my
+> ignorance!
 
-If the accounted system time is zero (e.g., the pending vtime was
-discarded), cputime_adjust() counts all runtime as user time. With many
-short-lived children, this biases the children's times towards user
-time.
+Thank you very much for taking the time to chime back in and
+provide a summary of your proposal outcome.
 
-Flush pending vtime when switching a task out. All CPU time accumulated
-during its execution is accounted before it becomes inactive. Also,
-clear the pending vtime of a new task.
+> 
+> I suspect it might be worth adding some extra explanation here on
+> expected usage with userfaultd, since a source of contention with the
+> old volatile range series was around the different semantic modes it
+> might provide so that userland could know if it needed to re-generate
+> data.
+> 
+> Initially it was just a binary return value when the range was marked
+> non-volatile (UNFREE here) if the entirety of the range was in-tact or
+> not. So applications knew if they needed to re-fill the buffer before
+> they used it - lets call this the "simple" method..
+> 
+> Then folks proposed an optional "lazy" method where you didn't
+> necessarily need to mark a volatile marked range as  non-volatile, you
+> just used the range and we'd hit the task with SIGBUS if it traversed
+> a discarded page. From there in the signal handler the application
+> could mark the range non-volatile (which still would return that pages
+> were discarded) and re-fill.  This method seemed very useful, but also
+> was also pretty complex to explain and seemed to give reviewers the
+> most pause.
+> 
+> It looks with this series, working with userfaultd would require the
+> common usage be closer to the second lazy method, as (if I'm reading
+> it right) the UNFREE doesn't seem to return any detail as if a page in
+> the range was discarded.
+> 
+> This may be a little more complex for applications to utilize. As it
+> seems to require them to always have an async design around the task
+> being stopped on a fault (potentially even after UNFREE was called)
+> and having the userfautltd thread to id the buffer and do the re-fill
+> (or I guess have SIGBUS handler with UFFD_FEATURE_SIGBUS?).
+> 
+> So I wonder if it might still be useful to have some return value from
+> MADV_UNFREE to signal pages had been discarded?
 
-To measure the effect, I ran UnixBench (spawn and shell1) and the GNU
-coreutils 9.5 test suite ("make -j1 check-TESTS") on tmpfs in a QEMU/KVM
-guest. The workloads ran on a nohz_full vCPU in an isolated cgroup v2
-cpuset partition. UnixBench throughput is in loops per second (lps) for
-spawn and loops per minute (lpm) for shell1. For coreutils, the last
-column is the wall time of the test suite. The table shows the mean of
-five runs.
+I don't think this is too difficult to add.
 
-                    GNU time        cgroup v2 cpu.stat
-Workload  Kernel    user      sys      user    system   Throughput/Wall
-spawn     Before  21.30s    8.69s     6.91s    23.09s         12701 lps
-          Patch    6.85s   23.14s     6.84s    23.16s         12391 lps
-shell1    Before  46.84s   13.15s    30.06s    29.94s         13166 lpm
-          Patch   29.93s   30.06s    29.93s    30.07s         13248 lpm
-coreutils Before  36.48s   16.72s    24.55s    29.64s            88.22s
-          Patch   24.27s   28.67s    24.66s    29.26s            87.99s
+...but the migration of entires will delay the call return.
 
-In GNU time, user+sys is about the same on both kernels. Before the
-patch, much of the system time is counted as user time. With the patch,
-GNU time matches cgroup v2.
+And never written pages would be reported as a lost page (does it
+matter?)
 
-This bug was found with the help of verification and random testing. I
-used coding agents to help write this patch.
+> 
+> That might widen its use for folks who are more comfortable with the
+> "simple" method managing things on a per-buffer basis rather than the
+> more complex page granular "lazy" method.
+> 
+> Though, I may be just reading this wrong, so apologies for jumping in
+> with a very out-dated and foggy memory!  Either way, I'm excited to
+> see efforts on this sort of feature continue and very happy to see
+> others make progress where I couldn't.
 
-Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
-Link: https://lore.kernel.org/all/YzQB8afi2rCPvuC1@hirez.programming.kicks-ass.net/ [1]
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
- kernel/fork.c          |  1 +
- kernel/sched/cputime.c | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
+No apologies at all.  Thanks for chiming in!
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 5efceb8d58a7..ebf5efa58423 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
- 	seqcount_init(&p->vtime.seqcount);
- 	p->vtime.starttime = 0;
- 	p->vtime.state = VTIME_INACTIVE;
-+	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
- #endif
- 
- #ifdef CONFIG_IO_URING
-diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-index 17f3cbd5d403..035b483d44f7 100644
---- a/kernel/sched/cputime.c
-+++ b/kernel/sched/cputime.c
-@@ -1001,6 +1001,18 @@ void vtime_task_switch_generic(struct task_struct *prev)
- 		__vtime_account_idle(vtime);
- 	else
- 		__vtime_account_kernel(prev, vtime);
-+	if (vtime->utime) {
-+		account_user_time(prev, vtime->utime);
-+		vtime->utime = 0;
-+	}
-+	if (vtime->stime) {
-+		account_system_index_time(prev, vtime->stime, CPUTIME_SYSTEM);
-+		vtime->stime = 0;
-+	}
-+	if (vtime->gtime) {
-+		account_guest_time(prev, vtime->gtime);
-+		vtime->gtime = 0;
-+	}
- 	vtime->state = VTIME_INACTIVE;
- 	vtime->cpu = -1;
- 	write_seqcount_end(&vtime->seqcount);
--- 
-2.34.1
-
+Cheers,
+Liam
