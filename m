@@ -1,101 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796922158;
-	b=T7sm8hdR/AFGaDd+t49vqTJ4g7JHITTcw/27HjfhRJzgzq75wPhOiTRtVLSp+uS+qWXS
-	 mrft6D6QuuP5YnP9mijUU+3pULEA+VXLaZOUovMGQNmXEGwyXGEIjzwgc4GqDnJRfz7lP
-	 Vk9QLX2Pn/p9DjrScP3B9YYRVcxASDkwn8RWqNWFp7hmDU1NUxuCdF1BXcV7kViV1e72o
-	 MggKMhPBt9gmdkpeGnI0U2rODngB1glaUkd8g2RbdSlFzSGjgCeMoSB+VbKoFNndQrNP7
-	 GzpyuPVuMnG1YeLmhuiEYiIL/BiAMuKiCl+Ib2z68LALvoJp5mnw27WxSdey9dEFYfw==
+	t=1796922182;
+	b=bD8rIeep+HKMuBukYM22kTGTUH6+4/tCA3C1bA4QTSp0Cu0SnmEB+qLlHadkoJ3wLdsG
+	 W+1qeoKiK6pErDHjGbjq1PJtXlj/ozeSdNtcgH7WEINUtgId7NSDh2TmLf8Rb8RUXu8qV
+	 pVBCy5jibRhDCzQfIdvKwRe0E8Y7X2NovqG8mRbhlgT1WNO9EonK8azOb3GRmyeoKme+G
+	 njiX/2aHSZl2wAksMmzwsGFCJgJ1YjES3+UtP0ZJ0QMIpu64yLUaz4AfwJ94sAyz69eGN
+	 w1Q2BAxFZUar0lH82p05TkWcw1u+aeHbh9wGTxOVWvwBWC8W7dgRMRqFPS+OJIp+oqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QMR3o6hHKhIkbn3SW1JulXn6VvZqIpewipJkEtSXGKQ=;
-	b=W41O8Qr92UQGo8fDPszfzL+oWpJsLNwfW7/pqqfW+yLfdjmXs07+fdOLTcvALSeMHfav
-	 7n3d/I05MQ2D7EfSixT76K7KJAfAVI6P4GODxiNPVhLVeKwi5/wg8UNMRd1dux9HDkAc4
-	 MQCQVOFCTbQjoDpBmCm7tPzSBRVXDhM6DcLO9mLRyT40cCQ4dN7pR840nY2rkYEF5mZGr
-	 O/Dw31wAnNlXN6qI2TftmyXdeJZPq2TJZB7G9y+Jj6WKXKhY7ek++LKe/u1pyq48R8xpN
-	 9Fxm0XkL40vj8vsYGLXFpuGHprZTmBfGEaONktafMYPLQgI9kHkmuPX8aNoFkm0bkmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922182;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FEHNwwp4LIdhZfAiGOT/eTTS0mIHDW+YsxpPT0fPi4k=;
+	b=mV1KTso0VLLC1MLgYSQhiA1oEiPYoXX3zd1E10cj/o8rniKF6psLe5dYoTq9IejNWrPL
+	 LgfQ6/Lk5hxR5ayrdhOkQKtnUtSszFPBdALq+9Jppdf9l9kxwL6YA/pTnpU7qjaJkEIVw
+	 8TFZx5+mPUpBh4EtXlzKJpFgksJeMWViN6AS4a20YHXbR/m57lqvz9tU9oXnnFQmZSbqz
+	 Wj3Zk+XM4AWbVnzoZgUvWQEABKX8MzN4noyERPwGZ0beOFjhabSl1Es6qK5P1+e6u/SVJ
+	 GUOcWQ7Diz+LYcQXtF0Oe22ZXdVtwUZ23VbWHQ6RU25mEKogkP9EBBO/qJlnhFooMyQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WmQ++Mkx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vqaZxVUc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.32
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011032.outbound.protection.outlook.com [52.101.125.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAE6606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CAE6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86501606A31A;
+	Thu, 10 Dec 2026 17:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86501606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WmQ++Mkx
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so117852c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:02:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796922156; cv=none;
-        d=google.com; s=arc-20260327;
-        b=o+qXVKXscdKil/innSTWublQ5X4pwQDpMFw8fvSKSwPRVpqH5H03O34np0bq+ikIzr
-         AurcTMTqRUmy2D6M0InfkUjfgYwJBnyTfZDnGz6mNOarFOeLW8/wzxXzODucoZol7bEp
-         enmfO3HWGqgxfvSFmTgy733uejGFvVVXXJ6zwH8BlkYwrUFoht9wcNXZoNAss95fxVcK
-         dOmNaRh0YsVv12aTyUe4iCkZqCB9agwVhICcNL4guS7Zlj68aTkfnY0Y/MRLNf3vBUtd
-         06eGkB0v6UHX3uraiGU650zM4pRJ7VjrSEmALztkFloU1CD/C2DK08MKx5EZAF9FMLA5
-         JhSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QMR3o6hHKhIkbn3SW1JulXn6VvZqIpewipJkEtSXGKQ=;
-        fh=1kd916pg6tLYUfBOzw/FcjlOcrwz7APBmAC8OGuX6us=;
-        b=FUaz/66BirN9eKmFUFj9Dr50Wyhj35flMQkmtKNk6kJkheYAQwVrYBHwzTONCPAXA4
-         byv9QMA4G0S0blXgwCnaB8ioRxkmCCsg/4WhUS4lKT0l8JZw+LmoxGpePj9uWUTej5sH
-         ZN+6ipdnVONguCwxd9QxHiAXZbrPvRRCy9gGEckJwdZeaAxiPkGrn0eqLHk0tphnF8Lc
-         c5YX61+snxVr3gExOnFpxDV3IUjZGz54m3fXBjWsRvuDgJ4aaBbjhlYTxEwr43VLNokR
-         xiJ/hdcMdU1adlsGjrmHz/2gIIvsLgtSRkhJ040L7hhgS5povahtBkCltH+g+YY+BpHt
-         heBw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796922156; x=1797526956; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QMR3o6hHKhIkbn3SW1JulXn6VvZqIpewipJkEtSXGKQ=;
-        b=WmQ++MkxPLbhtQmV63+4MDoWOzQn2Zn+bfdjhJrBZ/apI3qFims+WO2e08undwnIIZ
-         Jsm7++u7jlzlMRUDhL47EY6BHN27vPZSIXjIR71goFZBTJ4H0ycEjsgAsP0eJOmUfyJH
-         vmn37zLcfJZGJXAo8oxEMy8XtgDvGNpB4SLsTaTPPmKTI01QM9mxk5Al0OePD/ahdmhS
-         UCCSYxYO6qRWKDopCctZ5hWlEn6NwSOnjTeldLgD1jq2mMm+TKKsA78/Hf6s08nHwYSR
-         DW1naNqONKEyrfpIcEVxz2VCjiO75Ntx4w0OxecDTDXjwWgfb38fX+yO72FBQReAiPng
-         P/dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922156; x=1797526956;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QMR3o6hHKhIkbn3SW1JulXn6VvZqIpewipJkEtSXGKQ=;
-        b=2OQekjnVUKh4q1l4DePhhoRWWi8/4p7TFvHcUCZvoqtxBpn12/Oi1nYiwWK9a95ebp
-         oZ+pkhlw8z+ir27LflsxZJ+pQ4WmIz1MsjOSdIXB/TNLfeyQ6ogtGIbJZN++3afu7Fqx
-         OXsAZzTwQkXx2AjjPZb+aztmOfMdXBnpwViO4Ws24wGzXqAI/8+OYTGhrb/ULWXk4JW4
-         AxCjGAVZ50yZ9GNItsGqCHv708K8AMD/kRWcDo4FEhnb/BqOVgw4CQh62CmRbdyvlmEJ
-         hY8Fhk1vBVkAtVCqgp0ED/sZFwZVUmf8PRSor4KlKz0FWr9/mMyE+JdH0Dz9J4xFGIJ9
-         hn/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHPOIdOeCLB4X57TKS9Vkr4XYE/BEn1J080Gos1CeSPl4bJZ9Go1jNjS8uRn0kMmAhlANiu55RHha1wHRU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9R4EOKN3dWqUd37lCI/+3PyLpjHN6H4dxX7F78VzOdL4AXmYYq
-	18nTtATdlMuO/tKYZ3mkNJHHzx0Jr8BWpCFHOJSpeMx2jJ11jD09Z1MS7PTYKxpq9qiDKKix66Y
-	9vvf4vlhQR/EG0uRvMFG0b4aUlfxyiCVpopO3bX0i
-X-Gm-Gg: AZFdTZdb6FDDiTkLDfNnKhAVspdagdtf8eCg0Ood9sNogAHwXJQ/s1Fb7Q/0VGuZn7q
-	eZtk80NoG7nUjx/IqHkGRF3v1bcYCFPE2TNfdVJgcMOLG/mrOJ/vWkR+UzUFCd7IITOMvs2W7Ql
-	MidwmX1gaD1ZjC+yPtL/TCz1amWRsQDmRC4Aes25wquKK9KI9UBloyexZWdtYFi8znTkfAfSAc9
-	QyD+MeN6yIGi17gMw7v4rj+G5E5a039QEJrFOJ0STBPcs0lcdqLw51XaoCcGFTJ2Jh23Gb6kCpO
-	AZTyfYAZZ5foDxqjBH7wzeEAKeEaOaU11B/gpRJyjxL+rK7mfte1VGTA8wbsQ1yt7oZGtNzum39
-	h+4p5qdxg5wC2SUOPSX2Vc+psqSOEz2rJ6c/is24U49x+6ZVRrBj2XbwM4qUOJHHeOEJztKVoMZ
-	Qlmn0TcEjZyXX6VA==
-X-Received: by 2002:a05:7022:29c:20b0:1b5:7477:ff7d with SMTP id
- a92af1059eb24-1b614dba885mr191330c88.15.1796922155707; Thu, 10 Dec 2026
- 09:02:35 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vqaZxVUc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Q5Semlah6mEj28J/2dOCfs52gKG3iVGk0D3I1FSJ+5DiseI1MZRhQW2fGQ3RFkI7/hTGOScrNjMXfPhffwodli9UBhQW8K6U+A80wLEt17QWzl9i+F31eSR+V9B+m4EhQEqrZIYd1sTF8dEZMOrYiYdocsfTdN5Lvmfezj8mNtNKsO3yZibx2iD12HOqeh7evROlWz75BriPj53mFVUYzfUFbPn9r78W4ydJNTOBV8wY9k/1yg2aZYGCtN/cGPh355kZlt6UzSlAHf4q+0IdiWWvTZAytkDB5RPImkvzZ0FWitcpR3ACysWIlKKTo6fyhCSPVsJyLVVKRnq9eluV7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FEHNwwp4LIdhZfAiGOT/eTTS0mIHDW+YsxpPT0fPi4k=;
+ b=QNe0fmKjStZykEJMKZCzUZjNPUpVr7XUcUMmTOwm4/HrlvpMduw2vkyG1AQLg4NR873FMtboHwL5q1Wrq/z7/3EdKo07/r0cNiW/JCGCnQKm/2o0KtFOx2JspCaXiv/L2HJMHs85KEM4ez7TVlcnAXgKiXLEGXHjmm+1kP53GCnzu+hhDBOxxxnx/QKNnnrEpKEpK55WoS+C2f2GBe+ZCA76XBgh6ZTEVcXuTOe3G49UqzXMD8n9Z0cj165ZNWP37wqOoch+bXlDmqbyUJUDTbzgr2ECBpNme0SxWHx+9gWVl3K4krgWM90Ulp+utzEA385/1gzZwYwO5LsDQ1Yzwg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FEHNwwp4LIdhZfAiGOT/eTTS0mIHDW+YsxpPT0fPi4k=;
+ b=vqaZxVUcxa5IKXiBTTRpgqi1kkxu4HG9u844MMwl0ECByxNdgieGb4EfG9XjKtgL5XGT8D+vzuNyfArf3YAw/dF/dQgAgJj5snisKTIW5mXxDPg9GMKAku+Llm8rLw60GF/I5lKdVPYijmSSd32Q7LdZ9qsJHnZBnVrwOckZLnI=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OSCPR01MB14485.jpnprd01.prod.outlook.com (2603:1096:604:3a6::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 17:02:57 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
+ 17:02:57 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: wsa+renesas <wsa+renesas@sang-engineering.com>, "biju.das.au"
+	<biju.das.au@gmail.com>
+CC: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS across
+ suspend/resume
+Thread-Topic: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS across
+ suspend/resume
+Thread-Index: AQHdfDFAX/SuDJZhXECoKpDxcXjUR7dS+RoAgAOYEwA=
+Date: Thu, 10 Dec 2026 17:02:57 +0000
+Message-ID:
+ <TYYPR01MB6603D9E13600BCB9FCE9E77D86542@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
+ <20261124-sdhi_hs400-v4-1-df452ccd9bca@bp.renesas.com>
+ <axfRg66a93c_oQ3G@shikoro>
+In-Reply-To: <axfRg66a93c_oQ3G@shikoro>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSCPR01MB14485:EE_
+x-ms-office365-filtering-correlation-id: 209f064a-f27f-4d96-317e-08df56df705f
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|4143699003|6133799003|261021121427099003|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|56012099006|261102123227099003|261022115727099003|261026121527099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ dz54+CJFHQnfntAjN80Nw5/fS7zBYxVxXi+To0eub74YX/jkAKzuY/m2fmU7Q0zgl7qYwoZ1eWpyuqsWj2DMAPpmsgFGxpNprARA5432YEG0Q4TU6E/KAEio2Ii79hKxXLg3fWObMseam3WxbpCEc5f4jqDDExFi6cPK2R7XFQVABk2e2WqKBRWy9qwoZnXF0RMFWT7s8evoFJFofvsmDqA+cOIAXGNk3WeMo7MAucMCzSavGUDW7lF7t2CXhJoNFgnvZxAkC8mjFgIdumW6YNLOKp9fyoGEcrllgHjlgRle/RtsJFh29GXcz0umVJ7rkf5RW5tFbfsfkvoEF/tXaI8M+dXNB3U3+GWj7b54F7NAdjZlfCOQ0vwb8tgyXlkTAj6osWQOmxww8d/pRythY3NzJHbR/3weICvOj87jY723CH3ZqrRqwHbhLlKtnf8cngE3TCKJiQulJOzlBGDQ8OyMMfAd/VwIy26rHpCt8EwhVbGttOKiuleJwMb01Wd6ZXXI8YHF4JfyPySdrToBBp9oOFkvbXKD9Zi1UQ8NdH3WM3rFpfyOon45iE4IfxAMrA95OYoDckUWSYLvE7ixyZnFnT1sxIFIv8UXwwGBY+S5QkiRpQvR7no2GljTt4A3KFlXGiU6EnPrOZZVmIAkHTwtixDnSMEMAotXsW9qVXcczL99oUbBkIjbjSIf+mjznL5QQcNgSMNPpB9//OfOJxdqTHtOeAnQVsqUS0zwCzc=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(6133799003)(261021121427099003)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(56012099006)(261102123227099003)(261022115727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?3qbdy2cIt15xvUvNmvmfhduSnT16LznrliUDIX4DUQkkK8HR7bjPQnaEc+C2?=
+ =?us-ascii?Q?qYicY0x5pyBbeCFY613DaA6o9ZqeLwGt2HufuvZoUqPaGm/1wkOS+gcS0FLa?=
+ =?us-ascii?Q?zniZA0SFB9VD2+N/CPyAUfPuRXnlsWs0fopGO2Ps9g3JVCBhnXI9Xb61gNt5?=
+ =?us-ascii?Q?TQ3ljtN4B/Jpf5UPD6WjbePmcOePNrha9jkyyV3MNxEH8oe9vyxnGP1tKMxe?=
+ =?us-ascii?Q?bdQzb6l/snBG99AyuOABu5I7DL5cIVj2zedMYF2W5e6bMiOwQyRfwkcy7vzi?=
+ =?us-ascii?Q?klSuEeVukR2DEmp7XLcS4V7hgxr3tMjmyZ+mzUqFDgyU6Yhyhonh7aQoHjcv?=
+ =?us-ascii?Q?NHeg1rp3s6JPJOzkgAGsEB20XnIfmPPeAB/PxsPKpkP2NX821s1RWV45uCXX?=
+ =?us-ascii?Q?2NCzpVxwxtE9ZkHZBG6wBm5gZu2WEaNcLtS4uyssVIChcKX4/aY5fftAfKsm?=
+ =?us-ascii?Q?qz4c12l0/XsXWY9SSnh7lOFjrACBmBmmEKsxl3X0As1BYRiITC95TGp8sGgO?=
+ =?us-ascii?Q?Y5GmrVMZJEBwqd+T6sVX7pty3M7OXGkzi2UJtLIUt7S6ILBSt6sxYSz+xHNY?=
+ =?us-ascii?Q?7PiF0qVwHD9orIZ7FeggOiU1r8hwRtNlTQ4Wcs7ratM9M0Ony7Pj0VugIbDK?=
+ =?us-ascii?Q?e5/oGsIs+dW0vUU5/UFKB9Vdbaj4AKCwf49WEX5Fq3YuQaBvLbXctUNzBcPm?=
+ =?us-ascii?Q?hjCqMknWKFCBDrQCdy8I7K14WUcjpDGZXXQX/dFVl2BuVTVZ4sY8O8sfwsSI?=
+ =?us-ascii?Q?6TVjtZ5QELxcFIYnwop1fnKaArBiIFt4caaKLBi3/EKW0kkOtZXVXiYAQeID?=
+ =?us-ascii?Q?Iw1e1Buar9XHq4vgOxfbn85mXrWwP6MBDW1taGbw/wC+dFdWHzvd/LJujTaw?=
+ =?us-ascii?Q?cztT8VrsxOHUA+jOvq/0fvFunPtGFN4X37DI6lXMNkpQKRcK2QApabhFnGuJ?=
+ =?us-ascii?Q?4vuwsyplUUUOaR/NXgy/PAdTo5MOWYWNhehK6010q29Ve7wou2CbMDjHJfkM?=
+ =?us-ascii?Q?t6pq51fzUTWaNppNp2my0S55PmsewswojcYww0vTHt3zU2M6R+ERld7uKfj2?=
+ =?us-ascii?Q?4su2EtNOU4ZpFuNii4ZQ+duYK2c4VT8q81MjjBBp3eZTYmEetVRQ5qmziSX9?=
+ =?us-ascii?Q?ykIzK0/BnrbgUf02f/B+2DyeknXP7oS/4x9Q/WJ1OMDzVVdIAT9mDisbjw1F?=
+ =?us-ascii?Q?Omk0IYHyWD1+nOKPPIchHt+tS640MoHZoR0SqE23C1gEQWRuwgOXOXFXbxQg?=
+ =?us-ascii?Q?yt3ZaL0eCgSVB+D9CSMfLS3KWPvUbRhSZbhbljxRdlo6OM4J9rcGHKKRO8TY?=
+ =?us-ascii?Q?iPAccHpzhUnlEFdlq/L+3fUyf6WC8pSiMcRhInb6O7O1WaZ6wxLeTq5C9OFN?=
+ =?us-ascii?Q?44oQ/9J72ykWocBLcTnPA23ubVAYEazALSBujr/+MNP6jgxbFNMcxNG3swWP?=
+ =?us-ascii?Q?dc1bQYSllPTkN4Qd4LV978+ZMwfyvrth5JIIsT8YhRFMJJAWoWKHLpPoJZ27?=
+ =?us-ascii?Q?6Mfz5v1ZM/IHkmlUAi+tQjDQRdT9ei5Tuk/UuApIC7viFAonrbiwM1oHEXzC?=
+ =?us-ascii?Q?kpNCvDO+FPeNxCiXqRwgbA33QBtOmzIIQz4X8/gg4Ch4mYGNhYLDco/4nSkX?=
+ =?us-ascii?Q?8q7TGOedVfQcKHN9itSAqWLaaBuhVH9bukLGuwq6DQPnmrHXPls9mu7IQxQ+?=
+ =?us-ascii?Q?nZwRDGZuKAOsOZqDbkeB2IBla3+gmXFaPswT/iR7XE4vxh4NzsKTwIx2SsVM?=
+ =?us-ascii?Q?N7lKS0pVOg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,51 +152,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111092231.2027735-1-arnd@kernel.org> <CANpmjNP5p-N6v=GiETYQMxgRMsOgKOdUjDCxSHj-6=pa4NkA8w@mail.gmail.com>
- <20261111102314.GM1779021@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261111102314.GM1779021@noisy.programming.kicks-ass.net>
-From: Alexander Potapenko <glider@google.com>
-Date: Thu, 10 Dec 2026 18:01:58 +0100
-X-Gm-Features: Aa3M54omxKVwcFoebPxn9D28DYR0CVRK2WqbuIbL-wIuQPd2jtF6JmIfwJl-mvg
-Message-ID: <CAG_fn=UwSxRK1mHrHm2QJTfpJc8xB62vJz8XSVZoeJ0kBF2o6g@mail.gmail.com>
-Subject: Re: [PATCH] [RFC] instrumented.h: mark instrument_write non-const
-To: Peter Zijlstra <peterz@infradead.org>, Arnd Bergmann <arnd@kernel.org>
-Cc: Marco Elver <elver@google.com>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
-	Sven Schnelle <svens@linux.ibm.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Aleksei Nikiforov <aleksei.nikiforov@linux.ibm.com>, 
-	Andreas Grapentin <gra@linux.ibm.com>, Finn Thain <fthain@linux-m68k.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, David Hildenbrand <david@kernel.org>, linux-s390@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 209f064a-f27f-4d96-317e-08df56df705f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 17:02:57.2533
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: U02Wvetp3tmahU0l8veviowFK33UyyUHSmCe2seZ6VkfU0oZvZJRpsIsbYEWJMp+g3cXsJtqdtBAVsXrWGBSbKtM85XjbBzj+V6Jhrmbg9g=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB14485
 
-> > If there are no warnings that appear because of this elsewhere, then:
+Hi Wolfram,
+
+Thanks for the feedback.
+
+> -----Original Message-----
+> From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Sent: 08 December 2026 09:45
+> Subject: Re: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS acro=
+ss suspend/resume
+>=20
+> On Tue, Nov 24, 2026 at 04:31:19PM +0000, Biju Das wrote:
+> > From: Biju Das <biju.das.jz@bp.renesas.com>
 > >
-> > Acked-by: Marco Elver <elver@google.com>
->
-> Yeah, this looks sane enough for me too. Shall I take this (after s390
-> acks it), or do we want to have it sit in a CI first?
+> > The SD_STATUS register, specifically the IOVS (I/O Voltage Switch)
+> > bit, is not automatically restored after a suspend/resume cycle,
+> > causing the regulator to report an incorrect voltage on resume.
+> >
+> > Fix this by caching the CTL_SD_STATUS register value in the
+> > renesas_sdhi private struct at suspend time and writing it back during
+> > resume. The whole register is saved and restored, as IOVS shares it wit=
+h other bits.
+> > The save/restore is only performed when a regulator device (rdev) is
+> > present, as the IOVS bit is only relevant in that context.
+> >
+> > Fixes: dcbce328d3a2 ("mmc: renesas_sdhi: Add suspend/resume hooks")
+> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> I am not very up-to-date regarding PM, it seems, because the used macros =
+here are new to me. I agree,
+> though, that caching that register makes sense. So:
+>=20
+> Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+>=20
+> I trust Ulf and you for the details :)
 
-I think it's fine to take it, but maybe we need to spin a non-RFC
-version considering the Sashiko warnings and Marco's comments?
+Previously I got voltage switch failed message during wakeup from deep slee=
+p.
+But I don't see this message anymore. I will drop this patch for now.
 
-Arnd: can you please also drop const from
-instrument_copy_from_user_after() so that it matches
-instrument_copy_from_user_before() and instrument_memcpy_after()?
+S2ram:
+
+root@smarc-rzg3l:~# echo mem > /sys/power/state
+[  239.494807] PM: suspend entry (deep)
+[  239.555731] Filesystems sync: 0.056 seconds
+[  239.563741] Freezing user space processes
+[  239.571434] Freezing user space processes completed (elapsed 0.003 secon=
+ds)
+[  239.578950] OOM killer disabled.
+[  239.582523] Freezing remaining freezable tasks
+[  239.589824] Freezing remaining freezable tasks completed (elapsed 0.002 =
+seconds)
+[  239.597810] printk: Suspending console(s) (use no_console_suspend to deb=
+ug)
+NOTICE:  BL2: v2.10.5(release):2.10.5/rzg3l_1.0.1_rc2
+NOTICE:  BL2: Built : 11:18:41, Jul 15 2026
+INFO:    BL2: Doing platform setup
+INFO:    Configuring TrustZone Controller
+INFO:    Total 3 regions set.
+INFO:    Configuring TrustZone Controller
+INFO:    Total 1 regions set.
+INFO:    Configuring TrustZone Controller
+INFO:    Total 1 regions set.
+INFO:    Loading image id=3D39 at address 0x44428
+INFO:    Image id=3D39 loaded: 0x44428 - 0x45428
+INFO:    DDR: Retention Exit (Rev. 02.05)
+NOTICE:  BL2: SYS_LSI_MODE: 0x12061
+NOTICE:  BL2: SYS_LSI_DEVID: 0x87d9447
+INFO:    BL2: Skip loading image id 3
+INFO:    BL2: Skip loading image id 5
+NOTICE:  BL2: Booting BL31
+INFO:    Entry point address =3D 0x44000000
+INFO:    SPSR =3D 0x3cd
+[  239.682159] renesas-gbeth 11c30000.ethernet end0: Link is Down
+[  239.687784] Disabling non-boot CPUs ...
+[  239.690321] psci: CPU3 killed (polled 0 ms)
+[  239.693806] psci: CPU2 killed (polled 4 ms)
+[  239.696185] psci: CPU1 killed (polled 0 ms)
+[  239.697677] Enabling non-boot CPUs ...
+[  239.697976] GICv3: CPU1: found redistributor 100 region 0:0x000000001246=
+0000
+[  239.698030] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[  239.699293] CPU1 is up
+[  239.699475] GICv3: CPU2: found redistributor 200 region 0:0x000000001248=
+0000
+[  239.699509] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[  239.700550] CPU2 is up
+[  239.700730] GICv3: CPU3: found redistributor 300 region 0:0x00000000124a=
+0000
+[  239.700766] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[  239.702124] CPU3 is up
+[  239.713792] dwmac4: Master AXI performs fixed burst length
+[  239.713839] renesas-gbeth 11c30000.ethernet end0: No Safety Features sup=
+port found
+[  239.713883] renesas-gbeth 11c30000.ethernet end0: IEEE 1588-2008 Advance=
+d Timestamp supported
+[  239.714944] renesas-gbeth 11c30000.ethernet end0: configuring for phy/rg=
+mii-id link mode
+[  239.721810] dwmac4: Master AXI performs fixed burst length
+[  239.721840] renesas-gbeth 11c40000.ethernet end1: No Safety Features sup=
+port found
+[  239.721872] renesas-gbeth 11c40000.ethernet end1: IEEE 1588-2008 Advance=
+d Timestamp supported
+[  239.723935] renesas-gbeth 11c40000.ethernet end1: configuring for phy/rg=
+mii-id link mode
+[  239.854795] usb usb2: root hub lost power or was reset
+[  239.854838] usb usb1: root hub lost power or was reset
+[  239.938769] usb usb3: root hub lost power or was reset
+[  239.938805] usb usb4: root hub lost power or was reset
+[  240.196765] usb 1-1: reset high-speed USB device number 2 using ehci-pla=
+tform
+[  240.232861] usb 4-1: reset high-speed USB device number 2 using ehci-pla=
+tform
+[  240.760768] usb 4-1.1: reset high-speed USB device number 3 using ehci-p=
+latform
+[  241.000775] usb 4-1.2: reset high-speed USB device number 4 using ehci-p=
+latform
+[  241.299180] OOM killer enabled.
+[  241.302330] Restarting tasks: Starting
+[  241.306930] Restarting tasks: Done
+[  241.310554] random: crng reseeded on system resumption
+[  241.316096] PM: suspend exit
+root@smarc-rzg3l:~# [  242.483377] renesas-gbeth 11c30000.ethernet end0: Li=
+nk is Up - 1Gbps/Full - flow control rx/tx
+
+s2idle:
+
+root@smarc-rzg3l:~# echo freeze > /sys/power/state
+[  320.863549] PM: suspend entry (s2idle)
+[  320.883069] Filesystems sync: 0.014 seconds
+[  320.889434] Freezing user space processes
+[  320.895093] Freezing user space processes completed (elapsed 0.001 secon=
+ds)
+[  320.902145] OOM killer disabled.
+[  320.905384] Freezing remaining freezable tasks
+[  320.911338] Freezing remaining freezable tasks completed (elapsed 0.001 =
+seconds)
+[  320.918768] printk: Suspending console(s) (use no_console_suspend to deb=
+ug)
+[  320.994133] renesas-gbeth 11c30000.ethernet end0: Link is Down
+[  322.852927] dwmac4: Master AXI performs fixed burst length
+[  322.852976] renesas-gbeth 11c30000.ethernet end0: No Safety Features sup=
+port found
+[  322.853020] renesas-gbeth 11c30000.ethernet end0: IEEE 1588-2008 Advance=
+d Timestamp supported
+[  322.854080] renesas-gbeth 11c30000.ethernet end0: configuring for phy/rg=
+mii-id link mode
+[  322.871074] dwmac4: Master AXI performs fixed burst length
+[  322.871103] renesas-gbeth 11c40000.ethernet end1: No Safety Features sup=
+port found
+[  322.871136] renesas-gbeth 11c40000.ethernet end1: IEEE 1588-2008 Advance=
+d Timestamp supported
+[  322.871172] renesas-gbeth 11c40000.ethernet end1: configuring for phy/rg=
+mii-id link mode
+[  323.002779] usb usb2: root hub lost power or was reset
+[  323.002822] usb usb1: root hub lost power or was reset
+[  323.086773] usb usb3: root hub lost power or was reset
+[  323.086811] usb usb4: root hub lost power or was reset
+[  323.344774] usb 1-1: reset high-speed USB device number 2 using ehci-pla=
+tform
+[  323.380866] usb 4-1: reset high-speed USB device number 2 using ehci-pla=
+tform
+[  323.908773] usb 4-1.1: reset high-speed USB device number 3 using ehci-p=
+latform
+[  324.172774] usb 4-1.2: reset high-speed USB device number 4 using ehci-p=
+latform
+[  324.403364] OOM killer enabled.
+[  324.406521] Restarting tasks: Starting
+[  324.413188] Restarting tasks: Done
+[  324.416692] random: crng reseeded on system resumption
+[  324.422177] PM: suspend exit
+root@smarc-rzg3l:~# [  325.437660] renesas-gbeth 11c30000.ethernet end0: Li=
+nk is Up - 1Gbps/Full - flow control rx/tx
+
+Cheers,
+Biju
 
 
---
-Alexander Potapenko
-Software Engineer
 
-Google Germany GmbH
-Erika-Mann-Stra=C3=9Fe, 33
-80636 M=C3=BCnchen
 
-Gesch=C3=A4ftsf=C3=BChrer: Paul Manicle, Liana Sebastian
-Registergericht und -nummer: Hamburg, HRB 86891
-Sitz der Gesellschaft: Hamburg
+
