@@ -1,89 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904409;
-	b=qx9cUjzAwIBvevmglQDdeOZ+QrFijBv+Z1v+SKRbWNId9Z5mY5KPN678fofpK4aqMF2C
-	 SNGEnz0NO2NmCDVdjDaF91KMiDMFS7NFGyyDU+F1doFogjatEmC2k01JHHAwySjhjPko3
-	 2hUf3X3n/CR50DhlTRnj8NYJBMuciZEtHZGs5hG8YKQLwE1hYTCfmt2ORX0JSjzKhXMoO
-	 JzULhUEDNlVEt1revTL7E29bVyWzg2QuVHph0Vn1Y0NzbCmykPAjaEempYDb7xuQ19m9w
-	 u57sPjXqz5aKgS+iH0TvP+xjZnX06IRJAvz/FC6jbi1uRqQMPlAYK0jLEJHVhrNrNFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
-	b=DxsuZyFyHKeGms0bkS3OtZ9Idy0gbiY7RzBn25J7FC8GToAYsKRBX6Ns91UFr4VqqOiU
-	 2344W1tc5OSYnCe/vPZm69RrQQzViFktV7eGF+hFqpNHAcRt+kdyjfJiVpucwHv/lv3WW
-	 IJta2IaP89MEedxEBqh3ojeiEQD0UnaYj6GwG26955rnacYGJZ9yWb++B/KYC7ZuFOXXa
-	 AF7oeaSHyrmfNkF6+xOs7blsHo442pC35gVfF589s0IKswi0+6nNSYkMIKp0YXBWkHyYl
-	 hydENtezz/4sQn+Z0R36I+AaBfqx7GIKVe/tZXqj2mTZo2wBJkyBzi2nnVL1RXTbYvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8pDlIwJ;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796904422;
+	b=qne31KG2nZi3QPKogWWyFxiumFIFpjyh5C7tKbER1j18ojTUiUaDtY5HS4PoZuxNiEyZ
+	 8F8clc8i8kpuPfv4D1jS8nDKL/jayP1dcFEZ2Fi+UoczToeAaepWBeFc0pJo7tOSRM5Xo
+	 cMIb/G24X3tH81uGJsRKcJsSqHgCvFtWhoooh8596lIFiGTIMlGiTqeBNe3isbo1be2Rb
+	 5mLIuuYp1r3s3VALEByqTTnRkWNuk1+OCfQjjrtTohOcaUjc87iI+vkPebEY5mg1P0nMJ
+	 GHkZxvJHu1hAjC1JcR+Gan8KJxQicQrs0PZnRRZAn3fovTQQb0FtfIWYgZnIC3XWycw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=8J1X7UlHE1qqZSGx+36ngVo64bQdd+RqNZ9BkRC2dsw=;
+	b=ykRZoFEswpsyat7Z+YOrgcDXoSoJjHIuJdLBFP5I9NnnKOHyEDuHWP0QBs1PMpURGvsE
+	 0xXcJZlKdgQ8utV2ToGsfXShfH471/tp2sPre06syYgYeyQ44bU9us1Yb33a8iQeKOTcG
+	 WzWIDXBave7K/9gXmEslU3WVZPJeoIOzFxu8Pk5/BcQyRAlEpK5oWgGSLUYVHJvFsL4H0
+	 moTWU0u6lTpCEewBu13leYmVXIoT9zcl8Vv4Jfl2JcLQ4ZpISAgMomOv3v1hvVvQjY8lK
+	 iBZvW4NCHDL9i+bTUgqz+r3yNtBf5xUL5Oknwv2/uEd86w+hQPdtzU25TpmIwvbuZQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="YnBwOzU/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAD3606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EAD3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E3C606A31D;
+	Thu, 10 Dec 2026 12:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E3C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8pDlIwJ
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so231153b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:06:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YnBwOzU/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796904408; x=1797509208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
-        b=M8pDlIwJlB0eMEwJ5+uqpRqzqj3dGiEgPSVGZMPkt0ixNgYErBCHT91xLkpP5sf07v
-         dxBG1xbDCElIE7pq5ICEjVniwTrueXu9RZVQpnrBBnaPgTvpYVce2Wiox2/+7lQ9On1Y
-         QFgLLA+L6F7WW9C7XnY9hnJtLrcuEuUHqetePDaB4ee9NtIFZkZWPXjSvSGXabvEMUOi
-         E4KuZqey2ZOke630ilnUF0TJW18kcm9aSbyDOFww4dh43rc5exnZxs7YeZElnk4W+ujY
-         Knv50Qtx37BpX0NrU4PTGY4MceXXsyS7Uupatdv/21RJhtHAUy91tpTWbd1BqiNIMsBX
-         vgow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904408; x=1797509208;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
-        b=VS5fJXDYZj0eviofiLgbLy5QWE3dZUQyoNDR5M9rI/WU75EfVhpozfiYOxmeLpEWBD
-         So59yA5D+7g4UTk/HO9GHTmdjpFJU3ND1KNQnPihwBt3hXKMPcmDJpNEPRMvA7glJLXT
-         w3tQTDfSZxLRVOhzz6+KyFI6IoFtRNAi8kl5G9iTi4cK0rSxGR/vCISzORMqXlQ3BUfE
-         FCtL2Vh0p0NU6rHAWIldGQPkETT4hZuIdiSZqXViyn9elNmyW+JWV74ykW21KWxGdWJt
-         jaXE3TQzWNA79nJ8+pmoij+aGbL+MdIon9a4+rAI4fUKIfb8yFLsIeM/H7qREbRM6lk2
-         92zA==
-X-Forwarded-Encrypted: i=1; AL+hErHtbo367fds0T52W6DV5WXK15JwWZgdSp++0RaV8EpK28frFrfASbVdDb/bY+kaDXQI2gNyjlFXKNvwAsg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzs7TghS4VO8kbXPglOYGVoF7T9k/y40n6ZZA4pLQhO3pV0dvP
-	LZrN1JJFw/vLubQnXGsDF5edbkg8Nal5i9P3eEV3oUR6wqO+89vIuAm8
-X-Gm-Gg: AZFdTZdqoiSlDZFpbsPDlw0ql46ctkzzU+Qtt/tNMJAF3VKGwchEIpM/TS6UcwxRshm
-	GrnRrVyzRSf/7P7X9+xwUojMr207oB47cnJ5sMh2/uavEuZ9OzQHKEP14lsWtjDDK6MwErTmvdi
-	wdDsiNEugO4MaXbvraDXDoDFJMDhg3oyXCecKk80X5ogzROhDI3XIqCIHOXcrGHBWdQOtqHKOts
-	5z5VfyRO4bCey9Op4L1WSGhJiIPBjI/3Gu3TNZfWU8fR1N/F79mIPZm4Z7AHfelKG7yjor5OXPC
-	k1H+MBSqHwmumQtSdyKJMLt5GRSNHkqLG8rrvUUDGtlTwUAFDIf/mmf0M5gwt2ZJZxBI2HdWgGd
-	BwgwhNbfoZStcC/c+k3esQ8xPyrFMmhns4IazDn2IgZeM18+aVaKNoSrMdcxDxqrIu1rT0obRUp
-	ys4VuOXGaC0Enx+rINY+Q/aBhwuZhM49oveC+CjJPvftstNysPF8TDFLwxvPlcaXmSr7QtwZJce
-	gQQTBZ/6Q/E7AHz9Q1czBGNApl9ZbrI8saivQQ+o2eHUhN05cx7GVTd2cxU3v/YA7j6e+zQS8Q0
-	qdh4azV7glbjJFIFKQTAoefo5ipobMZlRnregAleAKwOyBZSxzYMwE2DXy1HmxiP2qb2b0HnnfW
-	Qa7MraI5AFkaxYLT/9H8Qcm3RKplQxbWFA+xuMnhPYE3mzfb+4Gmo
-X-Received: by 2002:a05:6a00:2ea7:b0:8e3:8df6:2d86 with SMTP id d2e1a72fcca58-8e4fb4c04e0mr6372036b3a.6.1796904408129;
-        Thu, 10 Dec 2026 04:06:48 -0800 (PST)
-Received: from [192.168.10.194] (M014010134098.v4.enabler.ne.jp. [14.10.134.98])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e653220303sm1832968b3a.17.2026.12.10.04.06.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:06:47 -0800 (PST)
-Message-ID: <acd10066-fc1c-4095-838d-f31f5b74eb9e@gmail.com>
-Date: Thu, 10 Dec 2026 21:06:42 +0900
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796904422; x=1828440422;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=8J1X7UlHE1qqZSGx+36ngVo64bQdd+RqNZ9BkRC2dsw=;
+  b=YnBwOzU/9itZrIIvXi7LaZ0RxajUWS4zRotBTSvRcLV3yOvjlUbSoZ20
+   WOfKLUMWOWoZfD4mqyMoVs7yJPigx4ynfQYni4A8R4n4daxMpVLhd8aek
+   TBcBY5DklJL5BgoUnvPjC0asDRZW/M0PEjOsA/RnjqROuu8k6EfEdQgXD
+   MrAcyG9OE7Uc+c2VG0ofH+nUPnjNWfBDLSxcMb21xa1VSrlyjMj1iBBA5
+   VpNF4IDgjUgDcfmiDwjvCUS6vXVmgMPOwX/gvD5GJLM1l025WZnLFhaVc
+   qeqp7VoMBEnTF+92PxdRN82v5+n/lBRf5V1sR9t6oH4EjqEnCfWQPrU3E
+   Q==;
+X-CSE-ConnectionGUID: v7+6vh46R0uabbUO0YWplw==
+X-CSE-MsgGUID: WGfPPCKJTWem99I4Sbm1dg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5749513"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5749513"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:07:00 -0800
+X-CSE-ConnectionGUID: qr5xbCLnTd+2Jwk4qTJJ9A==
+X-CSE-MsgGUID: n/3lSjFQSUKll3FZSdJhYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15987356"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:07:00 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 04:06:59 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 04:06:59 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.51) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 04:06:59 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h7fLGe7/RkWSeNHDn/AVfWDfMcHwyJXU75PwW5C6zwofog+LRLKKIgDpR48s7VLK8GFiHdeIkTQlu6/LZFsQn3Wpj6pIhbgIXkYT0AhSf8ehebuzBxj2D2i6TrH8uGKgKY4VYOBBkNc2OY5b14AB4TzhCHPVBQtyVAXYciUA6tg+wjnqzaiPSkrie2nhjLBEelkshDXL8MYibjw+V+Jrco8Xw9G0f36ez8v4zVRngYKGVH9Y7pL9OEQGsXGZ3V6OnRxdjsesPPCzlBm8/TD4OiwtC0ZmNcddSisvT1rgW39iHHMhhY3KRXI02jAdGM+Fscth2ILav8WRYKdELG5YVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8J1X7UlHE1qqZSGx+36ngVo64bQdd+RqNZ9BkRC2dsw=;
+ b=EywaJBzcbxgN6KFJTXBoBDDa+zAKIoipyKk4Vsket8Qb/tsgKrU2lwNA0SVN9jlpGQ/uZlAny920Wp/r+TE9B2f7IFDkz4JALJPhcohTOz7E/02v+EIXREi4C8+q2mXuOCmeCkrUpkymsEZZipUEsgJ2TAGpfjSa8mGX4seEc4zRmXoGy7YyWRgqk6eOvuUgaR+kNAKHxYYLVjcHMRThQQRTKTHIf2e7L0aT43QH2bEFu6+k2ZTAk46g4pHNE7rz9Y9bC2m9LoqhDNdipbVADqT+Sz1ejcc+GuAuDCNxrVfQIp/klOk5a26AZtO6PNu7ErBIXdJoSXBJThHXM5WThw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
+ by SN7PR11MB7976.namprd11.prod.outlook.com (2603:10b6:806:2ec::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 12:06:51 +0000
+Received: from IA0PR11MB8380.namprd11.prod.outlook.com
+ ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
+ ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 12:06:51 +0000
+Date: Thu, 10 Dec 2026 20:06:39 +0800
+From: Chao Gao <chao.gao@intel.com>
+To: Dave Hansen <dave.hansen@intel.com>
+CC: <x86@kernel.org>, <linux-coco@lists.linux.dev>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <yilun.xu@intel.com>,
+	<arjan.van.de.ven@intel.com>, <binbin.wu@linux.intel.com>, Kiryl Shutsemau
+	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen
+	<dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, "H. Peter Anvin"
+	<hpa@zytor.com>
+Subject: Re: [PATCH v5 0/2] TDX: P-SEAMLDR: Support large TDX modules and
+ sigstructs
+Message-ID: <axqVz7ti6X2Wd2X2@intel.com>
+References: <20261209083305.15163-1-chao.gao@intel.com>
+ <2c3a581d-5b08-4455-bb16-bb783ae8401f@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2c3a581d-5b08-4455-bb16-bb783ae8401f@intel.com>
+X-ClientProxiedBy: SG2PR01CA0188.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:189::10) To IA0PR11MB8380.namprd11.prod.outlook.com
+ (2603:10b6:208:485::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,175 +138,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v3 10/13] mmc: sdhci-at550: add SiRF AT550
- programmed-I/O host driver
-To: Adrian Hunter <adrian.hunter@intel.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Arnd Bergmann <arnd@arndb.de>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
- linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
-References: <20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com>
- <20261127-at550-rfc-v1-v3-10-f2221008912b@gmail.com>
- <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
-Content-Language: en-US
-From: Yogo Yoneda <yogo.0917.sabu@gmail.com>
-In-Reply-To: <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|SN7PR11MB7976:EE_
+X-MS-Office365-Filtering-Correlation-Id: 60385446-d449-4ba7-6e62-08df56b612f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|4143699003|5023799004|11063799006|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|261021135927099003|261022105027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: cUdjN6AUoWIUBwv+m5Qhzc+sEh2Vrk/SJpWiACOUIszFzOhR11Cv9B5v1P1ca0/ZSr6i9XzTPlERHBf4pro0Y1Z+fYam+Zdh2yT75G0f2paQz/WK176xDgMyjwJdCguUHJTEANEg6wDRzZQaNX+iASGQ+65szoOlDOE0zPRaR1CULeT7xIpZ1cWhh7oPovsCV2qipQKNmvNguhusBm2docwUOhnbB197Guxrle0X5OL1MBsQxQ83eGhQIN0Iz7WDkwYSO2fSArxAnN2gsryq0JmxyQ7xAHcFjA/3yJbVZ77TOxZu6bols9hxunN9XJf5MsVewcUXWz+NNcxmbWCViV4Yzu9FBu4aNkY1lWu1GRCVUJhVwh6L6yAg1NHkh40QXXSno1GQdHlYPpiJ8Rb/B7/v+AuHm3jHi4uF2Qmq62nx4/NKBGNLlh855ftzHgWF+2fOGSltuZ6h7RcX1kr1imJhqHnOzRmZej51KLzTvBdeSRepdR9XxvhS3g1If3FOzwpWC+PB4M1eA6KbjgU/KdC60TkscO3KIGPIl99vHrwy6xFebyDBiUaKIuBJin07/7sC9JjhHgcch41pWsqdg13ET9+cIlq60kr5OPtBjxY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(4143699003)(5023799004)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(261021135927099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9Hpyt82pnJbTNpoZ+sIy6JUr/VJmlMBDuy15vo2+hsur8qzBdJ7WHDcHpx2U?=
+ =?us-ascii?Q?SBRwyUV6HG2BtnPXQa5lQFeYwXiHF3+27I375d4D9kKsSxbvDa1gr8ip+jmi?=
+ =?us-ascii?Q?yLv3mqVIs1L8B9N5cX1AUoi6ijj9h8DFpByJVonPMF+eK/bzKkPejo6RbTGA?=
+ =?us-ascii?Q?oLjRYYUu1bryJ8IEd2cQys6on41gRIo9Sq3SXjWOIGQ3YQgx+HT1vYb91xeR?=
+ =?us-ascii?Q?VayhJRsPna4roVFuwwAo97FneT7U0mIC2w30xJOXXxxwkRCFpzOCmD6eHgHm?=
+ =?us-ascii?Q?0MsmrSwAp3KHlxJkKGWWB89Tm17egUgkSk9Pes69fTlTGEWtvxjSNf5UdHuG?=
+ =?us-ascii?Q?cEhkp5zUME2uyOfTzQmXXA5cZPUEYHrLDNNsJY+MjDPE8omkd+cua5gvBH9G?=
+ =?us-ascii?Q?+USAOL7Lsryq3YI8wB8CW7NReWvSJycgILHoMBvRTNWCqr5CQX9c1Fan/CHC?=
+ =?us-ascii?Q?sTRJhMzOuywXFCe1C3xyQ6kdkAMd6Wgty4pe/PMu6l6k/UBho64pLfBgbOLH?=
+ =?us-ascii?Q?yiJ7bxal63CRaTD5QeAPEMUtHOPkspsJpBnHbt7CFQ0qeB9NTjJDAdS7g+tU?=
+ =?us-ascii?Q?zxS1NIVSFQLTp9bYm2zpX1/xYv9APMiUWruVzM/frU7swQLiYlAPMPTaM8L6?=
+ =?us-ascii?Q?ff79S9H5CJRuQ1qTBWOqGzSPxVo0UdJmWvJV5sCQESuUJL1BvH4JC9TqqLIk?=
+ =?us-ascii?Q?D5wstSljQWzx0mxPO7dLOvsPYuvjRPBanHJrSQ731u4sdWZ223vBgTREpr2h?=
+ =?us-ascii?Q?0A/eEdglhDoT9QC+dVONxaeQnDKKodH+4Ok3oRJVY6vWcJINZ1yKOrIY+Bwl?=
+ =?us-ascii?Q?taR5uRm0kYAM2ARUq8oeQMJQeS075/TAKPwTgma3YlznEb08mTy2NfIHAC9J?=
+ =?us-ascii?Q?3frEtCSdwVI8EKx1TwyfD+fuVHGpBsdLCgI37KeWUWl763gQPP3ZV/DXPHw9?=
+ =?us-ascii?Q?ftbQhMF+p5gMSSfgknlVl2GkYUfCkTcEuqjL7KWTD9KMahZzo0usHHlH+Jm/?=
+ =?us-ascii?Q?zaIEcW5f4mYAliXai74v/I+O38F9vKBzRhWH2sUIdmhw4mt3cX2gaCrkizCh?=
+ =?us-ascii?Q?kJ7afj87CYpj9rbIWW/qyv0P7OanD2RY0Ue/gdY+a1DxhEt6bj9Z8XDAd6ow?=
+ =?us-ascii?Q?Yn4nr+WhWEtTrxcNaOrZnNHvmmwkBUdN4MgZHoUaNokmje+p1uONd7VuSvlH?=
+ =?us-ascii?Q?CL4tMJEeg8B4zCm806hdFQHRgXtbXDCpn1CeiLqQdqzZ0mVo2nQQxVjSjpu4?=
+ =?us-ascii?Q?dCEfn/uVw1yA8a+YU0eAlEAhQ4ah7wyaVd/M1VrceQlXUkz3Q+o+niV9h7UV?=
+ =?us-ascii?Q?eaGatLYa5G2PsclYrXRchXUzDcNVmzXHEvGsdZvxg4/ntsb6VfSMpm8k06D7?=
+ =?us-ascii?Q?hVIPB5uLNKyMZibS17uTGpxfOwkVGXjHc7+/dOmbP0Ez8G6/zXSzovEk9M4B?=
+ =?us-ascii?Q?sZ1F405jqK5n0daWHD1yjZjr1SNAE2OPJUMvm9ntBsJ8DhHGJ9wT/rkrb92J?=
+ =?us-ascii?Q?yZCeCXAgaaNwvDnJidXnRF5ZOkmZmBnpPn98GMSSw3U1z+Xx3g4qsyYKuzJ/?=
+ =?us-ascii?Q?k5e+F0SzHyStv6obefDiAdaSIrreBEmisal5jyiEQlAGHEbrGfnhw/cAoRlY?=
+ =?us-ascii?Q?ymgNCtxAu+gJhjnG0uGZbT4rQSb/wyBD6Q+KJse1GvvK2hGQVcsKLcSdoLxc?=
+ =?us-ascii?Q?BkxwfjBhvhAARYjKOCXbcJpgGJkaZt5FOGAM2Tkohq3inZbjV8BYKkybCDZs?=
+ =?us-ascii?Q?sVjew8S1BA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: FnPmUt2bHjd7B7G+9pFAi6EwvnS1tNhbwLE9gw2ytp98jQSWpzMnuEZyDCycwXDbbreaBcqojg+Bz8SO1RMndHUVuqoNEb3T8nSFv4o/sX2igdIi1Uc+tJvE7cCT8UXtCTp5PxWnuRmkIe/Y/FJKgrfeJE/GPzx5Py9is2dBFX4TsIhCOShGVFH3KD9HeXRKFZ06wcImiBNDb539WeE4GRynA5Mnk4VqzK8WraKMmH/3kokqKUSHkO+GYJE5iHS+YEg3cwO5SnUGIU6c9eEhusWLUVP5rrfoYWLdqeu8yseMQDk53Bkq5aFUrukvXe4lVN/cV3hZ6Uu/CFRcvVO+gw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 60385446-d449-4ba7-6e62-08df56b612f3
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:06:51.5197
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2ushykjhy4elC10mk57KXNCYrtzPgPXJa6aP1fQq0aJ35kfu6BsJuyJTVxnY+Cpr5cFG0KR7n2bzZjp9G8RVMg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7976
+X-OriginatorOrg: intel.com
 
-Hi Adrian,
+On Wed, Dec 09, 2026 at 04:08:32PM -0800, Dave Hansen wrote:
+>Hi Chao,
 
-thanks for the review.
+Hi Dave,
 
-On 03/12/2026 ..., Adrian Hunter wrote:
- >> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address 
-equivalence. */
- >
- > What has it got to do with PCI?
+Thanks a lot for the review and for doing the rework.
 
-Nothing, the comment was wrong. For v4 I've rewritten it to say only why
-DMA is not used: I have not verified yet at which addresses the
-controller sees system memory, so the driver uses PIO for now.
-
- >> +    .quirks2 = SDHCI_QUIRK2_NO_1_8_V,
- >
- > But you are already using "no-1-8-v" property
-
-Right, sdhci_get_property() already turns that into
-SDHCI_QUIRK2_NO_1_8_V. As whether the IO lines can do 1.8 V is a board
-property, I've dropped the quirk from the driver and kept no-1-8-v in the
-board devicetree.
-
-Thanks,
-Yuugo
-
-On 2026/12/03 17:16, Adrian Hunter wrote:
-> On 27/11/2026 12:13, Yuugo Yoneda via B4 Relay wrote:
->> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
->>
->> Add a platform SDHCI host driver for the SiRF AT550 using programmed
->> I/O, as CPU-to-controller DMA address translation is not yet validated.
->>
->> Use sdhci_pltfm_init() with default platform ops and
->> sdhci_pltfm_remove(), leaving bus width, clock limits, and
->> card-discovery constraints to the device tree.
->>
->> Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
->> ---
->>   MAINTAINERS                    |  1 +
->>   drivers/mmc/host/Kconfig       | 10 +++++++++
->>   drivers/mmc/host/Makefile      |  2 ++
->>   drivers/mmc/host/sdhci-at550.c | 50 ++++++++++++++++++++++++++++++++++++++++++
->>   4 files changed, 63 insertions(+)
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 1164152dc..9d02a79a2 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -25858,6 +25858,7 @@ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
->>   F:	drivers/clocksource/timer-at550.c
->>   F:	drivers/input/touchscreen/at550-ts.c
->>   F:	drivers/irqchip/irq-at550.c
->> +F:	drivers/mmc/host/sdhci-at550.c
->>   
->>   SIS 190 ETHERNET DRIVER
->>   M:	Francois Romieu <romieu@fr.zoreil.com>
->> diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
->> index 79bfc425e..72e7c279a 100644
->> --- a/drivers/mmc/host/Kconfig
->> +++ b/drivers/mmc/host/Kconfig
->> @@ -1125,3 +1125,13 @@ config MMC_LITEX
->>   	  module will be called litex_mmc.
->>   
->>   	  If unsure, say N.
->> +
->> +config MMC_SDHCI_AT550
->> +	tristate "SiRF AT550 SDHCI host"
->> +	depends on MMC_SDHCI_PLTFM && OF
->> +	help
->> +	  Say Y to enable the AT550 removable SD host using programmed I/O.
->> +	  Firmware must configure the peripheral clock and pin multiplexing.
->> +	  DMA address translation is not supported by this initial driver.
->> +	  Card discovery and bus frequency are configured by the device tree.
->> +	  To build as a module, choose M; it will be called sdhci-at550.
->> diff --git a/drivers/mmc/host/Makefile b/drivers/mmc/host/Makefile
->> index fd043afab..6f7b0dd14 100644
->> --- a/drivers/mmc/host/Makefile
->> +++ b/drivers/mmc/host/Makefile
->> @@ -115,3 +115,5 @@ endif
->>   
->>   obj-$(CONFIG_MMC_SDHCI_XENON)	+= sdhci-xenon-driver.o
->>   sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
->> +
->> +obj-$(CONFIG_MMC_SDHCI_AT550) += sdhci-at550.o
->> diff --git a/drivers/mmc/host/sdhci-at550.c b/drivers/mmc/host/sdhci-at550.c
->> new file mode 100644
->> index 000000000..c1f7399ad
->> --- /dev/null
->> +++ b/drivers/mmc/host/sdhci-at550.c
->> @@ -0,0 +1,50 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address equivalence. */
-> What has it got to do with PCI?
 >
->> +#include <linux/mmc/host.h>
->> +#include <linux/module.h>
->> +#include <linux/platform_device.h>
->> +
->> +#include "sdhci-pltfm.h"
->> +
->> +static const struct sdhci_pltfm_data at550_sdhci_data = {
->> +	.quirks = SDHCI_QUIRK_BROKEN_DMA | SDHCI_QUIRK_BROKEN_ADMA,
->> +	.quirks2 = SDHCI_QUIRK2_NO_1_8_V,
-> But you are already using "no-1-8-v" property
+>I mentioned some of this in our internal chat, but I'll put it here for
+>posterity. This series still needs work. It's trying to do too much in
+>one patch, and it is conflating two very different things:
 >
->> +};
->> +
->> +static int at550_sdhci_probe(struct platform_device *pdev)
->> +{
->> +	struct sdhci_host *host;
->> +	int ret;
->> +
->> +	host = sdhci_pltfm_init(pdev, &at550_sdhci_data, 0);
->> +	if (IS_ERR(host))
->> +		return PTR_ERR(host);
->> +
->> +	ret = mmc_of_parse(host->mmc);
->> +	if (ret)
->> +		return ret;
->> +
->> +	sdhci_get_property(pdev);
->> +
->> +	return sdhci_add_host(host);
->> +}
->> +
->> +static const struct of_device_id at550_sdhci_of_match[] = {
->> +	{ .compatible = "sirf,at550-sdhci" },
->> +	{ }
->> +};
->> +MODULE_DEVICE_TABLE(of, at550_sdhci_of_match);
->> +
->> +static struct platform_driver at550_sdhci_driver = {
->> +	.probe = at550_sdhci_probe,
->> +	.remove = sdhci_pltfm_remove,
->> +	.driver = {
->> +		.name = "sdhci-at550",
->> +		.of_match_table = at550_sdhci_of_match,
->> +		.pm = &sdhci_pltfm_pmops,
->> +	},
->> +};
->> +module_platform_driver(at550_sdhci_driver);
->> +
->> +MODULE_DESCRIPTION("SiRF AT550 SDHCI PIO host");
->> +MODULE_LICENSE("GPL");
->>
+> 1. The TDX P-SEAMLDR module loading ABI
+>and
+> 2. The Linux kernel allocation policy for the P-SEAMLDR API buffers
+
+Agreed, I sensed that too. The 'struct seamldr_params' I defined is
+not really the ABI. It is just Linux's way of representing it. But I
+underestimated how much the distinction mattered. My bad.
+
+>
+>I really want those concepts to be separate.
+>
+>The _main_ thing this does is introduce a structure just for the
+>allocation policy. Who needs ASCII art when you have this:
+>
+>struct seamldr_alloc {
+>        struct seamldr_params    root;
+>        struct seamldr_tail_page tail_pages[SEAMLDR_ALLOC_TAIL_PAGES];
+>} __packed;
+>
+>That makes the data structures plain enough that even my tiny brain can
+>understand their layout.
+>
+>Here's a patch set that fixes those things it was <gasp> 100%
+>hand-coded, without any help from an LLM. How quaint, eh? It compiles on
+>one config. Here's a tag:
+>
+>> https://git.kernel.org/pub/scm/linux/kernel/git/daveh/devel.git/log/?h=bigseamldr
+>
+>This is not a masterpiece. It's still a little rickety and bounces
+>around conceptually quite a bit. But I *MASSIVELY* prefer this to doing
+>everything in a single patch. It's the best I could do in a morning.
+
+That branch looks great. I like it much better than the single patch.
+
+>
+>The single patch tries to solve about 10 different problems at once and
+>dance around all of them. The broken-out series tackles them much more
+>sequentially.
+
+Yes. I now realize I could have split the single patch into at least three.
+My own changelog already listed the steps:
+
+  Redefine 'struct seamldr_params' as a multi-page structure. ...
+  Fill the structure in accordingly and raise the maximum number of
+  module pages.
+
+The broken-out series does each of them in a separate patch. The trick
+I like most is starting with a zero-sized tail page array, building
+everything around it one patch at a time, and only then bumping the
+number of tail pages.
+
+>
+>Any chance you would be interested in adopting something similar to this
+>approach for your next submission?
+
+Sure. I have tested your branch and will post it as v6.
+
+>
+>Arjan also had some ideas that the code that manages the population of
+>the head and tail arrays could be unified. I'm less sold on this part,
+>but here is -- in contrast to the rest of this pile and to prove I'm not
+>a luddite -- a vibe coded stab at that:
+>
+>https://hansen.beer/~dave/intel/unify-populate_module_pa_list.patch
+
+Arjan's idea is a nice one, but I would like to keep this series
+minimal, so I will not include the unification patch in v6.
