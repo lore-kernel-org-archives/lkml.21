@@ -1,135 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869713;
-	b=u5iol6h6UH2Cxj63uqHOcYLUYmtjpLjqCkO23kh0i9G1UlVfnngwG8hH55DjNl9nUrGD
-	 wTt59oz3jHhvPNlpUk/tgrqVvW6GgA0NguB+A7uDmUWVwAVHcBkqrGKBnLpa7UdkrHt1+
-	 g3ntXq1bLHV0D6ort3+VFTQJkCHVngDJnwFnJmIXkY10P4SyUmeLbTnFErWEL2cKuTe2n
-	 iYeF69sxDakscp6Mhrn3DF6LcnPEDwC8BLOqNIyKY2JGDtlmqnmhlix7X+Oupikhi+REr
-	 nbiVOdVurx9RF+bfRSrpX9pViqK0KgO9JKzDCE8AOeyz+QZi9cXL8PnYDLPwBe+K1Sg==
+	t=1796869729;
+	b=mI+0HyvDIP3897BAIjPC36mWh1jNjTd5lNB26QWcZ3q8MmanlGD1oH5eYPgYj+pbKaiW
+	 KxBYLCnHWBkUHEs6Hkap1GWWxSzIyJ5iN7CBUesPUEgId8g4NDF4R537fZdQp0DGTe3l4
+	 KoQ9sbb0VthonW5JB/NxufERSei2vmMzmxwaYXLV06Q+KhJPbmUfgKngXUcTQu6/e2xAP
+	 WaL08D2zgbG8TDDBJrMHNcT3Q0vvXI05tpQr5vWNB0r98PdaTD3sAWtfQPAhrCWylTxb/
+	 jtg4xqlIFkzTezkWPCGpMPbmzAAw598ttczVxWm1kntqG605fjzEDPxu61GPfbPf0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869713;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JSfKs1uTJ+JEBv0xNo7FveVph/qd/qYxTTVHV7b8lBo=;
-	b=Ef6xxmZIUJ0Sl1T07ydQhXcmJJZ4AXoY8nEHN5Pich3yLNOISl/Jlm0qHnYApLJ4PYoL
-	 L2pUcVurDXmlMwurahdXN5MszyyB5eeiQ22gI11fKkdTEHyiL8200AnwsmUzSOenyWp0M
-	 0832vxvNbIRVlHB8uob5uSTddMS2xRcABe37n/euEViNXOeRy4NVqMZzKdwVOSzKvACC7
-	 pBq7RWn7vfKFkFp1uw8AyCLClCeKxRg9EjJ8530jECsH4yfi6qEyhuVPgUANKeOuJvMl2
-	 DBF9bgcX4Z581mtEQo49xGVVI65m9A85ahc6H0Nz/Iv8KDPlDhXQnREylQ4RR86uGVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869729;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W6AdjQSMVmnHsFDaWFrdnmPS9eOQHhxTRKQ9WucyPhw=;
+	b=WK7odgH01VOsv1APmk8RLGiQ3gspgbptBAuSr+UJEnT454Qc9b2ZbNRBOMuCR6b12spy
+	 vgXoWFYOvr//zdFuHE681Xf/XzgNMrhpc9QKFM76ZHrRQDyTE8qwjghiWffViVeQyzL1j
+	 ZfFGBvG6VXTHiQMaUOikVpy8c+JGx7WGqEcQdcPIQMSAY9QFshOmgF+XXpAa3RS/a24Sb
+	 8WnQ161C54WeYq/kS/qd4O+X06wet5tHRlN2uUBJcJwNppQm9dRw+HtLJ45AihLQxwsKj
+	 02XlqVl2Cb90DmQJN/UCXhURr3XzkGLtWYIpwOs90wmBWsvc7bJCwbG/WfAl/m8/k9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QBG7xyRU;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="RGZ5h/wj";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C3C606A6A8
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:28:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C3C606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99295606A31A;
+	Thu, 10 Dec 2026 02:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99295606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QBG7xyRU
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-91e7fc8265aso18428786d6.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:28:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RGZ5h/wj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796869711; x=1797474511; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JSfKs1uTJ+JEBv0xNo7FveVph/qd/qYxTTVHV7b8lBo=;
-        b=QBG7xyRU/gxs5m4xNZUZ6ozItSHDFKKXAd5qUkgcYcBmXUB1vqN0wmoruhLPCwb/oP
-         Afq1F7N+HvDSQnsBzhY1uZU0a/azKYqvbQqZUxNQxET4mpXVmyHK2Yliftefk9QZzPhe
-         LkyhdFggvVqFpFRZb/PWEDlDwwlLknknfR3/QTbU6moBVuJpF4hT3zRHMqdeNZh6BYca
-         Gfz+7DrkhKkmocKMySNKLYjjS9nPtPXhJixLQuC3eHwSm7FBK96zLkq6JCJ+Pl6+3+IV
-         CI+oy2tx7E5aDoR8M8xppm/aa50Snm2IR5UdfaNxWAQHstT3euO1e29F6A81u1JX9/1M
-         9+kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869711; x=1797474511;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JSfKs1uTJ+JEBv0xNo7FveVph/qd/qYxTTVHV7b8lBo=;
-        b=nnQnRFYKLTdTBMrlfIB+DybUp1Ihgm5nHmFzy1mf7x6yfHCmJNxT/5lgGfk4O8XT5m
-         CtasiDgioyf+FiRSAJrbl+nmR3XR3uHcWMop1gsZ6pJqXtxGiEiyx07XgqZUAB3cStr1
-         zFfG6aD9H8dj44AQHlNT7k0uiPYl6CNJO/XGHfspE0DL3L9X/y6APgl84DwZLZ32/f2K
-         ZAMImDk+oyzG0SaoyAXifTtL9750MG4E3VqqsRHJSSpC6/mJg7Y4YF15MxcMA78PvSMd
-         RBl9Ln4XTaU49lIJNmj1f6YRADo3WzIT+Taz3nKgG4rGc1VoS0f659NBGxLaHz4u2Sv1
-         HhEQ==
-X-Gm-Message-State: AB4q+uHKzWioIZxKFnf8ty6kRRocMCr1uu0l6KmbJ2qWHH1Am7T19GeG
-	YcaVBZQK1vYhrz1rDKkWqw19e3UcYzikts8DNQylzgjfzeXyrbM74aUXhk9ZhkB1Dmg=
-X-Gm-Gg: AZFdTZcKLtcBkfzENWtNDsHyvCA0rwZ7z+6RqH+SuBtIcPJoK5LwUX8sPF+Kl7FTNPl
-	T2qM5OwwFcrM4GulfOfq2YWzJGjviguQZ1s/TnAtLKjnmZZ2NqfjtoMD3ETrS+20sOfg11Ma/ow
-	k7c2to8jlkzJis214K7tFg8pFmI2FHyTOvupxFmecQsfiwRG0bDWaIwMQQUbKZT1fTcsWkxW/Q9
-	A7oLhIgW9F9ndH+QchHD1DrHXC1/MKc51kFhjOZsIBTqS+1GD5YyVvpvtrPFqrYSDageFy/5KF/
-	FE6T3tS2mcKZiSipLxgjNtH0Ege/J4s2h8v2MUqqABXxORxLZ2TlDlbz7Jb/7x9vBEsmLxhqgcb
-	If1QlLF/JKoLY0kzlLgOWsUFkBAyBXT0FjYgLd9l/LMDmEp+gvm6YNxga0kT+9TdGk5EEQkb1+1
-	vjZ74hysQOwVQH6YmIR3ygj7W8+kItivJTtWae92aEEUoI7Wx2UVcpekgJkOKwNtv4uJjwJrEV8
-	iPDZyRF/dBxns5JeNaB0QqjwpdrJofa0xQ8d4KI2TrI7nekG6GnO9oFYHtxBDBnoBrDub3CUORi
-	sssIva5GeD0UN33JLV0ELG4zEszMR8igkabK4prufV6W6mP567oLFpEKLYnHddZSJ6Xuzfo8Xg2
-	+lxA79zA0XrXNLvfj2hPzFavN9S0YFe9aWfxn2lJysH3E/RG55g==
-X-Received: by 2002:a05:6214:f25:b0:920:fb64:e76b with SMTP id 6a1803df08f44-923c36aa758mr77574406d6.28.1796869711485;
-        Wed, 09 Dec 2026 18:28:31 -0800 (PST)
-Received: from gourry-fedora-PF4VCD3F.home.arpa (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm31384066d6.12.2026.12.09.18.28.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:28:31 -0800 (PST)
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	david@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	ziy@nvidia.com,
-	baolin.wang@linux.alibaba.com,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	akpm@linux-foundation.org,
-	gourry@gourry.net,
-	joshua.hahnjy@gmail.com,
-	rakie.kim@sk.com,
-	ying.huang@linux.alibaba.com,
-	matthew.brost@intel.com,
-	byungchul@sk.com,
-	apopple@nvidia.com,
-	ljs@kernel.org,
-	surenb@google.com,
-	shakeel.butt@linux.dev,
-	pfalcato@suse.de,
-	jannh@google.com,
-	shy828301@gmail.com,
-	hannes@cmpxchg.org,
-	yu.c.chen@intel.com,
-	yujie.liu@intel.com,
-	raghavendra.kt@amd.com
-Subject: [PATCH v6 8/8] mm: use VMA flag helpers in NUMA balancing
-Date: Wed,  9 Dec 2026 21:28:05 -0500
-Message-ID: <20261210022805.3519876-9-gourry@gourry.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210022805.3519876-1-gourry@gourry.net>
-References: <20261210022805.3519876-1-gourry@gourry.net>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796869728; x=1828405728;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=W6AdjQSMVmnHsFDaWFrdnmPS9eOQHhxTRKQ9WucyPhw=;
+  b=RGZ5h/wjtHKKGlSsT1PGWmEO8OE4V2u/UKEnuKBTKPj5kvvKa7r6pxVw
+   ey7KAju9Y8L5myeoyWS0xpUf0QkISKlrbjxaNJzpDbAc9SV6a4++C9Czr
+   kMJQzKSvfWZSKbedGit+mBgi7MHEmJMStsnuODvl+1wxZ5AQ/6x9qzMkR
+   8Uzwc1Vakp/9zgULE8EIu5vwzqMBhvjUMONTXujmGX7jH26x6uKjgGM6Z
+   j1U+KSDvpeGJdL6CSHs3cwifc5QggtV0cRhe4P/o+umbmcLX9wFsWd8aM
+   SEmoAyR8v9EwxCWYbr2ZSNMjZWApoh3rYlxxbIu9OsZe+WIY5TZPMgIF/
+   A==;
+X-CSE-ConnectionGUID: jfPePOKxQzCBFYtROSP0Kw==
+X-CSE-MsgGUID: yzyFymFER52qu3Gsr4u6DQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5864982"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5864982"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:28:47 -0800
+X-CSE-ConnectionGUID: 2NJN8K2tQcSBMgKzZ8jQtQ==
+X-CSE-MsgGUID: gCT40lilRFaA9Bz/RuYpPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="16072217"
+Received: from linux-pnp-server-27.sh.intel.com ([10.239.147.41])
+  by fmviesa010.fm.intel.com with ESMTP; 09 Dec 2026 18:28:44 -0800
+From: Tianyou Li <tianyou.li@intel.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Bhavik Sachdev <b.sachdev1904@gmail.com>,
+	Tim Chen <tim.c.chen@linux.intel.com>,
+	Wangyang Guo <wangyang.guo@intel.com>,
+	Pan Deng <pan.deng@intel.com>,
+	Jiebin Sun <jiebin.sun@intel.com>,
+	Zhiguo Zhou <zhiguo.zhou@intel.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] fs/namespace: publish a copied mount tree in one mount_lock section
+Date: Thu, 10 Dec 2026 10:28:44 +0800
+Message-ID: <20261210022844.525159-1-tianyou.li@intel.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -141,48 +87,274 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use vma_test() instead of accessing vm_flags directly in the NUMA
-balancing code touched by the preceding fixes. Keep the existing flag
-predicates unchanged.
+copy_tree() takes mount_lock twice for every mount it copies, to add the
+clone to its superblock's list of mounts and to attach it, while its
+caller holds namespace_sem for write. When mount namespaces are created
+and torn down concurrently (container runtimes; bubblewrap sandboxes
+around every tool call of a coding agent), mount_lock is mostly held by
+final puts: the copier queues behind them 2N - 1 times for an N-mount
+tree, and every other mount namespace operation waits for namespace_sem.
 
-No functional change intended.
+Clone the whole tree privately first, then add the clones to their
+superblocks' lists and attach them in one mount_lock section
+(publish_copy()). On an error, what was cloned is published and taken
+apart by umount_tree() in the same section. A copy of a single mount
+(when one mount propagates, say) takes mount_lock as before, and
+clone_mnt() does not change for its other callers.
 
-Suggested-by: Lorenzo Stoakes <ljs@kernel.org>
-Link: https://lore.kernel.org/r/aq1FDhy00epXXtgd@gremlin
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Until published, the copy is reachable only from copy_tree(), which
+holds namespace_sem for write (now asserted): it is in no namespace and
+not hashed, its peer groups are protected by namespace_sem, and expiry
+lists already hold mounts that are not mounted yet. A clone not yet on
+its superblock's list cannot hide a writer from
+sb_prepare_remount_readonly(), as it has no users yet, nor let its
+superblock go away, as it holds an active reference (s_active).
+
+Two-socket Xeon 6767P (256 CPUs, cores and uncore at fixed frequencies),
+34 mounts, three cold boots per kernel, interleaved; means over boots:
+
+  N loops of "unshare -m true"    1      8     32    128    256
+  before (namespaces per second) 706  2,003  1,897  1,807  1,797
+  after                          703  2,056  2,198  2,177  2,247
+                                       +3%   +16%   +21%   +25%
+
+stress-ng 0.22.02 as the kernel test robot runs it: unshare +15%,
+clone +22%, statmount unchanged; umount -2%, confirmed as code
+placement.
+
+Signed-off-by: Tianyou Li <tianyou.li@intel.com>
 ---
- kernel/sched/fair.c | 2 +-
- mm/migrate.c        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fs/namespace.c | 137 ++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 113 insertions(+), 24 deletions(-)
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 3e1faacca6c8..22ea7f0c6636 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -4386,7 +4386,7 @@ static void task_numa_work(struct callback_head *work)
- 		 */
- 		placement_scan = balancing;
- 		if (placement_scan && vma->vm_file) {
--			if ((vma->vm_flags & (VM_READ | VM_WRITE)) == VM_READ)
-+			if (vma_test(vma, VMA_READ_BIT) && !vma_test(vma, VMA_WRITE_BIT))
- 				placement_scan = false;
+diff --git a/fs/namespace.c b/fs/namespace.c
+index c0f3dca5c5c9..fb5ab0e6bb08 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -705,6 +705,8 @@ static inline void mnt_del_instance(struct mount *m)
+ 	struct mount **p = m->mnt_pprev_for_sb;
+ 	struct mount *next = m->mnt_next_for_sb;
+ 
++	/* copy_tree() must have published it */
++	VFS_WARN_ON_ONCE(!p);
+ 	if (next)
+ 		next->mnt_pprev_for_sb = p;
+ 	*p = next;
+@@ -714,6 +716,8 @@ static inline void mnt_add_instance(struct mount *m, struct super_block *s)
+ {
+ 	struct mount *first = s->s_mounts;
+ 
++	/* a mount is added once */
++	VFS_WARN_ON_ONCE(m->mnt_pprev_for_sb);
+ 	if (first)
+ 		first->mnt_pprev_for_sb = &m->mnt_next_for_sb;
+ 	m->mnt_next_for_sb = first;
+@@ -1252,7 +1256,11 @@ static void commit_tree(struct mount *mnt)
+ 	touch_mnt_namespace(n);
+ }
+ 
+-static void setup_mnt(struct mount *m, struct dentry *root)
++/*
++ * Set up a new mount for @root, but do not add it to its superblock's
++ * list of mounts yet: the caller does that under mount_lock.
++ */
++static void __setup_mnt(struct mount *m, struct dentry *root)
+ {
+ 	struct super_block *s = root->d_sb;
+ 
+@@ -1261,9 +1269,14 @@ static void setup_mnt(struct mount *m, struct dentry *root)
+ 	m->mnt.mnt_root = dget(root);
+ 	m->mnt_mountpoint = m->mnt.mnt_root;
+ 	m->mnt_parent = m;
++}
++
++static void setup_mnt(struct mount *m, struct dentry *root)
++{
++	__setup_mnt(m, root);
+ 
+ 	guard(mount_locked_reader)();
+-	mnt_add_instance(m, s);
++	mnt_add_instance(m, root->d_sb);
+ }
+ 
+ /**
+@@ -1344,8 +1357,13 @@ struct vfsmount *vfs_kern_mount(struct file_system_type *type,
+ }
+ EXPORT_SYMBOL_GPL(vfs_kern_mount);
+ 
+-static struct mount *clone_mnt(struct mount *old, struct dentry *root,
+-					int flag)
++/*
++ * Clone @old at @root, without adding the clone to its superblock's list
++ * of mounts: clone_mnt() does that for a single clone, copy_tree() for all
++ * of its clones at once.
++ */
++static struct mount *__clone_mnt(struct mount *old, struct dentry *root,
++				 int flag)
+ {
+ 	struct mount *mnt;
+ 	int err;
+@@ -1374,7 +1392,7 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
+ 
+ 	mnt->mnt.mnt_idmap = mnt_idmap_get(mnt_idmap(&old->mnt));
+ 
+-	setup_mnt(mnt, root);
++	__setup_mnt(mnt, root);
+ 
+ 	if (flag & CL_PRIVATE)	// we are done with it
+ 		return mnt;
+@@ -1397,6 +1415,18 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
+ 	return ERR_PTR(err);
+ }
+ 
++static struct mount *clone_mnt(struct mount *old, struct dentry *root,
++			       int flag)
++{
++	struct mount *mnt = __clone_mnt(old, root, flag);
++
++	if (!IS_ERR(mnt)) {
++		guard(mount_locked_reader)();
++		mnt_add_instance(mnt, mnt->mnt.mnt_sb);
++	}
++	return mnt;
++}
++
+ static void cleanup_mnt(struct mount *mnt)
+ {
+ 	/*
+@@ -2330,11 +2360,58 @@ static bool mnt_ns_loop(struct dentry *dentry)
+ 	return current->nsproxy->mnt_ns->ns.ns_id >= mnt_ns->ns.ns_id;
+ }
+ 
++/*
++ * Stick the clone @dst on the same expiry list as @src if that is on one.
++ * Only automounts are, so mount_lock is rarely taken here.
++ */
++static void copy_expiry(struct mount *dst, struct mount *src)
++{
++	/*
++	 * Only @src's own removal empties this, and that needs namespace_sem;
++	 * its neighbours come and go under mount_lock alone.
++	 */
++	if (data_race(list_empty(&src->mnt_expire)))
++		return;
++	guard(mount_writer)();
++	list_add(&dst->mnt_expire, &src->mnt_expire);
++}
++
++/*
++ * Add the clones of copy_tree() to their superblocks' lists of mounts and
++ * attach those on @pending: they are linked through mnt_child in the order
++ * they were cloned (each after its parent), with mnt_parent and mnt_mp
++ * already set.
++ *
++ * mount_lock must be held for write.
++ */
++static void publish_copy(struct mount *root, struct list_head *pending)
++{
++	struct mount *m, *n;
++
++	mnt_add_instance(root, root->mnt.mnt_sb);
++	list_for_each_entry_safe(m, n, pending, mnt_child) {
++		list_del_init(&m->mnt_child);
++		mnt_add_instance(m, m->mnt.mnt_sb);
++		attach_mnt(m, m->mnt_parent, m->mnt_mp);
++	}
++}
++
++/*
++ * The whole tree is cloned first and then published in one mount_lock
++ * section, instead of taking mount_lock twice per mount. Until then the
++ * clones are in no namespace, not hashed and not on their superblocks'
++ * lists; others can reach them only through peer groups and expiry lists,
++ * and both need namespace_sem, held here for write, to do anything with
++ * them.
++ */
+ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 					int flag)
+ {
+ 	struct mount *res, *src_parent, *src_root_child, *src_mnt,
+ 		*dst_parent, *dst_mnt;
++	LIST_HEAD(pending);
++
++	lockdep_assert_held_write(&namespace_sem);
+ 
+ 	if (!(flag & CL_COPY_UNBINDABLE) && IS_MNT_UNBINDABLE(src_root))
+ 		return ERR_PTR(-EINVAL);
+@@ -2342,7 +2419,7 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 	if (!(flag & CL_COPY_MNT_NS_FILE) && is_mnt_ns_file(dentry))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	res = dst_mnt = clone_mnt(src_root, dentry, flag);
++	res = dst_mnt = __clone_mnt(src_root, dentry, flag);
+ 	if (IS_ERR(dst_mnt))
+ 		return dst_mnt;
+ 
+@@ -2382,32 +2459,44 @@ struct mount *copy_tree(struct mount *src_root, struct dentry *dentry,
+ 
+ 			src_parent = src_mnt;
+ 			dst_parent = dst_mnt;
+-			dst_mnt = clone_mnt(src_mnt, src_mnt->mnt.mnt_root, flag);
++			dst_mnt = __clone_mnt(src_mnt, src_mnt->mnt.mnt_root, flag);
+ 			if (IS_ERR(dst_mnt))
+ 				goto out;
+-			lock_mount_hash();
+-			if (src_mnt->mnt.mnt_flags & MNT_LOCKED)
++			/* MNT_LOCKED changes only under namespace_sem */
++			if (READ_ONCE(src_mnt->mnt.mnt_flags) & MNT_LOCKED)
+ 				dst_mnt->mnt.mnt_flags |= MNT_LOCKED;
+-			if (unlikely(flag & CL_EXPIRE)) {
+-				/* stick the duplicate mount on the same expiry
+-				 * list as the original if that was on one */
+-				if (!list_empty(&src_mnt->mnt_expire))
+-					list_add(&dst_mnt->mnt_expire,
+-						 &src_mnt->mnt_expire);
+-			}
+-			attach_mnt(dst_mnt, dst_parent, src_parent->mnt_mp);
+-			unlock_mount_hash();
++			/*
++			 * Where publish_copy() attaches it; mnt_parent also
++			 * lets this walk climb back up the copy.
++			 */
++			dst_mnt->mnt_parent = dst_parent;
++			dst_mnt->mnt_mp = src_mnt->mnt_mp;
++			list_add_tail(&dst_mnt->mnt_child, &pending);
++			if (unlikely(flag & CL_EXPIRE))
++				copy_expiry(dst_mnt, src_mnt);
  		}
+ 	}
+-	return res;
++
++	/*
++	 * Nothing below the root was copied (when one mount propagates,
++	 * say): there is nothing to attach, so take mount_lock as
++	 * clone_mnt() does.
++	 */
++	if (list_empty(&pending)) {
++		read_seqlock_excl(&mount_lock);
++		mnt_add_instance(res, res->mnt.mnt_sb);
++		read_sequnlock_excl(&mount_lock);
++		return res;
++	}
  
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 1b54bfccb584..0996ab4c5e96 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2792,7 +2792,7 @@ int migrate_misplaced_folio_prepare(struct folio *folio,
- 		 * See folio_maybe_mapped_shared() on possible imprecision
- 		 * when we cannot easily detect if a folio is shared.
- 		 */
--		if ((vma->vm_flags & VM_EXEC) && folio_maybe_mapped_shared(folio) &&
-+		if (vma_test(vma, VMA_EXEC_BIT) && folio_maybe_mapped_shared(folio) &&
- 		    (!folio_numab_promotable(folio) || !node_is_toptier(node)))
- 			return -EACCES;
+ out:
+-	if (res) {
+-		lock_mount_hash();
++	lock_mount_hash();
++	/* umount_tree() takes apart only a published tree */
++	publish_copy(res, &pending);
++	if (IS_ERR(dst_mnt))
+ 		umount_tree(res, UMOUNT_SYNC);
+-		unlock_mount_hash();
+-	}
+-	return dst_mnt;
++	unlock_mount_hash();
++	return IS_ERR(dst_mnt) ? dst_mnt : res;
+ }
  
+ static inline bool extend_array(struct path **res, struct path **to_free,
+
+base-commit: 63fab288c315eefa7e58aa0bf0d8ee84cdf10b9b
 -- 
-2.56.1
+2.47.1
 
