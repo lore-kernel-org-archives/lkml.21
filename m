@@ -1,92 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913080;
-	b=MlSCMR6mP6Z0N0I1ft6fREo1BoctpJ8/n0FnOPr0KU1PuKkLcv7uJ3Feulb5Zk47qcH+
-	 CgwrwBSr9vkh0f2BBMEt6Ro29ZdTIRK/DO1b+l+Nb0fs29kn47pKNHztt9FWVZLnG8A8X
-	 JOow49k/7vNsmQP4CLzcLLhGCIUbcv5m+xEcZ5MOJEGBSZxNLTkeKDXiPnmkcEY+z9nW+
-	 wjZGBsEbtPRhJ8H4jZ9rhKDw77vstfoU4Iu1iPrwdhpvDNdnoziXDwhiWcPKPU5fM6/cN
-	 4LmJy3D+CybV1t22WD8Y5ymAnEcl306ggY7u594N7k014L8d5Ds/DbAd9wuCuUGH6XA==
+	t=1796913134;
+	b=sBvQQhRdyg2c7pMwdBgvdwU3aJrYnyaIfPZw0zosc5C8u6fL+QJh+SMbHGODeQM86QVr
+	 Iwsudgouy+jQXCaZULz7E24PTEmnvXKCIlRo++myXHtVWKMuubQwGkoEVnJPP4VBEKCHh
+	 ouoDzajXDE/fIE/TvbwirmVws9KBWNsGst9e80QpTo6q4XVKmcltfkP7BbQmPKlckYiOi
+	 1EA7c4rxYmJuGSfKc11jTdD+ZrNFJxIieWdwvJhNpdmS+XmlcCcknT99T+wgsl9HBpIln
+	 vuw31wfG+ZkEhtSCAdvVKtk+USLtucrwI0ZWAqYOVFfLjtyvW1w8PTRi0aj5ayCfv+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913080;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AFF4Vub4foKA2Ok6mbbs6ireIvwuU8kw2DSXPyGrMeI=;
-	b=a3bIai2x5hRUOFqEEi9MwDGCunRBsIp1kMFvSH60LKpvsitscv4qTj854yt4Oa+BD+I1
-	 f+u6mAA7retmx7HtQ7nEMo391r7WR5kP3s6MvlMFq63ejaUBAiDPKCVisU5zkwqaPHcHN
-	 GU5OEZzW3l9dkDlyxccSAYE8WwOdY5F1MCbgdfN9mjM1aFIqTK3Vh9UzqjRpi0urd/gF1
-	 4a2SpuuBKWC2jVRRiV5iMiaqkMRIh73UAaHmnvTzjs1LsgGHfJ7Q3sR+YDj7UqF9B4qIm
-	 nc6Bx7Mpvt1hckN9qjIWTtgP5FBcZHgsQcwPBCbtECl2Vu7sqw/fl7Yk+deWnGnB0zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913134;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=SytEZga/nCcA9SQnqHAdKEMCKmXOJ6DneAFLg/wZneQ=;
+	b=y1llZHsS0tBAg4tvDWv3crFNcE9u6a7oX8qB5tzDiHCs7eGI9TjpA6ulb/MAon/WfB5X
+	 +A2ikIb7WVXP2IA4toiSR14VN6r5Uv7vxmtrqvyZ6GlAo9jKxtDrgynlZwZB4Jb/V/9vv
+	 ikADynGh5H+JTKoKXYHm68ACpaix3xA9byLbSu35nvaVtkwHZHpjpIq7NdsVuAOu/5EGQ
+	 l5x4j7EsV5V5GdLFesDjRc8vaBq3EV0yaYzLAryWTBJrwTIyMBBkDYLGwrOqvK7fTDsnc
+	 QrItDf9RwxM9Vlu3lT2J+HOsilzhGkPM5PkUvMaJu9mCBnlPQ0yPG7ZvDXX/pZpGGjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=2Wt0rxxL;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OIVFJaJC;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="AKoHJI//";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R2H75flq;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0475606A327;
-	Thu, 10 Dec 2026 14:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0475606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E62606A32D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:32:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E62606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=2Wt0rxxL;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OIVFJaJC
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796913077;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AFF4Vub4foKA2Ok6mbbs6ireIvwuU8kw2DSXPyGrMeI=;
-	b=2Wt0rxxLV+I0k8hYPi4tcBmqOcmwRrffRxNgJi4+j2hwoLYGLexStyn9fFwiablVLeVnIz
-	mxAluvrP6eXqN+5SWv7z1jy0VtsGj5tMFnU2bsc8RNICwg/Hd1FoI9RtbABciCZKulcL/d
-	n3fWarsvUJR9mHFuhMKSV8xDfLpTtZhl+0X5XO1PUSbHqzPoHIT4Bv7gqyXWb/dAHC044W
-	PNXY/ERCjwIC0JmvioViA7Tbayr8JP2aRkJaclCkJgXOaDEF0Zh8j1xHutZTq8y7VHJDe5
-	2aAYo754gPWZFB+EXox7hK4kxI1Mm2xQdWgUWNzHaX6PYXzZ2HhWoB2cjIjycQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796913077;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AFF4Vub4foKA2Ok6mbbs6ireIvwuU8kw2DSXPyGrMeI=;
-	b=OIVFJaJCXO5lM9s3W92B3VF8tPpvUqHQm4ZcKwFTk4gw4nAlEt2pPbHpNnY8nW+pkVBKpo
-	sT3iXdGtcMt851BA==
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>,
-	Balbir Singh <balbirs@nvidia.com>
-Subject: [PATCH v2 4/4] mm: Generalize page fault trace points
-Date: Thu, 10 Dec 2026 15:31:02 +0100
-Message-ID: <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
-In-Reply-To: <cover.1796911662.git.namcao@linutronix.de>
-References: <cover.1796911662.git.namcao@linutronix.de>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AKoHJI//;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R2H75flq
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABiA6p4012926
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:32:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SytEZga/nCcA9SQnqHAdKEMCKmXOJ6DneAFLg/wZneQ=; b=AKoHJI//ix7l6juW
+	11GCWF2Wl5hB15b9Xp2NvQtWXO0Lq1YXlv7rNMGYqP2pZq7PxmouMP35uL/yhZV1
+	Wx2VZq1i+PapzVfiv6z7rO2WEFKCBear8dyIXamZfxGQvZBCZzSspNcFP/qOu3mk
+	yAme3VtjDqbv+N58Aj69an4+DSHAaDCvmdXA5RGIlnM6+gS1+PaNzL1M93ohxp3m
+	I6lH4aJLvVcjh/e+XHddKC4q6ohFn7IkHlvYeofkHPFeexcVAWRDJhptdaFc4CpF
+	LsuvFwbine5tnYfJ9hCvn4rXf/+bKnEy1nfcuSAWHDw7Inr5RG6hHq9UKisi6ReT
+	yFdsdA==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfpje9ukg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:32:13 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b4bb8bf464so26807367b3.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:32:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796913132; x=1797517932; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SytEZga/nCcA9SQnqHAdKEMCKmXOJ6DneAFLg/wZneQ=;
+        b=R2H75flqJ0HfypwMVuphaIpTa49WIhZIlFBTI/tBQL+pZ2epxvDssJbhO7vIEUtein
+         ivrdR/1DkX8wN8WsAc6+QGpwSzZk1d74ukZ2tIo07i3r+hRPOG06cM37vmBBuHFaY+ND
+         vHZOwEHU4dxVj6xjNiCEoZoqwP5xY/ZlSzMCWQPf6IZ9qG+rhBDlg/GyFK1o6O9MFo9T
+         tib2BKOFvJWH/VzgTjHLiMApm8Ik9XAfUwI7XanKB1akkEVcMthtd6JWLS2V84BvAQXj
+         7fBZgBW0P7KKkCbmM202Tf0wOawHb+h4S5TrkHJbRbIBtlCoZ254xgdLR8J/VtsLXlrO
+         tQow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796913132; x=1797517932;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SytEZga/nCcA9SQnqHAdKEMCKmXOJ6DneAFLg/wZneQ=;
+        b=MYyMp4ziSJqg2vkOeLvOnTdGjuJe9cwx0jNHtpXaYq1uZP5376Ohaz+9GBYVeG6NI6
+         Tm6/+LSIpHof+b3ePL6nyrEdJhrXmrwF/HfdLWbGmh0G5IJLI9A+ZNxcWql4l45kFzE1
+         TMiYROAq/AiA5iHjrdZ1OKz5ZDnHDKcenJGHoKhj84xL9WyfY18h+EclS2SHWr6bVjWb
+         XZsYKiTFOl+os0MuL+4KVkXqNCMjyHzsu7xix9mNvhfMtYSOIszULyKDfKgsoJmWyxdR
+         pL6xKlSbloBy/K830ipgH3DNflaFHlX/PKSubXga+WE5Dxn1XTdv8it5V0x9WxbxP0vq
+         wZ/A==
+X-Forwarded-Encrypted: i=1; AL+hErHqsHuvbO3hr/7QMjGF4WhbXKesMhHvGSEtE9hAWKudaFs6Bq9pxq4WTo1GXZqFBX2beAFIv/uVHLQqRIc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QiY9WpqfZ6u452GOpa/1mFLi/g1iFeFeyi1Ym0MS4LgqZg9Gk
+	Oyd/LeqxO0vP5JZUHRCovEYMoSPnxKkDZGO/Btn5uVgZZ7tZRrDaIq+kzjsSb1DsTvIuPnj/QlF
+	MfIeIp5jsX2e9Ecp0D78fk+uVXQxsAb9vl2o3VcW4+EkhoDlW9ojLI7pWJ0KXgMMCtY8=
+X-Gm-Gg: AZFdTZequqQuwfR9GFGYxmdVO/IU6C5ABMfLwhwMesaaQZEWuGRwUwgRXNy3lbS7g8C
+	FEobkrfiub0PxcYefZGqvC5S3FBGk+4yAq9bU/GKDvMUv8olNPUt/aaQABJY1Mid0I46yKgEagv
+	Op/bNhWjX/+PHjEvX5Q74a907yZfezF8JivgRTYB0cM/1nUx1K9ssCYIX9lykDYxjzdBRP1gbkM
+	dJXOiMtPu1vzRcYRpKzPXwPKTKFXchXadaG+tk+XVtcYL82uWa8L0S8HdJcmNJUVxxYoW8Q2++I
+	WbAN0B4gsNJ4xLZgs9100yvAoZNEPM3PB55vj3VAlx0x1u0K5D6kwJN3uGkm0g1ulRknHT8gH8s
+	dyR55RvFVkHZCOjukkD7rszUiSEem4fsYEAcwxjaOqzQ3YpmdCEpRdojhN/5pUjvn77w+l4jACj
+	fafArM1g+3el6SUDqv8SmEUxgBsXQLQN5iHjM7U1ge5WnD
+X-Received: by 2002:a05:690c:a58e:b0:8b3:7621:f691 with SMTP id 00721157ae682-8b735b13be6mr19974827b3.58.1796913132093;
+        Thu, 10 Dec 2026 06:32:12 -0800 (PST)
+X-Received: by 2002:a05:690c:a58e:b0:8b3:7621:f691 with SMTP id 00721157ae682-8b735b13be6mr19974527b3.58.1796913131410;
+        Thu, 10 Dec 2026 06:32:11 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366bad39sm25261637b3.27.2026.12.10.06.32.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:32:10 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Suresh Vankadara <svankada@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject:
+ Re: [PATCH v6 1/3] dt-bindings: media: Add CAMSS device for Hawi and Maili
+In-Reply-To: <20261203-hawi-camss-v6-1-6a30cc09a064@oss.qualcomm.com>
+References: <20261203-hawi-camss-v6-0-6a30cc09a064@oss.qualcomm.com>
+ <20261203-hawi-camss-v6-1-6a30cc09a064@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 14:32:09 -0000
+Message-ID: <179691312918.54960.12189951133144770045@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,130 +137,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=EdJd0/mC c=1 sm=1 tr=0 ts=6b1ab7ed cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=c-OOIIv4HYnJOzxZ69UA:9 a=QEXdDO2ut3YA:10 a=kLokIza1BN8a-hAJ3hfR:22
+X-Proofpoint-ORIG-GUID: hk2ODDxiOUaf3GZS9sVVDXT3MXQVmO8Z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfX5oBXJEa+OYwv
+ jk888JQyYyvY5buTeF76Niap9hQDkGKWhAjXeHJTQLvIbRCb/u5GRuUdQDEsKnV8f8AVdCvXcTr
+ n6cD2/TgdsAMp/aQ/eMkNcMONUjiye0QlNmsZdCsXn+SfXtvUtiCQG+Sowvt5uRUb7sHY5Aewk8
+ jX4tZ6H3ADthimW9GW7qZaMgXTWk9kvC/q9vccve2RpYEJoQK1NrdyRUpAbHTR/d6yGl//gw8kF
+ NzeYNH7zKmxLunbBnMnyEVyFIAIaD0WZVSK4u2+xrXa6BuY7pETe1VEgfDALntWXiIba9uZfc2o
+ TdpSLcalFOlm+TQh+NE0TI3ibojRMm7DlQkSiOVxAKh7lBtCsxhe9dfcNP1malUk7h4CY/Bx1k1
+ r839rgs6k+cfr1/oA9ki4fyLx5TrrnFkd8KEwPZPEc5BTGmDFbnj657gC6vTmqHjYxeIJCv2a1C
+ F8jVuN0CTCNG/0++aNQ==
+X-Proofpoint-GUID: hk2ODDxiOUaf3GZS9sVVDXT3MXQVmO8Z
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NyBTYWx0ZWRfXx9e8bgdXy2it
+ B0I8SNy4GybcGAj0MKM0ifLIWpx/dNdRIxugESQ7pcvGFzmmKutUp+rlQqhf06MY9ze6l5loALs
+ 01uwK7ZLdN2WcK6gv837UGA2OuQPmKc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 adultscore=0
+ priorityscore=1501 suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100057
 
-The page fault trace points are only implemented for x86 and riscv.
-However, there is some interest in adding this for arm64 as well.
+On Thu, Dec 03, 2026 at 01:47:40PM +0530, Nihal Kumar Gupta wrote:
+[...]
+> +            interrupts = <GIC_SPI 601 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 603 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 431 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 605 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 376 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 433 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 436 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 457 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 606 IRQ_TYPE_EDGE_RISING>,
+> +                         <GIC_SPI 377 IRQ_TYPE_EDGE_RISING>;
 
-Instead of repeating the same code for each architectures, move these trace
-points into mm_account_fault() and make them available for all
-architectures.
-
-This slightly changes the tracepoints' semantic. For instance, before, the
-tracepoints are also triggered on erroneous faults; now they are only
-triggered for successfully-resolved faults. But it is unlikely that anyone
-cares about that.
-
-This also changes the tracepoints' "error_code" argument from the
-architecture-specific error codes into the generic fault flags, which
-should still capture all the interesting information.
-
-Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.=
-com/
-Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.co=
-m/
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Nam Cao <namcao@linutronix.de>
----
-v2: add extra info in commit description
----
- arch/riscv/mm/fault.c |  8 --------
- arch/x86/mm/fault.c   | 15 ---------------
- mm/memory.c           |  9 +++++++++
- 3 files changed, 9 insertions(+), 23 deletions(-)
-
-diff --git a/arch/riscv/mm/fault.c b/arch/riscv/mm/fault.c
-index 83fc2e93ca48..aac99d23e86e 100644
---- a/arch/riscv/mm/fault.c
-+++ b/arch/riscv/mm/fault.c
-@@ -19,9 +19,6 @@
- #include <asm/ptrace.h>
- #include <asm/tlbflush.h>
-=20
--#define CREATE_TRACE_POINTS
--#include <trace/events/exceptions.h>
--
- #include "../kernel/head.h"
-=20
- static void show_pte(unsigned long addr)
-@@ -293,11 +290,6 @@ void handle_page_fault(struct pt_regs *regs)
- 	if (kprobe_page_fault(regs, cause))
- 		return;
-=20
--	if (user_mode(regs))
--		trace_page_fault_user(addr, regs, cause);
--	else
--		trace_page_fault_kernel(addr, regs, cause);
--
- 	/*
- 	 * Fault-in kernel-space virtual memory on-demand.
- 	 * The 'reference' page table is init_mm.pgd.
-diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
-index 6e769477bf4d..a6cda486ee15 100644
---- a/arch/x86/mm/fault.c
-+++ b/arch/x86/mm/fault.c
-@@ -36,9 +36,6 @@
- #include <asm/fred.h>
- #include <asm/sev.h>			/* snp_dump_hva_rmpentry()	*/
-=20
--#define CREATE_TRACE_POINTS
--#include <trace/events/exceptions.h>
--
- /*
-  * Returns 0 if mmiotrace is disabled, or if the fault is not
-  * handled by mmiotrace:
-@@ -1454,22 +1451,10 @@ void do_user_addr_fault(struct pt_regs *regs,
- }
- NOKPROBE_SYMBOL(do_user_addr_fault);
-=20
--static __always_inline void
--trace_page_fault_entries(struct pt_regs *regs, unsigned long error_code,
--			 unsigned long address)
--{
--	if (user_mode(regs))
--		trace_page_fault_user(address, regs, error_code);
--	else
--		trace_page_fault_kernel(address, regs, error_code);
--}
--
- static __always_inline void
- handle_page_fault(struct pt_regs *regs, unsigned long error_code,
- 			      unsigned long address)
- {
--	trace_page_fault_entries(regs, error_code, address);
--
- 	if (unlikely(kmmio_fault(regs, address)))
- 		return;
-=20
-diff --git a/mm/memory.c b/mm/memory.c
-index 381cf1978d11..4a6a82ac38de 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -81,6 +81,10 @@
-=20
- #include <trace/events/kmem.h>
-=20
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/exceptions.h>
-+#undef CREATE_TRACE_POINTS
-+
- #include <asm/io.h>
- #include <asm/mmu_context.h>
- #include <asm/tlb.h>
-@@ -6904,6 +6908,11 @@ static inline void mm_account_fault(struct mm_struct=
- *mm, struct pt_regs *regs,
- 	if (!regs)
- 		return;
-=20
-+	if (user_mode(regs))
-+		trace_page_fault_user(address, regs, flags);
-+	else
-+		trace_page_fault_kernel(address, regs, flags);
-+
- 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-=20
- 	if (major)
---=20
-2.47.3
-
+These are the Kaanapali example's interrupts. On Hawi and Maili these
+lines are ESPIs: GIC_ESPI 665, 667, 495, 669, 440, 497, 500, 521, 670
+and 441, in the same order, which is what I used on the Maili MTP.
