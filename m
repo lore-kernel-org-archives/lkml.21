@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935280;
-	b=Hly5/EDavnNAi6YV1/8qwbdpx691GnuYzd5/gf0rUKiv4BIO5vY2eoZDcnBn5RLH9jbc
-	 kl6zVC0S8UYXBCFg7ZdcrnMq3Csh4qEp/PPk+tF8Bo9fpJ/Arbqz/g8Z+oThlm0+C5DKV
-	 S6mI64J09v5NydVb87Rx78DFVZRvTpuiIbTcm0wYnTn1XoZDSuVGaYPz+Jubr66Ta0LKF
-	 Elt2gtmFAtPNm7PW5tdhSm/CfVoOf0Dt86IMdd9pG15/yl0xasAXazPEQHagWXboBgFAs
-	 okWfDCHbrtftQ/PTL6/yTHNzgjL3CJGc0dukAkeLcFafKPcw02TkqiVuvi4D0TgPV9w==
+	t=1796935284;
+	b=IRrQtT4TEgOkozP+MyttM52i7iX7+fVqSLaHQFidwly8l0Lhr6e0z71hk5kKX7R4LtmL
+	 untFSrxapa3We2Zaj+eBrA0H7j0k2y+8se5O8mDHqqKwx2OXbfoWPMRezsa4CdXIkZnVs
+	 K44+nWdOmlDFh2EdGy8+qairjmioCDzghRZ6lC8xb7lQFlCUf30PK/JMpD2eZ1ApuI2fT
+	 YxgkpXZNQeXwBy5+maO2oK5sTSAMZHSw8dR05P1dUV0AhtgpFwmkcNg9zG/VaopnkOERD
+	 xr4FKYkV5LPUdEmawdj0GWpPzVuYIZ9iVEbFWFD4wXNIvMD4Pl19zWd1lq3PiYMM6PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935280;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
-	b=y1Of3nfB11eVNuRry5b5s9zUqbkJxGHkRztltYg0D8og848gsIm5AgNUpaqD2SjqBYqt
-	 dSoNAC5LCakCwALJs19lNf38i+oHWYeudC4boXhMUTVP18drmScBjDNVjE8W7l6pSQDAy
-	 8Nf9fMq1phw+mT4aS1YJUIAfxBN6Da2urMMH2Flh6yImpnb4dMQ43mWFuhEN4fRjboyR5
-	 ApckqWt54i0ecJnChNK3zCy+7idglIHB1WUUKiB3diBNCFbcWdCBeRkqSTqWwXfYIHN5X
-	 Flym5yuIftqs8qs5FAZPsjyttUIkYyz5NSLhuq4F6RIL5sFCOjyuUk5WijsPzOxNVxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935284;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PAahl8c0H7MWJ70fc1H7CD9H/g0EMDnd/3mGmOPedcI=;
+	b=FLB2C7rsb7fNOlrfLXWciNPtQB6SvYV79tQC6/Ummt0YIwSaANSoSrUXHydUxTAgOojL
+	 mp2dw9HA+roWJTc7KTTb3q3K2MVid3GVQVcPfE7XdLCKuVaJeJNxQibTuJmW+42bFXfcH
+	 MObbiDFyBh60q6eJ5AkLhaqJ6ae98+dgheNcFklmGhWRnM7onfU4tfHUNraihQaNMqLrr
+	 EQFYr10ffpA+mFCWLbYn1zOSI9/jfThgzUBLK73sWlZW0bouBnJW7JVt3YCv3WZaTXpfs
+	 6wBQOVPuSIiAVneYtmH9lPlbmu0mQdXPa4CGbeTBHSjLm535MbAjIhz/KKjdN/C80Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXyFb04l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BE606A31A;
-	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3397606A331
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB0F1F0092B;
-	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXyFb04l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2AE1F00A17
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935280;
-	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1KNumPyGJIHGGTE0XxhjuWubhDuR8dCI4I8QIXISl3ujCbLscTLFVNZYBkbwIEBn
-	 z+53uOJ0naQXXFKyO3NxmPtg87yJ7MDE8TLdanVhVOLSl8O9JJ8LZp9hmqpccXHUbc
-	 N3cHNsDExtC35Zm5+gkF5XvCsJaioXdTeZTNeKmIueRHXv+VZxUvXKceD5VBp06wRM
-	 oARP3GpAePMdT1avgbVEoJIeeVomVPMlDcHlROibsGdIDWuWyKYbJvW8+VwQQqrQiR
-	 uS8VC8KaiSWG4Y0lnAw0yLNysGsNL31h4/lGaJVT8ecMm/w/A8hbgpdCye7iUAwGRf
-	 iB0SxlMn5cr/A==
-Date: Thu, 10 Dec 2026 14:41:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Wandun Chen <chenwandun1@gmail.com>
-Cc: linux-kernel@vger.kernel.org, chenhuacai@kernel.org, pjw@kernel.org,
-	saravanak@kernel.org, will@kernel.org, devicetree@vger.kernel.org,
-	dave.hansen@linux.intel.com, bp@alien8.de, pratyush@kernel.org,
-	ruirui.yang@linux.dev, alex@ghiti.fr, kexec@lists.infradead.org,
-	baoquan.he@linux.dev, x86@kernel.org, aou@eecs.berkeley.edu,
-	akpm@linux-foundation.org, linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org, hpa@zytor.com,
-	tglx@kernel.org, loongarch@lists.linux.dev, robin.murphy@arm.com,
-	ruanjinjie@huawei.com, iommu@lists.linux.dev, rppt@kernel.org,
-	mark.rutland@arm.com, palmer@dabbelt.com, pasha.tatashin@soleen.com,
-	m.szyprowski@samsung.com, mingo@redhat.com, catalin.marinas@arm.com,
-	kernel@xen0n.name, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-Message-ID: <179693527817.1877894.12938326880078839236.robh@kernel.org>
-References: <20261208024932.2843062-1-chenwandun1@gmail.com>
- <20261208024932.2843062-8-chenwandun1@gmail.com>
+	s=k20260515; t=1796935284;
+	bh=PAahl8c0H7MWJ70fc1H7CD9H/g0EMDnd/3mGmOPedcI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=YXyFb04lIaXKeNmwCsK5J3/rOTXqRpSo1JTltmh2yFS3alC5L2Gyv+ja5pASZcQuj
+	 I+KaNlYVLJgPiHs13d6cgg4BIaNH9CSd9+eQESmou4aNW+XrF8yo9O69vr+eKp5TcE
+	 Jj56wm0brILJ9CXfOaIZvLLn2aNf8eRuP0qq6zPPk03UL+9DG+StmyD5cLaXV84hxF
+	 1bmv9Vm6cC3OHPTVyXxIwvgWLCd5CfjcIImKyWtgkdiQV/WIpbkkCsmrCKIYsVPCnF
+	 ptcK9sIaNt908zTXbQFUXcj0l8Vrpj+QpOYPwbb36MxcPko/LzUOLGGvFnr1RgySJU
+	 0ukBwnesR1Qfw==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c50aaad19fbso2803066b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:41:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFS9LfPZTgUYCcvGkYXpJD88lyW2f+YOwfFEZx0ipCws8M2xT5NdSS3C9zCKYYsQ00PXk03kX7dokLm0VE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z905vN2Q0UqnWjHN8h7MkVzyCar/b1qLypB1waRTxm7nPz1QNO2
+	Y3YblmzPttMQsVe9eA+iNg+z2xIUtT/f2cjquDRViy9No9RImNrhqKridPTj5HRv34PX/+nB99q
+	jiJi9BACaiwEdTPIpfM7azQKFKzVjQUc=
+X-Received: by 2002:a17:907:c1f:b0:c49:df95:f0dc with SMTP id
+ a640c23a62f3a-c55d1138f37mr21957366b.19.1796935283396; Thu, 10 Dec 2026
+ 12:41:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,38 +59,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208024932.2843062-8-chenwandun1@gmail.com>
+References: <20261210200303.769043-1-yosry@kernel.org> <20261210200303.769043-5-yosry@kernel.org>
+In-Reply-To: <20261210200303.769043-5-yosry@kernel.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 12:41:10 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zP2ftZsZhm_EBG7-2furkc7kDvzyFqfMj86kckAzJTFpQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pm9gjd6rl0Vg60OB_YQMHIlASKupJ_iIwS-f8VgcH4OqdEo_S7-yf3Q3Q
+Message-ID: <CAO9r8zP2ftZsZhm_EBG7-2furkc7kDvzyFqfMj86kckAzJTFpQ@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] KVM: SEV: Always clear ASID->VMCB tracking on SEV
+ VM destruction
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, Dec 10, 2026 at 12:03=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+>
+> Clear per-CPU ASID->VMCB tracking for a VM's ASID when it is destroyed
+> rather than when the ASID is freed. For mirror VMs, the ASID can outlive
+> the VM and its VMCBs, leaving dangling pointers to the freed VMCBs.  If
+> the freed VMCBs are re-allocated as VMCBs for a VM using the same ASID
+> (e.g. during VM mirroring/migration), the tracking can miss a TLB flush.
+>
+> Clear the tracking in the pre-destroy hook, before the vCPUs and the
+> underlying VMCBs are actually freed.
+>
+> Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 
-On Tue, 08 Dec 2026 10:49:31 +0800, Wandun Chen wrote:
-> From: Wandun Chen <chenwandun@lixiang.com>
-> 
-> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
-> kdump can omit them from the vmcore.
-> 
-> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
-> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
-> ELF headers do not pay the cost of splitting memblock.memory entries
-> at NODUMP boundaries.
-> 
-> Mark the regions from an early initcall, after iomem resource
-> registration, KASAN initialization, and arm64 pKVM setup have
-> completed. This addresses the boot-time issues reported in [1].
-> 
-> The main reason to use early_initcall() instead of any other initcalls
-> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
-> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
-> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
-> as early as possible in the initcall sequence.
-> 
-> Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
-> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-> ---
->  drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-
+Reported-by: Ulfar Erlingsson <ulfar@google.com>
