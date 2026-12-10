@@ -1,99 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796908429;
-	b=iS28ujgxVU+8kAYD1JkhCQ51YNW9G9jlck+zLyhOdOxJbTNFcsiRcTQjz9LExepn+Ms7
-	 X5Y84C2D9Z6LEaPjEp+4gihm2emFXvTgBsc6TWWk7WmAYyEFjj6tF+EeJvBx8vteBRjNO
-	 wF/1J5VmT+ISxFyG4Ed72/448SuJsJ5jDUm9s8hTtOcAqbBM6Ve5OAM45u0B42zPLIBGj
-	 gUKoqJmhjBCcWkJaLKv31nKaI2O385elYbZXqmMu6cGdIzQcP+H8ecAgIe0zGiUx7mHy9
-	 BCHSh/CXCri4Y/UE5vU44z1Y6Y0mzHNsO8whViuk2orii5c1npWLUapAL3OgcWqcIeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=NycxMj4bNDILAyeCmN4o+z2krQTJBaLPHe+5xcFQTHgkPrcJ6YQ2EpkOygfUvOqyLVV0
+	 Udi/x4ifbqzVDXAlDFyXJ3018+IeYLDJjMRhPQsN85McQd9GurEMvYqgw3pKmbHTxVwkP
+	 v6MP5F00Est52fvpy8H0EBIeGKG6mZubqBLP8XQNVn/dMxRsaoB9xbXlYRYMMGIzq/fTD
+	 erL7+RZHrRc7tQogePO6F5mFapA0C6MUNdfT3J6zi1YWeChN7jXKl+FvczjP8aQ3TneYE
+	 0XHaUTY+QMN404iCJPczYddtCDwsxSpbXbYFemItXK2Z5ARtJe9JCbIP3//fgXo/gbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796908429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
-	b=jOy4ouqYm6yRrRcsp4H6oOYRiM1AOGJ0zJ/NBUS06p5GBEd0U1foNWR/t3Kn3TuEcaIF
-	 OT3x/uGOSlEILTptzSTYeiaRymvvSKWNsAuTMBFoNfCfQgvcUV1YjQfkYSSYMi7VDMxHn
-	 H44TpV33wc6AWXBpQHAHtm3XNoBowmRQDQp+g6i6b5hVVzD6NiKYE32bkHEr042JgaIUU
-	 avqTU7e29AA3eCHekGi5dw/ecZG/v4YA389GplHssbAC3rx8tBEpBI6SUSGjPziS+qx4O
-	 IoXVQ9zWq3NGiPPZEISb5ssQqk8zv6Cutoxce2WkDleqZIKPlMs/VY2je71Hacgdfng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OJ/tyVlZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Gw7UqOKxzmMIL7qkzqlNrwyz5TTO5eIQYyIOvn+uTvw=;
+	b=nbZpvbKasORCqP+MJ9gytVUcjc8JDHkxfnfQ6zAr/LC/JWS2oGq5MGogG+FlGuIxl4sb
+	 JZIHxZ5D3iu9tvJv+hVIAoDgGIM9ZhQeqx+0DVHzu3E363lq6boLM/x2SjEwuXcWqkY+m
+	 Dns0aJtYFswb5HvsoPupCTyMeeyQ4ubTUiJvD8rkBxYFG/OqspYfw4X04MXcY4dvalTPn
+	 pKt7mItel0+SXCg5MK663BKdgtK6/iLZoNmjfRXr6dn8iIABn5nAGPKAtfLC2x8n6yTfN
+	 59Rc85VzSfNTMxQzQWar0x9DcbpYOORe7+ASO3JJuJ2O+FuREIzC+dyWy7UhKlzKZSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNqPyd4P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E45606A33E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E45606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD027606A33B;
+	Thu, 10 Dec 2026 13:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJ/tyVlZ
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38747f42472so3353234eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:13:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796908428; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G8DSlWW1jlS/7B/1PKQDNlcUa4qNBBY40zTOJXCWthnqrjJXlGpeZwr1+jgZj4y6LQ
-         XMo5f5T0dRmg1ObLqpclrrMsr2hTLo0zox9MU8vKumJEDWEsbejYupFSP9nJKqxbUj9g
-         PcEve6Gi50yzME57G3x2JfotIDbBv1Dy6cj4EZ0++NAoJ8ZhsTQiiF8219Gi740v/rUH
-         6pbzkNmOXW90foocQovXiQ82lBkM69s9gNW9L1SHj9JcQQ0B+neI8J53180ANia1p/mK
-         I67477ooP28598RRpBEE5kjZCN/UEuPD/iKxyCX5t8ynE1jXBFk+AI19xzeYZLQOeAZ/
-         Kl4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
-        fh=ydgo6LwVUgN7IKNEE228j2iSOWF88R99mS6WSwfXh38=;
-        b=EOuvD/Zw7+EHBo6TlJPljdJC6TTd8uni2Dz8U5Kl7ZDcrgVJgBojtwD5sERhl2R+gy
-         WLcM9W2BmhhzehMPo83XYl39eXyCn+HEE/2kTI+2GGRU4K1lMS9rzxxb1HZThf7ulPvJ
-         OPIKeBEaC6WYhTvnqoWEfZoXub936WspRvppTEyoQvu+l6kfTDpqGrRKaxQF2ZW6UCK2
-         Zc6YCjw6jYJ1fRTXyIMG9FcLV1QUHXKD97aNq9EW85Kgq6G7X8aEdjZyK9xy95aGPZ8n
-         4Yqy1dIBo//P8HIX1bNx02P4Z9Hx33SQngW5VMrV5EbHEEEuGQM3kGPs3UPELVtMaxcH
-         YEhQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908428; x=1797513228; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
-        b=OJ/tyVlZoEB5qs0OUfG1T6XAMPsv3w0i+s63+wsqjRoTWc4i9afiuh0MNjcrn2FrTw
-         WqFTTM1FPBW4WzGuxf2VGU3YUwfSEAEj4Znw57wyrBfYGVKPZCI+v6yLI9/4V2sUKllh
-         Q6lPLcEL6CdQARtWLMNfRb1/O61i5VE4HjpFoS8mSXcp6v6hOwba1Y4wKv07CMC/MwC6
-         3Ft4y6dFykxbLDj6wzQ0OD0m/WVO3A7hLq2DZoMcgVL1P7moh3F2VZ6ODXlzpzzjrcfD
-         MlKgtTxzikJrgYVtxB9RvQfSAzuOinX8PDYmZgGwIQAM8h9QJSAPOVdgAIez7vETisMA
-         vGbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908428; x=1797513228;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Mm0UZUg7FSid0uCe3p3ohLDoFJ16U0vO2SuZam64Bec=;
-        b=DzFd4iy8zmywnHwh9Sk1u134bBroZAaFHmLPRCBkuEnLAKSFDVWD88t6X8X3Z7XI83
-         iZENG81lnoCwcm5FQYIh/OaFtRnV/t4PlqV03CtG2iiSqabxJksHR5lBw3wJr09nGD7p
-         OG2xa7n0fNF4R3p9YC+pjFoArepIiyIaBYpzNjfD2FTJ9P76Ihp+D9Rk1zi/pkxHd3dY
-         JS/9Ic6+3xwSdZ9oJyLaFivbcOHaybGQsdbDw6Rwal7SUEgIR+dGlRxL2DhZDMeofV9N
-         2RU87vQN5LTTC2utz9PJqHzLzkU80pq8bctTbcIy0+sAW8qKShJpiPri4T2X5idH37qY
-         YWjg==
-X-Forwarded-Encrypted: i=1; AL+hErGU7BSkEErqBOWF6wpekWKv1hiBNaxVO8bsCn9FmtqxBTA5ynamJb0KSPEgmP93Vzo4XRmahf4Q3YrB3eY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjcjiTVFPqqeJKoaBaZbPjuLj/mp/S2hK3idnAh7jVpxUSg5oQ
-	vufZQDKIQHJKxOn/xaE0leVBj0BRVn3qkFmdTHLGBc0PO9FOxzyZMKqKd3tjWgOABav+9uSZzyb
-	Cle/lDEa7LLxc/1l4DFdK4+tbOFKIGrI=
-X-Gm-Gg: AZFdTZexVx35jk31ERSFOUiss0z4nuIx0t7Zvl9DjZdA0kIXGhzFqRE8TOZzUKxfOQH
-	DLyll9SJlLnPQCJ6hAAZl8qHC5ckf/Ae+FR7m3cUPt31sYeLmJ43UeRfpMdGcP+dODSV5VBy0nx
-	HbEORAyLzIyjIhf9Z8fUu7r74zTWPRAA5hUobEd9qXMiZZFDrfzg0E9UOLSUnXIPmL1I/dGf+OS
-	gB5O718tfcwojRfwKP7Kw3dj2oSYWEI9mTyuFCX/1HpCwl+FPTBXFS7yYdYpHnomxOqO9sSvqsN
-	nwC6pTbGV0vVCq+p4gSHTrLKC/spN0hy5qYJAvfEsAzvB8iGnG08u0SAvfnbRpSSoq8UaqQTUHW
-	vHK1y8gQhAD/fmHsxjCX0CQNb4P/YfO7BR9jb+T5xYxkfHRd5qeO5kVkvvkTMtaFLv6/W8g==
-X-Received: by 2002:a05:7300:1c1a:b0:387:474a:c46c with SMTP id
- 5a478bee46e88-389bc32a70emr5731011eec.12.1796908427723; Thu, 10 Dec 2026
- 05:13:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNqPyd4P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210FA1F00936;
+	Thu, 10 Dec 2026 13:13:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908429;
+	bh=Gw7UqOKxzmMIL7qkzqlNrwyz5TTO5eIQYyIOvn+uTvw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MNqPyd4PZR+lWR0yMAQn/ipBbAhOLYjUA6TVL4R56xtYJP+pouNV89NCLQGCxUYCN
+	 jHeO4C9UJYnDeqCktNHzT/Ir5zLx+BNr6VjkpBAXrsoBSuI4UACVVW72sHAdGdQmq7
+	 /SNgjeGfDBrBFdtidhsdjS5wXEQmfCfYX3ASXa05D3epdZrwm/KVupIUsPSwHoOhCm
+	 qyuYmZCg8EnBfnAj8tTK0yNTRY8Ter2DLH6qhlMz5NJkkO3veSWmIlLkh+PlP4rJPg
+	 l9ySA97syR6Ii3M451EqtDd3USVl77Ycm+1wtz1xe196+52Ng+iQDm6l5pbJo7P8uP
+	 JjdwnmPcG8MBQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Louis Sautier <sautier.louis@gmail.com>,
+	MPT-FusionLinux.pdl@avagotech.com,
+	MPT-FusionLinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 10/12] scsi: mpt3sas: Clamp trigger entry counts before copying to stack pages
+Date: Thu, 10 Dec 2026 13:11:19 +0000
+Message-ID: <20261210131226.2354828-11-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210131226.2354828-1-lee@kernel.org>
+References: <20261210131226.2354828-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,295 +68,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261104-panthor-fault-info-v2-v2-0-673b31f3840c@igalia.com>
- <20261104-panthor-fault-info-v2-v2-2-673b31f3840c@igalia.com> <ntuhvyil3asuqou24m7ocj4riji5inrcn3jy47j4vohkrtpecj@e3vd2npna7cm>
-In-Reply-To: <ntuhvyil3asuqou24m7ocj4riji5inrcn3jy47j4vohkrtpecj@e3vd2npna7cm>
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Thu, 10 Dec 2026 14:13:35 +0100
-X-Gm-Features: Aa3M54rLdp4Kyzxv9a_IPcA7AQuH93whhS_d7h1ss1gvlC0ziR8TTBmOUR2ufOg
-Message-ID: <CAH9NwWeofFiy+=kQsbyPrDudEXecDYP401Xdx7UN2PycANjCng@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] drm/panthor: Report the CS fatal errors through GROUP_GET_STATE
-To: Lukas Zapolskas <lukas.zapolskas@arm.com>
-Cc: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price <steven.price@arm.com>, 
-	Liviu Dudau <liviu.dudau@arm.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Paul Toadere <paul.toadere@arm.com>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	Christian Gmeiner <cgmeiner@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Lukas,
+The sysfs trigger store handlers pass user-supplied event, SCSI, and MPI
+trigger structures to mpt3sas_config_update_driver_trigger_pg2(), _pg3(),
+and _pg4() before clamping ValidEntries to NUM_VALID_ENTRIES.  Each
+helper uses ValidEntries directly as the loop bound when populating a
+fixed-size stack array of NUM_VALID_ENTRIES elements, allowing an
+out-of-bounds read and kernel stack buffer overflow.
 
-Thanks for the review.
+Clamp count with min_t(u32, ..., NUM_VALID_ENTRIES) in all three helpers.
 
->
-> On Wed, Nov 04, 2026 at 08:52:40AM +0100, Christian Gmeiner wrote:
-> > From: Christian Gmeiner <cgmeiner@igalia.com>
-> >
-> > Keep the raw CS_FATAL and CS_FATAL_INFO in the queue that hit them and
-> > return them through GROUP_GET_STATE in an array indexed by queue.
-> > Userspace decodes the values. No memory is allocated in the fatal path.
-> >
-> > A queue stops at its first fatal error, so one slot per queue is
-> > enough. The slot is a struct drm_panthor_queue_fatal, which is the uAPI
-> > struct, so the ioctl can copy it with one assignment. The CS_FATAL
-> > event handler writes the slot under events_lock. The ioctl reads it
-> > under the same lock. The slot is never cleared, so the values can be
-> > read again after the call.
-> >
-> > The ioctl copies the slots of all queues to a stack array while the
-> > locks are held and copies them to userspace after the locks are
-> > dropped. It fills at most one entry per queue of the group and leaves
-> > the rest of the user array untouched.
-> >
-> > A queue can be flagged in fatal_queues without a CS_FATAL, for example
-> > when the group was killed by a VM fault. Its entry then has a zero
-> > exception. The VM fault itself is available through VM_GET_STATE.
->
-> From the caller's perspective, how do they discover that there is a VM
-> fault and call VM_GET_STATE? Would they have to go through all of the
-> fatal fault structs and check none of them have been populated with
-> fault information?
->
+Fixes: 9211faa39a03 ("scsi: mpt3sas: Update persistent trigger pages from sysfs interface")
+Closes: https://sashiko.dev/#/bug/linux-56f89c86-ddbf-4ce5-ada6-324e7c1dad8e
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/scsi/mpt3sas/mpt3sas_config.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-With v2, yes. Userspace has to call VM_GET_STATE for every lost group
-and check for a non-zero status. That works, but it is a guess.
-
-> I wonder if it would make sense to add a new flag (something like
-> DRM_PANTHOR_GROUP_VM_FAULT) to indicate that the group was killed by
-> a VM fault instead, since for that case, DRM_PANTHOR_GROUP_STATE_FATAL_FAULT
-> doesn't sound fully correct.
->
-
-I like that. For v3 I plan to add DRM_PANTHOR_GROUP_STATE_VM_FAULT.
-The scheduler sets it in tick_ctx_init(), where it flags all queues of
-a group because the VM has an unhandled fault and no CS_FATAL was
-reported. Userspace then knows that the details are in VM_GET_STATE.
-
-DRM_PANTHOR_GROUP_STATE_FATAL_FAULT and fatal_queues would stay set in
-that case, as they are today. Mesa's Gallium driver only treats a
-group as lost if FATAL_FAULT or TIMEDOUT is set. With only the new
-flag it would report no reset after a VM fault. So the new flag is
-set in addition, not instead. Is that fine for you?
-
-This also touches on a comment from Boris. He asked for a non-zero
-exception for every bit in fatal_queues. With the flag, the VM fault
-case would be the one exception to that.
-
-> >
-> > Old userspace that passes the shorter struct still works, the DRM core
-> > zero-fills the missing tail. A zero count skips the array.
-> >
-> > Link: https://lore.kernel.org/r/20251215115457.2137485-3-lukas.zapolskas@arm.com
-> > Link: https://lore.kernel.org/r/20251215115457.2137485-6-lukas.zapolskas@arm.com
-> > Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
-> > ---
-> >  drivers/gpu/drm/panthor/panthor_drv.c   | 20 ++++++++++++++++++--
-> >  drivers/gpu/drm/panthor/panthor_sched.c | 32 +++++++++++++++++++++++++++++++-
-> >  drivers/gpu/drm/panthor/panthor_sched.h |  5 ++++-
-> >  include/uapi/drm/panthor_drm.h          | 30 ++++++++++++++++++++++++++++++
-> >  4 files changed, 83 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> > index 7572cd7d6423..fb5fdf848dec 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> > @@ -181,7 +181,8 @@ panthor_get_uobj_array(const struct drm_panthor_obj_array *in, u32 min_stride,
-> >                PANTHOR_UOBJ_DECL(struct drm_panthor_queue_submit, syncs), \
-> >                PANTHOR_UOBJ_DECL(struct drm_panthor_queue_create, ringbuf_size), \
-> >                PANTHOR_UOBJ_DECL(struct drm_panthor_vm_bind_op, syncs), \
-> > -              PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size))
-> > +              PANTHOR_UOBJ_DECL(struct drm_panthor_bo_sync_op, size), \
-> > +              PANTHOR_UOBJ_DECL(struct drm_panthor_queue_fatal, exception_info))
-> >
-> >  /**
-> >   * PANTHOR_UOBJ_SET() - Copy a kernel object to a user object.
-> > @@ -1254,10 +1255,25 @@ static int panthor_ioctl_group_create(struct drm_device *ddev, void *data,
-> >  static int panthor_ioctl_group_get_state(struct drm_device *ddev, void *data,
-> >                                        struct drm_file *file)
-> >  {
-> > +     struct drm_panthor_queue_fatal fatals[MAX_CS_PER_CSG];
-> >       struct panthor_file *pfile = file->driver_priv;
-> >       struct drm_panthor_group_get_state *args = data;
-> > +     u64 usr_ptr = args->queue_fatals.array;
-> > +     u32 stride = args->queue_fatals.stride;
-> > +     u32 count;
-> > +     int ret;
-> >
-> > -     return panthor_group_get_state(pfile, args);
-> > +     ret = panthor_group_get_state(pfile, args, fatals, &count);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     for (u32 i = 0; i < count; i++) {
-> > +             ret = PANTHOR_UOBJ_SET(usr_ptr + (u64)i * stride, stride, fatals[i]);
-> > +             if (ret)
-> > +                     return ret;
-> > +     }
-> > +
-> > +     return 0;
-> >  }
-> >
-> >  static int panthor_ioctl_tiler_heap_create(struct drm_device *ddev, void *data,
-> > diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
-> > index a343c5180e01..40400b2e4551 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_sched.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_sched.c
-> > @@ -485,6 +485,15 @@ struct panthor_queue {
-> >               /** @profiling.seqno: Index of the next available profiling information slot. */
-> >               u32 seqno;
-> >       } profiling;
-> > +
-> > +     /**
-> > +      * @fatal: Last CS_FATAL reported on this queue.
-> > +      *
-> > +      * Never cleared, a later CS_FATAL overwrites it. A zero exception
-> > +      * means no CS_FATAL was reported. Protected by
-> > +      * panthor_scheduler::events_lock.
-> > +      */
-> > +     struct drm_panthor_queue_fatal fatal;
-> >  };
-> >
-> >  /**
-> > @@ -1412,10 +1421,20 @@ cs_slot_process_fatal_event_locked(struct panthor_device *ptdev,
-> >       info = cs_iface->output->fatal_info;
-> >
-> >       if (group) {
-> > +             struct panthor_queue *queue = cs_id < group->queue_count ?
-> > +                                           group->queues[cs_id] : NULL;
-> > +
-> >               drm_warn(&ptdev->base, "CS_FATAL: pid=%d, comm=%s\n",
-> >                        group->task_info.pid, group->task_info.comm);
-> >
-> >               atomic_or(BIT(cs_id), &group->fatal_queues);
-> > +
-> > +             if (queue) {
-> > +                     queue->fatal = (struct drm_panthor_queue_fatal){
-> > +                             .exception = fatal,
-> > +                             .exception_info = info,
-> > +                     };
-> > +             }
-> >       }
-> >
-> >       if (CS_EXCEPTION_TYPE(fatal) == DRM_PANTHOR_EXCEPTION_CS_UNRECOVERABLE) {
-> > @@ -3818,8 +3837,11 @@ static struct panthor_group *group_from_handle(struct panthor_group_pool *pool,
-> >  }
-> >
-> >  int panthor_group_get_state(struct panthor_file *pfile,
-> > -                         struct drm_panthor_group_get_state *get_state)
-> > +                         struct drm_panthor_group_get_state *get_state,
-> > +                         struct drm_panthor_queue_fatal *fatals,
-> > +                         u32 *fatal_count)
-> >  {
-> > +     struct drm_panthor_obj_array queue_fatals = get_state->queue_fatals;
-> >       struct panthor_group_pool *gpool = pfile->groups;
-> >       struct panthor_device *ptdev = pfile->ptdev;
-> >       struct panthor_scheduler *sched = ptdev->scheduler;
-> > @@ -3833,6 +3855,9 @@ int panthor_group_get_state(struct panthor_file *pfile,
-> >               return -EINVAL;
-> >
-> >       memset(get_state, 0, sizeof(*get_state));
-> > +     get_state->queue_fatals = queue_fatals;
-> > +
-> > +     *fatal_count = min(queue_fatals.count, group->queue_count);
-> >
-> >       mutex_lock(&sched->lock);
-> >       if (atomic_read(&group->timedout))
-> > @@ -3844,6 +3869,11 @@ int panthor_group_get_state(struct panthor_file *pfile,
-> >
-> >       if (group->innocent)
-> >               get_state->state |= DRM_PANTHOR_GROUP_STATE_INNOCENT;
-> > +
-> > +     scoped_guard(spinlock, &sched->events_lock) {
-> > +             for (u32 i = 0; i < *fatal_count; i++)
-> > +                     fatals[i] = group->queues[i]->fatal;
-> > +     }
-> >       mutex_unlock(&sched->lock);
-> >
-> >       group_put(group);
-> > diff --git a/drivers/gpu/drm/panthor/panthor_sched.h b/drivers/gpu/drm/panthor/panthor_sched.h
-> > index d87cbdba4d40..dd3d31c06cf1 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_sched.h
-> > +++ b/drivers/gpu/drm/panthor/panthor_sched.h
-> > @@ -14,6 +14,7 @@ struct drm_minor;
-> >  struct drm_panthor_group_create;
-> >  struct drm_panthor_queue_create;
-> >  struct drm_panthor_group_get_state;
-> > +struct drm_panthor_queue_fatal;
-> >  struct drm_panthor_queue_submit;
-> >  struct panthor_device;
-> >  struct panthor_file;
-> > @@ -26,7 +27,9 @@ int panthor_group_create(struct panthor_file *pfile,
-> >                        u64 drm_client_id);
-> >  int panthor_group_destroy(struct panthor_file *pfile, u32 group_handle);
-> >  int panthor_group_get_state(struct panthor_file *pfile,
-> > -                         struct drm_panthor_group_get_state *get_state);
-> > +                         struct drm_panthor_group_get_state *get_state,
-> > +                         struct drm_panthor_queue_fatal *fatals,
-> > +                         u32 *fatal_count);
-> >
-> >  struct drm_sched_job *
-> >  panthor_job_create(struct panthor_file *pfile,
-> > diff --git a/include/uapi/drm/panthor_drm.h b/include/uapi/drm/panthor_drm.h
-> > index 85e197d7a528..c9a681762b96 100644
-> > --- a/include/uapi/drm/panthor_drm.h
-> > +++ b/include/uapi/drm/panthor_drm.h
-> > @@ -1072,6 +1072,27 @@ enum drm_panthor_group_state_flags {
-> >       DRM_PANTHOR_GROUP_STATE_INNOCENT = 1 << 2,
-> >  };
-> >
-> > +/**
-> > + * struct drm_panthor_queue_fatal - Fatal error of a single queue.
-> > + */
-> > +struct drm_panthor_queue_fatal {
-> > +     /**
-> > +      * @exception: Raw CS_FATAL value.
-> > +      *
-> > +      * Zero if no CS_FATAL was reported on this queue. A queue can be
-> > +      * flagged in drm_panthor_group_get_state::fatal_queues without a
-> > +      * CS_FATAL, for instance when the group was killed by a VM fault.
-> > +      * A later CS_FATAL overwrites the previous one.
-> > +      */
-> > +     __u32 exception;
-> > +
-> > +     /** @pad: Will be zero on return. */
-> > +     __u32 pad;
-> > +
-> > +     /** @exception_info: Raw CS_FATAL_INFO value, valid if @exception is non-zero. */
-> > +     __u64 exception_info;
-> > +};
-> > +
-> >  /**
-> >   * struct drm_panthor_group_get_state - Arguments passed to DRM_IOCTL_PANTHOR_GROUP_GET_STATE
-> >   *
-> > @@ -1093,6 +1114,15 @@ struct drm_panthor_group_get_state {
-> >
-> >       /** @pad: MBZ */
-> >       __u32 pad;
-> > +
-> > +     /**
-> > +      * @queue_fatals: Array of struct drm_panthor_queue_fatal, indexed by queue.
-> > +      *
-> > +      * Entry N describes the queue at index N of the group creation array.
-> > +      * The driver fills at most as many entries as the group has queues and
-> > +      * leaves the rest untouched. A zero count skips the array.
-> > +      */
-> > +     struct drm_panthor_obj_array queue_fatals;
-> >  };
-> >
-> >  /**
-> >
-> > --
-> > 2.56.0
-> >
-
-
-
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_config.c b/drivers/scsi/mpt3sas/mpt3sas_config.c
+index b0d5ef893600..b30fe10a2c34 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_config.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_config.c
+@@ -2277,7 +2277,7 @@ mpt3sas_config_update_driver_trigger_pg2(struct MPT3SAS_ADAPTER *ioc,
+ 	}
+ 
+ 	if (set) {
+-		count = event_tg->ValidEntries;
++		count = min_t(u32, event_tg->ValidEntries, NUM_VALID_ENTRIES);
+ 		tg_pg2.NumMPIEventTrigger = cpu_to_le16(count);
+ 		for (i = 0; i < count; i++) {
+ 			tg_pg2.MPIEventTriggers[i].MPIEventCode =
+@@ -2436,7 +2436,7 @@ mpt3sas_config_update_driver_trigger_pg3(struct MPT3SAS_ADAPTER *ioc,
+ 	}
+ 
+ 	if (set) {
+-		count = scsi_tg->ValidEntries;
++		count = min_t(u32, scsi_tg->ValidEntries, NUM_VALID_ENTRIES);
+ 		tg_pg3.NumSCSISenseTrigger = cpu_to_le16(count);
+ 		for (i = 0; i < count; i++) {
+ 			tg_pg3.SCSISenseTriggers[i].ASCQ =
+@@ -2594,7 +2594,7 @@ mpt3sas_config_update_driver_trigger_pg4(struct MPT3SAS_ADAPTER *ioc,
+ 	}
+ 
+ 	if (set) {
+-		count = mpi_tg->ValidEntries;
++		count = min_t(u32, mpi_tg->ValidEntries, NUM_VALID_ENTRIES);
+ 		tg_pg4.NumIOCStatusLogInfoTrigger = cpu_to_le16(count);
+ 		for (i = 0; i < count; i++) {
+ 			tg_pg4.IOCStatusLoginfoTriggers[i].IOCStatus =
 -- 
-greets
---
-Christian Gmeiner, MSc
+2.56.1.987.g2ec0ab4260-goog
 
-https://christian-gmeiner.info/privacypolicy
