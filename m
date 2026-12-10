@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888978;
-	b=Y5bGO9wVrC8Tiy0IGM0M9EmYvV7YRjr+nlVoy2KClwrDZG9MGgZ0Qvd6J3Ye3tUJGMJX
-	 wVcoSjjPHW8Up7D4KHzEaZKKZqkibrlWa9WbLU6iqQ+S4OCoSi6aVaQBa1J1K3IERqurX
-	 CKCpX8lt2ejD6A/ykaKi3hzuhlf4D2bDmvKU8Jbp1sKnydas4LmSl2eGTrcJidPExB4P1
-	 ZLs8Jm95TA4g+5WqitOhzT5fqSpbi4W5O1f+SAYQjawpe8DaqkybHtpN/FW+SwE5NqO+o
-	 h8+ZQS4dTtjyTs1I7AluVmKjA3FJx3aOZIhDR0U/SYp5C+ik5ix2mSzbvfDSd9HsuXw==
+	t=1796888968;
+	b=NcAg185jqlkyjoDkvnKoFN52knLXV1hN136v/AahhROA4qninNrQU0nly4+L2jEVCy9T
+	 ZUVUY3dewsQzEf2j3s7p7UOzcFGzBRDDlvgSJljNLQ5KOYcgkyM4bysJmNjDuekXXrC3S
+	 EIiFbvSLY2PtTGdC3qscga3RxrJbRYUVsbc+oUMYOJCcQMH2Npza1djdVE78iUR+y7IBv
+	 7Oi5oNz5HBM+zRPXNTeZ1GJXuF8ddIVnnPYSm8oSntHhzmdB8NP2IvINxb7rdBRlk2tjw
+	 ezCbtqvHTJfr3Rc1h0A7WFivtULI1WntMgr6nyZXVjeWPfpJmJ8O3LQQzyzH8N3B1Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lGDQaHJh291OJwpfx21dtui6ZMPIPaXgKT0zH+NeDfE=;
-	b=WWaUPsJf1wMM+WZecvGQqyJHY7J4RhzDLRlIf8nkcKYYndMtuKKz2hFeKkrXIL4nxLsv
-	 PmseV8QmEIl8EQka94jSI0XZMaJAgjIPYOrnRLR3rwWRHPewLf1JqlCiz+afj5nC4jCf4
-	 GoHlktL8KnNAZ7XoDXwDqnfKK/RF3Rk4rEP6gZGmaKaqtPf1JtB/uossnqyfyw+sKRsM2
-	 Iiu9MWIXhpRZz8rGkv2yvFAJqHqd49zjoZ9lllCXyzQ9oTyU6QflaLL2W79a4o1YTKTBY
-	 pNcS2J1AjbEV9jzo4wDiCRQjxPGacIsnT33OPeZX7EH6KsJYvqD5QXXMFwOPngubi9w==
+	bh=vMTKdsI6r4GPpXJRZqisMgmidrHhh4DlnAagFlA9usE=;
+	b=NP+4qQvGZGwcy5i7rV81S2LUUIbDy9fprFTUbj+GcgkXVQY7GaXktEgzV//AMOmr+gmr
+	 XHtJNRZznx5Ai8V7XjtLDFaJDCr0evoDsiSxyNAwLIfVoY/bX4vv/w4oMraQbspBV45jl
+	 chLvhGbGkEFfBFd2LCMxJikLSBeO5M20Wn5e117aHul63Mr/kSCpbLVAE7BeBNtvw1kuV
+	 UrT8S4W0+xOWLmUfaOPc0yLrR8eTitt9Bin9aG0SpBXO0nFOK4PbLAyEqZ0spouOheDgn
+	 hAMgz1QqXuDQj+1eEtSyyTXi/lAXdAFwa7VyM8533Ic7urlhxKqDnexo1v84H1brQyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2GQGcy2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmyLVbXU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D87060A5BE1;
-	Thu, 10 Dec 2026 07:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6142B606A681;
+	Thu, 10 Dec 2026 07:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2GQGcy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0AE21F00A1F;
-	Thu, 10 Dec 2026 07:49:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmyLVbXU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7A61F0092B;
+	Thu, 10 Dec 2026 07:49:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888978;
-	bh=lGDQaHJh291OJwpfx21dtui6ZMPIPaXgKT0zH+NeDfE=;
+	s=k20260515; t=1796888968;
+	bh=vMTKdsI6r4GPpXJRZqisMgmidrHhh4DlnAagFlA9usE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N2GQGcy2bPRKJoZts31AvwTuAB4LBIyuiYaTMVIPiSflAx0fAhCEM0M7MF+ZQ7IQ9
-	 0IordzGeHoRt6SgItHd8Nq/Da5yea/T9ZgWcQcHLCi6shIAsIBfGVjc3kGYfVwrNMv
-	 vsIfg9OBX3YfNE99lh6Sr9Vx5vSHmKEAo1NdHnXCSjAFQs+0HM36wUTilValvGPqMs
-	 20zHdPJHvLeu1oiJe2OePHiiz8zmPrTDrTMbWfPH8dzFXIMNCsesKBN5RWVJ5ftnYb
-	 hvIMNKtE0/XGUH/MWwDrxcxKd4Zm55oLL63o6AIj0piQIgZUUvobXdSobAGB0hg+8K
-	 PAJ0/sEwsG7zQ==
+	b=gmyLVbXU7hbNRR7YYK779tFtjuzlTCpn/bmz9pAmckpRygfqtl1xWEYIM/1addQOG
+	 9G/1QFHVtcRT9tItVoci6HWpVLkngEqcZdOtWGC+khIksgdmPDzRVwuvLYlIUAug2R
+	 BWjUcc+tmQr0lPDkyrNZtyucyQ4sXz1qQqElo5tiasQpG+Nf4WmSfUPZ76kqJCWnsf
+	 UQTNgTzWSUeI35r/WXFuTNKF9D4zh3/X6sxM8U5Mabl4aK3NGalKO5cDpJ/HVu+Idg
+	 PC7TLjZwJLuAm9O0yFcel7DgimE2OWHRGfFtHRGIIy6WZIL39VmBt04fEqXDcEdbmZ
+	 nrTOM+X9WU3OQ==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 17/26] perf test: Add tests for multiple binary types in DSO data cache
-Date: Wed,  9 Dec 2026 23:49:17 -0800
-Message-ID: <20261210074926.84472-18-namhyung@kernel.org>
+Subject: [PATCH v2 01/26] perf dso: Add lockless fast path in dso__find_binary_type()
+Date: Wed,  9 Dec 2026 23:49:01 -0800
+Message-ID: <20261210074926.84472-2-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
 References: <20261210074926.84472-1-namhyung@kernel.org>
@@ -67,461 +67,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add unit tests in tests/dso-data.c verifying that a single DSO can
-maintain separate file sizes, file descriptors, data caches, and error
-statuses per binary type, that dso__data_close() closes all open binary
-types, and that evicting a DSO at the open file descriptor limit closes
-and reopens all associated binary types cleanly.
+dso__find_binary_type() unconditionally acquires dso__data_open_lock and
+dso__lock(dso) before checking whether dso__bintype_searched(dso) is
+already set.  It also marks bintype_searched before the search loop and
+updates dso->binary_type in place during each candidate check, which
+along with sharing the non-atomic bitfield word prevents a lockless
+check from being race-free.
+
+Move binary_type and bintype_searched out of the bitfield block in
+struct dso, defer setting them until the binary type search completes,
+and use acquire/release ordering on bintype_searched so
+dso__find_binary_type() can return dso__binary_type(dso) locklessly
+once bintype_searched is set.
 
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 ---
- tools/perf/tests/dso-data.c | 411 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 409 insertions(+), 2 deletions(-)
+ tools/perf/util/dso.c | 29 +++++++++++++++++------------
+ tools/perf/util/dso.h |  8 ++++----
+ 2 files changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
-index 5f1f379abc144255..0c45a1528cf5f8e7 100644
---- a/tools/perf/tests/dso-data.c
-+++ b/tools/perf/tests/dso-data.c
-@@ -1,11 +1,15 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <dirent.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <stdio.h>
- #include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
- #include <linux/kernel.h>
- #include <linux/types.h>
- #include <sys/stat.h>
--#include <fcntl.h>
--#include <string.h>
- #include <sys/time.h>
- #include <sys/resource.h>
- #include <api/fs/fs.h>
-@@ -13,6 +17,7 @@
- #include "dsos.h"
- #include "machine.h"
- #include "symbol.h"
-+#include "symbol_conf.h"
- #include "tests.h"
- #include "debug.h"
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 5a549c7feca6b4cf..3785d7e75c80e413 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -855,6 +855,7 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 		dso__symtab_type(dso),
+ 		DSO_BINARY_TYPE__NOT_FOUND,
+ 	};
++	enum dso_binary_type type;
+ 	int i = 0;
+ 	char *path;
+ 	bool found = false;
+@@ -863,9 +864,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
  
-@@ -413,10 +418,412 @@ static int test__dso_data_reopen(struct test_suite *test __maybe_unused, int sub
+ 	if (dso__bintype_searched(dso))
+ 		return dso__binary_type(dso);
+-	dso__set_bintype_searched(dso);
+ 
+-	switch (dso__binary_type(dso)) {
++	type = dso__binary_type(dso);
++	switch (type) {
+ 	case DSO_BINARY_TYPE__KALLSYMS:
+ 	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
+ 	case DSO_BINARY_TYPE__VMLINUX:
+@@ -874,13 +875,13 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 	case DSO_BINARY_TYPE__GUEST_KCORE:
+ 		/* Nothing to do with kernel images */
+ 		WARN_ON(!dso__kernel(dso));
+-		return dso__binary_type(dso);
++		goto out;
+ 	case DSO_BINARY_TYPE__BPF_PROG_INFO:
+ 	case DSO_BINARY_TYPE__BPF_IMAGE:
+ 	case DSO_BINARY_TYPE__OOL:
+ 	case DSO_BINARY_TYPE__JAVA_JIT:
+ 		/* Same for the special DSOs */
+-		return dso__binary_type(dso);
++		goto out;
+ 	case DSO_BINARY_TYPE__GUEST_KMODULE:
+ 	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
+ 	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
+@@ -906,10 +907,9 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 
+ 	do {
+ 		struct nscookie nsc;
+-		enum dso_binary_type type = binary_type_data[i++];
+ 		bool nsenter = false;
+ 
+-		dso__set_binary_type(dso, type);
++		type = binary_type_data[i++];
+ 
+ 		errno = 0;
+ 		path = __dso__get_filename(dso, "", &decomp, type, &nsc, &nsenter);
+@@ -928,18 +928,19 @@ static int dso__find_binary_type_locked(struct dso *dso)
+ 			nsinfo__mountns_exit(&nsc);
+ 
+ 		if (found)
+-			return type;
++			break;
+ 		else if (saved_errno == EMFILE)
+ 			goto open_err;
+ 
+-	} while (dso__binary_type(dso) != DSO_BINARY_TYPE__NOT_FOUND);
++	} while (type != DSO_BINARY_TYPE__NOT_FOUND);
+ 
+-	return dso__binary_type(dso);
++	dso__set_binary_type(dso, type);
++out:
++	dso__set_bintype_searched(dso);
++	return type;
+ 
+ open_err:
+ 	/* Too many open files.  Allow retry after closing one. */
+-	RC_CHK_ACCESS(dso)->bintype_searched = 0;
+-	dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
+ 	return -1;
  }
  
+@@ -964,7 +965,8 @@ static int __dso__find_binary_type(struct dso *dso)
  
-+static int write_test_file(const char *path, size_t size, u8 seed)
-+{
-+	u8 *buf;
-+	int fd;
-+	ssize_t n;
-+
-+	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
-+	if (fd < 0)
-+		return -1;
-+
-+	buf = malloc(size);
-+	if (!buf) {
-+		close(fd);
-+		return -1;
-+	}
-+
-+	for (size_t i = 0; i < size; i++)
-+		buf[i] = (u8)((i + seed) % 251);
-+
-+	n = write(fd, buf, size);
-+	free(buf);
-+	close(fd);
-+	return n == (ssize_t)size ? 0 : -1;
-+}
-+
-+static int create_symfs_dirs(const char *symfs)
-+{
-+	char path[PATH_MAX];
-+	const char *const subdirs[] = {
-+		"bin",
-+		"usr",
-+		"usr/lib",
-+		"usr/lib/debug",
-+		"usr/lib/debug/bin",
-+	};
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(subdirs); i++) {
-+		scnprintf(path, sizeof(path), "%s/%s", symfs, subdirs[i]);
-+		if (mkdir(path, 0700) && errno != EEXIST)
-+			return -1;
-+	}
-+	return 0;
-+}
-+
-+static void remove_symfs_dirs(const char *symfs)
-+{
-+	char path[PATH_MAX];
-+	const char *const subdirs[] = {
-+		"usr/lib/debug/bin",
-+		"usr/lib/debug",
-+		"usr/lib",
-+		"usr",
-+		"bin",
-+	};
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(subdirs); i++) {
-+		scnprintf(path, sizeof(path), "%s/%s", symfs, subdirs[i]);
-+		rmdir(path);
-+	}
-+	rmdir(symfs);
-+}
-+
-+static int test__dso_data_multi_type(struct test_suite *test __maybe_unused,
-+				     int subtest __maybe_unused)
-+{
-+	char symfs[] = "/tmp/perf-test-symfs-XXXXXX";
-+	char bin_path[PATH_MAX], dbg_path[PATH_MAX];
-+	const char *saved_symfs = symbol_conf.symfs;
-+	struct machine machine;
-+	struct dso *dso = NULL;
-+	long nr_end, nr = open_files_cnt();
-+	size_t bin_size = TEST_FILE_SIZE;
-+	size_t dbg_size = TEST_FILE_SIZE / 2;
-+	int fd1 = -1, fd2 = -1;
-+	u8 buf[32];
-+	ssize_t n;
-+	int ret = TEST_FAIL;
-+
-+	if (!mkdtemp(symfs)) {
-+		perror("mkdtemp failed");
-+		return TEST_FAIL;
-+	}
-+
-+	reset_fd_limit();
-+	memset(&machine, 0, sizeof(machine));
-+	dsos__init(&machine.dsos);
-+
-+	scnprintf(bin_path, sizeof(bin_path), "%s/bin/multi_test", symfs);
-+	scnprintf(dbg_path, sizeof(dbg_path), "%s/usr/lib/debug/bin/multi_test.debug", symfs);
-+
-+	if (create_symfs_dirs(symfs))
-+		goto out_cleanup;
-+
-+	if (write_test_file(bin_path, bin_size, 1) ||
-+	    write_test_file(dbg_path, dbg_size, 100))
-+		goto out_cleanup;
-+
-+	symbol_conf.symfs = symfs;
-+
-+	dso = dso__new("/bin/multi_test");
-+	if (!dso) {
-+		pr_debug("Failed to get dso\n");
-+		goto out_cleanup;
-+	}
-+	dso__set_binary_type(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
-+	dso__set_bintype_searched(dso);
-+	if (dsos__add(&machine.dsos, dso)) {
-+		pr_debug("Failed to add dso\n");
-+		goto out_cleanup;
-+	}
-+
-+	/* Check separate sizes per binary type. */
-+	if (dso__data_size(dso, &machine, DSO_BINARY_TYPE__SYSTEM_PATH_DSO) !=
-+	    (off_t)bin_size) {
-+		pr_debug("Wrong binary size\n");
-+		goto out_cleanup;
-+	}
-+	if (dso__data_size(dso, &machine, DSO_BINARY_TYPE__FEDORA_DEBUGINFO) !=
-+	    (off_t)dbg_size) {
-+		pr_debug("Wrong debuginfo size\n");
-+		goto out_cleanup;
-+	}
-+
-+	/* Check separate fds per binary type. */
-+	if (!dso__data_get_fd(dso, &machine,
-+			      DSO_BINARY_TYPE__SYSTEM_PATH_DSO, &fd1)) {
-+		pr_debug("Failed to get binary fd\n");
-+		goto out_cleanup;
-+	}
-+	dso__data_put_fd(dso);
-+	if (!dso__data_get_fd(dso, &machine,
-+			      DSO_BINARY_TYPE__FEDORA_DEBUGINFO, &fd2)) {
-+		pr_debug("Failed to get debuginfo fd\n");
-+		goto out_cleanup;
-+	}
-+	dso__data_put_fd(dso);
-+	if (fd1 < 0 || fd2 < 0 || fd1 == fd2) {
-+		pr_debug("Expected distinct fds\n");
-+		goto out_cleanup;
-+	}
-+	if (!dso__data_is_open(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
-+		pr_debug("Binary type should be open\n");
-+		goto out_cleanup;
-+	}
-+	if (!dso__data_is_open(dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("Debuginfo type should be open\n");
-+		goto out_cleanup;
-+	}
-+
-+	/* Read and cache distinct data at the same offset for each type. */
-+	for (int iter = 0; iter < 2; iter++) {
-+		n = dso__data_read_offset(dso, &machine, DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
-+					  0, buf, sizeof(buf));
-+		if (n != sizeof(buf)) {
-+			pr_debug("Wrong binary read size\n");
-+			goto out_cleanup;
-+		}
-+		for (size_t i = 0; i < sizeof(buf); i++) {
-+			if (buf[i] != (u8)((i + 1) % 251)) {
-+				pr_debug("Wrong binary data\n");
-+				goto out_cleanup;
-+			}
-+		}
-+
-+		n = dso__data_read_offset(dso, &machine, DSO_BINARY_TYPE__FEDORA_DEBUGINFO,
-+					  0, buf, sizeof(buf));
-+		if (n != sizeof(buf)) {
-+			pr_debug("Wrong debuginfo read size\n");
-+			goto out_cleanup;
-+		}
-+		for (size_t i = 0; i < sizeof(buf); i++) {
-+			if (buf[i] != (u8)((i + 100) % 251)) {
-+				pr_debug("Wrong debuginfo data\n");
-+				goto out_cleanup;
-+			}
-+		}
-+	}
-+
-+	/* Error on one binary type must not affect other types on the same DSO. */
-+	n = dso__data_read_offset(dso, &machine, DSO_BINARY_TYPE__UBUNTU_DEBUGINFO,
-+				  0, buf, sizeof(buf));
-+	if (n >= 0) {
-+		pr_debug("Missing type should fail\n");
-+		goto out_cleanup;
-+	}
-+	if (dso__data_status(dso, DSO_BINARY_TYPE__UBUNTU_DEBUGINFO) !=
-+	    DSO_DATA_STATUS_ERROR) {
-+		pr_debug("Missing type should have error status\n");
-+		goto out_cleanup;
-+	}
-+	if (dso__data_status(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO) !=
-+	    DSO_DATA_STATUS_OK) {
-+		pr_debug("Binary type status should remain OK\n");
-+		goto out_cleanup;
-+	}
-+	if (dso__data_status(dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO) !=
-+	    DSO_DATA_STATUS_OK) {
-+		pr_debug("Debuginfo type status should remain OK\n");
-+		goto out_cleanup;
-+	}
-+
-+	/* Closing the DSO closes all open binary types. */
-+	dso__data_close(dso);
-+	if (dso__data_is_open(dso, DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("Debuginfo type should be closed\n");
-+		goto out_cleanup;
-+	}
-+	if (dso__data_is_open(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
-+		pr_debug("Binary type should be closed\n");
-+		goto out_cleanup;
-+	}
-+
-+	ret = TEST_OK;
-+
-+out_cleanup:
-+	if (dso) {
-+		dso__data_close(dso);
-+		dso__put(dso);
-+	}
-+	symbol_conf.symfs = saved_symfs;
-+	dsos__exit(&machine.dsos);
-+	unlink(bin_path);
-+	unlink(dbg_path);
-+	remove_symfs_dirs(symfs);
-+
-+	nr_end = open_files_cnt();
-+	pr_debug("nr start %ld, nr stop %ld\n", nr, nr_end);
-+	TEST_ASSERT_VAL("failed leaking files", nr == nr_end);
-+	return ret;
-+}
-+
-+static int test__dso_data_multi_type_cache(struct test_suite *test __maybe_unused,
-+					   int subtest __maybe_unused)
-+	__context_unsafe(/* single-threaded test */)
-+{
-+	char symfs[] = "/tmp/perf-test-symfs-cache-XXXXXX";
-+	const char *saved_symfs = symbol_conf.symfs;
-+	struct rlimit saved_rlim;
-+	struct machine machine;
-+	long nr_end, nr = open_files_cnt();
-+	int dso_cnt = 0, limit, i, fd;
-+	char path[PATH_MAX];
-+	int ret = TEST_FAIL;
-+
-+	if (getrlimit(RLIMIT_NOFILE, &saved_rlim))
-+		return TEST_FAIL;
-+
-+	if (!mkdtemp(symfs)) {
-+		perror("mkdtemp failed");
-+		return TEST_FAIL;
-+	}
-+
-+	reset_fd_limit();
-+	memset(&machine, 0, sizeof(machine));
-+	dsos__init(&machine.dsos);
-+
-+	if (create_symfs_dirs(symfs))
-+		goto out_cleanup;
-+
-+	limit = nr * 4;
-+	if (set_fd_limit(limit))
-+		goto out_cleanup;
-+
-+	/* This is our internal dso open FDs limit (limit / 2). */
-+	dso_cnt = limit / 2;
-+	if (dso_cnt < 4)
-+		goto out_cleanup;
-+
-+	symbol_conf.symfs = symfs;
-+
-+	for (i = 0; i < dso_cnt; i++) {
-+		struct dso *dso;
-+		char name[64];
-+
-+		scnprintf(name, sizeof(name), "/bin/dso_%d", i);
-+		scnprintf(path, sizeof(path), "%s%s", symfs, name);
-+		if (write_test_file(path, DSO__DATA_CACHE_SIZE, i))
-+			goto out_cleanup;
-+
-+		if (i == 0) {
-+			scnprintf(path, sizeof(path), "%s/usr/lib/debug%s.debug", symfs, name);
-+			if (write_test_file(path, DSO__DATA_CACHE_SIZE, i + 50))
-+				goto out_cleanup;
-+		}
-+
-+		dso = dso__new(name);
-+		if (!dso)
-+			goto out_cleanup;
-+		dso__set_binary_type(dso, DSO_BINARY_TYPE__SYSTEM_PATH_DSO);
-+		dso__set_bintype_searched(dso);
-+		if (dsos__add(&machine.dsos, dso)) {
-+			dso__put(dso);
-+			goto out_cleanup;
-+		}
-+		dso__put(dso);
-+	}
-+
-+	/* Open two binary types on dsos[0] (uses 2 fds). */
-+	if (!dso__data_get_fd(machine.dsos.dsos[0], &machine,
-+			      DSO_BINARY_TYPE__SYSTEM_PATH_DSO, &fd)) {
-+		pr_debug("failed to open binary type on dsos[0]\n");
-+		goto out_cleanup;
-+	}
-+	dso__data_put_fd(machine.dsos.dsos[0]);
-+	if (!dso__data_get_fd(machine.dsos.dsos[0], &machine,
-+			      DSO_BINARY_TYPE__FEDORA_DEBUGINFO, &fd)) {
-+		pr_debug("failed to open debuginfo type on dsos[0]\n");
-+		goto out_cleanup;
-+	}
-+	dso__data_put_fd(machine.dsos.dsos[0]);
-+
-+	/* Open 1 fd each on dsos[1..dso_cnt-3], reaching dso_cnt - 1 open fds total. */
-+	for (i = 1; i < dso_cnt - 2; i++) {
-+		fd = dso__data_fd(machine.dsos.dsos[i], &machine);
-+		if (fd <= 0) {
-+			pr_debug("failed to get fd\n");
-+			goto out_cleanup;
-+		}
-+	}
-+
-+	if (!dso__data_is_open(machine.dsos.dsos[0], DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
-+		pr_debug("dsos[0] binary should be open\n");
-+		goto out_cleanup;
-+	}
-+	if (!dso__data_is_open(machine.dsos.dsos[0], DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("dsos[0] debuginfo should be open\n");
-+		goto out_cleanup;
-+	}
-+
-+	/* Opening 1 more DSO hits fd_limit and must close BOTH fds on dsos[0]. */
-+	fd = dso__data_fd(machine.dsos.dsos[dso_cnt - 2], &machine);
-+	if (fd <= 0) {
-+		pr_debug("failed to get fd\n");
-+		goto out_cleanup;
-+	}
-+
-+	if (dso__data_is_open(machine.dsos.dsos[0], DSO_BINARY_TYPE__SYSTEM_PATH_DSO)) {
-+		pr_debug("failed to close dsos[0] binary\n");
-+		goto out_cleanup;
-+	}
-+	if (dso__data_is_open(machine.dsos.dsos[0], DSO_BINARY_TYPE__FEDORA_DEBUGINFO)) {
-+		pr_debug("failed to close dsos[0] debuginfo\n");
-+		goto out_cleanup;
-+	}
-+
-+	/* Reopening both types on dsos[0] must work cleanly. */
-+	{
-+		u8 buf[16];
-+
-+		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
-+					  DSO_BINARY_TYPE__SYSTEM_PATH_DSO,
-+					  0, buf, sizeof(buf)) != sizeof(buf)) {
-+			pr_debug("failed to reread dsos[0] binary\n");
-+			goto out_cleanup;
-+		}
-+		if (buf[0] != 0) {
-+			pr_debug("wrong reopened binary data\n");
-+			goto out_cleanup;
-+		}
-+		if (dso__data_read_offset(machine.dsos.dsos[0], &machine,
-+					  DSO_BINARY_TYPE__FEDORA_DEBUGINFO,
-+					  0, buf, sizeof(buf)) != sizeof(buf)) {
-+			pr_debug("failed to reread dsos[0] debuginfo\n");
-+			goto out_cleanup;
-+		}
-+		if (buf[0] != 50) {
-+			pr_debug("wrong reopened debuginfo data\n");
-+			goto out_cleanup;
-+		}
-+	}
-+
-+	ret = TEST_OK;
-+
-+out_cleanup:
-+	symbol_conf.symfs = saved_symfs;
-+	down_write(&machine.dsos.lock);
-+	for (unsigned int j = 0; j < machine.dsos.cnt; j++)
-+		dso__data_close(machine.dsos.dsos[j]);
-+	up_write(&machine.dsos.lock);
-+	dsos__exit(&machine.dsos);
-+
-+	for (i = 0; i < dso_cnt; i++) {
-+		scnprintf(path, sizeof(path), "%s/bin/dso_%d", symfs, i);
-+		unlink(path);
-+		if (i == 0) {
-+			scnprintf(path, sizeof(path), "%s/usr/lib/debug/bin/dso_0.debug", symfs);
-+			unlink(path);
-+		}
-+	}
-+	remove_symfs_dirs(symfs);
-+	setrlimit(RLIMIT_NOFILE, &saved_rlim);
-+	reset_fd_limit();
-+
-+	nr_end = open_files_cnt();
-+	pr_debug("nr start %ld, nr stop %ld\n", nr, nr_end);
-+	TEST_ASSERT_VAL("failed leaking files", nr == nr_end);
-+	return ret;
-+}
-+
-+
- static struct test_case tests__dso_data[] = {
- 	TEST_CASE("read", dso_data),
- 	TEST_CASE("cache", dso_data_cache),
- 	TEST_CASE("reopen", dso_data_reopen),
-+	TEST_CASE("multiple binary types", dso_data_multi_type),
-+	TEST_CASE("multiple binary types cache limit", dso_data_multi_type_cache),
- 	{	.name = NULL, }
- };
+ 	if (ret == -1) {
+ 		mutex_lock(dso__lock(dso));
+-		ret = dso__binary_type(dso);
++		dso__set_binary_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
++		ret = DSO_BINARY_TYPE__NOT_FOUND;
+ 		dso__set_bintype_searched(dso);
+ 		mutex_unlock(dso__lock(dso));
+ 	}
+@@ -977,6 +979,9 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
+ {
+ 	int ret;
  
++	if (dso__bintype_searched(dso))
++		return dso__binary_type(dso);
++
+ 	mutex_lock(&dso__data_open_lock);
+ 	ret = __dso__find_binary_type(dso);
+ 	mutex_unlock(&dso__data_open_lock);
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 75483598e093fb1b..207e62dd86635659 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -369,7 +369,6 @@ DECLARE_RC_STRUCT(dso) {
+ 	 * the binary or the debug file.  Let's separate them.
+ 	 */
+ 	enum dso_binary_type	symtab_type:8;
+-	enum dso_binary_type	binary_type:8;
+ 	enum dso_binary_type	dbginfo_type:8;
+ 	enum dso_space_type	kernel:2;
+ 	enum dso_swap_type	needs_swap:2;
+@@ -384,8 +383,9 @@ DECLARE_RC_STRUCT(dso) {
+ 	u8		 short_name_allocated:1;
+ 	u8		 long_name_allocated:1;
+ 	u8		 is_64_bit:1;
+-	u8		 bintype_searched:1;
+ 	u8		 debuginfo_searched:1;
++	u8		 binary_type;
++	bool		 bintype_searched;
+ 	bool		 loaded;
+ 	/* Under the DSO lock. */
+ 	enum dso_lazy_names lazy_names;
+@@ -989,12 +989,12 @@ static inline void dso__set_binary_type(struct dso *dso, enum dso_binary_type bt
+ 
+ static inline bool dso__bintype_searched(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->bintype_searched;
++	return __atomic_load_n(&RC_CHK_ACCESS(dso)->bintype_searched, __ATOMIC_ACQUIRE);
+ }
+ 
+ static inline void dso__set_bintype_searched(struct dso *dso)
+ {
+-	RC_CHK_ACCESS(dso)->bintype_searched = 1;
++	__atomic_store_n(&RC_CHK_ACCESS(dso)->bintype_searched, true, __ATOMIC_RELEASE);
+ }
+ 
+ static inline bool dso__is_vmlinux(const struct dso *dso)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
