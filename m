@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931481;
-	b=vTo78KdMVFvkqmNNSfsQSQ+cbeGmFWV2Ho0F5pqpKPkm9+OsPFshaC3S6xdU9CHU+c9A
-	 GeNB4UbiQPlrijMfHjenu9ut75zi50rDLn9biyu9ai3RZZdX8xchNLtmTrwWH8pqf2UdH
-	 HCacASqKTefS6Hc7W5g6G1+dguDMRvSq1U9uTtWmbOm7svbBgkXkZVU24SI522czEFKD0
-	 IMZNi3E1GzYwuDeeCYt5DpLO36CaXkX8DuIzUl1Dsn1Fpq+DP3S7d8WhzFgFPwQ3xR7yt
-	 43g9dD6LdsJd6ph6EIGGaRuwhXc7ClQePi9N6/44ufTht1RK6yrTy41ZAIxiMX8yyfA==
+	t=1796931540;
+	b=tkGCClx2zV5d8lPd+jUjfGdg9YA1k7Oa0kcfYYP6tb+3aXrFyjrOw1+X8OaUuaEXOMZ+
+	 t48GzJ9c1GGaxr7Qu7YohjuQGSuq0rvhgCQsudVDnX5FbbL59J7CdAD/kduoZxxVjayoU
+	 0PpTIVhiZbqk9H3IPxzPRl1u0q9zi45+xjDraUntxMmdX4a1JGoolNymht6vbhFo7M0YL
+	 k4o1EjrYdiMCKDDt9dqc7v3BsgMAO2Rte8ZIbsEtgI4YzXHF7O6COUgToc+yCqUOdRc4I
+	 co+fZYUqPcMH7spStZmrlxrTLtB8pg4L66dTGKLi2f1D0LeM8KIKp6GdI/ttUjVgzwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931481;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=vXYrcdupSzHym0FOj6gVnwXjnArDu/Vdz29BJKMlnmI=;
-	b=MoP5POJAvT1TQtNXK6CCYqwUCBKdExArk76ksEjrkTg/fSBIyOebWnIJDJqFGh2KHc2+
-	 cGozR4gr+9X+p6yTexy96gOU2X5bCcMfDG6l2nqPxFsGP3x70gYc1kPfcBgUpHDcGgHRE
-	 1RhRgDJmSV2mGtq1Kpx08gMl4Z1kHnHKGKdby0bP2YukTsK75sA5eQ2HflEmCw9YFToCg
-	 y73VZLGZWIfF6gihtQ8ocNCXHjh3chAQQozXuRf3FmQky4zhw+j9gUNluhga434FNR6H+
-	 076NkcX9VZd4HBkjs9DKctP9vxfjeiQ0mAZUyRFsody1DYRZs21HIRAhkZSWBvdNlhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931540;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:From:In-Reply-To:Cc:
+	 Date:Message-Id:References:To:X-Mailer:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-JNJ;
+	bh=b/jMxX18tyH9JR74aGF5q/QtBDassvegRRGPRqIIBJQ=;
+	b=17Ib1zq1YiJ6KZchORcj6oT6Wf3N1p6Yz6C4/9s+htLt45nE9+5NhmP06fGpdcHNc6m3
+	 yuwXgANBFiJAfox9qBlAq9SuMsAyB54ZipXo0jgi3x3AUJJNo9v71f4EwIVBDMha7szB2
+	 hrvaLmOfNbJ02DdRPb4LWxXLES9Bc4h/PqefsKPrKU/qxxj4pI03myRo1RaUr66zZovq7
+	 jX+3WQwZGZZsExzu8X9g1l1sDwMPPyFrgk7LdCZEr5V2icFBuRXXyz70mBeTecogorc32
+	 EAy8SReuxbJFdRLkHxDJa74MQ4eBXpe+fWABvzCSfMPGlYBjhMsuR36FjWdgLWKgbbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzgh8IsG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=damex.org;
+	spf=pass smtp.mailfrom=damex.org;
+	dkim=pass header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=MjaVI541;
+	arc=none smtp.remote-ip=57.103.68.157
+Received: from outbound.mr.icloud.com (mr-2002d-snip4-4.eps.apple.com [57.103.68.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88DA606A31D;
-	Thu, 10 Dec 2026 19:38:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B77606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08B77606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=damex.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damex.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzgh8IsG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AA01F00A04;
-	Thu, 10 Dec 2026 19:38:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796931481;
-	bh=vXYrcdupSzHym0FOj6gVnwXjnArDu/Vdz29BJKMlnmI=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Gzgh8IsGR+ghB9rLuMFhROFzQOy7jMHkAVhXzzKbVzBBp1RFsDwV3SfTUxPdkO7il
-	 Hlc15iyZ5rUoKbX+ZZlYz9JwKgvjHp+Lp4VBAgCX5wlo8gxQ7kPWIVBsBAsKvDmtU6
-	 TJ/XVPUJVFEAODROav4mvyRaRMPVcBn+Eb/itTpTd065/TSx/u3CaoJsNS60HzDlQh
-	 VzglMP2+2U2kIROp0hbDEA/2CVYj9wCCY+QoRVwQwReOIABL4i0E0esAiJs9mS4Y/a
-	 kpGd+qU5Ou6GsDSXKpFGP750/StplXX2QdVrsME3c0K58gFW6+l22susBxUej8woLn
-	 BggQIMIQXvSNg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 68B91780043;
-	Thu, 10 Dec 2026 14:38:00 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 14:38:00 -0500
-X-ME-Sender: <xms:mP8aazzhX39bHJAUbnrVrDaLcuogkuy9zsv9Fw9PMtHJdKI2lUn8dg>
-    <xme:mP8aa2GiDec4Lz9uUVUxzCcRvCf26qAAOLrSBS3eZUA4Ble0XE42sMyKwCVoBTtWv
-    COrZPYIVPmphWqD5l17wrayOTOTSXAlyXFUUvv2s5DZAln22w_nU-NX>
-X-ME-Proxy-Cause: dmFkZTEIxZsKMVSw/syZmW6698GQtuD61FAaHANj2tZ+gVWC1VxiFTqKDYdrpczIBl4WBH
-    0xkxzZF7l2lurTq158RU73fRRvQQerf09B4xU2mILqQwVXT0vVp8DIBEJlUq7D5A6VKH8V
-    j+hiFR38Tj/QSEoHfxbmY8yPZj5qOKDV/5NzDoXQzWIWhwQfy3x6wUbUGtGvRle/YURafg
-    UezQaiHDP02c10qiVVBz691c0KE36ykiy/J/X67/9EGLY+yqtmBYhsMErr/cSXKi3NLryR
-    qh3+8U1RdCDSMYViO48kQDu4o7J2FKa2vCeJSfv2pHUuJ+fuvZs3ReTy90rA+HEcWBONGL
-    NNqW+HOowwVrXqCAP1svtoclZl4GB/lHrgfa02z3W2TkL4ASDr8q8L7MzIHJHKBeIPfDkP
-    m/FvnK3ttRN0laaEdVqSFgPKlZsRAU5ZEQKiqH2M1OgR4jS2CKROKoSWvLIl3KXQzkNJ50
-    /EFgYXog8q55TQJ0w8v83dt/qNNY4jXMxckU1pKiUmgFFnFCptxyNVQpTZu+MDvxa3OAZc
-    mO2R6ZQUfxpaDR5FRK0Hv3aPjDX/V7MbynfQyJYGijALs/HWYZvEAk4VWNkagoyDOYWxF5
-    fAAL3FjsziMhpB422ICYaG3G7BNnYmGvwmYbc6UPi2nVvXxD+wODW6Dtk5wg
-X-ME-Proxy: <xmx:mP8aa_fsA3Swmzusjayhr29O4MJprKonsD8ldAWIxR_lstPegJCaBw>
-    <xmx:mP8aa7NGSGv2dLPcWWiUJQXmsxP913hkYfukBGmcJs-lj7UxGK9qWQ>
-    <xmx:mP8aazVVD5iGbAlVoB1Q_c0DtplIZijVcmZob8IUpTRtpAFjRIx8hw>
-    <xmx:mP8aazz2YsqHnjjZyFUi1SJrL7nuENd-CpFysY_qrMgXLAp2jO0rpg>
-    <xmx:mP8aa6-BJ6YcOKfipiOrm4z-NDTVZouLnvnvacSeZHkEbX0ZFzm7Plgd>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 18763F60088; Thu, 10 Dec 2026 14:38:00 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=MjaVI541
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-60-percent-6 (Postfix) with ESMTPS id 3425418011CB;
+	Thu, 10 Dec 2026 19:38:58 +0000 (UTC)
+X-ICL-RepId: 01a26177-4cea-774b-9c61-2dbb81ef57cb
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=damex.org; s=sig1; t=1796931539; x=1828467539; bh=b/jMxX18tyH9JR74aGF5q/QtBDassvegRRGPRqIIBJQ=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=MjaVI5418qsx1XD4lZBOAoIWPLQvztiJKY9v0v+wlLupOSPW5N/K3rN+OK+NfynpQaKCXpDNc7YZHkw25YBGT06Gcc51YBozT5H+OGXAvx/lSvZc/JHcTMy6Ok8A32M1KdzUTMdqip/ukxqPXe/XHr62tZ0b7Q7lPXop/s5spnmZF4CovqBVR+dmTQVYJJ6FiZXTPsmdRSU2fQvcdx8hGcVvGbs1uMJERd/Mh7rz/qdL3JsOdxKIntBL46C0YMfruBDTTPqOy8AvQFJ9efMivwPukPcvD+yIMTsb4Sl/mqFeXm0UPy/4eIetJYg/CDNPuwyGEa19aHSW47tZaXksKw==
+mail-alias-created-date: 1762459955661
+Received: from smtpclient.apple (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-60-percent-6 (Postfix) with ESMTPSA id 9EFCF1801BD6;
+	Thu, 10 Dec 2026 19:38:57 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,74 +55,158 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AhJsTuRoKwKR
-Date: Thu, 10 Dec 2026 14:37:38 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Mario Limonciello" <mario.limonciello@amd.com>,
- "Joerg Roedel" <joro@8bytes.org>, "Vasant Hegde" <vasant.hegde@amd.com>,
- iommu@lists.linux.dev
-Cc: "Suravee Suthikulpanit" <suravee.suthikulpanit@amd.com>,
- "Alex Deucher" <alexander.deucher@amd.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Will Deacon" <will@kernel.org>, "Robin Murphy" <robin.murphy@arm.com>,
- linux-kernel@vger.kernel.org
-Message-Id: <53c0ba9e-0299-40a5-9e33-87255ab16cc1@app.fastmail.com>
-In-Reply-To: <c76272b9-49bc-4d0d-b212-8536f7e46cf8@amd.com>
-References: <20261210190452.31717-1-mason@kernel.org>
- <c76272b9-49bc-4d0d-b212-8536f7e46cf8@amd.com>
-Subject: Re: [PATCH] iommu/amd: Keep PerfOpt off while an iGPU is assigned
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert between mW and uA
+From: Roman Kuzmitskii <roman@damex.org>
+In-Reply-To: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
+Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, maxime.chevallier@bootlin.com,
+ thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org
+Date: Fri, 11 Dec 2026 02:38:44 +0700
+Message-Id: <89BDB1B7-5D9D-4948-9B09-E6EEC7370A35@damex.org>
+References: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3OCBTYWx0ZWRfXxfp9glCRfy8b
+ Ar7iVUm5LFCQCpaosEZwZCo8wMsLRMIjr7Eqkju8vEapnUhKMt4Zrrzbbr5g1VAnXCtUmX2HHaj
+ JgOZr43QR7Q1B5Z8ah7/exmkeAigM+4=
+X-Authority-Info-Out: v=2.4 cv=R6KWitRX c=1 sm=1 tr=0 ts=6b1affd2
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22
+ a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8 a=8cOWpgTQq1IKlTZRfOkA:9 a=QEXdDO2ut3YA:10
+ a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-ORIG-GUID: kOYJaNqFKYXohAd-z0Gsg5a_5yTh0nkl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3OCBTYWx0ZWRfX++vVJegHgM69
+ ZV+PN1QaANmyq7h7/6FbGLI/N+VjChg9g7ecpzn0QWOWvO3HRpiphywAuFlgLyGtv/dtVoL+RvZ
+ 4xSPgAqYXchUWOUgjp6s/dQh1tGLIizsLX35BRkvrix4IlXAA+XXh1C+1MI2T39PnxCpChn4rNw
+ yYbfB1GAmsB7YdfWEyRX9iPaDLx9Tet+eulfvvWNgekP/o7x/pHUtbzvpDNJykBp8IKFShzDaYy
+ eu3dcjyodBXqyNUXwR9puPigjMVAnp/neDahismQriFgcMhASpDp9vs/7ZwH7AaWUbQXHJQ49XD
+ T1/9g+SozU68+1Vwdc+IKKRh1lxeF+31WxvogABoWmc06BcCBUpM2+uyP3Ysng=
+X-Proofpoint-GUID: kOYJaNqFKYXohAd-z0Gsg5a_5yTh0nkl
+X-JNJ: AAAAAAABPrpwL6lRX4BURUBf//8YNORP4qmCW1TKymQv+q6mZyvsfoxrhFrXPTQGy+kuBt
+ WsPPWucMr3zLetfw6LbraGVvfK7V+W5f/x5+5rTOCRRIgHrCFQLt6Ck5i+i5P9wXeqKdCB
+ 7trShomSt7bAkx+JIIF3/0uFaCVsjSSh4Xx7+HG9kPxqzlY/+rFBcSi1qA0q7B7DGGyIr5
+ THyO90Q/GDa6x/cB+OuRKyV89NkioZ+0SvU0A0/A0zSIKRR8rZ2D0LWTzrfgAe7hkLpJHJ
+ f8OmZQLDthkqeKjAqfyn5iI8IernuPSqYcVHcKIC5SmAtTUeO2dv656KfrHfYWWDhLWHWo
+ puH+1MgCTtDo3evmyC8YlTAjVKTOV2ei2gsdwe5E93CdcJJEjYFrQL27Cb/LM1ExvlG1gI
+ eCXjOls02zOgdqs3xo9c43qCb7OYvVOErfMG/ny83E5Y6BzCNuD4jQCHCNavVbW+wtnIqA
+ hy1nCO8ECETHmjtKoBmu63c4AwBhbZMgHfQN5I4fpvyU/X9qDG431CGFCQZO+XwppV74I8
+ zrA0BfIxVK+MM5qLVYLHm/7s+KKt3JldS1+fmZJDKMWeG/GCuyPetboArhAkA27vl9QykD
+ rDWLsa1b2zXvqf3htjkbYprM4CADYcoFmf1YSPMzPun8o2zOnMpHwlgJYCSoePRbj+G2Dm
+ pAy6tzO7berFiQpSE/R7qjEALLA2fJqOV205fmolwWSjb1BKEN+1/RD3fLCPYyr/pbipf5
+ MbuYLck8QwM7Kb8A5wWY23TM8g8INDKZ5GkOqbHN3AomhbeHlXUvk2svuxOcCEvj+6X8bq
+ H0j2D+gU3fzIPUnLhzrqotRM/O2SNgu9DuqCMnkwrz5HTF/UXPNUhVKggYb+bHeRFF01E/
+ tZhIT/Ge8oGAH3DFne8q5/qjmj4RL3bcEnnkcdVo8o76e4gA6aubNzuLxVMNfTzkrvYWwJ
+ 0UsIg59OjsCtsIT4Kved9NmqChcteOATeMbqPTEzhsHBOlOUAXDr69cyzrr1NvGMFhVfAc
+ fs/i7kjal4nWnXvB25kE4l4/m1X38ZTtkhPHcDk27dITehQn73VSLxAwqDWqg6Zr8qA5lK
+ 9QHB6yjlz77kdE3t0cfIS3rAadNuYHLGGQsjyDHwu6YU4u+29iJlrgYCDjIXc9ird6A32b
+ AdWq7aw8t4PaONX5taklmLK6WSaML1skm31bl2JLsRXTOYoAOrVLfihmiPafDun3GOSgyy
+ peD26WdkxA9McKOoI61E+uvKkFJ3Bh0SH/2duA79OZ4nlqEh01XJBj9gTRNQxd5c5W0pIj
+ jzXnqiBVK/aDCL4fI6qFutz7XriKYYU0GHVnQ+qzQxjmo12huTidbjS/r/vuPEpSvdPKSI
+ k/BKm2I652P5cC4KpN3Zmg+LIF8Co0wzw8gba1qPXUbsxvAmwlgVHq2RXeKsaBT3OCUzs+
+ XuYQpA+hmnk2KYaZGHTER0/1gDpfjnpt6rgl+wtgce2u5vgxnCvBxqmcoENVjBWwtslrH6
+ w0iinBlBigFYtYZ2LDmzrg==
 
-On Thu, Dec 10, 2026, at 2:26 PM, Mario Limonciello wrote:
-> On 12/10/26 13:21, Chris Mason wrote:
->> The driver turns off translation for a guest's integrated GPU when an
->> older discrete AMD GPU is returned to the host.
->> 
->> set_device_perfopt() assumes that only the integrated GPU toggles
->> PerfOpt, a per-IOMMU bit that lets this GPU bypass translation. But the
->> driver misidentifies older discrete GPUs as integrated, so they toggle
->> it too:
->> 
->>      integrated GPU is assigned to a guest
->>        blocked_domain_attach_device()    /* PerfOpt off */
->>      discrete GPU is returned to the host
->>        amd_iommu_identity_attach()       /* PerfOpt on again */
->> 
->> The fix used here is to keep PerfOpt off unless every GPU that might be
->> integrated is in the identity domain. The discrete GPUs that radeon and
->> amdgpu list are recognized by device ID, and no longer turn PerfOpt on
->> or off.
->> 
->> Fixes: b32ecac779bb ("iommu/amd: Enable PerfOpt automatically for integrated GPUs")
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> ---
->> This is an AI generated fix for a regression in v7.4-rc2.  It was only
->> tested in QEMU with an emulated PerfOpt bit, not on real hardware.
->> 
->> Mario's "iommu/amd: Don't force identity mode for dGPUs with a ROM BAR"
->> also avoids the bug for cards that have a ROM BAR, but it looks like it
->> misses cards without one, and virtual functions.  The two patches don't
->> conflict.
->> 
->
-> Hi,
->
-> This was raised to me separatlely by Krzysztof too.
->
-> Can you try this patch instead?
->
-> https://lore.kernel.org/linux-iommu/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
->
-> Thanks,
->
->> https://lore.kernel.org/all/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
+Lets ignore passive poe
 
-Claude mentioned your patch in the notes above.  It's concerned:
+Many devices easily handle +/-20% ir similar spikes. I have devices that han=
+dle between 40v and 57v easily.
 
-"avoids the bug for cards that have a ROM BAR,  but it looks like it misses
-cards without one, and virtual functions."
+Those are rate for 48v on box. 802.3af seem to want 44-57v
 
-I don't have the hardware to test, but happy to drop my version.
-
--chris
+> On Dec 11, 2026, at 00:12, Kory Maincent <kory.maincent@bootlin.com> wrote=
+:
+> =EF=BB=BF
+>=20
+>> On 12/10/26 18:03, Roman Kuzmitskii wrote:
+>> Hi,
+>> Many devices can function at 44v or lower
+>> There are also 24v devices
+>=20
+> Are you talking about passive PoE devices?
+> On these devices there are no standard at all and no negotiation.
+> Theses devices are not supported with the current PSE framework.
+> Or are you talking about active PD devices with hardware design out of the=
+ standard?
+> If they are out of the standard how can the PSE controller detect them?
+>=20
+>>>> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wr=
+ote:
+>>> =EF=BB=BF
+>>>> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
+>>>> Thank you for your contribution! Sashiko AI review found more severe
+>>>> issue(s) in other patches of this series. This mail is only an FYI, in c=
+ase
+>>>> you want to address the nit picks below when you respin.
+>>>> Low priority / nit picks for your consideration:
+>>>> - [Low] The commit message names helpers that are not in the patch.
+>>>> - [Low] Baseline decision: false positive, resolved later in the series=
+.
+>>>> Pre-existing issues:
+>>>> - [Medium] Baseline decision: false (pre-existing, speculative, not
+>>>>   introduced by this patch).
+>>>> --
+>>>> net: pse-pd: Add helpers to convert between mW and uA
+>>>> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
+>>>> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
+>>>> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
+>>>> pse_ethtool_set_pw_limit() now use these helpers.
+>>>>> The conversion between power in mW and current in uA for a given
+>>>>> voltage in uV is done several times in the PSE core and drivers.
+>>>> [Severity: Low]
+>>>> This isn't a bug, but this patch only converts pse_core.c.
+>>>> The driver sites in si3474_pi_get_actual_pw() and
+>>>> tps23881_pi_get_actual_pw() are converted by later patches in this
+>>>> series:
+>>>>   net: pse-pd: si3474: Use new mW/uA conversion helpers
+>>>>   net: pse-pd: tps23881: Use new mW/uA conversion helpers
+>>>> By the end of the series no open-coded conversion is left in
+>>>> drivers/net/pse-pd/. Would it help to say in the commit message that th=
+e
+>>>> drivers are converted in follow-up patches?
+>>>>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+>>>>> conversion code.
+>>>> [Severity: Low]
+>>>> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
+>>>> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message see=
+ms
+>>>> to still use the names from before the v2 "Rename helpers" change. Coul=
+d
+>>>> it be updated to match?
+>>> Yes will fix it.
+>>>>> -    tmp_64 =3D pw_limit;
+>>>>> -    tmp_64 *=3D 1000000000ull;
+>>>>> -    /* uA =3D mW * 1000000000 / uV */
+>>>>> -    uA =3D DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
+>>>>> +    uA =3D pse_mW_to_uA(pw_limit, ret);
+>>>> [Severity: Medium]
+>>>> This is a pre-existing issue, and this patch didn't introduce it. Can t=
+he
+>>>> result of pse_mW_to_uA() overflow the int uA here?
+>>>> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
+>>>> rejected above are 0 and negative values. If the voltage is non-zero bu=
+t
+>>>> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
+>>>> and the truncated value can be negative.
+>>>> For example, tps23881_pi_get_voltage() reports voltage in steps of
+>>>> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
+>>>> range.
+>>> The voltage can't be lower than 44V according to the standard. If it's l=
+ower than that it shouldn't be able to function properly.
+>>> I will add a check on the voltage read by the pi_get_voltage ops in the c=
+ore to prevent such overflow case. I thinks this a theoretical bug.
+>>> Regards,
+>>> --
+>>> K=C3=B6ry Maincent, Bootlin
+>>> Embedded Linux and kernel engineering
+>>> https://bootlin.com
+>=20
+> --
+> K=C3=B6ry Maincent, Bootlin
+> Embedded Linux and kernel engineering
+> https://bootlin.com
