@@ -1,69 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863146;
-	b=C6yCImX4LTAsJpvr98aTOjW7kH6wpyLbrwStVRFqVRfINtTTLVFy7sEWkkPRReA+iCj7
-	 SYfBlji2LNYvQ+XVhZ8muWwLkEmOUjuxp9sq7tAyrm3oLPILAS6VaNoX8t7doTQG2jzEl
-	 3JE31B23lZIBkeNodUF4SxJqAaQWaKWLN9kCWNjeEhVNkfNzOc2dLgEC2WOa2gSXnPxFq
-	 BojNWKSzw+40GAE2uB+HIYC/I1tsBJsRMX+R9QEIYDQk/b0uQcTXk2ZIBBOJRA6SSwp/r
-	 ixtp7YUcIkjbw8oAAksKOUcfUhh3ajWCLO2cJPiD2eRXt9bv/e8jqfyF/NjFJRRtVsg==
+	t=1796863307;
+	b=Z7YgZF2F3qdXAbSukXbMvdC3cpUAH6HQU9Ulm5WL3upyB33Ruc7lZ/V5vobz8l0oyRvu
+	 DltqUB0TkncRPvXzmFR+j0pkfuWNzCpPeDN9r/7iQETad8njjnUs2KaxJbas0EuL5zQe+
+	 +GBHiZTJ4soi9sFZ/JEh4YErzazwKrlqGOwOYHJHzgpVuNVwrKdZMRsFhe5TM39/TO2DW
+	 5TOBHjCq7mzxqE6PCBW/fWS+ak0enGdXviq+c1C9My1Hjv/EkJ4GiKffpIcdV9ddLdxxk
+	 gd0EMDZWe7xtS4XxISAPla13VqReJ3VM+phH6QCdBeiLCblAYWjQHRvi6PFiSWOgVOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863146;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=QycNNjeADzeAQctU6VxP3RsOpDwQGxX4drR/Qb4fUzE=;
-	b=3XUKfVfK/99ZG3m5MpfTgbsXdtpUP+RHF9xr3HLv/0AsUMl+yj4kR8LpHSVnHUXiUolG
-	 YeHjJaI4swV0lBr+VX7ftFq0az32H1IR7mjmT1gXxykZKJAeWZNvPE7EbeRPUK7hqmgL4
-	 Vn3GgRTE/2oQ29H1eweBqZUG8XsU10yIVoH47Hw1XoLa34br6GKoQBY5R2ahcTTqpcJWK
-	 rgo8oxOWr9T5AndwJPiDiyStyI9FiRbW96kqWEtUJHrVhwkVrSKUYvN4FPjrvic9FSLvh
-	 KtCg+P9l8cYfu8YfZgY7z46L3mv4U0XP1iCSdlE5VnSskCegEn0KRA1s10ocdt0g7Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863307;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9Kx2fT1Tb0oFPSmCFcIhc3gD+bi95FSb4Hi7xVMbBms=;
+	b=ANT6Nap/qcldJP2k/KC7cGHfkbaEkWwo41A3N0BqCFiz1gtqJTjSMRjUGw3vKWQhadpP
+	 e6ZOnKF+2FKVzcoxHZe2uEKcbOt0uyclxC4NEf+VPoS3DyxvU7GAOhP/xEv2TurRfgX2a
+	 wjIoKz4etds5tBYSGcmEOoPH95x8EIND/hwPFGAe0zD4d0buuF2lCSD8pmhSJGKLwN2Dn
+	 fv3ILRqZf0d2rKUBCDz0WwmXkeXhyRfMTzU85uNFHK2rYYnR3bf3dsoWqIGAdL2OW1xB9
+	 3LDPoTFiWoQWM3VO9t1Z3D2bE68YhkJ4FCJXNaNRqnj6fITUMhdKGHMG+SlUWG48hfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=euGBOoyB;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoNYVEBe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E27606A31A;
-	Thu, 10 Dec 2026 00:39:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6E27606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8251C606A31A;
+	Thu, 10 Dec 2026 00:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=euGBOoyB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796863143;
-	bh=QycNNjeADzeAQctU6VxP3RsOpDwQGxX4drR/Qb4fUzE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=euGBOoyBTKKKoR0OWaTPdHRCj5Dj5nURM9DHkEgLPgj3zC10EXXqYBfomzXye37N6
-	 Ca11NKmnPSPiGMKfPiEM/QxByitbGpj5uOvqdcLewLVugOZk5zHIhAh8dV8sZj2Tvx
-	 GhpXL81HQx0kp3xUZIzCXeja+ouj0bxiTL8DZDUqGexmPE8Uq65UG6Pwo3JEVgyTOT
-	 h5Fd4y6o+pAxAsCsd+tYtUMZ49BR2JTqdI9jqGBhjHq+BiiAXBd/97dOEkHxD3ncrV
-	 xmcs18i1QKdgoB1MMK1j3PcWsckeZ0F9aimoILLe9xlLkzlep/F57LL2iFspt3bc/z
-	 DNPNiAwo/QpHg==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 6760D6017F;
-	Thu, 10 Dec 2026 08:39:03 +0800 (AWST)
-Message-ID: <b8bce7818a7e3fcdefb6eeb7045b4b256324dab8.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v2] ARM: dts: aspeed: sanmiguel: Disable HSC nodes
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Potin Lai <potin.lai.pt@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski
-	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
-	 <joel@jms.id.au>, Patrick Williams <patrick@stwcx.xyz>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, Cosmo Chou
-	 <cosmo.chou@quantatw.com>, Mike Hsieh <Mike_Hsieh@quantatw.com>, Mik Lin
-	 <Mik.Lin@quantatw.com>, Potin Lai <potin.lai@quantatw.com>
-Date: Thu, 10 Dec 2026 11:09:03 +1030
-In-Reply-To: <20260731-upstream-sanmiguel-remove-hsc-nodes-v2-1-6a954ea49ba8@gmail.com>
-References: 
-	<20260731-upstream-sanmiguel-remove-hsc-nodes-v2-1-6a954ea49ba8@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoNYVEBe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE6A1F0092B;
+	Thu, 10 Dec 2026 00:41:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796863307;
+	bh=9Kx2fT1Tb0oFPSmCFcIhc3gD+bi95FSb4Hi7xVMbBms=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KoNYVEBeApMsKlK61p8p0vIu7F+LEjkLq3DHlYy0fHeGK0iAQDKyoT+NENJApDtrK
+	 /WP20AvZneUFR1gC2sW1BEDogq8JG4cZBrldkkCnw9dCO4umry2ibDrFGQyZ32wwko
+	 16Gle/ygrJ/3X9nFWYBN8T4PhTi/zJvHcGzOvMUEvEuP7EG0HbyhdCrwOGtoY6IfJx
+	 DP8o70Wx5NieplBVzEFnZo1/lCMVL55M1x5ZpbFdYHoxr4D3dg4oYS2lJhw6kIFzMz
+	 6+9NwuP94dKQ1LDBvj9YCElHv3FjnzIU0A9i1Jncp/mBC/zJdDIBlXYqSPO9/aZ1az
+	 HtaYNKRkRoCNA==
+Date: Thu, 10 Dec 2026 00:41:39 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 05/22] ACPI: APEI: GHES: apply read-acknowledge masks
+ directly
+Message-ID: <20261210004139.48a9fa7f@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,104 +80,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-07-31 at 21:33 +0800, Potin Lai wrote:
-> Disable Hot-Swap Controller (HSC) power monitor nodes in the DTS.
->=20
-> Due to design requirements, the HSC driver probing is moved to userspace.
-> Disabling these nodes in the device tree prevents kernel-level automatic
-> driver probing and allows userspace to handle HSC device instantiation.
+On Thu, 03 Dec 2026 13:40:10 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-Alright, but please see my request on v1 too.
+> apei_read() and apei_write() operate on the value described by the Generic
+> Address Structure and already account for its bit offset.
 
-Andrew
+I agreed with the sashiko review, those calls don't account for bit offset.
+They paper over a few corner cases using a check on it being 0 (along with
+a load of other symptoms of broken firmware) but nothing beyond that.
 
->=20
-> Signed-off-by: Potin Lai <potin.lai.pt@gmail.com>
+I suspect that we only don't have a problem here as all firmware is
+setting bit_offset == 0 but if they weren't then fixing this is likely
+to cause regressions.
+
+I'm not sure what we should do here...
+
+Rafael / others:  Any thoughts on how this should be working?
+
+Jonathan
+
+
+
+> Shifting the
+> GHESv2 Read Ack Preserve and Write masks by that offset a second time can
+> modify the wrong bits and fail to acknowledge an error source.
+> 
+> Apply the firmware-provided masks directly to the value returned by
+> apei_read().
+> 
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 > ---
-> Changes in v2:
-> - Set the HSC nodes status disabled instead of removing.
-> - Link to v1: https://patch.msgid.link/20260730-upstream-sanmiguel-remove=
--hsc-nodes-v1-1-f0308eb8a00c@gmail.com
->=20
-> To: Rob Herring <robh@kernel.org>
-> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> To: Conor Dooley <conor+dt@kernel.org>
-> To: Joel Stanley <joel@jms.id.au>
-> To: Andrew Jeffery <andrew@codeconstruct.com.au>
-> Cc: devicetree@vger.kernel.org
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-aspeed@lists.ozlabs.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
-> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts | 8 ++++=
-++++
-> =C2=A01 file changed, 8 insertions(+)
->=20
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts b=
-/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
-> index 3cc6e772cc8c..b4463533d2d2 100644
-> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
-> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
-> @@ -445,45 +445,53 @@ &i2c9 {
-> =C2=A0	pdb_mps_hsc1: power-monitor@10 {
-> =C2=A0		compatible =3D "mps,mp5926";
-> =C2=A0		reg =3D <0x10>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_ti_hsc1: power-monitor@11 {
-> =C2=A0		compatible =3D "ti,lm5066i";
-> =C2=A0		reg =3D <0x11>;
-> =C2=A0		shunt-resistor-micro-ohms =3D <1000>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_mps_hsc2: power-monitor@12 {
-> =C2=A0		compatible =3D "mps,mp5926";
-> =C2=A0		reg =3D <0x12>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_ti_hsc2: power-monitor@13 {
-> =C2=A0		compatible =3D "ti,lm5066i";
-> =C2=A0		reg =3D <0x13>;
-> =C2=A0		shunt-resistor-micro-ohms =3D <321>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_mps_hsc3: power-monitor@14 {
-> =C2=A0		compatible =3D "mps,mp5926";
-> =C2=A0		reg =3D <0x14>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_ti_hsc3: power-monitor@15 {
-> =C2=A0		compatible =3D "ti,lm5066i";
-> =C2=A0		reg =3D <0x15>;
-> =C2=A0		shunt-resistor-micro-ohms =3D <321>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_mps_hsc4: power-monitor@16 {
-> =C2=A0		compatible =3D "mps,mp5926";
-> =C2=A0		reg =3D <0x16>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_ti_hsc4: power-monitor@17 {
-> =C2=A0		compatible =3D "ti,lm5066i";
-> =C2=A0		reg =3D <0x17>;
-> =C2=A0		shunt-resistor-micro-ohms =3D <500>;
-> +		status =3D "disabled";
-> =C2=A0	};
-> =C2=A0
-> =C2=A0	pdb_ioexp_20: gpio@20 {
->=20
-> ---
-> base-commit: c2b9fc3f7091157518a3ac2282a0a8bc797c227a
-> change-id: 20260730-upstream-sanmiguel-remove-hsc-nodes-b99c93ec0d9b
->=20
-> Best regards,
-> --=C2=A0=20
-> Potin Lai <potin.lai.pt@gmail.com>
+>  drivers/acpi/apei/ghes.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+> index dd3a698990e2..6344bfc15a50 100644
+> --- a/drivers/acpi/apei/ghes.c
+> +++ b/drivers/acpi/apei/ghes.c
+> @@ -260,8 +260,8 @@ static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
+>  	if (rc)
+>  		return;
+>  
+> -	val &= gv2->read_ack_preserve << gv2->read_ack_register.bit_offset;
+> -	val |= gv2->read_ack_write    << gv2->read_ack_register.bit_offset;
+> +	val &= gv2->read_ack_preserve;
+> +	val |= gv2->read_ack_write;
+>  
+>  	apei_write(val, &gv2->read_ack_register);
+>  }
+> 
+
