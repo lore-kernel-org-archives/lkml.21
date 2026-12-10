@@ -1,123 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941958;
-	b=iD6X3zq0RJ/BpzazNBye3e4DPRQBI3e3OZOzDu851QmSWYcTeoHEPY9OJJKi3fWa1WHc
-	 qNAcy22LZxseUTIRhzytsCPK5ibbik8Qp1km+dJRiQfYt5dPOZCbD8FlKg0LJq9BgsI6B
-	 kSyqRP6su/6lTUrDWgHT+aNuDlsCo02/o3Yc5FIzcEzxTME00tUmm4pyCaA4oDHZ4kwd9
-	 sW4ZoBRUYU4HhPEZe5BLTi3qB6vPe2C+QXc677QPVDPzFrYo0iZSprul9gSvEgIaJNClb
-	 YqAoQzruHQiK1bGZOLX0eJOD/24jqrZq8Ai+lrLEHp6O4SrVkzw8h212GmUd5hJ6XLg==
+	t=1796942012;
+	b=ayd5g6imYSY45afM9jTuEbm4urjIvhiMFQ5RFikbbME7z4KG/1Er/GWNFEY+YyQGi4Dk
+	 S9SVPzlAQAG15Pyy+lIggAkhzz7wwNEcWMZMrYSZegp59F+QgLbMih/wTVJpatSPR+WNN
+	 jLhw4JgLUfkXbiLOqGhge7EfZG41JjUlDlceZbncanunexmXDcVLm9CJRVr43aQElg4Ny
+	 k9a/iGiLZPRxEUG3icMne1nhpnL6NT1lUPpN/JqiC7weAPMsZdnPJ+xrHe4pxZ1ieUnFH
+	 JMGLqklyCHdKkRm0k+z0ckTJLXJ4qfUgDLu64Kbem2xZDkYwUzKw2yM3kSYrY3S8IFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941958;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zZU4PMxDOxnmJiyRsBEgd3cffdEK8Xpdil8ai3/ENO8=;
-	b=1EqH0P203Th6oOBCWNuMcEd9crAX6B/M/Vya86Smj73eAOvY49Un4vPqXxzYHhsISIUn
-	 4ZqNGGT86Lh0dzOGonyNh7vwl6DT7xfkyTp+E+JGY4KoeV21ZfgkfMN1sMCKPkMD2f6P3
-	 VxIFvJKkFyHE67YKleZ/BFN+RuQmRS6/8IfOoyFl3CkKnHh4HwD6R683YXi2iZ9aICYfo
-	 cEPSGBGBg/fVYezZFAlVdBf6co4QV0QG1lsBOgyr5digIS/gPcBNIB9p6OySDSwirON8H
-	 rPRhQ6J0w3jW6PQnwWalqTq97YdRCOzq0LJjKHosfyisnXq1JFyKKp0KddqQ9C8HotQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZkYGxlxZw2+1cIKrR0pTXKOUO9fl0zz3ZAU5fHAoO9w=;
+	b=dr7fmWgO2W4CRKwQL4D429ceVoUkyX9VZYjtrK6ROgtLE4v47RIIHSXgcGxFIZYhkp3b
+	 UAWDc3O7R8PBoOkCHZn5rlg96oFgRQWG4Bt/826Cx1704evpnMRlc982qmtlT1FqlTCcD
+	 Pwkzje33fPWG68RXEOoCAtFBDi+Kbwv51H/h++1EXXI/BsYHtdNTFcIZeANT2skm75gT9
+	 pj6HjdfNg5pm9AcDwyXO9JBej7wJjP2a/bW6nmPM79/R0yDcnqOtCsDhlQzI4GzddOhxb
+	 hXx6SemXfReprc/ih3pxjV49z1/S9d6rJgQedZOv+gGmMxgO2tHXcQ5SRf8NGnNf+ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=dSt34k0g;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lJaCQXgy;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ws9lbLT;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377BD606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377BD606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78269606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:33:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78269606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=dSt34k0g;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lJaCQXgy
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 89D08EC154C
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:32:36 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Thu, 10 Dec 2026 17:32:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796941956;
-	 x=1797028356; bh=zZU4PMxDOxnmJiyRsBEgd3cffdEK8Xpdil8ai3/ENO8=; b=
-	dSt34k0g5fXtMLx+MdZAzAGiBBew3QOkB77gJLDyNAsIAisO2zQgr/4o4CXzHHwt
-	oj4Fu1qjtz1+Qo5I+oZL2T+m3fybYnAockb08s5ujQA+Xcp404K9kc6NJmcgl5BM
-	HhqQam/govS1AkNPOuX9CC2WJJZvPad4gOWIy7gdKgufWMMP/nDIPmWZItMA5CwL
-	BPIAdGPl9Af+ai7Hr6Ahls99b0Vu0Uridd+zxg/T9JEo6WT4DDzxBplvTdcKr+T2
-	LXEbV9mcpaTCkbMb5kwrUT+3BqtsxBx3hD4nVpM8dbUgDvjW50eUricK8vHYLrse
-	mSDAY9z7jaGAqQ0YF60GRA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796941956; x=
-	1797028356; bh=zZU4PMxDOxnmJiyRsBEgd3cffdEK8Xpdil8ai3/ENO8=; b=l
-	JaCQXgyL1jNceH+R0AZVLFShSRQ754FUYmq52Kx6a2+GYjQ1CF1+43wrm33SHE2w
-	DI5htCid3Ynwg2Zy9veLIKbAEij2qnfEOlTJ1/lCl/IUxs/9LYSopWH1nku1Bti/
-	8JPR9bycP8zD0bM6tUGL8acczlHDdCt589OYa8n5cf6N88haHq8Ku9JV7wPDf+aZ
-	Alubwh5w95x9ygCpbAc9eop5MRtNd9bOFnVjOJQUFxhv8tPNCNZn66tTfa6ee6F5
-	o/fZDgIYYMSuW7P2IKWPeLVnyZ96vu07kjRb3kX0geaxKlUEPNgKaEPkYqoTTe9Z
-	bvKk8hwjcxPzxXkOxjZ7g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796941956; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:XrvuEUZKWWURO/pQqXw8AK3YxylwlJvR4lLXBCODZCShwMd
-	Q3zIkKlU0gngELGXvTnbxuzZ+Yyl4OCwX2+U1ErdMQlOpbSNzQb/tM/VCsQsAmnk
-	LJ0H6+uxTSztlSOHJwsdXV/O6vHSMOYkNo+tDkn/qOyiszoNRPLC8sXtLZEu8nIT
-	pPLfp8buD3vsD5bj0Gj7AsohOk99Ho8kH+hrnDyg+tl0/PbEWIgN3b36wTK5XGaN
-	1gEresFkbtu6EU1O9xRk/JxJ0ierA9pXLRp4LC38Ltva6Myjqa5lVpAzbwviB0SA
-	QnMnqu58/+87tzeI4SZ5xui7DFCjIKgI12EC9Ew==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ebyTfA3Ve6dfvlszskOfx8845fOvQvvYSvr79um6MDQ=:TbNvIEtKFpxbor08SftNulEbcFo46rKYntU123XU4Q0=;
-X-ME-Sender: <xms:hCgbazDjS0JwElWArASlFqLjdE9Kyd9vIO4YLi7YZLd6l-k0wlTi2w>
-    <xme:hCgba6NJXAfve8FP7VT2a-r9ou3KQPjKLB4R19DfRVnh8ec0EntSmO43gnNpjccin
-    rKfwGG2B-f33pc3Oah2F-hf7WMojXAH_3q0xkoPBMqg2ryrbqO3YiE>
-X-ME-Received: <xmr:hCgba8ygbJBL9jmTk_3AYwso8suDKGqpjeSGKlTSDPh1BZ88q9pPWDt7zUyiEQ>
-X-ME-Proxy-Cause: dmFkZTESJvp7csjXZ2XS7QUmkYYBJgyLgAKSmLsjQmJ7f6P1nE49sr/hrTJ2J0ou/QrzQg
-    XSXY+rygDZ2yS57YkEXlncudnkzy6QsUABJ6kH6IHG7dfxWFfI4bctLPFD3iZhukBe16aH
-    7Pr9DXWB9+ZXqqEJW+lnKM64DDby4y0PU/UIIRdG2/NaIpZ5tDVHb2a3/IkFY7sZhWBm7V
-    Top5j06fHbFvdhgb4hhohgT+8ahCLOWIXaRYtSjsYTvuUOpNHp9iEU/H/mL6slqtFztQMr
-    y/PiBYRtu94Z5KdR7Su1i+k3ACz+TQ5U4kg8RFgVvqTkMPXWFakHY+wBqxYAFN0bNwiyiX
-    qqqq3A0WR2bgAV4T6shk40ZJKnb01h1osHE2vXzVKY948oMUOJczNLIH+wFlumB6JTBKZV
-    iSDPcahPtPuqsxji/CfXmPWPtbIWZJYIT8sZKNAwHzlpzZ6FG6VYHhLQWx6mc87JNHbGTy
-    nvURby/2K7WzFylhtRSoLYlspI3EyyhebodrEHSRgp+FjUOxY2TwM2hGHBxvI/QyY3wnp1
-    2AwPtGaPH0G6UYvZXtSDpCloRj36EzCmQdw0pp3IjIH9S8rWLH5+E+jUm/DSHp+9jBWMht
-    zpIOnY02dwYiJRBpgpLzuQOxXW3fam5O9CUlXPVjCVnrn/mGydMwUTB8XDTg
-X-ME-Proxy: <xmx:hCgba6UeFY1XvWmEi-yZZtCMShCpbdImZLYooo7S4oHKorR6GqBABA>
-    <xmx:hCgba-OlfNVD0-HHMeviVKK27lYJolyKb-_Mz_I2Nx-PhUhE28YSfQ>
-    <xmx:hCgba8COyTiEulUc5A3xHhg7-TdWxiiAQ5-srpcBdcHNTmtVW3SiwQ>
-    <xmx:hCgba7cFn_BBOEwWTZhveZAiRtd9Tpwt6o4kV8L9rGk9BPHvS2NTUw>
-    <xmx:hCgba4gPzbFOiDSRnJkReH8tDrHyewFrDGlX6EqwRTxORR78oheWisF0>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 17:32:35 -0500 (EST)
-Date: Thu, 10 Dec 2026 15:32:27 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Josh Hilke <jrhilke@google.com>
-Cc: David Matlack <dmatlack@google.com>, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, Sean Christopherson <seanjc@google.com>,
- Vipin Sharma <vipinsh@google.com>, alex@shazbot.org
-Subject: Re: [PATCH v11 0/2] vfio: selftests: Find supported devices for
- testing
-Message-ID: <20261210153227.18ec8541@shazbot.org>
-In-Reply-To: <20261203230106.32033-1-jrhilke@google.com>
-References: <20261203230106.32033-1-jrhilke@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ws9lbLT
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so1990355e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:33:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796942011; x=1797546811; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZkYGxlxZw2+1cIKrR0pTXKOUO9fl0zz3ZAU5fHAoO9w=;
+        b=0Ws9lbLTzhjM4u9o694jKjv+ln9a00d1EVzc06w433eqmla1Xs4myHoP+t6IjD739e
+         lk+WcOJhkQg/PeNsK+xRsq6/oNL6LjSPbHtweSuBZ+lKMQ0NJgs3p4njUdOL+13T0I65
+         rTvaiwcAchr7GcHhWuvsq96CAHeHA8m4rYOdhTLR2pSsw0ATYzbHAu1fiS1Gm5NQI1OW
+         c/Sk0HuD4tLGCUzKnzyFc2jrgtE1dJr9lAFuJVW3gsyG5azsG7WxW3KI7/MnEBhwoNwO
+         5Yk3l+Ydb7fX3NdqHkbMZ6o+nkgvYXPXRz4yVyQDI7oot/HAEZj03yGVoMpBTZLa5j9f
+         F5lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796942011; x=1797546811;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZkYGxlxZw2+1cIKrR0pTXKOUO9fl0zz3ZAU5fHAoO9w=;
+        b=B+gs4WcvQhTv13s99TEppbPZ0HobXVtiFwyKfEL7s+5xGsX+pEaejYqgZy0f1sAO5h
+         RjpbSKg3D/bLccEFLiaxDrBw4Q+DDkirR8+1LfawVUvrC3d7K7lDC3KVQa1j/p7z+ve7
+         qlDhTq8aa0M+2dCeCbRuugycZQvmxLDgFBsiT7maRX/hdgTuuPhHeu0E69GmHhELO/xz
+         rpfXSE6gtRcjw2kHb9KM452wMYU2uqU24lk5MvMZgD59wGbVsrjZvZ3pwv8SZ3O0Httr
+         GkoOw2raZMdHtVhnARVwrpoTS2pvANJKggxjk2TXlhAOMtqD8FNDOf44KagYgFOl3J9f
+         OdSw==
+X-Forwarded-Encrypted: i=1; AL+hErFzjtvLL63z246ie9aWw+oHbE4vxDCuhgLOyBmbDEftoDRGbzCB60RZIdPfpTrJu/jXQ3iq6H/FIhSln8A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CAv8OTTDtr7auJ++AcU4OpgIrGJXPYcoteWSXPoKf3Q30Nt2l
+	V0VzI03tR61Fd1uBT+Qhv0JCT5N3n8M7aXzsFa2n+61oUFCan92WKGSY9qx3qZun
+X-Gm-Gg: AZFdTZcKQaOahrquK7s/O5yW+y61H0O5WTfj1jdSkCI0AqZ1/Xyj4M2HTfx2wqApq4w
+	X/yagEJz1z6DOeYIdqIHi1G4L6qqHGYNVXQYvZUdk1XSG2Bdwp29hf/ujUqHpSoohYtB0e0ZXuP
+	+5y0WYBQ3HcKuUlHSleHRxQPNocxHNwcupF/6EqBLs+2zyTFsQ5uBSOlxP8i+Shw1w/G9fgIWwl
+	t9qarsPF5oyouXU/VVOGnPcPE0vS3+r2TU9jtwxPkYEUuWlcFYVQlz4hT/UxWtHfdvpj3CjplZe
+	uSnqkP3UmZI0ymEDiCLQWbBuTWpCw7W3THDzvC+wBN38swZSrkAWF1lYQfhRph7OL5m93qpycF1
+	go0/0ZrvroopPSsCs/WAWiQupKCKw/sJFKZf65nWrVf9j+aRvVswFvzFQ9I/KSxdhkT+IGjBuu7
+	mS3WvOhO9H1GST4VEmsSDrwOKZDSrdSaePmvf1JZYtQyrc81eGx7JrV/hV3v28SXPSAbfuZvWnm
+	O/AGXqDhy7jKemqz3xlpAMDmO5jt+3mvpkMk07ZC9mr+4UXPP260DmgHupOFLF2tKiy1fFkl84X
+	cCm5U/jjQ9wy4hiDqiyjTArHsG4nETilknascxbBPrIqkVsxk6OjT6RnCjXpLcWg6+JViosbU3+
+	WAIBPUgR3Qv7zs97okfHCzrKIA6ykNP+s2/vW
+X-Received: by 2002:a05:600c:4eca:b0:4bc:1d27:691d with SMTP id 5b1f17b1804b1-4bc27b8de2emr11787725e9.18.1796942010642;
+        Thu, 10 Dec 2026 14:33:30 -0800 (PST)
+Received: from figssurface ([2a01:14:8023:4f00:4df:f921:6504:a63a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm912495e9.7.2026.12.10.14.33.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 14:33:30 -0800 (PST)
+From: Afonso Figuinha <afonso.figuinha@gmail.com>
+To: Tin Posavec <tin.posavec04@gmail.com>
+Cc: GuyliandeJong <guyliandejong@proton.me>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Bingbu Cao <bingbu.cao@amd.com>,
+	Dan Scally <dan.scally@ideasonboard.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] media: i2c: ov9734: Add power on/off sequencing support
+Date: Thu, 10 Dec 2026 22:33:28 +0000
+Message-ID: <20261210223328.181071-1-afonso.figuinha@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130095020.3717-1-guyliandejong@proton.me>
+References: <20261109-ov9734-ipu6-v2-0-0481b512c4c0@gmail.com> <20261109-ov9734-ipu6-v2-2-0481b512c4c0@gmail.com> <20261130095020.3717-1-guyliandejong@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,59 +105,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 23:01:04 +0000
-Josh Hilke <jrhilke@google.com> wrote:
+Hi Tin, Guylian,
 
-> One last patchset to address a nit from David about verbiage. See
-> changelog for details. Thanks Sean and David for the reviews!
-> 
-> Changelog
-> 
-> v10 -> v11:
-> - Print "No usable devices found (run without -q for details)" when -q
->   is passed without -a and no usable devices exist, instead of
->   "No devices with a VFIO selftest driver found.".
-> 
-> v9 -> v10:
-> - Add patch 1 to require -f in setup.sh before unbinding a device bound
->   to a driver other than vfio-pci, and add -h.
-> - Print the current kernel driver binding via lib.sh get_driver() on
->   each device line in list_supported_devices.sh.
-> - Print "No devices with a VFIO selftest driver found." to stderr and
->   exit non-zero when no devices are printed, including under -q.
-> - Add -h to list_supported_devices.sh to print usage and exit 0.
-> - Use disable_denylist=Y in print_denylist_note() to match
->   is_denylist_enforced() and vfio-selftests.rst.
-> - Add "Keep in sync with" comments on DEVICES and DENYLIST.
-> - Refactor list_supported_devices.sh main() into format_device_line(),
->   scan_devices(), and print_devices().
-> - Document setup.sh -f and list_supported_devices.sh in
->   Documentation/driver-api/vfio-selftests.rst.
-> 
-> v10: https://lore.kernel.org/kvm/20261201170849.296378-1-jrhilke@google.com/
-> v9: https://lore.kernel.org/kvm/20261120012553.3745742-1-jrhilke@google.com/
-> v8: https://lore.kernel.org/kvm/20261118064309.219592-1-jrhilke@google.com/
-> v7: https://lore.kernel.org/kvm/20261106051726.3964374-1-jrhilke@google.com/
-> v6: https://lore.kernel.org/kvm/20260602222941.3133236-1-jrhilke@google.com/
-> v5: https://lore.kernel.org/kvm/20260602185615.3025904-1-jrhilke@google.com/
-> 
-> Josh Hilke (2):
->   vfio: selftests: Require -f in setup.sh to unbind a bound device
->   vfio: selftests: Find devices that have VFIO selftest drivers
-> 
->  Documentation/driver-api/vfio-selftests.rst   |  25 +-
->  tools/testing/selftests/vfio/Makefile         |   1 +
->  .../vfio/scripts/list_supported_devices.sh    | 310 ++++++++++++++++++
->  tools/testing/selftests/vfio/scripts/setup.sh |  41 ++-
->  4 files changed, 367 insertions(+), 10 deletions(-)
->  create mode 100755 tools/testing/selftests/vfio/scripts/list_supported_devices.sh
-> 
-> 
-> base-commit: 076d7e989cb69f6ded7d60f2a080eb909930061b
+I see the same on the Surface Laptop 1 (OV9734 behind the IPU3 CIO2, an
+INT3472 discrete device provides the clock enable and the reset GPIO, no
+regulators). I applied patches 1 and 2 of v2 to the ov9734 driver of
+v6.19 and built it for 6.19.8-surface-3. For testing only, I added a
+module parameter for the delay after releasing reset, and reloaded the
+module repeatedly, about 1.6 s apart. The counts include the reloads
+done for the streaming tests below:
 
-Applied to vfio next branch for v7.5.  Thanks,
+  delay after reset    chip ID read
+  427 us (v2)          3/9
+  600 us               0/3
+  800 us               1/3
+  1 ms                 5/6
+  1.5, 2, 5 ms         3/3 each
 
-Alex
+Failures are the same -121 as on the Laptop 2:
+
+  ov9734 i2c-OVTI9734:00: failed to find sensor: -121
+
+As v2 already keeps the clock running for 2 ms before releasing reset,
+the extra time is needed after the release itself. I did not vary the
+order or spacing of the loads. At 427 and 800 us the first load of each
+group passed and the following ones failed, so the time the sensor
+spends powered off may play a part.
+
+In one run where the v2 probe succeeded, the first stream failed: the
+first register write after runtime resume returned -121, and the stream
+timed out with no frames:
+
+  ov9734 i2c-OVTI9734:00: write reg 0x3030 return err = -121
+  ov9734 i2c-OVTI9734:00: failed to set plls
+  ov9734 i2c-OVTI9734:00: failed to stop stream
+
+So the delay matters on every power-on, not only in probe.
+
+With 1 ms, libcamera (IPU3 pipeline) streamed 1280x704, 150 frames in
+5.2-5.3 s including pipeline start, in both runs where the probe passed.
+The sensor was runtime active while streaming and suspended afterwards.
+One of the six 1 ms loads still failed, so 1 ms looks too close to the
+limit here.
+
+The out-of-tree driver I have been using on this laptop waits 6 ms after
+releasing reset. It has probed on all 14 boots since early November, as
+Guylian's 5 ms version has on the Laptop 2. Something in the 5 ms range
+would leave a margin on both machines.
+
+One more thing for v3: the ipu-bridge entry from patch 3 is already in
+media-committers next, as commit c410e8f9 ("media: ipu-bridge: Add
+OV9734 to the supported sensors list"), so patch 3 can be dropped.
+
+I'm happy to test v3 on the Laptop 1.
+
+I ran these tests with the help of an AI coding assistant (Claude Code),
+which also drafted this report. I checked the results and the text.
+
+Thanks,
+Afonso
