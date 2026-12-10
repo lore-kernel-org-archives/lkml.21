@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941140;
-	b=iV7IXjZNObCw/DcMMXhpc1qBELrKFPtqpK2v3RK7YJBGbh/4qFwqsHFhulDjVWirY9Ty
-	 DrFKXONr+IrjKAYkf1wqLBZR1BmpgOQkHRTWvhOlmPBo88G3kB5JshkPNFedm+K06Fd/f
-	 QQL9j5cPaNK/J+8RCZ7nWVe6itleRJgbFhW55q2HX/MA2Ju/ODE5BwvH2h3fKpF7SXc3c
-	 DgfA2lWMpuzFtRl6TEy2mVoLWV49NPERQc0KUfM34uFEaJkvEr1/Ni1HLG0uFEktjeFGX
-	 cvbcJnjRYqty7Hm5Mj+YYFGo/ZLDXyL6yYvae96XNeagiYjQOWLVwaW3GRNAj9sOfMA==
+	t=1796941229;
+	b=1DKDZPozMIZimIjPBsL8mScOJWOwjjHqEbqnQf5lXm+Wd5DVg6BjrV430waJuRwjRXP+
+	 0+MHpzqsm1Pr2wDIwTZM7PP6/tAB6WZNeiJfNGHr1s42LzzJIlNMJCRTKpWOd1QmQoF+O
+	 RW2CqspXaRrLNtnc985kuCK0MgxCtTqtJh9zcUaXsmxU2D6HpDN6LvvpByqhah0HFKfjB
+	 R3T3ysOeVu6V+ywCwkGVof4y9L1gvOC7IhoxJrIXj2Z+NKq3UdNp2vKFs9Vnmi7SVTCto
+	 JKkLkBMfQucIWmyqbQMjTOFroCt9D5QcOZzFAazLGe1HpYlp4kASNDnRYUojyRS3tFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941140;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fYKKp16E3J81/eMpQhGtepIb/R7q90qEdUuhfd2XK8I=;
-	b=2VckGjLRpsEezUsdHGEUHl+ZXxxuzZcxOC28JjD+pgWDSJSxGMdYx/tE/Ob/BUnxOqhJ
-	 zk+OA5qWZ2jFeoDgJ2Gnv6gLXQsj31JUu9KZqdcHcYWe0szLI8McifbJ/Q0uSl6fKmTIm
-	 0HjDBUcYVx/TDukRuqCp4BTCU2RjYsxyUcS7Yhl4o24QmAkpP4GG8tIjaC1L8KJpoWNz8
-	 10ie1dqzGrcnL/o9ccm1pJqlCRpsPZo2/NvpirKTDJeIvZ3dWpt3+4LsGhaTOrJD4MTAW
-	 rtF+s0/GvyTuJaCQ6MHJCo7GcpL2u7d9jbzyjIZT22v4DyjT+3XAVV9ZZxD+02S25qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941229;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=N3NNrpTYw5J/OuRObYYaWqrzHws2Q+c8InM46o8Qr3Q=;
+	b=rk6VPcUMYsZ2pwY97bTRrXV9pW38zj6nqWWdkPUxo8oEkdV64MvUecBQMY6Lf6zd6T0n
+	 LnMTvLc6ijc4AJ1TELLyuoqNLHU1lZSQ8aidWIPf5fhbWXWsd2nKhT0JVFeqXB1OxsciE
+	 EzMYbC/6d3Qs0npMHO3qa9y3XOr1zaeB4CaWaYIak4X2ASGSlul+Q3XgoAZ+oKEjBt7Ox
+	 4J4zTe2B37Glv43zqYjThqxXipHNco/fmUBlhgpTSpSLpHMYDA3V8Rc8RjFzXrEp6WY4S
+	 SkhbnRATDzvkBFVGmaVzz+GdroHYGWusWa5+SXVmc1ddrxA/nlrQV1FNQZxB2Af0RjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxtx.org;
-	spf=pass smtp.mailfrom=linuxtx.org;
-	dkim=pass header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=p5mAH6gY;
-	arc=none smtp.remote-ip=79.135.106.116
-Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL2FZPgD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92362606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92362606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxtx.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxtx.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C171F606A31A;
+	Thu, 10 Dec 2026 22:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=p5mAH6gY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxtx.org;
-	s=protonmail; t=1796941135; x=1797200335;
-	bh=fYKKp16E3J81/eMpQhGtepIb/R7q90qEdUuhfd2XK8I=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=p5mAH6gYloeLjk7nt3pS8uX73JbgMcaF8IEEXq/e+g53KfMlvMv2ug43lq3pO5H5q
-	 wO+4naYGBasMZwdHVPFoO486vXUwm0GEQ3MEpjgZHLZaEOV+OaiexELPFofJ8SHYEY
-	 1MvfYgyCgfvTM9HmenYePQUNj4IUY8y70cnXdYCOCCSFR0MA36HHuYMTebJBJEyVdF
-	 sftMN34pVXdGWU9lE24HM2N3KRXQpfXQjBDx8Piljt37eA38yIqQJ5d16K7YviCE6u
-	 WQCaIevY2RLtR0lmXSxL+I0u+WckVLvU0eq1/lL+uWa6p2SXtoWZhzizF2Td3K1XPX
-	 532KmGMC9VcnQ==
-Date: Thu, 10 Dec 2026 22:18:48 +0000
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: Justin Forbes <jmforbes@linuxtx.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-Message-ID: <axslQAX6Tve_oC2d@fedora64.linuxtx.org>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-Feedback-ID: 225434474:user:proton
-X-Pm-Message-ID: 28ffaf397b1c4f9b5b2cd104f24864e19a459827
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL2FZPgD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0351F00936;
+	Thu, 10 Dec 2026 22:20:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796941229;
+	bh=N3NNrpTYw5J/OuRObYYaWqrzHws2Q+c8InM46o8Qr3Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QL2FZPgD1klVAR0kgQKrjgQ5MgKdRSHFxrvXBPXcQxxCyVGd/0i1OYZKoVdige9P6
+	 B2kYTXaG7NPIh57R8C5KsLM4PspZrdxiFgIOKA0qR+50slKf/VNaRlaNTOlqg8vJG8
+	 ZctHy7ZR8H5O/339jRYJyZXd7UUbtj9416uIm/TvfBxUJnJqiHDOMT/WzMgKO31+0Z
+	 JrN7BwGvBobT0X++W3CBtlxS3+p8RYwYI6AsIkl7p1ym3F28OaCqOSAG4yPT0pnFtD
+	 Vxkq8+bu9H/PT6Awf7F9h7/rdSZM/oc76dADFJxWyL0A3BsKFGB92zPWuqS0g1ttPY
+	 f55K+SqLABKRg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: rostedt@goodmis.org
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, linux-trace-kernel@vger.kernel.org, oliver.sang@intel.com
+Subject: Re: [PATCH] selftests/tracing: Fix flakiness in trigger-hist-poll.tc by waiting for task exit
+Date: Fri, 11 Dec 2026 07:20:26 +0900
+Message-ID: <undine-1796941226164250873-59499160808452f5@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261210164553.2eae82dd@gandalf.local.home>
+References: <178459323652.354837.10711230683477156733.stgit@devnote2> <20261029163452.00d0980c@gandalf.local.home> <undine-1793321554749991836-eb67f28b1c374d03@undined.local> <20261210164553.2eae82dd@gandalf.local.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,31 +59,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 02:32:27PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->=20
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
-> Anything received after that time might be too late.
->=20
-> The whole patch series can be found in one patch at:
-> =09https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9=
--rc1.gz
-> or in the git tree and branch at:
-> =09git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.g=
-it linux-7.3.y
-> and the diffstat can be found below.
->=20
-> thanks,
->=20
-> greg k-h
+On Thu, 10 Dec 2026 16:45:53 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-Tested rc1 against the Fedora build system (aarch64, ppc64le, s390x,
-x86_64), and boot tested x86_64. No regressions noted.
+> Hi Masami,
+>
+> Were you planning on sending a v2?
 
-Tested-by: Justin M. Forbes <jforbes@fedoraproject.org>
+Hi Steve,
+
+Yes, I will drop those two stray trailing newlines and send a v2.
+
+Thank you,
 
