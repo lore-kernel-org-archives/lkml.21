@@ -1,61 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946040;
-	b=SSl/CmFVY1br3xvwH1r5XEXz9Cg7TR9Cb/Ohv0cIke8WCHFC0H6Ault2RBOoUdz/mtT0
-	 cSstdQdcT7HDAkPcBmvOQggCwwpr3LUr43XK0WBBm+16UZjKiOtwEhM48O1U8iWkXhW2y
-	 17FoAuu0k51g67hSy3D6uY1A0WtWP9A6s0npf1rSum5/S3pkM51j0eVh7kWNqa/IQWi9G
-	 lsIqGxxUeOviEkL76ltHgOVqG52FqDAwYa0FCsF4DioB8TItbSAYufo64ssCm8K6w3Nb2
-	 shrIzM2bDP8N72fhLy1lIrZGPmnfyuCVhCxAeZlV3MN0DJ/V48/CjYZjGCh4M33mvQQ==
+	t=1796946088;
+	b=nNWCQqafoxzptLVxm8VLUV0WMPlQmAqhGSR/f4t/mkMYHfyZuBrvuLwwddwE8VJeiIzG
+	 4m6Xy2oJn7fVO1R+b1R1Tyf9LFgtQIMeeXUvDsJSq6nX2JcufZV88NI+ppU6+PWp5quyd
+	 8i4frw4nAZZDM/ViuQz7gDhQg8rC1mNUzXWMMfFEBwOEZMscTXOVf6nsuwmEcjUWL81Uv
+	 RWGfOn3l76It4aW74o+8kC0FB/MPBZJzB82rJwt4NCALJ3vSYx2dJV8WTJd2c5D9x86GY
+	 sR7rI7h6hCXNT+QK1WWilo5D4tNA6J1HPMQ9j+K8wpGXYzpvpPL5qYgq46zq1wdBODg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946040;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=djL3Ju65a3YHLlFxBFVO1KQFX3f56jXpLNssgPDNFnI=;
-	b=kKC6OZ0PDRiM3qRGp2+DV4NpGrwXPDujDkBBAvgs19uWOoesyhO/E6T+3hSCYZbk7iKv
-	 gUUZK3C0g0CRCWiR+5ENOVBNRk3Rm+Lf1L5/qxa+0ssYFP/sqB0B/E1sDeCJORcWgYpVo
-	 hMXekA8GpYS9wuuSC6bGvbP5Xo+RF7+cyFu8Hptx837yKUrTNwYzBa1xSoxjC1U9pMXdQ
-	 yoVLC/uvT6C+F1jAfkyqeijq5uD/oApBHKRWCHQ/A8A4zbG//mpdzEzBzWmtQqpR5eSGd
-	 upmNuYkrmSpXnS9rt9o3E3QpfzNB7ncoduaibegoXFuknY8WJ4f7fsJaTj3axhp6zzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p8nqMMmF3h8V+9lblPJbOY22gu6EUyQNUN/fbG5RMPs=;
+	b=X6Tq5bQl+mExa9yaziKYK12Vln0s4Ooe417ibi7gCIO7hGP1KPNhve7kJ9pw8ijUkgsn
+	 ZB+tolB/I8/v71Xkv846hBsOKdjh+v7MrASwIMfi1UFgRRdPpAlFTlR7czKiL2fhJmpk1
+	 Fykap0TU2IMWY1H3Mas9pUKm07+fY72kaaVvv0REAwfKbQI6rZuDh6JG7C7cfVDbU3BZe
+	 Mp5mOy3YHAOSVip358VrkKpvyInzo1z2Ckh+IwCEWQ3al0380QQHFAQHBwoexyK9gABYW
+	 hh3T99ONougKr+M974aedrQ7CkNcPOXGhynaLEZGZUICxXXCIVp0UaMZbeBZcCxmIrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YjV79q+3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIt4tk83;
+	arc=none smtp.remote-ip=74.125.82.193
+Received: from mail-dy1-f193.google.com (mail-dy1-f193.google.com [74.125.82.193])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A47606A31A;
-	Thu, 10 Dec 2026 23:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1662E606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1662E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YjV79q+3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82101F0092B;
-	Thu, 10 Dec 2026 23:40:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946040;
-	bh=djL3Ju65a3YHLlFxBFVO1KQFX3f56jXpLNssgPDNFnI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YjV79q+3yMiNuANXaim8xEj+Fapslb0eNtm9Rl0TxBOkHjK45/50CLigSOS5AT1Wq
-	 5XLCUTV1+CgxCzfQjqJJcKSa2jL8CekG8v7DENU9Ite/qxPu+REXjkNarZXXDpnJeL
-	 tRCjGXzIqlXtWhc8apWGQxiDYydD+yfowDyuRQ3Rur5V2QfGDZf0MdpmQLE16tBV9g
-	 XJY92UaEPcEo8ESbL8+JxxHBHKV4EFgTdNGA2jycmYIb1kOITXT9orxncvtr8Ni8F+
-	 zskPpOc8Lka6I10Ruu2XJ/LIoehzGNzho6bmHJbhm9zacV94DHNMX0tK2Hp08g/rLE
-	 uKvHBahc1CFzw==
-Date: Fri, 11 Dec 2026 00:40:37 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Peter Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hans Verkuil <hverkuil@kernel.org>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>, 
-	Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, 
-	Steen Hegelund <steen.hegelund@microchip.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v10 1/6] media: rtl2832: Use I2C client device as mux
- device
-Message-ID: <axs4UpaVyiBv7Eeg@zenone.zhora.eu>
-References: <20261118133927.366482-1-herve.codina@bootlin.com>
- <20261118133927.366482-2-herve.codina@bootlin.com>
- <20261210124304.645af953@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIt4tk83
+Received: by mail-dy1-f193.google.com with SMTP id 5a478bee46e88-3869f03af6aso97557eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:41:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796946087; x=1797550887; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p8nqMMmF3h8V+9lblPJbOY22gu6EUyQNUN/fbG5RMPs=;
+        b=mIt4tk838z2pY+vQ7hd2eE8wcU3Ksk5z8eUb5C4ylsuFHXGjOU/goKn5o9KZdnC/4h
+         PIVe4+MbHECYt2FbQlm9P80q2AIG+VBquPkFNZJTDvxh1x4g6/O6LIHpQ6pqdgtw4uMT
+         4KyhP1xkBgOKP0DKU1PYcBY1q6VtQgwb1NA5t24TCWNz0XnLYpASRc1JpwPu9Sk7gZ2G
+         QObVA/Y5gbQJ9tEtEOkykqqQSikxFCKp7LFKaJtWOQ8t70uUWQnfwU814AaygGWbLugm
+         DgK2L011PSgtIcIT4y76VsY0N1PTze19H2ha4aFbkDm2EO9oOHjcmFYEniNU3uwG1+yE
+         a6Jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796946087; x=1797550887;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p8nqMMmF3h8V+9lblPJbOY22gu6EUyQNUN/fbG5RMPs=;
+        b=B9lzw3Z0kg3lLZF/HCUTnzpTfR5udmt993SJtIBZrNOiSE3CvCWe5GdrAIm6B+liBe
+         pFMU3eZk50GbMxHCQmmO9loxQ/7y15YV9OWg1+CLxEfWxjOpaCLtccTmvYnvCoskkAEl
+         A+WyGzZo7lRN9xJLnczGZ2yclmkmr83kXyB2QF4O5cMXxu9LzNamvezIQQE4fnG+H++x
+         ECvqKi6t8yGenwgeXMHXF2OD+g/T4ELcUvVFZvxufjb2Uhbxqu9uSiid3xP0+LJHcwUr
+         jVq/4bh5a48teLCjtRX2XVYHOADK4zJP5ETwiSv3+9iqWa+d3ue+qlcAX25OrNeYXqkQ
+         tXgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEf8TO8vBFBSJz8CLfAK1w9Cl50ysssrBBZQITT/INMBzpEq4BX7m1q69NwtMMxFf3khM1+YPnLt4szrko=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESl4DgNP1dXsItIM9EoQ+g9y9IVfdQ84fA6eq+Uc4TnnO0c4Ov
+	X+lPFXyWcoQH+5QEDTnYXiMOQlXKDD0JdhGCk7mlwx+5Hz7aC0pnaySU
+X-Gm-Gg: AZFdTZcgczwtvuCaQJA3j+Hu1ezr5A/1yAbPemBqO9mK99S4SXrbfOPl9IChrZU8HMS
+	15lidBciFPdOLpSIHuSlB3RJEbNoSm4UFbIG0+rYy37zPneFnfq90dmLnZ3HqLlRIuLWaZ4lMup
+	wp8xM9i/zVuLAiD8uWDhG0gcutfNHrfmLo5D0VFZohsYOw+Sl496GvFCsS2ttlASxEMzgVnMxa0
+	tdiJDOE39kmWz7BHg5tjHf7fcALgPb8p6Us0xny4ovcz9b2hZFpfm8nu84k4ZGkx+hcsaXV8luV
+	WiIGpfvF7/HZkCFHLL7cQI5DvxrPvafLsOAlCBNnD2PZRs25X/zWqmRkPLhoUACVAMo7QjcJpcT
+	qtwlwgGJckIeMoJflW0CyWH/5PqeNHg14sdmCIh47Kdhplkr9+uiDu7/NUcWkFfuKVfyoclSa8n
+	HnbkO10Y8d2ARGHjJ498prwHoS3fF7Lq/C+TALhhiq2n7K9AkWTkKJpvF4TPTPkACyvSGoEnxfy
+	G+DqxWfSuVouSbOEO+A40Gf8gTVzrNf9lI3ejEts9e5TJ0e1ksrhlTNw3tuKjg4CnLf1dM7DbK1
+	Gd85EUm09/Eg3MBL1NkyvHOC0iBY7wX2yhWlYPUfzcQzpUoCMwIttorNMITV8hlWLBu16G0HFUJ
+	rMm7sCq3B6xb7mF1wikdZq4fn4j7ch1zW06XPHvCWvw==
+X-Received: by 2002:a05:693c:2213:20b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-389e38d6794mr555838eec.1.1796946086944;
+        Thu, 10 Dec 2026 15:41:26 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e46e4dedsm1384339eec.24.2026.12.10.15.41.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 15:41:26 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: jlayton@kernel.org
+Cc: cel@kernel.org,
+	alex.aring@gmail.com,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	mjguzik@gmail.com,
+	dai.ngo@oracle.com,
+	zhaogongyi@bytedance.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v4 0/2] filelock: don't hand out a delegation that was just recalled
+Date: Thu, 10 Dec 2026 23:41:06 +0000
+Message-ID: <20261210234108.29596-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,25 +108,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210124304.645af953@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Herve,
+With F_SETDELEG the owner of a file can make unlink(), rename(),
+chmod() and chown() of it hang: remove the delegation when it is
+recalled and set it again right away. The new delegation was never
+broken, so __break_lease() keeps waiting for it.
 
-> +To: Hans Verkuil <hverkuil@kernel.org>.
-> 
-> I didn't receive any feedback on this patch and is blocking the whole series.
-> Andy is ready to apply the series.
-> 
-> Mauro, can you have a look in order to unlock the situation?
-> 
-> Even if he is not mentioned as a maintainer of rtl2832 driver (orphan driver),
-> Hans already applied some commits touching to this driver. I've just added in
-> To of this mail. Hans, can you help ?
-> 
-> Andy, what's the plan if no feedback are received?
+Patch 1 gives F_SETDELEG a lease manager of its own that refuses a new
+delegation on an inode for a while after a recall, the way nfsd does
+for its own delegations. Patch 2 adds a tracepoint for the refusals.
 
-I'd take it through i2c.
+Changes in v4:
+- note the inode again when a recalled delegation is given up or times
+  out, and block for two to four lease break times, as the breaker can
+  still be waiting after one to two
+- keep the time the filters were last swapped, like nfsd, instead of
+  dividing the time by lease-break-time, so that a change of
+  lease-break-time only changes how long they are kept
+- don't take the lock when the filters are empty, like nfsd
+- hash s_dev instead of the super_block pointer
+- Link to v3: https://lore.kernel.org/r/20261209122806.87651-1-dennylin0707@gmail.com
 
-Andi
+Changes in v3:
+- block new delegations after a recall in a lease manager of their own
+  for F_SETDELEG, like nfsd, instead of in __break_lease() and
+  generic_add_lease() (Jeff)
+- block for one to two lease break times (Jeff)
+- add a tracepoint for refused delegations (Jeff)
+- __break_lease(), try_break_deleg(), struct delegated_inode,
+  struct file_lock_context and the trace flags are not changed any more
+- new subject, was "filelock: don't hand out a delegation that is being
+  recalled"
+- Link to v2: https://lore.kernel.org/r/20261204024948.26010-1-dennylin0707@gmail.com
+
+Changes in v2:
+- don't lift the block early, set it only once a breaker waits again
+- break the leases that are set while __break_lease() is waiting
+- Link to v1: https://lore.kernel.org/r/20261116061502.44674-1-dennylin0707@gmail.com
+
+Jeff asked whether the inode hash is unique enough, for example with
+btrfs subvolumes, and suggested lifting nfsd's bloom filters into common
+code for both, keyed by file handle. Inodes that collide only get a
+false positive, so I kept the inode hash for now. Sharing the filters
+changes nfsd and how it hashes, so I would rather do that, with file
+handles, as a follow-up on top of this fix, which is meant for stable as
+well.
+
+The delegation tests in xfstests (src/locktest.c, generic/786 and
+generic/787) set a delegation again on the same inode right after a
+recall and fail with this. I will send a change for locktest that gives
+each of those tests a new file.
+
+Hungyu Lin (2):
+  filelock: don't hand out a delegation that was just recalled
+  filelock: add a tracepoint for refused delegations
+
+ fs/locks.c                      | 138 ++++++++++++++++++++++++++++++++
+ include/trace/events/filelock.h |  22 +++++
+ 2 files changed, 160 insertions(+)
+
+
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+-- 
+2.43.0
+
