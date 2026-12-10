@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889333;
-	b=qkeGYr8GxLUVSRkkoax16B9hL3fU9JUjrR9S3S6q9pk13zZKnd0q1ZC+Nn+IBuJEwtsy
-	 bjbIRZjMXsGjJqdh0joJOeHztM0Pau3bGsFmt95ORCTChVNiEY0MaVLlYvdxu3WA+2T49
-	 zXIZlot+qc/YpGckopKLbH/rFNvDwXJ74OQzdc8l04tKzfLqe7+F4BMSk74HPOfFUSVKg
-	 l5hb94kBn7dwyjLB9ocJT4ZZhTVpk2PBtr6adpzI10QPnzakyMGV9Iqo9TPYUJXd1HfEM
-	 8b4zLHjb/xRby1MtbQeRRxJbOs5bsgyQQMjKCK3C2aePAb+iGkaz7oWakCsxUOhENkA==
+	t=1796889387;
+	b=gu+dbL0vYJyCul8md0qVP1XYlp85iSEIg/Kyl82GHhTm1UpIflUf7fazdzJsfgDxdBx0
+	 gAxtu/Dis6qmfW6YqJTWDgYnCAYWlNYIFIJbrDUfR06J2TPUKshilMUDquef3FDbG0ntd
+	 EjlmVqi8N62JLH41h5K8imbs5as4bG96fN3AM/H71rxwzCsJHHwVoTn0jKXlYbFT+LitQ
+	 iYbobWlMNv3zAMitqvgzs6A3JVmd7UHTN+vkPNojOz3qk513fBnGbGzIun2QhRNQ23sO1
+	 /3zalHfrY65uI3QZhd2joGnh3P31wANu6KHqoRm6h+nlFQU7UMjs9irCJLbaZTmzaOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889387;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=PVZ2xE9SQXPwdagyBjkxkkjYmXwtjCiQMe1vQQFFB5o=;
-	b=oFGCecD7+zriLqN/DGOd15ipSPxP3KSPVkgjUeO6+nGE1V6AaReWvxihUhKnjbeOzb/P
-	 9xvh0Tq/4Vwetwa5GdKMF3UWxJ7IKXtO09mk8U8QpBQRwb+pJCU4TM63WV4tpDtomE5ef
-	 f56Px71ibbLygPnduq/c/5Zwcegk3qz/62OC5v8RTKd8roqxpe+TYQQTu+loIQSeWlE6y
-	 D16x7eusgPIF5HZbyRlnGhVmx6Vrk0HNeRZQZIIyub9ol05PCv27/BM1LQ0jLgTD3py2u
-	 6mrPAhghE98sqKVW1o8rBf67Wvr2k/cmm4LKso9tTekT/TlMgYOVnvbMThfog2ocxcw==
+	bh=wgZD7lu+S8GcSuPp2nWimhEUWE+sLlr9fTYTP7XEJ2o=;
+	b=D/59L6IA9lrznfh5pY6Vz59EhR7R66QRYBbcqA54Ri4YxwSiJbmgVZArZDqaqkMyEIMw
+	 YI+wSDz5bUE00koeCOkxZn35eyhkp0QNPcRALpnmuRn+s57DmyBQaiTDTU7FQraeetKvE
+	 IxOkRX6zLT+nHFYHZ9Mmd85aGIDcuoOvS3kGEpflcjpE+L8vOTlm/lkPQkxiVZGVABmtG
+	 ucU+lAbF4ijZoiS2dyRIe0MGHzIiSyGWbirI4E7Pj+yRtlnSWs5qo6wh4WtjFBDz5tTnb
+	 myCW7ZAfCXFijRycxy4DFCePKIVu49xdwEx2Kg8o/rmC50PLGmIX8TqtS8vS2ujdZ2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=gP4ouCE5;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cBWTTzud;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F25606A31A;
-	Thu, 10 Dec 2026 07:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F25606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53548606A31A;
+	Thu, 10 Dec 2026 07:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53548606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=gP4ouCE5
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cBWTTzud
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706cece72;
-	Thu, 10 Dec 2026 15:55:26 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706cf7936;
+	Thu, 10 Dec 2026 15:56:22 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-integrity@vger.kernel.org
+To: Jai Luthra <jai.luthra@linux.dev>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kent Yoder <key@linux.vnet.ibm.com>,
-	Ashley Lai <adlai@linux.vnet.ibm.com>
-Subject: [PATCH] tpm: ibmvtpm: free irq on probe error paths
-Date: Thu, 10 Dec 2026 15:55:18 +0800
-Message-ID: <20261210075521.4174162-1-yuanfuxie@stu.pku.edu.cn>
+	Rishikesh Donadkar <r-donadkar@ti.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Pratyush Yadav <pratyush@kernel.org>
+Subject: [PATCH] media: ti: j721e-csi2rx: Unregister PM notifier first in remove()
+Date: Thu, 10 Dec 2026 15:56:19 +0800
+Message-ID: <20261210075621.4178250-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -65,165 +59,139 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ef3329703a1kunm6407fc5e824ab
+X-HM-Tid: 0aa25ef40f5903a1kunmad8989878263a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGk0dVklITUhKGh4ZTR8fHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHx9NVkkZTExNT0lDTENLH1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
 	++
 DKIM-Signature: a=rsa-sha256;
-	b=gP4ouCE57jjMTZ/5h0bZzAKIcN6LQTQMgsHYGng++iCBVW8n/kLBHVv9j/de6XgEr8ciYIIfOKp1yeE0NRqIRCr2u6iximaw2KZqxcYhzasZ666VEsrx0lL8s4C78Nj1YFW5ImS+l6CMnjtodff/C57zIWq7/4z/WEmGWs97ZIM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=PVZ2xE9SQXPwdagyBjkxkkjYmXwtjCiQMe1vQQFFB5o=;
+	b=cBWTTzud+cRNHbmrZRoauxmmn2I7EefOGZRXE4dq+jxaRG2HdyE2ZDZchD94iq4mwO3pavIMYwpnJY2j34Qa5bdqagK5CbjEeYDVMSiAWo7A/imSDXCxr0+goX3PS0gOhOXzFSLLgsvACXX8TZOiQdIVHBZW32gfpZ8UKTIrgaM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=wgZD7lu+S8GcSuPp2nWimhEUWE+sLlr9fTYTP7XEJ2o=;
 	h=date:mime-version:subject:message-id:from;
 
-request_irq(vio_dev->irq, ibmvtpm_interrupt, 0, tpm_ibmvtpm_driver_name,
-ibmvtpm) in tpm_ibmvtpm_probe() (drivers/char/tpm/tpm_ibmvtpm.c:648)
-registers the interrupt handler with a pointer to the driver's
-struct ibmvtpm_dev. When probe fails after this point -- failed
-vio_enable_interrupts() at :655, failed ibmvtpm_crq_send_init(),
-ibmvtpm_crq_get_version() or ibmvtpm_crq_get_rtce_size(), or the CRQ
-response timeout at :681 -- the error paths jump to init_irq_cleanup
-(:694), which frees crq_addr and kfree()s ibmvtpm (:704-705) without
-ever calling free_irq(vio_dev->irq, ibmvtpm). The handler therefore
-stays registered while holding a dangling pointer. A failed
-tpm_chip_register() at :693 is worse in a different way: probe returns
-directly without releasing anything, so the irq, the CRQ mapping, the
-allocated rtce_buf and ibmvtpm itself are all left behind. The remove
-path does call free_irq() (:353); only these probe failure paths miss
-it.
+ti_csi2rx_remove() tears down each context with ti_csi2rx_cleanup_ctx(),
+which releases the DMA channel (dma_release_channel(ctx->dma.chan),
+taken only when the device is not runtime-suspended) and then calls
+vb2_queue_release() and video_unregister_device(), while
+unregister_pm_notifier() only runs after the context loop.  Until then,
+every PM_SUSPEND_PREPARE broadcast still reaches
+ti_csi2rx_pm_notifier(), which calls ti_csi2rx_suspend() (a no-op when
+the device is runtime-suspended) and then ti_csi2rx_drain_dma(); the
+latter passes the released ctx->dma.chan to
+dmaengine_prep_slave_single().  dma_release_channel() frees the
+channel's private resources while ctx->dma.chan keeps pointing at the
+channel, and the notifier path and remove() take no lock that
+serializes them against each other.
 
-An interrupt delivered after such a probe rollback reaches
-ibmvtpm_interrupt() (tpm_ibmvtpm.c:569), which dereferences the freed
-ibmvtpm_dev while draining the CRQ queue. With KASAN this reports a
-slab-use-after-free read whose allocation and free stacks both land in
-tpm_ibmvtpm_probe() and whose use stack starts at ibmvtpm_interrupt().
+Unbinding the driver from a runtime-active device, e.g. while a stream
+is running, at the same time as a system suspend therefore uses the
+channel's freed resources and reports use-after-free on a KASAN
+kernel.  The ordering was pointed out in public review of the series
+that introduced the notifier, but no fix followed.
 
-Add a free_irq_cleanup label that calls free_irq(vio_dev->irq,
-ibmvtpm) and route the five failure paths after a successful
-request_irq() there. Route a failed tpm_chip_register() there as well,
-which also makes probe roll back on that path for the first time; that
-is why the cleanup: label now releases ibmvtpm->rtce_buf and its DMA
-mapping, which can already be allocated when that failure happens.
-This mirrors what tpm_ibmvtpm_remove() already does and leaves the
-successful probe path unchanged.
+Unregister the PM notifier before the contexts are torn down, so no
+suspend callback can run concurrently with cleanup.  Inside
+ti_csi2rx_cleanup_ctx(), unregister the video device and release the
+vb2 queue before dma_release_channel(), so that stop_streaming, called
+from vb2_queue_release(), does not operate on an already released
+channel.  pm_runtime_set_suspended() moves to the end of
+ti_csi2rx_remove(); it only takes effect when runtime PM is disabled,
+otherwise it returns -EAGAIN without changing the runtime status.
+No other behavior changes.
 
-Gaosheng Cui posted a fix for this in November 2022, but it was not
-merged; the error paths still lack free_irq() as of v7.4-rc6.
-
-Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
-Link: https://lore.kernel.org/r/20221119104642.3964551-1-cuigaosheng1@huawei.com
+Fixes: ec8d4573c3d5 ("media: ti: j721e-csi2rx: Support system suspend using pm_notifier")
+Link: https://lore.kernel.org/r/20260520131456.DD9FE1F00893@smtp.kernel.org/
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on Linux v7.4-rc6 (commit 292ac9b693fa) with KASAN enabled.
-Because CONFIG_TCG_IBMVTPM depends on PPC_PSERIES, the driver source is
-unchanged but was built as an out-of-tree module on x86_64, with the
-pSeries vio interface, the hcalls and the TPM core calls
-(tpmm_chip_alloc(), tpm_chip_register()) provided by a stub module.
-The stub allocates a virtual IRQ, calls tpm_ibmvtpm_probe() on a fake
-vio device from a kernel thread, and injects one interrupt after probe
-returns. The probe fails at the CRQ response timeout (:681) and
-unwinds through init_irq_cleanup, and the injected interrupt then hits
-the still-registered handler. Without the patch the KASAN
-slab-use-after-free read in ibmvtpm_interrupt appeared in 3 of 3 runs;
-the excerpt below is from one of them. With the patch applied and only
-the ibmvtpm module swapped for the patched build (same script, same
-IRQ injection), the probe rolled back the same way, no KASAN report,
-WARNING or oops appeared, and the guest shut down cleanly, in 1 run.
-Only this failure path was exercised; the stub's tpm_chip_register()
-always succeeds, so the new register-failure branch and the rtce_buf
-release were not run. scripts/checkpatch.pl --strict reports no errors
-or warnings on the patch.
+Tested on Linux 7.4-rc6 (292ac9b693fa) with a KASAN-enabled kernel,
+under QEMU.  The test kernel has no k3-udma, so the DMA channel is
+provided by a minimal out-of-tree OF DMA provider stub that hands out
+one real channel and frees its page-allocated private block in
+free_chan_resources(), so that memory reuse does not mask the KASAN
+report.  The device itself is provided by an out-of-tree device-tree
+module and has no source subdevice, so no video node is registered;
+the reordered video_unregister_device() and vb2_queue_release() calls
+only ran in that unregistered, empty-queue state.  The j721e-csi2rx
+driver itself is compiled unmodified (out-of-tree build of
+j721e-csi2rx.c, cdns-csi2rx.c and phy-core-mipi-dphy.c taken from the
+tree).  The device is kept runtime-active by writing "on" to
+power/control before probe, because the suspend path returns early on
+a runtime-suspended device.  pm_test is set to freezer, so each
+suspend attempt runs the suspend notifier and then aborts instead of
+suspending.  The window between dma_release_channel() and
+unregister_pm_notifier() is widened by a kprobe module that delays the
+return of dma_release_channel() by 3000 ms.  With this, the same
+reproducer reports KASAN use-after-free in 3 of 3 runs on the
+unpatched driver (one report excerpted below); with only
+j721e-csi2rx.ko rebuilt with this patch and everything else identical,
+the same reproducer produces no KASAN report or other warning in one
+run.  scripts/checkpatch.pl --strict reports no errors or warnings.
 
 A reproducer is available privately on request.
 
-[    9.663236] ==================================================================
-[    9.663239] BUG: KASAN: slab-use-after-free in ibmvtpm_interrupt+0x2a/0x4d0 [ibmvtpm]
-[    9.663244] Read of size 8 at addr ffff88800bb88810 by task swapper/0/0
+[   15.532752] lc,stub-dma 10000800.dma-controller: stub: priv free ffff88800b6cc000
+[   15.532882] kprobe_widen: [1] widening window after dma_release_channel() by 3000 ms on CPU 0
 	...
-[    9.663323]  ibmvtpm_interrupt+0x2a/0x4d0 [ibmvtpm]
+[   15.768015] BUG: KASAN: use-after-free in stub_prep_slave_sg+0x2e/0x60 [stub_dma]
+[   15.768028] Read of size 4 at addr ffff88800b6cc000 by task sh/91
 	...
-[    9.663337]  __handle_irq_event_percpu+0x115/0x430
-[    9.663346]  handle_irq_event+0x59/0xc0
-[    9.663349]  handle_simple_irq+0xdf/0x100
+[   15.768063] Call Trace:
 	...
-[    9.663654] Allocated by task 81:
-[    9.663666]  tpm_ibmvtpm_probe+0xd3/0x7c0 [ibmvtpm]
+[   15.768159]  stub_prep_slave_sg+0x2e/0x60 [stub_dma]
+[   15.768166]  ti_csi2rx_drain_dma+0x121/0x210 [j721e_csi2rx]
 	...
-[    9.663684] Freed by task 81:
-[    9.663695]  tpm_ibmvtpm_probe+0x4ef/0x7c0 [ibmvtpm]
+[   15.768194]  ti_csi2rx_pm_notifier+0x1ba/0x440 [j721e_csi2rx]
+[   15.768205]  notifier_call_chain+0x5d/0x1e0
 	...
-[    9.663708] The buggy address belongs to the object at ffff88800bb88800
-[    9.663708]  which belongs to the cache kmalloc-512 of size 512
+[   15.768220]  blocking_notifier_call_chain_robust+0xb7/0x120
+	...
+[   15.768237]  pm_notifier_call_chain_robust+0x1d/0x40
+[   15.768243]  pm_suspend+0x167/0x3c0
+[   15.768248]  state_store+0x86/0xf0
 ---
- drivers/char/tpm/tpm_ibmvtpm.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ .../media/platform/ti/j721e-csi2rx/j721e-csi2rx.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 51c7e2add3d2..4ed49be5ad70 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -655,7 +655,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	rc = vio_enable_interrupts(vio_dev);
- 	if (rc) {
- 		dev_err(dev, "Error %d enabling interrupts\n", rc);
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 	}
+diff --git a/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c b/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c
+index ba7abb723da6..ac9f89912a80 100644
+--- a/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c
++++ b/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c
+@@ -1290,12 +1290,11 @@ static void ti_csi2rx_cleanup_notifier(struct ti_csi2rx_dev *csi)
  
- 	init_waitqueue_head(&ibmvtpm->wq);
-@@ -668,29 +668,35 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ static void ti_csi2rx_cleanup_ctx(struct ti_csi2rx_ctx *ctx)
+ {
+-	if (!pm_runtime_status_suspended(ctx->csi->dev))
+-		dma_release_channel(ctx->dma.chan);
+-
++	video_unregister_device(&ctx->vdev);
+ 	vb2_queue_release(&ctx->vidq);
  
- 	rc = ibmvtpm_crq_send_init(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
+-	video_unregister_device(&ctx->vdev);
++	if (!pm_runtime_status_suspended(ctx->csi->dev))
++		dma_release_channel(ctx->dma.chan);
  
- 	rc = ibmvtpm_crq_get_version(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
+ 	mutex_destroy(&ctx->mutex);
+ }
+@@ -1792,14 +1791,14 @@ static void ti_csi2rx_remove(struct platform_device *pdev)
+ {
+ 	struct ti_csi2rx_dev *csi = platform_get_drvdata(pdev);
  
- 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
+-	if (!pm_runtime_status_suspended(&pdev->dev))
+-		pm_runtime_set_suspended(&pdev->dev);
++	unregister_pm_notifier(&csi->pm_notifier);
++	ti_csi2rx_cleanup_notifier(csi);
  
- 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
- 				ibmvtpm->rtce_buf != NULL,
- 				HZ)) {
- 		rc = -ENODEV;
- 		dev_err(dev, "CRQ response timed out\n");
--		goto init_irq_cleanup;
-+		goto free_irq_cleanup;
- 	}
+ 	for (unsigned int i = 0; i < csi->num_ctx; i++)
+ 		ti_csi2rx_cleanup_ctx(&csi->ctx[i]);
  
+-	ti_csi2rx_cleanup_notifier(csi);
+-	unregister_pm_notifier(&csi->pm_notifier);
++	if (!pm_runtime_status_suspended(&pdev->dev))
++		pm_runtime_set_suspended(&pdev->dev);
  
- 	if (!strcmp(id->compat, "IBM,vtpm20"))
- 		chip->flags |= TPM_CHIP_FLAG_TPM2;
- 
--	return tpm_chip_register(chip);
-+	rc = tpm_chip_register(chip);
-+	if (rc)
-+		goto free_irq_cleanup;
-+
-+	return 0;
-+free_irq_cleanup:
-+	free_irq(vio_dev->irq, ibmvtpm);
- init_irq_cleanup:
- 	do {
- 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
-@@ -700,6 +706,11 @@ reg_crq_cleanup:
- 			 DMA_BIDIRECTIONAL);
- cleanup:
- 	if (ibmvtpm) {
-+		if (ibmvtpm->rtce_buf) {
-+			dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-+					 ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-+			kfree(ibmvtpm->rtce_buf);
-+		}
- 		if (crq_q->crq_addr)
- 			free_page((unsigned long)crq_q->crq_addr);
- 		kfree(ibmvtpm);
+ 	ti_csi2rx_cleanup_v4l2(csi);
+ 	dma_free_coherent(csi->dev, csi->drain.len, csi->drain.vaddr,
 -- 
 2.43.0
 
