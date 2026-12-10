@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897833;
-	b=dAHYFC9YDAE7B8jVyFCFKGpAFW1P6daSoKYqVs9CnAdodRuTQe/YOJgxyxOhHFpkLRCz
-	 U+6nlFfoDFdVR1j83Br04TWExixrtNf2Hg9Wuczqc0opWgrmkEkhINXX40mAEIavhFgx5
-	 kbQkjMrzATfJ/cElTZxry5iZxg3inLj1yYrSwjJaEqPCDgMpHN+1se0JiHRifWRefzGUZ
-	 HdNlLUjTv4lIfGDvH2cq1/VMpPrOaIP7HKvbqTWdLaHsWtejolT+WjjI/JCNW4iUn5sGo
-	 yz0iHHnA2EeLGjGNjU1CjEg+Ien5lbpJf5t2aZgDM56F97c42Gk45KObiFKP/IDX5jg==
+	t=1796897916;
+	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
+	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
+	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
+	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
+	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897833;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=FKEQ93B6Q/fVLvA6SaNS8kvTr5y8vKmttqJNv5L0kU0=;
-	b=37B2/1MKXnE4HlymmTOS7rSZl5pJAB3darvB11m1Tpv8Bj4Ki9D2Am74qYgsGTjOYlMj
-	 zwM3+zIKCnHFIypP9V7dT3vhR5ceWyJm1xSGXVzuvSh0ziwgDZoTMhcr8LUX91MuqEnIS
-	 NWR2bA/1oIp/IHwRLALYn78ypRZtaNx6oKqbWHbhpVM/OBX168p55sG8VNkmA4o1eWZ/x
-	 oUJzQNSBuvxz+KF4XH/Hjo3TAJ93dmbrwiM6S99SvtZgG1leEFUsCNXzJ3nBTvgut7D5+
-	 ucgI5ujZiC018zjbTsZ2isumToR16vX4ZcDWCVljtyGzy21oYManHGk2q4pkQp0fqxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
+	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
+	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
+	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
+	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verdict.gg;
-	spf=pass smtp.mailfrom=verdict.gg;
-	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b="tfQNTB/o";
-	arc=none smtp.remote-ip=57.103.88.158
-Received: from outbound.ci.icloud.com (ci-2002c-snip4-7.eps.apple.com [57.103.88.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4FD606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C4FD606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
+	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=tfQNTB/o
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-20-percent-1 (Postfix) with ESMTPS id 93E8A1809C80;
-	Thu, 10 Dec 2026 10:17:09 +0000 (UTC)
-X-ICL-RepId: 01a25f74-f219-769d-9508-a19014573489
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796897831; x=1828433831; bh=FKEQ93B6Q/fVLvA6SaNS8kvTr5y8vKmttqJNv5L0kU0=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=tfQNTB/oIV6N+Q+Z2QHKu+Y1zD9R3eymSaJTWDA4OT/zrL8RPyjt+gSTE0KOHdmOZoa+n3okcCPT7VrwtMAWG0LUaPtR7n46g9BVlLKERMOVIIf+3livOow0tHYTwwdy5g9dIzqtXj94iOkkEwZEhaZuKpP3/MVLnkogavgUNZt+yMwdbWWo/LaNeoHoV/WyxA4q37fYGbmeXW4qdh+jQGogsWfafD1OICmX5zpUVVGu9tYVrw+8kldqIEITXCIEV5XrdkDU/YhjqUunGrLpJGw9Q/JzxeswXGaDfy3gtBe20cN/3F5HP2b2mRvC0OJSzMXiEE/nBPCB8aBkInr3Cw==
-mail-alias-created-date: 1621344842221
-Received: from DelNac.mail.msk (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-20-percent-1 (Postfix) with ESMTPSA id BA66E1800AF7;
-	Thu, 10 Dec 2026 10:17:07 +0000 (UTC)
-From: Vladimir Vdovin <deliran@verdict.gg>
-To: david@kernel.org
-Cc: akpm@linux-foundation.org,
-	chengming.zhou@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	pedrodemargomes@gmail.com,
-	xu.xin16@zte.com.cn
-Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
-Date: Thu, 10 Dec 2026 13:17:04 +0300
-Message-ID: <20261210101704.54507-1-deliran@verdict.gg>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
-References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
+	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796897916;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
+	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
+	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
+	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
+	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
+	 nI0YkPnXwvFkg==
+Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
+Date: Thu, 10 Dec 2026 10:18:26 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,83 +51,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfXwo74JK+Xspi3
- kmUUC0PqTUVkufGrzbrqyXIzFm11ZsJij4Jcbqu/sNwDmeEhQohCsapdOuBWU/x4bSUrf/TosX3
- BTda5wmK+wykGLlIg3NJSG0RO5q1erU=
-X-Authority-Info-Out: v=2.4 cv=KcJHIgYD c=1 sm=1 tr=0 ts=6b1a7c25
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=wbbCu9YnSpm8ZdSLOl1R:22 a=RwuFXZ2R_MmAvR3-S1nW:22 a=NEo9hPIX8xuL9zIVVQEA:9
-X-Proofpoint-GUID: lH3rTwNfRBXXHKt9398Ql6QdGHLh4yYw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MCBTYWx0ZWRfX15BI0eKN+L8F
- prOHOFIRN2WSXrH7a2qWpHGWXMlQxk8UR7imO515/lSDu0i6JJdaSU/0GzFiPD+0e+/Xuo+wdER
- XDvHd9wIs8/rjbfPJ1gRf6/Ybw2I/Fj9usTgtY1Xg56Ct5NB/OKFLY9ZGdyFHOw4xqSlPjadJUZ
- 3+nz8wUB5Vf/78B2+kvSGblL3fcmsBpCPHKGsmm40YfcIFnzYdNojL2jOQJIny0/qIFVEccEkxC
- VT3ba8kihKkZ13+snypIdknOvBtQnjiSBCrYSoM5kVtJYVwSNDC6SRsbTWyWWOINfWd7gKoHkAk
- pV+edq90ed6ckvnGCB9hb5L0jSVQpX/kQifokibvejJZk+xOXN65Q3LSSnyIEk=
-X-Proofpoint-ORIG-GUID: lH3rTwNfRBXXHKt9398Ql6QdGHLh4yYw
-X-JNJ: AAAAAAABDHH6In+aVU1d6sgWr95T8bvrwiB0aKa6k+zkJsMxeTk1HwrZjziIpCpI1o1NcY
- gP6a5xT3c1zkjz5nVmgn2pz4jPHerysV2FhmPad04jTlez11g2fx8xeHPh3HMQ1S3u57AI
- AWS36KEO0HCy1BWRo7QJpYI4/x+VnWBIgLMFacWsMOcPfsE4zYSD7bLDeyw/fe3z0AQ+Vo
- auSGi240hnfsm8lPiOxa3hVC/awmBRk1y/IbYlrsUe+n+mi0FOlQpRD9IQRobi4QZQAl8o
- 6hfR8Okk2VqAkTWzZ50fWbq8wM3F/O0p9XPD6rq+v6x//y4pcpptzyMyPM/JTHbxw0VpGM
- TZuQexfsOHhGR2g7VvD2Pa9gPeElcwzIIDQ+HxVHN0VJKdob1f60AOkBlIxVlHoUdA+abP
- trchaqn6GeJNdLl8ETpstcjfEriBrY0bAv/aFyegUv7gJ2ZhSf9qtgXO5brutiXEItKI89
- Vw21Ck8c+WnuEISiYYl4H7GKxq/lO/vD+/jrm68/zv3yyBwEPaYSMOlsp+m22YrK3tGYnI
- aMFm0EVM6yFs0ony7f6ZiH9/A3yW5vGrpvwPHmwLS7s+p2/M9btEKSi82xkFP+MOByXoLo
- A13nKwXtMQhix1zViBQTjX590RFahy0558jcURxacwT9sCfXMvisuqL4jzKEiGPVUat8Mn
- SoDBF0A/8/D32tDNxj1rctsh83BERNVdbEJO/kv6HWA3Fn7lJQZ9wBEzAFIp8DVPQaFtVG
- 2PrbiLi0MnyxLzIkmA/gmagVdZ3fjTDqaoVW/EH2Kk/MuHcnvxTUXO3Y319vU/0Gt/ABLt
- Bk+1Crm1YxUIL+SK7OrFMHHH6HsQpYBTTppq+iPwu6FbW+XIC3W/JRDj8ExvvWpVnq5on7
- QU7waGxohaRWsoBMX6FB6yo4LfMAE1yRnLueNzufdmWzvqQ03+a6Ap/FJjaDO1n3IOiEoe
- u/wX7ekVKODSGJVpv8JxbEwQzEMsZ7aJ7kY3T9qGGcKugj+S66XsPbtSNv9KWXgKbBGtk2
- 8lWjvmtKYNUcA8Qjm5A6zipVfKOBUFFeBTsJjS0xM5xRmDE+chV/0Zc2Lk5TSfWug8tMx4
- BKj2fwH/3LuhOcEkNAXA/ZbQU1JrtIdug7QYPWOZZPjkFffnSSAMJJ0UeQuuirfQrDawFB
- ISkkgrqpxhlveiiN0fuhCtWtyTf4dzbUw7Ixs01DJcE7H4moN5R9UwI09Qz4q8hTVWhyFA
- LVM2zvCzJoZ+lXDvcElWHlxhvORD77kCKjqwtlub4Sqh1vsj
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+ <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Pedro, David,
+On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
+> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+>>> Let's put the VARs into .BTF.inline instead.
+>>
+>> two different data sets for two different use cases, is it really a
+>> good idea to lump them together? I'm trying to understand what's the
+>> really disadvantage to separate vmlinux.global set of BTFs, and I
+>> don't see much. why not?
+> 
+> In my mind BTF for inline and for globals is for user space debuggers
+> or in case of inline for libbpf re: Jiri's series.
+> 
+> The kernel doesn't use them.
+> So I don't buy size concern of combining two together.
+> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
+> 
+> Also if we start forking such inline vs global now it won't scale.
+> resolve_btfid, sysfs, build system even packaing would need
+> to be aware of such things.
+> Then CI test matrix and kconfig multipliers
+> I'd rather rename vmlinux.inline to .extra of whatever name
+> and keep adding all future things to it.
+> 
 
-David asked whether the lookup cost matters with realistic scan settings.
-I'm not really sure how representative my setup is, but here are my
-results.
+That works for me; probably best to do it soon before tooling
+starts to make use of it with current name. We'd need to do it
+for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
+>>> Also drop DATASECs. kallsyms has the addresses.
+>>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>>> kallsyms can stay where it is.
+>>
+>> for static globals name is not unique, so having offset/address would
+>> allow to disambiguate them, no?
+> 
+> idead of encoding file/CU in BTF makes sense to me.
+> 
+> I mainly didn't like datasec because of dedup special cases.
+> If you feel dedup concerns are overblown, then sure.
+> 
+> but vmlinux.global, vmlinux.macros (I'd love if we could store
+> #defines into BTF somehow), and all other future BTF extensions
+> for debugging and for userspace should go into one.
 
-I tested Pedro's RFC as posted on our 6.18.66 kernel. For the static
-test I kept 64 MiB of distinct 4 KiB pages unchanged in an x86-64 QEMU
-guest under TCG. I measured ksmd CPU time over four full scans after
-warm-up and took the median of three paired runs. Then I added two
-copies of the data to check deduplication.
-
-Config:
-    pages_to_scan=512
-    sleep_millisecs=1
-    smart_scan=0
-    advisor_mode=none
-
-Test results:
-    Metric                             Baseline  With RFC
-    ksmd CPU seconds per million pages     11.69      5.07
-    pages_sharing after adding copies     32768     32768
-
-I also tested on a hypervisor running real VMs with dynamic
-workloads. On each kernel I measured ksmd CPU time and the increase in
-pages_scanned over 15 minutes after warm-up. The VM mix and memory
-demand varied between the two windows.
-
-Config:
-    pages_to_scan=20000
-    sleep_millisecs=300
-    smart_scan=1
-    advisor_mode=none
-
-Test results:
-    Metric                             Baseline  With RFC
-    ksmd CPU seconds per million pages     1.599     0.825
-
-Pedro, are you planning a v2? Would separate measurements for the
-stable and unstable trees help with review, to see how much each
-contributes on a VM host?
-
-Thanks,
-Vladimir
+macros would be great; especially great would be if we could
+convert numeric strings into numeric enum values and get CO-RE 
+support (as we have done manually in many cases).
