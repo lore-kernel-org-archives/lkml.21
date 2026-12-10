@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923500;
-	b=OlgCKaeFivITJUs+qoy1VfRYh+FGBRJpiVu8bWNJb88SK/pXxgFHVPjX780sVTbid4YZ
-	 fv8MGx+IxX3pdgVx9zFqgd77ynqpa85StTup64e9pXdD0S8avwvtYoirw6hyVwrVRNvNt
-	 lh1pKLbHwPvq6uwgZLHHV5Va5eU4agDMOrYK2NBH1BEiT9gPnjzMGBMr+p7Pj3erj9tyb
-	 hseKmvBb/DGpvk7f60Zs8CTJBB0vr+iIEjUiBlROgruQJ/E5Je2jQM2rv4ivpOh4e5x6Q
-	 vFLt1j5P/QluoQ6yaqkkygrRU+rMmvkNYMYQgUrFs8fY8aYj+ko/oDcKqj5jL1FJ72w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/xImr/mP3ALxSejTS9uClMWi60lCsvSp5RNiGE8GNzc=;
-	b=O1Nsct6scsRIVG+ZazE0mgyMlUQYLC6Nhi3i/+8aIQ3rvOjVwIcumq5x9aedHAgMOPpb
-	 d5R26QMaXofjYjIrObbz5P4Q4r2YDbKAwU6INlAWqcCOIFVk2NU5O00CiwHHk85Qc9F8t
-	 SfHJFl8SEyQZ9MilymjWA+/pUe8vYMhPmxTgg1yE6kKsauFxXN/buNLtFOJvSy9lqUm+e
-	 Bq8U3jjPY9lCHKQpCbJCLBooR5q7KTAl0Xk83AeJM2XUb0EOLcI9gF9pMbYIwX2dpOMYi
-	 9IqwfX20Ig3qhLLbgCW8LSglnhtfH7WFm353bC6cH6URO67Od2ZTjP4GRc56phgW1vw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1aH6U3G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796923518;
+	b=oNGdZcUeaI8gJ0BVHTRHHBZs2hij85f7plyIIapujOmHDzY0jRYope47zrBFsrGJFojW
+	 PFSPbAw2fCBmwglZEbzX/1gSoIzino6qEpe77idJAJ/X/1vtrpYxCmhWnRJdgwYDN4ZKE
+	 Pnua+6hDQF+8lIt5+WuSj7MnMZOxZXt1tyHHdQlli4x9IdVRzhs0ZrOpL0i0RmKZuGyep
+	 PTocbyc6tShk12hYchtsY8upe57vJzb3kB+zM3O485cHh4B8nieA50brPWJ8fa94GIqzk
+	 P1lC4W215gHslyDbSKqWGcDYeQnK3Qhr33MBsopAg6Mruy+uZG13ctwMs439WTILw2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+VtNXzU08OyprSwgKA0fnRajeLKtXyFdXVUVMYsiYNs=;
+	b=RCTHv5utxpO7ymG3T8oMfrNPx5XTHcCZPjZCAKJ5c1YXEqgE9LLupcsMLC1mINgO4nPd
+	 B1BURT8Gd0Eu5ToP4boEg1YZkszE2CotfvQ9Xg4Vk6ozoZ/iQfdsA6KXcon/psKoqKAVs
+	 g+o2TelgpqssDQDxSBAI430l8+0X3ysw+1Kd/+9klCs7V7J7cpfXh3eTyYwOSAiAnWWFt
+	 AwxlnuAr2Gh4howDybj37qRvh8YcTA2eOqrW94tsvg1Kht2Li5655L+NawRhqIsR9sBf+
+	 ES7j0L/v51hn9xZ8nUgPmDoGJk25R4ZgXfTe3RbnEo+uDbVickOXGZvEc6OCAsbvzZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GT/E3zSE";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F82606A325;
-	Thu, 10 Dec 2026 17:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4791606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:25:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4791606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1aH6U3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4071F0092B;
-	Thu, 10 Dec 2026 17:24:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923499;
-	bh=/xImr/mP3ALxSejTS9uClMWi60lCsvSp5RNiGE8GNzc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1aH6U3GCBdTrWqLh7E0Vxp2ReJfjuqIECkExzkmfDt7CUemZY9bD/+guMi5/nyMu
-	 /1tamWJ0CHKrbl4my+0LkYYSgTqmpyMMCrkxO9rHdpXJ5pRQBVQoG8xjD9CDP3f9if
-	 KiTxFExteHb1hD9xZqEJyR3sJDXQDLab5a0/BxPrHlZQL7nXjlZNPp1y9zjUda4oO/
-	 uLgb463C18jRsyD9s0fD6M9wKH2IKchYXtOwP3xta2xRSi1gf9mouXYs0xtbKmfeVc
-	 JiyzC/1f7qqU0csUVVqqY5pOTfVW3sOtMBAo6+BoXrbN73JrBXFoqP2u6c60PNW2uW
-	 WoDXcHY7Gd4yA==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v2 2/2] reset: add Synaptics SL2610 reset controller support
-Date: Fri, 11 Dec 2026 01:04:32 +0800
-Message-ID: <20261210170432.7850-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210170432.7850-1-jszhang@kernel.org>
-References: <20261210170432.7850-1-jszhang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GT/E3zSE
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-7f421638271so13468a34.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:25:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796923516; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LYoP7xGJixYdX9BsytM/xjP+A6r2BldFVy0dutHh1HYq6Pm9An9h94259yNlVi6WOJ
+         rPCMBLlouCwhIc9dbWat8yH1Yki10ks0rQoak3YDyWVr/EuCQwQXX9pORZARZm1fpndq
+         IFAAKI7piI02BnexDURMZ37HmeYXVdJM8zE3xIRG+hVseF+CTxn2WRxBwBVZC19kJ9d0
+         67CAu/f9xNdV8bNQp6hCTQKeCWZ4gqqn9GUH4uDJella9aEkT3WCTtht2XNkMqz/GNgP
+         SLbSP4LILJbGl6hTGHK+sl3fvQCTYI0HcDcbJMl2i3L0naBrI93+zv5cBm/gOAQZD/n+
+         Uh6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+VtNXzU08OyprSwgKA0fnRajeLKtXyFdXVUVMYsiYNs=;
+        fh=q55btu/59aYw+y0tl9Nn+yyMlYDTWxJy9uOdVg2YZvM=;
+        b=nPk1Tarx7aHv95IylrWik7I7L05O7KtEYR71eJ1kqQh01DICZJIHnwVKGD7DRVg/oG
+         MDFHwsVTP+wNishsV1ViSFbnVTq7Yu4yEHYF47n10FwTVm+dYXhWLzLqVkSl8lIAugLR
+         rsUG1GG7VI09k6E5o3689yVyDffbyg0st5Lt2NGoaFRzxHwLAaLGPtkh/tUHT6CKMA8l
+         iRjoHHkdP3y0RcaP9+ihN3pvuCTFCwGTzX9B4I7rX09JHo1QG60SdhQfaDzg7nJJ5j3+
+         KzZNrkD2zZLvOL5aKqBIxSVrnbbb05MOX7YyBbWOsBDiVMmIBDK6TyylMqiBqzDdb1Tf
+         EnNg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796923516; x=1797528316; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+VtNXzU08OyprSwgKA0fnRajeLKtXyFdXVUVMYsiYNs=;
+        b=GT/E3zSERkIYJat6Beysq56jL8rdjnBCM4ubZO+G/nVJqVeE3z5+04v/ChM17CAI7B
+         9qt7TL+TzDn+8b9qDf/4S6YiP/ECc2+KeK30vBboRGR0jGyuXWI25E9u+KLIQd0lX6wp
+         hwkNyLIuEGLRTkpw++tyOEvAjYrY5baVFJ9JUBV9s+t4pzO6UpPzmyQVotqyLZ1SW5is
+         X9gdCZE8+3KxqgnrtAqZCQWjYDXCyUH6KRDl5r/d0Bo6U2uFUA0eyl1/ZWuapp5C6uWM
+         pZIzmfagUwUQUldqqOS2O4h7e373G5XwygOK3YecPhUAHAL54BNFj2k2cVhZUGTZVy2x
+         yJ+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796923516; x=1797528316;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+VtNXzU08OyprSwgKA0fnRajeLKtXyFdXVUVMYsiYNs=;
+        b=cCUjYKv9M5h3v33IXqHJehSCRXlnMgPxMlD/BNYVFnPgMggijc9XwAoHGR1jqToltY
+         e0t8vlAJYwkpfMREwIxLW3crIg3G9hVsZSRVyyWBtznG5fK89rxa8TWZS0TsKvGMsKHL
+         RH/0CO4zbdk1O+nxZXDV6RtxlL2c3SA5O6ur8ILmng1bOGc5ale2Bm6KFuPWYYsJPhFR
+         Cnqz8/Pfd1sz5sb932EGF7/Eobi5rLlyFLCQ4z/IJpgsdk2JvIYtVFVxkT7qZ/1FYcoF
+         cLw9OAFvD2bVHtSM+816wTINc0x33P903H5Jcg7iQXovNSDu3Iap4Fpk5HEWkkwc/PiT
+         wveA==
+X-Forwarded-Encrypted: i=1; AL+hErH6R50eiGUvbtCHoXiPsJZIGfpB4lxj0hTOFE1keOeWN7rYMS5PfiIlOpIcNS0GdtJubBQ4zMjj79Q6q+w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8M990Pt6brXulJjmszoJwTFJzGMaAnvZT2bBFtvx+WKaROxDef
+	sr/sofNI1E1TZdPlONITWgkcjYQ7AyU11aRouszk8oqrHFPA8lceiMr3PiKiD7TsvSvUp3xJYfW
+	yfiBty1L0WWQv7oqeBbnU2a9qHRITxqE=
+X-Gm-Gg: AZFdTZfSJ8WHD4of6Ua54qzLPklIt9MGlIRQ7NihgQfLJvDE+Y9SIYp56XJ5f6ayLqD
+	ECtTD9yIVtv7uWg0ilAvbJZqpGwtF8Dj1YqqTX0uRN+idJdWa3iYU9Eu3NPoCpDk4cXm8Gxs/2t
+	3mJJir6Yk7MzDG69eXCFbxZjYm3+3Na/dTjcG8EWuBC0NtKe/ppwEjCAMmXq2zfdeyiuoufBp3V
+	1/VBcsKEqg24pg6zI1mdlNDCzlDERSX17W1nUp1dxAXo2BsxQoEzucDnF4hvipwLyLwjOiluanC
+	uQcm50SR7pPFgL3nc7wTiN2wIlk6pEqfF8hpZGZuImJuJ2jtfoKGX3M/YXvTNhpuisV9Mp3J/S4
+	U16iZgAD5AIdV+jqn+zpX1Xh8MfwnqfR4s2K3Xs7TJDrXVeJSlBo6wDrsIKyW8pxdDGtAd7t35B
+	8Gwuoa+9Lh4Niov+e6r+KsgO2PurXZJUJ7jXN0bCkvXOC6YKCBBnCgDuAofx4=
+X-Received: by 2002:a05:6820:c0c3:20b0:6d4:d6ba:c744 with SMTP id
+ 006d021491bc7-71c30a1e05bmr4767562eaf.0.1796923516339; Thu, 10 Dec 2026
+ 09:25:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,293 +105,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <axq3MliwtNjjHPNt@sirena.org.uk> <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
+ <b160bcb0-0e96-4143-aeb6-3819f9862558@sirena.org.uk> <DNH60F4TZ6TI.3OX2QI54XIKY1@kernel.org>
+In-Reply-To: <DNH60F4TZ6TI.3OX2QI54XIKY1@kernel.org>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Thu, 10 Dec 2026 12:25:03 -0500
+X-Gm-Features: Aa3M54q5_mcZkTZVzqof-k1n9lGedEVMaRn7vtlbmAtiGpolkkYanproAtbVpfY
+Message-ID: <CADnq5_MUUXRSkN_BbG=xa=Mdq7SvE5HmRc1oK6Avn5LmNcwYdw@mail.gmail.com>
+Subject: Re: linux-next: manual merge of the drm-tip tree with the drm tree
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>, 
+	Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, Dave Airlie <airlied@redhat.com>, 
+	DRI <dri-devel@lists.freedesktop.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	Linux Next Mailing List <linux-next@vger.kernel.org>, Pengpeng Hou <hppiscas@163.com>, 
+	Alex Deucher <alexander.deucher@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Support the SoC and MCU reset controls exposed by the SL2610 system
-controllers. Match the MFD-created platform devices, use the parent
-syscon regmap and register each reset provider against the parent DT node.
++ Harry, Leo
 
-Handle both pulse resets and sticky resets with assert/deassert controls.
+On Thu, Dec 10, 2026 at 10:51=E2=80=AFAM Danilo Krummrich <dakr@kernel.org>=
+ wrote:
+>
+> (Cc: Alex)
+>
+> On Thu Dec 10, 2026 at 3:56 PM CET, Mark Brown wrote:
+> > On Thu, Dec 10, 2026 at 03:51:17PM +0100, Raphael Gallais-Pou wrote:
+> >> On 12/10/26 15:29, Mark Brown wrote:
+> >
+> >> > from the drm-tip tree.  This went wose than I'd hoped, I think I mig=
+ht
+> >> > merge drm-tip before drm tomorrow, that seems more likely to DTRT.
+> >
+> >> I'm truly sorry for this trouble.
+> >> I don't recall having merge conflict when I push onto drm-misc-fixes e=
+arlier
+> >> this week, which is odd considering your conflict.
+> >
+> >> If there anything that I can do to help ?
+> >
+> > This should all be sorted out by the transition to the drm-tip tree onc=
+e
+> > that's completed I think, it just looks like a typical noisy DRM confli=
+ct.
+>
+> Ok, so this is an interesting one. In your previous reply [1] in the othe=
+r
+> thread you mentioned:
+>
+>         drm-tip is actually just after drm currently but I expect it'll w=
+ork out
+>         until drm gets dropped.
+>
+> Considering this, I can reconstruct this conflict.  The actual conflict i=
+s
+> between drm-fixes and drm.  drm-tip already has a resolution for this.
+>
+> Now, since you merge drm-tip *after* drm, you already have your own resol=
+ution
+> of the conflict, and since your resolution and the resolution in drm-tip =
+differ,
+> you get this conflict.
+>
+> If you move drm-tip before drm (or just remove drm; Dave please ACK) you
+> shouldn't see any conflict for this at all.
+>
+> That said, I'm not entirely sure the resolution in drm-tip is correct.
+>
+> @Alex: To me it looks like Mark's resolution is correct, can you please d=
+ouble
+> check the resolution in drm-tip? If I got this right, it should be commit
+> dab95b94f727 ("2026y-11m-25d-14h-36m-36s UTC: drm-tip rerere cache update=
+") that
+> carries your resolution.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/reset/Kconfig        |  12 ++
- drivers/reset/Makefile       |   1 +
- drivers/reset/reset-sl2610.c | 230 +++++++++++++++++++++++++++++++++++
- 3 files changed, 243 insertions(+)
- create mode 100644 drivers/reset/reset-sl2610.c
+I don't recall running into this myself, but I went ahead and reverted
+that and redid the resolution.  Seems correct.
 
-diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-index eda9c698a95f..0c0f475914f6 100644
---- a/drivers/reset/Kconfig
-+++ b/drivers/reset/Kconfig
-@@ -358,6 +358,18 @@ config RESET_SUNXI
- 	help
- 	  This enables the reset driver for Allwinner SoCs.
- 
-+config RESET_SL2610
-+	tristate "Synaptics SL2610 Reset Driver"
-+	depends on ARCH_BERLIN || COMPILE_TEST
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Support the reset controllers in the SoC and MCU system control
-+	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
-+	  are supported.
-+
-+	  To compile this driver as a module, choose M here. The module will
-+	  be called reset-sl2610.
-+
- config RESET_TENSTORRENT_ATLANTIS
- 	tristate "Tenstorrent atlantis reset driver"
- 	depends on ARCH_TENSTORRENT || COMPILE_TEST
-diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
-index 489fafd6bbe3..d28276a4f2ea 100644
---- a/drivers/reset/Makefile
-+++ b/drivers/reset/Makefile
-@@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
- obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
- obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
- obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
-+obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
- obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
- obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
- obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
-diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
-new file mode 100644
-index 000000000000..c5b65a176d5b
---- /dev/null
-+++ b/drivers/reset/reset-sl2610.c
-@@ -0,0 +1,230 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ *
-+ * Synaptics SL2610 reset driver
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <dt-bindings/reset/syna,sl2610-reset.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/reset-controller.h>
-+#include <linux/slab.h>
-+#include <linux/types.h>
-+
-+/* SL2610 ACPU subsystem */
-+#define SL2610_GBL_PERIFRESET			0x350
-+#define SL2610_GBL_PERIFSTICKYRESET		0x360
-+#define SL2610_GBL_APBPERIFRESET		0x370
-+#define SL2610_GBL_TOPSTICKYRESET		0x378
-+#define SL2610_GBL_AVIOSTICKYRESET		0x37c
-+
-+/* SL2610 system subsystem */
-+#define SL2610_SMGBL_STICKYRST0			0x400
-+
-+#define SL2610_RESET(id, reg, bit, sticky)[id] = { reg, BIT(bit), sticky }
-+
-+struct sl2610_reset_cfg {
-+	u32 reg;
-+	u32 bit;
-+	bool sticky;
-+};
-+
-+struct sl2610_reset_data {
-+	const struct sl2610_reset_cfg *cfgs;
-+	size_t num;
-+};
-+
-+struct sl2610_reset_priv {
-+	struct regmap *regmap;
-+	const struct sl2610_reset_cfg *cfgs;
-+	struct reset_controller_dev rcdev;
-+};
-+
-+static inline struct sl2610_reset_priv *
-+to_sl2610_reset_priv(struct reset_controller_dev *rcdev)
-+{
-+	return container_of(rcdev, struct sl2610_reset_priv, rcdev);
-+}
-+
-+static const struct sl2610_reset_cfg sl2610_reset_cfgs[] = {
-+	SL2610_RESET(RST_SOC_SDIO0, SL2610_GBL_PERIFRESET, 2, false),
-+	SL2610_RESET(RST_SOC_USB0, SL2610_GBL_PERIFRESET, 4, false),
-+	SL2610_RESET(RST_SOC_EMMC, SL2610_GBL_PERIFRESET, 5, false),
-+	SL2610_RESET(RST_SOC_GETH0, SL2610_GBL_PERIFRESET, 6, false),
-+	SL2610_RESET(RST_SOC_SDIO1, SL2610_GBL_PERIFRESET, 7, false),
-+	SL2610_RESET(RST_SOC_USB1, SL2610_GBL_PERIFRESET, 8, false),
-+	SL2610_RESET(RST_SOC_GETH1, SL2610_GBL_PERIFRESET, 9, false),
-+	SL2610_RESET(RST_SOC_USB0PHY, SL2610_GBL_PERIFSTICKYRESET, 0, true),
-+	SL2610_RESET(RST_SOC_USB0CORE, SL2610_GBL_PERIFSTICKYRESET, 1, true),
-+	SL2610_RESET(RST_SOC_USB0MAHB, SL2610_GBL_PERIFSTICKYRESET, 2, true),
-+	SL2610_RESET(RST_SOC_USB1PHY, SL2610_GBL_PERIFSTICKYRESET, 3, true),
-+	SL2610_RESET(RST_SOC_USB1CORE, SL2610_GBL_PERIFSTICKYRESET, 4, true),
-+	SL2610_RESET(RST_SOC_USB1MAHB, SL2610_GBL_PERIFSTICKYRESET, 5, true),
-+	SL2610_RESET(RST_SOC_UART0, SL2610_GBL_APBPERIFRESET, 0, false),
-+	SL2610_RESET(RST_SOC_UART1, SL2610_GBL_APBPERIFRESET, 1, false),
-+	SL2610_RESET(RST_SOC_UART2, SL2610_GBL_APBPERIFRESET, 2, false),
-+	SL2610_RESET(RST_SOC_UART3, SL2610_GBL_APBPERIFRESET, 3, false),
-+	SL2610_RESET(RST_SOC_I2C0, SL2610_GBL_APBPERIFRESET, 4, false),
-+	SL2610_RESET(RST_SOC_I2C1, SL2610_GBL_APBPERIFRESET, 5, false),
-+	SL2610_RESET(RST_SOC_SPI0, SL2610_GBL_APBPERIFRESET, 6, false),
-+	SL2610_RESET(RST_SOC_SPI1, SL2610_GBL_APBPERIFRESET, 7, false),
-+	SL2610_RESET(RST_SOC_SPI2, SL2610_GBL_APBPERIFRESET, 8, false),
-+	SL2610_RESET(RST_SOC_SPI3, SL2610_GBL_APBPERIFRESET, 9, false),
-+	SL2610_RESET(RST_SOC_APBTIMERS, SL2610_GBL_APBPERIFRESET, 10, false),
-+	SL2610_RESET(RST_SOC_APBSYSCNT, SL2610_GBL_APBPERIFRESET, 11, false),
-+	SL2610_RESET(RST_SOC_APBWDT, SL2610_GBL_APBPERIFRESET, 12, false),
-+	SL2610_RESET(RST_SOC_APBGPIO, SL2610_GBL_APBPERIFRESET, 13, false),
-+	SL2610_RESET(RST_SOC_APBDMA, SL2610_GBL_APBPERIFRESET, 14, false),
-+	SL2610_RESET(RST_SOC_GPUCORE, SL2610_GBL_TOPSTICKYRESET, 0, true),
-+	SL2610_RESET(RST_SOC_NPUCORE, SL2610_GBL_TOPSTICKYRESET, 1, true),
-+	SL2610_RESET(RST_SOC_AVIOAIOG, SL2610_GBL_AVIOSTICKYRESET, 0, true),
-+	SL2610_RESET(RST_SOC_AVIOVPPG, SL2610_GBL_AVIOSTICKYRESET, 1, true),
-+	SL2610_RESET(RST_SOC_AVIOVIPG, SL2610_GBL_AVIOSTICKYRESET, 2, true),
-+};
-+
-+static const struct sl2610_reset_cfg sl2610_system_reset_cfgs[] = {
-+	SL2610_RESET(RST_SM_ADCCORE, SL2610_SMGBL_STICKYRST0, 0, true),
-+	SL2610_RESET(RST_SM_ADCPRST, SL2610_SMGBL_STICKYRST0, 1, true),
-+	SL2610_RESET(RST_SM_CAN0PRST, SL2610_SMGBL_STICKYRST0, 2, true),
-+	SL2610_RESET(RST_SM_CAN0SRST, SL2610_SMGBL_STICKYRST0, 3, true),
-+	SL2610_RESET(RST_SM_CAN1PRST, SL2610_SMGBL_STICKYRST0, 4, true),
-+	SL2610_RESET(RST_SM_CAN1SRST, SL2610_SMGBL_STICKYRST0, 5, true),
-+	SL2610_RESET(RST_SM_GPIOPRST, SL2610_SMGBL_STICKYRST0, 6, true),
-+	SL2610_RESET(RST_SM_GPIOSRST, SL2610_SMGBL_STICKYRST0, 7, true),
-+	SL2610_RESET(RST_SM_I2CM0PRST, SL2610_SMGBL_STICKYRST0, 8, true),
-+	SL2610_RESET(RST_SM_I2CM0SRST, SL2610_SMGBL_STICKYRST0, 9, true),
-+	SL2610_RESET(RST_SM_I2CM1PRST, SL2610_SMGBL_STICKYRST0, 10, true),
-+	SL2610_RESET(RST_SM_I2CM1SRST, SL2610_SMGBL_STICKYRST0, 11, true),
-+	SL2610_RESET(RST_SM_I3CPRST, SL2610_SMGBL_STICKYRST0, 12, true),
-+	SL2610_RESET(RST_SM_I3CSRST, SL2610_SMGBL_STICKYRST0, 13, true),
-+	SL2610_RESET(RST_SM_PDMPRST, SL2610_SMGBL_STICKYRST0, 14, true),
-+	SL2610_RESET(RST_SM_PDMSRST, SL2610_SMGBL_STICKYRST0, 15, true),
-+	SL2610_RESET(RST_SM_PVTHSRST, SL2610_SMGBL_STICKYRST0, 16, true),
-+	SL2610_RESET(RST_SM_PVTPRST, SL2610_SMGBL_STICKYRST0, 17, true),
-+	SL2610_RESET(RST_SM_PWMPERIRST, SL2610_SMGBL_STICKYRST0, 18, true),
-+	SL2610_RESET(RST_SM_PWMPRST, SL2610_SMGBL_STICKYRST0, 19, true),
-+	SL2610_RESET(RST_SM_SPIMPRST, SL2610_SMGBL_STICKYRST0, 20, true),
-+	SL2610_RESET(RST_SM_SPIMSRST, SL2610_SMGBL_STICKYRST0, 21, true),
-+	SL2610_RESET(RST_SM_SPISPRST, SL2610_SMGBL_STICKYRST0, 22, true),
-+	SL2610_RESET(RST_SM_SPISSRST, SL2610_SMGBL_STICKYRST0, 23, true),
-+	SL2610_RESET(RST_SM_UART0PRST, SL2610_SMGBL_STICKYRST0, 24, true),
-+	SL2610_RESET(RST_SM_UART0SRST, SL2610_SMGBL_STICKYRST0, 25, true),
-+	SL2610_RESET(RST_SM_UART1PRST, SL2610_SMGBL_STICKYRST0, 26, true),
-+	SL2610_RESET(RST_SM_UART1SRST, SL2610_SMGBL_STICKYRST0, 27, true),
-+	SL2610_RESET(RST_SM_UART2PRST, SL2610_SMGBL_STICKYRST0, 28, true),
-+	SL2610_RESET(RST_SM_UART2SRST, SL2610_SMGBL_STICKYRST0, 29, true),
-+	SL2610_RESET(RST_SM_UART3PRST, SL2610_SMGBL_STICKYRST0, 30, true),
-+	SL2610_RESET(RST_SM_UART3SRST, SL2610_SMGBL_STICKYRST0, 31, true),
-+};
-+
-+static const struct sl2610_reset_data sl2610_reset_data = {
-+	.cfgs = sl2610_reset_cfgs,
-+	.num = ARRAY_SIZE(sl2610_reset_cfgs),
-+};
-+
-+static const struct sl2610_reset_data sl2610_system_reset_data = {
-+	.cfgs = sl2610_system_reset_cfgs,
-+	.num = ARRAY_SIZE(sl2610_system_reset_cfgs),
-+};
-+
-+static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
-+			       unsigned long id)
-+{
-+	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-+	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-+
-+	if (!cfg->sticky)
-+		return -ENOTSUPP;
-+
-+	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
-+}
-+
-+static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
-+				 unsigned long id)
-+{
-+	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-+	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-+
-+	if (!cfg->sticky)
-+		return 0;
-+
-+	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
-+}
-+
-+static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
-+			      unsigned long id)
-+{
-+	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-+	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-+
-+	if (cfg->sticky)
-+		return -ENOTSUPP;
-+
-+	return regmap_write(priv->regmap, cfg->reg, cfg->bit);
-+}
-+
-+static const struct reset_control_ops sl2610_reset_ops = {
-+	.reset	= sl2610_reset_reset,
-+	.assert = sl2610_reset_assert,
-+	.deassert = sl2610_reset_deassert,
-+};
-+
-+static int sl2610_reset_probe(struct platform_device *pdev)
-+{
-+	const struct platform_device_id *id = platform_get_device_id(pdev);
-+	const struct sl2610_reset_data *data;
-+	struct device_node *parent_np;
-+	struct sl2610_reset_priv *priv;
-+
-+	if (!id)
-+		return -ENODEV;
-+
-+	data = (void *)id->driver_data;
-+	parent_np = pdev->dev.parent->of_node;
-+
-+	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->regmap = syscon_node_to_regmap(parent_np);
-+	if (IS_ERR(priv->regmap))
-+		return PTR_ERR(priv->regmap);
-+
-+	priv->rcdev.owner = THIS_MODULE;
-+	priv->rcdev.ops = &sl2610_reset_ops;
-+	priv->rcdev.dev = &pdev->dev;
-+	priv->rcdev.of_node = parent_np;
-+	priv->rcdev.nr_resets = data->num;
-+	priv->cfgs = data->cfgs;
-+
-+	return devm_reset_controller_register(&pdev->dev, &priv->rcdev);
-+}
-+
-+static const struct platform_device_id sl2610_reset_ids[] = {
-+	{ "sl2610-soc-reset", (kernel_ulong_t)&sl2610_reset_data },
-+	{ "sl2610-mcu-reset", (kernel_ulong_t)&sl2610_system_reset_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, sl2610_reset_ids);
-+
-+static struct platform_driver sl2610_reset_driver = {
-+	.probe = sl2610_reset_probe,
-+	.id_table = sl2610_reset_ids,
-+	.driver = {
-+		.name = "sl2610-reset",
-+	},
-+};
-+module_platform_driver(sl2610_reset_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics SL2610 reset controller");
-+MODULE_LICENSE("GPL");
--- 
-2.55.0
+Alex
 
+>
+> Thanks,
+> Danilo
+>
+> [1] https://lore.kernel.org/dri-devel/2f2a886e-4d28-40ee-aa21-163425a73bb=
+9@sirena.org.uk/
