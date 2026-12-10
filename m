@@ -1,53 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893937;
-	b=0TPIoeoJHtRIOiYWKUGWYvN4sHaJOFqHJviX7ACOOuHlQemuFCeP1bSUaDnjOSjbd//M
-	 trpxhcEhOOw46TJgxWNyi9FtP0K5KcskZt7C/72qkQz8+LWDcnxPgZC+vSIVvUYZ+7O92
-	 bsCkDhYOraqNqfCcV7+nAg/vIsYJl7inFCOXJtxTfBrjRJt+QQGkpTkPLLnT+KJcYqkJd
-	 gWC9j1Ag/9ngMONwPYDipq2Rnh6QM0e89cBjxnLXAi2dO2iyzAo50OBAmlXM22EKn34kQ
-	 mKxdWiwn0KR53aJ77aiK0GTn6cdRepnVi9ml/808voqgtiMM/L8VU5oGSZHyDME6VGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893937;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QZacQng0OBtDLmMWlKSbEQjy/rNHjH8jlZiaNaAwzyQ=;
-	b=l6KJI+1vX8qjCYHG8zB9C2afEU24nc2sirdEacI2evC+qt+3xOUyPnLcf6vfGEqc3wm8
-	 OntNPq+uqJbzcl/ihclpA244OgNFl9fswSQAUNVlwTyJpmTnZuy1UNNybpAkEwnHzYHOw
-	 2r28+9IoldNebS/mdSgSYTjC7idVIgIzBkBS86FFI8ERT8qAX/K4zDeRbsWGnzzuf8rjv
-	 q8x/qAx1kJ6qWKtuqbgWqLZ1pBKPCwexYaXwqr3K3q09UJVvGkgk8ffdBRbh4hCx3ekFs
-	 TCZ1QHZ2KDjfWpmZZj9Nq86bZI3LsZrLV2+0Fc3KXskuUAt0WJhFxScXA0xMijfXNFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fd8zXGB0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.84
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796893957;
+	b=dwYwR6fgh7P3H+5zJGOLl2+d922l2gHw4Ae5gMoRajvklYv36HFNCjwniMMnyoBeVHz7
+	 H1u3hm2RYBDIvm22qEXxuhd44zlEhhejPYXxDyBrQWqh6Ew26mcIe+2sZBsjqN0Pi7Xfr
+	 QHrri79K5JOXRsogyw/0X9XNP5YJP+kQ5LQ2/ZomX0U1DmKrTmPvE3qholcbuj2s8oX+K
+	 RNTuZ5RAiKomyN2EhgGKbZ+PB29GxnMoLBX7C0w4JmYeQ9dhiBD9u3aX1SedSlxh8XVr8
+	 RgCUSDOz4Y15+RA8CNAQu+z9lX1FNF1NjGVb/JRZgNF72J1+ckGxvmmHp7fZHPs7uiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893957;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zt94IWS/dzq/AESlZ52e4NfNeDOb7ShyiDZ1gzQJAnY=;
+	b=UI6wmr7Idu0mN8Vi+exdHhHFJ+Jo8x4Wkhj8U48APmU2PLbRSvARoMDIewNKaBIDn2Gp
+	 ZbykzX2yC620UYXyVOsXiWSEPba8FARzTGaqHe/UZf1MQidh8NWniPEVAzoMgScLQiSkU
+	 BLEawuLCBBNJRpIuRwmtZ8ShwRVNM6GDfYG5RzErwA3QZSd9Ms2A3tLOWTCNY451P7891
+	 FFIGcMmL+4F/sufm53kWIDOiPZGHYxjiEhJQskALOIAR6u2mQHgjRdEAbro+Ii4vgXSji
+	 FyAbkP5vXuyXJLU32h7wnXpbcXFvCq2ayix1W4ICjw+BtJNP/1ASAO12DcE6bYzLKVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.etsu.edu;
+	spf=pass smtp.mailfrom=mail.etsu.edu;
+	dkim=pass header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=ZiN0jxp+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.84
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11021084.outbound.protection.outlook.com [40.93.194.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE29606A31A;
-	Thu, 10 Dec 2026 09:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8620606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8620606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.etsu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.etsu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fd8zXGB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BAD21F0092B;
-	Thu, 10 Dec 2026 09:12:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893937;
-	bh=QZacQng0OBtDLmMWlKSbEQjy/rNHjH8jlZiaNaAwzyQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fd8zXGB0iTIGuih/Iwm4UZ2xTuCCVrq3X+1zrqkq2BOYEYGuHFdETmabs3LQzYdZO
-	 Z7WKjiyy/uXNHt5ruwAaCmmazVsPpSpCmameXPkwZw9Jeoydi1f2w2d1G6ZSQm/4dq
-	 ndmaEJ2IfMexZEFH0h26N69hmFt/zsRJIN6doN4AZPUTpXKUpZJAs8+eQ33wS4XHSR
-	 Cf/ryj4rqVPTBABxOyO/t3Hrm5z+DStDuuL9ZOmMEJzfCdnT8K/vnP3KYjvccLd9lx
-	 eHULAF/MAu58dSBs5sA6g85WW2PH56lGQvQ2bYqhqwszLEVO3riJLwIlcVL7CmZZQm
-	 wk8gLU6otBHQQ==
-Date: Thu, 10 Dec 2026 17:12:14 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/chrome: cros_ec_rpmsg: validate response length
- before copying
-Message-ID: <axps7tUH0dPk3kih@tzungbi-laptop>
-References: <20261209192801.65774-1-hujt25@mail2.sysu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=ZiN0jxp+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VWaQjBQv24LimdKDYSbUt+E/WCVzdMyDScDAACOqssK7kB3ybPKV/NlWZqPXOcizsEUjHhcwEyI0GJ2Z0hv64d92z2uY5rNmTLoce9tldSMeAUJd7QZyqCd6xIQ4LyiKnQUiXckIvX9A1JrPaPs5Tbtm4dcN019xwuHOzWwscpXYczkMdWtj3SFIVHEbayjwwTRHoUcuBzgtmlS9QjkY+NJ0driDD6ZzwcRqrQG3GH2SkGE4VIwx5Ynj1oamzJQQnghtrripBCLVBzRJMftDxdwKdXG2c8AR+8L062leBBGMg0/nykkRgI28McAl3ZrU8as4fiEoyXjOdl7Zy8yajw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zt94IWS/dzq/AESlZ52e4NfNeDOb7ShyiDZ1gzQJAnY=;
+ b=o3l6UtX0Si0eeVp4WdKHia8ZbJJoehznx5m+EC36Or4HIEhKEsDMHbUDEnOKgsT28AcYAh49aXpn0R+i0cEtDzypDoFCVgwr6eyUkt1Cuo2uNhsFRPwHmKOPV10MqfgI2V1VsKjNFArmtJ0MxPk3NyNnE0BnYH7llunz1BeSin3x+ESynzvRPYZZKmuT1yM1uSJGQIDnvxFMponX+gegRSUgsWPOTxe9Ax/xOtIc2HEXF+/LFJyKPQmNjY5xcmU9pkq2qHxUvj9k8ot9b4kSU3XE5cyqn5pRTZovh9ZcDKIV0GLzuHScMsGvERCbuAxa3+Op3LDzVQJDKY4Y6pkZMw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mail.etsu.edu; dmarc=pass action=none
+ header.from=mail.etsu.edu; dkim=pass header.d=mail.etsu.edu; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.etsu.edu;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zt94IWS/dzq/AESlZ52e4NfNeDOb7ShyiDZ1gzQJAnY=;
+ b=ZiN0jxp+T5NQWgI9GC41Vg1hcapmUGL5fIPScDF1IMgxC0UrGTa5CdvWXa4O2Q0uo9j62zQ6J8sfSS00+hKSV52j8YQ0LIGZ6dgRLpqsRPdOFQXA2nGo/Vp/RbL738NjIXz1abZHYhh0wCD1/Aq9Zk2PDQ6pBfYEWN1eJHHBBCWTPn/Qh2WKwOmdE0OxxOGe+JadXJR0ymahxVJYCYry1aGpouCsdcpNpbJyqSl10Y65APCLxs9F18q9GfOKVZGzzpYyKf3eY2C2O8PrOwHHhV2F2JdxYokaqPiTzgA+BL/K1KzFXVV/Z5eia9TYIImOufkoU6V64DEHqOJSylkNmw==
+Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:24f::13)
+ by SAWP222MB1371.NAMP222.PROD.OUTLOOK.COM (2603:10b6:806:54a::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 09:12:34 +0000
+Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
+ ([fe80::273:2936:ba29:b9ab]) by EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
+ ([fe80::273:2936:ba29:b9ab%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 09:12:33 +0000
+From: "Horne, Joshua David" <HORNEJD@mail.etsu.edu>
+To: =?iso-8859-1?Q?Timur_Krist=F3f?= <timur.kristof@gmail.com>, Alex Deucher
+	<alexander.deucher@amd.com>, Kenneth Feng <kenneth.feng@amd.com>
+CC: =?iso-8859-1?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, David
+ Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lijo Lazar
+	<lijo.lazar@amd.com>, "amd-gfx@lists.freedesktop.org"
+	<amd-gfx@lists.freedesktop.org>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [EXTERNAL] Re: [PATCH] drm/amd/pm: keep smu8 sclk level lookups
+ within the table
+Thread-Topic: [EXTERNAL] Re: [PATCH] drm/amd/pm: keep smu8 sclk level lookups
+ within the table
+Thread-Index: AQHdh8xDhipqsMfVH0C9p3OINC8DUbdV+eb1
+Date: Thu, 10 Dec 2026 09:12:33 +0000
+Message-ID:
+ <EA2P222MB0664EBA6DCFFBBF8232C22EDE0542@EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM>
+References: <20261205-smu8-sclk-lookup-fix-v1-1-e16f35ce434c@etsu.edu>
+ <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
+In-Reply-To: <21994ba70a617f860fb373d348e559ab7b3a0dfd.camel@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mail.etsu.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: EA2P222MB0664:EE_|SAWP222MB1371:EE_
+x-ms-office365-filtering-correlation-id: 8f46aa55-4561-4841-dc72-08df569db9d6
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|786006|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|38070700021|56012099006|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006;
+x-microsoft-antispam-message-info:
+ 7+F1tUIhY4QI8mBI3g+aSQ5/Goc2CYVhU2yWLs6yIujSNE/6k7mbdfQ/46CymPk3ok2+YhUnDKu3qFJmGUVIJnuEvcSyyFlI5Wh/nE7vMKygtomgOhmKbbgxBKUAASn2bD2zhcMJbHcybDWrnBTlb08sqfqdiNW2jH3APwAd3SMw9cUUYW8yviywrpmG76+KyvoQng8vREW+3u+skFXg8kyuTSZfEGQafJoDthb9Igno43xH7/MPLG/5UEDKSC8kHj+3lUNY4MfCsb+xCdH6ypnE4/UnDA6JeYjC7Lp9e2+gb7ts8u4Af7nTIbP1ryhxpzV+n1GwateYwR6ajM3VjH+Ra8S5vbvc5sDKxGtmKLen5QsOJHyuT3gJ7NdehGWKV/GO6mvEOuqk9ao3c5WLaVosymT8xvmzMiLoXMBAUeJ4bBCi/vnKrBz6wyMio++etRu4P9ECQAwt+Sk9+GpuZsse7IcKaKBTThOmoY/0cO3Kt2FtEcbY5Y1X62XARBQnR6UEVSc6vk9ssY70VTXkJ96qlyou1rayfa1V//5gP6pHE+eQISGEV28dntEOlzd0rLcsGcKErE/o11no5p/Zcz06pAWsbff79l+brcjR2wCae3EmVhHc/xB08y0gfIYt4etWCa+FXHQ6yN8aJKrjimxcX17YgR1V0dNuUhylZewHFEsLoQ8xL/vit55wBuv1LaIxqD4+G0TNZdaD/eZIh1BoNaSu2X9aulqr5R+0l3k=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(786006)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(38070700021)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?+dgPVsGgAX3v0ZsZPB/wnmpaDuj9MrJe+rrYGHNooxYaajE2wq5JrvrXsR?=
+ =?iso-8859-1?Q?0hgSnBxuaTAQ9gQuIqMy2uUqwOjj6QKMH0us06rCYBYnbe/T/cII6Whhxa?=
+ =?iso-8859-1?Q?t5RfymP0glSWlfZZ1bJMczTOKHVRphhzzkiVnYO430cz2jHhkBWNyc4+FQ?=
+ =?iso-8859-1?Q?Ef94iG1ZNCp/PIlYHQgKPqBWAb2gJaLs8t0CoKUmyzbwKN4jdV492a8hZY?=
+ =?iso-8859-1?Q?1q2OdCyGoF8UdgHaF/chAKC74vwMgDR9cp9CULSzyBD6Meycyt0x4ALJAC?=
+ =?iso-8859-1?Q?diTHqBSStdZ05dfY2ncgMTDD5OES2NHF3YXcG8JAoONeKzPk4xvXWbvdlN?=
+ =?iso-8859-1?Q?xnO2HrOB26mvC6C34uhxtsuwtbLQWMBA2lcFT1xg72+fIvkvoZCqZ0dp1Z?=
+ =?iso-8859-1?Q?Un1d1gzpTK+ZD5pwM85AciW8BqrA6bwocNyiW2Y6sU0InxXrvRES2lV6VX?=
+ =?iso-8859-1?Q?c65g23aeAzTj9zphe5CP0qdF5MXhkp7egT6/+2D/mphywXiH7y0YV3b9EW?=
+ =?iso-8859-1?Q?uv38f1DvrjP8AtYCCUfrJN30wGJZy2ZGEgzji5yrm5sFobouBwDzRRTDXi?=
+ =?iso-8859-1?Q?+HkD6n+neWigYPolH6kG3yfmuuAPKdZ+fFLF6UuX7BOQw1Ret4/crmGyeF?=
+ =?iso-8859-1?Q?fIijG1DCh2HznnHE+tMOfninOK6EglbpOSz3bODRhWThEI6v2FBqKVgVIS?=
+ =?iso-8859-1?Q?Fa8fympECzXwXGnPz3ygqBucqKdYyVI9Boz2a4VSZ4qZMKX7JeJMdoM2az?=
+ =?iso-8859-1?Q?V47KUphnHagf2cyUulji4VdEjoD16vGUkRrOzqf5a4tVhPkIppqWqdI5uR?=
+ =?iso-8859-1?Q?as0/dmoAkSv24nDpPR1+ori2WeN2MUwB3vhnokM+qjiRQQqYptJ9zwfnUP?=
+ =?iso-8859-1?Q?YIAk6U6FI8RH5keWOjjEImmVl+3pavo4E7omKY47MYJlkoHogK/C3E7ko8?=
+ =?iso-8859-1?Q?6c0yN4sRGhOCE7uemAHNKGc5bzDqeSCQ54no8EVKftDbuEQO68cQJ4MjhS?=
+ =?iso-8859-1?Q?RMQDewcHYScJ/RSMjqvd601KMto32J7HgQ5R7M+WEg2KDcNxR6pgwPjMdm?=
+ =?iso-8859-1?Q?U3wk2EorR/9fBnKgdJpAhhZ2ftQnaop2hh/rTrQJDo9SedPqcgp9Ha+tOc?=
+ =?iso-8859-1?Q?NgercewMuZ6eI47LmwB/K3ZNLv9Tf9LWIa4hILSe3zc5DJkSvYEcllUFbj?=
+ =?iso-8859-1?Q?jGIBQJFpxBC31TY6t5Iu3M3rn6x4K1JUlEeLnnmwLfU9NAXKSfipGR6nHS?=
+ =?iso-8859-1?Q?fJR0N0vA33UvzOBpVmW+31SMQaeR7El4hU5y8U8SoihzHnI3w57y2+OgAK?=
+ =?iso-8859-1?Q?DX3wucvBTaVwuo5nmBWqRwmVAmDvEzFtzjMkWP42b7E/VW9vV9kds42nGb?=
+ =?iso-8859-1?Q?BiUAZVM2Mafa3IyudsQDbuxXAjSDe2N2Xnr2xIst/AndOH4/CHFJApvzG8?=
+ =?iso-8859-1?Q?IFG1QQWVaYQzNvmEjRTs5Cxwu5+XUBMmV+PunzUnR9TbHvTtcGDZ7Kqruw?=
+ =?iso-8859-1?Q?iG5jIzzi2ZLQHUmyxc6jQPkIqtH8uvI9SCT93uN9BJBasFFiyng/RUP3++?=
+ =?iso-8859-1?Q?W1JQE+0PTNt3+1viFh3sAcnWk64EKZR2MRiCjepqLZ/Ay+cZ3Y0JNlq1C5?=
+ =?iso-8859-1?Q?BYDS1QeMK7hzRt3LDypgMOwi9UA+CbZVqrMqPxyxzBC+9O4tvb5O1FeeaR?=
+ =?iso-8859-1?Q?FQvAjI5G2TDJaUm4MxHunnpBR/bbTBUgvWq5Pyv83JzVKwUrYqXrOQ6IUg?=
+ =?iso-8859-1?Q?dwUQYDMYZ9VjRh1L/FlXnzzF2viugbjBcJzEiOKWqrYjkH?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,28 +152,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209192801.65774-1-hujt25@mail2.sysu.edu.cn>
+X-OriginatorOrg: mail.etsu.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f46aa55-4561-4841-dc72-08df569db9d6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:12:33.7040
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 962441d5-5055-4349-bad3-baec43c3d741
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: dBdWdFlpy6e/LYhZte7XcCRJEnL/9VPirFmGSL1bV6PEAIt9BZs6ypxcTkSJWByxNUTDmvb58q/z44Ajyrbp2w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAWP222MB1371
 
-On Thu, Dec 10, 2026 at 03:28:01AM +0800, Juntao Hu wrote:
-> cros_ec_rpmsg_callback() only rejects len == 0 before subtracting
-> offsetof(struct cros_ec_rpmsg_response, data) (4 bytes). If the remote
-> firmware sends a short 1-3 byte rpmsg frame with resp->type set to
-> HOST_COMMAND_MARK, the signed int len underflows to -3..-1.
-> 
-> Because len is signed, the subsequent check (len > ec_dev->din_size) is
-> bypassed and memcpy(ec_dev->din, resp->data, len) converts the negative
-> length to a huge size_t (~2^64), causing a massive out-of-bounds kernel
-> memory overwrite and immediate kernel panic.
-> 
-> [...]
-
-Applied to
-
-    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
-
-[1/1] platform/chrome: cros_ec_rpmsg: validate response length before copying
-      commit: f68cde9d19631e9cdfe2fbb69566b54e91dbf746
-
-Thanks!
+> Why are you mentioning the display engine's minimum clock?=0A=
+> How does this patch affect that?=0A=
+=0A=
+With the VBIOS levels it doesn't. DC rounds the display's minimum=0A=
+engine clock up to one of the sclk levels it gets from powerplay=0A=
+(determine_sclk_from_bounding_box()), so it never exceeds the table.=0A=
+From the code, it can once the levels change after DC has read them,=0A=
+after an overdrive underclock of the top level; the overdrive series=0A=
+covers that case and names this fix as a dependency. Here the sentence=0A=
+is wrong, and v2 drops it. The case this patch fixes is the bootup=0A=
+clock (200 MHz here, below the 300 MHz lowest level). A trace after a=0A=
+resume shows: 6.18 sends SetSclkSoftMax with level 0xffffffff, and v2=0A=
+sends level 0.=0A=
+=0A=
+> Why do you cast the table count to int? Is that necessary?=0A=
+=0A=
+Yes, without it clamp() fails to build with a "signedness error": i is=0A=
+a signed int and can be -1, table->count is unsigned. v2 uses=0A=
+clamp_t(int, i, 0, table->count - 1) instead.=
