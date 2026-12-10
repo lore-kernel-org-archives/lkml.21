@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870947;
-	b=zIn+5cyJhQPW9a+upN/vxZS0KKl2fgRGLU9ql3JjzRIE0ZTNSlTTaAX0A1XC0rQWHJvs
-	 jZztJXao45BPfBlrnHjIwVSAW7bw5Opz9p/Zke7PC8aZpSX9707aW8zdnZd6W4bfqmawK
-	 N1r3jAI96tAj3uO85aLsFNj5HNaFgMreqj4hNaJmdXTOyyuds1FuBf+cm7xMdNn2x7+Q5
-	 32msWZywry3V0wlq3dHLvS6igK35KXW/glDKyoO2op095IgRMu2UZ7yDLs1Ae/OMcSz2M
-	 Nzixy92IG/dumY7Xz8qUmRdEdPqNS/JchzBd8EQetmSaFg/wWs8E3KPx8kMT61ZOINw==
+	t=1796870961;
+	b=Ggsc9P1UycgcyspTDS/lNExsYuNyNm+2Y5df0Jc6H00Hggcz9Hh6bnMV2AuG87wFzR2C
+	 tNelcDfuy1XnL+XD8neKzNvejX8r+QBXgFV+VhDY3qdnQgqdxb8aslRCP/LtvOH3xu4xu
+	 NmE0YVLo0u8S0xyLluiPAqud9puE/KouSCocMofP4aeAElV+bm6KolrDOaxgsu7FVnTaZ
+	 pP5OTTLY3QGwitjnu/ty5ixJuXq0zGcy4qis8RkyozDerBLPIQoxEnjZpC99F0G54aBQF
+	 C8jQawjFgBDgjZplBuIVcpG+AYdbJPqlMkLX4dnzXQHyZlD/TLck11c4+IT7BMbyLPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870961;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8w47RptYb8e9KAtDlsHw9TLxZNh117X+FifR3jY2BYc=;
-	b=flemNXBJAtHJIF1fDoe9nn1cr7DDgurF4YXBHWWQNy4zTM0YxSevVC8Ay13gi8RfzMas
-	 U5cgsvVtUGS/m0fq/nihd/u1C8sbeuZyt/ZDgki5tmxDdp/lxj5X8F0d2nXEmoRJs4RY/
-	 DcMi/XRMlEUUk3NUDRIaEEjPc/XO50+h6b0wwXRZGPd1d7Bp+bqyneCIOK+jDCSk17U/+
-	 FVWG37V/JUFoqvtVKdtQiGPhXSl3VbF8Xuoi3sfQ5Y+hg/mGVG60IAPxLGpVfqkU92EDT
-	 U0YtA862fe5pNEiS6hOf1e5p2gxq5/fehfOGAevHblqmyA5RLyA5T5/4vBxY3+gRLuA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=8loU8TxR4UpRGyuX4BZVpqWzmtNYe3Pxivp6vEt4m5M=;
+	b=Bm5GgCA4MJFHPMc+32X1Xxr8xj+1vNTKlHKu15Rr8z18Uko2hLqR6pwE+0BzIUfvIEHy
+	 9XQG5Ej37QpU5GZqXiSVo6S4BObRmIF7EposnvdIDZ8toVicUTzxzjayY5ZQh1BIHYVgS
+	 DXBJTIgt48SfTjcPQp/pOnsjXBIwWse/UNlzHgk33i0MelTJUzALahLN2m5S33qGX00FD
+	 LegIq3OsfQWK+B8mXCjRMYCGFLd54JynZTK8RRX95cm0rrP0MaZxdYFwLFMMu+ERmhoFn
+	 SEfK9zYEC9FqQE48NcBlC1mcFn6SROZ42WOvIWk+diClP94k1g78d1t+9O0uLuEl0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YxkXEc0j;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gD1K5/9i";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF69606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF69606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E67606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YxkXEc0j
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so2812416eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:49:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gD1K5/9i
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf36e63so264074eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:49:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796870945; x=1797475745; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8w47RptYb8e9KAtDlsHw9TLxZNh117X+FifR3jY2BYc=;
-        b=YxkXEc0j0y+sTAy/GEihMPZDajOWHA5SPBzwBHL7+dryoGbc3YUpeOyjsSpZGGN67b
-         8RmGYS3uYETnTcWHcnk8YndsRShFApXZ/YMBXpRQjtApalMHqvEJF3BKzng3OkHpWXSv
-         c6jBfks5k0ONIWDX6GEk+1Lrk+3HjYBh5tWAQ=
+        d=gmail.com; s=20260707; t=1796870961; x=1797475761; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=8loU8TxR4UpRGyuX4BZVpqWzmtNYe3Pxivp6vEt4m5M=;
+        b=gD1K5/9iWKztTQaLWb9j3xG5DEa7hGvu/VSKQUTDVQpJPz2BFgsOYfVyVlvuHyQPf5
+         85zkwoeHgLQ8s+VNGeJxiKdergx/CAM/PuYTaL38gfhZ4IpM5Ole5GMQ4nyY8LDt2Z0J
+         R2JzO03rFRlYhOXnUcoIRkTpItNQltFgkfwCYy8oA6KGCYyctjgjJ3KZFuImXUXn+t1V
+         KewzVaIdig3K/ioKUA8YmLv+U5yelbhAB1oWvjItcdb6fWSF+2PU8scQ9oBqk9ABbIsV
+         eieXT4PHwOX6iWTR9bKQG9SqEb6foz6G15tP3GqjKym8GE1FKl6ORANyXwwVUXlVNtDD
+         fqEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796870945; x=1797475745;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8w47RptYb8e9KAtDlsHw9TLxZNh117X+FifR3jY2BYc=;
-        b=pk4yVUOdZbTej043IDdASPia/BT2UFLzLdLjDEtYON/c/QWfBijbnVK2hzToSMwnie
-         SqVAfMCUx/MD1SZYV22nDDJ53Bb/3Ur/1ySkfgo7x/8bMQoy/Dm8JShoiMX2uM06Gjgi
-         UsjDmQ6IhPnlxFrcnm4QQn6oCYjGIbMAr3k9kV/AsGL2KZNO6CfWUNQqfuFS049AtA2G
-         feAJQi1JC0vDLZ69tRVYi/iVYMVpOd0jHVgvXUXp//9Kumctb8C/VkC/CEa7Ex2lJaCC
-         04t83gHPEkJS4bQrxeyztk+IDJqZe+y4VvdH+PGRTmU2iTMLqYb8uNFnuJLVtQ71zDYx
-         OcWw==
-X-Gm-Message-State: AB4q+uH1A1E+8Vbd5tjRABDcYgsjWj9YLhYYqz5h8JP12dbIfn2aCz7X
-	d7mwkSlroZ7GQnr813qi0HLMAEp4h/HYw+5Sbcdu6H93SldBLR1cNv9zggk/S48bGG/hLHhcfK9
-	EgD2WuqQ=
-X-Gm-Gg: AZFdTZf33ibp7FWQi6WwJ1WVowSSPWSn+ygsRU+3UaIw30cWtKMF9qscG9WqAuBHajF
-	K0MF+t12BKfW6vgMYtVLPCJqyG079MBeszjIe2N4qGCwV3w8xCjxjqT0HNGzpKqWVw4SCjT6EtB
-	HhJzynv28cfDwXHcTTu+qaJqM/xfv1kP9wYInE7qhxL+yNf5hA4ZfPDef9j22wl9QVT/ACJSdZ6
-	XsWC6TPlHuolAJijL28+lpYJ/7JpZAOkgvpVECwi+4g3gpns8OeiNPneRUo1yPp7ssjjOQTXxbw
-	/wYS0xqTw4JSgM1vMBOFt//y4hm0PlaJGmHVDRA6leV0sEZ+ur76qR4J9jIQ3zKud0pb8wXkkQc
-	E7VDaPPqyoP8PgRim9w8KoQhU4CY/yMSUzhHRfLKRV33AHsGno4cNaCIjfZRAnIKojw/0ucuQiu
-	wcZUvNMqXeMnSXk3CRiN4+TDikx6PdfMLlx9Jh0r48v6tiKBGh3pztVx56oy/QtBiMXb+B9PQXd
-	q6bGx20pgKghfS8+Br5nEOCxV3myfXL7rIDMgq3KLsX+T98Kp0tE5NbiZ1PhZ/6IZb34GyVA8oh
-	8KO55nVel9nkeEfbebNLhG6rY4EFkJIoiXmcr9HNj2Utmalo3QvkOrom9+22+9KahMe8uiWTYZQ
-	GAYTPJZwr8+Dk8wskIAv2jJ6X+0X3f14OorJV3Qjhda9qPihkoH48blwFq7IpUmGq
-X-Received: by 2002:a05:7300:e58b:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-389bc32fbaamr6792157eec.7.1796870945173;
-        Wed, 09 Dec 2026 18:49:05 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24cbcsm14590632eec.5.2026.12.09.18.49.02
+        d=1e100.net; s=20260707; t=1796870961; x=1797475761;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8loU8TxR4UpRGyuX4BZVpqWzmtNYe3Pxivp6vEt4m5M=;
+        b=Hfg1H+ATMCMzWbEmX09NMsLIy0RoQVn5UjabKApqsDoFqwjP44UJtDFAqoFWJ74/Se
+         YUoi7Z68xETZ+0zTZntHU3q+djhTsagf/bbBB1MkQ2IfwH1GfE+yZ1agkyDshgnxx77g
+         H1jP00WX+/Bps42R6YHPrM2v0YuGGeMMpdKjDjcdq0jcgI/+zTLyPUGA7oMBS9JLCVVQ
+         OMCnz6RAGROAhG9rKfJdrtwjfdnmcYP9yCNECOj9UCTamqwhRqpJTpVGN83t1r5n+UFr
+         sMH7zsS5qohDqOTlzMlpkie/6F5+quKkyg7cfZJVAEagCCPDG1TUrGN4ENL+LhiW4ODH
+         KGWw==
+X-Forwarded-Encrypted: i=1; AL+hErHx7AQin+hwIPmHqk4U+4G0eX42CoKs7Jx1kMVmihBe8T+Odd1s2uYy1/dKwCFEEx5yZjHgU/ueSwHEW58=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKdUYUy+bmSv5/EJy19nW0xiUi3PbXTkJh+V92qULaUt/r6l3Z
+	CDe7yah+0eXbAVSB1jywVQulg41Gmk6OIgxUlO+FTwh4n1pZgUIIfwFQ
+X-Gm-Gg: AZFdTZdY8sFpQQSLMD0GDsKCNANNjRTClD63qARsTJDc7jx902LMZacLfDvj5uGK1X3
+	KQGXXqloB5yy/84aR6Ef4/czYeQhnSS0qlbhgKTZ/FzJbBDm1fncIqMr/DaSckyv+KWT5GWDnQS
+	rLNR+I9tIfy+pSnMh8VkZuqPXYUAvJUd60e2miNKSTHJCYmdDKtaZ93HCWwWm89iYDqmZfz0USR
+	zZcDJM7aGEXhwCwvREzyMqB/9w08vYY3wh/vA8JrQ7OOXAuZbuqWFJBtnfliwcocKD/M6lZUtmR
+	fGcr4C6//7gkA8jmxm1XN76A1U8Zm2/zWo6iebJ/eHYyix17Z9uX0bKNAGX3ZMoZh/9um6CHErt
+	rDZwcPCE+JGoKFqo9wUwh/qFegk8C8Xqt1+ryGhXqXsVqwE14UyIDzrbibCi8r79KM9kR5D1pSs
+	PQ6ARmsmLdj/ghUxzrdJjaFSNf+Kx2gZTW4SDeFQmIX/asE8rzTiWzBGsgEvcRP8UT7OYW4KlTa
+	LFYhOtZUrYYvbD/n85cVmd8esPMz6PhYoOqpt3RWQe2NdQB5uu/I23UjMrL0Me6VbnqlcUkVXQa
+	wRkwOzZzXGh/qFuMVYmMrGEkCRk=
+X-Received: by 2002:a05:7300:e92f:b0:387:428e:611e with SMTP id 5a478bee46e88-389bc3af3f1mr4267812eec.23.1796870960454;
+        Wed, 09 Dec 2026 18:49:20 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24cbcsm14592009eec.5.2026.12.09.18.49.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:49:04 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
-Subject: [PATCH] usb: gadget: u_os_desc: fix heap overflow in usb_ext_prop_put_name()
-Date: Thu, 10 Dec 2026 08:19:00 +0530
-Message-Id: <20261210024900.1945799-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+        Wed, 09 Dec 2026 18:49:19 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Zi Yan <ziy@nvidia.com>, David Hildenbrand <david@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>, stable@vger.kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Andrew Donnellan <andrew+kernel@donnellan.id.au>, Rohan McLure <rmclure@linux.ibm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH v3 02/10] powerpc/book3s64/mm: don't count invalidated PMDs in page table check
+In-Reply-To: <20261207-anon_vma_uaf_fix-v3-2-1f2bc85c5583@nvidia.com>
+Date: Thu, 10 Dec 2026 08:08:42 +0530
+Message-ID: <8q1xvozx.ritesh.list@gmail.com>
+References: <20261207-anon_vma_uaf_fix-v3-0-1f2bc85c5583@nvidia.com> <20261207-anon_vma_uaf_fix-v3-2-1f2bc85c5583@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,78 +92,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When the USB host asks a gadget for the MS OS extended properties of an
-interface, fill_ext_prop() writes them into a 4096-byte buffer.  For
-each property it calls usb_ext_prop_put_name().  That function converts
-the name to UTF-16 into a slot of pnl bytes, NUL included.
+Zi Yan <ziy@nvidia.com> writes:
 
-The conversion is not limited to the slot.  utf8s_to_utf16s() gets
-strlen(name) as the input length and pnl - 2 as the output limit.  That
-limit counts 16-bit characters, not bytes, so it allows about twice the
-slot.  Names made in configfs end in a NUL and always fit.  FunctionFS
-copies the names from its descriptors back to back and does not require
-a NUL, so strlen() can run on into the following names.  fill_ext_prop()
-only checks the declared sizes.  With long names, the last property
-then writes its name past the end of the buffer:
+> pmdp_invalidate() replaces a huge PMD with an invalidated one
+> (_PAGE_PRESENT cleared and _PAGE_INVALID set) and calls
+> page_table_check_pmd_clear() on the old entry. This decreases the page
+> table check map count. When the invalidated entry is later replaced with
+> set_pmd_at(), page_table_check_pmds_set() in set_pmd_at() decreases the map
+> count again because pmd_user_accessible_page() still counts it as a live
+> user mapping. The same happens when it is cleared with
+> pmdp_huge_get_and_clear(). Then the map count underflows and hits BUG_ON()
+> in page_table_check_clear().
+>
+> Found by code inspection and confirmed in QEMU (pseries, POWER9, 64K
+> pages, CONFIG_PAGE_TABLE_CHECK_ENFORCED=y): MADV_COLD (before v7.4) or
+> mprotect() on an anonymous THP hits the BUG_ON() with both the radix and
+> the hash MMU.
+>
+> Fix it by only counting entries that are hardware valid, so an
+> invalidated entry is skipped, as commit bdda2887cbf39 ("riscv: mm: exclude
+> invalid THP PMDs from page table check") did for riscv.
+>
+> While at it, update the comment in pmdp_huge_get_and_clear(): remove the
+> migrate_vma_collect_huge_pmd() item, since set_pmd_migration_entry() no
+> longer clears device private PMDs, and add move_huge_pmd(), which clears
+> a non-present PMD when mremap() moves it.
+>
+> Fixes: 641d47d4c963 ("powerpc/mm: support page table check")
+> Cc: stable@vger.kernel.org
+> To: Madhavan Srinivasan <maddy@linux.ibm.com>
+> To: Andrew Donnellan <andrew+kernel@donnellan.id.au>
+> To: Rohan McLure <rmclure@linux.ibm.com>
+> To: Pasha Tatashin <pasha.tatashin@soleen.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: linux-kernel@vger.kernel.org
+> Acked-by: Usama Arif <usama.arif@linux.dev>
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> ---
+>  arch/powerpc/include/asm/book3s/64/pgtable.h | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 
-  BUG: KASAN: slab-out-of-bounds in utf8s_to_utf16s+0xd0/0x350
-  Write of size 2 at addr ffff88804a7c7000 by task swapper/1/0
-   put_utf16 (fs/nls/nls_base.c:124)
-   utf8s_to_utf16s (fs/nls/nls_base.c:168)
-   usb_ext_prop_put_name (drivers/usb/gadget/u_os_desc.h:86)
-   fill_ext_prop (drivers/usb/gadget/composite.c:1714)
-   composite_setup (drivers/usb/gadget/composite.c:2134)
+Thanks Zi, I too had the same fix in my local branch for fixing this.
 
-The names come from whoever writes the FunctionFS descriptors: root, or
-a user that root mounted the instance for with uid= and gid=.  By the
-code, each time the host asks for the properties, the kernel then writes
-up to 473 bytes past the buffer, with contents taken from those names.
+The changes looks good to me. Please feel free to add:
 
-Limit the input to pnl / 2 bytes and the output to pnl / 2 - 1
-characters, so the name and its NUL stay in the slot.  configfs names
-come out as before.
-
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
-
-Fixes: f0175ab51993 ("usb: gadget: f_fs: OS descriptors support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested on d70570cf8003 with KASAN and dummy_hcd.  The test gives a
-FunctionFS gadget ten properties with 241-byte names and no NUL, then
-reads them through usbfs.  KASAN reported in 3 of 3 boots before the
-fix and in none of 3 after; the request returns 255 bytes both times.
-The same with uid 65534 writing the descriptors on an instance mounted
-for it: a report before, none after.  For configfs properties and short
-FunctionFS names, with and without a NUL, the host reads the same bytes
-before and after.  Reproducer available on request.
-
- drivers/usb/gadget/u_os_desc.h | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/gadget/u_os_desc.h b/drivers/usb/gadget/u_os_desc.h
-index f8b9f0faa9b1..b3d2aee9ea01 100644
---- a/drivers/usb/gadget/u_os_desc.h
-+++ b/drivers/usb/gadget/u_os_desc.h
-@@ -83,8 +83,11 @@ static inline int usb_ext_prop_put_name(u8 *buf, const char *name, int pnl)
- 	int result;
- 
- 	put_unaligned_le16(pnl, usb_ext_prop_name_len_ptr(buf));
--	result = utf8s_to_utf16s(name, strlen(name), UTF16_LITTLE_ENDIAN,
--		(wchar_t *) usb_ext_prop_name_ptr(buf), pnl - 2);
-+	/* pnl is the size of the UTF-16 name in bytes, NUL included */
-+	result = utf8s_to_utf16s(name, strnlen(name, pnl / 2),
-+				 UTF16_LITTLE_ENDIAN,
-+				 (wchar_t *)usb_ext_prop_name_ptr(buf),
-+				 pnl / 2 - 1);
- 	if (result < 0)
- 		return result;
- 
--- 
-2.34.1
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
