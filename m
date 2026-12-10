@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897421;
-	b=bvo0GFdQlTDxipBYUX3xV6YTWSEjG6wn5wF1dqcz3sELosJjEkEsgM1Gy64CF2g4pWd6
-	 75/08+xd1lXcrewd+4hhU2ow0LbLLSfLiYQ1IRTCRbQdCP9gNX6egZoRGVTW0kaKZ7OA0
-	 63SHJAUvstcJA64K+7PqDNP3Ca0Cz0RTVSvWKIHxuQBswnADKYs6LX/vtRvRZrRjtXHOB
-	 RIL+A9RA2yw6KsUQsMZRXJAVubFHXX3Y/P4E+nhtr93j11ixYo75GeJRSG35FIyI4inow
-	 yZe5kvnQVh43hbQpm7gyTY+JGlQzl6llyLF4/3r57VxcJuXvN+zh0/Yu+rNhtzmEBmA==
+	t=1796897440;
+	b=1Ds98NIgNFI7pXXM4GRVW27B2xiGg8pKhpqBuuaAYZAGGpsZbQ/xd678QARMVYYt3g5T
+	 UJKCACDQvd5+VABXDi4Sm9iAcbiPJjnGOoW+/uY3HHx1UsZghh6176SEE2teVGnKAu9Ja
+	 1B0ydhFsAXe1YGIZ6VNWEu1QWqTY3157fJY/lC2IXjNW/ke0nWkhKmajHbscjV1z1SmA8
+	 nzcnLF0Ym0RKJAGOOV4zrugBTAu+0cpSNQUdhIAOseOdNHlbdgRbRBr8DUVyuCgRAtgMZ
+	 e1aGAK1TY/Um1dtoGySBaJeFITMRWJj3tXt9W8FPvvw8M5nUzerixNWuy9eYMY+eaTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897440;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RTYM7a3atQtYl0hSXPLLSDl2eLjGAiLb6xNrzGfQSj8=;
-	b=uoxFslGKxIHN/z+rBn3xZNV3xB27zoVVGJURotSi4fCAquhprmE40W233uKJa6j7Vaxr
-	 +zdimBhTWMze6AODhaCQ+rYpZlvfWaPXvvFN9FSj2Ho3XjKz4ilWO5a6SK1RgSIZ6JKCV
-	 uIUvU/A7Ti/aEDsA3jNCYlmml4ms4DVtlxTEDenH9ZDVALw2AJv+0AWK/XYgqQSXf3ZVK
-	 TLPvqLdgiCeVXlmln22eYRuqJa7CDRT6yYLOW6GXOFWXaQJwJ5504SMy3eTZcMFEQ521C
-	 hI+6W4q9S3eOzeeBpyVbeKocx2AMU/EOi9uESxuynaiJ9py12yStONjaYj76QSoJ7eA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jnzloVRpHE6MZFivNso1HhtsO+8qqh8IPvCoPTFH3xM=;
+	b=lXLfylo5wu3HY/0CuicObukr29M6QY/SedRjYeqHwn8Iaf/Acw8HD4+4rJnJFqIVgw8h
+	 e+nWRNIHtYCKkP03E/yhgI0nZPcCFmkd1D5T+KNd1hGZbTTCbcyHExvX/3cExfi9RwWcQ
+	 gXvr139SVYZSbIheXE2gmeFqT6M735I3QmnLUTwWx4qz82dNX+5kA7eOXf1BDQLLh225i
+	 S1q1skQk//32qxheBHjDYhSyXu2SeJ+d3VuMZkrKZukGujvynXP+WdbCEAZqxaeU/vw68
+	 03I5ju7jB3vYvdyaga/5qbzAAtOJemx84jzIWX6klrIx6RBHEd86jdBJfJ16km/cy9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IsHy7T84;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B410dQKo;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456E2606A693
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456E2606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D472C606A691
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:10:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D472C606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IsHy7T84
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so453233f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:10:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=B410dQKo
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so1957625e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:10:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796897419; x=1797502219; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RTYM7a3atQtYl0hSXPLLSDl2eLjGAiLb6xNrzGfQSj8=;
-        b=IsHy7T840YursS1dSUFh3PeLw6rGBNFrYUbJWFSHzhIgwn/1ARA3KHV+W0OjMSlRQ8
-         dk4p04/fAGfQW8nSoZJWHQ8gM8BVx2S51Hjjd/u6P1rfzH03v9LwaUcHL1tLPPXJP6lr
-         i50eosHD83UPkTu/REBNGarvohXVZTkfGrDJgItcmsx6fu/0ow9zTiGC2mHR6erXPyDa
-         zeuAct89jMVdd72eqrwe9phg1tKAC/sDbMDO066TBckzVltKKeXlZEix2xGwiAfIYnyZ
-         NYGdsi2C4nfmwbrjZRw3RVlEcdJyCMq/TfFRGlIwOEcU6d02WsNqrFIUlYSHgZcSLYVI
-         7GbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897419; x=1797502219;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1796897438; x=1797502238; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RTYM7a3atQtYl0hSXPLLSDl2eLjGAiLb6xNrzGfQSj8=;
-        b=ZSGGS/AMKtEoOBMTI5X4+Ruc4d2KRqciw9VV0gGqW2lDKe5pCZGu9hA0zvoub54ZIH
-         ZjUWKFFVqKq9sh/PwCbYszsb8PfVaxEdAeHK80cR26bnKGNOeMbmfxMVtceweOSMS/ZR
-         aSgqOC5dcZXPnSkRTNSauCsKlGBIHKOMABd7osKSDTX5gQDyGvo3dHlfdyg5XaIrnfLW
-         CUEPTRkJXfL3oCgK9/Crt/tL5KPsZ5d41jGHf0U4wvwQ+tnDtwlFHQ7PbJ+kKaHVGJAS
-         xDm4J7zUfrEE3p3vSurmH7qLA6OiWoJDiJ2gBzKFKslXa0H0vX4x4cEV4bukbJCfy0Ot
-         Sa6A==
-X-Forwarded-Encrypted: i=1; AL+hErFZ+fhnIP5aJSjtKY7x+nJDd6UWeAtYlG4+zUC9fM/6ogSXlw39PjNKHHYRa2Quly4blvUdpdrcwo15Uqw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+r2sEbECeSwGBLh6/kqJwMF6Ebpty2QU6oI9Lt/MwWlCTR8+vO
-	gIdQ7JLjmuQKFhQCNQ4yxMEERW6gPTiT/IVVhAr4zmDuithuynmbXRxusFoeZsfx7N8=
-X-Gm-Gg: AZFdTZf+ypCM7jBQF5aEeb/SCEpNEDgnMzx6DioVequjqw0pHXqU+hPMf3oN/Az6El3
-	I3LhQXIZ0fBYfamWLgFHiwZ51B9nSBGl08A6ExccbmVTaOrztQeW2FScwiO89HBxp0iRS+5iDEW
-	SDqO91Gc+b5l9goeAxeDtYUxYrzl5l1QEYdTzTtP7m6n5ESDGHm0jV119w6veyYRFbLqoG44l2P
-	DGJztFJrgffWpc6DjR5YCvglYqOXXdrlrhhBiUXhMgtEKo4QSuwDgApL97RRvSJAJUojlEp+EMS
-	Tu2waSdoYRfM+KOtHqDL2tOswPnKPnzH4Vv2g+mJ09/7uuqsG3WmrNV++TwarMW/uhBNAKR/v1E
-	c7RUV9JMc3kHzAvgwEuJeJM+Okrt+qi8l6anCropd9SnOIHbk7V6UFZul+CnB7pYXNFCbLHQioJ
-	MFsKA/4KHBNi1V15wVdLXHUeBx8FB+Pfwxk5EYAnFgmEtdEcyH70Ae+cIRCDfrCUu1jkUqYoxMI
-	pc51zsaoQ3f3QcXSWntEkTgV2knNtrGSDlL8P3Ge0ho8lIHxDgDKU3hGM1a8QwU2iMx/wsu6oTP
-	vIEy5dpXWwafI5BehXBE
-X-Received: by 2002:a05:600c:6216:b0:4bc:237b:f2aa with SMTP id 5b1f17b1804b1-4bc237bf432mr7688825e9.11.1796897418665;
-        Thu, 10 Dec 2026 02:10:18 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a00f463sm52997575e9.4.2026.12.10.02.10.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:10:18 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:10:16 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
-	kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-Message-ID: <axp6iFnyFgADDT9J@pathway>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+        bh=jnzloVRpHE6MZFivNso1HhtsO+8qqh8IPvCoPTFH3xM=;
+        b=B410dQKokpJNiCbkuTe1DW4meT2ZSqlI+TOT49wTGYgdhXZbRFTLuVZD2bgK1d0qvi
+         hFOu6ehlJ0hIjCD6phkDHsNkheQNBZJqgDuKls43gMf+MkQoNODCZgKJavSLzYtIS3nC
+         4YaZ1kw8GLaHubfJXfrKI0wPjQq4PeJfUWlMLzs4cwGuoQavJGI2+2t5Hh0ZTQyijana
+         leF/ypRQOo5yktz3O/F6wwm6mQZErh8uxaEDDfnxIHKGXBj/Wymryb22XySzl/6ZY4UT
+         cIOylwGaeTI5vLJMqrrGs9wb/ADyWphgDie+RWB67FjFJPgZqHSUwY3HFtPom7txe0Rm
+         qfVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897438; x=1797502238;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jnzloVRpHE6MZFivNso1HhtsO+8qqh8IPvCoPTFH3xM=;
+        b=i8ca53oT9VDcGSy6Xq3gqozLteoI6AmnsxWjMTVx+2LTvlXfge+IiGq6x+S5Ueioxa
+         +fmlOGpfaw0z17XxOZVJ7DK6RufF9n55lSmpANlcyr5U43MuLb8ZbsFpgC9II47VH5jA
+         Oa+DcznT4ZQFTnXIT41iIM+B0Ff+pDzk+G14y8tNuIcSAW5/Lv0QL0HctBKZ+1+/8UDu
+         Y6XTZkUhq6ieedmS5AgkSZqo5K9Y4fjAuJCh+LV0yLHcIZFLQJYhYDcxa2NYCpRtNKNj
+         yTxelBp8UDj+TZafU5A54UJgA/KQjl7yV/t6+4uVdJIpdu0rc4DgbAGruptpCnXXESSl
+         /nqw==
+X-Forwarded-Encrypted: i=1; AL+hErFIM/UP9MlrRF3htDu2WDty0PrgxqVUAaL1KRWaUmhxD3XibxEDn8MHjNOBgd1KWNmZaumfWZYq6VDlTHM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/sKkLiScY61PYSjElZqB+/JVdSNF6COSgZPXg2dorwwiveX0oO
+	ijtRLsA+k+pam3HEmrqntuSzx60GAF282l6bcrbEjwwa2Hr9y6dLYUSCAtIGvQfzLlQ=
+X-Gm-Gg: AZFdTZf53E2NSIS21ZF/CRU5HCEu2tpNOIIQptceFSXo8VbTftMOumjq/K8g3wm9pGN
+	fNOgsu3QkVMAMdf5U/LucUcoznYzD4RnEwi3MPhxi60NHLrIcXxRzlgio3aMXEZlepQ1k8oRXQI
+	h95NwmiWKbA32Du3VruQFv3K42k5WMJzDQEAS5z5nW8opEFAN7l0BB0c9/HIqHW+Qufgoib5Ldc
+	PH1qWrmdW0XrlezIjA0PwzaNsMBb8xe0YEjjgwLABwfQ5OiP8IWgcIpcW9AW3kljyRuHri0b9G+
+	jquXiuyKchWDPObS4A/SRZUutNsk628UtRhm3SQlYGRyhQuDunI9zaokZpnWY0mrgIj4Hq31gQ2
+	u4Owqn/OlHNGnnI7p5TebE8cN1IqMV1OXQUR5qBJfIKMfDyVBjSJWfbo3datU14iFMAr+Y5sF/D
+	JwJWNVi+5unD8VEaWdNMITYlOfXBQfFwIn9lfyHarT6GdIbWpfY5LHXYGMLL8QkwcnK3zm1UMY3
+	6oYHN6Dca5O/hVfNpaCi8/V0MaDYGJ78KTZlLnLVzFULawy4kwf6J33NDv0W1vVMvkalat1CzhI
+	NRF6wTGzguOPKM3wfks+Xy8DU3sl/VfmGw==
+X-Received: by 2002:a05:600c:8b09:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bc151a32d1mr52029925e9.7.1796897438360;
+        Thu, 10 Dec 2026 02:10:38 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9bccsm41013485e9.4.2026.12.10.02.10.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 02:10:37 -0800 (PST)
+Message-ID: <ed8a2ade-dfb7-4b45-8d0a-129b3815b63d@linaro.org>
+Date: Thu, 10 Dec 2026 10:10:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,20 +92,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing
+ samples
+To: Jan Bernloehr <jbernloehr@nvidia.com>
+Cc: Leo Yan <leo.yan@linux.dev>, Will Deacon <will@kernel.org>,
+ Mike Leach <mike.leach@arm.com>, John Garry <john.garry@linux.dev>,
+ Namhyung Kim <namhyung@kernel.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Matt Ochs <mochs@nvidia.com>, linux-perf-users@vger.kernel.org
+References: <640ec2fc-12a8-4ea2-9332-4c8285204db1@linaro.org>
+ <20261207154706.15694-1-jbernloehr@nvidia.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261207154706.15694-1-jbernloehr@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed 2026-12-09 16:26:48, Chris Down wrote:
-> Since commit c83a20662dd0 ("proc: Add nbcon support for
-> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-> console, but the table in proc.rst was never updated. Let's do so.
+
+
+On 07/12/2026 15:47, Jan Bernloehr wrote:
+> On 01/12/2026 11:56, James Clark wrote:
+>> A zero timestamp could be V2 erratum 2813408, but "days old" would be
+>> something new wouldn't it? It says that timestamps could only be "zero
+>> or off by one tick in some cases".
+>>
+>> I think we should dig into what the root cause is before coming up with
+>> anything. Can you share a perf.data file that has the issue? Maybe one
+>> file with the 0 timestamp and one with the days old timestamp.
 > 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> Hi James,
+> 
+> Agreed. The big files from before weren't kept, so I recorded short
+> sessions on GB200 (Neoverse V2, 36 CPUs per job), each:
+> 
+>    perf record -e arm_spe_0/branch_filter=1,event_filter=0x2,jitter=1,period=1048576/u \
+>      -m ,4M --sample-cpu -- <1 s busy loop pinned to each CPU>
+> 
+> About one in five per-CPU traces starts with a record whose timestamp
+> is left over from the last SPE use of that CPU:
+> 
+> - Back to back sessions, about 1 s apart: 34 of 180 per-CPU traces.
+>    The stale timestamp is either exactly the last timestamp of the
+>    previous session on that CPU (10 cases) or 0.1-1 ms after it (24).
+> 
+> - First session on a node: 3 of 36 traces on one node carry an
+>    8.4 day old timestamp, 6 of 36 on another a 10 hour old one. Both
+>    times fall inside an earlier SPE profiling job on the same node; on
+>    the second node, at the end of that job's 20 s recording window.
+> 
+> - Zero: in an earlier run on a node up 2.4 days, 6 of 36 traces start
+>    with TS 0. I found no SPE profiling on that node since boot in our
+>    job records, but I can't rule out other use. So 0 may just be the
+>    value after reset.
+> 
+> The records themselves are new: the PID in the context packet belongs
+> to a process that only exists in the new session, and the PC and raw
+> bytes match nothing from the previous session. Sometimes two or three
+> consecutive records carry the same stale value, even across a context
+> switch; after that the timestamps are fine.
 
-Looks good to me:
+Hi Jan,
 
-Reviewed-by: Petr Mladek <pmladek@suse.com>
+Thanks for the details, I'm checking internally in Arm if there is some 
+workaround we can do in the driver to clear the old timestamps. It also 
+sounds like we should ignore the first N number of samples (or their 
+timestamps) in Perf on V2, but I also need to find out what the highest 
+value N can be.
 
-Best Regards,
-Petr
