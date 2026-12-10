@@ -1,105 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.62
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932866;
-	b=mCRROSC5B5CwcUebAPVqw5e8/RRNq7T0PgjOfXcV+XpRtMQwTVC7eFMHy3JfKZ/zXMJQ
-	 QyzclRFfw3AVi64LmdMlXcfL9cr9wL3PzOox1/sZ2t8U2yL0eKqZxI7Tk5k2fEiguP4mX
-	 j1wHt0rMc1amJQjtBTCbPXpdIdLFh6ZZCD3IVH0gjzHJbHcOZPdQAxDSSFd+uxhZO1oqj
-	 fMOFLcLE2nPatpnnUwNIZXGBWOp/HGzqNPHw0N4ahYZ1U2j4PXmUiWjDpHph/B2hWwnX0
-	 MNfs+vp/MKV26Ba0M3IBwoREskFTQ63snNVRf29/qHmjPkD0mtfFUvVMmw31rU9PcJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932866;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=evjkYQmZRJWTqwvgIoRcu74kgHl2SQrl43+jFxSBhCw=;
-	b=RQtSBJmeGa+Ads2hio8LL818+XM76H3r4GzqPToUkV37dBXy4nZ1/YpRPig3wsKGFvqI
-	 ivU6X5o5VutAc/AIAxlV6jLWcxiS0tVs3Ca+nQYcNz3Q98OOSiVoY+ihTwA9g5+ug00Ed
-	 wUnI6QwqWSAwfVPi4ia5ZtyzXhfRXdgCW2WodxD2N+JYCghrVFnQFcwK9vZfqR1e2+ju+
-	 6VP++zZwCqxI8uMal4O5sWgz/22Af7dx9kyCd1Ji2ufI1tYp9FZzZd6wM3yF7zw5vAZZR
-	 bs75MsJjfaM1zmeQyZdr4dbdp/x+JBQ0UIgx2MlLvbOWyMTNVYoiWEuzqYCporDRKKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gF8Ra3CP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.62
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011062.outbound.protection.outlook.com [40.93.194.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796932887;
+	b=fFokh1bGXK/F1riSO+YCVyL4KgBRNYcuemlB3KaohFOBuODuOF0TYFXcKmcAu1i1Wu52
+	 2YjHh2hjIsEJyqGUtbj9F4tB02dcJSf2DnP1G5VvJ66xF/EDochryyvgVgmP5ycf9Q6+D
+	 +3N5WJWaA1vqYATFBMyY553fJe9qteaL0sqjqFRKjOjCxsr4xsH6x5xLDusAiqTPFpdpw
+	 TcUs4/1Z2FQ4DIlLoW1kloUepQFxXr2AEbMmnjCBggHEMivoE1egy7t1adikP5rpvQ9pA
+	 WdTmklWmvwUYh8Gjq0Y2pMW/TaAGGy3uLo54AKs2BjMCiAuflA+HcQaGJKwjxduMynw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932887;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=wp87O8Lbjz0sSA7Dn2eeECUDDcs6XvuSlaLknyjim9U=;
+	b=4AptYpC9sJT7xY1XiA+dX/RdwJw9kmFeSseTlO/S+nTnpL99FXqvqFg1py29MGEFFbiH
+	 Ioz1LuJZDDMExHN3bU+c09BbikWFDRrqnia7NdT/4iRiTt1GfDegbitargAeX4vzSLvHJ
+	 H4JNurgxPqdG4n3vQuy1VwBCBa4Vc/qR2w/PrefLs+I9RTcc4GjL2R7bHwtMqGw3ezHOp
+	 YookQHYSPUNfa5grsnjUlOiygsvHRAc6a/sJlat9ZuMT1UXlaPD1ZZYwMmaq/iR6XfRE5
+	 oNkIL6VmNiDQS9R11+Gka+fnCibtB5lhKFEDhTmGJX52xAE07TGvrX8Ogk2iK3TvS2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cr6ZWOBH;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7D4606A6A5
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7D4606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F50C606A6B5
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:01:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F50C606A6B5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gF8Ra3CP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c95oIyzlq78xs+zY86rPG49Klp/ukw5flLMmXOlhRXpKoLYNYrDTRTuLNSA+7OYaLwhdRqQ9gLaO1LxMKX7OJC2Zldei8/WLw4SnMadoP3RUOIVdvIVPtW+96vI2weCt6+koG+gmhgPkQi9SFtKoUKR1HBORH9o5QZ3Q2c+OFtoGkN54Rz9yj/9FQUj/yL6ApqOo4mD72XlffO+rDE3VBP5FpKoe2yvRG1zZl2xz0o00+miXB/YxeeTdSoWDOmmXntdxLm9zO/1i9w2MxEHpBVvAEPefsFijpmDoFYXD7OeFwRzsP1hE40cPvLVHyixpgD5f8woC/ZTs20DLo1mNhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=evjkYQmZRJWTqwvgIoRcu74kgHl2SQrl43+jFxSBhCw=;
- b=hpLGArXyUeobcN0Gf60I4DvW5nFweHJ20oG8RRnwe4IVrR0oDlpVD+Kjz3F6I2Mv8G5PntY0kRe+5ufUfmxw0atE6mx15RUFZspZg7gFJ34/iW1UAZHCRlLggFEZdzbISX42/5BR9ncmzT8G0LyUn1N3dF2KsSOOI5G6igOWKagTBoMMy4RwqGkdgkQk9L8/EOzQKLPqIchqk+Z2QtQ3kO+w58V5gJULu0VrYrfnmQ3i25ZGNugeYW4ifS87YXmfvd5uU4eGfISkHIRPDPZbuPMbBz+P1BGgR9YLnZnQq62HS72NkuDabSiJ5M9+3m6atLpxI+YEGyKKmQ6lqe3D/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=evjkYQmZRJWTqwvgIoRcu74kgHl2SQrl43+jFxSBhCw=;
- b=gF8Ra3CPMl4OeKD4npN8ACsm3cbBPsdNhWSwg7kGqrBPOTyrrVwGBPYQz45F0z5FxGSfTlYULdvec2l+E5r9PNfmGmngkGWEDh1l5f+y9dUNY+lJzEZX+La0NMs1WWxlfE2aA5ShUVv4tWwlmjLqhj8bF84r0oUrvAXEzkZyBcQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- CY5PR12MB6155.namprd12.prod.outlook.com (2603:10b6:930:25::15) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.10; Thu, 10 Dec 2026 20:00:43 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 20:00:42 +0000
-Message-ID: <b5bf2eee-c4d4-4694-ae8b-3585e582eb1f@amd.com>
-Date: Thu, 10 Dec 2026 14:00:38 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/7] drm: add a generic dev_type sysfs attribute
-Content-Language: en-US
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Lyude Paul <lyude@redhat.com>, Min Ma <mamin506@gmail.com>,
- Lizhi Hou <lizhi.hou@amd.com>, Oded Gabbay <ogabbay@kernel.org>,
- amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
- <DNHBBXKBY6C3.3OQOKT6ETFN9O@kernel.org>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <DNHBBXKBY6C3.3OQOKT6ETFN9O@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CH0PR07CA0026.namprd07.prod.outlook.com
- (2603:10b6:610:32::31) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cr6ZWOBH
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c336eab8so1434427eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:01:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796932883; x=1797537683; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wp87O8Lbjz0sSA7Dn2eeECUDDcs6XvuSlaLknyjim9U=;
+        b=cr6ZWOBHJrxkrT193UOxuwe2xZck3yYPF2yaRM4FNSiH+i9ZkNgAQnAIRlrTNZ81Gf
+         Vdx0143zz6gBC4Tg5528kBe0cGn9qLmQn/PS6SaBy1FQVWoT3cqS/gytPWN6idP5cw+O
+         6aOuZTqO+/lXl5E8YFXpt60LmUV0/juNDtl2M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796932883; x=1797537683;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wp87O8Lbjz0sSA7Dn2eeECUDDcs6XvuSlaLknyjim9U=;
+        b=t99tt4oo4FO3HZCitFRXLnEVfDBVslKRRJwGTc+hWDzijUskcHZuok7fh8Jdi/N81c
+         jZ1KJoQd4S1UQxlelaFdmY+nizyxSOKv3y2+llVNx4HDNTGhwZZoHrzaomNACabk93iv
+         91BX2Vjy12F9LtVE/OHssBVke36/rDSULXbRskRzocQS+DlMDKyC7MaptlV5eFsit5u7
+         d4Qkve1q+EYQ4mUI+wRaZAgCRBFx4COJ9KF06xgNvpxryHWUbQXmQYdt1HFgXr0eJXba
+         i/SRVwn30RzMr01ZY9avIgf2UCYq/piQH1BORG1yo/H+XwxjihDxbiC0zs7eRF1BDPAw
+         yKyQ==
+X-Forwarded-Encrypted: i=1; AL+hErH65me9L2htmfC0PPUTcuRwmoE6oursd23sWgE2bfUBWMQQQcyFlw3KDA58lmgPkCmjAug8tiaIf0nnHV4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETY+m8+oZZRDLoyuQi9sdGY8lL+HbPZ4sE721QlDimcViroiK1
+	ES0jF1b1JWFBSIDBBn2jMt5pEyRW5jFtE4j5pZtBX9OR/JXXm4EZibb0DktY/suEiA==
+X-Gm-Gg: AZFdTZdAETS32lX4VtnX5QU01ZAjd5rgvc1V5/SFdEjtW1oqCox+77UksQBI9bF+xKU
+	5krOhZEeIPVp+/o9ZC3sM1hYg8yskpKmfSg0QUOwgvjWNKOYHLvtpRmAkAy2KBo2XPqJMhjhg6Z
+	12u7bpMwvL0l+xffi0dGVV+u04CuJmL84rxzkB9tRFkVNXWJI0N8VwPlune4UG0Tx79c8bgPLfx
+	K82wNJiyKkrWcKusAODZvyvap1r5RuClKeMteRMLMSA3UFQn3U0fFDjkJXu+iKD0ckRuojHHAk5
+	Ha/qry7TVAHCkpKOn8ecwemve6qC6iLfJgirPR8PJ/+IgBpCPCh5MBuPeZuQxg+vKJhCJZTe1/z
+	CfFrwNMhliqWOSzzWd8ctSAuHVT0fNKF+1kB8zVN/ch4lmXvv3ylvXMNaBC9FiOH7OTN4AJ2foh
+	J4LouhCooMq+8NWmbmp1xfr/Gm1zSKv/tukOBYX6eGfz+rtk3hoCgopf/Dzx5u04NbU2jQIoKq5
+	KdrYPA4/jpLoCfdtAVdjRjp+kikeO7QxJ3xPLQCYHaT7cb8N6uox+tCLY2uZJFQdRJ88i+sW90T
+	oZVNaXZj4wfsrcFZUBy3scw8h0t3bh/VVkqhbv3Cc/cLxPwYcYPnuqQCOWaDYc9GbyY=
+X-Received: by 2002:a05:7300:e9d7:20b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389e39d6331mr104863eec.6.1796932883087;
+        Thu, 10 Dec 2026 12:01:23 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:d84b:4b09:234b:50f])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-389e3589289sm379396eec.18.2026.12.10.12.01.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 12:01:22 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:01:20 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>,
+	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
+	linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
+	devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
+	Mariano Marciello <mmarciello@google.com>,
+	google-soc@lists.linux.dev
+Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
+Message-ID: <axsFEJe0WMpfkRtH@google.com>
+References: <20261125000349.3385325-1-briannorris@chromium.org>
+ <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
+ <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,94 +110,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|CY5PR12MB6155:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8c43a4b6-8ad9-4019-4d27-08df56f844c0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|56012099006|4143699003|11063799006|18002099003|22082099003|10067099003|261021121427099003|261026121527099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	HUyaSe8kRQDVx6w/pJ7hCpoKHak/Iyf56HqBKy3u+5Qv1lrRlOnlHNYi/xv6tJlJ7lokyNj0xBv9nFFxQ0DnQwis+fVSpmHLdrTXgPLCO5mhHEO5lSoqH6Y1YQ5woJdeXayCU9Q6/GUAe1nxMdWtLYlRdR21TYVpY7BFtW412xoMDMnmYwnmqoe3WdZcqk4T3C/UWtOrcTMUAu2cDvCO6PZMcY0fuszPxDgj5W3dKOKNT/4gDkl6S8tNLsImis/4Ee4qHLSuwIwVE0PxeNhNP4aIPh/YiTiAeSvGr55tQJjs9UDWuUAP//1avlSr5hnK7Ityw8sBY4vN/CwmIVurrDu92ewt7q/iyVtCbj2PGuo7KoLB1y9mnujAYCo9l1TLtBS2mbhvZJi2vh/8qnszSHAXZM8Ju2UZs0tg5fMMSeSV4keHGEMNk/BFQSya48DB+8sddzdLc1WrxxwFUoT7R9PFzv9Z5noeygvZr37+Ugyn+B7QLAI9LvuzeFxiFnmBQFfBVnxmSKEsSzgHmlRUpbYuLPcWE55Ici/fcr1mBVI7RXDctcSY1yEomGF9X1kVCusxMtDP3i0Yos5DIS8N+h6VTTSkF86RBoq8Ufym1BLW2h86ts+mtJEPCK7WFWxemBu3gEvRQe0U22pxzkTndNJwOA4djUpw233ZaFpyv8M=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WHptMVlDelhpbXhmWHBNU2F2eGtOSk0vMUtzbWU1WWVEUnlZT0pNZnI3TFNm?=
- =?utf-8?B?aisxK0lNdC9zMjFjbnB2b1VKTG1zQmEwUE9JYnZZcmZERUJTc3h2L3ZtcUVu?=
- =?utf-8?B?NXNuRWFzNG1vbmx6dFJ6ZDB5UUNzUDlKQ3RlcHFsYi95VzBFYnBMMk9sdFlL?=
- =?utf-8?B?VGM4Y2ROREpoWmNYMlFaNEhuWXJjQVo4d2V6YnNKelJpU3RmNXVrOWNSNHNX?=
- =?utf-8?B?cmJyUXByYXBGcGNrMTN6enlvWjhkUWp2UUc0MTJWWk5sSU5FUFppaUhYV3RX?=
- =?utf-8?B?OTBQMitaMGFTVlZSV3NhdmxMMTRVVUFuTVlNODc3RXdGMEZKczIwdStMNFZG?=
- =?utf-8?B?d3F5QzRpVkN5cEFLdG1EdkJ2ZWthZTd3WTI1T2RBdXp2M1ZUMndRazhtaGYw?=
- =?utf-8?B?d3o2ak9mUFdneEJvOXNqQ1YxUnNESHllNkl1aWIvbWRGTTBxYnVQbFlLQ2g1?=
- =?utf-8?B?c0NjTUxzUGVFVHdsWFA5S2tuaXR4aVlMSG1CYzRKKzNZQkhMLzRjb01QQ3hz?=
- =?utf-8?B?V2VNOS9aSmhWcHBqWjJzMTNqaWFRYjRNaklKVzVEZGZuVCtpRUhUc0JWSk5r?=
- =?utf-8?B?WFFIR0IxS0VCNFk3K3BUOTREdDRQRzFCZW9sZERqSDB2MnJZY0lmSDJ2Szlk?=
- =?utf-8?B?L1JQTlVqQkE4WFNWbzVLUHZ6U1czUUppSnBhc0g2ZVRDaHJ1M1BZZDNGWkNM?=
- =?utf-8?B?aXBSOUI2a0RTR0R3YVNaTEwxUnh6SzhGVUM0ZzdVSjhvQ2xPMjA4QzY5bDBC?=
- =?utf-8?B?WFUrYnVsWFEyQjZ1QmhjQzk2aU5aQ0swQzIraDYwSFR4OEwwWXh1bnYrZ3Bn?=
- =?utf-8?B?RzdGMUQvdWU0L29QMmxQeWllVldBaGdZNytPMUppR01lSjJ3Nk9EalFYa1g0?=
- =?utf-8?B?NUJGOFlRRDJYamYvd3RGbCsvTGR3eExBQ0VkTVNKUXVWL2k5dGM0R1FXQXFW?=
- =?utf-8?B?RjZuRWxtYm9MY1YyRmxjUStHaW9ERUNXQk83b1Z1b2Zvc0J1dW5aWVdJOWVT?=
- =?utf-8?B?dWZjQmxYNTVqWDluRXRXK1dWQlFMeitXbHlWakhJK3RvZ3JEa1lUYkhSenl3?=
- =?utf-8?B?WmRsQmU3QXFaZ1dMU3BKOTMzQlhnbmJMTk9NNTJmeXQxWVpZZktkVEpBM3lM?=
- =?utf-8?B?RjEydHMvSzRRVWIrckZocSsvZi9sdHkrRVdjRzVMelZLeUFOS0c5TEVSOENS?=
- =?utf-8?B?N1luL1AxenZleHJGdWJOUGtibkpCQVg5VUd6eFpQZjVnaXFURUtnQkpxTE5P?=
- =?utf-8?B?eTVGSHZnZzdOWWNEbjRJRkVFSlN2Y25TZjg5dUt2cFh6ZTFlTTM3L29VRmEw?=
- =?utf-8?B?WlVkMVJBSXpLV1oxcjg1b3NpYVkycHF3Nkp4REpqMy9xRGJXNGdRTUl3eVhB?=
- =?utf-8?B?elpGOFF4dldocnJ3Wko0NnZxb0tyTW9MQUVKM3pIL3NHNGZHb1lGY016SFl6?=
- =?utf-8?B?WWRrU282czFOdDM3ZTVkaFRnZTdWbkwyeXEyV1cwdittY1VhTjFpWVpsL0NT?=
- =?utf-8?B?Q0Frc1lDZ0JocUUvQ2NPVGhHcHA3Nk1HWnZjbTRUQTdkdDBWbHF6c29TL1dH?=
- =?utf-8?B?ZmtXVEUwY2lzc2NLZ3M3Mlp5MzFValhHRXExYUJGU05qWGlLUDVvSlhVN0JJ?=
- =?utf-8?B?YVZOaCswZjAvRGQrR3NMMmxqOW94VFp3VjlzZk1xVk5IRmVHZTlqN0E5cUpQ?=
- =?utf-8?B?R2RvY1cwK3MvSmlEUktRczdpRDdsZ0kxSEMzcXdQY1VIazJKUXpTSjZST2FO?=
- =?utf-8?B?NGhRN3VzK3dFS1RlbWppMnpndVZwaGhyQis5WU80TkxxRHNaZ2hocURrc2JT?=
- =?utf-8?B?RnBUVzh0eFlGdFFvblQzYkNON1dEWVRFYXFHWjN3cTg0RXNSQ1NneWpvUmVN?=
- =?utf-8?B?TlEvZm1nN05sem9SUnM3R1BzY241SkhjMk9pczJXSEgwOUhpUWo4SGdic2RN?=
- =?utf-8?B?VEpJNHpmaDZDdDhZbmpqS0lTaUs2Mkphdi85eXlGN1FBVkYvYWl3UTl1S1ls?=
- =?utf-8?B?T0l6R1c3ZndNcm9yOHk1b2RLQVdIS0tJMVRXU09qWmcwdEs3MUFOcWpQN1N1?=
- =?utf-8?B?WEVWUHROWmFOWFY0cDljbFExUlVZcklVTzNzdEZ0S3M3OVNFU2dqbjMyNkxD?=
- =?utf-8?B?ZzBQVU5IYTY4eXd4cjhuNlAxcjE5WmZoZ0dmOEJhdGNsZ21EZTRxVk1BVk05?=
- =?utf-8?B?Yk9NOGlPQmsyS2R3NzN4dlJ1ckRpTlV4eHpVU3lIQU11WExqTFdycStlWGNK?=
- =?utf-8?B?Si9ackY3bnJzQjltZGZ2N3JxZTQxN0JOM2thb29LN1Z3K21GN0hjSkJqWldI?=
- =?utf-8?Q?9+kzuRntCOYaOZta06?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8c43a4b6-8ad9-4019-4d27-08df56f844c0
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 20:00:42.1084
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xVr3o+aB511pZzVGQwyR9on/XMWdPKoOpknYPGmLKLGk9C56HVAvfSmCsc3O5ILJewIAFiI8mdvMVOulTFNkvg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6155
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
+
+Hi Ulf,
+
+On Thu, Dec 10, 2026 at 03:58:20PM +0100, Ulf Hansson wrote:
+> On Wed, Nov 25, 2026 at 1:07 AM Brian Norris <briannorris@chromium.org> wrote:
+> >
+> > The Central Power Manager (CPM) is a co-processor on the Google Tensor
+> > SoCs, as used on Pixel phones. Among other features, CPM manages most of
+> > the power domains on these SoCs. We talk to the CPM over a pair of
+> > mailboxes, and we hide many of these details beneath a
+> > cpm_send_message() API.
+> >
+> > Tensor SoCs consist of various regions called Subsystem Wrappers
+> > (SSWRP). SSWRPs and their sub-domains can be powered on and off by
+> > interfacing with the Local Power and Clock Manager (LPCM) associated
+> > with each SSWRP. Thus, the power-domain mapping tends to consist of a
+> > "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings are
+> > complicated enough we simply expose a single "power domain ID" in the
+> > device tree binding, and figure out the rest of the details by per-SoC
+> > tables.
+> >
+> > Most of the complexity in this driver is in the hardware tables, and the
+> > mappings between domains.
+> >
+> > Because it may be useful both for reviewers familiar with the downstream
+> > Linux support for these devices, or for future developers looking at
+> > adapting/improving/adding further features later on, it's worth noting
+> > some major deviations from the downstream drivers:
+> >
+> >  * Use auxiliary_bus. The whole CPM-interface structure was reworked for
+> >    upstream Linux, so rather than a bunch of DT nodes and platform
+> >    devices, most/all CPM services are simply instantiated as auxiliary
+> >    devices from the CPM driver, and share the same CPM DT node.
+> >
+> >  * As a corollary to the DT restructuring: we eliminate the use of
+> >    per-domain DT nodes. Downstream DTs would describe each power domain
+> >    as its own node (with #power-domain-cells = <0>), and a variety of
+> >    custom DT properties ("irq-safe", "always-on"). These are all encoded
+> >    in the driver's per-SoC tables instead, and devices simply use a
+> >    single cell (power domain ID) to refer to which domain they use.
+> >
+> >  * Use devm more heavily
+> >
+> >  * Drop 'no-auto-resume' feature. This was a Pixel optimization to avoid
+> >    excessive power-on latency during system resume. It required unsound
+> >    overrides to basic genpd functionality. I assume it should be
+> >    replaced by more aggressive use of direct-complete eventually.
+> >
+> >  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
+> >    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
+> >    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually used
+> >    downstream.
+> >
+> >  * Drop debugfs test helpers
+> >
+> >  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during system
+> >    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP to the
+> >    SSWRP_AOC domain. This domain is for an "Always On Compute" subsystem
+> >    on the SoC, but it also can be powered off temporarily for reset or
+> >    similar. Any drivers for this component should simply manage its
+> >    wakeup status properly, to ensure it stays "on" in the appropriate
+> >    system suspend states.
+> >
+> > Signed-off-by: Brian Norris <briannorris@chromium.org>
+> > ---
+> >
+> > Changes in v2:
+> >  * Move pmdomain per-SoC info from .h to .c file
+> >  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
+> >  * Restructure pmdomain SoC tables for simplicity and readability
+> >  * adapt to cpm_* interface changes (devm_cpm_register_rx_callback(),
+> >    ...)
 
 
-
-On 12/10/26 13:51, Danilo Krummrich wrote:
-> On Thu Dec 10, 2026 at 8:35 PM CET, Mario Limonciello wrote:
->> Userspace has no generic way to tell whether a DRM device is a
->> discrete or an integrated one.  This series adds a dev_type file on
->> the card, render and accel nodes that reads "integrated" or "discrete",
->> and has amdgpu, i915, xe, radeon, nouveau and amdxdna report it.
+> > diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pmdomain/google/cpm-power-lga.c
+> > new file mode 100644
 > 
-> The series leaves the Rust DRM core code and drivers behind, do you mind adding
-> it? It should be an argument of drm::Registration::new().
+> [...]
 > 
-> Thanks,
-> Danilo
+> > +static const struct cpm_power_domain_desc lga_pm_domains[] = {
+> > +       [PD_SSWRP_AOC] = {
+> > +               .name = "sswrp-aoc-pd",
+> > +               .type = CPM_PD_LPB,
+> > +               .lpb_id = LPB_ID_AOC,
+> > +               .flags = GENPD_FLAG_ACTIVE_WAKEUP,
+> > +               .on_at_init = true,
+> > +       },
+> > +       [PD_AOC_CORE] = {
+> > +               .name = "aoc-core-pd",
+> > +               .type = CPM_PD_LPCM,
+> > +               .lpcm_id = LPCM_GENPD_SSWRP_AOC,
+> > +               .subdomain_id = SUB_AOC_CORE,
+> > +               .on_at_init = true,
+> > +               .parent_id = PD_SSWRP_AOC,
+> 
+> I think it's better to model the PM domain hierarchy properly with
+> separate PM domains/genpds.
 
-I don't mind putting in the DRM core rust changes, but I'm going to need 
-some help.
+To be clear, I think I'm already doing this? See how cpm-power.c
+registers all domains (pm_genpd_init()) and then for those with
+.parent_id, locates the proper parent and calls
+pm_genpd_add_subdomain().
 
-I checked with an LLM and it thinks
-* all 'nova' supported GPUs are discrete
-* all 'tyr' GPUs integrated
+> Moreover, we have generic power domain DT
+> bindings to use to describe parent/childs domains, I think it would be
+> better to use them rather than hard coding them here.
 
-Is that true?  If so I'll add those in the next spin.  If it's not true, 
-how do you tell?
+May I ask: why? It feels like this complicates things (see below), and
+I'm not sure where it really reduces hard coding or makes things more
+flexible -- we need fairly large tables of fixed per-SoC details in
+either case, but now we need to split them across DT and driver, and
+avoid any mismatches.
 
-If no one is sure, I'll just add core code and someone can fill those 
-out later.
+Is the main advantage in utilizing shared registration code (at the
+expense of a more complex DT binding)?
+
+> Please see the power-domains-child-ids DT property along with the
+> genpd of helper function of_genpd_add_child_ids().
+
+I'm not sure if I understand your full suggestion, so I'd like to map
+out what I'm interpreting, and see whether the implications make sense.
+
+For the DT: it currently looks like:
+
+	cpm: power-controller {
+		compatible = "google,lga-cpm";
+		#power-domain-cells = <1>;
+		#clock-cells = <1>;
+		...
+		// potentially future additions, where CPM may control
+		// an external PMIC or other components:
+		pmic {
+			...
+			regulators { ... };
+			...
+		};
+	};
+
+I think you're essentially requesting:
+
+	cpm: system-controller {
+		compatible = "google,lga-cpm";
+		#clock-cells = <1>;
+		...
+		cpm_pd: power-controller {
+			// does this need its own 'compatible' ?
+
+			#power-domain-cells = <1>;
+			power-domains = <&cpm_pd PD_SSWRP_AOC>, /* ~21 more entries */ ...;
+			power-domains-child-ids = <PD_AOC_CORE>, /* ~21 more entries */ ...;
+		};
+
+		// potentially future additions, where CPM may control
+		// an external PMIC or other components:
+		pmic {
+			...
+		};
+	};
+
+Notably, this requires a new node because I do not want 'cpm' to have
+its own 'power-domains' property -- doing so would create ambiguity for
+the other functions within this multi-device (i.e., it would appear to
+be describing domains that should also attach to the clock controller,
+reset controller, irqchip, ...).
+
+Is this structure what you're looking for?
+
+If so:
+
+This adds a little complication to clock handling. CPM clocks have a
+dependency on power domains. This is easily expressed today, where
+clocks come from the same 'cpm' node and can simply look up their known
+firmware-ID -> PD-ID mapping directly on the same node. Now, they need
+to find the 'cpm_pd' subnode for this. Doable, but would require
+teaching multiple drivers to memorize the 'power-controller' subnode
+name or some similar scheme. Is this what you'd like to see?
+
+(Or alternatives that seem worse: expose each clock as its own node,
+solely to attach 'power-domains' properties to them.)
+
+For of_genpd_add_child_ids(): because these will be self-referential /
+intra-provider children, it requires that we expose PDs
+(of_genpd_add_provider_onecell()) before linking the parents properly
+(of_genpd_add_child_ids()). That seems dangerous, and a regression from
+the current driver proposal. (We could possibly special-case
+'parent_args.np == np', but this gets messy if you start assuming
+genpd_xlate_onecell()... If I'm going this route, I'll see if I can fix
+this.)
+
+Let me know your thoughts, and I can try to prep v3.
+
+Regards,
+Brian
