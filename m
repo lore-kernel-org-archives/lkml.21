@@ -1,107 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997475;
-	b=yAPEy8E18rF2sjnmRfhyoY1kQ6Z5LgOU3CPewby86X7wCmhKvorIyxxTED8xt3PW4FhG
-	 L53scg1SYHGZsfrIIM75gBFibMVsIJUYXNlFAtK5KCLU0NsU53ga81STMWPdOd/cJr8/7
-	 StxuUaCuUMqgE3GVEIrLh2mtx9NLCAAXMEgk26tAQxKb8pNruo55UwammMwFIjQh69wXY
-	 WJU35cDqjJ0icAHl2VKaS6JnurYPbS6EsXE+iLnjy7R1gtMCuggwXrQXlvJvZnKZg/NZg
-	 D1KrklnsVJtPZ/qyx3A6yHRf04Cg35Cm3KcJc5vkkNRR3Kc1F/xs371PdF1reA/DYcg==
+	t=1796997476;
+	b=Eje7FpkJyAB6GiZdXnPFmWcoprFTUHxebvUHFsXsWzk/eVtOHkRCZ5nN6yTjqJCN0nPf
+	 A1pn5mXpHjuaMBL3Er3jq/2WZKbH5sRyyDQ4k5e8wUVfLwtuC9ss5QRW+/+s7RPebsPlb
+	 c6orjsOsVV9EXuDvjbE06H3MS6t87DZKUSKidFSnGtkzbJHdwpuKnOAMfatM+3xowj32z
+	 u6BO2f1iSd68xC9HvlafiSmymhCR6kfN4RTzihKyFq+ogeLkZzFXM3HLFb9HcV0LdL3xG
+	 +sLRIUkBMn+5ESvOqAxW+nF8GVJ7clpeYV/PocGHVqmUS3z/+I3MWH0xepAP6p7GQxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997475;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q5QTeGbi56pFS+BCAbeHisFmifekHzmX6Cr2tRfautE=;
-	b=jBNwk0/X7vR+pieFc1SpjslFL0b6uB8cBr2/TuCG/ONE3lw2sBx9cqyLIVMWcdlxuSCx
-	 X313Ar368bn8E8PB1G6/8QHtVkNZN3TOho0+ZZS5eDHDA8bKdo3TRAISXxymcUzRbHCKY
-	 HkQPpRYRFbHDGY877bXdwN0UqLh9xiu2/d3QErDAHnDkg16d/oy8p7MRqaXVlqpDaMTrr
-	 ZNMsOd04My4osHDJ9v2wf7bB4y8cTNRC5e4+8wWofQrPonU71g6tu/USRLzPPWbb7WtJ7
-	 uTY/SGKtACmmCXDDcXgWoofe4vaViMWskjUJSLrrdoCn8iUsOxTLir5X0lhus7b/F3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997476;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=gs8E/h+hWPP27R9GD7QM0meVeq35Zl8h8rlSx1YJnnM=;
+	b=qljNQNDLPU8HklxuU+opm0SnU9XGtwvr5jNJnxa/6MqJ6pRleV8ldJwTl9Xs5GQqIhF8
+	 WwwpOdICvqxW09ONa9mQU+JIhbHVNyksGbqE+ky/EXf6wHQDDK/9yJNfyXY0ZBgeMXL94
+	 NxbizOg5bGSPPDkd5/RKCsD98H2iYxgYk34jSAsEAbqj1LlHJNTZbwzWdLRN8rGtb5ulk
+	 zu8ROE1PgHYMQwDlCoVI9MKEVsf/tKIyvNxsnU9TkJCbviN2y395RNYKUEoCcipYfI0RF
+	 fG/Au63VuWHLnzTD0HniUQrbAAxZbTK+LCvvvd4fgKTVTn6xohQTPAtxCgiR6FSDDig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ef1L86uz;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=kXsuswqe;
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B03B606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:57:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B03B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A05E606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A05E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ef1L86uz
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso1198661eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:57:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=kXsuswqe
+DKIM2-Signature:  i=1; m=1; t=1796997473;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:V95oyfcc0TLIb9L/ST39zH0SJSDo
+   gX/Xm9vtOObocIrThh+m2zn9YdUgbkWklwraVyo7mOK++VERPLPzrJHz3wYfA2Pjgs6AvMJaNzc
+   frfssc8eAvRqvEI5S8P3v3+zhbg94K88sKPPeIcnJjkufHJ4hhiWgZkAnK+qgU5IacJiuS9rFjn
+   vXXY/V9yNIaTwA3qozkdueMcKoOIi4ShKI43IyHPJGZIBnyP1Rw9z0Iq5M3eGjbcnzBpd46WDsH
+   eEMJoLO6G+EwIlhb9Nm5YRK7Nt/rrrnXy9brDZjCDyXgfylN5U1DD43AOWbkyqd3jXe36+r6YtS
+   8tQ+Aq+CBAM/Ug==;
+Message-Instance:  m=1;
+ h=sha256:
+   yP9Rl9h8mBVAb9oEBK5FmSsvG81HWWlcSTbMuM0/Jcw=:
+   gs8E/h+hWPP27R9GD7QM0meVeq35Zl8h8rlSx1YJnnM=,
+  sha512:
+   KwECRspA5vUlg4663jP4YfeRz8ErszEXLGP4stTt/KkNSKNWyrHRFGyrKcZnCxOae5fb7MABaZzRHjKmRZpi5w==:
+   dLbzR68ttzMRQxoO/cbrSrIOnWHJMLQKMxOgnKKQEp2j0lSot4duwid0LumkibgldMs6Doz1kZ+YM6BrRV5iVQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997474; x=1797602274; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q5QTeGbi56pFS+BCAbeHisFmifekHzmX6Cr2tRfautE=;
-        b=ef1L86uzQrTOHBcTaax4twejbTKiwji9ZL4kLWRSndSXoMW77qaKFYAMcQXd5bAadK
-         EfYqxE+X0TXDjJ7TaHr05OJIHgF0GggKuBnPKqSrGiHWbETxEP81S5ba6o1ayXNv2TfP
-         O524/Rm7wHV3oEBvK3DwTnUh8HCbGCsefGdC4FFXa/UYeL5INbQ2jKLl4Zcu6alYbxrA
-         s8Ejyb0tzXTXWK/ZdX/ouK6dS6z+nwKLITWsDbSk47Vb4BUTcOIXuAfC7DynLvAxCGag
-         s+5lLmnemNKM8JaLBL7RwCN/6yhJCv6Tu32xT4MDCSxedocG8H4kwZZb0diwigNhx0k3
-         vYOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997474; x=1797602274;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q5QTeGbi56pFS+BCAbeHisFmifekHzmX6Cr2tRfautE=;
-        b=DJE0bcDfAp2pvTHBqo+emJ25LM4EdKy1N3RJMsRm/FmuDOrg/RSXZ6nGx4vck+AhF1
-         T/05x+vLYQ4wvq1YwmQ2Q3qQlLcZBciUKAv9lIg6wAADgCqCczpMkmAS+R4sn1vog0nQ
-         lB4/xtrKk3eIgnqiVCSAedaqPNCebs6gTwIuMgJGsv3aA/sd6klse8C5UFkuHh+YvXOv
-         BA19i3Y3nQ/NjprMPhwgCMDrM6jOVFqYPy+Z0b1uFqgUsfvjBbWmQ2/xnyCRcQTrwqfy
-         3I7XaaW/rh6GiMvxXtaXU2aVDJQqcEctKP1D1l7Hd/T2jsax/Z2z4CcEPdgafKld9+dy
-         3iRg==
-X-Forwarded-Encrypted: i=1; AL+hErGYvIhIdGTWsTz3PLQUU872QRe374J8TRHnzgSlWirFSU+BNq/tPx6utpDem2AlkwiWbMI3TjGHmZDihGU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeFan0TlWm658GRW6iUScAHzlmo+gASPZnvqhKZ0D6SZCyYLUx
-	xezOZ2AkHO4pgw8zKlA/ZLZCDeZ8jgKjesUXi2tBbMO+2L70EGQmimqO
-X-Gm-Gg: AZFdTZc2rFZdOKSzAHfdCby39eBgGrMK1roRa0+egNa6btOdVWSGTmc+XJ4UTVp2A8V
-	RCK4y+tiwzBGpZ6scowAIgwEzRJNXz8XPb3MbBkE59k7I7loYzW5sC4Zy4ZCExHyO6EOo1GLL70
-	BuvLn2HvSWqpxyATCRl9gQFPJgZBzetQ15xCk1CtL9KwVsJ6QeNFDftb59rEDvdSsoEcrxuJWUd
-	22EJFO/ua34LP+CLpP6Kd8VBOy/Y1cM9NEwS9+kLklteTsy7ZDpbNwV+IzQk4eZFqJ6OZFqaFmp
-	NmAaFbU3YeML5p9V6CjcqRR3J3lO9wRw8LIst+YrjZuOgMer5GYLkDORu3QZskMlQ/pZodGb5OY
-	3zJF7LH2texGYEiYPYERAPzTIfMnsUljyUxAHfdm3YPmfm6ZHXgt0ux47Fs3NaUh7S6OsFPOEMY
-	DoS13NC9VKkhNYrW0vPYOtfszX+0BFpASU9Mt/0M7xGCuDNPg7EfsIf2MB5IaOiMjpJgSs18+v1
-	vaQMSmgHLID2s1eVYHl/2YXPza8s2k3PJ0oaLV+KnSUh+gwA6kJuJGqOCQy1quU9bGta9XGqG16
-	tpvxkmN+o/jIKORcuwduEpfR/CHHMteG3qB/qUrPHwUT8AQzyMzQ7J19BI3W+xaKpFao4FYfWqT
-	t6lEAW2j/9Y4vx/hchI94iD8a14O8UG42N2sd/2ph/V6b
-X-Received: by 2002:a05:7300:8185:b0:389:9662:df38 with SMTP id 5a478bee46e88-389e34c22afmr2859939eec.5.1796997474158;
-        Fri, 11 Dec 2026 05:57:54 -0800 (PST)
-Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77970a9sm5841665eec.18.2026.12.11.05.57.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:57:53 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: dave@stgolabs.net,
-	paulmck@kernel.org,
-	josh@joshtriplett.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	joelagnelf@nvidia.com,
-	boqun@kernel.org,
-	urezki@gmail.com
-Cc: rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	jiangshanlai@gmail.com,
-	qiang.zhang@linux.dev,
-	linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org,
-	dwmw2@infradead.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v2 12/17] rcutorture: Check NMI coverage
-Date: Fri, 11 Dec 2026 21:56:25 +0800
-Message-ID: <20261211135630.1294602-13-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211135630.1294602-1-kunwu.chan@gmail.com>
-References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1796997442; x=1797602242;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=gs8E/h+hWPP27R9GD7QM0meVeq35Zl8h8rlSx1YJnnM=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=kXsuswqeTWMoXrbfFevu8j2uNuBgWQqqwX2DgjaUtmZUPm0R8LbMJ5vP67RgpG0x
+	 eXhLT6kXO1oMvo1Sx7TDh7waF6gaMAzIIG2yP0tNg8elriTrH3Oi0s3ULaL1pu+g2
+	 ZbOdC2Xtp2WviveO0MT8Q5yFl1PiJcTYZtcoqFMPNh0ELSaCFaplADIZT6VwwpeVc
+	 +Ib5VywIv/WtL3kfBWfJW+vIrF/tOTjT3hayIiJ5FnykuYTcvqbe8SBVX6AjZsD9x
+	 Ig8AEjYSvcp1JJuHIDqS05Gf87h8AtexPFDCPRXbzhGbD5fPPDLo0GaRlRTkSuGAA
+	 caMoZpZzNCDcn5H6Iw==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1N2lv2-1yYZEk2VhM-011mOa; Fri, 11
+ Dec 2026 14:57:22 +0100
+Message-ID: <4d34ae84-7445-4ac0-99f1-c40cf0255294@oldschoolsolutions.biz>
+Date: Fri, 11 Dec 2026 14:57:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,171 +82,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
+To: sophon@radxa.com, Alex Robinson <alex@ironrobin.net>,
+ Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: Steev Klimaszewski <threeway@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261208213516.3216-1-alex@ironrobin.net>
+ <20261208213516.3216-2-alex@ironrobin.net>
+ <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
+ <2b5f95dc-2a58-416e-9e8f-492f36699cd6@oldschoolsolutions.biz>
+ <065E07ECC0CCDED5+d5de9df7-e6e3-43fa-9db4-aade09096e22@radxa.com>
+ <223af000-d87f-439a-8db6-4341a6e2b4a8@oldschoolsolutions.biz>
+ <06AD715873C87458+d3f31f99-4a6e-44c3-81ef-9dda3e523b97@radxa.com>
+Content-Language: en-US
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <06AD715873C87458+d3f31f99-4a6e-44c3-81ef-9dda3e523b97@radxa.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:Eh5g0kXIplEFUHWXebB/yCkNcaJd+233q7pnuN760wYINa+Upyj
+ fa752FtE/vjnnDli+P7DQhyGz+CmtI2zN0WSNvp1IrNbpRWklgq+P4/VS9BiSXteP/EmnTn
+ JsHwBoyOXdTNxIY62XLPeAeqpEzLoPMz+LSX3gHLI7CRTCTVlJtHLQl075YTWTbe6/9kqbl
+ m/Mdyo3VlodSYaymjWERA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:SX203F8ZCi4=;aXsigiuidV9PYjopFELu3SyxGVe
+ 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
+ iZJhx81r6QtbOftmPM1MlnBu1TnloKtJfQNd3yFy3c4UWHRi3DFa2ua23mPWchs4tQHcaHZYK
+ Ave63FwYohoWi4WcdMpx067zIFgQ9KIaexOFRkKQPpzrnLDv1++szrpxPA+9Hh+vF/+SH5ucZ
+ j/9As2T+Rskb7xO1FfjpZ+T9PDkd0g/IrJHn5tSveakPM27pI/wsrNjSAbs2S9FBVwoVRkoaT
+ igqWZdfYwlT/n4GH7h5wCLhhRUYPGr6eApQuM2PbDAkUMvaGe2DXyWc8JoA9WPC18p9vUyOZD
+ jYb0YF9mPxzXEREAfb7Sn6rscTxANedqfX3bzlK8DdTo+87IwxmMU8XKcMXWHvG5U7GmgOYeo
+ ySrUaj6/W7L9eS1Kpac1SyijleDRbWsQe20k6jUW60lf+bhaE+ILqTczFnFISdrNpgvSwn/AS
+ h+HQspKf1vh/P2KaW6sWqWHnRbaLq5nUCMuFfkzpUAbY0Nk6wgtQnySLrBDlvsb0sUNeudzRg
+ K6ciVAJNcfC9LV2+Js4j7zu1ylQcfY/2gHgodP8aEphmWOQTeVbsGLmjrKOuWb0MwsKGaevfZ
+ QjPSyLa4i8slr4NU9KthUBSuC2VeEFUqPNE+HR7l/GO43tJzfnLbbK930/QSu
 
-A kvm.sh run can succeed without exercising the requested NMI path.
-Check the saved scenario log after the run so the tester can choose
-reader coverage, callback coverage or both.
+Hi Xilin,
 
-Periodic statistics use printk continuations and can split across
-console lines. Emit a single NMI coverage summary after the perf
-events and statistics thread stop and the callback barrier completes.
+On 12/11/26 14:19, Xilin Wu wrote:
+>
+> If you mean this patch [1], it breaks AOSD here by causing the board to =
+reset every time it tries to resume. The power usage during suspend is exa=
+ctly the same with or without that patch.
+>
+> [1] https://lore.kernel.org/r/20261206-sc8280xp_gdsc_allow_poff-v1-1-4ff=
+a9a8a9e7d@oldschoolsolutions.biz
+>
 
-Require one valid summary followed by SUCCESS from the same flavor.
-Return 0 when the requested activity was observed, 4 when a successful
-run lacked it, or 1 when the log or run failed a check.
+yes, that's the one. Good to know it breaks AOSD resume on the
+Q8B =E2=80=94 the X13s only got away with it because it isn't reaching
+AOSD yet. Since RET_ON already works cleanly here and gives the
+same suspend power, I'll drop the GDSC patch.
 
-Accept the optional printk priority prefix used with
-console_msg_format=syslog when reading the final records. Recognize
-malformed summary markers as candidates and reject them even when
-the log also contains a valid summary.
+Thanks for testing and pointing that out!
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
----
-Changes in v2 
-  - Document post-run usage and SKIP.
-  - Accept syslog prefixes and reject malformed summary markers even
-    when a valid summary follows.
-
- kernel/rcu/rcutorture.c                       | 22 +++++
- .../rcutorture/bin/kvm-recheck-nmi.sh         | 88 +++++++++++++++++++
- 2 files changed, 110 insertions(+)
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
-
-diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index ae4d6f266f82b..3ec7fbe648a4f 100644
---- a/kernel/rcu/rcutorture.c
-+++ b/kernel/rcu/rcutorture.c
-@@ -3476,6 +3476,27 @@ rcu_torture_stats_print(void)
- 	writer_snap_valid = rtcp != NULL;
- }
- 
-+/* Print one complete record after the NMI sources stop and callbacks drain. */
-+static void rcu_torture_nmi_coverage_print(void)
-+{
-+	unsigned long count, samples = 0;
-+	unsigned int too_old = 0;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(rcu_torture_nmi_pipe); i++) {
-+		count = atomic_long_read(&rcu_torture_nmi_pipe[i]);
-+		samples += count;
-+		if (i > 1 && count)
-+			too_old = 1;
-+	}
-+	pr_alert("%s%s NMI coverage: reads=%lu samples=%lu too-old=%u calls=%lu callbacks=%lu\n",
-+		 torture_type, TORTURE_FLAG,
-+		 (unsigned long)atomic_long_read(&n_rcu_torture_nmi_read),
-+		 samples, too_old,
-+		 (unsigned long)atomic_long_read(&n_rcu_torture_nmi_call),
-+		 (unsigned long)atomic_long_read(&n_rcu_torture_nmi_cb));
-+}
-+
- /*
-  * Periodically prints torture statistics, if periodic statistics printing
-  * was specified via the stat_interval module parameter.
-@@ -4738,6 +4759,7 @@ rcu_torture_cleanup(void)
- 	rcu_torture_mem_dump_obj();
- 
- 	rcu_torture_stats_print();  /* -After- the stats thread is stopped! */
-+	rcu_torture_nmi_coverage_print();
- 
- 	if (err_segs_recorded) {
- 		pr_alert("Failure/close-call rcutorture reader segments:\n");
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
-new file mode 100755
-index 0000000000000..04476b07a0e3b
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
-@@ -0,0 +1,88 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Check NMI coverage after a kvm.sh run.
-+# Usage: kvm-recheck-nmi.sh resdir [readers|calls|both]
-+#
-+# Pass the scenario result directory containing console.log. rcutorture
-+# prints the final counts after the NMI sources stop and pending callbacks
-+# drain. The log must contain exactly one final NMI coverage summary
-+# followed by SUCCESS from the same torture flavor.
-+#
-+# readers requires at least one protected object sampled from NMI.
-+# calls requires at least one callback submitted from NMI and a matching
-+# number of completions. both (the default) requires both.
-+#
-+# Exit 0 if a successful run has the requested coverage. Exit 4 (SKIP)
-+# if the run succeeded with a valid summary but lacked that coverage.
-+# SKIP alone does not tell us whether the guest supports NMIs. Exit 1
-+# if the run failed, a required record is missing or invalid, or a
-+# counter check failed.
-+#
-+# Author: Kunwu Chan <kunwu.chan@gmail.com>
-+
-+resdir="${1-}"
-+mode="${2-both}"
-+case "$mode" in
-+readers|calls|both) ;;
-+*) echo "Usage: $0 resdir [readers|calls|both]" >&2; exit 1 ;;
-+esac
-+if test -z "$resdir" || test ! -f "$resdir/console.log" ||
-+   test ! -r "$resdir/console.log"
-+then
-+	echo "FAIL: unreadable console.log in $resdir" >&2
-+	exit 1
-+fi
-+
-+LC_ALL=C awk -v mode="$mode" '
-+function fail(message) { print "FAIL: " message; exit 1 }
-+function skip(message) { print "SKIP: " message; exit 4 }
-+{
-+	sub(/\r$/, "")
-+	sub(/^<[0-9]+>/, "")
-+	sub(/^\[[[:space:]]*[0-9]+\.[0-9]+\][[:space:]]*/, "")
-+	sub(/^\[[[:space:]]*[CT][0-9]+\][[:space:]]*/, "")
-+}
-+/printk messages dropped/ { dropped = 1 }
-+/^[^[:space:]]+-torture:[[:space:]]+NMI coverage([[:space:]:]|$)/ {
-+	if (++summaries != 1 || results || NF != 8 || $3 != "coverage:" ||
-+	    $4 !~ /^reads=(0|[1-9][0-9]*)$/ ||
-+	    $5 !~ /^samples=(0|[1-9][0-9]*)$/ ||
-+	    $6 !~ /^too-old=[01]$/ ||
-+	    $7 !~ /^calls=(0|[1-9][0-9]*)$/ ||
-+	    $8 !~ /^callbacks=(0|[1-9][0-9]*)$/) {
-+		malformed = 1
-+		next
-+	}
-+	flavor = $1
-+	reads = substr($4, 7)
-+	samples = substr($5, 9)
-+	too_old = ($6 == "too-old=1")
-+	calls = substr($7, 7)
-+	callbacks = substr($8, 11)
-+}
-+/^[^[:space:]]+-torture:(---)?[[:space:]]+End of test:/ {
-+	result_flavor = $1
-+	sub(/---$/, "", result_flavor)
-+	if (++results != 1 || result_flavor != flavor || $5 !~ /^SUCCESS:?$/)
-+		bad_result = 1
-+}
-+END {
-+	if (dropped) fail("console reports dropped printk messages")
-+	if (!summaries) fail("missing final NMI coverage summary")
-+	if (malformed) fail("invalid, duplicate or misplaced NMI coverage summary")
-+	if (bad_result || !results) fail("missing matching successful test completion")
-+	if (too_old) fail("NMI reader observed a too-old object")
-+	# Compare decimal strings exactly, including counts beyond awk precision.
-+	if (length(samples) > length(reads) ||
-+	    (length(samples) == length(reads) && "n" samples > "n" reads))
-+		fail("NMI object samples exceed reader count")
-+	if (mode != "readers" && "n" calls != "n" callbacks)
-+		fail("NMI callback count differs after cleanup")
-+	if (mode != "calls" && samples == "0")
-+		skip("no protected object sampled from NMI")
-+	if (mode != "readers" && calls == "0")
-+		skip("no callback submitted from NMI")
-+	printf "PASS: NMI reads=%s object-samples=%s calls=%s callbacks=%s\n", \
-+		reads, samples, calls, callbacks
-+}' < "$resdir/console.log"
--- 
-2.43.0
+Best regards,
+Jens
 
