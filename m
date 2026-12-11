@@ -1,119 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965018;
-	b=mX+BAWxR+WkUPtPcMkVPvmyNzKtztKKSzttJxYzMDyd0IsaRib8JROIZ6+nVm6ImT1um
-	 x1RZ8EyMAma9UIwd5RLr5zPYWAkCQBzpxDj/eIc9TfKlir4Hn9+qaEv08WDJHO/74I3iL
-	 S6YTVDBShTzt0/mWpXJY7M+c/nVKvGVPk7R/y5Q+vQBHVRLBAMRs40nHOl7GerWmC1OCj
-	 zUXTSpvV30EDKDzFhpKtnTJJnGGfQCaPwzcIl6DsK1NbeTVhTtplsLmhunw5spseU3PMK
-	 hIG1+jEVd3CQbwimmSQ5tafcoq0iBH2P1u7YXtnFZiVNTzfjGBuo9HdFojix0HSzhAg==
+	t=1796965025;
+	b=LgxcxRv3iosrd/EVkY/DE9BZxjmboKdZLNNsOXeY8Mt5WfmrKJRvnSAjLfbEz9I1Jyp7
+	 A9Z/23guTv6qheVE945S7X1FvVpUnP5ot3uegpN8gnkagjYvw3uBviV0zTmJQm1H0ntfD
+	 06wDt7To/pM7pF1xTn+jlrb8ll8SFQPFxDjyjqPCQ0NQjli/gK0xCEY25WdN1IKNt6vHl
+	 cWiMiQ4rfOMBbeTuzT6pbe/uH+4E/NWT1505dhY640my1ZmXKlj3qYCcXJWNv73yOQAOI
+	 LSRlmR++BufliAfr9f/ors0MGgFOsTKjDA1tsHOt0aFNbkvSKSQpI6uifzdUhm6DxrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965018;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yv8TO78jSGHLo4OXF8e1lpHPOwF0ReNfsqAC3a4CwY8=;
-	b=2chLr4HAeS7m78sUUiR/iLrcwCDIj4NAZAvP1zg+oTDkvM6CIPxe7+EsT9bLL5skjtRV
-	 X5VJtgZPCVfL1JCa2Azi+SEEPMJO1dsByWWKGQbJFFBYYbOZfiwoGsuoY28ZleHHEAHqn
-	 MB1q0YkEfLzfBA5pYDmDrKwYVd4lBUUHdz4+5p9XoVzGLBV+XhtTRMcbZ/8ht4OVywL2S
-	 gvmfJUNHKzrFYCmUY/Ba4qH6xGZaOKzfEcw8zfugt1PrRbMZhTdsB/Dn0Tfau+d31VKl4
-	 oCIE5fpBUqabKWoP3glY4n/KZD9ZRZb2B1q39wOiAOdRAMpFamgKUYtgJ/7DXtufO+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965025;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=;
+	b=VLV1kS97IkNoxpn7lkvtlB/8Z35HfqLFbJfIcX1vH9IvvcEIRMSQYz713Y2e5e+nlviQ
+	 X1U2btwfQoHYiAH77tWjKx06p9vVk+AQU0IZNFCCSlOS667HfcKa1AuKobC5Yl2S+CNfS
+	 QmLx2t5qVaJ1QWbaC0ff0tN+YagPc9EpypBFRPk1/rxS76h3dutaN/BT9KvASdgcTfodr
+	 9s1CTK7ezuyOYUrPcRwUhVsAJD4A2uKnq83r4RqgFQR8ZOGF6U89JclkhGcKE3Vfoz7MV
+	 065LLqUTRjfaPj2WbQknpRQJlHRhALO1bAvRPtTdbmkRtl+iUEXRmozgsy7DXra2Fug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LZ13FT5h;
-	arc=none smtp.remote-ip=95.215.58.79
-Received: from mta1.migadu.com (out-79.mta1.migadu.com [95.215.58.79])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M312Vlg+;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9DB606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9DB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE9A606A325;
+	Fri, 11 Dec 2026 04:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE9A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LZ13FT5h
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hnUFy5XGp2m7ZIXyWtPJVZoJzUndisvYsaWHv12VQTA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796965014; v=1; x=1797569814;
- b=LZ13FT5hxboSha1uPCtjQw8ncIMyeBSk8Z9DplFH4iAdZzXt79ZAb95I4b5lBh8RBkKboDFP
- GzX92MkFB/3CbflRotUG/sRFtvMnxdIp2s2GB+JKAdElvFcx6SWi3Kwm6NfxS/U8VEwWdLM2UH4
- 1dQdvh+S2H7/1JGz1z7gtjoE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 78a90ad6e32e61ef;
-	Fri, 11 Dec 2026 04:56:53 +0000
-X-Mizu-Trace-ID: 78a90ad6e32e61ef
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org,
-	ljs@kernel.org
-Cc: yosry@kernel.org,
-	mhocko@suse.com,
-	roman@kernel.org,
-	shakeel.butt@linux.dev,
-	akpm@linux-foundation.org,
-	linmiaohe@huawei.com,
-	nao.horiguchi@gmail.com,
-	rppt@kernel.org,
-	pasha.tatashin@soleen.com,
-	pratyush@kernel.org,
-	graf@amazon.com,
-	jhubbard@nvidia.com,
-	peterx@redhat.com,
-	xu.xin@linux.dev,
-	chengming.zhou@linux.dev,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	qi.zheng@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	ziy@nvidia.com,
-	matthew.brost@intel.com,
-	joshua.hahnjy@gmail.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	ying.huang@linux.alibaba.com,
-	apopple@nvidia.com,
-	rientjes@google.com,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	hao.li@linux.dev,
-	cl@gentwo.org,
-	roman.gushchin@linux.dev,
-	chrisl@kernel.org,
-	shikemeng@huaweicloud.com,
-	nphamcs@gmail.com,
-	youngjun.park@lge.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	dennis@kernel.org,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	muchun.song@linux.dev,
-	surenb@google.com,
-	pfalcato@suse.de,
-	jannh@google.com,
-	riel@surriel.com,
-	jgg@ziepe.ca,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-Date: Fri, 11 Dec 2026 12:56:43 +0800
-Message-ID: <20261211045643.54047-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <85eb6580-a1da-498e-a554-5e91e33267f6@kernel.org>
-References: <85eb6580-a1da-498e-a554-5e91e33267f6@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M312Vlg+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796965026; x=1828501026;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BxNE0ZNxoH+9IEjNDNGTxtu13QS1jDeiD45jtljSYQM=;
+  b=M312Vlg+og/JGAV1JTYI8viIImELueOxzvVqSdnQSkgw8fC8DBpUD1QT
+   7vQCpF4BvV5uaLdCG8oolYzUCyNKe1fMeXEKF8mtUifjIYbrqNO817IYs
+   V2QZDfqTHO/TbgG7fE7CT7XVca2y4/xJ6V0882GJJDGX8xmKLGbym/ytM
+   qjWQYxiUyrjVlviXhKsXvdG4CzJAdmz3FKmPDQUc2V+h6voFg2MbSXwKZ
+   Ue+MT4qL5QTQa1g7XOX6pCiIyd05coYtJ48yzXMpDztt0xqDGFDarfySp
+   1veQIf9D2hYSO7ZJ7q51Vs/SlZDj/2dtzQGVn19MntwSw6XAgsWNA7KQJ
+   g==;
+X-CSE-ConnectionGUID: bErmQOXDSC+kz6Oo5pO3ug==
+X-CSE-MsgGUID: GnF8LOW2SqOwh2pGueoq3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5906569"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5906569"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 20:56:37 -0800
+X-CSE-ConnectionGUID: M4HGvEDGRTK6Ursn551luw==
+X-CSE-MsgGUID: Zc3h1VlcR6+mzEBiN5IO9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15539506"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 10 Dec 2026 20:56:32 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbsgH-000000008Pn-0LQT;
+	Fri, 11 Dec 2026 04:56:29 +0000
+Date: Fri, 11 Dec 2026 12:56:17 +0800
+From: kernel test robot <lkp@intel.com>
+To: Xu Kuohai <xukuohai@huaweicloud.com>, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: oe-kbuild-all@lists.linux.dev, Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Barry Song <baohua@kernel.org>
+Subject: Re: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when
+ invalidating freed image
+Message-ID: <20261211124145.UvIgFAdW-lkp@intel.com>
+References: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,93 +96,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
 
+Hi Xu,
 
-On Thu, Dec 10, 2026 at 09:09:56PM +0100, David Hildenbrand (Arm) wrote:
->On 12/10/26 20:57, Yosry Ahmed wrote:
->> On Thu, Dec 10, 2026 at 11:52 AM David Hildenbrand (Arm)
->> <david@kernel.org> wrote:
->>>
->>> On 12/10/26 20:33, Yosry Ahmed wrote:
->>>>
->>>> Thanks for reconsidering, but please see Roman's other response (which
->>>> I also whole-heartedly agree with). It's not just about the time
->>>> window.
->>>
->>> Well, to a big degree it is.
->>>
->>> As I wrote in my other reply:
->>>
->>> "
->>> Maintainers that are permanently inactive are not maintainers anymore, I think
->>> that's clear. I'd consider 6 months already borderline ... but life is full of
->>> surprises so there can be valid cases where that's not the case.
->>> "
->>>
->>> So sure, if we expect people to actually maintain again soon, there are
->>> certainly cases where we should have exactly this discussion.
->>>
->>> If this whole discussion encourages people to actually maintain again or review
->>> more, that is *great success*. Lorenzo's push then actually helped remind people
->>> what they signed up for.
->>>
->>> You say "that people should talk about it and decide, not solely based on the
->>> stats." -- and that's precisely what we are doing here I would say?
->>>
->>> I mean, this is patch review. This stuff is not committed upstream yet.
->> 
->> Some comments on the series made it seem like this was a data-driven
->> decision that was kinda already made, not a discussion. Maybe I
->> misread the room :)
->
->People took it very personal, and I can understand why that happened (and it's a
->shame that it happened) :) That's why we hear statements like "kicking people
->out", when that's really not the goal of this.
->
->You have to start somewhere. No/little upstream engagement is a clear sign that
->something is very off. So coming up with the list certainly is data driven (I
->don't know how else one could find stale entries really).
+kernel test robot noticed the following build warnings:
 
-Fully agree with David here, and genuinely appreciate Lorenzo taking on
-such a thankless cleanup. Nobody enjoys sending patches like this, yet
-mm really needs it.
+[auto build test WARNING on bpf-next/master]
+[also build test WARNING on arm64/for-next/core bpf/master linus/master v7.4-rc6 next-20261210]
+[cannot apply to linux-review/Xu-Kuohai/bpf-Defer-instruction-sync-to-the-end-of-load-time/20261206-092342 bpf-next/net]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Stale M/R entries in MAINTAINERS aren't harmless. Contributors send
-patches expecting reviews that never come, while a handful of active folks
-end up doing all the heavy lifting with everyone still wearing the same
-M/R hat.
+url:    https://github.com/intel-lab-lkp/linux/commits/Xu-Kuohai/arm64-cacheflush-Avoid-migration-between-ISB-and-sending-IPIs/20261210-162957
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
+patch link:    https://lore.kernel.org/r/ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai%40huaweicloud.com
+patch subject: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when invalidating freed image
+config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211124145.UvIgFAdW-lkp@intel.com/reproduce)
 
-Keeping a role without the responsibility isn't healthy anywhere, whether
-in a community, a company, or a family.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211124145.UvIgFAdW-lkp@intel.com/
 
->(a lot of upstream engagement is not necessarily a good metric whether somebody
->should keep being a maintainer ... but that's a different discussion)
->
->I expect the same discussion we would have on any other patch review. (note that
->I didn't ack the patches for exactly that reason)
->
->"I was very busy with other community work throughout the last year, but I
->expect to be more active again soon, so let's keep me listed to see how the next
->moths go" to me would be a perfectly reasonable reply.
->
->But so would be "Yes, I really don't have the capacity, but I would love to
->help. being CCed on mails (Reviewer) is sufficient for that."
->
->But I would want people to be honest with themselves.
+All warnings (new ones prefixed by >>):
 
-+1. Far better to step off MAINTAINERS when review bandwidth isn't there.
-Stepping back doesn't take away from anyone's past work or care for mm.
-Once bandwidth returns, showing up with reviews and patches comes first,
-and re-adding an entry takes one patch.
+>> Warning: arch/arm64/kernel/patching.c:193 expecting prototype for aarch64_insn_set(). Prototype was for aarch64_insn_set_nosync() instead
 
->
->Side note: If we have reviewer/maintainers that each review 0.5% of the patches,
->we only need 200 of them to get each patch reviewed on average ;)
->
->-- 
->Cheers,
->
->David
->
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
