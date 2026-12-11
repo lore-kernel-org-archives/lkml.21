@@ -1,92 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796999790;
-	b=4tRec9o9AgHjfIPlGrymbkJ2ipsWOq0b3nv65Icta1As5YLN5uwx38ZIQF433D3iAjAu
-	 75pTvdn4/7mpNPjO9YEoUP6W0/AHujpH+GFvBKBFpi0veROJ76aDJ4dCAv19+QI1qz1tk
-	 RXNWWOJNr1DekNbtu4eg7sSjq2EhErX7vgn1lWkH0vayxCpMVxMFpeM+ClfmryHcALi8v
-	 kwm2vCa3IOpGcxVybSYTGk7wl/1un6VfVD7xb6GgtgGXTLD53XpvWcPvRiK1xSwlGUlkS
-	 2wTH3lMeNs9u/Rd0CyRgan6vSa7NAevK47ptZFd+7BRefxk41SUBJEK5tKFYr3qIYDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999790;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fzA+QhGj4L6Ik/UYdCHXsmMIocDzXXTQ0/63qHGKFfc=;
-	b=0BxSYpc9mRRyyabAZmFbAKvRoen79BUes+PkLp1EFkbOvjfGn5yf8z3o2S7KupaMHN5q
-	 EA6XeuBoIExY4u1KPW7//PsypXAHJIOBunX5G4srI+vU2Sz/KuDr7C5WqeG6udMyEkBTj
-	 +t7UUrumvDpe5t56NYN4LoNc+9S/ydWWRQvpl1gh8BdF5KpyOoLnFD6RE6GqY8A3OWtLY
-	 gxgQBe0d7iFVIlmVxw1351n1IDTZ04F7nhoj0e7KVi+mKMiOxEE2cwcIAMzx+Dzz0k/1D
-	 QONh4Jq4w6Qvy1I7toyqoJ7RPn6vRf5FPd1JHkPtHz+QnHGktnVMHc75O+P910z/XiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rU2Pno8v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.24
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012024.outbound.protection.outlook.com [52.101.66.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796999796;
+	b=J6FBhPHx4Vtil+xlR7RRTOSj1bgT5BYH6x6SjikAWACR35nxMenSj7UNz32CLvBsN6m7
+	 U5f0YgZSFXQ1CXN+/1EwvRiI5GDd/F/qLDakDVnaHM25OkQJiL45VptqpCBu+7J+DFZXB
+	 UZWAmjkin9aoWseaE6igk/lqR2KJq5AXlQjcaJy9PgpWjVh0/Fb0zRKaC0haoM8wU6cPV
+	 GHYE3H0ta+dq6NhLndXoAVW4njkXQiZNzKUO1mj9mvGAKVgmBWS76g9mQvn/aYuSdK2dh
+	 P/dDtkWW45zAcDGCotLTbcw9hLPz2ZbC0Jr01u06RQ2RuNOEhAOpCR3QHZB8fe00ogw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999796;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EgIrRkCTLz2GVuvM1pQW4hQUE5Z54b7T4lrdtYTNQa4=;
+	b=ufNEp8GERVTbx1M8HByH5jGXSVebpDnc3hMUN5K5KK57UBvtapuYza4X0SudckmIMLoa
+	 0V0A7zHVgGDHepPeGlS4cdGaCPVBgBMykxa8hYeDpHQq7gg5BiV0N+9z9vzVazAmfRzRz
+	 V3uEvk872D+1i3ngK1+6Msb1BmCWA+HArh8LoYDHmlZnmayczLrzSYk6xIvd8BO0wAh0o
+	 cy17qt3FIy0S9VKI+VPYeewINUUtlKPqxnlfjwE1oPp+Dwk/GL6H4zOIj1TJdXug/Y6rC
+	 B53U0aWIBC7cLXhSKlPXyHPyu8+l+tirECPaSDwDrduNOm825qolF3FOat8wds4X60Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nX9h7ScR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C864606A32D;
-	Fri, 11 Dec 2026 14:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C864606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DD5606A327;
+	Fri, 11 Dec 2026 14:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rU2Pno8v
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=u2b0xomU5u1wsg3Nn5F/GdHygFpRr7/Cvh6LFCuXqS35meYIkwLDNFZoPDHr3jUakWokwgc/PGi9JK2tgDfwPtVGcbfTsv3XTXssBfG94HIJ9zcSMg6by3xtktjSAf382uPbe1rXrT3ijhQizFLWG89/wvmvg38vYxyg1mKOn/GV328tuIZU++vjfzagOyCrLtRBUImGI0J3TEr9DHEUJRx77YzTU5d6HnJw+a6CU74IkD7DrkG+w+d3mlqMwVwvsrzeviZdYmyDxx2P2L9ZoTWVyCHbleqHTQYp9xK1yu1Dtdwqnj0vDJc691b6QIIgI0ZLYvNDrQys4oU89V0fPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fzA+QhGj4L6Ik/UYdCHXsmMIocDzXXTQ0/63qHGKFfc=;
- b=oBN641l4EXqXAXylDehcIbXsTCj0vCrfETWlEtQqmA5FoYmIPge5oyuJnCs1MZ+/MrYTAWhjxpHxoHJJYc6NpvlwPff5qGrDZqyC7AZd3xkExEx1kOiEhmng9I6SOaBfrJQABKtbShpAPdKkouy9+y26Qj7jzIYC5Zw9J0zsSNxkhIw8uGU+z0yBw9/57uFTl+GfwqB/oQKoM/DDUH1mJ+noZ0fMYRCGXZC3cbmoGdw1C39TbSddb0KjzvjU10DpFCaTdSsAfFJMMMnhSPF0PfXvu7y1GQItev4dJrbpHiTCj8bD50r57m2crZhXnIAV5Jx4FpnKwDD4H34qHdL2MQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fzA+QhGj4L6Ik/UYdCHXsmMIocDzXXTQ0/63qHGKFfc=;
- b=rU2Pno8v2FcOLXkJqQXBFSOYhcERYnWqulDvAbTws6XtHuOkYivg5X6ol0eTUhht9jRPOGCPlO5IafDbHFRBKgNLwS3cER3ihspLKoZuE4vJkr1AOVVvR1OL9LFBg7jGN/3s2ug7XEylIuzN2U0lI3zrD9jKbHC+Xas6bEeNr5FUXzOKB0OCZx52JD51eSIm0ybIIMcP0fsZ2rVw8l+nSzT6cbNhPIWYe5G29lmvYpcV5c5mCCU68bXjxipnVO4dRcQijG/4zLcp11CEgDWURQy2jks49XuifCXOTUWXZp2VW7faKoDl2/HAOvcTcqPotoCuu/lHfzmuoWzclihhnA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS4PR04MB9652.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 14:36:24 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:36:24 +0000
-Date: Fri, 11 Dec 2026 08:36:16 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>, dmaengine@vger.kernel.org,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: idxd: initialize perfmon before setting up
- interrupts
-Message-ID: <axwKYEs4fcLWf-R7@SMW015318>
-References: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
-X-ClientProxiedBy: CPH0EPF000005F1.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::62a) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nX9h7ScR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AFDA1F01562;
+	Fri, 11 Dec 2026 14:36:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796999796;
+	bh=EgIrRkCTLz2GVuvM1pQW4hQUE5Z54b7T4lrdtYTNQa4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nX9h7ScRxaYPGEID6WLP6r4BA57fokdJ1AvBxcrGo6yin38rr/F5AZ4TVK2B4J774
+	 TzIUYsemDmvGfwVaTqsYAFmZLr64DSaO3OqCrQD0dtK3QTW1dW3ohpj0Anz/KEQ2m8
+	 EmKZ6suKcz4zjFjUEYHBB5YtD3ZTVYX/7skFodX0=
+Date: Fri, 11 Dec 2026 15:36:33 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Mohammad Mosafer <mohsafer@gmail.com>
+Cc: linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com,
+	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
+	Palla Raghunath <raghunathpalla.0209@gmail.com>
+Subject: Re: [PATCH v5] usb: gadget: f_fs: fix use-after-free in ffs_closed()
+ on umount
+Message-ID: <2026121110-had-gooey-933b@gregkh>
+References: <2026120316-slicer-twiddle-2f8c@gregkh>
+ <20261204182530.178997-1-mohsafer@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,139 +57,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9652:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4bdc68a7-417b-40ce-8742-e3f28cf3351c
-request-id: 602dafc6-f1e1-4545-c7f7-08df57942178
-X-MS-Office365-Filtering-Correlation-Id: 602dafc6-f1e1-4545-c7f7-08df57942178
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|18002099003|22082099003|261021123027099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261009223027099003|261022075727099003|261022105027099003|10067099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	2BOY/0xmd46U389I/WxD629sMsHsun4CypK8VM1RUBBJUUF9ijWxVgj5H93hKf0wr5RvWHPPUhLQnFCk+L4UzQ4V3cwoO06BUEEVagYkAWgFpvqRasOoKPWAI8EXV9hrSZVfw/6N+t5cij8AO0bCWGFL48Z8QQiDX93h4+MWk3qFIyJdhNaIaD0SNQ3f3dWl9vCEVv3S5ZFaCJOMs8axSqYswF4L2x3m6eRjUCFGDNp3QvV8uEgQzgYPbA1vnDF1wSjQPRB8eGebNFHkPGUy2CXQai6VhrgwoE3EyVdMvPxww+zHQjBCaGzqRCc6scGeQvRwTe9zMy6ao8OT9dUfzYOMpOKj0THftCEEd46gq19XjeWHWIrfS2CweKS+/+/3J2mge0+tNAKjEYK3K1HaYAr9CWZJbYA8j/HXUcW7hGfbWp3LQ2+rqicpfaCd6YsM2s1zD/EJW7XiJjdgmOrKzxmYMCP5Nu3H4pHMAT4rSrjE2H6n6JFe9fEsz6R+QWd5b7PQOVKqW4D6QYf63iU61hOn4g2zbB1ww39cxoQ81XONx3UxpkjBK6SYxLPSzV1GS058D7EoDxaKxEweFyIXulEN7RZG3cgcaoJMWImEYo5oWLsuuj3NVVZuLbLpir5k7uHARrWtz7LFjObd4GlQLdY09jLsWdWyhyRSLrUCMi8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(18002099003)(22082099003)(261021123027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261009223027099003)(261022075727099003)(261022105027099003)(10067099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ipelC8qutqpeHSOs1Uxa1vR600yURpAUfTjeJYIWpRt1dk9nnADK1h1mUboe?=
- =?us-ascii?Q?Wgdxz6VVOtV1daSUW6xiWyi8Gw1JmNzVQruqIrUOXDD7rZA6TPx2oiA/5Wg5?=
- =?us-ascii?Q?Lh87kTlNqK4Ca9qNpmpi4FCHvJGvWeO4URS1NMsgkn4iBuLn3GQpVR0wKFGU?=
- =?us-ascii?Q?Ij82/vRPXVSQkip+I6Di120DOkyaHQyNKwsWTjb7p8AYJ0NAXEi3qwZyXRbv?=
- =?us-ascii?Q?Oz0j8WEK2BJQa4AqHkDf1BIbFuP6wr0k03ZqXJxbA6TUAKOmwkplQw/R4KoC?=
- =?us-ascii?Q?+MlN3bg2dZc8rtdiXOU7C7HGP+4GI8QoVtrAHrpyz5akBeIdXtJ6Q0qHadwp?=
- =?us-ascii?Q?RTuQd1XrgNnsfA9Xt3ny2sB95TepS214i5t4GmuNEnDrz9a05nyzwR1t3usL?=
- =?us-ascii?Q?dd50tmfTQLb90/LtCjy6umiZIbiq206eTVeu037NgoyGpbWqXVRIY5K+e8pq?=
- =?us-ascii?Q?r4B5uglcOPqOJjuc+qyqhLTBkCMCo+atcbstF9VaRNmczYLN6+naqKCSge+e?=
- =?us-ascii?Q?rGBKAakDoxu4br36Tr6FzAwA6JSDS1rCBH4xRPCgyxFZ1YIsDWbYg+HUrkKE?=
- =?us-ascii?Q?Qv4xwvA69wzFE+d/SUmYI4762a37NMS02gfdKTjibU7NpJZN7XpKWMpOjv3v?=
- =?us-ascii?Q?H8eghzA4qNgpBcyT3bTHMMhlQv6qVuOCdTa1qHlgYQYimp0ObCBbexojmyJ4?=
- =?us-ascii?Q?0k/8w6R2mj4Pr8/nT1M8/2iAXdj4bfU8nACgNpDET+FA1WuMs/ltkGyUIav7?=
- =?us-ascii?Q?vHZU3Z0eGNTxb858Kir+tEGVDSTCon0X7MIHdI/RCaXXrN2GYsbjOiYVN5yE?=
- =?us-ascii?Q?5XXqkb2nsBHfenX12m0TDHHKrgtkBFqIp1Yix1ndc/bZNHVOV9+/PtzIcwZ3?=
- =?us-ascii?Q?QGBwYt6/T7HpYy2sJi8kchqrr4vL2xy+g3vSFvWFZ/La16aScGwdh6SWBHr7?=
- =?us-ascii?Q?Mb98bDP9zki6D7R6pKH8to6W58MZjsUvuVnOFTRxKWcWjMShzJmUPWda7iHo?=
- =?us-ascii?Q?D0clUqM6/R4nDhMo813TGKLXdkSI47gqtKLAFSsNI+SNIvty1gvf3nbe/92p?=
- =?us-ascii?Q?3gWXecuVxjoj158BLscshL0IO/xowSlIBNSLedINI4HL99kO6BvojeRBn6sx?=
- =?us-ascii?Q?Uq6geaWe6Mg3It1muXEM0NIP0otp5xX1vKRWVsseHo/9MJtVv3SzCH4HITRQ?=
- =?us-ascii?Q?jaqNDh9bbctzB1jPQOFUmdVoKdKflRP6gvLeYfpf4aVXY5KNeJdWZNI5c9Aq?=
- =?us-ascii?Q?U4yL9Bte/KBKIeQMrSdKV6NWtv+R7s9XUkICMOVmTgYSUyBaccYz2bCqGnZ3?=
- =?us-ascii?Q?x46AH2DJGAq4XmTfM45B4L+XYbcUsx+39GYpsngVX/GOpp4cY8iM9jkDfQyt?=
- =?us-ascii?Q?adHXvQOJZ1J2X+2zphfXeqBQ+0mxn65W1x8vCYZorkeZ3/0BEQPGq6yh6ZSp?=
- =?us-ascii?Q?ntezMepvsH96VpFzo/ujTV68ZupKUViEfSu00wwUEUIW8KRtCKeqwB0629Sr?=
- =?us-ascii?Q?cd4RuHbkpB2+KoVP8ILt+x7UTyZsEcjHy0ePJKrobROcQONccchBUmkW8QB7?=
- =?us-ascii?Q?GLVMyFh4U+8dCY0BT62Bk+OgG7Mie+Kco8oZA2HQxTbeYvgAZ/IqUY6uEVB5?=
- =?us-ascii?Q?WjFyJ01X0AsPsFjjkLwB3D0QOXs4J2tCTzIxX6qyCDDIlpRUuOo7cn3oWPY9?=
- =?us-ascii?Q?NoF7osrXmkLUneQ7ejkwKxWk7A7I1l7TxcNxlQIFV33CJud7jKJJaVuNWttv?=
- =?us-ascii?Q?+4FFm2tUiW69v+pUOOHtrrVbH+4mZwiIxGve5FNw3qHi1HvQKjgE?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 602dafc6-f1e1-4545-c7f7-08df57942178
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:36:24.0507
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5uinxCC7OFT2g4dYTGdS+GgJfYuDG6iFhqTIRa/i9uLj5+gYcfFRX583kPbIQ3Vhcqq/Zi+LOvxs2a36995eQJRKiQJVZRB5M3LHIZuimKybnBvCji8yJoF3DWeVUvhT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9652
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204182530.178997-1-mohsafer@gmail.com>
 
-On Fri, Dec 11, 2026 at 09:25:33PM +0800, Yuanfu Xie wrote:
-> [You don't often get email from yuanfuxie@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
-> The former registers the MSI-X handler with request_threaded_irq(),
-> which enables the interrupt immediately. idxd_misc_thread() calls
-> perfmon_counter_overflow() when a performance-monitor overflow
-> interrupt is reported, and that function dereferences idxd->idxd_pmu,
-> which is only assigned by perfmon_pmu_init(). A pending perfmon
-> overflow that survives a device reset, or any overflow reported
-> during probe, crashes the kernel with a NULL pointer dereference in
-> perfmon_counter_overflow().
->
-> Initialize the perfmon PMU before the interrupts are set up, and tear
-> it down on the error path after that point.
->
-> The crash seen when the interrupt arrives during the window:
->
->  BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
->  Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
->  Call Trace:
->   <TASK>
->   perfmon_counter_overflow+0xb1/0x240 [idxd]
->   idxd_misc_thread+0x525/0xac0 [idxd]
->   irq_thread_fn+0x45/0xb0
->   irq_thread+0x275/0x470
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   </TASK>
->
-> Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+On Fri, Dec 04, 2026 at 06:25:30PM +0000, Mohammad Mosafer wrote:
+> ffs_free_inst() releases the ffs_dev with ffs_release_dev() and only
+> then re-acquires ffs_dev_lock to free it with _ffs_free_dev().  In
+> between, the dev is still linked on the ffs_devices list while already
+> marked unmounted, so a concurrent mount(2) of functionfs finds it by
+> name in ffs_acquire_dev() and links a fresh ffs_data to the doomed dev
+> (ffs_data->private_data = dev).  _ffs_free_dev() then kfrees the dev,
+> and when that mount is torn down, ffs_closed() dereferences the stale
+> ffs->private_data:
+> 
+>   BUG: KASAN: slab-use-after-free in ffs_data_clear+0x438/0x530
+>   Write of size 1 at addr ffff88810594664a by task repro/116
+>     ffs_data_clear+0x438/0x530
+>     ffs_fs_kill_sb+0x7b/0x510
+>     deactivate_locked_super+0xa9/0x200
+>     cleanup_mnt+0x255/0x380
+>     ... reached via umount(2)
+>   Freed by task 112:
+>     kfree+0x127/0x3b0
+>     ffs_free_inst+0x10c/0x1a0
+>     usb_put_function_instance+0x8a/0xc0
+>     configfs_rmdir+0x773/0x9c0
+>   Allocated by task 113:
+>     ffs_alloc_inst+0x109/0x360
+>     function_make+0x138/0x330
+>     configfs_mkdir+0x48b/0x1090
+> 
+> Hold ffs_dev_lock across the release and the free so that a released
+> dev is never findable, splitting ffs_release_dev() into a lock-assuming
+> _ffs_release_dev() (matching the _ffs_* convention in this file) and
+> enforcing its caller-holds-the-lock contract with lockdep_assert_held().
+> For the same reason, re-read ffs->private_data under ffs_dev_lock in
+> ffs_data_put(): the argument read there was unlocked, so a concurrent
+> ffs_free_inst() could unlink and free the dev while the putter waited
+> on the mutex, and the subsequent ffs_release_dev() would dereference
+> the freed dev.  The now unreached ffs_release_dev() wrapper is dropped;
+> its remaining callers use _ffs_release_dev() with the lock held.
+> 
+> The race was reproduced with a multi-threaded harness racing configfs
+> mkdir/rmdir of the ffs instance against mount/umount of functionfs on
+> a KASAN kernel: the unpatched kernel reports the use-after-free
+> reliably (6/6 runs), the patched kernel survives an extended soak with
+> identical churn (5/5 runs clean).
+> 
+> Reported-by: syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=6227549bd2c8a1ec8ba0
+> Fixes: ecfbd7b9054b ("usb: gadget: f_fs: Fix setting of device and driver data cross-references")
+> Signed-off-by: Mohammad Mosafer <mohsafer@gmail.com>
 > ---
+> 
+> Hi Greg,
+> 
+> No, that one fixes a different use-after-free.  Shuangpeng's patch is
+> about struct ffs_data: ffs_func_unbind() keeps using ffs after
+> functionfs_unbind() has dropped the bind reference, so that patch moves
+> that call to the end of the function.  This patch is about struct
+> ffs_dev: ffs_free_inst() releases the dev, drops ffs_dev_lock, and only
+> then takes it again to free the dev; in between a concurrent mount(2)
+> still finds the released dev on ffs_devices in ffs_acquire_dev() and
+> attaches to it.  That patch only reorders ffs_func_unbind() and leaves
+> ffs_free_inst(), ffs_acquire_dev() and ffs_release_dev() as they are,
+> so that window is unchanged.  No gadget bind is involved: the syzbot
+> report has only configfs mkdir/rmdir and umount frames, and the
+> reproducer never links the function into a configuration or binds a
+> UDC, so ffs_func_unbind() is not called at all.
+> 
+> Checked on v7.3 + KASAN with the same reproducer (60 s and 300 s runs),
+> counting the KASAN report quoted above:
+> 
+>                                KASAN report  clean
+>   unpatched                             6/6  -
+>   ffs_func_unbind fix alone             4/6  1/6
+>   that fix + this patch                   0  6/6
+>   this patch alone                        0  5/5
+> 
+> One more run with the ffs_func_unbind fix alone ended in an Oops in
+> ffs_closed() instead of a KASAN report: a NULL dereference on
+> 
+> 	opts->func_inst.group.cg_item.ci_parent->ci_parent;
+> 
+> That one does not need this race.  A concurrent rmdir clears ci_parent
+> between its check and its use there, and a 20 ms stall at that point
+> reproduces the same Oops on this patch with no use-after-free involved.
+> So that run says nothing about this race, and I have left it out of the
+> table.
+> 
+> This does fix the same race as Raghunath's patch [1], which I see is in
+> your usb-testing tree.  Its change to ffs_free_inst() is the same as
+> the one here.  What this patch does in addition is ffs_data_put(),
+> where the last put still does:
+> 
+> 	ffs_data_clear(ffs);
+> 	ffs_release_dev(ffs->private_data);
+> 
+> The pointer is read before ffs_lock is taken.  If ffs_free_inst() runs
+> in between (the putter is preempted right there), the putter goes on to
+> read ffs_dev->mounted from a dev that has just been freed.  With this
+> patch the read happens under the lock and sees the NULL that
+> ffs_free_inst() left behind.
+> 
+> The plain reproducer does not hit that second window: 5/5 runs
+> are clean with Raghunath's patch alone.  With the putter stalled for 20 ms
+> between that read and the lock, KASAN reports on that tree in 4 of
+> 11 runs (a hit needs the rmdir of that very instance to land inside
+> the stall):
+> 
+>   BUG: KASAN: slab-use-after-free in ffs_data_put+0x2dd/0x300
+>   Read of size 1 at addr ffff8881091a4849 by task repro/116
+>     ffs_data_put+0x2dd/0x300
+>     deactivate_locked_super+0xa9/0x200
+>     cleanup_mnt+0x9a/0x130
+>   Freed by task 112:
+>     kfree+0x127/0x3b0
+>     ffs_free_inst+0x1d7/0x290
+>     usb_put_function_instance+0x8a/0xc0
+>     configfs_rmdir+0x773/0x9c0
+> 
+> and not with this patch and the same stall (11/11 runs clean).
+> 
+> If you would rather keep Raghunath's patch, I can send the ffs_data_put()
+> part as a follow-up on top of it.
+> 
+> Reproducer, the script that builds and checks each of these trees, and
+> the logs: https://github.com/mohsafer/linux-kernel-ffs-uaf-fix
+> 
+> [1] https://lore.kernel.org/r/20261204055346.42890-1-raghunathpalla.0209@gmail.com
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Does not apply to the usb-next branch, please rebase and resend.
 
->  drivers/dma/idxd/init.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
->
-> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-> driver bound to a QEMU virtio-serial-pci device through a dynamically
-> added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
-> interrupt right after request_threaded_irq() dereferences the NULL
-> idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
-> change applied the same injection produces no warning. Both the
-> unmodified and the patched module build with W=1 without new warnings;
-> checkpatch --strict is clean.
->
-> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-> index 4b827a329756..ed7727de97f3 100644
-> --- a/drivers/dma/idxd/init.c
-> +++ b/drivers/dma/idxd/init.c
-> @@ -730,20 +730,21 @@ static int idxd_probe(struct idxd_device *idxd)
->                         goto err_config;
->         }
->
-> +       rc = perfmon_pmu_init(idxd);
-> +       if (rc < 0)
-> +               dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
-> +
->         rc = idxd_setup_interrupts(idxd);
->         if (rc)
->                 goto err_config;
->
->         idxd->major = idxd_cdev_get_major(idxd);
->
-> -       rc = perfmon_pmu_init(idxd);
-> -       if (rc < 0)
-> -               dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
-> -
->         dev_dbg(dev, "IDXD device %d probed successfully\n", idxd->id);
->         return 0;
->
->   err_config:
-> +       perfmon_pmu_remove(idxd);
->         idxd_cleanup_internals(idxd);
->   err:
->         if (device_pasid_enabled(idxd))
+thanks,
+
+greg k-h
