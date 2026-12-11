@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013212;
-	b=0mWGfcREcjMkucNpqq6eYWYo0ujupZYMnimnTZApdA50dhUVy04vFxZNazsLUv9VYjpB
-	 +ZU7Xoy2kXVW/1jbY+94XTJzWo0WNBy1T/qxNtptB6bOQl5z8aSHIpbNa4ajgxkUTUlVP
-	 5Dmbf1yx9UYuXDipGIfmjoMqFcGwz0o07W+blCNrvg2V2slL6SIyzMy57A6XApt3DUQ28
-	 AVI5YhyxeaCK7a7YYiizXMfX6fsE7AYC7mMVlGjdLvFlRFMyjW4Zn8oEztb8BLYQcGrX1
-	 Ywq8kZHTDU+T1ms0kmvxWcqZoqqpLy4tyEc0eg63e2qABzhwTFrdI1hcom/V40MJN/w==
+	t=1797013301;
+	b=okT7xGZr+DUFuE7QSBrKxR1HKeP7bPYoZq7NZm1Az5ZJgw6qb237F4KMbI/owd21G/wm
+	 4tdVtum2jtiKtlJvIDDfyjksj/9TVCW4T15GQt8AAfXvX7sS/xkoKUYZYKykRz1R49Odj
+	 LkS1v5VVY2ew7+LiZxGbrXrufVs2e9pSx2Z43Qdp6Cvlca5JKNC/V8M3s4CTn3okBC3u2
+	 19Lg91VmQI0Mo8Q0v6DVdN9YiWtjX78Wn4N34zOsAu+zjzaDRTmDPQLZ3gY3xGIzQn4mZ
+	 UVeyskeO6QxrDLj9J+N3gmVgt6FEZoF6rp/cdjcZgEC6yyVNiNAEbFcy9u2MX6L1VFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013212;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fp84XXaUdH/4Ocl5z/iwRv8/YXfKBIkCOoMTi8tforU=;
-	b=yW54fPbOimd8L71Jqg41lDo3VU5ynrI6zQJSf0BvmSHXvieXMVAH7FigpT+q2lOUB2um
-	 I02/Ke9z8Shuw8M60xrjGd+ZYH6KFsuA9LBi1AO/ATeudRwJwXtmrzkHNkV/m87776hSn
-	 XMhe7nRssfUehmL7nGyCm6+P2RPoIbHI33yYOv6gdcyXvC8pDsuVI0EYbO4aeH6HcxDek
-	 K+1oFgSa55USTAMpSJ/itHkkiGP9AQdGAdblnlJaDSu0iJhJOzu5nb2uUx9p5t2QeE0of
-	 97Msv7btAdCS5kWfgwXADunVof8sB6NG/5aScyG5a0qYEwZoNKe6k1sT/Zq6qVzxewg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013301;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9mNAF4ym5x4vN5yJOXV+C9Js/lrxVXYyXgFfWxY2bGE=;
+	b=rcIoIybjIuHBL3Y91nHyD+g5Haw2pUZ02jWMyR6DgIp2RRcLWt/pmRfc5K8Z6KJph23z
+	 mxF1aIdN+oCFRug4Z0Z+mcmc3ItBlxbxMoiNbZ+2a1mGNHJfyQFFtkucCZMk7rCgPIcMr
+	 CYxahQglrVpf5T7KAMwGaIJzbd/iCLm+PxhZw4sDbDyshwCJHmU3vcCnGQ6hxzK00Sdev
+	 3OEqcQryBUG+khTcr+V/+5McVDAP8w5P9WJ79OfTvQvEWt8HnqNo0dDkK/phnS+xowGnD
+	 GT1uOxc757VAyKEDcDjqq/4XXOucqgHeGh0YRF3qI+hqiCs+MI6Cyk0RlttPCTVDlfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=AXAQm8zY;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPFfrgmJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBDB606A32D;
-	Fri, 11 Dec 2026 18:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BBDB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFF5606A31D;
+	Fri, 11 Dec 2026 18:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=AXAQm8zY
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
-	:From; bh=fp84XXaUdH/4Ocl5z/iwRv8/YXfKBIkCOoMTi8tforU=; b=AXAQm8zYZCBfLuhf7Ae
-	0Ww7PdHqT17AZQJe8Heu0eoGyOa1CODHUX05kDmcXZHcc7XyAIg6jrjduC55ouYXANAwDNJ9+66cH
-	opb9ifREMuHHUmm/6in7ewWcohUO0rrXKkP7+jOpoQxFrxoQrLij1x4lSF8aMJBu8RAqxa13c+KcP
-	75+0vPHcZoSWN/njGSr0hvmNN0Hc2Hi0/jiOibZmFmTsz28+Dz/U/tY4iRydCXfNEJ/zqOb+2abWq
-	2hIgqGLgTR4aY3r6BcW432vdi3NvYnKn9AfREavZgK15YqLyiGKIkWBt6jX6oKwPqBPJJEOUIFUBx
-	wdhKivVf57ADd1g==;
-Received: from ch-demo-asa.virtuozzo.com ([130.117.225.8] helo=f0.sw.ru)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <khorenko@virtuozzo.com>)
-	id 1xc5DC-003BzS-22;
-	Fri, 11 Dec 2026 19:19:50 +0100
-From: Konstantin Khorenko <khorenko@virtuozzo.com>
-Date: Fri, 11 Dec 2026 19:19:51 +0100
-Subject: [PATCH] selftests/mm: test that fork copies PMD-mapped shmem THPs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPFfrgmJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD05E1F01562;
+	Fri, 11 Dec 2026 18:21:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797013301;
+	bh=9mNAF4ym5x4vN5yJOXV+C9Js/lrxVXYyXgFfWxY2bGE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VPFfrgmJ7ZJveUzZZyhg+NLjNhvCiis1jVMou/Z1FTBP1k5VPzljL+MUFzYk7OYNq
+	 BKHqlJ9gPIervPDQwo8DMBzOZOPyiF2cGgUOWCWk3vLGd7aPh+ni6HwsCGz+WoBoYe
+	 VlltGlc7DMhSbE1JRM7r8DqtBXuCKMzhvRIIFFg6qK7+ZGLIORKWkxfGtN6JwMh+6N
+	 i9dxll4DTtBCWPVpQL3ZhLA9RW6KDkiE8aGa7UYTzT0Ed13mbo83LM5mOnwvRnFiJy
+	 LQ2hx05jXg+1F4m/PfmwSHZrWB+/Nrg18Yeu7ExxNDYkhxn+fEShN1UJrMoIoOvj7I
+	 mw27sfVXwutuQ==
+Message-ID: <sashiko-outbox-264277@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 48/58] sched/deadline: Keep the debt of a task
+ across a change of parameters
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <5a2e77518adb6184d703f93c08f0a3a5fe5d31bd.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <5a2e77518adb6184d703f93c08f0a3a5fe5d31bd.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,207 +61,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-vstor-150143-fork_file_thp-selftest-v1-1-ece253732ea3@virtuozzo.com>
-X-B4-Tracking: v=1; b=H4sIAMY+HGsC/yXNTQ6CMBBA4auQWTtJp0CjXsUQws9URgklnUpMC
- He36vLbvLeDchRWuBY7RN5EJSwZdCpgmLrlzihjNlhjHVki3DSFiFQbqkr0IT5bLzO3aVpRefa
- JNSGdnR1N5+rSXCCX1she3r/LrflbX/2Dh/RNw3F8AMdxSbCHAAAA
-X-Change-ID: 20261211-vstor-150143-fork_file_thp-selftest-1862d0a65309
-To: Andrew Morton <akpm@linux-foundation.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, Konstantin Khorenko <khorenko@virtuozzo.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5717;
- i=khorenko@virtuozzo.com; h=from:subject:message-id;
- bh=vw7npj5kE7SADB2ZXmboTII/sa3iqUJ3NbE5cL8O3vY=;
- b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHD7J0uGoG29OLFSBUyGuth0MAdM8EE25M3XE4
- 9Q/Lr7HLJmJAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxw+yQAKCRBRlgpH+WFc
- KqJJD/93k9ceHeudZ6x9sfbbz+ibThSDAHtAIPqmzjxNv3HRGLzc6gJCAtGGpLzmAAAih4hD+/G
- QbOr2CbAsIFTMH6fouz9Vrwrh7apQ9iIZ6D7rMD/l8Kc7Gt8voqwI9IMX584oXiCAWQeYRl0k6Q
- Rqz5X2p/rAE73y8VJ7IltCb9NP53B6CYdiir5VSLT2XGpZZ0D8fwE0V+nBgJOm81CJyBVXx7HS7
- AZYTQ3sk/EsOuEGTMZzVZcA83e8HzS35PxkOUAOqrJaUHdXDcJJPg0fdyKjDhs+pDSTRXGA9JC6
- w9xxbpjwm10DIn3Y81P+9c44I3rcu4KJ8eqqTKGG3SORC8L51EzFrldZV21Ru+n8SePLd91m5nI
- pg2kAOcPYIP+UPultfZvMyRGUPVa5Y3D4v4HVYwiSgjgLLYcTUwT3u+AnpOKvq22LfIZMNQttV5
- tAy8KqtkVvSL1YaZ8rpas5K3WZ7084ehKEuImpuvlMOB4jbUyyHOPL7CA02ATIureM+5X6i+Y9q
- LDsq45+KH/Agvh7P6k9os0rm6GPZC8TBbL5voqxdNjO/X/ONHCyVUJngNdEky17+HIy6XT6wE0h
- UxYCd1YAjfO1d4iMc8gcjYyi56t0bpo2ZQlMsxhwbwwmktKTTSnpHe5YOuuf68azB7EYFMLXKeo
- RlayujazDgAz64A==
-X-Developer-Key: i=khorenko@virtuozzo.com; a=openpgp;
- fpr=560F6DC83DC5D3D063BD082C51960A47F9615C2A
+Date: Fri, 11 Dec 2026 18:21:40 +0000
 
-fork now copies a PMD that maps a file THP the way it copies a PTE,
-instead of leaving the child to fault it in again.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] sched/deadline: mul_u64_u64_div_u64() overflow in
+  dl_setattr_place()
+- [Medium] sched/deadline: uncapped next/zerolag in dl_setattr_place()
+  wraps ktime_t
+- [Medium] sched/deadline: ENQUEUE_CLASS runs update_dl_entity() on
+  fitted period
+- [Medium] sched/deadline: missing resched and push when
+  dl_setattr_period() unthrottles
+- [Medium] sched/deadline: departed constrained task throttled extra
+  period on re-entry
+- [Medium] sched/deadline: __setparam_dl() conflates pending check with
+  param change
+- [Medium] sched/deadline: dl_setattr_place() causes unreplenished
+  boosted wakeup
+--
 
-Map a shmem file privately from a tmpfs mounted with huge=always, and
-let the child check with check_huge_file() that it has the PMD. Before
-the fork the test writes to the last page of the mapping: the CoW gives
-the VMA an anon_vma, without which fork does not copy its page tables.
+commit 4a27a7afafbc5c204652ef590f94fc6a20d9f0c2
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Reclaim or migration can take the PMD from both processes before the
-child looks. So a child without the PMD fails the test only when the
-parent still has its own.
+sched/deadline: Keep the debt of a task across a change of parameters
 
-The tmpfs is mounted in a private mount namespace, so the test leaves
-the THP settings and the host's mounts alone.
+This commit applies sched_setattr() parameter changes immediately to the
+period in progress, preserving CBS debt at the new bandwidth, and updates
+dl_next_period() and replenish_dl_entity() to compute deadlines and next
+periods from period_start.
 
-Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
----
-This replaces patch 4/4 of v6, which was not taken; patches 1-3 are in
-mm/core thp-7.5.misc. The test is rewritten as David asked: the
-kselftest harness, check_huge_file() in the child, no accounting check
-of ShmemPmdMapped, no guard region and no boolean variants.
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 6482aff8679a2..f9e9784e9f560 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
 
-It is based on mm-new, which has pmd_psize(). It fails on mm-new until
-"mm/huge_memory: copy file THPs at fork like copy_present_ptes() does"
-from mm/core arrives there; with it the test passes.
+[ ... ]
 
-Link to v6: https://patch.msgid.link/20261119-b4-prep-vstor-149847-copy_huge_pmd-recheck-special-pmd-v6-0-efa7817a2bb3@virtuozzo.com
----
- MAINTAINERS                                |  1 +
- tools/testing/selftests/mm/Makefile        |  1 +
- tools/testing/selftests/mm/fork_file_thp.c | 81 ++++++++++++++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh  |  2 +
- 4 files changed, 85 insertions(+)
+> @@ -1301,7 +1302,19 @@ static void replenish_dl_entity(struct sched_dl_en=
+tity *dl_se)
+>  		dl_se->deadline +=3D period;
+>  		dl_se->period_start +=3D period;
+>  		dl_se->runtime +=3D runtime;
+> +		new_period =3D true;
+>  	}
+> +	/*
+> +	 * The loop moves the deadline and period_start together. After
+> +	 * sched_setattr(), deadline - period_start can differ from
+> +	 * dl_deadline. Set the deadline from period_start for the new
+> +	 * period. A boosted task runs on the parameters of its donor:
+> +	 * leave its deadline as the loop moved it. A dl_server needs no
+> +	 * fix: sched_setattr() does not change its parameters, and
+> +	 * dl_server_apply_params() resets its period.
+> +	 */
+> +	if (new_period && !is_dl_boosted(dl_se) && !dl_server(dl_se))
+> +		dl_se->deadline =3D dl_se->period_start + dl_se->dl_deadline;
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 87fd8c40cad4f..75aff6aa3475e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17939,6 +17939,7 @@ F:	mm/huge_memory.c
- F:	mm/khugepaged.c
- F:	mm/mm_slot.h
- F:	tools/mm/thpmaps
-+F:	tools/testing/selftests/mm/fork_file_thp.c
- F:	tools/testing/selftests/mm/khugepaged.c
- F:	tools/testing/selftests/mm/split_huge_page_test.c
- F:	tools/testing/selftests/mm/transhuge-stress.c
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47dec..9d720dde9bf57 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -109,6 +109,7 @@ TEST_GEN_FILES += folio_split_race_test
- TEST_GEN_FILES += folio_order_check
- TEST_GEN_FILES += khugepaged_sync_check
- TEST_GEN_FILES += khugepaged_race
-+TEST_GEN_FILES += fork_file_thp
- TEST_GEN_FILES += soft-dirty
- 
- ifeq ($(ARCH),x86_64)
-diff --git a/tools/testing/selftests/mm/fork_file_thp.c b/tools/testing/selftests/mm/fork_file_thp.c
-new file mode 100644
-index 0000000000000..3ea309c66ad1a
---- /dev/null
-+++ b/tools/testing/selftests/mm/fork_file_thp.c
-@@ -0,0 +1,81 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * fork() must copy the PMDs that map file THPs in a VMA whose page tables it
-+ * copies, so that the child finds them mapped without faulting.
-+ */
-+#define _GNU_SOURCE
-+#include <fcntl.h>
-+#include <sched.h>
-+#include <stdlib.h>
-+#include <unistd.h>
-+#include <sys/mman.h>
-+#include <sys/mount.h>
-+#include <sys/wait.h>
-+
-+#include "kselftest_harness.h"
-+#include "vm_util.h"
-+
-+FIXTURE(fork_file_thp)
-+{
-+	size_t pmdsize;
-+	size_t size;
-+	char *mem;
-+};
-+
-+FIXTURE_SETUP(fork_file_thp)
-+{
-+	int fd;
-+
-+	self->pmdsize = pmd_psize();
-+	if (!self->pmdsize)
-+		SKIP(return, "Transparent Hugepages not available\n");
-+	self->size = 2 * self->pmdsize;
-+
-+	/* A private tmpfs leaves the host's THP settings and mounts alone. */
-+	if (unshare(CLONE_NEWNS) ||
-+	    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL) ||
-+	    mount("tmpfs", "/tmp", "tmpfs", 0, "huge=always"))
-+		SKIP(return, "Cannot mount tmpfs with huge=always\n");
-+
-+	fd = open("/tmp/fork_file_thp", O_RDWR | O_CREAT | O_EXCL, 0600);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(ftruncate(fd, self->size), 0);
-+	self->mem = mmap(NULL, self->size, PROT_READ | PROT_WRITE, MAP_PRIVATE,
-+			 fd, 0);
-+	ASSERT_NE(self->mem, MAP_FAILED);
-+	close(fd);
-+
-+	FORCE_READ(self->mem[0]);
-+	/* The CoW gives the VMA an anon_vma, so fork copies its page tables. */
-+	self->mem[self->size - 1] = 1;
-+
-+	if (!check_huge_file(self->mem, self->pmdsize, 1, self->pmdsize))
-+		SKIP(return, "No PMD-mapped THP\n");
-+}
-+
-+FIXTURE_TEARDOWN(fork_file_thp)
-+{
-+	munmap(self->mem, self->size);
-+}
-+
-+TEST_F(fork_file_thp, child_has_pmd)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(!check_huge_file(self->mem, self->pmdsize, 1,
-+				       self->pmdsize));
-+
-+	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+	ASSERT_TRUE(WIFEXITED(status));
-+	/* Reclaim or migration may have taken the PMD from both processes. */
-+	if (WEXITSTATUS(status) &&
-+	    !check_huge_file(self->mem, self->pmdsize, 1, self->pmdsize))
-+		SKIP(return, "PMD lost while the test ran\n");
-+	ASSERT_EQ(WEXITSTATUS(status), 0);
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 973cb715b3266..979d776aafed8 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -406,6 +406,8 @@ CATEGORY="thp" run_test ./khugepaged_sync_check
- 
- CATEGORY="thp" run_test ./khugepaged_race
- 
-+CATEGORY="thp" run_test ./fork_file_thp
-+
- CATEGORY="thp" run_test ./khugepaged
- 
- CATEGORY="thp" run_test ./khugepaged -s 2
+[Severity: Medium]
+Can replenish_dl_entity() advancing period_start and deadline for a departed
+constrained task cause it to be throttled for an extra unused period if it
+later re-enters SCHED_DEADLINE?
 
----
-base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
-change-id: 20261211-vstor-150143-fork_file_thp-selftest-1862d0a65309
+When a throttled constrained task (dl_deadline < dl_period) with runtime <=
+=3D 0
+switches to SCHED_OTHER, switched_from_dl() leaves dl_timer armed for
+dl_next_period() (T_next) and arms inactive_timer for T_next (or strictly
+later if runtime < 0).
 
-Best regards,
---  
-Konstantin Khorenko,
-Virtuozzo Linux Kernel Team
+dl_task_timer()                     inactive_task_timer()
+  !dl_task(p) && dl_throttled
+  replenish_dl_entity()
+    period_start =3D T_next
+    deadline =3D T_next + dl_deadline
+    dl_throttled =3D 0
+                                      !dl_task(p)
+                                      dl_task_release_bw()
+                                      dl_release_params()
+                                        clears dl_runtime and runtime
+                                        keeps period_start and deadline
 
+When the task re-enters SCHED_DEADLINE after T_next, dl_setattr_period()
+returns early because old_runtime is 0, leaving runtime =3D=3D 0 with
+period_start =3D T_next and deadline =3D T_next + old_dl_deadline in the fu=
+ture.
+enqueue_dl_entity() then throttles the task until T_next + new_dl_period,
+starving it for an entire unused period even if it re-enters with implicit
+parameters.
+
+[ ... ]
+
+> +static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
+> +			     u64 *start, u64 *deadline, s64 *runtime,
+> +			     u64 old_runtime, u64 old_deadline, u64 old_period,
+> +			     bool run, bool asleep)
+> +{
+> +	u64 dl_runtime =3D dl_se->dl_runtime;
+> +	u64 dl_deadline =3D dl_se->dl_deadline;
+> +	u64 dl_period =3D dl_se->dl_period;
+> +	bool constrained =3D dl_deadline < dl_period || old_deadline < old_peri=
+od;
+> +	u64 release =3D *deadline - old_deadline;
+> +	u64 zerolag =3D *start + old_period;
+> +	u64 debt =3D 0, keep =3D 0, used =3D 0, next =3D now, end =3D *deadline;
+> +
+> +	/* Round against the task, here and below. */
+> +	if (*runtime > 0)
+> +		zerolag -=3D mul_u64_u64_div_u64(*runtime, old_period, old_runtime);
+
+[Severity: High]
+Can mul_u64_u64_div_u64(*runtime, old_period, old_runtime) overflow 64 bits
+and trigger a divide-error trap (#DE) on x86-64?
+
+Unlike the *runtime <=3D 0 branch, this call assumes *runtime <=3D old_runt=
+ime.
+However, *runtime can far exceed old_runtime after a PI boost and deboost:
+if a task with old_runtime =3D 1024 ns and old_period =3D 200s (with a rais=
+ed
+sched_deadline_period_max_us) is replenished from a donor with
+dl_runtime =3D 150s and then deboosted, rt_mutex_setprio() clears pi_se
+without capping p->dl.runtime.
+
+A subsequent sched_setattr() then computes (150e9 * 200e9) / 1024 > U64_MAX,
+causing a kernel #DE panic in divq while holding pi_lock and rq->__lock with
+interrupts disabled.  Smaller quotients in [2^63, 2^64) wrap zerolag backwa=
+rd
+past 2^63 on all architectures, fabricating a huge debt and throttling the
+task for up to DL_SETATTR_WAIT_MAX.  Checking *runtime against the scaled
+remaining period before dividing, as dl_time_to_zerolag() does, avoids both.
+
+[ ... ]
+
+> +	if (constrained && dl_time_before(next, release + dl_period))
+> +		next =3D release + dl_period;
+> +	/* A job that ran counts as a whole job: see above. */
+> +	if (dl_deadline < dl_period && (keep || used) &&
+> +	    dl_time_before(next, end - dl_deadline + dl_period))
+> +		next =3D end - dl_deadline + dl_period;
+
+[Severity: Medium]
+Can advancing next here without re-applying the DL_SETATTR_WAIT_MAX cap wrap
+ktime_t in start_dl_timer() and drop the task's debt?
+
+dl_mul_div_cap() caps the initial repayment offset at DL_SETATTR_WAIT_MAX,
+but these constrained-deadline adjustments are uncapped.  Repeatedly toggli=
+ng
+a constrained dl_deadline between dl_period - 1024 and 1024 moves next
+forward by roughly dl_period per pair of calls.
+
+Once dl_next_period(dl_se) - rq_clock(rq) + ktime_get() crosses S64_MAX,
+start_dl_timer() wraps act negative and returns 0.  dl_setattr_period() then
+hits WARN_ON_ONCE(!start_dl_timer(dl_se)) and calls replenish_dl_entity(),
+which unthrottles the task and erases its debt.  Similarly, adding
+dl_mul_div_cap() to an already far-future zerolag when *runtime < 0 can wrap
+zerolag past now + 2^63 and zero out the debt.  Capping both zerolag and ne=
+xt
+relative to now + DL_SETATTR_WAIT_MAX prevents the wraparound.
+
+[ ... ]
+
+> +	*runtime =3D 0;
+> +	if (asleep && dl_deadline < dl_period) {
+> +		if (dl_time_before(next, now))
+> +			next =3D now;
+> +		*start =3D next - dl_period;
+> +		*deadline =3D *start + dl_deadline;
+> +		return false;
+> +	}
+
+[Severity: Medium]
+If a sleeping task carrying debt is updated here and then PI-boosted before
+waking up, does zeroing *runtime with a debt-delayed future deadline leave =
+it
+unreplenished on wakeup?
+
+Because dl_setattr_period() passes run =3D false for a sleeping task,
+dl_setattr_place() sets *runtime =3D 0 and pushes *deadline into the future=
+ to
+repay the debt.  If a higher-urgency SCHED_DEADLINE waiter then boosts the
+sleeping task via rt_mutex_setprio(), the wakeup path in update_dl_entity()
+sees deadline in the future and runtime =3D=3D 0 (so dl_entity_overflow() is
+false), and the runtime <=3D 0 throttle check in enqueue_dl_entity() skips
+is_dl_boosted(dl_se).
+
+The boosted owner is therefore enqueued with runtime =3D=3D 0 and its
+debt-delayed deadline instead of its donor's urgency.  When it finally runs
+and hits replenish_dl_entity(), dl_se->dl_deadline is non-zero, so the loop
+adds the donor's period on top of the debt-delayed deadline rather than
+starting a fresh period, extending the priority inversion further.
+
+[ ... ]
+
+> +	if (!dl_setattr_place(dl_se, now, &dl_se->period_start, &dl_se->deadlin=
+e,
+> +			      &dl_se->runtime, old_runtime, old_deadline,
+> +			      old_period, !dl_se->dl_throttled && !asleep, asleep)) {
+> +		dl_se->dl_throttled =3D 0;
+> +		return false;
+> +	}
+
+[Severity: Medium]
+When dl_setattr_period() unthrottles a queued, non-running task here, does
+the caller miss push balancing and a reschedule when the new deadline equals
+old_deadline?
+
+When dl_setattr_place() starts a new period immediately for a queued
+throttled task (for instance after yield_task_dl() once its 0-lag time has
+passed), sched_change_end() re-enqueues the task onto dl_rq and calls
+prio_changed_dl(rq, p, old_deadline).  Unlike dl_task_timer() and
+switched_to_dl(), prio_changed_dl() never calls deadline_queue_push_tasks(r=
+q)
+when the runqueue becomes overloaded, and returns early without
+resched_curr(rq) if p->dl.deadline =3D=3D old_deadline.
+
+The newly unthrottled task can then remain stranded on an overloaded CPU
+while another CPU is idle, or fail to preempt a lower-class task on its own
+CPU.
+
+[ ... ]
+
+> +	if (dl_se->dl_new_params &&
+> +	    !dl_setattr_period(dl_se, old_runtime, old_deadline, old_period) &&
+> +	    !pending)
+> +		dl_se->dl_new_params =3D 0;
+
+[Severity: Medium]
+Does overloading dl_se->dl_new_params to represent both a pre-existing
+pending check and a timing change in this call cause bogus period fitting
+and stale flag retention?
+
+When pending is already true (for example, a sleeping task returned to
+SCHED_DEADLINE with identical parameters, leaving dl_new_params =3D 1), a
+subsequent flag-only or no-op sched_setattr() still calls
+dl_setattr_period() with asleep =3D true, wiping remaining runtime to 0 and
+throttling the task until its 0-lag time.
+
+When pending was left set while boosted or after dl_release_params() (which
+preserves period_start and deadline for a constrained task while zeroing
+dl_runtime), a later sched_setattr() fits the period against mismatched
+old_* values, either erasing real debt or fabricating multi-period
+throttling debt.
+
+Keeping dl_new_params set whenever pending was true also causes
+dl_check_blocked_params() to run update_dl_entity() on the freshly fitted
+period of a PI-blocked task, where DL_SCALE truncation in
+dl_entity_overflow() can falsely trigger replenish_dl_new_period() and drop
+the debt.
+
+> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+> index 32747619ea533..dfea66885aed3 100644
+> --- a/kernel/sched/syscalls.c
+> +++ b/kernel/sched/syscalls.c
+> @@ -230,15 +230,31 @@ static void __setscheduler_params(struct task_struc=
+t *p,
+>  		const struct sched_attr *attr)
+>  {
+>  	int policy =3D attr->sched_policy;
+> +	bool enters_dl;
+> =20
+>  	if (policy =3D=3D SETPARAM_POLICY)
+>  		policy =3D p->policy;
+> =20
+> +	enters_dl =3D dl_policy(policy) && !dl_policy(p->policy);
+>  	p->policy =3D policy;
+> =20
+> -	if (dl_policy(policy))
+> +	if (dl_policy(policy)) {
+> +		u64 period =3D attr->sched_period ?: attr->sched_deadline;
+> +		bool same =3D attr->sched_runtime =3D=3D p->dl.dl_runtime &&
+> +			    attr->sched_deadline =3D=3D p->dl.dl_deadline &&
+> +			    period =3D=3D p->dl.dl_period;
+> +
+>  		__setparam_dl(p, attr);
+> -	else if (fair_policy(policy))
+> +		/*
+> +		 * A task that comes back to the class before its 0-lag time
+> +		 * still has its old runtime and deadline. With new parameters,
+> +		 * __setparam_dl() has fitted its period to them. With the same
+> +		 * ones, set dl_new_params, so that the runtime left is checked
+> +		 * as at a wakeup.
+> +		 */
+> +		if (enters_dl && same)
+> +			p->dl.dl_new_params =3D 1;
+
+[Severity: Medium]
+Does ENQUEUE_CLASS in enqueue_dl_entity() still invoke update_dl_entity() on
+a runnable task re-entering SCHED_DEADLINE with new parameters, defeating
+__setparam_dl() clearing dl_new_params?
+
+When a runnable task switches from SCHED_OTHER back to SCHED_DEADLINE with
+new parameters, __sched_setscheduler() sets ENQUEUE_CLASS:
+
+kernel/sched/deadline.c:enqueue_dl_entity() {
+    ...
+	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
+		   !is_dl_boosted(dl_se)) {
+		update_dl_entity(dl_se);
+    ...
+}
+
+Because dl_entity_overflow() truncates runtime and deadline by DL_SCALE
+(10 bits), a task with small runtime (such as 2046 ns / 100 ms switching to
+2047 ns / 100 ms after running 1000 ns) triggers a false overflow and
+replenish_dl_new_period(), wiping out roughly 49 ms of debt per switch and
+letting it run continuously without throttling.  Removing
+(flags & ENQUEUE_CLASS) from that condition lets new_params control when
+update_dl_entity() runs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D48
