@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984918;
-	b=Gpd5UrJGYxRWDJC6AFcWJlfRXWGSeQ22BJ3649IoDoKswcAPUT9iheCbGhfh9aIr11KB
-	 cOI30I9elusJATeM2KTpa895pcbLjz2Q+TB63emlUyEsV44yUHPf5US44AdjkZM4C2XK4
-	 2pAk5kY6BjOPTbWfqxfePGtG6IIL7nZgaydm/AWjWX45BG4X8LVqcowmmzzedxzDb6sbn
-	 aoBv+4afhgLnclv8KWMIGw2kaWv4bPmSyVgXE88B1B0LwKSIG/T069RdYlAmhKAZ/mq1r
-	 e6NkS0S9aY8eRYlvgrO9RdnJ7wvvtmMe5wtXZXdBzxRbCXVeaqy7f1UEY9aolK5UYLg==
+	t=1796984959;
+	b=vw0+duqEx8oGUs+7/vMWMINnsiyhRQnYwcfuCGWax21Qv2agacJHXvK0ivKCdzTRdRCC
+	 PgQVhWvzDTgiKS5w0zBoARdOebcWFLpDDe2C8jpQIgyMfQeDfFFLFaqEPnumZFLDZ77tL
+	 oEZ7ZqUdJ0gn9LzeqYXGYOpoftVFm/MG5EeAStPSYZ6WoPN4q4Qq5vYT91zsgRMzKc3MI
+	 hRWsNnPGry2VySTQW6xRcnKI2wL2ya3TykJr+w8r97USG6vOce+C0tuMCAj4mrS9n+5SU
+	 53899JVvdFH6yaCUn0Zo2oDlBu/PoPOi2PA6kEfkeWxL67ELCvkmgiTcI61CP8VQLxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984918;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xMZFORYAQSIVLRhn86Ac4LsJtHtHVUim9pxSbL8b0EA=;
-	b=1x4lrydnA1siDvv8w7w61Z01PYdYocWQvTUxeKYcwqd1w/OHujwj+3y0yA7VCcH329yK
-	 s6TvZd8kRMsTuTitJA0Wmdtzk4dH3UT34TrZx/CtYQgFqxzUxjB8paKYustmmMuL/I3sU
-	 fq2GXSWicz/s6mYgstekb8dt9oK1zmgIjthPJMzOHSFOeFeyVgxtoHe0I6ZxNBk1uWRxI
-	 l1wBoWkigbVbWMvNGJNcghHHOb6imHJhMRYQzfIiosusS8DqW1bo2yErSmtvv9T5BekDo
-	 aredaIkvtNe3WInSWV5v6GiZRrVpC/iCIerNfKkHa/OD6CTUEbgwqwRqPGU8o5XMSUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984959;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=53/4EDElBLSsWixV2IUOgKH8R6UmwndxTZsB5gors3U=;
+	b=ovefDGHDa/ySIsF3/kdPJnyeMeYiuhLCG87KzwNnD2knHPCESRJo6jnd/uG+7270pqjb
+	 ZEFeLOYTwYPR0u7KPt+3Oh9ZV07LEPWdun9eZNznCrQ5HlwqwsC/QzNSKj69ckgpIKrwk
+	 lNbAxBCWRTW4f+pFM3VnKWkvJDbQT/4oct+IZxn28ZyRrg7Eyns9tZ2NvmSHLtPtH4xfd
+	 CMn4WBwkM+LuIH1urIC6R4fx10HzCncw3vRyT6jrq3CsYgDRuAA7P8+NzLL0z4UFRoBvE
+	 YWCC0wwRbtg03tt3ycKUNnzkvM8ohEdBJQuAbd2H531VRlaqAVRZT0s2vyW6j1t6F/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYMK4Q2c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MOU81X5n;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE14606A31D;
-	Fri, 11 Dec 2026 10:28:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CBD606A325;
+	Fri, 11 Dec 2026 10:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5CBD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYMK4Q2c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DB01F0092B;
-	Fri, 11 Dec 2026 10:28:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984917;
-	bh=xMZFORYAQSIVLRhn86Ac4LsJtHtHVUim9pxSbL8b0EA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JYMK4Q2cUg4t0lgm2uoJxJZiC7XFUZ7OaeRvsR6E9r9DHFF1Lf/HN6lmwYPbGvbzu
-	 retAlQAj0qWnNvKQsicvG7MiGxYtvCK5CJMWBOPUFN/hPL5jXaQIA8lmIeJAY7AKeH
-	 SgswbLNAMiIVIsEZQXEWI2X4xocLPntmCyqVQXvDSYQjFrsC7jk1GkOiiugUi51Ts3
-	 rr2NwYYJlHsCci/OseBJRiQPppxfcBMPiZENM7Tf/Qq5frakYmf9AVzW/7W5skeK3h
-	 t7B5GMshqJtPgh2Zzl8TWdlmI6iTUBqHsCLoAQpOHvvxU5S6UJIibYLJ4UfdGQ6TTe
-	 E9ImetD9dT1uw==
-Message-ID: <8254bbf3-0a2c-4eae-a47c-9032130ccc72@kernel.org>
-Date: Fri, 11 Dec 2026 11:28:21 +0100
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MOU81X5n
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7098f03f9;
+	Fri, 11 Dec 2026 18:29:14 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: CL Wang <cl634@andestech.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] rtc: atcrtc100: initialize the alarm work and ops before requesting the IRQ
+Date: Fri, 11 Dec 2026 18:29:07 +0800
+Message-ID: <20261211102909.714942-2-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
+References: <sashiko-outbox-262945@kernel.org>
+ <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,109 +58,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next V6 RESEND 0/7] net/mlx5e: Add support for HW-GRO
- to PSP
-Content-Language: fr
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Alexei Lazar <alazar@nvidia.com>, bjorn@kernel.org,
- Boris Pismenny <borisp@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, open list <linux-kernel@vger.kernel.org>,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Mark Bloch <mbloch@nvidia.com>, Narcisa Vasile <narcisav.kernel@gmail.com>,
- Petr Machata <petrm@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
- Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Stanislav Fomichev <sdf.kernel@gmail.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- William Tu <witu@nvidia.com>
-References: <20261210195717.2766996-1-tariqt@nvidia.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261210195717.2766996-1-tariqt@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa264a65fa903a1kunm6ca818cfd5947
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxpMVhkYGEIZGRpIT0lNHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MOU81X5n31gCYCxaAru1VQ2OoJa1AFrIRQoXJqGDwlPAUapMxGnaierA6jvpLRyEBKPHImFvDxF3ptSjRI65ThM8ZMWSNVjVOctle3nnhEBn10fDu972CGdvwXGmqxwTpnT8PsXSYCoNX6jTMGN4ZgO5+gRsK9RLgJracN26h+o=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=53/4EDElBLSsWixV2IUOgKH8R6UmwndxTZsB5gors3U=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Tariq,
+atcrtc_probe() requests the alarm interrupt before rtc_dev is allocated,
+before rtc_work is initialized and before rtc_dev->ops is assigned.  The
+interrupt line is live as soon as request_irq() returns, so an alarm
+status left pending (warm reboot, kexec, or a wakeup alarm) enters
+atcrtc_alarm_isr() with rtc_work still zeroed and passes it to
+schedule_work(), which warns in __queue_work() because the work list
+entry is empty and drops the work.  rtc_update_irq() can also schedule
+rtc_timer_do_work(), which reads rtc_dev->ops concurrently with the
+assignment.
 
-On 10/12/2026 20:57, Tariq Toukan wrote:
-> Ingress PSP packets cannot be merged by the HW-GRO HW state machine
-> because they are not decapsulated and the current HW-GRO state machine
-> does not understand PSP.
-> 
-> This series decapsulates PSP packets in steering, which allows the
-> now-decapsulated PSP packets (== TCP) to go through HW-GRO and be
-> aggregated. The SPI and PSP version from the PSP header are handed off
-> to the driver in the CQE metadata fields. They are used to terminate the
-> HW-GRO session on mismatch, and are required to construct the skb
-> extension which is used higher up in the stack.
-FYI, this series seems to have caused issues with the psp.py selftests:
+Allocate the RTC device, initialize the work and assign rtc_dev->ops
+before requesting the IRQ.  rtc_dev is devres-managed, so the later
+failure paths release it unchanged.
 
-# # Exception| Traceback (most recent call last):
-# # Exception|   File "/srv/vmksft/testing/wt-17/tools/testing/selftests/net/lib/py/ksft.py", line 440, in ksft_run
-# # Exception|     func(*args)
-# # Exception|     ~~~~^^^^^^^
-# # Exception|   File "/srv/vmksft/testing/wt-17/tools/testing/selftests/drivers/net/./psp.py", line 945, in data_send_ipv6_exthdr
-# # Exception|     _init_psp_dev(cfg)
-# # Exception|     ^^^^^^^^^^^^^
-# # Exception| NameError: name '_init_psp_dev' is not defined. Did you mean: 'init_psp_dev'?
-# # Exception| 
-# not ok 11 psp.data_send_ipv6_exthdr.dstopts
+Fixes: 7adca706fe16 ("rtc: atcrtc100: Add ATCRTC100 RTC driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/rtc/rtc-atcrtc100.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-drv/results/949129/2-psp-py/
 
-Can you have a look, please?
+Tested on v7.3 (c03c1a14507d, KASAN + lockdep, x86_64 QEMU, driver
+built against that tree, virtual platform device with a memmap-backed
+register page and a synthetic alarm IRQ): with the probing CPU held for
+3 s after request_threaded_irq(), the unmodified driver hit
+WARNING: kernel/workqueue.c:2432 at __queue_work in 3 of 3 runs (the
+call trace contains atcrtc_alarm_isr); with this version the same
+trigger produced no warning in 1 of 1 run and the alarm-clear work ran.
+Builds without new warnings (default and W=1) on v7.3 and
+checkpatch --strict is clean.  Reproducer available on request.
 
-Cheers,
-Matt
+diff --git a/drivers/rtc/rtc-atcrtc100.c b/drivers/rtc/rtc-atcrtc100.c
+index 25183331a158..a91a069c8bb8 100644
+--- a/drivers/rtc/rtc-atcrtc100.c
++++ b/drivers/rtc/rtc-atcrtc100.c
+@@ -301,6 +301,15 @@ static int atcrtc_probe(struct platform_device *pdev)
+ 				     "Failed to get IRQ for alarm\n");
+ 	atcrtc_dev->alarm_irq = ret;
+ 
++	atcrtc_dev->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
++	if (IS_ERR(atcrtc_dev->rtc_dev))
++		return dev_err_probe(&pdev->dev, PTR_ERR(atcrtc_dev->rtc_dev),
++				     "Failed to allocate RTC device\n");
++
++	set_bit(RTC_FEATURE_ALARM, atcrtc_dev->rtc_dev->features);
++	atcrtc_dev->rtc_dev->ops = &rtc_ops;
++	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
++
+ 	ret = devm_request_irq(&pdev->dev,
+ 			       atcrtc_dev->alarm_irq,
+ 			       atcrtc_alarm_isr,
+@@ -312,12 +321,6 @@ static int atcrtc_probe(struct platform_device *pdev)
+ 				     "Failed to request IRQ %d for alarm\n",
+ 				     atcrtc_dev->alarm_irq);
+ 
+-	atcrtc_dev->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
+-	if (IS_ERR(atcrtc_dev->rtc_dev))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(atcrtc_dev->rtc_dev),
+-				     "Failed to allocate RTC device\n");
+-
+-	set_bit(RTC_FEATURE_ALARM, atcrtc_dev->rtc_dev->features);
+ 	ret = device_init_wakeup(&pdev->dev, true);
+ 	if (ret)
+ 		return dev_err_probe(&pdev->dev, ret,
+@@ -330,9 +333,6 @@ static int atcrtc_probe(struct platform_device *pdev)
+ 				     "Failed to set wake IRQ\n");
+ 	}
+ 
+-	atcrtc_dev->rtc_dev->ops = &rtc_ops;
+-
+-	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
+ 	return devm_rtc_register_device(atcrtc_dev->rtc_dev);
+ }
+ 
+-- 
+2.43.0
+
