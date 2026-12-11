@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987631;
-	b=guq76KaBTDwo7W5IMpHIdlOsL65hRGgbC4Uq0LitCoXKZOVX/gX7nDHJBOjJHLUecmwN
-	 NLtB+U54V6Mct9iymb0e2eRjOftCeqP/vpKfV1zT2PFj/ocFNglXfGBW5EcRzNFoeMW+N
-	 gHGK00IMfMBGeYSMdhOx0C3TWmAPI91AqItqeVBTSkxv/m1hNxwPlPfoM6faRnuIYA+3E
-	 2lo+CBZYDmuGmjpX8n6F8Q2DJVa+mPGOmRs2Ke+/d6MkJtJEaEwIEt5wjzY7hKX4hZ9tZ
-	 BAvYcpMmY6aMeP2CLKWWhUMl2RibGRtFla0PKI3zN/ztyFWKBS+W+QoJZtvWvG5eR+Q==
+	t=1796987649;
+	b=28m8l2VGcxQqQ1+VEDzW3kp3QNK80iwvNWSs3ym+MP7UjBM6Pp+RwKPHEhdqTeKT6ZDN
+	 Pnp77HLVOV9hNa9pfgH95keDrWPwUDjrF1m1DbzzgEb2aWTPJAm/xtLtqqmpF88vQqXuq
+	 /0myc+mcy7YqCcWzNAf59ahzKUD9Fuj4zx4IcAlX/YFfU8WLS0SNuSspO1rLrZpnVEneS
+	 DFyWNfBpTzM/dRhfdzKXdV06up3CHG6/OnacD9MsP+5s+HRYR6J+IWMydTgJf79ZhisDN
+	 rykJf3AYJ5uMDKAoodPyEwzNrfgqIPuR9lKqMMpCBNj9Ru3XBxtprI57ldvSyrECevw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987631;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=CdlbAFYQg7PjRYVT06n34r9OFIUNkcgr5c0tlEEwXFw=;
-	b=L3E2OlLZZHHvKpOAvflSYWpekuW2SRqsPZJA0+q2E/8LIdZcq6edy5qGNV5URNTnEt11
-	 DAUbBxi8S3kfaiKM84sspoXbeAIzeVVwVlyFC9g9ghqJxRgvem3REJBZ0fH2LeUuvUofp
-	 5tlp7NhdG6Jl3SL6kACmothmluSIv19VsD/9seR6h5SvQst+4QHSY/wMVDLAutDa8CuhM
-	 dpSdSKancCszgJl890KigWUdJDj8klcS9+wMIoQaJhMrOPjzT096ayWKHkeqBZSet26tz
-	 GQLkew9IttEX/FtUEr0fFhC1am73bhcfvpPPetuaeHOG/kEuRzxovmd4TEvSHS/UfQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987649;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TpTJf94NqVdn5n3uLcaTV/sXYLTzCvQKMri2RHhQuhA=;
+	b=XjnRajud8oeLYV1Q1KxyRU38X289/jd4beIwEutDeOSQk/8twrF7kE904NoqUam95Mbt
+	 NeWOSJcPN1vGBkvE/uYXtstRdfFc/4aymd4YxX+T6+dkDkKRviI71jEA0+IV8mMVrdXaU
+	 XaNbkrFxCE6kGIzNLK9zRPLPOOPODRskKGmuxA7qAVcYZ8nN4HQlN4PJGHefDSnZY1peZ
+	 uoq5R2mqA+dj7vmju/LZRlxA98MV+JN6BUu3mF0Z9qX8SNnJjZJxTrmG0+ZOrf2ZpgLkx
+	 g7ec3HgUaWqaqX8FnnHcF8atlGKIU8HL0OujamavEUK/O7q7MJnPitvxqcyzbwued/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="2/SPt3B3";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DY64nGTS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq3W8auE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F274606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:13:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F274606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4850D606A329;
+	Fri, 11 Dec 2026 11:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=2/SPt3B3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DY64nGTS
-Date: Fri, 11 Dec 2026 12:13:48 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796987629;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CdlbAFYQg7PjRYVT06n34r9OFIUNkcgr5c0tlEEwXFw=;
-	b=2/SPt3B3/qKlrwY5mhajTGKcAzYysYbmG1J79MjRhElyhGKU5JRLQfIKlbtiiifIGqBafJ
-	4w4+uJDkF5NwJKfwx43UBqNqW4Ne4BsJxwdRSLJcVvl9jpwymW0cGYLxO5CslGhVV539NY
-	VGfCfUo2gwNdB0gcVtsFHc8msrukKJLtmy+S156YqXK8o1p65SFa8x1HwSrc0SLbpf8hRP
-	o2EMwR0gz3ZLJtqlLkyEszbBFnv3EBbReAwXEO93hqBOBRkKCsfynBdlgtvJJX6edQt0Dl
-	yr5ivHi7f4Yjx1+I8cTBgI/l7cFlNCZPI4Nzv+FngPcGNCxgf4LvvUAk52y5AA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796987629;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CdlbAFYQg7PjRYVT06n34r9OFIUNkcgr5c0tlEEwXFw=;
-	b=DY64nGTSOieT9ph2gTZtGIXljR4SxS42Q8IWVmmw5GTjRTCMMcm5Uo7Cd/qvWukDySNB31
-	vMcPD07J7++xL7BQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/rt: Fix lost RT group entity on ENQUEUE_RESTORE
-Message-ID: <20261211111348._omdW3mr@linutronix.de>
-References: <20261211093540.14512-1-kmehltretter@gmail.com>
- <20261211095218.1hXv66a-@linutronix.de>
- <axvN9npmlPBKZJr1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq3W8auE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DB41F0092B;
+	Fri, 11 Dec 2026 11:14:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796987648;
+	bh=TpTJf94NqVdn5n3uLcaTV/sXYLTzCvQKMri2RHhQuhA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jq3W8auE1nqJQFSbtA/eIdTGzrHKzPhubjJqvRwhxpEb8y9JIASaOw32By6jcmxXf
+	 Ykaf7FncIvX0gR25lXSnx01LVT08R7uGu1DV6o5mtomeYgeRN6M3gCgx/OVwi26Ix7
+	 D/VjZVV9FGFng6yMnmO2hE4gLYck01vZu9XcbRzD90gaMoiL9vY3RrCQ93kmqwWXx+
+	 tiF9Io54r2Sio980ZMp+ftjcanzSSDsgPfKA0BWoHgUoSRPxlMBrnuCgZSZ+eStAd9
+	 bRnEiYaGuanUDSwXhY8/R1aG9qHtLFMmEW8M9bctL7JYUt6U3eJ01AJyIK0lgg+9ls
+	 fCEhYIz/mPllw==
+Message-ID: <2a230259-ff1e-4fda-9f50-09255431aba5@kernel.org>
+Date: Fri, 11 Dec 2026 13:14:02 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,29 +51,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axvN9npmlPBKZJr1@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
+ driver
+To: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>,
+ Atanas Filipov <atanas.filipov@oss.qualcomm.com>, bod@kernel.org,
+ linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+ abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+ Vikram Sharma <vikram.sharma@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
+ <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
+ <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
+ <271b316f-d99e-4030-b2f7-f5bef880cae0@kernel.org>
+ <72dee93a-ee97-41bd-93aa-a6a423e322bd@oss.qualcomm.com>
+From: Georgi Djakov <djakov@kernel.org>
+Content-Language: en-US
+In-Reply-To: <72dee93a-ee97-41bd-93aa-a6a423e322bd@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-11 11:21:28 [+0100], Karl Mehltretter wrote:
-> On Fri, Dec 11, 2026 at 10:52:18AM +0100, Sebastian Andrzej Siewior wrote:
-> > On 2026-12-11 10:35:40 [+0100], Karl Mehltretter wrote:
-> > > Found during locking analysis, not from a production report.
-> > 
-> > Staring at this I was curious how you triggered/ verified this. But then
-> > I noticed this line.
-> > 
+On 12/11/26 11:31 AM, Gjorgji Rosikopulos (Consultant) wrote:
+> Hi Georgi,
 > 
-> I guess I should have mentioned this in the changelog, not the review
-> notes.
+> On 12/11/2026 11:12 AM, Georgi Djakov wrote:
+>> On 12/10/26 3:33 PM, Atanas Filipov wrote:
+>>> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
+>>>> Hi Atanas,
+>>>>
+>>>> On 12/4/26 9:53 AM, Atanas Filipov wrote:
+>>>>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
+>>>>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
+>>>>> path. The driver sets the camera NoC AXI and AHB clock rates from the
+>>>>> aggregated votes, and the rail level through an OPP table.
+>>>>>
+>>>>> On every runtime resume the driver writes the static QoS settings and
+>>>>> enables the camera NoC error interrupt.
+>>>>>
+>>>>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> [..]
+>>>>> +
+>>>>> +static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, u64 rate)
+>>>>> +{
+>>>>> +    unsigned long freq = min_t(u64, rate, ULONG_MAX);
+>>>>> +    struct dev_pm_opp *opp;
+>>>>> +    int ret;
+>>>>> +
+>>>>> +    if (!rate) {
+>>>>> +        ret = clk_set_min_rate(camnoc->axi_clk, 0);
+>>>>> +        if (ret)
+>>>>> +            return ret;
+>>>>> +
+>>>>> +        ret = clk_set_rate(camnoc->axi_clk, 0);
+>>>>> +        if (ret)
+>>>>> +            return ret;
+>>>>> +
+>>>>> +        return dev_pm_opp_set_opp(camnoc->dev, NULL);
+>>>>> +    }
+>>>>> +
+>>>>> +    opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
+>>>>> +    if (IS_ERR(opp))
+>>>>> +        opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
+>>>>> +    if (IS_ERR(opp))
+>>>>> +        return PTR_ERR(opp);
+>>>>> +
+>>>>> +    ret = dev_pm_opp_set_opp(camnoc->dev, opp);
+>>>>> +    dev_pm_opp_put(opp);
+>>>>> +
+>>>>> +    return ret;
+>>>>> +}
+>>>>
+>>>> Have you tried to run this with a real client and PROVE_LOCKING enabled?
+>>>>
+>>>
+>>> Thanks, good point. With PROVE_LOCKING on RB3 Gen2 (SC7280) and CAMSS
+>>> as the client, lockdep reports this chain:
+>>> icc_bw_lock -> prepare_lock (clock calls in set()),
+>>> prepare_lock -> fs_reclaim (clock registration),
+>>> fs_reclaim -> icc_bw_lock (icc_init()).
+>>
+>> Right, this is what i am expecting. And there is also an OPP call that makes it
+>> wider than just the clock lock. The dev_pm_opp_set_opp() under icc_bw_lock also
+>> takes the OPP table and genpd locks for the rail performance state etc.
+>>
+>> Probably the best would be a commit step in the core, outside the icc_bw_lock,
+>> if all this can't be handled in the OPP layer. But actually can it?
+> 
+> It seems we have more general issue :/
+> The camnoc is real hw block within the camera subsystem and as such it
+> shares gdsc, axi and ahb clocks with other camss cores.
+> So per my understanding it holds the requirements for an interconnect
+> provider.
 
-No, not that. I expected nobody is using this for years because for
-$reasons. Then I see this subject and verifying a few times if this "RT
-group" from the subject is indeed the very thing I try to remove. Is
-there a user after all? But once I noticed this line, I could relax
-again.
+Yes
 
-> Thanks,
-> Karl
+> However with the current icc framework and the things you have mentioned
+> it seems we have an architecture issue.
+> 
+> Maybe the main question to be answered is:
+> 
+> Can we have icc provider with his own clocks and his own opp as of today.
 
-Sebastian
+Functionally yes, but it's not very clean because of the above issue and
+a possible recursion - the provider in theory can have it's own OPP table that
+itself also has opp-peak-kBps which will be picked by the OPP core etc. So
+today it is possible but might be fragile as it trips lockdep and depends on
+what's there in the DT.
+
+> And the next question will be: shall we support such an internal interconnects
+> in the ICC framework.
+
+I think yes, but we need to address also the issue in icc-clk.
+
+Thanks,
+Georgi
+
+> ~Gjorgji
+>>
+>> Thanks,
+>> Georgi
+>>
+>>> In v3 set() will only store the target rates and queue a work on a
+>>> kthread worker with SCHED_FIFO. The worker will set the clock rates
+>>> and the OPP outside of icc_bw_lock.
+>>>
+>>
+> 
+
