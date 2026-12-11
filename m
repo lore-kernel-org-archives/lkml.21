@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002753;
-	b=hrZzN7qEvzTI7vw3837KQKCdVgfh8efCwPAvI3hWxpSCOnP206ckKdQnJimhlWXOR4jz
-	 aiUyVusPbEuXiXykaQbffWvTF3eOLRYN5v4XLFTRJC4c/88/+SVizO1a7/kjDnoxd7KIY
-	 dnbKY0ETFeY6l++BW3ztG5cusnp5Bm+uTPV3yuwfpS1jTkIur3aNLy5HdEMrTIO6CU7lF
-	 Ycbz3s6dM6LO9tMCcGnxW/ZnUoRMdJVHFgfQFml5bQvmtmBfyM2AYClc14S5s1uDqCHtF
-	 RE1M/oNVtITxpLsJLISNpE1IlIoSCQ0yXi2Cl97rC/nMIFWjVJbzgCm0mvH9364AylA==
+	t=1797002758;
+	b=Amcqw+QkvyWpgecHooH2dXiE6POzDo75Eru2wglpsl/oCcN1T+CwMdtsTuWHT4YIk1/Q
+	 HThQ1rEGk0VsPRhwRZ4n2BOR5zsNgEKiUjQT+GZ2azeipy0MH4M3Ohc1QoSDq2Jzt+iZq
+	 aY6wDih33SDZPv/NIAFsxdO7AQuOJ57xwh/VVJ16W7OnenwiF3OJu/Xl/Qp7jzlNZTGbB
+	 jXAlhM6hsovwEqtsjqRZbb/EaR0q/KxgQ+RsuE7Piain9aolTP2JNlW8w2l3i2otSHAOL
+	 EUzujYVUAyYhWTGVr9MmVHK6m86H2PLni1XT1Bz7jN2kG7LS94ozoNWTdBL4v/1bxjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002753;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RgeJVuPKLIFp+uKyp7W3eD6X3I+0P8weQkRVQcy8hyU=;
-	b=dhrY0eYIiE0osPeNC8BCu4qiX0wQRF+4AgiORcCNAu8wlrziO+ZphZY0CVoT3qC3fNe9
-	 ijB0u3g81pheIfPeIamvX5OIiB+BlN6KaRUI4yoVnpjzOyvxzHbVoSPjCGo/YvZ0TGiZp
-	 CTkUfNil5zG8KEMxyOSYNGRd/tof0ykEpEdIm48fyqJJypLfefD+wH3yUqAVJvsAoa4t8
-	 uRP5G0tsIu+1izG6b4UBVtm4EUa4FoHxWTl5AXJA40IqNeLNSHpQwty6CxG5rPvut3ZyQ
-	 7+cbaI9Ao4ngb4y7XiTMK7p3k7fZ7vlMSBV7Tg9lOn1ifIGLSaCv+PLExiLkWwoMJyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002758;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=EaBcmx0zvGbRxXe4zklUKDgIw0uAr1yvMfSD0yy5HLk=;
+	b=NuOS6vKu8J6r6jeREMG1RwU7o8d7LG+ngicjkSyrrPETlIlhNIj6MX86GoZME/DchbNK
+	 BOucvjmmHfs3kRqq/IafiTP5xnWtTtvwF1O+hR4YRmIc/wBG2WOp25eabWq8X+a4hhUPD
+	 Ee3EeLKvqnWbSDSbftFzW7ozUSb+FU8e9FfO1gSGmJkrK2fxU8nzZ06kJsbGIwkkx9ecF
+	 9/gfHo5GlW2ICga2l0gsz0DdNQnPHeyb9WzquUfTjfz5xxDCiMVMalVNJJOWpYLoezpHo
+	 Ov6cIrSl4GD9fQn9OmCyefDibe/FSCnz2HR8dEVJshHQYPB+LxyhD3pjMKJxTkApKkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Gh55t/Mo";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WOUglkto;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="P7J/Ei+F";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7D8606A31A;
-	Fri, 11 Dec 2026 15:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD54606A327;
+	Fri, 11 Dec 2026 15:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD54606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh55t/Mo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797002754; x=1828538754;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RgeJVuPKLIFp+uKyp7W3eD6X3I+0P8weQkRVQcy8hyU=;
-  b=Gh55t/MoFp/r9z+GSlQiKJhhVny8iOJZ/s64OnY2sdYalf00ee93H/Ib
-   Sl73pb2qX7mTCXicIu4ha5h2KQYO23ud9DZeDaI5ula2//wlYpyZI7bpS
-   UPse281aA4FVspEqSq1YIPYrOyQMhcTFdBXX1w7BxgxIiMLTDEf39W5b1
-   aPI43z2G6Kt2Fu0IUrRf4UT4+AvjbmsLTcsQFFURncTmTQKYmbVtHtF+e
-   IjMwo2M0ucTfqlLUKZADQTA++zm71Fe827ybtBRypRQVDigwjioSkkUyg
-   eDxETB/cGkYTZnvlJi024vzaHhri6YEGt57i9ZeD1JHDjXV/W6CXco3Fr
-   A==;
-X-CSE-ConnectionGUID: akV461csRn2tZy+/5FPv4Q==
-X-CSE-MsgGUID: gtGLAiTSQY6+4WcGYTK+vQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5932594"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5932594"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:25:53 -0800
-X-CSE-ConnectionGUID: flQzkWCtR7CQTKc0bAAHzQ==
-X-CSE-MsgGUID: WW106Or1T8iLvXkU5yrdOA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15658609"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:25:49 -0800
-Date: Fri, 11 Dec 2026 17:25:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, Michael.Hennerich@analog.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, songqiang1304521@gmail.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH 0/2] iio: adc: add AD5940/AD5941 driver
-Message-ID: <axwV-vUhQqyyX39u@ashevche-desk.local>
-References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WOUglkto;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=P7J/Ei+F
+Date: Fri, 11 Dec 2026 15:25:56 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797002756;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EaBcmx0zvGbRxXe4zklUKDgIw0uAr1yvMfSD0yy5HLk=;
+	b=WOUglktoaGMDHUUNn8CjpCpyHDa4HjXmqb6kyRW0QsDzy5uAW4RrmoxxRwRiq4vY5c6Kee
+	aaRYyP48cNHyBLHRbXRkVQWGYFeDVAbKfsyfnjm9t0Q8/5nj3YwQXtyYqMeQ2ARtgVx7fG
+	8Vbe2KUFMzLnJ1m8je9HFFLs8paQCZ2unqHovXG07nW7ddvnJVWwMkETBJMRwWbek84suj
+	AfwZTf4WO7hXmHkeVJ0kJbH1bNSNE/juCRnuXnp/dm4OGE1/eaPdemuD8xuIgscyzWWknc
+	Qqs8pPXMiaxcZk/079mzhD8jW/Ndkj7HOb+F1uMYlPjqm3NHDAW1/0sJKbpPag==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797002756;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EaBcmx0zvGbRxXe4zklUKDgIw0uAr1yvMfSD0yy5HLk=;
+	b=P7J/Ei+FgqcVSpnbilQFADck+5MgjHVsSITyNZcT0CLkqCr6nNNX+ydSJImy4GWRVkUMi4
+	fTvJrBhjABrRfmBw==
+From: "tip-bot2 for Vishal Verma" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: x86/tdx] x86/tdx: Move port I/O definitions to a shared header
+Cc: Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Nikolay Borisov <nik.borisov@suse.com>,
+ Rick Edgecombe <rick.p.edgecome@intel.com>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
+References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,35 +82,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Message-ID: <179700275621.3159326.11608440405266413142.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 10:28:10PM +0800, John Erasmus Mari Geronimo wrote:
-> The AD5940 and AD5941 are high precision, impedance and electrochemical
-> analog front ends with an SPI interface.
-> 
-> This adds a binding and a driver for single voltage conversions on the
-> ADC.
-> 
-> The driver is a forward port of the AD5940 driver written by Song Qiang
-> for the 2019 Google Summer of Code, which was only merged into ADI's
-> rpi-4.14.y_GSOC_2019 branch. Song Qiang is kept as author with his
-> Signed-off-by, and my changes are listed in a [Jem: ...] note in each
-> patch.
-> 
-> Tested on an EVAL-AD5940ELCZ and an EVAL-AD5940BIOZ with a Raspberry Pi
-> 4B (6.12 based vendor kernel).
+The following commit has been merged into the x86/tdx branch of tip:
 
-Cool, but why a brand new driver?
+Commit-ID:     a62b1bc3391a06087a33b9299c72ee35dbbf2e0f
+Gitweb:        https://git.kernel.org/tip/a62b1bc3391a06087a33b9299c72ee35dbb=
+f2e0f
+Author:        Vishal Verma <vishal.l.verma@intel.com>
+AuthorDate:    Wed, 02 Dec 2026 12:59:35 -07:00
+Committer:     Dave Hansen <dave.hansen@linux.intel.com>
+CommitterDate: Fri, 11 Dec 2026 07:02:21 -08:00
 
-> Datasheet:
-> https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf
+x86/tdx: Move port I/O definitions to a shared header
 
--- 
-With Best Regards,
-Andy Shevchenko
+In preparation for adding a 'tdx' option for early_printk which uses
+direct TDVMCALLs for I/O, factor out the PORT_READ and PORT_WRITE
+definitions from arch/x86/coco/tdx/tdx.c into
+arch/x86/include/asm/shared/tdx.h, and namespace them with 'TDVMCALL_'.
 
+The decompressor also used 0/1 literals in its tdx_io_{in,out} helpers -
+switch those to use the new definitions.
 
+Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Reviewed-by: Rick Edgecombe <rick.p.edgecome@intel.com>
+Link: https://patch.msgid.link/20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5=
+ae3a85d@intel.com
+---
+ arch/x86/boot/compressed/tdx.c    | 4 ++--
+ arch/x86/coco/tdx/tdx.c           | 8 ++------
+ arch/x86/include/asm/shared/tdx.h | 6 ++++++
+ 3 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/arch/x86/boot/compressed/tdx.c b/arch/x86/boot/compressed/tdx.c
+index 8451d6a..ed278ba 100644
+--- a/arch/x86/boot/compressed/tdx.c
++++ b/arch/x86/boot/compressed/tdx.c
+@@ -22,7 +22,7 @@ static inline unsigned int tdx_io_in(int size, u16 port)
+ 		.r10 =3D TDX_HYPERCALL_STANDARD,
+ 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
+ 		.r12 =3D size,
+-		.r13 =3D 0,
++		.r13 =3D TDVMCALL_PORT_READ,
+ 		.r14 =3D port,
+ 	};
+=20
+@@ -38,7 +38,7 @@ static inline void tdx_io_out(int size, u16 port, u32 value)
+ 		.r10 =3D TDX_HYPERCALL_STANDARD,
+ 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
+ 		.r12 =3D size,
+-		.r13 =3D 1,
++		.r13 =3D TDVMCALL_PORT_WRITE,
+ 		.r14 =3D port,
+ 		.r15 =3D value,
+ 	};
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 2881420..271218c 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -24,10 +24,6 @@
+ #define EPT_READ	0
+ #define EPT_WRITE	1
+=20
+-/* Port I/O direction */
+-#define PORT_READ	0
+-#define PORT_WRITE	1
+-
+ /* See Exit Qualification for I/O Instructions in VMX documentation */
+ #define VE_IS_IO_IN(e)		((e) & BIT(3))
+ #define VE_GET_IO_SIZE(e)	(((e) & GENMASK(2, 0)) + 1)
+@@ -673,7 +669,7 @@ static bool handle_in(struct pt_regs *regs, int size, int=
+ port)
+ 		.r10 =3D TDX_HYPERCALL_STANDARD,
+ 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
+ 		.r12 =3D size,
+-		.r13 =3D PORT_READ,
++		.r13 =3D TDVMCALL_PORT_READ,
+ 		.r14 =3D port,
+ 	};
+ 	bool success;
+@@ -702,7 +698,7 @@ static bool handle_out(struct pt_regs *regs, int size, in=
+t port)
+ 	 * "TDG.VP.VMCALL<Instruction.IO>".
+ 	 */
+ 	return !_tdx_hypercall(hcall_func(EXIT_REASON_IO_INSTRUCTION), size,
+-			       PORT_WRITE, port, regs->ax & mask);
++			       TDVMCALL_PORT_WRITE, port, regs->ax & mask);
+ }
+=20
+ /*
+diff --git a/arch/x86/include/asm/shared/tdx.h b/arch/x86/include/asm/shared/=
+tdx.h
+index 56d7410..3d1656a 100644
+--- a/arch/x86/include/asm/shared/tdx.h
++++ b/arch/x86/include/asm/shared/tdx.h
+@@ -86,6 +86,12 @@
+ #define TDVMCALL_STATUS_SUBFUNC_UNSUPPORTED	0x8000000000000003ULL
+=20
+ /*
++ * TDG.VP.VMCALL<Instruction.IO> direction (passed in R13)
++ */
++#define TDVMCALL_PORT_READ		0
++#define TDVMCALL_PORT_WRITE		1
++
++/*
+  * Bitmasks of exposed registers (with VMM).
+  */
+ #define TDX_RDX		BIT(2)
