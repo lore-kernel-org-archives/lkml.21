@@ -1,77 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003921;
-	b=cvzMLQipB5uaBJww8lOfYOhVA03AfWS9Ir7oZOxnjUWHKpCIEA4SEAbnYv/J/Lt2VSRp
-	 2wEBcMpM0PnMdTtgpYGdoQ6NNRHXLryHQlunTcj7lbakQRCpxaSwQnY9yC4Z9IDSNCLeS
-	 6qnQvmVFMSwwIdUZsW9wWkA/JKCWaXVq1V02xjXUZo1nj5Lf8ppkSsCUPAIABF+m1Hbyh
-	 GAunQtMXMtHTD/cXPGBZeSsgIdrBjrrbOAmr7ajiJgY3kURIe989UICwHlh/AJpZZjdbZ
-	 0gW40+kH8waTWHsGFA6WBOps6AudlEDiUb1inFzrlwotdOP27y3mo9CdAG0kEyoYksA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003921;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PRoGyTH4EUC6BbkPyq68FZZtCG4vdHSrOgGKTFXXuO0=;
-	b=Ep+7cR4mldZ95cubfVgxfjwWMPq7EfOmJBb6tXFX28qCduKqFkBQHUihtVhyiyEStss8
-	 Tn8zRLbcVTGl9USHRvu7AXXNOikt0ZOS2R+7m0wh7Q/OQ49y3byyrhLTlJ4YAZNgVBEg1
-	 EiwbYYyK200jnVU08Havil7xr3be8T2ICql1qrvXmHGXf0f21nhxGQLp2ra34vCDUQPB5
-	 P4pLRINqa1+jQtSqiunx9RyLTpdrIzao//tAFvYKYUrS4a5vPWCo20wuilcUng0yFV1VX
-	 zRbGLSEqqw2PDt4Q7LnHju99pQEOhX1NyeX1dXg53lJnHy5lT+woLP0afjww9wRdbkw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=exBU4SRe;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797003939;
+	b=ib7+W6B20x+RF+9Amk0sGY62kzU15yZW2Cp9yJYoLY/aBsDy8Dp9o7qUmyMTNl5qK7VW
+	 tUxo9EtQpH0yS8IoqvDVEneGTvUyh8W8y04Yr+7ERNYqkzQXX5Yd+52/SAdlA2WhQhcVZ
+	 WX7b2/XenDC0aRBh/N1fWosAFAvrx8VKDZesjHo1Bq/q3uzO6AUiJqDbrlCwuLRgBmX3J
+	 9xHBDOuhfE9bwsKwg2XIYFm6INof+L7UMfVDvFz3BjFeM7TUUAwVjLDUSuFgsyKjFy6J4
+	 hw3f3qY0VlMoRlP8vUS0V1ouT7BW9TBS/n0ERRcdm1d3oMRXhfy+wnD9gyiYD9Z7JYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003939;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nHMT8eGrYuVJvRq0TN3HiqPWnSeiCWgXBZHoKesuAvY=;
+	b=3OJIv4as8k6eV8f/QUGQfzdioRVnbhFC6eiGRalUEYoR+g664slyC4edGkZhBXUc00R7
+	 qzerctFLs7glUonqgu663KPavEVehr9XF+HY9y3zV5SIDpHYES/0r+2Tw6FHKPh5tRHNI
+	 iVzlejq/oelKI/AnFhWKClOOD5gNn3GP9NUE+kaIcEvJHQ/nHQUTOYI6CpcNivqrJ3RCU
+	 tyZF0Gnb7fu7Pc50jwcatpvTbby97LMCtHBTqIj2rLZYdaqQiHEWNmHdLHmtlPdZw9pUc
+	 RCX5KmiJTtjqEQhesD91hQUBclOJ88ApR2kOpPm8jZPLkWOn1O9zHgx2gRyAuKJbPrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n0SlvDLQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.61
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013061.outbound.protection.outlook.com [40.93.196.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFAE606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DFAE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8E1606A31A;
+	Fri, 11 Dec 2026 15:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C8E1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=exBU4SRe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=PRoGyTH4EUC6BbkPyq68FZZtCG4vdHSrOgGKTFXXuO0=;
-  b=exBU4SRe9sj3f4E27lql9n3WLrKxQa3+IbCcDKybV7a+1PsqG/khZx4/
-   S9ZSvPp3PZqA+rIJwWTde/hqNNR1eF6Z97/itKP+ywHRM5Cb6D3NpTHzm
-   7ZLcuXoupm6urUgyScxKDZwO+kdWTWHggCYwRjturjfohBj/3xFedzYZe
-   I=;
-X-CSE-ConnectionGUID: CDoQFs7bTtieB0iVs9QKtQ==
-X-CSE-MsgGUID: dj+7La+6TQmpIhmgeURjMQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,93,1794870000"; 
-   d="scan'208";a="165436203"
-Received: from nr-lil-536.grid5000.fr (HELO gros-1.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 16:45:16 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Stian Halseth <stian@itx.no>,
-	Keisuke Nishimura <keisuke.nishimura@inria.fr>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 1/2] sched/cputime: Account the whole tick to the task it hits
-Date: Fri, 11 Dec 2026 16:44:31 +0100
-Message-Id: <a37a6e6bbffa4b57725296d12c47967d423de5d9.1797003454.git.keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n0SlvDLQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tGuez3aNewFSAsETvZ0YFPGVkXUhOydj2ML8Ez9UxGhgnsAkFJuQqf7BTySkpevbEriRpL4a4+wsVSQG69u/RXqdXc/xJXVKNoyByFWpl4KSTGAuANwrGjWcwK2PTdsT7EqGTF5NF89mDtifDXh1dfMrtho58EZih10iTUzwVUwWFb+ukS+ZWpYfccftz5Onp+QuZJRceHyaUQYv4FVMYYIrihJfIxcsL/fdZydeRdUi7sCL0ZVLV4vyl6LyamSkC4BDjLs/MKh5yMZJFyVc6EkfOaAF+rWW+LJk5B/p02WywqL+eBxo8juouWil6dMQRjTZVHziYh/O3Zh+2qXdvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nHMT8eGrYuVJvRq0TN3HiqPWnSeiCWgXBZHoKesuAvY=;
+ b=b0TUdOEM8Npoc/MjQXukuj2AbrFVQ5t5qLwvmPoVqBEuWmFgeaxorPV9scyxUhzkJHR3rqSljoGk/hCFvQ16DZbwq7xGuz+RFcA/e0xf1BJPJO1FKC2osUD8OKV7UbQbKUiWnYilfKppZs8qEZ3xDuJRWEfevEgEi+CZ3d81+ZeEJ8UcqMJX6jtdozRh887U1TDNSrHRD9hmE0I06UuwW8SDuLEyWDTBj6ZLdFyu8qLECMARZVgCcgsvC9xVgg7/FHpR+8TV2So+lMHT+5Ie1fUUV68/mDriwkh2m90ZdAmxXWqmuQzqOSm/QZ1XrMA9LUoozQvtB/p65pLK0Ic+DQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nHMT8eGrYuVJvRq0TN3HiqPWnSeiCWgXBZHoKesuAvY=;
+ b=n0SlvDLQnbNeWF6ro1lTIMoSvXKD0GOTgWi6kAN8PPVN5n7d79HF2cfag7h5QPfla2w5gR9OQelDQdAXQXViI0TBRCv5d8b95ag8lAVplNZ2mCzotgv2LnVQQTpAp4sZUiyTt64yWagxNvHJou5lZ6lnGt1iGQCAIHFJ2w6f66LCQz7vrrrfDS8qerByvgF+6zdJmSJ/luwo9XPQglv1EL9RpkuVz8SteMAyMfi3ce87rxEIP9AQdsKQYsah3859FuflP/fBrdF5raKtH8hidyWiIyy1Zuec1HsAHs1QM8BGrRJVnhYeBWmqdA500/kAz6Uh0IcdG5IIk/1bq+HM+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by PH7PR12MB5594.namprd12.prod.outlook.com (2603:10b6:510:134::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 15:45:34 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 15:45:34 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: david@kernel.org, hughd@google.com, liam@infradead.org,
+ nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com,
+ baohua@kernel.org, lance.yang@linux.dev, usama.arif@linux.dev,
+ kas@kernel.org, ljs@kernel.org, linux-mm@kvack.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm: shmem: don't expose 'deny' and 'force' via the
+ kernel command line
+Date: Fri, 11 Dec 2026 10:45:31 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <14534DDA-D161-4D51-920A-8C780CA20A80@nvidia.com>
+In-Reply-To:
+ <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
+References:
+ <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL1PR10CA0013.namprd10.prod.outlook.com
+ (2603:10b6:208:362::22) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,210 +103,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|PH7PR12MB5594:EE_
+X-MS-Office365-Filtering-Correlation-Id: b96ce373-e9c9-4da6-3c3c-08df579dcb22
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|7416014|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|22082099003|10067099003|260925021911599003|260925022911599003|261028144727099003|261026121527099003|260925021311599003|18002099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	rxOkx32hP2Rsp7J2RTuGON9eN6ShvPVm/mfYbo5ew/pCSMiA5vCBwcadi819x3p08PIJBdP+J9Z38vfexnc3mpZT/r8yvpAsEGND6dvx9rGv9fblcAkCr7gbjFKxk34MmwysgG3bhLlaZSxPHwIe2SL+QXASVottHUy84zX4pvYuRGsvXGFPRk4sVdOGqKEclgF50BSaPVIWcku/F9oEC0jeYIhuS0hEQ0TelHKXLf79yRazDCvzIyaX4LP+54lQiCMvlEKfSydIFPwfSfLYgSWMGq+qprRnC69RWYVxbBq87nFKOBLE2ANh17/gO8QX6C+p5zPkFtq9e3Z2ecls2/3Y2iWUbJIb8UPQopTl0i3fkoAj44DYtPU/0Tbny8UV0BtAFG/I+b4uTv7Cw3qzF0SeKSpfij/njD+vIoxKxcRoC2Dy1fxUFV3NonXXM23BHeSjflmPTMO1uRoDipQNg+szVyv8UR38DzCjtJGw2tQOxNYOfkBnRrCLbO1hG6F/iBkv5G+ULoDm6hYHxk5fj8lcD1GVzvJA1/4/T+M+jPqYX+tVkmazZitWBaHC2Hd0QVtto65DIHLQ0gNljWYRU31IxC3rcPBQJmo5qPnSazI42Lt4lK8lUGisLWGWZTssNmt3yvVDKh18TvhNDyLarqVTf3K63wgoknxjRoRbSbc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(7416014)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(10067099003)(260925021911599003)(260925022911599003)(261028144727099003)(261026121527099003)(260925021311599003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?7efhiYpCBHfSiUolmS6QOxLXtouotI9JHbL8/QZMw3/lDz0wPQn3AkHQfYP8?=
+ =?us-ascii?Q?QDlBEStXC/XxELGt86Qc4BLkLrct2mX2VKANtEEheWlpf4GUMsJ6W+5T80rd?=
+ =?us-ascii?Q?2P88Yxf4+Vn9ixmphWqNkhvoWkdVc6YuKvjfz2fFVXCxqEiWcLzVqTF20cBL?=
+ =?us-ascii?Q?M1dAfXUHv6ix6XgKvZfmGkMbLDsx0YYz1hr98PsMmv8Yv/gKejSvOz9lVhg/?=
+ =?us-ascii?Q?vkpPqk7o+aNN7PqpRIkM9vaqfMs/4IumdoMCUjZI1Orcr9vox4E6+koBDLl+?=
+ =?us-ascii?Q?Dn4V+D0w7lDBdK5DSwWmejrY57pqc40a1RkVJBRMxiqsQcu9TUD0FnLFOIKB?=
+ =?us-ascii?Q?FE4Qrnq4Cenz6VT2ff+h+qC1WsRMbi3HzCwjf41lNuL2uvJb/pgllSH4Nedg?=
+ =?us-ascii?Q?CZ8779CSFaIKM+HF8wHVCeGCIuCSNiEwMdlGOwTi/89UXIBNOuAL7VRXbrxC?=
+ =?us-ascii?Q?8mVdk7xwjWjW4T3gZk/sHBmWWxJtCB9LxXXhYVTuvLSisc7Q9YP76dyYIH/v?=
+ =?us-ascii?Q?SjvtKWG8VRbA9lBQRIRtpzkBlGmRwjasAQZtL+lPmCrRmgSJEfU6oFlAQUOx?=
+ =?us-ascii?Q?mdqONZNS/Aiav4En5Mb1ibWtMHWJ90V/0X/pMEEe4HLi+m0fBEcrbIxfA8jQ?=
+ =?us-ascii?Q?8bOkbPb46uov/mT7XqFna6WbpbDDwM9LhX9umkIawYJO0l+HndCpS+8I36vS?=
+ =?us-ascii?Q?z0Whyk/EZG955V1aXseIpyIajY23yO0vYRFPbTpv5+pu0zkWM0Rwh/63xvtt?=
+ =?us-ascii?Q?gutNOxmOnSysToPIP5qQthyFX+k5QmcBwITM3WYGmFFWq7AopNUjlsn0MaJ6?=
+ =?us-ascii?Q?md69fodH7SL/0f0ZEvvTxqg0Z548IEsTiQUG16BgvmB3oqi9ADnVIq3irz0S?=
+ =?us-ascii?Q?4mP+7MCByPbFWlZ1saBrpyRiDKjulhUNqCCfql/+pTtZfSb2j2s6oluee1SJ?=
+ =?us-ascii?Q?Av14uL+NfM1f8RpCuRZMl780H0owZZ/fl6hQzmgXGiMS4SUPTBYkWG+c/WvI?=
+ =?us-ascii?Q?oQKTFQ/X9Hw4Pp0vDye6XXiPEd2Ccm4SjTKrB8BG0Ith540dQprBQrjpFJ3W?=
+ =?us-ascii?Q?8TXqabwmtdjzmPFWDvuAsxgz1oygpfby+nbp2jUj1Xu7hISPINv/Nm1W7loE?=
+ =?us-ascii?Q?3M/jWz+IQmkF9JGIu1bpHiWgrrRCt3hq7QKgInMOUP45elmXrR9iIUcJsE7j?=
+ =?us-ascii?Q?pPt47/5+qJ19ZYX5/fcl9POLGFyb25rriVh3/lqp8l7A8FWKWeAcRrjwFwvH?=
+ =?us-ascii?Q?XCHSXhuYSzJhhBNYO3zHKXsoIaey7i/UhkqWHMEkSiEUPxoggB43Il9fsqAh?=
+ =?us-ascii?Q?Jl1gErjEDiCz2L7B1JiFHrxP7bCE2NJwUfSNl5MvC1PefjxZ5P22AzrCjA/n?=
+ =?us-ascii?Q?bZztcK9wsJtLDUUAioUesi1nRczNWM/p3UHrID8p8ML/XNdAPyedbXOWiOzH?=
+ =?us-ascii?Q?76vfi43PUw9xwsWVuzE43DWccwJKctGi+UuaLDqN9qh/aHLpqBWaG4hN9t3T?=
+ =?us-ascii?Q?mv/RFvWmEEqPgSu4GOZNFZBoz+ZlP3r+qcZNOtDn0qLGpcaN8NFGf5KAvLXU?=
+ =?us-ascii?Q?2c1l16+Nb43iT9md2kHB6Hp4qdHIE32A97Dw3Y3SWwHc21U4MFuhlBfVMKu/?=
+ =?us-ascii?Q?RO/Cju6XHzn+v2bOUXXh7S9WgvzKrhls2qymBZUrTFizlRp4PE4rJyREp0pe?=
+ =?us-ascii?Q?8mKZYObRNPJ31lq+fdSVJoDoZhGxZFMYH2bWElAhkJ/pLZVf?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b96ce373-e9c9-4da6-3c3c-08df579dcb22
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:45:34.1686
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0vRKqSofOOQpNGujHHhzThxgDE4BeL4QffA4IJv6iLmt6kqf8tCjXo/J+Q/LQuL0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5594
 
-On CPUs using tick-based CPU time accounting, the tick accounts its
-whole period to the task it hits. Since commit 96a494c9cfd8
-("sched/cputime: Don't account idle time twice after dyntick-idle"),
-the first tick after dyntick-idle leaves out the part of its period
-that the precise idle accounting during dyntick-idle has already
-accounted. This is needed for the CPU time in /proc/stat, but the task
-loses that part as well.
+On 11 Dec 2026, at 4:24, Baolin Wang wrote:
 
-This introduces a bias towards less CPU time of tasks. Tick sampling
-errors in task and idle time can cancel out, but leaving out the
-precise idle time only removes the errors in one direction. Consider
-the following situations.
+> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force=
+'
+> options are testing-only configurations and shouldn't be exposed via th=
+e
+> shmem kernel command line.
+>
+> Additionally, these boot-time settings were already broken: 'deny' was
+> reset to 'never' by shmem_init(), while 'force' normally failed validat=
+ion
+> because huge_shmem_orders_inherit had not yet been initialized.
+>
+> So drop these debug options from the shmem kernel command line and upda=
+te
+> the documentation accordingly. They remain available through the
+> top-level 'shmem_enabled' interface.
+>
+> On parsing failure, fall back to 'never' rather than the configured
+> default, so rejecting 'deny' does not unexpectedly enable huge pages.
+> Update the documentation to reflect this fallback behavior.
+>
+> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@li=
+nux.alibaba.com/
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> ---
+> Changes from v1:
+>  - Fall back to 'never' instead of the default if parsing fails, per Lo=
+renzo.
+>  - Add reviewed tag from Barry. Thanks.
+>
+> Note that this patch was split from a previous patchset [1], and rename=
+s
+> the parameter per Barry's suggestion.
+>
+> [1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.=
+alibaba.com/
+> ---
+>  .../admin-guide/kernel-parameters.txt          |  8 +++++---
+>  Documentation/admin-guide/mm/transhuge.rst     |  8 +++++---
+>  mm/shmem.c                                     | 18 ++++++++++--------=
 
-         T0(tick)       T1               T2(tick)
-  P1     |---------------|===============|      Task cputime = A + B
-             tick idle       task
-               A               B
+>  3 files changed, 20 insertions(+), 14 deletions(-)
+>
+LGTM.
 
-         T0(tick)       T1               T2(tick)
-  P2     |===============|---------------|      Task cputime = 0
-              task           tick idle
-               A               B
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 
-           (no tick)   T1              T2(tick)
-  P3  |------  ~~  ------|===============|      Task cputime = B
-         precise idle       task
-            A                B
-
-With tick sampling alone (P1 and P2), the errors can cancel each other
-out. However, leaving out the precise idle time (P3) eliminates some
-cases of task time overestimation, leading to a bias towards less CPU
-time of tasks.
-
-Most interfaces, such as /proc/<pid>/stat, getrusage() and cgroup
-cpu.stat, scale the CPU time of tasks to sum_exec_runtime. This hides
-the bias, apart from the user:system split. However, others, such as
-ITIMER_PROF, RLIMIT_CPU, taskstats and BSD process accounting, use the
-raw values.
-
-Account the whole tick period to the task again, and leave out the
-precise idle time only from /proc/stat. The CPU time of tasks then
-exceeds the busy time in /proc/stat, which remains too low until the
-next patch.
-
-The error is expected to be noticeable with CPU bursts shorter than the
-tick period. I therefore chose a workload with such bursts and measured
-it in a QEMU/KVM guest with HZ=250, NO_HZ_IDLE, TICK_CPU_ACCOUNTING and
-IRQ_TIME_ACCOUNTING. The workload, stress-ng, ran one CPU worker at 40%
-load with 2 ms slices for 30 seconds on a vCPU in an isolated cgroup v2
-cpuset partition. Task is the sum of the user and system time of the
-stress-ng processes, recorded by BSD process accounting when they exit.
-U+S is the sum of user, nice and system in /proc/stat of the workload
-vCPU. The table shows the mean of five runs.
-
-        cgroup v2 cpu.stat   BSD acct  /proc/stat
-Kernel               usage       Task         U+S  Throughput
-Before              12.11s      8.45s       8.47s  22115 bogo ops
-Patch               12.11s     12.05s       8.32s  21758 bogo ops
-
-stress-ng -c1 -l40 --cpu-load-slice 2 --cpu-method int32 -t30s \
-    --metrics-brief
-
-CPU usage in cgroup v2, /proc/stat and throughput are about the same on
-both kernels. Before the patch, the CPU time of the tasks is
-significantly smaller than the cgroup v2 usage. With the patch, it
-matches the cgroup v2 usage.
-
-This issue was found with the help of verification and testing. I used
-coding agents to help write this patch.
-
-Fixes: 96a494c9cfd8 ("sched/cputime: Don't account idle time twice after dyntick-idle")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
-This patch does not depend on the next one and can be applied on its
-own. I am sending it as part of this RFC series because the next patch,
-which is an RFC, builds on it.
-
-The task is still not accounted the IRQ and steal time that the tick
-subtracts, except for the IRQ and steal time within the overlap, which
-the precise idle accounting has already consumed. This is the same as
-before commit 96a494c9cfd8. Excluding this time as well would require
-tracking it for each tick period, which adds work to every IRQ exit.
-I am not sure it would be worth the overhead.
-
-I also measured memcached with the setup described in the next patch.
-The CPU time of the memcached process increased from 0.29s to 0.53s,
-while the cgroup v2 usage was 3.3s. It is still small, probably because
-memcached rarely runs when the tick fires. Tick sampling itself cannot
-account such tasks accurately.
-
-I am happy to run additional benchmarks if needed.
----
- kernel/sched/cputime.c | 70 +++++++++++++++++++++++++++---------------
- 1 file changed, 46 insertions(+), 24 deletions(-)
-
-diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-index 17f3cbd5d403..79ea5d9e4c41 100644
---- a/kernel/sched/cputime.c
-+++ b/kernel/sched/cputime.c
-@@ -382,21 +382,6 @@ void thread_group_cputime(struct task_struct *tsk, struct task_cputime *times)
- static void irqtime_account_process_tick(struct task_struct *p, int user_tick,
- 					 u64 cputime)
- {
--	u64 other;
--
--	/*
--	 * When returning from idle, many ticks can get accounted at
--	 * once, including some ticks of steal, IRQ, and softirq time.
--	 * Subtract those ticks from the amount of time accounted to
--	 * idle, or potentially user or system time. Due to rounding,
--	 * other time can exceed ticks occasionally.
--	 */
--	other = account_other_time(ULONG_MAX);
--	if (other >= cputime)
--		return;
--
--	cputime -= other;
--
- 	if (this_cpu_ksoftirqd() == p) {
- 		/*
- 		 * ksoftirqd time do not get accounted in cpu_softirq_time.
-@@ -710,6 +695,32 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
- 
- #else /* !CONFIG_VIRT_CPU_ACCOUNTING_NATIVE: */
- 
-+/* The overlap is left out only from the CPU time, not from the task. */
-+static void account_task_tick_overlap(struct task_struct *p, int user_tick, u64 overlap)
-+{
-+	int index = task_nice(p) > 0 ? CPUTIME_NICE : CPUTIME_USER;
-+
-+	if (!overlap)
-+		return;
-+
-+	if (user_tick) {
-+		p->utime += overlap;
-+		account_group_user_time(p, overlap);
-+	} else if (is_idle_task(p)) {
-+		return;
-+	} else if ((p->flags & PF_VCPU) && irq_count() == HARDIRQ_OFFSET) {
-+		p->utime += overlap;
-+		p->gtime += overlap;
-+		account_group_user_time(p, overlap);
-+	} else {
-+		p->stime += overlap;
-+		account_group_system_time(p, overlap);
-+		index = CPUTIME_SYSTEM;
-+	}
-+	cgroup_account_cputime_field(p, index, overlap);
-+	acct_account_cputime(p);
-+}
-+
- /*
-  * Account a single tick of CPU time.
-  * @p: the process that the CPU time gets accounted to
-@@ -717,7 +728,7 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
-  */
- void account_process_tick(struct task_struct *p, int user_tick)
- {
--	u64 cputime, steal;
-+	u64 cputime, other, overlap;
- 
- 	if (vtime_accounting_enabled_this_cpu())
- 		return;
-@@ -725,19 +736,30 @@ void account_process_tick(struct task_struct *p, int user_tick)
- 	if (kcpustat_idle_dyntick())
- 		return;
- 
--	cputime = TICK_NSEC - kcpustat_tick_overlap();
-+	overlap = kcpustat_tick_overlap();
- 
--	if (irqtime_enabled()) {
--		irqtime_account_process_tick(p, user_tick, cputime);
-+	/*
-+	 * When returning from idle, many ticks can get accounted at
-+	 * once, including some ticks of steal, IRQ, and softirq time.
-+	 * Subtract those ticks from the amount of time accounted to
-+	 * idle, or potentially user or system time. Due to rounding,
-+	 * other time can exceed ticks occasionally.
-+	 */
-+	other = account_other_time(ULONG_MAX);
-+	if (other >= TICK_NSEC)
- 		return;
--	}
- 
--	steal = steal_account_process_time(ULONG_MAX);
--
--	if (steal >= cputime)
-+	cputime = TICK_NSEC - other;
-+	overlap = min(overlap, cputime);
-+	account_task_tick_overlap(p, user_tick, overlap);
-+	cputime -= overlap;
-+	if (!cputime)
- 		return;
- 
--	cputime -= steal;
-+	if (irqtime_enabled()) {
-+		irqtime_account_process_tick(p, user_tick, cputime);
-+		return;
-+	}
- 
- 	if (user_tick)
- 		account_user_time(p, cputime);
--- 
-2.34.1
-
+Best Regards,
+Yan, Zi
