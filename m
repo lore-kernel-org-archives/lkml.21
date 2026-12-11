@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980148;
-	b=cyhbIKnf1RNHbWtBiYlHUb5rpy11uxHDFo4Zt2ZiUOj5Tyzre04CQE1dbfVkhPjsYu6Z
-	 dHo+Bm3bfEhGSPjLntMaKWCe56+bV8HLTg2esbaOYG9yBqdkUKDNcvUuzpMS8Bqj0OB9m
-	 qOEv3i98gBW2uU51VO0q35h9z2mWVOiuezmvHLI4tmynFw/nYrD7pd1MrtNIoIC5CspxY
-	 2kCEn/8LddZxjcVvNy6dVczFw+oD2vPdTAGsb45EbjPgcE2PA8Fp0zN+htorsF/UD4MX5
-	 nR9qPtNoSEkBY/NWL0kBTYNgDt/8ta4cTrVkuzAvopAtqo2NZfTFaJBLEypYlNnRWXQ==
+	t=1796980149;
+	b=D07M3SKrhk+jmXIi2HiqktfhkrD6e5EU/8oHHR6J7Fgn2G3V9vS7clXNeaVphCbNTRSn
+	 YlSNhwnI+AEen/bpnPjiS0eC+rfuH6Cy0GqM9SU5acHnvKdLiI4F2CvL+Hs1bAz3a/abu
+	 Dnxe+M2H0RtEweU0mQ0moMk4i7H5LyQCQY9mGoG3lITDQ/ZDNcaeS3WivYoCr9LVa7jQ4
+	 TC3xaEPHJcwdfXjB5C3DGPFPbltHLPJSwVclGm5V6yNXCzfZSjJSpleE4Nwycj3GGRkxq
+	 Q+Qi3dgchXpDkRQQdRnO1wrRYzGhk8WI9YER9czpqqyBhJ5h/OCPd/vyMQS4iPU6NIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980148;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=85R76d1WvrKqrQvMqeVRodLzcDrJcLRM3p/0oPdic9I=;
-	b=dHvyiq/ajG6QKkRunfpovF2o76uEn05440vabHhryOfX5F+JchibeJhoUmAg9H5eC2wu
-	 hTHEM2zohK2hFxBB59xvAc6lZ8weZumUIjFBtmZgoxl3Qtqw4+y0mTg23iT2M8hzKQO3c
-	 7JLc4WRno86Rn87rxZjZOYTUO19Ow8Nmy4A9XaMsWZ0y0BRXAZKWIN+GPIahD12nERwab
-	 XYk4vHmpG9oDYiZsOdipQuTwCwYwJx8tWYVRQftqfCuyE/mWUl8UbZBsFjm4QLUZ8T/Em
-	 8VVfkLcRIyNrBGrJPgJ1nHMKUyZZy+9HLn0YBKWgyZR9uOtZ5xBgnkHEaOD2LjK0vHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980149;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=XAgpUsBdW+LGKPuovlpZA4S3Xp4lF6c5HR/YKCycKYg=;
+	b=kw5qnSiIOAcswP31pnNc92A2eHa6bHnjJ4HIHgqNIjQem1pCOF38krRbYRprjBJhE6sT
+	 ljOrU1b/82Qwx+UGZHLEaPFNVtSv9/VoeICeuYnbgeSseFzIZkP1/4Kzdpopl0ki5a284
+	 BrBqchMDhA6DukdeFarSfHgDSCQ9W/NCp8/6nUy/mBrHgeOjq5p8fVI7iqPzZGPdOC5+O
+	 1SqCpuuk9KyZtVAjkBGj4T40axhdlGOE2Lww6lAyNY8zIjPfR4iUnYmgK/pR/JG0HA/8r
+	 df252Teu+4iB5qon7/mBgT92o9OUewsVk3/08REKUb0GhIOcp8R8K6qvwnO/NYV0VEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dyw3g2YB;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GCHUo0pn;
+	arc=none smtp.remote-ip=95.215.58.5
+Received: from mta1.migadu.com (out-5.mta1.migadu.com [95.215.58.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A199606A325;
-	Fri, 11 Dec 2026 09:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A199606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18DF606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F18DF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dyw3g2YB
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7095dab75;
-	Fri, 11 Dec 2026 17:09:03 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: imx-pxp: free the IRQ before releasing m2m_dev
-Date: Fri, 11 Dec 2026 17:09:02 +0800
-Message-Id: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GCHUo0pn
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=c/JKyVzD0I3teROjKkGA7qNIfpVYt2caXDfKXfE43ao=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796980145; v=1; x=1797584945;
+ b=GCHUo0pnaq5gqHZnQvJL8ISpRv+Vnv9dlnNLoTgZmHAtyhBN7r5f5a6OvdZNvXV25wAiz80T
+ Pd3I/+5uIeBq1Q4kAJHU60g5DgkCun3UNnATzY4OpOkuAdJY68bu4pSeufMvpGXQQB0n2/hKmZj
+ Q8w17zE7riWenOIUaqbR7ltU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 718cccb25b6a116f;
+	Fri, 11 Dec 2026 09:09:05 +0000
+X-Mizu-Trace-ID: 718cccb25b6a116f
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,101 +57,747 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2645cf58c03a1kunmfcab6bf2ceeda
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQxhIVh5MHkMZGRhPGU1MTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
-	hMVUpLS1VKQktLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=dyw3g2YBD0AamEnE/Vp6iAnu32oBTs+isWVfpN0gcq3Tcg0R/S7iJ6mGnjPFqhaZIqS0IQiB3fJRcIpWJABN4h0Osa9x1QmkT1td8Q0eZGX/PW0Khak87qSy20jVK9UXpu3WDS8Y6agICi1ixjGaZ7ndZezFol7dnRjUeaLQ9uY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=85R76d1WvrKqrQvMqeVRodLzcDrJcLRM3p/0oPdic9I=;
-	h=date:mime-version:subject:message-id:from;
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v5 00/18] Another attempt at HVO support on arm64
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
+Date: Fri, 11 Dec 2026 17:08:42 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>,
+ Nikos Nikoleris <nikos.nikoleris@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>,
+ Mark Rutland <mark.rutland@arm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Nanyong Sun <sunnanyong@huawei.com>,
+ Yu Zhao <yuzhao@google.com>,
+ Frank van der Linden <fvdl@google.com>,
+ David Rientjes <rientjes@google.com>,
+ linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev>
+References: <20261210032427.1373164-1-jthoughton@google.com>
+To: James Houghton <jthoughton@google.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-pxp_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
-interrupt handler registered by pxp_probe() is still installed.  Probe
-requests the IRQ with devm_request_irq() before the clock and the m2m
-device are set up, so the action is only removed by devres_release_all()
-after pxp_remove() returns; the remove path never calls devm_free_irq().
-An interrupt delivered in that window enters pxp_irq_handler(), which
-calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter takes
-job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
-The window is short in normal operation, which is why it has not been
-seen without widening it in the test environment.
 
-On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
-unmodified imx-pxp module, unbinding the driver while an interrupt is
-pending gives the KASAN report below: slab-use-after-free in
-_raw_spin_lock_irqsave(), reading the lockdep map inside job_spinlock of
-the m2m_dev that v4l2_m2m_init() allocated in pxp_probe() and
-v4l2_m2m_release() freed in pxp_remove().  An excerpt is included below
-the --- line.
 
-Free the interrupt before the object it uses: call devm_free_irq() in
-pxp_remove() before clk_disable_unprepare() and v4l2_m2m_release(), and
-add the same call to the probe error path at err_clk.  devm_free_irq()
-matches the same device, irq and dev_id that devm_request_irq() installed,
-and free_irq() waits for a running handler to finish, so pxp_irq_handler()
-cannot run or be delivered after it returns.  It also drops the devres
-entry, so the later devres_release_all() does not free the IRQ a second
-time.  The change is one call in each path and takes no lock that the
-driver holds at this point.
+> On Dec 10, 2026, at 11:24, James Houghton <jthoughton@google.com> =
+wrote:
+>=20
+> Hi everyone,
+>=20
+> This is v5 of the series to enable HVO on arm64.
+>=20
+> This version of the series is based on mm-new (fb7215802075), which =
+now
+> includes Muchun's "mm: Simplify HugeTLB vmemmap optimization code" v2.
+>=20
+> I've uploaded the series here as well:
+>  http://github.com/48ca/linux hvo-v5
+>=20
+> As with last time, the last 5 patches are optional, and I've tagged
+> them as RFC, as it's unclear if using the AF trick to do BBM-less =
+block
+> -> table transitions is architecturally sound without BBML3. The =
+patches
+> should be mergeable if it is in fact sound.
+>=20
+> Changes since v4:
+>=20
+> - Rebased onto Muchun's "mm: Simplify HugeTLB vmemmap optimization
+>  code" v2:
+>=20
+>  - Patch 5: hugetlb_vmemmap_optimizable_size() is gone, so
+>    arch_supports_vmemmap_remap() is now checked in
+>    hugetlb_vmemmap_optimizable(), and also in
+>    hugetlb_vmemmap_optimize_folio(), which no longer checks the =
+hstate.
+>=20
+>  - Patch 6: hugetlb_vmemmap_optimize_folios() no longer skips
+>    already-optimized folios, so this patch now skips pre-HVOed bootmem
+>    folios in both passes itself. It also checks for an empty list
+>    before checking the hstate, which is NULL for nodes without bootmem
+>    folios. (Thanks Kefeng!) The checks before taking
+>    vmemmap_remap_rwsem that Sashiko asked for on v4 are now part of
+>    mm-new.
+>=20
+> - Patches 2 and 4: flush the remapped range on error in
+>  vmemmap_remap_range() even when VMEMMAP_DEFER_TLB_FLUSH is set,
+>  instead of flushing in hugetlb_vmemmap_restore_folios() on any error.
+>  This avoids spurious flush_tlb_all() broadcasts when restore fails
+>  with -ENOMEM before modifying any PTEs. (internal Sashiko review)
+>=20
+> - Patch 3: restoring a partially optimized folio no longer splits
+>  vmemmap PMDs that are still block mappings, as they cannot map the
+>  shared tail page. (internal Sashiko review)
+>=20
+> - Patches 4 and 14: documented the return value and calling context of
+>  vmemmap_update_pte() and vmemmap_update_pmd(). (internal Sashiko
+>  review)
+>=20
+> - Patch 11: HVO is not supported with 36-bit VAs, where the 16G
+>  memstart alignment needed for vmemmap optimization would waste half
+>  of the linear region. (internal Sashiko review)
+>=20
+> - Patch 13 (selftest): enable HVO through the sysctl if it is disabled
+>  and writable instead of skipping, don't start workers whose /proc
+>  files are missing, avoid spinning in the hotplug worker when there
+>  are no removable memory blocks, fall back to full dmesg if the marker
+>  is missing, and add the fault injection and HVO default-on options to
+>  the mm selftest config. (internal Sashiko review)
+>=20
+> - Patch 14 [RFC]: the generic vmemmap_update_pmd() is now only defined
+>  with CONFIG_MMU, fixing the build for CONFIG_MMU=3Dn. (Sashiko)
+>=20
+> I have not changed vmemmap_update_pte() to return void, as Muchun
+> suggested; please see my reply from v2[2]. I'd appreciate any thoughts
+> from the arm64 folks on this.
+>=20
+> v4: =
+https://lore.kernel.org/linux-mm/20261201150801.2239894-1-jthoughton@googl=
+e.com/
+> v3: =
+https://lore.kernel.org/linux-mm/20261122184453.2668189-1-jthoughton@googl=
+e.com/
+> v2: =
+https://lore.kernel.org/linux-mm/20261003002123.505555-1-jthoughton@google=
+.com/
+> v1: =
+https://lore.kernel.org/linux-mm/20260708031129.3503195-1-jthoughton@googl=
+e.com/
+>=20
+> Claude Opus 5.5 was used while drafting this version of the series.
+> Like the last versions, it was used to draft the selftests, and in =
+this
+> version, it helped address review feedback.
+>=20
+> Thanks!
+>=20
+> And now for the rest of the background of these patches, updated from
+> v4's cover letter:
+>=20
+> -- Background and Structure --
+>=20
+> This patch series uses a trick with the Access Flag on CPUs that =
+support
+> hardware update of the AF to update vmemmap page table entries without
+> introducing a time window where CPUs accessing the vmemmap might =
+fault.
+>=20
+> By avoiding faults, the HugeTLB vmemmap optimization (HVO) can be
+> implemented correctly on arm64 in a much more straightforward way than
+> previously attempted, most recently here[1] (please see [1] for a
+> breakdown of the other approaches attempted before).
+>=20
+> For large-memory systems that allocate most of their available memory =
+to
+> HugeTLB, HVO saves a huge amount of memory (1.5% of system memory).
+>=20
+> This series has a few parts:
+>  1. Use LDCLR to clear the AF for PTEs (patch 1).
+>  2. Some preliminary HVO changes to support HVO on Arm (patches 2-7).
+>  3. arm64 changes to enable HVO (patches 8-11).
+>  4. Fault injection and a stress test (patches 12-13).
+>  5. Drop the BBML3 requirement for HVO (patches 14-18).
+>=20
+> Part 5 is optional, and whether or not the claims it makes about the =
+Arm
+> memory model are accurate is not 100% clear.
+>=20
+> -- The AF trick --
+>=20
+> The trick is that translations with the AF unset cannot be cached in =
+the
+> TLB (see Rule R_DWZCQ in the Arm ARM), so they can be atomically =
+updated
+> without needing a full break-before-make sequence.
+>=20
+> So the PTE update sequence becomes:
+>  1. Atomically clear the AF on the existing PTE.
+>  2. Invalidate the TLB.
+>  3. cmpxchg the AF=3D0 PTE with the new PTE. If this fails, goto 1.
+>=20
+> If there is a CPU on the system that does not support hardware access
+> flag updates, clearing the AF is problematic, as those CPUs might =
+fault
+> on the vmemmap usage. Therefore, HVO compatibility checks all CPUs for
+> HW AF updates.
+>=20
+> -- Application to HVO --
+>=20
+> HVO relies on the following page table transitions:
+>  - When enabling HVO for a page, PMD block entries in the vmemmap are
+>    shattered into PMD table entries. The first vmemmap page of the
+>    folio is copied to a newly allocated page and remapped to it, and
+>    the remaining PTEs are remapped to a shared page of tail struct
+>    pages (that is, there is an OA change for every PTE).
+>  - When disabling HVO for a page, the PTEs that map the shared tail
+>    page are remapped to newly reallocated pages of struct pages. The
+>    PMD block -> table transition is not undone.
+>=20
+> In part 3 of this series, I use the Access Flag trick to do the PTE
+> updates. We rely on BBML3 for the PMD block -> table transition.
+>=20
+> In part 5, I re-use the Access Flag trick to do the PMD block -> table
+> transition without needing BBML3. For systems that support BBML3, the
+> logic is unchanged.
+>=20
+> Because the in-place updates can fail (if the cmpxchg keeps losing the
+> race with hardware AF updates), HVO now handles failures at any point:
+> a failed optimization is rolled back, and if the rollback or a later
+> restore fails, the folio is left partially optimized (and remains =
+marked
+> as such) rather than being freed with a broken vmemmap.
+>=20
+> -- Late-onlining of CPUs that do not support HW AF --
+>=20
+> HVO support is modeled as an early local CPU feature (called "BBM
+> through AF"). It is checked on every early CPU. If not all early CPUs
+> support the feature, attempts to HVO pages will fail, and the HVO =
+sysctl
+> will be hidden. If it is enabled, late CPUs that do not support it are
+> rejected.
+>=20
+> To avoid penalizing systems that have asymmetric support for
+> BBM-through-AF (i.e., HW AF, as BBML3 cannot be mismatched),
+> BBM-through-AF will check that HVO is in fact enabled.
+>=20
+> Because BBM-through-AF needs to know if HVO will be enabled when CPU
+> features are detected, HVO cannot be dynamically enabled, hence the
+> patches that do this. (There are other ways to solve this, please see
+> v1).
 
-Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with the
-unmodified imx-pxp module and a stub platform device that supplies MMIO, a
-fake virq, a fake OF node and a fake clock; only the test environment was
-modified.  The remove() window was widened with a kretprobe in the test
-environment only; the driver source and the module under test were not
-changed.  Unbinding the driver produces the report below in 3 of 3 boots
-without this patch.  With the patch applied the same unbind gives no KASAN
-report and no warning in 2 of 2 boots, while the window was still widened
-and the fake interrupt was still injected.  A reproducer is available
-privately on request.
+Hi James,
 
-[   10.885267] kprobe_widen: [1] widening window after v4l2_m2m_release() by 2000 ms on CPU 0
-[   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
-[   10.885450]  <IRQ>
-[   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-[   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
-[   10.885959]  </IRQ>
-[   10.886694] Allocated by task 81:
-[   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-[   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
-[   10.886989] Freed by task 93:
-[   10.887040]  kfree+0x31f/0x500
-[   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
-[   10.887163]  which belongs to the cache kmalloc-1k of size 1024
-[   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae400)
+I've been going through the v5 series and would like to propose a =
+different
+alternative for the boot-time decision on arm64. The idea is to decide
+once, from the boot CPU, whether HVO can be used, and to let the =
+existing
+section-based vmemmap optimization optimize bootmem gigantic pages =
+instead
+of optimizing them later with the per-folio path.
 
- drivers/media/platform/nxp/imx-pxp.c | 2 ++
- 1 file changed, 2 insertions(+)
+Current structure:
 
-diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platform/nxp/imx-pxp.c
-index abad39d74..9d03311f1 100644
---- a/drivers/media/platform/nxp/imx-pxp.c
-+++ b/drivers/media/platform/nxp/imx-pxp.c
-@@ -1891,6 +1891,7 @@ static int pxp_probe(struct platform_device *pdev)
- err_v4l2:
- 	v4l2_device_unregister(&dev->v4l2_dev);
- err_clk:
-+	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
- 	clk_disable_unprepare(dev->clk);
- 
- 	return ret;
-@@ -1903,6 +1904,7 @@ static void pxp_remove(struct platform_device *pdev)
- 	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_CLKGATE);
- 	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_SFTRST);
- 
-+	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
- 	clk_disable_unprepare(dev->clk);
- 
- 	v4l2_info(&dev->v4l2_dev, "Removing " MEM2MEM_NAME);
--- 
-2.34.1
+v5 disables the section-based optimization in arm64's
+vmemmap_populate() because arch_supports_vmemmap_remap() is only known
+after the cpufeature framework is initialized, which is after the =
+vmemmap
+has been populated. Bootmem gigantic pages are then optimized in
+gather_bootmem_prealloc() with the per-folio path, which requires the
+dynamic "false early, true later" hook contract and the
+skip-already-optimized logic in hugetlb_vmemmap_optimize_folios().
+
+The BBM-through-AF capability is ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE, =
+so
+a boot-time secondary CPU that lacks the feature clears the capability =
+and
+HVO is disabled; only CPUs onlined after the capabilities are finalized =
+are
+rejected.
+
+Proposed alternative
+
+- In setup_arch(), after parse_early_param() and before
+  mm_core_init_early(), check the boot CPU's raw feature registers:
+  ID_AA64MMFR1_EL1.HAFDBS >=3D AF, BBML3, CONFIG_ARM64_HW_AFDBM, and
+  whether HVO was requested with hugetlb_free_vmemmap=3D.
+
+- Store the result in a stable vmemmap_remap_supported flag;
+  arch_supports_vmemmap_remap() returns it.
+
+- If true, hugetlb_vmemmap_optimize_bootmem_page() records the section
+  compound order and the generic section-based path maps bootmem =
+gigantic
+  pages to the shared tail page while the vmemmap is being populated.
+  There is no late per-folio optimization for bootmem, so the "Optimize
+  bootmem folios that were not pre-HVOed" patch and the skip logic in
+  hugetlb_vmemmap_optimize_folios() go away.
+
+- Model BBM-through-AF as ARM64_CPUCAP_BOOT_CPU_FEATURE: the boot CPU
+  decides, and any secondary CPU that lacks HW AF/BBML3 is rejected. If
+  HVO is off, or the boot CPU lacks the feature, the capability is not
+  enabled and no CPU is penalized.
+
+- arm64's vmemmap_populate() no longer calls
+  section_vmemmap_optimization_disable(); it is identical to the base.
+  Altmap-backed vmemmap is still disabled by the generic
+  __populate_section_memmap().
+
+- Device DAX does not need in-place remapping, so the hook is
+  HVO-specific and does not gate DAX's section-based optimization.
+  arm64's vmemmap_free() already drops the per-PTE references to the
+  shared tail page with __free_pages(), so the teardown works.
+
+Open questions
+
+- Is rejecting a secondary CPU that lacks HW AF/BBML3 acceptable when
+  HVO is enabled at boot?
+
+  This is the main policy question. I think rejecting the CPU is =
+acceptable
+  because HVO is a boot-time opt-in, and the sysctl is read-only; the =
+user
+  can boot with removing hugetlb_free_vmemmap to keep all CPUs. The =
+kernel
+  should log the conflict clearly. The trade-off is explicit: current =
+keeps
+  the CPU and gives up pre-HVO; this proposal keeps pre-HVO and rejects =
+the
+  CPU. The benefit is that the section-based path never allocates the =
+tail
+  vmemmap pages of bootmem gigantic pages (the late path allocates them =
+and
+  frees them at gather time), which lowers the boot-time memory peak and
+  leaves more memory available for gigantic huge page reservations; it =
+also
+  drops the late per-folio path and the dynamic hook.
+
+What is your thoughts?
+
+I've implemented this based on yours (LLM is really powerful :)) for =
+your
+reference.
+
+diff --git a/arch/arm64/include/asm/cpufeature.h =
+b/arch/arm64/include/asm/cpufeature.h
+index 4434bec2cbd5..9579352b6a53 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -908,6 +908,7 @@ static inline bool system_supports_pmuv3(void)
+ }
+
+ bool cpu_supports_bbml3(void);
++void __init vmemmap_remap_support_init(void);
+
+ static inline bool system_supports_bbml3(void)
+ {
+diff --git a/arch/arm64/include/asm/pgtable.h =
+b/arch/arm64/include/asm/pgtable.h
+index b7bf3d5c0855..977ce8789244 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1931,12 +1931,6 @@ static inline void clear_young_dirty_ptes(struct =
+vm_area_struct *vma,
+
+ #endif /* CONFIG_ARM64_CONTPTE */
+
+-#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
+-static inline bool arch_supports_vmemmap_remap(void)
+-{
+-       return system_supports_bbm_through_af();
+-}
+-
+ #define vmemmap_update_pte vmemmap_update_pte
+ static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
+                                     const pte_t pte)
+@@ -1985,6 +1979,9 @@ void vmap_pte_set_huge(pte_t *ptep, unsigned long =
+addr, phys_addr_t phys,
+ #define __HAVE_ARCH_VMAP_PTE_CLEAR_HUGE
+ pte_t vmap_pte_clear_huge(pte_t *ptep, unsigned long addr, unsigned =
+long size);
+
++#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
++bool arch_supports_vmemmap_remap(void);
++
+ #endif /* !__ASSEMBLER__ */
+
+ #endif /* __ASM_PGTABLE_H */
+diff --git a/arch/arm64/kernel/cpufeature.c =
+b/arch/arm64/kernel/cpufeature.c
+index 5259c620c0ac..11d86c9cbe82 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2041,47 +2041,54 @@ static bool has_bbml3(const struct =
+arm64_cpu_capabilities *caps, int scope)
+        return cpu_supports_bbml3();
+ }
+
+-/*
+- * Whether HVO has been requested with hugetlb_free_vmemmap=3D. This =
+duplicates
+- * the parsing in mm/hugetlb_vmemmap.c, and the two must be kept in =
+sync.
+- * Early parameters are parsed before the boot CPU's features are =
+detected,
+- * and the HVO sysctl is read-only on arm64, so this reflects whether =
+HVO is
+- * enabled for the lifetime of the system.
+- */
++static bool cpu_supports_bbm_through_af(void)
++{
++       static const struct arm64_cpu_capabilities caps =3D {
++               ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
++       };
++
++       /* The kernel only enables HW AF updates with =
+CONFIG_ARM64_HW_AFDBM. */
++       if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
++               return false;
++
++       return cpu_supports_bbml3() && has_cpuid_feature(&caps, =
+SCOPE_BOOT_CPU);
++}
++
++static bool vmemmap_remap_supported __ro_after_init;
++
++bool arch_supports_vmemmap_remap(void)
++{
++       return vmemmap_remap_supported;
++}
++
++#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+ static bool hvo_requested __ro_after_init =3D
+        IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
+
+-#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+ static int __init hvo_requested_param(char *buf)
+ {
+        return kstrtobool(buf, &hvo_requested);
+ }
+ early_param("hugetlb_free_vmemmap", hvo_requested_param);
++
++void __init vmemmap_remap_support_init(void)
++{
++       /* Only valid if HVO cannot be enabled later via the sysctl. */
++       =
+BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_R=
+O));
++
++       vmemmap_remap_supported =3D hvo_requested && =
+cpu_supports_bbm_through_af();
++}
++#else
++void __init vmemmap_remap_support_init(void) {}
+ #endif
+
+ static bool has_bbm_through_af(const struct arm64_cpu_capabilities =
+*caps, int scope)
+ {
+-       /* The kernel only enables HW AF updates with =
+CONFIG_ARM64_HW_AFDBM. */
+-       if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
+-               return false;
+-
+        /*
+         * BBM-through-AF is only needed for HVO. If HVO is not in use, =
+don't
+         * penalize systems with mismatched support.
+         */
+-       if (!hvo_requested) {
+-               /* Only valid if HVO cannot be enabled later via the =
+sysctl. */
+-               =
+BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_R=
+O));
+-               return false;
+-       }
+-
+-       /*
+-        * We need BBML3 to support Block -> Table transitions without =
+taking
+-        * faults, and we need HW AF support to support changing the OA =
+without
+-        * taking faults. Both are properties of the local CPU (BBML3 =
+support
+-        * may only be known from its MIDR), so this is checked on every =
+CPU.
+-        */
+-       return cpu_supports_bbml3() && has_cpuid_feature(caps, scope);
++       return arch_supports_vmemmap_remap() && =
+cpu_supports_bbm_through_af();
+ }
+
+ static void cpu_enable_pan(const struct arm64_cpu_capabilities =
+*__unused)
+@@ -3008,7 +3015,7 @@ static const struct arm64_cpu_capabilities =
+arm64_features[] =3D {
+        {
+                .desc =3D "BBM-less TTD updates via Access Flag",
+                .capability =3D ARM64_HAS_BBM_THROUGH_AF,
+-               .type =3D ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
++               .type =3D ARM64_CPUCAP_BOOT_CPU_FEATURE,
+                .matches =3D has_bbm_through_af,
+                ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
+        },
+diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
+index a707deba6ae7..0470443cb12e 100644
+--- a/arch/arm64/kernel/setup.c
++++ b/arch/arm64/kernel/setup.c
+@@ -298,6 +298,8 @@ void __init __no_sanitize_address setup_arch(char =
+**cmdline_p)
+        jump_label_init();
+        parse_early_param();
+
++       vmemmap_remap_support_init();
++
+        dynamic_scs_init();
+
+        /*
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index ac89c8438df7..a61464cf7367 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -30,7 +30,6 @@
+ #include <linux/mm_inline.h>
+ #include <linux/pagewalk.h>
+ #include <linux/stop_machine.h>
+-#include <linux/vmemmap-optimization.h>
+
+ #include <asm/barrier.h>
+ #include <asm/cputype.h>
+@@ -1844,14 +1843,6 @@ int __meminit vmemmap_populate(unsigned long =
+start, unsigned long end, int node,
+        /* [start, end] should be within one section */
+        WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct =
+page));
+
+-       /*
+-        * Whether HVO is supported is only known once the system-wide =
+CPU
+-        * features have been finalized, which is after the vmemmap has =
+been
+-        * populated, so the section-based vmemmap optimization is not
+-        * supported. Boot-time HugeTLB folios are optimized later =
+instead.
+-        */
+-       section_vmemmap_optimization_disable(start, end);
+-
+        if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
+            (end - start < PAGES_PER_SECTION * sizeof(struct page)))
+                return vmemmap_populate_basepages(start, end, node, =
+altmap);
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index 4ecb3c358c98..2174554aa2b6 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -491,9 +491,9 @@ static inline int vmemmap_update_pte(unsigned long =
+addr, pte_t *ptep,
+  *
+  * Vmemmap optimizations, such as the HugeTLB vmemmap optimization =
+(HVO),
+  * remap vmemmap page table entries while they are in use. =
+Architectures that
+- * can only do this under certain runtime conditions may override
+- * this hook. It may return false early during boot and true later. =
+Once
+- * it becomes true, it must not start returning false.
++ * can only do this under certain runtime conditions may override this =
+hook.
++ * The result must be stable once the architecture has decided whether =
+HVO can
++ * be used at boot.
+  */
+ static inline bool arch_supports_vmemmap_remap(void)
+ {
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 27e22a7fdde5..a0f25fbb1a74 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -3442,13 +3442,6 @@ static void __init =
+prep_and_add_bootmem_folios(struct hstate *h,
+        unsigned long flags;
+        struct folio *folio, *tmp_f;
+
+-       /*
+-        * Some architectures do not support section-based vmemmap =
+optimization,
+-        * so their bootmem folios should be optimized here with =
+folio-based
+-        * optimization.
+-        */
+-       hugetlb_vmemmap_optimize_folios(h, folio_list);
+-
+        list_for_each_entry_safe(folio, tmp_f, folio_list, lru) {
+                /* Subdivide locks to achieve better parallel =
+performance */
+                spin_lock_irqsave(&hugetlb_lock, flags);
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 7c43af7d1ec5..caed0611098b 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -587,31 +587,21 @@ void hugetlb_vmemmap_optimize_folio(struct folio =
+*folio)
+ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head =
+*folio_list)
+ {
+        struct folio *folio;
+-       unsigned long nr_to_optimize =3D 0;
+        LIST_HEAD(vmemmap_pages);
+        unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
+
+        if (!READ_ONCE(vmemmap_optimize_enabled))
+                return;
+
+-       /* @h is NULL if there are no bootmem folios on a node. */
+-       if (list_empty(folio_list))
++       if (!hugetlb_vmemmap_optimizable(h))
+                return;
+
+-       if (!hugetlb_vmemmap_optimizable(h))
++       if (list_empty(folio_list))
+                return;
+
+        down_write(&vmemmap_remap_rwsem);
+        list_for_each_entry(folio, folio_list, lru) {
+-               int ret;
+-
+-               /* Bootmem folios may already be optimized. */
+-               if (folio_test_hugetlb_vmemmap_optimized(folio))
+-                       continue;
+-
+-               nr_to_optimize++;
+-
+-               ret =3D vmemmap_pteify_folio(folio, flags);
++               int ret =3D vmemmap_pteify_folio(folio, flags);
+
+                /*
+                 * Splitting the PMD requires allocating a page, thus =
+let's fail
+@@ -623,20 +613,12 @@ void hugetlb_vmemmap_optimize_folios(struct hstate =
+*h, struct list_head *folio_l
+                        break;
+        }
+
+-       if (!nr_to_optimize) {
+-               up_write(&vmemmap_remap_rwsem);
+-               return;
+-       }
+-
+        flush_tlb_all();
+        downgrade_write(&vmemmap_remap_rwsem);
+
+        list_for_each_entry(folio, folio_list, lru) {
+                int ret;
+
+-               if (folio_test_hugetlb_vmemmap_optimized(folio))
+-                       continue;
+-
+                ret =3D __hugetlb_vmemmap_optimize_folio(folio, =
+&vmemmap_pages, flags);
+
+                /*
+@@ -665,6 +647,9 @@ void __init =
+hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned in
+        if (!READ_ONCE(vmemmap_optimize_enabled))
+                return;
+
++       if (!arch_supports_vmemmap_remap())
++               return;
++
+        section_set_compound_order_range(pfn, 1UL << order, order);
+ }
+
+
+Thanks,
+Muchun
+
+>=20
+> -- Litmus test --
+>=20
+> The following Herd litmus test demonstrates the PTE update routine:
+>=20
+>  AArch64 TTDFaultlessUpdate
+>  Variant=3Dvmsa
+>  TTHM=3DHA
+>  {
+>   uint64_t x=3D1;
+>   uint64_t y=3D2;
+>   [PTE(x)]=3D(oa:PA(x), af:1);
+>   0:X0=3DPTE(x); 1:X0=3DPTE(x);
+>   0:X1=3Dx; 1:X1=3Dx;
+>   pteval_t 0:X2=3D(oa:PA(x), af:0);
+>   pteval_t 0:X3=3D(oa:PA(y), af:1);
+>  }
+>   P0                | P1             ;
+>   LDR X4,[X0]       | L0:            ;
+>   MOV X5,X4         | LDR X2,[X1]    ;
+>   CAS X4,X2,[X0]    |                ;
+>   DSB ISHST         |                ;
+>   LSR X9,X1,#12     |                ;
+>   TLBI VAALE1IS,X9  |                ;
+>   DSB ISH           |                ;
+>   ISB               |                ;
+>   CAS X2,X3,[X0]    |                ;
+>  exists
+>    0:X5=3D0:X4 /\ (* First CAS must succeed *)
+>    (fault(P1:L0) \/ ~(1:X2=3D2 \/ 1:X2=3D1))
+>=20
+>  (* This test should not contain "Warning-BBM-expected". *)
+>=20
+> -- Testing --
+>=20
+> I've tested this series with the included selftest, which stresses
+> the optimization, unoptimizing, and failure cases.
+>=20
+> [1] =
+https://lore.kernel.org/linux-arm-kernel/20241107202033.2721681-1-yuzhao@g=
+oogle.com/
+> [2] =
+https://lore.kernel.org/linux-mm/CADrL8HWNaurYHGnpvC9qwr6bVU74YhhucCuhoVYc=
+vqmSX+R6+Q@mail.gmail.com/
+>=20
+> James Houghton (18):
+>  arm64/pgtable: Clear AF with LDCLR on supported systems
+>  hugetlb_vmemmap: Always flush TLB if needed upon PTE remapping
+>  hugetlb_vmemmap: Leave pages partially HVOed upon restore failure
+>  hugetlb_vmemmap: Use vmemmap_update_pte to update in-use PTEs
+>  hugetlb_vmemmap: Allow architectures to dynamically disallow HVO
+>  hugetlb: Optimize bootmem folios that were not pre-HVOed
+>  hugetlb_vmemmap: Allow architectures to make HVO enablement boot-time
+>    only
+>  arm64: Add bbm_through_af capability
+>  arm64: Implement vmemmap_update_pte using the AF trick
+>  arm64/mm: Align vmemmap to maximal folio size
+>  arm64: Support hugetlb vmemmap optimization
+>  hugetlb_vmemmap: Add fault injection for in-place vmemmap PTE updates
+>  selftests/mm: Add HugeTLB vmemmap optimization stress test
+>  hugetlb_vmemmap: Use vmemmap_update_pmd for replacing in-use PMDs
+>  arm64: Implement vmemmap_update_pmd using AF trick
+>  arm64: Drop BBML3 requirement for HVO
+>  hugetlb_vmemmap: Add fault injection for in-place vmemmap PMD splits
+>  selftests/mm: Add HVO pmd-split fault injection tests
+>=20
+> .../admin-guide/kernel-parameters.txt         |   2 +
+> Documentation/admin-guide/sysctl/vm.rst       |   3 +
+> .../fault-injection/fault-injection.rst       |   8 +
+> arch/arm64/Kconfig                            |   2 +
+> arch/arm64/include/asm/cpufeature.h           |   5 +
+> arch/arm64/include/asm/pgalloc.h              |  61 +++
+> arch/arm64/include/asm/pgtable.h              |  74 +++-
+> arch/arm64/kernel/cpufeature.c                |  48 ++
+> arch/arm64/mm/init.c                          |  18 +-
+> arch/arm64/mm/mmu.c                           |   9 +
+> arch/arm64/tools/cpucaps                      |   1 +
+> fs/Kconfig                                    |   3 +-
+> include/linux/pgalloc.h                       |  27 ++
+> include/linux/pgtable.h                       |  43 ++
+> lib/Kconfig.debug                             |   9 +
+> mm/Kconfig                                    |   7 +
+> mm/hugetlb.c                                  |   7 +
+> mm/hugetlb_vmemmap.c                          | 191 ++++++--
+> mm/hugetlb_vmemmap.h                          |   3 +
+> tools/testing/selftests/mm/Makefile           |   2 +
+> tools/testing/selftests/mm/config             |   4 +
+> .../selftests/mm/hugetlb_vmemmap_stress.sh    | 412 ++++++++++++++++++
+> .../selftests/mm/ksft_hugetlb_vmemmap.sh      |   4 +
+> tools/testing/selftests/mm/run_vmtests.sh     |   4 +
+> 24 files changed, 906 insertions(+), 41 deletions(-)
+> create mode 100755 =
+tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+> create mode 100755 tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh
+>=20
+>=20
+> base-commit: fb7215802075673f30f2aefe28ccf4e0dfcf94d4
+> --=20
+> 2.56.1.987.g2ec0ab4260-goog
+>=20
+
