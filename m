@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007202;
-	b=uOk8+BdwMt+S2cgWEdFUwu+fKBZj5+xH21zneAFKNq2MfqDK6Sj2/szYbVErsxHcJwsB
-	 vHr4UMmuqmnA7TQKnn7BJ3d4CzK/Jhj8Jl3bFu3Gg+f7e7/ezLbiZ9FqKDJY7A65NBwt+
-	 LkGbmZT3pqhPf1YZU6UrY9/jRAeQECgBP3K1LvdtjLcblF20bNgEgjLCMHCISUJvhKRf/
-	 Itu+4YaVK+urf2+/6JVv/nq5u6E8gkTqOn1OynbWZZwYU4uXfde7p6vkkJbWva9iNrvgY
-	 sNklS5CP5YtP5ju2JGLCA59tRmpZST3VUD5OnuS7WBMzHfJ8gZ1FBHJboNnM3438s4w==
+	t=1797007203;
+	b=OTuTz4iuQooYwk4hMIijbODihFUJm7BbpyHwhxLSaI9XCKiRzrYMl+90dPGdV4xG79My
+	 Q3nsSEK3SrCPkJk3s8hEmlcbGVIGwqyTMLnCL0gY90VtEINjX+SdcDH/U5kwqvoGbIkeA
+	 qhWsNX0OzjRJPS6kfVnzyAqlHePEU5OrSe5gCibRP2BM+6xEOHe9+09c1WjGEeC2e0J8R
+	 W4MxMp9k+hHVJ+ESUikSHhleuFRP9u2trcJjBrGHOuhWWAW5ArflNnAsek8EZHjL56fpr
+	 0jA/oP+3XNk5RHRhHbmT4aQEPwcKbQ2NIdi/1gktHH3eulEkkZ6eMeeBxLb2qssh4Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007203;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=P/PqCs2tLZQyBtAHwogV80EeII0hO+fBk+YELMgxvVw=;
-	b=0eXtbACgV3X/c1OYOYRU31xRKGN/b3w5J5AZsIigJQKHiXKZXVphv3XQ6r58FDSmhCqf
-	 r1qSG5ADLdZ1N3bLbGOq/QV7QvBbvF1EkD5CpOHC75Ycd6Fubhm16b7wjFx2I/u7y4sh4
-	 izEn42HY+vc2IzP9JfWcuvKbvoTNEr64/et8z+htWnF5CrTFIrh8xvgY104/nCRs2YQtM
-	 fk9Az7wJi/3bdC+CG6YtSsNnzBkTeENSGiMYa/iSrCarShcgl9oalSyOf7rys6N8lh/C9
-	 yQfXTj3VXfMlUHOUmyB4+OD5GVHeG9kZWYBPSCBb2PeVQ/4g1DcudVSOg4U6NeFsn8A==
+	bh=/P0NOtsnE0H5Q1N0pGbwSq4tngYdAVUKiMHCrnTFkQ0=;
+	b=QFyPTbon4DkWo1lzFaelzndVmrdJxFpammOCVe2wDH5TH2v127V7VOtk9FjaNCbHkY1H
+	 bAs3XBVhtBVn/Kee4NScLd2lMLWEoGLMOwH6IcBlGmykhTuw20NwqFbSV47zOuTaBMiJY
+	 JNpa8JFTuCU7d1uemp2dom+Ozw9m17kWZWAmq5t4jvQEprjfOlQxLe4+VJorH30XJgLjZ
+	 llNfbNYUL4UXnq6VhzFDzDDghkAD/Xc5ydm6fVNvhhN4+iM7XmihdFyEjkkjCQ+NtcUn+
+	 edQ86YOdAHs2iIkpYX2QN/0gUbCFUexHPQ+7CoCP2/wxJkH+UymBYI++7cN5lE5pS9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsfmFXvk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+kDbC0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99851606A33A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D181606A33B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsfmFXvk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AA6F1F01564;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+kDbC0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF851F01568;
 	Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007202;
-	bh=P/PqCs2tLZQyBtAHwogV80EeII0hO+fBk+YELMgxvVw=;
+	s=k20260515; t=1797007203;
+	bh=/P0NOtsnE0H5Q1N0pGbwSq4tngYdAVUKiMHCrnTFkQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PsfmFXvkSt6vYNLzMfx3VXh/Y3ARWFZJE397yjbipC/Wca5YAo+iYXYf2/69SityI
-	 il2QHjRKehGD5vZJLQhv/DLDWrp+acyye8UH8bMC15YchXajqCE7/TH16VqPZJkcC0
-	 nQX+ap0Pz6aXv7TDgB8DS3tZn5tbclgPZ2e04TaVxCR7Byz8ax7OK+p51Ox0QUbw4Z
-	 8tXvO3GfHIkPPY7i9i9wfgAdw3rZB/U+LhcyifojOvb3wHuYLyAUr/Mmlg1NcuRtcy
-	 xqZCJxokVUNlt3Gn8JCLgIv6kq5F0s3aA+dxHv9d4Y7ZqyHIMp7m7bq4ySDA4iitc1
-	 g3/17jVA9Y7PA==
+	b=VE+kDbC0QXfkg2+XE1vBEldfUJC4rXE6GaBRwvMWoJ1I86ECCrKhRYWh/TMUNZmQE
+	 zKu3oBrIAmHz1Piv9TGC7XVsOqMD1tdbLKV+Tq0fDApRJuYFXBLJMkLHIk3hWk4nsl
+	 bEtXGc8rHE0HR1236dIdDeJrSJMdY5Sy9BbpOgZ4aEkyE81PJ/LaT4jmpwzvzH/kjr
+	 +TLC/1V8KEibwH5SSyFp4PFMQPuDCX6JIMdmJATc41/EoGZf0MUWHcmtU9egRogYIQ
+	 ErPXsdBr6G361EMQjDQOl1xzQBCZ6l18eM4Z4rt+QYi7hm/LuJnNG3HLtg2lNKFnYb
+	 aHVkp1nluPBGQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -52,9 +52,9 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
-Date: Fri, 11 Dec 2026 16:39:46 +0000
-Message-ID: <20261211163954.2782889-3-yosry@kernel.org>
+Subject: [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
+Date: Fri, 11 Dec 2026 16:39:47 +0000
+Message-ID: <20261211163954.2782889-4-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
 References: <20261211163954.2782889-1-yosry@kernel.org>
@@ -69,43 +69,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-zswap_invalidate() can be called for ranges of contiguous swap slots
-(e.g. during munmap, exit, or swapoff), but currently frees each erased
-zswap_entry individually via zswap_entry_free().
+Update zswap_lru_del() to take an array of handles and remove contiguous
+entries sharing the same (nid, memcg) from zswap_list_lru under a single
+list_lru lock acquisition.
 
-Factor out __zswap_invalidate() to erase a range of swap slots from the
-xarray and free contiguous entries belonging to the same zswap_pool in
-batches via __zswap_entry_free().
+Keep @memcg separate from the in/out @locked_memcg passed to
+list_lru_lock() so that if @memcg was already reparented, subsequent
+entries still referencing @memcg stay in the same locked batch. This is
+race-free because reparenting moves all of @memcg's entries atomically
+under the list_lru locks, and holding l->lock prevents @l itself from
+being reparented.
 
-When freeing a single entry, call __zswap_invalidate() directly with a
-single handle slot. Otherwise, process chunks of SWAP_CLUSTER_MAX
-(matching the typical batched swap slot freeing size while bounding
-stack usage) via a new helper, zswap_invalidate_many(). Mark
-zswap_invalidate_many() noinline so the batch array is kept off the
-single-entry stack frame, avoiding unnecessary stack usage and
-single-entry regressions from zero-initializing the array (e.g. under
-CONFIG_INIT_STACK_ALL_ZERO).
+Measured incrementally on top of batched zswap entry freeing on a
+48-vCPU Sapphire Rapids VM (2 MiB THP, zstd):
 
-Measured on a 48-vCPU Sapphire Rapids VM (2 MiB THP, zstd):
-
-- 16-class munmap microbenchmark [1] (48 procs x 256 MiB), plus a
-  modified variant placing each process in a separate memcg:
-  - shared memcg:
-    - wall time: -12.4% (1427.1 -> 1249.9 ms)
-    - sys time: -13.3% (66.01 -> 57.21 s)
-  - per-process memcgs:
-    - wall time: -35.7% (354.8 -> 228.1 ms)
-    - sys time: -36.6% (15.74 -> 9.98 s)
+- 16-class munmap microbenchmark [1] (256 MiB/proc), plus a modified
+  variant placing each process in a separate memcg:
+  - shared memcg (48 procs):
+    - wall time: -75.2% (1216.5 -> 301.9 ms)
+    - sys time: -75.8% (55.21 -> 13.36 s)
+  - per-process memcgs (16 procs):
+    - wall time: -17.6% (99.2 -> 81.7 ms)
+    - sys time: -14.8% (1.30 -> 1.10 s)
+  - per-process memcgs (48 procs):
+    - wall time: 0.0% (226.2 -> 226.2 ms)
+    - sys time: +1.3% (9.91 -> 10.04 s)
 
 - vm-scalability usemem with the Silesia corpus [2] (shared memcg):
-  - free time: -11.6% (7.51 -> 6.64 s)
-  - sys time: -3.8% (652.3 -> 627.7 s)
-  - wall time: -2.2% (34.76 -> 33.99 s)
+  - free time: -80.3% (6.78 -> 1.34 s)
+  - sys time: -25.2% (632.8 -> 473.4 s)
+  - wall time: -15.9% (34.15 -> 28.72 s)
 
-- 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg):
-  - free time: -7.8% (23.63 -> 21.80 s)
-  - sys time: -3.7% (1742.5 -> 1678.3 s)
-  - wall time: -2.9% (71.99 -> 69.87 s)
+- 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg;
+  bottlenecked by zsmalloc class->lock):
+  - free time: +3.1% (22.08 -> 22.76 s)
+  - sys time: +1.0% (1694.4 -> 1710.8 s)
+  - wall time: +0.2% (70.62 -> 70.77 s)
 
 Write throughput in both usemem variants is unchanged (usemem only
 measures throughput during the write phase, before munmap).
@@ -116,90 +115,68 @@ measures throughput during the write phase, before munmap).
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- mm/zswap.c | 56 +++++++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 49 insertions(+), 7 deletions(-)
+ mm/zswap.c | 38 ++++++++++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
 diff --git a/mm/zswap.c b/mm/zswap.c
-index 18d159be92c5e..e7394232ac774 100644
+index e7394232ac774..246296c5baec6 100644
 --- a/mm/zswap.c
 +++ b/mm/zswap.c
-@@ -1821,27 +1821,69 @@ int zswap_load(struct folio *folio)
- 	return 0;
+@@ -719,15 +719,38 @@ static void zswap_lru_add(struct zswap_entry *entry)
+ 	rcu_read_unlock();
  }
  
--void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
-+static __always_inline void __zswap_invalidate(int type, pgoff_t offset,
-+					       unsigned long nr_entries,
-+					       struct zs_handle **handles)
+-static void zswap_lru_del(struct zswap_entry *entry)
++static void zswap_lru_del(struct zs_handle **handles, unsigned int nr)
  {
-+	struct zswap_pool *current_pool = NULL, *pool;
- 	struct zswap_entry *entry;
- 	struct xarray *tree;
-+	unsigned int nr = 0;
- 	unsigned long i;
+-	int nid = entry_to_nid(entry);
+-	struct mem_cgroup *memcg;
++	struct mem_cgroup *memcg, *locked_memcg;
++	struct zswap_entry *entry;
++	struct list_lru_one *l;
++	unsigned int i = 0;
++	int nid;
  
--	if (zswap_never_enabled())
--		return;
--
- 	for (i = 0; i < nr_entries; i++) {
- 		tree = zswap_tree(type, offset + i);
--
- 		if (xa_empty(tree))
- 			continue;
- 
- 		entry = xa_erase(tree, offset + i);
--		if (entry)
--			zswap_entry_free(entry);
-+		if (!entry)
-+			continue;
+ 	rcu_read_lock();
+-	memcg = obj_cgroup_memcg(entry->objcg);
+-	/* will always succeed */
+-	list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
++	while (i < nr) {
++		entry = zswap_entry_from_handle(handles[i]);
++		memcg = obj_cgroup_memcg(entry->objcg);
++		locked_memcg = memcg;
++		nid = entry_to_nid(entry);
 +
-+		pool = zswap_entry_pool(entry);
-+		if (nr && pool != current_pool) {
-+			__zswap_entry_free(current_pool, handles, nr);
-+			nr = 0;
-+		}
-+
-+		current_pool = pool;
-+		handles[nr++] = &entry->handle;
++		/*
++		 * Keep @memcg separate from @locked_memcg so entries still
++		 * referencing a reparented @memcg stay in this batch. This is
++		 * race-free as reparenting moves all of @memcg's entries under
++		 * the list_lru locks, and l->lock prevents @l from being
++		 * reparented.
++		 */
++		l = list_lru_lock(&zswap_list_lru, nid, &locked_memcg);
++		do {
++			__list_lru_del(&zswap_list_lru, l, &entry->lru, nid);
++			if (++i == nr)
++				break;
++			entry = zswap_entry_from_handle(handles[i]);
++		} while (entry_to_nid(entry) == nid &&
++			 obj_cgroup_memcg(entry->objcg) == memcg);
++		list_lru_unlock(l);
 +	}
-+
-+	if (nr)
-+		__zswap_entry_free(current_pool, handles, nr);
-+}
-+
-+/* Keep noinline to keep handles[] off the single-entry stack frame. */
-+static noinline void zswap_invalidate_many(int type, pgoff_t offset,
-+					   unsigned long nr_entries)
-+{
-+	struct zs_handle *handles[SWAP_CLUSTER_MAX];
-+	unsigned long chunk;
-+
-+	while (nr_entries) {
-+		chunk = min_t(unsigned long, nr_entries, ARRAY_SIZE(handles));
-+
-+		__zswap_invalidate(type, offset, chunk, handles);
-+		offset += chunk;
-+		nr_entries -= chunk;
- 	}
+ 	rcu_read_unlock();
  }
  
-+void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
-+{
-+	struct zs_handle *handle;
-+
-+	if (zswap_never_enabled())
-+		return;
-+
-+	/* Avoid the stack batch buffer in the single-entry path. */
-+	if (nr_entries > 1)
-+		zswap_invalidate_many(type, offset, nr_entries);
-+	else if (nr_entries == 1)
-+		__zswap_invalidate(type, offset, 1, &handle);
-+}
-+
- int zswap_swapon(int type, unsigned long nr_pages)
- {
- 	struct xarray *trees, *tree;
+@@ -802,8 +825,7 @@ static void __zswap_entry_free(struct zswap_pool *pool,
+ 	unsigned long nr_incomp = 0;
+ 	unsigned int i;
+ 
+-	for (i = 0; i < nr; i++)
+-		zswap_lru_del(zswap_entry_from_handle(handles[i]));
++	zswap_lru_del(handles, nr);
+ 
+ 	/*
+ 	 * Entries are unlinked from LRU, but leaked: zsmalloc may still
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
