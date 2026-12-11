@@ -1,109 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979210;
-	b=xWS2L9sK+hVH16SDtOJNlVVpFgk52vH6kyglj9sN+SJKySIwglDmizsxxRb9WMWEKUiz
-	 uvnCnS6qKfkfPdFGHp+rnhjwCHnKeA15jTimwUV3msY0fh4+SHcJv/tQ5MGbX61szfuBy
-	 YNANT5yh3R5h4vOoFV1k8uBpfK6jwOnt4E8LCD8eX2Jo7IdYcnHfL44X7q2lTu2lPK2Nk
-	 CN45ZDKQ1C97WtC+BXWuE9EIrZBJC6k+/6KfpQh2oPbjRJ9EpPI6ifSAKarKj7rviP9II
-	 WcnhdcOnglbuCA1galfIvochz6XZ8JpUVGsqSdCC//BlFC4xBGr21BSmDv7TSz6LHFA==
+	t=1796979227;
+	b=lZgcY0sNe/Vg7b18y7CA0iuo2//seGU9Q/URj29Ud8EsAs96ofprTanLmNGiduR31jJW
+	 F62XxNGVbLtHIXXlFsQWj1nO2+ZZ9YFq7fA0Sq+W2zYrDkjWGFx+cjvrfB6c0Y4huW7ro
+	 QkCdl0EljD9wz3InnojjhOIIaVAnRWXRU8237tmstqzhj0VErjgK8SLVHHn/W1Q2/bmxb
+	 lQCr4kSCUpMsLT6T56TUCicuDGHUUpAjdWyjFjp3cN4ar+HVGptT7IP74Ho7yCXxbdv6v
+	 vg18GdEYgTNdBwYR3KoPNafwJvuuqVYCXRYIFIz4q91xQR1PfSy2d6RbUJBGwQdZk6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979210;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979227;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=;
-	b=ku0Bd1ZNI+MI4+w/LE/y9SlIhgWkfVqJZBA/VwrZkzGBpJUYuLOKcVGPKL8IBHu2Q5Lv
-	 eUPDj0wlF84g8mjWN2+/CyAqsp2pd7xEl7pcA/0fVgpBjSQm5WS3PoFOGjaVPnQy4Vueg
-	 Rvli/CuakoFr7ujPxxEumwIK+qd4MyDqP+/6BZG0qPX0fJD9W4KZ74QjN2KewPJkv7Wpu
-	 AAi+0CrXyKfPPVBVvddseiQ1ZLxQlraZwrULkdBrpGbX/60KqbqxXJgnVYrlIqUSyt5b5
-	 8FVla6I/DV+aeD/BWGV6cFWGoBUfAyIxaPUkTii5SvjMn/v0kb6WcswMop7qZxhdQlw==
+	bh=Z86YObA5Nodnui+7pjUakbLiKsGPbdLig7ttXp34A2Q=;
+	b=L3v1+IyCVBUcDiG7bdtXQ0wxVxP57UrqYUVtg+lceOZ38IutRzcJjxumSBzGEFjpCsn8
+	 oSt+Ehm7PmgNMb0Mqp/uso3ZJEwqvWoF/PBUxSB+Ypr6KDANlkMGTnzBW2RUoIbQaQhE3
+	 miaD0vNs3U/O3qBIxu4h+uI4Mfh8Qyg8ZMxNOxzRE/mvH5ovKFDOiObAkAMxHSVdcjNzX
+	 L+eTkN5fdN2ms5zeZxFH4mhoj88sY2fXCl0vATbHN8cov0aGUmnnTdlZB/69gggUOWLZC
+	 YQfnJNgj8i75/S2GrDHliXWscPe3SpGfECWWOwN2Z9aDXQS5pNJwDDOyrt/ok1k3ZOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nCTI3UeB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fDbFAReu;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DBcz1h+Y;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41C2606A685
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41C2606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6D3606A688
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F6D3606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nCTI3UeB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fDbFAReu
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8prCv904784
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=; b=nCTI3UeBuQU1Sphu
-	Fsyhb41353mgeB+56+3lF87nZ6jVgJUKKo5Z/cb59kZpSflE8sFxzoPutv4/ipDr
-	fOccK+do+DoFxZO5RU7k6ep2ItZXmZ5PT6eue2/1rgl1O04fxqQp0MVgVGsy3hDX
-	yHOgjLy56pZ6dHMiyHbQKPaeKr8r4kMaimeNRhfg6xT2kJDdeyKE8SsAOIJ6hRJ4
-	Fn3EQ5rxL1apJd264hrQnUJP4M2ZGjBnuYscmY9llSh10iydAimloDYDt/rpPHLJ
-	/x96Z2BqzdLMY+DGwM5AVvnkajBvaxs5HcjEndX3mP+X9fODMvP3kYTVw9D0OskK
-	X5aBIQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9nss-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:24 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5476f5bd009so2618791cf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:53:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796979204; x=1797584004; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=;
-        b=fDbFAReubrRSynUqjoA+m+lkcm2Ewdz6jk1iyKs8qM28xzmXh1Js41S/W3s+heXS4L
-         NFyBhdni78aUdsy2WikMyaBc5TGYKHdecb0wsIH+XrFb9O/TdbETTd4KIB3uIxIqVlsZ
-         rDwswAcCiGWFZ6ZOpaT1o7HfV6EUD3Vg2Wpg63mpjbY/v0NPvEXzs7TQRI+Uqi/yX1Xl
-         UIWBP07cZDitgKRct7TFlOeWmnw3rgoO7auGhY0S4noI6HVRDYTrarWJnJAU+nUcL2vp
-         dNJ1fgy0O0C0Rm709mUbMBblqEQAPhsYgPDSRWStUL72II+QdKH5PXInxhig5GnLZsaS
-         +ITQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979204; x=1797584004;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=;
-        b=Le7wAVar9T62InoLVey1dHcHIjQKU8SAz4MyQhbbjiXI7aI5njHz9ho/vQd/Whb5Bu
-         kqjTEeIo3bnSdvq1BJ8jWeorMl6VGqADldiWKNZ6MaOJp/ITvM2UaV+TYmc9+J20MUhY
-         Nvwlg8SJTjf1yymrGkM2Jb11VY65uPGTYeWPNQS3daViIi+/4J417yE8a48DcB5m2CIB
-         9D1HXJ/ch5cy5VkICKgVog0fNcs6Wo2QS9G/9CtiQPFAnedMLipTBANXUBgYI7aJ6O9c
-         G37+eyfR7oEZN0djkDYDTEpLzELaOUQ583+9VVRybp4R4SOt1U5lUug01i2LuYhPbpMS
-         wT2w==
-X-Gm-Message-State: AB4q+uEG8430a/R5PSENQk5pPgrxcvL5zgtBTC8KT+eBItMmckDAMcIe
-	0wmKjqcMeWHNh7wHZ3viWXAatQsKXYB3FW1OhchxEhnNldyr3pZs1B+xtjNI7+3ceuZvOS7mAyB
-	1epoL/0D9o1Mqr90/q0Ya6S4sJu2ZwIZAeocFYIX1WchO0FZZA8JgxRP6yEn40DR6OS4=
-X-Gm-Gg: AZFdTZc0wk/tMg2/J34ehM4AoMQbLjeo0XYQ0r5TWI4sShyQBi5VNuiSmXGmCoj5cZg
-	VyvN/UmC63CqVfwJOhucnzAdx7fXYq4C1VGCOjCo9OuTzCkVAEsrwnygvJNc5sOUQ4K0gIGf2G9
-	7d4xMKQ4rRC7fWyKFxPdGYtXLCExd9+jbLMz/QuxqKb0E3J5pgMVGdbiO2huU28S6TvPxrXS48Y
-	k+FC50ZY6XjitBYWWI3wqoSREWE0l1Nk7wiqAHj8qCImi9MOhkuazHRRS6FUNyZAeog1CrqcnQf
-	d+8ZeWlX2jKwRWvq14Q261prd1R7nQyaG0CEYQGy/NnNaeVBi1iYkjpbg9Gjc3ljxSGbUe8JCQN
-	rzKTvyJD1QCkuAklirbd3gkr9fFH/GmvBD5iW9Z9o/3SuC8qbsRQTO0psmu6Me9APJDX67c8=
-X-Received: by 2002:ad4:5cc7:0:b0:923:d3d1:5869 with SMTP id 6a1803df08f44-923ed037f94mr8137006d6.1.1796979203726;
-        Fri, 11 Dec 2026 00:53:23 -0800 (PST)
-X-Received: by 2002:ad4:5cc7:0:b0:923:d3d1:5869 with SMTP id 6a1803df08f44-923ed037f94mr8136706d6.1.1796979203188;
-        Fri, 11 Dec 2026 00:53:23 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9desm526110a12.20.2026.12.11.00.53.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 00:53:22 -0800 (PST)
-Message-ID: <135f86bf-aba5-4b7a-b7fe-294930227af6@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 09:53:20 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DBcz1h+Y
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB7eEpq762564;
+	Fri, 11 Dec 2026 08:53:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Z86YOb
+	A5Nodnui+7pjUakbLiKsGPbdLig7ttXp34A2Q=; b=DBcz1h+YvVSXtu2RYLQUFP
+	hma+ROpGrDvtau+3dru8W7I0AqADQPgYCO+279hpeeOpQW9icdf2G6FbYzyh08+P
+	+ch4Yi7IwnjO+aXrDeeLJuhKvbY5l3NtnoB3hEsJy31esDrhDt4U2bfao5M+LQMj
+	AWJGM1WLrA6sN+Q/qdMSKF6NzzunHgUvdngbgk1y8cb7XxITOI4nZ2haX/huUPpJ
+	y6krIvO6W8ZO7FuZQ02SHSTTIOY8AJ/2Lu6zv11LxcTGN67stUcuGvWqgR++x815
+	BXQCDXScvhOwZOifDH7ZUiJ5lz8kJgTdWafwDhno6fuQMDqQbYhgEIDSKPBYCzxw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4e8b8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:53:29 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nO8p147245;
+	Fri, 11 Dec 2026 08:53:28 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxmp95-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:53:28 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BB8rRrC61997494
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 11 Dec 2026 08:53:28 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D95DF58056;
+	Fri, 11 Dec 2026 08:53:27 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C74C95805A;
+	Fri, 11 Dec 2026 08:53:25 +0000 (GMT)
+Received: from [9.61.105.196] (unknown [9.61.105.196])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 11 Dec 2026 08:53:25 +0000 (GMT)
+Message-ID: <30a6e9d0-94d3-4320-9f6b-00c25082eee4@linux.ibm.com>
+Date: Fri, 11 Dec 2026 14:23:24 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,66 +87,102 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND 1/2] remoteproc: qcom: Clear glink->node on allocation
- failure
-To: Lee Jones <lee@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Uday Khare <udaykhare77@gmail.com>, linux-arm-msm@vger.kernel.org,
-        linux-remoteproc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261210201321.3595380-1-lee@kernel.org>
- <20261210201321.3595380-2-lee@kernel.org>
+Subject: Re: [PATCH v4] nvmet: fix passthru reference lifecycle and locking
+ races
+To: luob87709@gmail.com, Christoph Hellwig <hch@lst.de>,
+        Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+References: <20261211035746.500-1-luob87709@gmail.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261210201321.3595380-2-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261211035746.500-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNSBTYWx0ZWRfX5R9b+LatGO09
- Xi6TYBkSZfHRpmfTALbaM8o7NhBaETMfdfIQCOUyLn6ms0RHF5BEOQDPUUFVCFL5UjwhqkMOSOE
- xZpSUCQvVvm1sju45ohRFdSvy1siV8g=
-X-Proofpoint-GUID: tw5ASd13vUzGRIE-mbJ9q3sSTdpIWMZA
-X-Proofpoint-ORIG-GUID: tw5ASd13vUzGRIE-mbJ9q3sSTdpIWMZA
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bba04 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=HD5q0vkswUZAd0UbZG8A:9
- a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNSBTYWx0ZWRfXwYrxwbA+l8ye
- fyPyyeFRoRCmwlgGn+9TZkRjooWCcNvY1IiV8J52IKq1L9QWVXqKpeW6nMEYCjKGkGBN3MFUTJo
- YAhcitOIqFzVPv3R2tIPnElZdB6hzyqUKy1TktjO6f1s91iSe1lcUsslrJ8wcQdcmyjGeuE2fnb
- 1JqlC39MXkBQRI7mk6eee4Myy/RxRYmkJddx9hvntHz+yyuK7X+bSO2VNY6fKySsuGF/qGxC4Wo
- ezbIF0ydnC9WLa8IzTD1JW7vQCHxrlReqDiIRP1UNw3GuCnytridQM9l2C4/OBNerekmVd5Df+i
- zk7kWLMLD3TBBTM8h+192O9nG5olMfXaCU54pWm2nbthnRm6luFr/IXrSGoz+zlYVsnlKIqFQyQ
- qXOvAZLvbHTwQUsID94J2H60QZBfj4ZCSiUEyZFM3XHzgVgMtvCBwo05iLOZgZ6Q2oleZslizeI
- x8ddUAKIbTPXmewA55g==
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX1BfbwuOujrMG
+ 5sH4AkPVlGe8TwHtCLAAjJWgB/CwvQVo7fGF94X/UmGkDPu/6oNxKLi07pbhXotoaWKXIHVaL1U
+ lppzpHFVelZvnAtJYUg6Dh33nm/9gjFhX7HRb6wR68pRouxAfXKEksnUc2Nfd2QHK14JlTtF5Vo
+ 4dKl/AQrRYuUPhb8dGla5Y7p/cBp6BuVOjw6kADgdEL/2aT92BcQK0vOhLHuF3OGLxmB7VhyjVk
+ eJm82IOrS41TWWVL7XRS8FYZl5nVGuTVuYImRqQt0+1l23/cRb2AGvQjsIQp/YYSNDqjdLJMWOf
+ f6y76XdBlncT/ZlyxCEnR27LmzRRzEV0s+4g+mvJNntKxaEslv9vGeGaz4hJFdaIOZuqT7Kt8vG
+ fuZhZHsJLy5v1RBtHb4TarJ5d86hFcD2RS1sTMZzkWiDbN1JYRsZhF6uji2bn36ydsEtQoxnSss
+ peSAuxFiDJ30+eEIZAA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX/MRfcCIGVgTl
+ UP09CXVr4FhirP0c9Km+UlRNKsBHlduh+igy583Ae39l+B9rDoWfpUM1oA0U5qXazFvEvqg8EDj
+ yPy5eMTvh2C0ZcP0O+dCBbcfidAv328=
+X-Proofpoint-GUID: 9IBeVCSljLrUeR_zNnMXM_xAJ54qirQf
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1bba0a cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=pGLkceISAAAA:8
+ a=VnNF1IyMAAAA:8 a=nGOWhq5gosctDyFaYgMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: iF4MoK4Uc4LYkAK08KNsFo8DoAzcftyC
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110035
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110033
 
-On 12/10/26 9:13 PM, Lee Jones wrote:
-> When kstrdup_const() fails in qcom_add_glink_subdev(), the error path
-> drops the device-node reference via of_node_put(glink->node) and returns
-> before registering the GLINK subdevice, leaving glink->node non-NULL.
-> During subsequent teardown, qcom_remove_glink_subdev() checks
-> glink->node, calls rproc_remove_subdev() on an uninitialised list node
-> resulting in a NULL pointer dereference, and drops the device-node
-> reference a second time.
+On 12/11/26 9:27 AM, Bin Luo via B4 Relay wrote:
+> From: Bin Luo<luob87709@gmail.com>
 > 
-> Reset glink->node to NULL when releasing the node reference so teardown
-> leaves an unregistered subdevice untouched.
+> Commit 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
+> introduced a percpu_ref and NVMET_PASSTHRU_ENABLED flag to drain in-flight
+> passthru I/Os during disable, but left three lifecycle and locking races:
 > 
-> Fixes: 44f4911ab8e6 ("remoteproc: qcom: Fix glink->node reference leak in qcom_add_glink_subdev")
-> Closes: https://sashiko.dev/#/bug/linux-eb8cc93d-8136-4bff-a5e7-3698dbe185ae
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+> 1. nvmet_get_passthru_ref() is deferred until req->execute runs in
+>     nvmet_passthru_execute_cmd() or nvmet_passthru_set_host_behaviour(),
+>     after nvmet_req_init() has already returned. If passthru is disabled
+>     and re-enabled while a parsed request is still queued,
+>     nvmet_passthru_ctrl_enable() calls percpu_ref_init(&passthru->ref)
+>     before initializing passthru->ctrl, nvme_get_ctrl(), __module_get(),
+>     or setting NVMET_PASSTHRU_ENABLED. A concurrent percpu_ref_tryget_live()
+>     both violates the percpu_ref init/exit contract and can succeed while
+>     passthru->ctrl is still NULL, leading to a NULL pointer dereference on
+>     ctrl->admin_q.
+> 
+> 2. nvmet_alloc_ctrl() calls nvmet_init_cap() before taking subsys->lock,
+>     so nvmet_passthrough_override_cap() dereferences
+>     ctrl->subsys->passthru->ctrl without holding subsys->lock or a passthru
+>     reference, racing with __nvmet_passthru_ctrl_disable() clearing and
+>     releasing passthru->ctrl.
+> 
+> 3. __nvmet_passthru_ctrl_disable() clears NVMET_PASSTHRU_ENABLED and
+>     unlocks subsys->lock while waiting for in-flight requests to drain,
+>     leaving passthru->ctrl non-NULL. Callers holding subsys->lock
+>     (nvmet_ns_enable() and nvmet_subsys_attr_version_store_locked()) still
+>     checked nvmet_is_passthru_subsys(), allowing regular namespaces to be
+>     enabled concurrently with a draining passthru controller and allowing
+>     attr_version updates to be clobbered when disable finishes.
+> 
+> Fix these by:
+> - Publishing subsys->passthru with smp_store_release() (paired with
+>    READ_ONCE() address-dependent loads in lockless readers) and setting
+>    NVMET_PASSTHRU_ENABLED with release ordering only after passthru->ref,
+>    passthru->ctrl, and module/controller references are initialized.
+> - Acquiring passthru->ref inside nvmet_req_init() (in
+>    nvmet_setup_passthru_command() and nvmet_parse_passthru_admin_cmd())
+>    under rcu_read_lock() after test_bit_acquire(NVMET_PASSTHRU_ENABLED),
+>    mirroring nvmet_req_find_ns(), storing the pinned struct nvmet_passthru
+>    pointer directly on struct nvmet_req (like req->ns and req->pc_ref),
+>    and releasing it in nvmet_req_uninit() as well as __nvmet_req_complete().
+> - Adding nvmet_is_passthru_subsys_locked() to check passthru->ctrl under
+>    subsys->lock in nvmet_ns_enable(), nvmet_init_cap(), and
+>    nvmet_subsys_attr_version_store_locked(), and moving nvmet_init_cap()
+>    under subsys->lock in nvmet_alloc_ctrl().
+> 
+> Fixes: 77d651a65569 ("nvmet: looks at the passthrough controller when initializing CAP")
+> Fixes: 5e12d81874a1 ("nvmet: fix use-after-free in passthru I/O hotpath")
+> Signed-off-by: Bin Luo<luob87709@gmail.com>
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Looks good to me:
 
-Konrad
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+
+
+
