@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966317;
-	b=vNclDq0NamxapHlk2XXmupNngTzttM7vqdbS3irPZt5ugFWhhaaz9B9UdRZdbbh5War6
-	 5FZVnwp/IaH7iLmP95Ci5CPj5e9AsqqIaBHZgoG9Xv2RAxmLqqIc0vOeRN4kI6jEr4Aae
-	 GVPWqSN0pFbAuX264U+e2DrkUsZ7erMhrdYDLf6+maIZLBgAQTyweMZwwuyBqZHDcu0zM
-	 5rOIRI/0KYKiHKAh4lmOZ8mvlavczIoIL2Y7+fp0V+7Lz1ppsTGA0gAnWN1H72gw3HACO
-	 8LWUe8ZqnOdrlKVCUfrwGbUCjriQag+A7KZVbCL4H1s28N8Ucw3O7IA6D2WUK9NVf5Q==
+	t=1796966329;
+	b=Nw7sVBoPvPwVJCuLhUd3GLTnq0E2cvXKYtCIlkfs4bLqy/M/OnYD5ibZqDKR9H7Y5+Vy
+	 g7b8CzCWV0NWqaOPJkIGP7+Ui6L6DV/3qpJIkiudmk5kW83N2lYvNCY3AC56rn3Ld+wFs
+	 jc/mN6pEkdNacjTI2m7df+issbGFeJI+cw2ozgdW3w4n5A3uIC01zJjfHpEcMmMCtoFq/
+	 FhlygXfBFVFjAd16G81bkqx+GMm7ps3R0rGMiQ30FiKkKB2HPCLTeBa4Yw0mkq7vIzyaD
+	 kHhwn0JwV7OC1PBuxRGNJKwkq/FXnoRbj1RMcFK3ovc3gAMBLL2VE7kflO7rZH4+NzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966317;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=TazSUPoPzIxQRO08J7OF/OuBwjXlzGwFLowVuHL6yHo=;
-	b=vrHIWtCNO4jeiJu+/fNPMpi0t0bpqCSzFfOvgiWlYBZXe6yQ5bekn3LsPF3w56zbUXMg
-	 XRI8uy9GTJnRxsiOsCfmKQSNVMykddVTxFujROziplSPQce05WbK8YGFQhs+ih6omQXLt
-	 RxauqjSB+Iy6/OgIiFBEF+thPq41exWE64zSU4NdKX1IKpjmqsFLIQxfRSeVeiaDeBh3J
-	 gH4uyKu1QxTIZpsIGtkpNRLk313X0Z96V1lRm+mT5XEJsy+KDmOE5jl2LaXaVy8twhjlo
-	 OMPLId1YM2g/KlvE1vO4JX2g+EDEYR5ETkvcyK1zi81yAoOQjhACTAp50F33P0Lvw7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=+9PVIuASUqWrvTazSQWdqUZ+eM0y3DyDPHmYQN2VGmc=;
+	b=EVz4GKuqAJ+Lam7wgYt9kSLNSfwFh3QlYzv7OM+hrheBiUfh9XjmunqUONTnibBYoYGT
+	 nVALH44GWMQj1Leeb2XXVV1lq0BIELAJXj2dRUnmXJl571aqbIepQk6YQ/DcQLhe4Q+na
+	 qv7z8ZcrAkmuuX/1RnueD8QDVbkWlVd+iQm/nZAt+A2RJR4QWW3GneUzbowQGWCM1F5iN
+	 kM0Lb/JK3oDHIv3tEcW/+AbeZueynymu9A5zG6xBgmU4cfcvBRr3TL3IyKquOe4/FY7kc
+	 XonrPMn2Ks16kau9od83DvMKHBYCfqazgS+s8pVcMuj4ilybVDn0x6z3YXiY0DzJQaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njPdEN1c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Me2WwE5U;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C71606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D98606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D98606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njPdEN1c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FEF1F0092B;
-	Fri, 11 Dec 2026 05:18:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796966317;
-	bh=TazSUPoPzIxQRO08J7OF/OuBwjXlzGwFLowVuHL6yHo=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=njPdEN1cJVKa9mxW23X+/EvnNh61bD90VvIxGYaOuWWydRGuGLRnipwPxJznzhQHy
-	 /WwXgO6q25W9vhlHSKNmG2P6UMEDhm6eUv4Qr8Wx3cN/H51+jVmvSzKU0Vwj8Yp6Pw
-	 NUhmGGTi46gVyc7t47BQcwVhvuP3LUI01LLfnOVQ1Ym9IvkyfeG0/+ipJaiQtx80Xz
-	 rX9DAH7u6tUr/hcW2p4FZzvi2gPltkSpydgAPEENSIjvW7qKJ+z7pp/8tsmflO3fG+
-	 4mHgHo/G+nDB+xt/BgK0QPNf8dGnN7+hg0Of6HjQJ2p7+bE+oJffU1LQC91aCUzeRd
-	 dpO0H+kNh7p4g==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 196F2CE1307; Thu, 10 Dec 2026 21:18:32 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:18:32 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3] x86/nmi: Enable panic() when NMI handler runs too long
-Message-ID: <c0995921-0f1f-466c-a163-3959eed8a978@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <12a8439a-c11c-4f18-82b0-f154914c8151@paulmck-laptop>
- <20261210015005.GFaxoFTeSfNEHX_YDb@fat_crate.local>
- <9d803ea9-e251-4af5-88df-251d88493aa5@paulmck-laptop>
- <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Me2WwE5U
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b315dd057bso3119837b3.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:18:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796966328; x=1797571128; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+9PVIuASUqWrvTazSQWdqUZ+eM0y3DyDPHmYQN2VGmc=;
+        b=Me2WwE5UKpSYk3SaJpxO0uJVHCfi77ErIiPsGYUtys0rINTLLalylv7K6evzZLNbja
+         pUaa9aQVvHWDhFHeLkmAmHAXfqwPzezNHXjK/YSSHtxfGM6o1Q98C/D+4GzH2rXeKI6G
+         xdd3bogP2yU5yg9C7tLPjLhyspII0K4Itt0u0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796966328; x=1797571128;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+9PVIuASUqWrvTazSQWdqUZ+eM0y3DyDPHmYQN2VGmc=;
+        b=L3oUxxEeEbd5klCh2anreMeaWKBJuqZtMIHguaKRXIhRFrkagvQp+dqPRVFK/nOjqF
+         Wwf0BcA9bOoALIlHZWlzZ7gfMSgzhLZ8+lhNkGbF2osFNiPIMqzBgVIyAseMVym8gB3C
+         SGWx7j6snkkm3rtIUIqq6xswunW0AW5d2ehO4GNqn+eYbI/G2otqSBHz3R3E7fziK2CV
+         vcdKmPAlML4v84/uHlghG46YFiYzI7/7pV2YQ+ukkGBAs9OhKh0UiDOS7Gh9Bmh614qM
+         HNgykgEN0dlIfXbn9dfqw8s+32R6b4vHy+45lSftR843yWSuDT5u/19kutmieuubC5kk
+         2U2g==
+X-Forwarded-Encrypted: i=1; AL+hErGIDfEtEhlnxSwfqGYrPxJwyQj0G2ku2bAqo0Z8A6CABq1X6PirY1bnABOt/GaI1Ss3y1NHC30qZfjo46o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94dPqo2agOtyb6w8zdbLWmbu8GOZqehfvigNJZu1KhDXQlNBF3
+	dc6619O4suFYsc5JcV/SNBOVcOGN/LSGHSlMXKeGmxvT74eY0Gd/sQJkQ52hi9UaZ/g=
+X-Gm-Gg: AZFdTZcx9gxUAXLGW6Nvvq+lOyuzcUodMXWcviDZYDJihmbartnpBMjpQIHRE8bZYjN
+	p2YpSBSnksXd1rPj1OmxrIA2JF07Q7QKq45XJ9iNe+ZEXmLIuIe1ir7nS8ikTw7DVd6Qi2THxU+
+	oiD1fmNRehsnx47WKsOZy0OALHWt9IOjIAyDRUSoyxBhAeFhG7MruMzGa49dGbaZnHf/ygDjnQu
+	4CakDbJZ/5QGm54TmuS+ELkvvTDv2V7gEy0sEXkjfasJHn7JUjiRgD7ZqBi07tZ+zgLJ4e7I446
+	EJAtCByNjo7wA+lJvo2CA3Lvn97SeTSlBzclOOjhzKXNnh5esDOtMMRC64kpj8o8QAmo56AV5vs
+	lteYSe9fLvSnGCDc0ayoyw4a4jDXvFz+dnZdUbgFA47X+KuAreNyk6VUZ/PtC2BRyJdXEmxPqeS
+	hY71o+TZTyG+YQDXQognyvlrpbBajrzBnx6LmWf6yJL57iSbb0Cgb+klwRTDvjnR877gQZi2jIb
+	s7x0OwaJEKnENsm9FTec5dgjkiPAvU2sfT38URVuF1CLWD31+v0iVxozEuTp7WwQPa/cDDqTvV8
+	/sxKYYh3JQ9Skcyr12Nqn03qAtr9++z5R4W9wYSOZhtmUo9uXA1SNUpnQYRSZIKXTMSR/WUMODU
+	H4GAHxjmyxGPo6DN4X8zdhTLqLtuWLNabIDe2RReEPeA9SzzblcN9EvUhSdJAdnShdfvhOUlmVr
+	nyTOsQAWp0ZWn+vrllRZVZLDk6rtmptO6DIZhYBct1wPJ43czpkmYMl+cL7bDVmbSgQIkfHVqvY
+	4wB+8l/wDL8zx7J5NA=
+X-Received: by 2002:a05:690c:60c4:b0:8b7:5eb7:973f with SMTP id 00721157ae682-8b75eb7988emr10346577b3.29.1796966328345;
+        Thu, 10 Dec 2026 21:18:48 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebf019csm5995577b3.33.2026.12.10.21.18.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 21:18:47 -0800 (PST)
+Date: Fri, 11 Dec 2026 00:18:45 -0500
+Message-ID: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] memblock: keep KHO preserved memory out of free range walks
+To: Mike Rapoport <rppt@kernel.org>,
+    Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    "David Hildenbrand (Arm)" <david@kernel.org>,
+    Suseendran Bhaskaran <suseendranb@google.com>,
+    Pratyush Yadav <pratyush@kernel.org>,
+    Pasha Tatashin <tatashin@kernel.org>,
+    Mukesh Pilaniya <mpilaniy@redhat.com>,
+    kexec@lists.infradead.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,86 +104,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Thu, Dec 10, 2026 at 06:38:16PM -0800, Borislav Petkov wrote:
-> On Wed, Dec 09, 2026 at 09:03:06PM -0800, Paul E. McKenney wrote:
-> > However, the cases in which we have used were anything but subtle.
-> > We are talking about NMIs that run for more than ten *seconds*.
-> 
-> Without knowing anything about it, this sounds to me like misdesigned firmware
-> crap. Like, being completely void of reality check.
+After a KHO kexec, the memory that the previous kernel preserved isn't
+reserved in memblock until kho_memory_init(). Until then memblock only
+allocates MEMBLOCK_KHO_NOPRSRV memory. for_each_free_mem_range() and co
+are not constrained to that however, so code walking free memory also
+gets this listed.
 
-Yes, you are right.  The *NMI* handlers were just fine.  The reason
-that they were running so long is that they were in turn interrupted by
-completely insane long-running firmware handlers.  :-(
+This happens for example in cma_declare_contiguous_multi(), which
+Suseendran found [0]. When the hugetlb_cma area doesn't fit in one
+range, the fallback can build it on top of preserved memory, and the
+pages are then handed out as HugeTLB or movable pages. For example with
+a 2G reservation and test_kho's test ranges:
 
-And that is what we needed to debug, those firmware handlers.  Catching
-them shortly after the enclosing NMI handler completed did allow people
-to do that debugging.
+    hugetlb_cma: reserve 2048 MiB, up to 2048 MiB per node
+    cma: Reserved 2048 MiB in 2 ranges
+    hugetlb_cma: reserved 2048 MiB on node 0
+    [...]
+    WARNING: kernel/liveupdate/kexec_handover.c:529 at kho_restore_page+0x137/0x150, CPU#0: swapper/0/1
+    test_kho: KHO restore failed
 
-> > That is well outside of the variations you quite rightly call out above.
-> 
-> I would love to replace that gunk with our own code.
+early_memtest() is another such case, and with memtest= it writes its
+patterns over the preserved memory before any of it has been restored.
 
-I would love firmware handers to not run for even milliseconds, to say
-nothing of tens of seconds!  But here we are.
+Let's try to fix this more systemically than previous patches by having
+both iterators only walk what memblock considers allocatable.
 
-> > That way, the variations you call out are way down in the noise, and it
-> > becomes quite clear that this knob is for extreme situations, such as
-> > our NMI handlers that ran for more than ten seconds.
-> 
-> I'm proposing a very simple scheme to start with:
-> 
-> let's say that abysmal handler runs for 10 seconds. We record that as the
-> longest time a handler can run. We know it is the longest because on the next
-> run, if it runs for 9.5 seconds, then it is within our made up limit.
+Note that calc_nr_kernel_pages() is an exception since it needs the
+whole list of ranges, otherwise the hash tables will come out too small.
 
-Again, the abysmal handler is *not* an NMI handler, but rather a
-firmware interrupt interrupting that NMI handler.  The NMI handlers
-themselves were way sub-millisecond.
+With this applied the reservation above correctly fails (because the
+fallback no longer finds 2G free), and test_kho restores its data.
 
-> Now we say
-> 
-> 	nmi_panic_timeout = 10 * max_duration;
-> 
-> that's 100 seconds.
+Link: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com [0]
+Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+This is the memblock change that I asked about in [0]. If we go this
+way then "mm/memtest: don't overwrite KHO preserved memory" [1] isn't
+needed any more, since memtest= on a KHO boot then tests the KHO bootmem
+instead of being skipped.
 
-From where are you proposing getting the value for max_duration?
+[0]: https://lore.kernel.org/r/axmdfizO_6qL_Hgy@chrisdown.name
+[1]: https://lore.kernel.org/r/c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name
 
-Me, I would use a larger number than 10, and spitball max_duration at a
-few tens of milliseconds.  Which gets me to the cutoff in the tens of
-seconds.
+ include/linux/memblock.h | 16 ++++++++++++++--
+ mm/memblock.c            |  9 +++++++++
+ mm/mm_init.c             |  4 +++-
+ 3 files changed, 26 insertions(+), 3 deletions(-)
 
-> Is it insane? Absolutely.
-> 
-> But it should still be an impossible limit even for a handler that runs for 10
-> seconds. Famous last words.
-> 
-> So we set it to 100s and whenever a handler goes off into the weeds and
-> forgets to come back for lunch, we panic.
-> 
-> Or is that handler never going to hit that limit and then slow down the
-> machine for 10 seconds constantly and the whole limiting won't help?
+diff --git a/include/linux/memblock.h b/include/linux/memblock.h
+index 40e6e0aa2f8d..d3a5c3779d0f 100644
+--- a/include/linux/memblock.h
++++ b/include/linux/memblock.h
+@@ -336,10 +336,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
+  *
+  * Walks over free (memory && !reserved) areas of memblock.  Available as
+  * soon as memblock is initialized.
++ *
++ * The walk only covers memory that memblock itself can allocate.
+  */
+ #define for_each_free_mem_range(i, nid, flags, p_start, p_end, p_nid)	\
+ 	__for_each_mem_range(i, &memblock.memory, &memblock.reserved,	\
+-			     nid, flags, p_start, p_end, p_nid)
++			     nid,					\
++			     (flags) | memblock_free_range_flags(),	\
++			     p_start, p_end, p_nid)
+ 
+ /**
+  * for_each_free_mem_range_reverse - rev-iterate through free memblock areas
+@@ -352,11 +356,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
+  *
+  * Walks over free (memory && !reserved) areas of memblock in reverse
+  * order.  Available as soon as memblock is initialized.
++ *
++ * The walk only covers memory that memblock itself can allocate.
+  */
+ #define for_each_free_mem_range_reverse(i, nid, flags, p_start, p_end,	\
+ 					p_nid)				\
+ 	__for_each_mem_range_rev(i, &memblock.memory, &memblock.reserved, \
+-				 nid, flags, p_start, p_end, p_nid)
++				 nid, (flags) | memblock_free_range_flags(), \
++				 p_start, p_end, p_nid)
+ 
+ int memblock_set_node(phys_addr_t base, phys_addr_t size,
+ 		      struct memblock_type *type, int nid);
+@@ -613,9 +620,14 @@ static inline void memtest_report_meminfo(struct seq_file *m) { }
+ #ifdef CONFIG_KEXEC_HANDOVER
+ void memblock_set_kho_noprsrv_only(void);
+ void memblock_clear_kho_noprsrv_only(void);
++enum memblock_flags memblock_free_range_flags(void);
+ #else
+ static inline void memblock_set_kho_noprsrv_only(void) { }
+ static inline void memblock_clear_kho_noprsrv_only(void) { }
++static inline enum memblock_flags memblock_free_range_flags(void)
++{
++	return MEMBLOCK_NONE;
++}
+ #endif
+ 
+ #endif /* _LINUX_MEMBLOCK_H */
+diff --git a/mm/memblock.c b/mm/memblock.c
+index 0f466fcfc719..4b9dd0682d7d 100644
+--- a/mm/memblock.c
++++ b/mm/memblock.c
+@@ -2573,6 +2573,15 @@ __init void memblock_clear_kho_noprsrv_only(void)
+ {
+ 	kho_noprsrv_only = false;
+ }
++
++/*
++ * The memory that the previous kernel preserved is not in memblock.reserved
++ * until kho_memory_init(), so we need to skip it until then
++ */
++enum memblock_flags __init_memblock memblock_free_range_flags(void)
++{
++	return kho_noprsrv_only ? MEMBLOCK_KHO_NOPRSRV : MEMBLOCK_NONE;
++}
+ #endif
+ 
+ #ifdef CONFIG_KEXEC_HANDOVER
+diff --git a/mm/mm_init.c b/mm/mm_init.c
+index 0744c433cfd2..0609ec6b46a8 100644
+--- a/mm/mm_init.c
++++ b/mm/mm_init.c
+@@ -1342,7 +1342,9 @@ static void __init calc_nr_kernel_pages(void)
+ 	unsigned long high_zone_low = arch_zone_lowest_possible_pfn[ZONE_HIGHMEM];
+ #endif
+ 
+-	for_each_free_mem_range(u, NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr, &end_addr, NULL) {
++	__for_each_mem_range(u, &memblock.memory, &memblock.reserved,
++			     NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr,
++			     &end_addr, NULL) {
+ 		start_pfn = PFN_UP(start_addr);
+ 		end_pfn   = PFN_DOWN(end_addr);
+ 
 
-I could replace the kernel boot parameter with a hard-coded five seconds,
-if that would be better.  It is some orders of magnitude longer than
-the longest legitimate NMI handler execution that I have personally seen.
+base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
+-- 
+2.56.1
 
-> Or should we make the multiplier configurable with a sane default?
-
-Again, how are you proposing we calculate max_duration?
-
-> Hmmm...
-
-"Hmmm" indeed!
-
-I am back at offering the current patch, but with the cutoff in seconds,
-specified as a boot parameter, defaulting to zero which means "disabled".
-I am also happy to keep it at milliseconds, given that a 200-millisecond
-firmware handler interrupting an NMI isn't exactly within the realm
-of sanity.
-
-And with more in the commit log.
-
-							Thanx, Paul
