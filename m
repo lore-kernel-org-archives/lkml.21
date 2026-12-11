@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796983411;
-	b=qX5X0uLKr6vDp22+i/MGdzHFVBTgPKSLXOwuCOWjr64cwoiWeTzXiZtsbaYPDdq0/muw
-	 SQRUo7e+HwZ0Ts9m7NQpEMLyKk+jGiUBVsVgJYdFzX6opAWOLqAkcYBfNW5cgqd8Uldmo
-	 SN+bCMvByv6WeWqIDvnadQfNswJZZVDI3/V21zI91KRlfzwiMEZl0f2jzIV63LM7fQtna
-	 7Q/Jdl8Z/Fqn9TRS1/bOZPI1h2ZjwGB9d3tA6da/ZGcpWP+xQlPmjtkPVYXvLijh/ghF+
-	 2rwUJCf0dC9TdDB06MsCzjt/ZF/ZMcM5He/Rb/A5ix2jhW/l7at5ArvNRHYLhRWs69Q==
+	b=pC5mRLUMQ0A+CIGmNNPAz9cC7UdSiEVZfkNUkOSPjXiUaKtdyP6y0E7yszsZVTR45ZyQ
+	 jkaueXbPfH10hk8qHCODf3pnAhWSTG+v7qWe2bhQd9K+5hjMfFGs3FjPgHZNRg9p78iOP
+	 7Mkr30lEzmO6FMjgxE+CjaASDwz6s9LeizZFljE2gPT/RTkFeDeBoeZSUlLIOLI6pgtEo
+	 sv3gSZlnZiYIfGNV5xyYw7ZmJDDaC4g6QUXHuoeckVea7M+JWjGt/gNAdIFJNU6jZLRG7
+	 TTlOtG9MgRPHZhYsiqWL6IiJ0b6XE5cLmzu7LNHQUI8b1QcN4Ij7wCq/zQyOsTSr4Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796983411;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
@@ -13,37 +13,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=7g7o7r6XErPiTgS+OzkfUcg/+oOzgnqUTQNLoeR2EwI=;
-	b=gTjm0eDiFIf/q/1HkjKCmSQ5Mk6MfFPE0LDl7uitk9jccNzAKJC0TwFWKTda6RS7XeVY
-	 kvqc3bmjkiYs5/ImPuvkpaYK+sHAIwyAs+dqmdbifWiZL5893OniTN1vYJV2Km9bV28dN
-	 QfUNYXNx3GbI+dcM/748/w9tvLMzwbdLgn3NC9rKZ2EI0jf4Ph/kziirpL0kcIUJhLZNf
-	 NEscAsz/iTDBzF6mC4TxJ5sBUeSrry6O6t7XRCma+j4eX0bnwtl0LMfsgjuyw/34x7MIM
-	 F2L5Q/DIN/3YZX7mo23WOS9ny36xkBe/3OEYLOSnLl7Ja39EmYyiYxSbfBiuluZQt+A==
+	bh=ZL0p37DTCS9AEm0DnXy0GwlHT/H17SsszWPMzrSuJ3w=;
+	b=EFtBykIpt+FatXiqY4XSwET0aK3G10LkTiqgVUztopBpIwmHjDW5plUX+M3oh5SAYOz1
+	 ttksqbKETpE6oIZfjAsTzyyg3q75qJ389NpLYTX6tZRuhYStoGfw9P3PzC/UG9cS6qJrQ
+	 +OhQtaDJmK67w5vQ02upQ4/xTUQFUKSwS0jvz59D+q8WHrUwRnZcIzHjV9D7k/bFyMgX2
+	 XQV3rwNrtzgx3xBXr99Dc8kLmybrB7dzUSkkfYg/qAIkbPP6r+YPMskmT+UWK8wkuTuJG
+	 zVwhfntnSQUX8sgDp9XB41uT+YmkPjVcSaoL0Qw//G5//7ORT5l63HxP5ev4NRtNyog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=GqOiMwQK;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=VWSSQHoJ;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB91606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2F1606A31A;
 	Fri, 11 Dec 2026 10:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB91606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2F1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=GqOiMwQK
-X-UUID: 1a9b367cf54a11f1b9cf3d4034dccee2-20261211
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=VWSSQHoJ
+X-UUID: 1a5aeb6cf54a11f1a7aecdb2598be72c-20261211
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=7g7o7r6XErPiTgS+OzkfUcg/+oOzgnqUTQNLoeR2EwI=;
-	b=GqOiMwQKN28gcySn5bozFjwPB+JKeH0Lnvc++cPOcWTw2BQcdkE6fJ7NfyHKOS1dzQRSP7J72PmLjBPxqLfJwe9O4YqSRUYdZyqapmNvxwohQvvryTZYSBbT9QuZFH/MUuEfCybyE9It0SDF/A3fM/9mmAWyPQM/PBZor7t03ao=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=ZL0p37DTCS9AEm0DnXy0GwlHT/H17SsszWPMzrSuJ3w=;
+	b=VWSSQHoJXGuTnI5g4E9HFuqwynLRpxxZFJwxxXWHrwSoZ4mnsEn8tAtBN9zoc/3liLKrOb+Ssx+hQvQ1skO9Kh9IDSW7EPmbyT4S0iHM6ewxG+jkeGC8loaORaJDi8JYgSbiVBMnYk4BwjzNlC2/R1Jz8tnhvdj3+o/sSTT9Vg0=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:2917c94a-9c70-48e2-884d-e5c779042686,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:901bfdd2-5edb-47f3-9d17-d1eb61cea541,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:c097ae65-4590-48ff-b272-d50ba242e6dc,B
+X-CID-META: VersionHash:d36851b,CLOUDID:e4b26770-85e1-40b9-ba07-dd666f8f1ed6,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
 	0|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL
 	:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,13 +51,13 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 1a9b367cf54a11f1b9cf3d4034dccee2-20261211
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
+X-UUID: 1a5aeb6cf54a11f1a7aecdb2598be72c-20261211
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
 	(envelope-from <trevor.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1987412566; Fri, 11 Dec 2026 18:03:24 +0800
+	with ESMTP id 1528296294; Fri, 11 Dec 2026 18:03:24 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.56; Fri, 11 Dec 2026 18:03:23 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
@@ -72,9 +72,9 @@ CC: <linux-kernel@vger.kernel.org>, <linux-sound@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	Trevor Wu <trevor.wu@mediatek.com>, Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
 	David Cemin <dcemin@nvidia.com>
-Subject: [PATCH 04/15] ASoC: mediatek: mt8196: drop channel number register write
-Date: Fri, 11 Dec 2026 18:03:09 +0800
-Message-ID: <20261211100320.55882-5-trevor.wu@mediatek.com>
+Subject: [PATCH 01/15] ASoC: mediatek: common: add memif and IRQ parameters
+Date: Fri, 11 Dec 2026 18:03:06 +0800
+Message-ID: <20261211100320.55882-2-trevor.wu@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
 References: <20261211100320.55882-1-trevor.wu@mediatek.com>
@@ -91,43 +91,78 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-mtk_memif_set_channel() now programs the channel number register of
-a memif when the memif describes one, and mtk_afe_fe_hw_params() calls
-it. The write in mt8196_fe_hw_params() therefore does the same thing a
-second time, so remove it together with the local variables that only
-it used.
+Some newer MediaTek AFE hardware needs more per-memif and per-IRQ
+control than the common data structures can describe:
 
-No functional change intended.
+ - a maximum burst length and a clock domain selection per memif
+ - a "one heart" mode select per memif
+ - a clock domain select and a mask register per IRQ
+
+Add the corresponding fields to struct mtk_base_memif_data and
+struct mtk_base_irq_data. They are unused by existing drivers: those
+leave the new fields at zero, and the drivers that will use them
+check the register fields for a negative value before touching them.
+
+Also program the channel number register from mtk_memif_set_channel()
+when the memif describes one, so each driver no longer has to do it
+itself in its hw_params callback. The register is only written when
+ch_num_reg is positive, so drivers that do not set it are unaffected.
 
 Signed-off-by: Trevor Wu <trevor.wu@mediatek.com>
 ---
- sound/soc/mediatek/mt8196/mt8196-afe-pcm.c | 9 ---------
- 1 file changed, 9 deletions(-)
+ sound/soc/mediatek/common/mtk-afe-fe-dai.c |  5 +++++
+ sound/soc/mediatek/common/mtk-base-afe.h   | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
-index b0ac6cdb1613..1194f0557eb8 100644
---- a/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c
-@@ -217,19 +217,10 @@ static int mt8196_fe_hw_params(struct snd_pcm_substream *substream,
- 	unsigned int channels = params_channels(params);
- 	struct mt8196_afe_private *afe_priv = afe->platform_priv;
- 	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
--	struct mtk_base_afe_memif *memif = &afe->memif[id];
--	const struct mtk_base_memif_data *data = memif->data;
- 	int cm;
+diff --git a/sound/soc/mediatek/common/mtk-afe-fe-dai.c b/sound/soc/mediatek/common/mtk-afe-fe-dai.c
+index 54d760a0b9e3..34a6990c4941 100644
+--- a/sound/soc/mediatek/common/mtk-afe-fe-dai.c
++++ b/sound/soc/mediatek/common/mtk-afe-fe-dai.c
+@@ -461,6 +461,11 @@ int mtk_memif_set_channel(struct mtk_base_afe *afe,
+ 	struct mtk_base_afe_memif *memif = &afe->memif[id];
+ 	unsigned int mono;
  
- 	afe_priv->cm_channels = channels;
++	if (memif->data->ch_num_reg > 0)
++		mtk_regmap_update_bits(afe->regmap, memif->data->ch_num_reg,
++				       memif->data->ch_num_maskbit, channel,
++				       memif->data->ch_num_shift);
++
+ 	if (memif->data->mono_shift < 0)
+ 		return 0;
  
--	/* set channels */
--	if (data->ch_num_shift >= 0) {
--		regmap_update_bits(afe->regmap, data->ch_num_reg,
--				   data->ch_num_maskbit << data->ch_num_shift,
--				   channels << data->ch_num_shift);
--	}
--
- 	switch (id) {
- 	case MT8196_MEMIF_VUL8:
- 	case MT8196_MEMIF_VUL_CM0:
+diff --git a/sound/soc/mediatek/common/mtk-base-afe.h b/sound/soc/mediatek/common/mtk-base-afe.h
+index b5300c9ed415..c56c066bac52 100644
+--- a/sound/soc/mediatek/common/mtk-base-afe.h
++++ b/sound/soc/mediatek/common/mtk-base-afe.h
+@@ -72,6 +72,16 @@ struct mtk_base_memif_data {
+ 	int minlen_reg;
+ 	int minlen_mask;
+ 	int minlen_shift;
++	int maxlen_reg;
++	int maxlen_mask;
++	int maxlen_shift;
++	int domain_reg;
++	int domain_shift;
++	int domain_mask;
++	/* one heart mode */
++	int one_heart_mode_sel_reg;
++	int one_heart_mode_shift;
++	int one_heart_mode_mask_shift;
+ };
+ 
+ struct mtk_base_irq_data {
+@@ -87,6 +97,11 @@ struct mtk_base_irq_data {
+ 	int irq_clr_reg;
+ 	int irq_clr_shift;
+ 	int irq_status_shift;
++	int irq_domain_reg;
++	int irq_domain_shift;
++	int irq_domain_maskbit;
++	int irq_mask_reg;
++	int irq_mask_shift;
+ };
+ 
+ struct device;
 -- 
 2.45.2
 
