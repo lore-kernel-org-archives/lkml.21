@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984194;
-	b=JVDjoolsPCFyxfECetWLivjqicwrTSaqR2Z1nEImrv5M34UCtDfAFirT8BWh0QOJi/cH
-	 GmoQ0NsxHJYKkcR+TcAFdvnONcuiEJppPjfGajjcdrHiwIJPj6jSfVBTxeicCg+G6I4+V
-	 0AHaVaOBwi7vd+/I6HI8Z896LpCRdSejc4Zc6LzmHCB3R7K7BcI34uHQFPl4rip0+TJE+
-	 zvmcLIi2kRkCGSnUfXxi49bMSLAoMwTqvSA9HRp+Pf54WESHloGT9A8U2YY7WQ2bqfO6y
-	 wKACObajIEF7at0v7JyP0a0YEqEANolAaswn5m8Vc4yIFwFIcsPl8f7BkArrnpVS1QA==
+	t=1796984195;
+	b=tZ9gWk7xkAlTDTl2COjSD68Yhmp5eOouPrXDGyOip0p9fEBK8d0+5Ua0yG3dBVmteo53
+	 4+UTcDJKbJB9AOBxjBDOuTRHxx2/oYAG/kwkBWq4euW3E0iSuJZbAzg327EtGepe0zCrG
+	 q3vhXa6Tsq+4mIyI7tL0krrYBynCSc+pGZv3W2eBVLPoKBQizx1NHicE2VSgMvgffiv65
+	 oHhoCs6p3cNrBzlSHdQrJiAShbJYGZoHQEKTM+Ir6TeBY0+9dov+6mTq5W71E5IwC19Pt
+	 4Td5ffWvYU7GIaHizGXhXYfaZLcwvO+okb2byLVQvuAg8eaRgCFmkUY3hHcSjFWaYwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984195;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=90AVnZXi4C1BtXxy/SjNPpOMI7IEbVDNQHYgCAAXoCs=;
-	b=VpUHeaj/NjKUjd6JgyFNqiqDDta/mgOPsvwKOYNTCojMGQOTeHFQjjrzgMvk97vFH1aJ
-	 e8nGK5L3cUEp6n1T+fNBYDZ/rkPHvYD6bKEDHA5BlYkMQUz5AHkRJRQAl6mI6He8Fb1gQ
-	 g2KLMA0ua9ICOLd7CVe0seT+4V5XA6i9EH+deGfF4ECQaB2t5zzlk150h/FWr7DIy8poH
-	 vROLz8j8prKA3OwPIXYEH68GQYD9n6jRgKsLIyQI/uInYDvwKjJcIZDoeOJHLSsm2LaUL
-	 ohIWlCYU64Onn+0QdtAH9aK9NM/8001BsV2PoST4MVBjDt004PgO9nc0aNVaOisj5NQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LN1RjoZs/YMjhzE7qZ5F90G1UuNdQ6ABBBp0S0rBWZc=;
+	b=Ct3ZaVXNRJewoEf7wDuxrPtnTnacoY6cxZtmefKgJ1r/DtGhDCT1EEf7F7b+TlXMZB8w
+	 TbFeaFlCP19vPbXCku3qqXPbr6lyqWfunLoBb+eyn+a+ulDcvulB0Taq4EnjDFj9+mP2V
+	 u/3UHQwbm3XPr7RojGCMxUTikrIHUAGa3QXaba24A10XFIGtdEZlnNfHboouc9xzuUMxB
+	 I0yDxMHcq9gCmPUDOn6ZoTb0LaJdDcCHtdRN2OnzN+QqJ0Ih10qS5fDMaDvwaxXOuXoip
+	 yGjTs4FfNfeuxsJGA/NLTD5mCMB2CHA7lKCCoGTVChtrhGvrpIoFJWAY2Sbpa0WZ0cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amarulasolutions.com;
 	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aTDuW5dX;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=LqmBkKOz;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD38606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD38606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AED606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89AED606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aTDuW5dX
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso6418305e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:16:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=LqmBkKOz
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc20334795so5998115e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:16:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796984192; x=1797588992; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=90AVnZXi4C1BtXxy/SjNPpOMI7IEbVDNQHYgCAAXoCs=;
-        b=aTDuW5dX/DI95QyuRbx7he96tqUcwbJY983Xs8tNrVi9dy9HU3M3sm2THQTNhpKJMC
-         F5ONDRGZ9BXA7rHZtuqt3xc7MOz98s12aAm9pIsd/QUvPVZGmY9DRaHsS4ti9RSvrJJ9
-         MapIUFHOGgXm1rIDEWuIPdgF5aDHO2yEq/thU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796984192; x=1797588992;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=amarulasolutions.com; s=google; t=1796984194; x=1797588994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=90AVnZXi4C1BtXxy/SjNPpOMI7IEbVDNQHYgCAAXoCs=;
-        b=ULR1wy8uCXo7vErvJhJtAYAjUd57Il0JdSXGdw3KYV4lRkujodgRAFQNNdybkyZIn8
-         r6Hx1SVI0O14e68QJaqo5z080fuHcO8LQnNbSece/DVkBu2TFykeU4feYnQR3SQLdjbV
-         v0ja2rZMkz80BE1j0IPyE0WILdpUVBFAru7ctp48LVjD6coLsYTCF7RAKr1i7xXaM5uQ
-         ibKkw8gdahFqpFcDveoqzOr3ZMxB+sLudbRvIDPx4bbUFb2nI5O6CHLa6zwh6h5KbLgt
-         i697ce7vCoO0UWx/cCLTzJos3WmW919JENTqu81p2XTu2d3Yg4Guk48c3wkO/hjrpoUW
-         r6LQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpwjtuRmaaHAqsmiFErCEL2WbBz/nwUAvvLjCNerLgMkNh/NjmAMjBrhCPtT8T/mvWOsGoWw4+hPaQ2is=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8GyfNEN2I9MtqIcC5bxKOu/pMuPtdcQ2QSzPQiUTMhGyD7e+zx
-	YzJ+n7dXpKFyC/8x/oaAjfG931J3hQcrE+wFDupgvldczSAGErokt8zFr3AXessllkA=
-X-Gm-Gg: AZFdTZdAf3F15mf/t7GxP4kaeSoMenr9aReQXxvIoXkYXBt2ty25Edq+KeoT1yuMB6M
-	hP20Q8d6qUzkZdPb/gjABLRFK26aA5mnrHi+cBhD9ibABX6VgkveLRFZZvyvC1wDPguTV5zwDPO
-	BvaVxsaKk8NmX2Lvzs2VkFeO/SC/X08eDMKj6O/eiNeSt2lsZ99GpGYo1Ho0/rjcRyYFpGMQK14
-	N3ciKH4S+sT6bkfjxqKFZx5HwYCK5VC5EqkB8BkH2Uqw64lavTSj575ErM7S+BDA/5napvmcdZz
-	IzYaeyNVRo70L+uVCnQPjZyXTMqkGqX+JKwsmUXJ9XGLe6grRPgV7TOsRybt7P5wNhxDDW9q5l8
-	m+RrwAdQ+DRUoAR74F3GNpLcBFLMIAcOF1S3XiIq+nzr6PNlBCWcK/kGQDRdT9z7BVYvgw7nLxr
-	n+o9RXpbZVYSanB6lfxnmy7yuZuywRx8Rhcr50vGy37dwYJPQnMJDwCBh6KDtJkgvGFnHOOcC9G
-	IggtJpcbUpMgx1JSkVLnHNi/XCQoOCCHtkFF6D3wSK4yvBnyisUeq0mNSyBLOGAwt/4in8nMNNS
-	uuKjShzsWO72dQE8wyX1QnpxD522XqvGFDCJ7SKKsxKoct7TlGSXB4sLIiHBZ/jUx7RsGu8qEpa
-	0TKpfEguEPyHLqgfTKgtc5bcElsCtewmzNAqAz03WKKNbuWAoEwE=
-X-Received: by 2002:a05:600c:3f18:b0:4bc:23ab:9b84 with SMTP id 5b1f17b1804b1-4bc27b7486dmr33876785e9.16.1796984192029;
-        Fri, 11 Dec 2026 02:16:32 -0800 (PST)
+        bh=LN1RjoZs/YMjhzE7qZ5F90G1UuNdQ6ABBBp0S0rBWZc=;
+        b=LqmBkKOzjpZFkQCBANrhLcwFu4ITMRtpcm0iAYIgWB6svKy9nAhfcv7z90EySm6H5Q
+         T5gJ+ypkpFQmbgK9Dx4pRBPistzCwRBrE9IxzgwIWyMpvPDKjek+wfUJFP7XqQV8LESR
+         3F1CzKHJWd9EcJhEYsO0v+oXdvf/Q8UiPertg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796984194; x=1797588994;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LN1RjoZs/YMjhzE7qZ5F90G1UuNdQ6ABBBp0S0rBWZc=;
+        b=NmvJm3NL84X5f7VQ0FuCm2lRMoszo7rBsigF8vhYR6xqY+nissENSDGXTbjMOFnlNe
+         hiZIhNv+BrIcPa7hXcZZu4nQk9CCcRIRm9ifCm01DwoUbrgXFZdhVHC31AKe2SgZPNkU
+         kGBJc24DvJw+70F8kNzCc+t2sFnF4Eop66TPDsMT1tNau3m5MYwIGR4LZMqa/PEDMSK1
+         TMWHzdOJcGit51+1A4FEwgJxg4r2t/f2yHdtojpswgcAsuqfjszaBWi9KicjE2Mzs1ZL
+         J8sQeSOboM6N+MNZII5zj/7XaGQyDOrnHjEsgcr+X9dazmwuXs2myC5bgybkT389an3V
+         gYiA==
+X-Forwarded-Encrypted: i=1; AL+hErGE08FeNhx5+b3ascGGf9g2T1jJ3z7lMkCbE8Zui/ZmRp3s/Cc07JeyesIgqe79VZ+zVGsEf6GeXNmGjEQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86F0CiyUrAMYP8iGBvz99KtdnXNMPOE+AwV2lss87j8d5Yx9rg
+	AagD1HEM9WTRTfnnZiStZ03Ty4oxP7+UTSdiQQGcv6gIDg4R3TAQMZXSEDVLDOK5sl2zfgoRUWH
+	chrHd
+X-Gm-Gg: AZFdTZcWmUV8krnv6xzAyrvd/fXQoV6kBHChk8CJw93hF+IF21xVogqPSCTYSAhqgOt
+	FCX3/JPmDm9ecIS7r5DRXqDdtPnksaf1/l6At7sqEfIGFvHMNaM5MMksaDmnaLqK+PEyh5aAuO6
+	yaWQ/IowcN7/OXkL5ruL9cL0B4egA8iiCz1lIE2UQnBPqW1EGWJEpTfO1i3NP13Ebv+ug7m9/WX
+	1rhIJm51p74SYrLLr6FfAw+wqv9s9UwOtItrRWkyfolHrurXBMgWpwwLm5dc4asNd3l5kO065n9
+	0NcUwhsgX7YsClB7YpImQzArDewtqba1r/bMRRoEF9Z0P+pqfCWbUo4NgswaDdbgj2cusuz5Gcl
+	HvxVByneKF7Wj4B5eWcpjG/qnvyaHI2kG//lRqvsu3D0vkRGngyqRLtb70e2hF03y6xca+wapK4
+	PDoqOTz2FJJ90Gd3wxGW5MHe1vM4azAwYQZqF6IQWIK9drWQxVVsKmraIEbv380/TxlE14jrZ+w
+	JUkvVjP3NVQANozmDpDMs8YiHRmP765d2MKHveK2rXWO7iT+jHwWk5PQvkFENxXKOy4C2grNlRW
+	mkwtRObHzZkIUXKUXq6giCy0tg58quIxVG/B3MOJ6vmy3awL14sN/aRokkLwDnEGhPQx8MQWv10
+	XsUrw36dPzN6R7o+lJ4WEBWAr+vy1TY/3gsToNi7zVTEzaWZa4YL0VPb19Hl+zVGh5/GI2RB8kg
+	==
+X-Received: by 2002:a05:600c:6995:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bc27a450d9mr39668365e9.6.1796984194033;
+        Fri, 11 Dec 2026 02:16:34 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.amarulasolutions.com ([2.196.40.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm28907785e9.10.2026.12.11.02.16.29
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm28907785e9.10.2026.12.11.02.16.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:16:31 -0800 (PST)
+        Fri, 11 Dec 2026 02:16:33 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Maxime Ripard <mripard@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>
@@ -82,28 +85,19 @@ Cc: simon.holesch@bshg.com,
 	michael@amarulasolutions.com,
 	linux-amarula@amarulasolutions.com,
 	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Conor Dooley <conor+dt@kernel.org>,
 	David Airlie <airlied@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>,
 	Simona Vetter <simona@ffwll.ch>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
-	devicetree@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] drm/panel: synaptics-r63353: Fix the reset polarity
-Date: Fri, 11 Dec 2026 11:16:13 +0100
-Message-ID: <20261211101618.1473593-1-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH 1/2] drm/panel: synaptics-r63353: Fix the reset GPIO polarity
+Date: Fri, 11 Dec 2026 11:16:14 +0100
+Message-ID: <20261211101618.1473593-2-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211101618.1473593-1-dario.binacchi@amarulasolutions.com>
+References: <20261211101618.1473593-1-dario.binacchi@amarulasolutions.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,34 +109,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The reset line of the Synaptics R63353 panel is active low, as in the
-example of the binding, but the driver drives it with inverted values
-and the only board using it declares the line as active high.
+The reset line of the panel is active low, but the driver sets the
+GPIO to 0 to hold the panel in reset and to 1 to release it, so it
+only works with a device tree that declares the line as active high.
 
-Fix both. The two patches depend on each other, since the panel stays
-in reset when only one of them is applied. The board is the only user
-of the driver in mainline.
+Invert the values, so that 1 asserts the reset.
 
-The issue was pointed out by Maxime Ripard while reviewing the hw
-state readout RFC [1].
-
-Tested on the BSH SMM S2 PRO board.
-
-[1] https://lore.kernel.org/dri-devel/axly1SB9AOMERduQ@houat/
-
-
-Dario Binacchi (2):
-  drm/panel: synaptics-r63353: Fix the reset GPIO polarity
-  arm64: dts: imx8mn-bsh-smm-s2/pro: Fix the panel reset polarity
-
- .../boot/dts/freescale/imx8mn-bsh-smm-s2-display.dtsi     | 2 +-
- drivers/gpu/drm/panel/panel-synaptics-r63353.c            | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
+Fixes: 2e87bad7cd33 ("drm/panel: Add Synaptics R63353 panel driver")
+Reported-by: Maxime Ripard <mripard@kernel.org>
+Closes: https://lore.kernel.org/dri-devel/axly1SB9AOMERduQ@houat/
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
-base-commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
-branch: r63353-reset-polarity-misc
 
+ drivers/gpu/drm/panel/panel-synaptics-r63353.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/panel/panel-synaptics-r63353.c b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
+index d7f2499c961e..4992bffb923c 100644
+--- a/drivers/gpu/drm/panel/panel-synaptics-r63353.c
++++ b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
+@@ -88,7 +88,7 @@ static int r63353_panel_power_on(struct r63353_panel *rpanel)
+ 	}
+ 
+ 	usleep_range(300000, 350000);
+-	gpiod_set_value(rpanel->reset_gpio, 1);
++	gpiod_set_value(rpanel->reset_gpio, 0);
+ 	usleep_range(15000, 25000);
+ 
+ 	return 0;
+@@ -96,7 +96,7 @@ static int r63353_panel_power_on(struct r63353_panel *rpanel)
+ 
+ static int r63353_panel_power_off(struct r63353_panel *rpanel)
+ {
+-	gpiod_set_value(rpanel->reset_gpio, 0);
++	gpiod_set_value(rpanel->reset_gpio, 1);
+ 
+ 	/*
+ 	 * Sharp requires 300 ms after the reset and 300 ms more
+@@ -138,7 +138,7 @@ static int r63353_panel_activate(struct r63353_panel *rpanel)
+ 	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
+ 
+ 	if (dsi_ctx.accum_err)
+-		gpiod_set_value(rpanel->reset_gpio, 0);
++		gpiod_set_value(rpanel->reset_gpio, 1);
+ 
+ 	return dsi_ctx.accum_err;
+ }
+@@ -261,7 +261,7 @@ static int r63353_panel_probe(struct mipi_dsi_device *dsi)
+ 	if (IS_ERR(panel->avdd))
+ 		return PTR_ERR(panel->avdd);
+ 
+-	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(panel->reset_gpio)) {
+ 		dev_err(dev, "failed to get RESET GPIO\n");
+ 		return PTR_ERR(panel->reset_gpio);
 -- 
 2.43.0
 
