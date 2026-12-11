@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012128;
-	b=KfaZFBHZncraGdHZmQzve56Cs7L4M8x+pF0tN6ylFcQQa4bRJsKfkpoXZE4Xt02+B9EH
-	 iWzZmtV7UAsa6n6pom0PwxPMBa6Oix/ps8ggQ/Cu3aQjR+RDn3EuXzRArf4lbJbhclblg
-	 dsZoS/VIxzX3JAKkYYNv7opxp0MSoN3pFR8jnhnEm5Sd4ppq4QQBd5JQ476TVWNUoeJop
-	 TZhwr83CYWskRrh9DTgduAGwdtjjB/JBd5uCokJ38JYWzrY/v1s5KnhkTmO9rCn0TDBo7
-	 RUL0j+dckrpY/z+gN9TKCh+RTTFfywU11VuInaei6yUz3TQlQ6CYZj/XSDMmXxzfm7g==
+	t=1797012137;
+	b=a4GjMgVottpkFyxsLvzMrG8MyxyFlM/s9MRpj2I87dNygV5gCHPOSMX/zA5YBx/iWaXU
+	 ySGiu+t8rTPUViUtRHQmT6KVvzjCr+jPDC/TPKnFMuDZFkl2zuuEKEwQm0CJHSconG/NR
+	 nzxEHG/aK3mhgY7QQsH/A2gdDr3PxPzFVqOFsD2vRQs8kNi6wssC/w0vfk1ThQOCMYmG9
+	 BLpRWnZA9YU+4pNOppR0Fye0qcTqvgmrrB6+H1/f+M7Q21Nr+9SiL04/ioCTwrn818QvL
+	 vHavzjhAXuPa2BG79Ivo2C13HO8DhGfnAts6XoSVh0vKanWg5gW/xowGDGFD/648JmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=tiu8x2H1MWdQe9eYYBa/rYEIrSSGGJREbgkxwBLUY7c=;
-	b=aKNg9h8Ti/eCtN5tQpXkW80tVJT2XIhvso2IObdFZktCxv73dn/l6Q1V2tPLytroiRKq
-	 n5vol8hIX5vLGH1PB0KWR9dia9p9bxRAbg6+ycpIREQCLOuKGdNX3eDcJjlE50rQ+k3fr
-	 YMHzV+XlMxBhNjqgHWCCGCp0a/SKDyaWReSXqoIWyMkNZgocgMkqETji6KSTS1qOvgaV5
-	 eYCkjc7s4JvmIH9XAe6Bpox7ajB/V8MBzvWJf1puzWYOiNZeZRdSz4lh/ZKMh4a1s1fEp
-	 s6SaYAimZH/r6WAd+nEdkFUQ5c1D9Ouzb1KAxFqRV/VEbTP8O66KIuwjrI/qZLyn3Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012137;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2dqPrNA55xnWFoBFNdtP2np6DYxawusOYd48G2ye2t8=;
+	b=RaZ0RvikHULdkF4c5IzuGbAN/HU6IObNoezyzRRfp+ezjt0bE+Diy7b4dACnyMpepdNj
+	 a/e2j4+Ywh0tuM0NjmQzxz3sLmnAHE5wumbEUSN1k+RQPCGgY3Ao5veS5zc5hjRMj3fey
+	 PyYpw1DL06xw/S7wzsbiiVd5Shaug3aNjqB21D5vv3Vuap4P00RGwMOrX1deh2lFfEGAS
+	 nOzScvgGUP2hx/k2Lrze1RaxWwkZjW7paZMTaUXmk0rVA7CIduNOVefGosU4TSGWNfdfo
+	 FGxTDTcCg3LQg7IhrWXmFCzPt4gTVfhgPgSym0f1/RF11C9nQYQh8vPGBhzdN8gbPnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Bfd6pj/7";
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMJI9d7c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1813C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1813C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A03606A31D;
+	Fri, 11 Dec 2026 18:02:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bfd6pj/7
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e12426e874so98929b3a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:02:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797012127; x=1797616927; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tiu8x2H1MWdQe9eYYBa/rYEIrSSGGJREbgkxwBLUY7c=;
-        b=Bfd6pj/7ecIFmXSuz7lcYv+tH+ri3F6j2Df1f1UEy7//nH3dR3O5GrbHbu18GcLBc2
-         3VRkO2GFZnByPfBwtp0JdY3c4FFWb2SvfJrvahHK+aMuVuSBPd7t6M0d282mcanQWlbz
-         fNNrdYMqC2QxNejpu5MJdY603G9wGP9CeWctkiPeC1vp72coAIK8oY+GwvUqmLnIgXx1
-         CGWoPso3IhXUxVd826uH8x6ObivRB90WWK2VQRS+FPrR/flWP7zgECJi7kR36T/y/FfE
-         OO8MgxFPOyv+bhlmdbENiDYfFv/8xLwMitLezwtf9UoOs48wRhqKB/9ULsfmfDbEgpcZ
-         P1cA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797012127; x=1797616927;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tiu8x2H1MWdQe9eYYBa/rYEIrSSGGJREbgkxwBLUY7c=;
-        b=F4klaQDlMEQVB6XUypG+nLY4txWjZcOyNPJitajL+SNxzmDbwma2DdZxiA++I7iE3P
-         0X8SREVhoZhQ8qh9ksUQ8x71BMR+jkPmmbADK0v2Om8PP3loP66c2yY7PnbEsH2Dyfra
-         XoVqT7BTW1n2i3CHIhES2BmvNSkZa7vbtv99QvLAet/cH+XfO2TVArUPWJN4DX2SkhPF
-         iNNuBK75y53tiFWH7kgj3vLEhn/9fAfMZ3dBo146s8Wl+2u0Ur/uzNZ63TI44Op0RFgN
-         O9atDEXhWXMnemZ0AuI5DucemxeDufl75SQ2ApPik6rgG7F9GV9LQzJUHMfU7OafJYmk
-         gnqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXotO7JvzlwWFg3/O62xVoxQjBOtegme8PU6VB1RkDIkJPM105jOzC59gyp/BN0wjSpw7Cs1+hIjoSaQY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+V9w8aAI/9BohYF52XLzxshIzW8aQp9iP9/Qz1XMhS2HryUhb
-	EaRMOiuHGLBwVg4IpWh9wUc1JmimgXlPj9xKDOcr5HHKTsxTOXWn3u4q
-X-Gm-Gg: AZFdTZcvATF1bDKySBbnPnAggzWgqlWKRujjKVuKRhKsMu/YqYRLxn/7alJPN9mUHHX
-	0hR3Ocsv6Pi0sKRhRpMhNoLmDrqkwTRx/rwGams9QjJUMOTSxR0MWO3gyAViwr4lSnTNpkshRS7
-	J2zl5ALttSs50D4v5WYVQ3xwozrznP8VLfvD6/JgQE0CJ+YF3Pkhl6bmUIIYQQ6NmAFLzzCg5n6
-	EccmOYrEtd/gUCryhGN2C0GX9vvH9wdJEFqpVTQ4wxEJT41F1kiqLR46yRoGKQ4iyZ71URA5rwF
-	GyccaFiJPWvw8ViST3CRbIFphdb7uigT12xqsXjb1h9L101ajcgoEZoCTxXEXhtVdgjhm9PcDYW
-	r0LX5kznickK0secd68tXE2Dk0WDV+93/Lbl8WSg/NXVnQGGI9pVDoTosmC/ifg6f0Bw6Y7d6Ae
-	t+No7mJMUhfvcO2DndepDmbL3Y14EyoUbGsZIn2hMtuOUw/sQ5aNQjCb/y8zgjnf3A9LU14Zb+4
-	yHd+yGyk53MjCcjGk3eQdEXNa87KLOJskHoX/Q4tedBN4PsGOkoS896eqCc+ULl2jpWQzmt+U0r
-	zLBD95RDlX5u0OatyGpCHqM37DmHxwlLEwcF
-X-Received: by 2002:a17:903:324e:b0:2f3:fd09:ddad with SMTP id d9443c01a7336-2f49a3722d6mr2738475ad.0.1797012126578;
-        Fri, 11 Dec 2026 10:02:06 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a2e25sm23108705ad.50.2026.12.11.10.02.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:02:06 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sat, 12 Dec 2026 03:02:00 +0900
-Subject: [PATCH v2] md/raid10: check r10bio and mirrors sizes against
- KMALLOC_MAX_SIZE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMJI9d7c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 277691F01562;
+	Fri, 11 Dec 2026 18:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797012137;
+	bh=2dqPrNA55xnWFoBFNdtP2np6DYxawusOYd48G2ye2t8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SMJI9d7c5I2B6LYu/NoL6n91VFXVAYDfk7wwIW/SbzFNL7t/HflgMqQDkxEaZ/T+T
+	 AvPoE2Dv5vE6/e6Cn6Potcc4dNf7QVkhbXS2dxlhHlZWy1/HDby6WkQKNhkgF+33gJ
+	 kMJGgf2+qG7/QdEovwfZmMNTrgGD79cO7hb+fSdpkuvO/ciXjMldXCi7up9hTcV5d2
+	 Qx4AdYyTxIUfNv7I79YG/RfRk/NGiwe7uAKRIEeg6AMBy0LWwXgDbLZIAXSNyihPZ5
+	 LZqR6WYtvKVTbbFGJg6CrXc14B/j15/oIarK2e9LnSy6mjALijMXUogAq520kSQu+k
+	 nb7JuJa0pibAw==
+Message-ID: <sashiko-outbox-264205@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 38/58] cgroup/cpuset: Refuse a partition change that
+ moves a deadline task
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <3780fc85db5f7de134271a458c5d5cea71c80964.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <3780fc85db5f7de134271a458c5d5cea71c80964.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,173 +61,373 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-md-raid10-r10bio-pool-limit-v2-1-7f07caab60d7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTslM1QRV71HcaFmogPGSCJiE
- e9e6gm6/Yv3T8iSVDI05oQku2aNCzSGCwPD1C2joDpoDLDlipgYg8PUqSOLiWyvEdcYZ5w16Ia
- 1l9J7Gp5cOygMrEm8Hrf+bgsDk+Ytps892+lX/3N3QkLpXekrtiJeXmPodH4MMUB7XdcXzVlnc
- MYAAAA=
-X-Change-ID: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
- Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, 
- Coly Li <colyli@suse.de>
-Cc: Song Liu <songliubraving@fb.com>, linux-raid@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com, 
- Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797012124; l=5187;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=fnmHfA6VFJWsiatmP2VdM9VH9FcfAJYfU/pu8PcJZeQ=;
- b=eLKuID9G6EVAyFfCD5lklYkY2dGrXroG83Lz9Xu+04t70UNSZB6NXZp81nHonZWOKWWq+XbZS
- fYahG689mz6DyiGEKcARVSawX4BvcIXxqZLfnh9yLWwKAFL/hx3O9W3
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
+Date: Fri, 11 Dec 2026 18:02:16 +0000
 
-For non-persistent RAID10 arrays, mddev->raid_disks is not bounded by
-mddev->max_disks before raid10_run(). In setup_conf() and
-create_r10bio_pool(), a large raid_disks value (such as 131075) causes
-calc_r10bio_size(raid_disks) to exceed KMALLOC_MAX_SIZE (or overflow
-int), triggering WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags) in
-___kmalloc_large_node() when mempool_create_kmalloc_pool() allocates
-elements. Even larger values can likewise exceed KMALLOC_MAX_SIZE when
-allocating conf->mirrors or conf->mirrors_new.
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [Medium] cgroup/cpuset: wrong offer mask in
+  dl_tasks_keep_parts_below()
+- [Medium] cgroup/cpuset: missing ancestor masks in
+  dl_tasks_keep_valid()
+- [Medium] cgroup/cpuset: missing cpu_active_mask in
+  dl_tasks_keep_parts_below()
+- [Medium] cgroup/cpuset: missed nested invalidations in
+  dl_tasks_keep_parts_below()
+- [Medium] cgroup/cpuset: spurious EBUSY from
+  dl_tasks_keep_parts_below() on invalidation
+- [Medium] cgroup/cpuset: dl_tasks_keep_without() misses child isolated
+  CPUs in gives
+- [Medium] cgroup/cpuset: dl_tasks_keep_without() misclassifies newly
+  onlined CPUs
+- [Medium] cgroup/cpuset: dl_tasks_keep_without() omits early
+  dl_tasks_hold_bw() check
+- [Medium] cgroup/cpuset: dl_tasks_keep_without() leaves xcpus in
+  pending for PRS_ROOT
+- [Low] cgroup/cpuset: redundant dl_tasks_keep_without() scans on
+  partition updates
+--
 
-Switch calc_r10bio_size() to return size_t using struct_size_t() so
-overflow saturates to SIZE_MAX, reject sizes exceeding KMALLOC_MAX_SIZE
-in create_r10bio_pool() and alloc_r10bio(), and validate both the r10bio
-and mirrors allocation sizes in setup_conf() and raid10_check_reshape()
-before allocating.
+commit 390f8bb011373b08786814b617f0206552db3392
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Verified under ARCH=um with CONFIG_MD_RAID10=y and CONFIG_BLK_DEV_RAM=y:
-running SET_ARRAY_INFO(level=10, raid_disks=131075, not_persistent=1)
-followed by RUN_ARRAY triggers the ___kmalloc_large_node() WARNING
-before this patch and cleanly returns -ENOMEM without any warning after
-applying it.
+cgroup/cpuset: Refuse a partition change that moves a deadline task
 
-Reported-by: syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0b6aa84041fda6dffa9d
-Fixes: c2968285925a ("md/raid10: extend r10bio devs to raid disks")
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
----
-Note: An LLM (Gemini) was used to help analyze the report and draft the
-reproducer and commit message; all changes were reviewed, verified, and
-signed off by the submitter.
----
-Changes in v2:
-- Only add mddev->delta_disks in raid10_check_reshape() when
-  mddev->reshape_position == MaxSector to avoid double-counting
-  mid-reshape (reported by Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261212-md-raid10-r10bio-pool-limit-v1-1-ebd5f620eefe@gmail.com
----
- drivers/md/raid10.c | 42 +++++++++++++++++++++++++++++++++---------
- 1 file changed, 33 insertions(+), 9 deletions(-)
+This commit adds deadline root-domain checks to cpuset v2 partition
+updates, invalidating a partition with PERR_DLTASK or returning -EBUSY on
+cpuset.cpus and cpuset.cpus.exclusive writes when a partition change would
+move a deadline task out of the root domain accounting its bandwidth.
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 066c43154497..75bb8f7952b9 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -10,6 +10,7 @@
-  */
- 
- #include <linux/slab.h>
-+#include <linux/overflow.h>
- #include <linux/delay.h>
- #include <linux/blkdev.h>
- #include <linux/module.h>
-@@ -103,21 +104,27 @@ static inline struct r10bio *get_resync_r10bio(struct bio *bio)
- 	return get_resync_pages(bio)->raid_bio;
- }
- 
--static inline int calc_r10bio_size(unsigned int raid_disks)
-+static inline size_t calc_r10bio_size(size_t raid_disks)
- {
--	return offsetof(struct r10bio, devs[raid_disks]);
-+	return struct_size_t(struct r10bio, devs, raid_disks);
- }
- 
- static mempool_t *create_r10bio_pool(unsigned int raid_disks)
- {
--	int size = calc_r10bio_size(raid_disks);
-+	size_t size = calc_r10bio_size(raid_disks);
-+
-+	if (size > KMALLOC_MAX_SIZE)
-+		return NULL;
- 
- 	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
- }
- 
- static struct r10bio *alloc_r10bio(unsigned int raid_disks, gfp_t gfp_flags)
- {
--	int size = calc_r10bio_size(raid_disks);
-+	size_t size = calc_r10bio_size(raid_disks);
-+
-+	if (size > KMALLOC_MAX_SIZE)
-+		return NULL;
- 
- 	/* allocate a r10bio sized for current geometry */
- 	return kzalloc(size, gfp_flags);
-@@ -3796,6 +3803,7 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 	int err = -EINVAL;
- 	struct geom geo;
- 	int copies;
-+	size_t nr_mirrors;
- 
- 	copies = setup_geo(&geo, mddev, geo_new);
- 
-@@ -3812,13 +3820,20 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 	}
- 
- 	err = -ENOMEM;
-+	nr_mirrors = size_add(mddev->raid_disks,
-+			      mddev->delta_disks < 0 ?
-+			      0 - (size_t)mddev->delta_disks : 0);
-+	if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
-+	    array_size(sizeof(struct raid10_info), nr_mirrors) >
-+	    KMALLOC_MAX_SIZE)
-+		goto out;
-+
- 	conf = kzalloc_obj(struct r10conf);
- 	if (!conf)
- 		goto out;
- 
- 	/* FIXME calc properly */
--	conf->mirrors = kzalloc_objs(struct raid10_info,
--				     mddev->raid_disks + max(0, -mddev->delta_disks));
-+	conf->mirrors = kzalloc_objs(struct raid10_info, nr_mirrors);
- 	if (!conf->mirrors)
- 		goto out;
- 
-@@ -4242,10 +4257,19 @@ static int raid10_check_reshape(struct mddev *mddev)
- 	kfree(conf->mirrors_new);
- 	conf->mirrors_new = NULL;
- 	if (mddev->delta_disks > 0) {
-+		size_t nr_mirrors = mddev->raid_disks;
-+
-+		if (mddev->reshape_position == MaxSector)
-+			nr_mirrors = size_add(nr_mirrors, mddev->delta_disks);
-+
-+		if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
-+		    array_size(sizeof(struct raid10_info), nr_mirrors) >
-+		    KMALLOC_MAX_SIZE)
-+			return -ENOMEM;
-+
- 		/* allocate new 'mirrors' list */
--		conf->mirrors_new =
--			kzalloc_objs(struct raid10_info,
--				     mddev->raid_disks + mddev->delta_disks);
-+		conf->mirrors_new = kzalloc_objs(struct raid10_info,
-+						 nr_mirrors);
- 		if (!conf->mirrors_new)
- 			return -ENOMEM;
- 	}
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 1a19b39530f2b..7cc8577179958 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
 
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
+[ ... ]
 
-Best regards,
--- 
-Masaharu Noguchi <nogunix@gmail.com>
+> @@ -1199,6 +1200,128 @@ static void effective_cpus_below(struct cpuset *c=
+p, struct cpuset *from,
+>  	}
+>  }
+> =20
+> +static bool dl_tasks_keep_without(struct cpuset *root, struct cpuset *pa=
+rt,
+> +				  const struct cpumask *xcpus,
+> +				  const struct cpumask *gives, bool enable)
+> +{
+> +	struct cpumask *new_cpus =3D dl_keep_cpus, *pending =3D NULL, *leaving =
+=3D NULL;
+> +	struct cgroup_subsys_state *pos_css;
+> +	struct cpuset *cp;
+> +	bool keep =3D true;
+> +
+> +	lockdep_assert_cpuset_lock_held();
 
+[Severity: Medium]
+Should dl_tasks_keep_without() return true immediately when
+!dl_tasks_hold_bw()?
+
+Unlike dl_tasks_keep_invalid(), dl_tasks_keep_valid(), and
+dl_tasks_keep_parts_below(), it walks all non-partition descendants of
+root (often top_cpuset) and runs effective_cpus_below() under a continuous
+rcu_read_lock() before dl_tasks_keep_cpus() checks dl_tasks_hold_bw().
+During CPU hotplug (cpuset_handle_hotplug() ->
+cpuset_hotplug_update_tasks()) or update_cpumasks_hier(), each invalid or
+remote partition repeats that full hierarchy walk even when no deadline
+tasks exist or admission control is disabled.
+
+[ ... ]
+
+> +	if (root->partition_root_state =3D=3D PRS_ROOT ||
+> +	    root->partition_root_state =3D=3D PRS_ISOLATED) {
+> +		pending =3D dl_pending_cpus;
+> +		cpumask_copy(pending, root->effective_cpus);
+> +		/*
+> +		 * The CPUs that @part gives back join the root domain of
+> +		 * @root too. If @part is isolated, leave them out of
+> +		 * @pending: they are in def_root_domain now, and leave it at
+> +		 * the rebuild. With them in @pending, a task counted in
+> +		 * def_root_domain would be kept by them.
+> +		 */
+> +		if (gives && part->partition_root_state !=3D PRS_ISOLATED) {
+> +			cpumask_or(pending, pending, gives);
+> +			cpumask_and(pending, pending, cpu_active_mask);
+> +		}
+> +		if (root =3D=3D &top_cpuset)
+> +			cpumask_and(pending, pending,
+> +				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
+> +	}
+
+[Severity: Medium]
+Should xcpus be subtracted from pending when root->partition_root_state is
+PRS_ROOT?
+
+dl_task_keeps_root_domain() expects pending to hold only the CPUs remaining
+in root's root domain after the change.  Keeping xcpus in pending lets
+cpumask_intersects(span, pending) succeed even when xcpus removes every CPU
+of a deadline task's current root domain.
+
+For example, if a valid PRS_ROOT partition R on CPUs 1-2 (holding 140%
+deadline bandwidth) grows to CPUs 1-3 while having an invalid child
+partition P on CPUs 1-2, update_cpumasks_hier() re-enables P via
+dl_tasks_keep_without(R, P, {1, 2}, NULL, true).  Because {1, 2} remains
+in pending, R shrinks to CPU 3 and its 140% bandwidth is placed into a
+1-CPU root domain without an admission check.
+
+Subtracting xcpus from pending when root->partition_root_state =3D=3D PRS_R=
+OOT
+fixes this while keeping the same-write parent-growth case working when
+xcpus is a proper subset of root's old CPUs.
+
+> +	/*
+> +	 * An isolated partition can give CPUs back to a parent that is not
+> +	 * isolated. The rebuild then takes them out of the default root
+> +	 * domain, except those that isolcpus=3D"domain" isolates. A task
+> +	 * counted in the default root domain must keep a CPU of its new
+> +	 * mask that stays there.
+> +	 */
+> +	if (gives && part->partition_root_state =3D=3D PRS_ISOLATED &&
+> +	    root->partition_root_state !=3D PRS_ISOLATED) {
+> +		leaving =3D dl_leaving_cpus;
+> +		cpumask_and(leaving, gives,
+> +			    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
+> +	}
+
+[Severity: Medium]
+Does checking only part->partition_root_state =3D=3D PRS_ISOLATED miss CPUs=
+ in
+gives that belong to an isolated child partition?
+
+A valid PRS_ROOT partition can have a PRS_ISOLATED child whose CPUs are in
+isolated_cpus and def_root_domain.  When part returns those CPUs to a
+non-isolated parent root, partition_xcpus_del() un-isolates them via
+isolated_cpus_update(), so they leave def_root_domain at rebuild.
+
+Because part->partition_root_state is PRS_ROOT, dl_tasks_keep_without()
+adds gives to pending and keeps leaving NULL, allowing a deadline task in a
+sibling cpuset under root to be moved out of def_root_domain without
+admission control.  Filtering gives against isolated_cpus (excluding it
+from pending and setting leaving to gives & isolated_cpus &
+housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT) when root is not isolated) would
+cover isolated descendants too.
+
+[ ... ]
+
+> @@ -2171,10 +2318,13 @@ static int update_parent_effective_cpumask(struct=
+ cpuset *cs, int cmd,
+>  				}
+>  				rcu_read_unlock();
+>  			}
+> -			if (exclusive)
+> -				deleting =3D !cpumask_empty(tmp->delmask);
+> -			else
+> +			if (!exclusive)
+>  				part_error =3D PERR_NOTEXCL;
+> +			else if (!dl_tasks_keep_without(parent, cs, tmp->delmask,
+> +							NULL, true))
+> +				part_error =3D PERR_DLTASK;
+> +			else
+> +				deleting =3D !cpumask_empty(tmp->delmask);
+>  		}
+>  	}
+
+[Severity: Medium]
+Can a CPU hotplug online still move a deadline task out of def_root_domain
+through this path?
+
+Offline CPUs remain attached to def_root_domain (with their bits set in
+def_root_domain.span via rq_attach_root()) until
+rebuild_sched_domains_cpuslocked() runs at the end of
+cpuset_handle_hotplug().  When a housekeeping CPU comes online,
+cpuset_handle_hotplug() adds it to top_cpuset.effective_cpus and calls
+cpuset_hotplug_update_tasks() -> dl_tasks_keep_without() before that
+rebuild.
+
+Because gives is NULL, leaving is NULL and the newly onlined CPU is placed
+in pending.  If an invalid partition becomes valid on top_cpuset's old CPUs
+and pushes a deadline task counted in def_root_domain onto the newly
+onlined CPU, dl_task_keeps_root_domain() sees that CPU in
+def_root_domain.span, allows the partition to activate, and the rebuild
+then moves the CPU into top_cpuset's root domain without an admission
+check.
+
+[ ... ]
+
+> @@ -2594,6 +2747,261 @@ static bool dl_tasks_keep_root_domain(struct cpus=
+et *cs, struct cpuset *trialcs,
+>  	return keep;
+>  }
+> =20
+
+[ ... ]
+
+> +static bool dl_tasks_keep_valid(struct cpuset *cs, struct cpuset *trialc=
+s,
+> +				struct tmpmasks *tmp)
+> +{
+> +	struct cpuset *parent =3D is_remote_partition(cs) ? &top_cpuset : paren=
+t_cs(cs);
+> +
+> +	if (!is_partition_valid(cs) || !dl_tasks_hold_bw() ||
+> +	    !dl_partition_write_invalidates(cs, trialcs, tmp))
+> +		return true;
+> +	cpumask_or(tmp->new_cpus, parent->effective_cpus, cs->effective_xcpus);
+> +	cpumask_and(tmp->new_cpus, tmp->new_cpus, cpu_active_mask);
+> +	return dl_tasks_keep_invalid(cs, trialcs->cpus_allowed, tmp->new_cpus);
+> +}
+
+[Severity: Medium]
+For a remote partition, does dl_tasks_keep_valid() miss intermediate
+ancestors' cpus_allowed masks when computing parent_cpus?
+
+A remote partition always has at least one non-partition ancestor between
+top_cpuset and cs, and on invalidation reset_partition_data() and
+update_cpumasks_hier() compute cs->effective_cpus from
+parent_cs(cs)->effective_cpus rather than top_cpuset.effective_cpus.
+
+With isolcpus=3Ddomain,1, if member ancestor A has cpus_allowed =3D 0 and c=
+hild
+remote PRS_ISOLATED partition cs (holding a deadline task in
+def_root_domain) has cpus_allowed =3D 1,2, an invalidating write to cs pass=
+es
+top_cpuset's CPUs as parent_cpus.  dl_tasks_keep_invalid() sees CPU 1
+staying in def_root_domain and allows the write, even though cs inherits
+CPU 0 from A and moves the task into top_cpuset's root domain without
+admission control.
+
+Applying effective_cpus_below(parent_cs(cs), &top_cpuset, tmp->new_cpus)
+for remote partitions would reflect the actual post-invalidation parent
+mask.
+
+[ ... ]
+
+> +static bool dl_tasks_keep_parts_below(struct cpuset *cs, struct cpuset *=
+trialcs,
+> +				      struct tmpmasks *tmp)
+> +{
+> +	const struct cpumask *offer =3D is_partition_valid(cs) ?
+> +				      trialcs->effective_xcpus : trialcs->cpus_allowed;
+
+[Severity: Medium]
+Is trialcs->cpus_allowed the right offer mask when cs is not a valid
+partition?
+
+Any valid partition below a member or invalid partition is a remote
+partition, which derives its exclusive CPUs from parent->effective_xcpus
+via compute_excpus(), not from cpus_allowed.  Using trialcs->cpus_allowed
+allows a cpuset.cpus.exclusive write on member cs to invalidate a child
+remote partition without checking its deadline tasks (bypassing admission
+control), and causes spurious -EBUSY errors on unrelated cpuset.cpus writes
+when cs->cpus_allowed is empty or disjoint from the remote partition.
+
+Two related issues remain on this remote-partition path: tmp->new_cpus
+passed as parent_cpus to dl_tasks_keep_invalid() is derived from offer
+rather than parent_cs(cp)->effective_cpus after cp returns its CPUs to
+top_cpuset, and shrinking cs->effective_xcpus so a remote PRS_ISOLATED
+child gives housekeeping CPUs back to top_cpuset without becoming invalid
+is not checked against top_cpuset's deadline tasks.
+
+> +	struct cgroup_subsys_state *pos_css;
+> +	bool keep =3D true, nocpu =3D false;
+> +	struct cpuset *cp;
+> +
+> +	if (!dl_tasks_hold_bw())
+> +		return true;
+> +	/* Would the child partitions of @cs take all its CPUs? */
+> +	if (is_partition_valid(cs) && partition_is_populated(cs, NULL)) {
+> +		cpumask_clear(tmp->delmask);
+> +		rcu_read_lock();
+> +		cpuset_for_each_child(cp, pos_css, cs) {
+> +			if (is_partition_valid(cp))
+> +				cpumask_or(tmp->delmask, tmp->delmask, user_xcpus(cp));
+> +		}
+> +		rcu_read_unlock();
+> +		cpumask_and(tmp->new_cpus, offer, cpu_active_mask);
+> +		nocpu =3D cpumask_subset(tmp->new_cpus, tmp->delmask);
+> +	}
+> +	rcu_read_lock();
+> +	cpuset_for_each_descendant_pre(cp, pos_css, cs) {
+> +		bool gone, child =3D parent_cs(cp) =3D=3D cs;
+> +
+> +		if (cp =3D=3D cs || !is_partition_valid(cp))
+> +			continue;
+> +		gone =3D !cpumask_intersects(cp->effective_xcpus, offer);
+
+[Severity: Medium]
+Should gone also intersect with cpu_active_mask?
+
+effective_xcpus can include offline CPUs.  If shrinking cs leaves a
+populated descendant partition cp with only an offline CPU in offer, gone
+is false and cp is skipped, but update_cpumasks_hier() ->
+tasks_nocpu_error() then invalidates cp with PERR_NOCPUS and moves its
+deadline tasks into the parent's root domain without admission control.
+
+> +		if (!gone && !child)
+> +			continue;
+
+[Severity: Medium]
+Can a write to cs invalidate a grandchild or deeper partition even when
+gone is false?
+
+nocpu and dl_part_hk_conflict() are only evaluated for immediate children
+of cs, and this check skips deeper valid partitions whenever !gone.  In a
+three-level hierarchy cs -> P1 -> P2 where P1 and P2 both hold deadline
+tasks, shrinking cs so P1 has no CPUs left outside P2 causes
+compute_partition_effective_cpumask() to invalidate P2 with PERR_NOCPUS,
+merging P2's deadline tasks into P1's root domain without an admission
+check.
+
+The same gap misses nested PERR_HKEEPING invalidations on a grandchild
+isolated partition, and misses a descendant remote partition invalidated by
+remote_cpus_update() when expanding its effective_xcpus fails.
+
+> +		cpumask_and(tmp->new_cpus, offer, cpu_active_mask);
+> +		if (!child)
+> +			cpumask_and(tmp->new_cpus, tmp->new_cpus,
+> +				    parent_cs(cp)->effective_cpus);
+
+[Severity: Medium]
+Does running dl_tasks_keep_parts_below() when cs itself is being
+invalidated cause spurious -EBUSY errors?
+
+When an empty cpumask is written to a PRS_ISOLATED partition P sitting
+between a PRS_ISOLATED parent GP and a PRS_ISOLATED child C (holding a
+deadline task in def_root_domain), dl_tasks_keep_valid() already checks P
+and its subtree against GP's CPUs and returns true because the task stays
+in def_root_domain.  update_cpumask() and update_exclusive_cpumask() then
+still call dl_tasks_keep_parts_below(), which sees an empty offer, passes
+an empty tmp->new_cpus as parent_cpus to dl_tasks_keep_invalid(C, ...),
+and rejects the write with -EBUSY.
+
+[ ... ]
+
+> @@ -2626,7 +3034,10 @@ static int update_cpumask(struct cpuset *cs, struc=
+t cpuset *trialcs,
+>  	if (alloc_tmpmasks(&tmp))
+>  		return -ENOMEM;
+> =20
+> -	if (!dl_tasks_keep_root_domain(cs, trialcs, tmp.new_cpus)) {
+> +	if (!dl_tasks_keep_root_domain(cs, trialcs, tmp.new_cpus) ||
+> +	    !dl_tasks_keep_given_back(cs, trialcs, &tmp) ||
+> +	    !dl_tasks_keep_valid(cs, trialcs, &tmp) ||
+> +	    !dl_tasks_keep_parts_below(cs, trialcs, &tmp)) {
+>  		free_tmpmasks(&tmp);
+>  		return -EBUSY;
+>  	}
+
+[Severity: Low]
+Can the partition validation and dl_tasks_keep_without() checks be computed
+once per write instead of repeating them up to three times?
+
+On a valid partition update that adds and removes CPUs in update_cpumask()
+or update_exclusive_cpumask(), dl_tasks_keep_given_back(),
+dl_tasks_keep_valid() -> dl_partition_write_invalidates(), and
+partition_cpus_change() -> remote_cpus_update() /
+update_parent_effective_cpumask() run dl_tasks_keep_without() three times
+with the same arguments (and validate_partition() twice).  When deadline
+tasks exist, each scan walks all non-partition descendants of the parent
+and acquires css_set_lock per task in css_task_iter_next() while holding
+cpuset_mutex and cpus_read_lock().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D38
