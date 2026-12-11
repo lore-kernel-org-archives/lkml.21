@@ -1,104 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984139;
-	b=0F7gUUN73aC7thhjJA1pm+6dPmoO8zavHu3xRGVdPHNt9b6b05tECubpvoeZAh1dvMt0
-	 moRHUiumCnAz2CDwsZE6xiVJmn5bIBYYsHU8i0LefbdWF/1x2lQPpSGY83DxGZYiE8dnH
-	 /KFqyfrhwqr+MYHKAkYgiYQ1EOCEnY8bGQ9nNC8e/MUKAOrctumC4f9mixmMZfp6IaZ60
-	 Hzr1PcE4vnt9jsewI70LNCz2Ld39kcA62OesVyYtsbFkRjGJRgJWDBkpLeQ34ss81WwzC
-	 hSYXfEBBza9j+lXyE3uwvNZkzsZ0DUNut8iNHk0Jebf1GcrLRotPaOEx9W5qnDKMAiA==
+	t=1796984194;
+	b=JVDjoolsPCFyxfECetWLivjqicwrTSaqR2Z1nEImrv5M34UCtDfAFirT8BWh0QOJi/cH
+	 GmoQ0NsxHJYKkcR+TcAFdvnONcuiEJppPjfGajjcdrHiwIJPj6jSfVBTxeicCg+G6I4+V
+	 0AHaVaOBwi7vd+/I6HI8Z896LpCRdSejc4Zc6LzmHCB3R7K7BcI34uHQFPl4rip0+TJE+
+	 zvmcLIi2kRkCGSnUfXxi49bMSLAoMwTqvSA9HRp+Pf54WESHloGT9A8U2YY7WQ2bqfO6y
+	 wKACObajIEF7at0v7JyP0a0YEqEANolAaswn5m8Vc4yIFwFIcsPl8f7BkArrnpVS1QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984194;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5Jaw906u06wTU0shvbYGOaZYhxAf+U2tN2KckBSOdVM=;
-	b=Ax7ea8HlF/ewoD122UZ/ajXNQbiRUfkS0txkP6m0dfF0SPMUgWbCaQrmX/YV8W6Z8dI4
-	 Snk2nCpaTpGcJCwhvTdCq5OFW6QMiiSCrWoaNTTml9b/8QzsEGppDuVgw9yBSblc3vkSE
-	 NcIO0BIedgcHwXp778T2vNmpazDKH1w5fcQzdUPzzbPnIgIn96W7FP/txzy9X+h/TvHwV
-	 ciUird4WbXq/2cwck3VfuOP1Z0E1ECeShPvNj2+F0LNchMlS4GRBen9yDmQWIVANwPKg/
-	 /jRnooVSBf9a5UFmUZZybk7KQqjTka09AbmnW4XDvDhDlgPKn92e+pG421a8JmvQhKA==
+	bh=90AVnZXi4C1BtXxy/SjNPpOMI7IEbVDNQHYgCAAXoCs=;
+	b=VpUHeaj/NjKUjd6JgyFNqiqDDta/mgOPsvwKOYNTCojMGQOTeHFQjjrzgMvk97vFH1aJ
+	 e8nGK5L3cUEp6n1T+fNBYDZ/rkPHvYD6bKEDHA5BlYkMQUz5AHkRJRQAl6mI6He8Fb1gQ
+	 g2KLMA0ua9ICOLd7CVe0seT+4V5XA6i9EH+deGfF4ECQaB2t5zzlk150h/FWr7DIy8poH
+	 vROLz8j8prKA3OwPIXYEH68GQYD9n6jRgKsLIyQI/uInYDvwKjJcIZDoeOJHLSsm2LaUL
+	 ohIWlCYU64Onn+0QdtAH9aK9NM/8001BsV2PoST4MVBjDt004PgO9nc0aNVaOisj5NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mechasystems.com;
-	spf=pass smtp.mailfrom=mechasystems.com;
-	dkim=pass header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=ibKNZmo0;
-	arc=none smtp.remote-ip=74.125.227.202
-Received: from mail-pi2-f10.google.com (mail-pi2-f10.google.com [74.125.227.202])
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aTDuW5dX;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD961606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:15:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD961606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mechasystems.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mechasystems.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD38606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD38606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mechasystems.com header.i=@mechasystems.com header.a=rsa-sha256 header.s=google header.b=ibKNZmo0
-Received: by mail-pi2-f10.google.com with SMTP id 41be03b00d2f7-cdd88425f5dso15880a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:15:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aTDuW5dX
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso6418305e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mechasystems.com; s=google; t=1796984138; x=1797588938; darn=vger.kernel.org;
+        d=amarulasolutions.com; s=google; t=1796984192; x=1797588992; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5Jaw906u06wTU0shvbYGOaZYhxAf+U2tN2KckBSOdVM=;
-        b=ibKNZmo0Nzw9OGFJrWsFy0hXguYMgn70UKXNuGr5Bfcf0MjVjwT0D/y+7UViZ5aAqS
-         r/WTsIZTty6Q6bPd40/h26QUMhPA96U/t5Rr5HmxlBwTvTGbptyz/O31E6/CYHvplnDn
-         2CMdIxQNjW/ZpvU15X3zerjP4FAYnGBSMyG7rPjKCdAI8tYmzyybQsU9wz8FvbQXemkQ
-         AxMqI0T56mQPWt3Lh5Su89kggHN9cv3Q35mOqdmGOeDiPlR8bRVKVhp3Bd27quJFrPAZ
-         /DihewQAFRkxSgFjHmWyCq2cE4LMvqUAK+ANufNEOwJNlDma6KougOpjgGsAEkGl4csR
-         gZKw==
+        bh=90AVnZXi4C1BtXxy/SjNPpOMI7IEbVDNQHYgCAAXoCs=;
+        b=aTDuW5dX/DI95QyuRbx7he96tqUcwbJY983Xs8tNrVi9dy9HU3M3sm2THQTNhpKJMC
+         F5ONDRGZ9BXA7rHZtuqt3xc7MOz98s12aAm9pIsd/QUvPVZGmY9DRaHsS4ti9RSvrJJ9
+         MapIUFHOGgXm1rIDEWuIPdgF5aDHO2yEq/thU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796984138; x=1797588938;
+        d=1e100.net; s=20260707; t=1796984192; x=1797588992;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5Jaw906u06wTU0shvbYGOaZYhxAf+U2tN2KckBSOdVM=;
-        b=yYfkRGNZyoseYqgiZgb4yzu+uOrHcZltySsS94Jw2e8gZyh07slU3FD3laptwl59bz
-         W+bDKHGgC6PK4EKThlrCbktUxVusUmvodvsDNAIEIt15YzrqeR+KaFI/tv1J70DDfLIc
-         bBmF9tpaT2Du/JsuB8Rcbh6cgAx9onox35h/TdpJ2cSHvHP2dZz1y7kHq/AsflX32kKx
-         5+mT0qcCEbijO4VlzH9KZrcplA2i35LYI/h+NKTHIeXCdajG1a5+YTTdxYwWw2t7ncT0
-         XbqJY9sRco+fumYe+xtiTW2tHivtmCYXG8FxXP66kuzNnBDDV+7Z8IkpU0tmxZDGG9Gw
-         LXRA==
-X-Forwarded-Encrypted: i=1; AL+hErHMEH6/DR1QgdMuTRVJfQZMKYmvRo+6qQkoAgg0CuIV2WMyfE9g61doqbTeWhIQGLwHHE+V0YwrHLCdt7s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGevyD9OyfJhyYLNu2+n545XRrZLAbd4rJ0aUhvGugjUJC6DCsd
-	Mmzp238nqTlCTMVBmpIXXi8HvDDdfwxQ+TVNwfYy5XIUPtgy3wsw93deQ/uquk7Vwo4=
-X-Gm-Gg: AZFdTZcy2G0RW+cdknljcbyORqgb6uOcWFmzP/Lq/TCF7QM6ZYHt7eEEUqPAeboiArb
-	ZL69mYtwdGyLqSYlIXa3Y+ybpdzgF6QmlC9wWZ8PiVdl7e4RvOf/kpKFz6Qe4yWX0gkeaRAjiVF
-	VhImJ4M+LzXYSIsTqwSG5MOg2CxaXUuPaUF+ZA+UMhMvd79SEQELCM6zuQd2HM4HEWEVOgbk98I
-	TQqSACnERoRrkhL/d8OuEpKj8kJo0amdsSo0Mu/HwcRBElAyFeMId1LYLHaSgKgdBM6a3EQRTQ6
-	IZqdaDySwqAjl3Sal2kmFJeKaV6ZgHG6xn661tQsVCQSHI2y7+chPkyGjxpejX2hGp0MJzWTEI0
-	DTBo0FSfUlgnpwpJs2VxJDzAVm8/pMBVSQRYOC4DlJirzVPCikxnaRV43BZeiU6FHkDnnSWxxYX
-	mx/L3XFQHp9v30J9ORU7+r61nfLFESJjmnizUkQhHzyFhoJW5oEYxrojsjPE3q5QzwYekzhkQHT
-	27aKlSHos5hHslEdXFpX6eD8U8Lrsxq0BqH9Ik1/KW8V4K4mWj6KKZKdhzIZtdQvFDHv8dK5HV3
-	9UeJZIuQfg8dMiMGDShKCh4CQCs+NwMkcBwZ4+5h03vqzljMAUROQdAtZl80ViFV+9uAg70=
-X-Received: by 2002:a17:90a:d003:b0:3b8:70b2:456f with SMTP id 98e67ed59e1d1-3b8c2fc01a9mr745153a91.29.1796984137964;
-        Fri, 11 Dec 2026 02:15:37 -0800 (PST)
-Received: from fedora.taild9c4b8.ts.net ([49.36.103.94])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bededf1fsm3010858a91.1.2026.12.11.02.15.31
+        bh=90AVnZXi4C1BtXxy/SjNPpOMI7IEbVDNQHYgCAAXoCs=;
+        b=ULR1wy8uCXo7vErvJhJtAYAjUd57Il0JdSXGdw3KYV4lRkujodgRAFQNNdybkyZIn8
+         r6Hx1SVI0O14e68QJaqo5z080fuHcO8LQnNbSece/DVkBu2TFykeU4feYnQR3SQLdjbV
+         v0ja2rZMkz80BE1j0IPyE0WILdpUVBFAru7ctp48LVjD6coLsYTCF7RAKr1i7xXaM5uQ
+         ibKkw8gdahFqpFcDveoqzOr3ZMxB+sLudbRvIDPx4bbUFb2nI5O6CHLa6zwh6h5KbLgt
+         i697ce7vCoO0UWx/cCLTzJos3WmW919JENTqu81p2XTu2d3Yg4Guk48c3wkO/hjrpoUW
+         r6LQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpwjtuRmaaHAqsmiFErCEL2WbBz/nwUAvvLjCNerLgMkNh/NjmAMjBrhCPtT8T/mvWOsGoWw4+hPaQ2is=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GyfNEN2I9MtqIcC5bxKOu/pMuPtdcQ2QSzPQiUTMhGyD7e+zx
+	YzJ+n7dXpKFyC/8x/oaAjfG931J3hQcrE+wFDupgvldczSAGErokt8zFr3AXessllkA=
+X-Gm-Gg: AZFdTZdAf3F15mf/t7GxP4kaeSoMenr9aReQXxvIoXkYXBt2ty25Edq+KeoT1yuMB6M
+	hP20Q8d6qUzkZdPb/gjABLRFK26aA5mnrHi+cBhD9ibABX6VgkveLRFZZvyvC1wDPguTV5zwDPO
+	BvaVxsaKk8NmX2Lvzs2VkFeO/SC/X08eDMKj6O/eiNeSt2lsZ99GpGYo1Ho0/rjcRyYFpGMQK14
+	N3ciKH4S+sT6bkfjxqKFZx5HwYCK5VC5EqkB8BkH2Uqw64lavTSj575ErM7S+BDA/5napvmcdZz
+	IzYaeyNVRo70L+uVCnQPjZyXTMqkGqX+JKwsmUXJ9XGLe6grRPgV7TOsRybt7P5wNhxDDW9q5l8
+	m+RrwAdQ+DRUoAR74F3GNpLcBFLMIAcOF1S3XiIq+nzr6PNlBCWcK/kGQDRdT9z7BVYvgw7nLxr
+	n+o9RXpbZVYSanB6lfxnmy7yuZuywRx8Rhcr50vGy37dwYJPQnMJDwCBh6KDtJkgvGFnHOOcC9G
+	IggtJpcbUpMgx1JSkVLnHNi/XCQoOCCHtkFF6D3wSK4yvBnyisUeq0mNSyBLOGAwt/4in8nMNNS
+	uuKjShzsWO72dQE8wyX1QnpxD522XqvGFDCJ7SKKsxKoct7TlGSXB4sLIiHBZ/jUx7RsGu8qEpa
+	0TKpfEguEPyHLqgfTKgtc5bcElsCtewmzNAqAz03WKKNbuWAoEwE=
+X-Received: by 2002:a05:600c:3f18:b0:4bc:23ab:9b84 with SMTP id 5b1f17b1804b1-4bc27b7486dmr33876785e9.16.1796984192029;
+        Fri, 11 Dec 2026 02:16:32 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.amarulasolutions.com ([2.196.40.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm28907785e9.10.2026.12.11.02.16.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:15:37 -0800 (PST)
-From: Advait Dhamorikar <advaitd@mechasystems.com>
-To: Marek Vasut <marex@denx.de>,
-	Stefan Agner <stefan@agner.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
+        Fri, 11 Dec 2026 02:16:31 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>
+Cc: simon.holesch@bshg.com,
+	michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>,
 	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	devicetree@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Mufeed Ali <mufeeda@mechasystems.com>,
-	Advait Dhamorikar <advaitd@mechasystems.com>
-Subject: [PATCH] drm/lcdif: remove generic graphics drivers during probe
-Date: Fri, 11 Dec 2026 15:44:53 +0530
-Message-ID: <20261211101453.146516-1-advaitd@mechasystems.com>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] drm/panel: synaptics-r63353: Fix the reset polarity
+Date: Fri, 11 Dec 2026 11:16:13 +0100
+Message-ID: <20261211101618.1473593-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,47 +115,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A generic driver such as efifb binds early in boot to a framebuffer
-left by the bootloader. imx-lcdif later takes over and reprograms the
-display controller, but never removes the firmware framebuffer driver,
-so it stays bound for the lifetime of the system.
+The reset line of the Synaptics R63353 panel is active low, as in the
+example of the binding, but the driver drives it with inverted values
+and the only board using it declares the line as active high.
 
-Use aperture helpers to remove all generic graphics drivers before
-loading imx-lcdif, as done for mxsfb.
+Fix both. The two patches depend on each other, since the panel stays
+in reset when only one of them is applied. The board is the only user
+of the driver in mainline.
 
-Co-developed-by: Mufeed Ali <mufeeda@mechasystems.com>
-Signed-off-by: Mufeed Ali <mufeeda@mechasystems.com>
-Signed-off-by: Advait Dhamorikar <advaitd@mechasystems.com>
+The issue was pointed out by Maxime Ripard while reviewing the hw
+state readout RFC [1].
+
+Tested on the BSH SMM S2 PRO board.
+
+[1] https://lore.kernel.org/dri-devel/axly1SB9AOMERduQ@houat/
+
+
+Dario Binacchi (2):
+  drm/panel: synaptics-r63353: Fix the reset GPIO polarity
+  arm64: dts: imx8mn-bsh-smm-s2/pro: Fix the panel reset polarity
+
+ .../boot/dts/freescale/imx8mn-bsh-smm-s2-display.dtsi     | 2 +-
+ drivers/gpu/drm/panel/panel-synaptics-r63353.c            | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
 ---
- drivers/gpu/drm/mxsfb/lcdif_drv.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+base-commit: b95aec41b479cc5e22b450e4fd516e6cb64ee9aa
+branch: r63353-reset-polarity-misc
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_drv.c b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-index e2173c4d6fc2..c4215edd4663 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_drv.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_drv.c
-@@ -5,6 +5,7 @@
-  * This code is based on drivers/gpu/drm/mxsfb/mxsfb*
-  */
- 
-+#include <linux/aperture.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
- #include <linux/dma-mapping.h>
-@@ -267,6 +268,13 @@ static int lcdif_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_free;
- 
-+	ret = aperture_remove_all_conflicting_devices(lcdif_driver.name);
-+	if (ret) {
-+		dev_err_probe(&pdev->dev, ret,
-+			      "can't kick out existing framebuffers\n");
-+		goto err_unload;
-+	}
-+
- 	ret = drm_dev_register(drm, 0);
- 	if (ret)
- 		goto err_unload;
 -- 
-2.56.1
+2.43.0
 
