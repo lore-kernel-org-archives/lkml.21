@@ -1,84 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955562;
-	b=Lk54frZJmNfLznGiSB6MOxDCDnhJ1VDAuFhv7cVJ/CkUxPvSW54KWWFvCxsyIbNWtEAB
-	 zWLbKKcOtfOVPRcNeINXdlz3kizsQOjbxpCSes0YwBq8wXL3OPBgMNbMVCuY3PfopOP6Q
-	 KP3h/5lPK/wrkcuNjt0/4rq4EWT17RxTtyW4DqEsvYNkqQrRyLlb5kxsSbKPLmkJTEvlT
-	 0Nlq1st/edZyaYGXSoLV1TBp54eotmRYF9TRRX96EVwGk01km56COVFZl/cw3AuETfG7v
-	 /CcN4lcHYRg18DAz/aTeJR940iCWn1NIuppLp6K5R27QSZgKasmOd/kUSul+yhUhpFg==
+	t=1796955653;
+	b=OT2KcRz2784VXb+oyecoXVUNdUuJX/DR5Hs1pqrDqID6HZVEDnb2OeDbhuUXB0q2x/Ih
+	 ZtYw9TaMqrUeGcr3nwOjrNqtKNYdmR/HG4dyE/S6Xoo5anDLJctXxxJZOmk+IJgzTERhc
+	 PWyh1sqcwM+a+3LfTj81uKqgd+sigG56hWP69pK9GHVoYBhz8m7wa+XaqkIY1UEygHaTn
+	 nN1UbIJqc4ld+kh0wF0aOwn2SxDEkaLmG7raeQ+vT8TIDnEuIauGETFE9e3FSx81jAoYG
+	 SdoN3O0fPGhsO49czMfxVJez8D8jZDlE2aoejEFzjm7HVPtzPMb6zZsiufLtOq7UZsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955562;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=o4Y1d09/MmkbN9SABE8FyJ2Ww4YwGku2Esw3zIgTdh0=;
-	b=fMyqWx53A1PzeQnSmy2zzJTJSIBt+ROTw+nEJRkFgkPn8Oc9TR44c6EHoO5xNpOxTevT
-	 DGYpPW71bMagFGOLnZ/zGc50/IQdhdeMw8AC9IHO5odJI45sUyQcESefdhHv+49fidZZd
-	 HBmKkJQn8lbhQB+EfT/Pe9nJ/oNYhWyBc/R2yH0CVUJdkZ5Fa23k2f7+m64tjqNyjslKx
-	 u5lK9yxNa73p/jCOfBUcEWw0LTD4MR7mhHIglsqzxwN/HrTK9PVo5TNPQX5sWu8tPvVxL
-	 LSW+k28uhtYmcoUPypSDLAGQs1gvIuAlfGtmXskn1/RU9BwOLf9KUTkr3jmJ8E/+EWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
+	b=sp+JsX4wi4nMFzDEDf8cIj/zkcEniKGhKnSAkG6Ho1pmT9vRAgJ+pSEj3nHzFT9HD/Oo
+	 j80o0ovv65u4n19Ula1ZwBYiAslGx4NnlFfUJNo5SdWt7b3Q8XzP4VwsP+D8IuLbUor12
+	 5eS1zlA3w3D3H9l1Cm6L4JEpcCofVDNf0v6G7a7HYWrrn7NnA3pYl6L4cO8S9wtAoPtQb
+	 2hsNaJkakW78ZlsRDeIXPugANSK/DJEO2J9jE/wf8+VSqj4IW55B6Q11sYXITD+Lep7pZ
+	 AXM6fHQROPM6vtNG65sVE582EFe+/HxXwAPPgORmwqTAkjTFI0uWeuE5/DarH6k91Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wgjxb9qP;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MG07JDxv;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338CA606A31D;
-	Fri, 11 Dec 2026 02:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338CA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF83606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:20:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF83606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wgjxb9qP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MG07JDxv
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921e1950a0dso3223636d6.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:20:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796955562; x=1828491562;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=o4Y1d09/MmkbN9SABE8FyJ2Ww4YwGku2Esw3zIgTdh0=;
-  b=Wgjxb9qPThKQtpaG1DveOc2KaiuXN3uJqy3Zw5HLJYm/RMu4jjF+iWj7
-   GnJfbIQi2uFToz6hcLCM394iVDp6KOs3LR7No2uCxDSHFzcqTWHlabbJK
-   aFUsEM3iLR8PAyIRp1Z/8rd55P/er7mTItCq9z9vuavjX4Z/6sHVJPimt
-   tN1N78l8avNNps3j5BoTPKiJN/JGMzH7bWj1oxd37/QK+W0NtasC9XWdi
-   k8XZy6J2rpPbpN/8qu4ef1SwYAYrkVrOulsRzW9mDuSnGP9PLMwc+2igr
-   8tX4MvgoJsJilnh0lErH4Q+RHfd4wMzywHmbLXGWZkoEvPKjsstFEataY
-   w==;
-X-CSE-ConnectionGUID: 3oahnTIyQA+BrXxkP+qvtQ==
-X-CSE-MsgGUID: gwAXCMJXQyukK7QztFgZjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5988482"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5988482"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:19:20 -0800
-X-CSE-ConnectionGUID: P1v816XVTHC3bMBnT0kKWw==
-X-CSE-MsgGUID: cK7YcyVkThuIHdUv8ZwNKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15538219"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 18:19:17 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbqE6-0000000084N-3fQq;
-	Fri, 11 Dec 2026 02:19:14 +0000
-Date: Fri, 11 Dec 2026 10:18:55 +0800
-From: kernel test robot <lkp@intel.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	lgirdwood@gmail.com
-Cc: oe-kbuild-all@lists.linux.dev, broonie@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI
- PMIC Regulators
-Message-ID: <20261211100703.soZocjxc-lkp@intel.com>
-References: <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
+        d=google.com; s=20260707; t=1796955652; x=1797560452; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
+        b=MG07JDxvujsGXmzv78i7fSzYoGtbekgsvH4/3Zx5+PYQEoBCBPtH/qmMCekonf9Hfj
+         WMLlMFzoNKTj9qFfzWtV4IOj80mGX5uG9C1DoT07pSxy0PEihcap/p6wb8ffp1rx/Z4P
+         WJzrI7fQuCMsL6hRWzD+fDYCMEvW8p7hZ/6mUW/YNVioYzhTKSLw0/Pdp0rcOmGh8c3Z
+         l/Yw/i8jLlfXJ08c87Xuo3Pz7zIR/+yYdwC6FMJAijwgCGpXwF5qN2TorjXz2w6v/Kee
+         rc4DSyLMab/636uC0eOqT9l4R9yCfzGZBE454w82rB0QiZpz5CaRYEfuakMCxMsEjm9g
+         6VXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955652; x=1797560452;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
+        b=fWmGW6DQvQIjSTQ691n89JQ5KPmggz8BhOXwP1TCjpIWLNGuJ37ExNW1UFa710S7oc
+         jbO2P89Oc3AtscLcAJgZZTv3EXTTWlXtkOKWWUoZ3s/6HoBuD0nJ9bNEO7/4l7PTqug+
+         hnb4Ni7aYtNkNqOEG+1QyERUcpyy1uclqUTsNZYnBAoZX6zcnwNkGAj4GL1/ZS79l5eB
+         N7FVmyrF0e1SFG3j6mYhidVw6XNmiZlUbPxocjj/e/ZbTA5SgpFwrotm+JqF1JotC7b+
+         BITToQTqglMsZgKnGmTLu0pJKiP1ItBeo+LOV72sv59FxHxTQJCxaEehVpr1cgHXpQsS
+         cy0A==
+X-Forwarded-Encrypted: i=1; AL+hErE7EW0AtUtIPHjAqTUjrhr5rxq1bidHgd9czcNVjSni8uSolj+78BJJKWvf0cC1oyueRl4gczuf6VlVEpw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBqYE9tWybDDC+JfQmXNjlySXtCYWIb0nQl74UAuMoSSIXin9L
+	2YXIUQSjDt6oW7uZHuERyrw4gKmFqArFMTeihls0tSCd1TP+WdlOXP/4nc+CFVVaQRM8+WVc6qn
+	Um2eX6HYcQA==
+X-Received: from qvbow10.prod.google.com ([2002:a05:6214:3f8a:b0:921:f066:62e1])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:f02:b0:923:e239:911f
+ with SMTP id 6a1803df08f44-923e5703b9amr17563296d6.35.1796955652192; Thu, 10
+ Dec 2026 18:20:52 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:20:51 -0500
+In-Reply-To: <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,63 +77,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210101219.9931-3-angelogioacchino.delregno@collabora.com>
+Mime-Version: 1.0
+References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+ <179631999173.3146.3476539071105534145@kernel.org> <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+Message-ID: <willemb.175d27d088f61@google.com>
+Subject: RE: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+From: Willem de Bruijn <willemb@google.com>
+To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
+	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
+	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
+	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
+	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
+	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
+	"edumazet@kernel.org" <edumazet@kernel.org>, 
+	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
+	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
+	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
+Content-Type: text/plain; charset="utf-8"
 
-Hi AngeloGioacchino,
+Selvamani Rajagopal wrote:
+> 
+> > -----Original Message-----
+> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
+> > Sent: Thursday, December 3, 2026 9:47 AM
+> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+> > Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for hardware
+> > timestamp
+> > 
+> > 
+> > 
+> > > + tsc = tc6->ttsc_current_id;
+> > > + if ((tc6->ttsc_pending | tc6->ttsc_held) &
+> > > + BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
+> > > + tc6->tx_hwtstamp_err++;
+> > > + return;
+> > > + }
+> > 
+> > [Severity: Medium]
+> > What frees a capture register if the MAC-PHY never reports the TTSCAx
+> > event for it?
+> > 
+> > Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
+> > is registered and STATUS0 has the matching bit set. On ifdown,
+> > oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
+> > 
+> 
+> 
+> Held bits prevent a late capture event from being attributed to the wrong skb.
+> We confirmed that this happened. That's why held bit mechanism was introduced.
+> 
+> Apart from SPI failures, which would have broader consequences, we have not seen 
+> any driver issue that would cause a missing event. Technically hardware issue could 
+> cause this, but we have no evidence of one. We would prefer to proceed with the current
+> implementation.
 
-kernel test robot noticed the following build warnings:
+Is that complete?
 
-[auto build test WARNING on broonie-regulator/for-next]
-[also build test WARNING on linus/master v7.4-rc6 next-20261210]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Missing TTSCAx events do not require an SPI failure or hardware
+defect. This series targets a half-duplex 10BASE-T1S MAC-PHY (S2500
+explicitly tracks FramesAbortedDueToXSColls and
+FramesLostDueToIntMACXmitError): any TSC-tagged frame aborted by the MAC
+after excessive collisions, TX underflow, or carrier/link loss never
+departs onto the wire and never produces a TTSCAx capture. Likewise, in
+netif_close_many(), ndo_stop runs before NETDEV_DOWN: s2500_stop() calls
+phy_stop() and clears S2500_MAC_CTRL_TXEN while a TSC-tagged frame may
+still sit in the MAC-PHY TX FIFO (the author's own observation of late
+captures across close confirms frames remain buffered at stop time). If
+clearing TXEN or stopping the PHY aborts that frame, no event ever arrives.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/AngeloGioacchino-Del-Regno/regulator-dt-bindings-Document-MediaTek-MT6373-PMIC-Regulators/20261210-111218
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-next
-patch link:    https://lore.kernel.org/r/20261210101219.9931-3-angelogioacchino.delregno%40collabora.com
-patch subject: [PATCH v13 2/2] regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
-config: m68k-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211100703.soZocjxc-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211100703.soZocjxc-lkp@intel.com/reproduce)
+Second, a single missed capture causes three compounding failures with no
+recovery short of unbinding the device:
+1) While the interface stays up, the skb sits on tc6->ttsc_skb_list
+   indefinitely with no timeout, pinning its socket's sk_wmem_alloc.
+2) oa_tc6_req_tx_hwtstamp() returns without advancing tc6->ttsc_current_id
+   when the current slot is busy, so one stuck register permanently blocks
+   all subsequent TX timestamp requests even while the other two registers
+   are free.
+3) On ifdown, oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) promotes
+   ttsc_pending into ttsc_held, and only oa_tc6_events_handle() receiving
+   the missing STATUS0 bit ever clears ttsc_held. Thus down/up cannot
+   recover a stuck slot, and oa_tc6_hwtstamp_req_process() blocks
+   HWTSTAMP_TX_OFF forever (-ETIMEDOUT from oa_tc6_hwtstamp_post()).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211100703.soZocjxc-lkp@intel.com/
+Consider a TX tstamp expiry timeout (tracking submission/hold jiffies
+and reclaiming expired ttsc_skb_list entries as tx_hwtstamp_lost and
+expired ttsc_held bits after a bounded window, as standard across netdev
+PTP drivers), and let oa_tc6_req_tx_hwtstamp() search across all three
+capture slots instead of head-of-line blocking on ttsc_current_id.
 
-All warnings (new ones prefixed by >>):
-
-   drivers/regulator/mt6373-regulator.c: In function 'mt6373_buck_write_secure':
->> drivers/regulator/mt6373-regulator.c:403:13: warning: unused variable 'key' [-Wunused-variable]
-     403 |         u16 key;
-         |             ^~~
-
-
-vim +/key +403 drivers/regulator/mt6373-regulator.c
-
-   400	
-   401	static int mt6373_buck_write_secure(struct regmap *map, u16 reg, u16 mask, u16 val)
-   402	{
- > 403		u16 key;
-   404		int ret;
-   405	
-   406		guard(mutex)(&mt6373_buck_top_lock);
-   407	
-   408		ret = mt6373_buck_unlock(map, true);
-   409		if (ret)
-   410			return ret;
-   411	
-   412		ret = regmap_update_bits(map, reg, mask, val);
-   413	
-   414		mt6373_buck_unlock(map, false);
-   415		return ret;
-   416	}
-   417	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Optionally in a separate follow-up patch. This series is rather
+complete otherwise. But this is important enough to at least review.
