@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010692;
-	b=OQtwI4mK/cW0r3IDfgFPoevSsFvjeDRwRRixyNQYybBbFTkTkF3wmxixlZ3wD6o7vGUv
-	 dVrEyQltfeSl+iN7sC+od0qZM4D4PTWgO4WnXjJTBo9/TksP239vtkV7HdufmXp/WUhZ9
-	 JiUjU1QvrcZCpf5adMNARR5xndAxIlxrNU5Tz7eCZBn9Ka4noawerrTq20g/nlc3Cgil7
-	 G/m+beVZwxPjFhojhWc85IUD+kCvU6WxFW/cO1s6W3JE+ejXWjSlgOsT+WsItER9fWiZn
-	 /SefFr6fXx3EKjog9bPXAasSzSq7j3k9vA6B0opon8zsC0e2iswj64O2706eDA9+jiw==
+	t=1797010693;
+	b=Jwb19Qwlm7OPoxpvC0DLLBh9Nk+1OqSh1qndl2ocpb8U0nRDJO/gmE+IiUebPu2lH/mF
+	 9JiUtpnsMIcjIBuS3F6fVn7AZGcK3FZQ0FRzSoaVJ6jRiCaYmPZxS0LeOg6SjewdsP4qF
+	 iAd6Lo5G11JuoGQcWlAIRevANlVYr8OzhQG9IeHHlMspszN6RmEXE4q58ELcbpXIxGNlQ
+	 7qA/vMEVjxMM1WKT7MK4Wglon00jTpv7bm1gItikXK45FSR0dRkoIWCEiyb/wtCFgEZ1P
+	 RoBxW7HCrnEwEWX2+Vs0BDe7c484erU2rCD2hkI47jwSrfHH3B7G0RL7mzhqa4NAAmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010692;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=MT0uqFaGn13kz8B1VXJxLLbGW5klJEDVtLu2HuLjpqk=;
-	b=aYRYq2k95l5WAuosWEXew08Lh8cmJUP/rrWYNszxSXvRxXS2CEEYA5r6WgZofWbx79Sf
-	 gy4x23RkOC53DaJylGbjbFV4om3QAMEufiAw/vqApA1NC069T6+POQ9Ka+HF2EDWtpdu3
-	 Z34MFCO1w+HFdFTEatkiyJyrxPviMlaY+mVUGlJPWIDlE8xTTnudL7ODVvSZ4RKL/Y9si
-	 nLgEBgBzBxamDHf1deJQs0GwePvWcKtEhg0bRXSXEpSHVabhM5BPP1Y5U4c5nwlykBm4l
-	 SA8F3zfbhp6+hCWAT5oPkZmlthOvT4NHykjcplXpbvxn7UVS3K5zx/F09FLPnM25SdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010693;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jt1XhbZ5/r2KoeetV7DtFZ3YWPSVtrOvjQdl+3M80zE=;
+	b=kZR+jGl6mKl053B7NjiJgzOY2rRmLk8migd6kD0nvCOjT+BCErvLWRY7jv+3bMr8veFq
+	 aI4psmq8l9RRsGH0jCvGGPSvzbTA4zLxM/KjJTzmlGmF35xAWJF+fUg9XcsRQ32iDYSG7
+	 bPggxz+rlYnvyb/DI89ZhVMzuYO5JzrZkqDw//BKLPZaS3mNDtY6LC2QOjk6V5h3qWGx8
+	 aWtvmOFsPjqlbyIH/DTnkP2TP7JGkIyIiRwZRtfe07phI4lPpteN7iT/ZoqMKwnvfVtIY
+	 HT7phu+/xY9Dz/Rids8olhnTxMrkICVZkNLiKmThw9N46YhXH1mGp9+iUpi2ryDLR4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HXY820+G;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTOI47R6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D94606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D94606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB13606A334;
+	Fri, 11 Dec 2026 17:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HXY820+G
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0ea774d8cso1190315ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:38:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797010691; x=1797615491; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MT0uqFaGn13kz8B1VXJxLLbGW5klJEDVtLu2HuLjpqk=;
-        b=HXY820+G9FDb/vTK6KkpfZ4VD05gl8rmmbo5SzxJ1IKhobXA8Lav21m6l5BsbSNJEL
-         5grT/5RyOP6ip9ZrWCyLvYG3D591AlEbkGA10YXKHjvz/awUPHWN/+h28RV4E2kaJGRC
-         56gLRX7vLP03a42RU6HHOdB1SC+xzVywTpARcwh7NQEEWGgpk6fPSUHKmrnBTnurNeaI
-         bz3Tge/HLYBJEbypzxmZBW3fDTxEAeOcXDh5ZU2eAmOKIyYANXa10Nhd75daQovVMKP+
-         VKVPrM+BXQVgB9lrVaEEIPHWiqIKVmi+ikvoopsmSXHFCydr0NjQlMuQXOHdPhxVq9UH
-         AJzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010691; x=1797615491;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=MT0uqFaGn13kz8B1VXJxLLbGW5klJEDVtLu2HuLjpqk=;
-        b=HiAeOYEQR8kYOduZaGTO8bBCMAmw+mJHGWNk4a/wEzC+odCLy+//997C3o9xXLHWXn
-         x3iWeKg7hd6vsYcRYw82iiMrvB7fgPJI12OscK8VXnEDl0GgOXJG0DDNuOmUGIpdi76F
-         zlLg/gK7M0Tio5F0ribLM8TAriOkkXcYZhaDxUJg3x+BSGtivT82Ik1bLpZvTwxunM0S
-         KDuOTPDS3oLta1DwDRhGgkVdsNkKTNM1DUYdUBNnEixVF6+foz9vfXGKN75ODICH+kpS
-         i9PC4M/nOKt2mK00b/p5uuinWKL8UYbnaQJXeu+7KQQs2NqBRoc3aLTQ7ui0CZ0fsILc
-         2MQQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4XVgOfuUWff1cCmfIto1vX3E2108RApC8AdkAZJX3Ssg8gqBiPInAiUHhNB9DwO7pi9RZV509wA+VY28=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmenP9+AeWibFYKorMUD3aMV4amvnc7PqRJ+De3vt24kXYu0IN
-	FnA1r6U3l9RodIjktBvA10cClA5j+edYa4PEG7c+iXoBGMHnZmVc9mfn
-X-Gm-Gg: AZFdTZc5HPHXZ0JVzIJ0VXPMeKWHjozKBFBvSObzuTsBnos7Ngw542uXEK5dQ5aSsdb
-	8hUWCGtmZ6HiXyj53UAhWOzXNCnLF0eoaTBmQbd/owFCnroZvgF69acJOYos0uWGNuCJrgk6RWs
-	+HrDXUTC42P1QCCwJAH2Z/+m07SA6seL4KKqJ2eNvqAlFhovjbNIRT68aejONB1DuAx/bdJK8en
-	AFjcJlftQRej30I/9rJEqcKi1hGePkHGq8N3ekoovDzDgXw39Q/K1ZT0dRMuxsjXLYXvoCbEpgu
-	PkGSJLbhvtRPgTolysfjuTmMY8gTVX/jFWceju66Df/o74zgyyDFMIQwGigthxoUsyKQ9ddOapv
-	Llce4i9nEt8wLbAYcoc4JJg3n1C58gjhTnRuqUuDifhxqjIiHZXkklLQjtyoLjgRKB1QCgX0rEN
-	zqhT+TWIiBY+qFlrKxrSxpl6Bo9Y0lqMg0IWMXr1JKqZDaiU4J1NB/t0e/JGWsmecDiCB0JT8Ow
-	NYT/P+9el0lj3dTsq1gZe2lFe/e4bMkf1TKaV+UUcEWReiEulP6v8IC8q8mboRf3rw3JbsciO4V
-	TnQOBh92TGdM2oGiWZUrdhI+VSes4CeKj3s9Ndm//eRK34qpwAyGMgvjCOk=
-X-Received: by 2002:a17:902:dac6:b0:2ef:ee1a:1383 with SMTP id d9443c01a7336-2f49a90969amr1666845ad.3.1797010691305;
-        Fri, 11 Dec 2026 09:38:11 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm22379265ad.40.2026.12.11.09.38.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:38:10 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sat, 12 Dec 2026 02:38:01 +0900
-Subject: [PATCH] md/raid10: check r10bio and mirrors sizes against
- KMALLOC_MAX_SIZE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTOI47R6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12AC1F01564;
+	Fri, 11 Dec 2026 17:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010692;
+	bh=jt1XhbZ5/r2KoeetV7DtFZ3YWPSVtrOvjQdl+3M80zE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aTOI47R6aLkYvSPUqFJ/RPV2b8lqc3cpRIV9FEwkJbXW2IB/gulHmuNatpDbIkWvL
+	 pDKoxz/EYH3wVjn727Y7ktvgO+kGGNIHF7/2kDxGA/p1Wsh2SNKehR3RcB/Kmcb8x4
+	 vhLQFQRLpMPVRbBNTfJIs0/Ys8E04r/rI2EUvfFk3vT0wv6VxvLY0rGox/cznEdtIk
+	 f1HNfKU8hTWajUuw1B51zXAteAriSai78zU4jtgCJBLpuBIuxGTeDH16EBOXDDceP6
+	 XjVAr75BSCpIxudJLU2wXYofo6no4J6UOgDh9dzpTRJYkKW7WM56L7LHDTUMoTCjh6
+	 Ti3/DfLAY0YoA==
+Message-ID: <sashiko-outbox-264153@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 16/58] sched/deadline: Admit a sleeping task in the
+ root domain it runs in
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <86f4bbe48d05343b030299fe3b825efa0db7c4b8.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <86f4bbe48d05343b030299fe3b825efa0db7c4b8.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,164 +61,247 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-md-raid10-r10bio-pool-limit-v1-1-ebd5f620eefe@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwA0KuEfBtoghvSq8g+1KYzoFbSIYJ4d
- 2HvAO/Cqm5aMcKFrodVKxtG4AZwmoftq2QJI6AEebOw0JrIB0scyDmMVmgvZaHFVvtRl/WVM0+
- tdAkbwN012/nf+899P/GL6eptAAAA
-X-Change-ID: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, 
- Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, 
- Coly Li <colyli@suse.de>
-Cc: Song Liu <songliubraving@fb.com>, linux-raid@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com, 
- Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797010688; l=4826;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=RSsQ3VOfCZQ9k2B8Xi53RaJ9bAZ3BASMMJ4opdO7HpI=;
- b=IDkCa0SYWwVgk8T6MuJG8Rw8+vCf9sINrNN8Fm7FC0DnOeNRVztsx7UOGpVUD4HDRljaoJVlh
- 3UWdim+Y9i1DzrAwfGZqBl3Z3YZmFzF/mDVuiINxKcsOUtjFha3jb18
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
+Date: Fri, 11 Dec 2026 17:38:12 +0000
 
-For non-persistent RAID10 arrays, mddev->raid_disks is not bounded by
-mddev->max_disks before raid10_run(). In setup_conf() and
-create_r10bio_pool(), a large raid_disks value (such as 131075) causes
-calc_r10bio_size(raid_disks) to exceed KMALLOC_MAX_SIZE (or overflow
-int), triggering WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags) in
-___kmalloc_large_node() when mempool_create_kmalloc_pool() allocates
-elements. Even larger values can likewise exceed KMALLOC_MAX_SIZE when
-allocating conf->mirrors or conf->mirrors_new.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] sched/deadline: stale dl_bw_cpu read order in
+  dl_task_admit_cpu()
+- [Medium] sched/deadline: dl_task_admit_cpu() returns stale dl_bw_cpu
+  during rebuild
+- [Medium] sched/deadline: TOCTOU root-domain mismatch in
+  __sched_setscheduler()
+- [Low] sched/deadline: unmarked concurrent reads in dl_task_admit_cpu()
+--
 
-Switch calc_r10bio_size() to return size_t using struct_size_t() so
-overflow saturates to SIZE_MAX, reject sizes exceeding KMALLOC_MAX_SIZE
-in create_r10bio_pool() and alloc_r10bio(), and validate both the r10bio
-and mirrors allocation sizes in setup_conf() and raid10_check_reshape()
-before allocating.
+commit ba9272a1b0671eb82779c2bd03793c971da840f8
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-Verified under ARCH=um with CONFIG_MD_RAID10=y and CONFIG_BLK_DEV_RAM=y:
-running SET_ARRAY_INFO(level=10, raid_disks=131075, not_persistent=1)
-followed by RUN_ARRAY triggers the ___kmalloc_large_node() WARNING
-before this patch and cleanly returns -ENOMEM without any warning after
-applying it.
+sched/deadline: Admit a sleeping task in the root domain it runs in
 
-Reported-by: syzbot+0b6aa84041fda6dffa9d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0b6aa84041fda6dffa9d
-Fixes: c2968285925a ("md/raid10: extend r10bio devs to raid disks")
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
----
-Note: An LLM (Gemini) was used to help analyze the report and draft the
-reproducer and commit message; all changes were reviewed, verified, and
-signed off by the submitter.
----
- drivers/md/raid10.c | 40 +++++++++++++++++++++++++++++++---------
- 1 file changed, 31 insertions(+), 9 deletions(-)
+This commit updates dl_task_admit_cpu() to fall back to an active CPU in
+the task's affinity mask when task_cpu(p) is offline or outside the mask,
+and uses it in __sched_setscheduler() and dl_task_check_affinity()
+instead of rq->rd or task_rq(p)->rd.
 
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 066c43154497..7add5595fc66 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -10,6 +10,7 @@
-  */
- 
- #include <linux/slab.h>
-+#include <linux/overflow.h>
- #include <linux/delay.h>
- #include <linux/blkdev.h>
- #include <linux/module.h>
-@@ -103,21 +104,27 @@ static inline struct r10bio *get_resync_r10bio(struct bio *bio)
- 	return get_resync_pages(bio)->raid_bio;
- }
- 
--static inline int calc_r10bio_size(unsigned int raid_disks)
-+static inline size_t calc_r10bio_size(size_t raid_disks)
- {
--	return offsetof(struct r10bio, devs[raid_disks]);
-+	return struct_size_t(struct r10bio, devs, raid_disks);
- }
- 
- static mempool_t *create_r10bio_pool(unsigned int raid_disks)
- {
--	int size = calc_r10bio_size(raid_disks);
-+	size_t size = calc_r10bio_size(raid_disks);
-+
-+	if (size > KMALLOC_MAX_SIZE)
-+		return NULL;
- 
- 	return mempool_create_kmalloc_pool(NR_RAID_BIOS, size);
- }
- 
- static struct r10bio *alloc_r10bio(unsigned int raid_disks, gfp_t gfp_flags)
- {
--	int size = calc_r10bio_size(raid_disks);
-+	size_t size = calc_r10bio_size(raid_disks);
-+
-+	if (size > KMALLOC_MAX_SIZE)
-+		return NULL;
- 
- 	/* allocate a r10bio sized for current geometry */
- 	return kzalloc(size, gfp_flags);
-@@ -3796,6 +3803,7 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 	int err = -EINVAL;
- 	struct geom geo;
- 	int copies;
-+	size_t nr_mirrors;
- 
- 	copies = setup_geo(&geo, mddev, geo_new);
- 
-@@ -3812,13 +3820,20 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 	}
- 
- 	err = -ENOMEM;
-+	nr_mirrors = size_add(mddev->raid_disks,
-+			      mddev->delta_disks < 0 ?
-+			      0 - (size_t)mddev->delta_disks : 0);
-+	if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
-+	    array_size(sizeof(struct raid10_info), nr_mirrors) >
-+	    KMALLOC_MAX_SIZE)
-+		goto out;
-+
- 	conf = kzalloc_obj(struct r10conf);
- 	if (!conf)
- 		goto out;
- 
- 	/* FIXME calc properly */
--	conf->mirrors = kzalloc_objs(struct raid10_info,
--				     mddev->raid_disks + max(0, -mddev->delta_disks));
-+	conf->mirrors = kzalloc_objs(struct raid10_info, nr_mirrors);
- 	if (!conf->mirrors)
- 		goto out;
- 
-@@ -4242,10 +4257,17 @@ static int raid10_check_reshape(struct mddev *mddev)
- 	kfree(conf->mirrors_new);
- 	conf->mirrors_new = NULL;
- 	if (mddev->delta_disks > 0) {
-+		size_t nr_mirrors = size_add(mddev->raid_disks,
-+					     mddev->delta_disks);
-+
-+		if (calc_r10bio_size(nr_mirrors) > KMALLOC_MAX_SIZE ||
-+		    array_size(sizeof(struct raid10_info), nr_mirrors) >
-+		    KMALLOC_MAX_SIZE)
-+			return -ENOMEM;
-+
- 		/* allocate new 'mirrors' list */
--		conf->mirrors_new =
--			kzalloc_objs(struct raid10_info,
--				     mddev->raid_disks + mddev->delta_disks);
-+		conf->mirrors_new = kzalloc_objs(struct raid10_info,
-+						 nr_mirrors);
- 		if (!conf->mirrors_new)
- 			return -ENOMEM;
- 	}
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 393841ada4275..dc45753f811eb 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -3714,19 +3714,37 @@ static unsigned int dl_task_root_domain_cpu(struc=
+t task_struct *p)
+>  }
+> =20
+>  /*
+> - * Return a CPU of the root domain that admits new parameters for @p, in
+> - * sched_dl_overflow(). It is the CPU recorded with the bandwidth of a
+> - * deadline task, if that bandwidth is counted and not 0. Else it is the
+> - * CPU @p is on. The caller holds the rq lock of @p. It also holds
+> - * cpuset_mutex, or dl_accounting_mutex without cpusets. So no rebuild
+> - * writes the record meanwhile.
+> + * Return a CPU of the root domain in which @p will run, to admit new
+> + * parameters for @p. A sleeping task can still be on a CPU out of its
+> + * mask, or offline. So for a deadline task whose bandwidth is counted
+> + * and not 0, return the CPU recorded with it. Else return the CPU of @p
+> + * if it is active and in its mask. Else return an active CPU of that
+> + * mask, or the CPU of @p if the mask has none.
+> + *
+> + * sched_setattr() holds the rq lock of @p. It also holds cpuset_mutex, =
+or
+> + * dl_accounting_mutex without cpusets. So no rebuild writes the record
+> + * meanwhile. sched_setaffinity() holds the rq lock of @p, and may hold
+> + * neither mutex. A rebuild can then write the record while it is read,
+> + * but a rebuild writes only valid CPUs. On arm64, compat_elf_check_arch=
+()
+> + * holds no lock at all. A policy change or a release of the bandwidth c=
+an
+> + * then write -1 meanwhile. So read the record once.
+>   */
+>  static unsigned int dl_task_admit_cpu(struct task_struct *p)
+>  {
+> -	if (task_has_dl_policy(p) && p->dl.dl_bw && p->dl.dl_bw_cpu >=3D 0 &&
+> +	int rec =3D READ_ONCE(p->dl.dl_bw_cpu);
+> +	unsigned int cpu;
+> +
+> +	if (task_has_dl_policy(p) && p->dl.dl_bw && rec >=3D 0 &&
+>  	    p->dl.dl_bw_gen =3D=3D dl_bw_gen)
+> -		return p->dl.dl_bw_cpu;
+> -	return task_cpu(p);
+> +		return rec;
+> +	cpu =3D task_cpu(p);
+> +	if (!cpumask_test_cpu(cpu, &p->cpus_mask) || !cpu_active(cpu)) {
+> +		unsigned int other =3D cpumask_first_and(cpu_active_mask, &p->cpus_mas=
+k);
+> +
+> +		if (other < nr_cpu_ids)
+> +			cpu =3D other;
+> +	}
+> +	return cpu;
+>  }
 
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261212-md-raid10-r10bio-pool-limit-8fe5ff1c428d
+[Severity: Medium]
+Can dl_task_admit_cpu() return a stale pre-rebuild dl_bw_cpu when called
+locklessly from arm64 compat_elf_check_arch()?
 
-Best regards,
--- 
-Masaharu Noguchi <nogunix@gmail.com>
+Writers such as dl_add_task_root_domain() store p->dl.dl_bw_cpu before
+p->dl.dl_bw_gen without release ordering, while dl_task_admit_cpu() loads
+p->dl.dl_bw_cpu before checking p->dl.dl_bw_gen =3D=3D dl_bw_gen without
+acquire ordering:
 
+CPU0 (compat_elf_check_arch)      CPU1 (dl_rebuild_rd_accounting)
+                                  dl_clear_root_domains()
+                                    dl_bw_gen =3D G
+dl_task_admit_cpu(current)
+  rec =3D READ_ONCE(dl_bw_cpu)
+    (stale CPU1, now offline)
+                                  dl_add_task_root_domain(current)
+                                    p->dl.dl_bw_cpu =3D 2
+                                    WRITE_ONCE(p->dl.dl_bw_gen, G)
+  p->dl.dl_bw_gen =3D=3D dl_bw_gen
+    (G =3D=3D G, returns stale 1)     <-- checks def_root_domain
+
+Even without preemption, arm64 can reorder these accesses without
+release/acquire pairing.  dl_task_check_affinity() then checks the
+offline CPU's def_root_domain instead of current's active root domain,
+causing a valid 32-bit execve() to fail with -ENOEXEC or letting a
+SCHED_DEADLINE task bypass the affinity check.
+
+[Severity: Low]
+Can the plain reads of p->dl.dl_bw, p->dl.dl_bw_gen, and dl_bw_gen in
+dl_task_admit_cpu() cause data races now that dl_task_check_affinity()
+calls it?
+
+relax_compatible_cpus_allowed_ptr() reaches dl_task_check_affinity()
+without cpuset_mutex or dl_accounting_mutex, racing on dl_bw_gen against
+dl_clear_root_domains().  arm64 compat_elf_check_arch() holds no
+scheduler locks and also races on p->dl.dl_bw_gen and p->dl.dl_bw
+against dl_add_task_root_domain(), __dl_clear_params(), and the plain
+write in __setparam_dl().
+
+Using READ_ONCE() for these fields (and WRITE_ONCE() in __setparam_dl())
+avoids KCSAN data races.
+
+Separately, the comment above dl_task_admit_cpu() states that a rebuild
+can write the recorded CPU while the rq lock is held, whereas
+dl_add_task_root_domain() acquires p->pi_lock and it is global dl_bw_gen
+in dl_clear_root_domains() that mutates without p->pi_lock or rq->__lock.
+
+> diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+> index c56c2b8fe41c3..7d8b19020c574 100644
+> --- a/kernel/sched/syscalls.c
+> +++ b/kernel/sched/syscalls.c
+> @@ -664,15 +664,22 @@ int __sched_setscheduler(struct task_struct *p,
+>  #endif /* CONFIG_RT_GROUP_SCHED */
+>  		if (dl_bandwidth_enabled() && dl_policy(policy) &&
+>  				!(attr->sched_flags & SCHED_FLAG_SUGOV)) {
+> -			struct root_domain *rd =3D rcu_dereference_root_domain(rq->rd);
+> +			/*
+> +			 * Test the root domain in which @p will run. A
+> +			 * sleeping task can still be on a CPU of another
+> +			 * root domain.
+> +			 */
+> +			struct root_domain *rd =3D
+> +				rcu_dereference_root_domain(cpu_rq(dl_task_admit_cpu(p))->rd);
+> +			cpumask_t *span =3D rd->span;
+> =20
+>  			/*
+>  			 * Don't allow tasks with an affinity mask smaller than
+>  			 * the entire root_domain to become SCHED_DEADLINE. We
+>  			 * will also fail if there's no bandwidth available.
+>  			 */
+> -			if (!cpumask_subset(rd->span, &p->cpus_mask) ||
+> -			    rq->rd->dl_bw.bw =3D=3D 0) {
+> +			if (!cpumask_subset(span, &p->cpus_mask) ||
+> +			    rd->dl_bw.bw =3D=3D 0) {
+>  				retval =3D -EPERM;
+>  				goto unlock;
+>  			}
+
+[Severity: Medium]
+Can a concurrent CPU hotplug cause __sched_setscheduler() and
+sched_dl_overflow() to admit a task against different root domains?
+
+__sched_setscheduler() calls dl_task_admit_cpu(p) here to check
+cpumask_subset(span, &p->cpus_mask), and sched_dl_overflow() calls it a
+second time without cpus_read_lock().  Meanwhile, sched_cpu_deactivate()
+updates cpu_active_mask before taking cpuset_mutex or dl_accounting_mutex:
+
+CPU0 (sched_setattr)              CPU1 (sched_cpu_deactivate(0))
+dl_task_admit_cpu(p) -> 0
+  checks def_root_domain ({0})
+  subset of cpus_mask {0,1} (ok)
+                                  set_cpu_active(0, false)
+sched_dl_overflow(p)
+  dl_task_admit_cpu(p) -> 1
+  admits p into rd_hk ({1,2})     <-- cpus_mask {0,1} not superset
+
+A sleeping task with cpus_mask {0,1} can be permanently admitted into a
+root domain spanning {1,2}, violating global-EDF admission control.  If
+the last active CPU in p->cpus_mask is deactivated between the two calls,
+the second call also falls back to an out-of-mask task_cpu(p) and charges
+an unrelated sibling root domain.
+
+Computing the admission CPU once in __sched_setscheduler() and passing it
+to sched_dl_overflow() (and rejecting admission when p->cpus_mask has no
+active CPU) would keep both checks on the same root domain.
+
+[ ... ]
+
+> @@ -1228,9 +1237,13 @@ int dl_task_check_affinity(struct task_struct *p, =
+const struct cpumask *mask)
+>  	 * if admission test is enabled, we only admit -deadline
+>  	 * tasks allowed to run on all the CPUs in the task's
+>  	 * root_domain.
+> +	 *
+> +	 * That is the root domain in which @p will run. dl_task_admit_cpu()
+> +	 * gives a CPU of it, as for sched_setattr().
+>  	 */
+> +	cpu =3D dl_task_admit_cpu(p);
+>  	guard(rcu)();
+> -	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)->rd)->span, =
+mask))
+> +	if (!cpumask_subset(rcu_dereference_root_domain(cpu_rq(cpu)->rd)->span,=
+ mask))
+>  		return -EBUSY;
+> =20
+>  	return 0;
+
+[Severity: Medium]
+Can dl_task_check_affinity() inspect a stale root domain while a
+sched-domain rebuild is in progress?
+
+During partition_sched_domains_locked(), build_sched_domains() attaches
+active CPUs to the new root domain and leaves offlined CPUs in
+def_root_domain, then build_perf_domains() and
+update_sched_domain_debugfs() run before dl_rebuild_rd_accounting()
+increments dl_bw_gen and updates p->dl.dl_bw_cpu.
+
+Throughout that window, p->dl.dl_bw_gen =3D=3D dl_bw_gen still holds, so
+dl_task_admit_cpu() returns the stale recorded CPU instead of
+task_cpu(p):
+
+CPU0 (64-bit execve)              CPU1 (partition_sched_domains_locked)
+                                  build_sched_domains()
+                                    (rec moved to def_root_domain
+                                     or another partition)
+                                  build_perf_domains() / debugfs
+relax_compatible_cpus_allowed_ptr()
+  __sched_setaffinity()
+    dl_task_check_affinity()
+      dl_task_admit_cpu() -> rec  <-- wrong rd->span, returns -EBUSY
+  WARN_ON_ONCE(ret)
+                                  dl_rebuild_rd_accounting()
+
+Previously, task_rq(current)->rd already pointed to the new root domain.
+Now, on arm64 with allow_mismatched_32bit_el0, a 64-bit execve() from a
+SCHED_DEADLINE task hits WARN_ON_ONCE(ret) in
+relax_compatible_cpus_allowed_ptr() and leaves its affinity unrestored.
+
+A 32-bit execve() via compat_elf_check_arch() can likewise spuriously
+fail or bypass admission control.  Falling back from rec when a rebuild
+is in progress or when rec is no longer active and in p->cpus_mask would
+avoid this for lockless callers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D16
