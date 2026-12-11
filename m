@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006840;
-	b=gBl4zRqqC6s5DBOVKOzLNEk25CCaLzDnAgpK7lGdaFfvfm41Z8r/Rx6PoqVSi7cryfb1
-	 Nj6SpCNpvfGIbgZiveOmQWX2mOkPIxNDh9g7/uH0yt5PCE6uZIZyPAwWTpUj8iETp1PZs
-	 SxjRldUQZ1euLrLnwHRA+TKcQ64JZMe382YyErkcZ+RIonwg/cigXf97/0mRf4WDff1X0
-	 OuIBN6lChkucY26+Q6zcNB/fNi+2FoHbEBwahq1SYCPF6qDTfIr8nbKBty6eSMZKbgNgk
-	 GZhtIYSQnKQcllOK22guzU+4ItoCvWY2GeADbKZ3IAg4r+Ioka7U+Id/AOaouYXAc2Q==
+	t=1797006841;
+	b=m48T7aEOU9CGeZhrdv9zc6woa8/xH5qcLQMO2B51oP9kvrQkww3bhS85LixZXZhspMWm
+	 6sR4V+DzB2E/di6xLBK+xDKOLkH0aT5uSsA3bQRcLf0cRa5uDSc3k4ZbqhUAwSIeNMiD0
+	 7LUxGEm2aAGl+BscboC9w6qxbUooPedqO+KTO70lNF6BJWpdAv9OyCvfo7TG07ybWEfVA
+	 WAzBqtxP73WxJsnAvvu9iasXnko8CitRJtpncIu12Yy7h9lVOxXIspbYzVhBg/YHk8OIY
+	 rOUNys11GFgUAOMxWk2A7Dpqj/fkG/w+6A4RCB+jbRjA3qOx+uXksBOYMGmRrW/mF5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006841;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BjQyFkqqBXEEUWUZ1wOgwpPZeBdzh/gAOoTd/4jN/V4=;
-	b=qcmZd67W5T3WzSyHK+KnNTqAnoNBkzcBfsCGQmSAYjPxtZ/cf8FwGk8zCLxzPCGoQhBQ
-	 ou5Id7Eq5sFZH3KB16ke1fIHF9rd4x+8RY8ytKK9uqxXo1hT8ANGVej8jQaUcuwAOcN9y
-	 s6AnW87Pbpg9MriT6zyHVj6NniXN0vP7bkzG+i5eY+eHPY0xvLePqAg500Gm6QPjOB5mG
-	 bVB8ftObLwl9YQdw6oYACDRlC2NweJyA5eE0WUTvlorF0pyw6StN9pBjItUvWyIxc2eTo
-	 hAfbyQW27FXNZqddppgU+h7LkW3yden9gs0eMBizKxZ44baHkACZWybZ1mhaGj3jG9w==
+	bh=PlSPA/yPUDiEICTP6xcKxmwI6A2Yz9jtUIgp+GSizfo=;
+	b=zBlZdPsl/k5Nqo4H+b4TyoGnqmnzawsTMWp1R1ytTOpZUv1P2p10WdR44DFkCwNZDcy4
+	 Bfr4m+vHBan/0RGk5WWO1DnAvXfgHF5CBEfbBtR8SIndbPdvAg97f6PDsem8t4Nyr70ki
+	 Bx2+AFyXMk9qDPBIAI+onVOx4yDeDXOgynAPDE9T9NMQB005won375hCUPfSJFJqc2Dhf
+	 Cvq/lCvrrWgYEWaAE2FH/aV0IjaV9xrmQL8p+686Zbpv+KV6GEKTJ4cRpQaXpfjVM6jz7
+	 UqU4unBdOidU4mBhtM0NdL3mGBYTnlnE+YJZNn7iolrqfe+QZywAdMpKfK2Ih9riMhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vu+XC1HZ;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GtRvleZ+;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E03606A6BA
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E03606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A467560A2609
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:34:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A467560A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vu+XC1HZ
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2d6c2339so6325265e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:33:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GtRvleZ+
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so8333215e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:34:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006838; x=1797611638; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797006839; x=1797611639; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BjQyFkqqBXEEUWUZ1wOgwpPZeBdzh/gAOoTd/4jN/V4=;
-        b=Vu+XC1HZ81OQtXRGO8bfU0LnYjMak1buKox7bQPHC84clHWYzLRoSOtM/A6PL0PRh5
-         DSR4tc60KgGYAv9DCz2DeZUnsd3kja6PszJ0sgohPOTvGycdhlpFvKUbICtELgHpOCYn
-         F/As2eP+QLKYuVUT1s+F+4HWQMoKBhycnjdomeNiBlLnZszzVBYCAFWg9lrjI0cmJUlV
-         qkjTSKvtGkIAGccJqW+/cp42QHq/VGLbCP/9Fe9B0vCsDgXUCTRqwBZ8qki5BbgIV1+O
-         7fePRwgARQbRcIvUwkTNpDesRidsvkSyjAIl4Oolq80oYmQkPkw5rWu6NjwenAZH7OzZ
-         SzkQ==
+        bh=PlSPA/yPUDiEICTP6xcKxmwI6A2Yz9jtUIgp+GSizfo=;
+        b=GtRvleZ+mCAjrUXsfYU0/Op/4sNA/RHRLt6NzosJLRb5TXwwcPsUmcZEYsc7lMjcu3
+         x23X2QI9Bw+HFUA5bU3iHSJ0bSlwDklOr9vxD3I0HZc3oItOjV/MZY98ohibOiFD0j23
+         KFIH/bEfRCFw0vFPWC0voVYoCAgvcGLAYSMEyTyB5YGKKST71wOcXKPNzSFSc0TDgM+x
+         1zNfo4k7kBlxr0qrz6pyd92u18EBLQ9KxYjMLcbf5OP3QAQFCmVzo6tl0pIw2nINJgc7
+         XpRuLXkwp9sB04z2KEkzbprIKc58cXdxteOjYn9g1XzZW4R+TRETDAoKvujlBnuAKJnW
+         hJPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006838; x=1797611638;
+        d=1e100.net; s=20260707; t=1797006839; x=1797611639;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BjQyFkqqBXEEUWUZ1wOgwpPZeBdzh/gAOoTd/4jN/V4=;
-        b=Pp+VHVwpctF9PjbHq2hDEHBzD9Dl2LaFNY/CaywM1yJlY01OTUhPwpm2ovqd/qITqn
-         r/5v8WK0Nq6Quwaw2+HK+O1w9rybXbDROgdvobLA9VH5e0vO2JnJ0mUGtSLpRNYuOIQV
-         SNGF41tXm1mO4wvQv8iTCPj8fDrX8+NDGq7NtSUHGTzuc8197j4ckH6ddGSYYQ4lQdK8
-         0gtHKrypQHidappYntozXQbqvpOyosY/jBEBCrCoNqiN35Ax6ku+iAuXtdm135VR/4vc
-         +st7Ak9EASNeHd0e6kzFuGgWsJu2eEY4udIBOvi+Szv/h6/QlBGgEB1ShuQdlTEUN0ea
-         fTng==
-X-Forwarded-Encrypted: i=1; AL+hErFuyI9zjESgprCQ0yignuwXpkM4eO4GRJmFy6iFLUudU8b/o86knSyrJaWpWFgLYFEdj4gMzl4gxWjRneo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ceFbImh6uRFefD3a0+cF0RqyV6/wcOa3GCqppUDCbDfAKE3u8
-	J6gBPfn4/bddqhht2Y60NuKEy3q8lVGXtbO1sBZzK+kIZhbG/BER7F1B
-X-Gm-Gg: AZFdTZfaQa1i+QEFXCec3WkbrE20M2C4vgJ14rvG6jn0vLdPhJpsMdq1IVB7c8z7vG1
-	/At+gspXg7pqV0Ijqvk/IAYaFQRBA3PqwpksubrFD0++bK6vWLOV06TRn44NCHIjx7mlsAUe2Wx
-	u2CKcgyjuXUOn5iygsOMhK/cJtAKEWmwA3puz0Nf9jeC9TCbORXxTQORbFlQewuv1OUH4bs5TXg
-	ovEQpBb1HlKPlJOkphTrJFFfWfKLbDXvhnLNs6gcXjsccmLQNKGia8/kJIAgszY/k+5BnteiG2V
-	gd3cWtY5m66UxfKQ+1LG8WCKm2kx46pUOzJfoGSNzIZcZIJAXDj8xFOka3vJ3mTMxF/HM2SPGPh
-	VQ3O+qOj2K0jzQ37W7nY8fK5zBqmdVuzooYmqGuEkeleCgzzqCEwMQPWvl4HMrEFb7628z/q0yb
-	kws544FuOoeeORcZFNANyQMzZW9OzCcGEQ69SvbE+SzoWjZyIJLXdYJk8UGmKNgaB3N3iYy0jvQ
-	JV+l9CQow22/3l2ej0JBGFHbs/kq+TZ3Qip5YL4vm9VOqRySHfAhaOyc5uA6XdB8VuYi10DYmyt
-	FWi2pn83ok1GVrlV4skTmhBB08bOogr7Y005z8xNQf2Z0pjXLz+GX132qhub2er3j6SYvNjihOA
-	CHDP4O44xPtTlq9OkHWIQUGjAKs9kBsHt6RSW4Gz4DmV12bc/U9bu7Q9tGv2tW8wpnz+9xbsGoA
-	oCaKnn39hi1lGr/NHCiDrF+QnfRu1GqT5cexyLmfw=
-X-Received: by 2002:a05:600d:8:b0:4b7:6942:39bd with SMTP id 5b1f17b1804b1-4bc27a34050mr48536785e9.26.1797006838048;
-        Fri, 11 Dec 2026 08:33:58 -0800 (PST)
+        bh=PlSPA/yPUDiEICTP6xcKxmwI6A2Yz9jtUIgp+GSizfo=;
+        b=xenRyiZsFVFk/DjPgzt244Z4wJIvuaE8/ZQtlnVq00bYhzqczQtKjJcaqR5P0eFaj5
+         90WUkukakxVgIBUg4vlk8yKaDZhmtu4qbTqZZw+VhlSWniwskMT/vPkftD+mDD/no1o7
+         F/tncV5s6FJkomRTjfLK+Zt5mGV7099nNpgpM+VkP7fuW6Wl16NBh6SpwpljaFkLu4IP
+         tFZDxYdeE6x1QEOmP4Vn5JdMM+tKOjXCLbmi+uTxcoURJl98Or8J7iKDOZ7Y+1bbgn9S
+         +Z17lxdkQ0Ex4I8A7Lcl8f8C0hfVcz4gzr8q7k3bAcpwZUZGj5rCkJMudTpXcRNXx7sL
+         t4uw==
+X-Forwarded-Encrypted: i=1; AL+hErFJsW4RU8ZRq4Bgs960qKBg036jwiUrTL/RiZi8YvweRjY91YlUaNiGH7ftH+A43WBNtSMxY+m+3jHCDdQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pKakN0Cowzu7dDpn8XSe9xXYt9w96KclrUirD1J/Lu7Fxrlfa
+	PZne2zwZh3oI9sKFx4w7GO9yQdyvr3pwqFgTwePyAZQNjGHltgIei7mT
+X-Gm-Gg: AZFdTZe39yObvCOoi9DjNbZLVS+wdildqnGRxbqybh4iVoaABucj+omWvUNWMv5eZsY
+	6vMgBPIcnDcy3/DnqoaUHZKKrk9O0D7SwyPU7B5nEe4bLeMBuB3Kcv2/o0TRL3U775KI4ww/ncg
+	MhZ+dg3KhrFkDXfV84eOWv8/tSMZhIUgbNen+ZeWm4g82/Bkeh332aWZr0Ow+gSye8gdWpj8HPN
+	C9VY2X0IJVCsuPs9y/8KVYPFCOBxg81tpCJBfbCuVwT87n3iX9bONxT4hMAW3U0bq6sJFydUWox
+	vyTyHKS3H7wnDSSKYfCdObepGaI9wpr9+olomvaxldVIrvew1Hz37SmzbgyYwoyhHRlyHYAI/Rl
+	kz9hxRD08ufncCXfaCW7ydWBcTSVL14tj86j+sGCYAQYVRZOnPuzq/GzqqoK9b3/HjXYgKXf7sd
+	ma40Fd/lQaYGP+lkhqFfu+AT0FrH0pA0Ja/BDphquGCb9tpayq/fsK8f78KKOENi8TVNyCHrY6g
+	lOdZYxY+lKVKJ0onuPY8J+wgJjNDOwgxEqwIED+JhBzCW1g7A0CNYp/Bwg7lrUmXAvGA55jNXGZ
+	MEZCQM4m/6pKi42zaZJ9lHH+j443Sk1eUef/ePyNOyweSHsakkVF4IZAogwu9iNyOVTeU1+AI4C
+	k6gldCg3Z6sYc9iVYhiINu+8LHASQYGIiThsKsGX+9fpxhgvXIfYIDQBw4sODDybnuWlghXwIyb
+	8re5TERqga1zKzawyiDlEfmhXvRfwt1dB8Vnz8gR4=
+X-Received: by 2002:a05:600c:4f45:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bc2c80dd18mr41878485e9.6.1797006839061;
+        Fri, 11 Dec 2026 08:33:59 -0800 (PST)
 Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.58
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 08:33:57 -0800 (PST)
+        Fri, 11 Dec 2026 08:33:58 -0800 (PST)
 From: Mateusz Sikora <ms1qaz@gmail.com>
 To: Johan Hovold <johan@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -88,9 +88,9 @@ Cc: Oliver Neukum <oneukum@suse.com>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mateusz Sikora <ms1qaz@gmail.com>
-Subject: [PATCH v4 4/6] USB: serial: kill and poison the read urbs together
-Date: Fri, 11 Dec 2026 17:33:49 +0100
-Message-ID: <20261211163351.63686-5-ms1qaz@gmail.com>
+Subject: [PATCH v4 5/6] USB: serial: allow drivers to use more read urbs
+Date: Fri, 11 Dec 2026 17:33:50 +0100
+Message-ID: <20261211163351.63686-6-ms1qaz@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211163351.63686-1-ms1qaz@gmail.com>
 References: <20261211163351.63686-1-ms1qaz@gmail.com>
@@ -105,71 +105,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The read urbs are killed one at a time when a port is closed, and
-poisoned one at a time when the device is suspended or disconnected.
-usb_kill_urb() and usb_poison_urb() wait for the host controller to
-give back each urb before the next one is cancelled. That hardly
-matters with two read urbs, but the following patches let drivers use
-up to 32.
+The generic read implementation uses two bulk-in urbs per port. For
+devices with small bulk endpoints this means that only two packets can
+be in flight, which at higher line speeds leaves little margin for
+completion latency on the host before the device runs out of buffer
+space and starts dropping characters.
 
-Use usb_kill_urbs() and usb_poison_urbs() so that the read urbs are
-given back together. usb_serial_generic_submit_read_urb() does not log
-the -EPERM returned for a blocked urb.
+Add a num_read_urbs field to struct usb_serial_driver so that drivers
+can request more read urbs (up to 32, the number of bits in the
+read_urbs_free bitmap on 32-bit architectures). The default remains
+two.
 
-Time in ms for a CH340 with the default two read urbs and with 32 (the
-last patch of this series) stopped one at a time and together, median
-and maximum. Close is the time spent in usb_serial_generic_close() over
-60 closes on xHCI and 30 or 60 on OHCI, idle or while receiving
-continuously at 921600 baud, and suspend that of usb_dev_suspend() for
-the device over 10 suspends (s2idle) while receiving:
+The remaining loops over the read urbs already handle unused (NULL)
+entries.
 
-                         2 urbs        32, one by one  32, together
-  close, xHCI (Intel)    0.42  0.63    4.9   7.2       1.2   2.4
-  close, receiving       0.22  2.0     2.6   5.8       0.50  1.5
-  close, OHCI (A20)      2.0   2.0     32    32        1.1   1.2
-  close, receiving       1.9   1.9     32    34        1.1   1.1
-  suspend, xHCI          0.19  0.49    3.5   4.3       0.25  0.51
+Note that this grows struct usb_serial_port by 480 bytes on 64-bit.
 
 This patch and its description were drafted with an AI assistant
 (Claude) and reviewed and tested by me.
 
 Signed-off-by: Mateusz Sikora <ms1qaz@gmail.com>
 ---
- drivers/usb/serial/generic.c    | 6 ++----
- drivers/usb/serial/usb-serial.c | 3 +--
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ drivers/usb/serial/usb-serial.c | 13 ++++++++++++-
+ include/linux/usb/serial.h      | 10 ++++++++--
+ 2 files changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/usb/serial/generic.c b/drivers/usb/serial/generic.c
-index ba78635b0..2fe6131ae 100644
---- a/drivers/usb/serial/generic.c
-+++ b/drivers/usb/serial/generic.c
-@@ -127,10 +127,8 @@ void usb_serial_generic_close(struct usb_serial_port *port)
- 		kfifo_reset_out(&port->write_fifo);
- 		spin_unlock_irqrestore(&port->lock, flags);
- 	}
--	if (port->bulk_in_size) {
--		for (i = 0; i < ARRAY_SIZE(port->read_urbs); ++i)
--			usb_kill_urb(port->read_urbs[i]);
--	}
-+	if (port->bulk_in_size)
-+		usb_kill_urbs(port->read_urbs, ARRAY_SIZE(port->read_urbs));
- }
- EXPORT_SYMBOL_GPL(usb_serial_generic_close);
- 
 diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f0..60da5fc83 100644
+index 60da5fc83..91ea2eae4 100644
 --- a/drivers/usb/serial/usb-serial.c
 +++ b/drivers/usb/serial/usb-serial.c
-@@ -687,8 +687,7 @@ static void usb_serial_port_poison_urbs(struct usb_serial_port *port)
+@@ -888,19 +888,25 @@ static void find_endpoints(struct usb_serial *serial,
+ 	}
+ }
+ 
++/* There is a bit for each read urb in read_urbs_free. */
++static_assert(USB_SERIAL_MAX_READ_URBS <= BITS_PER_LONG);
++
+ static int setup_port_bulk_in(struct usb_serial_port *port,
+ 					struct usb_endpoint_descriptor *epd)
  {
+ 	struct usb_serial_driver *type = port->serial->type;
+ 	struct usb_device *udev = port->serial->dev;
+ 	int buffer_size;
++	int num_urbs;
  	int i;
  
--	for (i = 0; i < ARRAY_SIZE(port->read_urbs); ++i)
--		usb_poison_urb(port->read_urbs[i]);
-+	usb_poison_urbs(port->read_urbs, ARRAY_SIZE(port->read_urbs));
- 	for (i = 0; i < ARRAY_SIZE(port->write_urbs); ++i)
- 		usb_poison_urb(port->write_urbs[i]);
+ 	buffer_size = max_t(int, type->bulk_in_size, usb_endpoint_maxp(epd));
+ 	port->bulk_in_size = buffer_size;
+ 	port->bulk_in_endpointAddress = epd->bEndpointAddress;
  
+-	for (i = 0; i < ARRAY_SIZE(port->read_urbs); ++i) {
++	num_urbs = type->num_read_urbs ?: USB_SERIAL_DEFAULT_READ_URBS;
++
++	for (i = 0; i < num_urbs; ++i) {
+ 		set_bit(i, &port->read_urbs_free);
+ 		port->read_urbs[i] = usb_alloc_urb(0, GFP_KERNEL);
+ 		if (!port->read_urbs[i])
+@@ -1475,6 +1481,11 @@ static int usb_serial_register(struct usb_serial_driver *driver)
+ 				driver->description);
+ 		return -EINVAL;
+ 	}
++	if (driver->num_read_urbs > USB_SERIAL_MAX_READ_URBS) {
++		WARN(1, "Serial driver %s requests too many read urbs\n",
++				driver->description);
++		return -EINVAL;
++	}
+ 
+ 	/* Prevent individual ports from being unbound. */
+ 	driver->driver.suppress_bind_attrs = true;
+diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
+index 5866f19d3..7df729a44 100644
+--- a/include/linux/usb/serial.h
++++ b/include/linux/usb/serial.h
+@@ -18,6 +18,10 @@
+ /* The maximum number of ports one device can grab at once */
+ #define MAX_NUM_PORTS		16
+ 
++/* The default and maximum number of bulk-in urbs per port */
++#define USB_SERIAL_DEFAULT_READ_URBS	2
++#define USB_SERIAL_MAX_READ_URBS	32
++
+ /* USB serial flags */
+ #define USB_SERIAL_WRITE_BUSY	0
+ #define USB_SERIAL_THROTTLED	1
+@@ -85,8 +89,8 @@ struct usb_serial_port {
+ 	struct urb		*read_urb;
+ 	__u8			bulk_in_endpointAddress;
+ 
+-	unsigned char		*bulk_in_buffers[2];
+-	struct urb		*read_urbs[2];
++	unsigned char		*bulk_in_buffers[USB_SERIAL_MAX_READ_URBS];
++	struct urb		*read_urbs[USB_SERIAL_MAX_READ_URBS];
+ 	unsigned long		read_urbs_free;
+ 
+ 	unsigned char		*bulk_out_buffer;
+@@ -194,6 +198,7 @@ struct usb_serial_endpoints {
+  * @num_bulk_out: minimum number of bulk-out endpoints
+  * @num_interrupt_in: minimum number of interrupt-in endpoints
+  * @num_interrupt_out: minimum number of interrupt-out endpoints
++ * @num_read_urbs: number of bulk-in urbs to allocate per port (0 = 2)
+  * @bulk_in_size: minimum number of bytes to allocate for bulk-in buffer
+  *	(0 = end-point size)
+  * @bulk_out_size: bytes to allocate for bulk-out buffer (0 = end-point size)
+@@ -246,6 +251,7 @@ struct usb_serial_driver {
+ 	unsigned char		num_bulk_out;
+ 	unsigned char		num_interrupt_in;
+ 	unsigned char		num_interrupt_out;
++	unsigned char		num_read_urbs;
+ 
+ 	size_t			bulk_in_size;
+ 	size_t			bulk_out_size;
 -- 
 2.54.0 (Apple Git-157)
 
