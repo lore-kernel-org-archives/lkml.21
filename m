@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981730;
-	b=nJlU+eeE8lJMata7/ayxjUpsfZtGQhSPYfWfsqRFfA7+3QqcPtCf/S9vYt3NISbbz1zn
-	 0OHP5H1kl4E43uh1LiIWHI4EhQLviY8hNEq18lymFkl4qKjBHWGpWxgEfD0ZPhUgLF+8c
-	 TeQ1oIanBIZ3eAHDI/aA8ZlUPmV9KeL8mQyRQ+Rn/AtZBG0DVjVI0JD5a+n4PXSZ+zjfw
-	 fzPPjbmFi7mU8x7Qg4VLT0d8EqE10MaKq78tpgwq+RmuL2HEJnwsqClbdtztXkGKphXuN
-	 6Sh+W9TlRjEFFxRXyOSqWtE07p2/e6YAt04mnyt9vGRnpY290CTt5xNkCVWTgQ8XhDQ==
+	t=1796981741;
+	b=0aEuCWxNEWmCivlVlKQiCAqQ1lCFLFLrYwrzso99zib84faXS7JYAt0H60DmqP+RQ+ut
+	 SERSKB0RoxAdbyiSVqAhsPEe8i2L83b6GHIXuUXOyDBDLpO0z7Skx0iM05PPVmxaLrdeY
+	 NQVTcLc04zhNBQIEzaYHJ23sGN71keHBhKDjlEuiLfYEOJ7gIdnGyijdmrTo4GKsYcZMr
+	 xNCBojyov77CKUg+It4uv9WmznpOIYL/k3nI8h37a2lRPOQF2OjQ7FEuFwZZyxPax3Tj1
+	 WHaGfUr0Bf6sAsSNKF34unexSnUA8YVCy72rHBQMrc6KcSFnYDK8LZwyVD8EDCxlzqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981730;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=KHMCaX2apM0lT0r5E3T8ljLWxgpB7y+4Ehyze9a+kFk=;
-	b=vgtnBmoKi3rs0FznuEANq6jr45Eq/2QJCLkCMduDw5r3aCIOqJQKIQeG6jST17csrWtD
-	 YG4dMkkKaIEibVeeet+UGpNEUT2wXVTtkBd97Ry/YTIjR7ExVn1j5xesp1o9an0Z0Hiuk
-	 emwI7vM9Wf7yQXirg1ef72gJcKZv+9Lmk28Mt0kYf2q1GGJTSsadGKvCYAXx9TkmaljEn
-	 S/WwFv4WZJRQiSVUYoVEir5Dv9DZ7g7ASlILPyqkQZC1Yhm+CLEKmB5exwiq1nWTajIYN
-	 6KsqBzRXGhvUxPJEkkbFM7pnuu/vQY9ADkuglT9Ek4fCrGGpxrq8dckAs8tFsCh14QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981741;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=A4b7p7JoIEGtvNDjqfviqgm0KRcAYcwnM3d+SAwQtVA=;
+	b=UzzZuwkeidoHF7Jo0y84qf3DFWeJjOFy6jWOqPOcOv0GNwr/NfQ/ZaGZEZ0vjVYSdA4q
+	 T+LvVLnc47Rr3G5A9ZCghqMZubbJSFa7lwhS/48wnRJGhF2FnAw3bTczp53nUliuma7Sa
+	 lP29Ubp5YfFmVNfYckJgifxgxytBpqVYlbwII5SJil7/lnCuBgmhBwwX6FtZb0qVHA4oq
+	 KDteUmL28cfF9wbSA7MvlJKvjTLFVibEbagpr3iawSPdG1zi3Xrvdb6lnYxytxTvMpF2E
+	 AjBrdGy+l2PyIQLqXpQ55+8rOoYnXZX7fnywrpGJKdQ33RmrSV7QOlpV8YmnNzzHHNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pgyMcGz9;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P9W3jDyK;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB5606A33E;
-	Fri, 11 Dec 2026 09:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AB5606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65ED0606A31A;
+	Fri, 11 Dec 2026 09:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65ED0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pgyMcGz9
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jm4Dt3R44zNlc8;
-	Fri, 11 Dec 2026 10:35:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796981726;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KHMCaX2apM0lT0r5E3T8ljLWxgpB7y+4Ehyze9a+kFk=;
-	b=pgyMcGz9nvAcVZvvxwQDxQuQq4ngH8TebIT3iBJ9OTVgvwAo/CT3e/LCyIO99GZrdqzwtI
-	FpxkB64htkw3svqGgYErmNaM/5EkGObzoRifx8KJw/j8SOKqRZ9lZ+JH4w7jDAemwvFHaL
-	KPOs41pwO//WPIBmQX33CQUlUk5Qz4V/xk34+WR0CynbluzArw1lfu6Dy4ax+w/uaqibdA
-	cd+0EZzcUBIbWR4I5WvcAIc0n4QqAAtWK+p8v8E/ezav7+jWQUM0WKB7lYO/gvqo1Yz4O1
-	PQ8jSTWtryBgoJTKdFMrHIr2fjc8oQDAabltpEBRHid5tE1RAFMhJZpHCnTRhA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P9W3jDyK
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709708f90;
+	Fri, 11 Dec 2026 17:35:33 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	antonio@mandelbit.com,
-	dahern@nvidia.com,
-	andrea.mayer@uniroma2.it
-Subject: Re: [PATCH net-next v2 4/4] ipv6: keep a superseded pcpu dst working until its holders notice
-Date: Fri, 11 Dec 2026 10:35:15 +0100
-Message-ID: <20261211093516.172210-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179691919641.3148.3309695598190021286@kernel.org>
-References: <4798d3d7c1c63a045ca2e36514367aa1a03bf31b.1796746099.git.ralf@mandelbit.com> <179691919641.3148.3309695598190021286@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH] media: sun8i-rotate: init m2m before video_register_device
+Date: Fri, 11 Dec 2026 17:35:31 +0800
+Message-ID: <20261211093532.608514-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,49 +60,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jm4Dt3R44zNlc8
+X-HM-Tid: 0aa26475378003a1kunm41262f85d1b3b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSk0aVkkYTU5JTRhKSxhNGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=P9W3jDyKhNP/l9saJW71b2f/70fS0cWvkSpBr/susoBAPpB7aCYnk8ZigTx7M1/QGpv5akwjtXK77EahZWYH3unhWLVdkuCzpePB8+MPgN9aVdK15dWkND1kqGHtuqOsC1TIe2GXa29Nh136kwNwIwh7kMdCZM5UltY10pk2OWE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=A4b7p7JoIEGtvNDjqfviqgm0KRcAYcwnM3d+SAwQtVA=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, 10 Dec 2026 16:13:16 +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Medium]
-> Since this patch reworks how a stale pcpu dst is retired here, should
-> it also retire one whose from has been cleared?
-[...]
-> Could rt6_get_pcpu_route() also treat a NULL pcpu_rt->from as stale,
-> so the dst goes to the uncached list and a new one is made for the live
-> route? Or should rt6_is_valid() check from itself?
+rotate_probe() registers the video device with video_register_device()
+before calling v4l2_m2m_init().  The character device is created inside
+video_register_device(), so /dev/videoN is openable while
+dev->m2m_dev is still NULL.
 
-Same as the High finding on 2/4, fixed in v3 by checking rt->from in
-rt6_is_valid.
+rotate_open() stores that NULL pointer in the m2m context, and the
+matching close() goes through v4l2_m2m_ctx_release() into
+v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
+check.  A plain open() and close() issued while the probe is between
+the two calls therefore dereferences the NULL m2m device.
 
-> [Severity: Medium]
-> Can rt6_get_pcpu_route() put a dst that is still valid on the uncached
-> list?
-[...]
-> Would it be safer to retire only the dst that was actually found stale,
-> for example with cmpxchg(p, pcpu_rt, NULL), and leave the slot alone if
-> it has changed in the meantime?
+Move v4l2_m2m_init() ahead of video_register_device() and release the
+m2m device if the video device registration fails.
 
-Agreed, v3 uses try_cmpxchg to only retire a stale dst.
+The crash seen when the device is opened and closed during the window:
 
-> [Severity: Medium]
-> This changes rt6_get_pcpu_route(). Does the nexthop group replace path
-> still blackhole the pcpu dsts in the old way?
+ Oops: general protection fault, probably for non-canonical address
+ 0xdffffc0000000046: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x0000000000000230-0x0000000000000237]
+ RIP: 0010:kasan_byte_accessible+0x15/0x30
+ Call Trace:
+  <TASK>
+  v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
+  v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
+  rotate_release+0x83/0xa0 [sun8i_rotate]
+  v4l2_release+0x130/0x1b0
+  __fput+0x1f6/0x4b0
+  __x64_sys_close+0x55/0x90
+  </TASK>
 
-Valid, but it is not a regression from this series, and moving these
-dsts to the uncached list also involves the exceptions flushed on that
-path, while the teardown caller of the same function has to keep
-detaching them. I'd leave it for a follow-up, as the v3 cover letter
-says.
+Fixes: d77182ada3d4 ("media: sun8i: Add Allwinner A83T Rotate driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ .../sunxi/sun8i-rotate/sun8i_rotate.c         | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-> [Severity: Low]
-> Does the superseded dst now hold its rt->from reference to the fib6_info
-> longer than before?
+Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
+the unmodified driver built from the same tree.  A kprobe widened the
+return of __video_register_device() by one second, and a plain open()
+and close() of the appearing /dev/video0 was issued from the other CPU.
+Before the patch, 3/3 runs hit a general protection fault / KASAN
+null-ptr-deref in v4l2_m2m_cancel_job, reached from rotate_release();
+with the patch, the same open() and close() succeeded and no splat was
+reported (1/1).  The patch applies to v7.4-rc6 (292ac9b693fa) and
+checkpatch --strict is clean; W=1 and default builds add no new
+warnings.
 
-Agreed, v3 releases rt->from when the dst is retired, as dst_dev_put
-did.
-
-pw-bot: cr
-
--- 
-Ralf Lici
-Mandelbit Srl
+diff --git a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+index b603f70dc6cf..077d4e3a234e 100644
+--- a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
++++ b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+@@ -795,9 +795,19 @@ static int rotate_probe(struct platform_device *pdev)
+ 		 rotate_video_device.name);
+ 	video_set_drvdata(vfd, dev);
+ 
++	dev->m2m_dev = v4l2_m2m_init(&rotate_m2m_ops);
++	if (IS_ERR(dev->m2m_dev)) {
++		v4l2_err(&dev->v4l2_dev,
++			 "Failed to initialize V4L2 M2M device\n");
++		ret = PTR_ERR(dev->m2m_dev);
++
++		goto err_v4l2;
++	}
++
+ 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+ 	if (ret) {
+ 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
++		v4l2_m2m_release(dev->m2m_dev);
+ 
+ 		goto err_v4l2;
+ 	}
+@@ -805,23 +815,12 @@ static int rotate_probe(struct platform_device *pdev)
+ 	v4l2_info(&dev->v4l2_dev,
+ 		  "Device registered as /dev/video%d\n", vfd->num);
+ 
+-	dev->m2m_dev = v4l2_m2m_init(&rotate_m2m_ops);
+-	if (IS_ERR(dev->m2m_dev)) {
+-		v4l2_err(&dev->v4l2_dev,
+-			 "Failed to initialize V4L2 M2M device\n");
+-		ret = PTR_ERR(dev->m2m_dev);
+-
+-		goto err_video;
+-	}
+-
+ 	platform_set_drvdata(pdev, dev);
+ 
+ 	pm_runtime_enable(dev->dev);
+ 
+ 	return 0;
+ 
+-err_video:
+-	video_unregister_device(&dev->vfd);
+ err_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ 
