@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951757;
-	b=lmDzE5ufIiWkd/EGg3Ax6XMDfhwY46b/Sg5jyQVsirrcVUpT5e6QfMQSwHq+2za297s8
-	 4J3iAxo8z2DKwVGxiefb6eYI5r3ETmCWRQmlOHpoMndY0wdSptHMMXP+LbvvJ0XnHy932
-	 bNGBqWBXsVjBtMXz3CfT9UbAsCuzLyc4L67Fl7p8Ova/bhnsyyroVlEMRNuKbWV9lP4Pn
-	 qLjyx6k1a8ibZ0k8FRe65mwA4jaGCUD32dn1E0zxrjpC0/wiNuIa92twAKAjel65wgE7B
-	 KwLWeybrbXDW1fcKkRpW76B+CFG+MafuEqIslV5ZsxsMhdtKkCKg2UFC49Sv59ESfDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951757;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=G8noSyPEKNhD4xGVZvUK0D6PRgj2NB6O2v+6bL0F8Bw=;
-	b=s6tFM4RPbzcWf31h5W1RITxC2vjgjRmrjGvcYAFoAlnVY2gUBGUkEfmKqBHFAoz1OBMp
-	 Giw+ztLJKsd/4DvbmIP9Ikdb7rll6zFWexEXiTaI2yjA6ftz0soYKeAZwsvP1DczsmK1O
-	 3X6OUSWZwrXV81Ufz3l+742qkGeE3ZQ4B2hkLsyNH/M4XcH/DnKmkOziW6oML+Q3fW31Z
-	 N9M2TDdgX2wFe7mEYhobMmE5SOMaigTzl0ICdFFi/rzIC7ouF0WHgHndcPp7kJp/lLhR4
-	 HIIVFSikhDUVP1PipC0dl2R1Mv9bfLCcBRjJeurWecNvzcjuD3NoEeGJ4hDMr1OWr6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=l+LwNbF8;
-	arc=none smtp.remote-ip=113.46.200.227
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796951874;
+	b=KdGkd+Sk9d7KWaxphm1vgwDjvNM2guE9Op55XkAoZAi0hDX5beEsyM2rPWBYTBWDFDLG
+	 6lP7r4DpzJeIl+iwuaMOLufHCMbEWtKcoxneuIPyK7cM6uXJetEIzw5fQ5JswgEf3/Se+
+	 LFquJnYsmxEdUcKdlkR3WnCEhPtumVN/VZ/LHKXRq91SiGJtn7xMuG3memq32fcv/pFMc
+	 GhjpnbGWZgqJNHxofKl+GAADdN8MCHcQi+mFVeafvGIlnnAORuI6BpOjKOvdrZUplsFHw
+	 V1y0o0pJYfzEk4vnuw6meXyLypE9gGD7tv7bHylS4KPLHccbB10MfUwe3hoUShR5sAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951874;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MmuvudRv0oCXGeFF2OQJM38OBV5iIaYWFlXUuFjPVbQ=;
+	b=eXSQnIL83Az6k5Oa8Ke4Wxwc9pbJXXBFxFB+AguK89RdCLwQyIwIrNezoHZ1yEUxbxqY
+	 6LAl+Q0bmVTIHMZQT39it5zh86lDOE/JgVWWtQQa2zKC0IT8mlgVBdDdfUR/YiyeFf6j6
+	 e5UKrrdDIDERzqhBy4IBNRa1PiuEQ8roBkUQFe9X5pDdrHkRBjbVOOn3KqezlS8r1hqH0
+	 i2LZYiOJdm7whjwmhFrSAenurtrvkzzt5Plgrr/TcyPIa8bpNEnS7+z6rKwa0Gpf1sJ/D
+	 KcdLdwqyoYSqtqr8l8lKBZdR+Qes13dKFSkAOrq4A7Bmhf04/xAwOycnOmkeGv81tUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xp5o56Z4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D62606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:17:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xp5o56Z4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796951874;
+	b=jOq2F9SJtXcJO4NMIi+Njid6zydiv21U/EnulI58ownuKx8qwrCZWo//MP3qm1SGOOxo
+	 1CWNdsqla5Bx9GAzCSCpolO5yievVvfhtx7MwgWIyl82KTRRsNXyKTEoTfYQvrJ8P2GGq
+	 g1LuaaX+cI0vJ4y8O7CxVRB30K13gI2h7pJ7fCqrhyo5sNa3x+rQ8lRbURMvagmObusSC
+	 0gQ/UKO9z3NBnb39IfUl/ib9W2DsBfTZLnxYgdRYUjbbsb/BBjzS97d1KlWxqXkWylpos
+	 AxO01gqkW4470upS2aLn4GUyAF4v75D5+vz6s70mh3vv8hVmx4faedBUiR9wSIebTlQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796951874;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MmuvudRv0oCXGeFF2OQJM38OBV5iIaYWFlXUuFjPVbQ=;
+	b=17fqpHsde2a2rsqBAFpDvzxvA19FFUha7uQ9wA5y42J9m36dYFgxvY3j18Q/M+FKsAjR
+	 S8pLVWDRA3zBaksIAbMiFZ/pX4vIctjlRyAya5bo3KJ5Ojo1IjHy4txLb68n0fbxdaGR/
+	 JTMFSYeoUHGBpLuX+qEQDlebtvapQVm/Dj4dCOiV1b2SoG7R3qNYolYLIqPV0RCHVht/K
+	 YGZYhNLqIJtwn9ktLnlju8dufTIbyRIOA+EvA0eNwaJ7mo199xm0DeoeHNshiEeYkfgXN
+	 Qio0DMsFmfn11La5Rm2HaDGuov5RfthRWpV7XrNIykgVHzgcvjyGpVtRAluY32yPO6A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9398606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9398606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=l+LwNbF8
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=G8noSyPEKNhD4xGVZvUK0D6PRgj2NB6O2v+6bL0F8Bw=;
-	b=l+LwNbF8NR5qvcUVknUXsUHXGCDWBBKKYGiNhO5uiqosZBvRZ8hpukTmgbKZLm5ciIaKdK4HA
-	xmhRRT2YhKV3V6PesjUxRLh3cgdD/9AoKS/v80vzO9kNxhVIYnLklp+nNeTPsjxj0SuygkuiQ9Q
-	eUKsWVvL9cMlimjYT9mYUv8=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jls7X1tFbznTy3;
-	Fri, 11 Dec 2026 09:15:04 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 337074057C;
-	Fri, 11 Dec 2026 09:15:44 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 09:15:43 +0800
-Message-ID: <317f39c3-05e4-4daa-9747-c778b6390f6b@huawei.com>
-Date: Fri, 11 Dec 2026 09:15:42 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id F04181F0092B;
+	Fri, 11 Dec 2026 01:17:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796951874;
+	bh=MmuvudRv0oCXGeFF2OQJM38OBV5iIaYWFlXUuFjPVbQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Xp5o56Z42fxoqvBtQ93k2GobCdE6YJkGzJQ5Z5Z6mZDjhKjnPXJ1fqPUNXtrJr/Ns
+	 vidJ7/3eeM/KsCiD42sXLOudhZ9tZTkVjth3+1P4kplD/NxzkgZhwVqvLHDMTbBGhl
+	 TI3cy4KTiZS4yOTkR/wK0BK3DyHL7wmlevjU1VicQniUOBAiVZv5H1xRLsnvs6Npc4
+	 5iLQH0k1U8S58yrUE4ytSIEav8XgqephqMVUAt921in4rtPaGefcP/jgx+RkLY+ENA
+	 fh511YqUCklNaWyahvgfz96QcFJYfbWbLdB2LINBAk17fNkNZLKkqcjy5tXOsA32yt
+	 TE5d+42RcykYA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 510FF523FC;
+	Fri, 11 Dec 2026 01:17:53 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Thu, 10 Dec 2026 19:17:53 -0600
+Subject: [PATCH] nvmet: read the subsystem pointer before dropping
+ nvmet_config_sem
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,136 +83,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/8] arm_mpam: resctrl: Add a helper to find the
- component counting an event
-To: Reinette Chatre <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<james.morse@arm.com>, <Dave.Martin@arm.com>, <fenghuay@nvidia.com>
-CC: <tony.luck@intel.com>, <yu.c.chen@intel.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<patches@lists.linux.dev>
-References: <cover.1796932700.git.reinette.chatre@intel.com>
- <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-kbug-l2563-v1-1-74034b0a3e56@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAEBPG2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MD3eyk0nTdHCNTM2NdY+NUIzNj09SkZKNUJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAI7QizZuAAAA
+X-Change-ID: 20261210-kbug-l2563-33e2635ebc2e
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-nvme@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796951873; l=1783;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=RCUcusswd6BMtty7zqRJHSvpOuE7JnGXwPTXcyfPq3Q=;
+ b=wVtq5w5krlMB53Y32cju1ch6iVXoQk5wRjxJTWLO/i8miYofu9yBmKg85sj5tDCF+3Wx9r2mA
+ x2QcPEWIhS1DeP3bO67RzvGmfYpDUAt9jP0DczpJYDJ0flVjbH47k7C
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
+From: Weidong Wang <weidongw@illinois.edu>
 
+nvmet_find_get_subsys() takes a reference on the subsystem, drops
+nvmet_config_sem and then returns p->subsys, which reads the
+nvmet_subsys_link again. nvmet_port_subsys_drop_link() can free that
+link as soon as the semaphore is released, so a host connect racing
+with removal of the port's subsystem link reads freed memory. Save the
+pointer while the semaphore is held.
 
-在 2026/12/11 4:11, Reinette Chatre 写道:
-> resctrl_arch_rmid_read(), resctrl_arch_cntr_read() and
-> resctrl_arch_reset_cntr() each find the component counting an event by
-> converting the resctrl monitoring domain, or its header, to the MPAM
-> domain that contains it and indexing that domain's per-event components.
-> 
-> Each copy depends on how the MPAM domain embeds the resctrl monitoring
-> domain, so all three have to be kept in sync by hand when that structure
-> changes.
-> 
-> Add find_mon_comp() to do this lookup in one place and use it in all
-> three. Leave the checks of which events each function accepts in the
-> callers since they differ: resctrl_arch_rmid_read() only reads cache
-> occupancy, while resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
-> only handle bandwidth.
-> 
-> No functional change intended.
-> 
-> Suggested-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Suggested-by: Ben Horgan <ben.horgan@arm.com>
-> Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
-> ---
-> Changes since v3:
-> - Add Ben's Suggested-by tag.
-> - Replace find_mbwu_mon_comp() with find_mon_comp(), which only does the
->   lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
-> - Rework changelog.
-> 
-> Changes since RFC v2:
-> - New patch.
-> ---
->  drivers/resctrl/mpam_resctrl.c | 22 +++++++++++++---------
->  1 file changed, 13 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-> index 5468367776e2..242dc1552b89 100644
-> --- a/drivers/resctrl/mpam_resctrl.c
-> +++ b/drivers/resctrl/mpam_resctrl.c
-> @@ -510,12 +510,21 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
->  			  CDP_NONE, closid, rmid, val);
->  }
->  
-> +static struct mpam_component *find_mon_comp(struct rdt_domain_hdr *hdr,
-> +					    enum resctrl_event_id eventid)
-> +{
-> +	struct mpam_resctrl_dom *l3_dom;
-> +
-> +	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
-> +
-> +	return l3_dom->mon_comp[eventid];
-> +}
+Found by a static analysis tool.
 
-This is more clear.
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/nvme/target/core.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/nvme/target/core.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-> +
->  /* MBWU when not in ABMC mode (not supported), and CSU counters. */
->  int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
->  			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
->  			   void *arch_priv, u64 *val, void *arch_mon_ctx)
->  {
-> -	struct mpam_resctrl_dom *l3_dom;
->  	struct mpam_component *mon_comp;
->  	u32 mon_idx = *(u32 *)arch_mon_ctx;
->  	enum mpam_device_features mon_type;
-> @@ -529,8 +538,7 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
->  	if (eventid >= QOS_NUM_EVENTS || !mon->class)
->  		return -EINVAL;
->  
-> -	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
-> -	mon_comp = l3_dom->mon_comp[eventid];
-> +	mon_comp = find_mon_comp(hdr, eventid);
->  
->  	if (eventid != QOS_L3_OCCUP_EVENT_ID)
->  		return -EINVAL;
-> @@ -547,7 +555,6 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
->  			   enum resctrl_event_id eventid, u64 *val)
->  {
->  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
-> -	struct mpam_resctrl_dom *l3_dom;
->  	struct mpam_component *mon_comp;
->  
->  	if (!mpam_is_enabled())
-> @@ -556,8 +563,7 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
->  	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
->  		return -EINVAL;
->  
-> -	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
-> -	mon_comp = l3_dom->mon_comp[eventid];
-> +	mon_comp = find_mon_comp(&d->hdr, eventid);
->  
->  	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
->  				 USE_PRE_ALLOCATED, closid, rmid, val);
-> @@ -604,7 +610,6 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
->  			     enum resctrl_event_id eventid)
->  {
->  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
-> -	struct mpam_resctrl_dom *l3_dom;
->  	struct mpam_component *mon_comp;
->  
->  	if (!mpam_is_enabled())
-> @@ -613,8 +618,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
->  	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
->  		return;
->  
-> -	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
-> -	mon_comp = l3_dom->mon_comp[eventid];
-> +	mon_comp = find_mon_comp(&d->hdr, eventid);
->  
->  	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
->  }
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index cc1955bc8c84..068c5b8bc919 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -1866,10 +1866,12 @@ static struct nvmet_subsys *nvmet_find_get_subsys(struct nvmet_port *port,
+ 	list_for_each_entry(p, &port->subsystems, entry) {
+ 		if (!strncmp(p->subsys->subsysnqn, subsysnqn,
+ 				NVMF_NQN_SIZE)) {
+-			if (!kref_get_unless_zero(&p->subsys->ref))
++			struct nvmet_subsys *subsys = p->subsys;
++
++			if (!kref_get_unless_zero(&subsys->ref))
+ 				break;
+ 			up_read(&nvmet_config_sem);
+-			return p->subsys;
++			return subsys;
+ 		}
+ 	}
+ 	up_read(&nvmet_config_sem);
+
+---
+base-commit: 8a2245e89bc0a3178e90e7aee8b7b2816bf042b1
+change-id: 20261210-kbug-l2563-33e2635ebc2e
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
