@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016485;
-	b=XeAjJrXYN5uaeh4PuCfBTFEeqypq631CXVdtCgcmWrBZiw0rEx2bBktjSz5wVE3/gSB+
-	 7eL8tkyoxoOQUYROePkMqDJXxVG3yOMWcww9ueVQ0xiiM0na2cuKnzmzYGhXT5e730YUD
-	 cdl8MvVHFeGHZe/jWtDNW8YbbUXNWd8U0eV5rfhaPwDNdth3HEj7AFQoDQAonWI1nFbTU
-	 c/MH33iTyaircSg4Sl+PPt1uebEpdKm0olxxJumfCr/gQ1K5tDXmDkSLUJqp5ueE92mtW
-	 nmh9timOmU45Uo4cogi7GevV6U7O44+izPDW+XaFZjdSxKGkziHbJ04Q9TpDpUjfPew==
+	t=1797016487;
+	b=fQRtQ3R4gQJWva83wJh3hxs4Q5x41KhPVxhGzCYQpY2iu3RQKLhOSBhubtebz94QeNAn
+	 sYkX8AbyXdscQA/cSEjMs2xk+MBFcCf4Eu+3qPwVJyN/XfLNdFidap8C6xFOfbNlnq8h4
+	 hUEGw538kGfoIJHGJ1mNxYcoP45/tIy6LxkCgOaeaVSBlsqeUB9J2B/BCxIfaJ84FYvzm
+	 NlDuO6P5HElgou0tprRjk251v/WHvy+X+Y1tWnL0EX6QNILcOAtNIol/1a8sZv9Czces5
+	 QdHRfa9HOh7eWJm/ZHAWgKQiMtj44M1+SCBZi/YzvLPwExs1/g30SCM2BF5X58zd3EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=276/SPj32kBJxrGewxtSxYDM8IMqfGOBQ39Hed1Btdo=;
-	b=mmri0fVeCUNgYzFRyNdRoAOiBAqSCfxwlEW9kJl32vsIxJ1ciqtbQCrM/cgaIi9N30QP
-	 6MFxK/gNRDdJAMtPNCG0DZx/bVokoudZcdalWi1wO7nSAJk+rvLcgRmX/zp4/QgQl+OiQ
-	 AYGNkMkmiX2llqFaLhI7YNO7xAeSXuA4K9lMIN65Xd3eyJnUB8kO3U+T32Xxjad1FyoR+
-	 EcQI/L+tpljn3Tp1+dx0cBrBhbXWpeYgWIdDSxfGLuJImwdZdbzLh/HMq9Ch/PJWd6w2/
-	 IMEULYqtBi5OAU0V7gBw6fa0+BZJB21gOJPkKUXijMdsy8OOrTl+icBYQT9kAEMSb3w==
+	bh=aCCYRvYkzPDq0FBKnF5nQ+FmbeWL7EqA0WRzQWdJPwM=;
+	b=nsmO020Ow4jV0NqAHf9YZgZebzSAsHYiU+vuTRTIjGP7EHHVcGXZAmz/Gg1BRIUt1rqp
+	 aAKP6aJGuYdKbhsWNWnphHgFKAUDy9PlcC8hwGxLHzhtPGI2iC7LzQxH8ikTgdyP6CqTA
+	 HteLOL+lVavzpBWLyuuBglPk0HrzjMmFSn6kpGnUuSRaj7rHXSWKS6/qhd7JqxYIsYOCx
+	 dD0zzQSkjDgpWPdrpVZ6LH9d7qGsyRW3UUjiGJvFs5SLl5y1xqH1kv2hLVSUKS2R61Yhc
+	 OC9jRlVEVCmwK+OWH2r3WdF8+RKgmnQFxnqQyeHeZx8W36XjCcq9tkehFn9qVZeTMzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SVbSSVVG;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F+5MIkLr;
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841ED606A33E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841ED606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEC3606A692
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAEC3606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SVbSSVVG
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c5572868505so157659566b.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:14:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F+5MIkLr
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-490c1867460so660033f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:14:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797016484; x=1797621284; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797016485; x=1797621285; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=276/SPj32kBJxrGewxtSxYDM8IMqfGOBQ39Hed1Btdo=;
-        b=SVbSSVVGd1UMYZMAdgJoIDq8zYbzZyvyLrRvk95r0H2uhPTN2WxMa7rgNFWYV6A8b8
-         xHgfvwRZ65M/OSXJ8NUITZenH4nAfCDkCfBXt83JR8qaWmSyh3nwoC/z7GFJSgc+SSaO
-         I1NLpR7ZoHmRs0Zb+0OqS4+Gd5zzKguvNqQCTEp5+sqG6JxUb/BnizxIcMCJhMj48G//
-         CElhxKnJx7On3R4u0DHRg1haMi5TS85E551OVtLFQzM418h7WB14hBnPPZmkyrfu5MTQ
-         94Qp3ycpLzHo+4KbLRzHCd/Q0sKNb+16GK1oqWvNJ530z6Av674trCtZbb6esUMnlrxs
-         tCXw==
+        bh=aCCYRvYkzPDq0FBKnF5nQ+FmbeWL7EqA0WRzQWdJPwM=;
+        b=F+5MIkLrVOGew26MtodrSUpjvj0KM/yDaEIZ1QIqzzuXvDvGqRhjVMKtUFOuyvp/TU
+         1rH2oMqtW2tActINPx6LJL/EELH7Cwq7R06g2Ar6AK7xhEO8c8sv5PlywaxdT1uaOOlg
+         CX0bLuAqU8DfHygLsreLLse30LXnm3c1edK6UNYK/0dQZGeMGQoZtMdXUmC1GbRR0kSZ
+         dwedYjFhqbB2HJmtRCZwIq76+mhz6lOaBowq6cd/L2EA2ATHLegg/c7qWF4iTKGkN3Hc
+         lE8k2ybAv1Ap+V3sOsnxqW2BJd9qshZ3LAJKVUouei7pxBK1IESDfMbkPxZaHbOXbQWH
+         pklA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016484; x=1797621284;
+        d=1e100.net; s=20260707; t=1797016485; x=1797621285;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=276/SPj32kBJxrGewxtSxYDM8IMqfGOBQ39Hed1Btdo=;
-        b=wwm+iD53GTCR6VjChW3t3sR4rIqELEact+49nOs0IB9efErJPNDrOWYMRpKtmpb3DG
-         rJSIUrO3aPL3Exz90ARXivEkKxI8mcjqMX5ETsUjhjxYbvyatl40W7hb6IfSyI0mritt
-         CckKiCAKyV7nIawAyCgMeaVm2NJHWPFiTYnL1WuEwJe9iZRmnAsaz9+9DgvVRy1NkXBx
-         Xp3x+3sRsAvO04ugGXadeKauz31odihwm7X29Q0zMZvKFDmgXzFQr2NypYTkSFFhOx1h
-         bmY4mTZ88EFXFVxbU/u8necSnWKQ86Kr303IxZFJBY74FCOkIp/bbcDW3QzBlUN8Ohtk
-         B6wQ==
-X-Forwarded-Encrypted: i=1; AL+hErHsLfAlhItUIJHRVSOttuq+MpredHX3jSbFjfzWhcY6Zp00YyidMt4ABJbEzlHDnfm1V7N1G1wn/Z/KLkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPc/4wyuq+JgGOLCxEcvTWrp6NSxY5L1QtkIVbdPZdJgCKej4+
-	N9GV45FUNN7lbgqv8Egv/QXXDCfZArSgxXj7MkeDjam7gyLLf5/So8d2d9ao5MhuNuom+y2D6vh
-	Y5g==
-X-Received: from ejcwt6.prod.google.com ([2002:a17:907:b806:b0:c2e:2d7a:5fbe])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:3ea0:b0:c55:8df1:402d
- with SMTP id a640c23a62f3a-c55d11998b8mr257309766b.35.1797016483796; Fri, 11
- Dec 2026 11:14:43 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:14:20 +0100
+        bh=aCCYRvYkzPDq0FBKnF5nQ+FmbeWL7EqA0WRzQWdJPwM=;
+        b=qZ6Gmh1muA36w59lry7vbmEPrvlNjWzZDO1gIdyv8YdJvDnl+Rv7eaNKZdsM5M0bY4
+         qO+Z0OQ4IcaKjNC/GykhABklhVgZpL3z1VEWV1K4YwdbnBWeMSOjgRKcY0CMRrPDfNem
+         o+q2wIv1qL7C2FWEK28Rhq89dlebHXqOcaUaFiIgzF5D5+q96iEenqeNDUhHgvQvSuRD
+         jkUGmsnvZw1i7ggSP8S40OzOXhffeitADN0c7gUiSR8g89oFOHZiuRFLI32aV0cI8hU9
+         A9cZ0dc9oTAJK2qMbkG4HohaMbdqCdirfAdIzlA/j5OIWblgAc6kX+Ap0wYAgHGggdkD
+         8/0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGHqgT+dVcY1gEKwbuQE5tvPUXpHxwUx6VaepaZIKtIItzuCXO2IzSyE4uxgCsAqSHRUraLU6FpPYxRVQo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/2xb0kffjmQ5W8c051Is3hDPaYJovMAPTJBXbVLnQFZq1vojd
+	ctiJPPve0yfCjCwxfsB+yjC6Gbmytf9P7cW1hgh+n85zl9UJFsg7qlO+TUbPZ7CumNw4UM0qfPz
+	SWw==
+X-Received: from wrrn10.prod.google.com ([2002:adf:fe0a:0:b0:4ac:76d6:ff4f])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6000:1841:b0:4b3:e605:15d6
+ with SMTP id ffacd0b85a97d-4e340949765mr6942194f8f.55.1797016485088; Fri, 11
+ Dec 2026 11:14:45 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:14:21 +0100
 In-Reply-To: <20261211-kasan-poison-pages-v2-0-8f41913b6705@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211-kasan-poison-pages-v2-0-8f41913b6705@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-kasan-poison-pages-v2-2-8f41913b6705@google.com>
-Subject: [PATCH v2 2/4] kasan: add page-granularity (un)poison helpers
+Message-ID: <20261211-kasan-poison-pages-v2-3-8f41913b6705@google.com>
+Subject: [PATCH v2 3/4] kasan: factor out __kasan_unpoison_vmalloc redzone
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
 	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
@@ -98,194 +98,96 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Multiple KASAN callers deal with whole-page ranges, which they pass
-directly into the byte-granularity kasan_[un]poison() API. However,
-certain KASAN implementations such as MTE (HW_TAGS on arm64) already
-provide optimized page-granularity routines, for tagged user memory.
+Add a dedicated function for tagging up to the next page boundary.
 
-Therefore, introduce a KASAN abstraction for such arch APIs, which are
-expected to perform better (purpose-built & I-cache resident if user MTE
-is active) and lead to more compact KASAN code by replacing the inlined
-arch_set_mem_tag_range() and its unnecessary head/tail handling code.
+Dedupe flag accesses with a more concise local 'init' variable.
 
-Fall back to the byte-granularity API if this API isn't supported. For
-now, that includes arm64 but a future change will switch it over.
-
-Convert whole-page users to the new API, slightly improving readability.
-
-Note that npages=3D=3D0 is short-circuited since there's nothing to do,
-permitting arch_set_mem_tag_pages() to directly wrap arch routines that
-assume a non-zero page count.
+This prepares for a change to __kasan_unpoison_vmalloc, to improve
+both reviewability of that patch and readability of the final code.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- mm/kasan/common.c | 19 ++++++++++---------
- mm/kasan/kasan.h  | 56 +++++++++++++++++++++++++++++++++++++++++++++++++++=
-++++
- 2 files changed, 66 insertions(+), 9 deletions(-)
+ mm/kasan/hw_tags.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/mm/kasan/common.c b/mm/kasan/common.c
-index a24db9a51106..c0a16596e350 100644
---- a/mm/kasan/common.c
-+++ b/mm/kasan/common.c
-@@ -144,8 +144,8 @@ static void unpoison_page_alloc(struct page *page, unsi=
-gned int order,
- 	unsigned long i;
+diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
+index 93d1959b0f19..4dfbcf7c6937 100644
+--- a/mm/kasan/hw_tags.c
++++ b/mm/kasan/hw_tags.c
+@@ -9,6 +9,7 @@
+ #define pr_fmt(fmt) "kasan: " fmt
 =20
- 	tag =3D kasan_random_tag();
--	kasan_unpoison(set_tag(page_address(page), tag),
--		       PAGE_SIZE << order, init);
-+	kasan_unpoison_pages(set_tag(page_address(page), tag),
-+			     1U << order, init);
- 	for (i =3D 0; i < (1UL << order); i++)
- 		page_kasan_tag_set(page + i, tag);
+ #include <kunit/visibility.h>
++#include <linux/align.h>
+ #include <linux/init.h>
+ #include <linux/kasan.h>
+ #include <linux/kernel.h>
+@@ -299,11 +300,21 @@ static void unpoison_vmalloc_pages(const void *addr, =
+u8 tag)
+ 	}
  }
-@@ -166,19 +166,19 @@ bool __kasan_page_alloc(struct page *page, unsigned i=
-nt order, bool init)
- void __kasan_page_free(struct page *page, unsigned int order, bool init)
+=20
++static void poison_page_redzone(const void *start, bool init)
++{
++	size_t size;
++
++	start =3D PTR_ALIGN(start, KASAN_GRANULE_SIZE);
++	size =3D (size_t)(PTR_ALIGN(start, PAGE_SIZE) - start);
++
++	kasan_poison(start, size, KASAN_TAG_INVALID, init);
++}
++
+ void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
+ 				kasan_vmalloc_flags_t flags)
  {
- 	if (likely(!PageHighMem(page)))
--		kasan_poison(page_address(page), PAGE_SIZE << order,
--			     KASAN_PAGE_FREE, init);
-+		kasan_poison_pages(page_address(page), 1U << order,
-+				   KASAN_PAGE_FREE, init);
- }
++	bool init =3D flags & KASAN_VMALLOC_INIT;
+ 	u8 tag;
+-	unsigned long redzone_start, redzone_size;
 =20
- void __kasan_poison_slab(struct slab *slab)
- {
- 	struct page *page =3D slab_page(slab);
-+	unsigned long nr =3D compound_nr(page);
- 	unsigned long i;
-=20
--	for (i =3D 0; i < compound_nr(page); i++)
-+	for (i =3D 0; i < nr; i++)
- 		page_kasan_tag_reset(page + i);
--	kasan_poison(page_address(page), page_size(page),
--		     KASAN_SLAB_REDZONE, false);
-+	kasan_poison_pages(page_address(page), nr, KASAN_SLAB_REDZONE, false);
- }
-=20
- void __kasan_unpoison_new_object(struct kmem_cache *cache, void *object)
-@@ -525,7 +525,7 @@ bool __kasan_mempool_poison_pages(struct page *page, un=
-signed int order,
- 	if (check_page_allocation(ptr, ip))
- 		return false;
-=20
--	kasan_poison(ptr, PAGE_SIZE << order, KASAN_PAGE_FREE, false);
-+	kasan_poison_pages(ptr, 1U << order, KASAN_PAGE_FREE, false);
-=20
- 	return true;
- }
-@@ -552,7 +552,8 @@ bool __kasan_mempool_poison_object(void *ptr, unsigned =
-long ip)
- 	if (unlikely(PageLargeKmalloc(page))) {
- 		if (check_page_allocation(ptr, ip))
- 			return false;
--		kasan_poison(ptr, page_size(page), KASAN_PAGE_FREE, false);
-+		kasan_poison_pages(ptr, compound_nr(page), KASAN_PAGE_FREE,
-+				   false);
- 		return true;
+ 	/*
+ 	 * Don't tag non-VM_ALLOC mappings, as:
+@@ -325,7 +336,7 @@ void *__kasan_unpoison_vmalloc(const void *start, unsig=
+ned long size,
+ 	 * For non-VM_ALLOC allocations, page_alloc memory is tagged as usual.
+ 	 */
+ 	if (!(flags & KASAN_VMALLOC_VM_ALLOC)) {
+-		WARN_ON(flags & KASAN_VMALLOC_INIT);
++		WARN_ON(init);
+ 		return (void *)start;
  	}
 =20
-diff --git a/mm/kasan/kasan.h b/mm/kasan/kasan.h
-index c6ebe8d07de8..157bf3f0e0ae 100644
---- a/mm/kasan/kasan.h
-+++ b/mm/kasan/kasan.h
-@@ -445,6 +445,11 @@ static inline const void *arch_kasan_set_tag(const voi=
-d *addr, u8 tag)
+@@ -334,7 +345,7 @@ void *__kasan_unpoison_vmalloc(const void *start, unsig=
+ned long size,
+ 	 * The kernel doesn't tolerate having the PC register tagged.
+ 	 */
+ 	if (!(flags & KASAN_VMALLOC_PROT_NORMAL)) {
+-		WARN_ON(flags & KASAN_VMALLOC_INIT);
++		WARN_ON(init);
+ 		return (void *)start;
+ 	}
 =20
- #ifdef CONFIG_KASAN_HW_TAGS
+@@ -342,18 +353,14 @@ void *__kasan_unpoison_vmalloc(const void *start, uns=
+igned long size,
+ 	start =3D set_tag(start, tag);
 =20
-+#ifndef arch_set_mem_tag_pages
-+#define arch_set_mem_tag_pages(addr, npages, tag, init) \
-+	arch_set_mem_tag_range((addr), (size_t)(npages) << PAGE_SHIFT, (tag), (in=
-it))
-+#endif
-+
- #define hw_enable_tag_checks_sync()		arch_enable_tag_checks_sync()
- #define hw_enable_tag_checks_async()		arch_enable_tag_checks_async()
- #define hw_enable_tag_checks_asymm()		arch_enable_tag_checks_asymm()
-@@ -456,6 +461,8 @@ static inline const void *arch_kasan_set_tag(const void=
- *addr, u8 tag)
- #define hw_get_mem_tag(addr)			arch_get_mem_tag(addr)
- #define hw_set_mem_tag_range(addr, size, tag, init) \
- 			arch_set_mem_tag_range((addr), (size), (tag), (init))
-+#define hw_set_mem_tag_pages(addr, npages, tag, init) \
-+			arch_set_mem_tag_pages((addr), (npages), (tag), (init))
+ 	/* Unpoison and initialize memory up to size. */
+-	kasan_unpoison(start, size, flags & KASAN_VMALLOC_INIT);
++	kasan_unpoison(start, size, init);
 =20
- void kasan_enable_hw_tags(void);
+ 	/*
+ 	 * Explicitly poison and initialize the in-page vmalloc() redzone.
+ 	 * Unlike software KASAN modes, hardware tag-based KASAN doesn't
+ 	 * unpoison memory when populating shadow for vmalloc() space.
+ 	 */
+-	redzone_start =3D round_up((unsigned long)start + size,
+-				 KASAN_GRANULE_SIZE);
+-	redzone_size =3D round_up(redzone_start, PAGE_SIZE) - redzone_start;
+-	kasan_poison((void *)redzone_start, redzone_size, KASAN_TAG_INVALID,
+-		     flags & KASAN_VMALLOC_INIT);
++	poison_page_redzone(start + size, init);
 =20
-@@ -516,6 +523,30 @@ static inline void kasan_unpoison(const void *addr, si=
-ze_t size, bool init)
- 	hw_set_mem_tag_range(kasan_reset_tag(addr), size, tag, init);
- }
-=20
-+static inline void kasan_poison_pages(const void *addr, unsigned long npag=
-es,
-+				      u8 value, bool init)
-+{
-+	if (!npages)
-+		return;
-+	if (WARN_ON((unsigned long)addr & ~PAGE_MASK))
-+		return;
-+
-+	hw_set_mem_tag_pages(kasan_reset_tag(addr), npages, value, init);
-+}
-+
-+static inline void kasan_unpoison_pages(const void *addr, unsigned long np=
-ages,
-+					bool init)
-+{
-+	u8 tag =3D get_tag(addr);
-+
-+	if (!npages)
-+		return;
-+	if (WARN_ON((unsigned long)addr & ~PAGE_MASK))
-+		return;
-+
-+	hw_set_mem_tag_pages(kasan_reset_tag(addr), npages, tag, init);
-+}
-+
- static inline bool kasan_byte_accessible(const void *addr)
- {
- 	u8 ptr_tag =3D get_tag(addr);
-@@ -548,6 +579,31 @@ void kasan_poison(const void *addr, size_t size, u8 va=
-lue, bool init);
-  */
- void kasan_unpoison(const void *addr, size_t size, bool init);
-=20
-+/**
-+ * kasan_poison_pages - mark the page range as inaccessible
-+ * @addr: page range start address, must be aligned to PAGE_SIZE
-+ * @npages: page count
-+ * @value: value that's written to metadata for the range
-+ * @init: whether to initialize the memory range (only for hardware tag-ba=
-sed)
-+ */
-+static inline void kasan_poison_pages(const void *addr, unsigned long npag=
-es,
-+				      u8 value, bool init)
-+{
-+	kasan_poison(addr, (size_t)npages << PAGE_SHIFT, value, init);
-+}
-+
-+/**
-+ * kasan_unpoison_pages - mark the page range as accessible
-+ * @addr: page range start address, must be aligned to PAGE_SIZE
-+ * @npages: page count
-+ * @init: whether to initialize the memory range (only for hardware tag-ba=
-sed)
-+ */
-+static inline void kasan_unpoison_pages(const void *addr, unsigned long np=
-ages,
-+					bool init)
-+{
-+	kasan_unpoison(addr, (size_t)npages << PAGE_SHIFT, init);
-+}
-+
- bool kasan_byte_accessible(const void *addr);
-=20
- #endif /* CONFIG_KASAN_HW_TAGS */
+ 	/*
+ 	 * Set per-page tag flags to allow accessing physical memory for the
 
 --=20
 2.56.1.987.g2ec0ab4260-goog
