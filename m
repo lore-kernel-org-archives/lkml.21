@@ -1,104 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989146;
-	b=UopkR6RHVdp01JDmag5T3pbAN4Uwn4vS6EIBH+nUOhv/4J0QQP4Nb5hjpx24Tze82hgE
-	 JtVCHEDbwdfMIzZN/LqpfAC6TL7i82BpCeZX6IDqloAsXpPHXqYMOb92YUzzR51fIIVmt
-	 axuxqUlbTxp/0Ygae+McBfv6W8q/DCKDfQ41XCn3NSbN7YCac21oENMknlXKzMJDHEcMe
-	 23/U0tS/4a3aIFtb9d+ktCek9acGk8E0BgQFszFbDcW3GvEShIhjfobIfUl2H8x4oNStI
-	 sKrWb80q9N6FhC9qU/mnh2603DaxsAT9e4WCyfviFPRp2jfGLh2ZACMtpZJAN/ORS3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989146;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=2yI0cWRKIo21sAt8/4pqYO1VteGaTO/jQ8kM8jWBiJo=;
-	b=TlAcEk7nnnr+gbk76oUvTbBJixo8N8fdTZm4t2u2YjGe8nJ9kTkPbniq/ISKzLJWgYVl
-	 sE2L33gmRLSp41nqebYymbvC0gTdOF7YHQ9UrUWK2yiQpGolf0S01/3VrWJNo4HZ4mosq
-	 PUMB2hjr8eobe+ZWvwuCDUkEmzI0IT64tuWiAdXXbU2eWnNe2vnM37Oo7o507ERzknk+F
-	 ezqk3Irpwp3KWrrjlMFzAdRfA4mLc3JgHa8dSNF8DLIykg0eAChEjiO+cJ2QcT3NV8G0z
-	 SeJ74ercioLPDmUXpGgXvY9LY394ckZXrfuPmYujMvc1FKo4kjZnMYo6KjaX5byu2lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=EVr2L4ek;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l5iqcODO;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CygDIhC4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=K39dg8ga;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796989182;
+	b=s2REspZuZwYrnUjV+iJ1FVIkeJ6pYFiG/bybXTK4UiNET/H9Ryx4xxeZHLCrpj2x0avo
+	 dEuOqBrGaJKaSsJfVgiT66jMRzjRBnp7nN9xirs3uDdFKFtpN28uG2zHcROtS6Tbvgx/g
+	 9rSZ+hWauIGoqpYPrJe03xoWJ1oIcWyz2+5qwdce5DwqgMEiIyZ1vUY4RU5edVT0UhnAU
+	 fwTcYrAk3nXYZvqieGyDoNMSJr49lh/O8OceIWUlQotDxYmCLFP+m2BPgvyhu4mKOLMJ0
+	 zEiZM4nQU4rwzRXsOYQ6FOS3nKb6EvGVMquU0BY4oV2T0UMX9oHy6L8psGrQUG/mPvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989182;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Reason;
+	bh=ry1FAnxVaQtrZT9hV8hxXFllyMWptiCI0ZYJ88fCeWQ=;
+	b=Y8WL//kQkyKe0iSwzj0s2/ikrf5B0oo41z0DY7Zw2ZIBONsGNCArQ7fxAq1+i1HMKjOs
+	 41wvJI3tPvpW1ikploP5GS4fYQhYydeKoY1aKE2VIcJW8NEJlrEAz1HJ5S0Pn7lSSqfPQ
+	 kh2Rmsy7A64bFv0ib4YlhoT6T6ppK+5wAOZCIHcX71ApXJq+GadaC8VPQ8I+zET7P3lRC
+	 hhosroygE1C2Me12KFblTFmbHY+hCMEFsrz7DxL7S+Iqza9vPoQkjjPUtFqDGnUxtSKbY
+	 uh7usyu9Nd8MgDHG4wKBn9pCuE7wJ9gy3QmO9u2LNn4o6cveLC4kDFeivuwIX3e2ptQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=AAAIN40y;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=VFc011C4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09771606A31D;
-	Fri, 11 Dec 2026 11:39:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09771606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0F2606A31A;
+	Fri, 11 Dec 2026 11:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=EVr2L4ek;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l5iqcODO;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=CygDIhC4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=K39dg8ga
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 142011F8BB;
-	Fri, 11 Dec 2026 11:39:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796989144; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2yI0cWRKIo21sAt8/4pqYO1VteGaTO/jQ8kM8jWBiJo=;
-	b=EVr2L4ekVb90hUvcaT/8RG3kBNxeX1DOVbIo5jWbMdzPpzquy8p/fnCL2BYyrxoRz81Mjs
-	MLmEZUuYNTNLiHsaCPj6NgD1vZUNAsEieZzah/4ebMDmU8Mdl/s/NSxjHiWf+Cx/GnU/2G
-	94j097eK96PfeQZk3vgKE/TNaCsdmVU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796989144;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2yI0cWRKIo21sAt8/4pqYO1VteGaTO/jQ8kM8jWBiJo=;
-	b=l5iqcODOzCQTMsYtt6OX+hzZEKuGvtqxfbQ2lNDPeVf13QykXCdLv+XhCb1kuX5+kkuDGP
-	Q6UcUKooLhCSjZBA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=CygDIhC4;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=K39dg8ga
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796989143; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2yI0cWRKIo21sAt8/4pqYO1VteGaTO/jQ8kM8jWBiJo=;
-	b=CygDIhC4jacuivn0pHDkBCYBhwI4hMAfuzH+8VkZ1WfP62ks3YQgcx9Ei9CTG/QPA4o6QM
-	8bOl6e1Jorkwn9CMAQ8ux4U5Y3aP1MksIuedGFm9A8W46nJ4TFUrNFKGnlkDLBRi2osAgd
-	P2u6nyHZEU3O8IsFR9ZVKDotlnCn+oc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796989143;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2yI0cWRKIo21sAt8/4pqYO1VteGaTO/jQ8kM8jWBiJo=;
-	b=K39dg8gaaQlcUKfGGETYChphuJRJii4m8vwFoHyj8ywKvVr3q9UBuYvt66OUCZr+0ceWXy
-	ZNg1ud6MUjfYwyCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A402C1344D;
-	Fri, 11 Dec 2026 11:39:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Bk5WH9bgG2tiTgAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 11:39:02 +0000
-Message-ID: <3b5f0d99-a4f9-4e1d-9ee9-a63ba7f19b66@suse.de>
-Date: Fri, 11 Dec 2026 12:39:02 +0100
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=AAAIN40y;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=VFc011C4
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBBdUop1698514;
+	Fri, 11 Dec 2026 05:39:35 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=PODMain02222019; bh=ry1FAnxVaQtrZT9h
+	V8hxXFllyMWptiCI0ZYJ88fCeWQ=; b=AAAIN40y11nKZ46BlT0EBE9w3fvhe6bS
+	x0IkS/mebxxDrjYZVwlJBxMXTbPdy2Cf9qT2QnNMa6WdEQUohDW01YHHE/yy/dUr
+	TqTpdsYdcuiZIkcEVymVjrHT1lFuicJbCmqdkwPQdCB/6PS23egucr1ZTxQtE6hL
+	vjqFi3s9oFBoR01SiNLJGc4hCFsLlIoI/gfhXsCdsHic3f7oG4G9AiFhI+vj5LgF
+	CfrQtp3/ZW/xYJKZjPftLAvcAHX9EQLJ3AlHuLh7OuvWuJQku0pINmlRxF/qcDVm
+	xoI99BXtuWh+V3o3H48Ba51R2gn3vdeT2ppgczy6tyTWvIzqPlyAqQ==
+Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11023133.outbound.protection.outlook.com [40.107.201.133])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jf9u73fv2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 05:39:35 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fXlsgT2lKA7SNbb38lVa7YPNWdgj25aIlonlSHN15Qf2woDt99CyitgrXKYWtepIaXsqUP2D6+yhDr2+A4lICyek7hQgfXWkgRey3bKVFjMom23WQEnSsKMW79tx06CJVcabz8cMT3xePInp7RrzTR2MJX1uI6og9N2UNln7bCabAaodJzR7YPt3vVrThl1860HoXeBbpRdqi4dGs2/ATIn5+DToTZxrXIRAbkMHdkYoLv6jbsrNX+ZRUvaK81P/gsQ4zjYSr09D+KwZaRZkfdsAXKFaRpa3L9ykdqI7nl646TcNm949dbkC3Uy0LJmd2S9jd1vYreMgjdwWZz86HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ry1FAnxVaQtrZT9hV8hxXFllyMWptiCI0ZYJ88fCeWQ=;
+ b=Lg85aT3jfjoZ8pIJoCicGdtAT33N5LFPFhDNbxbuiS80csLCPI/EKxGdNEV7+0qhDAyZogItFyPWZzg1rPqICJp/yAnbGcO3FmrKFpqUTD7bjuPNRXbwH4a5ROfESRpO1mclb1ITefSInaYzCiRNeDjl07sptO4Gv5azyiiUw3qG1Z0+sB03L6/F6nqQ8iQnElIW/tRD3HAsW3R7FF/NlmcU5/FtTdHD0RX48xgR4Ds9LuVqZuN3okqOnJK9FlWj6xeML0LJu3BwnFgaRwbAUXOjI2X8Qk6Vd4mby0vZMB5HA5WEw2l1i3906GEJlA15/PY3kRb943Y1L4y7TQAflw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ry1FAnxVaQtrZT9hV8hxXFllyMWptiCI0ZYJ88fCeWQ=;
+ b=VFc011C44BXN5c9cjVhr6Bc09Yg7oq6ybwCurqJmm+aqozz8RITUEnSejkwsulg6mVKcoM+ihZ9jmHhYmu5OXlTwfoWHPOC31aX4suM4q6O5qBmgqsP0OBiwcG0h8R1LQuILh8JucOHEKT3lIr2kHpJzgi9s3AxaORnfF20/dfM=
+Received: from BN0PR04CA0098.namprd04.prod.outlook.com (2603:10b6:408:ec::13)
+ by IA4PR19MB9042.namprd19.prod.outlook.com (2603:10b6:208:54d::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 11:39:32 +0000
+Received: from BN7PEPF000000A8.namprd05.prod.outlook.com
+ (2603:10b6:408:ec:cafe::17) by BN0PR04CA0098.outlook.office365.com
+ (2603:10b6:408:ec::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Fri, 11
+ Dec 2026 11:39:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ BN7PEPF000000A8.mail.protection.outlook.com (10.167.245.232) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 11:39:31 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 9A172406554;
+	Fri, 11 Dec 2026 11:39:30 +0000 (UTC)
+Received: from ediswws07.ad.cirrus.com (ediswws07.ad.cirrus.com [198.90.208.11])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 7C69F820273;
+	Fri, 11 Dec 2026 11:39:30 +0000 (UTC)
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com, yung-chuan.liao@linux.intel.com,
+        pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org,
+        linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
+Subject: [PATCH] ASoC: sdw_utils: Add support for Line In/Out jacks on cs42l45
+Date: Fri, 11 Dec 2026 11:39:25 +0000
+Message-ID: <20261211113925.1155794-1-ckeepax@opensource.cirrus.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,461 +130,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 4/4] handshake: perform TLS 1.3 KeyUpdate
-To: martin.nvme.dev@gmail.com, Sabrina Dubroca <sd@queasysnail.net>,
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Hannes Reinecke <hare@kernel.org>,
- =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
- Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <20261210-keyupdate-handshake-rfc-v1-4-42c927f5b26c@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-4-42c927f5b26c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[26];
-	FREEMAIL_TO(0.00)[gmail.com,queasysnail.net,kernel.org,davemloft.net,redhat.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[google.com,gmail.com,fiberby.net,kernel.org,linbit.com,zx2c4.com,gondor.apana.org.au,wdc.com,vger.kernel.org,lists.linux.dev,lists.infradead.org,lists.linbit.com,dell.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 142011F8BB
-X-Spam-Flag: NO
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A8:EE_|IA4PR19MB9042:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: b3847d13-aed1-4f2d-c07d-08df577b6c70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|61400799027|376014|36860700016|23010399003|82310400026|16102099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261021135927099003|10067099003|261021123027099003|261021121427099003|11063799006|18002099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	4p/7OLyzvYQ3ZrPTHibAVCH3ykEzoBSFPiW/e8uopcvWN0eXeQQqeb79gcpvRke8lSt1IzlPDw4g8i4wBPBCb7UdVPP1T27RMJz894kCcU3sxap31KU0hHUgJGBhnFciYlw5AXmxsZ7BxBifc9cFd5D9G8LqgFM+ndMuThgZnhsmf9dh2SfTVkTqFhI6RvWfVMqm2y4sa4r+wOod8rSb9utFNY0nJhQaVD2diGxjdcvKRc6Gv0JLHOXWHjv+giVMzLhbHuw/DJxBa5k9J4QBmdkMmSbC0oUdimFCtTdAByjB5I+fwnEiLf34lQyf4plLQI0rvzePDTK1oA0PvWW191IOYiYsuM+n9CLg6C02iQFDEIZjy7v5bylHgEWu0Q/KUTuLM+BTtA4vfLjfufkps2bXjG7ZV9vDJVDpHJY70FOkqd30IFfLE4lLA0eiJHmuZ88jeE23jOzMkl7dIkLy8mkv6oyIE6lBsACG1rF3ZMDVmifKG/TvgPxR+1AYm11wJdtztlEljWHtUkYJztpS/8QFv57ztpV/YQ4Pz7GpP1hROTD/uZYzK0J0b6V3whB+4G4auYbCrURRkWefnvtX9WyLkX7XnIxq1J+FWvMJbOz79ZCm97lYL9jlDilhVziXY5g6+FAMqcxhVimNu4zwNr05e6/bGZYHKmLMvHyzSXfGq7FKglG+6wgFsNHo4jfLT43Qts7VsHkmq8KI09V/Yg==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(61400799027)(376014)(36860700016)(23010399003)(82310400026)(16102099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261021135927099003)(10067099003)(261021123027099003)(261021121427099003)(11063799006)(18002099003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	OlFRkeTNwiW2UEaYN54zF7O6ZsC4H1gu83m5AbkaoCsRfwo6Aln4Xh4gKQ/ivtnrXDYxWoGii2n4Yb8poqytot13KUpE7W4pt8HHPt0/UPEwntloMWe2WBQGkltiOoGWemy/VsBayYRZUy+jOWPOEhUYW/GwAebjo3AnYHh1Ld+ml9OxL1n8cJzMrY97fmswcVQ6JJ4/1vwDMqzekYggbom0FP7vceCdPkb1O1U67JY89QHHvxrq6wK5gJQqID2xoT5kCXxVQFa3luyounNxCtLHpJVfcNqeOqTu9w55xftErCvJVfdoklCZIS6tBRV8clhGTlsqF+4fljdFZTG1yNYZ7y5uriT0cdjj+SoAZnOSfZayK3u3cOU6Kv5ObDmqxZuYDRJGSEo2Rce79l2uOPx8nhqvtlXDiXTuIJrOiO3h+YVqjJrE+sluNwItYBF6
+X-Exchange-RoutingPolicyChecked:
+	YVN9bcM5ENWb8SZyXAmtoQifZGRex0knmpu6jzC/wwR0hIoTFQKs410+xLz4i7wHRIgLFGKOCS38kVlVQioWgrXjcitCDlKYMJxNVvntMpba3hB8Juz5Ptphy/3CYx7SBypLpnbYTUP6/hq5WcgM/Jnvp8ruXV/CC2+wTJkeSEYPAWmKJagQu+cyDWbBAU+EnzWnZsZ2RnP+kETtwswg3I3EHuvJ2eObJIeY7yXPJrz/cdqdyQcfA15hjEg8SygokhTc4gfr4OxLGi8sN9uJ0Lw+XyxM1ehRD4N+w5Tq5STlk9Msq5koqR1h/SFz/m20fMRjISKt3sXbZRpxvKK8oA==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:39:31.9688
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b3847d13-aed1-4f2d-c07d-08df577b6c70
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN7PEPF000000A8.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR19MB9042
+X-Proofpoint-GUID: ZsEv1sGI_gXrVLgK5NlTRG57RspXprH2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NiBTYWx0ZWRfX6oOMEVwHBmKq
+ TmCfWUXmgF6DjGWZOpYudYp8LE15PTF/abuSXtr0i9HqutCfIakjz9IwcD34oOlFtAxJSdTwwe7
+ Rp8crXDcYNptt2Jzb03hJQD2MRP6YzE=
+X-Authority-Analysis: v=2.4 cv=Q89HcI2a c=1 sm=1 tr=0 ts=6b1be0f7 cx=c_pps
+ a=4JgRTaXVPfESfdVeiImlhw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=w1d2syhTAAAA:8 a=n5I_FW5FJ6kUu91phGgA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NiBTYWx0ZWRfX7MjupdePTy8A
+ 3W+Mxb7nb7SyhDAcrIVLDxNQS7tndVs4f1baxUP02lVKAY5Dv7hEYvkVe+TrRZsQFjWxT+gtwUR
+ r8A5FCpSA8E9lYrI8iQLbPJQgYkMlPQ1HYyn3mPaSIwNKPt0Aa9LA9r8ARv8SccMIFmwxfLF6dP
+ lK9B4vNJf1LxOOEhi3RR/Ra4aKi5GA6Iks/uwREJl2ru55qnEsDrVrqB2tTB+A0AXWoJdl37sOu
+ PsvvBjNEBaz4c3tU3bWpDjU0My1ha4coTtAXbaxKWMIHkx/4U/LL//WRxw0pWu8Vca+5TdWO3j+
+ j08vRX2IpNj/1PsveS8rnRK3UO7zzOLwzHjV+jtD5SDO3dU4T4xu/lWPg0ElMzjBHdVT3ozRt6v
+ P8Z8cDyhsow+BeFGtmVRBXR9dKsJgnbAnZBJQ1bXZNIvdyH2sJ+vK7tOPmwdx/C+/WAzeVNZE9z
+ Qqds9EQ/PMEyhXoJtzQ==
+X-Proofpoint-ORIG-GUID: ZsEv1sGI_gXrVLgK5NlTRG57RspXprH2
+X-Proofpoint-Spam-Reason: safe
 
-On 12/10/26 8:11 PM, Martin Belanger via B4 Relay wrote:
-> From: Martin Belanger <martin.belanger@dell.com>
-> 
-> When the agent passed the traffic secrets, attach a tls_handshake_ops
-> handler to the socket. It sends a KeyUpdate when the TX key reaches
-> keyupdate_records records (default 2^24, RFC 9846 section 5.5), answers
-> a KeyUpdate with update_requested, ends the connection if the peer sends
-> more than 8 KeyUpdates per second, and derives the next keys with
-> HKDF-Expand-Label.
-> 
-> keyupdate_request is for tests only: it sets update_requested in each
-> KeyUpdate sent.
-> 
-> Signed-off-by: Martin Belanger <martin.belanger@dell.com>
-> ---
->   net/Kconfig               |   2 +
->   net/handshake/Makefile    |   2 +-
->   net/handshake/handshake.h |   2 +
->   net/handshake/keyupdate.c | 263 ++++++++++++++++++++++++++++++++++++++++++++++
->   net/handshake/tlshd.c     |  29 ++++-
->   5 files changed, 296 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/Kconfig b/net/Kconfig
-> index 102c7daeb9fc..a38ea8891020 100644
-> --- a/net/Kconfig
-> +++ b/net/Kconfig
-> @@ -93,6 +93,8 @@ source "net/xdp/Kconfig"
->   config NET_HANDSHAKE
->   	bool
->   	depends on SUNRPC || NVME_TARGET_TCP || NVME_TCP
-> +	select CRYPTO_LIB_SHA256
-> +	select CRYPTO_LIB_SHA512
->   	default y
->   
->   config NET_HANDSHAKE_KUNIT_TEST
-> diff --git a/net/handshake/Makefile b/net/handshake/Makefile
-> index ef4d9a2112bd..4ca4d843b329 100644
-> --- a/net/handshake/Makefile
-> +++ b/net/handshake/Makefile
-> @@ -8,6 +8,6 @@
->   #
->   
->   obj-y += handshake.o
-> -handshake-y := alert.o genl.o netlink.o request.o tlshd.o trace.o
-> +handshake-y := alert.o genl.o keyupdate.o netlink.o request.o tlshd.o trace.o
->   
->   obj-$(CONFIG_NET_HANDSHAKE_KUNIT_TEST) += handshake-test.o
-> diff --git a/net/handshake/handshake.h b/net/handshake/handshake.h
-> index da61cadd1ad3..cbf24e89c70c 100644
-> --- a/net/handshake/handshake.h
-> +++ b/net/handshake/handshake.h
-> @@ -82,6 +82,8 @@ struct handshake_net *handshake_pernet(struct net *net);
->   struct handshake_req *handshake_req_alloc(const struct handshake_proto *proto,
->   					  gfp_t flags);
->   int handshake_req_hash_init(void);
-> +int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *rx,
-> +			       unsigned int len);
->   void handshake_req_hash_destroy(void);
->   void *handshake_req_private(struct handshake_req *req);
->   struct handshake_req *handshake_req_hash_lookup(struct sock *sk);
-> diff --git a/net/handshake/keyupdate.c b/net/handshake/keyupdate.c
-> new file mode 100644
-> index 000000000000..6d6b3850f8b9
-> --- /dev/null
-> +++ b/net/handshake/keyupdate.c
-> @@ -0,0 +1,263 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Copyright (c) 2026 Dell Technologies Inc. or its subsidiaries.
-> + *
-> + * TLS 1.3 KeyUpdate for kTLS sockets whose handshake ran through
-> + * net/handshake, RFC 9846 sections 4.7.3, 5.5 and 7.
-> + *
-> + * The handshake agent passes the application traffic secrets in the
-> + * DONE command. This file keeps them and handles KeyUpdate: it parses a
-> + * received KeyUpdate, builds the KeyUpdate to send, and derives the
-> + * next keys. kTLS decides where in the record stream each step runs.
-> + */
-> +
-> +#include <crypto/sha2.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/moduleparam.h>
-> +#include <linux/slab.h>
-> +#include <linux/string.h>
-> +#include <linux/unaligned.h>
-> +#include <net/sock.h>
-> +#include <net/tls.h>
-> +
-> +#include "handshake.h"
-> +
-> +/* KeyUpdate: msg_type, 24-bit length, request_update */
-> +#define HS_KU_MSG_SIZE		5
-> +#define HS_KU_NOT_REQUESTED	0
-> +#define HS_KU_REQUESTED		1
-> +
-> +#define HS_KU_MAX_SECRET	SHA384_DIGEST_SIZE
-> +
-> +/* A peer that sends more KeyUpdates than this in one second ends the
-> + * connection.
-> + */
-> +#define HS_KU_RX_MAX_PER_SEC	8
-> +
-> +/* Section 4.7.3: the epoch must not exceed 2^48-1. The application
-> + * traffic secrets start at epoch 3.
-> + */
-> +#define HS_KU_MAX_UPDATES	(BIT_ULL(48) - 4)
-> +
-> +/* Section 5.5 allows 2^24.5 full-size records per AES-GCM key */
-> +static unsigned long long keyupdate_records = BIT_ULL(24);
-> +module_param(keyupdate_records, ullong, 0644);
-> +MODULE_PARM_DESC(keyupdate_records,
-> +		 "Records per TX key before a KeyUpdate (default 2^24)");
-> +
-> +static bool keyupdate_request;
-> +module_param(keyupdate_request, bool, 0644);
-> +MODULE_PARM_DESC(keyupdate_request,
-> +		 "Test only: ask the peer to update in each KeyUpdate sent");
-> +
-> +struct hs_keyupdate {
-> +	u8 tx[HS_KU_MAX_SECRET];
-> +	u8 rx[HS_KU_MAX_SECRET];
-> +	unsigned int len;
-> +	u64 tx_updates;
-> +	bool reply;		/* peer set update_requested */
-> +	bool asked;		/* we set it, no answer yet */
-> +	u8 rx_count;
-> +	unsigned long rx_window;
-> +};
-> +
-> +#define HS_HKDF_LABEL_PREFIX		"tls13 "
-> +#define HS_HKDF_LABEL_PREFIX_LEN	(sizeof(HS_HKDF_LABEL_PREFIX) - 1)
-> +#define HS_HKDF_LABEL_MAX		32
-> +
-> +/* HKDF-Expand-Label with an empty context, section 7.1. The secret is a
-> + * traffic secret of the hash length, and no output is longer than the
-> + * hash, so HKDF-Expand is a single HMAC.
-> + */
-> +static int hs_hkdf_expand_label(const u8 *secret, size_t secret_len,
-> +				const char *label, u8 *out, size_t out_len)
-> +{
-> +	u8 info[2 + 1 + HS_HKDF_LABEL_PREFIX_LEN + HS_HKDF_LABEL_MAX + 1 + 1];
-> +	size_t label_len = strlen(label);
-> +	u8 tmp[SHA384_DIGEST_SIZE];
-> +	size_t pos = 0;
-> +
-> +	if (secret_len != SHA256_DIGEST_SIZE &&
-> +	    secret_len != SHA384_DIGEST_SIZE)
-> +		return -EINVAL;
-> +	if (!out_len || out_len > secret_len || label_len > HS_HKDF_LABEL_MAX)
-> +		return -EINVAL;
-> +
-> +	put_unaligned_be16(out_len, info);
-> +	pos += 2;
-> +	info[pos++] = HS_HKDF_LABEL_PREFIX_LEN + label_len;
-> +	memcpy(info + pos, HS_HKDF_LABEL_PREFIX, HS_HKDF_LABEL_PREFIX_LEN);
-> +	pos += HS_HKDF_LABEL_PREFIX_LEN;
-> +	memcpy(info + pos, label, label_len);
-> +	pos += label_len;
-> +	info[pos++] = 0;	/* empty context */
-> +	info[pos++] = 1;	/* HKDF-Expand counter */
-> +
-> +	if (secret_len == SHA256_DIGEST_SIZE)
-> +		hmac_sha256_usingrawkey(secret, secret_len, info, pos, tmp);
-> +	else
-> +		hmac_sha384_usingrawkey(secret, secret_len, info, pos, tmp);
-> +
-> +	memcpy(out, tmp, out_len);
-> +	memzero_explicit(tmp, sizeof(tmp));
-> +
-> +	return 0;
-> +}
-> +
-> +static int hs_ku_rx_record(void *priv, const u8 *data, unsigned int len,
-> +			   unsigned int full_len)
-> +{
-> +	struct hs_keyupdate *ku = priv;
-> +	int flags;
-> +
-> +	if (!len || data[0] != TLS_HANDSHAKE_KEYUPDATE)
-> +		return 0;
-> +
-> +	/* A KeyUpdate must end its record (section 5.1) */
-> +	if (full_len != HS_KU_MSG_SIZE || len != HS_KU_MSG_SIZE)
-> +		return -EBADMSG;
-> +	if (data[1] || data[2] || data[3] != 1)
-> +		return -EBADMSG;
-> +	if (data[4] != HS_KU_NOT_REQUESTED && data[4] != HS_KU_REQUESTED)
-> +		return -EBADMSG;
-> +
-> +	if (!ku->rx_count || time_after(jiffies, ku->rx_window + HZ)) {
-> +		ku->rx_window = jiffies;
-> +		ku->rx_count = 0;
-> +	}
-> +	if (++ku->rx_count > HS_KU_RX_MAX_PER_SEC) {
-> +		net_warn_ratelimited("handshake: peer sent more than %d KeyUpdates in one second\n",
-> +				     HS_KU_RX_MAX_PER_SEC);
-> +		return -EBADMSG;
-> +	}
-> +
-> +	/* Any KeyUpdate from the peer answers our update_requested */
-> +	ku->asked = false;
-> +
-> +	flags = TLS_HS_CONSUMED | TLS_HS_RX_REKEY;
-> +	if (data[4] == HS_KU_REQUESTED) {
-> +		ku->reply = true;
-> +		flags |= TLS_HS_TX_PENDING;
-> +	}
-> +	pr_debug("handshake: KeyUpdate received, update_requested=%u\n",
-> +		 data[4]);
-> +
-> +	return flags;
-> +}
-> +
-> +static int hs_ku_tx_record(void *priv, u8 *buf, unsigned int size,
-> +			   bool limit)
-> +{
-> +	struct hs_keyupdate *ku = priv;
-> +	u8 request = HS_KU_NOT_REQUESTED;
-> +
-> +	if (ku->tx_updates >= HS_KU_MAX_UPDATES) {
-> +		/* Ignore update_requested. At the limit the connection
-> +		 * must end.
-> +		 */
-> +		ku->reply = false;
-> +		return limit ? -EKEYEXPIRED : 0;
-> +	}
-> +	if (size < HS_KU_MSG_SIZE)
-> +		return -EINVAL;
-> +
-> +	/* A reply must carry update_not_requested */
-> +	if (!ku->reply && READ_ONCE(keyupdate_request) && !ku->asked) {
-> +		request = HS_KU_REQUESTED;
-> +		ku->asked = true;
-> +	}
-> +
-> +	buf[0] = TLS_HANDSHAKE_KEYUPDATE;
-> +	buf[1] = 0;
-> +	buf[2] = 0;
-> +	buf[3] = 1;
-> +	buf[4] = request;
+Add the currently missing Line In/Out support into the jack detection on
+cs42l45.
 
-memzero()?
+Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+---
+ sound/soc/sdw_utils/soc_sdw_cs42l45.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-> +	pr_debug("handshake: KeyUpdate sent, update_requested=%u reply=%d limit=%d\n",
-> +		 request, ku->reply, limit);
-> +
-> +	return HS_KU_MSG_SIZE;
-> +}
-> +
-> +static int hs_ku_next_key(void *priv, bool tx, u8 *key, unsigned int key_len,
-> +			  u8 *iv, unsigned int iv_len)
-> +{
-> +	struct hs_keyupdate *ku = priv;
-> +	u8 *secret = tx ? ku->tx : ku->rx;
-> +	u8 next[HS_KU_MAX_SECRET];
-> +	int rc;
-> +
-
-memzero(next) before use?
-
-> +	rc = hs_hkdf_expand_label(secret, ku->len, "traffic upd", next,
-> +				  ku->len);
-> +	if (!rc)
-> +		rc = hs_hkdf_expand_label(next, ku->len, "key", key, key_len);
-> +	if (!rc)
-> +		rc = hs_hkdf_expand_label(next, ku->len, "iv", iv, iv_len);
-> +	if (!rc) {
-> +		memcpy(secret, next, ku->len);
-> +		if (tx) {
-> +			ku->tx_updates++;
-> +			ku->reply = false;
-> +		}
-> +	}
-> +
-> +	memzero_explicit(next, sizeof(next));
-> +
-> +	return rc;
-> +}
-> +
-> +static void hs_ku_release(void *priv)
-> +{
-> +	kfree_sensitive(priv);
-> +}
-> +
-> +static const struct tls_handshake_ops hs_ku_ops = {
-> +	.rx_record	= hs_ku_rx_record,
-> +	.tx_record	= hs_ku_tx_record,
-> +	.next_key	= hs_ku_next_key,
-> +	.release	= hs_ku_release,
-> +};
-> +
-> +/**
-> + * handshake_keyupdate_attach - handle KeyUpdate on a kTLS socket
-> + * @sk: socket with both kTLS keys installed
-> + * @tx: TX application traffic secret
-> + * @rx: RX application traffic secret
-> + * @len: length of each secret: 32 (SHA-256) or 48 (SHA-384)
-> + *
-> + * Return: 0 on success, or a negative errno. On error the socket works
-> + * as before, without KeyUpdate.
-> + */
-> +int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *rx,
-> +			       unsigned int len)
-> +{
-> +	struct tls_context *ctx;
-> +	struct hs_keyupdate *ku;
-> +	u64 limit;
-> +	int rc;
-> +
-> +	if (len != SHA256_DIGEST_SIZE && len != SHA384_DIGEST_SIZE)
-> +		return -EINVAL;
-> +
-> +	ku = kzalloc_obj(*ku);
-> +	if (!ku)
-> +		return -ENOMEM;
-> +	memcpy(ku->tx, tx, len);
-> +	memcpy(ku->rx, rx, len);
-> +	ku->len = len;
-> +
-> +	lock_sock(sk);
-> +	ctx = tls_sw_ctx_tls13(sk);
-> +	if (!ctx) {
-> +		rc = -EOPNOTSUPP;
-> +		goto out;
-> +	}
-> +	/* ChaCha20-Poly1305 has no record limit */
-> +	limit = ctx->prot_info.cipher_type == TLS_CIPHER_CHACHA20_POLY1305 ?
-> +		0 : READ_ONCE(keyupdate_records);
-> +	rc = tls_set_handshake_ops(sk, &hs_ku_ops, ku, limit);
-> +out:
-> +	release_sock(sk);
-> +	if (rc)
-> +		kfree_sensitive(ku);
-> +
-> +	return rc;
-> +}
-> diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
-> index 7567150c2a4f..dcc45731b708 100644
-> --- a/net/handshake/tlshd.c
-> +++ b/net/handshake/tlshd.c
-> @@ -85,6 +85,30 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
->   	}
->   }
->   
-> +/* The handshake agent passed the TLS 1.3 traffic secrets: let
-> + * net/handshake perform KeyUpdate. Without them, or on error, the
-> + * session works as before.
-> + */
-> +static void tls_handshake_keyupdate(struct sock *sk, struct genl_info *info)
-> +{
-> +	struct nlattr *tx = info->attrs[HANDSHAKE_A_DONE_TX_SECRET];
-> +	struct nlattr *rx = info->attrs[HANDSHAKE_A_DONE_RX_SECRET];
-> +	int rc;
-> +
-> +	if (!tx || !rx)
-> +		return;
-> +	if (nla_len(tx) != nla_len(rx)) {
-> +		pr_warn_ratelimited("handshake: TX and RX secret lengths differ\n");
-> +		return;
-> +	}
-> +
-> +	rc = handshake_keyupdate_attach(sk, nla_data(tx), nla_data(rx),
-> +					nla_len(tx));
-> +	if (rc)
-> +		pr_warn_ratelimited("handshake: KeyUpdate not available (%d)\n",
-> +				    rc);
-> +}
-> +
->   /**
->    * tls_handshake_done - callback to handle a CMD_DONE request
->    * @req: socket on which the handshake was performed
-> @@ -101,8 +125,11 @@ static void tls_handshake_done(struct handshake_req *req,
->   	if (info)
->   		tls_handshake_remote_peerids(treq, info);
->   
-> -	if (!status)
-> +	if (!status) {
->   		set_bit(HANDSHAKE_F_REQ_SESSION, &req->hr_flags);
-> +		if (info)
-> +			tls_handshake_keyupdate(req->hr_sk, info);
-> +	}
->   
->   	treq->th_consumer_done(treq->th_consumer_data, status,
->   			       treq->th_peerid[0]);
-> 
-
-The rest looks okay.
-
-Cheers,
-
-Hannes
+diff --git a/sound/soc/sdw_utils/soc_sdw_cs42l45.c b/sound/soc/sdw_utils/soc_sdw_cs42l45.c
+index 647923d9669fd..1e656f42a9c59 100644
+--- a/sound/soc/sdw_utils/soc_sdw_cs42l45.c
++++ b/sound/soc/sdw_utils/soc_sdw_cs42l45.c
+@@ -21,6 +21,10 @@ static struct snd_soc_jack_pin soc_jack_pins[] = {
+ 		.pin    = "cs42l45 OT 43 Headphone",
+ 		.mask   = SND_JACK_HEADPHONE,
+ 	},
++	{
++		.pin    = "cs42l45 OT 44 LineOut Stereo",
++		.mask   = SND_JACK_LINEOUT,
++	},
+ 	{
+ 		.pin    = "cs42l45 OT 45 Headset",
+ 		.mask   = SND_JACK_HEADPHONE,
+@@ -29,6 +33,10 @@ static struct snd_soc_jack_pin soc_jack_pins[] = {
+ 		.pin    = "cs42l45 IT 31 Microphone",
+ 		.mask   = SND_JACK_MICROPHONE,
+ 	},
++	{
++		.pin    = "cs42l45 IT 32 LineIn Stereo",
++		.mask   = SND_JACK_LINEIN,
++	},
+ 	{
+ 		.pin    = "cs42l45 IT 33 Headset",
+ 		.mask   = SND_JACK_MICROPHONE,
+@@ -49,7 +57,8 @@ int asoc_sdw_cs42l45_hs_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc
+ 		return -ENOMEM;
+ 
+ 	ret = snd_soc_card_jack_new_pins(card, "Jack", SND_JACK_MECHANICAL |
+-					 SND_JACK_HEADSET | SND_JACK_LINEOUT, jack,
++					 SND_JACK_HEADSET | SND_JACK_LINEOUT |
++					 SND_JACK_LINEIN, jack,
+ 					 soc_jack_pins, ARRAY_SIZE(soc_jack_pins));
+ 	if (ret) {
+ 		dev_err(card->dev, "Failed to create jack: %d\n", ret);
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.47.3
+
