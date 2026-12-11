@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962775;
-	b=Gd1x+L539R97gABFx102SENKvyU1o3QZoBKRKs02HoC+YER7mi2mGJucG9NqQR9/RPau
-	 LddVO54jRAHbXFLfK/eSqze0/dcTzwh8MfbK0VNQ/j3aTs5DifHjp9qSLYsyySLMyDErK
-	 TwgHOhYOnlG8v1IA2a9JyiFn/4wKIE3b2xgtPKTZ4MBtHCfsecQQYy8I0UAa5d8a2mCN4
-	 c77/gPi+BQar32SwIz7dZueU8hmKeUs/2CdhZqH17YYohGxP+s3lENla+3SOaKG320m6G
-	 b4EmC+3kA4JKeDTSz70t1MYPr4uC02hH4/pC3ZqW8/lyItPS4ZyxVHN948NUBNMWKSA==
+	t=1796962779;
+	b=w+hEgkrRpXFLryyxsib7UOiVtS1g/mZTP+joIQI2hNh85kOoSzoAVx8dqAPBf5+7EV2j
+	 E8cRbdA3uA3d+PtnxEyte+iVgYpcDxbLLzklg+ZYJZDnGdlWi6fbM4u9D7JqibnlQqiQN
+	 iGDh08JJiLavG9zIIJQE5LLVa1/cDagcaaSiDaJm3eFhMYXhbDfrQ1noH0M9f8bhv+GF3
+	 4Zz1D4VKE7tdXK3ylj1zDtajsuGP5Udz4SMkOvmu3EaLBRIxanMT2vZ0jn6UT/dmlS1NU
+	 QTrjd+ite7YBzvA8QO8M1g4oc4GxWA8QeJQMZO5JpUIVwO1OGb07onqhgSQEOrbThFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
-	b=WY0UGprtu8aFLIhnElBYvl+tOQ+5esew0rc4xobJNYoJ8UqCmisueZKD+7QpAvx3AnFW
-	 tNT+ZHnVGynl9vihyWGa0s+SZGg+plh1DzSVpshPdi0/1qu7/Kz7AuGI+gg1JWsLh7ixl
-	 dFzRDwUZSqQ09WkdM63LY+vaITYVOpbkAzXqaZuUzgmwaL7wjBIMkkeyOIfni9fTYVS8R
-	 vBrWGzaFEWiHNO+MOFra1tk3wVMLSWVre+BPCWwFdwPNmZNZ+T+lQy5d2NqzWb5pMgFMu
-	 lQhykbMyZeAXRFQhsolgofHZwQzE0Pbz992to/AKMXGMByla7Cea1bkMMAf44/EZAJw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
+	b=XzSEme4qIXbEH8Ae3dDDa7AY57YqYbprG4BDQlLmmMw6lubz38XDgMw6zraEcL9wHRAa
+	 Mx+7qfUo5xcpciXQzO292MrYywIU3ci48evUVN93ID/5lPC8LDcGdDHoX9Jen8jzSk4c8
+	 HGntcD80gqXVNYBvh9duz3aIEPoifiwHF4nIh1zYv6mKp0DVsJspTUqo3GxTO/Aiuxvgk
+	 Yl03bHr+VggBsuae3ycgk+pB5yIwxx083r8zhe2KOxui7TVck9EwepLLmOvLnW/P0pr3q
+	 /aFJbZ9gDB6yJNWCnNOd4lu730lYj3sFPhB4HnsLa6dd+8xmzwys+G3PgB+IGBXggjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=InmAtOBj;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tL7FraHM;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD700606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD700606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D22606A684
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D22606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=InmAtOBj
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce14f644f55so250787a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:19:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tL7FraHM
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso241880f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796962774; x=1797567574; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
-        b=InmAtOBjVEDGfRBq4P3MQFk24F4EAIni1To0soKPKIhPlH2YHU3esLiIM2OxDrwgcr
-         BNOW9mCaVmy4SMCiSROcIDiqi4Yl3/ljX1qZMC4cwl3/9lThmAz8IFOSx9SH4LOGbW9N
-         O2eA9ckI7uoXQLF+QAFiwl26pU/WAuYSvbEJM=
+        d=googlemail.com; s=20260707; t=1796962777; x=1797567577; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
+        b=tL7FraHMr8/7mUZlKE7vVoa5+w7O2aKv8gGyeCVWuhTPmGBHKOFbV4d2geVig9/lYs
+         gnv0qHqhjpc6lG/i/xWcdIT8OVPZxcMoS0XyiwmtJ1f/KWIQIMFySjKpgbuvmtuzKbJA
+         cnEt/cLCR2wydhsPE+5uNkk9qIboMKLJtFan+aQLTK+uphvTzEpo4Up9cVRT1qjhQ5cm
+         1WgqbyybEecD/87XmuYT+TXfq4SxtgvEE/OUtkVghmbqyXhUsHThr1/WiIHgTu9Cl1dD
+         /JwOtYvJujTEwqhfZ7U8GOBb3G25AnANl04r6CeJ2QojTGijDxsmv6haU9NPWHmJsS4y
+         BpSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796962774; x=1797567574;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2Qbfw7HRLTlCYaXrqwyM5qB0Yrw9eQHJElJo8GscdXM=;
-        b=0POStigMtffHkXhPzZcyus4wZMcEsHpc2QrS1riUjBNJpIzqZVrdkCZAhEjaBNdIBr
-         iwxrKJwoz5QxEg3Y4UPc2qTwbXvgy7IA28R5YAz/4pAzQ0WFkl4UKVnq6JiC8XJKxPDY
-         t8trllQABxJgtTmh/cf/ZVfh0wL/2yk7dheqRYACcO0EmUG+XNIokLwObbRAEC7BVyo8
-         /mV7DWuAIzhnWB21NePbcWhQUQlppuXiyjsAO8SyoK1/lc/L7AnbkaAPLCfWOF8krrM/
-         bjM34ztRpd3n1pqiY16GyivrvbS6ak3aGyHuGtRr9GMDWeFf+aiZl5eyEg4BZ8XDt2LD
-         E9Uw==
-X-Forwarded-Encrypted: i=1; AL+hErGecXonU7RXG3kLXvZMbyNlNkrWDsyd8ubXI8lh8gWe2f1FH25eNz0RRo/VY9TnlmbQeNMInkynvSf3X4s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RSGK72c98505rFZlHZXjthi5FoCuGBv3PUfuxKQX6k6YZGcN5
-	Z6WLUariqXPc03VvSg4k/GMhASPneWsjCIPEl6QzK7s67evxjTc/5VywqBLA59ICZw==
-X-Gm-Gg: AZFdTZeM/cPejnjTp1tM+2TVI8PJMWfzknFcdu/VLl2xG04a7/UgB2sh+VabnxmWvYT
-	WxC7NC4cpxvsnwB+kk6Na5duz4JHmoul05XQAJDnSM7gtoQ/Mx79zznosGygWk5sgjIaN66X72W
-	O8xGrDj95eOxn/mZIgPFPuSh+jrB+SPnPNsWVNrTtSl+2Es0md4e5QKiKQE5VQuf8K87bD3xXtP
-	TNYmYFEuW4+b5CxqX8MnLt7VT4Mkx/YxK0qr0nPDUBw+C8lctnbbuyLNHsl3MwZiCFWy4/SR55R
-	GtCeeZhBYQj3KZWLG3Di43KhFg+URq1y7CLNSMH45Ri/mtww/nrZAoccv1ZQlPBBIukBEaCuE1Q
-	WX/QfjamjCiEvKyyj64qKkbk05G6VFClq5G9slMfBFz5ZCqcg2aKd4tpOh//UXPZ2RJW2XCP9+/
-	lqDipXbIJbw+28XCub+q3yo3kO/GIGtzIf8UOVXCdWkgaNo9pZziBPJ83oz3s9VWi1a1eOfk7Z5
-	3ZjVtHFUuVDlD7sfRDXO3V04hgeYGDmvmYEEbSMdkuRzBsV0C+8crQjQ5AqJWS8+W2dBHV6V/I3
-	Mq5Hdx1NsWXBKKjRP2XkX0KmTnSG8qluxiN2QX3FzUg7zvTE67/g1BmHdh1WaR6kvT+IP+aW8pr
-	BDGKngrxHqds1Dmltdr8cDA==
-X-Received: by 2002:a05:6a20:4306:b0:3fa:63d2:4aa6 with SMTP id adf61e73a8af0-41f3218a021mr1450463637.36.1796962774130;
-        Thu, 10 Dec 2026 20:19:34 -0800 (PST)
-Received: from fshao-cloudtop.c.googlers.com (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c871d3sm579141a12.19.2026.12.10.20.19.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:19:33 -0800 (PST)
-From: Fei Shao <fshao@chromium.org>
-Date: Fri, 11 Dec 2026 12:19:17 +0800
-Subject: [PATCH] spi: mt65xx: Use per-CPU dev_pm_qos instead of global
- cpu_latency_qos
+        d=1e100.net; s=20260707; t=1796962777; x=1797567577;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
+        b=KCAN5AL0NCxbMlVU5gomFiH23xOusl121oVyNianGLI1qu5cjuo4IYWDKGrRR+Gj5j
+         n5rJzzl50Cr6h92zaLUHtFZ6+T5o2a8t2DOsTNeN4a9FY2eZwLDH5yU0KQhKECAx8bVh
+         PpJvBqJdiPEpHf1qeukEso5EETyGc0rJucdh9IHblEeHY7nSp1DgKIxKQJSS6OLF/gbs
+         2oUP+9Oc9eCGXWhafaDljrMGHyRcSkAtVSU9KbPKEYWnltyGpIdFjAnV4Kz/LF8vRLUq
+         rBw/eoK2vrbNFbQ45vJqGeuRqBEsr+S88O/333zdVtWVwMu01qphCmX1rKLH1CIzCdPR
+         /fHw==
+X-Forwarded-Encrypted: i=1; AL+hErEQf5J53ThZz/xrV4bHsEIs4uMS0HgZxTpk0EfUf6yGkYV8XyG3rTaOwijS1H2D3s4vBrINkp5FV7PXtAE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjURhNeIPRzLdnFlnQi5DTGuIhu5DfUtPpi2myN25qmrOaQrmH
+	FF2Nwfar5FGxV5xTRyuQgN/33Z+ZyndFp8EQydB5OxpHeEljhSiyonQqCJBJ4CE=
+X-Gm-Gg: AZFdTZe1Oq20hgDzx6cNx0tvhY+1X3F+/S1GZ8kpY6UCODufegoVRhJHFygbIz880cJ
+	7zLwjoj5BFxXPsJYf39/ggdT/ZKF2llz3Aemv/681fcOiMuXLsDxRCT32yfOaz/QElSJWxTN45S
+	ggFRAZ/GB15EtF4fRSClfYdjzugGuRQlW/W+FrIQKM7mhEb3UDKvu/X9relEbR14V4prbgOCSxt
+	QPvr/xi/99qz+WzfHFaLOveegWXejKzM7VguWvuRtey3xMATIl+wwnJrsUKakjiSD2+bId0NJ2+
+	q/TLyf9NImMmbBL1l0HD/lTp2b+MTRhcv//A3XkbwcteA5eUjmdn6ahUAJgducCykaCiN7EROQO
+	S028aQj7WRsfAxIvBzxi5y2FYHby0Z0c9lr6+y4FJcbpK6PibegxldJJTZtPKki5+HrwxPuIOth
+	T1Crk03+49A5+MewXb5k8jOYX6islkclNljJ1Y0OWCkMMTpgaCJOSJ7hk235XYSrUA93cyAArF4
+	Cb5GFJ1Kxt6UgZEEfeikQj3rahybPLD7X+8l87/eq0EZvFjqmSVpMSP2L+WTTIs/d21Z+eoCuKL
+	fxsNKBpObFLVedNJz15my6kiV5sK0XmQ4iH7gFdFE5nOgpRblkdV/cWn80krOVcLIjLmqaOQOeR
+	I1gnaYStT+61wS/PbHKg7SHK9Gw==
+X-Received: by 2002:a05:6000:4810:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4e33a13d47emr2001968f8f.4.1796962776967;
+        Thu, 10 Dec 2026 20:19:36 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm2813512f8f.55.2026.12.10.20.19.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 20:19:36 -0800 (PST)
+Message-ID: <3303abaa-34f0-4045-a835-1f5cb99e7c2d@googlemail.com>
+Date: Fri, 11 Dec 2026 05:19:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,267 +92,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-b4-spi-mt65xx-per-cpu-qos-v1-1-5f075d6ff1ae@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAMR5G2sC/yXMQQqDMBBA0avIrB0wwWrxKsVFEsc6BTXNRAmId
- 2+0y7f4/wChwCTQFQcE2ll4XTJUWYCbzPIm5CEbdKUbpasn2hrFM86xeaSEngI6v+F3FXS6Vsa
- asR0sQe59oJHT/X71f8tmP+TiNYTz/AFkXjMgfQAAAA==
-X-Change-ID: 20261208-b4-spi-mt65xx-per-cpu-qos-c241abaf7dbe
-To: Mark Brown <broonie@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Fei Shao <fshao@chromium.org>
-X-Mailer: b4 0.16.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
+Content-Language: de-DE
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261210134032.263532301@linuxfoundation.org>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Commit 632556d5799a ("spi: mt65xx: add PM QoS support") toggles a global
-cpu_latency_qos request around every SPI message. Each limit change
-triggers wake_up_all_idle_cpus(), sending reschedule IPIs to every idle
-CPU twice per message. Under periodic SPI traffic, this keeps other CPUs
-out of deeper idle states and wastes power.
+Am 10.12.2026 um 14:31 schrieb Greg Kroah-Hartman:
+> This is the start of the stable review cycle for the 6.12.122 release.
+> There are 592 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Switch to per-CPU DEV_PM_QOS_RESUME_LATENCY requests and update only the
-CPU(s) handling the SPI controller IRQ. Updating a per-CPU request
-constrains idle-state selection without waking other idle CPUs. Save the
-constrained cpumask per transfer so the same CPUs are cleared even if
-IRQ affinity changes mid-transfer.
+Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
-Also clear the constraint on exit from mtk_spi_mem_exec_op(), which
-calls mtk_spi_hw_init() without running mtk_spi_unprepare_message().
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
-Fixes: 632556d5799a ("spi: mt65xx: add PM QoS support")
-Signed-off-by: Fei Shao <fshao@chromium.org>
----
- drivers/spi/spi-mt65xx.c | 118 +++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 109 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/spi/spi-mt65xx.c b/drivers/spi/spi-mt65xx.c
-index 850b3f8a9a0b..9a80363f8194 100644
---- a/drivers/spi/spi-mt65xx.c
-+++ b/drivers/spi/spi-mt65xx.c
-@@ -5,11 +5,14 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/cpu.h>
-+#include <linux/cpumask.h>
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/ioport.h>
-+#include <linux/irq.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/gpio/consumer.h>
-@@ -112,6 +115,8 @@
- #define DMA_ADDR_EXT_BITS		(36)
- #define DMA_ADDR_DEF_BITS		(32)
- 
-+#define MTK_SPI_CPU_LATENCY_US		500
-+
- /**
-  * struct mtk_spi_compatible - device data structure
-  * @need_pad_sel:	Enable pad (pins) selection in SPI controller
-@@ -148,7 +153,9 @@ struct mtk_spi_compatible {
-  * @tx_sgl_len:		Size of TX DMA transfer
-  * @rx_sgl_len:		Size of RX DMA transfer
-  * @dev_comp:		Device data structure
-- * @qos_request:	QoS request
-+ * @irq:		SPI controller IRQ number
-+ * @cpu_qos_req:	Resume latency requests, one per possible CPU
-+ * @qos_cpumask:	CPUs with an active resume latency constraint
-  * @spi_clk_hz:		Current SPI clock in Hz
-  * @spimem_done:	SPI-MEM operation completion
-  * @use_spimem:		Enables SPI-MEM
-@@ -168,7 +175,9 @@ struct mtk_spi {
- 	struct scatterlist *tx_sgl, *rx_sgl;
- 	u32 tx_sgl_len, rx_sgl_len;
- 	const struct mtk_spi_compatible *dev_comp;
--	struct pm_qos_request qos_request;
-+	int irq;
-+	struct dev_pm_qos_request *cpu_qos_req;
-+	cpumask_var_t qos_cpumask;
- 	u32 spi_clk_hz;
- 	struct completion spimem_done;
- 	bool use_spimem;
-@@ -362,6 +371,93 @@ static int mtk_spi_set_hw_cs_timing(struct spi_device *spi)
- 	return 0;
- }
- 
-+/*
-+ * Constrain only the SPI IRQ target CPU(s) via per-CPU dev_pm_qos; global
-+ * cpu_latency_qos wakes all idle CPUs on every update.
-+ */
-+static void mtk_spi_update_cpu_latency(struct mtk_spi *mdata, s32 latency_us)
-+{
-+	int cpu;
-+
-+	for_each_cpu(cpu, mdata->qos_cpumask) {
-+		struct dev_pm_qos_request *req = &mdata->cpu_qos_req[cpu];
-+
-+		if (dev_pm_qos_request_active(req))
-+			dev_pm_qos_update_request(req, latency_us);
-+	}
-+}
-+
-+static void mtk_spi_set_cpu_latency(struct mtk_spi *mdata)
-+{
-+	const struct cpumask *mask;
-+
-+	mask = irq_get_effective_affinity_mask(mdata->irq);
-+	if (!mask || cpumask_empty(mask))
-+		mask = irq_get_affinity_mask(mdata->irq);
-+	if (!mask || cpumask_empty(mask))
-+		mask = cpu_possible_mask;
-+
-+	/*
-+	 * Snapshot the target CPUs so clearing releases the same set even if
-+	 * IRQ affinity changes mid-transfer.
-+	 */
-+	cpumask_and(mdata->qos_cpumask, mask, cpu_possible_mask);
-+	mtk_spi_update_cpu_latency(mdata, MTK_SPI_CPU_LATENCY_US);
-+}
-+
-+static void mtk_spi_clear_cpu_latency(struct mtk_spi *mdata)
-+{
-+	mtk_spi_update_cpu_latency(mdata, PM_QOS_RESUME_LATENCY_NO_CONSTRAINT);
-+	cpumask_clear(mdata->qos_cpumask);
-+}
-+
-+static void mtk_spi_remove_cpu_latency(void *data)
-+{
-+	struct mtk_spi *mdata = data;
-+	int cpu;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct dev_pm_qos_request *req = &mdata->cpu_qos_req[cpu];
-+
-+		if (dev_pm_qos_request_active(req))
-+			dev_pm_qos_remove_request(req);
-+	}
-+
-+	free_cpumask_var(mdata->qos_cpumask);
-+}
-+
-+static int mtk_spi_add_cpu_latency(struct device *dev, struct mtk_spi *mdata)
-+{
-+	int cpu, ret;
-+
-+	mdata->cpu_qos_req = devm_kzalloc_objs(dev, *mdata->cpu_qos_req,
-+					       nr_cpu_ids);
-+	if (!mdata->cpu_qos_req)
-+		return -ENOMEM;
-+
-+	if (!zalloc_cpumask_var(&mdata->qos_cpumask, GFP_KERNEL))
-+		return -ENOMEM;
-+
-+	ret = devm_add_action_or_reset(dev, mtk_spi_remove_cpu_latency, mdata);
-+	if (ret)
-+		return ret;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct device *cpu_dev = get_cpu_device(cpu);
-+
-+		if (!cpu_dev)
-+			continue;
-+
-+		ret = dev_pm_qos_add_request(cpu_dev, &mdata->cpu_qos_req[cpu],
-+					     DEV_PM_QOS_RESUME_LATENCY,
-+					     PM_QOS_RESUME_LATENCY_NO_CONSTRAINT);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int mtk_spi_hw_init(struct spi_controller *host,
- 			   struct spi_device *spi)
- {
-@@ -370,7 +466,6 @@ static int mtk_spi_hw_init(struct spi_controller *host,
- 	struct mtk_chip_config *chip_config = spi->controller_data;
- 	struct mtk_spi *mdata = spi_controller_get_devdata(host);
- 
--	cpu_latency_qos_update_request(&mdata->qos_request, 500);
- 	cpha = spi->mode & SPI_CPHA ? 1 : 0;
- 	cpol = spi->mode & SPI_CPOL ? 1 : 0;
- 
-@@ -465,6 +560,7 @@ static int mtk_spi_hw_init(struct spi_controller *host,
- 
- 	/* set hw cs timing */
- 	mtk_spi_set_hw_cs_timing(spi);
-+	mtk_spi_set_cpu_latency(mdata);
- 	return 0;
- }
- 
-@@ -479,7 +575,7 @@ static int mtk_spi_unprepare_message(struct spi_controller *host,
- {
- 	struct mtk_spi *mdata = spi_controller_get_devdata(host);
- 
--	cpu_latency_qos_update_request(&mdata->qos_request, PM_QOS_DEFAULT_VALUE);
-+	mtk_spi_clear_cpu_latency(mdata);
- 	return 0;
- }
- 
-@@ -1066,8 +1162,8 @@ static int mtk_spi_mem_exec_op(struct spi_mem *mem,
- 
- 	tx_tmp_buf = kzalloc(tx_size, GFP_KERNEL | GFP_DMA);
- 	if (!tx_tmp_buf) {
--		mdata->use_spimem = false;
--		return -ENOMEM;
-+		ret = -ENOMEM;
-+		goto err_exit;
- 	}
- 
- 	tx_tmp_buf[0] = op->cmd.opcode;
-@@ -1157,6 +1253,7 @@ static int mtk_spi_mem_exec_op(struct spi_mem *mem,
- 			 tx_size, DMA_TO_DEVICE);
- err_exit:
- 	kfree(tx_tmp_buf);
-+	mtk_spi_clear_cpu_latency(mdata);
- 	mdata->use_spimem = false;
- 
- 	return ret;
-@@ -1244,6 +1341,7 @@ static int mtk_spi_probe(struct platform_device *pdev)
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
- 		return irq;
-+	mdata->irq = irq;
- 
- 	if (!dev->dma_mask)
- 		dev->dma_mask = &dev->coherent_dma_mask;
-@@ -1320,13 +1418,16 @@ static int mtk_spi_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to register irq\n");
- 
--	cpu_latency_qos_add_request(&mdata->qos_request, PM_QOS_DEFAULT_VALUE);
-+	ret = mtk_spi_add_cpu_latency(dev, mdata);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to add CPU latency requests\n");
-+
- 	pm_runtime_enable(dev);
- 
- 	ret = spi_register_controller(host);
- 	if (ret) {
- 		pm_runtime_disable(dev);
--		cpu_latency_qos_remove_request(&mdata->qos_request);
- 		return dev_err_probe(dev, ret, "failed to register host\n");
- 	}
- 
-@@ -1341,7 +1442,6 @@ static void mtk_spi_remove(struct platform_device *pdev)
- 
- 	spi_unregister_controller(host);
- 
--	cpu_latency_qos_remove_request(&mdata->qos_request);
- 	if (mdata->use_spimem && !completion_done(&mdata->spimem_done))
- 		complete(&mdata->spimem_done);
- 
+The same as in 6.6.165-rc1 applies for 6.12.122-rc1, too: 
+I don't see the build error in `fs/nfs/nfs4proc.c` that Brett and Miguel reported, but in my .config I have:
 
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261208-b4-spi-mt65xx-per-cpu-qos-c241abaf7dbe
+CONFIG_NFS_FS=m
+CONFIG_NFS_V2=m
+CONFIG_NFS_V3=m
+CONFIG_NFS_V3_ACL=y
+CONFIG_NFS_V4=m
+CONFIG_NFS_SWAP=y
+CONFIG_NFS_V4_1=y
+CONFIG_NFS_V4_2=y
 
+which might explain why I'm not seeing this.
+
+
+Beste Grüße,
+Peter Schneider
+
+-- 
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
+
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
