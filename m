@@ -1,118 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000675;
-	b=DgRyS1jZn/PsSAduvHDy1bq1a/8qjCsMKNf8WHthC5AzX85llwcT4+Lkj6DBqlPf5kQ7
-	 HMltxunW6hiYOIR8qDvMf35kB8BeABT/U9C19Il2HwxEsmXpavkoJOr5V8NyT0lEsSff8
-	 fcA2gZxQwTtAz1ahriyKgBW/tmJECKz9UmKNj9HoABm9wcrk3L1P1meWmxZ3aU3UMn9/8
-	 4NznTUI/OBOqevS04+//Qljgq2jUYxdnO80m6CIj/WuDPAH9NTL64CjgTe3WgtBjlLv2U
-	 whLEWzxwByyOGoBoN6NY2KcCFZJzmEmS4ziAo5Ig68Cvy5UY+a4TwbtorTclseMurGg==
+	t=1797000696;
+	b=hOtGkj3heS2HtdgdNMwMMlaiw+2o1abdanDeka2x6/dAPICP5N7RX0Dag7/vC0GuVajK
+	 /3Sh3gNmylQ4Bhal6U2vmpQcTOp+1JMTuohncRaqxxrPmznXuopDeQzNyy5IqlpMNZqAF
+	 YmguFb5FSIN4B4nd0HviUT9aK7SJphV1kXf9nppvL7J7lmaJbCP/FzxEPu7Blqk9i/wg1
+	 r5zdZaEq1qEw+6k3lwHCDAc+ieWf7E12X6CuafPW6x09cgod6e5XlJIBcUOiD+D+Dw+n4
+	 CmkynxenZpw26/OAo1vRK2J3CY4RQ0oLq/uV4u29DPRCXRVr5iU/+/Qdw2AradKGv/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000675;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
-	b=wAHcwp+3LBjdABYGTPT4tpUwcgHwBvKdS75TeAkFXW6qAeGbve8QoX2hPdDjTbBovDDU
-	 3NjhAm+wjwpDNsz/PMQaz9E/fR2wAAuYzCoCweFRda0LD6VaqxHB9deP5CPE+xGayG/PK
-	 3bwFI1MQZCB65vM2uL5tR/ypNocAoaJrhohdFuSFverux6hom0+5AT1LJBtfk5U7Stlch
-	 nYnxSwLwuaCryHBDuxirBlPqQHFYQJySomx+nSKi/TI2Seain0sS8FhjiuNy6KmIgRdbi
-	 vvgneNSH0nvFmEYoFJ1GQmyNWM+V+B0Nc86fpDlWs7hveOnfzKNJ+brfS21jf1/ERvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000696;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2fBxaovEi814/Ym/B5naYkuJmcGCc3cTNDHRoSQCmQI=;
+	b=NqbLsbam0ecr4WXx/+R8xKNhwmaggqF+z2xTEtB+xsv5Ra69MWFtHbBqIJ8IhBYQ51Jn
+	 ZJGm4QX6bJ6H0SnK50FOWjhoLz6BWGeaTbKgQNZWVX3Odn3GjLYMSpnqZsc+8XtnCWSWW
+	 soJZldtvruDJloomSt0F0YR0eOpqVlbZM4odr1ShwLWhQgI0+D5E1FqEPLR4VR0fx7kWY
+	 MF7wOZpDsHDvPDRjHiHWn+jiYbESAFIJNPh2fjSDnOfB9qF6EYbJATnDnpc5LVxBHBYBc
+	 fTWK76Y2fwcBqeW3x2jqj5SWG9pPpeALNbcwFSPxo7X+iBl//KGzWwUlebcBf9XAIzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="N/mTXzuN";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="N/mTXzuN";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QLdqNSYg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DS8iGRKi;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FC3606A31A;
-	Fri, 11 Dec 2026 14:51:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A44606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:51:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A44606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=N/mTXzuN;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=N/mTXzuN;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iRcbjFp5
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 0A91621EDF;
-	Fri, 11 Dec 2026 14:51:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797000672; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
-	b=N/mTXzuNkJ0b0A/zWgpHx3ZJJISk9mtiYrmW+WtJR40VtpG/VpJJU9aheEhwe4FnAnh50Y
-	XiwmiQ/Eak52d91SdDeT+EwctnJgPoVdX67G3p6O2VL8KTgq03QgMyOUMsSqQPLdbSHauM
-	I1kuA5z8Lts859MU3c4mIg0cwUTYw9k=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797000672;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
-	b=iRcbjFp5WdlmgBeYQRipsD2e84poEi3X1l3BOrK6N/SQA5peTC3R8UALEbXPBcr2A1ENlY
-	s9Jih4sUGUf+XcAg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="N/mTXzuN";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=iRcbjFp5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797000672; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
-	b=N/mTXzuNkJ0b0A/zWgpHx3ZJJISk9mtiYrmW+WtJR40VtpG/VpJJU9aheEhwe4FnAnh50Y
-	XiwmiQ/Eak52d91SdDeT+EwctnJgPoVdX67G3p6O2VL8KTgq03QgMyOUMsSqQPLdbSHauM
-	I1kuA5z8Lts859MU3c4mIg0cwUTYw9k=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797000672;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xgBYfuqzHjABqqgERrdFmWaExt9tcqnjdIzYbabi4jY=;
-	b=iRcbjFp5WdlmgBeYQRipsD2e84poEi3X1l3BOrK6N/SQA5peTC3R8UALEbXPBcr2A1ENlY
-	s9Jih4sUGUf+XcAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A2027134B2;
-	Fri, 11 Dec 2026 14:51:11 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id byzSHd8NHGvoIAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 14:51:11 +0000
-Date: Fri, 11 Dec 2026 15:51:11 +0100
-Message-ID: <87mrqbyiow.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: =?KOI8-R?Q?=E1=CE=C4=D2=C5=CA_=E1=CC=C5=CB=D3=C1=CE=C4=D2=CF=D7?=
- <aladex@gmail.com>
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	dmitry.torokhov@gmail.com,
-	linux-input@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v2 0/2] ALSA: usb-audio: Make the EPOS GSX 1000 v2 volume ring work
-In-Reply-To: <CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
-References: <20261127-gsx1000-v2-0-0a0f20f1a2da@gmail.com>
-	<CAJBC9hjKuQOrjg_+n8wd4MS91pmTVM8Ng+LLu2gA0OKaF05wFA@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QLdqNSYg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DS8iGRKi
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pS282956572
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:51:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2fBxaovEi814/Ym/B5naYkuJmcGCc3cTNDHRoSQCmQI=; b=QLdqNSYgKCmZgsuh
+	3NsehKZ/STLTjdZvrcAsC5Sgq27/PHeSRM/PK8gAS5eVHLVsIcQ+jdw4PbS7QezQ
+	euEsW+IxNeIA+ZbTcMXd9u9KvMWFz5DOuz4exPV1+C9s+bYuerTgGGEsFQyg6ekc
+	dmzyY9hOzKwESOjYYuXIgm1q8vRSVubbr3PAGK/Cs0ZMGGb82c/bD+As6fk85vLQ
+	B4tdP/euJokEGJhoF3HqcjyrL792iKfu/mYZiFqsmHsAEt99lNqMCDJ6+iQIfVre
+	8sSSpi9FvH+X+awLKVd/LnwIVi0hjHr2wQDKoknd+p4Ul5e2ZmjmXWoXPz5Poc+s
+	BbhFjQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw3ddc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:51:35 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a82728c30so5808785a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:51:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797000695; x=1797605495; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2fBxaovEi814/Ym/B5naYkuJmcGCc3cTNDHRoSQCmQI=;
+        b=DS8iGRKiry2huWE5a4lKgj5PLiOez2KWQfJuf5odPgjh06uZp9eChZi9pgiEKzKPRV
+         00vqbf9h4lWB2iYzp0ZRDRZTSCRM4gfRFFu1BCPj6rltW8KX8ww0iw5gFi/cGHtKDZ6h
+         Ji23GlCmco0wnlWsYRE9YChAnS/0XO957UIYWLWNeWqQgZCcY7j0VfR9iCf+9jbalzAh
+         9xPQC2Yto+j24sG7roLySMTrNKz9EBjfYPtNDWWusMBbPdJyQf0n02bViYlqp0p0oi3L
+         VDCxE+sewTAg0j+c+vcgPfYoFJ6rJISEGsLiT8ATFBCIbnT92M7AvZCqgPqHX+7L7yx5
+         gDfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000695; x=1797605495;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2fBxaovEi814/Ym/B5naYkuJmcGCc3cTNDHRoSQCmQI=;
+        b=0MGdBQZfyxLhk6zDr+WO2n16ZMLuxq0Zxpbw/CTMcVoFBqY5pYjgbUEHDF1TQw6Mmk
+         FALmz49yp807HNoCFpojv8NQrewMds5x0SGueCmqi8oTUpZgOhG/d1kyEUXbY/eTs+6A
+         qFNn3vyZkWbjfFoYS9d8qiRbKIBaEANKtocq0XrfARGNJ0AP7es95xbq1DZ2OnlqGrSW
+         utW3grbxtrJX+W6TAE57J0imJYiZh3F2O7F5ZD6RTNoRF1O8eZDYFtsIZFn9mRgy4iIw
+         eJfjJAdeCHzz/lqSUxcXRUYqPbNTUW9oqbUonYX/6j0mF9e6iESEPwxuU54HXoY42b8G
+         tG7g==
+X-Forwarded-Encrypted: i=1; AL+hErEVmbc8FyDXvAwStMyL21gPrrMlg8VUSvxhtCtPAgK0Cp+xISigcx7aYZmMhGv0TExxCuf3qsrFubPsCkM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xO8BvQ5alF76+I6FXgo/iYImmh7/nmHjnUYUZpWFWOTzCvU/9
+	QwqmCKir6HJMeCRKEJDcQfmeYTAS8IbV+AwG6kBOMqQH0+TnBTu9EasPZw6jm7+p+yHUWBKHoOb
+	QKFTDcW8NcG0Byir8we0UN2Y+h5MwdaRcJSxZZ+UbZ1g+9SIeIYOzljeXMqX7lcRr+V0=
+X-Gm-Gg: AZFdTZf26y54KKUPUnFQF/UrZkaFR+LHXzqiNm/XebpGQIkMa8VI57JK0SoM0qMbJ9a
+	w+j9F4VacshiGF7jgaxmWbQKef1M+ADRjmiGAyYojxJLnLx9T+D/bT6lmU0ELYEf/hMVsG25xwj
+	/0iAxOTcVT9LmI/TPj4CgPUlq8ssTSA8Vy+TX9xzXvtJSbZhdftRf8W5yeqC2gUi1lJYVXI0JGa
+	4NYDAJT7L+cYvPb4Ul6s1dX+2aQLd9dXo/HvFPvG7SIHKBsWDZJ0IpBoC1+V8BbWuY8K0yyk8+i
+	ahcpp80FHGpHiPjfwJLlJJ+dTz8kzXLSlyb6bhREoM50Ic8+9wbseahurofgBLFnJyyNW/QuI3p
+	VhBHdc0CK9aRCU+9gEVSDyIbuO4Qcc5mm8u2yFM6XUvBaw4ko2JLl2usVPou3NTfyvDUxDNo=
+X-Received: by 2002:a05:620a:3f8e:b0:94a:b964:11c3 with SMTP id af79cd13be357-94ae6f2b719mr356617485a.6.1797000694470;
+        Fri, 11 Dec 2026 06:51:34 -0800 (PST)
+X-Received: by 2002:a05:620a:3f8e:b0:94a:b964:11c3 with SMTP id af79cd13be357-94ae6f2b719mr356611185a.6.1797000693823;
+        Fri, 11 Dec 2026 06:51:33 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15fda2fedsm840663a12.7.2026.12.11.06.51.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 06:51:33 -0800 (PST)
+Message-ID: <f2362350-cead-4289-9a6a-80a1392c5ada@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 15:51:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,146 +114,120 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=KOI8-R
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_CC(0.00)[suse.com,perex.cz,gmail.com,vger.kernel.org];
-	DKIM_TRACE(0.00)[suse.de:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[launchpad.net:url,msgid.link:url,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,gitlab.freedesktop.org:url]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -11.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 0A91621EDF
-X-Spam-Flag: NO
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 01/12] regulator: dt-bindings: qcom,usb-vbus-regulator:
+ Add pmi8998 and pm660
+To: david@ixit.cz, Abel Vesa <abelvesa@kernel.org>,
+        Alexey Minnekhanov <alexeymin@minlexx.ru>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Casey Connolly <casey.connolly@linaro.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Markus Rathgeb <maggu2810@mailbox.org>, Rob Herring <robh@kernel.org>,
+        Robin Snyders <robin@snyders.xyz>, Sebastian Reichel <sre@kernel.org>,
+        Wesley Cheng <quic_wcheng@quicinc.com>
+Cc: Richard Acayan <mailingradian@gmail.com>,
+        Sebastian Reichel <sebastian.reichel@collabora.com>,
+        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+        phone-devel@vger.kernel.org
+References: <20261121-pmi8998-vbus-v3-0-91ba2e61a877@ixit.cz>
+ <20261121-pmi8998-vbus-v3-1-91ba2e61a877@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261121-pmi8998-vbus-v3-1-91ba2e61a877@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1OSBTYWx0ZWRfX7TQFesZIYDsy
+ ZcxrcxKRuwVBtqET6fg7+iElDhv0a9LVkY1q789ADRxscWpwdj6d1nuTSFSUBANZgAdvlv5JXkY
+ QUqdZyOiP6qAnrETJIo3w2E5v1je6ndK4ytqUrYW31DIkUgJRH8uyy65I9UJ7SLBKc35mrFwk3o
+ +VEioH9/tXQijVHEZEwhgBWVSts3/iV5FiMyGtPz41Zy1iVggZ1Iu4hEKQqQCDzsLrR248RrkSx
+ WsvI8nEfjiDv79fg0IrNUCS48wVEhhk+LGqQR5L79jcBqOUunEpzuu2WqcyDHVBiczQfHPnU+Ki
+ kZy9jDR5luKEJxdE9c7hvtn9FeWrIAjrX0f2y3tkW/FEhi78qR5sN0x4w4KjXXMSm2w6r3BcycI
+ b2ewA0f/Y1H53GbP7e/7sSWlvaFpvFMEG1Q6/7bGmBH6ehJngDwvBAOohMOkm4OAZVkNLbj1abz
+ MTzKd1eM8OQxEnqr5QQ==
+X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1c0df7 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=COk6AnOGAAAA:8 a=gOHhlT8vcA56tdrtdkkA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-ORIG-GUID: Be3039b2cq-s1VDJ6ftG5KMrSa9rImsA
+X-Proofpoint-GUID: Be3039b2cq-s1VDJ6ftG5KMrSa9rImsA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1OSBTYWx0ZWRfXydz7UuqgPpaf
+ V53l40ldLAzI3fZT+ZIpfcWvHq9UxI3Po2JMFsv+u7RNAhC8SIGqb4RW57mRmgdokd/QH7U1FjN
+ O7UuEHojruDzHMKVMFqHgZkYWJJMecU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015 spamscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110059
 
-On Fri, 11 Dec 2026 10:43:45 +0100,
-áÎÄÒÅÊ áÌÅËÓÁÎÄÒÏ× wrote:
+On 11/21/26 11:37 PM, David Heidelberg via B4 Relay wrote:
+> From: David Heidelberg <david@ixit.cz>
 > 
+> The VBUS register block on the PMI8998 and PM660 PMIC shares the design.
+> Define corresponding compatible string, having the
+> qcom,pmi8998-vbus-reg as a fallback.
 > 
-> Hi Takashi, Jaroslav,
+> As a part of the definition properly define existing chips using
+> min/max/multipleOf properties.
 > 
-> Gentle ping on this series. I would mostly like to know whether the
-> overall approach is acceptable: a 0..100 control without TLV, and
-> handling the ring in the driver through an input filter. If it is,
-> I'll send a non-RFC version.
+> Signed-off-by: David Heidelberg <david@ixit.cz>
+> ---
+>  .../regulator/qcom,usb-vbus-regulator.yaml         | 56 ++++++++++++++++++++--
+>  1 file changed, 52 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/regulator/qcom,usb-vbus-regulator.yaml b/Documentation/devicetree/bindings/regulator/qcom,usb-vbus-regulator.yaml
+> index 024b34d0eb1a6..7e984ab9a1474 100644
+> --- a/Documentation/devicetree/bindings/regulator/qcom,usb-vbus-regulator.yaml
+> +++ b/Documentation/devicetree/bindings/regulator/qcom,usb-vbus-regulator.yaml
+> @@ -9,35 +9,38 @@ title: The Qualcomm PMIC VBUS output regulator driver
+>  maintainers:
+>    - Wesley Cheng <quic_wcheng@quicinc.com>
+>  
+>  description: |
+>    This regulator driver controls the VBUS output by the Qualcomm PMIC.  This
+>    regulator will be enabled in situations where the device is required to
+>    provide power to the connected peripheral.
+>  
+> -  The pm8150b variant uses an OTG current-limit selector, supporting limits
+> -  of 500 mA, 1000 mA, 1500 mA, 2000 mA, 2500 mA and 3000 mA.
+> +  The pm8150b and pmi8998 variant uses an OTG current-limit selector.
+>  
+>    The pm4125 variant uses a different register layout with a 2-bit VBOOST
+> -  voltage selector supporting output voltages of 4.25 V, 4.5 V, 4.75 V
+> -  and 5.0 V.
+> +  voltage selector.
+>  
+>  properties:
+>    compatible:
+>      oneOf:
+>        - enum:
+>            - qcom,pm8150b-vbus-reg
+>            - qcom,pm4125-vbus-reg
+> +          - qcom,pmi8998-vbus-reg
+>        - items:
+>            - enum:
+>                - qcom,pm6150-vbus-reg
+>                - qcom,pm7250b-vbus-reg
+>                - qcom,pmi632-vbus-reg
+>            - const: qcom,pm8150b-vbus-reg
+> +      - items:
+> +          - enum:
+> +              - qcom,pm660-vbus-reg
+> +          - const: qcom,pmi8998-vbus-reg
 
-If that improves the usability, it's acceptable.
-But, the lack of dB info without TLV is awful for user-space, no?  How
-can user-space adjust the volume properly for a certain level?
+PM660 has some more features and lacks the FLASH_MITIGATION register
+that is found on pmi8998. But I guess it's merged now and the removal
+is not that big of a deal since we'll probably lean on some phandle
+reference to the flash-led controller to use it
 
-
-thanks,
-
-Takashi
-
-> 
-> Thanks,
-> Andrei
-> 
-> On Fri, Nov 27, 2026 08:38 AM, Andrei Aleksandrov via B4 Relay <
-> devnull+aladex.gmail.com@kernel.org> wrote:
-> 
->     The volume ring of the EPOS / Sennheiser GSX 1000 v2 has never worked on
->     Linux: turning it makes the volume oscillate or run down, and the usual
->     workaround is to disable it with a hwdb rule [1][2][3]. This series makes
->     it behave as on Windows, based on USB captures of the Windows inbox
->     driver (usbaudio.sys + HID, there is no vendor driver):
->    
->     - the ring sends HID Vol+/Vol- until the volume the host writes to FU 12
->     š matches the ring position, and compares it with 1/256 dB precision;
->     - Windows writes fractional dB values from its 0..100 % scale to
->     š channels 1 and 2 of FU 12, in 2 % steps per ring detent.
->    
->     Patch 1 replaces the 1 dB FU 12 volume with a 0..100 control that writes
->     the exact values measured from Windows. Patch 2 answers the ring's
->     Vol+/Vol- in the driver with the Windows step.
->    
->     This is an RFC because of two design choices I would like your opinion
->     on:
->    
->     1. The new control has no dB TLV, on purpose: with a TLV, PipeWire and
->     š šPulseAudio map their volume through the dB curve, and the number on
->     š šthe device display no longer matches the desktop percent. Without it
->     š šthey map linearly onto the 101 steps and the display matches, as on
->     š šWindows. Would you prefer a TLV (e.g. a DB_RANGE over the table)
->     š šinstead, accepting the display mismatch?
->    
->     2. Patch 2 registers an input handler with a .filter callback that
->     š šswallows KEY_VOLUMEUP/KEY_VOLUMEDOWN from this card's own HID
->     š šinterface. Subscribing to HID input from mixer_quirks.c has a
->     š šprecedent (the DualSense jack detection), filtering does not. Is this
->     š šacceptable in snd-usb-audio, should it be optional (a module
->     š šparameter), or would you rather see it done elsewhere?
->    
->     Only 1395:00b1 is enabled. The GSX 1000 v1 (005e, 00a0) and GSX 1200
->     (005f, 00a1) are likely similar, but I have no captures of them.
->    
->     The captures, their decoding and a DKMS package of the same code (in
->     use on 7.3) are at https://github.com/Aladex/epos-gsx.
->    
->     Disclosure: the reverse engineering and these patches were prepared with
->     the help of an AI coding assistant. I reviewed the code, and I tested it
->     on my own device; the captures are from my hardware.
->    
->     [1] https://bugs.launchpad.net/bugs/1821496
->     [2] https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3714
->     [3] https://github.com/evilphish/sennheiser-gsx-1000
->    
->     Signed-off-by: Andrei Aleksandrov <aladex@gmail.com>
->     ---
->     Changes in v2:
->     - Take the snd_usb_lock reference before vol->lock everywhere: taking it
->     š under vol->lock could autoresume the device, and the resume callback
->     š takes vol->lock (self-deadlock). Reported by the Sashiko AI review.
->     š Tested by forcing the device into runtime suspend and setting the
->     š volume from it.
->     - Link to v1: https://patch.msgid.link/20261127-gsx1000-v1-0-833554c37b82@
->     gmail.com
->    
->     ---
->     Andrei Aleksandrov (2):
->     š š š ALSA: usb-audio: Add Windows volume scale quirk for EPOS GSX 1000 v2
->     š š š ALSA: usb-audio: Handle the EPOS GSX 1000 v2 volume ring in the
->     driver
->    
->     šsound/usb/mixer_maps.cš š|š 11 ++
->     šsound/usb/mixer_quirks.c | 355 ++++++++++++++++++++++++++++++
->     +++++++++++++++++
->     š2 files changed, 366 insertions(+)
->     ---
->     base-commit: 486060b97284c95384744f030706f89e1980a46e
->     change-id: 20261127-gsx1000-950f29774080
->    
->     Best regards,
->     --š
->     Andrei Aleksandrov <aladex@gmail.com>
-> 
+Konrad
