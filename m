@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796978313;
-	b=nlCzrAv+7QqcIPtu3uFo0pR/EsjaENoeu9TGpYdIBgNfvlRN9lpMJp7i6nMkvx7EssUs
-	 KpfiL8LmKtRZh9BQVH3k5gYGE2FhI4MGp8LBEn3JNmn3c+dhzBBcvMKkylq5LuEsOr6rc
-	 12oAcrEf2wRqfbGyb6pVYUL7Z/nzJAsvBkFr5mXmNdvoYHxnCB7ryOfSZgcHeTs6p3bMu
-	 M8b9rott8wvaHeYiz0iqo3SyxbROj/1QXuzjd8vw7ppwf417/pDZoYz7vwOiYe89oGNft
-	 eltChqO/Kjz2DZ0giGp4Rb9AKKSQFgUyZtZymM4CyYChycguU6DcsDUw22AH3YLcXeA==
+	t=1796978407;
+	b=PgGWvphPeEQayQ2Ik+STJR/GXUOBigd2WWzyxvFE23RagTcwkhZFjRPoVfSlglAaVWVC
+	 8mw988VA4tC//SmRmNdkAUKv+DAnU/h9e0sbkLFXN7q3I7fDgHM7yTZIxvhI2ZkEixap/
+	 dfJsM8PMzsTwh1U4cUiI8GfgR+t8dRLW8zL0GFRhjZSofo+nJHZQFIlAiYgsreJCppwih
+	 +qTOQgM9mlaUsTBxpp/Z94SVH2IDPLWk0LBy8x55CB9DmMd21F/wP0Z0dN13ajo7b2x7B
+	 /mbsle4u80Fml0dQpKFrISHQSjZS6p+M8M/znexQ4vvHLzW6yM5+kqdeoEX+3RRk/Xg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oGCKa4nc/oWMI++CNOeyWsc4lckkAl3uKQ4M96dQYdk=;
-	b=cdy/9UAj9U54KLF8SM6sS4nTrYvEmpTPoJTAKFRdh99yw1YEVdjedqVZFSsmMGiVrOdn
-	 qYFVuzLV2B15hWLQ8HjdBYQBqapvSGMTEXjzjOwM44IkPsivbq5wajrbMPQWEtZmS6sw3
-	 ciqxxG8TciAmP8DeVBXYG6wv/nSdwvjyYFlg8QN8O4qo8nBZbPkD9Awv2RPQRTqQFLjVN
-	 RJb8oyNBoEDrW51B64Qn1Fa6CZQlMJkwtOUWb3pAM5OTS1B9lqBjxO8KKXfJS8hyT03EB
-	 reeVMZjXaRh5bc06EjDRmiIPjBEw8/UD9WYKGBTyaEMBUSmNFoZYogkj4GeSgg1sqPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978407;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9ZdvECBYDvvxRI2mfDCQS+qgTNHVeeRzgSVv491lp5Q=;
+	b=j0foAs1jt0CSV5jEnYEF4EAdBbhYiLAH3jR6TDxvDQUC0gMgBS6R1kynr/4VUMuBRb53
+	 M8T8qZrgSU3MbVdaVKbMcxVHQt023q8LBufrs4INqHKH8xIW3eaqr97W/AaN+IgWNh92p
+	 iCX9oUDWHidv4aX1MXkQjkJS9aSCSS7/Aq9rbF+RZB8tocxmKfiM4EeBWc+zxx6P49qIU
+	 oyav/u6/HuF6mXRfSJIGyU+KlyQsXAA3Fy5738zruMcwzT5nF40YGiBj9SH8unnMgak0A
+	 m5fefNRI5HSvWSq1A/YPwsu4TpabRL2eRqPlrgtvS1gSenO+5CJjHc//XTXQmRdEk2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3z4HZ1k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HKhx6b/I";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9634960A2606;
+	Fri, 11 Dec 2026 08:40:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKhx6b/I
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796978407;
+	b=aNjxJiKn/P8ShF4RrKeK9nuAsaqJIRfcNhUZqPYd3HYtoh2LijTO/U2ds+eU7ytj7yNy
+	 68kN0EHKP98aoJpzbPL+pCnVg/mY25vaBMvpL3Pc8a/3yNww8wgjR2eNs9rauCZQd08k3
+	 ndLrhqjDef3vy0BV+iFiUQn5+T41QAOkomL9qPyPfgleb2LywbtafazsrCCXBiMBahkNF
+	 sbGugss+FyHeJVwPlzWx9L1cS8k7BoA3fa5i1oFWiIOX88O0fG3djRwN7OqMvOd6n05p9
+	 FrlOz9kaO3LsKPvrpqP6EGpG6piA4i/eHRccRuro+JepgE/8xBTj3NcKsbr+bF9Irbg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796978407;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9ZdvECBYDvvxRI2mfDCQS+qgTNHVeeRzgSVv491lp5Q=;
+	b=JP4w5xXWztuhh5ViS8zDvM59V8kXpYUid57l6dPcfZSdszifZbHyf8hNyEl5/+9jSXJr
+	 7gY9o1720r2pbiQ+2U50CM+kCOS3hu8+HaD+f9pSletbcO8QVZHU5El1xv3eYH0f4glnD
+	 X0lSg32zMPpoXdbYDlCezvNrh9rsfL946YROW+IEQt0OYfnvY6j6lm9R/+/H1i50hV6CK
+	 gTOnD5oMQStN/B+bfqLUagNr29+Jmv+2PqLjtmcVZ4n2oaUhyqK98iMbTgquEEumuvxQp
+	 MEyyXptKjP5ZqhQJuM7zW1nYioO4Qy7IA0+HtY8oXEyQKCzGsk0FCMPcbb68SKnK0jQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEC5606A6A9
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FEC5606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3z4HZ1k
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57f0b8669c7so279684b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:38:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796978311; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GJE6Egzry89UYoXiMFPPEAaSdy09KEw5XU70xiGEtapsdmkro8lOP9+04Ah24rX/rf
-         CO9va3pWm1bmCFff7NhAXvW2fO3R7wEXa5h264f1KC0zDDWvhNE2GnO1LyLn9ZhMU3XO
-         ubFcbhQMtX2gfXt4ZzQ8G03L/mQzAoix51ZH7UYOcGiODaV6W15fHQW4pJ1/I5Rr4Pom
-         yvwz0+WnuALs2JoMq1gmvHDvV8Ox35d+W/uMb2KNQMbYKVbtAj75qSC/GBwivkFzoPfm
-         1TTXwTlA5Ib7Yuo0W0dYtdZZZiH/ZnZqlt//S9fDhCxdkNb2Vx+h8A+QeNaUXrBfHJyP
-         WnjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oGCKa4nc/oWMI++CNOeyWsc4lckkAl3uKQ4M96dQYdk=;
-        fh=vyRCV3Ga75fbn+4D8iIPG9EW4ei64RtUb7ZoPpK8/CI=;
-        b=P25mlMIHVfH5n/dJM0qA0fzzbJ+8UwQQchR6Hmvm45Esh/349DY0ZAOwpK1H/UlSn3
-         NzO7DivTuvYveWatNQj7h/k7YRGq16bE7fp7lT5h1Ycx+mkFiegF7ChsxxNTp0rTiXIa
-         6U42pZmXLqj+xL4mQoLbMum4HzQCDLX3vTOMB3nievNHY6v6OhFGXiJHsxo5hoOb2Hha
-         sX+gLZSjRbSml7Hh1Y92cmFZppjZjMeEJc0Epns4sZ7vjVMoxK5w9sjykg8Wv63Mvk2u
-         5ZkuC2hEO/1Bjc40KsHPi2xjTY1UL0/heAEfRgIu7yIw7egXfe5izXcsux6KvrWbWay8
-         bdkA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796978311; x=1797583111; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oGCKa4nc/oWMI++CNOeyWsc4lckkAl3uKQ4M96dQYdk=;
-        b=k3z4HZ1kQqRnnRY9ttWpuHnNcG7nAnXSioSon637bzib/3j9S4UgP7hUMMwgrpmJ27
-         MCJEiB93KGzEPhYhuXs/l59rMUBZvYGzPKSHVt/lLl2RbJh8U3SdklKexegBg8aa8STm
-         EqBwbYhe9m/M69eXTIYwxRB4dOkx8A1yg6V3Ciy5WfEWp4SKDSe2r2raXEItUNVS5GEV
-         L8FoEh25bgmfFLzkeUVSh1r14P+F69QlAFP6qH5gujwFmngN7wvhRJ+wmoqBFgvzmfjq
-         HuYgZXYi7zl+Z5TahEynLJxtXi+q1TWE6O/YRAmrGT/UVC5bcW9eyKfFHjLfJhAQm1Af
-         KY0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796978311; x=1797583111;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oGCKa4nc/oWMI++CNOeyWsc4lckkAl3uKQ4M96dQYdk=;
-        b=uGvGQO47/re49v52NqKKV2e1Ixc4tqmPwxpRRlhPpdpM5ZRpEaTqg3qjCWoO3uNMqZ
-         quy/jot6yYpEGpS3Ujsb0iOeJ84PNUvsKtuzKWy3zjx0hLczQnEgCzoDcHqKX0Eox4XU
-         Dz2dARnmi1EktRMQ9MasVabRgi6pg1o0Z61z/s880z3KY0G+e98ZR5w4yQM2ZnWqES/l
-         mQsp/+P9oKm1UHs2cVlztBCIXNXjBHut+JCzPOZZVsWrG6nLOMLQN8hkfxPUMWVFSTvf
-         NGR/Z+dvKAZ4mi22FK2Ml07aGLQXg5h0t65rPCpUjNrOGYiQa89CAP6r+hVk+I+E15F/
-         Wfnw==
-X-Forwarded-Encrypted: i=1; AL+hErFdbbfleov+6miEL94v17+hsLMfYZfW1jXtbW+CK36GQV8I0AoXg9Cqj0gcEZnNcXFLBC+aasyWXD/JoJs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QsitMLOOiLtHXYrGd33GCSZs4BZYIKYgvOaF2f25te+bGV1zU
-	xdtNA191hODinOdiIFmijVkjBlbhsXfeboqspmg68DRN18nrxkIHhnS2l3+blQ2dt4ik/yfv6c3
-	gqTI+2Tz9Pb8KDtHbgBhPLck0VxsJotg=
-X-Gm-Gg: AZFdTZfEjQIm17pv9QUDnLBySc0YMRENRuFEQDaDxRyqLQJuAGomwPDBt0ODC3qB32p
-	wIfkx/TCDH0KksfWCAFuKWzpLbWzqSn10oN0dCXvxkljAPaIIJ6+RM7hvqFDbxcn0crmdJNYdYD
-	BWG1Z/x4YjsIRQX7Hy9hTBY3WRQ7yzTQGbWKZk5FRaQFIn8HkjYqpRKxlxJLGuvGEQ5Xn48Ftc6
-	pSVOp7gM6m+XZ2gDh3YqKA4gXfQ0vhfxYj8zoCMb+zfa0/sbxFlDWXcMG60HQHTIxbGyIfjC+iV
-	PY2NHxrvxZ2Iq6GtFQCFD0o6xCLPmqOAtSW2BDf+QUPb7JVgC4rfljN0QBa3b24/ZZZr8/v2w30
-	/IpfGRuOv47m72iEl+9yOGMKzV9SYvkE2Ucw/VN859AxlfMK46q0ys06IaT0rj/v6JuMSOnmX+W
-	W/hoFF14DVEd/juh49WfRwFNtlAPyY
-X-Received: by 2002:a05:6808:244e:b0:574:93c0:5ae7 with SMTP id
- 5614622812f47-57fc6294617mr2267611b6e.12.1796978311450; Fri, 11 Dec 2026
- 00:38:31 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5DC8D1F0092B;
+	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796978407;
+	bh=9ZdvECBYDvvxRI2mfDCQS+qgTNHVeeRzgSVv491lp5Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HKhx6b/InGYmiS7nSFFvIJYc3mCkulShaA6FUgOwD7p/jcZP5TmFGNOSajvtM6eIj
+	 O9qEr06c1Vrm8fiqh8gznOQ0YAplAh5kr9l9pfk9I5dpoaKaBCz9CoroiAd2/mml0w
+	 GPVRn9yBk8yxLJ5+bF1sC5plNnfeWsHxbzeocC3fp2WJEiGlvjcc7gySWlw3lhSZGS
+	 O7v9cjEaqQshWDQfxAYz/6KxI24SHezf/G4f5UAil99h/QzyYyGfe4emA4ANq+bNEY
+	 x/vS1LLssjbWzKdOy56jef9eItraGlFrxGSY96kGN1DI5oXbKDfKFzO6DWku/zTiqS
+	 14Ge3mGDo/eaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D575552718;
+	Fri, 11 Dec 2026 08:40:05 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Fri, 11 Dec 2026 09:39:54 +0100
+Subject: [PATCH 2/4] ceph: send a resent request as a retry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,39 +82,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
- <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org> <179687823067.2.17019287329055344427.b4-reply@b4>
- <axuSC88jPO60EwR1@os-N5J97HY9XQ.tail2dda0.ts.net>
-In-Reply-To: <axuSC88jPO60EwR1@os-N5J97HY9XQ.tail2dda0.ts.net>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 11 Dec 2026 19:38:20 +1100
-X-Gm-Features: Aa3M54qRAwFXuwGwxyWlT_4tRyPzEJZ8DUqpeMJkRSvbA2223P_4kIaCEVUleGM
-Message-ID: <CANOyQmEkp4eHFVmx_d_ErSWfsET-rQhjEkE+cjxpai9hwW3PrQ@mail.gmail.com>
-Subject: Re: [PATCH v3] tools/mm: add a drgn script to show HugeTLB reservations
-To: Omar Sandoval <osandov@osandov.com>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Ackerley Tng <ackerleytng@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Zhao Li <enderaoelyther@gmail.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Karl Mehltretter <kmehltretter@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	linux-debuggers@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Mike Rapoport <rppt@kernel.org>, sashiko-bot@kernel.org, 
-	sashiko-reviews@lists.linux.dev, Usama Arif <usama.arif@linux.dev>, ye.liu@linux.dev, 
-	Jinmeng Zhou <zhoujinmeng@bytedance.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-ceph-session-reset-fixes-v1-2-63caba1e7917@clyso.com>
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+In-Reply-To: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796978402; l=4762;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=lVqyrVwodKADFDG7BxJP5Rkj/PrIBlMiJfQmIh4qtwQ=;
+ b=B7JOIywZNBHqn8/7p59VjYmX9hQnt2tz8qd1s3Le7KTjeGzMRT8ioPHjNi6c9AsZ4e5CXNSjo
+ CdWEYtXK6SyBmrqtOloZMUBx6jiz4jTyo/JZX/cQFI9rgZ4cbjXbFvR
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Hi Omar,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-On Fri, Dec 11, 2026 at 5:02=E2=80=AFPM Omar Sandoval <osandov@osandov.com>=
- wrote:
+__prepare_send_request() encodes num_retry from r_attempts.  But
+r_attempts is reset to 0 when a request is forwarded, and by
+cleanup_session_requests() when its session is closed or reset, so
+that kick_requests() picks the request up.  The next attempt then
+goes out with num_retry 0, although an earlier attempt may have
+reached the MDS and been done there.
 
-> The bar for drgn's contrib directory is "it is relevant to drgn" and "it
-> has a short comment describing what it is, plus the mandatory
-> copyright/license stuff". So the considerations about how widely
-> applicable a script is aren't necessary there.
+The MDS only looks a request up in the session's completed requests
+when it is a replay or num_retry is non-zero (Server.cc,
+handle_client_request()).  When the MDS has kept the client's
+session, e.g. it denied a reconnect, or the client reset the session
+on its own, or a reply only came after the request was kicked, the
+resend is run a second time: mkdir or link returns -EEXIST, unlink or
+rename -ENOENT, a rename or a truncation is done twice.
 
-Thanks. Then maybe later I will send it to the drgn's contrib.
+Count the attempts sent in r_num_sent, which is never reset, and
+encode num_retry from it.  An attempt that was never sent before
+still has num_retry 0; for an MDS that has not done the request,
+num_retry only adds the completed-requests lookup.  The overflow check
+for old MDSs, whose num_retry is 8 bits, moves to the same counter.
 
-Thanks,
-Aveline
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/mds_client.c | 30 +++++++++++++++++++-----------
+ fs/ceph/mds_client.h |  1 +
+ 2 files changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 27c08a9661b5..99f1ba799768 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -3582,20 +3582,28 @@ static int __prepare_send_request(struct ceph_mds_session *session,
+ 	 * Avoid infinite retrying after overflow. The client will
+ 	 * increase the retry count and if the MDS is old version,
+ 	 * so we limit to retry at most 256 times.
++	 *
++	 * r_attempts is reset when the request is kicked to another
++	 * session or forwarded, but an attempt sent before may have been
++	 * done by the MDS: num_retry must then be non-zero, or the MDS
++	 * does not look the request up in its completed requests and runs
++	 * it again.  So count num_retry from r_num_sent, which is never
++	 * reset.
+ 	 */
+-	if (req->r_attempts) {
+-	       old_max_retry = sizeof_field(struct ceph_mds_request_head,
+-					    num_retry);
+-	       old_max_retry = 1 << (old_max_retry * BITS_PER_BYTE);
+-	       if ((old_version && req->r_attempts >= old_max_retry) ||
+-		   ((uint32_t)req->r_attempts >= U32_MAX)) {
++	if (req->r_num_sent) {
++		old_max_retry = sizeof_field(struct ceph_mds_request_head,
++					     num_retry);
++		old_max_retry = 1 << (old_max_retry * BITS_PER_BYTE);
++		if ((old_version && req->r_num_sent >= old_max_retry) ||
++		    req->r_num_sent >= U32_MAX) {
+ 			pr_warn_ratelimited_client(cl, "request tid %llu seq overflow\n",
+ 						   req->r_tid);
+ 			return -EMULTIHOP;
+-	       }
++		}
+ 	}
+ 
+ 	req->r_attempts++;
++	req->r_num_sent++;
+ 	if (req->r_inode) {
+ 		struct ceph_cap *cap =
+ 			ceph_get_cap_for_mds(ceph_inode(req->r_inode), mds);
+@@ -3628,10 +3636,10 @@ static int __prepare_send_request(struct ceph_mds_session *session,
+ 		if (req->r_target_inode)
+ 			lhead->ino = cpu_to_le64(ceph_ino(req->r_target_inode));
+ 
+-		lhead->num_retry = req->r_attempts - 1;
++		lhead->num_retry = req->r_num_sent - 1;
+ 		if (!old_version) {
+ 			nhead = (struct ceph_mds_request_head*)msg->front.iov_base;
+-			nhead->ext_num_retry = cpu_to_le32(req->r_attempts - 1);
++			nhead->ext_num_retry = cpu_to_le32(req->r_num_sent - 1);
+ 		}
+ 
+ 		/* remove cap/dentry releases from message */
+@@ -3667,11 +3675,11 @@ static int __prepare_send_request(struct ceph_mds_session *session,
+ 		flags |= CEPH_MDS_FLAG_WANT_DENTRY;
+ 	lhead->flags = cpu_to_le32(flags);
+ 	lhead->num_fwd = req->r_num_fwd;
+-	lhead->num_retry = req->r_attempts - 1;
++	lhead->num_retry = req->r_num_sent - 1;
+ 	if (!old_version) {
+ 		nhead = (struct ceph_mds_request_head*)msg->front.iov_base;
+ 		nhead->ext_num_fwd = cpu_to_le32(req->r_num_fwd);
+-		nhead->ext_num_retry = cpu_to_le32(req->r_attempts - 1);
++		nhead->ext_num_retry = cpu_to_le32(req->r_num_sent - 1);
+ 	}
+ 
+ 	doutc(cl, " r_parent = %p\n", req->r_parent);
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index ff9ba09f3b59..cea88abd7517 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -420,6 +420,7 @@ struct ceph_mds_request {
+ 	struct ceph_mds_session *r_session;
+ 
+ 	int               r_attempts;   /* resend attempts */
++	u32               r_num_sent;   /* attempts sent, never reset */
+ 	int               r_num_fwd;    /* number of forward attempts */
+ 	int               r_resend_mds; /* mds to resend to next, if any*/
+ 	u32               r_sent_on_mseq; /* cap mseq request was sent at*/
+
+-- 
+2.53.0
+
+
