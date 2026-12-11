@@ -1,102 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796993919;
-	b=12WmVf/5AbbSM6eqJJjnAlVjGska6FIz69vc6PAgaBT9dT8AmlJ3TihWKp16B0SlZusV
-	 rkMosnwaGGcTYn3aTpIGihRK2HYJLgX0ZRbYrYPQ3KUTSYLEH/h0DAD6NzuY5ln8b7HDV
-	 ASEsAQIKhtliJ8PgJQm2Qz+VALVIHFmR1TCTXF42BCXS/mWOZRFQ9OW2VnVkUVZokdbpt
-	 PB/LKkXKd7Yn8ORV6jxSvXZUuDdABuwmDTjMj/vRWttnm9gqPEpsuXFLnWUWXsJqL6yTC
-	 s8cXb+zzVf20C+CALhj3dp2h26d8kEKrhhnv0DeE9ZCq/XYybtzLJsrHaxMjps1GlIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993919;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5NE9GdLRhRfhkmpMP7RCBsgI7V0Bv4DBWK11qUnshdg=;
-	b=mUmcFX45Uq5LD3IdhuZX+Zi583LcIDSq3L8iUnfg/+bAE0QnYVp6ILfg86wxgB2s5uaZ
-	 Hh6C/k7lL9PCPqJHgw9FIfEqQEpoPtko8zQXeblJ/QsCaGjC0naOD7R981FdQIButBHXN
-	 01i9APzKU7h4rcHvycu+1KNJFwDB+y/CVrknnk/1f2bYhGLVxjlb++13x164BNx50pCnp
-	 vLJ3enr6Y9NTSqgns/9f/gvTVm10klVf0dLIeGyQdE020vjlQp6fKE25QPSuIXRGCCwMv
-	 wFf9jELNVckhOnurycKTVEjgIEXv3AA1A9Z9WS/MV8N3wjtjnicrm5LYGKTvUfKYgLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNou0plG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796993956;
+	b=yS6s/2ffT9qsQSCcoIZvUvgnBD4oTegCtiICNFhmtFuJeEse8WzStwAC7je0W6F3tod7
+	 kbdR9HnoJIw80zkhbFeb4zpDnOexEwClLn98RJUujGRuNgpmyjUE+Snb7VKI/VUO8QAzn
+	 u/awaLbRkEo810T53xPJ27bUoWKrNwVYnBB8JNwKIsAPrVYmsBsa+sF99b+JVF2XEwvDc
+	 95Q6f3G5tUvvAy+nDU5ZnYuLykcaZSRRM1zancgmWTaMw8FwjvxAbMf3Ys+j9Vx4OtvbF
+	 aKHupm/xv9MfoS9QUYxQ+MIoyt+WklbtWkfmFNnGF10wpXBdB1g5HJd0iErvxjZa99g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993956;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1rwsU8u15BeyZTj/9SrLhhRakx+gTRr0s675tcMH6UY=;
+	b=FAYSMsbQ1dWy67rg2SsQTYvmrBjZIHFBSBIA3CpUwy7rpvUY2dlhPegos3ScjWkP1ihy
+	 fz4CJeLj6scGR4dqBqy1ygV2YKrFT4j/4dWjnhKzSxO/b2x2A1avzKDV5hXGuC2Bp/c3o
+	 CUOBIKU4Eu2q3j37mtxV8LLSu7g6zjeyj+lL3ExpwG8auO93PGslRk1SoIw1zlUNi3whS
+	 6rzDm+xXWbvrAdEyzX91DGqxcl7PqxQD7F2V8z6b/D3nN+rRF1mTiAjMRzWns86VXibdD
+	 aHazCQ5z8Zy7GrnCg9wC2SLw4ftDB4Ycx/n16Eb7ahhJrkJLvOgP/jjL49zV3U9OMrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="A3Ie/wxF";
+	arc=none smtp.remote-ip=95.215.58.217
+Received: from mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785BE606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:58:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 785BE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A32C606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A32C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wNou0plG
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3ab888421so86584e87.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:58:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796993917; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZkpoxK3etD00fCY7loL/CrIrU+Z5xy42DcXQ5XR/iCEkQCfMy30ghYX7YGWIoKYUvw
-         4cAlzpj0v/2ksBL/WiN9ktTwwoZlQuwdr8yHMXCQV6xc97t0ycbn1WCx6W0SvsMUj0nI
-         ODH72w9bB0Udk//LOmuJJoSM5ojOfCMIcjyl850WBEeQJl63qRvmZRSgW1ThAVAOEpPw
-         lI8xTD+OdPvDjNIDSe3G6Ed3/zwv5jWK0+MoRqBKnkXo9IOApOYimqrCM3+KGuTUO/sn
-         U1KyunoSkH3MnN3yHp3RrFtFWkfwocApCyoFCuICUu/AVGr0YGTZ/gIXlSI2aANIPpwB
-         GE3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5NE9GdLRhRfhkmpMP7RCBsgI7V0Bv4DBWK11qUnshdg=;
-        fh=PuJbbkG5kdXXpCi2PVU7hjB0uScA/jjR1IskUsQ1r28=;
-        b=Q1U2lReUyMU23tIVKFcyUcUQ6HvSbTJHOw44DcjZob8MrfdWAhlltbhtAfItYXrj7t
-         ftPY/ZVp60aq1Do3If4ETWMs+9JzsVOH401VYfhJmT1fm15tsERkL8r40XTc5M5ZdO62
-         9cOV+QJrCYaebwgnPsckqADr+K2oTeRiiLgEN6sxfxoFzuBciXrKTAc7ffh0jgy5JfKA
-         uvLNzvsnFPZGDSyAGMJbhO8vIzxnYBwYwBgGYmLtTBRqmuQ1wDS1U6gLXoF/FFgj1apV
-         h7qrgWe6gJSw9BcPQKOQCeSXDBGDlwEU/jjuujenUqmI/p78UoeINV1HgTTs5kzAXedL
-         dKtA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993917; x=1797598717; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5NE9GdLRhRfhkmpMP7RCBsgI7V0Bv4DBWK11qUnshdg=;
-        b=wNou0plG0Qagxa2CytRFN4otgOjEXP59hnNFxnxv1EA+0s1Vy0hfaD0YxR64lLRfad
-         fcJ8c2H9JRBPqn4Z9n7Ln6qpo4WBsEM6PXBwTLCkNCHocjvw8aZAKVP7IoELXMaWdog/
-         uhkFjzXgdVhSs5HjpGMxhbohklkjP/g9HNhf+f6PAz9iDAoGUeHKKKAVh+00VmNRhXCK
-         7yIbjtYPW735KfkvQF6O6eObENrG1Xk3GZ39ZU1RdkxFlZIWV0/wgDOebqORrZj7F8aK
-         mF4ezO1F7hmAKmbIBkulUDW1rLISboHUFW01L84xOMRrq++kBpqizrYCUOgMIiZmW9hU
-         mpJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993917; x=1797598717;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5NE9GdLRhRfhkmpMP7RCBsgI7V0Bv4DBWK11qUnshdg=;
-        b=l1jlIeeXKsyYqk++FM89X5SCkGlxJp8bHx2meMBOyNFh3LAe5ZyUkYLFvjqTMjyolo
-         vL3SsUfa+M+zX4Fmz1GNcbJHXrxmtAE/gxGDCxSvGTOCvWg9Z/0FAREXuNFhZpdqStMF
-         th5ayZo3bGW4Kl38rc3x9cXx9dm1Z2Up3mE9tBET/3mg3khVFpPmJ9/qlLwdlxT6bKpm
-         zDRqmfXUpRm98qCk6I5Bl9jtZW3bTz6eClk2UHERcTomV19BMD+sr9yMf2FBrlGmNUZh
-         R/LglI5ME0eBDjAvDMBSm/sGjQJmzZbEHj6T5uYCmEzCNRyg9lCgXivrOCt7q5v5P5Fa
-         1Lsw==
-X-Forwarded-Encrypted: i=1; AL+hErHoIaLn2X9mJbjqnNRnH4t8xTCRXIcCu6AjBZ1HqGnRXmeOGqujhdLZd0/0rOBBDZPkjPZDVqGqSTjkxZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECsNC/KaMh9hYhVNmOoDyFPGKpnzLNcjvyX/ud6fBHxBl46QtR
-	bFk7Q6dasc+IxzyuhKUhJte/QSkzGnmG0wzjtJ2lwr2J1eJKFFWiR6nZHFlf0njU7ADe0dZZNxa
-	oLa63I6pMhFSUvmB28wWxzSG4cjo0srw=
-X-Gm-Gg: AZFdTZdRMTLfy6PQFRawbVgdc/7I9BTNiGNndfcFeHVSyQUdizpBXrbOIRfmmWPD3aT
-	me7CEl8+mzgVkyNzhhTQB8OkY31y3ZhAoGOnObCHnF+KxVpBRVJJKRq7KaQc8Kd1yoTvf5Xu+7C
-	CJ2iN3JOMYkjFH1uyiNvscrvx8xtdpxESyJF4870EVmgwr/F8SCnLWCqHbXht2lqxg4YKT+mr47
-	3GGZuVps7NYPp0N+SbsccFSf8Z5XqRzMb2GwxM/dfzFrXYAJfF8PRAwcecA1qQvh7d53o4X4KU3
-	i+Iwgh9WBQXxBn5cO4TE1IG7M9hDxcp6MbtLQIyn303NcjzmsEym/7wQhkoKHPpA9dfj42qlbii
-	BQBHuGlvhbHsEgogNQLNix/Csrbz0a2QpytKkCf7shnRNaCkX7IASv5cadWgpAEj437MFX6OFJO
-	0c5+SIgn/Vhtyi+EPv5NWwnGxZlPOVNcaEdxtRsiJN6fpZA+gzT0oX/LSvbWouRX52JoZ528EuI
-	xN4NDbmykl9PbeEZVKanBZZid4uxjwMGzRzlBMfRA7Q+LWRZYfma/EQ8GqHhYzttIvqq8m1
-X-Received: by 2002:a05:6512:ba3:b0:5c3:9015:772f with SMTP id
- 2adb3069b0e04-5c5054911e5mr740118e87.1.1796993916567; Fri, 11 Dec 2026
- 04:58:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=A3Ie/wxF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cAzBX3gGWHF4J9KnKikYP2OyytxcUjpZx5rGah8go0I=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796993953; v=1; x=1797598753;
+ b=A3Ie/wxFGywGxXLvOq7KopeiIG2oAT8iCrLUR2hqSaX0bNrUVgIvnJME15MLeJqk8gdIqdk5
+ f2uUCJiECcnwW5yX4Jk14bu3jJOSu9GX6qHWbzeaPHAuwlomSHyUfiVjirbBdRedF0PDyT9cpfM
+ iCVstUWNSvTrG4eMCrhnK0Ay9xq51ymwBRHVTTt85U51QvGe/QTVfRbTW83CJELz9tqoesHnHhL
+ jDFn9ZoPDZ6oUsxVsJ1ImaWdkmNluQcp8hPHBrafmC+Ip774H8lVJ6B3cohXqGeuXoI1R2TGQse
+ aEVQ+OxsOM8jjhK2GQcJmKHu0h8UQfUnSWR7rpH5naKRg==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e0b7007f5cec052c;
+	Fri, 11 Dec 2026 12:59:12 +0000
+X-Mizu-Trace-ID: e0b7007f5cec052c
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 20:59:07 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Zixin Wang <w1355457260@gmail.com>
+Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
+	Dongliang Mu <dzm91@hust.edu.cn>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] docs/zh_CN: Add core-api/irq managed_irq Chinese
+ translation
+Message-ID: <axvzm0HNEHqxnzzt@wyuan.org>
+References: <20261120160539.103773-1-w1355457260@gmail.com>
+ <20261128091723.983803-1-w1355457260@gmail.com>
+ <20261211124439.3004704-1-w1355457260@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,46 +69,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260828122444.475-1-nils.lehnen@proton.me>
-In-Reply-To: <20260828122444.475-1-nils.lehnen@proton.me>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Fri, 11 Dec 2026 13:58:25 +0100
-X-Gm-Features: Aa3M54pnwVAPPakow2V-ciuD9B31DNaVgY5ud0e9Nl9Fh-QwihQ_larY-ZtztQ8
-Message-ID: <CANiq72krV5wNHFjDwmzMGVLM7pkMYn6SoNjDfi_u=xqayz2iCw@mail.gmail.com>
-Subject: Re: [PATCH] rust: of: replace `core::mem::zeroed` with `pin_init::zeroed`
-To: Nils Lehnen <nils.lehnen@proton.me>
-Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
-	Miguel Ojeda <ojeda@kernel.org>, Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Gary Guo <gary@garyguo.net>, Boqun Feng <boqun@kernel.org>, 
-	Bjorn Roy Baron <bjorn3_gh@protonmail.com>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, Onur Ozkan <work@onurozkan.dev>, 
-	Moritz Zielke <moritz.zielke@gmail.com>, devicetree@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211124439.3004704-1-w1355457260@gmail.com>
 
-On Fri, Aug 28, 2026 at 2:25=E2=80=AFPM Nils Lehnen <nils.lehnen@proton.me>=
- wrote:
->
-> From: Benno Lossin <lossin@kernel.org>
->
-> All types in `bindings` implement `Zeroable` if they can, so use
-> `pin_init::zeroed` instead of relying on `unsafe` code.
->
-> If this ends up not compiling in the future, something in bindgen or on
-> the C side changed and is most likely incorrect.
->
-> Link: https://patch.msgid.link/20250814093046.2071971-7-lossin@kernel.org
-> Link: https://github.com/Rust-for-Linux/linux/issues/1189
-> Signed-off-by: Benno Lossin <lossin@kernel.org>
-> Signed-off-by: Nils Lehnen <nils.lehnen@proton.me>
+On Fri, Dec 11, 2026 at 12:44:39PM +0000, Zixin Wang wrote:
+> Hi Alex and Yanteng,
+> 
+> A friendly ping on this v3.  It has Dongliang's Reviewed-by and is
+> listed in the Dec 2026 #01 What's cooking summary.  Is there anything
+> else you would like changed, or should I expect it to be queued for
+> docs-next?
 
-Applied to `rust-next` -- thanks!
+If nothing else happens, it will be later applied by Alex. But given
+Chinese-doc-7.5 has been tagged, you may have to wait until next merge
+window to see your patch be in mainline. So don't worry, just wait
+patiently :-).
 
-(I didn't hear anything, and it is fairly trivial, so I have picked
-it. Please shout if you disagree.)
-
-Cheers,
-Miguel
+Thanks.
