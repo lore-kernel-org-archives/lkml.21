@@ -1,126 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989182;
-	b=s2REspZuZwYrnUjV+iJ1FVIkeJ6pYFiG/bybXTK4UiNET/H9Ryx4xxeZHLCrpj2x0avo
-	 dEuOqBrGaJKaSsJfVgiT66jMRzjRBnp7nN9xirs3uDdFKFtpN28uG2zHcROtS6Tbvgx/g
-	 9rSZ+hWauIGoqpYPrJe03xoWJ1oIcWyz2+5qwdce5DwqgMEiIyZ1vUY4RU5edVT0UhnAU
-	 fwTcYrAk3nXYZvqieGyDoNMSJr49lh/O8OceIWUlQotDxYmCLFP+m2BPgvyhu4mKOLMJ0
-	 zEiZM4nQU4rwzRXsOYQ6FOS3nKb6EvGVMquU0BY4oV2T0UMX9oHy6L8psGrQUG/mPvw==
+	t=1796989192;
+	b=AtFQVrr5g6cM5IZgjhOYCmnZe7kYJF56QJykrG9Zh0oyi/mrTdhkt+r84N5hcvEgTNKO
+	 STbrFIqO+ojeRdSHsezo50MBuEGUOjCMIn7PELX7pgUiqMl0hsdIj3rwq33kIxzTrGaIe
+	 7CrsQaHUa93/i2gwsLoIf6krQ8DoOKfs5Fhno5vz+qNMBrVTc8q9euBoSD6qCI1q9aKpH
+	 kWyQbC2ohaxfSSRmSR4Q3dBsNRqio51TwXJ7QAezgGSefWxB58n3LGGveChBV8tU3dY33
+	 pF1aslHoAL9dnTfO1efkocP0UbrVfleuh1+vI61LkX4Pw/8SV1zNooaZLhFEacw5+Uw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989182;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Reason;
-	bh=ry1FAnxVaQtrZT9hV8hxXFllyMWptiCI0ZYJ88fCeWQ=;
-	b=Y8WL//kQkyKe0iSwzj0s2/ikrf5B0oo41z0DY7Zw2ZIBONsGNCArQ7fxAq1+i1HMKjOs
-	 41wvJI3tPvpW1ikploP5GS4fYQhYydeKoY1aKE2VIcJW8NEJlrEAz1HJ5S0Pn7lSSqfPQ
-	 kh2Rmsy7A64bFv0ib4YlhoT6T6ppK+5wAOZCIHcX71ApXJq+GadaC8VPQ8I+zET7P3lRC
-	 hhosroygE1C2Me12KFblTFmbHY+hCMEFsrz7DxL7S+Iqza9vPoQkjjPUtFqDGnUxtSKbY
-	 uh7usyu9Nd8MgDHG4wKBn9pCuE7wJ9gy3QmO9u2LNn4o6cveLC4kDFeivuwIX3e2ptQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989192;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=KW2RJrX2sfRu6fEuTA5Xzez2crAPoTPfQxO0ylJDWlY=;
+	b=l/OLpc6Gn0rne+j9Lh4OrIvQWTvxLRxv7KEnb0fE9r6vZYzxkgx58/yZA+BXfJ8bRDAd
+	 bCMdKozYkfUbJLSrp/VnNouS0b9DzXObthBt9IAFxYk5yUlTpVzQFz3LDaut7iiL2DyUG
+	 PJ0csYntWM2MjK1Yab+XgzEK1gVxgOGCcP4TtPg7hd9cAQIaytKdHTyDj881IScQ/FaTe
+	 yx3ijAegnbj9DN3x0nfebCaXc8LMOods4Z3kWljPg2iLf2IEm+5ojguI0cQ4clvRdjQLc
+	 eeeS7hkz92odyuQ0c4s0ViuFeelzLHW6xJ0RzN5SPMCiMPpdlKxflEaD8/n1MdBONWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=AAAIN40y;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=VFc011C4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=O98hTnKj;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ibADyF04;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0F2606A31A;
-	Fri, 11 Dec 2026 11:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA666606A31A;
+	Fri, 11 Dec 2026 11:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA666606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=AAAIN40y;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=VFc011C4
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBBdUop1698514;
-	Fri, 11 Dec 2026 05:39:35 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=PODMain02222019; bh=ry1FAnxVaQtrZT9h
-	V8hxXFllyMWptiCI0ZYJ88fCeWQ=; b=AAAIN40y11nKZ46BlT0EBE9w3fvhe6bS
-	x0IkS/mebxxDrjYZVwlJBxMXTbPdy2Cf9qT2QnNMa6WdEQUohDW01YHHE/yy/dUr
-	TqTpdsYdcuiZIkcEVymVjrHT1lFuicJbCmqdkwPQdCB/6PS23egucr1ZTxQtE6hL
-	vjqFi3s9oFBoR01SiNLJGc4hCFsLlIoI/gfhXsCdsHic3f7oG4G9AiFhI+vj5LgF
-	CfrQtp3/ZW/xYJKZjPftLAvcAHX9EQLJ3AlHuLh7OuvWuJQku0pINmlRxF/qcDVm
-	xoI99BXtuWh+V3o3H48Ba51R2gn3vdeT2ppgczy6tyTWvIzqPlyAqQ==
-Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11023133.outbound.protection.outlook.com [40.107.201.133])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jf9u73fv2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 05:39:35 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fXlsgT2lKA7SNbb38lVa7YPNWdgj25aIlonlSHN15Qf2woDt99CyitgrXKYWtepIaXsqUP2D6+yhDr2+A4lICyek7hQgfXWkgRey3bKVFjMom23WQEnSsKMW79tx06CJVcabz8cMT3xePInp7RrzTR2MJX1uI6og9N2UNln7bCabAaodJzR7YPt3vVrThl1860HoXeBbpRdqi4dGs2/ATIn5+DToTZxrXIRAbkMHdkYoLv6jbsrNX+ZRUvaK81P/gsQ4zjYSr09D+KwZaRZkfdsAXKFaRpa3L9ykdqI7nl646TcNm949dbkC3Uy0LJmd2S9jd1vYreMgjdwWZz86HQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ry1FAnxVaQtrZT9hV8hxXFllyMWptiCI0ZYJ88fCeWQ=;
- b=Lg85aT3jfjoZ8pIJoCicGdtAT33N5LFPFhDNbxbuiS80csLCPI/EKxGdNEV7+0qhDAyZogItFyPWZzg1rPqICJp/yAnbGcO3FmrKFpqUTD7bjuPNRXbwH4a5ROfESRpO1mclb1ITefSInaYzCiRNeDjl07sptO4Gv5azyiiUw3qG1Z0+sB03L6/F6nqQ8iQnElIW/tRD3HAsW3R7FF/NlmcU5/FtTdHD0RX48xgR4Ds9LuVqZuN3okqOnJK9FlWj6xeML0LJu3BwnFgaRwbAUXOjI2X8Qk6Vd4mby0vZMB5HA5WEw2l1i3906GEJlA15/PY3kRb943Y1L4y7TQAflw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ry1FAnxVaQtrZT9hV8hxXFllyMWptiCI0ZYJ88fCeWQ=;
- b=VFc011C44BXN5c9cjVhr6Bc09Yg7oq6ybwCurqJmm+aqozz8RITUEnSejkwsulg6mVKcoM+ihZ9jmHhYmu5OXlTwfoWHPOC31aX4suM4q6O5qBmgqsP0OBiwcG0h8R1LQuILh8JucOHEKT3lIr2kHpJzgi9s3AxaORnfF20/dfM=
-Received: from BN0PR04CA0098.namprd04.prod.outlook.com (2603:10b6:408:ec::13)
- by IA4PR19MB9042.namprd19.prod.outlook.com (2603:10b6:208:54d::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 11:39:32 +0000
-Received: from BN7PEPF000000A8.namprd05.prod.outlook.com
- (2603:10b6:408:ec:cafe::17) by BN0PR04CA0098.outlook.office365.com
- (2603:10b6:408:ec::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Fri, 11
- Dec 2026 11:39:32 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- BN7PEPF000000A8.mail.protection.outlook.com (10.167.245.232) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 11 Dec 2026 11:39:31 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 9A172406554;
-	Fri, 11 Dec 2026 11:39:30 +0000 (UTC)
-Received: from ediswws07.ad.cirrus.com (ediswws07.ad.cirrus.com [198.90.208.11])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 7C69F820273;
-	Fri, 11 Dec 2026 11:39:30 +0000 (UTC)
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com, yung-chuan.liao@linux.intel.com,
-        pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org,
-        linux-kernel@vger.kernel.org, patches@opensource.cirrus.com
-Subject: [PATCH] ASoC: sdw_utils: Add support for Line In/Out jacks on cs42l45
-Date: Fri, 11 Dec 2026 11:39:25 +0000
-Message-ID: <20261211113925.1155794-1-ckeepax@opensource.cirrus.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=O98hTnKj;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ibADyF04
+ARC-Seal: i=1; a=rsa-sha256; t=1796989167; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=AkI6lL2NjEog5F4NL2Aos+1Fafm6DOE1buAhuHnF4iD0geikb6O620LuNyftJZxFoK
+    rcYUj381ZIq5jPxkzP1rncWA/X13eQiy85eNN62pTOuAG9u117BOvbLS9js+nJ3xCO1r
+    pwFIMs70OtQHA1yczjsDEl3bhFld0QvlRVn6Vz97GTBMeCnTRuexY9ArVNOZVRtJ3Svn
+    MQ4WmfYpiouru/j44KLNQD1qFzH1pzZ3YpmUqbdOafS2PnphbgptSkeH8d1ouqyXvNRq
+    An1tvRwGZLLAq+DjBlRev0Kp2RuhWHN+Q2bCtDMeMcE5chF8M24JI6ucnTBcpjsu0SvW
+    0C2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796989167;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=KW2RJrX2sfRu6fEuTA5Xzez2crAPoTPfQxO0ylJDWlY=;
+    b=rCtA2YMn8D5JKJFiNXahQAZBHtmntDM8WP5edYKjhX/iH9wBWvOrFJVVno1vuU86nv
+    aU+SIQw1hNMhiTZ53dUVuCgEhbhqRu92oUa0e7sNKIsCKsyLSufoVkJb7qaR799LmMdN
+    p1HkRQhYqGICafqZxh3kt2215oY0y/vyES4qoFeioqTg3qfS0ULktLc1g89rrq1rIckV
+    nuSSanooVrMISMH0g2EAfLZdFp2GGLCNyCuzcy8705RZPUBHnU0jwwDG2kzlDmWWb6eG
+    Y1SEL5/AP5g91S2QjXftIJlAuBKKQB3nu/0POLD0HIjvMI8pAGI0q0OZLlErqmbcKr4f
+    mxbw==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796989167;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=KW2RJrX2sfRu6fEuTA5Xzez2crAPoTPfQxO0ylJDWlY=;
+    b=O98hTnKjVhEEVcSQqd790J/EUKpJuz0Pu9iZ8wUl/w5anfTO4WxvAc8A+sur5zA37J
+    4AJ8AQrygs9IymQ9c4TQI0KR2wHivli4UOVr2Mot4R8XlIEJrQxKiCuKJRRl3WwX9LjA
+    8FwC5f4lU01cOij6Tt48LGut8HWJsjNf49N8babUqNxDXPQmbxRtXK2Wewutp0RYIAit
+    ohm5vfgVa00267kgNg35QWcpGi7Zshp5tRTTVKSrj/hYPgI4PrRZSq6iFORrC6hKHbmO
+    Q/EHANf7fwgqrRX0ngrSr5H66l9iadXwVYOv5b3XReSaY1+VLiy0RGfudplmB68thhWZ
+    ZIzg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796989167;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=KW2RJrX2sfRu6fEuTA5Xzez2crAPoTPfQxO0ylJDWlY=;
+    b=ibADyF04gxiwODDuLKwV9b4A5GXadlsMGakqdAg0XssfBQWBgNDizZ6ZR3O20E4icq
+    nckbmi2AcLcioWuJLqCA==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrViJoKy8iN5rYnMCCUAK+Wp7VtGhfulp2WrHiB"
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22BBBdPHNE
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Fri, 11 Dec 2026 12:39:25 +0100 (CET)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,101 +93,203 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A8:EE_|IA4PR19MB9042:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: b3847d13-aed1-4f2d-c07d-08df577b6c70
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|61400799027|376014|36860700016|23010399003|82310400026|16102099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261021135927099003|10067099003|261021123027099003|261021121427099003|11063799006|18002099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	4p/7OLyzvYQ3ZrPTHibAVCH3ykEzoBSFPiW/e8uopcvWN0eXeQQqeb79gcpvRke8lSt1IzlPDw4g8i4wBPBCb7UdVPP1T27RMJz894kCcU3sxap31KU0hHUgJGBhnFciYlw5AXmxsZ7BxBifc9cFd5D9G8LqgFM+ndMuThgZnhsmf9dh2SfTVkTqFhI6RvWfVMqm2y4sa4r+wOod8rSb9utFNY0nJhQaVD2diGxjdcvKRc6Gv0JLHOXWHjv+giVMzLhbHuw/DJxBa5k9J4QBmdkMmSbC0oUdimFCtTdAByjB5I+fwnEiLf34lQyf4plLQI0rvzePDTK1oA0PvWW191IOYiYsuM+n9CLg6C02iQFDEIZjy7v5bylHgEWu0Q/KUTuLM+BTtA4vfLjfufkps2bXjG7ZV9vDJVDpHJY70FOkqd30IFfLE4lLA0eiJHmuZ88jeE23jOzMkl7dIkLy8mkv6oyIE6lBsACG1rF3ZMDVmifKG/TvgPxR+1AYm11wJdtztlEljWHtUkYJztpS/8QFv57ztpV/YQ4Pz7GpP1hROTD/uZYzK0J0b6V3whB+4G4auYbCrURRkWefnvtX9WyLkX7XnIxq1J+FWvMJbOz79ZCm97lYL9jlDilhVziXY5g6+FAMqcxhVimNu4zwNr05e6/bGZYHKmLMvHyzSXfGq7FKglG+6wgFsNHo4jfLT43Qts7VsHkmq8KI09V/Yg==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(61400799027)(376014)(36860700016)(23010399003)(82310400026)(16102099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261021135927099003)(10067099003)(261021123027099003)(261021121427099003)(11063799006)(18002099003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	OlFRkeTNwiW2UEaYN54zF7O6ZsC4H1gu83m5AbkaoCsRfwo6Aln4Xh4gKQ/ivtnrXDYxWoGii2n4Yb8poqytot13KUpE7W4pt8HHPt0/UPEwntloMWe2WBQGkltiOoGWemy/VsBayYRZUy+jOWPOEhUYW/GwAebjo3AnYHh1Ld+ml9OxL1n8cJzMrY97fmswcVQ6JJ4/1vwDMqzekYggbom0FP7vceCdPkb1O1U67JY89QHHvxrq6wK5gJQqID2xoT5kCXxVQFa3luyounNxCtLHpJVfcNqeOqTu9w55xftErCvJVfdoklCZIS6tBRV8clhGTlsqF+4fljdFZTG1yNYZ7y5uriT0cdjj+SoAZnOSfZayK3u3cOU6Kv5ObDmqxZuYDRJGSEo2Rce79l2uOPx8nhqvtlXDiXTuIJrOiO3h+YVqjJrE+sluNwItYBF6
-X-Exchange-RoutingPolicyChecked:
-	YVN9bcM5ENWb8SZyXAmtoQifZGRex0knmpu6jzC/wwR0hIoTFQKs410+xLz4i7wHRIgLFGKOCS38kVlVQioWgrXjcitCDlKYMJxNVvntMpba3hB8Juz5Ptphy/3CYx7SBypLpnbYTUP6/hq5WcgM/Jnvp8ruXV/CC2+wTJkeSEYPAWmKJagQu+cyDWbBAU+EnzWnZsZ2RnP+kETtwswg3I3EHuvJ2eObJIeY7yXPJrz/cdqdyQcfA15hjEg8SygokhTc4gfr4OxLGi8sN9uJ0Lw+XyxM1ehRD4N+w5Tq5STlk9Msq5koqR1h/SFz/m20fMRjISKt3sXbZRpxvKK8oA==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:39:31.9688
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b3847d13-aed1-4f2d-c07d-08df577b6c70
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN7PEPF000000A8.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR19MB9042
-X-Proofpoint-GUID: ZsEv1sGI_gXrVLgK5NlTRG57RspXprH2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NiBTYWx0ZWRfX6oOMEVwHBmKq
- TmCfWUXmgF6DjGWZOpYudYp8LE15PTF/abuSXtr0i9HqutCfIakjz9IwcD34oOlFtAxJSdTwwe7
- Rp8crXDcYNptt2Jzb03hJQD2MRP6YzE=
-X-Authority-Analysis: v=2.4 cv=Q89HcI2a c=1 sm=1 tr=0 ts=6b1be0f7 cx=c_pps
- a=4JgRTaXVPfESfdVeiImlhw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=w1d2syhTAAAA:8 a=n5I_FW5FJ6kUu91phGgA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NiBTYWx0ZWRfX7MjupdePTy8A
- 3W+Mxb7nb7SyhDAcrIVLDxNQS7tndVs4f1baxUP02lVKAY5Dv7hEYvkVe+TrRZsQFjWxT+gtwUR
- r8A5FCpSA8E9lYrI8iQLbPJQgYkMlPQ1HYyn3mPaSIwNKPt0Aa9LA9r8ARv8SccMIFmwxfLF6dP
- lK9B4vNJf1LxOOEhi3RR/Ra4aKi5GA6Iks/uwREJl2ru55qnEsDrVrqB2tTB+A0AXWoJdl37sOu
- PsvvBjNEBaz4c3tU3bWpDjU0My1ha4coTtAXbaxKWMIHkx/4U/LL//WRxw0pWu8Vca+5TdWO3j+
- j08vRX2IpNj/1PsveS8rnRK3UO7zzOLwzHjV+jtD5SDO3dU4T4xu/lWPg0ElMzjBHdVT3ozRt6v
- P8Z8cDyhsow+BeFGtmVRBXR9dKsJgnbAnZBJQ1bXZNIvdyH2sJ+vK7tOPmwdx/C+/WAzeVNZE9z
- Qqds9EQ/PMEyhXoJtzQ==
-X-Proofpoint-ORIG-GUID: ZsEv1sGI_gXrVLgK5NlTRG57RspXprH2
-X-Proofpoint-Spam-Reason: safe
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH v3 0/8] MIPS: Ingenic: Add XBurst / XBurst II
+ infrastructure and improve overall Ingenic SoC support
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <axvUl8mtnPGQoc4n@alpha.franken.de>
+Date: Fri, 11 Dec 2026 12:38:54 +0100
+Cc: Paul Cercueil <paul@crapouillou.net>,
+ Paul Burton <paulburton@kernel.org>,
+ =?utf-8?B?IuWRqOeQsOadsCwgUGVuZ3BlbmcgSG91Ig==?= <pengpeng@iscas.ac.cn>,
+ Takashi Iwai <tiwai@suse.de>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+ David Heidelberg <david@ixit.cz>,
+ Paul Boddie <paul@boddie.org.uk>,
+ "Maciej W . Rozycki" <macro@orcam.me.uk>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>,
+ linux-mips@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ letux-kernel@openphoenux.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6FBA3C25-7070-4DE9-A2C2-2C0D035F20F2@goldelico.com>
+References: <cover.1795886445.git.hns@goldelico.com>
+ <axvUl8mtnPGQoc4n@alpha.franken.de>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
-Add the currently missing Line In/Out support into the jack detection on
-cs42l45.
 
-Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
----
- sound/soc/sdw_utils/soc_sdw_cs42l45.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/sdw_utils/soc_sdw_cs42l45.c b/sound/soc/sdw_utils/soc_sdw_cs42l45.c
-index 647923d9669fd..1e656f42a9c59 100644
---- a/sound/soc/sdw_utils/soc_sdw_cs42l45.c
-+++ b/sound/soc/sdw_utils/soc_sdw_cs42l45.c
-@@ -21,6 +21,10 @@ static struct snd_soc_jack_pin soc_jack_pins[] = {
- 		.pin    = "cs42l45 OT 43 Headphone",
- 		.mask   = SND_JACK_HEADPHONE,
- 	},
-+	{
-+		.pin    = "cs42l45 OT 44 LineOut Stereo",
-+		.mask   = SND_JACK_LINEOUT,
-+	},
- 	{
- 		.pin    = "cs42l45 OT 45 Headset",
- 		.mask   = SND_JACK_HEADPHONE,
-@@ -29,6 +33,10 @@ static struct snd_soc_jack_pin soc_jack_pins[] = {
- 		.pin    = "cs42l45 IT 31 Microphone",
- 		.mask   = SND_JACK_MICROPHONE,
- 	},
-+	{
-+		.pin    = "cs42l45 IT 32 LineIn Stereo",
-+		.mask   = SND_JACK_LINEIN,
-+	},
- 	{
- 		.pin    = "cs42l45 IT 33 Headset",
- 		.mask   = SND_JACK_MICROPHONE,
-@@ -49,7 +57,8 @@ int asoc_sdw_cs42l45_hs_rtd_init(struct snd_soc_pcm_runtime *rtd, struct snd_soc
- 		return -ENOMEM;
- 
- 	ret = snd_soc_card_jack_new_pins(card, "Jack", SND_JACK_MECHANICAL |
--					 SND_JACK_HEADSET | SND_JACK_LINEOUT, jack,
-+					 SND_JACK_HEADSET | SND_JACK_LINEOUT |
-+					 SND_JACK_LINEIN, jack,
- 					 soc_jack_pins, ARRAY_SIZE(soc_jack_pins));
- 	if (ret) {
- 		dev_err(card->dev, "Failed to create jack: %d\n", ret);
--- 
-2.47.3
+> Am 11.12.2026 um 11:46 schrieb Thomas Bogendoerfer =
+<tsbogend@alpha.franken.de>:
+>=20
+> On Sat, Nov 28, 2026 at 06:20:37PM +0100, H. Nikolaus Schaller wrote:
+>> PATCH V3 2026-11-28 18:20:45:
+>> The series updates the Ingenic platform support to allow clean =
+transitions
+>> between bootloader-provided Device Trees and built-in fallbacks. It =
+provides
+>> the foundational Kconfig, PRID, and CPU-probe blocks required for =
+newer=20
+>> Ingenic/Lumissil hardware generations (X1600, X2000, X2600) and adds =
+JZ4730
+>> for completeness.
+>>=20
+>> Changes since V2:
+>> - Simplify BUILTIN_DTB help text.
+>> - Keep the verified single Fixes trailer and stable Cc in patch 3.
+>> - Set CPU_XBURST2 in the XBurst II CPU probe case.
+>> - Drop the undefined MACH_X1500 and MACH_X2100 selections.
+>> - Clarify the origin of X2000 Kconfig definitions without attributing
+>>  unsupported co-development.
+>> - Drop the platform load-address patch from v2; the addresses are not
+>>  established as universal for the different bootloader setups.
+>>=20
+>> Testing of v3:
+>> The updated series has been successfully merged into the Letux kernel
+>> based on v7.4-rc4 and compile-tested.
+>> Runtime testing on JZ4780 (CI20), X1600 (LX16) and X2000 (LX20)
+>> showed no observed regressions.
+>> The X2600 (LX26) boots into userspace but still exhibits stability
+>> issues. These are being investigated separately and are outside the
+>> intended scope of this series. Regression-free operation on X2600
+>> has not yet been established.
+>> Testing focused on a universal Ingenic kernel using a =
+bootloader-provided
+>> Device Tree, with the following configuration:
+>>=20
+>>    CONFIG_MIPS_GENERIC=3Dy
+>>    CONFIG_MACH_GENERIC_CORE=3Dy
+>>    # CONFIG_MIPS_GENERIC_KERNEL is not set
+>>    # CONFIG_BMIPS_GENERIC is not set
+>>    CONFIG_MACH_INGENIC_GENERIC=3Dy
+>>    CONFIG_INGENIC_GENERIC_BOARD=3Dy
+>>    # CONFIG_BUILTIN_DTB is not set
+>>    CONFIG_MIPS_NO_APPENDED_DTB=3Dy
+>>    # CONFIG_MIPS_ELF_APPENDED_DTB is not set
+>>    # CONFIG_MIPS_RAW_APPENDED_DTB is not set
+>>    # CONFIG_MIPS_CMDLINE_FROM_DTB is not set
+>>    CONFIG_MIPS_CMDLINE_DTB_EXTEND=3Dy
+>>=20
+>> Not all combinations of built-in DTB, appended DTB and generic kernel
+>> configuration have been tested.
+>>=20
+>> Review acknowledgments:
+>> - Paul Cercueil suggested making BUILTIN_DTB selectable and reviewed
+>>  the Fixes trailers, DT bindings, Kconfig selections and attribution.
+>> - Olivier Louvignes contributed more analysis of XBurst PRID values
+>>  and raised the X1600 writecombine configuration question.
+>> - Hunter Laux suggested checking Config1.C2 for MXU support and
+>>  reported a separate X2600 eretnc issue which is not covered here
+>>  because it is not directly related.
+>> - The kernel test robot reported the build issue addressed by the
+>>  CPU_XBURST2 type patch.
+>> - The series was reviewed for consistency and commit messages/notes
+>>  improved using ChatGPT.
+>>=20
+>> PATCH V2 2026-11-12 09:10:31:
+>> Changes to V1
+>> - allow user selection of BUILTIN_DTB (suggested by Paul Cercueil =
+<paul@crapouillou.net>)
+>> - added the CPU_XBURTS2 type here to solve an issue reported by =
+kernel test robot
+>> - removed PRID_IMP_XBURST2_R2 and merged into single commit
+>> - reviewed all PRID_IMP with data sheets and programming manuals
+>> - added full x2600 and jz4730 definition for completeness
+>> - added platform makefile and load address for X1600, X2000, X2600
+>>=20
+>> PATCH V1 2026-10-25 20:20:55:
+>> The series updates the Ingenic platform support to allow clean =
+transitions
+>> between bootloader-provided Device Trees and built-in fallbacks. It =
+provides
+>> the foundational Kconfig, PRID, and CPU-probe blocks required for =
+newer=20
+>> Ingenic/Lumissil hardware generations (X1600, X2000, X2600).
+>>=20
+>> The first patch corrects an inverted Kconfig condition regarding =
+appended=20
+>> and built-in DTBs. This fix is necessary to allow configurations =
+where=20
+>> the kernel relies entirely on a Device Tree provided dynamically by =
+the=20
+>> bootloader instead of forcing a built-in fallback.
+>>=20
+>> The remaining patches implement CPU-probe initialization, correct =
+PRID=20
+>> mappings (including vendor-kernel values for the Ingenic A1 SoC),=20
+>> platform load addresses, Kconfig updates, and generic board match =
+updates.
+>>=20
+>> Structure of the series:
+>> 1. MIPS: Ingenic: Fix inverted MIPS_NO_APPENDED_DTB logic in Kconfig
+>> 2. MIPS: Ingenic: Add and update PRIDs for XBurst II R0 and R2
+>> 3. MIPS: Ingenic: Expand Kconfig for X1600, X2000, and X2600 SoCs
+>> 4. MIPS: Ingenic: Add cpu-probe setup for XBurst and XBurst II R2
+>> 5. MIPS: generic: Add MACH_INGENIC type and compatible for X1600
+>> 6. MIPS: Ingenic: Add Platform makefile for X1600 and X2000
+>>=20
+>> Testing:
+>> The series has been compile-tested for generic Ingenic targets. PRID=20=
 
+>> values for jz4780, x1600, X2000, X2600 were verified on real hardware=20=
+
+>> (CI20, LX16, LX20 and LX26 boards respectively).
+>>=20
+>> Please review and consider for inclusion.
+>>=20
+>>=20
+>> H. Nikolaus Schaller (7):
+>>  MIPS: Kconfig: Allow user selection of BUILTIN_DTB with description
+>>  MIPS: Ingenic: Configure CONFIG_BUILTIN_DTB=3Dy for Ingenic based
+>>    devices
+>>  MIPS: Ingenic: Do not force BUILTIN_DTB in Kconfig
+>>  MIPS: Ingenic: Update Ingenic XBurst implementation IDs
+>>  MIPS: generic: Add MACH_INGENIC type and compatible for X1600 and
+>>    X2600
+>>  MIPS: Ingenic: Expand Kconfig for X1600, X2000, and X2600 SoCs
+>>  MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
+>>=20
+>> =E5=91=A8=E7=90=B0=E6=9D=B0 (Zhou Yanjie) (1):
+>>  MIPS: Ingenic: Add a new CPU_XBURST2 type
+>>=20
+>> arch/mips/Kconfig                      | 16 ++++++++--
+>> arch/mips/configs/ci20_defconfig       |  1 +
+>> arch/mips/configs/cu1000-neo_defconfig |  1 +
+>> arch/mips/configs/cu1830-neo_defconfig |  1 +
+>> arch/mips/configs/qi_lb60_defconfig    |  1 +
+>> arch/mips/configs/rs90_defconfig       |  1 +
+>> arch/mips/generic/board-ingenic.c      |  8 ++++-
+>> arch/mips/include/asm/bootinfo.h       |  2 ++
+>> arch/mips/include/asm/cpu-type.h       |  1 +
+>> arch/mips/include/asm/cpu.h            | 13 ++++----
+>> arch/mips/ingenic/Kconfig              | 41 =
+++++++++++++++++++++++++++
+>> arch/mips/kernel/cpu-probe.c           |  9 +++++-
+>> arch/mips/kernel/idle.c                |  1 +
+>> arch/mips/mm/dma-noncoherent.c         |  1 +
+>> arch/mips/mm/tlbex.c                   |  1 +
+>> 15 files changed, 88 insertions(+), 10 deletions(-)
+>=20
+> series applied to mips-next.
+>=20
+> There were merge conflicts because of the already applied SMP support.
+> Please check the result of my merge resolution.
+
+Hi Thomas,
+thanks for applying the series!
+
+I have reviewed the conflict resolutions against the submitted v3
+series, in particular the CI20 defconfig, the XBurst CPU wait
+handling and the JZ4780 Kconfig changes (we may revisit if we
+add support and have tested SMP for x2000 and x2600).
+
+The resolutions look correct to me and preserve both the previously
+applied SMP support and the intended platform changes.
+
+Thanks for taking care of this.
+
+Best regards,
+Nikolaus=
