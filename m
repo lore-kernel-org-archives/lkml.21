@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018043;
-	b=4oJcdL40YXt8FEhS3ttvZGErHRpbQQmdLr5AqEQVIBywrd9Aus2iHjpjE3gC8osgPIVV
-	 UdR9bjLUzxOl9yuxiHJMH2l72R1YpWBBAYcCIpksA06x1HdT1f7urWTEppZPPBrW+s+vu
-	 jiVYCQIwEEOg4IpqwU+8euk4Mt7J9dp4D7wXtUtgRT9EzTvKrV78B2dTpYjgERAMgiO7J
-	 lSAg1XU1l/pvUDG8oLACFKlJuAfo9vIcGOdBKlrEncatvrW5dEdA1kTpbEm2wq7nFS78O
-	 8LBHF++/wW58NxZ+5yRGvOR7MFTGrzFK57A+wMwkE+oXqA9SHi/4u1dBHimGREVLKlg==
+	t=1797018143;
+	b=YRpueA3W/LENzW/XnRPSbQJDAzfy4fSwjK2JEZ1+yLiBg3OaZk1Qsr7gv55XRwDoZGC4
+	 vlJz9v4KCTPIAe56NLGNh/J7I0nJcWc2MhrABtXNw++hlqr+lrwTzqS95K2SQaA5TOdQ4
+	 oLQawRmT6AHCltDsXG1rAqyJD7k9Z7bJNElTK/+mLFzQUaADXqq1TcFryauyndQ5qB/gB
+	 anJFA2Nj2O8T/ha41S+qTc9DOrl3PBoRuRzhirPOmO12GdYIWpS3PrODchhNfhJShnoTJ
+	 QvO/e4ZQxUD9LZiQYV4KvYlUjP49T/cf3mIzPGpDNvzaYRHOjzYXJ1RaazQWmnjRoSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018043;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZWjswxzj+qrr/hIl2H8vMi/1xCGLwSevUEJvNpY2Zts=;
-	b=hTfrD16YEplgPQnYNy5oXFoROtJyFfKSCIxXkPpOsgoEjVkPP2FDX+ratpGUVeAA4S7z
-	 IBOVk0K7rBA59YZjFgTrJAQW9BCQXvvm0181/ZSv8vSX0KJrv5JtbYPLidExwdDDrXDfv
-	 +GgL9y1tmVWGh8IziZP/qMstYkq6qHdYjAqf65IdjFTJuoY28arD+y9W+BYkfM6dIQL3o
-	 MnrDUOe25qfYh2PlxT4H1nskkEBWlVwgkQ+gOiua3pC6CjEy4EmlUAsHoTX4jABDNlr+V
-	 +fAngg3k/XPHritxqdSIcbRmEqKy+jwFfyioUkefEy4odb8ZSwlwc5bH/hZMwScd9TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+	b=V39HdRdqem5U/2mav5AyVfyFhwCZFRMRuIR7i+c3g4PnK2lz3yjJUO/rcakeK+VlK0pF
+	 deosf3BWJzHf5hfkcDuNQtMjRxeAYdN+r3ecGQr5HiV2rRWA1iFHetG9vLy4c4q9xlnWk
+	 duvlLfgRiR2gzoFJmt8LEsM76wFixedmxVF06tcmqOGC72ZQharrOOOPM6B+VwCh7v3HE
+	 Pwdgsn9RlDMi73rqMPFu3yPc9ySsvovoq4UXIehUEP9noTehiSleyiivD+O/pwL2t7OLC
+	 G5Jyr6Nt+50LT04H0JZ2gdJ2//bwKLVkKZ46XFiKUJcTaVrWYk9b+RRnkzw6bfIVePQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=qhaxuTDq;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W6l68SI/";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D6E606A31A;
-	Fri, 11 Dec 2026 19:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9322606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9322606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=qhaxuTDq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=ZWjswxzj+qrr/hIl2H8vMi/1xCGLwSevUEJvNpY2Zts=; b=qhaxuTDq+a6PQdIjbzoF/Mqi1f
-	2Kwt6zuE/7ywF7KJExkGNDOTLDc35RzlPGJhAef5UUjfQ3upjpjXSgayLyBumGfzG024v5Jim7tht
-	AsH7eoQhTAN66fQRTf9KdPj8F0caq1ENZHUL1J902/RZ0jyjKzzDwhsFD6tVScs9M8LjGZ6L0N6I1
-	h3ihfluEH27p3a35XCkic6Y8QrzYQGwcJgusjELN0DMBayEF7tK3JKptyzEOupXk4IJJ1i/xm7Xx4
-	zq2yo0XzrKMdZ1yGrjbOfsWC/syYqZkxtPyjd1KMKruxzN+JBzILMakyUpunMAACMkXH1bf19JBdu
-	3B2nL7reAqje+LdhWS0qs5C6Ef+aL/mqP0Bxm+zdX76jOcAkhFlk1tmaorbDQ2pc5bCHpBs7mkP0P
-	y4aAD1acO2tjMpcpYHxyB/pg5okGoHi+9XImiBmDJGvD2v+YIR8YDf1VhMo7vnrJSi5DsnD7g2LPJ
-	eqnxI0D5y7dJotDloyrLGYUR;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xc6Ts-00000002HzI-0Pd5;
-	Fri, 11 Dec 2026 19:40:36 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Wang Zhaolong <wangzhaolong3@outlook.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 19/19] smb: client: don't share a byte between the mid flags
-Date: Fri, 11 Dec 2026 20:38:17 +0100
-Message-ID: <2148b6b38be4ad1cf140269efc2b2b0f8349b49a.1797017646.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797017646.git.metze@samba.org>
-References: <cover.1797017646.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W6l68SI/
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1012844f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=W6l68SI/otdYpwcV43isxXV7bLKrYtldSB45xZ6MJpSWVNBGcwqCVWPt3LftghMWLT
+         J+bWcFBg4s3fqkOzbjjAa9xW4/Y05t0/JmTr/pO2l1lNJZHyBTFYYaR8QPCFwRTqo0ob
+         FVKxGZBMN+xF1VWShbWR2xvDIiVzoKhzJJx311EHflLlLt+ekOX9kIY06E+2BvGknLYw
+         h6XNNXB7kwapMZEgHFqBvYCDyAwKIi0axglFvGdSWn9JEQa+Z8QKLoTX8CZiXaxts/Nd
+         yj4RZQ6OU09Djmv0IlKWna1H9OImmOnBJyXve7zRQ8l3bPC61etd/GsTueCDPxZkmnEf
+         XDpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=tgm6EEv0cvjRC0fDlcH7kkamrqV1itUxciKJ7B8NqV4VUCEpsrCHCVybTwPOjwwc/r
+         lVAFxAFVrRKuo2uZe2wI+hsinlPzf6slEQ4os8kPcV6O6ySK/EU8R4wY0cr8vVat7XXu
+         /hLd58Mykp9GtFnlps1xIFcUFRGJ+nrZbF0QDIY5EvoPoJfh55HD4kHflNxrnkDFrnjK
+         MECRw/B8YeTMPSP3c25CJvGcLTA0n0ESzNe8BVzj33SkmbR2jgXwKB1iX52AYkvdJT4H
+         zy7dN+tcikCfBiD1dhnGuAwSbJmkX2mevHQCLDC9O7BdmSIxSVfV+9QPzRXQKxAr80Tx
+         fSBw==
+X-Forwarded-Encrypted: i=1; AL+hErGdRrnx2xTHoibEyXpY9hBhMx761eC4cGO7fnax+JXOn4sgiiMn7oTbJkNr17cKC8rhzr/+QkfXbA3XOHQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAoULq217lHcek4JWWQGalH4MOTNB1pXMtGXnc/9CENR3luOqe
+	68HBeNxvo+1cVF3nfq8/tDGl9SiDWTPJpBSKHhldIKyfY0AqrVLiUrJ3
+X-Gm-Gg: AZFdTZebV1HINikXyEtjsivo1ZIrTrlBVxudwKGtyL82t8ubpw69CtIRX5VBpi4fmAi
+	r3rvz9wUToOD7MLLDiXWMklZpX/bVNUOZWKaTNXKVgwiujuwZfxx1UpdMwaieatn2ORrTAE+vv6
+	o5GFZREbH3X1L+UdRpJdA+DTTlCZs8i/QorR76P0m1upz4JVA9/VHBDX2KEU+K2LvZXVO3qq4tn
+	HOuXrn7F2s90Jd3RbxGkLL9Ih/5Oxj6DXf0mKLYePrXlMWKgmKoeP3mmK2fxBl6qE8zeHjJ4scP
+	HFk1221MywI/4GAnTM3WvbixbfOPkrErrTDs5lz0jP2TM+Moozve4meK7FLI1tTpzCGdDlNi626
+	48n70ZQGzoCKDrKYNJZ3+6ybpDzp6XiPQiFvT6qvV8UfenC+QCUwvwXao2M6Nn5bzoRESXJdmmv
+	duC6+A4W/B770UJkshYm3j95fHz5noGSFYtHrPsl1J+ezyj+RMYNkeNrSqQyL0fybQ1TQKZnXkj
+	+LIGW1b96q41rnNF68Wba/zOb41qwfL64ZaafzwFou4ZJTx3dIY+E9FsXZ/htU04sy4X6JjWKL/
+	Thn5uCoPLHalQoiHI7OdmURGbxmhfrOTqQj8EzUtUJK7S7VJkmCEThiQZkqhDjLW+GTI3IdrKua
+	ka9E/G+iGsBTFM7BGAlOyn60A3SCDE8HvOb1Rfpzbhvl50+zWIRaROfK/C0FEnh8QCUTp1AoG2f
+	kTWBwfzE8lsazjqRPARc1Bq3yClEYXd5H+miUAAHfynxB/gvv1KZShPKkWKulHM7u+hA==
+X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
+        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
+ connection watermark
+Date: Fri, 11 Dec 2026 20:40:06 +0100
+Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,84 +94,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
+ MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
+X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+To: Miklos Szeredi <miklos@szeredi.hu>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-doc@vger.kernel.org, 
+ Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
+ virtio-fs@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-The flags of struct mid_q_entry are bitfields, which share one byte,
-but they are written under different locks: wait_cancelled under
-mid_lock, deleted_from_q under mid_queue_lock, large_buf, multiRsp,
-multiEnd and decrypted by the demultiplex thread or the decrypt offload
-work without a lock. Each write is a read-modify-write of the whole
-byte, so a concurrent write of another flag can be lost, e.g. when a
-request is interrupted while the connection is reconnected:
+Hi,
 
-CPU0                              cifsd
-__compound_send_recv()
-  wait_for_response() interrupted
-  spin_lock(&mid->mid_lock)
-  load byte (deleted_from_q=0)
-                                  cifs_abort_connection()
-                                    spin_lock(&server->mid_queue_lock)
-                                    list_move(&mid->qhead, &retry_list)
-                                    mid->deleted_from_q = true
-  store byte (wait_cancelled=1,
-              deleted_from_q=0)
-  spin_unlock(&mid->mid_lock)
-  delete_mid()
-    list_del_init(&mid->qhead)    <-- removes it from retry_list,
-                                      which cifsd walks without a lock
+A virtiofs backend can hold a host file open for each node ID until the
+guest drops its lookup references with FUSE_FORGET. These files hold
+vnode references on macOS. In the Virtualization framework setups that
+motivated this work, the VM retained descriptors after guest activity
+ended and applications outside the VM reported ENFILE. The guest can
+still have plenty of memory.
 
-Or a lost large_buf lets __release_mid() free a large response buffer
-as a small one, a lost wait_cancelled skips handle_cancelled_mid(),
-which leaks the handle of a cancelled open on the server.
+A host-side fix could release those resources earlier. Apple supplies
+the affected backend as part of its Virtualization framework. FUSE
+supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
+request queues and a high-priority queue, with no receive queue for
+that notification. A guest-set watermark can initiate ordinary eviction
+on this transport.
 
-Use plain bools, which are written separately.
+FUSE counts live guest inode objects. Above a nonzero watermark it asks
+VFS to scan unused cache entries, aiming for an eighth below the
+watermark. It backs off when the count stays high. Objects in use can
+keep the count above the target. Zero disables budget-driven reclaim.
+A later lookup of a reclaimed inode can cost another server request.
 
-Fixes: 3fd8ec2fc93b ("smb: client: smb: client: eliminate mid_flags field")
-Fixes: e3835731e169 ("smb: client: fix mid_q_entry memleak leak with per-mid locking")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Wang Zhaolong <wangzhaolong3@outlook.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+VFS keeps the memory-cgroup walk and checks the remaining demand between
+nodes and cgroups. Each request is limited to the usual superblock scan
+batch. The helper is exported to fuse only. Virtiofs exposes two device
+attributes, inodes and inode_budget. A device-local mutex protects the
+mounted connection while a sysfs callback uses it.
+
+In software-emulated guests with memory cgroups and lock dependency
+checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
+arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
+With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
+inodes. One policy write setting the watermark to 8 brought the count
+to 6 in all three guests.
+Files remained readable. A held submount retained the same connection
+setting after the original mount detached. Final unmount withdrew it.
+
+All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
+Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
+The emulated guests ran the same three patches on v7.4-rc1.
+
+  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
+            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
+  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
+            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
+  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
+            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
+            a 32-bit Arm guest with -cpu cortex-a15.
+
+On this tree, a 20,000-lookup workload gave the following increases in
+open descriptors above each run's baseline.
+
+  Host measurement                              Off  Watermark 4,096
+  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
+  macOS, VM process, after the walk          20,101            3,925
+
+With 5,000 files held open on KVM and a watermark of 1,000, the guest
+counted 5,005 inodes after the walk and 1,002 at the first sample after
+release. In one run per setting, the first walk took 21 and 16 guest
+system ticks with the watermark and 4 and 14 with the policy off.
+
+Open questions
+
+- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
+- Under software emulation an idle guest stayed above its watermark for
+  30 seconds. A further pass reclaimed entries in a traced run. Should
+  the worker recheck when inodes become unused after backoff?
+- Should inode accounting be limited to transports that expose a budget?
+- Are a connection-wide setting and a live guest inode count the right ABI?
+
+The host observations are discussed in Apple Feedback FB25936171 and
+the linked reports.
+
+https://developer.apple.com/forums/thread/741572
+https://github.com/docker/desktop-feedback/issues/218
+
+Claude opus 5.5 & fable 5.2 assisted with the original implementation
+and measurement tools.
+Codex astra 6.2 assisted with the revision, code review, builds and
+guest checks.
+I've reviewed to the best of my ability.
+
 ---
- fs/smb/client/cifsglob.h | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+Lachlan MacKenzie (3):
+      fuse: reclaim unused inodes above a connection watermark
+      virtiofs: expose an inode budget for the mounted connection
+      Documentation: virtiofs: describe the connection inode watermark
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index c9d6fe90a3a1..438c63a938d5 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1781,12 +1781,17 @@ struct mid_q_entry {
- 	spinlock_t mid_lock;
- 	/* got an interim response, under mid_queue_lock */
- 	bool interim_received;
--	bool wait_cancelled:1;  /* Cancelled while waiting for response */
--	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
--	bool large_buf:1;	/* if valid response, is pointer to large buf */
--	bool multiRsp:1;	/* multiple trans2 responses for one request  */
--	bool multiEnd:1;	/* both received */
--	bool decrypted:1;	/* decrypted entry */
-+	/*
-+	 * No bitfields, they are written under different locks or
-+	 * none, a read-modify-write of a shared byte could lose the
-+	 * update of another one.
-+	 */
-+	bool wait_cancelled;	/* Cancelled while waiting for response */
-+	bool deleted_from_q;	/* Whether Mid has been dequeued from pending_mid_q */
-+	bool large_buf;		/* if valid response, is pointer to large buf */
-+	bool multiRsp;		/* multiple trans2 responses for one request  */
-+	bool multiEnd;		/* both received */
-+	bool decrypted;		/* decrypted entry */
- };
- 
- struct close_cancelled_open {
--- 
-2.43.0
+ Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
+ Documentation/filesystems/virtiofs.rst      |  27 ++++++
+ fs/fuse/fuse_i.h                            |  24 ++++++
+ fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
+ fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
+ fs/super.c                                  |  68 +++++++++++++--
+ include/linux/fs.h                          |   2 +
+ 7 files changed, 362 insertions(+), 7 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-inode-budget-send-82647fe5b59c
+
+Best regards,
+--  
+Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
 
