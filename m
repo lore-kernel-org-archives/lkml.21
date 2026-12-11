@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982931;
-	b=TajBLqwIFIZq5yVlXHji4IwT6UcqBofidBYHjzJvypuyLDXDJZy/9Kt0S11Oqud54NWw
-	 otJvcXbiPcMDKNHqRcRIsdOkJDBjsJLoq0Dy1evHCs3XYQOnF3FtPP9qabrxEdUAWUyHw
-	 tuEGe7ab6cw/OrEoltueqKsy1MeTqIL9GsjKifPzverKHt4FXvbmFoLQnzEm4KNmCkLdE
-	 Y6B4ZwVgkUllnRQft23X9smFs/4WEEVUhf8l5MaY5TC7HVW1nqAQEQ8s50V5ovhjCpPqw
-	 bu2co5bhp4h20HG0lQBIOP6GtszQDqk4BWN6tChFUwIoZxUaxUDrerb+6uTTEAeGfDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982931;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=baFJlY82lhuOaSo45dTLqOOxzoUPiRss488p5Zia8rM=;
-	b=VvSIniV5q63LIlaxBa8DLA7sblVvUyGl7D4IRG7iG+JFGMEBdMoVLlm1Q5jjhrn9t4Mb
-	 aLF+oON1CJdVokE7keBwzejfk4N1rY/xBSjIv4MmzjvZlKjFKB0c6jMkvarZ1CGV3BKtD
-	 HQEN9zxyXanB0AtL189/p4ykG+XrtW65RVaStgos4cyKtk8X+/BcDxvbDGTvpRErBpPO9
-	 pFj7qsNmJ6e5d82w7146SNjjsfhlko2B9/SjzPxKV4wmFCIyY4KS6h64BdKDUeE7Lhygv
-	 g3RJXsL8R5WLko5+8uW0paITZSktPkl6nMlCdZ6sdCGbg9S15gebL8yPrCNTIHcvTTA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HimN8NaU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796982972;
+	b=Ft0H1A4ag2ru9CehEJNqeXAwtR+j4m5/lWEmsDS11pegj/4kRwPGtjhbVvWU9L6AJWpA
+	 OKGQ+/EG3HobpxpTJl0Uc+TK4zo1jcx1q+gO7OoItkm28sITd/00dlUteguHyDSqplVw1
+	 oeQ/ga1x+jGQKNxINyXcqbH2a+9szXvzy1iBqhNj4wbyVIsi4OYZttGQIrjCXYdOtjyY2
+	 TDFptKBV+JDHjKDY41u8/pHXsXaS/fwBgNXzEl5Y68pFk+flZ8Xd4XlpIO/t0WEzLSTyG
+	 1UETNPxMuHfIrK7xGWn+CRjLDJZqZxj3e0tlGWA2bVQXHX+gygquqePO5+OiFlhwRZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982972;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZoADAD364EyadSNrbqI9mrBKHnsKZUvjCEAE4YOO7mg=;
+	b=V9IhS9msdlUv08S0/XaGIaiuLzoA2ZFK77JfSYTVYl0y3dO5G1PZ8hQi8kNDiDUJhBU1
+	 NEsfSNqtcV4WUqSrQx0rHJAVHDKL4yGDoUgcxnjFhvOBvt2TLNfwp0ZchBcwMp+k+aL06
+	 sPi8Cu9KwjervvjPz9+p5ddiXMrACyf4d122TJcPRcmwQIk09e0wEPgAM9fhCuBcXM8K1
+	 e+UKbZehZ2L175UuqOexSXU57foJo/YdedyWgR9ZEhVprTAckAw7EXY2/SyTStdEQCO4O
+	 HEDOMdiOaTisSqYx1T2ZjQWBQIOik/LGF+0oQXykp3zmhG56k80glkGDrro/qxdd8LQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vpUolmBn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011036.outbound.protection.outlook.com [52.101.52.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B67606A32F;
-	Fri, 11 Dec 2026 09:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E19A606A681;
+	Fri, 11 Dec 2026 09:56:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E19A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HimN8NaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FEB71F0092B;
-	Fri, 11 Dec 2026 09:55:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796982930;
-	bh=baFJlY82lhuOaSo45dTLqOOxzoUPiRss488p5Zia8rM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=HimN8NaUh5GEzSzy+MPOibD/C7xiGwjiQd3zr8XoyBEJeVf+OXeS3ozGMcqd6+sIy
-	 GlOuuQY/R0Sq9jRVwXt3ufXGtMfqvSf0n6eIBA7di9FPc6GjLO5VmeCuOf9kz58MT7
-	 HQ9hDwe4aZrEEQ7rvYFHIWTXcvPZ62l5SyOl+8N4O7LSrhgkZ5BYnVy0p63SSfhLVt
-	 buiCS5k7lixSCP7I+tZ00DPl8RgXUgaFbe17V8MV0thSVi+rf+qzKFO5+/L+HT7paZ
-	 aU81y2tq50BRTfDslul68NILVn/xBJLhuMo030b868z8qQp3kIhrDjw8ps5tV+Dm5t
-	 W/Ld9LX6pUJSw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Mina Almasry <almasrymina@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
- <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
- <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
- (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 02/15] net: Add memory providers that only
- feed XDP
-In-Reply-To: <CAHS8izPM+tEHrky642cavk6bFVfTks65-rES=1+SBcBjoERZcA@mail.gmail.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-3-bjorn@kernel.org>
- <CAHS8izPM+tEHrky642cavk6bFVfTks65-rES=1+SBcBjoERZcA@mail.gmail.com>
-Date: Fri, 11 Dec 2026 10:55:28 +0100
-Message-ID: <87ik10p2en.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vpUolmBn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dqEfaDTWG311DQqGfrbZE9mSTCh9iOhU6eHajnS6izFHEpsD8jHWd59ns0jmgJZXX0Tv5VBnRMWlX3ojZ08wskfBDySX/qhc2c0/OTO8P6urK6FlMKSKTYMlJY55wjMKLYjCYXZs8JugwM/hTKVHFZ5+otxYLvbc+3U6X7YwdFWRVicFQ2aDOBBusu7ErNxLDlYA4zmK/9D5CpqXvz75dveg3ZOpmRdWTk1Ret7bKdbMDcru/oqRMeKa165ydJwpl3dCAqEv/D1lb0t0suLytyJLYosK0yBd+89CP6Zl/RXyPePindtyI+FI5/mFEiv+5y7+5SJERXrll41RXQ34Dw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZoADAD364EyadSNrbqI9mrBKHnsKZUvjCEAE4YOO7mg=;
+ b=o+ytBwtXsVwYNGpbi8b7gasDmdLUXFVES6eSaZUxMGT5h89ZbF6lL18EC1ykzPAFHAAAuFzmZU/u8/7yhCzfFjSEZv4h6eaFMqamCFYNaRipbIKwaH1XNhNNg8uambiP5OgMxpGXrE6wRDVscl2Ox7FAgTf3X8EL+dbgtjyVADUdaAAumXXbojhzZ2lI79PzF0yJc/Pru/0/v5IIbOs8kqpahWsXpUjSVYKUwMWFQIKE/pFc/V6EjBsHZWyOcHZq2U6rcAtvya7bUizfQ0JxMz6IolNC0ySvZ4e1ZcJ5UUArcJddIIF+aSoffvMmkXWDyoXXqMPKasJGH9tKOLfbvw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZoADAD364EyadSNrbqI9mrBKHnsKZUvjCEAE4YOO7mg=;
+ b=vpUolmBn++bAWfiX1T/QamAlc8e66RVNR8BXJAgLdhOHaYzu3+09UpUJ4ePWBBL+L0NJB0ODZPiKtNp4unC3Rx0RBzabrtJXKazK65kIwWPw3rB6dZkMOQ2eOdLbKu8SLT6GW4SrMKD1HEVKCMVEkf3t4qCzD+cturyruaJm+Ok=
+Received: from MW4PR03CA0018.namprd03.prod.outlook.com (2603:10b6:303:8f::23)
+ by MW6PR12MB8900.namprd12.prod.outlook.com (2603:10b6:303:244::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
+ 2026 09:56:06 +0000
+Received: from BY1PEPF0002695D.namprd05.prod.outlook.com
+ (2603:10b6:303:8f:cafe::7c) by MW4PR03CA0018.outlook.office365.com
+ (2603:10b6:303:8f::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 09:56:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BY1PEPF0002695D.mail.protection.outlook.com (10.167.244.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 09:56:06 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 03:56:00 -0600
+From: Vishal Badole <Vishal.Badole@amd.com>
+To: <ray.huang@amd.com>, <mario.limonciello@amd.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>, <perry.yuan@amd.com>, <kprateek.nayak@amd.com>,
+	<hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <lenb@kernel.org>, <peterz@infradead.org>,
+	<ricardo.neri-calderon@linux.intel.com>, <x86@kernel.org>,
+	<platform-driver-x86@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-acpi@vger.kernel.org>
+CC: Vishal Badole <Vishal.Badole@amd.com>, Mario Limonciello
+	<superm1@kernel.org>
+Subject: [PATCH v4 1/3] cpufreq: amd-pstate: Finalize prefcore before registration
+Date: Fri, 11 Dec 2026 15:25:28 +0530
+Message-ID: <20261211095530.241962-2-Vishal.Badole@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211095530.241962-1-Vishal.Badole@amd.com>
+References: <20261211095530.241962-1-Vishal.Badole@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,192 +113,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb08.amd.com
+ (10.181.42.217)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0002695D:EE_|MW6PR12MB8900:EE_
+X-MS-Office365-Filtering-Correlation-Id: 93dc2931-1a47-4106-31dd-08df576cf9a0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|7416014|376014|56012099006|11063799006|6133799003|22082099003|18002099003|261026121527099003|10067099003|261028144727099003|261022105027099003|261026140227099003|921020|261102123227099003|261021121427099003|261022075727099003|261009221227099003|261009223027099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	kLP0oVPVT67UxwteSW8bDPH/l6CbfaC4y6+mhBRDvIR3xpcrQfM69IZzQKP8GIzxKm4P1u/8A0hBErj+c7J+oV4pPbuiYrpRlU0X8hD/DeKUAKAJ7mQTN6u7ko4aplCzptzKoYSggtGz07WiDPwNKU9tp73AJ56zeBtuhmm/f8z1a+XNAvTphDI/sO6OsOndmwJIaJX82IcrSqgBePXAqkpskoBrg6DfxWO8zPjq28gP0ohanuEs+i7Hhz5RHDV/zuWjWKSOc6InwPN2Wy+Ujn+km+Qmks9gwLe+t7MlMQ2Ze+C44pWzT+DQkqpDuRJwDoQgDSR1FYYvP5s8u/IY/9S+BWfikZclNAbdVoRMSYGZqn0r7rK7Cr8VUIV/VVx4uUP9s5mZS3Fw2L0igyE1Y1VSrY1ow+X7+4LmaKEjb1suAcPMOKDc1BL+DFsu0yPqE434Ys5szzQDHSHdr2BBV55IRmTPo+Q/bTv9fBGPN58qzRxYzl0xjVfp+2WPlCfnMOJJdsn4Z8/mYHgVabjxk2V/qfsokIt/4xxqX6ntWD8c3pxE18QqFp4gnSyA7XkPsSj0RuU6Ol62JZAhlkirC2G9tBoHkjv9MZfJvUFVyFVDXH+hKwQoBkzRIyLz2l05szG3BaGNFEt8uf57G8CRciFT7laRXZjMESmncZjb6PSjiKAhZBSWoI0rilcIqorZoiwbcK3hjrhBNNyQiGDpM2M5y3mZzdqICVv8p0GhWEh4RuE7NToNCSZb0GaUoTAj
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(7416014)(376014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(261026121527099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(921020)(261102123227099003)(261021121427099003)(261022075727099003)(261009221227099003)(261009223027099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	NcE2jHQWSkasU5XXrFKUsulCeZuFvZGDWQUSHrq3zwuX7p2l/7VuY8+HJ2dyftq+8xLoiHy0pjqRFv25SvfYQGsnxEzJOkL9tPvnpBiBZAm1VyQrt66uj/JpUD3urVsjvsVn9c94vIm77ZD4Hg1Nbbp30qVQbeylrw4u1HlkSMRlxzCS8drdhMubM/zfRaBFr2iyLNGT1QuT2cuZ51kNdnJ+wjs+EsFmGz7fRrsPNQSg8bnREeBH7nfBL2A0YsK2tLJ3xSm9ArF+Qv+Y/Z3JENtZKFXosrglySSuo06H5H4uvBQPVp344nOTX9K++KaQ1ktRDdtAro8Mo6Tzu+Vu8XF1PU71gJnUovcNdNYf9gYbvtXYJkRGom908rMu3jGMGtJjjJtf816Z+8QsJEdXP2GPJahZGhLurhT2d3tN98QSMA+bb6N6rM5YeoWgsnWW
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 09:56:06.5009
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 93dc2931-1a47-4106-31dd-08df576cf9a0
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0002695D.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8900
 
-Mina Almasry <almasrymina@google.com> writes:
+The choice between amd-hfi and preferred-core scheduling applies to the
+whole system. However, the HFI check currently runs during per-CPU
+initialization and clears the global amd_pstate_prefcore flag.
 
-> On Fri, Dec 4, 2026 at 8:28=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kerne=
-l.org> wrote:
->>
->> So far, the core requires header split for memory providers and
->> refuses native XDP next to them, as they serve payload to the stack.
->> The AF_XDP provider later in this series feeds only XDP.
->>
->> Let a provider declare itself XDP-only with MP_XDP_ONLY, which lifts
->> both rules. Drivers opt in with PP_FLAG_ALLOW_XDP_ONLY_NETMEM, and the
->> install fails on others.
->>
->> The provider takes no lock. With the flag, the driver lets one context
->> at a time use the queue's buffers, its NAPI or an operation that runs
->> only while that NAPI cannot use the rings. It runs that NAPI once
->> after the queue starts, so that a queue that starts with FILL empty
->> asks for a wakeup, and passes the buffers only to the queue's AF_XDP
->> socket.
->>
->> Add netif_rxq_has_xdp_only_mp() for drivers that size a queue before
->> its page pools exist.
->>
->> Until now, classic zero copy could not bind next to any provider of
->> the device. Refuse it only next to providers that block native XDP.
->>
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
->> ---
->>
->> Notes (v2changes):
->>     Changes in v2:
->>     - Fold in v1 patch 11, netif_rxq_has_xdp_only_mp(), which drivers
->>       call before the page pools of a queue exist.
->>     - Refuse classic zero copy, also through netkit, only next to
->>       providers that block native XDP, so that it binds next to an
->>       XDP-only provider on another queue of the device, in either order
->>       (Sashiko).
->>     - Say that the private data of such a provider starts with its
->>       net_iov area, and that a driver that sets the flag lets one context
->>       at a time use the buffers of the queue and runs its NAPI once after
->>       a start, as the provider takes no lock.
->>     - Say in a comment that the core counts an XDP-only provider as
->>       unreadable.
->>
->>  drivers/net/netkit.c                    |  2 +-
->>  include/linux/netdevice.h               |  1 +
->>  include/net/netdev_queues.h             |  1 +
->>  include/net/page_pool/helpers.h         |  4 +-
->>  include/net/page_pool/memory_provider.h | 19 +++++++++
->>  include/net/page_pool/types.h           | 23 ++++++++++-
->>  net/core/dev.c                          | 21 +++++++++-
->>  net/core/netdev_rx_queue.c              | 51 +++++++++++++++++++++----
->>  net/core/page_pool.c                    | 16 ++++++--
->>  net/ethtool/rings.c                     |  5 ++-
->>  net/xdp/xsk_buff_pool.c                 |  2 +-
->>  11 files changed, 126 insertions(+), 19 deletions(-)
->>
->> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
->> index 82e608e733d9..b1f8e3b9292a 100644
->> --- a/drivers/net/netkit.c
->> +++ b/drivers/net/netkit.c
->> @@ -289,7 +289,7 @@ static int netkit_xsk(struct net_device *dev, struct=
- netdev_bpf *xdp)
->>                 ret =3D -EOPNOTSUPP;
->>                 goto out;
->>         }
->> -       if (!create || !dev_get_min_mp_channel_count(phys))
->> +       if (!create || !dev_mp_blocks_xdp(phys))
->>                 ret =3D phys->netdev_ops->ndo_bpf(phys, &xdp_lower);
->>  out:
->>         netdev_unlock(phys);
->> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
->> index 694b6d29f680..9e542d793df7 100644
->> --- a/include/linux/netdevice.h
->> +++ b/include/linux/netdevice.h
->> @@ -4459,6 +4459,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev);
->>  u32 dev_xdp_prog_id(struct net_device *dev, enum bpf_xdp_mode mode);
->>
->>  u32 dev_get_min_mp_channel_count(const struct net_device *dev);
->> +bool dev_mp_blocks_xdp(const struct net_device *dev);
->>
->>  int __dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
->>  int dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
->> diff --git a/include/net/netdev_queues.h b/include/net/netdev_queues.h
->> index c5335e935b7d..813388778797 100644
->> --- a/include/net/netdev_queues.h
->> +++ b/include/net/netdev_queues.h
->> @@ -235,6 +235,7 @@ void netdev_queue_config(struct net_device *dev, int=
- rxq,
->>                          struct netdev_queue_config *qcfg);
->>
->>  bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int r=
-xq_idx);
->> +bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq=
-_idx);
->>
->>  /**
->>   * DOC: Lockless queue stopping / waking helpers.
->> diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/hel=
-pers.h
->> index 28635ce9454e..e3cca0a8efa1 100644
->> --- a/include/net/page_pool/helpers.h
->> +++ b/include/net/page_pool/helpers.h
->> @@ -513,7 +513,9 @@ static inline void page_pool_nid_changed(struct page=
-_pool *pool, int new_nid)
->>   * kernel. This will only be the case if user space bound a memory prov=
-ider (mp)
->>   * which returns unreadable memory to the queue served by the page pool.
->>   * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
->> - * this helper will return false. See also netif_rxq_has_unreadable_mp(=
-).
->> + * this helper will return false. An XDP-only mp is unreadable here too,
->> + * though netif_rxq_has_unreadable_mp() leaves it out, as its queue nee=
-ds
->> + * no header split.
->>   *
->>   * Return: true if memory allocated by the page pool may be unreadable
->>   */
->> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_=
-pool/memory_provider.h
->> index bceb5f7740e2..ae300f9504d0 100644
->> --- a/include/net/page_pool/memory_provider.h
->> +++ b/include/net/page_pool/memory_provider.h
->> @@ -19,6 +19,24 @@ struct sk_buff;
->>   * Per-provider custom logic must be delegated to memory_provider_ops r=
-ather
->>   * than handled directly in page_pool core code.
->>   */
->> +
->> +/**
->> + * enum mp_flags - how a memory provider differs from the default
->> + * @MP_XDP_ONLY: Only XDP consumes the buffers: they never reach the st=
-ack.
->> + *     They back the RX page pools of the queue that set
->> + *     %PP_FLAG_ALLOW_XDP_ONLY_NETMEM, so header split is not needed, a=
-nd
->> + *     native XDP may run next to them.
->> + *     XDP may read them, but userspace may write them at any time,
->> + *     so the kernel must keep its own data out of them.
->> + *     The core finds the &net_iov_area of such a provider at the start
->> + *     of &page_pool.mp_priv, which must point to a struct that begins
->> + *     with one. The driver uses the buffers of the queue from one
->> + *     context at a time, see %PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
->> + */
->> +enum mp_flags {
->> +       MP_XDP_ONLY             =3D BIT(0),
->> +};
->> +
->
-> My gut feeling is that this is a bad violation of layering and
-> separation of concerns. mp's are meant to be (and should be) dumb
-> memory providers. Even the pp - a higher level allocator - never puts
-> restrictions on where the mem allocated from it goes :(
+Move the check to amd_pstate_init(), after preferred-core detection and
+before driver registration.
 
-The provider supplies and recycles the buffers. It doesn't decide where
-a packet goes. The reason to use page_pool is to let the driver fill its
-normal RX ring from UMEM without a second AF_XDP receive path.
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
+---
+ drivers/cpufreq/amd-pstate.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-You're right that this series does put the restriction in the provider
-ops as MP_XDP_ONLY. Queue setup uses it to allow native XDP without
-requiring header split, and XDP uses it to enforce where the buffers can
-go.
+diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+index 4bedfbfc18b66..3e0308f644778 100644
+--- a/drivers/cpufreq/amd-pstate.c
++++ b/drivers/cpufreq/amd-pstate.c
+@@ -956,13 +956,6 @@ static void amd_pstate_init_prefcore(struct amd_cpudata *cpudata)
+ 	if (!amd_pstate_prefcore)
+ 		return;
+ 
+-	/* should use amd-hfi instead */
+-	if (cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
+-	    IS_ENABLED(CONFIG_AMD_HFI)) {
+-		amd_pstate_prefcore = false;
+-		return;
+-	}
+-
+ 	cpudata->hw_prefcore = true;
+ 
+ 	/* Priorities must be initialized before ITMT support can be toggled on. */
+@@ -2438,6 +2431,10 @@ static int __init amd_pstate_init(void)
+ 			return ret;
+ 	}
+ 
++	if (cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
++	    IS_ENABLED(CONFIG_AMD_HFI))
++		amd_pstate_prefcore = false;
++
+ 	ret = amd_pstate_register_driver(cppc_state);
+ 	if (ret) {
+ 		pr_err("failed to register with return %d\n", ret);
+-- 
+2.34.1
 
-I'll try putting the "destination rule" on the XSK binding instead.
-Then, only the queue's receiving XSK can take the original UMEM buffers.
-That way, if devmem or io_uring gains XDP support later, letting XDP
-read the bytes doesn't also impose AF_XDP's redirect rule.
-
-> And what does 'they never reach the stack' concretely mean? Will these
-> net-iovs never be part of an sk_buff? How are we going to make sure
-> that never happens in posterity? Add checks to every callsite that
-> adds a frag to an skb that it's one that can be added? Or is there an
-> easily-maintainable way to do this I'm not aware of?
-
-It means the original UMEM buffer doesn't become an skb head or frag.
-The bind requires a native XDP program, which can't be detached while
-the queue uses UMEM. XDP turns PASS and TX into drops, and redirect can
-only hand the buffer to the queue's own XSK. The common skb and
-xdp_frame conversion helpers also reject it.
-
-I'd keep those checks where the buffer leaves XDP, rather than add one
-to every skb frag caller. If we add PASS later, the stack gets a copy,
-not the original buffer.
-
-
-Bj=C3=B6rn
