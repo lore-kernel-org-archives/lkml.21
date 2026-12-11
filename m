@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957292;
-	b=CtkKCSrhmVUKkWtknkovDL1ntFNfk50I+vWqvzVqf7PYq6svQy2K4PIdo5119Gj+FzhP
-	 UHs5ekob5eeJqYskh2wN0E3BC1Ak170qvUdmV/I7SZLgFZPbfAP1+T4B1mlKh5UkHGwcB
-	 YZ4N3nPEnRDAxvdfd8uDilxzzkmTg8f5Zwu9oRUPq+LkTCl/sjleUtxpu5/ZbG9Yijgni
-	 cV9pNW4MigFO0C8v5FL5Y7NzU95Rln3jt834t9tDnLvVq3+ajqvjW9RWlSmmsjl/ayOiB
-	 eHIww9Y5Ie9QXA+5wlBPOFZxz85a0bV9WApqv3v5t3tTCo7s9oa5TGB8ODm/M750E0w==
+	t=1796957295;
+	b=bC3SPXKJl7ys+k854oI6MjQksqg318tGeV/vyfkNhBd5pPPyOkSdDsjCMeE8lJMldSK1
+	 Y6FeAqwgiykpJgggV6Zr90PNP6BMSDHWVcJ8TUVDgq+rs3CgVjEXNkxd/VoAQj7F1601R
+	 JHjgHfK44g+uitiHepMUxUaJSFl716bbdV37kuiBrR/0yqKkoYgsrBaIJc/Sr4Bc6e4lY
+	 qBPOiG7M10EXMiOJRLGIVZ8tOLu4h0TrSDuYzOjwQ4QcAo0Da5wvL+AAzuQKfQIg1Ec+Z
+	 LJIv1zk6Vi+NkUinBrMsrj3YuCUlDpMnQFfZ7GzvnxevMKmjZc6SzaewxeQzg0pS2eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957295;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=aIk9wXO20RIMyVyFhrvxgC1yHIoLBa2ISEvveOLeqGA=;
-	b=sH1MV0gWpELyXpJS8xlIYT3hBOpPhWy+RrtZevwybeb2VSHDvhkD7DYpzgoRxdYtlrWY
-	 rQBYbmLIQJvqB94p88B7c67trLqkBd3lmdwbUOW+1y2yf48AIn3PsjNSp8++i0lv7xT8t
-	 K1wEjPR0PyEhSqu8e2Q7MtyNFzmM3LswvQls42/VD5/0BmvpyINXPirWksZCj9fXhQP63
-	 tkyqix+Mf7IXbq9VptwmyBRO+VYTK/hNUN1LryuvtWPo40nakevXmBYePf1olxgSB/CPy
-	 qSx4hM0s3cxK55+t/KJVtzACsyqKqNc3HDlBC/hvENSGu3NTEhVEWhEyFGE26hq1Vfg==
+	bh=k4PcYV8FKoMtSRCb977i3VASjARnNksO/lMusHduTic=;
+	b=iIxpsF8GLHFGgA7ypo0qHTbInGv4YObcq7+jLQ6eBGamASlHoePRhs61sFioC/ihaftw
+	 6djOb5JDwlbl8mu3GeXF9NDO8pN41iY0UeaI5STnuosE0sp7ehbaJsuDOZMGNSZtWGIdC
+	 GBJITSguzkG5Lsjtcaz4DtCcN4hrYFG8TYgBqbGJcBOJCkFkQCkm//QOwo7I2b+FfBXj+
+	 kUNAhg+6XJbwsVBqjja7NUgVUdeBQ0rWOKp2qe0w6kTxGz8lm9vTMH5/+HOfOKrW/pOEv
+	 adOvztBCE1JcBwnv4P1KJctfJ0aK08GDOSslJjwYOaFj6Yxs8vSygPCALH/q33+e3wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SiIaMbXg;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SgPrJJlc;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657DB606A329;
-	Fri, 11 Dec 2026 02:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657DB606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D68606A68F;
+	Fri, 11 Dec 2026 02:48:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D68606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SiIaMbXg
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SgPrJJlc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957301; x=1828493301;
+  t=1796957303; x=1828493303;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=tdTc8FYZPFUeNWEJoRUkionW4Tseo+GA0lMHbU4iZlM=;
-  b=SiIaMbXgivaiy90JcyMQ5yx0D8YbZEX9wrTvlySYW2vXZOmTOpI8EreT
-   nc8A7V2Mh39100qV+0lLfyGTHqxDBcJcyGKINN/xQcHIVXHje2a/P8yAU
-   CXucAoI1yg/VBUDrKca754adqisQWYCEFYVXL4VYxBUij+a3e3g3noG3p
-   iauRKGOUjj+w+Ch2grWNkx34WRq9sSLP9t2pt0CRkKHqeO09U8wht2eXl
-   fq8h+cYjVwtO1qkKrDwP7tQR7F4xxn5OpQjCTHO9cc/d2WUck6i5PnOq0
-   7QIeI0WStJkZcal+JGXcHsx4RM++Po1N4NzAK9yj5+5SnfhjeaPAwsag4
-   w==;
-X-CSE-ConnectionGUID: OB3y6F/PRrquZepqvUDxwA==
-X-CSE-MsgGUID: SNGsypRfQjiHOEA7Vx1Qxg==
+  bh=JJwRGmHIacZ2ifLin2wKnp52Bg6vd8f8ijBGo+rjuHU=;
+  b=SgPrJJlc/UM+z0VOpQWyrlDwsSLrv/BQrjNUTvfOGnQHA/LWndJH3wqG
+   mATIQ/2ATRpPHjc6px6c/9LOKrUqpjObUoh2hhGaR9L66ptoqsXtlbjMC
+   P1dYl+x4QzjjWBcXI583nFTojRLwwjdyB8HvS22RjmaH3+rBjqZE2QZK8
+   DzuDmUEij62XHmG5wVmrqHvPMl8x1ii58tFhul6ShBnnFxhnTl1lkhgxv
+   l8PnHyXbljBZKiglEk+9zn3lXMHbMlDRTVqRr6pl2NQ15mocre0gdHOeK
+   /j2LLF4Mfubq452Wk4SpbHByY/W4nF/1Zee5vwFnq7Q74wjhP2SjJL3/K
+   A==;
+X-CSE-ConnectionGUID: z9FbXxe5Thq2q4BRN12CBQ==
+X-CSE-MsgGUID: xmK0ZL5uS/usxX5m5biUNA==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="299174557"
+   d="scan'208";a="67764758"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:15 -0700
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:16 -0700
 Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
  chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:48:05 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 19:48:07 -0700
 Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
  (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:48:04 -0700
+ Transport; Thu, 10 Dec 2026 19:48:06 -0700
 From: <Tristram.Ha@microchip.com>
 To: Woojung Huh <woojung.huh@microchip.com>, Dipinder Chhabra
 	<dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
-	<olteanv@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+	<olteanv@gmail.com>
 CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, Tristram Ha <tristram.ha@microchip.com>
-Subject: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ IBA transport
-Date: Thu, 10 Dec 2026 18:49:18 -0800
-Message-ID: <20261211024928.12686-2-Tristram.Ha@microchip.com>
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, Tristram Ha
+	<tristram.ha@microchip.com>
+Subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
+Date: Thu, 10 Dec 2026 18:49:21 -0800
+Message-ID: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211024928.12686-1-Tristram.Ha@microchip.com>
 References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
@@ -91,138 +92,1048 @@ Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-Describe a KSZ9897 managed through Microchip in-band access frames on
-its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
-document the optional management destination address and security
-constraints.
+Add a platform transport which carries KSZ9897 register reads and writes
+in Microchip in-band access Ethernet frames.  The DSA CPU-port ethernet
+phandle identifies a fixed conduit, avoiding a separate SPI, I2C, or MDIO
+connection.
+
+Validate complete replies against the per-switch MAC addresses, sequence,
+command, format, status, and expected tail-tag state.
+Serialize transactions, recover across warm-boot tail-tag state, and
+unwind the conduit and receive paths on every failure and removal path.
+
+Note the complete IBA driver is broken into several patches for easy
+review.
+
+Note the KSZ9897 evaluation board paired with a LAN7801 USB Ethernet
+controller is the board that needs this IBA driver to run.  For other
+switches like KSZ9477 or KSZ9563 it requires additional access
+mechanism to setup the switch because of hardware configuration and bug.
+They are included in the driver hardware list because they can be used
+to verify the driver.
+
+The current IBA driver uses an IBA request for each register read or
+write, which is very inefficient.  The benefit of using IBA is a single
+request can be used to access MAC and VLAN tables and program PTP
+registers for quick response, but this requires implementing such
+functions specifically for IBA.  Since each switch driver has its own
+DSA hooks it is easier to do the implementation in the future.
 
 Assisted-by: Codex:gpt-5
 Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
 Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
 ---
- .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 101 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+ drivers/net/dsa/microchip/Kconfig   |  15 +
+ drivers/net/dsa/microchip/Makefile  |   1 +
+ drivers/net/dsa/microchip/ksz_iba.c | 923 ++++++++++++++++++++++++++++
+ drivers/net/dsa/microchip/ksz_iba.h |  30 +
+ 4 files changed, 969 insertions(+)
+ create mode 100644 drivers/net/dsa/microchip/ksz_iba.c
+ create mode 100644 drivers/net/dsa/microchip/ksz_iba.h
 
-diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+diff --git a/drivers/net/dsa/microchip/Kconfig b/drivers/net/dsa/microchip/Kconfig
+index 75c9b2114afd..083304b5bdf4 100644
+--- a/drivers/net/dsa/microchip/Kconfig
++++ b/drivers/net/dsa/microchip/Kconfig
+@@ -22,6 +22,21 @@ config NET_DSA_MICROCHIP_KSZ9477_I2C
+ 	help
+ 	  Select to enable support for registering switches configured through I2C.
+ 
++config NET_DSA_MICROCHIP_KSZ_IBA
++	tristate "KSZ9897 in-band management transport"
++	depends on NET_DSA_MICROCHIP_KSZ_COMMON
++	depends on OF
++	select REGMAP
++	help
++	  Select to register a device-tree described KSZ9897 switch using
++	  Ethernet in-band access. The switch is a normal platform device and
++	  discovers its Ethernet conduit from the standard ethernet phandle on
++	  its sole DSA CPU port. The dedicated conduit is kept running for IBA
++	  register access after bootstrap.
++
++	  To compile this driver as a module, choose M here. The module will be
++	  called ksz_iba.
++
+ config NET_DSA_MICROCHIP_KSZ_SPI
+ 	tristate "KSZ series SPI connected switch driver"
+ 	depends on NET_DSA_MICROCHIP_KSZ_COMMON && SPI
+diff --git a/drivers/net/dsa/microchip/Makefile b/drivers/net/dsa/microchip/Makefile
+index e75f17888f75..4d9aad2e1838 100644
+--- a/drivers/net/dsa/microchip/Makefile
++++ b/drivers/net/dsa/microchip/Makefile
+@@ -10,6 +10,7 @@ ksz_switch-objs += ksz_ptp.o
+ endif
+ 
+ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ9477_I2C)	+= ksz9477_i2c.o
++obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ_IBA)		+= ksz_iba.o
+ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ_SPI)		+= ksz_spi.o
+ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ8863_SMI)	+= ksz8863_smi.o
+ obj-$(CONFIG_NET_DSA_MICROCHIP_LAN9645X)	+= lan9645x/
+diff --git a/drivers/net/dsa/microchip/ksz_iba.c b/drivers/net/dsa/microchip/ksz_iba.c
 new file mode 100644
-index 000000000000..88f90f72d757
+index 000000000000..bd410e350362
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-@@ -0,0 +1,100 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/dsa/microchip,ksz-iba.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/net/dsa/microchip/ksz_iba.c
+@@ -0,0 +1,923 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Microchip KSZ9897 register access through in-band management
++ */
 +
-+title: Microchip KSZ9897 Ethernet switch accessed using IBA
++#include <linux/completion.h>
++#include <linux/device.h>
++#include <linux/dsa/ksz_common.h>
++#include <linux/etherdevice.h>
++#include <linux/list.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/net.h>
++#include <linux/netdevice.h>
++#include <linux/of.h>
++#include <linux/of_device.h>
++#include <linux/of_irq.h>
++#include <linux/of_net.h>
++#include <linux/platform_device.h>
++#include <linux/random.h>
++#include <linux/regmap.h>
++#include <linux/rtnetlink.h>
++#include <linux/skbuff.h>
++#include <linux/unaligned.h>
++#include <linux/workqueue.h>
++#include <kunit/visibility.h>
++#include <net/dsa.h>
 +
-+maintainers:
-+  - Woojung Huh <Woojung.Huh@microchip.com>
++#include "ksz_common.h"
++#include "ksz_iba.h"
++#include "ksz9477.h"
++#include "ksz9477_reg.h"
 +
-+description:
-+  The Microchip KSZ9897 supports an in-band access (IBA) protocol carried by
-+  Ethernet frames. The switch is a platform-described DSA device. Its CPU
-+  port's standard ethernet phandle identifies the conduit net device. The
-+  switch must describe exactly one CPU port and that port must contain the
-+  ethernet phandle. The controller and switch must have a fixed,
-+  non-hot-pluggable connection dedicated to IBA. Board straps or boot firmware
-+  must select that DSA CPU port as the switch's hardware IBA ingress port. The
-+  driver verifies the selection and rejects registration on a mismatch. IBA
-+  does not authenticate commands or replies, so the selected CPU-port link
-+  must not be exposed to untrusted peers.
++#define KSZ_IBA_FORMAT			0x9800
++#define KSZ_IBA_CODE_NORMAL		1
++#define KSZ_IBA_MODE			1
++#define KSZ_IBA_LENGTH			36
++#define KSZ_IBA_FRAME_LENGTH		ETH_ZLEN
++#define KSZ_IBA_RETRIES			3
++#define KSZ_IBA_TIMEOUT			msecs_to_jiffies(800)
++#define KSZ_IBA_TAIL_TAG_LENGTH		sizeof(__be16)
++#define KSZ_IBA_RESPONSE_TAG_LENGTH	1
++#define KSZ_IBA_TAIL_TAG_LOOKUP		BIT(10)
 +
-+allOf:
-+  - $ref: dsa.yaml#/$defs/ethernet-ports
++/*
++ * IBA frame layout, excluding the Ethernet FCS. See the KSZ9897 data sheet,
++ * "In-Band Management". Requests and bootstrap responses are padded to
++ * ETH_ZLEN. Responses add one source-port byte once tail tagging is enabled.
++ *
++ *   0..5   destination MAC	18..19 format
++ *   6..11  source MAC		20..21 reserved
++ *   12..13 EtherType		22..23 response code
++ *   14     mode		24..27 command/address
++ *   15     sequence		28..31 value
++ *   16..17 IBA length		32..59 padding, 60 source port
++ */
++#define KSZ_IBA_MODE_OFFSET		14
++#define KSZ_IBA_SEQUENCE_OFFSET		15
++#define KSZ_IBA_LENGTH_OFFSET		16
++#define KSZ_IBA_FORMAT_OFFSET		18
++#define KSZ_IBA_CODE_OFFSET		22
++#define KSZ_IBA_COMMAND_OFFSET		24
++#define KSZ_IBA_VALUE_OFFSET		28
++#define KSZ_IBA_CMD_SHIFT		29
++#define KSZ_IBA_CMD_BYTE_0		BIT(27)
++#define KSZ_IBA_CMD_BYTE_1		BIT(26)
++#define KSZ_IBA_CMD_BYTE_2		BIT(25)
++#define KSZ_IBA_CMD_BYTE_3		BIT(24)
++#define KSZ_IBA_CMD_16			(KSZ_IBA_CMD_BYTE_0 | \
++					 KSZ_IBA_CMD_BYTE_1)
++#define KSZ_IBA_CMD_32			(KSZ_IBA_CMD_16 | \
++					 KSZ_IBA_CMD_BYTE_2 | \
++					 KSZ_IBA_CMD_BYTE_3)
++#define KSZ_IBA_ADDR_MASK		GENMASK(23, 0)
 +
-+properties:
-+  compatible:
-+    enum:
-+      - microchip,ksz9897-iba
-+      - microchip,ksz9896-iba
-+      - microchip,ksz9567-iba
-+      - microchip,ksz8567-iba
-+      - microchip,ksz9477-iba
-+      - microchip,ksz9563-iba
-+      - microchip,ksz8563-iba
++struct ksz_iba;
 +
-+  microchip,iba-destination-mac-address:
-+    $ref: /schemas/types.yaml#/definitions/uint8-array
-+    minItems: 6
-+    maxItems: 6
-+    description:
-+      Valid unicast destination address used for IBA request frames. The
-+      all-zero address and multicast addresses are invalid. If omitted, the
-+      Microchip IBA default address 00:10:a1:ff:ff:ff is used.
++struct ksz_iba_regmap {
++	struct ksz_iba *iba;
++	unsigned int width;
++};
 +
-+  mdio:
-+    $ref: /schemas/net/mdio.yaml#
++struct ksz_iba {
++	struct list_head list;
++	struct platform_device *pdev;
++	struct net_device *conduit;
++	struct ksz_device *swdev;
++	struct ksz_iba_regmap map[__KSZ_NUM_REGMAPS];
++	struct packet_type packet_type;
++	/* transfer_lock serialises register operations, which are
++	 * request/response transactions sharing one sequence counter.
++	 */
++	struct mutex transfer_lock;
++	/* response_lock protects waiting, expected_*, and response_value
++	 * below against the receive path, which runs in softirq context.
++	 */
++	spinlock_t response_lock;
++	struct completion response_done;
++	u32 expected_command;
++	u32 response_value;
++	u8 destination[ETH_ALEN];
++	u8 sequence;
++	u8 expected_destination[ETH_ALEN];
++	u8 expected_sequence;
++	u32 cpu_port;
++	bool expected_tail_tagging;
++	bool waiting;
++	bool tail_tagging;
++	bool stopping;
++	bool registered;
++	bool packet_type_registered;
++	bool conduit_opened;
++};
 +
-+required:
-+  - compatible
++static LIST_HEAD(ksz_iba_instances);
++static DEFINE_MUTEX(ksz_iba_instances_lock);
 +
-+unevaluatedProperties: false
++static const struct of_device_id ksz_iba_dt_ids[] = {
++	{
++		.compatible = "microchip,ksz9897-iba",
++		.data = &ksz_switch_chips[KSZ9897],
++	},
++	{
++		.compatible = "microchip,ksz9896-iba",
++		.data = &ksz_switch_chips[KSZ9896],
++	},
++	{
++		.compatible = "microchip,ksz9567-iba",
++		.data = &ksz_switch_chips[KSZ9567],
++	},
++	{
++		.compatible = "microchip,ksz8567-iba",
++		.data = &ksz_switch_chips[KSZ8567],
++	},
++	{
++		.compatible = "microchip,ksz9477-iba",
++		.data = &ksz_switch_chips[KSZ9477],
++	},
++	{
++		.compatible = "microchip,ksz9563-iba",
++		.data = &ksz_switch_chips[KSZ9563],
++	},
++	{
++		.compatible = "microchip,ksz8563-iba",
++		.data = &ksz_switch_chips[KSZ8563],
++	},
++	{ }
++};
++MODULE_DEVICE_TABLE(of, ksz_iba_dt_ids);
 +
-+examples:
-+  - |
-+    usb_eth: usb-ethernet {
-+        compatible = "usb424,7801";
++static const struct regmap_config ksz_iba_regmap_config[] = {
++	[KSZ_REGMAP_8] = {
++		.name = "8",
++		.reg_bits = 16,
++		.val_bits = 8,
++		.reg_stride = 1,
++		.max_register = U16_MAX,
++		.cache_type = REGCACHE_NONE,
++		.lock = ksz_regmap_lock,
++		.unlock = ksz_regmap_unlock,
++	},
++	[KSZ_REGMAP_16] = {
++		.name = "16",
++		.reg_bits = 16,
++		.val_bits = 16,
++		.reg_stride = 1,
++		.max_register = U16_MAX,
++		.cache_type = REGCACHE_NONE,
++		.lock = ksz_regmap_lock,
++		.unlock = ksz_regmap_unlock,
++	},
++	[KSZ_REGMAP_32] = {
++		.name = "32",
++		.reg_bits = 16,
++		.val_bits = 32,
++		.reg_stride = 1,
++		.max_register = U16_MAX,
++		.cache_type = REGCACHE_NONE,
++		.lock = ksz_regmap_lock,
++		.unlock = ksz_regmap_unlock,
++	},
++};
 +
-+        fixed-link {
-+            speed = <1000>;
-+            full-duplex;
-+        };
++static u32 ksz_iba_size(unsigned int width, u32 reg)
++{
++	switch (width) {
++	case 8:
++		return KSZ_IBA_CMD_BYTE_0 >> (reg & 3);
++	case 16:
++		if (reg & 2)
++			return KSZ_IBA_CMD_16 >> 2;
++		if (reg & 1)
++			return KSZ_IBA_CMD_16 >> 1;
++		return KSZ_IBA_CMD_16;
++	default:
++		return KSZ_IBA_CMD_32;
++	}
++}
 +
-+    };
++VISIBLE_IF_KUNIT
++u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
++{
++	switch (width) {
++	case 8:
++		return (value & 0xff) << ((3 - (reg & 3)) * 8);
++	case 16:
++		value &= 0xffff;
++		if (!(reg & 2))
++			value <<= (reg & 1) ? 8 : 16;
++		return value;
++	default:
++		return value;
++	}
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
 +
-+    ethernet-switch {
-+        compatible = "microchip,ksz9897-iba";
++VISIBLE_IF_KUNIT
++u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
++{
++	switch (width) {
++	case 8:
++		return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
++	case 16:
++		if (!(reg & 2))
++			value >>= (reg & 1) ? 8 : 16;
++		return value & 0xffff;
++	default:
++		return value;
++	}
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
 +
-+        mdio {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
++VISIBLE_IF_KUNIT
++u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
++{
++	return (operation << KSZ_IBA_CMD_SHIFT) |
++	       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
 +
-+            ethernet-phy@0 {
-+                reg = <0>;
-+            };
-+        };
++VISIBLE_IF_KUNIT
++unsigned int ksz_iba_attempts(unsigned int operation)
++{
++	return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
 +
-+        ethernet-ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
++VISIBLE_IF_KUNIT
++int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
++{
++	if (!(control & SW_IBA_ENABLE))
++		return -ENODEV;
 +
-+            port@0 {
-+                reg = <0>;
-+                label = "sw0p1";
-+            };
++	if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
++		return -EINVAL;
 +
-+            port@6 {
-+                reg = <6>;
-+                ethernet = <&usb_eth>;
-+                phy-mode = "rgmii";
++	return 0;
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
 +
-+                fixed-link {
-+                    speed = <1000>;
-+                    full-duplex;
-+                };
-+            };
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 70be821a1bb3..bb9e7de15b2a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18261,6 +18261,7 @@ M:	Woojung Huh <woojung.huh@microchip.com>
- M:	UNGLinuxDriver@microchip.com
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
- F:	Documentation/devicetree/bindings/net/dsa/microchip,ksz.yaml
- F:	Documentation/devicetree/bindings/net/dsa/microchip,lan937x.yaml
- F:	drivers/net/dsa/microchip/*
++static struct sk_buff *ksz_iba_request(struct ksz_iba *iba, u32 command,
++				       u32 value, u8 sequence,
++				       const u8 source[ETH_ALEN])
++{
++	struct sk_buff *skb;
++	u8 *frame;
++
++	skb = alloc_skb(LL_RESERVED_SPACE(iba->conduit) +
++			KSZ_IBA_FRAME_LENGTH + KSZ_IBA_TAIL_TAG_LENGTH,
++			GFP_KERNEL);
++	if (!skb)
++		return NULL;
++
++	skb_reserve(skb, LL_RESERVED_SPACE(iba->conduit));
++	frame = skb_put_zero(skb, KSZ_IBA_FRAME_LENGTH);
++	ether_addr_copy(frame, iba->destination);
++	ether_addr_copy(frame + ETH_ALEN, source);
++	put_unaligned_be16(KSZ_IBA_ETHERTYPE, frame + 12);
++	frame[KSZ_IBA_MODE_OFFSET] = KSZ_IBA_MODE;
++	frame[KSZ_IBA_SEQUENCE_OFFSET] = sequence;
++	put_unaligned_be16(KSZ_IBA_LENGTH, frame + KSZ_IBA_LENGTH_OFFSET);
++	put_unaligned_be16(KSZ_IBA_FORMAT, frame + KSZ_IBA_FORMAT_OFFSET);
++	put_unaligned_be16(KSZ_IBA_CODE_NORMAL, frame + KSZ_IBA_CODE_OFFSET);
++	put_unaligned_be32(command, frame + KSZ_IBA_COMMAND_OFFSET);
++	put_unaligned_be32(value, frame + KSZ_IBA_VALUE_OFFSET);
++	if (iba->tail_tagging)
++		put_unaligned_be16(KSZ_IBA_TAIL_TAG_LOOKUP,
++				   skb_put(skb, KSZ_IBA_TAIL_TAG_LENGTH));
++
++	skb->dev = iba->conduit;
++	skb->protocol = htons(KSZ_IBA_ETHERTYPE);
++	skb_reset_mac_header(skb);
++	skb_set_network_header(skb, ETH_HLEN);
++	return skb;
++}
++
++static int ksz_iba_transfer(struct ksz_iba *iba, unsigned int operation,
++			    unsigned int width, u32 reg, u32 *value)
++{
++	bool initial_tail_tagging;
++	unsigned int attempts;
++	int ret = -ETIMEDOUT;
++	unsigned long flags;
++	u32 command;
++	int attempt;
++
++	if (READ_ONCE(iba->stopping))
++		return -ESHUTDOWN;
++	if (!netif_running(iba->conduit)) {
++		if (net_ratelimit())
++			netdev_err(iba->conduit,
++				   "IBA %s reg %#x width %u failed: %d\n",
++				   operation == KSZ_IBA_CMD_READ ?
++				   "read" : "write", reg, width, -ENETDOWN);
++		return -ENETDOWN;
++	}
++
++	command = ksz_iba_command(operation, width, reg);
++	attempts = ksz_iba_attempts(operation);
++	mutex_lock(&iba->transfer_lock);
++	initial_tail_tagging = iba->tail_tagging;
++	if (READ_ONCE(iba->stopping)) {
++		ret = -ESHUTDOWN;
++		goto out_unlock;
++	}
++
++	for (attempt = 0; attempt < attempts; attempt++) {
++		struct sk_buff *skb;
++		u8 source[ETH_ALEN];
++		u8 sequence;
++
++		if (READ_ONCE(iba->stopping)) {
++			ret = -ESHUTDOWN;
++			break;
++		}
++
++		/* A warm reboot may leave CPU-port tail tagging enabled. */
++		iba->tail_tagging = initial_tail_tagging ^ (attempt & 1);
++		if (++iba->sequence == 0)
++			++iba->sequence;
++		sequence = iba->sequence;
++		netif_addr_lock_bh(iba->conduit);
++		ether_addr_copy(source, iba->conduit->dev_addr);
++		netif_addr_unlock_bh(iba->conduit);
++		skb = ksz_iba_request(iba, command,
++				      ksz_iba_encode(width, reg, *value),
++				      sequence, source);
++		if (!skb) {
++			ret = -ENOMEM;
++			break;
++		}
++
++		reinit_completion(&iba->response_done);
++		spin_lock_irqsave(&iba->response_lock, flags);
++		iba->expected_command = command;
++		iba->expected_sequence = sequence;
++		iba->expected_tail_tagging = iba->tail_tagging;
++		ether_addr_copy(iba->expected_destination, source);
++		iba->waiting = true;
++		spin_unlock_irqrestore(&iba->response_lock, flags);
++
++		ret = dev_queue_xmit(skb);
++		if (net_xmit_eval(ret)) {
++			ret = net_xmit_errno(ret);
++			spin_lock_irqsave(&iba->response_lock, flags);
++			iba->waiting = false;
++			spin_unlock_irqrestore(&iba->response_lock, flags);
++			break;
++		}
++
++		if (wait_for_completion_timeout(&iba->response_done,
++						KSZ_IBA_TIMEOUT)) {
++			if (READ_ONCE(iba->stopping)) {
++				ret = -ESHUTDOWN;
++				break;
++			}
++			*value = ksz_iba_decode(width, reg,
++						iba->response_value);
++			ret = 0;
++			break;
++		}
++
++		spin_lock_irqsave(&iba->response_lock, flags);
++		iba->waiting = false;
++		spin_unlock_irqrestore(&iba->response_lock, flags);
++		ret = -ETIMEDOUT;
++	}
++
++	spin_lock_irqsave(&iba->response_lock, flags);
++	iba->waiting = false;
++	spin_unlock_irqrestore(&iba->response_lock, flags);
++	if (ret)
++		iba->tail_tagging = initial_tail_tagging;
++out_unlock:
++	mutex_unlock(&iba->transfer_lock);
++	if (ret && ret != -ESHUTDOWN && net_ratelimit())
++		netdev_err(iba->conduit,
++			   "IBA %s reg %#x width %u failed: %d\n",
++			   operation == KSZ_IBA_CMD_READ ?
++			   "read" : "write", reg, width, ret);
++	return ret;
++}
++
++static int ksz_iba_reg_read(void *context, unsigned int reg,
++			    unsigned int *value)
++{
++	struct ksz_iba_regmap *map = context;
++	u32 data = 0;
++	int ret;
++
++	ret = ksz_iba_transfer(map->iba, KSZ_IBA_CMD_READ, map->width,
++			       reg, &data);
++	if (!ret)
++		*value = data;
++	if (ret == -ESHUTDOWN) {
++		*value = 0;
++		return 0;
++	}
++	return ret;
++}
++
++static int ksz_iba_reg_write(void *context, unsigned int reg,
++			     unsigned int value)
++{
++	struct ksz_iba_regmap *map = context;
++	u32 data = value;
++	int ret;
++
++	ret = ksz_iba_transfer(map->iba, KSZ_IBA_CMD_WRITE, map->width, reg,
++			       &data);
++	if (ret == -ESHUTDOWN)
++		return 0;
++	return ret;
++}
++
++static const struct regmap_bus ksz_iba_regmap_bus = {
++	.reg_read = ksz_iba_reg_read,
++	.reg_write = ksz_iba_reg_write,
++};
++
++VISIBLE_IF_KUNIT
++bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
++			      const struct ksz_iba_response_match *match)
++{
++	size_t expected_len;
++
++	expected_len = ETH_ZLEN +
++		(match->tail_tagging ? KSZ_IBA_RESPONSE_TAG_LENGTH : 0);
++
++	if (frame_len != expected_len)
++		return false;
++
++	return ether_addr_equal(frame, match->destination) &&
++	       ether_addr_equal(frame + ETH_ALEN, match->source) &&
++	       get_unaligned_be16(frame + 12) == KSZ_IBA_ETHERTYPE &&
++	       frame[KSZ_IBA_MODE_OFFSET] == KSZ_IBA_MODE &&
++	       frame[KSZ_IBA_SEQUENCE_OFFSET] == match->sequence &&
++	       get_unaligned_be16(frame + KSZ_IBA_LENGTH_OFFSET) ==
++			KSZ_IBA_LENGTH &&
++	       get_unaligned_be16(frame + KSZ_IBA_FORMAT_OFFSET) ==
++			KSZ_IBA_FORMAT &&
++	       get_unaligned_be16(frame + KSZ_IBA_CODE_OFFSET) ==
++			KSZ_IBA_CODE_NORMAL &&
++	       get_unaligned_be32(frame + KSZ_IBA_COMMAND_OFFSET) ==
++			match->command &&
++	       (!match->tail_tagging || frame[frame_len - 1] == 0);
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_response_matches);
++
++static bool ksz_iba_receive(struct ksz_iba *iba, struct sk_buff *skb)
++{
++	struct ksz_iba_response_match match;
++	bool complete_response = false;
++	size_t pulled_header_len;
++	unsigned long flags;
++	size_t frame_len;
++	const u8 *frame;
++
++	if (READ_ONCE(iba->stopping) || !skb_mac_header_was_set(skb))
++		return false;
++
++	frame = skb_mac_header(skb);
++	if (frame > skb->data)
++		return false;
++	pulled_header_len = skb->data - frame;
++	frame_len = pulled_header_len + skb->len;
++	if (!pskb_may_pull(skb, skb->len))
++		return false;
++	frame = skb_mac_header(skb);
++
++	spin_lock_irqsave(&iba->response_lock, flags);
++	match.destination = iba->expected_destination;
++	match.source = iba->destination;
++	match.sequence = iba->expected_sequence;
++	match.command = iba->expected_command;
++	match.tail_tagging = iba->expected_tail_tagging;
++	if (iba->waiting &&
++	    ksz_iba_response_matches(frame, frame_len, &match)) {
++		iba->response_value =
++			get_unaligned_be32(frame + KSZ_IBA_VALUE_OFFSET);
++		iba->waiting = false;
++		complete_response = true;
++	}
++	spin_unlock_irqrestore(&iba->response_lock, flags);
++
++	if (complete_response)
++		complete(&iba->response_done);
++
++	return complete_response;
++}
++
++static bool ksz_iba_management_receive(struct dsa_switch *ds,
++				       struct sk_buff *skb)
++{
++	struct ksz_device *swdev = ds->priv;
++	struct ksz_iba *iba = swdev->priv;
++	bool matched;
++
++	if (eth_hdr(skb)->h_proto != htons(KSZ_IBA_ETHERTYPE))
++		return false;
++
++	matched = ksz_iba_receive(iba, skb);
++	if (matched)
++		consume_skb(skb);
++
++	return matched;
++}
++
++static int ksz_iba_packet_receive(struct sk_buff *skb,
++				  struct net_device *dev,
++				  struct packet_type *packet_type,
++				  struct net_device *orig_dev)
++{
++	struct ksz_iba *iba = container_of(packet_type, struct ksz_iba,
++					   packet_type);
++	struct sk_buff *clone;
++
++	if (eth_hdr(skb)->h_proto == htons(KSZ_IBA_ETHERTYPE)) {
++		/*
++		 * Packet taps share the skb with the protocol handler.  Parse a
++		 * clone because pskb_may_pull() may alter its argument.
++		 */
++		clone = skb_clone(skb, GFP_ATOMIC);
++		if (clone) {
++			ksz_iba_receive(iba, clone);
++			consume_skb(clone);
++		} else {
++			dev_warn_ratelimited(&iba->conduit->dev,
++					     "failed to clone IBA response\n");
++		}
++	}
++	consume_skb(skb);
++	return NET_RX_SUCCESS;
++}
++
++static int ksz_iba_prepare_switch(struct ksz_device *dev)
++{
++	u8 vlan_controls = PORT_VLAN_LOOKUP_VID_0 | PORT_INGRESS_FILTER;
++	struct ksz_iba *iba = dev->priv;
++	unsigned int control;
++	int port;
++	int ret;
++
++	if (iba->cpu_port >= dev->info->port_cnt ||
++	    !dsa_is_cpu_port(dev->ds, iba->cpu_port))
++		return -EINVAL;
++
++	ret = regmap_read(ksz_regmap_32(dev), REG_SW_IBA__4, &control);
++	if (ret)
++		return dev_err_probe(dev->dev, ret,
++				     "failed to read IBA port selection\n");
++
++	ret = ksz_iba_validate_control(control, iba->cpu_port);
++	if (ret == -ENODEV)
++		return dev_err_probe(dev->dev, ret,
++				     "hardware IBA is disabled\n");
++	if (ret)
++		return dev_err_probe(dev->dev, ret,
++				     "hardware IBA port %u does not match CPU port %u\n",
++				     (control >> SW_IBA_PORT_S) & SW_IBA_PORT_M,
++				     iba->cpu_port);
++
++	/*
++	 * A full switch reset disables the only register transport. Restore
++	 * VLAN state which can otherwise strand standalone DSA ports after a
++	 * warm reboot or after use of a management utility.
++	 */
++	ret = regmap_update_bits(ksz_regmap_8(dev), REG_SW_LUE_CTRL_0,
++				 SW_VLAN_ENABLE | SW_DROP_INVALID_VID, 0);
++	if (ret)
++		return ret;
++
++	for (port = 0; port < dev->info->port_cnt; port++) {
++		ret = ksz_pwrite16(dev, port, REG_PORT_DEFAULT_VID, 1);
++		if (ret)
++			return ret;
++		ret = ksz_prmw8(dev, port, REG_PORT_LUE_CTRL,
++				vlan_controls, 0);
++		if (ret)
++			return ret;
++		ret = ksz_prmw8(dev, port, REG_PORT_MRI_MAC_CTRL,
++				PORT_DROP_NON_VLAN, 0);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++static int ksz_iba_register_switch(struct ksz_iba *iba)
++{
++	const struct ksz_chip_data *chip;
++	struct regmap_config config;
++	struct ksz_device *swdev;
++	int ret;
++	int i;
++
++	chip = device_get_match_data(&iba->pdev->dev);
++	if (!chip)
++		return -EINVAL;
++
++	/* Bootstrap register access until the DSA tagger is connected. */
++	iba->packet_type.type = htons(ETH_P_ALL);
++	iba->packet_type.func = ksz_iba_packet_receive;
++	iba->packet_type.dev = iba->conduit;
++	iba->packet_type.ignore_outgoing = true;
++	dev_add_pack(&iba->packet_type);
++	iba->packet_type_registered = true;
++
++	swdev = ksz_switch_alloc(&iba->pdev->dev, chip, iba);
++	if (!swdev) {
++		ret = -ENOMEM;
++		goto err_remove_packet_type;
++	}
++	iba->swdev = swdev;
++	swdev->chip_id = chip->chip_id;
++	swdev->no_reset = true;
++	swdev->prepare_setup = ksz_iba_prepare_switch;
++	swdev->management_rcv = ksz_iba_management_receive;
++
++	for (i = 0; i < __KSZ_NUM_REGMAPS; i++) {
++		config = ksz_iba_regmap_config[i];
++		iba->map[i].iba = iba;
++		iba->map[i].width = config.val_bits;
++		config.lock_arg = &swdev->regmap_mutex;
++		config.wr_table = chip->wr_table;
++		config.rd_table = chip->rd_table;
++		swdev->regmap[i] = devm_regmap_init(&iba->pdev->dev,
++						    &ksz_iba_regmap_bus,
++						    &iba->map[i],
++						    &config);
++		if (IS_ERR(swdev->regmap[i])) {
++			ret = PTR_ERR(swdev->regmap[i]);
++			goto err_remove_packet_type;
++		}
++	}
++
++	ret = of_irq_get(iba->pdev->dev.of_node, 0);
++	if (ret > 0)
++		swdev->irq = ret;
++
++	ret = ksz_switch_register(swdev);
++	if (ret)
++		goto err_remove_packet_type;
++
++	/* The per-switch tagger callback owns management receive from now on.
++	 */
++	dev_remove_pack(&iba->packet_type);
++	iba->packet_type_registered = false;
++	iba->registered = true;
++	netdev_info(iba->conduit, "registered %s DSA switch over IBA\n",
++		    chip->dev_name);
++	return 0;
++
++err_remove_packet_type:
++	if (iba->packet_type_registered) {
++		dev_remove_pack(&iba->packet_type);
++		iba->packet_type_registered = false;
++	}
++	return ret;
++}
++
++static int ksz_iba_find_conduit(struct device_node *switch_np,
++				struct device_node **conduit_np,
++				u32 *cpu_port)
++{
++	struct device_node *candidate;
++	struct device_node *ports;
++	struct device_node *port;
++	int ret = -EINVAL;
++
++	*conduit_np = NULL;
++
++	ports = of_get_child_by_name(switch_np, "ethernet-ports");
++	if (!ports)
++		ports = of_get_child_by_name(switch_np, "ports");
++	if (!ports)
++		return -EINVAL;
++
++	for_each_available_child_of_node(ports, port) {
++		candidate = of_parse_phandle(port, "ethernet", 0);
++		if (!candidate)
++			continue;
++		if (*conduit_np ||
++		    of_property_read_u32(port, "reg", cpu_port)) {
++			of_node_put(candidate);
++			of_node_put(port);
++			goto out;
++		}
++		*conduit_np = candidate;
++	}
++
++	if (*conduit_np)
++		ret = 0;
++
++out:
++	if (ret) {
++		of_node_put(*conduit_np);
++		*conduit_np = NULL;
++	}
++	of_node_put(ports);
++	return ret;
++}
++
++static int ksz_iba_ensure_conduit_running(struct ksz_iba *iba)
++{
++	int ret = 0;
++
++	rtnl_lock();
++	if (!netif_running(iba->conduit)) {
++		ret = dev_open(iba->conduit, NULL);
++		if (!ret)
++			iba->conduit_opened = true;
++	}
++	rtnl_unlock();
++
++	return ret;
++}
++
++static void ksz_iba_close_conduit(struct ksz_iba *iba)
++{
++	if (!iba->conduit_opened)
++		return;
++
++	rtnl_lock();
++	dev_close(iba->conduit);
++	rtnl_unlock();
++	iba->conduit_opened = false;
++}
++
++VISIBLE_IF_KUNIT
++bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
++{
++	return state == DL_DEV_UNBINDING;
++}
++EXPORT_SYMBOL_IF_KUNIT(ksz_iba_supplier_unbinding);
++
++static void ksz_iba_stop_transfers(struct ksz_iba *iba)
++{
++	struct ksz_device *dev = iba->swdev;
++	struct dsa_switch *ds = dev->ds;
++
++	/* Already turn off register access. */
++	if (dev->iba_off)
++		return;
++
++	dev->iba_off = true;
++
++	/* Suspend tasks like reading MIB counters. */
++	dev->suspending = true;
++	if (ds->ops->suspend)
++		ds->ops->suspend(ds);
++
++	WRITE_ONCE(iba->stopping, true);
++	complete_all(&iba->response_done);
++	mutex_lock(&iba->transfer_lock);
++	mutex_unlock(&iba->transfer_lock);
++}
++
++static int ksz_iba_probe(struct platform_device *pdev)
++{
++	static const u8 default_destination[ETH_ALEN] = {
++		0x00, 0x10, 0xa1, 0xff, 0xff, 0xff
++	};
++	struct device_node *conduit_np;
++	struct net_device *conduit;
++	int destination_len, ret;
++	const u8 *destination;
++	struct ksz_iba *iba;
++	u32 cpu_port;
++
++	ret = ksz_iba_find_conduit(pdev->dev.of_node, &conduit_np, &cpu_port);
++	if (ret)
++		return dev_err_probe(&pdev->dev, -EINVAL,
++				     "need exactly one DSA CPU-port ethernet phandle\n");
++	conduit = of_find_net_device_by_node(conduit_np);
++	of_node_put(conduit_np);
++	if (!conduit)
++		return -EPROBE_DEFER;
++
++	iba = devm_kzalloc(&pdev->dev, sizeof(*iba), GFP_KERNEL);
++	if (!iba) {
++		put_device(&conduit->dev);
++		return -ENOMEM;
++	}
++
++	iba->pdev = pdev;
++	iba->conduit = conduit;
++	iba->cpu_port = cpu_port;
++	INIT_LIST_HEAD(&iba->list);
++	ether_addr_copy(iba->destination, default_destination);
++	destination = of_get_property(pdev->dev.of_node,
++				      "microchip,iba-destination-mac-address",
++				      &destination_len);
++	if (destination) {
++		if (destination_len != ETH_ALEN ||
++		    !is_valid_ether_addr(destination)) {
++			ret = dev_err_probe(&pdev->dev, -EINVAL,
++					    "invalid IBA destination MAC address\n");
++			goto err_put_conduit;
++		}
++		ether_addr_copy(iba->destination, destination);
++	}
++
++	mutex_init(&iba->transfer_lock);
++	spin_lock_init(&iba->response_lock);
++	init_completion(&iba->response_done);
++	iba->sequence = get_random_u8();
++
++	ret = ksz_iba_ensure_conduit_running(iba);
++	if (ret) {
++		dev_err_probe(&pdev->dev, ret,
++			      "failed to open IBA conduit %s\n", conduit->name);
++		goto err_open_conduit;
++	}
++
++	ret = ksz_iba_register_switch(iba);
++	if (ret)
++		goto err_register_switch;
++
++	platform_set_drvdata(pdev, iba->swdev);
++
++	mutex_lock(&ksz_iba_instances_lock);
++	list_add_tail(&iba->list, &ksz_iba_instances);
++	mutex_unlock(&ksz_iba_instances_lock);
++
++	return 0;
++
++err_register_switch:
++	dev_err_probe(&pdev->dev, ret,
++		      "failed to register DSA switch over IBA\n");
++	ksz_iba_close_conduit(iba);
++err_open_conduit:
++	platform_set_drvdata(pdev, NULL);
++err_put_conduit:
++	put_device(&conduit->dev);
++	return ret;
++}
++
++static void ksz_iba_remove(struct platform_device *pdev)
++{
++	struct ksz_device *swdev = platform_get_drvdata(pdev);
++	enum dl_dev_state supplier_state = DL_DEV_NO_DRIVER;
++	struct ksz_iba *iba = swdev->priv;
++	bool supplier_unbinding;
++
++	mutex_lock(&ksz_iba_instances_lock);
++	list_del_init(&iba->list);
++	mutex_unlock(&ksz_iba_instances_lock);
++
++	if (iba->conduit->dev.parent)
++		supplier_state = iba->conduit->dev.parent->links.status;
++	supplier_unbinding = ksz_iba_supplier_unbinding(supplier_state);
++	if (supplier_unbinding)
++		ksz_iba_stop_transfers(iba);
++
++	if (iba->registered) {
++		if (!supplier_unbinding) {
++			/* Keep replies visible while DSA disconnects the
++			 * tagger.
++			 */
++			dev_add_pack(&iba->packet_type);
++			iba->packet_type_registered = true;
++		}
++		ksz_switch_remove(iba->swdev);
++	}
++	if (!supplier_unbinding)
++		ksz_iba_stop_transfers(iba);
++	if (iba->packet_type_registered)
++		dev_remove_pack(&iba->packet_type);
++	ksz_iba_close_conduit(iba);
++	put_device(&iba->conduit->dev);
++	platform_set_drvdata(pdev, NULL);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(ksz_iba_pm_ops,
++				ksz_switch_suspend, ksz_switch_resume);
++
++static struct platform_driver ksz_iba_driver = {
++	.probe = ksz_iba_probe,
++	.remove = ksz_iba_remove,
++	.driver = {
++		.name = "ksz-iba",
++		.of_match_table = ksz_iba_dt_ids,
++		.pm = &ksz_iba_pm_ops,
++	},
++};
++
++static int __init ksz_iba_init(void)
++{
++	return platform_driver_register(&ksz_iba_driver);
++}
++module_init(ksz_iba_init);
++
++static void __exit ksz_iba_exit(void)
++{
++	platform_driver_unregister(&ksz_iba_driver);
++}
++module_exit(ksz_iba_exit);
++
++MODULE_AUTHOR("Dipinder Chhabra <dipinder_chhabra@dell.com>");
++MODULE_DESCRIPTION("Microchip KSZ9897 in-band management transport");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/net/dsa/microchip/ksz_iba.h b/drivers/net/dsa/microchip/ksz_iba.h
+new file mode 100644
+index 000000000000..68586e094f01
+--- /dev/null
++++ b/drivers/net/dsa/microchip/ksz_iba.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __KSZ_IBA_H
++#define __KSZ_IBA_H
++
++#include <linux/device.h>
++#include <linux/types.h>
++
++#define KSZ_IBA_ETHERTYPE	0x40fe
++#define KSZ_IBA_CMD_READ	1
++#define KSZ_IBA_CMD_WRITE	2
++struct ksz_iba_response_match {
++	const u8 *destination;
++	const u8 *source;
++	u32 command;
++	u8 sequence;
++	bool tail_tagging;
++};
++
++#ifdef CONFIG_KUNIT
++bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
++			      const struct ksz_iba_response_match *match);
++u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value);
++u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value);
++u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg);
++unsigned int ksz_iba_attempts(unsigned int operation);
++int ksz_iba_validate_control(u32 control, unsigned int cpu_port);
++bool ksz_iba_supplier_unbinding(enum dl_dev_state state);
++#endif
++
++#endif /* __KSZ_IBA_H */
 -- 
 2.34.1
 
