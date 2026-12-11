@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997057;
-	b=tVG2uxJTVLlPb9cB4pR6vBZYSduLJzeJoEpdGdcu4HeQ3/pDwS6F+U+d8hWmOCE9G7OZ
-	 vdb0FsKU6l5eGv9s4SQP3dc52+jZGf/EkKARdjtmKvXYivzahDHYErPz4feZw/OAS32fZ
-	 ERMxr+Ai/xvkF0jdyvLQlVAVerrh7lmt69LJfGb10maM20b0QqgXwzY93OwIJYp7nbkyT
-	 iZ/PeMyV6koiXMJGX99QAjcdzJSrJ62VHtFTRdvmYTlB2m+WLZNGpBwroNmDo535acgEa
-	 qflGNRlgbR6WvkRE0fKjMl0ipDBuaOIeqaCWAfYdIvd2TuSTDgY4s56+vry5OqvhJkQ==
+	t=1796997106;
+	b=ATXD+iHHOwL/0EDdNuohUjCd/U3GCsb4PNhxXyL8X69bSMeUD5IvgcGn2d0ewkG5ZE5k
+	 cgkUj9/1Cbb7Qhw2LE1296BJT8mLCfg8K1Yd7zW7SrgpT1XHICW3RYepfZHenWBlzBDYa
+	 2Tj9gvK1jpW4QEMGVJCBjA/tgmmRtbNwa9wJ/Z5pNddLgodxLPHSKS1WpP/EplpTbMIOW
+	 ktBEIREkyLGqZvHDpFvtLf19h8PRXxD7cQ4OWaEojsME2C6tZLYN9/JK6BIdWyZgmtxlX
+	 DvAgLPwcaQEChaZ4b2heJpxakMIrHiG1tngdJL13HZB6QoZ474YcsCEVeHEjDK04yTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997057;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=w4oo8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=;
-	b=Mplgbj25M3QzwpMGqHOVP/sanU3CddzUEO36T56JHwt9ZYFhQ9kEG7zYeGCItjIMKJnR
-	 OX9rvL2bseK2l1UiDvi/YW2yAxiPTn6x8Bpx5a58iH/Lp9k9EDiujf2yoaPYsI7VrbgZQ
-	 ntFQcnEqmLh4GLUcshCdIgOxxq340mJWqZOcgT+p+7PkEKunS7NX2PWWkNTKuggTOrjG+
-	 7NMLdAmqfHE6OKq7GPlCm1m6YIhLQOEhjDjuddmJ0ueWrbFeMT/XNUz+QszJF3Z7mOYhe
-	 rxCUp2Bgg7skP1BfXq5BcY1+njalDwj1pzwi0KsE+EI5yr3KP/XeyiSgKPkbRMKZ/HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997106;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=JYvG0NOZ0V9TVO+4f1wRdiXxzZNmOF6wV4HpUeU/hUA=;
+	b=gkVBkEEAtQdUTuIiVglpqxn9Fi2o6iorZbBum6nvJpU+I4DQEwuJtYTGJfgjzwdSI3a+
+	 zlVwwkGQTYeuCeN7CmFHJ0LEn+65svi9ooH276xRpPYnBgAfPdUihU6fKWUs48YTNrOCg
+	 E8EKAnGRjxjWFhJhp8QzPFMix4XWNFOVlaCYZC17CEJT1e142M7eNFGzu9X/iSHlOX+iI
+	 i7v8aiOl3NvyUQyubN89W7AttdjKlujzQhdO4AwE08BPFDpethtAv/Wkkza+G4PzouC0x
+	 GS39BCSO2q78Q7gxnI3lTBgI2O5v4mkFoXB/5t+SCPAWZviEzSLzDCeHCrWUvNyf4Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Z6mWu2mQ;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869EB606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 869EB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90496606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90496606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=w4oo
-	8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=; b=CxtgTed1ionRg7BkwCvQ
-	ja+CLg/EWEZIZ+awkZiOEkpIr0U5N6qpazd03AbVIDb89s20QbLd9AqAw3Ajaqze
-	j3l3VmVOaYzj7qvCD8PstEVOzROEIgMrIS/VWGFOAmA/xlV5X8CWtkL5kVSVr3+y
-	nr7IUtJwYFPgk9vZ5uE3GOaNTuvEymPJzS53d7u2zxwLBxRGkpY3NSahtuBbMeEd
-	yPLikYFWbZtY09J0FG1sARLwB6j/Rso2l1znvHapEGx26Lj6OdVxtUBRRUktxWbc
-	1wL2+R9dlJxO2Y89rGVONN4qU7FcpEzuwEe6+kxFJnsx2zESWZ9Tlap/GXKbqBPc
-	CQ==
-Received: (qmail 1420122 invoked from network); 11 Dec 2026 14:50:44 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:50:44 +0100
-X-UD-Smtp-Session: l3s3148p1@XpSA+ltipJYujnvP
-Date: Fri, 11 Dec 2026 14:50:44 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	"fangzhong.zhou" <myth5@myth5.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Dell.Client.Kernel@dell.com, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision
- 5560 and XPS 15 9510
-Message-ID: <axv_sJMZ0W0P_q9N@shikoro>
-References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Z6mWu2mQ
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id c00TxWyvrVK9Uc12HxTQgF; Fri, 11 Dec 2026 13:51:45 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id c12HxE6xQuGcDc12HxFFXR; Fri, 11 Dec 2026 13:51:45 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b1bfff1
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=EgahoUkMAAAA:8
+ a=IQaeGfSq9bnksPv-eOYA:9 a=QEXdDO2ut3YA:10 a=D2SkTF70-_n5gOfERQdM:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=JYvG0NOZ0V9TVO+4f1wRdiXxzZNmOF6wV4HpUeU/hUA=; b=Z6mWu2mQEnvi
+	yqE7QteLkFH3FBE6SqwOFAWx8W4TsJ0DAbnWwvu7DAlAn0CiKgoFnWDMC76KATt00wjJzx52Lyi3t
+	+p6NHx1vpSMY5u9Ntt/drigO4/6l8JP5Ldm1sYXNM6EaVEPCTLK/rEgf8rOpj4eapPStSt1L3atOS
+	uS9yFcX27VV7OXr8IRbUF8XGOIwLT/lSJLjBCJnxhF8Yzlmq66X7ZDYtPOCXQdjg7P1tQOKYfAmoV
+	aKBLaGa9GYGN0sUKy8k1dqfHPYmZuK8gUhKczp/KdPyHvjBC6gx1HeshmnE9TEVpG+RRvzkrWXSys
+	PD1k6e1MM8tqH/xI5q1TyQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33370)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xc12G-000000018T5-3Rd7;
+	Fri, 11 Dec 2026 19:21:44 +0530
+Message-ID: <fd079da3-7edd-4ea5-abd3-6a8d18f43310@roeck-us.net>
+Date: Fri, 11 Dec 2026 05:51:43 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,90 +76,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ssoq0aCfLA/BWz5k"
-Content-Disposition: inline
-In-Reply-To: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: wdt: bound the heartbeat to the width of the
+ counter
+To: Guanglei Zhu <zhugl3@xiaopeng.com>, wim@linux-watchdog.org
+Cc: guozh23@xiaopeng.com, linux-watchdog@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Liu Chao <liuc63@xiaopeng.com>
+References: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xc12G-000000018T5-3Rd7
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33370
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 9
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfFZljwm0/GcgousZ0FT1rRLuMTeGQVGgrR7/iOAfzmHgZSwnkEw/Q0H3ChapYmaaf2Thm+eK95kHILjTJuwHqEaBrkFNoy8Uys3ZNKG4lOek/kUxkJXN
+ bxypVzdCF8wnz7L9PLhCu1ggGecj2FIqQCfXdgcJ1LDgNIqYjQiQoGvv5kzxOUHyRFyW6prE6khS4WVxdb9D4P1JnEts8AKUaFsQzakE6fOC5aR7qwV3GYCj
 
---ssoq0aCfLA/BWz5k
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/11/26 02:17, Guanglei Zhu wrote:
+> From: Liu Chao <liuc63@xiaopeng.com>
+> 
+> The heartbeat selected by user space is scaled by 100 before it is written
+> to the 16 bit counter of the WDT501:
+> 
+>      heartbeat = t;
+>      wd_heartbeat = t * 100;
+> 
+>      outb_p(val&0xFF, WDT_COUNT0+ctr);
+>      outb_p(val>>8, WDT_COUNT0+ctr);
+> 
+> The accepted range is taken from the unscaled value, so a heartbeat above
+> 655 seconds makes the product exceed the counter width and the watchdog is
+> reloaded with a truncated, much shorter timeout.
+> 
+> Only accept a heartbeat that fits the counter once it is scaled.
+> 
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
-> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
-> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
-> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
-> not identify a touchpad model. Dell uses it for touchpads from different
-> vendors:
->=20
->     System                Touchpad
->     Dell Precision 5560   ELAN 04F3:311C
->     Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
->     Dell XPS 13 9310      Synaptics 06CB:CDE6
->=20
-> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
-> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
-> specifies 400 kHz, and Linux logs:
->=20
->     i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-=
-working I2C bus speed 400000, forcing it to 100000
->=20
-> The touchpad scans every 7.1 ms (scan time field in the input report), and
-> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
-> transfers for 30 seconds of moving a finger on the touchpad shows:
->=20
->                              100 kHz   400 kHz
->     read time (median)        7.3 ms    2.5 ms
->     bus busy                   87 %      36 %
->     reports per second          111       140
->     frames lost                18.6 %     0 %
->=20
-> At 100 kHz the host cannot keep up with the touchpad, and every fifth fra=
-me
-> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
->=20
-> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 95=
-10
-> by pointing the entry's driver_data to a DMI table, which can be used to
-> restrict other entries in the same way.
->=20
-> Tested on the Dell XPS 13 9310.
->=20
-> - The `[Firmware Bug] =E2=80=A6 forcing it to 100000` line is gone from d=
-mesg.
-> - Re-probed the touchpad=E2=80=99s I=C2=B2C controller with debug output =
-on, and it
->   reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
->   under hid-multitouch.
->=20
-> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D214597
-> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> Cc: Dell.Client.Kernel@dell.com
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Old driver, not using watchdog subsystem. NACK.
 
-Applied to my for-andi branch, thanks!
+If the other patches also affect old drivers, I won't reply anymore
+and just drop the patches.
 
+Guenter
 
---ssoq0aCfLA/BWz5k
-Content-Type: application/pgp-signature; name=signature.asc
+> ---
+>   drivers/watchdog/wdt.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> Verified by compiling an x86-64 allmodconfig kernel with this
+> change applied (zero warnings).
+> Requires the ISA WDT501 watchdog card; not exercised at runtime.
+> diff --git a/drivers/watchdog/wdt.c b/drivers/watchdog/wdt.c
+> index 71517a9f8a7b..14cc17a2b239 100644
+> --- a/drivers/watchdog/wdt.c
+> +++ b/drivers/watchdog/wdt.c
+> @@ -182,7 +182,7 @@ static void wdt_ping(void)
+>   
+>   static int wdt_set_heartbeat(int t)
+>   {
+> -	if (t < 1 || t > 65535)
+> +	if (t < 1 || t > 655)
+>   		return -EINVAL;
+>   
+>   	heartbeat = t;
 
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsb/7AACgkQFA3kzBSg
-Kbb3CRAAmEysBmH0IXOxK6lVsa5NmhzOhrXb957+q696tBZT8rMcpr8KXm4xJI1y
-lRuwyDDtjsV4lEqG7sFZ9zu42rF1hARo7rKyvci0+hgpG/CLF7FcGTsIOgXuA41q
-w/eji7uZj/4QBnSwbDHUF11qEp8sCGorKPj5/gz4FMzGraL6hivDmaznTSqGfANZ
-3JdObYe8pspj1ga3bCM65LhcJ+4Bf2gVM3DWNU8ay9h7oPADsIgOHhaCAKjHFkdO
-EnfZmmLKai/t+LTnYtzSitSDJDVthThq122flTtyL04DnzA4pMNR9kUvNwwdN3Go
-ZpyvkrcTFj2a8sIoV0q+Xv/q9wgRWn8Ubb+EhKE16WV+hh2Baqjx62A5eDLLYuX+
-90f8ZZTr9zxcHE4LYvH4RDIkFdMpUUgdADeSjqj/GNoDmXx5TyPBNi6C1Uxu0/3Y
-VGDmpbI9ZbVAWTXVgpgd6QKmu/tlyWpAT2Z0MyoQRedUHazQt4udCkWeZrSkJ+rP
-mMTI0F8/B4XZV7ZwyRyGchkF6sZoDhmaT231oh6ILFf/WOOSGYvd7O5qMCvxoyFe
-0tft7umHxdGWb+nempKyHJE7d85VNlCQ7ptaciRjAc7MsFZgLzWpdPVq3LSW0H2o
-bCyFY75kq+1O3eE8tTdimPMpe5xhG5dxgxhJGgWUpCRewE74+Dw=
-=ATC7
------END PGP SIGNATURE-----
-
---ssoq0aCfLA/BWz5k--
