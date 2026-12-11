@@ -1,51 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979190;
-	b=GjO0NWRHYVKOAfU5sJm2bWa5q0mQYOoFetYWYOHdjbTRjKvS6cdODUiCKt2P1AxhnYpJ
-	 oW1N7ROXvrAO93Txv9E4wO324iOk24J0zFNxTxT8dIkxx6Oz/gD13Ca1N6uRDDTN0cuz5
-	 ssl7Ss0Aqv7eus3batNo0Hjq03XMOJE0JtK56GOI+uzJHDqCR+0iuUdApNsWCDKnIW0V7
-	 MKxB+GvNljzyJ+g7xG1xYBhiarvdGhck5t6MGpyP+Iqo5fXwDrsgxtrCOEAorJepQlmnF
-	 iYf8vGxtGfanRmmDU/ZM4jf07jy8bsVq9Gb7jxuoucxe0j36Vq55Np6g2y5ppdtz4Sw==
+	t=1796979210;
+	b=xWS2L9sK+hVH16SDtOJNlVVpFgk52vH6kyglj9sN+SJKySIwglDmizsxxRb9WMWEKUiz
+	 uvnCnS6qKfkfPdFGHp+rnhjwCHnKeA15jTimwUV3msY0fh4+SHcJv/tQ5MGbX61szfuBy
+	 YNANT5yh3R5h4vOoFV1k8uBpfK6jwOnt4E8LCD8eX2Jo7IdYcnHfL44X7q2lTu2lPK2Nk
+	 CN45ZDKQ1C97WtC+BXWuE9EIrZBJC6k+/6KfpQh2oPbjRJ9EpPI6ifSAKarKj7rviP9II
+	 WcnhdcOnglbuCA1galfIvochz6XZ8JpUVGsqSdCC//BlFC4xBGr21BSmDv7TSz6LHFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979190;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PePyJn5PXPslvThKf4EmPn/maJ4rvnUvvTVrhjKg2Oo=;
-	b=S5FQfDKA67KFPAy7OhMgFbGc/4UVIlVrDhVqfx/RSKObLHzdIw7FQE3/HVnLqLyldbJd
-	 BQzrZdjF2CNUGw2ZFz3f2ajnTdBFySI7ojHV7MocLHzZ9c3ynfcBOpBjFygUzY4YvwwkH
-	 vBuJ9U96QHz5Ti1xVI2B/gVVL5sggsYTRIdUlqwoMa1TEyfqXaXKBjJPXxZ5GusvAhvH/
-	 Bu//Z8A1tcghac0zhXZ+dxBeodOrEuzLy1FhB9oF7/q0c/UxGhJ+19sSt7x68SrRgtNWm
-	 wJOePlbx47zJXMakyrO88jROiauKijbjYEDIfR6CDORPEI6Wnkd4229teOQfsQY0EoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979210;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=;
+	b=ku0Bd1ZNI+MI4+w/LE/y9SlIhgWkfVqJZBA/VwrZkzGBpJUYuLOKcVGPKL8IBHu2Q5Lv
+	 eUPDj0wlF84g8mjWN2+/CyAqsp2pd7xEl7pcA/0fVgpBjSQm5WS3PoFOGjaVPnQy4Vueg
+	 Rvli/CuakoFr7ujPxxEumwIK+qd4MyDqP+/6BZG0qPX0fJD9W4KZ74QjN2KewPJkv7Wpu
+	 AAi+0CrXyKfPPVBVvddseiQ1ZLxQlraZwrULkdBrpGbX/60KqbqxXJgnVYrlIqUSyt5b5
+	 8FVla6I/DV+aeD/BWGV6cFWGoBUfAyIxaPUkTii5SvjMn/v0kb6WcswMop7qZxhdQlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEDlqt3K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nCTI3UeB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fDbFAReu;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9581C606A680;
-	Fri, 11 Dec 2026 08:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41C2606A685
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41C2606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEDlqt3K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3D51F0093B;
-	Fri, 11 Dec 2026 08:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979190;
-	bh=PePyJn5PXPslvThKf4EmPn/maJ4rvnUvvTVrhjKg2Oo=;
-	h=From:To:Cc:Subject:Date;
-	b=AEDlqt3K4VMcn9k6pPF5etfz+vC5yZqLkdsmYeqA/byH/+GN/81kCM9nTIM9o01OZ
-	 y7BsMyOO9WHOS0VHy+XeiQCAk385zrqzPQMOtj+XFltPa9M+ii6j4+b2x80uFLYy5b
-	 UcHrcyEUWRBKcsjvG3dzfRvNoizi8oRHr0p+lbdwDPC/Caee0Q6vLRmCF90nWLTpsO
-	 dShs3bBul69HvMYOTY6o47XgsG3bUDN++rLxeRN9h6huDttzZ+BQHIvEKxYvGd142H
-	 zC50SoyMaTEAbwATiLQiJOldYUKoSl+CUCnEoVsh22bvlrstTYOuYzpP8P+AkN0IHj
-	 Zc8xH1T9T4ZzQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on panic
-Date: Fri, 11 Dec 2026 17:53:05 +0900
-Message-ID: <20261211085052.19721-1-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nCTI3UeB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fDbFAReu
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8prCv904784
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=; b=nCTI3UeBuQU1Sphu
+	Fsyhb41353mgeB+56+3lF87nZ6jVgJUKKo5Z/cb59kZpSflE8sFxzoPutv4/ipDr
+	fOccK+do+DoFxZO5RU7k6ep2ItZXmZ5PT6eue2/1rgl1O04fxqQp0MVgVGsy3hDX
+	yHOgjLy56pZ6dHMiyHbQKPaeKr8r4kMaimeNRhfg6xT2kJDdeyKE8SsAOIJ6hRJ4
+	Fn3EQ5rxL1apJd264hrQnUJP4M2ZGjBnuYscmY9llSh10iydAimloDYDt/rpPHLJ
+	/x96Z2BqzdLMY+DGwM5AVvnkajBvaxs5HcjEndX3mP+X9fODMvP3kYTVw9D0OskK
+	X5aBIQ==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9nss-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:24 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5476f5bd009so2618791cf.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:53:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796979204; x=1797584004; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=;
+        b=fDbFAReubrRSynUqjoA+m+lkcm2Ewdz6jk1iyKs8qM28xzmXh1Js41S/W3s+heXS4L
+         NFyBhdni78aUdsy2WikMyaBc5TGYKHdecb0wsIH+XrFb9O/TdbETTd4KIB3uIxIqVlsZ
+         rDwswAcCiGWFZ6ZOpaT1o7HfV6EUD3Vg2Wpg63mpjbY/v0NPvEXzs7TQRI+Uqi/yX1Xl
+         UIWBP07cZDitgKRct7TFlOeWmnw3rgoO7auGhY0S4noI6HVRDYTrarWJnJAU+nUcL2vp
+         dNJ1fgy0O0C0Rm709mUbMBblqEQAPhsYgPDSRWStUL72II+QdKH5PXInxhig5GnLZsaS
+         +ITQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979204; x=1797584004;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nC3a8IkpzTzo3e1faDVi1/BU/5s6z2OdNicZ3mdYj3M=;
+        b=Le7wAVar9T62InoLVey1dHcHIjQKU8SAz4MyQhbbjiXI7aI5njHz9ho/vQd/Whb5Bu
+         kqjTEeIo3bnSdvq1BJ8jWeorMl6VGqADldiWKNZ6MaOJp/ITvM2UaV+TYmc9+J20MUhY
+         Nvwlg8SJTjf1yymrGkM2Jb11VY65uPGTYeWPNQS3daViIi+/4J417yE8a48DcB5m2CIB
+         9D1HXJ/ch5cy5VkICKgVog0fNcs6Wo2QS9G/9CtiQPFAnedMLipTBANXUBgYI7aJ6O9c
+         G37+eyfR7oEZN0djkDYDTEpLzELaOUQ583+9VVRybp4R4SOt1U5lUug01i2LuYhPbpMS
+         wT2w==
+X-Gm-Message-State: AB4q+uEG8430a/R5PSENQk5pPgrxcvL5zgtBTC8KT+eBItMmckDAMcIe
+	0wmKjqcMeWHNh7wHZ3viWXAatQsKXYB3FW1OhchxEhnNldyr3pZs1B+xtjNI7+3ceuZvOS7mAyB
+	1epoL/0D9o1Mqr90/q0Ya6S4sJu2ZwIZAeocFYIX1WchO0FZZA8JgxRP6yEn40DR6OS4=
+X-Gm-Gg: AZFdTZc0wk/tMg2/J34ehM4AoMQbLjeo0XYQ0r5TWI4sShyQBi5VNuiSmXGmCoj5cZg
+	VyvN/UmC63CqVfwJOhucnzAdx7fXYq4C1VGCOjCo9OuTzCkVAEsrwnygvJNc5sOUQ4K0gIGf2G9
+	7d4xMKQ4rRC7fWyKFxPdGYtXLCExd9+jbLMz/QuxqKb0E3J5pgMVGdbiO2huU28S6TvPxrXS48Y
+	k+FC50ZY6XjitBYWWI3wqoSREWE0l1Nk7wiqAHj8qCImi9MOhkuazHRRS6FUNyZAeog1CrqcnQf
+	d+8ZeWlX2jKwRWvq14Q261prd1R7nQyaG0CEYQGy/NnNaeVBi1iYkjpbg9Gjc3ljxSGbUe8JCQN
+	rzKTvyJD1QCkuAklirbd3gkr9fFH/GmvBD5iW9Z9o/3SuC8qbsRQTO0psmu6Me9APJDX67c8=
+X-Received: by 2002:ad4:5cc7:0:b0:923:d3d1:5869 with SMTP id 6a1803df08f44-923ed037f94mr8137006d6.1.1796979203726;
+        Fri, 11 Dec 2026 00:53:23 -0800 (PST)
+X-Received: by 2002:ad4:5cc7:0:b0:923:d3d1:5869 with SMTP id 6a1803df08f44-923ed037f94mr8136706d6.1.1796979203188;
+        Fri, 11 Dec 2026 00:53:23 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9desm526110a12.20.2026.12.11.00.53.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 00:53:22 -0800 (PST)
+Message-ID: <135f86bf-aba5-4b7a-b7fe-294930227af6@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 09:53:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,105 +113,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RESEND 1/2] remoteproc: qcom: Clear glink->node on allocation
+ failure
+To: Lee Jones <lee@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Uday Khare <udaykhare77@gmail.com>, linux-arm-msm@vger.kernel.org,
+        linux-remoteproc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261210201321.3595380-1-lee@kernel.org>
+ <20261210201321.3595380-2-lee@kernel.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261210201321.3595380-2-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNSBTYWx0ZWRfX5R9b+LatGO09
+ Xi6TYBkSZfHRpmfTALbaM8o7NhBaETMfdfIQCOUyLn6ms0RHF5BEOQDPUUFVCFL5UjwhqkMOSOE
+ xZpSUCQvVvm1sju45ohRFdSvy1siV8g=
+X-Proofpoint-GUID: tw5ASd13vUzGRIE-mbJ9q3sSTdpIWMZA
+X-Proofpoint-ORIG-GUID: tw5ASd13vUzGRIE-mbJ9q3sSTdpIWMZA
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1bba04 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=HD5q0vkswUZAd0UbZG8A:9
+ a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNSBTYWx0ZWRfXwYrxwbA+l8ye
+ fyPyyeFRoRCmwlgGn+9TZkRjooWCcNvY1IiV8J52IKq1L9QWVXqKpeW6nMEYCjKGkGBN3MFUTJo
+ YAhcitOIqFzVPv3R2tIPnElZdB6hzyqUKy1TktjO6f1s91iSe1lcUsslrJ8wcQdcmyjGeuE2fnb
+ 1JqlC39MXkBQRI7mk6eee4Myy/RxRYmkJddx9hvntHz+yyuK7X+bSO2VNY6fKySsuGF/qGxC4Wo
+ ezbIF0ydnC9WLa8IzTD1JW7vQCHxrlReqDiIRP1UNw3GuCnytridQM9l2C4/OBNerekmVd5Df+i
+ zk7kWLMLD3TBBTM8h+192O9nG5olMfXaCU54pWm2nbthnRm6luFr/IXrSGoz+zlYVsnlKIqFQyQ
+ qXOvAZLvbHTwQUsID94J2H60QZBfj4ZCSiUEyZFM3XHzgVgMtvCBwo05iLOZgZ6Q2oleZslizeI
+ x8ddUAKIbTPXmewA55g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110035
 
-Persistent ring buffers (configured via reserve_mem= and
-trace_instance=...@...) are mapped as write-back (WB) cached memory.
-While x86-TSO keeps caches coherent across CPUs during normal
-operation, it does not guarantee that dirty cache lines are written back
-to DRAM before a hard reset triggered on panic (for example,
-emergency_restart() via acpi_reboot() writing to port 0xcf9, where
-neither stop_this_cpu() on normal WB memory nor acpi_reboot() flushes
-CPU caches).
+On 12/10/26 9:13 PM, Lee Jones wrote:
+> When kstrdup_const() fails in qcom_add_glink_subdev(), the error path
+> drops the device-node reference via of_node_put(glink->node) and returns
+> before registering the GLINK subdevice, leaving glink->node non-NULL.
+> During subsequent teardown, qcom_remove_glink_subdev() checks
+> glink->node, calls rproc_remove_subdev() on an uninitialised list node
+> resulting in a NULL pointer dereference, and drops the device-node
+> reference a second time.
+> 
+> Reset glink->node to NULL when releasing the node reference so teardown
+> leaves an unregistered subdevice untouched.
+> 
+> Fixes: 44f4911ab8e6 ("remoteproc: qcom: Fix glink->node reference leak in qcom_add_glink_subdev")
+> Closes: https://sashiko.dev/#/bug/linux-eb8cc93d-8136-4bff-a5e7-3698dbe185ae
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
-Currently arch/x86/include/asm/Kbuild falls back to
-asm-generic/ring_buffer.h, leaving arch_ring_buffer_flush_range() as a
-no-op on x86. On real x86 hardware, a panic-triggered reboot therefore
-loses dirty cache lines in L1/L2/LLC for the persistent ring buffer: on
-the next boot, rb_validate_buffer() either detects inconsistent pages
-("Ring buffer meta [N] invalid buffer page") and discards the affected
-CPU buffer, or validates up to a stale commit pointer in DRAM and
-silently drops the last several milliseconds of trace events immediately
-preceding the panic.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Implement arch_ring_buffer_flush_range() for x86 using
-clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
-ranges against clflush_cache_range()'s unsigned int size parameter),
-falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
-Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
-and require no IPIs, locks, or sleeping, the panicking CPU can safely
-write back dirty lines from all halted CPUs in panic/NMI context.
-
-Tested on an x86_64 Intel system with repeated sysrq-c panic reboots:
-without this change, 0/5 runs preserved a trace_marker written
-immediately before panic and 1-4 CPUs per reboot reported invalid buffer
-pages; with this change, 5/5 runs preserved the final pre-panic
-trace_marker with 0 invalid buffer pages across all 8 CPUs.
-
-Fixes: a494d3c8d539 ("ring-buffer: Flush and stop persistent ring buffer on panic")
-Cc: stable@vger.kernel.org
-Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v2:
- - Use min() instead of min_t() and change 'size' to unsigned long.
- - Add Reviewed-by from Steven Rostedt.
-
-Link to v1: https://lore.kernel.org/all/20261202053440.2609843-1-mhiramat@kernel.org/
-
- arch/x86/include/asm/Kbuild        |  1 -
- arch/x86/include/asm/ring_buffer.h | 31 ++++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
- create mode 100644 arch/x86/include/asm/ring_buffer.h
-
-diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-index 47ef8cb482e3..b26bdb0f3699 100644
---- a/arch/x86/include/asm/Kbuild
-+++ b/arch/x86/include/asm/Kbuild
-@@ -14,5 +14,4 @@ generic-y += early_ioremap.h
- generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
--generic-y += ring_buffer.h
- generic-y += kexec_handover.h
-diff --git a/arch/x86/include/asm/ring_buffer.h b/arch/x86/include/asm/ring_buffer.h
-new file mode 100644
-index 000000000000..fbeb00125e49
---- /dev/null
-+++ b/arch/x86/include/asm/ring_buffer.h
-@@ -0,0 +1,31 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef _ASM_X86_RING_BUFFER_H
-+#define _ASM_X86_RING_BUFFER_H
-+
-+#include <linux/cacheflush.h>
-+#include <linux/minmax.h>
-+#include <linux/sizes.h>
-+#include <asm/cpufeature.h>
-+#include <asm/special_insns.h>
-+
-+/* Flush cache on persistent ring buffer */
-+static inline void arch_ring_buffer_flush_range(unsigned long start,
-+						unsigned long end)
-+{
-+	if (start >= end)
-+		return;
-+
-+	if (!cpu_feature_enabled(X86_FEATURE_CLFLUSH)) {
-+		wbinvd();
-+		return;
-+	}
-+
-+	while (start < end) {
-+		unsigned long size = min(end - start, SZ_2G);
-+
-+		clflush_cache_range((void *)start, size);
-+		start += size;
-+	}
-+}
-+
-+#endif /* _ASM_X86_RING_BUFFER_H */
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+Konrad
