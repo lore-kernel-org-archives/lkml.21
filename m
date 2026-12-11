@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.166
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796976235;
-	b=zP2VxnFxjUPGfMPEr7Ztw8G6hrDdoeMznuAXIq7/vbjd0lvFbrf7YAZBtyscmL3QQ6Fz
-	 61M/hXmYSyK9yr49B0h9mMO/8lf6HkJqkvRQGcwUSCMSY7xn8aNiKKBPnZyr5pzGwSU2Y
-	 2R/UIaXi1XYeACrXMrFjtTUA6LF0AlFcXqPZ38AhmlGen3QBVqZx9FrUDfvCHk3Otf6mk
-	 mPT7U35evcNdd0XmHQyuy4cEzxz/QHB8iH4hEvkGjQ+Xb35/XM5qngsf5YL1hs+ZraI47
-	 V2Te2Fb6PKiccklSJDJOKQSP6FuBfPyJ+z1Q17g6NXGpvqF8k7F+VMhyiKgrnipoWow==
+	t=1796976240;
+	b=byJu26DTxxb65AgRW9rU87vpXk5p2SkEv+2NQHK2rWEhbt2+YCJBSdGwyp8AW7jMNfQW
+	 VBxgmxEkPmH9rFgGjeySMMeQlGgpRsQaUkCdOQ7NTpviMLOew6cGIfBLISJVvYrbdj+ko
+	 uPdWgDBv9mXDAwx9BpLj9RP1NlXFJsX4+4Nev2MoIlJ9qlYIPzPaLoRBiepnUWnt9vebX
+	 R/aLGirLXPqs4MF7TzAFZZftKWHUELMvQcgl8oqLJAxoR1JSNNsTss70+ZMSP9DPFJqJW
+	 7nwrgp0s67MWKrZMR1vQY9Y9y8FRhIoHAj3E3wHlvSkFj0gBXxvVSsio20HB+iNB47g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976240;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=SZQCw31QT7HUfblG5PZsCggHBZUOTe8oGgniIKHzUzY=;
-	b=qwwg7di3we4d8IiFkqMpZoiagaYOruzBHMwu3ZkJwMzZsCZwUTRheAlHN3e+pMZgr1Yd
-	 8qkClQu8WSkt0i8mVG6cVcSF7aLgBerXBw7yzgBir/2K4yAsS8TIBZot3OHER/L3WU/lF
-	 PFwNk331Ah9v8T03JLeVb1nbq0V8i4TS5ccYSEO5pYtR/9FUhs1+hi8XU7gQX4FNlUQ5a
-	 xWruKDo9Ig9zSfwJ8NRs8O8ZZ/CN+yF3O+V7NDxoJ3o+eTqIIH3YyzwxlkEfDrSTOoFIb
-	 Yww3PdMxgMwNSJpqUmFiKiu4ZOtaQcJ9XBV8dD2crYWNOhGqK9nlMCD2ocVCAnYq02w==
+	bh=b1kBc54S4DchRqmAXrslIuDeh4tKkm3Agcqe/T/DmpQ=;
+	b=SS8R1igloh0Xb8zdvKw8Rcf4Qcwzmm5nroFfFTWiSWJdjLZl48Y3PbZ9PlaUEyVPvbQH
+	 vAQRWwGAWaC4gGUdRFcP+27YEMUyV1rKhSqTzWwEaQLC+FbOphfBAMwWcO3azcy2L/U2h
+	 LvaC9xR0wkt07Eo12utVSDuk9OpmYRcZ0kAytSmWu2QA+VxtRNJn4g3s8T1Wf/JArdHrc
+	 3SVd99Efo8c76uq6od+NygO/ic3uOUjXsXF2S53Ky12Fq2SUb8fwa76MGTzOgIJ7U/YSU
+	 StMfUEO3HhZ8PJFOu3yynSOSUWCPOJIXFaSJ4/F+0qA1QGRU1lT4q47G4+gArM2+DpA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goldelico.com;
 	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=UIH6tHkQ;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=VfDFGpYw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.166
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.166])
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Ysweo3qX;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ZtaBo6jr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6179606A327;
-	Fri, 11 Dec 2026 08:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6179606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05039606A33B;
+	Fri, 11 Dec 2026 08:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05039606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=UIH6tHkQ;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=VfDFGpYw
+	dkim=pass (2048-bit key) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Ysweo3qX;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ZtaBo6jr
 ARC-Seal: i=1; a=rsa-sha256; t=1796976212; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=eEABh2yIUR/9ktcMMJqPFMMyV+8aHkgoG8uhMk5qUjcbgImAOZwhhEEG11ZtpMITHY
-    +Wel4p+p+ZZ+F0nZREZXP0kKeiAMhoi3OGtKe3lik0/oDT130sLNvyXNV5hLA+drUN6l
-    LDRUYvjSaAEFzlaWze5oATSrkOlpJ07e4mJAijBNgFkLcE8FM32FTTmCe3aeEy+hzA3G
-    Vi8yFvi9uCFh+yt6cYXbgH4UBAAahi1v16lM2PU7JvCRrske3N/TzYCG/Zl8ewHOfVz0
-    1R4umzAMtPzdQ+4kKTChhBESwgUyOK+WYVdaqq0kgJvdtl+cOLxBhSwMx8eT5ZwQHTHF
-    thpw==
+    b=c3Dkd+swMqULXT6Kn9L0zX669QbQr1vsOeQ4pua7PXkhvMxDXlT166Lqe26uF0OpJn
+    kkaPI1BThbnAlZzQMK2nWPf1QRpCtGheHJy7rTigXyTIge0qf0pulRauxANp/1m/ztvB
+    lPgIeiSEPdqbYQ0nBc3c2f3BZG6dd9lzJ4pXFCtMkAHQ793brhDjKbHOgXQb2mBIWl5U
+    rVk8VxGsgh65uLp8FpAD/RCTF5ZiQ+DRsdmmsr16MAcHpzNOwHE3eIMrHcoiZH9XDpPj
+    DSh5++5cKD1u3PTfay80xY47FWqI1DSmuIm2oLvJUHRlUuxq472xr5Q7MhYIdbX58M7j
+    GP/g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796976212;
     s=strato-dkim-0002; d=strato.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=SZQCw31QT7HUfblG5PZsCggHBZUOTe8oGgniIKHzUzY=;
-    b=IYVAVNv5HV7Ycj4H5IHwHEzUFQVysjp32FtsL4beQgb3ZvN6IFMrohzG5V0CPmoAxV
-    cwSk6uW+hymyojBs4AZ69X+66cB/ILzwSrxNFrFLny/VCIgp/6B8L9leCyE+ZvfA6JJE
-    zEuFv9Rflbi9VID930309cZFgyw437woUAtvCxTNwdlY0oT1+4gsD5I70Dj/q2C4wWgP
-    AhsGbNcYrbb1IEcvRRi5LPJo3IEJlrCGlcNW7kmx9mnx6IJCPg9RrMNXmsnDjCvi7zCn
-    SL0YdhxBgPnF11uIW4xD5xlCRlh8jVKRnRPsP15g37jaR3Mk3g2UkRpnYXhalV8/fJx2
-    Mjvw==
+    bh=b1kBc54S4DchRqmAXrslIuDeh4tKkm3Agcqe/T/DmpQ=;
+    b=ryame5yXblueVYJA++i4j5BQJvhaspc8DaGVdzo0+dxgdx/ftHSb2ufaLfrsFUi3Dq
+    1mjvHGmMWHypJ5dsycF4ybnWxrCpE03kx5S6DZuA8J5TgDSi55Vd9AQv1NY+7v6Po/Vw
+    /mUkTtltQs9L+QDg3rS+1jDVeiRDI5xfVqU6nW/dsVPacpXlmSafE7K5wk50djroKHJw
+    oXWsZj2SKoScaeUt+mwRlSIGx7JV8l3yhZOhwvjhVLaWxYHJs69gCbyKOXeXydT/fFcl
+    OOIwFHZeOydU/n4VHZ42a+UvpGF6Q99mpdB/YqKj+DnX0iS7Ej1qTDIkuKHTCSs4T6fQ
+    550g==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
-X-RZG-CLASS-ID: mo01
+X-RZG-CLASS-ID: mo02
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796976212;
     s=strato-dkim-0002; d=goldelico.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=SZQCw31QT7HUfblG5PZsCggHBZUOTe8oGgniIKHzUzY=;
-    b=UIH6tHkQrRcNsBArUf9NyusV1gHljMA8kwW2mHtcC6ZgY2xl7bqxpNoc/lxW62O0G8
-    WeLd43rI/tYB1Y8T36GbHrhh9P+XdETHgYvVzH/so1RBn5ofoQdDkAIJKRg1idNDtH0n
-    M1xycj7H68If8ZrzKgV/qZLK58QEiUT5EKYvnwEn204lXCSuEeCFJgo0TGqHYQVGzJiv
-    bizycI67BCX9AcrQVeAOtiZXtYv4NEAjMn0bdhZ4ALJFcgU3p2KUPJxUexz8/YkXnXTt
-    U7xqLulpCLK2tkv9diC5cEyk9+hp7iPqyz/7SNRE8YeameyUGHNvOk07azmr50MXadXF
-    l5pA==
+    bh=b1kBc54S4DchRqmAXrslIuDeh4tKkm3Agcqe/T/DmpQ=;
+    b=Ysweo3qXml3c/FWkHqLCAqibYqbYLlYL/TgNGNtP6+02QT8ShPkGafRb4gw7sk6af1
+    8ZL6N0t3zn2X81JAD44nsc/Qd3+mt9nRqiBYvqyiE906Phv6vvb2pYaZXfYNbsfuTuaq
+    fdKbDTHS9nruH5sNhIkly4jMTdGpoX6WeOqXHji3cgr8JfRe77ryWvEra1ez36OuOoiL
+    vcijT9WFO8yx6GKEA7KQWAcJbeWnnJrWZOSm9Til8KTK7o7f2j8BNnfz+DCzQmT5YOmi
+    Kv3oNZm4Sbvp8wCIqYt5j/mrAiA3kzEEcueLT3YBecJu2VOJve/mSTpPtXdQo504atLT
+    hv8A==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796976212;
     s=strato-dkim-0003; d=goldelico.com;
     h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
     From:Subject:Sender;
-    bh=SZQCw31QT7HUfblG5PZsCggHBZUOTe8oGgniIKHzUzY=;
-    b=VfDFGpYwdcji99WuzHuPM9oAqWNEpgu4OahWuSf+W8MEwRhPhSSJRuiHX/G2mNanwo
-    85StT+O5xJSKcj7GomBw==
+    bh=b1kBc54S4DchRqmAXrslIuDeh4tKkm3Agcqe/T/DmpQ=;
+    b=ZtaBo6jr8LuyKalaDAwE7joGp8MwkDHmhG4jYtQMNac/wc5vEh05tN16zNv6fwv63U
+    fTENXxBTOgBIXEmcWTDA==
 X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrViJoKy8iN5rYnMCCUAK+Wp7VtGhfulp2WrHiB"
 Received: from iMac.fritz.box
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22BB83WG3v
+    with ESMTPSA id Qb56a22BB83WG3w
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
     Fri, 11 Dec 2026 09:03:32 +0100 (CET)
@@ -96,9 +96,9 @@ Cc: linux-clk@vger.kernel.org,
 	letux-kernel@openphoenux.org,
 	"H. Nikolaus Schaller" <hns@goldelico.com>,
 	Paul Boddie <paul@boddie.org.uk>
-Subject: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
-Date: Fri, 11 Dec 2026 09:03:27 +0100
-Message-ID: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+Subject: [PATCH v2 2/4] dt-bindings: clock: Add X2000 CGU support
+Date: Fri, 11 Dec 2026 09:03:28 +0100
+Message-ID: <3d9d629d468c7b914b92291d5872b56bd84b0a3a.1796976210.git.hns@goldelico.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796976210.git.hns@goldelico.com>
 References: <cover.1796976210.git.hns@goldelico.com>
@@ -114,202 +114,156 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="us-ascii"
 
-Document the Ingenic X1600 Clock Generation Unit, its input clock
+Document the Ingenic X2000 Clock Generation Unit, its input clock
 requirements and clock identifiers.
 
 The device tree bindings and clock identifiers have been developed
-and reviewed against the X1600 Ingenic SoC programming manual.
+and reviewed against the X2000 Ingenic SoC programming manual.
 
 Co-developed-by: Paul Boddie <paul@boddie.org.uk>
 Signed-off-by: Paul Boddie <paul@boddie.org.uk>
 Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 ---
-
-Notes:
-    Changes since patch 1/4 of the X1600 SoC support series posted
-    on 25 October 2026:
-    - Drop redundant "bindings" from the subject (Krzysztof Kozlowski).
-    - Remove the comment describing clock ID numbering rules and
-      driver initialization order (Krzysztof Kozlowski).
-    - Document the clk12m input in addition to ext and rtc (Sashiko).
-    - Extend and update clock IDs for additional peripheral clocks and gates.
-    
-    Original binding patch:
-    https://lore.kernel.org/r/13abd95aaab56ce5c9dc565db7f0198162b0c166.1792955907.git.hns@goldelico.com
-    
-    Binding review by Krzysztof Kozlowski:
-    https://lore.kernel.org/r/20261030-zippy-crocodile-of-enhancement-9fb0f0@quoll
-    https://lore.kernel.org/r/20261030-dandelion-mushroom-of-tranquility-1b04bd@quoll
-    
-    Sashiko review of the original driver patch (2/4), specifically
-    the undocumented clk12m input that is defined there:
-    https://lore.kernel.org/r/sashiko-outbox-184383@kernel.org
-
- .../bindings/clock/ingenic,cgu.yaml           | 52 +++++++++++---
- include/dt-bindings/clock/ingenic,x1600-cgu.h | 71 +++++++++++++++++++
- 2 files changed, 115 insertions(+), 8 deletions(-)
- create mode 100644 include/dt-bindings/clock/ingenic,x1600-cgu.h
+ .../bindings/clock/ingenic,cgu.yaml           |  7 +-
+ include/dt-bindings/clock/ingenic,x2000-cgu.h | 90 +++++++++++++++++++
+ 2 files changed, 96 insertions(+), 1 deletion(-)
+ create mode 100644 include/dt-bindings/clock/ingenic,x2000-cgu.h
 
 diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-index 509df06b9c9d8..4babab0d06321 100644
+index 4babab0d06321..ffb1a44779f24 100644
 --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
 +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-@@ -28,10 +28,49 @@ select:
-           - ingenic,jz4770-cgu
-           - ingenic,jz4780-cgu
+@@ -30,6 +30,7 @@ select:
            - ingenic,x1000-cgu
-+          - ingenic,x1600-cgu
+           - ingenic,x1600-cgu
            - ingenic,x1830-cgu
++          - ingenic,x2000-cgu
    required:
      - compatible
  
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: ingenic,x1600-cgu
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: External oscillator clock
-+            - description: 32 kHz RTC clock
-+            - description: 12 MHz USB PHY reference clock
-+        clock-names:
-+          items:
-+            - const: ext
-+            - const: rtc
-+            - const: clk12m
-+  - if:
-+      properties:
-+        compatible:
-+          not:
-+            contains:
-+              enum:
-+                - ingenic,x1600-cgu
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: External oscillator clock
-+            - description: Internal 32 kHz RTC clock
-+        clock-names:
-+          items:
-+            - const: ext
-+            - enum:
-+                - rtc
-+                - osc32k
-+
- properties:
-   $nodename:
-     pattern: "^clock-controller@[0-9a-f]+$"
-@@ -58,6 +97,7 @@ properties:
-           - ingenic,jz4770-cgu
-           - ingenic,jz4780-cgu
+@@ -38,7 +39,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: ingenic,x1600-cgu
++            enum:
++              - ingenic,x1600-cgu
++              - ingenic,x2000-cgu
+     then:
+       properties:
+         clocks:
+@@ -58,6 +61,7 @@ allOf:
+             contains:
+               enum:
+                 - ingenic,x1600-cgu
++                - ingenic,x2000-cgu
+     then:
+       properties:
+         clocks:
+@@ -99,6 +103,7 @@ properties:
            - ingenic,x1000-cgu
-+          - ingenic,x1600-cgu
+           - ingenic,x1600-cgu
            - ingenic,x1830-cgu
++          - ingenic,x2000-cgu
        - const: simple-mfd
      minItems: 1
-@@ -66,16 +106,12 @@ properties:
-     maxItems: 1
  
-   clocks:
--    items:
--      - description: External oscillator clock
--      - description: Internal 32 kHz RTC clock
-+    minItems: 1
-+    maxItems: 5
- 
-   clock-names:
--    items:
--      - const: ext
--      - enum:
--          - rtc
--          - osc32k # Different name, same clock
-+    minItems: 1
-+    maxItems: 5
- 
-   assigned-clocks:
-     minItems: 1
-diff --git a/include/dt-bindings/clock/ingenic,x1600-cgu.h b/include/dt-bindings/clock/ingenic,x1600-cgu.h
+diff --git a/include/dt-bindings/clock/ingenic,x2000-cgu.h b/include/dt-bindings/clock/ingenic,x2000-cgu.h
 new file mode 100644
-index 0000000000000..d852c45d8d934
+index 0000000000000..0c047a703233b
 --- /dev/null
-+++ b/include/dt-bindings/clock/ingenic,x1600-cgu.h
-@@ -0,0 +1,71 @@
++++ b/include/dt-bindings/clock/ingenic,x2000-cgu.h
+@@ -0,0 +1,90 @@
 +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
 +/*
-+ * This header provides clock numbers for the ingenic,x1600-cgu DT binding.
++ * This header provides clock numbers for the ingenic,x2000-cgu DT binding.
 + *
 + * They are roughly ordered as:
 + *   - external clocks
 + *   - PLLs
-+ *   - muxes/dividers in the order they appear in the x1600 programmers manual
++ *   - muxes/dividers in the order they appear in the x2000 programmers manual
 + *   - gates in order of their bit in the CLKGR* registers
 + */
 +
-+#ifndef __DT_BINDINGS_CLOCK_X1600_CGU_H__
-+#define __DT_BINDINGS_CLOCK_X1600_CGU_H__
++#ifndef __DT_BINDINGS_CLOCK_X2000_CGU_H__
++#define __DT_BINDINGS_CLOCK_X2000_CGU_H__
 +
-+#define X1600_CLK_EXCLK			0
-+#define X1600_CLK_RTCLK			1
-+#define X1600_CLK_12M			2
-+#define X1600_CLK_APLL			3
-+#define X1600_CLK_EPLL			4
-+#define X1600_CLK_MPLL			5
-+#define X1600_CLK_SCLKA			6
-+#define X1600_CLK_CPUMUX		7
-+#define X1600_CLK_CPU			8
-+#define X1600_CLK_L2CACHE		9
-+#define X1600_CLK_AHB0			10
-+#define X1600_CLK_AHB2PMUX		11
-+#define X1600_CLK_AHB2			12
-+#define X1600_CLK_PCLK			13
-+#define X1600_CLK_DDR			14
-+#define X1600_CLK_I2S0			15
-+#define X1600_CLK_I2S1			16
-+#define X1600_CLK_LCDPIXCLK		17
-+#define X1600_CLK_MAC			18
-+#define X1600_CLK_MSC0			19
-+#define X1600_CLK_MSC1			20
-+#define X1600_CLK_SSI0			21
-+#define X1600_CLK_CIMMCLK		22
-+#define X1600_CLK_EXCLK_DIV512		23
-+#define X1600_CLK_RTC			24
-+#define X1600_CLK_SFC			25
-+#define X1600_CLK_CDBUS			26
-+#define X1600_CLK_CAN0			27
-+#define X1600_CLK_CAN1			28
-+#define X1600_CLK_PWM			29
-+#define X1600_CLK_OTGPHY		30
-+#define X1600_CLK_NEMC			31
-+#define X1600_CLK_EFUSE			32
-+#define X1600_CLK_OTG0			33
-+#define X1600_CLK_SMB0			34
-+#define X1600_CLK_SMB1			35
-+#define X1600_CLK_SSI_SLV		36
-+#define X1600_CLK_AIC			37
-+#define X1600_CLK_UART0			38
-+#define X1600_CLK_UART1			39
-+#define X1600_CLK_UART2			40
-+#define X1600_CLK_SADC			41
-+#define X1600_CLK_DTRNG			42
-+#define X1600_CLK_TCU			43
-+#define X1600_CLK_OST			44
-+#define X1600_CLK_PDMA			45
-+#define X1600_CLK_AES			46
-+#define X1600_CLK_APB0			47
-+#define X1600_CLK_HASH			48
-+#define X1600_CLK_I2S0_RX		49
-+#define X1600_CLK_I2S0_TX		50
-+#define X1600_CLK_UART3			51
-+#define X1600_CLK_INTC			52
-+#define X1600_CLK_MIPI_CSI		53
-+#define X1600_CLK_ARB			54
++#define X2000_CLK_EXCLK			0
++#define X2000_CLK_RTCLK			1
++#define X2000_CLK_12M			2
++#define X2000_CLK_APLL			3
++#define X2000_CLK_MPLL			4
++#define X2000_CLK_EPLL			5
++#define X2000_CLK_OTGPHY		6
++#define X2000_CLK_SCLKA			7
++#define X2000_CLK_I2S0			8
++#define X2000_CLK_I2S1			9
++#define X2000_CLK_I2S2			10
++#define X2000_CLK_I2S3			11
++#define X2000_CLK_CPUMUX		12
++#define X2000_CLK_CPU			13
++#define X2000_CLK_L2CACHE		14
++#define X2000_CLK_AHB0			15
++#define X2000_CLK_AHB2PMUX		16
++#define X2000_CLK_AHB2			17
++#define X2000_CLK_PCLK			18
++#define X2000_CLK_DDR			19
++#define X2000_CLK_ISP			20
++#define X2000_CLK_MACPTP		21
++#define X2000_CLK_MACPHY		22
++#define X2000_CLK_MAC0TX		23
++#define X2000_CLK_MAC1TX		24
++#define X2000_CLK_RSA			25
++#define X2000_CLK_SSIPLL		26
++#define X2000_CLK_LCD			27
++#define X2000_CLK_MSC_EXCLK		28
++#define X2000_CLK_MSC0			29
++#define X2000_CLK_MSC1			30
++#define X2000_CLK_MSC2			31
++#define X2000_CLK_PWM			32
++#define X2000_CLK_SFC			33
++#define X2000_CLK_CIM			34
++#define X2000_CLK_DMIC_EXCLK		35
++#define X2000_CLK_DMIC			36
++#define X2000_CLK_EXCLK_DIV512		37
++#define X2000_CLK_RTC			38
++#define X2000_CLK_EMC			39
++#define X2000_CLK_EFUSE			40
++#define X2000_CLK_OTG			41
++#define X2000_CLK_SCC			42
++#define X2000_CLK_I2C0			43
++#define X2000_CLK_I2C1			44
++#define X2000_CLK_I2C2			45
++#define X2000_CLK_I2C3			46
++#define X2000_CLK_SADC			47
++#define X2000_CLK_UART0			48
++#define X2000_CLK_UART1			49
++#define X2000_CLK_UART2			50
++#define X2000_CLK_DTRNG			51
++#define X2000_CLK_TCU			52
++#define X2000_CLK_SSI0			53
++#define X2000_CLK_OST			54
++#define X2000_CLK_PDMA			55
++#define X2000_CLK_SSI1			56
++#define X2000_CLK_I2C4			57
++#define X2000_CLK_I2C5			58
++#define X2000_CLK_ISP0			59
++#define X2000_CLK_ISP1			60
++#define X2000_CLK_HASH			61
++#define X2000_CLK_UART3			62
++#define X2000_CLK_UART4			63
++#define X2000_CLK_UART5			64
++#define X2000_CLK_UART6			65
++#define X2000_CLK_UART7			66
++#define X2000_CLK_UART8			67
++#define X2000_CLK_UART9			68
++#define X2000_CLK_MAC0			69
++#define X2000_CLK_MAC1			70
++#define X2000_CLK_INTC			71
++#define X2000_CLK_CSI			72
++#define X2000_CLK_DSI			73
 +
-+#endif /* __DT_BINDINGS_CLOCK_X1600_CGU_H__ */
++#endif /* __DT_BINDINGS_CLOCK_X2000_CGU_H__ */
 -- 
 2.56.0
 
