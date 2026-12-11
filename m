@@ -1,128 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010340;
-	b=a8d5Nw3N/MAP+P1L05+6Qu2Y6NOu/L5feIpg1NDpAPqw0oRZFZMDx9U1quJLEkF4VW25
-	 X9EFSTpIzYms4KX3+X9u90+YSKLJ5lfrBy8KumX/GfvYIYMUq98AghxXDs2DNDhLXVV2a
-	 ch0fz3xaT25Jatgup6i4kaw+zxoYbiy4QnyITxR5sxIOYG0yqvwKqEl8exdybqWMjHrrZ
-	 y4DumyyWJ5mvSDHoLcZj3nCVoCLbWQEOTRSHZA6JhTMg0FKZVj/IrwG4wBvFExTbMhWgN
-	 9MHI9Vcz06pRmbwCp2mrRHkKljz+NATSK7rWWlPjZL7EMwFJL+gU+VC00vvwkcIaXUg==
+	t=1797010350;
+	b=f4wElIHo2Y8/oWij2rHJC+J4K8tOCpuQs7V3vg2OXLYPKiQAa2/h6+zu1cwq861yILoI
+	 JGT8GQHA1HhEQCa0idkZBTAabF8F6R4ahn53PcuW1XlwmFU8BJ5AwqMBh9ubV8Ue6OwLo
+	 /KTNDD76GFu7k0mLtcLCJ59TPAW2NFZ5aYYrUCsNTRlf0u46m9neKpcffZ6LfSXyjAEk9
+	 JDKelagcE7dEGtXxMm8dFY9kBnxBjjnC6Dw4ySRMfY3+XsJln0+4YeS/vo4QyJmvxTlcm
+	 Z2BNqGDSjRgibV1y/crNa+Uh/Eh39aQOYf2qNH+gmssYsokBzWWP9wSAaCvB5zXQ/Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010340;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=;
-	b=L9FC53elovwrQQYz967vJ8mjOfK9a2EEzQhbaJldgHzsXBuh+j/zoZyl9bSuTq22mfa7
-	 hkuqLXq18PcarZ2ebnu42ESudEl4g8y+2sZoOQ8fTLW3rAY9JrCcYkqMc1kwtYWj8qVzI
-	 YmjygYQ6ReRUwPzl1pfMD+d4RR0dnGeQ8SQromAY1pW73NaWKh8X4XFFuw4sGjR9UicGy
-	 Du+KtbH6CrTPQjskX6uBJM7SeuXTUd+YoH85exm4reygdQ1h644tflSZDrz6VI5zo4oiv
-	 67ii8eceKiCUIihO2Jm4aKIaKI2glf8UEWnBdtKDnR/qVp6N/B2ikh37EZWnTt4XmvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010350;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=fw2yE9iG3DLUreiz1JC/HX+9D1boN2jJgqIsWQG3X7I=;
+	b=0KJ5IZ/c9b0cWt2EQIG6spHE0Vx3/CsnDLUgxeQEkSUGTcprNSsspzgUPWPf7ddNIzNa
+	 hiUeC09BRRa1vhd10siPAdTpcy4hNt4YsoJy5CHhbA1FupQoeRjGylzdOe0KMOUcpG9XB
+	 B8q08wiu+g2I9vgb91PxFzl5nal94fD4H+mIMLsFpqpKuai09qPvXg6bUDtyFd1LzmUUc
+	 QT8fZDND7+rajoGy/Hc+wZca5OKgJprY4miD9xL+ohp94gj3wCJG5e/Guqmf3/SmKBpHS
+	 Dxm37GdEpmmIsWbg2LNtLNMbXxx61C1ZSMw1y+PCk5bPGAk+KwoOaU/P7bufdD3IsWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Ly7PhnLP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f2iiCOZx;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=mwVeiRX9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ei7U50Xz;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C70606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C70606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB750606A31D;
+	Fri, 11 Dec 2026 17:32:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB750606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Ly7PhnLP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f2iiCOZx
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9F050EC02F4
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:32:19 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 12:32:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797010339;
-	 x=1797096739; bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=; b=
-	Ly7PhnLPrSAysqxOs35kxZEZ9CsCmwUI4OVWo21aEhfBMXKZRqDEuEhnGS8/hEPW
-	sINIhoLRWpHC5zlRoDy/wJzbFj77cig+jP8aLoXeGvuCuFQmV/f3Rja/HI7pxCuE
-	FDjFy9+JgQNGX3xBdhRGpOkabqDeIQ9x3Xod5RKsdw7eSjshLck4nyQQcLywXw3W
-	HCJmdhQrYJ37VLN3FAsuPm4hztJjmSe0AeFb9lydoawMEaJpy0+ahK4GVelcjFHz
-	UhbAuRLmYIldm+xt1oJT/r9WboO/Omr+PV8ew4rHzbXHEhP4j9VQq/a5ed2NFxoQ
-	rlOj8H+f2S0xsok52SbprA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797010339; x=
-	1797096739; bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=; b=f
-	2iiCOZxyzJvn+zHMjjhOp8fpOWuMT3VqJPmUbZJSd9M7DUlNote1irkQTDc+BZLt
-	iuXxHgd5vx3tLhOdGpCPkgR+Ez0xIrB16IELY9YXIQbffHmdNrQUWYj9ipMjsV3B
-	CwPC/oobLRelTNgVijfhqhblRZq3LcKk1+Q1Y55kjNnfEseMG2DNYaWCmpLW9j0x
-	3XvoRFCim6wv18rPTY0pndCSXJxqjUXDeLEW6HGwlA2Bv8vr9hO2W7NyF+vN8/ji
-	S/DfVpqoPwmZlgLA7lL3bz7zmX7ip01o3MsKJle2LowflR/e6O70TYC/2sL9SiHL
-	l1kmh5dDvy9RcfTTpir0w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797010339; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:raUYi+jP7sC0SxUuCZKNCBdZPuzSMSMcw7mqHqLzlfkrNmC
-	d5Wf5dyXJPZgmD8xmPSVNBRDIck8LoQ1X3U1MfRV22FiTaM2b07hsDvQU3g5JMFY
-	zTaDuX9920L4kuJdeDs98TU1An+VpxObwhzNKtJI4FX48VMR/NZlvvm3i/88uPDD
-	if+aDUMfvKPo5iVHqEK55X9579Gr3VjViyKpusn4q6E4XmSE/MOp2X1P3uDMrWbA
-	vBQ8xO89KMACon5HDwxonCpioH405VnDarPvve630pPJWYG4DqgdOCJfBa4F1K+u
-	dMVQqpEL5iTFrUfnjBRhMP5UNhEus4IYR159mag==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:hjZ2aO2DovnEuXrvdjIbaf6maa9XNh1LdFrmYY+HRWk=:F8+dnhAteZtvsteLicShqeMxTLDhWzxmAJ8GUQLzbFE=;
-X-ME-Sender: <xms:ojMca1aFRf0S1AZqUte4dD5Y_g0XfrSf7qtx5DzyN5yEs78gJUknnA>
-    <xme:ojMca99GW_4zouHOYfDBm5yd1PZJM5RVFA4OiUez7zhDhR_FG0l46vryKSmKwuzQA
-    cIsFHC7pKxLBRTSb88eRPb3KZ3O3TcMhZKqVwerS4WUgfbDNwQ1Sn6cDQ>
-X-ME-Received: <xmr:ojMca3MdqEyYVAECaQyimQdt1Qlvw09SWzaJjsAueR5JcwItuEmJSh2-MUk9f5ACihQjKxx0p90kdWrvolan1BE640kCzFA>
-X-ME-Proxy-Cause: dmFkZTF/FfEvMuuxzC3+od2NQKObR5X1WKOQ8XjnvHKv9VdSToCq1kpbTDfu0ldBTDrVix
-    DEtu7u6sZJ71IluKZOtURBLwhxnMNOhrpGpgybOOo1d8q4wKMVzxk5W59Zz4NCNUespryG
-    glJgLuUHy/r2qEZOCetuP63AG0EOlYaq6jgWOL3VLtAAZtglSz1XFO29t+A7hm6/ofqBlN
-    1ktO33vZFslQUzB5mEEyv6jrXTlPxwP/Nq9wxlK10PJnTsm96LHSPAGgj0Ve17RKfKAgoo
-    eZl2vUQi+/ka2ZKql2K7aELw8lPj+oQXENDCqG/hVdyTSpeSnzOPe95gEDUtrbZOH+PkD/
-    G9Nj16VQdJZd9PT9BKAyLtx8M3140joP5J5XAVUqkY0Bg+BALWwjXQmTJEmpXumwAhiq7a
-    /ULPlwMd2IDg0vcJEJHq4W6DBkPbnNrzDhyU2m0s2WWah/11Omp0WqKcXc+z88DlStbgJ+
-    pOfGWSKkbfJnHB57f1+KSIGcFFTCUmGQl3Fr+OXTdHqmHCvCfNJhhabTMCfp502gURqQLI
-    IsRjeMtv3xFetVY95mYiSVpBlh/uIzFbbWj6UDU2vOLtNNEDoLmb8rhv0lXjf7laDjLij3
-    8dk7Z1RtOf/eSLSXiByiKYgrj1YFAxd+oC994+E3KA1wdl8GNWP7X4q4wHwA
-X-ME-Proxy: <xmx:ojMca6GtDLlFiSBEyMiVy2lC2A9ZlB6ZW1cowcN0eTJiw_9RQnPFpw>
-    <xmx:ojMca1yhaaalSY8vWSy46LOSCjqDmzATOocRrz987uCTeu7Y9VlICA>
-    <xmx:ojMca7raLJ3AoBJu2ne6bG_ffzOHv-QQofYJmM8_TfPzZdVEHGqvEg>
-    <xmx:ojMca7leBKXSQ2GirBwfogWiEL0lxcyf3ih9GlDl16ujqvc3dqwytQ>
-    <xmx:ozMca9muw7WxT2D6LGHWot4mxeMmh_QhZb6jxvglXjFay_Jpix6tcWh8>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 12:32:17 -0500 (EST)
-Date: Fri, 11 Dec 2026 18:32:16 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.com>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-Subject: Re: [PATCH] thermal: rcar_thermal: release the IRQs before the
- sensors in ->remove()
-Message-ID: <20261211173216.GC2981378@ragnatech.se>
-References: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=mwVeiRX9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ei7U50Xz
+Date: Fri, 11 Dec 2026 17:32:26 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797010347;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fw2yE9iG3DLUreiz1JC/HX+9D1boN2jJgqIsWQG3X7I=;
+	b=mwVeiRX9gzOjoCgysGM1fEk+YDbtNQjGqwURQHyKirG7QmNjiJLLYO69RBHcsbpkfba1VL
+	dazHiw07LBeLd6U+zTtRt4DzmSRU0kv8bbzms0vvB9ARkt7d6Pi3slejtTWvHgmt1BghY6
+	+OdDUld7UQrVeLw/P8LV6h2eD63K0cIJU1vbGv/vwx3cGmftEccpqW0DXQuGApMAF267tf
+	PlS/jpGRc6pokwfzW6K5vcYVxiUzdSk5VsWxqrRl/qwvGhHJofYOZ72ymceYTF69X/OByc
+	fIwBeQByviJepS0Kr1PSncMtK9BntX8JkmIrIDCVG3WJg1KfaGi0yZ+wdvNzog==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797010347;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fw2yE9iG3DLUreiz1JC/HX+9D1boN2jJgqIsWQG3X7I=;
+	b=ei7U50XzAR+x32cHPIEvNowa2o0oLa46lL5J2S7NEs1C0e953C5w6B3tJKYIUPn6DBytaA
+	+zTmdUiTcBcaxUAQ==
+From: "tip-bot2 for Vishal Verma" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: x86/tdx] x86/early_printk: Add earlyprintk=tdx to drive the
+ UART with TDVMCALLs
+Cc: Vishal Verma <vishal.l.verma@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Nikolay Borisov <nik.borisov@suse.com>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-2-779b5ae3a85d@intel.com>
+References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-2-779b5ae3a85d@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,166 +82,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+Message-ID: <179701034679.3159326.4001795927017073452.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Yuanfu,
+The following commit has been merged into the x86/tdx branch of tip:
 
-Thanks for your work.
+Commit-ID:     6cde7747bc26c0a2c0597dc81fd64184737e7cd7
+Gitweb:        https://git.kernel.org/tip/6cde7747bc26c0a2c0597dc81fd64184737=
+e7cd7
+Author:        Vishal Verma <vishal.l.verma@intel.com>
+AuthorDate:    Wed, 02 Dec 2026 12:59:36 -07:00
+Committer:     Dave Hansen <dave.hansen@linux.intel.com>
+CommitterDate: Fri, 11 Dec 2026 09:25:31 -08:00
 
-This is a duplicate of already posted work see,
+x86/early_printk: Add earlyprintk=3Dtdx to drive the UART with TDVMCALLs
 
-20261124022219.1834499-1-shunsheng1218@gmail.com
+A TDX guest cannot execute port I/O instructions directly, but
+earlyprintk's serial console still issues plain inb()/outb() and lets
+each one fault into the #VE handler to be emulated as a TDVMCALL.
 
-or
+While that works, it is a roundabout way to get a character out.
+early_serial_putc() polls the LSR, and then writes a byte, but since the
+TDX guest can't directly do port I/O, a #VE exception is raised. The #VE
+handler must call TDG.VP.VEINFO.GET to find out what faulted, and then
+it can issue the TDVMCALL that does the actual work.
 
-20261208134006.225299-6-lee@kernel.org
+This makes #VE a functional mechanism for doing I/O, which is not
+desirable, is unnecessarily complicated and fragile, and results in
+twice the number of calls into the TDX module.
 
-And please check the comments on those they apply here. I think we can 
-avoid devm_free_irq() call by stopping the work queue and disabling the 
-interrupts.
+Instead, add an earlyprintk=3Dtdx option, which can issue the TDVMCALLs
+directly. Add a pair of tdx_serial_in() and tdx_serial_out() accessors
+and set them up in this case.
 
-For this patch,
+Note that the output does not appear any earlier - "earlyprintk=3D" is an
+early_param(), so the console is still registered from
+parse_early_param(). This only changes how the bytes leave the guest
+once it is up.
 
-Nacked-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Link: https://patch.msgid.link/20261202-b4-tdx_earlyprintk_tdcalls-v6-2-779b5=
+ae3a85d@intel.com
+---
+ Documentation/admin-guide/kernel-parameters.txt |  8 ++++-
+ arch/x86/coco/tdx/tdx.c                         | 29 ++++++++++++++++-
+ arch/x86/include/asm/tdx.h                      |  4 ++-
+ arch/x86/kernel/early_printk.c                  | 20 +++++++++++-
+ 4 files changed, 61 insertions(+)
 
-On 2026-12-09 17:07:07 +0800, Yuanfu Xie wrote:
-> rcar_thermal_remove() only masks the interrupts and cancels the work;
-> the IRQs stay requested until the devres list is released after ->remove()
-> returns.  That list is torn down in reverse order, so the per-sensor
-> structs (allocated after the IRQs) are freed before devm_irq_release()
-> drops the handler.  rcar_thermal_irq() walks common->head without any
-> guard, so an interrupt arriving in that window - and, with
-> CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
-> reads the freed sensor structs.
-> 
-> KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
-> of size 4, priv->id in rcar_thermal_had_changed), reached from free_irq()
-> via release_nodes(), devres_release_all() and device_unbind_cleanup().
-> An excerpt of the report is included below the --- line.  It was
-> reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
-> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.
-> 
-> Remember the IRQ numbers that were requested successfully and release
-> them with devm_free_irq() at the start of ->remove(), while the sensors
-> are still alive.  Disable the channels (ENR = 0) before that, guarding
-> the MMIO against the error pointer that common->base holds when the
-> probe fails early, because ->remove() is reused for the probe rollback.
-> 
-> Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=y) with the in-tree
-> rcar_thermal module and a stub device-tree node.  Unbinding the driver
-> gives the report below in 3 of 3 boots of the unmodified driver; with
-> this patch applied, the same unbind produces no warning or KASAN report
-> (1 boot).  With a device node that makes the probe fail, so that the
-> probe error path calls ->remove(), the probe returns -EINVAL before and
-> with the patch (1 boot each).
-> 
-> A reproducer is available privately on request.
-> 
-> [    5.089536] BUG: KASAN: slab-use-after-free in rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089541] Read of size 4 at addr ffff88800b765198 by task init.sh/76
-> [    5.089543] 
-> [    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy) 
-> [    5.089550] Tainted: [O]=OOT_MODULE
-> [    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> [    5.089553] Call Trace:
-> [    5.089554]  <TASK>
-> [    5.089555]  dump_stack_lvl+0x68/0xa0
-> [    5.089564]  print_report+0xcb/0x5f0
-> [    5.089569]  ? __virt_addr_valid+0x19b/0x300
-> [    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089577]  kasan_report+0x96/0xd0
-> [    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089589]  free_irq+0x350/0x4c0
-> [    5.089595]  release_nodes+0x5a/0x90
-> [    5.089600]  devres_release_all+0xec/0x140
-> [    5.089604]  ? __pfx_devres_release_all+0x10/0x10
-> [    5.089609]  device_unbind_cleanup+0x4d/0x120
-> [    5.089613]  device_release_driver_internal+0x25a/0x2f0
-> [    5.089617]  unbind_store+0xb1/0xc0
->  ...
-> [    5.089745] Freed by task 76:
-> [    5.089746]  kasan_save_stack+0x24/0x50
-> [    5.089748]  kasan_save_track+0x14/0x40
-> [    5.089750]  kasan_save_free_info+0x3b/0x60
-> [    5.089753]  __kasan_slab_free+0x57/0x80
-> [    5.089755]  kfree+0x324/0x510
-> [    5.089757]  release_nodes+0x72/0x90
-> [    5.089759]  devres_release_all+0xec/0x140
-> [    5.089762]  device_unbind_cleanup+0x4d/0x120
-> [    5.089764]  device_release_driver_internal+0x25a/0x2f0
-> [    5.089767]  unbind_store+0xb1/0xc0
-> [    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
-> [    5.089773]  vfs_write+0x5fd/0x7d0
-> [    5.089776]  ksys_write+0xc9/0x160
-> [    5.089777]  do_syscall_64+0x11a/0x610
-> [    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> ---
->  drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
->  1 file changed, 18 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-> index af6d09a75bb6..afe967e4c61d 100644
-> --- a/drivers/thermal/renesas/rcar_thermal.c
-> +++ b/drivers/thermal/renesas/rcar_thermal.c
-> @@ -39,11 +39,14 @@
->  /* THSSR */
->  #define CTEMP	0x3f
->  
-> +#define RCAR_THERMAL_MAX_IRQS	2
-> +
->  struct rcar_thermal_common {
->  	void __iomem *base;
->  	struct device *dev;
->  	struct list_head head;
->  	spinlock_t lock;
-> +	int irqs[RCAR_THERMAL_MAX_IRQS];
->  };
->  
->  struct rcar_thermal_chip {
-> @@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct platform_device *pdev)
->  	struct rcar_thermal_common *common = platform_get_drvdata(pdev);
->  	struct device *dev = &pdev->dev;
->  	struct rcar_thermal_priv *priv;
-> +	int i;
->  
-> -	rcar_thermal_for_each_priv(priv, common) {
-> +	if (!IS_ERR_OR_NULL(common->base))
-> +		rcar_thermal_common_write(common, ENR, 0);
-> +
-> +	rcar_thermal_for_each_priv(priv, common)
->  		rcar_thermal_irq_disable(priv);
-> +
-> +	for (i = 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
-> +		if (common->irqs[i] > 0) {
-> +			devm_free_irq(dev, common->irqs[i], common);
-> +			common->irqs[i] = 0;
-> +		}
-> +	}
-> +
-> +	rcar_thermal_for_each_priv(priv, common) {
->  		cancel_delayed_work_sync(&priv->work);
->  		if (priv->chip->use_of_thermal)
->  			thermal_remove_hwmon_sysfs(priv->zone);
-> @@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device *pdev)
->  				       IRQF_SHARED, dev_name(dev), common);
->  		if (ret)
->  			goto error_unregister;
-> +		common->irqs[i] = irq;
->  
->  		/* update ENR bits */
->  		if (chip->irq_per_ch)
-> -- 
-> 2.43.0
-> 
-> 
-
--- 
-Kind Regards,
-Niklas Söderlund
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/=
+admin-guide/kernel-parameters.txt
+index 62868c7..39246ed 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1550,6 +1550,7 @@ Kernel parameters
+ 			earlyprintk=3Dserial[,ttySn[,baudrate]]
+ 			earlyprintk=3Dserial[,0x...[,baudrate]]
+ 			earlyprintk=3DttySn[,baudrate]
++			earlyprintk=3Dtdx
+ 			earlyprintk=3Ddbgp[debugController#]
+ 			earlyprintk=3Dmmio32,membase[,{nocfg|baudrate}]
+ 			earlyprintk=3Dpciserial[,force],bus:device.function[,{nocfg|baudrate}]
+@@ -1563,6 +1564,13 @@ Kernel parameters
+ 			Use "nocfg" to skip UART configuration, assume
+ 			BIOS/firmware has configured UART correctly.
+=20
++			On x86, "tdx" is a fixed COM1 console, and takes no
++			options. In a TDX guest the port is driven with
++			TDVMCALLs rather than port I/O instructions, avoiding
++			the #VE exception that would otherwise be taken to
++			emulate every access. Outside a TDX guest it falls back
++			to port I/O, behaving like "earlyprintk=3Dserial".
++
+ 			Append ",keep" to not disable it when the real console
+ 			takes over.
+=20
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 271218c..62ed8f2 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -212,6 +212,35 @@ int tdx_get_max_quote_size(u64 *max_quote_size)
+ EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "tdx-guest");
+=20
+ /*
++ * early_printk accessors for a TDX guest. Ask the VMM to do the port I/O wi=
+th
++ * TDG.VP.VMCALL<Instruction.IO> instead of executing IN/OUT and having the
++ * resulting #VE emulate it.
++ */
++__noendbr unsigned int tdx_serial_in(unsigned long addr, int offset)
++{
++	struct tdx_module_args args =3D {
++		.r10 =3D TDX_HYPERCALL_STANDARD,
++		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
++		.r12 =3D 1,
++		.r13 =3D TDVMCALL_PORT_READ,
++		.r14 =3D addr + offset,
++	};
++
++	if (__tdx_hypercall(&args))
++		return 0xFF;
++
++	return args.r11;
++}
++ANNOTATE_NOENDBR_SYM(tdx_serial_in);
++
++__noendbr void tdx_serial_out(unsigned long addr, int offset, int value)
++{
++	_tdx_hypercall(hcall_func(EXIT_REASON_IO_INSTRUCTION), 1,
++		       TDVMCALL_PORT_WRITE, addr + offset, value);
++}
++ANNOTATE_NOENDBR_SYM(tdx_serial_out);
++
++/*
+  * The kernel cannot handle #VEs when accessing normal kernel memory. Ensure
+  * that no #VE will be delivered for accesses to TD-private memory.
+  *
+diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
+index 3f7a96b..9efdf96 100644
+--- a/arch/x86/include/asm/tdx.h
++++ b/arch/x86/include/asm/tdx.h
+@@ -94,6 +94,10 @@ static inline void tdx_halt(void) { };
+=20
+ #endif /* CONFIG_INTEL_TDX_GUEST */
+=20
++/* Only referenced when X86_FEATURE_TDX_GUEST is enabled, no stubs needed */
++__noendbr unsigned int tdx_serial_in(unsigned long addr, int offset);
++__noendbr void tdx_serial_out(unsigned long addr, int offset, int value);
++
+ #if defined(CONFIG_KVM_GUEST) && defined(CONFIG_INTEL_TDX_GUEST)
+ long tdx_kvm_hypercall(unsigned int nr, unsigned long p1, unsigned long p2,
+ 		       unsigned long p3, unsigned long p4);
+diff --git a/arch/x86/kernel/early_printk.c b/arch/x86/kernel/early_printk.c
+index cba7530..04dadcd 100644
+--- a/arch/x86/kernel/early_printk.c
++++ b/arch/x86/kernel/early_printk.c
+@@ -21,6 +21,7 @@
+ #include <linux/usb/xhci-dbgp.h>
+ #include <asm/pci_x86.h>
+ #include <linux/static_call.h>
++#include <asm/tdx.h>
+=20
+ /* Simple VGA output */
+ #define VGABASE		(__ISA_IO_base + 0xb8000)
+@@ -196,6 +197,20 @@ static __init void early_serial_init(char *s)
+ 	early_serial_hw_init(divisor);
+ }
+=20
++/*
++ * Use early_serial_base (COM1) and same default baud rate as
++ * "earlyprintk=3Dserial"
++ */
++static __init void early_serial_tdx_init(void)
++{
++	if (cpu_feature_enabled(X86_FEATURE_TDX_GUEST)) {
++		static_call_update(serial_in, tdx_serial_in);
++		static_call_update(serial_out, tdx_serial_out);
++	}
++
++	early_serial_hw_init(115200 / DEFAULT_BAUD);
++}
++
+ static __noendbr void mem32_serial_out(unsigned long addr, int offset, int v=
+alue)
+ {
+ 	u32 __iomem *vaddr =3D (u32 __iomem *)addr;
+@@ -414,6 +429,11 @@ static int __init setup_early_printk(char *buf)
+ 			early_serial_init(buf + 4);
+ 			early_console_register(&early_serial_console, keep);
+ 		}
++		if (!strncmp(buf, "tdx", 3)) {
++			early_serial_tdx_init();
++			early_console_register(&early_serial_console, keep);
++			break;
++		}
+ #ifdef CONFIG_PCI
+ 		if (!strncmp(buf, "pciserial", 9)) {
+ 			buf +=3D 9; /* Keep from match the above "pciserial" */
