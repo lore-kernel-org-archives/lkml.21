@@ -1,50 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995469;
-	b=0TzBNet0BZ9BAsbj1Q2bx2DW7dM3O3j4OjKvrwGbJ8yzIyjYkygzG8pX50j0tisIAwsA
-	 ORH85oCwrKGeA9N9jgqt1q1JjgkhC00M+nJ4Xa6GllsfoBEK7Cn/eJBfEwMpR0SwQhFag
-	 iy0Et4fATmh2Pa7++wJEo0cvMJXraXHDnTmbQUpUJ6mhTMz6ebm+v+0JHk9AesXdlNXTS
-	 /woV3FNmvVyU8orVfaaUl7bBoTxEP/6jhHGp656DBWghADaL2KrbUXOWxq3r+vdg4Db0K
-	 uGaevGjQaQVfca564OlhX7gYAYmiL27AsZ4JxlLTHPg2jkc2tIgM4z9HHl0WW5xGrUQ==
+	t=1796995549;
+	b=VE9gM0TnuP6RiMPrRicYdZoCtXn4ZsMdPxf8a1uHkHjoWYPtroCfReQviMaKStxcunaO
+	 NH/PWpWhiGeZTMbnYVKPgFS0ZqXO6886r984/FqtytXaHYiJ5PT049EBRgnVgypuR6O08
+	 ieXn4fhJHjojqaEy6EIfXQnQ9R2/DSRPK5/LaiveHo5hph8xtmMPQ3Hr6c8jKaQ919OIe
+	 JTBcTLW1Eq/sPvCZYZKyDlMSGK0CtTqKIA7vF4eZFZuFdPRtwU/OwqZLGiXe9TS0TRIau
+	 Ble+3OPYqHllXEfGfoC1S8GwKFnTAqkGJ0gdeVExFFTx9ASGumFsKjR86eup7g3UX4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995469;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=YI+dge6700DKwZq0TxxNC+Mx2v5FWLacPWVGVZDkG98=;
-	b=u4ATJZVgUcmeDkfCI1xjWD/6iwY5CE+W4s3AV/mTLYbKX0t05b3OhLpGmYTnGHj2lTWz
-	 xY0pVxO9PYekYq7dC31w9GTF0HJCwjxhcQrRnqncMVRO6qvCrkwJ+ci3pM13zXXoZGqOC
-	 G1zN2DbRmq7uXPpNkvfowWltkNGVDvztgdz2CR8uyPfzBZ8usuPhcYz4dzOcI53r/ZHGB
-	 eg4hh0Mk+l2ApXKI1F9JbWCcfM8lgyVqVqrTMNTi4qrVyW7yBqdxyGjm3g05oiPTBN73H
-	 JbT6w3taG0H/+WHRFj1W5i4g2ONMyMfG2vMNI/S2rt0GxtKZwspYHU1IxOujf2aQCWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995549;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=VRXqMdnG98Banu0ifDGjr0DShf8OpFP0dUZNFfVPSoA=;
+	b=40ucB893E2GPHLC0R1hvWicrA/CMaH+7BauSwMcV0jXQO40Y1lzwSprcaO6KFlw1+kRO
+	 cGCaQQ+pWQDlJ74+caewN5k3tU7eO5Q6KUN8OMkQKPADhVJf9Gowvx0Aci/8iDu3BuP2m
+	 gTq0eb/Tl6EFgGKScnJT5QheKcdcVubwlDvtgUPixQnjzDtLq91xDKnjhBJKvk9OoKwNy
+	 Ri10YQtBVCZqavUSONGQTZiuOEI9HPqQg9R9rOm7gSlulu4kwSjvDK0wC5lbg2swhctfo
+	 ohI3hKTkG2UBavbtPTc33FzTynFmJNXqCjuThSe/Ac2QXmZhdSCpcZ77jtWW7ZcXvpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARL+mh6G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D3fpvZRh;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DD0606A31D;
-	Fri, 11 Dec 2026 13:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F775606A31A;
+	Fri, 11 Dec 2026 13:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F775606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARL+mh6G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2298E1F0092B;
-	Fri, 11 Dec 2026 13:24:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995469;
-	bh=YI+dge6700DKwZq0TxxNC+Mx2v5FWLacPWVGVZDkG98=;
-	h=Date:From:To:Cc:Subject;
-	b=ARL+mh6G+rd64Dp6nY2IAUQx2u/v9AUxEOPqmble8Ik1npAd+mNvTG+z8lpkZaYft
-	 ll7l5jGBICbwuxY8sY/lmrnSQ8QF8RPIbkQudA+JvV30Mg9O06mmPWS6H6cgwA5Jlt
-	 cJOsag+pkSvP+jw7/JX2Dl+ZOrv7spKl9BuoOAY/Qn1GMIfSrRSd6t5ojqGWJRo1Ok
-	 oOFA4OwKPxPL51K8JSu0A9LQ52dm86gkJcy/ln3ijo5UD0AKOpuJTPSbbVwA6J/1ya
-	 3S1eQU0Z/m039xe7rud+pvnpfWT68UPfLeswbTtO/3nqwdkUvwa/JPOLNMdurWgkd0
-	 hrL1rFVhV9OJw==
-Date: Fri, 11 Dec 2026 13:24:25 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the pmdomain-fixes tree
-Message-ID: <axv5ibLfMjwi6Xg1@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D3fpvZRh
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709cf7a3f;
+	Fri, 11 Dec 2026 21:25:35 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	dmaengine@vger.kernel.org
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: idxd: initialize perfmon before setting up interrupts
+Date: Fri, 11 Dec 2026 21:25:33 +0800
+Message-ID: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,34 +57,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/sjKReUkqJ51+X9g"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26547d3f303a1kunm335a7577ded66
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQ05LVkxISUhMH0weTUwfQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=D3fpvZRhXYl1+b4vUfNvF4sQulVKi+GzDHATCajiTFdPBEY18WhI57FXzkotSxlkYO9mN53uv21ZyG/K/0XDgxqMNhFtdyP1ooK9F9qf1kPQROroTpatJH03L/cKeWxcl6gsEt4liJimUGPIoFOq5N21RiWPG1rSSnaOaAcsFHA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=VRXqMdnG98Banu0ifDGjr0DShf8OpFP0dUZNFfVPSoA=;
+	h=date:mime-version:subject:message-id:from;
 
+idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
+The former registers the MSI-X handler with request_threaded_irq(),
+which enables the interrupt immediately. idxd_misc_thread() calls
+perfmon_counter_overflow() when a performance-monitor overflow
+interrupt is reported, and that function dereferences idxd->idxd_pmu,
+which is only assigned by perfmon_pmu_init(). A pending perfmon
+overflow that survives a device reset, or any overflow reported
+during probe, crashes the kernel with a NULL pointer dereference in
+perfmon_counter_overflow().
 
---/sjKReUkqJ51+X9g
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Initialize the perfmon PMU before the interrupts are set up, and tear
+it down on the error path after that point.
 
-Commit
+The crash seen when the interrupt arrives during the window:
 
-  2625f1ed25d0a ("pmdomain: rockchip: remove subdomain links before the domains on error")
+ BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
+ Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
+ Call Trace:
+  <TASK>
+  perfmon_counter_overflow+0xb1/0x240 [idxd]
+  idxd_misc_thread+0x525/0xac0 [idxd]
+  irq_thread_fn+0x45/0xb0
+  irq_thread+0x275/0x470
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  </TASK>
 
-is missing a Signed-off-by from its committer
+Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/idxd/init.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---/sjKReUkqJ51+X9g
-Content-Type: application/pgp-signature; name="signature.asc"
+Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+driver bound to a QEMU virtio-serial-pci device through a dynamically
+added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
+interrupt right after request_threaded_irq() dereferences the NULL
+idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
+change applied the same injection produces no warning. Both the
+unmodified and the patched module build with W=1 without new warnings;
+checkpatch --strict is clean.
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb+YgACgkQJNaLcl1U
-h9Ac7gf/ee8M7FzKmIBTN0hN8kyYNR7F+282ccThhLaP6us/jpiG3CTIvA/GTLNA
-EJkFNCZkADmwJmfPkuCzwzlFYN4E72uTUYdc/i71KT+AK1iAxHtIEHOGvQeIwLPn
-JYTAIT21tVToYzjyqUk+r+bhpN3Rk6qwiNErbqd+rFBQdD66ySG4qwT3KK1yVOQs
-mdine09Hs8tHMGYLH1KhZparXe03oY740K3tTAhdENy1JOZ5Yb14zzwZIeCs6p1f
-8lXApqTw+AzoDW/T9elqmvBznWw45sDW8IbyYMCIlG8KdqvbTKgUg4NrxdkJDSb7
-lIwnnxCPfvKj1eh6P9aGXLcdg13EnQ==
-=3Fpb
------END PGP SIGNATURE-----
-
---/sjKReUkqJ51+X9g--
+diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+index 4b827a329756..ed7727de97f3 100644
+--- a/drivers/dma/idxd/init.c
++++ b/drivers/dma/idxd/init.c
+@@ -730,20 +730,21 @@ static int idxd_probe(struct idxd_device *idxd)
+ 			goto err_config;
+ 	}
+ 
++	rc = perfmon_pmu_init(idxd);
++	if (rc < 0)
++		dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
++
+ 	rc = idxd_setup_interrupts(idxd);
+ 	if (rc)
+ 		goto err_config;
+ 
+ 	idxd->major = idxd_cdev_get_major(idxd);
+ 
+-	rc = perfmon_pmu_init(idxd);
+-	if (rc < 0)
+-		dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
+-
+ 	dev_dbg(dev, "IDXD device %d probed successfully\n", idxd->id);
+ 	return 0;
+ 
+  err_config:
++	perfmon_pmu_remove(idxd);
+ 	idxd_cleanup_internals(idxd);
+  err:
+ 	if (device_pasid_enabled(idxd))
