@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012851;
-	b=b+gKPcMuWYt+C2Vrr3XAK9tS91Oqtumy38CPmTzXfbpRoNJocHA24BQ/G8j5RERx31G6
-	 0njeccd0s+8eYTCzvr/BO/3xM9BA09DqAnn+INxPQCSNV8fYlbkc5Lxu94SMYJSBFfc6d
-	 SmMmCzzEfsL5cmmSEHMgAF3USXKxNYbgsbJwt7Yeli36UJHj1lipnbEFICvkqM8x67bwO
-	 2O2cjOYxMw2Mld8IbQo0ZIDBbrVoKFAIdQjN28rID1fA/l84/eAv0Fq9Ovf3kVkSqOz/W
-	 xunH3uHY2rWxImyufTYG38pjKy8aqI3d3HjvahXL/rbgrp7Qu/ijkOHbKkNhJbOSJCQ==
+	t=1797012867;
+	b=czl9YR9Y1Q7vMotKoiL8zeDYWR1i9Xa1DBUhn9uj6G7SGmrrWQh4YOczObFOczjsDMkR
+	 SJU9ZQHIT+zfMhrfhw9cn5MXnWhgpDF1p6SFHmKqJix9otLj+YadxNsXm3AIntV/VBBnq
+	 bkx63braRCjbvCgGmgTfILyzcLPRfw9sa/09BPKgW6C4uL8tb2h9WY2JB2oNwOwusTrYK
+	 AM5qk2JUgm1ONgIvJiQqQSy9/9dqlElcCpOgGASgDs1VzgV3cbvca4hQmYV1ED1RNyvnf
+	 6W+GQnSHzRu4HLdb4UQxZvOXj/jCCJVmehkfJ9PkyDsJcegva1TUtlPaG29UHjgO6kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012851;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1TIi9jdSzywzC4VmQHRcjtDofUQ111V/4Iweh122Txc=;
-	b=oBzCj8ebYPHa2qz4p88CI7rm/p8D34/Y999cTphkEjtRkIuJeYfX3vp2LsyGySoBXdta
-	 QDIURrc7hqKcJ9YXC9BtsPShnRpfYBd/kTe21a/BzP/4dRf1ZV/pLAY47SkbO1NNCb5dt
-	 SWfiRYULy8iptclfK40nKB45y3iTffXdCJD3GDny3gY92v0m0ckgr+wFdgfuZh1Ut5qoI
-	 l7rkwX2AiYnyPgTUi1nqh/q4iweCK3xvNh43T3A5V7v1XmwWDOmzASXJzJXTN5UcNBCaP
-	 kOoGHwlNUB9bHjEp2/6eZ/cTlf9as/PX3nbc7qRbyp2BlcEX1P24Kyx61F/YnqS/KRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012867;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=h7DVBAbooWoZJBMoPO6aW6Zr+vD1xkJ0scgr6cnSqYg=;
+	b=SmMkTXbgCTKYI/jqwsQvhvi4cEnL7nxOqX2s+IsmI580bj6VrHMioBzUhaIXaGiUIW7j
+	 2Q8fn9kCVgAlBv+za5qsdOPK0+eGQQvDiYrC6QIXBGGOXE+lwp+qYubvnOyvhJSqm2Hnt
+	 6dldu5ZMAuMdHxOR+iA1mW+btO102hTl6p17O6CXWxwFZUE2qSc5JtHieKzNs0kycRC6a
+	 ngayKaQyqAD5vzLaX07jpqzExeV8RsBPQQoFlenCOY6AsFDCDnx4pfnOmxIc0xvomci/y
+	 ernSg/nKgLzpkNw8nf4S6H7qXRj/NTXUga5/F4/oCJEXCBo1jJGQr0jbxYsHNO7Q90Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnTYq84u;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=hVhsYdGU;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1E060A3811
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:14:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1E060A3811
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3580A606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:14:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3580A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnTYq84u
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8633b750a19so713353a34.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:14:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797012849; x=1797617649; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1TIi9jdSzywzC4VmQHRcjtDofUQ111V/4Iweh122Txc=;
-        b=AnTYq84ujoC5xnQ4KA261SLpodqIQDkfw/3+qWSVrfhL11WH6bCwYfHOhXx0s23PHR
-         DDORhzwsrMHAm/O8bQzq9ZQP0lVhWhQRH9xMPHyOq/eCU3Gb54hflJA9ln2rXGOGdmlt
-         /w10rEatCetJ1dkGKwFr3S2OFFbuPxs5peWpFc0fgSild+tgavoEtDJ9PYXUBM65BkYY
-         rob8Ja3GKQANpEBchUldb6INGPGa/U9V/uACPf+QW33r9DJ5RzoeDz/Rwbo4+r9bxg+8
-         Joon3vGviNBrOAVB5eQiQjcS3StB2NttaNwUxKAxPXPkyS4MUiJNMi8wRrJkj25aU/os
-         n5Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797012849; x=1797617649;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1TIi9jdSzywzC4VmQHRcjtDofUQ111V/4Iweh122Txc=;
-        b=b1Y1Ddpk8Be4gfk6Ye8rfcbwWyZWfroi64xfQhrrutIy2hVRri/aJeAT7bxngU2XNC
-         r24cWFwpP1ldOB0t6KWdGclkisaUdHqpAWNirguQYbTw1TAmkNfhWywbHdWkfI0CdvN/
-         NlEt0U6JvVNbcrOMwrjKCMeFc9C5pO9QXiYLSz50KCuzvgX7rUgM7KlK64qNEGqjgfHy
-         ft/EOVHOSjk2ObFQ0UhIMcDQXI0IMmfqHaN4DuqZ0qLxv3/g+benh9j4vUdz5gqnqmRK
-         H2uJmR0eWw/AiYGDj4sN9CKM13aCvLrSYHl1jbD4O2SW1EbBQf6IGm1BdxoV+eYP/gka
-         YS1w==
-X-Gm-Message-State: APuU4Z/aiuNuJKL4gJQ/IOqs+f3AZL8Wz+M9aw9D7EJicFr6Hyvps8Gr
-	TmiObd/hf1cCXF2vvAISdlQhqhEPFX1NaEIaO3G5qLrPMvwFJ8Ktxmqn
-X-Gm-Gg: AZFdTZf9pzh3y11DF1NyBGIsRK9IytNMQmOWyk3rKl89U4j9hkbj8KoCY7jr8q/W2Zl
-	f9ndlAj949m/zNt51ozU3mX+XPbc6a/1vO+lioqAB4gSPPXRF12ZNEikLa4h49fiU1gUXp33DnX
-	REmiOIDbF7Qnl6UdOLCwVpIC0yjgTCWP9RgANHhw7vEZI5sOQj8x1Yfgy6J/YsF0V4yWavCf4RV
-	Ltv8MfE2bUn3+TxcV4xlaS4510VU3oL1bNxdYCHTCXXOTcj1myCFKV2TPxVyuK7qPKd5UZj8wb0
-	3ufVnn6mJ1Z3i3R9ONW6IFDAunHL7MbnJ7xOsd1zj0EB0wlIBQfi/Gj7YbYYV5OTF2vFYAWlCco
-	AOSzXBkf3qapUOl355vaDZ0QvweE74mXgHr14CygT0gG5NB3eDe9Ck9iXVc6mjl2iHyM6F2vfc6
-	PAsNz1trWoYbV0mKTrY86d4jriSYce5WUEfrkBbg3iQL3MSXooXTYnxqgUJzPy8TPe0KSj2aLm5
-	0Z6Inf4XtG4r5rPYzwjaTGj+rLbXbuVU/Zs68o0R4Yg4mUFP9CJiYjyToXZ+rIPUmy6LpZB0nkU
-	iZqr+qkscPCPvI4bI0wRroEZ5L/7kf433KLMiULf6yMq4rODfFKvtoX5kv6EZ3dCB3d4EX0HqkF
-	htrrVVIdWSNpXY0t/WQU2ACzq5gmUZHWYd55SRD/JsrSOs2dE33m/ZefMu6qeHEZzHAb14WNHJp
-	VFp8J/fx/yq0bQdv56oHsvrFpL26rplPW2+ALani/p3pGf4AhICoMIRcSZBzohjGDwIDgcowLft
-	es=
-X-Received: by 2002:a05:6830:916:b0:862:9deb:85c1 with SMTP id 46e09a7af769-8645bf4cd66mr4431846a34.14.1797012849524;
-        Fri, 11 Dec 2026 10:14:09 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf3dcfcsm14214a34.7.2026.12.11.10.14.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:14:09 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 11 Dec 2026 11:14:01 -0700
-Subject: [PATCH v12 10/11] serial: 8250_dw: discover Allwinner A523 FIFO
- depths through FCC
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=hVhsYdGU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797012860; x=1797272060;
+	bh=h7DVBAbooWoZJBMoPO6aW6Zr+vD1xkJ0scgr6cnSqYg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hVhsYdGUTvr1GwdhrWsxZ8608LTm+HHPYLagauxR1VgCFWvVTGiJhBvKIZRW8f8Kw
+	 JRN3aArJuLSvuqmoaGk9ClKs68dukZMDuD+g+4o0ITeKL+7Eq/IzSAmwO527IWYjIm
+	 pP1tHK0KrLdK1ZaH01Rq1BiKxc9C01ZTYcif4V6Zj4beaQCkdMYszTMwH9b85iJdYC
+	 js1aRyZP4CpasIlS9+SFbw6wLJ+aQjDpnSkBwigVp4Hkd6D26xiFGeANsrpTVVFhAY
+	 Ed2KMDLiGad77mZj8SwhpUHNdBUbvPO+shqqvcet/ZLZQPuOjS/iRfjAquEpmaJhAv
+	 iLCv450kLJJ8A==
+Date: Fri, 11 Dec 2026 18:14:13 +0000
+To: "j@gnu.org" <j@gnu.org>
+From: Scott Wells <gscottwells@protonmail.com>
+Cc: "tzimmermann@suse.de" <tzimmermann@suse.de>, "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>, "mripard@kernel.org" <mripard@kernel.org>, "airlied@gmail.com" <airlied@gmail.com>, "simona@ffwll.ch" <simona@ffwll.ch>, "robin.clark@oss.qualcomm.com" <robin.clark@oss.qualcomm.com>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across restore, hotplug and pan
+Message-ID: <jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com>
+In-Reply-To: <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
+References: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com> <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
+Feedback-ID: 4313314:user:proton
+X-Pm-Message-ID: 7db607c19c160ab4cfb531963081419a0571d58f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,113 +64,241 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-submit-h616-uart-fifo-v1-v12-10-baf5da5c300f@gmail.com>
-References: <20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com>
-In-Reply-To: <20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The A523 UART integration, also used by A527 and T527, has 64-byte FIFOs
-on UART0 and 128-byte FIFOs on UART1 through UART7. Each controller reports
-its TX/RX FIFO depth in bits 31:8 of the FIFO Clock Control register at
-offset 0xf0. The field holds a byte count, not a logarithmic encoding.
+Hello Anush and DRM maintainers,
 
-Read this field in the sunxi setup callback when platform data does not
-provide a fixed FIFO size. A fixed size takes precedence, so H616 retains
-its 256-byte configuration without accessing FCC. The probe has already
-enabled the clocks and deasserted reset before invoking the callback.
-Leave the FIFO clock-control bits untouched.
+On December 11, System76's package repositories supplied a kernel update fr=
+om revision ed6a3da to 85665d8:
 
-Use the shared DesignWare trigger setup to validate the depth and build
-the FIFO-relative threshold table. Invalid depths fail probe before
-registration instead of producing zero or truncated thresholds. The 8250
-core derives the transmit load from the discovered depth.
+Previous:
+7.2.15-76070215.202611011338~1794956642~26.04~ed6a3da
 
-Select this setup for the A523 compatible. Like H616, this integration
-has Allwinner-specific debug-divisor and RS485 registers overlapping the
-generic DesignWare feature probes. Use the common sunxi PIO setup,
-BUSY-safe integer divisor programming and software RS485 handling. Keep
-the APB clock gate enabled during termios updates with SKIP_SET_RATE.
+Updated:
+7.2.15-76070215.202611011338~1796324496~26.04~85665d8
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+I installed the update through the normal APT package upgrade process. The =
+NVIDIA kernel modules were successfully rebuilt through DKMS, and I reboote=
+d into the newly installed kernel, verifying the running build through /pro=
+c/version.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 48f783651581..cbaf712afab8 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -44,6 +44,10 @@
- #define RZN1_UART_xDMACR_8_WORD_BURST	(2 << 1)
- #define RZN1_UART_xDMACR_BLK_SZ(x)	((x) << 3)
- 
-+/* Allwinner FIFO Clock Control register */
-+#define SUNXI_UART_FCC			0xf0
-+#define SUNXI_UART_FCC_FIFO_DEPTH		GENMASK(31, 8)
-+
- /* Quirks */
- #define DW_UART_QUIRK_OCTEON		BIT(0)
- #define DW_UART_QUIRK_ARMADA_38X	BIT(1)
-@@ -63,6 +67,7 @@
- struct dw8250_platform_data {
- 	u8 usr_reg;
- 	u32 cpr_value;
-+	/* Fixed FIFO depth; zero selects discovery during setup */
- 	unsigned int fifo_size;
- 	unsigned int quirks;
- 	int (*setup)(struct uart_port *p);
-@@ -666,7 +671,15 @@ static int dw8250_sunxi_setup(struct uart_port *p)
- 
- 	p->type = PORT_16550A;
- 	p->flags |= UPF_FIXED_TYPE;
--	p->fifosize = data->pdata->fifo_size;
-+
-+	/* Apply given FIFO size or try to autodetect it */
-+	if (data->pdata->fifo_size) {
-+		p->fifosize = data->pdata->fifo_size;
-+	} else {
-+		u32 fcc = dw8250_readl_ext(p, SUNXI_UART_FCC);
-+
-+		p->fifosize = FIELD_GET(SUNXI_UART_FCC_FIFO_DEPTH, fcc);
-+	}
- 
- 	up->capabilities = UART_CAP_FIFO | UART_CAP_NOTEMT | UART_CAP_AFE;
- 
-@@ -915,6 +928,12 @@ static const struct dw8250_platform_data dw8250_h616_data = {
- 	.setup = dw8250_sunxi_setup,
- };
- 
-+static const struct dw8250_platform_data dw8250_a523_data = {
-+	.usr_reg = DW_UART_USR,
-+	.quirks = DW_UART_QUIRK_SKIP_SET_RATE,
-+	.setup = dw8250_sunxi_setup,
-+};
-+
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
- 	.quirks = DW_UART_QUIRK_OCTEON,
-@@ -967,6 +986,7 @@ static const struct dw8250_platform_data dw8250_tda54 = {
- static const struct of_device_id dw8250_of_match[] = {
- 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
- 	{ .compatible = "allwinner,sun50i-h616-uart", .data = &dw8250_h616_data },
-+	{ .compatible = "allwinner,sun55i-a523-uart", .data = &dw8250_a523_data },
- 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
- 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
- 	{ .compatible = "renesas,rzn1-uart", .data = &dw8250_renesas_rzn1_data },
+The proprietary NVIDIA driver remains at 580.178.04. The COSMIC compositor =
+was also updated from revision 0681eaf to aef7e8b.
 
--- 
-2.53.0
+As predicted by my previous source-code inspection of 85665d8, the framebuf=
+fer reactivation defect remains reproducible on the updated kernel.
 
+The reproduction occurred following a fresh boot, without preceding experim=
+ental hardware reassignment or NVIDIA module reloading. COSMIC was running =
+exclusively on Intel integrated graphics, and all 63 virtual consoles were =
+mapped to Intel.
+
+With modeset=3DY and fbdev=3DY, I repeated the explicit sysfs framebuffer p=
+owerdown procedure, sampling debugfs DRM state before, during and after ope=
+ning /dev/dri/card1 with O_RDWR and closing the descriptor.
+
+| Measurement | Initial | Powerdown | Open | Closed |
+|---|---:|---:|---:|---:|
+| fb0/blank | 4 | 4 | 4 | 4 |
+| CRTC 59 enable/active | 1/1 | 1/0 | 1/0 | 1/1 |
+| CRTC 69 enable/active | 1/1 | 1/0 | 1/0 | 1/1 |
+
+The other two CRTCs remained disabled and inactive throughout. No explicit =
+modesetting ioctl was issued. Kernel taint remained unchanged at 12289.
+
+These results match those obtained on ed6a3da and establish that prior expe=
+rimental hardware reassignment and NVIDIA module reloading are not necessar=
+y prerequisites for reproduction.
+
+The observations remain consistent with the suspected last-close framebuffe=
+r restoration mechanism. However, I have not directly traced the kernel cal=
+l sequence or conclusively excluded concurrent device activity. My explicit=
+ sysfs blanking procedure also remains distinct from the automatic fbcon bl=
+anking procedure described in the upstream discussion.
+
+I subsequently reloaded only nvidia_drm with modeset=3D1 fbdev=3D0 and repe=
+ated the descriptor-open and descriptor-close experiment.
+
+All four NVIDIA display controllers remained disabled and inactive througho=
+ut.
+
+The runtime mitigation also produced the following changes in sampled NVIDI=
+A telemetry:
+
+| Measurement | fbdev=3D1 | fbdev=3D0 |
+|---|---:|---:|
+| Display activity | On | Off |
+| Performance state | P0 | P8 |
+| Power consumption | 26 W | 9 W |
+| Graphics memory | 35 MiB | 3 MiB |
+| Active display controllers | 2 | 0 |
+
+These are individual graphics card telemetry samples, rather than sustained=
+ or whole-system power measurements.
+
+I subsequently completed additional regression testing on the updated kerne=
+l with framebuffer emulation disabled:
+
+- NVIDIA computation and computation context release.
+- Native NVIDIA graphics and audio hardware detachment and restoration.
+- Successful computation following hardware restoration.
+- Hardware-accelerated NVIDIA-exclusive dual-monitor operation at 3840x2160=
+ on both monitors.
+- Graceful return to Intel-exclusive desktop operation.
+- Preservation of all 63 Intel virtual console mappings.
+- No additional kernel taint.
+
+The independent Intel emergency console and recovery shortcut were also suc=
+cessfully tested following the reboot, including authentication through the=
+ recovery console.
+
+The runtime mitigation therefore remains effective on both tested System76 =
+kernel revisions without preventing normal accelerated NVIDIA desktop opera=
+tion or computation on this hardware.
+
+This is additional physical-hardware evidence on an unpatched kernel, not a=
+ Tested-by result for the proposed upstream correction. Persistent framebuf=
+fer configuration and the proposed patch itself have not yet been tested.
+
+I remain available to test a revised or backported correction and provide a=
+dditional diagnostics if useful.
+
+System76 issue:
+https://github.com/pop-os/linux/issues/494
+
+Thank you,
+
+G. Scott Wells
+
+
+Sent with Proton Mail secure email.
+
+
+
+
+On Thursday, December 10th, 2026 at 9:53 PM, Scott Wells <gscottwells@proto=
+nmail.com> wrote:
+
+> Hello Anush and DRM maintainers,
+>=20
+> A follow-up to my earlier GTX 1060 reproduction on Pop!_OS
+> 7.2.15-76070215-generic with NVIDIA 580.178.04: I restored
+> modeset=3D1 fbdev=3D1 by reloading nvidia_drm and sampled DRM state
+> while the device descriptor remained open, as well as after close.
+> The desktop remained on Intel during the test.
+>=20
+> After explicit sysfs framebuffer powerdown (blank=3D4), the two
+> configured CRTCs remained enable=3D1 active=3D0. Opening card1 with
+> os.open(..., os.O_RDWR) did not change that state at the open
+> snapshot. After os.close(fd), both were enable=3D1 active=3D1; the
+> sysfs blank value remained 4 throughout. No explicit modesetting
+> ioctl was issued. The other CRTCs remained disabled/inactive.
+> Kernel taint was 12289 throughout.
+>=20
+> This is consistent with the last-close restore mechanism discussed
+> in the thread. It is not a runtime call trace; concurrent events
+> have not been excluded. My explicit sysfs blanking procedure is
+> still distinct from the automatic fbcon blanking experiment.
+>=20
+> Three ordinary application launch sequences (Proton Mail, Heroic,
+> and Noita through Heroic/Proton) also reactivated the outputs after
+> explicit blanking. Actual app device access has not been traced.
+> Explicit blanking with Proton Mail still running reduced sampled
+> NVIDIA power from 27 W/P0 to 9 W/P8 (35 MiB unchanged), and the
+> monitor reported no signal.
+>=20
+> With nvidia_drm reloaded using modeset=3D1 fbdev=3D0, all CRTCs stayed
+> disabled/inactive through the same open/close test and application
+> launches. The Intel console, NVIDIA-exclusive dual-monitor desktop
+> and a CUDA smoke test worked with this runtime workaround.
+>=20
+> The earlier visual corruption did not recur after module reload,
+> even with fbdev=3D1; I am treating that symptom separately. There
+> has been no intervening fresh boot, candidate kernel runtime test,
+> patch test or kernel call tracing. This is corroborating evidence,
+> not a Tested-by result.
+>=20
+> System76 issue: https://github.com/pop-os/linux/issues/494
+>=20
+> Thank you,
+>=20
+> G. Scott Wells
+>=20
+>=20
+> Sent with Proton Mail secure email.
+>=20
+> On Thursday, December 10th, 2026 at 2:31 PM, Scott Wells <gscottwells@pro=
+tonmail.com> wrote:
+>=20
+> > Hello Anush and DRM maintainers,
+> >
+> > I reproduced the blanked-output reactivation behavior on physical
+> > NVIDIA hardware. This is a corroborating observation on an unpatched
+> > kernel, not a test of your proposed correction.
+> >
+> > Environment:
+> > - Pop!_OS 26.04, kernel 7.2.15-76070215-generic
+> > - Proprietary NVIDIA driver 580.178.04, GTX 1060 6GB (10de:1c03)
+> > - Intel UHD 770 (8086:a780), Core i7-14700K, MSI MPG Z790 Carbon WiFi
+> > - nvidia_drm modeset=3DY, fbdev=3DY
+> > - Two NVIDIA DisplayPort outputs, 3840x2160 at approximately 60 Hz
+> > - COSMIC exclusively on Intel; all virtual consoles mapped to Intel
+> > - No NVIDIA DRM clients or checked device consumers reported before
+> >   the controlled test
+> >
+> > After verifying that fb0 and card1 belonged to the NVIDIA device, I
+> > requested framebuffer power-down:
+> >
+> >     echo 4 | sudo tee /sys/class/graphics/fb0/blank
+> >
+> > Both enabled CRTCs became inactive. I then opened and closed the DRM
+> > primary device without issuing explicit modesetting requests:
+> >
+> >     python3 -c 'import os; fd =3D os.open("/dev/dri/card1", os.O_RDWR);=
+ os.close(fd)'
+> >
+> > Debugfs state (/sys/kernel/debug/dri/1/state):
+> >
+> >                         before open/close    after open/close
+> >     crtc-0 enable              1                    1
+> >     crtc-0 active              0                    1
+> >     crtc-1 enable              1                    1
+> >     crtc-1 active              0                    1
+> >
+> > The framebuffer sysfs blank value remained 4. Kernel taint remained
+> > 12289. The outputs became active without an explicit unblank request.
+> > The sysfs blank value is not an independent TIOCL_BLANKEDSCREEN
+> > measurement; my test differs from the automatic fbcon blanking test.
+> > State was sampled before and after the open/close pair, not between
+> > those operations.
+> >
+> > The NVIDIA device had previously been detached and reattached during
+> > this boot. I have not yet repeated the test following a fresh boot,
+> > traced the kernel call path, or tested the proposed patch.
+> >
+> > The available System76 candidate (85665d8) still uses the older
+> > DRM helper layout. Its unforced framebuffer restore calls the ordinary
+> > modeset commit, which passes active=3Dtrue on atomic drivers, without
+> > checking the previous blanking request. The candidate has not been
+> > booted or runtime-tested.
+> >
+> > I would be interested in testing a revised correction on this hardware.
+> > Please let me know if additional measurements would be useful.
+> >
+> > Regards,
+> >
+> > G. Scott Wells, Security+, A+
+> > Senior Systems Engineer =E2=80=94 Enterprise Endpoint & Directory Servi=
+ces
+> >
+> > Savvy Mac Systems, LLC
+> > Cross-platform systems engineering (Windows =C2=B7 macOS =C2=B7 Linux)
+> >
+> > Website: https://savvymacsystems.com
+> > GitHub: https://github.com/SavvyMac
+> > LinkedIn: https://linkedin.com/in/scott-wells-7b4b615
+> >
+> >
+> >
+> > Sent with Proton Mail secure email.
