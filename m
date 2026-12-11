@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016311;
-	b=m24jFUeQvBvy5mllVpcP7Y7Dcfx2sMUsHSgK0S8mvH2RtrIST9by+nj7muAwDtm52MgJ
-	 K5mQ/c27NG8NQiKejCEbF25OGatzMZT1Eeh32SIEoJhkbUAgglB8hadMOoq/rMc4ZcI4s
-	 BYyECpiiKH/H5Fn5gmQdADUeKUFPIuWnG83g0/Ag8P0TWtVUlSKIJJEed089ah/BDhPr4
-	 6FLoWxn+0OjPbLFwjmGKpsHnN09SRWTJco3eLIJHJmm+rYAt+rgz9Q2Bcri1tw7//x7xQ
-	 8dq6bZ2fSYPrLRzgUNYVgQzAklOz/hWGtas7unAnxJ4ADdoeph3K9rfp+UAcfTS7sYQ==
+	t=1797016343;
+	b=tv1N764s4ijQgNSuxLkuEgwWKCi7Z2pW5mIELje3E2myvSS8uJLGQyECXWdwsLQWyPSY
+	 Py0HCU/+f/Yuh5MzJRZublBlnMOo0ZW904nPwADZ78+pxdmfc0T0wWMVar0jHyqzK/Y34
+	 4fAVVDNvoPtwjlqRAbQ0oeQv9VgOp0Hh+X/shVwlrw9F9Jil3FkqdjrZIR3UjKpw7yinq
+	 UcewNyuEx7IZqiVGYjliQXs7LzvsS82IwVN7c1p0jX5K47skZ/y1dQCn2dyBKmBhxCNxA
+	 a8OBFdkihjXiXjyGWhFMGiGMq4OKq/3kru3cQCV70LzNVi+S9z3WhUjtXBB8tstrAbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=qyXd25waYfWM8h8HmQ2nkpJAbpNVP39Po2BU2eYrT0c=;
-	b=yIg9/9nRxzK4fIwz1u1eYYrhwgKxuhAfjtwtS74ulq3j+gbW4UkYrGdhxOSdhPrbXYaU
-	 uLAMWLLepcuCpLEaEWA50RqzS7TKOpmjYrrLSjg2JdJygJY+RMPOoAI5Z+/trrEWikmLq
-	 Xi1KNEK+zRcoUGHs6dJDhZEMm3cIo22CtzArM49ZufRp6QHs4pImVd2FhPmUj3a42k9S+
-	 cqwQsUb3w+L7XXvPuTVNllD2l/ynPiylecFp0babgdWN0wklfuK33xlF1tkraAd8CB4n6
-	 b9FLWx1EguUEyvadrgEUiNPfnO+OYSVDNf1k3ko4uwYSxveo5yJb8maOZP3bxhEAGlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016343;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3NK+EdsHme0fKMbB0Soa0ZE5pInrZEANbXTS+Vr3isc=;
+	b=3A3NAoG/SoIIe4z17N8oClFL0WePE6wQ6G6qrgQkyDJ6huszG1icDt1KSUJWkp4M19VV
+	 XhS+WaM/B25Be7LQaXTHKZ11IugGG2Ql7RQCgG50NJTxAo/mkqJ1yF0Mycq1aPxVWo+Sm
+	 dMiW3I7+f5sybOUeEou/uByOMGWM/lylYTDkowKXN9Dsvf03eWX3ixd4a+a1n5KvcXMiD
+	 0HWSgxy0XTJkxLJpy0HsxasdY2QxfOp7qFhofTcRBBkjrhb+olRzkhTzkn1iGNu5EOfMV
+	 hSkJ+dqjkhMWePPtze9f2s5rQd5pnIaXA7j7Xgkn4X97Blqg1QnAbcI+c1Hx20YOVuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=k9cRQFIp;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=onurozkan.dev;
+	spf=pass smtp.mailfrom=onurozkan.dev;
+	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=qfHWa10U;
+	arc=none smtp.remote-ip=109.224.244.108
+Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFA3606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:11:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4EF606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=k9cRQFIp
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b335eeb340so12963787b3.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:11:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797016310; x=1797621110; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qyXd25waYfWM8h8HmQ2nkpJAbpNVP39Po2BU2eYrT0c=;
-        b=k9cRQFIpL/GhHawEO7GQh76ZGcappUBBo3Xf4LCS4DB5vSDX3UnIOEj6RnJOczEHNC
-         Kf4zqOyvkdbx1Zv01EgtH7ZG0hAaPDQAfCPZ03yGduvIk32NNAwiCDIRWDdgIAu0hx0O
-         NZgOd5o6lPEbw8qF3E3bAShxxXKZPJiSF8o/A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016310; x=1797621110;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qyXd25waYfWM8h8HmQ2nkpJAbpNVP39Po2BU2eYrT0c=;
-        b=LFucoGaH9ze02Ltykg/Gta7fDPLs9YTLvnsZntjWrcyRWcYZNQJmVPSyMb1KxgX2UA
-         YayvJwzSNbZeT7kgKcKdoAMtWm2srKpYga36RF1yXreLtQpLLNcmazCvu/X4C5zzrGlm
-         DJOdBO000vEQY7z+wqIuLxWXEgdk36TaXga9J0cQoHZ+x278l/ELMY8Ul1Rq/Nrxm2a6
-         /53RN8X55jvRT+h2pJT6HPjK+xVxN4Gi+zJH0mnGSCxauEpW88WeNgOijcmzr9tIAtsq
-         cvGl8LfO/CWSn5SPCa738fR4fwcDuHOf7x0FrO0Gkbl5HxQYcojyI/nPk6ZxDCbJSQjb
-         Lm/w==
-X-Forwarded-Encrypted: i=1; AL+hErE9MSaWXAuAIIMkbJVTosJZ/SwO0+7eInqM7+314+PXRdcEin81ypAsp1zYBwTYRevWa/0mvE8c8ToIhlM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUWUKBf0C9Orl19+BKo8hYx1hQuLTbPg223FxKgwSNLSQAdRN/
-	yuQZA2jm7mLzzQ9dla+iGMHVUijUYySTGGfsbGfvL39WxnBWuZLcKsqZUakSCraebhM=
-X-Gm-Gg: AZFdTZdH2ULIGRczvp+GJo1rBIQ5x37sFBtYD/Nv8e1Ww2wUKhPZIBht1Xj6cVgE+Ah
-	4CGBXxEtr6HBvaeOGfyrLZdj3x5xWl0PoE66MDipGkkTHfmX8I7KuUaof9PzI3PPeHOQoGcuzNA
-	lo9uPaL4wp0Sjtf48RzlWUE/cKdUpfupJq0Q7sCVtSSMJfk+1aWvEujGbSwAe9Zi/QasGGYuE8c
-	VFRRen0653N9ecGRYJ0xnZA9wvtHDSJwLXUDZCyLAzx1v+EimynRsl7cq4FTEggr2LNcd90ijnm
-	PnqA/FQt2TRNOl8BFna5yAphE/pTumZMpLtdOOLd4RdvGwq6gGQE7lbmZYvkS2APs71436DlfOY
-	sAWGBw6hXp/Xzx0W9i6o7NyEsx7HRCAR2MfOtHhMngEiMw88BaYb87R9iWe7fcoXWDH5g7bjQ/O
-	JeJF4RtI+3YnHyvHHirekb+gzSRPI1Qjk5MJnQXmZO/nXQeOiOKQVOb3TOUGyD4wdGXWpWVWTjm
-	MYTOK8FytACBPARjtRKqU9mcxYpZSPikcSAnIz2XjjLqldlUbc2/VZgyeZjmFFONJw4CDYyZzFW
-	R/P3oDO4w/VQQBLnBSD18RDtFkws6BrOJ7Mx23+UT2AsIqcKXzIngP6mAlj30z5mLYbNj+/kql8
-	5Fhv5vZT6srPITG1g632B6v++Pj4XBWefPWsjplat2FRSLyVbJJIXJ14BY4xLkQNVIJWqPtr1xL
-	5n80oK3Iu+u1mkv4nbTaIVLEis9tTXvAuy8o+9IUSNlkGwqQUGELeUE9iHtWZaVRp0b447S4RO0
-	w8/GQEUe86Hs6lEbFo=
-X-Received: by 2002:a05:690c:a188:b0:8b5:a078:1ce8 with SMTP id 00721157ae682-8b75ead7826mr13433267b3.64.1797016309788;
-        Fri, 11 Dec 2026 11:11:49 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec1ca10sm14185307b3.44.2026.12.11.11.11.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:11:49 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:11:47 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Mukesh Pilaniya <mpilaniy@redhat.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>, kexec@lists.infradead.org,
- kernel-team@meta.com
-Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
-In-Reply-To: <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
-References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
- <17071821-3202-4010-9e69-11786b35192e@redhat.com>
- <axmSHD658nhKrC8r@chrisdown.name>
- <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
-Message-ID: <axxK87BxpolmhEgv@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=qfHWa10U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
+	s=protonmail2; t=1797016339; x=1797275539;
+	bh=3NK+EdsHme0fKMbB0Soa0ZE5pInrZEANbXTS+Vr3isc=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=qfHWa10U197gfkViABR6yclHz94NUuH/62gJ+KH73G8N4pWpN96c9HYw2JYjoFsTf
+	 ezft8S4NSk3Kje5lxO1qgjpD8D11zT3ZclrVTKQO+CGiSDEZ4IetVtiJme/9Gu6sVj
+	 8MHTzIw271+03EeHepfXRMwRVTbB7WzRpTmNwbLaypBTUwGyOt632Gqcja81rzWCKs
+	 sZjXR/MUWk7JnEyRBDYPqkWyEUyhpSqmhiskFg8H4dO5HHqNOuxDpk2jnJ5SAl6OdA
+	 L37tG17H6F90jllCYjXFR6L5bFn4gvFXhMMTvs2A+Q2M6fo9xLt/z2Jq8OokMsDOP2
+	 fYrXpvRpzYsJw==
+X-Pm-Submission-Id: 4jmK2Q5QK4z1DDrM
+From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Tejun Heo <tj@kernel.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	stable@vger.kernel.org,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+Subject: Re: [PATCH v5 0/5] workqueue: OwnedQueue and ScopedWork
+Date: Fri, 11 Dec 2026 22:12:10 +0300
+Message-ID: <20261211191212.27752-1-work@onurozkan.dev>
+X-Mailer: git-send-email 2.51.2
+In-Reply-To: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
+References: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,33 +82,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Mukesh,
-
-Mukesh Pilaniya writes:
->I hadn't checked your other patch at the time. Feel free to use
->Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
-
-Thanks for the review!
-
-We may also want to hold to see what people think about my other patch [0].
-It makes for_each_free_mem_range() only walk memory that memblock itself
-can allocate, so it fixes this for everything that uses the walk rather
-than only for memtest, and then memtest.c doesn't need to know about KHO at
-all.
-
-If we go that way then this patch isn't needed, so I think it should wait
-until Mike has said which way to go.
-
-The two do behave differently for users, but not in a way that matters too
-much: with this patch memtest= is skipped on a KHO boot and with the other
-it still runs, but it only tests the KHO bootmem.
-
-Thanks!
-
-Chris
-
-[0]: https://lore.kernel.org/r/21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name
+On Fri, 11 Dec 2026 13:27:18 +0000=0D
+Alice Ryhl <aliceryhl@google.com> wrote:=0D
+=0D
+> This series extends the Rust workqueue bindings with the ability to creat=
+e=0D
+> custom workqueues (OwnedQueue), and introduces ScopedWork, a work item=0D
+> type that cancels synchronously on drop, allowing drivers to use=0D
+> workqueues with lifetime-bound data.=0D
+> =0D
+> This is a continuation of Danilo's v2 [4], which picked up my earlier=0D
+> series [1] and Onur's ScopedQueue work [2].=0D
+> =0D
+> Patch 1/6 of v2, "rust: workqueue: replace deprecated system_wq with=0D
+> system_{percpu,dfl}_wq", is a fix that was sent separately [3] and=0D
+> landed upstream in v7.4-rc1. The ordered workqueue cancellation fix=0D
+> series [5] also landed upstream in v7.4-rc6.=0D
+> =0D
+> [1] https://lore.kernel.org/all/20260312-create-workqueue-v4-0-ea39c351c3=
+8f@google.com=0D
+> [2] https://lore.kernel.org/all/20260617144645.253444-1-work@onurozkan.de=
+v=0D
+> [3] https://lore.kernel.org/all/20261014-rust-workqueue-system-fix-v2-1-c=
+018b8f870f9@google.com=0D
+> [4] https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org=
+=0D
+> [5] https://lore.kernel.org/r/20261118-ordered-wq-cancel-v1-0-916e01f9aff=
+e@google.com=0D
+> =0D
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>=0D
+=0D
+The whole series LGTM, thanks.=0D
+=0D
+Reviewed-by: Onur =C3=96zkan <work@onurozkan.dev>=0D
+=0D
+> ---=0D
+> Changes in v5:=0D
+>   - Rebase on v7.4-rc6 (which includes the ordered workqueue cancellation=
+=0D
+>     fix [5])=0D
+>   - Patch 1: Guard __init_work(work, object_is_on_stack(work)) with=0D
+>     IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK) and guard destroy_work_on_stack=
+()=0D
+>     calls with #[cfg(CONFIG_DEBUG_OBJECTS_WORK)], dropping=0D
+>     rust_helper_destroy_work_on_stack()=0D
+>   - Patch 4: Annotate rust_helper_alloc_workqueue() with __printf(1, 0) t=
+o=0D
+>     fix -Wmissing-format-attribute warning reported by kernel test robot=
+=0D
+>   - Patch 5: Replace the 'wq lifetime on ScopedWork<'wq, T> with a raw=0D
+>     *const Queue pointer and take &Queue in ScopedWork::enqueue(), checki=
+ng=0D
+>     pointer equality with warn_on!() (removing ScopedWork::queue() and th=
+e=0D
+>     drop-order requirement between ScopedWork and OwnedQueue)=0D
+>   - Pick up Reviewed-by tags from Gary Guo on patches 1, 3, and 4=0D
+>   - Link to v4: https://lore.kernel.org/r/20261119-rust-workqueue-v4-0-70=
+7c68994940@google.com=0D
+> =0D
+> Changes in v4:=0D
+>   - Rebase on v7.4-rc3=0D
+>   - ScopedWork: bind ScopedWork<'wq, T> to &'wq Queue at construction and=
+=0D
+>     replace Queue::enqueue_scoped() with ScopedWork::enqueue() so a work=
+=0D
+>     item cannot be migrated across workqueues=0D
+>   - Add patch to pass object_is_on_stack() in init_work_with_key() and=0D
+>     call destroy_work_on_stack() when Work is dropped=0D
+>   - ScopedWork: call destroy_work_on_stack() on drop for=0D
+>     CONFIG_DEBUG_OBJECTS_WORK support=0D
+>   - ScopedWork: initialize data before work_struct in ScopedWork::new() s=
+o=0D
+>     init_work_with_key() is not called if the data initializer fails=0D
+>   - ScopedWork: add INVARIANT comments in ScopedWork::new()=0D
+>   - ScopedWork: require Sync on ScopedWorkItem=0D
+>   - Add Queue::as_raw()=0D
+>   - Pick up Reviewed-by tag from Philipp=0D
+>   - Link to v3: https://lore.kernel.org/r/20261020-rust-workqueue-v3-0-ea=
+7c74d02068@google.com=0D
+> =0D
+> Changes in v3:=0D
+>   - Rebase on v7.3-rc7=0D
+>   - Split out the system_wq patch and send it separately as a fix [3];=0D
+>     this series no longer depends on it=0D
+>   - Drop ScopedQueue: with the ScopedWork changes below it is no longer=0D
+>     needed to enqueue non-'static work items, and it has no other user=0D
+>   - ScopedWork: make ScopedWork::new() unsafe instead of=0D
+>     Queue::enqueue_scoped(), which is now a safe method accepting=0D
+>     &ScopedWork<T> on any queue=0D
+>   - ScopedWork: drop the WorkItem/WorkItemPointer/HasWork impls and the=0D
+>     public ScopedWorkRef type; embed the work_struct directly with a=0D
+>     dedicated callback, and keep the Opaque-wrapped payload private=0D
+>   - ScopedWork: drop T on drop (Opaque does not run destructors)=0D
+>   - ScopedWork: propagate the initializer's error type from new()=0D
+>   - Builder: new_power_efficient() uses WQ_PERCPU | WQ_POWER_EFFICIENT;=0D
+>     remove the now pointless percpu() modifier=0D
+>   - Pick up Reviewed-by tags from Daniel=0D
+>   - Link to v2: https://lore.kernel.org/all/20260807165252.3849875-1-dakr=
+@kernel.org=0D
+> =0D
+> Changes in v2:=0D
+>   - Merge scoped_work.rs and scoped_queue.rs into scoped.rs=0D
+>   - Introduce ScopedWorkRef<T> and wrap it in Opaque inside ScopedWork to=
+ avoid=0D
+>     &mut aliasing in drop=0D
+>   - Pass &ScopedWorkRef<Self> to ScopedWorkItem::run to enable self-re-en=
+queue=0D
+>   - Add Deref<Target =3D Queue> for ScopedQueue; remove duplicate enqueue=
+_scoped()=0D
+>   - Add Send + Sync for OwnedQueue=0D
+>   - Fix stale workqueue::system() references in docs=0D
+>   - Drop Work::cancel_work_sync()=0D
+>   - Make sysfs() available on ordered workqueues=0D
+>   - Add #[inline] annotations throughout=0D
+> =0D
+> ---=0D
+> Alice Ryhl (4):=0D
+>       rust: workqueue: support stack-allocated work items=0D
+>       rust: workqueue: restrict delayed work to global wqs=0D
+>       rust: workqueue: create workqueue subdirectory=0D
+>       rust: workqueue: add creation of workqueues=0D
+> =0D
+> Danilo Krummrich (1):=0D
+>       rust: workqueue: add ScopedWork for non-'static work items=0D
+> =0D
+>  MAINTAINERS                                    |   1 +=0D
+>  rust/helpers/workqueue.c                       |  12 +-=0D
+>  rust/kernel/workqueue/builder.rs               | 370 +++++++++++++++++++=
+++=0D
+>  rust/kernel/{workqueue.rs =3D> workqueue/mod.rs} |  90 +++++-=0D
+>  rust/kernel/workqueue/scoped.rs                | 429 +++++++++++++++++++=
+++++++=0D
+>  5 files changed, 893 insertions(+), 9 deletions(-)=0D
+> ---=0D
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364=0D
+> change-id: 20261012-rust-workqueue-658cd0fbe770=0D
+> =0D
+> Best regards,=0D
+> -- =0D
+> Alice Ryhl <aliceryhl@google.com>=0D
+> =0D
