@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979983;
-	b=pFt1331fQQGXDKWLAKZ5n6iUqv4wqYw9ra5xfivmsfqMuxMen+dkUStjZnPbU0kpIP2b
-	 jO7lJrzMUYUNzqx24wtx1jdGO/OyYd7c47VM1jbdC/0t0+IuuxZk9OhGn4+7So85EPGzQ
-	 7Hlrw976xtLVpqgxugodqmYxiMJtbZPTyWzxeiriW7g+WxrcVXRl16PdfImHjgUuo3Ab6
-	 LsRJaedfp9Fy3mG7i2mUW5c2Cxh9EXDv2oy5yIHRDu9RwxFtNHl1DJ1bRYTLJ0gGspBG2
-	 DsJnfpO2CiHG65r9/G4079sYXW0d4BH4P0alJ7Caf6VstVU5piHOGY/UPPHtd/E4+bA==
+	t=1796979980;
+	b=DMniTy7VDS/Xlq3c8UpT31YT114fq7p6CjIi6vIWWvaSuDI3FdGn1F1ayddp2XSJ6/nw
+	 hChShEJBXD4zUECI4XY348p6tEcIbJ+VUgjfzQytE0cnNHoA4Ll2ndYhzrYfdfeBL9Jm0
+	 M8aOT0uSALZwSy1Tr+Rjvw5w/8WYcEMXfljEEarVq6lyY5ipjNcu641ffwXE5YrX5jgWr
+	 HQW46y/X+WuHussZd9tFtL/+9ABTWeMgLcNE9XhDFLWbP1xR1jGkm+kzr4cJ57IlUII3J
+	 /OsHoYRhp/5Z42DxLda8ms1VYjxKVgq7wDaQCPlVQOP+a8WzSVWinma2khz31ps4XEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979980;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OfuUO5XkeaFneaTFQn5gVflJk3e7Ot//YIKY5fbTSo4=;
-	b=42PC3Bg9/WEVI493/AI9HL6aPiywGSk8e7sM2pJs07VBdIZD+/TONaz7QR9kyXMVu0nP
-	 UDc4JfQ3jVHyfbU+94fevvFB62ffHsqvV+m2o3Uor0HUyRtHoI6M5ns8dv+CtSRiyVGxS
-	 eiB054wTr05W/rsLDyhzgJW6Vl/dAR7hWQV2x3g/gHpUZ4K8vvQuORubgp59SMx9tsLyv
-	 eOcY9wDBzAjA0GcCjSPnL2lX8D7TMFVm4Ma4B6r/oYlI8VTiQTF4w+vVtvMVAdi/ekdE/
-	 bMmaZOC+PPTZijDSZY2jexfi0LP6plC3bVG7k72ceepJkxNvgij/GD36gfZEGU3rwEA==
+	bh=L/LeWNeCV+lY19TwKiZWF5ifsRkvMpaoOIe3MVHLzk0=;
+	b=aG4fGggQz41AGORmVtc/7pWFZ1USqMVVl7bYYpZ4AHfZ4H4AIJulTqI+YjDau7vJNwpx
+	 /3Ym3C55B1dJTMkTU3tgV9Z3Aq0SSoBRs2CAcMZ+sjbDV87Y/P4Xt00YVDVP+Ttgytk3j
+	 3iVkaZMR8HeLbuOU5OMqlwl0gCStQf3hkmcvK8Lh+8EfRjG+N2OOm/ZIrt47mri+69/Zq
+	 rC1YRMMnvJgEY67zD9NvZWfy+cNOjENrw9m2pYfaxbZrJXsPV9/P/Dz8EGJ2vvgf2rQ7N
+	 vFJxdXj/6BCSNKMDdtbXTaardQtYcZS6owWQQOJsoNaxcFjmbG419VnJMu1KEHrTdiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aaqpDm8a;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UoUI1OOf;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4279606A696;
-	Fri, 11 Dec 2026 09:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4279606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CCA606A686;
+	Fri, 11 Dec 2026 09:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CCA606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aaqpDm8a
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UoUI1OOf
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796979973; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=OfuUO5XkeaFneaTFQn5gVflJk3e7Ot//YIKY5fbTSo4=;
-	b=aaqpDm8a8JhUv2KwL9uI8asXMn+trgo/fGm9K6grvXekaOdwJgri4fS5yJhsD1ojDcEZF9PKYhlZoyw7ZzFPHtVDTvDtO08YI50vmumML8aA5gBmHVXtT/BwcoUvIqz99l1v6JuF0FpYyl3yYaIR4nBH9QSKrbBtfPMu0JJWag4=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436364|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00121819-0.000471185-0.998311;FP=648337080929927184|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLYcNYl_1796979972;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYcNYl_1796979972 cluster:ay29)
+	t=1796979971; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=L/LeWNeCV+lY19TwKiZWF5ifsRkvMpaoOIe3MVHLzk0=;
+	b=UoUI1OOfTD7LwNgad0xn4kMIn7WKHwWrerCmsPMgKlenxVDfYQWRQL/TGc3ADwpgfFZI0dhDutFSbNN2IE9wXOty2oXkjTF/WQ+eJhkKqJDJpK1qllBe2xyPnR8pcHFqXEcmxSp8ZDxRvgLOmTot4rCB8SUuRoBhZNTfpr28e/s=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07917192|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04516-0.00164009-0.9532;FP=12645555962961553663|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLYmfOL_1796979970;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYmfOL_1796979970 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 17:06:13 +0800
+          Fri, 11 Dec 2026 17:06:10 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: mkl@pengutronix.de
-Cc: linux-can@vger.kernel.org,
+To: ardb@kernel.org
+Cc: linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	guozh23@xiaopeng.com,
 	Liu Chao <liuc63@xiaopeng.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] can: kvaser_usb: reject TX acknowledges for idle contexts
-Date: Fri, 11 Dec 2026 17:06:12 +0800
-Message-ID: <20261211090612.1807248-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] efi: memattr: compare the region sizes without adding the addresses
+Date: Fri, 11 Dec 2026 17:06:10 +0800
+Message-ID: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,72 +66,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-Both acknowledge handlers pick their context from an id the device puts in
-the message:
+entry_is_valid() looks for the EFI memory map region that contains the
+start of the entry that is being validated, and then checks that the
+region also contains its end:
 
-        context = &priv->tx_contexts[tid % dev->max_tx_urbs];
+    if (md_paddr > in_paddr || (in_paddr - md_paddr) >= md_size)
+            continue;
+    ...
+    if (md_paddr + md_size < in_paddr + in_size) {
+            pr_warn("Entry covers multiple EFI memory map regions\n");
+            return false;
+    }
 
-and then read priv->can.echo_skb[context->echo_index] before anything
-checks that the context is in flight.  An idle context keeps
-echo_index == dev->max_tx_urbs, which is one past the last echo_skb slot
-allocated by alloc_candev(), so an acknowledge carrying an id that was
-never submitted reads a pointer past the end of the device private area,
-and writes the hardware timestamp through it when it is not NULL.
+Both ends are computed by adding a size to a start address, and either
+addition wraps around at the top of the physical address space, so the
+comparison can be wrong in both directions:
 
-can_get_echo_skb() does reject the out of range index, but the direct
-dereference happens first.  Drop such acknowledges instead of using them.
+ - a region that ends at the top, where md_paddr + md_size becomes 0, is
+   smaller than the end of any entry that stays below the top, so an
+   entry that the region covers is rejected and the permissions of the
+   Memory Attributes Table are not applied to it;
 
-Fixes: 8a52e5a0361f ("can: kvaser_usb: leaf: Add hardware timestamp support to leaf based devices")
-Fixes: d920dd289ee5 ("can: kvaser_usb: hydra: Set hardware timestamp on transmitted packets")
+ - an entry that ends at the top, where in_paddr + in_size becomes small,
+   is compared with the end of a region that stays below the top, so an
+   entry that sticks out of its region is accepted and the permissions of
+   the table are applied to pages outside the region the entry matched.
+
+The distance between the two start addresses is known to be smaller than
+the size of the region at this point, so compare what is left of the
+region with the size of the entry instead; neither value can wrap.
+
+This changes the comparison only.  It is not claimed that firmware
+produces either layout, nor that a wrong verdict has any consequence
+beyond the permissions of the affected pages.
+
+Fixes: 10f0d2f57705 ("efi: Implement generic support for the Memory Attributes table")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 ---
- drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c | 8 ++++++++
- drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c  | 7 +++++++
- 2 files changed, 15 insertions(+)
+ drivers/firmware/efi/memattr.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
-change applied; the spurious-acknowledge path requires a misbehaving
-USB adapter and was not exercised at runtime.
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-index 687911d..558ec6f 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-@@ -1213,6 +1213,14 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
+change applied; the memattr table walk requires a firmware-provided
+EFI memory attributes table and was not exercised at runtime.
+diff --git a/drivers/firmware/efi/memattr.c b/drivers/firmware/efi/memattr.c
+index 5edbffd..6628a80 100644
+--- a/drivers/firmware/efi/memattr.c
++++ b/drivers/firmware/efi/memattr.c
+@@ -131,9 +131,12 @@ static bool entry_is_valid(const efi_memory_desc_t *in, efi_memory_desc_t *out)
  
- 	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
- 
-+	if (context->echo_index == dev->max_tx_urbs) {
-+		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
-+		dev_err_ratelimited(&dev->intf->dev,
-+				    "Spurious TX acknowledge (transid %u)\n",
-+				    transid);
-+		return;
-+	}
-+
- 	skb = priv->can.echo_skb[context->echo_index];
- 	if (skb)
- 		skb_hwtstamps(skb)->hwtstamp = kvaser_usb_hydra_ktime_from_cmd(dev->cfg, cmd);
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-index 909d0e9..97fa0d7 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-@@ -1069,6 +1069,13 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
- 
- 	spin_lock_irqsave(&priv->tx_contexts_lock, flags);
- 
-+	if (context->echo_index == dev->max_tx_urbs) {
-+		spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
-+		dev_err_ratelimited(&dev->intf->dev,
-+				    "Spurious TX acknowledge (tid %u)\n", tid);
-+		return;
-+	}
-+
- 	skb = priv->can.echo_skb[context->echo_index];
- 	if (skb)
- 		skb_hwtstamps(skb)->hwtstamp = hwtstamp;
+ 		/*
+ 		 * This entry covers the start of @in, check whether
+-		 * it covers the end as well.
++		 * it covers the end as well.  The distance from the start of
++		 * the region to the start of @in is smaller than its size, so
++		 * compare what is left of the region with the size of @in
++		 * instead of adding both to their start addresses.
+ 		 */
+-		if (md_paddr + md_size < in_paddr + in_size) {
++		if (in_size > md_size - (in_paddr - md_paddr)) {
+ 			pr_warn("Entry covers multiple EFI memory map regions\n");
+ 			return false;
+ 		}
 -- 
 2.43.0
 
