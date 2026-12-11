@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964997;
-	b=oWKnwz8wdJJfn9iSxR8lz02H3o5nbTlWMk9bI2hySqLZSdnVX0Bt+PwLZhpmgMa0kJh7
-	 kPYGaHroiN5C6KBaQ8X5+ihMabxxbnfnIX1cyi1lXF6EPq1ZoUDEQ6Bttg69kC0QzIOFK
-	 VdwMiJEW480S2PyudsNIZikmoJBZ2O9y7KneKJIU2qi8VoXBgN6/z6SlqlW7xMdBN+Pj3
-	 c7dYZ4xLm4tRrNrbA0V8+G3D8B9yO/ErwQPjLM30r987/MX423LjRfKjbNTuO3V/s5TN7
-	 H6x1vSCbNyZ8FGSW9f2Dxxromlh9GSXzKD2rwvmLTUU0/KxHb0mT8m3LsBygvoBC8CQ==
+	t=1796965008;
+	b=HweMOoGuL8tw+sMHmUHPPsdqNKskk5mbgr46fDaYoZSMre/uJEnKDtvquOANTMrMj6Ui
+	 eo0nnKY62IPRownAtzi2mSWhwcG4iP45i3xE+KTVoLc4tVOeEQDPtrazFOCDNdPczntDL
+	 Ca5WaAWXmckgjJMQZgtNVNu5X+l/mW22a9YeeMZi6HA9etuK+5LGrv9WpR85NMnhB4OGq
+	 NB++0fmFMGeClrWuALAQVbMXCoDYyCuW/fYEEpr2rmgN1dRL4AYBTxYP0+B4tMu+NTyR7
+	 t4J7GmBgVa5CWhS+t2zJA8svcaYDBh71ZyRRWzSyuP2HZsTikEDQdnxly8+fFaIvqNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
-	b=mDg5wghfoyawMvjxZKDWnfXDL8LgzqsLrJDSprWmpGrQ/aJn7t229dDUU4mL+cSNuUC/
-	 wgzVWDrbYkVnqBZb24JkB9BJyb1RIW3NK9OqI6GWMgM3+ciEwezHzJ/CTCGX+HWyFlH8t
-	 rHWxvDLSYVrhmoF/s5jPEZNdE/3jmN0vdET7EhF+9TZDsKTYhCDl1P0FLggI98pSJrg6S
-	 t/SbYcAsqAUdqfftDz0lDK3F3oRQ6U50/Fj6O0Y9UpZKrW8FAaWP+dglSzMNdsVDuYOBS
-	 NCz2ubMj9854OXhZSViznWTnSaC/qUm4mWesdyA3re3SFCi/Uef+P5RQH3HF1m9jbjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965008;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j0CDF8aOAN5TSdVqRrcoNRxwn8lLpBRBF5fLO7takHY=;
+	b=5SjalexWweOVuD5PfDNULnXsxheFvGd3YzLBsOtFuNafYl5qRFgPs8mFNnQZqUY07qNk
+	 PjK2zU88xlSpvZtZsGFxckSfoWlmNLFfeIEVe8kKrYLsWEVPFKMeFD79nELmfVD79C9pJ
+	 qRVncgToojRR0qDuXm5fgLCN9VZ7Wz1Z0HYPwJHEY/iuuvr/aaZPCpQvgFudJpEbtmKoa
+	 xxoNSliIQVZAUPYnal315uelvQlNM0vvD7+0W8gpZloCG8uARnY6I7VvsmogiQNwho2NT
+	 Ptl1WI+Gauu/CgXyFqtr/MvVhe56AU9X0CwwhqKHkV9wQa7kFnUv6R9Ivkig2T1Y/gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh;
-	arc=none smtp.remote-ip=74.125.227.137
-Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7426606A335
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7426606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F2E606A325;
+	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F2E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so3555305ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:56:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796964996; x=1797569796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
-        b=XDJRmxHh0lvlNXiLuntA76kNiU+eVtDc/kJ7vIMYI3lhLkcUDLtRHJs51IFFZKmsgv
-         AoViLK09qC0lxsc6qss2z2lQ5DNiW6l1QqzWp9Su5sTuH8DnNxPnprs60KnTBtcH6fv0
-         wEjo/Vxr2Ev7G7Eg/M3r5Dyz081ZLB1scEcektJ3g5hy4cwCHfpJQAjrU2Lk53kmPiJH
-         aLUhWDQHITQsTIyXSPvYfFqd6c8vE5l/ZZBiFi287CFytZ/Dl6Szo2tHb5P9fbrOQ07D
-         DBmybxI+AwvO+acOdfojbmy7007LrPFmgCn+B+YJHNN+sm4jPQXUHQPB+Yxmt1b6ElIm
-         KJWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796964996; x=1797569796;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
-        b=sJ5NSu4A03MyLn8Vs2WfXXlvVxgc7TRaDroUJVWhiWEv9/65fhYtV7xM8zParL1K+G
-         gXGQeqw8DfAu9PcMK0lCZklDz3ohpw4WILQexrrRGwm0LA6rN1vfjyh64Bh8DviasbKU
-         nx00g/7EzMMPRNVeRxPlM18TnEvVY7Qxvji4/nzJ25qPihzb9Tzxcb8VbGvdkO0w08ic
-         Dk/3kwIkDqX76JtQXiGRF5oeWJkK5u6zbX0v8eMkM3rcj5CeWo8bmABEn2buYY8qQL5o
-         LBRJ1es7eZrhnVd8og4Fis4YapuiXMOoIB6bNg2uFGbM+WMsyMP0jHMMpzKtlh1jiCMT
-         Ye1A==
-X-Forwarded-Encrypted: i=1; AL+hErGOK2qFMHmS3ZDGjJcf0GlLdcEHmpcALlPHPtKq3ixUaeNKVaa+0X5Vw/2VOICRJa8FQmjSKKA2BjX92Po=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j1/U/wAP0TIl3XVuXhWfgE0U8EVvip7WWT7I8GBHF9KQApqR2
-	TGVFOUvSgEUnLzgeFi2mvMf9jd1bJRzvaf43ayAlE9AuTR5pvkbFBTT7
-X-Gm-Gg: AZFdTZesJ0FPG5nGkFiqVb1X/5YVySG7W+xWJCRzbGf/QIF73ZKOkQ/XtKnt8HK8hNy
-	7GTd1w7irttj76wEYSmueML1V84+9FRB2slgCywJHZNiOq+COBgDF0pjo/Bu4dwd7uDHng6Ee1B
-	8iMs3ROlBiOjZGtJw5OG3NRZqgFaq3czUeCsc09TytvuNTyTr813vBT6tgtbSblIPLcM8LAMB+L
-	8navcSeNnCCyUDmRpAZGSA0zHaaKiQE1mWVGytBjxsQtDVarxSTdK+EjRXFV588p0sM60GTeijD
-	F6Lm72zU3kNwaFswajG55D39PGenIvktcEQ4IyqthL/7l56oIxQeet5Eudbl7UGzSFDAjMoWuTE
-	yi7W6zlj8aQjxlJmo5mdegNHANOYwaaT4VBt60fPCHIMqrCAvjxHiiU6veuNJMetfMc/pjynWqG
-	IcOR4wkoCkphfewjy8oBRQ0ZSHlZGKUTmHLhvta0bOePj0R/gyu2l9+3IHOLHNoIv3gYZUeey2I
-	Nd5o3KvFeklHGrcivXBY3fr0ZAkhtRTKgT25AKBfbvOu4ymA3YLsG37wftD6zOmK+ZD4kspAMWX
-	73yotS6fdaFKKrELyuBc6FQhRIDToYDLrE863z2+5WQKG5kgmtuyXDNUyEbwOqli26WCYrwQLNQ
-	ApW+HvH5IAAc+U/LRjNEN1MO+OYTTFbB+cJ9Xpl4Z
-X-Received: by 2002:a05:6a20:244a:b0:416:8d42:357b with SMTP id adf61e73a8af0-41f2ba4a7cbmr1662099637.0.1796964996019;
-        Thu, 10 Dec 2026 20:56:36 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5b8casm619627a12.8.2026.12.10.20.56.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:56:35 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Yingjie Wang <x-professor@outlook.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: configfs: update ext_prop_len on property type change
-Date: Fri, 11 Dec 2026 04:55:58 +0000
-Message-ID: <20261211045558.71072-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796965006;
+	bh=OpUTwU7gazq9tSH6iTNEs1crOgKTtNdKqt/Ay1qJObM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IGYBv1iYbGzy5VdbrTxbHdp6ix3hEh5Duygk3dZu0YmNd4kN7NPw3wtAZ7gyvUdbZ
+	 Q5mU6oHnvSg50eiRCZT9bFQjOxg/HaFhmPLH9CwPFF3N5+vrmHU7C7tNqL0flbn+PI
+	 JeBK0eol64QGPoIKdkMl/Ak+PYeOr08Xk9rhYA4slalfsOUW0Yrpy9UQBfoCnHM2fO
+	 P5cK83HXnKnNYk1U//46LHYKX3CnNWMLCIN/VieDUADgWPgnIdmUlo02Fw7fF5lEgP
+	 SwNwy4OF+nmdQnOCEGCpyM68yAaNjOFHF6wkN31QAXhV6zU5QWGgRb6oUwpF4MOZ8i
+	 XgQDQDhH7OUTw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B982B17E0183;
+	Fri, 11 Dec 2026 05:56:45 +0100 (CET)
+Message-ID: <51979770-7870-464f-b732-15319fe321c7@collabora.com>
+Date: Fri, 11 Dec 2026 05:56:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,51 +61,231 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp Interrupt
+ Crossbar
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, matthias.bgg@gmail.com, kees@kernel.org,
+ gustavoars@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
+ kernel@collabora.com
+References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+ <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+ <87bj6shjt0.ffs@fw13>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <87bj6shjt0.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ext_prop_type_store() doubles or halves ext_prop->data_len when a
-property changes between a binary and a Unicode type, but leaves the
-interface total in desc->ext_prop_len as it was.  ext_prop_data_store()
-and ext_prop_drop() later subtract the new data_len, so the total no
-longer matches the properties and can go negative.  len_ext_prop()
-returns it as the dwLength of the extended properties descriptor.
+On 12/10/26 23:06, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
+>> +/**
+>> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
+>> + * @hw_src_id: Identifier of the routed Hardware Interrupt
+>> + * @in_use:    Tracks whether this slot is used
+>> + */
+>> +struct irq_mtk_vdisp_slot {
+>> +	u8 hw_src_id;
+>> +	bool in_use;
+>> +};
+> 
+> Please read and follow:
+> 
+>         https://docs.kernel.org/process/maintainer-tip.html
+> 
 
-For example, writing type 3, 100 bytes of data, type 1 and then "hello"
-to a new property first leaves dwLength 100 bytes short and then makes
-the host read dwLength 4294967259 for a 63-byte descriptor.
+Was that for the tabular alignment of the struct members or...?
 
-Update desc->ext_prop_len around the data_len change, as
-ext_prop_data_store() already does.
+>> +/**
+>> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
+>> + * @vdisp: Main driver structure
+>> + *
+>> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
+>> + */
+>> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
+>> +{
+>> +	int i;
+>> +
+>> +	for (i = 0; i < vdisp->num_slots; i++) {
+> 
+>          for (int i = 0; ....
+> 
 
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- drivers/usb/gadget/configfs.c | 2 ++
- 1 file changed, 2 insertions(+)
+Okay
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index f3c03586cf1b..8ed43d8bc7f6 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1304,6 +1304,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
- 	if (desc->opts_mutex)
- 		mutex_lock(desc->opts_mutex);
- 
-+	desc->ext_prop_len -= ext_prop->data_len;
- 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
- 	    ext_prop->type == USB_EXT_PROP_LE32 ||
- 	    ext_prop->type == USB_EXT_PROP_BE32) &&
-@@ -1318,6 +1319,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
- 		   type == USB_EXT_PROP_LE32 ||
- 		   type == USB_EXT_PROP_BE32))
- 		ext_prop->data_len >>= 1;
-+	desc->ext_prop_len += ext_prop->data_len;
- 	ext_prop->type = type;
- 
- 	if (desc->opts_mutex)
+>> +		if (!vdisp->slots[i].in_use)
+>> +			return i;
+>> +	}
+> 
+>> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
+>> +				      unsigned int nr_irqs, void *arg)
+>> +{
+>> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+>> +	struct device *dev = vdisp->dev;
+>> +	struct irq_fwspec *fwspec = arg;
+>> +	struct irq_fwspec parent_fwspec;
+>> +	unsigned long hw_src_id;
+>> +	unsigned int gic_irq;
+>> +	unsigned int type;
+>> +	int slot_idx, ret;
+>> +
+>> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
+>> +	if (ret) {
+>> +		dev_err(dev, "IRQ Translate failed\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
+>> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+>> +		/* Find a free slot in the crossbar... */
+>> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
+>> +		if (slot_idx < 0) {
+>> +			dev_err(dev, "All IRQ slots are full!\n");
+>> +			return slot_idx;
+>> +		}
+> 
+> That slot search does not require locking. The core code serializes all
+> allocations through domain->root->mutex.
+> 
 
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
--- 
-2.43.0
+Right. I'll remove the useless locking here.
 
+>> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
+>> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
+>> +
+>> +		/* ...and finally keep track of what gets allocated. */
+>> +		vdisp->slots[slot_idx].in_use = true;
+>> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
+>> +	}
+>> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
+>> +
+>> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
+>> +
+>> +	/* Crossbar successfully set to route the interrupt, wire it up! */
+>> +	parent_fwspec.fwnode = domain->parent->fwnode;
+>> +	parent_fwspec.param_count = 3;
+>> +	parent_fwspec.param[0] = GIC_SPI;
+>> +	parent_fwspec.param[1] = gic_irq;
+>> +	parent_fwspec.param[2] = type;
+>> +
+>> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
+>> +					    &mtk_vdisp_irqchip, vdisp);
+> 
+> Setting hw_src_id as the hw_irq number at this domain level is
+> wrong. The source ID is provided by the caller, but the "hw_irq" at this
+> domain level is the slot index which is used to set up the routing
+> entry. That's what this domain is about, no?
+> 
+
+Yeah... I got confused on this for whatever reason.
+
+>> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
+>> +				      unsigned int virq, unsigned int nr_irqs)
+>> +{
+>> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+>> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
+>> +	unsigned long hw_src_id = data->hwirq;
+>> +	int i;
+>> +
+>> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+>> +		for (i = 0; i < vdisp->num_slots; i++) {
+>> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
+>> +				continue;
+> 
+> If you use the slot ID above then you can spare this walk because you
+> have the index ready.
+> 
+>> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
+>> +		bool anything_in_use = false;
+>> +		u32 val = 0;
+>> +		int j;
+>> +
+>> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
+>> +		     j++, slot_idx++) {
+> 
+> So this happily keeps going through num_regs even when the second
+> condition is false.
+> 
+>> +			u8 src_id = 0;
+>> +
+>> +			if (mtk_vdisp->slots[slot_idx].in_use) {
+>> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
+>> +				anything_in_use = true;
+>> +			}
+>> +
+>> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
+>> +		}
+>> +
+>> +		if (anything_in_use)
+>> +			writel(val, mtk_vdisp->base +
+>> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
+> 
+> That code makes my eyes bleed.
+> 
+
+Yeah you're right about this, anything_in_use can be replaced with just checking
+for val, as if no slot was ever in use that would remain zero; moreover, the val
+here was always OR'ed with either a zero (what the ...) or a real value, which
+is completely senseless and stupid.
+
+Also, this can be a bit simpler, yes.
+
+Worst of all is that -> I <- wrote this shame.
+
+>> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
+>> +				      const struct irq_mtk_vdisp_pdata *hwdata)
+>> +{
+>> +	struct device *dev = &pdev->dev;
+>> +	struct irq_mtk_vdisp *vdisp;
+>> +	struct irq_domain *domain;
+>> +	unsigned int slot_num = 0;
+>> +	int i, ret;
+>> +
+>> +	/*
+>> +	 * Find the parent domain for creating the hierarchy later: this is
+>> +	 * done before allocating the vdisp structure to avoid continuously
+>> +	 * allocating and freeing, as that's practically the only thing that
+>> +	 * is more likely to fail in here.
+>> +	 */
+>> +	domain = irq_find_host(parent);
+>> +	if (!domain)
+>> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
+> 
+> Above you have a very elaborate 'anything_in_use' and here you use the
+> most neutral name 'domain', which made me blink when looking at this:
+> 
+>> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
+>> +						    &irq_mtk_vdisp_domain_ops, vdisp);
+> 
+> It's correct code, but intuitive is something different.
+> 
+>> +	if (!vdisp->domain)
+>> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
+>> +
+>> +	register_syscore(&irq_mtk_vdisp_syscore);
+>> +
+>> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
+>> +	if (ret)
+>> +		return ret;
+> 
+> That ordering of register_syscore is clearly not intuitive either.
+> 
+
+The ordering of register_syscore is kind of weird because devm_add_action_or_reset
+will call irq_mtk_vdisp_remove() on failure (which also unregisters syscore ops)...
+
+> Use devm_irq_domain_instantiate() and you can provide init()/exit()
+> callbacks for the domain in irq_domain_info() and stick the syscore
+> handling into them.
+
+Nice hint, thanks. Will do exactly that, and will come back with a decent v2.
+
+Cheers,
+Angelo
