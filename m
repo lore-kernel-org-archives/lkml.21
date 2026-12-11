@@ -1,51 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022313;
-	b=1n5SOn6k9zbz3mcq60eB2l2UScH127DjI2w1el5VCjaGH0gCL/pJ3D87JO+xO6h0mXzg
-	 WaOB/PTwwfQwkP+sK4vkjxlZii9ctzJbQbUMVbeVcmHjuDgf7MTjw1fFkcLAtInTNQu6S
-	 DPG9IGc4ZmhE7MzLGFFxHlPk1czws6HNLwQoW7Vn7+PjV/i1vpVCmofr/ApYrLDAVnZO3
-	 bjN/D17nuYOK8/rg8TR+hiW5GNiINFlWwEcYW6DrIwD0H9mxUQlpZPYfKaahoJkVuvmz9
-	 UiYRPqHi4bgL8TsQZe5geuhj4FYCQfIv224vxkzl0uac7OYVq1zl/d3Ku8UsDbJeUQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022313;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=HGPn0cyDS5auV1YgRbdyvesWyciyIRKzWqvDyJqOzxI=;
-	b=oCnnnNqvPlxhLg9P8G9Os2Yijg+8wPCGUZo8TcJaU7MZHj0ERL3p1vGOTJqfKENohBlX
-	 8JpR3TUW+61buX+fMeLvAh3e7+twiU9rTWnp9bUJacXcjhhofbbMau6kgBk66mEU4CbjD
-	 1ZVQsKLZLlbTO0wOnDthwcabEJNLIZWRj+KibKjJ5IJmy9T/INmGCx5otnUlwPl+LYbpe
-	 XfK45172EETY2R4AffFLRZ3HAFujiHG15203lUEHJowqJdV1U+dDqAcfSSq1PWYHEg+xq
-	 GLTmftGgJlHuGPNkql8ue4rONcKe5dhuRmhc3X3k8z7BHsNraCiQ6kp33hjVfRa63Lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=true.cz;
-	spf=pass smtp.mailfrom=true.cz;
-	arc=none smtp.remote-ip=178.217.244.18
-Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797022314;
+	b=kMiPuEKzi1/kmOmtx7aAOjChOdjrGm4vFeoCn0dH89+ICFjBSgyUJYCOkVSvrf0BJmRF
+	 1RP/KkS3WfQzxKDENYzDgL3ChX1dH4K5QGD4/gG+sUodo6Synz+KOMISV1Xg8AcBJwatL
+	 9WCFCFoh3AiL0sNl3JQvHBn3e1zSeX+mjTIRLDjX3WB0ByWHVeXsD1TU9D5tBhiUUabi2
+	 PF4CJT46K3l8Shk+Z1B0AcXXOzyMiSyRBnfs5sSIOunmBrLutDb5hVQfW07GwBXLZ9icr
+	 Xt69/e+j1N53nOgCgX0GEPbCVlAH2xOjzU//SfmDPzwbSOKbZI4jSFDugh6r69hhtuw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022314;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=0crGrh5i5KygHMhj1LcGfIXqM5pFryKULyALnj69nKc=;
+	b=k8/mCx131wg65jlmW4Mu5ftqXaDtrFxPw5ZDr6IRiyyOJVDpstG9ab4BUiBkOUeTXOFl
+	 geuZlv0WJljyOnBHu781y7MgKhOESNIH0tfMzNc+7r+z9tqKknT7Abyql0BwqgTzCJeQ+
+	 9aIul8fccW7HJdM8F1Hj2cVQ/UX6ERIiiyvUWB9zO0FnVAx6BRb/nonZIGQ41fzjiPvof
+	 xbfa+bVz3VCrre4UzLJ3me/Krub0/ab7rA+Yx34ev8tgnERzv5WWpcZTNdXgOy0wGYEU8
+	 3qpjSIdU/+G+E1Yih9JOuMlaMHUDZEfiME/6xIADBZPwY4qKDhOMfQmaZcC76dmVodA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gyWIKgO8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CA3606A31A;
-	Fri, 11 Dec 2026 20:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
-Received: from meh.true.cz (meh.true.cz [108.61.167.218])
-	(Authenticated sender: petr@true.cz)
-	by smtp-out.xnet.cz (Postfix) with ESMTPSA id E842118345;
-	Fri, 11 Dec 2026 21:51:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
-	t=1797022303; bh=LxMmh2xxGtMPjKrevtkb9ulyepRt/rT5h6DfOWakVAc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CZvIDdIdDxyNrdP78yoz5JL9aErMmSb/uW1/G3zUENUwD7wuiKd6tSLu421jdch4X
-	 +/ZSqq8qa59qwJ5Rxfx/Quw1aBXOwiVg6uUFHwcBOaDfnxvquFLrFe52UyaxLWCNNw
-	 LyJD37kGbW1+OjLjPhz55DRTeoZ/pwsG7iS0Zxf8=
-Received: 
-	by meh.true.cz (OpenSMTPD) with ESMTP id 5c78fdda;
-	Fri, 11 Dec 2026 21:34:23 +0100 (CET)
-From: =?utf-8?q?Petr_=C5=A0tetiar?= <ynezz@true.cz>
-Date: Fri, 11 Dec 2026 21:51:37 +0100
-Subject: [PATCH v3 2/2] iio: pressure: add driver for InvenSense ICP-20100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD29606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:51:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD29606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gyWIKgO8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797022314; x=1828558314;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=0crGrh5i5KygHMhj1LcGfIXqM5pFryKULyALnj69nKc=;
+  b=gyWIKgO8WeqXueCTWsUaMKIVi31bx82Me08XuDXY4lkwVDtXP6FLIbr/
+   T+xoZ+fAUMtf7O8J1/2v0DLl1GfMAp8KhZCVniAcL1kQCBJUpBywP/V8h
+   q57x6OzoozHgzURFQgwe3P2x29GWCPEtthEuP6qL1kZS6js6rdm7EsUXz
+   5VqptWgjO4Ksi01VUASKF+fV3Qh+x4lSTl3WHROEG0F+TN3nzBVnvXLPk
+   Xmxpxez+srjyhxQL4gkHVIeXWpDIdVzVOcwzDinwkTJSJVXG0qFHRlvVN
+   3+3GAVuPNJLPQqDnWY+SuPQ0DzeRLLrYL6kKp1Ig0PDYE/PtvV3MuFMNi
+   A==;
+X-CSE-ConnectionGUID: 8j/pxLltRVWSj2cMMMQ9cQ==
+X-CSE-MsgGUID: BM1OMAuRRseWxkZ5C7TJUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5975058"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="5975058"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:51:53 -0800
+X-CSE-ConnectionGUID: SXvjIh4XTyu0WBJdJJByQQ==
+X-CSE-MsgGUID: 8TAhoxFAR7mYni8jKhJY8w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16370004"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 12:51:53 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 12:51:52 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 12:51:52 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.12) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 12:51:51 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Bt7iX+k6nb22hovN8//m55SI7ejcq0DQ9CYuPTLJF3YIpfORB0OHQkcQNvh0mUODt8dqgcbWdP66jJsYYwNkbvCdOIDWlozXEBM1rq94Uin0XUAIOWp4Ji6l8UW691iep+UekI/DoidFXohvGbi2vT2SHMwpinFqOa86HwRU2lx1LCMmosKXTN7NXrMSJBwcRUit61ByG5rlJuZncgDkVHkhxfnhDl2E4zZvaPW3O23WSVdOgnGlwvscaBRuB1ahxxkqYym1ZZA6sn7eCqztY1APyfeQArqEucPFesYJCElh3keMc7yE7mCG6R+dqsihuSUyYOHfksWWbfBpeBaBGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0crGrh5i5KygHMhj1LcGfIXqM5pFryKULyALnj69nKc=;
+ b=im61sY3QyNsBKUjtGAQAxrqM/eECszOuOydeLmui6/k0WD52ubuCCJrqAQstwryKNDlVtOYupIjfEodl5ZytTB/ujOCoUOZQRhBEhd/BwFBxLdFYyY8keXGOF7NuN3N2HgxATofrmjvl5wBXATN0ZwmrML5mu/ehKSPIyogAEQ2rZDENL/XyYDZdVFBA+fQbvqGWf33jwIO25z/sJ9vscxaN5m2T1HRf5kEC1f3nSEpqAajbxvV0wugVI8oThkl7F/ifH6bcQvmb1pX6NC65eWMfBXL0TR/CrEUX9y+WeeiOH7GsSeHZgRUsSS7GV+s0IqUyNK0oTtgHQugSPcVZvw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by CY8PR11MB6962.namprd11.prod.outlook.com (2603:10b6:930:59::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
+ 2026 20:51:47 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 20:51:47 +0000
+Date: Fri, 11 Dec 2026 12:51:44 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Baoli Zhang <baoli.zhang@linux.intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+	<thomas.hellstrom@linux.intel.com>, <matthew.auld@intel.com>,
+	<rodrigo.vivi@intel.com>, <himal.prasad.ghimiray@intel.com>,
+	<honghuan@amd.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>
+Subject: Re: [PATCH 3/4] drm/gpusvm: Do not WARN when a user-sized pages
+ array cannot be allocated
+Message-ID: <axxiYKeIWDPgQEly@gsse-cloud1.jf.intel.com>
+References: <20261211032536.115470-1-baoli.zhang@linux.intel.com>
+ <20261211032536.115470-4-baoli.zhang@linux.intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211032536.115470-4-baoli.zhang@linux.intel.com>
+X-ClientProxiedBy: MW3PR05CA0022.namprd05.prod.outlook.com
+ (2603:10b6:303:2b::27) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,659 +138,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-submit-iio-testing-icp20100-v3-2-c4491aab3628@true.cz>
-References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
-In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Petr_=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18544; i=ynezz@true.cz;
- h=from:subject:message-id; bh=P+KAMNjSijiLP8gprVyQfD8Bva5R9IC+1BeYzPpiwX8=;
- b=owJ4nAFtApL9kA0DAAoBWO4SDzDMAtMByyZiAGscYluln5TxDPPRJ+8NxlnErPS7f3Z1KRHos
- wDtQVy+P/GvFIkCMwQAAQoAHRYhBDwHo9tHpGGQibaN9ljuEg8wzALTBQJrHGJbAAoJEFjuEg8w
- zALT4dAP/R2J5wBslBantDR8v8IYRMg1u6VNYw7UPi1ozBUwKjMXWiEjixEsoGsOqMV/nBPH+BA
- e9Z4sB9pRMP40rI6wMR27bbEM3sZej03E9kDkIfXH0n+7HIPR2yRlGp01icfC5xczSNFNVqjJzG
- /LQ6P0/0ByNpJazyVyApmGeBkhdld/WxCRDwHCATOgrh8onDzKcp2oUGVrYVNQUnc9uEPMldvos
- Y3Jsibq9kPlBLm6guQzz4iPuYsjgd7EmkKsgJ/4kXRHcACEBNzoH44nnOo5b6EjuG60X1gQSyFw
- usdoV6zp2/+A1UipCkj5cSAXC9oNNWsaTvU0Elo6TxeMJpQ2FQIn8GQ9auU26+YfPTu7juUJLke
- K5W3iYDC+uY4zUv0f9SEDAcYgpU6H+BCrV967GFlLcrKl7fjBpvSsfspTkIpA7r5l7AsVohOPEY
- Xfsul1fOo9nXZtEktK9/8AMlWae2opYNxq5z8difQqSIQB8jdLiv6uQTD6snBvd1jmcj3HUjRMT
- nG4NY55aZx6046jhkV76GiFUYcvOrlt5+vBMK8cvnplRAgeij/+gM9pO5JHM2ZYuEWB1Lg0j8Dl
- kcKDRvYxdJeTmtqwYybaj2465B6i+JY9Q2pfMTCPDKbVv041pNbglADTGxJkkFKbZsh6eYjZ+zb
- aAmax5sh8IWXJkFZyZrQgoQ==
-X-Developer-Key: i=ynezz@true.cz; a=openpgp;
- fpr=78B6D91CC0955D007EC740AC1F2152094BA2692F
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|CY8PR11MB6962:EE_
+X-MS-Office365-Filtering-Correlation-Id: 375e1fc5-5c6f-414c-62b5-08df57c8923d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|11063799006|4143699003|261009223027099003|261009221227099003|260925021311599003|18002099003|22082099003|261021121427099003|260925022911599003|56012099006|260925021911599003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 7K0biW8v/tMaPw3O/mmYR46qq09hK7S92u0TbLmA4OgRdrXB2t2MIQCmK84fYEsPUo1k3ilsCsv7+T7Bd38WAc7WSZoDe7dMic6/d2msDLLo3NnkPrXs0RV6zPD6AO19DLIgta26jUxTuMocdgjxrEV4UG5eksttP6/D+w+Y+DYweqkZ5bOY7M458aiND6jfF7yxZ34z27CyTDC8bFUdfOriSfLXyR885dNsW1LEZEYuYFOsCcY0bSqu1hXudxO7QiCOnaalI2dq4aW5DvmEwnxrHbe6//rc0MO9qjZnJ9tKCCt9hSQGIXnZUcj2/egS8qXsYfmVRoFgzL5lByL4E1GWhw1Q/jKUxci+NRovyOMFKouqqbZ5/Xfw0HJVmLmxF7W0St93ls/FSU3QdCO5tVpyGIyNpEOvc5pCqrE7BQXo6F4yjd6E5XmHeHzsQ4Mz6UQeCliLiLDscQhpqkh5WW1qpMVmdgVY0JwOZ7zZWTkFVqcYWRfXsfuiSrx7t7DFVRVeoynu3IJ1yTLuW+3DYEDDWn+yyvvXQ9yIHeUr2lXZWSF7AcH6btxOAgEcGF1fd4XFVd3WrADzC4fofIgGR+mA7hw8pYVjSIXSiiOzeQ4xN+kXRkEIYy4rPbiNS0xFE9OL14YmF2C31+820vouAvZQjz3IwPQfjdvq3Od20ig=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(11063799006)(4143699003)(261009223027099003)(261009221227099003)(260925021311599003)(18002099003)(22082099003)(261021121427099003)(260925022911599003)(56012099006)(260925021911599003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/aSthpwHYIa4XTY/Zbh7HkvUAEw77ssnp2AvtKPZt5WqETXfX6jEE6ji2CXL?=
+ =?us-ascii?Q?E8NkeCsQDk1P7apt19OZcEZGgnrzxmq6+OVsZX96ouvFXmmjgXFlwI4+/oOU?=
+ =?us-ascii?Q?Qh17UhsnYxN7ABEoKVqEx9zIa3eWjY4C6TpzczTjqk5uZCZdzzjvcH92YNnN?=
+ =?us-ascii?Q?tKZw1b6LGx4SoSV83+oHW3wvbAp0Y0+rJX6oy6hv2PFdb/Dnf0UYMaiAGxZW?=
+ =?us-ascii?Q?qpLxw9Gn3RKXoEjDOqV8ejoGPGCp9FX4PNmx3Woz63NfnoAU8gIVxF4inHZ9?=
+ =?us-ascii?Q?R2POkHgXKB9K0LQcReJh66rxJhZZaox8UDY90+l/UgITxyy8VQp9tmyXF2Ki?=
+ =?us-ascii?Q?mMKupoL7SmiOVSRnG9vJf/5iiV6hVLFSm0aEQkQL/FAHOGTMPVg8zfpl4MLX?=
+ =?us-ascii?Q?z+yNRGKAxIXA2QJi0/SNLLUDjfqgf1FDk0KinbpxnfkTJeu+wKvdcX/NPDo3?=
+ =?us-ascii?Q?Ql5T2pWcg9clYjIrWESKUEIl5NgcdEVzgbVH5tDSa3ULySkCdzSrxeL3v5u4?=
+ =?us-ascii?Q?4rGtg/ck/dLYaCL7dwZm2pLBQ6Qw9yC+M5pnCtaiEAzrYaUH34aLNa6E9OiN?=
+ =?us-ascii?Q?xwCBz/hTt7QhHgSTru9XBXSg1tJpup/0YfMJ1w5rv+NKUbMYyjW0DSZ9A3v2?=
+ =?us-ascii?Q?8hL38luAwnRd0tnXYRD+MpAquUFN4r5tgf/rIfXgZfdTGflwwYy1wB7TxAeN?=
+ =?us-ascii?Q?ytXUJ8lUxU2uu2BYJ4LAksOPCnA9Umqb3iWY+oTk0jURIJaWkclcXqBbRvpc?=
+ =?us-ascii?Q?n3JnrXOONIYnv0tdx5hmBrGB5RTLIHZ92snL7bUUYSm0iaB7b6C+WhQktUtG?=
+ =?us-ascii?Q?0rRyEvCcEyZYZsNll1/65lP2j/7AtaFNyuOgWGApf8uWnawCpmTBUawRKALz?=
+ =?us-ascii?Q?Z/ihl2RmbuCD0bLqz/nbyN8r0emRGT4hK4qHtF57/eNnl03pYYFqlIKiOZmV?=
+ =?us-ascii?Q?Z0M4EDm6W9+LseDNIAeCfVKrCazByl1BIkBUptFlrFgApIMXTy+QoYq5qiqI?=
+ =?us-ascii?Q?Jigxnu80OChibn/DyDku+/j5P88sAWEh5+tQDIxN1CTEFsUMK0Z4aUWSK21y?=
+ =?us-ascii?Q?LUr6lH1Ct3DmTEKZhTBb6Pxm+VxKORCvJEJsuHM0gJ68UtgBKYBb6S07s+wx?=
+ =?us-ascii?Q?4b+KgMdAMjnsZSajdk/omzPCtIJpw7K/NcfKm6kHTsE9f9zVcfZnM2CrvqOW?=
+ =?us-ascii?Q?DktPHeXnYNL+ve5hRViKwqVT7CsW54Vse2dQ9oVCDcBFr0vnwE+0BP3Wx++q?=
+ =?us-ascii?Q?SNuUX3RliBWZ+3IQIWwJRhbFpMqeePyZl+WBy3zWhU4oqQ6AzRd7YUoGhPkt?=
+ =?us-ascii?Q?/4dkqfjKdasTz4d2XItoFCOUSji34B0suQBCwYJrkf6vunZcyPJjDVdx6w9L?=
+ =?us-ascii?Q?b5v0DfKb4UGOlTvozYmw1/P3QU88LaoZGTYrox7p19ZbZlxJv24MtdqZs2ZA?=
+ =?us-ascii?Q?R6nYcClyMUuX/Qpt3AUCHslEhPmt3zIVyzKJaPH1LuKwC/aAFSl7xU4/pDBG?=
+ =?us-ascii?Q?yF3xaWnBbraHLjodTHOrfo/YQMxlGaoXHFnorZRKSlWT8U+WjM8q9g0kvgq/?=
+ =?us-ascii?Q?IMJxjxWb28v5A4iSQKBU2HjA1IcTeKJ7n7GxkVTgSLC8M87bEhV/JnhBP1K/?=
+ =?us-ascii?Q?tcOnX+0iJN+jjJkvAgpkYpd8RuZARsRzbtYAA4+Z/TlBl2S4wxQ/Wij7IXsI?=
+ =?us-ascii?Q?STcAvzyp6j+wsZSd6zsVJJugdI/fvb8bGtLnM/O3084QG3+jhwqr0J7Iinp1?=
+ =?us-ascii?Q?UdAaAO1jAQ+JxqJmf88rVPhstA8mUNM=3D?=
+X-Exchange-RoutingPolicyChecked: FCWTZ+UBffpXxDQ1jti3RD+BjJPb7EcEwrRNYQRsHxMBhT9V4QiQuvTeKFybrlBjE7xSOa54LmtQGHIFYoXyRvxuIFmWUcsP0lgMixwkffHojMKXu1f8n+4mRGUWPH8X13WvF+iyRGwU+vuEBcDFU/3jgn2moaYHI4z935QGvp7SpiRa+vT0YCmlBk76+sjCfZk/vAc4QUeaewaSZJE8FT2q4ZmkG2j2fpEXUj3T8is63ylq5MLRSdft1kZaM8HcJXBheMfdJjxrH/ygKR09IrfDopPgklosIDKMJPClwMj0mOarI/YjHe/nmHBs24xibhYOCmRbf3q/Aic/apweMQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 375e1fc5-5c6f-414c-62b5-08df57c8923d
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:51:47.0381
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bUv6wUbDI3wP/Kb5EnRo4q0WSxsE5hYlxQ8hqAmjIBTM1diCBqVLV6ZXX9txFGiggaLxnYSLRTN2d0J/8DlDhA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB6962
+X-OriginatorOrg: intel.com
 
-From: Petr Štetiar <petr.stetiar@prplfoundation.org>
+On Fri, Dec 11, 2026 at 11:25:35AM +0800, Baoli Zhang wrote:
+> Syzkaller hit a warning in kvmalloc() while binding a userptr in xe:
+> 
+>   WARNING: mm/slub.c:7023 at __kvmalloc_node_noprof+0x743/0xa40 mm/slub.c:7023, CPU#9: syz.3.4/2783
+>   Call Trace:
+>    _kvmalloc_array_node_noprof include/linux/slab.h:1374 [inline]
+>    drm_gpusvm_get_pages+0x55b/0x1df0 drivers/gpu/drm/drm_gpusvm.c:1504
+>    xe_vma_userptr_pin_pages+0x25e/0x370 drivers/gpu/drm/xe/xe_userptr.c:77 [xe]
+>    new_vma+0x84f/0xa30 drivers/gpu/drm/xe/xe_vm.c:2662 [xe]
+>    vm_bind_ioctl_ops_parse+0xe7c/0x24b0 drivers/gpu/drm/xe/xe_vm.c:2840 [xe]
+>    xe_vm_bind_ioctl+0xd29/0x2440 drivers/gpu/drm/xe/xe_vm.c:4077 [xe]
+> 
+> drm_gpusvm_get_pages() allocates the pfns and dma_addr arrays with one
+> entry per page of the range. For SVM ranges the size is bounded by the
+> chunk size, but xe passes the whole userptr VMA, whose size userspace
+> chooses and which is only checked against the size of the VM. A large
+> enough userptr makes the allocation exceed INT_MAX, which kvmalloc()
+> refuses with a warning unless __GFP_NOWARN is given.
+> 
+> Fix this by passing __GFP_NOWARN to both allocations. The bind still
+> fails with -ENOMEM.
+> 
+> Fixes: 9e9787414882 ("drm/xe/userptr: replace xe_hmm with gpusvm")
+> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 
-Add an IIO driver for the TDK InvenSense ICP-20100 barometric pressure
-and temperature sensor connected over I2C.
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 
-The driver supports direct single-shot reads of the signed 20-bit
-pressure and temperature channels (raw, scale, and offset) using forced
-Mode 4 conversions.
-
-Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
----
- MAINTAINERS                     |   1 +
- drivers/iio/pressure/Kconfig    |  11 +
- drivers/iio/pressure/Makefile   |   1 +
- drivers/iio/pressure/icp20100.c | 551 ++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 564 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84441e8f7807..0e6d9b09e938 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14025,6 +14025,7 @@ M:	Petr Štetiar <ynezz@true.cz>
- L:	linux-iio@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
-+F:	drivers/iio/pressure/icp20100.c
- 
- INVENSENSE MPU-3050 GYROSCOPE DRIVER
- M:	Linus Walleij <linusw@kernel.org>
-diff --git a/drivers/iio/pressure/Kconfig b/drivers/iio/pressure/Kconfig
-index 26bbfe944980..d9bc0d05e720 100644
---- a/drivers/iio/pressure/Kconfig
-+++ b/drivers/iio/pressure/Kconfig
-@@ -183,6 +183,17 @@ config ICP10100
- 	  To compile this driver as a module, choose M here: the module
- 	  will be called icp10100.
- 
-+config ICP20100
-+	tristate "InvenSense ICP-20100 pressure and temperature sensor"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Enable this driver to read pressure and temperature from the
-+	  InvenSense ICP-20100 barometric sensor over I2C.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called icp20100.
-+
- config MPL115
- 	tristate
- 
-diff --git a/drivers/iio/pressure/Makefile b/drivers/iio/pressure/Makefile
-index 5279a0ebd0e5..9528c734b097 100644
---- a/drivers/iio/pressure/Makefile
-+++ b/drivers/iio/pressure/Makefile
-@@ -24,6 +24,7 @@ obj-$(CONFIG_HSC030PA) += hsc030pa.o
- obj-$(CONFIG_HSC030PA_I2C) += hsc030pa_i2c.o
- obj-$(CONFIG_HSC030PA_SPI) += hsc030pa_spi.o
- obj-$(CONFIG_ICP10100) += icp10100.o
-+obj-$(CONFIG_ICP20100) += icp20100.o
- obj-$(CONFIG_MPL115) += mpl115.o
- obj-$(CONFIG_MPL115_I2C) += mpl115_i2c.o
- obj-$(CONFIG_MPL115_SPI) += mpl115_spi.o
-diff --git a/drivers/iio/pressure/icp20100.c b/drivers/iio/pressure/icp20100.c
-new file mode 100644
-index 000000000000..aa5cfe2d46ce
---- /dev/null
-+++ b/drivers/iio/pressure/icp20100.c
-@@ -0,0 +1,551 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * InvenSense ICP-20100 barometric pressure and temperature sensor
-+ *
-+ * Copyright (c) 2026 Petr Štetiar <petr.stetiar@prplfoundation.org>
-+ *
-+ * Datasheet: DS-000416 revision 1.5
-+ * https://product.tdk.com/system/files/dam/doc/product/sensor/pressure/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+#include <linux/units.h>
-+
-+#include <linux/iio/iio.h>
-+
-+/* I2C register addresses and fields */
-+#define ICP20100_REG_BUS_IDLE		0x00
-+
-+#define ICP20100_REG_TRIM1_MSB		0x05
-+#define ICP20100_PEFE_OFFSET_TRIM	GENMASK(5, 0)
-+
-+#define ICP20100_REG_TRIM2_LSB		0x06
-+#define ICP20100_HF_OSC_TRIM		GENMASK(6, 0)
-+
-+#define ICP20100_REG_TRIM2_MSB		0x07
-+#define ICP20100_PEFE_GAIN_TRIM		GENMASK(6, 4)
-+
-+#define ICP20100_REG_DEVICE_ID		0x0c
-+#define ICP20100_DEVICE_ID_VALUE	0x63
-+
-+#define ICP20100_REG_OTP_CONFIG1	0xac
-+#define ICP20100_OTP_WRITE_SWITCH	BIT(1)
-+#define ICP20100_OTP_ENABLE		BIT(0)
-+
-+#define ICP20100_REG_OTP_MR_LSB		0xad
-+#define ICP20100_REG_OTP_MR_MSB		0xae
-+#define ICP20100_REG_OTP_MRA_LSB	0xaf
-+#define ICP20100_REG_OTP_MRA_MSB	0xb0
-+#define ICP20100_REG_OTP_MRB_LSB	0xb1
-+#define ICP20100_REG_OTP_MRB_MSB	0xb2
-+#define ICP20100_REG_OTP_ADDRESS	0xb5
-+
-+#define ICP20100_REG_OTP_COMMAND	0xb6
-+#define ICP20100_OTP_COMMAND_MASK	GENMASK(6, 4)
-+#define ICP20100_OTP_CMD_READ		1
-+
-+#define ICP20100_REG_OTP_RDATA		0xb8
-+
-+#define ICP20100_REG_OTP_STATUS		0xb9
-+#define ICP20100_OTP_STATUS_BUSY	BIT(0)
-+
-+#define ICP20100_REG_OTP_DBG2		0xbc
-+#define ICP20100_OTP_DBG2_RESET		BIT(7)
-+
-+#define ICP20100_REG_MASTER_LOCK	0xbe
-+#define ICP20100_UNLOCK			0x1f
-+#define ICP20100_WAKE_ATTEMPTS		5
-+
-+#define ICP20100_REG_OTP_STATUS2	0xbf
-+#define ICP20100_BOOT_UP_STATUS		BIT(0)
-+
-+#define ICP20100_REG_MODE_SELECT	0xc0
-+#define ICP20100_MEAS_CONFIG		GENMASK(7, 5)
-+#define ICP20100_MEAS_MODE4		4
-+#define ICP20100_FORCED_MEAS_TRIGGER	BIT(4)
-+#define ICP20100_POWER_MODE		BIT(2)
-+
-+#define ICP20100_REG_INTERRUPT_STATUS	0xc1
-+#define ICP20100_PRESS_DELTA_INT	BIT(6)
-+#define ICP20100_PRESS_ABS_INT		BIT(5)
-+#define ICP20100_FIFO_WMK_LOW_INT	BIT(3)
-+#define ICP20100_FIFO_WMK_HIGH_INT	BIT(2)
-+#define ICP20100_FIFO_UNDERFLOW_INT	BIT(1)
-+#define ICP20100_FIFO_OVERFLOW_INT	BIT(0)
-+
-+#define ICP20100_REG_INTERRUPT_MASK	0xc2
-+#define ICP20100_INTERRUPT_MASK_ALL	GENMASK(7, 0)
-+
-+#define ICP20100_REG_FIFO_FILL		0xc4
-+#define ICP20100_FIFO_FLUSH		BIT(7)
-+#define ICP20100_FIFO_LEVEL		GENMASK(4, 0)
-+
-+#define ICP20100_REG_DEVICE_STATUS	0xcd
-+#define ICP20100_MODE_SYNC_STATUS	BIT(0)
-+
-+#define ICP20100_REG_VERSION		0xd3
-+#define ICP20100_REV_A			0x00
-+#define ICP20100_REV_B			0xb2
-+
-+#define ICP20100_REG_PRESS_DATA_0	0xfa
-+#define ICP20100_REG_TEMP_DATA_2	0xff
-+#define ICP20100_SAMPLE_BYTES		6
-+
-+/* OTP memory addresses */
-+#define ICP20100_OTP_OFFSET		0xf8
-+#define ICP20100_OTP_GAIN		0xf9
-+#define ICP20100_OTP_HFOSC		0xfa
-+
-+struct icp20100_state {
-+	struct regmap *map;
-+	/* Serializes complete chip sequences, including the final bus read. */
-+	struct mutex lock;
-+	bool settled;
-+};
-+
-+static bool icp20100_precious_reg(struct device *dev, unsigned int reg)
-+{
-+	return reg >= ICP20100_REG_PRESS_DATA_0 && reg <= ICP20100_REG_TEMP_DATA_2;
-+}
-+
-+static const struct regmap_config icp20100_regmap_config = {
-+	.precious_reg = icp20100_precious_reg,
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = 0xff,
-+	.cache_type = REGCACHE_NONE,
-+};
-+
-+static int icp20100_end_sequence(struct regmap *map, int status)
-+{
-+	unsigned int dummy;
-+	int ret;
-+
-+	/*
-+	 * DS-000416 section 4.1.3: finish the last transaction with a read
-+	 * of 0x00. On a shared bus the host also needs one such read per
-+	 * 255 reads to other devices, which this driver cannot observe.
-+	 */
-+	ret = regmap_read(map, ICP20100_REG_BUS_IDLE, &dummy);
-+
-+	return status ?: ret;
-+}
-+
-+static int icp20100_wait_mode_sync(struct regmap *map)
-+{
-+	unsigned int status;
-+
-+	/* DS-000416 section 6.6: MODE_SELECT is inaccessible during sync. */
-+	return regmap_read_poll_timeout(map, ICP20100_REG_DEVICE_STATUS, status,
-+					status & ICP20100_MODE_SYNC_STATUS,
-+					500, 50 * USEC_PER_MSEC);
-+}
-+
-+static int icp20100_set_mode(struct regmap *map, unsigned int mode)
-+{
-+	int ret;
-+
-+	ret = icp20100_wait_mode_sync(map);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_write(map, ICP20100_REG_MODE_SELECT, mode);
-+}
-+
-+static int icp20100_read_otp(struct regmap *map, unsigned int address,
-+			     unsigned int *value)
-+{
-+	unsigned int status;
-+	int ret;
-+
-+	ret = regmap_write(map, ICP20100_REG_OTP_ADDRESS, address);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(map, ICP20100_REG_OTP_COMMAND,
-+			   FIELD_PREP(ICP20100_OTP_COMMAND_MASK,
-+				      ICP20100_OTP_CMD_READ));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read_poll_timeout(map, ICP20100_REG_OTP_STATUS, status,
-+				       !(status & ICP20100_OTP_STATUS_BUSY),
-+				       10, 10 * USEC_PER_MSEC);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_read(map, ICP20100_REG_OTP_RDATA, value);
-+}
-+
-+static int icp20100_load_trims(struct regmap *map)
-+{
-+	/* DS-000416 section 6.5, steps 7-9: reset OTP for redundant reads. */
-+	static const struct reg_sequence otp_setup[] = {
-+		{ ICP20100_REG_OTP_CONFIG1, ICP20100_OTP_ENABLE | ICP20100_OTP_WRITE_SWITCH, 10 },
-+		{ ICP20100_REG_OTP_DBG2, ICP20100_OTP_DBG2_RESET, 10 },
-+		{ ICP20100_REG_OTP_DBG2, 0, 10 },
-+		{ ICP20100_REG_OTP_MRA_LSB, 0x04 },
-+		{ ICP20100_REG_OTP_MRA_MSB, 0x04 },
-+		{ ICP20100_REG_OTP_MRB_LSB, 0x21 },
-+		{ ICP20100_REG_OTP_MRB_MSB, 0x20 },
-+		{ ICP20100_REG_OTP_MR_LSB, 0x10 },
-+		{ ICP20100_REG_OTP_MR_MSB, 0x80 },
-+	};
-+	unsigned int offset, gain, hfosc;
-+	int ret, disable_ret;
-+
-+	ret = regmap_multi_reg_write(map, otp_setup, ARRAY_SIZE(otp_setup));
-+	if (ret)
-+		goto disable;
-+
-+	ret = icp20100_read_otp(map, ICP20100_OTP_OFFSET, &offset);
-+	if (ret)
-+		goto disable;
-+
-+	ret = icp20100_read_otp(map, ICP20100_OTP_GAIN, &gain);
-+	if (ret)
-+		goto disable;
-+
-+	ret = icp20100_read_otp(map, ICP20100_OTP_HFOSC, &hfosc);
-+
-+disable:
-+	/* Step 19: switch OTP off at least 10 us before applying trims. */
-+	disable_ret = regmap_write(map, ICP20100_REG_OTP_CONFIG1, 0);
-+	fsleep(10);
-+	if (ret || disable_ret)
-+		return ret ?: disable_ret;
-+
-+	ret = regmap_write_bits(map, ICP20100_REG_TRIM1_MSB,
-+				ICP20100_PEFE_OFFSET_TRIM, offset);
-+	if (ret)
-+		return ret;
-+
-+	/* Step 21: retain the factory BG_PTAT_TRIM in the low nibble. */
-+	ret = regmap_write_bits(map, ICP20100_REG_TRIM2_MSB, ICP20100_PEFE_GAIN_TRIM,
-+				FIELD_PREP(ICP20100_PEFE_GAIN_TRIM, gain));
-+	if (ret)
-+		return ret;
-+
-+	/* DS-000416 section 13.2 reserves bit 7, so preserve its value. */
-+	return regmap_write_bits(map, ICP20100_REG_TRIM2_LSB,
-+				 ICP20100_HF_OSC_TRIM, hfosc);
-+}
-+
-+static int icp20100_boot(struct regmap *map)
-+{
-+	int ret, lock_ret, standby_ret;
-+
-+	/* DS-000416 section 6.5, steps 5-6: power the OTP domain first. */
-+	ret = icp20100_set_mode(map, ICP20100_POWER_MODE);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(4 * USEC_PER_MSEC);
-+	ret = regmap_write(map, ICP20100_REG_MASTER_LOCK, ICP20100_UNLOCK);
-+	if (!ret)
-+		ret = icp20100_load_trims(map);
-+
-+	/* Steps 23-25: relock and enter standby before marking boot done. */
-+	lock_ret = regmap_write(map, ICP20100_REG_MASTER_LOCK, 0);
-+	standby_ret = icp20100_set_mode(map, 0);
-+	if (ret || lock_ret || standby_ret)
-+		return ret ?: lock_ret ?: standby_ret;
-+
-+	return regmap_set_bits(map, ICP20100_REG_OTP_STATUS2, ICP20100_BOOT_UP_STATUS);
-+}
-+
-+static int icp20100_init(struct regmap *map)
-+{
-+	unsigned int value;
-+	int attempt, ret;
-+
-+	/* Section 4.1: clock the interface until it acknowledges a write. */
-+	for (attempt = 0; attempt < ICP20100_WAKE_ATTEMPTS; attempt++) {
-+		if (attempt)
-+			fsleep(2 * USEC_PER_MSEC);
-+
-+		ret = regmap_write(map, ICP20100_REG_MASTER_LOCK, 0);
-+		if (!ret)
-+			break;
-+	}
-+	if (ret)
-+		return ret;
-+
-+	/* Check the part before VERSION can select a trim procedure. */
-+	ret = regmap_read(map, ICP20100_REG_DEVICE_ID, &value);
-+	if (ret)
-+		return ret;
-+	if (value != ICP20100_DEVICE_ID_VALUE) {
-+		dev_err(regmap_get_device(map), "Unexpected DEVICE_ID 0x%02x\n", value);
-+		return -ENODEV;
-+	}
-+
-+	ret = regmap_read(map, ICP20100_REG_VERSION, &value);
-+	if (ret)
-+		return ret;
-+	if (value != ICP20100_REV_A && value != ICP20100_REV_B) {
-+		dev_err(regmap_get_device(map), "Unsupported VERSION 0x%02x\n", value);
-+		return -ENODEV;
-+	}
-+
-+	/* Direct reads poll the FIFO, so keep the interrupt pin inactive. */
-+	ret = regmap_write(map, ICP20100_REG_INTERRUPT_MASK, ICP20100_INTERRUPT_MASK_ALL);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(map, ICP20100_REG_INTERRUPT_STATUS,
-+			   ICP20100_PRESS_DELTA_INT | ICP20100_PRESS_ABS_INT |
-+			   ICP20100_FIFO_WMK_LOW_INT | ICP20100_FIFO_WMK_HIGH_INT |
-+			   ICP20100_FIFO_UNDERFLOW_INT | ICP20100_FIFO_OVERFLOW_INT);
-+	if (ret)
-+		return ret;
-+
-+	/* DS-000416 section 6.5: Rev A needs OTP once per power cycle. */
-+	if (value == ICP20100_REV_A) {
-+		ret = regmap_read(map, ICP20100_REG_OTP_STATUS2, &value);
-+		if (ret)
-+			return ret;
-+		if (!(value & ICP20100_BOOT_UP_STATUS))
-+			return icp20100_boot(map);
-+	}
-+
-+	return icp20100_set_mode(map, 0);
-+}
-+
-+static int icp20100_convert(struct regmap *map, u8 *sample)
-+{
-+	unsigned int fill;
-+	int ret;
-+
-+	/* Section 6.2.2: a forced Mode 4 conversion returns to standby. */
-+	ret = icp20100_set_mode(map, FIELD_PREP(ICP20100_MEAS_CONFIG,
-+						ICP20100_MEAS_MODE4) |
-+				     ICP20100_FORCED_MEAS_TRIGGER);
-+	if (ret)
-+		return ret;
-+
-+	/* Table 2 gives 25 Hz for the factory Mode 4 configuration. */
-+	ret = regmap_read_poll_timeout(map, ICP20100_REG_FIFO_FILL, fill,
-+				       fill & ICP20100_FIFO_LEVEL,
-+				       USEC_PER_MSEC, 100 * USEC_PER_MSEC);
-+	if (ret)
-+		return ret;
-+
-+	/* Sections 6.7 and 7.1: read both 20-bit words in one burst. */
-+	return regmap_bulk_read(map, ICP20100_REG_PRESS_DATA_0, sample,
-+				ICP20100_SAMPLE_BYTES);
-+}
-+
-+static int icp20100_measure(struct icp20100_state *st, u8 *sample)
-+{
-+	struct regmap *map = st->map;
-+	int ret;
-+
-+	if (!st->settled) {
-+		/*
-+		 * Stop any prior measurement before flushing stale data on
-+		 * rebind or after an interrupted transfer (section 6.3).
-+		 */
-+		ret = icp20100_set_mode(map, FIELD_PREP(ICP20100_MEAS_CONFIG,
-+							ICP20100_MEAS_MODE4));
-+		if (ret)
-+			return ret;
-+
-+		/* DS-000416 section 6.3 step 7: wait 10 us before flushing. */
-+		fsleep(10);
-+		ret = icp20100_wait_mode_sync(map);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(map, ICP20100_REG_FIFO_FILL, ICP20100_FIFO_FLUSH);
-+		if (ret)
-+			return ret;
-+
-+		/*
-+		 * DS-000416 section 6.3: with FIR off, discard the first pair
-+		 * after changing MEAS_CONFIG. Keep Mode 4 between triggers.
-+		 */
-+		ret = icp20100_convert(map, sample);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = icp20100_convert(map, sample);
-+	st->settled = !ret;
-+
-+	return ret;
-+}
-+
-+static int icp20100_decode(const u8 *word)
-+{
-+	return sign_extend32(get_unaligned_le24(word) & GENMASK(19, 0), 19);
-+}
-+
-+static int icp20100_read_sample(struct icp20100_state *st,
-+				enum iio_chan_type type, int *val)
-+{
-+	u8 sample[ICP20100_SAMPLE_BYTES];
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+	ret = icp20100_measure(st, sample);
-+	ret = icp20100_end_sequence(st->map, ret);
-+	if (ret)
-+		return ret;
-+
-+	*val = icp20100_decode(type == IIO_PRESSURE ? sample : sample + 3);
-+
-+	return IIO_VAL_INT;
-+}
-+
-+static int icp20100_read_raw(struct iio_dev *indio_dev,
-+			     const struct iio_chan_spec *chan,
-+			     int *val, int *val2, long mask)
-+{
-+	/* DS-000416 section 6.7, expressed in kPa and millidegrees C. */
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW:
-+		return icp20100_read_sample(iio_priv(indio_dev), chan->type, val);
-+	case IIO_CHAN_INFO_SCALE:
-+		if (chan->type == IIO_PRESSURE) {
-+			*val = 40;
-+			*val2 = 17;
-+		} else {
-+			*val = 65000;
-+			*val2 = 18;
-+		}
-+		return IIO_VAL_FRACTIONAL_LOG2;
-+	case IIO_CHAN_INFO_OFFSET:
-+		if (chan->type == IIO_PRESSURE) {
-+			/* 70 kPa / (40 / 2^17) = 229376 */
-+			*val = 229376;
-+			return IIO_VAL_INT;
-+		}
-+		/* 25000 mdegC / (65000 / 2^18) = 1310720 / 13 */
-+		*val = 1310720;
-+		*val2 = 13;
-+		return IIO_VAL_FRACTIONAL;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_info icp20100_info = {
-+	.read_raw = icp20100_read_raw,
-+};
-+
-+static const struct iio_chan_spec icp20100_channels[] = {
-+	{
-+		.type = IIO_PRESSURE,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE) |
-+				      BIT(IIO_CHAN_INFO_OFFSET),
-+	},
-+	{
-+		.type = IIO_TEMP,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE) |
-+				      BIT(IIO_CHAN_INFO_OFFSET),
-+	},
-+};
-+
-+static int icp20100_probe(struct device *dev, struct regmap *map)
-+{
-+	static const char * const supplies[] = { "vdd", "vddio" };
-+	struct icp20100_state *st;
-+	struct iio_dev *indio_dev;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	st = iio_priv(indio_dev);
-+	st->map = map;
-+
-+	ret = devm_mutex_init(dev, &st->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies), supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable supplies\n");
-+
-+	/* DS-000416 Table 8 gives 2 ms typical power-up time with no maximum. */
-+	fsleep(5 * USEC_PER_MSEC);
-+
-+	ret = icp20100_init(map);
-+	ret = icp20100_end_sequence(map, ret);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Sensor initialization failed\n");
-+
-+	indio_dev->name = "icp20100";
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->info = &icp20100_info;
-+	indio_dev->channels = icp20100_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(icp20100_channels);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static int icp20100_i2c_probe(struct i2c_client *client)
-+{
-+	struct regmap *map;
-+	size_t max_read;
-+
-+	/* Byte-only SMBus adapters cannot read a coherent sample pair. */
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
-+	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
-+		return -EOPNOTSUPP;
-+
-+	map = devm_regmap_init_i2c(client, &icp20100_regmap_config);
-+	if (IS_ERR(map))
-+		return PTR_ERR(map);
-+
-+	max_read = regmap_get_raw_read_max(map);
-+	if (max_read && max_read < ICP20100_SAMPLE_BYTES)
-+		return -EOPNOTSUPP;
-+
-+	return icp20100_probe(&client->dev, map);
-+}
-+
-+static const struct of_device_id icp20100_of_match[] = {
-+	{ .compatible = "invensense,icp20100" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, icp20100_of_match);
-+
-+static const struct i2c_device_id icp20100_id[] = {
-+	{ .name = "icp20100" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, icp20100_id);
-+
-+static struct i2c_driver icp20100_driver = {
-+	.driver = {
-+		.name = "icp20100",
-+		.of_match_table = icp20100_of_match,
-+	},
-+	.probe = icp20100_i2c_probe,
-+	.id_table = icp20100_id,
-+};
-+module_i2c_driver(icp20100_driver);
-+
-+MODULE_AUTHOR("Petr Štetiar <petr.stetiar@prplfoundation.org>");
-+MODULE_DESCRIPTION("InvenSense ICP-20100 pressure and temperature sensor");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
-
+> ---
+>  drivers/gpu/drm/drm_gpusvm.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/drm_gpusvm.c b/drivers/gpu/drm/drm_gpusvm.c
+> index de2fa2684e846..461fac8291cd7 100644
+> --- a/drivers/gpu/drm/drm_gpusvm.c
+> +++ b/drivers/gpu/drm/drm_gpusvm.c
+> @@ -1829,7 +1829,7 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
+>  			goto set_seqno;
+>  	}
+>  
+> -	pfns = kvmalloc_objs(*pfns, npages);
+> +	pfns = kvmalloc_objs(*pfns, npages, GFP_KERNEL | __GFP_NOWARN);
+>  	if (!pfns)
+>  		return -ENOMEM;
+>  
+> @@ -1849,7 +1849,8 @@ int drm_gpusvm_get_pages(struct drm_gpusvm *gpusvm,
+>  			if (drm_gpusvm_pages_first_dma(&svm_pages[p], NULL))
+>  				continue;
+>  			svm_pages[p].dma_addr =
+> -				kvzalloc_objs(*svm_pages[p].dma_addr, npages);
+> +				kvzalloc_objs(*svm_pages[p].dma_addr, npages,
+> +					      GFP_KERNEL | __GFP_NOWARN);
+>  			if (!svm_pages[p].dma_addr) {
+>  				err = -ENOMEM;
+>  				goto err_free;
+> -- 
+> 2.43.0
+> 
