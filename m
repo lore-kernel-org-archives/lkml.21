@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011048;
-	b=ycpWXlHg77nitkrhHbUXjInBZOEq8W1BlFpcPwzY/qQaaecIRTYe7wYhIR4p9HGfhGwz
-	 0HxYR75D6XuwBPfvuxvhDp7yihcB9qFMW0PwGK1LkXHmfVf0on3RLGAkIpbe59ovLT9WG
-	 QXBtMpYV9uBDMO+0OoQACSDj1ClisCJ9anTKyRAZdpCaragCeJOeLTgdang7ZWbEeSeXi
-	 qQJ/C6E0IqxRb8qTCpEFbh6ZAcQjLrBBRPxZNybbvnlhaTxNzrFu3tV6MnTs0HwklbbAz
-	 Yf0hy8fRZyCn1y6/NMgas1Wbhp6AY14f+VQK7Y6H6jT85DEj0RavD8s76ztpCbDWQrg==
+	t=1797011055;
+	b=iBfD09oo4/x4uMmeLFEOYjsRYZN3OSxlPoGTv+x/1TD6BERXXsrTKaR4aO3HryCZr2pB
+	 /sze8xvQ1cklbFwnaUx1RkLD85ktiMjIphOGNtSv0h9EIY6F07wOfhUuSqBxyAj4Cq2Jr
+	 kXCCpD4KURmSgcIEevwwsvNzsbKhFIolBCchiwOA3/E1sIpOcPCyYG4hSR+5Pwj17ScEu
+	 5ocv5C1QdUpD+pAvVkfDyjGNIj1A89uKyukJTJGWRsbP0WQrqVrM6hTXIzdIIg4yjsqYi
+	 DnnVfdZQobCCHA2oOqRYYPPZRVAfFbUfOJMPjRkkJuX8vtLmzrW5pnYr/eTmMb2IgEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011048;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7RKoz+7D+rJgPFm0L36YHDgEHMCPlHbASHSqH2eQ1Ws=;
-	b=y/UvO2zvAD99q64E330udAFPUiMC1iaT6sPbXirBMsiydpqSeEUATRmCbJwOvXpfXgp6
-	 e/FZfR9xAeqoeOB8mv9fqZMmyiSatKT251zYXIA5tuRcx5tyqrqgM5UkSm7qS5Uf19l/S
-	 tZOfPCZrkl8HNPRhRqpyJ0hFEM2KnuDulksdSA4MSYKDh4YiPFAlMypfllqjD2lqZ4VwJ
-	 gR9Tpdck0LrY+C8A8Eq/OWpl1Y864SnA6ckFAuisW81YANlC3H0cc9+h/XmDFJOfeJtpl
-	 lCWeMqihUjUsN1u9eQfYVhXys/fwK+Z0RnzT8IT1ndFAoLUkJpbqM6j8+Et69BiO4YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011055;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=XOKAOc5/O5NdAvINnvEkFyV2OwdSEg7k0KBwZoUIsJA=;
+	b=5UZxailytK9ORaSEooDK495VoAWUp9Xo6VAR9lcGyBKMJGIixTcpn3mTeXvZFY2V32ab
+	 Z6z7D/YUJlinUXfnwc9R/Nojaqhh63/jECeP8F2+qr4OdshVnSvPvhCZQ1Cnshd9K59pL
+	 B9Stys0c8GuU9JWWHiasSiV8VPUuYQ9ug37msl4woYe1Xlpvkne4F0T2vUY+ixRE174mn
+	 PavbJGrl7Kos5cb+SD2WOyVyf1zenfJL3B43Qcj01eNpAVnUFcSvZ5X/nGn78UicHjmkd
+	 OdOV9eOZaKdQI+mGRGio72w+xFQDHESqKB2XF0+XJNACFhwcUlSBPO3aIS0gBGts05Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Us8SySqX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB821606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB821606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGzd3Hio;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE276606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Us8SySqX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9DE1E1476;
-	Fri, 11 Dec 2026 09:44:04 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE3CB3F7B4;
-	Fri, 11 Dec 2026 09:44:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797011047; bh=jnBbjtc0W+1znUNLSU5SmaLD/KJr4TcXrPPQtH++qJM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Us8SySqX0XHdA+M75Q5hz/M6qPL+B/DIXyWw5vfWnSmBbAfhng8GiTJHpQ93nXNJn
-	 /p8E2AtbWWfePYbJ2ZvkfWsN0zc8uy3kaO7nd/2G7DUUKUDeKmVgqp1q8Yi8aItCVf
-	 opns1dYiCsvNcS7fYzyOJRVaV2Ft2xvS8fGfyw+M=
-Date: Fri, 11 Dec 2026 17:44:04 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Eric Chan <ericchancf@google.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
-Message-ID: <20261211174404.GE7232@e132581.arm.com>
-References: <20261211155614.730489-1-ericchancf@google.com>
- <20261211162013.GA7232@e132581.arm.com>
- <18f042e4c0b6b0d4.3137322e31362e3134372e313234.d8b9e.0000sendgmr@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGzd3Hio
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7C81F01563;
+	Fri, 11 Dec 2026 17:44:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011055;
+	bh=XOKAOc5/O5NdAvINnvEkFyV2OwdSEg7k0KBwZoUIsJA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=BGzd3HioT1UVb0b+FwlIwDCZDWVFDsgeqQYz2xctWgImCjZjAkKtM2ul1+WSmjxu9
+	 NMI/v8IZDC/DUImI1z5XqDNbLOEXEmtfMbXvopg69gGViPbhayk31LW90+wtuaVYMf
+	 7v7ZP/eF6+SFy4GpCHb/BviXvX466BX83JXTiML7Ou3JxylDiRwxuk1tY+2sYdsP0d
+	 Ac+8QLW7z5zILy3U+eDSOngq+drl9TbBwTdJSBooXu0ZYma19RvNPUyv8KY3B1jQsz
+	 wsN21BcdVC9gKptdJnS3k4G7hCnBYIFOZEbz5PwNugqTVIUquLmqAo07IwvSb/7z5i
+	 MFXh2wwHCSX6g==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 0268A780043;
+	Fri, 11 Dec 2026 12:44:15 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Fri, 11 Dec 2026 12:44:15 -0500
+X-ME-Sender: <xms:bjYcayzU0RHf0rMgm-2XasAKqrcOs5ynPkVnVf8bdUoAQ-6_FsyudA>
+    <xme:bjYca5GyFbcprjiXMn0jDRyGsCmVFSXDxsvl3cej7wf9W6ldaM4-0ojSV3AVY8J3t
+    biJIamHieh8cMlAiAWUxODzMQ3amcB-wjoizuSQU7bXMhde2vmHNcq->
+X-ME-Proxy-Cause: dmFkZTGubzRxowiamyDBtE3NFac1EuVTshW6M1J2MImcRTokJBUammJIwC20s3PKJ6udL4
+    8J58S39u9IIi/7j7f1aGoh5ZBqd9HyFrxNArLsdE/JZKKal4qVU2oT9MexrVogYqDSoO1k
+    ZGeyk50FdrFEzJ8JaWggFYbZ2VWxUgGekS1NMV5zlmb8SnhESZ+vuRso4O3qW4oHgMsCHx
+    xqCGNrhAZvlX+BzOK0hVGSlKIWYVAYgCAfeTo/YFtoYQTnj4KXHh5WOmdciAivOUr3POGM
+    XrmxJ4YvNL75g1fdP/TH+3OtqMJ+UtLXb5ivS5I97UPadIppbPrVu2AOowU56IW6PnmLLs
+    7btL4sqUXjq2OvGZ8gtn4db42WswToSBCg+Vjy/X+ICLQ52xLnbbxllQfvOkTsilngVgFl
+    MWL0Q5LtxIO1lMPvdX2tIYiVwA2KxaNXCwo3SILslkDekNd7UVWWit+wMgUaZhnAJ+yBN+
+    64r6YGHU4N9znLfx/RjeMJ1A3FbydZpYb6MJjMeSVdBGLMWzqSllxlStShow6WVMaDzstB
+    oEbco/p9aQ009eNed2hZh23gErNYQkHHWoL19QHGcnaVd/UK5zTYTrmggg7VKowGFNAUjJ
+    XZj/Ve1ouA8hcn9bESXk45uPMURVjylim+HeP5ij8LG7jYe2MXHAx1L/4hcA
+X-ME-Proxy: <xmx:bjYca63OhUdCCv4oyKLNAu3wulP78XUQmwib-80dAwa1Cz0kVGR5bA>
+    <xmx:bjYca9jgzmwey0ectO7Vy2BZDARoSrOn_Ai7okr3VUocDxDbSMMxBA>
+    <xmx:bjYcayo8GyrN2HhICEba0n7BOkJP0MkPcyvtosJgMs8-mBF_7pnvoA>
+    <xmx:bjYca4Mp8J7PHe1Psusl-hCYtuW1St3oTl6gweNdxN9pho3ZOUPZ2w>
+    <xmx:bzYca21p_GoUXDq4X9RZbM2nooUzT65fv7-cLJDmGzm5PvyrHjw9AJc0>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id B679FF60088; Fri, 11 Dec 2026 12:44:14 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,24 +77,285 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <18f042e4c0b6b0d4.3137322e31362e3134372e313234.d8b9e.0000sendgmr@google.com>
+X-ThreadId: AnsYoT6QckK7
+Date: Fri, 11 Dec 2026 12:43:54 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: "Keith Busch" <kbusch@kernel.org>, "Sagi Grimberg" <sagi@grimberg.me>,
+ "Jens Axboe" <axboe@kernel.dk>, linux-nvme@lists.infradead.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>, "Josef Bacik" <josef@bacik.io>,
+ "Hannes Reinecke" <hare@kernel.org>, linux-kernel@vger.kernel.org,
+ "David S . Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
+ netdev@vger.kernel.org
+Message-Id: <1797010051.2.17810.0@kernel.org>
+In-Reply-To: <bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+References: <20261210192717.31744-1-mason@kernel.org>
+ <20261210192717.31744-2-mason@kernel.org> <20261211064715.GC26950@lst.de>
+ <bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+Subject: Re: [PATCH 1/3] nvme-tcp: copy data if splicing it fails
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 05:23:21PM +0000, Eric Chan wrote:
-> Hi Leo,
-> 
-> cpu-debug and tnoc only use pclk ..., and for AMBA devices pclk is
-> skipped there because the AMBA bus already manages apb_pclk.
-> So setting .pm on their AMBA drivers would be a no-op now.
+On Fri, Dec 11, 2026, at 10:00 AM, Chris Mason wrote:
+> On Fri, Dec 11, 2026, at 1:47 AM, Christoph Hellwig wrote:
+>> I guess until we get this sorted we'll have to live with a fix like
+>> yours, but this really sucks and probably shows up in tons of other
+>> callers as well.
+>
+> I'll do a search for similar problems and see if I can mock up a networking
+> side fix.
 
-Good summary.
+The bots went through the MSG_SPLICE_PAGES callers, and it looks like
+nvme-tcp is the only one that corrupts data.  iscsi_tcp, drbd, siw and
+nfsd drop the connection.  ceph and rds also resend the same page after
+they reconnect, so they hang as long as the folio stays at the limit.
 
-> Do you think it's worth wiring up .pm on cpu-debug and tnoc
-> in a separate cleanup patch now (even though it's a no-op today), or
-> better to leave them as-is until needed?
+TCP only needs a few lines to fall back to a copy, and that covers all
+of them:
 
-Let us defer until needed.
+https://lore.kernel.org/all/20261211172730.32051-1-mason@kernel.org/
 
-Thanks,
-Leo
+If netdev takes that, we can drop patch 1/3.
+
+The mock up below goes on top of the TCP patch.  It does the same for
+UDP, KCM and AF_UNIX.  It also copies pages that fail sendpage_ok(), so
+ceph, drbd and siw can drop their checks.  kTLS still rejects those
+pages, so nvme-tcp has to keep its check.  The downside is that we lose
+the warning when someone sends a freed page.
+
+Each protocol uses its own copy path, since skb_splice_from_iter() has no
+socket to allocate from.  I haven't tried the completion callback.
+
+diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
+index 890d1c898f239f..b052ee59d56cbb 100644
+--- a/drivers/block/drbd/drbd_main.c
++++ b/drivers/block/drbd/drbd_main.c
+@@ -1493,10 +1493,6 @@ static void drbd_update_congested(struct drbd_connection *connection)
+  * In order not to corrupt data during a resync we must make sure
+  * that we do not reuse our own buffer pages (EEs) to early, therefore
+  * we have the net_ee list.
+- *
+- * XFS seems to have problems, still, it submits pages with page_count == 0!
+- * As a workaround, we disable sendpage on pages
+- * with page_count == 0 or PageSlab.
+  */
+ static int _drbd_no_send_page(struct drbd_peer_device *peer_device, struct page *page,
+ 			      int offset, size_t size, unsigned msg_flags)
+@@ -1523,13 +1519,7 @@ static int _drbd_send_page(struct drbd_peer_device *peer_device, struct page *pa
+ 	int len = size;
+ 	int err = -EIO;
+ 
+-	/* e.g. XFS meta- & log-data is in slab pages, which have a
+-	 * page_count of 0 and/or have PageSlab() set.
+-	 * we cannot use send_page for those, as that does get_page();
+-	 * put_page(); and would cause either a VM_BUG directly, or
+-	 * __page_cache_release a page that would actually still be referenced
+-	 * by someone, leading to some obscure delayed Oops somewhere else. */
+-	if (!drbd_disable_sendpage && sendpages_ok(page, len, offset))
++	if (!drbd_disable_sendpage)
+ 		msg.msg_flags |= MSG_NOSIGNAL | MSG_SPLICE_PAGES;
+ 
+ 	drbd_update_congested(peer_device->connection);
+diff --git a/drivers/infiniband/sw/siw/siw_qp_tx.c b/drivers/infiniband/sw/siw/siw_qp_tx.c
+index 2675bc0b20195b..a27e3fc44b868c 100644
+--- a/drivers/infiniband/sw/siw/siw_qp_tx.c
++++ b/drivers/infiniband/sw/siw/siw_qp_tx.c
+@@ -336,8 +336,6 @@ static int siw_tcp_sendpages(struct socket *s, struct page **page, int offset,
+ 		if (size + offset <= PAGE_SIZE)
+ 			msg.msg_flags &= ~MSG_MORE;
+ 
+-		if (!sendpage_ok(page[i]))
+-			msg.msg_flags &= ~MSG_SPLICE_PAGES;
+ 		bvec_set_page(&bvec, page[i], bytes, offset);
+ 		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, bytes);
+ 
+diff --git a/net/ceph/messenger_v1.c b/net/ceph/messenger_v1.c
+index b3ff3274344e9b..2ac8b05125b628 100644
+--- a/net/ceph/messenger_v1.c
++++ b/net/ceph/messenger_v1.c
+@@ -81,22 +81,12 @@ static int ceph_tcp_sendpage(struct socket *sock, struct page *page,
+ 			     int offset, size_t size, int more)
+ {
+ 	struct msghdr msg = {
+-		.msg_flags = MSG_DONTWAIT | MSG_NOSIGNAL | more,
++		.msg_flags = MSG_DONTWAIT | MSG_NOSIGNAL | MSG_SPLICE_PAGES |
++			     more,
+ 	};
+ 	struct bio_vec bvec;
+ 	int ret;
+ 
+-	/*
+-	 * MSG_SPLICE_PAGES cannot properly handle pages with page_count == 0,
+-	 * we need to fall back to sendmsg if that's the case.
+-	 *
+-	 * Same goes for slab pages: skb_can_coalesce() allows
+-	 * coalescing neighboring slab objects into a single frag which
+-	 * triggers one of hardened usercopy checks.
+-	 */
+-	if (sendpage_ok(page))
+-		msg.msg_flags |= MSG_SPLICE_PAGES;
+-
+ 	bvec_set_page(&bvec, page, size, offset);
+ 	iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, size);
+ 
+diff --git a/net/ceph/messenger_v2.c b/net/ceph/messenger_v2.c
+index b323b61e702397..3c18471d13c0e1 100644
+--- a/net/ceph/messenger_v2.c
++++ b/net/ceph/messenger_v2.c
+@@ -141,7 +141,7 @@ static int do_sendmsg(struct socket *sock, struct iov_iter *it)
+ 
+ static int do_try_sendpage(struct socket *sock, struct iov_iter *it)
+ {
+-	struct msghdr msg = { .msg_flags = CEPH_MSG_FLAGS };
++	struct msghdr msg = { .msg_flags = CEPH_MSG_FLAGS | MSG_SPLICE_PAGES };
+ 	struct bio_vec bv;
+ 	int ret;
+ 
+@@ -155,20 +155,6 @@ static int do_try_sendpage(struct socket *sock, struct iov_iter *it)
+ 				  it->bvec->bv_len - it->iov_offset),
+ 			      it->bvec->bv_offset + it->iov_offset);
+ 
+-		/*
+-		 * MSG_SPLICE_PAGES cannot properly handle pages with
+-		 * page_count == 0, we need to fall back to sendmsg if
+-		 * that's the case.
+-		 *
+-		 * Same goes for slab pages: skb_can_coalesce() allows
+-		 * coalescing neighboring slab objects into a single frag
+-		 * which triggers one of hardened usercopy checks.
+-		 */
+-		if (sendpage_ok(bv.bv_page))
+-			msg.msg_flags |= MSG_SPLICE_PAGES;
+-		else
+-			msg.msg_flags &= ~MSG_SPLICE_PAGES;
+-
+ 		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bv, 1, bv.bv_len);
+ 		ret = sock_sendmsg(sock, &msg);
+ 		if (ret <= 0) {
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8ac7ad1378a122..5df09efe80971e 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7710,17 +7710,18 @@ static void skb_splice_csum_page(struct sk_buff *skb, struct page *page,
+ }
+ 
+ /**
+- * skb_splice_from_iter - Splice (or copy) pages to skbuff
++ * skb_splice_from_iter - Splice pages to skbuff
+  * @skb: The buffer to add pages to
+  * @iter: Iterator representing the pages to be added
+  * @maxsize: Maximum amount of pages to be added
+  *
+  * This is a common helper function for supporting MSG_SPLICE_PAGES.  It
+  * extracts pages from an iterator and adds them to the socket buffer if
+- * possible, copying them to fragments if not possible (such as if they're slab
+- * pages).
++ * possible.  If it can't take a reference on a page, it stops with @iter at
++ * that page, and the caller should copy the data instead.  That includes any
++ * page that fails sendpage_ok(), such as a slab page.
+  *
+- * Returns the amount of data spliced/copied, -EMSGSIZE if there's
++ * Returns the amount of data spliced, -EMSGSIZE if there's
+  * insufficient space in the buffer to transfer anything, or -EFAULT if we
+  * could not take a page reference.
+  */
+@@ -7755,12 +7756,10 @@ ssize_t skb_splice_from_iter(struct sk_buff *skb, struct iov_iter *iter,
+ 			struct page *page = pages[i++];
+ 			size_t part = min_t(size_t, PAGE_SIZE - off, len);
+ 
+-			ret = -EIO;
+-			if (WARN_ON_ONCE(!sendpage_ok(page)))
+-				goto out;
+-
+-			ret = skb_append_pagefrags(skb, page, off, part,
+-						   frag_limit);
++			ret = -EFAULT;
++			if (likely(sendpage_ok(page)))
++				ret = skb_append_pagefrags(skb, page, off, part,
++							   frag_limit);
+ 			if (ret < 0) {
+ 				iov_iter_revert(iter, len);
+ 				goto out;
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index d42d776af273e4..e473bf73393f1d 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -1234,8 +1234,13 @@ static int __ip_append_data(struct sock *sk,
+ 				goto error;
+ 
+ 			err = skb_splice_from_iter(skb, &msg->msg_iter, copy);
+-			if (err < 0)
++			if (err < 0) {
++				if (err == -EFAULT) {
++					flags &= ~MSG_SPLICE_PAGES;
++					continue;
++				}
+ 				goto error;
++			}
+ 			copy = err;
+ 			if (!(flags & MSG_NO_SHARED_FRAGS))
+ 				skb_shinfo(skb)->flags |= SKBFL_SHARED_FRAG;
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 5887e537f6629f..42478b77501021 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1795,8 +1795,13 @@ static int __ip6_append_data(struct sock *sk,
+ 				goto error;
+ 
+ 			err = skb_splice_from_iter(skb, &msg->msg_iter, copy);
+-			if (err < 0)
++			if (err < 0) {
++				if (err == -EFAULT) {
++					flags &= ~MSG_SPLICE_PAGES;
++					continue;
++				}
+ 				goto error;
++			}
+ 			copy = err;
+ 			if (!(flags & MSG_NO_SHARED_FRAGS))
+ 				skb_shinfo(skb)->flags |= SKBFL_SHARED_FRAG;
+diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
+index ca789812124e80..820670d130bb44 100644
+--- a/net/kcm/kcmsock.c
++++ b/net/kcm/kcmsock.c
+@@ -844,8 +844,13 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 
+ 			err = skb_splice_from_iter(skb, &msg->msg_iter, copy);
+ 			if (err < 0) {
+-				if (err == -EMSGSIZE)
+-					goto wait_for_memory;
++				/* Copy on -EMSGSIZE too: the code above only
++				 * makes sure that there is room for a copy.
++				 */
++				if (err == -EFAULT || err == -EMSGSIZE) {
++					msg->msg_flags &= ~MSG_SPLICE_PAGES;
++					continue;
++				}
+ 				goto out_error;
+ 			}
+ 
+diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+index 91c1d6cad4974c..fb22afcc8c6ffa 100644
+--- a/net/unix/af_unix.c
++++ b/net/unix/af_unix.c
+@@ -2478,8 +2478,15 @@ static int unix_stream_sendmsg(struct socket *sock, struct msghdr *msg,
+ 		if (unlikely(msg->msg_flags & MSG_SPLICE_PAGES)) {
+ 			skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 			err = skb_splice_from_iter(skb, &msg->msg_iter, size);
+-			if (err < 0)
++			if (err < 0) {
++				/* Copy, unless that would lose the skb's fds */
++				if (err == -EFAULT && !UNIXCB(skb).fp) {
++					consume_skb(skb);
++					msg->msg_flags &= ~MSG_SPLICE_PAGES;
++					continue;
++				}
+ 				goto out_free;
++			}
+ 
+ 			size = err;
+ 			refcount_add(size, &sk->sk_wmem_alloc);
+
+-chris
