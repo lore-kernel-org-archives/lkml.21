@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797014025;
-	b=lNSqt4I03AsWVSLvHukowQLLquwHIZED6Pki0JaF40u/0YF2xdC49WNQh2b2yV0ddO1m
-	 SDA+Hg//ivv4aR7LBfE8F9wPpBB5OvFPa2GmUE4rIxW5cyWaktVVyipMBOUDG0hvnShsd
-	 jn8BWR2Xo9NXgercNPUYMMwGRqtpoffEya3qk/dQHTVL00UEz3mf6I8q3UEYzPGh0lUTE
-	 fJ8oK0jKqiacli/rKj1a6ucRF5ejE/1t6ik10/YcM/cqnaoa5CfM6YvFHPOGilWo4lfT5
-	 +xktHzzqNbEp1saG3a4jOIKNjVSYrtC7/7eAF2X+weCM+97z+eHXQ4I1Qws8hoKUhlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014025;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
-	b=a6/nZtPPkdkcMWka+yo/irq/SW7/ubjPh7tJlI55NAJ1ROWj9pGBDVaovFKdVLz+2z05
-	 gr1iL7TSP/HX4QoXAgrVmiQJh1dpCohH3gLLy6e+LixPXMCn5RykZUZ7TVeHNFk6FacSp
-	 MPcQiCxyubmJlMAe0rO0P6oxxgcmw9yoehGYcRj+2+vRyJEn9sQomb/eSyeXmEP+9cwEA
-	 2b+cUORsJKHhdO/Jmwka2QgXDSCncsowzUSjjj/FEKGHd59dNetkHY/X5H+eoPJ9Zr7iO
-	 Py6rwTl5Dm1wKu9t7SM6Xbf7CCQw0OXZ7wS2eFzn+35CTsMtJ/57AdI3NlfwBDDW24A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUAc4tUh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D3A606A31A;
-	Fri, 11 Dec 2026 18:33:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUAc4tUh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797014024;
-	b=VicQzoj/oFi2VXEfLpuLOXbUC4z7Jtsi0hGAal0En5HDaRPsbO1T+8b+SFf7/t4ChzU/
-	 jYrA+QeZEIs8g4tGrMj8PhB4ps8wCAWItBxZ6rHDvKmTEc3o8wDL2XJmnMBJzWMZAkhsi
-	 zvjROvCGOeMZDR2fGZ4lq1wloCB4wK1l8ZtT/iOew/cirZqmQwncz/NNSkaJgU7t2/qA4
-	 fP+3NUWkSfs1XddYQoOOhLn7spOgTAWETspjK4H6vVudh3Duz5JETwRuUHcPdkfe+Q+MQ
-	 AZMir0Fp9D1IGL0LDA8vAVUqzfhVXe/e5WzwVVKId8N4YtyQxSfhv8fHKAe2qcpkB/w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797014024;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
-	b=yOpJAeQQjxjUAtNXjqbs12m/zZLx1f3bLiBfp7pJ/P7wcHlMTCc73LX87MC3YZrtuva7
-	 PQZENLzaQR3UHnVFA/RBc7+zOj/Kab9R4jGhNQI4ocPRS05j+WBzS/p3mYj1YC+eVCSXv
-	 rFxYDcBPJm6u37TTAAX4M/V5Ucr6kMXJ5d8izK2ZGMqenrLY0qaDs8F/Wk+sQ7hHdbfWK
-	 Pgpq8RfWvpGsWB4YLREcTYs+aao7ra962VLMRhbbl1TZvlbmp/kNDBomPNK2jBNh+GJbt
-	 xli6lBSOA20NJmWlLWL2ZCutg8M7iUkNCjeSJTGc6qzRrW0KmY9rSHiQRIKoHcOTHJA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797014058;
+	b=Lrg9me8zIDzM7K/ngjWi78OV/mQ+QDOxdUOGwuj7iQSIvkZR/kXFUa//V2d4ZQ9LHZDk
+	 o/1Ub1mCToJwXqkn1njp1ti/mxdE1HMtiMGtIF9Jppe88V9Dl2/1pO6TvYTRFkVOsV8hn
+	 QEU4e4iiGhxCFMgXLtg0tEGv6PpGDpiFygz0K5KIxhcIE7tBwSJ0qBcV5sw1YhuWUK67h
+	 S9Rr1MhgnQ9tPezEekKHyjDVEVMXwWaBTmSJ0AUwTqU9erqMp4XkbW+Pcc7UOJMcUK1Z4
+	 QkKK7kdvKtiaLrH3CxKkSpLdGSS4E6h5BupwDNnVLQQo/ScAI5x5/0Yvw2hxg+ujk+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=ex8TOa68e/HayWY9gdsBdkjW1vsjrVwYi6gqhUu1gEc=;
+	b=hyM44VM/fOhrUC8YOJgWG6jRhxRv6zjLROgpykkDJAjDDgBnnfUnG2w/4gABf3xA4sT5
+	 hDY0RAMDm5YxQkmli0dO6rBdPmLJ6RIiIo8bDIABaJ4TBQO+D//3jlVaWNvVR8irDYmIC
+	 rgmRggeE0yD+BsVJs8AqqcptCxoQ3XdnSMOnfzh3wdsrxKvnlnFiNcAjKvSf9237UiWuW
+	 YlZC1l7Ght9Rzcmnus6T/Z8aC28OPv8p5BfTt4spxTKBUvJeKsC95fg5o8QpPhSOwvaNi
+	 5SnQDzEoGIdfpQGIhiXobn0cs4C6M66reHeDBVyhwDlrzNAs1vq9HEs4CbVebsqa8Yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="v/6VOyJn";
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0BBA91F01562;
-	Fri, 11 Dec 2026 18:33:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797014024;
-	bh=1m+rGpGzRaE0pJ2Rpq4a6FeURlkKO5yWIQm2/Qb066I=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WUAc4tUhtc3nuqNZ/sExQVDk2EgE0xbjA3Pjc/i3qKfn4fHPQFeGwIF8KG4/3Kq8d
-	 XcR5A/Py2rbofltlHsPXwgRe50uB3s3Q3j8Rnpkg9h5JJ5f0mNr0VymaYGSnxkl1pu
-	 dQ7/u3bCspauCl5mA6o7/ttWn82Bb4Z8cin7kM1Ppk66nxE8AhmoSRCrK265uAOEzm
-	 LDpZ2b8O5tORQQQ9ALSxBWwTnZ6PgmczIOK4/PXKoE+TlHxO186fHpWdnB0xYKTH5O
-	 lbx4oOW6/fz+5rk+rjJSg7X4DuK38f4WhQ+Y8gEn8XcGsO1pM2b1ndRsTzMC3Hw2mA
-	 u1quWFGFKe99g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D83A52994;
-	Fri, 11 Dec 2026 18:33:43 +0000 (UTC)
-From: Quinn Valencia Cecil via B4 Relay <devnull+qnncecil.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 12:33:41 -0600
-Subject: [PATCH] drm/vblank: Fix vblank count jumps from early restore
- timestamps
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8657606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 18:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8657606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=v/6VOyJn
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so9503537b3.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:34:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797014057; x=1797618857; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ex8TOa68e/HayWY9gdsBdkjW1vsjrVwYi6gqhUu1gEc=;
+        b=v/6VOyJnPMKf1RjjYEzptzf5OKGL0RD1yeIrqRjKlXKrLSH0a8cCKMAgYWTBnfVWTl
+         MH1KxBN0eDLwvHkJImQcG0eLP/jLdUpJJoxR18OKLdU2FRXtNf80MhdfHeBr93XWuOyy
+         OocDCRzU+IDvDMErE/6rEJin5yZtEpITKNTMI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797014057; x=1797618857;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ex8TOa68e/HayWY9gdsBdkjW1vsjrVwYi6gqhUu1gEc=;
+        b=fsA2XWPgKy2CeZlpbfYHTHlm8HWLZwzOt0n/DjtpFBmfxQRr2fJjL+zrDYzswIAtiY
+         qasCfyD980eeLcJWZ1OX3PoUEc8CsWI9NrR3did9b6WTjkO32kZTmEuqUDQ49fy1u99b
+         bNVNxfV+lOtO59Y+1WgUKBFtI4+vnNqBESFNHTiq+SnOSfuWMlTY+9Rtumj1ZjFgM1Ph
+         cM67siWoRGegOg910e7J5ClYIoOQfvE6m9VzVxpPYByUkyJDPwLQHW9+Mnkh+OskVnGD
+         wnk3yfbzZJbG4PTQgQtj6dzoEoFDOaGY5G3FMSHnpuc2nnG2BJHJW0GoClsIjwb2BuQ0
+         yfLA==
+X-Forwarded-Encrypted: i=1; AL+hErHxmAWX3zSBJoUHDUdwvNxHvAfsS+Fi2N1A+9a7AyKaFhR7qRQ3eCq3qmF7aCCUYAGOJCksaW/gUL5cFZo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEo25g4sMignNAYo336ZUI7nZTcK6ine5/6Zjmaes2F2kpkrq+
+	+fYVQtuONfyvR9+Yg+pOE6YKiH7x3M7Rq0kjfoszCEjpfYyVFCSRSbFJczqShL4Xxho=
+X-Gm-Gg: AZFdTZflqC22lRNFeQNJ08Mq3zWezXPamppCt/OETeInjB58we/qWNxxsbpHHdHSIXi
+	TORUMv+cfx9gEXXMMCf1ApKqESVn4xFjwCeQGhL2AIFqoEAKKDmYowax3l7KxGCnD7Oa7WcbCUx
+	Utr9SwpkyfJg+2sTAUVGgPCKDgsVEqwAVVpbpDQGmkcRRCyB5wrkAq7XySZhYZVGzBuM48HcZyS
+	JZmKIfd6dpENUIA2bEaBTQSnX8qieKaD56mlR8CHNPR2ET3kpN3LSbvpi7RvC5Fn/dGJ4FQDzEF
+	X6Htj6Po/+N3ZXjcn0i8JXIbbOJ8P1QiXL0uXpFQf8sd0vSSVjBCzLGvSx1gdDFttXtk4DSUVR6
+	cqc+WRNM4fEQ3lH4EExGtIqou+1JKYlrwIRoJsaT/TXR6vjPfrskW8j8PULK6eFIfRum+eij4TX
+	WQ2p+VP96ed5d1jHRZdsB7JPjowki90I2/2TowfKAxOB/ClmmXaaWu2RAtFBM4rvORulD/ThjmU
+	sbaErdpmoM454FVIPi1YOIaRwO8i9oAb9Z3UF9bM6uOMMTkacUnnAqVIwuyy6h4ZV6Sx0Y+2ECQ
+	jfhy/lGcbxyuffL0vbZOpdWZL7WzV5XSd7A93seOJi70Ddvu6q7s/lTlIoR3W5bksXP8NQ/Myao
+	cOUN1j3ZskDXcJp4MYgv/o+Y/z2BGvfHAsa13PDNnCCGCtEVt0A11+WD3xTOH5vcJnLG/bpVw2n
+	wXxcM38hx6FO7sKQixo+uTN5+nJwV19Q5QOOOu73b50r/z1QBCwDs9/F4AmkImRzED35dxm0mXJ
+	izj2HHGgbwFxBtIGjY=
+X-Received: by 2002:a05:690c:ec7:b0:8b4:dba5:f12c with SMTP id 00721157ae682-8b75ea9953emr21353627b3.28.1797014056744;
+        Fri, 11 Dec 2026 10:34:16 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb959a9sm13793167b3.20.2026.12.11.10.34.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:34:16 -0800 (PST)
+Date: Fri, 11 Dec 2026 13:34:14 -0500
+Message-ID: <cover.1797013080.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/2] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-fsdevel@vger.kernel.org,
+    Petr Mladek <pmladek@suse.com>,
+    John Ogness <john.ogness@linutronix.de>,
+    printk@lists.linux.dev,
+    kernel-team@meta.com,
+    Andy Shevchenko <andriy.shevchenko@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,146 +103,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-vblank-restore-signed-v1-1-577106b6ecd7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw6DMAwFr4K8rlWCVAS9StVFPgbcT4JsQJUQd
- 2/SLufpzeygJEwK12oHoY2VU8xgThX4ycaRkENmaOqmNY0xuLmXjU8U0iUJofIYKeDQkWl7d6m
- 70EN2Z6GBP7/u7f5nXd2D/FJi5eGsEjqx0U9lSsIjx3OQNy48w3F8AeLv/wyaAAAA
-X-Change-ID: 20261211-vblank-restore-signed-f8e169b508d9
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Aaron Erhardt <aer@tuxedocomputers.com>, 
- Werner Sembach <wse@tuxedocomputers.com>, intel-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- stable@vger.kernel.org, Quinn Valencia Cecil <qnncecil@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797014023; l=4785;
- i=qnncecil@gmail.com; s=20261211; h=from:subject:message-id;
- bh=dxMWFyoxcRtH9Y0ILI9xvQZSNv7/Va03ilCWTxg22e8=;
- b=4GnLs/X+fy1CcpVTTo45530q8y+MAIYXuz1CkZ7fpMITgucL9EFvt8WGMw0Tj07qtlMWX6Gmr
- SF6ficctFGDAODdIdYYzKD83Mzzc/ZYOQiERUqOJjBRmzyAyJJEVse1
-X-Developer-Key: i=qnncecil@gmail.com; a=ed25519;
- pk=8XBmUGk294cORClB3MXLETF1hYW2BweN2ETCto6fNBU=
-X-Endpoint-Received: by B4 Relay for qnncecil@gmail.com/20261211 with
- auth_id=1845
-X-Original-From: Quinn Valencia Cecil <qnncecil@gmail.com>
-Reply-To: qnncecil@gmail.com
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-From: Quinn Valencia Cecil <qnncecil@gmail.com>
+Document the N flag in /proc/consoles, and while there, fix the example
+output and the description of p, as John asked.
 
-drm_vblank_restore() estimates how many vblanks were missed while vblank
-interrupts were off from the difference between the current vblank
-timestamp and the last recorded one. That difference is kept in a u64,
-so a negative value wraps around and DIV_ROUND_CLOSEST_ULL() turns it
-into a huge frame count. The vblank counter then jumps forward by
-billions of frames (e.g. 2875957030 at 165 Hz).
+v2:
 
-A negative difference happens on Intel hardware with PSR. When PSR stops
-the timing generator, the scanline counter stalls and then jumps back to
-just before the start of active. The last timestamp, sampled just after
-vblank, gets adjusted forward to the next start of active, while the one
-sampled when vblank is enabled again gets adjusted backwards to the
-previous start of active. The difference can be almost a full frame
-negative.
+- Take the example from a boot without an early console, so ttyS0 keeps
+  its p flag (John, Petr)
+- Add a patch rewording the description of p (John, Randy)
 
-Userspace waiting for a specific vblank, such as the X server's Present
-extension under a compositor with vsync, then never gets its event
-because the counter has jumped far past the target, and the display
-freezes.
+v1: https://lore.kernel.org/r/5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name
 
-Do the division signed. A result of -1 is expected in the case above and
-means no vblanks were missed. Anything more negative is unexpected, so
-warn once and treat it as 0 as well.
+Chris Down (2):
+  docs: filesystems: proc: Document the nbcon flag in /proc/consoles
+  docs: filesystems: proc: Clarify the p flag in /proc/consoles
 
-Fixes: d0bb96b4be69 ("drm/vblank: Restoring vblank counts after device PM events.")
-Reported-by: Aaron Erhardt <aer@tuxedocomputers.com>
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15621
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Quinn Valencia Cecil <qnncecil@gmail.com>
----
-Some background on how I got here. picom (with vsync) kept freezing on
-my Arrow Lake laptop (165 Hz eDP, PSR1), often within minutes of normal
-use. It was always stuck waiting for a Present completion event, and it
-turned out the eDP vblank counter had jumped forward by about 2.9
-billion frames, so the MSC the X server was waiting for never came.
+ Documentation/filesystems/proc.rst | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Tracing drm_vblank_restore() showed that the timestamp taken when vblank
-interrupts were turned back on was sometimes almost a full frame earlier
-than the last stored one. Every time, the scanline read back at that
-moment was 1199, one line before active on this 1200-line panel, and it
-only happened with PSR1 active. Ville explained why in the issue: PSR
-stops the timing generator and the scanline counter jumps back to just
-before active, so the new timestamp lands on the previous start of
-active. With the difference stored in a u64, that small negative number
-turned into a huge frame count.
 
-Aaron sent an earlier patch that warned on any negative diff:
-https://lore.kernel.org/lkml/20260108165139.1381835-1-aer@tuxedocomputers.com/
-Now that we know where the -1 comes from, Ville suggested doing the
-division signed, treating -1 as 0 and only warning on anything more
-negative, which is what this patch does.
-
-With it I've had no jumps and no WARN over several hours of use, an
-overnight suspend and docking. An earlier version of the fix also ran
-four days without a jump.
-
-I used Claude to help with the analysis and the patch; I reviewed and
-tested everything myself.
----
- drivers/gpu/drm/drm_vblank.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_vblank.c b/drivers/gpu/drm/drm_vblank.c
-index 258b78a29c..cd6501c646 100644
---- a/drivers/gpu/drm/drm_vblank.c
-+++ b/drivers/gpu/drm/drm_vblank.c
-@@ -1591,7 +1591,7 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
- 	ktime_t t_vblank;
- 	struct drm_vblank_crtc *vblank;
- 	int framedur_ns;
--	u64 diff_ns;
-+	s64 diff_ns;
- 	u32 cur_vblank, diff = 1;
- 	u32 max_vblank_count = drm_max_vblank_count(dev, pipe);
- 
-@@ -1611,8 +1611,23 @@ static void drm_vblank_restore(struct drm_device *dev, unsigned int pipe)
- 					 &t_vblank, false);
- 
- 	diff_ns = ktime_to_ns(ktime_sub(t_vblank, vblank->time));
--	if (framedur_ns)
--		diff = DIV_ROUND_CLOSEST_ULL(diff_ns, framedur_ns);
-+	if (framedur_ns) {
-+		s64 frames = DIV_S64_ROUND_CLOSEST(diff_ns, framedur_ns);
-+
-+		/*
-+		 * The timestamp computed from the scanline position can be up
-+		 * to about a frame too early, e.g. when PSR has stopped the
-+		 * timing generator and the scanline counter has jumped
-+		 * backwards. A diff of -1 thus means no vblanks were missed.
-+		 * Anything more negative is unexpected.
-+		 */
-+		if (frames == -1)
-+			frames = 0;
-+		else if (drm_WARN_ON_ONCE(dev, frames < 0))
-+			frames = 0;
-+
-+		diff = frames;
-+	}
- 
- 
- 	drm_dbg_vbl(dev,
-
----
-base-commit: 45ae4867a164093be3c14b5840f01bb833481f83
-change-id: 20261211-vblank-restore-signed-f8e169b508d9
-
-Best regards,
---  
-Quinn Valencia Cecil <qnncecil@gmail.com>
-
+base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+-- 
+2.56.1
 
