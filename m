@@ -1,61 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028845;
-	b=Accq8X0bhgIzEe46MapAetdpVks4aLBBghFTuxjc/bUUdGbTuJZL9gpvR2/dRzU/qG/T
-	 VJOs/bTyHeDiRHjdpKayOs8PzIihDCwq6KfNc+mItarOz/tvnvFWTkH1bKL9SjDQV3Klz
-	 oOoZzcHQ2yY482ObosV+McS2+6sjammmzx6iEgQg5Y6b4YvkeWarfCIl2ekRbFi5Yl5VO
-	 kIrvPLzMyq3OWeCvZDLuJXeAYKIjf14PQWFDLJ6z/wTCbpkvtKyzsTZEp3GULiLC1uvvj
-	 AR5wDURjmJmzM/xVcbZ3H3j8YqK/kmTCeWVDxg4bw33VZtLwWLqlFKBVTNVvRgkt+9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028845;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zu7OPghvxDEvW1hiPFD7I73DgJWCpg4XTilAdJfOGlE=;
-	b=g9TpBsLFkJnBfSvpjywoMRB9rPIKw8lDBPYQCU49c6OZhpcnsc0VwPgToibtFEU71FUe
-	 eTEqX/ct7LX1FkGZkgUfQvzM3IUNoYb0LOY5JJdq/GB1w7Z4A84jQmPY0yGC8pBgxRg3y
-	 4/6x1+xVrmxKfl6PkaMDYUQxdiXRWOJv3W5OFJosDhtfNukscrbNDqGxpl8w+srp4eqpS
-	 5c3P02w+8TwzWpoVdm7nMVTW+5dttNdwqIbZLuiOxsevq30AyQ8mnkRs87qRslMWFEGHA
-	 e0QCZaE9fvUsYJ5g4ATR7kXCdAhQVi/841YM5KTj4vCUG4XAevoKJMYGE1yGuTmQKKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgd7JmYM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797028945;
+	b=ebYY5Zcu5WTVttyjWm5S8UGN0sIAj7hXtefgcRSynxQvFYYWl8BBMmcRl2eKVUY+ZoEq
+	 N7V/rPT5Hq9/rPgE1OpUl9GwSOsCrNjakpVk7FdMl1+YhVGTCPwpdGpu3EpbkxtivCRW5
+	 e6EBgcDr3py7ppOMX59m0WAkls3dRXJlPZ/HY6WS8J7i60Hu5ftfnfuf2vfQ3Qh4DiFrv
+	 tOnAtlK7lTeDpZouhQeHKYRVay1ERL9XOKw901BKuXMxAFcp4ziHVAExN2AM4OjUUX7TN
+	 KTo+WePYk6RPRilYY1elGPXiOUMdcJZyu9DUk2qoCm0ysPHivv3JPn14OJSrDQLib4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=ZlD9uOZhVbctm2RZ8RZlk3OT3bw674knvJV3hB9heDI=;
+	b=JeNPzYwm5hTTFxKq0tvMvN+SzcKCdldiQxDEn7wDNTCGTSzRafXYX0Cc4vnsVP/aLMFw
+	 3CTpdCIPnCuJPFoNbi9mYvrlrell+oD8oXeiJpCs1OvpBhfCFe3xAEwoh9e44bGp0wWrS
+	 3iolJNWwhH1uRz9Y+ifZFpf9yNiVyhso4zOlacC6JS+WCq2rVEHJGkFz2gAjGPgEXS7fy
+	 qAvilUI0G18qrBKZdwW7P8FB9DufuWn/z84s9dWovEbnYCurhQjsVFxgOn505LjsqK2Yv
+	 2MxBe6Bb0Q6DJscUiOB/Rv+Tk5JYkX7aWQXIZ0wvC8XxdF4Evb2dDMvuYPXdf4+rupA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E6ApWp6G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B66606A31D;
-	Fri, 11 Dec 2026 22:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3AF606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3AF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgd7JmYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ACD71F01563;
-	Fri, 11 Dec 2026 22:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028845;
-	bh=zu7OPghvxDEvW1hiPFD7I73DgJWCpg4XTilAdJfOGlE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hgd7JmYMDNYWmbXbMpaaFHGy2qasUtmPpbT7fG0pPK7FeupRB+XhxsLFzIzVVQN+j
-	 esPKuQKDmnogj3HNbIS1w3FoIl3ODl+XlavMXoLMpv8yk8lEQPb30zwo/EG/rQcdha
-	 XZ9+uQ/nPRl6pwb23gaPC6+TttJCFmLGNfK8c7lb4FcaAdvfgWzDGkDP+PmVJwayEJ
-	 YQP4HvYbEjxWllBNV7TuJwCjw5WofBPI97lEU3D7HVfRW5MZDPljled4HYkxmbC+QA
-	 WKNVAUHLQ/6ZNokuv+jCwK7wUKPJSsNZ5RSZoELf0X1IEjbSfLdSKIt4MiuBYgz6wg
-	 hKmXqBBa+NPWA==
-Date: Fri, 11 Dec 2026 22:40:36 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: <junho.cha@xcena.com>, Dave Jiang <dave.jiang@intel.com>,
- <linux-cxl@vger.kernel.org>, "Davidlohr Bueso" <dave@stgolabs.net>, Vishal
- Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>, Li Ming
- <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>,
- "Alejandro Lucero" <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
- <linux-kernel@vger.kernel.org>, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3] cxl/region: Fix self-deadlock when
- cxl_memdev_attach_region() fails
-Message-ID: <20261211224036.3ce7a354@jic23-hlaptop>
-In-Reply-To: <axIwWn0VU0LX4SZ3@aschofie-mobl2.lan>
-References: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
-	<axIwWn0VU0LX4SZ3@aschofie-mobl2.lan>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E6ApWp6G
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db89857abso1710235d50.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:42:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797028944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S3XIVNTRNlt3Ew/C1j9qCkpYsKPeqdRv0vhv2imDj88SbazatorwiyAD1dz7LK40aw
+         85jhPYaq13gly0DuwrT7lYwQulCKhNMPtdeRalyN13tx/fB3PHIB+w8xKI0TinR7Q9yh
+         eI/I+2AGKLJT5dA+JwukySLaxg1wMQv1qB+SbSXKa0W7FNSl+iCi8JT0fTDpt2KSWOub
+         39zDJ+QH4fPYfHoHs1FhJS8/j9X39c3QeZMIv856rT2suvsfxofVRrqNnfG8G0PvKJKD
+         IjCe36m4lZOlsNGD/Q6dQ9GAVGB90ZegdFvqt37HtRSimYTlhbalUWed0Qe5CWDTMqro
+         86lA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=ZlD9uOZhVbctm2RZ8RZlk3OT3bw674knvJV3hB9heDI=;
+        fh=EomN6e2WarANixdzC2A/zNP793vPUXUgzppPmOTQbT0=;
+        b=POke0FKbtAWawbDzxLa+82WhJzLqnhwa00l0thnVb3uuYf2bjv0Ytu1hYRieMzB2Wb
+         YWBW+6D/h8zJfvMAS/ZsJBUd0B2WZBZTMxNQ9EUBbgJ2QOnnbBpFXoWjkKm1ZNa9AVb0
+         6bju9S1+hG2yuZpmscA1Inyxh6cqt4tiGSVq76MjtVWpn52pzLfeZV6o8CYyIDlw2uJJ
+         FfM1XmJPKnvHHh5G+Ce6Omv0TnkVv5ol0H3QC2iSOLk0iFBZziOgdq/5+dui3nJ1IakC
+         uvh6d1mfFh3RXDxbNLZz/j5tYu+6GPBeXzt5wgrjcfJlYsyAzXPUKCjhUNgxhzLERJEm
+         bpDA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797028944; x=1797633744; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZlD9uOZhVbctm2RZ8RZlk3OT3bw674knvJV3hB9heDI=;
+        b=E6ApWp6GLW8PNsmP+pq8qHIVUetyeF1NE5xJGkuMYUtri/PGo6G0kfJ5yssHA7KNoh
+         5+Z2SZT0ETik/8yCqpA+g5Z5BVmlr/+FnZ4kOL3JcpzVsIYNwjhHlpOCUPsn6ndMB2FJ
+         ZSlf3kkrJvOaE5BgfLok9ldlk4JY9J0FAqt+mI5T5SJk34rf05GBvymA2BZdO9ys9t1r
+         9+sJ26e2i9XjT1P7frFag+o5WlykH+4XjJoLOcUUd8FrYpl1xcaSYEMyg/K9tYkB7f4F
+         uCG0yOSJaR+tvtNFiKuDj1N6jDnvseFD9SYeIw2+tDHVPyq/DuHm6mK3u+MKv7gF2sWW
+         SZmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797028944; x=1797633744;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZlD9uOZhVbctm2RZ8RZlk3OT3bw674knvJV3hB9heDI=;
+        b=nToZj9DKX4zdWgtZe7/dGt9tvHV69b3NQY4zAUmBT3y8UewcdtxLJZv7+WGViJIXAN
+         IsnSG8CJEkHb67qnYXGfW2vpDmRZgthoxB+79HPF15oWU8sjd1qT/C8kWNmVkk00/gtK
+         psyvdOXIDH7FVmxDWZTYMgFUJkVv5bidGhJglVjUA8FnskUjfWNy1KVw12rp06cthwJ8
+         M8n0+k+3f2HHk6g+3ywUUDdfEw/6zOTgRHqct2gsRBWjttf9qJxYwCgw9JaGDIY8PJ1f
+         nSaZ/DR71kxu1UczyiDWLA18SGIHh6IitAa15DQFiFRmMShEhxF9FgB+j5ZYm3kwtyjt
+         HUXA==
+X-Forwarded-Encrypted: i=1; AL+hErEqpHTb2rdmj3yEgLiD6FaWPkQMpjlfpCOuseGrXMA1C7W6juuN7BD95yn03Twodyi3Pl5Bck0hR5SD2yU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFieIBmnDNOY4xXydL+qFgkotTEF6ly/V6SvvcCIQP04KUHBRpu
+	gwrQwG7LrlwUrDwyzNq9PN1gEDzUF25OI/VVIivf1sxKVzbE6OXCm91UMqrhw2EnvCi/pyyOXlR
+	ESbEv4eXcHDwn2FOC52fhkIR8YxvVo0I=
+X-Gm-Gg: AZFdTZe5GfaRN3zMSZ5IU4aRdRjjPNN7zIbYgpAXXmXWbq/bnattF1DF2wFNY+KXsOj
+	B8tPUL0Ykq8b/XyWpz3F6kDseCi3BM10fDh/pskII/QXwefVuPa5CKZyF+Aj5HuLCVRMs+dO2yd
+	0JYbsuXHzsAtab8Yr5Bx5tLLkPUpFUe6IJiTmP0Zb4H7FKXNMzkZlzgBXnId28GUJxuK5eJpfgH
+	MP+aPn2rCswasT7vlWQv2RNDSQveZoBIKEHbZZKjkuQkmHRqW2/jHF1OQvaq9+FkzEwfugGq2qn
+	8u2FfT/u1yYiql3uCGZKOY/v/Iv8Nj8KPoTiYAVS03c2x+mrZ7B1aH6jyiN/S7kSbaD6sq7ap4F
+	cppwl3V1ISplrlGFZj1MCgLobxNV7IjXY5CAnswjJ7mGWdGZIXYmwNaeSrMeA7bZc50T0+efDlj
+	ThiWyCoM8DzMB/u3JDeHDblh2BG9C8bxpoixUZjaFNIUzs0Q0lTrpBetAN1+nuq0CPxAYkJt3bW
+	FFWiw2iLbmXvpGH0zLWtyYBHhPQvcXWrJW4h7tsIA==
+X-Received: by 2002:a05:690e:4388:b0:677:cb43:4b3a with SMTP id
+ 956f58d0204a3-680501e6c22mr1195586d50.156.1797028944517; Fri, 11 Dec 2026
+ 14:42:24 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 16:42:23 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 14:42:17 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,174 +109,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 11 Dec 2026 14:42:01 -0800
+In-Reply-To: <179702839082.3307.10475762083942759217@kernel.org>
+References: <20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com>
+ <179702839082.3307.10475762083942759217@kernel.org>
+From: Gleb Pesin <dormancygrace@gmail.com>
+Date: Fri, 11 Dec 2026 16:42:23 -0600
+X-Gm-Features: Aa3M54pWaaJ6EFO8YKqyieEcsl763WxegkM0Y916SH77rD7mUcT941C91aXYfik
+Message-ID: <CAKb52UT4dMsD2Vr9UiU0N1LN6j6OdWOkhLfJ0a939xL4foP8Eg@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next v4 0/5] net: ethernet: mtk_eth_soc: add
+ support for the MT7620A/N frame engine
+To: netdev-bot+sinfo@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>, 
+	Sean Wang <sean.wang@mediatek.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, Ho Jie Feng <hjf3108@gmail.com>, 
+	Alex Guo <alexguo1023@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 3 Dec 2026 19:15:38 -0800
-Alison Schofield <alison.schofield@intel.com> wrote:
+Hi,
 
-> On Fri, Dec 04, 2026 at 10:53:26AM +0900, Junho Cha via B4 Relay wrote:
-> > From: Junho Cha <junho.cha@xcena.com>
-> > 
-> > A devres allocation failure during cxl_mem probe can deadlock the
-> > probing task. devm_add_action_or_reset() then runs
-> > endpoint_unregister_region(), which waits for cxl_rwsem.region for
-> > write while the task holds it for read. The wait is killable, but a
-> > fatal signal can interrupt the detach and leave the decoder attached
-> > to an unregistered region. Lockdep also reports an inversion: the
-> > cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
-> > cxl_add_to_region() takes it before both rwsems.
-> > 
-> > Register the action with devm_add_action() while holding both rwsems,
-> > so the region cannot be detached between validation and registration.
-> > If registration fails, release both rwsems before unregistering the
-> > region to avoid the self-deadlock and the lock order inversion. Keep
-> > the endpoint device lock held throughout.
-> > 
-> > Tested with cxl_test (type2_test=1), failing the devres allocation
-> > through failslab with the stack filter limited to
-> > cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
-> > unregistered, and lockdep reported no inversion.  
-> 
-> Thanks for the updates!
-> Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-> 
-> In the future, be aware that folks will expect you to reply to the
-> review feedback in the prior revisions email thread. In this case,
-> you did add my name in the changelog and this was very fresh in my
-> mind, so I didn't gripe. However, replies are proper ettiquite, and
-> others (including me) might no be so forgiving next time, so best
-> to set a pattern of doing so.
-> 
-> Documentation/process/submitting-patches.rst, line 313. The key passage:
-> "Your patch will almost certainly get comments from reviewers on ways in
-> which the patch can be improved, in the form of a reply to your email.
-> You must respond to those comments; ignoring reviewers is a good way to
-> get ignored in return. You can simply reply to their emails to answer
-> their comments.
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime).
 
-Hi Alison,
+I found both issues by code inspection. I tested the fixes on a ZBT
+WE826-T2 (MT7620A) with the board and DSA patches applied. I don't have
+a pre-fix runtime trace for either issue.
 
-I guess different people see that in different ways.
+For 1/5, mtk_poll_rx() used the descriptor's L4-valid bit to set
+CHECKSUM_UNNECESSARY even with NETIF_F_RXCSUM cleared. With the patch
+applied, I toggled RX checksumming on the conduit using ethtool. In
+each mode the UDP socket received all three valid IPv4 datagrams and
+none of the three with a bad checksum. That checks delivery. I didn't
+trace skb->ip_summed before GRO or observe bad data reaching the socket.
 
-If the author simply accepted your suggested changes and put it in
-the change log that they had, then I'd normally take that as the ideal
-as it's one less email that a bunch of people end up scrolling through to
-see if there is any discussion.  I just emailed someone else on the list
-to stop them saying 'yes' in replies to reviewers as the only form of reply.
+For 2/5, mtk_remove() called mtk_stop() even for a down MAC. For an
+up MAC, unregister_netdev() could then call it a second time through
+ndo_stop. Each call decrements the shared DMA reference count. With
+the switch driver unbound, I unbound and rebound the patched Ethernet
+driver with the conduit up, then again with it down. There were no
+refcount or phylink warnings. After rebinding the switch, all ten
+pings through the WAN port succeeded.
 
-I'll find that that other thread and say maybe not full agreement on this
-for CXL!
+I'll make the distinction explicit in the next revision.
 
-Not responding at all and ignoring feedback is a whole different thing
-of course.
-
-Jonathan
-
-
-> 
-> > 
-> > Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
-> > Signed-off-by: Junho Cha <junho.cha@xcena.com>
-> > ---
-> > Dave pointed at this reset path while reviewing the Type2 multipf
-> > series [1]. This is a standalone fix for the existing code that keeps
-> > the region teardown when registering the action fails.
-> > 
-> > [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
-> > ---
-> > Changes in v3:
-> > - Rewrite the commit log as a short summary (Alison).
-> > - Rename the out-parameter to region_out and the caller's variable to
-> >   cxlr, and drop the comment before the call (Alison).
-> > - Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
-> > 
-> > Changes in v2:
-> > - Register the action under both rwsems as before and only run the
-> >   unwind after dropping them. v1 left a window where the region could
-> >   be detached before the action was registered (Ben).
-> > - Add Reported-by/Link for Sashiko.
-> > - Drop Alejandro's Reviewed-by, since the fix changed.
-> > - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
-> > ---
-> >  drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
-> >  1 file changed, 23 insertions(+), 8 deletions(-)
-> > 
-> > diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> > index 237172b33f55..e22a0e3a4590 100644
-> > --- a/drivers/cxl/core/region.c
-> > +++ b/drivers/cxl/core/region.c
-> > @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
-> >   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
-> >   * simple case of single mapped decoder per memdev.
-> >   */
-> > -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> > +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
-> > +				      struct cxl_region **region_out)
-> >  {
-> >  	struct cxl_attach_region *attach =
-> >  		container_of(cxlmd->attach, typeof(*attach), attach);
-> > @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> >  	struct cxl_region *cxlr;
-> >  	int rc;
-> >  
-> > -	/* hold endpoint lock to setup autoremove of the region */
-> > -	guard(device)(&endpoint->dev);
-> > -	if (!endpoint->dev.driver)
-> > -		return -ENXIO;
-> >  	guard(rwsem_read)(&cxl_rwsem.region);
-> >  	guard(rwsem_read)(&cxl_rwsem.dpa);
-> >  
-> > @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> >  
-> >  	/* Only teardown regions that pass validation, ignore the rest */
-> >  	get_device(&cxlr->dev);
-> > -	rc = devm_add_action_or_reset(&endpoint->dev,
-> > -				      endpoint_unregister_region, cxlr);
-> > -	if (rc)
-> > +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
-> > +	if (rc) {
-> > +		*region_out = cxlr;
-> >  		return rc;
-> > +	}
-> >  
-> >  	attach->hpa_range = (struct range) {
-> >  		.start = cxlr->params.res->start,
-> > @@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> >  	};
-> >  	return 0;
-> >  }
-> > +
-> > +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> > +{
-> > +	struct cxl_port *endpoint = cxlmd->endpoint;
-> > +	struct cxl_region *cxlr = NULL;
-> > +	int rc;
-> > +
-> > +	/* hold endpoint lock to setup autoremove of the region */
-> > +	guard(device)(&endpoint->dev);
-> > +	if (!endpoint->dev.driver)
-> > +		return -ENXIO;
-> > +
-> > +	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
-> > +	if (cxlr)
-> > +		endpoint_unregister_region(cxlr);
-> > +	return rc;
-> > +}
-> >  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
-> >  
-> >  /*
-> > 
-> > ---
-> > base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-> > change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
-> > 
-> > Best regards,
-> > --  
-> > Junho Cha <junho.cha@xcena.com>
-> > 
-> >   
-> 
-
+Thanks,
+Gleb
