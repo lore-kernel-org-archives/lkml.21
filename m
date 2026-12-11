@@ -1,68 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030409;
-	b=0FjJG8kiC2jlhREOes+paH1SsUiQmH6ddoYjPlsQ3xhmSqFWBJKGlDQro/D5mqNdiShf
-	 cKsL2IwrdO+9h/nyvqAXO38aEQQd96+h3bvcJOvIqCeiiWsfXmt6UemS9A2UrCENyd4cE
-	 Z3m+cYs4FlORckJ11+nzkq5iRcM0Y07fQeg1G0CwPwgqjiYwy9RHRj0eEyPGQY+KIBExa
-	 lIUcG7Y7sE98DNFWxG/y26qjBj9INvkNQPXd33dOVyORHaZdIdoQCjqXKmkl3tr3dxSrm
-	 k9iuhQefHHdWPU96o6tF90+GwYuVBsZ2lfwyrQU4LnZCT84nesJcXezLhPoPI2LC0qg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030409;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cX/GRlNClKgqaBtIDeM1o4gepSxWOZAV6e+uEWEn7PA=;
-	b=4lhdvtroG5g/fbYtMDDau+ZIK5OgJFiXmEYwsOZ1h4W/1907aluODoQVRG2/bA3ZQXWL
-	 kkEBVKwdAxkJNkiCspsu0tkHCXXbyl4SQirr9CUGqCOKlcw8QraBoKpdI3te++UA2Y2nQ
-	 dIorUe5hbAzqNLoSglBbRwBLUWT3rPxrVa1hpVZw8OGnLboqAHAy51nsTMPqyZ53aCeXF
-	 J61u/W3GaAJ9foC1rFVvJSzmYm4f0JHLgrUMqPsnszI8mwgT6QEQoinz5gnn2MU2FlMWn
-	 nGPmlwMM1h1wQ+lYShmAVXLfi1WZ8S9T6nB2GjyG+SEqL52wwBAExc8gaZ2tK+4fX1w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W9XCe1+d;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797030639;
+	b=upu9AmJDkBhpVVRejoNj2NLfE6eL9V+1jNg6Ib2iRPJgmFY2v/FSRlpPavhkuuGzFe0Z
+	 4f9///JsvVF3Ctr/RBHtXSKaY8XY4pD8QQhLtdtlTdbAO6I+DIRk2iivhLkVre06AtOYO
+	 lW/wWXVcxQtO0xUnifmP3uqXB4UBELvZyX7xGNdfJUT9DV4sUdpEvUJpRoExLZEIkf8bR
+	 3axLbmKAl1HrpcR3X/gYzGQ+vekAIyrhl/zecaHLeBiZskeQkbAr8j+tOe5y2m2oPlZqN
+	 Xid3OFfBfn34zo9zQjwvC+a5c6nJnxPPoKOQnYA2PJHdvwC0/ne6Nj1DuhShAUZrMcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=9QAjEQg3rhcphXSm0Wkycb8C40EJO2mbVM4dYhnR3Bc=;
+	b=MBA6xyvEV2NsrBkbQknVuohNx6t6R8BcCwdFh6lD20O7o7PA+LMo7MOBFFiD/r2Ic4Hn
+	 To+8qi/oO1VqELOq7Xgr2s7P21PCHvsoP0IPuRQH/MS2WKdwKloQ4uHEZSSB2+AuTxYqG
+	 J0ogJ9UcCwGqAde2exn5dR4ZK1eLbKHV4UL8/QajaKeDF86p1QIzjvZ/v6NOjbeSKQbcM
+	 S5rQnD6Vq4Eui7Pnd/yDIL5YO8WPWM2CLlaV5RHzBOUL5Pu4wVVwoayS5nbQwasHFxmpn
+	 PGWwHKFqx58MvVT/NuBoT5P2xjB8gkKMMnnq04iaOkmAYLYzV8TkUTP5kAW4sGvHRkg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YESBGAxZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B68A606A31D;
-	Fri, 11 Dec 2026 23:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B68A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3915606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 23:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3915606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W9XCe1+d
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YESBGAxZ
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67990a45e02so1269114d50.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:10:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797030637; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b0AbzhF0U+jd+BRAoW0EBWxYlCDWfdy2PE52zYT+C485RY3Tf5zKrRdF3UZPh2ipwD
+         p+Y+CmG6Oorz7GAYlRAMGoYhe1E3gaH5ghApQ+6dXcVRYg4o4ODPUqdBj5ueTCeHlBFo
+         kisy4u8gIlWpPC1HI60q+tONZkLgPQufHnZLXJQA7xIEhDAS4LF77uLNbya9pRJxWhZ0
+         VwOxbdP5lOXHnXrDhHKyCX4y0FC3LfUQj+dfG8r8kY2UtMUQ8bf0DTyy4+AP/XH0KjqO
+         h9ZRvs8Wx/W6r4BBkvILIAu/2QwhlgbE+8Lo3YNkIXJokz7EdvCSzQAWLuCYJW6DoHRG
+         0JMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=9QAjEQg3rhcphXSm0Wkycb8C40EJO2mbVM4dYhnR3Bc=;
+        fh=CBIg5usCtLqMnVpPrW9AKG5Wl+mjYbuuWJNtc8KXS0k=;
+        b=W6/1aloa10oAza1lFsvsHlx5LhMzkL2zyKe3/mgGb9XlBCu4P6SfNwC6+FA5zwB7bt
+         BpejQXGEylZdTz9nzkKq9OBrnH6dI4Gfh3skkisaEUSeOHSdwu4RGLY43YL52DvabvJK
+         h+4qzoy4gk/euhAX6JA4G6wZLQIOVheZDgVn/3whSlx+rNhMUpHazz8OVP6L3pKdLB57
+         On+EJkqGA9bBhrl23U6OjjkrbIoMg2jkcHxrQ71BlJzM+en2pCyyv7OAK5DPHmHjPfJc
+         Wht92YQc86vcT48X3QYzDtBy9Eg93f8C7OJt8QJ++FPR8P6d7h4SnbBD/FkocBXznfjN
+         +uNA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797030408; x=1828566408;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=cX/GRlNClKgqaBtIDeM1o4gepSxWOZAV6e+uEWEn7PA=;
-  b=W9XCe1+da0yk3PZFfmRur06Yj6zjyewkXe8QKKIvA+cx0GUXm9blN/KN
-   OMl1vaSwz5X8R5vg2/sk4One+tifd4OqNlXg2yWDwegi3Kq6d372AtR0x
-   jOQP0yOOU7EZ+6vmXp0aFppPYJfNJUf3jlX5yMx6+KQXJqbdHFEMg/u9T
-   G3TSXD9Rm9vqqSkCv4GA+Y0iIEVTO5SgFSsHgNGolsBGJ+tz7EYniTlb8
-   EcIYX2wrLV1mlc23MHFAuw+JIeAGf5VEk8Y5cEEL9tufFf/e9vwvTeEwV
-   e2QO2yGS4jnzaPKCMsweqblaPOlIlSEE98L4qBy30lwjKFI7Rp3o/oEyI
-   g==;
-X-CSE-ConnectionGUID: GRXUGZLGThyXAjaAGkmJMw==
-X-CSE-MsgGUID: 2hniUhVYRVCm+1/LHEyDdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5964314"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5964314"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:06:47 -0800
-X-CSE-ConnectionGUID: aq2ckEcXSQClMLbj2MPL2g==
-X-CSE-MsgGUID: 8iZ9Iv8KTYa9F5K6leWlwA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15997438"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:06:46 -0800
-Message-ID: <dd0732e0-55ff-4753-983d-11e08335f4a9@intel.com>
-Date: Fri, 11 Dec 2026 16:06:45 -0700
+        d=gmail.com; s=20260707; t=1797030637; x=1797635437; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9QAjEQg3rhcphXSm0Wkycb8C40EJO2mbVM4dYhnR3Bc=;
+        b=YESBGAxZSHTh6vUCJNuyTGl8/1UUhFghoE857Z+8+5azBQqkKtoIy6Eya11ZwE9Mz1
+         tG7nVO1ya+jYzuWKVaM2plRNtJeHB7vn/LypUlkIx9X24raMKcOPJu8TZZNU7FKWyVQM
+         3K6epD59I37SdX5M4XQXp5sKlN+kfWXg6cFhYWoV530+Sxw5xcF+WAC4QxiH5ednQ/BZ
+         yoX99yDKaHj4kL+wnl9AoOuqJKRJSQZmB8QawYmKixrcLhSRKS6Ikrv2BzKh360kuw5d
+         k6GnUXALKMIX7WuYYFd88jZRm02HG9i2ir4uZKtiQbF8yNYuZJJgXSzJEGAgSgncXeq+
+         qlfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797030637; x=1797635437;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9QAjEQg3rhcphXSm0Wkycb8C40EJO2mbVM4dYhnR3Bc=;
+        b=FjuncPtefF6pIHUdTRuTSSaT2ANq26bsHVqJ+2gytPufHl2OCmoS3gU4YK3eDLg9LN
+         ilYx4Kzoj5y0xlJsvcluYDNlUmta01pVNyRUIzMMWjnWYZPnbJLVs7kGyfOG72lYLQFc
+         H4P+cQj19P/wWQ/deiBJTL9Xid+17+vW26eAYjle6CwDYVGfbKGOQEcpec9om7a+XW8P
+         PE5IoRIgLVHZUpKfxGtdXh5F+5zmb2MiulN8QhjLWBVaDwukcRfA9QZr/pYXT1vtP1rv
+         9gC7g4RLeHnSqFFkNHkDqfniRR/eOLX7CgDuH9Q8sPZ/MiXraet+e7pR7ioqBoABhGZm
+         5YVQ==
+X-Gm-Message-State: AB4q+uH0da3xkr02o+RZZMrBlggA3cZjbe6/x3jodfVSYuyHd7RsGpbl
+	Masegpxrl3RdCOSXTcplJM4i0+dQEBrK5kpOB5svTtEUw2C9lg13p3pXn5LagL7x3o7IsxxtI++
+	tZsCasYivHr+0ljCUlGGOWvLYHzOiQsk=
+X-Gm-Gg: AZFdTZdgUz3dnLC0eruOGE8y4MXPqt3/dqa82Fy9xtNzoKXFi7a34Tdn14ejHNZFHzU
+	UJ9z06SZyfArIvSvNRsYoVFJa+ZI1NDRCIrRagOz4MjVthGVp83iPq/tTiBv59//fOYGfmkhg4b
+	+0isZgreEDDt6R/CDQDF/qK6GZ7WryihvOEgAxTuwoxAPP+5q5yvcxLO+IYWFEzu2HW4RZKljJO
+	PGFqFEQLQYihNPNKvZa7drTYs3DpLXfCaD8pvxaHEWcKxJbW+W/SfASwPmSiZrsX86UDFPSnWUZ
+	xrrnBFVKNsMThsKOS9xNKXuAGJW5WfKhsRYIkBz4CToH+1WPdY2mMod61ARm4NlDrhcXgpbgL60
+	V5gfn99yLym4/k7AM6avJ5g3vWrD4Mhpzt37SCn9mACT2NmU6iOFZNFzfsHr9IOX3yibiMRjTj6
+	MXKptCp0agEYMQQ/Qf8c4K16nMTugvEWcdD0FtBtsJ8pTxat6RtzBagKTm3aBNe8HDBFVnW9wzu
+	yp88+pi+xn283SSSTb0dbRuep/cfqV0KBhI6W1Hlw==
+X-Received: by 2002:a05:690e:400a:b0:67d:c05f:a36e with SMTP id
+ 956f58d0204a3-680500aa136mr2625149d50.17.1797030637424; Fri, 11 Dec 2026
+ 15:10:37 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 17:10:36 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,181 +106,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/5] dmaengine: add dmaengine_device_channel_add() and
- _remove()
-To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
- dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Frank Li <Frank.Li@kernel.org>, Dan Williams <djbw@kernel.org>,
- Ruoyu Wang <ruoyuw560@gmail.com>,
- Zhejun Huang <zhejun_huang@linux.alibaba.com>,
- Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261211152138.597608-1-daniel1.byrne@intel.com>
- <20261211152138.597608-3-daniel1.byrne@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261211152138.597608-3-daniel1.byrne@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <20261211-mt7620-dsa-rfc-draft-20261208-v3-2-f01d00695875@gmail.com>
+References: <20261211-mt7620-dsa-rfc-draft-20261208-v3-0-f01d00695875@gmail.com>
+ <20261211-mt7620-dsa-rfc-draft-20261208-v3-2-f01d00695875@gmail.com>
+From: Gleb Pesin <dormancygrace@gmail.com>
+Date: Fri, 11 Dec 2026 17:10:36 -0600
+X-Gm-Features: Aa3M54r0-Sw7STmkjoXlr5AxW56DKvlqGyRfltH7GrKQXGC3fWITOjnbmwFlQKc
+Message-ID: <CAKb52URSN8YK=PV0v=sDg3=v0JKYqCusiRqo--1SKgkeoD+quA@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next v3 2/8] net: dsa: add a tagger for MediaTek
+ DMA descriptor metadata
+To: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	daniel@makrotopia.org, dqfext@gmail.com, SkyLake.Huang@mediatek.com, 
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+	olteanv@gmail.com, willemb@google.com, horms@kernel.org, 
+	chester.a.unal@arinc9.com, nbd@nbd.name, lorenzo@kernel.org, 
+	andrew+netdev@lunn.ch, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, arinc.unal@arinc9.com, Landen.Chao@mediatek.com, 
+	sean.wang@mediatek.com, p.zabel@pengutronix.de
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+
+Please skip this revision. I checked the series against the older
+prerequisite branch and missed commit 96a7c38bfe06, which assigned
+tag protocol ID 38 to Renesas RZ/T2H ETHSW. Patch 2 therefore fails
+to apply to current net-next.
+
+I'll keep ID 38 for Renesas and use the next free ID for mtk-oob
+in the reroll, rebased on the Ethernet v4 series.
+
+Sorry for the trouble.
+
+Gleb
 
 
-
-On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> A dmaengine device can gain and lose channels while it stays registered.
-> idxd does that for every work queue that is bound to its dmaengine
-> driver or unbound from it. A channel request walks the channel list of
-> every registered device under dma_list_mutex and may hand out any listed
-> channel that has no client. Such a channel therefore has to be linked
-> only once it is registered, and unlinked before it is unregistered, both
-> under that mutex. A driver cannot do either. The mutex is private to the
-> core, and dma_async_device_channel_register() requires its caller to
-> have linked the channel already.
-> 
-> Add two helpers for it. dmaengine_device_channel_add() registers a
-> channel and only then links it into its device's list, under
-> dma_list_mutex. dmaengine_device_channel_remove() unlinks the channel
-> under the mutex first and unregisters it afterwards.
-> 
-> They are new helpers rather than a change to
-> dma_async_device_channel_register() and
-> dma_async_device_channel_unregister(), whose contract leaves the list to
-> the caller. virt-dma's vchan_init() links the channel for stm32-dma3,
-> the only other caller. That driver has the same window between the link
-> and the registration and is left for a follow-up.
-> 
-> The helpers serve DMA_PRIVATE devices such as idxd's only. The channel
-> list of a public device is also walked under RCU alone, and its channels
-> hold references for the dmaengine_get() users, which the helpers do not
-> take. Unlike the existing pair they do not call dma_channel_rebalance().
-> The channel table holds no channel of a DMA_PRIVATE device, so the call
-> would clear the table and build the same one again.
-> 
-> Nothing calls the helpers yet. The idxd fixes that add and remove a
-> work queue's channel with them are for stable, so this one is too.
-> 
-> Cc: stable@vger.kernel.org # 5.13+
-
-Doesn't this also need a Fixes tag?
-
-DJ
-
-> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+On Fri, 11 Dec 2026 21:37:02 +0000, Gleb Pesin via B4 Relay
+<devnull+dormancygrace.gmail.com@kernel.org> wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
+>
+> The MT7620 frame engine does not carry the switch port in the frame.
+> The destination port map is written to the TX DMA descriptor and the
+> source port is reported in the RX descriptor.
+>
+> Represent this as a tag protocol without an in-band header and without
+> frame size overhead. On transmit the tagger attaches a per-port
+> METADATA_HW_PORT_MUX destination, which the conduit driver translates
+> into the descriptor field. On receive the conduit attaches the same
+> kind of metadata and the DSA core dispatches on it before the tagger
+> is consulted, so the tagger's receive hook only sees frames that
+> arrived without metadata and drops them.
+>
+> Only the user port number crosses this interface. The DSA receive path
+> resolves it on switch 0. Another conduit can translate different DMA
+> descriptors to the same metadata if it uses the same port numbering and
+> needs no additional tag information.
+>
+> The per-port destinations are allocated when the tagger is connected
+> to a switch and released when it is disconnected. Each transmitted skb
+> holds a reference, because netpoll can keep an skb beyond the RCU
+> section it was tagged in.
+>
+> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 > ---
-> New in v3. It holds the two helpers that patches 2 and 3 of v2 added
-> next to their idxd changes, as Frank Li asked. They are named
-> dmaengine_device_channel_add() and dmaengine_device_channel_remove()
-> now, and were dma_async_device_channel_add() and
-> dma_async_device_channel_remove(). They no longer call
-> dma_channel_rebalance(), after a local sashiko review of v3. They take
-> DMA_PRIVATE devices only, and the channel table holds no channel of such
-> a device. The rest of their code is unchanged.
-> 
->  drivers/dma/dmaengine.c | 64 +++++++++++++++++++++++++++++++++++++++++
->  drivers/dma/dmaengine.h |  4 +++
->  2 files changed, 68 insertions(+)
-> 
-> diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
-> index b1cb466f376f..b923c0ab82a9 100644
-> --- a/drivers/dma/dmaengine.c
-> +++ b/drivers/dma/dmaengine.c
-> @@ -1164,6 +1164,47 @@ int dma_async_device_channel_register(struct dma_device *device,
->  }
->  EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
->  
-> +/**
-> + * dmaengine_device_channel_add - register a channel and make it available
-> + * @device: the dmaengine device, DMA_PRIVATE and registered already
-> + * @chan: the channel, not on @device's channel list
-> + * @name: the channel's name, or NULL for the default one
-> + *
-> + * Channel requests walk the channel list of every registered device under
-> + * dma_list_mutex and may hand out any listed channel that has no client.
-> + * A channel added to a registered device is therefore linked to the list
-> + * only once it is registered, and under that mutex, so that a request
-> + * never finds it half initialized. The driver's own state behind the
-> + * channel must be complete before the call. A channel that fails to
-> + * register is not linked.
-> + *
-> + * Only a DMA_PRIVATE device may add channels this way. The channel list
-> + * of a public device is also walked under RCU alone, and its channels
-> + * hold references for the dmaengine_get() users, which this function
-> + * does not take. The channel table holds no channel of a DMA_PRIVATE
-> + * device, so there is no rebalance.
-> + *
-> + * Return: 0 on success or a negative errno.
-> + */
-> +int dmaengine_device_channel_add(struct dma_device *device,
-> +				 struct dma_chan *chan, const char *name)
+>  MAINTAINERS           |  1 +
+>  include/net/dsa.h     |  2 ++
+>  net/dsa/Kconfig       | 11 ++++++
+>  net/dsa/Makefile      |  1 +
+>  net/dsa/tag_mtk_oob.c | 96 +++++++++++++++++++++++++++++++++++++++++++++++++++
+>  5 files changed, 111 insertions(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index c139a1100dee..7f5e1033f336 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17244,6 +17244,7 @@ F:	drivers/net/dsa/mt7530-mdio.c
+>  F:	drivers/net/dsa/mt7530-mmio.c
+>  F:	drivers/net/dsa/mt7530.*
+>  F:	net/dsa/tag_mtk.c
+> +F:	net/dsa/tag_mtk_oob.c
+>
+>  MEDIATEK T7XX 5G WWAN MODEM DRIVER
+>  M:	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+> diff --git a/include/net/dsa.h b/include/net/dsa.h
+> index 09f3043d57f0..edf44a6b73a6 100644
+> --- a/include/net/dsa.h
+> +++ b/include/net/dsa.h
+> @@ -63,6 +63,7 @@ struct tc_action;
+>  #define DSA_TAG_PROTO_MT7628_VALUE		35
+>  #define DSA_TAG_PROTO_KS8995_VALUE		36
+>  #define DSA_TAG_PROTO_LAN9645X_VALUE		37
+> +#define DSA_TAG_PROTO_MTK_OOB_VALUE		38
+>
+>  enum dsa_tag_protocol {
+>  	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+> @@ -103,6 +104,7 @@ enum dsa_tag_protocol {
+>  	DSA_TAG_PROTO_MT7628		= DSA_TAG_PROTO_MT7628_VALUE,
+>  	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+>  	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
+> +	DSA_TAG_PROTO_MTK_OOB		= DSA_TAG_PROTO_MTK_OOB_VALUE,
+>  };
+>
+>  struct dsa_switch;
+> diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+> index bdeb60af764b..fd5108dddf23 100644
+> --- a/net/dsa/Kconfig
+> +++ b/net/dsa/Kconfig
+> @@ -185,6 +185,17 @@ config NET_DSA_TAG_QCA
+>  	  Say Y or M if you want to enable support for tagging frames for
+>  	  the Qualcomm Atheros QCA8K switches.
+>
+> +config NET_DSA_TAG_MTK_OOB
+> +	tristate "Tag driver for MediaTek descriptor metadata"
+> +	help
+> +	  Say Y or M if you want to enable support for MediaTek switches
+> +	  whose frame engine selects the destination port in the transmit
+> +	  descriptor and reports the source port in the receive descriptor.
+> +
+> +	  The Ethernet conduit driver must exchange DSA hardware-port
+> +	  metadata with the DMA descriptors in both directions. The metadata
+> +	  identifies a user port on switch 0 and carries no switch index.
+> +
+>  config NET_DSA_TAG_RTL4_A
+>  	tristate "Tag driver for Realtek 4 byte protocol A tags"
+>  	help
+> diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+> index 3cd53124448d..2ffd41adc937 100644
+> --- a/net/dsa/Makefile
+> +++ b/net/dsa/Makefile
+> @@ -31,6 +31,7 @@ obj-$(CONFIG_NET_DSA_TAG_LAN9303) += tag_lan9303.o
+>  obj-$(CONFIG_NET_DSA_TAG_LAN9645X) += tag_lan9645x.o
+>  obj-$(CONFIG_NET_DSA_TAG_MT7628) += tag_mt7628.o
+>  obj-$(CONFIG_NET_DSA_TAG_MTK) += tag_mtk.o
+> +obj-$(CONFIG_NET_DSA_TAG_MTK_OOB) += tag_mtk_oob.o
+>  obj-$(CONFIG_NET_DSA_TAG_MXL_862XX) += tag_mxl862xx.o
+>  obj-$(CONFIG_NET_DSA_TAG_MXL_GSW1XX) += tag_mxl-gsw1xx.o
+>  obj-$(CONFIG_NET_DSA_TAG_NETC) += tag_netc.o
+> diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
+> new file mode 100644
+> index 000000000000..93d8f3ad3a01
+> --- /dev/null
+> +++ b/net/dsa/tag_mtk_oob.c
+> @@ -0,0 +1,96 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/* MediaTek DMA descriptor metadata DSA tag support */
+> +
+> +#include <net/dst_metadata.h>
+> +
+> +#include "tag.h"
+> +
+> +#define MTK_OOB_NAME	"mtk-oob"
+> +
+> +struct mtk_oob_tagger_data {
+> +	unsigned int num_ports;
+> +	struct metadata_dst *meta[];
+> +};
+> +
+> +static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
+> +				    struct net_device *dev)
 > +{
-> +	int rc;
+> +	struct dsa_port *dp = dsa_user_to_port(dev);
+> +	struct mtk_oob_tagger_data *data = dp->ds->tagger_data;
 > +
-> +	if (WARN_ON_ONCE(!dma_has_cap(DMA_PRIVATE, device->cap_mask)))
-> +		return -EINVAL;
+> +	skb_dst_drop(skb);
+> +	/* Take a reference: netpoll may hold the skb beyond the RCU section. */
+> +	dst_hold(&data->meta[dp->index]->dst);
+> +	skb_dst_set(skb, &data->meta[dp->index]->dst);
 > +
-> +	rc = __dma_async_device_channel_register(device, chan, name);
-> +	if (rc < 0)
-> +		return rc;
+> +	return skb;
+> +}
 > +
-> +	mutex_lock(&dma_list_mutex);
-> +	list_add_tail(&chan->device_node, &device->channels);
-> +	mutex_unlock(&dma_list_mutex);
+> +static struct sk_buff *mtk_oob_rcv(struct sk_buff *skb,
+> +				   struct net_device *dev)
+> +{
+> +	dev_err_ratelimited(&dev->dev,
+> +			    "RX frame arrived without hardware-port metadata\n");
+> +	kfree_skb(skb);
+> +	return NULL;
+> +}
+> +
+> +static int mtk_oob_connect(struct dsa_switch *ds)
+> +{
+> +	struct mtk_oob_tagger_data *data;
+> +	struct metadata_dst *md_dst;
+> +	int port;
+> +
+> +	data = kzalloc(struct_size(data, meta, ds->num_ports), GFP_KERNEL);
+> +	if (!data)
+> +		return -ENOMEM;
+> +
+> +	data->num_ports = ds->num_ports;
+> +	for (port = 0; port < ds->num_ports; port++) {
+> +		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
+> +					    GFP_KERNEL);
+> +		if (!md_dst)
+> +			goto err_free;
+> +
+> +		md_dst->u.port_info.port_id = port;
+> +		data->meta[port] = md_dst;
+> +	}
+> +
+> +	ds->tagger_data = data;
+> +
 > +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(dmaengine_device_channel_add);
 > +
->  static void __dma_async_device_channel_unregister(struct dma_device *device,
->  						  struct dma_chan *chan)
->  {
-> @@ -1190,6 +1231,29 @@ void dma_async_device_channel_unregister(struct dma_device *device,
->  }
->  EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
->  
-> +/**
-> + * dmaengine_device_channel_remove - unlink and unregister a channel
-> + * @device: the channel's device
-> + * @chan: the channel, added with dmaengine_device_channel_add()
-> + *
-> + * The channel is unlinked from the device's list under dma_list_mutex
-> + * before it is unregistered, so that a request that walks the list under
-> + * the mutex cannot hand out a channel whose sysfs device is gone and whose
-> + * memory the driver is about to free, and so that the unlink does not race
-> + * the locked link of another channel. The driver must have quiesced the
-> + * channel. As with dma_async_device_channel_unregister(), a client that
-> + * already holds the channel is not handled here.
-> + */
-> +void dmaengine_device_channel_remove(struct dma_device *device,
-> +				     struct dma_chan *chan)
+> +err_free:
+> +	while (port--)
+> +		dst_release(&data->meta[port]->dst);
+> +	kfree(data);
+> +
+> +	return -ENOMEM;
+> +}
+> +
+> +static void mtk_oob_disconnect(struct dsa_switch *ds)
 > +{
-> +	mutex_lock(&dma_list_mutex);
-> +	list_del(&chan->device_node);
-> +	mutex_unlock(&dma_list_mutex);
-> +	__dma_async_device_channel_unregister(device, chan);
-> +}
-> +EXPORT_SYMBOL_GPL(dmaengine_device_channel_remove);
+> +	struct mtk_oob_tagger_data *data = ds->tagger_data;
+> +	int port;
 > +
->  /**
->   * dma_async_device_register - registers DMA devices found
->   * @device:	pointer to &struct dma_device
-> diff --git a/drivers/dma/dmaengine.h b/drivers/dma/dmaengine.h
-> index 42a3cfa7e597..5f36b52b6567 100644
-> --- a/drivers/dma/dmaengine.h
-> +++ b/drivers/dma/dmaengine.h
-> @@ -208,11 +208,15 @@ static inline bool is_slave_direction(enum dma_transfer_direction direction)
->  int dma_async_device_register(struct dma_device *device);
->  int dmaenginem_async_device_register(struct dma_device *device);
->  void dma_async_device_unregister(struct dma_device *device);
-> +int dmaengine_device_channel_add(struct dma_device *device,
-> +				 struct dma_chan *chan, const char *name);
->  int dma_async_device_channel_register(struct dma_device *device,
->  				      struct dma_chan *chan,
->  				      const char *name);
->  void dma_async_device_channel_unregister(struct dma_device *device,
->  					 struct dma_chan *chan);
-> +void dmaengine_device_channel_remove(struct dma_device *device,
-> +				     struct dma_chan *chan);
->  
->  #ifdef CONFIG_DEBUG_FS
->  #include <linux/debugfs.h>
-
+> +	for (port = 0; port < data->num_ports; port++)
+> +		dst_release(&data->meta[port]->dst);
+> +
+> +	kfree(data);
+> +	ds->tagger_data = NULL;
+> +}
+> +
+> +static const struct dsa_device_ops mtk_oob_ops = {
+> +	.name		= MTK_OOB_NAME,
+> +	.proto		= DSA_TAG_PROTO_MTK_OOB,
+> +	.connect	= mtk_oob_connect,
+> +	.disconnect	= mtk_oob_disconnect,
+> +	.xmit		= mtk_oob_xmit,
+> +	.rcv		= mtk_oob_rcv,
+> +};
+> +
+> +MODULE_DESCRIPTION("MediaTek DMA descriptor metadata DSA tag driver");
+> +MODULE_LICENSE("GPL");
+> +MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_MTK_OOB, MTK_OOB_NAME);
+> +
+> +module_dsa_tag_driver(mtk_oob_ops);
+>
+> --
+> 2.53.0
