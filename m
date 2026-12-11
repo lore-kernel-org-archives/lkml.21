@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.37
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.66
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969463;
-	b=DCZ0HW7QDvMpb5IJHlUCtif/8lMrQncyY/IJWAgBu5amyiGs3oc9vEjEKE7q8sgieKoI
-	 c4LBSzOED8Q0LLTmbbHbpdfYuFae7Dj+Ix8EgG7797+BH82YFaA0LxnQlGZ5/nHJ4VO45
-	 zgpbo+JVOLmWazld8L3KEa+yG0jTBwxPvC+8XW2KIBIRgpl1xU8X3NMSd6PdOJnEvwhPA
-	 jX3Hto9A5DM7Zgwl1Q0/w+yevEnmN7vdv6GXWILhH9WqZmvwIpBbCl5JhPhE9yl6NJk70
-	 GfmT+DxU7XFnQdlje8QpHbf1oESY1dh4Q0StorE8arZh2a/Yj4Xs/iTFZ4uMWAPQy9g==
+	t=1796969625;
+	b=W6iZ3COiHVK6bx2HLa5MRA7HOi3eH/AsRkFZpFUjCBAhiIIqE/0+DbnhEFKacG9kLTOA
+	 4V6AaUUXriL2JPjGMRR8a0kBuOsaNTKRnvwRjLZC0ingD6zP64Lbs2vtxLgHvaZxPkzPS
+	 Qr+zDJhVGUydAqeHii14YZetWQjBQ8oS7k+0AuP7EmZ71lZ3OXbLJYPOjiObmjPKD0aU8
+	 EM2E+lFsJJxJiEjPwKoz1hukgbqvzK1M0JPO9OtSVm7zmb9Rl1BhkGgIcV27H/NR315se
+	 jwoZTyPt8555pQvq3h11hAyXFfnxMS2THWcJkRbhQSGNFJOoaBL09wMOoz0KWeyuWiw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969463;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969625;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:
 	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
@@ -25,82 +25,81 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hvl/cDumsLRejYsQi2v+FWfIpAHz3c0g5tOotd9dSqE=;
-	b=o0xg6ZlCpqLBAZOntPfKKQByNHC3WkeBjlr1urIA1vyCNb9uAJ/Nsi51d6PCIdBmqcfW
-	 Imk+45yznKMMs/3nhFbBrnb9KCx7hZY//hgfANjOKzVAjt5usAZgOTmNi8txAKO88pSa2
-	 ObBakknC1J9joKb+6laMBTtxIvwK9t1uG0ruuvrJuhqmvEgpcQRLCDJWbdC6q2NXCtPN7
-	 otEr9num0YMsawB/lHYzLbzkZZwUCed13nv6cr5f5Ub5Hs2FesXYc4Jf3OJIYpzB5mKWl
-	 iH2kdeZFxzOin91L/qE5xgewRUxGOwqHCxxG9zv8JYkpzlran6p1PxG6yCk/h5hDa/g==
+	bh=hdaOaBdwy4VymzhQST0dpIzz/b6u6O8A+ZUnapidndA=;
+	b=tSrxUTD0fqO5ivqx21MgAdGClzEub7ZLG0X9AQtptSaoJNnK2RwcVxjz6JkABX0OcBC/
+	 QyH2khfu+v4WjGIFg1/7GBIPWl5qEOUiQv/XvEwhoQOPSvit7AzBaZDdtveKyo6t/DWR1
+	 iw7Hec8wK9PQN1rhCYgerOyjG3xQujuOblaUdzyQsN1sV/8/4aIBKpB3+LMHAODU4WXAU
+	 wBN/TjoVv0QBVsn0enJjn7d+//0ir/6DMG3WpcrpkYRt881yfoGOcvyNyK5ex1SOcvz45
+	 tqabc2x7IwnSd/edbG0juml2a/wnPiILyoqPVrqjVYSbysZc1gQ7e5+9peuTBxfTdXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="Kl/zaCI4";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.37
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011037.outbound.protection.outlook.com [52.101.52.37])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=l2cbDDJs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.66
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010066.outbound.protection.outlook.com [52.101.46.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE57606A69E;
-	Fri, 11 Dec 2026 06:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE57606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD9606A31A;
+	Fri, 11 Dec 2026 06:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DD9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Kl/zaCI4
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=l2cbDDJs
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jjVY6SQWdj2JikOWv6mP4oS79WFW9whx+1fsmlzAwZPZZH5ChhSMlPmkqwqY7l13JhUWCtg6P8LhuitUlftQ/jEpL8yb8jJuf5E0NYFp1q3xvpf3WHotgIHTS6U/d+7R8TKg2oevqKjojziZYaaRibqioUBwbkkovNV8/Ubwe9kYlQKOHPXJTNr4Klv8c/2rvJKWQbYH21wie9ns08+I+HuW9vGiRd439sRDTat9EyzQ2ITZTZ3qMM4gtGRplXiaZMj4xf8CmS/fBAziUasxpyGDzVoPfFe5uVj5PjsT0r7/TB1KtSKlrnr2Ht/RxQxCnc5b64qaWbhNlNWdwOg/XQ==
+ b=wrSl1/pt2N1bbE5QAOZ8yKRU4ZNd22Scft5KJM5WQ9qGyeQ4orN3uzs5L8A2Ne7Jv7/Jnk3rSDxGQbVQBezKrbtrBoCOjRTCpukAX8yKYAVr/5L5ERbCVmYay5jgjeLvrpC8rvvP5RSwyztjjg1WrL0HTx32eCrnI+QcrKip4ch2rD67B3AlF/KWmcb9qB5U+ObYsNVFCqxfRpPS/z0fBoVj5rAq4JpI2u+iWxQCl6vZco3c+aKpW5xLRVOCgKr94zIKxTWsKar4nFpTY6AWoy9grvlXnxmoghWSLgidsAwOBGJlGdBevr7WkctGdTT1EPTNU9szIu+wEa/VRkOJRA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hvl/cDumsLRejYsQi2v+FWfIpAHz3c0g5tOotd9dSqE=;
- b=Thc44grQWx7259tMQCKUIjEtqC3XrnUNMpnfsocvpPNO3pInF0DLz5/tNacJmUfNwRykkkcJ11RJpyElvBjgVZUNJNs67QB5bSB5w1HC6/pnATpwaPxg4/FYXG/JY0yu8mGMv5pdimkgHaSCkxwxoOO16wsJ2kWCWBeugJ6mzc0iuwIHBJcSGDFmwLHiW8OE2qc2iCciuAcjPiMS/CVbO8/HjDz6ICt885oj6I81pfCIlTgRZllxfT2RNQC/mmn9VN4K7rh6pqlLsn6GtGn7NucyQQkl/zP0XmIhhQmfhIvzoTih0z8hoFRvatXHB9xdShlGsAylq5PYVBFD0WRW+w==
+ bh=hdaOaBdwy4VymzhQST0dpIzz/b6u6O8A+ZUnapidndA=;
+ b=WpKR1BM7Dd0BIXEOiWVTK053VnVbmaXoL/RE6WbqLWsttfvPlBTTeNx0ZQzbyhQ5YjHLutQ36ur5cEcbsMhjhhFTMOr+sDrj8I5+ifJRgoSmgIRbIcGemBpeRgm5lLz5g3u+S1Fsz44CWWFWIpqymTNbS++WvlQYYSqNaLTUTgFNOC7zAMVY+zdYoOowlJ36z8ScdrP1xTZjSj11vcQEnjBaj3JjsjtpFjTbaQoZP2jPGjhBDd8cOkV5Vnjg8SfMPy78snBT2waXe2TPO64n6CjE09BRB/kA+PuxAcliaquNax0W6Vu3LoA2y+M1ykKXbtOdg80tEwy7Jo1xCq2kTQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hvl/cDumsLRejYsQi2v+FWfIpAHz3c0g5tOotd9dSqE=;
- b=Kl/zaCI4IWQKsbNr66S2YFPuMPcivbQZamp6hJ3yf8IoBn2CcrT+DnPHEnGdxON2w/vQwC5W3SDNDS/y6eWX/xQu+Xt2fVkKriYpKb8aYoPW7T5QhDCSs0pTe8hN1bpz/s/sSukEBvaTPh28JYhK8O8Xt5nJGgnf3rFr/OR5c+7l2OHRZzIjnOD4tr+XijJpSjHRty8OfwMJjvSfYIMkEqYWHW68gqsL7x709WoC66f4BAC+OPcam3l9YQ9E8rKZ62Xhjm/QmBncPUAPHKsDSZaVuOdPaEiSi9K8R+iWlEmWFgxqNN4npgWjuRYsEBONZY/np/D29M3VeU/ZK0y9zw==
+ bh=hdaOaBdwy4VymzhQST0dpIzz/b6u6O8A+ZUnapidndA=;
+ b=l2cbDDJsLM+uM4aYHWm3+mzk5exK6sg+CTM43lamu688Vsc1BolhHCt9IssjifYaYtj7pcy6m4/vBPql1FUOr37PPLsfVGtycQRSo4FmZL12QsFKezVcK61liITnMD400GM8l/3K8G0Oy4NoK4tYX1vcEEJ1RmFsAxza9dcIiUtCcK55JXfxDmIA5t6imE3UpQx+93IVnVDy6rcxXVnDW1SB0YrH7RcuhyhsW7N9Vvmed6Xd70aMXHSVRHwrHiOUA9ssaDcsOSSL3aLSUruuzDsD+RyNd4ADUVMiw738LUyYh99MwrOI9yS8Nx6W8/iUHnAv56uFZD/eRR0ENEMVew==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB6858.namprd12.prod.outlook.com (2603:10b6:510:1b4::20)
- by DS2PR12MB159464.namprd12.prod.outlook.com (2603:10b6:8:40d::15) with
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by SACPR12MB048696.namprd12.prod.outlook.com (2603:10b6:806:542::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 06:10:34 +0000
-Received: from PH7PR12MB6858.namprd12.prod.outlook.com
- ([fe80::a550:dbcf:2fcf:463d]) by PH7PR12MB6858.namprd12.prod.outlook.com
- ([fe80::a550:dbcf:2fcf:463d%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 06:10:34 +0000
-From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Fri, 11 Dec 2026 15:09:44 +0900
-Subject: [PATCH v2 15/17] gpu: nova-core: gsp: delete the GSP sequencer
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 06:13:38 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 06:13:38 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Svyatoslav Ryhel <clamor95@gmail.com>
+Subject:
+ Re: [PATCH v10 01/12] drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+Date: Fri, 11 Dec 2026 15:13:34 +0900
+Message-ID: <8W52SEbfTjadIOR_NTDVMg@nvidia.com>
+In-Reply-To: <20261208124141.181932-2-clamor95@gmail.com>
+References:
+ <20261208124141.181932-1-clamor95@gmail.com>
+ <20261208124141.181932-2-clamor95@gmail.com>
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-b4-r000-switch-v2-15-0b869dcbefec@nvidia.com>
-References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
-In-Reply-To: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
- Alok Kumar <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, 
- dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYCP286CA0083.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:2b3::11) To PH7PR12MB6858.namprd12.prod.outlook.com
- (2603:10b6:510:1b4::20)
+X-ClientProxiedBy: TYCP286CA0266.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:455::19) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,863 +110,601 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB6858:EE_|DS2PR12MB159464:EE_
-X-MS-Office365-Filtering-Correlation-Id: 80e124b0-9283-402f-dd8e-08df574d77c4
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|SACPR12MB048696:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1b495514-1882-49a0-db2c-08df574de50d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|10070799003|22082099003|18002099003|921020|10067099003|261021121427099003|261009223027099003|261021123027099003|261022075727099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261102124527099003|56012099006|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|376014|7416014|23010399003|366016|10070799003|1800799024|4143699003|6133799003|261021123027099003|261021135927099003|261021121427099003|11063799006|3023799007|261009223027099003|921020|18002099003|22082099003|261022113327099003|261102130727099003|56012099006|261102123227099003|261022115727099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	NuIvtn46Hkf34+sbBNL3PLK3VVWZPoLd1jjHlsFBn/zV2kO/KOx6y9bRkydRz1j9Qt2OW91yvQAPGA/prur7AJO82okv5p6qPmVVDZ1nAz7qTKGARXw63z9p5WnTcMrkvjSaiPsRFDvvn/XPIbD+muyJXnHgNw78lArRGa2TwmrlA14Zlmjs6NVYCOt6hCdpstYWzigQasU3UO8jyTGWkQYeBHvpPTlRiVbOaQsBLZQVMNui2hQiiei6rtLLkFTlvjWKblMZNRn3MPKNq9sElW6hCV93yxdWF/e+svMIfJwy4MndQHm7uE9lZVrdIizyaQkzWwxafJI2TL3VtMInVrYqjs0KB6oX6xunNoRfPwMivzoqVan4+kNygUpLKm19QhNfjS7Gr0VzJ2iwu1f+vSjzLOAhswaVctwzjQW+gbnancBKcif4GovfmKl2BIj67zdSc3t3AclmsnMumRygEcfI+6nWCK4TD/YCmpd7Tbavn2BN/RW5LsjHvAGSdphiNMuDgibzITCgq+T7oc7kSe/OeNwsqboJQInHJgxnVuV5WmWXiQw++TxVGtlzTq3WrGIJYYtPC02bMz7Gk6qdyXEq/362mLvMc1Q3WU1vRm6+OP5BfSLEyS5BPVut7HrMnWo8wPjzrqrb+ZUsfuRdH4ofKC7fyAqG5BbxwtfA1uK5u9v5HErKbiplrkgRao+AKnSZRcqZ+mM55O19xfuyJQ==
+	8Gi4cwGj1WJvHQoVL6Mrl3tpYX+Lhu1SnU29IvuRE6txSYek4rIC4qyyGv7UhCFp5ZyO7pzsSCem7gpOTN8xhKAYfVBBDEPyxKspdwdSkaqYzYd5b+oD21WaCj1KbnXlCL65PW4Os15CZJ60uYZ/K3sYjisQB9hPJfs5fGDRa01y9R1kyB874sjumquWs1OYlcCyEup/R0PB1cOCpnTjCFvuio7QS9A/QyHF8pwPhtON0lnrsRN54lCr3ZbvXbjMeqHlIFUj5NFtnS2GbyUYj0jJVnB/x+N/klrCaWlY//fl4Ke7Q+98f5SUSoHw65pFBwBcBepNOc7cAUuDT0B6US61sCjX2TuMe/igOZ5KXfFhpXJigOg9VKgEaNxsfuov+vkBKCqIyROCygeSW5PIn/4f9Qx3U2lF5Lco5KxrbFs4GvVFyVuyduj/OyWqpjzK0VVMg51O1tVqSFv4TqocxbB8gXJayX3jXBBt/4vBJOJUXI2SG8qg+bysZ/UqMDmO1lS4NOu0XM9lU17uWO7nU8ZOlzanC0XOoXchqLbmp9OBbwsVhh6n1kHYbBN+wqP3F7gZ3V8rYFmkiv1DIowWRolrPaofMGZlilZ9KvGQRAQNghbTOUwd5wb7bTBwD4jScUuSm21Qc9a6n2zPzx1pbtVThf9zFvR/Vh3UNfOlfpoK4OfmeS0u9+fLoeMuyl+U9Q89M/ixXNYlBWq9mIGyMw==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB6858.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(10070799003)(22082099003)(18002099003)(921020)(10067099003)(261021121427099003)(261009223027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261102124527099003)(56012099006)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(10070799003)(1800799024)(4143699003)(6133799003)(261021123027099003)(261021135927099003)(261021121427099003)(11063799006)(3023799007)(261009223027099003)(921020)(18002099003)(22082099003)(261022113327099003)(261102130727099003)(56012099006)(261102123227099003)(261022115727099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RURRRDEzWi9vdFV2L09YRXlVdW5YOE9ZUjVTWDVkVy83Y0ZTbW9HeXZFMXZa?=
- =?utf-8?B?cEhUQjlUR2hpSHM5bThUSHAzcXVSZXFacG1PTmZaYnQweVAweE1IeGw5TUFE?=
- =?utf-8?B?VGdwemVHY2JxS3NLcnBCZW80Z0YzbzQzR0R6VS83bFlFYnFJYllHSVhzdy83?=
- =?utf-8?B?Y3J6TUR4ZzBVa0p6bS9heHlPcjdkOXFXb3o3d05KSVJWcEtETlB1SnU1MUJU?=
- =?utf-8?B?Mm5YOXoyTWVWb0VIUTg3RW5tS0xnY2JHbklZeTFRaEdrZXZJMENTWVlJcm9i?=
- =?utf-8?B?QXZ2OCtCUG5mQndkbUpHam5qMU5PSVlEL0t5OVVDZlptQlFtSkdCa2ZSSUdR?=
- =?utf-8?B?RTRaODJOb2lhTWhkUmJkS0FwUVBSTldpUi9HVk5qMEJTdm0wYlhtenpJUGNU?=
- =?utf-8?B?WXhKOWpEYmY4Yi9UZTNtb3UyT2VBckNUdW9Ga0FHbDdvcVBzYllXVnVzNkoz?=
- =?utf-8?B?Wk1FaTViZ0JjVGMrZ2t4b3d5S0RNNEZGZE94UzFrS0J6WGVDKzZWU25MQ1FV?=
- =?utf-8?B?eVVuZUNSeVZEQUhDWXBwdTVVWEhwZmplYUEvNXNhVnRNQ05yUkFKV3Q0QjNx?=
- =?utf-8?B?MG5vaUpUUlFqdzdqWmx0cmFTRjRkeUxDbnFHNzlabzUwaGxUV0hFL0RBbGdP?=
- =?utf-8?B?SWVQQUV5VEpmdXE1VkJKc214TkVUMHZJMm11OE40SlUyMDVCQkxtM1NrL1Jo?=
- =?utf-8?B?eTd0a2dRZm05Q2cwUXRwMXJCdGlmUkRvWUxTbEorbjhTbHBLRnlvR3VldEZi?=
- =?utf-8?B?L3dpZUVNUkVjK0Y1N2IzdWNVc3FvV0k3OUtVZlp4Sis2VW50U2IxYVh3U3Bu?=
- =?utf-8?B?RDF3SFhFam1WZTRqNUtYcHFXNmtFY3lNNW95ZHVLTmVFN2RMclNWaG40YzBQ?=
- =?utf-8?B?QjZlaTUvbnVBbWd5WVFpd3FwWHh0NS9UakVCbjN3aUxuWGNaYUFmUW5wSjVN?=
- =?utf-8?B?TSs1SWg0Z01mZGt1YlVOOGlqVFFGd0JIYmlneGFiOVU4Vlh1UUtJc0xucjNF?=
- =?utf-8?B?UEZMdjhiQ01DWGVuWjJyTXVtYkRHWTRIcWpBdVAwTFFBaUZTR244aS85Z2x2?=
- =?utf-8?B?QTFDL1YwL1haUjJRY1dQNnVzbjlia0R6ekRKMitSY3l1T3hFS2ZLS3YxM0N4?=
- =?utf-8?B?MHM0MXRwb0RaQ0Z6Zm05SExSZ0ViNEVZV1VOcXJqajhIdzhsMnpGQlZvOW5h?=
- =?utf-8?B?VEwrNEgyRFdudWZzQTVtYkUvNXRpbktnREUxVUdScDNrSkdnZWVVR3Y3NkNx?=
- =?utf-8?B?aHVNYmpCQmVjZnZkWUx0ZDVTMDJTUVRyN0V5bXFDK3VySnI4aUs5RlpSR00r?=
- =?utf-8?B?aXJWei9tMGZMQ21aMHQ1VWoxYmxIZCtyUlRjS1VFSG9reW1Lc3J6WHQyMlpx?=
- =?utf-8?B?d0VnR20yZU12ZGQ5UDFWV2VSd1FkRnc4aXpUTitrQWtDZGxlU2lQK3lVUVFB?=
- =?utf-8?B?U0trOFBuTDFvTkdxYVQ2V3RRVEs3Z0FWYUtLWFFWQWQySytOSDJORlpUTXB3?=
- =?utf-8?B?ZVcyU04zWXhJSmYvb0FqQTFwWWFqRUVRZlVkc0plcXBvZ3FSNVp6OFFrVDdD?=
- =?utf-8?B?RHpMWndzc3ROdXdjY05vMjZvRmh3STg4Q3ZoV3ZQUy82akw5VUpKLzNxV0J3?=
- =?utf-8?B?RXcxSG5JSUlZN0JuVnhRYWQ3TU9ET3dkenBEb0N1cXU5aVBQTmlxOVhkVE04?=
- =?utf-8?B?MjFmTXBSNDNVMmgxUFpvN29TZWFRYU9rTjNPV0t3Q2hrT0pRaG9CME5naHpL?=
- =?utf-8?B?TSt5UUVPYTlQMGFPNHBTVXlEYVV0ZHFGZlVTRkJQRkVTRGhIQm1jMm51OGdD?=
- =?utf-8?B?eTkxQjE0QVZyNUdYSVFJcG1ScnRhZkVwbXZCbkI3bWVsVHZUWGJsYTZWVStC?=
- =?utf-8?B?WHdKZldHV1ROamhJV0o4VU11RVZCUkkzQlpXR1NFUFNpcWMzWXByMDdBZ3NM?=
- =?utf-8?B?ajQ5Q00wRFFjZUoxK21BNGw2RzY3MDhiTmhvdFE4Y2JxaUJ5dVlPWFUyZytk?=
- =?utf-8?B?eU45MDEyRmg5WVA2cW1PN3JkK2M2bGdBQmN6VFpWMWxmQ2pMdWgyS0FDaGc1?=
- =?utf-8?B?azBUMy9mYjI4S0c2VnhYWjdmR1RZNll3QW9rUkIrTHJlS0pPajVLZWtTcnhI?=
- =?utf-8?B?YnIrcjl2YlNVQzRyVTBVejBBcUEvRWVPenhrYXYrcS9ndUplMExueUJ5QWJX?=
- =?utf-8?B?bG9JQ0I1bmQ4VjVDUDg1VGcxMnMwRlJRVUw2VWhxa1JFM2lLRWxXb21ZdUM4?=
- =?utf-8?B?TGNrSk0yL0JXVzY4RlRuM0N2YVRiWmE4M0tVUFAvdFFHeUJNR08zVVZxNlhi?=
- =?utf-8?B?NFM1RnNpOUtmWEwxR3YrOVhaMHh5U1VxYVp6SXR0MVRmNGQzRWNTanRXUnA5?=
- =?utf-8?Q?b/LRcoQH4oeg6wAVP80x5I781d79w8s5AYLQobnTc+Dxr?=
-X-MS-Exchange-AntiSpam-MessageData-1: 69Rx0Ms6p/JvbQ==
+	=?utf-8?B?TEhoRk1KQkFxL0lIUnZPRUNIR0V6KzdPL0JySWQwN09qcGo3M0ZRcmpmWWZV?=
+ =?utf-8?B?Z3FQSzlSMlBwT3Z6TGNaZEl3SytzRnk2WHVrbDUwbTVVV0ZsQXlqS0UwOTJB?=
+ =?utf-8?B?V0pwb0RyVUJnc3FVeFZOMlFkSi9zU0UwZWFKOXVsWUJmcDQvR25RYmIvbmZq?=
+ =?utf-8?B?YXZZYklSTDcyTWE5KzFrTWVyWFNFVERVRDNDbG5oV1RVRjNaMjlrK1Qyakl2?=
+ =?utf-8?B?OEk0cVdJYURKdzVvRWc1NFlrVDJrWnNvOVN6UXI5UEpqNGVmU3VwdW1sQmd4?=
+ =?utf-8?B?UmNMUUVWV3hCRzlnYWpWNVNiSkh3YXV0azVqUndoaUxrbHc3NUFNOE5ZSS9E?=
+ =?utf-8?B?d0tSRkRXbW50WkhrNHBzSVdZcFA4MlovbDVuRi9XcVhBOFV4OXVQTUhhN09a?=
+ =?utf-8?B?aU9jS0MvQ0lFUGttMmd4N1N4REQ1emUzeXRMaXp1amc2ZXFkbzVKWnB6czdP?=
+ =?utf-8?B?VkdiOFZ2UlVOVC9MV2pQU0VPbFUxL2JTK1QxTnpjUldKNEwzK0NtNXV3Z2xC?=
+ =?utf-8?B?N3NxUXloOWhlSlByTlRJSWhyRExaZkROY1ZuNmZUKy9mNllpMEo4STJPS2hq?=
+ =?utf-8?B?SjVLbmh2ZEJsMUZ4Z09vSEZGakdOKzU2NEtVTWY1SndQMzFRQ0hUYU95aS8w?=
+ =?utf-8?B?Z29aOGh6M0htS1JUeldQM21hWVZLSzhISkk4Y05menVNamRjZ1JuMkZBcFg0?=
+ =?utf-8?B?eVRaNm9qeGZDckJkYU5CV3JWMU5TSkhXdktzU2c3YSt2QXM0aXpWbHU2b2ta?=
+ =?utf-8?B?ZzdKa3ZHNmw3a0FuMDVGSWNDSzVqLzhrdHZUQ2IrajU1NzlMUGx5ZFdDV01L?=
+ =?utf-8?B?cGUwYXVCY0xNa3FhamFhZE5UQjBCVlJrTHpPMkpWcWQ3U3EyeEdKRDd1Q2wx?=
+ =?utf-8?B?SllZNTd2ZlNLbGRiajJkOTBwNFNHYjdEV1lhbEZGVE83UDBVaFFJd1VYR3hV?=
+ =?utf-8?B?Q1k4MVNsTHhKL0hPTDdsZ0hCVkhvNUI5dlh6TE5VQWJ1Vm9PbXlDdHlIc28z?=
+ =?utf-8?B?ZXBvdjZxMzg0eS9lelJMK0RuUmZpMnZFRlgzSnZYOW8zV1FLNklZTkx1QlEy?=
+ =?utf-8?B?U0k3M05zd3F5WTlvSDlBOVJqWnJjZzVheVEzdWkxcllQMnJJVDNsTkI1RVhF?=
+ =?utf-8?B?UnNpT3VEZEFOakJsc2VIdk5kWDNzUWx1YVlMdEUvSXFOZFpnV1RZcmo3V1Fx?=
+ =?utf-8?B?c285YXFKUmNOQm5wUDIvS1llSmlOaVM3bVArMCt6WnlKeVhWUFpLMVRpUmtL?=
+ =?utf-8?B?MHVkb3FuRkRIZmRSRDU2ZVFSc0RDTWhtbHBzZmNsVkVLVVBuQU9KK0xoZXp1?=
+ =?utf-8?B?WkFWaGluLytXZW5OQlJsMXcvOVN4dm90eS82YjBEbnpVVnN5TXk4TjlPK0Vu?=
+ =?utf-8?B?ZnJFMjBSdGczUFlXV3NNa0dsL1hNdXBwcU5TcWc4aEs2M0xXUEVuTjlERmRQ?=
+ =?utf-8?B?dm5nbTU2RmErSEQ1TTVJOVpSTzNQTVFlU0U4NjFOdlNsWnB2bTBiMXVvL1BT?=
+ =?utf-8?B?L2lOdWtwVWsvamJEZVlCY3FxRitHdm5uK3V4UlFhRXJscGFoS1pGclEyTCtx?=
+ =?utf-8?B?QzB1dS8xZ3oxQUZxa0sxeWFJTzAzZjRtOWw4RVQvQythcVQ0YlpkNjhiQ25i?=
+ =?utf-8?B?b0VFci9XWlN5M3RqZHVsaCtaaXBMcjBneWE2bWtkQVhaQ3p1aFRmMm9FdXpJ?=
+ =?utf-8?B?VDNveGhnYzk0Ky8ycXdYS3UwWUJ4RUJtZnBtSjYvbEhpZndaZyt1cU5sS3Zh?=
+ =?utf-8?B?aXZLQTJjajRKZG5sRW1RNERReUNyeDd0YkpycjhlaEoybzdyWkh6OVRzTms0?=
+ =?utf-8?B?aHdFZlNDNGdWUktlRlc4UVltYndiaXV6STUxMmFQY0NYUDQ5a1h1K1pPdVRB?=
+ =?utf-8?B?TTUxcWVBbnVselhTVFRUTVFxNG5jblhzaFVKd1E1Y1FHZFVQT28zVlNaQ3Jx?=
+ =?utf-8?B?OG5hU0c4N0J3aWFEUGlxeTZzN3Q2bFdTbUNNczd5b01GM1JvQXczWnc2d3Ra?=
+ =?utf-8?B?WTQ3Qm9HcEVwYktPYWExRGEwRzQxWCtNT3U5S2dYVlduZDdYbURjUlJIZzJI?=
+ =?utf-8?B?R015TzBxYVBjQll5OUl1VFlDT0podFRMQnZ1azd3NlZhYzlveTdOd2F2YVI0?=
+ =?utf-8?B?c2h4V3NCVmpxbXVDL0RIMStjZUVGbUNLeWwveHRkRFNrWW0wUGcyYmpDYjdC?=
+ =?utf-8?B?N21Nc0E1M3ZqeWRPVXVNaFFyeHpCajg5bGo2bm85OXBGSFYrK1BJUjV0L0tL?=
+ =?utf-8?B?VjFSUy85dldocnFUcytodHJQTEVwcld4NW5vaUw2NUNRVlkvUzBoVzFUZHVl?=
+ =?utf-8?B?V2hEWVFjYXFTUkNUdXpDekJFSXkrUFE5SENBMFdXSkRBdUNnRWZ0eVFJQVUz?=
+ =?utf-8?Q?BetaxtFEhAQ81i03Ek+9fKL0/h8mSpKMMov+lJvzZBgND?=
+X-MS-Exchange-AntiSpam-MessageData-1: pmynYA7kCspzcg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80e124b0-9283-402f-dd8e-08df574d77c4
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b495514-1882-49a0-db2c-08df574de50d
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:10:34.5343
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 06:13:37.8924
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: C+OCaykTgALsSZRRIYWHhzsN5OgRJj2dMv8aNNWRWgGDKPOH3YvA2aXMW7vdiLY7+YUihaGPRWOuO3XH/Ml+fQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB159464
+X-MS-Exchange-CrossTenant-UserPrincipalName: IotAR3fdsdMSTDKz3tYhFuix0jarolh4SHzkZJzYwVSqrr8mHHDYVoC4Gz9vUna8HgyijmboaWsAzKizlPmBIw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SACPR12MB048696
 
-From: John Hubbard <jhubbard@nvidia.com>
+On Tuesday, December 8, 2026 9:41=E2=80=AFPM Svyatoslav Ryhel wrote:
+> The MIPI DBI bus allows modeling DBI hosts and peripherals using the Linu=
+x
+> driver model. DBI hosts are registered by their respective drivers. Durin=
+g
+> registration, DBI peripherals are created from the device tree nodes
+> provided by the host.
+>=20
+> DBI hosts expose operations that can be used by peripheral drivers to
+> access associated devices.
+>=20
+> This implementation adds support for MIPI DBI Type A and Type B only.
+> Type C support existing in drm_mipi_dbi.c was not altered. The framework
+> is modeled to closely resemble the existing MIPI DSI setup for seamless
+> integration.
+>=20
+> Suggested-by: Mikko Perttunen <mperttunen@nvidia.com> # preliminary sketc=
+h
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  drivers/gpu/drm/Makefile           |   2 +-
+>  drivers/gpu/drm/drm_mipi_dbi_bus.c | 270 +++++++++++++++++++++++++++++
+>  include/drm/drm_mipi_dbi_bus.h     | 148 ++++++++++++++++
+>  3 files changed, 419 insertions(+), 1 deletion(-)
+>  create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+>  create mode 100644 include/drm/drm_mipi_dbi_bus.h
+>=20
+> diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
+> index 2c6bc093a923a..880f0dc930b85 100644
+> --- a/drivers/gpu/drm/Makefile
+> +++ b/drivers/gpu/drm/Makefile
+> @@ -166,7 +166,7 @@ obj-$(CONFIG_DRM_KMS_HELPER) +=3D drm_kms_helper.o
+> =20
+>  obj-y			+=3D tests/
+> =20
+> -obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o
+> +obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o drm_mipi_dbi_bus.o
+>  obj-$(CONFIG_DRM_MIPI_DSI) +=3D drm_mipi_dsi.o
+>  obj-y			+=3D arm/
+>  obj-y			+=3D clients/
+> diff --git a/drivers/gpu/drm/drm_mipi_dbi_bus.c b/drivers/gpu/drm/drm_mip=
+i_dbi_bus.c
+> new file mode 100644
+> index 0000000000000..3362b5d4cd5a6
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_mipi_dbi_bus.c
+> @@ -0,0 +1,270 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * MIPI DBI devices with command transport through parallel interface
+> + *
+> + * Copyright 2026 Mikko Perttunen <mperttunen@nvidia.com>
+> + * Copyright 2026 Svyatoslav Ryhel <clamor95@gmail.com>
+> + */
+> +
+> +#include <linux/err.h>
+> +#include <linux/init.h>
+> +#include <linux/of.h>
+> +#include <linux/of_device.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/slab.h>
+> +
+> +#include <drm/drm_mipi_dbi.h>
+> +#include <drm/drm_mipi_dbi_bus.h>
+> +
+> +/**
+> + * DOC: overview
+> + *
+> + * There are three MIPI DBI implementation types:
+> + *
+> + * A. Motorola 6800-type parallel bus
+> + *
+> + * B. Intel 8080-type parallel bus
+> + *
+> + * C. SPI-type with three options:
+> + *
+> + *    1. 9-bit with the Data/Command signal as the ninth bit
+> + *    2. Same as above, except it is sent as 16 bits
+> + *    3. 8-bit with the Data/Command signal as a separate D/CX pin
+> + *
+> + * This library provides a framework for MIPI Display Bus Interface (DBI=
+)
+> + * compatible display controllers using Type A and Type B. This
+> + * implementation closely matches existing DSI framework behavior to
+> + * allow seamless integration.
+> + *
+> + * Type C options 1 and 3 are covered by drm_mipi_dbi.c with
+> + * mipi_dbi_spi_init().
+> + */
+> +
+> +static int mipi_dbi_bus_probe(struct device *dev)
+> +{
+> +	struct mipi_dbi_driver *drv =3D to_mipi_dbi_driver(dev->driver);
+> +	struct mipi_dbi_device *dbidev =3D to_mipi_dbi_device(dev);
+> +
+> +	if (!drv->probe)
+> +		return 0;
+> +
+> +	return drv->probe(dbidev);
+> +}
+> +
+> +static void mipi_dbi_bus_remove(struct device *dev)
+> +{
+> +	struct mipi_dbi_driver *drv =3D to_mipi_dbi_driver(dev->driver);
+> +	struct mipi_dbi_device *dbidev =3D to_mipi_dbi_device(dev);
+> +
+> +	if (drv->remove)
+> +		drv->remove(dbidev);
+> +}
+> +
+> +static void mipi_dbi_bus_shutdown(struct device *dev)
+> +{
+> +	struct mipi_dbi_driver *drv =3D NULL;
+> +	struct mipi_dbi_device *dbidev;
+> +
+> +	if (dev->driver) {
+> +		drv =3D to_mipi_dbi_driver(dev->driver);
+> +		dbidev =3D to_mipi_dbi_device(dev);
 
-With the switch to the r000 GSP firmware, load-and-execute GMC events
-replaced the command sequences that the r570 GSP-RM sent for the GSP
-sequencer to run, leaving the sequencer module unused.
+'dev' is always valid here, so no need to have the dbidev conversion in=20
+the if -- for the cleanest result, I'd just do
 
-Delete the GSP sequencer module along with its firmware wrapper types,
-RPC event variant, and the post_boot HAL hook. Also remove the
-now-unused `SBufferIter::flush_into_kvec`, as we have `flush_into_kvvec`
-which is a better alternative for future similar uses.
+	struct mipi_dbi_driver *drv =3D to_mipi_dbi_driver(dev->driver);
+	struct mipi_dbi_device *dbidev =3D to_mipi_dbi_device(dev);
 
-Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
----
- drivers/gpu/nova-core/gsp.rs           |   1 -
- drivers/gpu/nova-core/gsp/fw.rs        | 275 -------------------------
- drivers/gpu/nova-core/gsp/hal.rs       |  14 --
- drivers/gpu/nova-core/gsp/hal/tu102.rs |  12 --
- drivers/gpu/nova-core/gsp/load_exec.rs |   2 +-
- drivers/gpu/nova-core/gsp/sequencer.rs | 353 ---------------------------------
- drivers/gpu/nova-core/sbuffer.rs       |  17 --
- 7 files changed, 1 insertion(+), 673 deletions(-)
+	if (drv && drv->shutdown)
+		drv->shutdown(dbidev);
 
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index b96f1ffeac5a..e3cf675d013c 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -25,7 +25,6 @@
- mod logbuffer;
- mod nvkv;
- mod regs;
--mod sequencer;
- 
- use logbuffer::LogBuffers;
- pub(crate) use logbuffer::RetainedLogs;
-diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index edeaa2ae71df..ceabaef8cf87 100644
---- a/drivers/gpu/nova-core/gsp/fw.rs
-+++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -304,7 +304,6 @@ pub(crate) enum MsgFunction {
-     GspInitDone = bindings::NV_VGPU_MSG_EVENT_GSP_INIT_DONE,
-     GspLockdownNotice = bindings::NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE,
-     GspPostNoCat = bindings::NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD,
--    GspRunCpuSequencer = r570_144::NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER,
-     MmuFaultQueued = bindings::NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED,
-     OsErrorLog = bindings::NV_VGPU_MSG_EVENT_OS_ERROR_LOG,
-     PostEvent = bindings::NV_VGPU_MSG_EVENT_POST_EVENT,
-@@ -351,9 +350,6 @@ fn try_from(value: u32) -> Result<MsgFunction> {
-             bindings::NV_VGPU_MSG_EVENT_GSP_INIT_DONE => Ok(MsgFunction::GspInitDone),
-             bindings::NV_VGPU_MSG_EVENT_GSP_LOCKDOWN_NOTICE => Ok(MsgFunction::GspLockdownNotice),
-             bindings::NV_VGPU_MSG_EVENT_GSP_POST_NOCAT_RECORD => Ok(MsgFunction::GspPostNoCat),
--            r570_144::NV_VGPU_MSG_EVENT_GSP_RUN_CPU_SEQUENCER => {
--                Ok(MsgFunction::GspRunCpuSequencer)
--            }
-             bindings::NV_VGPU_MSG_EVENT_MMU_FAULT_QUEUED => Ok(MsgFunction::MmuFaultQueued),
-             bindings::NV_VGPU_MSG_EVENT_OS_ERROR_LOG => Ok(MsgFunction::OsErrorLog),
-             bindings::NV_VGPU_MSG_EVENT_POST_EVENT => Ok(MsgFunction::PostEvent),
-@@ -371,277 +367,6 @@ fn from(value: MsgFunction) -> Self {
-     }
- }
- 
--/// Sequencer buffer opcode for GSP sequencer commands.
--#[derive(Copy, Clone, Debug, PartialEq)]
--#[repr(u32)]
--pub(crate) enum SeqBufOpcode {
--    // Core operation opcodes
--    CoreReset = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET,
--    CoreResume = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME,
--    CoreStart = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START,
--    CoreWaitForHalt = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT,
--
--    // Delay opcode
--    DelayUs = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US,
--
--    // Register operation opcodes
--    RegModify = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY,
--    RegPoll = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL,
--    RegStore = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE,
--    RegWrite = r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE,
--}
--
--impl TryFrom<u32> for SeqBufOpcode {
--    type Error = kernel::error::Error;
--
--    fn try_from(value: u32) -> Result<SeqBufOpcode> {
--        match value {
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESET => {
--                Ok(SeqBufOpcode::CoreReset)
--            }
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_RESUME => {
--                Ok(SeqBufOpcode::CoreResume)
--            }
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_START => {
--                Ok(SeqBufOpcode::CoreStart)
--            }
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_CORE_WAIT_FOR_HALT => {
--                Ok(SeqBufOpcode::CoreWaitForHalt)
--            }
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_DELAY_US => Ok(SeqBufOpcode::DelayUs),
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY => {
--                Ok(SeqBufOpcode::RegModify)
--            }
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL => Ok(SeqBufOpcode::RegPoll),
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_STORE => Ok(SeqBufOpcode::RegStore),
--            r570_144::GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE => Ok(SeqBufOpcode::RegWrite),
--            _ => Err(EINVAL),
--        }
--    }
--}
--
--impl From<SeqBufOpcode> for u32 {
--    fn from(value: SeqBufOpcode) -> Self {
--        // CAST: `SeqBufOpcode` is `repr(u32)` and can thus be cast losslessly.
--        value as u32
--    }
--}
--
--/// Wrapper for GSP sequencer register write payload.
--#[repr(transparent)]
--#[derive(Copy, Clone, Debug)]
--pub(crate) struct RegWritePayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_WRITE);
--
--impl RegWritePayload {
--    /// Returns the register address.
--    pub(crate) fn addr(&self) -> u32 {
--        self.0.addr
--    }
--
--    /// Returns the value to write.
--    pub(crate) fn val(&self) -> u32 {
--        self.0.val
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for RegWritePayload {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for RegWritePayload {}
--
--/// Wrapper for GSP sequencer register modify payload.
--#[repr(transparent)]
--#[derive(Copy, Clone, Debug)]
--pub(crate) struct RegModifyPayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_MODIFY);
--
--impl RegModifyPayload {
--    /// Returns the register address.
--    pub(crate) fn addr(&self) -> u32 {
--        self.0.addr
--    }
--
--    /// Returns the mask to apply.
--    pub(crate) fn mask(&self) -> u32 {
--        self.0.mask
--    }
--
--    /// Returns the value to write.
--    pub(crate) fn val(&self) -> u32 {
--        self.0.val
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for RegModifyPayload {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for RegModifyPayload {}
--
--/// Wrapper for GSP sequencer register poll payload.
--#[repr(transparent)]
--#[derive(Copy, Clone, Debug)]
--pub(crate) struct RegPollPayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_POLL);
--
--impl RegPollPayload {
--    /// Returns the register address.
--    pub(crate) fn addr(&self) -> u32 {
--        self.0.addr
--    }
--
--    /// Returns the mask to apply.
--    pub(crate) fn mask(&self) -> u32 {
--        self.0.mask
--    }
--
--    /// Returns the expected value.
--    pub(crate) fn val(&self) -> u32 {
--        self.0.val
--    }
--
--    /// Returns the timeout in microseconds.
--    pub(crate) fn timeout(&self) -> u32 {
--        self.0.timeout
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for RegPollPayload {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for RegPollPayload {}
--
--/// Wrapper for GSP sequencer delay payload.
--#[repr(transparent)]
--#[derive(Copy, Clone, Debug)]
--pub(crate) struct DelayUsPayload(r570_144::GSP_SEQ_BUF_PAYLOAD_DELAY_US);
--
--impl DelayUsPayload {
--    /// Returns the delay value in microseconds.
--    pub(crate) fn val(&self) -> u32 {
--        self.0.val
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for DelayUsPayload {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for DelayUsPayload {}
--
--/// Wrapper for GSP sequencer register store payload.
--#[repr(transparent)]
--#[derive(Copy, Clone, Debug)]
--pub(crate) struct RegStorePayload(r570_144::GSP_SEQ_BUF_PAYLOAD_REG_STORE);
--
--impl RegStorePayload {
--    /// Returns the register address.
--    pub(crate) fn addr(&self) -> u32 {
--        self.0.addr
--    }
--
--    /// Returns the storage index.
--    #[allow(unused)]
--    pub(crate) fn index(&self) -> u32 {
--        self.0.index
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for RegStorePayload {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for RegStorePayload {}
--
--/// Wrapper for GSP sequencer buffer command.
--#[repr(transparent)]
--pub(crate) struct SequencerBufferCmd(r570_144::GSP_SEQUENCER_BUFFER_CMD);
--
--impl SequencerBufferCmd {
--    /// Returns the opcode as a `SeqBufOpcode` enum, or error if invalid.
--    pub(crate) fn opcode(&self) -> Result<SeqBufOpcode> {
--        self.0.opCode.try_into()
--    }
--
--    /// Returns the register write payload by value.
--    ///
--    /// Returns an error if the opcode is not `SeqBufOpcode::RegWrite`.
--    pub(crate) fn reg_write_payload(&self) -> Result<RegWritePayload> {
--        if self.opcode()? != SeqBufOpcode::RegWrite {
--            return Err(EINVAL);
--        }
--        // SAFETY: Opcode is verified to be `RegWrite`, so union contains valid `RegWritePayload`.
--        Ok(RegWritePayload(unsafe { self.0.payload.regWrite }))
--    }
--
--    /// Returns the register modify payload by value.
--    ///
--    /// Returns an error if the opcode is not `SeqBufOpcode::RegModify`.
--    pub(crate) fn reg_modify_payload(&self) -> Result<RegModifyPayload> {
--        if self.opcode()? != SeqBufOpcode::RegModify {
--            return Err(EINVAL);
--        }
--        // SAFETY: Opcode is verified to be `RegModify`, so union contains valid `RegModifyPayload`.
--        Ok(RegModifyPayload(unsafe { self.0.payload.regModify }))
--    }
--
--    /// Returns the register poll payload by value.
--    ///
--    /// Returns an error if the opcode is not `SeqBufOpcode::RegPoll`.
--    pub(crate) fn reg_poll_payload(&self) -> Result<RegPollPayload> {
--        if self.opcode()? != SeqBufOpcode::RegPoll {
--            return Err(EINVAL);
--        }
--        // SAFETY: Opcode is verified to be `RegPoll`, so union contains valid `RegPollPayload`.
--        Ok(RegPollPayload(unsafe { self.0.payload.regPoll }))
--    }
--
--    /// Returns the delay payload by value.
--    ///
--    /// Returns an error if the opcode is not `SeqBufOpcode::DelayUs`.
--    pub(crate) fn delay_us_payload(&self) -> Result<DelayUsPayload> {
--        if self.opcode()? != SeqBufOpcode::DelayUs {
--            return Err(EINVAL);
--        }
--        // SAFETY: Opcode is verified to be `DelayUs`, so union contains valid `DelayUsPayload`.
--        Ok(DelayUsPayload(unsafe { self.0.payload.delayUs }))
--    }
--
--    /// Returns the register store payload by value.
--    ///
--    /// Returns an error if the opcode is not `SeqBufOpcode::RegStore`.
--    pub(crate) fn reg_store_payload(&self) -> Result<RegStorePayload> {
--        if self.opcode()? != SeqBufOpcode::RegStore {
--            return Err(EINVAL);
--        }
--        // SAFETY: Opcode is verified to be `RegStore`, so union contains valid `RegStorePayload`.
--        Ok(RegStorePayload(unsafe { self.0.payload.regStore }))
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for SequencerBufferCmd {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for SequencerBufferCmd {}
--
--/// Wrapper for GSP run CPU sequencer RPC.
--#[repr(transparent)]
--pub(crate) struct RunCpuSequencer(r570_144::rpc_run_cpu_sequencer_v17_00);
--
--impl RunCpuSequencer {
--    /// Returns the command index.
--    pub(crate) fn cmd_index(&self) -> u32 {
--        self.0.cmdIndex
--    }
--}
--
--// SAFETY: This struct only contains integer types for which all bit patterns are valid.
--unsafe impl FromBytes for RunCpuSequencer {}
--
--// SAFETY: Padding is explicit and will not contain uninitialized data.
--unsafe impl AsBytes for RunCpuSequencer {}
--
- /// Struct containing the arguments required to pass a memory buffer to the GSP
- /// for use during initialisation.
- ///
-diff --git a/drivers/gpu/nova-core/gsp/hal.rs b/drivers/gpu/nova-core/gsp/hal.rs
-index caf249f37445..49f5752cc71a 100644
---- a/drivers/gpu/nova-core/gsp/hal.rs
-+++ b/drivers/gpu/nova-core/gsp/hal.rs
-@@ -41,20 +41,6 @@ fn boot<'gpu>(
-         ctx: &mut GspBootContext<'_, 'gpu>,
-         gsp_fw: &GspFirmware<'gpu>,
-     ) -> Result<Option<super::UnloadBundle<'gpu>>>;
--
--    /// Performs HAL-specific post-GSP boot tasks.
--    ///
--    /// This method is called by the GSP boot code after the GSP is confirmed to be running, and
--    /// after the initialization commands have been pushed onto its queue.
--    #[expect(dead_code)]
--    fn post_boot(
--        &self,
--        _gsp: &Gsp<'_>,
--        _ctx: &mut GspBootContext<'_, '_>,
--        _gsp_fw: &GspFirmware<'_>,
--    ) -> Result {
--        Ok(())
--    }
- }
- 
- /// Returns the names of the firmware files required to boot the GSP of `chipset`, in addition to
-diff --git a/drivers/gpu/nova-core/gsp/hal/tu102.rs b/drivers/gpu/nova-core/gsp/hal/tu102.rs
-index 2c95d178b020..8742910aa623 100644
---- a/drivers/gpu/nova-core/gsp/hal/tu102.rs
-+++ b/drivers/gpu/nova-core/gsp/hal/tu102.rs
-@@ -40,7 +40,6 @@
-             UnloadBundle, //
-         },
-         regs,
--        sequencer::GspSequencer,
-         Gsp,
-         GspBootContext,
-         GspFwWprMeta, //
-@@ -313,17 +312,6 @@ fn boot<'gpu>(
- 
-         Ok(unload_guard.dismiss())
-     }
--
--    fn post_boot(
--        &self,
--        gsp: &Gsp<'_>,
--        ctx: &mut GspBootContext<'_, '_>,
--        gsp_fw: &GspFirmware<'_>,
--    ) -> Result {
--        GspSequencer::run(&gsp.cmdq, ctx, &gsp.libos, gsp_fw.bootloader.app_version)?;
--
--        Ok(())
--    }
- }
- 
- /// The TU102 HAL requires the use of the FWSEC bootloader.
-diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
-index 7d379eb13e02..624f314af8f2 100644
---- a/drivers/gpu/nova-core/gsp/load_exec.rs
-+++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-@@ -75,7 +75,7 @@
- ///   the GSP falcon is not active.
- ///
- /// Errors from the reset of the GSP falcon are propagated as-is.
--pub(super) fn resume_gsp_rm(
-+fn resume_gsp_rm(
-     dev: &device::Device,
-     gsp_falcon: &Falcon<'_, Gsp>,
-     sec2_falcon: &Falcon<'_, Sec2>,
-diff --git a/drivers/gpu/nova-core/gsp/sequencer.rs b/drivers/gpu/nova-core/gsp/sequencer.rs
-deleted file mode 100644
-index 9f2d99739e62..000000000000
---- a/drivers/gpu/nova-core/gsp/sequencer.rs
-+++ /dev/null
-@@ -1,353 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--
--//! GSP Sequencer implementation for Pre-hopper GSP boot sequence.
--
--use core::array;
--
--use kernel::{
--    device,
--    dma::Coherent,
--    io::{
--        poll::read_poll_timeout,
--        Io, //
--    },
--    num::casts::FromSafeCast,
--    prelude::*,
--    time::{
--        delay::fsleep,
--        Delta, //
--    },
--    transmute::FromBytes, //
--};
--
--use crate::{
--    driver::Bar0,
--    falcon::{
--        gsp::Gsp,
--        sec2::Sec2,
--        Falcon, //
--    },
--    gsp::{
--        cmdq::{
--            rpc::MessageFromGsp,
--            Cmdq, //
--        },
--        fw,
--        load_exec,
--        GspBootContext,
--        LibosMemoryRegionInitArgument, //
--    },
--    sbuffer::SBufferIter,
--};
--
--/// GSP Sequencer information containing the command sequence and data.
--struct GspSequence {
--    /// Current command index for error reporting.
--    cmd_index: u32,
--    /// Command data buffer containing the sequence of commands.
--    cmd_data: KVec<u8>,
--}
--
--impl MessageFromGsp for GspSequence {
--    const FUNCTION: fw::MsgFunction = fw::MsgFunction::GspRunCpuSequencer;
--    type InitError = Error;
--    type Message = fw::RunCpuSequencer;
--
--    fn read(
--        msg: &Self::Message,
--        sbuffer: &mut SBufferIter<array::IntoIter<&[u8], 2>>,
--    ) -> Result<Self, Self::InitError> {
--        let cmd_data = sbuffer.flush_into_kvec(GFP_KERNEL)?;
--        Ok(GspSequence {
--            cmd_index: msg.cmd_index(),
--            cmd_data,
--        })
--    }
--}
--
--const CMD_SIZE: usize = size_of::<fw::SequencerBufferCmd>();
--
--/// GSP Sequencer Command types with payload data.
--/// Commands have an opcode and an opcode-dependent struct.
--#[allow(clippy::enum_variant_names)]
--#[derive(Debug)]
--pub(crate) enum GspSeqCmd {
--    RegWrite(fw::RegWritePayload),
--    RegModify(fw::RegModifyPayload),
--    RegPoll(fw::RegPollPayload),
--    DelayUs(fw::DelayUsPayload),
--    RegStore(fw::RegStorePayload),
--    CoreReset,
--    CoreStart,
--    CoreWaitForHalt,
--    CoreResume,
--}
--
--impl GspSeqCmd {
--    /// Creates a new `GspSeqCmd` from raw data returning the command and its size in bytes.
--    pub(crate) fn new(data: &[u8], dev: &device::Device) -> Result<(Self, usize)> {
--        let fw_cmd = fw::SequencerBufferCmd::from_bytes(data).ok_or(EINVAL)?;
--        let opcode_size = core::mem::size_of::<u32>();
--
--        let (cmd, size) = match fw_cmd.opcode()? {
--            fw::SeqBufOpcode::RegWrite => {
--                let payload = fw_cmd.reg_write_payload()?;
--                let size = opcode_size + size_of_val(&payload);
--                (GspSeqCmd::RegWrite(payload), size)
--            }
--            fw::SeqBufOpcode::RegModify => {
--                let payload = fw_cmd.reg_modify_payload()?;
--                let size = opcode_size + size_of_val(&payload);
--                (GspSeqCmd::RegModify(payload), size)
--            }
--            fw::SeqBufOpcode::RegPoll => {
--                let payload = fw_cmd.reg_poll_payload()?;
--                let size = opcode_size + size_of_val(&payload);
--                (GspSeqCmd::RegPoll(payload), size)
--            }
--            fw::SeqBufOpcode::DelayUs => {
--                let payload = fw_cmd.delay_us_payload()?;
--                let size = opcode_size + size_of_val(&payload);
--                (GspSeqCmd::DelayUs(payload), size)
--            }
--            fw::SeqBufOpcode::RegStore => {
--                let payload = fw_cmd.reg_store_payload()?;
--                let size = opcode_size + size_of_val(&payload);
--                (GspSeqCmd::RegStore(payload), size)
--            }
--            fw::SeqBufOpcode::CoreReset => (GspSeqCmd::CoreReset, opcode_size),
--            fw::SeqBufOpcode::CoreStart => (GspSeqCmd::CoreStart, opcode_size),
--            fw::SeqBufOpcode::CoreWaitForHalt => (GspSeqCmd::CoreWaitForHalt, opcode_size),
--            fw::SeqBufOpcode::CoreResume => (GspSeqCmd::CoreResume, opcode_size),
--        };
--
--        if data.len() < size {
--            dev_err!(dev, "Data is not enough for command\n");
--            return Err(EINVAL);
--        }
--
--        Ok((cmd, size))
--    }
--}
--
--/// GSP Sequencer for executing firmware commands during boot.
--pub(crate) struct GspSequencer<'a> {
--    /// `Bar0` for register access.
--    bar: Bar0<'a>,
--    /// SEC2 falcon for core operations.
--    sec2_falcon: &'a Falcon<'a, Sec2>,
--    /// GSP falcon for core operations.
--    gsp_falcon: &'a Falcon<'a, Gsp>,
--    /// LibOS memory region init arguments.
--    libos: &'a Coherent<'a, [LibosMemoryRegionInitArgument]>,
--    /// Bootloader application version.
--    bootloader_app_version: u32,
--    /// Device for logging.
--    dev: &'a device::Device,
--}
--
--impl fw::RegWritePayload {
--    fn run(&self, sequencer: &GspSequencer<'_>) -> Result {
--        let addr = usize::from_safe_cast(self.addr());
--
--        sequencer.bar.try_write32(self.val(), addr)
--    }
--}
--
--impl fw::RegModifyPayload {
--    fn run(&self, sequencer: &GspSequencer<'_>) -> Result {
--        let addr = usize::from_safe_cast(self.addr());
--
--        sequencer.bar.try_read32(addr).and_then(|val| {
--            sequencer
--                .bar
--                .try_write32((val & !self.mask()) | self.val(), addr)
--        })
--    }
--}
--
--impl fw::RegPollPayload {
--    fn run(&self, sequencer: &GspSequencer<'_>) -> Result {
--        let addr = usize::from_safe_cast(self.addr());
--
--        // Default timeout to 4 seconds.
--        let timeout_us = if self.timeout() == 0 {
--            4_000_000
--        } else {
--            i64::from(self.timeout())
--        };
--
--        // First read.
--        sequencer.bar.try_read32(addr)?;
--
--        // Poll the requested register with requested timeout.
--        read_poll_timeout(
--            || sequencer.bar.try_read32(addr),
--            |current| (current & self.mask()) == self.val(),
--            Delta::ZERO,
--            Delta::from_micros(timeout_us),
--        )
--        .map(|_| ())
--    }
--}
--
--impl fw::DelayUsPayload {
--    fn run(&self, _sequencer: &GspSequencer<'_>) -> Result {
--        fsleep(Delta::from_micros(i64::from(self.val())));
--        Ok(())
--    }
--}
--
--impl fw::RegStorePayload {
--    fn run(&self, sequencer: &GspSequencer<'_>) -> Result {
--        let addr = usize::from_safe_cast(self.addr());
--
--        sequencer.bar.try_read32(addr).map(|_| ())
--    }
--}
--
--impl GspSeqCmd {
--    fn run(&self, seq: &GspSequencer<'_>) -> Result {
--        match self {
--            GspSeqCmd::RegWrite(cmd) => cmd.run(seq),
--            GspSeqCmd::RegModify(cmd) => cmd.run(seq),
--            GspSeqCmd::RegPoll(cmd) => cmd.run(seq),
--            GspSeqCmd::DelayUs(cmd) => cmd.run(seq),
--            GspSeqCmd::RegStore(cmd) => cmd.run(seq),
--            GspSeqCmd::CoreReset => {
--                seq.gsp_falcon.reset()?;
--                seq.gsp_falcon.dma_reset();
--                Ok(())
--            }
--            GspSeqCmd::CoreStart => {
--                seq.gsp_falcon.start()?;
--                Ok(())
--            }
--            GspSeqCmd::CoreWaitForHalt => {
--                seq.gsp_falcon.wait_till_halted()?;
--                Ok(())
--            }
--            GspSeqCmd::CoreResume => {
--                // At this point, 'SEC2-RTOS' has been loaded into SEC2 by the sequencer
--                // but neither SEC2-RTOS nor GSP-RM is running yet. This part of the
--                // sequencer will start both.
--                load_exec::resume_gsp_rm(
--                    seq.dev,
--                    seq.gsp_falcon,
--                    seq.sec2_falcon,
--                    seq.libos.dma_address(),
--                    seq.bootloader_app_version,
--                )
--            }
--        }
--    }
--}
--
--/// Iterator over GSP sequencer commands.
--struct GspSeqIter<'a> {
--    /// Command data buffer.
--    cmd_data: &'a [u8],
--    /// Current position in the buffer.
--    current_offset: usize,
--    /// Total number of commands to process.
--    total_cmds: u32,
--    /// Number of commands processed so far.
--    cmds_processed: u32,
--    /// Device for logging.
--    dev: &'a device::Device,
--}
--
--impl<'a> GspSeqIter<'a> {
--    fn new(seq: &'a GspSequence, dev: &'a device::Device) -> Self {
--        Self {
--            cmd_data: &seq.cmd_data,
--            current_offset: 0,
--            total_cmds: seq.cmd_index,
--            cmds_processed: 0,
--            dev,
--        }
--    }
--}
--
--impl<'a> Iterator for GspSeqIter<'a> {
--    type Item = Result<GspSeqCmd>;
--
--    fn next(&mut self) -> Option<Self::Item> {
--        // Stop if we've processed all commands or reached the end of data.
--        if self.cmds_processed >= self.total_cmds || self.current_offset >= self.cmd_data.len() {
--            return None;
--        }
--
--        // Check if we have enough data for opcode.
--        if self.current_offset + core::mem::size_of::<u32>() > self.cmd_data.len() {
--            return Some(Err(EIO));
--        }
--
--        let offset = self.current_offset;
--
--        // Handle command creation based on available data,
--        // zero-pad if necessary (since last command may not be full size).
--        let mut buffer = [0u8; CMD_SIZE];
--        let copy_len = if offset + CMD_SIZE <= self.cmd_data.len() {
--            CMD_SIZE
--        } else {
--            self.cmd_data.len() - offset
--        };
--        buffer[..copy_len].copy_from_slice(&self.cmd_data[offset..offset + copy_len]);
--        let cmd_result = GspSeqCmd::new(&buffer, self.dev);
--
--        cmd_result.map_or_else(
--            |_err| {
--                dev_err!(self.dev, "Error parsing command at offset {}\n", offset);
--                None
--            },
--            |(cmd, size)| {
--                self.current_offset += size;
--                self.cmds_processed += 1;
--                Some(Ok(cmd))
--            },
--        )
--    }
--}
--
--impl<'a> GspSequencer<'a> {
--    pub(crate) fn run(
--        cmdq: &Cmdq<'_>,
--        ctx: &'a GspBootContext<'_, '_>,
--        libos: &'a Coherent<'a, [LibosMemoryRegionInitArgument]>,
--        bootloader_app_version: u32,
--    ) -> Result {
--        let seq_info = cmdq.await_rpc_msg::<GspSequence>()?;
--
--        let sequencer = GspSequencer {
--            bar: ctx.bar,
--            sec2_falcon: ctx.sec2_falcon,
--            gsp_falcon: ctx.gsp_falcon,
--            libos,
--            bootloader_app_version,
--            dev: ctx.dev(),
--        };
--
--        dev_dbg!(sequencer.dev, "Running CPU Sequencer commands\n");
--
--        for cmd_result in GspSeqIter::new(&seq_info, sequencer.dev) {
--            match cmd_result {
--                Ok(cmd) => cmd.run(&sequencer)?,
--                Err(e) => {
--                    dev_err!(
--                        sequencer.dev,
--                        "Error running command at index {}\n",
--                        seq_info.cmd_index
--                    );
--                    return Err(e);
--                }
--            }
--        }
--
--        dev_dbg!(
--            sequencer.dev,
--            "CPU Sequencer commands completed successfully\n"
--        );
--        Ok(())
--    }
--}
-diff --git a/drivers/gpu/nova-core/sbuffer.rs b/drivers/gpu/nova-core/sbuffer.rs
-index 3cc77d114a18..2cc9b430bc2b 100644
---- a/drivers/gpu/nova-core/sbuffer.rs
-+++ b/drivers/gpu/nova-core/sbuffer.rs
-@@ -161,23 +161,6 @@ pub(crate) fn read_exact(&mut self, mut dst: &mut [u8]) -> Result {
-         Ok(())
-     }
- 
--    /// Read all the remaining data into a [`KVec`].
--    ///
--    /// `self` will be empty after this operation.
--    pub(crate) fn flush_into_kvec(&mut self, flags: kernel::alloc::Flags) -> Result<KVec<u8>> {
--        let mut buf = KVec::<u8>::new();
--
--        if let Some(slice) = core::mem::take(&mut self.cur_slice) {
--            buf.extend_from_slice(slice, flags)?;
--        }
--        for slice in &mut self.slices {
--            buf.extend_from_slice(slice, flags)?;
--        }
--
--        Ok(buf)
--    }
--}
--
- impl<'a, I> SBufferIter<I>
- where
-     I: Iterator<Item = &'a [u8]> + Clone,
+and for good measure add a NULL check in to_mipi_dbi_driver
 
--- 
-2.56.1
+	if (!driver)
+		return NULL;
+
+	return container_of(driver, struct mipi_dbi_driver, driver);
+
+That's not technically required since the driver field is the first=20
+field, but it'll prevent any damage if that happens not to be true at=20
+some point.
+
+However, the current version also works so either way
+
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+
+> +	}
+> +
+> +	if (drv && drv->shutdown)
+> +		drv->shutdown(dbidev);
+> +}
+> +
+> +static const struct bus_type mipi_dbi_bus_type =3D {
+> +	.name =3D "mipi-dbi",
+> +	.match =3D of_driver_match_device,
+> +	.uevent =3D of_device_uevent_modalias,
+> +	.probe =3D mipi_dbi_bus_probe,
+> +	.remove =3D mipi_dbi_bus_remove,
+> +	.shutdown =3D mipi_dbi_bus_shutdown,
+> +};
+> +
+> +static void mipi_dbi_device_release(struct device *dev)
+> +{
+> +	of_node_put(dev->of_node);
+> +	kfree(to_mipi_dbi_device(dev));
+> +}
+> +
+> +static void mipi_dbi_device_unregister(void *data)
+> +{
+> +	struct device *dev =3D data;
+> +
+> +	of_node_clear_flag(dev->of_node, OF_POPULATED);
+> +	device_unregister(dev);
+> +}
+> +
+> +/**
+> + * devm_mipi_dbi_device_register() - create a managed peripheral MIPI DB=
+I
+> + *				     Type A or B device.
+> + * @dev: device to tie the MIPI-DBI device lifetime to
+> + * @host: DBI host to which this device is connected
+> + * @np: device tree node associated with the panel MIPI DBI device
+> + *
+> + * This function is called by DBI host driver to create panel device.
+> + * It automatically calls mipi_dbi_device_unregister() when @dev is
+> + * unbound. It does not automatically free passed device node pointer,
+> + * it must be put manually.
+> + *
+> + * Returns:
+> + * A pointer to the newly created MIPI DBI device, or, an error pointer.
+> + */
+> +struct mipi_dbi_device *
+> +devm_mipi_dbi_device_register(struct device *dev, struct mipi_dbi_host *=
+host,
+> +			      struct device_node *np)
+> +{
+> +	struct mipi_dbi_device *dbidev;
+> +	int ret;
+> +
+> +	if (!host || !host->dev || !host->dbi || !host->dbi->command ||
+> +	    !host->ops || !host->ops->attach || !host->ops->detach || !np)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	if (!of_device_is_available(np))
+> +		return ERR_PTR(-ENODEV);
+> +
+> +	dbidev =3D kzalloc_obj(*dbidev);
+> +	if (!dbidev)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	if (of_node_test_and_set_flag(np, OF_POPULATED)) {
+> +		kfree(dbidev);
+> +		return ERR_PTR(-EBUSY);
+> +	}
+> +
+> +	dbidev->host =3D host;
+> +	dbidev->dbi =3D host->dbi;
+> +	device_initialize(&dbidev->dev);
+> +	dbidev->dev.parent =3D host->dev;
+> +	dbidev->dev.bus =3D &mipi_dbi_bus_type;
+> +	dbidev->dev.release =3D mipi_dbi_device_release;
+> +	device_set_node(&dbidev->dev, of_fwnode_handle(of_node_get(np)));
+> +
+> +	ret =3D dev_set_name(&dbidev->dev, "%s:%s", dev_name(host->dev), np->fu=
+ll_name);
+> +	if (ret)
+> +		goto put_device;
+> +
+> +	ret =3D device_add(&dbidev->dev);
+> +	if (ret)
+> +		goto put_device;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, mipi_dbi_device_unregister,
+> +				       &dbidev->dev);
+> +	if (ret)
+> +		return ERR_PTR(ret);
+> +
+> +	return dbidev;
+> +
+> +put_device:
+> +	of_node_clear_flag(np, OF_POPULATED);
+> +	put_device(&dbidev->dev);
+> +	return ERR_PTR(ret);
+> +}
+> +EXPORT_SYMBOL_GPL(devm_mipi_dbi_device_register);
+> +
+> +static void mipi_dbi_detach(void *data)
+> +{
+> +	struct mipi_dbi_device *dbidev =3D data;
+> +
+> +	dbidev->host->ops->detach(dbidev->host, dbidev);
+> +	dbidev->attached =3D false;
+> +}
+> +
+> +/**
+> + * devm_mipi_dbi_attach() - managed attach of peripheral DBI device to i=
+ts MIPI
+> + *			    DBI Type A or B devices.
+> + * @dev: device to tie the MIPI-DBI device lifetime to
+> + * @dbidev: DBI peripheral
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int devm_mipi_dbi_attach(struct device *dev, struct mipi_dbi_device *dbi=
+dev)
+> +{
+> +	int ret;
+> +
+> +	if (dbidev->attached)
+> +		return -EBUSY;
+> +
+> +	ret =3D dbidev->host->ops->attach(dbidev->host, dbidev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	dbidev->attached =3D true;
+> +	return devm_add_action_or_reset(dev, mipi_dbi_detach, dbidev);
+> +}
+> +EXPORT_SYMBOL_GPL(devm_mipi_dbi_attach);
+> +
+> +/**
+> + * mipi_dbi_write_buffer_multi() - mipi_dbi_command() w/ accum_err but f=
+or
+> + *				   MIPI DBI Type A and B
+> + * @ctx: context for multiple DBI transactions
+> + * @cmd: command to be sent
+> + * @data: buffer containing data to be transmitted
+> + * @len: size of transmission buffer
+> + *
+> + * Acts like mipi_dbi_command() for MIPI DBI Type C but for Types A and =
+B
+> + * and deals with errors in a way that makes it convenient to make sever=
+al
+> + * calls in a row.
+> + */
+> +void mipi_dbi_write_buffer_multi(struct mipi_dbi_multi_context *ctx,
+> +				 u8 cmd, const u8 *data, size_t len)
+> +{
+> +	struct mipi_dbi_device *dbidev =3D ctx->dbidev;
+> +	struct device *dev =3D &dbidev->dev;
+> +	int ret;
+> +
+> +	if (ctx->accum_err)
+> +		return;
+> +
+> +	ret =3D mipi_dbi_command_stackbuf(dbidev->dbi, cmd, data, len);
+> +	if (ret < 0) {
+> +		ctx->accum_err =3D ret;
+> +		dev_err(dev, "sending dcs data %*ph failed: %d\n",
+> +			(int)len, data, ctx->accum_err);
+> +	}
+> +}
+> +EXPORT_SYMBOL(mipi_dbi_write_buffer_multi);
+> +
+> +/**
+> + * __mipi_dbi_driver_register() - register a driver for MIPI DBI Type A =
+or B devices.
+> + * @drv: DBI driver structure
+> + * @owner: owner module
+> + *
+> + * Return: 0 on success or a negative error code on failure.
+> + */
+> +int __mipi_dbi_driver_register(struct mipi_dbi_driver *drv, struct modul=
+e *owner)
+> +{
+> +	drv->driver.bus =3D &mipi_dbi_bus_type;
+> +	drv->driver.owner =3D owner;
+> +
+> +	return driver_register(&drv->driver);
+> +}
+> +EXPORT_SYMBOL_GPL(__mipi_dbi_driver_register);
+> +
+> +/**
+> + * mipi_dbi_driver_unregister() - unregister a driver for MIPI DBI Type =
+A or B devices.
+> + * @drv: DBI driver structure
+> + */
+> +void mipi_dbi_driver_unregister(struct mipi_dbi_driver *drv)
+> +{
+> +	driver_unregister(&drv->driver);
+> +}
+> +EXPORT_SYMBOL_GPL(mipi_dbi_driver_unregister);
+> +
+> +static int __init mipi_dbi_bus_init(void)
+> +{
+> +	return bus_register(&mipi_dbi_bus_type);
+> +}
+> +subsys_initcall(mipi_dbi_bus_init);
+> +
+> +static void __exit mipi_dbi_bus_exit(void)
+> +{
+> +	bus_unregister(&mipi_dbi_bus_type);
+> +}
+> +module_exit(mipi_dbi_bus_exit);
+> +
+> +MODULE_DESCRIPTION("MIPI DBI devices with command transport through para=
+llel interface");
+> +MODULE_LICENSE("GPL");
+> diff --git a/include/drm/drm_mipi_dbi_bus.h b/include/drm/drm_mipi_dbi_bu=
+s.h
+> new file mode 100644
+> index 0000000000000..559793a31c0a1
+> --- /dev/null
+> +++ b/include/drm/drm_mipi_dbi_bus.h
+> @@ -0,0 +1,148 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +/*
+> + * MIPI DBI devices with command transport through parallel interface
+> + *
+> + * Copyright 2026 Mikko Perttunen <mperttunen@nvidia.com>
+> + * Copyright 2026 Svyatoslav Ryhel <clamor95@gmail.com>
+> + */
+> +
+> +#ifndef __DRM_MIPI_DBI_BUS_H__
+> +#define __DRM_MIPI_DBI_BUS_H__
+> +
+> +#include <linux/device.h>
+> +#include <linux/module.h>
+> +
+> +struct device_node;
+> +struct mipi_dbi;
+> +struct mipi_dbi_device;
+> +struct mipi_dbi_host;
+> +
+> +/**
+> + * struct mipi_dbi_host_ops - DBI bus operations for MIPI DBI Type A and=
+ B.
+> + * @attach: attach DBI device to DBI host
+> + * @detach: detach DBI device from DBI host
+> + */
+> +struct mipi_dbi_host_ops {
+> +	int (*attach)(struct mipi_dbi_host *host, struct mipi_dbi_device *dev);
+> +	void (*detach)(struct mipi_dbi_host *host, struct mipi_dbi_device *dev)=
+;
+> +};
+> +
+> +/**
+> + * struct mipi_dbi_host - DBI host device for MIPI DBI Type A and B.
+> + * @dev: driver model device node for this DBI host
+> + * @dbi: MIPI DBI interface
+> + * @ops: DBI host operations
+> + */
+> +struct mipi_dbi_host {
+> +	struct device *dev;
+> +	struct mipi_dbi *dbi;
+> +	const struct mipi_dbi_host_ops *ops;
+> +};
+> +
+> +/**
+> + * struct mipi_dbi_device - DBI peripheral device for MIPI DBI Type A an=
+d B.
+> + *			    This structure describes a peripheral DBI device,
+> + *			    an endpoint for DCS commands and video data, and must
+> + *			    be paired with a DBI host device for MIPI DBI Type A
+> + *			    and B. This layout is built to closely resemble
+> + *			    the DSI framework.
+> + *
+> + *			    If your device is MIPI DBI Type C (with an SPI
+> + *			    control bus) and incorporates DBI within, you
+> + *			    should use the mipi_dbi_dev structure and Type C
+> + *			    framework from drm_mipi_dbi.c.
+> + * @dev: driver model device node for this peripheral
+> + * @dbi: MIPI DBI interface
+> + * @host: DBI host for this peripheral
+> + * @attached: the DBI device has been successfully attached
+> + */
+> +struct mipi_dbi_device {
+> +	struct device dev;
+> +	struct mipi_dbi *dbi;
+> +	struct mipi_dbi_host *host;
+> +	bool attached;
+> +};
+> +
+> +/**
+> + * struct mipi_dbi_multi_context - Context to call multiple MIPI DBI fun=
+cs in a row
+> + * @dbidev: Pointer to the peripheral MIPI DBI Type A and B device
+> + * @accum_err: Storage for the accumulated error over the multiple calls
+> + *	       Init to 0. If a function encounters an error then the error co=
+de
+> + *	       will be stored here. If you call a function and this points to=
+ a
+> + *	       non-zero value then the function will be a noop. This allows c=
+alling
+> + *	       a function many times in a row and just checking the error at =
+the
+> + *	       end to see if any of them failed.
+> + */
+> +
+> +struct mipi_dbi_multi_context {
+> +	struct mipi_dbi_device *dbidev;
+> +	int accum_err;
+> +};
+> +
+> +#define to_mipi_dbi_device(__dev)	container_of_const(__dev, struct mipi_=
+dbi_device, dev)
+> +
+> +void mipi_dbi_write_buffer_multi(struct mipi_dbi_multi_context *ctx,
+> +				 u8 cmd, const u8 *data, size_t len);
+> +
+> +/**
+> + * mipi_dbi_write_seq_multi() - transmit a command with payload
+> + *
+> + * This macro will print errors for you and error handling is optimized =
+for
+> + * callers that call this multiple times in a row.
+> + *
+> + * @ctx: context for multiple DBI transactions
+> + * @cmd: command to be sent
+> + * @seq: buffer containing data to be transmitted
+> + */
+> +#define mipi_dbi_write_seq_multi(ctx, cmd, seq...)				\
+> +	do {									\
+> +		static const u8 d[] =3D { seq };					\
+> +		mipi_dbi_write_buffer_multi(ctx, cmd, d, ARRAY_SIZE(d));	\
+> +	} while (0)
+> +
+> +struct mipi_dbi_device *
+> +devm_mipi_dbi_device_register(struct device *dev, struct mipi_dbi_host *=
+host,
+> +			      struct device_node *np);
+> +int devm_mipi_dbi_attach(struct device *dev, struct mipi_dbi_device *dbi=
+dev);
+> +
+> +/**
+> + * struct mipi_dbi_driver - DBI driver for MIPI DBI Type A and B.
+> + * @driver: device driver model driver
+> + * @probe: callback for device binding
+> + * @remove: callback for device unbinding
+> + * @shutdown: called at shutdown time to quiesce the device
+> + */
+> +struct mipi_dbi_driver {
+> +	struct device_driver driver;
+> +	int (*probe)(struct mipi_dbi_device *dbi);
+> +	void (*remove)(struct mipi_dbi_device *dbi);
+> +	void (*shutdown)(struct mipi_dbi_device *dbi);
+> +};
+> +
+> +static inline struct mipi_dbi_driver *
+> +to_mipi_dbi_driver(struct device_driver *driver)
+> +{
+> +	return container_of(driver, struct mipi_dbi_driver, driver);
+> +}
+> +
+> +static inline void *mipi_dbi_get_drvdata(const struct mipi_dbi_device *d=
+bi)
+> +{
+> +	return dev_get_drvdata(&dbi->dev);
+> +}
+> +
+> +static inline void mipi_dbi_set_drvdata(struct mipi_dbi_device *dbi, voi=
+d *data)
+> +{
+> +	dev_set_drvdata(&dbi->dev, data);
+> +}
+> +
+> +int __mipi_dbi_driver_register(struct mipi_dbi_driver *drv, struct modul=
+e *owner);
+> +void mipi_dbi_driver_unregister(struct mipi_dbi_driver *drv);
+> +
+> +#define mipi_dbi_driver_register(driver) \
+> +	__mipi_dbi_driver_register(driver, THIS_MODULE)
+> +
+> +#define module_mipi_dbi_driver(__mipi_dbi_driver) \
+> +	module_driver(__mipi_dbi_driver, mipi_dbi_driver_register, \
+> +			mipi_dbi_driver_unregister)
+> +
+> +#endif /* __DRM_MIPI_DBI_BUS_H__ */
+> --=20
+> 2.53.0
+>=20
+>=20
+
+
+
 
