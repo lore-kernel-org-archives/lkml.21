@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991321;
-	b=Zp9N6dQxapHfR6fh861b0umd80A2KaS254TFjRbtmnbSxi2RtQmpe6I7Sj7QCTyREqN5
-	 X774FVyYh6VlyNFxO3HuhdASEq0njR9090P5FYp585FlLLhar5YCdoPtTcizjgroome6q
-	 H+av6LVx2RYUhLMaCe3Y1lWCjz7mawVAGhJ7Ql5aCYQB/NVwYEzkfDbXnITx+ror/rYMv
-	 GxsWxCGFeKug9F/+q9qsNH7oil+v6rtIscQctOanUiebsrwpkm+6/B23XeV2YPIvVdhsu
-	 upQ5+booEOUHT+1UKUXZwUJ4U+LxReeXXFcOfbRu2y3md/BFuq6t9aiquXJvb34mc7Q==
+	t=1796991326;
+	b=SVOYo0rvcYtsEYL2NBgkrixmiPtAWAc8EcXkMCXpAVsDadFv5RXaaGt1fKo0ndD+MCJS
+	 lI66CFtl3ceMAuBKbGR5MmA15uKfOCpT3g1yHh53x1oGHHy5eY2Yi9JUzV/yEVzY65LtJ
+	 inzLe3DC0VkZ0ESQoui7LJixe10QMoJGor/SmW7HNVpYgNP3zMVctMSk4nbsRHcd7Ojv8
+	 9LDygjvuZg//COuO3n94VdmWuAdLvK/z2Bm85RcjMO4qPX8YXVNRsQpZCQjt2f+USSj7K
+	 queXUPlDyxDzB/QHJ73Y7FzK+MScxUePWTUD0gtODeZQstDRuRCe9HCuT2sKEDev+Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991321;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=jTo2TLxmO7IjloSOtCd2nxORv5FbM5f1mgZZ5+lA0Gg=;
-	b=w1f22+ofu0nuUAMkHs454zFI6Ox3pzU2QKc+e/WvCZEAzBBkdoDmxYdyHeDXOttHc9pY
-	 B4utLtgDx1+IqBVfTFr5erkav/fpIghxC829FgWUK+3vxZvcD77b6aE2vJHhC0c6ahTUl
-	 zsKbi1MeW4nhIdX5VVHp40ZzfKeNvhrDnHWf2gC7J+wcgG1SvmSN94s/3zriFH66q7BOQ
-	 T16isnOyafwdFBv3C6cZa8SUoZQ1UsFEmGy/bynk6erCWQ946cxFoPkti6+qt/TlL0Fg5
-	 2/YmYBH8jxm1vfmhRRoEcPSAPOMpRw4/9xBK1c8M2P63xMXvGhfBhxc/vZo/SY4GF/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991326;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=6Q1DAHU7fwVHnsTJmEDHIb/AJpJ1Xrs9dPh5Vq0CXZo=;
+	b=IB2cHd0aK1x3qkV9jTedYOCzj5kWOGV6WB7WvvO8HzUKd/ByWhSicowiGKtvbRudPLbs
+	 VxatYMMDAEWf10RzCsG5oV8xyG06eN5FIh5rMpQ/Q0ngWLWdCB8UpMMMWiQ5T+xH08GTD
+	 i+5ZHLmUY/W9eJzfUZgl0ciMtrc7e9wCrb9+n6AfWgxrVAmXfEsMq3wACrmIGu6KF1CuU
+	 NbmyAWYTtFfh/tpc0xFN+NtTFPRK9qSLKkLkBJXzr07OuJAlv2oGvhDXCDcqMBjovIKLh
+	 K9jaRXz36mRkQ604IVkvZwkfq4hM+bA1bj9B2IxJQVAd9rIwD7FsOKtC3lKMJtIuZ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=XWcsid79;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRM+bjI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8638A606A33A;
-	Fri, 11 Dec 2026 12:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8638A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E36E606A327;
+	Fri, 11 Dec 2026 12:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=XWcsid79
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=jTo2TLxmO7IjloSOtCd2nxORv5FbM5f1mgZZ5+lA0Gg=; 
-	b=XWcsid79xGTTGMYMsLFNfZpA7StqnILtKMQfKJiBqzBTkBcxTzmxprS9IAUVSRTwRvJDYCVa33L
-	R8NEUxrOUHId3pf0qCsiMxNKS1AOAPCWEqsAxF3g4W1NbcrFrOMB8DSGlXv8vofmugEkK5ideouXh
-	Du+9V9LA0kglaoyG6qvZvm59fWVAiyA8iCRCSvND4X8JFgmH5ybC9/OC3HQ8jK+Qzr3DYHTVXaxxh
-	Z3dYrQzHFlnXVeRCERWj1vV7i8bIABz/xV0zu/I+7IwrW1Ql99aY6rE9QAvs1eHRjMfTbMWURKpYl
-	ZjfZlVabbZq9Xl5pglOUaQcfZe341ptPvZPg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzWv-000000082gw-278c;
-	Fri, 11 Dec 2026 20:15:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:15:17 +0800
-Date: Fri, 11 Dec 2026 20:15:17 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Thorsten Blum <blum@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5] crypto: atmel-ecc - fix missing ECDH public key
- validation
-Message-ID: <axvpVUecKhLJX1go@gondor.apana.org.au>
-References: <20261130124327.200984-1-rc4d5a@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRM+bjI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FDD1F00A11;
+	Fri, 11 Dec 2026 12:15:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991325;
+	bh=6Q1DAHU7fwVHnsTJmEDHIb/AJpJ1Xrs9dPh5Vq0CXZo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ExRM+bjIg8OvM3wY/yS+h8qDB0AhYO/uRRS5H/zYWB6nXiI7RllzDGWgZTLnqZjks
+	 H+BPYUIctAOeCD+P8y3m8beA612x0EWgAxiFkFVviUASoPdiPa5389C6i+wabWRtWj
+	 zuB8DSWny53zSkR15pc36F2tG/1rGrSokstoOYBcVlwAtR6QF4nABSM6IWF2OZ5PiK
+	 QRNW7mHNPXEKYQSMm8TrfkJh3l4QvLOazzEt9c/3lJmwpHpFxBL6TVZtt4HTL8JrZa
+	 OlbPsviFGdnBIZdxayHAICTk4YFIxLMu9iD0OMsFoHNrIiyDmyfqLRw/WWMyRlqFzP
+	 By+e0smOZSquw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	David Heidelberg <david@ixit.cz>,
+	Shikha Singh <shikha.singh@st.com>,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	oe-linux-nfc@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 05/10] nfc: st95hf: Validate response lengths before accessing payload
+Date: Fri, 11 Dec 2026 12:13:28 +0000
+Message-ID: <20261211121434.3632213-6-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
+References: <20261211121434.3632213-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,82 +62,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130124327.200984-1-rc4d5a@protonmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 12:43:51PM +0000, Ryan Prinz wrote:
-> atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
-> to the ATECC508A/608A/608B secure element without software validation;
-> only req->src_len is checked.
-> 
-> Validate the point in software before it reaches the I2C command, the
-> same check crypto_ecdh_shared_secret() performs for the generic
-> "ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
-> and reject the request if it fails.
-> 
-> Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC driver")
-> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-> ---
-> v5: Regenerated the diff and verified. Renamed
-> atmel_ecdh_peer_pubkey_valid() to atmel_ecdh_validate_peer_pubkey(), since
-> it isn't a predicate. Grouped the crypto/internal/* includes together
-> before the other crypto/* includes, each group alphabetized. Removed
-> personal validation claim that could be confused with the vulnerability
-> having been verified on hardware. (Thorsten Blum)
-> 
-> v4: Clarified that the missing check is software validation, since the
-> device may still validate internally in hardware. Reordered the
-> crypto/ includes alphabetically. Dropped the curve-NULL check
-> (ecc_get_curve(ECC_CURVE_NIST_P256) never returns NULL) and the length
-> check (the caller already validates req->src_len). Validate directly
-> from the already-populated ECDH command buffer (work_data->cmd.data)
-> instead of a second sg_copy_to_buffer() from the scatterlist, avoiding
-> the extra copy. (Thorsten Blum)
-> 
-> v3: Shortened the commit message, moving supporting detail below
-> this line. No functional change.
-> 
-> Both implementations register as crypto_kpp "ecdh-nist-p256"; this
-> driver's higher cra_priority (300 vs. the generic implementation's
-> 100) is why it's selected instead whenever an Atmel/Microchip ECC
-> device is bound, so the generic validation never runs for this
-> driver.
-> 
-> v2: Fixed the crypto/ecdh.c function names (ecdh_compute_value() is
-> the registered callback; validation happens in
-> crypto_ecdh_shared_secret()) and dropped the unsupported Bluetooth
-> SMP reachability claim. (Thorsten Blum)
-> 
-> This has not been tested on hardware. The ATECC608A-TFLXTLS datasheet
-> (Microchip DS40002138A) describes the ECDH command (opcode 0x43)
-> combining the stored private key with the input coordinates directly,
-> with no on-curve or range check documented. Its "Public Key
-> Validation Support" feature is the Verify command's
-> Validate/ValidateExternal modes (AN8932), which validate a
-> persistently stored key against a certificate chain at provisioning
-> time, which is a different operation from validating the ephemeral
-> peer public key given as live input here.
-> 
-> Verified by applying this patch to an unmodified kernel tree and
-> building drivers/crypto/atmel-ecc.o directly (make drivers/crypto/
-> atmel-ecc.o), confirming it compiles cleanly with no new warnings or
-> errors. The point validation reuses ecc_is_pubkey_valid_partial()
-> unmodified, reading X and Y directly out of work_data->cmd.data, which
-> atmel_i2c_init_ecdh_cmd() already documents and populates as
-> big-endian X (32 bytes) || big-endian Y (32 bytes) -- the same layout
-> crypto_ecdh_shared_secret() expects from req->src before this driver
-> ever sees it.
-> 
-> AI Disclosure: An AI assistant was used to assist with the
-> analysis and testing. I take responsibility for this contribution,
-> per Documentation/process/coding-assistants.rst.
-> 
->  drivers/crypto/atmel-ecc.c | 22 ++++++++++++++++++++++
->  1 file changed, 22 insertions(+)
+st95hf_irq_thread_handler(), st95hf_error_handling(), and
+st95hf_response_handler() assume received SPI responses are long enough
+to contain WTX, CRC, ATS, and trailing framing bytes.  Short responses
+such as a 2-byte error reply or truncated tag frame can cause
+out-of-bounds reads, negative indexing into skb_resp->data, and
+unsigned underflow in skb_trim().
 
-Patch applied.  Thanks.
+Validate the response length before indexing into the payload or
+trimming trailing bytes, while preserving 2-byte ST95HF error responses
+such as ST95HF_TIMEOUT_ERROR.
+
+Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
+Closes: https://sashiko.dev/#/bug/linux-dc5823ce-ced2-468b-a4ac-589581c3ba99
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/nfc/st95hf/core.c | 72 +++++++++++++++++++++++++--------------
+ 1 file changed, 46 insertions(+), 26 deletions(-)
+
+diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
+index ed9dfcc29dce..c70d929db0bb 100644
+--- a/drivers/nfc/st95hf/core.c
++++ b/drivers/nfc/st95hf/core.c
+@@ -667,6 +667,8 @@ static int st95hf_error_handling(struct st95hf_context *stcontext,
+ 	switch (stcontext->current_rf_tech) {
+ 	case NFC_DIGITAL_RF_TECH_106A:
+ 		if (stcontext->sendrcv_trflag == TRFLAG_NFCA_STD_FRAME_CRC) {
++			if (res_len < 5)
++				return -EIO;
+ 			error_byte = skb_resp->data[res_len - 3];
+ 			if (error_byte & ST95HF_NFCA_CRC_ERR_MASK) {
+ 				/* CRC error occurred */
+@@ -678,6 +680,8 @@ static int st95hf_error_handling(struct st95hf_context *stcontext,
+ 		break;
+ 	case NFC_DIGITAL_RF_TECH_106B:
+ 	case NFC_DIGITAL_RF_TECH_ISO15693:
++		if (res_len < 3)
++			return -EIO;
+ 		error_byte = skb_resp->data[res_len - 1];
+ 		if (error_byte & ST95HF_NFCB_CRC_ERR_MASK) {
+ 			/* CRC error occurred */
+@@ -712,41 +716,57 @@ static int st95hf_response_handler(struct st95hf_context *stcontext,
+ 
+ 	skb_len = skb_resp->len;
+ 
+-	/* check if it is case of RATS request reply & FWI is present */
+-	if (nfcddev->curr_protocol == NFC_PROTO_ISO14443 && cb_arg->rats &&
+-	    (skb_resp->data[1] & RATS_TB1_PRESENT_MASK)) {
+-		if (skb_resp->data[1] & RATS_TA1_PRESENT_MASK)
+-			stcontext->fwi =
+-				(skb_resp->data[3] & TB1_FWI_MASK) >> 4;
+-		else
+-			stcontext->fwi =
+-				(skb_resp->data[2] & TB1_FWI_MASK) >> 4;
+-
+-		val_mm = cmd_array[CMD_ISO14443A_PROTOCOL_SELECT].cmd_params[3];
+-
+-		result = iso14443_config_fdt(stcontext, val_mm);
+-		if (result) {
+-			dev_err(dev, "error in config_fdt to handle fwi of ATS, error=%d\n",
+-				result);
+-			return result;
+-		}
+-	}
+-	cb_arg->rats = false;
+-
+ 	/* Remove CRC bytes only if received frames data has an eod (CRC) */
+ 	switch (stcontext->current_rf_tech) {
+ 	case NFC_DIGITAL_RF_TECH_106A:
+-		if (stcontext->sendrcv_trflag == TRFLAG_NFCA_STD_FRAME_CRC)
++		if (stcontext->sendrcv_trflag == TRFLAG_NFCA_STD_FRAME_CRC) {
++			if (skb_len < 5)
++				return -EIO;
+ 			skb_trim(skb_resp, (skb_len - 5));
+-		else
++		} else {
++			if (skb_len < 3)
++				return -EIO;
+ 			skb_trim(skb_resp, (skb_len - 3));
++		}
+ 		break;
+ 	case NFC_DIGITAL_RF_TECH_106B:
+ 	case NFC_DIGITAL_RF_TECH_ISO15693:
++		if (skb_len < 3)
++			return -EIO;
+ 		skb_trim(skb_resp, (skb_len - 3));
+ 		break;
+ 	}
+ 
++	skb_len = skb_resp->len;
++
++	/* check if it is case of RATS request reply & FWI is present */
++	if (nfcddev->curr_protocol == NFC_PROTO_ISO14443 && cb_arg->rats) {
++		if (skb_len >= 2 && (skb_resp->data[1] & RATS_TB1_PRESENT_MASK)) {
++			if (skb_resp->data[1] & RATS_TA1_PRESENT_MASK) {
++				if (skb_len < 4)
++					return -EIO;
++				stcontext->fwi =
++					(skb_resp->data[3] & TB1_FWI_MASK) >> 4;
++			} else {
++				if (skb_len < 3)
++					return -EIO;
++				stcontext->fwi =
++					(skb_resp->data[2] & TB1_FWI_MASK) >> 4;
++			}
++
++			val_mm = cmd_array[CMD_ISO14443A_PROTOCOL_SELECT].cmd_params[3];
++
++			result = iso14443_config_fdt(stcontext, val_mm);
++			if (result) {
++				dev_err(dev, "error in config_fdt to handle fwi of ATS, error=%d\n",
++					result);
++				cb_arg->rats = false;
++				return result;
++			}
++		}
++	}
++	cb_arg->rats = false;
++
+ 	return result;
+ }
+ 
+@@ -806,9 +826,9 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 	res_len = st95hf_spi_recv_response(&stcontext->spicontext,
+ 					   skb_resp->data,
+ 					   skb_tailroom(skb_resp));
+-	if (res_len < 0) {
++	if (res_len < 2) {
+ 		dev_err(spidevice, "TISR spi response err = 0x%x\n", res_len);
+-		result = res_len;
++		result = res_len < 0 ? res_len : -EIO;
+ 		goto end;
+ 	}
+ 
+@@ -818,7 +838,7 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 		goto end;
+ 	}
+ 
+-	if (skb_resp->data[2] == WTX_REQ_FROM_TAG) {
++	if (res_len >= 4 && skb_resp->data[2] == WTX_REQ_FROM_TAG) {
+ 		/* Request for new FWT from tag */
+ 		result = st95hf_handle_wtx(stcontext, true, skb_resp->data[3]);
+ 		if (result)
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.56.1.987.g2ec0ab4260-goog
+
