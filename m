@@ -1,94 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797007130;
-	b=Sr1nigS7GHo398EOz7rYMjHYebbfIWe181rXJupLZ/FvQC+80X1GnhR+e9G/qd+z/SwZ
-	 /Yt9wzs1Ea1Dm+AADy7RocWClmVWQxQJkb8GIGSI3rWLtV7cLWU3I0G4Njy3MbGIPOO9S
-	 t3XU/WreV9A4zNPhrBa2+4/TrxlJ3CyrutS2M0y+z7sEH2CH9KlMVaMs6dwtGNPTrbUeL
-	 hFMexEKZMgQr5JPPJuRFDUa61ohyT1slBe2YnZHFKHjQLHlFCbAVf1LG9jtjJVKf9Uj8A
-	 MVti+LbfaqwohAQnxWudVS4UYD9RZFegWLrKc4znWkRAKLD9Lji1Mn8lwj9/vnZBseg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007130;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797007137;
+	b=G97f3ImHzKrFIMXi0mrUT3BgF6nvDT8uVv2BNg7W7IeSyHAHlxkisQLPVFLRzGI1YF+l
+	 +JAerlb7qndspWXZUEcI4JVnH1mLm+iscHlC+vukQFzG9dCGfAypY6oBPVrZIViCNmiIU
+	 WlWkUMrhCkSVscHX0/iIdCm7Km3Ll3i7DM6kSf0qzTrCC9GnlYPG2NuT0Be4tpunaicCX
+	 fofsDf+dg/xSDWVo8UbX9Lc/KWgTLO0Vep3RBZc5eJdIYyRy1Y9C51F13zfJvPgAZpzf5
+	 JVM/Ogd2hC+43Ch3Rsh6mvNClGQRInwuQOjPDWrGhqb25S5pM4d6hRo8DQUxKJvgPNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=xiDyp5qQcV/3cS3OTk8U1zrrElCYQoNAIRI9q+CXrXI=;
-	b=0oWrt3U63fjCi4oXGEeGoKrRv4tetZJ+9sGFla1MU7PmUPteJVXGZzK02lz/H56qihhf
-	 b47h3mQaSeUpieA7uXzd8vBPucy7h5fvI4DTyMrKpmlIdSP8udFbNRlwZ89QUjjb8nFzv
-	 kasWxdvUkoM9eAgBfY3SB2aAqc+zIFOX8qh+Hd4gD1RYgOhHYSBGIo1xvEMEv9aglAZyK
-	 XC6JspI98rwWiyQprPTOdHMSxm+cJMduBB9i6ektJ7Z/GGqU7IzbtS822Oxi+bLxM3kS5
-	 HV3sva/MSWb0Ev+vYrbE5yhoBVH0FHzTPX4tkkw3F+VaF17Ij+o8R2pG8TSNonJZIZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=f1lTzNq9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=rCfDv247zolDm/+i9QmmJ8QoGCqniZ4i/9snvQFmrGY=;
+	b=TZNdty3oUgDd3LvMI4NdJ6YrKX+j+YBVclWNagHiIrL3UDdDbxJ9c2n7Q16V9Vur9WU6
+	 dmpiSW5OcGHCbx43er31KI45tzkbi0bj/wm2c8W003n0XYsCItV1cHGTD6zvAORKbuTeg
+	 V1N3jlOcM9NnX+1Xs9FGruBqRhgP9Oggc3bnr12qNtGaE20NlfAtLG4otBVTglAKtQK8+
+	 mFSf3g7S0OSy21MpOFxJY0NO4yvaS71pKULvjqbSOkgwZO8LYJUZGbiFwdDqHsVq04YIb
+	 CZkfePu/0W4h0Je9jenjn/XY8058WivYosBBfzgZVLY0BzO1CMVG9IebIbjPBferAdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=mzEBGgbz;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02360606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02360606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEE2606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BEE2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=f1lTzNq9
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55ade1de0b4so12047101cf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:38:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797007129; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UfqUGCosCtQ8/F8cm+iHYII8sWDf4M/liw9FVd+FAjawVtQMqwv5Js9tD1Gl1M5d7I
-         p1hPNxTZUAGnepZwM8humxTuguGcv6S/5FoEXxYkezucXWTkABb9BbNJzHZHXuMLKYnT
-         XSSoLch9TTcLdOrL9Z3mPZmy2XWYNir7HFJFAhnY0pC/2h1lwJEACzxxDbe3p7v7p613
-         n4T2wP2ynqIYOcSr2mVxK6vX/c3Zhitu5kKNk51cnDacQ3jkSzXUnNwmQdD/2p+Cqp0R
-         dVL6865S8/d8QrbE988E15cPugYjm6M9Chi1khEtKJcHx5P2w2P8A8wH9mtxkCWLSv2a
-         kB1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=xiDyp5qQcV/3cS3OTk8U1zrrElCYQoNAIRI9q+CXrXI=;
-        fh=y3OmmeTtORTS3AD/Sm909aKyEpSB3tBD0T6gcV+vSR0=;
-        b=Q75qSG3UoU9JIW0D8W9bdw3rsjprz1UhC5rnVlz8vDHhwqP+rhanF4x2/cj4fWQklg
-         kppTCSWkyrTKopDoVeFz+PPhvySYYUqkzUpAx+s1n8j5sQfvpbsFXMrDGzhCUhgqeXWM
-         k5tfked19X5A/ZH2LtlNvhpfzHm8EYS66DD/Scoi99TYQSTc0mlpPStcB3uWhmjgWyWH
-         jJI4CAmpSWtUFge31jMuzdOo42+ky4qgHW68VbBrE0ZlYQYevIleZHbhkAdTpDkOQ+i8
-         4a76CPp8IHNjk6tp15RyS4SlR8K5S2+YBIqYpyQhiSClpVs3LeYred5cdWie8eKbbKj1
-         mP7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=mzEBGgbz
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92110499585so7500646d6.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:38:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1797007129; x=1797611929; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xiDyp5qQcV/3cS3OTk8U1zrrElCYQoNAIRI9q+CXrXI=;
-        b=f1lTzNq9LmRoan8MTIOoXV3MPRcFWOmhPHtDb1e/qvpaOWQKun0ZReSFKDojXi1vOY
-         Rgdy9YBFvW305HEH5fxiKJD6zaW88NhiB9x0KDVYIUzxvGi1TVENUAmU7seTKck6kJ6w
-         goIJ+X6gUK8a6R6liNKhm1s78Agd4sEIPWhEg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007129; x=1797611929;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gourry.net; s=google; t=1797007136; x=1797611936; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=xiDyp5qQcV/3cS3OTk8U1zrrElCYQoNAIRI9q+CXrXI=;
-        b=oWlLovfpxo0EfE+GaLjer7rMUXzMaocGhjWGHIMaZ9bYL2rwlnzOMVKJofLFHACpTa
-         NjF2fyp+HWYQyZZhOkK2IRtgH/fjLqemQQuDvBUUh60pIhoLlGoP0rIv9mLzPCX3V6kQ
-         IgoExkI7GrgOM96Dr/UtZlE/cpBTrj0pI622ecMrIDVoIU7b1+3GO70P8R6Lm+g1zZ+A
-         wqKJPRejwEullS4MusS3jOpHRv5rxuPEE69xIgKgpVuCC81qWGz5wPSgdoM70cXGUQW7
-         dpaJMD+4Y+ZmRgstKYKxyBzcTZzDSbSOvZUVDPQUuG+IicVjy8KMTHOtJ2k3luch9IlV
-         2oYA==
-X-Forwarded-Encrypted: i=1; AL+hErEBFi58GdT/qVI2D69Yl5Frl9nUf8rIhWv0fW+Pny+0eaMdzD4rEEiYF8WR2fOAxGnZgnaWMx/Yr2ZdjHc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hPJD1JR+xdlv5nqhnNA9+4Tm/Otc6Ph77uYmIxtZ6zzDmFhWT
-	k4UFPD+0DS3CNqJE7CfTKXqugriZBlhfbk7ypfo4Yuq/0UpQGzqdwcL8wpVFsfutcs6nYdRF2zG
-	a1MwgvcQoZ1aJhFhGW8969g20vI4Hg3p4OFek7MXpKwJXcKx1GiFn
-X-Gm-Gg: AZFdTZc3hgiG58y8EEG2LhYUfG3cFmGmb5bVlvKvUx+txAXFD3znQJgFvsLOWnpdnzF
-	hvluwNjN9fsH7OjmNN0Oi/gVbKdnBAATSW183Jf2IP6EBF/b/MCTy0M7JwoeGra3k7ipXgdnLR4
-	tLB5RtOjgBwu+uRSCrEWRhzEl5ogUO9AC/AmPlQQGkbwCFNKg6MM6TYQTTRTljTjG24bn09bMe9
-	vr+fa9+SdUA/oQwx7B+9epq0aPMSNBJfMZMmJZpZnC8oZ3oSgcieBvwqno8ULyImawJe5OmRto+
-	iDbwoYI2chHTqeW5I7qD7vO4+SVG5nMYyJSEH6uCwkcfhllnD2Ek+13uUGwG4KnizqITRAhQXaG
-	HAJ4l844mQwzmS2lOFwRxdbuLOErzZ7tPBppjBvpENHQBJgso6jls/RZNGSXlLsPNbRb03L8=
-X-Received: by 2002:a05:622a:191e:b0:55b:f621:e7cb with SMTP id
- d75a77b69052e-55e991b4966mr57288041cf.21.1797007128719; Fri, 11 Dec 2026
- 08:38:48 -0800 (PST)
+        bh=rCfDv247zolDm/+i9QmmJ8QoGCqniZ4i/9snvQFmrGY=;
+        b=mzEBGgbzYK8XgW8q98PA+hofoZYkqi3ZxRxwZpWkTcRKNh5eD2PpVBtCOnzMyxH1dc
+         0+Q0IjJh4L7odvVCJPFcAT2OL8IYYhCA7NEyuZtGv1uwTlhJEoacEYffCiN9Q9IepWIv
+         oI2oFZE3UpxDzJbHQV0XPg/xjjflPboQ+PHA5MHjpkTtzCg+YnpKG3OrK2EN5E01F55l
+         cRHj0oH2iTZ+9xzcjxpc+RPUTNMOMAGth3FCEktVOmGmenwaXloiPJbzEYwv2CuvaU2z
+         ZroOup+ZkXSHODiQJy2w1vM+JcEP6tXDOUmfGn3pfMkOnwHYvsNFObmP2K0YjvU8v2oK
+         5vOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007136; x=1797611936;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rCfDv247zolDm/+i9QmmJ8QoGCqniZ4i/9snvQFmrGY=;
+        b=VNuYJ1U5LXtZzkGqZ8O89INik3XcOJvmnxebCXvXoGWqorKnAxRQPdWptLk5C/JhIh
+         EiLDcEWey3+9GHMgbDfftQ5s//6mZSrnysTxidEXzn/WsD4h7y4l8QcJZ5OWGrZn+6V/
+         2SHzIbHVIuVqLe6yEjp2pRqsAK5Ta+RPqkdLqLvoxMwQQaVNfQmrCeZMVizoE5qcyRwm
+         FvFYgWqI94dAnmy3rmB+VaOidr6EfCHNtmoO/kfPFJTkreHnRLf/33LL5WnJecdpt7d9
+         g1WerhzjKUnryN16yhi01dIpkESFDxKIQRmO15vPSW8mGacuTGhdP5tyZfZFORTf96x2
+         Gn2w==
+X-Forwarded-Encrypted: i=1; AL+hErFIHThECvkFvgfzXi5vT2RF3nk8n6HmPeiGX3DoW/EbVGQtXMQDzW41N/HKLBErlT15g1lUeteFb5Z87Rc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF77L0oouQVOOS8cvqCQ7zNfQ+uRJ1Dmln3JMkMLNA4W7zdA4it
+	ailZBG1LaRTKb33NunkIS9REmriIQ9x0bxXYqfinbCGP95Pc7bky7o3GdSa1CoOCfUo=
+X-Gm-Gg: AZFdTZc1ZihncGoavDfLSGQIlcRb19EssbPoxUFnKbNhr8YPrc6cdyRdS+bW4gv1n49
+	aLPZGaa6KLrXuqaYFKqmRVBjcIgx2wetAdRCIkPwbUE0fWuX5vJlJXmgCXGIN8UnN3rxdUg+D/J
+	vF+dMSdG+gX4lX8ujQDPW+VZ2wVjzrBTN/pGReAfIJcAstPqXOdUy6kakhrqvmzw4I8dHRv1aXS
+	Vx/8uR5BCK6SS8ij2qQR63B0drNB1bV9qSu3cHXpKsxRGmzgMhbiEDXsO7zLNLynEMXm50+xIqj
+	gRxK5jEbXkqim4+1j4DCTuR1Mj74MndMzDNJC4YyHregk3HP2sSFAQkOfGr5P3mk7NLkyd2fb96
+	1uckA1OLqdO7C56Dp+8pUJrTQ1TpiKOLu8NEfPuT9Qje4+VyA54jc9IxeEQXwaYy/fLZPgNUDRq
+	jlCa3D3sGL6rp5bSWvjtKzWfIIgBu6ka1ZsdKA51OajByM+D87A078J9VR+GpyfjYkSDlLMvkcf
+	fG/3KyJ/F3JATldG9NPvCfRnHU7ZpPjEFBtqGFArsiY0qXwEliDVVg2C/2mt183XF7cB34SSlHd
+	NQQEPDW6MN30qvGT/ZiVDK2SV5KLM0+8Z3KcRbCLM7IoPrxpZ2tCcnv6+sEXK0ITRHZul41yJ9O
+	0nd5DzBU=
+X-Received: by 2002:a05:6214:20c7:b0:919:557c:f0a1 with SMTP id 6a1803df08f44-923e53d9292mr46606676d6.24.1797007136244;
+        Fri, 11 Dec 2026 08:38:56 -0800 (PST)
+Received: from [192.168.50.180] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.38.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:38:55 -0800 (PST)
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+Subject: [PATCH 0/6] mm: fix mempolicy bitmap and memory-tier state
+ handling
+Date: Fri, 11 Dec 2026 11:38:36 -0500
+Message-Id: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,89 +94,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Fri, 11 Dec 2026 17:38:37 +0100
-X-Gm-Features: Aa3M54rE02m9AQ5vpDz0ErEjsJSheX4-TjVPoI5KkCCfCKLcDPsbuevP5IqYOeo
-Message-ID: <CAJfpeguQh+SULGR+6UxsTPmr2Q9R7HDjZS59xo8_0=e8mpj-UQ@mail.gmail.com>
-Subject: [GIT PULL] fuse fixes for 7.4-rc7
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBSE4VeRszaQBCmmr1JcmDitR7yRo6KI7
+ 27aLj+Gf04SRIbQMzspYmPhaUwweUahrccPFDfJZLV9GGuMGjDMU8/hUG/eIUr72pWFK5zToFT
+ NEb8hRa/qb1l9h7B8b+i6blj/PclzAAAA
+X-Change-ID: 20261211-mempolicy-fixes-0ba98494990e
+To: David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
+ Wei Xu <weixugc@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=1136;
+ i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
+ bh=xVvGk1D8Upck0DnQ830LJTmxAlz5UStIPxuPXBYXqj4=;
+ b=n7eGU6Z96QfFxzbQTKdfkmMYYyJjSHGTLz0qd0kxy/HlPzxJ5263ew3vHnCth+IOgUNAcH5nU
+ lRzwG1RRMa3BhRpd14V1sGOIJRfp5jT24ow8KYhyKufFyWqjROeDeOU
+X-Developer-Key: i=gourry@gourry.net; a=ed25519;
+ pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 
-Hi Linus,
+Fixes for 5 sashiko-identified bugs in mempolicy and memory-tiers.
 
-Please pull from:
+New selftest for mempolicy bitmap bounds checking.
 
-git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git
-tags/fuse-fixes-7.4-rc7
-
-- Fix fuse and virtiofs bugs reported by Sashiko
-
-- Misc bug fixes
-
-Thanks,
-Miklos
-
----
-Amir Goldstein (1):
-      fuse: refuse kernel-internal files as passthrough backing files
-
-Christian Brauner (2):
-      fuse: make readdir requests big enough for the largest dirent
-      selftests/fuse: test listing directories with long names
-
-Li Wang (2):
-      virtiofs: fix potential unmount or device removal hang due to
-stuck FORGETs
-      Documentation: note that fuse request timeouts do not apply to virtiofs
-
-Miklos Szeredi (19):
-      fuse: fix fuse_create_open() error path
-      fuse: allow O_DIRECT opens of dax inodes
-      fuse: don't invalidate page cache of dax inodes on create
-      fuse: don't truncate under a shared inode lock in fuse_direct_IO()
-      fuse: fix readdir cache size overflow on 32-bit
-      fuse: reject FUSE_NOTIFY_STORE on a DAX inode
-      virtiofs: fix DAX range leak on unmount
-      virtiofs: don't abort DAX removemapping on allocation failure
-      virtiofs: retry request submission from the worker on -ENOMEM
-      fuse: don't take a lookup count on the root inode
-      virtiofs: fix forget leak on submount unmount
-      fuse: add FUSE_IS_EXTMAP_DAX() helper
-      fuse: don't clear the rhashtable key of a removed backing
-      fuse: reject zero backing ID in FUSE_NOTIFY_BACKING_MAP
-      fuse: check for zero 64 bit backing ID on open
-      fuse: don't allow changing the size of a DAX inode
-      fuse: don't allow server side copy into a DAX inode
-      fuse: don't allow FOPEN_DIRECT_IO on a DAX inode
-      Documentation: fuse: document extent map passthrough
-
-Qihang (1):
-      virtiofs: fix lost wakeup on a full virtqueue
-
-bob (1):
-      fuse: fix stale @dax kernel-doc for struct fuse_conn::vdax
+All fairly low priority, nothing major here.
 
 ---
- Documentation/admin-guide/sysctl/fs.rst            |   7 +
- Documentation/filesystems/fuse/fuse-extent-map.rst | 125 +++++++++++++
- Documentation/filesystems/fuse/index.rst           |   1 +
- fs/fuse/backing.c                                  |   4 +-
- fs/fuse/dax.c                                      |  49 +++--
- fs/fuse/dir.c                                      |  37 +++-
- fs/fuse/ext_map.c                                  |   3 +
- fs/fuse/file.c                                     |  51 +++++-
- fs/fuse/fuse_i.h                                   |  14 +-
- fs/fuse/inode.c                                    |  89 ++++++++--
- fs/fuse/iomode.c                                   |  14 ++
- fs/fuse/notify.c                                   |   8 +
- fs/fuse/readdir.c                                  |  34 ++--
- fs/fuse/virtio_fs.c                                |  54 ++++--
- include/uapi/linux/fuse.h                          |   2 +-
- .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
- tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
- .../filesystems/fuse/fuse_readdir_long_name_test.c | 197 +++++++++++++++++++++
- 18 files changed, 614 insertions(+), 78 deletions(-)
- create mode 100644 Documentation/filesystems/fuse/fuse-extent-map.rst
- create mode 100644
-tools/testing/selftests/filesystems/fuse/fuse_readdir_long_name_test.c
+Gregory Price (Meta) (6):
+      mm/mempolicy: respect the size of the last input bitmap word
+      mm/mempolicy: preserve the user mask when rebinding preferred policies
+      mm/memory-tiers: set the node bit after creating its tier
+      mm/mempolicy: check the output bitmap size before rounding
+      mm/memory-tiers: mark the access-time mode read
+      selftests/mm: cover mempolicy nodemask bounds
+
+ kernel/sched/core.c                       |   2 +-
+ mm/memory-tiers.c                         |  10 +--
+ mm/mempolicy.c                            |  13 ++--
+ tools/testing/selftests/mm/Makefile       |   7 ++
+ tools/testing/selftests/mm/mempolicy.c    | 113 ++++++++++++++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh |   4 ++
+ 6 files changed, 139 insertions(+), 10 deletions(-)
+---
+base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
+change-id: 20261211-mempolicy-fixes-0ba98494990e
+
+Best regards,
+-- 
+~Gregory
+
