@@ -1,117 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975027;
-	b=eNTFBew8155zFHsmVPuJh9xN1AtCh0JRiDRNOxVChOFNOv6LkkZo3ykhrU4d4aF4jPwB
-	 z/3Pk2Lev3zqv5XDzcWrDX2j/GnGUNx6/JQt+/XQzLQppAc9t+2BRF7/mjQfBsntPyjea
-	 An/yz0mWXkPDSpdR4i/ajDFQ45n5LObSzIpr1iG5sHamRqALKwVr1kD4w+Rf/ydA/jcKp
-	 hL0hZI+j/e+vDGmxxF4Oi1Vo7XE0ZUxxIHJT7pyQOmwqm9TVkcZqLDX5nZeIG+FxPZfvT
-	 iQZPumXM+GsOLvCw8Lb33B9vIov25PmwHIgABF7RZIIUZDFZKH/n996ChIJkX5AIaNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975027;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
-	b=keqvy4LLK+P0QhJoL/eucmHMcNAXfJYoC9efdUmMDA85CODszP5/xjU1bLw0ao6RjuzT
-	 cuhwaU9pCfbPllCozBTBH7GuXtoUfQH+0axFs60SopjQxla/UwwtnOj4McNIxeqHGR4og
-	 jUzz0uX0lbSZWprTBEsNObDUZqMXy2mypySNjWGeEsjWU2z/psTtLChX7n9N4ebzVmPSf
-	 AgVv656jq5nM8fFSGec+zprkq4oMRYe0eNZBPiv3WruJ2ndk9ixjh4Evm1zeuq7PvL8Z+
-	 3pnGKxq5/QyhkmUQmoCDRSdLndfkLAuWATwYkJeDo5zljAcrMYgYHa65VgtXAw1l7zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TJ4wWmum;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUjQScQS;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796975043;
+	b=CRxT+zWSfbwyxtj3KS0KeijXjtQBATraBy7V+N7Lyrk1fqorDRMzjX4IxnQ4hKI+U3US
+	 REHN1ncMcvpUw7aJoseb7J9oIPBW/oTCCVQdJxNLgrPQ40c1MFO8zGptH0eRveu2TwrxW
+	 B5pdJy+mizJ5dL2lcJUgNc+5hzlo4Emjd6z859mlbSU48Xxln9q2/1Z5DY5AKBJCEEjdT
+	 iI4wKDvFANFOPh2g9XF7M1/2LppQulK3ZnU6WC2vODIrUUUQC07wPieQBesc9+0Itv8WY
+	 FzN5gTvhkRPNkAKTqbCq5FUgD1HMywOgz1vyX1o7upcj958B7XVxl55rUS7iTfBCwOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975043;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=asWuWS2pLEOW1ElZk/IGHqpLGgVNqYixQ7uBeVwQ4T0=;
+	b=sqLfyBRDUdwhLsKPFKFwdsa4a+PiWJOlgQESo+MwiFYf92L+9LVUkePcqa61dzsM+QHQ
+	 WmxIusNZO0I72G+6L/1cftPsIiQBzHZZ9C+2tYQH+pXICykCwNkKLQbmc1ltpe2QZHlM2
+	 JBjBWGmif5XkwrUidHKle6i9SEKKbU1EVD51LEzY4REicOWhPDIGRpgsM/0VROl8a1z4H
+	 AKTYEtDoxfMncyFEedxu6kSI0NxTAdw5gv+qRCMoFZ4h0Y5ZYVWrbIpELn+5t4Bd+Zxtd
+	 VnAEl2s4hRwQ0wi27TQ1lHPdI/TGhW1Zrg9+b3PZaeURU9lfpO/wN3boeLX7sZwtPUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gJ5JCm2Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.67
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010067.outbound.protection.outlook.com [40.93.198.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B38606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B38606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D914606A31D;
+	Fri, 11 Dec 2026 07:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D914606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TJ4wWmum;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUjQScQS
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uPYJ1848230
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:43:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE
-	8qdV3+wo=; b=TJ4wWmumLUXVUoILGj0a27sPtbbKrTBLkTxwNKrBK7T1UkvmtIu
-	6pMC8CXmZWyfqj/Wt1Fsq7amV7l7R/f4Zy9BTfHpDJf/8TQZKA7Rxqfxfaf+RlRF
-	poz39HwGP/kzc9H/p8AhZhFUZ1o4bQ46gpZY1SnlPNqaeHcnq3othbYhLtL+tZYw
-	h1cSe3KHbGv2XFGuMl2lGEezpz+bBRaUDXkaKpDaxFXSc1lmooh0BvGEyDslBlIj
-	oAoemss2fqk+uXXNui3gx3Z3SkZra3sIVlUrEQXyuqSRf/aqbNsboFAJK2IkxFc8
-	AxZpuqLu/K2plQ5cdbdnIvnF3R0PlqrYw+A==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fb9crk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:43:45 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso413666b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:43:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796975025; x=1797579825; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
-        b=aUjQScQSVGS8tvHbrUyBrzLOXpJ2H3ut8sudA39Wn8OP+bFEWeGWxruDfWJ0f81mYo
-         TuTLgCkUfN/h+18ebGqAHi0X5wN+viyK7WKc2MEYTTx+9ioChb4tGsNPMe/V9D4JAfRS
-         CTT0obmiX9qsMamoMGLyOyBbaWF3ki3nZ3dklYpJaLZf+TLr7Tu6BVp4Id33yP8USIqv
-         7VvFrrpDwOJv97hajwRTm2W/UVsr8hlOaEPHG4GQnYS2BXvn7Pj3j8I5j6ezLDFsleoF
-         uIMMJvJhwsE9Ip/fHVbvnMwUhSYOUyWD7FUztnTgol+QyJ/cfXuU8EOLEYsXW/uDadgk
-         BC5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975025; x=1797579825;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
-        b=1obaEFUWJpQCeKZvIDEIF6PobHuvcnrGYcAh2LTKMwmvtQRhEFtB4rToRHfofrRL3T
-         Rr5FqcSEwXtGEBDxPjLgMf+SgmfBEnmawlMboX5FKRlrkvAWJg2UpxoY0cKekxW97nJH
-         U48sNlnc3tGSSLOg70lOv+JHbL61GX0b5LchW5HJirQXltS1Op2qYvMfHbSMnTOQH3Cc
-         yi165M2et2T31jEtU/VSXPgBxKtVgBm/hwSeDMkq8ckpzrt0AbibkBVdLcbLlpz3gb41
-         gKgZcxdejRb0inQBwbl75TAqFX2n8qJ6wJmtoadELx7JOAP3UQ3sXQaDlLMR51/uj+w9
-         V1uA==
-X-Forwarded-Encrypted: i=1; AL+hErF3xlosy62UPncxIyth22tX2DYIWwTAB46x0Gg2DPhv2Tp4E4VneZuS4HHWiOFyz2t7hHBHg9Dc6c790iU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0SO+jWuO+/oZ8NZ51SO50qHpvoQw9hklHLnOtoMAB54mtw9P3
-	Z3mfHYEwnGbMXybvtI0BfhluCVz+KCaBuYnhiZbVVPZN+42SPwEJpy6UNDHRGumXl2OtXShq6I7
-	1GzxUd4MLI9q1Cr6syZcCVMvVd0CRulButqFDmVXnixLA0HK09geNFihNIQFhs6UgA0U=
-X-Gm-Gg: AZFdTZelQdMdmhPxH0Km/K1FdkqRBjS6RCJphkLyNYv2ZHnqSXO7wXw9OJQGEOk8gzs
-	8zGgokrp7NC1i0o6Av4gWYY4ALchedw9Ak1p+Gh8of7+AGj4Se0Tf87N09kXTuMBRx6TAE5J6Sq
-	DNKwP0DvlxuJbrP/6fzVX7h9l2kdInlmFkwDYIE78yxm7wWYISeLorM/r+FbjaQH2xMXCFmMCXO
-	N8FoGeQQGbrY9JtM1qxsiT9Z9bD0BtGggv0fNYtEHJsO+ah03HTzc0DNMR3le30O7vxX8iNiR1W
-	IVR/JpcqO3kwhVyiSS64bXJVzuYCLNIMkoHsJ54qF3BGpxZqkMPVtwrTA/+PDM1EW4zqu+ZJ43E
-	A7RxHAhVMStDh6i48OngikLbOz9J3HIS/tjQvet6fUYq7uq9yzJl65qYLcQkUQkynTOly+bPZkb
-	vGC5ja6rTVcaMfTcbRlqRr8JI7AcCvbzUN//07dJWDfe4=
-X-Received: by 2002:a17:90b:4b8d:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b8ba8041a7mr1524911a91.28.1796975024759;
-        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
-X-Received: by 2002:a17:90b:4b8d:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b8ba8041a7mr1524893a91.28.1796975024300;
-        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm2127133a91.12.2026.12.10.23.43.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD" SKUs
-Date: Fri, 11 Dec 2026 15:43:34 +0800
-Message-ID: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gJ5JCm2Y
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KFwq/WNV+MTpSWu4e6no4R47II3oNED0+w7QVfBGVKXeJP8uAIAc22TDiO7lhV8Q3BNf7BoLQFNXhyAmAo81xe5LMV1c75xLQ6iI21lZfHKBtaCAEar8johBayCmSjG8NOnlJvc4GU7Q3Av3bWkIYEktnqQ0L+y6bznBFvqnoTB9bIFFRuXU24WdJ3C6bqQacqN/iU3vFixs0f4gg1aR3/cO68wRnWgXDgy0XttVCIorXknqWOnCvdbrR9gy/MjfmDddZrfIJiVqYd2uDaqxOtfO0COflmoPiRHWGUvBiLYKg2bEMxK9Q7K5I4IfwFfPA6Pc7oUcH98y36iPNRQqnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=asWuWS2pLEOW1ElZk/IGHqpLGgVNqYixQ7uBeVwQ4T0=;
+ b=mk9ffoJr77OZwtQB0RxWXfFmKY0PaShZSYJZDoFGE0mTUfmBm66dhxzYtBZZwhq7YoSk+NaDm7bNbI8KyDD9/itH5leXRc1qPKLSQ9xxjlBIKdBBlcvUzhZaqUx6bZB5uBlXPKNf5TILgmSl8B43uDZfMVr6UifeKa3ZA9VazM6LPmABJYFPPBqaC7gufxj+VddqKqvBTgRXuTRl1IJHL8oW8z/qzngZ8vZ8wTLQ35Ocivd17wQY02mrtGqE+5tIl7ihN/VllGjKXslADuFiJgMO9v9wXcRFHcu+5zqJWJYogDgXXNGDJ8RyOt0/TnLZM799sMoQSA39z0DWLj+cRQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=asWuWS2pLEOW1ElZk/IGHqpLGgVNqYixQ7uBeVwQ4T0=;
+ b=gJ5JCm2YV7C6GqtkQyDowo9VGkVB+7J+ricg7xw8oqm6QqNn3yxZrfDt+5GFHbgQkRuW4PRMWe/XrmDWaizuo/XoRhSNWFr+4j4wgG2Mvd2GmRw8Bu0SoLSAfMWaiPwaQdnorp0dp7cEL88fNh6pr569xvpnEoTqsBp9eSUxchqLLaaszUgDgoiT9Bsc2SAmFf6lTBioJRENOJPwaAbbNjv83p6dA2mAPtstFKiuw87872+xC1HrOxkdjt82qF+iSA0oBi8x9nVFIvFlQf0GcKlXMnRnUT+XZPTar0370sXX974wfgLlY3KdssIBpieh1s+ayk/go7qIzhRUQeJ0Ew==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by DS4PR12MB9561.namprd12.prod.outlook.com (2603:10b6:8:282::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 07:43:57 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 07:43:54 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Svyatoslav Ryhel <clamor95@gmail.com>
+Subject:
+ Re: [PATCH v10 10/12] drm/tegra: rgb: Parameterize configuration based on bus
+ flags
+Date: Fri, 11 Dec 2026 16:43:50 +0900
+Message-ID: <rD2kI0J3R9WlfDQx4Vv9eg@nvidia.com>
+In-Reply-To: <20261208124141.181932-11-clamor95@gmail.com>
+References:
+ <20261208124141.181932-1-clamor95@gmail.com>
+ <20261208124141.181932-11-clamor95@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: TY4PR01CA0012.jpnprd01.prod.outlook.com
+ (2603:1096:405:26e::14) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,158 +110,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMCBTYWx0ZWRfX8staZ4ie7CG/
- 60NyVN+CYT5hAqrgBKu9fDxywzRYce+JNHj+EJULdOkqLTQfEsCnoHncOl0+JWi5Lr3nqmPCuik
- HGXagiQO8/5QMtbpkd5suFynoIrSBE4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMCBTYWx0ZWRfX1r07jTw5UHr4
- c5hgjlqZmqeSqhfMNsL9GzvivMObJZQw8TnQElO2vHmT667Veyxp4MwPPZncLufTNEOOoHj78Dp
- edyE1JeU5llL1rC53m/tZWUkU63lA6rtqgKdiue0wBNzkQ4GQFfuQJJogUGoNYF98sga99xwjhP
- w8P2g/kgBZxm6+wAsQ7jCPAZx0jFVOjp7xM2ssRueFjrrhmx6wUeJXH9Ns7CJF1Sla3oxkc2Fjg
- IQ10ndwzfBISrhD/0ryv+CMOIehjzAtvdnV1Gtw1TzIYrkiuPiVc5aV48yy0acXfULxNnvkTzGp
- RmUVSSNJKqI9akPH5B6UwxEgcvdJWEth+D5XGYeWlfalBvLiSeTtqevWYd8oWFv72/NUsjBYI4N
- a17ibuWJAX08lpmpj5XNMzdwPkpiIcOw7uDqi9uOY9aQH6Aw40VUgH6/MPWvNMiSYsgAshsJezx
- GFMlQthtUfGDW/xpilQ==
-X-Proofpoint-ORIG-GUID: jwnXQVEUr3LJmXf4edF9aOW8muQr4jI8
-X-Proofpoint-GUID: jwnXQVEUr3LJmXf4edF9aOW8muQr4jI8
-X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1ba9b1 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=q3QdCvBA9fhNntr7U0IA:9 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
- malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110030
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS4PR12MB9561:EE_
+X-MS-Office365-Filtering-Correlation-Id: aae7c2f1-6f4c-401b-ba2d-08df575a8187
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|7416014|376014|18002099003|22082099003|921020|261026121527099003|10067099003|56012099006|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|11063799006|4143699003|5023799004|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	Hh22nQIWbBcR6UUC3hrbh8r1dJiCGpvb51QgLBDbhBnrWyGjRsvSgmvxak/jv86VZFJsFVVk8KwFzSCxc+wp21xfVL2lS/NJ5Lq0qed3ypQ+AlIZW/FX9lpwylyBKNvg0pQOJZeLbdZpNrzkiUhl+CvDE/m4hZhnRvajOJlJqS3/nPKfmfZFurRI1HgpfibOwnLEXPm83w+ycX4lxi7XSJKvyK0cD5CaGKbaRfIPZbd9128I2TW/80JJtyEeEcfveGkcJioWmdZ3JB4s4FR0VPB8PjSD1my/7b8fMnuNXdcfJf68AS6z5H0RA9RTqpEsoSKY7Rd24ou/mIpbCTOOIpqDn9tpgx0DbQkfHSFrE+ma6F2nJBiHnxUc+lgYrmYJjjOp8NAvJJLbUSnTIP3OzE/lA39bTMJxhzqIC9JN44BpcU7MIoetQz2JUmv1gXQ6k67eEqypzzIeSTAqHdwW4M1EfYnJhLjyeROJRkYavndRrOmzeKps0HQAheOmttxu3HRJ6lIHVcfOwDyjnMali8lYVDBR3+mWXtBD2102jXxp4upWOIdoI504tfbckTPfnAnPahFUKgAxG3Y4g86zJi+gI4H5yHGHf0AeZcZ4m+56TQ58Fl33BuBqHPz+KmeMWu8uznV0QLjA3StuIHG6N2x8hgO4TC8pmIE1Dx9Vn0w86IKis4oo0DNxOpEt5m9WlTPbP93PRNAv6n5/emizDQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(7416014)(376014)(18002099003)(22082099003)(921020)(261026121527099003)(10067099003)(56012099006)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RnlFZUlEemlXV2ExUFIwellHMjJZMms5NjAyUEdjSlJwTU1xTy81NHl2Y3lG?=
+ =?utf-8?B?NkpwOHJtdEM2Y1kyWWRvVjJFRVIweTlGNFN1SEI0OFZFN1Bpcy9GNmxvUVJM?=
+ =?utf-8?B?eXNrTllRYkhySkJmWXBMenBmcGlHU0VBSElNdExaTC9LR0dLMk9ZQVZGdTcr?=
+ =?utf-8?B?b2pGa0FNT0tTbCtlZk5KUUtWZWdGaENXNjBDZ2l6Zk9FdDZaVVZoa1RMNTlN?=
+ =?utf-8?B?aklNTUo0WTF3anBOY0VMaTlycFF1eWJYbXgyelBDUmwwU2NyTSsrSDZFRDFw?=
+ =?utf-8?B?YTExUVFMSTlORVlJOFhIRERtd2laRElGUWVBeWlsZW9HM3NDTjR1U1UrVzFY?=
+ =?utf-8?B?THZuYlB5V2ZGME94WVd3V2lueXU1M1VHY3phUDlpZE00dUFkNFJmMGc0bnV5?=
+ =?utf-8?B?TlVZUFdGQldTZmRESDhyVUFMV00zRVcxYkN5anZJSEVxdmpKSzNSQk53bGtP?=
+ =?utf-8?B?a0doSmJsdXcrRno4YzVmMUU5ekgzK292ZmtreHRKUkQ2S0tUMk8xd1ZYR2V3?=
+ =?utf-8?B?Tmw2cXNmSXNqN2syNnBBa3JsOFBaUXNvWFo2QWxWN2RzbnlXRE5nK1FEb3Nz?=
+ =?utf-8?B?QmROd2FmVU9JaG5UbGhYM01EM25IMjBDbmY5RmwxZGNaTzRnQmRJcXlpY2Ey?=
+ =?utf-8?B?Ym5lK1FWNzdBTE5kSzVIZDRUd2hMcHNvUnVmeTVLdHQzckhmRG5ndmxQajJ6?=
+ =?utf-8?B?amJ4RlN5cUkvbE5pUWx5dFBic0l5SXM2SFdRa2h5QTJSMUh1Q0JvQ1pUc1Bq?=
+ =?utf-8?B?QlVlRlJYU0xCdEFkb2h3cys3SkpYVTMxUzZtL1VEQWNudGJJczROR0JiVlpS?=
+ =?utf-8?B?Q0srOWcvdVNBTXUxaElIVThQZ1QrVGlxb1ZLcklMc3h1dDBwbFE2U01EK3cw?=
+ =?utf-8?B?YkQ0WGxEQkhwZ25mZUZxeWRxYWtoclJMc1ZyQlUvZTBTbzBZUnRHdTZNMnh3?=
+ =?utf-8?B?ZjZkUlRLMFJWdFFRSjNKQ0pEQWNFWWZ6MU1QNFA1U1QyczJNbGl2R0FjaFZy?=
+ =?utf-8?B?M2VOaUFFbFdGYWw0VkxXcE5HZXV1Uk5oeTdBb0R1S3hGOVhIS2dpbks2aFdP?=
+ =?utf-8?B?a1d5b2RhZU1yLzdUbmk5ZU91ZWpaWHZ0R3IrOHdyWTNJeCtKOGNIZHJSRzVh?=
+ =?utf-8?B?REdHY2IvdWFab3o3SkZybVB2WE03dzhUaThWYWUzTjFrVE80U21zcDRQbytP?=
+ =?utf-8?B?VlZ2N0pZUVVzQjFpZzQ3VFdDSGYxcFZJV2tYYkJnd0N4cm9UamlKenRXVXQr?=
+ =?utf-8?B?Und3T2pHa1Fha1ZuUU04M1FIRXNIVFZMWUlYTzlVMWszUDJSOGpDa2NEaVB4?=
+ =?utf-8?B?NWtQemZCVXA3ZHl3c3FKWGZob0hXNHE2clRhQzFTS085bDByRlpCZDQwaHlN?=
+ =?utf-8?B?TkFCQ01lbkk1ajR5WFdST0N0SVhINXU2dzhWVXJOV3dBaWhzbWExNkZoYXVt?=
+ =?utf-8?B?OHRlc2w1cWlKY29IZW43ME5oS25mSkVuQlZXQmtXM0t2RHJRbng3Q29yRmsz?=
+ =?utf-8?B?bG1BWDRUQ29pU2VjU0E0L1pGaWt2Wm02MDI1MEY2VDVHSmJkalI2ZU4yTW9h?=
+ =?utf-8?B?cUQzbTR3NTNvcGVheml6dkpFZEhaOUNFWm9WdDZKOG5nMjBCZnNOZzY1UTRG?=
+ =?utf-8?B?L0VHNEZlV0xRTndQbVM3S1B2MDlBRjJrdjdoS0ExMEkyUDB5V0VDYmJuQyts?=
+ =?utf-8?B?MUVnY0tRSnoxQWUrNkd1M0Z1Z1VITXZYUHh2QXJlYlpya3Fpdm53NGkxTG1S?=
+ =?utf-8?B?WWtHQklIN1JuMXVPaXFYbjJuU3FBcnVTQTdwQXJmZm9xSjJjMlFicjNzM1JE?=
+ =?utf-8?B?c01uSmJqM25DNEFpZVJHMy9vR01qdkorMVhDZ0dCS3pzWUx1czh5aTNkNm81?=
+ =?utf-8?B?dWdOTVpZU1U2ZjZ4V25WaHdCUWJ2aWdySjNiSVN0Z1hCME1yZ0JUTlppUHYr?=
+ =?utf-8?B?SFduczRUR2g3Q1lKWjNiZ0JQNm40ZkVQM0tQSnMvSmV6UlFDbjRFb0RCRWNz?=
+ =?utf-8?B?ei9DMHcycVVvdG5WdWRoUTNMTk5WNmowelFYUTUxZWpNM2g4N2Z6aTAwc1B5?=
+ =?utf-8?B?eG15ZGVaNXQ2RUVzQXkxNkwvZEtQU0hWVmg0QlFGc0k3eS9IZzlpTE5idVBY?=
+ =?utf-8?B?VlpqRkl2TExkRXM2TjVHK1lRUUNWMkdMRm9EdUEzT1U1NDVKUWJSZ2RFSk1z?=
+ =?utf-8?B?TEVxZGxqZVlydnNGSDBBdlJ4ajFNZmtoWUZFeUJ5ZWVrS3NxNFlDWkV0TWhX?=
+ =?utf-8?B?WGd0TjM4RE1YOWJmR0xGeEVOdXlPSmVVRVVQL1hjMnRTV0RqZ0lmOGI4MVl1?=
+ =?utf-8?B?S3M1U0h1R2JJOGFoQittYTNUNGdsMDRCWVpIQ1N3RmJ2NVAwYmo5bzBFV0hG?=
+ =?utf-8?Q?2VkuefurBhj5qZ1BOmiLCrKomcQc84KKn2cN1s+xohorL?=
+X-MS-Exchange-AntiSpam-MessageData-1: WAN/mHQPdDR/Gw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aae7c2f1-6f4c-401b-ba2d-08df575a8187
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:43:54.4060
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZYRnZYyQan24dbtangaJAPRNFIxOYH7walAi/IG2Aerv7ibDawWGFW4D4NXweM3omGLpFAYgTrvjtZxm81w7qg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9561
 
-Nord lite SKUs, with code "AD" such as QAM8797P-AD and IQ10800MD-AD,
-have NSP2/3 fused off. Booting them with the full feature DTB results
-in crashes when the kernel tries to bring up the fused-off remoteprocs
-and the NSP2/3 CoreSight nodes.
+On Tuesday, December 8, 2026 9:41=E2=80=AFPM Svyatoslav Ryhel wrote:
+> Parameterize configuration based on bus flags passed from the bridge or
+> panel. The supported flags now include pixel clock polarity and display
 
-The "AD" suffix is shared by part numbers across product lines, and
-these parts form the Lite tier of the Nord family. Name the files
-"lite" after the tier, so that they describe the hardware configuration
-rather than an ordering code.
+Pixel data polarity. The pixel clock is different.
 
-Add nord-lite.dtsi, which deletes the nodes describing the fused-off
-hardware: the CDSP2/3 remoteprocs and their SMP2P nodes, the NSP2/3
-TPDA, funnel and static TPDM nodes, and the TNOC input ports connected
-to them. Add nord-lite-rrd.dts, which includes nord-rrd.dts and
-nord-lite.dtsi, and a nord-lite-el2 overlay carrying only the EL2 SMMU
-mappings for the remoteprocs present on lite SKUs.
+> enable (DE) polarity. In addition, add bus-flag state checks and
+> fallbacks if the next bridge does not provide any.
+>=20
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  drivers/gpu/drm/tegra/rgb.c | 49 ++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 48 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
+> index d48d498068ac8..c6babfcf640ff 100644
+> --- a/drivers/gpu/drm/tegra/rgb.c
+> +++ b/drivers/gpu/drm/tegra/rgb.c
+> @@ -5,6 +5,7 @@
+>   */
+> =20
+>  #include <linux/clk.h>
+> +#include <linux/media-bus-format.h>
+>  #include <linux/of.h>
+> =20
+>  #include <drm/drm_atomic_helper.h>
+> @@ -106,6 +107,7 @@ static void tegra_rgb_encoder_enable(struct drm_encod=
+er *encoder,
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+>  	struct tegra_rgb *rgb =3D to_rgb(output);
+>  	struct drm_connector_state *conn_state;
+> +	struct drm_bridge_state *bridge_state;
+>  	struct drm_crtc_state *crtc_state;
+>  	struct drm_connector *connector;
+>  	struct drm_display_mode *mode;
+> @@ -117,12 +119,20 @@ static void tegra_rgb_encoder_enable(struct drm_enc=
+oder *encoder,
+>  	crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+>  	mode =3D &crtc_state->adjusted_mode;
+> =20
+> +	/* Get but flags from the bridge state. */
+> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge)=
+;
+> +	if (bridge_state)
+> +		bus_flags =3D bridge_state->input_bus_cfg.flags;
+> +	else
+> +		bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
+> +			    DRM_BUS_FLAG_DE_HIGH;
+> +
+>  	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
+> =20
+>  	value =3D DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
+>  	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
+> =20
+> -	/* configure H- and V-sync signal polarities */
+> +	/* configure H- and V-sync and pixel clock signal polarities */
 
-Build lite DTB targets for RRD board only for now, since RRD is the
-only board seen with lite parts so far.
+Same here, if it's referring to the PIXDATA_SAMPLE_* programming.
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
-Dependencies:
-- [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
-  https://lore.kernel.org/all/20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com/
-- [PATCH v7 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
-  https://lore.kernel.org/all/20261211041204.948381-1-shengchao.guo@oss.qualcomm.com/
+With that fixed
 
- arch/arm64/boot/dts/qcom/Makefile           |  5 ++++
- arch/arm64/boot/dts/qcom/nord-lite-el2.dtso | 19 +++++++++++++++
- arch/arm64/boot/dts/qcom/nord-lite-rrd.dts  |  7 ++++++
- arch/arm64/boot/dts/qcom/nord-lite.dtsi     | 27 +++++++++++++++++++++
- 4 files changed, 58 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
- create mode 100644 arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-lite.dtsi
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 065c50d46501..8224067375ed 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -207,6 +207,11 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-lilac.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-maple.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-poplar.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-xiaomi-sagit.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-lite-rrd.dtb
-+
-+nord-lite-rrd-el2-dtbs	:= nord-lite-rrd.dtb nord-lite-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-lite-rrd-el2.dtb
-+
- dtb-$(CONFIG_ARCH_QCOM)	+= nord-ride.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= nord-ride-embedded.dtb
- 
-diff --git a/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso b/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
-new file mode 100644
-index 000000000000..e3bd9bb5c097
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
-@@ -0,0 +1,19 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+&remoteproc_adsp {
-+	iommus = <&apps_smmu_0 0x09e0 0x0>;
-+};
-+
-+&remoteproc_cdsp0 {
-+	iommus = <&apps_smmu_2 0x0360 0x0>;
-+};
-+
-+&remoteproc_cdsp1 {
-+	iommus = <&apps_smmu_2 0x0760 0x0>;
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-new file mode 100644
-index 000000000000..be1048f90379
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
-@@ -0,0 +1,7 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-rrd.dts"
-+#include "nord-lite.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/nord-lite.dtsi b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-new file mode 100644
-index 000000000000..72988aad5fb9
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
-@@ -0,0 +1,27 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/ {
-+	/delete-node/ smp2p-cdsp2;
-+	/delete-node/ smp2p-cdsp3;
-+	/delete-node/ tpdm-nsp2-cdsp-llm;
-+	/delete-node/ tpdm-nsp2-cdsp-llm2;
-+	/delete-node/ tpdm-nsp3-cdsp-llm;
-+	/delete-node/ tpdm-nsp3-cdsp-llm2;
-+};
-+
-+&tn_ag {
-+	in-ports {
-+		/delete-node/ port@3e;
-+		/delete-node/ port@3f;
-+	};
-+};
-+
-+/delete-node/ &nsp2_funnel;
-+/delete-node/ &nsp2_tpda;
-+/delete-node/ &nsp3_funnel;
-+/delete-node/ &nsp3_tpda;
-+/delete-node/ &remoteproc_cdsp2;
-+/delete-node/ &remoteproc_cdsp3;
--- 
-2.43.0
+>  	value =3D tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
+> =20
+>  	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+> @@ -135,8 +145,23 @@ static void tegra_rgb_encoder_enable(struct drm_enco=
+der *encoder,
+>  	else
+>  		value &=3D ~LVS_OUTPUT_POLARITY_LOW;
+> =20
+> +	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
+> +		value |=3D PIN_VALUE_BIT(PIN_LSC0);
+> +	else
+> +		value &=3D ~PIN_VALUE_BIT(PIN_LSC0);
+> +
+>  	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
+> =20
+> +	/* configure DE signal polarities */
+> +	value =3D tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
+> +
+> +	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
+> +		value |=3D PIN_VALUE_BIT(PIN_LSPI);
+> +	else
+> +		value &=3D ~PIN_VALUE_BIT(PIN_LSPI);
+> +
+> +	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
+> +
+>  	/* XXX: parameterize? */
+>  	value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
+>  		DISP_ORDER_RED_BLUE;
+> @@ -163,10 +188,13 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *=
+encoder,
+>  			       struct drm_connector_state *conn_state)
+>  {
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+> +	struct drm_atomic_commit *state =3D conn_state->state;
+>  	struct tegra_dc *dc =3D to_tegra_dc(conn_state->crtc);
+>  	unsigned long pclk =3D crtc_state->mode.clock * 1000;
+>  	struct tegra_rgb *rgb =3D to_rgb(output);
+> +	struct drm_bridge_state *bridge_state;
+>  	unsigned int div;
+> +	u32 bus_flags;
+>  	int err;
+> =20
+>  	/*
+> @@ -204,6 +232,25 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *e=
+ncoder,
+>  		return err;
+>  	}
+> =20
+> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge)=
+;
+> +
+> +	bus_flags =3D bridge_state->input_bus_cfg.flags;
+> +	if (!bus_flags)
+> +		/* Set safe default bus flags if bridge does not specify any */
+> +		bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
+> +			    DRM_BUS_FLAG_DE_HIGH;
+> +
+> +	/* Default to DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE if nothing is set */
+> +	if (!(bus_flags & (DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
+> +			   DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE)))
+> +		bus_flags |=3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE;
+> +
+> +	/* Default to DRM_BUS_FLAG_DE_HIGH if nothing is set */
+> +	if (!(bus_flags & (DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_DE_LOW)))
+> +		bus_flags |=3D DRM_BUS_FLAG_DE_HIGH;
+> +
+> +	bridge_state->input_bus_cfg.flags =3D bus_flags;
+> +
+>  	return err;
+>  }
+> =20
+> --=20
+> 2.53.0
+>=20
+>=20
+
+
+
 
