@@ -1,55 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974686;
-	b=k/TSGM5LFaS5Gy6scIHUqiV1dPLXW9dDzWWXoXQmSvTytI6LPlKRbQJzX8kiLie0Aey5
-	 53KR4JF5GZJjhqGhMyWTaTZwn2UJIrxmtrME1wivUv/xymaSJ1LAnsxEctNiQ4TT9Tul6
-	 EZaLyIB7uVlPgIPFgkdOO2ApvsKiBXr+H0jj6AXwM/rYROea194FzdEHLb4sL+mWYa9R7
-	 WLSV6Ww/6gtuBbR0y6vzCjOWY6WyMJWS9nCDLPhkhFUi+u3s4cUso3BJDIF5VDLj0SspR
-	 r9aoVQSc0P5AvBMgHYOsTInvMuBVK1Yn7TkzhQtkXm0WooBaiNyPhH2R4gOwXhggigQ==
+	t=1796974839;
+	b=2FcC21lwcPtRugFpIZCdEYQ0pd6IjTR8e9IGXQkbfoB8uEv+66/tbeA8xTzUhk4uJUaV
+	 o46ee7Hkc0Wr56RlyTAce/3Qkge5BdVPlaHKqlLSQ9ca+jA+TMChrwlTAwmn5R4UPNYNU
+	 cs1YdJ/DVTnNNHIdi2W+rG3suUjnVnF08R7JXxHdeIBzPJhpRYAFNszL1FleqQbhCzEfT
+	 ZF9wRGecm0VymvjCvoyaep5M3WcYHawD8/a3No5+UbDEkuu/5nn9U+Z1VHbm+/0W2p+bE
+	 iS3hh5iq+cE1Mu7qWcGb8jMe+Cf0xxy6YxZX/vZYNpDpP+JR6ewKtSI/R9sQdhXMb0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974686;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kWGLc47vYut7FuyStFDLOXBSLG5hZ7HPHg4o7eCPPbs=;
-	b=XtDLmLENeOsBlqmwwY2w6eXS0tSGbgfneA3R3ZgUjzX0nPamWkGk845w0negMJbi8Dm+
-	 jjP4WIFl07IGWDUDFRccFQ4qsejUwFYQJA6t/yqlZ3YdJ94TkFcW2Pjh77peOYChrry98
-	 el3QY23MH5xQmEc301zWeka+QXTgripAPOYS3Q8ACajhsbsk/KDkvT6dt7CWpGkv2ahyK
-	 xEdXPxgZPAUXzkbRI+7Ev7m3mQOQyW6s2VcEEbRGyHiygAXs94d6VbPYw/NZrXyi7HRVC
-	 sWrIDbOJl3wHIO0REIV1D8ITsKIFZ3PVwQwYrKgMp4yqAXYWlLeuwqRmgTw/aHDgqQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974839;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=a6JDB46Isk2OmeHEAbchDuFqivV5RF84BGMxmLrqXw8=;
+	b=bFEAt35lFRiPQbwF3oYjdxISVUGFxt7Wo4al6nUZsBooBnj8OyXo8dlL53xGqEYi/OiU
+	 zjuPikHeE/yDc9/9obJfwV3n3neEykrO1t2zoqDc7MXw+BZnqngpbVjte55Etmq190xzU
+	 6ldElK1U4FfYWd9aSN8YpayjTT8h+I/o4YxDuH2cSxm4wt5f8k7lQOWzM5cjEQU+kiy12
+	 85PPGkkSR8vEmkitcpLrrXD9Nq0sOYzvKOtG1vD/a+gWpoGBCUYLxS1wJn1NFtYTSQFLk
+	 F064VYR66l0F/1Xrq30U8Tx6HY2lfRa11VDL44Vy/SC97BiV//vRIi+WtiA11BxK7Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B56606A31D;
-	Fri, 11 Dec 2026 07:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B56606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=webANLvO;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAD2606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:40:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAD2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=webANLvO
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f45de3b78eso1894285ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:40:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kWGLc47vYu
-	t7FuyStFDLOXBSLG5hZ7HPHg4o7eCPPbs=; b=cz/nJ+wpZmmmhEu8zGVBUJ4VjQ
-	gedG5rFsm6hUFgJZmVoB13+SQv3SNmgomuI4aysRhkExeZhCkQNdq4sN7LVRzaHs
-	JmL+AZgcZ19CAtC9YGUnKJCd7301kPIsBbrP0xM4wZ1qpFPn5pAKerZP99bgELxk
-	FQV4ZadxhEgCPSip0=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkBWepA8qBtr4uQjAA--.25218S2;
-	Fri, 11 Dec 2026 15:37:48 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH v2] crypto: ccp - Reject MMIO resources that do not cover CCP registers
-Date: Fri, 11 Dec 2026 15:37:31 +0800
-Message-Id: <20261211073731.28593-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796974838; x=1797579638; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=a6JDB46Isk2OmeHEAbchDuFqivV5RF84BGMxmLrqXw8=;
+        b=webANLvOdnUjBy4J6tCH0F5iQk1nESn8BW1TWa4V21nYvMb4u/lurqemhiPm1oTHU6
+         iAjbD/SY2F3oki9HOOZNKZecveTe37/9as06apLXZgyqheofkvTT7I7vTQgZAKGws1KQ
+         Ywj5RaiTCMnOhRuiBVymeRqNf3FVdOxJBYvUk7Z2HVzUT/xOmZP6URCcGwh9eDK1HUR0
+         /gEZPbG/QBZhQpocnp7JeIeWpQ+7//plOWPlIr62hVvVPpmcGFcVHH+vy3sG3uI2HJ8Y
+         meOBRY/kRYhIOXwHamsyKL+OwfddSPT5NIffoJo/AbpIaY1gQNW5wV9bmT9k9WRmXUIw
+         8lGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796974838; x=1797579638;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a6JDB46Isk2OmeHEAbchDuFqivV5RF84BGMxmLrqXw8=;
+        b=VTfccjIo/vr1ifRJwlmWh97ibB5tB6ieeXh4ANuhR0gsNBt/clmMUTyjrU17H27ljV
+         5JUv3ES2C5wBtUPrrFjPIYy6BYgTSvHSwhQs3WVZM07PM2r/iuLjK7otYxDzvCt7sN9f
+         otZ2YEgAvV7Zn+in5MblY6RAJyx7k3YSqmjB9LiE3r3AVwTvaihyIVYYxB6HlR8gmCs+
+         lcWZFGuW0gLcRLhXnI8qpZH0TAUyz6qMGoKNHENNP+hyJ85T/1zNXtwIxpxzrLaQiinE
+         KU8nfidqYHOxcd/L9pZgZJbeWieqrYWV/guPLdE7/RwRaFWFcQi8twPkDcv9/2Tyn1w/
+         mUxw==
+X-Forwarded-Encrypted: i=1; AL+hErGxpWHD+4Shw+bA0PJ9MQpinM8ZV+t0cY//ZnQQhjk8HsdBy1rkRDpyU1MDZ8WwIKXxwBlNC1oUQ+dwYw8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+Gt40hClOMRn3pbPCgmmD6FAqx4JUwiDmyJMwuhHKhZSpY37I
+	ECtJviXWUicZj7AEmOfbFP4F9HWjbXHIAQ75l6zfKIVyhoUpsTeH4pJm
+X-Gm-Gg: AZFdTZcvxKMBSQWzB2WTA2V7Kx3jkRWo2qPzgmyhK7ohXze9urO7FnXJ+Wc9PY9oCSX
+	t+F4mAxAuAT758nuoANd5FV54NHFCucy1vqwvbf6A52NVOj6Oqqh42M9wTVePeiCWXcuUByiYLd
+	kp9jgNEoQt0dzreD6snqwyqgw9xnJcrqaPzu9e10hbwTpCzq3uMghAMq2cxrEtqeux8NkyRzaWz
+	JTqhHqtYZUmj9JUcFqG+ENafof8KDxvo3k4R8xLyGaSbVyCAUIoeeQXZHTsdURLEG2Upt1r6jG/
+	HK6dR1ygZilExg9+ApSjndOe3iFNpUqazWJqofGB0O0rBpNGl/Dx8gXrP6ShsV0InSAB1i6pGrJ
+	gyVOfh2dsJL3MU+sjfZdDfrowhTVTm+1vUTswvh+VeyVC72c8sDFmmCT8sBTUF6CfuGfF3y751f
+	sknB2EsVxoUWiQe3y9mmuE+ulMrCNtuJEvlRV8eQB+3j4/XUtJOHfbZkvyu7/mxQPguPreuBwZ7
+	/XptBeDht/Szaei76sbVG8ltHU30z6xnlAt19FYpnc2Ic0e4u24mvZQe/iCHnabYBnmNLkaSMrE
+	ufdVQOGpLmI3LC6p2PUB6pZwME5hMmaKuzP+7kRF/fipChNyE1iewHTN69PJHh64OdZ4
+X-Received: by 2002:a17:90b:3952:b0:3ae:629:ca12 with SMTP id 98e67ed59e1d1-3b8ba69d025mr2314631a91.3.1796974838258;
+        Thu, 10 Dec 2026 23:40:38 -0800 (PST)
+Received: from o6.lan ([2602:fce1:44f:115e::])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm2211771a91.0.2026.12.10.23.40.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:40:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,177 +88,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkBWepA8qBtr4uQjAA--.25218S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxKry5Kr4DXrW5Kw13XF4UXFb_yoWxJr4DpF
-	WkAaySyry8Kr4DGws7Aw1Uua4rW3sa934SkrWUJ34av3Z3XFW8trW3CFW7CFnFyFykAry3
-	tFWYyFW7ua1kZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUcmiiUUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUECWsavV9xSAAAsg
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mm: multi-gen LRU: migrate every mm owner on memcg
+ attach
+From: Xueyuan Chen <xueyuan.chen21@gmail.com>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Brian Geffon <bgeffon@google.com>, 
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
+ Oleksandr Natalenko <oleksandr@natalenko.name>, 
+ Steven Barrett <steven@liquorix.net>, 
+ Suleiman Souhlal <suleiman@google.com>, cgroups@vger.kernel.org, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
+References: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
+Date: Fri, 11 Dec 2026 15:40:28 +0800
+Message-Id: <179697482851.480236.883600760611251350.b4-reply@b4>
+X-Mailer: b4 0.16.0
 
-The devres conversion removed the MMIO length checks from both the PCI
-and platform probes. A mapping can succeed even when the resource does
-not cover all registers accessed by the driver. PCI CCPv3 starts its
-register window at offset 0x20000, so a short BAR can put even the
-initial queue mask read outside the mapping. The platform variant uses
-offset zero but still needs space for the queue registers.
+On 2026-11-12 01:11 +1100, Aveline Noir wrote:
+> When a task moves to another memcg, MGLRU should move the mm it owns to
+> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
+> first thread-group leader in the taskset, though.  A taskset can have
+> several processes, e.g., when +memory is enabled on a parent, or no
+> leader at all if the leader has exited.  An mm missed this way stays on
+> the old list, so the new memcg's aging doesn't walk it, and it keeps the
+> old memcg alive after its memory controller is disabled.
+> 
+> Check every task in the taskset instead.  Skip this when MGLRU doesn't
+> walk page tables, since lru_gen_migrate_mm() does nothing then.
+> 
+> This takes task_lock() for every task being moved.  Moving a 256-thread
+> process via cgroup.procs got about 2.8 us (26%) slower in a QEMU/KVM
+> microbenchmark.
 
-Record the required register span in each CCP version descriptor,
-including the last queue or configuration register and its access width.
-Check the PCI BAR and the platform memory resource against the span at
-the version's register offset before mapping. Return -ENODEV when the
-resource is too short.
+Hi Aveline,
 
-Fixes: 970e8303cb8d ("crypto: ccp - Use devres interface to allocate PCI/iomap and cleanup")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
-Changes in v2:
-- Validate the platform MMIO resource before mapping it, using the same
-  version-specific register span as the PCI path (Sashiko review).
-- Update the subject and commit message to cover both probe paths.
+I have an idea to reduce the overhead of your patch. Since threads in the
+same thread group share the same mm, could we cache the last successfully
+processed thread group to avoid unnecessary task_lock() calls?
 
-v1: https://lore.kernel.org/linux-crypto/20261211030519.22853-1-23159100078@stu.xidian.edu.cn/
+Something like this:
 
- drivers/crypto/ccp/ccp-dev-v3.c  |  4 ++++
- drivers/crypto/ccp/ccp-dev-v5.c  |  3 +++
- drivers/crypto/ccp/sp-dev.h      |  1 +
- drivers/crypto/ccp/sp-pci.c      | 14 ++++++++++++++
- drivers/crypto/ccp/sp-platform.c | 14 +++++++++++++-
- 5 files changed, 35 insertions(+), 1 deletion(-)
+	static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+	{
+		struct task_struct *task;
+		struct cgroup_subsys_state *css;
+		struct signal_struct *last_signal = NULL;
 
-diff --git a/drivers/crypto/ccp/ccp-dev-v3.c b/drivers/crypto/ccp/ccp-dev-v3.c
-index 60a133e23e5f5c0597ed8430caec6f760881351d..3fb8c067f33ecbd47e63833e4e3b0d05eb63e7c6 100644
---- a/drivers/crypto/ccp/ccp-dev-v3.c
-+++ b/drivers/crypto/ccp/ccp-dev-v3.c
-@@ -585,6 +585,8 @@ const struct ccp_vdata ccpv3_platform = {
- 	.setup = NULL,
- 	.perform = &ccp3_actions,
- 	.offset = 0,
-+	.io_regs_size = CMD_Q_CACHE_BASE +
-+			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
- 	.rsamax = CCP_RSA_MAX_WIDTH,
- };
- 
-@@ -593,5 +595,7 @@ const struct ccp_vdata ccpv3 = {
- 	.setup = NULL,
- 	.perform = &ccp3_actions,
- 	.offset = 0x20000,
-+	.io_regs_size = CMD_Q_CACHE_BASE +
-+			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
- 	.rsamax = CCP_RSA_MAX_WIDTH,
- };
-diff --git a/drivers/crypto/ccp/ccp-dev-v5.c b/drivers/crypto/ccp/ccp-dev-v5.c
-index dcd6aab51e4767fca9e36c80d26155303ec1b722..e155d3e5a093d7dfbeca2d476319620b37a5d11f 100644
---- a/drivers/crypto/ccp/ccp-dev-v5.c
-+++ b/drivers/crypto/ccp/ccp-dev-v5.c
-@@ -1115,6 +1115,8 @@ const struct ccp_vdata ccpv5a = {
- 	.setup = ccp5_config,
- 	.perform = &ccp5_actions,
- 	.offset = 0x0,
-+	.io_regs_size = CMD5_Q_STATUS_INCR * MAX_HW_QUEUES +
-+			CMD5_Q_AX_CACHE_BASE + sizeof(u32),
- 	.rsamax = CCP5_RSA_MAX_WIDTH,
- };
- 
-@@ -1124,5 +1126,6 @@ const struct ccp_vdata ccpv5b = {
- 	.setup = ccp5other_config,
- 	.perform = &ccp5_actions,
- 	.offset = 0x0,
-+	.io_regs_size = CMD5_CLK_GATE_CTL_OFFSET + sizeof(u32),
- 	.rsamax = CCP5_RSA_MAX_WIDTH,
- };
-diff --git a/drivers/crypto/ccp/sp-dev.h b/drivers/crypto/ccp/sp-dev.h
-index a83751cfd00603c609ce037d83bbad39d7e87387..4bf7d6281a43d6aaf3933445ac85011a454ac783 100644
---- a/drivers/crypto/ccp/sp-dev.h
-+++ b/drivers/crypto/ccp/sp-dev.h
-@@ -41,6 +41,7 @@ struct ccp_vdata {
- 	void (*setup)(struct ccp_device *);
- 	const struct ccp_actions *perform;
- 	const unsigned int offset;
-+	const unsigned int io_regs_size;
- 	const unsigned int rsamax;
- };
- 
-diff --git a/drivers/crypto/ccp/sp-pci.c b/drivers/crypto/ccp/sp-pci.c
-index ede6ff9ad0c24e3207df0f8aa449d6b7b8ec5744..7cfbe69b5667b638f608b6139c42617cf0d43fcd 100644
---- a/drivers/crypto/ccp/sp-pci.c
-+++ b/drivers/crypto/ccp/sp-pci.c
-@@ -232,6 +232,8 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct sp_device *sp;
- 	struct sp_pci *sp_pci;
-+	const struct ccp_vdata *ccp_vdata;
-+	resource_size_t min_size;
- 	struct device *dev = &pdev->dev;
- 	void __iomem * const *iomap_table;
- 	int bar_mask;
-@@ -260,6 +262,18 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto e_err;
- 	}
- 
-+	ccp_vdata = sp->dev_vdata->ccp_vdata;
-+	if (ccp_vdata) {
-+		min_size = (resource_size_t)ccp_vdata->offset +
-+			   ccp_vdata->io_regs_size;
-+		if (pci_resource_len(pdev, sp->dev_vdata->bar) < min_size) {
-+			dev_err(dev, "BAR %u is too small for CCP registers\n",
-+				sp->dev_vdata->bar);
-+			ret = -ENODEV;
-+			goto e_err;
-+		}
-+	}
-+
- 	bar_mask = pci_select_bars(pdev, IORESOURCE_MEM);
- 	ret = pcim_iomap_regions(pdev, bar_mask, "ccp");
- 	if (ret) {
-diff --git a/drivers/crypto/ccp/sp-platform.c b/drivers/crypto/ccp/sp-platform.c
-index 3f9843fa77827c9be17b26d8a5e4d2fd2c5e4ec1..a1c230a5d3e08e8a3b606a4a2e93660f732c1b76 100644
---- a/drivers/crypto/ccp/sp-platform.c
-+++ b/drivers/crypto/ccp/sp-platform.c
-@@ -98,6 +98,8 @@ static int sp_platform_probe(struct platform_device *pdev)
- {
- 	struct sp_device *sp;
- 	struct sp_platform *sp_platform;
-+	const struct ccp_vdata *ccp_vdata;
-+	struct resource *res;
- 	struct device *dev = &pdev->dev;
- 	enum dev_dma_attr attr;
- 	int ret;
-@@ -120,7 +122,17 @@ static int sp_platform_probe(struct platform_device *pdev)
- 		goto e_err;
- 	}
- 
--	sp->io_map = devm_platform_ioremap_resource(pdev, 0);
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	ccp_vdata = sp->dev_vdata->ccp_vdata;
-+	if (res && ccp_vdata &&
-+	    resource_size(res) < (resource_size_t)ccp_vdata->offset +
-+				 ccp_vdata->io_regs_size) {
-+		dev_err(dev, "MMIO resource is too small for CCP registers\n");
-+		ret = -ENODEV;
-+		goto e_err;
-+	}
-+
-+	sp->io_map = devm_ioremap_resource(dev, res);
- 	if (IS_ERR(sp->io_map)) {
- 		ret = PTR_ERR(sp->io_map);
- 		goto e_err;
--- 
-2.34.1
+		cgroup_taskset_for_each(task, css, tset) {
+			if (task->signal == last_signal)
+				continue;
+
+			task_lock(task);
+			if (task->mm && READ_ONCE(task->mm->owner) == task) {
+				lru_gen_migrate_mm(task->mm);
+				last_signal = task->signal;
+			}
+			task_unlock(task);
+		}
+	}
+
+
+I tested this on ARM64. For a process with 256 threads, it reduced attach latency
+by 31.3% (53.4 us) compared to your patch, and all functional tests passed.
+
+What do you think?
+
+> 
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> ---
+> Reproducers for both cases pass on x86_64.
+> ---
+>  mm/memcontrol.c | 21 ++++++++-------------
+>  1 file changed, 8 insertions(+), 13 deletions(-)
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d16..4590a9bfd9ff 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -4762,27 +4762,22 @@ static void mem_cgroup_exit(struct task_struct *task)
+>  	task->objcg = NULL;
+>  }
+>  
+> -#ifdef CONFIG_LRU_GEN
+> +#ifdef CONFIG_LRU_GEN_WALKS_MMU
+>  static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+>  {
+>  	struct task_struct *task;
+>  	struct cgroup_subsys_state *css;
+>  
+> -	/* find the first leader if there is any */
+> -	cgroup_taskset_for_each_leader(task, css, tset)
+> -		break;
+> -
+> -	if (!task)
+> -		return;
+> -
+> -	task_lock(task);
+> -	if (task->mm && READ_ONCE(task->mm->owner) == task)
+> -		lru_gen_migrate_mm(task->mm);
+> -	task_unlock(task);
+> +	cgroup_taskset_for_each(task, css, tset) {
+> +		task_lock(task);
+> +		if (task->mm && READ_ONCE(task->mm->owner) == task)
+> +			lru_gen_migrate_mm(task->mm);
+> +		task_unlock(task);
+> +	}
+>  }
+>  #else
+>  static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
+> -#endif /* CONFIG_LRU_GEN */
+> +#endif /* CONFIG_LRU_GEN_WALKS_MMU */
+>  
+>  static void mem_cgroup_kmem_attach(struct cgroup_taskset *tset)
+>  {
+> 
+> ---
+> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+> change-id: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
+> 
+> Best regards,
+> --  
+> Aveline Noir <jm5905938@gmail.com>
+> 
+> 
+> 
+
 
