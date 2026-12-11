@@ -1,102 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982857;
-	b=zBsK8Tf3CItZmP/QjgkG1NnJ4Z/q9lt5uVC56Wc5N9gRsMUKb2pD6Lk5aMDPyrg6SHsA
-	 E3LNsCKqN8KJPOO2bftSVBDDv68YcgB+TX/RiDsvdJLK2UiatSxPSWzMRHSGOQxx4b6vG
-	 KGa4cY+b48lXwz9TessiJnMFXNT2XbEKE4aEsS4qFPFcU4PB0HLmAjVlBjp19980DnD7Q
-	 MHRv9gPKXOFVaKCCjqAExnEVHQtej6p2R8aBszHsvLyFXHEcF+Zxfep3CkYj77YzYxsOC
-	 FoQuwFnM2SLTmQZsEY97BUmxq6EyRLhsHVI2ZJcykUK28AK41J8f5YgVGkUzue3PSUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jNuY/AmbR7uM+ZETWxhEJ5vRrqz9vT8gbp5A++ndyas=;
-	b=olak76oLjNrblh0xhWsrLcDUdhrGkXUG76VrO6e8lZdIZMVXdZ6d5ja0tFbYR6G/dv9o
-	 E8hLsZFFrKwIPqTuVt9u8OtmaJbyC8HmAxU3hvPKae2qB/DIO0WCHI6Vl/MFV5j0hYghU
-	 l4/HtBs/02RnXeCSRY8bvOd9P8jcaCqCPCcupGIq4Z40M241Zh4aD9HEVx0AHEe1zN1Ap
-	 6eCsBwGtGeTMAzeqEN758EkET+YlY9E1UPSGBbF18vhfxdieJPH1uT63J/1bCqNhXKD8y
-	 YbX9YhOfpTsLwJ3WufUhKle58Q+aWAoNnkgUkWt8hHp9YXRVmLhWenaaD2VIcyUTkLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BuZbJweZ;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796982860;
+	b=a8H7zVuvidkWdlG4Ls/UaMSVfwVCBAbEW4RSRRtnNwOZxZUec84tHpuTUF0+h0Vwntam
+	 OKjcxUoDUKQAd3QtEsOJn5ZJxd5E+Rs7ufSM7Hf8saOvMg3zSY3DLuBs57EciA9r6P84s
+	 vZIltw/VJwlq2Uws/oTx2dbvTBVvlQPtxcWFyV/dWsW+LjSvwhK3C3kMEon16ieE5qQfp
+	 ykm2CsQXIojslet1V0I/bm9oBvXxPGzakFnxXQihATGUCOTcp18PKhavVzCLyRojhC8+p
+	 Q/fc/k9MciYIbnHzrBnY8n4b314mZUKQKTP9Gj+b5xCd81iujnNcAT//oz3e678S6Fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
+	b=ZlQCumraWZ2VaIxeQK6iTq0SeFOuRDZFmYJ60XHXYLLMBRTFapxCwzW9Zf9SYJe9xAwq
+	 r4fRIVfVUhp7Ifj0akf/cq8VYFRNjBodORguqMzx2dvhnjtXI/F9ciHneMpbey9V3gA79
+	 WPoByRR771ctDh3Sx0hKQh2DFlpS8zA3GbMBGu/QujIoHmpcJ7mfUrLZYwBNOJ17lPXBM
+	 3bsQ9nzBfw9qjXWph6FLfyj/bBWWFT1S404U6xZStP9qcsNMdn6Bue3CLHzoogj0ApesU
+	 wyI7WOCwH4u690lj0hxEOAbM1ZKOflIN4uOZtd6Sb1TRgCCxxbVnWbMUWsFATFxSvgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m25F3sCT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gjSScJ5q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A16606A68C
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A16606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44E6606A687
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44E6606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BuZbJweZ
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f47b6d9f93so4948275ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:54:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m25F3sCT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gjSScJ5q
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p8Kc1473757
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:54:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=; b=m25F3sCTkeYkdAMg
+	TREpClQ3EjPCswwY0sr1K4/Rskc3h98iUf5jY7NYTOOjWsNolrefpEDLTsfGhpDg
+	vVnQ8ViGQwnDKn6P9NCChG0svWXvL1TCfUoGXimRStwes1Chow6lr6ptJV5cjvAY
+	0wOxOp4vvjENfxOvgPJNJ/fLcMw8hVaa/X5Kvh8bqzQBa4n5Yduh0HjkJXHIkgIE
+	5aye46jgmolhtUD7tIF+fJ1rogNi8aW52i5a/0xVu6eiP6HZfmx1mCi+NvZwxrWR
+	NWo4CS1l4T2ZjNJ0el3SlAEVYOxoiiCmBy35RLtf+bNZ6X+WI6jRQs1T/OauT/Ke
+	fA9ZJA==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf0rkt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:54:18 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f20addba1so131828185a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:54:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796982858; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eS+kQDGJEDaCYop028QurlUdZ5YIMRes3B3w2hgGZIEiGk4TJ0Vj+xYCnwouOaL27m
+         m9FkiGp7+NXyjyy71BN1vzNSku4BKSctqZ7lkBrQvT7kPSANCa7p19HOz2h6ucKS1Uap
+         lv9A1DS5Es7fWkjsYJy7TJiGTILm0gOvr7DZf3+Fe4HnPiSYQN77QJvbJ7CpKkX2z6ua
+         jjmjTsLl5VO1QfZuzqAb5j1KigT6PAo2hxuJ4r1hM4iFDZ2tnV3sh2j/AJw906Yv4ea9
+         +Vh5TcP4JHFIZF5y8bOA2gJmFzAVZCTR+Y/A91wyGtfHFq1mgGDGXeHSqtenVKVlJ+Ss
+         +IAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
+        fh=Laaex7TiI30P9VIaSkRjamjzm+1NHpNMdJnDLkIWdO0=;
+        b=aNlqPWEaQ+KamRUWKPmEO4bmmJjkkK1JbAO6+G6hCLfhtcSwVMmKSLJxhm5/3qFqSF
+         7RWCeE7Aa7nyA7ngPIc+11dMOVz8C5VcQyt197RJxZukuXDMFNETRdvUpDXEcOTuwKOg
+         QxW0ymshF7AjlTENAtLeWvp3LU5Wgj99C9yIcq+0BEiTJLjguQppAMV6dnTlWnKAuVWB
+         2rAen0OXyzy4q99xynIu7YbslS6maRjHmg4o4mWO7q7OWaSkEU/bmDckm0Qgh3UH7+kq
+         pw+mjK2zoaP0XVkBqWQ05OQaBnSScbCLL+G/8xyLswwivP7DmtRCwu3oke/qA01M4/Rz
+         x+pw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796982856; x=1797587656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jNuY/AmbR7uM+ZETWxhEJ5vRrqz9vT8gbp5A++ndyas=;
-        b=BuZbJweZbFikEM4Ydeos+MERG8LE/Oi2PRZB7dFayxT4L5i7O3ri+0G0Uz8+nC1kgp
-         Yky7Sc6OenrP2z9RYvKh2/fRI4S5gItjVDjlHKquxSFigyWmV1T+47ViNHzFqGYNbs5w
-         RcnspaHye4S3C0F8kr/n0Yd6XvZCGKJxgDC2ez0vGjgjAiqvm39BnQFK21QoXHb0kc7d
-         DZ6ixO1Zm1xzarB5CFPChqRj7I3K6SW/Ibmv7kwh1Lr91HgT9HT9tdyepBz7/p8Vd292
-         1lOL1l+sCt1he9tqPsDyqEZrhiIVUSaVaQe9C+qQcvrfZDOWoI3KHbgPOCCLEnVPrSii
-         2jyg==
+        d=oss.qualcomm.com; s=google; t=1796982858; x=1797587658; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
+        b=gjSScJ5qDkqrN+61PpssHmRIDgaHV79S+on9ofORTg+TcqYuDaIL1PHb54vv6AhDWv
+         FjJMXaWB9u0wkhdTM056TrqkMoIQHFKnuPDl0iEQN0RfOsrimIbopzNfaq48lfNXO9Cg
+         G4BzAtScLSsk8W+nxiybh40GAXRlMgPHwsyEVuSBRgpMAuCygqJBmfCgzonOW8ToNh6I
+         8QSk8VOWMuseQLulb0STdYYELHrR1q/e+m//zDyTA6hDTB8BR8nqSc9LbnDXhgrup29G
+         1BI9/32Ewux8J3xkek4f+ieWtI+SROE7taDPNSmI1xldwM6Rq6wLtlY84BuOR5osJAHi
+         PpIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796982856; x=1797587656;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796982858; x=1797587658;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jNuY/AmbR7uM+ZETWxhEJ5vRrqz9vT8gbp5A++ndyas=;
-        b=cxZZQc1oL26tYFITDdDF3D8L8lKKq6nRIZRv5rEFI0rLFNWtOlv7kDcf3uXIzsscRK
-         IkKBGUGu2UXMHSoST9usDVBRIbvvryHTCmevpdd0CPNyVyj/6eQ+8D7b8sM3Zkxyw/hv
-         SJvHZ9yNO+EUntGlmQsYEn+2vly2xSNWVNM3+iv7JCf6qUddKJMZjFpaDTYzyY0NtxUe
-         oJWZGxI6a3zqxhLmPPyxCAM1vz6Th7huY3RCdCq8TCynEqpTJE13I3ILmudLg8WIuaVW
-         1C1AoGbO+N1LjEc8AyXta8PT1bbWvFBFlVvROUVMRqMTD+mF3MbIvsmN0X3cia44oNbn
-         Zc/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGv6SUcryAPmDuxnG8+5PjxL6IpmoLkKW5aECaJJVTWYqyZqBeQqiZ1nKMlswZEX5b1lkN4aZe1Q1Gh+PI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFx+qv7H76w3YLoKkMkuWF+IjfEUNVr2b/EYz46uxHvDYYujKKN
-	16aeYxcx9rVI3obruUJi828vKDUFwR+XE+2d/c1AOU93FZ6xUnrH5pTd
-X-Gm-Gg: AZFdTZfB4s2VEaGZgX7zHYWUXYQCscR/ofVD6Pe9PkW8mhIR3Y+h/wQCj5ixjOQoHoN
-	sLdL+9vnR2GfE9bzTkvIc2FWmW1tyiNHxKYYtbPeAvZJ+KhoQAWI8BaYnjP3edws5HJFWlOJEr1
-	RmptE4wDyquXFRObqHJEi2GHKjo3/koyELTyq3OGlwlOrafv16A722eAN83gbRgrf+sxP2qkMWU
-	JV4m7z43BotBdua1Yv2H25hEDdRVCPrau2HGGom19cWonvh28pCsDVLsSTAvCzgplv6Wkq67OEu
-	k/+cDshsIxsmaAybizqkFibHoZ8jIbWp4TiBXK2gg5odET5XWWFrqpF9mkPYLiXHPwZxE0sP0ib
-	wKBA3CA82+8vyyd16I4tAqQhP6y8L+Fc/ULGfImiX28Pwd5G3LEYN4rZoYeSbRvGse+lACyddWd
-	/avEH2WMwBgJsELbjAlCN3E53ejWDulZD/0/1LjgPWPXJJMNvMicbNz/qajkvcPTssyDC186/+x
-	6k+PWXB9o1TLlgaK1FQP3dPHwTEl2hVNt0GPsH2KuuoHlZiuPlQl9FR0+BrYhX8dm+O/BBw361J
-	62K3GtVl5LqHNjZMs6Rqog+BCorggumkKqgL4Cyapzv4fmJeL2U3has651Tugp3wyUXtsPnW44k
-	G97snmxwnYbRW3lFpjCgymwvX3yG5aLzZ5Tg=
-X-Received: by 2002:a17:903:faf:b0:2dd:ad74:ac1d with SMTP id d9443c01a7336-2f47b8ec13bmr20952805ad.24.1796982855495;
-        Fri, 11 Dec 2026 01:54:15 -0800 (PST)
-Received: from codespaces-0b46bb.ktkhmpmw22vebpok31ngjx2qsb.ix.internal.cloudapp.net ([23.97.62.117])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm13549745ad.31.2026.12.11.01.54.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:54:15 -0800 (PST)
-From: =?UTF-8?q?L=C3=AA=20=C4=90=C3=ACnh=20Qu=E1=BB=91c=20H=C6=B0ng?= <bobitanoshi2014@gmail.com>
-To: linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?L=C3=AA=20=C4=90=C3=ACnh=20Qu=E1=BB=91c=20H=C6=B0ng?= <akirasumeragi699@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>
-Subject: [PATCH v2 07/10] docs/translations/vi_VN: translate key sections of coding-style
-Date: Fri, 11 Dec 2026 09:53:30 +0000
-Message-ID: <20261211095342.53762-7-bobitanoshi2014@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211095342.53762-1-bobitanoshi2014@gmail.com>
-References: <20261211095342.53762-1-bobitanoshi2014@gmail.com>
+        bh=2FSaMUYWN7eL5VilEsBqI4QHP60EXEGDUBrEvzmiuEc=;
+        b=2MMV6YGWAjq5x2MOlH4uvntUWqmSWbdD7YqrOLBQgsG/VgxmDql1xcBK1tNjyXcj7R
+         jDpd1f6WOB1gnKrl6FjULW+kmSYPWIUd97OD+gy0MMqeQQBqpKetfA/rGZXhCoYZyAkR
+         z6f37uddt83ZxjBymYhmbutih41iEwjwauJLKx3Rq9E1+4IU66CbomK3+kGTPHydVbWv
+         rFcMkpBBA5MnNEbYU1yd1PRRZU1O3roUB7ktwKJdWqNx3JWxaNR8Qi2k+l0AcbOs64jS
+         6IDkSks00iUlGRf+fAWsXDVUjiHzvqfyHP97cJQSZX6cTR512NX/CkoTjB/EPzOw3hWP
+         plqg==
+X-Forwarded-Encrypted: i=1; AL+hErHdPbqxq1XCGrk4Crhu0azJcmRGDhwLMdZxfrnxics8ok6xVI4WLADk5tmJuc4S0jwH/S7qi6Wmi44ZPZg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MrfFDJ86V2xvKGkghpTPdU/MVNNXOZDNI72S0G5tH/zS+/axs
+	KKqZ8knVEL1KW1iNArnJ4A96xgKnSFpV02I++XktYsQdkG3g8k2wQ0sfVQP4ZU61LtBOdX3vIYI
+	BtxElPxQs2oCG9tUwRuJLQxPX84xPE5Z28DX8VWhZtCRr7UGjhHcFg4XXGq0SFFga4Eckvoq3jh
+	ZroQBuHlRGTjNdcH39zCD2eHuucC8ygh+Elln+K4Xg+gevr0iH1iKUYIo=
+X-Gm-Gg: AZFdTZcdvZNO6FbPB9/ezezwo0H9BdonAvyL5uRSLzhTbpZy4uzCFpoYdKIvDzT/kuK
+	83mVEnp1ln5BOthdxg7gxAwzCSLmy+Xp6kgHt9pcocS1GTlg2EhGEiWpr1OqKei5/UuXXZOlO5Y
+	Za1SAmMkmITCF8JwywCBMTrK1uU0RPDz8l5lgq1iDvXEpR4QDD9FXozvNW9QMYSdiDL53elZWqa
+	JDInl53wldpsQEz9Cc7NBeVsdrETsfyu9q3r2MGG2V2eYLPND8ZftAdr2J9EJKWJCkup62+w/vn
+	4gR/Kvn26A==
+X-Received: by 2002:a05:620a:44d4:b0:93f:2bca:2cd8 with SMTP id af79cd13be357-94ae6dc1ce6mr261813485a.57.1796982857783;
+        Fri, 11 Dec 2026 01:54:17 -0800 (PST)
+X-Received: by 2002:a05:620a:44d4:b0:93f:2bca:2cd8 with SMTP id
+ af79cd13be357-94ae6dc1ce6mr261810285a.57.1796982857238; Fri, 11 Dec 2026
+ 01:54:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,687 +129,277 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com> <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com>
+In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 10:54:06 +0100
+X-Gm-Features: Aa3M54qIQw_TNUGgBvxW0vdW0-PquazdhFx-LXmXPLRNWkBJWgr63dXMS79dyls
+Message-ID: <CAFEp6-3=FSjHb8fVWC=d6_AuvMN=c65ov6dnP5AVrtX5TjXB9Q@mail.gmail.com>
+Subject: Re: [PATCH RFC 2/7] bus: mhi: host: pci_generic: add a DT-selected
+ flashless SDX55M profile
+To: me@dawidwrobel.com, Manivannan Sadhasivam <mani@kernel.org>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Abel Vesa <abelvesa@kernel.org>,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Kishore Batta <kishore.batta@oss.qualcomm.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Johan Hovold <johan@kernel.org>,
+        Chris Lew <christopher.lew@oss.qualcomm.com>,
+        Daniel J Blueman <daniel@quora.org>,
+        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
+        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+        netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzOSBTYWx0ZWRfXw93WqzO7d5bA
+ KpobhvYres90qw9fp6ut1G+khT7+gcpILI+GHQO/k9lY9Vnb3eUV9wdjGUZsXdo7FFwc6W/xm/C
+ tqfmcdO2rqnTR0Rdeo5ONR5dbD6AMqo=
+X-Proofpoint-ORIG-GUID: ihmBbLYuQazs_FvDNPTHXr-ahpxGfhNj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzOSBTYWx0ZWRfX9Ss1wWs9Pg9j
+ y1mePCV4vy+Ii7Kvebo+Fqmyy6IQtuO07vTrHWvcXrpXVafofz65R4PLQT6tjuPeKNbD1hzcsRd
+ k5onf3XsMyG7nE05JxkVp2kK6V46kuniyZYEhCmwSuMRDnNdJh0wkRk6dj4zQA0gopd1COxviKA
+ P4KKltrfGrJPwl2oCZ12LUWo5VKww9Uupk/Dh+ovI8zfaU0CndlpgKOZEMIwffbEcSHujS7u0wu
+ yPFXNABIND/jXH3UI6kaYx+1FEhdMtWaSGdorHqcpHMcZm+/ok1RVT87HCvyxt5rO8msAScu2e5
+ r3/9a82ninN2OaGkQPI7CBVtZDl/sRltrt6C/zFxdbhTkd52HAdce5gf8MFNe7TZWP8SszBC2vo
+ 6ovWjU/7QLUsl+F1081+1EeR3NoT5MD+imttgV9PGLE8cq2/yKtX3tuWOMG8kaKF0DrNJYWPDwN
+ 9x++s2+Th2J6hAQbB9g==
+X-Proofpoint-GUID: ihmBbLYuQazs_FvDNPTHXr-ahpxGfhNj
+X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1bc84a cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=br21HGidAAAA:8
+ a=bmK9QPJivaian7kMEF8A:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+ a=rq5_1Q1BYlbxkLLkNd_B:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110039
 
-From: Lê Đình Quốc Hưng <bobitanoshihung20140502@proton.me>
+On Fri, Dec 11, 2026 at 2:51=E2=80=AFAM Dawid Wr=C3=B3bel via B4 Relay
+<devnull+me.dawidwrobel.com@kernel.org> wrote:
+>
+> From: Dawid Wr=C3=B3bel <me@dawidwrobel.com>
+>
+> Embedded SDX55M modems without flash of their own boot from the host:
+> MHI pushes sbl1 over BHI, and SBL then requests the rest of the boot
+> chain from the host over Sahara on channels 2/3. These modems report
+> the same PCI IDs, including the subsystem pair 17cb:0306/17cb:010c, as
+> the on-board SDX55 of the SC8280XP CRD, which boots from its own flash,
+> so the PCI ID table alone cannot tell them apart.
+>
+> - Add a flashless SDX55M profile with the SAHARA channel pair and the
+>   image table the downstream mdm_helper uses.
+> - Route its channels to event rings as downstream does, because the
+>   modem does not complete QMI control transfers on the shared control
+>   ring 0.
+> - Select the profile when the endpoint's DT node has "qcom,flashless",
+>   while other devices keep their PCI ID match.
+>
+> Signed-off-by: Dawid Wr=C3=B3bel <me@dawidwrobel.com>
+> ---
+>  drivers/bus/mhi/host/pci_generic.c | 119 +++++++++++++++++++++++++++++++=
++++++-
+>  1 file changed, 118 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
+i_generic.c
+> index dcd49cd15074..55af4ea0a252 100644
+> --- a/drivers/bus/mhi/host/pci_generic.c
+> +++ b/drivers/bus/mhi/host/pci_generic.c
+> @@ -11,6 +11,7 @@
+>  #include <linux/delay.h>
+>  #include <linux/device.h>
+>  #include <linux/mhi.h>
+> +#include <linux/of.h>
+>  #include <linux/module.h>
+>  #include <linux/pci.h>
+>  #include <linux/pm_runtime.h>
+> @@ -340,6 +341,40 @@ static const struct mhi_pci_dev_info mhi_qcom_qdu100=
+_info =3D {
+>         .reset_on_remove =3D true,
+>  };
+>
+> +/*
+> + * Flashless SDX55M modems pull their whole boot chain from the host ove=
+r
+> + * Sahara after MHI has pushed sbl1 via BHI. The image IDs match those t=
+he
+> + * downstream mdm_helper passes to its Sahara server; images 16, 17, 20 =
+and 34
+> + * live in dedicated partitions on such devices (the modem EFS and the D=
+DR
+> + * training data), so userspace has to stage those as firmware files.
+> + */
+> +static const char * const sdx55m_image_table[] =3D {
+> +       [6]  =3D "qcom/sdx55m/apps.mbn",
+> +       [8]  =3D "qcom/sdx55m/qdsp6sw.mbn",
+> +       [16] =3D "qcom/sdx55m/efs1.bin",
+> +       [17] =3D "qcom/sdx55m/efs2.bin",
+> +       [20] =3D "qcom/sdx55m/efs3.bin",
+> +       [21] =3D "qcom/sdx55m/sbl1.mbn",
+> +       [23] =3D "qcom/sdx55m/aop.mbn",
+> +       [25] =3D "qcom/sdx55m/tz.mbn",
+> +       [29] =3D "qcom/sdx55m/acdb.mbn",
+> +       [33] =3D "qcom/sdx55m/hyp.mbn",
+> +       [34] =3D "qcom/sdx55m/mdmddr.mbn",
+> +       [36] =3D "qcom/sdx55m/multi_image_qti.mbn",
+> +       [37] =3D "qcom/sdx55m/multi_image.mbn",
+> +       [38] =3D "qcom/sdx55m/xbl_config.elf",
+> +       [40] =3D "qcom/sdx55m/apdp.mbn",
+> +       [41] =3D "qcom/sdx55m/devcfg.mbn",
+> +       [42] =3D "qcom/sdx55m/sec.elf",
+> +};
+> +
+> +static const struct mhi_sahara_fw_table sdx55m_sahara_fw =3D {
+> +       .image_table =3D sdx55m_image_table,
+> +       .table_size =3D ARRAY_SIZE(sdx55m_image_table),
+> +       .fw_folder =3D "sdx55m",
+> +       .non_streaming =3D false,
+> +};
+> +
+>  static const struct mhi_channel_config mhi_qcom_sa8775p_channels[] =3D {
+>         MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 2048, 1),
+>         MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 2048, 2),
+> @@ -413,6 +448,58 @@ static const struct mhi_controller_config modem_qcom=
+_v1_mhiv_config =3D {
+>         .event_cfg =3D modem_qcom_v1_mhi_events,
+>  };
+>
+> +/*
+> + * The channels of modem_qcom_v1 without DUN, plus the SBL-mode SAHARA
+> + * channels a flashless SDX55M requests its firmware images on, with the
+> + * ring sizes and event ring routing of the downstream SDX55M
+> + * configuration.
+> + */
+> +static const struct mhi_channel_config mhi_qcom_sdx55m_channels[] =3D {
+> +       MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 128, 1),
+> +       MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 128, 1),
+> +       MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
+> +       MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 3),
+> +       MHI_CHANNEL_CONFIG_UL(12, "MBIM", 4, 0),
+> +       MHI_CHANNEL_CONFIG_DL(13, "MBIM", 4, 0),
+> +       MHI_CHANNEL_CONFIG_UL(14, "QMI", 64, 1),
+> +       MHI_CHANNEL_CONFIG_DL(15, "QMI", 64, 2),
+> +       MHI_CHANNEL_CONFIG_UL(20, "IPCR", 64, 2),
+> +       MHI_CHANNEL_CONFIG_DL(21, "IPCR", 64, 2),
+> +       MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
+> +       MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
+> +       MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 64, 2),
+> +       MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 64, 3),
+> +       MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 512, 4),
+> +       MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 512, 5),
+> +};
+> +
+> +static struct mhi_event_config mhi_qcom_sdx55m_events[] =3D {
+> +       /* first ring is control+data ring */
+> +       MHI_EVENT_CONFIG_CTRL(0, 64),
+> +       /*
+> +        * As downstream routes them: SAHARA and the DIAG and QMI UL chan=
+nels
+> +        * use ring 1, QMI DL and IPCR ring 2, and DIAG DL ring 3. The mo=
+dem
+> +        * does not complete QMI control transfers on the shared control
+> +        * ring 0, and ring 1 must hold the Sahara driver's 64K firmware
+> +        * buffers.
+> +        */
+> +       MHI_EVENT_CONFIG_SW_DATA(1, 256),
+> +       MHI_EVENT_CONFIG_SW_DATA(2, 256),
+> +       MHI_EVENT_CONFIG_SW_DATA(3, 256),
+> +       /* Hardware channels request dedicated hardware event rings */
+> +       MHI_EVENT_CONFIG_HW_DATA(4, 1024, 100),
+> +       MHI_EVENT_CONFIG_HW_DATA(5, 2048, 101),
+> +};
+> +
+> +static const struct mhi_controller_config mhi_qcom_sdx55m_config =3D {
+> +       .max_channels =3D 128,
+> +       .timeout_ms =3D 120000,
+> +       .num_channels =3D ARRAY_SIZE(mhi_qcom_sdx55m_channels),
+> +       .ch_cfg =3D mhi_qcom_sdx55m_channels,
+> +       .num_events =3D ARRAY_SIZE(mhi_qcom_sdx55m_events),
+> +       .event_cfg =3D mhi_qcom_sdx55m_events,
+> +};
+> +
+>  static const struct mhi_pci_dev_info mhi_qcom_sa8775p_info =3D {
+>         .name =3D "qcom-sa8775p",
+>         .edl_trigger =3D false,
+> @@ -457,6 +544,20 @@ static const struct mhi_pci_dev_info mhi_qcom_sdx55_=
+info =3D {
+>         .sideband_wake =3D false,
+>  };
+>
+> +/* Flashless SDX55M, selected from DT by mhi_pci_get_dev_info() */
+> +static const struct mhi_pci_dev_info mhi_qcom_sdx55m_info =3D {
+> +       .name =3D "qcom-sdx55m",
+> +       .fw =3D "qcom/sdx55m/sbl1.mbn",
+> +       .edl =3D "qcom/sdx55m/edl.mbn",
+> +       .edl_trigger =3D true,
+> +       .config =3D &mhi_qcom_sdx55m_config,
+> +       .sahara_fw =3D &sdx55m_sahara_fw,
+> +       .bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
+> +       .dma_data_width =3D 32,
+> +       .mru_default =3D 32768,
+> +       .sideband_wake =3D false,
+> +};
+> +
+>  static const struct mhi_pci_dev_info mhi_qcom_sdx35_info =3D {
+>         .name =3D "qcom-sdx35m",
+>         .config =3D &modem_qcom_v2_mhiv_config,
+> @@ -1420,9 +1521,25 @@ static int mhi_pci_generic_edl_trigger(struct mhi_=
+controller *mhi_cntrl)
+>         return ret;
+>  }
+>
+> +/*
+> + * Modules and embedded modems built around the same Qualcomm chip can
+> + * share the exact same PCI IDs (including the subsystem IDs) while
 
-Replace the coding-style summary with a translation of its most
-important sections (indentation, line length, braces and spaces,
-naming, functions, centralized exiting, comments, memory allocation,
-return values and not crashing the kernel). The remaining sections
-are kept as short summaries and the file says so.
+I'm surprised by this. Mani, do you know if there's any way to
+distinguish between them, perhaps through the PCI configuration space?
 
-Signed-off-by: Lê Đình Quốc Hưng <bobitanoshihung20140502@proton.me>
----
- .../vi_VN/process/coding-style.rst            | 609 ++++++++++++------
- 1 file changed, 427 insertions(+), 182 deletions(-)
-
-diff --git a/Documentation/translations/vi_VN/process/coding-style.rst b/Documentation/translations/vi_VN/process/coding-style.rst
-index 8e88371e391c..507089e49063 100644
---- a/Documentation/translations/vi_VN/process/coding-style.rst
-+++ b/Documentation/translations/vi_VN/process/coding-style.rst
-@@ -2,233 +2,478 @@
- 
- .. _vi_VN_codingstyle:
- 
--===============================================
--Tóm tắt: Phong cách lập trình của nhân Linux
--===============================================
-+Phong cách lập trình của nhân Linux
-+===================================
- 
- .. note::
- 
--   Đây là bản **tóm tắt** bằng tiếng Việt, không phải bản dịch đầy đủ của
--   :ref:`codingstyle`. Bản gốc có nhiều ví dụ mã và phần giải thích; khi cần
--   chi tiết hãy đọc bản tiếng Anh, là bản chính thức duy nhất. Công cụ
--   ``scripts/checkpatch.pl`` giúp phát hiện phần lớn vi phạm.
-+   Đây là bản dịch **một phần**: các mục quan trọng nhất của
-+   :ref:`codingstyle` được dịch đầy đủ (mục 1, 2, 3, 4, 6, 7, 8, 14, 16 và
-+   22). Các mục còn lại (5, 9, 10 đến 13, 15, 17 đến 21) hiện chỉ có bản tóm
-+   tắt ngắn trong tài liệu này; khi cần, hãy đọc bản tiếng Anh. Bản tiếng Anh
-+   là bản chính thức duy nhất.
- 
--Tài liệu gốc mô tả phong cách lập trình ưa dùng của nhân. Phong cách mang tính
--cá nhân, tác giả không ép buộc ai, nhưng đó là điều áp dụng cho mọi mã mà ông
--phải duy trì, nên hãy ít nhất cân nhắc các điểm dưới đây.
-+Tài liệu này mô tả phong cách lập trình được ưa dùng của nhân Linux. Phong cách
-+mang tính cá nhân và tác giả không ép buộc ai, nhưng đây là những quy tắc áp
-+dụng cho mọi mã mà tác giả phải duy trì, và tác giả mong muốn chúng được dùng
-+rộng rãi. Hãy ít nhất cân nhắc các điểm nêu ở đây.
- 
- 1) Thụt lề
--==========
-+----------
- 
--Dùng ký tự tab, rộng 8 ký tự. Không dùng khoảng trắng để thụt lề. Thụt lề rộng
--giúp nhìn rõ khối mã bắt đầu và kết thúc ở đâu; nếu thấy mã bị thụt quá sâu
--(quá 3 cấp) thì đó là dấu hiệu nên viết lại hàm. Trong ``switch``, đặt nhãn
--``case`` thẳng hàng với ``switch`` thay vì thụt vào. Không đặt nhiều câu lệnh
--hoặc nhiều phép gán trên một dòng, và không để khoảng trắng thừa ở cuối dòng.
-+Tab rộng 8 ký tự, nên thụt lề cũng là 8 ký tự. Có những phong trào cố làm
-+thụt lề 4 hoặc thậm chí 2 ký tự, nhưng điều đó giống như định nghĩa số PI bằng 3.
-+
-+Lý do: ý nghĩa của thụt lề là làm rõ một khối lệnh bắt đầu và kết thúc ở đâu.
-+Khi bạn đã nhìn màn hình suốt 20 giờ liền, thụt lề lớn sẽ giúp bạn thấy cấu
-+trúc dễ hơn nhiều.
-+
-+Có người nói thụt lề 8 ký tự làm mã dạt quá sang phải, khó đọc trên màn hình
-+80 cột. Câu trả lời là: nếu bạn cần hơn 3 cấp thụt lề thì chương trình của bạn
-+đã có vấn đề và nên sửa lại. Thụt lề 8 ký tự giúp mã dễ đọc, đồng thời cảnh
-+báo bạn khi lồng hàm quá sâu. Hãy nghe theo cảnh báo đó.
-+
-+Để giảm bớt thụt lề nhiều cấp trong ``switch``, hãy căn ``switch`` và các nhãn
-+``case`` cùng một cột, thay vì thụt hai lần các nhãn ``case``:
-+
-+.. code-block:: c
-+
-+    switch (suffix) {
-+    case 'G':
-+    case 'g':
-+            mem <<= 30;
-+            break;
-+    case 'M':
-+    case 'm':
-+            mem <<= 20;
-+            break;
-+    case 'K':
-+    case 'k':
-+            mem <<= 10;
-+            fallthrough;
-+    default:
-+            break;
-+    }
-+
-+Không đặt nhiều câu lệnh trên một dòng trừ khi bạn có điều gì đó cần giấu:
-+
-+.. code-block:: c
-+
-+    if (condition) do_this;
-+      do_something_everytime;
-+
-+Không dùng dấu phẩy để tránh dùng dấu ngoặc nhọn:
-+
-+.. code-block:: c
-+
-+    if (condition)
-+            do_this(), do_that();
-+
-+Khi có nhiều câu lệnh thì luôn dùng dấu ngoặc nhọn:
-+
-+.. code-block:: c
-+
-+    if (condition) {
-+            do_this();
-+            do_that();
-+    }
-+
-+Cũng đừng đặt nhiều phép gán trên một dòng. Phong cách của nhân rất đơn giản.
-+Tránh các biểu thức khó hiểu.
-+
-+Ngoài phần chú thích, tài liệu và Kconfig, không bao giờ dùng khoảng trắng để
-+thụt lề. Ví dụ trên được cố ý viết sai để minh họa điều này.
-+
-+Hãy dùng một trình soạn thảo tử tế và đừng để khoảng trắng thừa ở cuối dòng.
- 
- 2) Ngắt dòng dài và chuỗi dài
--=============================
-+-----------------------------
-+
-+Giới hạn ưa dùng cho một dòng là 80 cột. Câu lệnh dài hơn 80 cột nên được ngắt
-+thành các đoạn hợp lý, trừ khi vượt quá 80 cột giúp dễ đọc hơn đáng kể và
-+không che giấu thông tin.
- 
--Giới hạn ưa dùng cho độ dài một dòng là 80 cột. Câu lệnh dài hơn nên được ngắt
--thành các đoạn hợp lý, trừ khi vượt 80 cột giúp dễ đọc hơn đáng kể và không
--che giấu thông tin. Phần ngắt ra phải ngắn hơn và thụt vào đáng kể. Không ngắt
--các chuỗi mà người dùng nhìn thấy (như thông điệp ``printk``) vì làm vậy gây
--khó khăn khi tìm kiếm chuỗi bằng grep.
-+Phần con (các đoạn được ngắt ra) luôn ngắn hơn nhiều so với phần cha và được
-+đặt lùi sang phải đáng kể. Cách hay được dùng là căn các phần con thẳng hàng
-+với dấu ngoặc mở của hàm. Cùng quy tắc này áp dụng cho dòng khai báo hàm có
-+danh sách tham số dài.
-+
-+Tuy nhiên, đừng bao giờ ngắt các chuỗi mà người dùng nhìn thấy, như thông báo
-+``printk``, vì làm vậy sẽ khiến bạn khó tìm kiếm chuỗi đó bằng ``grep``.
- 
- 3) Đặt dấu ngoặc nhọn và khoảng trắng
--=====================================
-+-------------------------------------
-+
-+Phong cách ngoặc nhọn ưu tiên đặt dấu ``{`` mở ở cuối dòng và dấu ``}`` đóng ở
-+đầu dòng, như sau:
-+
-+.. code-block:: c
-+
-+    if (x is true) {
-+            we do y
-+    }
-+
-+Quy tắc này áp dụng cho mọi khối lệnh không phải hàm (``if``, ``switch``,
-+``for``, ``while``, ``do``).
-+
-+Riêng hàm thì dấu ``{`` mở nằm ở đầu dòng tiếp theo:
-+
-+.. code-block:: c
-+
-+    int function(int x)
-+    {
-+            body of function
-+    }
-+
-+Dấu ``}`` đóng chỉ nằm một mình trên dòng, **trừ khi** theo sau nó là phần
-+tiếp theo của cùng câu lệnh, như ``while`` của ``do`` hoặc ``else`` của ``if``:
-+
-+.. code-block:: c
-+
-+    do {
-+            body of do-loop
-+    } while (condition);
-+
-+và
-+
-+.. code-block:: c
-+
-+    if (x == y) {
-+            ..
-+    } else if (x > y) {
-+            ...
-+    } else {
-+            ....
-+    }
-+
-+Lý do: đây là kiểu K&R. Ngoài ra cách đặt ngoặc này còn giảm số dòng trống hoặc
-+gần trống, và trên màn hình chỉ có vài chục dòng thì dòng trống là tài nguyên
-+quý giá để dùng cho chú thích.
-+
-+Đừng dùng dấu ngoặc nhọn khi một câu lệnh đơn là đủ:
-+
-+.. code-block:: c
-+
-+    if (condition)
-+            action();
- 
--Dấu ``{`` mở khối đặt cuối dòng của câu lệnh (kiểu K&R), dấu ``}`` đóng đứng
--một mình trên dòng, trừ khi theo sau là phần tiếp của cùng câu lệnh (ví dụ
--``else`` hay ``while`` của ``do``). Riêng định nghĩa hàm thì dấu ``{`` mở nằm
--trên dòng riêng. Không dùng dấu ngoặc nhọn cho một câu lệnh đơn, nhưng nếu một
--nhánh của ``if`` cần ngoặc thì dùng cho cả hai nhánh.
-+Nếu chỉ một nhánh của câu lệnh điều kiện là một câu lệnh đơn thì phải dùng
-+ngoặc nhọn cho cả hai nhánh:
- 
--Về khoảng trắng: đặt một khoảng trắng sau các từ khóa ``if``, ``switch``,
--``case``, ``for``, ``do``, ``while`` (nhưng không sau ``sizeof``, ``typeof``,
--``alignof``, ``__attribute__``); không có khoảng trắng bên trong ngoặc đơn; khi
--khai báo con trỏ, dấu ``*`` dính vào tên biến hoặc hàm chứ không dính vào kiểu;
--đặt một khoảng trắng quanh hầu hết toán tử hai ngôi và tam ngôi, nhưng không
--đặt sau toán tử một ngôi hay quanh ``.`` và ``->``.
-+.. code-block:: c
-+
-+    if (condition) {
-+            do_this();
-+            do_that();
-+    } else {
-+            otherwise();
-+    }
-+
-+Cũng dùng dấu ngoặc nhọn khi vòng lặp chứa nhiều hơn một câu lệnh đơn giản.
-+
-+**Về khoảng trắng (3.1):** dùng một khoảng trắng sau các từ khóa ``if``,
-+``switch``, ``case``, ``for``, ``do``, ``while``, nhưng không dùng với
-+``sizeof``, ``typeof``, ``alignof`` và ``__attribute__``, vì chúng giống hàm.
-+Không thêm khoảng trắng bên trong dấu ngoặc đơn. Với con trỏ, dấu ``*`` đặt sát
-+tên biến hoặc tên hàm, không đặt sát kiểu:
-+
-+.. code-block:: c
-+
-+    char *linux_banner;
-+    unsigned long long memparse(char *ptr, char **retptr);
-+
-+Dùng một khoảng trắng hai bên hầu hết các toán tử hai ngôi và toán tử ba ngôi.
-+Không có khoảng trắng sau toán tử một ngôi, và không có khoảng trắng quanh
-+``.`` và ``->``.
-+
-+Không để khoảng trắng thừa ở cuối dòng. Git sẽ cảnh báo về các bản vá có khoảng
-+trắng cuối dòng.
- 
- 4) Đặt tên
--==========
-+----------
-+
-+C là ngôn ngữ tối giản, và cách đặt tên cũng nên như vậy. Lập trình viên C không
-+dùng những cái tên kiểu ``ThisVariableIsATemporaryCounter``; họ đặt tên biến
-+đó là ``tmp``, vừa ngắn gọn vừa dễ hiểu.
-+
-+Tuy nhiên, biến toàn cục cần có tên mô tả rõ ràng, và hàm toàn cục cũng vậy.
-+Đặt tên một hàm toàn cục là ``foo`` là một lỗi nghiêm trọng. Nếu một hàm đếm số
-+người dùng đang hoạt động, hãy gọi nó là ``count_active_users()`` hoặc tương
-+tự, **không** gọi là ``cntusr()``.
- 
--Tên phải ngắn gọn và rõ nghĩa. Dùng chữ thường với dấu gạch dưới để phân tách
--từ; không dùng kiểu CamelCase hay ký pháp Hungary (mã hóa kiểu vào tên). Biến
--cục bộ dùng tên ngắn (``i`` cho biến đếm vòng lặp, ``tmp``), biến toàn cục và
--hàm toàn cục cần tên mô tả đầy đủ. Tránh dùng từ "master/slave" và
--"blacklist/whitelist" trong tên mới.
-+Mã hóa kiểu của hàm vào tên (kiểu "ký pháp Hungary") là ngớ ngẩn: trình biên
-+dịch đã biết kiểu và có thể kiểm tra, còn ký pháp đó chỉ làm người lập trình
-+bối rối.
- 
--5) Typedef
--==========
-+Biến cục bộ nên ngắn gọn và đi thẳng vào vấn đề. Một biến đếm vòng lặp nên gọi
-+là ``i``. Gọi là ``loop_counter`` là vô ích nếu không có nguy cơ hiểu nhầm.
-+Tương tự, ``tmp`` có thể dùng cho bất kỳ biến tạm thời nào.
- 
--Nói chung đừng dùng typedef cho struct và con trỏ, vì nó che giấu kiểu thật.
--Typedef chỉ hợp lý trong một số trường hợp, như các đối tượng thật sự mờ
--(opaque) mà người dùng không được truy cập trực tiếp, các kiểu số nguyên cần
--tránh nhầm lẫn, hoặc kiểu theo chuẩn C99 như ``u8``/``u16``/``u32``/``u64``.
-+Nếu bạn sợ nhầm lẫn tên biến cục bộ, đó là dấu hiệu bạn có vấn đề khác: hội
-+chứng mất cân bằng "hormone tăng trưởng hàm". Xem chương 6 (Hàm).
-+
-+Với tên ký hiệu và tài liệu mới, tránh dùng "master / slave" (hoặc "slave"
-+độc lập với "master") và "blacklist / whitelist". Thay thế khuyến nghị:
-+
-+* Thay cho "master / slave": ``{primary,main} / {secondary,replica,subordinate}``,
-+  ``{initiator,requester} / {target,responder}``, ``{controller,host} / {device,worker,proxy}``,
-+  ``leader / follower``, ``director / performer``.
-+* Thay cho "blacklist / whitelist": ``denylist / allowlist`` hoặc
-+  ``blocklist / passlist``.
-+
-+Ngoại lệ: khi cần giữ tương thích ABI/API của không gian người dùng, hoặc khi
-+cập nhật mã theo một đặc tả phần cứng hay giao thức đã dùng các thuật ngữ đó
-+(tính đến năm 2020).
- 
- 6) Hàm
--======
-+------
-+
-+Hàm nên ngắn gọn và chỉ làm một việc, làm thật tốt. Một hàm nên vừa một hoặc hai
-+màn hình văn bản. Nếu hàm đơn giản nhưng dài (ví dụ một ``switch`` lớn xử lý
-+nhiều trường hợp nhỏ) thì có thể chấp nhận. Nhưng nếu hàm phức tạp, hãy tuân
-+thủ giới hạn chặt hơn và tách thành các hàm phụ có tên mô tả rõ ràng. Trình
-+biên dịch có thể tự động inline chúng nếu cần hiệu năng, thường làm tốt hơn bạn.
-+
-+Số biến cục bộ không nên vượt quá khoảng 5 đến 10. Nếu vượt, hãy xem lại và
-+tách hàm. Bộ não con người thường chỉ theo dõi được khoảng 7 thứ cùng lúc.
- 
--Hàm nên ngắn, chỉ làm một việc và làm tốt. Một hàm nên vừa trên một hoặc hai
--màn hình văn bản và số biến cục bộ không nên vượt 5-10. Hàm phức tạp mà ngắn
--vẫn có thể chấp nhận; hàm đơn giản nhưng dài (ví dụ ``switch`` lớn) thì được.
--Khi viết nguyên mẫu hàm, kèm tên tham số có nghĩa và không dùng từ khóa
--``extern``.
-+Trong tệp nguồn, các hàm cách nhau bằng một dòng trống. Nếu hàm được xuất ra
-+ngoài (export), macro ``EXPORT_SYMBOL`` đặt ngay sau dấu ``}`` đóng hàm.
-+
-+**6.1) Nguyên mẫu hàm:** khi khai báo nguyên mẫu, hãy kèm tên tham số có ý nghĩa
-+cùng kiểu. Không dùng từ khóa ``extern`` với khai báo hàm vì nó làm dòng dài
-+hơn và không thực sự cần thiết. Giữ thứ tự các thành phần của khai báo hàm
-+nhất quán theo tài liệu tiếng Anh.
- 
- 7) Thoát hàm tập trung
--======================
-+----------------------
- 
--Dùng ``goto`` để thoát hàm tập trung khi hàm có nhiều đường thoát và phải dọn
--dẹp chung. Đặt tên nhãn theo việc nó làm (như ``out_free_buffer:``), không đặt
--kiểu ``err1``. Cách này giảm lặp mã dọn dẹp và tránh lỗi quên giải phóng tài
--nguyên.
-+Dù một số người không thích, ``goto`` vẫn được trình biên dịch dùng rất nhiều
-+dưới dạng lệnh nhảy vô điều kiện. ``goto`` hữu ích khi hàm có nhiều điểm thoát
-+và cần dọn dẹp chung. Nếu không cần dọn dẹp thì cứ ``return`` trực tiếp.
- 
--8) Chú thích
--============
-+Đặt tên nhãn theo việc nó làm hoặc lý do tồn tại, ví dụ ``out_free_buffer:``
-+nếu nhãn đó giải phóng ``buffer``. Tránh tên kiểu ``err1:``, ``err2:``, vì khi
-+thêm hoặc bớt đường thoát bạn sẽ phải đánh số lại, và khó kiểm chứng tính đúng.
- 
--Chú thích là tốt nhưng chú thích quá mức là có hại. Chú thích nên giải thích
--mã làm gì và vì sao, không phải làm như thế nào; tránh chú thích bên trong thân
--hàm. Dùng kiểu ``/* ... */``, không dùng ``//``. Chú thích nhiều dòng theo kiểu
--mỗi dòng bắt đầu bằng dấu ``*`` thẳng cột. Dữ liệu cũng cần chú thích, đặc biệt
--là các trường của cấu trúc và biến toàn cục. Dùng kernel-doc cho hàm và kiểu
--công khai.
-+Lý do dùng ``goto``:
- 
--9) Bạn đã làm rối nó
--====================
-+* Lệnh nhảy vô điều kiện dễ hiểu và dễ theo dõi hơn.
-+* Giảm số lần lồng nhau.
-+* Tránh lỗi quên cập nhật một điểm thoát khi sửa mã.
-+* Giúp trình biên dịch khỏi phải tối ưu hóa mã thừa.
- 
--Nếu mã của bạn không theo đúng phong cách, hãy dùng công cụ như ``indent`` hoặc
--``clang-format`` (kèm tệp ``.clang-format`` của nhân), và cấu hình trình soạn
--thảo cho phù hợp (ví dụ chương trình Emacs trong tài liệu gốc).
-+.. code-block:: c
- 
--10) Tệp cấu hình Kconfig
--========================
-+    int fun(int a)
-+    {
-+            int result = 0;
-+            char *buffer;
- 
--Với các tệp Kconfig trong cây mã nguồn, các dòng dưới ``config`` thụt bằng một
--tab, còn đoạn trợ giúp (``help``) thụt thêm hai khoảng trắng. Ví dụ:
-+            buffer = kmalloc(SIZE, GFP_KERNEL);
-+            if (!buffer)
-+                    return -ENOMEM;
- 
--.. code-block:: none
-+            if (condition1) {
-+                    while (loop1) {
-+                            ...
-+                    }
-+                    result = 1;
-+                    goto out_free_buffer;
-+            }
-+            ...
-+    out_free_buffer:
-+            kfree(buffer);
-+            return result;
-+    }
- 
--	config AUDIT
--		bool "Auditing support"
--		depends on NET
--		help
--		  Bật hạ tầng kiểm toán có thể dùng cùng một phân hệ khác của nhân.
-+Một loại lỗi thường gặp là "lỗi một nhãn" (one err bug):
- 
--Tính năng nguy hiểm (ví dụ ghi vào một số hệ thống tệp) phải nêu rõ điều đó
--ngay trong chuỗi mô tả, ví dụ "ADFS write support (DANGEROUS)". Xem thêm
--``Documentation/kbuild/kconfig-language.rst``.
-+.. code-block:: c
- 
--11) Cấu trúc dữ liệu
--====================
-+    err:
-+            kfree(foo->bar);
-+            kfree(foo);
-+            return ret;
- 
--Cấu trúc dữ liệu có thể nhìn thấy ngoài luồng đã tạo ra nó phải có bộ đếm tham
--chiếu (reference counter). Khóa (lock) không thay thế cho bộ đếm tham chiếu.
--Khi có nhiều người dùng, hãy dùng hai mức bộ đếm tham chiếu nếu cần.
-+Lỗi ở đây là trên một số đường thoát ``foo`` có thể là NULL. Cách sửa thường là
-+tách thành hai nhãn ``err_free_bar:`` và ``err_free_foo:``:
- 
--12) Macro, Enum và RTL
--======================
-+.. code-block:: c
- 
--Tên của macro định nghĩa hằng và các nhãn trong enum viết hoa. Macro giống hàm
--nên được thay bằng hàm ``inline`` khi có thể. Macro nhiều câu lệnh phải được
--bọc trong ``do { ... } while (0)``; tham số macro nên đặt trong ngoặc đơn; tránh
--macro có tác dụng phụ và macro phụ thuộc vào biến cục bộ ma thuật. Đặt tên biến
--cục bộ trong macro cẩn thận để tránh va chạm tên.
-+    err_free_bar:
-+            kfree(foo->bar);
-+    err_free_foo:
-+            kfree(foo);
-+            return ret;
- 
--13) In thông điệp của nhân
--==========================
-+Lý tưởng là bạn nên mô phỏng lỗi để kiểm thử mọi đường thoát.
-+
-+8) Chú thích
-+------------
- 
--Thông điệp của nhân nên rõ ràng, ngắn gọn, đúng chính tả và đúng ngữ pháp. Ưu
--tiên các hàm ``pr_xxx()`` và ``dev_xxx()``, hoặc ``netdev_xxx()`` cho thiết bị
--mạng, thay vì ``printk`` trực tiếp. Khi gỡ lỗi, dùng ``pr_debug()`` hoặc
--``dev_dbg()`` để người dùng bật/tắt được bằng dynamic debug. Không in thông
--điệp gỡ lỗi vô điều kiện.
-+Chú thích thì tốt, nhưng chú thích quá nhiều thì có hại. Đừng bao giờ giải thích
-+mã *làm như thế nào* bằng chú thích. Tốt hơn là viết mã sao cho cách hoạt động
-+đã rõ ràng; giải thích mã viết dở là phí thời gian.
-+
-+Nói chung, chú thích nên nói mã *làm gì*, không phải *làm thế nào*. Hạn chế đặt
-+chú thích trong thân hàm. Nếu hàm phức tạp đến mức phải chú thích từng phần thì
-+có lẽ bạn nên quay lại chương 6. Chú thích ngắn để lưu ý điều gì đó đặc biệt
-+khéo léo hoặc xấu xí thì được, nhưng đừng lạm dụng. Thay vào đó, hãy đặt chú
-+thích ở đầu hàm, nói hàm làm gì và có thể nói thêm vì sao nó làm vậy.
-+
-+Khi chú thích các hàm API của nhân, hãy dùng định dạng kernel-doc (xem
-+``Documentation/doc-guide/`` và ``tools/docs/kernel-doc``). Đừng viết kernel-doc
-+lặp lại điều hiển nhiên từ chữ ký hàm.
-+
-+Kiểu chú thích nhiều dòng ưa dùng:
-+
-+.. code-block:: c
-+
-+    /*
-+     * This is the preferred style for multi-line
-+     * comments in the Linux kernel source code.
-+     * Please use it consistently.
-+     *
-+     * Description:  A column of asterisks on the left side,
-+     * with beginning and ending almost-blank lines.
-+     */
-+
-+Dữ liệu cũng cần chú thích, dù là kiểu cơ bản hay kiểu dẫn xuất. Mỗi dòng chỉ
-+khai báo một dữ liệu (không dùng dấu phẩy để khai báo nhiều biến), để bạn có
-+chỗ viết chú thích ngắn cho từng mục.
- 
- 14) Cấp phát bộ nhớ
--===================
-+-------------------
-+
-+Nhân cung cấp các bộ cấp phát đa dụng: ``kmalloc()``, ``kzalloc()``,
-+``kmalloc_objs()``, ``kzalloc_objs()``, ``vmalloc()`` và ``vzalloc()``. Xem tài
-+liệu API để biết thêm (``Documentation/core-api/memory-allocation.rst``).
-+
-+Cách ưu tiên khi truyền kích thước của một struct:
-+
-+.. code-block:: c
- 
--Nhân cung cấp các bộ cấp phát đa dụng: kmalloc(), kzalloc(), kmalloc_objs(),
--kzalloc_objs(), vmalloc() và vzalloc(). Cách ưu tiên khi truyền kích thước của
--struct là ``p = kmalloc_obj(*p, ...);`` thay vì viết tên struct, vì cách viết
--tên struct làm giảm khả năng đọc và dễ gây lỗi khi đổi kiểu con trỏ mà quên đổi
--sizeof. Với mảng, dùng ``kmalloc_objs(*p, n, ...)``; với mảng được khởi tạo về 0,
--dùng ``kzalloc_objs(*p, n, ...)``. Cả hai đều kiểm tra tràn khi tính n * sizeof(...)
--và trả về NULL nếu tràn. Không cần ép kiểu giá trị ``void *`` trả về.
-+    p = kmalloc_obj(*p, ...);
- 
--Các hàm cấp phát này đều in stack dump khi thất bại nếu không có __GFP_NOWARN,
--nên không cần in thêm thông báo lỗi khi nhận NULL.
-+Viết tên struct ra đầy đủ làm giảm khả năng đọc, và tạo cơ hội gây lỗi khi đổi
-+kiểu con trỏ mà quên đổi ``sizeof`` tương ứng.
- 
--15) "Bệnh" inline
--=================
-+Ép kiểu giá trị trả về ``void *`` là thừa. Việc chuyển từ ``void *`` sang kiểu
-+con trỏ khác được ngôn ngữ C bảo đảm.
- 
--Đừng lạm dụng ``inline``. Chỉ nên dùng cho hàm nhỏ, tối đa khoảng 3 dòng mã
--(trừ trường hợp có hằng số đã biết lúc biên dịch giúp loại bỏ phần lớn mã).
--Hàm ``static`` được dùng đúng một lần thì trình biên dịch tự quyết định inline.
-+Cách ưu tiên khi cấp phát một mảng:
-+
-+.. code-block:: c
-+
-+    p = kmalloc_objs(*p, n, ...);
-+
-+Cách ưu tiên khi cấp phát một mảng đã được khởi tạo về 0:
-+
-+.. code-block:: c
-+
-+    p = kzalloc_objs(*p, n, ...);
-+
-+Cả hai dạng đều kiểm tra tràn số khi tính ``n * sizeof(...)`` và trả về NULL
-+nếu xảy ra tràn.
-+
-+Các hàm cấp phát đa dụng này đều in stack dump khi thất bại (nếu không có
-+``__GFP_NOWARN``), nên không cần in thêm thông báo lỗi khi nhận được NULL.
- 
- 16) Giá trị và tên trả về của hàm
--=================================
--
--Hàm có tên là một hành động hoặc câu lệnh mệnh lệnh nên trả về mã lỗi kiểu số
--nguyên: 0 nếu thành công, ``-E...`` nếu thất bại. Hàm có tên là một vị từ
--(predicate) như "is...", "has..." nên trả về boolean: 0 là sai, khác 0 là
--đúng. Hàm trả về con trỏ dùng ``NULL``, ``ERR_PTR()`` và ``IS_ERR()`` theo quy
--ước tài liệu gốc.
--
--17) Dùng bool
--=============
--
--Có thể dùng kiểu ``bool`` cho giá trị đúng/sai. Tránh dùng ``bool`` trong cấu
--trúc dữ liệu cần tiết kiệm bộ nhớ hoặc có yêu cầu bố cục chặt, và cần chú ý
--nếu thao tác với ``bool`` trong mảng hay cấu trúc quan trọng về cache.
--
--18) Đừng phát minh lại macro của nhân
--=====================================
--
--Hãy dùng các macro và hàm đã có trong ``include/linux/`` như ``ARRAY_SIZE()``,
--``min()``, ``max()``, ``swap()``, ``container_of()`` thay vì tự viết lại.
--
--19) Dòng chỉnh sửa của trình soạn thảo và những thứ thừa khác
--==============================================================
--
--Không đưa vào mã nguồn các dòng cấu hình riêng cho trình soạn thảo (modeline),
--vì mỗi người có cấu hình riêng và việc đó làm rác mã.
--
--20) Hợp ngữ nội tuyến (inline assembly)
--=======================================
--
--Hợp ngữ nội tuyến chỉ dùng khi cần thiết và nên gói trong hàm hoặc macro
--riêng, theo từng kiến trúc, trong các tệp phụ thuộc kiến trúc. Gom nhiều dòng
--hợp ngữ vào cùng một khối ``asm`` khi cần giữ nguyên thứ tự.
--
--21) Biên dịch có điều kiện
--==========================
--
--Hạn chế ``#ifdef`` trong tệp ``.c``; ưu tiên đặt điều kiện trong tệp tiêu đề
--(header) và dùng hàm rỗng trong trường hợp bị tắt, để mã dùng chúng không cần
--``#ifdef``. Dùng ``IS_ENABLED()`` thay cho ``#ifdef CONFIG_...`` khi có thể
--để trình biên dịch vẫn kiểm tra cú pháp của mã bị tắt. Ghi chú sau ``#endif``
--để biết nó đóng điều kiện nào.
--
--22) Không làm sập nhân
--======================
--
--* Tránh dùng ``panic()``. Hầu như không bao giờ nên dùng; trừ khi thật sự
--  không còn cách tiếp tục an toàn.
--* Dùng ``WARN()`` thay vì ``BUG()``. ``BUG()`` hầu như luôn là sai; hãy báo
--  lỗi bằng ``WARN()`` rồi xử lý lỗi một cách êm thấm nếu có thể.
--* Dùng ``WARN_ON_ONCE()`` thay vì ``WARN()`` hay ``WARN_ON()`` để tránh tràn
--  nhật ký.
--* Đừng dùng ``WARN`` tùy tiện: chỉ dùng cho tình huống thật sự bất ngờ và
--  không nên xảy ra, không phải để báo lỗi người dùng gây ra.
--* Đừng lo về những người dùng ``panic_on_warn``. Họ đã chủ động yêu cầu nhân
--  sập khi có ``WARN*()``, nên không phải lý do để né ``WARN*()``.
--* Dùng ``BUILD_BUG_ON()`` cho các khẳng định lúc biên dịch, vì nó không ảnh
--  hưởng gì lúc chạy.
--
--Phụ lục: Tài liệu tham khảo
--===========================
--
--Bản gốc liệt kê sách *The C Programming Language* (Kernighan và Ritchie),
--*The Practice of Programming* (Kernighan và Pike), các sổ tay GNU và bài nói
--Kernel CodingStyle của Greg Kroah-Hartman tại OLS 2002.
-+---------------------------------
-+
-+Hàm có thể trả về nhiều loại giá trị. Một trong những loại phổ biến nhất là giá
-+trị cho biết hàm thành công hay thất bại. Giá trị đó có thể là số nguyên mã lỗi
-+(âm là thất bại, 0 là thành công) hoặc một boolean "thành công" (0 là thất bại,
-+khác 0 là thành công).
-+
-+Nhầm lẫn giữa hai cách biểu diễn này là nguồn gốc của nhiều lỗi khó tìm. Vì
-+ngôn ngữ C không phân biệt mạnh giữa số nguyên và boolean, hãy luôn tuân theo
-+quy ước sau:
-+
-+    Nếu tên hàm là một hành động hoặc một mệnh lệnh, hàm nên trả về mã lỗi dạng
-+    số nguyên. Nếu tên là một vị từ (câu khẳng định đúng hoặc sai), hàm nên trả
-+    về boolean "thành công".
-+
-+Ví dụ, "thêm công việc" là một mệnh lệnh, nên ``add_work()`` trả về 0 khi thành
-+công hoặc ``-EBUSY`` khi thất bại. "Thiết bị PCI có mặt" là một vị từ, nên
-+``pci_dev_present()`` trả về 1 nếu tìm thấy thiết bị khớp, và 0 nếu không.
-+
-+Mọi hàm được EXPORT và mọi hàm công khai đều phải tuân theo quy ước này. Hàm
-+private (``static``) không bắt buộc, nhưng nên làm vậy.
-+
-+Hàm mà giá trị trả về là kết quả của một phép tính (chứ không phải để báo thành
-+công hay không) không thuộc quy tắc này. Thường chúng báo lỗi bằng một giá trị
-+nằm ngoài miền hợp lệ, ví dụ các hàm trả về con trỏ dùng ``NULL`` hoặc cơ chế
-+``ERR_PTR``.
-+
-+22) Đừng làm sập nhân
-+---------------------
-+
-+Nói chung, quyết định làm sập nhân thuộc về người dùng, không phải lập trình viên
-+nhân.
-+
-+**Tránh panic().** ``panic()`` nên được dùng thận trọng, chủ yếu trong lúc khởi
-+động hệ thống. Ví dụ, chấp nhận được khi hết bộ nhớ trong lúc khởi động và không
-+thể tiếp tục.
-+
-+**Dùng WARN() thay vì BUG().** Đừng thêm mã mới dùng bất kỳ biến thể nào của
-+``BUG()``, như ``BUG()``, ``BUG_ON()`` hoặc ``VM_BUG_ON()``. Hãy dùng biến thể
-+``WARN*()``, tốt nhất là ``WARN_ON_ONCE()``, kèm mã phục hồi nếu có thể. Mã phục
-+hồi không bắt buộc nếu không có cách hợp lý để phục hồi ít nhất một phần.
-+
-+"Tôi quá lười xử lý lỗi" không phải là lý do để dùng ``BUG()``. Chỉ những hỏng
-+hóc nội bộ nghiêm trọng, không thể tiếp tục, mới có thể dùng ``BUG()``, và cần
-+có lời biện minh tốt.
-+
-+**Dùng WARN_ON_ONCE() thay vì WARN() hoặc WARN_ON().** Thường một điều kiện cảnh
-+báo, nếu xảy ra, sẽ xảy ra nhiều lần. Điều này có thể làm đầy và cuộn vòng nhật
-+ký của nhân, thậm chí làm hệ thống chậm đến mức việc ghi nhật ký quá mức trở
-+thành một vấn đề mới.
-+
-+**Đừng dùng WARN() một cách tùy tiện.** ``WARN*()`` chỉ dành cho những tình huống
-+bất ngờ, "không bao giờ nên xảy ra". Không dùng nó cho những gì mong đợi xảy ra
-+trong hoạt động bình thường, cũng không dùng làm khẳng định trước hoặc sau điều
-+kiện. Nếu có điều kiện có thể dễ dàng bị kích hoạt bởi hành động của không gian
-+người dùng, đừng dùng ``WARN*()``. Nếu bạn cần thông báo một vấn đề cho người
-+dùng, ``pr_warn_once()`` là lựa chọn thay thế.
-+
-+**Đừng lo về người dùng panic_on_warn.** Tùy chọn ``panic_on_warn`` của nhân
-+được nhiều người bật. Đó là lý do mục "Đừng WARN tùy tiện" tồn tại. Tuy nhiên,
-+việc có người dùng ``panic_on_warn`` không phải là lý do để tránh dùng
-+``WARN*()`` một cách hợp lý. Vì ai bật ``panic_on_warn`` đã chủ động yêu cầu nhân
-+sập khi ``WARN*()`` kích hoạt, và họ phải sẵn sàng đối mặt với hệ quả.
-+
-+**Dùng BUILD_BUG_ON() cho khẳng định lúc biên dịch.** Việc này được chấp nhận và
-+khuyến khích, vì đó là khẳng định lúc biên dịch, không ảnh hưởng gì khi chạy.
-+
-+Các mục còn lại (chỉ tóm tắt)
-+-----------------------------
-+
-+* **5) Typedef:** không dùng typedef cho struct và con trỏ, vì nó che giấu kiểu thật.
-+  Chỉ dùng typedef cho đối tượng thật sự mờ (opaque), kiểu số nguyên cần phân
-+  biệt rõ, hoặc các kiểu ``u8/u16/u32/u64`` và kiểu an toàn cho không gian
-+  người dùng.
-+* **9) Bạn đã làm rối nó:** dùng ``indent -kr -i8`` hoặc ``scripts/Lindent``, hoặc
-+  ``clang-format`` để định dạng lại mã.
-+* **10) Kconfig:** dòng dưới ``config`` thụt bằng một tab, đoạn ``help`` thụt thêm
-+  hai khoảng trắng; tính năng nguy hiểm phải nêu rõ trong chuỗi mô tả.
-+* **11) Cấu trúc dữ liệu:** dữ liệu có thể được nhiều luồng truy cập phải có bộ
-+  đếm tham chiếu. Khóa (lock) không thay thế bộ đếm tham chiếu.
-+* **12) Macro, enum và RTL:** tên macro hằng và nhãn enum viết hoa. Macro nhiều
-+  câu lệnh phải bọc trong ``do { ... } while (0)``. Tránh macro điều khiển luồng
-+  và macro phụ thuộc vào biến cục bộ có tên ma thuật.
-+* **13) In thông báo của nhân:** dùng ``pr_*()``, ``dev_*()``; dùng
-+  ``pr_debug()``/``dev_dbg()`` cho thông điệp gỡ lỗi, không in gỡ lỗi vô điều kiện.
-+* **15) Bệnh inline:** chỉ dùng ``inline`` cho hàm nhỏ (không quá khoảng 3 dòng).
-+* **17) Dùng bool:** ``bool`` là bí danh của ``_Bool`` trong C99. Tránh dùng
-+  ``bool`` trong cấu trúc khi kích thước hoặc bố cục bộ nhớ quan trọng.
-+* **18) Đừng phát minh lại macro của nhân:** dùng ``ARRAY_SIZE()``, ``min()``,
-+  ``max()``, ``container_of()`` thay vì tự viết.
-+* **19) Dòng cấu hình của trình soạn thảo:** không đưa vào mã nguồn.
-+* **20) Hợp ngữ nội tuyến:** chỉ dùng khi cần; gói trong hàm nhỏ; hàm hợp ngữ lớn
-+  nên đặt trong tệp ``.S``.
-+* **21) Biên dịch có điều kiện:** hạn chế ``#ifdef`` trong tệp ``.c``; ưu tiên
-+  ``IS_ENABLED()`` và hàm rỗng trong tệp tiêu đề. Ghi chú sau ``#endif`` dài.
-+
--- 
-2.56.0
-
+> + * needing different firmware. On DT platforms the endpoint node tells
+> + * whether an SDX55M has no flash of its own.
+> + */
+> +static const struct mhi_pci_dev_info *mhi_pci_get_dev_info(struct pci_de=
+v *pdev,
+> +                                       const struct pci_device_id *id)
+> +{
+> +       if (pdev->vendor =3D=3D PCI_VENDOR_ID_QCOM && pdev->device =3D=3D=
+ 0x0306 &&
+> +           of_property_read_bool(pdev->dev.of_node, "qcom,flashless"))
+> +               return &mhi_qcom_sdx55m_info;
+> +
+> +       return (const struct mhi_pci_dev_info *)id->driver_data;
+> +}
+> +
+>  static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_i=
+d *id)
+>  {
+> -       const struct mhi_pci_dev_info *info =3D (struct mhi_pci_dev_info =
+*) id->driver_data;
+> +       const struct mhi_pci_dev_info *info =3D mhi_pci_get_dev_info(pdev=
+, id);
+>         const struct mhi_controller_config *mhi_cntrl_config;
+>         struct mhi_pci_device *mhi_pdev;
+>         struct mhi_controller *mhi_cntrl;
+>
+> --
+> 2.56.1
+>
+>
