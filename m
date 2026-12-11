@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006194;
-	b=Z9imnfQdSii3Laqy32JqbWzsWWnMK/rZb8RTJroK9biFGvXLl/ok+fIXnwKr++paSTAN
-	 AR0CTAA5d9xzPll5uAEuqkXCymgYmg8Ca6cv8nI9OCcPypRm4lST5w44+toOEBPtqbSfL
-	 tQWqo34X2Dw9nucdfuOUakJziVOmPRmWpGYhKGkWfRvwyiNQjNK3tpOaLy4wDnAlqN6Yb
-	 ZZ7IHoa0Akw2dG2CzP2u/nY+sDFfx5rh8BS/iF033BvzNrznCefzc/U7DLZ501re8Qe9d
-	 1jbl/Yk2wiRieiP3RlOQs3RSDgAWjW+FJ4cREhg0JWQsQay63QQMVjZjrWFYlsFzoKA==
+	t=1797006207;
+	b=RfMMTk+BnLfKTPA6xIcz6tDM6PsIz9yyWgSF0gnlvctUWMiraR2Mid6bfJUS2HuFmc0D
+	 bU/WwzniV2C5Yep6UvdDKnjSNRVOPm2HcGzJ2aoSmkKFVvcLPuoyz/nco/3XNgCJ8nsyM
+	 8CuGeOb0Ilt86dcQo4KLSYCx2JI0HW7lIoxBqL+0KP/jOh8KY0xkgMRgfOQybSjnUD5zy
+	 Nmxf8/T35XybmM6gY+GO1XWF4FJyZv1YSQI0E3KtMEUysKjo9t/BdB/H02+0WMrphu2lt
+	 bH1QHCkQkfclZBHp1PJXMoRxBmpgnqIIheWlhxnBxv6kagLTLve/HUVFNXGMuDjILNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006194;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FQQfzR6mY8jVdxpr5QvXjfIu/+EacnLKRRPsH6XQ314=;
-	b=zNxLVrdc7yhAUH2G00LRNy99R6Iorv7mS9qhGAv8xBefo7LMsemixg3ChFsLG5meYiYE
-	 QycpxuF7nEvNgfnbFdLiOH3qpKArlXPhqCTzd7q0xGPR70SChWWot0nahV4rynjYutVLt
-	 UnGidxRXap0nzQH9qW7JelvhHh4FxN3CHb5vYARBsBSYIP4YzTGvp8tveYPpjrM/x/Vfd
-	 8/pJU95nXYatJa2XOZPl508CzhIS6Awcn3rK+6fJi9dyJwlojzjWGL/EcDeArtUWqzguj
-	 AtzV/Shyjd4xsvJGYILGfXM/IP/3imoBQxlJ87l72iZ/a+HGkb1ol1z/do9wRJ16OcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006207;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=fwi3hi1PW85JJAruiuJoDqN1CXMxCQkdUBiF/cVS3a4=;
+	b=lPqz+kazNQnkDJ+HEfl4BkrfeKNv5gTxtbbmzTiRvU2z8D8oYQr2zxU37LX8WqVWjLtX
+	 aAgtJrKZtptX2sNrJzU8GxgrnJ+zH1/rizckm/qDI1XiR4awhwCl784kKBjkqGI+uVp0n
+	 I1TETNzzfhxUcgMOeBSbZj8NS8URhe1zPEEGf5pPhehFKvweHw3fiCP0WO1IoApT4I0Xb
+	 zkg8GyH0VrIfIJ+6JA8A8u+GRfuUMRJTu/RkuzcRzhhFqdlybVtGS3y2PuP6+OauhUSCK
+	 gFmGUpXSoEHo/9hkdWTeqoJaoacy0eZFva7iduw87k+pH2iEDJRXJ/qEpYNhMWwgfHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PasASJxM;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZjBxTKIX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DK28Qr5I;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DB0606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61DB0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF56606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF56606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PasASJxM
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso7717905e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:23:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797006193; x=1797610993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FQQfzR6mY8jVdxpr5QvXjfIu/+EacnLKRRPsH6XQ314=;
-        b=PasASJxMo5vjFYdT2XcjeAv0kScY2y/OSsztSoXaJzFopVoFRqASyfxtdnkZsru337
-         sTMLnS0Ta2fxmSM0YqRSno9Sf4dmnJfe9HGMUmVT5T+Pto2j561P68WNs2GFOjhdRioq
-         nQ7CFsY3CCERfuYWQX+ACL4Uf1onS0UL4uqi8HXccGpZUWPxamoZg7T4q/ihpjH2dPLj
-         yYmvMX+WX+fbojNC18VA1ijnUZhppczwhwW2FS9LaCIdcV9yv/JVYICjfVJ1U9ZV47cy
-         0WT0++HIECOvhnjN2rmAAhaY0vt+CEhJ247jfS5lar7dT5vdmtblKJPq5auQBsuFbket
-         aVgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006193; x=1797610993;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FQQfzR6mY8jVdxpr5QvXjfIu/+EacnLKRRPsH6XQ314=;
-        b=M3gk8xzQTKki21xlBK3bZuQgU3QUTmhZV/QoYCGA4sC+59g/n4uqTGcK/JjuwnZjLA
-         KcOJfgADYXX2UkB1TxduQytevQoCEP4rZrPf2ecJPPLoloyirV9W1wKozzHfVjforWLp
-         oydCposWDjqKi1ozccVUy1UBnUIgLSSiFHDfA3po1tBWkCSoRC5888YyPNukx7Rvv+10
-         eNePSpKtNFcS8bnbpYbH+VnclfASKcSK3E9pEq/VluQHtn39zxqr132NbzRv216PabgO
-         yFgm/LOcxzdajRMvCY33nrehnwm8S4p4Zp7d3DAllqFBPRlZlpKyEMpMG8NeymoT/q0+
-         0zFw==
-X-Forwarded-Encrypted: i=1; AL+hErGwBE3pnV+D2xyMyNwdPsxrmdOdM4Hrm3gIbilcaYN8NjphR95/r6rr2C34zIlfTEA+By4SZrkcD3X2pPU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DLLzE11CfXwdqn8NrwQbm1Sf1PxGqNrLzqY99EvuA4RWUb2UP
-	7XcU0iyQTthaHGixzRug+hzmV4StcYmr92rTEcZ+xrENu1AZXEpH4ZfUJ2Q7JPyfjsA=
-X-Gm-Gg: AZFdTZciSQC3sFaouANBLVwrDUdootqON7UCIGMI+RnjUm3lDJOfempDI8ahrLshYdQ
-	jhFR5on6Ee6x2l/LngkwrGemOM3gMrEX99dE7wpdXMZOiE2D9s90IzZ5c6maI+COV60qeaXrs29
-	FM+WqjnavLE/9ImLRNsN143HdWQpPV7FTrLV5oVTuqwdqPxUwYow6eewyYo2R7yzZ3UOpWlKa3b
-	ckmtREF8Qg3S4S+6r9obrivvh79icTLlAdhWIS+r52nUi/cCnRl3k8HJ46Nr8m/yK2cGNsrVwJv
-	jPshwiP8aqupJ+0kAJypzJB9agqZuPu8keFoMSMoEfN05WBFY2yClC8d1ZAX4zEIPLslDQ/PsxO
-	ED+JS2+S800NghP9w5OHRRqVneuFVfUqAQIvXu+3k/7Tj0ITAPhhY0bQ7ZGV5EwXFPwKFS//fk6
-	Hr7I11wt6Mgo4bq3wk+N2VzlzhO+Dk8Pzvo0SN4f2SNhs39BC8ZCCGAE7lFcnRGzDgF96L5YcVZ
-	7lBH/M8i1DcdzIDDX6kXT+CfSXhbTNEwrZR9cHPGqlhAGdRcJNdy4gMGhdSgpkK1kMeqllTyO1G
-	RQAyok04RdyKujclrU9e5oqoKTPVREHmTQ==
-X-Received: by 2002:a05:600c:870e:b0:4bb:76d6:1f5d with SMTP id 5b1f17b1804b1-4bc279abd25mr62896165e9.2.1797006192826;
-        Fri, 11 Dec 2026 08:23:12 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab670sm58834105e9.12.2026.12.11.08.23.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:23:12 -0800 (PST)
-Message-ID: <8df86cea-95f3-4668-accf-61dee96facc7@linaro.org>
-Date: Fri, 11 Dec 2026 16:23:11 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ZjBxTKIX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DK28Qr5I
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id E61E313019C2
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:23:26 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 11:23:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797006206;
+	 x=1797009806; bh=fwi3hi1PW85JJAruiuJoDqN1CXMxCQkdUBiF/cVS3a4=; b=
+	ZjBxTKIXm8qQXyDdSaeHO/iY3aNnKRWE6970hudMuXnLSzVFCcc5KJEy9L8a6tLZ
+	yBeycIhryWKdo2uGyOYo0BTPLfzQ//k1PVV3JwhqWznxtJvekrxa3hBESsnWedRW
+	n+695vTc1AAaBnc8cxkyvFEfVK4sVR/Xy99RDjLfTx0G0URq6gaiUq9RoFJTBRc4
+	O3atmDtDI1i7mlJUovEHoF9fJIiqyNqCCjVUp2t5OZ4nsQisE4xXE5jMnYLzoH/u
+	fCOLrmNKf+zZgi+T6qLxE7hz6ZHF11ZlD9NqHOeL+R1VqxYzESdsrRCSvEIDWCQo
+	iy9xII98i2gzOUxROEcZ+g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797006206; x=
+	1797009806; bh=fwi3hi1PW85JJAruiuJoDqN1CXMxCQkdUBiF/cVS3a4=; b=D
+	K28Qr5IOkin59a98m5sCEKmZAB/+KxWhbKrm3njmSRYFD4t5o9G0zqlntU5a6aNx
+	v5rct48IXrsS5rj/7DGhr8Satw5G3uIAPozBpvRaM1IM1yLUoCIA8K+nJxNBVAyU
+	fX09oXlh1ScQXCQBsNmLBz+IAiZzgyBXK1xB8A1H8aKHFwWdtzoIncflew9sxiPu
+	EkeLCQuLpsvk0HJqyxulq1jpCCYiXKsIrzsMUra/1w9TaY/GWe1jualNJAZYNOWO
+	iq5n08m2KwldyZEX4Jj/rC3MK0hOyt0SUO7fu3kVkQ2dC+Kq7TpGIUqzFv0OovbV
+	FvUjNcfkRIIg4zn7T8rTw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797006206; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:NFInSJNCXpVv1yXbbQKAbF4i0nplK/KN2A/s3nipUDyNQ2u
+	KX5ODawdZFSZ3JgRRPpdYG1FzHym7yYoTcRVyrD1N8SNYtw9zErY6G3wFEv+uuh8
+	79JHBQAE3u78E5dDmeIFJo25YMes6bnDhoQpgAG3P1e1cpWldE/vEDyq8ZXd/LaK
+	WtqQverWlBKoyOU6wCZTK8Smuu/MclyASh5gtvX2PNIwxzVpFaEXycOvd4WTp61e
+	S7GRD+l4yL1qugH2u96Mlgs96YWtq9uVOPVW6jQ1PlJ4d1ypZxIm+DlnX38NGy9a
+	XRr/E0M9o/3dJt7rmRlL7SiPVSA/cp4vlsagcQA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:9PnyGgjwGftm0NeNxT33l8C+p+7imvXk7lUjgM3EN8Q=:K9biPXc1hTmL7jKDmJFD5DwN6BVkZvEyPfJEu/p65Vc=;
+X-ME-Sender: <xms:fSMca0MsXkM9Ay596PcgMv3wX4HQEa0Vl8X3q_YxZKVKUDGUV24p6w>
+    <xme:fSMca1zeLw4EJkSF_nU-M4dBdk86NO16_eqijxxgPb-HL3neOsyAiG1QXXEhMlhNW
+    F02QS9snuZ826Ig6Yf35gwZnjgzH2_gQv2x4aYB5dtURRN7-3EVzyVS>
+X-ME-Proxy-Cause: dmFkZTFuAwdgVpaKTU38PP559x2QoAQeBE8fbMZC984H4qOidRbc/ipk9CIGRD63ESx4j9
+    Z7qEbYDNaDVO9qnwJyjXYdaCljbRIFT0fGqWuuIimIsj4P5FI/u8gkG9uQnndOfWJ7J126
+    W4kHBKOrtPudR7dLB8OG8dqyvI1Wke7u6rUVdehLE+GZs1f2pcY2FfcZXdZG7p1qbdJI2s
+    PqVlEqfmfTQmqkGtUy13m8buB7awNQmNeYB0ZMgfw4fOwJh14zbcUHXna7e83UX9mVMGYm
+    9l8DkKRlvK8sO+Lrdat0SvKB9ZJKGB42u7cOPkQIb7vU8z04xD6X8Zg+ezU3ExCStBoNjO
+    VeMQjpNbqkCYTwoJ70ksbah3ndbTD/PmALAYFTIECgG9ateMLxAPtQ0n5pP8DYSLQl1zxN
+    kIBJurz8pgG8iPqN2NEyjBfw4t0hmMiT20/ryPKv0JpE6xn3e3PCNJTNNQwJml9QLvtEQW
+    GEDp6RNPOesfIn+u0CHNTuavLkeRJr3KmUakY9D/HgJkZuXLVN/4VKDw2ffJh+pYo7VBbX
+    4OLy47RODPGTokR7dHA/x970F4BjAzUQJI8NDVOwcyOdh3q1Gs5Pue4P8OIqx+Vzu5Qxzl
+    xYqhE8m5QYDTz5z8K62sQkbNz9vvV63eAVZjAmk85XQMYQCDK8skHFgY1MYA
+X-ME-Proxy: <xmx:fSMca9ye4wpTFEgdAbfjO-Hdl-IvUOeaS1YvBWWpaZkKaGrt1suipw>
+    <xmx:fSMca_hPQl25uVxSEVyG6v72ydvRBV9jla74r5ZFqsLh5Wu9EqgvQw>
+    <xmx:fSMca5m4-PwCLw3hyCLdKPs8u6Jqwq_flP4nutLiy--uj59yr5cRDQ>
+    <xmx:fSMca1h9e5XvDFhIMeBqs3YS2imIz-Y5Y9RQZilXx-Oy5FhYXxU60A>
+    <xmx:fSMca5lSDLl5RHljyM_7p-k1WDk-D99qmA1vzAOzi3984p5Ilr0IOQi3>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id CEFFDB6006E; Fri, 11 Dec 2026 11:23:25 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,53 +115,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
-To: Eric Chan <ericchancf@google.com>
-Cc: Leo Yan <leo.yan@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Mike Leach <mike.leach@linaro.org>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>
-References: <20261211155614.730489-1-ericchancf@google.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261211155614.730489-1-ericchancf@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: A6NM61NuJPDN
+Date: Fri, 11 Dec 2026 11:23:05 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: "Jens Axboe" <axboe@kernel.dk>, "Ming Lei" <ming.lei@redhat.com>,
+ linux-block@vger.kernel.org, nbd@other.debian.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <179695501233.2414.7350918264471905386@bacik.io>
+In-Reply-To: <20261210074922.526-1-luob87709@gmail.com>
+References: <20261210074922.526-1-luob87709@gmail.com>
+Subject: Re: [PATCH] nbd: serialize nbd_start_device() across config_lock unlock
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
+On Thu, Dec 10, 2026 at 03:49:22PM +0800, Bin Luo via B4 Relay wrote:
+> +	if (num_connections > 1 &&
+> +	    !(config->flags & NBD_FLAG_CAN_MULTI_CONN)) {
+> +		dev_err(disk_to_dev(nbd->disk),
+> +			"server does not support multiple connections per device.\n");
+> +		return -EINVAL;
+>  	}
 
+You don't need this second check.  NBD_SET_FLAGS works on a running device
+too, so it can clear the flag right after the start and we're in the same
+spot.  Drop it, and leave the first dev_err() the way it was.
 
-On 11/12/2026 15:56, Eric Chan wrote:
-> When ACPI or MMIO platform driver support was added for TMC, CATU, and
-> ETM4x, runtime PM support was hooked up for their platform drivers via
-> respective dev_pm_ops, but setting the .pm pointer in their AMBA drivers
-> was missed.
-> 
-> As a result, when these devices are probed via the AMBA bus, runtime
-> power management does not invoke their runtime suspend/resume callbacks,
-> leaving device clocks (such as atclk and pclk) unmanaged during runtime
-> PM transitions.
-> 
-> Move the AMBA drivers next to their platform drivers and hook up
-> dev_pm_ops to their drv.pm pointers across TMC, CATU, and ETM4x.
-> 
-> Fixes: 70750e257aab ("coresight: tmc: Move ACPI support from AMBA driver to platform driver")
-> Fixes: 23567323857d ("coresight: catu: Move ACPI support from AMBA driver to platform driver")
-> Fixes: 73d779a03a76 ("coresight: etm4x: Change etm4_platform_driver driver for MMIO devices")
+The rest looks good to me.  Thanks,
 
-Probably makes sense to do this as 3 separate commits if it's for 
-different drivers and targeting different fix commits.
-
-Also I think the fixes commits are slightly wrong. The amba bus already 
-enables and disables pclk, and atclk was only added in:
-
-8a79026926b3 ("coresight: tmc: Support atclk")
-5483624effea ("coresight: catu: Support atclk")
-40c0cdc9cbbe ("coresight: etm4x: Support atclk")
-
-With those changes:
-
-Reviewed-by: James Clark <james.clark@linaro.org>
-
+Josef
