@@ -1,102 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007983;
-	b=TQTTUbzPC6Uyu3j0HvR7Lr5PQYTZHwHfe0hwQbor2ZlJJE6hDo4dCv1VrA27/NrTxH7E
-	 VPmZjHOWDbcemB2LdHKGe1hwm5u3y5iZHmve0VA7Qfeav9I722wV3xW4lOcOF33t0e77S
-	 F6IY59I1SN9tZTe4jF5Zpo7M+Dzjcjyk4eRwIhjf4XuKr2izh/56kWD6alIZHlnwcF73Q
-	 a+K+9PMHLIa1wyFIYAQJqHGrYb2pTH0p9KkF6+2LDryOxf6I+1VAq/vQT2NVfQlDiKN/o
-	 M7w3j7+Sxp++7/VWmPGvV8D42MhKhDVjUfHydUuXRvX6BiQpQPu2y4dp5WclSJFM1yQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iFwEKWix10KPBRh0BpbFMd5EDYzSZsiVCLhBZE+qEiI=;
-	b=sV5AuKE4tPN1C/QNfFnW9QR/SxF35oKHzonuM/wPtVVC2FVm4OYfV0BERrMvidBtq02H
-	 xPthwkytWdZn/v+1jv3KTAv02+B+0Izi4B9f8AYS2e8Y2Tk9j0zPd0aoWiuDuK2Q+jazx
-	 pVi1zJDGnHSpfIs7tTEve72GeBW+cqszxE/sCngTtnrntV6UbM46c3851u+PgJocLv1At
-	 /thwG+A8Xe1OLC7kZkbkEfMtOg2jnMMnDfuZc7R0t/Oi0j0/0w4B85LjpjbUkzXk2S0gs
-	 rS4D8yp2T1LaW+L0xHLI3P6ZEL1/CVxUc2jK8onbWaMymCmHylHWUwisN52jWYwtZ/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=VcUgUKP2;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797007995;
+	b=E+PH5GJSFP1aCgF/hX6907jJyMNTxYdIF5WoAVQzFkiAWIozg2iotz8pclLGtsBQQNJR
+	 lW70BVDUggkwl4nFZrRWozoovAtg3PdMKXMUpSEsIWxVv04mHYUu72xZ6ObqzvBtEc0v0
+	 g532cjbOVfRAS6jdz7JQHfqfEqOPtJNCFmAAGEtfWiIzG4OfQmswomZ4AcPGsWTTxYoVk
+	 J5Pak5cWXJFXbJJgPiYtsgpyxKd1uTYNg5L/02SFIyr0fRdjQIyxUsdsVV5Kwx3McH/Qy
+	 JzegxuqQiRDahQPo234cdjQb1hXT6jQPwM/gIgilGLopezCiBNAKH/CusTK/ZZ/i9AA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007995;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Reason;
+	bh=+2TcwzylvfuBFMxy7nyWWThehFVns9eKG/OS5DaEz+0=;
+	b=Eg2FC4VOrkTmkKt7N09gntk8GOM5UvQKDZmR1NfcZCBzXMqacwFKFli8uh6kRwKYf52n
+	 7OfQRkV0+lztFc1kfvhGGgUocZ8f46OYPBH50FnRV4wBURYJe3ByOXN25No4dDx4xN1wV
+	 WyBFgCfVzbk2eorbe9n9nSdvc5K6lfct8ERQbmEC08qGB/2PHXdyMs094Qo2sE2pk0pCl
+	 1YgOFHc1Ami3JHvDFaA8d5lkCN6fgtEX9uSJbnBCdKmGxTD8zwqKNdFf/KkyCObB972sq
+	 olT07CBNMUCyhZrUTg20HKZaE2kC5dLhX8mJ5dP5O3sPA4P2Kf9t8Rs3sHbSt0JN6kQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=H8OUgWCT;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b="Hetzz/so";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83302606A682
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83302606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF1F606A31A;
+	Fri, 11 Dec 2026 16:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF1F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=VcUgUKP2
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-86288992de5so628568a34.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:53:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=H8OUgWCT;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=Hetzz/so
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEXk402000048;
+	Fri, 11 Dec 2026 10:53:08 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=PODMain02222019; bh=+2TcwzylvfuBFMxy
+	7nyWWThehFVns9eKG/OS5DaEz+0=; b=H8OUgWCTnZKUg+sZ17Y1ojFwOPKstnUT
+	2CcENRQ3r+IVdxqHIAwMNrqKnQ/VQwfsAEBmGd2QVx33lmYEId3jmAI0TK4lEQdL
+	IWboLBjnhMOn4elFua8akri7fa18GDzJSZ7zXnRG+cYKCD68te2l8Ak5mgg2NaKV
+	scTN3RQmLUSThmpn5WogUL3cy3D5bVAkJXwVZXMIvIf59i/vZ+wRXgJQ+B2n5Gin
+	3NW2845p5gnYsoQWmTrlHHWw9FZu3COv/1vv3P5eYbaOgUTTvGs1wYFOpO1tXlSr
+	qFGnXDp9ZGd4tejmztt9kAWhQKfQhawUtiBu0r5j9u7r0nfkiNBCjQ==
+Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11020137.outbound.protection.outlook.com [52.101.61.137])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jgh0erd4f-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 10:53:08 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xzRo2umkAXvzuhRqa/wJCwU7H44LPwHhwLAh3peE0eOCGJZkjTiJGMd5S3L7ZTuIWx4+eLeX66UmxB1JRNTdiXUDNd8CDcwNXS3WQ7kNiHVA5i90dd89nWNWILh40TlOTQx/fW0pxO8FOjylIBSgBYtTG+U5lpgs86MzT5E75RIGU5LTPGKDTbYciVhexobc1ljxXu0+QA+hCVIVOWeA8nYvcj1Mx3lOtWZsE4sKpGxrIyRC6aZPqwMn2VnxJDk0ggoY0geR553TUpWNI79iI4FrwAfRUsakvW4r7egf438X09pwGOzMPy0k9vDXtHIByAfsee708V3vyQwrN97kvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+2TcwzylvfuBFMxy7nyWWThehFVns9eKG/OS5DaEz+0=;
+ b=csmUwHF/0f4ZrUvW2MXL4X7H/Aq8CZ2fDim+A58eBqIzjnWx+GtH2chU6sBQi0YVxeaDccRRb8XyL7680hO4I3cXxMPpEpHpC1wyW4znZEMtM/zvQaZ45mYMVSAiEfjOExhmDiWTfGB0yEI5M+Y/QglxZAbS6PDgUtooIz025Ha7FxxGd0I2vZgGWCvEGq+i24Yd/+Ypt5aXxYKtdFzmmJRnxzFKPXppCgTl/sciXDXlXvq3NcAjgvrsqOhaSyOuqrIJDh1CweGtDvGgi9QC1JpHpjXHsp4cXoMQVq/KvX6LNH/hQ9u+Wtm6TiehLJNMDNfTHcaBKHM+/o9LGM1jNA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797007981; x=1797612781; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iFwEKWix10KPBRh0BpbFMd5EDYzSZsiVCLhBZE+qEiI=;
-        b=VcUgUKP2C1dtHX1R4G2QIJAacPtW4ALw6b14e7cMe47WOw0jiCCod7UuZ8btnG4kR+
-         KwZilexUZ2bbCCkGo9zA0BtmMRwnbqnydPn9z2fctuAZbSQAp/gXRHef8SGjwzsipu+q
-         lg1VIylme7sJBXuBhQiqDhGwfUUTZiIlOV9JyAKvwS8AS8uTNe53HcoGbZm7fABIYVoh
-         IkgPKGrOG51RG3+V7tgL27JGbQgEfGwDO5FgztCfvWERXeWV83PxCCV1khWaiaKqnMXD
-         n9OvnkZX0swaOvl6MfVQQtTIj1g8l5MjfWpfXkaOnxBXF1jU2ww0rBP8WLA0mOexbVGS
-         iYLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007981; x=1797612781;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iFwEKWix10KPBRh0BpbFMd5EDYzSZsiVCLhBZE+qEiI=;
-        b=pkaI8HMpVjVDWq7/NfHoZEYj19kqooAz6pslxz6RYOCK4Sp+LQLK8YqVcHetS7DPUC
-         2xmDNdQ2rUSs0tOONQwTLvxH2xD/CANzo9QHYwFpvhEODj4z+QXzt521lVdIxDP4jLWn
-         B93juD3XHDg5VAA1MM+9e6JqOZtV7vcO0zBmG3iOqNLX8VS2rrraD+KnI3DaF8YIt/TJ
-         8sKOJNN2ZWZIOL9sVJh/qkncCIOShGwxfQ/dfknKtzLYJ23XdHkIsCTx3ky5PNIIh/aS
-         7t+X0DmZACJ3rJvJ1VmTsqog4o1qIawqf+xM8i2QNh4PHj/EuJkX1ZZ+2R2Y4FwxbQtb
-         PW1A==
-X-Forwarded-Encrypted: i=1; AL+hErG9pIIVt0UozZf2mNV7pddKAPIsBnStjH+noqDv2vtom8StkN1DGTm28dqmbj7Ks/vyXFJ+rsG5SRpV9b0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/m+WOHZwa1ryWGt6UIl/hgYgwnc1F5I+WQ+Cu3ayJPdae5z0G
-	RHPW3U1KtYZoKzfzEJJgd7Glx9JprnJ9y5ApxpuUXlIybPDBhgW+24hZu3KmDZbLx0A=
-X-Gm-Gg: AZFdTZeNRsu//zDAJWcx7SPwLMkJwvmYiAMgiGppYU/HNxM4k2IoGjBSr/TW0CqUPfy
-	SZA8pz3l7BdtefQrP70SESREXjCV5mclZ9g856r4QheaE5VKbL39RE1UK3JQo0pq4LLjEVZ1dOS
-	KpSvFf7XA8KzE41SbhWvibTtp1oEhnpMVTwTP6FqKEMa5tVcMg/H4mbUpYlUlUfMxqE//VgUTb4
-	ufXoCqEFqNPBxTuesEW7bR4p9hdmvF9LHIzmXJ+hUuwoGoU61HLZ+euG8jmmItL06Kc37t53XsL
-	OM12YV7BN1hcg2keMguetlwGI/ewnkf6pjGgcfCm1cGYi0ed1T+EP9p872QYRrELebAULEjx7Ba
-	v5APtePejwlJmrC8sR6Dm/pDMF5zQvCjqHZ0H8P5DUQBloXVPOhrH6RnIoJGVuahL54OVNRupsS
-	16m7s2GiJK+J57Vw+NTdOi3FakUVpqQqSe0hXgxkiwH+p0oqj8k0yG6F3fyOOIYEeC5hT8vihlS
-	ylohX/UJ2TeK3vOVXV2n1MnI5WcGr3gKM+Hrbmf/6X2EAm9dJq1fBSJ4jzZi4kkw/lL3ctY7NOV
-	4S+1GECbm2q998sDtICb0MssmUoKhDMjUKUn
-X-Received: by 2002:a05:6830:264a:b0:847:b333:229f with SMTP id 46e09a7af769-8645fde72f1mr1585149a34.19.1797007981369;
-        Fri, 11 Dec 2026 08:53:01 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d577e0sm1824447a34.18.2026.12.11.08.53.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:53:01 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: tglx@kernel.org,
-	radu@rendec.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>,
-	p.zabel@pengutronix.de,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	danielt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] irqchip: introduce TC9564 SoC MSIGEN support
-Date: Fri, 11 Dec 2026 10:52:55 -0600
-Message-ID: <20261211165256.3050979-3-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211165256.3050979-1-elder@riscstar.com>
-References: <20261211165256.3050979-1-elder@riscstar.com>
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+2TcwzylvfuBFMxy7nyWWThehFVns9eKG/OS5DaEz+0=;
+ b=Hetzz/soPwCGJnvwquSMKbpwflzPGglHnJvnPqTMCopk8wta9N/p/ryoKhtpPaK3dVEVYCaue9Fr9snpXeceKLTJFIzt5FFVInrkCCFzeFC6THjMytMK2Lgmo7rcPP1sFK/b+w23HemBf0op4v77TloTv6NIAxTZN7fIV33r9zc=
+Received: from MN2PR08CA0004.namprd08.prod.outlook.com (2603:10b6:208:239::9)
+ by MW4PR19MB6748.namprd19.prod.outlook.com (2603:10b6:303:208::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 16:53:02 +0000
+Received: from BN3PEPF00022BD4.namprd03.prod.outlook.com
+ (2603:10b6:208:239:cafe::70) by MN2PR08CA0004.outlook.office365.com
+ (2603:10b6:208:239::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 16:53:01 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ BN3PEPF00022BD4.mail.protection.outlook.com (10.167.248.102) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 16:53:00 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 15656406554;
+	Fri, 11 Dec 2026 16:53:00 +0000 (UTC)
+Received: from ediswws06.ad.cirrus.com (ediswws06.ad.cirrus.com [198.90.208.12])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id EDA3E820273;
+	Fri, 11 Dec 2026 16:52:59 +0000 (UTC)
+From: Richard Fitzgerald <rf@opensource.cirrus.com>
+To: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
+        pierre-louis.bossart@linux.dev, srini@kernel.org
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, patches@opensource.cirrus.com
+Subject: [PATCH] soundwire: Remove bus argument from sdw_extract_slave_id()
+Date: Fri, 11 Dec 2026 16:52:59 +0000
+Message-ID: <20261211165259.3071677-1-rf@opensource.cirrus.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,348 +131,192 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD4:EE_|MW4PR19MB6748:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: f6c858bb-4f9c-4d69-1070-08df57a73774
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|376014|36860700016|61400799027|56012099006|11063799006|3023799007|18002099003|16102099003|261102123227099003|261026121527099003|261009223027099003|261021123027099003|261021121427099003|10067099003|261102130727099003;
+X-Microsoft-Antispam-Message-Info:
+	+p7giWOVvxssgqUIBaB4KoyAyLjMMYKBC+rU/9BGpgEAcxghL1p2HelfXuWTKtSY4bepsaT48mZ/mwqO4UlmiQAKP8/9xYzabbZc5LQStiVbkImo5lFOrfi7Ak+WNSTkVUmHqeQwk18OCdN5Tb4FZYyqD6WAAPnd9Tz3xTL7S1qIqWXdIZNkgkugSNBDGlbxXlDTqnQ2fOilPcmfp8tA3N4vzHCT7CMrFvmdwXstxeo6DMTrvP4U11Ir+TbKhJgBRWMSsHjJjkCF3wFYOLW41nV8rfexkQb7mYdgbCfxlNndQ0HDhmB7TWnv6HWfE0fK4EvTQHVhEa2hlsa7mvnLQGB2UYo8n7JiB4+5fuMFc7AF391IW360SPuZP6uu8omQajmZGD6ll9z/yLT0QVQh9bKCveCLQHpQkMJMpur+4cynW8Qz7Oiz20cGbsmb92xjmtzvoG7SbFo/3Fx1WmNh4POOnsbj9o16agObluEJfjS6ugSA9n0/lbai9CSYFts47vmDeLDMNzrMg8X77f4SUjNq3XqnGHB1CM0PWtq2eRLt2XFohIJfM7IswNnXOTO0JUdZ4VMqfa4xGU6l91jF1TgjMlux6cZJVH1ChwCL2ufnW4RN/wlpvwSSLM4BJwYxNewj83nyrVgaYdHpOS58YCRQ59gt+rU9VGneTnjGzqnDq4JKBWmfQGwY8RP0zZaH
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(36860700016)(61400799027)(56012099006)(11063799006)(3023799007)(18002099003)(16102099003)(261102123227099003)(261026121527099003)(261009223027099003)(261021123027099003)(261021121427099003)(10067099003)(261102130727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	DC4iAXTry7/Yd5LDU3Jm5xVDmyKRTDZ4WcE2CV2fWC8HRxdYWrL4i9wpSNKdjXiAmx7eAFV1F1QhGLkoGevaJKQ6eXNPaZpXYXvh2jZWicqC0ld122uMAxe3GklfOhsNEDHuoWoVB+rPfkZt50bdknuDsbyVUvVeENJkIJaSM63BnbEerqZy4OZkYmj/WSdU5cZ5TgUVsMndnKF1mRrpOC9lUt2IpHkOuwIOOTu2duySfvima2hF/VaGcp3t+f45/axCyRATK7ZNnaZKGHuSgsFbkPpTp7TMf+viXLYBSOaBMocJcOMv91yb/WXBWqZxHSloGhDMbbRcxU9eypf3hdw+b82bPT7Z7G5bftV1JdJ71aBBE85vzp8GvH8tx2NZHWLCD0jLXfq2KRsIyv1hQLzby+dS9v3d25sc6MF/si7ATTuRZjneNDKKjMGU6Cy/
+X-Exchange-RoutingPolicyChecked:
+	o5R7TbadGXD0Qizc3Db8G1XGe9fMZo88/QW0OVf2HJuojGSGtWOqhHKaBcAcTkgBvKg8675RuHqBRr4Mc+n79favam+xZ/04o1Z8PZ0qr+JYbDfcZeN7ISwf5hUl99hPd1EmbIpUW1kQ99r7JnnSr8dMAQ00QcH44es6AaDWOX9mgmFVFXXx4jEDTTsmm5JXuDHQklAjtiA2ApRMz0a8u9KQdwROIiXmcMK+Avjpdy7C26s3n5qyFIPaj5MqkVRh856koGBaHeUrkL1tBg6Y3HxqgqL/Y2HDo97cmId8OrvmCofO06bA+jRBG2C5QQQ6hy9ukJLhpSn4uFZdDH1L2g==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:53:00.9264
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f6c858bb-4f9c-4d69-1070-08df57a73774
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN3PEPF00022BD4.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR19MB6748
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX+LEfMjIqBYdR
+ ti22KZkL/WYDS4be1LGdw9NL3mXFV8+8cS0Zh5EfMb0nty/0kSp1QCen30Wa4UKW/OizWV9KwVe
+ Mapkh2b+f21h8vkhD6HPUtQq1QwOUTk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2NyBTYWx0ZWRfX7hz7JIuEKxlY
+ 36GPHt6U3SDbBsNA57Gxk6IWdElk+MSjT8tzjO6Kk3xkkeZmuKhb9KMPq1kUY3YMUX2pPPNY6jp
+ jC/uCpsM3RRcSyHFsTs7BlpVTwb6xcXWv5vlgwMZflOaOyWKU+MhvCB+tENe3ymWNP4FCq4MWx9
+ JVZKyK0RDmyXITElDUSyre3UV+B5qUZd1FKIRa0mzD65q6ltE2brFnWkh6JZ8ID4wrNgbnDXdlW
+ BpIDeayCLkdbHWSnLYHfOqnG+mH8GaVFh/cLzCSVvcT4NCfS1Ee2BBGjdpRhv3pexcrpsI9EUcA
+ Xr6ecmrNQF2287J4pCfmyT4KMqWr3cSunXX14S6inN8K6sCD+5xDNlQbp5Fq7wEs5osH9ylCiqM
+ w0EB+G/TvN9XU2xL/uYnGAuI3bj+MPUVzftoRRho9OdZqlroWkbQz0c9pN5wBtmP6v6DV0mFsze
+ Yd/GSkWUK+dQ2TBLENg==
+X-Proofpoint-ORIG-GUID: drLAeJxuOFNb0mGnAqDXsJY9xE8KkVR4
+X-Authority-Analysis: v=2.4 cv=TObQ2Fla c=1 sm=1 tr=0 ts=6b1c2a74 cx=c_pps
+ a=IXfcYWxja++gTjxmAJNAjQ==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=w1d2syhTAAAA:8 a=STJcGRcF0ZHCtYQcuCcA:9
+X-Proofpoint-GUID: drLAeJxuOFNb0mGnAqDXsJY9xE8KkVR4
+X-Proofpoint-Spam-Reason: safe
 
-From: Daniel Thompson <daniel@riscstar.com>
+The struct sdw_bus * argument to sdw_extract_slave_id() isn't needed for
+the ID conversion that this helper function performs.
 
-Define a new irqchip platform driver that represents the MSIGEN
-interrupt aggregators present the Toshiba TC9564 SoC.
+The bus argument was only used to get a struct device * for two dev_dbg()
+statements. This forced callers to have a valid struct sdw_bus object just
+to convert an ID from u64 to struct sdw_slave_id.
 
-The Toshiba TC9564 is small and highly-specialized SoC that implements
-a PCIe switch as well as an Ethernet AVB/TSN bridge.  An embedded PCI
-endpoint attached to one of the switch's downstream points has two PCI
-functions, each of which implements a 10 Gbps capable Ethernet interface.
-The SoC implements other functions in addition to these, including a
-reset and clock controller, a UART, an embedded MCU, SRAM, and others.
+The debug print is now a utility function sdw_debug_log_slave_id() that
+can be used anywhere and only requires a struct device *.
 
-Each Ethernet MAC has one general interrupt and 16 interrupts related
-to DMA channels.  The MSIGEN unit arbitrates internal events and sends
-indications about them the host using MSIs.
-
-PCIe BARs provide access to registers that manage these internal functions.
-The SoC is modeled using a PCI endpoint bus in devicetree.  This allows the
-IP blocks to be bound to platform drivers that do MMIO via the PCI BARs.
-
-The MSIGEN driver should normally be present whenever the TC9564 PCI
-driver is enabled, so have TC9564_PCI *imply* the MSIGEN driver's config
-option, TC9564_MSIGEN.
-
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Co-developed-by: Alex Elder <elder@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
+Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
 ---
-v3: - Switched from chained IRQ handler to simple hard handler
-    - Added a few fields to the tc9564_msigen structore to support
-      the new interrupt model
-    - Return IRQ_NONE if no interrupts were handled
-    - Interrupt initialization and teardown now happens in the
-      init and exit IRQ domain callbacks
+ drivers/soundwire/bus.c       | 16 +++++++++-------
+ drivers/soundwire/bus.h       |  2 --
+ drivers/soundwire/qcom.c      |  3 ++-
+ drivers/soundwire/slave.c     |  3 ++-
+ include/linux/soundwire/sdw.h |  8 +++++++-
+ 5 files changed, 20 insertions(+), 12 deletions(-)
 
- MAINTAINERS                         |   1 +
- drivers/irqchip/Kconfig             |  11 ++
- drivers/irqchip/Makefile            |   1 +
- drivers/irqchip/irq-tc9564-msigen.c | 239 ++++++++++++++++++++++++++++
- drivers/misc/Kconfig                |   1 +
- 5 files changed, 253 insertions(+)
- create mode 100644 drivers/irqchip/irq-tc9564-msigen.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 5be3b76190aea..ce4b276202d2f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28952,6 +28952,7 @@ M:	Daniel Thompson <danielt@kernel.org>
- M:	Alex Elder <elder@kernel.org>
- S:	Maintained
- F:	Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
-+F:	drivers/irqchip/irq-tc9564-msigen.c
+diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+index 15c66effbf4f..a5a2420ebe8b 100644
+--- a/drivers/soundwire/bus.c
++++ b/drivers/soundwire/bus.c
+@@ -794,22 +794,23 @@ static int sdw_assign_device_num(struct sdw_slave *slave)
+ 	return 0;
+ }
  
- TOSHIBA TC9564 PCI DRIVER
- M:	Alex Elder <elder@kernel.org>
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 2ac43c21170e1..6f639ff37d680 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -880,4 +880,15 @@ config IRQCHIP_XILINX_SMMU_CSR
- 	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
- 	  interrupts.
+-void sdw_extract_slave_id(struct sdw_bus *bus,
+-			  u64 addr, struct sdw_slave_id *id)
++void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id)
+ {
+-	dev_dbg(bus->dev, "SDW Slave Addr: %llx\n", addr);
+-
+ 	id->sdw_version = SDW_VERSION(addr);
+ 	id->unique_id = SDW_UNIQUE_ID(addr);
+ 	id->mfg_id = SDW_MFG_ID(addr);
+ 	id->part_id = SDW_PART_ID(addr);
+ 	id->class_id = SDW_CLASS_ID(addr);
++}
++EXPORT_SYMBOL(sdw_extract_slave_id);
  
-+# Selecting GENERIC_IRQ_CHIP for irq_generic_chip_ops leads to a recursive
-+# dependency, so we depend on it here instead.
-+config TC9564_MSIGEN
-+	tristate "Toshiba TC9564 MSI distributor"
-+	depends on GENERIC_IRQ_CHIP
-+	depends on PCI_MSI
-+	help
-+	  This enables support for the "MSIGEN" MSI distributor embedded
-+	  in the Toshiba TC9564.  This device receives wired interrupts
-+	  within the TC9564 and raises them to the host using MSI.
-+
- endmenu
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index b37a55d7f75d1..d54caa57fbeee 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -137,3 +137,4 @@ obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
- obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
- obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
- obj-$(CONFIG_CS75XX_INTC)		+= irq-cs75xx.o
-+obj-$(CONFIG_TC9564_MSIGEN)		+= irq-tc9564-msigen.o
-diff --git a/drivers/irqchip/irq-tc9564-msigen.c b/drivers/irqchip/irq-tc9564-msigen.c
-new file mode 100644
-index 0000000000000..07ef7eccb4d4b
---- /dev/null
-+++ b/drivers/irqchip/irq-tc9564-msigen.c
-@@ -0,0 +1,239 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/clk.h>
-+#include <linux/interrupt.h>
-+#include <linux/irqdesc.h>
-+#include <linux/irqdomain.h>
-+#include <linux/irq.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/pci.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
-+
-+/*
-+ * The MSIGEN interrupt controller collects events within the
-+ * TC9564 chip and signals them as MSIs to the host.  Each of
-+ * the two PCI functions within the TC9564 has an MSIGEN unit.
-+ *
-+ * The TC9564 is a fairly complex chip that attaches to a host
-+ * via the upstream port of a PCIe switch it implements.  That
-+ * switch has three downstream ports, and one of those has an
-+ * embedded PCI endpoint.  The PCI endpoint implements two PCI
-+ * functions, and a 10 Gbps-capable XGMAC interface is attached
-+ * to each.
-+ *
-+ * PCIe BARs provide access to registers that manage these
-+ * internal functions.  The SoC is modeled using a PCI endpoint
-+ * bus in devicetree.  IP blocks (like MSIGEN) are then bound
-+ * to platform drivers that do MMIO via the PCI BARs.  A PCI
-+ * endpoint device is the parent of each endpoint bus, and
-+ * the grandparent of the devices attached to each bus.
-+ */
-+
-+/* 23 actual IRQs; IRQ bits 22 and 23 are reserved */
-+#define MSIGEN_HWIRQ_COUNT		25
-+
-+#define MSIGEN_MSI_OUT_EN_OFFSET	0x0000
-+#define MSIGEN_MSI_MASK_CLR_OFFSET	0x000c
-+#define MSI_MASK_VALUE			BIT(0)
-+#define MSIGEN_INT_STS_OFFSET		0x0010
-+
-+/**
-+ * struct tc9564_msigen - Context for MSIGEN IRQ domain
-+ * @pdev:	Pointer PCI device this MSIGEN is associated with
-+ * @ioaddr:	Pointer to MSIGEN registers
-+ * @irq_domain:	IRQ domain for events represented by an MSI interrupt
-+ * @irq:	IRQ number for MSIGEN
-+ */
-+struct tc9564_msigen {
-+	struct pci_dev		*pdev;
-+	void __iomem		*ioaddr;
-+	struct irq_domain	*irq_domain;
-+	unsigned int		irq;
-+};
-+
-+#ifdef CONFIG_SMP
-+/* Mask the IRQ before redirection; it will be unmasked once handled */
-+static void tc9564_irq_pre_redirect(struct irq_data *data)
+-	dev_dbg(bus->dev,
++void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
 +{
-+	irq_gc_mask_clr_bit(data);
-+}
-+#endif
++	dev_dbg(dev,
+ 		"SDW Slave class_id 0x%02x, mfg_id 0x%04x, part_id 0x%04x, unique_id 0x%x, version 0x%x\n",
+ 		id->class_id, id->mfg_id, id->part_id, id->unique_id, id->sdw_version);
+ }
+-EXPORT_SYMBOL(sdw_extract_slave_id);
++EXPORT_SYMBOL(sdw_debug_log_slave_id);
+ 
+ bool is_clock_scaling_supported_by_slave(struct sdw_slave *slave)
+ {
+@@ -862,7 +863,8 @@ static int sdw_program_device_num(struct sdw_bus *bus, bool *programmed)
+ 			((u64)buf[2] << 24) | ((u64)buf[1] << 32) |
+ 			((u64)buf[0] << 40);
+ 
+-		sdw_extract_slave_id(bus, addr, &id);
++		sdw_extract_slave_id(addr, &id);
++		sdw_debug_log_slave_id(bus->dev, &id);
+ 
+ 		found = false;
+ 		/* Now compare with entries */
+diff --git a/drivers/soundwire/bus.h b/drivers/soundwire/bus.h
+index 44e4f5193917..f1b4a493f1eb 100644
+--- a/drivers/soundwire/bus.h
++++ b/drivers/soundwire/bus.h
+@@ -19,8 +19,6 @@ static inline int sdw_acpi_find_slaves(struct sdw_bus *bus)
+ #endif
+ 
+ int sdw_of_find_slaves(struct sdw_bus *bus);
+-void sdw_extract_slave_id(struct sdw_bus *bus,
+-			  u64 addr, struct sdw_slave_id *id);
+ int sdw_slave_add(struct sdw_bus *bus, struct sdw_slave_id *id,
+ 		  struct fwnode_handle *fwnode);
+ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index 65add9a74ffd..00e5d18fe50b 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -747,7 +747,8 @@ static int qcom_swrm_enumerate(struct sdw_bus *bus)
+ 			((u64)buf1[2] << 24) | ((u64)buf1[1] << 32) |
+ 			((u64)buf1[0] << 40);
+ 
+-		sdw_extract_slave_id(bus, addr, &id);
++		sdw_extract_slave_id(addr, &id);
++		sdw_debug_log_slave_id(bus->dev, &id);
+ 		found = false;
+ 		ctrl->clock_stop_not_supported = false;
+ 		/* Now compare with entries */
+diff --git a/drivers/soundwire/slave.c b/drivers/soundwire/slave.c
+index a7d2938b031d..2d404b715fea 100644
+--- a/drivers/soundwire/slave.c
++++ b/drivers/soundwire/slave.c
+@@ -135,7 +135,8 @@ static bool find_slave(struct sdw_bus *bus,
+ 	if (link_id != bus->link_id)
+ 		return false;
+ 
+-	sdw_extract_slave_id(bus, addr, id);
++	sdw_extract_slave_id(addr, id);
++	sdw_debug_log_slave_id(bus->dev, id);
+ 
+ 	return true;
+ }
+diff --git a/include/linux/soundwire/sdw.h b/include/linux/soundwire/sdw.h
+index b8f5ad39e9b3..985bf7c507fa 100644
+--- a/include/linux/soundwire/sdw.h
++++ b/include/linux/soundwire/sdw.h
+@@ -1089,7 +1089,7 @@ int sdw_bus_clk_stop(struct sdw_bus *bus);
+ int sdw_bus_exit_clk_stop(struct sdw_bus *bus);
+ 
+ int sdw_compare_devid(struct sdw_slave *slave, struct sdw_slave_id id);
+-void sdw_extract_slave_id(struct sdw_bus *bus, u64 addr, struct sdw_slave_id *id);
++void sdw_extract_slave_id(u64 addr, struct sdw_slave_id *id);
+ bool is_clock_scaling_supported_by_slave(struct sdw_slave *slave);
+ 
+ int sdw_bpt_send_async(struct sdw_bus *bus, struct sdw_slave *slave, struct sdw_bpt_msg *msg);
+@@ -1124,6 +1124,8 @@ int sdw_nwrite_no_pm(struct sdw_slave *slave, u32 addr, size_t count, const u8 *
+ int sdw_update(struct sdw_slave *slave, u32 addr, u8 mask, u8 val);
+ int sdw_update_no_pm(struct sdw_slave *slave, u32 addr, u8 mask, u8 val);
+ 
++void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id);
 +
-+static int tc9564_msigen_irq_chip_init(struct irq_chip_generic *gc)
+ #else
+ 
+ static inline int sdw_stream_add_slave(struct sdw_slave *slave,
+@@ -1216,6 +1218,10 @@ static inline int sdw_update_no_pm(struct sdw_slave *slave, u32 addr, u8 mask, u
+ 	return -EINVAL;
+ }
+ 
++static inline void sdw_debug_log_slave_id(struct device *dev, const struct sdw_slave_id *id)
 +{
-+	struct tc9564_msigen *msigen = gc->domain->host_data;
-+
-+	gc->reg_base = msigen->ioaddr;
-+	gc->chip_types[0].regs.mask = MSIGEN_MSI_OUT_EN_OFFSET;
-+	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
-+	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
-+#ifdef CONFIG_SMP
-+	gc->chip_types[0].chip.irq_pre_redirect = tc9564_irq_pre_redirect;
-+#endif
-+	/* Disable all interrupts */
-+	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
-+
-+	return 0;
 +}
 +
-+static void tc9564_msigen_irq_chip_exit(struct irq_chip_generic *gc)
-+{
-+	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
-+}
-+
-+static irqreturn_t tc9564_msigen_irq_handler(int irq, void *dev_id)
-+{
-+	struct tc9564_msigen *msigen = dev_id;
-+	void __iomem *ioaddr = msigen->ioaddr;
-+	struct irq_domain *irq_domain;
-+	unsigned long status;
-+	unsigned long hwirq;
-+
-+	irq_domain = msigen->irq_domain;
-+
-+	status = readl(ioaddr + MSIGEN_INT_STS_OFFSET);
-+	for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
-+		generic_handle_demux_domain_irq(irq_domain, hwirq);
-+
-+	/*
-+	 * Signal EOI to MSIGEN.  If any interrupts are still asserted
-+	 * then this will cause the MSI to be regenerated.  This needs
-+	 * to be done even if no bits were set in the INT_STS register.
-+	 */
-+	writel(MSI_MASK_VALUE, ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
-+
-+	return status ? IRQ_HANDLED : IRQ_NONE;
-+}
-+
-+static int tc9564_msigen_irq_domain_init(struct irq_domain *irq_domain)
-+{
-+	struct tc9564_msigen *msigen = irq_domain->host_data;
-+	struct pci_dev *pdev = msigen->pdev;
-+	char *name;
-+	int ret;
-+
-+	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, "msigen-%s", pci_name(pdev));
-+	if (!name)
-+		return -ENOMEM;
-+
-+	ret = pci_alloc_irq_vectors(pdev, 1, 1, PCI_IRQ_MSI);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* The handler needs the irq_domain pointer, so initialize that now */
-+	msigen->irq_domain = irq_domain;
-+	msigen->irq = pci_irq_vector(pdev, 0);
-+
-+	ret = request_irq(msigen->irq, tc9564_msigen_irq_handler, IRQF_NO_THREAD, name, msigen);
-+	if (ret)
-+		pci_free_irq_vectors(pdev);
-+
-+	return ret;
-+}
-+
-+static void tc9564_msigen_irq_domain_exit(struct irq_domain *irq_domain)
-+{
-+	struct tc9564_msigen *msigen = irq_domain->host_data;
-+
-+	free_irq(msigen->irq, msigen);
-+	pci_free_irq_vectors(msigen->pdev);
-+}
-+
-+/*
-+ * This device sits on a PCI endpoint bus.  We know the device is a
-+ * descendent of a PCI function, but it is not one of its direct
-+ * children.  Follow parent links up until we find the PCI device
-+ * ancestor.
-+ */
-+static struct pci_dev *tc9564_msigen_find_pci_dev(struct device *dev)
-+{
-+	struct device *ancestor;
-+
-+	for (ancestor = dev->parent; ancestor; ancestor = ancestor->parent) {
-+		if (dev_is_pci(ancestor)) {
-+			/* We currently only support physical functions */
-+			if (!dev_is_pf(ancestor))
-+				return ERR_PTR(-EINVAL);
-+
-+			return to_pci_dev(ancestor);
-+		}
-+	}
-+
-+	return ERR_PTR(-ENXIO);
-+}
-+
-+static int tc9564_msigen_probe(struct platform_device *pdev)
-+{
-+	struct irq_domain_chip_generic_info dgc_info = {
-+		.name		= "tc9564-msigen",
-+		.handler	= handle_level_irq,
-+		.irqs_per_chip	= MSIGEN_HWIRQ_COUNT,
-+		.num_ct		= 1,
-+		.init		= tc9564_msigen_irq_chip_init,
-+		.exit		= tc9564_msigen_irq_chip_exit,
-+	};
-+	struct irq_domain_info info = {
-+		.fwnode		= of_fwnode_handle(pdev->dev.of_node),
-+		.domain_flags	= IRQ_DOMAIN_FLAG_DESTROY_GC,
-+		.size		= MSIGEN_HWIRQ_COUNT,
-+		.hwirq_max	= MSIGEN_HWIRQ_COUNT,
-+		.ops		= &irq_generic_chip_ops,
-+		.dgc_info	= &dgc_info,
-+		.init		= tc9564_msigen_irq_domain_init,
-+		.exit		= tc9564_msigen_irq_domain_exit,
-+	};
-+	struct device *dev = &pdev->dev;
-+	struct irq_domain *irq_domain;
-+	struct tc9564_msigen *msigen;
-+	struct reset_control *reset;
-+	struct clk *clk;
-+
-+	msigen = devm_kzalloc(dev, sizeof(*msigen), GFP_KERNEL);
-+	if (!msigen)
-+		return -ENOMEM;
-+
-+	msigen->pdev = tc9564_msigen_find_pci_dev(dev);
-+	if (IS_ERR(msigen->pdev))
-+		return dev_err_probe(dev, PTR_ERR(msigen->pdev), "failed to find PCI device\n");
-+
-+	msigen->ioaddr = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(msigen->ioaddr))
-+		return dev_err_probe(dev, PTR_ERR(msigen->ioaddr), "failed to map registers\n");
-+
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "failed to get/enable clock\n");
-+
-+	reset = devm_reset_control_get_shared_deasserted(dev, NULL);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset), "failed to get/deassert reset\n");
-+
-+	info.host_data = msigen;
-+	irq_domain = devm_irq_domain_instantiate(dev, &info);
-+	if (IS_ERR(irq_domain))
-+		return dev_err_probe(dev, PTR_ERR(irq_domain),
-+				     "failed to instantiate IRQ domain\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id tc9564_msigen_of_match[] = {
-+	{ .compatible	= "toshiba,tc9564-msigen" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, tc9564_msigen_of_match);
-+
-+static struct platform_driver tc9564_msigen_driver = {
-+	.probe	= tc9564_msigen_probe,
-+	.driver	= {
-+		.name		= KBUILD_MODNAME,
-+		.of_match_table	= tc9564_msigen_of_match,
-+	},
-+};
-+module_platform_driver(tc9564_msigen_driver);
-+
-+MODULE_AUTHOR("Daniel Thompson <danielt@kernel.org>");
-+MODULE_DESCRIPTION("TC9564 MSIGEN IRQ Controller Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index c40e89cc57243..61eeca556c0f3 100644
---- a/drivers/misc/Kconfig
-+++ b/drivers/misc/Kconfig
-@@ -574,6 +574,7 @@ config TC9564_PCI
- 	tristate "Toshiba TC9564 PCI function support"
- 	depends on PCI_DYNAMIC_OF_NODES
- 	depends on PCI_QUIRKS
-+	imply TC9564_MSIGEN
- 	default m
- 	help
- 	  This enables support for two PCI functions implemented by the
+ #endif /* CONFIG_SOUNDWIRE */
+ 
+ /**
 -- 
-2.53.0
+2.47.3
 
