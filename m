@@ -1,127 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995818;
-	b=VbS05q7e4JcfSE2/PECZHSq92MeN+wwDUmCfzT1Cxt6PiKn4ICFw8oKER1lO56YwiAy2
-	 QUBp8SwxYN/DJmM7NZ284q1dfCD5fswGvPjpCjWF7dptEmw3c91G9Qdp6tZmw0nyHLFi9
-	 bLB/d67lxel8Rk9ZGcAqJHRmEKoUAqwt2bYPOc/WNBfA7pDjUnFlnnurEYOrsa/J8Fop0
-	 UoLtWkN7KSlC5y+hcljH+15fCPcLdHmZa7HjniuSmVTZscR6/rPdl+qezuozhP7x3DX6F
-	 DwjcSlFIBLj/BIF7EIGwBvZ5cBlgyqtbJNX6pTnONRpRt1QWjDcW27mr3khagh+AD2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995818;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=;
-	b=pzGQAdLf+sK5raDPXNOIkbqgyqNCdZM3jzu1Npiy7Qkz4SmWpaQZs3ddk9VEZs71Q8Un
-	 /+pAmxe4XcdRiTv6yhaXb0cDruivWD1x57W4cJuNNKHQlc6tCExnMQUZaC5+qk1UuQgGs
-	 L+RnFpCv+HDNnzSqnpuHWtQoG+mCRhN84DDroAVLDS86Qi6Lt9lVK/qKdX8ywkt198eX0
-	 Fl1eCXzVxMW8qn4UGuDrqhL6LXNoxKzWltP8k6ASTIvHOWIprbK/r8yhjFpHqDhstrEwy
-	 x8xdZ6Fof6U678cFGOIDzlflcxuI8Tfo7xkJYGbCewITlSBcry4Z2pDa8/TPNg/uCfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=VwJM75T4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=T2M2RRKU;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796995821;
+	b=Jy4K3Qk4fsWPjQGu6KT+AgculsV4eE6m4B9gIgtdJ69EqCZXDY/1Rshsr5t1ghl4xE1T
+	 dzhgGgtSRtS5/XblkwkMKf8txnC/yxQoVGlxM/Xv/CxHsjlasky5JZ/3zQsRL03PXxBy3
+	 cEmqaDhvalFEzVzrGmJCOb1ebG1cAL3UWRNPAvhv1D75A5K/B0MPSdcX90Z3T5+GtAKaV
+	 GYBT6t1H0HlgMRA4ngwhtM635AruE/IEGDS66u48mKnjQwh+jOhT38hX2S6iHifHBKSYq
+	 CoRCUH/3j01UrQhd5xnY8l4sfzIcDydZ+OsNeUprrsTpmf2qgJqgDRrO5z+BvaWdGIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995821;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
+	b=ms09tZV0d6Kf2JfKtYF2/eMlVk+xoFS+ghIiULPN3yw/h/iPqsUZgKbeOPIRL6F9qM+i
+	 r0RyQfFTQzGXqMLisccoJwCFF+Ff7bwZuom3fswc908SansCGI1xtqgxJViFFGJw4bHHG
+	 KG2hG6F04j38xy2BW8gJI5d2lDQyiB7WWUsdjsTm7dYUArc264oRrOdUVkYDtJWh4Ko4O
+	 o8eUdiG/GnV8YgOc4XHpolobHPiumLoinNzHXX89oi7qyuQMx88ohaYBkN5Ze8ksTGxZy
+	 bHecHSGusXNG10qaGszDJdfzoJ6cQLl1Rzz/r2yWQYrkGfSDYhdWre/kFpqN5QIgNbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqH7DW6h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E28606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:30:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6E28606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39135606A32D;
+	Fri, 11 Dec 2026 13:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39135606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=VwJM75T4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=T2M2RRKU
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.stl.internal (Postfix) with ESMTP id 532B61301386
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:30:17 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 08:30:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796995814;
-	 x=1796999414; bh=/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=; b=
-	VwJM75T4JhdFYJc4MCYp5p2fm2F4YO/RqJu+X4CHC0oWYyP1+kHrQ7dozga80O+S
-	/8uqmtPgcdLjhbWv3wyfOLKlOF0d2Q9mWaMa3CllI4UBd2Jd9rpxbJgyENcF22c2
-	WABoW26slitEhAmn87BVSfDh16Vvv2Kid2S7DD46zsimyx8UntxFAmWBYaOroEpL
-	PwjtL9GITpJxHJQMcjyJDEU8rsPxy+jPKeYKTA7SIEYAv6YIIIEabFP+Se1z1Dyg
-	Mt6BAfYiLpU31AakaUrzrrfJySy9+BHgG66K2NURypot/iAqev0jF0goFpZiykXY
-	7tTYuKzp3hHWXlV5Z513+g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796995814; x=
-	1796999414; bh=/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=; b=T
-	2M2RRKUzOhidL3q0HG8uRcbDHeqTh7Z11tpeDBuuPZWAdkkYDiLmXSkfWQjwiQl2
-	BeNbR2oPQfVDyxdWs1IRc4pzq+A7dBlishUabSIqNZZpbvOrueypxjbvm4GJIkRw
-	v7PenpSxhDg7v9un4GPqQRRS5h269SPfc20jdY/3aR3HsUdpX0kbexx/pbAEdRIZ
-	xiAkDxy8eIiPc5pKm5pAOZD6zkasnk9vZ4bC1IgtEUnvWibSW2v6xLUoIitntf4s
-	8UvKh5bppxtZxmn87zDRqw51ZdwvRmASDa6rpLCL5yLe7Z62sSqfJh7eesui+QbZ
-	0FVBJY+K/OHk1TMVhGCHQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796995814; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:NDSJCxZ3lWSosNzLxIY7u2XaT6Mbm0T86tCQ1Uk/w6u7/s/
-	24W7pyyZUM0x0ay86Pw+z9oLGvKKPwyWwNdeRgM+9EadQT95VbP2JeB/yOaceex0
-	rxc1DVDwS1v7jC5AYHHNlMacO+jn8fITNa/G8xTDzyEihy3T6P1eQHVeA0SdjYYf
-	lNBhQnQyp/unIpPIugLX6/qexWBhC1EnBJGob/kSeRUlxuPUZG13ps4VAEQWG65R
-	g3gXxac3yCAExgq+uouahjtG7igN2myByvsSA2MGI+XZDffXlUoYoyAhOFhfGrKU
-	LV2FEBo7ZqzeiV+GlSV5YWevr+M+JkEHRyQrdlg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:T/bPMYcQ3aXOcS7W5gh990nV7H08ivt8bZqIaAyzMpc=:/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=;
-X-ME-Sender: <xms:5fobawgQ6E3cq2cenEUoCFmvaSYyyX0xEMUDVyjJ0TP9Hv3A_b4-QQ>
-    <xme:5foba_iiA8cZ0RjNef5vdJasVZEhOwMG1FKR4OwaNyRr7ZrQx29urbx-RwPQAMIIy
-    YYBwF4_hUKvNCUkDKNmIDc_YMdJoV7D8LYP59t55CEURDIWwNUFOU6A>
-X-ME-Received: <xmr:5foba2E-gebLb_pg6p2hWJsPaq4-p4N5-tluFYB8I0MQAe9skNsS7zEahg_SWGMR2png>
-X-ME-Proxy-Cause: dmFkZTGJqWmwYT1wh0KjFaIcHnC8jpOBdeLt6WOrSbfjwyyEzNIcvlb7fmYhhBT5YXNdwe
-    nxcSwgBaUTDx74ViEO0lwbkeFK3iDGgGCgPIqPH5VH+lgsJJFjg2E5Cyb8rpy5tknsqm5o
-    34kLygX1PZZcLlfbDF3d9i99sZ8sCkfY0Cu8fJ7r13SIlwa0SaBKXCNxuQpUl+i5cCnnhL
-    qoS75MzFH4I+l/K1bt6KXiHLGOkTp1DI/pc3q7iowNQtvKQVMWEF/dTs/Nm0rDdwY22rSz
-    S8bQctnziMG7KneyMMQwoIPDhWSClPQDtNExQxgsJmBXySuoPm20mzH/2Oe7RW3i21qLXo
-    ZL0UzFdQiTASQnavJBj1FhrJP8YWTBc0oO8NmkSzNSHfsMn/Q3EZ3WoJpI/HDSlYHzAAjM
-    V9l3zHnWKEAFXfbjosZb05BbhtWsXPSZgTkYZXm61NAW/1pAcPjL8B6iH5hlS6/35tjoRi
-    BrH03UVVs6r4o6pwsDN1AwGI4vMf6KOxADd7t1cG3Ko1RlanvVvEDeuEZO3DazePqk2TnB
-    MiGQVW5kJwDOQ+jlBD7kH+/jUrDUeUiLhTx5of0kGi4ChGLGjjbkERYtMOKaF+/FnkTKM4
-    CW/h0UzmOEhQgpuE4Ia6qWxLJcceJ+JMo+Zu8v947o+eV5DB8+8LsBnfojWw
-X-ME-Proxy: <xmx:5foba0ABKfB8ZBvyu35z0nBwAxNtq_2mIB393e03bz65egc7BYN0VQ>
-    <xmx:5foba0Drgjk8VBOz-K9zxXQnXSDPaBgRmGDLOm0SOriLCcJEyL9gWA>
-    <xmx:5foba6Od3xg_ImT8nLPNEBXu51rUolXt6l41_hluDdWDrwxAwd6yRA>
-    <xmx:5fobawPekfLjhV1kudyvkitlcZK4fpXOSjZJi2IImtiuHu-wGhoOxg>
-    <xmx:5fobaxXkYnQ49_XQj0lg1I0QuFQlRuYESXngGllY-CluMiWdByDScjHj>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 08:30:08 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- 	arnd@arndb.de, linux@armlinux.org.uk, robh@kernel.org, krzk+dt@kernel.org,
- 	conor+dt@kernel.org, alexandre.belloni@bootlin.com, fustini@kernel.org,
- 	soc@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject:
- Re: [RFC PATCH 0/3] ARM: Add initial support for the Novatek NA51089 SoC
-Date: Fri, 11 Dec 2026 21:30:00 +0800
-Message-ID: <179699580055.5214.13823005782707062693@fastmail.com>
-In-Reply-To:
- <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-References: <cover.1796227386.git.evan.zean@fastmail.com>
- <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqH7DW6h
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 286FC2021D5;
+	Fri, 11 Dec 2026 14:30:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796995818;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
+	b=dqH7DW6h0SHmYV2Fckjj8HXImgg/xZLm2ihpZdx38S1Z2pjN1u7fhqWKRIJhK8GdcqASM0
+	ikVtIhRMETe0j197Z6DfQzoiEUJc5A2DWeZJ2WCe9FC1mXR2UKKbuObGVvcZxOx/4v/FYk
+	iQ981QvHVRmH1ZLmvjb4y/X9lqAZp2XmFw/EjKEMZ3btTwA9uT5YNQp6iXNn4IwRlRHbc2
+	6Ybbf99f1RxbC7le31HL7+9u2ynNeRgf6JGUtTmpTcDY0jT3R2NKVWSBm4hPVNs0zlrIPx
+	p4LLo4GNv6pUvnNV4nDGi54OEEJg62LHTIMoPHhK5yQCX1LqrH+gzjK8bprb5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796995818;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
+	b=cdF4dcAukj5e/KivF3iNtT++0PYFo1ASP7OZKfOrgOZ+4vMXQcPEN1pp+I534djQMba4wZ
+	a2ok076eaNfAc6lo84JVGZesYmnnBbeZY/UQzu71T2HPHGaN98e+gPVGgvpiTj0mjQ1LLX
+	7aQSGOI/g7ptavE0ibbJvKchy5KpRUllh8s1PKsnMpRgOXUsHnn/D8CLNgWfT/JoWS7Ojo
+	z/A2Wl0/osnXoWmcVoZAxp6MJtPNfsCxN4kxH5ot+h74z4C8L9pNg37N342cO+OjLUYI4c
+	w6mU2amX+VDc5jkpovoUWtQcDZN/j+QDjS6fRaUaoiRt50h0328o/j7ZZxifnA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796995818; a=rsa-sha256;
+	cv=none;
+	b=IIY42gdwhdFSNAcrAxP1HJAyKwU/+PqsdpBM9sRoLqXbMIxyUUzjsheLADcwlebzDr5tsa
+	rnZddj92wAX5UDwipY7iTFcjJUHNErkVD53g6UzeeESfWF0/GmYt0gumZAGQKJ5jem1VwL
+	DOZ0zKs5SeclrgyfpKX8VeLSNNH3y0NWw4gD16A3+9358vkfwTJcCHcfiHwBvxLDfM7Oqy
+	NgDUKstD4OFgCTGS7CuxQfXCurBMrhZI/JhDbTIrvEtWbtiMOKToSt/pc/1OJz9A69tWJ0
+	lwTFTjpslp93SNRYr1MF2I2QBoy8MnuzwbrKiNnSvKTpVqjAjRphTf8dvwT9yg==
+Message-ID: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
+Subject: Re: [PATCH] media: imx-pxp: free the IRQ before releasing m2m_dev
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>, Mauro Carvalho Chehab	
+ <mchehab@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer	
+ <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 14:30:18 +0100
+In-Reply-To: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
+References: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,12 +97,112 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Linus,
+On Fr, 2026-12-11 at 17:09 +0800, Hao Jiang wrote:
+> pxp_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
+> interrupt handler registered by pxp_probe() is still installed.  Probe
+> requests the IRQ with devm_request_irq() before the clock and the m2m
+> device are set up, so the action is only removed by devres_release_all()
+> after pxp_remove() returns; the remove path never calls devm_free_irq().
+> An interrupt delivered in that window enters pxp_irq_handler(), which
+> calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter take=
+s
+> job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
+> The window is short in normal operation, which is why it has not been
+> seen without widening it in the test environment.
 
-The latest revision of this series is v3. I posted it on December 3
-using the NT9856x family name in the subject.
+Also the PXP is put into reset and the clock disabled at this point, so
+this would have to be delayed processing of a previous interrupt. I
+can't imagine how that could actually happen on a single core system.
 
-https://lore.kernel.org/r/cover.1796311961.git.evan.zean@fastmail.com
+> On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
+> unmodified imx-pxp module, unbinding the driver while an interrupt is
+> pending gives the KASAN report below: slab-use-after-free in
+> _raw_spin_lock_irqsave(), reading the lockdep map inside job_spinlock of
+> the m2m_dev that v4l2_m2m_init() allocated in pxp_probe() and
+> v4l2_m2m_release() freed in pxp_remove().  An excerpt is included below
+> the --- line.
+>=20
+> Free the interrupt before the object it uses: call devm_free_irq() in
+> pxp_remove() before clk_disable_unprepare() and v4l2_m2m_release(), and
+> add the same call to the probe error path at err_clk.  devm_free_irq()
+> matches the same device, irq and dev_id that devm_request_irq() installed=
+,
+> and free_irq() waits for a running handler to finish, so pxp_irq_handler(=
+)
+> cannot run or be delivered after it returns.  It also drops the devres
+> entry, so the later devres_release_all() does not free the IRQ a second
+> time.  The change is one call in each path and takes no lock that the
+> driver holds at this point.
+>=20
+> Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> ---
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=3Dy, CONFIG_DEBUG_SHIRQ=3Dy) wi=
+th the
+> unmodified imx-pxp module and a stub platform device that supplies MMIO, =
+a
+> fake virq, a fake OF node and a fake clock; only the test environment was
+> modified.  The remove() window was widened with a kretprobe in the test
+> environment only; the driver source and the module under test were not
+> changed.  Unbinding the driver produces the report below in 3 of 3 boots
+> without this patch.  With the patch applied the same unbind gives no KASA=
+N
+> report and no warning in 2 of 2 boots, while the window was still widened
+> and the fake interrupt was still injected.  A reproducer is available
+> privately on request.
+>=20
+> [   10.885267] kprobe_widen: [1] widening window after v4l2_m2m_release()=
+ by 2000 ms on CPU 0
+> [   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+=
+0x3b/0x60
+> [   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
+> [   10.885450]  <IRQ>
+> [   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+> [   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
+> [   10.885959]  </IRQ>
+> [   10.886694] Allocated by task 81:
+> [   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+> [   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
+> [   10.886989] Freed by task 93:
+> [   10.887040]  kfree+0x31f/0x500
+> [   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
+> [   10.887163]  which belongs to the cache kmalloc-1k of size 1024
+> [   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae40=
+0)
+>=20
+>  drivers/media/platform/nxp/imx-pxp.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platfor=
+m/nxp/imx-pxp.c
+> index abad39d74..9d03311f1 100644
+> --- a/drivers/media/platform/nxp/imx-pxp.c
+> +++ b/drivers/media/platform/nxp/imx-pxp.c
+> @@ -1891,6 +1891,7 @@ static int pxp_probe(struct platform_device *pdev)
+>  err_v4l2:
+>  	v4l2_device_unregister(&dev->v4l2_dev);
+>  err_clk:
+> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
 
-Best regards,
-Evan
+This defeats the purpose of using devm_request_irq() in the first
+place.
+
+>  	clk_disable_unprepare(dev->clk);
+> =20
+>  	return ret;
+> @@ -1903,6 +1904,7 @@ static void pxp_remove(struct platform_device *pdev=
+)
+>  	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_CLKGATE);
+>  	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_SFTRST);
+> =20
+> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+
+I think it would be better to either call v4l2_m2m_init() before
+devm_reqest_irq() and register a call to v4l2_m2m_release() via
+devm_add_action_or_reset(), or clear the dev->m2m_dev pointer when
+m2m_dev is freed, with a NULL pointer check added to the interrupt
+handler.
+
+regards
+Philipp
