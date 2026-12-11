@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000324;
-	b=M9P2AyrNAuvXkt5jU3KAAj1yMUgSycyJ8CO5xy9x2WEXmEX/2bAlRly2hez+H/ylJcJp
-	 e8jC9tc7ZETcl5ywT1O+1Kchf/AaBfzM82pOSUZzZr9ErDpS8bSvuWLTzjMUCiirPi50J
-	 TcMlsRnH3syZnrZZywqjJf59RxPmGnWJHX7Q8ZeDcXJiLEXTWPVML+bqiI29d7Dy/2Bth
-	 SfsG+B2Za7+24XCfSolaX+BuENlGyXgiE5/mD2rjk4+7aGMDrPA3R8b16b8FLDEsF+iZ8
-	 3cdixVPSTI4lP6Sych6uIltijLREQ+7mzsBGLONOMR1Sn8YH1H/YX/VYPAM80K6J2+Q==
+	t=1797000333;
+	b=chgM6WkISDmQnRBXXsJeZKv315K+lrqI7bYvigQTPAEVAvVUrJsQjZG1B9nwhGG2+WCp
+	 pBMCxJldinJsvC56eUQaznsO6fqUHOaIAnjfCptpvarnUI6w3QfviZnulGEROXSMFzrvS
+	 uZzPWznLCHv/DP6w3D/Uo4QWlvRXxtj6o2Prnt2QiCsyQezs8Eg9g9yu+cBoQs6DWPBcq
+	 t/mJ7SpIUxjzwtZmMLzhstR543k8/LxIlL5VEHtRkv08POFrau2PLWbZiFbtxOnxH97jQ
+	 /xNjfVDsShHISooq+CLENIKp7uj+tOdE6GvraC1GWgznIwPmIduqcK+nKq8Q9k87jng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000333;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-	b=g2oWH6k3HhdYfAmDh8sspclufqbp/adQDxl45TQ3kdfgw9el76iAWGox53AZ1nyz21S1
-	 uE2ZmJL86Rq0PevgcX7HdFTZcXAwNh23knBI/n+mwp+N5Jdzov5VkoxG0dbKhscXlxFbj
-	 xW304VJi4Oy6FCxj4QY6B/r0YmMzgZy5/jVsXlqzWxXtMfcl3R3YP7smYRDzUwRGIa0VZ
-	 9gRBnPoUDCYgsEKPlSv4GZNY4Th+SpP9FEdrSQoo7901O1DOXwMcT8LdPq508VkXG4QPg
-	 AFQwt/Pj6rvex3hT942xPnCyQ2GI2Ulv8f+9J1nDh+Ooqq9ayNjrYy+cL0nCGQ3gg5w==
+	bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+	b=sYk2SfDusZQPJpzMTLlVwOi0V2e0g76QSNyy2nabj974D858VkQJZy1HGZU6/XHqV19r
+	 86cpuB4FeL3pdu9veo7XFkFekzm6p1aPKgIOK9sLfzV8g0YfLX6nkjc+Y60Tq1dJQW0jX
+	 7dVhfUjQWdPGi2nOyMdcZlD+lWcTOu3ntTt6UmMZ9d/7l0L6as5fXe3le/01FQAaT+WoY
+	 u8SVDsP8lHHrJTjFYUxHLcAjO+RR2WB+wVak+d3NrD5pvGcEc6tAeIlYCC87UYVgW1+sK
+	 Ja18MRO3l+lRpThrQB5pidG7lcZ2ufEr2gmJTBoNPZ7Xlim1mxIDKYnza4K9rIIo1/A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VHIOyF4h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Dz8QFItc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083DB606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083DB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EDE606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1EDE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VHIOyF4h
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5cd9b3131so135343c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:45:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797000323; cv=none;
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Dz8QFItc
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so707132a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:45:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000327; cv=none;
         d=google.com; s=arc-20260327;
-        b=KJFOg6tvvHMBC40iMawfI608IweqUbyXnvF7v1rQrHtltup8gx7i26Fnjd39thZme2
-         /D+imNiGGdCtSKMnZnOFnGGsDnHVRYHXvBm/bP6QhDcUtoZPIv9AwI03zmTl3Hi1jfHp
-         j8utLvGZJqWGuGMDzBVeDLn/AR0T0SVuSTswWKznyMCZGzkyqBOMEZIrenfr5QOdfjD4
-         KeloV66UBRxrzHwcLqWWzPQE2FG9CG5ZGYND2Y3dk0ombZJUxWlVbaJdvF20YuDCtz7b
-         +/OiNjtxitHKeDCzs+rPzqydRQmImLJzGdBrxG0CKjQrXaKXWYtt65s3UqZaI2ZNpeQs
-         odaQ==
+        b=SZf++DKxo4RE47FmMaQ+YGKsCWTBpL+NFBeSMsfq18W1YD7kEtP73Dj170lkH7Q9ui
+         SO+D4EwEL4K5Vt6+3KxEniiaKk9pMcwepmAFGUiuwDUh2ltjFqdILtnR2V8XTL97dc3f
+         1ufbJVhur08k0griH793QWe9WGZqL+ax99myoZohF7ESRxe6i+PYYGseCGo73Filv/Yo
+         bILiO8iFjH9wDsEyjP/sjQfxonnwrm//glfRJFdVT/t35d/Dv8BZVZ7CA1Cafdt/8nHk
+         KH3s35hNU6nOugNxjKr86ROJW3U5LWDNSMSxPEMZx+QHZorFVsuU6H5SC2M8IFHLjLwM
+         9hSA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-        fh=VvFR/agyvRutBHSLHJ5w1XiUMHC1QzptD+GNUxk3e2k=;
-        b=F0AWvIo9C5EDtx311yzukOqLq7+AtcVIzRHCHp8/z+gMD7UvfWZp10xzmRfZiFLxkn
-         cLyVMm1aj812cv4bwKBqwTtyBhlZ+kQbDmG4YsCgJ5vcHsmLLYLSQZd5Xhj8PMg3tXtF
-         Bspkv8XYKK/VORc7WlMkMj4Xa+9tcyiQJYxWQXGLce061UMvPJ7mOPjNI7CkxeOZoUbz
-         UVkEFz1uL3Uzim8uy4rao7vtLANmQTlBK/N3Idyn0864PafUlDbzQlusAmayuA6l09H4
-         +lMVHvYYjveY2ZWelJpab4xfd7uAGoottGERfciGyAy7a/4LGOZrH6b4Fdmr4qgpD460
-         87lg==;
+        bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+        fh=WSMUOOEBCAjVQkGwAnENn+lGn+seygpurCdm+YSk5Fg=;
+        b=gs3pdNGTnxws8+j0j4rodnQeQIdwdGJ3GqP3AMk6M8mBxpFr9rWDZDMwKMNKkPki5C
+         xH2kd+MFLCofaUX8CEH8Yw5ViUIqOGZ+LswHFj3ly+mLtFRX4R3Zfv94a3AUw0m1eOFT
+         D0J48PaVRFl8YPVFxyz/YoxvEqLglqaFvTY8OvDBBVZ6kkEkDGAm+WmLaswE1Fc9IyCp
+         qGDRMCZLQRY8z2PPNkYIpW70OBZm8YIT3Dwkiwzr9lqXWginAd4rjHdLH5me0H0tyCEa
+         AOTJeEJgJFJ4ztSqinGrmRLM42vOdlJtSgTMMc4ZsDhwCKwx5k2/Ewo3jnCJFGW92vh/
+         KLPw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797000323; x=1797605123; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1797000327; x=1797605127; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-        b=VHIOyF4hgmCo34XUZ7skzGvLrpCMOyEUJKDgnCyBtvT22Bd6RzDxlFy+zZ9+e0UF55
-         PtcthLoXyx5lL77UbvPwVxVkHm/jmZhCAc8Znwyv77axSvpS46fguY+QtrrshxEBvp9l
-         tGeEWjSp8YVgjPYyaPNoj7tEbGb1VqMoHJSJb74IqSgMbo/Yd8KC6wFHgcKLzQpu49vv
-         mSD+30GY8wGBMiCxBCrVwaXOPqHLf8j3V07DCLe6UqZh4991C0vwCwR6lkY6snpBpDiA
-         U7OIzp+nq/AgLmyQamuorxsarrHErYSlVMOzfX9FBErKiXZParK1ZeizdHxTu+qz40iv
-         kKXg==
+        bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+        b=Dz8QFItc+khT/eaYH3VYSpai1bJDwtUK+hKC/TGFL5adaek5ngLuxaHtiV3E0LtJxQ
+         iYJl3GpqJ5SOtWvvU0cuYf8VeEAHfKsub4Kvp+Rm922HRIclGX+ciNrvl8M1tMxNj1Rc
+         phZtw3wPUFWa+LWI6VdqOvtTMXvvaMRufnIA0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000323; x=1797605123;
+        d=1e100.net; s=20260707; t=1797000327; x=1797605127;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-        b=UEjgidJh+IBhJYkrDfCgJAS5YEEv6abuTKl9v8zMD3iFIK3v4OGFRevFD+rH14Hczt
-         z/AoiW1faCQW2GsIUokJj7qw0rnsIVK/w627rlUN7C6m6Dv3+h6AHfil8to9r4JJiFaY
-         yB3SRDXMrpFjF4ngC7NObvAWEzEDvPCN3Ppe08bRaAUCvythYN/ECbNgcDSXJSgpJK2O
-         J5pMy6AHK63DXbYWhar4a1967VG858izoGKalOhCht5Ow/toIiznjdoqfuVAFTiNORaK
-         JNhwOApDWNTb933B4019i49g4G3EMYgdVKNw0GeEChZFLKdjvMtm1RWt1JJJkeKwbtvw
-         oZbQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhH7wwlYeczg9kymPOdtUPoLvomJ9Lox7Ntfe3YO7NGoKd+ifrgXAZGhz4+fFoqvNIbDGGq8dMNWqPiMY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+A6Bb453HcHDZid9SJJHyZhfPRCu7nJpeyHZpOTAOD8J0WDHOZ
-	4RHEfly86TZ7p1ZNcG6YlpyGcaBSWZIvXlLtlYzXhgNdsshh2o1Q2Eiik3O3wKquEtcrbft/55e
-	wnD0W79v65kT1hn6J4tSNdUxHHBBbFk4tZDlTpCtv
-X-Gm-Gg: AZFdTZe/dQO1eVaastihofuhTslGUN5JtFHzRMsa3dhiSA70aQm8pmWWZHyeqACtUeK
-	ysLRleIMpnIrjjf/r8CWYpd0o8QxLQtHAIqS/Sei93Yr9uw7w7oEeWjfsV+yXNDfzN0BwUwj37P
-	wDjUVkStlq4itj85r12jAiu7apI4itjuBYhO+Bg+9NcHdCto9vtsNzkr5lAKSMQ38tIDA7BK5p8
-	b8oD+GnSNqsSWBhWpUtXCc5Q1ZdzfzKBuHERBSZOjU1TJeAX5aMR56mJHoZP5jBDMlLXAm9FxH+
-	O4fSPxSepoeQnGwSQJBnprha23VqSR77MWh519NkvcH/i7XBAU9Dkwn5v9WIHwGEVihLG9o5MPR
-	O6Dsz67J+T1pJIZvAVI+GsefC9h+w7UMUInXWrBwZvwsLqpq0XIFWqKYNkfMpDbcVZr8Bb105yi
-	BfZR4H+9Dj59AC
-X-Received: by 2002:a05:7023:a56:20b0:1b6:1016:b3ed with SMTP id
- a92af1059eb24-1b618ea6e99mr1293967c88.14.1797000322106; Fri, 11 Dec 2026
- 06:45:22 -0800 (PST)
+        bh=qrfBoPSQRrZ5s5ws6bC87Gs0RRHYgH8kOliji7Adwcc=;
+        b=shF2Xq5yhI18rIXR42gpUSlEC8VuEhOUFneSmJ09zxVc6hcRJXkFI/MQDJ2f98pPEt
+         bpXUr1ZYQNI+rZcTnelnm8DsFIeGb2Euq1SxyTU2+T5WiKhoG+RfR+eGM3JrygIcI5kC
+         aHICh9wA5R8/NbDo69XaLs8pmIpvwjS6XCKXxqLan1E6nCMafKCIFQV0GZNcbS1EPRqr
+         YInoSfE18S2HKEW3uIlhbliiYsEvtfnitQmKq2RTd5Bfx26FO5NHSXhZmGmYPIcBwVha
+         dnRzSH6p4q7EizKIMV2cfLiwfE6G3k+AnM7G8cF/a4kFBsKCPg8Z7UyBgdmVSSLCiERQ
+         33Ag==
+X-Forwarded-Encrypted: i=1; AL+hErH1KvhL8HR/dyLf80utw4o17pqNoLylLAC4FKGnCzik4nQ0NuQk/i/gzcKpm3KI+FQIESIHHdXIfrecdVQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjVYUP+DdcN76KLiEXGvDvreID+vsv1hLHNVDWacC8Sb9bUA9d
+	gQsFFktoqyW+P8a02O+3HR+XwTiGcIID6lkSPbJpMXFHdmXrw97S3nOo0xbqDQEPcOBQJA+liCK
+	jgz50LmuSnUnEaYfYrB8xVCCraE/6ql3TqbGeAiKQ
+X-Gm-Gg: AZFdTZc713MUiP0fb1P72IUXxr/UkamIvc+VraMo/8W1mmak0RI2COxmLjjY1Ejs8af
+	2XXhhWze3wqiMaKulrvMNmiF4j90ltM2lbkogq5enC33VXM2CPoP1MY+B5vu53ofef60NU5VvRF
+	v2MJmMAg7M0wfb4NCuM7JTzRJAXexMmWWEo3XFoLCeIcIszRpi/duBHVTlW9qDcGNdTgBCyEA0/
+	XLz0VNj1iIrXT4VNb7uJN2x7f42B89QAdfXHzIyoQp0D15Xb4rgXWynOiFMwJ0Iie4Oq+6vvchR
+	9hinV7c8DwSYz0z8gEpdKpfn/kbtvFQCd363Gi4x0j3CscA8DvY/zy9DvPDryah046BstwzLgb3
+	o8zcvKi7LbfBJYTfcfK1EfzZhldnkwIycDnDoRgXWG0EgcH5qkYU6J3XOubuywii2hF8t5EcOC9
+	+NKAuPbFF26RcfPQ==
+X-Received: by 2002:a17:90b:2d48:b0:3b4:bef:9bc7 with SMTP id
+ 98e67ed59e1d1-3b8ba1c732bmr2444397a91.7.1797000327095; Fri, 11 Dec 2026
+ 06:45:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,69 +102,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-7-songmuchun@bytedance.com>
-In-Reply-To: <20261119065812.89959-7-songmuchun@bytedance.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Fri, 11 Dec 2026 15:44:44 +0100
-X-Gm-Features: Aa3M54r5DUi902uqgSx-IQUn7pQVpJzg-7JPqxIj8xN2p4cU0yn7Qxxtn4_pKns
-Message-ID: <CAG_fn=WeLXXmzTs-mWBuZuZEHWhaz9fNCvNyw8PYPwxygHFr-Q@mail.gmail.com>
-Subject: Re: [PATCH v3 6/7] mm/page_ext: inline unchecked page extension lookup
-To: Muchun Song <songmuchun@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
-	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
-	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
-	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+References: <20261204012637.2469388-1-jthies@google.com> <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+ <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+In-Reply-To: <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+From: Andrei Kuchynski <akuchynski@chromium.org>
+Date: Fri, 11 Dec 2026 15:45:15 +0100
+X-Gm-Features: Aa3M54prEeGUDR-fe3-SY3YDvRfwex6VeY3c-jypWmiUwlCCLgaZI3eBO5uHHw8
+Message-ID: <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
+To: Jameson Thies <jthies@google.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com, 
+	yzddmr6@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song <songmuchun@bytedance.c=
-om> wrote:
+On Thu, Dec 10, 2026 at 2:28=E2=80=AFAM Jameson Thies <jthies@google.com> w=
+rote:
 >
-> The KMSAN runtime needs an unchecked page extension lookup that can be
-> inlined into its uninstrumented compilation unit while page_ext.c remains
-> instrumented.
+> Hi Andrei,
+> thanks for taking a look.
 >
-> Provide an inline lookup for this use case while keeping the existing RCU
-> checks for other callers.
+> > But it seems to me that here we can simply assign to ucsi->connector
+> > without using any additional memory barriers.
 >
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
+> I think we may get into an ordering issue there.
+> ucsi_connector_change() reads ucsi->connector from the notifier path
+> without taking any lock, then schedules con->work. A weakly ordered
+> CPU could see the new pointer before the connector setup in
+> ucsi_register_port() is visible.
 
-Reviewed-by: Alexander Potapenko <glider@google.com>
+Hi Jameson,
 
-> +static __always_inline struct page_ext *__page_ext_lookup(unsigned long =
-pfn)
+The mutex_unlock() at the end of ucsi_register_port() already acts as
+a full release barrier, ensuring all connector initialization writes are
+globally visible before the plain ucsi->connector pointer assignment.
+I don=E2=80=99t see any reason for problems to arise here.
 
-Can we document the preconditions for __page_ext_lookup() above?
-(pfn must be valid, we must hold an RCU read-side lock or disable
-preemption on !PREEMPT_RT)
+Thanks,
+Andrei
 
-Also, since this helper is only used by mm/page_ext.c and
-mm/kmsan/shadow.c, would it make sense to keep it in mm/internal.h?
-I have no strong preference.
-
-> +{
-> +       struct mem_section *section =3D __pfn_to_section(pfn);
-> +       struct page_ext *page_ext =3D READ_ONCE(section->page_ext);
-> +
-> +       /*
-> +        * The sanity checks the page allocator does upon freeing a page =
-can
-> +        * reach here before the page_ext arrays are allocated when feedi=
-ng a
-> +        * range of pages to the allocator for the first time during boot=
-up or
-> +        * memory hotplug.
-
-Is the "before the page_ext arrays are allocated" part still valid?
+>
+> Responding to the Sashiko AI review [1]:
+>
+> - UAF on re-registration: this is pre-existing, since
+> ucsi_unregister() never cleared ucsi->connector or ucsi->ntfy. [2]
+> sets ucsi->connector to NULL in ucsi_unregister(), which closes it
+> with this change. I've left that out of this patch to avoid a merge
+> conflict.
+> - Gaokun EC IRQ stalls: [3] moves the two-second wait in
+> gaokun_ucsi_notify() to delayed work, which should avoid this.
+> - smp_mb() before read_cci(): this ordering hasn't changed recently
+> and a full fix needs barriers in the glue drivers too, so I'd rather
+> keep it out of this patch.
+>
+> [1] https://sashiko.dev/#/patchset/20261204012637.2469388-1-jthies@google=
+.com
+> [2] https://lore.kernel.org/all/20261205-upstream3-ucsi-unregister-reset-=
+v1-1-201f7b2f4107@gmail.com/
+> [3] https://lore.kernel.org/r/20261205002923.1370-1-getfeus@gmail.com/
+>
+> - Jameson
