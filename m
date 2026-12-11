@@ -1,95 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981728;
-	b=oRP+mhcVYJSXVPXfSac+js3vNQiniltWU74yURF3NYC4RbzRgGpO5tZA2uNvXPuj+fCY
-	 wPJJqXHwOz0mzGZTvNXn/KUUuarCI6PHFnmKFfMjCf3Ucgmx6iSaX+FHdEWgqj1jz7kRZ
-	 c4YrjKOlAEgmzADo7H9A2lNqeM5H7buvymzM/wEQFwNUYFmv68BJ3AK3A3Z7aGqwNZAqy
-	 1o7UZPt9WHmAbxeC2eWu7grO03fxoNn6q+7HnHX+XejZZr7B3hpMwyC1buIrOG3vixwz+
-	 Dyn27uGPX8T8dn3Eiw25sGA7d5+87+nhCmqTWTpPNIredWk/BWS6450TWWqUrtPoCjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981728;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=7TQ7aujCCPCYHZI9wuF7nga1uLUWAM8K88YUoW3oZTw=;
-	b=bRaMiZUxNXVwcI/oTeX5fvapBGrAjgTSneNwwN5AeOWZuGUlGLB9PYULV8XG+44o2zH/
-	 wIxyufTSfI53b9WIV9urudEoWK3v65CYRvQafZ3ToNr2P7+IIb/bKDhYBNxHLe2paucuZ
-	 LAyDa4K7vwsigMyGcy2+bs+MStBH0xWYU2uGzu6ckPtUma6Ge8l45wlgmAJZ8X0YJ4QbG
-	 jFU+liF6BPsKVZSXIzS8qT3LJ2XRjKm9abJ3gmL7MWYm9IuInjCMcISiQ15NUEXglVxKf
-	 bTS/M0wMRTGoFSzsIK+N7rOLRIqTFFKA9lJIijtlnDrxk1fwqoDyagnfrE1ARS1cxuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bgPK2sNX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981730;
+	b=nJlU+eeE8lJMata7/ayxjUpsfZtGQhSPYfWfsqRFfA7+3QqcPtCf/S9vYt3NISbbz1zn
+	 0OHP5H1kl4E43uh1LiIWHI4EhQLviY8hNEq18lymFkl4qKjBHWGpWxgEfD0ZPhUgLF+8c
+	 TeQ1oIanBIZ3eAHDI/aA8ZlUPmV9KeL8mQyRQ+Rn/AtZBG0DVjVI0JD5a+n4PXSZ+zjfw
+	 fzPPjbmFi7mU8x7Qg4VLT0d8EqE10MaKq78tpgwq+RmuL2HEJnwsqClbdtztXkGKphXuN
+	 6Sh+W9TlRjEFFxRXyOSqWtE07p2/e6YAt04mnyt9vGRnpY290CTt5xNkCVWTgQ8XhDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981730;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=KHMCaX2apM0lT0r5E3T8ljLWxgpB7y+4Ehyze9a+kFk=;
+	b=vgtnBmoKi3rs0FznuEANq6jr45Eq/2QJCLkCMduDw5r3aCIOqJQKIQeG6jST17csrWtD
+	 YG4dMkkKaIEibVeeet+UGpNEUT2wXVTtkBd97Ry/YTIjR7ExVn1j5xesp1o9an0Z0Hiuk
+	 emwI7vM9Wf7yQXirg1ef72gJcKZv+9Lmk28Mt0kYf2q1GGJTSsadGKvCYAXx9TkmaljEn
+	 S/WwFv4WZJRQiSVUYoVEir5Dv9DZ7g7ASlILPyqkQZC1Yhm+CLEKmB5exwiq1nWTajIYN
+	 6KsqBzRXGhvUxPJEkkbFM7pnuu/vQY9ADkuglT9Ek4fCrGGpxrq8dckAs8tFsCh14QA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pgyMcGz9;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CC8606A339
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3CC8606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB5606A33E;
+	Fri, 11 Dec 2026 09:35:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AB5606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bgPK2sNX
-Received: from [IPv6:::1] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: lst@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id ABEDE201838;
-	Fri, 11 Dec 2026 10:35:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796981725;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pgyMcGz9
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jm4Dt3R44zNlc8;
+	Fri, 11 Dec 2026 10:35:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796981726;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7TQ7aujCCPCYHZI9wuF7nga1uLUWAM8K88YUoW3oZTw=;
-	b=bgPK2sNXI6L4+L/CAxveASuaoFHIiN/C/GaOWzmmO/nd7ae/XyVMxwIaSJVAGxP2taDcyC
-	Y8Sityy9j461OIxyUE+qAXxaFTsn98jQFxBxUkt79NfiYKZWesYubd6T7/zp6Xm5y4sKg2
-	/uGk9i+ynAROj8umt33pfYjlQ0p3cVy9RwIp+gnIixyQBRExrF8Fk5tZlXlzAvxKt722yY
-	rk2xmCkh0JNph49VlWgAXVKMWPRFFsTvBlp8W3y/b5Q3omJNcc6PPWwRx6Th9WNFjSW18b
-	2M6kU9WEeyAq8DBsKVTMlPFJXyirVX496eACTEeWvkk+/2v38lMsPk3dANwsuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796981725;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7TQ7aujCCPCYHZI9wuF7nga1uLUWAM8K88YUoW3oZTw=;
-	b=VJnvGx+krxkuP+n1obUVP9IgkrCFjWw/PiA8hx5FjAo+kHUFPlMRXItCV4wVoTNIXplVf3
-	EtUnjRreETe+cFBpij4wb8dGTwa+WmeYZ9+LiL+mq/xMf/PIGHCZJJR0fak7mbPgXq6xQB
-	RpkvFjK0IjKVCSlWGWoylqKQHPMP96uk/IlRNBqVQbPLzkEZ5ZGFDC/Y4DSJGS7fHXqnCS
-	zNy7XInThLIA4+ewGhKHved66CKzMhrRJtOu5CO1BlCpGRS6sWmn90Wh8fGZH5AmERYaVf
-	HMrDnYdhz67U5N3ldboK4+c49rzXoY2dXXAGqlAyyQIRq/p95/Cn0WHdrQDnpw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=lst@pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796981725; a=rsa-sha256;
-	cv=none;
-	b=RJ3N4SnXqAbBENifCloZG3PCdultL6K0/9FFUdZt7gvGh1hcSEoQKE+5sBysv1IWNMOCuS
-	jQmdoUzblcygxdxjE0mz/cl3iOi/6bXi+0F8jbI2L42G+AGv7J1EXBpbGe2QEsMVHEp1+7
-	baMTiDB9qaSewbf3Ptlo93PKjnjj1aXgScQ4d21gqWIJHXC2CcOyjTBn/6pjjWUP0PXgO3
-	pw/yUtO0Xx0dMkzOX8IYAbUBQxwK3f5uqHqDSLxhYiloacQBrzCKz1PfdnHSzDET+AXpFh
-	pCEbpg/fkoJnyXiShnuIUisI5h1D3ja/8+zB9huIdgYYY09TFFRqPJIielGsuA==
-Message-ID: <bdd66c1e18e251224f8a1dc04a8bb432d03010ee.camel@pengutronix.de>
-Subject: Re: [PATCH 3/7] drm/etnaviv: Skip cooling requests that keep the
- clock
-From: Lucas Stach <l.stach@pengutronix.de>
-To: Christian Gmeiner <christian.gmeiner@gmail.com>, Russell King	
- <linux+etnaviv@armlinux.org.uk>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Christian
- Gmeiner	 <cgmeiner@igalia.com>
-Date: Fri, 11 Dec 2026 10:35:25 +0100
-In-Reply-To: <20261120-etnaviv-gpu-freq-trace-v1-3-445fc6eacddf@igalia.com>
-References: <20261120-etnaviv-gpu-freq-trace-v1-0-445fc6eacddf@igalia.com>
-	 <20261120-etnaviv-gpu-freq-trace-v1-3-445fc6eacddf@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	bh=KHMCaX2apM0lT0r5E3T8ljLWxgpB7y+4Ehyze9a+kFk=;
+	b=pgyMcGz9nvAcVZvvxwQDxQuQq4ngH8TebIT3iBJ9OTVgvwAo/CT3e/LCyIO99GZrdqzwtI
+	FpxkB64htkw3svqGgYErmNaM/5EkGObzoRifx8KJw/j8SOKqRZ9lZ+JH4w7jDAemwvFHaL
+	KPOs41pwO//WPIBmQX33CQUlUk5Qz4V/xk34+WR0CynbluzArw1lfu6Dy4ax+w/uaqibdA
+	cd+0EZzcUBIbWR4I5WvcAIc0n4QqAAtWK+p8v8E/ezav7+jWQUM0WKB7lYO/gvqo1Yz4O1
+	PQ8jSTWtryBgoJTKdFMrHIr2fjc8oQDAabltpEBRHid5tE1RAFMhJZpHCnTRhA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com,
+	dahern@nvidia.com,
+	andrea.mayer@uniroma2.it
+Subject: Re: [PATCH net-next v2 4/4] ipv6: keep a superseded pcpu dst working until its holders notice
+Date: Fri, 11 Dec 2026 10:35:15 +0100
+Message-ID: <20261211093516.172210-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179691919641.3148.3309695598190021286@kernel.org>
+References: <4798d3d7c1c63a045ca2e36514367aa1a03bf31b.1796746099.git.ralf@mandelbit.com> <179691919641.3148.3309695598190021286@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,39 +84,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jm4Dt3R44zNlc8
 
-Am Freitag, dem 20.11.2026 um 11:40 +0100 schrieb Christian Gmeiner:
-> From: Christian Gmeiner <cgmeiner@igalia.com>
->=20
-> The thermal core does not compare a new cooling state with the current
-> one. The fair_share governor sets the state on every zone update, and
-> the step_wise and bang_bang governors and sysfs can repeat a state as
-> well. Return early in this case instead of programming the same clock
-> again.
->=20
-> Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+On Thu, 10 Dec 2026 16:13:16 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Since this patch reworks how a stale pcpu dst is retired here, should
+> it also retire one whose from has been cleared?
+[...]
+> Could rt6_get_pcpu_route() also treat a NULL pcpu_rt->from as stale,
+> so the dst goes to the uncached list and a new one is made for the live
+> route? Or should rt6_is_valid() check from itself?
 
-Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
+Same as the High finding on 2/4, fixed in v3 by checking rt->from in
+rt6_is_valid.
 
-> ---
->  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etna=
-viv/etnaviv_gpu.c
-> index 2a56bdf2510a..0a28e21feb8b 100644
-> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-> @@ -1786,6 +1786,11 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_c=
-ooling_device *cdev,
->  	struct etnaviv_gpu *gpu =3D cdev->devdata;
-> =20
->  	mutex_lock(&gpu->lock);
-> +	if (state =3D=3D gpu->freq_scale) {
-> +		mutex_unlock(&gpu->lock);
-> +		return 0;
-> +	}
-> +
->  	gpu->freq_scale =3D state;
->  	if (!pm_runtime_suspended(gpu->dev))
->  		etnaviv_gpu_update_clock(gpu);
+> [Severity: Medium]
+> Can rt6_get_pcpu_route() put a dst that is still valid on the uncached
+> list?
+[...]
+> Would it be safer to retire only the dst that was actually found stale,
+> for example with cmpxchg(p, pcpu_rt, NULL), and leave the slot alone if
+> it has changed in the meantime?
+
+Agreed, v3 uses try_cmpxchg to only retire a stale dst.
+
+> [Severity: Medium]
+> This changes rt6_get_pcpu_route(). Does the nexthop group replace path
+> still blackhole the pcpu dsts in the old way?
+
+Valid, but it is not a regression from this series, and moving these
+dsts to the uncached list also involves the exceptions flushed on that
+path, while the teardown caller of the same function has to keep
+detaching them. I'd leave it for a follow-up, as the v3 cover letter
+says.
+
+> [Severity: Low]
+> Does the superseded dst now hold its rt->from reference to the fib6_info
+> longer than before?
+
+Agreed, v3 releases rt->from when the dst is retired, as dst_dev_put
+did.
+
+pw-bot: cr
+
+-- 
+Ralf Lici
+Mandelbit Srl
