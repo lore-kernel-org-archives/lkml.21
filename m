@@ -1,67 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974523;
-	b=gPth3b4nvzIHzsHVvTy0Bc3qJuKvX6DHZqDm+R81YmXxH479TQ0IoxF4tSHS1m0FvjoL
-	 njCkYU/32LM5iJ6erpMXB/ubnl/dmqaKLPysHEqb6sGLx2losPOMKJ+qwm4O96qg35wFh
-	 QrpaFynC8+finCuRfb62lY7pdPnkbaXGMpNf38Wc8lLP2yfJwwxNOoRFPxC7O5zoECLnB
-	 F1tGYUNjR5LK4zczw5LnNvmNAui/rbf69Hc12RV7kD3yiGsudTQh3nNYoDD4MJrsffJKk
-	 iQmR7F3KZ1buQkyzgeLdvkBbMHvBk2RlkYh/1BAzqatIjed7gamo8g9kHTB2XleI04Q==
+	t=1796974537;
+	b=n9UAQWzMpa9WCckmxOT7+v+DT6YB1QqYlmiP5pBmX1AAbSN3uHz0kDmhfzskm7fkIb/1
+	 fvSiSVhcPmltANIXgWHtIt9zsju4IW+Re/UFnDMdqaX6HxaIigwsxVuV55Ufjk5CL+dSd
+	 oWXeYE6iZq0ygiwwaHFTr98H6eLdEcyijuYgAy3/NnJfQCWk4MLfgy1WU0LEmuCl+JHRh
+	 1u/qkJdXheIiezIkw6UeTCe0vDTTHQRSjptuPgxsaWD3G8L4U5y/TMomW9Qz8avgYpZnf
+	 XtuGf/Zs3lwG+EEF8WN2OiHdCsGugjqFjaFt/3hpIJk+j48jncAlSOb7pDeHs0oAQrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974523;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:In-Reply-To:References:Subject:
-	 From:Cc:To:Date:Message-ID:User-Agent;
-	bh=6bHBVw2mhwMvYyKUUKUHgI40qpbIscU3wJ3xvGnNCwM=;
-	b=i1D3YrCVsTXyj1yxDoWhoosiVtyjhjBuQLW0y0i+Kfac4foHAWmIT9gcJ9VBJtvrQBNs
-	 limx62+yrgcs4A5P8JoZbshNcEqWM2EF2ru2ozrwmGlTsVUq1jaqkHhVxRhJw/gPE2MQs
-	 Zd9lbdV053bAoYodPZzDIQ7MIDfU7sbEulUo7sJefcayXt8CsQQ2z105pskV2uAC1Ji+T
-	 kFEr4OTQZG8dCwQK3Jh0kDvH74qpowA6s5hMsKr0tgId5Wb2pxsW8vrkZng1autBiXPFp
-	 WcFKwiPp61i3qkGi9PvdEPKgCfzjdGiX6Eh/J/Djetxf463qcxfh/Rd9FOECVmeeZvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974537;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=IoQRMsErM3LJCcykN1orDDu2J/GANn0MIdxg9V5dDXxVYHQfh86adcGuFnDXgqnVXciu
+	 AvGgC5yqkRH/G3L/AhKarOhOONUV5ELt3DrxILttrD4CpI2/Tvh+2cswVBiksoxY7nrWD
+	 DMXPaEwmiIrFOvHPhj4n4kKo2rDU48kfg6zzPm8SazLxevnXWrkzI2EP/ft3om+ypd4qh
+	 vnhsBGFWGPS3MSkonqdrZ2Wi3gpeStYYnm4LmRzbOE0OtLt61SgZ8fn0tNvSXmhA8bslv
+	 gUJlk91DHRLfSXFStnTKx1Awo4k73BRtnQR81iVC78+JaGj+aqPW4f2obzxpz9hGdSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfybvMD2;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39D2606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F39D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF09606A31D;
+	Fri, 11 Dec 2026 07:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfybvMD2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796974523; x=1828510523;
-  h=mime-version:content-transfer-encoding:in-reply-to:
-   references:subject:from:cc:to:date:message-id;
-  bh=6bHBVw2mhwMvYyKUUKUHgI40qpbIscU3wJ3xvGnNCwM=;
-  b=EfybvMD2vGOJie3mirJF6yxNql5msGw+hclRhc+MR4qLIYT++NfZT0Lx
-   dnx53XrHLSoJMKtHMgmz9ma6Xy/rYQ5SkxfXUO5FhaVeYmN076psbIt6q
-   8mSk5KK1VWqH3pR2btRBCR5gJSLs3QmF/4wWc8OhOtQ7h7qt7HJjDT2kM
-   VuY1YtqwC07I1dT7ld4CVWkchit0rI7XoVErwYf0Rwlcp+QE4v6R4hdjJ
-   UJ6AP4yW9qXaQhW0SwOfHOWwCk+8f3ZrI5shql/vQytaSKEIJo5Pjb/Mw
-   PdTFjl+XZmJx6FM8PJo8R5q3mDRfwSbCQ0i3p5/I3Xyx+2ezknJ+vPVtY
-   w==;
-X-CSE-ConnectionGUID: knWRlclJQNeHQVOoDvO3pQ==
-X-CSE-MsgGUID: NA2z/WHyTQ2dSFNhukhtRw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5916052"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5916052"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:35:23 -0800
-X-CSE-ConnectionGUID: d0/zP0MbQ8KVJGXo8oao2g==
-X-CSE-MsgGUID: nJV3mys/TdmG2IBWWl0xiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15918593"
-Received: from kniemiec-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.140])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:35:17 -0800
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4
+Date: Fri, 11 Dec 2026 08:35:32 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=fn8Qmcm2qVsArY9Q0eDHjpZfun6kE1/GkyiuTbdRhO3GzOmyoEW20iwfL6SjbZopj6Z4/e
+	d8Svyz7Merpd+FkleCHg8fj2vX8DxNkydUS+NvKdZagl4uSEUB2HGF6SHl0Cp3/CJtgklP
+	pX+QxPzHrlqRG7v6RC6uDqgrg4jJRSSgDu86SOa+PKgCYGkjMWLgr/E/QIJXoy3VwzPpze
+	5mOqe415shQ/E+mfnlVHqgviqin91miu5q5fDuSRY59KT7v/jcyRMmoOF2qZc502FaKZpG
+	m2Frd3QNIA4hc0n/2xnYNGD21jdmyP2XA6tqOdO9ZNwI8FIgxIuuLeYTw1bK0A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=VhtsQyE4BWE+ZJOf8Q3yhkgq3SJRqYbYcq6yL2R4BM4xAY23XbDfcNwQHB7x1qGS/SrHuY
+	c5yDM/hOjY41hRAQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Kris Pan <kris.pan@intel.com>
+Cc: florian.bezdeka@siemens.com, baolu.lu@linux.intel.com,
+	bhelgaas@google.com, bp@alien8.de, clrkwllms@kernel.org,
+	corbet@lwn.net, dave.hansen@linux.intel.com, davem@davemloft.net,
+	decui@microsoft.com, dwmw2@infradead.org, edumazet@kernel.org,
+	frederic@kernel.org, haiyangz@microsoft.com, hpa@zytor.com,
+	iommu@lists.linux.dev, jan.kiszka@siemens.com,
+	john.ogness@linutronix.de, joro@8bytes.org, juri.lelli@redhat.com,
+	kuba@kernel.org, linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	longman@redhat.com, lpieralisi@kernel.org, maz@kernel.org,
+	mingo@redhat.com, netdev@vger.kernel.org, pabeni@redhat.com,
+	peterz@infradead.org, radu@rendec.net, robin.murphy@arm.com,
+	steve.wahl@hpe.com, suravee.suthikulpanit@amd.com, tglx@kernel.org,
+	tj@kernel.org, vasant.hegde@amd.com, vincent.guittot@linaro.org,
+	wei.liu@kernel.org, will@kernel.org, x86@kernel.org
+Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from
+ runtime-isolated CPUs
+Message-ID: <20261211073532.KVnfCLxJ@linutronix.de>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
+ <20261211022149.3041103-1-kris.pan@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,107 +88,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com> <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com> <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com> <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org> <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com> <179691164619.136079.9426672205250245524@jlahtine-mobl> <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-To: "Lazar, Lijo" <lijo.lazar@amd.com>, Alex Deucher <alexander.deucher@amd.com>, Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>, Jani Nikula <jani.nikula@linux.intel.com>, Lyude Paul <lyude@redhat.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Mario Limonciello <mario.limonciello@amd.com>, Mario Limonciello <superm1@kernel.org>, Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>, Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>, Thomas =?utf-8?q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin <tursulin@ursulin.net>
-Date: Fri, 11 Dec 2026 09:35:14 +0200
-Message-ID: <179697451416.14906.4974993424935964073@jlahtine-mobl>
-User-Agent: alot/0.13.dev2+g40c57d620
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211022149.3041103-1-kris.pan@intel.com>
 
-Quoting Mario Limonciello (2026-12-10 16:25:43)
->=20
->=20
-> On 12/10/26 08:07, Joonas Lahtinen wrote:
-> > Quoting Lazar, Lijo (2026-12-10 08:06:45)
-> >>
-> >>
-> >> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
-> >>>
-> >>>
-> >>> On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> >>>>
-> >>>>
-> >>>> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
-> >>>>> Userspace has no generic way to tell whether a DRM device is a
-> >>>>> discrete or an integrated GPU.=C2=A0 A sysfs file can be read direc=
-tly by
-> >>>>> scripts and udev rules, while an IOCTL needs a program to open the
-> >>>>> device and issue it.
-> >>>>>
-> >>>>> Add a gpu_type enum to struct drm_device that drivers can set before
-> >>>>> registering the device, and expose it as a read-only gpu_type file =
-on
-> >>>>> the card and render nodes.=C2=A0 It reads "integrated" or "discrete=
-".
-> >>>>>
-> >>>>> The file is only present when a driver sets the type, so a driver t=
-hat
-> >>>>> has not been converted does not report a wrong answer.
-> >>>>>
-> >>>>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> >>>>> ---
-> >>>>>  =C2=A0 Documentation/ABI/testing/sysfs-class-drm |=C2=A0 9 ++++++++
-> >>>>>  =C2=A0 drivers/gpu/drm/drm_sysfs.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 38 +++++++++++++++=
-+++++
-> >>>>> + ++++++++++
-> >>>>>  =C2=A0 include/drm/drm_device.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 25 =
-++++++++++++++++++++
-> >>>>>  =C2=A0 3 files changed, 72 insertions(+)
-> >>>>>
-> >>>>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/
-> >>>>> Documentation/ABI/testing/sysfs-class-drm
-> >>>>> index d23fed5e29a74..fc28b32357293 100644
-> >>>>> --- a/Documentation/ABI/testing/sysfs-class-drm
-> >>>>> +++ b/Documentation/ABI/testing/sysfs-class-drm
-> >>>>> @@ -6,3 +6,12 @@ Description:
-> >>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 used to dis=
-play the boot sequence.=C2=A0 If a display connected to
-> >>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 the device =
-was used to display the boot sequence the file will
-> >>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 be present =
-and contain "1".
-> >>>>> +
-> >>>>> +What:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /sys/class/drm/...=
-/gpu_type
-> >>>>
-> >>>> Can this be made as a generic dev_type?
-> >>>>
-> >>>> Thanks,
-> >>>> Lijo
-> >>>>
-> >>>
-> >>> Yeah of course.=C2=A0 Where are you going with this?=C2=A0 I wonder i=
-s the enum
-> >>> sufficient enough when making this generic?
-> >>
-> >> I thought accel type (+ any variants) could use the same.
-> >=20
-> > dev_type with "iGPU" or "dGPU" returns for integrated and discrete
-> > GPUs respectively might make this easier to consume, indeed.
-> >=20
->=20
-> As we have other types of accelerators besides GPUs, I'm cautious to use =
+On 2026-12-11 10:21:49 [+0800], Kris Pan wrote:
+> Hi Florian,
+Hi Kris,
 
-> GPU in the name.
+> Thanks for the LPC / RTL summary and the stmmac pointer!
+> 
+> Just a quick heads-up: this [00/10] thread was an accidental WIP
+> posting that I retracted.  The cleaner Phase-1 RFC was posted earlier
+> this week [1] (sorry for missing you, John, and Sebastian on Cc), and
+> Thomas just outlined a 9-step plan to rework the genirq / vector
+> foundation from scratch [2], which should address initial placement and
+> driver affinity hints centrally in the core.
 
-But that'd be only returned for the GPU devices? I'd assume you would
-then return "iNPU", "dTPU" or whatever for other class of devices.
+Thanks for the update.
 
-> That's why I intentionally picked 'integrated' and 'discrete'.
+> I am reworking the series along [2] now and will make sure the three of
+> you are Cc'd on the next posting -- and please feel free to Cc me on
+> your /proc/irq timing RFC as well.
 
-I'm not sure the classification of integrated vs. discrete is that
-clear cut outside of GPUs, or even within GPUs.
+Oki.
 
-Is it memory access over PCIe vs UMA? Is it presence of VRAM? What
-about accelerator without UMA but no VRAM? Being on same SoC as CPU?
+> [1] https://lore.kernel.org/r/20261208064413.1613273-1-kris.pan@intel.com
+> [2] https://lore.kernel.org/r/87mrqei5u8.ffs@fw13
+> 
+> Thanks,
+> Kris
 
-If it's about UMA or not, then wouldn't it make more sense to call
-it "is_uma" or something along those lines.
-
-Regards, Joonas
+Sebastian
