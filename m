@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796995821;
-	b=Jy4K3Qk4fsWPjQGu6KT+AgculsV4eE6m4B9gIgtdJ69EqCZXDY/1Rshsr5t1ghl4xE1T
-	 dzhgGgtSRtS5/XblkwkMKf8txnC/yxQoVGlxM/Xv/CxHsjlasky5JZ/3zQsRL03PXxBy3
-	 cEmqaDhvalFEzVzrGmJCOb1ebG1cAL3UWRNPAvhv1D75A5K/B0MPSdcX90Z3T5+GtAKaV
-	 GYBT6t1H0HlgMRA4ngwhtM635AruE/IEGDS66u48mKnjQwh+jOhT38hX2S6iHifHBKSYq
-	 CoRCUH/3j01UrQhd5xnY8l4sfzIcDydZ+OsNeUprrsTpmf2qgJqgDRrO5z+BvaWdGIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995821;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
-	b=ms09tZV0d6Kf2JfKtYF2/eMlVk+xoFS+ghIiULPN3yw/h/iPqsUZgKbeOPIRL6F9qM+i
-	 r0RyQfFTQzGXqMLisccoJwCFF+Ff7bwZuom3fswc908SansCGI1xtqgxJViFFGJw4bHHG
-	 KG2hG6F04j38xy2BW8gJI5d2lDQyiB7WWUsdjsTm7dYUArc264oRrOdUVkYDtJWh4Ko4O
-	 o8eUdiG/GnV8YgOc4XHpolobHPiumLoinNzHXX89oi7qyuQMx88ohaYBkN5Ze8ksTGxZy
-	 bHecHSGusXNG10qaGszDJdfzoJ6cQLl1Rzz/r2yWQYrkGfSDYhdWre/kFpqN5QIgNbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqH7DW6h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796995941;
+	b=hbCE3IxAW/07Efpt8J9NhX/v93y2UeoXiKYta5oH5ebrzAZTDQWZRX9q5Ds1Ulvo8K1f
+	 wC0pdgwGs2Ea5qQEf6iqgf/c0M3p8UoCIBnTowM8Hk+NGC8+p3sAOXuirKDp4twP7SsEK
+	 SUkzQquPgYilzLJkNVFrYBNuKpuvTnPp9syM/GmaN0KBa7hCqAd1+6ofHV8wePGqg9VRl
+	 +MOYdpo9vMHh2LYT+LPfnhP7Vdj1l1ByO7O+xqtLV0XBwt03pv6Hvpt5rle1gcN+h3L/5
+	 epwii9S/zjtyaydQzxOegn+bVXBKp2Y8q/dSBVl03urFnCSJVLHgufRz8MjXMxQHkzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995941;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=o/3gfxn/DYDzAlVp/dMv9ORHzZj29+cQvBQNTb0T8O8=;
+	b=eDFK0blivv9SHnCeWjklqNa+/KqzF6xs0Hz8goAlAuC7zArevAFv4sPrUTo5/ioa8n1n
+	 UPAWw4cNno1iLEYZWcDAW5JGSGny2Y3NTwVq6htQVjCVjF091SC0DIFAO7EcvXZ5dB62g
+	 EmPOLnLIQ2QfoWLp1wJqdPFfIkpiK+5Gefh+BQG4v+W4NnaFRKKGWqnmEh0jEakL64N9W
+	 jXnrqBVrL7kEI2amVOoT0VXtNUJhHyrDldD0tsh0jZ6T3BNUIyqYVhc2WhS/wYVpqNX3C
+	 iJ3BgWjYi/ocOBpnd++QDbH6ptMdUWMp0l0D3HXLydQKKBUlQflZl+TB2sgjeiv5e+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Zl4ycb6E;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39135606A32D;
-	Fri, 11 Dec 2026 13:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39135606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD0F606A31A;
+	Fri, 11 Dec 2026 13:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD0F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqH7DW6h
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 286FC2021D5;
-	Fri, 11 Dec 2026 14:30:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796995818;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
-	b=dqH7DW6h0SHmYV2Fckjj8HXImgg/xZLm2ihpZdx38S1Z2pjN1u7fhqWKRIJhK8GdcqASM0
-	ikVtIhRMETe0j197Z6DfQzoiEUJc5A2DWeZJ2WCe9FC1mXR2UKKbuObGVvcZxOx/4v/FYk
-	iQ981QvHVRmH1ZLmvjb4y/X9lqAZp2XmFw/EjKEMZ3btTwA9uT5YNQp6iXNn4IwRlRHbc2
-	6Ybbf99f1RxbC7le31HL7+9u2ynNeRgf6JGUtTmpTcDY0jT3R2NKVWSBm4hPVNs0zlrIPx
-	p4LLo4GNv6pUvnNV4nDGi54OEEJg62LHTIMoPHhK5yQCX1LqrH+gzjK8bprb5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796995818;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=95sWzoe9RqMnST0kpUhxnmehdtTzA1TKw+xjv01irOo=;
-	b=cdF4dcAukj5e/KivF3iNtT++0PYFo1ASP7OZKfOrgOZ+4vMXQcPEN1pp+I534djQMba4wZ
-	a2ok076eaNfAc6lo84JVGZesYmnnBbeZY/UQzu71T2HPHGaN98e+gPVGgvpiTj0mjQ1LLX
-	7aQSGOI/g7ptavE0ibbJvKchy5KpRUllh8s1PKsnMpRgOXUsHnn/D8CLNgWfT/JoWS7Ojo
-	z/A2Wl0/osnXoWmcVoZAxp6MJtPNfsCxN4kxH5ot+h74z4C8L9pNg37N342cO+OjLUYI4c
-	w6mU2amX+VDc5jkpovoUWtQcDZN/j+QDjS6fRaUaoiRt50h0328o/j7ZZxifnA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796995818; a=rsa-sha256;
-	cv=none;
-	b=IIY42gdwhdFSNAcrAxP1HJAyKwU/+PqsdpBM9sRoLqXbMIxyUUzjsheLADcwlebzDr5tsa
-	rnZddj92wAX5UDwipY7iTFcjJUHNErkVD53g6UzeeESfWF0/GmYt0gumZAGQKJ5jem1VwL
-	DOZ0zKs5SeclrgyfpKX8VeLSNNH3y0NWw4gD16A3+9358vkfwTJcCHcfiHwBvxLDfM7Oqy
-	NgDUKstD4OFgCTGS7CuxQfXCurBMrhZI/JhDbTIrvEtWbtiMOKToSt/pc/1OJz9A69tWJ0
-	lwTFTjpslp93SNRYr1MF2I2QBoy8MnuzwbrKiNnSvKTpVqjAjRphTf8dvwT9yg==
-Message-ID: <667fe7ade76b609f2c32d9ae7c60094fc528bb90.camel@pengutronix.de>
-Subject: Re: [PATCH] media: imx-pxp: free the IRQ before releasing m2m_dev
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>, Mauro Carvalho Chehab	
- <mchehab@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer	
- <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-media@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 14:30:18 +0100
-In-Reply-To: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
-References: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Zl4ycb6E
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=o/3gfxn/DYDzAlVp/dMv9ORHzZj29+cQvBQNTb0T8O8=; t=1796995940; x=2112355940; 
+	b=Zl4ycb6EgiiFgCMwHYQdJDBqDME9HG77aGXfyVV4yU6iToeY+K3puGGYTogB54J+cEjGpUFKz7B
+	fOfLkgr/540FpwtN/IhJVQicJsU4kkeIoiMqxrS57imLzHDIydCTfz7pKT9VQn4PFIAImsPVRQBsb
+	el16OjOFowXM/qCMxn+1a0DXu1kEAHNlIy4WcEJAT/DNUQwY8zSP9KEUnh7mr0TevpJqJ7Lwe7/IS
+	zdq9SkQtnoTpV1ViN7va9lPOqW/sEbvhjbIeJ+I1rEj7O5+AFPft5TIpuV3V14qLvf6d0jdLFwwjD
+	DbWd0BE2WZXYVjuoTEy/K9mfh5WlZEFkgm1Q==;
+Received: from [179.105.94.163] (helo=[192.168.0.4])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <mcanal@igalia.com>)
+	id 1xc0jJ-00000004s8d-0wim;
+	Fri, 11 Dec 2026 14:32:09 +0100
+Message-ID: <d593d2fe-e9e8-475f-bc5c-b6943f8077bd@igalia.com>
+Date: Fri, 11 Dec 2026 10:32:04 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,113 +59,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/v3d: request the IRQ after the runtime PM resume
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Melissa Wen <mwen@igalia.com>,
+ dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn>
+From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Content-Language: en-US
+Autocrypt: addr=mcanal@igalia.com; keydata=
+ xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
+ /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
+ gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
+ SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
+ G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
+ AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
+ dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
+ P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
+ O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
+ GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
+ 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
+ FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
+ TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
+ Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
+ 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
+ LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
+ T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
+ wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
+ zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
+ it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
+ Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
+ uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
+ raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
+In-Reply-To: <20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fr, 2026-12-11 at 17:09 +0800, Hao Jiang wrote:
-> pxp_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
-> interrupt handler registered by pxp_probe() is still installed.  Probe
-> requests the IRQ with devm_request_irq() before the clock and the m2m
-> device are set up, so the action is only removed by devres_release_all()
-> after pxp_remove() returns; the remove path never calls devm_free_irq().
-> An interrupt delivered in that window enters pxp_irq_handler(), which
-> calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter take=
-s
-> job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
-> The window is short in normal operation, which is why it has not been
-> seen without widening it in the test environment.
 
-Also the PXP is put into reset and the clock disabled at this point, so
-this would have to be delayed processing of a previous interrupt. I
-can't imagine how that could actually happen on a single core system.
 
-> On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
-> unmodified imx-pxp module, unbinding the driver while an interrupt is
-> pending gives the KASAN report below: slab-use-after-free in
-> _raw_spin_lock_irqsave(), reading the lockdep map inside job_spinlock of
-> the m2m_dev that v4l2_m2m_init() allocated in pxp_probe() and
-> v4l2_m2m_release() freed in pxp_remove().  An excerpt is included below
-> the --- line.
->=20
-> Free the interrupt before the object it uses: call devm_free_irq() in
-> pxp_remove() before clk_disable_unprepare() and v4l2_m2m_release(), and
-> add the same call to the probe error path at err_clk.  devm_free_irq()
-> matches the same device, irq and dev_id that devm_request_irq() installed=
-,
-> and free_irq() waits for a running handler to finish, so pxp_irq_handler(=
-)
-> cannot run or be delivered after it returns.  It also drops the devres
-> entry, so the later devres_release_all() does not free the IRQ a second
-> time.  The change is one call in each path and takes no lock that the
-> driver holds at this point.
->=20
-> Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+On 11/12/26 06:19, Yuanfu Xie wrote:
+> v3d_platform_drm_probe() registers the v3d_irq() handler with IRQF_SHARED
+> through v3d_irq_init() before devm_pm_runtime_enable() and
+> pm_runtime_resume_and_get() have powered the GPU.  A shared interrupt
+> delivered in that window runs the handler on unpowered hardware: the
+> status register access itself can fault on ARM64, and when the status
+> read reports V3D_INT_FLDONE, v3d_irq_signal_fence() dereferences
+> queue->active_job == NULL.
+> 
+> Request the interrupt after the runtime PM resume that powers the GPU and
+> runs v3d_irq_enable(), so pending interrupts are cleared before the
+> handler can be invoked.  Failures after the resume go through
+> runtime_pm_put() to undo the pm_runtime_resume_and_get().
+> 
+> The crash seen when the interrupt arrives during the window:
+> 
+>   BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
+>   Read of size 8 at addr 0000000000000128 by task insmod/79
+>   Call Trace:
+>    <IRQ>
+>    v3d_irq+0x22e/0x670 [v3d]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    handle_simple_irq+0xdf/0x100
+>    b244_timer_fn+0x3a/0x50 [b244_forge]
+>    __hrtimer_run_queues+0xf0/0x4e0
+>    </IRQ>
+> 
+> Fixes: 458f2a712ab42b7d3615208862922dc35fe90ef9 ("drm/v3d: Introduce Runtime Power Management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=3Dy, CONFIG_DEBUG_SHIRQ=3Dy) wi=
-th the
-> unmodified imx-pxp module and a stub platform device that supplies MMIO, =
-a
-> fake virq, a fake OF node and a fake clock; only the test environment was
-> modified.  The remove() window was widened with a kretprobe in the test
-> environment only; the driver source and the module under test were not
-> changed.  Unbinding the driver produces the report below in 3 of 3 boots
-> without this patch.  With the patch applied the same unbind gives no KASA=
-N
-> report and no warning in 2 of 2 boots, while the window was still widened
-> and the fake interrupt was still injected.  A reproducer is available
-> privately on request.
->=20
-> [   10.885267] kprobe_widen: [1] widening window after v4l2_m2m_release()=
- by 2000 ms on CPU 0
-> [   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+=
-0x3b/0x60
-> [   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
-> [   10.885450]  <IRQ>
-> [   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-> [   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
-> [   10.885959]  </IRQ>
-> [   10.886694] Allocated by task 81:
-> [   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-> [   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
-> [   10.886989] Freed by task 93:
-> [   10.887040]  kfree+0x31f/0x500
-> [   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
-> [   10.887163]  which belongs to the cache kmalloc-1k of size 1024
-> [   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae40=
-0)
->=20
->  drivers/media/platform/nxp/imx-pxp.c | 2 ++
->  1 file changed, 2 insertions(+)
->=20
-> diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platfor=
-m/nxp/imx-pxp.c
-> index abad39d74..9d03311f1 100644
-> --- a/drivers/media/platform/nxp/imx-pxp.c
-> +++ b/drivers/media/platform/nxp/imx-pxp.c
-> @@ -1891,6 +1891,7 @@ static int pxp_probe(struct platform_device *pdev)
->  err_v4l2:
->  	v4l2_device_unregister(&dev->v4l2_dev);
->  err_clk:
-> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+>   drivers/gpu/drm/v3d/v3d_drv.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> Tested on the v7.3 forensic kernel (c03c1a14507d, KASAN+LOCKDEP) with the
+> unmodified v3d driver reached through a stub platform device that models the
+> unpowered register state and injects one interrupt right after
+> v3d_irq_init() returns: without this patch v3d_irq() dereferences a NULL
 
-This defeats the purpose of using devm_request_irq() in the first
-place.
+Why are you **injecting** an interrupt to v3d_irq()?
 
->  	clk_disable_unprepare(dev->clk);
-> =20
->  	return ret;
-> @@ -1903,6 +1904,7 @@ static void pxp_remove(struct platform_device *pdev=
-)
->  	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_CLKGATE);
->  	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_SFTRST);
-> =20
-> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+I don't see how this bug would happen in the wild, because a valid GPU
+job wouldn't be able to finish before the GPU even probed.
 
-I think it would be better to either call v4l2_m2m_init() before
-devm_reqest_irq() and register a call to v4l2_m2m_release() via
-devm_add_action_or_reset(), or clear the dev->m2m_dev pointer when
-m2m_dev is freed, with a NULL pointer check added to the interrupt
-handler.
+If you have a valid reproducer on how to reproduce this issue on
+**real** hardware with a valid use-case, you can submit this patch
+again, but so far, this is a no-go for me. This review is also valid for
+your v2.
 
-regards
-Philipp
+Best regards,
+- Maíra
+
+> queue->active_job (BUG: KASAN: null-ptr-deref in v3d_irq, 3/3 runs); with
+> this patch the same injection reads a cleared status, the handler returns
+> IRQ_NONE and the probe completes (1/1).  v3d.o compiles with zero warnings
+> in both W=1 and default builds; checkpatch --strict is clean.
+> 
+> diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
+> index 8d914dbc3315..8ca394c2e321 100644
+> --- a/drivers/gpu/drm/v3d/v3d_drv.c
+> +++ b/drivers/gpu/drm/v3d/v3d_drv.c
+> @@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+>   	if (IS_ERR(v3d->clk))
+>   		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
+>   
+> -	ret = v3d_irq_init(v3d);
+> -	if (ret)
+> -		return ret;
+> -
+>   	v3d_perfmon_init(v3d);
+>   
+>   	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
+> @@ -400,6 +396,10 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+>   			goto gem_destroy;
+>   	}
+>   
+> +	ret = v3d_irq_init(v3d);
+> +	if (ret)
+> +		goto runtime_pm_put;
+> +
+>   	mmu_debug = V3D_READ(V3D_MMU_DEBUG_INFO);
+>   	mask = DMA_BIT_MASK(30 + V3D_GET_FIELD(mmu_debug, V3D_MMU_PA_WIDTH));
+>   	ret = dma_set_mask_and_coherent(dev, mask);
+
