@@ -1,104 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988413;
-	b=tsEwgiAY9fP8ddSXi9mGT5WP+nodmDrTDGle9JuiOaA/qPT+BCrlo7T5mfcEPztXEfuv
-	 QCRvf8kyytliy+Ql7S+sUh9+r/akk0aGwBgPNptpDP6JBZ0QBjKyeppjSa818rLPLdpMi
-	 gtuTN8/Pf5e2SSmnkDydvCZNcJHHWu++wjrTrrwAPZHVDoQ0MptNag7jC5NoLBOuKgrQK
-	 59YtEbYLnofaaRxisY9KKW5sRDuPq9yept8LFJyYyDDv+LO9Ru0G66R+BIFQ2ql50I2G7
-	 K4vQ9f9A+y2QeNcKTEyBEGbuKxj5G6TkZ/43EuiWlemlllcH3OqKfY/lC6SpH7wM+gw==
+	t=1796988460;
+	b=L85D2p8MKPq5VePYvxqlGPnsGHLJZ4WtI2cyzBLDAroGUrUdAFcJ++HS2hPTKCaXyjP2
+	 R2iBY3oc5Ob/Rx41nvL50Mu1oi9WHuip98MqfT8Qf28qFzCxRDTKMtMpP4Nnj5Hk+EWHd
+	 pCpIaNpP9aQRkXnneDdK0UPgUKCGdvDAnrRiTjH4KhFIamo6eMDTrkFwGrjSoMVZe/qn4
+	 HiGj6KUx0LjtWWR+dQVn6EmbrRR+8uyyecYsX9r6IyBZOW1r6UrQfA65ungwvEIi/EwRr
+	 8xRS1DiSx+qSNRP2eun2ZZ/FJnkzp+sLAxOh7s8iHc9tk4cFZDcPUIIlWEU837emv7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
-	b=5nKSLrDMldVnO3GSz5ewNmIJ0bEYd5oD/ciiUndcy53QQTYz0LxNyctlD5YIxfiR+gmL
-	 GHM3o4bh+Goa8EI6Q+OmEEMa5kLDFReGGhL6LkSoP7JOLCbVhURwqAvnCL/UHKHt1jmbL
-	 HsLPO38/94cHm1RDuflSPQmyk6SbhtuafZg3SPz2pz2R5Y+ydtFV5mkvqQaTLEQ/3O/Bf
-	 zNz1zm7tEioe/1HlSs58+2WfgReGpT+cSSVqrlvZE7JZNbKWZBhiw6e5BWHE9zphYFiYG
-	 GRJOoHdeSOArHRM2yPPXq8/yUN+TqeyaqXWnBkMv2GFGlaJjiDpV7N6DKDq06uYSINQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988460;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+	b=owzSw7Ia2p1xzP8UxnyB/6mPO1puULUxMu7N3uWxvD/A92tuFSeff8JGhL1Loz4zlEZh
+	 z1SqYHd9t//fKSCH8h/H94Rn3TrTX0Jx5pF6IBeUtGGHIjTh7r50d9xEg1HSJfcI/JSfH
+	 f9hl1LH52xU61s//947roT1PmjY6nZ+NNDVH0m/MZLaZgbOm7PLpdbiyxl6I7QkZCHYJY
+	 jbamvbll414M8SLFHYGBDr8Vj/kX+HdYpoj082LmqJh1z99iqKYAXO2DFGrO8gQJ4ZblI
+	 dZv6RnphmibbogRP5ZQqLS520K37mmXiVqrV/9s/ac6hFElZ4z316uBiXMbaxsbbhhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JMizs2rD;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="h2T/3foX";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="Jg7gf/NE";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851BE606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 851BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7501606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:27:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7501606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JMizs2rD
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so435338f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:26:52 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=h2T/3foX;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Jg7gf/NE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796988459;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+	b=h2T/3foX/Mj5B5FnlYQdhhpaW/GtIBHJRvrLJz6sFjZOgmBp/5qRAjwfKhKKtqvLvzgAtx
+	BAJpu3FgphCTJ803Os7CV4rxl85ElXs3nYcXHU52z3wUQp1/JLLRUqCzX+kBq/t6m1vbPs
+	P/JjMEsWAqM2pQ6SnPy9zTWMv78hTtI=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-627-e4e2UTGrOsSon2LGhW1saA-1; Fri, 11 Dec 2026 11:27:37 +0000
+X-MC-Unique: e4e2UTGrOsSon2LGhW1saA-1
+X-Mimecast-MFC-AGG-ID: e4e2UTGrOsSon2LGhW1saA_1796988456
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso4746965e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:27:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796988411; x=1797593211; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
-        b=JMizs2rDTgJvBeW722zxmBqbyWAiJix4usz7nqWJ4/oZOLQT4CQcEY5KA/zbjVF03R
-         PP3Zubi027rD8cXrIbF0VPLhBVYBaMISMaquaWaFTuf90rz+Vg+/cNiqH5ytUbexXvH1
-         XPvvVK6odLMBE8OValCL9of3vEd7vNoMDk9xg2mXMYvu7kU02NbDhpOH4SNKCMdyRZ5T
-         aOBzsjsADxxnrU7260UwpqL61l1P6H/qgVmdVmQf6E9rsYTgp0i2eePdJTBeGEUZahxd
-         rNqyU+Pr7s3P7qxSPogApOKT0Dt0X04CVNOx51qbxmaywH0nqsMsRaOI61SdpZXIeAQP
-         fSTw==
+        d=redhat.com; s=google; t=1796988456; x=1797593256; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+        b=Jg7gf/NE4LDJWS/qAGZ8+7tQDo+obHFv4JbyLn2A3e17Fzln30Vac65/yvb6MewIMI
+         xPzYpdtHSrqMGbyAJ7P+g1TlH4SuovaGOB7NdANiXZITLinUfzmfFYi6hckFjQwS323X
+         Ci3YzfV/sjIue2Bw+B1cb5/2arKzASgMlH7iJ1ju4G+ytMZ8Z+z2wV1pT/0+usKnpaJj
+         hVS7Q1e02tpdLMVGPQHiiQETEo12oq4LkmhHUPTxFq5kciDtxgOWALkv//d6jIHghR1t
+         NZ8YNitvRnO+IKAFPSeGqSamKP+J0utpckW8hSdovvahX0uKj0c2q/ymQZMyVG4kBlHH
+         gCww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796988411; x=1797593211;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
-        b=qroTZPy2WK5B5mblvqoa2KdI5+GvVWbsIFdvRBLiiTNw4Ne22qDqY4XQMVjXJTsyuo
-         XcaaCmyoE1Xsh4ywCWRuyX1cV5n6pKJbvkAHs3Etlxgm/CawnPUnJMMRGPHO+Tu4Xkhh
-         TkwsYIMmn3t9xAXH6zahAYoZDH499A+UPuaj4DBXP2OkKVHCU5XJ+jsTEu1iygBEqQNb
-         BAqKvaJWhAGjHRMWMupufEN59B0QDMEEA5moAFdiC+gyaq3Kzb4hTVvKYbKgwuLMC3is
-         L86rq8FbfvocoQ7zWlmMDigZymA7j/IWrMjlShvqbgEwMk8VetK8B1vb3JqSco3rPCxr
-         5JAQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0rtPMgZDVMIhLKh6DhEC2TXFOrw6fB20uuiF8vp6j0jNA7221IzIWJCgnbTyMJt3Ry2hhA+UeNCBUC1M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2QjgyV60+u9jkM6c6NbJ3iUCnGFOOd6+7DarjuESHNrn0qqnK
-	Mqq2g/tiLZIEKM+RUKwsrMSXP8Nvdlo04glxaybatZI4T1ZenZw+sXzZNnJd+rcXcWA=
-X-Gm-Gg: AZFdTZdzgPuIlBS4/uC+AdbcbN1YkDQJfhEcS8W9pYDCe2q2n7Owqi2xUL+DR7+dWks
-	ln2qN8eVDIS7ixPlrSTylHNcP1heIsn/aFdTifj3rhT2Yurc/COe5N0OeKUu5k3UyAeHx5UVmZK
-	B2euWsqeQX13HVm4lG6IQya5Yu7g8z/B/BGENwDUgFRtS6sJKNF5u0v6NfI8U2dulUzQ7ogyznR
-	sXriTMI+J5F7Danpu2am/i2BkvNbHHU3P5Gxmc+FFVwo0Ovw41UPiPgM2jeL0PSb+bWG5O4nlaP
-	DQff9ROjAhIXhOcvAtqaN0l7kfI+DJVP7LzoP9to4xW/4sgmTenJORZEzRLwRMtIH7BRUOdBgt9
-	3HJFNMwmKfcNI4mPcomyfD48mw4BYsFRXs4WNLUa+xOptTKrUZKxNv8xOaL8Rs8Zt4Bp2gNY2aJ
-	dU6sWg22MckWVFr2FqqthB5teRhnzil+IucYlSe8kn6wts6fJWKgLDrp57wk3srC7gdb1B9eMXA
-	HaeLo4lDEMLYMqavZd6YtFigw04vGaRsMMUj0f0nC/X30l2RBW7aLEANZfsR+/B/OfR0GivQNnR
-	ed6qE/3WlkcFH8P2FV3DZH7r6bAJRh88FGsXzyRFBe/ibpbofJSAdMEKcZN8ltH8kTif9Qod
-X-Received: by 2002:a05:6000:40dd:b0:4a9:760f:1824 with SMTP id ffacd0b85a97d-4e33f8dba71mr3906456f8f.21.1796988410829;
-        Fri, 11 Dec 2026 03:26:50 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290babcsm4619390f8f.45.2026.12.11.03.26.50
+        d=1e100.net; s=20260707; t=1796988456; x=1797593256;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+        b=Odan11uTwaJEVIl/91Fh0vTIYqJHYxVuebIjBXpuqaOXPYyyZFNhyE7/Bbj/SnHzZI
+         9djjCCUtV2FEOhWOz7bH7L5NoqHdso69gPprMTAxK2/lpVqCsjDh7002CUGI2n7L9CoR
+         27L+MXzdHNOlGiw1gmvwN3aOLRAuoIlYA1WdvmJvQ3oWdj4+jWv5J1QQ247AnucXm4bS
+         KCLSTdXfVA4iMr4fbLeB3qmg5eL6DF3XnsNnWISX8a7FfkoilwB2qt1eeMHd1lXlCOvX
+         G+PXpo2LA66OOQNei3kAzeV7E3hycYkyZSouSC3owetGfuefVdnZzXMLDarSlXggkzef
+         RPEw==
+X-Forwarded-Encrypted: i=1; AL+hErE32TKz4wHnbm4fpFzFRjjNYNHpekasqux2TJBZjnyMh1EvxnhPg6oE/TGr+AtyDReDZL6QOBbQCGh30ZI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ebhiPKIiIdFGnFsxLnDUGqR60cCjG4lVLSv7JIkvST/qVuQQt
+	VFhgw/P9sAHL49S51NpyHpvazwEAlwcU7P0cKIBYa2mc9b3/MjeaFfdwz/qeG30K4VJzsjg2rhJ
+	+/K8fNnXn5IbPoJzWk9TiAt2vcQdXeNzIXPre9SyBwhe+YBMxIrIrEpi8jVweqVo5hw==
+X-Gm-Gg: AZFdTZeXoEeUWK9Hm7JzCKUjouan3rGHvjHBq0X9wxGz8OiyPWgqFHg5rUElvTwEKaR
+	42wGzGY/ZDruHiIiyvPavPF1TYolexZ6Fk0nS8+ZTt4tdmrDo6foPhDkevQAhhQZqNKYXsBrE1B
+	rE05Sf9KzNPSo53jbooDZjLS5vVSs3IkbgqHE7CQC4acycxoSlua9PQPjfjuJuiWr9BQ+Q/qCON
+	KE+3Pr7uew3niCuWR391IpR/Bhv6j1cyL5UtAkM5pug+1YdHsRHeVuDs8f7EVwT5NpxcPjvmTHW
+	mH7OKdbn0A/NR+oiL949a0HXv4/NZkSzw3Ju95O6e9ip7HHtD9gUCx7tWRKk3LsRWFXbWkRZZtL
+	aVIkBycenLl5pt0FJJktSlcwqL8wkaTV+MraGMArwG+YItc4rKboGFQ==
+X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr43073345e9.32.1796988455936;
+        Fri, 11 Dec 2026 03:27:35 -0800 (PST)
+X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr43072715e9.32.1796988455422;
+        Fri, 11 Dec 2026 03:27:35 -0800 (PST)
+Received: from sgarzare-redhat ([80.116.143.202])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm43091955e9.6.2026.12.11.03.27.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:26:50 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Fri, 11 Dec 2026 12:30:53 +0100
-To: Gary Guo <gary@garyguo.net>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	linux-pwm@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, devicetree@vger.kernel.org,
-	florian.fainelli@broadcom.com, rjui@broadcom.com,
-	sbranden@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	naush@raspberrypi.com, svarbanov@suse.de, linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org, krzysztof.kozlowski@oss.qualcomm.com
-Subject: Re: [PATCH v14 2/3] pwm: rp1: Add RP1 PWM controller driver
-Message-ID: <axve7XJ9Ise9a7hA@apocalypse>
-References: <20261125162453.23573-1-andrea.porta@suse.com>
- <20261125162453.23573-3-andrea.porta@suse.com>
- <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
+        Fri, 11 Dec 2026 03:27:33 -0800 (PST)
+Date: Fri, 11 Dec 2026 12:27:27 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, bpf@vger.kernel.org, 
+	netdev@vger.kernel.org, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the
+ guest
+Message-ID: <axvdNjKUA4alMj0l@sgarzare-redhat>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+ <20261210213738.GC401640@shajnocz.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,321 +127,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
+In-Reply-To: <20261210213738.GC401640@shajnocz.csb>
 
-Hi Gary,
+On Thu, Dec 10, 2026 at 04:37:38PM -0500, Stefan Hajnoczi wrote:
+>On Thu, Dec 10, 2026 at 07:52:52PM +0100, Stjepan Poljak wrote:
+>> This series lets a VMM trace a guest kernel with BPF from the host. The
+>> host sends bpf() commands over vsock, a loader built into the guest
+>> kernel runs them, and the host reads the programs' ring buffers
+>> straight from guest memory. Nothing runs in guest userspace, and events
+>> cost the guest no exits and no copies.
+>>
+>> At boot, after the late initcalls, and if the command line has
+>> bpf_loader.enable=1, a kernel thread connects to the host on vsock port
+>> 191 and answers requests in turn: run a bpf() command through
+>> kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
+>> or close an fd a command returned. The protocol is in
+>> include/uapi/linux/vsock_bpf.h.
+>>
+>> For example, to load an empty fentry program, Hearth sends a le32
+>> length of 164, then this request:
+>>
+>>    off  field                     value
+>>      0  op                        1    VSOCK_BPF_OP_BPF
+>>      4  arg                       5    BPF_PROG_LOAD
+>>      8  attr_size                 112
+>>     12  nr_bufs                   2
+>>     16  bufs[0].attr_off, .len    8, 16    insns
+>>     24  bufs[1].attr_off, .len    16, 4    license
+>>     32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
+>>           insn_cnt                2
+>>           insns, license          0    filled in by the guest
+>>           expected_attach_type    24   BPF_TRACE_FENTRY
+>>           attach_btf_id           the BTF ID of the traced function
+>>    144  buffer 0                  r0 = 0; exit
+>>    160  buffer 1                  "GPL"
+>>
+>> The loader copies the attr into a zeroed union bpf_attr, points insns
+>> and license at the buffers, and calls kern_sys_bpf(). A shorter attr
+>> reads as zeroes, and a longer one is taken if its tail is zero, as with
+>> bpf().
+>>
+>> A whole session, for one tp_btf program that writes each exec's comm
+>> to a ring buffer:
+>>
+>>   host (VMM)                              guest
+>>                                           kthread: connect(2, 191)
+>>             <---- vsock REQUEST ---------
+>>             ----- vsock RESPONSE ------->
+>>   BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
+>>             <---- map_fd ----------------
+>>   OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
+>>                                            keeps a map reference
+>>             <---- 18 page addresses -----
+>>   BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
+>>             <---- prog_fd ---------------
+>>   BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
+>>             <---- link_fd ---------------
+>>
+>>                     events: no messages, no exits
+>>                                           exec -> program runs,
+>>                                           record in the ring buffer
+>>   reads the producer position,
+>>   the record, and writes the
+>>   consumer position, all in
+>>   guest memory
+>>
+>>   OP_CLOSE link_fd  -------------------->  close_fd(): detached
+>>             <---- 0 ---------------------
+>>   OP_CLOSE prog_fd  -------------------->  close_fd(): freed
+>>             <---- 0 ---------------------
+>>
+>> Each request and reply is a le32 length and the struct, one at a time.
+>> The ring buffer's pages stay allocated, for later programs too, until
+>> the host closes map_fd.
+>>
+>> Patch 1 adds map_get_pages, a map operation that gives the struct pages
+>> mmap() would map, in the same order; ring buffers implement it. Patch 2
+>> is the loader.
+>>
+>> Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
+>> vsock device is the host end:
+>>
+>>  - tp_btf, fentry and fexit programs, several at once, sharing a ring
+>>    buffer;
+>>  - ring buffers of 64 KiB, 4 MiB and 64 MiB;
+>>  - loading, attaching, detaching and unloading programs while the
+>>    guest runs, from Hearth's QMP monitor; a reload is the new programs
+>>    loaded and attached, then the old ones unloaded, and a load the
+>>    verifier rejects leaves the running ones as they were;
+>>  - cost per event in the guest, against a 671 ns getppid(): an empty
+>>    fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
+>>
+>> Prior work: Leonardi et al. [3] inject BPF programs from the host
+>> through a guest agent on virtio-serial, which forwards their events;
+>> virtio-trace [4] spliced ftrace pages to the host through a guest
+>> agent too; and Joel Fernandes suggested the VMM pass BPF programs to
+>> the guest for paravirtualised scheduling [5]. I found no loader in the
+>> guest kernel.
+>>
+>> Why not an agent, then? It needs no kernel change, but needs a working
+>> guest userspace, starts only after init, can be killed, and copies
+>> every event out. Nor is the guest's userspace always the host's to
+>> change, as Joel Fernandes noted for Android guests [6]. Here the guest
+>> kernel cooperates once, by building the loader in.
+>
+>Someone who can use this feature has a great deal of knowledge and
+>control over the guest. I think this should be done in guest userspace.
+>Production kernels probably won't build in this feature for security
+>reasons either way.
 
-On 21:25 Tue 01 Dec     , Gary Guo wrote:
-> On Wed Nov 25, 2026 at 4:24 PM GMT, Andrea della Porta wrote:
-> > From: Naushir Patuck <naush@raspberrypi.com>
-> >
-> > The Raspberry Pi RP1 southbridge features an embedded PWM
-> > controller with 4 output channels, alongside an RPM interface
-> > to read the fan speed on the Raspberry Pi 5.
-> >
-> > Add the supporting driver.
-> >
-> > Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
-> > Co-developed-by: Stanimir Varbanov <svarbanov@suse.de>
-> > Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-> > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > ---
-> >  MAINTAINERS           |   7 +
-> >  drivers/pwm/Kconfig   |   7 +
-> >  drivers/pwm/Makefile  |   1 +
-> >  drivers/pwm/pwm-rp1.c | 428 ++++++++++++++++++++++++++++++++++++++++++
-> >  4 files changed, 443 insertions(+)
-> >  create mode 100644 drivers/pwm/pwm-rp1.c
-> >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 93abbb315065..5c7b280a2bdb 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -23376,6 +23376,13 @@ F:	drivers/clk/clk-rp1.c
-> >  F:	drivers/misc/rp1/
-> >  F:	drivers/pinctrl/pinctrl-rp1.c
-> >  
-> > +RASPBERRY PI RP1 PWM DRIVER
-> > +M:	Andrea della Porta <andrea.porta@suse.com>
-> > +L:	linux-pwm@vger.kernel.org
-> > +S:	Maintained
-> > +F:	Documentation/devicetree/bindings/pwm/raspberrypi,rp1-pwm.yaml
-> > +F:	drivers/pwm/pwm-rp1.c
-> > +
-> >  RC-CORE / LIRC FRAMEWORK
-> >  M:	Sean Young <sean@mess.org>
-> >  L:	linux-media@vger.kernel.org
-> > diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
-> > index 729776086879..523789e82355 100644
-> > --- a/drivers/pwm/Kconfig
-> > +++ b/drivers/pwm/Kconfig
-> > @@ -637,6 +637,13 @@ config PWM_ROCKCHIP
-> >  	  Generic PWM framework driver for the PWM controller found on
-> >  	  Rockchip SoCs.
-> >  
-> > +config PWM_RASPBERRYPI_RP1
-> > +	tristate "RP1 PWM support"
-> > +	depends on MISC_RP1 || COMPILE_TEST
-> > +	depends on HAS_IOMEM
-> > +	help
-> > +	  PWM framework driver for Raspberry Pi RP1 controller.
-> > +
-> >  config PWM_SAMSUNG
-> >  	tristate "Samsung PWM support"
-> >  	depends on PLAT_SAMSUNG || ARCH_S5PV210 || ARCH_EXYNOS || COMPILE_TEST
-> > diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
-> > index 5630a521a7cf..c07fd24f69f3 100644
-> > --- a/drivers/pwm/Makefile
-> > +++ b/drivers/pwm/Makefile
-> > @@ -57,6 +57,7 @@ obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
-> >  obj-$(CONFIG_PWM_RENESAS_RZ_MTU3)	+= pwm-rz-mtu3.o
-> >  obj-$(CONFIG_PWM_RENESAS_TPU)	+= pwm-renesas-tpu.o
-> >  obj-$(CONFIG_PWM_ROCKCHIP)	+= pwm-rockchip.o
-> > +obj-$(CONFIG_PWM_RASPBERRYPI_RP1)	+= pwm-rp1.o
-> >  obj-$(CONFIG_PWM_SAMSUNG)	+= pwm-samsung.o
-> >  obj-$(CONFIG_PWM_SIFIVE)	+= pwm-sifive.o
-> >  obj-$(CONFIG_PWM_SL28CPLD)	+= pwm-sl28cpld.o
-> > diff --git a/drivers/pwm/pwm-rp1.c b/drivers/pwm/pwm-rp1.c
-> > new file mode 100644
-> > index 000000000000..30ab06b4cb75
-> > --- /dev/null
-> > +++ b/drivers/pwm/pwm-rp1.c
-> > @@ -0,0 +1,428 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * pwm-rp1.c
-> > + *
-> > + * Raspberry Pi RP1 PWM.
-> > + *
-> > + * Copyright © 2026 Raspberry Pi Ltd.
-> > + *
-> > + * Author: Naushir Patuck (naush@raspberrypi.com)
-> > + *
-> > + * Based on the pwm-bcm2835 driver by:
-> > + * Bart Tanghe <bart.tanghe@thomasmore.be>
-> > + *
-> > + * Datasheet: https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008370-DS-1-rp1-peripherals.pdf?disposition=inline
-> > + *
-> > + * Limitations:
-> > + * - Channels can be enabled/disabled through a global update flag, while the
-> > + *   period and duty per-channel registers are independently updatable, and
-> > + *   they are latched on the end of (specific channel) period strobe.
-> > + *   This means that period and duty changes might result in glitches if the
-> > + *   period/duty is changed exactly during an end of period strobe.
-> > + * - Since the duty/period registers are freely updatable (do not depend on
-> > + *   the global update flag), setting one of them close to the period end and
-> > + *   the other right afterwards results in a mixed output for that cycle because
-> > + *   the write ops are not atomic.
-> > + * - The global update flag prevents mis-sampling of multi-bit bus signals in
-> > + *   the PWM clock domain. This ensures that all PWM channel settings update
-> > + *   on the same PWM clock cycle. Channels start in sync only if they share the
-> > + *   same period.
-> > + * - If both duty and period are set to 0, the output is a constant low signal
-> > + *   if polarity is normal or a constant high signal if polarity is inversed.
-> > + * - When disabled the output is driven to 0 if polarity is normal, or to 1
-> > + *   if polarity is inversed.
-> > + * - Disabling the PWM stops the output immediately, without waiting for current
-> > + *   period to complete first.
-> > + * - Channels are phase-capable, but on RPi5, the firmware can use a channel
-> > + *   phase register to report the RPM of the fan connected to that PWM
-> > + *   channel. As a result, phase control will be ignored for now.
-> > + */
-> > +
-> > +#include <linux/bitfield.h>
-> > +#include <linux/bits.h>
-> > +#include <linux/clk.h>
-> > +#include <linux/err.h>
-> > +#include <linux/io.h>
-> > +#include <linux/module.h>
-> > +#include <linux/of.h>
-> > +#include <linux/platform_device.h>
-> > +#include <linux/pwm.h>
-> > +#include <linux/units.h>
-> > +#include <linux/spinlock.h>
-> > +
-> > +#define RP1_PWM_GLB_CTRL			0x000
-> > +#define RP1_PWM_GLB_CTRL_CHANNEL_ENABLE(chan)	BIT(chan)
-> > +#define RP1_PWM_GLB_CTRL_SET_UPDATE		BIT(31)
-> > +
-> > +#define RP1_PWM_CHAN_CTRL(chan)			(0x014 + ((chan) * 0x10))
-> > +#define RP1_PWM_CHAN_CTRL_POLARITY		BIT(3)
-> > +#define RP1_PWM_CHAN_CTRL_FIFO_POP_MASK		BIT(8)
-> > +#define RP1_PWM_CHAN_CTRL_MODE			GENMASK(2, 0)
-> > +enum rp1_pwm_ctrl_mode {
-> > +	RP1_PWM_CHAN_CTRL_MODE_ZERO,
-> > +	RP1_PWM_CHAN_CTRL_MODE_TE_MS,
-> > +	RP1_PWM_CHAN_CTRL_MODE_PC_MS,
-> > +	RP1_PWM_CHAN_CTRL_MODE_PD_ENC,
-> > +	RP1_PWM_CHAN_CTRL_MODE_MSB_SER,
-> > +	RP1_PWM_CHAN_CTRL_MODE_PPM,
-> > +	RP1_PWM_CHAN_CTRL_MODE_LE_MS,
-> > +	RP1_PWM_CHAN_CTRL_MODE_LSB_SER,
-> > +};
-> > +
-> > +#define RP1_PWM_CHAN_CTRL_DEFAULT		(RP1_PWM_CHAN_CTRL_FIFO_POP_MASK +  \
-> > +						FIELD_PREP(RP1_PWM_CHAN_CTRL_MODE, \
-> > +						RP1_PWM_CHAN_CTRL_MODE_TE_MS))
-> > +
-> > +#define RP1_PWM_RANGE(chan)			(0x018 + ((chan) * 0x10))
-> > +#define RP1_PWM_PHASE(chan)			(0x01C + ((chan) * 0x10))
-> > +#define RP1_PWM_DUTY(chan)			(0x020 + ((chan) * 0x10))
-> > +
-> > +#define RP1_PWM_NUM_PWMS			4
-> > +
-> > +struct rp1_pwm {
-> > +	void __iomem *base;
-> > +	struct clk *clk;
-> > +	unsigned long clk_rate;
-> > +	bool clk_enabled;
-> > +	spinlock_t lock; /* sync for RP1_PWM_GLB_CTRL RMW access */
-> > +};
-> > +
-> > +struct rp1_pwm_waveform {
-> > +	u32 period_ticks;
-> > +	u32 duty_ticks;
-> > +	bool enabled;
-> > +	bool inverted_polarity;
-> > +};
-> > +
-> > +static void rp1_pwm_apply_config(struct pwm_chip *chip)
-> > +{
-> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
-> > +	u32 value;
-> > +
-> > +	/* update the changed registers on the next strobe to avoid glitches */
-> > +	value = readl(rp1->base + RP1_PWM_GLB_CTRL);
-> > +	value |= RP1_PWM_GLB_CTRL_SET_UPDATE;
-> > +	writel(value, rp1->base + RP1_PWM_GLB_CTRL);
-> > +}
-> > +
-> > +static int rp1_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
-> > +{
-> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
-> > +	u32 value, polarity;
-> > +
-> > +	/* init channel to reset defaults, preserving the polarity bit */
-> > +	value = readl(rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
-> > +	polarity = FIELD_GET(RP1_PWM_CHAN_CTRL_POLARITY, value);
-> > +	value = u32_replace_bits(RP1_PWM_CHAN_CTRL_DEFAULT, polarity, RP1_PWM_CHAN_CTRL_POLARITY);
-> > +	writel(value, rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int rp1_pwm_round_waveform_tohw(struct pwm_chip *chip,
-> > +				       struct pwm_device *pwm,
-> > +				       const struct pwm_waveform *wf,
-> > +				       void *_wfhw)
-> > +{
-> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
-> > +	u64 period_ticks, duty_ticks, offset_ticks;
-> > +	struct rp1_pwm_waveform *wfhw = _wfhw;
-> > +	u64 clk_rate = rp1->clk_rate;
-> > +	int ret = 0;
-> > +
-> > +	if (!wf->period_length_ns) {
-> > +		*wfhw = (typeof(*wfhw)){
-> > +			.enabled = false,
-> > +			.inverted_polarity = false,
-> 
-> Hi Andrea,
-> 
-> I found an issue here: when testing adding a fan (with a local DT patch) to
-> enable cooling device, I found that when I set cooling state to 0, the PWM is
-> disabled and the fan becomes running at full speed instead.
-> 
-> I believe this is the intended behaviour of the PWM waveform API, so the code
+I agree on this. If you really want to avoid a guest agent, then maybe 
+it's better to have a dedicated virtio device where the guest owner has 
+more control to load it or not...
 
-Hi Gary,
-thanks for testing this!
+>
+>> Questions:
+>>
+>>  1. vsock, or a dedicated virtio device? I wrote that first [2]; it
+>>     works the same, but needs a device ID and VMMs that implement it.
+>
+>A protocol that runs over vsock makes sense to me since it is much
+>simpler than adding a new virtio device type and there is no need to
+>interface with a kernel driver subsystem here (e.g. net, audio, block,
+>etc).
 
-yes, the behaviour when disabling a channel is pretty much arbitrary as long
-as it saves on power, as explained by Uwe here:
+... but yes, this is the price to be payed. So, I agree the vsock + 
+userspace agent sounds the best approach also to me.
 
-https://lore.kernel.org/all/aiHn5-gQMbjttrR6@monoceros/#t
-
-> above isn't wrong. However the comment at the top says:
-> 
-> > When disabled the output is driven to 0 if polarity is normal, or to 1                                                                                                    
-> > if polarity is inversed.
-> 
-> Which isn't true.
-
-Ack.
-
-> 
-> I think this should either:
-> 
-> * Skip updating the PWM polarity if the switching from enabled to disabled
->   state.
-
-This is perfectly legit to do from the PWM core perspective, but
-as stated in the above link and also here (see comment from Uwe):
-
-https://lore.kernel.org/all/alowzfIvKGFkZI1q@monoceros/
-
-the consumer should not rely on disabled channel to be low and
-should not disable the channel instead. Which makes me think that
-the preferred solution is your second proposal, here below:
-
-> 
-> Or
-> 
-> * Remove the comment about disabling behaviour, and somehow make
->   pwm_enable_reg_enable available via device tree?
-
-Seems to be the correct route, even though it would mean tinkering with
-pwm-fan driver plus bindings, which I'd like to avoid if not necessary.
-
-An opinion from Uwe about what solution is best would be great here...
-
-Many thanks,
-Andrea
-
-> 
-> Best,
-> Gary
-> 
-> > +		};
-> > +		return 0;
-> > +	}
-> > +
-> > +	period_ticks = mul_u64_u64_div_u64(wf->period_length_ns, clk_rate, NSEC_PER_SEC);
-> > +
-> > +	/*
-> > +	 * The period is limited to U32_MAX, and it will be decremented by one later
-> > +	 * to allow 100% duty cycle.
-> > +	 */
-> > +	if (period_ticks > U32_MAX) {
-> > +		period_ticks = U32_MAX;
-> > +	} else if (period_ticks < 2) {
-> > +		period_ticks = 2;
-> > +		ret = 1;
-> > +	}
-> > +
-> > +	duty_ticks = mul_u64_u64_div_u64(wf->duty_length_ns, clk_rate, NSEC_PER_SEC);
-> > +	duty_ticks = min(duty_ticks, period_ticks);
-> > +	offset_ticks = mul_u64_u64_div_u64(wf->duty_offset_ns, clk_rate, NSEC_PER_SEC);
-> > +	if (offset_ticks >= period_ticks)
-> > +		offset_ticks = period_ticks - 1;
-> > +	if (duty_ticks && offset_ticks &&
-> > +	    duty_ticks + offset_ticks >= period_ticks) {
-> > +		wfhw->duty_ticks = period_ticks - duty_ticks;
-> > +		wfhw->inverted_polarity = true;
-> > +	} else {
-> > +		wfhw->duty_ticks = duty_ticks;
-> > +		wfhw->inverted_polarity = false;
-> > +	}
-> > +	/* Account for the extra tick at the end of the period */
-> > +	wfhw->period_ticks = period_ticks - 1;
-> > +
-> > +	wfhw->enabled = true;
-> > +
-> > +	return ret;
-> > +}
-> > +
-> 
+Thanks,
+Stefano
