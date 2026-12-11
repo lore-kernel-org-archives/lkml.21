@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796964445;
-	b=uh4ZBtuL7bA7RK0EzgvoyGCOMXGgygm5hH4cHzMtjtYnNX03fJ3X7zHsV//Bqbu7GC9k
-	 6xy4nMTN5b+SIvVytnrrDAAHTnygW6omw9pV6YyDhQFagmlFzh1v92iBz7Zo3MBk9KW0c
-	 Wl2t45iehA/q2gYk9cEO86L0WyKIn15WUCB86YdkFZkx97XuRyHJopUwoY90LZuCUEn2s
-	 ZmIv5OaQdgVQsRVz35e5U+U+KC4uFiOtJ/VvmXUw16QD48Q74GZDv8nzUf5DMyGiUGtrb
-	 yD6vEcqFD2g7GDBIdRjIFCcL0gw4fMj9NRAeHEOe/4N+nTtUGumMJSul6eUhhEbr0dw==
+	t=1796964494;
+	b=4+945rLsai84L+u6pIy21EwD4ixZwo1iWT9/KiW7o/dHUeRdZYxo3q9a413bozkSdYnz
+	 cbkTwTzJg04x7L0swHReXW4zYv22TJ9pR7fSSWHyMkVNbvSfvxOQEJcMQ/KRhe8zBgcP1
+	 uSBrYYeU6VDUbYUzR0MqHhfpUiwTWvhiA0jgIK/saQSJhJXsen7Dj/4TZQgUqrQvZ/02X
+	 ViUYckccw3Q9UtEdCFgs1jIha5ECBYsK5C44RgSRel7IF0zgDqKynnRewWCxYNNFTqz6J
+	 7pWnO2ExvVMW+YUhB0TQxIS3fudOvUKhp+h/Rkd20AF1Tro+RVuClPslL+V9+Wg7rOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964445;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=YgHDQmC58Zt5F3YGnezsUaOuDwUU7VN7w/UrbB3B8yw=;
-	b=dWwo+L4FfLeIn2jLaVvJGqFkDcseoRMK/kw7w5F1pGeErFf4ZdF55x3/fyXQNIQ86lkr
-	 LsREJBHeeHW03Kw7cuBmlVxlcs1J3VcZyMRazGyVHIqoxWI5NZfzKlhHt35QVvgsw3lvj
-	 wlyLbaOKMORubllXrqOIC7e6TN81mrqWS0EZD8gWufnw8+ALrCr26edBK24OtyVSpFK/L
-	 Q8EBeJSAl7zGJceRkLNrkPqqcJPEMMC5nhlbK3yBwkh0PoToBlWJKvvgDGx2p/RX66oQ+
-	 Cmw+ydH/vMTbhiulu/ueKNJ573JVOtWm/8hqO92Ln/9tPWsPtS/QJyy71fY8JeNBZBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964494;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jrIOPJjNDf3ge6ic6mIrZxbPRFKWyh/FV51/Y+AAH4s=;
+	b=K8ZgevKo8+Phstl9d/ld0JxjIe7Ag/lDoiboamJk/7aMWgr32k/zCtIjLb0EAplhQVBn
+	 rs9Dc5mwPJYbWlJQXQyZoQRMufmJObv9+C39nBvZ+DOj835tX8tED7niW2uJJuo54UZX0
+	 Ks28rZlTYVNSTEGWp/D95KN2oOZwWYTyqx0d4E98Zj+PilcGdP5WW5jDxW9YUvpZM+zqK
+	 jLkdsq3qvwWlUzJBx1C5q9jLxqLr65ppmuTasnJViZxMcXCHi61YvLJMx6aUBTlHrNnD5
+	 dEzlgjnjpDsPWuZKuiP88rOiYyQr7/dyyDi9Zf78QkrF/Z2CgIEt0v1Vvu1ZWbB6x6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ks3gnyvj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FroR8rjx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5745606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5745606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84474606A31A;
+	Fri, 11 Dec 2026 04:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ks3gnyvj
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55410acdb0so82817766b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:47:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796964443; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ShWCGf8EP26++7GwoUxO5N2qfLeF/o1HApYEROtHdN/bD29SwWbr0v1rCMvBwI6fGm
-         XHEawuePP8jvldCv3h6s0IPpkYYBHxE7OPWv2TzVDw9CiPiMbXaP/jo2RcS9aSaL2gAV
-         1enNafL7jvv8yad9pUxEzc6dEihgYjuNKOOg5/K7qvmDEEe8ZvC/2SIw04dYunGYyOuN
-         vDtXL0itSq3CzQWKodesam2bsSfD/54VUlDJU35ZJOiGacR+uuuZ1uX2rw3bhCdmMZcx
-         47kgHUnr8sFBaSGuMTe+AuEZX9vZxM5HcY/j2PmzZyZZ0sjhTxHDhKy/l600o4Z90sYT
-         aJNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=YgHDQmC58Zt5F3YGnezsUaOuDwUU7VN7w/UrbB3B8yw=;
-        fh=7/PgO/oYxt9y3009ZB09szpkgTs1O/dYg76GsojwIUk=;
-        b=BZorffjHTPYZbjeXicvWUnsjmDcDotSYzhIZHXu5mXYctNltD4Noj9anrFzwZjbLuQ
-         ieh+wFe5xDtQCvSQRedCwCrcmyCV5HVkQkOWrZX0HP9ZXxPq7nJiJSUztGCdUIYCgoVG
-         3Bq576+DHMEhEpTwbIUWFgiSgPO6ty02vdNmX7ga5SojaCeJHjDcNaEA3ufS0L5ZdRx3
-         MHizL8wIL15/VxqVS2Zihh4EOpTMbRGcAAtbyq8gKehm4t5frka0ElOv6CJA+559cgcE
-         ZEBJpp070tS0FkeNj+usc6s1QUalrDUT1mA5AqKQn54Iipy/gocg8W7SbwITBW2t2jEZ
-         F1hw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796964443; x=1797569243; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YgHDQmC58Zt5F3YGnezsUaOuDwUU7VN7w/UrbB3B8yw=;
-        b=ks3gnyvjl6Q+710rDCWNDuWUCLTNfiqKBYud/vHlZNINnMMPJUfKVM9Qs6T6qi+1Xp
-         jy6s9cXgiIhOekS1wU1fyvGfgIMlc2r5tUzV2YqyXZJr3zR3+6AW4+ZhIAWFMpJ6DB5g
-         ryvVfSLZQQNZTdZvjAphwhhf5KoLG73XSFIqbkq1lSF1/itlYz7KPJKqtBjB/NRqP07P
-         /6PYlnRpK3JlmRxsyf2NgvZp10AsTWxsQD1iIMaDskzhV4RFKLlFIUPRRh7k+GfURF4N
-         +CPQTgAUnxrBaVjgdTte1meLfSReBA3F/8B1ig62y12M7cX/dDZGzktrucdw9zycayO/
-         rg1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796964443; x=1797569243;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YgHDQmC58Zt5F3YGnezsUaOuDwUU7VN7w/UrbB3B8yw=;
-        b=cDetduz3lh3aH3oW/6mcQlNySR4j1Q8DViwTAogpcjuLynAeD0LaAWGRrz86NfdAJz
-         kEsVsmjqe7pa6S5KfxLd+0Oh91OVd80jq2etpEM4d5IUXPXnDs2Sl9n0EyoEQ6Q4ZY/C
-         EeFUgJDUkFiVidPMSAD0nHE5uivyQZFguE4ueuOPiJsdFH8/Np3yZc92BMo6qXCponh9
-         glprldpQBrkBgO1Wk1pEp6aoQvYv2IvyuPhidY146dwlxAvP1JfkvbdYQeGu8iZlY9P4
-         e52kmdLJMmstohLYhrwrkieUa0iG+rj+bWeFwH/O+u1xE8QMx8D76Z4oqwz2Vvwa8q4s
-         Xkhg==
-X-Forwarded-Encrypted: i=1; AL+hErGVv5q/mwNZWER0PSCeJBvkEc+uWKjI1wwBFAij89SkOBQ5y4Z23WBdF4Pb/sqsPa4fUs3ta9TO+64kNKs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mXSlOK6nX2EHHE9Ooe5kPDIfW8ZLtZlQxNhOlZKk/8bKbM3AA
-	B/ywgxEIHHomdo1NhxAWvDr8V1El9IIHFF+w/faZXTY7o5kYJfljpYGZgH8WKREEV6jb0XkFul2
-	Ftkk1vQWKNVxAwqpHRLdnH8eOeDpWwD0=
-X-Gm-Gg: AZFdTZdMKAkd9g9DA+7QP0azRauaI8+ex5qqdoRaDDcfWVVb1td0Y6m9zIcpv5eEGOx
-	bKSu5iJfPnxh2w7rrTqEWXgiMLQtxUsw2NmKVr+6uRqWXtYg3Ky3sEtGkULt+NS9RmTamt2/9f+
-	/P08r5kkdxeXWEOsDNgO7UGJ4WxZ4GN7U7g2TQLTsxUpUHk0RJANzJv3CW0Vo3NUaHyA8xZVkvN
-	38Bs64kRM3jmBYWsDa/O2MkVtPv0vCQTXXmglRtATpnUeT0KLDn8GBTehsynyLc7T2t2RPvDQ0K
-	9TRWXAmcAlybZcC0579R8aHeD3a2weKgZKNNq9lTJYLZLSuaesHUyzlPjaRiD4X3JL0q9Sl40Xz
-	3rq4JDgfoFQuB3Ewyh46b/lCI/o5Ynskhlps=
-X-Received: by 2002:a17:907:1c9f:b0:c55:90dd:4ab0 with SMTP id
- a640c23a62f3a-c55d0cc2d9emr77363366b.1.1796964443122; Thu, 10 Dec 2026
- 20:47:23 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 10 Dec 2026 20:47:22 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FroR8rjx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796964494;
+	b=PywRbcUmiGcpmJNUYFt2p+QFb5TRA2J1iCarrUr8su3xRDHaNK1Yw3VvV4dSN9amyXE3
+	 xYoXvrlxjOzsfYAtFf1A0fC6FDwvG6LIsSE8dHvxTBQ6x8hjgGHX/XaqDKbLJznu8aTnY
+	 rtHFFHg5IDp0Z8Ycb+cvOP5QcyYd+8XrKR3QwiF5waK256kHFCXxUfnmhum+TcMvkvxTt
+	 LDXPZ1FgCIDsQnev19vLXbvF6BhziweE+2uwVZ+gm+6s2VWAzVbq4ECi7NSEGgzBUxWcc
+	 pF4XxJiolNXLxD6uNoI/JV+MFhVLYjVPe/PCr/6wV8paTKyYrjuf3wjCs2NKzZFMp/Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796964494;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jrIOPJjNDf3ge6ic6mIrZxbPRFKWyh/FV51/Y+AAH4s=;
+	b=IaPkLaSEaoTWGbw7Rlh2jhzcIJu3aL0S7uxeOX4eUV5ncwiknWS5GwSvOjB205SuyE8W
+	 y2xXvHMCaQlu0b0AFVr9lQIF6+FdvsRWpIcj2BUeRkiIzEdRfQdfFmbWF0EcJolQ24sYJ
+	 1HOcJPRmaGYXIziudL+T+6orzbAjoPV18uNN95RfAc5+mIC+cZmaKrp+IGr5aVpsrfP8b
+	 BwCbIhq8LbHdMJfKHX3/YQ2T2Ap7dcq2fwkndUcgrGlOCKxWE/BVIusvOna3oF8R1ymt9
+	 baH4EmTXvY0JaQ4jhh4GiFjXgw3HKRDHXoB9S0CMmD8vDw4Lf92s8EwaB147s+aE9FQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 859F81F0093B;
+	Fri, 11 Dec 2026 04:48:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796964494;
+	bh=jrIOPJjNDf3ge6ic6mIrZxbPRFKWyh/FV51/Y+AAH4s=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FroR8rjx12DKqDIRQOu29/a507j+xozv1HViCzOjYhbjaGqhjyIaSQaKG5MtU3Hse
+	 pTHy6+jkFDzjgTpcVqsWQ78NAWAXBQp68P5Xg+MxOh60Dt0Eg39sL+n7gn70nrYW16
+	 ITja1WI5BwjB25+cTtaxyph+CR/VJ+BQ1spNJnNBn+H72KNHJiQug6H2Lg0yiCBd/D
+	 bLobcmuK3/DgFunS8tENzjmrHZWLMYsr2ZarisG63nipmHKxCMB2ICZXjGGGLt/JUg
+	 RJAjysvI6U560gRnT1yC3O2UDtZaISYPuUiuNDpriU+070mO0HjB0kCAxbd+XXmjgq
+	 /lFotUiq8kaww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D6596524E0;
+	Fri, 11 Dec 2026 04:48:12 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v4 0/2] arm64: dts: allwinner: h616: Orange Pi Zero2 GPU
+ DVFS
+Date: Fri, 11 Dec 2026 04:48:11 +0000
+Message-Id: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,66 +84,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Suchen Zhang <suz62063@gmail.com>
-Date: Thu, 10 Dec 2026 20:47:22 -0800
-X-Gm-Features: Aa3M54oHwENjX58uQnw4eseSwD0OGT-rnVvWkd2KI-bzDCJKDuYYsUkhwTZXFwk
-Message-ID: <CA+DUw0x7e99E6G4qF4gM5dPRGNz0Ufm5Pnn+bdSp5nj9qjn6QA@mail.gmail.com>
-Subject: [PATCH v2] selftests/exec: report binfmt_script failures via exit status
-To: Kees Cook <kees@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNTQ6CMBCG4auYrq2ZGaCgK+9hXNRpkRqhpkXiT
+ 7i7RTeExOWXzPPOW0QbnI1it3qLYAcXne/SyNcrwY3uzlY6k7YgIIWIIBuFSr5s8CRNLzWfcmb
+ LWkMtkrkFW7vHt3c4/na8ny6W+ykyXTQu9j48vw8HnO7+tQeUIKEoQJlSQU24P7faXTfsWzG1B
+ 5prXGpKuqpMBRnUvC2Lpc7mmpY6SxrZkFI5ZcDVXI/j+AGAIBFyOAEAAA==
+X-Change-ID: 20261110-h616-zero2-dt-acb4ccecaa0f
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Ryan Walklin <ryan@testtoast.com>, 
+ Andre Przywara <andre.przywara@arm.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964492; l=2858;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=pp6a/PG0CxdCncwWxLEZPX+rdfEEcPgoZ/JFFnAw+RU=;
+ b=k0d7uhBJg60xBDxyKOHyrr1z1/2VufDDIoExsdJOLd8mXi3NyMgaR6HALALczA9zsTnT6tL88
+ O21IlODVQhgDmEeI4CkWVfJTSZQXKadi936o/QoKmHLCNAhA/JAiIL4
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-binfmt_script.py prints a TAP plan, per-case results and a "# Totals"
-line, but it always exits with status 0. The kselftest runner decides
-pass or fail from the exit status, so a failing case is reported as
-"ok" for the whole binfmt_script.py test.
+Patches 1-4 and 7 of v3 were applied to sunxi/dt-for-7.5 [1]. This
+v4 contains the two that were not:
 
-The failure counter is also assigned rather than incremented, so the
-"# Totals" line reports at most one failure no matter how many cases
-fail.
+- orangepi-zero2: Keep VDD-SYS at or above 900 mV
+- orangepi-zero2: Enable GPU DVFS
 
-Increment fail_num on every failing case and exit with status 1 when
-any case failed.
+GPU_CLK1 note on v3 3/7: with 1/2 the GPU rail of this board stays at
+or above 900 mV, and the OPP table allows 420 MHz from 850 mV, so the
+400 MHz temporary clock is inside the table here. The divider change
+is not part of this series.
 
-Fixes: 99f5819bee67 ("selftests/exec: binfmt_script: Add the overall
-result line according to TAP")
+Tested on an Orange Pi Zero2 with both patches (900 mV floor): with
+the VE at the vendor rate of 624 MHz, 36 Main10 and 72 other 4K decodes
+at 82 C and above were bit-exact. One earlier run at 900 mV had 3 of 8
+Main10 decodes bad, for a cause that was not found. Control runs with a
+lower floor: at 810 mV and the VE at 600 MHz, 6 of 13 4K H.265 decodes
+were bit-exact; at 890 mV and 624 MHz one hot (82 C) 4K Main10 decode
+was corrupt. The floor is 900 mV, the DCDCC power-on default, rather
+than 890 mV. "make CHECK_DTBS=y W=1" gives no new warnings for this
+board.
 
-Signed-off-by: Suchen Zhang <suz62063@gmail.com>
+[1] 7d86907c33fb, 05006ae70803, e39ccc7f7493, ce0fd2bf5732,
+    e51eaff703b1
+
+These patches were written with Claude (Anthropic); I reviewed and
+tested them.
+
 ---
- tools/testing/selftests/exec/binfmt_script.py | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Changes in v4:
+- Only the two patches not applied from v3, renumbered 1/2 and 2/2,
+  rebased on sunxi/dt-for-7.5 2a36207d0e7b.
+- 1/2: shorter message, drop the regulator-core sentence (Chen-Yu
+  Tsai) and the incorrect vendor BSP sentence; why 900 mV and not
+  890 mV, and the test numbers, are in this cover.
+- 2/2: drop the driver detail from the message (Chen-Yu Tsai).
+- Link to v3: https://patch.msgid.link/20261112-h616-zero2-dt-v3-0-1cd2664230c8@gmail.com
 
-diff --git a/tools/testing/selftests/exec/binfmt_script.py
-b/tools/testing/selftests/exec/binfmt_script.py
-index 2c575a2..93e4e8b 100755
---- a/tools/testing/selftests/exec/binfmt_script.py
-+++ b/tools/testing/selftests/exec/binfmt_script.py
-@@ -86,12 +86,12 @@ def test(name, size, good=True, leading="",
-root="./", target="/perl",
-         else:
-             print("not ok %d - binfmt_script %s succeeded when it
-should have failed"
-                   % (test_num, name))
--            fail_num = 1
-+            fail_num += 1
-     else:
-         if good:
-             print("not ok %d - binfmt_script %s failed when it should
-have succeeded (rc:%d)"
-                   % (test_num, name, proc.returncode))
--            fail_num = 1
-+            fail_num += 1
-         else:
-             print("ok %d - binfmt_script %s (correctly failed bad exec)"
-                   % (test_num, name))
-@@ -177,3 +177,5 @@ print("# Totals: pass:%d fail:%d xfail:0 xpass:0
-skip:0 error:0" % (pass_num, fa
- if test_num != tests:
-     raise ValueError("fewer binfmt_script tests than expected! (ran
-%d, expected %d"
-                      % (test_num, tests))
-+
-+raise SystemExit(1 if fail_num else 0)
--- 
-2.56.1.windows.2
+Changes in v3:
+- Dropped "orangepi-zero2: Add i2c aliases": the extension connector
+  is not covered by the board DT, an overlay that enables a header bus
+  can add its alias (Jernej Skrabec).
+- Link to v2: https://patch.msgid.link/20261111-h616-zero2-dt-v2-0-88d8030fc975@gmail.com
+
+Changes in v2:
+- h616: Add GPU OPP table: use <target target max> voltage triplets
+  like the H6 GPU OPP table, so that boards whose GPU supply cannot
+  reach an OPP's target voltage lose that OPP instead of running it
+  undervolted (found by the Sashiko AI review). No change on the
+  Orange Pi Zero2 (AXP305 DCDCC at 900 to 990 mV keeps all ten OPPs).
+- Link to v1: https://patch.msgid.link/20261110-h616-zero2-dt-v1-0-05506d760f21@gmail.com
+
+---
+Arun Iyengar (2):
+      arm64: dts: allwinner: orangepi-zero2: Keep VDD-SYS at or above 900 mV
+      arm64: dts: allwinner: orangepi-zero2: Enable GPU DVFS
+
+ arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+---
+base-commit: 2a36207d0e7b2d347b502f606eb092298d296c33
+change-id: 20261110-h616-zero2-dt-acb4ccecaa0f
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
