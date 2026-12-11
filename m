@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994259;
-	b=ZUXdAbPFkl+7/3Mr9IkefN5CE1Kr1b+14mgGan+wOUqFdLvUjyMurOURGAVbLHnx+l1N
-	 VpVMhlzdJrMwY4fy28ptdzLlL++qZzBi1BknuMsgvm8VrOmjAw71YXrEdpdJKXeAgDJ6Y
-	 Kfnoj26BrcvUT8Qepl0+hwCx8fW6hQuz2GxAcxBFsizp4IYfi0i9pAwW8Q5bDNDwMTOfJ
-	 XM/GifLWM9D2ss3qq3UmEYO1ig+hmQr7qh5AHMbeaaK5odCCcieRYoEbgPg5eIUdwJ0lz
-	 6UfeTCPQSW0t0jaADMvjn13Loonpiph5cbLqBYItEN+XPxwtadOraSV0AixIky2fY4g==
+	t=1796994294;
+	b=BSoStLUsuwccrNU+QEiud+YapVKVO+1ilECxAXcTNtip0GWHP33gW0X8SriOb7oWsYN3
+	 A6ygaThj9r7Fsj6cR5TKsHfCSM8JzwEUACEKSxiC8ttWPE7Nm0rM7Mnqeqm+CqPxfAmod
+	 XBNT4AXfCXJi61F7c36yoEmWV84ki12sM5zN+2iWLkFKKr0gMQynM/Oqb1e4sY/yabq7i
+	 9pQWTI5DGNaGI+jZYacf2TIZ3DjY6a/lhzIcR815sWWQ9wAxKHN6HkcjZdwYkbKyTI76a
+	 ZhgLEluTfEdBbr++36o9cVp5tQcOM7TqVsgqrAHVusVwEb0RTZgL8j3SrclM/JAKL9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994259;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HgGRZ9fHbdTyNVEo8+ALarrB8dKUCIvNc+MDpSezboA=;
-	b=y8QxoBwBVO2omlUueJ/DycKuzcaRlzSMiz2+a4dX9utXREMW45p9zKHI6yMxQ9hybGlz
-	 EalehUgh0Tlyf1kxpByxvcfBljS9xlm7Ht2f2V9htbg1kUIau23f7SShvTTBlBLzS6zpN
-	 2IQ/2Iru9poLv7hNts1sa5RbQPGBsFGQA2LkG6Zbkja5ZkTtLuxBqIV0WPSicTRY468EK
-	 4mQ02QOQJfAuulZhWgPvw3OGhmN+ahPwMpDSm4dvTf4yBO455JF8YWHUEcxXC0xzcV6gn
-	 IBU6vQbVB5pS9G3djPhAXLNecl7ESzeModv/Y+vOma6+qn4r7xxaBGBfaf7bTeJDQ5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994294;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=t3cz7lSs82oGsMpHA4+aPz1tK4ZRqAnFUoqePNJXIgw=;
+	b=yaL2cCUjwKTW5Qe90VphKgUVyUjscAr3q1W/8jx7QgXAoP+1yUsYP7tqh5dUvhxDLnqh
+	 s912teW3K5tNTbxxG0axLyG4DuyKsYR/Ua7sHj8jYjXmCdwri3KCQL32fK3rcXCstEOA2
+	 ApMdS4iuEAQDRqD5nFMzuHX1yCSUYYJ2YsNqbWVhs63t6FzwyyNoagoRBBmlke86vHU+E
+	 xBSSfwzabxDrXYTrEqFl3gQj7Z3FtWI2KjXTenVsztTNXKYjVCweAbIKF4E0bN9i2aqjx
+	 RmTF6OW6QHPSwDNrLHcAsNWdDTEgHAKLw65u10N1GG39hxo/JBckh+0JPiUN5IzCnDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b="I/gpHkym";
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ9vXO68;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0C606A31D;
-	Fri, 11 Dec 2026 13:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F0C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A146B606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=I/gpHkym
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1796994240; x=1797253440;
-	bh=HgGRZ9fHbdTyNVEo8+ALarrB8dKUCIvNc+MDpSezboA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=I/gpHkymUSksJD4NxZy+4WkQlKHZ0k7ESuo2V9OIbJktECs3s2geH9LobPVP7AyJy
-	 Sh3/j5vxv3sZH/cIMMn96aS6S1sbIuJR+o5ovUG2DtVlPCOwuwfapm6IZyt2cWFa+r
-	 HLNcHcsKGD6jW0k+SpajN9VP2h7nzk2UKIONORVBbIN1PN6GGxvukkSHJEzoPnH3OE
-	 wJFtBkiGusqMivVlGOC1xPhX7qryebbw9gb9O6J17cV0ZzDXsBde54rHgyTRocSw5f
-	 c9x8d7FpVcH2k9TkDz8nNYrxSe5GgbUnp+boQwOXQItarHJY13wVLnkSwbrddKDFSn
-	 3gD2wkYTgne2Q==
-Date: Fri, 11 Dec 2026 13:03:51 +0000
-To: Zizhi Wo <wozizhi@huaweicloud.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Carlos Maiolino <cem@kernel.org>, brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com, yi.zhang@huawei.com, Mengmeng Zhao <mengmeng.zhao@linux.dev>, Anuj Gupta <anuj20.g@samsung.com>
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-Message-ID: <kYFLZfyVQ-aqQLrD-jr9-7funsfj-XrzWjXIxP--wEa5YQsMaRUTRvLahvBxrGDI412Wsvh22cMyjj15S4vWhEm2gyO9U1enaKCaHoBnjUE=@a7snv.com>
-In-Reply-To: <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
-References: <20261205011151.3117141-1-wozizhi@huaweicloud.com> <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc> <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: c1918cd55bfc09d2549dbbfbff08e576570acf19
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ9vXO68
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE3F1F00A04;
+	Fri, 11 Dec 2026 13:04:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796994294;
+	bh=t3cz7lSs82oGsMpHA4+aPz1tK4ZRqAnFUoqePNJXIgw=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=UQ9vXO682jxEGBMZQU5dOF4zv9LswoSdygPFF6oQ5fjRpVUa/8/N2tIWqgARz7mZD
+	 /h2ejY7ILjYlIg84EdHlrU3UBYfGLD3bujvHFyLXK8XD4hEn/NBzS3916jq19e3CAo
+	 q+DlYX9kO18TT0K5ekXc2NQGqJaW/TYVSXbU9RQKFC47XFRWdrg8PFNGQ+/Dynew22
+	 N/VufvBzEOgWqV8T8tO5fnbZeim44AWbNfKadkae50y2QTYghc5rzlB4OLs9wVeLn6
+	 xGiiSaehdiQ55PfxZ//W5a+p7xy+CLtYXyHF0SQpA2JfGDRU+OBnKd67ZFb0uuUO8M
+	 /M2oDaHuf/20A==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 05AE1198004A;
+	Fri, 11 Dec 2026 08:04:51 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:04:51 -0500
+X-ME-Sender: <xms:7_Qba4G4XDw8Vz4cDwUCtZxqE8vqoLQ27bBBfLS37oQUTJDGBtH3gA>
+    <xme:7_Qba8JIudGTpi1ZQuLQBf9sw4xmtfXrfpY8kRe4IuqWwZNkOAwApiluAZAOzulSg
+    W7L9Kj--YN9Q17qon3NbIfN8GHx54N1aGoJttsMgYbAeLQgB3KMdErB>
+X-ME-Proxy-Cause: dmFkZTGPONz4nBngXFeyYjopJ8reZ+u10nITkfehySXP7DPBOuJyI3kvK00zDTIITu9GkA
+    1NZ3QI5Ge2dsa+VQE1exN5k4sfu/oxcu8Jqn2Ibq5lNMe5nNH7+UYiZJBnyScFsK8Ve2u9
+    SkeFfyhKLJ8PANe3vdp/pxGGcjQZ9gPn6SqE6nc6C395kZzMHlxDKmpP4fs22BlzA4+ZUK
+    AcQnBb/36G04KCwfp4a7nzZhAwVcdezLQe2bBCUUxFVOXfJjGEid+JklSKY5FW9+36vGGf
+    kRzLGL4zx5OkT5qTTY0H2M25Munhz8Ba1/nMfja9Pm99cQydt73mKba7JUw60tscuyaYnv
+    UWJZ4IIFC4VyWQAyZKvOfZ4taUl2A9maAgtxi8BhRvJ5TAYZXeQ91TpPK737KU9+57Xiey
+    5vUsQI0BX6HgKDakE+MEJ3ZxsZlejL+AohLDT4X2BPj5qd9ut/iCYqwwJCMlxUwJixa4J+
+    cjY9HPCiHOnsY9YArY+pQqoyajuJle7/lxay86B+L7HFh/Zp7+8GcxaiOy4zxts6oKnLFt
+    gBehjywD2m1t2G2UzfthVmMGK4btu6+5dSqzizChv4Z/p48888ZOvNciYWFnzRoAh6zaLX
+    qGZ9oShE56SqhGJAsHB1BUi+GkM3h0v+uX6yTTt9UwfPW/Mbc8MU+YQZ7ojQ
+X-ME-Proxy: <xmx:8vQba9PJIEQ2B5KjSnKJ6v3_Zqxt0omui0GE2-C5vuAdFhjz0oJcjQ>
+    <xmx:8vQba6uR-dfg4A4MYJyE2luyFdncmq5BbRwsr-IjruHqO3tbv5dGgA>
+    <xmx:8vQba7J3ac70WUU9dVRG0xA6XyDoiuzbCRBSmmJVGaR_1oE8cGtCWg>
+    <xmx:8vQbawc80vTZzEFzdC_X8noUo984qt8X8LnQijeC4GMjd6fq5O9UEA>
+    <xmx:8vQba2IgEFaliMLrre4rQlPa-njA8cMUjOw0l8GZ-awYaWuiWGbLnz8S>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id EA39EF80093; Fri, 11 Dec 2026 08:04:46 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,56 +77,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 14:04:26 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Saurabh Singh Sengar" <ssengar@linux.microsoft.com>
+Cc: "Borislav Petkov" <bp@alien8.de>, "Eric Biggers" <ebiggers@kernel.org>,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, linux-crypto@vger.kernel.org,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H . Peter Anvin" <hpa@zytor.com>, "Luis Chamberlain" <mcgrof@kernel.org>,
+ "Petr Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>,
+ "Aaron Tomlin" <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+ ssengar@microsoft.com, srivatsa@csail.mit.edu, jloeser@linux.microsoft.com
+Message-Id: <3bcfc65b-3313-4bce-b95b-845fa777275f@app.fastmail.com>
+In-Reply-To: 
+ <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+ <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
+ <20261210230426.GB1957487@google.com>
+ <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
+ <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+ <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
+ <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before SMP bringup
+ on x86
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
-On Thursday, December 10th, 2026 at 5:24 PM, Zizhi Wo <wozizhi@huaweicloud.=
-com> wrote:
-> Interestingly, the dma-buf DIO series ran into essentially the same EOF
-> edge case and dealt with it in iomap_dio_hole_iter() as well =E2=80=94 Yu=
-n Wang
-> reported that reads straddling EOF into a registered dma-buf failed as a
-> whole, and fixed it by detecting iter->pos >=3D dio->i_size in
-> iomap_dio_hole_iter() and stepping over the tail hole instead of calling
-> iov_iter_zero():
+
+On Fri, 11 Dec 2026, at 13:35, Saurabh Singh Sengar wrote:
+> On Fri, Dec 11, 2026 at 10:35:53AM +0100, Ard Biesheuvel wrote:
+>> On Fri, 11 Dec 2026, at 05:39, Saurabh Singh Sengar wrote:
+>> > On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
+>> >> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
+>> >> > Speeding up boot is valuable, even if it's only by a little bit (and
+>> >> > mainly affecting systems with huge number of CPUs).
+>> >> 
+>> >> I don't mind at all when one is speeding up the boot, as long as it is not
+>> >> a hack.
+>> >> 
+>> >> -- 
+>> >> Regards/Gruss,
+>> >>     Boris.
+>> >> 
+>> >> https://people.kernel.org/tglx/notes-about-netiquette
+>> >
+>> >
+>> > Thanks everyone for the feedback. I'll drop this approach.
+>> >
+>> > Ard, if you post your cpu_features_enabled() work, or convert the
+>> > x86 glue along those lines, I'm happy to test it on a 640-vCPU
+>> > Hyper-V guest and report the boot time impact.
+>> >
+>> 
+>> I pushed the PoC branch here:
+>> https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/commit/?h=x86-crypto-alternatives
 >
-> https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
+> Thanks. I tested all 9 commits on next-20261210 in a 640-vCPU Hyper-V
+> guest (AMD EPYC 9965), with the crypto libraries built in.
+
+Thanks.
+
+> I see improvement of 80 ms.
 >
-> That said, I think the real root cause is that iomap is doing
-> unnecessary hole processing past EOF in the first place, which is what
-> this patch addresses.
 
-Agreed, capping the length is the better fix, and it covers the dma-buf
-case as well.  I tested it against that case.
+How does that compare to your results? Where are the remaining cases?
 
-Setup: v7.4-rc2 with the ext4 dma-buf RFC (2/8 from v3, the rest from
-v2), ext4 with 4 KiB and 1 KiB blocks on an emulated NVMe namespace in
-QEMU, reading with IORING_OP_READ_FIXED into a udmabuf registered
-against the file, and comparing with an O_DIRECT pread() of the same
-range.  I applied your patch with the EOF step-over from v3 2/8
-reverted, so that only your patch handles the tail:
+> I understand this POC is only first draft and we can improve alot further,
+> extending this to other crypto initcalls, optmizing more static_call_update.
+>
 
-                                            without     with your patch
-  5000-byte file, [4096, 12288)             -EOPNOTSUPP 904
-    (first read, inline, and IOSQE_ASYNC)
-  same file, 1 KiB blocks, [4096, 8192)     -EOPNOTSUPP 904
-  8192-byte file, [4096, 12288)             -EOPNOTSUPP 4096
+I don't think there is consensus that overhauling how initcalls are organized
+is the right approach here. Using CPU features directly is an obvious win, as
+it gets rid of some redundancy. Beyond that, we are entering diminishing return
+territory and adding substantial complexity for microscopic improvements.
 
-With your patch every read returns what pread() returns, and the data
-matches.  A hole that starts before EOF still fails with -EOPNOTSUPP,
-as it should, since its zeroes would be returned to the caller.
-
-I also left the step-over from v3 2/8 in place and added a printk to
-it.  With your patch applied it was never taken, neither in the cases
-above nor in our dma-buf test suite (without your patch it is taken on
-every read that crosses the last block), because the length is already
-capped before the loop: for the 5000-byte file, 8192 becomes 4096 with
-4 KiB blocks and 1024 with 1 KiB blocks.  So once this lands, that
-branch can be dropped from the dma-buf series; adding Mengmeng and Anuj
-for that.
-
-Tested-by: Yun Wang <arsenova@a7snv.com>
-
-Thanks,
-Yun
