@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.116
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796997584;
-	b=x3BvQmSs770Hotj1h5psmnqXNu6ONnGxL1/hd/JW/jPDjDqa8dqDx/gMd1Gbr54p3loD
-	 Hptuoyb/KWoqHo2stPGf482o9syGqxmWc2dZ+kOJ1TgCwcp3ipkqzlHQpQ3om8w5R3SES
-	 C3bD+rhK2ajjvLMmmh4V8hchq0kMhsHRB5O4nZVYGc89I277GzJtfZAu6xJqz0FdT5Wa/
-	 Foy2pAfndz7mL/YOIHftTM6UKNt0/VJinQ159DLselxwgr0v/jxSdCr5qTwqAoIgvwfnw
-	 RVwFDc9MjqqnlkAHV8AyPIE8C5Wfb+PJvlAalMg31aGrf0vn/PreSic+IPxiP8O4q/g==
+	t=1796997592;
+	b=sSi/uKdLPR5+orUAszyx94kyPOe7AzZm6qMcT1lBe9ltkLX32wj779ilIHtWyoSG9pwg
+	 U1vgsl9GlzjMB9zhSrPp1wh6B3Zw3xENdHrm7IC4Bmsvhmn+oZFSCOpiANZROhA68HnPV
+	 XDg9l2Z+w24Eo9lZiX7k631D9ryfgKVTApOGDLAO0RWds3HEul+IIj1OV6jaMWBQOSQeX
+	 5L+8HM1s4UxbiDqPLiBpRxTE94+yzO71JYiRJzls8NG7qv9k4L6oRdRNlS4CcXrLJYqc2
+	 0YYRi7pMXI0gUedtqJc3eWpmoZyPkK+3GOyosmBCeef04YwNpEIqP1aO1m/43CzJcHw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997584;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mLOUrd5ukAUvT0bIx0SNhlOe0H3ehsWtKYd00rWYXB0=;
-	b=ve4/wAnIrGMHQG4uerSf8eCPwYJF94P1t9KE5qa4Kl2E80P87HJJcPn0KROLasvKCKE9
-	 RX87xSVMt3yRsLC3RnBgL+5o4CVnWNrcYriC1HGR/6JkpMcO5rpIOT/Mx8NCPz/f21ym8
-	 wfZ/LS8hXaU0WiPjnukFgVpUFkZ8wWJj1euJm3IRJBRLTKpScLDDhDHeYl1vmv/cT+F3C
-	 41fv07RBPoJTzmFgDOvYvzQAJ77vTakexc3fyDMenVkCt+YqD56EUFzg+ISfrJX6MsOb8
-	 9SVGpIe9EvqNn4Ym0oM5qdWi6AZpZ0s7z4xJ6gOUrbHnVmofpLrNFi+Rao0CYvh1wBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997592;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
+	b=2IRX7Z3l3GwkWeJt7H4xGbyX8khBconT8fqVK3HiXTQno8gufe3nJRbkWrwDZ9wull7D
+	 mwLFf3aDB1gNPNmALT9OMVLc+SQkqsDfyEuBFdVdme1w47gzFsVVrXliZSlkl9mRBt6Vk
+	 Nx2n7SUjj1GuoFAWtgvXkejac0dJJrRK0i8wVQGHEfmkbCbDaexYMp9jTeADAVRjlNrCa
+	 PE3o0/czIXSXFL6PjbtZdvE1no8RXmosHRSaN2AdTD3OmsIq4fOqHkOVDdhWgvQxk1HRF
+	 WWJfhjkbzHagp1BPlIj/0vQSec7uaq6s9vr06Kvu7DsVnttQPpZD8x04iBtLDXCx4mA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=NPSSTAhU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.116
-Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020116.outbound.protection.outlook.com [52.101.191.116])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="ejAOEW+/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3252606A31D;
-	Fri, 11 Dec 2026 13:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3252606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8622606A327;
+	Fri, 11 Dec 2026 13:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8622606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=NPSSTAhU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cA6fahhWtHZ8ipZPqQ4ShyWNDlvt22qpw4ZAtij4nYBtKvbej3SC1/nwxIHeHjNB/3u6cAAHf4cMjB/x+/JtsPfMREZZm3EtDMSuXBteZzLyGFmkZvo9AWc+BUM2Pmn3+X50CVbc+J/TKDxB3tUGBtDQQ9cbrVm/vtjpbZwfu0+wFD4k2uRMG1T65Y++42dUUKqem7FObkt40Y/n/APbjBTPhSnYIeuykAuLdz4jfXalNTk02AgqmIYZPCTv4Y7uWYRKSQx96+FfHAeZOcY8py2gW3O7/UhzaGElMTxaJZZFZwLAgCiobiYWdvI5R3Fla+Uw+UVfOH0Scxy4d0Z0xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mLOUrd5ukAUvT0bIx0SNhlOe0H3ehsWtKYd00rWYXB0=;
- b=nU1BaJkhj0G4Rcic59LBqX3H2elFDQ4MFxBS9xO1gQdoCROIPUKsCn2swnzY5c+8nK3E04xR1xiCB5XsxXFUx35Kmi7rMZh+yh0ei4l6Taexipcfrd5xuaeqd8J5mnV3/ztGhQypQ2ZrIfUrwuncfey6oSd+6uX82SuK6Cn7B+5a7O2H67ZydGQ+W5i6kiD3K2y1MnTBKsSgnJ7bQ0bAkbwdccb7SuqupIahGu8BNFFx5rC4gMhZepM3yjvwRY27ly3+rmUgTigGeE8zbCwZwb/jazj8PE+jWMbzK+OkNe1kOmQhMOkii37Yj0WZka0R6iO/XDcRyHrBJo8lwjcnlg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mLOUrd5ukAUvT0bIx0SNhlOe0H3ehsWtKYd00rWYXB0=;
- b=NPSSTAhUGylJo8DSSzDftX/MouiXlHVcZWV9BdMiHSyO1ThYjRmJ1II8Ywo5Yq7HS+bL3ju6lDpwZrgZxqY1EKn2lW1Hq2SjdUJ3JvkG7lRH0B4hRrTViJwqiwqz/z2vPnnt7mhfDsRw/WWUvwOkGFaKKQjRLO6WOIdpVFcGAoR+bLiZ60GlDUTWcCy2JPNVXtzOVyMzLPtPozWlkOXUduGQX1jIRhgVNZbfj6p1HBUWeKDQ46FgLwAhLxeR7gHXzvsPXaLXU4Y+h6/ew0X8PeaLeXKOjvXGtVq5pw2qWPlslbjuzNHYrxPI52kUQUNV9rBBnVtnJkms70wRWk0hcQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YQBPR01MB10859.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:8f::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 13:59:42 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 13:59:42 +0000
-Message-ID: <e5a1f51c-0ea6-451f-aefa-7236703757c5@efficios.com>
-Date: Fri, 11 Dec 2026 08:59:41 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/8] selftests/futex: Test priority inheritance on PI
- futexes
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, will@kernel.org,
- boqun@kernel.org, longman@redhat.com, rostedt@goodmis.org,
- clrkwllms@kernel.org, dvhart@infradead.org, dave@stgolabs.net,
- andrealmeid@igalia.com, shuah@kernel.org, juri.lelli@redhat.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
- <20261210182950.2H4S6EtB@linutronix.de>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <20261210182950.2H4S6EtB@linutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: YT1PR01CA0088.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2d::27) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ejAOEW+/
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D9233202B03;
+	Fri, 11 Dec 2026 14:59:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796997588;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
+	b=ejAOEW+/whBFTMwzTHgQox6IHWARPzcK7xel+FpBl1eyF1IODbUlAe8m7s0tDd9wifuLei
+	Oprn2qyQXrdf9VWsIFzx2d3d4yUekrhuS7HzkvyrsZJu3viZo5S1aQeAHCjTxj/DJdlZ4s
+	XfLb4WWyB5Tgyb7i0MTWYjygBXL8V+jSb42TR7JwBGdFuZqN0xc7mofZDqiMbQWrRKiKNm
+	q4c3NJRDa8tWRv9WY8zi+fj0H83IXsZkt9zFgrF/ZAO4heykgVa0eXcv8QVpZ3uqz2MR/W
+	dT5AHOra32R/KewZJgQEMErPl7FJniMQlarz1Nf55Y/G513VG1pmjTfDmGgI6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796997588;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9dZlTD3Z6+5qNII/iXpAY5g502RBqPoorsgbxK1nq5g=;
+	b=EJRiiH7byw9NiGnVFzvwU5YZdhxfokMFTXFAw1/0M1EqrB6BN67qq9S7pH4l7Fv68JcZgF
+	kAPuYC/q0+df5SEZuD+ezi3d985/WYC1tdaziw9SFVd6Wgrc4HmY1sUpUTGBa8WZnnfvxv
+	ABVBzcqTcevCK2VuCY7Y9DS1vUNli9Dyz8OYIqJKGosxdzcnjQ7rrszuFZVadSzyDElncl
+	U6lvR0cUftj8rtUQJzRRcEBONyDXhCYg3jPiMD6Sywh3xbb4h8CDsWFPb00WBvLborodcH
+	Fa48oUUsanCAqqamPyCBehEnp5C3t6jd0ETqSB0YYa5kFxovphH/eONjX+yELg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796997588; a=rsa-sha256;
+	cv=none;
+	b=VJEwq/Eh7ZykcSvqNFnimcsVJQzUd+Jh5TAzwufYAbx4sVirQC9Z6gQz/2Om3Op8bs1PkM
+	X1I3lmIARE2SZhaHhO3O2xOSbVImLW9mRFkB+JpxeI8suKwhZBlX1KHIyvAZoxpaFiwW34
+	UOD1+nyYw2V59ovJfkSgGJ40fLgoktBf6zVWenF1toD4xwW5vjraIlRHH0dznAvclDL8G4
+	rHqY+vDbsBGXJujOGELpAUnkzf4l8j5ozHvTyaZNwIxiSPQepETBfZpHE6yBIPacvHyHIa
+	oZ5JQ9RAbMLqdJ1T1CNZBXcBLghOJaoGAdHCX3E5bnVDXdMIGbwI35E4KbSWIA==
+Message-ID: <c2f4a364d3ca1b63314b755190057a0ce72fe9b2.camel@pengutronix.de>
+Subject: Re: [PATCH v7 6/6] reset: Add Siflower SF19A2890 peripheral reset
+ driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: joseph@telaak.dev, Stephen Boyd <sboyd@kernel.org>, Brian Masney	
+ <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Rob
+ Herring	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley	 <conor+dt@kernel.org>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Chuanhong Guo
+	 <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, Uwe
+ =?ISO-8859-1?Q?Kleine-K=F6nig?=
+	 <u.kleine-koenig@baylibre.com>, linux-mips@vger.kernel.org, 
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 14:59:48 +0100
+In-Reply-To: <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
+References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+	 <20261210-sf19a2890-sysm-v7-6-5a360dda8091@telaak.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,91 +101,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQBPR01MB10859:EE_
-X-MS-Office365-Filtering-Correlation-Id: 62326d7d-cb2d-4d30-e414-08df578f0124
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|7416014|18002099003|22082099003|261021135927099003|10067099003|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	fOtmcSWiO75VJwpzIrj2pNI/1S5bw33C1d3tbwIYnAabTuDCDa3RNugM7WuE//x/zH939JUDZOeKO+P5dTXBXeEJEGfnqYUr/wfckj6Glx5T6Wgvept3Gd7DnKhumT8LADFKDhKjN6+4jwu5sQIWUUgfrojG3/929kB0x/NyFDQ7oJcJflbk8kt9zLRi6XFFsPycPiTtGk0iUbfWGfpzK44j0WfMg2+NsWihMDiCiCdUZPD3OPWrkVWCWJ1yk+I1fcZ9Af/xbAXorgUYQ9azTK9tzyatG/0U7Zudv8qHc3YaFrtSK6q1RuFQvH2HN5MaMQltqM57Bv6gnOfzCz+a7QYByipiT6Motays7/+MMTGnpmzmonHuhn3ANxrP9D99lb8h1gpkTCs9DCCUK5qH5TZfYWBg7NrQis8vZCAbVMGcNwxOi8krXYUrQoh7ZQIsnVetpBdmy5CHhB8IOYG0ejqDQpqEg4Q8dYkMXa8iztorw9vCKwMzHWCS/aJkKQkZMZvJyUhixowL9Ec7KsGlik/3xt8X+45EJVagdnq9/uBduVWTPNPMW5K3ZGqPLuln1LkC5vQQO4ngkSsAVE1IkkztB3TnkXLGmx9CYc5JisY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(7416014)(18002099003)(22082099003)(261021135927099003)(10067099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MENhdkE5SU1JRDg0K05abWlnb0tGRDNCMDcwSXlQRnlwTTRvZk9iUlZYZUpG?=
- =?utf-8?B?V2NFbVZmVU9rblJ5bFpLZWpFNFBVdzUrd2dYeENoRjNadXBreURnVDNrSVlp?=
- =?utf-8?B?c3NsWFpxMHVLS0QrQkJQNU9FbjZrODBzWEhjV05aL0pDWUc4NldiUjNvSHU0?=
- =?utf-8?B?Y3BldEZ6U3FTTTM3TXBHbkhzVlQxbTNzb2dFbXZIdExKQm9vcGhMOUJqUlVK?=
- =?utf-8?B?VVVoeGxGZUJ6NVBPdWFLZkZhSVllNGhCL2VjbG1VVWF3cy9ON1BnLzdKNE5X?=
- =?utf-8?B?N3VxTUJjWEFiUUduQ2k4SFRCbUdrWDgwY1Y0SlRQYjMvL01YQ0YzUDdYRzVF?=
- =?utf-8?B?MnFGMEpMR0VCSTB3dXFsZVJDNUFoM2pzL0VhWWZNSU85T1ZuWU1PNVpydldX?=
- =?utf-8?B?R2ZqWHYzOGVVQ2hqM3lCeld0WTRYcytXdm9qNzdXNXpoNm4xYzA0TUVPdWZq?=
- =?utf-8?B?OVlJdFg3YkV1SFVYbTZLR0xOekcyQXlPUmtNczdTajVGN3JvZGVCQUVwQjVn?=
- =?utf-8?B?SjlMbmdMS2E3QVVqSzFDNXJTajdxVmd0Ry9IMWFUVTFmdHA2R0ZEcFBrU3dG?=
- =?utf-8?B?dVJWSjBVaVNWTGtINFRzMDY2RnUvRkkyNnl3QjU2UTRrTDM5VzBicVpRNHRs?=
- =?utf-8?B?UElHaTBJbjFIMjI3TnorWnBja1ZiMmJVaFVzZzk0WEVhMWt5MU12cXlKS21l?=
- =?utf-8?B?eHBOQlVZZzZHR0ZNMThoTHFNOTdkNm9DMm0zQ3htS1JKUXA5bXhlaXlvMExE?=
- =?utf-8?B?Q0t6OUZHYUgzYUpBMUxLQ0VsaW1MVjZmMTBNeGFnY29iT2VhL3A0WjJQUHpE?=
- =?utf-8?B?a09Ca3ZaVVZvUlA1RUtqaWxMRTgyUUppUTJoN2tybmlpMTM3ZWsyU285dkZz?=
- =?utf-8?B?Vi96OGN1OWZGc2ZzRTcrNDVoNTBCQlVYT0I4UUVwTXR1ZFBqeC9pNjNaYWVB?=
- =?utf-8?B?ZFh0bFEyM3VoMGxKUzRqM0JVeGxkdCtMMVlnNjlyZEg4TXZJVUFKKzBwOU9J?=
- =?utf-8?B?Vm1JeUJQZFlMQlArRUZxY05UUFYxQUc1UlNmZUJBTytzY1NYeVFDZWhHL3po?=
- =?utf-8?B?OW1IUnFXTmRWckc0WkIvUE1rc0xscVduOGlITEZuN2lXNStYYmo1U3BlNURr?=
- =?utf-8?B?ZTN6QUx6QW1RK2x0ejJURSt5UjUyc0M2SEFBR24xRUlad1gvejhFSmFCNXdW?=
- =?utf-8?B?TTMraURDVkh2RFFJQnhEZnZtaGxlU1JWL0ZiRFl3dVJiTzN6VUJQZlRVUXk4?=
- =?utf-8?B?Z3kzeTk3M295TVQ0cGVycEdoM0k1TEswRklnNEwyMlp3VW9RZkpEVmkzVHU2?=
- =?utf-8?B?a042ZTM2Tko2UC9DYkJBSFNyaG0zREZsZHdOK0lPK0dKeUVpblU2ekRjdTlt?=
- =?utf-8?B?L2M2RUlLdnpPQ0I2SCtSSDVZYnN6SXFxTUd3alYwK3N5OThUZ0JOK25XUVow?=
- =?utf-8?B?WStvUnFvcGkvS1JVcXlmQlNMTXVBaFExSklLNHVxaUtjYkpTbnZ0SGJWcXI3?=
- =?utf-8?B?SFV3QkE3VDJKbUt6YjEwYVRCT3ZLdVNKYU8vZ3dhZGVVbkptR2p0QnBRaXoz?=
- =?utf-8?B?UHBKNEtwWGFCb2JsbElyNmxDSHBvbFdpRzgyWnZYaUY1QlpBNVdYZXhGVFdC?=
- =?utf-8?B?T2VlMDV6a2F4bjQ4U3dDM0p2ZEl2UmMrcTBacFM5Q2VKZnNpYjZidGZSZkx5?=
- =?utf-8?B?RE14Q2N3WWZIcVVpVEtEWTZUcE1GZkVjOGt3RnNUWDlKdkZSMHJoVHE0cDJR?=
- =?utf-8?B?Zm9qNVFMMThod1dlU2MyZmtqSDNPT0lCdUxva2pMd3JNS05UUG1ERnE2UlRH?=
- =?utf-8?B?TmI1Sm84ZVNhTXladUppajZlRTRGS1JBRC9uOW4vSlJrbmIrbXhycHo3UU5Y?=
- =?utf-8?B?TnErY1A0cGNBei9haWJGdmZhZUNES0cxUklFdTkrYkVRazBWWFRWYkhYSU8w?=
- =?utf-8?B?aTk4K0ZNOXNiOG8xY2VvYW9uZThNUUlZNUVZUExWalhBQ204VWJaZHRVcVhp?=
- =?utf-8?B?VTBieS9pTmdFb0h6WThUTDZQN2ZlcXQ1V1ZFa0xSKzV5YzdvZDByanl2WHF6?=
- =?utf-8?B?YVBnNzc1aGNXeklnSjVYbFJlampROXJWMlR4RkxWUzZLOXFyY3RTMzFQOEU2?=
- =?utf-8?B?K0lKV3FrRk9iZUQwQ0phdHg4eUVBZHlCaEJiWWZXQk9lamMxUFNMdFZzc1N3?=
- =?utf-8?B?bE95bTlMalZIa2xhL3NHVFZDL2JybUErZjdESHFNbG9scWR2QjA3S2pnVzJR?=
- =?utf-8?B?Ulo5T2lpYVRVT0lBUkNrN2s5UEhEWVBJUVNiaHBHYUxXUEtZOS9yM1J3RWgr?=
- =?utf-8?B?QTRyYWt6YTFtY2ZrZ2FGZncwajZFWW9JVDhtSXlPV1ZqT1FrWmhMTFQ1OEpB?=
- =?utf-8?Q?7xD1w+nJCe2EU/hI=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 62326d7d-cb2d-4d30-e414-08df578f0124
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:59:42.1834
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pZIYj7yvBSUgvkVbLDGNWHOSSA/39mDmmsCp0wM64Z2NN2Gj8TtB+RkMgmDjMyhi19YJz/OJOPPxUtkTZFVnzIuDHk25AHhRqKq6MEv52GM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQBPR01MB10859
 
-On 2026-12-10 13:29, Sebastian Andrzej Siewior wrote:
-> On 2026-12-09 11:56:34 [-0500], Mathieu Desnoyers wrote:
+On Do, 2026-12-10 at 22:53 -0500, Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+>=20
+> Add a driver for the resets of the Siflower SF19A2890 peripheral clock
+> and reset managers. It binds to the auxiliary device that their clock
+> driver creates and uses the registers that driver has mapped. Where an
+> IP has a reset line for each of its clock domains, as the PL011 UARTs
+> and the PL022 SPI controller do, one reset drives all of them, since
+> they have to be asserted together.
+>=20
+> Based on the reset part of the driver in Chuanhong Guo's SF19A2890
+> branch.
+>=20
+> Link: https://github.com/981213/linux/commit/37c81bebaf54
+> Co-developed-by: Chuanhong Guo <gch981213@gmail.com>
+> Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>  MAINTAINERS                               |   1 +
+>  drivers/reset/Kconfig                     |  13 ++
+>  drivers/reset/Makefile                    |   1 +
+>  drivers/reset/reset-sf19a2890-periphcrm.c | 191 ++++++++++++++++++++++++=
+++++++
+>  4 files changed, 206 insertions(+)
+>=20
 [...]
-> The nice thing is that you used the same "thread|task" names in your
-> description of the patch and in your test. So I added
+> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+> index 489fafd6bbe3..d4b707505c3d 100644
+> --- a/drivers/reset/Makefile
+> +++ b/drivers/reset/Makefile
+> @@ -39,6 +39,7 @@ obj-$(CONFIG_RESET_RASPBERRYPI) +=3D reset-raspberrypi.=
+o
+>  obj-$(CONFIG_RESET_RZG2L_USBPHY_CTRL) +=3D reset-rzg2l-usbphy-ctrl.o
+>  obj-$(CONFIG_RESET_RZV2H_USB2PHY) +=3D reset-rzv2h-usb2phy.o
+>  obj-$(CONFIG_RESET_SCMI) +=3D reset-scmi.o
+> +obj-$(CONFIG_RESET_SF19A2890_PERIPHCRM) +=3D reset-sf19a2890-periphcrm.o
+>  obj-$(CONFIG_RESET_SIMPLE) +=3D reset-simple.o
+>  obj-$(CONFIG_RESET_SKY1) +=3D reset-sky1.o
+>  obj-$(CONFIG_RESET_SKY1_AUDSS) +=3D reset-sky1-audss.o
+> diff --git a/drivers/reset/reset-sf19a2890-periphcrm.c b/drivers/reset/re=
+set-sf19a2890-periphcrm.c
+> new file mode 100644
+> index 000000000000..db6b5bef30a6
+> --- /dev/null
+> +++ b/drivers/reset/reset-sf19a2890-periphcrm.c
+> @@ -0,0 +1,191 @@
 [...]
-> 	pthread_setname_np(t->thread, name);
+> +static int sf19a2890_periphrst_update(struct reset_controller_dev *rcdev=
+,
+> +				      unsigned long id, bool assert)
+> +{
+> +	struct sf19a2890_periphrst *rst =3D rcdev_to_periphrst(rcdev);
+> +	u32 mask =3D rst->masks[id];
+> +
+> +	return regmap_update_bits(rst->regmap, REG_RESET, mask,
+> +				  assert ? mask : 0);
+
+	regmap_assign_bits(rst->regmap, REG_RESET, mask, assert);
+
 [...]
-> So that I better follow the threads while tracing them… This also
-> matched with my drawing :)
 
-Good idea. The next version will take it. start_pi_thread() will take
-a name. Each case will name its threads after their variables, as you
-did: "o", "w" and so on.
+> +static int sf19a2890_periphrst_status(struct reset_controller_dev *rcdev=
+,
+> +				      unsigned long id)
+> +{
+> +	struct sf19a2890_periphrst *rst =3D rcdev_to_periphrst(rcdev);
+> +	u32 reg;
+> +	int ret;
+> +
+> +	ret =3D regmap_read(rst->regmap, REG_RESET, &reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return !!(reg & rst->masks[id]);
 
-Thanks,
+Would instead checking for (reg & rst->masks[id] =3D=3D rst->masks[id]) be
+valid, given that they always have to be set together? If so you could
+use regmap_test_bits().
 
-Mathieu
-
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+regards
+Philipp
