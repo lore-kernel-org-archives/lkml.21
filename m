@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980760;
-	b=H2/YIWBMxbJUsDOuXENX25pksVsyyzplUjfx6WnYrXPaJTp8ZFzi3h8TpzvPZ6DymtRD
-	 nO5sj4G6l0K4EtAALCKizbtFnXGFw8B2gahomsKRngbSOGYs0OT4Q659sdADbvc/0QT5q
-	 5WSsXdxd9aVZw8ZcI6K2TCOOZo2y4OsHXz2H5i8HCioEmMD9qIyaCZ7Y3CJHhEEHnGy3K
-	 kK4Sr9M3wriAR0UMuygKG/1AzIXfNgwkpI920Fzwu5Va3Ck8n1f4R+07RGKyzoo8o++/A
-	 hU/AHhOuvrCs9hhQpb6h+LmZJFOIaycibuC5QGqrYDpon2eUvbw9ZOs1DdccpurQPjA==
+	t=1796980779;
+	b=rsq3JbsMt+lnkFDwl5CjMR7nf9caWQlGcsCf5A02Djl7l8WmdtB8H0J+8Yj8SavA0bLD
+	 tP0814pUZR3adr7BOatxloIYX6Q82mBwYacOXi59B/SHuQa7v19d/ZacZ0cIqzFoGqVKd
+	 cf3Q78W8e7WIEPaIQeAuHkvX09hGYCTEQkei+5/wTfZVraqhiaTcQ5zdHvRMdZhQk8kVd
+	 i5aSQXw7miQ2Vjg62FXUATw94HMflvgP++9Nj+Hf/YR+PF9D2JyWQDbBsCx62dmdILIyh
+	 QzWQmFBcOwLvvLxgyvw5EOiEexPS1vrLnwkXlERe4JGPodckHpr6J8FtqUvh7mpdXDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=152vXEMgE3NjfvCTnYkNUX8WNJbjDzqe+hBYyDlL098=;
-	b=eduJYMLWsnygDj7JzufnDFQoeSnK7L7mJx1XIB7or6b5lttbB/YkMCMZb0q/EtTAoFMO
-	 hP1p2QY5NUpdWkLs5rHepK2LEE6zZk/5+7fdjT9SRW1AHAHH1fQOzxo1SrJ6h7xRqu/Wb
-	 GPH3lyhtN8hBPquDuxsnuzPO6LiOr+txXiraGU882DKSCnxROxcD60lO+9W6Wd2AMWu8v
-	 nv/idBXMv0Op7qyYpNJQRhToYkAYyXwUcIomD1Um9Db4acXOlWj4yRYo+0c9n8tvx6LDl
-	 M98sqZ72Fotsk2JZdyAYq19ys9O2TERIahts2vXWsWJeALSawKBv/H8NCL4qOMPqOmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980779;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=bUWvZKOWI1pIjV6eor+aSWN9c3TzY/7876KqkVzgkAw=;
+	b=qOWoWvxYm0BgIYOHhB1XxeC+DXBkVgVNSh5HEpp+pumBrHQb/I4Fy5vQOfl7oN5hOWdV
+	 ytl7F1vStdiDLCeyPzQFxLJxhjoaOhowWLBff/Y3S1IF585HnVWYAo5FI9e/36EgU6BY/
+	 zpZ9Gq+fnqW3pQSMyG4k1G3ntsNSBiS1TL+MTjVXqnMEE4kf/B6KPqAZ5y2YYTU1+MFV8
+	 BwsTzE+IudWM0GSGeftkW9WrtnfwUiVbYVy3tRBoVYxQZ30MxqF4F5myOe2RPDxKx329r
+	 GJvnGczMNSb5eBEnYZSxMnaOT0dUyYu6tYzMw56Wv8qyrV/fcWG1t5n69mmbSMyuq4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7Bi19Fy;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BjLPQb1G;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997E0606A336
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 997E0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F61606A31D;
+	Fri, 11 Dec 2026 09:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F61606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s7Bi19Fy
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55abbe80d3so118564266b.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:19:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980757; x=1797585557; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=152vXEMgE3NjfvCTnYkNUX8WNJbjDzqe+hBYyDlL098=;
-        b=s7Bi19FyIO3ZTgHXGU6qiwOyV540ZsWL78tjKald1HRnJQmW3y74ja0ke6F/rSNhSo
-         WN95k8HLZcwlDn4UJKwSPbuzhivzIUQdiagM34vZSV3t7BW8JctW8KuBbhjq/O9jIwZ7
-         FJahwr0Y+TKE2kTHRdZktXUs/B8NxfmcKjt0nm9YBMcH0iM0IyTEek+B0VN7O4KOO2fr
-         PNKbP4yVeGSYPzX4BwMCbKGQc1FbKPZUqU5Z3vk8mCy9E/E65VZUAkvwq5UziuEMCFIY
-         blXRWd0q8P9r6b7dTor/Fsf1KqJzb0YbeU36hYIoayCEeaT1TMU5Dhbr7piXlgTB4M91
-         QGOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980757; x=1797585557;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=152vXEMgE3NjfvCTnYkNUX8WNJbjDzqe+hBYyDlL098=;
-        b=fxX5ox4ofEXhJy7+DOhJCY+Xpw3vcrbTEiCPjSiga7VNLPdOfUibQwRx9gqsQx8FoU
-         nsJg1EWh6HyXCcNOCeBBjm1No2uh0a6ot3sQwJP8hXRYk9vvdMtbEfWa7wUb4OL1xhj6
-         BPAdyIWBd+RaVzCN7epBkkFz9qRvtEmkeYowoyCy8ZfcqL55UiK9kX2rxjTGp7EAK3cy
-         CA4RttCMu3ySNX/XpX3RZOcBWwLB2mzVdeoWJJXU3lSdNl/ciH75X/C2oUsTPkGbC/jj
-         sK9cnuOyJHF8dJA96qc11QPJc2A7Gw1+/Ql/jLfRSn+9cFqCrKMvF39SjYN0Q4BPADno
-         bfNA==
-X-Forwarded-Encrypted: i=1; AL+hErFxvxx7R5H7kNgSKXx2lWJQp+bETjPKbF+pxnxwJZG+YqtLNdXV4syZ83vAXo5cQzlUFdKdRYi73seN7i4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QC8eSqJivvY59gjMPRwOaRYjKo1tsP7c3LPaen2aPOAHHWXhG
-	D1VeDo+t3e7xnBjdNMtS60LBwW8at7W31/KMrCBkwhnFo6UC3YQQwDMw
-X-Gm-Gg: AZFdTZeX//sUzL2eC2eLKhRsaIcD3s8CxoxiBNzCMa4q+hyhB44016+OE4GVifI8asa
-	KQuFsmm7UbsmPre5SA0507DStRE+m+kDuQAJBKU740rMtNsBa4psmILC1OOGFhLsQExewg1kw11
-	n0TmcqEXT0gEl6t9n/eEYAhrDujGZkavq/2Z0qRhbr86yH+ytca6Zwss15cBwseYsfLv4YTjV6H
-	22z+9HSNRlYu6T1Vq9DFCQsvyb8DPZgPVo+lh8ap9r3jnbLfaF0llhB90JFKAv3mtqVY26mSCE9
-	yRg2e9zK5PjsjNR48mapWIL+Ul8n3GiVWiaVYuvfu26n8XutzYCMvk/rMzw60t6OZamjqVfeQSV
-	xDuaSoCfccarjRzcfG1BdDfhWLv8d05H1fCjEFHZqGzkbLYWbvmIZADV+lpjTS95eLSrW+l1oEn
-	rkHkslGZN/UlLZ3n6TRoLbyXDT7ezmRfsT5tso1zUYqN+Vg0EQvZZNrsRsPAjh5uluwUsXTDBzw
-	iZuRepD0NJ8Ct8NhkGv3XLhy5ZXXdCJCsBt+/8HpC5nnrn2d2K9aJmcpW5CByzbba/qp/d23bCi
-	hYo4gI0SapRdV5DGZp6Sn6aEpjIbeuGbrWBmGHfGRutWEjvZ
-X-Received: by 2002:a17:906:9c89:b0:c55:4ffb:cd96 with SMTP id a640c23a62f3a-c55d10fabcbmr147064266b.10.1796980756637;
-        Fri, 11 Dec 2026 01:19:16 -0800 (PST)
-Received: from Air-pasichndev ([188.163.8.107])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc812dsm60074866b.77.2026.12.11.01.19.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 01:19:16 -0800 (PST)
-From: Andrii Pasichnyk <apasichnik9@gmail.com>
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>
-Cc: wireguard@lists.zx2c4.com,
-	netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4 1/3] wireguard: peer: free packets left on the receive queue on removal
-Date: Fri, 11 Dec 2026 11:19:12 +0200
-Message-ID: <20261211091914.20358-2-apasichnik9@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211091914.20358-1-apasichnik9@gmail.com>
-References: <20261211091914.20358-1-apasichnik9@gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BjLPQb1G
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096542ff;
+	Fri, 11 Dec 2026 17:19:34 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Melissa Wen <mwen@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/v3d: request the IRQ after the runtime PM resume
+Date: Fri, 11 Dec 2026 17:19:32 +0800
+Message-ID: <20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,91 +61,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2646696e203a1kunmcdbb3e50cf8d5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSENOVh8dHUkfGRhNT04aQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=BjLPQb1GFsUSMop9L7HwdFFmfoF/Ob7EvTUgjilRXQ3SNe7/BXlU/xZriGPt0A2rOTRcW+I+r1NwA9C7S/5AVesT4Bs85E4w1cYFZlQ7lJeXUwJ77srHHRG/xPgT8ZzJ8yy89kN33yrhnKJquZRhlIF4dBCFOh4ZursNatkE9D8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=bUWvZKOWI1pIjV6eor+aSWN9c3TzY/7876KqkVzgkAw=;
+	h=date:mime-version:subject:message-id:from;
 
-peer_remove_after_dead() flushes the crypt workqueue and then disables
-the peer's NAPI. Once a disable is pending, __napi_poll() completes the
-instance after the poll returns even if it used its whole budget, so a
-peer removed while more than one budget of decrypted packets waits on
-rx_queue keeps the rest there. Each entry holds a keypair and a peer
-reference, so neither is ever released; the WARN_ON in rcu_release()
-that checks for leftovers is never reached either.
+v3d_platform_drm_probe() registers the v3d_irq() handler with IRQF_SHARED
+through v3d_irq_init() before devm_pm_runtime_enable() and
+pm_runtime_resume_and_get() have powered the GPU.  A shared interrupt
+delivered in that window runs the handler on unpowered hardware: the
+status register access itself can fault on ARM64, and when the status
+read reports V3D_INT_FLDONE, v3d_irq_signal_fence() dereferences
+queue->active_job == NULL.
 
-This is more than lost memory. rcu_release() is what zeroes the peer,
-and with it the preshared key and the precomputed static-static secret,
-and keypair_free_rcu() is what frees the session keys, so that key
-material stays in memory. kref_release() is also what takes the peer's
-handshake entry out of index_hashtable, so the removed peer stays
-reachable through it.
+Request the interrupt after the runtime PM resume that powers the GPU and
+runs v3d_irq_enable(), so pending interrupts are cleared before the
+handler can be invoked.  Failures after the resume go through
+runtime_pm_put() to undo the pm_runtime_resume_and_get().
 
-Free what is left on rx_queue once the NAPI is gone and nothing reads
-the queue any more.
+The crash seen when the interrupt arrives during the window:
 
-Found by an LLM review of the peer removal path (Claude). I checked it
-by hand against __napi_poll() and on a single-CPU MIPS router (Realtek
-RTL8196E), and reproduced it with the WireGuard selftest VM (x86 KVM):
-remove a peer while a UDP flood keeps its receive queue busy, re-add it,
-bring the session back up, repeat, then run the selftest's
-created/destroyed object check. With 1 vCPU the unpatched kernel leaks a
-peer and its keypair in 25-40% of such removals ("wg0: Peer 11: merely
-created"); with this patch, 0 in 210. Patch 3 adds the loop to
-netns.sh.
+ BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
+ Read of size 8 at addr 0000000000000128 by task insmod/79
+ Call Trace:
+  <IRQ>
+  v3d_irq+0x22e/0x670 [v3d]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  b244_timer_fn+0x3a/0x50 [b244_forge]
+  __hrtimer_run_queues+0xf0/0x4e0
+  </IRQ>
 
-Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
-Signed-off-by: Andrii Pasichnyk <apasichnik9@gmail.com>
+Fixes: 458f2a712ab42b7d3615208862922dc35fe90ef9 ("drm/v3d: Introduce Runtime Power Management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/net/wireguard/peer.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/v3d/v3d_drv.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireguard/peer.c b/drivers/net/wireguard/peer.c
-index 1cb502a93..a1eb33b07 100644
---- a/drivers/net/wireguard/peer.c
-+++ b/drivers/net/wireguard/peer.c
-@@ -91,6 +91,19 @@ static void peer_make_dead(struct wg_peer *peer)
- 	/* The caller must now synchronize_net() for this to take effect. */
- }
- 
-+/* Each receive queue entry holds a keypair and a peer reference. */
-+static void peer_purge_rx_queue(struct wg_peer *peer)
-+{
-+	struct sk_buff *skb;
-+
-+	while ((skb = wg_prev_queue_peek(&peer->rx_queue)) != NULL) {
-+		wg_prev_queue_drop_peeked(&peer->rx_queue);
-+		wg_noise_keypair_put(PACKET_CB(skb)->keypair, false);
-+		wg_peer_put(peer);
-+		dev_kfree_skb(skb);
-+	}
-+}
-+
- static void peer_remove_after_dead(struct wg_peer *peer)
- {
- 	WARN_ON(!peer->is_dead);
-@@ -108,8 +121,9 @@ static void peer_remove_after_dead(struct wg_peer *peer)
- 	/* The transition between packet encryption/decryption queues isn't
- 	 * guarded by is_dead, but each reference's life is strictly bounded by
- 	 * two generations: once for parallel crypto and once for serial
--	 * ingestion, so we can simply flush twice, and be sure that we no
--	 * longer have references inside these queues.
-+	 * ingestion, so we can simply flush twice, and be sure that no crypto
-+	 * worker still holds a packet of this peer. rx_queue may still hold
-+	 * packets after that; see below.
- 	 */
- 
- 	/* a) For encrypt/decrypt. */
-@@ -122,6 +136,11 @@ static void peer_remove_after_dead(struct wg_peer *peer)
- 	 * here from process context.
- 	 */
- 	netif_napi_del(&peer->napi);
-+	/* A NAPI that is being disabled completes after the poll in progress,
-+	 * even if that poll used its whole budget, so rx_queue may still hold
-+	 * packets, and nothing reads it any more.
-+	 */
-+	peer_purge_rx_queue(peer);
- 
- 	/* Ensure any workstructs we own (like transmit_handshake_work or
- 	 * clear_peer_work) no longer are in use.
+Tested on the v7.3 forensic kernel (c03c1a14507d, KASAN+LOCKDEP) with the
+unmodified v3d driver reached through a stub platform device that models the
+unpowered register state and injects one interrupt right after
+v3d_irq_init() returns: without this patch v3d_irq() dereferences a NULL
+queue->active_job (BUG: KASAN: null-ptr-deref in v3d_irq, 3/3 runs); with
+this patch the same injection reads a cleared status, the handler returns
+IRQ_NONE and the probe completes (1/1).  v3d.o compiles with zero warnings
+in both W=1 and default builds; checkpatch --strict is clean.
 
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
+index 8d914dbc3315..8ca394c2e321 100644
+--- a/drivers/gpu/drm/v3d/v3d_drv.c
++++ b/drivers/gpu/drm/v3d/v3d_drv.c
+@@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(v3d->clk))
+ 		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
+ 
+-	ret = v3d_irq_init(v3d);
+-	if (ret)
+-		return ret;
+-
+ 	v3d_perfmon_init(v3d);
+ 
+ 	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
+@@ -400,6 +396,10 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 			goto gem_destroy;
+ 	}
+ 
++	ret = v3d_irq_init(v3d);
++	if (ret)
++		goto runtime_pm_put;
++
+ 	mmu_debug = V3D_READ(V3D_MMU_DEBUG_INFO);
+ 	mask = DMA_BIT_MASK(30 + V3D_GET_FIELD(mmu_debug, V3D_MMU_PA_WIDTH));
+ 	ret = dma_set_mask_and_coherent(dev, mask);
 -- 
 2.43.0
 
