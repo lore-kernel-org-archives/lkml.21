@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996239;
-	b=qWDsjtMAPAaQ66ZepR4YPXfOF3brKwlnQ1RSPLRtnHqZuksYiKm3EJDke4nqtAsWKUSy
-	 LvsimCZPDgXed6LAnE1fn2pDDha8mTOSqyeq0kIEIdInrMD6YrprIiQ5blT1sjSxQW+Po
-	 t0nx0j4bnDFiaUQXLmDac5nuW23AvNz8Zle/PTEsoB0jLSHhpQoBawVzqmNisMzh6kVOy
-	 yWazhyGnijyApJMP/ulnnVadGxtZp1C2yXM7bc0B8dGacqbhQxDpTVPQJ17o+ejl+6dgA
-	 C0g0t5qMQh5DxWLtfBICZZUc188G1e1kyM7lYsusQk6WT+clYHfl9O5pr4uAYBbW7lA==
+	t=1796996245;
+	b=uVtZozAnPLHoV1yte/+JCqhhSwr4jdvVzW7fkzE/2JVW4tjgjJHTC4XKE8keKvMaVp42
+	 W+MtmOXMyH3sjo8tHQrdxcphdPV7e7p6vuSpC5rBUFE4ofaDBPwr7HZf6XL2T3kg2XfwM
+	 QkVT1wS2PjetL5frtt+rYdDy5GBb+HLVJCLeBAwlThQbyFU+nRd2ytrVWxBSgUBjwsOIe
+	 +OYSrDcSFgMprGSfr3lry9tyZQ54Rbd/DYFFHGTAzaYvsuPdJnRa5F4nQOa5xr/glj168
+	 hOUCvFIOzE9kE9yWkVAGH4jSRkOxjKZ6iYRyq3ojwSlTgI0QtP3bzWs9uuTOhdJKsyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996239;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wsmSv3WAC/09neq3nXlHgxGF8MRyfv9VLrF154pdbbY=;
-	b=I9XT5Z6c6cq8PDtvJ6wNcmilKtV0HT0RP0cDU8l1v1o9O1kPfqLU5fvr51KtFgrFxB+v
-	 F4AVHjzZxtTHEXdEcgr/48b2eEG5GW564apt4Daj0Si7BWJ55PkreIm57JWEifXsfBtKi
-	 p1KR5COBosWEzoGKyK6B8rpdhUObRRf6Kd4rGNRAb6jDQ+B7kNnW5/I6kOGKHmHuOIkJ+
-	 gJaBv5S3OMBw/XojBO8bqg3o0hRAZ8jvrS4YWvhdpYm9jmofaT4jzF3KtpZii1MMVLac/
-	 1qUDwItSy5FkKFwu5HXMo++0P97FK9xpNF6y4FAwbXOYRJvEWamGTAOIzSwFMgjME8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6Lzz3YLB8CWQNFWFPCtD1KgYQCNGxc8ujQpRQAPNEGM=;
+	b=XoA9+x/9jf7Y2B2DHm7VlbuayocnBLMX6wBbcyQXUd+zk0lL5DSYcaV0WuzPCNZwrlKm
+	 1IwfMOcfb7PfKWwn6bvSeNwi6KW7UG13lBipUnMuYz+GIg1E6bWHkPZBkyD3gekVqQtpr
+	 2uw2qjM+OeTxEB7KoAgTZVpGbc6a4GeJVAEv9iyOpm9Q+xMNc7cLhk3sRPqvlYUzYNxCC
+	 77PLHxww8FH0eOd0z91g+YXOaIV2u7LIDCX5G+BC1eIzbeLea6Cp2nhHvOceQ7aI9oTz/
+	 FES0dQJqZcMlqkmObCIYfDK0ktkIvXrwW65ZtVCKF/oLziNui17lZkJOnhE9regSzZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0xu+YS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NXwtjFa7;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E62606A31A;
-	Fri, 11 Dec 2026 13:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693FC606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693FC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0xu+YS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64681F0092B;
-	Fri, 11 Dec 2026 13:37:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996239;
-	bh=wsmSv3WAC/09neq3nXlHgxGF8MRyfv9VLrF154pdbbY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bu0xu+YS5EOqqn1bislvVnvYBFVZQY7HpJDTQORdOHdadtm7O71yGvvlSvZiWz+rM
-	 v4oSuTRy1UX+awAjnD9WuYOVIyePFZT8Sc6/eHnqPND66FJWWXTYVYJaw8I7Lx4b9T
-	 9O6+sQMyi+PcZh3taZuL48S3ysa4/kMw3LR51AHbxbj9iZ2+OrurnPK6m/qHSaFLN2
-	 QWYYankVOFBSa+SIwVtA8aFDQa7KA/kVx8ZEQ6beUB4G0Lvi6biiH6Z65AlvNKuN0B
-	 fMzxYMZIJt13tuGJjvDwTV6IG3niNmnlH4mbJGoL6KdKxM275kPU2pSb4sPRV9p3pl
-	 LuRkN7MvTcNXw==
-Date: Fri, 11 Dec 2026 14:37:03 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Ye Liu <ye.liu@linux.dev>, Tony Luck <tony.luck@intel.com>, 
-	Reinette Chatre <reinette.chatre@intel.com>, x86@kernel.org, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Al Viro <viro@zeniv.linux.org.uk>, 
-	Andrew Morton <akpm@linux-foundation.org>, Alexey Dobriyan <adobriyan@gmail.com>, Ye Liu <liuye@kylinos.cn>, 
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-Cc: Michal Hocko <mhocko@suse.com>, SJ Park <sj@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Lorenzo Stoakes <ljs@kernel.org>, peterz@infradead.org, 
-	paulmck@kernel.org, mingo@redhat.com, rostedt@goodmis.org, jpoimboe@kernel.org, 
-	mic@digikod.net, tglx@kernel.org, david@kernel.org, linmiaohe@huawei.com, 
-	nao.horiguchi@gmail.com, rafael@kernel.org, gnoack3000@gmail.com, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, rcu@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn, 
-	chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org, frederic@kernel.org, 
-	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, josh@joshtriplett.org, urezki@gmail.com, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, paul@paul-moore.com, 
-	jmorris@namei.org, serge@hallyn.com, pavel@kernel.org, lance.yang@linux.dev, 
-	mhiramat@kernel.org, pmladek@suse.com, longman@redhat.com, 
-	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com, qiang.zhang@linux.dev, 
-	dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com, james.morse@arm.com, 
-	babu.moger@amd.com
-Subject: Re: [PATCH v4 13/15] fs: convert process/thread iterators to
- for_each_*_rculock
-Message-ID: <20261211-erfunden-konflikt-hartgesotten-ef2aa0e00025@brauner>
-References: <20260921092101.89285-1-ye.liu@linux.dev>
- <20260921092101.89285-14-ye.liu@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NXwtjFa7
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1e7e3d078so9570495ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:37:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796996245; x=1797601045; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6Lzz3YLB8CWQNFWFPCtD1KgYQCNGxc8ujQpRQAPNEGM=;
+        b=NXwtjFa7zFmQpBmCK1qu4iLhDmbjkC/mTGW011xLpOp5puPjGo0VCaZQogxbCOxE4g
+         Kt+hHGCj4fajrNWEaoIe5Sl/iXiazXIwZyTcQoNbCAIexlRs51chMn6sgKAZrAUNMhv1
+         lKzR7rpNgygRb6v9dKTjcoT6iPAcN7lXl2FlWTQLoRhVCaaEGqvqDXhDM+pUoQj0lx9R
+         fox86+QRvmvCp6Rnls02t4C1O9r5cVxwXcm2Kjh4zW28Szj/Db9uJ04TBDoH3HJ6kvxb
+         phkVCEYlphsAZoCFNquwm9zUBU8qihFCajof6scv7RvVgpr0QIQyJkL+hDBzG353BYsj
+         c+zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996245; x=1797601045;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6Lzz3YLB8CWQNFWFPCtD1KgYQCNGxc8ujQpRQAPNEGM=;
+        b=X/bfl3ITSIKEfpYnWRuHe5JJ/7kF/ad1n6P6ls8FBe7LsJYbGsxfjYS7rqf2gyPb0G
+         WkiV9b0YPWQJnLPeS3RtCz9AWfJOTESKSQuclV0tvh9cvb4qixtU5DWvrWgWMyOTxjvy
+         RPZt5z3X8AtKylqJqqT2G67lVjjhtdLDPT76Dd0ff3bQOUy1y5z19ZcgtlyL7MLWNnl5
+         k/LCMtW0aaFHmoZ+IBUD8rJPy+TmQbD28KoMziGq9Xh11AuIryeFRKWVHvcDdSkrWbpG
+         5GplG3LEJkVG01GZRukb/8kbosslXwTcpBKAfvzJf5mMhHXwXMWE2dZ4xcvw6Bd8Bw5z
+         o45Q==
+X-Forwarded-Encrypted: i=1; AL+hErGgBghxKSqby/A6DOa1CulCcZWUBjs0jlivkU3IfU2fRtcpyzZfpDj8+qMihoNrDFNT2GEZPQEmzf98AU0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFuitRBdd8O96XEyzto8wJ5u8fD6Pe5ScRAgE4is+8ckwFBK5w
+	sNT2PCZECc/in1g3Q5r9OpvqQD0XGayFKmSdvyRKY6xAnBYSvXAfJoiJNMkHA6A5EOuJ9JgLJqo
+	MgeMuww==
+X-Received: from plrf8.prod.google.com ([2002:a17:902:ab88:b0:2f4:7a28:18eb])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e745:b0:2f1:2d37:6e93
+ with SMTP id d9443c01a7336-2f47ba14532mr30073215ad.45.1796996244362; Fri, 11
+ Dec 2026 05:37:24 -0800 (PST)
+Date: Fri, 11 Dec 2026 05:37:23 -0800
+In-Reply-To: <6b1b830b.a1cee5ca.f58e.0001.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,15 +77,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20260921092101.89285-14-ye.liu@linux.dev>
+Mime-Version: 1.0
+References: <6b1b830b.a1cee5ca.f58e.0001.GAE@google.com>
+Message-ID: <axv8k3haUkzdXGo4@seanjc-mac.roam.internal>
+Subject: Re: [syzbot] [kvm?] [kvm-x86?] WARNING in nested_evmcs_check_controls
+From: Sean Christopherson <seanjc@google.com>
+To: syzbot <syzbot+88fa0dd41fb7ef4d9f47@syzkaller.appspotmail.com>
+Cc: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, mingo@redhat.com, 
+	pbonzini@redhat.com, syzkaller-bugs@googlegroups.com, tglx@kernel.org, 
+	vkuznets@redhat.com, x86@kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On Mon, Sep 21, 2026 at 05:20:59PM +0800, Ye Liu wrote:
->  fs/proc/base.c        | 4 +---
+On Thu, Dec 10, 2026, syzbot wrote:
+> Hello,
+> 
+> syzbot found the following issue on:
+> 
+> HEAD commit:    a881f0a88e12 Merge tag 'erofs-for-7.4-rc7-fixes' of git://..
+> git tree:       upstream
+> console output: https://syzkaller.appspot.com/x/log.txt?x=13b2edd9580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
+> dashboard link: https://syzkaller.appspot.com/bug?extid=88fa0dd41fb7ef4d9f47
+> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=101983d5580000
+> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16a8687d580000
+> 
+> Downloadable assets:
+> disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a881f0a8.raw.xz
+> vmlinux: https://storage.googleapis.com/syzbot-assets/cae3433a54c1/vmlinux-a881f0a8.xz
+> kernel image: https://storage.googleapis.com/syzbot-assets/0b32c5294f85/bzImage-a881f0a8.xz
+> 
+> The issue was bisected by AI to:
+> 
+> commit 3ff8a13d41b283932ec6ac692c6def22a157269b
+> Author: Sean Christopherson <seanjc@google.com>
+> Date:   Tue Aug 30 13:37:18 2022 +0000
+> 
+>     KVM: nVMX: WARN once and fail VM-Enter if eVMCS sees VMFUNC[63:32] != 0
+> 
+> reasoning:      https://syzkaller.appspot.com/ai_job?id=4a916278-56d5-4076-9063-8e004ee8a29e
+> 
+> AI-generated root cause summary:
+> When Hyper-V CPUID and KVM_CAP_HYPERV_ENLIGHTENED_VMCS are enabled on a vCPU,
+> nested_vmx_check_controls() unconditionally calls
+> nested_evmcs_check_controls(vmcs12) even if the L1 guest uses a standard VMCS12
+> via VMPTRLD rather than an enlightened VMCS. Because
+> nested_check_vm_execution_controls() only validates vmcs12->vm_function_control
+> when SECONDARY_EXEC_ENABLE_VMFUNC is set, an L1 guest can load a VMCS12 with
+> arbitrary upper bits in vmcs12->vm_function_control while keeping
+> SECONDARY_EXEC_ENABLE_VMFUNC clear. When nested_evmcs_check_controls()
+> subsequently checks vmcs12->vm_function_control >> 32 using WARN_ON_ONCE()
+> instead of a normal consistency check (CC()), the guest-controlled value
+> triggers the kernel WARNING at arch/x86/kvm/vmx/hyperv.c:189.
+> 
+> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=88fa0dd41fb7ef4d9f47
+> 
+> IMPORTANT: if you fix the issue, please add the following tag to the commit:
+> Reported-by: syzbot+88fa0dd41fb7ef4d9f47@syzkaller.appspotmail.com
+> 
+> The bisection result may be wrong.
+> If you agree with it, please also add:
+> Fixes: 3ff8a13d41b2 ("KVM: nVMX: WARN once and fail VM-Enter if eVMCS sees VMFUNC[63:32] != 0")
 
-For the procfs part:
-Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
-
--- 
+#syz fix KVM: nVMX: Do eVMCS consistency check on VMFUNC controls iff they're enable
