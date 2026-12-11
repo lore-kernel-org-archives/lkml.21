@@ -1,78 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953576;
-	b=etySUJySsa/NiWaZnOk8AlljbXhAsrHkj4yCw87Pw9wccNFAaH58nuBWOo5iUGf4oXs9
-	 8NFuQib21ifBsCawrW5/+1QEr1htEP6tHqdrkv4BMKR0p1gJ7Grpksil0caiw750bN2M5
-	 qOfo9vW2J3NTb0BiTVIlrK0sgBJ3hhukQJ36ZMCPgHKDf5NX67yjO5vqlJijEng/7M+31
-	 TBBcy3J+/xG9wL0AO96sNo6BT76fUOh/2olGlbYLKWvPgVqoRnlhkpP9jO56KK5/CHYoA
-	 gGc5jEVMfL3UdM8obHAhIX9zz9smB0wKdvu76hM1H81Qk2tnKPTKo4H9aMrBOLsqk8g==
+	t=1796953591;
+	b=EeedL8J5KmxINQtOR3/DihfOezsvo3sTpjdLJ4YD8SQzsohUZ4ppameGE95MzFrs+gfs
+	 j8wVgMZ2kNuwfmr95dVtd1CGJry05XsUwguKEdXlLVtVXGv5NVpnyMicBYVmw/C92Bwvf
+	 Ub8YZWihYh5VKqoF8rw4Sf1cKTVM7piqvuPb6ECLoT8aDqzLSU8aXMmwuODdDStOfq3GT
+	 vaMhpVHC2fY4BROQIjJUpL+YWc4HvyHYyN/BH82kSabvSy39MCdWW6vtnKsAKU9Q87/Mb
+	 ra3dqegxpNiqXQ4sJjG0/7QJk743JdP7FywYuT/YJDjaxCTPM+BQ5FHSI6RLjEjaiXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953576;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Date:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=Xks+LROJbiU/GEmRzu9FkfrnUKx8jNpzQCivRaKPUTg=;
-	b=rhTZuRPwpbt36qrG/dddna/bso4/JK+iykIVMnEhT1pih+SO972UJ5HHWxYyxCSv18P1
-	 EEv/TT6MPkgU+s5fXr29lbaOPDnyCENQZAfeEy+07vSVq1ARwfVcIPYnPOydeXy4jMIly
-	 b4l7nWz8OdBtQgw5kwXgE6LRatTaXY21xVimOCwqptH+eCx2HAWE/3Y5oR/Plqe3VACaz
-	 TngQEGRyWW6fjtVINIlNKcTukF5PrbiaMLCUh7YYF+fYMXR7b2xrQuvqYrxZJgwMyQniW
-	 7S03HcY0ODuC9YdLQ9ybGUW7wpz1bz9K/mbfGbN0YzLzbQcNDosyNqPslnusRfTGIsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953591;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=jsOFkVo2ZBnQjEpb3m99MR+12J3l/zWKT+JpCKw4GWY=;
+	b=tEiRD1M1+bUI5cHj7d2X5osxcLNAUSt2PPcKNciWiBLnF/dtRW+hFsWdYGgdIxiTayRZ
+	 pf+mnVQ86Vfh0V+S2ZpoVaERl+PQp+Clvq741dnDnOuxQW+xFWvdQs6ZlJO1dCtX9BeyB
+	 M64u2S62KPeGWIb7PAkiMgLQrJ8iBng5OqlgMffu8Mn4qiSlPCt9IkOVgsw/d4xv4Pp3o
+	 W/qbyZmBT+5iVspYh1nwlwhQwg1ubTxJVYJJsaiLIj+1qZEKqzBMdoeAWKFuEy6raV4k/
+	 94+SnsSdSk2JiBRmxUUeIZoS5AoRAxIzqE6dISXF3ED2VI7SweBhv1cRlIok29hSAjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ktxHXm+e;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E506C606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E506C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=gZqH3REW;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF2C3606A31A;
+	Fri, 11 Dec 2026 01:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ktxHXm+e
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHnshw311742
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:46:14 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=Xks+LROJbiU/GEmRzu9FkfrnUKx8jNpzQCivR
-	aKPUTg=; b=ktxHXm+eB2uaiXy6GKu0yqTOgaF7s1OvipmndrFWWwghqSMWZYDxM
-	w+PqxYPGrc7F92dhKoSYjJxspbT1o3h0U5ciDxiMUg5RJd4lK9A0ddcHezD522a+
-	juB7f3k9H6vToUfq/hKPd/hIeKwRM++U4Sl3F5S3z526B/oXmXZQdwk3aqOoIDex
-	RZT5xwVjBd1khjfpq8x7L2R4tH/+x2TH60MIoQzoRLw+uvO3HoUs+TqdIROGjR+T
-	86LQAe+eLKiuhmlR2j4d3dmMl5aCB4vRHmAr08a746m6ee7jF229DVv3ZzMp0VAU
-	R2T57CWn8SgEXo/iLUc6lPqrahBJ2RjPw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfsq56707-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:46:14 -0800 (PST)
-Received: from twshared53479.51.prn1.facebook.com (2620:10d:c085:208::f) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 11 Dec 2026 01:46:13 +0000
-X-ThriftRelayHost: devvm45918.cco0.facebook.com
-Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id 0A00A3176920B; Thu, 10 Dec 2026 17:46:10 -0800 (PST)
-From: James Burton <jamesburton@meta.com>
-To: Ian Bridges <icb@fastmail.org>
-CC: <mike.michalo@gmail.com>, <linkinjeon@kernel.org>,
-        <senozhatsky@chromium.org>, <tom@talpey.com>,
-        <chenxiaosong@chenxiaosong.com>, <ematsumiya@suse.de>,
-        <linux-cifs@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/2] ksmbd: add AES-GMAC signing support
-Message-ID: <20261210155853.54c49c62af02@meta.com>
-In-Reply-To: <20261103171742.18816-1-icb@fastmail.org>
-References: <20261103111453.84804-1-mike.michalo@gmail.com>
-	<20261103111453.84804-3-mike.michalo@gmail.com>
-	<20261103171742.18816-1-icb@fastmail.org>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=gZqH3REW
+Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 9477D20B7167;
+	Thu, 10 Dec 2026 17:46:25 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9477D20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796953586;
+	bh=jsOFkVo2ZBnQjEpb3m99MR+12J3l/zWKT+JpCKw4GWY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=gZqH3REWoaOh9GSdr08AROMwLL/Ey1+Wa7qcFzw9xYJowFDBWAugeoVZ2Pn80llO9
+	 b7KA8L/MM7b9w2M+gGWO3kI3iWlaPqDxtwNUyiQ8gTKbcKCy1RhaPTOayJiqpNSB6i
+	 mMoohwnp0vyuoN3eVCrNF61OlTthNqyfhJrg1b70=
+From: Mukesh R <mrathor@linux.microsoft.com>
+To: linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-arch@vger.kernel.org
+Cc: jgg@nvidia.com,
+	jacob.pan@linux.microsoft.com,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	arnd@arndb.de,
+	mrathor@linux.microsoft.com
+Subject: [PATCH V5 0/5] Hyper-V: root VM iommu kernel only driver
+Date: Thu, 10 Dec 2026 17:45:51 -0800
+Message-ID: <20261211014556.972667-1-mrathor@linux.microsoft.com>
+X-Mailer: git-send-email 2.51.2.vfs.0.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,44 +75,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 10 Dec 2026 17:46:10 -0800
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwNiBTYWx0ZWRfXxAYrtgjrDdop
- bkhZQSxrXz1kMvVPt+KGd6RbIup8tJQCzVFXeVD09fFnt4XuM201X2lqK/cfeJ7amakHeUs7nFG
- l+IspDOfJNwjuJzJHLZi6StOf1D2rsU=
-X-Proofpoint-GUID: mFkw8hmHDEEA0Zc7g-H94eKgjtoUJUTp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwNiBTYWx0ZWRfX5flkFE1Pbl7g
- dLL9qufeAtypEIJhQ5lcaDRrf2A489CePiIJxlEObVRE/TRb7iW04/yTghN2HgCg94UpLQATduv
- vROaC744hzC+qAMqEpuuWHEv+npD8TulZkSshYnD77+ohq6k1yio4yIvrGky87paKNMa7GA2rp7
- +m9P7gmOQeY8zK3OoNAjJpw0VOVY/y4PKaQRVe7O+S+99QszV5h3ahYRfpXrra80kJA4F98Kwq3
- U281qcBwByqv2B5EvGHUF+HEIXE46FRIcIQxgWlG2iW7AdUg9aLq8Zc0I4dlQJsCSE8aMnTq0N/
- jYJ0Zm7cfvVMI7nympyXATs/eJVUCWpRyigBreREX+uH0hsyvDJF40foA5vM+kI6JgTFjISJq3n
- fQs7kpWDPaRvwoMuUWIM0FWaCUskSqJjCorBHT+QHHVvk1iJ9wd4kdYChQwUZ9FXECVERu1sfg7
- +aX/ktv2E8wb/nJaoqw==
-X-Authority-Analysis: v=2.4 cv=SZdi5fRu c=1 sm=1 tr=0 ts=6b1b55e6 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=hGzw-44bAAAA:8
- a=FMa-wb9QxI8EZPyzGBEA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
- a=zZCYzV9kfG8A:10 a=HvKuF1_PTVFglORKqfwH:22
-X-Proofpoint-ORIG-GUID: mFkw8hmHDEEA0Zc7g-H94eKgjtoUJUTp
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-Hi Ian,
+This short series introduces hyperv root VM iommu kernel only driver. This
+driver acts as liason between the hypervisor and iommu layer. Details are
+both in the actual commits and in the comments in the file implementing it.
 
-Samba's 10 December 2026 advisory for CVE-2026-126983,
-https://www.samba.org/samba/security/CVE-2026-126983.html, describes
-the same two problems: signed error responses to unverified binds, and
-nonce reuse across multichannel binds because the bound connections
-share one signing key and restart MessageIds. It states that the bind
-case cannot be fixed without a protocol change, and Samba removed
-AES-128-GMAC from both client and server. If ksmbd adds GMAC, it should
-land only after the verify-before-sign series and with the bind-reuse
-problem acknowledged, or not at all until the protocol gets a
-per-channel nonce.
+Thanks,
+-Mukesh
 
-James
+V0: based on upstream hyperv-next commit be0cfab740e5
+
+V1:
+ - change order of lookup tree deletions to appease all AI agents,
+   carving out hv_iommu_hyp_unmap_pages() from hv_iommu_unmap_pages().
+ - change unique_id to ida subsystem management so we never ever run
+   out of domain ids.
+ - change hv_max_iova_width to hv_iommu_max_iova and generate proper
+   mask.
+ - some other minor changes.
+
+V2:
+ - Add patch (0001) to allow gfp_flags to be passed to deposit pages
+   function.
+ - In last main patch:
+     o remove hv_iommu_setup_skip to skip devices being managed
+     o remove hv_special_domain()
+     o Add comments around pgsize_bitmap and IOMMU capabilities.
+     o Add to lookup tree before mapping iova in the map callback
+     o Unmap iova before removing from the tree in the unmap callback
+
+V3:
+ - Rebase to rc1 tag 6628e7d4c6b2 which contains both pviommu and the
+   deposit memory redesign patches.
+ - Add a tiny patch to rename hv_iommu_init() to hv_pviommu_init(), and
+   only call it for non-root.
+
+V4:
+ - Use gfp flag in add tree function instead of GFP_KERNEL.
+ - Check for HV_STATUS_DEVICE_ALREADY_IN_DOMAIN in attach device.
+ - Don't call delete tree if unmap hypercall failed.
+ - Don't print error if map device pages hypercall failed with enomem.
+ - Minor comments fixups.
+
+V5:
+ - Remove obsolete sentence in patch 4 in the commit log referring to
+   "check for null iommu_init".
+ - minor changes in patch 5 to address review comments.
+ - Change prot setting in hv_iommu_map_pages() and add comment.
+ - Return and don't free if delete device domain hypercall fails.
+ - rebase to master:e844957d87c0
+
+Mukesh R (5):
+  mshv: Add gfp flags to deposit memory logic
+  PCI: hv: Export hv_build_devid_type_pci() and change return type
+  mshv: Import data structs around device domains from hyperv headers
+  iommu/hyperv: Only call pviommu init on non-root VMs
+  x86/hyperv: Implement root partition IOMMU kernel only driver
+
+ arch/x86/hyperv/hv_init.c             |   3 +-
+ arch/x86/hyperv/irqdomain.c           |   9 +-
+ arch/x86/include/asm/mshyperv.h       |   8 +-
+ arch/x86/kernel/pci-dma.c             |   2 +
+ drivers/hv/hv_proc.c                  |  20 +-
+ drivers/iommu/hyperv/Kconfig          |  13 +
+ drivers/iommu/hyperv/Makefile         |   1 +
+ drivers/iommu/hyperv/hv-iommu-guest.c |   2 +-
+ drivers/iommu/hyperv/hv-iommu-root.c  | 607 ++++++++++++++++++++++++++
+ include/asm-generic/mshyperv.h        |  17 +-
+ include/hyperv/hvgdk_mini.h           |   4 +
+ include/hyperv/hvhdk_mini.h           |  15 +
+ include/linux/hyperv.h                |   6 +
+ 13 files changed, 688 insertions(+), 19 deletions(-)
+ create mode 100644 drivers/iommu/hyperv/hv-iommu-root.c
+
+-- 
+2.51.2.vfs.0.1
 
