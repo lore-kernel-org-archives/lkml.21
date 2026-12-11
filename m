@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951112;
-	b=ek/F2+jM8aU2LXk0G6c1mbHzR/s+CQcgLHu5zHmvdksyTHLvtszG5BMFJwlE6fbuE2Mq
-	 2LtBXbYvc2SxLEHb3i1llRVzS/rspMEUr69iLxyTdngRsHcipZb/r4HS2pcomMtrW0Fvk
-	 vqox0fKOs0HbOSccCVdcQhKMn0H4+t2u2IE0Qc+3KI1zEwmJ6lEvfhkF815zrbCKOKCfR
-	 afEpSlOgQhElvlGI4lUBeJPfyLaqyzV7rObDUTThosHlJ76OXP1Zo+MPPC223DFBzvlT5
-	 8qdxHVldwm4tMkaCrOku30MzbliYrukvDhhUEhibSoml7XRmeT9Fn5iPQDd9f5k0sQA==
+	t=1796951113;
+	b=3zbpik4Uyt3Eta2/ghgNUXDcd+ZKXJCj/cESfQFbS5694KYPT/3/kPf9a5vPmx5U62p4
+	 r42MWydA+DvVIZ/KEdhQOvYQ62T0a625veNf2R0MhZJTpOqz+OICaOIjhIhnyEidH26/G
+	 ix8eZ1sIIYDLAvHnZk0Q4Ss2D63xgOV3tDmVKf3lHfd3Wil+iIhfrTfAP2rL1WvPIBBfY
+	 fSlFLE+lUTe1JbIxLREEqkhB7qrdRxzGcGe8kwJgvbpS2a9fR+/jbInyqezidNVx+pa/R
+	 6AtnJUiK0SL2k0LlEWONXu5V22vH6TbPTIctfTxxv2QBiOIrFLJTcNL7UaRY1IoR0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951113;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xUzfDz5LAw8Q2fta8H2NStNgp6LDWQ5tIQhEBiHqQDo=;
-	b=yWqR7PbYHVSkvgvFIpkccZYeubPeg84fIQUH9J4bTnLJtwBQbB6UOYz7ewUzl7nTj2th
-	 iiPahge3tTWtPN4WtnkyWmNmvLFLCP/bp/puGUwQlugMGlY2z0LsihXR+VgzsZrSi3UzE
-	 QlFUp1UgJbGQb+HmSjnZXOtHwTVaRQJOCZQMKnPMBqwv6JSODRx2vM89drXHTkQJaOtra
-	 23OHtkEOUiIWNsXPcNtwWwkhy/UO3ioyqilscZpbg8HIA7Ht2PJYDdkTkqvfQ3L+8t2dG
-	 fVQ5O8uvPNVgeYhJ07nqqvhjQ6MarTmsBeBY59+n0/Z9054If5udVV0KVvIYlFpht8A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0Yhf9e64Tuuex9+n8fq0/CD0nTXr9WKgLGbUzrZvy2Q=;
+	b=A2FXukLOrYDDJfnadknNMTQhCoOXCuA4WvAYK37f3i6zH42Q11WsHoxAUBGSlnEGHy5H
+	 ZqqZMwQFllhVvb4+8p/LJUYgMXIzwGehYsJACwHRrOQ4KmYC65S4bZjfyH6h7DKCARm8s
+	 On/cECW+QBH+BIGBuH4iXVCv4J9m03G4bwqh82WCuhGn3oQP1cHhfgQ8nqT2me5Eq59Di
+	 5GPF4svMJ1BXmyYIqDSS+L6okoecPMyg/BLLNpLsmvei62OESOURX8QKIrqY20pulDsw0
+	 ITUZHo5Th1yJaCZGDz5fohORONb6PgwrtRg4A0WdOcvR9AkofnKqKlfgrs00eIs9hCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQ5nxcXs;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxdBx4jo;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF44606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF44606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4773A606A33B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4773A606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQ5nxcXs
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so39364a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxdBx4jo
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce14634f546so39239a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:05:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951111; x=1797555911; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xUzfDz5LAw8Q2fta8H2NStNgp6LDWQ5tIQhEBiHqQDo=;
-        b=SQ5nxcXsyFLxbciMNtH1+vf3IgBjbq4UuCTaA0tlIge3Lit/7tgQo/W57MvjqN91aI
-         ivw4E34Swz3ffp2El5fo+SWlL/0DIaJKoHhcgLZ9ysJfMONPIlWJFiHXZ5JkJRNBED5Y
-         Iumhyzn8Hwn5yL4KLwIfyk25QtViBYFLEHu8MJROuKIEp5AiUoEbP7+ownC+QR3vkVPq
-         pDK/XeQfE+JLRJYwUWCi8kx44HlYhu9VCLDbZKRCRK5JeShPGk2lRKuajw734Lhmsw9l
-         suV10hbJR4nyY21/jUv7nGH/h8XpRnu3Y2GZwMTggBNz2Mff8Fd0oNmqqPODisjoLHB2
-         rduA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951111; x=1797555911;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796951113; x=1797555913; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xUzfDz5LAw8Q2fta8H2NStNgp6LDWQ5tIQhEBiHqQDo=;
-        b=0Q0gxuX80DHOBT9IMCmOeM0LNdUqWWkoQhYbVX5YY8iTQi4VjLnJS+q2tCLiRGlgu4
-         6DulyV0jrV73lwxvvR8Y1wDby7W3xeZbqjw1WklOvvVIH2WNXSbnViBWOqMu1XnBvHuN
-         GnVEIb6EjkmfNE/7UWtzxoTc0UA5XGUgrTSj5h+iAasnFuANOsIIc9KXX9j2XpbHRgyc
-         YSxBgihwESgq/PIHSi79bfd1e0Je2qb+hYlwRuHDPggp6LJJ/nzUZMIUfbyYb7kWclsl
-         QJ2lOd1d3TkG4RgbQ/n+ZvPc/5O+Dazj1Rg5vQUqL9ra+cFYnluJN4QyTjX4LzEA94OG
-         dPQw==
-X-Forwarded-Encrypted: i=1; AL+hErGBvtzZA5iCjz0VjCdvpRV4cmpGhsjEuX4FnezFnxj05VLSuogYqnHkDZ+n8ZTm1ffGCI8/sRTKse8fIvY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+7fCZeOruVhE9Qx/POvrNPI2asJD+nH941iZgMU/f/SEg8FUz
-	XPU3kKQUn5HB9s+le/D5mpshy3P8Nrx7PiZv54yFW9Bt5EetcQ/QwtNs
-X-Gm-Gg: AZFdTZeS0rVsXe7z/LnkFySrqUfBiPsseGCLKGed3Z1xdlRZYQfA/JnnpfOdJUR0HXn
-	bi82GjDp0ekqpRzyai/nuKhnnzj54Kb+4WVuSA3WkYWhXE1TQsCtSvk1VtyEAjnW+wwbZ1Gtk6s
-	h+E7taMjpbi3Xphe1Y00/5aMqwidhEMMkcgI58VD3rHOhfO/jN/G2HCZpwP2CKUvcYpBE91WYPl
-	Pq4UmE6COgb+eSgGGMpZkDL9zRKd7omuDEQhX3tJCrBJEsqBD5XgSIRtUUDBf482TK7aSLWNqJ4
-	9IcQcAsxfYeZrZX1uEyfJ3KXZWriXgL3xQ/LBYc7F0OzdPAeDubSUaXH4j3oe4NFMfeHgsHLySc
-	LoI60X/Sg4GpgNm9mU3PqXD2dgBz2coFSMRw6uGCIa3FjlRV66Il7v67KbCgnw1Xi/mBEWZThmB
-	1HrlDX2oVgv0MbuLak+8aRA8e38DrPB9/Y1UDYVqr0ytgjBKg6GSCivCIC5wXxJpagDkdRkMgPL
-	SrB87yL3f/FUXvg0x02pX23aKODThfZ4KEWFHZ5keEqWT7CWIn52awIMnwNJR6d13bUedsOCwM/
-	n3KUF6z3grY4ZvP2yvivwrS07msRy3NrBW7+DH1I3zh695StFKaRTFI3DPRWF++6UGc47Hmst7Z
-	16LlXZUubX0P2bS1One2LQlKF2ootJ0E18/s9XCLcPQxBB6xv4oL3a/tFsTFHKlaxHW8Jo/LVQL
-	1OwXqxlTA455j7BE5X2Bt6ZdFqrD/bdjuwL1pzRw==
-X-Received: by 2002:a05:6a20:7348:b0:41d:6ec4:cfdd with SMTP id adf61e73a8af0-41f2ec85839mr907492637.7.1796951111139;
-        Thu, 10 Dec 2026 17:05:11 -0800 (PST)
+        bh=0Yhf9e64Tuuex9+n8fq0/CD0nTXr9WKgLGbUzrZvy2Q=;
+        b=gxdBx4jobZtgwxFMtY4UHA1F+b89EsZn37zXzEf176vycnEHHwF0+rr+w/iSY5MwMd
+         hgPjh8UFxPecSl5iIwCKT1MoR9ZYphcHo/Lq7bTzaWz/zuMp+xgEQmlfO77TEaq13/Vn
+         NWGNqR7XS1cQEHGjxYKkC+XP4QTDW+TNC+zWjcVMMUDygM8eXWU9GgReQE1ubdvysfti
+         8yAuhgTj096Ay9eqEEqzuEmYSA4rDJbGLZkQEMi7xkAlzyIOi0IRBj/NYeRaRrJ1KpKY
+         /ReCczKazrLY7fXD8kMG2911IIJcrfKaNs/stCVz0oUIxFAG71rIEQ6Uvhvilh1GbaJ0
+         6/Sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796951113; x=1797555913;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Yhf9e64Tuuex9+n8fq0/CD0nTXr9WKgLGbUzrZvy2Q=;
+        b=tIY0SDt2qjP7arcdO6RSt2+UoWa3YUSqLZic3feMPFTKsy75gxyt/wXPIUeqmUzTXM
+         A8vfhAjfpRnVEV7YX/0/6fTOTzMmlfeJAuYAyOZkdfAdtegVh3rkIXRrFuKo/jTLkCeE
+         hMuEyStCS3DMKEb/yC5fZEbXLQZel/oRfyYyU5A0IOmlXXbBrbhkzngqooXYslS1i7Mi
+         SRvNO59zDd52/5Z3ljl6Zdp+tiyXLfTqn3vuJkboMS0a383YCp2eJ2vpPx3yuM6HEc02
+         8vkjIowv7jFbUOtlrezeWlSvdyZJakGkfwpvXuBN7A0VZhswgbTe70R9JjPBExnils4v
+         E5cg==
+X-Forwarded-Encrypted: i=1; AL+hErETEARh7MfkjLw2fZdF5wqNntDuZNuyNeRXn3jlQivq6KKlYuycBVpkYeugvHfp2dXeXwockibpP/u2uWY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vxUfiPbPAzRm0bMIEOWvZYNrXpjJP6XUYlCXaaPFFKNRyWUVI
+	PzM6+j5E5huuiR3iMmb/HNRAF5p6f18E6LN5CY0PcjZc6zgUs8qzrN+w
+X-Gm-Gg: AZFdTZdUyVvRXjJEv8RGr4YMJLwVjw1QrGpOMkCIb6zbCxu9dZXWJMYW6zuOm08HSZl
+	8nXausOKiBQmTHq4VnqFAJ3DeLrFrijPIekYJE+6wT1gB2p8P0gaIEFNL3/fqsAeCKAUTNBVs13
+	z/KsF1xVuqzwUMsKCwcIkWXVgF41embYkj/RbIs0hexJiIvskDJuiuvcb+XtH4Uo6IYj/KfcBQU
+	g9G1vk4FWlYul5AsDNX9vz7mYdf7NxJIX3ndn1uxTL9KZwMV9y81n03rgnaWN74GH448dHwy/BZ
+	cki9oxVDjTxr0RWPFg24BrvZtcNLdgqHGE0Xro6hgCrnmfWnZ9miSgu8HmEjVgCcUpbrj+ieuzL
+	KedwxU9aT6LIfooycbhGW4IMLCGL07oFRKjemhlDDus963jQS733+cRtEmOImflqULE9HSkz5OH
+	ygc2CcIhsmSoiwLgZaY0HkJ+p/H2wvdBmUWML797Y9c87y3v6qy8mjR/b6+n7kriNghr9xlRjh2
+	N3HJ2jP5FeTPfGNbL0JcxjhuhjU6StYGzT9YeKNrioYm5Cq08QVgcJBUceQQIJFga9axDZypLjs
+	jtO7asp2Xe/Q6UGTXC/jS5yxXGPNzHVQo/iu38hO4fzIaSgO6GkV6gFDPgq0ypO3aSEwbmPGlsz
+	krYwvN8qo/kwCnqQPhGso4mB8CO2CwrY6GJO78SARi2LaBkDs71VJb++iglWAXC+QY1IuqvTJaF
+	9u6D2sTmBRIfSuoiVU0etvahh+8PnLie5u3DZgqBo=
+X-Received: by 2002:a05:6a20:7491:b0:3f9:20d7:984a with SMTP id adf61e73a8af0-41f2ed7c86cmr949626637.13.1796951112482;
+        Thu, 10 Dec 2026 17:05:12 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.09
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm331872a12.23.2026.12.10.17.05.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:05:10 -0800 (PST)
+        Thu, 10 Dec 2026 17:05:12 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -93,10 +94,12 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v2 0/8] wifi: mt76: mt76x02 fixes
-Date: Thu, 10 Dec 2026 17:04:57 -0800
-Message-ID: <20261211010505.625785-1-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v2 1/8] wifi: mt76: mt76x02: keep frames with a bad FCS away from the station
+Date: Thu, 10 Dec 2026 17:04:58 -0800
+Message-ID: <20261211010505.625785-2-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211010505.625785-1-rosenp@gmail.com>
+References: <20261211010505.625785-1-rosenp@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,89 +111,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Fixes for mt76x02 (mostly the MT7612U), plus one for the mt76 core tx
-scheduling, for mt76-fixes. They are independent of each other. The
-series is based on mt76-fixes: patch 3 and the A-MSDU fix already in
-mt76-fixes touch the same part of mt76x2/usb.c.
+Frames with a bad FCS are only received while a monitor interface asks
+for them (FIF_FCSFAIL). mt76x02_mac_process_rx() flags them with
+RX_FLAG_FAILED_FCS_CRC, but it still assigns them to the station of
+their WCID and marks them for block ack reordering. mt76 reorders them
+before mac80211 sees the flag, so a sequence number from a corrupted
+frame moves the reorder window and makes the good frames after it look
+old.
 
-1-2: bad-FCS frames no longer go through the station's block ack
-     reordering, and TKIP MIC failures are reported, with a station's
-     stale hardware group keys cleared so that they can't cause false
-     MIC failures.
-3:   reset an MT76x2U/MT76x0U whose control requests time out, instead
-     of hanging the wiphy.
-4-6: off-channel scans no longer stall TX for seconds: skipped txqs
-     stay scheduled, mac_stop no longer waits on TX pages, and the
-     calibration work leaves the scan channel alone.
-7:   a failed resume no longer leaves freed USB queues behind (oops).
-8:   the MT7632U ROM patch semaphore is released on every exit, so warm
-     reboots no longer break the probe.
+Don't look up the station for frames with a bad FCS, and don't mark
+frames without a station for reordering. Clear status->wcid for them
+explicitly: on PCIe, mt76_dma_rx_process() stores the DMA descriptor
+info at the start of skb->cb, where status->wcid lives.
 
-Each patch says how it was tested. 3 was tested with an injected
-timeout and 7 with an injected init failure, 8 is build-tested only,
-and the mt76x0u and PCIe parts are untested.
+On an MT7612U AP at 5 GHz with an Intel AC 3168 client, adding a monitor
+interface with "flags fcsfail" made the AP lose 3.3% of the pings from
+the client (about 30% at 2.4 GHz with a b43 client). With this, no pings
+are lost. With a b43 client sending 40 Mbit/s of UDP at 2.4 GHz, 0.7 to
+3.3% of the UDP packets were lost, and none with this, while the monitor
+still received about 3000 frames with the bad-FCS flag in every run.
 
-An AI coding assistant (Claude Code) helped analyze the problems and
-draft the code and commit messages. I reviewed and tested every patch
-as described in it.
+Fixes: aee5b8cf2477 ("mt76: implement A-MPDU rx reordering in the driver code")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+---
+ .../net/wireless/mediatek/mt76/mt76x02_mac.c  | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-v1: https://lore.kernel.org/linux-wireless/20261210001619.110708-1-rosenp@gmail.com/
-
-Changes in v2, mostly from the review of v1:
-- Dropped "wifi: mt76: mt76x02: don't send rate probes ahead of the
-  queued frames". Air captures showed that on the EDCA queue, most rate
-  probes still go out inside the A-MPDU before them, at its rate, even
-  with a block ack window of 0, and clearing their A-MPDU flag instead
-  breaks up aggregation. It needs a different approach and will be
-  sent separately.
-- 1/8: also clear status->wcid for bad-FCS frames: on PCIe, skb->cb
-  still holds the DMA descriptor info there. Fixes: tag corrected.
-- 2/8: no longer clear hardware keys when a key falls back to software
-  crypto, which could send queued frames unencrypted and could clear
-  the group key of an AP interface sharing the WCID. Instead, clear a
-  station interface's shared key slot when its group key is removed:
-  a station never transmits with it. Fixes: tag corrected.
-- 3/8: also switch the register accesses to ones that read 0 and write
-  nothing once the bus is hung, like mt792x, so the tx status worker
-  can't spin on a FIFO that reads as ~0; set the timeout handler under
-  usb_ctrl_mtx.
-- 4/8: return the skipped txqs once the scheduling round is over, so
-  that one put back at the head of the airtime schedule can't end the
-  round before the txqs of other radios.
-- 6/8: don't queue the calibration work again while scanning, so the
-  run queued at scan completion isn't delayed. Fixes: tag corrected.
-- 7/8: set needs_binding instead of queuing a USB reset from the
-  resume callback, which could deadlock against the resume of the
-  wiphy device. Fixes: tags corrected; subject changed from "reset the
-  device when resume fails".
-
-Rosen Penev (8):
-  wifi: mt76: mt76x02: keep frames with a bad FCS away from the station
-  wifi: mt76: mt76x02: report TKIP MIC failures
-  wifi: mt76: mt76x02u: stop USB register access after bus hang
-  wifi: mt76: keep skipped txqs scheduled while off-channel
-  wifi: mt76: mt76x2u: don't wait for TX pages when draining RX in
-    mac_stop
-  wifi: mt76: mt76x2u: don't calibrate the channel being scanned
-  wifi: mt76: mt76x2u, mt76x0u: rebind the driver when resume fails
-  wifi: mt76: mt76x2u: release the ROM patch semaphore on every exit
-
- drivers/net/wireless/mediatek/mt76/mt76.h     |  1 +
- .../net/wireless/mediatek/mt76/mt76x0/usb.c   | 14 ++-
- .../net/wireless/mediatek/mt76/mt76x02_mac.c  | 27 +++++-
- .../net/wireless/mediatek/mt76/mt76x02_usb.h  |  1 +
- .../wireless/mediatek/mt76/mt76x02_usb_core.c | 86 +++++++++++++++++++
- .../wireless/mediatek/mt76/mt76x02_usb_mcu.c  |  5 ++
- .../net/wireless/mediatek/mt76/mt76x02_util.c | 10 +++
- .../net/wireless/mediatek/mt76/mt76x2/usb.c   | 14 ++-
- .../wireless/mediatek/mt76/mt76x2/usb_mac.c   | 10 ++-
- .../wireless/mediatek/mt76/mt76x2/usb_mcu.c   |  8 +-
- .../wireless/mediatek/mt76/mt76x2/usb_phy.c   |  8 ++
- drivers/net/wireless/mediatek/mt76/tx.c       | 33 +++++--
- 12 files changed, 196 insertions(+), 21 deletions(-)
-
-
-base-commit: 7ec7ce74c41551aa39e0c1d6a69c4a2c66377c32
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
+index 158aa356b710..619b9afd160b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
+@@ -809,9 +809,20 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
+ 		status->flag |= RX_FLAG_IV_STRIPPED;
+ 	}
+ 
+-	wcid = FIELD_GET(MT_RXWI_CTL_WCID, ctl);
+-	sta = mt76x02_rx_get_sta(&dev->mt76, wcid);
+-	status->wcid = mt76x02_rx_get_sta_wcid(sta, unicast);
++	/*
++	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
++	 * interfaces. Keep them away from the station and its block ack
++	 * reordering: a sequence number from a corrupted frame moves the
++	 * reorder window and makes the good frames after it look old.
++	 * status->wcid must still be cleared: on PCIe, the start of skb->cb
++	 * holds the DMA descriptor info that mt76_dma_rx_process() put there.
++	 */
++	status->wcid = NULL;
++	if (!(rxinfo & MT_RXINFO_CRCERR)) {
++		wcid = FIELD_GET(MT_RXWI_CTL_WCID, ctl);
++		sta = mt76x02_rx_get_sta(&dev->mt76, wcid);
++		status->wcid = mt76x02_rx_get_sta_wcid(sta, unicast);
++	}
+ 
+ 	len = FIELD_GET(MT_RXWI_CTL_MPDU_LEN, ctl);
+ 	pn_len = FIELD_GET(MT_RXINFO_PN_LEN, rxinfo);
+@@ -847,7 +858,8 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
+ 
+ 	mt76x02_remove_hdr_pad(skb, pad_len);
+ 
+-	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL))
++	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL) &&
++	    status->wcid)
+ 		status->aggr = true;
+ 
+ 	if (rxinfo & MT_RXINFO_AMPDU) {
 -- 
 2.56.1
 
