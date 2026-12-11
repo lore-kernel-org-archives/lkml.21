@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019824;
-	b=07FPPPORzfIt4G7402/nxl5VndelGcZIB0y6E/fapaykZUqy8/SbFXI+my8B9jK87o1T
-	 C3UvtC+cvNG2ZxTeNA7Aseve4P6+2wLk+bm5JoiF/Hwvx+ZIEFhsG2EfyWQgwVWxrCTjl
-	 olGLcYQtiTHF3Ny4Qm6LtcEu6ho8WVgFkWMm8ncAJvvEuZ4oZvcbePZrHeM0Ssu4VgaGv
-	 6sps5GeowMmS4LIDdKxDRI7URIlqBbi+89cEGfOb4RKemp1b/HHZ565BSLGYEMzIyv6Ne
-	 EFbxudJvgfiqLm3IzbtkixLMscMm4+TNKl5ctmKgxnNTYu2V5tEjtusPI1iH/4/x4jg==
+	t=1797020091;
+	b=rZKamCMbJhOCohGNhayaQWoAD0yN0czuunMA9IlMCfGnBLre89MTiARIinAXRrHxyANp
+	 alXiXFs/0X15gBRn50Xo9vSzq+6jFVY5ZYp6EnHBxF57aTVonM7NYu442htiMikpmm1T6
+	 b/Y6fYhPjel/GC8K9sWOY+ieRBY6LJmckXAm0KZEH4oiBS3jVQ6bAO3vsNaFQ/bl8BM3R
+	 sSVfq0zwsHSu0rqBbxK3E6SwgPdSMeYgO67Wk4n7yjKlkAxu2rXqz2qOtw4WDrtbzm8Mp
+	 kvBWiTSX6k/8rkbjhpVeyqFr1V3WQRRTgbdHtSv1TMuZI4IC34K1RDXhm8ICuFr1EwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019824;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=;
-	b=47iotum4QeVUYIeJAtGIx7kYgoDyAB/TpVmJddyInAUkChcsf1CH/h2m70reQBdeVgeF
-	 NlOCetcwOtAKWu/F46DI3QjwfXTa6LIv1ubD+VVZGJul5P3HJLgl5Oq12rMBZCwaxi9sw
-	 qGHSQVnOgedwJ16wmY6kLILc44X/WsaWog70AyzioXxmL/haRVmvcYqu4RrQDcp5++NIs
-	 NijjkNy/uoZoAWumhgove2w//TP7ul1NTkQOnEqVM/s1oej4tLeZsIgHd4/OTpSJYJs2c
-	 dbB7j+vI1fV4PyFwSdcgquO8Ln5rQ53a2IFqjsSIHv+W94D0iiZ6Sif7AXTKwIzrhFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020091;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=bovaqbYN42hbgcBh8/PAzuMr+LKb1atEWz7Ax28gAPo=;
+	b=v42G79j7YdXcVz28zPgOP8Ktr37GBQp2FubHceaYQHBfL9LiytzKcpSliznHTzrAZp/T
+	 QK2rr6OpBZVb3fxoBbkqzsbGV23GFoHOuzv2pPzDm9z7rqr/6fkh1ouZYKToPjD59z0QT
+	 6LO44N0OH32zfBg2QV1Za0/MPrXw5EjME7D8b+8QBDGMV7dj4Plno6UxH56kRK9RvbZ6m
+	 iNY19UbRxLZuwLAqRgKYoZG81ndgiTbV8lFAqQRyjobtR6S0XLmFL9/A/bqHfp25XVoRw
+	 tMkakxOcALcq6D1ylkq29obxnkWsIwv1wZBU4L6LSL2bG1cs6q4gmbvZjXN+Pxlkv5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=T03ZA0QH;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D8B606A31A;
-	Fri, 11 Dec 2026 20:10:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E67606A31A;
+	Fri, 11 Dec 2026 20:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E67606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=; b=uziN462LwJIPTyZuZcnxF2c2+f
-	d8xBpxsTn2Gb4iM4KCsoDYytmZ/aJiOZmSe/enZs/dJmEhm8C4yR4iLddtEDr+87MCKXxejWL0b+B
-	TAmVjbVskpi7CO6AzxVoqXvggSZOPoS44F9lus6pC8g/nURQVMPnVXFwiGSzb2klJM8CW58TdJSrH
-	yKRliD5DGB4IRf7umSZ8AXQTBeWMMZWjXwZjjY7yzuohUlUmceesRIRWibzqC4gc48YZASMbbmaoG
-	k0N2RWOVO0sFjhEZU8up+pcg4fCwquNl/rHrk3YMoxKGf2vSu1M/zqR0C3DQ0PAlyJZaeflZlO7pd
-	5MqEp2Ow==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6wc-00000001syk-2koZ;
-	Fri, 11 Dec 2026 20:10:18 +0000
-Date: Fri, 11 Dec 2026 15:10:14 -0500
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
- after MADV_FREE
-Message-ID: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
- <20261209183228.1312235-2-liam@infradead.org>
- <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
- <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
- <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=T03ZA0QH
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id E8CAAFC312;
+	Fri, 11 Dec 2026 20:14:41 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8wcuO5ckmBsO; Fri, 11 Dec 2026 20:14:39 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 14FECFC122
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797020079;
+	bh=bovaqbYN42hbgcBh8/PAzuMr+LKb1atEWz7Ax28gAPo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=T03ZA0QHT8fi5Vqp40pUtPviQrEdFMCxCY8FP//40epxbfQiY5PTir4HxLxzLONep
+	 iY/2vmxbGo/d4Ik1Q4pUIVumOgNl84Cerqed4XpmtX9eVjhGpp9Io6gsAyQGXdI+Q5
+	 n1U/rOqnSkcWLezVJHNIzhGB3HxfeEqYwQF05x9inCgBlF4ol+o0rs7rUZgdlVolel
+	 53SkkPy6WRuYrln3PInRfuABMEpnGh+vP4uSeOvw2DVD5jcbxgkxT49zD/Td89rFHE
+	 9tPXFbwP8NNnc4pcYPPLhn1P89ULiaNNgDgdhMKsxd+AHlNzHq2fN0kxDYjA9iXyGo
+	 GiarHlO7MnrVg==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v2 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Fri, 11 Dec 2026 23:14:30 +0300
+Message-ID: <20261211201436.79072-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,58 +74,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 
-On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
-> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
-> > On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
-> >>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
-> >>> +++ b/mm/madvise.c
-> >>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
-> >>>  		return -EINVAL;
-> >>>  }
-> >>>  
-> >>> +/*
-> >>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
-> >>> + * @folio: The folio
-> >>> + *
-> >>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
-> >>> + * marked even if it is not lazyfree yet.
-> >>> + */
-> >>> +static void madvise_unfree_folio(struct folio *folio)
-> >>> +{
-> >>> +	if (!folio_test_anon(folio))
-> >>> +		return;
-> >>> +
-> >>> +	if (!folio_test_dirty(folio))
-> >>> +		folio_mark_dirty(folio);
-> >>
-> >> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
-> >>
-> > 
-> > It is, sometimes, but not with threads.  As ASCII tables are awesome, I
-> > will now use one.
-> > 
-> >                                pte dirty   folio dirty   folio dirty
-> >                                                           + patch 5
-> >     64K                              922           683           490
-> >     1M                              2902          6493          4089
-> >     16M                            38996        102127         62346
-> >     64K, 3 other threads           10303          1377          1003
-> >     1M,  3 other threads           12191         11341          7440
-> >     16M, 3 other threads           65322        139170         87777
-> > 
-> > 
-> > 
-> > The pte is cheaper for a large buffer in a single threaded task, but it
-> > costs a TLB flush on the next MADV_FREE. 
-> 
-> You'd assume that if you unfree that you actually want to use it and write to it? :)
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi:
 
-I guess if you want to use it instead of make better numbers for ASCII
-tables.. ;)
+1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4), suspend/resume
+   handling, and the stop_timeout sysfs attribute (\GKBT/\SKBT) with
+   ABI documentation.
+3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+4. Expose read-only hwmon fan speed sensors (fan1_input, fan2_input)
+   via \GFNS (0x0802).
+5. Register platform_profile ("huawei-wmi") via \STUB (0x0E04 / 0x0F04)
+   and handle Fn+P EC events (0x2a0 / 0x2a1) via platform_profile_notify().
 
-Thanks!
+Changes in v2:
+- Initialize device subsystems before installing WMI notify handlers,
+  unwind handlers on probe errors, and clear kbd/pp state on remove.
+- Protect keyboard LED brightness updates with led_access and preserve
+  the raw EC mode, including AUTO, across suspend/resume.
+- Make stop_timeout compatible with the Dell ABI: decimal input with
+  s/m/h/d suffixes, strict range/syntax checks, and seconds+s output.
+- Restrict fan sensor probing to DRA-XX, probe both channels, and expose
+  only working sensors through fan_mask.
+- Reuse huawei_wmi_pp_get() when probing platform_profile support.
+
+The v1 series was tested on HONOR MagicBook Pro 16 (2024, DRA-XX).
+The v2 series has been compile-tested against pdx86/for-next.
+
+Denis Yakovlev (5):
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  platform/x86: huawei-wmi: add hwmon fan speed sensors
+  platform/x86: huawei-wmi: add platform_profile support
+
+ .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+ drivers/platform/x86/Kconfig                  |   2 +
+ drivers/platform/x86/huawei-wmi.c             | 528 +++++++++++++++++-
+ 3 files changed, 534 insertions(+), 8 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+
+-- 
+2.53.0
+
