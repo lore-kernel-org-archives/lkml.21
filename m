@@ -1,74 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017922;
-	b=DAMvoVapb8s2IVTS+irgc4SEjP2ryaR4rEd5B6SeJNby6EMyPO/603mrl4STMUNQwYDi
-	 /WobHebiRuKCCxrFrpKrLBFYybEo4URcQQRC7rA0CYxLl4Wz3p4wf+XnbEm/QJ9CPXZl+
-	 Xf70uO0qQOw7E1Enw48xqJgfyGiK247Vkyy/9CDk5B7H8QU6P5I/DWKv9TeqvFTawEzcF
-	 Qnw6JPwZGZ+/muv45P6z1ZwgDhcbmLvfjM6VGLGGed97UPYF2G9RVRIZDGAjN1f0Sg4bK
-	 TRrmDTReoB8X4as6lSgNhppTLdlaYkjAvz2yrSmuv/P0zfphzDA6gGyNo30+azZ1f+w==
+	t=1797017923;
+	b=rlsVQf35typ+eNzbYu4d6YQL+okYY60zRieKKZs2AmhslVTjNed4Rz7yBI3YxwZRqvKE
+	 KGh0a23yhRlfOq2FCMBifnsnmTkCmKyMR8xj/X7zaqPg+uORwnIwn7As7hrQrP6XHw1/7
+	 LdPxtBAaIv9yLp8EoY7rwim+I+m2Bc2DNjv2AwTwqJjY4IOXRUjReUHd0suNmBpicrWrE
+	 ZkB+wq+T4G2nEI+sgOxB7/hJFcvAi91J01qbvzCwL4kJSPLW+CswK4WD0kGIiqYqSLJhS
+	 zUsUzBEXjQxe5j4pyeIpPV8pXW7/ZgCgOxtwC7US6xxOsasF5L2p3cpREA6rSwbzp3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017923;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=OyWPBm3XJ5FCP7tK3JmwnYuAq9Y6ivV4471sBf49xrY=;
-	b=yrYvaCmGWe0Qf17v0MZ5a0KhS4m/JCnoKpJ1v+eI4oCANQGN79RAkqzycpTXdSN6vxWC
-	 73FMLmZuitjYmKlR+pF9qbYbOFARzH97apHi+El3arYvml81p2gMi3m+Ph4WCz+CcIRH/
-	 ELPgYct3GiqyN7zn301yFMgBfn2nrkFCPmU5olkMHBNVF9Jp1u0Ze6c7ovP3YeJYzBefW
-	 kR9eoQpwHNYDqb8AG/J1Y4nK0xvGmirDFDh45fTUZQC+4IlXvTEkJDKZXSw4WFaicBXxf
-	 E0D+Ml6XjVwbbnfh6HBr2UCKFh0P9hnNh1v4Cv2tBfDWcaSG34O4ld+io+5EnGgzEZg==
+	bh=+7KHZ/rIv075cQ8aqCpVDItqx7hbUwjQeb/CrEGBc8o=;
+	b=ZijsVUlxLOcHb7rggpUKlewYkZoeiThHhOtcL5FaVfXrmjM7S+hWCiMLXnAUlbqTfTuS
+	 VPtk0nBqJcRBDnh2jU+n/bso6O89efiZd12Zx8tQ7jeoDk2FLQ5jINgUnqGdeQ+YOsUHX
+	 oO+nNL2Gu6REuEYcrCprW9Z595Zj05OJO5lZtoQkyJ1bkAiRE1Jgacix4yh+DaJcr45OI
+	 xKIdb/jDUGh4syj4Xe+jYzNDXJc7BlKracDqtkkVQGlvmNStAvPbdgKmOOZGGfyDAAwyr
+	 yxmWvM3IIn7ax0PgkmGkpldMs/Vy04MDgk7QNDr56VdgAPPuYDe3Suo/XV3YT/0d2qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OeAXu+cz;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SgwJmUAa;
 	arc=none smtp.remote-ip=209.85.218.70
 Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF8E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4A6606A330
 	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF8E606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4A6606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OeAXu+cz
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c554260764aso113217566b.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SgwJmUAa
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c525e30e645so84021966b.3
         for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:38:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1797017921; x=1797622721; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OyWPBm3XJ5FCP7tK3JmwnYuAq9Y6ivV4471sBf49xrY=;
-        b=OeAXu+cz87ogUuRRpxcexI5vQPc5sT64J/LePStzu3V39pcNS4bL+BTRgNX43vKnAF
-         CpzXy4IRwn49KWgt53Bn1z0xJC+V95Gp0bNL4jfuK80D0dZoTuBNKj8O9TS6oHTE75Sq
-         1EY7SC8e781KTvpaZUyYpqUrjJ6MwGQ+fCCRD8RV3D0GIej6RDfvtqhQuvEfufu9/eg+
-         p657ThYv5bWNiZCfc9g5Iu91gcKFRV+zVEs5gXZCJ11BFCm5D45k0swsly9KOuC8zUTe
-         zqzib2fdbK+/iGoOa/8SXVOvSk/0wMnL4J10tEN+AQOfBsbG8TNgsiySFxtM5MozGSHm
-         1i5w==
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+7KHZ/rIv075cQ8aqCpVDItqx7hbUwjQeb/CrEGBc8o=;
+        b=SgwJmUAaTh3kCNaam0MBqI79TBrFzChZd98XJo1artDao52hQneEV0C/67yAVO+fAh
+         weFu0KgAnw2jQwmbacZytWRG6DR+v9b8muJeL8bb3W/MD5NNAu1DytWlFxRmVj0KqwX6
+         hrzqc7LUz2mxODH8pp3LE6ZIHnEALaw0Ji6AmcORcLzVT9jKsDn2DNDaYz+5BpTQp2O3
+         llNybIjnK8R+cSi8UWzw2RNh9TVtgH2ma3eoZpJpoB0ZTZ4UUpIdvSVnxTDgzFg5wN5z
+         TVRH39iIVigpCp7hd4zHSrOLRRBr/Eaxp/vsA3E3vFkZ9pTDdBdTmoU42/26yF7icUEr
+         h3dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797017921; x=1797622721;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OyWPBm3XJ5FCP7tK3JmwnYuAq9Y6ivV4471sBf49xrY=;
-        b=SXPqchqyRGM4LJg30bPHdE1ZVX2LQB2eBPdoNL+Xf/zn49FPoVKYyQRvVr8JoHNNva
-         zlVnEMzqC0yqerqO8vTI3UePqnSbcsoEt0faGHAR/Fgl0nXTU7zVkhpr0yaBToAPt7rw
-         Xft9votusSQkbfTyT2HtCvS5bRFtP6brVveG2Gn9tZ7U2G3sKhayv1P276P6enWiHx9i
-         GiWhlKqabj26163JxOHHXUD++cX84o+qLAGh6jnPZXr/DloP5xQ18RTrASVGB0oZB54E
-         sWurNmIpzJHewvFtT38SX2sPOIby/3j3ARYamHRiMNCWoDEqrxSkgsaF3kGbxC/82QK9
-         a+sw==
-X-Forwarded-Encrypted: i=1; AL+hErHwHm6jcRAXShbo4TmAPf4gtJ1pSTRiciIdcY/ku2n7pNBoar1qAarpdt7Pyxmk+7FFjM7NGzgPHslMbHU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3c9vdh9Y7wDkT3xXpGu9g8/Rc5y33ML403bnya7SLpOoLRNu3
-	Tw+uaoEdHqFgueCb3ryXRr+xhdZU+ANP5G0a2Qw6oJCyPk9d9sS7LGMNBgYoYK594kjk0E4QSZr
-	fSQ==
-X-Received: from ejhf15.prod.google.com ([2002:a17:906:2c4f:b0:c54:df32:4cee])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:940f:b0:c52:5860:b90a
- with SMTP id a640c23a62f3a-c55d153be36mr277195466b.49.1797017920445; Fri, 11
- Dec 2026 11:38:40 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:38:27 +0100
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+7KHZ/rIv075cQ8aqCpVDItqx7hbUwjQeb/CrEGBc8o=;
+        b=loBuLG0GVheqKEH7US1vkXGjKLvC9gYaX+aQj2BGvEs9D9J016JbglXbbv10V2+lON
+         N2vMOZmdmf5uZ0hiNOW/Zn2aFQhubdOgCKwA5Gi4S8NUDnxWnSJQQAZsjT9iWRsB2xca
+         +gkt8G9NmZYSj/AR9i0uNIU/iNwAxkJbxbgcNo5H9cT3+iKF8Ort8QH/jMurqTiXeQUP
+         9YpGLCAijF5xt+kpj+etJJLM/wlrvWprFbLk2GKWmOLlnWUJpvWlVwBEdxnD9SwLA51A
+         Z9NA/lYNLH1thxv1APfg6LXWCyoWNnCBA1XLtxXe63kc9KsdB9VKIenfo3k61a72TcRB
+         qRYA==
+X-Forwarded-Encrypted: i=1; AL+hErE4JfxvJrTE6s++BmkBAK6Yo2lhsNioIp/juqf2rhDIEShk+J3IHNjUMqrtMIXMUwhf/i+sJcf7aEl8Mdk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgEpJO93d39tPzXH920U5q086HurNjzgy2LD3ZCJWbD3GYmaei
+	KY30fqc2fQrWFxq0qio+yUxhcr+NnNanlYtTVWfSpWt0Wv15DlHsXiejvH9Mq/cN3emIaa2b3Ug
+	cZQ==
+X-Received: from ejqk20.prod.google.com ([2002:a17:906:5794:b0:c55:9173:2d09])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:3f96:b0:c55:8af2:d1d5
+ with SMTP id a640c23a62f3a-c55d1209954mr259303666b.39.1797017921353; Fri, 11
+ Dec 2026 11:38:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:38:28 +0100
+In-Reply-To: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,12 +80,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIADNRHGsC/y2MSw6CQBAFr0J6bSfDYPBzFeOC0G+0FwzYA4aEc
- Hc76rLeS9VGBaYodK02Mry16Jgd6kNF/bPLD7CKM8UQ2zqGMw8DC2SZ/Mg685g5GcDNUVKHVk5 NuJDLkyHp+g3f7j82vBbvz/9x3z91WWmlfQAAAA==
-X-Change-Id: 20261208-mm-dedupe-init-on-free-34dfae6d7309
+References: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
-Subject: [PATCH 0/2] mm: Skip zeroing user folios under init_on_free=1
+Message-ID: <20261211-mm-dedupe-init-on-free-v1-1-5cbb12ae5325@google.com>
+Subject: [PATCH 1/2] mm: Fix user_alloc_needs_zeroing() comment & flow
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>
 Cc: Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
@@ -100,86 +100,49 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-(Based on mm-core/for-next @ commit 5c05274b2f45)
+The comment was introduced stale by commit c51a4f11e6d8 ("mm: use
+clear_user_(high)page() for arch with special user folio handling"),
+which referred to the polarity of alloc_zeroed(), the helper it was
+replacing.
 
-This series removes the unnecessary zeroing of multi-page allocations
-(and on some architectures order-0 ones) under init_on_free=3D1.
+So fix the comment and split user_alloc_needs_zeroing() into its two
+conceptually separate parts: either the user alloc needs zeroing because
+of a hardware property (early return) or because of an allocator policy
+(default return); no functional change intended.
 
-As a motivation, running on Google Pixels with Tensor G3 through G6,
-booted with init_on_alloc=3D0 init_on_free=3D1, and following
+Use want_init_on_alloc(0) instead of the open-coded equivalent.
 
-- for 64KB (THPFS=3D/sys/kernel/mm/transparent_hugepage):
-
-      echo never  > $THPFS/enabled
-      for f in $THPFS/hugepages-*kB/enabled; do
-          echo never > "$f"
-      done
-      echo always > $THPFS/hugepages-64kB/enabled
-
-- for 2MB:
-
-      for f in $THPFS/hugepages-*kB/enabled; do
-          echo never > "$f"
-      done
-      echo inherit > $THPFS/hugepages-2048kB/enabled
-      echo always  > $THPFS/enabled
-      echo always  > $THPFS/defrag
-
-I measure the pinned runs of
-
-    # 'populate-only' introduced by [1]
-    perf bench -f simple mem mmap -f populate-only -s $SZ -l $LOOPS
-
-with SZ=3D2MB, LOOPS=3D200 warm and SZ=3D128MB, LOOPS=3D1 cold, measuring m=
-ostly
-the duration of mmap(MAP_POPULATE), giving the following speedups to
-mTHP and PMD THP on arm64 under init_on_free=3D1:
-
-                           64 KiB                     2 MiB
-                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-  [SoC:CPU]Model     warm         cold          warm         cold
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-  [G3:3]A510      1.31-1.34x   1.33-1.35x    2.35-2.38x   2.89-2.93x
-  [G4:3]A520      1.23-1.27x   1.27-1.28x    2.60-2.76x   2.85-2.90x
-  [G5:1]A520      1.28-1.31x   1.26-1.28x    2.27-2.51x   2.55-2.62x
-  [G3:7]A715      1.38-1.40x   1.76-1.78x    2.82-2.88x   5.94-6.02x
-  [G4:6]A720      1.41-1.43x   1.63-1.65x    2.86-2.94x   5.12-5.19x
-  [G5:4]A725      1.45-1.46x   1.74-1.80x    2.32-2.40x   4.69-4.95x
-  [G5:6]A725      1.45-1.46x   1.72-1.76x    2.60-2.65x   5.68-5.81x
-  [G6:1]C1-Pro    1.44-1.45x   1.61-1.64x    2.97-3.01x   5.44-5.49x
-  [G6:5]C1-Pro    1.44-1.45x   1.63-1.67x    2.73-2.77x   5.40-5.46x
-  [G3:8]X3        1.64-1.66x   2.34-2.38x    3.30-3.44x   8.09-8.36x
-  [G4:7]X4        1.22-1.28x   2.28-2.30x    3.67-3.92x   7.54-7.74x
-  [G5:7]X4        1.44-1.47x   2.80-2.82x    2.94-3.28x   7.49-7.62x
-  [G6:6]C1-Ultra  1.40-1.41x   1.90-1.91x    3.26-3.34x   8.18-8.29x
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-This was captured using a backport of this series to 6.12 (i.e. guarding
-folio_zero_user() with !want_init_on_free()) since it's the only kernel
-all DUTs currently support, unfortunately.
-
-[1]: https://lore.kernel.org/all/20261201-perf-populate-only-v1-1-5053b83e6=
-45c@google.com
+This prepares for future changes to the helper.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
-Pierre-Cl=C3=A9ment Tosi (2):
-      mm: Fix user_alloc_needs_zeroing() comment & flow
-      mm: Skip zeroing user folios under init_on_free=3D1
-
  include/linux/mm.h | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
----
-base-commit: 5c05274b2f45e48d714ffe012533f104d3d67d5f
-change-id: 20261208-mm-dedupe-init-on-free-34dfae6d7309
 
-Best regards,
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 3826e51b1bc5..f098b81f1d55 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -5672,12 +5672,12 @@ static inline bool user_alloc_needs_zeroing(void)
+ 	/*
+ 	 * for user folios, arch with cache aliasing requires cache flush and
+ 	 * arc changes folio->flags to make icache coherent with dcache, so
+-	 * always return false to make caller use
+-	 * clear_user_page()/clear_user_highpage().
++	 * make callers use clear_user_page()/clear_user_highpage().
+ 	 */
+-	return cpu_dcache_is_aliasing() || cpu_icache_is_aliasing() ||
+-	       !static_branch_maybe(CONFIG_INIT_ON_ALLOC_DEFAULT_ON,
+-				   &init_on_alloc);
++	if (cpu_dcache_is_aliasing() || cpu_icache_is_aliasing())
++		return true;
++
++	return !want_init_on_alloc(0);
+ }
+=20
+ int arch_get_shadow_stack_status(struct task_struct *t, unsigned long __us=
+er *status);
+
 --=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+2.56.1.987.g2ec0ab4260-goog
 
