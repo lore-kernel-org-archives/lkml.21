@@ -1,73 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032180;
-	b=yI64g8auIVoGijKtiyFDoZ/nF+XYmPsIQXQfIW7NT4w7MemMrrdRSDasR4ZeO/XpGUyW
-	 xWJpPDaBnaaNLAQkDoFbsKbELYW6OuJQIeMcI71ajUJWE6fSD2hNGgZQ1WBI9ux+j0H2s
-	 SGn0srRtX4/OHZZdlPQ8ovmnHUjeJx59bBs0se1FJIYe6xEl74HAPCA0NkQ8Dwn6HRMG3
-	 PKElc8eBhQigPDQnbbgcAxeLrq4PgP1zuqDaum9VBI0cCiwRHt2r6mtAVxsXQ5XwK75t/
-	 Ib6DkVq1wHQrZHm1910HtcaGrJEqA5zm44hteR+kEq5Vi0uGOPhdTxSbprcaIAefd7g==
+	t=1797032222;
+	b=MI00jByBIX+A2RjrR85BZZrf2F8eTEyVQLk6suWPWwG8SlN7yZUxIDxmkBli3ThogpMe
+	 kzzQhPgw91fMvKSi1TztXhXohXpAQx+ViMt8tf2wVJUoz5CWJjmJtzEQdbbcRTrF5tQ9G
+	 ij2S2NArhvqNKaFMUQdVTIzJDzscr80JH0ZnEwrZ43qrDd7F1DukL7XpiLXgXYJF7nkzD
+	 CEk9AhFbMcWAW/MiYSUwoJJsB9syP+hEyEgh4New8G0LeF5wHN0SsXPl3Qbyv+fFafB8Q
+	 CXgsLCMywASNIm7CqaRBH0UDMM2Uwgp4W4rcNsJzPvHW2lwJADC4ULj1f/u5hzSuLcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032180;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
-	b=Q/ugqsuTkScNdt46rgS3AjmXWfnEUs1UI4E7nMlk1QVBR2vpD7YK7oD9trm8QUy7w8c+
-	 l2n5QxHoY48qE5Ic4LlXRFWrt2+IZiqTzHdhVG1LLfM/kfshrYI550jOhfi85H9ubMrWX
-	 0+wmGy4EqjSOKuc3eIqgfTxevTNTomGAIlSIAA0xcbD5EkE7pMoUCkUAlqDYIdaVe/8ZY
-	 UWf2BRV4sb8Uh7RxIS5bNhkTKZxz9VM/fuUWvoK7Ugnp7MxUAh6lRi9AU5am/RZYi8Jmj
-	 jnwSnlJ5qLNlT8iWQgkhTHKweaewEbtl7+a+CBGawqFLnwM/EiYbsurQM7/RgrK+vOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032222;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=FC69ORe2gtv7Z2yskxerclhII5vlFu9zMmfcDD+nEb8=;
+	b=ePoiULFD075yIHgpTcTcj/cfzwOaQy0VyintqcKOFlGbF7dlhz/UIqv1+4vNxzx2JOBZ
+	 5wan4tP1uAUOkjv2DX0IP5ksLy7HM2uoWjwMzKSYxT8yot9pEzV6mFQkqZJ38OhsUDfMn
+	 z+r7UuRyKRUKNpmJu+WIpHC/UT9gpHwdpPoafYxcHZwh3xdaQ4FcN2R6CDTe7KzNymwzs
+	 +Xp0Tas7Ur67La8jo82/xymLp7cPWFPHwwvem214mGKsouVsvxEtjFM8NF/KQpBFRTz53
+	 GgnIVD+u/JtZs6czxAiCxLNlqmVQ4Sev+2UTfZZbM59yBm4QX6ZUrMwW0jmETXM1+Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IeqfxZPo;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25F8606A31A;
-	Fri, 11 Dec 2026 23:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC04606A31A;
+	Fri, 11 Dec 2026 23:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC04606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E861F01563;
-	Fri, 11 Dec 2026 23:36:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032179;
-	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e2iRqXruhbmFXjuudktsUUWITgc3W9LLr6b2UAq2ggLOyWASfvHPEYDgBMTsFLm4e
-	 1RkLUqJa6UNqFkvZ/5boeGiWFxLoJXQs6aZJj+AigkICojCZpY3TYxwJ11QsU0MJf9
-	 u3l6JkQT+56upbLDylqfueY0DdBCyTfB0PThhKvHZxw9TLV/wZ5wCuy/PMzd3eLgXL
-	 fy6vBJLYS6LmLj22B3xc+bFjn+m3x0Di9kurbiP8U8faX+DmUxikGFRhWlpAF/X2OU
-	 hKNvazqa3Pd0EhrrYdJlHwUr/jf78OsHWvmJUCy2rq2qzGIGUwVWTavR6EIkCWA7hy
-	 DL6Bp3gtXzM1g==
-Date: Fri, 11 Dec 2026 16:36:12 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nicolas Schier <nsc@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-Message-ID: <20261211233612.GB2970819@ax162>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IeqfxZPo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797032222; x=1828568222;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=FC69ORe2gtv7Z2yskxerclhII5vlFu9zMmfcDD+nEb8=;
+  b=IeqfxZPoz/JNJJk+RwFenpmsGQhkkV5H9y12X6mo5fbGxk9tBNmTv4ka
+   hgL/BZ5cSYLMZ4QaLfoSQmHAed6j0/ymTorods8fg5u4mftHB+Oqpf9IN
+   LJvlePZ+i2D+ZWSoRdVlSv6viiTW1fhrgwQ3PO8uVK0Acq23EPBGRPIVw
+   UMTTp7/o5eIvoWmKCZ4gJloY6yYGsZFNopKLrxe4tBPRwGnv5E2SJtB2R
+   mDmYr+SywAVevWIMgo+Dcj4b5XcI9wUrIh+u8Xz/eYQGFyor/NEWZQtUd
+   HpDcAGZv6nDDocIQ/AD98QvXmlhzvnUMKTJPaZKsQAWbiv7FqIuAei+Mg
+   Q==;
+X-CSE-ConnectionGUID: wAv+ItrNTnaPsudxExJRGA==
+X-CSE-MsgGUID: Atugj20LRZiYG+VmxxXRjQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6074856"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6074856"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:37:01 -0800
+X-CSE-ConnectionGUID: soxLKoXvQ1yjA5jmYgMTMQ==
+X-CSE-MsgGUID: s42d5TVyTAOwgcFcUnHSjw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="17636490"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:37:01 -0800
+Message-ID: <0e3d8ab5-9eac-4d87-95e0-bf785359ca4f@intel.com>
+Date: Fri, 11 Dec 2026 16:36:59 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,45 +72,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 06/10] dmaengine: idxd: read GENCFG before clearing the
+ event log enable
+To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
+ dmaengine@vger.kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+ Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Frank Li <Frank.Li@nxp.com>
+References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+ <20261211152113.597556-7-daniel1.byrne@intel.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261211152113.597556-7-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Stephen,
 
-On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
-> Note that the config name is changed without a transitional step to
-> migrate old configurations. Users who built a config on the old
-> BTF_INLINE name will need to update it.
 
-Just as an FYI (since I understand that it would not be as necessary if
-this lands in 7.4), this would be quite easy with the transitional
-keyword in Kconfig, in case you were not aware.
+On 12/11/26 8:21 AM, Daniel Byrne wrote:
+> idxd_device_evl_free() clears the event log enable in a GENCFG value it
+> never read. The other 31 bits it writes back are whatever the stack
+> held, whereas the setup path and the GENCTRL update three lines below
+> read the register first. Every unbind of the device driver, and both of
+> its probe error paths, therefore program an arbitrary read buffer limit
+> and arbitrary reserved bits. The limit is rewritten on the next enable
+> only when one was configured, so with the default of none the arbitrary
+> one stays in effect until the next device reset. The read was dropped
+> with the evl_en test on the remove path when the log's memory leak was
+> fixed.
+> 
+> Read the register before changing the bit.
+> 
+> Fixes: ee66bc295783 ("dmaengine: idxd: Fix leaking event log memory")
+> Cc: stable@vger.kernel.org # 7.0+
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index c17b521b7b62..47004133d8ae 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -322,6 +322,10 @@ config DEBUG_INFO_DWARF5
- 
- endchoice # "Debug information"
- 
-+config DEBUG_INFO_BTF_INLINE
-+	tristate
-+	transitional
-+
- if DEBUG_INFO
- 
- config DEBUG_INFO_REDUCED
-@@ -431,7 +435,7 @@ config DEBUG_INFO_BTF_MODULES
- 
- config DEBUG_INFO_BTF_EXTRA
- 	tristate "Provide additional BTF data in .BTF.extra sections"
--	default n
-+	default DEBUG_INFO_BTF_INLINE
- 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
- 	select DEBUG_INFO_BTF_MODULES if MODULES
- 	help
--- 
-Cheers,
-Nathan
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+
+> ---
+> v3: Reviewed-by from Frank Li added. No other change.
+> 
+> New in v2.
+> 
+>  drivers/dma/idxd/device.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
+> index 131138483b87..83665f7d8d6f 100644
+> --- a/drivers/dma/idxd/device.c
+> +++ b/drivers/dma/idxd/device.c
+> @@ -835,6 +835,7 @@ static void idxd_device_evl_free(struct idxd_device *idxd)
+>  		return;
+>  
+>  	mutex_lock(&evl->lock);
+> +	gencfg.bits = ioread32(idxd->reg_base + IDXD_GENCFG_OFFSET);
+>  	gencfg.evl_en = 0;
+>  	iowrite32(gencfg.bits, idxd->reg_base + IDXD_GENCFG_OFFSET);
+>  
+
