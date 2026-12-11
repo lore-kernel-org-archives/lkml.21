@@ -1,120 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797017295;
-	b=UEg3GDmlaq5WCf/VfycW6kjlz7jYgyHuTR7WQ01kS7zhKDPzcjfrDH1JaLO5p9ULBHLJ
-	 sZGyvCeo6vk7QuktYJmo+IF6Jpdzsiq8TODfkWb0NUL/OKnQYVEycW0MpIJIlMVJWa4cO
-	 yxBjCVhuc1ZLZwb/4uqWd99K6wgkrRFIbP5jSthcmKfF9G88qcAgsj+ORy7WO2pzC0N2K
-	 nAJIgI1+stdJ+w4utuzLMR2SeyLmWKJOzLkY+asumgtWZXwWkGZlHUNigT1V0A02LaQmU
-	 CZHztNidGUz+1sUP/yEzX/XdKXi2GanuV/BvH/WWyQ6geqHime1S41vHt3Wa74cCNaQ==
+	t=1797017311;
+	b=EWFHXW5rWYnodKjkFDr9Pfp7hCBu8pDG7W/qIqOKlx+5V4UX+tdh+bR6uZ+JetWvB+hc
+	 Kl3Kam0C1f9qboQsVkdACmnzEotm48P+UWT2Q1ZSlXtJM6MktO2fheEwJXiWK96lSx84E
+	 DajwmrojVVUV6tnMwT3q3mECVhV+YrfSw7eOzEfk3MJi15c7ZWD8qSjvzFt9WMMIV1z1N
+	 W6YZODhBECRbMbH/nwbL/U4GIglPmKzrQzM/i+v9NdFYmKczAUQ8SVROmxSRr27oCI3vS
+	 FRwRXflgCHbqeVPfJLEtCt8gZWXEHgcRZrR26VmH2RtXTo5+jQE2GwDWgcAJrmjVNvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017295;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
-	b=q4rTKQYor3P2cieIIK4PtIlt6Kki+svgV84E/2yKzyN3ohhMsCRTtCJTLnEeWe3HfxHB
-	 v7o9FuTOEXEhJoRXnyWA8MFexjtTNJ7zbOzTpZyCD9mug8guaKsLDvMevv2e9YhJtTr5y
-	 UWrIApH5QlFFkEC87hfA5/4wUxJS9FQpbTjQwIG6J6pOROs1rWM9BvM7g4PLMoNY8zibe
-	 mouwpA4VZEq4dwlS5hi9zzgTSgdEWBV8Jc92vjd0RQJlkzWwwYH74cADEsMrNbrewO2Z7
-	 knHebbOGYpIFk7MOwxpXScBfrVmQvmSUGAb6zoax38L5Tg/833pKcGgmw9B49oepcjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017311;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
+	b=rCw3q+ictR+QmupiAsOfV47uGmNAypAfX5Fg9L2N50KDC2Jkl7ie+XH0+gLwaKdfuoqi
+	 CpX3JJ6xzP71xe879m8smlEb8MDbBgmOOS0i+UbbryocmJUDJD7rT/4AmoOnOLeCutwiG
+	 SBCx9nUQ1wuB3ckVGcFCU3jdo/S7aC4Cb2RppVbmP0Tl8BG5tEg1/yvFhgKNUML2wbShI
+	 e4W7vWyVg1hr/LDQHojajPqWltUHO/m8IS95GRIJkgOgWkoRgkc4PP0lmUrWkCJVI4yAR
+	 sRhI+MP3peZDNduKJcW+eFFbCBBon1PxyCzXDyvD/KQDiUErYwADht8RCHRfq37hDwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DhgnUbAY;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rm0nKyeE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jptKdK7k;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AwIGJUIV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FDB606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FDB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B048606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B048606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DhgnUbAY;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rm0nKyeE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797017293;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
-	b=DhgnUbAYg4dkpTXbGGJpCbjm4i3lSioeYkZL7pnKSBhWWoPU0YLHchW5ej/8aO44/12bHf
-	fRp5i6vYgMY0/6KbgDqDtHGXsbPZWtTQZTi1YYL+MIXuaroUrCdC0evTKt1M/SKuBPmNx+
-	jwzyowPNofclCgm48+YZtBP7EkHEQGw=
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com
- [74.125.224.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-627-psNlsQhCO7i-MK29Kyxtgg-1; Fri, 11 Dec 2026 19:28:11 +0000
-X-MC-Unique: psNlsQhCO7i-MK29Kyxtgg-1
-X-Mimecast-MFC-AGG-ID: psNlsQhCO7i-MK29Kyxtgg_1797017291
-Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67c1c64551bso1745786d50.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:28:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797017291; cv=none;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jptKdK7k;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AwIGJUIV
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBH4QVT2013799
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:to; s=
+	qcppdkim1; bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=; b=jp
+	tKdK7kZRNztzVRWD7HjWUlIdPqIXzMnittJaSY2+ChDMV29RZ3MeROEV2ANoICtt
+	Dn1IhGcOaxMwTy8zWH3tC2xwoVy+GQn6cKJLyUT1VNLS1n5ha+hOrc0B0YLgBHhf
+	YXb5L+Dlf0Ouo4z+Vo6c7MSTJrV9LHvKqy2q2CqpYfgcPvqUYsxK3Hd9EVAn3CLr
+	b5DwdouV3SWx+/6H0wbzuapmXlRIAdcYkC5SLaPEx0vml0Jt8f9M9iIMG50c29/B
+	H8Y6cC6i8V74N6LNFf10Ktw6yn35H201nHKhF9MFuaOIlBBeoq+UsgKVVYX0M5ms
+	GawP5W4iHXhgf+Y6quNg==
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgn8nrhsg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:28:29 +0000 (GMT)
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71addb06a78so1046111eaf.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:28:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797017309; cv=none;
         d=google.com; s=arc-20260327;
-        b=sxAgmfu0A4rf/YL86a+q6ZGDJyj7Wn+UAAuRZiONrbYyKzZyir0EDEXp0SS7pzF5sH
-         PFX7EHQMRi2xQVA1PjcsRC21WbN+g9bfqsYvL+Dr8lV/Db4Ib98r4U55Yojq6Bx7Y+bK
-         +yEykD6GV7ZBzeOEtI4eVmphkGab9Wy65PAqjm/my3EB4smrxUBl1EvkeiF5ielBc0KB
-         1YwKmL9zMrP0rhEBZ7IVxjzky+R2l2TZzwvVR+3u+fffZbH0tPW5J/KloKQtMXbm4GNL
-         anJzKGSGfty+xFse+DsuwHX4dYPC+FlcnqzHmpuYUTasWN9pC6mYohUFtZgvG5ItAY91
-         4STQ==
+        b=J95BLGAmGRl9J28CokrIBsMxkLOXkoD3JTsPXYkqJ1tFjJ4VrFowOxGUetnQ6Hj79W
+         9FkYVFghKyYy+/xAj+j2NSdmSPXpXSWh37F3sXXR8OZjiIS9PsuK0cuf6DKPANuawHSh
+         5jJgP0pavYS9Vp4zRWPsoAFGMm/zT1wFcR7EuOVLK26QtsV7VPpL1nsrsQXOw4n1HZSg
+         szo98OKQ2mLPmIbn0dokUkixbYrDtiUkkYts7kKddreq3YxqZEtcM6NZMh4DAgB7E/V+
+         kY8JxHk+ooQqIFON3/4J6lLU3sA7oxhntAgV5AdH8XkDHP7DntXvKG+SZoTmvMVQ0uiN
+         yhsA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
-        fh=0OPIfajdG94bhEzRIZ6PRL/VyfF2HIZHbggVGC5qmIg=;
-        b=jGTlTrtbC3aR4xonAAiC/IoC823nbhHtJeSQnuRvE5HBd2DWyFcXCsNuaELBTOSonx
-         je1W3Z+tcd9lU0nkJ5k0LRGO4eNsAxCnFWo5QrPSEoJbn7yAtfATM1wDGOx2iZySDiDL
-         RrRLoyAyggZcoKSJy34yjCo7II++evPxa936oO/6joNlJp5y0VjaSKsD8nUqB+0Guelx
-         4o45C/NOgKNlV//vq6sT0JG+16MstnV4pFRZ1RYLNtMYkxRzZdMLPLTejSokp22GKy9J
-         IYDtRdkAgXyyB70mMLQSLGO1DOphPucVzwf3LJjof/4o7k+lodK1XAcgacfz5I+0Ah8R
-         tawg==;
+         :reply-to:in-reply-to:references:mime-version:dkim-signature;
+        bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
+        fh=2IP+ugurvU5nMJwsWLhm+cw9yKlFNdMfOT4dDJyEycU=;
+        b=X/rGl90FEQH/0tTLmwdkLhxp/Q/J9dLQHotUBnZUJQFYufhl6NjeOrE+cbzOPaFqwH
+         lW75DwgXgdKdXVDRULqfrWoffDWfBa4nHAfvp6E4xc3Q51Nph5qc8wbARasc6fSfRw7p
+         OdXgHp1LdZrefF8WT8GGPK9OB4N8pHIuvbwqN/KtP0e3aqIAUnPOSw2TTygntBB3enWF
+         OesJomtJHdPeJkXKVEIDq+jcmHcbvG7CP/u5vViPXwFDkxKp4pkmY7gysgb9p/qrVJ4y
+         PfQztEBMkS7Cz0OFtGDUkMNbALwNhP6qDujeKCwha4Gk78uX2JTDhu1K3Sxh9rYitV02
+         Symw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797017291; x=1797622091; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797017309; x=1797622109; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
-        b=Rm0nKyeEqpOYo/ilIYqkCIMMqGWfXsGTj/dLKGYN+ADTC845qd9Sy65mTFA/u5PRQY
-         NTvpYAJLdiB9cRBIJRyV2FcVgubQzm5Rq+6CuuMxWzNDjPF3LG9R7O4OTS6hp8pIIO13
-         9R4Wh2o+1s2rn/C9Zx+qGF8mxPFUG+I6fCYuCzwoOvHMEznjWAVYJ/bsnauXb72qGHlv
-         F1e5TZBhGHJRr8b8PWFfN2WJlNRWa6UikjhO+v6EmYIU3wt8xokMkxyHiWriqV+14MWp
-         03YpxdTXRBPYq+eqOtHYr8tvK93g5X4M/dDZKWbvybTXLvz8iIGBXJpo2qZptgJjr8zz
-         12JQ==
+         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
+        b=AwIGJUIViHEyQMn5FqJXvsKQSgIm1WEBQPhlOFyjvJXOmmOoP59Gf+se3lG35mAjqS
+         hyn1U9cWCxYlXWVv/QnshGtk87hHKSv3kgJi4K7RgkO4e1Ax43lxSJl8kcs5gQG0Ayr6
+         sDbLa/fDvSrGLChtUObkjUMzvGYw/3T0v8w65Os0JO+ZgaFYAr5wYiEj06MmikL4Z2jb
+         Zk7sKqHlWCEN1YGZIbRmdY4r3C4zIz9DrO95imspQ4HGUssJ0ESKZ77RiufsVydbCF1O
+         bWpqCWKZliKwBfb0Mz8iVRTArTdJCWYOCzScotRIyNVKTec7Tng62ZakqcWAa+tWWsSw
+         glcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017291; x=1797622091;
+        d=1e100.net; s=20260707; t=1797017309; x=1797622109;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
-        b=ypNm+i8R0XH784O6yIFVM8E/HBFxfvnUEZW5LgLvx6TL1IWpgXa49QiXEBvwOXkmi/
-         efUdH8EYyLL2ny+J+sV7dGu26nsFkcQdy2h8F0YCbZk8+7dDa2J66bKhh4jSU6TD5UxY
-         5A5O70p4YbDF8vmpUHoc/7A+RWRPgvq9m5b45tRT38QQYDb6saTyjULl8V5JCtxPr1HW
-         pGycEhQNG9fIq/l+MmD0phnshBbxdP2atL26hLMv66rarXt/rcBrUM3clm+t7QYk5Xn7
-         B29DPRSq4nR988bMlM32JoO1M/2ceBvHjRCjICaZFIsryB3DE3OCF6OspFRNnJQtdVDn
-         fqTA==
-X-Forwarded-Encrypted: i=1; AL+hErHLmt8kASS9DR8U9FWh40nUBuGg5S+LqcUvjzLToAAcncsm8Pr3lRH4tQ0eC876O0kudw1G+AMIuCnNbzo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUWeAQo5S2CHE4i+IxHrOe7wcgeMOtj3/dNY41FwsPpoc9Vt9Y
-	zL/3YNN4YWSm7LZhUEzgEAPDyIub2XIZLKk5U5F8XwCy5gvOfP9KjFAz0S5XOg+f2IJid+zU0o3
-	W/V2An5suaY3LwVjlYML1F31oz9Fm5BNLvxuE53gp/cZo8r4aIetZlO6r8d8d5LtU58DBJloT4S
-	U+SxZQmKGzI6hm/WFtelOOgV34J29YmV9neO1HnOmj
-X-Gm-Gg: AZFdTZdPitLsd+HkIwfqMuloVBJGT5OcUcbcSLkX/RlTx39PjzsdBvgHWqMaRl5eBxa
-	1IWw3eGRd0Dy6GT6NXuPCymd+ewJe5Izg+Vj2tgYmAZSj8JcSfzkZNdBoYcep47WiET9GdgMyKM
-	2ZqgzF0gJLy4tguYpmnz0/UrffoMoBw/TVtv/VlR6564NkkFSddJVCkME+
-X-Received: by 2002:a05:690e:4814:b0:67d:c700:5481 with SMTP id 956f58d0204a3-6805018d261mr1646405d50.77.1797017291223;
-        Fri, 11 Dec 2026 11:28:11 -0800 (PST)
-X-Received: by 2002:a05:690e:4814:b0:67d:c700:5481 with SMTP id
- 956f58d0204a3-6805018d261mr1646391d50.77.1797017290799; Fri, 11 Dec 2026
- 11:28:10 -0800 (PST)
+        bh=FJYQbVnd8GSFj5DDqenhsz3YZrhs57P7Klm68i1IuUM=;
+        b=rt40aebkqCzvgKwI8zjDPNsW/YqwXgTrV6VT5ZrttNFAevyN0EbqQi/0bNu/Yh6EC5
+         V4uSi6FF9c5ndZuwRNCHZgS2fmR3tLgDHLpBQJwCHRjSUsRLFWmMiP4oj5560Uwg0Cx0
+         BzcSoTPSSDvcOCIh7WFCwRwSlMSHcUrZspVSzBqQYCLwdV2BWtk2yhtiRQ9mcaXcqLoN
+         7KvSBha36+hsrdUS8o5HMPNysOstEL2NgohBAcTAvZ9JHNQXfLls5RXEhQijG/AYoTXj
+         uusAQX+cuhRBR6XZtC3bdJznWzSrFe7Hg7Dyz2VmBM9uHTi1Tv17ynoT3/RmMKJ6nmrN
+         7aHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHU3DlnaPn3UNCnwetRHUfjsf2e9/Knj1lJ6ZLT5Wt3esBVfe53Yh3fggAZR5dKHXVCzwE8xUjlUKvjjL4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zbNndFZfejz1p8O9sy9QSDssNnpcw9YEFjtQAjPqhq721T0Mq
+	FEWObHXX/w+HCBrd+kJxudM9aHHAd3tGUUGeeqp7Lr39PQXGokp9yj+N+/fK46u2hnq8OrROC53
+	59qXtdx4pdfAogC1jeT5vksKwCbGwhfGJ+4KkkUuazp29jar4jLLeedQxJqcmOfQetEzSRedx+e
+	AGZmsc+KOUqDwz39HAJI21TIcc8rsSKF9C/1r47hsCSQ==
+X-Gm-Gg: AZFdTZeJKJNNghGc+yHh6S0opEncJ2jYDLMJrrfWMHqT22DCVPfpl2PXkiiWQe8QRsu
+	2nZnijIXGEE+tj2STZp7m/4wXD5cjLxvn+i5PCaxajQPVJkQBeiUUw4yok1JoEeGlb4OBm0SWyR
+	PW1qnAKwaBO/IfY+XkrXtDTHhWJzU9Yc6Ory+kmN2nvmkMuYUeMjYW/LZQLdqrPvlP+8l1Gfx/F
+	VsL7rIHFc4+NpUmuoMpfg==
+X-Received: by 2002:a05:6820:f028:b0:71b:4a42:68bc with SMTP id 006d021491bc7-71c4cfac1f7mr2715844eaf.70.1797017309074;
+        Fri, 11 Dec 2026 11:28:29 -0800 (PST)
+X-Received: by 2002:a05:6820:f028:b0:71b:4a42:68bc with SMTP id
+ 006d021491bc7-71c4cfac1f7mr2715818eaf.70.1797017308627; Fri, 11 Dec 2026
+ 11:28:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,114 +128,241 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
-In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
-From: Alexander Aring <aahringo@redhat.com>
-Date: Fri, 11 Dec 2026 14:27:55 -0500
-X-Gm-Features: Aa3M54ogTdtJMP-1KY2htykXGzQ-ezwIcMjUkxxQcMFNhg5_AZUjzifsgMAFacM
-Message-ID: <CAK-6q+j5_sHc=YYJ1rHWZXZHp4kt=dKXwf1ZhbCb3Po0buHP=Q@mail.gmail.com>
-Subject: Re: [PATCH v3] dlm: fix out-of-bounds read triggered by short rcom messages
-To: xuehaolin@uniontech.com
-Cc: teigland@redhat.com, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+References: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
+ <20261106-ubwc-format-docs-v2-5-82949f88f030@oss.qualcomm.com>
+ <CACSVV032apuRvawudR1ZhPPhHYH9Pkur0JHruN3rVcRBD9A_qw@mail.gmail.com> <rs5t437t347kz4adrmcy5wiogldszqyc2gmj75gevwtlpwoks7@37oetntws7dp>
+In-Reply-To: <rs5t437t347kz4adrmcy5wiogldszqyc2gmj75gevwtlpwoks7@37oetntws7dp>
+Reply-To: rob.clark@oss.qualcomm.com
+From: Rob Clark <rob.clark@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 11:28:16 -0800
+X-Gm-Features: Aa3M54rLAaPDOeGwrjsGTiyr_CnMWnC7ptjfVRknxlBNHzBqQRxszRRcRFF_jXk
+Message-ID: <CACSVV02MtExmtAgSzJs+VfHe+VuGk_DknLsgCC6_iSyo-EBEnw@mail.gmail.com>
+Subject: Re: [PATCH v2 5/8] drm/fourcc: describe the Qualcomm UBWC layout
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        "Bryan O'Donoghue" <bod@kernel.org>, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        linux-kernel@vger.kernel.org, Jordan Crouse <jordan@cosmicpenguin.net>,
+        linux-media@vger.kernel.org,
+        Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Robert Mader <robert.mader@collabora.com>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Tupili Krishna Gowtham Reddy <tupilikr@qti.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX80P75WWogKkZ
+ Y4YMBY7kYCvQMwFiq3pBYXjOB7gG+SRP0yGXVoYGpDJRR7x6o8vtbotrGjE7yU+jskjLNMHUy01
+ +5PdfujnCN1KyO+mTzrJgkkTK8rKwsM=
+X-Authority-Analysis: v=2.4 cv=L5+I0OT8 c=1 sm=1 tr=0 ts=6b1c4edd cx=c_pps
+ a=wURt19dY5n+H4uQbQt9s7g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=rxND7Fh6baBw_7W2disA:9
+ a=QEXdDO2ut3YA:10 a=-UhsvdU3ccFDOXFxFb4l:22
+X-Proofpoint-GUID: U2lIHxxTmwhW7K1UosyCqsuWyn9dK2Dg
+X-Proofpoint-ORIG-GUID: U2lIHxxTmwhW7K1UosyCqsuWyn9dK2Dg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3NyBTYWx0ZWRfX8ztAyYD4BBS0
+ MHbJSJlCqr8D19Oqkp33hs1DrryRCrRxEPgpl5gXIFiqcrIB2igviWmkC8d/S5DCb/7XFSf+Uki
+ WRTUTknL96+RbDjc2lZG0hSSsU73Tbt85NZ68DfGSV1KlQVtaiGSamlm/erPwZebiNwUgD5OoMf
+ VVSq6etgLKAUtXH4dv+Ogd52vRpr2qTCVXjMz0FTNbPakRs89pXGVX+r/ug7C/EbtwEkz/iB//f
+ 3l93q8TvSxPefpdiSOlSBdVxRUT6ur8nrrjKvR1QcXaXWR8kQn0iXxCBDxUpFLDtgFUtzwYHeJP
+ 3ieYHg5etWq32u87pMoVWnxypQQXbQORCxlEik47SMlIAc3GXiVd5/SvEKw442eqtOlqfTlPdBa
+ GzFX1I5ZvHcCDbhyHeFthAL0ZD7CzYl/vH0CXAiNYiq7IAtEFmsjIVFsy6LbExjHLTfh/deatLY
+ gt4Q+QfKDielRUiLjDA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
+ impostorscore=0 malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110077
 
-Hi,
+On Fri, Dec 11, 2026 at 10:37=E2=80=AFAM Dmitry Baryshkov
+<dmitry.baryshkov@oss.qualcomm.com> wrote:
+>
+> On Fri, Dec 11, 2026 at 10:05:18AM -0800, Rob Clark wrote:
+> > On Fri, Nov 6, 2026 at 5:44=E2=80=AFAM Dmitry Baryshkov
+> > <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> > >
+> > > The DRM_FORMAT_MOD_QCOM_COMPRESSED description talks about macrotiles
+> > > but does not say where the metadata is, what the pitch refers to or h=
+ow
+> > > large the planes are. The msm driver derives all of that from the wid=
+th
+> > > and the height, and the GPU drivers and video decoders allocate buffe=
+rs
+> > > to match, so the layout is uAPI whether it is written down or not.
+> > >
+> > > Document it for the formats the display controller supports: the
+> > > metadata before the data in each plane, the tile sizes and alignments=
+,
+> > > and the CbCr plane following the Y plane in the first buffer. The
+> > > display controller has always fetched it from there, ignoring
+> > > offsets[1] and pitches[1], and existing userspace depends on it: turn=
+ip
+> > > reports offset 0 for both planes. V4L2_PIX_FMT_QC08C and
+> > > V4L2_PIX_FMT_QC10C are the same layouts for NV12 and P030.
+> > >
+> > > The layout is stricter than the display controller or the camera need=
+,
+> > > as they can address the metadata and the data of each plane separatel=
+y,
+> > > but other users depend on it. The video firmware takes a single addre=
+ss
+> > > per frame and places all four sections itself, and the Adreno texture
+> > > descriptor for multi-planar YUV has only one address per plane, findi=
+ng
+> > > the data after the metadata. Buffers shared with these devices have
+> > > to follow it.
+> > >
+> > > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> > > ---
+> > >  include/uapi/drm/drm_fourcc.h | 64 +++++++++++++++++++++++++++++++++=
++++++-----
+> > >  1 file changed, 57 insertions(+), 7 deletions(-)
+> > >
+> > > diff --git a/include/uapi/drm/drm_fourcc.h b/include/uapi/drm/drm_fou=
+rcc.h
+> > > index 0bb049f91524..2c9f56df64c0 100644
+> > > --- a/include/uapi/drm/drm_fourcc.h
+> > > +++ b/include/uapi/drm/drm_fourcc.h
+> > > @@ -820,13 +820,63 @@ extern "C" {
+> > >  /*
+> > >   * Qualcomm Compressed Format
+> > >   *
+> > > - * Refers to a compressed variant of the base format that is compres=
+sed.
+> > > - * Implementation may be platform and base-format specific.
+> > > - *
+> > > - * Each macrotile consists of m x n (mostly 4 x 4) tiles.
+> > > - * Pixel data pitch/stride is aligned with macrotile width.
+> > > - * Pixel data height is aligned with macrotile height.
+> > > - * Entire pixel data buffer is aligned with 4k(bytes).
+> > > + * Universal Bandwidth Compression (UBWC), a lossless compression us=
+ed by the
+> > > + * GPU, display controller, video accelerators and camera. The compr=
+essed
+> > > + * contents depend on the UBWC version and memory configuration of t=
+he
+> > > + * platform and are only meant to be accessed by the hardware. The l=
+ayout of
+> > > + * the buffer depends only on the format and the size.
+> > > + *
+> > > + * Each plane consists of a metadata section followed by a data sect=
+ion, and
+> > > + * the planes follow each other, all in the buffer referenced by han=
+dles[0],
+> > > + * starting at offsets[0]. Each section starts on a 4096-byte bounda=
+ry and its
+> > > + * size is rounded up to a multiple of 4096 bytes. The metadata hold=
+s one byte
+> > > + * for each tile of the data. pitches[0] is the stride of the first =
+plane's
+> > > + * data and must match the value below; all other strides and offset=
+s are
+> > > + * computed from the width and height of the framebuffer.
+> > > + *
+> > > + * For a width x height framebuffer, with subsampled planes being
+> > > + * DIV_ROUND_UP(width, 2) x DIV_ROUND_UP(height, 2) samples:
+> > > + *
+> > > + * RGB formats with 2 or 4 bytes per pixel (cpp), one plane:
+> > > + *   data: pitch ALIGN(width * cpp, 256), ALIGN(height, 16) lines
+> > > + *   metadata: 16x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, 16=
+), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
+> > > + *
+> > > + * DRM_FORMAT_NV12, two planes, Y then CbCr (V4L2_PIX_FMT_QC08C):
+> > > + *   Y data: pitch ALIGN(width, 128), ALIGN(height, 32) lines
+> > > + *   Y metadata: 32x8 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, =
+32), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(height, 8), 16) lines
+> > > + *   CbCr data: pitch ALIGN(width, 128),
+> > > + *   ALIGN(DIV_ROUND_UP(height, 2), 32) lines
+> > > + *   CbCr metadata: 16x8 sample tiles,
+> > > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 8), 16) lines
+> > > + *
+> > > + * DRM_FORMAT_P010, two planes, Y then CbCr, 16 bits per sample:
+> > > + *   Y data: pitch ALIGN(width * 2, 256), ALIGN(height, 16) lines
+> > > + *   Y metadata: 32x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, =
+32), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
+> > > + *   CbCr data: pitch ALIGN(width * 2, 256),
+> > > + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
+> > > + *   CbCr metadata: 16x4 sample tiles,
+> > > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 16), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
+> > > + *
+> > > + * DRM_FORMAT_P030, two planes, Y then CbCr (V4L2_PIX_FMT_QC10C):
+> > > + *   Y data: pitch DIV_ROUND_UP(width, 192) * 256, ALIGN(height, 16)=
+ lines
+> > > + *   Y metadata: 48x4 pixel tiles, stride ALIGN(DIV_ROUND_UP(width, =
+48), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(height, 4), 16) lines
+> > > + *   CbCr data: pitch DIV_ROUND_UP(width, 192) * 256,
+> > > + *   ALIGN(DIV_ROUND_UP(height, 2), 16) lines
+> > > + *   CbCr metadata: 24x4 sample tiles,
+> > > + *   stride ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(width, 2), 24), 64),
+> > > + *   ALIGN(DIV_ROUND_UP(DIV_ROUND_UP(height, 2), 4), 16) lines
+> > > + *
+> > > + * Two-plane images are allocated as a single buffer holding both pl=
+anes,
+> > > + * with the CbCr metadata following the Y data, so the CbCr plane st=
+arts at
+> > > + * offsets[0] + Y metadata size + Y data size. handles[1] must refer=
+ to the
+> > > + * same buffer as handles[0]; offsets[1] and pitches[1] are ignored,=
+ userspace
+> > > + * should set them to the CbCr plane offset and the CbCr data stride=
+.
+> >
+> > On the GPU side we have one pointer per plane (so two pointers for
+> > semi-planar, three for planar), but each pointer points to UBWC meta
+> > data, followed by color data at an offset as described above.  So
+> > maybe for the last para, wording like:
+> >
+> > "For example, semi-planar images are allocated as a single buffer per
+> > logical plane, with each buffer containing both metadata and pixel
+> > data for that plane.
+>
+> As I wrote, this would break Venus/Iris. There the firmware expects a
+> single address for the whole image.
 
-On Sun, Dec 6, 2026 at 9:10=E2=80=AFPM <xuehaolin@uniontech.com> wrote:
->
-> From: xuehaolin <xuehaolin@uniontech.com>
->
-> The dlm_validate_incoming_buffer() in midcomms.c only checks that
-> received messages are at least sizeof(struct dlm_header) (16 bytes).
-> It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
-> (48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKU=
-P
-> or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
-> length calculation in receive_rcom_lookup() / receive_rcom_names():
->
->   len =3D le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom=
-);
->
-> to produce a negative value (16 - 48 =3D -32).  In the LOOKUP path, the
-> negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
-> where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
-> evaluates to false, allowing the negative length to reach
-> jhash(name, len, 0); promoted to unsigned for jhash it becomes
-> approximately 4 GB, triggering an out-of-bounds read and kernel
-> oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
-> inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
-> check misroutes it =E2=80=94 a logic bug rather than an out-of-bounds acc=
-ess.
->
-> Fix this by restoring the sizeof(struct dlm_rcom) length check in
-> dlm_midcomms_receive_buffer_3_1() and adding it to the DLM_RCOM case of
-> dlm_midcomms_receive_buffer_3_2() before the rcom type is read: the
-> DLM_MSG case validates its message size, but the DLM_RCOM cases lost
-> this check when the midcomms receive path was restructured, leaving
-> only a stale "length already checked" comment.  Without it, short rcom
-> messages reach dlm_receive_buffer() and the recovery layer, where
-> fields beyond the validated header are read and, in the lockspace
-> not-ready path, echoed back to the peer.  Additionally, guard the
-> entry of dlm_receive_rcom() with the same check as defense-in-depth
-> covering all rcom entry paths, using a rejection log that references
-> only the validated header fields, and harden _dlm_master_lookup() in
-> lock.c by adding a "len < 0" guard to the existing bounds check, in
-> case other call paths bypass the rcom dispatch validation.
->
-> Found by an internal automated security research pipeline (static
-> analysis scan with automated triage and audit).  The fix was drafted
-> within the same pipeline and is submitted after review by the human
-> signer.  Reproduction was confirmed on a test VM with a kernel module
-> demonstrating the out-of-bounds read.
->
-> Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
-> Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
-> ---
-> Resent to gfs2@lists.linux.dev (previous submissions were not delivered
-> due to not being subscribed).
->
->  fs/dlm/lock.c     |  2 +-
->  fs/dlm/midcomms.c | 15 ++++++++++++---
->  fs/dlm/rcom.c     |  6 ++++++
->  3 files changed, 19 insertions(+), 4 deletions(-)
->
-> Changes in v3:
->  - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
->    of dlm_midcomms_receive_buffer_3_2(): 63e711b08160 dropped the check
->    for both protocol versions, and a short 3.2 rcom message reaches the
->    same stale-commented rc_type read; it can also reach the lockspace
->    not-ready path in dlm_send_ls_not_ready(), which reads rc_id/rc_seq
->    past the packet and echoes them back to the peer
->  - drop the stale "length already checked" comment it replaced
->
-> Changes in v2:
->  - restore the sizeof(struct dlm_rcom) length check in
->    dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
->    when the midcomms receive path was restructured, the DLM_RCOM case
->    lost it, leaving a stale "length already checked" comment
->  - stop dereferencing rc->rc_type in the short-message rejection path
->    of dlm_receive_rcom(); the guard now logs the validated h_length
->    only, since rc_type sits beyond the 16 bytes that
->    dlm_validate_incoming_buffer() guarantees
->  - point Fixes at 63e711b08160, the commit that dropped the midcomms
->    length check, instead of the original DLM import
->
-> diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-> index c715e171bab7..56ec68e28f93 100644
-> --- a/fs/dlm/lock.c
-> +++ b/fs/dlm/lock.c
-> @@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, in=
-t from_nodeid, const char *na
->         int our_nodeid =3D dlm_our_nodeid();
->         int dir_nodeid, error;
->
-> -       if (len > DLM_RESNAME_MAXLEN)
-> +       if (len < 0 || len > DLM_RESNAME_MAXLEN)
->                 return -EINVAL;
->
+Oh, ok.. that restriction doesn't cause a problem for the GPU, so it
+is fine.  Idk if there is a sane way to document per-importer
+restrictions.
 
-make the len to unsigned int instead.
+Reviewed-by: Rob Clark <rob.clark@oss.qualcomm.com>
 
-- Alex
+> > The pitches[n] is the pitch of the pixel data
+> > for that plane, with the size and pitch of the metadata derived from
+> > that.  For fully-planar (3 plane) images, the Cb and Cr planes must
+> > have the same pitch."
+>
+> The patch doesn't document 3-plane formats, but I can add it.
+>
+> >
+> > BR,
+> > -R
+> >
+> > >   */
+> > >  #define DRM_FORMAT_MOD_QCOM_COMPRESSED fourcc_mod_code(QCOM, 1)
+> > >
+> > >
+> > > --
+> > > 2.47.3
+> > >
+>
+> --
+> With best wishes
+> Dmitry
