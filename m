@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972771;
-	b=kpAchY8NT/fHD0qPmTZbypCOKd7ixaf8J3gvQknRE763KbDYaibGKPVeA/HqA5YbIb49
-	 A/DWwKf3OSiB8Ufhz38+NKLI4RiG8mVqBXkD2t1Vmzxcr4/fbXJQF8IAG/DZumzkYC+pu
-	 a/o0hjKwXLSgGJhhbI9Nr48k6ULqF3vvRvZErpk/L4RUMFWU4tN81FfbBazYIRnpj8yf4
-	 EiB+mCJDjrRUaga+PGNmHKFXkCxAmAiuf0oSISniu99zguXcxkY1A5q+IYmgpHsbGnRi4
-	 uZW5lnwX0eP4TNoTYAQhaB+WedqsR8f3L80mGatMM1CeAX/1ufiIx/DRZD7sAMhGhUA==
+	t=1796972769;
+	b=PTeyeo6tQxrwX3gHgc8kBMwmwr71yrwT0asZ7ih5zFPKfCa/kQe1TgOIvR/OBJfz4Igb
+	 Og2JRCE37aeaz63v8l44nHjawLUJykKGP7E3AqY16Q/hCCpD3K4cmtsusQ0lAh/H4AolI
+	 IGdxl5qeSL4kunYS7RmDo3uI8TnQn7qKKBElKIxVo+5DKELKQjp6zUpdWteSM6qobbwq8
+	 b9VrFE5T1djlkPANkRYqg6JWOIa4W1mkk1GF9DdKAPLNsrhSZ1oXw8UvcRY8OJMabncy5
+	 JjS4d0DY8aWLmLFG6swt8TIaBQ+ObWkKULde05jhvYz5RpT6YLska/rJQ47fS2AKu/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972769;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GLh9GzdEC2h2Ow4K690CT0Y1Yf/Sc/skMcG3xDEh4kc=;
-	b=0xqpX4ycC1Yz7JVP7xCNMpYJulGOWm/YhrQe/w0IoXD9YkSr6FYWvlZmstQZ7zGYJOfx
-	 60ARGLd4gmixX1qm1evzWXdIpTmIBZfoFWjXYiJTuwtDEUZB94Hy3B9DVxIBfnWjEsXuS
-	 zW4e3h9yYftwuy8oWO4sWLS25jTqofE4qh/baTaYwHDTX1eXNVUW1F94YD2YcuKBpeTWB
-	 iiXWwm+p1ETfURSimgKKKJx1CZ4B4WR0ScSIwyhqY20oYCrvObaTspHAL+lRQE3qaA6kI
-	 9MbiUEouwXvAVa410GrAeyNqdPp+AdtggeS6aKqm1Yin7LzlND8ZUt2Urb2e8Wa4vhw==
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	b=C3tkmAYQdalsbfCvzGOlFijiL+lHqK3qNjy2pgk5T6PkPH8SCD3MaL+rDlq8ai2vqu3r
+	 V6QYe8kdQuZ6mmlW4iktzojBmQEuF20nvvHQoQssFfgw5oZMTXrxbmA/w7XV1eKzyvedl
+	 utQGPyLl67dgUWwz8BtiryDPABmF6F/RUbB4h2AwJ+kg/LduvSj0vi4etoFf69sydmqwc
+	 I2Q3Dp5LYIEBaz7gM9VbA6Dzk5S8V1YPFX/AGK+atS+sCPuBJi5mT8cKMUgD0N0Xcuiat
+	 oHncLq3bd/DdaKhZG3YhVWWA7soQHDOEK+371BfK5POS3AdJ0ikJiXNnY+oBcoYk7Pw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMujkmim;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE6F606A338;
-	Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0A46071DF5;
+	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMujkmim
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972771;
-	b=T3QJAD8UfwtLkddClTMvrg8INTA3jwp/nkfrzxyOHWmR6O0XjefCUPlQaO0B5S6BFZ+e
-	 7pNWNPSq1y/0YJuMhy37qZL/tL++bQ1L9jK3hXDM6jnE0D+YfZPn1Ne7VDNCvMmRr2GPd
-	 bf4wAFEjdWsl0uXBYRA2edhw9vBBM1TJbZOTEwkE6+vcTdfsPSZOr0MPUvCvR6pF4MnKU
-	 2k+KmG2SVSdzsAlkCP329BOmr+uxkYY+UDc+ROuU4peubiI/Oa5oTUevuXQQuIWx3VSIQ
-	 FDStZGssjF2+CV64HMC11/rLDA5GYmzcxjV5B5kyTPnuohqJAW4sg6/Y23Kgy2loIHA==
+	t=1796972769;
+	b=p8Y9NGwDee8pPrPnMr/yh7ko+tIlMSy9nUHxgBTQJaAddpDBhILjwY5AVXZqMzX+r6ID
+	 HiRkpgnZ9YK9D4FQVGWHF1fR5N+DF1ZhGQjyPWabTjJH9OSShf5QvhJKzWJMnco5dC7D3
+	 QN5OfhxXjADjfA725LDG9bzVbwG6IhcR/XnVS5midCr0JQuDXR0a9TMEgAn86R8P96gxb
+	 u5CLzOChgFxkbYgcOx7EVHePA7E4V2tk11leKDfJnPQ8iEMD83rQYqX8NMWVJafYpMR51
+	 3nWQJzWJS9AHiSkIPJBIjSEp8r5LgJzkp+6TH+M2p8m77Rg0jESr8i0YVt1YfEyUDoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972771;
+	c=relaxed/relaxed; t=1796972769;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GLh9GzdEC2h2Ow4K690CT0Y1Yf/Sc/skMcG3xDEh4kc=;
-	b=T/yyOubPb5ZKXI8Ag1+S1CBcRLDPuyfUzIH27qdJ8+onYOnuCARKO+3vditGEyCHzyzi
-	 XRHwdDiajbBLEuD+9Tiae3BNvwSPuPx8yNxLwGTjpe4kXvRdEIZaBkiEHzUPXLvAr05So
-	 9CDOsIQ6lblumHaibOBODt8D8Z62i5Frij5zy4DEYeBnAky+0JD/IRb22b6aBz3rAyt15
-	 2a88BS6FUQj5v2U3nEklR2oc8LzYmpBoZpbbTVpKvvPEC7gDpijYPY8DtwGcX2eihQpGw
-	 QHJREfN2qCZUoVUnAdQpZjCzJv9mHGUNgjEgfzatCv/RAnZWv3cHn8ybAY765LG7+Yg==
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	b=NSzS35lvX4PpKVZi8kZN7N8P5zN29DbzZ/3ACh5xFJh1kzTlj0z/ZP1CfzudjsYDOAeK
+	 IDwBypkpre4+jFofaEyGyvZKgXWlkhRBANX4ucWTkdTt7sG8diNcOTFC2SD9HwiQ0QpMJ
+	 +dO1hSkFHOiZ/SU6li305afkwFsowFCC8tM/ZGsIC6MGFh8YrSaJbUl16w6WNWg3gfEV7
+	 4zQdOeECWXElS06JpWpFK3Zb618kFvDZ8dAY4H3nmGVi3ninN8LdJlPyMy94eMpDtaFMr
+	 X2V3V9sn4w3j4SKWVFxvPkgO+FietmoZ4LZlJSGq3b4uH5XuqrMfQkI9AAYEWlpRrgg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4D6891F00A2D;
-	Fri, 11 Dec 2026 07:05:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DC5371F00ADC;
+	Fri, 11 Dec 2026 07:06:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972771;
-	bh=GLh9GzdEC2h2Ow4K690CT0Y1Yf/Sc/skMcG3xDEh4kc=;
+	s=k20260515; t=1796972769;
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GMujkmimZRBLTTyNMB20iMJoPv1Z5Gs2UomcktvAAm5nlMMsS/SVukktL2bQX/Zx0
-	 rrmytqxIey2Lp+VA70BFrwt0KVLodrFh3VUhJFQvJTRDUvPaXWN01rihHuQWXh7LVJ
-	 XPfhBeynYT/6hkHbAlEpHm1Xtr9ZRumwTwQv02KDZsPP+VahnPPpCroHYYVYbQviCY
-	 ntI9thKaYpVFw3dQ0/96zHOkOEFJLVp76jPQlyk4bPRnxCIf2+7Cj13qBx/aT+hVsT
-	 P64tnWWq4TJPqcatDnNOtm1ueLIuUYwcoPjPShStKgfkmjUMzTPAoKXhuCzkr/er4B
-	 d9h3pOCvc+kdQ==
+	b=VpiX6HIK9oTjmRG+tfHtnx0P+m9kDw0Fab3pnmAucQGDGHdmEoGdn5FNGWW8spWlo
+	 mdjURALvqfrvwsjxC903REZN7w0jvidCKIanRYbaSLw8XMmEp6ZcbKTTVTjZJwoL/b
+	 FWx9t3xwZ5JUikt6avU+9pIuGJBMPKso6Niy6T/+ILJerCh9QoC9yp/2DmeuuF2T63
+	 6IGC85N3O9rWBWjjK0HYObDiwFI4lpZ/V6hiJ7m4V/0ZeGwJvskr4S2MvqwM6xDyaN
+	 XVVaTRKLl0cfgn/BdSzjcNfsmOCkGniQ2BrXKifA1DH3nXcR/NRbI7zbyf1A6l3E7L
+	 bByAbDOsleGDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 795EB52672;
+	by lkml.kernel.org (Postfix) with ESMTP id DF00852679;
 	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:26 -0500
-Subject: [PATCH v7 40/65] mm/page_alloc: add a private-node zonelist
+Date: Fri, 11 Dec 2026 02:05:28 -0500
+Subject: [PATCH v7 42/65] mm/page_alloc: relax a private request whose node
+ becomes ineligible
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-40-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-42-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4407;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=6823;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=HZ6JnYPpuFak/aEyzJ7V5OzgbYmC2eY8zgufRfTy+ek=;
- b=tMdZR77v1lRxZnvmbOPkwDMVIdcy6KsvwvsQj0d10ezH1Jfn1AVX5NTBQ2/n44eslc+EyKPsY
- yDvSREdFfUJATke0o/4ua08C6Agn0J4kMi3QYI4wNILMeXcIaY7QpHF
+ bh=SzOmIOHPk9xTopbQAUiM+PknkBXwPDmzcM4M8YBggqY=;
+ b=JQVEolZNY8oF3JvfzdZUA0+elplW81FYdCDq7l9NWeMGKkKZ7hDxelMXCHGDzqCImRcMStM/i
+ rzvYhM/i3LTCa1m9c3RS2QzBNP9hK/ZoRg8d/QWV9bUaQ5ZcO77A8l3
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,131 +160,184 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-A private node carries N_MEMORY without N_MEMORY_COMMON, so the FALLBACK
-and NOFALLBACK zonelists already exclude it. That leaves no zonelist
-that can reach it.
+A private request allocates only from its node's private zonelist.
 
-Add ZONELIST_PRIVATE, which holds a node's local zones only if the node
-is private. Common nodes have an empty private zonelist.
+When a cpuset revokes the node or hotplug removes it, dropping the
+nodemask alone leaves the request on an unusable zonelist.
 
-Building it does not raise policy_zone: that describes the zones
-ordinary memory policies can use, and they cannot use private zones.
+Split the slowpath's cpuset retry check into a condition check and
+the actual relaxation.
 
-Like the existing zonelists, it is sized for every zone of every node.
-That adds a zoneref (16 bytes on 64-bit) per possible zone, MAX_NUMNODES
-* MAX_NR_ZONES, to each pgdat. A smaller local-only zonelist type can be
-a follow-up if this matters.
+alloc_constraints_unreachable() keeps the existing cpuset intersection
+test for an ordinary nodemask.
 
-The list is local-only so explicit private allocations can target
-that pool without falling back to common memory on exhaustion.
+check_retry_cpuset_zonelist() then checks the cpuset and zonelist
+cookies from the start of the slowpath attempt, and retries with the
+constraints unchanged if either changed.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/mmzone.h |  5 +++--
- mm/mm_init.c           | 13 ++++++++++---
- mm/page_alloc.c        | 18 +++++++++++++++---
- 3 files changed, 28 insertions(+), 8 deletions(-)
+ mm/page_alloc.c | 73 +++++++++++++++++++++++++++++++++++++++++++++------------
+ mm/page_alloc.h |  7 +++---
+ 2 files changed, 62 insertions(+), 18 deletions(-)
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 2246fcb63f03..3b89227cb821 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -1462,10 +1462,11 @@ enum {
- 	ZONELIST_FALLBACK,	/* zonelist with fallback */
- #ifdef CONFIG_NUMA
- 	/*
--	 * The NUMA zonelists are doubled because we need zonelists that
--	 * restrict the allocations to a single node for __GFP_THISNODE.
-+	 * NUMA nodes also have local-only zonelists that restrict allocations
-+	 * to a single node, for __GFP_THISNODE and for private-node access.
- 	 */
- 	ZONELIST_NOFALLBACK,	/* zonelist without fallback (__GFP_THISNODE) */
-+	ZONELIST_PRIVATE,	/* local private-node access, no fallback */
- #endif
- 	MAX_ZONELISTS
- };
-diff --git a/mm/mm_init.c b/mm/mm_init.c
-index c253d1675f65..27e8251de95d 100644
---- a/mm/mm_init.c
-+++ b/mm/mm_init.c
-@@ -72,6 +72,15 @@ EXPORT_SYMBOL(__zero_page);
- #ifdef CONFIG_DEBUG_MEMORY_INIT
- int __meminitdata mminit_loglevel;
- 
-+static const char * const zonelist_names[] __initconst = {
-+	[ZONELIST_FALLBACK] = "general",
-+#ifdef CONFIG_NUMA
-+	[ZONELIST_NOFALLBACK] = "thisnode",
-+	[ZONELIST_PRIVATE] = "private",
-+#endif
-+};
-+static_assert(ARRAY_SIZE(zonelist_names) == MAX_ZONELISTS);
-+
- /* The zonelists are simply reported, validation is manual. */
- void __init mminit_verify_zonelist(void)
- {
-@@ -99,8 +108,7 @@ void __init mminit_verify_zonelist(void)
- 
- 			/* Print information about the zonelist */
- 			printk(KERN_DEBUG "mminit::zonelist %s %d:%s = ",
--				listid > 0 ? "thisnode" : "general", nid,
--				zone->name);
-+				zonelist_names[listid], nid, zone->name);
- 
- 			/* Iterate the zonelist */
- 			for_each_zone_zonelist(zone, z, zonelist, zoneid)
-@@ -2645,7 +2653,6 @@ void __init mm_core_init(void)
- 	init_zero_page_pfn();
- 
- 	/* Initializations relying on SMP setup */
--	BUILD_BUG_ON(MAX_ZONELISTS > 2);
- 	build_all_zonelists(NULL);
- 	page_alloc_init_cpuhp();
- 	alloc_tag_sec_init();
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index c6dea4756ac6..dc9a7e8866b2 100644
+index bc19caaa0852..49fef3a6acfe 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5847,10 +5847,8 @@ static int build_zonerefs_node(pg_data_t *pgdat, struct zoneref *zonerefs)
- 	do {
- 		zone_type--;
- 		zone = pgdat->node_zones + zone_type;
--		if (populated_zone(zone)) {
-+		if (populated_zone(zone))
- 			zoneref_set_zone(zone, &zonerefs[nr_zones++]);
--			check_highest_zone(zone_type);
--		}
- 	} while (zone_type);
- 
- 	return nr_zones;
-@@ -6002,6 +6000,16 @@ static void build_node_zonelist(pg_data_t *pgdat, const nodemask_t *candidates,
- 	pr_cont("\n");
+@@ -4740,9 +4740,20 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+ 	return ret;
  }
  
-+static void update_policy_zone(pg_data_t *pgdat)
-+{
-+	enum zone_type type;
+-static inline bool
+-check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
++/*
++ * Whether the slowpath must drop its placement constraints to make progress.
++ * A private request is unreachable once no node in its zonelist is in its
++ * nodemask and allowed by the cpuset.
++ */
++static bool alloc_constraints_unreachable(gfp_t gfp,
++					  const struct alloc_context *ac)
+ {
++	bool private_zlist;
++	struct zoneref *z;
++	struct zone *zone;
 +
-+	for (type = 0; type < MAX_NR_ZONES; type++) {
-+		if (populated_zone(&pgdat->node_zones[type]))
-+			check_highest_zone(type);
-+	}
++	private_zlist = ac->alloc_flags & ALLOC_ZONELIST_PRIVATE;
++
+ 	/*
+ 	 * It's possible that cpuset's mems_allowed and the nodemask from
+ 	 * mempolicy don't intersect. This should be normally dealt with by
+@@ -4754,23 +4765,54 @@ check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
+ 	 * when it does not intersect with the cpuset restrictions) or the
+ 	 * caller can deal with a violated nodemask.
+ 	 */
+-	if (cpusets_enabled() && ac->nodemask &&
+-			!cpuset_nodemask_valid_mems_allowed(ac->nodemask)) {
+-		ac->nodemask = NULL;
+-		return true;
++	if (!private_zlist)
++		return cpusets_enabled() && ac->nodemask &&
++		       !cpuset_nodemask_valid_mems_allowed(ac->nodemask);
++
++	/* A strict local private request keeps its allocation domain. */
++	if (gfp & __GFP_THISNODE)
++		return false;
++
++	/*
++	 * Any zone type counts: neither a GFP zone restriction nor an
++	 * exhausted node makes a reachable node ineligible.
++	 */
++	for_each_zone_zonelist_nodemask(zone, z, ac->zonelist, MAX_NR_ZONES - 1,
++					ac->nodemask) {
++		if (!cpusets_enabled() ||
++		    node_isset(zone_to_nid(zone), cpuset_current_mems_allowed))
++			return false;
+ 	}
++	return true;
 +}
 +
- static void build_zonelists(pg_data_t *pgdat)
- {
- 	int nid = pgdat->node_id;
-@@ -6010,6 +6018,10 @@ static void build_zonelists(pg_data_t *pgdat)
- 			    ZONELIST_FALLBACK);
- 	build_local_zonelist(pgdat, ZONELIST_NOFALLBACK,
- 			     node_state(nid, N_MEMORY_COMMON));
-+	build_local_zonelist(pgdat, ZONELIST_PRIVATE,
-+			     node_state(nid, N_MEMORY_PRIVATE));
-+	if (node_state(nid, N_MEMORY_COMMON))
-+		update_policy_zone(pgdat);
++static bool check_retry_cpuset_zonelist(gfp_t gfp, struct alloc_context *ac,
++					unsigned int cpuset_mems_cookie,
++					unsigned int zonelist_iter_cookie)
++{
++	bool unreachable = alloc_constraints_unreachable(gfp, ac);
+ 
+ 	/*
+ 	 * When updating a task's mems_allowed or mempolicy nodemask, it is
+ 	 * possible to race with parallel threads in such a way that our
+ 	 * allocation can fail while the mask is being updated. If we are about
+ 	 * to fail, check if the cpuset changed during allocation and if so,
+-	 * retry.
++	 * retry. A zonelist rebuild is handled the same way. Use the cookies
++	 * from the start of the attempt, so that a change racing with the
++	 * reachability check above also retries with the constraints intact.
+ 	 */
+-	if (read_mems_allowed_retry(cpuset_mems_cookie))
++	if (read_mems_allowed_retry(cpuset_mems_cookie) ||
++	    check_retry_zonelist(zonelist_iter_cookie))
+ 		return true;
++	if (!unreachable)
++		return false;
+ 
+-	return false;
++	ac->nodemask = NULL;
++	if (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE) {
++		ac->alloc_flags &= ~ALLOC_ZONELIST_PRIVATE;
++		ac->zonelist = node_zonelist(ac->preferred_nid, gfp);
++	}
++	return true;
  }
  
- #ifdef CONFIG_HAVE_MEMORYLESS_NODES
+ static void check_alloc_stall_warn(gfp_t gfp_mask, const nodemask_t *nodemask,
+@@ -5051,8 +5093,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * infinite retries. No "goto retry;" can be placed above this check
+ 	 * unless it can execute just once.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	if (should_reclaim_retry(gfp_mask, order, ac, alloc_flags,
+@@ -5086,8 +5128,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Deal with possible cpuset update races or zonelist updates to avoid
+ 	 * a unnecessary OOM kill.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	/* Reclaim has failed us, start killing things */
+@@ -5112,8 +5154,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Deal with possible cpuset update races or zonelist updates to avoid
+ 	 * a unnecessary OOM kill.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	/*
+@@ -5164,6 +5206,7 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
+ 		unsigned int *alloc_flags)
+ {
+ 	ac->highest_zoneidx = gfp_zone(gfp_mask);
++	ac->preferred_nid = preferred_nid;
+ 	ac->zonelist = select_zonelist(preferred_nid, gfp_mask, *alloc_flags);
+ 	ac->nodemask = nodemask;
+ 	ac->migratetype = gfp_migratetype(gfp_mask);
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index c0a0e6abe4cd..3dd73ce641b5 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -73,11 +73,11 @@
+  * between functions involved in allocations, including the alloc_pages*
+  * family of functions.
+  *
+- * nodemask, migratetype and highest_zoneidx are initialized only once in
++ * migratetype, preferred_nid and highest_zoneidx are initialized only once in
+  * __alloc_pages() and then never change.
+  *
+- * zonelist, preferred_zone and highest_zoneidx are set first in
+- * __alloc_pages() for the fast path, and might be later changed
++ * zonelist, nodemask, preferred_zone, highest_zoneidx and alloc_flags are set
++ * first in __alloc_pages() for the fast path, and might be later changed
+  * in __alloc_pages_slowpath(). All other functions pass the whole structure
+  * by a const pointer.
+  */
+@@ -85,6 +85,7 @@ struct alloc_context {
+ 	struct zonelist *zonelist;
+ 	const nodemask_t *nodemask;
+ 	struct zoneref *preferred_zoneref;
++	int preferred_nid;
+ 	int migratetype;
+ 
+ 	/*
 
 -- 
 2.56.1
