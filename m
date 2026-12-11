@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002144;
-	b=EHJf7pLmaMRvGE28TcpO8wYuQnEVmoDNtElBUnwSaWaFOIun5zG2jHxOtSZ8joL48JxJ
-	 p1I62FUVzXXahVo/zcJfa0+SAQaaSkpjzaeot5GNmii9GxgYI7aeehWEAin/n6SIdXt/0
-	 9gVsWDfQKKuSWMj4NUb7jX2g5Pajm+mn/af8ZmgquT1CYO+lC69yymw5i5DDlV5TU5v7t
-	 zrVaKo4NpcqSZ8OLONRoQwPJNHPZ+NSLaxjAo6Y/DN2jPB+en23UxyopohF3aQMRYoeMp
-	 VJ1w9185JonAZ/O1956haYfmTE9m13acwXtX/8ef4mXC675EFP54HlVBuU7IEwhz9Jw==
+	t=1797002185;
+	b=2W7E51g94KNToaBxuowaMprL5AelBptKW4CNUSRYUhsfCKDrqD3FMlKtrJVfBXdBQlNI
+	 qa18Q0zvZ1NpDGIh3gQI3sSpJyDZTiYR2OJTZZDnBw3ZmszXsq0fS3wPVwaiXvS6CwHBd
+	 Rb0zQj9P6YxGhz0nsms0InpVVwpEw2mFFTwtO1MWEad+fg+qrpUj0Bsh1SDMfQ+RWXWRp
+	 TBXHQCpYqyuFKlnvZoevERVcMlAf7IkoTuu+iyqGjWdARbvc2n9+K3kQT1fRVosuVwHOd
+	 6rDeeFvxPav5CpLvIEaaHUOs/vW8B7ieMcKkLat+XSJfwSpb/03jL3gCKFI6wzWZ6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002144;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NhUxQsix2PBDwShZkQZ3o4NNmMSz1krQJ7M923gMgO4=;
-	b=xzOUmkLyugkbNTYTk1LJ7gGdy9uzkiAiw9sCbICGxKXr37vySIhOvC0lS0pinR9sFYLf
-	 0Jkz0hLX1BMhsWcPKa911aA02kWg/JV22PxOSCkkovPno2ADk/FwLPvgVKcxbo3K1eeEM
-	 OxvcslUfpsfoJDV3PDV5HUrIx/GMPOOunlMZyYvLgZwBhsvnXw8bdWib7qgTcFGnkhHER
-	 Q4oAixG7aO6UibR2NbN61j5Eg+HZm+tlinYmQPlTOZwK2Xf0V5E6/k76L11j6OEItT2tq
-	 M2NcPQ7zNCZIFzlMiM1UezivEeOqioIYpm/Mgp88qYyilBphlhkNaSr7gSQ8YOjDIbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002185;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=ZE+pdNXXW+qn9xpcVGv2dO1wCqhCK+o0Gy7d9UTFEzs=;
+	b=Ron7wUmJPZTsiJ4q/flB28bJosr8Uq7PyI0NJI5Wcs6UelqImFHOXdCIkp90qfP3asI8
+	 xtGQ4e4wO+iyaOQhV5ucJEs2k7U86UJu5mQ4yjxxc+Hy3/61sCV2BxWb5IbwT8OEWtLuI
+	 mtKsmJ3ygh5LOUtf9iLo7k2JMvJJ2KADTbyCOvRyJT21+ee17TUHxaOpPRs70J+rDxaZS
+	 dZEnuw1XiR3bPP33ubrXRbNjvG4Q4915ePkRUXBtFQl6bihcm31FePM+CmMANZIi1xhuV
+	 6cxUFnDusGDmuZEUXbE9ndLhh96dj8Ft/dA1aZdmJR3Zjk9bsx7SMnonROIj+I8JxeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cao+kFVx;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=FOpSLBxd;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F54606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC01606A31A;
+	Fri, 11 Dec 2026 15:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC01606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cao+kFVx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797002131; x=1797261331;
-	bh=NhUxQsix2PBDwShZkQZ3o4NNmMSz1krQJ7M923gMgO4=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=cao+kFVxD+/Yj+EZxT1k6mrPAg4VTM9ELCYiIDmsfbOmSAgXi5TA+Djo0J5wUHHfN
-	 lR1bNLSUS41fZdzs+lGvf509BK3kV9JKdsMIMk6ug3EYDTSI2peI9fvaQhRlXF0chu
-	 BRRd0x6/zBGEMEVxE7eX1Sq8B06mt6+jGtp5+PP2WBw95zglsmDI9BWGrPvj1UcJV+
-	 OnJrISktQzxQ+OwTNrCEJtVKI5qayPV8hI8KqXDDByahrKUW7k1MQgl3zx46p9XMal
-	 EHP4XDZsmYGPysd/yZx6xcOT0alcbdc46X3DWJ1Rh8iO2g4V/9lvvZT4fgpZTHnNsL
-	 lloDZ7j54ULXQ==
-Date: Fri, 11 Dec 2026 15:15:25 +0000
-To: "axboe@kernel.dk" <axboe@kernel.dk>
-From: contectforbusiness@proton.me
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH 1/2] sbitmap: fix batch allocation skipping last-bit-free word
-Message-ID: <RX5VRjFQZGaX5pnCb-T-AaXRs0hut5gIw2CV_vV0xOltEpCf4C9wcpgw9dwolIRyJ5Rt5cQwQkXXieNhoA9oVXKId_0feMhK0p2mMLWQ6jg=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 7e83d1ce455230c5e0a87bc8c8310751f0c674e8
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=FOpSLBxd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=ZE+pdNXXW+qn9xpcVGv2dO1wCqhCK+o0Gy7d9UTFEzs=; b=FOpSLBxd+mDH0s8slOhnDQADDZ
+	lbuL04bgPBGBJddbv8TwTg+lWbqIEfogLfstCJJCMmCs/vbUUoxQphHH6+u8Px+Ly2+p95wCZxMAX
+	2rVXVP0T+JaY12rtycbBzFh/kANQMTkqpIw8g+/HKVAB7zPDOiMu7KHtlwgYoLNRtdPF1CTIrgl+X
+	oalkOLb5WgO/120C7lclqrHq/R7lvB0x5Mc7jhHLeRz9/dm+jFLhWRtK8V6pwy7DSUDyGyMmAYJ+L
+	hhRB1RbWPdX9S7ECpyH3Ot0UDdS8/o9QMcQyqlrx8btDPkEWujLr8EM5ze/wTUSX7Y6uq2Euh2Fiw
+	YcCEFiKw==;
+Received: from sslproxy05.your-server.de ([78.46.172.2])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xc2M9-000P5U-3C;
+	Fri, 11 Dec 2026 16:16:22 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xc2M9-0003I8-39;
+	Fri, 11 Dec 2026 16:16:21 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Richard Leitner <richard.leitner@linux.dev>
+Cc: Richard Leitner <richard.leitner@linux.dev>,
+ Gyula Kelemen <gyula.kelemen@advasolutions.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject:
+ Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Date: Fri, 11 Dec 2026 16:16:20 +0100
+Message-ID: <7213805.lOV4Wx5bFT@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
+References:
+ <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,134 +84,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28208/Fri Dec 11 07:28:04 2026)
 
-    __sbitmap_queue_get_batch() skips a word when
-    val =3D=3D (1UL << (map_depth - 1)) - 1, i.e. when every bit except the
-    last is set. That is wrong for nr_tags =3D=3D 1: the last free bit shou=
-ld
-    be allocated (mask 1 at offset map_depth - 1, after the existing
-    >> nr normalisation). An empty depth=3D1 bitmap therefore always
-    returns 0, and a bitmap whose words are all in that state does too.
-    Delete the skip entirely; find_first_zero_bit() plus the existing
-    nr + nr_tags <=3D map_depth test already reject words that cannot
-    satisfy the request, so semantics for nr_tags > 1 are unchanged.
-   =20
-    The same function computes ((1UL << nr_tags) - 1) << nr, which is
-    undefined behaviour when nr_tags =3D=3D BITS_PER_LONG (reachable when
-    nr =3D=3D 0 in a full-width empty word) and for nr_tags <=3D 0. Guard
-    1 <=3D nr_tags <=3D BITS_PER_LONG up front (returning 0 otherwise, whic=
-h
-    matches the previous outcome for nr_tags > BITS_PER_LONG since no
-    single word can hold such a run) and build the mask as
-    (~0UL >> (BITS_PER_LONG - nr_tags)) << nr, whose shift is always
-    in range; nr_tags =3D=3D BITS_PER_LONG then correctly yields ~0UL.
-   =20
-    __map_depth_with_shallow() distributes a whole-bitmap shallow_depth
-    over the words, but its per-word remainder test
-    (reminder >=3D (index + 1) * word_depth) loses one bit for many uneven
-    geometries: e.g. depth=3D7, shift=3D2, shallow=3D4 gives allowances
-    [2, 1] instead of summing to 4, and depth=3D100, shift=3D6,
-    shallow=3D10 gives [6, 3] instead of summing to 10. Replace it with
-    differences of floor(cumulative_bits * shallow_depth / depth) at
-    the word boundaries, which telescope to exactly shallow_depth for
-    every geometry. Only the distribution of remainder bits changes;
-    the whole-bitmap total documented since commit 42e6c6ce03fd becomes
-    exact.
-   =20
-    In-tree impact today is limited because blk-mq falls back to the
-    single-tag path when batch allocation returns 0, and affected
-    elevators are at most one request stricter than configured. The
-    API contracts themselves are nevertheless violated, and a direct
-    caller has no such fallback.
-   =20
-    Testing: new KUnit suite in [PATCH 2/2]: test-only kernel reports
-    '# sbitmap: pass:2 fail:5 total:7'; with this fix
-    '# sbitmap: pass:7 fail:0 total:7' (QEMU run
-    https://github.com/thisisforlearn/kproof/actions/runs/48776777043).
-    checkpatch --strict: 0 errors.
-   =20
-    Fixes: 9672b0d43782 ("sbitmap: add __sbitmap_queue_get_batch()")
-    Fixes: 42e6c6ce03fd ("lib/sbitmap: convert shallow_depth from one word =
-to the whole sbitmap")
-    Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
-    ---
-   =20
-    diff --git a/lib/sbitmap.c b/lib/sbitmap.c
-    index 4d188d0..2e647b1 100644
-    --- a/lib/sbitmap.c
-    +++ b/lib/sbitmap.c
-    @@ -212,20 +212,27 @@ static unsigned int __map_depth_with_shallow(cons=
-t struct sbitmap *sb,
-    =09=09=09=09=09 =C2=A0 =C2=A0 int index,
-    =09=09=09=09=09 =C2=A0 =C2=A0 unsigned int shallow_depth)
-    =C2=A0{
-    -=09u64 shallow_word_depth;
-    -=09unsigned int word_depth, reminder;
-    +=09unsigned int word_depth;
-    +=09u64 start, end;
-    =C2=A0
-    =C2=A0=09word_depth =3D __map_depth(sb, index);
-    =C2=A0=09if (shallow_depth >=3D sb->depth)
-    =C2=A0=09=09return word_depth;
-    =C2=A0
-    -=09shallow_word_depth =3D word_depth * shallow_depth;
-    -=09reminder =3D do_div(shallow_word_depth, sb->depth);
-    -
-    -=09if (reminder >=3D (index + 1) * word_depth)
-    -=09=09shallow_word_depth++;
-    +=09/*
-    +=09 * The allowance for this word is the difference between the
-    +=09 * cumulative proportional boundaries at the end and the start
-    +=09 * of the word, so the per-word allowances telescope to exactly
-    +=09 * shallow_depth over the whole bitmap.
-    +=09 */
-    +=09start =3D (u64)index << sb->shift;
-    +=09end =3D start + word_depth;
-    +=09end *=3D shallow_depth;
-    +=09do_div(end, sb->depth);
-    +=09start *=3D shallow_depth;
-    +=09do_div(start, sb->depth);
-    =C2=A0
-    -=09return (unsigned int)shallow_word_depth;
-    +=09return end - start;
-    =C2=A0}
-    =C2=A0
-    =C2=A0static int sbitmap_find_bit(struct sbitmap *sb,
-    @@ -522,6 +529,8 @@ unsigned long __sbitmap_queue_get_batch(struct sbit=
-map_queue *sbq, int nr_tags,
-    =C2=A0
-    =C2=A0=09if (unlikely(sb->round_robin))
-    =C2=A0=09=09return 0;
-    +=09if (nr_tags <=3D 0 || nr_tags > BITS_PER_LONG)
-    +=09=09return 0;
-    =C2=A0
-    =C2=A0=09depth =3D READ_ONCE(sb->depth);
-    =C2=A0=09hint =3D update_alloc_hint_before_get(sb, depth);
-    @@ -536,14 +545,12 @@ unsigned long __sbitmap_queue_get_batch(struct sb=
-itmap_queue *sbq, int nr_tags,
-    =C2=A0
-    =C2=A0=09=09sbitmap_deferred_clear(map, 0, 0, 0);
-    =C2=A0=09=09val =3D READ_ONCE(map->word);
-    -=09=09if (val =3D=3D (1UL << (map_depth - 1)) - 1)
-    -=09=09=09goto next;
-    =C2=A0
-    =C2=A0=09=09nr =3D find_first_zero_bit(&val, map_depth);
-    =C2=A0=09=09if (nr + nr_tags <=3D map_depth) {
-    =C2=A0=09=09=09atomic_long_t *ptr =3D (atomic_long_t *) &map->word;
-    =C2=A0
-    -=09=09=09get_mask =3D ((1UL << nr_tags) - 1) << nr;
-    +=09=09=09get_mask =3D (~0UL >> (BITS_PER_LONG - nr_tags)) << nr;
-    =C2=A0=09=09=09while (!atomic_long_try_cmpxchg(ptr, &val,
-    =C2=A0=09=09=09=09=09=09=09 =C2=A0get_mask | val))
-    =C2=A0=09=09=09=09;
-    @@ -555,7 +562,6 @@ unsigned long __sbitmap_queue_get_batch(struct sbit=
-map_queue *sbq, int nr_tags,
-    =C2=A0=09=09=09=09return get_mask;
-    =C2=A0=09=09=09}
-    =C2=A0=09=09}
-    -next:
-    =C2=A0=09=09/* Jump to next index. */
-    =C2=A0=09=09if (++index >=3D sb->map_nr)
-    =C2=A0=09=09=09index =3D 0;
+Hi Richard,
+
+thanks for the patch.
+
+Am Donnerstag, 10. Dezember 2026, 17:15:56 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Richard Leitner:
+> Vision Components MIPI camera modules feature an FPGA-based controller
+> between the module connector and the image sensor. The controller sits
+> on the host I2C bus and forwards I2C transactions addressed to the
+> sensor onto a separate, sensor-facing I2C bus. It also provides the
+> sensor clock, derived from an oscillator on the module, and switches
+> the on-module sensor supplies.
+>=20
+> This binding describes this FPGA-based controller as a single, generic
+> compatible. All VC MIPI modules use the same controller with the same
+> register interface regardless of the attached sensor.
+>=20
+> This stability "guarantee" is based on information from the vendor and
+> on about a decade of experience with these modules. Differences
+> observed so far come from FPGA bitstream revisions that fix bugs. They
+> do not change the register interface, are not tied to a sensor type and
+> cannot be distinguished by a sensor-specific compatible.
+>=20
+> Should a module ever expose an incompatible interface a more specific
+> compatible can be added then.
+>=20
+> Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> ---
+>  .../vision-components,mipi-module-controller.yaml  | 101 +++++++++++++++=
+++++++
+>  MAINTAINERS                                        |   7 ++
+>  2 files changed, 108 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/media/i2c/vision-component=
+s,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c=
+/vision-components,mipi-module-controller.yaml
+> new file mode 100644
+> index 0000000000000..feb40edb2389e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-=
+module-controller.yaml
+[...]
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        vc_mipi_ctrl: controller@10 {
+> +            compatible =3D "vision-components,mipi-module-controller";
+> +            reg =3D <0x10>;
+> +            vcc-supply =3D <&cam_3v3>;
+> +
+> +            #clock-cells =3D <0>;
+> +            clock-frequency =3D <37125000>;
+> +
+> +            i2c-tunnel {
+> +                #address-cells =3D <1>;
+> +                #size-cells =3D <0>;
+> +
+> +                vc_mipi_sensor: camera@60 {
+
+No need for a label here.
+
+> +                    compatible =3D "ovti,ov9281";
+> +                    reg =3D <0x60>;
+> +
+> +                    clocks =3D <&vc_mipi_ctrl>;
+> +
+> +                    avdd-supply =3D <&vc_mipi_ctrl>;
+> +                    dvdd-supply =3D <&vc_mipi_ctrl>;
+> +                    dovdd-supply =3D <&vc_mipi_ctrl>;
+> +
+> +                    port {
+> +                        ov9281_ew_out: endpoint {
+> +                            remote-endpoint =3D <&mipi_csi_0_in>;
+> +                            data-lanes =3D <1 2>;
+> +                            link-frequencies =3D /bits/ 64 <400000000>;
+> +                        };
+> +                    };
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
+> +
+
+Superfluous newline at the end.
+
+
+Best regards
+Alexander
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
+
