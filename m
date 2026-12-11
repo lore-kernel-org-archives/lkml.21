@@ -1,109 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966263;
-	b=CqhsLGeWBZfk1vJoKXwiCSpbCLJGb/ISpScUiue4SlawlCQ1Gbco/neMxgWnxXSiKHC6
-	 CQ5e6EYmSNiMrfYfQG0ah6O7FwTccxlJGI8RVkke0jksWMTRS+/b/1CzBzK4Siob+Gu6a
-	 dbw4ZwlUE/ZsQEdHHc5eXYAR2okRfnMWBfHZPUCYmZHxW1PiUuok+aq8qBLzURNXC+MbC
-	 3IOd9HLcFpDijaBNrhoLwFINjj+KTpf4OLPF7Y8jzkegzCr0si4Y8+zL4N+TUDP1YbPfW
-	 5TqlxoqaMf623tBQcAiwZoGR2/8jMntiv/ZYOAllX34DGvD/UIRXO6h3ccHMQff8ebA==
+	t=1796966317;
+	b=vNclDq0NamxapHlk2XXmupNngTzttM7vqdbS3irPZt5ugFWhhaaz9B9UdRZdbbh5War6
+	 5FZVnwp/IaH7iLmP95Ci5CPj5e9AsqqIaBHZgoG9Xv2RAxmLqqIc0vOeRN4kI6jEr4Aae
+	 GVPWqSN0pFbAuX264U+e2DrkUsZ7erMhrdYDLf6+maIZLBgAQTyweMZwwuyBqZHDcu0zM
+	 5rOIRI/0KYKiHKAh4lmOZ8mvlavczIoIL2Y7+fp0V+7Lz1ppsTGA0gAnWN1H72gw3HACO
+	 8LWUe8ZqnOdrlKVCUfrwGbUCjriQag+A7KZVbCL4H1s28N8Ucw3O7IA6D2WUK9NVf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966263;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
-	b=cnSzIY2UEikntf2TymvfjB5PHLWxIlH7JE8zsnyq9FTv3T+llmPLRSj0YyfBjOipDJx+
-	 eyOWTZR8zUjJBgmMIp8qhpYs/PgvzdZ04Qn0039fL2bVSe9XSOUqDld2Fs26Gxivt1/h/
-	 d3VIyoagh8CutacAoHRw56oytR4K0UOIWUZM5FtbRrWScWpLsXOSB00be88Naaymt4DYB
-	 oAgEiUlpoBwA8VV1IWt4YE5lYW4qmSdkM4epNuHwzRzUK5s5azoc0jbzUgkBJwS7Owv13
-	 6xHIvxKum52B2mCA4qtk0FTL2tT91MTWVuR8kVECXlHv0po9V1+ACd6KxNkcwbIuQig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966317;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=TazSUPoPzIxQRO08J7OF/OuBwjXlzGwFLowVuHL6yHo=;
+	b=vrHIWtCNO4jeiJu+/fNPMpi0t0bpqCSzFfOvgiWlYBZXe6yQ5bekn3LsPF3w56zbUXMg
+	 XRI8uy9GTJnRxsiOsCfmKQSNVMykddVTxFujROziplSPQce05WbK8YGFQhs+ih6omQXLt
+	 RxauqjSB+Iy6/OgIiFBEF+thPq41exWE64zSU4NdKX1IKpjmqsFLIQxfRSeVeiaDeBh3J
+	 gH4uyKu1QxTIZpsIGtkpNRLk313X0Z96V1lRm+mT5XEJsy+KDmOE5jl2LaXaVy8twhjlo
+	 OMPLId1YM2g/KlvE1vO4JX2g+EDEYR5ETkvcyK1zi81yAoOQjhACTAp50F33P0Lvw7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S22rexVv;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njPdEN1c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9169F606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9169F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C71606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S22rexVv
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so161299eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:17:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796966262; x=1797571062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
-        b=S22rexVvVsFzULPtPSUq+PJPbpCwrBc2K2D/rmEwJMJqjwpSkntAGYe6X5vKQrVI4C
-         fjlf9bfz+FlD9SY94nArVWUBZFtfhYcSaiMMhvxD3UY8krurw/VjV7IB/rqAY+Udr/Mi
-         Wbq51H8/KgBH8qL+UgFBPxUR2jEGPcZF/7oGy2tmlfJFsQqnWSB6vilZKn9Z14o1+7dP
-         97MCShwIykSgGO+xZNSSbDkAPqmzWs6fxQ5yFSkgKl+aqNuoijDevdd62xfcOwH1cg6F
-         GVp/z80M8dTCF7DmLEv5VCBLRQsiLfV9qWAaRbC7ijYCkydUgIk9KLyCBwELpuqqmB9U
-         Oj5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796966262; x=1797571062;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
-        b=YzAgHLhpMjDmqnpYWHdV3HjGkgve0HAjUgqQ+Vum9vtS++De5t5DoLs9cIdoW0G7dz
-         v+rbdD+Z+46RQZoO4RlOQr2HOyMDq2qrapk9zjNrrimK3RmzvlkYd/MblgTntFjzei+s
-         Q0zSWg++itvXRN1SEvktniXqmir0PfzZPYD6T0wUfdYE7Vo676rOmrk3sqva+wZe4cM4
-         SqamVg3bNy0XMhi9WIBa8rTDZ8jyGhiwm8eSqPkhlH8izznqLCIxuB/gPz2JY41vY3yD
-         wYqFC0kdj18hK5g/zRtxmycpf/pc1QpkghoOLc2qOySJkKK/4KHjxcI8G7p/2XED769w
-         sQiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLRoUuOZP24K8OET0+/UxwJfmgdRayFXIrSwFg63/pbbljYepeuRe3uCsDzcWdOj5ntKklxqhBX7BxgQg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Veqqm/8hmXY80p7OVDOeRiEVhNIq2NGL5/f0QHc3xcVfT1ha1
-	jyjyv0Rrem+ecs8NmwEgf+SqB8/Qkc2LVbswooUelQ/ELOC1/vhuO+Sx
-X-Gm-Gg: AZFdTZdTviHnN0AVe1IJF0to/cE/OO6Cbo10M3ym0O9FvWfm0bgiNI/FeawdrKb+BS9
-	piEPcCVpSV38Oq50X443Sxkg8seXju1be6cuRYvZpJ+Fw3Fv5YZ0cxBaYAqX+3+1yVJyf3IPkow
-	GeesSIFfKOmYgYvR5cNRnMtaFkuEZhZTkBfruSeFBnyhvgKd5wbBKfjKAFsQj3F3BMdAbErlyP7
-	5aOYXcf+qJJh+VNDnKIjRRKd9RSejvihod2wXIEI8cdOodvniV34C5P91me2CWvrA76aNZs5LEQ
-	1dllm8y+w6jG++D4n2Jskdp09g/wrNl63qC+iLH4HVGKhZ7jhZPkw85YCcPZr4LFrAc4TIRad+D
-	h8NoV1/XouI3SVfqlpHS+wWQGHVKMGUm0AaRk+zo19ugPuj6JUgomB5hM4TwcQhvVuJCm7WgLd6
-	WW+GXsJJd1w2abKJEleC89Lo20rFv3RChQdfjEBPis9gq9gXn0fbExUVd7UYikrR1o7Xt1FtjZJ
-	6qZ4+5hqqEJ+1Lxa1OvMp71xKr5d9SQiPdP0T42VTogpXaquKIpV5giHLZcmQwEu19xdDie/Kye
-	OqNG2dnfyP0foydd3QRc2kqrhyFUxJsQ+ss/TJPpLzpTv0JxB9xcVH4ihzp/PLxo9JzQl1ZEqyA
-	Uq3uKZ/lPVFVDbhXQ0Gh5p+/3As20pQ==
-X-Received: by 2002:a05:701b:4203:20b0:1b5:49da:b969 with SMTP id a92af1059eb24-1b614e06fbbmr1445234c88.36.1796966261451;
-        Thu, 10 Dec 2026 21:17:41 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-46-137-213-216.ap-southeast-1.compute.amazonaws.com. [46.137.213.216])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941210sm2221900c88.2.2026.12.10.21.17.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:17:41 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodms.org>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	stable@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
-Date: Fri, 11 Dec 2026 13:17:29 +0800
-Message-ID: <20261211051729.542007-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210074442.386124-1-shanshanzhang711@gmail.com>
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njPdEN1c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FEF1F0092B;
+	Fri, 11 Dec 2026 05:18:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796966317;
+	bh=TazSUPoPzIxQRO08J7OF/OuBwjXlzGwFLowVuHL6yHo=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=njPdEN1cJVKa9mxW23X+/EvnNh61bD90VvIxGYaOuWWydRGuGLRnipwPxJznzhQHy
+	 /WwXgO6q25W9vhlHSKNmG2P6UMEDhm6eUv4Qr8Wx3cN/H51+jVmvSzKU0Vwj8Yp6Pw
+	 NUhmGGTi46gVyc7t47BQcwVhvuP3LUI01LLfnOVQ1Ym9IvkyfeG0/+ipJaiQtx80Xz
+	 rX9DAH7u6tUr/hcW2p4FZzvi2gPltkSpydgAPEENSIjvW7qKJ+z7pp/8tsmflO3fG+
+	 4mHgHo/G+nDB+xt/BgK0QPNf8dGnN7+hg0Of6HjQJ2p7+bE+oJffU1LQC91aCUzeRd
+	 dpO0H+kNh7p4g==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 196F2CE1307; Thu, 10 Dec 2026 21:18:32 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:18:32 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3] x86/nmi: Enable panic() when NMI handler runs too long
+Message-ID: <c0995921-0f1f-466c-a163-3959eed8a978@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <12a8439a-c11c-4f18-82b0-f154914c8151@paulmck-laptop>
+ <20261210015005.GFaxoFTeSfNEHX_YDb@fat_crate.local>
+ <9d803ea9-e251-4af5-88df-251d88493aa5@paulmck-laptop>
+ <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,226 +65,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
 
-The EN7581 GPIO system controller is described as a generic syscon.
-The pinctrl and PWM children fetch their shared regmap from the parent
-DT node. Child probe order therefore determines which driver creates
-the regmap.
+On Thu, Dec 10, 2026 at 06:38:16PM -0800, Borislav Petkov wrote:
+> On Wed, Dec 09, 2026 at 09:03:06PM -0800, Paul E. McKenney wrote:
+> > However, the cases in which we have used were anything but subtle.
+> > We are talking about NMIs that run for more than ten *seconds*.
+> 
+> Without knowing anything about it, this sounds to me like misdesigned firmware
+> crap. Like, being completely void of reality check.
 
-The pinctrl driver calls device_node_to_regmap() on its parent node.
-The IRQ core holds the raw interrupt descriptor lock and then calls
-the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-and write helpers, so the access path is:
+Yes, you are right.  The *NMI* handlers were just fine.  The reason
+that they were running so long is that they were in turn interrupted by
+completely insane long-running firmware handlers.  :-(
 
-  raw desc->lock
-    -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
-      -> regmap helpers
-        -> generic syscon regmap lock
+And that is what we needed to debug, those firmware handlers.  Catching
+them shortly after the enclosing NMI handler completed did allow people
+to do that debugging.
 
-The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-regmap only in the pinctrl probe is not robust: any child can create
-the generic regmap first, in which case
-of_syscon_register_regmap() fails with -EEXIST.
+> > That is well outside of the variations you quite rightly call out above.
+> 
+> I would love to replace that gunk with our own code.
 
-Add a dedicated SoC provider driver and register a raw-spinlock regmap
-before the pinctrl and PWM platform drivers probe. Force its probe to
-be synchronous and select it from the EN7581 pinctrl so disabling the
-provider cannot silently restore the broken generic map. Restrict the
-driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-32-bit Airoha SoCs.
+I would love firmware handers to not run for even milliseconds, to say
+nothing of tens of seconds!  But here we are.
 
-Keep the generic syscon DT ABI by accepting any reg window of at least
-one 32-bit register and deriving max_register from its actual size
-instead of requiring exactly 0xc0 bytes.
+> > That way, the variations you call out are way down in the noise, and it
+> > becomes quite clear that this knob is for extreme situations, such as
+> > our NMI handlers that ran for more than ten seconds.
+> 
+> I'm proposing a very simple scheme to start with:
+> 
+> let's say that abysmal handler runs for 10 seconds. We record that as the
+> longest time a handler can run. We know it is the longest because on the next
+> run, if it runs for 9.5 seconds, then it is within our made up limit.
 
-Cc: stable@vger.kernel.org
-Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v3:
-- Accept DT reg windows other than 0xc0 bytes and derive max_register
-  from the actual resource size.
-- Move the regmap-only provider to drivers/soc/airoha/.
-- Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
-- Include linux/ioport.h directly.
+Again, the abysmal handler is *not* an NMI handler, but rather a
+firmware interrupt interrupting that NMI handler.  The NMI handlers
+themselves were way sub-millisecond.
 
-Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
----
- drivers/pinctrl/airoha/Kconfig                |  2 +
- drivers/soc/Kconfig                           |  1 +
- drivers/soc/Makefile                          |  1 +
- drivers/soc/airoha/Kconfig                    | 13 +++
- drivers/soc/airoha/Makefile                   |  3 +
- .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
- 6 files changed, 107 insertions(+)
- create mode 100644 drivers/soc/airoha/Kconfig
- create mode 100644 drivers/soc/airoha/Makefile
- create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+> Now we say
+> 
+> 	nmi_panic_timeout = 10 * max_duration;
+> 
+> that's 100 seconds.
 
-diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kconfig
-index 0f0986c81219..172678e65d9f 100644
---- a/drivers/pinctrl/airoha/Kconfig
-+++ b/drivers/pinctrl/airoha/Kconfig
-@@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
- config PINCTRL_AIROHA_AN7581
- 	tristate "AN7581 pinctrl"
- 	depends on ARM64 || COMPILE_TEST
-+	depends on HAS_IOMEM
- 	depends on PINCTRL_AIROHA
-+	select AIROHA_EN7581_SYSCTL
- 	help
- 	  Say yes here to support pin controller and gpio driver
- 	  on Airoha AN7581, AN7566, AN7551 and other compatible SoCs.
-diff --git a/drivers/soc/Kconfig b/drivers/soc/Kconfig
-index 483cbdcae153..5bf95fb61972 100644
---- a/drivers/soc/Kconfig
-+++ b/drivers/soc/Kconfig
-@@ -2,6 +2,7 @@
- menu "SOC (System On Chip) specific Drivers"
- 
- source "drivers/soc/amlogic/Kconfig"
-+source "drivers/soc/airoha/Kconfig"
- source "drivers/soc/apple/Kconfig"
- source "drivers/soc/aspeed/Kconfig"
- source "drivers/soc/atmel/Kconfig"
-diff --git a/drivers/soc/Makefile b/drivers/soc/Makefile
-index 5a3efd68355c..af315899dfed 100644
---- a/drivers/soc/Makefile
-+++ b/drivers/soc/Makefile
-@@ -4,6 +4,7 @@
- #
- 
- obj-y				+= apple/
-+obj-y				+= airoha/
- obj-y				+= aspeed/
- obj-$(CONFIG_ARCH_AT91)		+= atmel/
- obj-y				+= bcm/
-diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
-new file mode 100644
-index 000000000000..587f805026fa
---- /dev/null
-+++ b/drivers/soc/airoha/Kconfig
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config AIROHA_EN7581_SYSCTL
-+	bool "Airoha EN7581 GPIO system controller"
-+	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
-+	select MFD_SYSCON
-+	select REGMAP_MMIO
-+	default ARM64 && ARCH_AIROHA
-+	help
-+	  Register the EN7581 GPIO system controller as a regmap provider
-+	  before the pinctrl and PWM child drivers probe. The shared regmap
-+	  uses a raw spinlock so it can also be reached from GPIO interrupt
-+	  callbacks on PREEMPT_RT kernels.
-diff --git a/drivers/soc/airoha/Makefile b/drivers/soc/airoha/Makefile
-new file mode 100644
-index 000000000000..2173aa01d0ff
---- /dev/null
-+++ b/drivers/soc/airoha/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0
-+
-+obj-$(CONFIG_AIROHA_EN7581_SYSCTL) += airoha-en7581-gpio-sysctl.o
-diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-new file mode 100644
-index 000000000000..0223d2c28b3e
---- /dev/null
-+++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Airoha EN7581 GPIO system controller
-+ *
-+ * Copyright (C) 2026 ShanShanZhang <shanshanzhang711@gmail.com>
-+ */
-+
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+static int airoha_en7581_gpio_sysctl_probe(struct platform_device *pdev)
-+{
-+	const struct resource *res;
-+	struct regmap *regmap;
-+	void __iomem *base;
-+	resource_size_t size;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+
-+	size = resource_size(res);
-+	if (size < sizeof(u32))
-+		return -EINVAL;
-+
-+	base = devm_ioremap_resource(&pdev->dev, res);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	const struct regmap_config config = {
-+		.name = "airoha-gpio-sysctl",
-+		.reg_bits = 32,
-+		.reg_stride = 4,
-+		.val_bits = 32,
-+		.max_register = size - sizeof(u32),
-+		.max_register_is_0 = size == sizeof(u32),
-+		.fast_io = true,
-+		.use_raw_spinlock = true,
-+	};
-+
-+	regmap = devm_regmap_init_mmio(&pdev->dev, base, &config);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
-+
-+	/*
-+	 * The pinctrl and PWM children fetch the parent regmap. Registering
-+	 * it here makes the lock type independent of child probe order and
-+	 * lets the GPIO interrupt callbacks run on PREEMPT_RT.
-+	 */
-+	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
-+}
-+
-+static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] = {
-+	{ .compatible = "airoha,en7581-gpio-sysctl" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, airoha_en7581_gpio_sysctl_of_match);
-+
-+static struct platform_driver airoha_en7581_gpio_sysctl_driver = {
-+	.probe = airoha_en7581_gpio_sysctl_probe,
-+	.driver = {
-+		.name = "airoha-en7581-gpio-sysctl",
-+		.probe_type = PROBE_FORCE_SYNCHRONOUS,
-+		.of_match_table = airoha_en7581_gpio_sysctl_of_match,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+/*
-+ * Register before the pinctrl and PWM platform drivers probe. The forced
-+ * synchronous probe type keeps the provider ahead of any child that can
-+ * create a generic regmap for the same node.
-+ */
-+static int __init airoha_en7581_gpio_sysctl_init(void)
-+{
-+	return platform_driver_register(&airoha_en7581_gpio_sysctl_driver);
-+}
-+subsys_initcall(airoha_en7581_gpio_sysctl_init);
-+
-+MODULE_DESCRIPTION("Airoha EN7581 GPIO system controller");
-+MODULE_AUTHOR("ShanShanZhang <shanshanzhang711@gmail.com>");
-+MODULE_LICENSE("GPL");
--- 
-2.43.0
+From where are you proposing getting the value for max_duration?
 
+Me, I would use a larger number than 10, and spitball max_duration at a
+few tens of milliseconds.  Which gets me to the cutoff in the tens of
+seconds.
+
+> Is it insane? Absolutely.
+> 
+> But it should still be an impossible limit even for a handler that runs for 10
+> seconds. Famous last words.
+> 
+> So we set it to 100s and whenever a handler goes off into the weeds and
+> forgets to come back for lunch, we panic.
+> 
+> Or is that handler never going to hit that limit and then slow down the
+> machine for 10 seconds constantly and the whole limiting won't help?
+
+I could replace the kernel boot parameter with a hard-coded five seconds,
+if that would be better.  It is some orders of magnitude longer than
+the longest legitimate NMI handler execution that I have personally seen.
+
+> Or should we make the multiplier configurable with a sane default?
+
+Again, how are you proposing we calculate max_duration?
+
+> Hmmm...
+
+"Hmmm" indeed!
+
+I am back at offering the current patch, but with the cutoff in seconds,
+specified as a boot parameter, defaulting to zero which means "disabled".
+I am also happy to keep it at milliseconds, given that a 200-millisecond
+firmware handler interrupting an NMI isn't exactly within the realm
+of sanity.
+
+And with more in the commit log.
+
+							Thanx, Paul
