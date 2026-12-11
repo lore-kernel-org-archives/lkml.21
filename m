@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997409;
-	b=hVYf+KkDHUsnLXQ106ySqgu+nL7SyWBxyDmJhwXETdkLslnMhVws833UuNdp95bLQDGR
-	 i3s9+HmP6RAc6IiZDhjJ+21R/HGYYspcL8Dh3ePi9FR8R3R+j9M8dX5UwEDo/0pNx/RO4
-	 Rpyj7FdDA6ub3DxTQmid6hqjhRNw8gAY62Ioim8Px/GcjZGsOP7ty+WVU3mSofHS+aLp5
-	 MVB7qWSIP9h6CAFRapZL3segCwvuZvUE5yggC4IIGrRgSnx0M+WEvuAelMGCcAuY2o3jQ
-	 LwXQpbEt5qy0ealznBXUyRf9aW4h86xGG37jobXQ68fGrgGYC2PgS73LibmkenzbbqA==
+	t=1796997415;
+	b=yXT4EFG9daXIHogOdy3z2OYxzCJJhIQ6pm7HvQq95OXnUKf/0ARQanUG71n5qv3NiqTA
+	 L0FoifVryKPHAEep803f8d2mMoIeq6K9PHhoCA8K0mzAshVxOKkBzVtHFgd7Tp2hMe3FY
+	 tMn4HPqKZiYnO0k+/nG1EECwbN4haCJyPwfOrbtOZKKDImA2KY0JM595zlRAF6t3BFiFM
+	 UzleIduRzUJwN8Yc5d4XfZAHjRsFqaV1ETpn5rn0B9tjZXoUI2q8uf0Q5oNn2tEYJx0ZK
+	 U6yigCUKghMfWJgUvyW0cA5qv+FVvSg+bvs64l6udrgIxq8G/wZjsfvJPc7b4sMbQgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nOKDH/H1QnsSZ/5oVjW53Xt3n2v5c9XD2jGKyow301E=;
-	b=dk/Uqal3Pj7nY0nM7EhmOK2V9hPVgkCRrlD26QRBoBbqY6JhqzRb+adBgBIGMfNcKNEF
-	 VACtSsWxi6Nblvx68Q4lNQYFewEHh3/xPcfe1uYJT2/aaup3ELzOjSRAKzQ/SUnQ/MNKg
-	 UUQbPpeOWorUfbO9tKYgPeKkz6KY4pMauPUW/KXMef5o3IC1ZCVkisMIpM6JO626MQHI+
-	 fbA3FKDPOyGyUxdHbwp81AyqfjG4Nt5g2CfiwCJiE2C05vJYAVHN645Mj0QNDDGdXnIUb
-	 hlinpvZ96Q4TbUm9U6EL/C0WAHARb1YfjVuAaZiWtM4oSuUbd20X8x8dblaL26l/hsQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s7zfh/ayLmfZFm/gA0NI+oyunwJsWyLF6Zar/oVsmfg=;
+	b=qAXanMWBt6t/2Jt9JK62ZEE4vSBp71q9QJcZAzhyITITp79nz7Zd3wNjrO9J/naNSyIy
+	 cJ8oacQoGgNIQ9n1J+0vhVck/XcFQG9mCFfy1GAlx/+eWOQ9znMxa5GhLb0Byv2wwjUMX
+	 jbjJx2poFxyA7+bQlOQZEVXwTch5K084mbi7ycXu5uWp4tmp8kAdZ4PAgiujreBCgZ6Dk
+	 ZWS5juI1Bk3Eof94YijvBWaGnVVmXRlIoNxrEfMyX/yorwCWIYBMSuuw4GK3EigmWklDm
+	 I/enHSjLirLpcAnwqJJfO2go9dIEu6o8AoCzBr4+IvR1hOR1fK/TSpkQEAsHcAHwoPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iboln1jZ;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iiHn81vI;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08765606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08765606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51C9606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51C9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iboln1jZ
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1045952eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:56:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iiHn81vI
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1553422c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:56:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997408; x=1797602208; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nOKDH/H1QnsSZ/5oVjW53Xt3n2v5c9XD2jGKyow301E=;
-        b=Iboln1jZw6W3G0DlucsuGyhLsYqYhJhK35VeIYp5+fjP55KLkOeY4kcRHSNLZaZP85
-         4rtMjeda0mXB6NNhNTmZ/OqpCqLTz3j7Q2veb8C7ghROJOkB8YSa0oZXnAmAS9XJRoHD
-         gBP7tSWuX+3+CHzOPmyjUI3dEBhKIw3hyEyp6RDSCkmQG8EwuGUnz/MMmmB2d5Thbymv
-         mhiVh17Hk23fbnliyvjMFGQTL5Zz8h39vjNApZ90bFGPx6SnKeLHuhdOaO6/rCDSWJJV
-         ZGMi0gAR9Ifsk8GII0E2B+7GmXVuuS11q540447xywJHaTOO6tRKV9qNtJo6XL9nMTiZ
-         iRPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997408; x=1797602208;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796997414; x=1797602214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nOKDH/H1QnsSZ/5oVjW53Xt3n2v5c9XD2jGKyow301E=;
-        b=LQM0GeokBeThi4poRqQargkqedXfTgc0XDO0qBoWVtxq/cRQvVZem2c+OMnhKfUt0I
-         XuD+Uwh+tTIk8m3JVldVt2gh7HXZuRval2Vzsn9QRRjywqQr0NX4bFOnXeUQ6ferj88v
-         vH6xuGqJ0P29c0coC6zhiN58iTzMzrX41guxowlZleH+RZQv6Rp6A8HOnfg9ED87F863
-         lciAxkYExzscnhSUaSIO9ZR7BTw5uuVbCAxEULOLH3/yH5NNRZWO4Do5dc/2cmy4p0GJ
-         2RBfFIbv+iBjntImPN9GeiQuYaMEvqFi00hbnGNYhO6dyh7Y6OzlfNzVjkfrOXbus/gt
-         iN/g==
-X-Forwarded-Encrypted: i=1; AL+hErHQjfPQRbNKRqkq+X++8Sijf4ejuXi1I5ETgKaZVqhe3y2HoukXbiRXR/MdK2Unu3r0ECTVbxnO2ZmHE4Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhYW0gFV1RlIam0e6BQ1lNK53zPW6+lr8wyUu9ea1jZHCEHkaN
-	Il+s2h92t7wjVkSb8mBCoXnQXjk0xdhDSFdho6YHVCvphDGTDDFWHw5e
-X-Gm-Gg: AZFdTZdRYaZfdGd4s2HvbvHKFQDo9CzOBzydc51JO26/7mJHkQQ/NVST7bOmz9713uy
-	jUU2xAH5OUUhaBP4HmPS/GQ0m9XZkXBjW9ANzkwpk98ivBMjTcqS8dlFB6nvTrv4nRZLKoQrAPV
-	dgbD9dvpN5SpORK+7nEDA5bSQ+bAX/iPfGRWd3B9cCVLqRdkRwnSeoGr/BdArAFTTr6Yr2FtoQJ
-	P28EoZcYTGDyJAX5FZ6VRVBKFw++dDRUJxj0Hadh4urBbciukhMDaHB0spy8Urf0z2uHSFNoupN
-	sZ/LeTAubEzttD19mmNt8RJcpjt06qvH9kWEwcaKEQR1U8Vi/qi6h6nMUoIgcbK5ZUueOINI4CO
-	kLwjkzr3S/9n+fTHTHBReOoOGNiEwuHT0mA7ktgdwFxVyDCL5iuRCfWDX20qnlc6h+Cte8IXLnL
-	IGZys/lf6+2NIJba/EUwVLxPxjYy11CAZzyBbAVXSRW2FpTxgxI3O4hTvaKsOOC2xQxw3dOOs07
-	l/d77MP+7OFn3OmOOiBD66xkAej4yN4fG23MKBZXVMIOghQRS+F7tG2aBxn3oyz+yNIPaRVSUL7
-	ck6UzgiOjPmc3Kk8o0syqhS7Y4cL1SZXJX5ioDV9JXv5TIspaOoFQB3qu6n4EUoLg0BetTOP8bd
-	DtgehvW5fuK8F0gpm4vniXKfd5ssE7mPHigJityyqIRsWJNXTrj5lVTfOw00a8p5Q
-X-Received: by 2002:a05:7301:9c90:b0:387:4b48:637c with SMTP id 5a478bee46e88-389e35f47e6mr2785258eec.8.1796997408029;
-        Fri, 11 Dec 2026 05:56:48 -0800 (PST)
+        bh=s7zfh/ayLmfZFm/gA0NI+oyunwJsWyLF6Zar/oVsmfg=;
+        b=iiHn81vIXJylWAChEItNc70I64ARhi5/GJwwU7PP4jy1wtru5n/xQR7IHxEaFzzOXy
+         xFzBHKCMiZnzesYB5FO7pFWObqKRoH4r9EQuXwIEImScQqJVjFcj0Qm3/U3qy0Oynqq+
+         fqYf8NJW3ZDdpzNidoOffM53nU/PgQp2e3bxrLc21BUgELjg+o8JEiwf9Xce4ewNOPBY
+         TC6RN9BbrQbuINoa8VjXZ0IwDGNpCrltUCDIW+MvZZ+groHxo5Dz7qhl8kZhyDhZWz13
+         2oMmlPbE9SVvAg5D/JlplicVncJUqk45KzQkoEBstf+hl0Zm33pIQ2T+gzmJyFTKizG9
+         uu1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796997414; x=1797602214;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s7zfh/ayLmfZFm/gA0NI+oyunwJsWyLF6Zar/oVsmfg=;
+        b=olRXaODUFiSv/dTKQLv1KcJSgmza6e8KP7K/RShKHf0p/YGyvwGt/o1wo+C+/7/sGb
+         bM16n6eUwCcj8alO1QODvO7Af9D7U5DCjgqtP5vJzSgr6PyCI3BMUB542BhDyhHFFG07
+         8SiFR4dpmrcq5gOdB59U5GNcqRWO0HiLXV557uENX5bP7PplXLj7RISAXm6eK3RQDzi5
+         Z3FPE7J1NvaABB3plKrrKPC7OR4PA9q22bkUwTH2I5k0nRho8jSyZ4K/N0kU0g68Z1px
+         JFMyNhAczpJzrHtYq7RTusgUxYoKrZ9ANB9l+P4HoPEzw3K4uthdHBf36dAouPPdD3Ha
+         Ji6Q==
+X-Forwarded-Encrypted: i=1; AL+hErEKCPbD7Uc51uQnJ2aWPVziJ18bnbbjNZPmoY5lmb9HBx7GREzwFo5L5QTtyPeZc/xw2H/OmesSq18vAZY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGarFxCWDjr7XYElGiU36BQ0zC39txlGFpvSZGkACt3hI6zbzD6
+	ASEHd5MfhWg4IytfAl/CvYFBoCrJfhJBJ3bo/p8X7p27SrnkcnyQwwbZ
+X-Gm-Gg: AZFdTZeQlHrzhghEiT8rHQkt6m9vDBnScQoweF7JFa1wWAea2vgDmdMzUi6VigdEJUq
+	CjxfePN++2RZx8Cy8HeUOjuWJ1jT9Bk5e1Oz/sikuSpAdicwYHu8J+0vB9dEsdCHrYwCaxCbsfy
+	nj0OI24AIc32GQK37r85bMB93RqqZce5x8AEyekxJFWVhKj3N8GBWI3Z7oMj8Foel1eZgUgcUn6
+	YMvufBZ9i5GQAxfKI5y1SDBquGcUlQlvAP2tX0XEnRhtb6pfeJKSCjLcEp8h8loZWAoxwHAgTFw
+	gb3u8SUQF1jPei356IbUFfEo1KQdhsKhZAGMEceJpdugpRhZXt+9gxWRi2sop0+DMLmvcA+QOnm
+	lyQL8KSWYz3Z/P5LDG8ossCsUdikbIR0vJMUguz2woOWfxHUPQXKe1P2mzrG6cY6Mwtx5SZw4EY
+	owZLf58HaXoYnsdrALew9gf1HNp67pRpRJHkHfCDPIu7HY78RlI/cDSe2kx1G168igGd5uMUWCB
+	dtqByowtEUPwRFXvnpOoBscsZuu5/6YNRfr2V98jtCGJ9bYJFgCu/xogGtzsvW7ZlrR0XtSbYAy
+	w6D+Tu1MOurhgEchQzIQ+HxitcmsHCeJgxpts18pGikvSxXA2p8su+RnpeMukS2Zk7WM3vSf/Li
+	aGT7b3qKb5vJef7ohxalpV/A8m4rYeIqLcF/Ydi9p525o539GoO1AxW55+p1r+CTd
+X-Received: by 2002:a05:7300:3c20:b0:380:c3d7:c263 with SMTP id 5a478bee46e88-389e34b0ae6mr2783707eec.5.1796997413789;
+        Fri, 11 Dec 2026 05:56:53 -0800 (PST)
 Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77970a9sm5841665eec.18.2026.12.11.05.56.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77970a9sm5841665eec.18.2026.12.11.05.56.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:56:47 -0800 (PST)
+        Fri, 11 Dec 2026 05:56:53 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: dave@stgolabs.net,
 	paulmck@kernel.org,
@@ -95,10 +96,12 @@ Cc: rostedt@goodmis.org,
 	rcu@vger.kernel.org,
 	dwmw2@infradead.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v2 00/17] srcu: Try idle expedited GPs in the caller
-Date: Fri, 11 Dec 2026 21:56:13 +0800
-Message-ID: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+Subject: [PATCH v2 01/17] srcu: Move callback mutex acquisition to the GP end wrapper
+Date: Fri, 11 Dec 2026 21:56:14 +0800
+Message-ID: <20261211135630.1294602-2-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,66 +113,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Allow an eligible synchronize_srcu_expedited() caller to complete an
-idle Tree SRCU grace period without waiting for a completion callback.
-A cookie taken before the call still polls complete on return.
+Move the srcu_cb_mutex acquisition into srcu_gp_end() so callers
+that already hold both mutexes can reuse the completion body.
+Keep the size-state load and mutex releases in the completion body.
 
-v1: https://lore.kernel.org/all/20261201161815.1637481-1-kunwu.chan@gmail.com/
+Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+---
+ kernel/rcu/srcutree.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-In v2, a scan miss hands the original GP to the worker and waits for
-that GP. A caller completing a SMALL GP skips callback work when it
-can lock the boot CPU's callback list and find it empty. This revision
-also randomizes writer bursts, fixes startup progress checks, and
-hardens the NMI checker and its selftests.
+diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+index 75ff54c9025e5..1ab5a1cdc1635 100644
+--- a/kernel/rcu/srcutree.c
++++ b/kernel/rcu/srcutree.c
+@@ -983,7 +983,7 @@ static void srcu_schedule_cbs_snp(struct srcu_struct *ssp, struct srcu_node *snp
+  * are initiating callback invocation.  This allows the ->srcu_have_cbs[]
+  * array to have a finite number of elements.
+  */
+-static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
++static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+ {
+ 	unsigned long cbdelay = 1;
+ 	bool cbs;
+@@ -999,9 +999,10 @@ static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+ 	int ss_state;
+ 	struct srcu_usage *sup = ssp->srcu_sup;
  
-See the individual patches and their revision notes for details.
+-	/* Prevent more than one additional grace period. */
+-	if (!is_atomic)
+-		mutex_lock(&sup->srcu_cb_mutex);
++	if (!is_atomic) {
++		lockdep_assert_held(&sup->srcu_gp_mutex);
++		lockdep_assert_held(&sup->srcu_cb_mutex);
++	}
  
-With the v1 SRCU code in nested x86 KVM, stopped-vCPU memslot move p50
-fell from 8.95 to 5.15 us and from 12.58 to 4.77 us in two pairs
-without bus registration. With immediate MMIO eventfd registration,
-p50 stayed near 19.6 ms.
+ 	/* End the current grace period. */
+ 	raw_spin_lock_irqsave_rcu_node(sup, flags);
+@@ -1089,6 +1090,14 @@ static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+ 	}
+ }
  
-The series applies from the stated base. Writer-progress and NMI
-selftests passed 36 and 35 cases with mawk, GNU awk and BusyBox awk.
-Rechecking seven saved x86 KVM logs gave six passes and one PMU-off
-SKIP. Four earlier instrumented scan-miss tests returned on the
-original cookie without a fallback callback.
-
-Kunwu Chan (17):
-  srcu: Move callback mutex acquisition to the GP end wrapper
-  srcu: Let GP completion take a size-state snapshot
-  srcu: Try idle expedited GPs in the caller
-  srcu: Check only the boot CPU callback queue in SMALL domains
-  rcutorture: Add selftests for console writer progress
-  rcutorture: Compare console version counters exactly
-  rcutorture: Recognize completed writer waits in console logs
-  rcutorture: Emit the version with the statistics prefix
-  rcutorture: Report completed synchronous writer waits
-  rcutorture: Use writer wait counts in kernel stall diagnostics
-  rcutorture: Add randomized bursts of expedited waits
-  rcutorture: Check NMI coverage
-  rcutorture: Test NMI coverage result classification
-  rcutorture: Test NMI summary field validation
-  rcutorture: Test NMI console-log boundaries
-  rcutorture: Document how to check SRCU NMI coverage
-  rcutorture: Document directed SRCU NMI tests
-
- Documentation/RCU/torture.rst                 | 109 ++++++++++
- .../admin-guide/kernel-parameters.txt         |   7 +
- include/linux/srcutree.h                      |   1 +
- kernel/rcu/rcutorture.c                       |  77 +++++--
- kernel/rcu/srcutree.c                         | 187 ++++++++++++++++-
- .../rcutorture/bin/kvm-recheck-nmi-test.sh    | 192 ++++++++++++++++++
- .../rcutorture/bin/kvm-recheck-nmi.sh         |  88 ++++++++
- .../bin/parse-console-progress-test.sh        | 140 +++++++++++++
- .../selftests/rcutorture/bin/parse-console.sh |  48 ++++-
- 9 files changed, 820 insertions(+), 29 deletions(-)
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
- create mode 100755 tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-
-
-base-commit: 68dcfb0e34ee3a9628f6b5ce7e06931b5248bb9e
++static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
++{
++	/* Prevent more than one additional grace period. */
++	if (!is_atomic)
++		mutex_lock(&ssp->srcu_sup->srcu_cb_mutex);
++	__srcu_gp_end(ssp, is_atomic);
++}
++
+ /*
+  * Funnel-locking scheme to scalably mediate many concurrent expedited
+  * grace-period requests.  This function is invoked for the first known
 -- 
 2.43.0
 
