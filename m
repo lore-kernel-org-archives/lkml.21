@@ -1,79 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797009148;
-	b=qDRO6crhND/20ynBOwuY7KlQ74BjBeasaTcKiu9w2EmEL2Zmr+1dRq/dg/9v9ZoveYCM
-	 F6eVJ1FX+0XalasRilodKyPAIoLegw4M+4b/4elBciEcbpVXTxQFOHOJ++ldg/psbAaN5
-	 r12SfDV1qhQOUsgkFrE6BEEaeG1psCfxi97bUiGjuxDnyk5Ljuz+llHefkxhiatcNrZUN
-	 UdG6+VlLZimp2JbDBUM0rTUG9aFCBzbNfLnEWvcRV4Djj1jMnpYO6B6YWAEF/vQ0Nt6r2
-	 mYzUzBXPtiMw3EWfzbW+OrzneBaY9JEoSPtdrpEjhtCy4XPa96e5Ig6JcZYknJOrYRA==
+	t=1797009164;
+	b=LZD1VgUyZ1sqrNUDMnlSIalrnMks5TMG2GPLBd13Okc8sRefQN/MYLxOXO8BpWi9YnVy
+	 YY3Z3KwHE6HA0ocm9fUkSEpA/UkD+R6/fi3NN/duGhh0pOHuV4vXYjJfNeGgCQuh60+A9
+	 paILJoSp3CR7GpZCMub0en6gpink3UlsnLp1/DyV6FlWegHeLX2IpRmRIPahHBsT9R4nb
+	 qSGrWHnQByIPKeP+jBDqr/Q+rYbMCPFCFBZavQ8qs+DG5IE4DDQvXpsDJ8NDQJskZSauw
+	 4aW5A2GmhSbYGoOyRXlaV150UNi/OxpRqFpwyuQG0CrXKm9uv69RRHitlB8S8dr6fkA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009148;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1/oNVnA1a6WsCD5ELodwNsnhUE/0zDCujEMLyMrZavs=;
-	b=3S8NU8JS3VqsU3b3U9lb+cgh6lfhWxBkR6+cXdvCv0AIvSMVCTvoplHD1JxcLO531ii/
-	 clIec5RBjAl/ImjFcw4Npnn5K5tv/RRme6QQleYnRdEtbHLkkO0jqsYijrcNODhlMaKwW
-	 NQsYuxEkbZIVCSO8Y/a23a8dbOvsUto2Hjrmd2NSWz39oZa/CCpz32zeUe/NdUY9ydsv0
-	 Q3w5/PS2BEjsPrwffUne5uF4X4ZLNl+FLhE7pB1yN60hdvmlMWwe0dsr2+RoUdfFB+SBL
-	 T5eNcHaTWQZczf1RoXJEN3Ut3ORMmkxW6fm7NLJe/V/xuO0Scr69QKMkpuLQiBQNO/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009164;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=5WwQ67hbKRGbUl8frTyu4sbml7CzqKz0VDPL8qIf0DQ=;
+	b=Caeb6szdP064exhKSaruRQn1HrnywKK138XmWK/kXf7B+qaEOnTb0KVE9sDtfXnN9inv
+	 9OZapLtMwnbD5FbDunb7mhzeU1GZLfHHpx1JEWWc0xIsb6JaQVN0/HhJ53s7GLnCxBnsn
+	 Gj5sTf5HoWsBSDFgbdd+9glSTQoJMkwgQVFNeoPM4FBSPYxh7xIeIollQQXc7DlLxHfho
+	 WLcdZYoLtpzA5fOU5ycnNgAZLLUMbK+B9dsPbdXDByTSBaqxHRnbIzT4euyxVxr10dNIT
+	 kZ5h5Q9GHFzS4b7/w4XTHsHGF+qCw0xN3Hf0ElIdaHhFSFOH6zPhjPWBflTwRM6Y3jg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OST1L6tA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kqmOG5Ot;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFA9606A31A;
-	Fri, 11 Dec 2026 17:12:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A41E606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A41E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OST1L6tA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797009148;
-	b=dEflAADMLXvCan6+DnGh46Pm/8FN/dahE0es73I1wd7w21nVUwnSc0VH9UZUJa+vmZNK
-	 Ngr5AN89UEjHT2bBpqUThG3tlT2U9rcb9k13gQkUIe1lRYz/Jv0QuMexGNGaOTC4geLk9
-	 voTn0pRFIfNATtIZhxE02WPNNymwlP+Wfkhd66E+2YWG5ICX3zYJzR8wkyTMQTF6y6FwP
-	 J7BxPk7Mv+UBPrXiIOQNKIUrcazQi1c5DNEa7qXqbPpt9DTw2kjx7wOZgQlJjchqgF3d3
-	 PXE/ySVKt3k60uJ1w0G1tHMt4Q85ZAAhtFnw/B3mBC8MtlzMGcGDcgS57oD0mS/V+6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797009148;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1/oNVnA1a6WsCD5ELodwNsnhUE/0zDCujEMLyMrZavs=;
-	b=A6XpVU1JhPVpIhW6pzunKniLnodcrQOSPNmza1RnhxJBdvJ7o4eU13lVGExhGDUrK4lI
-	 9J4DKjzgavHCGyijoF4SHLQEnS4dCS/izUfxAebE/DDI02bFde6zx9YzrzAUO6Zu+J/uT
-	 OsuwZaNS/BymE+2Gb/l5pTydviAvfvuoCAGYxl9KcpwJDC14qlV/RmZgWfrBdJBa/ej1Y
-	 RA5oCFYG+Yi1dnRnmkTLrX9koKMP7MirIOd7ceG+nwgpvt3FPFzkmBUojVs1u4US/7URT
-	 0XyNqp7pfb1q/WKW/nFHDwwddQ2jAiAuvUCx7Yb6UENVFoR3y6iUPTjrf+dh0ikWDuQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 405ED1F01563;
-	Fri, 11 Dec 2026 17:12:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009148;
-	bh=1/oNVnA1a6WsCD5ELodwNsnhUE/0zDCujEMLyMrZavs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OST1L6tAQiDCMSo/hCVhlPiziU3HQ2CjGA4F2gPVA/XXnw389ZKDHMVFHilIcXnxl
-	 jw506gvoHkMLCMepLdj72zoRqSO2VxtBJlzWu2xjS9iZL6SJPULJL3SYff4XFhHuPH
-	 CRJ6YE0KBMu+6ypWhJGt2pzcQBKivGDhttW1r0HQBUXnshRP5uy6FTqcmZgqz88yap
-	 CA6yl9CvuqLtfv8FIWVjbmvIDfB6DYkVz8A5k5eOL96NyFkKwzr5pSioEup99m97QA
-	 WD7YaqSqlUopYRYQs+ER1KoJPunfZwF3z8f1aXEcNUbUH9qsX8I4nnizAbRgueuPBS
-	 KNC4+7PBepy5w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 97ED45290B;
-	Fri, 11 Dec 2026 17:12:26 +0000 (UTC)
-From: Nicholas Velten via B4 Relay <devnull+nicholasfvelten.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:12:20 -0300
-Subject: [PATCH v2] usb: gadget: f_phonet: don't free the net_device on
- failed registration
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kqmOG5Ot
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797009163; x=1828545163;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=5WwQ67hbKRGbUl8frTyu4sbml7CzqKz0VDPL8qIf0DQ=;
+  b=kqmOG5OtxLaLwKSFYKjEJzzlEZKIEWwHVqdSGXwSBmFnBD6EgKVb0pLs
+   RYJnHvD9CsHvEPHNSDvMQD88m1I8InA4Yb/UK/5aJscx8fHiaQsG3OLNi
+   Z72kqElm2VErTIZWi6CmZpa4A3fQr2xr9Yj4Nd72rcOXQgvir/YXNcTYM
+   fBMnQK9X7rGn38qUBjqwPK+QR3ER+QP53pO/M1q29cRNvjyJExKnZG8T9
+   PnI6jd97f5X5JTDJCKMyja8nfbV6aIqGhYWKDbRx31ulm9pG+0gg4YgYV
+   OaLFOpqdJLpIHJWdnWQvhBJrOMsx2g4aOtnw7MP+OVI5ceQ3Krq2CbjQS
+   Q==;
+X-CSE-ConnectionGUID: R6wxCJTDQYSvZjgc999FRg==
+X-CSE-MsgGUID: Z46aHub5S02dJNb7uY64Vw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5911318"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5911318"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:12:42 -0800
+X-CSE-ConnectionGUID: L1YyQiUCTlGKHFBYx95blQ==
+X-CSE-MsgGUID: YJgVSP7dRIKe9dY7jfnpPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16087820"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:12:41 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 09:12:41 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 09:12:41 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.7) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 09:12:40 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K/qfJhWRsVURshKuaaMWwZb7BKNjjXa5v2UqMCKSna0vB18Mc+kkpdCdPRhUyAvY7PZmMVY4wB09rmBqVDmZE1KJrHt/+962MrgfutCQ+V4vcBOVsbhBj4NuqoXwVMFCiMJNz/+qMLE8Y5A6pEjuRxQmAGfZrolpGa3emW2sLeulGwAKAbxIVYJVBZIOJnVlx17IsnQ7ryxdDASvmR1+4FG/q/vouFoNh5HtJ19Ox/zIWUGYL8FceZw8rcB5FRnQ4fNHGgbtcwOopL/T64sPn2EdJ865T9O+qRMo3RZDkZ1VcCwCu3ZQ9sbLQ2HmQZgABmniFtyCKqO1ZnseUycYjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5WwQ67hbKRGbUl8frTyu4sbml7CzqKz0VDPL8qIf0DQ=;
+ b=jGkq63QdkZzlr+NDa/UMtnr1IBBzCoZZ1WWhIKzXEXDBnOqOoljZv/xBFtFARFvoEzcms5e7o8e9HP00UzdMtZf3KkAu3Zlnk8mOIwTBJGhE0qS7kZ77K0nQM8XbYusrs7ATEW80UiubJFWRubC/Q3oWiJ7ewKaarBeVHhnf0/f3eDJ9OVcdZrWE/4hB6ok0FhuSPqGRxD6tuT3Te3otcMedtgPYOOPfcwXbbsODCGiEUSPGTxWQ4q35InaWslwCSBEBQixIg6pgYmb0qYdbfLFlYznq3JOAka4TOBg/NpweQWqxKG1p6ghf726/lmrwLTMnYpGJtIS4VBl4eWlH8g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
+ by IA1PR11MB8863.namprd11.prod.outlook.com (2603:10b6:208:598::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Fri, 11 Dec
+ 2026 17:12:31 +0000
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 17:12:31 +0000
+Message-ID: <04919e2d-6229-4bfc-a344-e1f7c800c85d@intel.com>
+Date: Fri, 11 Dec 2026 09:12:29 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v14 02/24] x86/resctrl: Check if monitoring features are
+ supported
+To: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>, "Maciej
+ Wieczor-Retman" <maciej.wieczor-retman@intel.com>, Peter Newman
+	<peternewman@google.com>, James Morse <james.morse@arm.com>, Babu Moger
+	<babu.moger@amd.com>, Drew Fustini <dfustini@baylibre.com>, Dave Martin
+	<Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>, David E Box
+	<david.e.box@intel.com>, <x86@kernel.org>
+CC: Christoph Hellwig <hch@infradead.org>, <linux-kernel@vger.kernel.org>,
+	<patches@lists.linux.dev>
+References: <20261019205031.16977-1-tony.luck@intel.com>
+ <20261019205031.16977-3-tony.luck@intel.com>
+Content-Language: en-US
+From: Reinette Chatre <reinette.chatre@intel.com>
+In-Reply-To: <20261019205031.16977-3-tony.luck@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0285.namprd04.prod.outlook.com
+ (2603:10b6:303:89::20) To SJ2PR11MB8370.namprd11.prod.outlook.com
+ (2603:10b6:a03:540::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,146 +140,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-fix-phonet-free-on-failure-v2-1-816cfde079db@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPQuHGsC/42NQQ6CMBBFr0Jm7RhaoKgr72FYQBlgjLSkLURDu
- LsFL+Dy5b+8v4Inx+ThlqzgaGHP1kSQpwT0UJuekNvIIFOpRCpy7PiN02ANBewcEVqDXc2v2RF
- K1RZZkWvVqgZiYHIU7SP+qH7s5+ZJOuzF3RjYB+s+x/sidu+vo0WgwExfM51fqCxkee/HOJ21H
- aHatu0LkJVjiNYAAAA=
-X-Change-ID: 20261014-fix-phonet-free-on-failure-26d5354c6d6b
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>, 
- syzbot+098999e05b6b877c01b3@syzkaller.appspotmail.com, 
- Nicholas Velten <nicholasfvelten@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797009141; l=4689;
- i=nicholasfvelten@gmail.com; s=20261014; h=from:subject:message-id;
- bh=JHJ28YtOhP65trdfedLuf3mSa5Xj/dE0VIiiOBkGeoU=;
- b=jC45jbFPu7NBGAb8sO281fuALI0YQznjH2NbmcMdMVEwUvalw+AdRvWnorJyBeQ30SIq2lumI
- YdaGT+W5a95DqxV1prdpNm5uVIbn+VxIaOCx4GpmTs+xco2jv6smhod
-X-Developer-Key: i=nicholasfvelten@gmail.com; a=ed25519;
- pk=WVTZgm6yXQ+XrhULAObg4lwcHPhhxAXrAY+YY6svXzg=
-X-Endpoint-Received: by B4 Relay for nicholasfvelten@gmail.com/20261014
- with auth_id=1173
-X-Original-From: Nicholas Velten <nicholasfvelten@gmail.com>
-Reply-To: nicholasfvelten@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|IA1PR11MB8863:EE_
+X-MS-Office365-Filtering-Correlation-Id: af7912ff-bff3-439b-c51b-08df57a9f0d3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|22082099003|18002099003|921020|261022075727099003|261021121427099003|261026121527099003|261102123227099003|10067099003|6133799003|4143699003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: mNGR+sVC3gmSUiIFf6nRNXq35jp4tGHcgp1O5GMszpJkShIjOMdHe/jw3thaj+GJPuqyO80xkvYsLg77ZX5jze1yyFuycBcMH5s+xjBBhzzstKrfeb3wXtRTnCn2hr+JwTngG+P4d2NolVEoIHPhcNv8r19EKD1kd6T/qIVltWYIfpmlTpOFMiVB6ezTfQ+rKvMvnfqY5qPpU3rmqUJUyBmryeJUlq4Izgfc+u8Pbq+t3xJ3zBGsbwnwiyaPUa3/BwDd9yU+6+p11Lv6RsO6ToPZibtPNPJ81nyoQbRT6ZfoEUYhFTjB2RDwDeLRpXr4EiPkmMZiPpW9EyeIlUyW+QyEUW8usWdviXL3X7YHzapn6wh7a8CafGeTe43z/06aPypoYKCJg5gGKxF7+0iX1tOv7O/AHxT867NAK6ah+90K4S8SEIRwE+7AD7iOG+5ypuUqdZApZJDGNIADEYJl6CtMkT0aUKKlIZU29Dgoqvq66AYzNuAL1SlEeKwxMOiekspyPI37fEPOKzG20QxQSPByPz/wtCmPzcGDHHfXB7nEREsidIBgft/6bk0QIQBTdHsOuR6QfzOAjE4AxKLOPlT3+5c1pjc1zYEFfVVl05SQ6bDx/Pix12oofj2ichGlP4nOe3auIHiTRluJrpKtMQ6BgDJ5lOkplW2Y7+mxbRplH3MaPPewdcvp2dEhS6dJUJ4naXmQve9znO/curr7Sw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(921020)(261022075727099003)(261021121427099003)(261026121527099003)(261102123227099003)(10067099003)(6133799003)(4143699003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eFpEeVMxRE1QSFlidWJFaEJzMVJYUXlhZ0FQeFRlQ1l0a3VuYmVISTJmT3Zj?=
+ =?utf-8?B?T0tBTHZrN1BTcGdBMEFrOE1VVnpzTXNJWHE2ZTNaVmdBQXVDQTJhTVN4czNl?=
+ =?utf-8?B?MmtpbXBqK1E0d3IwanZ4SU04cGNUbjNuSjhWYUpGSGFLeHFJdDZMZktoekRp?=
+ =?utf-8?B?K1FLRTJENGVIN3p6c2x5cjBndkpjYWxyUHNLRlVsWVE3N3Bwa29vZFVUMVNi?=
+ =?utf-8?B?UkY1OHg4SXNlazJjVEN3alhaYVdHZ3hUb1pCUHFCWFVYZGFCOUhaMmM5enNs?=
+ =?utf-8?B?ODJxck5rYUZZbm4rWDltemtPdXpNNWI1NGlTZVQzRTM0d0tGKzFIaElrckhU?=
+ =?utf-8?B?V01TRWg1d0RnVmF6bmFrSnIxcjJLT3dJTGMwK1VLWUpYd2E2eDZ0elBybG56?=
+ =?utf-8?B?ZG9HaEN0QmYrajl0cHBtd0gwMDZkK1NPM3E1c3ZKcm4xc1dza1ExZlc5YVdk?=
+ =?utf-8?B?STN0Y0xJa3pvakFycVRWVEt6NTd0R2RpTWtCNXIvSXdVdDRUak1BcVhPOUVt?=
+ =?utf-8?B?UThYZ1dCZlVDdDN5aWJYU25HRzVFa1YyMUY1RGxFVTJIWFdaS1I5dUYxZW5q?=
+ =?utf-8?B?TGptTHp3SmpoVGsxWXRIMHdmY3BqdjE2d24yaE1EVHVLeUhueDlNZEVuR2VX?=
+ =?utf-8?B?cXhVMWRZbVRuakhlK3hNdHVleUIvRFl2eCtBRnV6WU03T1hCWnVIam11Qy9o?=
+ =?utf-8?B?VTFkNkZvNHM0cGprRU1MdmQ4L1M0QnpoUnIzbi9FVVVuL2NLWHdLRUUvVW1i?=
+ =?utf-8?B?R3Y5VEhOMUZ0R0tCd3czQitFcW5DcmdNSkhPaUJ4RzY3ZzYvTStNZlNZY1Nl?=
+ =?utf-8?B?MU14OGlsQmEzYUhBWDIwODZxNnVaSVBkcGxYb21kb29IL1loTzBZL1MrV0p5?=
+ =?utf-8?B?ZlFldk13aENwQ04zTTc1N1RZT1lmd0pWMlpWV1ZsOTQ5NGZWYTBFUXpkdis4?=
+ =?utf-8?B?c3o1RkQ1c3pnSUgxcFlYZmtnTjd1M0s5V05JV2haSkdqK3h0aEFqd2FhZkZp?=
+ =?utf-8?B?UVl0WC8rQ3BZNWJPS3dhN0FiZzBMVGNnWmpOTE5vZUQ5T0M3aThScHR0Y2k0?=
+ =?utf-8?B?Ykd2STVGVEpiNzFrd2pDbWR0eG9ieFRuWGVoc2t4OXN2UFkxelhocUhTenN5?=
+ =?utf-8?B?d1NTa2RodFRESnQ4QXFYanNOM053MXY1THJtVHBhRVZuQ09NYURLZGJZRERm?=
+ =?utf-8?B?d0F4L21BV2ZtQS80QmhtdHBaL1FxWGNKM09QNXE2TjVLR0duTEFZNW15NXhp?=
+ =?utf-8?B?ZlVzeXFwNTZoemZNalVLSFJjdS90dks5UkJqZWZ1QVcxQStCMnppQVhUdXYv?=
+ =?utf-8?B?ZGpoZ2dEd0VpMDM2RUdQTXVVNUdTMDhaZC9CMXVJQmUyekxPR0xVYTc2a0Ni?=
+ =?utf-8?B?RnNvR0U2YldKclE1NjJ5dVMydE1xSlJ3cEZIK1A5dVRzbVRIOXBnQTF6c09T?=
+ =?utf-8?B?bGZSemRmTzFCL3NQSGVLRi9Nb1BWK0Z3MTVMMDlOaVA3bmdHNmFoakd6ZHVE?=
+ =?utf-8?B?UHQvUTNqaFJhckdsN0NlTEFha2Z0RzhXL1RPT1JGSHNXTFRTci81ZllFMlJa?=
+ =?utf-8?B?U0JWSXNHVC80TVJZZFA4aXc1QnlrMkFSbEpiV2FycTgzUlIvWnc3NW5wd3Qx?=
+ =?utf-8?B?aVNxYmdpWlBNNlpyQUJWb05jY1d6U3g4UklEbDlwZ3o5Sno4dllJWWFMVGRm?=
+ =?utf-8?B?TVVQL2V1bGxFRER2YzhPRUNvQ2VpZHpJQlI4WlUxcWdRU0g0NWFkR2ozQnVl?=
+ =?utf-8?B?MFg0Mjhub2RYRGF3V3d2d3dQcFRrdEZ1WUdnaUZIaVA3clE0c2JGRkVPQlZ6?=
+ =?utf-8?B?am5HNWZpYldZbEJzWlJZRURsWStmR2Njby9XajlQVFVVK0J4UTZXdmF2TUcw?=
+ =?utf-8?B?QzY4OVdtQXdRNjFkNFVqOFJYWHlRUDI4VnZTVTIrbnlXREhxV2d0UmMwZGpi?=
+ =?utf-8?B?c2ViM1pQMnJVL1k1eEFsMGIxYi9DYzJ1ZzVSTUxQdEJIaVZoZkVSdjNOaHlk?=
+ =?utf-8?B?NmlFQ1Q4b2hHVEsyZWVQdXhBUUdGSldvVlhKUUtNamVIWUM2enZ1NXZUY3kr?=
+ =?utf-8?B?WmlaSGpLK1RqcytDZHJiSzRKU0JuSC9BTEhJYUc3QkVyTXVOcjNrMXc5ZmN6?=
+ =?utf-8?B?cnd6MHZlcTA3ZCtoQlhPb0ZEcnF3cDdmenN1Q09sU01NeGdzWmZsbVErSy9F?=
+ =?utf-8?B?Rm5Cc3VzK2RtdTN3eHJVWlE4aStrVnVxd2tXSzVNa251anVSREl6aWFTTGp0?=
+ =?utf-8?B?Mk5KVDhGQjEvNUlBdWh0elNnSmt5WDNuMEJRVUUzdzVVeWFPN0JCYm9PL3h6?=
+ =?utf-8?B?QkxjMlVwVExudk9YaHVZb1poYlpzK0I1WHNDek80aVdjbVhUYllhU2NDMWZv?=
+ =?utf-8?Q?8TIx/y1yNd020/r8=3D?=
+X-Exchange-RoutingPolicyChecked: MAP1dwiMokAC4GRO6ZtFfJl5oPHdrLEb5Q/98+eoqLFCGvhIeRmPzxnViFbW15E88QTZxEhGZJcrtUmyjyyRHdZHJ2iY8chf5bhbybG5n6cR3ROVYbludP3x/PC/IFoTb+pt0itYER7wAjADsjDMGo7Mh5xjo0sUC/ITbQiupg7SDn9RRec7ZL2ouaOi5gZGLZzbvv8BLS4W56u+yIp4Wd5L07LBiB81n78dm36ri/eXrQebJz7DQarwz/bGRTTgvbQQO8i6F8UJ0ZmYtYVclB8YFD8fmEssTPWa7bLFtaobbmhF+DFOrUhUu6AuJwEFnz99SDU8lZa75yDpFa3QLw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: af7912ff-bff3-439b-c51b-08df57a9f0d3
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:12:31.4406
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: a6drqEG4op8xuHwWBvPYoIsuUNI8GtIA0/YVVZCLEDau7CgwnuVIgkKSUKfLaQZTTuQjOdSjbyJgvAnPfbbaz8suiK4NkD35Wv34lBimntk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8863
+X-OriginatorOrg: intel.com
 
-From: Nicholas Velten <nicholasfvelten@gmail.com>
+Hi Tony,
 
-gphonet_register_netdev() frees the net_device when register_netdev()
-fails. That made sense when the device was registered once at module
-load, but since the conversion to the function interface the device is
-allocated in phonet_alloc_inst(), stored in phonet_opts->net and
-registered from pn_bind(), which only sets phonet_opts->bound on
-success. After a failed registration opts->net therefore points to
-freed memory, and the next bind writes to it in gphonet_set_gadget():
+On 10/19/26 1:50 PM, Tony Luck wrote:
+> Both Intel and AMD manuals say that software must first check
+> CPUID(0x7,0x0).EBX[12] (X86_FEATURE_CQM) to see if any resource monitoring
+> features are supported before checking for resource specific features
+> supported in subleaves. The L3 resource monitoring features are further gated
+> by CPUID(0xF,0x0).EDX[1] (X86_FEATURE_CQM_LLC).
+> 
+> resctrl enables L3 monitoring based only on the individual monitoring
+> features. It can thus enable L3 monitoring on a system that does not report
+> support for resource monitoring.
+> 
+> Do not enable L3 monitoring unless both X86_FEATURE_CQM and X86_FEATURE_CQM_LLC
+> are supported. This also applies to assignable counters, which rely on the
+> RMID count and scale enumerated in CPUID leaf 0xF.
+> 
+> Fixes: cbc82b172638 ("x86: Add support for Intel Cache QoS Monitoring (CQM) detection")
 
-  BUG: KASAN: slab-use-after-free in pn_bind+0x49a/0x500
-  Write of size 8 at addr ffff888003e785d8 by task gadget_rereg/86
-  Call Trace:
-   pn_bind
-   usb_add_function
-   configfs_composite_bind
-   ...
-  Allocated by task 175:
-   alloc_netdev_mqs
-   phonet_alloc_inst
-   ...
-  Freed by task 86:
-   kfree
-   device_release
-   kobject_put
-   gphonet_register_netdev
-   pn_bind
-   ...
+On closer look I think this should instead be:
+  Fixes: 6a445edce657 ("x86/intel_rdt/cqm: Add RDT monitoring initialization")
 
-This is the "slab-use-after-free Write in pn_bind" that syzbot reports:
-its free stack also goes through gphonet_register_netdev() from
-pn_bind(), so the object is freed by the failed bind itself rather than
-by a racing phonet_free_inst().
+> Signed-off-by: Tony Luck <tony.luck@intel.com>
+> Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+> Tested-by: Tested-by: Chen Yu <yu.c.chen@intel.com>
 
-Stop freeing the device there; it belongs to the function instance and
-phonet_free_inst() already frees it when it was never registered.
-Dropping the free alone would make the retry hit the BUG_ON() in
-register_netdevice(), because a registration that fails after
-netdev_register_kobject() leaves the device NETREG_UNREGISTERED and it
-cannot be registered again, so also refuse to register a device that is
-not NETREG_UNINITIALIZED, as gether_register_netdev() does for the
-Ethernet functions.
+Duplicate "Tested-by:".
 
-Reproduced with fail-nth fault injection on the allocations of the
-write() to the gadget's UDC attribute, binding again without injection
-after each failed bind, with a fresh phonet function instance per
-iteration: without this change KASAN reports the use-after-free above at
-the 15th injected allocation; with it, 300 iterations complete with no
-KASAN report, and removing the function instance afterwards frees the
-device without errors.
-
-Fixes: fcbdf12ebef7 ("usb: gadget: f_phonet: convert to new function interface with backward compatibility")
-Reported-by: syzbot+098999e05b6b877c01b3@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=098999e05b6b877c01b3
-Signed-off-by: Nicholas Velten <nicholasfvelten@gmail.com>
----
-This is the f_phonet counterpart of my u_ether fix for the same retry
-pattern:
-https://lore.kernel.org/all/20261014-fix-gadget-netdev-reregister-v1-1-0fb91999da06@gmail.com/
-Both patches are independent and apply on their own.
-
-Nguyen, Cc'ing you because your "usb: gadget: f_phonet: fix
-use-after-free in pn_bind" v3 targets the same syzbot report. The lock it
-adds covers a pn_bind() vs phonet_free_inst() race, but the free stack in
-the syzbot report (and in my reproduction) is in pn_bind() itself, via
-gphonet_register_netdev(), so I don't think it addresses this
-use-after-free. The two changes touch different functions and do not
-conflict.
-
-The reproducer is a small fail-nth program; I can post it if useful.
-Not tested on architectures other than x86_64.
-
-I used an AI assistant (Claude, claude-opus-5-5) to help analyze the
-syzbot report, write the fail-nth reproducer and draft the patch and
-changelog. I reviewed and tested the result myself. v1 disclosed this
-with a trailer that has since been removed from the process docs, so
-it is disclosed here instead.
----
-Changes in v2:
-- Drop the comment above the reg_state check (Greg)
-- Drop the Assisted-by: trailer; AI use is disclosed above instead
-- Link to v1: https://patch.msgid.link/20261014-fix-phonet-free-on-failure-v1-1-3c93c48e7527@gmail.com
----
- drivers/usb/gadget/function/f_phonet.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_phonet.c b/drivers/usb/gadget/function/f_phonet.c
-index b1ee9a7c2e94..c2a22f388dfc 100644
---- a/drivers/usb/gadget/function/f_phonet.c
-+++ b/drivers/usb/gadget/function/f_phonet.c
-@@ -722,13 +722,10 @@ void gphonet_set_gadget(struct net_device *net, struct usb_gadget *g)
- 
- int gphonet_register_netdev(struct net_device *net)
- {
--	int status;
-+	if (net->reg_state != NETREG_UNINITIALIZED)
-+		return -EINVAL;
- 
--	status = register_netdev(net);
--	if (status)
--		free_netdev(net);
--
--	return status;
-+	return register_netdev(net);
- }
- 
- void gphonet_cleanup(struct net_device *dev)
-
----
-base-commit: a90ee4305c4a5df72c11b31dacfdc76e00fcf78a
-change-id: 20261014-fix-phonet-free-on-failure-26d5354c6d6b
-
-Best regards,
---  
-Nicholas Velten <nicholasfvelten@gmail.com>
-
-
+Reinette
