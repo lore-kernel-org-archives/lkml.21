@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981066;
-	b=2S66kE+ZmLBttvdXw3eLcbHacteOBvVXM26Y4hkKjpleQxL4mSRQbaFddsL8TNwD9fqE
-	 TTXQthXaAA3toTjVOghHFCdzZUXEvlpp7RC53rtuheInS3BaZeWEwEXK+BSVDgUzR0xol
-	 TAq5VFMMr5+AHgJ5W1rkq+1q9eLfFpRkXEPB8AU8q9ew1fTANNlWHQKxDQr9xmP+nHoUI
-	 L4tjHGa8seJgLrL/9aV+qNH29ikMHjEIoXDv0BShZ91wSdIJjLrxbsAZ3/86YjAJ8+ab3
-	 2KOg+t/3tCDYvzGWSTaz4rwt7WJXRVbMLnP9PnnmAmDCuiDJ1jHeSzhJwz9Zol3t/UQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981066;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=f+m99iP6Cm5LGykJCeZi6zuRMKh7UhQ/4AkixuQ9Akc=;
-	b=sXUvtFJeSfAwhh601OuDx0oXO0iAbtY2Mx3fLJkeGQUNlZw+3mPW3oQ7C6Uxj3boFw/u
-	 vkG3Y9aUvRUj51g5Kb/i8U9SD6HY33r2PtJKpkvkEYXIezFSUh3Ieh4JqF3MgdyuMJJm+
-	 yKkqntsdzXPY6SodT/srtQKjJAYgMtCUPdWISHlSvFyfwLf0RU/Z5yKyXIbWwnE4n/WkQ
-	 Wo08gdvZE5QGwBNc6DZj4ME/Q2zWZVlt35dOb3qeA8SbJWROdWAHw+XIm8Fw0VO89idsk
-	 vugzQQvEGYz4yPu3SfA4h29gbuT19mwjCGN1c6P9u/FeUWiVgU+HnGH1m7GjSUhsFsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ls+ppK3v;
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796981125;
+	b=oYLl3jKN0pl4eEb8rAeSK5aHmiSa4aJ/6729OAb1Gy4c626k8qPtXh5n91lbn+4g2qti
+	 hJqBPm8zKorecM7TdD6halx+Ef750RRhLZvWp5xCcB0Mnpwb6IpnOMUt3gjWRX5ar433U
+	 hWCOa6iB/IiKv3ie0VOqIT80le5obQCehnvCk0beb5zP44DKnBlhrYWwj/TxUw/0L/Kft
+	 bV5Q14g8mgHOB1nYf32cb2HYjNpHLc+Ru08wyF4qFR6b77n3mdzPjPPdcpCAUmJk+5eOD
+	 7N+Zg21ia2oTqdkT+cKQTO+aLz+zormrezuiS47rwwIJJFY0ljNVlfBHyDzIlbin/FQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZSgmvmBu6o0MYwXACC7/7PU4wrVhhp4Q91fNhYf77gE=;
+	b=kxEbp7Bvte3L5lpzFEAhsIyFGNjKnOKlTunKHH/kKJZewKclYsxVqVVAsbIVl7iMdTo3
+	 h5BG0xNaXuo4+d555GZJJGHQzq7TU1dHz7sSNGN5WINgw/ZOQZXSlvSQPVwUSFIIgWbQc
+	 anZNOBw9gE1JMOa5II2XjrJP6rzmKIugbJwvyrWnjcJkTkcXeW98n6/sXO73gqLVnWmFE
+	 HW9wjjMN/ISZRUEmXV0c5qoyi09W+IviqbF+uvyrTjcaWRzfV7fJEFv1pJCS0Riip0YZa
+	 3CJR1GqmHGgI89S5mTk7ovLTDs2LXe/eIndeZOAhMGoDJIcWecA2mWVW1rGow3Gi9Ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQMsSDv4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F367606A31D;
-	Fri, 11 Dec 2026 09:24:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F367606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5116606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:25:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5116606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ls+ppK3v
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796981062; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=f+m99iP6Cm5LGykJCeZi6zuRMKh7UhQ/4AkixuQ9Akc=;
-	b=Ls+ppK3vdLhlDxCxwjFumPCi+jRU3H3BDgg8uC8u9idThD2Kkn9HS35P9CE7Ah2r/HfqbTyxQTINEFjn6fMHfC4aXwL7hU0kNJv/RdyIdqHX1VDGmeuk8PRbqshCYAHDhk7i1qJ8gT9+AIa6497OJ4Pd5cu54egsmyM/px/FGG8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R281e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGzG2z3_1796981058;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGzG2z3_1796981058 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 17:24:21 +0800
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-To: david@kernel.org,
-	hughd@google.com,
-	ziy@nvidia.com
-Cc: liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	ljs@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mm: shmem: don't expose 'deny' and 'force' via the kernel command line
-Date: Fri, 11 Dec 2026 17:24:07 +0800
-Message-ID: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQMsSDv4
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92106d5371dso3467346d6.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:25:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796981124; cv=none;
+        d=google.com; s=arc-20260327;
+        b=plLFDm9Y9//bQJcGRNUWbGm1Z4499htbALMgnDmYL5aHj6JsKWrwA8A8O0ryO+hyEV
+         91iM8Tc0ujqaOuYnLzKqEXd7OSanCEfgXGpHmYa7Uh6jj7plz/T9zu7MnZ2pNH+J1V5v
+         4gTPkkKFQ004ukz0e0tw7w0ygO30KMH2zeBG6CPr+zDuRPoFYXnVB3MIuy9wcWRT5Crl
+         1wGjcr0/7G543x6QMF/bOHkyicX8/c2l7CrrDgYPIikAf3YghJYcpMyRfgCl8VlE9nP0
+         qCY7dg8fiJGrdNO4ge7mUc+49lq1cdA3uJF6/Ubn7HJZfXCpmlMW/mNXtqSsK7pTRSxs
+         VTKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZSgmvmBu6o0MYwXACC7/7PU4wrVhhp4Q91fNhYf77gE=;
+        fh=S72vJOIkGu1oQQeff8mvJVo2y2i3QKAPEBXX4bVZ4nY=;
+        b=hDBFOKT122z4R7hdwB1sso+a+Ex0+QR84AJ3aTq0NR9mwYdurLgZqw6UFD9PSL92Oy
+         UdApodBkGQJgtUFq3RP4hC+ZtRixqEXJtnZiwLX8Gi3tY8y2CcbUusbQy97sEQo48BNK
+         ezuT1bp2tE6zh5jk6Yk5yxdn+YeNxek4brwPl47dVZT70je4B0/n/kNe9R8v3wbwbCh5
+         WTZpYKspLdCSyitx464OM2siEp2DyBPaOwyeL6sYv4jQZSdHfqOGihee2txjoubgpplv
+         yqBwJTh4hyCIxrMUYg8pDb1c/LaTY11IT+njOVfn6ypbrYPfqhTEHrJCxZZM8l3W3CDG
+         oQpg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796981124; x=1797585924; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZSgmvmBu6o0MYwXACC7/7PU4wrVhhp4Q91fNhYf77gE=;
+        b=KQMsSDv4yYYi9kFZYOI9P23CgyN8hYNI30UAJRwIrsQwJMdjSMRwtchE1x+PeAaqW0
+         jLzdPyg6IVSZvRV/0NGrBE/Nf5fNisw8GJXjuEkDR1QBKzcwVuJEPcnAaIA+GjbBE7AV
+         7EpVoOwVLdlQUo6JQvt5yhcrUSN3Sdn9zOeUHRNt6w83EW4Nf4K5VBDHbFuhhordc1kO
+         G+2hxRgD4V67Ki2NOfdkvD8htMSlX8qUtSBZdPTMwViG7RUIDaRzLkr99bU4ikqhaLc6
+         KP5J0nws+EnZD5Qfoku1e+nOarrkt4aCr0+PIUwyjG7bAIl6PM7b+oLoaCtnzCtDNnzU
+         QDGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796981124; x=1797585924;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZSgmvmBu6o0MYwXACC7/7PU4wrVhhp4Q91fNhYf77gE=;
+        b=0kosfi5DkXhmk5cVPo21Gaphd2GfZjZm567wfCdAWwk5FV1wNnI4kDjHq0yWG9q+iT
+         FTwLKZF1uJY+V35yqABNSQfAVtbDB88j7QdVjXpsQN0GQApgcpy/AqhvZZPG4RWISXbR
+         86k92h1Nr6Z3Ndm9AqtF+CC8en4bDrQWmDsT0UL+yYtCRpeXeqAyhWn2ityI8yFXY8Rs
+         +IE4S+br6Doo6t/Wxfe6Slqq8Tca8clAJlZuayGH+KSq2Jjrrm0d2ObPP4JwS+iRUhcP
+         xYmlbga4YyGAJXULXnyXS5x98KzvC9/yd13/SeWD69mK/nJx5yOXLAY8AoAWvpNA3UEH
+         lnAw==
+X-Forwarded-Encrypted: i=1; AL+hErGvTXyZ36CWoBBEDFNe5MFz0D3QTUOAIR0zE8VHJwncAnfF6TcCE0+UJCzMyBKuDb6bdUvncoaqwBGDtAg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rWe4995cG7gfQsCaFAlKVWjUBT3GdeDcoFW7CiCx1UfT1u/XW
+	uT5Cma7Q1FsXbZGLrLnwsTe8zqQpOIYCAuiLvXHxZ4kGDsnBmw4CNXpMkZJgkSRbB1XS8r2h65d
+	/JdDoifO2mnbMpPAcD4J1Y3HrodkBd6Y=
+X-Gm-Gg: AZFdTZebCbh6y+sZDdHM4bNAR2s06qLGatcpzlCQBVoxzPhtXSgW+XSqkcvKPXvOlFL
+	6a3t+MO/yLJZs+PJiflQtWiuFxwnHWSOAo0G5NH5jukC8dyiW/3s7j3vijLScPOljAcWZu42LZI
+	WtbTzTban+Pi+deP0irKtKm1GFfF0HnYavqjKTqcABpq+mkMQwfRjhjqA+nFSTkEibES19u4M/Q
+	l4NY1mu5Hh8aMHPkZkYpmDGHY8D1qVMpPjcmmaPAF3mfVO4LKYzFY3/t687Kuev9jlTeGyIZfDV
+	TKzmcziUIWSiLjy6lxCro9Krf91SNGQysF2/aQ3whr0ICOLFOMfMYbUysNEBYFTid6aELQBEpy9
+	xpICcxZ4YhESx1M0bxjKRm4J4koAltS/MP2wgB48=
+X-Received: by 2002:a05:6214:4012:b0:91f:2374:9b65 with SMTP id
+ 6a1803df08f44-923eb44b090mr7886236d6.21.1796981123809; Fri, 11 Dec 2026
+ 01:25:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,155 +104,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260730-upstream-sanmiguel-remove-hsc-nodes-v1-1-f0308eb8a00c@gmail.com>
+ <cc9214efabf9b4c8b1fde7d5db79af57db2d7fc4.camel@codeconstruct.com.au>
+In-Reply-To: <cc9214efabf9b4c8b1fde7d5db79af57db2d7fc4.camel@codeconstruct.com.au>
+From: Potin Lai <potin.lai.pt@gmail.com>
+Date: Fri, 11 Dec 2026 17:19:20 +0800
+X-Gm-Features: Aa3M54ozQMUWywE2d6uwh8kTC28sCDPOOTvgAiOmO_iBOCcBVbwvVdwlSLyNBng
+Message-ID: <CAGfYmwW3sZ4O8F9LGrEuEnEL04DPpz-DkF3i-6yHOzyCWiz5Fw@mail.gmail.com>
+Subject: Re: [PATCH] ARM: dts: aspeed: sanmiguel: Remove HSC nodes
+To: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Patrick Williams <patrick@stwcx.xyz>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, Cosmo Chou <cosmo.chou@quantatw.com>, 
+	Mike Hsieh <Mike_Hsieh@quantatw.com>, Mik Lin <Mik.Lin@quantatw.com>, 
+	Potin Lai <potin.lai@quantatw.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
-options are testing-only configurations and shouldn't be exposed via the
-shmem kernel command line.
+On Thu, Dec 10, 2026 at 8:37=E2=80=AFAM Andrew Jeffery
+<andrew@codeconstruct.com.au> wrote:
+>
+> On Thu, 2026-07-30 at 21:11 +0800, Potin Lai wrote:
+> > Remove Hot-Swap Controller (HSC) power monitor nodes from the DTS.
+> >
+> > Due to design requirements, the HSC driver probing is moved to userspac=
+e.
+>
+> Can you please elaborate on these design requirements?
+>
+Hi Andrew,
 
-Additionally, these boot-time settings were already broken: 'deny' was
-reset to 'never' by shmem_init(), while 'force' normally failed validation
-because huge_shmem_orders_inherit had not yet been initialized.
+We received a requirement from another team that both the MPS and TI
+HSCs need to use the same I2C address. Since these two HSCs cannot
+share the same driver and their I2C addresses conflict, we are unable
+to define DTS nodes for both HSC sources simultaneously.
 
-So drop these debug options from the shmem kernel command line and update
-the documentation accordingly. They remain available through the
-top-level 'shmem_enabled' interface.
+Therefore, we have decided to remove (or disable) the HSC nodes from the DT=
+S.
 
-On parsing failure, fall back to 'never' rather than the configured
-default, so rejecting 'deny' does not unexpectedly enable huge pages.
-Update the documentation to reflect this fallback behavior.
+Thanks,
+Potin
 
-[1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
----
-Changes from v1:
- - Fall back to 'never' instead of the default if parsing fails, per Lorenzo.
- - Add reviewed tag from Barry. Thanks.
-
-Note that this patch was split from a previous patchset [1], and renames
-the parameter per Barry's suggestion.
-
-[1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
----
- .../admin-guide/kernel-parameters.txt          |  8 +++++---
- Documentation/admin-guide/mm/transhuge.rst     |  8 +++++---
- mm/shmem.c                                     | 18 ++++++++++--------
- 3 files changed, 20 insertions(+), 14 deletions(-)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..325c43198157 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -7901,16 +7901,18 @@ Kernel parameters
- 			for more details.
- 
- 	transparent_hugepage_shmem= [KNL]
--			Format: [always|within_size|advise|never|deny|force]
-+			Format: [always|within_size|advise|never]
- 			Can be used to control the hugepage allocation policy for
--			the internal shmem mount.
-+			the internal shmem mount. An invalid value falls back to
-+			never, regardless of the configured default.
- 			See Documentation/admin-guide/mm/transhuge.rst
- 			for more details.
- 
- 	transparent_hugepage_tmpfs= [KNL]
- 			Format: [always|within_size|advise|never]
- 			Can be used to control the default hugepage allocation policy
--			for the tmpfs mount.
-+			for the tmpfs mount. An invalid value falls back to never,
-+			regardless of the configured default.
- 			See Documentation/admin-guide/mm/transhuge.rst
- 			for more details.
- 
-diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
-index b187d618452f..e3e27ddaeade 100644
---- a/Documentation/admin-guide/mm/transhuge.rst
-+++ b/Documentation/admin-guide/mm/transhuge.rst
-@@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
- Similarly to ``transparent_hugepage``, you can control the hugepage
- allocation policy for the internal shmem mount by using the kernel parameter
- ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
--seven valid policies for shmem (``always``, ``within_size``, ``advise``,
--``never``, ``deny``, and ``force``).
-+four valid policies for shmem (``always``, ``within_size``, ``advise``,
-+``never``).
- 
- Similarly to ``transparent_hugepage_shmem``, you can control the default
- hugepage allocation policy for the tmpfs mount by using the kernel parameter
-@@ -401,7 +401,9 @@ four valid policies for tmpfs (``always``, ``within_size``, ``advise``,
- Additionally, Kconfig options are available to set the default hugepage
- policies for shmem (``CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_*``) and tmpfs
- (``CONFIG_TRANSPARENT_HUGEPAGE_TMPFS_HUGE_*``) at build time. Refer to the
--Kconfig help for more details.
-+Kconfig help for more details. If either ``transparent_hugepage_shmem`` or
-+``transparent_hugepage_tmpfs`` cannot be parsed, its policy falls back to
-+``never`` rather than the configured default.
- 
- In the same manner as ``thp_anon`` controls each supported anonymous THP
- size, ``thp_shmem`` controls each supported shmem THP size. ``thp_shmem``
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 61e95d32b769..91564c38a69e 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
- 	}
- }
- 
--static int shmem_parse_huge(const char *str)
-+static int shmem_parse_huge(const char *str, bool allow_deny_force)
- {
- 	int huge;
- 
-@@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
- 		huge = SHMEM_HUGE_WITHIN_SIZE;
- 	else if (!strcmp(str, "advise"))
- 		huge = SHMEM_HUGE_ADVISE;
--	else if (!strcmp(str, "deny"))
-+	else if (!strcmp(str, "deny") && allow_deny_force)
- 		huge = SHMEM_HUGE_DENY;
--	else if (!strcmp(str, "force"))
-+	else if (!strcmp(str, "force") && allow_deny_force)
- 		huge = SHMEM_HUGE_FORCE;
- 	else
- 		return -EINVAL;
-@@ -5931,7 +5931,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
- 	if (count && tmp[count - 1] == '\n')
- 		tmp[count - 1] = '\0';
- 
--	huge = shmem_parse_huge(tmp);
-+	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
- 	if (huge == -EINVAL)
- 		return huge;
- 
-@@ -6058,9 +6058,10 @@ static int __init setup_transparent_hugepage_shmem(char *str)
- {
- 	int huge;
- 
--	huge = shmem_parse_huge(str);
-+	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
- 	if (huge == -EINVAL) {
--		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
-+		shmem_huge = SHMEM_HUGE_NEVER;
-+		pr_warn("transparent_hugepage_shmem= cannot parse, fallback to never\n");
- 		return huge;
- 	}
- 
-@@ -6073,9 +6074,10 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
- {
- 	int huge;
- 
--	huge = shmem_parse_huge(str);
-+	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
- 	if (huge < 0) {
--		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
-+		tmpfs_huge = SHMEM_HUGE_NEVER;
-+		pr_warn("transparent_hugepage_tmpfs= cannot parse, fallback to never\n");
- 		return huge;
- 	}
- 
--- 
-2.47.3
-
+> > Removing these nodes from the device tree prevents kernel-level automat=
+ic
+> > driver probing and allows userspace to handle HSC device instantiation.
+> >
+> > Signed-off-by: Potin Lai <potin.lai.pt@gmail.com>
+> > ---
+> >  .../dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts   | 44 --------------=
+--------
+> >  1 file changed, 44 deletions(-)
+> >
+> > diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts=
+ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
+> > index 3cc6e772cc8c..98f224d2c091 100644
+> > --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
+> > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
+> > @@ -442,50 +442,6 @@ &i2c8 {
+> >  &i2c9 {
+> >       status =3D "okay";
+> >
+> > -     pdb_mps_hsc1: power-monitor@10 {
+> > -             compatible =3D "mps,mp5926";
+> > -             reg =3D <0x10>;
+> > -     };
+> > -
+> > -     pdb_ti_hsc1: power-monitor@11 {
+> > -             compatible =3D "ti,lm5066i";
+> > -             reg =3D <0x11>;
+> > -             shunt-resistor-micro-ohms =3D <1000>;
+> > -     };
+> > -
+> > -     pdb_mps_hsc2: power-monitor@12 {
+> > -             compatible =3D "mps,mp5926";
+> > -             reg =3D <0x12>;
+> > -     };
+> > -
+> > -     pdb_ti_hsc2: power-monitor@13 {
+> > -             compatible =3D "ti,lm5066i";
+> > -             reg =3D <0x13>;
+> > -             shunt-resistor-micro-ohms =3D <321>;
+> > -     };
+> > -
+> > -     pdb_mps_hsc3: power-monitor@14 {
+> > -             compatible =3D "mps,mp5926";
+> > -             reg =3D <0x14>;
+> > -     };
+> > -
+> > -     pdb_ti_hsc3: power-monitor@15 {
+> > -             compatible =3D "ti,lm5066i";
+> > -             reg =3D <0x15>;
+> > -             shunt-resistor-micro-ohms =3D <321>;
+> > -     };
+> > -
+> > -     pdb_mps_hsc4: power-monitor@16 {
+> > -             compatible =3D "mps,mp5926";
+> > -             reg =3D <0x16>;
+> > -     };
+> > -
+> > -     pdb_ti_hsc4: power-monitor@17 {
+> > -             compatible =3D "ti,lm5066i";
+> > -             reg =3D <0x17>;
+> > -             shunt-resistor-micro-ohms =3D <500>;
+> > -     };
+> > -
+> >       pdb_ioexp_20: gpio@20 {
+> >               compatible =3D "nxp,pca9555";
+> >               reg =3D <0x20>;
+> >
+> > ---
+> > base-commit: c2b9fc3f7091157518a3ac2282a0a8bc797c227a
+> > change-id: 20260730-upstream-sanmiguel-remove-hsc-nodes-b99c93ec0d9b
+> >
+> > Best regards,
+> > --
+> > Potin Lai <potin.lai.pt@gmail.com>
