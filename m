@@ -1,99 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979652;
-	b=bt7v/DMnIvMHKZyDBUkI70W7SlYq0q9pxZeyrKauCwHLsVKeXQlA+UZZNl2pJaNEmtg7
-	 NMYEjzIRLjdQ5EjKtPNLEtoALjFMKXNltp9v7oNi+RyF4iBz0LUvV+WWE0W+5oLP5NF0+
-	 EolrSUgZ7zDRnky5jwq3QmlHvgsH24081ivZ1YZ5CRRrxSZcnUuVKAqHj7J3l0R0m/33g
-	 hbTCRcOOS5gK3WP5JEBUJzOURBs66Vwrld6C98KaGkvYygIztHsyn5JiNByuh6lNeQpNL
-	 kQq7q5Fj4QASyPFvo6wznItmTDl6Z128MF0XkQcBSNhoNGklk1s0WezyhCt5MY63jRg==
+	t=1796979665;
+	b=EzXsfC+64zLU0c/r7FC5tPunvZgv5HEuzBfeD42Vhb4PplU9+0aAu6w9bbs6sEvay7CJ
+	 ARqNONXL1BF67mLRor6Oy96IRxSmRzeZZW6AQavtPTOV4NdrYdAd48swYXknRa7MKeGTB
+	 +H6DloL0YekJq/YxzZ9oBVF+Fw4y5+UXK2S+fRv8m5FgAyCQARhznZW9Vcf5Xv3rhdw6d
+	 QwYkOtG15Jn5QS8/qaJpw28oUSTzHWFS7Ae7+KVqjjfmSRbrqH0MIAcc4zx/Dbn4m6hLf
+	 HruTQRcoPyKgUgRL8xk5SEz+AY6/S1hk9AJJvvjhVA11ZGFKBFYfd9ce9tLCI8Epr1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=8jRT4PeczISuaAKptqFRA/B2E0yZbmZu5tIQFk/c5PQ=;
-	b=di0IGn/CfU8c3drEnnKwUPf3hFml9dXFAY1GyTyA3HApjMluOPppd3EE/gLeaObhPvmv
-	 LzBnXuQhd1Q/j+TNx3HOcPn5Tl2SBrX/3tfsdyB6cMRnZymOf2hJNuWVbIAY/tErVHBJ+
-	 HK2jkqStQrfv0xdNqHLV7PHrd4+c4iJAhVRXWjmP2NdzfImPg+4ED1V9ofYnxXopb2Jxw
-	 wThKJfeHLo2bnk8J7mN7oINj8akP6ZtemnVBzF7TAEcJe5casc5eE6IrtleMVQ7jmmKn8
-	 lAlA3mo0MI0uOxr3IKYMvtZOXqqZZKd3QDEKFd1OPFN93A0OmC7X22VI8XP4KdJWYkg==
+	bh=7TvThrvAxyQBxn4ivjVCCq5iAkt+jUN/xjEr3FF7n7A=;
+	b=u2/lKS+Day+/ftAsRPGJe1qo4gvEODxyJ3P+QiS7MrdFbp4NGqFOlptVK0tXuVFQabx7
+	 MjPsxSV9vxVXwLPHUXwQa8xDU/sHqEwhdmk2QuNMozhc9HPjPnU5moZ+uKTLSxgCmFAV4
+	 uwj5sWUPCjogrE+sR9/V/cIdkYGvbHPHAuly4vOVVKNBl/oIY7pMY+5tZWE5FOorwPYqa
+	 184M3Dy9EIFJKhwNH6x9WFnUzkngEQGnCUyQHZGb+pxodN2Q3YJYaJH1i/rjnuDIldrro
+	 RCTupFG7fADaGRo7RXSDHajP5olhD1dCokH/wlePACi0wF50PmUuUn9IdjYcf07B0/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RMqR4INC;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2dq1DRn;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABDD606A33F
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:00:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EABDD606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2556C606A684
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2556C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RMqR4INC
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso363777a91.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:00:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2dq1DRn
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f3f8e00920so2500605ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:01:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979651; x=1797584451; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796979662; x=1797584462; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8jRT4PeczISuaAKptqFRA/B2E0yZbmZu5tIQFk/c5PQ=;
-        b=RMqR4INC14V9Y+ZAYu7C4+UV8wl+rwsHGH0QBN3eAqaxLOLVkvpVTwZy0172eCIbmh
-         I8VWJ8nTfaxw/m/fzz3+1BFgm7WFscNoBbk8NItTiB2c7lkYzP1p4h8XQdsNGQojMk/S
-         EPM/964JIzDAxx8RWvhemUgKzKTQ6oJ3AZBPYj976G7b28d3pm7ntj6whiQI42dRgNXP
-         x0szZK7R5u9QG8YgoAho8ZqT4JWJ69Uiz88trh5e79SCf07Qa9TwCZpvCCOwBWh3wq6d
-         1Qr/EwNE0H7ZMRiILh33ggzPUoVvedZ4Ooe2sUTOm7Do4S3YqU8NoEStUqnVKn7cId5z
-         CxlQ==
+        bh=7TvThrvAxyQBxn4ivjVCCq5iAkt+jUN/xjEr3FF7n7A=;
+        b=Z2dq1DRnVgwa8iPqp2YfzdcVJ1qPTaF3wHl5XyDqJIZ2+UK3ADIA9iiVpdaAr//vMd
+         ZSxn4RuErYs+p/2vRBXFRUPD5356huRaqdcHv7V0Ft3BXp11WZ7+WSDvA6XqZ+YMuvTi
+         H6BZJDC3mMzMPpR4gDPdXW8XC0sKpAeBvs6FkOhPGfbrj4pzzDbW3s0gou0f2cCKDTD1
+         m+in5dkVD34t1IfjI6N20cx5gRKOjo6F1aufx2P4ErzPHZA2HeatSpSKOhn22E8/IF3Z
+         TQOvFT64ucAPTxASVN1Q4Opjc48wZVQ5r/l8r1kVCn3l3FK0azAPerP4PWbwV5kbk7Ca
+         y6xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979651; x=1797584451;
+        d=1e100.net; s=20260707; t=1796979662; x=1797584462;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8jRT4PeczISuaAKptqFRA/B2E0yZbmZu5tIQFk/c5PQ=;
-        b=iqdVFT9N412QwFbpJB1MR6cqHLPhW503NouLnHsS46Ssrj7fkE9uIlz/Y9xaXntz6S
-         GUs7k7a30DbVeuQU9pVtA5VT8MTr8CzCVDagBXGA+agYlsgs7uCQKGd9EhMOBt3Q4kOX
-         AuokSOATcUXOCvTL+q3AlOfshA8bMSj2qo/EmHFle+wr7VkOCFTkgGUZAS8FdF4CKG1F
-         sIeU1qVIZxFL1vmumCKZYxLtZSVLjtIbgTQVivB1XtH4+42+ucXwwTvaSiugn2NGFXlf
-         4FbgodIv+1Cm4n/pFZq4aScEskSr04aY29tY/zSuT1BCu8QDwcUbzRGCQo2YaEskJ6LQ
-         q1Xw==
-X-Forwarded-Encrypted: i=1; AL+hErHw7Y7LDbHZmyPvZ/jWNE0MX3A9fLHIORKELugzgzWNIXwNquZ58f9BeilnSSPNejOXihgN7IPxrz5TtK4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdq2DVFkRf/eL+TL8NC2kDCUHE+0uOlWJcItY2rDwo4ePRx8TL
-	HepL6oehwiWPp/9dB/BbqmF3QnFXMotqirSHDT0/dxOboOL1T/Aq3i7v
-X-Gm-Gg: AZFdTZdrigLBJKdKxs2s3kVFSw6aov6073D4OLT0DwhZZoBkJZPvlYd/ma0wLM0DNdL
-	FwuFG5MMkGFDJkipclFcSTmIwvZUTSYLiMwjQkYo4roDCCpd/cKSYyMM76886TSry1/t1Ittiwp
-	0sJfo8MCsmxWah0yeu3bP5La+Feb6iIV/97rzpgQav49KUtwOmFuXS4Qcx/cy6jbU+B98wdVlXC
-	dvz85JyCeSw+W1C/b57H8G+Z7hnTPF0Bfu4GlqoSkQw5T7i6OOGSS6GirEQqtP5BxmjHMgltagd
-	aQc4xmUYLfyfog6SnohSuIZwzuPeONsUCMRLhXt78P7DcNpCJgOBlCe9VEQIJNDNrdbw1s1A7xR
-	n1wu2TRf9mYABF+pAULGOQHY19rzNFA/tw/si9X7sI0+KEEViQCs9xMo7UoerLZ1h4UbotWMdsx
-	uiOt0gN95RLSJFWfJadqGysiNCdm9Wtb2IiHtglKM/7q9suJ5mbR4jt0pu3IRT/XAtcDAdfprwm
-	odu0WaVUgP2Np1yxF7/WYgZLiavNQ30+pdtJwtLAeflh59QwSdR3YP7mVm7+j4gV1HoXIwGtab9
-	jhSMSF9GERaqdTTE2uk83kE=
-X-Received: by 2002:a17:90b:164d:b0:3b5:460d:eb80 with SMTP id 98e67ed59e1d1-3b8ba41fd10mr1672266a91.5.1796979651304;
-        Fri, 11 Dec 2026 01:00:51 -0800 (PST)
+        bh=7TvThrvAxyQBxn4ivjVCCq5iAkt+jUN/xjEr3FF7n7A=;
+        b=RoZJQ4f7LQ+0qS947Fl3vUe1px+QzS50a8SvnrQZPrIHvoTROrd2ZohEuYEpkc1U/H
+         FejfLtdixqtjJbrGddMfRgZfsZ3g9QGoqjB8D25hThqd88LDIQSpwPacDUF+xePAfNKp
+         /d193fv6JCa8GmTnQnfCcsg0h3u0uzBKi5lKXuL8kLfv5VwQVDq6DolEFqI4nkKZtGdr
+         WLT3Uzf20hpFucUlHG9s2Jrn8kdFBH96mF5sdtHT8uFFfm4IOeJA37us6OpO5TsvSFJk
+         no0SOD9IxYspAO1hvW8gROr37Iwtw5LLSylMMxJpC8tLWtUblAS5vlCBcOr+ffmRsSIu
+         cymw==
+X-Forwarded-Encrypted: i=1; AL+hErFlQQgGMGlmJFKct7aDFbnKwYdr1tkfuRzH2kb14FQAjqE8hLBLXtExQtQ0U950SBgJCnbhvaFFZuTAnxE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuSrb3E6FKk9FmaB+jHRye0C/r4uEL6sPf9Os6Ygs+5K8SmqiG
+	/BsqGjgJb5jw1vz/SQjU4d7Ni6SVVdQg3/iR+FGN/fQ1Mte2ATYmP8v8
+X-Gm-Gg: AZFdTZfUiAEBcba95G5mceijFcb5prIJK9jGGt1GDedAPyhutq9SV9zTJB47sU6STsA
+	GFRaoQGyH8wA7Gr7CFbqBWS3Po9p7HN5suB+F1OXC7r8wi3f398+CILWHqI+wb0J5z1OM1mU/2k
+	cCpiglvfSTylukrTm3AWxR4cv5fMzo/zUcArYVcQ+eP1Eoz3IHc8h1AkNJJ+HrN8Pbotwf+h6Ee
+	HFPFhUEFKtmn4xnFcf1M6/0+yi9224Fi/cj8AeuR5PxcTMregfwYF5RyuErUHcN85bXYcqU9n4B
+	Z6HRnj7f3OuURE5ER/5hJqAqgjXxuaAtne7Sq0+BBY/LlgNA9DGPdpcmGpuAZ5v6ejCb/vg9nz/
+	XnqMhsMl7koXl0BSkAV+YyXohxus8xInJ7oCziRuTrmsMfoUOL8HN1bxAKF0e/9Osw6ApZdgQO+
+	B/DNTAy6EOqryPeFs4AgBwm9mEgt4EQytYBMkXQ5d6t8hUB8PpKf/VbM4bB42I64GwFoBnCKzkj
+	mk/m/It1nSX/AlktNYeP1Rce/5e+bSlldcvQwVIh1pO8xVIDn6z/wUYh7JSB1VP6v0qRNOcUL/g
+	g2SxIXbKlGEOFi9PUbAkyNk=
+X-Received: by 2002:a17:903:124f:b0:2f3:eff1:1e1b with SMTP id d9443c01a7336-2f486bd256amr5934575ad.43.1796979662407;
+        Fri, 11 Dec 2026 01:01:02 -0800 (PST)
 Received: from surface-pro-9 ([1.232.94.44])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0024c1sm2535668a91.3.2026.12.11.01.00.48
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9909f2sm12205435ad.28.2026.12.11.01.00.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:00:50 -0800 (PST)
+        Fri, 11 Dec 2026 01:01:02 -0800 (PST)
 From: Joonhoe Kim <26rote@gmail.com>
-To: Robert Ijtsma <robertijtsma@gmail.com>
+To: Sergey Lebedev <lsa.uz@pm.me>
 Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
+	Sylvain Petinot <sylvain.petinot@foss.st.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Dan Scally <dan.scally@ideasonboard.com>,
 	Hans de Goede <hansg@kernel.org>,
-	Sergey Lebedev <lsa.uz@pm.me>,
+	Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Marshall <pm@petermarshall.ca>,
 	George Neacsu <geocausa@gmail.com>,
+	Hao Yao <hao.yao@intel.com>,
+	Fernando Rimoli <fernandorimoli11@gmail.com>,
+	Emfox Zhou <emfox@debian.org>,
+	"D. Manresa" <dmanresa@gmail.com>,
+	Jizhou Tong <fqwqf@fqwqf.xyz>,
 	linux-media@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] media: i2c: ov13858: clamp minimum analogue and digital gain to 1x
-Date: Fri, 11 Dec 2026 18:00:43 +0900
-Message-ID: <20261211090045.12694-1-26rote@gmail.com>
+Subject: Re: [PATCH v5 0/6] media: Add the ST VD55G0 global shutter sensor
+Date: Fri, 11 Dec 2026 18:00:51 +0900
+Message-ID: <20261211090053.12788-1-26rote@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-ov13858-min-gain-v2-1-ca4c3bf897f2@gmail.com>
-References: <20261207-ov13858-min-gain-v2-1-ca4c3bf897f2@gmail.com>
+In-Reply-To: <20261114095815.74012-1-lsa.uz@pm.me>
+References: <20261114095815.74012-1-lsa.uz@pm.me>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -106,14 +120,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Robert,
+Hi Sergey,
 
-On a Surface Pro 9 with next-20261210, both minimums are 0 without this
-patch, and a digital gain of 0 gives black frames. An analogue gain of 0
-gives the same brightness as 128. With the patch, setting both to 0 gives
-128 and 1024, and the frames are fine.
+> 3/6 matches SMO55F0, which is also the Surface Pro 9's IR camera, and
+> v4 and v5 have not run there.
+
+I ran v5, with your fixup for 2/6, on a Surface Pro 9 on top of
+next-20261210. 3/6 works as it is:
+
+- the sensor is found and probes, with vddio and vana from INT3472,
+  vcore as a dummy, and the clock at 24 MHz;
+- Y10 644x604 streams at 59.14 fps, 120 frames without errors;
+- led_mode turns the illuminator on and off (frame mean 65.8 off, 98.3
+  on, including a black level of about 64, at exposure 600 and analogue
+  gain 8);
+- v4l2-compliance: 46 of 46;
+- the sensor is runtime suspended after streaming.
+
+Y8 does not work here, unlike in Fernando's test of v2: 779 of 882
+buffers had errors, with "too many consecutive IRQs" and "Transfer FIFO
+overflow" from the IPU6. It may be the receive FIFO problem Emfox
+mentioned on the Surface Pro 8, so I do not count it against this
+series.
+
+For 2/6 to 6/6:
 
 Tested-by: Joonhoe Kim <26rote@gmail.com> # Surface Pro 9
+
+The kernel also had Hans' runtime PM series and Robert's ov13858 gain
+patch from the list, and a local ipu-bridge change that adds the rear
+camera's VCM type.
+
+With Hans' series the privacy LED stays on after vd55g0 stops streaming.
+That comes from its 1/5, and I have reported it there.
 
 Claude Code ran the tests and helped write this mail.
 
