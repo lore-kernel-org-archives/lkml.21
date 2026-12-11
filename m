@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796985036;
-	b=Y0au8LyM4FnL2JwxTDEfZsd4wGz4Gc6VCZfXc+bWyay6knSzuR7v2KjKaVPbb9jJzcd7
-	 7aMGEWQXZRvzmqCTwNA4/9B6QQrQobE4L9XP0TsUTjlJ4d50tl5xwezymItbnsoLe8qKJ
-	 MWbtnPFhpsqxoqhtEPB1EOrdfR9gKa3AY1hQ5Lyi3RhskDkmv2awo4Pvgz9tnr9J3C8Dn
-	 SsANRrjH9x/FO9AKGMQwdpurp+AKkd5iuWFJzWApm3ZoKdUz17KCSZ3d0Ak1nRKjdjeUu
-	 WellZkDDrwmE6yupuH4Yq0VYrrOuPnZl8N7Ozw3OoWjmjh9WanO7e2zD+KqiDIh1J5w==
+	b=Cu/DD/CBiffx3otn5aIMWosx6wKMPoyMgn7lDAeBUQgH7C+Lc2kgZmw83eWZjGlZp4lz
+	 PCAMiqPd1aq88aoEntPgJULRc87MGXxXhetgzSLMDcRxmrbTlMyee1wl4epU6+4dVmmJL
+	 O+lEYCpa1rSMtkeXzfDqt5nPSQn1vojCQbG2IAi7GHFO3xS0s16LoXv0D8FebwHVB3JGw
+	 KIGA+VkqTk5xVd4nfJMqdw9teTcdrnXcgvGssAihhPoBEuAzzyttklxEeXjy6xkvk258i
+	 cRJnfCCR5uKLhbJ1u65RjOit+deI/0omj5AlERWQ9ICainrkVVSBNmOo1yoIyvVcmgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796985036;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yGZhz2S6YDCtlyAbyUnAyYhjZU8tghvX5tx1HStS9Tk=;
-	b=ZZ8JupK4xvx5ZaCwZV6aaE5B5V4uMopa2pMXMIpEo2YCKH/SO8sBJiuw288M8+77Q8cV
-	 rGRjA511liGb+Cy+3FClcdqYeCxPCPdoH3Q13tPXuCH4HXpBbahv119R+8eyJZUKOxAYK
-	 13WqKpJmiYyp5JqkJkfZPpyuK6wLYOipSY53gjoI/iNIcsiZNp/dMSLC8cJoW3jR7GLBu
-	 S1AbGQNoVLNxROyueoaA/ixP54+92UXsYPnUwjfdWUMKkDL/xWjEnWTNtyJmr/uKC+mxI
-	 Q9jkdZupFCQdShTCs7+JbF3QChXFNPVLcfvNv1T/HhAFM5x7ctkwnoqr8eMHqJupU/Q==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Fcyc6C9k6dr0fX/SOBfnN0nGUrfX2qJfr7QXqogBMZI=;
+	b=gFPGqdqoMGjo2hawUG14Se5n9HQ6IIaibzJSsR54xgUnLpRy5FjHVERioTOSf5A3sLjR
+	 ZRIg0PY94WXLjLtGX7YiI7KghxUtLi7AjS/8e9AjKyvN6OcFL7nYtOOpr5pUExYmhcDqx
+	 rq0vJjaNZFLN7xGgObeoTt9BxLv8urXM4GGN3vrGuKVlGqr1SgPv7pWdyS4twfQyOfiF7
+	 qgL4txhw+IOhA1KkMlEDivKUUzOSMeJpm0jBB3xTPdt/U4L1UbnPCDKbHTPRjNfNb1m59
+	 r8DqynbFa8NCYwXG0FualrTndyNytV3aVQaOifsMUl8pcj7misGgxoIPeZQq22nCjWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16D76606A336;
-	Fri, 11 Dec 2026 10:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D76606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLq3U9Ud;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73489606A68B
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73489606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ADCD71476;
-	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 226623F86F;
-	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796985035; bh=Affp5QlkZNAnG28ikVCeJgXZAJuhPTUdFnrP9wRZxvQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=uEtd+dnkIquxFoHp5ur+AkRuZjTp2sdqCywZdm8hWhj6uWioNv82zRevW1A1cUVWg
-	 7K5bb0Lt2xD6AVYswug2WxRjUe9klKr6ilkh/C0mb+bG1+JbPFBvh+YvmftzmMgmVH
-	 wSuQ+VJbSORJjNxUHQcE1SNN1xQFKUgJUp64L8tE=
-Message-ID: <9cade694-e474-4636-9022-85f5e2b8b414@arm.com>
-Date: Fri, 11 Dec 2026 11:30:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLq3U9Ud
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso350593a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:30:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796985035; x=1797589835; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fcyc6C9k6dr0fX/SOBfnN0nGUrfX2qJfr7QXqogBMZI=;
+        b=JLq3U9UdWnOUxrsDydahTt2ce+CsW1dGPxQr7brNClAgyCHkCh1tGctYaHSpftft+2
+         +HSDLn5cXdJrH3drUjAdb/2Uaf2mJdjnFoc6Snc+K3o0gA/GGNcl9qhYA4/il8q+dVxL
+         sPyU4nIauInLrH0G3qbaEDyh3EA5WbiMuX8YUfY9l5sKoSq//7CZveVYQo+QnKEdPgCT
+         AOxs9BVlg59xqTpGDtL+IXZQUiaT+jx06zbZumRYozV5f7gFSt0L+S9EAP6bkfX6o9UH
+         y/9PwjPJW/ZLTVC9gBn96ejBvmt3lsVQjIPeoneaa5jDxxSBciCsFuQ9wzMQCCuRiJCi
+         +oxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985035; x=1797589835;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fcyc6C9k6dr0fX/SOBfnN0nGUrfX2qJfr7QXqogBMZI=;
+        b=sbZ/IGpe3An7BPaBRylqSrtT/8Ayk0//y2zkTA3lI5c6/Xk93so8O4QQO1nQiERiAh
+         xv8775MPlY5Hyn2Lso5ELFV2Jdr4uC3wX3KgGKJh/5DH+UqL2gKFiV/ajWrKFVj/RdnD
+         cP6R6awf90+HpvNBjZZ7OSInqigan2M1uB5Dj/H0AF/vVM4lKJrB+Lq7lxssT2/jPAFn
+         1lqeeBaV1+wsmbCRjGbXZ+o6GiM/i2ZkTSBrnXKv9P4WL7PJzDkRhp0LCnedGnn8MShh
+         W9m9r1FCgMWx7bN+o50MC0m/5LCbxmZbNUSpgLiGNgsBsBRh7g4+JhYhLcficOwHod4l
+         m2hQ==
+X-Forwarded-Encrypted: i=1; AL+hErETkg0SbgrYuDPYxRWxemAqwSv47C5V8g55JXAt2kXfGhDJ0UU+CgAMHEFDvsAZfzQo+lDj+ecKikpJXl8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiQ/wpMY2M0BNiN9LuieoT3sl0xwXWJGOSZ6H1D5DKShlVrqgO
+	zRv4Ce8Ae+D+NGcOd02BqzJbbXkvWMjjSGL7Mi4uHCYsRa8i6ZI5vMswnBV2Ww==
+X-Gm-Gg: AZFdTZc+SvFdHsCOzrTLHVoZ3+zs9Fl4XBqZJed+at2EAuCOuhKKCHxDIkjDJd6bxOj
+	cX304ouryKy0gogxBk5RLAF9RMHl5xovXWgjZOWAp884I31zXkPu+QrZ3m/NrFX2IXOnDHPQ1GM
+	UBoMMMy12rU4oN5Phi+nlaECrvN88Yp9kq4kfr7rNLkuxh26vvOqbsBZxUzEAVElRyl3gbJkGuG
+	cX8Oc3utpC6rRjyJJ1YOjF1JzOTRkIj3LlwEv1gONmcW/EDDpYERi2+b55QFBH2NBwRKP5v4VJX
+	sLRz8LYFOgCfnw6eTt+UC+qE3v2Ng1/5WqFI2E3DWH0TxqbBQY9PEXR6tRu3XLVqXaEQV8dJQeu
+	08XG1/W7ETzXOsIQ98U+dDYOYAS03KIHSiN+RsTzOnf2CixqQ6CHUKfZiRAeFSXTRddPdhinCt+
+	KA9i2qe0GM0iJr/lts/A3pejuKCQD2++v9mYUKOsy4T3Hb6QokbqPavYN45sr/9cM28tp8o5Fc1
+	gvGMBNb+soFeyReG5xXwO4z6m8MvMsKUh9uCJ3r8v2L0y0JtE7Baj8V/M1Ns1VnfGA8IWp4FKKh
+	9TRz+VX4mTJBYKfQ6EPElKxdGDKsn623BmFkrz2HWkVp/9MymZprtjdyGk/9TxttqtRaEbG1+Zt
+	oZoROmJeQ9rOCdDQNaqSK5UGt
+X-Received: by 2002:a17:90b:2885:b0:3b5:32db:12d with SMTP id 98e67ed59e1d1-3b8ba69581dmr1730054a91.16.1796985034474;
+        Fri, 11 Dec 2026 02:30:34 -0800 (PST)
+Received: from peterbmc.dhcpserver.bu9bmc.local (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3f2333sm1953004a91.3.2026.12.11.02.30.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:30:34 -0800 (PST)
+From: Peter Yin <peteryin.openbmc@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Peter Yin <peteryin.openbmc@gmail.com>
+Subject: [PATCH 2/2] ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
+Date: Fri, 11 Dec 2026 18:28:21 +0800
+Message-ID: <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
+References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,80 +110,1267 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3
- controllers
-To: Alastair D'Silva <alastair@d-silva.org>, Linus Walleij
- <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261211090257.3110337-1-alastair@d-silva.org>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261211090257.3110337-1-alastair@d-silva.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Add device tree for Facebook Baliisland BMC based on AST2600.
 
-On 12/11/26 10:02, Alastair D'Silva wrote:
-> NCAT3 pin controllers (such as Allwinner A733) use 0xf
-> (SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
-> 
-> sunxi_pinctrl_irq_request_resources() only checks
-> SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
-> it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
-> disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
-> 
-> Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
-> SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
-> before locking as IRQs.
+Signed-off-by: Peter Yin <peteryin.openbmc@gmail.com>
+---
+ arch/arm/boot/dts/aspeed/Makefile             |    1 +
+ .../aspeed/aspeed-bmc-facebook-baliisland.dts | 1232 +++++++++++++++++
+ 2 files changed, 1233 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
 
-Ah, indeed, good catch!
-
-> Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
-Cheers,
-Andre
-
-> ---
-> Discovery & testing:
-> Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
-> IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
-> HYM8563 RTC.
-> 
-> Before:
->    gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
->    sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
->    rtc-hym8563 1-0051: irq 195 request failed, -19
-> 
-> After (arm64 build on OrangePi 4 Pro V1.3.2):
->    PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
->    (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
->    probes cleanly.
-> 
->   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> index 44495de02573..b33503ebf063 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> @@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
->   	muxval = (readl(pctl->membase + reg) & mask) >> shift;
->   
->   	/* Change muxing to GPIO INPUT mode if at reset value */
-> -	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
-> +	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
-> +			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
->   		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
->   	else
->   		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
-> 
-> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+diff --git a/arch/arm/boot/dts/aspeed/Makefile b/arch/arm/boot/dts/aspeed/Makefile
+index 6b68671f9379..0c0fb3844fc3 100644
+--- a/arch/arm/boot/dts/aspeed/Makefile
++++ b/arch/arm/boot/dts/aspeed/Makefile
+@@ -21,6 +21,7 @@ dtb-$(CONFIG_ARCH_ASPEED) += \
+ 	aspeed-bmc-bytedance-g220a.dtb \
+ 	aspeed-bmc-delta-ahe50dc.dtb \
+ 	aspeed-bmc-facebook-anacapa.dtb \
++	aspeed-bmc-facebook-baliisland.dtb \
+ 	aspeed-bmc-facebook-bletchley.dtb \
+ 	aspeed-bmc-facebook-catalina.dtb \
+ 	aspeed-bmc-facebook-clemente.dtb \
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
+new file mode 100644
+index 000000000000..98a21271e3f7
+--- /dev/null
++++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
+@@ -0,0 +1,1232 @@
++// SPDX-License-Identifier: GPL-2.0+
++/dts-v1/;
++
++#include "aspeed-g6.dtsi"
++#include <dt-bindings/gpio/aspeed-gpio.h>
++#include <dt-bindings/i2c/i2c.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++
++/ {
++	model = "Facebook Baliisland BMC";
++	compatible = "facebook,baliisland-bmc", "aspeed,ast2600";
++
++	aliases {
++		serial2 = &uart3;
++		serial4 = &uart5;
++		i2c16 = &i2c_usbhub;
++		i2c17 = &i2c_tpm;
++		i2c18 = &i2c_dp;
++		i2c19 = &i2c_rtc;
++		i2c20 = &i2c_fan_ctrl0;
++		i2c21 = &i2c_fan_ctrl1;
++		i2c22 = &i2c_fan_iox;
++		i2c23 = &i2c_fan_hsc;
++		i2c24 = &i2c_linking_cpld;
++		i2c25 = &i2c_linking_cpld_prog;
++
++		i2c30 = &i2c_mcio_c0c1_north0;
++		i2c31 = &i2c_mcio_c0c1_north1;
++		i2c32 = &i2c_mcio_c0c1_north2;
++		i2c33 = &i2c_mcio_c0c1_north3;
++		i2c34 = &i2c_mcio_c0c1_north4;
++		i2c35 = &i2c_mcio_c0c1_north5;
++		i2c36 = &i2c_mcio_c0c1_north6;
++		i2c37 = &i2c_mcio_c0c1_north7;
++
++		i2c40 = &i2c_mcio_c0_south0;
++		i2c41 = &i2c_mcio_c0_south1;
++		i2c42 = &i2c_mcio_c0_south2;
++		i2c43 = &i2c_mcio_c0_south3;
++		i2c44 = &i2c_mcio_c0_south4;
++		i2c45 = &i2c_mcio_c0_south5;
++		i2c46 = &i2c_mcio_c0_south6;
++		i2c47 = &i2c_mcio_c0_south7;
++
++		i2c50 = &i2c_mcio_c1_south0;
++		i2c51 = &i2c_mcio_c1_south1;
++		i2c52 = &i2c_mcio_c1_south2;
++		i2c53 = &i2c_mcio_c1_south3;
++		i2c54 = &i2c_mcio_c1_south4;
++		i2c55 = &i2c_mcio_c1_south5;
++		i2c56 = &i2c_mcio_c1_south6;
++		i2c57 = &i2c_mcio_c1_south7;
++		i2c58 = &i2c_pdb_linking;
++		i2c59 = &i2c_pdb_local;
++	};
++
++	chosen {
++		stdout-path = &uart5;
++	};
++
++	memory@80000000 {
++		device_type = "memory";
++		reg = <0x80000000 0x80000000>;
++	};
++
++	reserved-memory {
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		ramoops@a0000000 {
++			compatible = "ramoops";
++			reg = <0xa0000000 0x100000>; /* 1MB */
++			record-size = <0x10000>; /* 64KB */
++			max-reason = <2>; /* KMSG_DUMP_OOPS */
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		button-power {
++			label = "power";
++			gpios = <&exp7 9 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_POWER>;
++		};
++
++		button-uid {
++			label = "uid";
++			gpios = <&exp7 11 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_RESTART>;
++		};
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led-uid {
++			gpios = <&exp7 10 GPIO_ACTIVE_LOW>;
++			color = <LED_COLOR_ID_BLUE>;
++			function = LED_FUNCTION_INDICATOR;
++		};
++
++		led-fault {
++			gpios = <&exp7 12 GPIO_ACTIVE_LOW>;
++			color = <LED_COLOR_ID_AMBER>;
++			function = LED_FUNCTION_FAULT;
++		};
++
++		led-power {
++			gpios = <&exp7 8 GPIO_ACTIVE_LOW>;
++			color = <LED_COLOR_ID_BLUE>;
++			function = LED_FUNCTION_POWER;
++		};
++	};
++
++	standby_power_regulator: standby-power-regulator {
++		compatible = "regulator-fixed";
++		regulator-name = "standby_power";
++		gpio = <&gpio0 ASPEED_GPIO(M, 3) GPIO_ACTIVE_HIGH>;
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		enable-active-high;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	i2c-mux-pdb {
++		compatible = "i2c-mux-gpio";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		i2c-parent = <&i2c9>;
++		mux-gpios = <&exp21 11 GPIO_ACTIVE_HIGH>;
++		idle-state = <1>;
++
++		/* i2c58 */
++		i2c_pdb_linking: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++		};
++
++		/* i2c59 */
++		i2c_pdb_local: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++		};
++	};
++};
++
++&fmc {
++	status = "okay";
++	flash@0 {
++		status = "okay";
++		m25p,fast-read;
++		label = "bmc";
++		spi-max-frequency = <50000000>;
++#include "openbmc-flash-layout-128.dtsi"
++
++		partitions {
++			alt-bmc@8000000 {
++				reg = <0x8000000 0x8000000>;
++				label = "alt-bmc";
++			};
++		};
++	};
++};
++
++&uart1 {
++	status = "okay";
++};
++
++&uart3 {
++	/* Enabling SOL */
++	status = "okay";
++};
++
++&uart5 {
++	/* BMC Debug Console */
++	status = "okay";
++};
++
++&uart_routing {
++	status = "okay";
++};
++
++&mdio0 {
++	status = "okay";
++	ethphy0: ethernet-phy@0 {
++		compatible = "ethernet-phy-ieee802.3-c22";
++		reg = <0>;
++	};
++};
++
++&mac0 {
++	status = "okay";
++	pinctrl-names = "default";
++	/* TX delay is handled by MAC/PCB; RX delay is enabled on RTL8211F PHY */
++	phy-mode = "rgmii-rxid";
++	max-speed = <1000>;
++	phy-handle = <&ethphy0>;
++	pinctrl-0 = <&pinctrl_rgmii1_default>;
++};
++
++&mac2 {
++	status = "okay";
++	phy-mode = "rmii";
++	use-ncsi;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_rmii3_default>;
++};
++
++/*
++ * Enable USB port A as device (via the virtual hub) to host
++ */
++&vhub {
++	status = "okay";
++};
++
++/* USB 2.0 to HMC, on USB Port B */
++&ehci1 {
++	status = "okay";
++};
++
++&gpio0 {
++	gpio-line-names =
++
++	/*
++	 * gpio-line-names are the combination of <signal>-<I/O>,
++	 * "" is the placeholder for the unused pins
++	 */
++
++	/* 208 (26*8) 3.3V GPIOs */
++
++	/*A0-A7*/
++		"", "", "", "", "", "", "", "",
++
++	/*B0-B7*/
++		"", "", "", "", "", "", "", "",
++
++	/*C0-C7*/
++		"SGPIO_I2C_MUX_SEL-O",
++		"", "", "", "", "", "", "",
++
++	/*D0-D7*/
++		"", "", "",
++		"UART1_MUX_SEL-O",
++		"",
++		"FPGA_PEX_RST_L-O",
++		"", "",
++
++	/*E0-E7*/
++		"RTL8221_PHY_RST_L-O",
++		"RTL8211_PHY_INT_L-I",
++		"",
++		"UART3_MUX_SEL-O",
++		"", "", "",
++		"SGPIO_BMC_EN-O",
++
++	/*F0-F7*/
++		"", "", "", "", "", "", "", "",
++
++	/*G0-G7*/
++		"", "", "", "", "", "", "", "",
++
++	/*H0-H7*/
++		"", "", "", "", "", "", "", "",
++
++	/*I0-I7*/
++		"", "", "", "", "",
++		"QSPI2_RST_L-O",
++		"GLOBAL_WP_BMC-O",
++		"BMC_DDR4_TEN-O",
++
++	/*J0-J7*/
++		"", "", "", "", "", "", "", "",
++
++	/*K0-K7*/
++		"", "", "", "", "", "", "", "",
++
++	/*L0-L7*/
++		"", "", "", "", "", "", "", "",
++
++	/*M0-M7*/
++		"PCIE_EP_RST_EN-O",
++		"BMC_FRU_WP-O",
++		"HMC_RESET_L-O",
++		"STBY_POWER_EN-O",
++		"STBY_POWER_PG-I",
++		"PCIE_EP_RST_L-O",
++		"", "",
++
++	/*N0-N7*/
++		"", "", "", "", "", "", "", "",
++
++	/*O0-O7*/
++		"", "", "", "", "", "", "", "",
++
++	/*P0-P7*/
++		"", "", "", "", "", "", "", "",
++
++	/*Q0-Q7*/
++		"", "", "", "", "", "", "", "",
++
++	/*R0-R7*/
++		"", "", "", "", "", "", "", "",
++
++	/*S0-S7*/
++		"", "", "", "", "", "", "", "",
++
++	/*T0-T7*/
++		"", "", "", "", "", "", "", "",
++
++	/*U0-U7*/
++		"", "", "", "", "", "", "", "",
++
++	/*V0-V7*/
++		"", "", "", "",
++		"PCB_TEMP_ALERT-I",
++		"", "", "",
++
++	/*W0-W7*/
++		"", "", "", "", "", "", "",
++		"CPU_RST_L-I",
++
++	/*X0-X7*/
++		"", "",
++		"TPM_MUX_SEL-O",
++		"", "", "", "", "",
++
++	/*Y0-Y7*/
++		"", "", "",
++		"EMMC_RST-O",
++		"", "", "", "",
++
++	/*Z0-Z7*/
++		"", "", "", "", "", "", "", "";
++};
++
++&gpio1 {
++	/* 36 1.8V GPIOs */
++	gpio-line-names =
++	/*A0-A7*/
++		"", "", "", "", "", "", "", "",
++
++	/*B0-B7*/
++		"", "", "", "",
++		"AP_EROT_REQ-O",
++		"EROT_AP_GNT-I",
++		"IO_EXPANDER_INT_L-I",
++		"",
++
++	/*C0-C7*/
++		"", "", "", "", "", "", "", "",
++
++	/*D0-D7*/
++		"", "", "", "", "", "", "",
++		"I2C_SSIF_ALERT_L-I",
++
++	/*E0-E3*/
++		"", "", "", "";
++};
++
++/* I2C1, SSIF IPMI interface */
++&i2c0 {
++	status = "okay";
++
++	ssif-bmc@10 {
++		compatible = "ssif-bmc";
++		reg = <0x10>;
++	};
++};
++
++/* I2C2 */
++&i2c1 {
++	status = "okay";
++	clock-frequency = <400000>;
++	multi-master;
++	mctp-controller;
++	/* MCTP for HPM MCU */
++	mctp@18 {
++		compatible = "mctp-i2c-controller";
++		reg = <(0x18 | I2C_OWN_SLAVE_ADDRESS)>;
++	};
++
++	/* MGMT1 Board, GPIO Expander @0x20 */
++	exp0: gpio@20 {
++		compatible = "nxp,pca9555";
++		reg = <0x20>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"B0_M1_MCU_RESET_L-O",
++			"B0_M1_MCU_RECOVERY_L-O",
++			"B0_M1_I2C_SOCAMM_UPHY_SEL-O",
++			"B0_M1_SNN_GPU0_MCU_REC_L",
++			"B0_M1_THERM_OVERT_L-I",
++			"B0_M1_THERM_WARN_L-I",
++			"B0_M1_HMC_IST_PRE_RST_L-O",
++			"B0_M1_CPLD_READY-I",
++			"B0_M1_MODULE_PWR_GOOD-I",
++			"B0_M1_MCU_HMC_ALERT_L-I",
++			"B0_M1_USB1_HUB_RST_L-O",
++			"B0_M1_HPM_MCU_OK-I",
++			"B0_M1_CPU_SHDN_OK_L_3V3-I",
++			"B0_M1_SNN_BOARD_LOC_STRAP",
++			"B0_M1_IST_SYS_RST_L-O",
++			"B0_M1_PWR_BRAKE_L_STATUS-I";
++	};
++
++	/* MGMT1 Board, GPIO Expander @0x21 */
++	exp1: gpio@21 {
++		compatible = "nxp,pca9555";
++		reg = <0x21>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"B0_M1_CPU_FORCED_RECOVERY_L-O",
++			"B0_M1_CPU_BOOT_DEV_SEL0-O",
++			"B0_M1_CPU_BOOT_DEV_SEL1-O",
++			"B0_M1_CPU_BOOT_DEV_SEL2-O",
++			"B0_M1_HMC_BRD_ID0",
++			"B0_M1_CPU_RECOVERY_TYPE0-O",
++			"B0_M1_CPU_RECOVERY_TYPE1-O",
++			"B0_M1_CPU_IST_BOOT_HMC-O",
++			"B0_M1_CPU_PREBOOT_DIAG-O",
++			"B0_M1_HMC_BRD_ID1",
++			"B0_M1_HPM_MCU_I2C_ENABLE-O",
++			"B0_M1_CPU_DIE_SEL0-O",
++			"B0_M1_CPU_DIE_SEL1-O",
++			"B0_M1_CPU_DIE_SEL2-O",
++			"B0_M1_CPU_BOOT_COMPLETE-O",
++			"B0_M1_IOX_JTAG_NVSEL-O";
++	};
++
++	/* HPM Board FRU */
++	eeprom@50 {
++		compatible = "atmel,24c64";
++		reg = <0x50>;
++	};
++};
++
++/* I2C3 */
++&i2c2 {
++	status = "okay";
++	clock-frequency = <400000>;
++
++	/* MGMT0 Board, GPIO Expander @0x20 */
++	exp2: gpio@20 {
++		compatible = "nxp,pca9555";
++		reg = <0x20>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++
++		gpio-line-names =
++			"B0_M0_SHDN_FORCE_L-O",
++			"B0_M0_STBY_PWR_PG-I",
++			"B0_M0_THERM_OVERT_L-I",
++			"B0_M0_THERM_WARN_L-I",
++			"B0_M0_GLOBAL_WP-O",
++			"B0_M0_USB0_HUB_RST_L-O",
++			"B0_M0_IOX_PRE_SYS_RST_N-O",
++			"B0_M0_LEAK_DETECT_ALERT_L-I",
++			"B0_M0_RUN_PWR_EN-O",
++			"B0_M0_MODULE_PWR_GOOD-I",
++			"B0_M0_CPU_CHIPTHROT_L_3V3-I",
++			"B0_M0_SHDN_REQ_L_3V3-O",
++			"B0_M0_CPU_SHDN_OK_L_3V3-I",
++			"B0_M0_CPLD_READY-I",
++			"B0_M0_PWR_BRAKE_L_3V3-O",
++			"B0_M0_PWR_BRAKE_L_STATUS-I";
++	};
++
++	/* MGMT0 Board, GPIO Expander @0x21 */
++	exp3: gpio@21 {
++		compatible = "nxp,pca9555";
++		reg = <0x21>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++
++		gpio-line-names =
++			"B0_M0_I2C_BUS_MUX_RST_L-O",
++			"B0_M0_HPM_MCU_OK-I",
++			"B0_M0_CPU_SYS_RST_N_3V3-I",
++			"B0_M0_C0_SOCAMM_DAC_I2C_SEL_R-O",
++			"B0_M0_C1_SOCAMM_DAC_I2C_SEL_R-O",
++			"B0_M0_C0_SOCAMM_I2C_SEL-O",
++			"B0_M0_C1_SOCAMM_I2C_SEL-O",
++			"B0_M0_EEPROM_POWER_DISABLE-O",
++			"B0_M0_CPU_L0L1_RST_L_3V3-I",
++			"B0_M0_CPU_L2_RST_L_3V3-I",
++			"B0_M0_BRD_ID_0",
++			"B0_M0_BRD_ID_1",
++			"B0_M0_BMC_LEAK_TEST_L-O",
++			"B0_M0_MCU_BMC_ALERT_L-I",
++			"B0_M0_CPU_BOOT_COMPLETE_3V3-I",
++			"B0_M0_SNN_GPU_MCU_I2C_ENABLE";
++	};
++
++	/* MGMT0 Board, GPIO Expander @0x22 */
++	exp4: gpio@22 {
++		compatible = "nxp,pca9555";
++		reg = <0x22>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"B0_M0_C0_UPHY0_PRSNT0_L-I",
++			"B0_M0_C0_UPHY0_PRSNT1_L-I",
++			"B0_M0_C0_UPHY0_PRSNT2_L-I",
++			"B0_M0_C0_UPHY0_PRSNT3_L-I",
++			"B0_M0_C0_UPHY1_PRSNT0_L-I",
++			"B0_M0_C0_UPHY1_PRSNT1_L-I",
++			"B0_M0_RSVD_C0_UPHY1_PRSNT2_L",
++			"B0_M0_RSVD_C0_UPHY1_PRSNT3_L",
++			"B0_M0_C0_UPHY2_PRSNT0_L-I",
++			"B0_M0_C0_UPHY2_PRSNT1_L-I",
++			"B0_M0_C0_UPHY2_PRSNT2_L-I",
++			"B0_M0_C0_UPHY2_PRSNT3_L-I",
++			"B0_M0_C0_UPHY3_PRSNT0_L-I",
++			"B0_M0_C0_UPHY3_PRSNT1_L-I",
++			"B0_M0_RSVD_C0_UPHY3_PRSNT2_L",
++			"B0_M0_RSVD_C0_UPHY3_PRSNT3_L";
++	};
++
++	/* MGMT0 Board, GPIO Expander @0x23 */
++	exp5: gpio@23 {
++		compatible = "nxp,pca9555";
++		reg = <0x23>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"B0_M0_C1_UPHY0_PRSNT0_L-I",
++			"B0_M0_C1_UPHY0_PRSNT1_L-I",
++			"B0_M0_C1_UPHY0_PRSNT2_L-I",
++			"B0_M0_C1_UPHY0_PRSNT3_L-I",
++			"B0_M0_RSVD_C1_UPHY1_PRSNT0_L",
++			"B0_M0_C1_UPHY1_PRSNT1_L-I",
++			"B0_M0_RSVD_C1_UPHY1_PRSNT2_L",
++			"B0_M0_RSVD_C1_UPHY1_PRSNT3_L",
++			"B0_M0_C1_UPHY2_PRSNT0_L-I",
++			"B0_M0_C1_UPHY2_PRSNT1_L-I",
++			"B0_M0_C1_UPHY2_PRSNT2_L-I",
++			"B0_M0_C1_UPHY2_PRSNT3_L-I",
++			"B0_M0_C1_UPHY3_PRSNT0_L-I",
++			"B0_M0_C1_UPHY3_PRSNT1_L-I",
++			"B0_M0_RSVD_C1_UPHY3_PRSNT2_L",
++			"B0_M0_RSVD_C1_UPHY3_PRSNT3_L";
++	};
++};
++
++/* I2C4 */
++&i2c3 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C5, MCIO Buses */
++&i2c4 {
++	status = "okay";
++	clock-frequency = <400000>;
++	multi-master;
++
++	mctp@18 {
++		compatible = "mctp-i2c-controller";
++		reg = <(0x18 | I2C_OWN_SLAVE_ADDRESS)>;
++	};
++
++	i2c-mux@70 {
++		compatible = "nxp,pca9548";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		reg = <0x70>;
++		vdd-supply = <&standby_power_regulator>;
++		i2c-mux-idle-disconnect;
++
++		/* i2c40 */
++		i2c_mcio_c0_south0: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++		};
++
++		/* i2c41 */
++		i2c_mcio_c0_south1: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++
++			/* CX8_0 Board FRU */
++			eeprom@50 {
++				compatible = "atmel,24c128";
++				reg = <0x50>;
++			};
++		};
++
++		/* i2c42 */
++		i2c_mcio_c0_south2: i2c@2 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <2>;
++		};
++
++		/* i2c43 */
++		i2c_mcio_c0_south3: i2c@3 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <3>;
++		};
++
++		/* i2c44 */
++		i2c_mcio_c0_south4: i2c@4 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <4>;
++		};
++
++		/* i2c45 */
++		i2c_mcio_c0_south5: i2c@5 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <5>;
++		};
++
++		/* i2c46 */
++		i2c_mcio_c0_south6: i2c@6 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <6>;
++		};
++
++		/* i2c47 */
++		i2c_mcio_c0_south7: i2c@7 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <7>;
++
++			/* CX8_1 Board FRU */
++			eeprom@50 {
++				compatible = "atmel,24c128";
++				reg = <0x50>;
++			};
++		};
++	};
++
++	i2c-mux@71 {
++		compatible = "nxp,pca9548";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		reg = <0x71>;
++		vdd-supply = <&standby_power_regulator>;
++		i2c-mux-idle-disconnect;
++
++		/* i2c30 */
++		i2c_mcio_c0c1_north0: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++		};
++
++		/* i2c31 */
++		i2c_mcio_c0c1_north1: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++		};
++
++		/* i2c32 */
++		i2c_mcio_c0c1_north2: i2c@2 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <2>;
++
++			/* E1.S Backplane Board FRU */
++			eeprom@51 {
++				compatible = "atmel,24c02";
++				reg = <0x51>;
++			};
++		};
++
++		/* i2c33 */
++		i2c_mcio_c0c1_north3: i2c@3 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <3>;
++		};
++
++		/* i2c34 */
++		i2c_mcio_c0c1_north4: i2c@4 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <4>;
++		};
++
++		/* i2c35 */
++		i2c_mcio_c0c1_north5: i2c@5 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <5>;
++		};
++
++		/* i2c36 */
++		i2c_mcio_c0c1_north6: i2c@6 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <6>;
++		};
++
++		/* i2c37 */
++		i2c_mcio_c0c1_north7: i2c@7 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <7>;
++		};
++	};
++
++	i2c-mux@75 {
++		compatible = "nxp,pca9548";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		reg = <0x75>;
++		vdd-supply = <&standby_power_regulator>;
++		i2c-mux-idle-disconnect;
++
++		/* i2c50 */
++		i2c_mcio_c1_south0: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++
++			/* CX8_2 Board FRU */
++			eeprom@50 {
++				compatible = "atmel,24c128";
++				reg = <0x50>;
++			};
++		};
++
++		/* i2c51 */
++		i2c_mcio_c1_south1: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++		};
++
++		/* i2c52 */
++		i2c_mcio_c1_south2: i2c@2 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <2>;
++		};
++
++		/* i2c53 */
++		i2c_mcio_c1_south3: i2c@3 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <3>;
++		};
++
++		/* i2c54 */
++		i2c_mcio_c1_south4: i2c@4 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <4>;
++		};
++
++		/* i2c55 */
++		i2c_mcio_c1_south5: i2c@5 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <5>;
++		};
++
++		/* i2c56 */
++		i2c_mcio_c1_south6: i2c@6 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <6>;
++
++			/* CX8_3 Board FRU */
++			eeprom@50 {
++				compatible = "atmel,24c128";
++				reg = <0x50>;
++			};
++		};
++
++		/* i2c57 */
++		i2c_mcio_c1_south7: i2c@7 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <7>;
++		};
++	};
++};
++
++/* I2C6 */
++&i2c5 {
++	status = "okay";
++	clock-frequency = <400000>;
++
++	/* SMM Carrier Board, GPIO Expander @0x20 */
++	exp7: gpio@20 {
++		compatible = "nxp,pca9555";
++		reg = <0x20>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"HMC_RST_R_L-O",
++			"HMC_RECOVERY_R-O",
++			"HMC_SPI_MUX_R_SEL-O",
++			"GLOBAL_WP-O",
++			"HMC_READY-I",
++			"HMC_PRSNT_R-I",
++			"BMC_SELF_PWR_CYCLE-O",
++			"EEDO_LED2-O",
++			"PWR_LED_L-O",
++			"PWR_BTN_L-I",
++			"UID_LED_L-O",
++			"UID_BTN_L-I",
++			"FAULT_LED_L-O",
++			"USB2_HUB_RST_L-O",
++			"IOX_GPIO_P16_TP",
++			"WARN_LED_L-O";
++	};
++
++	/* SMM Carrier Board, GPIO Expander @0x21 */
++	exp8: gpio@21 {
++		compatible = "nxp,pca9555";
++		reg = <0x21>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"BMC_HMC_MUX_SEL-O",
++			"BMC_TPM_MUX_SEL-O",
++			"BMC_USB2_MUX_SEL-O",
++			"HMC_PGOOD_3V3-I",
++			"BF3_AOC_NCSI_PRSNT_L-I",
++			"HDR_SPI_PRSNT_L-I",
++			"SW_NRESET_R_L-O",
++			"MUX_I2C_ESPI_SEL-O",
++			"I2C_BUS_MUX_RESET_L-O",
++			"USB_MUX_EN-O",
++			"PDB_TRAY_RST-O",
++			"USB_PWR_EN-O",
++			"RTC_CLR_L-O",
++			"I2C_RTC_ALERT_L-I",
++			"I2C_PDB_ALERT_L-I",
++			"BMC_MUX_PI3DP_SEL-O";
++	};
++
++	/* SMM Carrier Board FRU */
++	eeprom@50 {
++		compatible = "atmel,24c02";
++		reg = <0x50>;
++	};
++};
++
++/* I2C7 */
++&i2c6 {
++	status = "okay";
++	clock-frequency = <400000>;
++
++	i2c-mux@70 {
++		compatible = "nxp,pca9546";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		reg = <0x70>;
++		i2c-mux-idle-disconnect;
++
++		/* i2c16 */
++		i2c_usbhub: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++		};
++
++		/* i2c17 */
++		i2c_tpm: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++		};
++
++		/* i2c18 */
++		i2c_dp: i2c@2 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <2>;
++		};
++
++		/* i2c19 */
++		i2c_rtc: i2c@3 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <3>;
++
++			rtc@6f {
++				compatible = "nuvoton,nct3018y";
++				reg = <0x6f>;
++			};
++		};
++	};
++};
++
++/* I2C8 */
++&i2c7 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C9 */
++&i2c8 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C10 */
++&i2c9 {
++	status = "okay";
++	clock-frequency = <400000>;
++
++	/* PDB, GPIO Expander @0x24 */
++	exp21: gpio@24 {
++		compatible = "nxp,pca9555";
++		reg = <0x24>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		interrupt-parent = <&gpio1>;
++		interrupts = <ASPEED_GPIO(B, 6) IRQ_TYPE_LEVEL_LOW>;
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"PDB_TYPE-I",
++			"PDB_STBY_PWR_EN-O",
++			"PDB_STBY_PWR_OK-I",
++			"PDB_MCU_RECOVERY_L-O",
++			"PDB_MCU_RST_L-O",
++			"PDB_MAIN_PWR_EN-O",
++			"PDB_MAIN_PWR_OK-I",
++			"PDB_GLB_WP-O",
++			"PDB_PWR_BRK_L-I",
++			"PDB_FAN_CTL_PRSNT_L-I",
++			"PDB_P12V_HPM_EN-O",
++			"PDB_MUX_SEL-O",
++			"PDB_P12V_GPU1_EN-O",
++			"PDB_P12V_GPU2_EN-O",
++			"PDB_PSU_PWOK-I",
++			"PDB_PS_ON_L-O";
++	};
++};
++
++/* i2c58 */
++&i2c_pdb_linking {
++	exp29: gpio@23 {
++		compatible = "nxp,pca9555";
++		reg = <0x23>;
++		gpio-controller;
++		#gpio-cells = <2>;
++		vcc-supply = <&standby_power_regulator>;
++
++		gpio-line-names =
++			"FM_PWRGD_P52V_HSC-I",
++			"FM_P50V_AUX_FLT_N-I",
++			"PWRGD_P12V_PSU_ISO_0-I",
++			"PWRGD_P12V_PSU_ISO_1-I",
++			"P12V_PSU_1_ALERT_ISO-I",
++			"PWRGD_P12V_STBY_ISO-I",
++			"PWRGD_P3V3_AUX_ISO-I",
++			"FM_BOARD_REV_ID0-I",
++			"FM_BOARD_REV_ID1-I",
++			"FM_BOARD_REV_ID2-I",
++			"CPLD_BMC_GPIO_0-I",
++			"CPLD_BMC_GPIO_1-I",
++			"CPLD_BMC_GPIO_2-I",
++			"ALERT_IC_N-I",
++			"PDB_SB_CABLE_PRSNT_L-I",
++			"";
++	};
++
++	/* PSU Board FRU */
++	eeprom@55 {
++		compatible = "atmel,24c128";
++		reg = <0x55>;
++	};
++
++	/* Linking Board FRU */
++	eeprom@56 {
++		compatible = "atmel,24c128";
++		reg = <0x56>;
++	};
++
++	i2c-mux@70 {
++		compatible = "nxp,pca9546";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		reg = <0x70>;
++		i2c-mux-idle-disconnect;
++
++		/* i2c24 */
++		i2c_linking_cpld: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++		};
++
++		/* i2c25 */
++		i2c_linking_cpld_prog: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++		};
++	};
++};
++
++/* i2c59 */
++&i2c_pdb_local {
++	/* PDB Board FRU */
++	eeprom@50 {
++		compatible = "atmel,24c512";
++		reg = <0x50>;
++	};
++
++	i2c-mux@76 {
++		compatible = "nxp,pca9546";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		reg = <0x76>;
++		i2c-mux-idle-disconnect;
++
++		/* i2c20 */
++		i2c_fan_ctrl0: i2c@0 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <0>;
++		};
++
++		/* i2c21 */
++		i2c_fan_ctrl1: i2c@1 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <1>;
++		};
++
++		/* i2c22 */
++		i2c_fan_iox: i2c@2 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <2>;
++		};
++
++		/* i2c23 */
++		i2c_fan_hsc: i2c@3 {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			reg = <3>;
++		};
++	};
++};
++
++/* I2C11 */
++&i2c10 {
++	status = "okay";
++	clock-frequency = <400000>;
++	/* BMC Board FRU */
++	eeprom@50 {
++		compatible = "atmel,24c02";
++		reg = <0x50>;
++		pagesize = <8>;
++	};
++};
++
++/* I2C12 */
++&i2c11 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C13 */
++&i2c12 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C14 */
++&i2c13 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C15 */
++&i2c14 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C16 */
++&i2c15 {
++	status = "okay";
++	clock-frequency = <400000>;
++};
++
++/* I2C Fan Control 0 */
++&i2c_fan_ctrl0 {
++	fan-controller@2c {
++		compatible = "maxim,max31790";
++		reg = <0x2c>;
++	};
++
++	/* Fan Board FRU */
++	eeprom@51 {
++		compatible = "atmel,24c512";
++		reg = <0x51>;
++	};
++};
++
++/* I2C Fan Control 1 */
++&i2c_fan_ctrl1 {
++	fan-controller@2f {
++		compatible = "maxim,max31790";
++		reg = <0x2f>;
++	};
++};
++
++/* I2C Fan Board IOX */
++&i2c_fan_iox {
++	exp25: gpio@26 {
++		compatible = "nxp,pca9555";
++		reg = <0x26>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		vcc-supply = <&standby_power_regulator>;
++
++		gpio-line-names =
++			"FAN_P12V_FAN12_EN-O",
++			"FAN_P12V_FAN34_EN-O",
++			"FAN_P12V_FAN56_EN-O",
++			"FAN_P12V_FAN12_PG-I",
++			"FAN_P12V_FAN34_PG-I",
++			"FAN_P12V_FAN56_PG-I",
++			"",
++			"",
++			"FAN_FAN1_PRSNT_BUF-I",
++			"FAN_FAN2_PRSNT_BUF-I",
++			"FAN_FAN3_PRSNT_BUF-I",
++			"FAN_FAN4_PRSNT_BUF-I",
++			"FAN_FAN5_PRSNT_BUF-I",
++			"FAN_FAN6_PRSNT_BUF-I",
++			"FAN_FANCTRL_FAIL_L-I",
++			"FAN_FANCTRL2_FAIL_L-I";
++	};
++
++	exp26: gpio@27 {
++		compatible = "nxp,pca9555";
++		reg = <0x27>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		vcc-supply = <&standby_power_regulator>;
++
++		gpio-line-names =
++			"FAN_FAN1_FAIL_LED-O",
++			"FAN_FAN2_FAIL_LED-O",
++			"FAN_FAN3_FAIL_LED-O",
++			"FAN_FAN4_FAIL_LED-O",
++			"FAN_FAN5_FAIL_LED-O",
++			"FAN_FAN6_FAIL_LED-O",
++			"",
++			"",
++			"FAN_VR_P12V_FAN12_ALERT-I",
++			"FAN_VR_P12V_FAN34_ALERT-I",
++			"FAN_P12V_FAN56_ALERT-I",
++			"",
++			"",
++			"",
++			"",
++			"";
++	};
++};
++
++/* Backplane GPIO Expander */
++&i2c_mcio_c0c1_north2 {
++	exp27: gpio@20 {
++		compatible = "nxp,pca6408";
++		reg = <0x20>;
++		gpio-controller;
++		#gpio-cells = <2>;
++
++		vcc-supply = <&standby_power_regulator>;
++		gpio-line-names =
++			"E1S_MCU_RESET_L-O",
++			"E1S_MCU_RECOVERY_L-O",
++			"",
++			"",
++			"",
++			"",
++			"E1S_LOWER_PERST-O",
++			"E1S_UPPER_PERST-O";
++	};
++};
+-- 
+2.43.0
 
