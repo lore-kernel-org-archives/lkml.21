@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021061;
-	b=VxMiWbvI3O6Qg76U9GniUWdTUQJLbJ8ZY8oe6Aor4mLucpzM8pXyiMJQUJ6PgOKajs+A
-	 1DRyiJJgtfNBCJLUKKxgtKNPvUhC7+0CxKVNUc4w5g0uri57gVAs68/kH955QYUCKlSrd
-	 8JqquUp5U0s4L2Pxy52juVgAy2Q1gc8g0SZC/VMacRBiKpNPbniTEglp1IQqAhkULXzh0
-	 CJXvU88l7Bhl/CPZWKx0YbvNfsRKtvpCUvQlXjlalip9PiVuyl3ekSx6ZjU5VPcmD8FF0
-	 +BKCwQEiUKHdjMFhs0cTezgXfQgJr1rBfCHc0DIgYNFdk62lfhPa5lBme+Ca2z3E2Qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021061;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vB24vdNiVKJpY6HbFVZ3lqAhH8FLdppuqcNZa5rUy0k=;
-	b=oZm5eIhKkQMheeTSL4uyiLIxqgYRTFpbhTTHaVhGJ9KKdC8E2aLMlT7JfksKR1QCOqH7
-	 y5gIcQ6O5GL6xt4trO+YSVobtJniRrng2wYuP/+ObAdRvzvUQfVq+w2j9eF0yJb+ekMZq
-	 jkzb1yrXmFfk04ysjPGhQIfs9TeatHpIzEcRqzvV4D0pB1LvXWeEmEybUXsnhyh6kUyJo
-	 fDHLBW4QJIXdtD+ci0Rj2w8jnBnVR2JFcZhDvc6RE+cLlzrvR4MxYJuVV2gWjc4klKyLh
-	 Cn2T3K7Are0ec/e6QwAckJBeYjvTHcBYwAMYpHmAll+NsQzhaiN42QiJZ80GrfrMCQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dWtHGWnR;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797021288;
+	b=Zokn6RjeCoAHWkmeu4S5lHiWfL5dtJdzPSWAvmE9s4O2w8CwDMJX05zabPFsyAbBG4Hf
+	 RMUxanx/zPSz6Xmi4oFjWxhONTDRh5oZl0aTREolc1Ps/zLndvVAIuMHqr6OhzlMzM0Cv
+	 bIGBM1MCICr/B+5orZtTTLfvMYjz+kdBXEQXMQq/E2TZABCiFLAurLnOZ+LCiuBtGWGoe
+	 kvlhDIXXqBaxy1ts7BjsC8PhshiEotvDwrGg/B1Czz/DnwAfh8ujRxsW+n3g9VaETk5VQ
+	 45bnMK13yxvVPRCRSWfak7CBTtwbc5PaJKFEYbSZ7UN220DFeQRIAtYKteIOiH/CIFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021288;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zSM0codjOILyDIFIOoyDmxjhmV1p7ofINldVKHJLC4o=;
+	b=AMytjgJPbAKhskcJgjwkKk+7O/0lWOAti5sWpq5y6OhCnBLsluodPpuKeQFfaKeIm8ew
+	 6DAaxpetMwbWzam3kc6tcl98C/FW/TGOsm/Wnkg7Y6RSyCrE0NnG46xnDiF7rOduY2X/o
+	 ZIoSxUxcKb1fx+cTHDwqA55hX3pMoV6pvAOVCh6PRIGd6RZkkd1/a++G9KXd07N5OunEk
+	 ZsNG4iWI8HueiROWmPA00jWJICeyLS9TnMt2nfq6wFApWuqOs0ilj5cMUz1uUETg3nXAu
+	 XjSdAxqKJ8Of5XvSrk/oxe+9kABlp9rx9w69Xk0XyE7ODYlcgwOEAtTfrIynq/jPIHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FsI300e5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.38
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012038.outbound.protection.outlook.com [52.101.48.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DE4606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DE4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE59606A325;
+	Fri, 11 Dec 2026 20:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEE59606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dWtHGWnR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797021058; x=1797280258;
-	bh=vB24vdNiVKJpY6HbFVZ3lqAhH8FLdppuqcNZa5rUy0k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dWtHGWnR2gtLws3nYLog4XECJqCAj0nQQa4q9fTHUdYNEBGXyPollyJ8QIFklPXSH
-	 OwEwt88hE9Ms9gtbrOWaXYqNkhorY2ur3BN0RuOR9DzsnTV8w41PyRrpqm4wl9UePF
-	 OTOPrI7SUp3lR5PfGhnukqY/Fh0qIhei47G3dN3xSERbsFszOplKyUc2gHQE1P9vTn
-	 G8x/0IVcY8DolqUsbAuwQ4I9YqoFhlhiZnGzmCG7IBJVddm2vUhS4CODJf8bZ2nvlT
-	 fC/J7AW9LllikYAqdDxUD2caBYDmiTr2aghnvi3A9GEj1mKwkPDgbL1XcZf2Uxdo73
-	 3k1ChMv76sbfA==
-Date: Fri, 11 Dec 2026 20:30:53 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH v8 3/3] crypto: hisilicon/hpre - fix missing DH/ECDH public key validation
-Message-ID: <20261211202957.1456924-4-rc4d5a@protonmail.com>
-In-Reply-To: <20261211202957.1456924-1-rc4d5a@protonmail.com>
-References: <20261211202957.1456924-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 84dfc2beca32a0f9e3f1b8e46e8a18f62af25f7a
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FsI300e5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FLNTz56RApUUNIQItDM9UjyJtsitQ/IxrCm7jlfU0bPQCV7zWQTv53CtibNP+EEyirRcR58TiO57ICjyxySzLPwLTpHCys1eggDB5y5h0chqeSsG/clYcJk0Vrd7QuUnFY6PjFMeDPHKmUDWyLsSGEDwS5HYpdzi6woK47TNeS/9pjsTpb4+TA9pEy7+ycirMhRUnX9P2qTWGdGa/6goB2RG54tPiZKFbMjJFqsNcdtkCoQ5zfP9WOJKBnTGqcgTfBFh7l5t+SjPe4uTGCc4UW69vklbQx6H9ttAR6BgTZ3XxfYAYpU8pdrLTmVV+sSbe05hWjw9RaByZhi1D85bug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zSM0codjOILyDIFIOoyDmxjhmV1p7ofINldVKHJLC4o=;
+ b=wk0B05QvX3kBcK5gqCb2L3b6av0RnyD+09cwjNwPnP63nXlZz1PHUR0ICz8jLBWmh1YFWhFw6CrWv+S6W7Hnqa/pKerozsSQd/qWedXnZR6tAtJL0X703PzZg8O6TOdJF7aHtjtjLtyrZn89xxO2A7cbtLqtCll0HS/d9MIMBtnJmcnBBSQLy9uRaeLkvUILXBbiqUd3VavqL69n8OOxKtKRrWqpQ1yMsAqZgyJL4T9/Kq0ofF0eT/QjdN5h3sVrfPMBJEVayyfwK/9PDEsuz1WCfTVcGAEPz7s0ujYdFdd34nPOYXJoK7wgJxK0GyncHhOLFQYiSnnORaRdiE/ozg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zSM0codjOILyDIFIOoyDmxjhmV1p7ofINldVKHJLC4o=;
+ b=FsI300e53y+niIsiV4RDTyCg1te6RCDV1jOJ2ANPdZv8S2UBsVtSB5RugDuK0c9yKWpvMZszoweREg9/+ll3FRdoaQkfN7wSe9BE7/PgP95PjNye0GKMJlOsa8BNdgnjvZZBF57qKoqLZtzJGg+lYIBmmmL1zMH/lmN8kNHHGfs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by PH7PR12MB9223.namprd12.prod.outlook.com (2603:10b6:510:2f2::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
+ 2026 20:34:37 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 20:34:35 +0000
+Message-ID: <e4c2cc8a-4f31-4f1a-870b-435ab246c0f2@amd.com>
+Date: Fri, 11 Dec 2026 14:34:31 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 16/19] fs/resctrl: Reject mode changes for groups
+ backing kernel mode
+To: Reinette Chatre <reinette.chatre@intel.com>, tony.luck@intel.com,
+ ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
+ binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
+ peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
+ prathyushi.nangia@amd.com, kim.phillips@amd.com,
+ ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <582409f73650a18edc594c2c40e14b404b0d25b8.1794437052.git.babu.moger@amd.com>
+ <319aacfa-8dd0-4c1b-8e1a-99b9af60564f@intel.com>
+Content-Language: en-US
+From: Babu Moger <babu.moger@amd.com>
+In-Reply-To: <319aacfa-8dd0-4c1b-8e1a-99b9af60564f@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CH0PR03CA0285.namprd03.prod.outlook.com
+ (2603:10b6:610:e6::20) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,282 +110,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|PH7PR12MB9223:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d679298-964d-459c-7efc-08df57c62b66
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|11063799006|56012099006|4143699003|6133799003|18002099003|22082099003|10067099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	AH8axmQJqdiMwzr9yd5u6AUsalFnpq64kt2R0HFBW+AJDM+OLSZXgmbs/zHTRfJp1SrTPWyJApuLWnYS15uwJekBcxCb3jD0JbNQeK+ttBprYRP6pbVBwjmcp+BMLJoxizfGiOl+Ppkrm2CzmWm05q/aMSDgRMvQBRd9+yhzeHr6H0uMibD99S/fBmtn4XN7Ejv4hoDZIbX7RydV1ajN9T/tGNAXlSbzKHscRnQcpc25EAVniv2Yg2mTDJmGK/NQvGcbYh78b0sPTlkQzLUBCoy7sVt/vm9+UAxV0nrtPiEl51n4TW7HhuBzYOBsRRXmtvYpCaRf3Cxg+mVSgNOTZ+m+QfOtW/orxbH2ah44h2nZLp9G385oK6P1zGWyHZxC0hJblDaQ2wVL5l7++bEbIc42i580xsNzW3y+uSE+034X+u55zAMwfNQQ3ZBwAlMmToWYZ2AV2yhX2ZXcD2Ilvuzo2LByGYh1DA/7NF2jtVBEth967VL0Wa47sDy8d/6r/eJxhb2Z6/KfGu3oqEOzvEkFqkv5UE/+lxuKnlP8MF//4hdBieTRFg+jMUgcCkp5pHs6QQmnbxU3eC5mIk6SXA1x1PMxYG2uCh13TMQRIGgYPNsoFUYCCs4g/M6WQA9TfqGNXkL5J2O3BjQGTukomrAYYZFgEIy0T+ZODLSLHRM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(11063799006)(56012099006)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ekJYaE1BWDdDb1JSdUZHSmF5dk12amw1SlRDUTEyV2t0SWt1QjhtQng5SHU1?=
+ =?utf-8?B?bnIydHFJa0hVZTVTMmU0MDdpaXh6cUdGa1BsRVFnUE1vVnBhWTFmcityNTZT?=
+ =?utf-8?B?M29FMVVZb3g2VkwwYXMzRm5MWUpXVG5wdUp3TGF1N3RvMDkrdmczblBWaUFn?=
+ =?utf-8?B?ajltTzdWQ3IzSFhxeWdkWEVJY1ZYaUxJOUhFQXRrNDlrV3hwSlJwbGd6c09o?=
+ =?utf-8?B?SWRKOHpYa2ZwZ0Q4bmxJZEpud1EvcUhlMURtcnFmeE11VG14Qkx5VjF3bGxt?=
+ =?utf-8?B?dW04ZlIrVHpzRlRZL1AvUmFMQTdESlZaUlBjV1FEVDFweXlSKzFPMVhxT01Y?=
+ =?utf-8?B?Y1FpMTJUc0pTTnVvQWlPN3FGY1JnM3pFd3hhTG45YitNRDZoeU43WTk0R2F1?=
+ =?utf-8?B?d1cvMGtWcVhFTzZSS25zYkRxYkJINXpQRXUzMitBN0RpR1MxZ01Qc2ZzUGdS?=
+ =?utf-8?B?TzBuNUkvdFkybTVrSlQvOXE5Ym0zS2VFaFppZTFhckErMWtuNDNJY1I5WndE?=
+ =?utf-8?B?OEJ0UWdMUFVHTVkvY1o2a3pvNytuSnVOQ3dVdG1mVTdhOU1GUGhaY0xnREo0?=
+ =?utf-8?B?MmNBTVlYbUFiSTJKVUM3c0RUenNRZklwa05tQ1BhditBb2xuSlBLdHRUdlE2?=
+ =?utf-8?B?cFhIdnQzZmJCNmFicWZNa2JIZTJkdW1lcE0zQ3BDVVBXQmxmSkF1NU4wbUNX?=
+ =?utf-8?B?VlZza0o5cTRNWVEzcXNTb3hsNStBRHhoVkhzMlIzNFZrbDNSZlE2amk5eE1I?=
+ =?utf-8?B?T0lQbSszRWZyRnFKUml1TXRVQ3F6UnZ6RWhHYW9LT1NZK09tMkpVQ0g5S3FZ?=
+ =?utf-8?B?cjR4V3NzSzNGc25ZaHZ3ZEdBdEdEOVE4a0RmV1o4YzdORkdGNTUzK3ZJN3kw?=
+ =?utf-8?B?a1VjOXRLMXBOZ2IxbjlhYytOTUpXQ1ZQam9mcUQzRDErN3dXUWZRZ2c5VFR5?=
+ =?utf-8?B?cmZLVFBzS2Rna0d6b3NzWU1saFJ1QTNYNWViUmptTHA5SE1nTUttYnpQSEJj?=
+ =?utf-8?B?a3lGOERPeXE4SFJFaGNOenVvTDhuenJ4VnRPZ09MWmZIaElJbHFKMCt6RkxK?=
+ =?utf-8?B?cjdVdmRPdldST29yTkY5WW5ESDIxS3kyaGcwQ01MRWRFMjZ1MWZLSU1ReFlw?=
+ =?utf-8?B?S3FJVURBaDM3L09naFhIQVUzcnJSWHhEY3FoOWV0UCtrcXBIMVVNWHluWkYr?=
+ =?utf-8?B?L0gvVmNCVG9EVWlqOHZIeUZEWjIyRTVWYkxUZzZCR3gzcW5PMUdUTGx0amNB?=
+ =?utf-8?B?eHdoS2ZldzdPNEJraDc1OWE2NFRJOEpUNlJjd3hoYUErQkwzT0dVcnB3dGZs?=
+ =?utf-8?B?MU1WWDdTYnFnbmtBVXd6NU9uZXVBWDRKdUpIZTI3SVlVOTZBQURGamxmQzAz?=
+ =?utf-8?B?c3NTQWU3RlpOemY4dC92alJLM3doaDJ5b1M2UVJuMVdQUk1JUDJaVnc1UU5S?=
+ =?utf-8?B?VFRhemdsV1VJLzNKdkpWUHUrYjRkSUovNFc0S3pZQnh2NUZjMEVHM29Nd2th?=
+ =?utf-8?B?bVU2eXU5RzI2b0cxQnVOSk53RTZZV2pqTHRQZDM2NW1jdU1RYmhIUGRpYzBi?=
+ =?utf-8?B?dzJhbm9NNXpJWURtVVdnbElpRHNQVGFEUkM3MGIzSU9zMVhheE5QeXJudFlr?=
+ =?utf-8?B?Um9TZW01bkNQajNJUktKYnViamwvK2VFdVR6eVNXT2NlMHZXWm1oV3crSEVh?=
+ =?utf-8?B?S3FtaEF2Qmt5N2kvMXU3ckVhL3ZzRUlPTm10aUFoT3M5dlgyZFR2MUZ0TFZu?=
+ =?utf-8?B?LzlQNlBuc1Y2a01oUUVHeUFSc1FETzBtY2dQNHNxR01uRldxbEtJekpzYVJM?=
+ =?utf-8?B?RWNCNjgvSDBra0hQVGhVWlRqaDBWZEVHSFBBUGgvMGduclZza0Z5c0NpdlJ0?=
+ =?utf-8?B?cmowd3pwdUtzamc0ZTR6TjZhU0RveTllT2RmNnhDcWlpcm9PbG5JWWJvSksz?=
+ =?utf-8?B?MFFEK3N6YkRlRE1JL1p1SnA4VTNudnExOUxMaEpZVTdTWUx3VytzRkUwMkg1?=
+ =?utf-8?B?bEVoYW5Fb3RhRkU3bkRJYXNKbzdvVmwydE1pb29TWmd3WU0xUDhEcnU0QzlJ?=
+ =?utf-8?B?aTg2RnZLeitFY2FlVFp6OHp2QjRNUGpuWktsS2l3MzZ2OGM3Zk9sc0Jvd2FP?=
+ =?utf-8?B?eEpJMlpkeUt6eEFJRHpKaVZRTSs4cUV6VFVSRkhmZTlndDVQL0pSZk9ybk16?=
+ =?utf-8?B?N1hLM2NnKys5SldYTVFadUs3RDNVWkNXNWJUTDdxS2hvcWRwVEtCTERSSWJ6?=
+ =?utf-8?B?K2NhYVhKWXNiUEJkU0p4YTFmM2xDdzBqRUJWbWpxZGt6VHNHRGlESTl6WEtr?=
+ =?utf-8?Q?ph+FopUvfNakb9WVI+?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d679298-964d-459c-7efc-08df57c62b66
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:34:35.6898
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fbgT8NFyy/jlrhnmL3NO85Sc+yvI+ALv57WTFyBFFUHaV+OzX38X85ehyDscQ9mE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9223
 
-hpre_dh_compute_value() and hpre_ecdh_compute_value() pass the peer's
-DH/ECDH public value into the hardware queue without checking it
-first. Neither hpre_hw_data_init() nor hpre_ecdh_src_data_init() do
-any validation; they only format and DMA-map the buffer.
+Hi Reinette,
 
-The generic software implementations this driver falls back to do
-check it: crypto/dh.c's dh_is_pubkey_valid() rejects a DH public
-value outside [2, p-2] unconditionally, as of commit 594cbee0cb40 ("crypto:
-dh - fix missing DH public key validation on non-FIPS kernels"), and
-crypto/ecc.c's ecc_is_pubkey_valid_partial() rejects an ECDH public
-point that is zero, out of range, or not on the curve. HPRE's
-hardware-accelerated path is the default/primary path, not the
-fallback, so the DH/ECDH value check is normally skipped rather
-than normally run.
+On 12/1/26 23:07, Reinette Chatre wrote:
+> Hi Babu,
+> 
+> On 11/11/26 2:44 PM, Babu Moger wrote:
+>> ---
+>>   fs/resctrl/rdtgroup.c | 40 ++++++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 40 insertions(+)
+>>
+>> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+>> index 872755532fb4..1ad169e714a4 100644
+>> --- a/fs/resctrl/rdtgroup.c
+>> +++ b/fs/resctrl/rdtgroup.c
+>> @@ -1994,6 +1994,27 @@ static bool rdtgroup_mode_test_exclusive(struct rdtgroup *rdtgrp)
+>>   	return true;
+>>   }
+>>   
+>> +/* True when @rdtgrp or one of its monitor groups backs the kernel mode. */
+>> +static bool rdtgroup_has_kmode_global(struct rdtgroup *rdtgrp)
+>> +{
+>> +	struct rdtgroup *child;
+>> +
+>> +	if (!resctrl_kmode.rdtgrp)
+>> +		return false;
+> 
+> Another instance of resctrl_kmode_cfg::rdtgroup used as synonym of RESCTRL_GLOBAL_ENABLE_PER_CPU
 
-Both algorithms are registered under their generic crypto_kpp names
-("dh", "ecdh-nist-p192/256/384"), so any caller requesting those names
-gets this unvalidated path whenever the hardware is present.
-Two in-tree callers are affected:
+Will fix it.
 
-- drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
-  in-band DH-HMAC-CHAP authentication, used by both
-  drivers/nvme/host/auth.c and drivers/nvme/target/auth.c. Forcing the
-  derived session key Ks to a known value lets an attacker who holds
-  a handshake transcript perform an offline brute-force attack against
-  the pre-shared key, which is what the DH exchange is documented to
-  protect against on top of plain CHAP. With bidirectional
-  authentication enabled, an attacker can obtain a transcript by
-  connecting to the target directly and requesting it without valid
-  credentials, exposing the target's authentication key
-  (dhchap_ctrl_secret). Cryptographic soundness then relies solely on
-  the strength of the target's key.
+> 
+>> +
+>> +	if (resctrl_kmode.rdtgrp == rdtgrp)
+>> +		return true;
+>> +
+>> +	if (rdtgrp->type != RDTCTRL_GROUP)
+>> +		return false;
+>> +
+>> +	list_for_each_entry(child, &rdtgrp->mon.crdtgrp_list, mon.crdtgrp_list)
+>> +		if (child == resctrl_kmode.rdtgrp)
+>> +			return true;
+>> +
+>> +	return false;
+>> +}
+>> +
+>>   /*
+>>    * rdtgroup_mode_write - Modify the resource group's mode
+>>    */
+>> @@ -2034,6 +2055,12 @@ static ssize_t rdtgroup_mode_write(struct kernfs_open_file *of,
+>>   		goto out;
+>>   	}
+>>   
+>> +	if (rdtgroup_has_kmode_global(rdtgrp)) {
+>> +		rdt_last_cmd_puts("Cannot change mode for kernel mode backing group\n");
+>> +		ret = -EINVAL;
+>> +		goto out;
+>> +	}
+>> +
+>>   	if (!strcmp(buf, "shareable")) {
+>>   		if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
+>>   			ret = rdtgroup_locksetup_exit(rdtgrp);
+>> @@ -4922,6 +4949,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
+>>   		goto out;
+>>   	}
+>>   
+>> +	/*
+>> +	 * Changing the parent of a group backing the active kernel mode changes
+>> +	 * the effective CLOSID and/or RMID configuration applied to kernel work.
+>> +	 * Reject such moves and require kernel mode to be reconfigured explicitly
+>> +	 * instead.
+>> +	 */
+>> +	if (rdtgrp == resctrl_kmode.rdtgrp &&
+> 
+> ... and another.
 
-- net/bluetooth/smp.c allocates "ecdh-nist-p256" for LE Secure
-  Connections pairing and performs no validation of the remote
-  device's public key before calling compute_shared_secret(); it
-  relies on the crypto_kpp backend. A peer can send an invalid
-  public key and force the resulting DHKey to one of a small
-  number of predictable values in a single pairing attempt.
+Sure. Will fix it.
 
-Fixed by validating the peer-supplied value before it reaches the
-hardware queue, in both compute_value() functions: for DH, rejecting
-any value outside [2, p-2]; for ECDH, reusing ecc_is_pubkey_valid_partial()
-after converting the raw big-endian coordinates HPRE already works
-with into the digit form that function expects.
-
-Fixes: c8b4b477079d ("crypto: hisilicon - add HiSilicon HPRE accelerator")
-Fixes: 05e7b906aa7c ("crypto: hisilicon/hpre - add 'ECDH' algorithm")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v8:
- - Updated commit wording per Sashiko.
-
-v7:
- - Reworded copy for accuracy per Sashiko.
- - hpre_dh_peer_pubkey_valid() no longer computes p - 1 or calls
-   crypto_dh_decrement_be(): crypto_dh_pubkey_in_range() (patch 1/3)
-   takes p directly again, without mutating y, so this function now
-   passes ctx->dh.xa_p + key_sz straight through, to satisfy
-   Sashiko's callout.
- - Removed the net/bluetooth/smp.c paragraph's explanation of a
-   hpre_ecdh_msg_request_set() dst_len bug blocking that call path:
-   that bug is already fixed upstream (commit 5184debe075b), so the
-   call now reaches this patch's vulnerable code directly, with
-   nothing blocking it.
-
-v6:
- - Switched both rejection-path log lines (DH and ECDH) from dev_err()
-   to dev_err_ratelimited().
- - Corrected the net/bluetooth/smp.c paragraph: the 2 * key_sz
-   requirement belongs to generate_public_key() per
-   hpre_ecdh_max_size()'s own comment; hpre_ecdh_msg_request_set()
-   reuses it for compute_shared_secret() too, not the other way
-   around.
-(All found by Sashiko's automated review.)
-
-No HiSilicon HPRE hardware was available to reproduce this. Verified
-by applying this patch to an unmodified kernel tree and building
-drivers/crypto/hisilicon/hpre/hpre_crypto.o directly (along with the
-crypto_dh_pubkey_in_range() changes in crypto/dh_helper.c), confirming
-both compile and link cleanly with no new warnings or errors. The DH
-fix now reuses crypto_dh_pubkey_in_range() unmodified, passing
-ctx->dh.xa_p + key_sz directly rather than computing p - 1; the
-standalone test described in patch 1/3 covers that function's
-correctness. The ECDH fix reuses ecc_is_pubkey_valid_partial() unmodified;
-a separate standalone test confirmed its zero-padding of a
-shorter-than-full-length coordinate produces the same byte layout as
-hpre_ecdh_src_data_init()'s existing shift-based padding. A third
-standalone test confirmed the coordinate-extraction offset correctly
-accounts for curves whose coordinate size differs from the hardware
-slot width (P-192's 24-byte coordinates inside the 32-byte P-256
-slot), while P-256 and P-384 (where the two sizes already match) are
-unaffected. A fourth standalone test confirmed the gap-byte check
-rejects a crafted P-192 value with a non-zero byte outside its real
-24-byte coordinate while still accepting both a plain 24-byte encoding
-and a caller zero-padded out to the full 32-byte slot.
-
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
-
- drivers/crypto/hisilicon/hpre/hpre_crypto.c | 110 ++++++++++++++++++++++++=
-++++
- 1 file changed, 110 insertions(+)
-
-diff --git a/drivers/crypto/hisilicon/hpre/hpre_crypto.c b/drivers/crypto/h=
-isilicon/hpre/hpre_crypto.c
-index 66a276786a7d..d9469c3a14f0 100644
---- a/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-+++ b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-@@ -6,6 +6,7 @@
- #include <crypto/ecdh.h>
- #include <crypto/rng.h>
- #include <crypto/internal/akcipher.h>
-+#include <crypto/internal/ecc.h>
- #include <crypto/internal/kpp.h>
- #include <crypto/internal/rsa.h>
- #include <crypto/kpp.h>
-@@ -471,6 +472,37 @@ static int hpre_send(struct hpre_ctx *ctx, struct hpre=
-_sqe *msg)
- =09return ret;
- }
-=20
-+static int hpre_dh_peer_pubkey_valid(struct hpre_ctx *ctx,
-+=09=09=09=09     struct scatterlist *src,
-+=09=09=09=09     unsigned int src_len, gfp_t gfp)
-+{
-+=09unsigned int key_sz =3D ctx->key_sz;
-+=09u8 *y;
-+=09size_t copied;
-+=09int ret =3D 0;
-+
-+=09if (!src_len || src_len > key_sz)
-+=09=09return -EINVAL;
-+
-+=09y =3D kzalloc(key_sz, gfp);
-+=09if (!y)
-+=09=09return -ENOMEM;
-+
-+=09copied =3D sg_copy_to_buffer(src, sg_nents_for_len(src, src_len),
-+=09=09=09=09   y + (key_sz - src_len), src_len);
-+=09if (copied !=3D src_len) {
-+=09=09ret =3D -EINVAL;
-+=09=09goto free_y;
-+=09}
-+
-+=09if (!crypto_dh_pubkey_in_range(y, ctx->dh.xa_p + key_sz, key_sz))
-+=09=09ret =3D -EINVAL;
-+
-+free_y:
-+=09kfree(y);
-+=09return ret;
-+}
-+
- static int hpre_dh_compute_value(struct kpp_request *req)
- {
- =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
-@@ -478,6 +510,7 @@ static int hpre_dh_compute_value(struct kpp_request *re=
-q)
- =09void *tmp =3D kpp_request_ctx(req);
- =09struct hpre_asym_request *hpre_req =3D PTR_ALIGN(tmp, hpre_align_sz());
- =09struct hpre_sqe *msg =3D &hpre_req->req;
-+=09gfp_t gfp =3D req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP ? GFP_KERNEL :=
- GFP_ATOMIC;
- =09int ret;
-=20
- =09ret =3D hpre_msg_request_set(ctx, req, false);
-@@ -485,6 +518,12 @@ static int hpre_dh_compute_value(struct kpp_request *r=
-eq)
- =09=09return ret;
-=20
- =09if (req->src) {
-+=09=09ret =3D hpre_dh_peer_pubkey_valid(ctx, req->src, req->src_len, gfp);
-+=09=09if (unlikely(ret)) {
-+=09=09=09dev_err_ratelimited(ctx->dev, "invalid peer public key, ret =3D %=
-d!\n", ret);
-+=09=09=09goto clear_all;
-+=09=09}
-+
- =09=09ret =3D hpre_hw_data_init(hpre_req, req->src, req->src_len, 1, 1);
- =09=09if (unlikely(ret))
- =09=09=09goto clear_all;
-@@ -1526,6 +1565,71 @@ static int hpre_ecdh_dst_data_init(struct hpre_asym_=
-request *hpre_req,
- =09return 0;
- }
-=20
-+static int hpre_ecdh_peer_pubkey_valid(struct hpre_ctx *ctx,
-+=09=09=09=09       struct scatterlist *src,
-+=09=09=09=09       unsigned int src_len)
-+{
-+=09const struct ecc_curve *curve =3D ecc_get_curve(ctx->curve_id);
-+=09unsigned int nbytes =3D ctx->key_sz;
-+=09unsigned int half =3D src_len >> 1;
-+=09u8 coord_buf[2 * ECC_MAX_BYTES] =3D { };
-+=09u64 x[ECC_MAX_DIGITS], y[ECC_MAX_DIGITS];
-+=09struct ecc_point pk;
-+=09unsigned int cbytes;
-+=09size_t copied;
-+
-+=09if (!curve)
-+=09=09return -EINVAL;
-+
-+=09/* ctx->key_sz is the hardware slot width, not the curve's own
-+=09 * coordinate size: HPRE pads P-192 (24-byte coordinates) out to
-+=09 * the wider 32-byte P-256 slot.
-+=09 */
-+=09cbytes =3D curve->g.ndigits << ECC_DIGITS_TO_BYTES_SHIFT;
-+=09if (cbytes > nbytes)
-+=09=09return -EINVAL;
-+
-+=09/*
-+=09 * Src_data is gx and gy concatenated, each zero-padded up to
-+=09 * nbytes, matching the convention hpre_ecdh_src_data_init() uses
-+=09 * for the hardware submission path.
-+=09 */
-+=09if (!half || half > nbytes || 2 * nbytes > sizeof(coord_buf))
-+=09=09return -EINVAL;
-+
-+=09copied =3D sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
-+=09=09=09=09    coord_buf + (nbytes - half), half, 0);
-+=09if (copied !=3D half)
-+=09=09return -EINVAL;
-+
-+=09copied =3D sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
-+=09=09=09=09    coord_buf + nbytes + (nbytes - half),
-+=09=09=09=09    half, half);
-+=09if (copied !=3D half)
-+=09=09return -EINVAL;
-+
-+=09/*
-+=09 * If half is wider than the curve's own coordinate size (only
-+=09 * possible for P-192 inside the wider P-256 slot), the extra
-+=09 * leading bytes of each half must be zero, or this isn't a
-+=09 * value this curve can represent.
-+=09 */
-+=09if (half > cbytes &&
-+=09    (memchr_inv(coord_buf + (nbytes - half), 0, half - cbytes) ||
-+=09     memchr_inv(coord_buf + nbytes + (nbytes - half), 0, half - cbytes)=
-))
-+=09=09return -EINVAL;
-+
-+=09/*
-+=09 * Extract each coordinate's cbytes-wide value from the end of
-+=09 * its nbytes-wide zero-padded region.
-+=09 */
-+=09ecc_swap_digits(coord_buf + (nbytes - cbytes), x, curve->g.ndigits);
-+=09ecc_swap_digits(coord_buf + nbytes + (nbytes - cbytes), y, curve->g.ndi=
-gits);
-+=09pk =3D ECC_POINT_INIT(x, y, curve->g.ndigits);
-+
-+=09return ecc_is_pubkey_valid_partial(curve, &pk);
-+}
-+
- static int hpre_ecdh_compute_value(struct kpp_request *req)
- {
- =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
-@@ -1543,6 +1647,12 @@ static int hpre_ecdh_compute_value(struct kpp_reques=
-t *req)
- =09}
-=20
- =09if (req->src) {
-+=09=09ret =3D hpre_ecdh_peer_pubkey_valid(ctx, req->src, req->src_len);
-+=09=09if (unlikely(ret)) {
-+=09=09=09dev_err_ratelimited(dev, "invalid peer public key, ret =3D %d!\n"=
-, ret);
-+=09=09=09goto clear_all;
-+=09=09}
-+
- =09=09ret =3D hpre_ecdh_src_data_init(hpre_req, req->src, req->src_len);
- =09=09if (unlikely(ret)) {
- =09=09=09dev_err(dev, "failed to init src data, ret =3D %d!\n", ret);
---=20
-2.51.2
+Thanks
+Babu
 
