@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008454;
-	b=cE5QkQEYb1MXrjyoy54djEcsGy5RwdJBfMRN6XwmynLgj51gdvYlX/VNOgiCTJ3EfJmm
-	 rKbI9X+cVvES/g57QeOFwBTrv/6RQFWppSn+Agph6Bagxu3ydOYnf37/jxZo5n7eTfeul
-	 Iv9fyEUsszke6bFSe5wThgTlbpR3nTaCWDTEIznLcQyUes0MeQCQJihlqJtuQ9j+9pwSt
-	 3oidhDxgF8hAYvrTs7C8uAFTsUGHMy33NXYckFOo+sPZ0xr4/n1oMTeoZpmHWD+LrCcf/
-	 wXigw++drBEyuCA0eHrK8mfdZdf/C0peJ3n7cpOh+hOq4UNdZ0+3rbq3uvA9m63TIJA==
+	t=1797008472;
+	b=MiHL1svbltbWWCd8h+RrjFqljgO7FWOBNbWyeQe5HhlZvRTBPAQqdub5O0DICjawd1Fb
+	 Kl0HMUp3j6fNMaCSIrTlWIoDCqgewWel/QSZFJMM2OrVLA9pue+wuffS6g9kPwaOsyeJ9
+	 Xub5di0sUoUEz9N00F5gvfbLjJRiASQZhcWaTrOMDl/jAQls/sqfRsfd5Vj5o91oCiRE3
+	 K8NTZe8iibzOMtxfQjiUhHiCbgBgRSL5jFDQUMLx8uEALlDqVG7glQxqxTdVBIJ/g3gmZ
+	 O7kbj3BsxScW3r0UHLIEA+jqhlqQidsxzVE/RpNdfamTW8XCc9UK7/4+pmwD6KP1HeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008454;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=k/3VWgnFrhUR3BnrqAwb8ZhZCofVN/YuQnhaZ4jg8EY=;
-	b=fbBWSrU4FDUicsJF7xIGdvTVTzeKoEAvk6itUDPDBhwSrUp3SjxeO5QYtw6SHqHT3kWb
-	 yFzuAICG4a7xAdxEGHBWpzNcZAb/l/gsoIQYKL8ZFgPtjglrWNjEVBWNYkH1Ti2CMO6dU
-	 cpoFfwq7X9LcLRHonK8QGEprdPfU5zI0qzw57qJ5kHBVoYzTZM65xxxbZHFQToN/Il5SQ
-	 GqfGU+UA3oeGFsK9WwYj777sYaQDyltuRP8y+KAU4ipANnq7s35yuhEkICOtJ/38cbg2c
-	 /EOvOTzLYnhbRLTtN+2orePY1xFwqXoIK9zTk2IT6CuMBa3kBGfgYBOor/ExLyVFPKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008472;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LDeSgFkqUYO/DJNkUEyrpqa9qujJR++thyjXqjgwFXM=;
+	b=v/ysgeTDqbI+n5txOlQNcHlHz8AhaGW9AG6wwhw7rToX6l7FVcdACqmB2nsFIyNORYI/
+	 /SAMns4FEyJjt3y5J/KSREmWMnBgOe6MlVMubc6yBB4BTijoaKGlPZeN+X6QaItrqUDo1
+	 6/3W/Rlr5ePRrqa0T44+LWTSeo9ipgC5yNdjuy+wVexNIjH2ccIVkMfFdrHqLr2tExFu8
+	 dibQBDGxh1EOerd4BTnxP8a7NLBlGmnYGWnlKFTjHnyxOVAIgSczRZDgzxUvYXPl0osex
+	 bOVu6g+K5BchDNpbFldg70nAN/1DRk+VniQUNtsQlsw3Cw9PIG6nz2pLFrJjYNghk4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gB5KQRHK;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UadeKMNt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B74606A31A;
-	Fri, 11 Dec 2026 17:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664EF606A31A;
+	Fri, 11 Dec 2026 17:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gB5KQRHK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797008454; x=1828544454;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=k/3VWgnFrhUR3BnrqAwb8ZhZCofVN/YuQnhaZ4jg8EY=;
-  b=gB5KQRHKGOQG6Uxv2nSmrqJVSOqHjfoPDtYj39UhJS0ou34hTrdS+Ww+
-   4jGv8yY4t3cokV2arH4ofVVO0vBUWkOsa4owJYQlTVGOW/MjbK751o2xc
-   z30pYs+tq7q/H52/fem1guCTUysGI4a9ZBGhhaD4822BxXHimGnGFtPmV
-   1+W0sajjTf+DPHzt5/bdIoKxkEYj7GHKn6qunpdyEz9zfnWWaEbDG3RWi
-   l6tRK0dNOZcOAH7n5jWCUkVsXu3v6qIEsvzzZ4CwobqQShvLOGJ9Qmvxy
-   WlcZrljCteJ6yGyrCQyE4B1MlalQbETZJchlIgg9xCghobrYTlCOk6O91
-   A==;
-X-CSE-ConnectionGUID: ako5YXPaTb6k6sb1Qhld0g==
-X-CSE-MsgGUID: 7nmruTQLQKuYBInvhW6DzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5885071"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5885071"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:00:53 -0800
-X-CSE-ConnectionGUID: sBlpAznBTvOXjU06jdnfxQ==
-X-CSE-MsgGUID: plaZhmMrTMyJlaPyv5BmFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15871678"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:00:48 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 19:00:45 +0200 (EET)
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-In-Reply-To: <axtLDAoUSROyFOeF@ThinkPad>
-Message-ID: <260a4a90-2017-7a87-a1a3-d32a87d611c6@linux.intel.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com> <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com> <axtLDAoUSROyFOeF@ThinkPad>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UadeKMNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7971F01562;
+	Fri, 11 Dec 2026 17:01:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008472;
+	bh=LDeSgFkqUYO/DJNkUEyrpqa9qujJR++thyjXqjgwFXM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UadeKMNtrG4VQXmdix7ZMtuaxRzqafY8baaKgwCO1eGmBzC8KrWyesmPDmzAqamEP
+	 7Qzw1R82c0KVHTyGgthyannImDEeFbf+3iOJiSksorkubOelL+hRBq0EQQtEUebnjS
+	 lsFMzFBWZFTjFe5yWDmjdzDCSSeoeTD9jUwSTvRVolKB1/B7IBvQQqCaVNC61GR9mb
+	 n4+HJPQpYM7xavw4motUy66mW0qt8QAI+rNPBo/Rnw3he2iW3CUs6rhG3EEKJVKkJw
+	 YWbJW92ZtuvKEqvrAwvWnKQA2uUUNwQYZdz1nFynpjDCEh5lN8ylBK7cQBLZYd9Qr8
+	 0RYhx/vo3RgJA==
+Message-ID: <sashiko-outbox-264040@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3] ipv6: bound VRF-local routing header recursion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dickson Wu" <dickson.wu@certik.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
+References: <20261210-ipv6-rthdr-vrf-v3-1-25e3545c9894@certik.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,149 +59,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-932587720-1797008445=:1256"
+Date: Fri, 11 Dec 2026 17:01:10 +0000
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Critical] ipv6: narrow guard in ipv6_rthdr_dst_input() allows stack
+  overflow
+- [Critical] ipv6: ipv6_rthdr_dst_input() narrow guard leaves recursion
+  bypasses
+- [High] ipv6: separate ipv6_rthdr_recursion allows lwtunnel_input()
+  stacking
+--
 
---8323328-932587720-1797008445=:1256
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+commit 9d487e380ef318f29a031dedcd0a6100b2f2e61b
+Author: Dickson Wu <dickson.wu@certik.com>
 
-On Fri, 11 Dec 2026, Qiling Zhu wrote:
+ipv6: bound VRF-local routing header recursion
 
-> Hi Ilpo,
->=20
-> On Thu, Dec 10, 2026 at 12:12:04PM +0200, Ilpo J=C3=A4rvinen wrote:=20
-> > Please check what sashiko has to say about this series.
-> >=20
-> > --
-> >  i.=20
->=20
-> Thanks for the pointer. I went through all six findings and have not
-> changed the code for now. The two on 6/6 look like the deferred trigger
-> transition that Rong and I discussed earlier. The four on 4/6 are a mix
-> of the intended trade-offs and cases I can't verify on my machine; my
-> current understanding is below.
->=20
-> 6/6:
->=20
-> Both findings are about the deferred transition in the trigger core:
-> the worker reads the state flag before taking trigger_lock, and
-> ->activate() runs after a synchronize_rcu(), so a second key press or
-> a sysfs write inside that window can be overtaken by the stale
-> transition. Sashiko raised similar races for v1 and v2. Rong and I
-> discussed them in the v2 thread, and my understanding of his reply
-> was that he would look into a workaround in the trigger core's worker,
-> and that this series need not wait for it:
->=20
-> https://lore.kernel.org/r/c1bfa5151bbe73977725305613842f94616a8dbb.camel@=
-rong.moe/
->=20
-> I also don't see a good way to close the window from the driver alone,
-> since as far as I can tell the activate callback can't distinguish a
-> stale hardware-initiated activation from a user's own trigger write.
-> The ideapad-laptop wiring uses the same deferred activation pattern,
-> so a fix in the trigger core would cover both drivers.
->=20
-> 4/6:
->=20
-> 1. Backlight left on in sleep where the firmware doesn't turn it off.
->=20
->    This one is a behavior change: the driver no longer writes 0 at
->    suspend. It follows the v3 discussion, as I understood it: v3
->    already left the turn-off to the firmware on machines with the auto
->    mode (Mark reviewed that); Rong then suggested removing
->    led_classdev_{suspend,resume}() on all models, with the driver
->    restoring the level itself, and Mark's reply went along with that:
->=20
->    https://lore.kernel.org/r/8184c823-eb90-4b71-9892-4e8eeec143fd@app.fas=
-tmail.com/
->=20
->    I still think the trade-off is reasonable, although it relies on
->    firmware behavior that I have verified on a single machine. My
->    reasoning is that the firmware seems to own the backlight already,
->    as Fn+Space works without the driver; with thinkpad_acpi unloaded
->    it turned the backlight off for both s2idle and hibernation on my
->    machine; and when the support was added in 2015, its author
->    reported that the BIOS turns the keyboard backlight off by itself
->    on resume from suspend and hibernation (I can't tell from his
->    wording whether the firmware turns it off on the way into sleep, or
->    just doesn't restore it on the way out):
->=20
->    https://lore.kernel.org/r/201512281548.14411@pali/
->=20
->    I was able to test s2idle and S4, as the commit message says.
->    Should an older model turn up whose EC keeps the backlight on in
->    sleep, a quirk for that model or series seems more reasonable to me
->    than keeping the suspend path for the machines that don't need it.
->=20
->    The above is about keeping the turn-off itself. On my machine a
->    software write that changes the level comes back as the same 0x1012
->    event as Fn+Space, so a suspend callback that writes 0 and still
->    wants the pre-sleep level back would need a second copy of the
->    level and a flag to keep the live one from following that event.
->    That is the bookkeeping I tried to remove.
->=20
-> 2. set_brightness_work not flushed.
->=20
->    A write left pending on leds_wq can run after the EC transactions
->    are blocked for S3 and S4, fail, and be lost; resume then restores
->    the previous cached level. s2idle doesn't block EC transactions, as
->    far as I can tell. That alone didn't seem to me a reason to keep a
->    suspend callback.
->=20
->    As for an LED_SUSPENDED gate: a check on the flag would have no
->    effect in v6, since I don't see anything that sets it for this LED
->    once kbdlight_suspend() is gone. Using that gate would mean keeping
->    a small suspend/resume callback, and my understanding of Rong's
->    reply was that such a gate may not be needed.
->=20
-> 3. Stale cached level written back.
->=20
->    The cache is updated by every driver write path and by each 0x1012
->    event that reaches its handler, so a change the firmware makes
->    without such an event would leave it behind. I haven't tried the
->    hotkey_source_mask configuration. From the code it looks like the
->    NVRAM poll thread reports the key through the same
->    tpacpi_driver_event() path, so the cache should follow Fn+Space
->    there too; if a change went through neither path, the old read-back
->    at suspend would indeed have kept the level restored at resume in
->    step with the EC.
->=20
-> 4. HKEY notification during sleep.
->=20
->    On my machine 0x1012 seems to come from Fn+Space and from software
->    writes through MLCS; the firmware's own turn-off and restore at
->    sleep doesn't appear to raise it, since after S4 the pre-sleep
->    level is still restored. So I haven't seen this happen. If some EC
->    does report its sleep transitions this way, a separate pre-sleep
->    copy could protect the level used for resume.
->
-> By the way, the functional behavior of the series is unchanged since
-> v4, and Sashiko's reviews of v4 and v5 came back without findings, so
-> its results seem to vary from one run to the next.
+This commit adds a per-task ipv6_rthdr_recursion counter to struct
+task_struct and wraps the non-loopback dst_input() call in ipv6_srh_rcv()
+and ipv6_rpl_srh_rcv() with ipv6_rthdr_dst_input() to bound nested
+VRF-local routing header re-entry.
 
-It's LLM, so the results wary from run to another...
+> diff --git a/include/linux/sched.h b/include/linux/sched.h
+> index e4f6323d78555..f59649ef54e55 100644
+> --- a/include/linux/sched.h
+> +++ b/include/linux/sched.h
+> @@ -1073,6 +1073,7 @@ struct task_struct {
+>  	unsigned                        in_thrashing:1;
+>  #endif
+>  	unsigned			in_nf_duplicate:1;
+> +	unsigned			ipv6_rthdr_recursion:4;
+>  #ifdef CONFIG_PREEMPT_RT
+>  	struct netdev_xmit		net_xmit;
+>  #endif
 
-=2E..And I do not assume sashiko is always right which is one of the=20
-reasons why it's not sending all its review to pdx86 contributors.
-I also do know it can write entirely bogus claims with convincing
-words so one really has to know the stuff well to discern where it goes=20
-off the rails (e.g., it often states things about HW it doesn't know, but=
-=20
-just extrapolates wildly and talks as if such thing exists like everyday=20
-things).
+[Severity: High]
+Can a separate ipv6_rthdr_recursion counter be stacked with
+dev_xmit_recursion() in lwtunnel_input() to exceed the intended stack
+budget?
 
-If you think its findings were not useful(?), it's fine as a conclusion.
+lwtunnel_input() already guards seg6local recursion with
+dev_xmit_recursion(), using the same 4/8 KASAN budget and
+current->net_xmit.recursion on CONFIG_PREEMPT_RT.
 
-> If I've misunderstood anything above, corrections are very welcome,
-> as would be test results from other models, since my own machine is
-> all I could test on. And if any of it should be changed before
-> merging, I'd be glad to do a v7. Thank you all for your time and the
-> reviews so far.
+Because seg6_lookup_any_nexthop() only rejects IFF_LOOPBACK, an SRH packet
+can alternate 5 seg6local End and VRF-local segments under KASAN (9
+otherwise) while ipv6_rthdr_dst_input() leaves ipv6_rthdr_recursion at 0.
+Appending 4 (or 8) VRF-local segments stacks 14 (or 26) dst_input() frames.
+
+Reusing dev_xmit_recursion() and dev_xmit_recursion_inc()/dec() in
+ipv6_rthdr_dst_input() would avoid adding an IPv6-specific field to struct
+task_struct and enforce one shared stack budget across both paths.
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c08..6756d6783584c 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+
+[ ... ]
+
+> @@ -368,6 +369,34 @@ static void seg6_update_csum(struct sk_buff *skb)
+>  			   (__be32 *)addr);
+>  }
+> =20
+> +#ifdef CONFIG_KASAN
+> +#define IPV6_RTHDR_RECURSION_LIMIT 4
+> +#else
+> +#define IPV6_RTHDR_RECURSION_LIMIT 8
+> +#endif
+> +
+> +static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				struct inet6_dev *idev)
+> +{
+> +	int err;
+> +
+> +	if (READ_ONCE(skb_dst(skb)->input) !=3D ip6_input ||
+> +	    !netif_is_l3_master(skb_dst_dev(skb)))
+> +		return dst_input(skb);
+
+[Severity: Critical]
+Does filtering on netif_is_l3_master() leave non-VRF ip6_input() routes
+open to unbounded 127-segment recursion and stack overflow?
+
+When CONFIG_NET_VRF is disabled, netif_is_l3_master() is always false and
+the guard is compiled out.  With CONFIG_NET_VRF enabled, an RTN_ANYCAST
+route via Netlink leaves RTF_ANYCAST unset in rtm_to_fib6_config() (and
+SIOCADDRT leaves RTF_LOCAL/RTF_ANYCAST unset in rtmsg_to_fib6_config()).
+
+ip6_rt_get_dev_rcu() then keeps the non-loopback, non-VRF nexthop device
+while ip6_rt_init_dst() still sets dst->input =3D ip6_input.  An unprivileg=
+ed
+user in a user and network namespace can install such a route and send a
+127-segment SRH or RPL packet to bypass this guard and overflow the stack.
+
+The netif_is_l3_master() check also reads dev->priv_flags from the
+net_device_read_tx cacheline on the local receive path.
+
+[Severity: Critical]
+Can the READ_ONCE(skb_dst(skb)->input) !=3D ip6_input check also be bypassed
+through ip6_forward() proxy_ndp re-entry?
+
+With forwarding, proxy_ndp, a proxy neighbor entry on skb->dev, and a
+unicast route (dst->input =3D=3D ip6_forward), this guard is skipped.  For =
+an
+SRH or RPL packet carrying an ICMPv6 Neighbor Discovery payload,
+ip6_forward_proxy_check() skips the routing header via ipv6_skip_exthdr().
+
+ip6_forward() then calls ip6_input(skb) directly without decrementing
+hop_limit, recursing up to 127 times and overflowing the kernel stack.
+Skipping the guard for lwtunnel_input() also lets seg6local routes
+interleave with VRF-local segments for 15 nested input passes under KASAN.
+
+Bounding the non-loopback dst_input(skb) call unconditionally in
+ipv6_rthdr_dst_input() (and sharing the recursion counter with
+lwtunnel_input()) would close these bypasses.
 
 --=20
- i.
-
---8323328-932587720-1797008445=:1256--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-ipv6-rthdr=
+-vrf-v3-1-25e3545c9894@certik.com?part=3D1
