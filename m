@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969302;
-	b=tPqsGMHZj/3yX2rDdD7X6okDnRuIZfr4OYGYQzbXy6mWRvXZq1ii80P0TthT7hPjlbzS
-	 xVjw6vaZGJgwUzAM0xflydz/y35Fv3dVoStU6DZ4fgzZBkNdVPvH7p0gDPU+9o08bwtkp
-	 bXgiUrZNoCSiY+Mq48IaycN/udJKRt6SiiBStqobj41QmSTOckE7u9JNv12I3ropROwT+
-	 vFRXQpoU90Y5CMxh7nVGZc0wogwd87SOy7eXW3xnvaBwGsgHacpZMRCCFqnloGkfAcxQh
-	 +2TT50sNdtJ5n5JrhIwLjhl6ND4eJ+YVjgAW5Yn+6FhEfOQ8LAvmNos1ccfz+dFJlyw==
+	t=1796969308;
+	b=vemqTVZDCZqpsW1q7GZx8C6UWpc/UVeCEPi73/E7FsApqpRdfBx4hyFSn9Lqz9/XRk0F
+	 wcTxCM2IA1K/KdgHynTojcmb+Lbg5mC6L7eSXwzV6S2yTCI/KYfsNyGCPHUhyzppaozN3
+	 lS51OGxlC6t6Dm8pDW2MGaY4m4Fdh3k9OAFieSrQ2hjSYcKdVgp1pYR6M7/PiduJ9DD76
+	 DM2dnv2G7aE3vRXy13QW6ndnc7DO1VVlkdlEyboDDLVDy5/5jsVBdnMdLp5WjKBtiWwz8
+	 m9VptJyg92wcBt88Bbid3sApvTozfKdWzp4ybl83g9NkaqcErAlar0CU8Q5LKrsji5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BphrqPYAjP+ul3iQ/a50MEu3UlabiW0TgjXyosHw7L8=;
-	b=mmV2ygf2cDpfbRhn8vskq07pGJ3kyRTjMTTnx39rrdH5IcJivE27RR8xfxAViVhYxBEX
-	 sBtf3ye0SkcwMbu3jvLYjH9YVPCE9cN/oE9EY45/w2JFhRnppT25MXmju6/RtCUTpZT2l
-	 EufMBXVpd/Om/oze/ISluOStAW2y1MzGMM+cU1fDve4mz3XxYf5ar6jRZrAkhJBc5a90x
-	 vY2GvCYvuSVr/g+m7QCqeBfWsO1IhvXv2pK31W3IcTsYV6vd2rugxHlP1mYqFs2x5zJU9
-	 iESbAtixxUoHZWaNn7OLqXRg4bulwUhLhiYYV7tL3xfN6Ah3uqapd/+J3dyVORYBNCg==
+	bh=z9ztMlqJ2gFrmclOJhU1k81U7hm/rXgL3BUwb+6yhsQ=;
+	b=LDAFGpC01BK9GbwCS9NRyfp94b/yYz2LFWpi5/Vi/V3fNcXJi8hCAJrNPJjA/gDNoNWv
+	 ynrHdBmHT2l044RwDFXCvR/h7wGLAq632AFUSdsGQ+ajN0QQV2CeRelTbss6d2K7CobyL
+	 UMnwhs1eZv0UVRlZvWebhZ1Ccq2TqRFoYf5vj4YWrA2YcbL+WiQOub838WPr4VFHxF+F8
+	 7AqqpKIt0zY7FJa0XlDg5AX9V8zTh+Eqc4zbEN7oQhvjLDHP9fW0iN67i75zdh3tIhotp
+	 nKEYRU8g8WbuHJyUt7Zj/rqOaaICAHWI1j8RlKxmIrXgsDLLQK0solRfNUTPMgb3ALQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ3stSLK;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="deEWVzG/";
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42962606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42962606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8F6606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8F6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZ3stSLK
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f037bc348dso4268575ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:08:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deEWVzG/
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f01f296937so4883685ad.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:08:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796969301; x=1797574101; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796969307; x=1797574107; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BphrqPYAjP+ul3iQ/a50MEu3UlabiW0TgjXyosHw7L8=;
-        b=FZ3stSLK6rFcsfigRGZXE0gWU5sXehs1eDM7L5aHlrNk5sPE57Uc+Cj5qtuzQvjsUR
-         aacX+W9ZdSYRaF8dzXLC+Ml673FNUESz5oj8Ti1oGYMGvyPCp04I8Xi1YiK9bLYa6lxJ
-         M8h3HObGk8EdpR/XrtMp6Q+FtSgyH5Nq5wFVWMJuF7C+mEtaNblv43RMkdOvmRTcfHnp
-         m1SI3sYz9mRZvZHGLNcp2el8bq1RN3i+64wXV6WIPA6b/jnjp39mNyp350qisyOL2m8p
-         mxqa50N1M7G9sX0zfrnIP8Vhqt6w7n+qck55ySf3gBUeFvPJp3D2CYSJG5Hswub3VSnK
-         00OQ==
+        bh=z9ztMlqJ2gFrmclOJhU1k81U7hm/rXgL3BUwb+6yhsQ=;
+        b=deEWVzG/dIh93FsVT58r08EwSsPj2nsODb67S+L3so81fnggP10yPgPicJC+lbqOhb
+         YUkZPnBdVGgIFJ+ybZJbLjFPmE8a9qkZO706xR5iuV5lhlfW+idVq5KFqTW5YLuUaa7d
+         DHz/Zf/yWaFO9LxOloVa64Xv/R8VOulrzngLAV0SuWFywd14+bbfhIELrma8W4ejBR7y
+         6pml5ALej7i3tK+yKZjanW6yA/4yCA9u45S79NIhfpCwXr8rxtKZVOxH/f1IRL48+dy1
+         DBOJMI6noexzQOjBtIHrtIfV73cTHePruCqqxCnPv3bxpPOAZ4l9dZrFw3GS/sX3xrsh
+         1T7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796969301; x=1797574101;
+        d=1e100.net; s=20260707; t=1796969307; x=1797574107;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BphrqPYAjP+ul3iQ/a50MEu3UlabiW0TgjXyosHw7L8=;
-        b=qshPveSheX6SiYEaIrY2259r+fXAYk9NtEP7sVqMEfEAade4cKomxMIeQbC204qu5n
-         Rr0EXP/dq0wEQWWT5D1VViUlZl/mOOAEuppbCrAMfGQZTJ5e6byVqxR3IHOrgVHR6SVi
-         /OBZGIw0e8jICwjoXOqhpqzRKxcku6hPyDo5l6UxcEQo7PcB8QL0b1AicbOXQv0D2SYY
-         AQv2fTu9sHpH48rndGA9wlImiabqrc3ErKNSfjZNj121H0+nEF1tR83TnkHBBpOtRo8I
-         OIYXdIqKJnCwtTTt3NETQ8nRarojfh7bbUVo/CZbM1wQMrRYAMNkyb2EUHN5Nu0Go0pO
-         iA+A==
-X-Forwarded-Encrypted: i=1; AL+hErFBqakJ73mPPCk5q1SAG70bCvUKrZ2BLASVtI8Ly93WkocOOUzsGrGByQ/6XCNeNh4PE/LrwSlPlOSUimw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkFXCjA8WnBijWrTZd139wIKfbQSeOVb3eiJCsb5kcS8ftuhMM
-	L7Dn1Jr0o+b+lxWRfXPuE45OtYC7REzm5yAEkVn9bL+QJkeN1oWdw00u
-X-Gm-Gg: AZFdTZdLYau1iFNr0CEjibVqpxaXLXWuOLNTq0HvHdA/GVc9sY+7qV6NgKoI7qFogm6
-	aVR52TtPKZP5RYqaczE/NwTq/OJuBLQnzij9xuK6lWpMkGPKyR2pBShHRNy1lOCKAdRMDtcASPl
-	BLat1O0OoP1qwqLMYuQEjLc1tsk9MSXalniug99FXO1XaJ2QcFUUhyNiKkFzdaBY4mdQWsVMYOT
-	VO9jxTWLjE3WAZG7O/CR0uq06zbQfbDgtur+syCZRI11p1tKCr/Wu4OrEa1Cb0IfgaiNj27WrbD
-	S4MaT5OcfJ+MvbKl6MDCT8Qx98CP0bNofSrGVkJIIFb90z6oyhtGPKYtx+kXWn95THakZI6l/pQ
-	M0DMYEfIPP/HPwnl4QI08D9NhlleMNggbAwrVb7VSF/iO9NlNp2oxHVS+YbHmkGcbxVTZfArt0y
-	7NHiUdhL/VTRFlzC47SJqOvr9w5s59SMASTKM9M5LNSFxbaFCOU9vbV8fd1eXQcfUCyjQAZWUaK
-	wF4bRaiOJaNgKaFqHiRvfBpZa4ajKzn73B/Fh2/EOoEB6k3OxxY+NUQCJ34vkwT0fR2c73ebrHn
-	PXItns43hUliNfcLVy5BuM9cTdZhjfL3KzvrY7T0xkAH7ufXiaXvTcbgeq1wa0UxWoYhoxAYqIN
-	BGA==
-X-Received: by 2002:a17:903:160c:b0:2f0:4200:7bae with SMTP id d9443c01a7336-2f47b595177mr15596165ad.7.1796969301433;
-        Thu, 10 Dec 2026 22:08:21 -0800 (PST)
+        bh=z9ztMlqJ2gFrmclOJhU1k81U7hm/rXgL3BUwb+6yhsQ=;
+        b=UDYbGhSz1RO6/bD049yuVj9Aw0gnNiUmtc7Lwc0M4FijQl9AmfCg92tPDY3sxsRjXJ
+         +GhqNHZVBcEiDE1BECPRnz+GJTtJTlZxjte0e6oYTpVIOMVYQdcmwUCeWrGBTPO5RA50
+         JEKR3G/PxO7ECTWHWEsgaNVdjtf/HcsJqIJ1jAaPoszA6oYy1paAaDCgfv826xHZE592
+         eNPJmGlYupjqgRFEfO62WQc3KLnB+8+s2jjBorNnAj7A6c8ckUcENXlZi+5mvEpl2ZvQ
+         XrfDGWDkRClynaueK1Q15OxrdFVa+o21uPBX85mWnVzXX0vdmXDP6e7QkkG7JUw5v1AD
+         mq0A==
+X-Forwarded-Encrypted: i=1; AL+hErGkb2XBSrRsDf/v8zaTd3HfG3QxJp8hIxaGTo3khqqaemVeY8yNoe+3ILExyyiOO7Grx3bc515SY190jTA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpbGjtnGJOCkICA2gOPOyBC2C0YAOTnwGYNp+OwMOwIKpSR5mL
+	KaUGlhkyCICg/rbUWtmbxZbK73DuhZsQqYJezaFuKG4nqmyrI27RQxMg
+X-Gm-Gg: AZFdTZftNCc5J2d5/VUp+i4no5YyCD6SqaFug4HfKlzNCMYKyr0Tm/lt+0ZWZzQayQK
+	3Zgc9xvV2zLe2wN8CS2b5aZ2hG/td1N1A7A4IhOVSAr/djS86p3YMzcUjslU/Ml2aozIC52RSyk
+	jHjlXkvIoNaKz2GtohgBjq9qcBVmbIrDkVqcr5FbUKM1krePw50VQjECVdTqhogbXqvQIgCI5UI
+	rEJJ2EidPA7eg8e1tTaI4bllXRPhbHJ6gHHnTVM+VACe8rSKY+qbH5AMSK1pRMGeNKNiInLuLyL
+	tNodppgxpr6TGS/voMagnFpYbNoB6Iv2yJfMUuoGlr0YYL6pZA9Proq8/t2rEz5cLidf65U9n3d
+	gL321EmdbuFoA7bRxzbWR2Kj7lDhpnLvpsfoL6QHKDuFgtpQvII+MChtw8AOQCZ9FEdlOrrHWLO
+	bCDHCqnKaWsxou/Ny30pglf4K/SNKZ8x8ji4BDgn4Is9HGlPrhQKscKrbEe6r1Lc3YeFTbMAcbc
+	MVCqIU7HRmKHoL1rreZC1rbs6ss4uJSqG00w6IHwVY1D4hdsnkJRaSuG1w0MCliVNLeBRSlEzO8
+	N73Ee6x7jiP7cLUZq6KyZz3lWbQlbCumWnLBICmrWnms5vzjNt5FjK1hZzZGtLpd+GklgdAnP1Q
+	VZA==
+X-Received: by 2002:a17:903:3c6b:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f47b8f1139mr18048405ad.13.1796969306783;
+        Thu, 10 Dec 2026 22:08:26 -0800 (PST)
 Received: from debian.ari ([47.30.31.111])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976640sm8705945ad.18.2026.12.10.22.08.16
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976640sm8705945ad.18.2026.12.10.22.08.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:08:21 -0800 (PST)
+        Thu, 10 Dec 2026 22:08:26 -0800 (PST)
 From: Archit Anant <architanant5@gmail.com>
 To: jic23@kernel.org
 Cc: dlechner@baylibre.com,
@@ -89,9 +89,9 @@ Cc: dlechner@baylibre.com,
 	linux-kernel@vger.kernel.org,
 	joshua.crofts1@gmail.com,
 	Archit Anant <architanant5@gmail.com>
-Subject: [PATCH v7 10/11] iio: adc: ti-ads1015: inline ads1015_set_conv_mode()
-Date: Fri, 11 Dec 2026 11:37:14 +0530
-Message-Id: <20261211060715.22557-11-architanant5@gmail.com>
+Subject: [PATCH v7 11/11] iio: adc: ti-ads1015: Replace custom shift macros with FIELD_PREP/GET
+Date: Fri, 11 Dec 2026 11:37:15 +0530
+Message-Id: <20261211060715.22557-12-architanant5@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261211060715.22557-1-architanant5@gmail.com>
 References: <20261211060715.22557-1-architanant5@gmail.com>
@@ -106,122 +106,191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The ads1015_set_conv_mode() helper function is a single-line wrapper
-around regmap_update_bits().
+The driver currently uses custom _SHIFT macros and manual bitwise
+operations to read and write to the configuration register.
 
-Since the function is simple and only called during initialization and
-power management state transitions, the wrapper is unnecessary. Remove
-it and inline the regmap_update_bits() logic directly at the call sites
-to improve code readability and traceabilty.
+Modernize the bitwise logic by replacing all manual shifts with the
+standard FIELD_PREP() and FIELD_GET() macros from <linux/bitfield.h>.
+This improves readability and prevents potential bitwise errors.
 
-Where applicable, introduce a local 'map' pointer to keep the
-inlined function calls concise.
+Remove the now-unused _SHIFT macros from the top of the file.
 
 Suggested-by: Jonathan Cameron <jic23@kernel.org>
 Signed-off-by: Archit Anant <architanant5@gmail.com>
 ---
- drivers/iio/adc/ti-ads1015.c | 39 +++++++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 18 deletions(-)
+ drivers/iio/adc/ti-ads1015.c | 67 +++++++++++++++++++-----------------
+ 1 file changed, 35 insertions(+), 32 deletions(-)
 
 diff --git a/drivers/iio/adc/ti-ads1015.c b/drivers/iio/adc/ti-ads1015.c
-index ba5593887a445..fd9897d81da10 100644
+index fd9897d81da10..6534d280518c8 100644
 --- a/drivers/iio/adc/ti-ads1015.c
 +++ b/drivers/iio/adc/ti-ads1015.c
-@@ -929,21 +929,16 @@ static void ads1015_get_channels_config(struct i2c_client *client)
- 	}
- }
+@@ -11,6 +11,7 @@
+  *	* 0x4B - ADDR connected to SCL
+  */
  
--static int ads1015_set_conv_mode(struct ads1015_data *data, int mode)
--{
--	return regmap_update_bits(data->regmap, ADS1015_CFG_REG,
--				  ADS1015_CFG_MOD_MASK,
--				  mode << ADS1015_CFG_MOD_SHIFT);
--}
++#include <linux/bitfield.h>
+ #include <linux/cleanup.h>
+ #include <linux/delay.h>
+ #include <linux/i2c.h>
+@@ -38,15 +39,6 @@
+ #define ADS1015_LO_THRESH_REG	0x02
+ #define ADS1015_HI_THRESH_REG	0x03
+ 
+-#define ADS1015_CFG_COMP_QUE_SHIFT	0
+-#define ADS1015_CFG_COMP_LAT_SHIFT	2
+-#define ADS1015_CFG_COMP_POL_SHIFT	3
+-#define ADS1015_CFG_COMP_MODE_SHIFT	4
+-#define ADS1015_CFG_DR_SHIFT	5
+-#define ADS1015_CFG_MOD_SHIFT	8
+-#define ADS1015_CFG_PGA_SHIFT	9
+-#define ADS1015_CFG_MUX_SHIFT	12
 -
- static void ads1015_power_down(void *p)
+ #define ADS1015_CFG_COMP_QUE_MASK	GENMASK(1, 0)
+ #define ADS1015_CFG_COMP_LAT_MASK	BIT(2)
+ #define ADS1015_CFG_COMP_POL_MASK	BIT(3)
+@@ -384,15 +376,16 @@ int ads1015_get_adc_result(struct ads1015_data *data, int chan, int *val)
+ 	dr = data->channel_data[chan].data_rate;
+ 	mask = ADS1015_CFG_MUX_MASK | ADS1015_CFG_PGA_MASK |
+ 		ADS1015_CFG_DR_MASK;
+-	cfg = chan << ADS1015_CFG_MUX_SHIFT | pga << ADS1015_CFG_PGA_SHIFT |
+-		dr << ADS1015_CFG_DR_SHIFT;
++	cfg = FIELD_PREP(ADS1015_CFG_MUX_MASK, chan) |
++	      FIELD_PREP(ADS1015_CFG_PGA_MASK, pga) |
++	      FIELD_PREP(ADS1015_CFG_DR_MASK, dr);
+ 
+ 	if (ads1015_event_channel_enabled(data)) {
+ 		mask |= ADS1015_CFG_COMP_QUE_MASK | ADS1015_CFG_COMP_MODE_MASK;
+-		cfg |= data->thresh_data[chan].comp_queue <<
+-				ADS1015_CFG_COMP_QUE_SHIFT |
+-			data->comp_mode <<
+-				ADS1015_CFG_COMP_MODE_SHIFT;
++		cfg |= FIELD_PREP(ADS1015_CFG_COMP_QUE_MASK,
++				  data->thresh_data[chan].comp_queue) |
++		       FIELD_PREP(ADS1015_CFG_COMP_MODE_MASK,
++				  data->comp_mode);
+ 	}
+ 
+ 	cfg = (old & ~mask) | (cfg & mask);
+@@ -403,7 +396,7 @@ int ads1015_get_adc_result(struct ads1015_data *data, int chan, int *val)
+ 		data->conv_invalid = true;
+ 	}
+ 	if (data->conv_invalid) {
+-		dr_old = (old & ADS1015_CFG_DR_MASK) >> ADS1015_CFG_DR_SHIFT;
++		dr_old = FIELD_GET(ADS1015_CFG_DR_MASK, old);
+ 		conv_time = DIV_ROUND_UP(USEC_PER_SEC, data_rate[dr_old]);
+ 		conv_time += DIV_ROUND_UP(USEC_PER_SEC, data_rate[dr]);
+ 		conv_time += conv_time / 10; /* 10% internal clock inaccuracy */
+@@ -730,7 +723,9 @@ static int ads1015_enable_event_config(struct ads1015_data *data,
+ static int ads1015_disable_event_config(struct ads1015_data *data,
+ 	const struct iio_chan_spec *chan, int comp_mode)
  {
- 	struct ads1015_data *data = p;
+-	struct device *dev = regmap_get_device(data->regmap);
 +	struct regmap *map = data->regmap;
++	struct device *dev = regmap_get_device(map);
++	unsigned int val;
  	int ret;
  
--	ret = ads1015_set_conv_mode(data, ADS1015_SINGLESHOT);
-+	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-+				 ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
- 	if (ret)
--		dev_warn(regmap_get_device(data->regmap),
-+		dev_warn(regmap_get_device(map),
- 			 "Failed to power down (%pe)\n", ERR_PTR(ret));
- }
+ 	if (!ads1015_event_channel_enabled(data))
+@@ -743,10 +738,9 @@ static int ads1015_disable_event_config(struct ads1015_data *data,
+ 			comp_mode == ADS1015_CFG_COMP_MODE_WINDOW)
+ 		return 0;
  
-@@ -953,6 +948,7 @@ static int ads1015_probe(struct i2c_client *client)
- 	struct device *dev = &client->dev;
- 	struct iio_dev *indio_dev;
- 	struct ads1015_data *data;
-+	struct regmap *map;
- 	int ret;
- 	int i;
- 
-@@ -1001,13 +997,15 @@ static int ads1015_probe(struct i2c_client *client)
- 				indio_dev->channels[i].datasheet_name;
- 	}
- 
--	data->regmap = devm_regmap_init_i2c(client, chip->has_comparator ?
--					    &ads1015_regmap_config :
--					    &tla2024_regmap_config);
--	if (IS_ERR(data->regmap))
--		return dev_err_probe(dev, PTR_ERR(data->regmap),
-+	map = devm_regmap_init_i2c(client, chip->has_comparator ?
-+				   &ads1015_regmap_config :
-+				   &tla2024_regmap_config);
-+	if (IS_ERR(map))
-+		return dev_err_probe(dev, PTR_ERR(map),
- 				     "Failed to allocate register map\n");
- 
-+	data->regmap = map;
-+
- 	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
- 					      ads1015_trigger_handler,
- 					      &ads1015_buffer_setup_ops);
-@@ -1038,7 +1036,7 @@ static int ads1015_probe(struct i2c_client *client)
- 			return -EINVAL;
- 		}
- 
--		ret = regmap_update_bits(data->regmap, ADS1015_CFG_REG,
-+		ret = regmap_update_bits(map, ADS1015_CFG_REG,
- 					cfg_comp_mask, cfg_comp);
- 		if (ret)
- 			return ret;
-@@ -1051,7 +1049,8 @@ static int ads1015_probe(struct i2c_client *client)
- 			return ret;
- 	}
- 
--	ret = ads1015_set_conv_mode(data, ADS1015_CONTINUOUS);
-+	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-+				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
+-	ret = regmap_update_bits(data->regmap, ADS1015_CFG_REG,
+-				ADS1015_CFG_COMP_QUE_MASK,
+-				ADS1015_CFG_COMP_DISABLE <<
+-					ADS1015_CFG_COMP_QUE_SHIFT);
++	val = FIELD_PREP(ADS1015_CFG_COMP_QUE_MASK, ADS1015_CFG_COMP_DISABLE);
++	ret = regmap_update_bits(map, ADS1015_CFG_REG,
++				 ADS1015_CFG_COMP_QUE_MASK, val);
  	if (ret)
  		return ret;
  
-@@ -1074,17 +1073,21 @@ static int ads1015_runtime_suspend(struct device *dev)
+@@ -933,10 +927,12 @@ static void ads1015_power_down(void *p)
  {
+ 	struct ads1015_data *data = p;
+ 	struct regmap *map = data->regmap;
++	unsigned int val;
+ 	int ret;
+ 
+-	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
+-				 ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
++	val = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_SINGLESHOT);
++	ret = regmap_update_bits(map, ADS1015_CFG_REG,
++				 ADS1015_CFG_MOD_MASK, val);
+ 	if (ret)
+ 		dev_warn(regmap_get_device(map),
+ 			 "Failed to power down (%pe)\n", ERR_PTR(ret));
+@@ -948,6 +944,7 @@ static int ads1015_probe(struct i2c_client *client)
+ 	struct device *dev = &client->dev;
+ 	struct iio_dev *indio_dev;
+ 	struct ads1015_data *data;
++	unsigned int cfg_mode;
+ 	struct regmap *map;
+ 	int ret;
+ 	int i;
+@@ -1018,19 +1015,20 @@ static int ads1015_probe(struct i2c_client *client)
+ 		unsigned int cfg_comp_mask = ADS1015_CFG_COMP_QUE_MASK |
+ 			ADS1015_CFG_COMP_LAT_MASK | ADS1015_CFG_COMP_POL_MASK;
+ 		unsigned int cfg_comp =
+-			ADS1015_CFG_COMP_DISABLE << ADS1015_CFG_COMP_QUE_SHIFT |
+-			1 << ADS1015_CFG_COMP_LAT_SHIFT;
++			FIELD_PREP(ADS1015_CFG_COMP_QUE_MASK,
++				   ADS1015_CFG_COMP_DISABLE) |
++			FIELD_PREP(ADS1015_CFG_COMP_LAT_MASK, 1);
+ 
+ 		switch (irq_trig) {
+ 		case IRQF_TRIGGER_FALLING:
+ 		case IRQF_TRIGGER_LOW:
+-			cfg_comp |= ADS1015_CFG_COMP_POL_LOW <<
+-					ADS1015_CFG_COMP_POL_SHIFT;
++			cfg_comp |= FIELD_PREP(ADS1015_CFG_COMP_POL_MASK,
++					       ADS1015_CFG_COMP_POL_LOW);
+ 			break;
+ 		case IRQF_TRIGGER_HIGH:
+ 		case IRQF_TRIGGER_RISING:
+-			cfg_comp |= ADS1015_CFG_COMP_POL_HIGH <<
+-					ADS1015_CFG_COMP_POL_SHIFT;
++			cfg_comp |= FIELD_PREP(ADS1015_CFG_COMP_POL_MASK,
++					       ADS1015_CFG_COMP_POL_HIGH);
+ 			break;
+ 		default:
+ 			return -EINVAL;
+@@ -1049,8 +1047,9 @@ static int ads1015_probe(struct i2c_client *client)
+ 			return ret;
+ 	}
+ 
++	cfg_mode = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_CONTINUOUS);
+ 	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
+-				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
++				 cfg_mode);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1074,9 +1073,11 @@ static int ads1015_runtime_suspend(struct device *dev)
  	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
  	struct ads1015_data *data = iio_priv(indio_dev);
-+	struct regmap *map = data->regmap;
+ 	struct regmap *map = data->regmap;
++	unsigned int val;
  
--	return ads1015_set_conv_mode(data, ADS1015_SINGLESHOT);
-+	return regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-+				  ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
++	val = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_SINGLESHOT);
+ 	return regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
+-				  ADS1015_SINGLESHOT << ADS1015_CFG_MOD_SHIFT);
++				  val);
  }
  
  static int ads1015_runtime_resume(struct device *dev)
- {
+@@ -1084,10 +1085,12 @@ static int ads1015_runtime_resume(struct device *dev)
  	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
  	struct ads1015_data *data = iio_priv(indio_dev);
-+	struct regmap *map = data->regmap;
+ 	struct regmap *map = data->regmap;
++	unsigned int val;
  	int ret;
  
--	ret = ads1015_set_conv_mode(data, ADS1015_CONTINUOUS);
-+	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
-+				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
++	val = FIELD_PREP(ADS1015_CFG_MOD_MASK, ADS1015_CONTINUOUS);
+ 	ret = regmap_update_bits(map, ADS1015_CFG_REG, ADS1015_CFG_MOD_MASK,
+-				 ADS1015_CONTINUOUS << ADS1015_CFG_MOD_SHIFT);
++				 val);
  	if (!ret)
  		data->conv_invalid = true;
  
