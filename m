@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995625;
-	b=BgRPv0g2mkunv0qihCqD4DlLq8Jk25TUoy1gwhbo0j9A4Y5lt7yFy0JWPdxz8vWkrEI9
-	 g/8tivPoEv65OTFWO6wDGKkPFW5TmBIZTuiQuZ60VWvJucYCzVDPVi/GyWXUBiBCgKhcC
-	 5M8pKcva7sCSy9ECrF+0879FeKu8QmHKnRLIhQYLdnkodbsdZYQnT4aywSbqgu88Bo8Hq
-	 MMgG4SlpYQpFqu80O0mt8bmSZzinbMuzADwkzWVYYawmry2MfEvQTCMhcXtgoyXqXS/0l
-	 2l0w2DMKCy1W1xcoFlHauK7NAVjosFawoDFywrmsStwS4K4Zj30hZVeezHkDjJDmRYQ==
+	t=1796995653;
+	b=Yf0zxgUOcwJM/jEknMMdAXE7c/uyYPQ4MOfucpSekH2DoJWOFHPv/j506pXsSKEJlwOn
+	 dBFM9/SA5Sy4A+8LaUHhdVNR6LpSieUcNHCnm+qF06FJKkfzjejeKGvz+ZH+ZDPHgUw9v
+	 uiqYEUTyyGAuyAJhkeG+cwcPaXJeo+TDW+oYrGiC3Hnpnn7lNkntXhvQ9ylEfjpMWH9CR
+	 vXw+oE1iXCPMoV0maLWuMTCL4uiZ2mmc5wHSWYNtyIjXuxgMqZ4CRsAbvaOcW8UmRY5ga
+	 sA5HTuCe5Ib1OMVxlwKKTOhuGMYdhF95Kt63/OpwswPJ6zNKJZQqkvTo4jyE2dInvmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995625;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=wPPkmPcTUF7rPnti4a3q6Ybn3WneIkbPEYd2em1cOSQ=;
-	b=wfFDoN2FiTHDAmPgIXyAttnYxJBKNrzgWwmt+bwN4gv831rhlMySCJqslz62UW7AEByP
-	 HjVcHZq2tkr9imjEe+RVUzgbQB97LrcL8Bq1F7XDC841RaKU9EgbPIzT8ZW7fbfQ6rXOM
-	 QLijGrWtHMqAM9QCx9VWFam9cB7ilpsnvATJLrYtn6uIwT6tYT/WiChaxFxOtYCM8NZKv
-	 ViXG3aODjI54Vu2zbVshBj5PNgnjkAIcNpyjUJ+rvuQs/Uk3+kU2xQF1kbqFchZZ5bBbc
-	 GwP2RxU+geypIQ+OOMRSDMvxyDx2OHruXJaFuAZ9KsSPnsHkBW2M9CJ8d9BQd+t10JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G8oWgPOt9Eyp1Vh7b1P1YnsApn+b/n9iDsdJQRTuGpM=;
+	b=Ds8ZwKDIKbi4N6XxPZ/looLD0z8p/CPJgJRmXx/MMXqjw4rn43yyjDVcAv1mlMe16xTK
+	 b8Eoj0+EPnuGeKrxe7IVJzQqbES6CZ05rKTRawg7VLdpkHNJAHfZzjbeVo9z9+eL+oVX3
+	 594tA4yQFDpHDfwt6pOA9vt1dnigxcyawT70Q2HFInin2x8Y72szZADzEW9X9I6sruVVC
+	 uU4139Mr+qsBZo333/PXqZTkgq8GGKAsdpb1Em7uLCb87a1dSOwtGpv4ApaklqwY1jLI6
+	 hav7/Z00rQa6cKoBjqVjnem394ecrVDx3ZQt6ikFM+jyvkEOhvdcG3cy9OdMXg4/5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YZNue3oN;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8P+cO44;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A280C606A695;
-	Fri, 11 Dec 2026 13:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A280C606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CE9606A686
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CE9606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YZNue3oN
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709cfd292;
-	Fri, 11 Dec 2026 21:26:54 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	dmaengine@vger.kernel.org
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: sf-pdma: initialize channels before requesting interrupts
-Date: Fri, 11 Dec 2026 21:26:51 +0800
-Message-ID: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8P+cO44
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1897021easo787472a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:27:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796995652; x=1797600452; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G8oWgPOt9Eyp1Vh7b1P1YnsApn+b/n9iDsdJQRTuGpM=;
+        b=d8P+cO4428VMYLCnraEb0/iFDcznAjWTFp0xzQz5/Mk844csGxC36vN6TDUdr2sicg
+         GCIViIB96W0mj6fFMLnpLeUgLQC/hMKsvdqrYc0P/8U62envoFq/v8ZzyrINZIVLdcBZ
+         hZpVJcmgal/xlyaQl4P9ySLURsBkavv1gf+w8f6O1n+r/3+GFMXe3GZzvNgcmN0inJ9S
+         /0PGojX+/Yq/QpC4GL/uqJjHWHmfk8z4PDuh5CH5BJZ4dxrLmGaOkJwi3nz1ao3TgSlJ
+         2AY8BAiqWcfP2WZxPm5NbnJQE/SgKjBo1EwD9P6CuWBcESEoS+iemkRMxqCa5v+35kDv
+         OGcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796995652; x=1797600452;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G8oWgPOt9Eyp1Vh7b1P1YnsApn+b/n9iDsdJQRTuGpM=;
+        b=CEw/rpWfyymM0F/rHxQipiLMakA0lBJ4NMkC2iW5GZVp/HU3PXS3hlPH1EoGL1bGnz
+         jzZx+d23XzCVtsxwGwLX5xc1X+WbsaqMaZ3zSBctuxb1x1LC30QwBJzMQF+kdOMBXbMH
+         YDbyBj5/qFL01Mw1HOyP+PNiurzmq6aD416ycRDfeiv0U8mx9ULoB+akR9viPbg+euAb
+         cRSmUWeUefpzXG0dqK0e7QAYUaTNgJWElibJw12fmjWWNp7lvamjki4OkPDaVkJXYdJ2
+         SibLZscpiyJxPAyAo7+iAXJwA8QeyK69RLIHDlHGOKsDbvuA2vptTjgH35WgsTBwuSWr
+         heaA==
+X-Forwarded-Encrypted: i=1; AL+hErHdgsh4uUFa8HsquEJS5Jc3GY1Y5IKFcm21gCTexuWCJiGj+UImfOHC1PmIxXo3wKRVSaCt5w0GwlID+vQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE10E34TMvMTIx7HGXt0wFh44z6DlX8a5yumJra45TAOQsqJKB/
+	hZZL3IntQujbrDAUV4ESl6HoK/MACqh9QqrysV93UUgaAfxMpURkScwE
+X-Gm-Gg: AZFdTZcDQAyqVGPqhr2Qnlynj44Zoec5XLaQO99et/Ze8lFRqFTEAN/rZn+mWFRhULE
+	/soOAh5fqghLRXP0fu7UjVMUfKZ5fYEKLzQPn2jfFgP2HmHnnixr51k3Xd/+PDyY/mxLRodYzqm
+	AKPpR7XeihlmOw133bPjWPVqodW+RTBQJW2Ewy+0FMZHgClv+A44ImoxiXZPCR6kXIBIBSLCQGR
+	7PSI7IwQkvU2QU2fDMseptyYh9mKpRf7lCZqat5pxoxuwfcNRl7fwIghoRxXmF4jzH11KdfRl2V
+	YO1cA19YhboqMB9O8tiPJQ7+jXZNExhek+l9ME2SsJHjkK5hZMZ4Aqg+8VjPNu9NeFkxAQ30n/c
+	536WS0ra19XiMvSIwbGm04IV8gtij+E02rvsthXftCBkHTuVjTf7gy4S4oZpdKC/nVZg8O6G2Us
+	irpx5lUw4GyFM6dfL7vyuc2taDybVy797VtMWuvb9eSlhwYsDMHWUrinhsbFwzcpwyj/bibOR2u
+	5Ykc93/O/j7UYngv39qbBcOHXQ/el+1r9gERy3U9rKSj7qWvzB0XGgooeD0j8q+m2q0QyauCqtg
+	b/mqi2Qt+psDD0BkYt4hu9w2uoAP1DWrfmu1MiAH2kcvG8Iro2rVO2tyWJNSGqcpFlgTqVflfmt
+	5jwLHtOmzL2lvtMTPQbxMkk5sfRTp
+X-Received: by 2002:a17:90b:1847:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b8ba6dafb6mr2099208a91.19.1796995652275;
+        Fri, 11 Dec 2026 05:27:32 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bededf1fsm3921910a91.1.2026.12.11.05.27.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 05:27:31 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/6] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Fri, 11 Dec 2026 18:57:13 +0530
+Message-ID: <20261211132721.18564-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
+In-Reply-To: <8575a24ab8b06dcbea69d0920c476eb28b0b4898.camel@collabora.com>
+References: <8575a24ab8b06dcbea69d0920c476eb28b0b4898.camel@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,69 +110,27 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26549050603a1kunmd526e738dee53
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHh9CVh4YSUtOTUtLSx5NGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YZNue3oNLC+EW51+zV0H+Wgd1PECF8kizXqgPzReKUsrL76Due4tbEyGzF4pAbEh75DOgS+ToJb+jXwCkQgS5ZMJWVfDoTdyY5AUFGErBp06rUJHJceizSD7HLy6aDMpreJnusCTQuCGzbxlatFEpUfa/yHfOnzNXxfKmHu6Ayc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=wPPkmPcTUF7rPnti4a3q6Ybn3WneIkbPEYd2em1cOSQ=;
-	h=date:mime-version:subject:message-id:from;
 
-sf_pdma_probe() requests the done and error interrupts before
-sf_pdma_setup_chans() initializes chan->regs, the spinlocks and the
-tasklets, and before PDMA_CTRL is cleared. A pending interrupt left
-by firmware or a previous user fires as soon as the IRQ is enabled,
-and sf_pdma_done_isr()/sf_pdma_err_isr() dereference a NULL
-regs->ctrl.
+Hello Mr. Eyraud,
 
-Initialize the channels first, then register the interrupt handlers.
+On Fri, 2026-12-11 at 13:56 +0100, Louis-Alexis Eyraud wrote:
+> But since you've sent yours first, I took into account in v4 [1], that
+> I've sent finally today, some of your mt8189.dtsi changes, so it would
+> also simplify your series on top on my series and only have to deal
+> with adding your board devicetree.
 
-The crash seen when the interrupt arrives during the window:
+Thanks a lot, that makes it much simpler.
+ I will now rebase my change on your v4 and drop the SPI and watchdog label patches from my series, so the v2 will only
+have the Tarkin binding, the board dts and the hw prober changes.
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- RIP: 0010:sf_pdma_done_isr+0x38/0x100 [sf_pdma]
- Call Trace:
-  <IRQ>
-  sf_pdma_done_isr+0x38/0x100 [sf_pdma]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
+> Out of curiosity, what is missing for PCIe so you've could not enabled
+> it on your board?
 
-Fixes: 6973886ad58e ("dmaengine: sf-pdma: add platform DMA support for HiFive Unleashed A00")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/dma/sf-pdma/sf-pdma.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I left it out because, I saw the whole SoC freeze when the PCIe controller was
+built in and probed at boot, with both T-PHY v2 and v3. Later, when the controller was built as a
+module and it loaded after boot, it worked fine and the Wi-Fi came up.
+So it may not be a real problem, tarkin has a MT7925 on PCIe, So I will try it
+on top of your v4 and report back, same for USB with your usb series. Thanks!
 
-Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-driver bound to a stub platform device and a memmap register page.
-Injecting the done interrupt right after devm_request_irq() crashes in
-sf_pdma_done_isr() on the NULL regs->ctrl (4/4 runs); with this change
-applied the same PoC produces no warning, because the controller is
-quiesced before the handler is registered. Both the unmodified and the
-patched module build with W=1 without new warnings; checkpatch
---strict is clean.
-
-diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
-index 4770ec3470cb..bb98a6388b3e 100644
---- a/drivers/dma/sf-pdma/sf-pdma.c
-+++ b/drivers/dma/sf-pdma/sf-pdma.c
-@@ -531,12 +531,12 @@ static int sf_pdma_probe(struct platform_device *pdev)
- 	if (IS_ERR(pdma->membase))
- 		return PTR_ERR(pdma->membase);
- 
-+	sf_pdma_setup_chans(pdma);
-+
- 	ret = sf_pdma_irq_init(pdev, pdma);
- 	if (ret)
- 		return ret;
- 
--	sf_pdma_setup_chans(pdma);
--
- 	pdma->dma_dev.dev = &pdev->dev;
- 
- 	/* Setup capability */
+Thanks again,
+Aryan
