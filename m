@@ -1,70 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026609;
-	b=IhBHsltaDToT9ho5gvRHkj/qMFASKnHdQ99y9akIE2b8zZuNMwqDytoTRAkFrPkrCtGf
-	 6UZSxjTfpuV9UjFlE/QMHmLwAIBGv5GdD/ihoxjfDf4W90rDWySZ8Nm9D5YvhY7TOlGzV
-	 /93VUgI/qIMrcFh5fxtQI4KBvvi+bztHttbfoFaJ9mEqFjxeL+IWYCmmcrGHtduFxJFLx
-	 OGsITdzB3ybCwPEzyK1TanSJyWoh5uobXoeHnGe2lvmI16ZDWNAoLSdllocbB7zswar+/
-	 TMeOyqMNI7kEmTSyRyhUnW5ynTD/FzaBrRy23oUjSFjxKfEiV3Rqu3zWNVLG/FdK7qA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026609;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=nhMG3Zq7b+mBsPCjWUMzvEMvorolrapOYIg75yM0KqQ=;
-	b=gVvCGx0VRNtRwfIbKo20WRs8NWW9rtzfaiyGJpBjHmWgkzmjqHyZK12qaIc4JT0ZAjRN
-	 SJ+0vqNE7Ey8wjqXCgGDg0xXnw/CvW1OZDldeSbEJ7oLOhxqeqc0jBRQJQGSGoRGXbIyv
-	 zj/xRW4th16Je/M7yBLIO1Cb/h0Xz0aghC9Y+syw3fBJbkgvBJczjxW5pcQBBO0C1Tz4X
-	 XPeO2+lbukcPt3WDm0BiY8edIZFMH8qDKdd8rcv4nialrMvk2cRPBnJJiZm+zASMrSjEy
-	 ILRRB3zCUCVIKugQi2CPTxU8k6yZQX9IRLr85vqy1CaXXbU7tDHxlwJ5Qur9Od8lsdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=FXFxltE5;
-	arc=none smtp.remote-ip=216.40.44.12
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797026730;
+	b=dtVOC98znw+e1MeczpCxl13LGFPY2JMpA0/cvovIYi2bUz7L7CLu61UDcRynSp+GcG4X
+	 IY7KGsJs2FLo5UGyuRtuEeFnnc95N6BMBzVfjyaf0xBhR7wFEdTGFrwEkJRpkEj+j8e0D
+	 6qT4g4gWW92Dj7/vCr0H/4cVXdU2EARtCs2nWMRy2xmqrBRklLP3ysMCk2Zx6PbZgln32
+	 wMN2awPmCtNKg58O/a2TxNbtdRB30MY4zFWpCrU3afqpgTRQJszrdbarsywo3bfmlDT17
+	 cRSAK3D/I8GdATlzqJK3lLAJta/89r/koZ/4ARNtLhwgQbnmNN6sVbJfkKdf5Pc6T6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026730;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=XVKH62RxPuQXo2/Q5Mtj8KgVg5qFDqlYwkiAIIPyYN8=;
+	b=y2cbNJ8jOgLYtfo5q0nrszAr+da/Xu0prF2K6Gsly/L4QF9axRPbOMr50vND/+An7uzs
+	 mksTls31fDuv0l2F89mRQac2r5prFIu2Hak/oA7yfImMcO0OqdsHc2kzW+MnWwCl6KlCa
+	 QyqcevO1LTo6HTdvdYkONB5PdefTXhzvWSW29hQ0+y4H8ENfbePoA/bITMsC7c+nVbOnq
+	 9g3CNrp5Q4haZlTP3q4shaJs0hOeTzFHicOgE0LKauqw2PrLSOTkn7LFI9Ujdz4mHI/Ja
+	 n5SXAwEEvWkKBjFRQGraCyG2KeE2wm2O2vXzU6EaQvjqWoa4iFJQE7hVW/4abqKfAZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZQzKjjTm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F079D606A329;
-	Fri, 11 Dec 2026 22:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F079D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF50A606A31A;
+	Fri, 11 Dec 2026 22:05:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF50A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=FXFxltE5
-Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id F1ABCA0C01;
-	Fri, 11 Dec 2026 22:03:19 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id 4F97920025;
-	Fri, 11 Dec 2026 22:03:16 +0000 (UTC)
-Date: Fri, 11 Dec 2026 17:03:15 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Lawrence Lin <deduce@gmail.com>, Petr Pavlu <petr.pavlu@suse.com>,
- Stanislaw Gruszka <stf_xl@wp.pl>, Masami Hiramatsu <mhiramat@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Luis Chamberlain <mcgrof@kernel.org>,
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
- <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Krzysztof
- =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>, Yaxiong Tian
- <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, Mitch Hen
- Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261211170315.3a0fc351@gandalf.local.home>
-In-Reply-To: <20261211093604.7a207671@pumpkin>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<20261210170918.983659-1-deduce@gmail.com>
-	<20261211093604.7a207671@pumpkin>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZQzKjjTm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797026730; x=1828562730;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=XVKH62RxPuQXo2/Q5Mtj8KgVg5qFDqlYwkiAIIPyYN8=;
+  b=ZQzKjjTmatHSQnJQOeiLbTbMK6hHywiywtW6o27Bv3EyaJqNDGgYOleF
+   /oVNZwooL4N6NYnfe5FrwD71D+ZoZAZSDBpvW3ab+Yb/naPu7yaixJt8n
+   GUCNZZySU7QvqNwuOIdDSbG6DkRfMypAnnee6m50NYZer4IQRmxOi0ha6
+   aKnlbOmyiOMmfmv/ewDOhQPZPH6Yl4CcujYTnCW2p2OQTZlaC1M9cfJ+x
+   bsBg8X+PTA3nqGUrOEaYRPKGZbbgAozihw1fI2CZbgqqLtFNTZxEKCH7z
+   aT3mnqVeUV9vvp9B4VFo4DEM3R6zaG+aAKmwN5gkx/uA9dZ1mrH0LHtFV
+   Q==;
+X-CSE-ConnectionGUID: DdFnVedUS2W+KZn1aRcKIg==
+X-CSE-MsgGUID: 85icp9gxSh22g/kuHoAVew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053224"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6053224"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:05:29 -0800
+X-CSE-ConnectionGUID: 1gRi1yA9RUiXXMkFCpBBtg==
+X-CSE-MsgGUID: VRjwnbBDQxCP1zjqgaLPeA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15777603"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:05:29 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 14:05:28 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 14:05:28 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.18) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 14:05:27 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qTxdZ8T624AahLsWrxVr8PX33XkvLwGuAfDzvkxQj/lr3JnI3W7RcaABsaww1g6Qk9G0RxTINm/Nt+B3YSmjc0DXhHsyedtyv78U37ezhZbnIeE9cNWaOxv+aymlsudN2UOjL1YOxhCesBs14zdKytb6HVR3WCjbAjij31oqc8O0LjZhV2Rw7nIb/M52h9S9rIJ5AhWrN3hdSSAatryT/0YdwOKkuNVIgEh8Kqj3W/uHsFUHHrCG6JdaNN1sVzBfSlagrvVQM6Lrkkq/KwFnwhiSn1/Uazfah1jhEgjogoyyDECD/sO9cQ3R9dV89N7TkfpvcUhnxmleEpqJD4OE7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XVKH62RxPuQXo2/Q5Mtj8KgVg5qFDqlYwkiAIIPyYN8=;
+ b=NCrjFTfvAPr4YPvjsrkmYqMY86hSrcDf4FSEp25vI8sbXgB+a4Nz5ZwDxAAxPFCZC2CRnHIC20/HSgv6+qFJCaYlliygpIUNkRxAC/lhU9nWEwA0UqBDhMiZHhwZO/lkqHAFXN1oY+TefAz75uEsUE7M99rz1YqMt73Ko/AyCJqdR6JaCkI6SKkt8i3YeXKkDhprgs4K3KjuOkMyXC1C9U1F+NW+XArM9ehh9sfl9fb5N59V2ARZwqGPdP+TfQzEgk4K0ydv1juF+IJDEX4QXl8DaXqoN9eyotMptQN8BnKcP2nXkE7Paukv4EZwj3WT5i0GRZqoBMu6a9Rjh1s3RQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
+ by DS0PR11MB6495.namprd11.prod.outlook.com (2603:10b6:8:c1::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 22:05:21 +0000
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 22:05:21 +0000
+Message-ID: <4b925f1c-484c-434e-aaeb-dce328f3a21b@intel.com>
+Date: Fri, 11 Dec 2026 14:05:17 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v7 0/4] ice: fix DFLT Rx rule handling for promisc and
+ switchdev
+To: Jacob Keller <jacob.e.keller@intel.com>, Petr Oros <poros@redhat.com>,
+	<netdev@vger.kernel.org>
+CC: Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Simon Horman <horms@kernel.org>, Michal Swiatkowski
+	<michal.swiatkowski@linux.intel.com>, Grzegorz Nitka
+	<grzegorz.nitka@intel.com>, Paul Menzel <pmenzel@molgen.mpg.de>, "Wojciech
+ Drewek" <wojciech.drewek@intel.com>, Marcin Szycik
+	<marcin.szycik@linux.intel.com>, Martyna Szapar-Mudlaw
+	<martyna.szapar-mudlaw@linux.intel.com>, Ivan Vecera <ivecera@redhat.com>,
+	Alice Michael <alice.michael@intel.com>, Jesse Brandeburg
+	<jbrandeb@kernel.org>, Patryk Holda <patryk.holda@intel.com>, Rinitha S
+	<sx.rinitha@intel.com>, Aaron Ma <aaron.ma@canonical.com>,
+	<intel-wired-lan@lists.osuosl.org>, <linux-kernel@vger.kernel.org>
+References: <20261202071642.2527605-1-poros@redhat.com>
+ <3891eada-4970-4494-a1c5-9097559e6f86@intel.com>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <3891eada-4970-4494-a1c5-9097559e6f86@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0150.namprd03.prod.outlook.com
+ (2603:10b6:303:8c::35) To PH0PR11MB7710.namprd11.prod.outlook.com
+ (2603:10b6:510:298::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,63 +149,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4F97920025
-X-Stat-Signature: 15wg3fbd6swxc1cgymkfkexhkkmqbtjd
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX184tbUFJ+U33JDUNzF4MGOR4qQ9L4kRn38=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=nhMG3Zq7b+mBsPCjWUMzvEMvorolrapOYIg75yM0KqQ=; b=FXFxltE534cJQ7bgcejW9MuV7w5xAUfC8YXBOhFWAD5hY3hwpHpj7JWvWBT1MGnt5obOyZrPdaW3Apfb/xr3gtQ0KdsnjSSJephC5wiTM1YGpELhY3H6VQZ2E419O5lFKADr2KVFdiPAk+mZzWIFM8Lc62gsSzBufRwWl6/j3lM=
-X-HE-Tag: 1797026596-606150
-X-HE-Meta: U2FsdGVkX19lZTHSssuAL4+4XDDUC6+j8c/TAJazVsO094eRPzWCQwVnKHRxatUaFGgPa+5mdQwCq3rfic1h3Z9vMXr7S1XGsz04C4BlVpAlO7i9C6Ndtkr1i7V+cTFKrqVwP4eFcdzCcrnLOvfa6uJh5ChqCyS5zZNmNwxCdR19OIWL5cZrRzgsi97aug0DGPJFnjkcWL7sAKqJK7UWMMzCzjYXYqs+Q/hWAr4PMAX6jMk7GteiqstNKj3jC78MKV/r6tAAp4JtboOb2GeiU/RjDBvyH8pjWdss926gHYc7aeVynoS9PPFBfU32Ct1LCr9twbi26ljYMl4c/9BwVCT05gFebQS/
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|DS0PR11MB6495:EE_
+X-MS-Office365-Filtering-Correlation-Id: b55f26e0-7bf9-4e43-8a51-08df57d2d970
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info: HePl8Zwyn82w9uzw9SkoVOmgknBDvwVn2oJuAhwdNAVAaM6X5vC7klsvucx/tU9oQVN9VBSSaKt4vUSMAj+aVDZRs44mqK83p9lqX2NfTyxAz3DO2BT16XK8BLPBcX3VRl2CXnPjkuAx0m0ZoulWz9NTv4EA/q8ggPfAFn2ydniJSnL0yaQfY6+dagLWJHFi9oNVd1aBohTqrIB9hGdv/Pnt1VwQNU8PYidjFtnXpSyHdg20q5UTJHgW+TYttU+XIdNdmBoQ0t6s4Of2kSb4RuptVvW4tzpqfjpujmwWP6S6QFTOMxT9/DaiaRZS+wN1cj5AcRxl7CIGCVTfDOwOnOvvknoyU7fTjj7q2y6UbavKhAwYYHxx244QZhrVn8YJCwyiNdSS1V+UidaXgvKtzg7Kcu9AVCvt2/yBrNccn0WhfkC78vAMnEGkpq4ceNRzQR5uUIJfUNLJoBUoq7Uffp205j/w/fddKQNcDS4rZYfdoHv4M4hVcC3tTbTirpgHWnNzgns33/sDMGRU3KcxiUxzZLJIu/XLr//Ny3MVpxRn9+Qi76szOwP0CbhzGMnHA9n6F0oNiW9NdrKwAzPY0QlPIo4BNANV6jyc5lUD7yAL7fkB56bUJJVzTB74lhpfkdpqYEe4WhVyndVJT4MFOEDbEkWmfbHHJPeFx0oxkqo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SkVWYWpjWm1pY0I2NkpRb3Y5SzVJQTRNTjF5UHdGYWI3YkMySzJNVXhOeDho?=
+ =?utf-8?B?ZGduS0pidDhPbFBKNVk2Q3VEcmI1cHJtRURhUjcxSk1EWWFiUEZVSGtJNXh2?=
+ =?utf-8?B?a094cVl2R3h2SEFhU0dESmJWRW9xNGQwMFpkY0tNWm9iZjJraXNIb0VIL1ZK?=
+ =?utf-8?B?WGhkVGZmK21LOFFURHVJQ3FFNVJ4ZWdSQVR4NE0vZVBXOW5sc2VqYXU1NVNO?=
+ =?utf-8?B?TCtpWm1ERGR0M3MzL1pwWmdlMHp5NWE0TmdBNFo4UkVTQ1JjNkFqWXoxeFRE?=
+ =?utf-8?B?eFpUQnhRdERBWElVN0VXcGh0eFNiZjQ5NTV2REludWhSMUxMMEJhWDVFVG9E?=
+ =?utf-8?B?TXhrTkpuS1VVR1FyTEt6NGM1K01YT0FPR0JIckdMZHBwam5oTktlbEpOZUtE?=
+ =?utf-8?B?UWRXOVI1U2tVNlNGSXVvLzBRQ25nV0o5bFZjbG1nWHJnK1N3VThTVGExcEVM?=
+ =?utf-8?B?eXJoYURUNTdhRWJLS1U1UjhWOXlnN3k4MCs4VHhseTVlVGpnOU9qTnkxVUdH?=
+ =?utf-8?B?K0dTVVI2clpKWnZ6WjJac2lQTjBtODVYaGFVUHJUREx1THNoOUNCd3dyVU9N?=
+ =?utf-8?B?SHJZaW9WcTd3TjNQUTNQamVsYnkzcUNaVnFzNnV3ZHMyVmMxWDNDYnFXczJT?=
+ =?utf-8?B?VVF5NGp4eWZPdVhwMUV4eVRUaENjZWpWQUlhWlpQSzJRdmJGRnE5UUQzdzhV?=
+ =?utf-8?B?cmdSWXhuYTBpQ0tUNHl0ek85Z1RrRE5tMVR0V3NGdDBWYzVJUEpqcXZTVHFp?=
+ =?utf-8?B?NSt3UEZQSk9XSWVtTW9KUHV5SzliVThyeW01cE5vV3M0V1NaK2JYbTlDRWhE?=
+ =?utf-8?B?SVFlcHcxSk9sSVNMUUpOMWR2VHZhaVNGQWFOcEhZMHhUQWxpUVVKeGpBekdk?=
+ =?utf-8?B?NzM3MUNzOE8rMWZrYTU4ZTk4TzZEL3ExY3lMY2Z1cmxwcURlQmp3Q3ZQaDlR?=
+ =?utf-8?B?aGRsTnRTL21lK2NpWGFYMXpmYTlNK3JGbHRBM0pxdytxWVM1TVJjeXJYL2JF?=
+ =?utf-8?B?OG5hNThvVURRdEZiVDdVVmdmT0FwM01oZFJiMHRGTXNJZVFHSi8vdWlNOGd0?=
+ =?utf-8?B?aVQ2dWRPSGx4TnR6Ym1MaFhGOXpqTGxKUmZyclhPSDQrYk92ZHpHRjNDZGlV?=
+ =?utf-8?B?SEJTNUtITDl4aFM4NUJHWnVRZHEvRTIydHZBY1lNY3FTK0gwdkxxMFN3N3dJ?=
+ =?utf-8?B?cjVyMVJKR2kwcjdBTXZQdjRsWmh0a0I4TG9aZklMdXlaYlZXcXRNbmNwQjYy?=
+ =?utf-8?B?cStPMVZIOC9Ud3pwVzA1VmpLZjM5ZFN4aG96NnJrY1EveCtHY0kxTkRFMmll?=
+ =?utf-8?B?WVozZDR4Nm0ySnBndlJ6ZEdFZUpWK09WM210ZmU4UlhJS0ZxU3lDU1VnSDFE?=
+ =?utf-8?B?dGZnd2ZtOS9OR2NiYnQvTDVIb3NXUEp5ejlBVWh5ZEorV1RwNUcvS1kvQTUy?=
+ =?utf-8?B?K2xFN2d1S0VyZmQzUHVkSnFJeDBGanhERFJ2VjFSTFYzK09PUzViZUNtazI1?=
+ =?utf-8?B?eWNlWFpKR1RJczhUZGRyUlpYRVgvYmQ4aUU3UlN3NHl2WmJjdytwTHc1aDBh?=
+ =?utf-8?B?WXB5WCt3d21mT2R1Q2xhMTRuR2htelplZ1RUZHVId0Q1Qm13VWxtYStGNlFv?=
+ =?utf-8?B?Q3hwTzhTSHBoVWtRaTNIM2NlWGpLQXlLczVpdUlIUE95dGtib0xaSFA3WGJ0?=
+ =?utf-8?B?QzZ0d0Rva0M5MWtuNjE5aURXRmNLN21aTTVLanViZVRLbEIycnp0LzhKVjVB?=
+ =?utf-8?B?RDJQQnVNYkRHYUhWR25XZU4vc3FZM3NTa2szcDVLUFYrRTB0ME1VU3Q0eER1?=
+ =?utf-8?B?QmQrdC81eUVzRmNqRlAyZmJ4WW54ZDJDa3B2dE1DbUVKR3Q0cXVadjhQcDJJ?=
+ =?utf-8?B?UXNHQ29ZOEhtVEhCbjJJZ01SN2oza2s4TXJtQkFzNWFidlk0SVJBdHh3OUN2?=
+ =?utf-8?B?L0hkVzdwUDhHQWhuK3R1VG92N0NaUGFkOGpPTjZCY0RsVUZDb0tXZXhlSkd1?=
+ =?utf-8?B?eXVVSHF5Q0RJQXlZTkFoeTZZeXdHaWVmRmZFdE1KRVo5ZXdxUTJCZDcvT3Z6?=
+ =?utf-8?B?WFZ3RlZtRHFRT0Y3ZTZSQ3JhL28rRktPRHFKZWdDd1RKTFdZbGhkZjFMTUV5?=
+ =?utf-8?B?RldEQ1FVS09Edk13eW9Vb0VDbEs0RzBHdXAxK1pBM09IRUhsRUM4VVl2Rjl1?=
+ =?utf-8?B?YmFwdlpST0FnMndHaFNGS0F2eDFCek42OGJEaWpKOUx4V0VqR09Qcjk4ODRD?=
+ =?utf-8?B?by9IaEdTWFI5VWREdXkrcEdqTXNIemV1UzlsUWo1S2c3UTQ1MVZ6ZmFtbk5y?=
+ =?utf-8?B?RXRMa2xyNTlOWWNqMW9uc2lJMytzSDlsSDB5ZTdkZUJ3NlpGVjd6VUR2YzRP?=
+ =?utf-8?Q?cTrGzchz5kfVCTms=3D?=
+X-Exchange-RoutingPolicyChecked: QdtDpNHPykoPJbnUUDrnXH2GZXMH+N9TaxROuVl4P5aWNmCPejqcV6BktWUUiix/J5p1HPFjNlwxW9lIer/frp0eDSrLl2eYMEi4r0E+HF5w3M04K41KhoAHcvFxibHCBN7/ltIgWptRmxFqYe77U0chO5LoD8xvXK31zzvUsf4RS4q4Gc3UqPXUJR9imNnWudbz3pdCjIWxTuU/Cx9s6zPv+LEPVUMLYv0LIQWWgh8jKW0Qhr2d1SO9nxI5aV0K1Brxh7O7HE+f9GpXC9d0BWfUUDjLIcd7R3L9VdpM0WxqsyFzimWzdN2t6/m5YzBh+v/yjyYglRz4UnzINjhC/g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b55f26e0-7bf9-4e43-8a51-08df57d2d970
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 22:05:21.5291
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nwjV8wzJzu9OPXcAEh4iIh4XF8cf718kNTZCY/ZROnaW4/TUJ0BAHvWBhQZ9wqz0J2ZV2hrw2hUAsR8GcZNlmEdXWDGBVxLKdDW7twViZeU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB6495
+X-OriginatorOrg: intel.com
 
-On Fri, 11 Dec 2026 09:36:04 +0000
-David Laight <david.laight.linux@gmail.com> wrote:
 
-> On Thu, 10 Dec 2026 11:08:45 -0600
-> Lawrence Lin <deduce@gmail.com> wrote:
+
+On 12/11/2026 1:46 PM, Jacob Keller wrote:
+
+...
+
+> Not sure my address is accepted by pwbot (yet?).. but...
 > 
-> > They differ on a module whose local symbols were stripped. After
-> > "strip --strip-unneeded" amdgpu.ko has no symbol for 8234 of its 15957
-> > ftrace locations:
-> > 
-> > - for-next disables those 8234 records and lists them as
-> >   __ftrace_invalid_address___.
-> > - v3 zeroes them along with the weak ones, leaving 7723 records. This
-> >   is what the sashiko review of v3 pointed out.
-> > - The build-time kernel keeps all 15957 records, as the weak ones were
-> >   decided before the strip (kvm.ko still loses exactly its 18). But
-> >   with the check gone the 8234 are no longer disabled, and reading
-> >   available_filter_functions hits the WARN_ON_ONCE() in t_show().
-> > 
-> > So deciding at build time is the only one of the three that tells a
-> > weak function from a stripped static one, but ftrace_module_enable()
-> > then still needs some answer for records without a symbol. If it keeps
-> > the check for them, it is back to what for-next costs at enable time,
-> > and the build step only removes the placeholders.  
+> For the series:
+> Acked-by: Jacob Keller <jacob.e.keller@intel.com>
 > 
-> Just zapping the reloc type a build time doesn't work.
+> pw-bot: under-review
 
-Why? If they are unused weak functions that code will never be executed.
-Why do we care if it's updated or not? We just don't want them in the
-ftrace tables.
+Following behind this to make sure it registers
 
-Or am I misunderstanding something here?
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 
--- Steve
-
-
-> The full list of relocated mcount_loc addresses is needed to patch out
-> the calls to mcount.
-> For x86 the 'call mcount' could be converted to 'cmp $mcount,%eax'
-> (both are 5 bytes) in the .ko file at build time.
-> But that won't work for calls that aren't in .text or for architectures
-> that have absolute addresses in call instructions (nios2 at least).
-> 
-> I wonder if some of the work could be done by the module loader?
-> It has access to the entire .ko file.
-> (I've not looked at the module loader code.)
-> 
-> David
-
+pw-bot: under-review
