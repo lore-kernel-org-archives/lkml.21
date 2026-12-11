@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999194;
-	b=RLRkkViRf6hlgjLvcBjRewt/d5Oo/DDzYWkKJMO6qQB2tOoCcuveJtHO6ddZfqWstQi0
-	 pjXy+GJxXH6tPPYbOReALKDDjFqa+lBfzA/XbhWiWZO/xjwAoqd89qm0MRBIy5qaKayNG
-	 QdextASKqLbdJJdFVSi0G+kGNwAJJNxDuvCHYbmlIL1I7UgZ6FIspAuDn9sL93E2xUJ99
-	 7msFKOxEiWpwJZW9NdlnKwt1gdc8RJlOtGdxjztIds35KlpkkCnyog0iG7eUqnC5YxyAY
-	 oTLquJufccq0nra+mWRMzeErrGNZ0lxX0xCeIpMVfV0tnFR9xAyPk0mD1AvSXfVUuKw==
+	t=1796999190;
+	b=x0WoYke7oTUARIEF6GLPmSRtCSv9iob2asPhKWOEwE//EmnOi+LA6X4QOQDfTVOClg5x
+	 MM3im0qa65p0mD51mlFdEeVLY7B9MRoOItTYIbx4Vxav6CknrZufnLtGV9UNwqu+1l2TB
+	 x0J5I+YMkLk9/5CKsQekJzBf+64X5mk4gsa4kVtaeXELuhf1ImC85NH48wR9UYcC76JWQ
+	 TKLz6zQMY0rOpsP5VgzxRGSCTdFgOw+X9V3eNLBOJpeKD7IqyEilR3xZ+pNSQKZgJaVZ3
+	 NpeQ2/w4U7KgQmznjsBU6L8w45aaUQazchFNVEoNJZT+TJKQZIJ/ovx89EMngxZipGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999190;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=qiDJucl0/7xz/3SQZHFKQbi91xB9fxpQ/A87HXBQ7yw=;
-	b=dK+VMtYft7i+NMpCidy8vJjPY8KdSRjTH1vVow+p4HKheyJnBrtt7sHQHVhkhOyi9BYs
-	 7SvWXAu4JHKtJ4//OqV+vsQiPwee2p3h449nW9wKb4Y0XQwtVR3d6rtYSCZOhcEkR670E
-	 hoCuEJSVS8Wi+D5v3iGI0qzk2KFn83tvNv1HbWtxVAWM936Bm6YWxNOsjL1bi8Gs5yiJt
-	 5zTnmUOTaANTbeTF9vJQZMzvgdrzowxaIB37bIbl4MnF5+2RGbu47wnbYAzxf66iMbxoU
-	 Ue3vcp7ZOtDSvLnVeTL7aV8EID+tY9yeY4zgAtEsM4hpsIXG/BLH72mERKaspcCzsAA==
+	bh=IR9xS6KT/tbdSCGrSu4gMCXIeIsj01WdVDpT3CFGIpA=;
+	b=4NxIXLuojRig7DF+FS1S7FeKdEqhPB44tW04NjP8lX9XDDk1GrT0CTiHtMr5RrJdaGiq
+	 /T+qSmvGZuCRdIDCkjMd+4705txhUwS/NG9VARQX6PBNCblBs+l1a1qs62C5CdPqO+sir
+	 bIXl23Ox7S1T7xxCiykfeN7ANifvBJwxooIMp/KShxwNeNqI70IueDscMAp3Ln3d0o4zE
+	 LS/aC02+ZORiTQhxAqsg69qs5BZmq46zqGYwurcbnbcJBLMZUh5tNT477+ee6lQ1ag8MW
+	 TiN3ng+G6N4+EfWs1kuf+ukA1e63ZW15GDkdvQm7Oz7JkvpYPZZ9yZprYXHJHeNfjDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=R1n8UBAw;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=badEmzRu;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EE6606A68D;
-	Fri, 11 Dec 2026 14:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EE6606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3E7606A338;
+	Fri, 11 Dec 2026 14:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A3E7606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=R1n8UBAw
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=badEmzRu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796999192;
-	bh=ipXvc/rIe9VQhCuMSjQuK7cgI/Q/Q7yuxrXl4G1Gj6w=;
+	s=mail; t=1796999188;
+	bh=HrzyAKwObBefCm3RXFucoVoHH0sCN4Zfz7RA81UxRjc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=R1n8UBAwzodBuK/aWQ37DoUkCjjKD477hZPIaPbb1etbTSnMuWvAuqMPdvinw8q1X
-	 XIWqwg+53D9TldCsAmaDEbVLqGWXyyy7RetQ1YAmQPoeDOQ4F9WVJzhZ5taOgWjaKj
-	 vqz/lj3vkGjxRT5vjRDyCayG6hwwOyaKWleB2qX+lh6Qe7XGgf+aC8q+vb3/CoDzN4
-	 Ac8z0Xs/rb+zcgwqR8Phfem93eTP6X7zvlCWnoHmnL4XVbngo/Wwu3ip5FUsr0Ybxd
-	 9P7q8zPBuTWTOn3SWAA1pFgY3zLL01cepQXH4tP8iRh/9acGdpm3/jmserMdMDxQbr
-	 o4RAJGmaKxLKg==
+	b=badEmzRu3dkk2AWug81F/Au8Qv/GI3AHf5UhgkxkLPIIiSyLpOR2FRRcWoMx/xE6u
+	 gKhay+RTCLfgJDwISZidy1sZmcCQ/JWQpaPe+OblQq5xSz4KOMvUKG8pf1Harvi0h7
+	 A2cY9d1zAqfmFg9G8UgqHhkUyJ4FHNjnh8zQ9mxZf9cRo/C86ADMxiPAnqibSIajMm
+	 9r6jHTIpo9GKUEaKEvoPtfm0VppvHgu6OfKE0ycxqjuhoyPQZeI1YDNnubHIl0fU8i
+	 1UUpnPitjICWnwWqPGR4F8tH7Pi8Verne6dU3a0ss1UYycvsOh6Zel6rwF3xphxv4U
+	 vwliV4Jl+N1/Q==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 15AAD17E0E71;
-	Fri, 11 Dec 2026 15:26:30 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E5A3117E0E6C;
+	Fri, 11 Dec 2026 15:26:26 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Fri, 11 Dec 2026 09:26:10 -0500
-Subject: [PATCH v3 5/6] media: rkvdec: Use a global IOMMU domain for all
- cores
+Date: Fri, 11 Dec 2026 09:26:08 -0500
+Subject: [PATCH v3 3/6] media: rkvdec: Use the DMA API to map SRAM RCB
+ buffers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-rkvdec-multicore-v3-5-4046795546a1@collabora.com>
+Message-Id: <20261211-rkvdec-multicore-v3-3-4046795546a1@collabora.com>
 References: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
 In-Reply-To: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -78,158 +78,101 @@ Cc: =?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>,
  linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, 
  Detlev Casanova <detlev.casanova@collabora.com>, 
- Lukas Splavec <lukas.splavec@puresig.cz>, 
- Arun Iyengar <aiyengar1990@gmail.com>
+ Jason Gunthorpe <jgg@ziepe.ca>
 X-Mailer: b4 0.15.2
 
-Rockchip SoCs like the RK3588 have multiple independent decoder cores,
-each with its own IOMMU. To be able to run a job on any core without
-having to remap everything, buffers must be mapped in each core's IOMMU.
+When an IOMMU is present, the SRAM RCB buffers are mapped with
+iommu_map() directly in the device's default DMA domain, using the CPU
+virtual address returned by the gen_pool as IOVA. That IOVA is not
+reserved in the DMA API IOVA allocator managing the domain, so it can
+clash with other DMA mappings of the device.
 
-To do that, we use rockchip iommu domain's iommu devices list.
-With that, one IOMMU domain can be mapped on multiple devices, meaning
-that each call to iommu_map() will flush the new mapping on all devices
-in the list.
-The IOMMU domain that will have all devices in its list is the first
-core's default domain.
+Use dma_map_resource()/dma_unmap_resource() instead, so that the IOVA
+is properly allocated when an IOMMU is used, and the correct bus address
+is used for the device when it is not.
 
-Another domain cannot be used because VB2 allocates buffers through the
-DMA engine, which uses iommu_get_dma_domain() to find the domain to map
-buffers through.
-
-The IOMMU restore function can still work as before, but needs to be more
-explicit in what domain to attach the device to.
-That is because detaching the empty domain will reattach the core's default
-domain, which is wrong (except for the first "main" core).
-
-The RCB temporary buffers are allocated in a dedicated SRAM, and each
-core has its own SRAM, so the mapping for each core's SRAM is added in the
-global domain.
-
-Everything else is mapped through the first core's default domain, making
-the driver write the mappings on all IOMMU cores.
-
-As only one core can be bound for now, this is a no-op: the global domain
-is the main core's default domain.
-
-Tested-by: Lukas Splavec <lukas.splavec@puresig.cz>
-Tested-by: Arun Iyengar <aiyengar1990@gmail.com>
+Fixes: e5640dbb991c ("media: rkvdec: Add RCB and SRAM support")
+Reported-by: Jason Gunthorpe <jgg@ziepe.ca>
+Link: https://lore.kernel.org/all/20261118195130.GE3115493@ziepe.ca/
+Suggested-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    |  9 ++++-----
- drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 22 +++++++++++++++++++++-
- drivers/media/platform/rockchip/rkvdec/rkvdec.h    |  1 +
- 3 files changed, 26 insertions(+), 6 deletions(-)
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    | 32 ++++++++--------------
+ 1 file changed, 11 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-index f428c4aafe7f..54f888403c8a 100644
+index 039e575f4fbd..359a16fe13cd 100644
 --- a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
 +++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
-@@ -11,7 +11,6 @@
+@@ -9,7 +9,7 @@
+ #include "rkvdec.h"
+ #include "rkvdec-rcb.h"
  
- #include <linux/dma-mapping.h>
- #include <linux/genalloc.h>
 -#include <linux/iommu.h>
++#include <linux/dma-mapping.h>
+ #include <linux/genalloc.h>
  #include <linux/sizes.h>
  #include <linux/types.h>
+@@ -63,7 +63,6 @@ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
+ {
+ 	struct rkvdec_dev *dev = ctx->dev;
+ 	struct rkvdec_rcb_config *cfg = ctx->rcb_config;
+-	unsigned long virt_addr;
+ 	int i;
  
-@@ -76,7 +75,7 @@ void rkvdec_free_rcb(struct rkvdec_dev *rkvdec, struct rkvdec_core *core)
+ 	if (!cfg)
+@@ -77,11 +76,11 @@ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
  
  		switch (cfg->rcb_bufs[i].type) {
  		case RKVDEC_ALLOC_SRAM:
--			dma_unmap_resource(core->dev, cfg->rcb_bufs[i].dma,
-+			dma_unmap_resource(rkvdec->main_core->dev, cfg->rcb_bufs[i].dma,
- 					   rcb_size, DMA_BIDIRECTIONAL, 0);
- 			gen_pool_free(core->sram_pool,
- 				      (unsigned long)cfg->rcb_bufs[i].cpu,
-@@ -135,7 +134,7 @@ int rkvdec_allocate_rcb(struct rkvdec_dev *rkvdec, struct rkvdec_core *core,
+-			virt_addr = (unsigned long)cfg->rcb_bufs[i].cpu;
+-
+-			if (dev->iommu_domain)
+-				iommu_unmap(dev->iommu_domain, virt_addr, rcb_size);
+-			gen_pool_free(dev->sram_pool, virt_addr, rcb_size);
++			dma_unmap_resource(dev->dev, cfg->rcb_bufs[i].dma,
++					   rcb_size, DMA_BIDIRECTIONAL, 0);
++			gen_pool_free(dev->sram_pool,
++				      (unsigned long)cfg->rcb_bufs[i].cpu,
++				      rcb_size);
+ 			break;
+ 		case RKVDEC_ALLOC_DMA:
+ 			dma_free_coherent(dev->dev,
+@@ -145,29 +144,20 @@ int rkvdec_allocate_rcb(struct rkvdec_ctx *ctx, u32 width, u32 height,
+ 							SZ_4K);
+ 		}
  
- 		/* Try allocating an SRAM buffer */
- 		if (core->sram_pool) {
--			if (iommu_get_domain_for_dev(core->dev))
-+			if (rkvdec->iommu_global_domain)
- 				rcb_size = ALIGN(rcb_size, SZ_4K);
- 
- 			cpu = gen_pool_dma_zalloc_align(core->sram_pool,
-@@ -148,9 +147,9 @@ int rkvdec_allocate_rcb(struct rkvdec_dev *rkvdec, struct rkvdec_core *core,
- 		if (cpu) {
+-		/* If an IOMMU is used, map the SRAM address through it */
+-		if (cpu && rkvdec->iommu_domain) {
+-			unsigned long virt_addr = (unsigned long)cpu;
++		/* Map the SRAM physical address for the device (IOMMU or direct) */
++		if (cpu) {
  			phys_addr_t phys_addr = dma;
  
--			dma = dma_map_resource(core->dev, phys_addr, rcb_size,
-+			dma = dma_map_resource(rkvdec->main_core->dev, phys_addr, rcb_size,
- 					       DMA_BIDIRECTIONAL, 0);
--			if (dma_mapping_error(core->dev, dma)) {
-+			if (dma_mapping_error(rkvdec->main_core->dev, dma)) {
- 				gen_pool_free(core->sram_pool,
+-			ret = iommu_map(rkvdec->iommu_domain, virt_addr, phys_addr,
+-					rcb_size, IOMMU_READ | IOMMU_WRITE, 0);
+-			if (ret) {
++			dma = dma_map_resource(rkvdec->dev, phys_addr, rcb_size,
++					       DMA_BIDIRECTIONAL, 0);
++			if (dma_mapping_error(rkvdec->dev, dma)) {
+ 				gen_pool_free(ctx->dev->sram_pool,
  					      (unsigned long)cpu,
  					      rcb_size);
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index b1383fa601f2..200016e5ddaf 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1424,6 +1424,7 @@ static void rkvdec_v4l2_cleanup(struct rkvdec_dev *rkvdec)
+ 				cpu = NULL;
+-				goto ram_fallback;
+ 			}
+-
+-			/*
+-			 * The registers will be configured with the virtual
+-			 * address so that it goes through the IOMMU
+-			 */
+-			dma = virt_addr;
+ 		}
  
- static void rkvdec_iommu_restore(struct rkvdec_core *core)
- {
-+	int ret;
- 	if (core->empty_domain) {
- 		/*
- 		 * To rewrite mapping into the attached IOMMU core, attach a new empty domain that
-@@ -1432,8 +1433,14 @@ static void rkvdec_iommu_restore(struct rkvdec_core *core)
- 		 * This is safely done in this interrupt handler to make sure no memory get mapped
- 		 * through the IOMMU while the empty domain is attached.
- 		 */
--		iommu_attach_device(core->empty_domain, core->dev);
-+		iommu_detach_device(core->curr_ctx->dev->iommu_global_domain, core->dev);
-+		ret = iommu_attach_device(core->empty_domain, core->dev);
-+		if (ret)
-+			dev_warn(core->dev, "Cannot attach empty domain: %d\n", ret);
- 		iommu_detach_device(core->empty_domain, core->dev);
-+		ret = iommu_attach_device(core->curr_ctx->dev->iommu_global_domain, core->dev);
-+		if (ret)
-+			dev_warn(core->dev, "Cannot attach global domain: %d\n", ret);
- 	}
- }
- 
-@@ -1724,6 +1731,8 @@ static int rkvdec_core_bind(struct device *dev, struct device *master, void *dat
- 	struct platform_device *pdev = to_platform_device(dev);
- 	struct rkvdec_core *core = platform_get_drvdata(pdev);
- 	struct rkvdec_dev *rkvdec = data;
-+	struct iommu_domain *domain;
-+	int ret;
- 
- 	if (rkvdec->main_core)
- 		return dev_err_probe(dev, -EBUSY,
-@@ -1731,6 +1740,17 @@ static int rkvdec_core_bind(struct device *dev, struct device *master, void *dat
- 
- 	rkvdec->main_core = core;
- 
-+	domain = iommu_get_domain_for_dev(dev);
-+	if (domain) {
-+		if (!rkvdec->iommu_global_domain) {
-+			rkvdec->iommu_global_domain = domain;
-+		} else {
-+			ret = iommu_attach_device(rkvdec->iommu_global_domain, dev);
-+			if (ret)
-+				dev_warn(dev, "cannot attach global domain\n");
-+		}
-+	}
-+
- 	dev_info(dev, "Registered core\n");
- 
- 	return 0;
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.h b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
-index 36eadcfcabdb..baed67cd5be1 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
-@@ -147,6 +147,7 @@ struct rkvdec_dev {
- 	struct mutex vdev_lock; /* serializes ioctls */
- 	const struct rkvdec_variant *variant;
- 	struct rkvdec_core *main_core;
-+	struct iommu_domain *iommu_global_domain;
- };
- 
- struct rkvdec_ctx {
+-ram_fallback:
+ 		/* Fallback to RAM */
+ 		if (!cpu) {
+ 			cpu = dma_alloc_coherent(ctx->dev->dev,
 
 -- 
 2.56.1
