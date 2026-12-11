@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984288;
-	b=Pf+2k2GubrPtC3pH+fHaiiChqfipjnyr6gbBY/Ndi8A8QFzIllm9rMPtB7XrF9FOg6KG
-	 /YbbASZUUw7+FgUjEt6Wt2ENIhKkm9M1c+NQTVq5xsyxkca75ah514PviVvkPXqiP7SYG
-	 ScWftKYg9Yiq7hmzYhVNbmNxSH3S2xORBfyDO+7tRWrZaUvnl433GyBOmwYdEzMpE7Fnr
-	 XWHcQy+1k0uWVl0vK/5/r44/WYejSHNcEddlMXjHM6HgwJKQBnYjYCD1NU2Mii0+qyKTE
-	 9yyS9qm/xmNHjtiM2O3SjqQQvUL1zgO3OIg9TEN9HeG92cxxGMeWkEStA4pyGtbUM1w==
+	t=1796984324;
+	b=auSJOZDgkaM7iwuT/Wry1bQxjRbptgLYrSMhEgLhyy6bX7JfREd47vxtIrlC5ci3gxIu
+	 eAbHU1MFkU4QPqWItMaQ+Mf7G/snXloS582A22rfn+7XU7IyaMY5buYLKbhz3p8gbjPlC
+	 Xu8F4EPbt3/WmmIe49d6Wtz2rrSpxV8AGnewaf82PTaPldRnNXANdMeCYTNzu45xtpfuQ
+	 WZYXknmKlFSk++WGC97ZZBE4tCXUVfDe1/IFVwX8jS5tpflARKDG95/Xdn120HvTmkBNh
+	 P6B03+hBYDVoJD3MKh+cKnYGjxTV8FX79a7hs67iU6fw4Hm3gs2iAz2YWh9BdlSmEaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984288;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Yyfk8X7hQAsUD9G+4fe4CzUE4boCyIRsCV8/4Z21Gnc=;
-	b=r89n4awoGOPmFSboFQYycFZAgdrdK+q2LdmeUdRJlOZmGf7qFfzzGvyLxPniIwJO6VLv
-	 rfd5wwmk8X8L2Ecad7SJxkHqbYd6qxyEpa+SUiYp4WlwBOsFv53fk+BhKTGbNpDcY8FgO
-	 elin+MYpI8pW9AUaCc4QChjVZjQTowbAFBZ2S9CrtdhGY9jiBzl3iPOrYpdJ2zzEtKVP+
-	 PSHhfd2qgPYFN1aEGOtgXWIqXI8Mu878+0ApWS5ENOwF090N2Img3cWa9quoAlU6djbLj
-	 rlDlLiUSnTiGYD1Vz99O5d1D9jJczVhtG8vNiq01wo4QR85VthuOgLaqqGNFilqkHHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984324;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RLZKtQVDayeaT/Xv+dFUHEiFgrFGOOZWOykOrk8i7Zg=;
+	b=vOJJ6rlNZcBXudAnLm/iOjE8rpVXOTn6Ocda+2lbWycF+Xg4XV5qrPcua7b2qFScaki3
+	 gJ4DLiQlJP1Upt2DY9ofthsZlncsepRjDpTRN4gfal65fPu3Aa/x/XgFeFWAXAlmEehCL
+	 Vo6t30oQv2VIoAYiqrID5hl4rPMb7h3uLsYWFTAKibXHooutC9Pcek8VK9P8SfPEnpn1R
+	 QRRuLssqllgFfW6BEYLA/6QBDH5+b6AKdwGIObOuAFZh0E9qlyd7z23yUM6TM8DZlKQQq
+	 +wIf5A5qIJuUH1CSEdt9K6hK58Gri62LJRPEa9CSsF6kK4FbQxpX3sBSksVr9y24HQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gpmaNV2D;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XwkBtN1W;
+	arc=none smtp.remote-ip=79.135.106.28
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623F8606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 623F8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F72606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gpmaNV2D
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so4662235e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:18:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796984287; x=1797589087; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Yyfk8X7hQAsUD9G+4fe4CzUE4boCyIRsCV8/4Z21Gnc=;
-        b=gpmaNV2DncLuKJnipBadNbJyV7ZbblDi5SwUiYphpqCRD2WQ9I6zN6bGaHEKhx71DW
-         Sw1zBwdRv440aRb6L2l3mTZ0d8wgDiaENf+jY062+iisCQGpy39m+roU62CAVXHvWYrT
-         GxtwUBT+Qw5MfyHkugqOQcPBPZjERJzBJc00lKlo+misrkYu8nXJwyt5PBiePtJKptiD
-         l8N2lnyrVVm3Aws6/lXQ8yhYHwtn11vDF9JM+a9pVLokVNPdb8+ZqEZZB3QQUAy+OVv8
-         zzsFzZjoWycRVbsDJWLL9UHZsv/vm0E1LRsd4Xpn5q+/aYjunZpEw5cu1fJGNDl/RLD2
-         tZXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796984287; x=1797589087;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yyfk8X7hQAsUD9G+4fe4CzUE4boCyIRsCV8/4Z21Gnc=;
-        b=b6f76sSTx0kYxnkkwSe1KxML/pxYllSjAlKaEm6F5nXa4Hc2GsS2DRis1OOwlhkzBJ
-         CbMOWACIOKLBWwXiz6upGzMOstEuKtr1WckcjRwmqLtOOSZF8NHeoZN7VnKW3E9hGBim
-         MtJ6n1hJ1xAfUtK96/3tPMkewAplS8LYnUyTuHhP/twfep45g66YGPj19FLILUBGfn4w
-         EjcL++oF38tGBfwzB2U3p/ifM8CkfN0CnYl6BSJuMSoKRJTUfevpWLX2yCjEkav49cp1
-         gc9B6/V9zz/UKkZkuhfzdJc/eEPCSNbpmM8BErkJ/54Yd2iEFwakxsAk556/P/fxs9tG
-         DpAw==
-X-Forwarded-Encrypted: i=1; AL+hErF1Y9zAF5mECW8wt1tcL+GsGRsZd/9QPj003VhtRDrROru7zLavWNJcRIHqzlrRp/8UMGM+Q9P6Q/FUFoQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oDXl8E+PKdmq3uiIzayVu9WW1vH7R7SMuNbg7kczKeyN4fEH+
-	EPdQY7xMabKlMlp/fRhs6PeXYaJxIz5nJ5as/yyQSvo2MiOLnjP63uZO8COBUim7Usw=
-X-Gm-Gg: AZFdTZeC0OTgsqeVEm5rKbsHPaiY2sjrHaKeJKcAkMdY1WduRIet9stjz/fL3eYQ3Zk
-	N2Ez7Mwuz5wELSg5iDxZCCETiK4v+4HQDLjK1TiUEWvra7nsqSAQooSu9SUe1L91TuxHiroXKOv
-	ZlN6sBIamvesQXdShBTXi8D1Ix47HbIpYqdSUBYp/+58PeB7v7htcIX7yELb6SFbPnjezMfczIX
-	39pWq/ek846ppyQX/WMTeXPwwrp/ffYzg7CS2cDRdDfcqo2vfcCu2HQz4xk4nT/Ayr6eIhgvMPx
-	18319a7T+n425yP3vrYq9wqN7JfZYEDpcfh7sO5Yw9wco2Hgi7pPrUrXfFRDajcn6ZzYK0yn7of
-	E5zVHmf+AbU9SRxvOURWrzb2GDxrnt5aza2CPFZnaGIV+zNV1/+tUAch/byCYew7E9HKIqM9TWx
-	aSAJvJL7xiPRxwAhXxiu6JzuHIVJo0ix9F5Rx1vdgyWhAj+3WlN7needbESyuVZBHPkpEregIvZ
-	Vp0X9wakMOUqTJrCm0GLa5YG6otlDzQDU/jIlodkUp1y9SK50eaPIxq3RucEE2nLsovmQzzk4iW
-	wRQLGNtydjiD4WBVn94JmBp9I0FnY78pUaHwTDg=
-X-Received: by 2002:a05:600c:5007:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bc2c93e8dcmr19688155e9.13.1796984286724;
-        Fri, 11 Dec 2026 02:18:06 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aeaa8fsm20232735e9.2.2026.12.11.02.18.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:18:06 -0800 (PST)
-Message-ID: <e054059f-a450-4f4c-a22f-6faec8e49ce5@linaro.org>
-Date: Fri, 11 Dec 2026 12:18:03 +0200
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XwkBtN1W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796984321; x=1797243521;
+	bh=RLZKtQVDayeaT/Xv+dFUHEiFgrFGOOZWOykOrk8i7Zg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=XwkBtN1W/I/r/0fafZ+kBLmR817/073iQXTTn3eyjx3gxB3YIlvERY3UpKbyJfd7R
+	 Gnd7fhs91KihRSfCQlzwlA1d/MAUTinpFBM1Gu3OgwvFGCkKot/NaelIT5VzpOqEBj
+	 G7XZrIOgmdwcULLMgFpIW+Yqre5y0MTJ/IV4s66bR2Ak+jB7HowgCK3ImdnQL9IT3D
+	 I8wusezmnVf/BltaFZ6797HARJYbu+nS7oS04TmSgXcnQ4ETbI/Xw6sByMO2VP8Awb
+	 xAGIpnmbUtMiNdAotXH2kUuA0IVJqRS3D8zHtVxAPNK8DOvidOwTT1OM/hDmNSDd1A
+	 c0vLQ8t7ncezw==
+Date: Fri, 11 Dec 2026 10:18:39 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>, Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, qat-linux@intel.com, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v5 1/3] crypto: dh - add shared DH public key range check
+Message-ID: <20261211101811.1378827-2-rc4d5a@protonmail.com>
+In-Reply-To: <20261211101811.1378827-1-rc4d5a@protonmail.com>
+References: <20261211101811.1378827-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 085be47940ce6096f5ff9ba3594d9d95fadb7861
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,25 +64,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/4] mailbox: Allow #mbox-cells = <0> without
- specifying a custom xlate
-To: Douglas Anderson <dianders@chromium.org>,
- Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
- Joonwon Kang <joonwonkang@google.com>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Brian Norris <briannorris@chromium.org>,
- Peter Griffin <peter.griffin@linaro.org>, linux-kernel@vger.kernel.org
-References: <20261211025619.3129204-1-dianders@chromium.org>
- <20261210185604.v4.1.If447263dcf15e73068905eb9c21a9e630f749615@changeid>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261210185604.v4.1.If447263dcf15e73068905eb9c21a9e630f749615@changeid>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Add a shared helper for the DH public key range check from SP800-56A
+rev3 5.6.2.3.2 (2 <=3D y <=3D p - 2), operating on raw big-endian buffers.
+Any "dh" backend can call this instead of carrying its own copy.
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+Zero-padding the peer's value and computing p - 1 stay the caller's
+job, since that depends on how each backend already has the data;
+only the comparison itself lives here.
+
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v5: resent with a version number to match the rest of the set to
+allow Sashiko to pick them up, per Giovanni's request. No content
+change.
+
+Verified by building crypto/dh_helper.o directly, confirming it
+compiles cleanly with no new warnings or errors. Also verified with a
+standalone build of the function under AddressSanitizer/UBSan,
+exercising y =3D 0, 1, 2, p-2, p-1, p, a value larger than p, and an
+ordinary interior value, each at both a multi-byte and a single-byte
+p_size, plus p_size =3D 0 itself. All cases produced the expected
+accept/reject result with no sanitizer reports.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the fix and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
+
+ crypto/dh_helper.c     | 32 ++++++++++++++++++++++++++++++++
+ include/crypto/dh.h    | 22 ++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+
+diff --git a/crypto/dh_helper.c b/crypto/dh_helper.c
+--- a/crypto/dh_helper.c
++++ b/crypto/dh_helper.c
+@@ -91,6 +91,38 @@ int crypto_dh_encode_key(char *buf, unsigned int len, co=
+nst struct dh *params)
+ =09return 0;
+ }
+
++/*
++ * Partial public key validation check from SP800-56A rev3 section
++ * 5.6.2.3.2: a DH public value is invalid unless 2 <=3D y <=3D p - 2.
++ * Does not depend on FIPS mode.
++ *
++ * @y and @p_minus_1 must both already be exactly @p_size bytes,
++ * big-endian; callers are responsible for zero-extending a shorter
++ * public value before calling this function.
++ */
++bool crypto_dh_pubkey_in_range(const u8 *y, const u8 *p_minus_1,
++=09=09=09       unsigned int p_size)
++{
++=09bool is_zero_or_one =3D true;
++=09unsigned int i;
++
++=09if (!p_size)
++=09=09return false;
++
++=09for (i =3D 0; i < p_size - 1; i++) {
++=09=09if (y[i]) {
++=09=09=09is_zero_or_one =3D false;
++=09=09=09break;
++=09=09}
++=09}
++
++=09if (is_zero_or_one && y[p_size - 1] <=3D 1)
++=09=09return false;
++
++=09return memcmp(y, p_minus_1, p_size) < 0;
++}
++EXPORT_SYMBOL_GPL(crypto_dh_pubkey_in_range);
++
+ int crypto_dh_decode_key(const char *buf, unsigned int len, struct dh *par=
+ams)
+ {
+ =09int err;
+diff --git a/include/crypto/dh.h b/include/crypto/dh.h
+--- a/include/crypto/dh.h
++++ b/include/crypto/dh.h
+@@ -95,4 +95,26 @@ int crypto_dh_decode_key(const char *buf, unsigned int l=
+en, struct dh *params)
+ int __crypto_dh_decode_key(const char *buf, unsigned int len,
+ =09=09=09   struct dh *params);
+
++/**
++ * crypto_dh_pubkey_in_range() - range-check a DH public value
++ * @y:=09=09Big-endian public value to check, zero-padded to @p_size
++ *=09=09bytes by the caller
++ * @p_minus_1:=09Big-endian (p - 1) for the same group as @y, @p_size byte=
+s
++ * @p_size:=09Size of both @y and @p_minus_1 in bytes
++ *
++ * This is the partial public key validation check from SP800-56A rev3
++ * section 5.6.2.3.2: a DH public value is invalid unless 2 <=3D y <=3D p =
+- 2.
++ * It does not depend on FIPS mode and is meant to be used by any backend
++ * that implements the "dh" kpp algorithm, hardware or software, so the
++ * check does not have to be reimplemented per backend.
++ *
++ * Both buffers must already be exactly @p_size bytes; callers are
++ * responsible for zero-extending a shorter public value before calling
++ * this function.
++ *
++ * Return: true if 2 <=3D y <=3D p - 2, false otherwise.
++ */
++bool crypto_dh_pubkey_in_range(const u8 *y, const u8 *p_minus_1,
++=09=09=09       unsigned int p_size);
++
+ #endif
+--=20
+2.51.2
+
