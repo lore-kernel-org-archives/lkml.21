@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797002631;
-	b=00iUEqOfjJZ36jREVFkFcwCrEMUpPfTC8WRTHDV/DAtQmQB1UbByVNQzCaTQu+3/OcIe
-	 ZCTATLzXjstneOoT7H9wD8AtMhp56FJg8YCOfNFQeNmiECsLgPo5k3roRbLeMSStgs8Ng
-	 ur2F/90dZpDzPD8E4gHnCOos7DWsZjqLK+eaBsIRd1GtaHnDS+9VtUYNMUyNRJQ38R/zR
-	 9gxG+wOycFVToEq+VICy1PGTsxVK5KAHWqliE9imMNucS0rUxwN5a34Mlm0D1/spUWzvc
-	 ojyMp4Vy8g+VaiQ+sZq4yUVkCBixIobpkdVQi4jpbgtPR8geLJsXo4R0F7E62BK6S+g==
+	b=XukKSe9gEgbw9NqIRPBKRjzSeOmD6KiPF2tW6h7P1oyOsNfhnXJ0/G6IAmNqW3obOhce
+	 AfS4l7wvCqE+wRgXDHITDa7KsGi9A/p+4AXAitsQKpOXS+kzzlajhDg/pjTUCcFVE3ghh
+	 216S9QcggGOSwud1pVlF2DgF33ryX7mo4Pt8d8K1YBOxlH2rxK/DZshJJZpwrnUh6Mrkt
+	 BrwhmwcICEPKPMnrhxVrzWQfMNVGkk/bJlZVohfqhRsvy+utkeM3xZaeYOCG5+3703Pvl
+	 N1uuPg41egGAAtACc7HvvgS1WH+f3TjsR4+JoAdMY0lBCG6UwA0ldoFg2ZJBSvoYwVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797002631;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=S3vS2UC1n4Pu3eyDwkJyfnDAyztS4bJzvsIWv9W33q0=;
-	b=l4aRoGqJhDvL/t38aT7cbk/ane/YJ+OIo56M3twvX9vtqFibewndKnIaC1C4cznfAOBj
-	 KagZaBsgZPjqT6ygT+/952CJausTYrqR6XMp9N8G9lYnG0i7rhbzVFSOfBNNrHHpO4jjl
-	 qlOiWtQ9ftk/2RjXtPFTw4ZyXLoGTWRqha7LcRiZa4iQanHHzsp3ESK4RcMpHSsLKRs3M
-	 99XVbrHtvG/Qw4SPApOaguWAElZY4S9YbS8lY2jSulnC7ClW5/ucAwQaxYyGpcCgEvCme
-	 gWDQAN+v0L4KePZTAEFotavjsI4maBZbQzDiwyStqEw94RX3GI0HjPHGWBcRrMUL+IA==
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=gpo7iMyQcOZcH308TBIY/xWJEZr6Yom2ew3IrSa2PBM=;
+	b=U7BT6N4XFIApaBHGgF5A2wQrYYPKxrTFeOqnmzRD/eX52rG0BXNZFLTyx2n7TIr3nUVs
+	 J6EzfkG6t8DBXbJ9hiowooQwZrex+lAMLA3b+4b4jzglZMByNDuEmBf76ttTasZEO3wLa
+	 x7FATAfD27QfONmZIUqY7iywuc7kkklbd7S5V+fa9MuQifo7c4edwT3/MKRQRfZXn5RPs
+	 08aPnoJswZtK4IMU8TyeRGyZYihF5gE0eG97FDfVR5IKuJ8H30pebbku6sWs4eiKJKPHh
+	 vc5//4P9GGZCuNfPr7tGiRtpnYJkA1RSIcWzsQ83yq9cQZZxBZynoC6rPHQTXo2n2ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5HEFoZRT;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bY9yKqoD;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6A2606A31A;
-	Fri, 11 Dec 2026 15:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6A2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=5HEFoZRT
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 67FEC120A90;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5D6606A329;
 	Fri, 11 Dec 2026 15:23:49 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 9F9BD2000E;
-	Fri, 11 Dec 2026 15:23:47 +0000 (UTC)
-Date: Fri, 11 Dec 2026 10:23:46 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Tomas Glozar <tglozar@redhat.com>
-Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>, Daniel Wagner
- <wagi@monom.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] RTLA changes for 7.5
-Message-ID: <20261211102346.6101d5ae@gandalf.local.home>
-In-Reply-To: <20261211125813.1140637-1-tglozar@redhat.com>
-References: <20261211125813.1140637-1-tglozar@redhat.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5D6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bY9yKqoD
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f219d6;
+	Fri, 11 Dec 2026 23:23:46 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: MD Danish Anwar <danishanwar@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: ti: icss-iep: fix NULL plat_data dereference in the cap_cmp IRQ
+Date: Fri, 11 Dec 2026 23:23:42 +0800
+Message-ID: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,62 +61,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 9F9BD2000E
-X-Stat-Signature: dhaig56i8oanaupdwii676wt7mdwwpsx
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/dDJbcHaNpu0XpqMGKMyLK0aDd+LP/+uo=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=S3vS2UC1n4Pu3eyDwkJyfnDAyztS4bJzvsIWv9W33q0=; b=5HEFoZRTOVCpfFLsCxIhPT1l79UEOPbd9zMKpcC8RbN6mhcO1373atmrNihjTjLWthYil4HCoJRn+EYjF+IXtJ77QdmsOaC0BrZ92FXtMWs/fD3YmCBZd3CEDKyOa/JS/ba/fWqV7x6lXF5M5bZFj3xFeICjNY2783HVh25Atxw=
-X-HE-Tag: 1797002627-588096
-X-HE-Meta: U2FsdGVkX1/JZDtufvGC0rjPkFtVEJmXxL/2QxHWOdX60EbiH5A43rEMW/a7mjUxH3+PAz4UFbf7O9oFmLWJ4hwjZB4RyYUh24giReq4I8DsHuWcE+Zc7iwy2QTewKn28EHqKMBnX7RQmn2hfHpKKPrhiTiovj5EgQpOXOXnKv/teWr2Yv5pZ8PcakKoslOAREF6T6u4v6VIcIWXzmCKFGlIEYbJcw0SlzE46XFgF2iiIIlf5uBwJE8Q+HaB917MKtXTXSCtQoKXEtW9epQ7t7I7PshyczyzLPM3U8DQgDnWnppqs4rpyaBYUsxNW3L5yf/0l/zzc+Ev5qqo1jVxNSvfsQK6Oa93K2uPNf20v6xm7aaucmQ8Yw==
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265b406f503a1kunm75a1dfafe3dd2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTRhJVk8fGkpNSEtLT0lKTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bY9yKqoD6jlBQvuXrZwTOYW3m+RURyWVKf8MwOb8N6aftKE0GTbqv70k57faHOAxxbBFIeHMI6iDk7sc+MgzFaQF3y4ZpzNA0KkZkRCVPcqRKREYoQ8DNmD65kMwPyvWz7w/Yet/Ofjnr9BAog9j8aPRsW8sv5SjDC2FiBGr+yc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gpo7iMyQcOZcH308TBIY/xWJEZr6Yom2ew3IrSa2PBM=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 11 Dec 2026 13:58:13 +0100
-Tomas Glozar <tglozar@redhat.com> wrote:
+icss_iep_probe() requests the "iep_cap_cmp" interrupt before it sets
+iep->plat_data from device_get_match_data().  The interrupt is level
+triggered and request_irq() enables it, so if the IEP block has a pending
+compare or capture event, icss_iep_cap_cmp_irq() runs while iep->plat_data
+is still NULL and dereferences it:
 
-> Steven,
-> 
-> The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
-> 
->   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
-> 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/tglozar/linux.git tags/rtla-v7.5
-> 
-> for you to fetch changes up to a3b0ecd75b4be7f21b68b1f87a8a856a361b701c:
-> 
->   rtla/tests: Test reset of osnoise stop tracing options (2026-12-10 16:27:43 +0100)
+    BUG: KASAN: null-ptr-deref in icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
+    Read of size 4 at addr 000000000000003c by task insmod/79
+    Call Trace:
+     <IRQ>
+     icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
+     __handle_irq_event_percpu+0x115/0x430
+     handle_irq_event+0x59/0xc0
+     handle_fasteoi_irq+0x15f/0x3d0
+     common_interrupt+0x79/0x90
+     </IRQ>
+    BUG: kernel NULL pointer dereference, address: 000000000000003c
+    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Hi Tomas,
+Assign iep->plat_data before requesting the interrupt.
 
-Slightly off topic from this pull request, but I tried running the tests on
-my debian test machine and got this:
+Found by static analysis of probe() ordering and validated by injecting
+the interrupt on a QEMU guest with the unmodified driver.
 
- ~# make test
+Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on v7.4-rc6 (292ac9b693fa) with KASAN + lockdep on QEMU, with
+icss_iep built as an out-of-tree module from the tree's unmodified
+source: with a pending compare event and the interrupt delivered while
+probe() runs, the unpatched driver crashes with the KASAN report above in
+4 of 4 boots; with this change the same interrupt is delivered to the
+handler and no crash occurs in 2 of 2 runs.  Compile-tested with W=1 and
+default options on v7.3 (c03c1a14507d) and v7.4-rc6; checkpatch clean.
+Reproducer available on request.
 
-Auto-detecting system features:
-...                           libtraceevent: [ on  ]
-...                              libtracefs: [ on  ]
-...                             libcpupower: [ on  ]
-...                                libcheck: [ OFF ]
-...                                  libbpf: [ on  ]
-...                         clang-bpf-co-re: [ on  ]
-...                       bpftool-skeletons: [ on  ]
+---
+ drivers/net/ethernet/ti/icssg/icss_iep.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-libcheck is missing, building without unit tests support.
-Please install check-devel/check
-make: *** No rule to make target 'test'.  Stop.
+diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.c b/drivers/net/ethernet/ti/icssg/icss_iep.c
+index 8b05db259933..0c20c5185026 100644
+--- a/drivers/net/ethernet/ti/icssg/icss_iep.c
++++ b/drivers/net/ethernet/ti/icssg/icss_iep.c
+@@ -853,6 +853,10 @@ static int icss_iep_probe(struct platform_device *pdev)
+ 	if (IS_ERR(iep->base))
+ 		return -ENODEV;
+ 
++	iep->plat_data = device_get_match_data(dev);
++	if (!iep->plat_data)
++		return -EINVAL;
++
+ 	irq = platform_get_irq_byname_optional(pdev, "iep_cap_cmp");
+ 	if (irq == -EPROBE_DEFER)
+ 		return irq;
+@@ -882,10 +886,6 @@ static int icss_iep_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	iep->plat_data = device_get_match_data(dev);
+-	if (!iep->plat_data)
+-		return -EINVAL;
+-
+ 	iep->map = devm_regmap_init(dev, NULL, iep, iep->plat_data->config);
+ 	if (IS_ERR(iep->map)) {
+ 		dev_err(dev, "Failed to create regmap for IEP %ld\n",
+-- 
+2.43.0
 
- ~# apt-get install check
-Reading package lists... Done
-Building dependency tree... Done
-Reading state information... Done
-check is already the newest version (0.15.2-3+b1).
-0 upgraded, 0 newly installed, 0 to remove and 1215 not upgraded.
-
-
-I have check installed but it looks like it's not finding it. Did I do something wrong?
-
--- Steve
