@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016788;
-	b=lieJEphKpQgrXv4PeDK2vaLe56HlflsP3GhFaGR7tIoBL33r6jdEUTbXGDkOgUoZB141
-	 +W9ipjxOOS3l1Nkwpa4IsOjk+ma0yDSbxbjxSMyEf9HKuB1bcrd9NTxNHXom8rGqlbeVS
-	 D3TjHi7BJKlNFxMxpTcIxr9Fn4Jc3B6+NVS7dAdmqShS6WMiKB/Ego4hYqzTljs+M7tv3
-	 eWK0HcLKG7OuIWHxqcBkiS5A4wJEl5iDWMF0t1+Wb8+TMLBM0jfH12NTW/JEmkPfDqmrX
-	 izCdLkmXEypRQWOYJgF9IBTePBEu2LfGk4/tjqehDT3AywoCRLX+l6ydnLr5+bzktZg==
+	t=1797016799;
+	b=hkLt5zxSpYaZlexC8yaqEeH/2n/DFRUXwjAaUOvAMLMEZuCeFmwcY6HjMRBnvawmrr2e
+	 kZ2lFN9OXRmiJoDCAzNDJ/IuhnXGYSQde8JUYRr8Smbcq/3GLsGT+StEm1cCurTzXI2ps
+	 czHuJf1Sk4jCRgkqBmqirsh6ePqV3mKFupz2AW+a36dU33qiqMN24+JqX/1IWSXKn69zg
+	 z98/pqAdJoXGVWiSL6EE4QTNnyiNjXIndiAlGuHV5d0VPE5ye7InQFTbGHx9kV5na3IhO
+	 rNK143RioRaAbDO3915RMsC/02iE1DTzl7Rz3hZBxilf4jek95OZeTjHyTlMnJqin1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016788;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Subject:From:To:Date:
-	 In-Reply-To:References:Content-Type:MIME-Version;
-	bh=3GPUrLcJGRp2RGYPczNmY510pl7yGwsIPeo8A/0IWUQ=;
-	b=J4OZSh+v4E4oYeQqk6w8YfR+1S7boFHHISgTM36aHRigQmiYaUhU402FBbyCmQArysFR
-	 TvKdiyihmWOgjQ2Bab0DTpvu4TGiQ/RxNV5U/97/SjLHOR5Fc4xYHfIPgMv7J/8S5Uv+s
-	 YYvo3/JU8wsQOHEzDbnKmTKPA9blDKhg2IFFn8rH0XBq+Ke8MOwIKAJzss+ZCy1f6bKWT
-	 Kc36Y6lsCGV5zKEDt7L8iZx4o4HYS3J0NcGry+EwwgTDdxPiumwNzgYxkdPh60FNNwdTW
-	 yzx7gpgAOprqryz5emD1ifsmJTjAJ0oQUxrzypeZq3GrlZtbcCqR+ult93w8hsIRbvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016799;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=tbMpm4csUgK3M8rbFQDvYd2VUe5wkTLzsHfnfBsqoMY=;
+	b=XjPInMLgDajV1pwVnBir04TTONbMVdcgYHimSjOQBO9gVbcO7u9w8BELRULzA/+1S3Au
+	 mYsjH0FPsDT3vUYfK5vHefpqlyJ0/2Ol/sCsuTDds7gMhaKXF+fJzuQOhQJJKtqq//wOg
+	 03xKgtm8Ne9bkbRIlBfbZkFuK90sVieaLxZ+TAuZJQa1z/bHkXKfpcnYtEyqMSO0bcWZF
+	 IwCP940b1UV7KtGypv6VUSw74jvRfSPzzQ0Pg5UaEaplLcgf7cTQoIMmGyWEL8W1VIroP
+	 yST3wy0M1DLKgD8oBD8YsOpbyimoBHRvedaPeT1FF3jeoCYo7vyqXLzHy+RTYAuEEgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=lieqYEXk;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HCspstJc;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB59606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB59606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0487F606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:19:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0487F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=lieqYEXk
-Message-ID: <d373aedf05fecd2148a1d0905509b0b51bdf402c.camel@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1797016779;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3GPUrLcJGRp2RGYPczNmY510pl7yGwsIPeo8A/0IWUQ=;
-	b=lieqYEXkCPPu5ipyK//rt54L5k+ICT8srWzsdMo2/LMB2g8RvgNEO6Qli6YMJIWp4jMhtn
-	BCs5jqmkYRGoI4O5xQHjoFO8Ne3OQb2rW/u6JywnK51i/hwGK93HvZ//ngPIM+xlOndOGg
-	yAcdUUvOIWu5WVjA5IiKI1KyTZhLq4I=
-Subject: Re: [RFC PATCH 1/2] sched/cputime: Account the whole tick to the
- task it hits
-From: Stian Halseth <stian@itx.no>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, Ingo Molnar
- <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli
- <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
- <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,  Mel Gorman
- <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek
- Nayak <kprateek.nayak@amd.com>, Anna-Maria Behnsen
- <anna-maria@linutronix.de>,  Frederic Weisbecker <frederic@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 20:19:37 +0100
-In-Reply-To: <a37a6e6bbffa4b57725296d12c47967d423de5d9.1797003454.git.keisuke.nishimura@inria.fr>
-References: 
-	<a37a6e6bbffa4b57725296d12c47967d423de5d9.1797003454.git.keisuke.nishimura@inria.fr>
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-KXnLkhdj3NNdZFUoBcpe"
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HCspstJc
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2bc10c;
+	Sat, 12 Dec 2026 03:19:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+	Rob Herring <robh@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/panfrost: request the GPU irq after perfcnt is set up
+Date: Sat, 12 Dec 2026 03:19:49 +0800
+Message-ID: <20261211191950.2235879-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,117 +61,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2668c2e3603a1kunm4bd9663eec6f0
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGUtJVh1NGU0YTh5LH0pKS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=HCspstJcMP36KfNJ25bjuQelRWUhRFcXNJgSXnLHscHQHP8mcagtvn4v6w/YfowaMQ0kyKzTzoSRfdb0posVwl/QOEo0OA+4L+lDI6qiB3qYsZpc4Ls2Dfv4UwxQ1Za8FFBaFyzrpyI6B1wtZ1c1G1Ob+kQqiJt+99VLeqOz7Sg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=tbMpm4csUgK3M8rbFQDvYd2VUe5wkTLzsHfnfBsqoMY=;
+	h=date:mime-version:subject:message-id:from;
 
+panfrost_device_init() calls panfrost_gpu_init() at
+drivers/gpu/drm/panfrost/panfrost_device.c:312 and
+panfrost_perfcnt_init() at :324.  panfrost_gpu_init() ends by
+registering panfrost_gpu_irq_handler() with
+devm_request_irq(..., IRQF_SHARED, ...) at panfrost_gpu.c:543, and it
+leaves the perfcnt and clean-cache interrupts unmasked
+(panfrost_gpu.c:91-94).  pfdev->perfcnt is only assigned in
+panfrost_perfcnt_init() at panfrost_perfcnt.c:412, so between :543 and
+:324 the handler can run with pfdev->perfcnt == NULL.
 
---=-KXnLkhdj3NNdZFUoBcpe
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: quoted-printable
+The last gate before the perfcnt code is the if (!state) test at
+panfrost_gpu.c:34, and state is a read of GPU_INT_STAT, not a
+driver-owned flag, so a set GPU_IRQ_CLEAN_CACHES_COMPLETED bit reaches
+panfrost_perfcnt_clean_cache_done() (panfrost_perfcnt.c:62), which
+calls complete(&pfdev->perfcnt->dump_comp) through a NULL pointer.
+complete() takes the lock embedded in the completion, so the fault
+happens in interrupt context on a low address and takes the IRQ stack
+down with it; a log excerpt is below the --- line.
 
-Hi Keisuke,
+Split the IRQ request out of panfrost_gpu_init() into
+panfrost_gpu_init_irq() and call it after panfrost_perfcnt_init().
+The soft reset, the feature probing and the power-on stay in
+panfrost_gpu_init(), so the features that panfrost_perfcnt_init()
+sizes its buffer from are still set up before it runs.  A failure in
+panfrost_gpu_init_irq() unwinds through the existing out_perfcnt
+label, and none of the earlier failure points has requested an IRQ,
+so no path calls free_irq() on a line that was never requested.
 
-On Fri, 2026-12-11 at 16:44 +0100, Keisuke Nishimura wrote:
-> On CPUs using tick-based CPU time accounting, the tick accounts its
-> whole period to the task it hits. Since commit 96a494c9cfd8
-> ("sched/cputime: Don't account idle time twice after dyntick-idle"),
-> the first tick after dyntick-idle leaves out the part of its period
-> that the precise idle accounting during dyntick-idle has already
-> accounted. This is needed for the CPU time in /proc/stat, but the task
-> loses that part as well.
+Fixes: 7786fd108777 ("drm/panfrost: Expose performance counters through unstable ioctls")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Log excerpt (11-unpatched-final.log), with the register dump, the "?"
+frames, the <TASK> part after </IRQ> and the other lines between these
+frames omitted:
 
-You're right, I missed that. I only looked at /proc/stat.=A0
-Thanks for finding it.
+ Oops: general protection fault, probably for non-canonical address 0xdffffc000000001a: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+ CPU: 1 UID: 0 PID: 86 Comm: insmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __kasan_check_byte+0x14/0x50
+  lock_acquire+0x106/0x2f0
+  _raw_spin_lock_irqsave+0x40/0x60
+  complete+0x22/0xe0
+  panfrost_gpu_irq_handler+0x16b/0x190 [panfrost]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  resend_irqs+0xac/0xe0
+  tasklet_action_common+0x187/0x200
+  handle_softirqs+0x133/0x5f0
+  </IRQ>
+ Kernel panic - not syncing: Fatal exception in interrupt
 
-I tested this patch alone, on 7.3.8. It applies with an offset.
+Tested on 7.4-rc6 with KASAN, lockdep and DEBUG_SPINLOCK, using the
+unmodified panfrost driver built out of tree and bound to a stub platform
+device that provides a Mali DT node, a fixed clock, three named pseudo IRQs
+and a 64K RAM window as its register file.  The stub kept GPU_INT_STAT bit
+17 set and a kretprobe held the probe thread for 4 s right after the IRQ
+request, so a GPU interrupt arrived inside the window: 3/3 runs hit the
+same signature, and the excerpt above is one of them.  With this change
+the same harness gave no report in 2/2 runs and the device finished
+probing ([drm] Initialized panfrost 1.7.0).
+The RAM window and the set bit 17 are test scaffolding, so the runs show
+the consequence of the ordering, not a natural hardware event.  The change
+also builds as a module against 7.4-rc6 with W=1 and with default options
+without new warnings, and applies to master b3b75d4f18c4.
 
-- SPARC T4-1, sparc64, HZ=3D100, NO_HZ_IDLE, tick accounting.
-- x86 KVM guest, HZ=3D250, with and without IRQ_TIME_ACCOUNTING, with
-  paravirt steal time and with lockdep.
+The reproducer is available privately on request.
 
-The test pins a task that runs short bursts with random sleeps in
-between. It compares the process CPUCLOCK_PROF clock with
-CLOCK_PROCESS_CPUTIME_ID. On the T4, 30 seconds per run, two runs:
+ drivers/gpu/drm/panfrost/panfrost_device.c |  4 ++++
+ drivers/gpu/drm/panfrost/panfrost_gpu.c    | 11 +++++++++--
+ drivers/gpu/drm/panfrost/panfrost_gpu.h    |  1 +
+ 3 files changed, 14 insertions(+), 2 deletions(-)
 
-  burst     7.3.8    patched
-  0.5 ms     0.94       1.00
-  2 ms       0.90       1.00
-  5 ms       0.66       1.01
-  9 ms       0.53       1.01
-  15 ms      0.67       1.00
-  25 ms      0.80       0.99
-
-ITIMER_PROF gives the same ratios. In the guest, for 0.5 to 5 ms
-bursts, so does BSD accounting, and the ratio goes from 0.60-0.81 to
-0.96-1.02.
-
-The idle time is not counted twice again. The sum of all fields in
-/proc/stat stays within 0.1% of wall time on the T4 in every run, also
-in the two tests I used for 96a494c9cfd8. No warnings.
-
-Some comments on the code below.
-
->  static void irqtime_account_process_tick(struct task_struct *p, int user=
-_tick,
->  					 u64 cputime)
->  {
-> -	u64 other;
-
-The comment above this function still describes the steps that move
-out of it here.
-
-> +static void account_task_tick_overlap(struct task_struct *p, int user_ti=
-ck, u64 overlap)
-[...]
-> +	} else if (is_idle_task(p)) {
-> +		return;
-
-The rest of the tick uses p =3D=3D this_rq()->idle, here and in
-irqtime_account_process_tick(). is_idle_task() is also true for a
-kthread in play_idle_precise(). Can this use the same test?
-
-> +	} else if ((p->flags & PF_VCPU) && irq_count() =3D=3D HARDIRQ_OFFSET) {
-
-This matches account_system_time(). irqtime_account_process_tick()
-only tests PF_VCPU. With irqtime, a tick in softirq on a vCPU task
-then puts the overlap in stime and the rest in utime and gtime.
-
-Both points come from repeating the task half of account_user_time(),
-account_guest_time() and account_system_index_time() in this function.
-
-I tried it the other way around: account the whole tick as before, and
-leave the overlap out where kernel_cpustat is updated, in
-task_group_account_field() and account_idle_time(). The tick sets a
-per-CPU value before and clears it after. It gives the same numbers in
-the tests above. It is not smaller, and the per-CPU value is hidden
-state, so I am not sure it is better. I can send it if you or the
-maintainers want to compare.
-
-> +     other =3D account_other_time(ULONG_MAX);
-> +     if (other >=3D TICK_NSEC)
->               return;
-
-Without irqtime this was steal_account_process_time(). Now it also
-takes what is left in irqtime->tick_delta after irqtime got disabled
-at runtime. That happens once and I think it is fine. It may be worth
-a line in the changelog.
-
-Tested-by: Stian Halseth <stian@itx.no> # sparc64, x86 KVM guest
-
-I have not tested 2/2.
-
-/Stian
-
-
-
---=-KXnLkhdj3NNdZFUoBcpe
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTK1ph9OaYoND1R57zoeAEuJe36VgUCaxxMygAKCRDoeAEuJe36
-VrIVAP9wkB/rsRtXNaXGhv7Vm1XaimunOyppqGbPY7y0P8RQ2wD9GpqSuT5M2lWw
-1sIe10KYVC+m8REnGVGZQD1RJ3Hbngc=
-=34Na
------END PGP SIGNATURE-----
-
---=-KXnLkhdj3NNdZFUoBcpe--
+diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
+index 40eda3612f84..f727b6b3faf8 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_device.c
++++ b/drivers/gpu/drm/panfrost/panfrost_device.c
+@@ -325,6 +325,10 @@ int panfrost_device_init(struct panfrost_device *pfdev)
+ 	if (err)
+ 		goto out_job;
+ 
++	err = panfrost_gpu_init_irq(pfdev);
++	if (err)
++		goto out_perfcnt;
++
+ 	err = panfrost_gem_init(pfdev);
+ 	if (err)
+ 		goto out_perfcnt;
+diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+index 5c3fee65c9e3..abfb8b96b7fb 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
++++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+@@ -536,6 +536,15 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
+ 
+ 	dma_set_max_seg_size(pfdev->base.dev, UINT_MAX);
+ 
++	panfrost_gpu_power_on(pfdev);
++
++	return 0;
++}
++
++int panfrost_gpu_init_irq(struct panfrost_device *pfdev)
++{
++	int err;
++
+ 	pfdev->gpu_irq = platform_get_irq_byname(to_platform_device(pfdev->base.dev), "gpu");
+ 	if (pfdev->gpu_irq < 0)
+ 		return pfdev->gpu_irq;
+@@ -547,8 +556,6 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
+ 		return err;
+ 	}
+ 
+-	panfrost_gpu_power_on(pfdev);
+-
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.h b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+index b4fef11211d5..86e2f7bc8270 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_gpu.h
++++ b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+@@ -8,6 +8,7 @@
+ struct panfrost_device;
+ 
+ int panfrost_gpu_init(struct panfrost_device *pfdev);
++int panfrost_gpu_init_irq(struct panfrost_device *pfdev);
+ void panfrost_gpu_fini(struct panfrost_device *pfdev);
+ 
+ u32 panfrost_gpu_get_latest_flush_id(struct panfrost_device *pfdev);
