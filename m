@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011615;
-	b=UgACYcU2SZYEHDl2SL1+hecCsOkdRXPDvno0CLuXCgRzOCit/RDZHQngKB/nq+/K5vHB
-	 Gt7KUTYvogIvPT/4zsXQcyDLBr3BDkYhbSJcqkvHvLXIBj7SN/jytsjyJJXlURf69XjY+
-	 DLL330eCKlMYLv6qxRpY0mHqrfgiaNq/aYxzYlbIT3HCJa8+F7/MG8i/Si78ADvnKsTpO
-	 qsxFVuwC159DWsxh72bHwvkI4wffFn+nYzyRyIrPTeqEE5fCi5/IbgLMrGyMIxyIqTlAH
-	 LtRQ6ddZ9gBWw+2bnO5r99G6LRMOtpNAcXxcp33aMjWo2rJsC/2Ed6trh0SEUG0U/rw==
+	t=1797011626;
+	b=mYjSPbFgaGUlAQeZ03bPcKHAYEwVw42PGaCJ2+3C5E5IBFCERvKsbBclSzNE2oAPZimD
+	 0OEc6Q36B30bB+ieZIW73DbXAB8m7lAPZCezrpIrZtWLopbWwT9I3iGVXAPVclKAbWPVV
+	 sPNqFAP8e2H3naEILfDg7ekT1XA46Jh0vasEj1z26K4FWQ6B8ZrMn8Byu4TDoOi/WK5Vv
+	 6q8dh8nE3WEM3yJr18s1fuUuV11UIlEqAXeBliLlmXspLCoC65SXIHVvLHc6dE63I299r
+	 p0gYWhUG7VKDtdv4vWJd7BXe6xHQUqibb85PRalK0rSvtyOVj+3SLTQlP4HiBS0szRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=BdaHF+/Updz/kfOYidVt0uFvERsXu7aJ5x/jYJfj/kY=;
-	b=qy0jJbI722PZ+gHONYsa1kBJgA6K0nOVLODbvHn0n4bhOjMCOQzMdZIX+QtkCZ1sayu2
-	 TeGISUQDlPttp+TfWI8XQbtL6ScTVVHduoS4N17Ds93L4aNqjammXib+5+PWoJVpfDa6A
-	 thNCMoXzJV3qmsfLQiKCQuq1fw3bD/Gi9Fm73gTq20g1ojCGNr63BaiSEKOX4CaiC2Sj8
-	 Q0QG/E0yBMoZTlw7ZfaijIUUeFLkfXBFWzRWJYTXZuqbSOd9zmn6SIZqJfd4oJFA5onUo
-	 L2aWIARhBK/dDN6a8siI4DzOu1lFcuzzGYIT8fNHwXvlNyLC6gCKfs1JsxjHSDhi/kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011626;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wfapbPdRuQN/bc/cgKHhMkeo0vaLAnX+a8HSTIjpC/w=;
+	b=l/DLG1TitEBCP5YTHnxxJpW9J3CS94EGkitXXVEJRDCalW9FoQk+FRxNTFGAdxOEtkwD
+	 y1JHsTZkUGzlZ9UM7BqRd7r9e5dAAdHOmdNoD76JRMI4GX+SMO++ff0EVpj37kG9EMN49
+	 gDCNbnhlMoSHdoTSsd4SnL0LrbhxYKCBfrn59vDf61POpgj5ZuWIjnKfSmtQgvMpt3iir
+	 H+tK1oJRSHw/ogLpFgg47flhyX1Xg0g3g5COY2G6760P6MGZP2lXHvTr8SAMeChOEh7rE
+	 G5NVdVsFbGAdD6a6bSo4Y0fifkfxywANQZ97/CkYUGuQcNqjPLPEtsi9yqji+ZZxcYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=chromium.org;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cDPnfvj0;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg4dHBJZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECDD606A68B
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECDD606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD279606A336;
+	Fri, 11 Dec 2026 17:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cDPnfvj0
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso693711a91.2
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:53:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797011615; x=1797616415; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BdaHF+/Updz/kfOYidVt0uFvERsXu7aJ5x/jYJfj/kY=;
-        b=cDPnfvj0H3urhjwjx1qNJQX+GuD9DoFRKGy86DM3p5KJnaeMqyS+E2Seo2ryEkzi6d
-         x8hmjsgFjlAu6ayt3hs86I81Da5ZAK07wex2zBidKTEUI7RVhGDHR8JtZm7tPCoqyM9M
-         jG/11ZXSpCLMqhqwpncD+ybDUvqiDu3xk1iOnNNJidnPSTM9bci0C6NqhiMQRG4RRRiE
-         IDsgMxxXqgcYFgjHhcjT8CbfEd/LqwdJ1jGO8dEC5NbPcBIdS1ZeHXAi66Ywhv+NGjFg
-         UrvJw77Nb4xwcAk7PG0VMbaq07Fda7MmdFd2BneD9bI5nX0c6EQi96bcqlpCn2sfYlKH
-         +ckw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011615; x=1797616415;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BdaHF+/Updz/kfOYidVt0uFvERsXu7aJ5x/jYJfj/kY=;
-        b=Pxy6NyarXK8N7Nro2OdEuuKiw0Z1ejJR7QSefWuyCjlI8UpNzxPMBZdhTHSmLauIaV
-         23Wj6GGWRufkOJMt//H5PkFZCSh0MW78x8+JDPd9gsqnIkJaRNz5rjO7toBph1I3kw4r
-         aYCK3DtqFju9voANdOWGRXWR8wBdakLOUcMq2KX6jKsf3yvptaFtJeXRK1YwzaGw6wpb
-         /oci5wp1yxyWxav8oYmJAq5sbpBjopioTrgM0qyA4xXXf1YKBVfKQvsgE1PJTYa+QXqf
-         lUGB36shHFjzddM3jccx7jG9T6cFs716yFBYYX9Cd2KoXWD8BW3NZLZyuHBCIZso+YW/
-         78RA==
-X-Forwarded-Encrypted: i=1; AL+hErGbYzsv3aLUiHYpG657bBHa5WfzW0Mk0ZCo5+8Hl0H6YCD1XtE3sEuReVDAUyo/4n7/fEicH+57vMGl3rI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRaLdNygyLD2LDJsUIt9p9irOICbTcdOhGBxP02Sx2VjLxe0vx
-	egjhLYET779NSsyxkUX/S1AgwPs94WD7uM3DJIyK66yj//H/hsp0lRcSNg4EFSguuA==
-X-Gm-Gg: AZFdTZev2j5A1lEFArFe+F0q6Al19JdVrW2YrjcJv+etJh6+V8XHFHBuj9lTr0ilIcx
-	kts/+4VJ6sPDvYDB/I7fDZ6WRawEAipsBCZK/KR3jZUSP2zMm/v1XVnbjoD0aq/1K8jxdVZRjRL
-	bchEux42Z4a14u6IUsap6DlRZLS0NZLO+FmTmZ209JnXULyiWNLezt5dMYOxgKDmB0Ri5mRRuMj
-	t6KDFb0mKdwbdEE2XvjPy4uDHeJbnrO5o3gpi3sip5X0e5EgWrp+ULaXtN5rdphF80JNmTugNXm
-	zosE53gE8wCx6mqDK+TZGS+noju96CZ00zZYQNTCleIYyCrXI1RdAxYkeHFvO2pQSbWHMZGErVA
-	pjZnb2hH1Cba8dgqej6Kl77V6Wf6dR6Gp4pIiEr0r04UkUi54q0GggdeJpYlowebpg/jgEcNaDP
-	jg65QEsTXAye3m3whd9LQmuwXodyV0mOo2v9ibb2pVxOQQrAwEHlLeD+6xciUK/lWhd1iYo3rW7
-	JRvHqp+rnjKnIwPeAC5kPTCv25omZzz4hO4dlsVZAsQpO5Y+iXqDaAGMCWT9EUJY66PWSP5UVWr
-	7FNfZx40/dStUBIwZa3n+Y3mThodNWOZvLXRycpG6OJAND+X53CIopXlnkI+O2VIQ4rYVr2LAlW
-	nLlwR0+KWoXD6Qfmb5fheMZ6U5JskS8CNk5bNi9f/OTl1E27FUVCLuUyuLmwKfG8iM0kAXJsCzS
-	/WLG3W5esLm+Swkgf1xC4hZJjQR60t8IaE9A==
-X-Received: by 2002:a17:90b:3809:b0:3b3:bd07:6646 with SMTP id 98e67ed59e1d1-3b8ba807749mr2822406a91.52.1797011614120;
-        Fri, 11 Dec 2026 09:53:34 -0800 (PST)
-Received: from google.com (196.126.197.35.bc.googleusercontent.com. [35.197.126.196])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf34407csm4653932a91.4.2026.12.11.09.53.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:53:32 -0800 (PST)
-Sender: Benson Leung <bleung@google.com>
-Date: Fri, 11 Dec 2026 09:53:29 -0800
-From: Benson Leung <bleung@chromium.org>
-To: luob87709@gmail.com
-Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>, chrome-platform@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] platform/chrome: cros_typec_altmode: drop lock before
- typec_altmode_vdm()
-Message-ID: <axw4mGoYOKrZbKGq@google.com>
-References: <20261209050231.387-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg4dHBJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4C71F01564;
+	Fri, 11 Dec 2026 17:53:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011626;
+	bh=wfapbPdRuQN/bc/cgKHhMkeo0vaLAnX+a8HSTIjpC/w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Zg4dHBJZpnYVFaWgzkC6ItmfDqbyjA2Cza9NakXX8wZTYE1oNwlox+iMyIXmD0rOj
+	 JdhKZgEuIAcwxCXiSGrDMIW7EfT7KDSo+3XmKhT+Ht9CV7F/cYphmtXEkou9vsh3u8
+	 AATobMVeuuLTuRUwyW6sIRMKzm0/NQFBh9N1F0z4C2IXiS7d8idqOgcj94Z0W319ez
+	 4Y1Akm5cMhdRl8/eVzZ4YsicTSwy61wm4+Jf/uVFOOltM7F/2skrFc0420mkMNzf3W
+	 /IU/O9zQKXEYvYN+2P8pq7MVU89bA36FpXWUq9zuua8N77L5s3BfYYovQlRYFRCTpf
+	 A12gZv07zTmOA==
+Message-ID: <sashiko-outbox-264180@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 32/58] sched/deadline: Move a task's bandwidth to
+ the root domain it runs in
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <e605f68247fe9c2b5473f2e6cb414e2719de5813.1797008330.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
+ <e605f68247fe9c2b5473f2e6cb414e2719de5813.1797008330.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,67 +61,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Xrm8Zne/F/mAZEfk"
-Content-Disposition: inline
-In-Reply-To: <20261209050231.387-1-luob87709@gmail.com>
+Date: Fri, 11 Dec 2026 17:53:45 +0000
 
---Xrm8Zne/F/mAZEfk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] sched/deadline: lockless read order race in
+  dl_task_bw_elsewhere()
+- [Medium] sched/deadline: remote rq->rd cacheline bouncing in
+  dl_task_bw_elsewhere()
+- [Medium] sched/deadline: dl_task_move_bw() races with
+  sched_cpu_activate()
+- [Medium] sched/deadline: dl_task_move_bw() moves departed bw of
+  PI-boosted tasks
+- [Low] sched/deadline: false sharing of wakeup-hot dl_bw globals in
+  .bss
+--
 
-Hi Bin,
+commit e1c574b102c87ef86e4b8fc37cf1764472c8ecd4
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-On Wed, Dec 09, 2026 at 01:02:31PM +0800, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
->=20
-> cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
-> which invokes the partner altmode driver's .vdm() callback (e.g.
-> dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
-> holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
-> typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
-> &adata->lock.
->=20
-> This creates an ABBA lock inversion between &adata->lock and &dp->lock,
-> caught by lockdep in QEMU KVM KUnit testing with typec_displayport bound:
->=20
->   WARNING: possible circular locking dependency detected
->   kworker/3:2/60 is trying to acquire lock:
->   ffff88800a577cf8 (&adata->lock){+.+.}-{4:4}, at: cros_typec_altmode_vdm=
-+0x2cb/0x650
->   but task is already holding lock:
->   ffff88800a5774b8 (&dp->lock){+.+.}-{4:4}, at: dp_altmode_work+0x96/0x7e0
->   -> #1 (&dp->lock):
->          dp_altmode_vdm+0x64/0x5b0
->          cros_typec_altmode_work+0xd4/0x270
->   -> #0 (&adata->lock):
->          cros_typec_altmode_vdm+0x2cb/0x650
->          dp_altmode_configure_vdm+0x144/0x1f0
->          dp_altmode_work+0x60e/0x7e0
->=20
-> Snapshot header, vdo_size, and up to VDO_MAX_OBJECTS VDO words (when
-> vdo_data is non-NULL and vdo_size > 1) into a local stack array under
-> &data->lock, clear the fields, and unlock &data->lock before calling
-> typec_altmode_vdm().
->=20
-> Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support=
-")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
+sched/deadline: Move a task's bandwidth to the root domain it runs in
 
-Reviewed-by: Benson Leung <bleung@chromium.org>
-=20
+This commit moves a SCHED_DEADLINE task's bandwidth to the root domain of
+the CPU it migrates to or wakes up on when another root domain counts it,
+while blocking those moves during sched-domain rebuilds and the subsequent
+task-list walk.
 
---Xrm8Zne/F/mAZEfk
-Content-Type: application/pgp-signature; name=signature.asc
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index 97494368db015..2e66ff6404a50 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -281,23 +281,59 @@ static unsigned int dl_bw_gen;
+>   * with a task may not be the one that counts its bandwidth.
+>   * The new root domains count no task yet.
+>   *
+> - * Changed under dl_departed_lock.
+> + * Changed under dl_departed_lock. dl_task_bw_elsewhere() reads it
+> + * without the lock.
+>   */
+>  static unsigned int dl_bw_rebuild_seq;
+> =20
+> +/*
+> + * True while dl_rebuild_rd_accounting() walks the task list: from
+> + * dl_clear_root_domains() until the walk ends. The root domains are fin=
+al
+> + * by then. A task the walk has not reached yet has a dl_bw_gen that is
+> + * not current. Changed under dl_departed_lock. dl_task_bw_elsewhere()
+> + * reads it without the lock.
+> + */
+> +static bool dl_bw_walking;
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+Should dl_bw_gen, dl_bw_rebuild_seq, and dl_bw_walking be marked
+__read_mostly to avoid false sharing with dl_departed_lock and
+dl_nr_bw_tasks?
 
-iHUEABYKAB0WIQQCtZK6p/AktxXfkOlzbaomhzOwwgUCaxw4mQAKCRBzbaomhzOw
-wt1dAPkBctD5Qhxp6UojID+/M3vEGGzJoWGlmhhD4yikcOaSsQEAp0Y+XETFtGtX
-K/wGrb09HthgywDziHN1J+IYaLsi2ws=
-=uYXN
------END PGP SIGNATURE-----
+These globals are now read on every SCHED_DEADLINE wakeup and migration via
+dl_task_bw_elsewhere() -> dl_bw_move_blocked(), while sitting contiguously
+in .bss with dl_departed_lock and dl_nr_bw_tasks.  Any concurrent deadline
+task creation, exit, or 0-lag release that touches dl_departed_lock or
+dl_nr_bw_tasks invalidates that cacheline for unrelated wakeups.
 
---Xrm8Zne/F/mAZEfk--
+[ ... ]
+
+> @@ -3064,11 +3108,84 @@ select_task_rq_dl(struct task_struct *p, int cpu,=
+ int flags)
+>  	return cpu;
+>  }
+> =20
+> -static void migrate_task_rq_dl(struct task_struct *p, int new_cpu __mayb=
+e_unused)
+
+[ ... ]
+
+> +static bool dl_task_bw_elsewhere(struct task_struct *p, int cpu)
+> +{
+> +	int bw_cpu =3D READ_ONCE(p->dl.dl_bw_cpu);
+> +
+> +	if (bw_cpu < 0 || !p->dl.dl_bw || !cpu_active(cpu) ||
+> +	    !cpumask_test_cpu(cpu, &p->cpus_mask) || dl_bw_move_blocked(p))
+> +		return false;
+
+[Severity: Medium]
+Can dl_task_bw_elsewhere() and dl_task_move_bw() move a task's bandwidth
+into def_root_domain while a CPU is coming online?
+
+In sched_cpu_activate(), set_cpu_active(cpu, true) runs before
+cpuset_cpu_active() reaches partition_sched_domains_locked() ->
+dl_bw_rebuild_begin().  During that window, cpu_active(cpu) is true and
+dl_bw_rebuilding() is false, while cpu_rq(cpu)->online is still 0 and
+cpu_rq(cpu)->rd still points to def_root_domain:
+
+CPU0 (hotplug)                     CPU1
+sched_cpu_activate(cpu)
+  set_cpu_active(cpu, true)
+  cpuset_cpu_active()
+    ...                            migrate_task_rq_dl(p, cpu)
+                                     dl_task_bw_elsewhere(p, cpu)
+                                     dl_task_move_bw(p, cpu)
+                                       __dl_add(def_root_domain, ...)
+                                       dl_record_bw_cpu(&p->dl, cpu)
+                                       // dl_bw_def =3D true  <-- wrong rd
+    partition_sched_domains_locked()
+      dl_bw_rebuild_begin()
+      ...
+      dl_rebuild_rd_accounting()
+
+With isolcpus=3Ddomain, if p is no longer queued on cpu when
+dl_rebuild_rd_accounting() runs, dl_task_rebuild_cpu() follows the flipped
+dl_bw_def =3D=3D true and assigns p's bandwidth to an isolated CPU in
+def_root_domain, corrupting accounting for both root domains.  Checking
+READ_ONCE(cpu_rq(cpu)->online) in dl_task_bw_elsewhere() and
+dl_task_move_bw() would keep bandwidth out of a transient def_root_domain.
+
+> +	return READ_ONCE(p->dl.dl_bw_gen) !=3D READ_ONCE(dl_bw_gen) ||
+> +	       rcu_access_pointer(cpu_rq(bw_cpu)->rd) !=3D rcu_access_pointer(c=
+pu_rq(cpu)->rd);
+> +}
+
+[Severity: Medium]
+Could dl_task_bw_elsewhere() pair a stale dl_bw_cpu with a newly updated
+dl_bw_gen and falsely return false?
+
+dl_add_task_root_domain() updates p->dl.dl_bw_cpu then p->dl.dl_bw_gen
+under p->pi_lock and dl_departed_lock without holding rq->__lock.
+Meanwhile, sched_ttwu_pending() -> ttwu_do_activate() -> task_woken_dl()
+(and push_dl_task() / pull_dl_task() -> migrate_task_rq_dl()) call
+dl_task_bw_elsewhere() holding only rq->__lock.  Because
+dl_task_bw_elsewhere() loads p->dl.dl_bw_cpu before p->dl.dl_bw_gen, this
+interleaving breaks even on strongly ordered CPUs:
+
+CPU0 (wakeup on def_root_domain)   CPU1 (rebuild walk)
+task_woken_dl(rq0, p)
+  dl_task_bw_elsewhere(p, 0)
+    bw_cpu =3D p->dl.dl_bw_cpu (=3D 2)
+    // CPU 2 went offline -> def_rd
+                                   dl_add_task_root_domain(p)
+                                     dl_record_bw_cpu(&p->dl, 3) // rd_hk
+                                     p->dl.dl_bw_gen =3D G
+    dl_bw_move_blocked(p) // false
+    p->dl.dl_bw_gen !=3D dl_bw_gen
+      // G =3D=3D G (false)
+    cpu_rq(2)->rd !=3D cpu_rq(0)->rd
+      // both def_rd  <-- returns false
+
+dl_task_move_bw() is skipped, leaving p running in def_root_domain while
+its bandwidth is counted in rd_hk, which lets def_root_domain over-admit
+deadline tasks and miss deadlines.  On weakly ordered architectures,
+writers also need smp_store_release() on p->dl.dl_bw_gen paired with
+smp_load_acquire() before reading p->dl.dl_bw_cpu.
+
+[Severity: Medium]
+Does dl_task_bw_elsewhere() cause cross-CPU cacheline bouncing on every
+SCHED_DEADLINE wakeup and migration?
+
+migrate_task_rq_dl() and task_woken_dl() now call dl_task_bw_elsewhere()
+unconditionally, even on single-root-domain systems, and p->dl.dl_bw_cpu is
+never updated on intra-root-domain migrations.  Because admission and
+rebuild helpers pick the first active CPU in the task's mask, many deadline
+tasks share the same dl_bw_cpu (often CPU 0).
+
+In struct rq, rd shares a 64-byte cacheline with ticks_without_resched,
+membarrier_state, balance_callback, and idle_balance, which the remote
+bw_cpu dirties on every sched_tick().  Reading cpu_rq(bw_cpu)->rd on every
+wakeup and migration pulls that dirty cacheline across the interconnect and
+adds latency jitter to SCHED_DEADLINE workloads.
+
+[ ... ]
+
+> +static void dl_task_move_bw(struct task_struct *p, int new_cpu)
+> +{
+> +	struct dl_bw *dl_b;
+> +	int cpu;
+> +
+> +	if (dl_entity_is_special(&p->dl) || !p->dl.dl_bw)
+> +		return;
+> +
+> +	guard(raw_spinlock)(&dl_departed_lock);
+> +	cpu =3D p->dl.dl_bw_cpu;
+> +	if (cpu < 0 || dl_bw_move_blocked(p))
+> +		return;
+> +	if (p->dl.dl_bw_gen =3D=3D dl_bw_gen) {
+> +		if (rcu_access_pointer(cpu_rq(cpu)->rd) =3D=3D rcu_access_pointer(cpu_=
+rq(new_cpu)->rd))
+> +			return;
+> +		dl_b =3D dl_bw_of(cpu);
+> +		raw_spin_lock(&dl_b->lock);
+> +		__dl_sub(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
+> +		raw_spin_unlock(&dl_b->lock);
+> +	}
+> +	dl_b =3D dl_bw_of(new_cpu);
+> +	raw_spin_lock(&dl_b->lock);
+> +	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(new_cpu));
+> +	raw_spin_unlock(&dl_b->lock);
+> +	dl_record_bw_cpu(&p->dl, new_cpu);
+> +	WRITE_ONCE(p->dl.dl_bw_gen, dl_bw_gen);
+> +}
+
+[Severity: Medium]
+What happens when a PI-boosted task with !task_has_dl_policy(p) reaches
+dl_task_move_bw()?
+
+A SCHED_DEADLINE task that switches to SCHED_OTHER before its 0-lag time
+keeps its departing p->dl.dl_bw in its original root domain until
+inactive_task_timer() fires.  If it then moves to another root domain and
+is PI-boosted back into dl_sched_class by a deadline donor on an rt_mutex,
+it runs on the donor's reservation (pi_of(&p->dl)), yet a wakeup or
+migration calls dl_task_move_bw() because p->dl.dl_bw is still non-zero.
+
+That subtracts the departing bandwidth from the original root domain before
+0-lag time (allowing over-admission there) and adds it to the destination
+root domain via __dl_add() without an admission check.  If the destination
+exceeds capacity, __dl_update() underflows unsigned u64 rq->dl.extra_bw,
+causing grub_reclaim() to reclaim at the maximum rate on an overcommitted
+CPU until 0-lag time.  Skipping tasks with !task_has_dl_policy(p) in
+dl_task_bw_elsewhere() and dl_task_move_bw() would keep departing bandwidth
+in its original root domain.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797008330.gi=
+t.mathieu.desnoyers@efficios.com?part=3D32
