@@ -1,115 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982812;
-	b=EMTdjQwurlpggr3yB5i91feZbUN0yacDfFyO+D0ECGntv97Bo+KQ0ohAE3ycYhsKlHu0
-	 h48Xf5iuEeHAJ+6q/VCMrWZD3E7/kZoPpuawwPb8CtrC4nindoXMdl3kA75enwAkChyNv
-	 oH9VBKYfYvuvh+MFH9IS9T1vYSnxM03ZGDfr9t0IxgMBZ7HUIOAcnJwW6OyYNY409MLRT
-	 84RCr9xEfPfM9kr4JozhytznVhQkvHK2zR61SQyFIp/lFEC4TUlO75+Dr/F/47OkCpN8f
-	 aUPWmqO3FfJGqC0njXmUtYDNOWJ0Etcx0Ra730x7NQB7JTS8xnOqP0kGQxD8uBe84uw==
+	t=1796982833;
+	b=kQYW6I+dM5KYgqtAWon4DP9ii01saKGZKhv5LTqNn294r5ZoawalFSqpZ8VtoQAMo6sJ
+	 NZEazNKYR6w3vSkAgPlI0aajhRMzdXS4AutMwb9FwliWh/jvnB4nqQpqZ4Rs4QDpvGA0o
+	 8e++NXa0skKNLtWifs7Z/OCfU4/nK3B++KeZIO6gzPlUIeUCkoaPNY7w/ZHHyCsOGSAEd
+	 CEqxnGfTLnSUXTfz/37BZC5F9c9SELluQO+f0L957jSFZRrnZry0ILIhYPg/Cy32yzJwa
+	 lVRhvTYKeMADms9/CzbCvqxoHzCUkTZncThg93jUUUopPpNz+HDbi5J7YH6ourCoaKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982812;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rU7rzbN+mfLFtFPN04fPRP2CdBd8aO+4S++doJLP6LA=;
-	b=VWEQgn0Lp55NuQZeoj+xXGmPAIyOflICi4XTpd2u2fKgs9P3FtT4EaEem2vtsTo55Ik7
-	 uB1UImu5BFhOe4rugYVYy3t/cz5Xy/Oe8iYqmU7XePtxgfNAtyFuGXQzTWJUFr7K1CSWA
-	 AgVMbfaeBR0oV6vTy6/j7K06e7HqkCKb8oJfqNjvtoqouDMFK8neq9tEv75zIryeafBjc
-	 Mpe4OOt9gX/qZJDFmWyUylOKOzLq/PcMdiqxkhmwgC3bR3GNXDvqDPVKAMS8YqzWE/97i
-	 awGZKbJxyDSHhq3IYDO7sQFWurjsZo2CDErQNq0gmE2QH7/i+ieYgE/N7OwfkUPVHdg==
+	bh=W0Zh2vwDIlR6551P8dJ1FpGsmjIC0eKKf3yZonnBJUo=;
+	b=BveypQlNwfi8+Vu1Y4Ves7tjch+A1FscfQAlLmILsBN5hkvrZ1KSWTcuuF2bk6OBdJw/
+	 lacgE5vAqFxM6VaKA9cN8RKvN3r/sl0CzcCYhA59v29kZSN8qAR9iqxY1eCM8FXs8u1yz
+	 SYUOaYpoTDKCJyj6Yjj4omKf86G3r6mIOXJY6iPuRge9rWYxCp8aiTtT+wuTnC/Y0RjYZ
+	 Lj2Hu7Oc0Bm5mO5Ye7OW8OqixYTkU60OcJxXGH+hP3KgKTsuLiwMI4tRYznOhkflVRgT5
+	 xTWtQD1a1fIVLVIgk9OFzEXgViFzdBeVtw734rrUPop00V7Xxq//IvYa5nTH48iHtTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ey503ZUo;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AoCqShRw;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXSGl36D;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916A4606A684
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 916A4606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9478E606A681
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:53:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9478E606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ey503ZUo;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AoCqShRw
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 1E8EC1D001BA
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:53:31 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 04:53:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796982810;
-	 x=1797069210; bh=rU7rzbN+mfLFtFPN04fPRP2CdBd8aO+4S++doJLP6LA=; b=
-	ey503ZUoqj4+gDFfrw3nEymi63kZU7r2Hfa/4HHxIeIFmP4jpJf7Mt/PHyieu8Xw
-	E7Pl4Jh+okvjcnSSnNQQFV2CJ8Ek9rkmkAAQg2QHjAUAZ/l882N73Juh99+R/1B2
-	oHRNvwF1Xu7rhb8U+DKPnm1VBKndPkBUH5tZHKcw/LDEV1vISnC+wzQ9j2v4fFf/
-	o+48yV1K4vCXfrXhnn8trBF3ibPHN7y1h07r0HOby8pVZdVjFsIIVv/3gYdHg7Ck
-	ua1fF7HyQjQr5K+U4EZlZ1I4+EqbkjIpCrNuNF+6Vz9pNc9KjFYtXGF09M6C438S
-	aZVgjJ52f2nLy7b8UK8uVA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796982810; x=
-	1797069210; bh=rU7rzbN+mfLFtFPN04fPRP2CdBd8aO+4S++doJLP6LA=; b=A
-	oCqShRwSRELpStiGDqkg3w3skv4xkrIbq2yM7OtS6GM5ToCPAFuI6RkNBwLxNreM
-	Y+vb0gke6Hd9R/ueZwsfcm20wGdI5uwXEnjkc3k+6NxAiV/TSNvpjWmUlwMjwuyw
-	T/v4eqMOwIppYQWVQtqRfox/5IVSv2+Yo14taEG7Z+AoXX4FiB63aOcP6nzH2QE9
-	qTakgySDPWhnWjxfhlOF34PrruUvte+Lwm8SVTpQt36preDNLXsNn99pMjeJNd0x
-	G9jTVclI7rA2X3tccRAhA4GD6ZwYWY+C0Y2kE5CUopic4Wc8vE/1e6URyM6Ddm3V
-	iFi7wGH2/9FDUSgFp7Dxg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796982810; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:MJpbeei105uS2zfw9ffPSZSZnBxRdk1LFlsoc6x6WJAlQrD
-	tcKZlR05aeevbl1+cYpBfBm53+eqm3sQRYwWr2tKerJOEd7mvn6O64iAN2DPuPc/
-	nQVpAOvlAb748Ajmv1MpQaTFCx9iMGz50w+QZM1s30sTVAxXYZm8Qc3Um1ntKfUE
-	H7GFfwWNi3UNHSI9OsaPfrFiMjSQ6t/rfYH8jlLtc2sTVZHItPVCcOLhJvgnRnng
-	yo+s65djNlXihrtEY+I9o9deBgIqz63myabRZuGE2dwDqUCvv8Yozqn2ogUnbS3V
-	Gw1fwBwB/Vm771L4+fiGiVn7OkayPBmXeSETGjA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:PU3nYFbGrigZ6kaX7k2CwpHip/TOj9rLKUBoZ15wkqc=:K9hOF1catZe/719ShHD3cK+XHPP3yjvXnVM1YLu6yJE=;
-X-ME-Sender: <xms:Gcgba8sB1bNqNATkttiphlyf4s8FXWWOSTaPmsiJx6Tzoa1RxIkjtA>
-    <xme:Gcgba3IMhqucZ2pnD0F5PBqqML4dg1PPJRICw1P1gnhPNNaimasYFWhgp9CikblMf
-    fdnIKFUKdfGHE-45rIFIcC0LezOmeCkm9bCf-2Onu_ChAWyBrRa50wx>
-X-ME-Received: <xmr:Gcgba5iizB_jqBqDCiIP4cHAPe9h3xWPETK5huqudta4ymKLqAFjeqzOuM7W1HNCppqjxAwSp3uTFKBtyevWQUv8vuk-gc63>
-X-ME-Proxy-Cause: dmFkZTF1XUZSmW7E9XXgEHrenGyjVgbKG0Mbqc4WJ4m9UiIAIM+DFZvLfFH42FCFWtqV4L
-    zUuqBHeWJKvNv44oB0UijgdPxAhfix5tReD8wCJ2k/20AhXxIWxDBQ6beL7LAWp10TXsPN
-    qD0iJQJJWxrOUq3LdLQgulohYd6J+jc0fSHi4acB9JkSwamzDk+iWWGB8U3/Tl2zYCFkW9
-    Xk1yJ0nEkLKZTcZr9eefUuKGtw5FVlYmRNgbR3jP0rBwYda2DIN+fb1bjOzQ9njN4p6lI2
-    0D7am7g/yIRrfBPB2fcXq3OmFUpuh5SaAwmdlqIbkuEc7cJKEa9PY7KINnhhb4ovmDbVqR
-    y9+DNPm5n7KuxnQpcNlA1kkcbqS+YcMdf2HFZYNBHFhzzxNeooFc4a+r1QMEDjco0vwZQK
-    l9u84vqOIoZxfV6XHZraDWiYrUzVogBZUPLCKw7Fhu9yRL/fQbKhvuMo4qi5T9deenPeTB
-    r8PbZgmse/S9utMA7yItSvk9iO07ETIFRmcc9Y50rz/xfnfJF5MgcQONJKcsQg+bbeu51T
-    Cyi7mgaD1poWQfB5T6EV4RNvXjfez5rKnufL5mIudqye8/I9rK7YnTs/FmAMr3JaUmn+zU
-    2lA5MtAi+Jdlbfg2Md+BYqk+7JCciGZAgLk2f2lqIIx+SE+2zwfYYy/iiPhA
-X-ME-Proxy: <xmx:Gcgba7uDwZNK4_7oLysbGEuvvI8Tin0qmTC9AOASOM9HeFkM_jE_zg>
-    <xmx:GcgbazivfiAfdRxZEMEenSC0tYFZqoaXKdOxm7Tn1XEehhJC_aCH8Q>
-    <xmx:Gcgba2cMx8hZxcCWZEs1uxlBDm6Hp8-9JhZqYJqeIDeyJLQ-D77ZCQ>
-    <xmx:GcgbawmG59xdBisCzzihIWQxhxBXiXcnmuQxG6lYVPnHPbNYvXEC2g>
-    <xmx:Gsgba3J-C7YdlXLGVrwiv7JhAh8ICLCzFzqwQOPjdtbvtkqt-n7sl602>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 04:53:27 -0500 (EST)
-Message-ID: <755d2426-dd60-4924-b6aa-238a19017566@pobox.com>
-Date: Fri, 11 Dec 2026 01:53:26 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXSGl36D
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f046b0adc0so3424655ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:53:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796982828; x=1797587628; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W0Zh2vwDIlR6551P8dJ1FpGsmjIC0eKKf3yZonnBJUo=;
+        b=xXSGl36Dc9yLufPmmXIsW4zOu54pZeDYd9oKapJawkxytHTh54TbhJG+Od/JJ23Khm
+         KzyuZ+llCh5EOxaKInJTD9NAVFf4X/7zG5DP8RFM4oOYQaaRUvX2HCGUKt8Q8H2SwR3a
+         wS9GOutTlaxB+9hNjLjPDN1O7mCl89JflvnwgvIj6e4vcj0/clvc8wORwVJElXmHVQIf
+         M9Ry19EHwVF5N/HkjYK57FVGRFSHJnT3EC4qPpjTsJ94N5pMz725mLgLYO5wE949bOQR
+         EnOqSMYiDuhHmv6VGd+A+HDPgb5krckaBYEKsO+TMP/MkC9Ne9JVaTqGy94P6MOeWC+V
+         m2tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796982828; x=1797587628;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W0Zh2vwDIlR6551P8dJ1FpGsmjIC0eKKf3yZonnBJUo=;
+        b=CrB65PMiDPFboomZKTFJkQ53ALF1dUVKFCV+lzKlBscoB4/48mVZp3/wraA6irX9Li
+         CC50T2yBMDh6rM2z3PeyVsv/6Agg16Q9jUfdeHGRIfdssGZuM+jzQ6S4PfoA6QYG7b62
+         FV9By1caWICsepJKfBPaojf0i43wrdoFqQ0Gs1mHvraVHIu0TJ51tmnzEzDhnIGP0Ub3
+         RRXLkmvuy7BfrFHl4hStixZCtDGRkaPT74sBMs1whwPT8Maw0vQbWdZmRrr9DMvDfYpm
+         HUWEj31XRFSXz/zN0J2MaYgYLFVxDwW0BF9M2IucgdRpNdNrslS0MTAB97HolgxIfjlC
+         ZUvw==
+X-Forwarded-Encrypted: i=1; AL+hErEvgpBstD1f/kr82Om4ytp+kDnjfEAE5dge802I9QTRNB8gpY0YtHvaPjtxpzsuJfCPnGArTKa5rpGADDg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbtBptFtAYkONm9SXliBrz279h9hwlQWus/7mvj9hyc66jEWgs
+	aVuDTlVfOZlg8yWWfc9668KDXerdMrRIpqaxgQ+2oDdKh7FmYrgMajU7
+X-Gm-Gg: AZFdTZdqnubmA/Bm4NojTHQL+9MFg3dILNTHjq519qkELuMkumbuqzkLu391yxXANdZ
+	8q2VrHcVQh3ybdmJL8ykiRgpZ2Gqe27SnYkx2OnZIbt/sOAsPn9DBK8LiGJNYRhw4cHOu5GN3M1
+	I+ydJTbl5jjaiSJweib2PVune1H6w3uTQex8dph2SckYqVyzzh5VPOAM3A44AV7joOHB+H2EjTd
+	zMHqZxRbVDTcSx/Ip2o70iS7XGMYj03Hr9jjE4kBqqgTISMunrD/NbO9cXsGVM/Q4x71O5mIloT
+	WU6ZyIqHP+q/cOcu1z7cxmJInlxdizJS3Fn30VC6V3BURe9imE9CWARSwv0PhnxRnmCszkkYxLJ
+	jeQW1I/ECl+gMvNPf2hCd4nVvsmeSm6FMJUxhSju7x2PLe3A1SAqMNBQqfyirwmSBVpmmtVqeKS
+	5FgCIZm25oYnwRf3Gm5YrJhL2mydmGbSJ4vWI7c9LcnfSLl/kNihZZJS2JpBnaC8MA5MZIFVQTx
+	Dqtb2d89/7ZbVfyVcq90PA15H0NPCwwV0PsrU6H0KoBDT8KM3Z6e2ekIerJFRB0gzHX5SG43eNO
+	BHizleakJ38IhC1cjq2yvrR0d1zZSdYk+KYXg4Xzuc1Y40PBBs88F3MQRrISN8bf6sd+XpTDVZ6
+	L7nU/MO7i+VRG40M1InJRycl9+Jg8XK5zsUk=
+X-Received: by 2002:a17:903:124f:b0:2df:9556:6848 with SMTP id d9443c01a7336-2f47b585069mr23008595ad.4.1796982827786;
+        Fri, 11 Dec 2026 01:53:47 -0800 (PST)
+Received: from codespaces-0b46bb.ktkhmpmw22vebpok31ngjx2qsb.ix.internal.cloudapp.net ([23.97.62.117])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm13549745ad.31.2026.12.11.01.53.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:53:47 -0800 (PST)
+From: =?UTF-8?q?L=C3=AA=20=C4=90=C3=ACnh=20Qu=E1=BB=91c=20H=C6=B0ng?= <bobitanoshi2014@gmail.com>
+To: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?UTF-8?q?L=C3=AA=20=C4=90=C3=ACnh=20Qu=E1=BB=91c=20H=C6=B0ng?= <akirasumeragi699@gmail.com>
+Subject: [PATCH v2 01/10] docs/translations: add vi_VN skeleton
+Date: Fri, 11 Dec 2026 09:53:24 +0000
+Message-ID: <20261211095342.53762-1-bobitanoshi2014@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,46 +100,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134019.829754986@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 5:33 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 443 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+From: Lê Đình Quốc Hưng <bobitanoshihung20140502@proton.me>
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed. (I somehow did not have the
-build failures that others experienced.)
+Register Vietnamese as a new translation language: add the vi_VN
+index and disclaimer, link it from the translations index and add it
+to the language list used by the Sphinx translations extension.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+No documents are translated yet; the maintainer field is left empty
+until a maintainer volunteers.
+
+Signed-off-by: Lê Đình Quốc Hưng <bobitanoshihung20140502@proton.me>
+---
+ Documentation/sphinx/translations.py          |  1 +
+ Documentation/translations/index.rst          |  1 +
+ .../translations/vi_VN/disclaimer-vi_VN.rst   | 10 +++
+ Documentation/translations/vi_VN/index.rst    | 71 +++++++++++++++++++
+ 4 files changed, 83 insertions(+)
+ create mode 100644 Documentation/translations/vi_VN/disclaimer-vi_VN.rst
+ create mode 100644 Documentation/translations/vi_VN/index.rst
+
+diff --git a/Documentation/sphinx/translations.py b/Documentation/sphinx/translations.py
+index a03d4402b4f1..dfefc89809e4 100644
+--- a/Documentation/sphinx/translations.py
++++ b/Documentation/sphinx/translations.py
+@@ -27,6 +27,7 @@ all_languages = {
+     'ko_KR': 'Korean',
+     'pt_BR': 'Portuguese (Brazilian)',
+     'sp_SP': 'Spanish',
++    'vi_VN': 'Vietnamese',
+ }
+ 
+ class LanguagesNode(nodes.Element):
+diff --git a/Documentation/translations/index.rst b/Documentation/translations/index.rst
+index b6d24f6f17d1..821eb38c9ce6 100644
+--- a/Documentation/translations/index.rst
++++ b/Documentation/translations/index.rst
+@@ -14,6 +14,7 @@ Translations
+    ko_KR/index
+    pt_BR/index
+    sp_SP/index
++   vi_VN/index
+ 
+ .. _translations_disclaimer:
+ 
+diff --git a/Documentation/translations/vi_VN/disclaimer-vi_VN.rst b/Documentation/translations/vi_VN/disclaimer-vi_VN.rst
+new file mode 100644
+index 000000000000..81e9a5c57036
+--- /dev/null
++++ b/Documentation/translations/vi_VN/disclaimer-vi_VN.rst
+@@ -0,0 +1,10 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. _vi_disclaimer:
++
++Lưu ý về bản dịch tiếng Việt
++============================
++
++Tài liệu này được tình nguyện viên dịch sang tiếng Việt. Nếu có bất kỳ khác
++biệt nào giữa bản dịch này và bản gốc tiếng Anh (trong thư mục Documentation/),
++bản tiếng Anh là nguồn duy nhất được xem là chính xác.
+diff --git a/Documentation/translations/vi_VN/index.rst b/Documentation/translations/vi_VN/index.rst
+new file mode 100644
+index 000000000000..59c3a44afdb5
+--- /dev/null
++++ b/Documentation/translations/vi_VN/index.rst
+@@ -0,0 +1,71 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. _vi_linux_doc:
++
++===================================
++Tài liệu nhân Linux bằng tiếng Việt
++===================================
++
++.. raw:: latex
++
++	\kerneldocCJKoff
++
++:người duy trì: (chưa có; xem mục "Đóng góp" bên dưới)
++
++Đây là trang gốc của tài liệu nhân Linux bằng tiếng Việt. Bản dịch hiện còn ở
++giai đoạn đầu và chưa đầy đủ. Các mục chưa được dịch sẽ được bổ sung dần.
++
++Tài liệu, cũng như bản thân nhân Linux, luôn được phát triển liên tục. Mọi
++đóng góp cho tài liệu đều được hoan nghênh. Nếu muốn tham gia, bạn có thể đăng
++ký danh sách thư linux-doc tại vger.kernel.org.
++
++Lưu ý
++=====
++
++.. include:: disclaimer-vi_VN.rst
++
++Mục đích của bản dịch là giúp việc đọc và hiểu tài liệu dễ dàng hơn đối với
++những người không rành tiếng Anh, hoặc còn băn khoăn về cách diễn giải, hoặc
++đơn giản là thích đọc bằng ngôn ngữ mẹ đẻ. Tuy nhiên, xin lưu ý rằng tài liệu
++chính thức *duy nhất* là bản tiếng Anh: :ref:`linux_doc`
++
++Rất khó để một thay đổi trong :ref:`linux_doc` được cập nhật ngay lập tức vào
++tất cả các bản dịch. Những người duy trì và đóng góp cho bản dịch theo dõi sự
++thay đổi của tài liệu chính thức và cố gắng giữ cho bản dịch đồng bộ trong
++khả năng của mình. Vì vậy, không có gì bảo đảm rằng một bản dịch luôn được
++cập nhật theo thay đổi mới nhất. Nếu nội dung bạn đọc trong bản dịch không
++khớp với mã nguồn, hãy báo cho người duy trì bản dịch và, nếu có thể, đối
++chiếu thêm với tài liệu tiếng Anh.
++
++Bản dịch không phải là một nhánh (*fork*) của tài liệu chính thức, nên người
++đọc sẽ không tìm thấy ở đây thông tin nào khác với bản tiếng Anh. Mọi bổ sung,
++xóa bỏ hoặc sửa đổi nội dung phải được thực hiện trên tài liệu tiếng Anh
++trước. Sau đó, khi có thể, thay đổi tương tự sẽ được áp dụng cho bản dịch.
++Người duy trì bản dịch chỉ nhận các đóng góp thuần túy liên quan đến công việc
++dịch thuật (ví dụ: bản dịch mới, cập nhật, sửa lỗi).
++
++Bản dịch cố gắng chính xác nhất có thể, nhưng không thể ánh xạ trực tiếp một
++ngôn ngữ sang ngôn ngữ khác. Mỗi ngôn ngữ có ngữ pháp và văn hóa riêng, vì vậy
++một câu tiếng Anh có thể được diễn đạt lại cho phù hợp với tiếng Việt. Do đó,
++khi đọc bản dịch này, bạn có thể thấy một vài khác biệt về cách diễn đạt
++nhưng vẫn truyền tải đúng thông điệp gốc.
++
++Nếu bạn cần giao tiếp với cộng đồng Linux nhưng chưa tự tin viết bằng tiếng
++Anh, bạn có thể nhờ người duy trì bản dịch giúp đỡ.
++
++Đóng góp
++========
++
++Bản dịch tiếng Việt đang tìm người duy trì. Nếu bạn muốn nhận vai trò này,
++hãy bổ sung tên và địa chỉ thư điện tử vào trường ``:người duy trì:`` ở đầu
++tệp này, đồng thời thêm một mục tương ứng vào tệp MAINTAINERS ở thư mục gốc
++của mã nguồn.
++
++Các tài liệu đã dịch
++====================
++
++Hiện chưa có tài liệu nào được dịch. Khi có, các mục sẽ được liệt kê bên dưới
++theo cấu trúc giống tài liệu gốc.
++
++.. toctree::
++   :maxdepth: 1
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+2.56.0
+
