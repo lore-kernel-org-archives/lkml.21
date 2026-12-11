@@ -1,84 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974839;
-	b=2FcC21lwcPtRugFpIZCdEYQ0pd6IjTR8e9IGXQkbfoB8uEv+66/tbeA8xTzUhk4uJUaV
-	 o46ee7Hkc0Wr56RlyTAce/3Qkge5BdVPlaHKqlLSQ9ca+jA+TMChrwlTAwmn5R4UPNYNU
-	 cs1YdJ/DVTnNNHIdi2W+rG3suUjnVnF08R7JXxHdeIBzPJhpRYAFNszL1FleqQbhCzEfT
-	 ZF9wRGecm0VymvjCvoyaep5M3WcYHawD8/a3No5+UbDEkuu/5nn9U+Z1VHbm+/0W2p+bE
-	 iS3hh5iq+cE1Mu7qWcGb8jMe+Cf0xxy6YxZX/vZYNpDpP+JR6ewKtSI/R9sQdhXMb0Q==
+	t=1796974855;
+	b=L6i4rTVWkT9W/k3Vecn8SfuM3IvLesrvEeDAOiq/RVq2aCsBf1DJ47Z7tnsPVIhxYVZw
+	 Qx+57fNezR2q5s3rscNPVRqe/s5pPcD/IyAs1qoiZ2IJHVakuth+/Ju2gI6cyca1q9uAj
+	 Y1EiFQlImxir+UciUGGA27lKgMiXc3IIopXs+JZiSbZF+TRobHAj/5zZhCekpxgm0+rA2
+	 ugankWgtKfoYb4GgBKdVlGVNjIov4gS/Bpl9S6AMhKN8Ot9JWYsAOL6Yz97FbpOtTOBdM
+	 sZ/dGz25DjNcGnuXqY2YO5FXrBYGZ3N2kwVn46Dd0jj7MsHMylKy1SikVz7qGJhRn3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974855;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=a6JDB46Isk2OmeHEAbchDuFqivV5RF84BGMxmLrqXw8=;
-	b=bFEAt35lFRiPQbwF3oYjdxISVUGFxt7Wo4al6nUZsBooBnj8OyXo8dlL53xGqEYi/OiU
-	 zjuPikHeE/yDc9/9obJfwV3n3neEykrO1t2zoqDc7MXw+BZnqngpbVjte55Etmq190xzU
-	 6ldElK1U4FfYWd9aSN8YpayjTT8h+I/o4YxDuH2cSxm4wt5f8k7lQOWzM5cjEQU+kiy12
-	 85PPGkkSR8vEmkitcpLrrXD9Nq0sOYzvKOtG1vD/a+gWpoGBCUYLxS1wJn1NFtYTSQFLk
-	 F064VYR66l0F/1Xrq30U8Tx6HY2lfRa11VDL44Vy/SC97BiV//vRIi+WtiA11BxK7Yw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZFiqQ0P2LqOSLTiQEC5JnZ+7fVejYwW1Cq+ONOy+SyI=;
+	b=OiIB1cxuGwxBNnW77D+hIOromddvGMuG4l4veBu82sN+Y0f4OBVXzLICbEJQbaY3oBNm
+	 WF1Oeo/W87rYkKWJMNmLzP3ODDwHbNScRz/iXOG9HjUIKEDOgcATZ9j0DPKscPFNIUDW9
+	 vqoSR22kQOXdleJtzmfQ3RUK1BXCgLI4G5JKFroHX1SDpaOUW4ClO9nLfdtN+FcLs5dJJ
+	 2QWfq6msHbiKyMHOLfI1dQ6/5IQLHLbwxNY+PrZHGcCQUsC+KDlf2H/pccnJgm9lSyeBw
+	 fUnzLpVL+ZKCf55maIe26usHj8se/hTGqzDyb5AW6RWxNdaM3xd9M6ybKYKfLLEowUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=webANLvO;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZRzYDti;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAD2606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:40:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAD2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE5E606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:40:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE5E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=webANLvO
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f45de3b78eso1894285ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:40:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZRzYDti
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491971ac844so405932f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:40:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796974838; x=1797579638; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=a6JDB46Isk2OmeHEAbchDuFqivV5RF84BGMxmLrqXw8=;
-        b=webANLvOdnUjBy4J6tCH0F5iQk1nESn8BW1TWa4V21nYvMb4u/lurqemhiPm1oTHU6
-         iAjbD/SY2F3oki9HOOZNKZecveTe37/9as06apLXZgyqheofkvTT7I7vTQgZAKGws1KQ
-         Ywj5RaiTCMnOhRuiBVymeRqNf3FVdOxJBYvUk7Z2HVzUT/xOmZP6URCcGwh9eDK1HUR0
-         /gEZPbG/QBZhQpocnp7JeIeWpQ+7//plOWPlIr62hVvVPpmcGFcVHH+vy3sG3uI2HJ8Y
-         meOBRY/kRYhIOXwHamsyKL+OwfddSPT5NIffoJo/AbpIaY1gQNW5wV9bmT9k9WRmXUIw
-         8lGg==
+        d=gmail.com; s=20260707; t=1796974853; x=1797579653; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZFiqQ0P2LqOSLTiQEC5JnZ+7fVejYwW1Cq+ONOy+SyI=;
+        b=GZRzYDtiSpqWrdLMph6HMCmpd1RQldaIT9OgGF4+LUxVDsmnLwF0OZ96s8+3q2Apq3
+         Z8/5mNm90gbGo7b0zswhe/up+4R9eqsHaZT1X0183MNExZu8AX/WmDgpQMnajQxWOA+7
+         63rQFP1dsV9YbxogUmMLFS4gZjDfPI2eX3i5s/sTSIg4J5dFLTKAEVynd9KaUgudX94T
+         i5j/ZxVQgaq/xZwMfOgPVVaBm6LUM0VBLUgMr3xOAy8t3IM0vC+uFdbwVxcklV3vCQTQ
+         IORGdH7gtWa2B40X+6lA3mtyY/jSIhGcGnMJC6MaaBbDu02PIB9LrjmF0hSph0/rkBpS
+         rR6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974838; x=1797579638;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a6JDB46Isk2OmeHEAbchDuFqivV5RF84BGMxmLrqXw8=;
-        b=VTfccjIo/vr1ifRJwlmWh97ibB5tB6ieeXh4ANuhR0gsNBt/clmMUTyjrU17H27ljV
-         5JUv3ES2C5wBtUPrrFjPIYy6BYgTSvHSwhQs3WVZM07PM2r/iuLjK7otYxDzvCt7sN9f
-         otZ2YEgAvV7Zn+in5MblY6RAJyx7k3YSqmjB9LiE3r3AVwTvaihyIVYYxB6HlR8gmCs+
-         lcWZFGuW0gLcRLhXnI8qpZH0TAUyz6qMGoKNHENNP+hyJ85T/1zNXtwIxpxzrLaQiinE
-         KU8nfidqYHOxcd/L9pZgZJbeWieqrYWV/guPLdE7/RwRaFWFcQi8twPkDcv9/2Tyn1w/
-         mUxw==
-X-Forwarded-Encrypted: i=1; AL+hErGxpWHD+4Shw+bA0PJ9MQpinM8ZV+t0cY//ZnQQhjk8HsdBy1rkRDpyU1MDZ8WwIKXxwBlNC1oUQ+dwYw8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+Gt40hClOMRn3pbPCgmmD6FAqx4JUwiDmyJMwuhHKhZSpY37I
-	ECtJviXWUicZj7AEmOfbFP4F9HWjbXHIAQ75l6zfKIVyhoUpsTeH4pJm
-X-Gm-Gg: AZFdTZcvxKMBSQWzB2WTA2V7Kx3jkRWo2qPzgmyhK7ohXze9urO7FnXJ+Wc9PY9oCSX
-	t+F4mAxAuAT758nuoANd5FV54NHFCucy1vqwvbf6A52NVOj6Oqqh42M9wTVePeiCWXcuUByiYLd
-	kp9jgNEoQt0dzreD6snqwyqgw9xnJcrqaPzu9e10hbwTpCzq3uMghAMq2cxrEtqeux8NkyRzaWz
-	JTqhHqtYZUmj9JUcFqG+ENafof8KDxvo3k4R8xLyGaSbVyCAUIoeeQXZHTsdURLEG2Upt1r6jG/
-	HK6dR1ygZilExg9+ApSjndOe3iFNpUqazWJqofGB0O0rBpNGl/Dx8gXrP6ShsV0InSAB1i6pGrJ
-	gyVOfh2dsJL3MU+sjfZdDfrowhTVTm+1vUTswvh+VeyVC72c8sDFmmCT8sBTUF6CfuGfF3y751f
-	sknB2EsVxoUWiQe3y9mmuE+ulMrCNtuJEvlRV8eQB+3j4/XUtJOHfbZkvyu7/mxQPguPreuBwZ7
-	/XptBeDht/Szaei76sbVG8ltHU30z6xnlAt19FYpnc2Ic0e4u24mvZQe/iCHnabYBnmNLkaSMrE
-	ufdVQOGpLmI3LC6p2PUB6pZwME5hMmaKuzP+7kRF/fipChNyE1iewHTN69PJHh64OdZ4
-X-Received: by 2002:a17:90b:3952:b0:3ae:629:ca12 with SMTP id 98e67ed59e1d1-3b8ba69d025mr2314631a91.3.1796974838258;
-        Thu, 10 Dec 2026 23:40:38 -0800 (PST)
-Received: from o6.lan ([2602:fce1:44f:115e::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm2211771a91.0.2026.12.10.23.40.30
+        d=1e100.net; s=20260707; t=1796974853; x=1797579653;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZFiqQ0P2LqOSLTiQEC5JnZ+7fVejYwW1Cq+ONOy+SyI=;
+        b=w2c6UBqHP1/s1umRL1ZooNH/eODkKSY4JR6Q9v/yaPoK9wCdbTsHXEXq3Q08sWpTmO
+         ierjD8jPRUl01RI+aBDHTEvQETB5nUGwjygUQuFuabXPMYZhNTGfsOf4PslC87Y5+FqH
+         KiDpc1ctSMU2DC0gHfd9maJsWd3Q5abcyEiQaqdENDKZc3QxXjX9VFfJucqNc39fKUp/
+         3ELaQsi3/+HVUieSxGtCRJ+RkHy8nQqzA30r36aoJ+KVW1vg9VPpI7z08dzjA/kpjtCB
+         BpTjFMyI6xsKHrIVTOM8yjtdFjkI1db0lPHT5bwxyYS8xIn5CqpHsDsxca687JH9EOlc
+         TNRA==
+X-Forwarded-Encrypted: i=1; AL+hErFFjJXmt66jjQqOZWS3HqJghIWs84eIHHSgd+uHvGkPuNa9EruFtUd/oj98vXC9cpHqguLUDSG4sKtAKyQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbm+DmMedVHx8mLufexR9xbknne8JH50Qemihn/3I7N4H8e4PM
+	lXikXHiqjujLOG12VNLuwVaF2POr7AycvvRo9r5yXrkb7Ep7g5vjyCgi
+X-Gm-Gg: AZFdTZeasB41VI7xig7mDaZa7JatBrBh/me1vPdj7rxO+ZTiT3t/SxGPat+VvxX451h
+	Q/AzBect49q/fiAno6qqRRYXWxnHTNYt7GQ4wKe1hIPKGWZqnb+YKMOJnvEDjEz8Ior8c6diNnB
+	RF4MngUTz7wpu2gf30Wl65ae7MgC86SnhX/a9MP5uHbxnzo1s+xLGHNWILSkisZqVP6vDTkHuiL
+	Fmm3QD9jpN89mOTJ3sUFi+YFxSjIRtwVcfKdrOD+rLrT03k9aXNlhfVwmzWv087TPbR9rLJneKG
+	5Oh09tqBy5OHdVqclOoC91szMUPbjJmMOj8gofatTTs3Tn3w6ieYq1/XuCeUt4fykoIJyowVtCM
+	1qkP3OApwt2Pu/I4T/5U9VafnL9sWkGJg7ujXINvNSULP0ILrDOhEoIgJuVjJv0Z41/G2UFRcYG
+	Luv12klBjzQbgJWz2+D5QJVZ0lrVfLX1KWPz8dX+Jv8lzHXyYYQrh5yI8L5Cwpmtp4G7UP/jdSX
+	cuKhJBiRB+F+Nf0De2FfnH3/W6sjgMvZ7xZlqPcEzBbK/L3eEvdAs2oOycjOZJGfWsUrA79mnnj
+	Rrl5CHs7HH0Hqq1seaLVxmcKaF48qjlXjMJ4vywugfe11zoAIKguSQo5Dg==
+X-Received: by 2002:adf:e19c:0:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4e33ddecda8mr2619887f8f.18.1796974852990;
+        Thu, 10 Dec 2026 23:40:52 -0800 (PST)
+Received: from PWS-DIONISIO-SW.powersoft.it ([151.40.37.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm3678172f8f.11.2026.12.10.23.40.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:40:37 -0800 (PST)
+        Thu, 10 Dec 2026 23:40:52 -0800 (PST)
+From: Michele Dionisio <michele.dionisio@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Sowmini Varadhan <sowmini.varadhan@oracle.com>,
+	Michele Dionisio <michele.dionisio@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC net-next 0/4] ipv4: broadcast ARP replies for link-local addresses (RFC 3927)
+Date: Fri, 11 Dec 2026 08:40:42 +0100
+Message-ID: <20261211074049.10123-1-michele.dionisio@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,141 +109,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mm: multi-gen LRU: migrate every mm owner on memcg
- attach
-From: Xueyuan Chen <xueyuan.chen21@gmail.com>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Brian Geffon <bgeffon@google.com>, 
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
- Oleksandr Natalenko <oleksandr@natalenko.name>, 
- Steven Barrett <steven@liquorix.net>, 
- Suleiman Souhlal <suleiman@google.com>, cgroups@vger.kernel.org, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
-References: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
-Date: Fri, 11 Dec 2026 15:40:28 +0800
-Message-Id: <179697482851.480236.883600760611251350.b4-reply@b4>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-12 01:11 +1100, Aveline Noir wrote:
-> When a task moves to another memcg, MGLRU should move the mm it owns to
-> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
-> first thread-group leader in the taskset, though.  A taskset can have
-> several processes, e.g., when +memory is enabled on a parent, or no
-> leader at all if the leader has exited.  An mm missed this way stays on
-> the old list, so the new memcg's aging doesn't walk it, and it keeps the
-> old memcg alive after its memory controller is disabled.
-> 
-> Check every task in the taskset instead.  Skip this when MGLRU doesn't
-> walk page tables, since lru_gen_migrate_mm() does nothing then.
-> 
-> This takes task_lock() for every task being moved.  Moving a 256-thread
-> process via cgroup.procs got about 2.8 us (26%) slower in a QEMU/KVM
-> microbenchmark.
+RFC 3927 section 2.5 requires that all ARP packets, replies as well as
+requests, that carry a link-local (169.254.0.0/16) sender address are
+sent using link-layer broadcast instead of link-layer unicast.  The
+purpose is that every host on the link sees the claim on the address, so
+that conflicts can be detected, including after two partitions of the
+link have been joined (RFC 3927 section 4).
 
-Hi Aveline,
+A concrete case: hosts A and B end up with the same link-local address
+and never talk to each other.  Host C sends an ARP request for that
+address and both A and B answer.  With unicast replies only C sees the
+two answers, and neither A nor B learns about the conflict.  With
+broadcast replies, A sees B's reply carrying its own address as sender
+(and the other way around), so the IPv4LL daemon of each host can
+detect the conflict and defend or give up the address.
 
-I have an idea to reduce the overhead of your patch. Since threads in the
-same thread group share the same mm, could we cache the last successfully
-processed thread group to avoid unnecessary task_lock() calls?
+Linux does not broadcast ARP replies: arp_process() answers to the
+requester with a unicast frame, whatever the address is.  This has been
+raised before without a change in the kernel:
 
-Something like this:
+ - 2006, David Daney posted a patch to net/ipv4/arp.c that sent ARP
+   packets with a 169.254/16 sender as broadcast
+   https://lore.kernel.org/lkml/443690C9.5090500@avtrex.com/
+ - 2015, Sebastian Fett asked on netdev why link-local ARP replies are
+   not broadcast, as RFC 3927 requires; the answer from Sowmini
+   Varadhan was that broadcast replies are noisy and should be avoided
+   https://lore.kernel.org/netdev/55AE5958.3020009@gmx.de/
+   https://lore.kernel.org/netdev/55B72B43.9060400@gmx.de/
 
-	static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
-	{
-		struct task_struct *task;
-		struct cgroup_subsys_state *css;
-		struct signal_struct *last_signal = NULL;
+Linux also has a problem as a receiver of such replies, which exists
+today with any implementation that follows RFC 3927: a reply received
+as link-layer broadcast never confirms reachability ("Broadcast replies
+and request packets do not assert neighbour reachability").  A Linux
+host talking to such a device keeps its neighbour entry out of
+REACHABLE: without confirmations from upper layers the entry goes
+STALE -> DELAY -> PROBE, the unicast probes get broadcast replies that
+are ignored in PROBE state, and the entry ends up FAILED and is resolved
+again.  We see the unicast probe 5 seconds after the resolution in a
+capture taken on a Linux 7.0 host pinging one of our devices.
 
-		cgroup_taskset_for_each(task, css, tset) {
-			if (task->signal == last_signal)
-				continue;
+The series:
 
-			task_lock(task);
-			if (task->mm && READ_ONCE(task->mm->owner) == task) {
-				lru_gen_migrate_mm(task->mm);
-				last_signal = task->signal;
-			}
-			task_unlock(task);
-		}
-	}
+ 1. Fixes the receive side: a broadcast reply whose target hardware
+    address is the address of the receiving device answers a request
+    sent from that device, so it confirms reachability as a unicast
+    reply does.  Broadcast replies to the requests of other hosts still
+    only set STALE.  The target protocol address is not checked, since
+    with the default arp_announce=0 the request can carry a sender
+    address configured on another interface.
+ 2. Adds the sysctl net.ipv4.conf.<iface>.arp_link_answer_broadcast,
+    default 0.  When it is 1, the ARP reply is sent to the link-layer
+    broadcast address if the address being answered for is configured
+    on the receiving interface with scope link.  IPv4LL daemons
+    (systemd-networkd, avahi-autoipd, ...) already configure 169.254/16
+    with scope link, so the extra traffic is limited to the link-local
+    addresses.  Addresses with any other scope, and proxy ARP replies,
+    are not affected.  The objection from 2015 is valid for networks
+    that do not use IPv4LL, which is why the default does not change.
+ 3. Adds a selftest for 1 and 2.
+ 4. Adds arp_link_answer_broadcast=2, only for the transition period
+    in which a link mixes hosts with and without patch 1: the reply is
+    sent both as broadcast and as unicast to the requester, so that
+    hosts without patch 1 (any Linux host today) still get a
+    confirmation of reachability.  Once the requesters have patch 1,
+    value 1 is all that is needed and value 2 only adds traffic.  The
+    unicast copy is not what RFC 3927 asks for, and it doubles the
+    replies, so it is a separate value and a separate patch that can be
+    dropped.
+
+I am sending this as an RFC because of the design choices and open
+questions below.
+
+Notes on the design:
+
+ - The scope of the address is already used by arp_ignore=3 to decide
+   whether to answer, so there is a precedent in arp.c and no new
+   per-address state is needed.  No userspace tool has to change to use
+   it: it is enough to set the sysctl.
+ - I did not key the behaviour on the 169.254.0.0/16 prefix
+   (ipv4_is_linklocal_169(), as the 2006 patch did): the prefix alone
+   does not tell an address claimed by IPv4LL from a static address
+   that was configured in that range, for which RFC 3927 does not
+   apply.  The scope set by the IPv4LL daemon does.
+ - I considered a dedicated per-address IFA_F_* flag, which would
+   decouple the behaviour from the scope.  It would need support in
+   iproute2, systemd, avahi, NetworkManager, etc. before it is useful.
+   The limitation of the scope based approach is that a scope link
+   address cannot answer unicast while the sysctl is enabled on the
+   interface, unless its scope is changed (which also changes the source
+   address selection).  I would be happy to hear if this is considered
+   too limiting and if a flag is preferred.
+ - RFC 5227 discourages broadcast ARP replies in general and does not
+   update RFC 3927, which is why this is opt-in and restricted to scope
+   link.
+
+Open questions:
+
+ 1. Is patch 1 acceptable as is, or should the confirmation also
+    require a pending request (entry in INCOMPLETE or PROBE state)?  A
+    unicast reply does not require it today, so I did not add it.
+ 2. Is patch 4 worth having, given patch 1?  It is not needed once
+    patch 1 is everywhere, but devices that run IPv4LL will talk to
+    hosts without patch 1 for a long time.
+ 3. Not addressed here: with the default arp_ignore=0, Linux answers
+    ARP requests for a scope link address on any interface, not only on
+    the one the address is configured on.  Such a reply is sent unicast
+    even with the sysctl enabled, since the address is not configured
+    on the receiving interface.  It would probably make sense to always
+    handle scope link addresses as with arp_ignore=1; I left it out of
+    this series.
+ 4. Also not addressed, so the series does not follow RFC 3927 to the
+    letter: section 2.5 requires ARP requests with a link-local sender
+    address to be broadcast too.  Linux broadcasts the requests that
+    resolve a neighbour, but the probes that revalidate an entry
+    (ucast_probes) are unicast.  In my opinion broadcasting them would
+    cover a case that is already covered by the broadcast replies: a
+    conflict on the target address shows up in the broadcast reply to
+    the probe, and the address of the sender is published by its own
+    broadcast replies whenever a neighbour resolves or revalidates it.
+    Broadcasting the probes would instead add a broadcast per neighbour
+    every 15-45 seconds.  Who wants to follow the RFC to the letter can
+    already set net.ipv4.neigh.<iface>.ucast_solicit=0 and
+    mcast_resolicit=3, which makes the revalidation probes broadcast.
+    That has to be set when the link-local address is configured and
+    applies to all the neighbours of the interface, but it is a corner
+    case.
+
+The reason for the series: we ship embedded devices that use IPv4LL
+(configured by systemd-networkd) and rely on conflict detection, and
+we want them to follow RFC 3927 section 2.5 when answering ARP requests
+for their link-local address.
+
+Testing: the series was developed on v7.4-rc6 and rebased on net-next.
+Each patch was built for x86_64 with W=1, and the selftest was run on a
+UML kernel with the whole series: all 6 cases pass.  With the change of
+patch 1 reverted, the reachability case fails as expected (the entry is
+in DELAY).  The full series was also backported to a 5.4 kernel and
+tested on aarch64 embedded devices.
+
+Tool disclosure (Documentation/process/generated-content.rst): the code
+of the selftest and the commit messages were drafted with the help of an
+AI assistant (Claude, Anthropic; see the Assisted-by tags).  The patches
+themselves were also reviewed with AI, to look for corner cases such as
+the one described in open question 4.
+
+Michele Dionisio (4):
+  net: arp: let broadcast replies to our requests confirm reachability
+  net: arp: add sysctl to broadcast replies for link-local addresses
+  selftests: net: add test for arp_link_answer_broadcast
+  net: arp: add arp_link_answer_broadcast=2 to also reply unicast
+
+ Documentation/networking/ip-sysctl.rst        |  25 ++
+ include/linux/inetdevice.h                    |   2 +
+ include/uapi/linux/ip.h                       |   1 +
+ net/ipv4/arp.c                                |  82 +++++-
+ net/ipv4/devinet.c                            |   4 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/arp_link_answer_broadcast.sh          | 242 ++++++++++++++++++
+ 7 files changed, 348 insertions(+), 9 deletions(-)
+ create mode 100755 tools/testing/selftests/net/arp_link_answer_broadcast.sh
 
 
-I tested this on ARM64. For a process with 256 threads, it reduced attach latency
-by 31.3% (53.4 us) compared to your patch, and all functional tests passed.
-
-What do you think?
-
-> 
-> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-> ---
-> Reproducers for both cases pass on x86_64.
-> ---
->  mm/memcontrol.c | 21 ++++++++-------------
->  1 file changed, 8 insertions(+), 13 deletions(-)
-> 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index 84f4a8fd4d16..4590a9bfd9ff 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -4762,27 +4762,22 @@ static void mem_cgroup_exit(struct task_struct *task)
->  	task->objcg = NULL;
->  }
->  
-> -#ifdef CONFIG_LRU_GEN
-> +#ifdef CONFIG_LRU_GEN_WALKS_MMU
->  static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
->  {
->  	struct task_struct *task;
->  	struct cgroup_subsys_state *css;
->  
-> -	/* find the first leader if there is any */
-> -	cgroup_taskset_for_each_leader(task, css, tset)
-> -		break;
-> -
-> -	if (!task)
-> -		return;
-> -
-> -	task_lock(task);
-> -	if (task->mm && READ_ONCE(task->mm->owner) == task)
-> -		lru_gen_migrate_mm(task->mm);
-> -	task_unlock(task);
-> +	cgroup_taskset_for_each(task, css, tset) {
-> +		task_lock(task);
-> +		if (task->mm && READ_ONCE(task->mm->owner) == task)
-> +			lru_gen_migrate_mm(task->mm);
-> +		task_unlock(task);
-> +	}
->  }
->  #else
->  static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
-> -#endif /* CONFIG_LRU_GEN */
-> +#endif /* CONFIG_LRU_GEN_WALKS_MMU */
->  
->  static void mem_cgroup_kmem_attach(struct cgroup_taskset *tset)
->  {
-> 
-> ---
-> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
-> change-id: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
-> 
-> Best regards,
-> --  
-> Aveline Noir <jm5905938@gmail.com>
-> 
-> 
-> 
-
-
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
