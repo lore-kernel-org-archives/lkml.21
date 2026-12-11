@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006836;
-	b=N1cUSq27fdNM9VHtq5k953jcMI1g7HhIOdeXA+DnFV8HS27bAO0l553SqPysA+6BLAAh
-	 OSLPPDdR489id8m60yynY/1dEN/Y5bGIf15rl2oXtVTbwruNUsJeTi0b7UNEMSEGnr3wR
-	 30EQ7+LGjgUpNMYoVZRy+Mz68iNjhxaoai+IWBb86qcelCHfklN5SWtlr2SrhL5IPUR7M
-	 c1hK87XT246vVQhnNPRA+ozsq4Dhdz8ce4T7geee+c33T+lQquboUdl+fRUoUIPCkz84O
-	 oy8HHX/TFbLFJ6kWfLSobv8Md60cfAIpx8f4TfP+o+LI+8wqK7K5Tfb/6/1NuahCJZw==
+	t=1797006838;
+	b=3H5UWONgFtWu4wix+jYXvxUW5pAxGR+xFMPpy57/DwI5I4OytS8ywBRhOr7u9TkxJ8uv
+	 uR3+8PdiOkNV1nBrLjYHhA1EnX9qIFwoWiQicoci2a5xVv0fnVlUHDU54pBB9bv76r0xa
+	 PYwHD66HUMzRQAUlppm4aip74EcKsiJ+Bxp8NazisJ/KF65ezTHBGLBl2zcrGH2W2rQCF
+	 wpAMhjqAsiBn/olZ0Ax9RiCBZjXGDYfmdE7YdMsabGFdq8zUMGaO3Jqjdg/0ZpQeOH4mr
+	 FdQq22mxaQK4ueI4FlIkHTrXlMc5zgqGFv6lbl4mBb+o6GkelLf31zJ2TjIjqjNUUvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006838;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VFh0TNDchNq2mpxrbeKcsdix3Q3yUd1kgMJuoqdTBxI=;
-	b=SCH29m1ur6DIDEL5Q+freenb/U9nWwxwt883ByhsOZNp9J23+L+15cDa7+7LhjZHVf56
-	 jCQDZUimH8mm2LRiRuSgddjcM0tt8YxQI5V1A66+3LF2o2Fs4VMokP6Y8kwY51aFeo7OB
-	 8UNgV4NTVvRaP4frstLcffK915cvO08rH4p7GsDrngN8+W6CNPKvu7iYBjNs78bHc1qDu
-	 wVEenYf/C9MYtzSDcFdFbUxlSQ4/9iyyCJstG+OUZoYI0yEqsY8sV4jIdDKkvatTDdFMG
-	 NADYTCRLMgbAJmZss30sGjQSUGUfsPFd4RJFzNZTj4ZKsZEp7Q3JscBUs3tciZuGbFA==
+	bh=RQveSRFyrs1luBk6h3wC0DPzRzFe74IZk9cbHoN+7sE=;
+	b=MwimZjnI8v1z/0/jWy8rcN/VeDf5LYubFp5d5PjGqqyyN8f6qxBYWRv6oy2J2pFljoj8
+	 x6OatszNZmcjKLvvjRMonwRE4eUheHwMqZ+bvKRGW8wNoY1ZVVkEGdDLVRg8zQO3p+DAH
+	 ZVBhm4Y+SLBbCy3WeAfFOSn4KFdcGha+53jNhUfTn7/+En0SyrzDJBad2n8JYSyZTWMT3
+	 oTnUopCPfHsnhIAWdRRa6+x7lIoqBpJgXGJIqvd44HOtQaF/PXVeUBV8oA9DQgWAYTU39
+	 DzFFfPlg3Rf93qThHtWj0hL7oBy1+/B+e6Nw/aX8kuOue7TQG4evSB1Zy3QVNRjdDYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nP+PUqV8;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YxCpWBJO;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD4F606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD4F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6EF606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nP+PUqV8
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so10138515e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:33:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=YxCpWBJO
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491971ac844so865716f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:33:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006834; x=1797611634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VFh0TNDchNq2mpxrbeKcsdix3Q3yUd1kgMJuoqdTBxI=;
-        b=nP+PUqV87qeelH58g+1r6yeMYTbiyrQMyBaaY5BaZgeiY4YCL0ijgr5lgHhR9lKNpx
-         33EYoGmw+sPu14J2K9VSmGO7jO//fPhlahMzHYlPYiBOkIausC1KT0PMRAQ4gg6w2tmM
-         6U8EpQIAg5DF201UUoIT0ZUQKEr9AulvSJnN6ChXFqIDhnDOxZcfnzy9hgnW6Iyq9ANQ
-         WZRWYTYKZS/fo2vsNYTeFqctqFZCJZ1Y3R1XBOmH6ycY7Njad55Iw8N0q0L1F9fqHDar
-         FNwGUZBo02P8Zd8GiOKjaBUnyO/xvrCkovYMEBBp0vWlr3JbK2yNrB2UXkJT86s5U5AK
-         8K+g==
+        d=linaro.org; s=google; t=1797006836; x=1797611636; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RQveSRFyrs1luBk6h3wC0DPzRzFe74IZk9cbHoN+7sE=;
+        b=YxCpWBJORCZ/leX0bgJ/wUzF2+ZiZPWdU6Y9rDDQS2wtCVcRuHD2rEdIZn46TXTZ6y
+         71aaE4D9NAKXKHmyNk3sOFsKJvP9SFW+U3GkF366muKwnsfxxgPx8NHCiTcy0Hef629f
+         cK54GR9YUs1XNErfIPcAxnugMdM/43YtGCVicSguvInBR90MaWbBmNWfrkr2sRuCp6mI
+         sC0dvfMht4ahdY9dyHpG9zrNI3HoHhjvZFV84z2qbjHjV13GiECRMXdHrn/aFH+iHAer
+         WIcZ82tie475SsfKJ3j7a663ifKCK0dLCMl8xWaVL5/G6j5QkaDPRJkiwHYA/lgK/8ff
+         7FoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006834; x=1797611634;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797006836; x=1797611636;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VFh0TNDchNq2mpxrbeKcsdix3Q3yUd1kgMJuoqdTBxI=;
-        b=RUS1Dawb2N30kc726jotX9uhwl8P9AelXjeJtj6/aoDS56y09sLccHGu3CKMR7Xr8+
-         7pGWapGX0J/x6vscFIjdzY1d29Dz8L/Qs9M0b0o1/yygplT/yqJQub9kWGTSDCoYqA0T
-         j4H8G6jmwYFU+umtyZ8q1RXq2LYFarSA9Nb4R4CwLxLDbSv7EMISZX0XbGaZUZn+IbrT
-         WV9XJcUmMtPLfKwlLQPt4mvjIwi92D8VLfajopaPEs0W0VwtGmYyuGFDsVmfDcXINVEi
-         wr5XKlFeoB8jE2sLNqQ5RflzqNsLkrCLBSp54Eg5s4XPvU38QnDdg17JkDQN1SFhHkno
-         0FIA==
-X-Forwarded-Encrypted: i=1; AL+hErGDilEyJiDe+6CvZ/8tl2x8inQ4j4TBZbNXO5uEieUsZ2owVEV8GrHHZk+KGRMm0KaRch0tEqtM3tVgqZs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9npBM2cHr1G6CyPaDWqsD9wdGZotG74IjV5D048sYcNp8Y9WXV
-	qZQOBryoMO4gpgJ1owKPvujl+cJjPw4R0/m+AY/lgAvbH9/1Bfe84DYd
-X-Gm-Gg: AZFdTZdttUstVhe0viVN/ymirBi8nPnyf7DswVAvVbV5YJIPTDzfol6ITqAwfDS8qfV
-	Z6l15Hio6x/t0BYAG/c0SUf8Lo//+VGXcrNe9TfmI8TO5tLJk9SbOrrrU3wToX2MtJqalEjocKU
-	s6NkZv/k+42lrwYbmu/t5B77oYxHzp0zpBnPXo1eJUZrcf9hsZRRBNkbp8l19KP3JPuD7qKxyw8
-	n6ErkaJ6QbKoKMq+Qr39iifTod0lqwix40M6kY6Hh8o0jCNaTAnHRpYTpua0LkWBduLDhXfI/2J
-	Ib5f6cEKALTL7YNGZMrB/FXQbDIKbYCH/dS4Ief82okIlAxtryAJ3X5k6FJnfBx6d246Lw41SnN
-	s6yRx+fJ+pEKYO1a0vnxah5wlBmqNefxRJQBMqoQmYgUGnq5NiLu0jYae8UJl4TEx+w+6fIZKhW
-	TM5Uwnr9Jxi09+9Aud8ZDGWIZgwEM55QR7jnJxEjvCeNx1XYgpgoVRvsS+HuCOMNTJSwV5SYJMg
-	W7LYmi7LhUftFnoUgCK9OuSsDBp0GDR/03zbTYy6YFYWTiUj2ZqagMGBP4oH5YsurR78b0wXEjd
-	5ZMXVvkUvXItPfEUgai6nDUqWOKTgZgis78vZYtapWnAqnAi891iqRgJzGlCkDmDXDYxTBAtMci
-	6Qa7c1BUCEITQzi3X9sAuVYWvCCmrAlqibUIafAYaGK/7o9sRfsrymhxkubp15p09FLaw3ZP1FM
-	kcc0nizYjCM9rbcGB12QpeFKL8v6Kmn3rNNg+dH00=
-X-Received: by 2002:a05:600c:354b:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bc27a4e4c5mr62994745e9.29.1797006833995;
-        Fri, 11 Dec 2026 08:33:53 -0800 (PST)
-Received: from Mac.localdomain ([188.121.20.5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm47186445e9.13.2026.12.11.08.33.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 08:33:53 -0800 (PST)
-From: Mateusz Sikora <ms1qaz@gmail.com>
-To: Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Oliver Neukum <oneukum@suse.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mateusz Sikora <ms1qaz@gmail.com>
-Subject: [PATCH v4 0/6] USB: serial: ch341: fix character loss at high line speeds
-Date: Fri, 11 Dec 2026 17:33:45 +0100
-Message-ID: <20261211163351.63686-1-ms1qaz@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=RQveSRFyrs1luBk6h3wC0DPzRzFe74IZk9cbHoN+7sE=;
+        b=uhhuSfoYzjIflqBA7MRzsGwdAuU+onhpI9EgrcgD5Mi5dXtPmY4ftb+0nN/hQLwzQL
+         9PgKmGf/0+WMd7jnh2BmgGE4fg6yj2i+u44wX7GOeIByMZs+FDsjTW/OAigTnIh+K/Xb
+         d20R/DRPkeN98VhClbQMbjeNN9wD78Yanrqogy1WuATPk2O+28Yfjj/1Ps1hZoc/wUi4
+         Q28rpgogdE7LHghBmhT3qnZXAzbRL5czaVAa/mCqWIl2gLWZJZcJ8jzMeEX4Mz9aAMtN
+         TUQb3PM/rP1Ts4e7PeJpy2oOuXmAHE5sfPk0Yi+R4FgP+O7aavxuFr2mFPZZb5HGFxgg
+         M2XA==
+X-Forwarded-Encrypted: i=1; AL+hErEIr/oDL1BxIrzMhpku/nDSB1njuAGJysETBPkXq8nXm1Wi3tm6rNhwvDiOHo5+bron8QZ1jc+OEPqZ0BU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yjXipXSSgbHNpdc1gRUc0mUl6pw0qppH7pIIpU/fodj4WmLHw
+	uMWrqFbPFVe9NLhrN3JfEHR9nT/tBhbIElFWCXsCznrkNavYoGxbaUf03dpgBsGfNIA=
+X-Gm-Gg: AZFdTZfLC6bovePStgRaijefBkFx1hXRwd+vH60AktSLw8/Hrvz9nPrteJOV+fM4Ebf
+	6fqGWSqBFTnRy26+iik5C2aJ+pKzmYh0npQsE2Cbth/dcojh4X310VAW5whJg6GPelKiThqkOPH
+	/OBW8pgLY+n4ShHDmOndqdImUkJdDiXN75ilCbSutD6rl+Oju36Ezta8IrG9B5XU80D861nimJQ
+	0ddBlX25VLfB72nGJ17l/hG3yUFmMR3nbQTcTQnWcbKlGNp+MOTAl2LdVbsU2k5BFYB22UGofoG
+	/Z8foTc+Zg4NUZeom4aIkuW2W0W29guUnDgMy/cixlpcCWPYA8OBtFOGpNqEpS5pfOreflI3J8O
+	vxuuQLjfZmMSBjOKKwCrLesDEYvfi4bndD0JRRi4fhqTI9JVx1N3Jv5Yj/r85CLsy+G1PYnHP62
+	dW+4UeDjzJMSjVSAs4KAfJJSexKW17vyf+NRDZDFHpgqcSsXFWzZqwbgmrJZfYaQARks0TbsulA
+	+nU0qriJWaqbMcdrx/TTt+39epjfFMqKneL1q3uUgg3zn6H75Pk5EASL8QFMqA5bivcqJBr41Wm
+	KucxnA4ojICva9bc+XggolDDeE9HIPCXgg==
+X-Received: by 2002:a05:600d:4447:20b0:4bb:d92a:6d9a with SMTP id 5b1f17b1804b1-4bc279f7fe6mr47610545e9.10.1797006835548;
+        Fri, 11 Dec 2026 08:33:55 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34253313bsm5866483f8f.40.2026.12.11.08.33.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 08:33:54 -0800 (PST)
+Message-ID: <1d1064dd-a563-4b44-8155-153e4a3c3209@linaro.org>
+Date: Fri, 11 Dec 2026 16:33:54 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,187 +92,388 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-The CH340 has 32-byte bulk endpoints and with the two read urbs used by
-the generic implementation it loses characters at 921600 baud as soon as
-completion of the read urbs is delayed by more than about 0.7 ms. Two
-endpoint-sized urbs, 64 bytes, are far less than what other drivers keep
-queued: 1 KiB or more for cdc-acm, 1 KiB for ftdi_sio and 512 bytes for
-cp210x and pl2303.
-
-Willy's earlier fix, which used 512-byte buffers, had to be reverted as
-these devices do not send zero-length packets [1]. This series instead
-lets drivers use more read urbs and makes ch341 use 32 endpoint-sized
-ones, 1 KiB in all, each still completing with every packet. WCH's own
-out-of-tree driver [2] also reads in endpoint-sized urbs, four of them.
-So that closing a port and suspending the device do not get much slower
-with 32 urbs, it first adds helpers to usbcore that stop several urbs
-together, and uses them in usb-serial and in cdc-acm, which gets faster
-too.
-
-I found this on a Raspberry Pi 4 (6.18.50) recording ESP32 boards at
-921600 baud, and reproduced it on an x86 laptop (Ubuntu's 7.0 kernel),
-both with the in-tree xhci-hcd, by creating and removing Docker networks
-and containers in a loop; on x86 the largest gaps correspond to about
-7 ms of data. Lines lost by a CH340 receiving 24-byte lines, per run
-(about 220 seconds on the Pi, with two CH340 devices in each run and two
-runs with 32 urbs, and 180 seconds on x86):
-
-                    stock      16 urbs    32 urbs
-  RPi 4, 921600     392, 398   -          0, 0, 0, 0
-  x86, 921600       436, 335   13, 6      0, 0
-  x86, 1500000      703, 681   237, 279   0, 0, 0
-
-With continuous iperf3 traffic through the bridge instead, x86 at
-1500000 baud lost 74 to 127 lines per run with the stock driver and
-nothing in three runs with 32 urbs. 1 KiB lasts about 7 ms at that rate,
-so there is little margin left there. No read urb completed with -EPIPE
-in these runs, so this is unrelated to the stalls reported in [3].
-
-Bursts of 32 to 128 bytes followed by a pause were held back for 200 to
-800 ms with 512-byte buffers, while this series delivered every burst as
-quickly as the stock driver.
-
-Hardware flow control is no option on these boards either: the CH340 is
-soldered on, and its RTS output drives the ESP32's reset through the
-auto-reset circuit, so with CRTSCTS set on a LOLIN32 the board was held
-in reset.
-
-The series is built on top of usb-next with W=1 for x86_64 and i386
-without warnings. The loss measurements above ran with patches 5 and 6
-applied to the 6.18.50 (Pi) and 7.0 (x86) kernels. The close and
-suspend times in the descriptions of patches 3 and 4 were measured with
-v3 on 7.0 (x86) and 6.18.66 (Allwinner A20), with the usbcore helpers
-copied into the modules, as usbcore is built in on these machines
-(unlinking with usb_unlink_urb(), as usb_hcd_unlink_urb() is not
-exported). The "32, one by one" column of patch 4 was measured with v1.
-
-For this version I also booted usb-next itself on the x86 laptop
-(Intel xHCI), with Ubuntu's configuration trimmed by localmodconfig:
-without the series, with v3 and with v4, so that the helpers ran from
-usbcore. Median time in ms spent in usb_serial_generic_close() and
-acm_port_shutdown() over 30 closes, for each of two rounds, and in
-usb_dev_suspend() over 10 suspends (s2idle) with both ports open and
-the CH340 receiving at 921600 baud:
-
-                            stock        v3           v4
-  close, CH340 idle         0.31 0.35    1.08 1.09    1.28 1.01
-  close, CH340 receiving    0.22 0.24    0.58 0.60    0.63 0.45
-  close, ESP32-C3           2.81 3.12    0.74 0.82    0.67 0.68
-  suspend, CH340            0.22         0.23         0.23
-  suspend, ESP32-C3         2.35         0.41         0.38
-
-Closing the CH340 takes about 1 ms instead of 0.3 ms, against about
-5 ms when its 32 urbs are killed one at a time (patch 4).
-
-There were no kernel warnings, and the CH340 kept receiving through the
-suspends without read errors with all three kernels.
-
-The series also ran in QEMU, built from usb-next with KASAN, lockdep
-and DEBUG_ATOMIC_SLEEP, with the same CH340 and ESP32-C3 passed through
-behind emulated xHCI and UHCI controllers. Opening and closing both
-ports, closing while receiving, runtime suspend and disconnecting with
-the ports open gave no warnings in 6 runs with v4, nor did 8 runs that
-disconnect and reconnect both devices with their ports open five times
-each; all 40 of those disconnects went through. Earlier versions gave
-no warnings in 30 such runs and 18 shorter ones. A later stty sometimes
-hung in set_termios() waiting for output to drain, with and without the
-series, so I don't think it is related.
-
-Patches 3 and 4 use the helpers added by patch 2, so the series needs
-to go through one tree, or patches 1 to 3 (usbcore and cdc-acm) first.
-It is based on usb-next of the usb-serial tree.
-
-Changes in v4
- - Move the wait of usb_kill_urb() and usb_poison_urb() into a helper,
-   usb_wait_urb_idle() (new patch 1), as Oliver suggested [8]. It is
-   static; I can export it if drivers should have it.
- - Unlink the urbs from the last one in the array to the first, as
-   usb_kill_anchored_urbs() does, as Alan asked [9]. The kernel-doc
-   says that this is exact only if the urbs were submitted in array
-   order, which Alan agreed to [10].
- - Wait for the urbs with that helper instead of calling usb_kill_urb()
-   for each, which unlinked them a second time, as sashiko pointed
-   out [11].
- - Patches 3 to 6 are unchanged.
-
-Changes in v3 (patch numbers of v3)
- - Add usb_kill_urbs() and usb_poison_urbs() to usbcore, which block and
-   unlink all urbs of an array before waiting for each (new patch 1), as
-   Oliver suggested [5]. They unlink with -ENOENT, as usb_kill_urb()
-   does, so completion handlers see the same status. Blocking first also
-   closes the window sashiko pointed out on v2 [6], which I could not
-   make show up in a measurement.
- - Use them for the 16 read urbs of cdc-acm (new patch 2), as Oliver
-   asked [7]. Closing an ESP32-C3's USB-Serial/JTAG port now spends
-   2.0 ms instead of 17.0 ms stopping urbs on OHCI, and 0.37 ms instead
-   of 1.6 ms on xHCI.
- - Use them in usb-serial (patch 3) instead of the open-coded loops of
-   v2's patch 2, with numbers that include closes while receiving.
- - The description of patch 5 adds that on OHCI the stock driver cannot
-   receive more than 64 kB/s, less than a continuous stream at 921600
-   baud.
- - Patch 4 is unchanged.
-
-Changes in v2 (patch numbers of v2)
- - Unlink the read urbs before killing or poisoning them (new patch 2).
-   Sashiko asked on v1 whether 32 read urbs make close and suspend
-   slower [4]. They do, as each urb is cancelled and waited for in turn.
-   Time in ms for a CH340, median and maximum, spent in
-   usb_serial_generic_close() and, with the port open during s2idle, in
-   usb_dev_suspend():
-
-                          stock, 2 urbs  v1, 32 urbs   v2, 32 urbs
-     close, xHCI (Intel)  0.46  0.61     4.7   7.1     1.1   2.2
-     close, EHCI (A20)    3.3   6.5      14    27      3.3   3.4
-     close, OHCI (A20)    2.0   2.0      32    32      1.1   1.2
-     suspend, xHCI        0.24  1.0      3.8   5.4     0.26  0.40
-
- - Patches 1 and 3 are unchanged.
-
-v3: https://lore.kernel.org/all/20261208160626.17200-1-ms1qaz@gmail.com/
-v2: https://lore.kernel.org/all/20261207194052.24897-1-ms1qaz@gmail.com/
-v1: https://lore.kernel.org/all/20261206001844.14858-1-ms1qaz@gmail.com/
-
-I used an AI assistant (Claude) to help track the problem down and to
-draft the patches and descriptions. I've reviewed and tested them
-myself.
-
-[1] https://lore.kernel.org/all/20210824121926.19311-1-johan@kernel.org/
-[2] https://github.com/WCHSoftGroup/ch341ser_linux
-[3] https://lore.kernel.org/all/CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com/
-[4] https://lore.kernel.org/all/20261206001844.14858-3-ms1qaz@gmail.com/T/#u
-[5] https://lore.kernel.org/all/e6c831b7-f297-4548-bdec-8771a97d173f@suse.com/
-[6] https://lore.kernel.org/all/20261207194052.24897-3-ms1qaz@gmail.com/T/#u
-[7] https://lore.kernel.org/all/b732ea2b-bcb8-4c69-b325-1474a1cc745a@suse.com/
-[8] https://lore.kernel.org/all/a784585a-c166-4c52-b934-d39315d94ab1@suse.com/
-[9] https://lore.kernel.org/all/981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu/
-[10] https://lore.kernel.org/all/ca31fc3d-db0e-4fc7-a9a6-674e33ac7d56@rowland.harvard.edu/
-[11] https://lore.kernel.org/all/sashiko-outbox-257026@kernel.org/
-
-Mateusz
-
-Mateusz Sikora (6):
-  USB: core: factor out waiting for an urb to become idle
-  USB: core: add helpers to kill and poison several urbs at once
-  USB: cdc-acm: poison the read urbs together
-  USB: serial: kill and poison the read urbs together
-  USB: serial: allow drivers to use more read urbs
-  USB: serial: ch341: use more read urbs
-
- Documentation/driver-api/usb/URB.rst |  11 +++
- drivers/usb/class/cdc-acm.c          |   3 +-
- drivers/usb/core/urb.c               | 101 ++++++++++++++++++++++++++-
- drivers/usb/serial/ch341.c           |   1 +
- drivers/usb/serial/generic.c         |   6 +-
- drivers/usb/serial/usb-serial.c      |  16 ++++-
- include/linux/usb.h                  |   2 +
- include/linux/usb/serial.h           |  10 ++-
- 8 files changed, 137 insertions(+), 13 deletions(-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/11] perf build: Avoid pmu-events copies and improve
+ build parallelism
+To: Ian Rogers <irogers@google.com>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>
+References: <20261211022943.4144106-1-irogers@google.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261211022943.4144106-1-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-base-commit: f5fd97d3c99ff17af9ab045d5a007fea4e922767
--- 
-2.54.0 (Apple Git-157)
+
+On 11/12/2026 02:29, Ian Rogers wrote:
+> This series fixes unconditional dlfilter rebuilds on incremental
+> builds, removes the copy of ~1,015 checked-in pmu-events JSON/CSV files
+> into $(OUTPUT) during out-of-tree builds, hardens pmu-events file
+> discovery against stray and backup files, and removes several
+> serialization bottlenecks in the perf build and build-test:
+> 
+> - Patch 1 (Fixes: avoid unconditional dlfilter rebuilds):
+>    * Replace FORCE on the dlfilters/%.o and dlfilters/%.so rules in
+>      Makefile.perf with write-if-changed command files
+>      (.dlfilters-cc.cmd and .dlfilters-ld.cmd) so unchanged incremental
+>      builds do not recompile and relink all 3 dlfilter shared libraries
+>      every time, while CC/EXTRA_CFLAGS/LDFLAGS changes still trigger
+>      rebuilds.
+> 
+> - Patches 2-5 (Fixes & no-copy pmu-events overlay & hardening):
+>    * Ignore hidden, backup, non-list, and generated JSON files in
+>      metric.py and jevents.py via shared helpers (Patch 2 carries Fixes
+>      tags and sits right after Patch 1 for easy cherry-picking).
+>    * Refactor jevents.py directory scanning into an in-memory map
+>      (Patch 3) and add --gen-dir, --gen-manifest, and --gen-file overlay
+>      options (Patch 4) so generated JSONs live in $(OUTPUT)pmu-events/gen/
+>      for both in-tree and out-of-tree builds without copying checked-in
+>      sources or polluting the source tree.
+>    * Track input file lists with write-if-changed manifests via GNU
+>      Make's $(file ...) built-in, derive model lists from mapfile.csv,
+>      guard legacy $(OUTPUT)pmu-events/arch cleanup with realpath, and
+>      drop the ~1,015 per-file COPY rules and orphan-pruning logic
+>      (Patch 5).
+>    * Preserves byte-for-byte identical pmu-events.c and
+>      pmu-events-string.c outputs (and Python-free NO_JEVENTS=1 builds),
+>      and works cleanly across in-tree and out-of-tree bisect checkouts
+>      without running make clean.
+> 
+> - Patches 6-9 (pmu-events generation & test parallelism):
+>    * Scope LoadAllModelEvents() via mapfile.csv so AMD models do not
+>      parse Intel event JSONs and vice versa (and ARM stays scoped to its
+>      vendor), reset global state across LoadEvents() calls, and add unit
+>      tests in metric_test.py (Patch 6).
+>    * Add atomic WriteMetricsOutput() and --output-dir batch mode to
+>      amd_metrics.py, arm64_metrics.py, and intel_metrics.py (Patch 7).
+>    * Replace 136 per-model/per-file metric generation rules in
+>      pmu-events/Build with 3 parallel stamp-gated batch invocations
+>      (~0.5 s wall time for all 136 JSONs: 87 ms AMD, 121 ms ARM64,
+>      503 ms Intel) (Patch 8).
+>    * Move EMPTY_PMU_EVENTS_TEST_LOG and METRIC_TEST_LOG off pmu-events.c
+>      onto pmu-events-in.o so tests run in parallel with jevents.py and C
+>      compilation (Patch 9).
+> 
+> - Patch 10 (header-only prepare dependencies):
+>    * Split phony lib{api,bpf,perf,subcmd,symbol}-headers targets running
+>      only install_headers out of the full archive rules in Makefile.perf
+>      (updating bpf_skel.mak to depend on all installed libbpf headers
+>      via LIBBPF_HDRS instead of libbpf.a).
+>    * Use those header targets in prepare and libperf-headers in
+>      LIBPMU_EVENTS_IN so library archive builds run in parallel with perf
+>      object compilation and pmu-events.
+> 
+> - Patch 11 (build-test linter deduplication):
+>    * Pass NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1 to all perf build
+>      targets in tools/perf/tests/make except make_pure and make_pure_O
+>      (including tarpkg via perf-targz-src-pkg) so static checks run once
+>      per suite instead of repeating ~291 linter invocations on every
+>      build configuration, and chain '&&' specifically on make_pure and
+>      make_pure_O so linter failures fail the test cleanly without
+>      regressing make_doc / make_doc_O.
+> 
+> Changes in v4
+> -------------
+> Address Namhyung Kim's review feedback on v3 and rebase onto
+> perf-tools-next:
+> https://lore.kernel.org/linux-perf-users/20261208204900.2063768-1-irogers@google.com/
+> 
+> - Cover letter: Add before/after "perf record --latency -- make" and
+>    "perf report --latency -s comm" profiling results.
+> - Patch 5: Verified in-tree and out-of-tree bisect transitions in both
+>    directions (old -> new with leftover pmu-events/arch/**/extra-*.json
+>    and legacy-cache.json, and new -> old with leftover pmu-events/gen/
+>    and manifests) without running "make clean"; all four transitions
+>    build cleanly and produce byte-for-byte identical pmu-events.c and
+>    pmu-events-string.c outputs.
+> - Patch 6: Rebased onto perf-tools-next (3dc5484d7309), resolving a
+>    minor import merge in metric_test.py.
+> - Patch 10: Depend on all installed libbpf headers in bpf_skel.mak via
+>    LIBBPF_HDRS ($(sort $(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h
+>    $(wildcard $(LIBBPF_INCLUDE)/bpf/*.h))) rather than only
+>    bpf_helper_defs.h, so edits to headers such as bpf_helpers.h,
+>    bpf_tracing.h, or bpf_core_read.h trigger skeleton rebuilds (verified
+>    by touching bpf_helpers.h and bpf_tracing.h).
+> 
+> Changes in v3
+> -------------
+> Address the v2 upstream Sashiko review findings on Patch 11 (was 9) and
+> additional local Sashiko review findings & split recommendations:
+> https://lore.kernel.org/linux-perf-users/20261206185123.4143797-1-irogers@google.com/
+> 
+> - Patch 2: Reject empty directory names in metric.IsValidDirName() so
+>    paths containing "//" cannot slip past directory validation.
+> - Patches 3-4 (split from v2 Patch 3): Separate the ftw() -> in-memory
+>    tree map refactor and backup-file hardening (Patch 3) from adding the
+>    --gen-dir/--gen-manifest/--gen-file overlay CLI options (Patch 4),
+>    and validate the arch component via metric.IsValidDirName() in
+>    Patch 4 so leading "./" or "/" paths raise ValueError instead of
+>    being silently skipped.
+> - Patch 5 (was v2 Patch 4): Guard legacy $(OUTPUT)pmu-events/arch
+>    cleanup in pmu-events-clean with realpath so in-tree cleans such as
+>    "make tools/perf_clean", "make tools/clean", or "make O=. clean"
+>    (where OUTPUT points at the source tree) never delete the checked-in
+>    tools/perf/pmu-events/arch directory.
+> - Patches 6-7 (split from v2 Patch 5): Separate mapfile.csv vendor
+>    scoping, LoadEvents() state reset, and metric_test.py tests (Patch 6)
+>    from WriteMetricsOutput() and --output-dir batch CLI support in
+>    amd_metrics.py, arm64_metrics.py, and intel_metrics.py (Patch 7).
+> - Patch 11 (was v2 Patch 9):
+>    * Scope the '&&' exit-status propagation via cmd_sep to make_pure and
+>      make_pure_O (leaving ';' on make_with_gtk4, make_static, and other
+>      $(run)/$(run_O) targets) so make_doc and make_doc_O do not fail on
+>      pre-existing Documentation/Makefile issues while make_pure and
+>      make_pure_O still fail when a linter fails after perf links.
+>    * Forward extra make arguments in tools/perf/tests/perf-targz-src-pkg
+>      and pass NO_LINT_OPT from tarpkg so build-test does not run linters
+>      a second time.
+> 
+> Changes in v2
+> -------------
+> Address all Sashiko review findings from v1 and add Patch 1:
+> https://lore.kernel.org/linux-perf-users/20261206021147.3036701-1-irogers@google.com/
+> 
+> - Patch 1 (new): Replace FORCE on dlfilter rules with write-if-changed
+>    .dlfilters-cc.cmd / .dlfilters-ld.cmd flag tracking (placed first
+>    alongside Patch 2 so Fixes commits can be cherry-picked cleanly).
+> - Patch 2 (was v1 Patch 1): Add Fixes tags (6bd6c5ef6c7a, e205952db771),
+>    extract shared IsValidDirName(), IsValidJsonFilename(), and
+>    _iter_event_dicts() helpers in metric.py, and drop redundant
+>    dot/filename checks.
+> - Patches 3-4 (was v1 Patch 2): Reuse metric.IsValidDirName() and
+>    metric.IsValidJsonFilename() in jevents.py instead of duplicating the
+>    filter logic.
+> - Patch 5 (was v1 Patch 3): Escape '#' via $(pound) inside $(shell ...)
+>    in pmu-events/Build for GNU Make 4.0-4.2 compatibility; guard
+>    manifest $(file ...) writes against make -q and -t in addition to -n;
+>    clean jevents-*-files.tmp in pmu-events-clean and .gitignore.
+> - Patches 6-7 (was v1 Patch 4): Add "assert _args is not None" in
+>    generate_model() in amd_metrics.py, arm64_metrics.py, and
+>    intel_metrics.py for stricter mypy versions; use atomic write
+>    (sibling temp file + os.replace()) in WriteMetricsOutput().
+> - Patch 8 (was v1 Patch 5): Remove any pre-existing stamp and touch
+>    $@.tmp before running $(PYTHON), then mv $@.tmp $@ on success
+>    (removing $@.tmp on failure) so the stamp mtime is never newer than
+>    the generated JSONs (0 no-op remakes instead of 136) and interrupted
+>    runs never leave a stale stamp; force stamp regeneration via
+>    $(wildcard)/$(filter-out) if any individual generated JSON is
+>    missing.
+> - Patch 11 (was v1 Patch 8): Chain '&&' from ( eval $$cmd ) through
+>    echo into $(call test,$@) / $(call test_O,$@) so linter failures
+>    after perf links fail make_pure / make_pure_O; also pass NO_LINT_OPT
+>    to python_perf_target, clean, and feature-dump.
+> 
+> Latency profiling (perf record --latency)
+> -----------------------------------------
+> Measured on a hybrid x86_64 host (clean out-of-tree builds from
+> identical worktrees on perf-tools-next 3dc5484d7309, default
+> JEVENTS_ARCH=all) using:
+> 
+>    $ perf record --latency -- make -C tools/perf O=<dir>
+>    $ perf report --latency -s comm --stdio --percent-limit 0.5
+> 
+> Default build (including shellcheck, mypy, pylint):
+> - Before (real 84.81 s, user 496.11 s, sys 103.83 s, 2,430 log lines):
+> 
+>    cpu_core/cycles/Pu (616.8B cycles):
+>      Latency  Overhead  Command
+>       47.59%    32.97%  cc1
+>       18.80%    30.32%  pylint
+>       12.74%    21.52%  mypy
+>       11.44%     8.15%  python3
+>        3.20%     4.39%  shellcheck
+>        2.96%     0.75%  ld
+> 
+>    cpu_atom/cycles/Pu (515.4B cycles):
+>      Latency  Overhead  Command
+>       43.85%    29.24%  cc1
+>       21.10%    32.82%  pylint
+>       15.10%    21.81%  mypy
+>       10.24%     8.02%  python3
+>        3.91%     5.24%  shellcheck
+>        1.66%     0.80%  sh
+> 
+> - After (real 63.71 s [-24.9%], user 355.16 s, sys 75.17 s [-28.3%],
+>    1,169 log lines [-51.9%]):
+> 
+>    cpu_core/cycles/Pu (592.9B cycles):
+>      Latency  Overhead  Command
+>       56.72%    34.94%  cc1
+>       19.18%    32.40%  pylint
+>       11.43%    19.80%  mypy
+>        3.68%     5.83%  shellcheck
+>        3.03%     0.84%  ld
+>        2.83%     4.33%  python3
+> 
+>    cpu_atom/cycles/Pu (511.0B cycles):
+>      Latency  Overhead  Command
+>       47.85%    28.85%  cc1
+>       23.98%    35.32%  pylint
+>       17.31%    25.85%  mypy
+>        2.96%     3.57%  shellcheck
+>        2.78%     4.14%  python3
+>        1.24%     0.53%  sh
+> 
+> Combined python3 cycles (Overhead * total cycles across cpu_core and
+> cpu_atom) drop 49% (91.6B -> 46.8B), and python3 latency drops 4.0x on
+> cpu_core (11.44% -> 2.83%) and 3.7x on cpu_atom (10.24% -> 2.78%) as
+> the remaining Python work overlaps with compilation and linting
+> instead of serializing behind prepare.
+> 
+> Without linters (NO_SHELLCHECK=1 NO_MYPY=1 NO_PYLINT=1):
+> - Before (total 440.8B cycles: 287.1B cpu_core + 153.7B cpu_atom,
+>    2,135 log lines):
+> 
+>    cpu_core/cycles/Pu:                 cpu_atom/cycles/Pu:
+>      Latency  Overhead  Command          Latency  Overhead  Command
+>       81.47%    76.86%  cc1               72.88%    63.84%  cc1
+>        9.91%    17.88%  python3           16.30%    28.44%  python3
+>        4.72%     1.78%  ld                 3.25%     2.33%  sh
+>        1.22%     0.92%  cc1plus            2.41%     1.83%  x86_64-linux-gn
+>        0.73%     0.73%  x86_64-linux-gn    1.01%     0.76%  make
+>        0.65%     0.71%  sh                 1.01%     0.70%  gcc
+> 
+> - After (total 382.5B cycles [-13.2%]: 255.2B cpu_core + 127.3B
+>    cpu_atom, 871 log lines [-59.2%]):
+> 
+>    cpu_core/cycles/Pu:                 cpu_atom/cycles/Pu:
+>      Latency  Overhead  Command          Latency  Overhead  Command
+>       84.71%    84.81%  cc1               83.68%    81.61%  cc1
+>        7.12%     9.79%  python3            5.18%    10.35%  python3
+>        4.13%     1.91%  ld                 3.03%     1.98%  sh
+>        1.39%     1.01%  cc1plus            2.47%     2.11%  x86_64-linux-gn
+>        0.88%     0.87%  x86_64-linux-gn    1.16%     0.87%  gcc
+>        0.57%     0.53%  sh                 1.06%     0.54%  ld
+> 
+> Summing Overhead * total cycles across both PMUs, python3 cycles drop
+> 60% (51.3B + 43.7B = 95.0B before vs. 25.0B + 13.2B = 38.2B after).
+> That 56.8B-cycle savings accounts for nearly all of the 58.3B total
+> build cycle reduction (440.8B -> 382.5B) and comes from batching 136
+> per-model *_metrics.py processes into 3 vendor-scoped invocations
+> (avoiding 133 redundant Python startups and JSON tree scans). python3
+> latency drops from 16.30% to 5.18% (-3.1x) on cpu_atom and from 9.91%
+> to 7.12% on cpu_core, leaving cc1 (C compilation) as >83% of build
+> latency on both core types.
+> 
+> Additional build performance impact
+> -----------------------------------
+> - Cold libpmu-events.a build: net wall time (excluding feature
+>    detection) drops from 9.22 s to 4.96 s (-46.2%; gross 13.95 s to
+>    8.80 s), COPY rules drop from 1,015 to 0, and build log lines drop
+>    from 1,330 to 60 (-95.5%).
+> - Metric JSON generation: 136 separate Python processes drop to 3
+>    parallel vendor-scoped invocations (~0.5 s wall time total: 87 ms
+>    AMD, 121 ms ARM64, 503 ms Intel).
+> - prepare / single-object builds: lib{api,bpf,perf,subcmd,symbol}.a
+>    no longer serialize perf object compilation or pmu-events (saving
+>    ~1 s of libperf.a compile latency before pmu-events starts, and
+>    eliminating all 5 archive builds for single-object targets like
+>    perf.o or util/symbol.o).
+> - build-test (tests/make): a single shellcheck + mypy + pylint pass
+>    (187 shell scripts and 52 Python files, 291 invocations) consumes
+>    ~272 CPU-seconds (241 s user + 32 s sys); running it once on
+>    make_pure_O instead of ~43 times across make build-test eliminates
+>    >11,000 CPU-seconds of redundant static analysis.
+> 
+> Tool-generated content disclosure
+> ---------------------------------
+> Per Documentation/process/coding-assistants.rst and
+> Documentation/process/generated-content.rst, this series was developed
+> with AI assistance from Jetski. Across interactive sessions guided by
+> the author, Jetski analyzed the pmu-events, prepare, and dlfilter build
+> dependencies, drafted the Python, Makefile/Build, unit test, commit
+> message, and cover letter changes (including the v2-v4 fixes, splits,
+> and latency profiling addressing Sashiko and upstream review feedback),
+> and ran the verification checks listed below.
+> 
+> Testing
+> -------
+> Tested on x86_64 Linux (GCC, Clang 21.1.8, bpf-gcc 16.1.0):
+> - Byte-for-byte comparison of all 137 generated JSONs, pmu-events.c,
+>    pmu-events-string.c, and standalone single-model CLI invocations of
+>    amd_metrics.py, arm64_metrics.py, and intel_metrics.py against
+>    pre-series baselines.
+> - Bisect transitions without "make clean": verified in-tree old -> new
+>    (with leftover arch/**/extra-*.json and legacy-cache.json), in-tree
+>    new -> old (with leftover pmu-events/gen/ and manifests), and
+>    out-of-tree old <-> new reusing the same O= directory; all four build
+>    cleanly with byte-for-byte identical pmu-events.c and
+>    pmu-events-string.c.
+> - BPF skeleton header tracking: verified no-op rebuilds run 0 skeleton
+>    builds, while touching tools/lib/bpf/bpf_helpers.h or bpf_tracing.h
+>    reinstalls the header and rebuilds all 13 BPF skeletons.
+> - Split commit boundaries (Patches 2, 3, 4, 6, 7) individually verified
+>    with metric_test.py, mypy, pylint, jevents.py, and standalone metric
+>    generators; verified --gen-file rejects "//", "./", "/", and "../"
+>    paths with ValueError.
+> - pmu-events-clean realpath guard verified for empty O=, in-tree O=,
+>    symlinked in-tree O= (preserving checked-in pmu-events/arch/), and
+>    out-of-tree O= (deleting legacy $(OUTPUT)pmu-events/arch/).
+> - Incremental no-op rebuild verified via "make -d" (0 extra-metric
+>    targets remade), missing single-JSON recovery (deleting
+>    skylake/extra-metrics.json triggers only intel-metrics.stamp and
+>    restores byte-identical output), make -n/-q/-t dry-runs (0 .tmp
+>    files created), and pmu-events-clean (.tmp manifest removal).
+> - dlfilters: verified 0 CC/LINK on unchanged incremental rebuilds, full
+>    recompile+relink on EXTRA_CFLAGS and CC=clang coverage flag changes,
+>    relink-only (0 CC) on LDFLAGS-only changes, and clean removal of
+>    .dlfilters-*.cmd, *.o, and *.so.
+> - metric_test.py, mypy-pmu-events, pylint-pmu-events, shellcheck on
+>    perf-targz-src-pkg, and tools/perf/tests/shell/jevents_bad_key.sh.
+> - Out-of-tree and in-tree builds, JEVENTS_ARCH={all,x86,arm64,nds32},
+>    NO_JEVENTS=1 (including without python3 on PATH under NO_JEVENTS=1
+>    NO_LIBBPF=1), NO_LIBBPF=1, LIBBPF_DYNAMIC=1 (with BPF skeletons),
+>    single-object builds (perf.o and util/symbol.o confirming no .a
+>    archives compile during prepare), clean, and tests/make
+>    (make_minimal_O, make_doc_O, make_pure_O, tarpkg with linters stubbed
+>    to false passing, and MYPY=false make_pure_O with MAKE_F="make -k"
+>    confirmed to fail even after perf links).
+> - scripts/checkpatch.pl across all 11 patches (0 errors; only the
+>    expected "none none" positional args warning in pmu-events/Build).
+> 
+> Not tested:
+> - Native builds on non-x86 hosts (arm64, riscv, powerpc, s390),
+>    cross-compilation builds, and GNU Make 4.0-4.2 binaries directly.
+> - Full end-to-end "make build-test" on this branch (make_gen_vmlinux_h_O
+>    hit an unrelated bpf-gcc 16 C23 error on BTF-generated vmlinux.h,
+>    which is being fixed separately).
+> - Runtime execution of make_kernelsrc and make_kernelsrc_tools
+>    (verified by expanded command inspection only).
+> 
+> Ian Rogers (11):
+>    perf build: Track dlfilter compiler and linker flags instead of FORCE
+>    perf pmu-events: Ignore backup and non-event JSON files in metric.py
+>    perf jevents: Replace ftw() with in-memory tree map and ignore backups
+>    perf jevents: Support --gen-dir/--gen-manifest overlay
+>    perf build: Avoid copying pmu-events JSON files into OUTPUT
+>    perf pmu-events: Scope LoadEvents() via mapfile.csv and reset state
+>    perf pmu-events: Add --output-dir batch mode to metric generators
+>    perf build: Batch metric JSON generation in pmu-events/Build
+>    perf build: Run pmu-events tests in parallel with jevents.py
+>    perf build: Depend on lib*-headers instead of archives in prepare
+>    perf tests make: Only run shellcheck, mypy and pylint in pure builds
+> 
+>   tools/perf/.gitignore                  |   6 +-
+>   tools/perf/Makefile.perf               | 109 +++++++----
+>   tools/perf/bpf_skel.mak                |   3 +-
+>   tools/perf/pmu-events/Build            | 221 +++++++++++----------
+>   tools/perf/pmu-events/amd_metrics.py   |  71 ++++---
+>   tools/perf/pmu-events/arm64_metrics.py |  46 +++--
+>   tools/perf/pmu-events/intel_metrics.py |  88 +++++----
+>   tools/perf/pmu-events/jevents.py       | 255 +++++++++++++++----------
+>   tools/perf/pmu-events/metric.py        | 217 +++++++++++++++++----
+>   tools/perf/pmu-events/metric_test.py   |  65 +++++++
+>   tools/perf/tests/make                  |  40 ++--
+>   tools/perf/tests/perf-targz-src-pkg    |   2 +-
+>   12 files changed, 763 insertions(+), 360 deletions(-)
+> 
+> 
+> base-commit: 3dc5484d7309f69647db289939896fe08248ae00
+
+Reviewed-by: James Clark <james.clark@linaro.org>
 
