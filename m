@@ -1,86 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947996;
-	b=qwP43O70t2uPY1V8zzFYJIRO4wwpgRLbrJF28p5/YtnbperGvbCKkJ773bIIiyoTwGa8
-	 HSn+tWqzqmriAGWeSFDWY9dzOljgrplVkQFx5dD1fX9QhMNZ+WEXYMfFTLkWKJ4xW/TmL
-	 xR3nCU4mODl3DihUoOT0WARfJ4+5PRtUjR4id5Cgpxy5YUqjCLYoeQXPwbumLjP9DCA++
-	 /TYu0aoxf/nb8a98z6Akwwy0NDMe4dPxi1y16P+8B+qP/GX2Z1RuMa1kObzp+FgZAPcYA
-	 BNGmm+ZFpasTIgkShvDrzB+TXsio4Tzc+OB4tYrmLP+Mvm4PpJ4FAnelgeeGEOamPww==
+	t=1796948229;
+	b=Ptvdf7NgVtXj4p4m1Qzp6i17eVwOTyVYU3RE/3Zw96LXt2Y8lJwBkhDAufqSaCfS3bSM
+	 nAlH1FsvxPN9OyE/ajLihH3DiMjRbfJtYnnrrKKkaMr64u/DJlszprdx/iMC3oWCmj9nN
+	 m/wgMzPOeM/id8itj/WYBKyZYJE5Tur679KzIeTtm7Oefoux1pYCymD4fMXC2kbxH9jIC
+	 8fnCsrCsDXdm+axev595a/T6ck5u5i6/47mml55YQmPzyE5/+hq80UxS7hsYSbuPsKTJM
+	 G2ceTg/3Au1gxXyp2ZFKW38yy4ZBxgOMtSklBcjaV7PoB0lIFGOTqo6YiVb2M+T6ktA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947996;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3EMljzbK19GuyOU/3b3tYw9sEjECM3HHLqOzwQA+h/A=;
-	b=IaIysqnXMQ1X9tZQnwGJkmB+/iNeIUlE+8uFCmRSrbVFdDUFxsSJ98GSraCuUxoDHC3b
-	 YzsISMVySY6GeN2pjP3xBCFfcyEHI/85/aEwEeJrKOFkeB027/hNpwvi5P5Z3kq8Jrepk
-	 uK0okuG2NPznT4vCayytZdPMjC8QoWJbmnlpjnlVBKeSwWJFPCJ3WWyLT8u9CKlhJ8nsY
-	 nMNxUR1Qx5XxT+ehCDyNhX2BvE3rt+CEh0a/+N/5i350o0mTL7fxD5ritH1S1EcCmSrqh
-	 KZ2G144IrHCOb4F1Z/65QEz09xQ6TJiztxZOEIWSfBa1B6yPoI30VD2RyfUADUCGJhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948229;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=QOqGoYzdEPIjmvk/81Zaxk05jxd//1mLsRjkR+X3B+8=;
+	b=fdm0I9hc53131d5JpaehDicQIUglp4ojL/s5xODip2p/xLUXHh9nqem6x1aclcUsKVsG
+	 yjYfk5827tI/cU++t7afps5Zazuc1vhz9OVoabgV16hqHWT3WuiJ2I0nzxmPmmbdqqsQH
+	 lDQb7mAmk5A73qwakaiEXXsQhReFFDBE5KvgVhnbNQ1kHfud8eatcjXWGbdICYFYcGPLf
+	 gCQzO2yQL48xMgjTgQW2vurMfdyYJntSWzIzAVBzq2jdYGfs6j9HmQ7ouEzVOcrfMb1JS
+	 gjI8gub1HOBOg7Nh0sQrCHk5vep1vRLrqhwwtQZXHW9oBFY8moQ0Sv1JiFZkLiBX4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rDEk2NxO;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AKaWQKkC;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zLVhE2JT;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8E7606A325
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:13:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8E7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D19A606A327;
+	Fri, 11 Dec 2026 00:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D19A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rDEk2NxO
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc26abb0b0so3961265e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:13:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796947994; x=1797552794; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3EMljzbK19GuyOU/3b3tYw9sEjECM3HHLqOzwQA+h/A=;
-        b=rDEk2NxOvPqVtfUYhrWG3QmXtEkUtSVupaNjA7kMk6kTta8cfyCYzT6uN9awXo4R2x
-         G1Q37Qo+3G//DriCrXUTUjoIzIohY8S9dZtJgXKjU5R/AYCm8ETfgIYQZCUyaDPKqPCC
-         Cxlx+o9kG7FKNb2lk7ZJkW2WVj/jW8cMij0FDwYBXU+0F53hNx565DXCgs+mXiWJb4w5
-         ZiclbMTzdfpYseDai784Uw9BgXOaMZIvwt+o46bKHBN14ny1gZUaRzkKR0rDKc9b+lMU
-         /FqGo7qkTT4O943CJBIiFW+iZKn//hMXTVAEQ9e+BjoVXS5iTJ2hC/K9oBTT5CXCCtmo
-         YQvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796947994; x=1797552794;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3EMljzbK19GuyOU/3b3tYw9sEjECM3HHLqOzwQA+h/A=;
-        b=yzXpY8F6Os7mq7l0IwNFN9PU7HBHgcamNT/5JLpayO4aGWkcppu+7FhNlrj/zR0159
-         ZRLtnigh7hp6VFE3punkePM8KuAc+VlsvL5wH2+yFVBQwZ6aZqyuIPUCIvaiV5fyYkPd
-         8ZPUwGCx5UXHaxVEgXMkyquWK6XapZiWxSNjo8E/ijhYPiK2iBHqQI5ie1PQHXnXN1u7
-         1f8C1LyOrQvwZEBGht9PA743IpcadX4J/Rnfozld7faVn2d7chQr3isE2QWbKeYusZ2b
-         AT9d1O0cEwk430a54jYN5QDbtUUoGm/JxiI06Qy96clioQ5XiM67etxDmWAIWO2ZfAaC
-         bDDg==
-X-Forwarded-Encrypted: i=1; AL+hErHCjpvWaak6Q6XJ7e13MOTTumLa2h6bUMO3WwMeaKSWWZzTLAigYgl9lypvZqcWl8WNwnWUqzUQGFP8zws=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RMbFOlQGSqokYI0J4xczdcxe8FEcrx01fO6si/plpgEjEPDu2
-	F7lBqWxD+fTgmN19Q77/G2xWT7vHreKuqZG1y5uA4SYJWKwNJ3k2qsn2IOhY3KEXh/Q=
-X-Gm-Gg: AZFdTZc0Lc6jJ8EayJOCCr7ZZA9vqw8AOVkktZbQLKV8GUtRYc4zGcJyVSjI5IVHvHU
-	eEx+AZ5nY02fDhzOTRUWBIv76fBhrQIfptfR6H1iXUAvwglv/uTRG7i+n4CkHOlB92k1Ou53VTt
-	ExBaD+q/aYFPiaG7g8wSAGwB2mSe6DlbwzEqay/5IFjW24ge6NzdvoptzsXp6TxUvyPzKrpYwg9
-	CH6xq0itRiKnvqeSKhMeWHqs/zuefASsWO4HGx3SERKmGJYA4Tj50PsdBcYXrDxbYl93t9tb1g7
-	WFbbxEp6iR0KZP6efsQckKylgvJ9oEa9sp+YJhRAUmWQ8yx5X7KKVWxjOv059GBuAdqNn6C0dAn
-	WYOOQaD8113EJZ5fzWssD9z4T8iZ4gX0y4AY+dcYxKL8zyTj5pavKgXk9lvLLTN5HxbL4vlesms
-	/hR/hnGMhrK1QM1sIJGwOs4mTs0kguQ62WvLrLroFFAfRJCLVWSDWBkkxoK9dGktXZuMgKg15SY
-	m5e4lTrZAj+AjmYt8SDJC3zg4lbuJk5ccJOJ6js+xi78QVwXBoF49cV+tyIod2K+TgQs2rksPyH
-	AsxbsjQMYgIakxDOIj5x5LINLyAU9NJVd7xd34Jl
-X-Received: by 2002:a05:600c:4f15:b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bc279f9bf9mr16466205e9.8.1796947994170;
-        Thu, 10 Dec 2026 16:13:14 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm5585895e9.14.2026.12.10.16.13.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:13:13 -0800 (PST)
-Message-ID: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
-Date: Fri, 11 Dec 2026 00:13:12 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AKaWQKkC;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zLVhE2JT
+Date: Fri, 11 Dec 2026 00:17:05 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796948226;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QOqGoYzdEPIjmvk/81Zaxk05jxd//1mLsRjkR+X3B+8=;
+	b=AKaWQKkCXPl/TGYuU63PJAYbUVUElmDhrXumW8dNb5pxM2vapUCPA6Lq/fQxuFFYwmtm+j
+	0mq18EUJYEqa5u4qcAadD4PODFXZRUZwiWLGu4iXjIgdUYzPEpsrJtPhT4FHEbku9nMO+S
+	Yfj9zHNamSXlMXlZw8238wNysXCdfru5YPecDVmKq/NkOixCS1DbLmfu95Uwmh9rKgdXXi
+	yZtM20mh3JAXvBMcHTcoFdACf4axJ0gh/vzOB+hVkasrUeWr4royJhs6HRGedAtOH1XG+k
+	apFHu+a5G4KAOEN0Ew7d7Qvjey/wKyGqO+NNm4sM8upHHfMjEFqi7wN24rMfRw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796948226;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QOqGoYzdEPIjmvk/81Zaxk05jxd//1mLsRjkR+X3B+8=;
+	b=zLVhE2JTWv5IMgNBt+n6/ysjcnIsrfXfxT0Says0pkQkrB2P9kvuoKhCuNoKBZB/DlD11i
+	4MppLJLlPLxg23DQ==
+From: "tip-bot2 for Dave Hansen" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: x86/tdx] x86/tdx/seamldr: Add tail page population for larger modules
+Cc: Chao Gao <chao.gao@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210135704.43196-8-chao.gao@intel.com>
+References: <20261210135704.43196-8-chao.gao@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,93 +78,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
- does not become ready
-To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Stefan Schmidt <stefan.schmidt@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Message-ID: <179694822558.3159326.10533221931639754388.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 03/12/2026 10:22, Gourav Kumar wrote:
-> If the firmware does not report ready in time, core init returns an
-> error but leaves the core powered, with the firmware loaded and the
-> queues allocated, and the state set to error. The next open only resets
-> the state, and the one after that repeats the whole initialisation on
-> top of the old one. The queue DMA buffers are leaked, clocks and power
-> domains are enabled twice, and the firmware is loaded again while it is
-> still running.
-> 
-> Deinitialise the core when the wait fails, so that the next open starts
-> from a clean state.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
-> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-> ---
->   drivers/media/platform/qcom/iris/iris_core.c | 6 +++++-
->   1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
-> index d558475986ff0..e9b2c11f255ff 100644
-> --- a/drivers/media/platform/qcom/iris/iris_core.c
-> +++ b/drivers/media/platform/qcom/iris/iris_core.c
-> @@ -98,7 +98,11 @@ int iris_core_init(struct iris_core *core)
->   
->   	mutex_unlock(&core->lock);
->   
-> -	return iris_wait_for_system_response(core);
-> +	ret = iris_wait_for_system_response(core);
-> +	if (ret)
-> +		iris_core_deinit(core);
-> +
-> +	return ret;
->   
->   error_unload_fw:
->   	iris_fw_unload(core);
-> 
+The following commit has been merged into the x86/tdx branch of tip:
 
-The git log doesn't scan for me, in particular looking at the deinit() 
-function, this will unload the firmware no ?
+Commit-ID:     5d011e14738d11b0da23d2ea0e7f4476503282b1
+Gitweb:        https://git.kernel.org/tip/5d011e14738d11b0da23d2ea0e7f4476503=
+282b1
+Author:        Dave Hansen <dave.hansen@linux.intel.com>
+AuthorDate:    Thu, 10 Dec 2026 05:56:52 -08:00
+Committer:     Dave Hansen <dave.hansen@linux.intel.com>
+CommitterDate: Thu, 10 Dec 2026 16:04:29 -08:00
 
-void iris_core_deinit(struct iris_core *core)
-{
-         int ret;
+x86/tdx/seamldr: Add tail page population for larger modules
 
-         ret = pm_runtime_resume_and_get(core->dev);
+Currently, TDX modules are limited to 495 pages. The new tail page ABI
+breaks that limit.
 
-         mutex_lock(&core->lock);
-         if (core->state != IRIS_CORE_DEINIT) {
-                 iris_fw_unload(core);
+Create a helper function to do that. It uses the "old" 495-page space
+in the head page and then falls over to the tail page space. This
+arrangement will (soon) allow for ~32MB modules, up from ~2MB.
 
-                 if (!ret)
-                         iris_vpu_power_off(core);
+The 'next_pa' variable is a little funky. Normally for a structure
+like this, one would keep around a 'prev' structure pointer and use
+that to build the forward links: prev->next =3D cur. That doesn't quite
+work since the head page and tail page have different types. Instead,
+'next_pa' just points to the physical address pointer that needs to be
+updated.
 
-                 iris_hfi_queues_deinit(core);
-                 core->state = IRIS_CORE_DEINIT;
-         }
-         mutex_unlock(&core->lock);
+The "full" behavior is also a bit weird. populate_module_pa_list(),
+does not return errors even when running out of space. It just stops.
+It relies on the:
 
-         if (!ret)
-                 pm_runtime_put_sync(core->dev);
-}
+	header->module_nr_pages > seamldr_module_pages_limit()
 
-BTW it looks extremely dodgy to unlock the mutex resume and get lock the 
-mutex and then deinit.
+in init_seamldr_params() to avoid truncating images.
 
+Note that the ->tail_pages[] array is still 0-sized, so this has no
+current functional effect.
+
+Signed-off-by: Chao Gao <chao.gao@intel.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Link: https://patch.msgid.link/20261210135704.43196-8-chao.gao@intel.com
 ---
-bod
+ arch/x86/virt/vmx/tdx/seamldr.c | 58 ++++++++++++++++++++++++++++++--
+ 1 file changed, 56 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
+index b7907e7..a7539f0 100644
+--- a/arch/x86/virt/vmx/tdx/seamldr.c
++++ b/arch/x86/virt/vmx/tdx/seamldr.c
+@@ -53,7 +53,7 @@ struct seamldr_params {
+ 	u8	reserved[104];
+ 	u64	module_nr_pages;
+ 	u64	module_pages_pa_list[SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE];
+-	u64	unused;
++	u64	next_pa; /* Points to the first tail page. */
+ } __packed;
+=20
+ struct seamldr_tail_page {
+@@ -180,6 +180,59 @@ static void populate_pa_list(u64 *pa_list, const u8 *vma=
+lloc_addr, u32 vmalloc_l
+ 	}
+ }
+=20
++/*
++ * Write the physical addresses of all module pages to @head. Use tail
++ * pages if space in @head fills up.
++ * @head: root of P-SEAMLDR ABI, points to all module pages.
++ *	  Links to tail pages if space is required.
++ * @sl_alloc: Used to find the tail page storage.
++ * @mod: Pointer to module image in vmalloc()'d memory.
++ * @mod_nr_pages: Length of the image in pages.
++ *
++ * Caller should guarantee that @sl_alloc has enough space to hold all
++ * module pages. If this runs out of space it will silently truncate
++ * the list rooted in @head.
++ */
++static void populate_module_pa_list(struct seamldr_params *head,
++				    struct seamldr_alloc *sl_alloc,
++				    const u8 *mod, u32 mod_nr_pages)
++{
++	u32 nr_processed, nr;
++	u64 *next_pa;
++	int i;
++
++	/* Fill in the head page list: */
++	nr =3D min(mod_nr_pages, ARRAY_SIZE(head->module_pages_pa_list));
++	populate_pa_list(head->module_pages_pa_list, mod, nr);
++	nr_processed =3D nr;
++
++	/*
++	 * Point at the previous page's 'next_pa' field.
++	 * This is filled in later on if a tail page is used.
++	 */
++	next_pa =3D &head->next_pa;
++
++	/* Fill in tail pages until all module pages are processed: */
++	for (i =3D 0; i < ARRAY_SIZE(sl_alloc->tail_pages); i++) {
++		struct seamldr_tail_page *cur =3D &sl_alloc->tail_pages[i];
++		const u8 *pos =3D mod + nr_processed * PAGE_SIZE;
++
++		nr =3D min(mod_nr_pages - nr_processed,
++			 ARRAY_SIZE(cur->module_pages_pa_list));
++
++		/* All module pages have been processed. */
++		if (nr =3D=3D 0)
++			break;
++
++		/* Point the previous page's 'next_pa' to this one. */
++		*next_pa =3D __pa(cur);
++		next_pa  =3D &cur->next_pa;
++
++		populate_pa_list(cur->module_pages_pa_list, pos, nr);
++		nr_processed +=3D nr;
++	}
++}
++
+ static void populate_seamldr_params(struct seamldr_alloc *sl_alloc,
+ 				    const u8 *sig, u32 sig_nr_pages,
+ 				    const u8 *mod, u32 mod_nr_pages)
+@@ -191,7 +244,8 @@ static void populate_seamldr_params(struct seamldr_alloc =
+*sl_alloc,
+ 	head->module_nr_pages	=3D mod_nr_pages;
+=20
+ 	populate_pa_list(head->sigstruct_pages_pa_list, sig, sig_nr_pages);
+-	populate_pa_list(head->module_pages_pa_list,	mod, mod_nr_pages);
++	populate_module_pa_list(head, sl_alloc,
++				mod, mod_nr_pages);
+ }
+=20
+ /*
