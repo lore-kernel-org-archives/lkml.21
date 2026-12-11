@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976462;
-	b=XHBihvqxrxP2SltsFDKpwuN5Ghx86wyYIkJikZWmCdmbMgGWcRcTfXJlh+p0pXV0TQom
-	 DZHJozfG4YeWdTF0QFLPysxP+i7Wk4YSJzYV0I+dGWQUR1Sku7uxzFV9NNp3y/4lE0y28
-	 L7cCBA6TROPVV/av2Bq4uHQDhXZHO+fUZrSvZ/B+OhOuwSZTyqX3V3sEyZHPTN+FBYqur
-	 VRbDjwGhMBfw4BqaR3Xd3wu1Y+kt/utueaMqxhaw2zOSDO2kK267kbJ5T6uJ947QT0gJs
-	 TdBbIKWwDmhCcMgcKKMRVzPQjGBwcCV3TFQmpXx+V6wJtSmSbp6EIUOgIZLNdz84wZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976462;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PFa0N6kcYAZfF8rUMPpuzSCf82Y+XieR27HrrqmB0cc=;
-	b=f+ivT0jL17aTQ7SxkBAAtZMQKmWuVjXdUX7jj4NaiEUqqcrYoBE6AZchlI7D1sZ7ZgQC
-	 V676GanK8mcDm4o96Eypnrm8SHQ44PkiMzJmCcIv1Z7hQpKZTLHT/DxdTatoadSq+AQhq
-	 1PTv4fj5XOHgkHoYPIhQiskT58L0uacOHrhebSFdHFxzqLHwcYqTKWm4SSatUpUjiSFMr
-	 XciSpeOifiMZl+GTVtfX49Zu5DXH/3mChwaU65X2ECJL6dBzbWS0eZASgkwl68L1v8QHP
-	 OmTnCEhUC00ZWzU0dFsBch87u3L6bx9yOYQGMKGZHsXW1LaakEkDUTHV/Jpd/3BJt8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWOscncC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.89
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796976596;
+	b=h5+VCOXXQoThJN3QYX4N8X11Lf81ah5RaERKUJKnUv/s1PiyNJvzqLreNtJS+t4lSXPJ
+	 KGXrj2QUdtQKDaf+jR4qikZZjX0umvDaxpWD1Vbc32ub0yRv5TaEW+EIRVNHxYKQ+PR7v
+	 KEukepZn1zntNrPyIbWxYniQJAvavuFZL+Sqq7HzNOp2VLKts+Is0BbWZl9MKStM8xzu5
+	 cuh3TY+O5wO8tzVNGz6wSu595sW4jtiVMXqS2L+UYuYSo9QmGpU6MrzH7SwBYQ4Ifn9Es
+	 NGHgpV4S3UoMzX5eqZYCj+VtX/vRCaatjh9b8Z/VVMKWdTrHbHZddx0CoCpold4evRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976596;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=H1fnRqk4Pg2kZBUo9Ol9xz7LZ+37n0lHwYrbg3Ei9RM=;
+	b=DPMqHrxq87A5DDr46tqMgqI1pdZpJzOK6KF4/9ReweM3MyoH3MxN3x80QY4LwmsEtFaU
+	 NlWFg7wg+96/cvz0/dsjTpOy+ooQsZDEFk9VU9nQmrb8icnYX2TDj30NlKjW/VQlOygrH
+	 wFkp5YipRy+8Iwj3WGwLJ6EPb4qBuV/CYKo7eKgtqV8jUVUnF99O9zp6kDL3CKC3Nm/HN
+	 KmN6+ljaQD4kDiscubl3nH5TH8Nnubrq9/BSnV+xBGfvucNZ2uE8pD3xelaUWxH4Ws6BP
+	 ESPYQfuF/hBeMDOJ/G58Dv1iUMQ0mGGVt5Z0N3zT+bs5dAPnq+nm/zvS8+BDbRDM9dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=aKDBqka4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.89
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023089.outbound.protection.outlook.com [52.101.72.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5AB606A31A;
-	Fri, 11 Dec 2026 08:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181AE606A31A;
+	Fri, 11 Dec 2026 08:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 181AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWOscncC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A9951F0093B;
-	Fri, 11 Dec 2026 08:07:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796976461;
-	bh=PFa0N6kcYAZfF8rUMPpuzSCf82Y+XieR27HrrqmB0cc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UWOscncCXJjDK2WQM0tdX9dfbawSTd7dGQg7/36x5F95nbTXqkETkXfkAdIa6fjZ5
-	 LPoS402U2giFyZtGZ6swZ7JmfUjVO/qaaTpGdtC82HlRNvhelI3p3FTds0MjX5e6vJ
-	 iD2voTBzFBD8r6wbWhC6BZPuERSoonDiFWqSL0V6+mafsVsUnzMMuU8EnUPgOaoF81
-	 B7FJNQb6So2VCa1VYkMP47cXysC2n1Csamht9T2meIZXhM80JKtXa9GB6KmaUjIanM
-	 lsy66axyuztMbWKPuq8kVLO8csnWqMsmsH0GTTL0mWnlqDpLVQvcQZ6LKjr35Xk5ab
-	 bO8IfvDYBaiPw==
-Message-ID: <sashiko-outbox-262843@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] net/sched: sch_frag: guard against same-CPU
- re-entrancy
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jamal Hadi Salim" <jhs@mojatatu.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
-References: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=selector2 header.b=aKDBqka4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mAbCvCsd2d9rcofz+qi7OGMxJ3Ri+wOjIEhd/72BaeQ2SbSMYFw42utNHh5FNP8NFXItBu0UYyQjBpaXKopkE67cq5Ya1Ugs5Z4MeLbktUQIC+GgAF8KnyTdBlELaAvpwMZzFkhruJsa4eaHX6nu0GqL2o5y3Z4wjb0tJDQjaIRvChNhSH5kCBvT6qid9i9lJi8WqY6Q6J0dqFvBbQD1czjpa+PS4pVGCn1aFY5jlcFR9XPU8jEBafgp+alPxkq4COMCol/jgLcVR5ZdcDE0BtgaKRg/fffdmOh+oi4+ESS4J7lr7lNPBnL3tMCOY7VBgEAb2d48XSHQDaypQ9bAvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=H1fnRqk4Pg2kZBUo9Ol9xz7LZ+37n0lHwYrbg3Ei9RM=;
+ b=u6vRNO3w/pDhIFnupHMohOVyFZ7/dA8MtQAsJK5LGpzAkDO2VNNlCCGizEm50a70eoaxw8WNzwTFwiJRqkIAdvp7UfU+FUR1WTpbFolGOQ8LJndaEKgAn/z6LIfvSAkI49VI3cIYDPahk7k1cRevcizzYdNyT+RbnRHS/wZjivHTso+h9/7RIEwVxn004q9+3h40A8DYIC8r04Pmphd+vgtajPHNyb+hFdz0ppcJXqOw5kELXwcCiBlzjCDgAXrVj++xEijrX/bwkyxQbSb8Q9E0k18KVoUgqp8gtO9wEzEJYjtVuVop5ViM5G+J0kLOChmQWENEMymLcpexq+mMiQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=virtuozzo.com; dmarc=pass action=none
+ header.from=virtuozzo.com; dkim=pass header.d=virtuozzo.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=virtuozzo.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=H1fnRqk4Pg2kZBUo9Ol9xz7LZ+37n0lHwYrbg3Ei9RM=;
+ b=aKDBqka4Nsn5oKzPmSbtHACVMTvM+zwK5orYKVmgbwNn2as4pDmgLyLbgYBArXz1L4URuUQ9m0vh0wjVBaaKZUFRKrGC/hkwRgSx3WEbhisII7Nvy5ilc91U14X79SDdVVF8xXvkX4T/S1rwc2C8fdKO78S/d16nX2r/JK8NX9uGt62ghyowL+kWyw1yejPTNN28nle+o9eUa+IxWKAFYI6hpy5W+Y/jZa2athtL71noksOEgrR4qtMieMB+0V8iavUYrPsreTFGgmrBvmP9WdoK+bErBJcmVsy+ptURxD8UgACFF5qfMYFugK7gjnRWpIrilgkr8lBNWvRz8m4QPQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=virtuozzo.com;
+Received: from AS2PR08MB9075.eurprd08.prod.outlook.com (2603:10a6:20b:5ff::9)
+ by DBBPR08MB10794.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 08:09:52 +0000
+Received: from AS2PR08MB9075.eurprd08.prod.outlook.com
+ ([fe80::3f57:9ced:7a37:1bd8]) by AS2PR08MB9075.eurprd08.prod.outlook.com
+ ([fe80::3f57:9ced:7a37:1bd8%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 08:09:52 +0000
+Message-ID: <c63035a4-e099-4155-b248-644b0be4e092@virtuozzo.com>
+Date: Fri, 11 Dec 2026 09:09:49 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] mm/shrinker: keep the per-memcg shrinker units in
+ an xarray
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Dave Chinner <david@fromorbit.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Harry Yoo <harry@kernel.org>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org
+References: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-0-cf9b836859c5@virtuozzo.com>
+ <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
+ <299DF8E1-3DA7-460B-A6BF-0A227919B88A@linux.dev>
+Content-Language: en-US, ru, sr
+From: Konstantin Khorenko <khorenko@virtuozzo.com>
+In-Reply-To: <299DF8E1-3DA7-460B-A6BF-0A227919B88A@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: VI1PR0902CA0025.eurprd09.prod.outlook.com
+ (2603:10a6:802:1::14) To AS2PR08MB9075.eurprd08.prod.outlook.com
+ (2603:10a6:20b:5ff::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,142 +103,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:07:41 +0000
+X-MS-TrafficTypeDiagnostic: AS2PR08MB9075:EE_|DBBPR08MB10794:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 3af9b7d8-a40c-4008-9e43-2bbdbd0fd9b0
+request-id: 227022ea-a96f-4ea4-f6f2-08df575e221f
+X-MS-Office365-Filtering-Correlation-Id: 227022ea-a96f-4ea4-f6f2-08df575e221f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|56012099006|5023799004|22082099003|18002099003|10067099003|261021123027099003|261102123227099003|261026121527099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	Xm/z9JHIX+p6UgqLripMBuU2JdNxDq635pBjVB85ykn7BbEaNzvmSRh0pjgrMHRHOndUHuvnSvLWtvB2JRvThdEQHlUaHbrdjjC3QYcd4zEIXlUGQE7QMx7eJfOH/dAFwR1Vwa6YuOdOksXcklWECfhr3QdkhUMxVtm17euiBZXe49vU2+h4rVH8IhmlR9mj95HBrYVPpBVAcfO4Znek+NovqN2QdNiHR3MV/V6ip0aiDdHPnIJillh2sjSGpc2dQEjdXzlGXKdBkPVPd15K4OOTZmpWaZ5mEV2m6LEjqq9k0rer/4/QJbPf6OwQ1sx1y+9k1ePi8GG3siA7TBandZ5quQ1QflkiG/b5W16keFBrUilE2jKenar0rZDTbYOeOx1uNGkBPzpu+PRgt7w4XGLit9UuowVuTohnkgT+pD/u8cM7M4ndfcS6gVAx25ZmulZ/VlH4Qn/aYp/idHhEj3XPQlovdBBXmwRbWFDAS/bdsutEplmyjiyz3Z3Q3L6mQeJ1Qugpj20t306X5YH8p/zTNUa3Hy9PeXqKPHQPRH38cPnMH2PwA3QvTPu3KvCyNaRSpQAIXwRN4+cQPy3WTIIyGolowTSpGm+VstDpUgVcvQ9sQrgkdtQPWLv5fkGJiY8g+juuCceGHJZrei+sgCxYyyU4YIGktH4gIw3jhs8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(56012099006)(5023799004)(22082099003)(18002099003)(10067099003)(261021123027099003)(261102123227099003)(261026121527099003)(261021121427099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZjNkK0I0cngydW12dG9QOGFOeUNLMk51TmR1c3h2N3NsY0NqZW5sVUR0cFEz?=
+ =?utf-8?B?eUtvUTIvbVF0N29mSWg2WjhyUDBNeWdSTWYxL0pQSkVScjc1WldHS1RzUEFk?=
+ =?utf-8?B?czJtcHYxZXpxVytmd084QWprekZ2NWg4YS9RTGxtaTNMcnROZVRLUTRIV3J5?=
+ =?utf-8?B?SnpwYnJKS2NxY05uUmR5bTZhMHFIZHlOZHVNQ09ER1YxTlVkaXNhRmlEVVpl?=
+ =?utf-8?B?UVMvYVJhMXBwcHVYRitINXdxWUZ0cDhXQ3VvOXJic25Od2VSSXdTNW1XMlBx?=
+ =?utf-8?B?QlcwZldGU3o5M1NjK21QM1dKOGFVTXVtVEFVb1VYQUsxdWVFL2JKcmR2Y0JC?=
+ =?utf-8?B?cGRsOEFYZmgvOExxUmFER2x5RjBwdG1RMjM3cEx1UkYvK3RSeTdYZkpiVk9N?=
+ =?utf-8?B?bmV3bmlZNUc1Ni9qZXM2VjUwOHVaemgyTGJnbjFqWitxMGxuN0R2SVVpTzBD?=
+ =?utf-8?B?MkRGMUVjK2d5ZXl1SGQ3Nm44TjhWaEoycVdYVTU3OUw5eFFHc2N1NEZZdnV2?=
+ =?utf-8?B?bEpmUXZJdUNzZk5ySkMxU2dlTVJVQ1gycW9xb2pEclJQeW5mWk9VeDR1T0NZ?=
+ =?utf-8?B?czBHWFdCVW9LRVhFK3R4VTN5ckg1cEhzWXBqVWtFTjRvNEFqOHlQSSt1Q2ZF?=
+ =?utf-8?B?OGxaWFYyNkRRUmtjdnhwZCs2OTl1MGlBQWRmOWtXa2ptL1lxOEpJVUVEMTA2?=
+ =?utf-8?B?eFo5M2ZxZHBWVHpDck4rUUdQL1FDY0Yrd3RXV3ZYQ0Era01VeE8yQlZOWEkx?=
+ =?utf-8?B?T2FrVStCbHgwc1hpcGtiTER1Zk8rR1czVmgzNU1kdW1EZlg0ZFFPSC9oaG4w?=
+ =?utf-8?B?Z096Z2RibkkrRVVUKzVaRjJuelM5TnVGc1BaejVYMUNjOTJHWXNOeWRiYVhP?=
+ =?utf-8?B?a0ozbTFOdWdBUDBsSlRvelVqT2l5aURWQnE2WmdVdEd6ZGVsQWkzYzlvNmVZ?=
+ =?utf-8?B?M2IvSTgwK0RtM3FISVFuZ1hOMTFETzNvMXRjTFJPR3VjQ1pzNHdyaGdlT1p3?=
+ =?utf-8?B?clNILzMwN01lT2UwdVI3MG8xTk5Lc1hzL1F6TWRSVUFhNWhzOVdFTXFkNVQz?=
+ =?utf-8?B?RWoxVERGOUJmQklWY3VSZmpIOTg4NlZ5Vkdac2VQU1pGRnZKcUxMR05LNjhp?=
+ =?utf-8?B?SUhZQmhieWJjNkVYaS96aFR6RVJnK1BRMEtMek9kYjBJMURySTJaRGlPdDRh?=
+ =?utf-8?B?V1JzVWMySlZWMmc3L2ZiY0hNOHNGMFVBeWxSbTg2OWxEWXQ0Z05qTXRMWDl6?=
+ =?utf-8?B?TFo3MnV5a3BVOThGVTVjVHZkc3lOVEVxdGU1UThxUDVBdXJVbXkrakM5WGIv?=
+ =?utf-8?B?TVZocTJOdCtGbEhtTDNkTEZxRUJDL2ludGt5OTBFdFo1OGQ5WExFWW5wNVQ3?=
+ =?utf-8?B?WkY3bkEwZVpjd2dwZzNLVm1qQ1lmaEFuNjVuWlhia0FEMDE0RWw2ekw3dis2?=
+ =?utf-8?B?SDZCdEF3SWExM2ZaTUhtMGM0Wi9IektXMTZGMUhzR3RISlZUK0Zra1VwQmlh?=
+ =?utf-8?B?YVVEaTNpeGk4SHRjWTJIMGczVnA4UmlrOXdrcFUvREFtRG5vRzQvWkNiTWc0?=
+ =?utf-8?B?d09EcThJeWVGVzdOblkxYnFPVVdvOXlxMkl4Nmh2TTlqbnBsZ2ZuVVpieTFJ?=
+ =?utf-8?B?eVVTU3hqY3dXa2krb0haeWN5c0xtMWhaUGRjRi9oR1FScURvdE1FZHphTktD?=
+ =?utf-8?B?cmhtMzBxWTVrbjZzNG81TnVkaGo2UlYrUHRBbUJ3dEJrYnpOTWYyNzM0QldD?=
+ =?utf-8?B?L3JqaWU0eU44Z0FXa3hPTjdXSmZETFZjcHBCZ3huUnZSMjk5bEp3eUdNV2VX?=
+ =?utf-8?B?YW00OHhzN0tBb0V3TU1GSk5Lc3NnVzQvZGNjVHZpa2cwcERzOTBoWGs2SWpl?=
+ =?utf-8?B?REp2WW9ZREcveFVVWEtsenZHN1RkcTFUMWx5ckREajcyQmU3cmE2SUF1OVhW?=
+ =?utf-8?B?VUl2dTVJaVlMVXk3QTVFN3d3ODlTek9IRmlYYjhER3ZsdUYvMlNyN3VmZ2xv?=
+ =?utf-8?B?dGgyWitSNmRLbkIwUHJqQ29RTUpQNWhFa0NFM0daM2lQWk1Ia2ZtNFhFWlFa?=
+ =?utf-8?B?b05QMnVkSjRVeXNZWktEeW1Od0MwRnM0djZHeUduUWh5QmtLVi9Tc2FyNGpY?=
+ =?utf-8?B?M0M0NEZDZXZmd1c3aE55MzZPNWcwdktIdTJCLy9EM0VySUY5NW1NcE40NmZj?=
+ =?utf-8?B?RnZwWXZRdjRjbnRZNndEeEk5VmhJdDE5YlROS1A1VDd6QTlhZW05cCsvdWdT?=
+ =?utf-8?B?VGJWcjV3cHMzM1kvaTJHQlQ5RldURDQyRXhMeUJwV3NwaStQbDhuYmhzaVhr?=
+ =?utf-8?B?VG9LenY3NlQ1UENVYnpTc092NGkrdTU4TCsyRzNuTGN6a25obnR3dz09?=
+X-OriginatorOrg: virtuozzo.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 227022ea-a96f-4ea4-f6f2-08df575e221f
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR08MB9075.eurprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 08:09:52.2663
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0bc7f26d-0264-416e-a6fc-8352af79c58f
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3c6F7L7zmMNscN16DCazzOt2rg1IL8pDzkiIIb2Rfb462Hx6CQ+RcoJr2CzoOWaOdtudatQ+YLul3kGXhpfgyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR08MB10794
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] net/sched: sch_fragment() can embed state in stack dst_entry
-  without per-CPU lock
-- [Low] net/sched: stack bloat and duplicated lock logic in recursive
-  sch_fragment()
-- [Low] net/sched: unconditional sch_frag_copy_state() on non-nested
-  sch_fragment() path
-- [Low] net/sched: duplicated locking and redundant this_cpu_ptr() in
-  sch_fragment()
+On 12/11/26 03:45, Muchun Song wrote:
+> 
+> 
+>> On Nov 3, 2026, at 07:13, Konstantin Khorenko <khorenko@virtuozzo.com> wrote:
+>>
+>> Every memory cgroup keeps, per NUMA node, an array of pointers to its
+>> shrinker_info_units, sized for shrinker_nr_max ids. shrinker_nr_max is
+>> the highest memcg-aware shrinker id ever handed out; every superblock
+>> takes one, and it never comes down.
+>>
+>> Keep the units in an xarray per memcg and node instead. Every memcg
+>> then holds just the units it has, not an array sized for the host,
+>> and growing shrinker_nr_max touches nothing that already exists.
+>>
+>> The units are still allocated for every memcg up front.
+>>
+>> Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+> 
+> Hello, do you have time to respin a new version?
+
+Hello Muchun,
+
+Please forgive me for the delay.
+
+Will do today!
+
 --
-
-commit 2e6a85c6e4eb64ae7f52e76631a7a94cf3e7c917
-Author: Jamal Hadi Salim <jhs@mojatatu.com>
-
-net/sched: sch_frag: guard against same-CPU re-entrancy
-
-This commit records the owning task in sch_frag_data_storage so that
-same-CPU re-entrancy into sch_fragment() skips re-acquiring bh_lock and
-instead saves and restores the per-CPU scratch state on the stack.
-
-Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@t=
-encent.com/
-
-> diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
-> index 75ee527509196..31590401ecb31 100644
-> --- a/net/sched/sch_frag.c
-> +++ b/net/sched/sch_frag.c
-> @@ -17,6 +17,7 @@ struct sch_frag_data {
->  	unsigned int l2_len;
->  	u8 l2_data[VLAN_ETH_HLEN];
->  	int (*xmit)(struct sk_buff *skb);
-> +	struct task_struct *owner;
->  	local_lock_t bh_lock;
->  };
-
-[Severity: Low]
-Can sch_fragment() avoid per-CPU storage and locking altogether by
-embedding the per-packet state alongside the stack dst_entry?
-
-sch_fragment() already allocates sch_frag_rt on the stack and attaches
-its dst_entry via skb_dst_set_noref().  Both ip_do_fragment() and
-ip6_fragment() copy that dst to every fragment in ip_copy_metadata() and
-ip6_copy_metadata() before invoking sch_frag_xmit().
-
-Wrapping the packet-local fields with a union of dst_entry, rtable, and
-rt6_info on the stack lets sch_frag_xmit() recover its state with
-container_of(skb_dst(skb), ...) before __skb_dst_copy() overwrites
-skb->_skb_refdst, removing the per-CPU scratch, bh_lock, and copies.
-
-[ ... ]
-
-> @@ -75,6 +76,19 @@ static void sch_frag_prepare_frag(struct sk_buff *skb,
->  	skb_pull(skb, hlen);
->  }
-> =20
-> +static void sch_frag_copy_state(struct sch_frag_data *to,
-> +				const struct sch_frag_data *from)
-> +{
-> +	to->dst =3D from->dst;
-> +	to->cb =3D from->cb;
-> +	to->inner_protocol =3D from->inner_protocol;
-> +	to->vlan_tci =3D from->vlan_tci;
-> +	to->vlan_proto =3D from->vlan_proto;
-> +	to->l2_len =3D from->l2_len;
-> +	memcpy(to->l2_data, from->l2_data, sizeof(to->l2_data));
-> +	to->xmit =3D from->xmit;
-> +}
-
-[Severity: Low]
-Should the per-packet fields live in a separate sub-struct instead of
-allocating a full struct sch_frag_data on the stack in sch_fragment()?
-
-sch_fragment() puts a full saved struct, including unused owner and
-bh_lock fields, on the stack in both branches.  Under CONFIG_PREEMPT_RT
-or CONFIG_DEBUG_LOCK_ALLOC this bloats each frame up to MIRRED_NEST_LIMIT
-(4), and CONFIG_INIT_STACK_ALL_ZERO zeros those dead fields every call.
-
-Moving the eight scratch fields into a nested state sub-struct also
-replaces the manual field-by-field copies in sch_frag_copy_state() with a
-plain struct assignment, avoiding missed fields if new ones are added.
-
-[ ... ]
-
-> @@ -98,9 +112,20 @@ static int sch_fragment(struct net *net, struct sk_bu=
-ff *skb,
-> =20
->  	if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
->  		struct rtable sch_frag_rt =3D { 0 };
-> +		struct sch_frag_data *data;
-> +		struct sch_frag_data saved;
->  		unsigned long orig_dst;
-> +		bool nested;
-> +
-> +		data =3D this_cpu_ptr(&sch_frag_data_storage);
-> +		nested =3D READ_ONCE(data->owner) =3D=3D current;
-> +		if (!nested) {
-> +			__local_lock_nested_bh(&data->bh_lock);
-> +			data =3D this_cpu_ptr(&sch_frag_data_storage);
-> +			WRITE_ONCE(data->owner, current);
-> +		}
-
-[Severity: Low]
-Why does this re-fetch data with this_cpu_ptr() after taking bh_lock and
-switch to the internal __local_lock_nested_bh() helper?
-
-sch_fragment() runs with BH disabled, so the task cannot migrate across
-__local_lock_nested_bh(&data->bh_lock) and the second this_cpu_ptr() is
-dead code (and if migration were possible, unlocking data->bh_lock later
-would unlock the wrong CPU's lock).
-
-Because sch_frag_data_storage is a DEFINE_PER_CPU variable, this can keep
-using the public local_lock_nested_bh() and local_unlock_nested_bh()
-wrappers.  The lock, owner, save/restore, and unlock sequence is also
-duplicated verbatim in the ETH_P_IPV6 branch and could be factored out.
-
-> -		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
-> +		sch_frag_copy_state(&saved, data);
->  		sch_frag_prepare_frag(skb, xmit);
-
-[ ... ]
-
->  		ret =3D ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
-> -		local_unlock_nested_bh(&sch_frag_data_storage.bh_lock);
-> +		sch_frag_copy_state(data, &saved);
-
-[Severity: Low]
-Is sch_frag_copy_state() needed when nested is false?
-
-On the common non-nested path in both the IPv4 and IPv6 branches,
-sch_frag_data_storage holds stale values that sch_frag_prepare_frag()
-overwrites and nothing reads after unlock.  Guarding both copies with
-if (nested) avoids two unnecessary copies per packet.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/QDISC-R0QC.v2.r0.20=
-261210030600-1@mojatatu.com?part=3D1
+Cheers,
+Konstantin
