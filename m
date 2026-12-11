@@ -1,45 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009911;
-	b=3OmDloLEMIauSCsZGyBkHPnMrNopnhmLc4xO3kXBY5sjcKPLido2YiAi4xSeLgcswZz+
-	 tIBz9xny6CXIe+2i5naEicN5s6CVxDluouWLTBfNZqD1/IU8AfgWauKmHlJwLglCgTflI
-	 Ge4gbLSDgTf//Draqt+xU2MUKkTc8ZgKlcnWLUz8fXWEz4DL1voByMeGkZ12OW0A1YLpx
-	 FRS1G5EjLpJEhEYE7Sa8aQuM+lTJJsfAMaprKKNjUPJKB8o8Nsr0LXtTWO57U7FatDDxz
-	 sow+ajHan3vl6+a7wbiXbcd8bcTdSXBsh2mkI2nrsvtHcVr6cPIKVqEe5fbRiPzXgMA==
+	t=1797009907;
+	b=WO0HjW0EB+svx0zxrGdHl8d0nA2VTEb27z3tZrIW+Ga3z+AIv9QF3yS9tM03ih7kQD0u
+	 jEvKAgJudDlGLi5KpgJ95ARyPdveG082Os36DJCoIcuQcMu7Y1zQQ9zNspwyF9G7Ih20I
+	 HKw+uq4aCwr5RDimAYQgJ8LR7ZjP6pcZqGoUJRTxZHoFwClP4zh3IpSgZsWGW7VfvtqKJ
+	 zVEbdV9x2/NzzvA6sc5O7DZAEdZRp15F1oWiken+5ye8LQt2Fsx4gX40UXPaRPFlUUfhp
+	 aOs0i/zWunN4Kb/2x/K8y6a6uOv9jwXSqngjCEc0+DYCx4Ne3HMDLFbXuukx7QWgX3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009911;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=oOTEs++MIyyqwCBsf5wR3pN7ETxX9R4+j/ecaS/3wAY=;
-	b=rkHheEqXJzLSzq5Ll5VAISKC0vxHWoVgc5GFovADe5K9gqnd+2Nl25A6pwcg6tk8R9wT
-	 Ra/w3GeP2UnnccJ40g/f3o/40fCeWdfgWOqSf1C/YbN15msgHKcfcjpJHDDBOXGt9ehQU
-	 srZH2hbLR4VpdgSzfM9mLlh4nwytvboICU4ku60lSbp/uQd1j1nSch4Z/ImDfDlvxJ24R
-	 EfLDFOfXSiaGfK6A5F/1mwSpdhKH6aivV3lGviafKnYga0xFEPqcNRyvc7wxU8v2uwgKx
-	 yiFKpP9npI7kCaWW2iS5I6e8+05sDIqUL7ai52n2PcsdT3UcuWBTx6Z5g2D1tPHWR3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009907;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rKGvCIOkQUWKx+LCIJXNcC0l4XnHuB+Ervz60JOCXR8=;
+	b=mPuWzU26Fkg+sJU+yGy3/zGZwX9wo/9s/EFShC5M92CjxaxHuxrT0CrJOmKstfaFkuB/
+	 nrElKtz84WGks0MO1ya8mukKGarVJ29dCShWxZaIit2Pthc6lIxrqNaxc3YRJgK1O9MvO
+	 +/uWnEIFeJvUUMaSStpei+ud6u9xqv8rWv81xugYwZqbefVwOLSwlNF8F9H8SC/itUjvY
+	 PCxV4BDf2Jv8BWdbPUhzwlauEO9ajNqQ+11m+s1lJhqBvRbh4IXThxFxQ+l6ofniJNyg5
+	 XfzyYYq5MMeZCjZronVn1yRKyXxMh+QT+9lQ9us9RwZLRGnqHEZt+ec1tCwlLKi3IDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI6Nir85;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=kROO8i1f;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AF460A2618;
-	Fri, 11 Dec 2026 17:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42C7606A31A;
+	Fri, 11 Dec 2026 17:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI6Nir85
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49DE41F01563;
-	Fri, 11 Dec 2026 17:25:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009911;
-	bh=oOTEs++MIyyqwCBsf5wR3pN7ETxX9R4+j/ecaS/3wAY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QI6Nir8545GRSG5auPMKWsSjQ+5H6kwbMiGPe6u/JCqc7VzFyBA/H/FhEaXUDMXMK
-	 Y2p7ig6K2TJKpf9Hy9pdwlq3DWdSGnvuIetzuTvgsEaFq4TlvEH5aBKrCihxrPixRc
-	 GgdxA9cgyf1piAPfJf2qVU8g01+0aE9CPvdkxEBxJhIbka4D+GwAt8J9UL5oRdjrma
-	 4h68woF3f0n18rrAxp6MVEJQLMJpsO319pQoWt3kDHMVQnMbqsKJCcu3pzBOxhGTmR
-	 V7n6izDOKRx+uzrumRMPGBDqT3B7bwxYmDjll5bj1JcIsF70ZjFydH2khuTFYjCtJn
-	 I0VGmjsjF9D0w==
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=kROO8i1f
+Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id CF604234C4;
+	Fri, 11 Dec 2026 18:25:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797009905;
+	bh=rKGvCIOkQUWKx+LCIJXNcC0l4XnHuB+Ervz60JOCXR8=; h=From:To:Subject;
+	b=kROO8i1fjXOAwETcjf0SO9Xzv7eaCgDD9e0ANbgq8qX5C4pQkRo12A1snUlnIQXvq
+	 BQ7Y2Zo3lsMIfq9pGt5soVdKAQe7rCQntty58e02/oL7mDp482exrrr9E8LF2hM/Zo
+	 P2jDnEyFjY0Cbja4euOWc+8Zt54kRSsaobX/VzbktljVii0FBe8mz0wvEEsSN1U+Th
+	 WprEwF1SUK4q8C44/NU+nG+BvepcxomAgJuTsaR6O4sT3YTiyBjfNDuut+gyGftvMW
+	 M4l0cyhwiqKWlgr9zzMTdYmUu2tVbnmX/yJDAAxvhS6x9a6zShKC7GsNFtGzOnPBCy
+	 5juejmXsp8CAA==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1 2/6] arm64: dts: imx95-verdin: Fix usdhc3 200 MHz data pin comments
+Date: Fri, 11 Dec 2026 18:24:50 +0100
+Message-ID: <20261211172456.218207-3-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
+References: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,32 +74,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 3/7] drm/gem: Use cleanup helpers
-From: Daniel Almeida <daniel.almeida@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-arm-msm@vger.kernel.org, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210234218.19900-4-robin.clark@oss.qualcomm.com>
-References: <20261210234218.19900-1-robin.clark@oss.qualcomm.com>
- <20261210234218.19900-4-robin.clark@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 14:24:34 -0300
-Message-Id: <179700987446.429129.2938569858781126105.b4-review@b4>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 15:42:10 -0800, Rob Clark <robin.clark@oss.qualcomm.com> wrote:
-> Use gem and other existing cleanup helpers to simplify the core
-> gem code.
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+The comments on the usdhc3 200 MHz data pins are off by one:
+SD3_DATA0 is labelled SD3_DATA1, and so on up to a non-existent
+SD3_DATA4.
 
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ arch/arm64/boot/dts/freescale/imx95-verdin.dtsi | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin.dtsi
+index d239fecd53c5..26ffb372dbcf 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-verdin.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx95-verdin.dtsi
+@@ -1159,10 +1159,10 @@ pinctrl_usdhc3: usdhc3grp {
+ 	pinctrl_usdhc3_200mhz: usdhc3-200mhzgrp {
+ 		fsl,pins = <IMX95_PAD_SD3_CLK__USDHC3_CLK	0x15fe>, /* SD3_CLK   */
+ 			   <IMX95_PAD_SD3_CMD__USDHC3_CMD	0x13fe>, /* SD3_CMD   */
+-			   <IMX95_PAD_SD3_DATA0__USDHC3_DATA0	0x13fe>, /* SD3_DATA1 */
+-			   <IMX95_PAD_SD3_DATA1__USDHC3_DATA1	0x13fe>, /* SD3_DATA2 */
+-			   <IMX95_PAD_SD3_DATA2__USDHC3_DATA2	0x13fe>, /* SD3_DATA3 */
+-			   <IMX95_PAD_SD3_DATA3__USDHC3_DATA3	0x13fe>; /* SD3_DATA4 */
++			   <IMX95_PAD_SD3_DATA0__USDHC3_DATA0	0x13fe>, /* SD3_DATA0 */
++			   <IMX95_PAD_SD3_DATA1__USDHC3_DATA1	0x13fe>, /* SD3_DATA1 */
++			   <IMX95_PAD_SD3_DATA2__USDHC3_DATA2	0x13fe>, /* SD3_DATA2 */
++			   <IMX95_PAD_SD3_DATA3__USDHC3_DATA3	0x13fe>; /* SD3_DATA3 */
+ 	};
+ 
+ 	pinctrl_wifi_pwr_en: wifipwrengrp {
 -- 
-Best,
-Daniel
+2.47.3
 
