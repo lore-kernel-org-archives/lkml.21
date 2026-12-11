@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014116;
-	b=Q2W38VpiwCxQsUiyux4YV2ym1zDJK8L6LgEFe4xmI6v+5DO/c//xKNLg9gFfHaELybiz
-	 KzFXnn+hdPI15RIAlB4f8Vkuh0gm3mE5t/lwq6JPLeybxGbuv6jChjjbbCSWypWU8fJYU
-	 l8uPW4SsclPx3ySTcfROQqQNH8xK74X95wBpG+zsn3mb5wgqV3JyhZxVWTSkN2E3n1yQj
-	 eY3AJJpcH6+ehr4SDSc2bzPhX8eh3l9kmiiPDYBJol7BrHYo+jM1CBrCfXgV1t7h513EX
-	 NUkTzw+pVbH+U98g/InXpX2MXBW0ekRLPgQAReNDefdt8IfnHgf+cmnjR1cYdF9Xn8w==
+	t=1797014122;
+	b=XLTOVuLEkbLYHK+GXQw46XbkbYuRRe1nscfHaMuiKK25zpxZebDvB+rEqvy6aG3UYFbD
+	 r8SDu1rJJ3xIXG9inb/ZXKIYMJ7OnT/7S0d9XOPzy2/3ZcaAirckd3M4J7dSakb+eXJTH
+	 b/vm5CZOOX80t9OmUiD2/bMyLZBWm0iPkIauGCSrvzIQSEyRRESYcMZnA0vxhDqbhCzTr
+	 6FnAXIbJGM+7bMQ6CXElFK+dnHR6s7lze/KRq1w+xHwpaG+YMRPWwxmRNoPr9i93jDiB0
+	 xFyRrhRraIRPFCpgTcgzbP3TWlg2QWVFsZexEcC1UsaMfaLW6tGQ7ZEUUVDrGeaCA9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014122;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=jcO/F/AoGJFDKsn9Pjrqwuxy9t76iMJ6FCimlqCIayY=;
-	b=5DZ/4Xwl+wzU1f9SKV0i9DwSh+iFKfpBA6oYlr8NbmJKBZj1UJ8mdb1vWY4zQKCnZGL0
-	 w29709CDJWgTrDPo0+rfykTdIBKcx3+8b741pfqYHrRPryO2d3jSpaG9KADwrsCdR8qfv
-	 UQUz+BKy/lytJSKFCbkLyMADW7Hyhgu7DXM4Fxq8DAbaIqBmZ2ulM9aUs4E1YMumaLZD8
-	 lOJY+UI754rGawlmmNAapKvXNAj2e7N9ogEQSwOcSYvv5HnJvN2HfrWQUvzptsASK9aP3
-	 eeZN1Qjt2HWcwbB3FG1B1AC5aVGY+7XNGVpc9RjnXhW8GvQ+rgNrDbHlymejSPmwtRQ==
+	bh=b7Ko78eOeQ6tP3Y9x/libMkywpul5nPsoQ2geT5Oi58=;
+	b=SS3dMyiAlMvSs1P02ROzOjqLsj19g/npwBao0syCNKMu5MNNPnKN09y4gG8Xgk64cCRg
+	 wzjahXccU/43PnxHzi4YDBQnAAibA/U3KUPZtT2wTYRANf2nZn3XKzfgmX94CgGwLBCae
+	 C+yOLs0taVFpccQzQym23aAzrO9vkSpV7rpfMPZPcvVILzDYEyuj5r77zBWTIzYZfXt0C
+	 e8I7sL0yUX0dy+pH1/ectBSlwN18K5b3HRYQ08vQCEdKtoS8RisDedTrvjGeRhsDQX8oJ
+	 cWjF2+AhEeOvzxTk1KHBwA+elzYUzC3aDF6tlRJcb0XxMtjJgQwskY6R+fg5X3XkmPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMetGFc0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7K47LSj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B47606A31A;
-	Fri, 11 Dec 2026 18:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D34606A33E;
+	Fri, 11 Dec 2026 18:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMetGFc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4EC61F01564;
-	Fri, 11 Dec 2026 18:35:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7K47LSj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0941F01564;
+	Fri, 11 Dec 2026 18:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797014115;
-	bh=jcO/F/AoGJFDKsn9Pjrqwuxy9t76iMJ6FCimlqCIayY=;
+	s=k20260515; t=1797014122;
+	bh=b7Ko78eOeQ6tP3Y9x/libMkywpul5nPsoQ2geT5Oi58=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nMetGFc0UPkuvjvzlhP1jv28ELLfBe6mHNm6wBpGXy8XspmHKNzcAJTmJWnWAsMsg
-	 lgYj7yM5SP3TsZtfoNVNsoEJJQMEzLy8Cw4rXyiK4btC9sdD6Alrc7IR9D8XpSeb0v
-	 NwG7NG/iBXXSVwDJNQOrJbZm+KOMQbt7xvIFUjWpV3l6eLZtQ+guL9PZLDM+URLPp+
-	 mzpTADNMN9qIN3MnOCiQ0DRqi0wr6+sq3aPksKrMtucRxcAqrIufxxiW3R5MmHrY/M
-	 zLV+AkysWsgKajs19l5WjyPgJLW6DpUSuGQ6Gt5bl4TMnzbeYcDRWqX/Nakd2W9Zw3
-	 TDGEb1qVZptiw==
+	b=B7K47LSjR/WoPHbyMAsSXykULrn9oKNDQGwEKVIHbzMdBVc4sRI5CWZpHCxMcD1I3
+	 9EoeuACi7598EzOxlLKtqYaVzxOakf1irwrAEgStbeV6672WeGnjL2BdJg77rQE6pm
+	 myOqK7wu6Mxceb+oa73+yxjhEhcQtES/eP5o5zpCoSAwTflF6SeieeTfTwmI1OUojZ
+	 wmDr8cTfU0QbwMsyKh5ylQzMApDs2A6ZUFLTNkTsq4szhz8wAU20KpkG5RixFZWaWa
+	 oJchI5kDgnqkLw1EvaK2f+kr60i0txZvukm+T/FpjFp/BqFDvETG6JnsPyQipCTQqB
+	 lRWIz3iVFjd4w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/7] drm/gem: Add some cleanup
+Subject: Re: [PATCH v3 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
 From: Daniel Almeida <daniel.almeida@kernel.org>
 To: Rob Clark <robin.clark@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
@@ -60,27 +60,27 @@ Cc: dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210234218.19900-2-robin.clark@oss.qualcomm.com>
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org
+In-Reply-To: <20261210234218.19900-8-robin.clark@oss.qualcomm.com>
 References: <20261210234218.19900-1-robin.clark@oss.qualcomm.com>
- <20261210234218.19900-2-robin.clark@oss.qualcomm.com>
+ <20261210234218.19900-8-robin.clark@oss.qualcomm.com>
 Date: Fri, 11 Dec 2026 15:34:50 -0300
-Message-Id: <179701409080.429129.10424397904916032624.b4-review@b4>
+Message-Id: <179701409081.429129.9574095716960453780.b4-review@b4>
 X-Mailer: b4 0.15.2
 
-On Thu, 10 Dec 2026 15:42:08 -0800, Rob Clark <robin.clark@oss.qualcomm.com> wrote:
-> This lets you do things like:
-> 
-> 	struct drm_gem_object *obj __free(gem_put) =
-> 		drm_gem_object_lookup(file, handle);
-> 
-> or:
+On Thu, 10 Dec 2026 15:42:14 -0800, Rob Clark <robin.clark@oss.qualcomm.com> wrote:
+> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+> index 30b0c7a5f7279..aed0b3cfdb63f 100644
+> --- a/drivers/gpu/drm/drm_prime.c
+> +++ b/drivers/gpu/drm/drm_prime.c
+> @@ -347,14 +343,10 @@ int drm_gem_prime_fd_to_handle(struct drm_device *dev,
+>  	 * to detach.. which seems ok..
+>  	 */
+>  	drm_gem_handle_delete(file_priv, *handle);
 
-Bot seems right, this is still using the old names.
-
-With that fixed:
-
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+The bot seems to be correct here.
 
 -- 
 Best,
