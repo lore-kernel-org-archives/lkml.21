@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989915;
-	b=Vy3SVsLU5Jgob5uRIetcZ3JZ+BRHnGnMyN4oEy4mlizaKr9MyBIy2Z6zZ8J1JyY6vkPi
-	 KSNsSSHus0/neSKb6NzJnhPBYt/SY+xeiJj00cxzo0Wpu6xvc96w4uS1+Wjnr5f/WMOrK
-	 MlOYdbDZRHgowxQHbR+eG3gGG2vtcKdTogaosQ3CybzOjvo3ml4k3j8Progs538VtBWTg
-	 olDglC6Cy4OImeFpapcma7U4snUgs4I/Zh0RA7X1HacvIy1PY9+NFAdAPj5IPLPWU1bS9
-	 QbbRb3CBMTqUruhyKqCs/i++1MkBuXsdvRqF6Jpa1ITJUdzBvYFZp8Bqw0HuGmwwzhg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989915;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zlNLdgBiIKMX+gou0s3bhsErLRQkmIn+K2SaYxl2jQc=;
-	b=pR2xo8gBNBTRfJFGcazI8q4FFXrFFuek7LyLHsZB37LtXIaU3iQhxgeV39+aTb2/a9M9
-	 eNf0V8thGnf6VJR08DYdA+tS8OJN8Qe9fdQig0Zi2V75P7qA3Xvut6sJdmNC41RCt35R3
-	 2Jpw/fT6JIrq0nJp1PvM6iMquqaMLWRCX86u1hca9PYNmEfLCWbeCRukTQkP5WTGeXjhW
-	 DqakqxxUQKWTy5E0WBccP4LGHdLTVGIEcdoZ471cbFLcFt8B7DUy2unXJfBR9OGBEAV53
-	 nMq30X9SzeDqGW+zDBmN8KeSc88J0DB/S2lcSwjQDqKqmzVPn1S3+SRzRD6BfQhi5Ow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL6ZYrEi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796989924;
+	b=FHn6J0TAp9FzW1A0HsO+7l1LTmIUeNYo/XDWy3ysOZd1fEHLBuiJypbvvFZZEdMS+adb
+	 VXXEz7ZxMqHjiqdU5MzTAiFumq6W9+cJLmc4fSjWsJjQaTUH8YvkC/fyBpfc27YB48gta
+	 ifbuFjeXz4T6n+8wROWkiJZJ9Zj3NCaYjwOxI1YQd8lDlki/vysk6vw+a8LFzQKR+pkzI
+	 hS4BnK80EOf3DHtec2JFNwTWVenuvIdNRPQqJXxO4bZyjZNXRXwPZDwiFJ//99V8AbVQ1
+	 200fqpu6Lb3eeG9+X/bYTuO0/voeyOb7OJNuNTUhgQso2U1l7qqTvuhwRa1+pMnFEvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989924;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vV76AJbNWTvoAZszYhdcewiEK9M/AMofd+Y3/HAsmew=;
+	b=OMLvBwlkHhbHi0610WsrFKFFZ0xsv9KNgpZUNXte3GSS5ZYfrJWuaPpMN0oVPGwZ8OrX
+	 fOb7peBHny6Kll82+RNj+bcq6TGo92oif5msR5q5vo33X/L2LNq90Kg2aMD9x7wcW4ipP
+	 cgICNgiEnu+ZObNYSYLR3zUmlxn+WjDAcoVmybMuM0kCARWGodFjou7fBszqTu/z41/rq
+	 3uryQQuE3Aas6w8x9c9RWw8Hp0evVD9afsPosMQUJHu1zu78tR4mWrQFbekm6wkKcbOfv
+	 lHu12+g5x0WOj6SfMeJxV9it1k8c6DOLgC/EjeppntlVfWj5P6b+wPX6chXkZZVestg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fKk2yHAw;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04364606A31A;
-	Fri, 11 Dec 2026 11:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB8E606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAB8E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL6ZYrEi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796989914;
-	b=GCYm2SYTQaUxMNRvdbSZ3WJ03ZEspjAmHM9VjRP5DLLLdovht8vICRE2xPH6tsn4Bnjz
-	 Hu531CoV7cLbWNbth7dgaQ2n4ue6IJhu13Ypgqi+UhRvK2w/iWGJRSPFj90JKxHuy6A0F
-	 tKxDWgywY/KDoLp50gnY+SoWB1WIvgUkUbzmo2YKw6KJ+GrL6dDf3/1WVT3eUTBjpORTO
-	 AZMghBE8ZYUL2FqAhgoTN26nEuXwdz8qmN8s/gIGcsVcOXQkCMdpydWkL32+vTAl9EThe
-	 3WEwQEoazYDbLky9H6uvq4ryX9HCNqySCu8QEOXCQQABknoo9of9wZOFas0j2t02h/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796989914;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zlNLdgBiIKMX+gou0s3bhsErLRQkmIn+K2SaYxl2jQc=;
-	b=KArcvvaUqrEYcz0G7k525wGjsGwB/xoLb/LOXvrh0j2HO8Q/Kla/yxazF4y+3OjNs+oJ
-	 T+GkG4gCumqQNiFizbZ7NNVHkM8BzgEzIoXS/3iol+XAnVY1cdWbOAzzli1xhncxDMuaq
-	 3X6UH4eB1ZatUPEUiTctp0fZY98Fbkc1zU5dBlAxnW4CGhSQE5uLVU+nshyMpdBDrEdH7
-	 uVp4E+1BCapv/EH/jAPRRaEfzGdIDMLtABIUPqbFLtzVI/0QzObCcRyt+l+2wkoBUmkGS
-	 y2NitEQIZoi6+c4j7izckAqfG7Ct/pT4iBQcvrB7x7A+YV5PLRRjTKjltzeZrNg7qZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1166B1F0092B;
-	Fri, 11 Dec 2026 11:51:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989914;
-	bh=zlNLdgBiIKMX+gou0s3bhsErLRQkmIn+K2SaYxl2jQc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lL6ZYrEiQL44vG2ViKdXs40FELrc3WsQtoDi/K569WpfrfApngYm34CioU1V2EM4d
-	 Mw1MvwYDdrUX/+JWKBevnhPuBbAKte4/i+iKkRQu08AuK6x5neFQk8amzu7Wb9w9vb
-	 pFLNftS/1Pgw+qJ4TT3rrT4ZZlkBw8E3+fBkmruSeqpkb0KDaaA1kyiyd2/RjS7lmO
-	 YkvczUxGQgprxtzIv3JSY+gcLM1IJxq/lW6HJ5kapl5Dfdual77In3yf6YZdeby4NG
-	 8Of2t7VoFOQJT82xkPANPWntl7lmx2YewiRa23WGV/wdy9ZJNZIxcfgrHyO0rmBc6N
-	 9UG0V83p+Hgxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 60035527CC;
-	Fri, 11 Dec 2026 11:51:52 +0000 (UTC)
-From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
-Date: Fri, 11 Dec 2026 11:51:50 +0000
-Subject: [PATCH v6] ksmbd: build a response when the connection state stops
- a request
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fKk2yHAw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796989923; x=1828525923;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=vV76AJbNWTvoAZszYhdcewiEK9M/AMofd+Y3/HAsmew=;
+  b=fKk2yHAwo5/gwPQgZXNZSfmTVj2KM9lwAxL6UsCNSKoFMHVDN2G1Efjq
+   1MpzuuV04kpfX+nCou64wcrXjkHMb+Wew4nmHHFKTwgwp30S0ZmiLf0yv
+   KogklaMmsN2Br95YiRynzcYgMWa+8mF7a7YPo+SapMM7ZkLP3lKgUGyaY
+   6Im/W0BPr57N5OH9zukOhPZgqQEzzyJVJ+u6MtMFhhUA4NcvzlBqybn9C
+   RXLTx0gx5XALOfLxL42yVyswwVbiZ4pU1vNFMVNekxo70mopaRe/Wb4J4
+   L+O6o5Ql8/jrM5cnTPn5Rn19VYoTNE7HCYcI0XJaCLuTK63Hb0/fnPd/Z
+   Q==;
+X-CSE-ConnectionGUID: ezMWDEAqRcCKefBeVBvxPg==
+X-CSE-MsgGUID: Ahq8kifVSKS9Wc03E++Bnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6034815"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6034815"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:52:02 -0800
+X-CSE-ConnectionGUID: 6fsCe2a7Sv+cxI/2WGkeXw==
+X-CSE-MsgGUID: BKIMfvVDRQ6VwDqAbNpLQg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15854081"
+Received: from gklab-096-123.igk.intel.com ([10.91.96.123])
+  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 03:51:59 -0800
+From: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>,
+	Ning Sun <ning.sun@intel.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>
+Cc: Michal Camacho Romero <michal.camacho.romero@intel.com>,
+	x86@kernel.org,
+	iommu@lists.linux.dev,
+	tboot-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Mateusz Mowka <mateusz.mowka@intel.com>,
+	Adam Pawlicki <adamx.pawlicki@intel.com>,
+	Pawel Randzio <pawel.randzio@intel.com>,
+	Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+Subject: [PATCH v10 1/2] x86/tboot: Add support for parsing DTPR table and disabling TPRs
+Date: Fri, 11 Dec 2026 12:48:26 +0100
+Message-ID: <f7b7d50f7e1603178f77f8f00ed98c7a5f1ee2dc.1796385173.git.michal.camacho.romero@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <PH8PR11MB687830DCDAD96872D1F9111A874C2@PH8PR11MB6878.namprd11.prod.outlook.com>
+References: <PH8PR11MB687830DCDAD96872D1F9111A874C2@PH8PR11MB6878.namprd11.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,440 +90,732 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-ksmbd-conn-state-rsp-v6-1-1d233072e8d1@aclaesson.com>
-X-B4-Tracking: v=1; b=H4sIANXjG2sC/4XNzU7DMBAE4FepfMbI3rXjtCfeA3Hwz4YaqF3ZI
- QJVeXeccolQIo4jzXxzY5VKpMpOhxsrNMUac2qhezgwf7bplXgMLTMQ0EkQkr/Xiwvc55R4He1
- IvNQrRwND6HVnLAnWptdCQ/y6s88vv7l+ujfy42ItjXOsYy7f999JLr1/LibJJT9a7IM21omgn
- 6z/sFRrTo8+X9hyM8Eagh0IGiS0pgBHQBXCFoRrSO1A2CAnkND30ijchNQaMjuQatDgTQ+AXmj
- bbUF6DfU7kG6QMgacUWJQHv9C8zz/AK2DlMfyAQAA
-X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, Tom Talpey <tom@talpey.com>, 
- linux-kernel@vger.kernel.org, Ian Bridges <icb@fastmail.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796989911; l=16778;
- i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
- bh=oL37o/7LTnQC+iF7Hyg4+dc0du2EUX+kRE0A3PjYMXc=;
- b=yg89qzjy/2hSx1N9kqdJT+XU9NfxhodO/aD41jWFNE5mqQU0FQhgHwFXjQtUbLdt9pF+xQGgS
- KHqJSmfmn0gABVj9kWbZaSrSXdyN/VJCibWkzjW+EYbbYDrytgAi0bw
-X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
- pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
-X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
- auth_id=1465
-X-Original-From: Andreas Claesson <andreas@aclaesson.com>
-Reply-To: andreas@aclaesson.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Andreas Claesson <andreas@aclaesson.com>
+Add functions to locate and parse the DMA TXT Protection Ranges (DTPR)
+table from the TXT heap's SinitMleData extended data elements (requires
+SINIT MLE version >= 9).
 
-__process_request() does not run a request when the connection is
-exiting or needs to reconnect. check_conn_state() then writes
-STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-through a struct smb_hdr, which is the SMB1 header, and
-__process_request() returns SERVER_HANDLER_CONTINUE, so
-__handle_ksmbd_work() goes on to set the credits and to decide whether
-to sign the response.
+* tboot_get_dtpr_table()                - function walks through the
+                                          TXT heap to find the DTPR
+                                          extended data element (type
+                                          HEAP_EXTDATA_TYPE_DTPR) and
+                                          returns pointer to the DTPR
+                                          table.
 
-Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-check_conn_state() does not pin one.
+* tboot_check_txt_heap_section_bounds() - function checks if a given
+                                          TXT heap section is within
+                                          the bounds of the heap.
 
-For a single request nothing is sent. On a session that does not
-require signing nothing is signed either, because the command value
-that is passed to is_sign_req() has not been read yet and is still
-zero, which smb2_is_sign_req() takes for a NEGOTIATE.
+* tboot_check_tprs()                    - function locates and caches
+                                          the DTPR table and counts the
+                                          number of the enabled TPRs.
 
-For a later command of a compound, that value is still the one of the
-previous command, so a signed compound is signed. The status is not in
-the response of that command either: with the SMB1 layout it overwrites
-part of StructureSize, CreditCharge and the low byte of Status in the
-header of the first response. The signing code then does not find the
-response it is asked to sign:
+* tboot_clear_tprs()                    - function iterates over TPR
+                                          instances and disables each
+                                          active TPR region by setting
+                                          TPR_BASE_DISABLE_BIT (bit 4) in
+                                          the TPRn_BASE register via MMIO.
 
-  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
-  Workqueue: ksmbd-io handle_ksmbd_work
-  Call Trace:
-   smb3_set_sign_rsp+0x2ba/0x510
-   handle_ksmbd_work+0x10a2/0x27a0
+* tboot_is_tpr_protection_enabled()     - function reports whether any
+                                          TPR region is currently
+                                          enabled.
 
-A client with a session can trigger this. One connection sends a signed
-compound of a LOCK that blocks and a NEGOTIATE. A second connection
-then sends a SESSION_SETUP with the PreviousSessionId of that session.
-destroy_previous_session() marks the first connection as
-KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-the connection of the compound, which sets it exiting, has the same
-effect on the command after the blocked LOCK.
+* tboot_tpr_active()                    - function reports whether any
+                                          TPR left enabled by SINIT is
+                                          still active. The DTPR table
+                                          is located on the first call.
 
-Build the response with the set_rsp_status() operation, which writes
-the status into the response of the current command and pins an error
-response, and return SERVER_HANDLER_ABORT, as the other early error
-paths of __process_request() do. This skips the credit and signing
-steps of __handle_ksmbd_work(), which must not run for a request whose
-MessageId, CreditCharge and signature have not been checked.
+* tboot_disable_tprs()                  - locates the DTPR
+                                          table and disables any TPRs
+                                          left enabled by SINIT.
 
-If the request is signed or encrypted, validate it, and check the
-signature of a signed one, against its session, which must be valid and
-the one named in the request. Validation uses the MessageId, so such a
-request is charged and granted credits like any other, and its response
-is signed, or encrypted with the key of the session.
+Using these functions will allow the kernel to deactivate SINIT
+ACM-established TPRs prior to the Linux OS launch.
 
-Any other request is not validated or charged, and its response is not
-signed. It carries the credits that the earlier commands of a compound
-were granted.
+The TPRn_BASE/TPRn_LIMIT registers are 64-bit wide and are accessed via
+readq()/writeq(). Those accessors are not provided by the 32-bit x86
+asm/io.h, so build this code with <linux/io-64-nonatomic-lo-hi.h>, which
+resolves readq()/writeq() to the native 64-bit MMIO accessors on 64-bit
+builds and to a low/high pair of 32-bit accesses on 32-bit builds. The
+TPR registers are programmed by the SINIT ACM and are static at the time
+they are read/modified here, so the non-atomic low/high access is safe.
 
-A single request that is signed or encrypted, or whose session requires
-signing, gets no response if it could not be verified. That includes a
-signed or encrypted SESSION_SETUP, which has no session at this point.
-If such a request was validated, its charge is taken off the total, so
-that the total stays in step with the sequence window. A later command
-of a compound is still answered: the previous response already points
-to it.
+Link: https://uefi.org/sites/default/files/resources/633933_Intel_TXT_DMA_Protection_Ranges_rev_0p73.pdf
+Link: https://cdrdv2-public.intel.com/315168/315168_TXT_MLE_DG_rev_017_7.pdf
 
-Move the handling of the last response of a compound out of
-is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-be used here before signing.
-
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
+Signed-off-by: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
 ---
-Found with syzkaller, using local descriptions for ksmbd. The analysis,
-the patch and the tests were done with the assistance of an LLM (Claude,
-claude-mythos-5-2).
+Changes since v9:
+- Validate the TXT heap size read from TXTCR_HEAP_SIZE before passing it
+  to ioremap(): reject zero and values that are not representable as
+  unsigned long (i386). Check that the mapped virtual range does not
+  wrap the address space using a subtraction-based comparison.
+- The SinitMleData size includes the leading 8-byte size field, so
+  the end of the section is computed from the section start and
+  SinitMleData header is checked against the payload size, excluding the
+  SinitMleDataSize field before reading it.
+- Check each extended data element size against the remaining
+  SinitMleData length before advancing, so the pointer addition can no
+  longer wrap on i386. Use the same subtraction-based check for the
+  element header and the DTPR element and end the walk when the
+  element pointer reaches the end of the section.
+- Return a negative errno, instead of 0 when TPR disabling fails.
+- Fix checkpatch --strict issues: wrap lines over 100 columns, align
+  the ioremap() continuation line and drop "extern" from the new
+  prototypes in tboot.h.
+- Fix sparse warnings: use __force casts where the mapped TXT heap
+  is accessed as regular memory, declare the config mappings in
+  tboot_get_dmar_table() and tboot_get_dtpr_table() as
+  void __iomem * and declare ext_data_elts[] as a u8 array to avoid
+  an array of flexible structures.
+- Fix the i386 allyesconfig build: include
+  <linux/io-64-nonatomic-lo-hi.h> for readq()/writeq().
+- Keep the TXT internals out of the IOMMU driver: reduce the
+  exported interface to tboot_tpr_active() and tboot_disable_tprs() functions.
+  The tboot_tpr_active() reports, whether any TPR is still enabled, so the
+  IOMMU driver can take over the DMA protection, before the TPRs are disabled.
+  The tboot_disable_tprs() locates the DTPR table and disables any active
+  TPRs internally, returning a negative errno on failure. The DTPR table is
+  located and the TPRs are counted only once.
+- Read back TPRn_BASE, after setting the disable bit and count a TPR
+  as disabled only if the bit is set, as a locked TPR may ignore the
+  write. Treat a TPR whose registers cannot be mapped as enabled.
+- Make tboot_check_tprs() and tboot_is_tpr_protection_enabled() static
+  and rename the v9 tboot_disable_tprs(), which disabled the TPRs via
+  MMIO, to the static tboot_clear_tprs(). The tboot_disable_tprs() name
+  is reused for the exported wrapper, which replaces
+  tboot_teardown_tprs(). Drop the tboot_is_tpr_protection_enabled()
+  prototype and its !CONFIG_INTEL_TXT stub from tboot.h.
+- Drop tboot_teardown_tprs() and tboot_unmap_txt_heap() along with their
+  !CONFIG_INTEL_TXT stubs. The TXT heap mapping is no longer released:
+  the DMAR table returned by tboot_get_dmar_table() lives in the TXT
+  heap and remains referenced by the IOMMU driver (e.g. RMRR headers)
+  after the TPRs are disabled, so unmapping it would leave dangling
+  pointers.
 
-Tested on ksmbd-for-next (4f1fc2af62f5) in QEMU with KASAN, with the
-reproducer from the commit message and variants of it.
+ arch/x86/kernel/tboot.c | 501 +++++++++++++++++++++++++++++++++++++++-
+ include/linux/tboot.h   |  22 +-
+ 2 files changed, 516 insertions(+), 7 deletions(-)
 
-Without the patch: the warning above, and only the LOCK response is
-sent, with status 0xc00000c0 instead of 0xc000007e.
-
-With the patch: no warning. The LOCK response (0xc000007e) is followed
-by one STATUS_CONNECTION_DISCONNECTED response:
-
-- NEGOTIATE, also with a wrong signature or a CreditCharge of 65535:
-  not signed, 64 credits (those of the LOCK)
-- ECHO with a valid signature: signed, the signature verifies, 128
-  credits (those of the LOCK and its own)
-- ECHO with a wrong signature: not signed, 64 credits
-- encrypted compound with an ECHO: both responses are encrypted, 128
-  credits
-
-A single request only gets here if it is already queued when the state
-changes, so it was tested with a kernel that delays every ECHO and
-every signed or encrypted SESSION_SETUP by 1.5 s in
-__handle_ksmbd_work() (test only):
-
-- signed ECHO: signed, the signature verifies, 64 credits
-- ECHO with a wrong signature: no response
-- unsigned ECHO: not signed, 0 credits
-- unsigned ECHO on a session that requires signing: no response
-- signed ECHO on that session: signed, the signature verifies
-- encrypted ECHO: encrypted, 64 credits
-- signed SESSION_SETUP: no response
-- encrypted SESSION_SETUP: no response
-
-A failure to pin the error response and a failure to set the credits
-were forced with a test-only change. A single request then gets no
-response. After a credit failure a later command of a compound is
-answered unsigned, and after a pin failure the compound gets no
-response. In all cases above, total_credits was equal to the number of
-sequence numbers left in the window after the request, and
-outstanding_credits was 0.
-
-Not tested: a signed request on a session that is still in progress.
-
-As in v4, a later command of a compound that cannot be verified is
-still answered, unsigned.
----
-Changes in v6:
-- Stop counting the charge as outstanding under the same lock that
-  takes it off total_credits. In v5 it stayed outstanding until the
-  send path, so it was counted twice for a moment (Sashiko).
-- Drop the Assisted-by tag (ChenXiaoSong).
-- Rebase onto the current ksmbd-for-next and rerun the tests there.
-- Link to v5: https://patch.msgid.link/20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com
-
-Changes in v5:
-- Send no response to a single signed or encrypted SESSION_SETUP, which
-  has no session here. v4 answered it unsigned or in plaintext (Ian
-  Bridges, Sashiko).
-- Validate and charge an encrypted request like a signed one (Sashiko).
-- Send no response to a single verified request whose credits cannot
-  be set, instead of an unsigned one (Sashiko).
-- Take the charge of a validated request off total_credits when it is
-  not answered through smb2_set_rsp_credits() (Sashiko).
-- Read the session state with smp_load_acquire() (Sashiko).
-- Link to v4: https://patch.msgid.link/20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com
-
-Changes in v4 (all from the Sashiko review of v3):
-- Charge a validated request and grant its credits as usual. Validation
-  uses its MessageId, so v3 left total_credits out of step with the
-  sequence window.
-- Sign only for a valid session that is the one named in the request.
-- Stop when the error response could not be pinned.
-- Link to v3: https://patch.msgid.link/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com
-
-Changes in v3:
-- Do not charge the stopped request, and return the credits that the
-  earlier commands of a compound were granted in its response (Namjae).
-- Sign the response if the request is signed, after the request has
-  been validated and its signature checked. Send no response to a
-  single request that cannot be authenticated (Namjae).
-- Move the handling of the last response of a compound from
-  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
-  for the response to the stopped request.
-- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
-
-Changes in v2:
-- Stop processing the work after the error response is built, so that
-  the credit and signing steps do not run for a request that was not
-  verified. v1 signed the response to a stopped command without checking
-  its signature, and pinned the error response twice when the credit
-  step failed. Both were found by the Sashiko review and confirmed by
-  Ian Bridges.
-- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
----
- fs/smb/server/server.c  | 119 +++++++++++++++++++++++++++++++++++++++++++-----
- fs/smb/server/smb2pdu.c |  45 +++++++++++-------
- fs/smb/server/smb2pdu.h |   1 +
- 3 files changed, 137 insertions(+), 28 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index a376e2bed59b..20339a28d58d 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
-  */
- static inline int check_conn_state(struct ksmbd_work *work)
+diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+index 46b8f1f16676e..049578e72a681 100644
+--- a/arch/x86/kernel/tboot.c
++++ b/arch/x86/kernel/tboot.c
+@@ -18,6 +18,8 @@
+ #include <linux/mm.h>
+ #include <linux/tboot.h>
+ #include <linux/debugfs.h>
++#include <linux/io-64-nonatomic-lo-hi.h>
++#include <acpi/actbl1.h>
+ 
+ #include <asm/realmode.h>
+ #include <asm/processor.h>
+@@ -42,6 +44,15 @@ static struct tboot *tboot __read_mostly;
+ 
+ static u8 tboot_uuid[16] __initdata = TBOOT_UUID;
+ 
++/* Global pointer to TXT HEAP base */
++static void __iomem *txt_heap;
++
++/* Global pointer to the DTPR table */
++static struct acpi_table_dtpr *dtpr;
++
++/* Number of active TPRs */
++static s64 num_of_enabled_tprs;
++
+ bool tboot_enabled(void)
  {
--	struct smb_hdr *rsp_hdr;
--
--	if (ksmbd_conn_exiting(work->conn) ||
--	    ksmbd_conn_need_reconnect(work->conn)) {
--		rsp_hdr = smb_get_msg(work->response_buf);
--		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
--		return 1;
--	}
--	return 0;
-+	return ksmbd_conn_exiting(work->conn) ||
-+	       ksmbd_conn_need_reconnect(work->conn);
- }
+ 	return tboot != NULL;
+@@ -223,6 +234,140 @@ static int tboot_setup_sleep(void)
  
- /*
-@@ -167,6 +160,108 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
+ #endif
  
-+/*
-+ * A request that was validated has used its MessageId. If it is not
-+ * answered through smb2_set_rsp_credits(), take its credits off the total
-+ * here, so that the total stays in step with the sequence window. As there,
-+ * the charge stops being outstanding under the same lock.
-+ */
-+static void ksmbd_charge_req_credits(struct ksmbd_work *work)
++static bool tboot_check_txt_heap_section_bounds(const u64 heap_end,
++						void *heap_section,
++						u64 *heap_section_size,
++						const char *section_name)
 +{
-+	struct smb2_hdr *hdr = ksmbd_req_buf_next(work);
-+	struct ksmbd_conn *conn = work->conn;
-+	unsigned short charge;
++	if (!heap_section) {
++		pr_err("%s section is NULL\n", section_name);
++		return false;
++	}
 +
-+	if (hdr->Command == SMB2_CANCEL)
-+		return;
++	if (!heap_section_size) {
++		pr_err("%s section size pointer is NULL\n", section_name);
++		return false;
++	}
 +
-+	charge = max_t(unsigned short, le16_to_cpu(hdr->CreditCharge), 1);
-+	spin_lock(&conn->credits_lock);
-+	if (charge <= conn->total_credits)
-+		conn->total_credits -= charge;
-+	conn->outstanding_credits -= work->credit_charge;
-+	work->credit_charge = 0;
-+	spin_unlock(&conn->credits_lock);
++	*heap_section_size = 0;
++
++	if ((unsigned long)heap_section > heap_end || heap_end - (unsigned long)heap_section < 8) {
++		pr_err("%s size field exceeds heap boundary\n", section_name);
++		return false;
++	}
++
++	/* Read the size of the current TXT Heap section */
++	*heap_section_size = *(u64 __force *)heap_section;
++
++	if (*heap_section_size < 8) {
++		pr_err("%s size is too small\n", section_name);
++		return false;
++	}
++
++	if (*heap_section_size > heap_end - (unsigned long)heap_section) {
++		pr_err("%s exceeds heap boundary\n", section_name);
++		return false;
++	}
++
++	return true;
 +}
 +
-+/*
-+ * The connection state stops this request before it is validated. Answer
-+ * it with STATUS_CONNECTION_DISCONNECTED.
-+ *
-+ * A request that is signed or encrypted is validated, and a signed one has
-+ * its signature checked, against its session, which must be valid and the
-+ * one named in the request. Then the request has used its MessageId, so it
-+ * is charged and granted credits like any other request, and the response
-+ * is signed, or encrypted by the caller.
-+ *
-+ * Any other request is not validated and not charged, and its response is
-+ * not signed. The response ends the work, so it carries the credits that
-+ * the earlier commands of a compound were granted.
-+ *
-+ * A single request that is signed or encrypted, or whose session requires
-+ * signing, gets no response if it could not be verified. This includes a
-+ * SESSION_SETUP, which has no session here. A later command of a compound
-+ * is still answered: the previous response already points to a next one,
-+ * and dropping the message would also drop the responses to the commands
-+ * before it.
-+ */
-+static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
++static bool tboot_check_dtpr_size(const struct heap_ext_data_elt *elt)
 +{
-+	struct ksmbd_conn *conn = work->conn;
-+	struct ksmbd_session *sess = work->sess;
-+	bool signed_req = false, charged = false, verified = false;
-+	struct smb2_hdr *hdr;
++	struct acpi_tpr_aux_sr *tpr_aux_srl = NULL;
++	struct acpi_tpr_instance *tpr_inst = NULL;
++	struct acpi_table_dtpr *tmp_dtpr = NULL;
++	u64 dtpr_payload_size, dtpr_offset;
++	u32 i, ref_tpr_cnt;
 +
-+	if (conn->ops->is_sign_req)
-+		signed_req = conn->ops->is_sign_req(work,
-+						    conn->ops->get_cmd_val(work));
++	if (!elt) {
++		pr_err("DTPR element heap extension data is NULL\n");
++		return false;
++	}
++
++	tmp_dtpr          = (struct acpi_table_dtpr *)elt->data;
++	dtpr_payload_size = elt->size - sizeof(*elt);
++
++	if (dtpr_payload_size < sizeof(struct acpi_table_dtpr)) {
++		pr_err("DTPR element payload too small for a DTPR header\n");
++		return false;
++	}
++
++	if (tmp_dtpr->header.length != dtpr_payload_size) {
++		pr_err("Mismatch between DTPR table length and payload size\n");
++		return false;
++	}
++
++	dtpr_offset = sizeof(struct acpi_table_dtpr);
++
++	if (dtpr_offset > dtpr_payload_size) {
++		pr_err("TPR header exceeds table's declared size\n");
++		return false;
++	}
++
++	if (tmp_dtpr->ins_cnt < 1) {
++		pr_err("DTPR table declares no TPR instances\n");
++		return false;
++	}
++
++	for (i = 0; i < tmp_dtpr->ins_cnt; i++) {
++		/* prove this instance's header is in bounds before reading it */
++		if (dtpr_offset + sizeof(struct acpi_tpr_instance) > dtpr_payload_size) {
++			pr_err("TPR instance No.%u header exceeds DTPR table size\n", i);
++			return false;
++		}
++
++		/* point at the current TPR instance */
++		tpr_inst = (struct acpi_tpr_instance *)((u8 *)tmp_dtpr + dtpr_offset);
++
++		if (tpr_inst->tpr_cnt < 2) {
++			pr_err("TPR instance %u has fewer than 2 TPRs\n", i);
++			return false;
++		}
++
++		/* all instances must carry the same TPR count as the first */
++		if (!i) {
++			ref_tpr_cnt = tpr_inst->tpr_cnt;
++		} else if (tpr_inst->tpr_cnt != ref_tpr_cnt) {
++			pr_err("TPR instance %u count mismatch: expected %u, found %u\n",
++			       i, ref_tpr_cnt, tpr_inst->tpr_cnt);
++			return false;
++		}
++
++		/* advance past this instance's TPR array */
++		dtpr_offset += sizeof(struct acpi_tpr_instance) +
++			       (u64)tpr_inst->tpr_cnt * sizeof(struct acpi_tpr_array);
++
++		/* verify TPR array size for this instance */
++		if (dtpr_offset > dtpr_payload_size) {
++			pr_err("TPR instance No.%u TPR entries exceed DTPR table size\n", i);
++			return false;
++		}
++	}
++
++	tpr_aux_srl = (struct acpi_tpr_aux_sr *)((u8 *)tmp_dtpr + dtpr_offset);
++	dtpr_offset += sizeof(u32);
++
++	if (dtpr_offset > dtpr_payload_size) {
++		pr_err("TPR SRL count field exceeds DTPR table size\n");
++		return false;
++	}
++
++	dtpr_offset += (u64)tpr_aux_srl->srl_cnt *
++		       sizeof(struct acpi_tpr_serialize_request);
++	if (dtpr_offset > dtpr_payload_size) {
++		pr_err("TPR SRL entries exceed DTPR table size\n");
++		return false;
++	}
++
++	if (dtpr_offset < dtpr_payload_size) {
++		pr_err("DTPR table is smaller than expected\n");
++		return false;
++	}
++
++	return true;
++}
++
+ void tboot_shutdown(u32 shutdown_type)
+ {
+ 	void (*shutdown)(void);
+@@ -454,7 +599,7 @@ struct sha1_hash {
+ };
+ 
+ struct sinit_mle_data {
+-	u32               version;             /* currently 6 */
++	u32               version;             /* currently 9 */
+ 	struct sha1_hash  bios_acm_id;
+ 	u32               edx_senter_flags;
+ 	u64               mseg_valid;
+@@ -469,11 +614,14 @@ struct sinit_mle_data {
+ 	u32               mdrs_off;
+ 	u32               num_vtd_dmars;
+ 	u32               vtd_dmars_off;
++	u32               proc_scrtm_status;   /* version 8 or later only */
++	u8                ext_data_elts[];
+ } __packed;
+ 
+ struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header *dmar_tbl)
+ {
+-	void *heap_base, *heap_ptr, *config;
++	void __iomem *config;
++	void *heap_ptr;
+ 
+ 	if (!tboot_enabled())
+ 		return dmar_tbl;
+@@ -490,15 +638,15 @@ struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header *dmar_tb
+ 		return NULL;
+ 
+ 	/* now map TXT heap */
+-	heap_base = ioremap(*(u64 *)(config + TXTCR_HEAP_BASE),
+-			    *(u64 *)(config + TXTCR_HEAP_SIZE));
++	txt_heap = ioremap(*(u64 __force *)(config + TXTCR_HEAP_BASE),
++			   *(u64 __force *)(config + TXTCR_HEAP_SIZE));
+ 	iounmap(config);
+-	if (!heap_base)
++	if (!txt_heap)
+ 		return NULL;
+ 
+ 	/* walk heap to SinitMleData */
+ 	/* skip BiosData */
+-	heap_ptr = heap_base + *(u64 *)heap_base;
++	heap_ptr = (void __force *)txt_heap + *(u64 __force *)txt_heap;
+ 	/* skip OsMleData */
+ 	heap_ptr += *(u64 *)heap_ptr;
+ 	/* skip OsSinitData */
+@@ -514,3 +662,344 @@ struct acpi_table_header *tboot_get_dmar_table(struct acpi_table_header *dmar_tb
+ 
+ 	return dmar_tbl;
+ }
++
++static struct acpi_table_dtpr *tboot_get_dtpr_table(void)
++{
++	u64 heap_end, heap_size, sinit_mle_size, heap_section_size;
++	void *heap_ptr, *sinit_mle_end;
++	void __iomem *config;
++	struct sinit_mle_data *sinit_mle;
++	struct heap_ext_data_elt *elt;
++
++	if (!tboot_enabled())
++		return NULL;
++	/*
++	 * ACPI tables may not be DMA protected by tboot, so use DMAR copy
++	 * SINIT saved in SinitMleData in TXT heap (which is DMA protected)
++	 */
++
++	/* map config space in order to get heap addr */
++	config = ioremap(TXT_PUB_CONFIG_REGS_BASE, NR_TXT_CONFIG_PAGES *
++			 PAGE_SIZE);
++	if (!config)
++		return NULL;
++
++	/* now map TXT heap */
++	heap_size  = *(u64 __force *)(config + TXTCR_HEAP_SIZE);
++
++	/* heap size must be representable as unsigned long (i386) */
++	if (!heap_size || heap_size > ULONG_MAX) {
++		pr_err("TXT heap size invalid: 0x%llx\n", heap_size);
++		iounmap(config);
++		return NULL;
++	}
++
++	if (!txt_heap)
++		txt_heap = ioremap(*(u64 __force *)(config + TXTCR_HEAP_BASE), heap_size);
++
++	iounmap(config);
++
++	if (!txt_heap) {
++		pr_err("Failed to map TXT heap\n");
++		return NULL;
++	}
++
++	/* the mapped virtual range must fit in the address space */
++	if ((unsigned long)txt_heap > ULONG_MAX - (unsigned long)heap_size) {
++		pr_err("TXT heap mapping overflows address space\n");
++		return NULL;
++	}
++
++	heap_end   = (unsigned long)txt_heap + (unsigned long)heap_size;
++
++	/* walk heap to SinitMleData */
++	/* skip BiosData */
++	/* get BiosData section size */
++	if (!tboot_check_txt_heap_section_bounds(heap_end, (void __force *)txt_heap,
++						 &heap_section_size, "BiosData"))
++		return NULL;
++
++	/* skip OsMleData */
++	heap_ptr = (void __force *)txt_heap + heap_section_size;
++	/* get OsMleData section size */
++	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr,
++						 &heap_section_size, "OsMleData"))
++		return NULL;
++
++	/* skip OsSinitData */
++	heap_ptr += heap_section_size;
++	/* get OsSinitData section size */
++	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr,
++						 &heap_section_size, "OsSinitData"))
++		return NULL;
++
++	/* jump to the SinitMleData */
++	heap_ptr += heap_section_size;
++	sinit_mle_size = 0;
++	/* now points to SinitMleDataSize; set to SinitMleData */
++	if (!tboot_check_txt_heap_section_bounds(heap_end, heap_ptr,
++						 &sinit_mle_size, "SinitMleData"))
++		return NULL;
++
++	if (sinit_mle_size - sizeof(u64) < sizeof(struct sinit_mle_data)) {
++		pr_err("SinitMleData size is smaller than expected.\n");
++		return NULL;
++	}
++
++	sinit_mle_end = heap_ptr + sinit_mle_size;
++
++	/* jump to the SinitMleData header */
++	heap_ptr += sizeof(u64);
++	sinit_mle = (struct sinit_mle_data *)heap_ptr;
++
++	if (sinit_mle->version < 9) {
++		pr_err("Unsupported SinitMleData version: %u\n", sinit_mle->version);
++		return NULL;
++	}
 +
 +	/*
-+	 * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
-+	 * set before the session becomes valid.
++	 * The SinitMleData extended-data area is a self-describing list of
++	 * variable-length elements with no stored element count; it is
++	 * terminated only by a HEAP_EXTDATA_TYPE_END element. Traversal must
++	 * therefore be driven by each element's own size field. Forward
++	 * progress and termination are guaranteed on every iteration:
++	 *   - the 8-byte header is bounds-checked before type/size are read,
++	 *   - elt->size >= sizeof(*elt) enforces a strictly-positive advance
 +	 */
-+	if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
-+	    (work->encrypted ? sess->enc : signed_req)) {
-+		u64 sess_id;
-+
-+		hdr = ksmbd_req_buf_next(work);
-+		sess_id = le64_to_cpu(hdr->SessionId);
-+		if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
-+		    !ksmbd_verify_smb_message(work)) {
-+			charged = true;
-+			verified = work->encrypted ||
-+				   conn->ops->check_sign_req(work);
++	elt = (struct heap_ext_data_elt *)sinit_mle->ext_data_elts;
++	do {
++		if (sizeof(*elt) > (u8 *)sinit_mle_end - (u8 *)elt) {
++			pr_err("SinitMleData element header out of SinitMleData bounds.\n");
++			return NULL;
 +		}
++
++		if (elt->size < sizeof(*elt)) {
++			pr_err("Invalid SinitMleData element size: %u\n", elt->size);
++			return NULL;
++		}
++
++		if (elt->type == HEAP_EXTDATA_TYPE_END ||
++		    elt->type == HEAP_EXTDATA_TYPE_DTPR) {
++			break;
++		}
++
++		if (elt->size > (u8 *)sinit_mle_end - (u8 *)elt) {
++			pr_err("SinitMleData element out of SinitMleData bounds.\n");
++			return NULL;
++		}
++
++		elt = (void *)elt + elt->size;
++	} while ((void *)elt < sinit_mle_end);
++
++	if ((void *)elt >= sinit_mle_end) {
++		pr_err("Reached the end of SinitMleData without finding DTPR nor END element.\n");
++		return NULL;
 +	}
 +
-+	if (!verified && !work->next_smb2_rcv_hdr_off &&
-+	    (signed_req || work->encrypted || (sess && sess->sign)))
-+		work->send_no_response = 1;
-+	else
-+		conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-+
-+	if (verified && !work->send_no_response) {
-+		if (!ksmbd_set_failed_rsp_credits(work)) {
-+			charged = false;
-+		} else {
-+			verified = false;
-+			if (!work->next_smb2_rcv_hdr_off)
-+				work->send_no_response = 1;
-+		}
++	if (elt->type == HEAP_EXTDATA_TYPE_END) {
++		pr_err("DTPR element not found in SinitMleData\n");
++		return NULL;
 +	}
-+	if (charged)
-+		ksmbd_charge_req_credits(work);
 +
-+	if (work->send_no_response || !conn->ops->set_rsp_credits)
-+		return;
++	if (elt->size > (u8 *)sinit_mle_end - (u8 *)elt) {
++		pr_err("DTPR Table exceeds SinitMleData bounds.\n");
++		return NULL;
++	}
 +
-+	smb2_end_compound_rsp(work);
-+	hdr = ksmbd_resp_buf_curr(work);
-+	hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-+	if (verified && !work->encrypted)
-+		conn->ops->set_sign_rsp(work);
++	if (!tboot_check_dtpr_size(elt)) {
++		pr_err("Invalid DTPR Table size.\n");
++		return NULL;
++	}
++
++	return (struct acpi_table_dtpr *)elt->data;
 +}
 +
- #define SERVER_HANDLER_CONTINUE		0
- #define SERVER_HANDLER_ABORT		1
- 
-@@ -178,8 +273,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 	bool signed_req;
- 	int ret;
- 
--	if (check_conn_state(work))
--		return SERVER_HANDLER_CONTINUE;
-+	if (check_conn_state(work)) {
-+		ksmbd_conn_state_rsp(work);
-+		return SERVER_HANDLER_ABORT;
-+	}
- 
- 	if (ksmbd_verify_smb_message(work)) {
- 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 876b15ac990a..e6fcfd98a775 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -717,6 +717,32 @@ static size_t smb2_min_rsp_size(const struct smb_version_values *vals, __le16 cm
- 	return MAX_CIFS_SMALL_BUFFER_SIZE;
- }
- 
-+/**
-+ * smb2_end_compound_rsp() - finish the last response of a compound
-+ * @work:	smb work containing the response buffer
-+ *
-+ * The response that was built last is the last one of a compound, also when
-+ * the compound ends early. Align it to 8 bytes and make it the current
-+ * response, which is the one the caller signs. A single response is left as
-+ * it is.
-+ */
-+void smb2_end_compound_rsp(struct ksmbd_work *work)
++static void tboot_check_tprs(void)
 +{
-+	unsigned int len;
++	struct acpi_tpr_instance *tpr_inst;
++	struct acpi_tpr_array    *tpr_arr;
++	u32 *instance_cnt;
++	void __iomem *base;
++	u32 i, j;
++	u64 tpr_base_val;
 +
-+	if (!work->next_smb2_rcv_hdr_off)
++	dtpr = tboot_get_dtpr_table();
++
++	if (!txt_heap) {
++		pr_warn("Heap base is NULL.\n");
 +		return;
-+
-+	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
-+	len = len - get_rfc1002_len(work->response_buf);
-+	if (len) {
-+		ksmbd_debug(SMB, "padding len %u\n", len);
-+		work->iov[work->iov_idx].iov_len += len;
-+		inc_rfc1001_len(work->response_buf, len);
 +	}
-+	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
++
++	if (!dtpr) {
++		pr_warn("DTPR Table is NULL.\n");
++		return;
++	}
++
++	if (!tboot_enabled()) {
++		pr_warn("TBOOT is not enabled. TPRs weren't set by TBOOT nor SINIT ACM.\n");
++		return;
++	}
++
++	instance_cnt = (u32 *)(&dtpr->ins_cnt);
++	tpr_inst = (struct acpi_tpr_instance *)(instance_cnt + 1);
++
++	for (i = 0; i < *instance_cnt; ++i) {
++		for (j = 0; j < tpr_inst->tpr_cnt; ++j) {
++			tpr_arr =  (struct acpi_tpr_array *)((u8 *)tpr_inst +
++				    sizeof(struct acpi_tpr_instance) +
++				    j * sizeof(struct acpi_tpr_array));
++
++			/*
++			 * Each TPR base address has already been verified by the SINIT ACM,
++			 * so it can be treated as trustworthy and used safely for I/O
++			 * mapping.
++			 */
++			base = ioremap(tpr_arr->base, 16);
++			if (!base) {
++				pr_warn("TPR Instance %u, TPR No.%u verification failure.\n",
++					i, j);
++				/* Its state is unknown, so treat it as enabled. */
++				num_of_enabled_tprs++;
++				continue;
++			}
++
++			tpr_base_val = readq(base);
++			pr_info("TPR instance %u, TPR %u:base 0x%llx, limit 0x%llx\n", i, j,
++				tpr_base_val, readq((u8 __iomem *)base + 8));
++
++			/* Verify if the TPR base is enabled */
++			if ((tpr_base_val & (u64)TPR_BASE_DISABLE_BIT) == 0)
++				num_of_enabled_tprs++;
++
++			iounmap(base);
++		}
++
++		tpr_inst = (struct acpi_tpr_instance *)((u8 *)tpr_inst +
++			    sizeof(*tpr_inst) + j * sizeof(struct acpi_tpr_array));
++	}
++
++	pr_info("Number of enabled TPRs: %lld\n", num_of_enabled_tprs);
++	if (num_of_enabled_tprs > 0)
++		pr_info("TPR protection is active. PMR will be disabled\n");
 +}
 +
- /**
-  * is_chained_smb2_message() - check for chained command
-  * @work:	smb work containing smb request buffer
-@@ -726,7 +752,7 @@ static size_t smb2_min_rsp_size(const struct smb_version_values *vals, __le16 cm
- bool is_chained_smb2_message(struct ksmbd_work *work)
- {
- 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
--	unsigned int len, next_cmd;
-+	unsigned int next_cmd;
++static s64 tboot_clear_tprs(void)
++{
++	struct acpi_tpr_instance *tpr_inst;
++	struct acpi_tpr_array    *tpr_arr;
++	u32 *instance_cnt;
++	void __iomem *base;
++	u32 i, j;
++	u64 tpr_base_val;
++	s64 ret = 0;
++
++	if (!txt_heap) {
++		pr_warn("TXT Heap base is NULL.\n");
++		return -ENODEV;
++	}
++
++	if (!dtpr) {
++		pr_warn("DTPR Table is NULL.\n");
++		return -ENODEV;
++	}
++
++	if (!tboot_enabled()) {
++		pr_warn("TBOOT is not enabled. TPR weren't set by SINIT ACM and BIOS.\n");
++		return -ENODEV;
++	}
++
++	instance_cnt = (u32 *)(&dtpr->ins_cnt);
++	tpr_inst = (struct acpi_tpr_instance *)(instance_cnt + 1);
++
++	for (i = 0; i < *instance_cnt; ++i) {
++		for (j = 0; j < tpr_inst->tpr_cnt; ++j) {
++			tpr_arr = (struct acpi_tpr_array *)((u8 *)tpr_inst +
++				   sizeof(struct acpi_tpr_instance) +
++				   j * sizeof(struct acpi_tpr_array));
++
++			/*
++			 * Each TPR base address has already been verified by the SINIT ACM,
++			 * so it can be treated as trustworthy and used safely for I/O
++			 * mapping.
++			 */
++			base = ioremap(tpr_arr->base, 16);
++			if (!base) {
++				pr_warn("TPR Instance %u, TPR No.%u disabling failure.\n",
++					i, j);
++				continue;
++			}
++
++			tpr_base_val = readq(base);
++			pr_info("TPR instance %u, TPR %u:base 0x%llx, limit 0x%llx\n", i, j,
++				tpr_base_val, readq((u8 __iomem *)base + 8));
++
++			/* If the given TPR is active, disable it */
++			if ((tpr_base_val & (u64)TPR_BASE_DISABLE_BIT) == 0) {
++				writeq(tpr_base_val | TPR_BASE_DISABLE_BIT, base);
++				/* A locked TPR may ignore the write. */
++				if (readq(base) & (u64)TPR_BASE_DISABLE_BIT)
++					num_of_enabled_tprs--;
++			}
++			iounmap(base);
++		}
++
++		tpr_inst = (struct acpi_tpr_instance *)((u8 *)tpr_inst +
++			    sizeof(*tpr_inst) + j * sizeof(struct acpi_tpr_array));
++	}
++
++	if (num_of_enabled_tprs > 0) {
++		pr_err("TPR disabling failed for some instances.\n");
++		pr_err("Number of still enabled TPRs: %lld\n", num_of_enabled_tprs);
++		ret = -EIO;
++	} else if (num_of_enabled_tprs < 0) {
++		pr_err("Number of enabled TPRs is negative, which indicates an error.\n");
++		pr_err("TPR disabling resulted in a negative count: %lld\n",
++		       num_of_enabled_tprs);
++		ret = -EIO;
++	} else {
++		pr_info("All of TPRs have been successfully disabled.\n");
++		ret = 0;
++	}
++
++	return ret;
++}
++
++static bool tboot_is_tpr_protection_enabled(void)
++{
++	return num_of_enabled_tprs > 0;
++}
++
++/* Report whether any TPR set up by the SINIT ACM is still enabled. */
++bool tboot_tpr_active(void)
++{
++	static bool tprs_checked;
++
++	if (!tboot_enabled())
++		return false;
++
++	/* Later changes are tracked by tboot_clear_tprs(). */
++	if (!tprs_checked) {
++		tboot_check_tprs();
++		tprs_checked = true;
++	}
++
++	return tboot_is_tpr_protection_enabled();
++}
++
++/*
++ * Locate the DTPR table and disable any TPRs SINIT left enabled.
++ *
++ * The TXT heap mapping is intentionally kept: the DMAR table handed out by
++ * tboot_get_dmar_table() lives in it and the IOMMU driver keeps referencing
++ * it (e.g. RMRR headers), so it must not be unmapped here.
++ *
++ * Returns 0 if no TPRs are active or all were disabled, negative errno
++ * otherwise.
++ */
++s64 tboot_disable_tprs(void)
++{
++	if (!tboot_tpr_active())
++		return 0;
++
++	return tboot_clear_tprs();
++}
+diff --git a/include/linux/tboot.h b/include/linux/tboot.h
+index d2279160ef39d..cf68dd7084d23 100644
+--- a/include/linux/tboot.h
++++ b/include/linux/tboot.h
+@@ -24,10 +24,17 @@ enum {
+ #include <linux/acpi.h>
+ /* used to communicate between tboot and the launched kernel */
  
- 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
- 		return false;
-@@ -760,22 +786,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 	}
++/* TXT Extended Data Element Types */
++#define HEAP_EXTDATA_TYPE_END   0
++#define HEAP_EXTDATA_TYPE_DTPR 14
++
+ #define TB_KEY_SIZE             64   /* 512 bits */
  
- last_rsp:
--	if (work->next_smb2_rcv_hdr_off) {
--		/*
--		 * This is the last response of a compound, also when the
--		 * compound ends early because the next command does not fit.
--		 * Align it to 8 bytes and make it the current response, which
--		 * is the one the caller signs.
--		 */
--		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
--		len = len - get_rfc1002_len(work->response_buf);
--		if (len) {
--			ksmbd_debug(SMB, "padding len %u\n", len);
--			work->iov[work->iov_idx].iov_len += len;
--			inc_rfc1001_len(work->response_buf, len);
--		}
--		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
--	}
-+	smb2_end_compound_rsp(work);
- 	return false;
- }
+ #define MAX_TB_MAC_REGIONS      32
  
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 3edd7747b96f..d454f9813b97 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
- bool smb2_check_compound_fid(struct ksmbd_work *work);
- int smb2_allocate_rsp_buf(struct ksmbd_work *work);
- bool is_chained_smb2_message(struct ksmbd_work *work);
-+void smb2_end_compound_rsp(struct ksmbd_work *work);
- int init_smb2_neg_rsp(struct ksmbd_work *work);
- void smb2_set_err_rsp(struct ksmbd_work *work);
- int smb2_check_user_session(struct ksmbd_work *work);
-
----
-base-commit: 4f1fc2af62f5532fe9220f77c30ddbdac989e945
-change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-
-Best regards,
---  
-Andreas Claesson <andreas@aclaesson.com>
-
++/* TPR Base Disable BIT */
++#define TPR_BASE_DISABLE_BIT  BIT(4)
++
+ struct tboot_mac_region {
+ 	u64  start;         /* must be 64 byte -aligned */
+ 	u32  size;          /* must be 64 byte -granular */
+@@ -58,6 +65,15 @@ struct tboot_acpi_sleep_info {
+ 	u64 kernel_s3_resume_vector;
+ } __packed;
+ 
++/*
++ * structure for tboot extended data elements
++ */
++struct heap_ext_data_elt {
++	u32 type;
++	u32 size;
++	u8  data[];
++} __packed;
++
+ /*
+  * shared memory page used for communication between tboot and kernel
+  */
+@@ -122,6 +138,8 @@ struct tboot {
+ 			 0xaa, 0x19, 0xea, 0x4d, 0x5, 0x7a, 0x8}
+ 
+ bool tboot_enabled(void);
++bool tboot_tpr_active(void);
++s64 tboot_disable_tprs(void);
+ extern void tboot_probe(void);
+ extern void tboot_shutdown(u32 shutdown_type);
+ extern struct acpi_table_header *tboot_get_dmar_table(
+@@ -129,7 +147,9 @@ extern struct acpi_table_header *tboot_get_dmar_table(
+ 
+ #else
+ 
+-#define tboot_enabled()			0
++#define tboot_enabled()		0
++#define tboot_tpr_active()	false
++#define tboot_disable_tprs()	0
+ #define tboot_probe()			do { } while (0)
+ #define tboot_shutdown(shutdown_type)	do { } while (0)
+ #define tboot_sleep(sleep_state, pm1a_control, pm1b_control)	\
+-- 
+2.43.0
 
