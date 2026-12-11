@@ -1,54 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024608;
-	b=aVMBwfCjHlNaJjH9Q+Bd6kgDV3QJkBFQ2fCJu3/VmmxSVe/gH8OeWSNR5wqWSOdplsAk
-	 BgvT4kBn2Nej0AXvxF0HWOZDotXBf2rK44OwWkb9vy8Kx9VCun1J6ggA1kfWxzPFJ6vsA
-	 ukTCC7JlUz98pgZyJWtxtjNGnWnGGG/FTA3FGCnME9VG9hpaj2Qe9vGii3B4gdvUBS031
-	 bsdrze4UlUQz3aEJtBGxwPkdWriItSrIunYyDcYdqZ6lW7wOAl8sDU//HmkZdVKJDtD5M
-	 CeALi89J5VNI6AW4hft4Fo0IjGhfvraNT5doYvK+3RitX83C/sQJAF2Sbpjs17ZI3Ag==
+	t=1797024619;
+	b=5P2Wka0LMBCvujyz40QNQ8fsnl0avzf5CiuRhJqIZDoXV5nDC4vWn27Hrm3jFdNwCx+V
+	 F2cSN9beZA7x7MqkfEB+WPS6gCsPoEWyN9DtyRcj4c+OGVJiXCqL3MSYhvi+ufa9Ht4Ng
+	 uF5knE81MmMNM3QYfsWUFYbxXjfe7EEH6VUEHhVxNC82bupBv/qxcnT7Bl8xjIo8hcqLz
+	 UTGuOCls7v+IMGvMtxslzkHH1uozGm8SYJhwK2Kk5+7du98Pn60qLOr7tRIdu2OUd5vRi
+	 jzdujyhV3VB2zUee7pDez7YCU4x2ZohQIbBiWZt8K8zI7F78FJZi1q7aAEsj7svOK0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024608;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=i/GOKNBONiMvceng/Aj/WBLtLSlWMUAFQEtzlfsPp6U=;
-	b=vT0V6aGzKtwK54NHFWc/D0ceXMEr8rA+KrB8BIdI4cBSHpWgOv4R9rbBQwqjeCUnqNIS
-	 wAsj9moms6TKckQEngBEne0pAPMuVp4sDnIKCy/KJyu8m406GffgCs/aNarzbi6Tf3PgU
-	 IQ8OulSAl/g9kjz7cOZdcLcHwDW2pf8v/rrfzAW+0eZBKPNbmjEizGcUPk4neoNGuXXP0
-	 aMXGi4r7MJgsdCK/t7rWV+X7Ya102HFDHN7XrCWOtztm5KzowRSzyCwxGLrLTb1QHw6Wd
-	 z4+Z9oeGIC6CBoaPNTUCkL58dSaZOBtkHboKfUgpBYUE6X6xEhTrrIihGWZD7Hkse/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024619;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=T8SiAQ05/s4qYko/4dpLEd4OEobpKnMxBBiowUBd4Lk=;
+	b=SKywsWFTmxDyFR+LJR4ENvT4W+KQ+mU5UoS810i4px6jNvgo8WHzH/d/d7xZPLZdXvOn
+	 RaOuV8V+wZE31WJGbtHNAahP+bVn4UxEDA25LNPrkhc5wjHOq0SyIZq6drdPKo3d0kVnh
+	 ewtgHFsnkVYs20h6PoOsXB43QwTbWs1Rz79R+MeKyJ+33OavZpmRY3hn9rUuyRc46zs/6
+	 S13OjyH8mBzvAasHXFBn6u0YkOAP8e9BU5BE/wXsAF0Pn2uFJfFeKPiWD82X0D4Ig9/eG
+	 6g+dmr/GVlDhbkRL7DFlYFlolYuGJaueXe3grVu8dQgbFqOynemYBJpE18B3uWUjP4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l7EYYruL;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=VJHez5Da;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60ADB606A329;
-	Fri, 11 Dec 2026 21:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60ADB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65816606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 21:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65816606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l7EYYruL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=i/GOKNBONiMvceng/Aj/WBLtLSlWMUAFQEtzlfsPp6U=; b=l7EYYruLQZPQWzLDYTIZ3KRYZX
-	zA2grBkII2p1PglOKu1ld1KWEI7z07jT/1zuHtp16J1A6hIzyg8edihkUGzDdsy4rlzXqvLDzhXLA
-	dti8CeMF/VfEfCIeq1TW5oivopMl764+RiWNv2HZXiylr+uHqw1cnbfyXkPaaOyegD+FpRtt5f+hS
-	3kDoug5ZVVTih8VBanq48v9aspp9blLz82aBAX7J1naQtaNWt10Oh0511jLvZ3421BlrXvYyoC/CX
-	dAEjRzsOHN1gOFes2QW/3lcEnCQ6R1MhiX2kXpxW6JCDD6IMe93OYAf1SYxUFpiBVHN8GcifCPVH+
-	M/nqPVzA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8Br-000000020g6-08FM;
-	Fri, 11 Dec 2026 21:30:07 +0000
-Message-ID: <0f2e1843-d0aa-4cb2-b85a-7c5241f0af2a@infradead.org>
-Date: Fri, 11 Dec 2026 13:30:06 -0800
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=VJHez5Da
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 83A4140E01B5;
+	Fri, 11 Dec 2026 21:30:16 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id u1UZqJ97sIUP; Fri, 11 Dec 2026 21:30:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797024614; bh=T8SiAQ05/s4qYko/4dpLEd4OEobpKnMxBBiowUBd4Lk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=VJHez5DauDwee4OgmmPHZM3zS/NdBsRukCkh5EQzME/558onk2cUtX68zGb1tv1PX
+	 CnmqtQWK9FCHcJyMxub6cFOuk9TCA+8J452ix1DWcytBeZvHNbQb8pQRveMZIGVJaj
+	 xkyi0oB4p2pjLbQHViSJVXzipP9SXNWGW5evwqMAxaqhRk3Zl/UUdojOz5BOYRnF3E
+	 DotoXScjqDwZP5o6LmR6gKwCWfQDktSxeQWW2bRspM7Tyj5ZdUOT5nhMTUg58KVNeI
+	 rcoWdj1pwtchXpPf8oP9ah2Kf+wISDkzju6TUmZw6uiX1OKUF++rKZUiB+vUHvB/nE
+	 Vx+UIlimte/aWs4Buqi1AHaggYq065ucGHoUhPIbhuZxj6DXMFyF0EysHpkVXNrAvg
+	 BprJJH6yTjn0ylxIREMSSxjAsV+w9ZcmJ9ep7fOupPPGP51wmS6Db8OIoMzUzfihzz
+	 o18BdjLiOrdPCMuK4f07N1FBbeJFcX8nr9UdOdRs79iu2SXlHljme6pL0UM+5eUgfA
+	 xp8gxPz7ZD0JKdvxYuGole0w0W4nUDqtPxMZEg6GC0+GMWsnbar4XdYNVn5Hg8cFmQ
+	 s4wqhogXwZMGaleZJgN2Yymg5I1gmjXazUyyd214Q3aEVEA2LUtcGbkIDyqLgkT3f2
+	 ZuchB3ArrzDnkT4wBPqLXc98=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 1029040E0225; Fri, 11 Dec 2026 21:30:14 +0000 (UTC)
+Date: Fri, 11 Dec 2026 21:30:13 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3] x86/nmi: Enable panic() when NMI handler runs too long
+Message-ID: <20261211213013.GCaxxrZRRza8QUy520@fat_crate.local>
+References: <12a8439a-c11c-4f18-82b0-f154914c8151@paulmck-laptop>
+ <20261210015005.GFaxoFTeSfNEHX_YDb@fat_crate.local>
+ <9d803ea9-e251-4af5-88df-251d88493aa5@paulmck-laptop>
+ <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
+ <c0995921-0f1f-466c-a163-3959eed8a978@paulmck-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,78 +81,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: WARNING: modpost: vmlinux: section mismatch in reference: 0x711c
- (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
-To: Christoph Hellwig <hch@lst.de>, kernel test robot <lkp@intel.com>
-Cc: Scott Mayhew <smayhew@redhat.com>, oe-kbuild-all@lists.linux.dev,
- linux-kernel@vger.kernel.org, Anna Schumaker
- <anna.schumaker@hammerspace.com>, linux-kbuild@vger.kernel.org,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>
-References: <20261207171941.O8nx8vgR-lkp@intel.com>
- <20261211161348.GA26527@lst.de>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261211161348.GA26527@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <c0995921-0f1f-466c-a163-3959eed8a978@paulmck-laptop>
 
+On Thu, Dec 10, 2026 at 09:18:32PM -0800, Paul E. McKenney wrote:
+> Yes, you are right.  The *NMI* handlers were just fine.  The reason
+> that they were running so long is that they were in turn interrupted by
+> completely insane long-running firmware handlers.  :-(
 
+Lemme guess: RAS...
 
-On 12/11/26 8:13 AM, Christoph Hellwig wrote:
-> I have no idea what this even means.  Adding the kbuild list and the
-> xtensa maintainers to see if someone understand the warning.
-> 
-> On Mon, Dec 07, 2026 at 05:23:08PM +0100, kernel test robot wrote:
->> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
->> head:   292ac9b693fa0ccb541abb54c60a8507507ce364
->> commit: 65a83a613c4630232fb3e382229719df8558f7ae nfs: split up block layout and SCSI layout support
->> date:   9 weeks ago
->> config: xtensa-randconfig-r2302-20261205 (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/config)
->> compiler: xtensa-linux-gcc (GCC) 15.3.0
->> sparse: v0.6.5-rc1-94-g0d159c10
->> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207171941.O8nx8vgR-lkp@intel.com/reproduce)
->>
->> If you fix the issue in a separate patch/commit (i.e. not just a new version of
->> the same patch/commit), kindly add following tags
->> | Fixes: 65a83a613c46 ("nfs: split up block layout and SCSI layout support")
->> | Reported-by: kernel test robot <lkp@intel.com>
->> | Closes: https://lore.kernel.org/oe-kbuild-all/20261207171941.O8nx8vgR-lkp@intel.com/
->>
->> All warnings (new ones prefixed by >>, old ones prefixed by <<):
->>
->>>> WARNING: modpost: vmlinux: section mismatch in reference: 0x711c (section: .init.literal) -> ikheaders_cleanup (section: .exit.text)
->> WARNING: modpost: vmlinux: section mismatch in reference: trace_define_generic_fields+0xf4 (section: .text.unlikely) -> initcall_level_names (section: .init.data)
->> WARNING: modpost: vmlinux: section mismatch in reference: nfs4blocklayout_init+0x3c (section: .init.text) -> pnfs_unregister_blocklayout (section: .exit.text)
+If this is on AMD machines, I really wanna know. You can send me private mail
+with stuff.
 
-I can reproduce these section mismatch warnings.
+> And that is what we needed to debug, those firmware handlers.  Catching
+> them shortly after the enclosing NMI handler completed did allow people
+> to do that debugging.
 
-I'm looking into the first (weird) one.
-The second one (concerning trace) has been around for a long time.
+Catching them by panicking the machine because there'll be enough breadcrumbs
+in dmesg/kdump?
 
-For the third one:
-pnfs_unregister_blocklayout() should not be marked __exit.
+> I would love firmware handers to not run for even milliseconds, to say
+> nothing of tens of seconds!  But here we are.
 
+Yap. Ain't never gonna happen because of how people think about this whole
+crap. We'll talk over beers.
 
-Also, the stubs for
-static int __init pnfs_register_blocklayout(void)
-{
-	return 0;
-}
+> Again, the abysmal handler is *not* an NMI handler, but rather a
+> firmware interrupt interrupting that NMI handler.  The NMI handlers
+> themselves were way sub-millisecond.
 
-static void pnfs_unregister_blocklayout(void)
-{}
-static int __init pnfs_register_scsilayout(void)
-{
-	return 0;
-}
+WTF?!? The firmware manages somehow - SMM or whatever - to interrupt the NMI
+handler but to the OS, the runtime is accounted to the NMI handler because it
+all happens underneath, or am I completely off here?
 
-static void __exit pnfs_unregister_scsilayout(void)
-{}
+> From where are you proposing getting the value for max_duration?
 
-could be static inline functions... optional.
+I realize that dynamically figuring out some max duration won't fly in all
+scenarios.
 
+> Me, I would use a larger number than 10, and spitball max_duration at a
+> few tens of milliseconds.  Which gets me to the cutoff in the tens of
+> seconds.
 
--- 
-~Randy
+Sure, let's make it static. Something insane like, NMI above 10 seconds means
+panic.
 
+> I could replace the kernel boot parameter with a hard-coded five seconds,
+> if that would be better.  It is some orders of magnitude longer than
+> the longest legitimate NMI handler execution that I have personally seen.
+
+That's what I am thinking too.
+
+> I am back at offering the current patch, but with the cutoff in seconds,
+> specified as a boot parameter, defaulting to zero which means "disabled".
+
+Are you really in love with that boot param or can we drop it?
+
+Thx.
