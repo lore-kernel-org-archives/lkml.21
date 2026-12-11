@@ -1,188 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796959239;
-	b=keRNxM1FOPDNxKkx/aGGN/aQB7O77CObmpDTkCCKkGrHO3/OTI8sn0JE3U9rbhkwbVOB
-	 zBTNqRR3Hv01zDCVeuRneFt2ougdkb2RC4PtjRWNEVCmt0NT6a8xJja8s9NZtE2V81HjJ
-	 7vpsKq53hbf+wsiplX9cLlazSRvbMOpLmAgB/v0qZn30xZemV+YIEboreFWHXObEI4SAI
-	 YLjaDzaqd/g6EYwVufkfzoIhCopfi5ijYldaQxX072MjdMOFRAH6Bz6bJKoBe2qC377m3
-	 att9Qwxkd5Mt7BWBp5fLFTaYoxRhfaFBq2gJvKzEk0N88N/6SE8rv9SpU8kdE2uiRbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959239;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=OhpNGxLIBiEH778tj/sFs+MKALmBm9Hrl5hsCMi+LSk=;
-	b=07dGezaxhMhmQGbuAx/DJThaEnBqdd9a2Iz+TBoSLQ/Y4BxQ4LwTC6flrGu6NX1Fzb+8
-	 KeIX+Hiy45geePAOPUcn1Mz7654zoWlqETEQ2aZ3VRImnR09cnHsDnvFWrQ1PFQYLCBxN
-	 JOoKeY5WCsuC0CNy18hiGw1GgwyPOvwYc8zUthhAM/kG0wf4GJPoodjzfZC86tIjJ6zxa
-	 m/riqlSyQtJrCQCZUPpGgCp+Mmrnld3TXqMxvmOPI7HlMFiacc0ll10xmTPZcMSHyL6PQ
-	 rdTsIGepGoifedpUx2aeg/5OSpWKzTGRc3d2+R4XuRUFuGQZHJFfA9x7t9x/KZ81UmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhCs7xYw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796959267;
+	b=gxHZaA7bSkEp6KWo/VI6AUDX5iqPgs/hgeG+vdWhdBB5uw4ySss7C6DbH9E6TWkLGVDV
+	 +bZNGQ+/EvbD1JUPrJuhl1OX50hw1h7Ix/iBEINMau64kG18fXfRIo/7pCZwTCKfu3r2F
+	 cswpoF+X3tfxGRmj6gw/NgzrshxHvmoPaLoIgsnsV8TTAQpbQKXfJvmFY7iUZXl4YLJMq
+	 VUbqIoLB3iBNe/EYhGP6tP/gUcF9XGJjDQcqO8b+zGH6nkPjiCrXUKriHgj6PhMbCRkKO
+	 uW2nz4gG/30JiHFxvIkFZEXpJoj8Be6vtqfGqXzzNf22SpqudczXgwRTU4n3d+B8yZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=heeh+yA89FyuocyO7My7o/u0WjE7Lx5OXmdXGO+FGI8=;
+	b=HXtSwY1kTkHyZnSCXBKG5WKgd80Opur88mbrBh+tgtO40Jb9yNUe31C5iXLGmc91IOVD
+	 55qAMoguxgC778kTzQWXPbhMU3aP+/btdDMn1cXxpkNeueCcCO0OYSU70psV5piv3P0pP
+	 OR2d+uVxgowIx59503hJksXYnCMtm+rI534hYbjFs0/2PF2z3tU/OcgepoEKWPDZp75NX
+	 EY5leYjn8W9xQ2Mz1TR6lq5jU5v2cE8KKiJQQlbo5J6dgTrDn91e8E2NtOvUKFRrxnN2S
+	 MzkDInWeLytph/1flvGgXmE2qs2clSjUyrkD0yO0jq1tCPo7/pIf8T5BL3j3AEfSEww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bnKNGW6z;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25539606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25539606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB91606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB91606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhCs7xYw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bnKNGW6z
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-946038e22f5so118436485a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:21:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796959239; x=1828495239;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=OhpNGxLIBiEH778tj/sFs+MKALmBm9Hrl5hsCMi+LSk=;
-  b=dhCs7xYwXviukOcgC3tz1GWINLu17Xeb9gKgdmyazVKw2uMDVLGGCchG
-   wePMxGMsMAQ/8ISCmL5II6k++Gf4iBNofL0o4oKuWHn3wKVQWfTqsVRQc
-   dxivisZtiNQ/FIhd6UipCPQOgrYo9PX7XUR7iAQrmIqbzNIvHp3rmdxc1
-   wNb4kluVULBGE2KlPE1GbD40CGl4FAvlpcj5DL/8O/qxYn3bep0bzEGB1
-   Gaj9qw8U99og+ACWQCWi42kZOqqjSizU/yvgWTHuRlSzVJRX39PKJEdj8
-   WvyvzH1S5ifOs5pWknrnhcL0MNHSHcyTsTkOBMDlZQEp5nuxxyyzxbHny
-   Q==;
-X-CSE-ConnectionGUID: 52YUmOW5RnmBcuonh3rXJA==
-X-CSE-MsgGUID: pQVccPJgR9ymQhN4W3Yvng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5924657"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5924657"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:20:39 -0800
-X-CSE-ConnectionGUID: ZIFlC+9UT5KNa76/uuKnVA==
-X-CSE-MsgGUID: kY3eMOKNT1eMtxUC+Z6KoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15667614"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:20:38 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:20:37 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 19:20:37 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.8) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:20:37 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JNKD0n3SDX5BrkTkXM9+E6ZuURhLkCRxxP+LeT7Az+NdX2vMraTBF7ptrpkCF9GleDKUgpdXdLKl56HE8hBp6bhomr16ECfmYjpxcTQqUpYpsc5Apn7cv51+YjJIfQWqf8UcQTf2EKHjx/WdzuFxKjO7HEYZ397Jd3KY3WDw/WZTtI3h0+xT0yBzXFwoKBVduFAeHupqyj1R1t5a5W0L1FObou+c9cP0Ww+xptvNT0gvrLc0x3d4OxbfFBQ8sy3pMHcm6R4F5s3MS/zM4BPdNjIw1I6fTm68Pn3iPomt5pkTwaDIqZP4YR2Px0OHnzFudAT5E/QQGFEmZEJKDbLjaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OhpNGxLIBiEH778tj/sFs+MKALmBm9Hrl5hsCMi+LSk=;
- b=K2ofQ3RYlm5N/AX7XK1Y/If9N/kFT3I7BIXVDu4cYmSX/eJ32Pwh5/Obs+UR4T+62FDt18h/og0WIEXZz1CgjU/u5ziiBA8HQhdBq47goa7q4nhYyvhTAvW/rb/joqFFDmmlZxXv+9A/gXPVtYttNAdhX26vlAmRDot6OUU3dRa3oAzbWxtDXLX015bvT+KFHGZscu+Q2LrGh7iZ9p0DGahYt2ilcBsUGY0ncbeRtPXAYMIXYMTgjwKWkaWN9sbIdfNnOX+FCH0gC7U/dgsN6Op3ZtBrXYxPaElhbbnhBPFKMIa9KAxtNnQsWStTyqWNs34KxifM16u/luPU2wYRmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by IA1PR11MB805944.namprd11.prod.outlook.com (2603:10b6:208:5ad::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 03:20:30 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Fri, 11 Dec 2026
- 03:20:29 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-CC: Jason Gunthorpe <jgg@nvidia.com>, "joro@8bytes.org" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
- Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>, Danilo
- Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
-	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
- Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
-Subject: RE: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm VSMMU
- (Part-1)
-Thread-Topic: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
- VSMMU (Part-1)
-Thread-Index: AQHdgWZyjnnaDQ3bmEKIjJYHPnCAordUOvOwgACNwICAAFhoAIACFnPAgAABnACAAADWsA==
-Date: Fri, 11 Dec 2026 03:20:29 +0000
-Message-ID: <CO1PR11MB48359B1C1CBF3D70031D46F88C532@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261209140113.GO139675@nvidia.com> <axmpUpcg4rJB+oKJ@nvidia.com>
- <CO1PR11MB48353156D0F827ACE240F21F8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
- <axtrAC+uHLtTNZHy@nvidia.com>
-In-Reply-To: <axtrAC+uHLtTNZHy@nvidia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|IA1PR11MB805944:EE_
-x-ms-office365-filtering-correlation-id: 77ae7204-1d76-49e3-b475-08df5735b53d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|7416014|376014|366016|4143699003|11063799006|261009223027099003|18002099003|38070700021|22082099003|56012099006|261028144727099003|10067099003|261022105027099003|261026140227099003|261021135927099003;
-x-microsoft-antispam-message-info: sigC7aR4JwoKBZlcgWgzGfi6shvfDJfVmwT3t5vfr9+4GNh8YLEPQecINLlOTIFsfKPvjy1qLzRJr/AJK1Dj7AZXmIgOwA5MsV6Jkc9/3QN3KcCp7v95HvDDEu13o5THFrYAsy4Em6sWrE4EnHhnPK4TuJEq3L82qOveru2+k5o8Y2UrIQffT1i9+GrBUWKE2TLnCMN05hy85iuqUsbOf3STc7+23FRa3+W45VTcEZ33kgk723nwd2okKU4OE+REyQUPSQkG7R+mEOfRozvn7wMrURadoMwDnOkE+pKUzlfG/TLwRW2Y6nXnJRooczl/vpPjMN0yclqKh6tsQiMhnrsKbkZxTdIKIx4Dx11ScpJU/wC+/jLPpWROzW+oDBUBqKW8s9uH3z/zS4BdnBWLcajQWetA/WIaH2nqfwAQQ+wbEcT/NhhutQ9uYH2OIMuJRBvKi0rKRRgpqXYkKFC0a8aYLXhYoplPAIG6Ud4YPZ1aXqxA98Cj5DUhVXauZBxQOM56nJ0PpmKOiyuN7+2qDs/F9e9ybFlZsZ90X75MDkQiqRaRnq+4v0uIP9lvgoxSg0k533/gbGZWjgMeqk5akTY1FLNtje60FagxHOt+b+FDdJjDLgjuZXcFBd3gkD4W9vcAHYSk0WxRbnz4sKb5+3AyzpqwjtcemybZqRZbzxeLsbkmP7YwHJWBCXWH/f0bAU8UYnVl39Casd6uGYdXAo/UhwETnEL4X/bbZTEBkus=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(7416014)(376014)(366016)(4143699003)(11063799006)(261009223027099003)(18002099003)(38070700021)(22082099003)(56012099006)(261028144727099003)(10067099003)(261022105027099003)(261026140227099003)(261021135927099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?OeN/J5+depoZK2qFo5O7OqSU/0mhp7dmxvmvLS5stshf+/HBcr7whJBqEZEW?=
- =?us-ascii?Q?G+jCtfVMv59R1RKtc2K03JvvPWvKPcKdEvdLiJ9+sJSTa74VCWsvTfA59SkI?=
- =?us-ascii?Q?8xOS+n04Rm1uUdNluvkhQZzy5iT+kDFw8QG7MeyWbBFBWnfIDVZRLd+6FHAA?=
- =?us-ascii?Q?i5RJs1gcI19DeXcpYXL9StFHdoiVWFbzmlbWAK7xLpycV4Cvn7D9x34h4pKh?=
- =?us-ascii?Q?404HvUifYjHr1d+ldDlp8vXuHJaTRFnoSSKjY3FoFGBI35F55iO+9ukdO8Fe?=
- =?us-ascii?Q?Z3K1DRuIRov4iR0tf50SbJ3AebSQNXbqkmdH9vcHwsDBvYt2g5UmqiLC5hzK?=
- =?us-ascii?Q?ZERh3OlJwhbo6v2C/REbcwatuFdOMxlNjBUcfLxZ0jbT8sYslDBnRNq+mif+?=
- =?us-ascii?Q?s9rPZtoOCc2jQXaisI5X+X5q1Up+irxi2vmhEnVmWeJleBY4SXlNIVbAN63E?=
- =?us-ascii?Q?Li3lWGJJqtjfSrRcbfnQRNCZfOzZXTaGd6suu3sIVOcbULnB0qrO2Xhsd6Mm?=
- =?us-ascii?Q?61QD7LvNjOWY5BrCa8aZxucg40TNYn+ulSgueDKiAbfBdsizdL3eJ44CMjFy?=
- =?us-ascii?Q?iTJjb8eWP8Q49bSDDQmusIZ0tiQaK7ValhW+Mooznuny9/wxeyV7woHWJBQ4?=
- =?us-ascii?Q?RpRvUAT8cXr2kffu0R3P0NregWdvgUN2gj2OwbKt1CQI6ueXmRfZXt5OtH8W?=
- =?us-ascii?Q?FFK5nWoZgfVWTLJQQoebGcA6qJ0ghdgguDgc53bEusP/j7PTO6D+3kdj7Y5V?=
- =?us-ascii?Q?3gKm9Pj6FSUV7FkevP0RjedW4u/ElJcQgolgLrty9MWkTXR5M/9K6n5O57jU?=
- =?us-ascii?Q?KHHc0oFTAYU5fnU4e7UQy4Yhtv6k7Z9MsCIricIG3WhXV2BaQoTykoRKb3bx?=
- =?us-ascii?Q?qY6n3XAr7u+FRdar0IURwbMUGR8qstv5JO/1NSz4gWxl3JL8Ck8Lw85PETR0?=
- =?us-ascii?Q?Xvvm8pnkM9NL8Bc7g8RZlwrYLTr7XEatzTBxSWqtMN6AOzh6muyWOuTtRgvB?=
- =?us-ascii?Q?N2O21ZKTexsczgEKhfHnSDtCNw4Y6ajFzx3UEv0hEp/0qI3Xbe2BeK8qIzJG?=
- =?us-ascii?Q?bQiCdn22qUeDxd34yBKjab6srQt8qwejQXRJG1ko/d8X0lJdf3+pczbVWDZu?=
- =?us-ascii?Q?XvcPWx12pXAqi5U/PMbZtmLrBzHn+n06VHB8ox6AET1HJUqAaoSh0bmLGtjU?=
- =?us-ascii?Q?taoqub1GnV8fWv1cpsWLFyLvrQB+nSaxhCMmcNYnDnbQLc/qbYB5Cru57hk7?=
- =?us-ascii?Q?DjhHoLDsgKFI1WKA7J086EMOMhF6RJW7SzQkzI5T2IARaYAI99o9yN6Ym5rK?=
- =?us-ascii?Q?Vm2Q6jwD08LpOAJL+6sWKwVGsJrjC8MZyLAbY8Oh9Z5TGtBKlgYEXXXfEQv0?=
- =?us-ascii?Q?zmNvBPU6uDHyGudk2+KZJW5JPq8UQ199+dS6WGJeS9jutYyk1y+AYUmlQnKX?=
- =?us-ascii?Q?yOa/m9GMMqMCJA8kivr8SEXrcZD3LIJXNfIPH3XQ+hTnpxU4mL9QPQ7OGxws?=
- =?us-ascii?Q?sb9ONt1D69fdlsMQfTz8CmQrMjbwumG4a3FlBCwqZ7dZ1bbr3Nl1tYiGKMD5?=
- =?us-ascii?Q?AUPgBWgwqwBoDcP66pCyD+Ehl1SB94JpXLdgONsQtYecV3ujl1Yz7JH1C+Qk?=
- =?us-ascii?Q?AfG7AoH4El6hrqPvdZ92Sr/zCt6uTGoHty4ceuCtYJnQ1s5Ubf4o+wnksY7i?=
- =?us-ascii?Q?P4p5Zkd6HF8PTb1QbcsAHGKk4Xgl9pFUe5PvNI4GGCe8bX11ABclm9JufoLl?=
- =?us-ascii?Q?H9m5PU0Hbw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+        d=google.com; s=20260707; t=1796959266; x=1797564066; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=heeh+yA89FyuocyO7My7o/u0WjE7Lx5OXmdXGO+FGI8=;
+        b=bnKNGW6z3y7a6t1IwlCvDJ3wI6ijMX5oTP/6EwRXAPTCA5x6AD5XxqjRv+SXnLcYzp
+         WKuDv+3qPJBrNlwcLOLkmBfYzHolprl4EE95qyPFd8M2lP/+fIsM5M1/2WC5kCt2q/TS
+         tBrdpayIfi1C3inYkEuS+aD5ADKC9hQygHRxkbd5+Q+3rwIpIDRYZ//uvV1QCrjcmhJX
+         2AiSULwfS2Mb19Jyt03aDqM8TE12yMIPvg0PItFmVNZcfWO+9wdyMLEyYhmiIMsvjf/7
+         bdNuxeld3J2GIlAVACB3wMlueRkxYM42m5Nv4KetP5Yjbjj6N96Teeof2pK0x9y67Meg
+         xj7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796959266; x=1797564066;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=heeh+yA89FyuocyO7My7o/u0WjE7Lx5OXmdXGO+FGI8=;
+        b=K6/XECS7td2szf4+Fw88VqGlelvlOEG7ElvqsKjxhsVRbeVDz0hFLyxfCRDbDn4o6S
+         MpoLxmfG+zmlWMc6KZaqr4np9oFM8h7SnC1xeSsOBl63UAmkRiIjwZ0oGRRY6HrH6gsb
+         5F5oIIMrmYDWHNJkaUAMREGCblNbOA0EHLjung7ZcKIUTZc6qtgCQqbWZgmIpIkivaDi
+         yMviw7ZqkR7322JgesuEeMSusX9LDrLCm3YzJpgZGq3ZfcK9maIXsYgH+/iC/3R9lbiQ
+         YhfAMmRvKOzk+mpI6hIV1FE3N5vZht68lml+noWGEhVcZUshxP+YAiStxPqZIRjrd6A+
+         pTEA==
+X-Forwarded-Encrypted: i=1; AL+hErHc46NBv/xd5j02s2l/hCkBMUqMJ1A7/pWwo8DZDNc8eeDZy7dRj8qg3XPJ0mrtNSkBNbF51UH04QeZZEY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CPDfKpjNEbzh4wk+5amUKt3wlm0owhsFblGJZyzoOCzO/Zrpx
+	9nFjIQ8Nu/IeVSVP7lVihbZvDP36OKG5esAyg5tIfRck4z+6eAtdoHpwdJ9daeFeWBBjG+OXJpW
+	DkA98TLAdgg==
+X-Received: from qknqm12-n2.prod.google.com ([2002:a05:620a:864c:20b0:946:e4b0:d665])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4406:b0:93e:6620:bde7
+ with SMTP id af79cd13be357-94ae6cc307bmr186341285a.20.1796959265460; Thu, 10
+ Dec 2026 19:21:05 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:20:16 -0500
+In-Reply-To: <20261202043200.286260-1-omar@blockcast.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -191,66 +77,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: H2ZnUoNdYZclc+fIvhRhlZi0Wjj5e1o3COJzn9cKAbL1RxuZaXwAROoatZLCfAI71zXV4O9vUuEuPiMbZI8EE0bfTkttnnkLz6QgOIG+cZDn2DoUX2g4ItTTyUv4tUk+/n4yntDJr/2gC2MCwdPy27iT/t8GBNyFsiz0AEfJf5IjwqcnLj6c9MsD4JfvpU3ZoVD4enEbhKQpaHZtYK9GmnR7FY5BkJHWcwNiNIQ96VUDYu/RvwQ3w5oxuc9HALFEXxOur2QaHseg1VTHWtRcI0++JoUFBudJDMh0l4PKDBMcihhMH8Lrj+zX/Zanh3JVMynggKLeM7DKZAJmHrsR2g==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 77ae7204-1d76-49e3-b475-08df5735b53d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 03:20:29.5094
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: uYcnKTx+D73NzqeNXiGgIMkmCEXZvkz4Nx0cTwIFTre/H8/9tmFlV9/3MXMqjH2W+XwlbjEeVi6YIUCgAEgvEA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB805944
-X-OriginatorOrg: intel.com
+Mime-Version: 1.0
+References: <20261202043200.286260-1-omar@blockcast.net>
+Message-ID: <willemb.24374502a8ce6@google.com>
+Subject: Re: [PATCH net-next v6 00/12] amt: add an IPv6 outer transport
+From: Willem de Bruijn <willemb@google.com>
+To: Omar Ramadan <omar@blockcast.net>, Taehee Yoo <ap420073@gmail.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Shuah Khan <shuah@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Willem de Bruijn <willemb@google.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
 
-> From: Nicolin Chen <nicolinc@nvidia.com>
-> Sent: Friday, December 11, 2026 11:16 AM
->=20
-> On Fri, Dec 11, 2026 at 03:12:44AM +0000, Tian, Kevin wrote:
-> > > From: Nicolin Chen <nicolinc@nvidia.com>
-> > > Sent: Thursday, December 10, 2026 3:18 AM
-> > >
-> > > On Wed, Dec 09, 2026 at 10:01:13AM -0400, Jason Gunthorpe wrote:
-> > > > On Wed, Dec 09, 2026 at 05:47:39AM +0000, Tian, Kevin wrote:
-> > > [...]
-> > > > Provide a way to probe a vIOMMU, understand what its T=3Dx translat=
-ion
-> > > > is, and then handle cases where the DMA API is not using that same
-> > > > translation space.
-> > >
-> > > I took the entire writing. Thanks!
-> > >
-> > > > [Nicolin it would be nice to generalize the code along these lines =
-and
-> > > > make it so a VIOMMU that is T=3D0 works correctly if the DMA API is=
- in
-> > > > T=3D1. This series only handles the reverse..]
-> > >
-> > > I somehow recall that we didn't plan to support a non-confidential
-> > > vIOMMU in a realm VM. But it seems that we changed the direction?
-> > >
-> > > Anyway. I think this would be a part-2 work. I'll add to the cover
-> > > letter in the "Future work" session:
-> > >
-> > > Part 2 will also generalize the bypass, so that a T=3D0 vIOMMU is byp=
-assed
-> > > when the DMA API of a device is in T=3D1.
-> > >
-> >
-> > what about preventing transition to T=3D1 when the device is behind a
-> > T=3D0 vIOMMU?
->=20
-> We finalized the logic to cover any mismatch like that one.
->=20
-> static inline bool iommu_cc_viommu_bypassed(struct device *dev)
-> {
->         return dev->iommu->iommu_dev->cc_private !=3D
-> dev_dma_cc_private(dev);
-> }
->=20
+Omar Ramadan wrote:
+> The amt driver runs AMT (RFC 7450) only over IPv4: the relay and the
+> gateway bind one AF_INET UDP socket and every message is routed and
+> sent with the IPv4 helpers. RFC 7450 defines the protocol over either
+> IP version, with an IPv6 form of the Relay Advertisement, so a gateway
+> on an IPv6-only access network cannot reach an amt relay today.
+> 
+> This series adds an IPv6 outer transport to both modes. The outer family
+> is fixed when the link is created: an IPv6 local address
+> (IFLA_AMT_LOCAL_IP6) selects IPv6, and the inner multicast family stays
+> independent, so an IPv6 tunnel carries IGMP/IPv4 and MLD/IPv6 alike.
+> 
+> Use case, which Jakub asked about on v1: Blockcast runs amt relays and
+> gateways to deliver multicast video over networks that do not carry
+> multicast natively, and some of those access networks are IPv6-only.
+> The gateway side has to reach a relay from such a network, and the
+> relay has to answer it, so both ends need the IPv6 form.
+> 
+> Patches 1-5 convert the relay: the AF_INET6 socket, the IPv6 Relay
+> Advertisement, tunnel state keyed on a union amt_addr, and the
+> Membership Query, Membership Update and Multicast Data paths, which
+> share one amt_udp_xmit() instead of IPv6 twins of each sender. Multicast
+> Data over IPv6 is checked against the tunnel MTU and never fragmented,
+> and the source of an SSM group is sent a Packet Too Big. Patch 6 sizes
+> headroom and MTU for the 40-byte outer header. Patches 7-8 convert the
+> gateway; the learned IPv6 relay address is published under a seqlock
+> because, unlike the IPv4 one, it cannot be stored in one access. Patch 9
+> adds the netlink attributes, last, so that no intermediate commit can
+> create a half-working IPv6 device. Patch 10 adds the AMT headers and
+> selftests to MAINTAINERS, and patches 11-12 add selftests. amt_v6.sh
+> needs the same tools as amt.sh (smcroute, socat, nc, jq, tc), and
+> tcpdump for the Discovery checks, which skip without it.
+> 
+> The series is based on net-next ccb81d5e317b, which carries the
+> six-patch "amt: relay tunnel lifetime, validation and request-path
+> hardening" series (net v7, merged in 24630ff92eff). It depends on that
+> series: the tunnel creation, MAC and per-source cap that patch 3 re-keys
+> are the ones it introduced.
+> 
+> The IPv6 Relay Advertisement is sent from the address the Discovery was
+> sent to, as RFC 7450 s5.1.2 requires, so a gateway can discover the
+> relay through an anycast or secondary address. A Discovery sent to a
+> multicast group, or from ::, is not answered, since neither can be used
+> as an address. A relay also drops a packet from the wire whose outer
+> source is one of its own addresses, unicast or anycast, as IPv4 input
+> does with a martian: it would answer it to itself over lo. 8/12 exports
+> ipv6_chk_acast_addr() from net/ipv6/anycast.c for the anycast half, a
+> one-line change outside amt. The IPv4 Advertisement has always been sent
+> from local_ip, which breaks the same case for an IPv4 gateway. This
+> series leaves that alone: it changes the behaviour of existing IPv4
+> relays and is not needed by the IPv6 code. The IPv4 control senders also
+> look the route up with a zero TOS while the packet carries AMT_TOS,
+> which is the mismatch that patch 2 avoids for IPv6; that is a possible
+> separate fix for net.
+> 
+> The IPv6 socket is bound to the underlying link. That makes the IPv6
+> route lookups strict about the output interface, as the IPv4 ones
+> already are, and keeps link-local peers on other links out of the
+> tunnel table. An IPv6 gateway accepts a zero UDP checksum on Multicast
+> Data only, as RFC 7450 s5.2.3.3 requires; a relay requires the
+> checksum on everything.
+> 
+> The IPv6 tunnel MTU follows the route's path MTU, as on every IPv6 UDP
+> tunnel in the tree. RFC 7450 s5.3.3.6.1 and s6.1 want a relay to offer
+> a switch that turns dynamic tunnel MTU adjustment off. The IPv6 stack
+> gives a tunnel no way to do that: it records every Packet Too Big in a
+> route exception before it looks up the socket, and "mtu lock" does not
+> apply to IPv6. So this series does not offer the switch. Patch 5
+> explains this in detail, and sends the Packet Too Big only for an SSM
+> group, as RFC 7450 s5.3.3.6.2.2 asks.
+> 
+> Received headers are handled as commit 3656a79f94c4 ("amt: re-read skb
+> header pointers after every pull") requires. amt_rcv(),
+> amt_request_handler() and amt_update_handler() copy the outer source
+> address by value before any pull, or after the last one. The discovery
+> and advertisement handlers take header pointers only after their last
+> pskb_may_pull(), and the send paths never pull the received skb.
 
-I meant if T=3D1 transition behind a T=3D0 vIOMMU is prohibited then the
-T=3D0 vIOMMU will never see a T=3D1 device then all existing logic just
-keeps. No need to handle bypass and any other corner cases.
+Please fix the shellcheck errors in the new amt_v6.sh and amt_gw_v6.sh
+selftests and address or respond to the two Sashiko Medium findings on
+Patches 5 and 7 (oversized IPv4 multicast payload handling and
+amt_send_ctrl_v6() TX error accounting) in v7.
+
+pw-bot: cr
