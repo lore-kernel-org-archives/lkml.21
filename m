@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965198;
-	b=eoXQx2D/wiYsAZCnsrF01Mi8Ea4lVSfnAWIQqiaZILp9rmcFinLTTLWcuY7Y8LRbp4PK
-	 4VTaVHcv9DyJxfsG4dTmAxj2FDPr/OT8FAlyzhXksPxwqrgwo+JrvXttaKGOzUPBNT4Wo
-	 Oc/UApl50+uRMhLIUm62DtnRBsxx+9HPqwQ8oWSnAWc9D9mEPAiHp4vcFSoZEgLtg19Dp
-	 4z5ZxcI+aazVKOygvZASXVoKUCqdo2SSMgvmjDRWS0PZfoBmWqYO8v0xaZcR/kcpoGRqH
-	 6EWTuxFXK2oYPxZINslZox2dh1r3goKIBV56lSmORwnhsICDmNVYwQGz8FWIevS1WrA==
+	t=1796965211;
+	b=r3RuexAs2FPfJXaMx6L13JMKodINvPT5WXNzOvj6XS64ZcBwi6ApcyHDew4gadV+bavL
+	 i9d1LuQ2AIinSqc/so+O7n183r0CEyIlzAMNVaMNgeG7Tl+5dTemkXBR4Xoeu3A1PEtJo
+	 5u3tz41IHV0de0+ZVLG0TYLN3EEvhjkDXle2bglUwKOUyf6G3R1GRpSO/3DhUiYqtguVI
+	 e9qiqypZ6o41yTyxlxuxJhgBFXKNZw1qhVTRQqHoTf6MBsTh0Lr7kif7Oqgu38sekJ6pR
+	 BuQm7Yalhhvfjo2+A29/nI/vxPQRDayZ1bKaw/SaBkMCy1ubwR/Ta9dvs0aHf6aq2ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965198;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=63RMAzDrWp7YKBpZjuiFusdsHXPzKP98rgnJpwkoEio=;
-	b=LqLmoRVcqaLI9IVbRvKgxgyAHfpdxiC//5bj5EruUUQbcNQqbcM4L0LY0qAXKfogrX5k
-	 /RXhRA4ipMZ4PDQXwVhJxZmUmZ+DBbi7HXOdPRdxSInbaaMbjcvZSaSEI7S9MRsZkfPGo
-	 RFE1RZ27b2ri9KG06Jb1LmtZt6Z/SS2MvannMxDAeG6H+ggaU4Fexyf1Xm7MZaI03GpS4
-	 sN03QL+u7Tw3+Q4T0FMX45OnUfE3xpzkdcFqP74UkIeB2nGlhJgUCZIkZTHibhErlQh/F
-	 oDl2m5e4ULY1fKHPfATyDodQThUmrbdC/hoUA2KhhVhSg4xLIvoTyvdGZCS6iLJQnGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965211;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=DOeeKABKwo0QsAMPHyOSJoO26/EuBWjgsIdXTsWBgHM=;
+	b=tGo6eyWoVA6iRIc1Ywop8Lcb9JcUMMPWlqgIk8VQ1Sl4HVjO6Fvio2qLP/9KKpuMxnqH
+	 n6t//lU+9oABJopXT5xvloEuiJnocVPhA1LdrQ4xlhVy6B0fFzuu7c+Ov2l/D34/ZIiFs
+	 jTrkCjWMZWsMTem9oHBkGwS06pn83EaQFfAOkDytVGt0vVk8qKkobrWy2Ka4f9+p0ziyM
+	 t9v+r2vT1olXG5NOKSxtFAH/bFh4wERE909hojevP6FUCnYYmcFlYV5PwSY1qzYroqKL2
+	 oaIv3zc7xVH9XqoTiikoTAzXK9ZXv8bMLnaYnCr9mkptQ3K9mtUwhzbhJ9MARLa5HLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=gvbGhNg4;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E4C5606A31D;
-	Fri, 11 Dec 2026 04:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E4C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6Ie+1Wo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F62B606A32F;
+	Fri, 11 Dec 2026 05:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=gvbGhNg4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=gvbGhNg4yhEUB1p6fIuJZZgTC8aM51FUdfNJ3FBj1OL7BOkL1Oweg3IW8nehpFixJY+xopnBYFnHs
-	 Te3YfdeB+eCiQ8/tI5A/9HEeAAtWt3SiTSnhia5MnB8TAcOIsPG43TuG6glTYT/V8amVZ/fjQf316Y
-	 Yc69C2g5Epr8Ct8Y=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1b8347269-82711;
-	Fri, 11 Dec 2026 12:59:53 +0800 (CST)
-X-RM-TRANSID:2ee86b1b8347269-82711
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1b8337814-a4151;
-	Fri, 11 Dec 2026 12:59:53 +0800 (CST)
-X-RM-TRANSID:2ee76b1b8337814-a4151
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/2] virtio_net: restore the receive filters on resume
-Date: Thu, 10 Dec 2026 20:59:30 -0800
-Message-ID: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6Ie+1Wo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF001F0093B;
+	Fri, 11 Dec 2026 05:00:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796965210;
+	bh=DOeeKABKwo0QsAMPHyOSJoO26/EuBWjgsIdXTsWBgHM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=I6Ie+1WoP7coT64VyzbcC8vThF+xQBw6ZCP6XSUwy83E5Ok9bc+AFLVxhWhvaxefI
+	 tw8ySlaYuVrsfjzhczq4U5Mf4jMA5MqQk3dXag/uPeqlaFvZN7WC9cuDKaUp9i2ASz
+	 cjQjMqyWCtOWF5RMdYCGk87VAc1U90g1kAMhfTLlRw5vLjzAur9Cv1PYEQIA83RLvO
+	 7Tm+WRdC40+Ts96avK9k0k6Ie8dhdW7tvVu/Cwc8nW+POd2yixeMMDcLjhl2zuMro0
+	 AUuTFwDrgH86pgvT6ycr3Yph6SiZUE9cW/IMq3p3OvG10ct67Rup2kv7U38T2fMMzE
+	 wrosN/pZDPirQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C6B3800449;
+	Fri, 11 Dec 2026 05:00:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,37 +54,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2 0/2] net: phy: realtek: add the mass
+ production
+ RTL8251B
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179696520939.4077431.9535835484366868356.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:09 +0000
+References: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
+In-Reply-To: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
+To: John-Michael Mulesa <jmulesa@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ daniel@makrotopia.org, markus.stockhausen@gmx.de, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-A virtio_net interface can lose traffic after suspend/resume: the reset
-puts the MAC address back to the default and empties the VLAN filter
-table, and the driver doesn't set them again. Patch 1 restores the MAC
-address, patch 2 the VLAN table.
+Hello:
 
-Tested with s2idle on arm64 (TCG) and with S3 and hibernation on x86
-(KVM), KASAN and lockdep on. Unicast ARP replies after resume, the same
-in all three:
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-                            before   after
-  new MAC, untagged          0/5      5/5
-  default MAC, VLAN 100      0/5      5/5
-  new MAC, VLAN 100          0/5      5/5
+On Sun, 06 Dec 2026 15:14:51 -0500 you wrote:
+> The driver matches the PHY ID 0x001cc862 as the RTL8251B. Realtek's SDK
+> driver names that ID RTL8251BE, an engineering sample, and gives the
+> mass production RTL8251B the ID 0x001cc86a. Patch 1 renames the
+> existing driver to RTL8251BE, patch 2 adds the production RTL8251B as a
+> Clause 45 PHY.
+> 
+> Tested on a Sirivision SR-S5G3008 (RTL9303 switch with eight RTL8251B)
+> running OpenWrt's 6.18 kernel with both patches backported. All eight
+> PHYs report 0x001cc86a in MMD 1 and bind to the new driver. On the
+> connected port the link came up at 5 Gbit/s, and at 2.5 and 1 Gbit/s
+> with the advertisement limited through ethtool, and passed ping traffic
+> at each speed. I have no hardware reporting 0x001cc862, so the rename
+> itself is only build-tested (W=1).
+> 
+> [...]
 
-With vhost-net the device state is lost too, but packets bypass QEMU's
-filter, so none are dropped. The virtio_net selftest passes.
+Here is the summary with links:
+  - [net-next,v2,1/2] net: phy: realtek: rename the 0x001cc862 PHY to RTL8251BE
+    https://git.kernel.org/netdev/net-next/c/b2902351d87e
+  - [net-next,v2,2/2] net: phy: realtek: add support for the RTL8251B 5Gbps PHY
+    https://git.kernel.org/netdev/net-next/c/8e5415da2354
 
-The issues were found with the help of an AI coding assistant.
-
-Haishuang Yan (2):
-  virtio_net: restore the MAC address on resume
-  virtio_net: restore the VLAN filter table on resume
-
- drivers/net/virtio_net.c | 76 ++++++++++++++++++++++++++--------------
- 1 file changed, 50 insertions(+), 26 deletions(-)
-
-
-base-commit: acd9eeed81f734009a5ef96724962f300a8ec525
+You are awesome, thank you!
 -- 
-2.43.0
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
