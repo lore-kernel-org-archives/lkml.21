@@ -1,68 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975104;
-	b=xw5DsVInHe2w38PyV6dhRcpHPXCSZLDpyT3c8vAp+ADGDfriC+ARcsZ1x0FEMAgTYii7
-	 b/3EghU+sp3KBM5XBpa5kdJMaMxxsT9UiBKR4t6bQCsa/hkXri6+tlmASJEycNGXUfdJj
-	 268QZ85kmsXc1kMKT4H+rYMRxxe6Ho8AVY8Nvh7T5qdaiQC9CNE39xUVdCCwhy9IEBjws
-	 q2HGF7rVqjt+2gFV+LKsPAvOGDf0Y3unwyVgT9jA+60duRuV3Ik2hr0YjrqQc+fGbTnnA
-	 V8gdBYGQlnYx9FdYP9BIk5QmAgyXsQ9SNKHZWD31TUjWW9fav+qt8uK41frZNx5yCQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975104;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hs/iFLlaVKB1OgO+xdwxtA77MDSV4t7dmK3KfIU/DEo=;
-	b=IvwuJ92imZyy3aI9NPxp+qL3l5zo+xGRIlJu5Sc4Urp2HRuWj88WtZl/WSrG5L4RvXFP
-	 KrHHFvuNO2aEcLomYcWsm1ZA+EuqLEAEpESsESC3Oq1R62tIjNksaAHTqQvhNdQeIGXXH
-	 eJPH9izTfuUvQSYd9J07BeDPT6YaXYyk7JPXzgTcLttVPjeM3ZviO587uBaAlSjMY3Bny
-	 YswTecSu+WzbsmRDGC5U09SVUL5InHA3qkOM07tdpteaKGTGn6FUA5PFB+fxBAcFXecWs
-	 2roxr3vQzetxWq1cwFVZdc0exiQVKZndsm8E4Hxy1435ibdVyGwxOipGzCsE1iOZuig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796975191;
+	b=JhS4BEU8i0YOFDfAkjUc5ugm2moixhsfql4468l2UP5wUEPz5DSSaVMXZahzfVQHkOUF
+	 8rX9atlO92Tk3U2bFFLj+Fetlmg3NY+1yov3viLvsKNmH+7ai3UmMmYjC1akKqD4OPL23
+	 6HWV3xz3Fs1UqkaNIeO1+qOoQAWH/x5Lr9Cq6nJKkKmmXlrWMKJqfGiYmGQ0mJ6jttXqD
+	 /AhS0EasD77h1P70NIANMHCh4QZk1wNPCRQASj52U8xHyqMfQ4T16/zEmXQrdO39ho2rv
+	 q8YKVmJ8ul8prNL6lCmmfs8mEp/A35J9NTcWSXFZq3DlaT3iwX72irhzD0xLkNJl8iw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975191;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
+	b=Iud6IrVNsuW+4Y/Un9FelU6ztT6R60he8nyDq8UTcf8wVxehzXC9fmKYuF7HwoZievKY
+	 kAT2uIiMqQkeHkCCOy6B00TRWgV3a/y5UPGTVBt+an1gZaTjSxhbKEPkUMb3oZyF7YiE5
+	 P3ls+ynsOvQKnPye82VRDbTJPNjxJrAsu2TGEvvbdhZFWo6QTtfPBmo6V+EhWD2mruYym
+	 g1bk1a5h8zej962hUG+SSly6ctJTL5fA06/Vu6CeeZu76TIJIouioIIOlqBvGLi/EYfeg
+	 Lh4oH4PVPHly4Qz/XZcqz5gG6LoUmpbU7Ld9YJvKMfXJpAAOKR8jkq/c6ifzlxxJm8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IyllQYKF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35106606A339;
-	Fri, 11 Dec 2026 07:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35106606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1402:71fc:9235:72b9:7188:4cc5] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xbvJE-000iU9-0L;
-	Fri, 11 Dec 2026 08:44:52 +0100
-From: John Crispin <john@phrozen.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Felix Fietkau <nbd@nbd.name>,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v3 5/6] dt-bindings: clock: airoha: allow MDIO controllers under the SCU
-Date: Fri, 11 Dec 2026 08:44:43 +0100
-Message-Id: <20261211074444.1685895-6-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211074444.1685895-1-john@phrozen.org>
-References: <20261211074444.1685895-1-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB77606A682
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB77606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IyllQYKF
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so376381fac.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:46:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796975190; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rC+ES+4RCrOZb15OHIaz9nwttnE4tLq0QmbncldQTjyVKu76SBPt0dNN9qAU1T3+qE
+         LtYjgsf4j5jLD/bLDjMWhHuc5aRtk5dd5NXJ0N6Dsv5EnRrX+h3moUJTkrZLCw1EgWx+
+         F0Z1O+s/nPFBZlHEF62ZVLd53iLpDU27kQqIeuiAewl1GJ30XPwkkAOtZ9vQ7/rytyMM
+         qcl5HB0nfCbf3mnS9youKjSs+LUpPVO69mnrKMMCg/YQ5w4iK34zAitvrzrR4Ju4fK1H
+         DV+sUx6b129xm+O1e5LRlWh4Y0wn2MO/ihO+j8W3g8X/UXFidRGEasMovtFFfpYW6IBf
+         WMog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
+        fh=8dvp0SUzSkGM/dLXrcAzGlUARkqWdG2nuGckRtzsxuw=;
+        b=acucP/+3Oak0RWH3KKfEHWVsx4ZEwa6sPxdxsFopINAmzU6W1F07GYqKtpJBnZIHJO
+         fOo7/iXMPytm5uR2VeEgOqcR0u+ZQKh60/MGqcVX+Ae+I/3tFeB0Ycn2/o0azTrnZhdg
+         eFAUcevtwr5U2e4k+QxHbvROAg/q3h2xtVqLYWc2oajc/UMW+xEt1jRcZJtfwLJjivwD
+         E1wAVukl2QRTm24nc54C1NRLufyLhvQsh+zTQgH09IqstlFLju0CFW+am77TAzdojDIq
+         qWPghIcp0N9/yEcUHU/O2a2Bs8KRh6DpSqQ9yWDhIOt1frEV2oxVW5s9HNoC8HUCEnwT
+         c6xA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796975190; x=1797579990; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
+        b=IyllQYKFMy43a+GqFrLhwhf+RO/c9P64Q0AcreLeCUzE9K4rxfWa3TfzYWj0/gKNJM
+         sgCIEyvBfZ6fiY55dGMMosZ0AhqFZjdWNmJaTiv6sRCRruKBK8JipRXnpB/I86A5NX8r
+         YGzPhRNOJSbD4OwHLPpi0FRcmAMZuGEV8PKSnL6yh6ZLABRj5qMH1S08d7T8h2zNS7Xd
+         dDS28SSA5yEadbiequuwR4tdpeaI4NleWHWK4pPyNuaSoqlZUrfeRrv0+IvgBE2PlsrN
+         vi6zQM/PvgNuj35CCRfRtTvwOVFKO63lzs9FBjh2N/NIzDTrfntLnz62VOsmZA0vF9rT
+         o1Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796975190; x=1797579990;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wSeAEk6tFGo6zt75TLxdGctzwjDY22rz+t6QaNXkREA=;
+        b=FgH2LM6mTz7E5ZmnOKBpr5dOH89Nb+FfsK8edvbF8buU/apdP5zaEGUpiUHoE9WkzN
+         rpo+SH0LDGZ+zv70txZ1lwbIeSRO1NJCsTSUIjznUO4uaGdduYamLy+v6bVS2PERGquY
+         67VIsPRZcb/X64Wsoze5RHbn8plmURz7oIhe8oXdpGiQ5srvDCd3EDfgtMywPvcG7QL6
+         sLsa7CXv/d/QGA0Qr9rzuJvbaQ0BgVRZy9kv9Wf3BewD3GWp40T7rwFVw1QppxSFASsL
+         9g+KgFG4nOzAKBFPprFgGx1ND9sAseCZzksuBbB9Th2x58VX6FELF1sdOgR+ILmttint
+         BcKA==
+X-Forwarded-Encrypted: i=1; AL+hErGiIPkoRMeupVipiEc/7tcoxOsZB/LX8F8ujkiOF6Qi4O1SkIU9I/Bjz8P4KRxnemWvN8emPhd60M21Gfs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WJCmJO9BPWwUmtLChd0G78fvf09Y+YYaJu3YfxZ+kx8kWl2JJ
+	t3YOAzbqhxsR5UQU6P1nK4djrucWmL76AsTWEoEk75WW44uQrQrc4Bk6OzyO+cDqE9ldL7Fu3uP
+	5crxfyE7s46vRnhpXDRdl6vnt/1EelHo=
+X-Gm-Gg: AZFdTZfALwKEq4GNbs2nYswXu3vVesBZTnfBySz5ROh6Fm6x/SgzAErKZ+ZBBMc8SAt
+	mRNTrp+b6IUF5S9vPEVbAQUsGcaIq3jp4LpHEPUdtiOfJfO+LZiLYNb0w+mOvQz6EctPBA+br6g
+	ZxVadXD2VKDuZ0E0G+OQFH33SNbafDBQ7WRPNygASlLYII/qmdoD37kg2V359Sa6oBui2qIhEv+
+	EwoRX9ihlBL3Azx/VdBY8tC1EY9/vhKEjziLxAN6jEyMqVnflo8+OeH12qdnTEGiWLx2Ou95UQI
+	3raW4vSi6fCoas05+LR8GjO53JCzCglwkGXnoWl3oaH7JrHD5mAK7jiCu0fwSxUafFhwE3dQL83
+	ADscu2KY5Ngj8eha8jtCLuVZxZKobP3eyUeFibYQp6p5SsNAgkhrr7MjdiF+k8T5D9DBkMy1ljD
+	RTnVAZbbj/zEG9ZiqHBCXVwkuZz+1Cuq5fO76Z5tNnoqdgdigUBZhI
+X-Received: by 2002:a05:6820:162a:b0:71b:e442:ad56 with SMTP id
+ 006d021491bc7-71c4cf4fa18mr1331655eaf.55.1796975190421; Thu, 10 Dec 2026
+ 23:46:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,59 +102,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Thu, 10 Dec 2026 23:46:19 -0800
+X-Gm-Features: Aa3M54rCcL2OsCbleTPJWjVZHAkOBzKsUTJqr_ImsoNduHrYyH3G9XkTFUKgTKg
+Message-ID: <CAGEkeHdCjUngk8mc9uTkux4y=xWVs-hM2c936M-Qo94kX7kBPw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] usb: gadget: configfs: fix ext_prop race with composite_setup()
+To: dreams200260@gmail.com, gregkh@linuxfoundation.org, nkapron@google.com
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The AN7583 and AN7589 MDIO controllers live in the SCU register space
-and take their registers as offsets into the SCU node. Allow them as
-children of the clock controller on these two SoCs. The other SoCs
-have no such controller, so the child nodes stay forbidden there.
+On Sun, 29 Nov 2026 22:25:08 +0900, Jaegyun Lee <dreams200260@gmail.com> wrote:
+> composite_setup() answers the Microsoft OS 1.0 Extended Properties
+> vendor request (bRequest = os_desc b_vendor_code, wIndex 5) by walking
+> desc->ext_prop and copying each ext_prop->name/data into the ep0
+> buffer (fill_ext_prop()). It runs from the UDC's interrupt/softirq
+> path with only gi->spinlock held (configfs_composite_setup()).
+>
+> [...]
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
-v3:
-- forbid the child nodes and the cells properties on the SoCs that
-  have no MDIO controller in the SCU
-- dropped the Reviewed-by of Rob as the schema changed
-v2: rebased, no other change
-
- .../bindings/clock/airoha,en7523-scu.yaml       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-index 7dc929f8586a..072833923837 100644
---- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-+++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
-@@ -65,6 +65,18 @@ properties:
-       for configuring and read the base clock sources, dividers  and
-       clock gates.
- 
-+  '#address-cells':
-+    const: 1
-+
-+  '#size-cells':
-+    const: 0
-+
-+patternProperties:
-+  '^mdio-bus@[0-9a-f]+$':
-+    type: object
-+    $ref: /schemas/net/airoha,an7583-mdio.yaml#
-+    description: MDIO controller living in the SCU register space.
-+
- required:
-   - compatible
-   - reg
-@@ -90,6 +102,11 @@ allOf:
-     else:
-       properties:
-         airoha,chip-scu: false
-+        '#address-cells': false
-+        '#size-cells': false
-+
-+      patternProperties:
-+        '^mdio-bus@[0-9a-f]+$': false
- 
-   - if:
-       properties:
--- 
-2.34.1
-
+Reviewed-by: Hungyu Lin <dennylin0707@gmail.com>
