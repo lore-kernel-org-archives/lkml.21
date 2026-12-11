@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999754;
-	b=OOT+YEPDlgGAiXDuLU9nn0hwHkARLObr6ws/gQQIyqsyugEMFc+Wz2sdZ8FZ8mFE6SQp
-	 cTIH/oVG2Snz0cMENYl+AwT6RSM4QY/Lf8jyG6q4scz6hJ1OmmzDWasF3+FfoL2xKU6kB
-	 psB6OylNHxbpd7yO9YCAVHj5a7aFY58oy5FMYLM8ODXIUCmu1uZ0qEyINXypH8W/rfziT
-	 Kf1kz3xUmcozPvuORA8jbsBnT03T8ApucvUxiAkHgU71+mvMbDXSDzn4BixmCHnUoIpXg
-	 HwblFLA13EHu+fgy8wInULGSxqvPE/gjrX07BBWN3mGZrk8CJIlVS7M+VymZ5jmYkgg==
+	t=1796999760;
+	b=2phz0ZDtZzikX08AXRnF01Pzr94tPFEX7Vw6bsZuAPWlruiCaYKFmFTGrYX8VDCKf5O0
+	 whVB+K852TX3xdPEysv5NUQcofxW+l1kA27onbXFnnfxHcPJ6Y/ZRplzJvmWE5CQyvQFz
+	 1hExAmPlMZWIoB5V4cWQPjJtP1++n6xi7CE3/bChgos9z+r2UiGKtOFtsYxcFuD9k11Ru
+	 1hYDGwjvdYcLkLzJGd7vSfHLfSw9ZcUXhsaD7uIEUsnvaplt9aF9+O9EJb5jQ3jr4l6C0
+	 VyCQztv2tn6YOcbrkH4QfGBBiSQa4n9lBH9M3DJDDYBiP8E8FQ52WOh2nt56ihRyl9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999754;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uS7CJf+DUvfYJfXVAqRXz+P3LjuRN0L2H0o2z4XGoSY=;
-	b=NQ3sgJ+nJzipz/n3l+TZXG400dKE/x/2xZRVDm3pkyPXK/F6ddJ8xFnEh+V3QBWf7y/i
-	 NpN5g8ijKPbR2Mk6lElrC8PfbG34mMuHDTQhGbPFWh46Yhfcjh+DGJ9EwSFpne+NZkoqh
-	 1Abo2NJcvfCpVoQMifeyCEgGOGD9Gr7oXlnAHuW2fAp4/wLt7fhMm6nXOW8b2aUQP7IOV
-	 vAg5CwMG/niOYmZfy3glZ97iooHJu+MFfu7EzPpqgZF1iXCA0Cq5zjJ3Hnf9o2u9vP0LY
-	 yQwa+Epf133GjjXOuYtUElI95HpvPjXaT5m5W1QpFtaU4CjOtgPJdscvDVU9EUSCCEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999760;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=FaW5+NxdPcaHuRCcAqXhMliZDeIOz0ec4+HaIRaJqIc=;
+	b=GIXmk43rAfbq9X6auY+UBeGVRhmoojpADMVUoIHn0vifW0vISD9wOPfyxv0+T0ilKppj
+	 uDJcQ6m9p93VIe8ScJv6kTOnnW8hLKeQrw31YcKT+0vW23uKXvJv53k5DWWxxbQ6dA333
+	 FsR+f474bvPQ9/J6svV4Xnfzgons6Kp0ShmNF5Os1mwKvAyaluEdrdVrO+pBxa6qRaxZD
+	 y943Y4CjB1k6tOl9+EfOxz699Qx6/sYDX20KoSHWSMDBV9zma8NqssBRuQN3/8uso842O
+	 6Y7GpY0ABbH2faJJNsozbMw2KyJ9v6/guRC/JIkOrY0XPJvgFtf5LQi7J/bGSac78Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=B5fACtD2;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHWGjKr8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A01E606A685
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A01E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 069E0606A32E;
+	Fri, 11 Dec 2026 14:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=B5fACtD2
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso774711f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796999750; x=1797604550; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uS7CJf+DUvfYJfXVAqRXz+P3LjuRN0L2H0o2z4XGoSY=;
-        b=B5fACtD2iiHIk0119+2VSMcIs56BZxMhz1gOObsCJPsetJgQpcGLEBMK83fdje6VwA
-         sjtpZYg5RqHMEiEMcG8aicHX/H8sM6p58SoQRWKQsL7gIMhw/DD3CFKMjC2obiENqbUc
-         lesWEilh4+4Jt4bM1PgWCM3D/5eT4ZcwZ3cXE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999750; x=1797604550;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uS7CJf+DUvfYJfXVAqRXz+P3LjuRN0L2H0o2z4XGoSY=;
-        b=bB0CI09KgVXE//OLjh/ZUm3Kvutn0RPmKZGKxAn+U1LiGJ0AyApq9dXTP2CqJUiv3w
-         zYsnremlHUad5notT5XeH4D0T91AOa7F+3Y3p7EOM2JqNYMxWVF+GOWrGhhk5qEKZ51B
-         nCm2tLGGYO34AFB/t7tBEZSCDRF+7tO32vgSvaTsQjIYjVBxuAx69XG0ySUzZyPT5tzv
-         Qd+vDVNp0e89J0Z3PwdSIaiX5ckE6SyN/OFpFG/XIdrQPkTwXddz3Du1ITxrD1MTlpBY
-         h+cadgxeMtLcpBIZnCQiaxkyHjjPC3p9JwTd2Iq+91jxbXd/ah5yEX+sWcUFEN9js76w
-         9USg==
-X-Forwarded-Encrypted: i=1; AL+hErHR5YLCG7jYnUDGQMFt8758GVa0qDm92kAmOL5nWbsOIdvga3BnWflBwuafg14O4Hc+LXeyWq1yYCwYgNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB7SCmB1NzvrVaSd11m3IzeL86gdcrK6x7305YgmuOiB0GYgFf
-	fnb3nbgQ4jXie99HeTFw5j4BPGf8IugFi0Oj4vH7yvaDUMXaTCnRUKin+FEQuwwitUw=
-X-Gm-Gg: AZFdTZeDcXVE0ZUPt5NRIWnsP0HQpw3OeAtvf1/YiOiE+PJG6YYqi2wQx6INxS/oYiM
-	sSKgDiBW8m0Wgdg87GTsYQ9BTtzq1axCnwrND/oEQJAC7unWuiZrD4LelPOC01pSUpACp6Oe8D2
-	jXhJfUIpM4CiqyxLN/erx/ooki/0Ekiv3n//Lq4ppAn9qXnqYajen3A0TATMYnhjhugo46DBmOz
-	m0WEdiott6p0NWxY2nS/jbwKIXL4Zw5iA3YWOpQsQo0OWZhzWEHsiItaQxNYcNTI/1H/FAwRN+v
-	UHalpvGKDJYnx/FLtIXaE0mLQWoHvDaiMoNiupKOhOP4qnEfuzcAzm5PNu5PeDgXkoXggNAw4BC
-	bAorv8A2kyznuB55i362FHt3CDzYFhMAnPFv0bz5ATHNQUI1xZAm/rbXAcn1VUvFj93ih0nnnyn
-	dxdXe7o7Y04IGorwNjjWCYTmeqrC85d1N4uCYBs6Q+pFn7ow1XVi7rRWp6+4dNDXjd9jz+HNsXE
-	+Aw+WrZ6AX/Z/ht9BoLpABZmjZ7sTgVTsez5PYmip3wNHMEjwnsJ8j4AacgZMO9ZmUVDIiA7A1b
-	IM+sTyHO3JipxaFrIutKd6+e0dt7R6h3w3v8nZNhJeabqIuxztga3s2v4b1sao4RvEbq5dNwEU6
-	3/kUZaJh9nYkbBBUyEfxBlgWOdX+obrkDZgUfpKD3PngCu1cBglMz8fb5d40LwXkjC/yHPiMygh
-	1CXfuUcqXKEBZ5kJrGNLGn6ssFZR2eZXy1c5o2mQloMo5+JaoX7qM=
-X-Received: by 2002:a05:6000:18a9:b0:48b:118e:7454 with SMTP id ffacd0b85a97d-4e33ed51a51mr5551104f8f.31.1796999749993;
-        Fri, 11 Dec 2026 06:35:49 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-82-88-50-146.business.telecomitalia.it. [82.88.50.146])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm6229904f8f.28.2026.12.11.06.35.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:35:49 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
-	simon.holesch@bshg.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	David Airlie <airlied@gmail.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v3 6/6] drm/panel: synaptics-r63353: Support hw state readout
-Date: Fri, 11 Dec 2026 15:35:11 +0100
-Message-ID: <20261211143522.1625424-7-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
-References: <20261211143522.1625424-1-dario.binacchi@amarulasolutions.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHWGjKr8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255301F01562;
+	Fri, 11 Dec 2026 14:35:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999759;
+	bh=FaW5+NxdPcaHuRCcAqXhMliZDeIOz0ec4+HaIRaJqIc=;
+	h=Date:From:To:Cc:Subject;
+	b=KHWGjKr8y2C+W2hxk+AOEj0N4qexCcRvaL0wuAvJuWhae92fnycZLhHYutjV+J2z9
+	 K/JBbWNFDyydTdmJ6TphqGehHYGzd26t5UgS4rYub79jOBfTfSuKB5n8faIN0277gd
+	 3+VgXZspF53Ekyk5cISNpr76ZWvAJSkubA3peMuuUeZ7E04B1KaBKFkREYrrG25ea2
+	 pQ+QeaKxHQGKZ4u9v2p9vgst1Y8viAICtXKvtS94hqLWIcbWIWEGkeDwvw10u/Ca8E
+	 G+oeXwN/2lcyDOtOAd5pHJK6pg2oRwlXjwC2uFXiDxA0lqBNJZ/0nI7ZVb6WiXlzAJ
+	 kNzETHOXZcIXw==
+Date: Fri, 11 Dec 2026 14:35:55 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Jaegeuk Kim <jaegeuk@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Keoseong Park <keosung.park@samsung.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the f2fs tree with the origin tree
+Message-ID: <axwKS-qGZB9xlhnc@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,84 +58,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6S6PCaVDvNxAJb4I"
+Content-Disposition: inline
 
-Take over a panel left enabled by the bootloader without turning it
-off. The reset line is no longer asserted at probe, since that would
-turn the panel off, but when the panel is powered on.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+--6S6PCaVDvNxAJb4I
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
----
+Hi all,
 
-Changes in v3:
-- Rename the hook to atomic_sro_enable_resources
-- Rebase on the fix of the reset GPIO polarity
-- Request the reset GPIO deasserted at probe instead of as is
-- Drop the check of the reset line from the hook
+Today's linux-next merge of the f2fs tree got a conflict in:
 
-Changes in v2:
-- Rename the hook to sro_enable_resources
+  fs/f2fs/file.c
 
- .../gpu/drm/panel/panel-synaptics-r63353.c    | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+between commit:
 
-diff --git a/drivers/gpu/drm/panel/panel-synaptics-r63353.c b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-index 4992bffb923c..2f5f0355053e 100644
---- a/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-+++ b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-@@ -72,6 +72,8 @@ static int r63353_panel_power_on(struct r63353_panel *rpanel)
- 	struct device *dev = &dsi->dev;
- 	int ret;
- 
-+	gpiod_set_value(rpanel->reset_gpio, 1);
-+
- 	ret = regulator_enable(rpanel->avdd);
- 	if (ret) {
- 		dev_err(dev, "Failed to enable avdd regulator (%d)\n", ret);
-@@ -188,6 +190,24 @@ static int r63353_panel_unprepare(struct drm_panel *panel)
- 	return 0;
- }
- 
-+static int r63353_panel_atomic_sro_enable_resources(struct drm_panel *panel)
-+{
-+	struct r63353_panel *rpanel = to_r63353_panel(panel);
-+	int ret;
-+
-+	ret = regulator_enable(rpanel->avdd);
-+	if (ret)
-+		return ret;
-+
-+	ret = regulator_enable(rpanel->dvdd);
-+	if (ret) {
-+		regulator_disable(rpanel->avdd);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct drm_display_mode sharp_ls068b3sx02_timing = {
- 	.clock = 63861,
- 	.hdisplay = 640,
-@@ -228,6 +248,7 @@ static const struct drm_panel_funcs r63353_panel_funcs = {
- 	.prepare = r63353_panel_prepare,
- 	.unprepare = r63353_panel_unprepare,
- 	.get_modes = r63353_panel_get_modes,
-+	.atomic_sro_enable_resources = r63353_panel_atomic_sro_enable_resources,
- };
- 
- static int r63353_panel_probe(struct mipi_dsi_device *dsi)
-@@ -261,7 +282,7 @@ static int r63353_panel_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(panel->avdd))
- 		return PTR_ERR(panel->avdd);
- 
--	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
- 	if (IS_ERR(panel->reset_gpio)) {
- 		dev_err(dev, "failed to get RESET GPIO\n");
- 		return PTR_ERR(panel->reset_gpio);
--- 
-2.43.0
+  9e8fc16dc6b47 ("iomap: pass iomap_iter_next_fn directly instead of struct=
+ iomap_ops")
 
+=66rom the origin tree and commit:
+
+  93967fb7245c4 ("f2fs: fix to keep m_last_pblk across direct write mapping=
+s")
+
+=66rom the f2fs tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc fs/f2fs/file.c
+index cf095978fad45,6993c3016235e..0000000000000
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@@ -5584,8 -6054,8 +6054,8 @@@ static ssize_t f2fs_dio_write_iter(stru
+  	dio_flags =3D 0;
+  	if (pos + count > inode->i_size)
+  		dio_flags |=3D IOMAP_DIO_FORCE_WAIT;
+ -	dio =3D __iomap_dio_rw(iocb, from, &f2fs_iomap_ops,
+ +	dio =3D __iomap_dio_rw(iocb, from, f2fs_iomap_next,
+- 			     &f2fs_iomap_dio_write_ops, dio_flags, iocb, 0);
++ 			     &f2fs_iomap_dio_write_ops, dio_flags, &dio_write, 0);
+  	if (IS_ERR_OR_NULL(dio)) {
+  		ret =3D PTR_ERR_OR_ZERO(dio);
+  		if (ret =3D=3D -ENOTBLK)
+
+--6S6PCaVDvNxAJb4I
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscCkoACgkQJNaLcl1U
+h9DxOwf/SxHLj0TK9ppaL/RtgNQt3D9c2xx2HL4yqezf6osnlHDnb+/jg5HsgsnN
+l+avLSc4PuAvSNi3e9TwUymx/eUfTYcSqaiDXLMREo3395YLlSC+YQlpw9nV+oA0
+3DZPgV5Ef9u0e28P4gMFh38WYqgFvcONG6BV95RReM3O4FJ1qPb1DPPdz+i9Ji6t
+a3RwOvmaNDCp8yrWAwX5E8DlbLodjLa4UhTWahNHcet8HgA35lf7b4b/gJo43T0x
+UWQVvrYz/NVFnIy/4ZQHUEzDqGJb1gIjqtrGaFkOAmJxT7rtkZZhgKxPcJKPsZAE
+LcDFJYfn7ugEPh9kW/qu6I0qmIfzCA==
+=v/nA
+-----END PGP SIGNATURE-----
+
+--6S6PCaVDvNxAJb4I--
