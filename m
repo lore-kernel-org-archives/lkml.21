@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985792;
-	b=zrZ1vBUXAkdgi27qNsebq9W+5t2iH1DXKYx1lvAc2+ETSPa83/hBgfd9uApiT+FCJIqW
-	 ynrOlth1rqy3xN3EgGWMXJEfJVZuevr+hkxsH6mTTubHEJBHPhieHoxsh3jGrUh12Nsfi
-	 OCSa8fTk1FLhRs93ykKOPdkTqlqPRxpHWV4FY8RiGuUGPGsGjhYFTYi2JY7ZPzOFdGG57
-	 r120nkcTT1HmlGBdhrIhApmKU6Ycv0mUELCwIzVTz6mqCtRhNJwyJbUUDoToH10UGw+NB
-	 6gyCsqk8Ue1rl0u/PrAd4PMOYFbvL5dwzJYb5wMNJVF+tICAwBm1tAeVI/AIVyENlyw==
+	t=1796985805;
+	b=jO2KyfBW98hEAZZYjpEqDr2ogGsD055E9Z7LFrB9XtOrCCMOfpZN1safUgFK5tkgHL/n
+	 534FGDYNaZIXViHiQjqDlZcSTTLqDVGw5kmrQtvyB/si91MG+4D96rrBxlqlZ8k0Jt+6/
+	 c/0W2pMRBC6FrHIEWs8kMZPg1S5yiXYOFI0au16ZPv6U0EEfxKAocdCoJBkrzMYRaRlCp
+	 ZVGKfdi/U4EAEcxK9KPpanII3aeyfb/o4Fh/0Dudo1J6i35D+tn9L4NdsUhKhDrlRdhO7
+	 JKmLLyVWNxJqMC3QMzziBi6JZXGymvOFyCm64VqWqqcYC5VVbWnQxoqGcySYkRm/ljw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985805;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lPSLnr011A7hyZQ4Oh7nRSGrPX7rA5KgWfVCtfDeses=;
-	b=nrcpX99f3gd58X2RowEv8kMw4XSqX+p6eLEHnmmhRGb5mrrbpZkXufgc/DbY+ZFoUJa7
-	 8d9MPxzjxILsAyVSV/HkFBUWNCw7HG1Ct/OfrCgfNv9n4+Rui79iVcr37nRCl34f/tMge
-	 SdJMClIC3vRIfg5cgFMY6jpHN1njSw826ykJpPyR7CNOCPAY55XgY5Y28WNwlJ13Bm41l
-	 Vi0cXIriR2Q5vDfx9Rc/ESCUsYa8PdGD5WHO3A2A+sitYDmEKQgZr8YYVX/oJ07Mnv1lh
-	 n1gypCcy9yeeGNuDfL4Oc5j9tEAdopp/raK1p7nmyLLwCNp5iEm/x4AGoDUX942pUhQ==
+	bh=SSx2gkOfHMaUklHg7Zf9MgwSCiae5LoAeqWIXmO/U94=;
+	b=GrO/DXChT/dUXHkto87vlKezh5CWeZgN3k8OyOguSqPlFVN+SMcp+iE3+pyVA9s52eSw
+	 HGbFhQ+vfYXl7BAOFvTZ2ZjN6pk9R5xerk4EJDASBW9Nqu+EZOGWXrEeKXXGZyIWSD5R1
+	 o4PNqCKkCE2ogkIFDd1o7GeGHosB888dC2z3I6xH94BEYOtef7B/hgsrLS7pVxX+GttRt
+	 JZas516Mr7FhjYFP3yGMXFjwMLALLfXos9JA76qKtnw4TZjVAfFfQv9KAJ8tA4V6h1agD
+	 OJ35EX+C2R7WWiS3bUWPDicynpU34Hq42dd4almiYTQXYYvstSQJdLkfSHXXTx050UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuCHJoqc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bj0uAwbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7DF606A31A;
-	Fri, 11 Dec 2026 10:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523E4606A325;
+	Fri, 11 Dec 2026 10:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuCHJoqc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B34E1F0093B;
-	Fri, 11 Dec 2026 10:43:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bj0uAwbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68841F0092B;
+	Fri, 11 Dec 2026 10:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985792;
-	bh=lPSLnr011A7hyZQ4Oh7nRSGrPX7rA5KgWfVCtfDeses=;
+	s=k20260515; t=1796985804;
+	bh=SSx2gkOfHMaUklHg7Zf9MgwSCiae5LoAeqWIXmO/U94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MuCHJoqcc0+4VgMnl0D9oSo8n1jBznnv+aPdzpNaljizuetgQWZiSE3NekpaSC3gP
-	 HmJWipe+dGUenog599tYdtn4VkCftRk5kMgiGtt9QS/UX0GrroE8U8etKBaAVL2T5N
-	 zEuxBrctTXdetbvU+g1T0cLwiVFooCnAJqT8MRAVHKaDfB/yrZWzbDYdZ+YU1lRdn6
-	 34jCsf4HPM4EAwMuzCARCzOnGGXlINkIiMf1wJz+2qHxYMkexODyRfL2uF8V3EsLcw
-	 eS2rM6MufRa+K9zJWLp4ZIehtOC8JMbNWjVEBaMHq/idopcM7hDogTNkf9IRDwypJM
-	 Dnk9urUIXVZLQ==
+	b=Bj0uAwbHRGNdvJLYOSHilJXki4OqZaxZs+6RHMyb68kilbb/8epmBQCc3Qv/lffEm
+	 4PWmq7yVkq2KC79z2/F3KCDIov42GYn7C6Ya3Ll0X5qN9ECU63/zU1HL2ptuaQ2iAm
+	 TvtQPXmHcDC/tzBLIUylMcHgR6NPQL4G68nIc22xPkNlMPtF4+s76kgNnrDjooxEpS
+	 qkkc5S6qVOGSUi74r1NsW7LyFRHXN5Avxvtvn44GW1BdScjidLOM266YLEjpXdsZ5A
+	 tOceQKuVu5EIuVhkTs7RkH2UQg3POe0/emn9xIsZ1fOX608GP77lZ2gVAkLKSV3qR/
+	 MTN9xmiBrFHPw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jens Wiklander <jenswi@kernel.org>,
@@ -47,9 +47,9 @@ To: lee@kernel.org,
 	op-tee@lists.trustedfirmware.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 07/10] tee: optee: Serialise dynamic protmem pool teardown with refcount_dec_and_mutex_lock()
-Date: Fri, 11 Dec 2026 10:40:36 +0000
-Message-ID: <20261211104200.3403178-8-lee@kernel.org>
+Subject: [PATCH 08/10] tee: Reject zero or overflowing page_count in tee_shm_alloc_dma_mem()
+Date: Fri, 11 Dec 2026 10:40:37 +0000
+Message-ID: <20261211104200.3403178-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211104200.3403178-1-lee@kernel.org>
 References: <20261211104200.3403178-1-lee@kernel.org>
@@ -64,68 +64,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-put_dyn_protmem() decrements rp->refcount to zero before acquiring
-rp->mutex.  A concurrent get_dyn_protmem() can fail
-refcount_inc_not_zero(), acquire rp->mutex first, observe a non-NULL
-rp->gen_pool, and call refcount_inc() on a zero refcount while
-put_dyn_protmem() subsequently destroys the pool.  Additionally,
-init_dyn_protmem() publishes rp->refcount without release ordering
-relative to rp->gen_pool initialisation for the lockless fast path.
+tee_shm_alloc_dma_mem() computes page_count * PAGE_SIZE without
+checking for zero or integer overflow, and
+optee_protmem_alloc_dyn_pool() divides min_size by PAGE_SIZE without
+rejecting values smaller than PAGE_SIZE.  Passing page_count == 0 or an
+overflowing count into dma_alloc_pages() leads to zero-sized or
+truncated DMA allocations.
 
-Use refcount_dec_and_mutex_lock() in put_dyn_protmem() so the final
-decrement to zero and pool release are atomic under rp->mutex, and
-publish the initial refcount with release semantics in
-init_dyn_protmem().
+Validate page_count with a zero check and check_mul_overflow() in
+tee_shm_alloc_dma_mem(), and reject min_size < PAGE_SIZE in
+optee_protmem_alloc_dyn_pool().
 
-Fixes: 2b78d79cdf96 ("optee: FF-A: dynamic protected memory allocation")
-Closes: https://sashiko.dev/#/bug/linux-b5f17a7f-0f8f-4f04-918e-6dac8233df29
+Fixes: ab09dd6d9201 ("tee: add tee_shm_alloc_dma_mem()")
+Closes: https://sashiko.dev/#/bug/linux-e7005ef2-6d1a-4259-92b8-60d62935fc52
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/tee/optee/protmem.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ drivers/tee/optee/protmem.c |  5 +++++
+ drivers/tee/tee_shm.c       | 13 ++++++++-----
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
-index bf2c678108df..cf9e693b0ebf 100644
+index cf9e693b0ebf..2947249b91dd 100644
 --- a/drivers/tee/optee/protmem.c
 +++ b/drivers/tee/optee/protmem.c
-@@ -68,7 +68,7 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
+@@ -313,6 +313,11 @@ struct tee_protmem_pool *optee_protmem_alloc_dyn_pool(struct optee *optee,
+ 			goto err_kfree_eps;
+ 	}
+ 
++	if (min_size < PAGE_SIZE) {
++		rc = -EINVAL;
++		goto err_kfree_eps;
++	}
++
+ 	rc = optee_set_dma_mask(optee, pa_width);
  	if (rc)
- 		goto err_free_pool;
+ 		goto err_kfree_eps;
+diff --git a/drivers/tee/tee_shm.c b/drivers/tee/tee_shm.c
+index 5adc23a6c86b..4bc1dc0ebf65 100644
+--- a/drivers/tee/tee_shm.c
++++ b/drivers/tee/tee_shm.c
+@@ -288,17 +288,21 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
+ 	struct tee_shm_dma_mem *dma_mem;
+ 	dma_addr_t dma_addr;
+ 	struct page *page;
++	size_t size;
++
++	if (!page_count || check_mul_overflow(page_count, PAGE_SIZE, &size))
++		return ERR_PTR(-EINVAL);
  
--	refcount_set(&rp->refcount, 1);
-+	refcount_set_release(&rp->refcount, 1);
- 	return 0;
+ 	if (!tee_device_get(teedev))
+ 		return ERR_PTR(-EINVAL);
  
- err_free_pool:
-@@ -87,14 +87,13 @@ static int get_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- {
- 	int rc = 0;
+-	page = dma_alloc_pages(&teedev->dev, page_count * PAGE_SIZE,
++	page = dma_alloc_pages(&teedev->dev, size,
+ 			       &dma_addr, DMA_BIDIRECTIONAL, GFP_KERNEL);
+ 	if (!page)
+ 		goto err_put_teedev;
  
--	if (!refcount_inc_not_zero(&rp->refcount)) {
-+	if (!refcount_inc_not_zero_acquire(&rp->refcount)) {
- 		mutex_lock(&rp->mutex);
- 		if (rp->gen_pool) {
- 			/*
- 			 * Another thread has already initialized the pool
--			 * before us, or the pool was just about to be torn
--			 * down. Either way we only need to increase the
--			 * refcount and we're done.
-+			 * before us. We only need to increase the refcount
-+			 * and we're done.
- 			 */
- 			refcount_inc(&rp->refcount);
- 		} else {
-@@ -121,8 +120,7 @@ static void release_dyn_protmem(struct optee_protmem_dyn_pool *rp)
+ 	dma_sync_single_for_device(&teedev->dev, dma_addr,
+-				   page_count * PAGE_SIZE, DMA_BIDIRECTIONAL);
++				   size, DMA_BIDIRECTIONAL);
  
- static void put_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- {
--	if (refcount_dec_and_test(&rp->refcount)) {
--		mutex_lock(&rp->mutex);
-+	if (refcount_dec_and_mutex_lock(&rp->refcount, &rp->mutex)) {
- 		if (rp->gen_pool)
- 			release_dyn_protmem(rp);
- 		mutex_unlock(&rp->mutex);
+ 	dma_mem = kzalloc_obj(*dma_mem);
+ 	if (!dma_mem)
+@@ -309,7 +313,7 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
+ 	dma_mem->shm.paddr = page_to_phys(page);
+ 	dma_mem->dma_addr = dma_addr;
+ 	dma_mem->page = page;
+-	dma_mem->shm.size = page_count * PAGE_SIZE;
++	dma_mem->shm.size = size;
+ 	dma_mem->shm.flags = TEE_SHM_DMA_MEM;
+ 
+ 	teedev_ctx_get(ctx);
+@@ -317,8 +321,7 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
+ 	return &dma_mem->shm;
+ 
+ err_free_pages:
+-	dma_free_pages(&teedev->dev, page_count * PAGE_SIZE, page, dma_addr,
+-		       DMA_BIDIRECTIONAL);
++	dma_free_pages(&teedev->dev, size, page, dma_addr, DMA_BIDIRECTIONAL);
+ err_put_teedev:
+ 	tee_device_put(teedev);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
