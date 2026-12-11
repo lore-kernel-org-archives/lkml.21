@@ -1,112 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998751;
-	b=RNaFcsEP03r+iViGCf1VKRV2GsGbgefA8/QaaZ81mOe7eUdMOGVV9d5rvzyOUJHeBSrU
-	 Ft0jXuKmRh7KqeFnIdMdtimalykC7DNivRL5uYgWfLDHrvork3kSaje/AfnskItjL773d
-	 rs3Th0BQQXpg5cVhnH1Uk7bBbiylAEq7N8ZNWBjimLvQU6FXi6QjtABSVsq19aD6N+ZgX
-	 G5dO7pUIVPZ4NYwuaR9KbVQhx3otxkFMG3FUF3pMQpXzxgPvWn+HHIa2UJIz6n4tdgS7p
-	 xsUjFNBC3xLL//XVO7YqAH617/BgSVo9KZ2+C6rgz3L02wW7QKGc/7fmf42+5yiM7bw==
+	t=1796998766;
+	b=lZMI+LyY09Ap32tEWop7xjHQFcGAsXVW8R19BMpwWUHuv9q6AR+DBdlne/OWH9UPiNEn
+	 GD7Rup4tp1ftJrilWJjkVAHicOfspROTYlFlgLHXUQ5obuqsMYq1UDh8MyKrk/D3P3/Xb
+	 0kMkhMlsxSFQgKY5XbRblUgZlLzrgvSZPuazUr2ZsWJ88krZu0+QoHMJ+Bw8lWBGPKkcY
+	 XGZTotf8POHqO+7PL++q22b2HZpJicABN9TjYjITSOnIFfHGmrz9Q5wBokifY7v7uSfSK
+	 pxYQ1vMmQiN6C6kqX8CsEmGz6AyqSYLYnx4I+KzWN4meVh6A4k7kJ9V/o5FD7SYK2og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998751;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=m0he+QPFLSePd9hmwK1CZsTRzY+vkYCppWpy5YW7niU=;
-	b=TOmzh/M1AUKCao3cnoxRLweCQAVeBMRxGyPicT4mbKR3foq4nTjp+4pQqE3LJMj+qOqR
-	 Pxx1zHKwg/ZUwTiWLnGLrCzRt9pLnHYK2CDn4fvwGdAVfDW771vLRPvmOOCx9vaMPhKT7
-	 uU2PfFSyS3pyNC0tgonWAU0XqE83L/rAsG0FKC6ObwxBtfZB+7A7nMeSYqMr5HUK1F7lX
-	 3mircJONlHZOuTBqhTENg25usIjP+5wHvC1V5/0/YpfKme2O8ax7KFO3T8sLmOzQx1YmK
-	 HciCxjwm08SOuEi69mFtjfshXrkG8Homh3IGA2yEHmHd3ghhNtOT8esBArLm8yBZsEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998766;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
+	bh=irDVWmeaj6FV9xHh5hkHadPDDqlBV0+bQplTsPkTbms=;
+	b=Wi6qNd6tAWI5V/N1PGkTSWxwesediU0WajkFCjpenOF11jq1nrOoL1HN2VsEdR2IzbnE
+	 KZwU6cbzpyzhgUJq5xHlVsZdPM9yZj+bHt+ZAxW16pYV++Xk4lZVioBCtPnrrwZruHQZY
+	 VzgGZuBpuIburUtAk4RAP07MtXcIcac0AwCLgNQQB51Xfk3+BqKusB7gfEpg5kNf2F3ju
+	 TBYyHwhN/HEL5yiWiyu5Fa36a1/8b7O48MiXjJzBDgYikc5vny/PMgIzRSoEJgn+dRmmV
+	 jXYeaZVu2F3Z1GtWktFXIrtzg0tUsP8aNVY3T76804GrFe6h9PJy1sXO0VaSpNUezBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fta4BpVo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mg2PJcjx;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=ghiti.fr;
+	spf=pass smtp.mailfrom=ghiti.fr;
+	arc=none smtp.remote-ip=217.70.183.201
+Received: from relay8-d.mail.gandi.net (relay8-d.mail.gandi.net [217.70.183.201])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C789E606A692
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C789E606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fta4BpVo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mg2PJcjx
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p5Lr1483852
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:19:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	m0he+QPFLSePd9hmwK1CZsTRzY+vkYCppWpy5YW7niU=; b=Fta4BpVoOLpj3DoR
-	yCqnq28TCb0SboBukQfPUZ+42uqyILyAfqQJuKVJZHnQ0NxGxyHidHSBshtvTZYT
-	i5rdN+EnDhC64hZILb8PkwGNo6yS7GJ2Yz6D1D/A8k7VHzyV3lhK9e+CHPbut+cJ
-	oNAO1A7ngpohiLkTJIx4bOjsoFrJbfSlfBfIcfeZLSqVkkxx8gJckspqILTwaczQ
-	Gbji3gERW07R+qHn+FceKmE9NZEYU0jXaQhE4SqVAq44p0H/mlIFfszOctCA35bs
-	NfczYksQkVmjakAR6q0OUirMLQccAdhCjiR4OyrMxdj9vEWdVq1Anue0TEAfUnxg
-	1+k47g==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukhkqg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:19:09 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e3d18c5d8bso1193929b3a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:19:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796998749; x=1797603549; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m0he+QPFLSePd9hmwK1CZsTRzY+vkYCppWpy5YW7niU=;
-        b=Mg2PJcjxFyiCysoDDU+xnYm/KxfCV1d3DtIhSxtHzzoh2+xRcOv/00CXNgMgZyT5F9
-         TG7V4rC7sB6stK1X+dQtrNfHcTREBvK/DS3ZStl4x6q0PSVwZ/EBb1NcuibXghfaHwN6
-         qJZ3+5O/Ho8pYj5J1dNQKcdLsgZEa2aNUAp1y4Gy9mF5exQnaGxb8sLTqP6LxPb2kT91
-         h5wS+HGjQ+LApbT2nt8k4uDVPtb0ruHGdmqTKk1I3uBjU5rTsOSHRrMQI5GPF5VVHCEf
-         oC2oDcl4RZ6hojF91u8aMjZwF6CHlQbbul31FtS7MH+ciX2yvOTlTibfqBZjLcLOV4Eh
-         IAgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998749; x=1797603549;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m0he+QPFLSePd9hmwK1CZsTRzY+vkYCppWpy5YW7niU=;
-        b=lFJyqFF4zDQTc5Ag379Ix0KglcLttyoHQJWzp1cKmTq8KbMnzpLn9FMZW3BKqZHf3r
-         BpGXzt4gWTA/RsBx8AmTWWjJrBiVIGui8nmdkM08VGog9e18oQYQWWzqNljlyxf+yBVo
-         Fh+9RmnP9T33H/i34L+Sge8NeRqyTjehVPH3MOME29CZbdE2qxQ7MNh+oP6yQncMDCCV
-         vVTawDDHl1AN5bvcSTJyaWKR0urOsCQcJxg1JyUs1CX2wq7123qGr7997W4LGXnIatNj
-         hL2ksgONl3oGIPmDt5JqwrtkW5WvDcEzYg4uaBAwjZMroHuosgEFOn9kO1Gp0GQEXlEX
-         ru1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEZdaKzxHxNGhWOSDmL/NkLJt6QCMXVZvPrmLdONK2vK7gruGTZ03G8ZVeeWDpuN+wu3BgtKp7xlMh1PuM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzHBYyvgMVGTYt7RBx9MwBSza4t5Oxkjm6pBM1VZAIhwmJ0cja
-	MuL2gz0dBHsMjRdoEw4x0C8q6o6dw8NHPWQCaurBe3GrS7vQIAKMHsRktOsXzyUD7wVqv6m8jD0
-	oowsZOEx0mKiPKnYIL3auQGv/+74FwZfgwFy7m2cxnZcScXj3VjgBX/whMUqljEGy5gU=
-X-Gm-Gg: AZFdTZe4pNe8JNxLfM79Jn1KUx2xpZ1vln2NWYmdLOIMu33XXzPkAb7QX/exeQAJKml
-	R6H2zdvYzmlDHaL0GyYpfv1U5ssBB2Zy5G7U3rjiJzhp5SfhY4XKBNp4p+qQhoLDvieuwJvhfVZ
-	/GKXglzRsGOBMsh/rZloT4b/U58aMg1LC7zD7Qk43IsfiJz0OzaokRV+JOJwGM+JTtJhdq9v+E9
-	n+jO5fBfEPvKtjrcCcqFJZcBDD+5r3wRGE0mRTOxiNtFHDtB6xEapMO7vqZfOwX53OGawMPJbX9
-	+vgXSQRQS5V3a7e1lVP1ucYOxX7SW9CzS4UiR0BhNLNmZVoWMLxW7oMJ6qLMEG14GgOWkh/nyts
-	JOhcSFFXyUC72M8rOA2P6vHJZ+0R9KJ3uMXZSsTrKoS1HFfom81jNvzH0PCJ4tTPIErACpx+RDp
-	8EPhC5X0U3
-X-Received: by 2002:a05:6a00:1408:b0:8b1:e8dc:c894 with SMTP id d2e1a72fcca58-8e7c469c24fmr2945903b3a.5.1796998748628;
-        Fri, 11 Dec 2026 06:19:08 -0800 (PST)
-X-Received: by 2002:a05:6a00:1408:b0:8b1:e8dc:c894 with SMTP id d2e1a72fcca58-8e7c469c24fmr2945843b3a.5.1796998748036;
-        Fri, 11 Dec 2026 06:19:08 -0800 (PST)
-Received: from hu-manafm-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f19a1e24sm1897141b3a.10.2026.12.11.06.19.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:19:07 -0800 (PST)
-From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 19:48:49 +0530
-Subject: [PATCH v5 3/3] arm64: dts: qcom: glymur: Add SPEL node
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5621606A335
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5621606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ghiti.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghiti.fr
+Received: by mail.gandi.net (Postfix) with ESMTPSA id B94743ECF4;
+	Fri, 11 Dec 2026 14:19:10 +0000 (UTC)
+From: Alexandre Ghiti <alex@ghiti.fr>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kunwu Chan <kunwu.chan@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>
+Cc: Kairui Song <ryncsn@gmail.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Alexandre Ghiti <alex@ghiti.fr>
+Subject: [RFC PATCH 3/3] mm: swap: preserve the shadow displaced by zswap writeback
+Date: Fri, 11 Dec 2026 15:15:48 +0100
+Message-ID: <20261211141555.1093608-4-alex@ghiti.fr>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211141555.1093608-1-alex@ghiti.fr>
+References: <20261211141555.1093608-1-alex@ghiti.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,92 +80,290 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom_spel_driver_upstream-v5-3-0224cd457550@oss.qualcomm.com>
-References: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
-In-Reply-To: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796998730; l=1198;
- i=manaf.pallikunhi@oss.qualcomm.com; s=20260206; h=from:subject:message-id;
- bh=lqaA7zaXycrwfdcUL1gQS7G5xe8tsgeoWJjBlPG/qlA=;
- b=mZSgF3+FDOAA/CFrD9BOvlNIRKbniG9kw0as87f6PBadfG9kAlcpLam4W9YSTpQXG55nVViEq
- US7cxhoQsH/CkhGBOF1Srsj7eFRIwDij8wHzG88/RokW5Y1TdiFM2Lz
-X-Developer-Key: i=manaf.pallikunhi@oss.qualcomm.com; a=ed25519;
- pk=oZ3x9jh+FDyPwxHmCbyzEMQHMzKqrH6hUbbL7dEBe2g=
-X-Proofpoint-GUID: 7_uxNJECCO9ZtYx_9nXQxgHTPWEpdUt7
-X-Proofpoint-ORIG-GUID: 7_uxNJECCO9ZtYx_9nXQxgHTPWEpdUt7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfXxZmgFlDWD4h8
- RuTYDp7VxDXVS3Z9agi6TCdu66Yr1MOQkbH8ufnTsWDRaS6ATsPBpI9VRDeKpURKrVd83FIKVwJ
- RPCD+rhezwCzjwV2pTTSImVDzjkRVhpG3GooQc0+S3bpGkZweKQNwFDR4O33jjil9Q/gV45sDTP
- WmhT3GCdMpaUKIONt2JyP1typpiPf2tBVO2BmLcx1Sg6qoqwBYIebO2UfCeK2WpWkGcgNqs+s+N
- FAUZdb+tjgoWsrx4qSD2YJR3X9AyBNUZ5LVr9HJfRIFN23TOWrp88ITKtyTYhjcdiy6P3VlXV5c
- j9pOKPrIlm7DBdBX6LWMoXWKqmSJJf1xaah588YtQ+MRcBT5rWNe1m1V32s1vueJIpKdMi4ycLW
- 4u/E9FgZaF+kTaxQtpwmRPLu2PbZyfJ7Y5zOQrsMFLKY6oDPZ+6zbzvCwAw9E0toUWCnKRRqkR/
- 8eSx+vCZItSobtM/E4w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfX7cYY0ovX9STE
- hInw4V1gOtQVbQejZz2fYEbqC19xzmOPOiEs4wMBqyBElZGgDNQ0Xk5oQR9KyOuBrjD5FimSGkF
- RuEpjsn6A0q3VSTb6A7YZnN1jWfFlDg=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1c065d cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=O8dm-XbEgrUGq90DOXoA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110056
+Content-Transfer-Encoding: 8bit
+X-GND-Sasl: alex@ghiti.fr
+X-GND-Score: -100
+X-GND-Cause: dmFkZTGuAau1pzDza6tvDGAEs1BweTkyoXemeWyZD4kCaWydsEKvO3ey4CCgSyiEuEhUytC5NsiUZR7nXelCeBjiWA5Nak4AdjidAMzivYuo/h3bMl4i4bpzsvWHAQZJUiQdcHZqHizA/wEHxc3pjHKM3FbBaA2+L/B6pi9xEiFI3lFc8i/zJj3IjOA6XHo42ZiSxTTbiKl3QwvqiclgWwRcmQs9FqBhm3aEQpgvhvgEkzDw8rcs1rOHqIQFUsBUOr+lax3BOTPlfNsLGZQAUX1R2pOhF3QxiOYjB7XRlraWxnPU0iWwjB42rNM1aU3uZEY31LPqz7S6TWw51jbVIct6/vehENBA8vAyMQum3u4b8lyb/IkAFuI8liWh26llwZWgk348VTECu3n0rppyQyUoVvvp9JbAh6XPgBXDi/GLKiF3RxN82by8hxEB/M7BEndwZodMkTqXnp0yzmd134pG+3zlhfkltAU6Q/vPNHzeBIHv0O2OPNbvMpPv6Acj9iCyjrBDfotfvall7kPcW7xbzKeXhmUAEuLjbwTbNREbgDsa519sOuspM8JVTJmO6fvtHipY3mASBn3snkouKM3z6zhaQr4bwwk8pVSoNX0uqQPMFfKWnssaGuEHuLeXS4J9cOwIftsCReeU7+2oaGGvi7pRSVmO+R7cEsmnopw47+dEFQ
+X-GND-State: clean
 
-The Qualcomm SoC Power and Electrical Limits (SPEL) provides hardware
-based power monitoring and limiting capabilities for various power
-domains including System, SoC, CPU clusters, GPU, and various other
-subsystems for glymur.
+A zswap writeback buffer displaces the swap slot's workingset shadow, and
+a new shadow is minted when the buffer is freed, at writeback completion,
+or by reclaim if the completion could not free it. The slot then looks
+recently evicted while it holds cold data, which is why it was written
+back.
 
-Add the power-limits node so the qcom_spel driver can bind to it via
-the qcom,glymur-spel compatible.
+Keep the displaced shadow in the buffer's folio->index field, which
+nothing uses while the folio sits in the swap cache unmapped: it has no
+->mapping, and its swap entry lives in ->swap. When the folio leaves the
+swap cache, give that shadow back to the slot instead of minting a new
+one.
 
-Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+But folio->index of an unmapped swap cache folio is not always free: a
+folio shmem swapped out keeps its file offset there. So use a tag on
+bit 63 of folio->index, which a shmem file offset cannot reach on
+64-bit. To make room for the tag without reserving a bit of the shadow,
+i.e. without requiring that its bit 63 is never set, store the shadow
+shifted right by one: as an xarray value, its bit 0 is always set, so
+dropping it loses nothing.
+
+On 32-bit, a file offset can use every bit of folio->index, so the
+shadow is not kept there. UFFDIO_MOVE can still discard the kept shadow,
+and shmem zone replacement still does not transfer the refault state.
+
+Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
+Suggested-by: Kairui Song <ryncsn@gmail.com>
+Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
 ---
- arch/arm64/boot/dts/qcom/glymur.dtsi | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/memory.c     |  2 ++
+ mm/shmem.c      |  2 ++
+ mm/swap.h       | 28 ++++++++++++++++++
+ mm/swap_state.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++---
+ mm/swapfile.c   |  2 ++
+ mm/vmscan.c     |  3 +-
+ 6 files changed, 108 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 9cb7506656fb..a4dfa01e55f0 100644
---- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-@@ -6302,6 +6302,16 @@ spmi_bus2: spmi@c448000 {
- 			};
- 		};
+diff --git a/mm/memory.c b/mm/memory.c
+index 94b0b1921f54..a449856cf31e 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5154,6 +5154,8 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+ 		goto out_page;
+ 	}
  
-+		power-limits@ef3b000 {
-+			compatible = "qcom,glymur-spel";
-+			reg = <0x0 0x0ef3b000 0x0 0x1000>,
-+			      <0x0 0x0ef3d000 0x0 0x1000>,
-+			      <0x0 0x0ef3e000 0x0 0x1000>;
-+			reg-names = "config",
-+				    "constraints",
-+				    "nodes";
-+		};
++	swap_cache_folio_swapin(folio);
 +
- 		tlmm: pinctrl@f100000 {
- 			compatible = "qcom,glymur-tlmm";
- 			reg = <0x0 0x0f100000 0x0 0xf00000>;
-
+ 	/*
+ 	 * KSM sometimes has to copy on read faults, for example, if
+ 	 * folio->index of non-ksm folios would be nonlinear inside the
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 2875c90db9aa..1ff345212698 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2656,6 +2656,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	 */
+ 	arch_swap_restore(folio_swap(swap, folio), folio);
+ 
++	swap_cache_folio_swapin(folio);
++
+ 	if (shmem_should_replace_folio(folio, gfp)) {
+ 		error = shmem_replace_folio(&folio, gfp, info, index, vma);
+ 		if (error)
+diff --git a/mm/swap.h b/mm/swap.h
+index 778c0b2c10bf..5f85e44ccffc 100644
+--- a/mm/swap.h
++++ b/mm/swap.h
+@@ -319,6 +319,7 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t target_entry, gfp_t gfp_mask,
+ struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
+ 						 struct mempolicy *mpol,
+ 						 pgoff_t ilx);
++void swap_cache_folio_swapin(struct folio *folio);
+ /* Below helpers require the caller to lock and pass in the swap cluster. */
+ void __swap_cache_add_folio(struct swap_cluster_info *ci,
+ 			    struct folio *folio, swp_entry_t entry);
+@@ -358,6 +359,24 @@ static inline bool swap_entry_synchronous(struct swap_info_struct *si,
+ 	       zswap_is_present(entry, 1);
+ }
+ 
++/*
++ * Tags the shadow kept in folio->index by a swap cache folio not allocated by
++ * a swap-in, such as the zswap writeback buffer.
++ */
++#define SWAP_SHADOW_TAG	BIT(BITS_PER_LONG - 1)
++
++/* Only if a shmem file offset left in folio->index cannot reach the tag. */
++static inline bool swap_cache_keeps_shadow(void)
++{
++	return (MAX_LFS_FILESIZE >> PAGE_SHIFT) < SWAP_SHADOW_TAG;
++}
++
++static inline bool swap_cache_folio_has_shadow(const struct folio *folio)
++{
++	return swap_cache_keeps_shadow() && folio_test_swapcache(folio) &&
++	       !folio->mapping && (folio->index & SWAP_SHADOW_TAG);
++}
++
+ #else /* CONFIG_SWAP */
+ 
+ static inline struct swap_cluster_info *swap_cluster_get_and_lock(
+@@ -480,6 +499,15 @@ static inline void swap_cache_del_folio(struct folio *folio)
+ {
+ }
+ 
++static inline bool swap_cache_folio_has_shadow(const struct folio *folio)
++{
++	return false;
++}
++
++static inline void swap_cache_folio_swapin(struct folio *folio)
++{
++}
++
+ static inline void __swap_cache_del_folio(struct swap_cluster_info *ci,
+ 		struct folio *folio, swp_entry_t entry, void *shadow,
+ 		bool swapout)
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 5ccd93946132..a95f6c61ff7a 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -269,6 +269,15 @@ void __swap_cache_add_folio(struct swap_cluster_info *ci,
+ 	lruvec_stat_mod_folio(folio, NR_SWAPCACHE, nr_pages);
+ }
+ 
++static void *swap_cache_folio_take_shadow(struct folio *folio)
++{
++	unsigned long val = folio->index & ~SWAP_SHADOW_TAG;
++
++	folio->index = 0;
++
++	return (void *)((val << 1) | 1);
++}
++
+ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
+ 				      struct folio *folio,
+ 				      swp_entry_t entry, void *shadow)
+@@ -284,6 +293,10 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(folio_test_writeback(folio), folio);
+ 
++	/* A writeback folio gives the slot back the shadow it displaced. */
++	if (swap_cache_folio_has_shadow(folio))
++		shadow = swap_cache_folio_take_shadow(folio);
++
+ 	si = __swap_entry_to_info(entry);
+ 	ci_start = swp_cluster_offset(entry);
+ 	ci_end = ci_start + nr_pages;
+@@ -469,6 +482,9 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
+ 	if (unlikely(!folio))
+ 		return ERR_PTR(-ENOMEM);
+ 
++	/* See swap_cache_folio_has_shadow(): the allocator leaves it as is. */
++	folio->index = 0;
++
+ 	/* Double check the range is still not in conflict */
+ 	spin_lock(&ci->lock);
+ 	err = __swap_cache_add_check(ci, targ_entry, nr_pages, &shadow, &memcg_id);
+@@ -581,7 +597,9 @@ struct folio *__swap_cache_alloc_folio(swp_entry_t targ_entry, gfp_t gfp,
+  *
+  * Like __swap_cache_alloc_folio() for an order-0 folio, but for a folio that
+  * is not a swap-in, such as the buffer zswap writeback writes the slot's data
+- * out from: its refault is not evaluated.
++ * out from: its refault is not evaluated, and the folio keeps the shadow it
++ * displaced in folio->index, which goes back to the slot when the folio leaves
++ * the swap cache, or to the refault of a swap-in that finds it.
+  *
+  * Context: Caller must protect the swap device with reference count or locks.
+  * Return: Returns the folio if allocation succeeded and folio is in the swap
+@@ -591,8 +609,15 @@ struct folio *__swap_cache_alloc_folio_norefault(swp_entry_t entry, gfp_t gfp,
+ 						 struct mempolicy *mpol,
+ 						 pgoff_t ilx)
+ {
+-	return __swap_cache_alloc(__swap_entry_to_cluster(entry), entry, gfp, 0,
+-				  NULL, mpol, ilx, NULL);
++	struct folio *folio;
++	void *shadow;
++
++	folio = __swap_cache_alloc(__swap_entry_to_cluster(entry), entry, gfp, 0,
++				   NULL, mpol, ilx, &shadow);
++	if (!IS_ERR(folio))
++		folio->index = SWAP_SHADOW_TAG | ((unsigned long)shadow >> 1);
++
++	return folio;
+ }
+ 
+ /**
+@@ -608,6 +633,10 @@ void swap_writeback_dropbehind_folio(struct folio *folio)
+ 
+ 	folio_lock(folio);
+ 
++	/* A swapin took the folio over and added it to the LRU itself. */
++	if (!folio_test_dropbehind(folio))
++		goto out;
++
+ 	/* The folio was allocated off the LRU and nothing re-adds it here. */
+ 	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
+ 
+@@ -629,14 +658,53 @@ void swap_writeback_dropbehind_folio(struct folio *folio)
+ 		/* Raced: the folio is now owned by the swapin; put it back. */
+ 		folio_clear_dropbehind(folio);
+ 		folio_add_lru(folio);
++		/*
++		 * A swap-in waiting on the folio lock can only isolate the
++		 * folio, to evaluate its refault, once it is out of this
++		 * CPU's LRU batch.
++		 */
++		if (swap_cache_folio_has_shadow(folio))
++			lru_add_drain();
+ 	}
+ 
+ 	mem_cgroup_put(memcg);
+-
++out:
+ 	folio_unlock(folio);
+ 	folio_put(folio);
+ }
+ 
++/**
++ * swap_cache_folio_swapin - handle a swap cache folio found by a swap-in
++ * @folio: the swap cache folio the swap-in found
++ *
++ * A folio that was not allocated by a swap-in, such as the one zswap
++ * writeback writes a slot out from, can keep the shadow it displaced from the
++ * slot in folio->index, see swap_cache_folio_has_shadow(). A swap-in that finds
++ * such a folio takes the shadow and evaluates the refault from it, as it would
++ * have for a folio it allocated. A folio still kept off the LRU as dropbehind
++ * is then added to the LRU, after the refault is evaluated, as any swap-in
++ * does. The refault of a folio already on the LRU goes through
++ * workingset_refault_lru_managed() instead.
++ *
++ * Context: @folio must be locked.
++ */
++void swap_cache_folio_swapin(struct folio *folio)
++{
++	void *shadow = NULL;
++
++	if (swap_cache_folio_has_shadow(folio))
++		shadow = swap_cache_folio_take_shadow(folio);
++
++	if (folio_test_dropbehind(folio)) {
++		folio_clear_dropbehind(folio);
++		if (shadow)
++			workingset_refault(folio, shadow);
++		folio_add_lru(folio);
++	} else if (shadow) {
++		workingset_refault_lru_managed(folio, shadow);
++	}
++}
++
+ /*
+  * If we are the only user, then try to free up the swap cache.
+  *
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index d59fa8220862..b778b375d955 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -2574,6 +2574,8 @@ static int unuse_pte(struct vm_area_struct *vma, pmd_t *pmd,
+ 		return 0;
+ 	}
+ 
++	swap_cache_folio_swapin(folio);
++
+ 	swapcache = folio;
+ 	folio = ksm_might_need_to_copy(folio,
+ 				       folio_file_page(folio, swp_offset(entry)), vma, addr);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 3db55735b862..2ded41f9c92f 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -692,7 +692,8 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 	if (folio_test_swapcache(folio)) {
+ 		swp_entry_t swap = folio->swap;
+ 
+-		if (reclaimed && !mapping_exiting(mapping))
++		if (reclaimed && !mapping_exiting(mapping) &&
++		    !swap_cache_folio_has_shadow(folio))
+ 			shadow = workingset_eviction(folio, target_memcg);
+ 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
+ 		swap_cluster_unlock_irq(ci);
 -- 
-2.43.0
+2.53.1-Meta
 
