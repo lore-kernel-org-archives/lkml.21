@@ -1,53 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001224;
-	b=YMy33FeQre+z7DAOwWI/1Pbpjq4plZDbM8bwwBqR7+Wev3vRQe+KW8bDVNvlEGtEteyg
-	 GSQXz6OpOkAVxxdQL4sPVSLA6lezJCp86br2aLu536uS+0IcFzFyyNmdo5gdIWeAVQ0Mk
-	 lLYjvVkxq+vWjOBDeJEZ559gwcz8Wa+DS8iR1aA6SSLk7x2lEtwuqaBzP+sFvYWu9bH6z
-	 NsUc/cyXFxm96H2WKnQgQb1Z1CrowT9rc1tRyuGK3iK/DhYLfGVEyF/Fyh8n+eMrBbd50
-	 rSjCNTTs7TCdXc+LxpvSo+3LobGFenedAn5nC5VqJDJXEfjmEa6L6MCoU8F38EuCTCQ==
+	t=1797001235;
+	b=fGRfQNyi5+RUj1Ezgq03pzQFeWMcarBeFCFOMFqV6ynAI5JLqvweQaynnQX37gh4ZWLy
+	 uK9QEoxzvYdb98AZ8SJFeqjsIYr/H7nNPAeKAi15xoLsxRT0oK8KH0IbAeQETDiFVMZes
+	 hbEro4wpazl2jSbp5jkqx6Z79K7nR4+givmmEzSNXkpBitG1Kr7UBVMZMIcz5JyWwGHOJ
+	 vdU9NFw/i9GVx/04UEHgvmizHwTfHVDKVDaNbF+HrkqYa3SkJmQtFYjVToZ8hvb466Nqh
+	 lddUseLcroczADPTAVsXEpu1eWv6NQ6P+487kxCM5gq4n0T0PPw6y7r3U72dI0JHusQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001224;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=m3BxHaiNmalnwhfZc7tOsYT6WdKxRRJ4jIIcnuHJZDQ=;
-	b=4E5MlMDwiiQBE4m2C7JWUfh8x5W58O/RblYLgBDWNaoNfAzQmQXdUjMJ8wwDx/KRTqPY
-	 eylQR9kDekC65xJgWAb9eaxBmFd8jDrIEWPan644+mN5+0QA5nmFZJByYShUCS51s4e5v
-	 OrK2wmgD+FATcVcp2TzhhGdAqNyfnDav7SoMYU5RrXH46ss3hS9Wwt/tPzi/79tMiR/AJ
-	 oHw2yodNF2/hdfSePPqe6DsdRrHxvXho9TbnnyOaewFcpBQDQ54SCqxo9/EpFdZWROG2G
-	 wNrw6eTUE+t0VQ9qefzsA349jQqs+UA8GWxgsIKLkHA+a0x6LcwBqaEV+eHRRj/Te3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001235;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=VHWlTYQ9YFmDFLKiKcLVBffPs1rAkJufsw3LHB9Owws=;
+	b=nW5AAeXNnYXcXptppUNB8i9SM1WSViGY8gM7mfCmBDnajGUFKHvM5tA+unjXm+XUDstj
+	 1nUqcA+EHqmIg9BE/SidV/Fy4lRh/aU8UJHhHNDVcHo7DnqETSypBFgMKd9rvooS2Otga
+	 jwY0UYiJULcMhI1jFYKYpZx4LxX7T6i0lDeEV8PPCrgiwgsLqsZhlDbk0Cy5Gwvx60csA
+	 ulHoWZGJfQEV7/6/ea7FsmKhj5IlTaVp0r7f9e9xD0l5dZkPVLD8kLJfOZ1Ke66fONx4c
+	 0BtrCVJ5tJMFVoLtyWJZFG1hW3htIRMo472fWUaS1fQjPPsSRgIshX+pdT8LaNwHswA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfVyOqQv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1mhSDaH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAFF606A329;
-	Fri, 11 Dec 2026 15:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6966C606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfVyOqQv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D61B1F01562;
-	Fri, 11 Dec 2026 15:00:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1mhSDaH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0123D1F01567;
+	Fri, 11 Dec 2026 15:00:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001224;
-	bh=m3BxHaiNmalnwhfZc7tOsYT6WdKxRRJ4jIIcnuHJZDQ=;
-	h=Date:From:To:Cc:Subject;
-	b=nfVyOqQvVEUjCYu/Uz1Z7P52pXA7Dve//rnKv2tBJ824RXG9fT42QkNscQIbN9Od8
-	 aq3YLlXziICgeDD/l+vJ1JaI4YEDxm6R6A9Bg2BW9DL/NGbcBiocwdTB6U3zCq40oy
-	 jW196u+XyIg/nWmQ8F18BCchBVHn9DkLTE6dxEn8V3BQj5MVfyQdqCIFOI+KHiO5l1
-	 KxyQSr0aPoaM1ZsSGaGcNmfkuBVPQUKaPibhshGqTGGp/6pe78mlLMervABpmJilnu
-	 8ZeFRwmYwS8KCTDf9tJ+6Smtm5u3Am68fs5D0XOiZ0M/dHXPSMxceoksrR0EgB63lu
-	 92e4C4OUNqLsQ==
-Date: Fri, 11 Dec 2026 15:00:20 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Joseph Telaak <joseph@telaak.dev>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: linux-next: manual merge of the pinctrl tree with the mips tree
-Message-ID: <axwQBFh2iXtQodrn@sirena.org.uk>
+	s=k20260515; t=1797001235;
+	bh=VHWlTYQ9YFmDFLKiKcLVBffPs1rAkJufsw3LHB9Owws=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Y1mhSDaH9FcVD0hEyJDyRTho3Q8FKgDhSNNk0swWMZ5q8AB4OmDgF0/+MF4C8cKgi
+	 udMvwzKJUSQXka304aXRjj+IY+kt9rZ1aeK1WlA69DP8L6b0zP65qlPHeeP8A87Vu/
+	 bGMYccn33uu+SIssa47Y8RAPLozSDKeN+pSzVvbFD/iy2d5vZptDr5w7NNTlOEaXes
+	 +HuDanSwfBLKhKFftqWz0flxZyNGrXXrHwuIDH5GuSe7+jyUFz8vYoBKzmlHwAIR3q
+	 cJVLwyPqzzzPJLaf7Ror3BojeELbghQ2V6lLv9kcr6BBYmNODTziKtSbnm4RQoOznm
+	 9/srktRjFfDFg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 72F2F780043;
+	Fri, 11 Dec 2026 10:00:34 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Fri, 11 Dec 2026 10:00:34 -0500
+X-ME-Sender: <xms:EhAca9JXh7pEuPFgKNdEWPfrHyDTzZQFxhjeB42zwcldl4f4ZbLUWQ>
+    <xme:EhAcaz_krfGzK0QKr8ic0q6IjE5TMkJVti8mGAVZaj-MpugWMUWMnA0qYr3x1BbwF
+    b-Ab1an8LfC6E8Q4hsnjJ5tQpCj9pI69u_yuU6RkzyX0bkuL4wxmpQ3>
+X-ME-Proxy-Cause: dmFkZTE6LTSrlxjpjvH4W9TTlpDwPGT2cZULKjR9g6vj9TEjhiucPbF8SGmvaNtkJO8cgC
+    ZRqjMXrYDEU+JT6AftO1+JbPpdSA1ItvbnppoA3DSCfPLTKc54kxBa9/JHuzjVLvVPqejH
+    WLiYK+qWIhfr8l2bvbzhzRe5AvM6kGNYrXcH7b+dQzQ7nB/55hfy8nzJTwiJ8k5fcEmjDB
+    5BDldBMONJLdmhbuviNkGeHHHmlbl9DSpHiLRqXiT/6lUpQGo2ILwLnYCHpjv9o1xjOgKL
+    RQzEhXA2Jcu9ulMUVH2c+WKstqs7dyn8ru5jd3705FFpJVnuzW1x98VbJFVJlcJqUSmgil
+    wDNH8GGqu5dL9kUH8QRLn7Reus/uN3qA6pZbmnq+li+D3rFLBjipmIpAON3papJnRiBTqQ
+    WRCLtaFG13uw/OHdUwDaMTL/9lKA3UdqL4QQ9Y1aez+0RnUHTMREy1ZjX6Gp1t4ki2ZHKI
+    D6RRqthVH/chmlD3P/tlLehOG5sB+vJCf2MC9u0vUlvQsqISCeP6WZphcDtmJ3fkovMmZL
+    9TMNJ+oepLACF+ozudWX2/y4pCBY54K9u0BiLNMTDrR54WenQzkdXya5yaNOtgo42QGTUE
+    9QMHneqmguSk0UHKFXh+yCLfagSxm5R/JtMVqoXuSAtJ283s7KCQvE+FaINg
+X-ME-Proxy: <xmx:EhAca8OS4aygqBFmCVl8ofWTflTqTxZw7h-L6iblKc8NOmXc5GhLoQ>
+    <xmx:EhAcazYiVd8Xq7MQbW6hsqns19b-9TQL8BlTslLvgw3UDaDvP4z6yA>
+    <xmx:EhAcazCFp1JlLqXqlqjzoVOKmScFqPh1wU8DeZkFSBy-5UG8oBLDeg>
+    <xmx:EhAcaxGlznE9tAUtJBnweOagITY573un_tkg3HLokNjELfwa9VUBFQ>
+    <xmx:EhAca-OYoCEhvugy9Ogaz9KlS4zpC4e4zyToZyM-6vkrT7Z8O2I9orIv>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 20AE4F60088; Fri, 11 Dec 2026 10:00:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,83 +77,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2MrsxRVVeDREkv9+"
-Content-Disposition: inline
+X-ThreadId: AnsYoT6QckK7
+Date: Fri, 11 Dec 2026 10:00:13 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: "Keith Busch" <kbusch@kernel.org>, "Sagi Grimberg" <sagi@grimberg.me>,
+ "Jens Axboe" <axboe@kernel.dk>, linux-nvme@lists.infradead.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>, "Josef Bacik" <josef@bacik.io>,
+ "Hannes Reinecke" <hare@kernel.org>, linux-kernel@vger.kernel.org,
+ "David S . Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
+ netdev@vger.kernel.org
+Message-Id: <bb67cee6-3294-4556-82c1-fbba56794847@app.fastmail.com>
+In-Reply-To: <20261211064715.GC26950@lst.de>
+References: <20261210192717.31744-1-mason@kernel.org>
+ <20261210192717.31744-2-mason@kernel.org> <20261211064715.GC26950@lst.de>
+Subject: Re: [PATCH 1/3] nvme-tcp: copy data if splicing it fails
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
+On Fri, Dec 11, 2026, at 1:47 AM, Christoph Hellwig wrote:
+> On Thu, Dec 10, 2026 at 02:43:02PM -0500, Chris Mason wrote:
+>> nvme-tcp corrupts data on disk when writing a page that has reached the
+>> folio refcount limit.
+>> 
+>> TCP refuses to splice such a page, so nvme-tcp sends the PDU header but
+>> not the data:
+>> 
+>>     nvme_tcp_try_send()
+>>       nvme_tcp_try_send_cmd_pdu()   /* sends the header */
+>>       nvme_tcp_try_send_data()
+>>         tcp_sendmsg()
+>>           skb_splice_from_iter()    /* -EFAULT */
+>>       nvme_tcp_fail_request()
+>> 
+>
+>>  		bvec_set_page(&bvec, page, len, offset);
+>>  		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
+>>  		ret = sock_sendmsg(queue->sock, &msg);
+>> +		if (unlikely(ret == -EFAULT && !copy)) {
+>> +			/* TCP can't take a page reference, so copy the data */
+>> +			copy = true;
+>> +			continue;
+>
+> Meh.  We really need to fix this shit in the networking core.
+>
+> The callers literatelly do not give a f**k if the underlying code does
+> zero copy or not.  We just need a notification through say
+> kiocb->ki_complete when it's done.  This whole mess of networking core
+> randomly refusing operations for no good reason just creates masses of
+> boilerplate code and bugs in the callers.
+>
+> I guess until we get this sorted we'll have to live with a fix like
+> yours, but this really sucks and probably shows up in tons of other
+> callers as well.
 
---2MrsxRVVeDREkv9+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+I'll do a search for similar problems and see if I can mock up a networking
+side fix.
 
-Hi all,
-
-Today's linux-next merge of the pinctrl tree got a conflict in:
-
-  MAINTAINERS
-
-between commit:
-
-  28a75aacc4d85 ("dt-bindings: mips: Add Siflower SF19A2890 based boards")
-
-=66rom the mips tree and commit:
-
-  39945b2be2324 ("dt-bindings: pinctrl: Add Siflower SF19A2890 pin controll=
-er")
-
-=66rom the pinctrl tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc MAINTAINERS
-index ec42531344b24,fd455958fe721..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -26192,16 -25790,13 +26205,23 @@@ N:	sifiv
-  K:	fu[57]40
-  K:	[^@]sifive
- =20
-+ SIFLOWER SF19A2890 PINCTRL DRIVER
-+ M:	Joseph Telaak <joseph@telaak.dev>
-+ L:	linux-gpio@vger.kernel.org
-+ S:	Maintained
-+ F:	Documentation/devicetree/bindings/pinctrl/siflower,sf19a2890-pinctrl.y=
-aml
-+ F:	drivers/pinctrl/pinctrl-sf19a2890.c
-+=20
- +SIFLOWER SF19A2890 SOC SUPPORT
- +M:	Joseph Telaak <joseph@telaak.dev>
- +L:	linux-mips@vger.kernel.org
- +S:	Maintained
- +F:	Documentation/devicetree/bindings/mips/siflower.yaml
- +F:	arch/mips/boot/dts/siflower/
- +F:	arch/mips/configs/sf19a2890_defconfig
- +F:	arch/mips/include/asm/mach-siflower/
- +N:	sf19a2890
- +
-  SILEAD TOUCHSCREEN DRIVER
-  M:	Hans de Goede <hansg@kernel.org>
-  L:	linux-input@vger.kernel.org
-
---2MrsxRVVeDREkv9+
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscEAMACgkQJNaLcl1U
-h9B8rgf+MAbPkAuLjtqc5Ree/JZQfTn/x11R8DnUSE2pn1luR+9E8eIqVokU3C/I
-6j0jeR53M+xh3j/IrtEAB+EZ/gL4obdD5e9e/ToxyL5OOGqvWJoU6kSL74eBL3y7
-ifrjB2Ea6f/gWBtBOGpK1mMqfsedtmnMjV4tHU88D433ir4JRKu2FyQbDwUf00BG
-XS177lbsVB/mZ8dn07IZ/7qIrvPz/aA1Re9SdM8709CHTlTgimMtOhwFSJH5MF42
-ggWY4eDusP2W8zw/3DCwbsc/YrmcasY0RL/Ey+1ahvAbOrHzwmsO0tRZcvIbzQ5i
-VqSnHOYodNMWQj91mEb2DsJ8pzewIg==
-=hl0j
------END PGP SIGNATURE-----
-
---2MrsxRVVeDREkv9+--
+-chris
