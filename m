@@ -1,78 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002758;
-	b=Amcqw+QkvyWpgecHooH2dXiE6POzDo75Eru2wglpsl/oCcN1T+CwMdtsTuWHT4YIk1/Q
-	 HThQ1rEGk0VsPRhwRZ4n2BOR5zsNgEKiUjQT+GZ2azeipy0MH4M3Ohc1QoSDq2Jzt+iZq
-	 aY6wDih33SDZPv/NIAFsxdO7AQuOJ57xwh/VVJ16W7OnenwiF3OJu/Xl/Qp7jzlNZTGbB
-	 jXAlhM6hsovwEqtsjqRZbb/EaR0q/KxgQ+RsuE7Piain9aolTP2JNlW8w2l3i2otSHAOL
-	 EUzujYVUAyYhWTGVr9MmVHK6m86H2PLni1XT1Bz7jN2kG7LS94ozoNWTdBL4v/1bxjg==
+	t=1797002759;
+	b=OEHZlAv1U68JJj5quhABcCosZSUZvWfKqek1K9Gpjb2e/LesQil4Dz1BWXVMvxQ+HB9s
+	 DsHwhttnMIxoygfF0wOVXm81KGbIsJZ89mBoD901gRtLbLlFvDapIJMQqXmKCoAHeYQwz
+	 Ot5yQLKt5qS/xZ9rpCF4MhLl7+RAcC9AEwxkVrfAnXaLqqLYBSqqhwvVJzdmH7tO/0qNn
+	 2uwzfyVX7mfp8x9ID3wtDYIsHldPMH84wy7+BY7854I8uKXS/n6coyvAdEndKAz1kSUSl
+	 xCZZO+OPBd8K5SZqBNWf48X40uEKsaudF7ustTvPkZ9uBXxlPYsBC9KORCSJQOsM7GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002759;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=EaBcmx0zvGbRxXe4zklUKDgIw0uAr1yvMfSD0yy5HLk=;
-	b=NuOS6vKu8J6r6jeREMG1RwU7o8d7LG+ngicjkSyrrPETlIlhNIj6MX86GoZME/DchbNK
-	 BOucvjmmHfs3kRqq/IafiTP5xnWtTtvwF1O+hR4YRmIc/wBG2WOp25eabWq8X+a4hhUPD
-	 Ee3EeLKvqnWbSDSbftFzW7ozUSb+FU8e9FfO1gSGmJkrK2fxU8nzZ06kJsbGIwkkx9ecF
-	 9/gfHo5GlW2ICga2l0gsz0DdNQnPHeyb9WzquUfTjfz5xxDCiMVMalVNJJOWpYLoezpHo
-	 Ov6cIrSl4GD9fQn9OmCyefDibe/FSCnz2HR8dEVJshHQYPB+LxyhD3pjMKJxTkApKkQ==
+	bh=dSy/CSk7LpB/faMeUq3aIt6ZfEwnjnNgCmCTvkSiNYY=;
+	b=ogYvx5yAfYtu4C3d0nwE8/90027iXybLmL8gOEVz1aXb9pezu9VPPs33MqA3mIZ2T2dh
+	 W7uMQhbIErhP4+s1xhc+5A8EWJ9upWr2xSuX2YSxNN/XS3QZ+pYtHj79E2Nv73h8yded+
+	 I/soVLCuXnoiZFl4pYy16NeRJOh2m6jZYUDYYi93WrwAfsHDbECE7UO720DHnwTykxUUf
+	 1hfKaezbLm6AqKoDOowECLP91+IPvotcYkOMv4Wc1vP7otgozqybItu6PlahBOxkkNfAv
+	 sdHfRyZDNUtir+KWV2PSrnEsqXW5JS5Bw22POqLqFxFIonhIPE2nW4Jf+tGTZemNzCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WOUglkto;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="P7J/Ei+F";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=sjRiiv4c;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="w/6t0pUO";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD54606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763C8606A330;
 	Fri, 11 Dec 2026 15:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD54606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763C8606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WOUglkto;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=P7J/Ei+F
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=sjRiiv4c;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=w/6t0pUO
 Date: Fri, 11 Dec 2026 15:25:56 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797002756;
+	s=2020; t=1797002757;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EaBcmx0zvGbRxXe4zklUKDgIw0uAr1yvMfSD0yy5HLk=;
-	b=WOUglktoaGMDHUUNn8CjpCpyHDa4HjXmqb6kyRW0QsDzy5uAW4RrmoxxRwRiq4vY5c6Kee
-	aaRYyP48cNHyBLHRbXRkVQWGYFeDVAbKfsyfnjm9t0Q8/5nj3YwQXtyYqMeQ2ARtgVx7fG
-	8Vbe2KUFMzLnJ1m8je9HFFLs8paQCZ2unqHovXG07nW7ddvnJVWwMkETBJMRwWbek84suj
-	AfwZTf4WO7hXmHkeVJ0kJbH1bNSNE/juCRnuXnp/dm4OGE1/eaPdemuD8xuIgscyzWWknc
-	Qqs8pPXMiaxcZk/079mzhD8jW/Ndkj7HOb+F1uMYlPjqm3NHDAW1/0sJKbpPag==
+	bh=dSy/CSk7LpB/faMeUq3aIt6ZfEwnjnNgCmCTvkSiNYY=;
+	b=sjRiiv4cEMZ54wCGI8B/AmIcQxp4IRfOU/ZNSIQ5SJlH3uW0xurfut/34wooslwWW6Uuxp
+	Blg4iTBANNUGJ+omn5j9ESRzFJDxZ+1erV2p6RcYSkV/93jsuT+KiIkdKWnfkE3aarRH3c
+	RB5nGgaBHFyFjZn0LAxTM1A3wPH4q6fnXPKuxsfAHSh58xOZAxqAVyaJb7MML2GFMvlAm4
+	P+xRgvrXXP9NET3wDi4fq4lSwAeW5QTYx7ywdWQWCFjAFlgMQ2VxJOOb16Aj6YN+MRN3mF
+	kLrVAn9uh1FthOHq6xdDR3PONZLzCQgDO4TADSwnfBgUENlpK9lhdR/Wl2xRgA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797002756;
+	s=2020e; t=1797002757;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EaBcmx0zvGbRxXe4zklUKDgIw0uAr1yvMfSD0yy5HLk=;
-	b=P7J/Ei+FgqcVSpnbilQFADck+5MgjHVsSITyNZcT0CLkqCr6nNNX+ydSJImy4GWRVkUMi4
-	fTvJrBhjABrRfmBw==
-From: "tip-bot2 for Vishal Verma" <tip-bot2@linutronix.de>
+	bh=dSy/CSk7LpB/faMeUq3aIt6ZfEwnjnNgCmCTvkSiNYY=;
+	b=w/6t0pUOby3V4DkoYPCB9kgBqA7/ClV1xohx0xYGOgHknNI8b4ZFKTLY9cM5kqJJPbUvf6
+	qMOE/Uzm0A8fULDQ==
+From: "tip-bot2 for Chao Gao" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: x86/tdx] x86/tdx: Move port I/O definitions to a shared header
-Cc: Vishal Verma <vishal.l.verma@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Nikolay Borisov <nik.borisov@suse.com>,
- Rick Edgecombe <rick.p.edgecome@intel.com>, x86@kernel.org,
+Subject: [tip: x86/tdx] x86/tdx/seamldr: Support multiple sigstruct pages
+Cc: Chao Gao <chao.gao@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
-References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
+In-Reply-To: <20261210135704.43196-10-chao.gao@intel.com>
+References: <20261210135704.43196-10-chao.gao@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,7 +78,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179700275621.3159326.11608440405266413142.tip-bot2@tip-bot2>
+Message-ID: <179700275678.3159326.7409095551134132450.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -92,110 +88,85 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the x86/tdx branch of tip:
 
-Commit-ID:     a62b1bc3391a06087a33b9299c72ee35dbbf2e0f
-Gitweb:        https://git.kernel.org/tip/a62b1bc3391a06087a33b9299c72ee35dbb=
-f2e0f
-Author:        Vishal Verma <vishal.l.verma@intel.com>
-AuthorDate:    Wed, 02 Dec 2026 12:59:35 -07:00
+Commit-ID:     155637470419b8c5f8cee1561c34c3b3bd6a0de3
+Gitweb:        https://git.kernel.org/tip/155637470419b8c5f8cee1561c34c3b3bd6=
+a0de3
+Author:        Chao Gao <chao.gao@intel.com>
+AuthorDate:    Thu, 10 Dec 2026 05:56:54 -08:00
 Committer:     Dave Hansen <dave.hansen@linux.intel.com>
-CommitterDate: Fri, 11 Dec 2026 07:02:21 -08:00
+CommitterDate: Fri, 11 Dec 2026 07:02:20 -08:00
 
-x86/tdx: Move port I/O definitions to a shared header
+x86/tdx/seamldr: Support multiple sigstruct pages
 
-In preparation for adding a 'tdx' option for early_printk which uses
-direct TDVMCALLs for I/O, factor out the PORT_READ and PORT_WRITE
-definitions from arch/x86/coco/tdx/tdx.c into
-arch/x86/include/asm/shared/tdx.h, and namespace them with 'TDVMCALL_'.
+TDX module sigstructs are limited to 4KB. Each update image carries a
+sigstruct, which is handed to P-SEAMLDR in 'struct seamldr_params' along
+with the module binary. The structure has room for the physical address of
+only one sigstruct page.
 
-The decompressor also used 0/1 literals in its tdx_io_{in,out} helpers -
-switch those to use the new definitions.
+TDX modules are moving to a post-quantum signature algorithm. Its
+signatures are far larger than the ones in use today, so the sigstruct no
+longer fits in 4KB.
 
-Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
+The P-SEAMLDR ABI was extended to take up to four sigstruct pages. The
+physical addresses of the three added pages go in new fields that follow
+the existing one, in space that was reserved. P-SEAMLDR allows these fields
+to be non-zero only if the 'version' field of the structure is set to 1.
+
+Grow sigstruct_pages_pa_list[] to four entries to match. In anticipation of
+this change, the list is already filled in a loop, so filling the new
+entries needs no new code.
+
+Use version 1 only when the sigstruct spans more than one page. Old
+P-SEAMLDRs reject version 1, so this keeps today's modules working on them.
+P-SEAMLDR enumerates its support for version 1 with a feature bit. Do not
+query it. Userspace selects the update image and is responsible for
+ensuring the module is compatible with P-SEAMLDR.
+
+Note that in Linux kernel uABI design, reusing a field that was reserved
+and had to be zero normally needs no flag or other opt-in. The P-SEAMLDR
+ABI is a bit odd in bumping the version for this.
+
+Signed-off-by: Chao Gao <chao.gao@intel.com>
 Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
-Reviewed-by: Rick Edgecombe <rick.p.edgecome@intel.com>
-Link: https://patch.msgid.link/20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5=
-ae3a85d@intel.com
+Link: https://patch.msgid.link/20261210135704.43196-10-chao.gao@intel.com
 ---
- arch/x86/boot/compressed/tdx.c    | 4 ++--
- arch/x86/coco/tdx/tdx.c           | 8 ++------
- arch/x86/include/asm/shared/tdx.h | 6 ++++++
- 3 files changed, 10 insertions(+), 8 deletions(-)
+ arch/x86/virt/vmx/tdx/seamldr.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/boot/compressed/tdx.c b/arch/x86/boot/compressed/tdx.c
-index 8451d6a..ed278ba 100644
---- a/arch/x86/boot/compressed/tdx.c
-+++ b/arch/x86/boot/compressed/tdx.c
-@@ -22,7 +22,7 @@ static inline unsigned int tdx_io_in(int size, u16 port)
- 		.r10 =3D TDX_HYPERCALL_STANDARD,
- 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
- 		.r12 =3D size,
--		.r13 =3D 0,
-+		.r13 =3D TDVMCALL_PORT_READ,
- 		.r14 =3D port,
- 	};
+diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
+index 7994c1d..1d87663 100644
+--- a/arch/x86/virt/vmx/tdx/seamldr.c
++++ b/arch/x86/virt/vmx/tdx/seamldr.c
+@@ -27,7 +27,7 @@
+ #define SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE	495
+ #define SEAMLDR_NR_PA_ENTRIES_TAIL_PAGE	511
 =20
-@@ -38,7 +38,7 @@ static inline void tdx_io_out(int size, u16 port, u32 value)
- 		.r10 =3D TDX_HYPERCALL_STANDARD,
- 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
- 		.r12 =3D size,
--		.r13 =3D 1,
-+		.r13 =3D TDVMCALL_PORT_WRITE,
- 		.r14 =3D port,
- 		.r15 =3D value,
- 	};
-diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
-index 2881420..271218c 100644
---- a/arch/x86/coco/tdx/tdx.c
-+++ b/arch/x86/coco/tdx/tdx.c
-@@ -24,10 +24,6 @@
- #define EPT_READ	0
- #define EPT_WRITE	1
+-#define SEAMLDR_MAX_NR_SIG_PAGES	1
++#define SEAMLDR_MAX_NR_SIG_PAGES	4
 =20
--/* Port I/O direction */
--#define PORT_READ	0
--#define PORT_WRITE	1
--
- /* See Exit Qualification for I/O Instructions in VMX documentation */
- #define VE_IS_IO_IN(e)		((e) & BIT(3))
- #define VE_GET_IO_SIZE(e)	(((e) & GENMASK(2, 0)) + 1)
-@@ -673,7 +669,7 @@ static bool handle_in(struct pt_regs *regs, int size, int=
- port)
- 		.r10 =3D TDX_HYPERCALL_STANDARD,
- 		.r11 =3D hcall_func(EXIT_REASON_IO_INSTRUCTION),
- 		.r12 =3D size,
--		.r13 =3D PORT_READ,
-+		.r13 =3D TDVMCALL_PORT_READ,
- 		.r14 =3D port,
- 	};
- 	bool success;
-@@ -702,7 +698,7 @@ static bool handle_out(struct pt_regs *regs, int size, in=
-t port)
- 	 * "TDG.VP.VMCALL<Instruction.IO>".
- 	 */
- 	return !_tdx_hypercall(hcall_func(EXIT_REASON_IO_INSTRUCTION), size,
--			       PORT_WRITE, port, regs->ax & mask);
-+			       TDVMCALL_PORT_WRITE, port, regs->ax & mask);
- }
+ #define SEAMLDR_ALLOC_TAIL_PAGES	15
 =20
- /*
-diff --git a/arch/x86/include/asm/shared/tdx.h b/arch/x86/include/asm/shared/=
-tdx.h
-index 56d7410..3d1656a 100644
---- a/arch/x86/include/asm/shared/tdx.h
-+++ b/arch/x86/include/asm/shared/tdx.h
-@@ -86,6 +86,12 @@
- #define TDVMCALL_STATUS_SUBFUNC_UNSUPPORTED	0x8000000000000003ULL
+@@ -50,7 +50,7 @@ struct seamldr_params {
+ 	u32	version;
+ 	u32	scenario;
+ 	u64	sigstruct_pages_pa_list[SEAMLDR_MAX_NR_SIG_PAGES];
+-	u8	reserved[104];
++	u8	reserved[80];
+ 	u64	module_nr_pages;
+ 	u64	module_pages_pa_list[SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE];
+ 	u64	next_pa; /* Points to the first tail page. */
+@@ -240,6 +240,12 @@ static void populate_seamldr_params(struct seamldr_alloc=
+ *sl_alloc,
+ 	struct seamldr_params *head =3D &sl_alloc->root;
 =20
- /*
-+ * TDG.VP.VMCALL<Instruction.IO> direction (passed in R13)
-+ */
-+#define TDVMCALL_PORT_READ		0
-+#define TDVMCALL_PORT_WRITE		1
-+
-+/*
-  * Bitmasks of exposed registers (with VMM).
-  */
- #define TDX_RDX		BIT(2)
+ 	head->version		=3D 0;
++	/*
++	 * Use version 1 only for multi-page sigstructs, to stay
++	 * compatible with old P-SEAMLDRs that lack version 1 support.
++	 */
++	if (sig_nr_pages > 1)
++		head->version	=3D 1;
+ 	head->scenario		=3D SEAMLDR_SCENARIO_UPDATE;
+ 	head->module_nr_pages	=3D mod_nr_pages;
+=20
