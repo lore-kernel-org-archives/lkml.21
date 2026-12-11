@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992280;
-	b=n8WZlO1jeoWfVK0QxArpEicK2HRM90kCRWjwg9itGEWMJg48oTA+7Op2dsEKLVnTvQM4
-	 nZ5MudWp8rC1DaEPgo9L6hLvU0PnkYOeDM9ttYHVhKRUxvxVGsKcnfUGAKTHsgeUiY4+s
-	 rseAdV87cvo/Hl2ZSCmgVOngtP0ux6Vj4pxFWKfJ+xtTNpRc0SFEAF+Rgm0juulAn8jA9
-	 ZJ27Ie52aA7qO8EKUtGxVoRXIDwUK/XEAWHYhsoEgDWhTm1PaK+s2jfZ4X5o17pacIeKq
-	 QFoD1sFr+KEsNsktOKhw5tZAM5ThL8t3dPCXdDqfQ0lHSzgQJXvxUAQWF72rXo/UYUg==
+	t=1796992289;
+	b=v91hdomYqEABfUInEgA0odv25cXe9EUxffZJYW9ZuOk2ZmX/2B6pwTaIVUFvmN+iK4tZ
+	 46sw7MbUyJS+MtS4pkSCxM8lWsfxWYIsEbK7xIhs7YQwtYczWUobofCSWcx9MM8wl+gS5
+	 /keItezsqWQz62QKY+EsRuMv8eZE1b3BCKVUWzChtJoIOrykCtnnqZnco4KzD+ZFec6Ml
+	 aTvFSm5M6nUj59E9/4YtiTlC7sGtSTUpMTYZ0dfDW4ymgI42S9WH/DgTr0IjuakvL/lO7
+	 AwoOCB6fHW4rK7e6I6VujeIwD2VC7f+xYnjhtt/NfobXRtq7+j5+XFllJYTNs3gNfuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992280;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
-	b=B6Hqp55dpkRQPMxXNRzR+9SFr7ySln6DIg2c6sArUU18x1v5V3KRIr+YjFEhKBHatBw7
-	 wLMvb7/yQYSJmY79UP61C0XNM4IPHL+3PsgR/kIvPoux4kUrmd4VKpqjtZDi6lbpy+uCr
-	 pMESUbyJiYtPBqxgdVH2ezPk4raCHJQR4whA/JlLhnhVuTh6PWiy+UEMxP/PLCFWJMRej
-	 TwP4p+LiVZYkF/PHNl8UnBSnHR8sqNmu4cXqILeHCzdAdG1MAgVBXeylpKhvEu2x0+pLJ
-	 2GZj57isi808DZoe+NNNg/RL+XpvceqDCZyUtjvAxJ5UXp4p8BGSnlXAt422G+GGc9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992289;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=+Wkml7xCYZWOlwJwtijlun4mKhxpFNcYai+twSNe3P4=;
+	b=FvE2g/lnrnGAfes3uGnOxccCOCfeK7CrHx6jyLVQoXezx36WMCwqgQxb+NWViIcVJAgm
+	 xO2/yrUj2mpIoBgLNqKTZRctTAXgNxp61UKgVgFDaJvt28P2qd7AAWyUXQQ+AVHdAbT2M
+	 5voOtkiOVZplEwEotQeOR/psR6hGsn+RlCQaUI0Ht2XJl26jHOZTUEsOUli2QIQDCdbH6
+	 8FX/hTAlVSSeOx4e8Lu7cnXT1l+n0b9osvxdVfFQO69ZCsHQiIxG9kNyO0N9zQNUqEEr7
+	 V3fYV1Cm3zWvyuTGs0HOjLMkXluLL5kav05wld9IVTItV1QgwkGktRwas9tWtjes5AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dawidwrobel.com;
-	spf=pass smtp.mailfrom=dawidwrobel.com;
-	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu;
-	arc=none smtp.remote-ip=185.70.43.17
-Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHZdrZWc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC014606A31D;
-	Fri, 11 Dec 2026 12:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC014606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5EF606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:31:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
-	s=protonmail2; t=1796992277; x=1797251477;
-	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=McqjV6QuYEleI2sYH+SburbWaDambnT77PdnDlQQpipr20fs5cXLlZ7tOKQDBLvCu
-	 RZ8HkuapHQ5kVEjK2r0abOunYBk4A2aUWM7nCd5UxrQR+hTjBM01nJvGwivj7miHGG
-	 foSIAm9LMoody8BLHvdtwoXZbc58Sno98TImqlpG5PCCyb8GiAVa0LrCUmD+xiljYo
-	 ejDucsD+Kvcx9B+OSLNHxawAKvbc8uM8UY614a5Z16sxYhzxqP+TvnVQ8G5oaYEUN9
-	 Cx71m6D0UJAZSu2YTEcLqDy0xrL9BF3KSe+PY549ND7Jp5IDNmN+ulNOz+mVYY/IhJ
-	 xdwD7efTjQ9dg==
-Date: Fri, 11 Dec 2026 12:31:13 +0000
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Manivannan Sadhasivam <mani@kernel.org>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Abel Vesa <abelvesa@kernel.org>
-From: Dawid Wrobel <me@dawidwrobel.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Kishore Batta <kishore.batta@oss.qualcomm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, Chris Lew <christopher.lew@oss.qualcomm.com>, Daniel J Blueman <daniel@quora.org>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC 2/7] bus: mhi: host: pci_generic: add a DT-selected flashless SDX55M profile
-Message-ID: <a21e0028-16c2-4351-be25-4571e2af71dd@dawidwrobel.com>
-In-Reply-To: <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
-References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com> <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com> <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
-Feedback-ID: 173987960:user:proton
-X-Pm-Message-ID: a8d7fbdd3ff2259eb392dadfb372d2537c9f8ddb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHZdrZWc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF121F0092B;
+	Fri, 11 Dec 2026 12:31:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796992288;
+	bh=+Wkml7xCYZWOlwJwtijlun4mKhxpFNcYai+twSNe3P4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=QHZdrZWcr7NYA2rAl6N7IQU7oyfVncczp8FBwWCJGj/+CEQTvYTG4MoyIztl2eKUF
+	 SRFfRo0z0ZJcdMfYKO9wjHJPDroE/Rx/fkUpp8ObB8NgswAeQ2rYyTa3DtNsF7nR29
+	 8B0I7dD1c6cQ/HRItIa4zmRr7wVH/BYS7dLT2YYEc5Xq2Y/jPU3oe9dHFMH9U8UzuS
+	 qDL/PocK8yqYU/ofn1iF/LU6EKk4Nt2qCSe29pdeXuJZI66d4tpc3PyK+XT2JjjJl8
+	 xbckbAJ2UOLS4l/Qdrc6NpJXGHm7PRnQCb5wfdYMJMXzjhtEs6VFQpZPrOkr6f0dGZ
+	 JUDmedYpvr1Ug==
+From: Christian Brauner <brauner@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Thomas Gleixner <tglx@kernel.org>, 
+ Andrea Calabrese <andrea.calabrese@amarulasolutions.com>, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201203145.299191-1-bradley.morgan@linux.dev>
+References: <20261201203145.299191-1-bradley.morgan@linux.dev>
+Subject: Re: [PATCH] signal: simplify next_signal()
+Message-Id: <20261211-gelingen-ankaufen-logbuch-9ef449e68d86@brauner>
+Date: Fri, 11 Dec 2026 13:31:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +61,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On 11.12.2026 13:18, Dawid Wrobel wrote:
-> On 11.12.2026 11:31, Konrad Dybcio wrote:
->=20
->> Can we not discern them by the fact that the flashless one requests
->> more images then? (i.e. runtime detection, no dt flag)
->=20
-> I think we learn about that too late, i.e. it shows its flashless nature
-> after sbl1, when it sends a Sahara HELLO, but for that to happen,
-> pci_generic first needs to set the SAHARA channels, etc.
->=20
+On Tue, 01 Dec 2026 20:31:45 +0000, Bradley Morgan wrote:
+> Well, next_signal() has a switch over _NSIG_WORDS that special cases
+> the 1 and 2 word signal sets, but the generic loop already handles
+> both of them. The 2 word case is just the first iteration, and for 1
+> word the loop never runs at all, so none of that is needed.
+> 
+> _NSIG_WORDS is a compile time constant, so the compiler unrolls the
+> loop anyway and the switch is just duplicate code. Same thing commit
+> b7a8d7589a632 ("kernel: refactor: shorten has_pending_signals")
+> removed.
+> 
+> [...]
 
-Well actually, my LLM corrects me here: it should be possible, but it
-involves creating a catch-all/superset profile for all these 0306
-modems, where the host either:
-- pushes sbl1 over BHI, and once in SBL EE, serves its
-  Sahara HELLO and the images, then AMSS,
-- or finds the modem already booted on its own, so it goes
-  straight to AMSS.
+Applied to the kernel-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the kernel-7.5.misc branch should appear in linux-next soon.
 
-This is a larger change, though, and I can't test this on all the modem
-variants it touches.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
---=20
-Regards,
-Dawid
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: kernel-7.5.misc
+
+[1/1] signal: simplify next_signal()
+      https://git.kernel.org/vfs/vfs/c/945c7f1a1a09
 
