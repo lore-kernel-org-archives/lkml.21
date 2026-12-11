@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003715;
-	b=UGxaeQuRQCp350ua2yGOiL6OVe8Zb3zcxfihGgzaESKyoQOlfpqxqdAV9VUR9Cq6pX0L
-	 eohb2vNNaWqAFltpGpZO9cbSl5BJ0SdfQ2y+0GpPlUE0dDGkoNzGoquFrbBJp1QC0b/u1
-	 V3Kk2EPamh3ot+h1NEmiLjkBevBOnc11piaXB9x19QbnYDJM13z8lL+dYJyBcC17Mu2UI
-	 78aZIOFlIiVwzOaU1uJr9OjMLS1GYA5Ixo4SSgnNv8qf2fedMrwkVsvbyYluzJwo3Y3Be
-	 dN9kSCplKVVZ6y07bbTxAnEhQn4sUbgOnYXyibR0KmR4wl6zojuWiluZj7rMZUR6yig==
+	t=1797003732;
+	b=SShzadNsIYVab4ygln5e+TeCL4nZOmv0bFhJ/uFGOwh6W8bUxXq1mq2WJGSnPby++zB9
+	 CKib9djlYMY4QFVT67iJVuMIiJWbInx1sXh3q3Q5IBDzakjW67gWmjrrhlTFsZ/z7inhX
+	 M9j+DVDQDte6QNz7zPpd9OFJFrWUxrETohJKAZpZ+YrzXA+WtGHqYDydaAqGZMrzljJaq
+	 a6GBQy1PJOKvfJNw0vvS3sZZuimes4SthkAmkdQ7D3I2uXKesCoOD5mfQPA5deStnKpU4
+	 Uc5y1dk+JYRLq+yhysPXPr9slNdCo5xzSMAlxZPuN82F0pUa1Ctpo2p5tUzOkG9kV0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003732;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=acWwmRRpwfc0JKCIZQMhcwjj3/soCuER46uY3VEM8Gw=;
-	b=PpLsN1ijndgRe0TWtoDIjJqldzXdGzQsobvc2Xw6k3WsGt/J0kaVTE4vn0Xigy1SppCU
-	 ZRO8Dg2FGtxpa1IETVecdAMt6ug3jw7mXfzqbuErmP4ZG+z5acww3huw4zICy+00QqksF
-	 K/pstJc/r/osp6LMUR/IwvriNuDHmHyG+qqxrPNfIzrFL7OoYZ7FZIwuDz+ZTDYXAh0td
-	 XrbfnV94zN6H4A056f/NuimAwjI+70zHACwpNEj+e3W0YEUs5nCtYdejTwXL/egqEwDTk
-	 6p4I/LZwJqzjwLvw7RQl/7w7tuolMYLx1CSjAjW5DZBYhnVTF9PGgy5iP5suC061xIg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9NR4g+FkzAby6rOfrY3F3hybT4X1HrOLIfsZrthzMWw=;
+	b=4pEtg7vyxGB7JGtzBX6mYytGCjqUW66k39Sci1FgOKLrxXi2jho6DAtxykuGxPhO4wP6
+	 2P6htkWoSelunxwi7DnVZjwhW44+iodZr82ujLQEnWtQk4EOd0dML/jFigbKyTJ2gBMjI
+	 NxvNVS2TmeJ9WWA1f+eG4FmX9nC81zG6hhHpGE2S7Ud6LZV575UZlJ9UXeTm/C1RWKX/A
+	 mvqufZq4qmdeozc3zWYKYy4mO83beJtRXr90szfDnxIe4JYmUSqAcUgvwGKToEVjx5rrb
+	 i8lvDbOshXh0A/g4uE18KliGB47z0PIAjMDzM/3Adl8EYEDYmBHzCTOdeUBtC0jKI+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FvSRbTfX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7OAQVod;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041F9606A327;
-	Fri, 11 Dec 2026 15:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414D7606A31A;
+	Fri, 11 Dec 2026 15:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FvSRbTfX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05C131F01562;
-	Fri, 11 Dec 2026 15:41:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797003714;
-	bh=acWwmRRpwfc0JKCIZQMhcwjj3/soCuER46uY3VEM8Gw=;
-	h=Date:From:To:Cc:Subject;
-	b=FvSRbTfXhH4YezNApc2Rq1ZVEd7HEh5/hkMDRA2gaPL3WH8pwfBNvMeSIMIcGaHIq
-	 11LEUq89Mky8roUTZ77vrTGhyOqaKGUVbVzgbUDQu3Mfq6SiEdwHBeWYe6egSQlB+H
-	 S5vE/5rZwk5IEX6N4rzBnq6FyXgAqq7gHMif0zao=
-Date: Fri, 11 Dec 2026 16:41:52 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: [GIT PULL] USB driver fixes for 7.4-rc7
-Message-ID: <axwZwB3U7cR7fsnL@kroah.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7OAQVod
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8DF71F01562;
+	Fri, 11 Dec 2026 15:42:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003731;
+	bh=9NR4g+FkzAby6rOfrY3F3hybT4X1HrOLIfsZrthzMWw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I7OAQVodgXEdrikgNyWtua/aWpkY3ZNquGZTEIUOrZjNTsADkAEsjPNhBvudnSMf+
+	 L4ZcGv24wkutn4OKtM0PLWLawPpK3N/tPHGbfAgO5GAEzxSW3dHfg6wEcVwl3qSfYF
+	 cJVaCgjySCzP1S+/KoVmjsI+T/33bxVMF+jBUMtLqQjplhAfK+7pev6VkW6wt2CGX3
+	 W5ETVV6cYppEniNVtwXzhZgc/cWuiDOGDAfKJR7DrRXCH6NZSeK+/C3+ACS6uLfQMR
+	 lMzQK0gIZB+tth9hjIBkl6QY6clFB/fxiVFVe9qhmM+IJF8FTh2WuyRNQP4K7GXuFN
+	 FmkzmBfRleZsw==
+Date: Fri, 11 Dec 2026 15:42:04 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: david@kernel.org, hughd@google.com, ziy@nvidia.com, liam@infradead.org, 
+	nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
+	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm: shmem: don't expose 'deny' and 'force' via the
+ kernel command line
+Message-ID: <axwZecJ1HHEPAuLs@gremlin>
+References: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,125 +59,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+On Fri, Dec 11, 2026 at 05:24:07PM +0800, Baolin Wang wrote:
+> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+> options are testing-only configurations and shouldn't be exposed via the
+> shmem kernel command line.
+>
+> Additionally, these boot-time settings were already broken: 'deny' was
+> reset to 'never' by shmem_init(), while 'force' normally failed validation
+> because huge_shmem_orders_inherit had not yet been initialized.
+>
+> So drop these debug options from the shmem kernel command line and update
+> the documentation accordingly. They remain available through the
+> top-level 'shmem_enabled' interface.
+>
+> On parsing failure, fall back to 'never' rather than the configured
+> default, so rejecting 'deny' does not unexpectedly enable huge pages.
+> Update the documentation to reflect this fallback behavior.
+>
+> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+Great, thanks for this, LGTM and:
 
-are available in the Git repository at:
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git tags/usb-7.4-rc7
+> ---
+> Changes from v1:
+>  - Fall back to 'never' instead of the default if parsing fails, per Lorenzo.
+>  - Add reviewed tag from Barry. Thanks.
+>
+> Note that this patch was split from a previous patchset [1], and renames
+> the parameter per Barry's suggestion.
+>
+> [1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
+> ---
+>  .../admin-guide/kernel-parameters.txt          |  8 +++++---
+>  Documentation/admin-guide/mm/transhuge.rst     |  8 +++++---
+>  mm/shmem.c                                     | 18 ++++++++++--------
+>  3 files changed, 20 insertions(+), 14 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..325c43198157 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -7901,16 +7901,18 @@ Kernel parameters
+>  			for more details.
+>
+>  	transparent_hugepage_shmem= [KNL]
+> -			Format: [always|within_size|advise|never|deny|force]
+> +			Format: [always|within_size|advise|never]
+>  			Can be used to control the hugepage allocation policy for
+> -			the internal shmem mount.
+> +			the internal shmem mount. An invalid value falls back to
+> +			never, regardless of the configured default.
+>  			See Documentation/admin-guide/mm/transhuge.rst
+>  			for more details.
+>
+>  	transparent_hugepage_tmpfs= [KNL]
+>  			Format: [always|within_size|advise|never]
+>  			Can be used to control the default hugepage allocation policy
+> -			for the tmpfs mount.
+> +			for the tmpfs mount. An invalid value falls back to never,
+> +			regardless of the configured default.
+>  			See Documentation/admin-guide/mm/transhuge.rst
+>  			for more details.
+>
+> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+> index b187d618452f..e3e27ddaeade 100644
+> --- a/Documentation/admin-guide/mm/transhuge.rst
+> +++ b/Documentation/admin-guide/mm/transhuge.rst
+> @@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
+>  Similarly to ``transparent_hugepage``, you can control the hugepage
+>  allocation policy for the internal shmem mount by using the kernel parameter
+>  ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+> -``never``, ``deny``, and ``force``).
+> +four valid policies for shmem (``always``, ``within_size``, ``advise``,
+> +``never``).
+>
+>  Similarly to ``transparent_hugepage_shmem``, you can control the default
+>  hugepage allocation policy for the tmpfs mount by using the kernel parameter
+> @@ -401,7 +401,9 @@ four valid policies for tmpfs (``always``, ``within_size``, ``advise``,
+>  Additionally, Kconfig options are available to set the default hugepage
+>  policies for shmem (``CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_*``) and tmpfs
+>  (``CONFIG_TRANSPARENT_HUGEPAGE_TMPFS_HUGE_*``) at build time. Refer to the
+> -Kconfig help for more details.
+> +Kconfig help for more details. If either ``transparent_hugepage_shmem`` or
+> +``transparent_hugepage_tmpfs`` cannot be parsed, its policy falls back to
+> +``never`` rather than the configured default.
+>
+>  In the same manner as ``thp_anon`` controls each supported anonymous THP
+>  size, ``thp_shmem`` controls each supported shmem THP size. ``thp_shmem``
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index 61e95d32b769..91564c38a69e 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
+>  	}
+>  }
+>
+> -static int shmem_parse_huge(const char *str)
+> +static int shmem_parse_huge(const char *str, bool allow_deny_force)
+>  {
+>  	int huge;
+>
+> @@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
+>  		huge = SHMEM_HUGE_WITHIN_SIZE;
+>  	else if (!strcmp(str, "advise"))
+>  		huge = SHMEM_HUGE_ADVISE;
+> -	else if (!strcmp(str, "deny"))
+> +	else if (!strcmp(str, "deny") && allow_deny_force)
+>  		huge = SHMEM_HUGE_DENY;
+> -	else if (!strcmp(str, "force"))
+> +	else if (!strcmp(str, "force") && allow_deny_force)
+>  		huge = SHMEM_HUGE_FORCE;
+>  	else
+>  		return -EINVAL;
+> @@ -5931,7 +5931,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
+>  	if (count && tmp[count - 1] == '\n')
+>  		tmp[count - 1] = '\0';
+>
+> -	huge = shmem_parse_huge(tmp);
+> +	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
+>  	if (huge == -EINVAL)
+>  		return huge;
+>
+> @@ -6058,9 +6058,10 @@ static int __init setup_transparent_hugepage_shmem(char *str)
+>  {
+>  	int huge;
+>
+> -	huge = shmem_parse_huge(str);
+> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+>  	if (huge == -EINVAL) {
+> -		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
+> +		shmem_huge = SHMEM_HUGE_NEVER;
+> +		pr_warn("transparent_hugepage_shmem= cannot parse, fallback to never\n");
 
-for you to fetch changes up to 31c91301ab1b102861bc7e7ee422d88fa246b483:
+Great, I think this makes most sense!
 
-  MAINTAINERS: Move myself to reviewer for Cadence USB3 DRD driver (2026-12-06 11:39:16 +0900)
+>  		return huge;
+>  	}
+>
+> @@ -6073,9 +6074,10 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
+>  {
+>  	int huge;
+>
+> -	huge = shmem_parse_huge(str);
+> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+>  	if (huge < 0) {
+> -		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
+> +		tmpfs_huge = SHMEM_HUGE_NEVER;
+> +		pr_warn("transparent_hugepage_tmpfs= cannot parse, fallback to never\n");
 
-----------------------------------------------------------------
-USB driver fixes for 7.4-rc7
+Similar here of course! Cheers!
 
-Here are a set of small USB driver and core fixes for 7.4-rc7 that
-resolve some reported problems.  Included in here are:
-  - xhci driver fixes to handle many reported problems with 7.4-rc
-  - new quirk additions
-  - typec driver fixes for reported problems
-  - cdc-acm driver bugfix
-  - gadget driver bugfix
-  - other minor bugfixes for reported problems
+>  		return huge;
+>  	}
+>
+> --
+> 2.47.3
+>
 
-All of these have been in linux-next for more than a week with no
-reported issues.
-
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
-----------------------------------------------------------------
-Aleksei Berezin (1):
-      usb: typec: ucsi: acpi: Add quirk for ASUS ROG Zephyrus Duo 16 GX650PI
-
-Alex Kononov (1):
-      usb: xhci: Demote isoch buffer overrun message to debug level
-
-Bram van den Heuvel (1):
-      USB: quirks: add NO_LPM for Kingston DataTraveler Duo
-
-Chien Kun Niu (1):
-      xhci: Give back URB under lock in xhci_urb_dequeue()
-
-Cunhao Lu (1):
-      usb: core: hcd: Skip PHY rollback on failed autoresume
-
-Daniel Quolke (1):
-      USB: core: Add RESET_RESUME quirk for Keychron Ultra-Link 8K receiver
-
-Danny Zimmer (1):
-      USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
-
-David Pieters (1):
-      USB: quirks: add USB_QUIRK_NO_LPM for ELECOM DEFT Pro TrackBall
-
-Heikki Krogerus (1):
-      MAINTAINERS: Add entry for the TI USB PD controller driver
-
-Jon Hunter (1):
-      usb: xhci: tegra: Fix missing semi-colon
-
-Joonhoe Kim (1):
-      usb: typec: ucsi: Leave the mux to the altmode driver for alt mode partners
-
-Josef Bacik (1):
-      usb: gadget: uvc: fix oops on a premature STREAMON
-
-Lennard Kittner (1):
-      usb: core: Add quirk for HyperX Cloud III S Wireless dongle
-
-Lyude Paul (1):
-      usb: core: Add quirk for Gigabyte Aorus Waterforce X II AIO coolers
-
-Mathias Nyman (6):
-      xhci: check for halted host before accessing virt devices in xhci_check_args()
-      xhci: Fix reporting incorrect supported speeds in roothub BOS descriptor
-      xhci: sideband: avoid use-after-free of stale virt device pointer
-      xhci: sideband: check virt device under xhci lock when stopping endpoints
-      xhci: fix use-after-free for errors mid TD on empty halted rings
-      xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()
-
-Mehmet Ilhan Bayoglu (1):
-      usb: quirks: add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3
-
-Michal Pecio (2):
-      usb: xhci: Fix ep0 maxpacket update on enabled slots
-      usb: hcd: Cancel BH giveback works on removal
-
-Peter Chen (2):
-      MAINTAINERS: Make Xu Yang the ChipIdea USB maintainer
-      MAINTAINERS: Move myself to reviewer for Cadence USB3 DRD driver
-
-Petr Kracík (1):
-      usb: cdc-acm: Restore CAP_BRK functionality to CH9102
-
-Shiva kumar Martalu Gachanti (1):
-      usb: core: quirks: add quirks for Kinesis Advantage keyboard and hub
-
-Weihong Guan (1):
-      USB: cdc-acm: Add MISSING_CAP_BRK quirk for the CH347F
-
-Weiqin Zhu (1):
-      usb: core: quirks: Skip device qualifier for BEITONG BTP-PG01A
-
- MAINTAINERS                             |  22 ++---
- drivers/usb/class/cdc-acm.c             |   6 +-
- drivers/usb/core/hcd.c                  |  17 ++--
- drivers/usb/core/quirks.c               |  40 +++++++++
- drivers/usb/gadget/function/uvc_video.c |   4 +
- drivers/usb/host/xhci-hub.c             |  15 +++-
- drivers/usb/host/xhci-ring.c            |   7 +-
- drivers/usb/host/xhci-sideband.c        | 151 +++++++++++++++++++++++---------
- drivers/usb/host/xhci-tegra.c           |   2 +-
- drivers/usb/host/xhci.c                 |  87 ++++++------------
- drivers/usb/host/xhci.h                 |   2 -
- drivers/usb/typec/ucsi/ucsi.c           |   3 +-
- drivers/usb/typec/ucsi/ucsi_acpi.c      |   7 ++
- include/linux/usb/xhci-sideband.h       |   4 +-
- 14 files changed, 231 insertions(+), 136 deletions(-)
+--
+Cheers, Lorenzo
