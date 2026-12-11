@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973619;
-	b=WymJ8cQJZ79Xqf+dfK0vsz6PmMQSOgSPjeetKzMuOc06AkUEck7qfdKtnMpxEwgx4dIv
-	 9AmZy4TraGCMImZQpSKnJew4LLbG640ZEGlckMBQipLRsHnnSIA7dAAJeSV8pcGMk3GAQ
-	 CFemEZXQFpOZ5x1vkfuiF15W8Pv0AhX526UqHAPboiLwd2VqolwhyWbR9zGqFMUX0iUTw
-	 2lB+2MgiKL6HUSaMaXN2HIPaR+60xH8eHvgGYe7S3vmVxTf12lugOHZbcpbUlF+orCIEr
-	 XZO/XEkvZqRf5XYiwnxLtKw84qrCxgczJBlbiu++UPvYXiQJOmvCYrza076b4P2PmOA==
+	t=1796973620;
+	b=5Zhq9RV2l4Bghaep102v4sX80A52B6Erk4SGZdtdj39te2if1Z4opkVtx8NWhJbm+C3r
+	 D0bz0MD3RNpxZL/zezOa0OV57nKEfxKGSQRSWnoC4Jki7Qv4ute9RBCtnjIC1tNMY5YbK
+	 TCeHeMmiCA8EmsUXPexo8McXBm2LhFqB+DFNdnALUyKKi3vZNQTEvcu7GfaWk6DwdYyo9
+	 jGj9KgHOOEiZS2gw9mc9T9oEC6l/UeXowK8UDPYagFSXH6ImbdEGwWVGh0HfPv0v0N/eT
+	 Q1SOaYkIfq7qVAKqehEc9mDbPTwBZXGnlZlGKbObfklxNXZU3o9MUyL00e1rrV3bjAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973620;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=7tDELBrESoIxKxRYs+Up7wPhJczw/OrXgtHYYS3CU7U=;
-	b=xXgQ+qIEFAN+1RfriyQk/6dy8WFlN8+uOAPLqnVzahvHuD/2VN63jMlhkIQqrvmhuZE/
-	 ZP0DMTi5VpVUUFSLWpCgXQqdr2j7EtMDarXQakR8cyD/9vdygGCwP8rRP4ORc+HgBztrm
-	 zL3Ya+nqdsXsYUfZ4iwkCEcEoyzdsRIaZd4pe84erwLODE9+h7VpApEm+/5ECWJbiWIJ1
-	 Te17PblDbPJ1nJPRYoar+xHNorj/ItqwVlPTBrVFFXL12eQAwj5lJCiB8gynArywiLd2X
-	 ZUs7EzjvVpgzm5a4/sImKxmBgGjUWSVOul7I1b8+x7qYySA3derZwDEzta1VhHoYIqQ==
+	bh=A1+OPX7S636mEAK8KE9BF1Dx/mEEgp61g7fjovlDMKM=;
+	b=Wp0HdeaE8VWNNnX1xfN+MJ2gvBETIXRAiPIwgCxBaA8HYSVod2m41dqeiwqRys/DoxmZ
+	 wCFERzwOFkBvwkvF0jtnFhLinPVawl7hhT8x2ZYjUIYC+cRH7+dvZ5Vigns6/WpvYQtGM
+	 Ez6at9J/uJV2BMHLfse+oosFBBj9dFNj9M11f6OhdVVe+svFPBoFz7FuyABFwS6wdgMQp
+	 Eewc21ij96p8sqNrEXmBwjdBklEqPUCys+Fo42DexySJQKDTAT0u/K1VSEYo1x498lQ8i
+	 B/DmN4WCPKhG9oZFQTWSfHOKLcMkwwoR9PB3YE69wKoQhpTbcSoAM62Q3oX9S9jnzcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZ3vooyk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsWm7gM5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C370606A6A2
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE71606A69A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZ3vooyk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5DD1F0093B;
-	Fri, 11 Dec 2026 07:20:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsWm7gM5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63A641F00A13;
+	Fri, 11 Dec 2026 07:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973618;
-	bh=7tDELBrESoIxKxRYs+Up7wPhJczw/OrXgtHYYS3CU7U=;
+	s=k20260515; t=1796973620;
+	bh=A1+OPX7S636mEAK8KE9BF1Dx/mEEgp61g7fjovlDMKM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SZ3vooykc+ImAzMmxnEAWlt5FQeR7Jd8H9KvOIOw80jwpMdIlzaehNH3jZ3EF5iTc
-	 7wlhe3Rb/rktKtF1tilSp4CtLclyghp8Lgnm4FdPhtG0J1kKCrtT8lur1pPBjSn+Oa
-	 WfdkIEnJ+jgE7sRrYKcSCzEmxazpTM1atE2lFRHL4CBVCKxuwEDiFz+wiKsyQSxnoc
-	 SqiOBCEN5cgQo+xqgL2YV3qyTaGzI1quFHXr7E6hy2eSUHCTEAR7i8KMp0fNAsFBxf
-	 zU0GoxvlpnpCNa5q74PV5Xpzkp9andNsM++VgbYpA7lG3Cq1KiIFhLItSW+1s5HXg4
-	 PxjFE2qvbB1MA==
+	b=OsWm7gM5+rm5TQgJD26TJevlo0AVVPJBcFPEv+fdNXhFyk3IGpMh01NnSSwl5Zucq
+	 LMGM7zAPqCmQmOTypMP6y8fO7BjBhH6rCculyGl0tLsQr8iERREQ0SfeFwUDlq5fYs
+	 iij02rPucQnrHplQKt0k+Kl4iYOGab/LkilIMwTO2elXqvZyvOMyIwKhaiaMBZRvJW
+	 ZANjV/2ODsNs8DHgZVt1hriB5DXrJsTXwHaKo1Ld4kK4JMiUq6/W2gZ1jejcFJuazc
+	 QGxTcDq8jzeG/HhADka3l1keMNbOKVr9AgTJgwoIH4eyHTtlA3jw6JtXZZjaIAE4bX
+	 UJAivT5uXwqbA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B8E380044D;
-	Fri, 11 Dec 2026 07:20:18 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59961380044D;
+	Fri, 11 Dec 2026 07:20:20 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,37 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH] f2fs: reject a user area smaller than one
- segment
+Subject: Re: [f2fs-dev] [PATCH] f2fs: reject immutable and append-only files
+ in
+ atomic replace
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179697361739.4142832.11282927282963617259.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 07:20:17 +0000
-References: <179621422451.2666571.12437649974941883500@skku.edu>
-In-Reply-To: <179621422451.2666571.12437649974941883500@skku.edu>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: jaegeuk@kernel.org, chao@kernel.org, yuchao0@huawei.com,
- linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+ <179697361889.4142832.5085740737456755331.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 07:20:18 +0000
+References: <20261120083857.40170-1-dennylin0707@gmail.com>
+In-Reply-To: <20261120083857.40170-1-dennylin0707@gmail.com>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, linux-kernel@vger.kernel.org,
+ daehojeong@google.com, linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
 This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Fri,  4 Dec 2026 01:49:38 +0900 you wrote:
-> Checkpoint validation accepts any nonzero user_block_count. The debugfs
-> status code converts this count to whole segments and uses the result as a
-> divisor, so a crafted checkpoint with fewer than one segment causes a
-> divide by zero.
+On Fri, 20 Nov 2026 08:38:57 +0000 you wrote:
+> F2FS_IOC_START_ATOMIC_REPLACE truncates the file when the atomic write
+> starts, and the commit drops the old blocks. It only checks that the
+> file is open for writing and that the caller owns it. It does not look
+> at the inode flags.
 > 
-> Require the user area to contain at least one complete segment before the
-> checkpoint is accepted.
+> An append-only file can be opened for writing with O_APPEND, so the
+> owner of such a file can remove the data that is already there, which
+> ftruncate() and open() with O_TRUNC do not allow. For an immutable file
+> the same works through a file descriptor that was opened for writing
+> before the flag was set, although f2fs_write_checks() refuses writes
+> through it.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev] f2fs: reject a user area smaller than one segment
-    https://git.kernel.org/jaegeuk/f2fs/c/da0ebebe2b70
+  - [f2fs-dev] f2fs: reject immutable and append-only files in atomic replace
+    https://git.kernel.org/jaegeuk/f2fs/c/e39691585001
 
 You are awesome, thank you!
 -- 
