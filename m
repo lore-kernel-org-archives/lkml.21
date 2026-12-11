@@ -1,74 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979792;
-	b=Dz4mGVGwfFJ8v3eLyhRY8NVGfrAQAr1gz65kqCNBuRmvmetT8LU3GMNCrsEsEqtzpGmu
-	 wyU5I6/eq6fCtlufn/c9cIAutQL6m97EYqPHh6+3UlE+IRQUbIGh+QgHVCG8juCadOAfo
-	 a/Vxu0d6cUO9kssmZ0QQhz51R0etDBe1w3r4D8AsXgYYGPbQ6z2PS8u1aKPcRmGD6cgWe
-	 TzuPLdxKpvIkggSx6pDuBDth9Iglyf6RADrzdiwK7DRAzJN5/RtlEVb1oMpKg079lbYup
-	 Ubq1/k7KuPH3fhbO29mYncujR565x8SpkOff12gTsc+OAElQdneBiTaSn4MUMiw3lpQ==
+	t=1796979807;
+	b=RBm62EJmPLxYAQuezwiWdNmgMXhSoAbtQLf4vb+RC4zwBGKtS/tqcrXRKo5VkGhyLQWT
+	 I9rQPBUilAXQ2RQG66JkQyqc44dbbXlxEyMRH2U/VU5tW/mwqp+ndPxqBOjHXwux5V4fk
+	 X4Bhn0zvEp1VkquOT0e71TR48VNc10Avnr9AI821tCeriVV3wfdAd5U0qPheXhW+ymSWp
+	 21D1dxoYq/pfvZHDQ8Oj9R9yvMGd2cmDFxzDuNSOjugV+KBdpTBqPuvNeF0rlOJsZ3zC3
+	 e/lUL1CW05OCZGw0vXd0CBtOOc524OAIuwdd+sFdlIpUgIundNMEa9SEeGttmF0S5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979792;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=41ezqo8T2ww4d9E/UgGEzyfJyy4f0d7iSwA/soWmtEw=;
-	b=zSTkeM1b68Dq7OHyua6fBxGyUZFO6AqKRD9OQNE+hLA3qjWSDrMM8frkwxc90nUKaZnw
-	 vZ9ick4FBzS43WQBeFs0JsFJhMbF8Luqd+fZ/O7kvjLySTOXNfNagbfWa2BmBQu/M9827
-	 xlMW5CnCh/cOPoEznVa2i+OI0a+eIe021u7j3TCtF03ZohJiaIQ//xeBplzlNP/i2u+Qk
-	 f5RWnyHy/uhVjIXoSSUC2H3GWYCfeoe5Ov21NCkiQUR3z3BZx7H/KVdD8/dxL7r+bm+AL
-	 3PNS+rWLZ1k1oRAUIN+OhFJkrb/xPFQnP7xkc54SGI36CVzroRX8s/jKxz7qzXyYDdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979807;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=a0HHSpfrnwwHH7g+S8AxNrgUtNWf7Fcn6ynVoYQ9AW4=;
+	b=cKSZ24cqoUUQljTDzD1W1NQguosw6aP+rN6mYieEiFuDgEpzFZ4HKDz8US88cSNlqQhW
+	 XTfyppmahzb3D8Gmrt0NvfkK3GKwtHmGLXEUJ4mpGjJ3x4taKb/C6D/Z4ddOcYHSo4HDI
+	 sd1ulbfDu8/9/7GknXjieL0KJglk+mHmnTi6+awhOPCENPnMGdGCQ4lRk2tbXyCBACQLn
+	 r1uz4/n2mMX/SPJ7IIU2UObzakZ2Jv8wKZmf4cpaVvoR3TxRzsVUPL9i5z/hjqlvE/gT3
+	 RCknP/P73TnGXtjREzii1r+FlN6Jltdw3/StUeo2pBysts+6+dFKc8Ts4cNHYGbhBsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=C2cssDcL;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XT8mOLP+;
+	arc=none smtp.remote-ip=95.215.58.139
+Received: from mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5360F606A697;
-	Fri, 11 Dec 2026 09:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5360F606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5C3606A687
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5C3606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=C2cssDcL
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id B788D4015B;
-	Fri, 11 Dec 2026 20:02:57 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796979777;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=41ezqo8T2ww4d9E/UgGEzyfJyy4f0d7iSwA/soWmtEw=;
-	b=C2cssDcLbronQEoFlEUDzAKPMyhz1blQNQvOOT+agyD/eP+Tudu8xtCLe3n4ZgszRnTOwn
-	d5gxC730a5sElUYzhhZCOaJlKxJ9H60ZWxhvFDfkdizibrk9fVShnb141U10j3oKAN7wEu
-	KhsEMva3SI4L8sdaRolZD2FIFOdo0cY2gW7q8oP6jWYdTCyZc9bqcrEed/JByYC1BzPDaw
-	fniiPbbmJIrp6IZCeN5dxgDI7V5KHHZ0tC6NqWAUt5mcJ43dU48sX2RfpGAwRxeh2Jr5q8
-	lVzW7jrIzQCgie9R57AxOfJA7Hbk8F8FM/5hRqsSH5v48Mo0F4g2FOmt7h8HIQ==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	submission containing a code diff for a Linux kernel driver (sunxi
-	pinctrl); the sender (alastair@d-silva.org) matches the personal
-	address list provided in the context; the content is highly specific
-	to hardware engineering (OrangePi 4 Pro, Allwinner A733, register
-	layouts) and contains no marketing, urgency, or phishing indicators;
-	no external URLs are present, and the "Signed-off-by" line confirms
-	a standard developer workflow.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XT8mOLP+
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pBBlLHbXid1RRC07rSvAVZ2UkVviK5se67OMZFUtv98=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796979794; v=1; x=1797584594;
+ b=XT8mOLP+xYL9BUN6br2rhLjPl/zqc06rg4JO3ZXp0mUCrbeLw/H/iLPBTtZvT6MHGAkfErJa
+ Eyf+sLxpFOhKQdXGA+fh7jjwVNfHC+EprBa/L0RUII9JaImEiYGqwfJHj+5CJmNmWbcXJaMbQs7
+ h6x+Oo9+KHOpEqsreRFUY8s8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ccebcfd66a6fc730;
+	Fri, 11 Dec 2026 09:03:14 +0000
+X-Mizu-Trace-ID: ccebcfd66a6fc730
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Yu Zhao <yuzhao@google.com>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Brian Geffon <bgeffon@google.com>,
+	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+	Oleksandr Natalenko <oleksandr@natalenko.name>,
+	Steven Barrett <steven@liquorix.net>,
+	Suleiman Souhlal <suleiman@google.com>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3 controllers
-Date: Fri, 11 Dec 2026 20:02:57 +1100
-Message-ID: <20261211090257.3110337-1-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH] mm: multi-gen LRU: migrate every mm owner on memcg attach
+Date: Fri, 11 Dec 2026 17:02:56 +0800
+Message-Id: <20261211090256.3219912-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
+References: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,57 +89,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NCAT3 pin controllers (such as Allwinner A733) use 0xf
-(SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
+On 2026/11/12 01:11, Aveline Noir wrote:
+> When a task moves to another memcg, MGLRU should move the mm it owns to
+> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
+> first thread-group leader in the taskset, though.  A taskset can have
+> several processes, e.g., when +memory is enabled on a parent, or no
+> leader at all if the leader has exited.  An mm missed this way stays on
+> the old list, so the new memcg's aging doesn't walk it, and it keeps the
+> old memcg alive after its memory controller is disabled.
+>
+> Check every task in the taskset instead.  Skip this when MGLRU doesn't
+> walk page tables, since lru_gen_migrate_mm() does nothing then.
+>
+> This takes task_lock() for every task being moved.  Moving a 256-thread
+> process via cgroup.procs got about 2.8 us (26%) slower in a QEMU/KVM
+> microbenchmark.
+>
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 
-sunxi_pinctrl_irq_request_resources() only checks
-SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
-it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
-disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
+Hi Aveline,
 
-Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
-SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
-before locking as IRQs.
+Sorry, I didn't notice you had already sent this, and I sent a patch
+for the same issue:
+https://lore.kernel.org/linux-mm/20261211071357.3145640-1-ridong.chen@linux.dev/
 
-Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
-Discovery & testing:
-Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
-IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
-HYM8563 RTC.
+This patch looks good to me. The migration is not a hot path, so the
+per-task task_lock() should be fine.
 
-Before:
-  gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
-  sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
-  rtc-hym8563 1-0051: irq 195 request failed, -19
+One more thing: this was the only user of
+cgroup_taskset_for_each_leader(), so it can be removed from
+include/linux/cgroup.h, along with its entry in .clang-format.
 
-After (arm64 build on OrangePi 4 Pro V1.3.2):
-  PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
-  (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
-  probes cleanly.
+Feel free to add:
 
- drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
 
-diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-index 44495de02573..b33503ebf063 100644
---- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-+++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-@@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
- 	muxval = (readl(pctl->membase + reg) & mask) >> shift;
- 
- 	/* Change muxing to GPIO INPUT mode if at reset value */
--	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
-+	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
-+			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
- 		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
- 	else
- 		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
-
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
--- 
-2.53.0
-
+Thanks,
+Ridong
