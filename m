@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992082;
-	b=0b/DjkAy0Yo6egA0BL2TpNdYtbY3k8gOXYcBJMhjQLrQsmjL8db3zpxxfYk2s8JD6WES
-	 IpnLvumjxMkhmwjJGnrp2zuFd8jEDd0QVOHujY+ejNldbw35Dg3T6eRUI3pJGHN0N1l3Z
-	 C9Bw7vWfYIK/oDIVDgQrBmCXsNmXvlTrl2kYJ0a1VawoirDCGxLlFM+ETyayvp1PsYWqC
-	 u/M/DNSGsdz1faoSHv9+kk4tXLeXMsNSowG5gaGFNmj+Ew7fZWNBvMpPKs0dQi/cytaE9
-	 EqAQTV9NS9CVYcQq9bjfDWmJ0mmH8/2on/T0jpgI5jRhz6nzcXDt2Z2cM723y511ULw==
+	t=1796992084;
+	b=S8D9rdqZaKyhZgLgzTPf9+/5wDq87a/mUvoUUqMixCZ3+O5FhlbwVSAl1U8h8gQX3Lxy
+	 JJmuqFxEEv15wkxNYY3RdqwmTPLe5fduDACN9NZlIwVXhhba/1qWjhOfaJrGlVibaS+T3
+	 9P1KP3ChIXazstGnlsJi8k8s7SzzhmXXVzW0kesgNHhQO0GXdQC/kPBHLTvDwWb84ddNy
+	 5M6qGwM9zVW2pQmaIdOc5d+LqtzP68CkomjyWW/F9KdWZm0FJCJw9pvM+YNgn8sYa6Hlj
+	 Fczx3PSsaK/wxxM7tTvTRRN1Q09T44BXhuwiplMLbL7rWm2IBe1SnkhhWOfVODW/nhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992082;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
-	b=WCz925nSc5eCyMP1ZF91DGJDMwENkZPsST8LUiTWXoB0jlHSZLO2GbS4IvipGoArgqYH
-	 BXOBZCDZ54wC4POjOFwmkLBRMvZDqayGCQTxX9SkvIlhTcOu0hCTfUaYdOu8JxQJAz1nW
-	 dI37D8Beu2UZ4VOXj4hPm7DuDvM6r14o+NTr1biJsaFLY3kzxTFShbfVSR27aQ2e2ZgdH
-	 B2ppvjoH5ugt9NEkdvyvEiqZU5XwuYOXAXB13hnV5PrrPKABo6+14mmYO95hauzlDg2NA
-	 oE+FiUFfUG5KfGlmKl+0i2VhblzBivpyQELordNooBT5k64pzqs4iBIgmWAJwSLzmvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992084;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=c1Js+z2/ssPDsIvzR+f4xlNDHOyRcMgewlBJAI5JQbQ=;
+	b=SOre2QU/emOKH31CQ4qKH5ulQaxsjXgUTJ1YYu7H9MhiGbcjTOK0WBAiRntI/KBe8yPL
+	 qi1W1Po6c1pJW0n+WbFCyE9JpOGgT87Xq3vt/XdrnCSfmvIyj4Tpo6+82aT7HFj/xv19z
+	 BEvnvshkZXqMg6gxmBusgj4gBu8SblvLyCWSOwh9l/NOo05UH9poteCCNN9k+5stbw2nn
+	 YvhOFqyluuS4OhQCdgB+R/CUzNd3npVEAjbp3zvx0n6E5u2KITT9e4ZIjjeEMeE2SL8CW
+	 0cx0Ri+iR6d9MBSb165/pDKOxCXrTH+ywSURBoEl7jRBnKD4TYnlXKbqnPcoBL90OZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sudmix.de;
-	spf=none smtp.mailfrom=sudmix.de;
-	dkim=temperror header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b="l+vh/MSP";
-	arc=none smtp.remote-ip=46.30.211.176
-Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=EdSQWfVf;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253AA606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253AA606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sudmix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=sudmix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13513606A68A;
+	Fri, 11 Dec 2026 12:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13513606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b=l+vh/MSP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796992072; x=1797596872;
-	d=sudmix.de; s=rsa2;
-	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
-	 subject:mime-version:date:message-id:from;
-	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
-	b=Rm5qGprCJM9p32e/ReRnqmzdUtXneYMIJVAQFSRX9FIw+2/YcS+wgEkRizXpzQzazS7gMN7UG/zNZ
-	 iBIkZJhuoM7KhOvrRByPDNmr4Q07Ipy3FyAuz3vIXVGcW4sRDwq3KpK7AALAGoVtkx/2NCzNlKaiZM
-	 h/+9SFDkAa8ul8X+CXMmoKkAUOfofMp2E8J+4sUxU/mU6qOPqT2XX6uCsotHotNnMFTqZxlqDNI7s7
-	 TMGTF1WPghIzIpqr79eDT5QNY92aqCPCyjLQesqnjQ5MXj5vuuLIUTCn2UmMIrFIAbU+fQBosZPKPh
-	 teWTjMz9FUShT3A3DtOEyHpm2hWpmxw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796992072; x=1797596872;
-	d=sudmix.de; s=ed2;
-	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
-	 subject:mime-version:date:message-id:from;
-	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
-	b=l+vh/MSPJsvWWvB9pIj11nZM5PRwce7SC7sJQE1BrVGU5iRqMeX+hoK95eTT601JWPT/ajrhA+BwK
-	 yTymTQ4Bg==
-X-HalOne-ID: 48421942-f55e-11f1-8fde-5feea43acd8c
-Received: from [192.168.0.225] (unknown [94.31.108.188])
-	by mailrelay6.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
-	id 48421942-f55e-11f1-8fde-5feea43acd8c;
-	Fri, 11 Dec 2026 12:27:51 +0000 (UTC)
-Message-ID: <cee38e44-185e-48b4-a45d-8beb499048bb@sudmix.de>
-Date: Fri, 11 Dec 2026 13:27:53 +0100
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=EdSQWfVf
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Subject:Date:From:From:Reply-To;
+	bh=c1Js+z2/ssPDsIvzR+f4xlNDHOyRcMgewlBJAI5JQbQ=; t=1796992083; x=2112352083; 
+	b=EdSQWfVfHL5IYv0Dsl3ZRXMk5kDSdyeJUuyvKTiax+M0mdFoCwpEZVWdmO1vBCR/hrk2PV66Hdr
+	VAYAg5Ek/M1J47fmKlWgLG2tC7DmkOd8YpWKJhD5bIFzXM+mXzptpQAUGdMeW7P/2xeTH+YGb/40E
+	huA5jjEIg9zgKRgLhdTNO9h1rBd24Q9gFsQ9ZFUBe4bv7H63xTHlE3/J9RaqfK2o9yqwQtYXjMt28
+	nJxu+2tllgjhMgLRp5Q9d9Tg+y7Qzhqn+aV8oETp6hiyZmBMFitMGZM0oxGBRfJyLB+ye9hpPsQkw
+	wSB0S9AuvRREGJJpRKgXnxBg6tWhNUWhcvlw==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xbzjG-00000004qwG-0ZnU;
+	Fri, 11 Dec 2026 13:28:02 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Date: Fri, 11 Dec 2026 09:27:54 -0300
+Subject: [PATCH v10 03/14] futex: Give a specific head pointer to
+ exit_robust_list()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,41 +61,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/nouveau/gsp: skip address-only I2C starts with MOT on
- GSP-RM
-To: David Airlie <airlied@redhat.com>
-Cc: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261021-nouveau-edid-segment-v1-1-101dd5aa3ecd@sudmix.de>
- <c6120042-0982-4a19-a90b-6459e3ae4ad9@sudmix.de>
- <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
-Content-Language: en-US
-From: Joe Finzel <joe@sudmix.de>
-In-Reply-To: <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261211-tonyk-robust_futex-v10-3-b67ace9ff926@igalia.com>
+References: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
+In-Reply-To: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
+ Florian Weimer <fweimer@redhat.com>, Gabriel Ravier <gabravier@gmail.com>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-dev@igalia.com, 
+ libc-coord@lists.openwall.com, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-On Mon, Dec 7, 2026 at 11:59 AM Dave Airlie <airlied@redhat.com> wrote:
- > I applied this, does it affect needing this?
- >
- > commit 06bb2e5c71e9983519929a8482bea89da6d80ad8
- >     drm/dp: keep MOT set between messages when no_zero_sized is set
+Change exit_robust_list() and exit_robust_list32() signatures to process a
+specific robust list head, instead of processing the list from the
+task_struct argument. This makes it easier to implement multi-robust lists
+per task. No functional change.
 
-Not on its own: nouveau_connector_create() still sets no_zero_sized
-only for GB202 and newer, so on my GA104 the helper still sends the
-address-only start that GSP-RM turns into a stop.
+Signed-off-by: André Almeida <andrealmeid@igalia.com>
+---
+ kernel/futex/core.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Together with your "nouveau/connector: set no zero sized all
-displayport on nouveau" it should: then there are no address-only
-requests at all, and MOT stays set from the segment write to the
-read, which is what NVIDIA's DP library does. I'll test that
-combination on the RTX 3070 Ti with the AW2723DF and report back. If
-block 2 reads correctly with it, my patch can be dropped.
+diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+index 077c9d302e7b..c3e27416735e 100644
+--- a/kernel/futex/core.c
++++ b/kernel/futex/core.c
+@@ -1148,9 +1148,9 @@ static inline int fetch_robust_entry(struct robust_list __user **entry,
+  *
+  * We silently return on any sign of list-walking problem.
+  */
+-static void exit_robust_list(struct task_struct *curr)
++static void exit_robust_list(struct task_struct *curr,
++			     struct robust_list_head __user *head)
+ {
+-	struct robust_list_head __user *head = curr->futex.robust_list;
+ 	unsigned int limit = ROBUST_LIST_LIMIT, cur_mod, next_mod, pend_mod;
+ 	struct robust_list __user *entry, *next_entry, *pending;
+ 	unsigned long futex_offset;
+@@ -1263,9 +1263,9 @@ static inline int fetch_robust_entry32(u32 *uentry,
+  *
+  * We silently return on any sign of list-walking problem.
+  */
+-static void exit_robust_list32(struct task_struct *curr)
++static void exit_robust_list32(struct task_struct *curr,
++			       struct robust_list_head32 __user *head)
+ {
+-	struct robust_list_head32 __user *head = curr->futex.robust_list32;
+ 	unsigned int limit = ROBUST_LIST_LIMIT, cur_mod, next_mod, pend_mod;
+ 	struct robust_list __user *entry, *next_entry, *pending;
+ 	u32 uentry, next_uentry, upending;
+@@ -1470,13 +1470,13 @@ void __futex_fixup_robust_unlock(struct pt_regs *regs, struct futex_unlock_cs_ra
+ static void futex_cleanup(struct task_struct *tsk)
+ {
+ 	if (unlikely(tsk->futex.robust_list)) {
+-		exit_robust_list(tsk);
++		exit_robust_list(tsk, tsk->futex.robust_list);
+ 		tsk->futex.robust_list = NULL;
+ 	}
+ 
+ #ifdef CONFIG_64BIT
+ 	if (unlikely(tsk->futex.robust_list32)) {
+-		exit_robust_list32(tsk);
++		exit_robust_list32(tsk, tsk->futex.robust_list32);
+ 		tsk->futex.robust_list32 = NULL;
+ 	}
+ #endif
 
-thanks,
-Joe
+-- 
+2.56.1
+
