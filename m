@@ -1,106 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797017655;
-	b=vfG4fEQeIw8QFhFVS4rUPAoFnnPRFP21NWyYMGW6p5pMuNwEbayw9Ze03nlR8GDXP3tc
-	 xyllzFuDjeGp8aOJrcFfCpx0lX0qwwLL6oZ1RdCagE9RQ3H4TvWFasV6YWTkHD0h65+c+
-	 4Tce187HasaHmBHjQcj7sYQpjA1MHQsurW9lJXnFA7UuLmsw98xiYlIkkj++6+mSLxNhB
-	 9wFLoNk0kQVTB4S2dLco9snUHFNbheQgq7UcfHHiZjjFsCIeswi0VkICbLskhKS9hP0GW
-	 WPa1Sae+33oN6CxjWDm9ufKtBGJxACpk36XozLv6EJOGxemNmxWhH+DHFItYJtGk5aA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017655;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MWkE2mU2x9waKLABNq3rM/Gupz3a/p5in6FNNj0E7lA=;
-	b=MbWEvDp8q6mCO9gNtKpxdbwaC+5ddff0iEWsosyxGnaoXZ5xbpo+ViviZhhD//teiBN2
-	 ZPfmATb270zk2kjR/4l68pKo1lxZj4zz1oAWeTuZ1njDWeHveHuL7ySRGiv+FLQ50+cOD
-	 gInAzwxGWr3STd7eHls4Qq9Ih6Ad3pncUeSxiDG/oBwbiAiUoBBYVSTgr7Mwo33lSUkld
-	 NnprIhk1a9JjHSXn7WPjm1J25FGq0ukLyhBUxU4SaB4NHqZ0qDbq2LDEf8RcybBL6T84p
-	 jlfsr/P/W1a0vO4MLTILTfhM7KlwOQMEO8QuxP0UrMJz2eB0ggJU9IPulXlRw1wa+/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A4mPMa7n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.23
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012023.outbound.protection.outlook.com [52.101.66.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797017690;
+	b=LM62bIWxOIzSkbVRpyX2AILWk9XXXZVjj2h8qMJn6GwWmT4b9EKLJGd3PD3eRTeXRRbh
+	 DwgoulxHQym9KuCEHgY3wmGDqZa9i8+QBMREXSaEAXbNV27uK46rRx/FydW1aqLTZMIkd
+	 SOjKyIoqIw1dDjKUUJxCFP4D7ufDl4xGFUA9KIT97q32+hwmAx9AvJvfj7OYkHtWRv65v
+	 Zs8YPoPM1zz/oCIvBv6C53weiTVK/DrT4qx1w5ilipUuA8IsEBymyECfkukqDJXQXY7u2
+	 LRCX4wH8+gEj+gdrauBpmPrm0GO8aVoCCdFhIRf3nTIuYC/CEU/nb9ysuUcGAzNoqvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017690;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+aRUkvOPrE7NYJuirl7vYqgAOaZsXKJFJagRTsMlJJE=;
+	b=wRMFEJx871HEn7qct9z+xyumIncfcvc/TfWNlL8Eo0p2Qrcsk4/FraDLXltIG+a5zfY1
+	 X99lz8ic9dUa8ZbN4cHQ+v/ODfh+RX2vZWXLvQ1UVB6Ublh574f6Pep1cAEG7rqYR8a0g
+	 wEf3lkeC888waEAkLK5wY3Z8HMYt5QhiYHaMaouxWug7fl6v2HKl12LRXDIJEwTaSOy2y
+	 2OolMB9sWBbFlPYnuw2lA9PJgUh6vEcgEwzAcWt+JZEiTEJ98PbzTPQDbxfcz2gv+iLLw
+	 dbpIhjUzwxz8e3q+3hZoOjJFqqYzpFW5IkRqEpdhGv+2FuF1vyrKWMx1/iR2LCj/OUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM;
+	arc=none smtp.remote-ip=91.218.175.97
+Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE62D606A31D;
-	Fri, 11 Dec 2026 19:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE62D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94FA2606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:34:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94FA2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A4mPMa7n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yQlfst2v8Z2IwB8RQSFK9bbwz0WU1gaUvNzrZ3c8OjUC3v6V98GJgnjVGLLjC32uquu8+6zXW4071XPlLk7xGjWnUfubVSsE0UN42Mq+m8DNbHnxoAADxRTrCYUlkmvNCgMf7uxjT3W5SMV1ITKnQywHOBkb1MqPKBEUlHuz0f6oJcyK8VZ9YL9yEsFjGoiFGEyY87LuY7Mpl7H1yxsQ70M7WuM8/Hk6mE+/BRIyn6PcQNd5SLDXnd8TWNcafAH/MIUyV+gvD3/VTWNyc8t2HLARwR4aUqvzhrKxRi1yxxG+c04fkJTDNFfituf0MIw1MlZ0uLQIhaVtC6ozRMTrrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MWkE2mU2x9waKLABNq3rM/Gupz3a/p5in6FNNj0E7lA=;
- b=RaJmY9xLiKaSfQnNSxI4ZmD7MS1xEEyy8vsROp+sldLefyimzIzQdVXzjEj0Y1ZsQ/VWoxjYQgg25xpm8pRJAgTGYRQ1ZvKW2dVyudNQfmJpX2jPQho7nBHLyoBtTdQ5C6ohwTGD7Mg8tmTfjxlq5MhUD0l7uqRNf/QeBGTwAVmjgHy6gMGJPRQyg5UTeSeDZL7Yexq5CwvZ81C9AWxLNm+w9jJQEedJqHOFn5s0KS4kD4Krfrppv7zgKhfMnIoG/5ieTSjjg+o94GdPXdw0RzW7df+qE3nMKdvgRxGDat5ws9V5RLtTHZRxyxbB9BDfSKxTFBMlZxFD0JFIODKMcQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MWkE2mU2x9waKLABNq3rM/Gupz3a/p5in6FNNj0E7lA=;
- b=A4mPMa7nUIjJnn9cRgiU3eqYRPs/a4yGVY1xRc2AhPAtcD9I2MY2LsdbEKjFPQrj2grA/RO3AgwS6wqgKf7kdeDn+DtHwxBsrpUZ8n3c41roZrqdZdZNl3FYQ6uFUCzmcrq8y/VtdhKafYMa7jl09sEzhh8f2FVvV8yNLV1Am3zMnplCYnKu8x6VzVwNxz7C078RwT2msapR+2BQDvvMCC/mbcLk1GetRRS6vqV0zCvXLtoQ1/ij0j/oMxwms1zDL3MIvGoXGFB9eW1OTPFkQ0/zZCU15tQVT3dDUe9L0z7/jIIiWxiaEymdLHfz9VjSYEipbBulrxU5AhsQquRswQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by WA4PR04MB530977.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 19:34:11 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 19:34:10 +0000
-Date: Fri, 11 Dec 2026 14:34:02 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	"tbevis@amazon.com" <tbevis@amazon.com>,
-	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
- dt-bindings: i3c: Document generic bus timing properties
-Message-ID: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
- <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
- <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
-X-ClientProxiedBy: PH8P221CA0058.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:349::7) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BelfAfVgOAV9bJqfb9vA1qUAGMsnNLjNbreR5pZcAzw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797017687; v=1; x=1797622487;
+ b=weHYYnUM1H6qXGEkusYqgGOiCRnEnOOo/NHU2bPCg2t+3miUPXTChCcAScxDEC/rr/Ntzxde
+ raiM2QhH8wVhg7c7H8svT4tLNxBNfdtxDfPa0nvFO25svFrS2llU1ax2cC9T4meOy+PzgBdSAj8
+ PJDuDz52/hiWfK56vVF6NinU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 51a97ca5bde267f4;
+	Fri, 11 Dec 2026 19:34:47 +0000
+X-Mizu-Trace-ID: 51a97ca5bde267f4
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 19:34:47 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Oleg Nesterov <oleg@redhat.com>, Christian Brauner <brauner@kernel.org>
+CC: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
+ =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
+In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+Message-ID: <4ECD7C59-97FE-44B1-979E-97813249EACA@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,75 +66,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|WA4PR04MB530977:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 99685792-b26e-4e9c-9711-07b6422de485
-request-id: 07633e9e-9e88-4a0d-4070-08df57bdbaf9
-X-MS-Office365-Filtering-Correlation-Id: 07633e9e-9e88-4a0d-4070-08df57bdbaf9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|19092799006|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261026140227099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	EICH0sKNJSaNENiMoawHyfYTUQE6E1nFeEs2ATmTuiuqeFzi5S5Ht03NgwjSJxLz2DvFphuD4iTRtjeowEaZYIZabZu3pop03KLfU60mWE3eyCuJ4wsxfGCtSyXf6lFqHpLVp7Sgv+Q4bqQ7p4hKfyj/iDMHpmgr4P2Q/47BiWmaj8vQVtpcPZqrKucgaEemOTA3ZkiJA5drhXttaBXwXrvgyFDiVD0jaLMNviY3OspUIi19a3Xkaj/FQowGEpsOqAnbp5P7Ufu6GMK8L7NiYC34uQAC+nt0KrkENTSny3ixLrsdyQfsPA9HAWTbfsqu08rPqIaEDuBj+IOTfsjgWWt2dJZfOTCDAUBqAR6GA35V4FPBSctcXeXM/ffn3dltQckBgMkldSoyZ5f21rHdXGtDGzdI8JhtBKD7VaV3MEKgQo3Vnn7NrHgJ1wuzylqKttpCDm+XQm95EBhRvKal8wt6DlucHBgW+EelA49HBPFjAVq+sg2gTtxpw91hLEF+tJUoGyud7L/RikLtgMJQNt5ogFmteqUzGJqgL4NxuMUf0+LVrPqITz10T1lUy2gzX/6dqDA1LJ4zYNKwAO+5kL17Zjqa4ieOraQ2mVJ/n3HeGU9OGUm4a2OF3BlyLDNPbKpAVJFmcoKyHcDiqU1EpUplGoKiLkXgMJu3PqIS1hY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?P6y8QylpNxtlYJM5yXpf8tDtUZzk0F7lLk4erydluzhDc//Xyk2bSW5MB0Ie?=
- =?us-ascii?Q?xLNB/n4qTlTxzDqaTHptuPPhCLkawrqqpCP9GGBzcNccZ8IxgDZIkBCoz9kI?=
- =?us-ascii?Q?xhhdxsjX0Scb26tid4QtFHWA4Qv+B5BD3gdQJ5KJxl2eTOlFNSM9G/qitlG5?=
- =?us-ascii?Q?8c5R+t04UbKl1LLTrPD+tY3cKw6iRNtUACg5TH8c7AT6G03g0A9tR4yodGGt?=
- =?us-ascii?Q?ruM/fT3lZaPkLAMJHTARwXhhqvQJM/0/7Wiz2z1nVTmekH0lPg9p98B7Tjkd?=
- =?us-ascii?Q?OcL667ywvt4gfupCgKjvbTWuUUNBy7xNYm2OEIHZGTjzWQ9HKPccA/aBHp15?=
- =?us-ascii?Q?juaUaTrzpsfKouTgqO/g7HbNgNwALTV/hG0wwcDsWLKTr+g3cSpVKaUjMQVa?=
- =?us-ascii?Q?lVA+hoNhFDVjQnEEUpFYuCGkj4eIVQRu9LNK4UnIIWMyMLaqmC77pcTrNLrk?=
- =?us-ascii?Q?dJYxOexnslz+/wytc+kB7opHGouDsApwTvKXYuXL8MPfwhqEr0n9c8WPicH7?=
- =?us-ascii?Q?lM69Z/BI0oNSlCthK8RJA/1NtC3enyHOQigoK0Th3stYiTXlgyftixR7ruEs?=
- =?us-ascii?Q?6Bz6vKis8D0CwYvDDliOK4pjj50SF9IABqXY7SAaX3SCBRa63S+kA8GJHGW2?=
- =?us-ascii?Q?kjsh38hH8xDtpqJNmP4QhPy1X1T1ZUNA5/+GFzWRPtH3/pgYpNP5NhyRFpbc?=
- =?us-ascii?Q?sSm7n4DvDyFq1UpHW8wsrvo6QWVJujAsmzoxEGs5ljgSgHJVQBKIkQxiVq/A?=
- =?us-ascii?Q?WPLdFzV55ThWwhh+fLUBqJQEjsmfxZjyRbXUAIXEdGNHJ6Scn/FK0g9gKfr9?=
- =?us-ascii?Q?GHm+FxIYUjmnfNsDUgA6T4UB4FuhAwqHtFNHYiPswXdon1JnhV2wku2yti8O?=
- =?us-ascii?Q?2UR1/CSCTJvPjvNnw72BELTxM2QKEkbxC8urZeZJsK0+qL+a2/9MuBQV1vx/?=
- =?us-ascii?Q?mDkO7d+vxAdg5kq2GJ7lbdnbqDAFeFbAa9ftEhgLTz+dXaEcovVHHhuN1E7E?=
- =?us-ascii?Q?a4s06Ayw+zjir0Y4Uv+RORWVjJbdKIrwVIOYJ2ymhvNMEB81k4OJj+XLKMdv?=
- =?us-ascii?Q?6M342fbhi1XAbaAl1TvBJi3+63jMAlw9vmk+tT8Bfy8MtyPaQHt3ltMxyNeQ?=
- =?us-ascii?Q?q7N+JcMTTvjEMaFbOu/mmu70/TCeLAptSfIV+zG6VemCxv5xwWR7ChxiCYqP?=
- =?us-ascii?Q?XnkwKiiMCiaiOCMOl8E0lGz2JoJT1V7eW7qKg50QBEn9uGmKwsIZD28Tk/JR?=
- =?us-ascii?Q?92snM2lmZpY+GziqZFtpypP5yWOKUKPkA9YN6ulPbnEPXPlngMERh89z08xq?=
- =?us-ascii?Q?bm2StW4aDSVW/V71yPsflhY168FfOhiQpjtMEATJVsWrDyQ2klVTFM2QkBil?=
- =?us-ascii?Q?qlFX6EPfrIozg+xnLhzruVYHhQjcMDcodr+yDOb2NHDjSEepju9d85QUneWg?=
- =?us-ascii?Q?DrbCr2nhtFteNUM0+Ltbactc/fG2GpAw/Ip5A/4LWcujFM4d7J7Mjd9c+PS5?=
- =?us-ascii?Q?8VDSoZu/77E/hMpp+KzgwBOM7QWE40Gt99NeNpdN67Ny1jgS4NR0xWwEp6TB?=
- =?us-ascii?Q?LEMTd184Dg9eXRUhOIkdwrJbXSQt7SygEVrZjQl0YwuZYPpkmqL/rJQsVWaI?=
- =?us-ascii?Q?w5zgCDpVfgTNl+sjFOkuDgsFZafThxG1M6jutCV3XRPISVpFKfrtuQhYyWX1?=
- =?us-ascii?Q?6C5ulCjMF+PoRCIbk3edBbrhfHxXS3z+hplj5l5IXWJqZ3iLsW2NbXhZaVFY?=
- =?us-ascii?Q?klP6KCMbyqM+7pZNS8qUNKkTxcZbw3uo9mto4hAziTKUrvcXYfGs?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07633e9e-9e88-4a0d-4070-08df57bdbaf9
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 19:34:10.8557
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +CgE/ZL2UslOOYTk7swZIdV0m5uzuuWf23KpKAzI2AepC9tjRs4N8i5iWAgd56efYMKTK8MK2LwWTDeoXetf748Tv/G4t7PawkAXaT5a76caLkn9SlQ3jhfuZDMH4w4n
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR04MB530977
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
-> On 12/11/2026, Shulzhenko, Oleksandr wrote:
-> > Hi, would you mind submitting this binding separately?
->
-> Sure. I'll post it on its own, with Frank's Reviewed-by and the
-> description style fix he asked for, and Cc you. The AST2700 series will
-> then depend on it.
+On 11 December 2026 19:26:13 GMT, Bradley Morgan <bradley.morgan@linux.dev>
+wrote:
+>Oleg, Christian,
 
-Needn't post it single one if not other person depend on that.
+ahh crap I forgot to CC the arch maintainers. Sorry.
 
-Frank
 
 >
-> Thanks
-> Billy Tsai
+>waitid() is one child per call and thats just silly if
+>you spawn thousands of the things. Say a build system,
+>or an init, or a container runtime, you pay a syscall
+>entry, a waitqueue round trip, and a scan of the
+>children list from the head, every single child. The
+>reaping is cheap, its the round trip that costs you.
+>
+>So NANA, waitid_batch(), one call, up to 128 children
+>back, pid, uid, status, cause, and that childs own
+>rusage each. Same which and upid as waitid(), P_ALL,
+>P_PID, P_PGID, P_PIDFD, all of it. Same options too,
+>WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
+>__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
+>WNOHANG, it sleeps till at least one matching event
+>is there, then drains whats already there. It does
+>not wait till the batch is full, e.g. 3 dead children
+>and a cap of 128, you would just sit there forever.
+>WNOHANG and nothing ready, 0 back at once. Pidfd
+>opened O_NONBLOCK and nothing ready, EAGAIN, same as
+>waitid(). No children, ECHILD.
+>
+>Like this, say 10,000 dead children waiting on you:
+>
+>  today, loop waitid(), one at a time:
+>
+>    +----------+    call    +----------+
+>    |  parent  | ---------> | 1 child  |
+>    |          | <--------- |          |
+>    +----------+   status   +----------+
+>         ^         rusage
+>         |
+>         +---- ... x 10,000 calls, scan from
+>                   the head every single time
+>
+>  NANA, waitid_batch(), bulk:
+>
+>    +----------+  waitid_batch()  +-------------------+
+>    |  parent  | ----------------> | kernel            |
+>    |          |                   |  sleep till first |
+>    |          |                   |  event is ready   |
+>    |          |                   |  then claim up to |
+>    |          |                   |  128 in one scan, |
+>    |          |                   |  finish after,    |
+>    |          |                   |  release in batch |
+>    |          |  up to 128 back   |                   |
+>    |          | <---------------- | [child][child]... |
+>    +----------+  status, rusage   +-------------------+
+>         ^        each, one entry
+>         |
+>         +---- ... x 79 calls, same 10,000
+>
+>WNOWAIT was the fiddly bit. It leaves the event where
+>it found it, zombie stays, stopped code stays,
+>continued flag stays, so a naive drain hands you the
+>same child over and over. Batch claims in one scan
+>under one tasklist_lock read hold, one entry per child
+>per call, then finishes after the lock is dropped.
+>Next call you get them again, thats WNOWAIT. Stopped
+>and continued both pending on one child, one now,
+>other next call.
+>
+>Claim and finish are shared with the single wait path,
+>the zombie, stopped and continued helpers only claim,
+>accounting, rusage and release happen in finish. Batch
+>accounting goes to the parent under stats_lock once,
+>thread group cputime is worked out once and rusage
+>reuses it, dead children are released under one
+>tasklist_lock write hold, pids freed under one
+>pidmap_lock hold. Single path is a batch of one, no
+>duplicated accounting logic anywhere.
+>
+>Compat is in there too, compat entry, compat rusage,
+>built in the kernel and copied out once, x32 native
+>copy like compat waitid. Series is split so the
+>refactor is reviewable on its own, patches 1 to 5
+>stand alone, patch 6 is NANA itself, arch tables
+>patch 7, selftest patch 8. Mapped off
+>fchroot, last syscall in, next number checked free in
+>each table:
+>
+>  arch                    number   compat
+>  asm generic             473      riscv, loongarch, rest
+>  x86 64 and 32           473      yes
+>  powerpc                 473      yes
+>  arm64 64 and 32         473      yes
+>  arm                     473      native 32
+>  alpha                   583      native 64
+>  mips n64, n32, o32      473      yes
+>  parisc, sparc           473      yes
+>  s390                    473      no compat layer
+>  m68k, microblaze        473      native 32
+>  sh, xtensa              473      native 32
+>
+>Tell me if I missed one, easy? right?
+>
+>You would be wondering why not just loop waitid(),
+>thats what killed waitfd in 2009, fair. So numbers,
+>not a paragraph. KVM guest on a Power10 box, one core
+>SMT8, loop against batch on the same patched kernel,
+>fork them all first, let them die, time reaping only:
+>
+>  children   loop       batch      change   calls
+>  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
+>  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
+>
+>128x fewer calls, wall time is about 20% or so at
+>10,000, not 2x, wont pretend otherwise. Means of 10
+>runs at 10,000 and 6 at 100,000, guest is noisy, I
+>can share the raw runs. Profiled first btw, function
+>profiler on reaping only, release_task was about 60
+>percent of wait_consider_task time, thread group
+>cputime got worked out twice per child, and every
+>child took the tasklist, stats and pidmap locks on
+>its own. Thats what the batching above is aimed at.
+>Selftest passes 8 of 8 in the guest, twice per boot,
+>two boots.
+>
+>Guest numbers btw, not bare metal, host never got
+>rebooted. Stock guest looped about the same, loop
+>didnt regress or anything. Numbers are exited
+>children, stopped and continued go through the same
+>drain, I dont have separate numbers for those.
+>
+>CLONE_AUTOREAP is not this, that throws the status
+>away, fire and forget. This is if you need the status
+>and rusage of every child, fast. Liveness only, you
+>already have autoreap and PIDFD_GET_INFO.
+>
+>io_uring then, IORING_OP_WAITID is one wait per
+>request, same as waitid just async. Batch op on top
+>of that is the other shape, tell me if you would
+>rather have that. systemd, crun, build systems, they
+>arent setting up a ring just to reap children, so a
+>plain syscall has a case. Or something.
+>
+>Entry is four plain fields, not a siginfo_t, no uapi
+>header uses siginfo_t as a field type and those four
+>are all waitid() actually reports anyway. Want
+>siginfo_t per entry, I will change it.
+>
+>So.. syscall or io_uring op? Plain fields or
+>siginfo_t? 128 the right cap? And holding
+>tasklist_lock for writing across releasing up to 128
+>dead children, is that too long a hold, or fine
+>since each release is the same work the loop did
+>under the lock one at a time anyway?
+>
+>Selftest in patch 8, 8 tests, exited, stopped,
+>continued, WNOWAIT, mixed, bad arguments, the lot.
+>
+>Bradley Morgan (8):
+>  pid: add free_pids_batch()
+>  sys: add getrusage_cputime()
+>  compat: split compat_rusage_convert() out of put_compat_rusage()
+>  exit: split release_task() into pre, locked and post
+>  exit: split wait helpers into claim and finish
+>  exit: Add NANA - Notification Aggregator for Nested Activity
+>  exit: implement waitid_batch() on every arch
+>  selftests: add a waitid_batch() selftest
+>
+> Documentation/userspace-api/index.rst         |   1 +
+> Documentation/userspace-api/waitid_batch.rst  | 112 +++
+> arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
+> arch/arm/tools/syscall.tbl                    |   1 +
+> arch/arm64/tools/syscall_32.tbl               |   1 +
+> arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
+> arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
+> arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
+> arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
+> arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
+> arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
+> arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
+> arch/s390/kernel/syscalls/syscall.tbl         |   1 +
+> arch/sh/kernel/syscalls/syscall.tbl           |   1 +
+> arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
+> arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
+> arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
+> arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
+> include/linux/compat.h                        |  13 +
+> include/linux/pid.h                           |   1 +
+> include/linux/resource.h                      |   2 +
+> include/linux/syscalls.h                      |   3 +
+> include/uapi/asm-generic/unistd.h             |   5 +-
+> include/uapi/linux/wait.h                     |  15 +
+> kernel/compat.c                               |  45 +-
+> kernel/exit.c                                 | 770 +++++++++++++-----
+> kernel/exit.h                                 |   5 +
+> kernel/pid.c                                  |  49 +-
+> kernel/sys.c                                  |  19 +-
+> scripts/syscall.tbl                           |   1 +
+> tools/testing/selftests/Makefile              |   1 +
+> tools/testing/selftests/wait_batch/Makefile   |   6 +
+> .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
+> 33 files changed, 1126 insertions(+), 265 deletions(-)
+> create mode 100644 Documentation/userspace-api/waitid_batch.rst
+> create mode 100644 tools/testing/selftests/wait_batch/Makefile
+> create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
+>
+>---
+>Thanks!
+>
+>
+
+--- Thanks!
