@@ -1,87 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973299;
-	b=DQ5SJ8jmwch88wQDazSmisEPENiA+dT/kZ5v6R9nCU9/YBTUhmvWzfqc0N+0zd0JJZcJ
-	 DmHAk/S2uukASbOw5+XJe0a+7ikg8aU693cLgQl4IuypPSwUHN6TzqwJFVEYmE+McLGYO
-	 nYU/D13/JACdNAkOEs9tLjPlA7VdAe29lY9xwVZtpbraAcGROiCs69y2d4FNXO806PRr7
-	 oE5ZdlZdtrAArkKqFDjJPF+AwEYJ5EXL23mIM3OUnqHYuxSjKbT9QWKUDMSL/Uw+PoBqb
-	 zHwQBl6+ysWRFYGBB5mCoiQMfjONmcbfO6GM/J1doa0ZInY9qw+40Udd+6kwCEP5ZMw==
+	t=1796973357;
+	b=gg1mj8sPZOeEYuooTLrVp35VSUQkm4DAe/iGOB9LAXQ9JoR0RIKADMwMJEJS8pQ5dq0W
+	 DvCMk+q834X7xsi0OPy9IjIpuTuL5tLD6ZMN2Y4xzoAd1cPLzucIxndlGdUMoslQWawzE
+	 6EU14zYbzj0z9nYwzep+6VrxI9QXhXJxm1a5RtWmY3h7sDuB8ovoqTuqLCo9f5es3vdk3
+	 ElcIOWV5kfp4wTmiGvOYKuvE3snIvwxsWYX/PlyHa6QKqm8nSH7spEMPTg+FR0qrnuzCT
+	 bN9GYEHV0DrTdgwUbnRiMAlRten9rntakNXAh454L4ZZ0tOT3Sa8bpWb+Mw9+mjGqiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type;
-	bh=GmEpuUeWBQxUpJg65j74HVSvZbE1MowFIDR0ORrFo4s=;
-	b=3OeedjRVZ7vVVgUNrMLxqMf30nsLu9VQiieUbd0jz32E3WT7jvTMMEzo+PcKjIG7PioB
-	 wKqm3uEKbDkw+n2d5CJklSkkeyWCqAU2RdzfTD3swZwoawhrRG6lqdmnn6QzYi3u0Gu1Q
-	 jQtWUKKDIo5WAK/yuTpVETaurnPnZ0uvdDv78zgPeZvbqfFLD6RXbjrpLUk0NFZBeb7SV
-	 OWTDbziFMREgjlnZhm2NvFzmjxU6PFnZLYCSEAPMn/42A/5g6QQNXr33XgRE+7eK669U9
-	 hDhHd1hXLqzdOSN0ZKj02l/x0QThk3/TwRuZH3ibF/nP/U4ndgTrvLsQ5cBIENBPZ6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973357;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=mvXNcbc474MC+2lMcUdFwKEVmnwIjf6hYlWj1F+Y4j4=;
+	b=w/qTnd9rJccIgHMc17ofzdnnMlkKXi7rZjYlZCyWRRduA2NisqZ0K/KF8LH5fVjeFgZb
+	 jTnqiJIxAo7LkX+gB+g9eKtfZK76u97rXSYw6B1Hb2BdcE9Fzh19uxyvprJHiXsQoprWe
+	 q8Wq2E8nJK0h4Iv6coHtf8fewK89B7S0B8kpDrS2VymhzdyDJLKSW2lGI4nJJx+wmjRvF
+	 2MA6qSMAXhWWnRKAFzB9aIH4e/KBZ4DEaE3KU2HP7vGqBQyBeMasZwSyxACN7PBQTkyaS
+	 Y7clA8PBZkGfOesM155SotDgK4AKylxJC/b025XAHJM23ssbyQOnoR1Ih85I5+TxNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=T7ykOZ2p;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HWJeEjf4;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82E7606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A82E7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54C84606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54C84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=T7ykOZ2p
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so98115866b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:14:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796973297; x=1797578097; darn=vger.kernel.org;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GmEpuUeWBQxUpJg65j74HVSvZbE1MowFIDR0ORrFo4s=;
-        b=T7ykOZ2pLoBYCTG3BHN1FiJIf89L+ozs+qE+k5x3OG8+RCwbParJO3U0bLNEtlAhgb
-         uGJ7bN0oAkZvld6UFhjxz4yxwCjWphRGZBRjzs0Mc2/UXZCK7SX7KRsPluqr6fXG8wJs
-         sxNygH+3JPlC5rlE91uc0McrycFHKvNbQ7FG7KglOzHI9kg0DxgbLE6Hr/0E/3zjVqJZ
-         wQ9NyYvKf1KM1Y1bKRUQIerlPoU4cjZS0WxmTEVAfsJvGyG4IWlBojCZcj009EEGyM7v
-         hHCfvMm1+12d0ETA5HWTlwK3ZVuIuEdbPJNc8ERXyyj8YV3trecpnMhNpxkH3xGniDS0
-         +gew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973297; x=1797578097;
-        h=content-type:in-reply-to:autocrypt:from:content-language:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GmEpuUeWBQxUpJg65j74HVSvZbE1MowFIDR0ORrFo4s=;
-        b=1RzJUDehyLONM3nqX+CPoDjVfd0874DgDyiOX3tEiytqErKtZFlcbdMHaJTIP5NR/h
-         wjF4NykcasEkb5YtP6MV84x/vU/zMkkkoPq0LsLyhi+PfQN4ARxeBfCfGMkvE2HFMiW0
-         U811lo/2hdY1pvWCYLKJww1HSkBhxMa8YsRQXU5BU8MxOiIeTDusgSM3C0bPVRPQyCsM
-         j5vFUNaXRe262TP8iGJGEXtlYVGUavmSKZDASalE+iYpk9sAghE2NGB273rqJ8MPs6Q0
-         W3zLdrmrztnCBJBItkQPItn+MsdEjWREDMuye1DCt2WKSszb1xStnM4P2eL145Zcsauw
-         Gahg==
-X-Forwarded-Encrypted: i=1; AL+hErF9uYanwZ4eAFbU/47HvjIygRrBndUIL1UtZHqZvYlnBw2g9vAat5Q2vvh1Jk5ibonJM5v2kLpvAYm38VM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdpSb/bYDV/q1ylv33F0wF4dCCulI+nAEFW1tpCEWD8RPNGTcr
-	ehXCXPqfV0QGj4vW1E+LqLZ/pu2XerCc2lZCdhmsuWqkSstm6YLUjLnyO4sRa0xKgXQ=
-X-Gm-Gg: AZFdTZfd/OfMIMv/nefc5PN5agFQNWIST9H/MVphPVjA1Az5j3+soGC111CmaHwGRJd
-	pwTTOzOzpYFtnw1nuh8xa0r4wD1Fkfanf6wpYn9egXEDJpQR1l8aLxmB7VcImxpQZlFVamXRYrY
-	APl0WYYyUOvnDtQzjHiS0eBHx3l/PT0Hl0ciqSue+HtcWVHlKgJ4F224gk/l6yMdl1dI4aVpqpg
-	FxhsCyV4vVNuakOjGsUVUQcmX0cCRQxUNI313lF+DSTQm7JXZwztmx7zo+kiuK4w6iqW/eU6wzR
-	x5PcNvrjQ5EOiUlXSWFfNtneITlgeWz8tiGX8bEpzL5y0RDpdM3zlbnt93CNiXgDILXbeCW/UcE
-	xj7g605UJjDy8p5tr16co10kPt/y2zd24L+YafFWiVqApRSpFCNVygn5JSxCUjiOUY0x15Zcq5X
-	WsL0yd/UHVyUq6XH5M5joQm5bcrRJm3aUBtnStAQctqlrO6q4ZcgH8C+OKnZeqQ0HH5pVy8c/fp
-	XBLg/euh7H+spfzwJF0saQvU2nbN+C+rB+uLbcqsTttw5N89dXxJ97u8C4iYh+i9oOUvuF5bLuk
-	+M933Pa8Sxi2Bjo3u0xmJNAO4Z9QaMUm4VoqGYuEsX+9UOPB3x7rLtkefcBRcQpi56290JP3sjP
-	TjcIMrQOvcsyBGheFD4+iPfjgTeYdtax+DczweRV9QOsrBDK2V8Y=
-X-Received: by 2002:a17:906:7306:b0:c31:7495:e57 with SMTP id a640c23a62f3a-c55d1192dbamr110802366b.44.1796973296942;
-        Thu, 10 Dec 2026 23:14:56 -0800 (PST)
-Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1? (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de. [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0985528sm50837466b.44.2026.12.10.23.14.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 23:14:56 -0800 (PST)
-Message-ID: <1ad0cfad-9ae0-40db-87be-6294726e84fc@suse.com>
-Date: Fri, 11 Dec 2026 08:14:55 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HWJeEjf4
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB50Ncm460524;
+	Fri, 11 Dec 2026 07:15:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=mvXNcb
+	c474MC+2lMcUdFwKEVmnwIjf6hYlWj1F+Y4j4=; b=HWJeEjf4XM3OTfN5n3r8OK
+	DMEPeTgAnFuMne/MPpO4rTvdGVsanadAoSZTgbvyMV0/JikfL+TikuMe124ARqBl
+	0tlBcxxEvXdaSZJmq27yKG11qUAmeawdxL8sQ+2DjGp4NIccTNrmthjWBmLbVv88
+	vdMAHrTTxXTwzNGN+UMggCCgB+SZACzQ4G/ffaxNhI8Kch3qc8sEbVdgFt3HVlpq
+	VxDdfPFuDTivzzMG3CCWy2qBQ8FpQQwAH/1pZAT7p3TQuj8L7XqS2nODkELJ/WLf
+	M7wtM/5od6LaUPg3YU2WtKPYfnqU5lZ/BrSJFLbWKeXB2Qoza+Sptt9mbA5kcQLg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qt83h-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 07:15:37 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB54EUp1443718;
+	Fri, 11 Dec 2026 07:15:36 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfsmj4ku2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 07:15:36 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BB7FYBi48759156
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 11 Dec 2026 07:15:34 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7C9732004B;
+	Fri, 11 Dec 2026 07:15:34 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 57A2220040;
+	Fri, 11 Dec 2026 07:15:32 +0000 (GMT)
+Received: from [9.39.29.254] (unknown [9.39.29.254])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 11 Dec 2026 07:15:32 +0000 (GMT)
+Message-ID: <ed1f776b-dbb4-4c72-bd8b-152329e4d8d5@linux.ibm.com>
+Date: Fri, 11 Dec 2026 12:45:31 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,142 +87,267 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any more
- users
-To: Christoph Hellwig <hch@lst.de>, Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- "Liam R. Howlett (Google)" <liam@infradead.org>,
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, intel-gfx@lists.freedesktop.org,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org,
- Peter Zijlstra <peterz@infradead.org>, kernel-team@meta.com
-References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
- <20261211070223.GB27360@lst.de>
+Subject: Re: [PATCH] powerpc/math-emu: cleanup dead udivmodti4.c
+To: Julian Braha <julianbraha@gmail.com>, maddy@linux.ibm.com
+Cc: mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+        ritesh.list@gmail.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org
+References: <20261210135429.575497-1-julianbraha@gmail.com>
 Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261211070223.GB27360@lst.de>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------Zm2XGXq1ZXg099U4h3Znvei4"
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------Zm2XGXq1ZXg099U4h3Znvei4
-Content-Type: multipart/mixed; boundary="------------yvnf7yWgKl4sp80mRAJtBgLt";
- protected-headers="v1"; hp="clear"
-Message-ID: <1ad0cfad-9ae0-40db-87be-6294726e84fc@suse.com>
-Date: Fri, 11 Dec 2026 08:14:55 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any more
- users
-To: Christoph Hellwig <hch@lst.de>, Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- "Liam R. Howlett (Google)" <liam@infradead.org>,
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, intel-gfx@lists.freedesktop.org,
- Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org,
- Peter Zijlstra <peterz@infradead.org>, kernel-team@meta.com
-References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
- <20261211070223.GB27360@lst.de>
-Content-Language: en-US
-From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261211070223.GB27360@lst.de>
-
---------------yvnf7yWgKl4sp80mRAJtBgLt
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261210135429.575497-1-julianbraha@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: inkBBQ4K9tPxlG7fz4Tc3AtGbBNYWfha
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNyBTYWx0ZWRfX8OnAVuGyik0M
+ nrK7H6Z0YA5/5DASjw+qXfKOwsbZljltHLUcYfXk7lhsGCo5EiPoB0KrUCchOp2Yn1cbrZm3oyL
+ tnPMeNTVmFIfQXUG23n5HFieBOdKhz4XdY2sRjZ7O/MhdJScS2XPOiGTABGmbWyJeqI40W++Lqd
+ 3mqIkIXvS92XwrWPDlQXY8Lpm3tdicAQ7C16ta+MGATct4qtog0ct9OPMNk+J+NINm/X35LsbOI
+ sRQtDEqerhznmDleMua9Hsf0gY92ayF4y76q+XFtQLEbzOi8rXjdeJ+mBGnG99nDEs8M2ZahZUO
+ sd4h8yM8Av4Ztf3Fwd+d97j9aev/A/Y38sEQt6Y6AftvyGPmbehz0Mx9xr1/ATHT+yHxGCc0+20
+ wyhKiqlYOtbTBUewHEl4ULMU4zjTAbZURd+F4dskId80dPoRO5LBG254y7j6qiZ9Hq2hd0VPRJU
+ ZXtcr1fT0y0dxehsIhA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNyBTYWx0ZWRfX93V+/eDSP8vD
+ H4YEn/8FAJHPTPzzY+ytISsDFV6yBOV5xZYQtpvGt8vEMAEM+lrx/6qVe1arMrvFbKJtRFtCaKr
+ 4bidPpeMwuykK3dmot64Ft5RJfaI3/0=
+X-Proofpoint-GUID: cyCMrOoG7VtRrCAMVyYVmOZ02uRzgjAW
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1ba319 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=pGLkceISAAAA:8
+ a=VnNF1IyMAAAA:8 a=mSIksKeOFh4yjVYV9_gA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110027
 
-T24gMTEuMTIuMjYgMDg6MDIsIENocmlzdG9waCBIZWxsd2lnIHdyb3RlOg0KPiBPbiBUaHUs
-IERlYyAxMCwgMjAyNiBhdCAxMTozODoxMFBNIC0wNTAwLCBDaHJpcyBEb3duIHdyb3RlOg0K
-Pj4gYXBwbHlfdG9fcGFnZV9yYW5nZSgpIGxldHMgYSBkcml2ZXIgd3JpdGUgdXNlciBQVEVz
-IGRpcmVjdGx5IHdpdGhvdXQgYW55DQo+PiBvZiB0aGUgY2hlY2tzIHdoaWNoIHZtZl9pbnNl
-cnRfcGZuKCkgYW5kIGZyaWVuZHMgZG8uIERyaXZlcnMgc2hvdWxkDQo+PiBhYnNvbHV0ZWx5
-IG5vdCBiZSAoYWIpdXNpbmcgaXQuDQo+Pg0KPj4gVW5leHBvcnRpbmcgaXQgbmVlZHMgbG9u
-Z2VyIHRlcm0gZGlzY3Vzc2lvbiBhYm91dCB3aGF0IHRvIGRvIHdpdGggaTkxNSwNCj4+IGdu
-dGRldiwgYW5kIHByaXZjbWQsIGJ1dCBmb3Igbm93IGxldCdzIG1ha2Ugc3VyZSB0aGUgdHVt
-b3VyIGNhbm5vdCBncm93DQo+PiBhbnkgZnVydGhlciBpbiB0aGUgaW50ZXJpbS4NCj4gDQo+
-IFllYWg6DQo+IA0KPiBSZXZpZXdlZC1ieTogQ2hyaXN0b3BoIEhlbGx3aWcgPGhjaEBsc3Qu
-ZGU+DQo+IA0KPiBJSVJDIHdoZW4gSSB0cmllZCB0byByZW1vdmUgaXQgb25seSBpOTE1IHVz
-ZWQgaXQsIHNvIHRoZSB0d28gWGVuDQo+IGNhbGxlcnMgYWN0dWFsbHkgc3RhcnRlZCB1c2lu
-ZyBpdCBkZXNwaXRlIHRoZSByZW1vdmFsIGF0dGVtcHQuICBTaWdoLg0KPiANCg0KeGVuLWdu
-dGRldiBpcyB1c2luZyBpdCBzaW5jZSAyMDExIGFuZCB4ZW4tcHJpdmNtZCBzaW5jZSAyMDEz
-Lg0KDQpJdCBzaG91bGQgYmUgcmF0aGVyIGVhc3kgdG8gbW92ZSBib3RoIHVzZSBjYXNlcyBp
-bnRvIGJ1aWx0LWluIGNvZGUgaWYNCnRoYXQgaGVscHMuDQoNCg0KSnVlcmdlbg0K
 
---------------yvnf7yWgKl4sp80mRAJtBgLt--
 
---------------Zm2XGXq1ZXg099U4h3Znvei4
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+On 12/10/26 7:24 PM, Julian Braha wrote:
+> udivmodti4.c has been dead code since:
+> commit d2b194ed8208 ("powerpc/math-emu: Use kernel generic math-emu code")
+> 
+> That commit removed the only caller of _fp_udivmodti4(), which was in
+> arch/powerpc/math-emu/op-2.h.
+> 
+> Without any Makefile or includes for this file, it is completely dead.
+> Let's remove it.
+> 
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
 
------BEGIN PGP SIGNATURE-----
+I was planning to comment the same on your other thread.
+Yes. this looks to be dead code.
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsbou8FAwAAAAAACgkQsN6d1ii/Ey/Z
-2wf+PyFtW2fx9A8wvke0v5eJwxZ9MaSSezqw8DoYu+Vv/xO48raDOqtSoOUddNyPwidXjVWipIat
-po5HIIGpxR1ONeQDI14DmH0G3ecz6h/4jY/FaIwfiDZLRbChAT5JZBr8j9Dl1N1Y5rgEFZWwkVl3
-xyTfpO49Cyu7P5C4XSbKUu+bdLAhFgzTjrelSqKvGuAZTkKMMxPqOM7lQ0d+noLL1+lBf07fvH0m
-pM59spz2f5fSK1a+7XP2nXgcdRjOvoXSZLub5j5RRywlJjp3JGnLV4GMSclTTk9pmXgIuFJM/tdN
-YUVhd3T+JO6ZsVPE6WD1eXVNrB6IC853XvYY7iqiBA==
-=QNsn
------END PGP SIGNATURE-----
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
 
---------------Zm2XGXq1ZXg099U4h3Znvei4--
+> ---
+>   arch/powerpc/math-emu/udivmodti4.c | 192 -----------------------------
+>   1 file changed, 192 deletions(-)
+>   delete mode 100644 arch/powerpc/math-emu/udivmodti4.c
+> 
+> diff --git a/arch/powerpc/math-emu/udivmodti4.c b/arch/powerpc/math-emu/udivmodti4.c
+> deleted file mode 100644
+> index 1e52633dcbb7..000000000000
+> --- a/arch/powerpc/math-emu/udivmodti4.c
+> +++ /dev/null
+> @@ -1,192 +0,0 @@
+> -// SPDX-License-Identifier: GPL-2.0
+> -/* This has so very few changes over libgcc2's __udivmoddi4 it isn't funny.  */
+> -
+> -#include <math-emu/soft-fp.h>
+> -
+> -#undef count_leading_zeros
+> -#define count_leading_zeros  __FP_CLZ
+> -
+> -void
+> -_fp_udivmodti4(_FP_W_TYPE q[2], _FP_W_TYPE r[2],
+> -	       _FP_W_TYPE n1, _FP_W_TYPE n0,
+> -	       _FP_W_TYPE d1, _FP_W_TYPE d0)
+> -{
+> -  _FP_W_TYPE q0, q1, r0, r1;
+> -  _FP_I_TYPE b, bm;
+> -
+> -  if (d1 == 0)
+> -    {
+> -#if !UDIV_NEEDS_NORMALIZATION
+> -      if (d0 > n1)
+> -	{
+> -	  /* 0q = nn / 0D */
+> -
+> -	  udiv_qrnnd (q0, n0, n1, n0, d0);
+> -	  q1 = 0;
+> -
+> -	  /* Remainder in n0.  */
+> -	}
+> -      else
+> -	{
+> -	  /* qq = NN / 0d */
+> -
+> -	  if (d0 == 0)
+> -	    d0 = 1 / d0;	/* Divide intentionally by zero.  */
+> -
+> -	  udiv_qrnnd (q1, n1, 0, n1, d0);
+> -	  udiv_qrnnd (q0, n0, n1, n0, d0);
+> -
+> -	  /* Remainder in n0.  */
+> -	}
+> -
+> -      r0 = n0;
+> -      r1 = 0;
+> -
+> -#else /* UDIV_NEEDS_NORMALIZATION */
+> -
+> -      if (d0 > n1)
+> -	{
+> -	  /* 0q = nn / 0D */
+> -
+> -	  count_leading_zeros (bm, d0);
+> -
+> -	  if (bm != 0)
+> -	    {
+> -	      /* Normalize, i.e. make the most significant bit of the
+> -		 denominator set.  */
+> -
+> -	      d0 = d0 << bm;
+> -	      n1 = (n1 << bm) | (n0 >> (_FP_W_TYPE_SIZE - bm));
+> -	      n0 = n0 << bm;
+> -	    }
+> -
+> -	  udiv_qrnnd (q0, n0, n1, n0, d0);
+> -	  q1 = 0;
+> -
+> -	  /* Remainder in n0 >> bm.  */
+> -	}
+> -      else
+> -	{
+> -	  /* qq = NN / 0d */
+> -
+> -	  if (d0 == 0)
+> -	    d0 = 1 / d0;	/* Divide intentionally by zero.  */
+> -
+> -	  count_leading_zeros (bm, d0);
+> -
+> -	  if (bm == 0)
+> -	    {
+> -	      /* From (n1 >= d0) /\ (the most significant bit of d0 is set),
+> -		 conclude (the most significant bit of n1 is set) /\ (the
+> -		 leading quotient digit q1 = 1).
+> -
+> -		 This special case is necessary, not an optimization.
+> -		 (Shifts counts of SI_TYPE_SIZE are undefined.)  */
+> -
+> -	      n1 -= d0;
+> -	      q1 = 1;
+> -	    }
+> -	  else
+> -	    {
+> -	      _FP_W_TYPE n2;
+> -
+> -	      /* Normalize.  */
+> -
+> -	      b = _FP_W_TYPE_SIZE - bm;
+> -
+> -	      d0 = d0 << bm;
+> -	      n2 = n1 >> b;
+> -	      n1 = (n1 << bm) | (n0 >> b);
+> -	      n0 = n0 << bm;
+> -
+> -	      udiv_qrnnd (q1, n1, n2, n1, d0);
+> -	    }
+> -
+> -	  /* n1 != d0...  */
+> -
+> -	  udiv_qrnnd (q0, n0, n1, n0, d0);
+> -
+> -	  /* Remainder in n0 >> bm.  */
+> -	}
+> -
+> -      r0 = n0 >> bm;
+> -      r1 = 0;
+> -#endif /* UDIV_NEEDS_NORMALIZATION */
+> -    }
+> -  else
+> -    {
+> -      if (d1 > n1)
+> -	{
+> -	  /* 00 = nn / DD */
+> -
+> -	  q0 = 0;
+> -	  q1 = 0;
+> -
+> -	  /* Remainder in n1n0.  */
+> -	  r0 = n0;
+> -	  r1 = n1;
+> -	}
+> -      else
+> -	{
+> -	  /* 0q = NN / dd */
+> -
+> -	  count_leading_zeros (bm, d1);
+> -	  if (bm == 0)
+> -	    {
+> -	      /* From (n1 >= d1) /\ (the most significant bit of d1 is set),
+> -		 conclude (the most significant bit of n1 is set) /\ (the
+> -		 quotient digit q0 = 0 or 1).
+> -
+> -		 This special case is necessary, not an optimization.  */
+> -
+> -	      /* The condition on the next line takes advantage of that
+> -		 n1 >= d1 (true due to program flow).  */
+> -	      if (n1 > d1 || n0 >= d0)
+> -		{
+> -		  q0 = 1;
+> -		  sub_ddmmss (n1, n0, n1, n0, d1, d0);
+> -		}
+> -	      else
+> -		q0 = 0;
+> -
+> -	      q1 = 0;
+> -
+> -	      r0 = n0;
+> -	      r1 = n1;
+> -	    }
+> -	  else
+> -	    {
+> -	      _FP_W_TYPE m1, m0, n2;
+> -
+> -	      /* Normalize.  */
+> -
+> -	      b = _FP_W_TYPE_SIZE - bm;
+> -
+> -	      d1 = (d1 << bm) | (d0 >> b);
+> -	      d0 = d0 << bm;
+> -	      n2 = n1 >> b;
+> -	      n1 = (n1 << bm) | (n0 >> b);
+> -	      n0 = n0 << bm;
+> -
+> -	      udiv_qrnnd (q0, n1, n2, n1, d1);
+> -	      umul_ppmm (m1, m0, q0, d0);
+> -
+> -	      if (m1 > n1 || (m1 == n1 && m0 > n0))
+> -		{
+> -		  q0--;
+> -		  sub_ddmmss (m1, m0, m1, m0, d1, d0);
+> -		}
+> -
+> -	      q1 = 0;
+> -
+> -	      /* Remainder in (n1n0 - m1m0) >> bm.  */
+> -	      sub_ddmmss (n1, n0, n1, n0, m1, m0);
+> -	      r0 = (n1 << b) | (n0 >> bm);
+> -	      r1 = n1 >> bm;
+> -	    }
+> -	}
+> -    }
+> -
+> -  q[0] = q0; q[1] = q1;
+> -  r[0] = r0, r[1] = r1;
+> -}
+
