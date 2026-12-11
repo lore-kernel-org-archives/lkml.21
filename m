@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000548;
-	b=MrX118u4ZKIV7b5KrDyfa08sYQig6dCxumIPSDLZ0nmeky3szVa1aeijcMqNoWeo+sgw
-	 TTMhdFpy9ztTDnWy9iqIXzf6ru/hBcqui/6EYv5jYzuTKohytizq9Fc5cmyaXkeqj0PM3
-	 asec/KqC1wTvJaahytiqfTxH+2m+GtccHpCuWcWjKSWvUoGWeuII8ShnQ2iuwjz2QWYQu
-	 I4BAUxX3XIHG4jPp80j6VhptHSIwbl0YdG9DlhGhWSysHoIc6FzhQQ/cWdOFAphkwfe1b
-	 FeWd8/LN9OKMBfxwbawYAkrCW5r4GjITObxnWHFrqfWhZUcxzSBzNOlxhJJBkKVnFCQ==
+	t=1797000558;
+	b=VH19ps5oIotTGsTEfTD2+YGe0///DJztczfEFByVxeC9ofJRQw2NNP5tIlfbrFPHh4oW
+	 +e+MeT1PByqokxxmaRhDoG2eL4u2o+GEZoEztqsUbmvghHLbpz5xFfCtPJyY3B/xYKi6k
+	 gCsidX9ToHSxScL2DkG9ikL3xjYF68w43vRJl6cRDeCQ8rIdHyCUlROvD04pW5IBwR+Br
+	 N1K9ADNGa5ZLJscXN9vLG8Xm7FiRh+UlDTd6z6LusU0NRVfKLcMvAoY1ZEvrK+PLMyKe/
+	 PjDTxFSxNNtB2D6YN2iRUoDXa40rsezVyr0irmj04C3n5Fyx5RnAeL1KTqU9b0vW2ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000548;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=PM3YOyT35okv8fRNqdVxMMqa+LvBGHRgu3cSe2uqOtw=;
-	b=soFDTg7Qbh5stfUQhB1v1l+qUG2qyggZoZD/O+FLd+TgYmMa5nfD1P3y8XSa6520+zC1
-	 FRzTlz2ot9gliyrScKG0HF9o+RDBFXk54YjwxckiApmtBbDHHp2Z3iZ0hKEcJgIDmGAgb
-	 fSMnoSfov7ynIgRxcUAU8bbjQT7ergfUpN+xM8sxHNM74b4HLdpNZEn6Va2DcJ6eftqgm
-	 HC2Z311et5/ejr6Ui8tGBYuq9KcXgv9H4bW046Gw7KOBAZWqx+jEPxJrEsOHXEZqfyLU1
-	 Z67L+xpxB/hr8HTNte/BwRAbb09C6n8DOVJJC3CsoPUmHgVYo/0B4lSQKAPYxpHdnwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000558;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hRVBbwMTjzDA3TYPb+9DtzDUyDXt9zSv+vUfTp3rcjQ=;
+	b=E164Cj+WE/69SfI/4XIuNCmoFrsPR4Z0h09EQS3jUSPRNgZUxarsvHJRoe4i+N1/i2A+
+	 JXBtUiv4HJR10wUu3O6k9ER98faILlHTILeydOoiX5HryG+rydtg6/cQgNq3AcAfZbmMn
+	 DBcTX00rY8AH8RGM0sYFH3V+Slicuppsac0IRYGGkC5VvjMX0cXoomU+zlFvgGNLUUVep
+	 EGBeKLvXVbyQcRcv+sfLnv749rXW2VKs7pIAEl8SnOVUpdgoCTOJ5EpdN4QiMyb/TpVK3
+	 g3cVVWeTcYNWxrPhAIDWQeSXL4pVcdRcPRq89QXesvsKOTyOpfPH1nNeoL6DjSpIZ5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LCFtBNja;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuIKar+7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E61606A31A;
-	Fri, 11 Dec 2026 14:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E61606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F343B606A325;
+	Fri, 11 Dec 2026 14:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LCFtBNja
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id ECF264E4196E;
-	Fri, 11 Dec 2026 14:49:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A28DE60223;
-	Fri, 11 Dec 2026 14:49:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1288811ED085E;
-	Fri, 11 Dec 2026 15:48:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797000543; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=PM3YOyT35okv8fRNqdVxMMqa+LvBGHRgu3cSe2uqOtw=;
-	b=LCFtBNjaLQx4BkN45acNplvITE3hSFuqLmCMLDcO5lM0IK/PEKEp79/9tiSJ06a7SWQIGX
-	oa8Jvz0uZy2u5/JaLvbk54tBnqYstrApFo8lk4wfUo9zt12y4Atwz6UQjpyyBREYAFz1oA
-	EGRA0HSP/wkgLLO6ZVXrrSrcH4XZi0uD1NTmQJyFu67D6ed7fD7eX9EsNscJEa1D9aXOJp
-	JMhWx5Z8tBRjRajVZt9w4dJbZkwaYB0lJ2CFbFohw15LJelF4j6W3cPvnOPWJEl4abDVYY
-	33SPizXnEw9gHLDIYngPbbjg1qZjhYNbdO58WljM9KDFwtfTn2MUAIvFxG0/4A==
-Message-ID: <71acd8ae-5048-4fc0-ae22-6c27ca74691d@bootlin.com>
-Date: Fri, 11 Dec 2026 15:48:51 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuIKar+7
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2B4011F01565;
+	Fri, 11 Dec 2026 14:49:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797000557;
+	bh=hRVBbwMTjzDA3TYPb+9DtzDUyDXt9zSv+vUfTp3rcjQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UuIKar+7H/dJb02HWyMa8N/HDx73DWd835KzedqE+XlOPxjjGm9lxpmg/sEseKFik
+	 60YJiSoSMh4Xw/VS2C0ZPA7MdKuXPbWqvIPtTt6qRejN60lADu+keUYtS0IVFYGLIV
+	 0u8nT81KWdRqSVk4tVkixmwww3lBKlPSp+gX0la72zF+4+tqjKSACQ45U30aNM7gEs
+	 rpGLN+d5jeC75liZRV8+WcyK5Wb2e1SMITokpbDeb7j6THfmRKcbSubkiklNU0jKcd
+	 1Gg/Btrhz/1ZrZDZBsFZ4Gow3hfOHzc2m48lTEAjR8l+ocHjxnr+4GG1LHza+T+9IJ
+	 hLnFjUiGzmrRg==
+Date: Fri, 11 Dec 2026 15:49:14 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] gpiolib: Avoid undersized array bitmap in set
+ fastpath
+Message-ID: <u5j2pgysvltfkzvo3yhiuogd2zpsuuqtymfhnrgvnt4osveo62@ebnahvdrhh2r>
+References: <20261208143729.732005-1-lee@kernel.org>
+ <20261208143729.732005-6-lee@kernel.org>
+ <CAD++jLndicBW0MWF+=pun8xTW09bUX2re2C+E87BnO48gZOLeg@mail.gmail.com>
+ <20261211084748.GD49569@kernel.org>
+ <20261211084934.GE49569@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,71 +62,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-To: =?UTF-8?Q?Marek_Beh=C3=BAn?= <kabel@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, davem@davemloft.net,
- Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Christophe Leroy <christophe.leroy@csgroup.eu>,
- Herve Codina <herve.codina@bootlin.com>,
- Florian Fainelli <f.fainelli@gmail.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>,
- Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com,
- Daniel Golle <daniel@makrotopia.org>,
- Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
- Frank Wunderlich <frank.wunderlich@linux.dev>,
- Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
- <axk2gdWw1w_WudUN@solitude> <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
- <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
- <axqVb6gEUMpzE13C@solitude>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <axqVb6gEUMpzE13C@solitude>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211084934.GE49569@kernel.org>
 
-Hi Marek,
-
-On 12/10/26 13:39, Marek Behún wrote:
-
-> Maxime, I am confident that your board is revision 32+,
-> I remember I specifically sent you such board in order for
-> you to be able to play with this.
+On Fri, Dec 11, 2026 at 08:49:34AM +0000, Lee Jones wrote:
+> [...]
 > 
-> Turris Omnia (rev 32+):
+> > > You get the picture.
+> > > 
+> > > Something tells me this is easier to read and maintain.
+> > > 
+> > > Could you fix it like this?
+> > 
+> > Sure thing, brother!  Leave it with me.
 > 
->     +----------+
->     |          |
->     v          |
->    MCU--+      |
->         |      |
-> 	v /---SFP
->   MAC - MUX
->           \---PHY - RJ45
+> Now the question is; would whoever is going to apply this like a
+> full-set respin, or just this one?
+>
 
-Yo this is nice !
+If you don't mind, please resend the full thing, it's less likely I'll
+get confused when queueing it.
 
-This makes me wonder if I shouldn't be sending the GPIO mux first
-then, between this and Nicolò's remarks, it would help a lot with
-the reviewability, albeit making the series larger.
-
-Let me give this a shot and submit a V2 then, this is cool !
-
-Maxime
-
+Bart
