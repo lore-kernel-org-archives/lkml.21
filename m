@@ -1,145 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797028237;
-	b=Ks1lP0wM7aZcJBmwwj5UV+SliUJ06tANv43avVjAzm+YYrBzFsXp6spJiyqkF7EfS637
-	 i4mqMZPs4dNQWQzWEPSIxi3CUqEEYUf7xmW2dZcWs1HZGgTIKQpY3WUOq0DG8B+Pl0hWp
-	 xwdxuurtYqACAIoGvkHWBZus3xtTbZx17YCw5LN55xx+LETeJCV1Dk6VWHjI2l+4oR59C
-	 YayECxhgHxUdJVpbqAqx63sIwUbk7LFTp9EDnN/gBKMCqRtCKMLEaYSYaYyuxRU7zRJZT
-	 TFYiOgy0iyP8oZzo6bP9nZ7WAWt/1AkkQ0X3iaK1HDyUzp4mmuEcobacJOpYMjVSk7w==
+	t=1797028261;
+	b=eOeONFe+JUNBvg6L92Z5e6YdG5yrkbJyd8AM2ob3nyA8DfGSP/ZzAKGJIOAoj7Z9UMfm
+	 JmgSTzGDUxuxks8c7GwU/7Dw2j37SfU1aVEt534j443gxO0R2q2rk+1/VHwIeVH1Uecb8
+	 n7Zbw4iemYtkItyC1um1f+gM4N9e7x7qsn9nNARPn442v7YbiuunsdGO/Yo9UOsBSX9n1
+	 fPG7mJk2xPK407l1zC8lvuYm/nZjsKJ25r6K2NWv3rKc5dObd5eHG1c2TmcMcTHUaj3xu
+	 rKZTVcT06HijSElAV7Y39pqbbrhEBs/YJVvFOXiL3ZN8J3NMobyoIymVsHirQxF7v5Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028237;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=DpteU+0TLisgzdK4FwxZuZc+FeEB83Tz/kP9KTWcxmo=;
-	b=mxZWm0VlZRO0f49pMc3wWjaGFG2aFbReoWtmrKgjtV0ELNDBEhhujo4yQudtdlxJ2jWf
-	 OY4rWP0NmPKysWsSjVQ2cTDLGamlsayYDr8rfazVUPlFH2Z+90V+zPCctfJMy0oQYzW2D
-	 icWJcSZvACBr3rDUENAkX6A9ys+RJExdoTwQ5QiNrrdgq0slYNGXLaREZ5wh/DQS0GJvT
-	 m06MWLN5qjJgNqeiDjJK7pCrq4ucDqdzNCmcfW5FJRZlpT/CH+bNZqKsIdbF8V810JBvJ
-	 7fMbXVerbliw2BvPc/4UBtBn95/w1PSiDiP2rY5vhshgmsMm9aYtVKVWaLewsQk0Kcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028261;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v7DHEKxt12xSW7qoNKpzgwxc5iZBNgKixa3elqe9t1M=;
+	b=l1ErUoNaQubJjyPhen8gPSnjo+T/z2/567Sc6TUhzHCxKFEmX0rIR+tOPCcJrjsL2Qge
+	 Traxi9KQbxRMEcLDmAFeU64SLVBd4wwOyVVAavf0CWBQRpB0PXLfrnIMsllNf+1rTTXKW
+	 0JDJDjC5DBghRaVej9zE9cRxh/pyofOL54TSRYAc/rALG2coquQQdi5+S6rgEGNi0awDx
+	 EEzyqHv0thuKQnB9D6mp+baOSDzsxKa7Z+unveY7sGHXkuMNNJeFf5BU/Ttaq6y1MkdxM
+	 mEoW6QPo0q7DPlVSmiLXTvB+1JxOOfJO+Q5rwYNEHmNgRObw1pPufIuZg25wxumAHYw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eu5HkkMj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGuueT2w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230B1606A31A;
-	Fri, 11 Dec 2026 22:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230B1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15189606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:31:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15189606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eu5HkkMj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGuueT2w
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-93f20c3aaa5so134660185a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:31:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797028260; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cOhXQI3gsjlEZx39AB7Z1v+/Q6UOg2VqvgEV+Og4C4Yvb0pZ6hRDo5PV5v5ajwVMMj
+         KTx22Gv5lL5UJCE0fWWFYpt5dJdHsv3tqTDFOhJIsxZGeBka6TJSsBDfXte16VGn5Flj
+         CzRl8LTPItx+Ck+Ml9CKCqM02aSSe3ofREPfrhARLJHRXUqq5ruRV3DoC/5itQgqqrpn
+         m4CwCBOtMMVUhSPrCWlMyZYzc5nsp2eM5eltAIceV2AaHkOpIbdO42Yh9+Gjc0xHoXpn
+         tUtuggos8gvw3FO/4+DWGVSgZNCssOHHaQB9jtVp5unSICW5KOnbmjKLSs8BysKhyKxe
+         u4NA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=v7DHEKxt12xSW7qoNKpzgwxc5iZBNgKixa3elqe9t1M=;
+        fh=+mXlLxlxKLQaoCGHAq0DXZ8umnNOFzSTfqpezw7gpKA=;
+        b=iKaHGuxMurR0g9lcHTHymR1LnkFKtqeZUeRHj/Hq3++fouAVjtJ4WBVZ54yo2Dw3Bj
+         Dj7PT9emmDJdbnwma2QVLcyJdb0vsrSd/YF3xVwvSj6GiyB5r6Su36Ddd7rgvXtv4nI/
+         +Vy5WXjGQuh3ckLFXn4uE5M7LGVzj6odQyuSdn1ztmzXhkJegrshcWaJtTXybanLecTx
+         OOo3P6OxfGBcfD2zh4oUEyYs9Fp4WMfqmgbvUPDlyLmlU8vZ7Lm5H2+tI3FRKtr+LZcb
+         z0//sfx4n2PSIQ+Ep8B8/rlr5IqEMd99ciH21gSbcleY7zMLcl+Km/k2ddB3G6YKR9tI
+         fbCw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797028237; x=1828564237;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=DpteU+0TLisgzdK4FwxZuZc+FeEB83Tz/kP9KTWcxmo=;
-  b=eu5HkkMjG2rOLDkgFg+bfGZn4j6kXE1Ink8C+C3UHSqJuVei6QdCO3sU
-   lR6kaGykXXN6+IsZX53ANTU2UaGVRZYT0alKTTjCyJmwGw36cczZyCQb6
-   dgse2JsEjvk/1KF8Yp4Znh9Z4Kq4GRcxxAWfm+fyA/uYoe+NdO3aCBSLI
-   D/rUHBx8mFxumnh7JMmKhRGQd/kz2Truk3AARB9/eMK86iAGfvSyF6zUz
-   216SKTsq1Ub4Jynf4+58w7mgFA99MoqQCBLIbZxLeEheWsyV0n+Vr1AeA
-   72MoB3uoTh/l3mOndQoItIkJMWNC6O0Ct1Iru3VDKABVsvlL6EW2lsoHU
-   Q==;
-X-CSE-ConnectionGUID: 7oD6Z4IDTYGoSyaH5XWaOw==
-X-CSE-MsgGUID: 9ldVW7VkQ5mBrLt5SbRIIQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6038415"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6038415"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:30:36 -0800
-X-CSE-ConnectionGUID: /bzia17QTnCNCSMBB7OyUQ==
-X-CSE-MsgGUID: K8y9CCfTQ8unSEcQgWyRbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15765656"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 14:30:36 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 14:30:35 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 14:30:35 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.16) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 11 Dec 2026 14:30:35 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hLFEYoFv61kVbUY4P90YtAhVj2WyqkJzaGOSCmbX89qRzj9vE+eRNq536UogWgZSYARfK1Ld0l5PCD2Bt3cfJxY5erWGw++DTVIylT0vUVwNzoo3oaj/YSSokibOiM7AV66fsMuIIhZBLgKIA6aVFLpkICF/ma5csD7ul3uIHOzetGZEQQVcZ7kmAfJy3tfFBSPUydQfMFx06Y7o5WpnbOxreJGIF3lf3kw32d7vuAuH3/z8ubzmkwE2bhenbZEUVTmq8epV0a9mFYTJ0YXNDliDbxdnf4gBYqmD5z/Qz4N2unVicF4KX4Jj+NYfYONBxQfL9Iq3N8F1mSSRU42P1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DpteU+0TLisgzdK4FwxZuZc+FeEB83Tz/kP9KTWcxmo=;
- b=JPP5mDJBcBrgFyxKT9P33RDhuzAAff5RD2wPT70omKbnYtt/kczRyFD+i2UWgtBQ1/xCCM3Zr34QWUo1PJnrpKfsyEO7rJqJw7pBfUsPaR6LwB+S6DzQbRrkVK8aU3gLcJQAxRaiZU/paUlDnDB5sk6NG5RlHpBy7Q/YCje/U1uYuCB+I2xHvhOfHeSMthS72P+ZxSUpK0GeOcMLT7X7NY0cad6/omIMaAQoJlBwvVWPKZP75MW1CkNqG2G1GDHTS4C+7mXPVebNadFFoE00KzCqTTjEUc1MuUVgckhxRP+N3OJaT1B30seLIsCIiA0zWW47dwCFI1CIczDYZ8zxrw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by IA4PR11MB9231.namprd11.prod.outlook.com (2603:10b6:208:560::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 11 Dec
- 2026 22:30:31 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 22:30:31 +0000
-Message-ID: <ce00e87d-26cb-4ad0-b745-29d8b3542637@intel.com>
-Date: Fri, 11 Dec 2026 14:30:27 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 15/19] fs/resctrl: Extend info/kernel_mode to configure
- the kernel mode
-To: "Moger, Babu" <bmoger@amd.com>, Babu Moger <babu.moger@amd.com>,
-	<tony.luck@intel.com>, <ben.horgan@arm.com>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <bp@alien8.de>
-CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<x86@kernel.org>, <fustini@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <rppt@kernel.org>, <arnd@arndb.de>,
-	<kmehltretter@gmail.com>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
-	<enelsonmoore@gmail.com>, <jlayton@kernel.org>, <seanjc@google.com>,
-	<ewanhai-oc@zhaoxin.com>, <binbin.wu@linux.intel.com>, <nikunj@amd.com>,
-	<ashish.kalra@amd.com>, <peterz@infradead.org>, <superm1@kernel.org>,
-	<thomas.lendacky@amd.com>, <prathyushi.nangia@amd.com>,
-	<kim.phillips@amd.com>, <ricardo.neri-calderon@linux.intel.com>,
-	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-References: <cover.1794437052.git.babu.moger@amd.com>
- <f2ad1989facce953f3ffe1b8687ae4fcf8629a26.1794437052.git.babu.moger@amd.com>
- <9bf5ee61-b2f4-4557-883d-dfff7fa534e2@intel.com>
- <5ec8e2cd-874c-4af8-bd13-d9a6514c515b@amd.com>
-From: Reinette Chatre <reinette.chatre@intel.com>
-Content-Language: en-US
-In-Reply-To: <5ec8e2cd-874c-4af8-bd13-d9a6514c515b@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4PR03CA0247.namprd03.prod.outlook.com
- (2603:10b6:303:b4::12) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+        d=gmail.com; s=20260707; t=1797028260; x=1797633060; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v7DHEKxt12xSW7qoNKpzgwxc5iZBNgKixa3elqe9t1M=;
+        b=cGuueT2w7boimVFaItkTybpKVPgQVQXEQ/dJK50d75T/9hxSQJ+cWfWLMwXQ0YxKbF
+         P1P8HdXCSPEE4DChPKlf5HxK6QukEIZhVz7x6+7lvb9fca8PFxqkVqoBlmfdsviwNLE1
+         IfZjUk2guy41hP978yIUkjJOCyHUIJjgVAQbVINkkbwHukrgdq8jT2bdIiXPRBqF7+S6
+         4gvxxOVyL8cw5Ij0fwun/rIab3RBJVB1cjzgAHAkPA3B5nULg815qG+FODXSIVbSTHwu
+         o2DfePHrjzQhTbh61suJlNbRaxTufakKKnI/g8F8Q8nJ8qKLn4IaHZWMTSaUOEKuBPc8
+         dpEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797028260; x=1797633060;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=v7DHEKxt12xSW7qoNKpzgwxc5iZBNgKixa3elqe9t1M=;
+        b=CQd00/TtO2nImP1eRP6Y9ik1rVVnPoT9Xi1vHLTDEgLKk+xbi8AmpSSRbgfSy5a92W
+         Mw1J3w0yWbvN0drgSdHCx8OPVfeJGKH5FNqxxZHx/rxCGcdB9LMQjt/uQr2PP1WD+1CW
+         j2IegLjfuvAZvqKtOq+TW+bdX+/3CesJBV9b9aXC3hNOOTnnQBfCaO31NCMvdPku8lXE
+         vfxOOTpZAbkDloqkVV8M6h/YT1INQsmY/97bonti4XHhYeRgt7RzuA1i3L685GOd1YvF
+         abM0gJ4C++VQhxXnSusuZP7VL+wd85RGApzaUjr6TAwgWOEUZrngnQapE1h2kmt5EpMR
+         /pLA==
+X-Forwarded-Encrypted: i=1; AL+hErH/JRcb28m1qzR3E3sRbvxay0huvbzvjGDr95xt7qIThrfmGSTXbHxAmbHhYkyrqX91ktzCgW3D6vGtCZc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AJ/nQbZM01cDQ7NJWkNdZCzeULFT7QerFR7DSeXFs1Abyk1Y/
+	ffA4H8f6OPpvFb8VUppLGunDzntXiEYKlk2fqUcFsobHtEdAgAgSL4G2rEjI1xQtyVuTlkO5BX8
+	dvrM0QuKlHgoiaqWMqMsceqoekca8/DCIXYdilef1WQ==
+X-Gm-Gg: AZFdTZfgTTcEp+D5+CDIf9rbTqJi6bPF9kXV7XqlmpvUH6qZXKiXRiegOCQ3kwTohG2
+	Up2z0qd2OMfM/QhSPjw9IDrbxCpYRTcSNHAT//CvtBVNbo2u3J/pgFjDriK1CjeVIARWLIuSCtc
+	11h15aEN0sxpQMA1Qc9Tnc7BiHRXtxG29UXap9iJd1mKdM9Bi2LHhcLmWovW02gfr7hQgw0UZkm
+	vxXi1E8ziWGOpUUj52GaMHBsnmWFM3EIb6EX8iVGI8p1E6p52pJQlRhU0Kh/7tTOq10HFG/oD9U
+	c092f27Z4pO/pwJiM59yhztXPm1Pe2wpqK2geWIpwwwHSPrbcAETqbVfJf7zQjuojqE7POmzXsG
+	WNwdUsDIcjK9cHY9T5JqmTj94RPsB6NuMLjJ+NMJgMvWUfaFa6Ba7pzCbBoXrSbCJGtxSUfWpF2
+	fzx+vV4YEsXB2MfsD5DVtms5Xg02W32radB5t+7lwc09o=
+X-Received: by 2002:a05:620a:4624:b0:949:76ed:591f with SMTP id
+ af79cd13be357-94ae6aa7f9cmr579085885a.8.1797028259624; Fri, 11 Dec 2026
+ 14:30:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,239 +104,365 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|IA4PR11MB9231:EE_
-X-MS-Office365-Filtering-Correlation-Id: e343c1af-b68a-4306-b1bc-08df57d65d22
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|7416014|23010399003|376014|4143699003|18002099003|6133799003|22082099003|3023799007|56012099006|261009223027099003|261026121527099003|261026140227099003|260925021911599003|11063799006|261022075727099003|261021123027099003|260925022911599003|261028144727099003|261021121427099003|10067099003|5023799004|261102123227099003|260925021311599003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: N5dC++6AwgliI9YAKjMItb04JyQuwj+8lADZPeuwmXPxeqaoBe5XyLfRRbuWte5cEveyIKYA5hsGHzp6g8ji/oYTYhuVlQ8vOUJWszBtzD5tTgCIRfsOQuin/Zy093G7fbqs9G7nx0RSmKRlyZrNLpbS7ieo2ltjHJ+AOlQ62ehvsEgt3vKcawo0EcBa9ZNpgYC5sG9u/rn4UymTqcsbKVSO8ehHY+GiJ5gTrk+bi3Dqvda9h3j1p0abpOOHOXMPhTxP82TBe2lp9jKlotZBXDmubjpoJwpbC9KP0Us9E3sWZ0NkbUD/LwD8cWVUYYziHkoGNo8mCiXgY7i1g2NEq5Vn4U9REL9LCyQ/2W3+PxBCNRIMWsQtDEGRTg2IMlM3LZruAKW+0qnmG94P8Pfk09JlVZeLX0yfQzHIjuCaS8YcuduCiPn5xq77fSTq8Z/HRa7P5EVufxu6ut0GyQb/MjhDVNpgizxHEkOsOC/DPee1xN1DpEm2yymmGdSLWmFGGxyP7L/B4i4W+S+HX50p7h0Q0xAXO2y/0MH6rSITzO1HNmKl2CyYS83lrthd6n4JLXZZvKUkk+HpCczDaA63Qh8XbD3eavuMGgaUgDHxK/oPRoM2vdFc1NJ1PkGYKLWjRpWqo3GGdpHbopiloeNTtaYoQO4xvnMZW8U8P0vqmg8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(7416014)(23010399003)(376014)(4143699003)(18002099003)(6133799003)(22082099003)(3023799007)(56012099006)(261009223027099003)(261026121527099003)(261026140227099003)(260925021911599003)(11063799006)(261022075727099003)(261021123027099003)(260925022911599003)(261028144727099003)(261021121427099003)(10067099003)(5023799004)(261102123227099003)(260925021311599003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WTFuZXN1VlkrbTZYWWJzaFBZTjhpcjBHdFd2VVJTMVdueUswdFd4bDBscXF0?=
- =?utf-8?B?VmZLWW5ZcDFVRDJMN1RSQ2NwQ0RieUZHMi9pTGJRWGRhQUxkYnJidkZXUi9K?=
- =?utf-8?B?RmFRRTc0U0NmZDM5ak55RDdVM1hSaVc1elRTMXlOQWJkWUpleEFZODVVOUlv?=
- =?utf-8?B?cFVrMmQweFBLTEpVQ2xIU3JoZzYrWVlqK0o4YktlOHhKUzNHekNxRFJLYXJ1?=
- =?utf-8?B?anBsYzJ3eFlyNnAxZFYrTEtic1o2UElDRklIQjJmK2RtajJQRUZWck50dllN?=
- =?utf-8?B?TGNYWjVBa1N5QkVCTGh4MlduUkVCMzduY3pMWTJVN1pkazQ4Z3RxL3VTamNZ?=
- =?utf-8?B?NmQ1bGJJRUxLaUZkajN3RU91aGc4ZU41UTFkRmpFcDBjZytiK1lSWjlBTGMw?=
- =?utf-8?B?aWxZc09JQndaZnYvWXpBMTVGdk1La0Y4MGdXejFOSE1qMXQwMjlKMm9PaFg2?=
- =?utf-8?B?a0RPU3FPSFVvZUE2NjBtNU1Wd0RndEcyb0FieG0wTkUrajgyRGdwc3A3QlRH?=
- =?utf-8?B?NDZhRWxmU3RSc1QxQ3dpRFYxUGhiTGxqSmZESmFiUGltY0Z5cUNWQ2pMOXVp?=
- =?utf-8?B?bmtMbzZLcERMMHlmS01uYURXaUE1anBqajFrMWFJdm5oVFROc2xhMzV6V0k2?=
- =?utf-8?B?VDNHUVByNGpLYko1Q2MrYVhjRHVWYW54WUpWekp0bVhDY2dUMythSXdmTlpF?=
- =?utf-8?B?eE9sVktlOS90aDlBT1Z3Umw5emdwUHY0TWZtd0lQVEE5dndZN3RyckFTekR2?=
- =?utf-8?B?OXM2UjhGdVhEM1A0N2o3R0JMenF2UDlDVDBNYkZkM1VtY24rbkZXQ0lQL2JC?=
- =?utf-8?B?Wm1PQVZOazg5UmsrRkN3QUJtL0NJTFU3cE1sSm9MR2JFTGREU0QyYzlHQitp?=
- =?utf-8?B?VXF1enNzSmk3MzJlNDdieWJsNnRsbXAvYlloSmk3N3RPakdMV0xXd3NFbWth?=
- =?utf-8?B?em9pd1N3TU9CdmZURG5NK2YrNzN1TGhqa0pBeTdlaGRGMmh5SWswaGZRZFcv?=
- =?utf-8?B?SlZRczEzWVRRR1BVd1NyZC9PRWltb2REWVBvRDhGRHFrcVFzcXU3blJvRmFB?=
- =?utf-8?B?WGdBUUZHa2kyeGZhR1U2Q0FBR2JYSnpkZUI2UndrUEZ3TzJuUjNVQk9XTWtO?=
- =?utf-8?B?UGp0RHEwd2NZWWR6b3h1a2FRb2pJRXdQNyttY2ZBZjlhd0E1Smw5L1g4cTJM?=
- =?utf-8?B?R2xoUjN3Q3RuUzRZVEJRb3ZtY1paVEU2Vzl6MUFMeTM2OTdMV0FvRjMvb3dX?=
- =?utf-8?B?MlBjSDlVT0tNcXlkTm8rTGNNTWVwQ3ZSU1ZTdUxVRExLRlU1TFVYVGY2NlZK?=
- =?utf-8?B?RTNPT0RGNGlwVjY5THB2eWJNNk42U1I0dU16UXh3UWdOb0NhWkd3cWpjSytE?=
- =?utf-8?B?UU80YjFieFpORFB1bUFLT0pTQlVONDFtWmp2dnFGMXlyOFZ0ak5XcjljTndW?=
- =?utf-8?B?YUltalppdVlxODJiN0ZBSW5GS1IyWWFJQnUwMmtza1VDbXpVaGhwTmJGSjl6?=
- =?utf-8?B?TSs2MlRTbmxMWnF1cnR5VDUyZlFGMENsSWdISngvNlN5YzBNK3RYWStIZCtq?=
- =?utf-8?B?b1Q1SzdBdWsxOTJOM0Vrdlh0RTRMREh3N1FmRGlEMjRoOTU2aS85czZ5cU9p?=
- =?utf-8?B?MW5zTHd5K3NUcnBZbVdsRzJDTjZxR24rcE1TelhyOXBoS0NLT0lmcmp0RUdJ?=
- =?utf-8?B?enNBSHFmSU5RSFBReGdHcW5zY080TDVVb28ydGNRMC94Sk82V3RPdWxZeDV4?=
- =?utf-8?B?QXFEcXRnYk5MVWxWY1RQUVlRSTBadEsyNXlYNnROTlBNdHIrbGxtZW9OaFBW?=
- =?utf-8?B?RzkwU1R6Vkh0cSt2OUphM0dPVUtrQ0FRdjJQZG9GY0hFajRuaWNOYnNHNnhW?=
- =?utf-8?B?YXc2TWJiVm5GL0ZpcjI2WXJ5YVRHdE5UT0g3NnpNRXN2Q3J6UHoyU0hWSWNC?=
- =?utf-8?B?UlVlamgzOTRhbGQwYWJYSFZQUlpZZXQxZkI5YUp0Vy9YUnZLM2V5US9kWDBK?=
- =?utf-8?B?ZW11TXdpcDY4dWZIbTVYUTFkS05MaXZXbHVLM0hEMlNUaVNhZ0tFTGpLck0z?=
- =?utf-8?B?MkRoN09IRGoxaDYwS0prMnB6TklsWkhXUXQ3L3hpVWVHTHRCZnVhVHVjMExP?=
- =?utf-8?B?UXdiSUtMOFIwa3l3R3UrbVFRS3FINFBjVHFrZmptamw3SHZyaTBpVFM0K0lG?=
- =?utf-8?B?Vnh0YzNDMGpnaElaS2dLTUlxYUNFY1RtVlNuRzRmVHU5aTdCdlA5S25INHB3?=
- =?utf-8?B?MFFqK0pPaTAxTGcyU2UzY1NqVGRhTlFvUDU4K1lGVkNNbWZBOGEvRWVwUlNQ?=
- =?utf-8?B?MGtyc1lIcmMrOHhIa2dhY3N4MHplT05NbVVJcUpDRU5ENExYazBzRi9aamZ5?=
- =?utf-8?Q?h/TXy0GmOcYJjSWk=3D?=
-X-Exchange-RoutingPolicyChecked: Tz3PjGeam332iO/72Opu5FlstcoKDUx68f9Rxp3213jBo+PXxJ9M/M++ozhr1G934pCiqIZycJ79PrB/EwlhZGrUqk1yU2TDgy6E1CbbQW7rrPxkpVrOxDy95QWlCK9t5ywun75mNdnEKecqsYVF4Gox/sdlOOirYpfiSKkz2OtAYke09hSSC3bhhI/j28fYDF/nmRdrd9B4ZRPHLBeMT+m4FMn/yVpTn3OwUAycRpYGpDQxSkPZy5KOGW/Dtl0CsJpe1eNuruv1CRdbYD+UKoxAVbNAifDd3a+NOB+W9p9oI/xNnZeD1UAUXncTzxSfwPfkhoxnriK5CjSNBk8GKw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e343c1af-b68a-4306-b1bc-08df57d65d22
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 22:30:30.8880
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6kCi42rItjHES5sr/I+gWuNiwrlTMLQYaUEfR7AGXgvcqdRHPEhvrZVUUd10+dHeRYYWo8M72rxKZzFTcpwzrziZX02uO9HA1GgP0rimch4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9231
-X-OriginatorOrg: intel.com
+From: Dave Airlie <airlied@gmail.com>
+Date: Sat, 12 Dec 2026 08:30:47 +1000
+X-Gm-Features: Aa3M54oIvTo3bNDBHwOkAbZZ4n02U9VCkC-UIX72JjUjfQnFhdMbwQb3zrbBiHg
+Message-ID: <CAPM=9tx4sHob9bXoguoALmxSCP9qAeMQbRwpcd_KZsf0MVXdOw@mail.gmail.com>
+Subject: [git pull] drm fixes for 7.4-rc7
+To: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>
+Cc: dri-devel <dri-devel@lists.freedesktop.org>, LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Babu,
+Hi Linus,
 
-On 12/8/26 5:59 PM, Moger, Babu wrote:
-> On 12/1/2026 11:06 PM, Reinette Chatre wrote:
->> On 11/11/26 2:44 PM, Babu Moger wrote:
->>> Kernel mode support allows the CPU's CLOSID and/or RMID associations to
->>> change during the transition from user mode to kernel mode. The resctrl
->>
->> The first sentence is a repetative copy&paste.
-> 
-> will change it.
-> 
->>
->>> file info/kernel_mode lists the current kernel mode configuration.
->>>
->>> Extend info/kernel_mode with write support so user space can configure the
->>> active kernel mode. Validate kernel mode configuration before activation.
->>> Restrict backing groups to shareable mode so the kernel can use the group's
->>> CLOSID and/or RMID, which are shared with the group's tasks.
->>
->> The "mode" of a resource group is only applicable to control groups. Is the
->> restriction still required if user provides "ctrl=inherit"?
-> 
-> I would say. Yes. It makes code code simple.
+Weekly fixes, usual i915/xe and amdgpu leading the way, and a bunch of
+small fixes across the others, I suppose this is calming down in the
+current way of things,
 
-How so? The reason why the mode is taken into account is to ensure that the kernel
-can use the group's CLOSID. This should not apply if the CLOSID is not being used
-by the kernel, no?
-The cost is to consider whether ctrl is inherit vs assign when checking the mode
-instead of a single blind check. This does not sound like a big complication to me.
-There may be some special checks to handle pseudo-locksetup/pseudo-locked
-groups, but I find these to clarify instead of complicate.
+Regards,
+Dave.
 
-What am I missing?
+drm-fixes-2026-12-12:
+drm-fixes for 7.4-rc7
 
+core:
+- atomic: Reject colorop updates in async flips
 
-> 
->>
->>>
->>> Document the interface in Documentation/filesystems/resctrl.rst.
->>>
->>> Signed-off-by: Babu Moger <babu.moger@amd.com>
->>> ---
->>
->>> ---
->>>   Documentation/filesystems/resctrl.rst |  40 ++++
->>>   fs/resctrl/rdtgroup.c                 | 274 +++++++++++++++++++++++++-
->>>   2 files changed, 313 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
->>> index e57361dd342e..1a1877222624 100644
->>> --- a/Documentation/filesystems/resctrl.rst
->>> +++ b/Documentation/filesystems/resctrl.rst
->>> @@ -608,6 +608,46 @@ The top level of the "info" directory contains the following file(s):
->>>           [inherit_user]
->>>           global_enable_per_cpu:ctrl=assign;mon=assign;group=//
->>>   +    Writes use the same line format as reads, without square brackets and
->>> +    with a trailing newline. Errors are reported in "info/last_cmd_status".
->>> +
->>> +    "inherit_user":
->>> +        Written without parameters.
->>> +
->>> +    "global_enable_per_cpu":
->>> +        "ctrl=", "mon=", and "group=" are optional.
->>> +
->>> +        An omitted "ctrl=", "mon=" and "group=" keeps the default values.
->>
->> If "global_enable_per_cpu" is active with something that is not a typical default, for
->> example, "ctrl=inherit" and user writes "global_enable_per_cpu" without any parameters,
->> what is the new configuration?
-> 
-> Currently, any unspecified parameter is reset to its default value (ctrl=assign, mon=assign, group=//).
-> 
-> Alternatively, if kernel mode is already active, the existing configuration could be used as the baseline. Only parameters explicitly provided and different from the current settings would trigger a configuration update.
-> 
-> On the first activation of global_enable_per_cpu, the default configuration would still be used (ctrl=assign, mon=assign, group=//).
-> 
-> What do you think?
+i915:
+- Fix GitLab #16984: Kernel deadlock during PMU use
+- Fix GitLab #15671: Black screen during plymouth
+- Fix panel flickering on some panels with Panel Replay
+- Guard GuC code against rogue firmware
+- Guard PXP component access against rmmod
+- Refresh global display state after non-atomic sanitization
 
-If global_enable_per_cpu is already active and user "re-actives" it with only some of the
-parameter values changed then I find it more intuitive to keep the parameter values of 
-currently active global_enable_per_cpu that were not specified rather than to switch them
-to the defaults.
+xe:
+- Delay preempt fence retries during VF migration recovery
+- Don't send the multi-queue disable KLV to the media GT
+- PM fixes
 
-Doing so helps to support the rule "a parameter that isn't given keeps the value shown in
-info/kernel_mode". This ends up always using values that are visible to the user.
-This is how users currently interact with, for example, the schemata file - domains that
-are not specified are left unchanged. 
-Switching to defaults will end up using values that user cannot predict. This does not
-sound like a good interface. 
+amdgpu:
+- UserQ fix
+- Runtime PM fix
+- Suspend fixes
+- ACP error path cleanup fix
+- Cursor fix
+- UALink fixes
+- PCI slot reset fix
+- GPUVM fix
+- Hibernation fix
 
-This should simplify the implementation, especially now that rdtgrp is never NULL, since
-the write path uses the stored configuration.
+amdkfd:
+- CRIU fix
+- SVM fixes
+- PTL fixes
+- Event lifetime fixes
 
-Documentation may need some updates to support this. For example, to highlight that
-success of a write depends on current state.
+etnaviv:
+- Handle scheduler entity errors
+- Reset core during PM
 
+meson:
+- Limit regmap range to available registers
 
- 
->>> +        goto out_unlock;
->>> +    }
->>> +
->>> +    if (mode == RESCTRL_INHERIT_USER) {
->>> +        /* "inherit_user" does not support parameters */
->>> +        if (params && strim(params)[0] != '\0') {
->>> +            rdt_last_cmd_puts("Unsupported parameter\n");
->>> +            ret = -EINVAL;
->>> +            goto out_unlock;
->>> +        }
->>> +        if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU)
->>> +            rdtgroup_kmode_global_deactivate(resctrl_kmode.rdtgrp);
->>> +        goto out_unlock;
->>> +    }
->>> +
->>> +    /* Initialize the default values */
->>> +    ctrl = resctrl_arch_alloc_capable() ? KMODE_ASSIGN : KMODE_INHERIT;
->>> +    mon = resctrl_arch_mon_capable() ? KMODE_ASSIGN : KMODE_INHERIT;
->>
->> This does not look right. Why should ctrl and mon have a default when it is
->> not relevant at all? This looks to be done to appease some parser quirks. Could
->> this be simplified by, for example, ctrl be set to NULL if system is not
->> capable of allocation, mon be set to NULL if system is not capable of monitoring?
->>
-> 
-> Yes, it can be done.
-> 
-> I was thinking it might be cleaner to add another state to enum kmode_state:
-> 
-> enum kmode_state {
->         KMODE_NONE,
->         KMODE_INHERIT,
->         KMODE_ASSIGN
->  };
-> 
-> We can initialize ctrl and mon to KMODE_NONE when allocation or monitoring is not supported. This makes the unsupported state explicit and avoids additional checks elsewhere.
+msm:
+- Handle scheduler errors
 
+nouveau:
+- Do not unmask hardware interrupts while unarmed
+- Replace incorrect divisions
+- Resolve Kconfig dependencies
 
-I think doing something like this will end up costing more than it saves since
-state can no longer be initialized statically and every state assignment now needs
-to take system capability into account. This ends up having to consistently use
-two mechanisms - this "NONE" state and the system capability to track the same thing.
+stm:
+- Add plane blend-mode property
+- Select REGMAP_MMIO
 
-As an enum value it also looks to track something other than the original intent. 
-Original intent is "where does kernel work get this ID from?" ... but "NONE" means
-"does this exist?"
+verisilicon:
+- Fix plane atomic-state handling
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364=
+:
 
-Just use the capability check where it matters: show() continues to check capability
-as it does in this version, write() passes NULL for unsupported parameter, and
-the resctrl_arch_configure_kmode_global() wrapper shown below gates the flags 
-based on capability. This sounds significantly simpler to me.
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
-> 
->> In this flow resctrl_kmode_global_validate() needs to repeat system capability
->> checks since this fakes a user provided value. This can be avoided by just setting
->> the pointer to NULL for the features not supported by the system, no?
->>
->> Something would still need to tell the arch not to apply a configuration for
->> an unsupported feature so perhaps resctrl_configure_kmode_global() should instead call:
->>
->> resctrl_arch_configure_kmode_global(mask, rdtgrp->closid,
->>                     resctrl_arch_alloc_capable() &&
->>                     resctrl_kmode.ctrl == KMODE_ASSIGN,
->>                     rdtgrp->mon.rmid,
->>                     resctrl_arch_mon_capable() &&
->>                     resctrl_kmode.mon == KMODE_ASSIGN,
->>                     enable);
->>
->>
-> 
-> It may simplify this as well.  I have not coded yet. I can try it.
-Thank you for considering.
+are available in the Git repository at:
 
-Reinette
+  https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2026-12-12
 
+for you to fetch changes up to 4f7ab90b08577a26e6b31ba4e1786b3afd7bb81c:
+
+  Merge tag 'drm-misc-fixes-2026-12-11' of
+https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
+(2026-12-12 08:09:17 +1000)
+
+----------------------------------------------------------------
+drm-fixes for 7.4-rc7
+
+core:
+- atomic: Reject colorop updates in async flips
+
+i915:
+- Fix GitLab #16984: Kernel deadlock during PMU use
+- Fix GitLab #15671: Black screen during plymouth
+- Fix panel flickering on some panels with Panel Replay
+- Guard GuC code against rogue firmware
+- Guard PXP component access against rmmod
+- Refresh global display state after non-atomic sanitization
+
+xe:
+- Delay preempt fence retries during VF migration recovery
+- Don't send the multi-queue disable KLV to the media GT
+- PM fixes
+
+amdgpu:
+- UserQ fix
+- Runtime PM fix
+- Suspend fixes
+- ACP error path cleanup fix
+- Cursor fix
+- UALink fixes
+- PCI slot reset fix
+- GPUVM fix
+- Hibernation fix
+
+amdkfd:
+- CRIU fix
+- SVM fixes
+- PTL fixes
+- Event lifetime fixes
+
+etnaviv:
+- Handle scheduler entity errors
+- Reset core during PM
+
+meson:
+- Limit regmap range to available registers
+
+msm:
+- Handle scheduler errors
+
+nouveau:
+- Do not unmask hardware interrupts while unarmed
+- Replace incorrect divisions
+- Resolve Kconfig dependencies
+
+stm:
+- Add plane blend-mode property
+- Select REGMAP_MMIO
+
+verisilicon:
+- Fix plane atomic-state handling
+
+----------------------------------------------------------------
+Armin Wolf (1):
+      drm/nouveau: Fix Kconfig issue with CONFIG_ACPI_WMI
+
+Beomseok Kim (1):
+      drm/nouveau: Clear fence channel in no-signaling path
+
+Changyul Lee (1):
+      drm/amdkfd: lock event_mutex while counting events for CRIU
+
+Christian K=C3=B6nig (1):
+      drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4
+
+Claudio Forain (1):
+      drm/amd/display: Disallow idle on cursor update during ISM hysteresis
+
+Daniele Ceraolo Spurio (2):
+      drm/i915/pxp: access the component data under lock when sending
+IO messages
+      drm/i915/pxp: access the component data under lock when sending
+stream messages
+
+Dario Binacchi (1):
+      drm/stm: ltdc: create blend mode property
+
+Dave Airlie (4):
+      Merge tag 'drm-intel-fixes-2026-12-10' of
+https://gitlab.freedesktop.org/drm/i915/kernel into drm-fixes
+      Merge tag 'drm-xe-fixes-2026-12-10' of
+https://gitlab.freedesktop.org/drm/xe/kernel into drm-fixes
+      Merge tag 'amd-drm-fixes-7.4-2026-12-10' of
+https://gitlab.freedesktop.org/drm/amdgpu/kernel into drm-fixes
+      Merge tag 'drm-misc-fixes-2026-12-11' of
+https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
+
+Dmitriy Chumachenko (1):
+      drm/amd/display: guard NULL secondary pipe in dcn_validate_bandwidth(=
+)
+
+Felix Kuehling (1):
+      drm/amdkfd: Check ownership of device pages for DMA mapping
+
+Fr=C3=A9d=C3=A9ric Mah=C3=A9 (1):
+      drm/nouveau/disp/nv50-: don't divide by zero when the DP link is
+not trained
+
+Guangshuo Li (1):
+      drm/amdgpu: Fix potential stale ACP domain on initialization failure
+
+Hanson Wang (1):
+      drm/i915/display: Refresh global state after non-atomic sanitization
+
+Icenowy Zheng (4):
+      drm/verisilicon: disable the output before enabling it
+      drm/verisilicon: nuke planes' atomic_enable hooks
+      drm/verisilicon: check old state CRTC in plane atomic_disable
+      drm/verisilicon: nuke planes' atomic_disable hooks
+
+Jerome Brunet (1):
+      drm/etnaviv: hold the core in reset while runtime suspended
+
+Joey Lu (1):
+      drm/verisilicon: fix DC8200 primary plane disable clearing FB_EN
+
+Kevin Wang (1):
+      drm/amdgpu: preserve userqueue WPTR BO relative offset
+
+Lee Shawn C (1):
+      drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
+
+Logatharshan Thothiralingam (1):
+      drm/amdgpu: wait for queued user submissions at suspend
+
+Lud=C4=9Bk Habarta (1):
+      drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
+
+Lyude Paul (2):
+      Revert "drm/nouveau/intr: do not unmask hardware interrupts while una=
+rmed"
+      drm/nouveau: Update my email in MAINTAINERS
+
+Mario Limonciello (2):
+      drm/amd: Apply the suspend state guard to dGPUs
+      drm/amdgpu: run prepare-phase eviction for hibernation on APUs
+
+Melissa Wen (1):
+      drm/atomic: reject colorop property changes in async flips
+
+Mukul Joshi (2):
+      drm/amdgpu: allow sparse UALink accelerator IDs in pPod validation
+      drm/amdgpu: reject errored peers in UALink local vPod integrity check
+
+Pengpeng Hou (1):
+      drm/stm: select REGMAP_MMIO
+
+Perry Yuan (2):
+      drm/amdgpu: keep PTL disable requests across GPU reset and resume
+      drm/amdkfd: Fix leaked PTL disable request on process exit
+
+Piotr Pi=C3=B3rkowski (1):
+      drm/xe/guc: Don't send the multi-queue disable KLV to the media GT
+
+Pufan Jin (1):
+      drm/nouveau/intr: do not unmask hardware interrupts while unarmed
+
+Risto Pajula (1):
+      drm/nouveau/fifo: use global nonstall event on legacy FIFO
+
+Shahyan Soltani (1):
+      Revert "drm/amdgpu: get rid of amdgpu_drm_ioctl"
+
+Suraj Kandpal (1):
+      drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance
+
+Thadeu Lima de Souza Cascardo (1):
+      drm/amdgpu: pass job id as part of amdgpu_vm_update_params
+
+Tomasz Lis (1):
+      drm/xe: Delay preempt fence retries during VF migration recovery
+
+Tvrtko Ursulin (3):
+      drm/msm: Check drm_sched_entity_init() return value
+      drm/etnaviv: Release context id on failure
+      drm/etnaviv: Check drm_sched_entity_init() return value
+
+Umesh Nerlige Ramappa (4):
+      drm/i915/guc: Use a delayed wakeref put in guc_engine_busyness()
+      drm/i915/pmu: Use a delayed wakeref put in get_rc6()
+      drm/i915/guc: Range check GuC-provided engine class and instance
+      drm/i915/guc: Reject unsolicited deregister-done G2H
+
+Vinod Govindapillai (2):
+      drm/xe/pm: update pme flag on GT C6 state poll failure on runtime sus=
+pend
+      drm/xe/pm: update the platforms supported for PM PME
+
+Yaohan Li (1):
+      drm/amdkfd: invalidate destroyed events and track all active waiters
+
+Yifan Zhang (1):
+      drm/amdgpu: skip PCI slot reset and resume if the device was not prep=
+ared
+
+Zhu Lingshan (1):
+      drm/amdkfd: don't give a GPU access to SVM ranges when no VM
+
+Zinan Zhou (1):
+      drm/meson: constrain the DW-HDMI regmap range
+
+ MAINTAINERS                                        |   2 +-
+ drivers/gpu/drm/amd/amdgpu/Makefile                |   1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h                |   5 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c            |   6 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c         |  53 +++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c            |  55 ++++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.h            |   6 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ioc32.c          |  45 +++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c         |  32 +++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c          |   2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h          |   2 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c             | 186 +++++++++++------=
+----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h             |  32 +---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c         |  10 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h    |   7 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c          |   4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c        |  15 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c   |   2 +-
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_4_3.c            |   6 +-
+ drivers/gpu/drm/amd/amdgpu/mes_userqueue.c         |   4 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c           |  18 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_events.c            | 122 +++++++++-----
+ drivers/gpu/drm/amd/amdkfd/kfd_events.h            |   6 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h              |   3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c           |   2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c               |  41 ++++-
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c  |  17 ++
+ .../display/amdgpu_dm/tests/amdgpu_dm_ism_test.c   | 110 ++++++++++++
+ .../gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c   |   6 +-
+ drivers/gpu/drm/drm_atomic_uapi.c                  |   8 +
+ drivers/gpu/drm/etnaviv/etnaviv_drv.c              |  26 ++-
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c              |  15 +-
+ drivers/gpu/drm/i915/display/intel_alpm.c          |   4 +-
+ .../gpu/drm/i915/display/intel_dp_aux_backlight.c  |  23 ++-
+ drivers/gpu/drm/i915/display/intel_initial_plane.c |   4 +
+ drivers/gpu/drm/i915/display/intel_modeset_setup.c |  24 ++-
+ drivers/gpu/drm/i915/display/intel_modeset_setup.h |   1 +
+ drivers/gpu/drm/i915/gt/intel_gt_pm.h              |  24 +++
+ drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c  |  31 +++-
+ drivers/gpu/drm/i915/i915_pmu.c                    |  11 +-
+ drivers/gpu/drm/i915/pxp/intel_pxp_tee.c           |   7 +-
+ drivers/gpu/drm/meson/meson_dw_hdmi.c              |   4 +-
+ drivers/gpu/drm/msm/msm_submitqueue.c              |   9 +-
+ drivers/gpu/drm/nouveau/Kconfig                    |   2 +-
+ drivers/gpu/drm/nouveau/dispnv50/disp.c            |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_fence.c            |   1 +
+ drivers/gpu/drm/nouveau/nvkm/core/intr.c           |   5 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c    |  10 ++
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c   |   3 +-
+ drivers/gpu/drm/stm/Kconfig                        |   1 +
+ drivers/gpu/drm/stm/ltdc.c                         |   1 +
+ drivers/gpu/drm/verisilicon/vs_bridge.c            |   8 +
+ drivers/gpu/drm/verisilicon/vs_cursor_plane.c      |  42 ++---
+ drivers/gpu/drm/verisilicon/vs_primary_plane.c     |  50 +++---
+ drivers/gpu/drm/xe/xe_device_types.h               |   2 +
+ drivers/gpu/drm/xe/xe_guc_ads.c                    |   5 +-
+ drivers/gpu/drm/xe/xe_pci.c                        |  28 +++-
+ drivers/gpu/drm/xe/xe_pci_types.h                  |   1 +
+ drivers/gpu/drm/xe/xe_pm.c                         |   4 +-
+ drivers/gpu/drm/xe/xe_preempt_fence.c              |  19 ++-
+ drivers/gpu/drm/xe/xe_preempt_fence_types.h        |   4 +-
+ 61 files changed, 842 insertions(+), 337 deletions(-)
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_ioc32.c
