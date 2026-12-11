@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965215;
-	b=kthcCaf6xui70FqWqjvxW1xLT4UeRxgc5var3gqhVcMqbr/sA4fS4ZFtzTkbQ7imGhM8
-	 hQRfA7Zfql8uOizofBwKbSMSWZLgPOgBA9JbUru8jRSAodwc/F95mxEu8ZHRrtE+NVrE6
-	 lKgGiuo2vJ5ggySKq5LOQooZHEGJAco3lIgayn9aEyj5QsfUVI7G04t9ZDjKnAfw/JbA3
-	 fIE9Ne1jFVCg7iG2YPmWk7oyp70wDAWNPV3aIzm1A8g7VipsVXps36h+aGzj32UjLINQK
-	 r6+7wmWrl0agOBKB12QUyH06pTub/kSklY455Hfzh0yOHpMdUxyAfsd8BknfqDpHz5A==
+	t=1796965221;
+	b=JO8q9RxpIWQwV8w0OTSJTg+WVsMiJsqbMFkEAh7KehnxNyuxlc26BuqHWM1lNNpmH3sl
+	 29bb3IRt7wBxqYrSaPmZuKgAI9VZ7xIJwdq9BnraK70AJEAVfvuex2UPLx5o8ebVQQ4b7
+	 pFOBHHn/WfPxe2Rfs6pZMTOqmz578jb9D2BX8XbSIx05EuuCSzPv/TletP6CuAXWBw1di
+	 GW/2fjg8u4o4nRkycq/OXIGSUZgCD5y2Q20sH1eWT0KcO/wb2M67OTn5RsDE6MFmZQKWS
+	 0uFlwVV1fBpJNY63FgvEHqCcc0mZic1Gzbu0niVsCxO9AynbcQQXB8qdtcCLiyuAWDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965221;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=LcavG6nBDpGhpf4KIAR/nn9jSw2NJHBM4/LOoM5Szos=;
-	b=xxREYVqWCnJXtbgX8rJR4HteSJswAstxQHZ81p87fo/CucFtvsQL3+nvb5t8B8miTgtj
-	 hngDQ3vM5hhrDpbbZV2rmEI77Ihi7sqxFsvQBu9l9IbNM3VbIytGI4U0FxK+Hq8pPqGz3
-	 txbt8cP/+oTTnBNjXWbIXkfdgVVaYvpY1f2x4VT22Gqs2u+7re+UAjL03NU+1yhGyIw1f
-	 VAj5pY3tzNoElxazp6nfNQq4K+CM6Euh3Z9AVGP9NQ4JbQFndJKlVxloRIpMzbhiJGOL2
-	 W0N1CMACWFc76w0Yadxsq78ZnHcukumQSl8Pyo42F+eeCpUHqiUIhH8eCGTlGGS5J3g==
+	bh=2FjyV+vy6M30rW90P3muYGxWF7vja35s+Dfhaoea77E=;
+	b=5STXNcu+4Gq9hJkrTyIanu5zZxwgVbAQnNPg6KOwU4s0S1kOVzXF3/gOSzRqpzzu149d
+	 NJuS9GfdoZjAgVmdk138pHGLhsOlLwmtP+1QEtqci+oXsXqwrRoPHhDT7SbFt1vxEFFAe
+	 y4yHnYqwuuH4tReBRNPLQrPrdH2DDCahqI+LPl5p6Y1LomBMjbgw7SJRw3HGjg+tIrqAd
+	 lJIpi2FVJ1YCT0q5NWsPDc4ECjbiPCxH7TPbXcB3WbIKPkZElUU5vHY4/DNpQ7veEZdA2
+	 DxxqxSt3VI621jM7EpDngIz23OZSyRVy6nG5pPj2wqNY6qpFO9+fsBSI7u/YjYHeg3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsmLvuKm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqovHtDN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB29606A6B4;
-	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CDD60A2611;
+	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsmLvuKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C221F00A06;
-	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqovHtDN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272371F0093B;
+	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965215;
-	bh=LcavG6nBDpGhpf4KIAR/nn9jSw2NJHBM4/LOoM5Szos=;
+	s=k20260515; t=1796965221;
+	bh=2FjyV+vy6M30rW90P3muYGxWF7vja35s+Dfhaoea77E=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=BsmLvuKmzuhzdEnWvEsxPqW+K+MAXXa1toVF15e11fLvbdtd2qs+k9mV5xyTiBicc
-	 MEQ9EzonYyx99gQEqnP3E4R6+B+7+zo9UWjrd12XSgVC5qor0txrhH3d59fbstobtn
-	 Hy8KD9zHzcvJnlerMNixx/KzgZEIOpBmRJZ5p/L+jKkRhyK1M7rTruCU7mZSTQ9uGC
-	 0LJUFCZSgYlk/iSkGBRI+4ns1XeloOFptujMqDQ652uS5QAp9lOiLQIhRlGrSPxvbo
-	 CPeGDQo6ZzpTeeIvMy/KwTmm80Wa9jqmdB6zB73BRUfE3D1dzY305ipA7YsfwcyrPF
-	 w6615xUDiBAkA==
+	b=MqovHtDNxO08+w3Y14kF67Tr1SElg3whaG2mpzhsvEbh4USJLZOj2zW7RGY+iYxK9
+	 X0hT6sJYbOqXpobrmGxGAELNYcRkUyPL2olcvJo2vq9stYRJJMED9c49kncC9SD5Qk
+	 GCpDHB8FWQc3/YYSiK2BByKskjqxnRiF4t4E98evwIgrv5q1A45g9gT8uYDpgXDKL0
+	 1xbEkV2Naxs6H99TeZuSUyjYX9c9LwxlnR5pSHLXuJdSfxCty0c3v9NWln1QIpiaBb
+	 gggeMEi+c0jZEv29RJ6Z4kY4Ugp3pj2BsLz2D9/8AyXB9YRvFtfNiwg5PlUMu6pj4m
+	 6xMHTSFD3r+qw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 2DAE53800449;
-	Fri, 11 Dec 2026 05:00:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA923800449;
+	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,39 +54,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] netdevsim: allow reload_down when current netns is
- exiting
+Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: Add Agilex5
+ TSN
+ GMAC support
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179696521389.4077431.15467875798879738008.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 05:00:13 +0000
-References: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
-In-Reply-To: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
-To: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
-Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, pabeni@redhat.com, jiri@nvidia.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzbot+a104228f8a378b00e6ad@syzkaller.appspotmail.com
+ <179696521964.4077431.3799510272593781705.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 05:00:19 +0000
+References: 
+ <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
+In-Reply-To: 
+ <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
+To: Muhammad Nazim Amirul Nazle Asmade
+ <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, maxime.chevallier@bootlin.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ dinguyen@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 09:16:19 -0500 you wrote:
-> When a network namespace containing a netdevsim instance is destroyed,
-> devlink_pernet_pre_exit() reloads the devlink instance back into
-> init_net. If debugfs dont_allow_reload is set, nsim_dev_reload_down()
-> returns -EOPNOTSUPP without tearing down netdevsim's per-netns
-> notifiers (hwstats netdevice_nb, fib_nb, nexthop_nb), yet
-> devlink_pernet_pre_exit() still moves devlink_net(devlink) to
-> init_net.
+On Wed,  2 Dec 2026 21:08:58 -0800 you wrote:
+> From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+> 
+> This series adds support for the gmac1 TSN port on the Intel SoCFPGA
+> Agilex5 SoCDK TSN Config2 board.
+> 
+> The TSN port (gmac1) connects to its PHY through a GMII-to-RGMII converter
+> implemented as FPGA soft IP. The converter presents GMII to the MAC and
+> adds both RGMII TX/RX delays, so the MAC interface selector must be set to
+> GMII and "rgmii-id" is the only valid RGMII phy-mode for this port.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] netdevsim: allow reload_down when current netns is exiting
-    https://git.kernel.org/netdev/net-next/c/bca66007272c
+  - [net-next,v3,1/2] dt-bindings: net: altr,socfpga-stmmac: Add altr,socfpga-stmmac-agilex5-tsn compatible
+    https://git.kernel.org/netdev/net-next/c/9974fd11f05a
+  - [net-next,v3,2/2] net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA converter
+    https://git.kernel.org/netdev/net-next/c/92c4366a7bc8
 
 You are awesome, thank you!
 -- 
