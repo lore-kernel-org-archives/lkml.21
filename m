@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.171.160.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964516;
-	b=edYiLGxa98cjn552uuIQEviaUuTHPsDqyhvnJJH64KhzTVDmhZuoo8JAkkfszlqkkjPI
-	 SzGGFu7i2BLvgMYCUZJ8YkrsxlIr2VttyYlEzDGPDLxlcFoMYu2JzTlRx9LL7a94z8BKn
-	 TpcqRXSqyeS+i6jj2AcrZaRM0mjj+c7NEy8MPR/n43MrHvQeSTIjvDQ14w8fTJqUzu+gU
-	 gDP0LQ+RmUI1VfT0Tr08mR4ntfkfgsVoQtdb0eCry8GYenZG1isU4ekJ7JH7h5Ry/z+1M
-	 PiuA/UdciLRbv07POxA9d+ZNWyAjP1FefxrHMz1AzHzsc4xURZJQ0p/rLMde4eqwdIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964516;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=ayCUEp7133IFVrV06s/TbN/pI0+0yg2aoeqYvx7AH60=;
-	b=LovjJgucU2AmzDgCtNgyotwp3FjgkfqZFzxHjsY8Q3+ib5fvKOvOuXc0ovSJ365TTNWt
-	 ZfF6I32ufOsEq+u4jJMXRAHcBQv4+XSUXZfLN7Nn0qBNA0iYyjwL+JtukGu2c3YaNcA5h
-	 Y4BOWQp31TUjqgk6t6GvvOswtZxFFlhHi6EJ99mDHuVkkk5VOeWMrkUeCgYqbl8ifhf3f
-	 IZIuHX576U2GWfQ0XIR01YelJq5BkgyusJDvQPjOHKImRtIkdGBHIA/SyyaZnvqukMhkZ
-	 x2oB1R/OLMRRco4/62dZmjDoR3ovwnNvO8ursgBmWctgZVUQMG2kJbrrpxw6gUKiVfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.parknet.co.jp;
-	spf=pass smtp.mailfrom=parknet.co.jp;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=JskYCiFA;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=xdfS7YiE;
-	arc=none smtp.remote-ip=210.171.160.6
-Received: from mail.parknet.co.jp (mail.parknet.co.jp [210.171.160.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796964631;
+	b=1n2Yov85lPltVFsgq6r0jv8s5DGygDk+DaqUwZSkdrwpusBOOkxazKZXGpozbD5O9vJ2
+	 3CnkN5aH/m4MpEQtPbRWpNc7cTb+7w0BMObELaJHkk9v7r4gycVWHcC5higiWCIudROH4
+	 dLHmg463InYpI8MA2MTFCclMtykZDBFJ+Am3xXxtXuz+4X5NLJThqDfXqI4j+F/QgNBJ5
+	 Cnh2J7wMw1rxJLmOKcxViMBNc0oL+1BUzwL5TWxM8r25tSMvpr/GfwoccSAIVZDiBfZmS
+	 6fRoq5ciCi4nPQ94OV0LU+Wqy8bNxmvwYs71s4p5X+7RH7UwLGSSd/tceP2/26Nzfkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964631;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
+	b=QnhaAQ3SEbSsQbLLjFB0PYomXoMDysTqgLMLf7qttTjY1N/HhDkuaDbeq6eOXXNKL9Cr
+	 ntApkzWIOippWEZBlgsitTuoQ4lyKE0F2XoznOxoiBMaY9Ss05kBjCGtkaRQPOv4iCoX1
+	 Lwf1AttnKppERf41foLvLcC9m/k+QyupuxRhjIVJcmh1/gG79m2I+pNuS22ym9KgNalvQ
+	 LHDhgGY/agrmoB/8v/mIPvy6gymW2Av53U48F3ANfK0Du5vveQv551C7eeru08RwhfwDe
+	 5SieviVbm9XSMc2qdoerPcYz4rjTeGwqOqqOHaaU/4/iv0r70nacvQQrqHk06LxqHvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQxznCYw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E03606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:48:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E03606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.parknet.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parknet.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4118606A31A;
+	Fri, 11 Dec 2026 04:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=parknet.co.jp header.i=@parknet.co.jp header.a=rsa-sha256 header.s=20250114 header.b=JskYCiFA;
-	dkim=pass header.d=parknet.co.jp header.i=@parknet.co.jp header.a=ed25519-sha256 header.s=20250114-ed25519 header.b=xdfS7YiE
-Received: from ibmpc.myhome.or.jp (server.parknet.ne.jp [210.171.168.39])
-	by mail.parknet.co.jp (Postfix) with ESMTPSA id AB28D20BD28C;
-	Fri, 11 Dec 2026 13:48:26 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parknet.co.jp;
-	s=20250114; t=1796964507;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ayCUEp7133IFVrV06s/TbN/pI0+0yg2aoeqYvx7AH60=;
-	b=JskYCiFAjLlwnIH4nSYOSHQBQC2sH4m3RFNJI942fsqy+C86DY8DBcRJRtfeWkhu+Qt1qd
-	TUD06iNjOLLe57d/2E+AtzwdCGvVz7WGkpK5vaMGae7pWeStVjohy9UALxqzVv8HaILpCM
-	Bc3Z3St1v7yC5Y5pI4BPuenzY23MDcHVc/ttVjrHIxWpe8cBwTF231PG2IyhnCFHu3Uudk
-	mXchA5YHRiIDKWz2YZDcl3V1ns9sgZ9rT6Th1vV3oW/OJQQJC+gtZpmdtytet2URIDS1Pq
-	0JEjn9rAYEzMwqhp3PfRFfeQdAp4FVkhPz8lMikR/jGF0hGpQikiNCEhDwgCMA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=parknet.co.jp;
-	s=20250114-ed25519; t=1796964507;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ayCUEp7133IFVrV06s/TbN/pI0+0yg2aoeqYvx7AH60=;
-	b=xdfS7YiEQYK78RruKPziwanzGvO9ekvkVLKpO7wNv3SosaeOWLmO/cEl9aDK0J/qs02dLD
-	ubk7a5KcPe+rZTBg==
-Received: from devron.myhome.or.jp (devron.myhome.or.jp [192.168.0.3])
-	by ibmpc.myhome.or.jp (Postfix) with ESMTPS id 2DF80E0008B;
-	Fri, 11 Dec 2026 13:48:26 +0900 (JST)
-Received: by devron.myhome.or.jp (Postfix, from userid 1000)
-	id 2519922000A4; Fri, 11 Dec 2026 13:48:26 +0900 (JST)
-From: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-To: Shawn Shao <shawnq1@163.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] fat: zero the unwritten tail after an EOF-crossing write
-In-Reply-To: <20261210151312.577309-1-shawnq1@163.com>
-References: <20261210151312.577309-1-shawnq1@163.com>
-Date: Fri, 11 Dec 2026 13:48:26 +0900
-Message-ID: <87v750mnhh.fsf@mail.parknet.co.jp>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQxznCYw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796964631;
+	b=ysJ4aMBE1u1s8WpFp8p+Ti1HjLbYdz4TBb3drIHloNZL4z3A7niWQVBl86cIZUwM6sw9
+	 o8kqmpLKd+Jk48+WQt5aR+wD32xC8Uv/SCI62r4cwyQksIX9ZaqTfmXvS3twtHGABdeJx
+	 8SLfTB9ER9noG0BB4snMbTFPXNkKfFZ6hHmm8tTq3HhpKnJzNOFMMvTppXdlfpc7GuefP
+	 F5rng+dCxerFoXr4I9H+etF/U84ROWg56K6f4te/VEMdxNR8kV0mpxF6mORBWHXqb2zfy
+	 vKCxKGrv6JJ5WE59CBg8VkI74+VlXp/EZQIX7pQAdfv8Kjl6Tkojqz1UyO3DmX9Meuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796964631;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
+	b=Vu7qJwkIJzP4mmtdTTHdlgxP4d7JRjqYyDrpDW7X7xdu8ZO9bSeoPTHcK9CIFyEJjVDW
+	 h2y5Igyu7Z12IwR/GsXshs5H5VZULA5KcgRgm+t2tz5TxTlu40GaKXbzmBoSz0VxnH2+4
+	 jtRZBakBr1bkVLkeAeQrgA1tgy82vmQAkaVZdhepU9I3HuEW9byIRCtyBW2Tb7OfiWJoB
+	 KhvhwYLq1Bt9NDQqsB034qiRXmrAFxd8k+inh801xNdKQLP362t0j4ng6yjn6DXQceMni
+	 8iBrvG6QWccbwPa9HAFENHNAPkW54wA+rE+H6Q/+dWMhOx+FT1i9KP8GaOwOk+ZHcqg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B91551F0092B;
+	Fri, 11 Dec 2026 04:50:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796964631;
+	bh=tdat+v9pYeLwDlqgQhUpcBN3DrmzC2zA3g6QyZxpNtc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XQxznCYwkwZsb4hLNXwGsf6AzbtswXAHZ+2eOf7m7XVnDf503lVpB/p0QJKnb4opv
+	 BFJHxstV5gCByOqwBwrVJKVEPoTuaXh6Q40Bl8EbuQmejfq4AJMLDc97Ee0g0ej6Ao
+	 4cXQQnOITqSVTedaSwcDAtb7j2DBdehML55TD/fsFwlO4fjms0z0NiKv3s4MrliYPt
+	 lnOcRtDKI5C/JlDwXN1lf7bkUNAHifAxGAFtRSemLcnCSWv9bYXfYyVubahL//S7JF
+	 2M9oyXY4g8skFyHoOuYTKFTNJIOD1YBVmZVD/k+8cqHAyWP+sfgtfhLiLPq7xF9fOj
+	 2fW35pz5AZ3mQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3632F524CE;
+	Fri, 11 Dec 2026 04:50:30 +0000 (UTC)
+From: Anubhav Gupta via B4 Relay <devnull+anubhav.gupta.rubrik.com@kernel.org>
+Date: Fri, 11 Dec 2026 04:50:30 +0000
+Subject: [PATCH v2] serial: 8250: always disable IRQ during UART_BUG_TXEN
+ startup test
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,68 +83,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-fix-uart-bug-txen-race-v2-1-eec0cfa10ef6@rubrik.com>
+X-B4-Tracking: v=1; b=H4sIABWBG2sC/3WNQQ6CMBBFr0Jm7Zi2EBVX3sOwaMsA1Qhk2hIM4
+ e4WjEuXL3n/vwU8sSMP12wBpsl5N/QJ1CED2+m+JXR1YlBCnaQSOTZuxqg5oIkthpl6ZG0JpSm
+ buikuSlkDaTwyJXM/vldf9tE8yIbtbTM658PA7708yc37Rcp/kUmixEKXQuRFXp+FvnE07J5HO
+ 7ygWtf1AyUCC8rPAAAA
+X-Change-ID: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org, 
+ Anubhav Gupta <anubhav.gupta@rubrik.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964629; l=4777;
+ i=anubhav.gupta@rubrik.com; s=20261203; h=from:subject:message-id;
+ bh=hfoi1NjwT234MgUifBWu5qRY2Sb/UVaeUm61atPKia4=;
+ b=r7Hbla5iuhdn1OywwTH8c6FhLlL75KIQsIKS6gQFe5N6nmEzx8uSkGgp+JPxQr5eOr1F3xOxi
+ 4/I5aoIp76PCZC3UZB5Db8+oCRtfsw9umoIUSptApAs1woaNmgWmYSI
+X-Developer-Key: i=anubhav.gupta@rubrik.com; a=ed25519;
+ pk=SrvaJv28vz+1w046msUeF6SgDLZ6dshk9u9HNx0hy6g=
+X-Endpoint-Received: by B4 Relay for anubhav.gupta@rubrik.com/20261203 with
+ auth_id=1730
+X-Original-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Reply-To: anubhav.gupta@rubrik.com
+Content-Transfer-Encoding: 7bit
 
-Shawn Shao <shawnq1@163.com> writes:
+From: Anubhav Gupta <anubhav.gupta@rubrik.com>
 
-> An EOF-crossing buffered write can leave stale bytes in the rest of its last
-> block. A later file-size extension then makes those bytes readable. FAT's
-> cont_write_begin() can advance mmu_private to the block boundary, but the
-> current fat_write_end() only commits the bytes copied by the write.
->
-> Zero and commit the remainder of the partially written block before
-> generic_write_end() publishes the new file size. This preserves the
-> zero-fill semantics of file extension.
->
-> Fixes: d7777a25a07e ("fat: convert to new aops")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
-> Tested on Linux 7.4.0-rc6 commit 07aa4b02beee4a457f4d96b3a26d1a51faa2538f.
-> The unpatched positive case returned 300/300 stale bytes; the same-block
-> control returned 0/312 nonzero bytes. With this patch, the positive case
-> returned 0/300 stale bytes and the control remained zero-filled. The full
-> x86-64 bzImage build, checkpatch, git apply --check, and git diff --check
-> passed.
->
-> The source reproducer and image builder are available for private review.
->
->  fs/fat/inode.c | 17 +++++++++++++++++
->  1 file changed, 17 insertions(+)
-> diff --git a/fs/fat/inode.c b/fs/fat/inode.c
-> index 642e690632d83..ac62c21cc860d 100644
-> --- a/fs/fat/inode.c
-> +++ b/fs/fat/inode.c
-> @@ -244,7 +244,24 @@ static int fat_write_end(const struct kiocb *iocb,
->  			 struct folio *folio, void *fsdata)
->  {
->  	struct inode *inode = mapping->host;
-> +	loff_t new_size = pos + copied;
->  	int err;
-> +
-> +	/*
-> +	 * cont_write_begin() can round mmu_private up to a block boundary
-> +	 * when a write extends the file. Zero the rest of that block so a
-> +	 * later truncate extension cannot expose data beyond the write.
-> +	 */
-> +	if (copied && new_size > i_size_read(inode)) {
-> +		size_t tail_start = offset_in_folio(folio, new_size);
-> +		size_t tail_end = round_up(tail_start, i_blocksize(inode));
-> +
-> +		if (tail_end > tail_start) {
-> +			folio_zero_range(folio, tail_start, tail_end - tail_start);
-> +			block_commit_write(folio, tail_start, tail_end);
-> +		}
-> +	}
+Commit 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a
+helping hand") added the UART_BUG_TXEN startup self-test at a point
+where port->irq is already registered and enabled. Commit 24b98e8664e1
+("serial: 8250: always disable IRQ during THRE test") later added
+unconditional disable_irq(port->irq) / enable_irq() around
+serial8250_THRE_test() because the live interrupt handler races with
+the test's UART_IIR reads on SMP systems.
 
-Hm, this zeroing same range repeatedly for each extending 1 byte size?
-Anyway, this area doesn't zero by write_begin? How to reproduce the
-issue?
+However, the second startup self-test immediately below it --
+serial8250_iir_txen_test(), called from serial8250_initialize() --
+toggles UART_IER_THRI and reads UART_IIR in the exact same way without
+disabling port->irq:
 
-Thanks.
+	serial_port_out(port, UART_IER, UART_IER_THRI);
+	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
+	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
+	serial_port_out(port, UART_IER, 0);
 
->  	err = generic_write_end(iocb, mapping, pos, len, copied, folio, fsdata);
->  	if (err < len)
->  		fat_write_failed(mapping, pos + len);
+guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
+calling open(), while serial8250_default_handle_irq() on the IRQ-owning
+CPU reads UART_IIR before acquiring port->lock:
 
--- 
-OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+	iir = serial_port_in(port, UART_IIR);
+	ret = serial8250_handle_irq(port, iir);
+
+When open() runs on a CPU other than the IRQ owner, enabling
+UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
+IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
+before the startup CPU reads UART_IIR, that read clears the pending
+THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
+UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
+up->bugs |= UART_BUG_TXEN while the port remains open (for /dev/console,
+the remainder of the boot).
+
+While spurious UART_BUG_THRE merely arms a backup timer, spurious
+UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
+AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
+UART_IIR is read (1,039 / 100,000 [1.04%] guaranteed write-first bursts;
+1,872 / 300,000 across all UART_BUG_TXEN test arms, 100% with internal
+IIR=0xc2 pending, vs. 0 / 150,000 in normal read-first mode) leaves the
+edge-triggered eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3
+and blocking PID 1 once the 4 KB console xmit buffer fills.
+
+Empirical hardware verification on Supermicro X11DPT-B / AST2500:
+  - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
+  - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
+  - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
+  - Full OS reboots (unpatched, normal mode):       0 /  6,026 hangs
+  - Full OS reboots (UART_BUG_TXEN, nat + forced): 79 /    136 hangs
+  - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
+    and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
+
+Guard the scoped_guard(uart_port_lock_irqsave, port) block in
+serial8250_initialize() with disable_irq(port->irq) / enable_irq() when
+port->irq is non-zero (since serial8250_initialize() also runs for
+polled ports with port->irq == 0), matching serial8250_THRE_test() in
+sleepable open() context.
+
+Fixes: 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a helping hand")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
+---
+Changes in v2:
+- Update Fixes: tag to 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A
+  ports need a helping hand") and adjust the opening paragraph so
+  affected pre-6.1 stable kernels (such as 5.15) are covered.
+- Link to v1: https://patch.msgid.link/20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com
+---
+ drivers/tty/serial/8250/8250_port.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 36b2b0a2c0..7a5b5fd92a 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2319,11 +2319,18 @@ static void serial8250_iir_txen_test(struct uart_port *port)
+ 
+ static void serial8250_initialize(struct uart_port *port)
+ {
+-	guard(uart_port_lock_irqsave)(port);
+-	serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
++	if (port->irq)
++		disable_irq(port->irq);
++
++	scoped_guard(uart_port_lock_irqsave, port) {
++		serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
++
++		serial8250_init_mctrl(port);
++		serial8250_iir_txen_test(port);
++	}
+ 
+-	serial8250_init_mctrl(port);
+-	serial8250_iir_txen_test(port);
++	if (port->irq)
++		enable_irq(port->irq);
+ }
+ 
+ int serial8250_do_startup(struct uart_port *port)
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
+
+Best regards,
+--  
+Anubhav Gupta <anubhav.gupta@rubrik.com>
+
+
