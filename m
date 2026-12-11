@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984231;
-	b=TBCTn4dfYrGyHqfFggh+k//3HuAm4k09xBde/3uS8LlC2gVjEboI8lEopZKlQa+i0Bla
-	 DbQf2MlrLX2EG/Y0VPkOmX5K8VFjlJJ7/svZ+BeCyyHiVE+/WGnLe/Y6jjJgaKrJ8VJEb
-	 a2YpnM8xUMA6AN+D3KCY1ErvERLc+ab6koSe8Pj3KrN0ZpNzdByFOa2QtYQwC7pwOSzAt
-	 bl8fIVj5LWUKRizyrq94O5iwdBP2LEkGQUwhtZDwNSrNrT7rnv82pQgTPCs9sKqQhWAlj
-	 kg086T7HY5BA7SawFGRy7OUlsefO129xzTtFiDljeR0Suf4UNxZXIJaJTU8TMn4xdkA==
+	t=1796984258;
+	b=Eeh4msHlN/uLxYZU5FBbuoarG1OTwBy6yiv+hDFKtijnlK9JLgHEn+8jUE3MpOH1SHgL
+	 wA0dFNxRIP3zlwa5g71+1rjN+Xb0HA5+aK3a/WOcqQeBtO7IkWznIRoBsAEdjQmkZbzX3
+	 oVt611NUd2TO5xNfnxp0m+ZAwcgcHcq5VI26XXyEa60kP3dtWehKKMUnwu3jSuecZ6hNT
+	 TkXYzbciZgJA3yjB8Pv388+tdPtDhrVyoxuS6ZIoehVG898T1uUf2FFWi5o1H1g8WzLR8
+	 VQzNCK6LZs6EsywH8V5OcR2ItgotsuQq/0t7kDZUFqM8CwkaC2wtkv+9EMvU39LsCiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984231;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q+8csmzeMpHBJkTvz8SV+xUW3D4yWodDtRuZNWoQHHk=;
-	b=plUs/wvqpRxvMnRWTw6FAuOLVJmQcY7WtphNMKlTr5Gu63WbETk4QAWtbWJCBrNSDlKr
-	 fpiexaTzp2diE2lDlLgf5pJ9mRh9raH+2h56GnD5qzVCMByP8ABQlolgPuzoiNcz1geIa
-	 PMJzP8p5IrL98q3ALFK1TXZwm2mM7qEo4DdEOy9c4Zv0rm0E+YNtHZKtbIvgVhMr77jjN
-	 IXAWrt/ezA2YBL8+mwh4sWuOgu/tnQOJMa+oPY227O0VcqJCNHLCmO3DK3aZPdWQQ1CI4
-	 trQ28e2H3kH3ws0ls/Cy5X6m42JyQPNwLIT/LDcJWZt5NsnrYlRw7wnUnc4xT9bDUEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984258;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=URweuwLVOXIqN/SNZSSyL+AcBN3nh/kxfDNg1NJB9rM=;
+	b=xxQgpl9Fcufl1gbq862Islxs77QSO4Wjrzbi8KDWpnXOIsf66oxAfmEafTa+TmT5xaX3
+	 vuxwrduiNWcIl2JguVGvTLD87BkKyeOcxxzO1YvXeawtgsHoCpyzGMdqmENfPyNTe62Jy
+	 4XyFSxOArWHvFLPsCHKDoutPrzrYdCZDmiVuV93PI7eIW7+eAKnIDeycZRk8vIZ2IvBOM
+	 +DSUxTC2XQHFKkCtijJWwQ6Nx2qvN/H1Kz3TxRYkgOtlf9+SF5FGp9Whg35Wk0GhSCxmI
+	 fi6+1OptJuj4+i9pOqToWQjUZk6FQWmmR19AJ/28fSgTG09hRKjLof9LaDx5w1lOuxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lPSZzuZQ;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cweCZwmg;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B70606A6B6;
-	Fri, 11 Dec 2026 10:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B70606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8BD606A327;
+	Fri, 11 Dec 2026 10:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8BD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lPSZzuZQ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796984222; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=q+8csmzeMpHBJkTvz8SV+xUW3D4yWodDtRuZNWoQHHk=;
-	b=lPSZzuZQXXyGS+ZCgwfrqToR67k3qoMImQsUiqpQsT9A0ID6mpyvPxX18IoyRaQJJiqqe8qQ/Ors2+gnIl82i6Y8fvdwDLb/ZdKiH6oQmrVJsahjs+aK63FhN8Rl+kPpbL4bbEnZKDMkEv/rlXLnC04dP7M5PdGOYRfQFUxjvZY=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08328839|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.010616-0.00267899-0.986705;FP=18180275396777503893|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kLYnitj_1796984221;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYnitj_1796984221 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:17:01 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: wim@linux-watchdog.org,
-	linux@roeck-us.net
-Cc: guozh23@xiaopeng.com,
-	linux-watchdog@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] watchdog: wdt: bound the heartbeat to the width of the counter
-Date: Fri, 11 Dec 2026 18:17:00 +0800
-Message-ID: <20261211101700.1859987-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cweCZwmg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796984258; x=1828520258;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=URweuwLVOXIqN/SNZSSyL+AcBN3nh/kxfDNg1NJB9rM=;
+  b=cweCZwmgr+vKjjUrQ/p6MfnxhkEWta8IDSbGsguh3CNpoUS0YfQvrFMF
+   4ytEHfaRi71btBP4KFwBgcnIGjCcMYAinDXuS25l7RGCfaojIlB/7sd2p
+   4hQL6dMnqziZi32vBXgVXZn8LD46jPkGtizgQ+n5Ccic2ZUGPIeDevzDX
+   TnCHU7LvNM78DRohcvFpdI8atcSYynM3EWiguigzzFZSkc11fWHbEjrav
+   sHAkhc/zyTMR8AptsI8mgGxngANunCAksYVykORoFcsPMXc0JJ70bVVOU
+   vsC+i3dDXxbWaono62zqEooWQCjo32fN8B4L0ZPF5Gi2UDWDGimfhSxCE
+   w==;
+X-CSE-ConnectionGUID: 8mW2x0z6RJGRrtHDSbKixg==
+X-CSE-MsgGUID: NZosMh+iSrKPXeSO0YnxYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5891867"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5891867"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:17:38 -0800
+X-CSE-ConnectionGUID: Ge+2golXTZKhODaEMYNZwQ==
+X-CSE-MsgGUID: aS7nLSRaSdOgZNmNb1ehYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15630227"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa004.jf.intel.com with ESMTP; 11 Dec 2026 02:17:33 -0800
+Date: Fri, 11 Dec 2026 18:05:22 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Binbin Wu <binbin.wu@linux.intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
+	sohil.mehta@intel.com, adrian.hunter@intel.com,
+	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
+	peter.fang@intel.com, baolu.lu@linux.intel.com,
+	zhenzhong.duan@intel.com, chao.gao@intel.com,
+	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
+ the extensions
+Message-ID: <axvK4pE/9PK1os48@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
+ <8ba6d7c1-6ff7-4f00-b320-988afe8f35a1@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,47 +89,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8ba6d7c1-6ff7-4f00-b320-988afe8f35a1@linux.intel.com>
 
-From: Liu Chao <liuc63@xiaopeng.com>
+> > +#define HPA_LIST_INFO_FIRST_ENTRY	GENMASK_U64(11, 3)
+> > +#define HPA_LIST_INFO_PFN		GENMASK_U64(51, 12)
+> > +#define HPA_LIST_INFO_LAST_ENTRY	GENMASK_U64(63, 55)
+> > +
+> > +static __init u64 to_hpa_list_info(struct tdx_hpa_list *hpa_list,
+> > +				   unsigned int nr_pages)
+> > +{
+> > +	return FIELD_PREP(HPA_LIST_INFO_FIRST_ENTRY, 0) |
+> > +	       FIELD_PREP(HPA_LIST_INFO_PFN, PFN_DOWN(__pa(hpa_list))) |
+> 
+> Nit:
+> To me, PFN_DOWN() read as "round down" to a PFN.
+> Since hpa_list is guaranteed to be page-aligned by the static assert on the
+> size and kzalloc_obj(), is it slightly better to use PHYS_PFN() instead of
+> PFN_DOWN()?
 
-The heartbeat selected by user space is scaled by 100 before it is written
-to the 16 bit counter of the WDT501:
+Good point, I'll change it.
 
-    heartbeat = t;
-    wd_heartbeat = t * 100;
-
-    outb_p(val&0xFF, WDT_COUNT0+ctr);
-    outb_p(val>>8, WDT_COUNT0+ctr);
-
-The accepted range is taken from the unscaled value, so a heartbeat above
-655 seconds makes the product exceed the counter width and the watchdog is
-reloaded with a truncated, much shorter timeout.
-
-Only accept a heartbeat that fits the counter once it is scaled.
-
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/watchdog/wdt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-Verified by compiling an x86-64 allmodconfig kernel with this
-change applied (zero warnings).
-Requires the ISA WDT501 watchdog card; not exercised at runtime.
-diff --git a/drivers/watchdog/wdt.c b/drivers/watchdog/wdt.c
-index 71517a9f8a7b..14cc17a2b239 100644
---- a/drivers/watchdog/wdt.c
-+++ b/drivers/watchdog/wdt.c
-@@ -182,7 +182,7 @@ static void wdt_ping(void)
- 
- static int wdt_set_heartbeat(int t)
- {
--	if (t < 1 || t > 65535)
-+	if (t < 1 || t > 655)
- 		return -EINVAL;
- 
- 	heartbeat = t;
--- 
-2.50.1
-
+> 
+> > +	       FIELD_PREP(HPA_LIST_INFO_LAST_ENTRY, nr_pages - 1);
+> > +}
+> > +
+> 
+> [...]
+> 
+> > +
+> > +	/*
+> > +	 * Allocate the container page for the HPA_LIST. tdx_hpa_list is
+> > +	 * guaranteed to be page-sized by static_assert(), so kzalloc()
+> > +	 * guarantees the page alignment.
+> > +	 */
+> > +	hpa_list = kzalloc_obj(*hpa_list);
+> > +	if (!hpa_list)
+> > +		return -ENOMEM;
+> > +
