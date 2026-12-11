@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998346;
-	b=U0YW7P4WlxRt/99dPHrm5PKZGXPD9t/NyR2k4hKTfc68bJ0HjFP+Dbzs4kQx0zUpmvB5
-	 LZOi39i+1aQuiOyAVVfE6GqWKjK+n2mnVB8eJsmp6T7fmZDQEiFbBIGw96I86iqVfaTB4
-	 7tub7T+pWFAeuo1+2MkpHJqlAfRPuQ1Ze1w8+NkjcfKI9qYWpdRW45vjL9lcUZwe5SPKD
-	 HvW2pL0DZqN1HJ/LZDXfPibNc+bucWn4ZLLd9Ib8K7zrPG5Q5/P3hXs3oCeEHa/Nn1I3V
-	 uOHwmsC5VYsOI6mgyJSain3nFZQTViTXid1HAuLOL5chRtbt2dpj9Ky9Dr6Gx8edWJQ==
+	t=1796998379;
+	b=hAmavMTKXokM7fmQLfX6tTI/0ro0JR3JuQjhNastwP89/yItxKRdQEO6Gox+uzi12rQC
+	 yYHSVJv69CIA3mKvtReleY7HJFuiU/LEX0u/+560otaUpzpAC0+RQAnsCbqUWyl9phSHj
+	 Uc12mIW4QjjGhIbLyDbRXVp39YLZumx1sALDegVNKaNfJXjh98sAbKukyXTsL5SX0qmhQ
+	 ovwGVTbAg1GaPrGOjHCdn3cDbMvNIQPw1oyW6tFwKJkHK1Tl+ZuJ+UGAZWIbHZf6z/sLm
+	 t/3aZ+3/KbXpmlAgrp3uUTWnAGRKja9BYXyCzj7O+Zh0+Zizr7WF6edLhnIr4fU7Omg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998346;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	b=L09i8l4VGAwvyTxlqx1B701XrBXb82cfAYGLi3G6GmzsZCN1Va7tYWMl/9fjDGO0Y7tn
-	 OykxJECh7NbGAE0e9sSctf1muc+RVK5PpQF9w8B2aur0NLM+3ufi/shO9JixsfdqKnpTa
-	 mTA2uFW4ex5p4jU1nq1riS3M/KQgj0ipefs7rTI+KMjD8ykSpCeLlvjYV9AIYpwqDdby+
-	 Ajj6tqarDKepKNpYpuc26/qL+/yxGlwi7v3iJU9fuCyqA24IbMBDYDcD4d52dn1f5dgL4
-	 EjkbGWHXw66x/8aPEEUbbzDt4qnT+LMt7h6VhTSbTdwW8FLSNyx7dmHsLhdJRQFgGYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998379;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=pf/RVeOy6vJKonkZzaKP76+vNTF796R2VB/KzzRpiB8=;
+	b=K6KZySzzijpHOJdZ8428mC/39Yg22kSf4J0ARC2ZlvQQpeSvOgEy9Z5rVcGxfgAZqKfG
+	 qZj7UEpuPRezkwGBqnnVM+B4BD1dtkzENRLMAcfriRHlHA3T9NMRk/ZYk7Uq/2OFTo2Bs
+	 ylMwWmSpJvQkLyNJFBGS+3uEOzAGMAWLg/lH4tqaeCu+2ov2ilJ07fkCL5g2LRQ8Rfbkc
+	 Lip9brNAqUT0LLgxn1ynGA6+BJFn35UQmnCyjs6qw5yNy9iOTa/n0DzUguKvaA4Wk5Iww
+	 7zq0F7pqlbKLwzm2UhvdFj4WQe3rO7Yd1tDxQ4WD12mc08OXmuDF9saXg6fckEByx9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="AwPax6T/";
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA9606A31A;
-	Fri, 11 Dec 2026 14:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172D7606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 172D7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711A11F0092B;
-	Fri, 11 Dec 2026 14:12:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998346;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oeiclO6QtwZ2SGH1jR0wtrST36RF2iqZ8xBal4y2P7bYD3AzdqHu6O47/umZAFRO/
-	 2T5+xIHpQ0l6GjzpzM/HQuN01LwW2XGaVzoLSimpYp51G76ZDbIX45It7is2hU4vpt
-	 oLGfTG0iwB3aKwzcButflZV+mtAJUq6lLnp9rrE3sobgTURN0luS66KIoWZ6ccHH05
-	 OEjiv5nxgyD2TEAyL0v+Uifd1MSXGvFzJPuLaXY+PKeSxZqSN4wiYUPEzlQO0Bud/F
-	 pAJ4VEyfdR+ankpi8DHBz+OuCyys31VHpukF/7Ce/gHkmEM+vJHQWek60Iz/zYRhB7
-	 LwCtQoc4fDIjQ==
-Date: Fri, 11 Dec 2026 14:12:12 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=AwPax6T/
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id byTixWBYUV16Ic1MoxMSk8; Fri, 11 Dec 2026 14:12:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id c1MnxoyA5l0cZc1MoxiJDT; Fri, 11 Dec 2026 14:12:58 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1c04ea
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=EgahoUkMAAAA:8
+ a=CS_KMxyOk4FwdYC9nhwA:9 a=CjuIK1q_8ugA:10 a=D2SkTF70-_n5gOfERQdM:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=pf/RVeOy6vJKonkZzaKP76+vNTF796R2VB/KzzRpiB8=; b=AwPax6T/gJlOu4FmIgOy1go+gU
+	P1vqf5CLQExL8fbsd1LckiGrOweJtN7PvWmuBwxVPjBdN1P0+QPZ7SyqqrV0pJAXt65DHI5qFOAYT
+	hB2swyVpoT5tSc1UtsW8g6gClWNPF85DdxNHWMJ52FDeRemtPSa3p6bhabIJXB6jGa/Tb7F9EEJPV
+	5cR3/HhP9H3M9V7+WvRlkS3SRVPB2eozFv0Qu0+W7G30YvaKVPX5uxiZqCKnfD92IdIctC3aEENQt
+	pQmbbJwdqMyMmmO3I3k0bv931QK77TM02/tLFJN47i+D0AosBJ0WuhWpuEhUFvAezlCQD7AwvLn4s
+	oIynGHAQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34592 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xc1Mn-00000001MZh-2PC1;
+	Fri, 11 Dec 2026 19:42:57 +0530
+Date: Fri, 11 Dec 2026 06:12:56 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>
+Cc: wim@linux-watchdog.org, guozh23@xiaopeng.com,
+	linux-watchdog@vger.kernel.org, joel@jms.id.au,
+	andrew@codeconstruct.com.au, linux-kernel@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: Re: [PATCH] watchdog: aspeed: bound the pretimeout before scaling it
+Message-ID: <7da22365-e1d5-4efb-bc63-7a71f4472eed@roeck-us.net>
+References: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,51 +84,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qABrX7afTOc4xD7"
-Content-Disposition: inline
-In-Reply-To: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-X-Cookie: Never trust an operating system.
-
-
---4qABrX7afTOc4xD7
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261211101656.1859897-1-zhugl3@xiaopeng.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xc1Mn-00000001MZh-2PC1
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34592
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 21
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGOgzD0lzItFZSJm2hW5RVccZNOaMc9r/xDIFYMrZu1XYK19PtCBzOncYCn/BFJsxVydErAFYQV9Y6RvkKWCW+m9UoSHmoTeSkb69kb2EoEg6xxR8/Wb
+ I2XTt09iRvVMyS298ILFXeKZGKXQ1AujaAN9QLLwyu/c2BQnM+5dspgkaFJQ0gjaF2G1rradntZvriusNvMOxs+U9yNYb32BQ3f8tr3XwkAQlQMDLLVKSuGU
 
-On Thu, Dec 10, 2026 at 08:16:59PM -0800, Borislav Petkov wrote:
+On Fri, Dec 11, 2026 at 06:16:56PM +0800, Guanglei Zhu wrote:
+> From: Liu Chao <liuc63@xiaopeng.com>
+> 
+> The driver stores the pretimeout of the watchdog in a 32 bit register
+> field as a number of 1MHz ticks:
+> 
+>     u32 actual = pretimeout * WDT_RATE_1MHZ;
+> 
+> The pretimeout comes from user space, and the core only checks that it
+> stays below the timeout of the watchdog. The timeout itself may be as
+> large as UINT_MAX / 1000 seconds, because the driver advertises
+> max_hw_heartbeat_ms. Multiplying such a value by 1000000 overflows the 32
+> bit type, and the truncated value is programmed into the hardware.
+> 
+> Bound the pretimeout by the maximum that can be scaled without
+> overflowing, the same way aspeed_wdt_set_timeout() bounds the timeout.
+> 
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-> We have an internal Sashiko instance which lets people talk to it and do
-> a back'n'forth with it until the patches are ready for human review. I'd =
-like
-> to have that for LKML too so that we don't need to pay attention to early
-> submissions, where the silly stuff still needs cleaning up.
+Applied.
 
-This probably varies with the typical contributor profile for each
-subsystem but I do find we often need a design gate early on in the
-process.  You see submitters wasting huge amounts of time polishing
-something that's going in completely the wrong direction which is
-frustrating for all concerned once there is actually human review. =20
-
-I do also see issues with people spending time addressing bogus Sashiko
-stuff, usually understandably so due to lack of familiarity with the
-area in one way or another.  Sometimes it's issues in the "valid but
-nobody cares" bucket (one case was polishing the UI on a debug tool like
-it was and end user tool) and people get reasosnably frustrated.
-
---4qABrX7afTOc4xD7
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscBLwACgkQJNaLcl1U
-h9Bvmgf/dkfls9tthBHs1br4a6ElRo8mlI3F5X1lmycOgVTm0A+7wnhpLzMhdru3
-c6sl9m+bU6cyRizxQOsExiJhqZun+vQos4vDkz6Orm+inBYJmPOsQt3RnxFV0P3W
-sxLQ9a17NwFkdrQ67E5ZNx0cs91A03mXuRnEgeK5i2FaTt5C1/UhrcIJQr7EPcry
-oUPoHf37H+UMOWCFBg+TLPcqWh+sL2VSwkM1sjfAWzakQl45IBgEUhg8P3nLQITn
-2dFVof5Jss4CrjOVy9NCvn6YGwrtggvbrWN+fYTUJqTSEq9PaZ7S+wdKFPXgwnWG
-1/pDHvR8MtjQLOGsBzEv0QVj4K3p2w==
-=FMFO
------END PGP SIGNATURE-----
-
---4qABrX7afTOc4xD7--
+Thanks,
+Guenter
