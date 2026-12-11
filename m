@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947518;
-	b=oy7BmziFv7aXQjP1lGqDaPxSExBkH7+az19S2A9IQdoa9Pa/P9QuoMp7Sx/6at7eOd9d
-	 CdcS1+HWlwu2SvswrYokcvfvbJZDJp73FZoaBwgX6iCxxQy7ABRg0Xop2DzSIr68b1rb9
-	 zNq6A6lRnUjNFd+eDGukBTM950GW6VtdXzXLj08sOKiFrU3fVuGi+K0RZjeG2fiUXlvW3
-	 s8gu6bvRAPB23n75Q2o9tdwu7jlvlrqUcbIR56YGlnVEys7lJCqACeS+EY9gqCi6G2epx
-	 4FC7MfFuCRq0MbsFZQVZxtCxXx7SC4oO9Ia7artXjW7FLOQ+fyV2KlqluQqBZuH2K5A==
+	t=1796947602;
+	b=V1AsxvkH6OpzZjYbL44z7f5P3X8S5hO9xXFgaKDeYoPC1QRUsHALNosGflmBdFO0W+Yo
+	 z8PwyEgd3ie+BZ2dOX5YOw/t5b1hbh9YnRBdbFtntNzAlqXtiFsoSDrBDpUQ3OlexrImp
+	 tp042X/VA5JthSSr2V5kdbt6cJel1Mvfxuki/UZRKk2sekclm+irCvMPglQc7vhR2BYjU
+	 RYxStTR4d5kc3zUADhMmqLG3df55PvrB4GpDI1hbh3Mo/b+c9hIvIwdTh8nURrC2YhYzE
+	 JU1qpW1Ikt140EMwIrp7cf9sE9RZlPoUkc/DvG+5D4006noBxssf0CSKVMqXmyZYG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947518;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ZS/v/1/uxccZEuFCJz/+3jUaOx+suaQyJosl5WV6+lI=;
-	b=y45aRMYjHYVXMyifZ6r8oKw7TuEXT9xFAZhdi5h8VwLYFQXpKDOueiJBnsY24OnPP0TD
-	 m2Tki6esfoUHS6D/i3ih8PAiCi2OoyEgrI3gU3vst0/yI7/sFrG0KDGrVjSmNUHbwjlqB
-	 Qe2pFfZFY7PCoC0FNGOl6s2wJPo4yv9J9ncWLD/Jx7Vf33nPNsYcjqebkzhKQAyYZBPw0
-	 WLFGHFE3zgJ/OrarVPzI5XyVREkeML4hAdk4zVSwNuqSFgwvi9vrV+i5RFqRV8pC10761
-	 Bulz1Dkv269shCY2FkrkPylH3j9qeKv1knxxko0XjlOv3BwOseFuu23NXNAhYM1z81w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947602;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=bpQILe9SnKJFZ437Txj3iS2YSz/v745+0NNEFCA7xuA=;
+	b=uaQ6zb59HMDwvF2PDvW33rsCq1pa0gPeRJwD/PADV0ut+p5LtXC1oGonUtEAM6Mz+qIQ
+	 UkXPzWNEB0eQ0m1w1Ssof1QdE4eTw4DJFah67iJnTtwyD0Ae7RMWK2olhIv3jQIYR3A2+
+	 vc2w+7JqFEwYANkEPWuAq6i9Wep/LoEuSuuflFKnYOlllRLE6DXVqJ4yIKzTJ0q5wR8JY
+	 ToNv25wBYNKapIvK6C1AoqI+TS0IEl+dSo1cL4Rt0ss2LcwuRteXZlToXl1kH0Pwgp1TD
+	 i/rZRtXRES1NDA0AK+TcvibmsO79UFVKu+A8iiHB5xzngAPledBtGklTl7sMVuGHH2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFCQ9eLb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6FA606A31A;
-	Fri, 11 Dec 2026 00:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD1B606A31D;
+	Fri, 11 Dec 2026 00:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFCQ9eLb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216001F0092B;
-	Fri, 11 Dec 2026 00:05:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796947518;
-	bh=ZS/v/1/uxccZEuFCJz/+3jUaOx+suaQyJosl5WV6+lI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=YFCQ9eLbJzBHNDbdUVI7J8JQfLInKf2fppyznduAX0WQQ3sU8HuFA1CzBgDo58Pqh
-	 mcIYswCVVcd0tjlRI+6ftVu4bWKDFwbxBtTqnLNG188IuIV94aXM9+0iLlADRCSU+I
-	 Ng3/C+TqSzY3dxjBHdbvtH83CH0vKmn0F8Poz5ipfFFcbiP3yZUmYPj7lgxmmggF3P
-	 EJ0HLlpM4CIbsXjum0ohTDHvpXnYg6DEgNixRxWAa/sl2h0V3fSWYyeQcasLzW+IU4
-	 vsk7ugYLdJzFA15CaAk9ZOTYHeY5SVpDnRQkauCPjezX2suuo1Cl+cwmEa9GyjCs6p
-	 9h1M5Cp3xkapw==
-From: Christian Brauner <brauner@kernel.org>
-To: cem@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org, 
- hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: linux-kernel@vger.kernel.org, yangerkun@huawei.com, 
- chengzhihao1@huawei.com, houtao1@huawei.com, yi.zhang@huawei.com, 
- wozizhi@huawei.com
-In-Reply-To: <20261205011151.3117141-2-wozizhi@huaweicloud.com>
-References: <20261205011151.3117141-2-wozizhi@huaweicloud.com>
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-Message-Id: <20261211-hautnah-anbot-kaffee-83c1a871472c@brauner>
-Date: Fri, 11 Dec 2026 01:05:13 +0100
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=llx4ToOM
+Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:f051:2d02:32e9:bf9a])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 2B665780316;
+	Fri, 11 Dec 2026 01:06:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796947593;
+	bh=FF0n7r8Oon+Fd1cmEgypQjSMFsLa7xVggULRc/eb6vc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=llx4ToOMzDJPzx2D/CW7BHrVboKgVhHB3KGogs5qZzyJIG1IclQgWwSePq8s2sXct
+	 dUnwF3gZRIgoPKtTJUQKBS27iooGnNPBEhqP9rB7mIdX9EIrKC0Tza2QG8pgxJt+PW
+	 4lJQXodgSpfryovBSskjzWoiDEJmOKO9ieTe1hmyXwmVVERohtIllx8x2542sBXER6
+	 buPsWRAssDdjDxDJvDP3WcLI2Ju0bm8Kz5TbkLB9LrmYUJCshwMhMe8N75ImO1/MwR
+	 Dx/7QXjN2P7ij3549j9U5brOL0gUJR2RgNgPUl1kaDDnMcBsH6xZ1Yaz/AFpJzMZgq
+	 RHgzEgOqXdJEA==
+Date: Fri, 11 Dec 2026 01:06:14 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v6 3/5] soc: fsl: guts: add the RCW override of the pad
+ muxes
+Message-ID: <axs-duckfxF24kCO@L30177.local>
+References: <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-0-fbdce4565a5c@free.fr>
+ <20261115-for-upstream-lx2160a-rcw-pinmux-v1-v6-3-fbdce4565a5c@free.fr>
+ <avs4l1otw6ACW5P4@SMW015318>
+ <avs9fmJqYShOIPMK@l3017729.home>
+ <CAD++jLnF07h3Ng5O=xcgKhTEkV9ij2ptzktAfi2Kt45smdEjpw@mail.gmail.com>
+ <awebHKtul2FHepc7@SMW015318>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,38 +80,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <awebHKtul2FHepc7@SMW015318>
 
-On Sat, 05 Dec 2026 09:11:51 +0800, Zizhi Wo wrote:
-> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
-> that crosses EOF keeps its full length, so the bytes past i_size are
-> still processed, and a hole among them is zero-filled into the caller's
-> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
-> never returned.
-> 
-> The extra work also costs performance for every iterator. For a
-> user-backed iterator it can also fail: if the pages past i_size are not
-> writable, the read returns -EFAULT instead of the bytes it did read.
-> 
-> [...]
+Hi Frank,
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+On Wed, Nov 25, 2026 at 08:36:12PM -0600, Frank Li wrote:
+> Patch 1..4 through pinctrl, after that, I can pickup 5.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+Linus Walleij applied patches 1 to 4 to the pinctrl tree for v7.5:
+  https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=devel&qt=author&q=Vincent
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+The two DTS patches are also rebased on imx/dt64 as a v9,
+can you pick them up ?
+  https://lore.kernel.org/all/20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr/
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
-
-[1/1] iomap: cap DIO reads at the last block of the file
-      (no commit info)
-
+Thank you,
+  Vincent
