@@ -1,74 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000097;
-	b=ZT6P3OpZDdj8I79qK+bm5zgoOG1vow9Bcmbjz3+zqWr5AxwKxnha6GR/xOUzJMoQljWA
-	 ZZyFgQt++tD42ZHPIsNxgJ44vYNi0b0yONN/trSpCe588ESnya2II7MbWSV6Tgvt+Ukyp
-	 tcMiQj8K9BzLrtAasUgF1wwfB09G5fdU2z4Ir06M8rsAk/Rt8gmHrlrsDx5wS5hhCCmye
-	 6iKGEoqOTCW+JO9iCoywIBDoidMq6OSF2OZuEhaPXQerAdy+yZvI6SiIQlEh4D1cZ0WLU
-	 ocsJsyl9BmKW2nBIBaQl8JghAOYJQvcDdiO9b1Rn1rbNuyHs+2wMzA1tZR7LzNa+WgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000097;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yWTs9JVgUiiaootVz7dnwBbXbL3sQ/dfaqAV3nia5Kg=;
-	b=nZhim24FjOzuqUNZlTgagnyzXPedUDD1JpBMP7AyXkn82RuwJmWx+gj4aUk2KfRmYfqN
-	 QRokWUqDDUz+7y7xeZ3JlhhVMOG7PBYJJFu+nk7B4VqcDySeV26wzSdMRSo4HORzL0Gkp
-	 Ea2AjIgl1Ir24PQkeXpQb/+UbA41IjW8XuKelpbt3nVPUozjudPgAcfwOX87Gq7ffJeOL
-	 Lp/2Z9N6vk9vt3+PfLR2RkRF9xWqeUbFmEvdOwPCnYt5xDCskrEz2PF0DSsy2yJ1VR69Z
-	 m8O9ESwSt1LKzB4GUxLuj5y9XldV6pRr05ypTpsrrAn9+sCDwqhAntNzDG7EDsEXZsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EQI3ac6v;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56E9F606A31A;
-	Fri, 11 Dec 2026 14:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E9F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797000169;
+	b=e/BhngQSrA/2/dutJQZcG1l39skgCTTF/9nO2VyDmFGbFnGXmSLow0dX331mU2bLSJbz
+	 m/N3m93yDsgd6YafvrdjQ6kBoAG7L8SxkgaucaUBpyNiegSuTsf/RntqX9zT/pLTFISVe
+	 pXBqd2FnAukiS2cqALUAJHoRlLqSTb9lB6It0orl3KxDr20HKayztf/1RaArIQtMCd+wc
+	 FvJYDDtFXeKxytfOrhQ3O4GuoG+Hy9cTdJ06tWHrOaPagkljRAAwAI3eK+ZY8nMz7TLnh
+	 RUzXdKoEoiIek/tf3Ho6Cs75c/NHFj4k3jD7JOqtQ4yOUvUjSPzKVV37kaRMYB8kufA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
+	b=Q9MQZ8/en/CgzeF8btj7olj0qesMRve4hlWxrlRbNz3Q8waP/v0Q5xUBs2yR2LyLPVKZ
+	 WxBoGvcR2Zs34gfIQRbFxABMuaFDUTufNqxHOMKI4sdvKnCgDhv5cKOFfIvgufj63HLUY
+	 b4/s3T6AYlovgwzBpC48TY/wOOp0eekpZtW9MOy+6cGeDobc3kXnbB1wepmqWlOdYBqbq
+	 MFYAdvST8J3pezoIAYcK+EPV+mu9V9VjNe9PaYwbK59Bo/UzquHTLPRK3MOYZhY/Y7wO+
+	 Xa9IT7tQBqppw76b1EvxvpucGwZCeVCbpqJY835MUHLmpXr7wJfx1p6nUUySkDVx1tA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fsKQK4yM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705BD606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 705BD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EQI3ac6v
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id BE9FC20B7167; Fri, 11 Dec 2026 06:41:32 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BE9FC20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797000092;
-	bh=yWTs9JVgUiiaootVz7dnwBbXbL3sQ/dfaqAV3nia5Kg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=EQI3ac6v6II9IyV5tujvUMotQKDI326sTr9QBGjbpJXJbWRX0zfDpCyz/MkNunaoY
-	 neNXIEnm9/yHJiC/h617ZmXmAHWFludCkBjgJO45FUpJbayu0eOpQxeY1Eyx0xANNe
-	 9SA0V9yi+3ciYlnQR06g7IrHkU+B5fsjx6mH8bKU=
-Date: Fri, 11 Dec 2026 06:41:32 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Eric Biggers <ebiggers@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
-	ssengar@microsoft.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <axwLnEZbI/WvMV7N@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
- <20261210230426.GB1957487@google.com>
- <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
- <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
- <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
- <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
- <3bcfc65b-3313-4bce-b95b-845fa777275f@app.fastmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fsKQK4yM
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dabd38cdfso807517d50.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:42:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YqncFnjj5c9azZeM8Y+kvmsTCaojrzyXi94g0MKxfgC+TbFbo8uEmyYCwus6zBNMQ8
+         oaDinPGY7oU/uebvL9GPpxrVRH2Qx7DyX/yz1z1j1HewpBuP+6d7jYcVygEYjTqIZYML
+         S3bc6iS4AyJ8zW6qjZupH7kVzLxPlT2/iou51pGSQg2p9uqCpwtDJbUp9nYpYLny2QaF
+         gSImLCZ6XRWK0E6HBKYokhIBJ9V2bkXXUf8rqbDRvLJZbc+niRJkpyZ1o1Rz+LgBH6Gf
+         p5cxcPOgnBeCcrFkLLZ2htVPiNrO3As63/EwUk5ASyBUC7pxTb5v+faR+3qidAKYi87d
+         XtMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
+        fh=Da840UPBAXE2yvhwHr8pap7LEY/6xvhpC7DJmW+DC0Y=;
+        b=Y+gyWSa35A/3M3aMLsGc6rB1pRwcqlyjYO9XMim9t483bUpMJoMETj1rCg9xksnwgT
+         hYuWq35vrot6L0GJ0NNYM46vrKwAfGKgpR2Dr++XIFDz/POcQPxc7e7bNtfF9apFTjs+
+         aXJaZABO8HF7zahiO2rIiqQKeo/rM9CGMoqUlU9tDMpqyNUl9tPEUErinF7dclCU0MPs
+         sSYF8RWmIDiPCve8B+CoUcI14bziFdfsIJyKaLAkRUQ11sxEbOInICm3VdgzyLfCaERb
+         4Yl8IZ2n5AJOb00IoDnVtTnMZTF8J99ab9Uy+AcIyb1/6AJ2/iwN+HoUSDmrjNd8agXN
+         DoFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797000168; x=1797604968; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
+        b=fsKQK4yMFDwMTsP5oNFdiYw9ZFlqlQhhy5/RYYIidQNHSMxdWlhD2qjv3zOMRcUoce
+         kmgL6WrZdkkc6+VCP7EXuS+8HyHuh4fD7f+ZUroWgrx33tNjvTofBddq/ePos77MvGTp
+         tiP617Mo0ty7weymNPhf/5ylzqo9VZT9S0e9E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000168; x=1797604968;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r1m1GorY/w0wSMr3+FkpmbvTNfm0PScTyFg7RFlx5B0=;
+        b=hIj7BSezqyr1zLnbkaLpZcloi1AEh7ePcAh+2Ic7Bv/SqJLCfRgxdKaYDckyS4qVF1
+         chFlPCcSQ+hNWrpy0HuxZ+OVnGneNo9G18xL5CPugHpByflR+xyGDttHx+vOH6LrWp5W
+         oBrgPo7Zcqgggpr4fYiaLu9dT4ivxknaV1zG3ysiBFKlnbrx0NgKYwt+umDcAibmMpv6
+         tudyNW5StbYLihX50Fz80Wuoyysg51/ddMOsegXnDc3M6id0JzyMv+RB7QQhCVyJEGXz
+         7By4e2iTXxoQ7mBwaPNPDEoDRmNVRicP+rIvH2d9vQlX5gu2QAb3YGJRiLVYgEx9/SfX
+         g3+w==
+X-Forwarded-Encrypted: i=1; AL+hErFlS5lMD7CpZOi7JwQR2oWlg3Dl+ptBxuDF+o4pQovYbuJP9TDs0+7o8rATNolz4Cp3IkOz82AcmNYlnZk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEx4r+tStXvDJJypW88iXnfwaVUBOCQLaTFeUv3LAk9wRRLOkoA
+	2Y9VKJ5gtovCNSC53kfAWrjzubGCpXCzYcujhPQkxIB7OElRYCyJdcAhRPtuAG4WjI1/b1uw/2F
+	XNI6dosBOLdsIL69+WoGVpGfNSwDnYOL/dFxcgxHARw==
+X-Gm-Gg: AZFdTZdWnOT1oNqQdV5qbOzgroXE3fUHA6/Lv7fGdvO8YATPj8tiITRcNYolLwRGuex
+	TmmEhv2KLQdDrasAL6o1bQxcqDcSZgUhcfhe77e7nCcTT1niXR6BtE3EFXAzUyi5GQpX85C9gkR
+	o6fqzzX0ySrGGNQ0DWHGDK1WgG0lGfwnYgLnAPTO4tzt571NbavPHl7gZO9SnE85m6sr0hV+tyS
+	ihXrVE983vxg1qjORFEPLAkfeImSuaGcDaplBYE5eJ6JbO/QBGl4MJKFTcymHPsX0O50kupGvra
+	Fur7vxj9KEqty4/J2UkI92tdlKIUTOlBON1kgk27vv+2uIqlqJwSsMLmeHQeQaKg2SWAz/1ZjeW
+	XJd8C8iJ0nHw1eOXL0ZJDPDEhraHL9g75sGgLA6nXF93ZZS7LzSCb3UHbn+gz9Uz606k=
+X-Received: by 2002:a05:690e:47cd:10b0:67e:cfcb:ec83 with SMTP id
+ 956f58d0204a3-680501f7edbmr1080288d50.69.1797000168455; Fri, 11 Dec 2026
+ 06:42:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,93 +101,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="mFje9XP3RuRgwAeC"
-Content-Disposition: inline
-In-Reply-To: <3bcfc65b-3313-4bce-b95b-845fa777275f@app.fastmail.com>
-
-
---mFje9XP3RuRgwAeC
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
+ <20261202103901.577431-2-dario.binacchi@amarulasolutions.com> <axlwUu4wWb7VESkd@houat>
+In-Reply-To: <axlwUu4wWb7VESkd@houat>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Fri, 11 Dec 2026 15:42:36 +0100
+X-Gm-Features: Aa3M54pwYAr_Kg6d1aizq3vSet3FnGMK8tYnTgPK6li8u-j2uO2BvGOWZHlRRSA
+Message-ID: <CABGWkvpvkSa-gvkWAj-aQMn1P+ypjbH6HEE-nZduZQ2kxVLgWA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 1/6] drm/panel: Add sro_enable_resources hook
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
+	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
+	Leonhard Hesse <leonhard.hesse@bshg.com>, =?UTF-8?Q?M=C3=A0xim_Pedraza_Padilla?= <maximpedraza@gmail.com>, 
+	David Airlie <airlied@gmail.com>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Simona Vetter <simona@ffwll.ch>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 02:04:26PM +0100, Ard Biesheuvel wrote:
->=20
->=20
-> On Fri, 11 Dec 2026, at 13:35, Saurabh Singh Sengar wrote:
-> > On Fri, Dec 11, 2026 at 10:35:53AM +0100, Ard Biesheuvel wrote:
-> >> On Fri, 11 Dec 2026, at 05:39, Saurabh Singh Sengar wrote:
-> >> > On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
-> >> >> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
-> >> >> > Speeding up boot is valuable, even if it's only by a little bit (=
-and
-> >> >> > mainly affecting systems with huge number of CPUs).
-> >> >>=20
-> >> >> I don't mind at all when one is speeding up the boot, as long as it=
- is not
-> >> >> a hack.
-> >> >>=20
-> >> >> --=20
-> >> >> Regards/Gruss,
-> >> >>     Boris.
-> >> >>=20
-> >> >> https://people.kernel.org/tglx/notes-about-netiquette
-> >> >
-> >> >
-> >> > Thanks everyone for the feedback. I'll drop this approach.
-> >> >
-> >> > Ard, if you post your cpu_features_enabled() work, or convert the
-> >> > x86 glue along those lines, I'm happy to test it on a 640-vCPU
-> >> > Hyper-V guest and report the boot time impact.
-> >> >
-> >>=20
-> >> I pushed the PoC branch here:
-> >> https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/commit/=
-?h=3Dx86-crypto-alternatives
+Hi Maxime,
+
+On Wed, Dec 9, 2026 at 4:16=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
+rote:
+>
+> On Wed, Dec 02, 2026 at 11:38:49AM +0100, Dario Binacchi wrote:
+> > When a panel is read out as active, the panel bridge prepares and
+> > enables it, so that its driver holds the resources it releases when
+> > the panel is unprepared. Doing so also resets and initializes a panel
+> > that is already displaying an image.
 > >
-> > Thanks. I tested all 9 commits on next-20261210 in a 640-vCPU Hyper-V
-> > guest (AMD EPYC 9965), with the crypto libraries built in.
->=20
-> Thanks.
->=20
-> > I see improvement of 80 ms.
+> > Add the sro_enable_resources hook, for a panel driver to acquire its
+> > resources without touching the hardware. On success the panel is
+> > marked as prepared and enabled.
 > >
->=20
-> How does that compare to your results? Where are the remaining cases?
-
-With the series I posted we see 263 ms improvement.
-
->=20
-> > I understand this POC is only first draft and we can improve alot furth=
-er,
-> > extending this to other crypto initcalls, optmizing more static_call_up=
-date.
+> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 > >
->=20
-> I don't think there is consensus that overhauling how initcalls are organ=
-ized
-> is the right approach here. Using CPU features directly is an obvious win=
-, as
-> it gets rid of some redundancy. Beyond that, we are entering diminishing =
-return
-> territory and adding substantial complexity for microscopic improvements.
+> > ---
+> >
+> > Changes in v2:
+> > - Rename the hook to sro_enable_resources
+> > - Call the hook from the panel bridge install state added by the
+> >   state readout series
+> >
+> >  drivers/gpu/drm/drm_panel.c |  8 ++++++++
+> >  include/drm/drm_panel.h     | 10 ++++++++++
+> >  2 files changed, 18 insertions(+)
+> >
+> > diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
+> > index ad521b6894ca..0286934de676 100644
+> > --- a/drivers/gpu/drm/drm_panel.c
+> > +++ b/drivers/gpu/drm/drm_panel.c
+> > @@ -360,6 +360,14 @@ panel_bridge_install_state(struct drm_bridge *brid=
+ge,
+> >  {
+> >       struct drm_panel *panel =3D drm_bridge_to_panel(bridge);
+> >
+> > +     /* Take over the running panel without reprogramming it */
+> > +     if (panel->funcs && panel->funcs->sro_enable_resources &&
+> > +         !panel->funcs->sro_enable_resources(panel)) {
+> > +             panel->prepared =3D true;
+> > +             panel->enabled =3D true;
+> > +             return;
+> > +     }
+> > +
+> >       if (!panel->prepared)
+> >               drm_panel_prepare(panel);
+>
+> I assume this is based on my previous patch?
 
-I can look more on your patch series but a quick review by AI suggestes:
-What's left is sha256, which still calls static_call_update(), plus
-sha1, sha512, crc64, crc32 and crc_t10dif, which aren't converted.
+Yes.
 
-- Saurabh
+>
+> I think we should make this one standalone and merge it instead, the
 
---mFje9XP3RuRgwAeC
-Content-Type: application/pgp-signature; name="signature.asc"
+Done in v3. A panel without the hook is left untouched.
 
------BEGIN PGP SIGNATURE-----
+> other one will never be merged because it's obviously wrong, but this
+> one is what we should be doing.
+>
+> > diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
+> > index d9059a9606fc..f64b4771a54a 100644
+> > --- a/include/drm/drm_panel.h
+> > +++ b/include/drm/drm_panel.h
+> > @@ -136,6 +136,16 @@ struct drm_panel_funcs {
+> >        * Allows panels to create panels-specific debugfs files.
+> >        */
+> >       void (*debugfs_init)(struct drm_panel *panel, struct dentry *root=
+);
+> > +
+> > +     /**
+> > +      * @sro_enable_resources:
+> > +      *
+> > +      * Acquire the resources of a panel found enabled when the hardwa=
+re
+> > +      * state was read out, without touching the hardware.
+> > +      *
+> > +      * This function is optional.
+> > +      */
+> > +     int (*sro_enable_resources)(struct drm_panel *panel);
+>
+> It's a nit, but I'd rather stick with the atomic_sro prefix here.
 
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCaxwLmAAKCRBbHLbp+maJ
-pgPlAP9SN/ERSwtfY7hUqTHXecRnxjMhPikTcoZ0FG/3IrCPgAD/ed1K797bTUk4
-92DgtiYczRrlAEm9IFmggkKAIYJOygw=
-=7ZJ0
------END PGP SIGNATURE-----
+Renamed to atomic_sro_enable_resources in v3.
 
---mFje9XP3RuRgwAeC--
+Thanks and regards,
+Dario
+
+>
+> Thanks
+> Maxime
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
