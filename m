@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006900;
-	b=yiXAnEZcnMdTVEWNXAXm5NfHhUHl8e9/zdpSmYYoeWp0F8T9sWJg2BToGtx9DIrGgzCZ
-	 xNqggzPFgeh4jPFzWo6WwvEEL5KGW6c92CCoDouC+/GXWZAWaVJmguXo1tf41ToFgOnvZ
-	 O4tIOO2jlXp9lgxuoXcC4/n3GqEy8xj9S6FtIkWQR23HzJ33OF1IYJ3ASmZL6aNkl6UmY
-	 jFDNCOZdLfxQtqVEyocYs+PWg1okLC3oiB0r6m/CylVVrEIOQDMzLKk0hh5YvQPxSmhv8
-	 HtpXaZq8P07W5arGzs0b1ejr7kdY36fdMHlXJlNYo39UNnmY3yHiD1KTKiV6wN9MMqg==
+	t=1797006905;
+	b=ErTT12bJgpE2J2G3oj92Lth7MaGwIImZ5tVwznujTHbGsHAi8raaDplhqT/e6SdhZgQQ
+	 r2X9BKe4aLmhgWnq/ggi9StwrfUN7F4Cf78/5gUZ8VO7ZVDmUg4qI2E3H5UK9c2xovmRv
+	 AB+NEGhLA4zgIfaL67haFGW0tdeTjTOyLt8jslozE9fkXJ7a1uMLH/D0t8RdCD5RPjKtP
+	 nWpKIydv43huFkbqOZoW0tg6gYixpecqQA3DjFIFfczt6/GNhOLvMq2EU0Xs1/B7is91g
+	 sx0odW4QO6JYbRUEPjY1pRGFUjv+PgtyaAdj0dSlH2e7z87/oJnlGsqu+A3IaloKmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O1G+RHKtOY8TkHB8612Ca72ZYU/3zBUF2IluxkSURbA=;
-	b=rl1MhU2wi2jpCLwZUb7YxPWYal7jyCemvvXfjHmeQJrIYjDoM9UvH9QO77c2EeCuhNcH
-	 awvK1jFeLQxycmFGuwwZJPLlz0hmKL+RDRQ27zbNX3irHtTugz++CUX3RWMzvHYPFbqhh
-	 Oc2fksDIpZS/cje+SgyeVJKe0l0NObjPpQN48cvNFTVxlSYgJ4jg16WgFb1k122Fw4lr6
-	 /P22v6FpZ9/0yTfeZvUWQ+3k73fJJdIkr9uKuBlLLLb5V7oRYUBG+r7TlmJ6OEELSIZWx
-	 FcktxvHLVFtkY9yFroXG4zQHZGlryYFkuCfTE1bShbLiptrP5kXIDsXzFDNl33KL15A==
+	bh=apH6eJ8GHYKywpLRueRgzq+eojad2XLMNr3CBGM/z2w=;
+	b=0Cirlq73LKWCA/p0Q5+lnPvFrlZV27AsCJ6O5vUj6lEoHe8eK82qbkfJJ8UjJ7pi1CRH
+	 22z6mD/gdIYYmpAmWQC8o0W2V1DBEnyfwftJvEqMGvj+LVOp/zf12jlI6RWtiFK5LaGgw
+	 ZfNGA7V01FVn3gj+es8+JSS4v6r4uswhddG0wsZFtqH1siod4RpUCgQAe1j3cC50/PGkW
+	 EyW/z43DZo2lAAfVZ2G/zOPq5Kq0enlxTuO9X7S+69XEOVs37WqwfqCrAWgAp8lLW6kyk
+	 fW7X4LiyEMjOeG9cI9hQ3vkz6Hmf0XzTd1u3SuE/ypVP6wub8HpPWxGcgFBUYbY8pYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8GAorEp;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reEN0tCr;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04592606A688
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04592606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770A0606A68D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770A0606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8GAorEp
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-85ac281604dso683748a34.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:34:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reEN0tCr
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70059e4dab6so456530eaf.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:35:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006899; x=1797611699; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797006904; x=1797611704; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O1G+RHKtOY8TkHB8612Ca72ZYU/3zBUF2IluxkSURbA=;
-        b=A8GAorEpFLdE/IkQd38nhlCTzOdimhqp4RQLBy/T3HBzvYxxzFYYvZ7ADDtcMGMT7F
-         FMmbjsc/x3vDobXFZPyeRoulQLY2pEzQh1sY1W1at+vVNgVthpDcM4DE4WHQ07/1U7e2
-         t384Cpic7h67HXqOINKdyyYXNb4a2suk3blfCG0sjSX1eApM4dK9+COkRGLoqtrZp+VP
-         ZuSZ9LxroxfEu1LW5VN/VnMG5KHiuvGRrhEzntpyF5J5qWLwM8d82908sCqQHfKjLLXt
-         EdlJEEVkTfTNY9ESeA4RlEnEERurXa5X0wqg8t4zXr0OlBCaoSD1HMGld+HBZEm4PfNc
-         Tc/Q==
+        bh=apH6eJ8GHYKywpLRueRgzq+eojad2XLMNr3CBGM/z2w=;
+        b=reEN0tCrH/9OUJsqar/nVBHCWCewZQ2/M7QxC36zGDSuhwX4tm+dB+3te781Q04czC
+         4ZrOEXRaCr+DSnXUWiGavzPhjkY7hJ1Q7+z5kT9v2AhTklFfaO/SNm3cOeuJ2Ea4YGDC
+         Nd707dEu1zLMAnsjqeM4jQQhnKZ2ipCEAkFl0FBzYZRmtSUegGx6qRDmZ90Is9dTtX9x
+         2Q06wOWvkEHo7zCTgDJS41ZuZMlpQteQMQKqWLHUnzNn09aWgXZR9+NsZrIdbrKsJlTR
+         NeccUGFIEgTnJAdLn8fg0ud+M/DEdtOEZ9gh2vFKUMP5E5HNztOMN04QY3U5NNHppZ/B
+         /g5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006899; x=1797611699;
+        d=1e100.net; s=20260707; t=1797006904; x=1797611704;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O1G+RHKtOY8TkHB8612Ca72ZYU/3zBUF2IluxkSURbA=;
-        b=Dp9JadNBqNhvT6i3VOtzFHNXSLuJUgEqRyNgPR6WUVB2U7lr2JBGhmnmQ6ZXaoNS+e
-         Tvn8hcIxAZ+5kSBYPe4uZ8moDwEORZtozF7TcokQ/C1SKCayf+qHHuSQgNQrUVieSeBF
-         jH6vMg4qF+m7QZf6eKBcxZn+k3ZfLNpCMAWDfQkXenUrS+4HYaYrfLmEAx7NCWv2ZEj+
-         68OuutwCbIcV48u2Gu5nrgT+68d4985TULDxd1CRpWy7LJErs/Byi1jg6Z7pHktWvNo7
-         BjEpVlffzxWJEA3nhfuhGhhOz9HSz1s2fOQZy1IBSXU3P5VvkWYsYLNiDQYtwTD3mPO7
-         Yv/g==
-X-Forwarded-Encrypted: i=1; AL+hErFXbiI6LiM70k8AmGtp5tTBpaaazfFepF7x7iS4JuOr9T6X66Ik3mpEYaaqSZyzX/cA8raKxdtkxwDx50w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/R8NeBUV1JsCfr5aYRK2vDip8swupJmkLT3z//O+qG89taWxrC
-	OppE3BtcW5dOFZkeSvkDNFtqPXE9K7rT64Y3XeqfBhzPPw5gu0De/2A6
-X-Gm-Gg: AZFdTZd/ExaYStO7T4ZfoHY7qqJNgsr4+9UDyx0o20PcgaAR8Gx63Wb4D23PzcpD+/3
-	8Puoa53t4+WwhocxeT18eiwfUSLNi8xyvZBe5m15RjU9MgVQ2QYoYktUjNtn0O0yIj9/0vTOiAF
-	vElpIJjJdy1wzUUT0IW9p1OS+qHSx2Z71XMxhLHFsqxVpau7pv5c6GJ2kx516O/rWrn236yS6+o
-	iJd3nVsHm1o9+woSwiqgdixGZKrsEMeskPinnnTKMS4OvKvZbSoOO4Hxh8WkNTcJUDRzZq5xf5i
-	jr8ovmFtN97Mzxr7YqXk1bTjcEtq4JGdA93IoLgmFh4QPw5v4L7zvm6fHERqDjT/VVzkXgTYYc5
-	TCgqyBWEVlC4e5QcxcB3+/7tdFbcQzUBjb185aKRuKndlCx/qUTxL3ahHh6F9uO1tWIGQ9Ek8It
-	9kiM44Ht5LA6EKIFk6FCOTRbbtODeEIkcErPO3T+C+aaFBsgbTIn5fZvDNsYu1rQjL4F5T3Y5Oa
-	2bZfjQjCn9nC/O18EhGuXiyDYaj3FasftLPeJtvZJWJqVHVotqBQSHerHEFJ89/UR1IpLLUSydM
-	RrNeLPBfwqQCynczLNYkPnYXyqUAWQIZYRvGpqSQfagIvsWJg+gaIJxNAw4=
-X-Received: by 2002:a05:6830:438f:b0:862:c3f1:633e with SMTP id 46e09a7af769-8645be24c5dmr3899592a34.1.1797006898852;
-        Fri, 11 Dec 2026 08:34:58 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460cd42f9sm2003860a34.6.2026.12.11.08.34.58
+        bh=apH6eJ8GHYKywpLRueRgzq+eojad2XLMNr3CBGM/z2w=;
+        b=qksSWtp04v3XHrDIFTtZu3lAPaxZS7awVVKBP1jqEhMvYuz4vTzNHyuP6VjO5y4Y90
+         XUviJlEQCmUvwI7gwlZjdq1N/mZ7T+qwMl6Q80w6YWfPe5QaYbsqSXew0utoMtcCXpeO
+         juFPgJ8LZ1GaX4C8cSWadfRnD1ehsRF9SIMlhTZbHL6e3p++1TMVnuE8uutmvG3BjKED
+         73GzEcD0wxXcTF/dIpuu/X3iOq8esApeNAJv1RxbRJY6Pndn8r7PesM+zgvyhKs+yQ7W
+         I3j44mhqjxH5vMjMLWkTkj62/Zdi/a/kT5h7rmrvhdT+EJjuoq8HwE0ZKH1nntZ3P74p
+         kx3g==
+X-Forwarded-Encrypted: i=1; AL+hErEMZB6W6YoNjkxyInvIBkr+4h67sS54xu+mI0c7qvrARPSB40sCfslWvtH6iCCYEVpIN6QaxagyaB4kwlA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VmbNaCwY68Sg6SQkdmpBhvIRSBx6e1DUSmgZotybc/fuisvZ1
+	3ZpJC2/peK0DrefIywOpSe4lwIWqmtpCp1iycTagCDpjpLcCxS6RB8/3
+X-Gm-Gg: AZFdTZfWJEvMYwHovJG+I7Q/DDdmJPggT1mFiRlEphzYueItjZLiZQBbsH85S0mIDED
+	4bHxb4nmI/hVSgF6CEKMXH4Q9+586hDMbW5kezNHr51dURAD/4xdD0zmfPGyncEqvS5GmE+WnOw
+	KMDCxViDox8zJTMuCuFgxPdKaw/fvSZR4g06irZvMwwl7Ml4iSIkpS6ptjFN4XKBoGCbg3R9fJm
+	85fXUZo1cCYIJAURKPEoBJYlOmhomxD1wk3Mk6szB+gVIt/fcmsnPC5CcF+WLgYLqiOjGaWcBWU
+	p2LU40ljlb+qkI7QnCWF4t/aVYKvb3OZihfOZWdAlwuZn4oACp9vJdV0xhwRfcQSMuRZK6qzk8N
+	+xI7CplpWypF7jTdtp9jA7/vELUIA4/ilnrC8PLAq1+iVSHCXDvFRBj1KQZdgWx0I4ZS/u54PZh
+	sm51OVLeCgFTuRwWBQy27lcoBGTrAsLzny1NLVrAlsWyZ4ci9yB23Df7ISaZoLeiOupf8I45Cuv
+	Yorx8tUrVYPNu16VZZr4jqUxyOTcZssp9ms6CiTjDiy7Aid6tU/kg6auhJTmugvae076NJoZqfn
+	1LMQvHMUFAuWd6x9Ekfd+H1IfJtYN9HqGbVDRkzZFrymfph+GikElJ3adE5b9GA98AjAs7nqxdu
+	g5965XA==
+X-Received: by 2002:a05:6820:1889:b0:71b:7a02:9597 with SMTP id 006d021491bc7-71c4cf62d7emr2338260eaf.50.1797006904341;
+        Fri, 11 Dec 2026 08:35:04 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:17::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fadd209bb8sm2378070fac.5.2026.12.11.08.35.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:34:58 -0800 (PST)
+        Fri, 11 Dec 2026 08:35:04 -0800 (PST)
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	Shakeel Butt <shakeel.butt@linux.dev>,
@@ -105,9 +106,9 @@ Cc: Roman Gushchin <roman.gushchin@linux.dev>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [PATCH v10 2/7] mm/page_counter: introduce per-CPU stock
-Date: Fri, 11 Dec 2026 08:34:49 -0800
-Message-ID: <20261211163455.2088401-3-joshua.hahnjy@gmail.com>
+Subject: [PATCH v10 7/7] mm/memcontrol: restrict memory stock to leaf cgroups on v2
+Date: Fri, 11 Dec 2026 08:34:54 -0800
+Message-ID: <20261211163455.2088401-8-joshua.hahnjy@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261211163455.2088401-1-joshua.hahnjy@gmail.com>
 References: <20261211163455.2088401-1-joshua.hahnjy@gmail.com>
@@ -122,291 +123,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Introduce a copy of the seven-slot per-CPU stock representation from
-memcg in the page_counter layer. struct page_counter_stock_pcp preserves
-everything from struct memcg_stock_pcp, but adds a new backpointer to
-the base of the percpu stock, since there will be multiple percpu stock
-base pointers later in the series (one for memory, one for memsw).
+In the old memcg_stock world, non-leaf cgroups in cgroup v2 usually did
+not get directly charged, since new processes can only live in leaf
+cgroups. This meant that stocking was usually only for leaf cgroups.
 
-struct page_counter also gets a pointer to the base of the percpu stock,
-as well as a struct cgroup_subsys_state pointer to pin its owning CSS
-as long as the cached counter remains reachable.
+In the new page_counter_stock world, stock belongs to each page_counter.
+To prevent unused stock from accumulating in non-leaf cgroups, prevent
+stock refills on cgroups once they have children, and schedule drains on
+non-isolated CPUs that stock the parent. When the parent becomes a leaf
+again, re-enable stock.
 
-Let's also copy over the drain, refill, and "flush required" functions,
-preserving all behaviors from the memcg equivalent. In this patch they
-are not connected.
+CPUs that are not drained because they are isolated or because there was
+a race with a refill may keep a stale slot for the parent. This is OK,
+since the slot is never consumed or refilled, and will eventually get
+drained like any other stale stock through stock eviction or draining.
 
-No functional changes intended.
+One behavioral change is that processes that do charge directly to
+interior cgroups now do not stock. Reparented objcgs or swap-in
+charges used to refill and leave stock in non-leaf cgroups, but we drop
+this in favor of not stranding unusable charges in parent cgroups.
 
-Suggested-by: Johannes Weiner <hannes@cmpxchg.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 ---
- include/linux/page_counter.h |  38 +++++++++
- mm/page_counter.c            | 158 +++++++++++++++++++++++++++++++++++
- 2 files changed, 196 insertions(+)
+ mm/memcontrol.c | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/include/linux/page_counter.h b/include/linux/page_counter.h
-index 2baf7a2b29b2e..9cec5b3aa3842 100644
---- a/include/linux/page_counter.h
-+++ b/include/linux/page_counter.h
-@@ -5,8 +5,36 @@
- #include <linux/atomic.h>
- #include <linux/cache.h>
- #include <linux/limits.h>
-+#include <linux/percpu.h>
-+#include <linux/local_lock.h>
-+#include <linux/workqueue_types.h>
- #include <asm/page.h>
- 
-+/*
-+ * The value of NR_PAGE_COUNTER_STOCK is selected to keep the cached counters
-+ * and their nr_pages in a single cacheline. This may change in the future.
-+ */
-+#define NR_PAGE_COUNTER_STOCK 7
-+#define PAGE_COUNTER_STOCK_BATCH 64UL
-+struct cgroup_subsys_state;
-+struct page_counter;
-+
-+/*
-+ * Per-CPU stock of pre-charged pages. Each slot pins its counter's stock_css.
-+ * Slots change under ->lock on the owning CPU, or once that CPU is offline.
-+ * Remote CPUs read slots under RCU, so counters must be RCU-freed.
-+ */
-+struct page_counter_stock_pcp {
-+	local_trylock_t lock;
-+	u8 nr_pages[NR_PAGE_COUNTER_STOCK];
-+	struct page_counter *cached[NR_PAGE_COUNTER_STOCK];
-+
-+	struct page_counter_stock_pcp __percpu *base;
-+	struct work_struct work;
-+	unsigned long flags;
-+	u8 drain_idx;
-+};
-+
- struct page_counter {
- 	/*
- 	 * Make sure 'usage' does not share cacheline with any other field in
-@@ -41,6 +69,9 @@ struct page_counter {
- 	unsigned long high;
- 	unsigned long max;
- 	struct page_counter *parent;
-+	/* Optional, see struct page_counter_stock_pcp */
-+	struct page_counter_stock_pcp __percpu *stock;
-+	struct cgroup_subsys_state *stock_css;
- } ____cacheline_internodealigned_in_smp;
- 
- #if BITS_PER_LONG == 32
-@@ -61,6 +92,8 @@ static inline void page_counter_init(struct page_counter *counter,
- 	counter->parent = parent;
- 	counter->protection_support = protection_support;
- 	counter->track_failcnt = false;
-+	counter->stock = NULL;
-+	counter->stock_css = NULL;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 5f05a268c7144..c2cc014e107bf 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2231,6 +2231,44 @@ static void schedule_stock_drain(struct page_counter_stock_pcp __percpu *stock,
+ 		clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
  }
  
- static inline unsigned long page_counter_read(const struct page_counter *counter)
-@@ -74,6 +107,11 @@ void page_counter_charge(struct page_counter *counter, unsigned long nr_pages);
- bool page_counter_try_charge(struct page_counter *counter,
- 			     unsigned long nr_pages,
- 			     struct page_counter **fail);
-+void page_counter_refill_stock(struct page_counter *counter,
-+			       unsigned long nr_pages);
-+void page_counter_drain_stock_fully(struct page_counter_stock_pcp *stock);
-+bool page_counter_stock_flush_required(struct page_counter_stock_pcp *stock,
-+				       struct cgroup_subsys_state *root_css);
- void page_counter_uncharge(struct page_counter *counter, unsigned long nr_pages);
- void page_counter_set_min(struct page_counter *counter, unsigned long nr_pages);
- void page_counter_set_low(struct page_counter *counter, unsigned long nr_pages);
-diff --git a/mm/page_counter.c b/mm/page_counter.c
-index 5293460831f80..4d8c0751a55ad 100644
---- a/mm/page_counter.c
-+++ b/mm/page_counter.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/page_counter.h>
- #include <linux/atomic.h>
-+#include <linux/cgroup.h>
- #include <linux/kernel.h>
- #include <linux/math64.h>
- #include <linux/string.h>
-@@ -14,6 +15,14 @@
- #include <linux/bug.h>
- #include <asm/page.h>
- 
++static void mem_cgroup_disable_stock(struct mem_cgroup *memcg)
++{
++	struct page_counter_stock_pcp __percpu *stock = memcg->memory.stock;
++	int cpu, curcpu;
++
++	if (!stock)
++		return;
++
++	WRITE_ONCE(memcg->memory.stock, NULL);
++	migrate_disable();
++	curcpu = smp_processor_id();
++	for_each_online_cpu(cpu)
++		schedule_stock_drain(stock, &memcg->css, cpu, curcpu);
++	migrate_enable();
++}
++
 +/*
-+ * Watermarks for a charge stock slot, in the spirit of pcp->high and
-+ * pcp->batch: PAGE_COUNTER_STOCK_HIGH is the high watermark at which a slot is
-+ * trimmed down to PAGE_COUNTER_STOCK_LOW rather than emptied.
++ * Called when a child's memory css goes offline. @memcg is a leaf again once
++ * it has no live children, or once memory is disabled for them. Both are
++ * updated before the child's ->css_offline() runs.
 + */
-+#define PAGE_COUNTER_STOCK_LOW (PAGE_COUNTER_STOCK_BATCH / 2)
-+#define PAGE_COUNTER_STOCK_HIGH PAGE_COUNTER_STOCK_BATCH
++static void mem_cgroup_enable_stock(struct mem_cgroup *memcg)
++{
++	struct cgroup *cgrp = memcg->css.cgroup;
 +
- static bool track_protection(struct page_counter *c)
- {
- 	return c->protection_support;
-@@ -127,6 +136,24 @@ void page_counter_charge(struct page_counter *counter, unsigned long nr_pages)
- 	}
++	lockdep_assert_held(&cgroup_mutex);
++
++	if (memcg->memory.stock || mem_cgroup_is_root(memcg) ||
++	    css_is_dying(&memcg->css))
++		return;
++
++	if (cgrp->nr_descendants &&
++	    (cgrp->subtree_ss_mask & BIT(memory_cgrp_id)))
++		return;
++
++	WRITE_ONCE(memcg->memory.stock, &memory_stock);
++}
++
+ /*
+  * Drains all per-CPU charge caches for given root_memcg resp. subtree
+  * of the hierarchy under it.
+@@ -4350,6 +4388,9 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
+ 	 */
+ 	xa_store(&mem_cgroup_private_ids, memcg->private_id, memcg->private_id_objcg, GFP_KERNEL);
+ 
++	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && css->parent)
++		mem_cgroup_disable_stock(parent_mem_cgroup(memcg));
++
+ 	return 0;
+ free_objcg:
+ 	for_each_node(nid) {
+@@ -4402,6 +4443,9 @@ static void mem_cgroup_css_offline(struct cgroup_subsys_state *css)
+ 	drain_all_stock(memcg);
+ 
+ 	mem_cgroup_private_id_kill(memcg);
++
++	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && css->parent)
++		mem_cgroup_enable_stock(parent_mem_cgroup(memcg));
  }
  
-+static void page_counter_drain_stock(struct page_counter_stock_pcp *stock,
-+				     int i)
-+{
-+	struct page_counter *counter = stock->cached[i];
-+	u8 nr_pages;
-+
-+	if (!counter)
-+		return;
-+
-+	nr_pages = stock->nr_pages[i];
-+	if (nr_pages) {
-+		page_counter_uncharge(counter, nr_pages);
-+		WRITE_ONCE(stock->nr_pages[i], 0);
-+	}
-+	WRITE_ONCE(stock->cached[i], NULL);
-+	css_put(counter->stock_css);
-+}
-+
- /**
-  * page_counter_try_charge - try to hierarchically charge pages
-  * @counter: counter
-@@ -192,6 +219,137 @@ bool page_counter_try_charge(struct page_counter *counter,
- 	return false;
- }
- 
-+/**
-+ * page_counter_drain_stock_fully - drain every slot of a per-CPU stock
-+ * @stock: per-CPU stock to drain
-+ *
-+ * Context: @stock->lock held on its CPU, or that CPU is offline.
-+ */
-+void page_counter_drain_stock_fully(struct page_counter_stock_pcp *stock)
-+{
-+	int i;
-+
-+	for (i = 0; i < NR_PAGE_COUNTER_STOCK; i++)
-+		page_counter_drain_stock(stock, i);
-+}
-+
-+/**
-+ * page_counter_stock_flush_required - check a stock for a subtree's pages
-+ * @stock: per-CPU stock to check, possibly another CPU's
-+ * @root_css: root of the subtree
-+ *
-+ * Reads @stock without its lock, so the result may be stale.
-+ *
-+ * Return: %true if @stock caches pages for @root_css or its descendants.
-+ */
-+bool page_counter_stock_flush_required(struct page_counter_stock_pcp *stock,
-+				       struct cgroup_subsys_state *root_css)
-+{
-+	struct cgroup_subsys_state *css;
-+	struct page_counter *counter;
-+	bool flush = false;
-+	int i;
-+
-+	rcu_read_lock();
-+	for (i = 0; i < NR_PAGE_COUNTER_STOCK; i++) {
-+		counter = READ_ONCE(stock->cached[i]);
-+		if (!counter)
-+			continue;
-+		css = READ_ONCE(counter->stock_css);
-+
-+		if (READ_ONCE(stock->nr_pages[i]) &&
-+		    cgroup_is_descendant(css->cgroup, root_css->cgroup)) {
-+			flush = true;
-+			break;
-+		}
-+	}
-+	rcu_read_unlock();
-+	return flush;
-+}
-+
-+/**
-+ * page_counter_refill_stock - return pages to a counter's stock
-+ * @counter: counter to return pages to
-+ * @nr_pages: number of pages to return
-+ *
-+ * If the stock cannot accept the pages, uncharge them from the hierarchy.
-+ * The caller must hold a reference to @counter->stock_css.
-+ */
-+void page_counter_refill_stock(struct page_counter *counter,
-+			       unsigned long nr_pages)
-+{
-+	struct page_counter_stock_pcp __percpu *stock = READ_ONCE(counter->stock);
-+	struct page_counter_stock_pcp *pcp_stock;
-+	struct page_counter *cached;
-+	unsigned int stock_pages;
-+	int empty_slot = -1;
-+	int i;
-+
-+	/*
-+	 * nr_pages[] is a u8 and a slot is capped at PAGE_COUNTER_STOCK_HIGH.
-+	 * Raising PAGE_COUNTER_STOCK_BATCH beyond 127 would need careful
-+	 * handling of nr_pages[] in struct page_counter_stock_pcp.
-+	 */
-+	BUILD_BUG_ON(PAGE_COUNTER_STOCK_BATCH > S8_MAX);
-+	BUILD_BUG_ON(PAGE_COUNTER_STOCK_HIGH > U8_MAX);
-+
-+	if (unlikely(!stock || nr_pages > PAGE_COUNTER_STOCK_BATCH ||
-+		     !local_trylock(&stock->lock))) {
-+		/*
-+		 * For a larger-than-batch refill or an unlikely failure to lock
-+		 * the per-CPU stock, uncharge the hierarchy directly.
-+		 */
-+		page_counter_uncharge(counter, nr_pages);
-+		return;
-+	}
-+
-+	pcp_stock = this_cpu_ptr(stock);
-+	for (i = 0; i < NR_PAGE_COUNTER_STOCK; i++) {
-+		cached = pcp_stock->cached[i];
-+		if (!cached && empty_slot == -1)
-+			empty_slot = i;
-+		if (counter != cached)
-+			continue;
-+
-+		stock_pages = pcp_stock->nr_pages[i] + nr_pages;
-+		if (unlikely(stock_pages > PAGE_COUNTER_STOCK_HIGH)) {
-+			WRITE_ONCE(pcp_stock->nr_pages[i], PAGE_COUNTER_STOCK_LOW);
-+			stock_pages -= PAGE_COUNTER_STOCK_LOW;
-+		} else {
-+			WRITE_ONCE(pcp_stock->nr_pages[i], stock_pages);
-+			stock_pages = 0;
-+		}
-+		local_unlock(&stock->lock);
-+
-+		if (unlikely(stock_pages))
-+			page_counter_uncharge(counter, stock_pages);
-+		return;
-+	}
-+
-+	cached = NULL;
-+	stock_pages = 0;
-+
-+	i = empty_slot;
-+	if (i == -1) {
-+		i = pcp_stock->drain_idx++;
-+		if (pcp_stock->drain_idx == NR_PAGE_COUNTER_STOCK)
-+			pcp_stock->drain_idx = 0;
-+
-+		cached = pcp_stock->cached[i];
-+		stock_pages = pcp_stock->nr_pages[i];
-+	}
-+	css_get(counter->stock_css);
-+	WRITE_ONCE(pcp_stock->cached[i], counter);
-+	WRITE_ONCE(pcp_stock->nr_pages[i], nr_pages);
-+	local_unlock(&stock->lock);
-+
-+	if (unlikely(cached)) {
-+		if (stock_pages)
-+			page_counter_uncharge(cached, stock_pages);
-+		css_put(cached->stock_css);
-+	}
-+}
-+
- /**
-  * page_counter_uncharge - hierarchically uncharge pages
-  * @counter: counter
+ static void mem_cgroup_css_released(struct cgroup_subsys_state *css)
 -- 
 2.53.1-Meta
 
