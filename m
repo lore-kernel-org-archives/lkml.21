@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986345;
-	b=jsH7EvPl2IvoaKscy1BVHPWOO8gUX05464mjiAJusLDqKlr9v+r9cSWe1UtJwxEGDCB1
-	 +8l+q8Tf2Sgk6QzfFTQWIivpsh+4V6m79AMvJNDpLxY9J54WZFMtQs/RsUsPvo0/A6mXO
-	 N5iDwFjqUXebIPLklnfEQirUztQezc6O9LO73qKJHE1Rs9i0nhcS1Qhxyoc16I10oq+yK
-	 PMU+UhqYpQ+O5sM2NUwmjZPj2sYug/wfhu9GsfjxfEyjzFufOtYWVf0rknccFMCuZlGbU
-	 /5m2BUCTnX92kVDdH8dJfc5b2yHER09QYXAJGrYkL6zXfY7P5oYlqqi97mOSrdpnqKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986345;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=mrh+Ry79eWUJ2P/p1Bnk7jbooo8A2W555ZCwx4v30W0=;
-	b=TI7WrlTWPUDuU4AwzfaB86/BdFxnaDMh4bdZ52xuECx+Rui4tyHq8zdTw+PTwxMV/rSv
-	 KM3qbrdH1f++GhZvNEgPCvct2aRjgD3ufvxUPOeinjSWm5lGG3+OOKs2pEti40V18xZiS
-	 lnaurDCMg/Is4t2OuH3cGCt0OzQ+3twrzSZGFAtOULyCb0ZHFO3cGj49u3oh3jqRB+xjR
-	 fnr9viU7Au83JoXBcqRGbjkdZZHGfzE2zu6747ek3Wyf061CwJ0IJYvLq6HmTKhmW+dhO
-	 jBYzal0afmhWBfFguq7fTVRS1BTtMw3RaLvfeVUwkFtyNBGeZkGQFzrCmI62Iqp6bQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hJ1V0dRI;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796986342;
+	b=oflcntu8QsyYvTdkx5FioDofgdc1/3ShFj+gRm4/PBVO4QnHsoLKfPI45P+cZ+/dueTy
+	 J+B7zU6FmC7Q0ychHCN+ytZoUe8f8gts6OrJZmZdWFDPr58SAQIVhOOUqWhZInYsuZyNF
+	 3CGtbnolbshiHf0Rgk5kZKyXOjxx6+a0IFsWbnW4mMDc9R5Rh8cXf8gyvyq73VXuw4RAL
+	 Vwdln1dKaBYQk5M2OLh49v9ieL4h91XBrZc732Uqx2uhYMKxvC1EIX5zOLc4afoMCrF2w
+	 WzwQUjkBHGDEqyMVUx1dxGl4Z6rjilaQ81itVE6mLiuFqTBf+MLkM7aoU5z7lZmqpVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986342;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qTLKof5ukp5xWwF3gmw3mATtVI7fKl698AMlMbTOBCQ=;
+	b=AiaqNTha2RoDg56YydHhSg6FdGp2xZj1Bv4w+Az56Gb6yotWmB609wW4nC8K/Rf2rRR+
+	 Xv6pA+oJOWCSdH5bCQAR/q33yG19KnjfS3TtoQx2+n8HlltOgrvBZRrPdxrYxpfs60dqA
+	 JFr3g3YUm4o0IV81RT5YCM06XKLV196Om5LtqfUszOwlvf4Cj02Z7yzYyiUfM9fRw2WeN
+	 //5NOsD55drpe1fkSMe+g6YMLocNwFSKRMJGli0ok5Rak8/+70zBopppY/jyX//+YhwJ4
+	 wvNvzqCOYQhCbqYah73FsHcsDSa0WkW94XWn4GpAXI239daLATScgDLifdXpkPiV7Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dzW/gxD+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5D4606A31A;
+	Fri, 11 Dec 2026 10:52:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzW/gxD+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796986342;
+	b=cjMwFjoOIMtgIILI9/ukp/XWZ2B5AKOoYGpSyO8E/HCXDjs+1BIb0CYRscuOTGw2pvd/
+	 j7/t6xsE8X57xkYl2/S+8uQMaFgYjZH6W28L0/pwFJ6oa/mfitwA+9c/lKQRshJV6xx88
+	 tl9w2qAXjXq4i2HI0Yw8uP8EHHS2Enw0qW/ZzehaSQZ7c/wfgwhHSLvP0Kbow2vODOmgJ
+	 zjh+LTEw73UkrMMX02nAjqVWwgxa+qm8zS4W7AxFmPyO3bDXE+e0Bkrb7yC3gnOccSUjr
+	 5e/0BycVewEEGBW+zy/PruwuUOnqdiQwwvkr9KhW7CbWzgcG2BAUlvWjccUoGAL/iqg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796986342;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qTLKof5ukp5xWwF3gmw3mATtVI7fKl698AMlMbTOBCQ=;
+	b=D2Z+f8YbdN2kT2XWkzOqSEHq/RvnMVe6J/bBCOglx7YBvgHuBl5bv5GE1rdKXHSS+ure
+	 zXGnr2YnUG5awHlTCPb0lg7QRMGTM+juunUkLKVrZc3IdMvk7+NHq+YNcDRxI10XO5XSP
+	 BZD6mMzMKU5kHoWvc3WXnEMwuRKcQHgTSvwfG0ZJa5wTXDyxA0ES9pgGQaXgY3Z8Jx1RZ
+	 vgyZ0IXLX3ftXzZggzeBTVJCIigMZkqh8T811hA42oHLuw9VEfRhSvTFRDIDJnE671rDX
+	 AkcLwheU+QUfzal9SG7CeYX02XC23zTiR1pnx1MGe0ucmze7TGNejAa3vFHMqmdDJTQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B76606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B76606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hJ1V0dRI
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so9192165e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:52:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796986343; x=1797591143; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=mrh+Ry79eWUJ2P/p1Bnk7jbooo8A2W555ZCwx4v30W0=;
-        b=hJ1V0dRIGbsPXCp3+n5azdM72xM1du0Bmt94IpAXok63g94SbwyIhFy2HMxzmhxpDt
-         6OwPXV0cVBtFn/2dx24niPEstK6w4+Bihu9B7M1B1qNpO0WPDzZlviUZmVh25e9ETKhY
-         caWT/Jwyc7lR56JiBMOGv9CIxFXL3NGXwpdoF8cQyWibLk9K9Ix8rSjTug+D7iZCKTOo
-         cAXObPA7siPRKRaoJdnoRM/cS9VdY9Qxi2Xw3BhDJmkcgXvwPPt1B12koY2Bd8Q4L4YF
-         TypSQ7EbtzjkSmLyOVWNxKNX/pzMs1hcIusdTZ0v1RR5i6/p2/IpVgC9lYLSB+5kPzv1
-         2hYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986343; x=1797591143;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mrh+Ry79eWUJ2P/p1Bnk7jbooo8A2W555ZCwx4v30W0=;
-        b=hNc9eglrm+89n6yc0RgGEgPZ0j+QCA9qnWgVNPQgDb9CtBVZsdFdD7bFT69BIAYlpc
-         IM2Voze6NPHQ9NO/e3cmHaHt8q95rj8CyXiFgXf1kuT5Unb7SHxs0Xm0tws5zdKhvIyY
-         xFON/o6OJfbdyUcX1wmhCGDPfysai51VDfO7KoiRDMG5wwRJo1q4S55WD4q7ZpBPDnP4
-         5LXOEnjGMTXENAsvO7Z7jHxTfMyz8brnxt8+CJyich4PNZcDV3AtFIx26kd0UGCUi5Nx
-         6oLD8kf4fYowo9cNLeCvREZ6m3ZyB2d+0INQS2iC3dM+7OIwvaOv7JmLQTbhjYjhmOR5
-         Hsiw==
-X-Forwarded-Encrypted: i=1; AL+hErHw/icoC33EE/p1uKQQEacmCMEZrj1IR1CrE2ZJqqt0xfFb6V0fj6Pobe/N7E0CqA1pazZm81U1XXsOO7I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/t3ygSnhoE5HTwK/kayGpRzcCXm40kpS8zaG6NqYqgO8hkMYaJ
-	IhzOYc+B3rK30gdK1lmwhqbWFJoFWVLGDCPK10pdYK/Tgn+FeFv7k9Ua9fkro7lgEDxI
-X-Gm-Gg: AZFdTZc6NifAjilW7NAlxO4j8xYh1mCegPZm22HtTcmNLXi9rI9OpEiZqZWfEBcv2nA
-	Vw1gBSeLJwL8XGys09G5wtqbkqseEZ5sqQcj07xyb/iR5ts0khEw1iCsDktfhDYGqGvLD7XT/Wy
-	rtoIZXfgYx/ahttDVZDNkj+fe3nLzU+jiiyJHA9wC//qTQTNNx6YustVJ6CpdT25zNjaCswZPFo
-	f0MWnxFXuEuKmPnNgiUB8d1w3islUIobsuX7FKFkFKzftzT1qLRiZ1gIbiT39lkWbuhLJC1aF7t
-	25CLkxInOtVpLHivzJbN+d4w/qsLOvqxkkgUwbvgIPAhBi9wnB6IV+zAxK1FYN49YaybNQ/VGiO
-	pFJlpVER5ZcdHqX6DfgHs6igMEWItjh2iJq7BI4HDC9l/jRTbvPTUzoH3HML9A60yW9p5sn4BmR
-	ZleKLW5Gz99oKKQLsyCmbQ9XroTazAeklcv5jDBNThysOWusaLkWvYmK/wXVsZJazDx7im7SGMa
-	OZdUAb9G7Cn5gs//7cvnWVXJM3+2KkbOkZBnIMc4tQgb26zCAe3kaZIvTRkFvJ8WBFnw1RQeLOo
-	c++7yksnjImwHwzJQUBWnHDczohFP1aIB5IrJYbc/yhgLbnJ9Ko5HGEtZb0F/B1SmsoLYpexXIz
-	JF+uhTIEE
-X-Received: by 2002:a05:600c:c168:b0:4bc:231e:bfa3 with SMTP id 5b1f17b1804b1-4bc27a1b873mr41666805e9.21.1796986342783;
-        Fri, 11 Dec 2026 02:52:22 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e7bsm4819185f8f.10.2026.12.11.02.52.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:52:22 -0800 (PST)
-Message-ID: <a87d1424d9dbca5cf586cafb5a24d2ea3003bc2a.camel@amutable.com>
-Subject: Re: [PATCH 1/2] proc: restrict access to /proc/<pid>/timers
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Hungyu Lin <dennylin0707@gmail.com>, Christian Brauner
- <brauner@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Jann Horn <jannh@google.com>,
-  Alexey Dobriyan <adobriyan@gmail.com>, Oleg Nesterov <oleg@redhat.com>,
- Thomas Gleixner <tglx@kernel.org>, Jan Kara	 <jack@suse.cz>, Paul Moore
- <paul@paul-moore.com>, Chen Linxuan <me@black-desk.cn>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	criu@lists.linux.dev
-Date: Fri, 11 Dec 2026 11:52:20 +0100
-In-Reply-To: <20261210233538.29552-2-dennylin0707@gmail.com>
-References: <20261210233538.29552-1-dennylin0707@gmail.com>
-	 <20261210233538.29552-2-dennylin0707@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E6471F0092B;
+	Fri, 11 Dec 2026 10:52:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986342;
+	bh=qTLKof5ukp5xWwF3gmw3mATtVI7fKl698AMlMbTOBCQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dzW/gxD+GueMypjzqVm5E3SDSda1htAYpx5Xb3OzbC9vCtDvrju5WnLgtT30R1een
+	 0r4w6wlP+2JIEwtoFWqv5ye9wWE3AfxEhwJINA0NYCE3K6RIzN/+uJhGNKCGrEB8/6
+	 FWPKxk2ddjP+lPd37QB9ZPWlIup3CByKkv4MkAhCHGK5ff8YvaEVT4+LWOuBRSb2xo
+	 fYHt6QHE0RrpBcPm35gfEzMKvx5M42XE6sTzvsKR30IBDhgPcI/Ut3Gq/qmbDgqmI1
+	 OKZ8i9J9+rZlBSLnuvz599hSmrvbV9teTo2rjZ8y5sZofwR2GgOikbeTx/jdfjSP2W
+	 N9qnFHNDVk/SA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0B5352785;
+	Fri, 11 Dec 2026 10:52:20 +0000 (UTC)
+From: Phani Sahasra Akkinepally via B4 Relay <devnull+phani.akkinepally.oss.qualcomm.com@kernel.org>
+Date: Fri, 11 Dec 2026 16:22:15 +0530
+Subject: [PATCH] arm64: dts: qcom: add TSC2004 touchscreen support to DLC
+ panel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,64 +83,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-rtp_touch_enablement-v1-1-4359f3e4dace@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAN7VG2sC/z2PXW7DIBCEr2LxXEuwGDC5ShRFy7KuqeqfAq4qR
+ bl7SVL1bUaab0ZzE4Vz4iJO3U1k/k4lbWsz6q0TNOP6zn2KzQuQYBVI3ee6X+t20HzlFcMnL7z
+ WXtthiNHwqCKKhu6Zp/TzrD1fXr4c4YOpPrr+Epm/jrZXXzGxY6W5rZ06NMzambZmkKQ0Q1Ngn
+ Q4e4kRkPRqtOQ7Pnn9qNACWg57AQGBnxxHRklNkvAfpnXXtgvT2QQUs3NO2LKm2r6hglHECJi8
+ u9/svZS8miBQBAAA=
+X-Change-ID: 20261203-rtp_touch_enablement-3644dd5e81da
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986339; l=3349;
+ i=phani.akkinepally@oss.qualcomm.com; s=20261202;
+ h=from:subject:message-id;
+ bh=UkXcTPXqpqeGAiLI8tMmVeoYlTvAO0psRkMNFVU1TL0=;
+ b=rydmDjTvrEj49x2M/ycLoZsMJ6FvUjddsXB0oHuT7QNpwxPrn44HUjGsu+mJhXMV1TNeomGlH
+ zJ6gUrYG6mFDItc27XK7nBWaQNc0N9gvqXW2eDtF2ReE4UF4y6vwrFc
+X-Developer-Key: i=phani.akkinepally@oss.qualcomm.com; a=ed25519;
+ pk=ZNfsDUHyB35yu5HJTup3icAw/w6E35mX/pzvYLE/47I=
+X-Endpoint-Received: by B4 Relay for
+ phani.akkinepally@oss.qualcomm.com/20261202 with auth_id=1719
+X-Original-From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+Reply-To: phani.akkinepally@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-12-10 at 23:35 +0000, Hungyu Lin wrote:
-> /proc/<pid>/timers is mode 0444. For each POSIX timer of the task it
-> prints the sigev_value as a raw pointer.
->=20
-> glibc passes a pointer to a struct it allocated with malloc() as the
-> sigev_value of a SIGEV_THREAD timer. So any user can read heap
-> addresses
-> of tasks that belong to other users. The heap is also shown in
-> /proc/<pid>/maps, but that file can only be read after a ptrace
-> access
-> check.
->=20
-> Commit ba3edf1f770e ("proc: show si_ptr in /proc/<pid>/timers without
-> hashing") already asked whether the file should be readable by
-> everybody.
->=20
-> Make it readable by the owner of the task only.
+From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
 
-Hey Hungyu,
+Add the TI TSC2004 resistive touch controller support on the DLC
+panel overlay so touch comes up together with the display.
+It sits on i2c4 at 0x48, with its interrupt and reset on the
+TLMM and a fixed 3.3V regulator for its I/O supply.
 
->=20
-> Fixes: 57b8015e07a7 ("posix-timers: Show sigevent info in proc file")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+The touchscreen min/size limits and the Y inversion are taken from
+calibration of the DLC panel's resistive touch surface.
 
-Please CC criu@lists.linux.dev lists too, if CONFIG_CHECKPOINT_RESTORE
-uAPIs are affected, because changes like this can break things.
-Especially, if you also want to land it to stable ;-)
+Signed-off-by: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+---
+Add the TI TSC2004 resistive touch controller to the DLC panel overlay,
+so the panel's touch surface is brought up together with its display.
+The controller is on i2c4 at 0x48, with its interrupt and reset on the
+TLMM and a dedicated fixed 3.3V regulator for its I/O supply.
 
-On my side, I did a quick verification that:
-./test/zdtm.py run -t zdtm/static/timers --user -f h --rootless
+The touchscreen min/size limits and the Y inversion come from
+calibration of the DLC panel's resistive touch surface; they are parsed
+by the tsc200x driver at runtime via touchscreen_parse_properties().
 
-still works for me with this applied. So:
+This overlay applies on top of the DLC0697 panel overlay, which is
+listed as a prerequisite below.
 
-Tested-by: Alexander Mikhalitsyn <alex@amutable.com>
+Validated on sc7280.
+---
+ .../boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso    | 40 ++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-Kind regards,
-Alex
+diff --git a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
+index 2542abe59d34..c254af0f4e7e 100644
+--- a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
++++ b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
+@@ -7,6 +7,7 @@
+ /plugin/;
+ 
+ #include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
+ 
+ &{/} {
+ 	model = "Qualcomm Technologies, Inc. Shikra IQS EVK DLC Panel";
+@@ -16,6 +17,19 @@ backlight: backlight {
+ 		gpios = <&pm8150_gpios 1 GPIO_ACTIVE_HIGH>;
+ 		default-on;
+ 	};
++
++	touch_panel_extavdd: regulator-touch-panel-extavdd {
++		compatible = "regulator-fixed";
++		regulator-name = "touch_panel_extavdd";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		regulator-enable-ramp-delay = <233>;
++		gpio = <&tlmm 63 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		regulator-boot-on;
++		pinctrl-names = "default";
++		pinctrl-0 = <&touch_panel_extavdd_default>;
++	};
+ };
+ 
+ &hdmi_bridge {
+@@ -75,4 +89,30 @@ panel_te_pin: panel-te-pin-state {
+ 		drive-strength = <2>;
+ 		bias-pull-down;
+ 	};
++
++	touch_panel_extavdd_default: touch-panel-extavdd-default-state {
++		pins = "gpio63";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-disable;
++		output-high;
++	};
++};
++
++&i2c4 {
++	status = "okay";
++
++	touch: touchscreen@48 {
++		compatible = "ti,tsc2004";
++		reg = <0x48>;
++		interrupts-extended = <&tlmm 85 IRQ_TYPE_EDGE_FALLING>;
++		reset-gpios = <&tlmm 76 GPIO_ACTIVE_LOW>;
++		vio-supply = <&touch_panel_extavdd>;
++		ti,esd-recovery-timeout-ms = <1000>;
++		touchscreen-min-x = <263>;
++		touchscreen-size-x = <3724>;
++		touchscreen-min-y = <124>;
++		touchscreen-size-y = <3917>;
++		touchscreen-inverted-y;
++	};
+ };
 
-> ---
-> =C2=A0fs/proc/base.c | 2 +-
-> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/fs/proc/base.c b/fs/proc/base.c
-> index dc3c58478116..91cf64730b15 100644
-> --- a/fs/proc/base.c
-> +++ b/fs/proc/base.c
-> @@ -3555,7 +3555,7 @@ static const struct pid_entry tgid_base_stuff[]
-> =3D {
-> =C2=A0	REG("setgroups",=C2=A0 S_IRUGO|S_IWUSR,
-> proc_setgroups_operations),
-> =C2=A0#endif
-> =C2=A0#if defined(CONFIG_CHECKPOINT_RESTORE) &&
-> defined(CONFIG_POSIX_TIMERS)
-> -	REG("timers",	=C2=A0 S_IRUGO, proc_timers_operations),
-> +	REG("timers",	=C2=A0 S_IRUSR, proc_timers_operations),
-> =C2=A0#endif
-> =C2=A0	REG("timerslack_ns", S_IRUGO|S_IWUGO,
-> proc_pid_set_timerslack_ns_operations),
-> =C2=A0#ifdef CONFIG_LIVEPATCH
+---
+base-commit: 1a1280df2ec93881cd639ca7b0f60af8773b3aab
+change-id: 20261203-rtp_touch_enablement-3644dd5e81da
+prerequisite-patch-id: a5ee3752035ac00542032673b92dfcc69a533ed4
+prerequisite-patch-id: 85226eb3f252be7688aa6c71c599209767026096
+
+Best regards,
+--  
+Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
+
+
