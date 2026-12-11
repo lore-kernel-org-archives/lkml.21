@@ -1,76 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015906;
-	b=frm+NCHezIfu5C3MLFp1ek9/TsNacASCkBN6UGEUZbQ4YPuy3do+OboaXFwlqNuDW01Q
-	 DZrzohjfsfaZOL5BuF/jhDNmQas1/iDAMEnbXZ6OZkwJzasvUokejsHKqaekDlRqgeGgi
-	 20Kwp2j5Jtd9jckCbAhNEQSN2sEzoAJn8Rec3rgE6SkfIuFD4K3F7UaFATc3mc7OeLQJW
-	 iZt0954mqVJG54lpnhkr8jiTvGdZbyZ2CYlV/Eg3nubON457hOLiPzJpP0LwGSrg4IEJP
-	 4LqZQFPDgcb5hcHIk8cJmZNJmRWlnPnsl455Q8qjgGz+A5TKUO+rIpmsvIQb/ahnoNQ==
+	t=1797015979;
+	b=FLukLbbojXx3jnNxtycmVW2JLpA59sldcOyITrW16ZmjPomiyFNTDdfAZnlIw5oKt4Sf
+	 SU6POLEzNnN7AtfiqasIGsCXy22x+G1l1rX3jLZx82C+dJGcsk3RJjnhQ2MZ1VBlTHNj7
+	 dWBhHqWqoayQPHkK1Zb+OTrZLwxOxSwmp/g2iKxRMpFiVREdajSabwQmCPGlOAk6Zogcq
+	 XATUXMnsPihpy0/dMtyZpk+SPzVjwLG8TSJs3zk8OB1o6hc8KvZSfwMoioe6FhoPD8tmZ
+	 7G0ONFTSngkiHu3NECAbA+zCc8Bx5DT+oGuBbXz/tOKGGrSvVzB5wurdXfX1ltTlVug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Tbd5p6MJXDKXcAj1JnkNkZCMW6ygpeyFZK8Q/9Qh29w=;
-	b=pizussuTsi7/kUWTYbkyV0ZDP9d4KO5PbzyX/feIQveUQgAbT1RBnkqynbOS1232W5tI
-	 bz4HtbchS8JBdDZv0/TKWu5IZlRayoes5tWNQUPZAQVQCKiueZMJ/Wtj/TtSQgLVsZnC3
-	 u+iv2o2Hq2DfGjMvqAqGLS+V5CBqFkxQnsZEicr0qy6JWkMU4stCFBM4EXdZvipnscTVr
-	 uUlIBaRn8ySwWt5A6xiwIziymTik7Uhp4q8Cb7SkTtUbr2PeGbIOyp39wRJStI2EpobW5
-	 hpbj3ZkHaUjmWmEWjRUmcx6AMqc5f1gDGB3LqT8vJSDQxirZqP8JLWODbtQlJQAImFQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=wMjkPrIJCWSdriHNXFEqql8NyOqBbeXOHXRik6zXWco=;
+	b=SLBWtq6R1iVx8cRu2ukkTZ7GoHX9z0gcBnlS2k+tUdSs/BSx2hA1rzY235Y55BpWWt1u
+	 aEvEu72X8Tk2w2XDi2bN+k/Dwa3+tzENzZM+cBIWUvysLGP+tri9jymoZpP2zlYB3P/ig
+	 gtRYelV9vKz21bu/h9DL2rjPwBlfXsWhAggiCV6k0uaPIguarzeRZQKLdj0QEuH9IO+n9
+	 JvtFCv4sD8dO/Seiq2/9GXgXrPlVNUC2EAswr1td796MOjpQqQ1rDRTUq6U4WJ4aNFNz8
+	 XbHA7ehnhZx3ARaBgGWMLiDpGzWdalKHdDEXqMQCQR98vVLqGavvZUp3a8mMH1ApeFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Vmb/ctml";
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XU31C7xL;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7A5606A690
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E7A5606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC19606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC19606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vmb/ctml
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c540ed8974cso53990666b.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:05:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XU31C7xL
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so884806b3a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:06:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797015904; x=1797620704; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+        d=google.com; s=20260707; t=1797015979; x=1797620779; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Tbd5p6MJXDKXcAj1JnkNkZCMW6ygpeyFZK8Q/9Qh29w=;
-        b=Vmb/ctmlURqB0sLWbAxZ98cHJgp57q38BzwjsODMy8c12/Bt3gTtg6eyeO4OedInN1
-         J78cNjDwAlJutmLRhhjSkIK5Z1aCa/5WtJXbb2Tyg3gJKOK0orWWCOmhdC+AX8/DML96
-         OwLKI0/B/IPJnosMXlkU2LocEX3mwzZ3/SpsjHcPNH9mCMutp0P2oKmrUJ8zi7/XU3ir
-         X/+x94D9rbhw5eQhB+oy4LLIQkaTMk2FRk1j6TD0rHpUrBKBfpNEcO3UekZ2J+lSh8Nr
-         3driKp6Dc6PiI6zbLAWinsht3PQ8cE8jZQ9tafibe73kdTW5gAWNkAGNdUnpzS4MlJ+U
-         01og==
+        bh=wMjkPrIJCWSdriHNXFEqql8NyOqBbeXOHXRik6zXWco=;
+        b=XU31C7xLyzftPfCV5SVYu24dtTBNcvoA8knWxryOqSV0r17YS7Djcwn/nT3UkzNpsN
+         Lyo7r8O/Zuwzx16FvCSGOvaIatKALQ1DessAQUPSBsqL+3CkcxXWC76SV6BHWdADWI3r
+         yhhDz6795qvXMEaVq+sJAMXON172aRRHMLjy+obBtmWB/e3w5PzYr/zKsgV+M73izdJS
+         DTV0duneV55T3XW//ZQV6GiH7jbHQqbNwVGZqOvp/4850G6P89Cq8lZusCB2cv/7E933
+         7INv4q82tk6RTr+vkVqKVEN0unDbwIT42PnsemYMoEdf6WQAXwI2+kFBap6Ma4JjzHbg
+         8wkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015904; x=1797620704;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1797015979; x=1797620779;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Tbd5p6MJXDKXcAj1JnkNkZCMW6ygpeyFZK8Q/9Qh29w=;
-        b=d2qy7wRTGj3wEX84C361UwcNy9QIH6+xVB0ykQwW+Qen3UT1flIQWPKny+p1z+s2+5
-         pTRg4Yq232CfStequbgZPQ64lMZ2bsR057XQcz4QZrB/2R9qjUhLnZo8PTcIm3pRt/fy
-         YIux1IgnXaBV1pVT01YMQk1Bkt9MrjWGV57NTZGwkxGVAeXedCCQ8JKfLaD5bdTfTcN+
-         fQhwTAQjt0LsY0XfKO8nUoOhmOgAfH8mRqlk35AD+L9ojrQw+pz/kocS6un75Ko7wHXA
-         nuDq8IpLq+Ow5zvYTyy3eRMzeLqeY4MOsBNWJfRPWhGMsIGfIOmpQGkPcXP0J2qgcP/O
-         YRIA==
-X-Forwarded-Encrypted: i=1; AL+hErFLtWrh3HTwkNw5huBI0hJ0OKPQ4Nhamap+HT8XmGXCCCjim8L3JxQJAXF2eWv9ZJMQxaJReI+NDGKBRnw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mvG8Nkmd3OAXu7yRwP4OYgaEroXNGO3QHoDINs8yEFCQt/dMX
-	FrA4qCowdOSBhJfUNKF7Lvv7Fu8QSlt0TyHKrTwOi83S/q0je5MwPWiuznE4ocBrlAUwEJ7f6HG
-	Ysg==
-X-Received: from ejcdi4.prod.google.com ([2002:a17:906:7304:b0:c52:505c:7633])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:d05:b0:c34:c5e8:1dc5
- with SMTP id a640c23a62f3a-c55d112c29amr329441466b.20.1797015904255; Fri, 11
- Dec 2026 11:05:04 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:04:57 +0100
-In-Reply-To: <20261211-kasan-fix-unpoison-vmalloc-v1-0-ed7a0adbd1cd@google.com>
+        bh=wMjkPrIJCWSdriHNXFEqql8NyOqBbeXOHXRik6zXWco=;
+        b=m58jv/61Zs6FP/+MCWQKqdhJCb7pTw6gB97+qeraFCcMdtqBXYEeAKfZq7Hg7h5ydY
+         V9bHhNhhC1Hz+AOlhwJXV1GREd/LXm3fPON20VVn0TBXBN/SeEHUMZDOd6RywrN/GHAc
+         IDk3xWALvksAW0Xxx5s3FsWFXcY0iqwpX9bu0bx2XURGb5GTOSgt7W5AKx6z2FzevA08
+         xqSeZyzJX2HVcQno0HQzxm+uYNE8jnMFHor552QA9I521mzxEPUTz0UTPFJ5nKY4vO5f
+         di57+dIVM+xsXtWuL7ljrcDoa64nIhx0hjqolYpeXEgP4nM8ooetXrKAaPLvdWZHypXs
+         F/ww==
+X-Forwarded-Encrypted: i=1; AL+hErEhVuuEZQ8qgkD/BtToIJCOMfLmO2aC5amXxt+PM3WK5jD/qCVUfdz45VdIjqLgM/9ewc9NYwitrbKLkJ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzXNlWL3jh0ZFAgywUxoJcOT7Uw/WpdoJYwXcU8N1AMy9CIBp+
+	5eQDcWfbF603PjnqTb8EapSlrO/mpZyX3sT9g9rUw6vWz4YDgIDyUX35R2b0YT7xuQ==
+X-Gm-Gg: AZFdTZcrUifY/U4t+YGYirzjx+AHeXeI+9e1eCVuPn/B9fhctZQH/XP21txPNxXxG1J
+	R+SVXAgyYSdlyNvyrdwEUkk9pCute62VuZuxtjLI+6whSLGZaMR7Vfs6fU2i1ud56ZS0F2cq7Rv
+	GFkRutVh5llVGoCyttoB4kjDSrfLo0I/mQw3k+wBk2+5stutow/RzJpSYsMfIdmLPgKlYoGgbfe
+	3YwLF/oRvPC7b84SIfP/MVRWxnf27LvPfMIkE5Ysc6L3r8T1fbKqpOuO/W6MEAu4NUzQX3LCsgp
+	HT7H+HpjQQYBBnfPh4whvqu9G5PmS1CX66ogULogtZo98at6Vrw765Pd/J2+xOqi2F9U0oyv1le
+	TmdlCz+ZXC1nLYqmUkZJjwi4/EwUsG5fvLp0yWoVtqaipOlM4aDx0iHZW/rwdi7XGaoGu4yWwLI
+	XZzHPhBcrR7Wt2LCNkKbkVa4Bs9KuVmINo+GJmRQV8RbFWV+myG9pJG5ON6f2OG462aBZoppgxR
+	IKSoz8+B9NOvhIxKXPMkmgwA/pzziYn5E4GyntVqQuuAMHyxVE8WUzpiMf6Klg7vvLwfELsd77r
+	KqywpU1fepnopxpnlITl2VGfMeK4yyrnEP7ysdcmJTUFDEqDLQ++XnGQhJM7SK3AA4bqfde/mam
+	kKWpahBCdWw==
+X-Received: by 2002:a17:90b:35c7:b0:3b8:7038:f234 with SMTP id 98e67ed59e1d1-3b8ba1c734dmr2801764a91.2.1797015978399;
+        Fri, 11 Dec 2026 11:06:18 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm4899854a91.10.2026.12.11.11.06.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 11:06:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,111 +89,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211-kasan-fix-unpoison-vmalloc-v1-0-ed7a0adbd1cd@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-kasan-fix-unpoison-vmalloc-v1-5-ed7a0adbd1cd@google.com>
-Subject: [PATCH 5/5] kasan: check kasan_vmalloc_enabled() in hooks
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Uladzislau Rezki <urezki@gmail.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 11:06:17 -0800
+Message-Id: <DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Alex Williamson" <alex@shazbot.org>,
+ "Josh Hilke" <jrhilke@google.com>, "Keith Busch" <kbusch@kernel.org>, "Sagi
+ Grimberg" <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>,
+ <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
+From: "David Matlack" <dmatlack@google.com>
+To: "Jens Axboe" <axboe@kernel.dk>, "David Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261204015203.318020-1-jrhilke@google.com>
+ <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
+ <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
+ <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
+In-Reply-To: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
 
-Harden the vmalloc hook wrappers by checking that vmalloc KASAN is
-active, not just KASAN, which can have distinct states under
-KASAN_HW_TAGS. Drop the now-redundant kasan_vmalloc_enabled() checks
-from __kasan_unpoison_vmalloc() and __kasan_vrealloc().
+On Fri Dec 11, 2026 at 10:38 AM PST, Jens Axboe wrote:
+> Going to agree with Christoph on this one, what's the point of this? I
+> checked the commit message, that also doesn't explain WHY this is useful
+> at all. That's where I'd expect to see it. Also puzzled why networking
+> has added a bunch of those, but don't see that at all as a reason to
+> proliferate that.
 
-This avoids out-of-line calls while introducing no functional changes as
-kasan_vmalloc_enabled() is false without KASAN_VMALLOC, and otherwise
-for non-HW_TAGS, is the previous kasan_enabled().
+That's fair, the commit message could do a better job explaining why
+this is needed.
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- include/linux/kasan.h | 8 ++++----
- mm/kasan/common.c     | 2 --
- mm/kasan/hw_tags.c    | 3 ---
- 3 files changed, 4 insertions(+), 9 deletions(-)
+The goal of VFIO selftests is to test VFIO, IOMMUFD, IOMMU drivers
+(Intel VT-d, AMD-Vi, ARM SMMUv3), interrupt remapping, and interactions
+with KVM. Basic tests (config space, resets, mapping/unmapping) work
+with any PCI device, but PCI has no generic way to trigger DMA or
+interrupts. To actually test DMA, IOMMU page tables/IOTLB invalidation,
+DMA faults, and MSI-X delivery, we need a minimal device-specific driver
+to program the device to issue DMA and raise an interrupt. The reason
+we've been adding more drivers in general is to enable more developers
+and CI systems to run these tests on the hardware they have, rather than
+limiting to a specific NIC or accelerator [1].
 
-diff --git a/include/linux/kasan.h b/include/linux/kasan.h
-index d0a297fe967e..942fc4dda0b3 100644
---- a/include/linux/kasan.h
-+++ b/include/linux/kasan.h
-@@ -625,7 +625,7 @@ static __always_inline void *kasan_unpoison_vmalloc(con=
-st void *start,
- 						unsigned long size,
- 						kasan_vmalloc_flags_t flags)
- {
--	if (kasan_enabled())
-+	if (kasan_vmalloc_enabled())
- 		return __kasan_unpoison_vmalloc(start, size, flags);
- 	return (void *)start;
- }
-@@ -634,7 +634,7 @@ void __kasan_poison_vmalloc(const void *start, unsigned=
- long size);
- static __always_inline void kasan_poison_vmalloc(const void *start,
- 						 unsigned long size)
- {
--	if (kasan_enabled())
-+	if (kasan_vmalloc_enabled())
- 		__kasan_poison_vmalloc(start, size);
- }
-=20
-@@ -644,7 +644,7 @@ static __always_inline void
- kasan_unpoison_vmap_areas(struct vm_struct **vms, int nr_vms,
- 			  kasan_vmalloc_flags_t flags)
- {
--	if (kasan_enabled())
-+	if (kasan_vmalloc_enabled())
- 		__kasan_unpoison_vmap_areas(vms, nr_vms, flags);
- }
-=20
-@@ -655,7 +655,7 @@ static __always_inline void kasan_vrealloc(const void *=
-addr,
- 					   const struct vm_struct *vm,
- 					   unsigned long new_size)
- {
--	if (kasan_enabled())
-+	if (kasan_vmalloc_enabled())
- 		__kasan_vrealloc(addr, vm, new_size);
- }
-=20
-diff --git a/mm/kasan/common.c b/mm/kasan/common.c
-index 4fa5a6f439d7..b0df3a8d34ee 100644
---- a/mm/kasan/common.c
-+++ b/mm/kasan/common.c
-@@ -630,8 +630,6 @@ void __kasan_vrealloc(const void *addr, const struct vm=
-_struct *vm,
- 		if (IS_ENABLED(CONFIG_KASAN_HW_TAGS)) {
- 			unsigned long poison_start, poison_end;
-=20
--			if (!kasan_vmalloc_enabled())
--				return;
- 			if (!(vm->flags & VM_ALLOC))
- 				return;
- 			if (get_tag(addr) =3D=3D KASAN_TAG_KERNEL)
-diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-index f6bc184bc4ae..4e1c2ff51305 100644
---- a/mm/kasan/hw_tags.c
-+++ b/mm/kasan/hw_tags.c
-@@ -305,9 +305,6 @@ void *__kasan_unpoison_vmalloc(const void *start, unsig=
-ned long size,
- 	u8 tag;
- 	unsigned long redzone_start, redzone_size;
-=20
--	if (!kasan_vmalloc_enabled())
--		return (void *)start;
--
- 	/*
- 	 * Don't tag non-VM_ALLOC mappings, as:
- 	 *
+NVMe is a standard PCIe device that is present on almost every modern
+server across Intel, AMD, and ARM64, and supports both DMA and MSI-X.
+Without it, most bare-metal machines, especially AMD and ARM64 hosts
+without Mellanox NICs or NV GPUs, simply can't run vfio_pci_driver_test
+or KVM's irq_test at all.
 
---=20
-2.56.1.987.g2ec0ab4260-goog
-
+[1] https://www.kernel.org/doc/html/latest/driver-api/vfio-selftests.html
