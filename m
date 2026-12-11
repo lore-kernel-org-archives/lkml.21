@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954037;
-	b=CdKSbouaKHIR0UNmtRP50eEmhoolM2L4fzdAQvRD9nbet/VKbimqNG7DXRzcSo2mMPyu
-	 92tVmZ/pYYMhwgfzLIhbCdB7ar8hfMyYtCMTmBbkKpkYFgr8tzz4slwMccIzs69kdm1LG
-	 MxC6eH5Oa1S6VuH5PAp6hygQtz54BGQXzvvU+5MJP+mhAe1O7CH1cofoFrf0hLBGolFLE
-	 dvFRD/LqNKnrQX32gcYW9Y1EsJd/NirJVJKGBp8hAgKNzSOoGbwDO7Z1izO4ruBRnx5sR
-	 7+Jz9CcafnzqzpeDS5VI/Tv2oAhKPXbqgkARgwpamPnBhrJ40dXrWHX9HfO4cDuJsJg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954037;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C5RFiQ17OH0NwWPuhf85hQD159fLlKgxFx+HU8rKgHI=;
-	b=sBj8wxFezVsisQInqKpO1khKTReC17ByTYlBjlB6YeA9M6/lrUURlTd3YSNRCQCmStyI
-	 FmlGL/Tjf6okZRxKwBqIzqYDk2MgZxQRjuQvQ8BDbgVgXEMRCN7Df8iQD+0N+TZilLTfQ
-	 SVLj/DU8fUpEc1KFd49kn0xsNyo8s3eQanlFF6peJHBmpnreKjUvb5ROx1341IIphY95l
-	 /h+3F2ZI+UhglXwp63auSysb3r4rnp4OHH3IODaxENdBilvGQFqe9J4MDdiM4dZGEMTel
-	 b2fls40IXR+GnGjZ0zYowqoYe0HdYPi5a5qVkHAQvgfsQwIKcTqMmPBnlk3ofXlnncQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sa29vgcG;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796954062;
+	b=E2maEjm/qtrvk6JKTLuafvHVc9H8Vv//xVucP7gjEnG/F3Am0YcGLoc3NqUlzTB4o1Hg
+	 2MASjdOEenq50+G49+J6AZaALyZPbYaUVKv6iB4Ab/iKeQJFdWY3jVor9H1iLzoJT18BX
+	 e7rgSWaOpOJPkz3zt55Rfsj7Fqgb4LnyX9d36JDUBn28KaVU8CLy1wO4OSqkqEI6qEtz4
+	 5wwz41mGb3nyyFVdZYF/Sqf8r3OVNGXEowszDaCB/TUEpVHKLxMiRgkR9GZqQYQW9Ba3i
+	 3Y8jt1U66CjJxhZXm7AU/TZ3fwoUYeqWvNkwFR3RMkJGbjH+CkoHZx9wdkNb+Dq09WQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954062;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=g4XaHCMkMPmn3tex6Dg9T8oURL0R52FCL9SaThfjia8=;
+	b=rlb08R2eoH41vTp6DdxQ4JyX9CQEFHL1IfReH6WbU3muY+5LmZTQGnsSfannAXbb56hi
+	 hdtMOzPI1n7KAbCe6GXIDXzHnvSosWsFz/thnDhGMEB4lKxuXWTU/5rxuDLCL/9UNH9vM
+	 Az26Pe3p387ZytpGw7all8L9EnsNZ2IpS9WIZtcqrR7A7/rHCW5BMkGxzsRlDTUf3u/jP
+	 xiVJmlSTp+wh+qOLamk0DpwIUsUG2H24vYGlZdT3v81otSdbz80d6cOv1rKAbMPhmRS73
+	 YsqFWP0Y31d+2JKArNL+ts/EUDFeomxcV08/a6a/IOhQFWY8TiWJtG1Y5QUHtbSf5sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lc94v8gt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C04606A31A;
-	Fri, 11 Dec 2026 01:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C04606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8561C606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8561C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sa29vgcG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796954033; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=C5RFiQ17OH0NwWPuhf85hQD159fLlKgxFx+HU8rKgHI=;
-	b=sa29vgcGlIF9FY9G9Nnh9whWOCgLrbrFupA6CJulAMOcpletrVowIIDBmGlz2fsUFXD3ldjt6iB+P2JHM0DA4xHfrqBTDZbgQ7vGp8n70r6WcWvyw8uDufO3WKAUlfbYouzKfocvMErlIVObpQaC2bCXYpdsbS+l3wsNoFpGyu8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fuwenxin@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGy.ZMJ_1796954032;
-Received: from t50b09067.sqa.eu95.tbsite.net(mailfrom:fuwenxin@linux.alibaba.com fp:SMTPD_---0XGy.ZMJ_1796954032 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 09:53:52 +0800
-From: Wenxin Fu <fuwenxin@linux.alibaba.com>
-To: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Yosry Ahmed <yosry.ahmed@linux.dev>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Oliver Yang <oliver.yang@linux.alibaba.com>,
-	Xunlei Pang <xlpang@linux.alibaba.com>,
-	Wenxin Fu <fuwenxin@linux.alibaba.com>
-Subject: [PATCH] KVM: SVM: Re-merge L2's MSRPM when recalculating intercepts in guest mode
-Date: Fri, 11 Dec 2026 09:53:52 +0800
-Message-ID: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lc94v8gt
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-56d3169ad31so56485b6e.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:54:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796954061; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nTxNdXRK+ZClbn2svsXZ/1wKF+mLXaYIoChVsb5ptvsDVTEtDLSAe9J9/ElP1B2r6K
+         kjWxwJGe/mJaTimmI+VNgmCe8fgTvOxwT7oKapI6HUEcFfYxQAIHx5uOSLeFvh5YuakZ
+         BAdlLIPx/2eIko1SCgagHQ6gdxvfQ20sep+GjgNTE9EevY6zTxcc/o45nadp0Q10BJde
+         MS6nRaM2kNdnWyxqYkhR6pWCirR/M34vzdBZnE/lVFF7XRZoxOsUDVE+YO8/fH582DO/
+         qrahm6xW8OMd1+c2X//YvxVpjJ3QLV1+QAPELNf7661JH5JPTHHaQ3VmYCff9MptTt1j
+         cvSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=g4XaHCMkMPmn3tex6Dg9T8oURL0R52FCL9SaThfjia8=;
+        fh=OZYBtnuGk04QMTIk7/4qccLA/m3EJ33mZmVoUtrRAC0=;
+        b=Sib4eInRhxbVFifn3xJppaVS2AlLMvombPUGsu9Fdyp4wJt6LbuKKpOfSembJHK3pU
+         qlJmEFQyYAp0hjj9Lvk++XUBDKWVWGUCnqZRRyA5sMa6GRb/n3zx4/AAfV9chKDeFaz5
+         xj9X8+wLxKjON/prFdEz5Rj6yw4ywLDG10jDj83RZPt8rUfk2GN84I0sCpwlqdRA707n
+         MFALSwssHdxU6v2KbmpXrJN2XO7+rCpbEJX/EQjE4DtAcVU00ieVXqSsTMb0vI2fdvU0
+         dVfoQX/OQzG8eHvA4LtwqLktjpXuwU5L6m/Q0PKzCJw9vcw7O60UZ8tvmS4ppeZtBYV8
+         zAKQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796954061; x=1797558861; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g4XaHCMkMPmn3tex6Dg9T8oURL0R52FCL9SaThfjia8=;
+        b=lc94v8gtAV31L6XQbWbcj10ROevON+rofSXu13JHc5Rg+2JViQePRQvMGJHZMNrpYJ
+         d+92uzXik5fIaQVwOdGJjrPmGrM9elJ5J+OdiYNZjT127a/Eu/2tI41PEGR6UKG2GTfu
+         cz5AbtbJM4jTU/eEszLeDiXBW8cexBTickk0mu6yxIxNb3AEfDrM/2q6TSRRN2Gc/x7i
+         6yukiIa3RLxZU3lDWlFpRZB7vAUV2DK9eIFvBD+8leTkBEwdVz96T8vTKhFNFlFNkzl8
+         sQmVIS9ehmf6osJxsxMNZaTVQ5IESnUOmekzvmdQnNjEJPEEq0kSypxlbXJwne4yJ1+e
+         eA8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796954061; x=1797558861;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=g4XaHCMkMPmn3tex6Dg9T8oURL0R52FCL9SaThfjia8=;
+        b=2XybL0k2xtaKDYqnZjnh+vx8fBwLUL70ZoYKSVpjSTFSvUBdVFqh/ETSGpV5Qim2RY
+         A3rBqa03mD0kTpHroJefTDYCoYPtimvNjfKDhpNc0jW8XaAyk7wk6OZvIueggyIZVfFP
+         PVeSJ0UI48S64udIgrWR0sdfZ9wPc7/ZKDBt9MFBkEXPqnyK7PyLNIGIW2Ocojti99gV
+         6M1PeSQnkZyvvY3iBjwiinrc0SeR0y0awrTW0xwvRu3YxBtenrSn3KuTanmC4ih2lHDL
+         UffhDtWIssPdk5iDGMa12o9pf/dsO76x+S5RzMEqEi8JzRb+fSV2liqryc9xO/MTARTa
+         fT7Q==
+X-Gm-Message-State: APuU4Z+JIziORG9gEUWFUNF6cWcufmXszig+n5Jl2l1F23egze6sagwK
+	ixAAU8Mj9YwpEqAwWSizmcBsG3A4RbwEtT0ERi2UYJKjlP1GrOGUKhnA1dyRxZf+K8mMU+XQADC
+	HqexlM8MefFqdwMSESSaaQKvX5eZGnkYQM5g6H4Basg==
+X-Gm-Gg: AZFdTZd2mubO8rUXO6M0bInZc2L0IQ+SproQTFzJyOIm4UFl8BYaUy3/Q+1Sipp3qbT
+	0c7A2Oak6pDk2cW5eM3b41TRFOOfDSBlDy63MzbvZS4lSFuPGGxOuqIP3/VL2KsgRHY6yUbKs5R
+	ry2M5PGTsIMyoQMvRmDwwMTXkT43tmYIGe6hnJeBYun1zmS/Drs2jtXhB6b3lp6hjwYmCkGQjxO
+	Bh0jHrLuRNFIxFPz+NBnV0XqAVWi/eS+h8jC633i9JxCBjRSXKWk6LRsY8cib7U/ywpGkoi8Nwf
+	QvtyXaR1d0eM/35nukxKRmC70MGkA693IR3V7SJ9nAuk9f3Qx5a7eFZEoeDEIfIcvqLt0bmNCjx
+	Xbsc0USGvqIkBVFL/TfheGYjwODUg8RsCoyVB+ZFKGfz1F7pb4vKy4NZvr5GlTnTFi9ZVRkndlv
+	/3c6Hzrnay/jTh2/XqiZsT+7Wc0S4JIp3HO4Dn1DXCQrCDE5u6ADYH
+X-Received: by 2002:a05:6808:5181:b0:4d6:90d4:6bb with SMTP id
+ 5614622812f47-57fc635a3admr1244678b6e.45.1796954061384; Thu, 10 Dec 2026
+ 17:54:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,86 +100,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Thu, 10 Dec 2026 17:54:09 -0800
+X-Gm-Features: Aa3M54pCua9SEU-0s_e17FL6wQ8XcmNs1tJZXfd1Am5UX9JoIbX3uegXSVJrBJs
+Message-ID: <CAGEkeHeStaV2ZMM3xbAG7Q8DSQaEwTbs8dXvKb1ELh7sG-9Thg@mail.gmail.com>
+Subject: Re: [PATCH] usb: gadget: u_os_desc: fix heap overflow in usb_ext_prop_put_name()
+To: piyus@iiitd.ac.in, nkapron@google.com, gregkh@linuxfoundation.org, 
+	linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, kapil@presceralabs.ai, 
+	andrzejtp2010@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Since commit 5a1a726e68ff ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to
-react to CPUID updates"), the recalc after KVM_SET_CPUID2 is deferred to
-vcpu_enter_guest().  KVM_SET_NESTED_STATE activates L2 from ioctl context
-and defers the MSRPM merge to KVM_REQ_GET_NESTED_STATE_PAGES, which is
-processed before KVM_REQ_RECALC_INTERCEPTS.  On the first KVM_RUN after a
-nested state restore, the merge snapshots the "intercept everything"
-msrpm01 from init_vmcb(), and the later recalc never re-merges msrpm02.
-L2 then runs with a stale bitmap until the next nested VMRUN, exiting on
-every MSR access that should be passed through.
+On Thu, 10 Dec 2026 08:19:00 +0530, Piyus Kedia <piyus@iiitd.ac.in> wrote:
+> When the USB host asks a gadget for the MS OS extended properties of an
+> interface, fill_ext_prop() writes them into a 4096-byte buffer.  For
+> each property it calls usb_ext_prop_put_name().  That function converts
+> the name to UTF-16 into a slot of pnl bytes, NUL included.
+>
+> [...]
 
-On real hardware, a restored L2 exits on every WRMSR/RDMSR FS_BASE that
-should be passed through, slowing MSR-intensive workloads by orders of
-magnitude.  The same staleness occurs when userspace changes the MSR
-filter while L2 runs.
-
-Re-merge the MSRPM at the end of svm_recalc_intercepts() when L2 is
-active, and mark VMCB_PERM_MAP dirty.  On merge failure,
-force_msr_bitmap_recalc stays set so the next merge retries.  Processing
-RECALC before GET_NESTED_STATE_PAGES would fix restore but not the
-filter-change case, and would alter the shared x86 request order.
-
-VMX has an analogous issue (RDPMC exiting written to the loaded vmcs02);
-it will be addressed separately.
-
-Tested with a KVM selftests-style reproducer: the spurious MSR exits
-disappear with this fix.
-
-Fixes: 5a1a726e68ff256f ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to react to CPUID updates")
-Signed-off-by: Wenxin Fu <fuwenxin@linux.alibaba.com>
----
- arch/x86/kvm/svm/nested.c | 2 +-
- arch/x86/kvm/svm/svm.c    | 7 +++++++
- arch/x86/kvm/svm/svm.h    | 1 +
- 3 files changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 07554089ec05b..d83a49cfc86a7 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -292,7 +292,7 @@ int __init nested_svm_init_msrpm_merge_offsets(void)
-  * is optimized in that it only merges the parts where KVM MSR permission bitmap
-  * may contain zero bits.
-  */
--static bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
-+bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
- 	nsvm_msrpm_merge_t *msrpm02 = svm->nested.msrpm;
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 2dd05cd6b7571..1803736d4edcd 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -1133,6 +1133,13 @@ static void svm_recalc_intercepts(struct kvm_vcpu *vcpu)
- {
- 	svm_recalc_instruction_intercepts(vcpu);
- 	svm_recalc_msr_intercepts(vcpu);
-+
-+	/*
-+	 * Re-merge L2's MSRPM if it was built before this recalc, e.g. the
-+	 * deferred recalc processed after KVM_SET_NESTED_STATE on restore.
-+	 */
-+	if (is_guest_mode(vcpu) && nested_svm_merge_msrpm(vcpu))
-+		vmcb_mark_dirty(to_svm(vcpu)->vmcb, VMCB_PERM_MAP);
- }
- 
- static void init_vmcb(struct kvm_vcpu *vcpu, bool init_event)
-diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-index cd3242811e430..24a699be38935 100644
---- a/arch/x86/kvm/svm/svm.h
-+++ b/arch/x86/kvm/svm/svm.h
-@@ -547,6 +547,7 @@ static inline bool vmcb12_is_intercept(struct vmcb_ctrl_area_cached *control, u3
- }
- 
- void nested_vmcb02_recalc_intercepts(struct vcpu_svm *svm);
-+bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu);
- 
- static inline void svm_mark_intercepts_dirty(struct vcpu_svm *svm)
- {
--- 
-2.43.7
-
+Reviewed-by: Hungyu Lin <dennylin0707@gmail.com>
