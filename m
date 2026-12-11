@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961722;
-	b=GKn8s2N/vD/F+cAjg8tnoweSedjQmASMHw46FXfJ++KLAN6QCfny44t94em4eTqF8Wzq
-	 OZ1GsVrX28N6WqiwrNC/xXDiGOqX1G3vpL3STTsgdqYvznK7Qw6SGO4fuvaVoR8NA3p1x
-	 0bBJR6nJ7M3thNWs+VS7bi26HAPXx29Vvt8cFoH0ypLsVhG/9u2weZVqXcQRGM234+Tb6
-	 0qXmcVLGjtq9UjKwgBU5qYBUxWgSg3r03Xqk34FeZPbIhevgRm6x0IcQLu466B01SWz0I
-	 IhrnZyPMRBP5dbtYbXwtp4aIt0vcj3uNj6x3Bqf4uRZ+XIqo0MYzRhlTn+6ll0rdI3w==
+	t=1796961745;
+	b=JXDyhNJ0TYd8c/qhwOLqzcBlGkLEPj7SDa60YLz2s8YgeFntpnl4dKGdi1uIrfMd051x
+	 /rWLp6Z9gRUx5LjEnvx/gkkN3sO2BiZINVLRrOqSVys5EV0WdN6yv8YF3aB5pymXOuXdD
+	 jdSzkNF8lzxlwEIIfDtaw7dZCShY1TcTsx7oHeVlRkB56xMb0RG9YkVfG6fJTdMKz19Nj
+	 fvn/8iLb+FXZlIhijj7wJjhI+Jb8QI4NjMgi01L5eDKF+NuAocYL3D3dBka/RvZZqeeP2
+	 xK2j4WIa5wCeQBRXFiFw8bX69e0KUlizIZyrAS++WQBQ7izFaYIGbOLsklO3NYNS0Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961722;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=VIroStplJiVdbqGxyiBP92hPaH6ouncJEag3b/Qr8Qs=;
-	b=O5pXR+fwPm0A+ywLPRHjIPCDJNYqsejtGGq5Ultd9aTsP/9NH/8vLMfZw1a3M+gaTxt5
-	 KaWfa72fP++GgSqy0ZpWv+IqmSUnr278AsIJZVthsPT/UXAfhwvxLZ+erIe9vkFeFu78O
-	 UBUJ3c1Rf5U6PqmMWKkX3wDIVeJ7ODtio3z9/MZzQxGTiSCKoS9SEf+iJ2SuWwxhddGU4
-	 wgd23OXtnUnLM5EDWF5r7Db2HOOqMC8l/K8neBMee/GkGz879hW3sAMINiDQGmxt5GjYf
-	 G20ALuutwNRG6Tpup1JP37ysyRZ36gg+aWPJGCWFGr233MPHu4vJqs1xcsKsGeyDPog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961745;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:In-Reply-To:Cc:
+	 Date:Content-Type:Received:References:Message-Id:X-Original-From:
+	 X-Lms-Return-Path:To:User-Agent:Subject:Mime-Version:Reply-To:From;
+	bh=tXMZYkqX/SJKgOCpBEfjdM28e8+fOb523K92eaiJKOU=;
+	b=rRdhaSLWZ4dPjTFex1fDLQruP0QYdi9813NoitGRJmcg5q5tqDZzk0SPNT3L0syyD3Z8
+	 qD+a5EwNandiyGVcx2q7lR8PyUin6u4y6bVmbSGLJrWFcD4gg8f+ys4MAAS0gBfGZ08wy
+	 HhC+sjSeUxSnHSeZR+s2JyyMUyuEgA4n/fKNeO/5cfpNiEOkQ0MXTt0b6wpJhgU45JI8J
+	 8NCl75FSuBAt+4zb/IIpbpSrIjQKwH0JyEarSEEx/pbgrJM+54cl229d9BrBvIUILGXiv
+	 eavZuSF6Z3Tn+gvxLuqyh0LKwqXqbDqUPzKtXtOhlq4AZm8MzSdMyj0wHEjbDwg6McQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="4H5Vk/sm";
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=odA16mLh;
+	arc=none smtp.remote-ip=209.127.231.57
+Received: from va-2-57.ptr.blmpb.com (va-2-57.ptr.blmpb.com [209.127.231.57])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EA0606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54EA0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9138606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9138606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4H5Vk/sm
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=VIroStplJiVdbqGxyiBP92hPaH6ouncJEag3b/Qr8Qs=;
-	b=4H5Vk/smoh0jcxdsex4FCskjRT43k/nzX6R0KbnfeEeXdLE1L206yGypvpJExX3/4+bRwsZGM
-	LCH/qVND2g2boZ9I+bV/qa7rnSfS6MIwdmXJkyrDEypWJJlzB6e9NN6GsCxog0/awXBU1p9TFgt
-	Qqg95iJPS1L0S9MNRhoJVk0=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlwpG3HwlzKm4B;
-	Fri, 11 Dec 2026 12:00:22 +0800 (CST)
-Received: from dggpemr500015.china.huawei.com (unknown [7.185.36.12])
-	by mail.maildlp.com (Postfix) with ESMTPS id F31C44055B;
-	Fri, 11 Dec 2026 12:01:52 +0800 (CST)
-Received: from whupemq500014.china.huawei.com (7.152.184.187) by
- dggpemr500015.china.huawei.com (7.185.36.12) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 12:01:52 +0800
-Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
- whupemq500014.china.huawei.com (7.152.184.187) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 12:01:51 +0800
-From: Zenghui Yu <yuzenghui@huawei.com>
-To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>, Zenghui Yu
-	<yuzenghui@huawei.com>
-Subject: [PATCH v4 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-Date: Fri, 11 Dec 2026 12:01:41 +0800
-Message-ID: <20261211040141.213-3-yuzenghui@huawei.com>
-X-Mailer: git-send-email 2.23.0.windows.1
-In-Reply-To: <20261211040141.213-1-yuzenghui@huawei.com>
-References: <20261211040141.213-1-yuzenghui@huawei.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=odA16mLh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=lark2612080907; d=fygo.io; t=1796961740; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=tXMZYkqX/SJKgOCpBEfjdM28e8+fOb523K92eaiJKOU=;
+ b=odA16mLhq+1K629rwLGMgZffwjCdC9KpfijMwzCC6+B3wKtbFig4UcDbYohDnaaGvGCpFu
+ qlTURURFQxMXcPXHiWjhQq/A3c45dFOkbTkMJPpm23ljn3LPtkY2vPKSQP9xINXFBkUgr8
+ LIBVlVWBaghTiBcI14AWnxSTmHSi9YCSoG1xZXLvNELauD/WnOjO8ntVYC49ms6pc+91Cg
+ cbochk8Cq+0WTyoigCblDb8RvjMKVldO1lctBuInO7kCAm4O/Vqc6YD3SkCwnUFQhiBcta
+ FSGuqLPvw1jfuRzFJJmED44AyOKl8GPho51Rg0OzBM1OjlnAnUrwnKrwgqsjeQ==
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261204003348.1219170-1-mc@raidlab.org>
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Fri, 11 Dec 2026 12:02:15 +0800
+Content-Type: text/plain; charset=UTF-8
+Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Fri, 11 Dec 2026 04:02:18 +0000
+References: <20261204003348.1219170-1-mc@raidlab.org>
+Message-Id: <4bc30323-8458-4997-8d66-d8f9ee7e0956@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+X-Lms-Return-Path: <lba+26b1b75cb+a53f4d+vger.kernel.org+yukuai@fygo.io>
+To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] md/raid10: wait for the devices of the write in wait_blocked_dev()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,130 +66,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq500014.china.huawei.com (7.152.184.187)
+Mime-Version: 1.0
+Reply-To: yukuai@fygo.io
+From: "yu kuai" <yukuai@fygo.io>
 
-gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
-within the kmalloc() limit. It is broken in two ways:
+=E5=9C=A8 2026/12/4 8:33, Miroslav Cimerman =E5=86=99=E9=81=93:
 
-(a) It adds @istsz instead of subtracting it when computing the ID bits;
+> wait_blocked_dev() checks conf->mirrors[i] for copy i of the write, but
+> copy i is on device r10_bio->devs[i].devnum. With more devices than
+> copies, a write to other devices does not wait for a blocked device or
+> for an unacknowledged bad block on them. With a far or offset layout,
+> the bad block check uses the address of a copy on another device. The
+> write can then complete before md records the failure or the bad block.
+>
+> Check the device of each copy. raid10_handle_discard() does not set
+> devs[].devnum, so discards still check the first conf->copies devices,
+> as before.
+>
+> Fixes: f2e7e269a752 ("md/raid10: pull the code that wait for blocked dev =
+into one function")
+> Cc:stable@vger.kernel.org
+> Signed-off-by: Miroslav Cimerman<mc@raidlab.org>
+> ---
+> v2: sent on its own, v1 was 2/8 of
+> https://lore.kernel.org/linux-raid/20261127003231.1180197-1-mc@raidlab.or=
+g/
+>
+> Found by code reading, not reproduced.
+>
+> Prepared with help from an LLM.
+>
+>   drivers/md/raid10.c | 6 ++++--
+>   1 file changed, 4 insertions(+), 2 deletions(-)
+Applied
 
-(b) and it only updates its local lpi_id_bits, so the caller keeps using
-    the original, uncapped value when publishing the LPI ID space
-    (gicv5_init_lpis()).
-
-The branch is dead code, though.
-
-On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
-MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
-MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
-ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
-with 4K pages and larger with 16K/64K pages.
-
-On 2-level-capable HW, a linear table is used only when the whole ID space
-fits in one L2 table. The table is then at most 64KB, which is far smaller
-than KMALLOC_MAX_SIZE.
-
-Rather than fixing the dead code, remove the cap and add a build-time
-assertion: the maximum possible linear table, derived from
-GICV5_LINEAR_IST_ID_BITS_MAX and the largest ISTE, must fit in
-KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
-page/MAX_ORDER configuration that would make the table too large.
-
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
----
- drivers/irqchip/irq-gic-v5-irs.c   | 39 ++++++++++++++----------------
- include/linux/irqchip/arm-gic-v5.h |  1 +
- 2 files changed, 19 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-index ead76560ea08..4d4933b6566b 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -7,7 +7,6 @@
- 
- #include <linux/acpi.h>
- #include <linux/kmemleak.h>
--#include <linux/log2.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/spinlock.h>
-@@ -16,11 +15,23 @@
- #include <linux/irqchip/arm-gic-v5.h>
- 
- /*
-- * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-- * table. Systems supporting only a 1-level IST table aren't expected
-- * to require more than 2^12 LPIs. Tweak as required.
-+ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-+ * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-+ * LPI_ID_BITS_LINEAR represents the default number of LPI ID bits for such
-+ * systems, which aren't expected to require too many LPIs. MIN_LPI_ID_BITS is
-+ * at most 14 as per the architecture.
-+ *
-+ * On hardware with 2-level IST support, the driver opts into a linear table
-+ * only when the whole ID space fits in one L2 table. The table is then at most
-+ * 64KB, which is smaller than the size required in the linear table worst case
-+ * scenario outlined above.
-  */
- #define LPI_ID_BITS_LINEAR		12
-+#define GICV5_LINEAR_IST_ID_BITS_MAX	MAX(LPI_ID_BITS_LINEAR, 14)
-+
-+static_assert(GICV5_LINEAR_IST_SIZE(GICV5_LINEAR_IST_ID_BITS_MAX,
-+				    GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
-+	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
- 
- static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
- /* Synchronization requests must not overlap in an IRS Domain. */
-@@ -81,20 +92,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_irs_chip_data *irs_data
- 	n = max(5, lpi_id_bits + 1 + istsz);
- 
- 	l2istsz = BIT(n + 1);
--	/*
--	 * Check memory requirements. For a linear IST we cap the
--	 * number of ID bits to a value that should never exceed
--	 * kmalloc interface memory allocation limits, so this
--	 * check is really belt and braces.
--	 */
--	if (l2istsz > KMALLOC_MAX_SIZE) {
--		u8 lpi_id_cap = ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
--
--		pr_warn("Limiting LPI ID bits from %u to %u\n",
--			lpi_id_bits, lpi_id_cap);
--		lpi_id_bits = lpi_id_cap;
--		l2istsz = KMALLOC_MAX_SIZE;
--	}
- 
- 	ist = kzalloc(l2istsz, GFP_KERNEL);
- 	if (!ist)
-@@ -320,9 +317,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
- 	 * number of IDs.
- 	 *
- 	 * For 1-level tables, we should support a number of bits that
--	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
--	 * the level 1-table gets too large and its memory allocation
--	 * may fail.
-+	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-+	 * the table small. The worst case is checked at build time, see
-+	 * GICV5_LINEAR_IST_ID_BITS_MAX.
- 	 */
- 	if (two_levels) {
- 		lpi_id_bits = idr2_id_bits;
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
-index 734a106c23ab..d673ac5e7b23 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -251,6 +251,7 @@
- #define GICV5_IRS_IST_CFGR_ISTSZ_4	0b00
- #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
- #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
-+#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
- 
- #define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
- #define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
--- 
-2.33.0
-
+--=20
+Thanks,
+Kuai
