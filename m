@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006247;
-	b=uHdTKJ512FzUcAoVWAnauYVpe+U8uz5jdZF8JJbR6v6mGNrTJmWDx5dveobRuesHU29Z
-	 UfaaOYi+RdYOrzOukt0k2TcV+5s9WVHYBohfRLYjCggKHDagWchUiQEzCZmkwDWsCfvTw
-	 6ur3i7WcUCFJaHdVYzVUH+IlzkHoq/yLWELdJpwAp534zYd2vBbEBBrhq8oPkhnoL+1JO
-	 hVlOuYfDQZkqBGgg+piD2/tShONkWUADf9Gt7Vev5vg+b5c6uQd9so/tlK+rnTqUTm/tW
-	 YgDaV/3oY/lamWqbbUuT1IJsV1OOuU7RYWSxUTdOO9uB7qg/ROgOTWmWgUS8P4QjpAQ==
+	t=1797006265;
+	b=OM7tOEmtYMPMYEmO6vs0NXK4zWWnRxPBh2loV7l3V2O2e3wFK0VhWiaUo6CF2tjEENgO
+	 ++Bkb9U/6/zmCd6xf6G0DLEmQR+HX2SmOTWD3SDabW12bqODqWxXRR5IAHNX64aMcEUA1
+	 /d9RfaiqWLw2ez6F9UEp6N7mV8K7cu9C0d3Uz+J8/pL29pIHRO8MrN+rH7fNN43HAEBpw
+	 DQRhep+5ektgi6M+wropdJwVSxYt4QzfcljtZRpBWLvUQWj4Ky9B/7aBdAuQbAn+l2VCp
+	 TJl0xDbZRVZCR55zIjvr9npqUDDgQudTvEIPGD60Ski9WsDmy4z8K9+SNXajDGIKFuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006247;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=GYztWXuqheRNiXuHDZNsC6EfcbT4zlg5g/cKsz0TRbo=;
-	b=e33kOJ29uhvBPseTNuh6lmA/BkI1ELH7CM+OEoI6z08ilhs+PpKsWeAonIsQKV0n1/D3
-	 +3mG+0SxHGaHhJynvMcMJ/loLQI1ZjGko4frXW58mPhWfO6w0slO1nG+6mqlKrp5c/fZp
-	 1vj74FZQPsMdi7dtkYoBqAv7qDSzzuXdjpruCBq/eZ/DndWhnmBraxBPezfVOSacuuQTY
-	 9qe2XBIIs1AXo3EFYWwKpqbP7iVepnUF4YfhWNK4HPy8ffBbgeGLrwPkdcujOi9KeGyCv
-	 nPYB2KxEMNsPCN77o7gIzI37HRzpljj9m1LnXBFEwBoMQPTuOTotEHYAzXZYc1mkUxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006265;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=R0lGkQHt0Blm+0O2OahqIIpW3Cf+raIwgYllQyj7ueo=;
+	b=vZzcWzLsgwC/R7GaJM2PabIK4q3iow/n4L/BtpeU3ZBqUz1txmEx5KLRRxhW/um/bgDP
+	 89tDST0fgrfEryXqAupXOA6DLUjUvUvITe5frID4SUmlA5kD2A3GUWMytHvyYfQDbzjfg
+	 xm6ctLa//AbeHngqiWK7Hd+DFQ7GKczJVCeY+shRYFcf2Cff3so2E60B/X+LqKoKQwQZT
+	 atZqpxCVOg1xjX3HQ7LZg9AyE8fwxozz7g0ZZvj5/B3eYRAx+TIjvOz1xOFjkWHJzd9Fx
+	 ghD6IyP4zMg7NrVOaHT1JdcEmxjuDiTVOb1iNynrFaVGDbVQgPKuWUlQRKIrsFiudvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=2aOj9i+y;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq+lxMXi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63515606A31A;
-	Fri, 11 Dec 2026 16:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63515606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E807606A31A;
+	Fri, 11 Dec 2026 16:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=2aOj9i+y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797006256; x=1828542256;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=GYztWXuqheRNiXuHDZNsC6EfcbT4zlg5g/cKsz0TRbo=;
-  b=2aOj9i+yP+fH4mv53KJZtvqtzI/LsoP/tp2D1CG7z/xeA5llB8FyEIWb
-   dFp6uBDwWhFJNnu3Ss42O01G3wxpMvEi5frleuv6w58bo1vl+GRYiWOhx
-   CyFoZVp8giSshlRfYyVdImcVJy5Rh6KJ9FVg7otPaX5qwnjzv45WwTuez
-   jDboha54SAcX01RtXlgdBXIE8G/9nLWjczD7e39CzI65x1N5U6EBiAtGX
-   XQzroqX+YBzDao99I0bD5pnN+207mTSLbbBv3KnS524mw1s0s5qKbEatY
-   pWB8BKWlPR/oo0SDOYz7pkuLb/tYpmmmh9NZyr9s3rGneFhWtP3xDItqc
-   w==;
-X-CSE-ConnectionGUID: Y8tjWFbdSb++gzjewOOZgA==
-X-CSE-MsgGUID: or2gCJhwSxaBInMfeMcgDw==
-X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
-   d="asc'?scan'208";a="78771398"
-X-Amp-Result: UNKNOWN
-X-Amp-Original-Verdict: FILE UNKNOWN
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:24:15 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 11 Dec 2026 09:24:06 -0700
-Received: from wendy (10.10.85.11) by chn-vm-ex03.mchp-main.com (10.10.85.151)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Fri, 11 Dec 2026 09:24:04 -0700
-Date: Fri, 11 Dec 2026 16:23:55 +0000
-From: Conor Dooley <conor.dooley@microchip.com>
-To: Linus Walleij <linusw@kernel.org>
-CC: Conor Dooley <conor@kernel.org>, <Jamie.Gibbons@microchip.com>, "Valentina
- Fernandez" <valentina.fernandezalanis@microchip.com>, Daire McNamara
-	<daire.mcnamara@microchip.com>, <linux-riscv@lists.infradead.org>,
-	<linux-gpio@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v1 0/3] more mpfs-mssio pinctrl fixes
-Message-ID: <20261211-showoff-whiny-eb1339f566f5@wendy>
-References: <20261209165355.3775544-6-conor@kernel.org>
- <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq+lxMXi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF96D1F01562;
+	Fri, 11 Dec 2026 16:24:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006265;
+	bh=R0lGkQHt0Blm+0O2OahqIIpW3Cf+raIwgYllQyj7ueo=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=Sq+lxMXirMKD6OE2QZeU81QupbV41OK7hmBPT8h/cOmWRv30lKnUS2B8q6sx4Ghbh
+	 TuTVZHJiBA68wffltc5KDgKsjamzuQ3iJ+X38VfIoVbqEYmQBPwth8Tl2J8FDLoeUj
+	 qNdMkT/npEar1Xs00RkbkgkSw02AdYeRWq5kAvIgg/v6JX481KAGHIbjzVzPDDTLMs
+	 4r4YInkC6EXQ0ycumakcv5CjlkkEyHrddpGfO+CKbzX7k1osOeG4NIHnAIDjduAaGZ
+	 EXzTLERljII5uW+Ml3mrUox5jzqH4z664bmHdG8uoi2l63bwzYJZYAhqGgvkVpJCb9
+	 nUa6/93n02MTQ==
+Date: Fri, 11 Dec 2026 17:24:22 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: =?ISO-8859-15?Q?Erik_H=E5kansson?= <erikhakan@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: steelseries: space Arctis 7 status requests
+In-Reply-To: <20261024-feature-arctis7-v1-1-583951aa6583@gmail.com>
+Message-ID: <85945779-n7oq-8rss-spo5-47r928004q72@xreary.bet>
+References: <20261024-feature-arctis7-v1-1-583951aa6583@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,48 +58,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="eOTg0YwxSKNl5yTP"
-Content-Disposition: inline
-In-Reply-To: <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
---eOTg0YwxSKNl5yTP
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Sat, 24 Oct 2026, Erik H=E5kansson wrote:
 
-On Fri, Dec 11, 2026 at 12:02:14AM +0100, Linus Walleij wrote:
-> Hi Conor,
+> A user reports that the Arctis 7 (2018) frequently reports a battery
+> capacity of 3% before returning the correct value about 30 ms later,
+> causing false low-battery notifications. In the reporter's tests, this
+> occurs when the receiver is connected through a USB hub, but not when
+> connected directly to a root port.
 >=20
-> On Wed, Dec 9, 2026 at 5:54=E2=80=AFPM Conor Dooley <conor@kernel.org> wr=
-ote:
+> The driver sends connection (0x14) and battery (0x18) requests back to
+> back. The spurious battery value, 0x03, matches the connection reply's
+> connected value, suggesting that the firmware may return stale buffer
+> contents when the requests arrive too close together.
 >=20
-> > From: Conor Dooley <conor.dooley@microchip.com>
-> >
-> > Hey Linus,
-> >
-> > Some more things that were spotted while reviewing the u-boot port of
-> > the driver. Only one of them I think has any potential for impact on
-> > any actual user (the array size, although it'd require a non-compliant
-> > dt), but I don't think any of these have a significant priority.
+> Add a 10 ms sleep between the requests. Arctis Sound Manager uses the
+> same minimum spacing for this device family, citing the behaviour of
+> the proprietary SteelSeries GG software in its configuration comments.
 >=20
-> Patches applied!
+> The reporter tested both versions on CachyOS Linux 7.3.0 with receiver
+> 1038:12ad behind a USB hub. During separate 60-second runs, the stock
+> module produced eight false battery reports of 3%, whereas the patched
+> module did not exhibit the issue.
+>=20
+> Reported and tested by a user who wishes to remain anonymous.
+>=20
+> Link: https://github.com/loteran/Arctis-Sound-Manager/blob/342194fb24873b=
+343a4b38336aa14bffabfe6e09/src/arctis_sound_manager/devices/arctis_7.yaml#L=
+2-L3
+> Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
+> Signed-off-by: Erik H=E5kansson <erikhakan@gmail.com>
+> Assisted-by: LLM
+> ---
+> Add spacing between the connection and battery requests to prevent
+> spurious low-battery reports on the Arctis 7 (2018).
 
-Hmm, there's some plausible stuff from Sashiko, want to drop and I'll
-clean them up or is it a follow-on job?
+Pretty disgusting, but what can we do once the device behaves like this.
 
-Cheers,
-Conor.
+Thanks, applied.
 
---eOTg0YwxSKNl5yTP
-Content-Type: application/pgp-signature; name="signature.asc"
+--=20
+Jiri Kosina
+SUSE Labs
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwjmwAKCRB4tDGHoIJi
-0uvsAP93ACCfq03Whw1Qit9RVPUXff9fZdh+8T4blxzK/kFmTgD/VB80fztEoFdr
-KIcLFLSqUbFe4rZGTxA151GvndPHuw4=
-=82BD
------END PGP SIGNATURE-----
-
---eOTg0YwxSKNl5yTP--
