@@ -1,64 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954705;
-	b=cfG7iLPoPjSJCvpGt75x00+G2ihi8Wz34owqGMyHSqLgxSeJyHdB/QlsKUiSqOhyV31L
-	 ANvv2Qg36FfGLVWnr2aozAl6YongIfRSU0MwQ9D+JtufuxfOnIXkYCinfIvOEXDJwb192
-	 AL99enXiQOCiLwtwo0FGsg6TpQ/PKxr6I4n9R3J/h8d844ZcHJewg6mHf2wBoKYM+MeMU
-	 pn0jN90Xk8yTnNsyfEbRbZyJWbl6l80/3ZGF/E7CKXR9wcvM7ppTh/MQqVfpdd9GCW4f+
-	 388F9cNZJLh1zgvJ1O4BUtj25nDEmLr9lNSQLrMFH6IyxIrXGMgaVk/qgiG9hbgScRA==
+	t=1796954718;
+	b=bw4wsWdaNs3xlulDyZ2kRv9P/5B554M3gANiUjw4vGDUN0uOx3uSZYWncetY/N/b7oBx
+	 stDKDTOntABoNbvf7zp4F0+nZgIqBYASNvKq2raZSZYj3yEM5HyqXQV4kXl006xrDzttH
+	 VU4XAb4EejSX41iVrz2OCUm3FbzvkESkDxrsCU2VEluTqLiY77pzbhHXz2McCRvRfiueJ
+	 ZBPtsDTTO15Km3/ZqLBbEZHgruNaqzxH8GjlW1N1uTLpC1R/hq+hvEalfjFMtBPtRKkTL
+	 uox7Y3F9Nf5jHrHvE1D1/tL94Z8XS1KcnsqoE11E5ywGEWBV+lWLL4pWfDyAEqk0zzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954705;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:Subject:Cc:From:To:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=AgWpUW2G8G8zSWrKauSiz4q0fsdUKUUpDTLoqL09vik=;
-	b=jDsjortbSr3Jv9a9t92ka8/eOmVvKgik03OAfRffz3O1g1lcsVUm3AMOeI0hDhTcaKEV
-	 FqmcaqwlRyC2pXtFZPdCFMCmb81AMoZCHMX8Vx5I04CUjPs5QxgDWkQYhTxRYRjZP/NZ/
-	 xNittdqmUWEbJnGgH6dp2HgjJjis4t9pomsd5oVTvtytzbosKRcikOqT0qYhQzr6SysgG
-	 8wsT85zFssjK/OHZiAS9vg5yyxmPgik/S/xugssFGyyKZB1FmhBalPTnzjwqt6Y4iNw8/
-	 +7pg1Php4k5Bg6Bov5yvIihG8yF7e5vYMZXqcSOeg13X+QeW7rNGf0HogHrIo441bRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=goodFZggPOMyAAESs8nVihjxBwfC1G7wkFVJ7R0fylM=;
+	b=LjSI8NEaMI7BsFc/GUN/HGhb85ugINPSbznVQzu0NKZmGLG0yPD07QarAnzu6ATi+6ok
+	 E3mo6nIo9eCsa5gTeu91KHgV0ju7L4WZ0qE7S9r5nByIle+aIOVNCtixLMy8Jc1BxCAVe
+	 6f3TUiKw2Fwp7bm8rnmFhKL0YvZKMFbuht9zDjxbpu+QFROo7kdx0pLESOTOCF1A982OY
+	 Whwnc5OEHIxfp0lT87DPQr6s410hz4KgmmJxpQiaw7hHsupm7bXPB1vWQ657/NWAkrv/4
+	 s2+6rlieFH3RpsmwBzTjzcnLszx1+WLkhONBVbR+3JF5BImfhdKHxjfltgZJE1RIkzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NQAHY8BR;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Guz0XNLN;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F2F1606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F2F1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C53606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C53606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NQAHY8BR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796954703;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AgWpUW2G8G8zSWrKauSiz4q0fsdUKUUpDTLoqL09vik=;
-	b=NQAHY8BRJF2wS/gJw+79WxbvgipK+pEF/JqNlJmf0sSkEYCLV6K+oywTIVrBAn2Q1dkac0
-	vuktZhiQWqnWuprbN3zb87qTxvZdf5tffVoelMxF6D7wbAnihohEpmqaLxsV1bfjGBYpBw
-	+GfOE1BoZAxDunE0NmGtD0jo077Wc7Q=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-563-C_6o5J4bPaK0qU03NiBSbA-1; Fri,
- 11 Dec 2026 02:05:01 +0000
-X-MC-Unique: C_6o5J4bPaK0qU03NiBSbA-1
-X-Mimecast-MFC-AGG-ID: C_6o5J4bPaK0qU03NiBSbA_1796954699
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1C9F6195608C;
-	Fri, 11 Dec 2026 02:04:59 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4BE2F195608B;
-	Fri, 11 Dec 2026 02:04:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Guz0XNLN
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2efb7c0225bso375025ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:05:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796954717; x=1797559517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=goodFZggPOMyAAESs8nVihjxBwfC1G7wkFVJ7R0fylM=;
+        b=Guz0XNLN1QJW1qKGD877EIt+Lm1uMgZ+I6y3nePFEf5cS1s1SJAfv8yw3uQMcX6tvq
+         /hZ3oFDkikccVx5URcKNFYYdkTNAKtfTOxuvvJ1ZisvgaeVPCmH7bM9Kl3cUIaTKVeNl
+         lbvGDAma7U0a6aPfMrDKlt5VwXCNf7XF1Pi6mvLsQqe3KrlJg0EDyPPLe29EmMLs2+/f
+         2Ka84nZPSV9gL8SF/KtbguAw39FXqspZT9/scAGoIBatbOkHfD3gZYIH92AGTbZPY5nH
+         cBe7Wq9Osd3cfVYFJXF8yOkDWqlhvEuqMDEohj0wbRvdHF4iyR0tRCFkOUkAwJxw0ttH
+         GMpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796954717; x=1797559517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=goodFZggPOMyAAESs8nVihjxBwfC1G7wkFVJ7R0fylM=;
+        b=0toZC/B6ll5qsk9n/b3vF7qujq3wKwylHS9mE2SnSRB6EBa01F8S6ZqB/Kw3Sw4r4s
+         aVP1snkoVM+kXKxpuaJLDSQ917H7Dq+gV5EleYz0Er6ev5KxEbx+nTbF6VHKf7zjeAbH
+         kGCSIaXGJgRh7MbQBImvi1fuQxmxYGkIwc1EP/CQuS8FKWcFB4CLnh6pQZjKLgDSMRRD
+         1M/E4hc7yd0rL1LWfxJA49tyxhopNcTjJxgxCEfYYdcI6peRl/OuV9tII0f1GGqZzXhM
+         p9dYhThDKOUSwrjMvm+d0tPv5DrrFp5s2nI3/doZE7mOqx3o4oVjozgbwiBFfOlfWA+f
+         nFvw==
+X-Forwarded-Encrypted: i=1; AL+hErEcir6G2K8rBWNtamdTEuIOUVCA5knE+PIW5+qG7U2n1jKrqMUcJeaJsAXaxKd7oR1o3Ill9IpIwqCfT4w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWhP5l5yvSFq0aMWF2x6vbzmPNz7skyn5/NbVcQzyz78beDJ06
+	Iu2WjvV78h4lV+SWz726Y0Rs6VyCbTPEzzsSBrVVIWK0/aAFjvUTSxXi
+X-Gm-Gg: AZFdTZceGkncPXkJ133JNOsMPFfPlOpniCj4TAYwpXgvoZIh3DZxUGePZNy6D10Ku0D
+	RmSI7kX2bheA9pSBH4HCTJzLxtGLdPFMKVi9t2msNC7n8aoy6/yBHJlB7L+uSZiM3dYpiRHm6Wp
+	InyZrmUU0bqiSUVf4qUzh/QwKrJPw2BT17R35dJmzr3r88tM9DalbaY36RZUzQgusi0t/Sfcqql
+	dTA1vWoXxHFzv8Z4DrDwIci8JvmI+iBg6hguq6Eb0att6tY+SRdb1OhbCTUXf811RLnj6OcYwUo
+	lxiQ2oUoeVfkVHVjzX+dXbFvxk+NDGfbDdWugbJcN8/mlVDjLbnmGmUmTLMwsqdl6glpObcaAAr
+	+6GMeXW7Jc0ho6p+SHcRCtrkhFnSoSPKo9NlR9jXetUFnR0foWcddANddrIOSHHRqwrCa1Xy+Pz
+	ykfjsPhCKFs2/mbsWWXGYhOmLtG3VhixbAcdaBmVtrrJWRheA8BlXnym+kfk3VknJxBhoKvfi/R
+	OSugFJNOl9XMO3vBk/sZmAf0o/lom8gfcszB3mq+Kwq/MrWLMARQR3WN6GfprwYTuvSmApTdRti
+	T9Jvn5+iti6PEpz5BZJ1txa+EEjZS5UJBaCeR0YU9MGppRhfSyEFenRxSudT3SA=
+X-Received: by 2002:a17:903:4590:b0:2f0:d976:655a with SMTP id d9443c01a7336-2f47d36a8c7mr6889325ad.9.1796954716627;
+        Thu, 10 Dec 2026 18:05:16 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.167.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ad693sm4738565ad.65.2026.12.10.18.05.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 18:05:15 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Radu Rendec <radu@rendec.net>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Marc Zyngier <maz@kernel.org>,
+	linux-mips@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v4] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
+Date: Fri, 11 Dec 2026 10:04:57 +0800
+Message-ID: <20261211020457.496198-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <8733s5hyeh.ffs@fw13>
+References: <8733s5hyeh.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,252 +109,221 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 10 Dec 2026 23:04:56 -0300
-Message-Id: <DNHJ9ZEFT1A4.3OT9VBO2SF8HC@redhat.com>
-Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
- pkcs7_get_digest()
-Cc: <linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <keyrings@vger.kernel.org>, <roberto.sassu@huawei.com>,
- <dhowells@redhat.com>, <bauerman@linux.ibm.com>, <stable@vger.kernel.org>,
- <linux-crypto@vger.kernel.org>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Eric Biggers" <ebiggers@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-3-bmeneg@redhat.com>
- <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
- <20261209051004.GF2380@sol>
-In-Reply-To: <20261209051004.GF2380@sol>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+The TCU interrupt cascade handler runs in hardirq context. It currently
+reads TFR and TMR through a regmap returned by device_node_to_regmap().
+The generic irqchip callbacks use the same regmap.
 
-On Wed Dec 9, 2026 at 2:10 AM -03, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
->> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
->>
->> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
->> > When generating an appended module signature with authenticated attrib=
-utes,
->> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the f=
-ile
->> > content digest in sig->m and then check it against the messageDigest
->> > attribute, later on it overwrites sig->m with a copy of the whole
->> > attributes set, setting sig->m_size to its length and returning it to =
-the
->> > caller.
->> >
->> > As consequence, a caller like IMA always fails on its binary blacklist
->> > check because it's, possibly, comparing a file digest (blacklisted dig=
-est)
->> > against the authenticated attributes data (computed and stored at sig-=
->m).
->> > On such case, return the messageDigest attribute instead.
->> >
->> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever dig=
-estion it wants itself")
->> > Cc: stable@vger.kernel.org
->> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
->>
->> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where th=
-e
->> signature covers a structure containing the hash algorithm and the file =
-data
->> hash, and IMA includes that hash in the measurement list.  Here the sign=
-ature
->> covers the authenticated attributes, and messageDigest, with sig->hash_a=
-lgo, is
->> the file data hash.  It belongs in the d-modsig template field, not only=
- in the
->> blacklist check.  More on that in 5/8.
->>
->> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also=
-, sign-
->> file only generates authenticated attributes for ML-DSA with OpenSSL < 4=
-, but
->> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short word=
-ing
->> change would avoid confusion.
->>
->> This leaves pure ML-DSA, without authenticated attributes.  The signatur=
-e is
->> over the file data itself, so the PKCS#7 message contains no file data h=
-ash, and
->> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has=
- no
->> digest to return, which IMA needs for both the blacklist check and the d=
--modsig
->> template field.
->>
->> > ---
->> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
->> >  1 file changed, 11 insertions(+), 4 deletions(-)
->> >
->> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric=
-_keys/pkcs7_verify.c
->> > index 356570b6d6aa..db3f6d080ccf 100644
->> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
->> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
->> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7=
-, const u8 **buf, u32 *len,
->> >  	ret =3D pkcs7_digest(pkcs7, sinfo);
->> >  	if (ret)
->> >  		return ret;
->> > -	if (!sinfo->sig->m_free) {
->> > +
->> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm sign=
-s
->> > +	 * the data directly.
->> > +	 */
->>
->> This comment is confusing.  When there are authenticated attributes, sig=
-->m no
->> longer holds the file data hash, but the signed attributes. The file dat=
-a hash
->> is the messageDigest attribute, which is why it's returned directly.
->>
->> Please update the comment.
->>
->> > +	if (sinfo->authattrs) {
->> > +		*buf =3D sinfo->msgdigest;
->> > +		*len =3D sinfo->msgdigest_len;
->> > +	} else if (sinfo->sig->m_free) {
->> > +		*buf =3D sinfo->sig->m;
->> > +		*len =3D sinfo->sig->m_size;
->> > +	} else {
->> >  		pr_notice_once("%s: No digest available\n", __func__);
->> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
->> >  				 * intermediate digest. */
->>
->> Eric, David: could you explain what this TODO is intended to address?
->>
->> >  	}
->> >
->> > -	*buf =3D sinfo->sig->m;
->> > -	*len =3D sinfo->sig->m_size;
->> > -
->> >  	i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
->> >  			 sinfo->sig->hash_algo);
->> >  	if (i >=3D 0)
->>
->
-> I've been telling people not to implement or use PKCS#7, which is an
-> unnecessary layer of complexity on top of the actual signature
-> verification.  Then it gets done anyway, it causes problems, and the
-> questions/issues go to me.  So it's a little frustrating.  Most of the
-> problems this patchset is fighting are self-inflicted by PKCS#7.
->
-> Anyway, it looks like the (previously undocumented) function
-> pkcs7_get_digest() is intended to return a digest of the signed content
-> using the digest algorithm the signer used.  Only IMA uses it.
->
-> But that concept is ill-formed for modern algorithms like pure ML-DSA
-> whose interface simply takes an arbitrary-length message directly.
->
-> So, that is presumably what that TODO was trying to say and what the
-> -EINVAL was for.  I don't know why it was phrased as a TODO.
->
-> Can we take a step back and consider why IMA even wants to get these
-> digests in the first place?
->
-> The first use case seems to be the blacklist check.  That's broken: the
-> algorithm used needs to match the one that the blacklist uses (e.g.
-> SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
->
-> So for the blacklist, IMA should just hash the stripped data itself
-> using the algorithm the blacklist uses, rather than relying on whatever
-> algorithm the signer chose (or none at all for pure ML-DSA).
->
+The TCU device node is shared with other drivers, so the returned regmap
+may already be backed by a spinlock_t, which sleeps under PREEMPT_RT.
+Map the TCU registers directly and use the generic irqchip MMIO
+accessors so the interrupt path does not depend on regmap locking. This
+also avoids creating or publishing a duplicate regmap for the shared
+node.
 
-You're right, it's indeed broken for the example you gave.  However, checki=
-ng
-only SHA-256 would stop matching other 'bin:' entries: the blacklist keyrin=
-g
-doesn't record which algorithm an entry uses, and users can still use other
-algorithms through CONFIG_SYSTEM_BLACKLIST_HASH_LIST at build time, or thro=
-ugh
-keyctl with CONFIG_SYSTEM_BLACKLIST_AUTH_UPDATE.
+Drop the now-unused MFD_SYSCON selection and update the TCU
+documentation. Use the generic irq_gc_mask_disable_reg() callback now
+that its local implementation is identical.
 
-What about having IMA hash the stripped data itself and check:
+Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+Changes in v4:
+- Use the generic irq_gc_mask_disable_reg() callback.
+- Drop the now-unused select MFD_SYSCON.
+- Update Documentation/arch/mips/ingenic-tcu.rst.
+- Correct the commit message hardirq and shared-regmap description.
+- Reorder the new base declaration per tip-tree rules.
 
-1. SHA-256, always, matching dbx/MokListXRT. This also covers pure
-   ML-DSA signers, which have no content digest.
-2. The digest with each signer's hash algorithm, to keep existing
-   non-SHA-256 entries working.
+Changes in v3:
+- Use the proper irqchip/ingenic-tcu subject prefix.
+- Capitalize the subject description per tip-tree rules.
 
-> The only other use case seems to be putting a d-modsig entry in the
-> measurement list so a remote verifier can validate modsig without having
-> the file.
->
-> With pure ML-DSA (without authattrs), that fundamentally isn't possible
-> from a content hash, since ML-DSA signs the raw message directly via mu
-> =3D SHAKE256(tr || M'), where tr depends on the signer's public key (whic=
-h
-> the kernel might not have at measurement time).
->
-> If remote verification of ML-DSA appended signatures from the
-> measurement list is needed, the signature has to cover a small structure
-> containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
->
-> Otherwise, you should just decide which hash algorithm you want in the
-> measurement list and compute it directly in IMA (or leave the d-modsig
-> entry empty for pure ML-DSA rather than inventing "mldsa65:").
->
+Changes in v2:
+- Do not create or publish a second regmap for the shared TCU node.
+- Use direct generic-chip MMIO accessors in the IRQ path.
 
-I considered leaving it empty too, but I opted to make it more explicit.  S=
-ince the
-algorithm can already be taken from 'modsig' I would be fine removing it in=
- v2,
-while leaving the calculated value with signer's digestAlgorithm for ML-DSA=
- w/
-authAttrs.
+Link: https://lore.kernel.org/all/20261209120316.301331-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/20261209125743.328465-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-258787@kernel.org/
+Link: https://lore.kernel.org/all/20261209161729.t3R-ysvn@linutronix.de/
+Link: https://lore.kernel.org/all/87ecbqi0cl.ffs@fw13/
+Link: https://lore.kernel.org/all/20261210071417.370348-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-260407@kernel.org/
+Link: https://lore.kernel.org/all/8733s5hyeh.ffs@fw13/
+---
+ Documentation/arch/mips/ingenic-tcu.rst |  6 ++-
+ drivers/irqchip/Kconfig                 |  1 -
+ drivers/irqchip/irq-ingenic-tcu.c       | 54 +++++++++----------------
+ 3 files changed, 23 insertions(+), 38 deletions(-)
 
-I think that changing what signature covers demands a broader discussion, l=
-ike
-dropping PKCS#7 would.  The most direct option would be to relax the curren=
-t
-authAttrs rejection for module signatures and use it as the signature conte=
-nt
-structure, as the ML-DSA waiver already does today.  It would also apply to
-classical algs.
-
-> Also, even for legacy hash-based signers where d-modsig needs to match
-> the signer's hash algorithm, IMA should just retrieve the hash algorithm
-> (if any) from PKCS#7 and compute the hash itself, instead of assuming a
-> hash can be extracted as a side effect of signature verification.
->
-> Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
->
-
-Decoupling signers data from IMA would indeed simplify and avoid these shar=
-ed
-state bugs I'm fixing in both patches 1/8 and 2/8.
-
-
---
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
-
-
---8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsbWkgSHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJD1fwIAODPkV172LElHH9EuxAWVqm+oISJ9N/b
-Pz8aR2Ce0Qy3LbvcLAAj3lgqX7ScYtO7PaAnDJ1zj3oiV3ZOq8nG+L4qX/iLd0Ff
-O333ZuU0v0SavOHOuqylLgV1fEDFBMpT7oiouRDg7o/7ZoqZeJ5RkNuizY+DnXhD
-97VvKTJMI61n3Ab6CJMMkpwCVRXi+Tg3t/0KT+3UGN4L2IHWTU8yVDMZcA/JnCsL
-rA6Guwx/7Wdsh7JzDdreBp+KPBZ5fJk+tEJ8130DnjkpWEBdbYLQh9X/y78i5u2T
-ZrS+92V89n8Flw2MBkBdXirmSCEr87ihhzrO6g8DIt2fZYhyrOWBMbM=
-=MjPN
------END PGP SIGNATURE-----
-
---8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625--
+diff --git a/Documentation/arch/mips/ingenic-tcu.rst b/Documentation/arch/mips/ingenic-tcu.rst
+index 2ce4cb1314dc..277fedb718e1 100644
+--- a/Documentation/arch/mips/ingenic-tcu.rst
++++ b/Documentation/arch/mips/ingenic-tcu.rst
+@@ -64,8 +64,10 @@ watchdog     drivers/watchdog/jz4740_wdt.c
+ ===========  =====
+ 
+ Because various functionalities of the TCU that belong to different drivers
+-and frameworks can be controlled from the same registers, all of these
+-drivers access their registers through the same regmap.
++and frameworks can be controlled from the same registers, most of these
++drivers access their registers through the same regmap. The interrupt
++controller instead maps the registers directly so that its interrupt path
++does not take a sleeping regmap lock in hardirq context.
+ 
+ For more information regarding the devicetree bindings of the TCU drivers,
+ have a look at Documentation/devicetree/bindings/timer/ingenic,tcu.yaml.
+diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+index ca915fca0ef5..c0530a6b9303 100644
+--- a/drivers/irqchip/Kconfig
++++ b/drivers/irqchip/Kconfig
+@@ -421,7 +421,6 @@ config INGENIC_TCU_IRQ
+ 	bool "Ingenic JZ47xx TCU interrupt controller"
+ 	default MACH_INGENIC
+ 	depends on MIPS || COMPILE_TEST
+-	select MFD_SYSCON
+ 	select GENERIC_IRQ_CHIP
+ 	help
+ 	  Support for interrupts in the Timer/Counter Unit (TCU) of the Ingenic
+diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
+index eebfdf107bd9..0e20d4b5a423 100644
+--- a/drivers/irqchip/irq-ingenic-tcu.c
++++ b/drivers/irqchip/irq-ingenic-tcu.c
+@@ -9,12 +9,10 @@
+ #include <linux/irqchip.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/mfd/ingenic-tcu.h>
+-#include <linux/mfd/syscon.h>
++#include <linux/of_address.h>
+ #include <linux/of_irq.h>
+-#include <linux/regmap.h>
+ 
+ struct ingenic_tcu {
+-	struct regmap *map;
+ 	struct clk *clk;
+ 	struct irq_domain *domain;
+ 	unsigned int nb_parent_irqs;
+@@ -26,13 +24,12 @@ static void ingenic_tcu_intc_cascade(struct irq_desc *desc)
+ 	struct irq_chip *irq_chip = irq_data_get_irq_chip(&desc->irq_data);
+ 	struct irq_domain *domain = irq_desc_get_handler_data(desc);
+ 	struct irq_chip_generic *gc = irq_get_domain_generic_chip(domain, 0);
+-	struct regmap *map = gc->private;
+-	uint32_t irq_reg, irq_mask;
++	u32 irq_reg, irq_mask;
+ 	unsigned long bits;
+ 	unsigned int i;
+ 
+-	regmap_read(map, TCU_REG_TFR, &irq_reg);
+-	regmap_read(map, TCU_REG_TMR, &irq_mask);
++	irq_reg = irq_reg_readl(gc, TCU_REG_TFR);
++	irq_mask = irq_reg_readl(gc, TCU_REG_TMR);
+ 
+ 	chained_irq_enter(irq_chip, desc);
+ 
+@@ -49,58 +46,44 @@ static void ingenic_tcu_gc_unmask_enable_reg(struct irq_data *d)
+ {
+ 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+ 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+-	struct regmap *map = gc->private;
+ 	u32 mask = d->mask;
+ 
+ 	guard(raw_spinlock)(&gc->lock);
+-	regmap_write(map, ct->regs.ack, mask);
+-	regmap_write(map, ct->regs.enable, mask);
++	irq_reg_writel(gc, mask, ct->regs.ack);
++	irq_reg_writel(gc, mask, ct->regs.enable);
+ 	*ct->mask_cache |= mask;
+ }
+ 
+-static void ingenic_tcu_gc_mask_disable_reg(struct irq_data *d)
+-{
+-	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+-	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+-	struct regmap *map = gc->private;
+-	u32 mask = d->mask;
+-
+-	guard(raw_spinlock)(&gc->lock);
+-	regmap_write(map, ct->regs.disable, mask);
+-	*ct->mask_cache &= ~mask;
+-}
+-
+ static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
+ {
+ 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+ 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+-	struct regmap *map = gc->private;
+ 	u32 mask = d->mask;
+ 
+ 	guard(raw_spinlock)(&gc->lock);
+-	regmap_write(map, ct->regs.ack, mask);
+-	regmap_write(map, ct->regs.disable, mask);
++	irq_reg_writel(gc, mask, ct->regs.ack);
++	irq_reg_writel(gc, mask, ct->regs.disable);
+ }
+ 
+ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 				       struct device_node *parent)
+ {
++	void __iomem *base;
+ 	struct irq_chip_generic *gc;
+ 	struct irq_chip_type *ct;
+ 	struct ingenic_tcu *tcu;
+-	struct regmap *map;
+ 	unsigned int i;
+ 	int ret, irqs;
+ 
+-	map = device_node_to_regmap(np);
+-	if (IS_ERR(map))
+-		return PTR_ERR(map);
++	base = of_iomap(np, 0);
++	if (!base)
++		return -ENOMEM;
+ 
+ 	tcu = kzalloc_obj(*tcu);
+-	if (!tcu)
++	if (!tcu) {
++		iounmap(base);
+ 		return -ENOMEM;
+-
+-	tcu->map = map;
++	}
+ 
+ 	irqs = of_property_count_elems_of_size(np, "interrupts", sizeof(u32));
+ 	if (irqs < 0 || irqs > ARRAY_SIZE(tcu->parent_irqs)) {
+@@ -129,19 +112,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	gc = irq_get_domain_generic_chip(tcu->domain, 0);
+ 	ct = gc->chip_types;
+ 
++	gc->reg_base = base;
+ 	gc->wake_enabled = IRQ_MSK(32);
+-	gc->private = tcu->map;
+ 
+ 	ct->regs.disable = TCU_REG_TMSR;
+ 	ct->regs.enable = TCU_REG_TMCR;
+ 	ct->regs.ack = TCU_REG_TFCR;
+ 	ct->chip.irq_unmask = ingenic_tcu_gc_unmask_enable_reg;
+-	ct->chip.irq_mask = ingenic_tcu_gc_mask_disable_reg;
++	ct->chip.irq_mask = irq_gc_mask_disable_reg;
+ 	ct->chip.irq_mask_ack = ingenic_tcu_gc_mask_disable_reg_and_ack;
+ 	ct->chip.flags = IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_SKIP_SET_WAKE;
+ 
+ 	/* Mask all IRQs by default */
+-	regmap_write(tcu->map, TCU_REG_TMSR, IRQ_MSK(32));
++	irq_reg_writel(gc, IRQ_MSK(32), TCU_REG_TMSR);
+ 
+ 	/*
+ 	 * On JZ4740, timer 0 and timer 1 have their own interrupt line;
+@@ -174,6 +157,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	irq_domain_remove(tcu->domain);
+ err_free_tcu:
+ 	kfree(tcu);
++	iounmap(base);
+ 	return ret;
+ }
+ IRQCHIP_DECLARE(jz4740_tcu_irq, "ingenic,jz4740-tcu", ingenic_tcu_irq_init);
+-- 
+2.43.0
 
