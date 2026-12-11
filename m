@@ -1,120 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797019686;
-	b=1GVkJ/drml7WsFXoNal0ijnl+6HyWURvC5Fc//tj7mTZfvv5zLd0L6K6qG8pl8H5YZo+
-	 haQdqs2VMUvM90FaJW0RjQlglrCfHX/zx9L+1qdw5scLzFhmMgXQSrPiGijZfjcAr0JmY
-	 oXqgwkoIb2QvSj4J1ZWareAGZ4iIgJa15LmLpxAuMtk4ejOtQYG2hxZSo1viTX8zeHCbu
-	 L2qAZom7yN+jMt6XGIOTdq6xXoK9Bo92Awt5AZ7Yz8x0KahH6pOXobR9FdUyp1m8zD6aa
-	 lSZ/CSiNSRC6I8SnudG3tDQQFxeXMk4lXlAYcq/Rpzqi94yVOGTQn8IWzVHl0gow5dA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019686;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=el3ZhSYM0zTy3FlBTefjGYjaXdh5fwbOwpLCjWKj7jo=;
-	b=yJQhz/1GPkzL7KMgusiIlaSfHUTewR5CNhV85FYFg73KqK1b8pBPqzmo6zJr3DxrktDx
-	 K+Kcy4CgCUqA9ivp6KuUROSXrr1VuDx6BiwLc7JyI4bFXY2jetaqAqrmzC67lC9AfXyWI
-	 yyWmr2dGxX+4LhbIpw10d2dQCAg5ffk/QFUSFhXJs7JRP2qY8upCoEfVIW6vO/mnT+wYb
-	 QZmpNZ3IK3ARatNifwbRDtoQxS+VFItCbZUpAHrMkf322OYNTPCXg8n4ilaDmHPG+ysjJ
-	 MT+EEyDpIrgMzSjO41c1LBQyxUGU7GQqJEVtBa/sKOClRrLKtRqYmO2z/FLK4Seq13w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UEooLqVQ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ahaqwibp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797019824;
+	b=07FPPPORzfIt4G7402/nxl5VndelGcZIB0y6E/fapaykZUqy8/SbFXI+my8B9jK87o1T
+	 C3UvtC+cvNG2ZxTeNA7Aseve4P6+2wLk+bm5JoiF/Hwvx+ZIEFhsG2EfyWQgwVWxrCTjl
+	 olGLcYQtiTHF3Ny4Qm6LtcEu6ho8WVgFkWMm8ncAJvvEuZ4oZvcbePZrHeM0Ssu4VgaGv
+	 6sps5GeowMmS4LIDdKxDRI7URIlqBbi+89cEGfOb4RKemp1b/HHZ565BSLGYEMzIyv6Ne
+	 EFbxudJvgfiqLm3IzbtkixLMscMm4+TNKl5ctmKgxnNTYu2V5tEjtusPI1iH/4/x4jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019824;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=;
+	b=47iotum4QeVUYIeJAtGIx7kYgoDyAB/TpVmJddyInAUkChcsf1CH/h2m70reQBdeVgeF
+	 NlOCetcwOtAKWu/F46DI3QjwfXTa6LIv1ubD+VVZGJul5P3HJLgl5Oq12rMBZCwaxi9sw
+	 qGHSQVnOgedwJ16wmY6kLILc44X/WsaWog70AyzioXxmL/haRVmvcYqu4RrQDcp5++NIs
+	 NijjkNy/uoZoAWumhgove2w//TP7ul1NTkQOnEqVM/s1oej4tLeZsIgHd4/OTpSJYJs2c
+	 dbB7j+vI1fV4PyFwSdcgquO8Ln5rQ53a2IFqjsSIHv+W94D0iiZ6Sif7AXTKwIzrhFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63CD606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63CD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D8B606A31A;
+	Fri, 11 Dec 2026 20:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UEooLqVQ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ahaqwibp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797019684;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=el3ZhSYM0zTy3FlBTefjGYjaXdh5fwbOwpLCjWKj7jo=;
-	b=UEooLqVQu6W0R8AUbsZ9JHTyZvWvv64mA2L1VLQxYfnS/Y9cNKK7+xL46baJAQPnlCgXVg
-	8/nFjz+UZ5EFwXxvHiMiVBbqAX07IwBdKgGPkwj244kjlw1dPCiR+6NrtJ/dOXv/yJAlw1
-	im5bLN367eoY+CNKFoy6yUMLMR1x7ts=
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-480-aGDcFJMjMherGklm4C2NKw-1; Fri, 11 Dec 2026 20:08:02 +0000
-X-MC-Unique: aGDcFJMjMherGklm4C2NKw-1
-X-Mimecast-MFC-AGG-ID: aGDcFJMjMherGklm4C2NKw_1797019681
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso1729930eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:08:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797019681; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N47RPj22u/3FRdUAuYh2lkd2I7DErPuvn60JcorbM29pwuQnKjWZ7X1WzHnHnMQ2YU
-         pfGiVYRA76kNBU/jzu4rbeQy7R3QK50hcewYv70t9rprRwd/Cnq7kckBaUQarQbFeQM+
-         wQTcKWJUHNe8I0nCVtkczwPhqADF4HEEIi43D3HYlkCPPFZ8ZaSXqWq9GOSRs/2wcq7R
-         oHIB/n6uttfW9r8S/teT7E2e1fUXPDOlgxi545Q1qM3SBVJDC6vK2hCud/g5+UbduVwf
-         52W++HvDuY+0W9ccWeM8zg33aAo+6mzTKY5sEbUN9PFE69zIYL0tdk65ZSdgWhQq5aeH
-         q/yA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=el3ZhSYM0zTy3FlBTefjGYjaXdh5fwbOwpLCjWKj7jo=;
-        fh=Cm2uBGtSl1qS7J7ET97qiGQrG3auVMJyx8585sysYKE=;
-        b=ELH+KVMuGvx3MUFRxkzPxINt7JZ0vlZ+DQgF6VHYI4TyMpKBJ+c4pSr+1Ol79l7slK
-         2pR8fZqcw5rzRF1mcFWDxdgS5unx8UC/8muZ7ttx0RbwQvDznIwPi7SMs6kdhT00q3l6
-         XL6OIkrKQ61p2n7i6nMu5LFMmlUj7XtBbR1/Q/2TRDUf8OgWu8Ovp5YlTh99BoYV5tsO
-         gSYuyiF6g9pcYSteniVn5TQomH+e/rfMNZKBey705/m7gP+vuKfpXD2uBJ6OnylfLzQ0
-         /IMtJIVf/Mdj9b82kihEh7LzugIDhtssOlWuE+ELeMmrblgHRsKPzSXt2WDr79pS5SR3
-         c0HQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797019681; x=1797624481; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=el3ZhSYM0zTy3FlBTefjGYjaXdh5fwbOwpLCjWKj7jo=;
-        b=ahaqwibpfRpeRs4qnrcW7KixqGI5Uo00IFReox8h+yAMTU+/RDeiY8Vi9jT56HjcJM
-         dsdug8RnUU0yHGaR3pU4pY1cXQ65JSa7v77f3/gVx57aMYErsxd0NxVQB2ZIilnZJpSp
-         fcPxe8gOVsfmMQmLt5CEtu8WkTrI4EO+L7uo4xnr+M6Vc/MpkU4+2ycbjcolCmIsWWQ/
-         afEMx/ULIlri8GVtE02vWXWA9gT6dNnvFQR0lLtORvJ0XFHQP1vHYIOsgWhe9cd3Pb2O
-         f45Y9vZrzih7L/c11b/X9WTEEyR+ajmU3J3Nl9BqbHXJhEj+WLQWKIBTn+mvhyxApFHB
-         gsYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797019681; x=1797624481;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=el3ZhSYM0zTy3FlBTefjGYjaXdh5fwbOwpLCjWKj7jo=;
-        b=F9pOnQ9/nC/RPM7bGVgZ+rJ6ZuMw0Mhom+IexBsR8nSeTfrMaJv56czKelnR007k/o
-         +BXaxxyn5uPwWXFbKlzItZEq48xfMXIwdfAfppKPmz0ujvaG63RwxkvzK/JJKhNBYoxm
-         +02aMJoehRqhy2Co8NvF2aLSwxfSMFFFw7FTF9Hnts90lRAYGV5BGPLgCfm6xqBVbANR
-         28isMsAD5W6Kl1V+nrGVI4Xr3p5cJwqCdO4lLxQ+iR4n0NfiS4QtWjn0xNbCjd9NxKwh
-         RyY8+Y/WpM9JHf34b9Jnn+76/MhalMjbD4E0oLqA8s7+kUNKf8rb3xRbAoBdG1iJ+gAw
-         zhKA==
-X-Forwarded-Encrypted: i=1; AL+hErHkH/+WKudKqGhUFYc0eNf+rq62labVhRDkClC3iBUb7jaCYXbyQrjFqX3pngA0tYB7zlNBct4ugvma1mg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTZYA23k1Apl4HgNWSihv0hCguL2RuvVY8R55U6tgf+gx6Et/1
-	svzTdG1hMqZIRMe4TMF7tcVisdRRjl/hBPfVhfBOVgz0mySoH23G9XL4/G0Ml+huGrUZWP08A6k
-	mjwwPPTvNIw/si0gKt1nvOsda3tg1FO+B3DlywEzRCYfTuzqKrWBfZ1Ry1YM05fgxPajSy62kcA
-	kytSRPytzauiofVxQFQNzGFbB6z5ekjndK7oB64pWZ
-X-Gm-Gg: AZFdTZc36pH007/LimMQdITklrGLSR8E9vmb1BSUa5CyLz4chYWGFh2nzApTqK9vag2
-	sMg41shJI1eAO0MqcUUJEdlK5h/z9HRuSpe4kwJd6L1HInzCAqjwWK9ykZEIcvLfeyxAKaVYCLp
-	NQCRpJSN9B1d+9kuI+eOANkeD6jGWHyi69Vt0N665O98j6lB0zPDVP6vE4
-X-Received: by 2002:a05:7300:6da2:b0:387:7179:2219 with SMTP id 5a478bee46e88-389e36b2973mr3908584eec.33.1797019681354;
-        Fri, 11 Dec 2026 12:08:01 -0800 (PST)
-X-Received: by 2002:a05:7300:6da2:b0:387:7179:2219 with SMTP id
- 5a478bee46e88-389e36b2973mr3908561eec.33.1797019680812; Fri, 11 Dec 2026
- 12:08:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uziN462L
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hwoLTWWFPSEGtQJ4lANJOPBYIinDEVb83tvMhbVPW+U=; b=uziN462LwJIPTyZuZcnxF2c2+f
+	d8xBpxsTn2Gb4iM4KCsoDYytmZ/aJiOZmSe/enZs/dJmEhm8C4yR4iLddtEDr+87MCKXxejWL0b+B
+	TAmVjbVskpi7CO6AzxVoqXvggSZOPoS44F9lus6pC8g/nURQVMPnVXFwiGSzb2klJM8CW58TdJSrH
+	yKRliD5DGB4IRf7umSZ8AXQTBeWMMZWjXwZjjY7yzuohUlUmceesRIRWibzqC4gc48YZASMbbmaoG
+	k0N2RWOVO0sFjhEZU8up+pcg4fCwquNl/rHrk3YMoxKGf2vSu1M/zqR0C3DQ0PAlyJZaeflZlO7pd
+	5MqEp2Ow==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc6wc-00000001syk-2koZ;
+	Fri, 11 Dec 2026 20:10:18 +0000
+Date: Fri, 11 Dec 2026 15:10:14 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org, 
+	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
+	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
+	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
+	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,53 +75,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com> <V2yVUVemvtahptwAkEJnIKSuRF39AkGjdwfl@talkjune.com>
-In-Reply-To: <V2yVUVemvtahptwAkEJnIKSuRF39AkGjdwfl@talkjune.com>
-From: Alexander Aring <aahringo@redhat.com>
-Date: Fri, 11 Dec 2026 15:07:49 -0500
-X-Gm-Features: Aa3M54rFFZ7XAtQnylMvzFMQJeWzEQk8xKZcATtrdfCe2ADlJqw35TmWPP44VRw
-Message-ID: <CAK-6q+g9KnNRyUFNtGkB_WaWEfAP1LVPqz4WnjfxXF8ky6i+FQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] dlm: check the length of a status request before
- reading its flags
-To: Mar Dominguez <mar@talkjune.com>
-Cc: David Teigland <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
 
-Hi,
+On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+> >>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+> >>> +++ b/mm/madvise.c
+> >>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+> >>>  		return -EINVAL;
+> >>>  }
+> >>>  
+> >>> +/*
+> >>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+> >>> + * @folio: The folio
+> >>> + *
+> >>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+> >>> + * marked even if it is not lazyfree yet.
+> >>> + */
+> >>> +static void madvise_unfree_folio(struct folio *folio)
+> >>> +{
+> >>> +	if (!folio_test_anon(folio))
+> >>> +		return;
+> >>> +
+> >>> +	if (!folio_test_dirty(folio))
+> >>> +		folio_mark_dirty(folio);
+> >>
+> >> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+> >>
+> > 
+> > It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > will now use one.
+> > 
+> >                                pte dirty   folio dirty   folio dirty
+> >                                                           + patch 5
+> >     64K                              922           683           490
+> >     1M                              2902          6493          4089
+> >     16M                            38996        102127         62346
+> >     64K, 3 other threads           10303          1377          1003
+> >     1M,  3 other threads           12191         11341          7440
+> >     16M, 3 other threads           65322        139170         87777
+> > 
+> > 
+> > 
+> > The pte is cheaper for a large buffer in a single threaded task, but it
+> > costs a TLB flush on the next MADV_FREE. 
+> 
+> You'd assume that if you unfree that you actually want to use it and write to it? :)
 
-On Wed, Dec 9, 2026 at 6:51=E2=80=AFAM Mar Dominguez <mar@talkjune.com> wro=
-te:
->
-> receive_rcom_status() reads rs_flags from the struct rcom_status that
-> follows the struct dlm_rcom of a DLM_RCOM_STATUS request from a node
-> with slot support, without checking that the request carries it.  The
-> midcomms receive path only checks that a message holds a struct
-> dlm_header, so a 48-byte request makes it read four bytes past the
-> message.  They come from whatever follows the message in the receive
-> buffer, or from past the buffer when the message ends it, and decide
-> whether the reply carries slots.
->
-> dlm_rcom_status() always sends a struct rcom_status, so drop shorter
-> requests from nodes with slot support.  Requests from nodes without it
-> carry none and are answered as before.
->
-> Found and written with an LLM coding assistant.  Tested with KUnit
-> tests on UML with KASAN that pass crafted status requests to
-> dlm_receive_rcom(): on the unpatched tree a 48-byte request from a node
-> with slot support, in a buffer of exactly 48 bytes, triggers a
-> slab-out-of-bounds read of size 4 in dlm_receive_rcom() (where
-> receive_rcom_status() is inlined), 0 bytes to the right of the 48-byte
-> region; with this patch it is dropped, while a full request and a
-> 48-byte request from a node without slot support still go on to build a
-> reply.  Not tested on a running cluster.
->
-> Fixes: 757a42719635 ("dlm: add node slots and generation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mar Dominguez <mar@talkjune.com>
-
-Acked-by: Alexander Aring <aahringo@redhat.com>
+I guess if you want to use it instead of make better numbers for ASCII
+tables.. ;)
 
 Thanks!
-
-- Alex
