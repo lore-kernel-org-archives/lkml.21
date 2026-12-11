@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026567;
-	b=WoMRFMgZZaJr3E6mV39NYq9euzADPXD2nOlquV69zHSfgBQcoCsEYcZezXoN28rfJRp+
-	 BCTMIc60ixeBf/ZDXcK4gTlk80r1ZIsalW2pbgIBtwpqg0JOxm0hCKWxLxY2v03De/5AK
-	 40/31QQvfNoAuaJEGtAuCpmGMNlf4mi4CEdutcOhBMK/es2YYJBJiiB1Xne3ea+Nx7B0m
-	 fi0u6CZykigWV4GMlVPxFhffKSAa0yT5rOmZZxyUeLSR3GtFksMqmRcYFfItar4tmkdsN
-	 hnEKLfcRo66V/R9V9uaGSn3rojDPG4LQOVmj4+CxnFm7l0sXNVlSTXGuUTynvWhH/9Q==
+	t=1797026569;
+	b=ryBygMUTe0Jsbg0eGcwqj2I6+jZbsmLmIsS65qvhBMOC2uSDHt0nX9Zs7y7d4NcSdzdu
+	 crumaAWZ/vnmBGjPqiG9a/MOqVNBvyqlxxmWRrdyafhXK51kdHxbNF/vKlc608JkS83/O
+	 3LpWveeHCGa05fv2FxRiv8q82G8qvhxpIG11qhyIiRH40BiTOMDAvGSTs3Z56ruLDhcmY
+	 bC63BuF08bDq5N/SfqXl4TFHK1GCJBQNH4N+MeRCRq5RjPdpa76BcgJFOpXYrRxsT4Qv8
+	 U/mMCznnCgjuhPjqacl+3BL+0rk6yHFkTacHDYToB8H4qhQJMhIsXXkr1efoaTvgRFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026569;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xKXAZnueyfgsaBNluDZu+634zbOAsGyaIcNGpB2HLtU=;
-	b=eG4YbEdyjOfV49NvduQgb5mk9bd4nur675Vf4W1zU6uP6ZphG7CLyW7Xzn/PxOwbQmye
-	 b13g4FICjHgKZGrcbOO2r0YfhHCZJhxGm6mkBkk5tTy1t2BbTzCeN2oFUFUtczmXVaXZ9
-	 mGOVhzxqP8PXPsyY21r/uSbQdQfJYjzYUMgC0MngOHrBKYlZslvUqCtsx1/XmVQn/zGw3
-	 Gt/D/zUJVl/9qHozGbuOqtO0X30JYMzzOOsML6pKiuTQjshkwUDI7L1zKfa2skX3z9HW3
-	 3dkrfEagtZGMVrm03QZ42qBZTKDRnndHOrHsGhmgo11lzulR6AxgOymRgakGdsa+HRQ==
+	bh=7gbUUHvCs7TkfJmb3Moe7bhm4W5yHtR6vtW7FZ440eU=;
+	b=zE3oMbOXsL5vp7t1qMV3EXoYXrU742XcfaF97QEj4bHvDQJyWYj7jvwKyvnNBu6MuagL
+	 KsymLBy1pGoBXBp6NwvQAuYoxPXmWgXzK2TG3bvgj+mWIEGN6yrbgwGz6huDyHMlXUfEH
+	 //8bdPmYXz7Dxk0RV+Vr6wI976HkvHprnGoEpeFvzkcuBEpzHOCpXktbkKAT5FrjmQxA6
+	 4u0bS/8QbEhoenxwXdeILcoCs+TTW/UpteplJXOnPYBEQYMkHVPJ9IuA2+7Ixt6I2dgts
+	 xoZBWl878FYWgWzKB6059BbuBZlQqCuPTuib7CmbfSXMSnj+kWns3nFtigZQozRK15g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqxfVcdM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtSarl3h;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C13606A33B;
-	Fri, 11 Dec 2026 22:02:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B9E60A260E;
+	Fri, 11 Dec 2026 22:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqxfVcdM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtSarl3h
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797026567;
-	b=gp09RKVEIkIvwz2zFDUijgphCDJaBdOXbhr5Fo29xLyZZRUqXtfpchnDRoRhHQTDAvbR
-	 q2pdQO5qRmVjbwmSjW2RCDXTo4vWg92KfT/hMRJU6FPJGeC09lcB6hdU2JNHr0ltk0vCC
-	 IlUC+9HojtJSdxA3rjJ8Lx9ch25DS4dJeRyaOA/KeTqTWycdiJQEK6/EFNUwvlStgTvn6
-	 1bKTa8fiJnTRdYnmAigLQrOJr2CAYm2Qc5Ik6NnCiK30/xM9M3p5XkpivMacE5My58H/n
-	 k8YO08mDWBdoEmbxIkWjI/QhnqxeGCINe5psvsBdDwl/7cQnjJnq/O5JHooR/khScew==
+	t=1797026569;
+	b=GAF0mCiZomrYSg1tsz4nRAFTSUKvsAeVLAqNfDB0H9rc19/ZzrUq/YsqeEmi9yUlvljP
+	 FjiFI27G6RnMoUpu7An9zHJX6TVh7mJI4bLUzzYodUrLX8VF2LQW/03XhvZikrJ52b9fH
+	 v4tPQArOV3nIvW+nxWOEX8h9R+Y8Agbu9zlRjPVBUrDmw7lk/C758KGJVumf3k3LqNcyk
+	 MEtKqrsi9eRL7XQJmuhFrV2Zb4HGS4gQI1LrDE4N2qFZEEcgvlU5Vdc8BMffYfZkPi0C9
+	 KoVc+rqSo8YRXedWExpvPBE9ViZlBcdDCiupVKG53+T1TDeTJBZjW3GVKwq4riloDNw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797026567;
+	c=relaxed/relaxed; t=1797026569;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xKXAZnueyfgsaBNluDZu+634zbOAsGyaIcNGpB2HLtU=;
-	b=qEoV5uXF6ijT21SEgOlYOtdj3NbbNPgmHn6RrYx5kci+6Fr1B7pu7+cG5vU5zbto9gLe
-	 q2/ilud+ni4Q/4NfRET8F9063bTHsb5Y3xEf9hDSvjPjQXncvqiAJHIaN92F+6X/AL75W
-	 wyr/p9PklNjqsKjxrJTcnV9VkWfeeFQSX9dey+/6/fpEyIIb/ZHKr1JfGIKP/PMnfyXHr
-	 Dk8YG9C8qU4r35MVy8KCT0HpiIM3T5l3aipAs/cWmEPUY83Q1YguW4ZcF26QyfRiYBJAG
-	 gNOCaxQLnQ1AJaSBOBQ77nBBmypzP+kzVTxJ0NFX9Xz87uG3+tZMIQa/M+70URRiECA==
+	bh=7gbUUHvCs7TkfJmb3Moe7bhm4W5yHtR6vtW7FZ440eU=;
+	b=HPEudE3NG2LSqU30ByURmXxECBFEtH7tbBUC/QOS2KguHENcqJA6RYXkWn0exVWR5OtY
+	 ttk8hquubgaALbC+iTDGhRQo9BBvZ8K5FOdYfd21q6xr9IZc8E4X7FFygOPZx4iR8I+pf
+	 3c+oNHWwcvJx+b4pMRk0D6GTwwhZpCs1YKp2ZkcYJdNt1y3wP22sOHF38p2jf+VL2Jw0m
+	 URNMyKNNq2iwC5NDTGPq8OuLhLoqI625Nw5hMzOuwSh0RLmxCVTJl/zIMimugshUvJUsv
+	 u83j3jvy0TJloxybeRLIE0t3ORmXrAleXNTOEPoQSUFpfDpU/mlOytAIOmoWCOOMx/A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E0471F01565;
-	Fri, 11 Dec 2026 22:02:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7EF9C1F01563;
+	Fri, 11 Dec 2026 22:02:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797026567;
-	bh=xKXAZnueyfgsaBNluDZu+634zbOAsGyaIcNGpB2HLtU=;
+	s=k20260515; t=1797026569;
+	bh=7gbUUHvCs7TkfJmb3Moe7bhm4W5yHtR6vtW7FZ440eU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NqxfVcdMiryyk4l/SRLInoo8C9+pnVNkl16Jj8Mp+zFrFvN0H6RByxAJmgcoIaU6t
-	 VQvkI5iMAPqUsFgq3i6XwFvnM1swfooaRSSEUfTYG11sIQvtuN/nflAsOBETrsktQ4
-	 NTiuW3g0AtnUhXIMm0vFXn8rW6c2vlqFrmQ7/yd3+SIEvoS6/Vyxd6J+5esZcM4kOf
-	 ZloxQoreEKE0tcfkguVjZNNYvW9SZ7K7bs1g+BbCWZNrsIX7lCC4Lgzw/6/3ZpnLg4
-	 nnSWvMeOSyFfV8EQ9kC0FKrUJIUVFesMETyFMSk4NWIWYaf7JBNpQJwrTqekB28o6T
-	 /RlY+AEKGWO4A==
+	b=DtSarl3h+PePoiNPpvJ9/kYeZlcgi1qvXsdvl84bfueteTjwMCWTziWzQZ6rUs4Oz
+	 fMkIaxew8zBLBvY8X9BlNrIADiR+rLxrMQi6AOCCCXXxddX1oPxe0SaYrLKYQ7qE/z
+	 2RAT9u87vtXWIgiJl4G27bq8tqquq4bLD6vpyN8OE/+9CYx6ykncDRTY0RlfxzgDmO
+	 WiU6Dyd99MGZMY6xGUOHUY0uG3OZiwg0n7Mw1P0jdKGDJFtMd/AcH9XFljuLsMCcRV
+	 uKpfOXCKf+ENo2Pk6mUCbbFV4COn2ZamMN0lxkg53L4mwW0Id97wAElS3PvTxAhaEz
+	 7wOUIK2U/yqTA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B1CF552AF6;
-	Fri, 11 Dec 2026 22:02:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7C4DF52B06;
+	Fri, 11 Dec 2026 22:02:46 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 11 Dec 2026 23:02:42 +0100
-Subject: [PATCH v9 03/18] ntfs: release delalloc reservations cut off by
- truncate
+Date: Fri, 11 Dec 2026 23:02:46 +0100
+Subject: [PATCH v9 07/18] ntfs: do not shift the cluster number of a
+ delalloc run on split
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-ntfs-delalloc-fixes-v9-3-989a44664d2d@proton.me>
+Message-Id: <20261211-b4-ntfs-delalloc-fixes-v9-7-989a44664d2d@proton.me>
 References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
 In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -96,13 +96,13 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3453;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3685;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=qTvVNVw5h0pgGcN++GeYTISQvfbD4rgWEafJhtuD7Xs=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZYsYV4j+K+rxiZgpGq26LUI03MD943Sg1/lR02K3Gi
- YbP+Pk7SlkYxLgYZMUUWTr+3wjxCfn2aVmcVh/MHFYmkCEMXJwCMJEF1YwM79xlbj731ntru+Tm
- tYxJtTNUH6wW57yQ3vXLtulcYAM/A8M/zaAmF84Avs3e8llbPHR33lHl4lk4OaBw/X3LN3PehPq
- zAgA=
+ bh=lVScH6hpLBQl0h49oKmvrgTCXMV2BIIrfScnKrPoMj0=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZYka5+w8lff+sFrkufSn3YsA/1S2XN6bf+GfqX7bj7
+ SWfNb/TOkpZGMS4GGTFFFk6/t8I8Qn59mlZnFYfzBxWJpAhDFycAjCRW3sZGV6u3RC42r9tA9d5
+ Vn+7TeqdZ0N2Cn5SbA8p+flkgdDN7fmMDDu233t5+Rm/9y/ttpZOgzNLnzJuW+6x+qBoITtv4q5
+ V2qwA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -113,88 +113,93 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A buffered write into a hole turns the hole into an LCN_DELALLOC run and
-reserves its clusters in vol->dirty_clusters
-(ntfs_write_simple_iomap_begin_non_resident()). Writeback hands
-the reservation back when ntfs_cluster_alloc() allocates the run.
+ntfs_rl_punch_hole() and ntfs_rl_collapse_range() advance the lcn
+of a run they split with "if (lcn > LCN_HOLE) lcn += n". LCN_DELALLOC
+(-1) is greater than LCN_HOLE (-2), so splitting a delalloc run turns
+its tail into a run of real clusters starting at n - 1.
+ntfs_rl_insert_range() advances it unconditionally; its callers insert
+holes, so only a hole split for a non-hole source and a split delalloc
+run are affected. ntfs_rle_lcn_contiguous() has the same problem and can
+merge a delalloc run with a following real run.
 
-A truncate that cuts off delalloc runs before writeback drops their
-dirty folios, frees the clusters of the attribute with
-ntfs_cluster_free(), which skips everything that is not a real cluster,
-and removes the runs with ntfs_rl_truncate_nolock(). Nothing gives
-the reservation back, so the free space reported by statfs() and used
-by ntfs_available_clusters_count() shrinks by that many clusters until
-the volume is unmounted. $Bitmap is not affected.
+The punched-out part then goes to ntfs_cluster_free_from_rl(), which
+frees clusters that belong to other files or to metadata, and the part
+left in the runlist maps the file onto them. Delalloc runs normally
+do not survive the writeback that fallocate() does first, but a buffered
+write that fails after ->iomap_begin() leaves one without dirty folios
+(fixed by the next patch); FALLOC_FL_PUNCH_HOLE or COLLAPSE_RANGE
+through it then corrupts the volume (ntfsck: "Found 1 inconsistent
+bitmap block(s)").
 
-Workloads that rewrite files (open(O_TRUNC) + write) or truncate freshly
-written data lose free space quickly: a test that writes, truncates and
-punches holes in six 400 KiB files on a 128 MiB volume sees statfs()
-free space drop from 79 MB to zero in 80 seconds, after which writes
-fail with ENOSPC or come back short. A 1 MiB buffered write followed
-by ftruncate(fd, 0) and sync leaves 256 (4 KiB) clusters reserved.
+Only shift the lcn of runs that have real clusters.
 
-Release the reservation of the delalloc runs that the shrink cuts off,
-before the runlist is truncated.
-
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
 Cc: stable@vger.kernel.org
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/attrib.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ fs/ntfs/runlist.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 33ce9b81ffc..035922a2484 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -4453,6 +4453,37 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
- 	return 0;
- }
+diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+index 76ba6ab72b8..1e87db35ce6 100644
+--- a/fs/ntfs/runlist.c
++++ b/fs/ntfs/runlist.c
+@@ -1770,7 +1770,7 @@ s64 ntfs_rl_get_compressed_size(struct ntfs_volume *vol, struct runlist_element
+ static inline bool ntfs_rle_lcn_contiguous(struct runlist_element *left_rle,
+ 					   struct runlist_element *right_rle)
+ {
+-	if (left_rle->lcn > LCN_HOLE &&
++	if (left_rle->lcn >= 0 &&
+ 	    left_rle->lcn + left_rle->length == right_rle->lcn)
+ 		return true;
+ 	else if (left_rle->lcn == LCN_HOLE && right_rle->lcn == LCN_HOLE)
+@@ -1832,7 +1832,8 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
  
-+/*
-+ * ntfs_release_delalloc_from - give back the reservation of delalloc runs
-+ * @ni:		non-resident ntfs attribute whose runlist is about to be truncated
-+ * @start_vcn:	first vcn that is cut off
-+ *
-+ * Delayed allocation reserves vol->dirty_clusters for every LCN_DELALLOC
-+ * cluster when the buffered write is done and only gives it back when
-+ * writeback allocates the clusters.  Runs cut off by a truncate never reach
-+ * writeback (their dirty folios are dropped from the page cache), so their
-+ * reservation has to be released here or it is lost until unmount.
-+ *
-+ * The runlist must be mapped completely and locked for writing.
-+ */
-+static void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
-+{
-+	struct runlist_element *rl = ni->runlist.rl;
-+	s64 nr = 0;
-+
-+	lockdep_assert_held_write(&ni->runlist.lock);
-+
-+	for (; rl && rl->length; rl++) {
-+		if (rl->lcn != LCN_DELALLOC || rl->vcn + rl->length <= start_vcn)
-+			continue;
-+		nr += rl->vcn + rl->length - max(rl->vcn, start_vcn);
-+	}
-+	if (!nr)
-+		return;
-+	ntfs_release_dirty_clusters(ni->vol, nr);
-+	ni->i_dealloc_clusters -= min_t(s64, nr, ni->i_dealloc_clusters);
-+}
-+
- /*
-  * ntfs_non_resident_attr_shrink - shrink a non-resident, open ntfs attribute
-  * @ni:		non-resident ntfs attribute to shrink
-@@ -4602,6 +4633,8 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 		}
- 		ntfs_attr_put_search_ctx(ctx);
+ 		i_rl[0].vcn = start_vcn;
+ 		i_rl[0].length -= dst_rl_split.length;
+-		i_rl[0].lcn += dst_rl_split.length;
++		if (i_rl[0].lcn >= 0)
++			i_rl[0].lcn += dst_rl_split.length;
+ 	} else {
+ 		struct runlist_element *dst_rle, *src_rle;
+ merge_src_rle:
+@@ -1988,7 +1989,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
  
-+		ntfs_release_delalloc_from(ni, first_free_vcn);
-+
- 		/* Truncate the runlist itself. */
- 		if (ntfs_rl_truncate_nolock(vol, &ni->runlist, first_free_vcn)) {
- 			/*
+ 		(*punch_rl)[0].vcn = start_vcn;
+ 		(*punch_rl)[0].length -= first_cnt;
+-		if ((*punch_rl)[0].lcn > LCN_HOLE)
++		if ((*punch_rl)[0].lcn >= 0)
+ 			(*punch_rl)[0].lcn += first_cnt;
+ 	}
+ 
+@@ -2008,7 +2009,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
+ 
+ 		new_rl[new_1st_cnt + 1].vcn = end_vcn + 1;
+ 		new_rl[new_1st_cnt + 1].length -= first_cnt;
+-		if (new_rl[new_1st_cnt + 1].lcn > LCN_HOLE)
++		if (new_rl[new_1st_cnt + 1].lcn >= 0)
+ 			new_rl[new_1st_cnt + 1].lcn += first_cnt;
+ 
+ 		if (one_split_3)
+@@ -2136,7 +2137,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
+ 
+ 		(*punch_rl)[0].vcn = start_vcn;
+ 		(*punch_rl)[0].length -= first_cnt;
+-		if ((*punch_rl)[0].lcn > LCN_HOLE)
++		if ((*punch_rl)[0].lcn >= 0)
+ 			(*punch_rl)[0].lcn += first_cnt;
+ 	}
+ 
+@@ -2150,7 +2151,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
+ 
+ 		new_rl[new_1st_cnt].vcn = end_vcn + 1;
+ 		new_rl[new_1st_cnt].length -= first_cnt;
+-		if (new_rl[new_1st_cnt].lcn > LCN_HOLE)
++		if (new_rl[new_1st_cnt].lcn >= 0)
+ 			new_rl[new_1st_cnt].lcn += first_cnt;
+ 
+ 		if (one_split_3)
 
 -- 
 2.56.1
