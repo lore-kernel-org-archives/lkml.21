@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016681;
-	b=oNU5KUGtvvLecZjvogjh6o3nDBVynRDA9YE3PAG3h8A70NhcLWRrSX8rP+7LLQvP4amj
-	 jd2V3vh42zHOgvwcTYvH+2U3m6hWBw946JmqNEiCaueYF693P4U5IUygmrMv2XchOOhbi
-	 U9w55DWCYialV4XGdLV9pf1tTcsyF4kXQBcJJzUSwY7ctQhlVDtK8Ngs0s9ob8MWDkpIm
-	 3wdNWcpEKQ4sCkftQwIczQpn50tyR0DQ/lVFDXXT3PRxL1pzWiW29y34/poSPJet2+U4H
-	 5fEmtWRTBH5/gXfQHli7tWR/OpUx1w+sDjfeYQYjdZ+7wHLBjRG38ly/tg0Isi+i4cQ==
+	t=1797016711;
+	b=1KfC28kdNcdYQv5LM92vFc9z2+o6TDlZG+NNpJrolmCpkaF8MmzkRwOC0vXY8vOZHAei
+	 7Jn29qHUId8+SGoKDIjtFSC9Fx97JbG2X4ycWDvXFdq2uXLJtznIUhaNKQeH0KPelnC4f
+	 m8X06kx56aycD4V3lfU9zrpJpVinIkg8XxDseA0yO/OXPHQNKSwifoMZ8aJsfsWlJH+v7
+	 roAUSWcZQiy8IPD3clnIac/Y6WB/xQ1KEqmnYbyzg0PTxp9Jypt7r84QgkI8DPIOYSw+a
+	 hMKnRbb4tbOdCiAIz9YVpfEsIdHh0Q0PKlrY9uWF4J3sQMAg54PAFLuLfZFB+wzTbzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016681;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Q5KGjzu2wJruwKgeubX4XGpLgH4Yqx7vKNx6Jq2HBjk=;
-	b=l0jWnWWgBlLv3NjMQ6bRFP9ZHehchCcYTunK+rJOlYQHh9P9lMizJkTROdEa7dp9qlmI
-	 AzbbUw3S88CZKZ7QFGWIRfB5rT87D3E2n13v546x+Kri2Wiis87zjhgFaYF+ile0BV3QO
-	 MmELDNVFUIaxxF5NES6YMHRc8bU9iGUflSZPr18ND4vHdeAe0w0/1P3suBUQUoDLGIaUJ
-	 VIQ9xf4M8LzyuBi+QSXo0PtoqGogStoGlbal7gTm8UCP/xZgmUsffwBE/QtR3Gu/17Ou3
-	 sePIwzW5obIY8BSkjjbgTpgPCTo188BsrgFDoSE9m6WHFwuswrbifgUvZqACGSB4IeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016711;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JUpvJvg/SLwfE4IsYzCPPkAakHqcI3JAtrhbzIj2chM=;
+	b=uw0To91nTHEHATGGmBDD2dOTt5ZWFcZoyGTN7rjD+k3RcsDjSmWUa5EjyThqtf21IMSR
+	 +MxL5hNfzn/QsEas7gYXMMubven75SmeXOD7e6d5g8ZHY9/qp9NcQQnXZvfIyMNTn3yvZ
+	 +Nl+0J9S4ScmbmzOptEimtE8V17FP40a7pJYvTdKwtEvxvO5bfYfAeZqOcOckEU0Pso8b
+	 3TeBdzaz9O+XSJ4P1fschH1MyB7ERzDyz5X93j6z1D1VIxYIA8VoFqBlyaxIfLskzY4iO
+	 oAMvt86zK2BcPkrFCG8KHZJ0bzzsoDhQa+4rZJgBaIr+peTU4t+8TOZgt2en7+lCIsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lgw78Tov;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irEGignS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FFD606A31D;
-	Fri, 11 Dec 2026 19:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FFD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F2C606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lgw78Tov
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 407914E41972;
-	Fri, 11 Dec 2026 19:17:58 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E7B8460223;
-	Fri, 11 Dec 2026 19:17:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DF6A11ED0DEE;
-	Fri, 11 Dec 2026 20:17:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797016673; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Q5KGjzu2wJruwKgeubX4XGpLgH4Yqx7vKNx6Jq2HBjk=;
-	b=lgw78TovCiwu7s+E4r2QT7rQGvmJyO6WxcZkb2TfpgeeT+wW0pj8VdlF2CYbKvZnZKWo1m
-	21n30KHTK02tC2/yC6OSahd2tUgB4t7b3eO26UOuZ9NtueAjgw7W1RZamkI0lQLOHUpjtM
-	caeCF1lnYjKopukwxnT0DUiHpwzXdjn26JvahPmwOACWe7Dg7XrUDsBHpdDsn6AWi/K9m0
-	e0j/1toZfDMaxDSBWiRNYj3TqfdVQ6q2dDCeALlx4rL8NrsCAOFsR2tU4EAOTosBRT/WOh
-	wOOA9xkGmGuYp8JNfkXj7qmcO1tsFVHBCUoT/w3ZoWdFDyRW6Yhmd+iaZ1YY5g==
-Message-ID: <f0be6c87-4afc-4fe6-9fa0-a9264a9fed94@bootlin.com>
-Date: Fri, 11 Dec 2026 20:17:50 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irEGignS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A861F01563
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 19:18:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797016710;
+	bh=JUpvJvg/SLwfE4IsYzCPPkAakHqcI3JAtrhbzIj2chM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=irEGignSyG8EA20F/ea/XwpwOw7toqPxhX3zEYUDD59qvTNOMraPI0GLyDknuS4Xe
+	 4a37Iu1ZmtC+dCEyKxXQh/kb5V3UD/PYxhRZfho+fHrs91D49UFBOLfCYh5dq2PZl0
+	 90Pky1njUzeJriM1UCerePnaZjTTY1l94Cei7ttA4prjMZqrJjfJLBu8yK2Bcjubdz
+	 OpS/4jFhFONUrpiR3I9URI0svdKoy3YiR15kVK7uAXR7GMpCDVxtyMWQGZdw+JivIi
+	 Dsj2T1eXZkViih4rhYwH81MK10uhONKzcWzsXLQq4qURHDEq5P55z3sCYdGqj/DdIA
+	 lwsUt8tzEwwZA==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3a4128725so947299e87.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 11:18:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFk2HS78lYSnk10IIxu2rsWK8iAiWwpMqG7LAYAvYDDgtEKBpsAr3pNjhQSqeFS2gSoeHM9gIpnql2h7MA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVgaNpmTndA5PoWYeTz1BwvnRTxjPZw+sdGlz4hNR8WAURM/5W
+	GYID451ETJ4MTiti0FS9wMgBFKVLfumHXCas7fC14sZ/NQGHmkX1bcX12aBn/mi95NMDgq5XRKv
+	X7Y7rwrXaBFK1h2zqoJMw07rS80i7wa4=
+X-Received: by 2002:a05:6512:a8a:b0:5b7:f75a:ea68 with SMTP id
+ 2adb3069b0e04-5c505533d95mr857623e87.35.1797016708900; Fri, 11 Dec 2026
+ 11:18:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,57 +59,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
- support
-To: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
- Markus Haberlander <markus.haberlander@rosenberger.com>
-References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
- <axnkqKsmb_ktFwGj@zenone.zhora.eu>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <axnkqKsmb_ktFwGj@zenone.zhora.eu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
+In-Reply-To: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 11 Dec 2026 20:18:15 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+X-Gm-Features: Aa3M54r2CHCc8d7KDF1EqhAuv0f6BF7UdPfwOyeVnIuPxb13CBeOyUkizclvNjY
+Message-ID: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+Subject: Re: [PATCH v3] ACPI: power: Serialize power resource _ON and _OFF methods
+To: Ayush Singh <ayush@beagleboard.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Andi,
+On Thu, Dec 10, 2026 at 6:10=E2=80=AFAM Ayush Singh <ayush@beagleboard.org>=
+ wrote:
+>
+> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
+> the second M.2 slot is frequently lost after resuming from s2idle:
+>
+>   pcieport 0000:00:02.1: broken device, retraining non-functional downstr=
+eam link at 2.5GT/s
+>   pcieport 0000:00:02.1: retraining failed
+>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
+>   nvme nvme1: Disabling device after reset failure: -19
+>
+> The _ON methods of the two M.2 slots' power resources update a clock
+> control register shared by both slots without any locking, and sleep in
+> the middle of the update. Since the root ports are resumed
+> asynchronously, the two methods can run concurrently, and one of them
+> can undo the other's change, leaving that slot's reference clock
+> disabled. Its link then never trains.
+>
+> The same symptom has been reported on the closely related IdeaPad Pro 5
+> 14AKP10 (83JL) [0], which likely has the same problem and should be
+> fixed by this as well.
+>
+> Evaluate power resource _ON and _OFF methods under a dedicated mutex,
+> so that they cannot interleave with each other. A separate lock is used
+> rather than acpi_evaluate_object_exclusive(), because the latter is
+> shared with unrelated methods and held across OperationRegion handlers,
+> which may runtime-resume devices and so evaluate _ON themselves.
+>
+> With this, 20/20 s2idle cycles succeeded, versus failure within 1-2
+> cycles before.
+>
+> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>
+> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+> ---
+> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
+> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
+> every s2idle resume, while the drive in the other M.2 slot (GP10) always
+> comes back. Updating to the latest BIOS did not help, and neither did
+> disabling SSD power management via kernel parameters or recovering the
+> device from userspace.
+>
+> The "broken device, retraining non-functional downstream link at
+> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
+> reacting to a link that cannot train at all. The actual cause is a race
+> between the two slots' power resource _ON methods in firmware, which
+> can leave one slot's reference clock disabled, as described in the
+> patch. I can share the relevant AML and debug logs if useful.
+>
+> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
+> within 1-2 cycles without the patch. Earlier versions of this fix were
+> also used normally for a few days.
+>
+> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
+> the same root port [0].
+>
+> As suggested, v3 serializes both _ON and _OFF with a dedicated mutex in
+> drivers/acpi/power.c, unconditionally. Since the lock is only shared by
+> power resource methods, the deadlocks through battery/thermal methods and
+> I2C bus locks pointed out for v2 no longer apply. The lock is still not
+> recursive, so firmware whose _ON or _OFF accesses an OperationRegion that
+> requires turning on another power resource would deadlock. I am not aware
+> of any such firmware, but if that is a concern this can be limited to the
+> affected machines with a DMI quirk again.
+>
+> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+> ---
+> Changes in v3:
+> - Use a dedicated mutex around both _ON and _OFF instead of
+>   acpi_evaluate_object_exclusive(), which could deadlock through
+>   OperationRegion handlers and left _OFF unserialized (Sashiko review)
+> - Link to v2: https://lore.kernel.org/r/20261126-ssd-fix-v2-1-32c91f6532e=
+3@beagleboard.org
 
-On 12/10/26 12:32 AM, Andi Shyti wrote:
-> Hi Thomas,
-> 
->> Lee Jones (1):
->>       i2c: cgbc: Propagate hardware errors when polling read status
->>
->> Markus Haberlander (1):
->>       i2c: cgbc: Fetch the status of a write transfer
->>
->> Thomas Richard (congatec GmbH) (9):
->>       mfd: cgbc: Fix use of negative error code as valid session handle
->>       i2c: cgbc: Use real I2C bus names
->>       mfd: cgbc: Add I2C platform data
->>       i2c: cgbc: Use platform data to get bus ID and adapter name
->>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
->>       i2c: cgbc: Add support for fixed frequency buses
->>       mfd: cgbc: Add virtual I2C bus support
->>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
->>       i2c: cgbc: Register known I2C devices on the bus
-> 
-> as I didn't receive any decision, I took patch 2 and 11 in
-> i2c-fixes. They will be sent for rc7.
-Thanks for taking these patches.
+Sashiko still complains and appears to have a point though:
 
-@Lee, do you plan to take the remaining patches in your 7.5 PR? If yes
-you'll need to merge rc7 in your tree to avoid conflicts as Andi picked
-PATCH 2 and 11.
+https://sashiko.dev/#/patchset/20261210-ssd-fix-v3-1-3cf8d2ec9ff8%40beagleb=
+oard.org
 
-About new Sashiko's complains, they are legit but can be fixed after
-next rc1.
+I guess we'll just need to do a quirk as you originally proposed
+because those serializing locks cannot be used in all cases.
 
-Best Regards,
-Thomas
+I'll look for your original patch.
 
+> Changes in v2:
+> - Switch to using acpi_evaluate_object_exclusive() unconditionally
+> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef43190b=
+1@beagleboard.org
+> ---
+>  drivers/acpi/power.c | 18 ++++++++++++++++--
+>  1 file changed, 16 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+> index 23a4e207a01e..ee6bed1a9bed 100644
+> --- a/drivers/acpi/power.c
+> +++ b/drivers/acpi/power.c
+> @@ -68,6 +68,13 @@ static bool unused_power_resources_quirk;
+>  static LIST_HEAD(acpi_power_resource_list);
+>  static DEFINE_MUTEX(power_resource_list_lock);
+>
+> +/*
+> + * Power resource _ON/_OFF methods may update hardware registers shared =
+with
+> + * other power resources without any locking in AML, and sleep in the mi=
+ddle
+> + * of the update, so do not let them interleave with each other.
+> + */
+> +static DEFINE_MUTEX(power_method_lock);
+> +
+>  /* ---------------------------------------------------------------------=
+-----
+>                               Power Resource Management
+>     ---------------------------------------------------------------------=
+----- */
+> @@ -362,13 +369,20 @@ void acpi_device_power_remove_dependent(struct acpi=
+_device *adev,
+>                 acpi_power_resource_remove_dependent(entry->resource, dev=
+);
+>  }
+>
+> +static acpi_status acpi_power_evaluate(acpi_handle handle, char *method)
+> +{
+> +       guard(mutex)(&power_method_lock);
+> +
+> +       return acpi_evaluate_object(handle, method, NULL, NULL);
+> +}
+> +
+>  static int __acpi_power_on(struct acpi_power_resource *resource)
+>  {
+>         acpi_handle handle =3D resource->device.handle;
+>         struct acpi_power_dependent_device *dep;
+>         acpi_status status =3D AE_OK;
+>
+> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
+> +       status =3D acpi_power_evaluate(handle, "_ON");
+>         if (ACPI_FAILURE(status)) {
+>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+>                 return -ENODEV;
+> @@ -426,7 +440,7 @@ static int __acpi_power_off(struct acpi_power_resourc=
+e *resource)
+>         acpi_handle handle =3D resource->device.handle;
+>         acpi_status status;
+>
+> -       status =3D acpi_evaluate_object(handle, "_OFF", NULL, NULL);
+> +       status =3D acpi_power_evaluate(handle, "_OFF");
+>         if (ACPI_FAILURE(status)) {
+>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+>                 return -ENODEV;
+>
+> ---
+> base-commit: 988117cc1bb17338c586a4e21ade88b5397eac33
+> change-id: 20261122-ssd-fix-6b7ab639796d
+>
+> Best regards,
+> --
+> Ayush Singh <ayush@beagleboard.org>
+>
+>
