@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004577;
-	b=jLK5ghWpEJOZxe/2vZ+oDYUDUHeckyRQN4TLXW4Ty9HRVwX0tMAfA7xbWyOrp8iMfz1X
-	 s0am4fevydtf5eBBmCQOpO5BS169spf9ZHI4hRoa2c2+dE3GjGKJ58DJohQ20cMXPNmEC
-	 41uUxgxud6tlZ6X6+aTF++bsS9ZJayFl6AkdkuCoyLXkLAQiA9U8b8JdjRtAqz0GnD5qX
-	 NeQWs5bfKrD0/Bovl57QO+rhigMGMRTseL8uiv7g7ocjSalmbQcxGAayv7Kdsiif4ktg0
-	 uNhe20ExJUl4MiuR0p4HeoDbRwFKg0ay7rrbwQ5g2nih9eZHCs8Fiqvh0YHDDBbbeBA==
+	t=1797004601;
+	b=EJcH0Y3hJF+2uEzTNSTTKJsm7dC3hrjrJm1ipIrsH3QEYYZCnKN6vsmVb2TDrAgiYZU9
+	 NZ3CMcbC/X/OqyvXyCXuxLjDF3iOXtFB4imlpXwSGTDZLA5GkXppIPxRiKYU6RxcoQ22V
+	 UjVhj2Lt2T2nyDs7ih3UEXmQQSWZRkxhZ7Jchkuto+J9U6tnd8O8qKnPEMGkwlyNM073f
+	 l5nuDIwVZxQMEq1iLOmQ04BvkGAmpXrLXOupbUtyl+MSXCwr6JWidRLgHS1NLFzMvcKsJ
+	 5rFO1y8FYm7fFFVhLIqtMCe7uw3r2I1hQNvPWVU4BvKrdDUglSir8jDHpDj3RYSFVVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=pIezmRyenlFJm7LXlaoXC0r4fG+N26zJRt5P9esiXWs=;
-	b=GoW+5nNqjGb3vHs8t3g7weV55q9Z1zRKqHirxTi0tiHitm1yTALjCngWxRV9c2YICjIm
-	 x6SuHkqT89WjoorHQf6PUBZxY3fyBptByQH4PSOhL+jLulOPJB6Oi46LLkDZ9oqkEMtya
-	 hOD3lSMoEYBvQpXNHuFrNsao2phuJnvbKA3folPcE4bjAE2KAxPpMtCSsq16ugpGkzNon
-	 AV4jadSRlAjff2J12Uib16jUQW/V6Wk1EpEQ0jmqFBzqxzd7bEBuRUUhs1SWMEc2orF0q
-	 907+D0MyHAlG8RzwVOl7lda0Ni/punArGTDRgt2VMXsgApgSOh8piPjbzIOZN9aOhxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004601;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=p8sD5ILHZxn8QxAgDaUT5nFb2FTIJK/tEEYFdToU3ts=;
+	b=rKVadgWRzmz9V8qYxTA0c1euEahd+FQjW1FCTeD67fVW5ubyg63G6hyVPP3WAXamogdC
+	 AAb8O9sxMhe4SMKTnX8Ou92+fX1HKPmQArbyCMWiHHpijaxsZjmdV2xDT3Xd14SOVnpUK
+	 VbtLNyW7lSKMA5BjMlMlr7xH2rNmXmMNjWR7dDcQB3ioiKGb54wRVyMJd47Nml1AaQFgF
+	 0H2TIiU5u/oH8da0KrMTDilEbFwkcGGWDUmwovHHm5DKzpV9G3xgyqVYj/UwwpgpHy9EG
+	 iH1QJCHyj+jAXDcZmrlcso3QoYPcil9bsilIjZnw0MbcnP+E0AftGoNUQn4dU9Rl2Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qTenTlQd;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ns9rz731;
+	arc=none smtp.remote-ip=91.218.175.183
+Received: from mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C70F606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C70F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDD0606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDD0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qTenTlQd
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so1385235a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:56:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797004576; x=1797609376; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pIezmRyenlFJm7LXlaoXC0r4fG+N26zJRt5P9esiXWs=;
-        b=qTenTlQdmTmEWLxmZXNPQq9EGD5LMnvz2b5afGL6ekJsVrEmfnm37e0C3wn8GzhlWJ
-         yQF4/GxvL/9KsJdUKlXHi5lSDd3zWz++SU9psgVl9LpxOohVtJeGuYU2ODV4xdDdC9du
-         Ws4kJLsFo+XyaDH26c0jB4MNO2HMYk108NEGK0pq10yAOO7i7CkyJYHhdvm1aL2srM3O
-         K+934mo88Kl2ryW2i1p+sKZTn5xwtipmZS2Vtz2wgavBs5q3VqrTG7xDiNbVsbZC0wqn
-         JsOTxbuQU7laHx7ciOpY17SV5s5QBh/gFAN9jrQtRZ+qa3f1X91nbM65Z+JvkKuYxCsj
-         YWbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004576; x=1797609376;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pIezmRyenlFJm7LXlaoXC0r4fG+N26zJRt5P9esiXWs=;
-        b=RX5nmUB+RQJENxcngOyWxpYQd9Un+eMpgLx1lWMzw09QuVroz71lRMGBY9fNlbQ+OC
-         eoTgf7EUaUQyOp4sUxFRk26jeKzXteEJ/GSAmROAws3y5KYBfRuB2Nlfvi5kuqBA3yts
-         lhZ0kTgxT6tGnLxPZfzrNi4Bssf/Lzbyuh+j4bqQene25GXg2dx0VGFT02/vL+GPyrPu
-         cPLYCZgsjJOSSKYLRpPzSq80ZGjx1Cgg6oHCnB5PULpYAoeKAKTQK3qi1XezKpgu66fU
-         nUx7fc3/deG1iXwZ7wzIGEEzDmPH5nbYRqC5nyGq4be+08kUXgtqZJbYBS5lYdX3f+1b
-         K8ig==
-X-Forwarded-Encrypted: i=1; AL+hErHFmnDAJn62IaeVMOMIs44d98xBqZuJqGwSRuI2rWUWaIM1pMk+vv7SqNBF5ATEt5zi+9+UgsqxPaGxf6A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGi17WmErHGosSGFX7//+B66C5H1qqs+DSxBNKe4fM3a62og1iu
-	zk/WBV2c0ljHcloaCX9MfJ3mJtuN6T6rz6EKwvziFSI7YTfvjDeYG6N7JpVfs46oXuNwIFnZl19
-	qH5fjg/hT8fkvizu19yTo9Q==
-X-Received: from plbju12.prod.google.com ([2002:a17:903:428c:b0:2f3:cae0:170])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:da4b:b0:2f0:42b6:eba8 with SMTP id d9443c01a7336-2f47b9f9fbamr30374505ad.27.1797004576132;
- Fri, 11 Dec 2026 07:56:16 -0800 (PST)
-Date: Fri, 11 Dec 2026 15:56:14 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ns9rz731
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PFPtx6t3BRZ1K3Gzp+FsTDf6RdziXI/BMuPEGPCAI3c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797004598; v=1; x=1797609398;
+ b=Ns9rz731hfGxCvDL7UanOkyC+Ra9PJ3ovCRTy3hAljpYDpJAds+bhyKk6oKa2hxtWJ/QMqjm
+ jvmWrmsvRX/USlKiXHzQf4nK8274DylcZ1Ny4TvUIksJeUo+AysTg+RDC7Ll9hvUbpJyjfmuLLs
+ miSVofzTiqz6r/RQv3qrZaJA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e281f890af633a11;
+	Fri, 11 Dec 2026 15:56:37 +0000
+X-Mizu-Trace-ID: e281f890af633a11
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 15:56:38 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: listout@listout.xyz
+CC: akpm@linux-foundation.org, avagin@openvz.org, brauner@kernel.org,
+ gorcunov@gmail.com, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+1237755f15774cab431f@syzkaller.appspotmail.com
+Subject: Re: [PATCH] kcmp: don't take ep->mtx under exec_update_lock
+In-Reply-To: <20261211045857.689640-1-listout@listout.xyz>
+Message-ID: <787014EE-90CF-4BD4-8EDB-BF5DD73DF9B6@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,171 +64,196 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211155614.730489-1-ericchancf@google.com>
-Subject: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@linaro.org>, 
-	James Clark <james.clark@linaro.org>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Leo Yan <leo.yan@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>, 
-	Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Eric Chan <ericchancf@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-When ACPI or MMIO platform driver support was added for TMC, CATU, and
-ETM4x, runtime PM support was hooked up for their platform drivers via
-respective dev_pm_ops, but setting the .pm pointer in their AMBA drivers
-was missed.
+On 11 December 2026 04:58:57 GMT, Brahmajit Das <listout@listout.xyz>
+wrote:
+>syzbot reports a possible circular locking dependency:
+>
+>  &sig->exec_update_lock --> &ep->mtx --> &xs->mutex --> &dev->lock -->
+>  &nft_net->commit_mutex --> &sb->s_type->i_mutex_key (procfs) -->
+>  &sig->exec_update_lock
+>
+>kcmp(KCMP_EPOLL_TFD) calls get_epoll_tfile_raw_ptr(), which takes
+>ep->mtx, while holding exec_update_lock of both tasks. Everywhere else
+>ep->mtx ranks above exec_update_lock: vfs_poll() under ep->mtx can reach
+>arbitrary driver/subsystem locks, which in turn can reach VFS inode
+>locks, and procfs takes exec_update_lock under the directory inode lock
+>(proc_map_files_readdir() -> mm_access()).
+>
+>exec_update_lock is only needed while checking ptrace access and
+>resolving the file descriptors in the target tasks' file tables. Once
+>the epoll file is pinned, looking up its target item does not depend on
+>the tasks any more. So split kcmp_epoll_target(): resolve the fds and
+>take a reference on the epoll file under exec_update_lock, then drop the
+>lock before calling get_epoll_tfile_raw_ptr().
+>
+>Error precedence is unchanged: the user slot is still copied after the
+>ptrace check.
+>
+>The analysis, patch and changelog were drafted with the Claude Code AI
+>assistant (claude-opus-5-5) and reviewed by the submitter.
+>
+>Reported-by: syzbot+1237755f15774cab431f@syzkaller.appspotmail.com
+>Closes: https://syzkaller.appspot.com/bug?extid=1237755f15774cab431f
+>Fixes: 0791e3644e5e ("kcmp: add KCMP_EPOLL_TFD mode to compare epoll target files")
+>Signed-off-by: Brahmajit Das <listout@listout.xyz>
+>---
+> kernel/kcmp.c | 71 ++++++++++++++++++++++++++++++++++++++-------------
+> 1 file changed, 53 insertions(+), 18 deletions(-)
+>
+>diff --git a/kernel/kcmp.c b/kernel/kcmp.c
+>index 76476aeee067..0dd31a63b5e6 100644
+>--- a/kernel/kcmp.c
+>+++ b/kernel/kcmp.c
+>@@ -95,26 +95,40 @@ static int kcmp_lock(struct rw_semaphore *l1, struct rw_semaphore *l2)
+> }
+> 
+> #ifdef CONFIG_EPOLL
+>-static int kcmp_epoll_target(struct task_struct *task1,
+>-			     struct task_struct *task2,
+>-			     unsigned long idx1,
+>-			     struct kcmp_epoll_slot __user *uslot)
+>+/*
+>+ * Resolve the file descriptors involved in a KCMP_EPOLL_TFD comparison.
+>+ * Called with exec_update_lock held for both tasks.  On success a
+>+ * reference to the epoll file is returned in @filp_epoll; the caller must
+>+ * drop exec_update_lock before calling kcmp_epoll_target() to avoid
+>+ * nesting ep->mtx inside exec_update_lock.
+>+ */
 
-As a result, when these devices are probed via the AMBA bus, runtime
-power management does not invoke their runtime suspend/resume callbacks,
-leaving device clocks (such as atclk and pclk) unmanaged during runtime
-PM transitions.
+Ehh.
 
-Move the AMBA drivers next to their platform drivers and hook up
-dev_pm_ops to their drv.pm pointers across TMC, CATU, and ETM4x.
+>+static int kcmp_epoll_get(struct task_struct *task1,
+>+			  struct task_struct *task2,
+>+			  unsigned long idx1,
+>+			  struct kcmp_epoll_slot __user *uslot,
+>+			  struct kcmp_epoll_slot *slot,
+>+			  struct file **filp, struct file **filp_epoll)
+> {
+>-	struct file *filp, *filp_epoll, *filp_tgt;
+>-	struct kcmp_epoll_slot slot;
+>-
+>-	if (copy_from_user(&slot, uslot, sizeof(slot)))
+>+	if (copy_from_user(slot, uslot, sizeof(*slot)))
+> 		return -EFAULT;
+> 
+>-	filp = get_file_raw_ptr(task1, idx1);
 
-Fixes: 70750e257aab ("coresight: tmc: Move ACPI support from AMBA driver to platform driver")
-Fixes: 23567323857d ("coresight: catu: Move ACPI support from AMBA driver to platform driver")
-Fixes: 73d779a03a76 ("coresight: etm4x: Change etm4_platform_driver driver for MMIO devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Chan <ericchancf@google.com>
----
-Changes since v1 [1]:
-- Dropped patch 2/2 (DEFINE_RUNTIME_DEV_PM_OPS() conversion) to focus on
-  the standalone bug fix first, as DEFINE_RUNTIME_DEV_PM_OPS() also adds
-  system sleep callbacks (pm_runtime_force_suspend/resume).
-- Rebased and verified against v7.4-rc6.
+eh?
 
-[1] https://lore.kernel.org/all/20260910145107.3640991-1-ericchancf@google.com/
+get_file_raw_ptr() does fget_task() and then fput() straight
+away, so filp is just a pointer value, nothing pins that
+file. 
 
- drivers/hwtracing/coresight/coresight-catu.c  | 21 +++++++++--------
- .../coresight/coresight-etm4x-core.c          | 21 +++++++++--------
- .../hwtracing/coresight/coresight-tmc-core.c  | 23 ++++++++++---------
- 3 files changed, 34 insertions(+), 31 deletions(-)
+Before this patch it was compared almost straight
+away, still under exec_update_lock. Now it sits there while
+you drop the lock and then go and take ep->mtx in
+get_epoll_tfile_raw_ptr(), which can block for as long as
+whoever holds ep->mtx wants. In that window task1 can close
+that file, it gets freed, and something else can land on the
+same address. Then kcmp_ptr() is comparing the target
+against a file that was never idx1 in the first place, and
+you can get a false equal out of it.
 
-diff --git a/drivers/hwtracing/coresight/coresight-catu.c b/drivers/hwtracing/coresight/coresight-catu.c
-index ad8dafea7d2f..d9a12d5e48fa 100644
---- a/drivers/hwtracing/coresight/coresight-catu.c
-+++ b/drivers/hwtracing/coresight/coresight-catu.c
-@@ -612,16 +612,6 @@ static const struct amba_id catu_ids[] = {
- 
- MODULE_DEVICE_TABLE(amba, catu_ids);
- 
--static struct amba_driver catu_driver = {
--	.drv = {
--		.name			= "coresight-catu",
--		.suppress_bind_attrs	= true,
--	},
--	.probe				= catu_probe,
--	.remove				= catu_remove,
--	.id_table			= catu_ids,
--};
--
- static int catu_platform_probe(struct platform_device *pdev)
- {
- 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -702,6 +692,17 @@ static struct platform_driver catu_platform_driver = {
- 	},
- };
- 
-+static struct amba_driver catu_driver = {
-+	.drv = {
-+		.name			= "coresight-catu",
-+		.pm			= &catu_dev_pm_ops,
-+		.suppress_bind_attrs	= true,
-+	},
-+	.probe				= catu_probe,
-+	.remove				= catu_remove,
-+	.id_table			= catu_ids,
-+};
-+
- static int __init catu_init(void)
- {
- 	int ret;
-diff --git a/drivers/hwtracing/coresight/coresight-etm4x-core.c b/drivers/hwtracing/coresight/coresight-etm4x-core.c
-index 2247ad55d444..ace5e077a10c 100644
---- a/drivers/hwtracing/coresight/coresight-etm4x-core.c
-+++ b/drivers/hwtracing/coresight/coresight-etm4x-core.c
-@@ -2460,16 +2460,6 @@ static const struct amba_id etm4_ids[] = {
- 
- MODULE_DEVICE_TABLE(amba, etm4_ids);
- 
--static struct amba_driver etm4x_amba_driver = {
--	.drv = {
--		.name   = "coresight-etm4x",
--		.suppress_bind_attrs = true,
--	},
--	.probe		= etm4_probe_amba,
--	.remove         = etm4_remove_amba,
--	.id_table	= etm4_ids,
--};
--
- #ifdef CONFIG_PM
- static int etm4_runtime_suspend(struct device *dev)
- {
-@@ -2528,6 +2518,17 @@ static struct platform_driver etm4_platform_driver = {
- 	},
- };
- 
-+static struct amba_driver etm4x_amba_driver = {
-+	.drv = {
-+		.name   = "coresight-etm4x",
-+		.pm	= &etm4_dev_pm_ops,
-+		.suppress_bind_attrs = true,
-+	},
-+	.probe		= etm4_probe_amba,
-+	.remove         = etm4_remove_amba,
-+	.id_table	= etm4_ids,
-+};
-+
- static int __init etm4x_init(void)
- {
- 	int ret;
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index bc5a133ada3e..ece2e8c9be26 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -953,17 +953,6 @@ static const struct amba_id tmc_ids[] = {
- 
- MODULE_DEVICE_TABLE(amba, tmc_ids);
- 
--static struct amba_driver tmc_driver = {
--	.drv = {
--		.name   = "coresight-tmc",
--		.suppress_bind_attrs = true,
--	},
--	.probe		= tmc_probe,
--	.shutdown	= tmc_shutdown,
--	.remove		= tmc_remove,
--	.id_table	= tmc_ids,
--};
--
- static int tmc_platform_probe(struct platform_device *pdev)
- {
- 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -1044,6 +1033,18 @@ static struct platform_driver tmc_platform_driver = {
- 	},
- };
- 
-+static struct amba_driver tmc_driver = {
-+	.drv = {
-+		.name   = "coresight-tmc",
-+		.pm	= &tmc_dev_pm_ops,
-+		.suppress_bind_attrs = true,
-+	},
-+	.probe		= tmc_probe,
-+	.shutdown	= tmc_shutdown,
-+	.remove		= tmc_remove,
-+	.id_table	= tmc_ids,
-+};
-+
- static int __init tmc_init(void)
- {
- 	return coresight_init_driver("tmc", &tmc_driver, &tmc_platform_driver);
--- 
-2.56.1.987.g2ec0ab4260-goog
+Pinning filp for real would close the first half, e.g.
+fget_task() in kcmp_epoll_get() and fput() after the
+compare in kcmp_epoll_target(), instead of the raw pointer.
+Is there a reason not to do that?
 
+And is the exec race
+above something Christian is fine with, or does the target
+lookup need to stay tied to the ptrace check somehow?
+
+>-	if (!filp)
+>+	*filp = get_file_raw_ptr(task1, idx1);
+>+	if (!*filp)
+> 		return -EBADF;
+> 
+>-	filp_epoll = fget_task(task2, slot.efd);
+>-	if (!filp_epoll)
+>+	*filp_epoll = fget_task(task2, slot->efd);
+>+	if (!*filp_epoll)
+> 		return -EBADF;
+> 
+>-	filp_tgt = get_epoll_tfile_raw_ptr(filp_epoll, slot.tfd, slot.toff);
+>+	return 0;
+>+}
+>+
+>+static int kcmp_epoll_target(struct file *filp, struct file *filp_epoll,
+>+			     struct kcmp_epoll_slot *slot)
+>+{
+>+	struct file *filp_tgt;
+>+
+>+	filp_tgt = get_epoll_tfile_raw_ptr(filp_epoll, slot->tfd, slot->toff);
+> 	fput(filp_epoll);
+> 
+> 	if (IS_ERR(filp_tgt))
+>@@ -123,10 +137,18 @@ static int kcmp_epoll_target(struct task_struct *task1,
+> 	return kcmp_ptr(filp, filp_tgt, KCMP_FILE);
+> }
+> #else
+>-static int kcmp_epoll_target(struct task_struct *task1,
+>-			     struct task_struct *task2,
+>-			     unsigned long idx1,
+>-			     struct kcmp_epoll_slot __user *uslot)
+>+static int kcmp_epoll_get(struct task_struct *task1,
+>+			  struct task_struct *task2,
+>+			  unsigned long idx1,
+>+			  struct kcmp_epoll_slot __user *uslot,
+>+			  struct kcmp_epoll_slot *slot,
+>+			  struct file **filp, struct file **filp_epoll)
+>+{
+>+	return -EOPNOTSUPP;
+>+}
+>+
+>+static int kcmp_epoll_target(struct file *filp, struct file *filp_epoll,
+>+			     struct kcmp_epoll_slot *slot)
+> {
+> 	return -EOPNOTSUPP;
+> }
+>@@ -136,6 +158,8 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
+> 		unsigned long, idx1, unsigned long, idx2)
+> {
+> 	struct task_struct *task1, *task2;
+>+	struct file *filp = NULL, *filp_epoll = NULL;
+>+	struct kcmp_epoll_slot slot;
+> 	int ret;
+> 
+> 	rcu_read_lock();
+>@@ -204,7 +228,9 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
+> #endif
+> 		break;
+> 	case KCMP_EPOLL_TFD:
+>-		ret = kcmp_epoll_target(task1, task2, idx1, (void *)idx2);
+>+		ret = kcmp_epoll_get(task1, task2, idx1,
+>+				     (struct kcmp_epoll_slot __user *)idx2,
+>+				     &slot, &filp, &filp_epoll);
+> 		break;
+> 	default:
+> 		ret = -EINVAL;
+>@@ -214,6 +240,15 @@ SYSCALL_DEFINE5(kcmp, pid_t, pid1, pid_t, pid2, int, type,
+> err_unlock:
+> 	kcmp_unlock(&task1->signal->exec_update_lock,
+> 		    &task2->signal->exec_update_lock);
+>+
+>+	/*
+>+	 * Look up the epoll target only after dropping exec_update_lock:
+>+	 * get_epoll_tfile_raw_ptr() takes ep->mtx, which ranks above
+>+	 * exec_update_lock (ep->mtx -> ... -> inode->i_rwsem ->
+>+	 * exec_update_lock via procfs).
+>+	 */
+
+why so long?
+
+>+	if (filp_epoll)
+>+		ret = kcmp_epoll_target(filp, filp_epoll, &slot);
+> err:
+> 	put_task_struct(task1);
+> 	put_task_struct(task2);
+>
+
+--- Thanks!
