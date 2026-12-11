@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955181;
-	b=zp7LnHj3Rxd5kFSr64rHfEDxl4G5QxetAmL5nsYqU5HziXu6/i2VftK9LRiy0g2Ev+09
-	 HuYAiv6hti0pG2vc9Wa6QV+uJubgT1u7qNhyuOWO9gkxeBKWs/v0LQgShUz0ZKA5NZrFg
-	 PZ1Quie70Ndk9IKh6l4qEAriEJM3RBCwbB5kKB4nK8R+TruqBxZObKP6QlbxN5D2FAVk3
-	 a/whirriuw3UCqv17CcETYUAG2P/SvyPGsqmAIkItbczmjaFGwivL6mppxeEuf1e3yhP7
-	 nMTYhOEpB013xux8JtL1UwSVIW5UFDu5V3IgEtOJ7E70MYbtCv93V+DaFnEP8kGdWOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955181;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4UuKI/2iGMqErqcCMt61mXOhBNSxSWC9zG2+PdOP3nw=;
-	b=bFDkaGeLbbQ8wQVZM+z6gezsKIzoV33CYJw9l6ZR9x3Zf5gO4L3FgwTCyYjD9L9iqMwG
-	 nTtb360YQ9qMABWNYft0e8XqOX7h6QmcoF89h8SsEKMF6t6dimhAlh17TA8FnV/Rk6aD2
-	 joM3hlwGYznpGK6iAuZGjhFy7OS9F/FOxptrytJtOjwWnNeARvMF52u6YtZ3sd0CKAfkI
-	 M9BaR/BBJgrJkeMGHTmbwcZ/XAHA8W5epKCpzBf2NdZa+lKG1oILIZ6dPoSeN+u50UIeX
-	 TVzOX3USUhqQNBcCb/LPn/iL7fp4cMW12BkodPEdeZZ84ktZYRvuIMPW4YPIEyIvSyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohO1F6iR;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796955220;
+	b=Xa+rq5hI95Z+ilTOzVz8RLTEfaxXqT1XjQXSmQsuk0i6W85vSpkDE1UEh6FzIdW3jFIa
+	 0gB+VxSuSKBV+maRn+tObl0N2z+UKq5XUIdnsf048vO7Nm1bsP9N0Aa313KzEI4ny8Ejc
+	 XGzcL/rMWofk98eiYDXmRmS2Q1/Lk75HVvYUcf+WG2KuNt6lgT0RFtsb0EL1lc/tuOjTn
+	 d5Y+WsyfRgxtirc9EXIzod8h93GtT6dWb/6qjBPE0YXj47ZtkLbmZwxFkfAas7dqneuse
+	 5q3ODMyb7vR1gGnIs51RcIfDNkC5uVNKzHBxoel4cPYXRbM3lsCqQvPJ1+q0OUELPIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955220;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
+	b=5iEitFE4Vcic3E8MGdtQ4f+HY+KQ7+FGPf1lRnhHw12OB7Aki8kuVXBwRXc+kAumojtH
+	 tluE7u2r3eDutlKBtmCBUlNlXKsUCPU3z7euT+i0jIShiOAyRweX5fUNSRq9uyii+LO+N
+	 vQjNdsmCafgNd0aJVnNH3J9CC7JvKYceHpTFs0tbX7KIStCeV/7hDH5yVzBRb5ulTj6Ck
+	 1ZJyFcuE1iWJXU5moI9Fz1eS4tfggVoP34wte0//pzRXWj1p2DNdgKe1uAkkenp8IzFBV
+	 2bCYSHIHKngrGDPZUowhmbyShaSE35+5rFdMqgguHqGoC/Y6sC1kaVH0l3No8Mvmj0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0P5atp6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF8F606A31A;
-	Fri, 11 Dec 2026 02:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0311C606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohO1F6iR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FC81F0093B;
-	Fri, 11 Dec 2026 02:12:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0P5atp6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796955219;
+	b=e9OnHlB/bCutsstnxxeeqYDUuNNZR5H1yMZLsLdPtPtw67iwhKhPvBYsdloHktYVBmpk
+	 LxlYn5pHIZiXbzmcQXQufwgpahpbd4ynt0d6nfhKVWhZEtic6NpY6dlsRZ/TwaLtXWHFS
+	 NuCTJgh63gQzP0mniSdK3cuk0uSxKa7gsj+P2ftcwnCdc4xFZn2WaQwbUQFgwyC2I0N4B
+	 RWW1DQySNbj2oP+PrbPv2TCWRLhYrND6RXDjCnktPVi6/MpE5SZe44adb7OIJ3zXctnZ9
+	 iiuEwHk1r+/RB/8F/Fu3JWPJK3tgkkovPwoKf09ZBPe3E/F1454t2z5vxTSAnwH0iKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796955219;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
+	b=GnuM9QsG0Pw4+EtUnre0X+4Bw2bbvYPXuex8IS1CWp/qPnqHD9gXwm9t4KZx2M3xdvaG
+	 NRj4LfTwVs852KNNd5u8ZrsVzOyqKwyJMWtC6TFkN2EjXmmPk9wJUSFoaq5CXy5owr1pg
+	 thOCm8yi9G4yZxteIfbtxdNd1G+GRRi1t65aARLS3VezTREE+m8GXC3FdUY3iCKpDwhSz
+	 /0daRQuDZKAJoO0xWoi1gdjfoCU1gwVufNvOB12PoCKQH7breK5P/Fh66SeVoSfY5jY2V
+	 CZxLYDXX134oOwiSJGrYGz1X0Ey2pUOS6skl4lPSBNiklaYHH+XBxoueQldCoQ8CHrQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 188841F0092B;
+	Fri, 11 Dec 2026 02:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796955181;
-	bh=4UuKI/2iGMqErqcCMt61mXOhBNSxSWC9zG2+PdOP3nw=;
-	h=From:To:Cc:Subject:Date;
-	b=ohO1F6iR/qjfhXkI062Rh2wBr4z1x5fVPHTL+po7DHi5cANI2f5/JizhUckE2OgUz
-	 qKiDTyYUwdmdOeDOX4+qvci6GfDeodv5mGT3uoqEvoIiIb5/a96pHIoMVVLJ1JirIw
-	 Hz0xQKmIl1Ii3tE3aLw8QULsYdq6tJGOgcD7a0gghlmjdQZHyEizaZS8lmelPFnyaF
-	 vwLmrCya3xGIjBQ/dXB9HD6qH6cCJHPckp38hby0P8O7KEVw9yWlpmwudXd+9lG73y
-	 oAKf3d8b+C2UCy5HD2tQhOQYFgwI+AV1WlNjkNC2V8lyN5/JyrvbKrlE5asH/f1eBk
-	 dD3+KCIkZJ48w==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: [PATCH] serial: 8250_dw: flush stalled RX DMA with a software timer
-Date: Fri, 11 Dec 2026 09:52:36 +0800
-Message-ID: <20261211015236.7976-1-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
+	s=k20260515; t=1796955219;
+	bh=WBBOD6sFSY1MF82R4lj4JAeImskF6BMDnLdM019M3h8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=F0P5atp64NbP2x+csv69DvwjxMPGAVW80afm7bKhosA0bDP2SYsItevIMrq2ygcHY
+	 3iHAW67u3jsr/7aUC8CBJ/4EwF7YbrbA4uRbpiA4JWAsRF+KQZIJixqlnbYBFn1eV3
+	 WPbdgVEH/+PPQtRkyQfS07Ul3JWFDdcdxBepxZXUtzZkannf20KIcoU33lxdq7/SFS
+	 f+zKA+7thP40/KiHXBabsxj4yx2vOGN4kijrm7bE4mlqyFhfxDIW8dkjifdShzZap4
+	 QpzwrFZWDU/kbKSvmuyQWBwnL4yRoU9W+v/I6O/Tg1LLyNLLAA8I54aIkSiBR20Chi
+	 wNlq1VCJiQL7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A067252431;
+	Fri, 11 Dec 2026 02:13:38 +0000 (UTC)
+From: Hank Liou via B4 Relay <devnull+hank.liou.mediatek.com@kernel.org>
+Date: Fri, 11 Dec 2026 10:13:38 +0800
+Subject: [PATCH v2] drm/mediatek: dp: Order bridge detach before remove
+ with a device link
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,243 +83,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-mtk-dp-hpd-irq-v2-1-5c5ea04bd70c@mediatek.com>
+X-B4-Tracking: v=1; b=H4sIAFFcG2sC/3XMQQ6CMBCF4auQWTumLbFUV97DsAA6tRNSwJY0G
+ sLdrexd/i953waJIlOCW7VBpMyJ56mEOlUw+G56ErItDUooLaXSGNYR7YJ+scjxhRc3mF67RpE
+ mKKclkuP3AT7a0p7TOsfP4Wf5W/9SWaJE0Rut66sRTa3ugSx3K43nYQ7Q7vv+BZQr7havAAAA
+X-Change-ID: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ CK Hu <ck.hu@mediatek.com>, Jitao Shi <jitao.shi@mediatek.com>, 
+ dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Hank Liou <hank.liou@mediatek.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796955217; l=2684;
+ i=hank.liou@mediatek.com; s=20261126; h=from:subject:message-id;
+ bh=VGRPbb0OLS0d/Psg8Uw6zSxehT+3JVjT3RiyQHtyzM8=;
+ b=Ym0yIYb3QaRQ32vrQG73RpfubaSm+eL4p5YTBg8F/UxwPOvuA73+X9aoFBNiO/YJoOkU9xPiT
+ 3jh9R4dyk+0CEEhBOc2UZoHHbdYUixGet/o8AnLUw70szBwX+VrtGA3
+X-Developer-Key: i=hank.liou@mediatek.com; a=ed25519;
+ pk=oQN2zU+HMrJQgqX4bhL5CVRrBmac4amZ/53yK20L/6M=
+X-Endpoint-Received: by B4 Relay for hank.liou@mediatek.com/20261126 with
+ auth_id=1646
+X-Original-From: Hank Liou <hank.liou@mediatek.com>
+Reply-To: hank.liou@mediatek.com
+Content-Transfer-Encoding: 7bit
 
-An RX DMA transfer can drain the FIFO and suppress the UART RX timeout.
-If the sender stops before the DMA descriptor completes, received bytes
-can remain buffered in memory without being delivered to the TTY.
+From: Hank Liou <hank.liou@mediatek.com>
 
-Arm a software timer for DesignWare RX channels that use DMA-side
-flow control and report burst-granularity residue. If the residue
-stops changing, pause the channel, snapshot the residue, and
-terminate the descriptor before pushing the received bytes to the
-TTY. Shut down the timer before releasing the DMA channel.
+mtk_dp_remove() cancels debounce_timer while the HPD IRQ that re-arms
+it stays enabled until devres frees it, so an HPD edge after the
+cancellation can re-arm the timer and let it fire after struct mtk_dp
+is freed.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+.detach already disables the HPD IRQ. Add a device link in .attach so
+the DRM device is unbound first and .detach runs before .remove, and
+cancel the timer in .detach once the IRQ is disabled.
+
+Fixes: 4652e95e7ea6 ("drm/mediatek: dp: Add hpd debounce")
+Signed-off-by: Hank Liou <hank.liou@mediatek.com>
 ---
- drivers/tty/serial/8250/8250.h     |   6 ++
- drivers/tty/serial/8250/8250_dma.c | 102 ++++++++++++++++++++++++++---
- drivers/tty/serial/8250/8250_dw.c  |  13 +++-
- 3 files changed, 109 insertions(+), 12 deletions(-)
+Make .detach run before .remove with a device link, and cancel the debounce timer in .detach.
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 21ed9c41b751..07bfd8f37039 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -11,6 +11,7 @@
- #include <linux/serial_8250.h>
- #include <linux/serial_core.h>
- #include <linux/dmaengine.h>
-+#include <linux/timer.h>
- 
- #include "../serial_mctrl_gpio.h"
- 
-@@ -48,6 +49,11 @@ struct uart_8250_dma {
- 	size_t			rx_size;
- 	size_t			tx_size;
- 
-+	struct timer_list	rx_timer;
-+	struct uart_8250_port	*rx_timer_port;
-+	u32			rx_last_residue;
-+	bool			rx_dma_timeout;
-+
- 	unsigned char		tx_running;
- 	unsigned char		tx_err;
- 	unsigned char		rx_running;
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1da605cc8601..0da206da7603 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -38,13 +38,25 @@ static void __dma_tx_complete(void *param)
- 	uart_port_unlock_irqrestore(&p->port, flags);
- }
- 
-+static void serial8250_rx_dma_push(struct uart_8250_port *p, size_t count)
-+{
-+	struct uart_8250_dma *dma = p->dma;
-+	struct tty_port *tty_port = &p->port.state->port;
-+
-+	tty_insert_flip_string(tty_port, dma->rx_buf, count);
-+	p->port.icount.rx += count;
-+	dma->rx_running = 0;
-+	if (dma->rx_timer_port)
-+		timer_delete(&dma->rx_timer);
-+
-+	tty_flip_buffer_push(tty_port);
-+}
-+
- static void __dma_rx_complete(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma	*dma = p->dma;
--	struct tty_port		*tty_port = &p->port.state->port;
- 	struct dma_tx_state	state;
- 	enum dma_status		dma_status;
--	int			count;
- 
- 	/*
- 	 * New DMA Rx can be started during the completion handler before it
-@@ -55,13 +67,7 @@ static void __dma_rx_complete(struct uart_8250_port *p)
- 	if (dma_status == DMA_IN_PROGRESS)
- 		return;
- 
--	count = dma->rx_size - state.residue;
--
--	tty_insert_flip_string(tty_port, dma->rx_buf, count);
--	p->port.icount.rx += count;
--	dma->rx_running = 0;
--
--	tty_flip_buffer_push(tty_port);
-+	serial8250_rx_dma_push(p, dma->rx_size - state.residue);
- }
- 
- static void dma_rx_complete(void *param)
-@@ -180,6 +186,65 @@ void serial8250_tx_dma_flush(struct uart_8250_port *p)
- 	dma->tx_running = 0;
- }
- 
-+static void serial8250_rx_dma_arm_timer(struct uart_8250_port *p)
-+{
-+	u64 timeout_ns = 4ULL * p->port.frame_time;
-+	unsigned long delay = max(nsecs_to_jiffies(timeout_ns), msecs_to_jiffies(20));
-+
-+	mod_timer(&p->dma->rx_timer, jiffies + delay);
-+}
-+
-+static void serial8250_rx_dma_timeout(struct timer_list *timer)
-+{
-+	struct uart_8250_dma *dma = timer_container_of(dma, timer, rx_timer);
-+	struct uart_8250_port *p = dma->rx_timer_port;
-+	struct dma_tx_state state;
-+	unsigned long flags;
-+	enum dma_status status;
-+
-+	uart_port_lock_irqsave(&p->port, &flags);
-+	/* A new descriptor may have rearmed the timer while we took the lock. */
-+	if (!dma->rx_running || timer_pending(timer))
-+		goto unlock;
-+
-+	status = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
-+	if (status == DMA_IN_PROGRESS) {
-+		if (state.residue != dma->rx_last_residue) {
-+			dma->rx_last_residue = state.residue;
-+			goto rearm;
-+		}
-+
-+		/* An empty UART FIFO cannot signal the end of this burst. */
-+		if (dmaengine_pause(dma->rxchan))
-+			goto rearm;
-+
-+		status = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
-+		if (status == DMA_IN_PROGRESS)
-+			goto rearm;
-+		dma->rx_last_residue = state.residue;
-+	}
-+	/* A descriptor that completed during the pause has its own callback. */
-+	if (status != DMA_PAUSED)
-+		goto unlock;
-+
-+	if (dma->rx_last_residue > dma->rx_size) {
-+		dma->rx_last_residue = state.residue;
-+		goto rearm;
-+	}
-+
-+	/* A stop can change the hardware residue. Keep the paused snapshot. */
-+	if (dmaengine_terminate_async(dma->rxchan))
-+		goto rearm;
-+
-+	serial8250_rx_dma_push(p, dma->rx_size - dma->rx_last_residue);
-+	goto unlock;
-+
-+rearm:
-+	serial8250_rx_dma_arm_timer(p);
-+unlock:
-+	uart_port_unlock_irqrestore(&p->port, flags);
-+}
-+
- int serial8250_rx_dma(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma		*dma = p->dma;
-@@ -204,6 +269,11 @@ int serial8250_rx_dma(struct uart_8250_port *p)
- 
- 	dma_async_issue_pending(dma->rxchan);
- 
-+	if (dma->rx_timer_port) {
-+		dma->rx_last_residue = dma->rx_size;
-+		serial8250_rx_dma_arm_timer(p);
-+	}
-+
- 	return 0;
- }
- 
-@@ -231,6 +301,7 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 				  dma->tx_dma_addr : p->port.mapbase;
- 	dma_cap_mask_t		mask;
- 	struct dma_slave_caps	caps;
-+	bool			use_rx_timer;
- 	int			ret;
- 
- 	/* Default slave configuration parameters */
-@@ -262,6 +333,10 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto release_rx;
+Tested on an MT8188 Chromebook (Ciri) with a ChromeOS 6.1 backport:
+- unbinding the DP device runs .detach before .remove (checked with ftrace)
+- after .detach, replugging the monitor leaves the HPD interrupt count unchanged
+- suspend/resume (5 cycles) and monitor hotplug work as before
+---
+Changes in v2:
+- Add a device link between the DRM device and mtk_dp in .attach so .detach runs before .remove.
+- Cancel the debounce timer in .detach after the HPD IRQ is disabled.
+- Drop the v1 change in mtk_dp_remove(), now covered by .detach.
+- Take the device link before the HPD IRQ is enabled in .attach, which keeps the error path simple.
+- Link to v1: https://lore.kernel.org/r/20261126-mtk-dp-hpd-irq-v1-1-0b8663980732@mediatek.com
+---
+ drivers/gpu/drm/mediatek/mtk_dp.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
+index 974c4fff6f..7730d91869 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dp.c
++++ b/drivers/gpu/drm/mediatek/mtk_dp.c
+@@ -2329,6 +2329,17 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
+ 		return ret;
  	}
  
-+	/* We need progress within the single RX DMA buffer. */
-+	use_rx_timer = dma->rx_dma_timeout && dma->rxchan->device->device_tx_status &&
-+		       caps.residue_granularity == DMA_RESIDUE_GRANULARITY_BURST;
-+
- 	dmaengine_slave_config(dma->rxchan, &dma->rxconf);
- 
- 	/* Get a channel for TX */
-@@ -310,6 +385,11 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 
- 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
- 
-+	if (use_rx_timer) {
-+		dma->rx_timer_port = p;
-+		timer_setup(&dma->rx_timer, serial8250_rx_dma_timeout, 0);
++	/*
++	 * The DRM device uses this bridge until drm_encoder_cleanup() calls
++	 * .detach. Make it a consumer so it is always unbound before us and
++	 * .detach runs before .remove.
++	 */
++	if (!device_link_add(bridge->dev->dev, mtk_dp->dev,
++			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
++		ret = -EINVAL;
++		goto err_aux_register;
 +	}
 +
- 	return 0;
- err:
- 	dma_release_channel(dma->txchan);
-@@ -326,9 +406,13 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	if (!dma)
- 		return;
- 
-+	if (dma->rx_timer_port)
-+		timer_shutdown_sync(&dma->rx_timer);
-+
- 	/* Release RX resources */
- 	dmaengine_terminate_sync(dma->rxchan);
- 	dma->rx_running = 0;
-+	dma->rx_timer_port = NULL;
- 	dma_free_coherent(dmaengine_get_dma_device(dma->rxchan), dma->rx_size,
- 			  dma->rx_buf, dma->rx_addr);
- 	dma_release_channel(dma->rxchan);
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index a5e893e45959..66d7a12e13a9 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -770,9 +770,16 @@ static int dw8250_probe(struct platform_device *pdev)
- 
- 	/* If we have a valid fifosize, try hooking up DMA */
- 	if (p->fifosize) {
--		data->data.dma.rxconf.src_maxburst = p->fifosize / 4;
--		data->data.dma.txconf.dst_maxburst = p->fifosize / 4;
--		up->dma = &data->data.dma;
-+		struct uart_8250_dma *dma = &data->data.dma;
-+
-+		dma->rxconf.src_maxburst = p->fifosize / 4;
-+		dma->txconf.dst_maxburst = p->fifosize / 4;
-+		/*
-+		 * UART-side flow control has its own RX DMA abort sequence.
-+		 * Use the software timer with DMA-controller flow control.
-+		 */
-+		dma->rx_dma_timeout = !dma->rxconf.device_fc;
-+		up->dma = dma;
+ 	ret = mtk_dp_poweron(mtk_dp);
+ 	if (ret)
+ 		goto err_aux_register;
+@@ -2367,6 +2378,7 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
+ 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP) {
+ 		mtk_dp_hwirq_enable(mtk_dp, false);
+ 		disable_irq(mtk_dp->irq);
++		timer_delete_sync(&mtk_dp->debounce_timer);
  	}
- 
- 	data->data.uport = serial8250_register_8250_port(up);
+ 	mtk_dp->drm_dev = NULL;
+ 	mtk_dp_poweroff(mtk_dp);
+
+---
+base-commit: ebb7a8dc1e74c705daffe11c2faf38ec2628f838
+change-id: 20261126-mtk-dp-hpd-irq-5fc8b6f72e6e
+
+Best regards,
 -- 
-2.55.0
+Hank Liou <hank.liou@mediatek.com>
+
 
