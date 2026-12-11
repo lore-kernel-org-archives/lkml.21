@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953098;
-	b=vCzledWVLD03AH54my60m3Lj85fM/uLFHNWQeeD3I+xdFwVVOk8khnOXRddgUX8OtX9i
-	 YVWGVhoQjVoOZa55CH5ipeFNkHgATlyZOYLQYLYt5lu5v5k8syBfeubiv8K+RLMye6+S/
-	 09CU9I5rlUw7btzPhy8WqV7AYNAlpAl3Dzs9PTRJCYsAwkyAsA4bw0DcvZZ53AJNgLZ1K
-	 jOUmOAGq9cPlAnyBtQ2fyW8EKP7knioeMue9zqssHpDoRJXRcMtSaeEhahdbQz3xO3/uS
-	 9aG76t1XAVA7Rb01edgjKKKyRdwBwY7TO/PmkRJWg36pWOLvRtMsByuQ7OeBeb26N+Q==
+	t=1796953333;
+	b=3BhCk1ixZTshSkvtt/+4Zv+XKjQwHuowVOp95m/22dS3Htanli6FBSfUDOic8B1aXQT6
+	 FE7L4n6poOLeVEvjcf4ZEOM9+xqvwDvZeZeCkulr0pkWK5z+YR3slHdxQIZWPWLa28pGZ
+	 naEgR9KJbicFrypnFfnwB68cUdFthdKs/hyj4x1Ys9fU4VKuhM4+SUnnTdF8Fh2wJ4TwB
+	 pdCWn3esFtcvxu+XJx/ECn69SqfF0OA9QgXC38KXpnY1B8UPVeQaLjGYTqHZTzOmXcCMx
+	 M3Q6AP4jGte8QlMY4nRrjzlLT2d0+xGQy11ZG+CulRaen3foTcnWA5EWgzBleJ0NqLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953098;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZZfUNpwQL4Uz/jIbbL0hVNypeQGkdj47fQX19f0PZco=;
-	b=FQyEBOasnadwIMFk8I7Bip2BMklh8IuWx/JZ+kMNToPuTJI47jmwO+C74tPGa6Xo93cP
-	 tN3KNOA8JVWIlqN5nFYKeuE/EtD+5dNdQ9HtO3uYKITJajysGObFtxdeeF+NuQSx7GD3z
-	 pkrsBCegLl7Wx3hR+09wyqw+5iy46CGo5PBL5oNaD0g0ZbaQTjXdET7NcM4wUgLL9KCzl
-	 x+Y5UZlVZuhyDsNB4uMyTT0PAn3rCZ9FovglWh90OJdI/91OgDVX/Ed3+5ckP4mTgpTTb
-	 RUnPVdzyuDWsZDb3lcLdK+1z8M0P0YuWkOYP5qhfatqiZKT+uu18NxDYZ/1H3SRpgHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953333;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mjnHlASTYhvMD+i/cTt6PBLizIuPTzRpt2LCk+dSWe8=;
+	b=Auo9awFvlGkcmRPG+yAdcS1x4ChkncX4qX676K+PLZ+pTkQ6ywNRB/uwEqEHxGRgDJhn
+	 yXzsi2T0kwu6bb59r5SyVCg6pyO8RpBZocMZWRE/ag3TEHfM5rrddP6f2wnO/bZSpQU3t
+	 ajd5yF7AaG2hlmrks/ZsxvPUiqNAbHSKwai8OeKKe2LBL+KNEIh3K28PdP6Py8o9awtBm
+	 7/d7Pq/HRf5n4DooQ9i7WxRhFgTZXH7eRJlrOrAZDr8gthPxWGIu5n3QZWtOSHvu+MnBy
+	 2rnFvZspSfLB2fjjMEAiNqZ+X/NomIr9PR7rWxM7WP6wdIvEUfXJ6DgtOXbKSngHo0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2SM4fBPV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9piiKEF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D3E606A329;
-	Fri, 11 Dec 2026 01:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC06606A327;
+	Fri, 11 Dec 2026 01:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2SM4fBPV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3F9A1F0093B;
-	Fri, 11 Dec 2026 01:38:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796953097;
-	bh=ZZfUNpwQL4Uz/jIbbL0hVNypeQGkdj47fQX19f0PZco=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=2SM4fBPVnUBHFWuxShaAToFXOC07LtoWzgIAA3/vYrHEm8GU3/epyHWas2A+nVUWu
-	 S3PrQDSTn1eIqHGMWlm32k5v34hUv9IUC7O/tiIecNo9qG0VbynFDwVctsLUKu7xey
-	 841I9RBnDd72aFg53QL9p/YQNibxwGYtozYKRvyg=
-Date: Thu, 10 Dec 2026 17:38:16 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Hongfu Li <hongfu.li@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt
- <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, Tejun Heo
- <tj@kernel.org>, Michal =?ISO-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>, Shuah
- Khan <shuah@kernel.org>, Mike Rapoport <rppt@linux.vnet.ibm.com>, Haifeng
- Xu <haifeng.xu@shopee.com>, cgroups@vger.kernel.org, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Hongfu Li
- <lihongfu@kylinos.cn>
-Subject: Re: [PATCH v2 0/4] selftests: cgroup: fix error handling in
- test_memcontrol
-Message-Id: <20261210173816.eb13aca920d4051e2ef3cb43@linux-foundation.org>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
-References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9piiKEF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156E21F0092B;
+	Fri, 11 Dec 2026 01:42:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796953333;
+	bh=mjnHlASTYhvMD+i/cTt6PBLizIuPTzRpt2LCk+dSWe8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=M9piiKEFfDeltujml5xZBU/jxoGiCgQpffV0skoi/g1EceFmlTlo94XgGxtd8mC0H
+	 KVweUL2PYnQ9KuBsFi2c2eK4RiQVHTtfyoFeueU4+J+W/BJW05EcBr1ynsgY+nX85c
+	 VGDgqlk9Yh4uePoAVaP5lwOeaM1ljlhGc4WC6VSJyHpnUy7BYbXNmP4VS9LDPA1O8F
+	 f9JiWJ/yestyoRp+F1t5Xmf6U0xtQcZ1bAa+9o8gD3/ajD/5kLjXqmw5jHOBfE94CG
+	 /Hh6MyKGmeSfAVccjBAmEnBTbqiZDk9OIClTBU7wsrac+z0g3h9RUXN6BQhaBnifC2
+	 VgY+JlYHpJqKA==
+Date: Thu, 10 Dec 2026 19:42:11 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-mips@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, Alban Bedel <albeu@free.fr>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Antony Pavlov <antonynpavlov@gmail.com>
+Subject: Re: [PATCH v6 4/7] dt-bindings: clock: ath79: drop ATH79_CLK_END
+Message-ID: <179695333124.110117.2795360378371511535.robh@kernel.org>
+References: <20261208232309.156415-1-rosenp@gmail.com>
+ <20261208232309.156415-5-rosenp@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,20 +63,22 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208232309.156415-5-rosenp@gmail.com>
 
-On Fri, 11 Dec 2026 09:23:58 +0800 Hongfu Li <hongfu.li@linux.dev> wrote:
 
-> This series fixes error-handling bugs in test_memcontrol.c. When a
-> read or a syscall fails, the error is lost and the test reports a
-> pass, hangs instead of failing, or fails for the wrong reason. 
+On Tue, 08 Dec 2026 15:23:06 -0800, Rosen Penev wrote:
+> ATH79_CLK_END only counts the clocks for the driver. No device tree uses
+> it and it is not part of the ABI, and it would have to change whenever
+> a clock is added. Drop it.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>  include/dt-bindings/clock/ath79-clk.h | 2 --
+>  1 file changed, 2 deletions(-)
+> 
 
-I see no problem here ;)
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Thanks, nice easy little fixups.  Added.
-
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Does this guy ever sleep?
