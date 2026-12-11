@@ -1,73 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960635;
-	b=eFYp/7xQnGU1ehhgHfEZXW7PByiM7sE73eC/p8EVNEKyikAdRXkhbrde79BB8nSF5k6D
-	 VpajMOF1F/2qOYMuy5e+z/L7clxATpVno2lk99o8s5uGcv1GAprOzRw/Ypil/Za408tms
-	 sjS+68iHep5SBFcTeOtx/FAs0YoC9NObcCkcOUNqKdADQTEfFy5Ip38IwTjAkn98sMY8Z
-	 WnodpQtFvT/zlCxjRaeewi/vgiNs6FYD+ppstwmDXVU2TToPTUZ1UyOe2klzna0cC6aqR
-	 //XAI8Sa+x8FpUiHaBIp7x/e+89lAJFtgOoUAxnD9yZ1J6vF+uFrU/yPMDhnr2qcTsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960635;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qbY4sge/baPOAQZQ9pkifZ282BrN8Ipfhncwnve8/bY=;
-	b=fL/cpOuIAkId4hkK/UfelV0J9FAqwS1YhxlUlJKr0/XEdVFryp+TmxIG0WYo5UFguh77
-	 X0u7LqKOF5Wh+mb0Qmz+2Fi202nX6KdjxP36x3x7/3RRAhTwAd/FSz3aDHZqy3Gz1bKSR
-	 OazOPrw1mmd/2IGOtUC9gNbRgOUQqo8E49NYrfLCuHy8OaWOECHwrBfRnKfHa5BGv9qp4
-	 +KfZ8jgUk6VUdDrrPtWO9wh6yjYfMpR3uja7s4KnmGpydgHZSmTCRj+Tp9iYiKbSCEnYw
-	 rDLzLLNxVE8kzNNFdrBUvMpRjqqHdJWfvPWlpiWAzzSQ95KddAkgitDpUYutWtQnqPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pb9TbW2Z;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796960715;
+	b=5Kv22My6dL0HkTXdG4HXMBE0b7BRh15RdXsgjIAuOnhYxxX40pMuDWI11jdfx8hoY6vT
+	 0Wi5DcflY4vnD8v2tfFM2LLM5t5uX45G57Eo6v6oN9G52MzCnMFVnY3UiZMHXoN0iqtS0
+	 CKtgZM8s8owH+N6hk7bwztkSW1ApxK47IFdkMzQfy4RX9BSYUncTmQcGVAdQCR3p5xMbt
+	 dY9t13GJAMVxfjhqCYK564CfNRCQGAGJYTY99iuk0pOrJzN4u+IZccA7qznyur6jFmmOP
+	 JnhMn26jGkv2Fd6ZfBVBRiHrqYbORyCGF7C/38OaS/CLEHaMr3VxbWtopYvbWAhUDVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960715;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NDW2PiA+gQYWJF9zcgP+ZufewpKqyvCAE02YTTuWT4Q=;
+	b=3CW2PHZBIz6EfR6bgtgmz6mZNNB2x6ftv0mbfe/XkxEA3FgGIug8BpFdC06InGC49Gyp
+	 a3+2Llwu79WP5RNBFB4nhFaEnbBd5Xa7x+1wTrqACkww8nOC7jfzrNGl/YkSZwhPgSXoH
+	 SSK4eszjsp2MSNcrBdPJM77ZfiQYuAWbh5dFTskZSLFQEwZQIFVJWMEodm/dKPDn7Hyxp
+	 7YjgCUZqOAnS9QTc70/xPuofWF58YqsNd2ZX3G1Wtq1fK1gq3SvyiQy8CwOcwrwbFB8WD
+	 LJRCCZw9PAuaxkm6d/rURou7T6iCvp5AOPKA9BUBRl02V8OTVtHbdHs0q4MneZxr3ow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=alUrjxVt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.70
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011070.outbound.protection.outlook.com [52.101.52.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F0C606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:43:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F0C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FA8606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0FA8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pb9TbW2Z
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796960632; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=qbY4sge/baPOAQZQ9pkifZ282BrN8Ipfhncwnve8/bY=;
-	b=pb9TbW2ZcMdG0ruacXaOMZlHMgR3BIcE1VQaDQLXK6Pjt1E7pzkIlfOW4mmj9z6AuOwyyk9CSyruJHHTJmI9ew8287OOCIgIg/FR+ZymcP69WGvaFQYmiL3bJTGSR/oLHs300iBQqlfvugwfg4p/fnuFKT8CzpeWaGoXA2k2GjA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R591e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=19;SR=0;TI=SMTPD_---0XGyHaV._1796960624;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGyHaV._1796960624 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 11:43:52 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: Fenghua Yu <fenghuay@nvidia.com>
-Cc: Reinette Chatre <reinette.chatre@intel.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Dave Martin <Dave.Martin@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Shaopeng Tan <tan.shaopeng@fujitsu.com>,
-	Chen Yu <yu.c.chen@intel.com>,
-	Babu Moger <babu.moger@amd.com>,
-	Drew Fustini <fustini@kernel.org>,
-	Vikram Sethi <vsethi@nvidia.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Newton Liu <newtonl@nvidia.com>,
-	Richard Cheng <icheng@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: Re: [PATCH RFC v3 00/15] arm,fs/resctrl: ARM MPAM memory-level MSC and CPU-less NUMA nodes
-Date: Fri, 11 Dec 2026 11:43:41 +0800
-Message-ID: <20261211034341.2354907-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261109212427.1409204-1-fenghuay@nvidia.com>
-References: <20261109212427.1409204-1-fenghuay@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=alUrjxVt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mrvdfMJnvoHcCXoH7lty+c0ZDF1w+xHxAd2ieG5qse9H+4/XXxR8db4QzXRork590XxGuJDDjIvhsEKZZcrC8dDRQfel7XNOuFlZ+DuEBliUQ7eIgnHqpstaC5SOdbNMbugt1OuQ96mcbPmXM6SboYzemPNY+7kX4Ju9KGyzsFTnvtAp5YmVP31ldup2p3A1N+xgiXtDWIcYICMA/T4DM/jixezoZj01XF27e40p1IXdwKAlGrW3t/evYkrTKGyX+t2AuxiSgCqlnRpp/bI4n24Z3huJ3zkX6Qo8QLz04RtPx8w14IsgzRkDHx+7LfcqAj1m9Vj/9/o/VQdgsrD1pg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NDW2PiA+gQYWJF9zcgP+ZufewpKqyvCAE02YTTuWT4Q=;
+ b=kracbsQqsXaSoG0YnVLIXBT2fjfzInoT/LT773o2MBNGbeGpQXS9H+gqFlJJxcvwF7CcbKYwScli4VUBUJNw/r0Jo+EHqe9wZCAb9DDOcdG6/IGPL6w/WKDKnu9BFyrZmc6tkVD9vU6z/iq0HoOKNV2wHPWOPijr0RMOfQR+ItRHMlT3ZMvqgA+u4rZ628JR801l90Rekg1DvQbRJvZQEEXc2y02QDaeD1V5FL5HcDd5svWD8+eZ2XMIdTsDTQbO9aKY2yjDsnt8PYY7bhGKmQ1kOIgcAT4VchGOSR3UkKFa0qdskVJp9Epqm6jJN3frk0+UN+jRGathrvJp3TGhRw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=intel.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NDW2PiA+gQYWJF9zcgP+ZufewpKqyvCAE02YTTuWT4Q=;
+ b=alUrjxVtB/Mp73aRtvLSHjftNVNBZQYA22loekJmmsmDV/sy6XfsUYlf5tX6Q5FOVCFH3X5RjOr5C6k2HLn6JJCqgdWTPVUp1Q20HmYfDPGTt1OuxjXyxOlUhGJ7JZLE0OznurNXzgFjyj87YUcy3If9bRjuMrZTJwU7h3dFgcRgzTzwNNxBzCZwm0KlDXw0/DWcMuiK+XXQ7xptxh2bWn9HIuwqMHQO7vcouX/TXeZoCEKHArLbKt7u4z+v1PMt6IXo2F+g+69tIY0YpdfVlP/g7pHhnCV2CMogsDshusUPQcyGn0aymnbI+qzMajFoX5QnHMe0M4afAhqSXT4+7A==
+Received: from DS1P222CA0019.NAMP222.PROD.OUTLOOK.COM (2603:10b6:8:44b::7) by
+ MN2PR12MB4045.namprd12.prod.outlook.com (2603:10b6:208:1d6::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 03:45:10 +0000
+Received: from DSM2EPF00000011.namprd02.prod.outlook.com
+ (2603:10b6:8:44b:cafe::a1) by DS1P222CA0019.outlook.office365.com
+ (2603:10b6:8:44b::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 03:45:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ DSM2EPF00000011.mail.protection.outlook.com (10.167.23.11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 03:45:10 +0000
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 10 Dec
+ 2026 19:44:57 -0800
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail204.nvidia.com
+ (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 19:44:57 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Thu, 10 Dec 2026 19:44:55 -0800
+Date: Thu, 10 Dec 2026 19:44:53 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+CC: Jason Gunthorpe <jgg@nvidia.com>, "joro@8bytes.org" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>,
+	"Danilo Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
+	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
+ Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 2/6] dma-mapping: Let a device declare that it reaches
+ private memory
+Message-ID: <axtxtaRzSeC5YzjR@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <53daeafc85d0476b3add7cbaf897db1e935b658a.1796069375.git.nicolinc@nvidia.com>
+ <CO1PR11MB483500FCCBAA5A8C6EA103F48C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <axmgpw2mGQTuc8ER@nvidia.com>
+ <CO1PR11MB4835093106EDF101482167D28C532@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,41 +129,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <CO1PR11MB4835093106EDF101482167D28C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DSM2EPF00000011:EE_|MN2PR12MB4045:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2dd4d746-532d-4e6b-37b6-08df573927e8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|22082099003|18002099003|10067099003|56012099006|261021135927099003|261102123227099003|261022075727099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	QmNvlnW3m4IFgE65pR+Mi/BVQFV0VQ9qiTGRqc9MIHffZDC69tVDkgxwe6pcANUy9170tll+US6qoEkyIp/VQc0NAjtci8Wy62Ppx93gl+sefaf4vICXnnYvIWXnr0uOaC7fbanMCdSX1BdBsl1FGCX+ozfr1MvgsnC8LsMxcXcV7Gtd0rcn4r/xrRmUyB7/iHl0tGB3nv8E++bYgV4cvJc8EUuOXv7VElWYrkMSFcvmRFZjtFZ4jgW1gMOJoeVOVqf1NrjRl77IA/ay5k0x6E5JZVEQW9Xfg53dGum/LrTQtFwVpluT5wEEkYTkcuGey4ClB6zBS574Jfe7B4GbHw4d4Bx3khl4Joia4TAI07w9U/D6WQeJbNJ7mejdP9oq1rFVSGM2iNczaSg4D+jdnEoUyugmqdKNEdE+kIeyey6lnC4uwTjgvlHJoguqr4FknbsdesxtG3DVtHYHLwPppYRdqpCRECGSzlH/nYU85igZEF3nyOpcA85YaIb/xKhQCaAdNOqOC5dB19MNp2am8eswEsKSALtny4pBEbMHidNgBIWNsDmKnfOYyLht6YGcCxNEECsS5aDQjNG4TJRLq40E1PfvX8UuLj/4R5kdpJln/aHV4s7AwI15xohMaLzBktcJORUXtPriWLBzkN1iHHsl/Xr+59X83ae4Insh7O5GoMiyzynVXHjzASwQ3V1jFX77cS2lFuI91YY0NOFPjw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261021135927099003)(261102123227099003)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	JdXFkUTguU3KafsfGlA6BmsMB3YQTJ4NASUKPiMNz0UFd3vSDv83tVfKCm8pHC5SOovFpEzHwknvrNyA1A7Q/p++9d/1g6TajJ58oKf6QFiaXMlcz5nFxuTzCxb8WRJBZ/Z+DH+GE4v7dHqbsK+IE7UZTALd/CfLKkb+abBPTAuB44aAKqGfvfIMLC7O1qaeBlOaZVFCiyGrmq+XlwwfUBantAZOvp9OwFtEQHwgzmSfOh+H7u4JOBzXwbtD9ddJOTZYQCPB5ITw3jQ4cvpQM1A6GMgNLEbPz/65qQ+6RPCxjjbQvUf1V/YkljUMAhtr/76i8b6uPo/1b9Xc6RVQQVtyVFWcUpfLClVyKO7savHZTBJzJJF6jDIjJQz0IkkdEfV70yCBY3GSAnKLIgYjh39k5Z9S8gaWQJR7ZIb7m8R3cVD6IJESnTh+svEdwWVt
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 03:45:10.2690
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2dd4d746-532d-4e6b-37b6-08df573927e8
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DSM2EPF00000011.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4045
 
-On Mon, Nov 09, 2026 at 01:24:12PM -0800, Fenghua Yu wrote:
-> On some ARM MPAM systems the MBA control and MBWU counters are backed by
-> a memory-level MSC rather than the L3 cache MSC.  A memory-level MSC is
-> represented as a NUMA node, and that node commonly has no CPUs of its own
-> (a memory-only node that still participates in bandwidth control).
+On Fri, Dec 11, 2026 at 03:18:44AM +0000, Tian, Kevin wrote:
+> > From: Nicolin Chen <nicolinc@nvidia.com>
+> > Sent: Thursday, December 10, 2026 2:41 AM
+> > 
+> > On Wed, Dec 09, 2026 at 06:00:21AM +0000, Tian, Kevin wrote:
+> > > > From: Nicolin Chen <nicolinc@nvidia.com>
+> > > > Sent: Tuesday, December 1, 2026 3:34 PM
+> > > >
+> > > > Inside a confidential VM the HW controls how the DMA translation works.
+> > It
+> > >
+> > > which HW?
+> > 
+> > Hmm, it's just the confidential HW. I think it's quite clear by
+> > reading through the entire paragraph?
+> > 
+> >  "The state of this HW control varies ..."
+> >  "It reflects the current HW configuration ..."
+> >  "True, if the HW allows the device to DMA ..."
+> 
+> HW is too broad. Can we just use pIOMMU (though there may be more HW
+> pieces involved in root port) given the latter part is about DMA translation?
 
-We have observed this topology on an NVIDIA Vera system. The L3 class
-provides CSU occupancy, while a level=255 MEMORY class provides MBW_MAX
-and nine MBWU counters. It has four components: two have local CPUs, and
-two belong to memory-only NUMA nodes and have empty CPU affinities. The
-combined class affinity covers all CPUs.
+OK. I'll update it to:
 
-With current mainline, simply skipping empty affinities in
-topology_matches_l3() is insufficient. traffic_matches_l3() also rejects
-systems with multiple NUMA nodes, and first-match domain creation does not
-represent overlapping borrowed affinities correctly. We therefore do not
-plan to use a local continue-only patch.
+Inside a confidential VM the physical IOMMU (pIOMMU) controls how the DMA
+translation works. It all boils down to a single bit, so either the vIOMMU
+is bypassed and only a bit of shared/decrypted address space is reachable
+or the vIOMMU is used and all address space is reachable. The state of this
+HW control varies per device and is an input to the DMA API just like all
+the other DMA parameters, and defines the rules for how the DMA API builds
+dma_addr_t.
 
-Is cpu_less.rfc.v3 still your current version, or do you have a newer
-branch or a planned respin? Is Reinette's controls_rfc_v2.4 still the
-intended base?
+> > > > + * @private: whether the device can DMA to private memory
+> > > > + *
+> > > > + * Called when a device is known to be able to DMA to private memory.
+> > > > + * For architected CPU integrated devices their kernel drivers will
+> > >
+> > > still no idea what 'architected' implies here and why CPU integrated
+> > > devices are special here.
+> > >
+> > > > + * self-accept using a driver specific validation. Other devices will
+> > > > + * have a userspace managed process.
+> > >
+> > > 'userspace managed process' is vague.
+> > >
+> > > > + *
+> > > > + * DMA mapping must not be active when this flag is changed. For CPU
+> > > > + * integrated devices the driver should self accept early during probe
+> > > > + * after validation. Other devices have this flag set automatically
+> > > > + * before probing.
+> > >
+> > > does 'other' include *non-architected* CPU integrated devices?
+> > 
+> > I reworded to:
+> > 
+> >  * Called when a device is known to be able to DMA to the private memory. A
+> > CPU
+> >  * integrated device, such as the IOMMU itself, does not go through an
+> > IOMMU for
+> >  * its own DMA. Its kernel driver will self-accept with a driver specific check.
+> >  * Every other device, like a TDISP PCIe device, must be accepted into T=1.
+> >  *
+> >  * DMA mapping must not be active when this flag is changed. So the driver
+> > of a
+> >  * CPU integrated device should self-accept early during probe, after the
+> > check.
+> >  * The driver of any other device never sets it. Once such a device is accepted
+> >  * into T=1, the core sets this flag for it before its driver probes.
+> > 
+> 
+> I think we really need to find a better name for CPU integrated device. There
+> are many devices integrated in CPU going through IOMMU.
 
-For a fixed-boot experiment, do you recommend that base plus patches 1-8
-and 10, with patches 9 and 11 additionally required once hotplug is
-included?
+Perhaps we could just drop the label, e.g.
 
-Is MB_NODE/mon_NODE the intended ABI for all such memory-level MSCs,
-rather than preserving legacy MB/mon_L3 interfaces?
+/**
+ * dma_set_cc_private - Set whether @dev can DMA to private memory
+ * @dev: device whose DMA access to private memory is being updated
+ * @private: whether the device can DMA to private memory
+ *
+ * Called when a device is known to be able to DMA to the private memory. Some
+ * devices, like the IOMMU itself, do not use any IOMMU for their own DMA. Their
+ * kernel drivers will self-accept them with a driver specific check. Any other
+ * device, like a TDISP PCIe device, must be accepted into T=1.
+ *
+ * DMA mapping must not be active when this flag is changed. So a self-accepting
+ * driver should do that early during probe, after its check. The driver of any
+ * other device never sets it. Once such a device is accepted into T=1, the core
+ * sets this flag for it before its driver probes.
+ */
 
-We can help with fixed-boot validation of the resulting topology on this
-system. We have not yet tested the RFC and are not claiming hotplug or
-production coverage.
-
-Thanks,
-Jiangtian
+Thanks
+Nicolin
