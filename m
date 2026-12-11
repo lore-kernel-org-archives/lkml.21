@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947775;
-	b=4SvdYDHKQ5pPZ7UlazgTtdtbhM3M9O4xjB1hNwFg4BgNA08WvJsKwZxX8BuBwZIfZyE5
-	 RCgisPjLZvaAQGRWrY6hwqsrZ32PttCXG9mecnb+2xcrZkjTnB4LOM6VkDPBmev5JUe9y
-	 A+R4eiw6jeyKfUvESNyhmyWqxiQZbwGro3iHEQXHEae2A3oXy6i2+05fM0eOMIDU2I343
-	 10R1wuFTJxDmaHDEG1UZWZPLbb7Q5CBiKLBfKO6WpNlvNjIQO47qDdyUiW2p4QFjq4yYb
-	 XZWi4CrSWZonWzhj79Bi6CTvUGPWymYd/2YupeuoBnM5K1AD/p3PNJRMM9iijY+2iyg==
+	t=1796947974;
+	b=Tr3imBTL2nGs6v31RHuhe+KgvNOpFMcE1WV8LT6BCkYTP3SJLw/BTmateXwmVfG6Gnn1
+	 Tk+1jdnP+PUehAPsYXl298JM94G8uPjmGgH29spMEqxrWZzpi+uVJUChFjhkH0vso+d2Y
+	 8BMbKuitih5WP9rUyavLO7crfXWRBJWaDeLvV9ifdDS3so7Qgh3c2lbXIme1diNxKtO+c
+	 CCsz1TydlgD+T1HCoxVnl3EWgrclUtv9eHePaaVTIMu21z1GgEetg7cV8TH0purg/Mpk3
+	 voHqYutr3tkEdNDIdCKANXVoBbh2+FRWRp3Isw7GYOFhT06doiUDu6YTc0BEBqHlAnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947974;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=g8z3khNQCS9EljbWtB1Acvd7AjADKVMs4r/BPitFa08=;
-	b=16s9QpF7UxE9ZFtIOLtHnMd00del5/lKyxiMN6aYoLc85UcEHEIr0wByFvjEScKQLWFB
-	 As+c8NqHCBW9J6oO/XkqwLyKyi2cV0ge7rJ+BskM6yFhFG+M2DcBEsu+OEQfC4mr5G77D
-	 oxSHV+HrbRQ+1rQ7l9nNaEUNObL7aNK8XCyBwhODTQfqJuvsVmW4r43oUK3V4pXjoFKLZ
-	 5wgwWxpjM+l+OGpxDShUwLHugXvno7BW29C8vICFt21Fk+e85IH3tTIV6qfjayFbEIhrX
-	 ZRV5nplKPQmDVfjqRp7e4SZow31X3KObgoM5qGcjx9ayYwJupOnzMfX/LDtbPWZ5jug==
+	bh=wMANJy4ZoYVEetg3TkR6uJ/XIvokKdVgSEP5qu6uq4I=;
+	b=tXaYm1F7lADcsCBy3aBixov4JE/bmIncOCUoF8+dPZnT0x6TbwF6xvZBI/G14c7iShO6
+	 L8tVhfJtxYEkLajrt3GZLgO81RJ0YPezDGxFjTYqTsHmb1qXK66IZrG+neMyjMtHjwzC7
+	 syXX8QMZgrl74O2J7xmtk8z3uaugYPCd33g7zLpNhr4w0iLJwn2IxqGhCiP9wJrOAch6/
+	 TxeHZfkRh5FvZRajKwE9NIk7QRTXUqULz5X0IR2e1FcSoMau80kont+b8LJsVo1CSVANV
+	 bOiB25lwOVbYsfcr1fzd1fvb9wG34XaWsF9BBOW1ij3ZaJfjwJQkK6XitPLBYXmDK5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=NzkD+G1M;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=OCFvt1jY;
 	arc=none smtp.remote-ip=192.134.164.104
 Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF02A606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:09:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF02A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A7DD606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 00:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A7DD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=NzkD+G1M
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=OCFvt1jY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=message-id:date:mime-version:subject:to:references:from:
    in-reply-to:content-transfer-encoding;
-  bh=g8z3khNQCS9EljbWtB1Acvd7AjADKVMs4r/BPitFa08=;
-  b=NzkD+G1MVPUlsYwBb3Lig9PP/l031+HCNY61WluPyeG9TXsEpv4zlPWZ
-   JVIAMjvjCw3n/3qZ/s6LSdjY2KYatYbU7lQFOqPUhdXR3nipz29i+c/j9
-   qoqjKxpONPQfh5bqTVr/n4bYwsCO5O6aW71dnhAPqyLi5e68tiWvL4pMS
-   o=;
-X-CSE-ConnectionGUID: hYlp6FpNTby1FloTLJhGzw==
-X-CSE-MsgGUID: +ytDbRiiS3SniGXL48CWqg==
+  bh=wMANJy4ZoYVEetg3TkR6uJ/XIvokKdVgSEP5qu6uq4I=;
+  b=OCFvt1jY5D4I7Mh/eOWN+INWzgASvbwp5xB9ThBvz4JnUXWbkv+q2O31
+   9Bmhx9CWJZksE9qChi3utdiCUiw+pfYlrnX42HW8sdZuXMbx601oVx/gl
+   JJkOST3GZzjNJ6U2g/9kG1Dp7aPvc1VEqB6uLFHETfWKcIIBeIaXFk54/
+   8=;
+X-CSE-ConnectionGUID: kr1x7jEHROSRb2W7sRUkIQ==
+X-CSE-MsgGUID: WygeuPlnSy2vsKf4/ltJ4g==
 Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,91,1794870000"; 
-   d="scan'208";a="165361804"
+   d="scan'208";a="165361897"
 Received: from unknown (HELO [10.20.176.145]) ([193.52.24.23])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:09:30 +0100
-Message-ID: <a2a6beab-94ac-42f3-9d0b-de83d9ca358c@inria.fr>
-Date: Fri, 11 Dec 2026 01:09:29 +0100
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:12:51 +0100
+Message-ID: <1c85686c-f017-49a0-b6c9-feb76b51e1ab@inria.fr>
+Date: Fri, 11 Dec 2026 01:12:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,61 +61,77 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] sched/topology: Claim sched_domain_shared by span
- weight
+Subject: Re: [PATCH 1/2] sched/topology: Preserve shared claims for single-CPU
+ domains
 To: Valentin Schneider <vschneid@redhat.com>, Ingo Molnar <mingo@redhat.com>,
  Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
  Vincent Guittot <vincent.guittot@linaro.org>,
  Dietmar Eggemann <dietmar.eggemann@arm.com>,
  Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
  Mel Gorman <mgorman@suse.de>, K Prateek Nayak <kprateek.nayak@amd.com>,
- Tim Chen <tim.c.chen@linux.intel.com>, Chen Yu <yu.c.chen@intel.com>,
- Davi Chaves Azevedo <davichazbh@gmail.com>, linux-kernel@vger.kernel.org
+ linux-kernel@vger.kernel.org
 References: <20261203125235.180354-1-keisuke.nishimura@inria.fr>
- <20261203125235.180354-2-keisuke.nishimura@inria.fr>
- <xhsmhcxr9nj92.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+ <xhsmhfqw5nk42.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
 Content-Language: en-US
 From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-In-Reply-To: <xhsmhcxr9nj92.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+In-Reply-To: <xhsmhfqw5nk42.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 2026/12/10 18:22, Valentin Schneider wrote:
+On 2026/12/10 18:03, Valentin Schneider wrote:
 > On 03/12/26 13:52, Keisuke Nishimura wrote:
->> @@ -70,17 +70,14 @@ struct sched_domain_shared {
->>   	union {
->>   		int	nr_idle_scan;
->>   		/*
->> -		 * Used during allocation to claim the sched_domain_shared
->> -		 * object at multiple levels.
->> +		 * Span weight used to claim this object during allocation.
->> +		 * Distinct overlapping spans (non-NUMA) have different weights.
->>   		 *
->>   		 * Note: between build and the first periodic LB tick, which
->>   		 * rewrites the union via update_idle_cpu_scan(), readers of
->> -		 * nr_idle_scan may observe the transient SD_* flag value as
->> -		 * the scan bound. The flag bits are small positive integers,
->> -		 * so the effect is just a slightly relaxed scan bound for one
->> -		 * window and self-heals on the first tick.
->> +		 * nr_idle_scan may observe the span weight as the scan bound.
+>> A single-CPU domain may temporarily use an already claimed
+>> sched_domain_shared object because the domain degenerates later. If it
+>> overwrites alloc_flags, subsequent CPUs in the span of the original
+>> domain can skip that object and claim a second one for the same span.
+>>
+>> Keep the existing claim when a single-CPU domain temporarily uses a
+>> sched_domain_shared object.
+>>
 > 
-> That's still for one window, and still self-heals on the first tick right?
-> If so that should stay in the comment.
+> I thought this was just a renumbering scheme but AIIUC this fixes some
+> actual topologies (I think only through hotplug but maybe some cases exist
+> out there). Showcasing one such topology in the changelog would be helpful.
+> 
 
-Yes, that is correct. I'll keep and tweak that part of the comment in v2.
+Yes, this fixes an issue that can occur when hotplug leaves only one CPU 
+in an LLC. I will include such an example/explanation in the commit 
+message in v2.
 
 Best,
 Keisuke
 
-
-> 
->>   		 */
->> -		int	alloc_flags;
->> +		int	alloc_weight;
->>   	};
->>   #ifdef CONFIG_SCHED_CACHE
->>   	unsigned long	util_avg;
+>> Fixes: 9e005ed21152 ("sched/topology: Allow multiple domains to claim sched_domain_shared")
+>> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+>> ---
+>>   kernel/sched/topology.c | 6 +++++-
+>>   1 file changed, 5 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+>> index 528897a58aff..c9f91da1462b 100644
+>> --- a/kernel/sched/topology.c
+>> +++ b/kernel/sched/topology.c
+>> @@ -2977,12 +2977,16 @@ init_sched_domain_shared(struct s_data *d, struct sched_domain *sd, int flags)
+>>   		sds = *per_cpu_ptr(d->sds, cpu);
+>>   
+>>   		if (!sds->alloc_flags ||
+>> -		    sd->span_weight == 1 ||
+>>   		    sds->alloc_flags == flags) {
+>>   			sds->alloc_flags = flags;
+>>   			sd->shared = sds;
+>>   			break;
+>>   		}
+>> +
+>> +		if (sd->span_weight == 1) {
+>> +			sd->shared = sds;
+>> +			break;
+>> +		}
+>>   	}
+>>   
+>>   	/*
+>> -- 
+>> 2.34.1
 > 
 
