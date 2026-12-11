@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997415;
-	b=p0x+L2FqAqCSBBPD3U/OBRMYGj5ddc+LQteAOmeBaTbujpcfqiIKDqG1niX+tK9wlhkz
-	 OWYObnK5iIGVcTCwjgyNeOdoRmDDZ9L+ZjPM8QnMTl3awjg9M+in++gJa5Ft1urEFtKLm
-	 zragLz1B2ZEaxY+2IxkQESRlSt/MIvAKN6YvyTFLLbWP9mFTGv1xqaVYsn4dyY5wt78rA
-	 xs3EEoyw5AnuxvOQ9cHexnPtnWCsoxmxMVGKoqQGgC1IBb39sA9TYVQSUqt6PYogMvPfi
-	 Vo9fi9KkvEby2Jfs3Gz52MzhDWny6U8G4bqhsm7tPXidDw7SCkTw/30lGRG4pJSV3Bg==
+	t=1796997420;
+	b=U3l6QXj9i63VwCw5uR0LwUf4GwGC1NTXE55wtFkVV+c6r9Ah8zbXtLA9KwWmcV7/ChqK
+	 rS5qdy/ujn+H7UhuHOD8Eicijzmu/RgE6Inoef5GOSP1so6MnGuR4FSWyFWrehCNowMqL
+	 iGDIPYJTyARG2ndpRMg+CpF3dYVBz7I96EwwQo7H87VhwjGCTYHbQc7uqJUkpyZPefTpJ
+	 imEaHreFNQE4MyUcS3YLrp5Vyj7d0IsUUm3O22+/23oS1H1wgBiVg5zvQ8Ye4x1b28YHj
+	 wuDiIYC9fOiKKhXJbPegl5d4xL5KfMxDvqY6QJ7fACyAw6CHKXUePI6+cYYA3u6FEuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997420;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=msuHfBc5sJG81B/FW1sZPuAbQ1TVGthurkXETgUHqpY=;
-	b=aU7joxjlYjlhj/Ub1kFRKA7YPXel9/SQjlpAFaiPhmbss4H4bZx/7Db86uT74UVpMX9E
-	 /xv/QAJsxiOZnpKX0INuJARO860M5vxkRPj8nYhrpp3aAAM1Z9ihMIOGN0q7MTVtx5twS
-	 G5uc40me4hcomofnu/uVghugTffJiZ1smnPNieF+UPHca+KpgdFIbuwWxsbtPznev9oLD
-	 oo6nVJcp6CW0xhCVCTIM5usPeOJhD6zzVGFm6rnxJr3qhEZYb7ctz3wFeXZQHF29lSl5e
-	 c3QC9lsiMS5BGGlguAhjD69LItOXiS8pljoQlNyP50IDamXO00Utc8Q2pTwv9qppmfg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xKg7+z4ITw2ZZLGiDBaUxbwxfRRlDFOhlKvuivypz30=;
+	b=jhEwj7r9l8ntCyMPWCn/SyJ8AGICM/p1WKv2TBwE+qLfCnCHXnwl3EaTHsJBTHK92XJ0
+	 CYw5EazvcWeZRecziwrY+MxTVw8vIl/UFh2P176zD/NmtccxltYf0qgKfoGl/8BFR0Sm3
+	 gAKkmYmChup8NBoLRx+yEF0QvtrGDTxMzVrkLHM3dghx2EG3+flF3CUlq3Ty0FTapFnKe
+	 LgCTOzCUvwtNw7Okv3cq5crTE3GKrtkI/ahnbVmZn9129cGSfNWLJLPvNcDIaBKgoZO4I
+	 FA4ZlBnezIDW1CR34hqaH5J/p9/nJf+CxDwAyhS4bxZ9pnDONOs1lq4dg+A7jqufMqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ho/V+Nqk";
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reXN7COF;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BE606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B9BE606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1FB606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C1FB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ho/V+Nqk
-Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f1900fdf04so3172615ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:56:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reXN7COF
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so1369350eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:57:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997415; x=1797602215; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=msuHfBc5sJG81B/FW1sZPuAbQ1TVGthurkXETgUHqpY=;
-        b=Ho/V+NqkewYwIlCLsRCzxWwq0vMZec4O0UEH0dvJG2wrFPi6T/PVQ4eaJ69L6nv7P2
-         2rIyVr3aiHuM8KOdZStMgOmsAKQ6Mago5m5ahgqfLFMiLwhHVA+l6ZsWuXIX+Cv4RUSZ
-         d3rOkUKyjrBKGa9uNEthjfCrGAgYq/+ekexCWd4I2rrAkZ6FGB7WJRdnwXT5ISjaoO0T
-         nPwiZ+szY8zz/xtuUuVvAaKsAepf/2ls1bqEdbe0ufJyK4YJeUHG6WHn1rYrwIWlw3C8
-         JCqTVtom2BmqKER57RsKjHqYHzcIr28oCloIPLPHONKyoxoVSohi+6ZSdXPkXBuY2ayC
-         CxIA==
+        d=gmail.com; s=20260707; t=1796997419; x=1797602219; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xKg7+z4ITw2ZZLGiDBaUxbwxfRRlDFOhlKvuivypz30=;
+        b=reXN7COFimWQRo3yEaQ4ML8mg29nWSPD4DoHpsfcgIDzOGIdnZ7kJvjyml6/65M4gk
+         wcVX0Zulxdvj/SJYM6Qv27u7b560zJbQ883H2dxdl4FdcHNFaibDtvBBUmTkjkRjsM/g
+         e2wCtEXSP6p+BW8ANLdsEY3oTJD+HEvklBcRIo4e+c1UgNsWp/DDjDY1LhDU5BxQj2Zh
+         Wdvk9ebo/oAzZTtlixfndue5+3kc6RihI5FFUo5/Vu0xLC+dRzFu11GTlG+A1p07+rxx
+         BqFCuHnhodK6pK//KxzoeUoyXZ9b6W2974PITPkCQW66vPey02cgPcewIsMcj7ltI+DI
+         AnVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997415; x=1797602215;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=msuHfBc5sJG81B/FW1sZPuAbQ1TVGthurkXETgUHqpY=;
-        b=eBBfVCZrrprQYTB7lxF78QtBn2s37wlF8GqaYANzQwK3xLSeq4nvzlBg9taXLZst6o
-         yp9cgO8jGcwVC+aliqO84jOOz66MSkyMmO1kyceGVLBaLZ0RqQO/45zrgyNcmp7Ns7+k
-         lm+i1/iUQIojN0Gg7eJv1Qc+63MD81BRdYjZnxtFsAAXAysoUMfmGpJlElSbcDLR+Hmy
-         UfX2vVO44AnXeqyUbCqNxFWTyrBpU4fXutPHR80KoQG9/cNYgpXXJOrMIpFSqWKPgSoX
-         btUsbJkK2i6gVz1DcJsdGYxswYez82smWC4C/1fFKQNwFYH/d5wdnFD+oinbF330TiL1
-         iPIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFpiUb5z/cbkY7LlE8EMZgbNmVWTrt9zAnvmaFfOvcPGDRyOEjL/KxNELlU0OH23UVItzficcjHV2HP20=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgeg2HZga2X7ZWaKaIVTSgYaMtj1ZwwkKZCFv/0hQ/FyhfQdaw
-	XG5vCoys1M6R9oZLW/wKRtkwCD22+iTP95x2kCuq36/jFwlIC0uafs6b
-X-Gm-Gg: AZFdTZegB+RY/T+M64xBTIM80HcleeefJ8GL/MQ/xiqfD4Ec1dMihWwcFZ5jdyOG2Ch
-	CxqedVOv4neXnUtM7r6a3pPzungyoOknBDcnDYns466uGYX7Hy+Qnjwj/Ghmrt+FQV9WExBLlgO
-	j5dw4zhA58waSGV/B2qfauCii278ratX3jyWgiNsEJb/FIYRk33VZia1Di/v1VS+hqceUnDsu7I
-	JRHhyhqC4LwDVR6HqRaGPV2XDOLLMb+irZ4BW84WBOSeWe0vtj8Z0axD1/W8vy0kF4s5gjpeBhw
-	1W3YoPxp9YEP/gVmfy3T003Cg+64gavXp2t6X82mtUumbvA+YEHAUvXLynftAHau6Qt1c/PtTZF
-	zzmhIR5vzDWGgp4mvl8RIpttUfKQeTrD4wyIUaLdGxiWLk1IWwPTnEnd/wTQIgmatoRCEvEDlpO
-	Vgu/+0XlawV0qL/0+CHSYXjkJ0K2XuUWq49gKb+MWuiIgkIBK8lrh4sI781hhfziCiyGJ8uXSu/
-	YnkvT5u5QFROyDNTmUc4Dj9lT43olWOVgiqfOsT0RtTS95FHX7SDYDW0E48eDzDbHV+DTFnv76O
-	lDxzhqi5yxxPaYzBT1tr66gZspMBifxw2MD4B1Hj126uPdub66M/1FEx5A66hM70PMuoOLo9U8K
-	X0I2cdGZvnPVqBeo73zvdngf3c3fEHE+A/FZ1ctzeSQ35DdyAQK+hMmmzT0eYNFY=
-X-Received: by 2002:a17:903:1a4d:b0:2ef:e20f:3edf with SMTP id d9443c01a7336-2f47bb0fcb5mr27172405ad.13.1796997414387;
-        Fri, 11 Dec 2026 05:56:54 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9760e5sm19040175ad.12.2026.12.11.05.56.49
+        d=1e100.net; s=20260707; t=1796997419; x=1797602219;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xKg7+z4ITw2ZZLGiDBaUxbwxfRRlDFOhlKvuivypz30=;
+        b=sxOk5JJTQcZFmBSbBp5gHL79O7TwwPgIDNnJnwrCO9KfZbppY9CZW/0EjJ2zJe1fPR
+         VQ7Pmm0sh9j88jm9rsvpq64KQ5KJsJSiSf4ENhyKXJORCzgdeId7+pAS8E07j1f35lQ8
+         oZgSZMVF6idVcPFlsQx/+NRgReGyPfBTlTMxPZS8PDfKIW9uIxqt3dLZ9LF/pcm3FHlN
+         +Owbh11wmaJMGabLXnrk4vzDYA1Xl2yiP1A63zqpRE/6ivBU+nVbDBZIzGwa6i1J4RLl
+         Ke4H2pxQlbQOWBqZ27GMzq5/0dVIm3jS6TicuVdMQLxX7/CxogOZO6YTt41W/sDcfyRi
+         gWRw==
+X-Forwarded-Encrypted: i=1; AL+hErEv4RnSEKXOfjkhzYvGLJlZSvXvKSkjTR/DZGdF12wet6LLIU08Ck3Vt3+rQn50RO6QFkv+wuNKyPigVw8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/aaYDWFSx4tMrD/mHKbGmN13ISTluZPBe3cDOZdfm7u9WRUTU
+	Ey2FesVbZPiWSJDETBFB76ZIQ931KfENEt0mVkVZDlC17P3p7XJf0fQH
+X-Gm-Gg: AZFdTZc/3P2NjDkq42iwL5TSHjtDoGYHGTg5sq94piiVtCgvn9wfYalnuZJQzT2b6Kw
+	fGGn7BWF5OxBoRwW9QJkwWnFxXVJCT5yzvglEz+oC1ee+nt15xGAg0ZQK1JbIH2IffrdOKZvoTW
+	XtCsH7YYJw6FAAUiBMI+xyzeCV1lzM6BlOjVFmXseRq0+ugfB/mEpRd3MbDqA8obdTSnBRxmCmf
+	yzGfNF37D3wElN9Kwdnroq2vPA5tk647ZgvxhApPequSauTaxZRPeSmZzNy7E1NVjNhsPQbFzMa
+	KKTLSDrg8nBGWEVFsrVgj+KZqwfgEzzT6pWPdN/ZTJHD8R9mGndG9TdO2VoAbuqOMZsegVOhb3R
+	MXJCvlqWPE78Eo36uWgJ8eGgQYE5v9E0iqSBH0NXJZfhKbiH5PytITAwqvgH+BcPpLi61eje1gy
+	M2Y3ACUcbHPu8W3WzCERtuWev6m+Xx0pHJOLZ0MWbedLPfmXGxggmSMHL4NUS+PXAf8pf3GU0Yv
+	rmLLmafFx5IzQa/ggb3gg59oqLi4H13KNXiYX/a06gg6RhNTxAv/rVpi6Wn0Y7P3J9PL9UOft+C
+	g2z18XwWKrXD4gfH+MX4lQAjWBxKsuS5ZkEfIN7SrhP5ZMI4J7PZQh/ISyiREPuabmpkK5dd1MB
+	uyDCtCwYhBIEOHtRSYo2xf1ElF0bi84ZqO4APJE1OOcY=
+X-Received: by 2002:a05:7300:6d22:b0:389:aca0:ed41 with SMTP id 5a478bee46e88-389e3612174mr2804543eec.27.1796997419208;
+        Fri, 11 Dec 2026 05:56:59 -0800 (PST)
+Received: from kernel.. ([185.220.238.42])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77970a9sm5841665eec.18.2026.12.11.05.56.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:56:54 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 11 Dec 2026 22:22:51 +1100
-Subject: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
+        Fri, 11 Dec 2026 05:56:58 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: dave@stgolabs.net,
+	paulmck@kernel.org,
+	josh@joshtriplett.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	joelagnelf@nvidia.com,
+	boqun@kernel.org,
+	urezki@gmail.com
+Cc: rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com,
+	jiangshanlai@gmail.com,
+	qiang.zhang@linux.dev,
+	linux-kernel@vger.kernel.org,
+	rcu@vger.kernel.org,
+	dwmw2@infradead.org,
+	Kunwu Chan <kunwu.chan@gmail.com>
+Subject: [PATCH v2 02/17] srcu: Let GP completion take a size-state snapshot
+Date: Fri, 11 Dec 2026 21:56:15 +0800
+Message-ID: <20261211135630.1294602-3-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211135630.1294602-1-kunwu.chan@gmail.com>
+References: <20261211135630.1294602-1-kunwu.chan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,44 +111,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw4CIRBErzLptUTBX+JVjAtgyqFNgEmDn2Qyd
- xd0UYtXqXoLFQij0GVYSPDiwjk10JuBfLBpguKxMZmdOWmjtQrvmJPyWVARZxUtp9oCUYfzca/
- h3Aijqf1nwZ0/P/f19ufydA/42oV94WyBcmKTD73KwhOnbbSlQmhdv45beW6dAAAA
-X-Change-ID: 20261211-hwmon-coretemp-maintainer-47531ebbde21
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Jean Delvare <jdelvare@suse.com>, 
- Dave Hansen <dave.hansen@linux.intel.com>, linux-hwmon@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-The coretemp driver is orphaned. I'd like to volunteer to maintain it
-and share the workload with the hwmon maintainers.
+Allow callers holding both mutexes to pass a SMALL or BIG size state.
+The existing wrapper requests a size-state load during completion.
 
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 ---
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/rcu/srcutree.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..bf51f14b1486 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6901,8 +6901,9 @@ F:	drivers/firmware/coreboot/
- F:	include/linux/coreboot.h
+diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+index 1ab5a1cdc1635..16b1a6b677e13 100644
+--- a/kernel/rcu/srcutree.c
++++ b/kernel/rcu/srcutree.c
+@@ -974,6 +974,9 @@ static void srcu_schedule_cbs_snp(struct srcu_struct *ssp, struct srcu_node *snp
+ 			srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, cpu), delay);
+ }
  
- CORETEMP HARDWARE MONITORING DRIVER
-+M:	Aveline Noir <jm5905938@gmail.com>
- L:	linux-hwmon@vger.kernel.org
--S:	Orphan
-+S:	Maintained
- F:	Documentation/hwmon/coretemp.rst
- F:	drivers/hwmon/coretemp.c
++/* GP-end sentinel, outside the size-state range. */
++#define SRCU_GP_END_CURRENT_SIZE (-1)
++
+ /*
+  * Note the end of an SRCU grace period.  Initiates callback invocation
+  * and starts a new grace period if needed.
+@@ -982,8 +985,11 @@ static void srcu_schedule_cbs_snp(struct srcu_struct *ssp, struct srcu_node *snp
+  * instead prevents more than one grace period from starting while we
+  * are initiating callback invocation.  This allows the ->srcu_have_cbs[]
+  * array to have a finite number of elements.
++ *
++ * SRCU_GP_END_CURRENT_SIZE reads the current size here. The fastpath
++ * samples SMALL or BIG under both mutexes to avoid allocation.
+  */
+-static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
++static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic, int ss_state)
+ {
+ 	unsigned long cbdelay = 1;
+ 	bool cbs;
+@@ -996,7 +1002,6 @@ static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+ 	struct srcu_data *sdp;
+ 	unsigned long sgsne;
+ 	struct srcu_node *snp;
+-	int ss_state;
+ 	struct srcu_usage *sup = ssp->srcu_sup;
  
-
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261211-hwmon-coretemp-maintainer-47531ebbde21
+ 	if (!is_atomic) {
+@@ -1022,7 +1027,8 @@ static void __srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+ 	/* A new grace period can start at this point.  But only one. */
+ 
+ 	/* Initiate callback invocation as needed. */
+-	ss_state = smp_load_acquire(&sup->srcu_size_state);
++	if (ss_state < 0)
++		ss_state = smp_load_acquire(&sup->srcu_size_state); /* Size-state publication. */
+ 	if (!is_atomic && ss_state < SRCU_SIZE_WAIT_BARRIER) {
+ 		srcu_schedule_cbs_sdp(per_cpu_ptr(ssp->sda, get_boot_cpu_id()),
+ 					cbdelay);
+@@ -1095,7 +1101,7 @@ static void srcu_gp_end(struct srcu_struct *ssp, bool is_atomic)
+ 	/* Prevent more than one additional grace period. */
+ 	if (!is_atomic)
+ 		mutex_lock(&ssp->srcu_sup->srcu_cb_mutex);
+-	__srcu_gp_end(ssp, is_atomic);
++	__srcu_gp_end(ssp, is_atomic, SRCU_GP_END_CURRENT_SIZE);
+ }
+ 
+ /*
+-- 
+2.43.0
 
