@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993373;
-	b=TTjXBK6/MAoZi73zhocgiRIbDI4vX0wnndbsTbOUeaK9Qkk9+zlbBqwZJjpOcdBiuSxq
-	 zr/CuB0XNUa2Pge6tBQ05HnVgDYt/Z/IsdKn5gQFyC5F5DfyHrsX+Ez6y8dZDVDDjm0DE
-	 4OUydo5O5+bd7fugnkUthvZVPDreWQQP/9/I78+iWRJAJI4gig6Uk6BIjE0oe2rbYEclO
-	 sf6EUz6SSpUmu0Zv1vefGpqHJ0ibMWwzpk1+abptPmWf3S0wJI+zmgXTAYqQHGrIf6bm+
-	 Yr1P2OZOP/arZuA2dBSyMWfWe1GvdpiB8Awu/7D0d9JNLw3e67A2iokJgKNqVTE04SA==
+	t=1796993524;
+	b=l14M90ZVaVLR2V2JHtKzQotIVBpsupTxzDTCbhld8BJcDDiV/Zr564zHCitpikYrKhzJ
+	 gX1D+8fYHitPmnWKgGKuL1P+6hDDO37R2WeVyL4F1goszx9s2yoAq5qS6/0cWnQk8StN9
+	 FCXJO1ihiR0wwWb+BgddEf3gptKv5dWXZZ3O4wfsm0XDYLZDPZynQWWVx+6cSGn2QjOb0
+	 JltYaKyzEUl3jt7Mtz9T28cBOrg2eORSKydgWK+ZKJSd/LmRKYT6Nq0UAYErDaRVd7CBx
+	 aHM/G2Uup3SSvQG0tSXb0GbWsYCc5d1fF95593cxQCCf9BhM69w4NOyZJCDRkguRHvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993373;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2Dq2/BAuh1/fUNAOOk5mrZehrmatnjlyV1ZQgaaqhmw=;
-	b=O3ihRMsgKPcxug6r4GXOhDTxqpi91BlD1oszh0j0FXtCzV+X/fR5K6mOfuu7kMvvHDQ3
-	 E+nFsTx8liPNHiPSv+skc+TcS+ndKOs89+5xmInp/yBMpRWtUeYb+96Kcg1dPZXGMg5kN
-	 S9P14J6hBHdELWOJPy5EvniPbX0zkvSBl6Eug28pOKDghVZJMj2qPAzfLL7CfQKthMebs
-	 p6ODyEmM770QAuh1Cuk18hD//F5OPozFpFMYuxbMPkQtmcpiulkUTSrHPREzWHwMqVivv
-	 pZGNnxG3O26SjkUrrbcYPcR25KQmKups19S7omNZpr3REtistiI0+OOVRgHeGEgMpDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D0jZXP557l5GImrc57MzQbdlEFNrMtSBu2liOURPD4E=;
+	b=2xnaOCEu1YP0qm9N30YqfdgJjbTyO5d0Z40dKqXaWTLSFovk5pjLxt6i8dKO78iZoEd7
+	 7pnxFP514Dnhuq1AswLLAP8berclETyoO8NrT1yC+1nXzP2b42yd/VHjpE2kcTlCIrpt9
+	 FtkCXKTZeFceyWHU12GNoj/vRpbsmVFr9CWtpfsBBm++ViZ5lU0yEMIoUby3oSo5DET+o
+	 AgSo7tvk1gxq3pvH/7yS4RBAnIiuqGP2OLvZfNMosFsvheVyBNWusd3L6t300BLG5oswJ
+	 VYKGf7zAJlN6QlwmjSNLJkRpek+dZpO1Zg+f7rgtK7JsqE/bHso56hhSwQVjbMiCxjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=simonwunderlich.de;
-	spf=pass smtp.mailfrom=simonwunderlich.de;
-	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b="cRass/IQ";
-	arc=none smtp.remote-ip=23.88.38.48
-Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zu0L9PDh;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5293D606A696;
-	Fri, 11 Dec 2026 12:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5293D606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC36606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BC36606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=cRass/IQ
-Received: by mail.simonwunderlich.de (Postfix) id 5C213FA0B2;
-	Fri, 11 Dec 2026 13:49:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796993364;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2Dq2/BAuh1/fUNAOOk5mrZehrmatnjlyV1ZQgaaqhmw=;
-	b=cRass/IQ7OgINhFASfFglxl05jpFJG526q7gV5d7G/SxmSiQCwzdPB0ZOiNaEpLYRUcLJ7
-	BL4/FNJR8XK7z+96lx9jRaXAbu/SmbaaG6358hSDHJw+5fbc3CcT9rc8PBiorYUrAHGJ27
-	S7suE5JZpM29JjIpt8oPlt30itHi5oPPIYcQIbT4AsC6St9Jo8IN3Sx2BCWD0fTTDx5r3k
-	XwWDjl/VUCSye8+bupOJuWeRejWVabWKAIGjD9/G35X3z9YyvnDU0Ww1816noGHZUGwuwU
-	CttSVXLpBJk9I+70BWNPF5zkJoDRvdTD5zzwznYCKbBQXdThfdrP7TKmBjb9Rg==
-From: Benjamin Koerner <bk@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 13:49:04 +0100
-Subject: [PATCH RFC mt76-next v2 1/2] wifi: make ath spectrum capture
- format reusable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zu0L9PDh
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38747f42472so1276240eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:52:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796993523; x=1797598323; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D0jZXP557l5GImrc57MzQbdlEFNrMtSBu2liOURPD4E=;
+        b=zu0L9PDhd0D/QRMq1NcztE65O8TJCSZ74ytBGjMm0/vHQpzUSYK26qw0QqSAFf/JW/
+         LmwId/4mNW2GTz9CF2m2ZSpKElL3IYZH3lKpP5hL8T2KMmdDv8upc/oUYNCp2s76aU74
+         ain3NfZuJKNULxqmP7VihsS378jsQZlOXLWNsJ4Va+UXNiTHFBUo7S7WRenUGE9Wez3F
+         sw2ELxS/l7J1Fv8CHiMy9Jz8u9DtVx1ByHrAM3qZlLrRjD8GsDsuc12fxgID6jCPlQzw
+         R1dZN0Mi5NpOHHVHihZw9f2rp7nEbphFjLmzlEgQmsyZO1OWPNHMQj6uvyNQBAoeF1lU
+         kzvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796993523; x=1797598323;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D0jZXP557l5GImrc57MzQbdlEFNrMtSBu2liOURPD4E=;
+        b=Cw38D+DwtrPasjE2zOlm3vsvomLwm55u8q/6YmLr+Xn/ua/wS1wNy5Z2MlQcR2yRfw
+         FHSaoHsDFNCxovTwUAVzIB1ty1XFPjjkBmfAEJYbzAHvvyjCBeGz1DLmMb7kjFSdvd0g
+         WHwSybqCPhdHC0ymLpXL/tdaev5D7SqtpFxhK2nB1px+TfxvBs7sJEN9NDUjYHu6bsB9
+         I6z7UK95WUI+bWGq/KNzvf4GUpizc6Mxegr4noH7zyiRTGOrVvCvHzd//vhSsZ4IZJR5
+         HVRxXbSTqt7nBh5GRyO0r6q0UJXZapTRglNw+s2cGtvpuMAGABUamDe5pD6OK8mGZ0kU
+         BhHw==
+X-Forwarded-Encrypted: i=1; AL+hErETOxDa1B8NKgKR7RA5le3mWC9bwFsi+8oVyF2PN3VqSMyD7TRKPCr6rTdn6rujs2tGpNGzyyy3yu0FJVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgJ/l02y29XwzTR4rzF/qIgMwiOlVTK0GUEIZ6bkf9hPDh288q
+	qBFobgkkIsRLXktgmZK9n7DV/btbYjiVZUV+SpVcisyP7yUQ0IEB9N0p
+X-Gm-Gg: AZFdTZcyQWPXLGVH71GzHE04hbxwFGPhNL1dKFbUFn9MiSjlo+YtJWXipnf74hpppRU
+	tEnAQRnCJUFqtBmj88m960gCSPUuEHlrdgDlpzhYdJG1KUGpxdrOqmJyy70XSdDFFXWWCF5GUBW
+	oaH5ppf/clBP97XldOcHAb5DX6VKeE92idXa/yLXcQRj8LEqGZAYI6RfeMcSaMhaH3azidC3BES
+	JYAtjPFflEcoMlVDutyr2WnBFNA6j5pf76QqMowuuGvMNUhOeimrpGQGzmK6Q8MtX9Eic8NGtnK
+	RV6bVcRltfOz7H0dLxdabgfh4MV5aC2GX7O21AMYtZaTzDBBpc/T+LOEWFzyFOS2CYaR5CSPmvT
+	FscH4HP2+kojX29lXYpqp5oqYgBo0PDzi+TZC3u0MSz0aDU014O9wXZplYmv4rVtGP7CfPGPoFB
+	HLklVpSXQmFQ1BTPMYF56oUyAWYhbnzqsrdWWclp+kXWq+7O+LHS80MZZOc9rvKK8T65AMbJCD5
+	KR3evsyvf5dDHZ+sVdXRHbQckdkH3CBW4ZjeaYWuY/mp1vPthvEx83WJ5Ddb8nUmEPr6eWUS6zv
+	LA9rQaomaOr5hQynKY+BzbqitKdCs+P9ef/FkNvw4ez7ZfpG6XkOSqC1qE1IFNQBOP22NUBVkRb
+	8szlooFaj2SSOlbIfdkD0AKE=
+X-Received: by 2002:a05:7300:a888:b0:389:b54f:f1d6 with SMTP id 5a478bee46e88-389e36bbdfemr2637015eec.39.1796993522382;
+        Fri, 11 Dec 2026 04:52:02 -0800 (PST)
+Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef63dsm6073406c88.3.2026.12.11.04.52.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 04:52:02 -0800 (PST)
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+To: almaz.alexandrovich@paragon-software.com
+Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] fs/ntfs3: reject ATTR_END as the target of attribute updates in log replay
+Date: Fri, 11 Dec 2026 09:51:58 -0300
+Message-Id: <20261211125158.13961-1-joasantonio108@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,294 +97,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
-References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
-In-Reply-To: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jeff Johnson <jjohnson@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>, 
- Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
- sw@simonwunderlich.de, se@simonwunderlich.de, 
- Benjamin Koerner <bk@simonwunderlich.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796993345; l=8833;
- i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
- bh=hBNdLWOtfqe7WmCPsytt3GO+Kic3msbOPVFu2TYgIAk=;
- b=SJdhVfXMUgjVFVdFWVmSNnkkqDkl12j1GUjb6LSyMRHMo4nViGTJz6b7ofGp2WWy8o5LMRMsj
- JhRnC0bjkhhBRGa0r4/vrlVgPmfbm8JUwPRCduZ5tnCrMFwBA0bO3CB
-X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
- pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
+Content-Transfer-Encoding: 8bit
 
-To be able to reuse the TLV-based spectrum capture format used for the
-spectral scan feature of ath wifi driver family, move definitions to a
-common header file and replace ath-specific naming.
+check_if_attr() walks the attributes of the MFT record up to
+lrh->record_off and returns true when the walk lands exactly on it. The
+walk stops at ATTR_END, so a record_off that points at the end marker is
+accepted too. That is intended for CreateAttribute, which appends a new
+attribute there, and DeleteAttribute was already taught to bound it in
+commit 408216b66afd ("fs/ntfs3: bound DeleteAttribute asize against
+rec->used in do_action").
 
-Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+The other users of check_if_attr() treat the bytes at
+record_off as an existing attribute, although check_file_record() never
+validated anything past the END marker:
+
+ - UpdateResidentValue takes asize from attr->size and, when redo_len ==
+   undo_len, only checks aoff + dlen <= asize before
+   memmove(attr + aoff, data, dlen). With END near the end of the record
+   and an arbitrary value in the 4 bytes after it, this writes up to 64K
+   of log data at an attacker-chosen offset past the record buffer
+   (kmalloc(record_size)).
+ - UpdateMappingPairs reads attr->size and moves record contents with
+   lengths derived from it; it even reads attr before calling
+   check_if_attr().
+ - SetNewAttributeSizes writes the nres size fields of the "attribute",
+   past the end of the record when END is close to it.
+
+For example, a 1K record with attr_off = 0x3e8 pointing at ATTR_END,
+used = 0x3f0, 0xfffffff8 at 0x3ec, and an UpdateResidentValue log record
+with record_off = 0x3e8, attr_off = 0x18 and redo_len = undo_len = 0x200
+writes 512 bytes from the log directly after the record buffer while the
+volume is mounted read-write and the log is replayed.
+
+Reproduced on b3b75d4f18 with a crafted image (record 15 changed as above,
+$LogFile with one such record) mounted read-write under KASAN:
+
+  BUG: KASAN: slab-out-of-bounds in do_action.isra.0+0x2b20/0x7304
+  Write of size 512 at addr fff0000007e75c00 by task mount/67
+   memmove+0x58/0x9c
+   do_action.isra.0+0x2b20/0x7304
+   log_replay+0x6a44/0xb0b0
+   ntfs_loadlog_and_replay+0x34c/0x448
+   ntfs_fill_super+0x1798/0x35ac
+  The buggy address is located 0 bytes to the right of
+   allocated 1024-byte region [fff0000007e75800, fff0000007e75c00)
+
+With this patch the same image is rejected and the volume is marked dirty.
+
+Add check_if_attr_exist(), which additionally refuses the END marker,
+and use it for the operations that update an existing attribute. Do the
+check in UpdateMappingPairs before the attribute is read.
+
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
- MAINTAINERS                                      |  2 ++
- drivers/net/wireless/ath/ath10k/spectral.c       |  4 +--
- drivers/net/wireless/ath/ath11k/spectral.c       |  4 +--
- drivers/net/wireless/ath/ath9k/common-spectral.c | 14 +++++------
- drivers/net/wireless/ath/ath9k/debug.h           |  2 +-
- drivers/net/wireless/ath/spectral_common.h       | 31 +++++-------------------
- include/net/spectrum.h                           | 24 ++++++++++++++++++
- 7 files changed, 44 insertions(+), 37 deletions(-)
+ fs/ntfs3/fslog.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 4d56a30eb0e7..65e7307dff4a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
- F:	include/net/cfg80211.h
- F:	include/net/ieee80211_radiotap.h
- F:	include/net/iw_handler.h
-+F:	include/net/spectrum.h
- F:	include/net/wext.h
- F:	include/uapi/linux/nl80211.h
- N:	include/uapi/linux/nl80211-.*
-@@ -19639,6 +19640,7 @@ X:	include/net/cfg80211.h
- X:	include/net/ieee80211_radiotap.h
- X:	include/net/iw_handler.h
- X:	include/net/mac80211.h
-+X:	include/net/spectrum.h
- X:	include/net/wext.h
- X:	net/9p/
- X:	net/batman-adv/
-diff --git a/drivers/net/wireless/ath/ath10k/spectral.c b/drivers/net/wireless/ath/ath10k/spectral.c
-index 2240994390ed..5616c9c3d149 100644
---- a/drivers/net/wireless/ath/ath10k/spectral.c
-+++ b/drivers/net/wireless/ath/ath10k/spectral.c
-@@ -9,7 +9,7 @@
- #include "wmi-ops.h"
- 
- static void send_fft_sample(struct ath10k *ar,
--			    const struct fft_sample_tlv *fft_sample_tlv)
-+			    const struct spectrum_capture_tlv *fft_sample_tlv)
- {
- 	int length;
- 
-@@ -82,7 +82,7 @@ int ath10k_spectral_process_fft(struct ath10k *ar,
- 	reg0 = __le32_to_cpu(fftr->reg0);
- 	reg1 = __le32_to_cpu(fftr->reg1);
- 
--	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + bin_len;
-+	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + bin_len;
- 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH10K;
- 	fft_sample->tlv.length = __cpu_to_be16(length);
- 
-diff --git a/drivers/net/wireless/ath/ath11k/spectral.c b/drivers/net/wireless/ath/ath11k/spectral.c
-index 03af39071839..b69a85ee0b36 100644
---- a/drivers/net/wireless/ath/ath11k/spectral.c
-+++ b/drivers/net/wireless/ath/ath11k/spectral.c
-@@ -646,7 +646,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
- 		return -EINVAL;
- 	}
- 
--	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + num_bins;
-+	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + num_bins;
- 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH11K;
- 	fft_sample->tlv.length = __cpu_to_be16(length);
- 
-@@ -686,7 +686,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
- 
- 	if (ar->spectral.rfs_scan)
- 		relay_write(ar->spectral.rfs_scan, fft_sample,
--			    length + sizeof(struct fft_sample_tlv));
-+			    length + sizeof(struct spectrum_capture_tlv));
- 
- 	return 0;
- }
-diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
-index 5c8a6a120cb0..8d273f3cb651 100644
---- a/drivers/net/wireless/ath/ath9k/common-spectral.c
-+++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
-@@ -27,7 +27,7 @@ static s8 fix_rssi_inv_only(u8 rssi_val)
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index bb8d40bb58696..31519be85ffe0 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -2920,6 +2920,20 @@ static inline bool check_if_attr(const struct MFT_REC *rec,
+ 	return o == ro;
  }
  
- static void ath_debug_send_fft_sample(struct ath_spec_scan_priv *spec_priv,
--				      struct fft_sample_tlv *fft_sample_tlv)
-+				      struct spectrum_capture_tlv *fft_sample_tlv)
- {
- 	int length;
- 	if (!spec_priv->rfs_chan_spec_scan)
-@@ -138,14 +138,14 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
- 	struct ath_common *common = ath9k_hw_common(spec_priv->ah);
- 	struct ath_hw *ah = spec_priv->ah;
- 	struct ath_ht20_mag_info *mag_info;
--	struct fft_sample_tlv *tlv;
-+	struct spectrum_capture_tlv *tlv;
- 	int i = 0;
- 	int ret = 0;
- 	int dc_pos = SPECTRAL_HT20_NUM_BINS / 2;
- 	u16 magnitude, tmp_mag, length;
- 	u8 max_index, bitmap_w, max_exp;
- 
--	length = sizeof(fft_sample_20) - sizeof(struct fft_sample_tlv);
-+	length = sizeof(fft_sample_20) - sizeof(struct spectrum_capture_tlv);
- 	fft_sample_20.tlv.type = ATH_FFT_SAMPLE_HT20;
- 	fft_sample_20.tlv.length = __cpu_to_be16(length);
- 	fft_sample_20.freq = __cpu_to_be16(freq);
-@@ -225,7 +225,7 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
- 	if (ret < 0)
- 		return ret;
- 
--	tlv = (struct fft_sample_tlv *)&fft_sample_20;
-+	tlv = (struct spectrum_capture_tlv *)&fft_sample_20;
- 
- 	ath_debug_send_fft_sample(spec_priv, tlv);
- 
-@@ -243,7 +243,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
- 	struct ath_hw *ah = spec_priv->ah;
- 	struct ath9k_hw_cal_data *caldata = ah->caldata;
- 	struct ath_ht20_40_mag_info *mag_info;
--	struct fft_sample_tlv *tlv;
-+	struct spectrum_capture_tlv *tlv;
- 	int dc_pos = SPECTRAL_HT20_40_NUM_BINS / 2;
- 	int i = 0;
- 	int ret = 0;
-@@ -259,7 +259,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
- 	else
- 		ext_nf = ATH_DEFAULT_NOISE_FLOOR;
- 
--	length = sizeof(fft_sample_40) - sizeof(struct fft_sample_tlv);
-+	length = sizeof(fft_sample_40) - sizeof(struct spectrum_capture_tlv);
- 	fft_sample_40.tlv.type = ATH_FFT_SAMPLE_HT20_40;
- 	fft_sample_40.tlv.length = __cpu_to_be16(length);
- 	fft_sample_40.freq = __cpu_to_be16(freq);
-@@ -402,7 +402,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
- 	if (ret < 0)
- 		return ret;
- 
--	tlv = (struct fft_sample_tlv *)&fft_sample_40;
-+	tlv = (struct spectrum_capture_tlv *)&fft_sample_40;
- 
- 	ath_debug_send_fft_sample(spec_priv, tlv);
- 
-diff --git a/drivers/net/wireless/ath/ath9k/debug.h b/drivers/net/wireless/ath/ath9k/debug.h
-index 804e2a0a0c20..b7f051a42a6b 100644
---- a/drivers/net/wireless/ath/ath9k/debug.h
-+++ b/drivers/net/wireless/ath/ath9k/debug.h
-@@ -22,7 +22,7 @@
- 
- struct ath_txq;
- struct ath_buf;
--struct fft_sample_tlv;
-+struct spectrum_capture_tlv;
- 
- #ifdef CONFIG_ATH9K_DEBUGFS
- #define TX_STAT_INC(sc, q, c)	 do { (sc)->debug.stats.txstats[q].c++; } while (0)
-diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
-index fe187c1fbeb0..6b66ecf746df 100644
---- a/drivers/net/wireless/ath/spectral_common.h
-+++ b/drivers/net/wireless/ath/spectral_common.h
-@@ -14,6 +14,8 @@
-  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-  */
- 
-+#include <net/spectrum.h>
-+
- #ifndef SPECTRAL_COMMON_H
- #define SPECTRAL_COMMON_H
- 
-@@ -25,29 +27,8 @@
-  */
- #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
- 
--/* FFT sample format given to userspace via debugfs.
-- *
-- * Please keep the type/length at the front position and change
-- * other fields after adding another sample type
-- *
-- * TODO: this might need rework when switching to nl80211-based
-- * interface.
-- */
--enum ath_fft_sample_type {
--	ATH_FFT_SAMPLE_HT20 = 1,
--	ATH_FFT_SAMPLE_HT20_40,
--	ATH_FFT_SAMPLE_ATH10K,
--	ATH_FFT_SAMPLE_ATH11K
--};
--
--struct fft_sample_tlv {
--	u8 type;	/* see ath_fft_sample */
--	__be16 length;
--	/* type dependent data follows */
--} __packed;
--
- struct fft_sample_ht20 {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 
- 	u8 max_exp;
- 
-@@ -65,7 +46,7 @@ struct fft_sample_ht20 {
- } __packed;
- 
- struct fft_sample_ht20_40 {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 
- 	u8 channel_type;
- 	__be16 freq;
-@@ -93,7 +74,7 @@ struct fft_sample_ht20_40 {
- } __packed;
- 
- struct fft_sample_ath10k {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 	u8 chan_width_mhz;
- 	__be16 freq1;
- 	__be16 freq2;
-@@ -112,7 +93,7 @@ struct fft_sample_ath10k {
- } __packed;
- 
- struct fft_sample_ath11k {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 	u8 chan_width_mhz;
- 	s8 max_index;
- 	u8 max_exp;
-diff --git a/include/net/spectrum.h b/include/net/spectrum.h
-new file mode 100644
-index 000000000000..0ef47d9aa119
---- /dev/null
-+++ b/include/net/spectrum.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: ISC */
-+
-+#include <linux/types.h>
-+
-+/* Spectrum capture format given to userspace via debugfs.
-+ *
-+ * Please keep the type/length at the front position and change
-+ * other fields after adding another sample type
-+ *
-+ * TODO: this might need rework when switching to nl80211-based
-+ * interface.
++/*
++ * check_if_attr() also accepts a record_off that points at the ATTR_END
++ * marker, which is how CreateAttribute appends.  Operations that modify an
++ * existing attribute must not accept that: the bytes after the marker are
++ * not an attribute and check_attr() never validated them.
 + */
-+enum spectrum_capture_type {
-+	ATH_FFT_SAMPLE_HT20 = 1,
-+	ATH_FFT_SAMPLE_HT20_40,
-+	ATH_FFT_SAMPLE_ATH10K,
-+	ATH_FFT_SAMPLE_ATH11K,
-+};
++static inline bool check_if_attr_exist(const struct MFT_REC *rec,
++				       const struct LOG_REC_HDR *lrh)
++{
++	const struct ATTRIB *attr = Add2Ptr(rec, le16_to_cpu(lrh->record_off));
 +
-+struct spectrum_capture_tlv {
-+	u8 type;	/* see spectrum_capture_type */
-+	__be16 length;
-+	/* type dependent data follows */
-+} __packed;
-
++	return check_if_attr(rec, lrh) && attr->type != ATTR_END;
++}
++
+ static inline bool check_if_index_root(const struct MFT_REC *rec,
+ 				       const struct LOG_REC_HDR *lrh)
+ {
+@@ -3378,7 +3392,7 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
+ 	case UpdateResidentValue:
+ 		nsize = aoff + dlen;
+ 
+-		if (!check_if_attr(rec, lrh))
++		if (!check_if_attr_exist(rec, lrh))
+ 			goto dirty_vol;
+ 
+ 		asize = le32_to_cpu(attr->size);
+@@ -3431,11 +3445,14 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
+ 		break;
+ 
+ 	case UpdateMappingPairs:
++		if (!check_if_attr_exist(rec, lrh))
++			goto dirty_vol;
++
+ 		nsize = aoff + dlen;
+ 		asize = le32_to_cpu(attr->size);
+ 		used = le32_to_cpu(rec->used);
+ 
+-		if (!check_if_attr(rec, lrh) || !attr->non_res ||
++		if (!attr->non_res ||
+ 		    aoff < le16_to_cpu(attr->nres.run_off) || aoff > asize ||
+ 		    (nsize > asize &&
+ 		     ALIGN(nsize, 8) - asize > record_size - used)) {
+@@ -3468,7 +3485,7 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
+ 
+ 	case SetNewAttributeSizes:
+ 		new_sz = data;
+-		if (!check_if_attr(rec, lrh) || !attr->non_res)
++		if (!check_if_attr_exist(rec, lrh) || !attr->non_res)
+ 			goto dirty_vol;
+ 
+ 		attr->nres.alloc_size = new_sz->alloc_size;
 -- 
-2.47.3
+2.39.5 (Apple Git-154)
 
