@@ -1,45 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015505;
-	b=o5XzuFRZViWdhd+gRKc2H03PTibEdQtAUn7+9ub7IttiT3CHn6DER5y0ToLyE0RC2iDd
-	 snvZYIJrqbRvlbgtpVU7Rc5DtgYHxB1IpWZZfJsubyunH6NR5MVACxhw01J4rdvt9zpoN
-	 Iyb9SnOfEBT+2xSJ3grWaoV8X63fHLmIQksv4hScs960xHCvVMWgFs9BsbEauqY0P17Gb
-	 qsDeppIexuuqgQ3alERBIAlaiJjocLmdVobi+tKliSQncfer1SKu8/R8n6CKzS/I9Cxv2
-	 Byeqkm5K009d2gwH2dOdCavnYKBR+Bswn6wB7PEKG/n/Ytqkl5du1jIJmCsEtLUkOrQ==
+	t=1797015513;
+	b=TfYRNdsCHT5029VvMLixg4+sQvDBphJTVnYPQcBT9G5awQrY50ERydxNtyKrPjA/0LHK
+	 4uinazNB17+vicGrXVoLkyRK087V3uHcIghMQOMvABm3eqws9faHstk+K05sNjjvBlC4G
+	 O2UOjTaui4flt5sM2uhaUBjP/4wYB14PN2fAHCA6QeynCPMAEovDbENo43D+ZQQ+hUzAn
+	 xZTOtz2fQJ3tJ6xIm+Ahxv6Ke/yJGvlOdh9nQDWVymnK9IR7jcUhT583gA79n7ZLD4jMZ
+	 uUu5j0Yv+zhTTwDHg6dnOEJIWwPHJY1eGt7usDVuhZ079Cl8j5fYp7/TdJaIBHqyqoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015505;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=ajySj247bFbuAtNOY3UbqBh2LeKutlMA3jlArMra4XY=;
-	b=BA3m5kjpDomI6Xx3lAPI+2ODFsnyDDIk6hyYmyqarfaPiT+U6Mszf3qz7j3fUHzk5GHu
-	 VxDCkqj3kv3En9VkeT8w++VbDGespsd/1g393LIokcwGNBf9KG9k4WzUIaKQOdCu8eIiO
-	 2tZHmBLrkifX00jlz/6PP+2LEKbYYlMnR3LKaxjrX570LkHPWQr9a8cbFInpnMQ21jFXn
-	 2OgC+YfhD0wZLUnYQsaLJB1g58rRx6NbYkxFOYHM/GfZrM7hEuWrjBJyaHI8TbQy/GlTd
-	 zx5A+Kd1/R6zOQGCWSfHgUpMG51fXfakKR/8tYlmuMi0BxXegurLRYBFXozmnxVjYfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015513;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ol+4Tk+lhgTI2WtSQ8xUuxcQmt2IPc17gPee0qzha+8=;
+	b=a9yDLZXngbsg8Wbh2Swi462EqyYuA8RRNYmjdAf0VAq4Ki2yJHfi3hVCJXPvmGDkEqBf
+	 RPNxZCBh93PF/INIeCtzvDE21RYhDNsxq4l2mq7mkZ1Hi/odOAr+szMOxeB76r1dB9UpZ
+	 hYKMKEVvaLaSWOo5p2u0gP0HqB36qEs+d4YBAHJkQpl9nNRKfeL3ToGtoPBJXLIdr6V+x
+	 CdpwwqXr9zclXM+CzPvmXngX/ToCGKL7D+bhMksQiE3vKdW39OqTv2KeEy1ix3rx+QwNG
+	 qYuM52Vl5lQWCOeQAKNaNmtFq1UggR6kuYR/u1A1RazviCyQgG5DL10X6sMn2jrPcMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqxY2j+O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtTtf5Uw;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC25606A32D;
-	Fri, 11 Dec 2026 18:58:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45A3606A327;
+	Fri, 11 Dec 2026 18:58:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45A3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqxY2j+O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A9C1F01562;
-	Fri, 11 Dec 2026 18:58:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015504;
-	bh=ajySj247bFbuAtNOY3UbqBh2LeKutlMA3jlArMra4XY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=WqxY2j+OLe3wyxYQ+dBqQB7bTp/p+xy1cMXGA0/PH4btmylx8zs3NNfeNE8G57Mvm
-	 1Njagv+qZhQASRfqPg8Xp/hlDI+OzU29eSW/TMZ9c4he2J62OH9Fu0l2JGlEq/Dc2t
-	 /b1ZLxxMm4KfK0oCrDJZrqExNjKEtpY8d5tXnVlcDJoZTmhV2ULZSD9UFYCqily0hV
-	 lXt5JYv/XuFOpuMGVFM+vgIBK2sn2yS/ABwNWG6nXDZQanoXa3wEV+BjUjzgbNvapj
-	 2+BTgzRicqHQbqefNiL5n2LMjKi+DxewYL/rmyWedoPvkDU7cxX2lLrJ1SMl/jSuLE
-	 JREaoHpp+E1iA==
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtTtf5Uw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797015513; x=1828551513;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Ol+4Tk+lhgTI2WtSQ8xUuxcQmt2IPc17gPee0qzha+8=;
+  b=mtTtf5Uw4gSPehREfh8gXxTAjEgFCGokbclZV90PJTP3UGHRLPKxhHvi
+   INSnPelux88J4vmV5Wjkqf4Kq+5hVWtodXu1JHXZK4x8qmLZxnOA9i5Wg
+   tIYaFKI+IKqSQwt/KaRF7sg7m/w3C1SrR2AWawjm3Jg8al0qbPXYzNDNB
+   s6TmUv1NRNPMHmDgWZBeRnLaeYeHXhm541QLjkGchDzhEEz4xE3QjgCbr
+   YFElK6QOgxeMDgdFYXCTqph9QG/Dq6S78uYfXlEIhobhaA9an2L8Pyw25
+   cpG8XdjA4ZXBzl4KiazvyNEebIRs/5+Xj1Anwu94lIVVoAT0jWiEFcnvv
+   w==;
+X-CSE-ConnectionGUID: RYfD+v6tTn6QXNQLv2YRSg==
+X-CSE-MsgGUID: o4eK218UTdmV01SPZM4/aQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6050673"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="6050673"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 10:58:32 -0800
+X-CSE-ConnectionGUID: Cz+abVFzSkiD5zxkR1LzUA==
+X-CSE-MsgGUID: slWb+/+UT5KFmb7RggCrgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="16135464"
+Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
+  by orviesa001.jf.intel.com with ESMTP; 11 Dec 2026 10:58:32 -0800
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: jic23@kernel.org,
+	andy@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com
+Cc: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Shan Rizvi <shan@rizvi.nu>
+Subject: [PATCH] iio: hid-sensors: Limit the poll interval when powering on
+Date: Fri, 11 Dec 2026 10:58:10 -0800
+Message-ID: <20261211185810.1284103-1-srinivas.pandruvada@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,44 +82,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v8 3/3] drm/tyr: add Job IRQ handling
-From: Daniel Almeida <daniel.almeida@kernel.org>
-To: Laura Nao <laura.nao@collabora.com>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- rust-for-linux@vger.kernel.org, kernel@collabora.com, 
- Deborah Brouwer <deborah.brouwer@collabora.com>
-In-Reply-To: <20261211-tyr-irq-v2-v8-3-ceb70490314b@collabora.com>
-References: <20261211-tyr-irq-v2-v8-0-ceb70490314b@collabora.com>
- <20261211-tyr-irq-v2-v8-3-ceb70490314b@collabora.com>
-Date: Fri, 11 Dec 2026 15:58:04 -0300
-Message-Id: <179701548427.529733.12135194642601591221.b4-review@b4>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 15:18:14 +0100, Laura Nao <laura.nao@collabora.com> wrote:
-> [...]
-> Co-developed-by: Daniel Almeida <daniel.almeida@collabora.com>
-> Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
-> Co-developed-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-> Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-> Signed-off-by: Laura Nao <laura.nao@collabora.com>
+When a sensor is powered on, _hid_sensor_power_state() waits for twice
+the poll interval read from the sensor, so that the first sample is
+available. On some platforms the poll interval is not initialized and
+has a very large value. This results in a very long sleep in
+msleep_interruptible(), and the user space process reading the sensor
+appears to hang.
 
-With the change to 2/3,
+Raw sample reads time out after 5 seconds in
+sensor_hub_input_attr_get_raw_value(), so there is no point in waiting
+longer than that. When the poll interval is more than 2 seconds, set
+the poll interval to 2 seconds, which limits the wait to 4 seconds.
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+Also when reading the poll interval fails, hid_sensor_read_poll_value()
+returns -EINVAL, which is passed to msleep_interruptible() as a huge
+unsigned value. Don't wait in this case.
 
+Fixes: 2b89635e9a9e ("iio: hid_sensor_hub: Common PM functions")
+Reported-by: Shan Rizvi <shan@rizvi.nu>
+Closes: https://lore.kernel.org/all/179591783777.39.15448655394533903125@rizvi.nu/
+Tested-by: Shan Rizvi <shan@rizvi.nu>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+---
+ .../common/hid-sensors/hid-sensor-trigger.c   | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
+index 60808e2430ca..33d38ea7b308 100644
+--- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
++++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
+@@ -82,6 +82,36 @@ static const struct iio_dev_attr *hid_sensor_fifo_attributes[] = {
+ 	NULL,
+ };
+ 
++/*
++ * Raw sample reads time out after 5 seconds, and the power on path waits for
++ * twice the poll interval. Limit the poll interval, so that the wait is within
++ * the timeout.
++ */
++#define HID_SENSOR_MAX_POLL_INTERVAL_MS	2000
++
++static s32 hid_sensor_limit_poll_value(struct hid_sensor_common *st)
++{
++	s32 poll_value, value;
++
++	poll_value = hid_sensor_read_poll_value(st);
++	if (poll_value < 0)
++		return 0;
++
++	if (poll_value <= HID_SENSOR_MAX_POLL_INTERVAL_MS)
++		return poll_value;
++
++	if (st->poll.units == HID_USAGE_SENSOR_UNITS_SECOND)
++		value = HID_SENSOR_MAX_POLL_INTERVAL_MS / MSEC_PER_SEC;
++	else
++		value = HID_SENSOR_MAX_POLL_INTERVAL_MS;
++
++	if (!sensor_hub_set_feature(st->hsdev, st->poll.report_id,
++				    st->poll.index, sizeof(value), &value))
++		st->poll_interval = value;
++
++	return HID_SENSOR_MAX_POLL_INTERVAL_MS;
++}
++
+ static int _hid_sensor_power_state(struct hid_sensor_common *st, bool state)
+ {
+ 	int state_val;
+@@ -103,7 +133,7 @@ static int _hid_sensor_power_state(struct hid_sensor_common *st, bool state)
+ 			st->report_state.index,
+ 			HID_USAGE_SENSOR_PROP_REPORTING_STATE_ALL_EVENTS_ENUM);
+ 
+-		poll_value = hid_sensor_read_poll_value(st);
++		poll_value = hid_sensor_limit_poll_value(st);
+ 	} else {
+ 		int val;
+ 
 -- 
-Best,
-Daniel
+2.56.0
 
