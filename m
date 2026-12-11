@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006017;
-	b=MLlPr2e+7Q/w0vkZvWh8w4UkgCJ3IVdGTCBC1xjCsT2+WhljpyPf8exk0BrXMU+kDR65
-	 rTbxjlGs2KRFusg2MmrG5DXzb+EpHyECooiOb9RZSksbmDT2HgcprrT6b/X18aQxhqDfP
-	 TdL6KeuaI5utzxR/84IH3jJCcWlSvFDZ7QcFq88Bi3pq2jncVwe+VBQb7jzkZnzOHEC4a
-	 mjNeoVsxcaqCb4hvWN7LzS/XjmfDkTT7mIZyz8ht23e7VRqeT/hzv2MqD+JVEllC3whfr
-	 KWhm1kyASrIBpoaYzTh4S5xOcccn/MIjQGkDFtjgNuzgzmp9IzhMS4FpQRX6caJa6IA==
+	t=1797006057;
+	b=CUvvQx12Iy0ct6e0bH7mP7DZTetmZFIJ1/nHWgufyZig4clmhXCbaz94yymVOOFKxjkm
+	 0gJe5KTTqOC4Xi2U53cXx2ocPlVq1r+0SU+zPQUU0wIFKZCLYX4WTSYEe/I/9bTduUMYK
+	 Y65KL3hA/VNJJkDFv+bjPS6BGdwOAsBFs9GR7mxPYv7dvfq4/lCBPOThR74hKAk0fMSD/
+	 Cl3lbcihUaPcwJBtXU1LQX+23NC4zjUpH+MI0ZLv4TSrka3QjXAGKrEkDjkjUKbRGot5O
+	 y1rGDrLCJgD31T8ZL2vBcgSLTrabXOZtvCtw89/QEcb0YMZfrkdr4nSBoBo/7GYrfVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006017;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7TMQV61Ff4zSEAkf4hOPo7Wdw93xxU58yEcjH4AKCbM=;
-	b=Rrm2IyLqx9ncyYkdosSej9PC1ETDfSCSvbYo/Cm3Wwwsu74DeljH/iI7Fj1vBXmyZfso
-	 OAbxjUJgOJBxJB3xb5JZRhukdwEaelwxWwMpkVJnetf4kANQjqp/vjgBIqw+uFiz/Mq+k
-	 KTY0TF/0RE5vaB5obULXXeYvWrUzcVRzJQCyTbX00lZ0WkPY9p16eD/I659GzQykBYokj
-	 gbspYaiFOLGkBc9fkbWOAKSOXb6Xl/P0x07SOH2wORARMSbvKSgANi6yxskN2+XWQGCza
-	 VZpG0eNzYE1nXGzHjNtXigzfkZ0vo09vphPntLNKHx2/rn3hrwnMFweSzUW5ZmCWJVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006057;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=AQg91k6MOiQxPYR1oUxiFsJFP9n7sZi7tkorvrHJm8I=;
+	b=dQWZilRUE4JenWZ7lCAKsikU+mg1d4FdyF+DJcTgVkfrKubmJuU9Hjzrl/7vLTmYNn0j
+	 qjMSYYIRYd8+V2xc3OEpUOL95PVJtOiiE0e8BfvOxrhc6fTTMIpdeWwsn9VYZg8OZyTY6
+	 EDTxWc7IvmxmEsxiLz6bX0axoxC4hOEUQV3aL9lWdl0JFDRuaxiSsqGhM9+yOJZoB7cEY
+	 3QCVgIuDjHKBInlsHQVSj2al/UNCzjouqdSiq1kqjx3KZbgYzwV9vqFChqgkGcVw/M0yT
+	 BcNB8QkY6Xn0SyKfvsbDoavAdKBvhSqWj2xy75XIq2qN2vxwiZztqIJpX2C5QGlfeHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t7fOn7n0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E64C1606A6A4;
-	Fri, 11 Dec 2026 16:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E64C1606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=U0K7SR4q;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFF8606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 16:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFF8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t7fOn7n0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5FAC8143D;
-	Fri, 11 Dec 2026 08:20:13 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B88E63F632;
-	Fri, 11 Dec 2026 08:20:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797006016; bh=JRJzkBaB3FqoFbXdKaPxpMUId4CuF9K98ywBVw404qc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=t7fOn7n0RPfCn4MzYbhx2Nya31LSLMTDOpGRCbdmNfSX2se293egE0LsnVKlm6oCP
-	 7xmYtWDousQTGd6Wc+ozwmM/q662VNzgcu7Olg2++phMaQ1gayiNiCqRYwGNOW2Fml
-	 ydNh75m4/Gk7GILOc2eRbT+OPINV9+RG1YISO3Zs=
-Date: Fri, 11 Dec 2026 16:20:13 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Eric Chan <ericchancf@google.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>, coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] coresight: Add missing dev_pm_ops to AMBA drivers
-Message-ID: <20261211162013.GA7232@e132581.arm.com>
-References: <20261211155614.730489-1-ericchancf@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=U0K7SR4q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797006066; x=1828542066;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=AQg91k6MOiQxPYR1oUxiFsJFP9n7sZi7tkorvrHJm8I=;
+  b=U0K7SR4qeNxTzTZvRVQUdTfCNGTDbAJpI1OepWi0hF3t0pTU377YVwuz
+   p3vuNxMXxMsrMKvumjw1Kya+FOZvhAAfl/xxYPFiQn5EkzmPU0xmjYLjk
+   frC7YXGPKGkO98tPPHQmTlCPLT31+g3Lps+yOrr3jV0yp07/9p7iMKBUL
+   SShFB1PtjQiXV0XJW/txUnZ8TfFZE4m7gnkT2XHfVbchIJ5QHRNHAsQFi
+   ME1KSC/8MT7FNv/XBDSfjOqOIQtbI+/Iir0VvlgsmNiKaTdUhFyc3blnH
+   SkrT93Cl65Ri2ngFUAn0eHPPRHTfT8phNlDwjl/+s1IJjr3vjJw3wtYiS
+   Q==;
+X-CSE-ConnectionGUID: NaWAaAbiQQWcKO7nsXNHiA==
+X-CSE-MsgGUID: 6/kci0bERTqetyY+8ksciQ==
+X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
+   d="asc'?scan'208";a="78771234"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 11 Dec 2026 09:21:05 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 11 Dec 2026 09:20:55 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex04.mchp-main.com (10.10.85.152)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 09:20:54 -0700
+Date: Fri, 11 Dec 2026 16:20:45 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Paul Walmsley <pjw@kernel.org>
+CC: Pengpeng Hou <pengpeng@iscas.ac.cn>, Conor Dooley <conor@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Samuel
+ Holland <samuel.holland@sifive.com>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4] cache: sifive_ccache: create debugfs after driver
+ registration
+Message-ID: <20261211-uptake-drearily-8b8a51b368e0@wendy>
+References: <20261203034051.61193-1-pengpeng@iscas.ac.cn>
+ <a7bf96f9-5314-e73f-df0f-290a8e5badc8@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,37 +85,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="tOBkF11ODO0IO7q2"
+Content-Disposition: inline
+In-Reply-To: <a7bf96f9-5314-e73f-df0f-290a8e5badc8@kernel.org>
+
+--tOBkF11ODO0IO7q2
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211155614.730489-1-ericchancf@google.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 03:56:14PM +0000, Eric Chan wrote:
+On Thu, Dec 10, 2026 at 05:56:47PM -0700, Paul Walmsley wrote:
+> On Thu, 3 Dec 2026, Pengpeng Hou wrote:
+>=20
+> > sifive_ccache_init() creates the debugfs injection file before
+> > registering the driver. If registration fails, the error path unmaps the
+> > controller but leaves the file behind. Create the file only after
+> > registration succeeds. This avoids adding a conditional remove path;
+> > the existing guard on setup is unchanged.
+> >=20
+> > Fixes: c90847bcbfb6 ("cache: sifive_ccache: Partially convert to a plat=
+form driver")
+> > Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+>=20
+> Thanks, queued for v7.5.
 
-[...]
-
-> As a result, when these devices are probed via the AMBA bus, runtime
-> power management does not invoke their runtime suspend/resume callbacks,
-> leaving device clocks (such as atclk and pclk) unmanaged during runtime
-> PM transitions.
-
-Agreed.
-
-> Move the AMBA drivers next to their platform drivers and hook up
-> dev_pm_ops to their drv.pm pointers across TMC, CATU, and ETM4x.
-> 
-> Fixes: 70750e257aab ("coresight: tmc: Move ACPI support from AMBA driver to platform driver")
-> Fixes: 23567323857d ("coresight: catu: Move ACPI support from AMBA driver to platform driver")
-> Fixes: 73d779a03a76 ("coresight: etm4x: Change etm4_platform_driver driver for MMIO devices")
-
-It'd be good to split into one patch per commit being fixed.
-
-For example, commit 73d779a03a76 landed in v6.6, while the other two
-commits landed in v6.10. Separate patches should make it easier to
-backport to the stable kernels.
-
-BTW, would you mind checking the rest of the CoreSight directory for
-the same issue? From a quick look, I think the cpu-debug and tnoc
-drivers may need the same fix.
+Cool, suits me. I realised after I sent my PR to Arnd that I had missed
+this.
 
 Thanks,
-Leo
+Conor.
+
+--tOBkF11ODO0IO7q2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwi3QAKCRB4tDGHoIJi
+0ojlAP90HYVKl8dOsSGS6vYI4ICVoSVoHZq9EOdhjZ+6+flFQwEAgn/DD/h/iRNQ
+p8hSwwXb9RwiKnFSyl5muXM+L2qVIAk=
+=Pl3h
+-----END PGP SIGNATURE-----
+
+--tOBkF11ODO0IO7q2--
