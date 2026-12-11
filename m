@@ -1,100 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796996788;
-	b=XbMM4EhxUX11rqsI7SsPJrehUV2tJQpNDjNYEZYc4T9cEGs+uIFthWhyP7f9/SEAqh3X
-	 FaTvJmnNUZqc8aJ4ZMCaYGa1QTIFk5D/GaxSBZaLXxOT0342oo4RIEc1VpYFsYYGEg4JY
-	 P+4cnN9/u2RnzAmVNPBjhs7rsKK/Ch6ms+SMzir6kBjuFpAG7JZO7mNJeRKI8zYpv8kDr
-	 ssYwhtkr5SgXyEYtx07E71YWHRrJamIrcxrlMkyWCOAqisq1HRkjbJBnAdtqh7+MESDne
-	 Y/ALLvo58uTaWItSRjsCJjiG8Y/POc+RAGw5D+N3gK4rJEH+P3VkFwhQqq1m3kTY05Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
-	b=v0BIumGwRw0NwM7g6RKJT+iqNmL0bjmAktIk4TWNL/9InJoCMgzdo87XhlAu1OgXYarl
-	 FFRXbQyy89MlJ4Zs63lWTO6l4YdrXEC3V+byqupr2S31ofoX+4jY/cbMULij6dRta6k/Q
-	 mdp6UMztTnabwTspQQH6cbc1R2EVZUO29q/m4g12F0y08YPiyuFBkpGJfQ2MrraiR4jE+
-	 2zygAg7bYxMeh1+wmR8wIitYEsMo4xkm6Gwxh+dTUAAiBXuA/9mOS69BgBltJoon4D9UT
-	 2WLewRv0Dlfco5YhavD1FW2IRSD2XKifsr14rmXixIPLk2ObwNjHuXkn5CaPbhwXmEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDWuyCWQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796996929;
+	b=f8vHA3uZ4T7e4emAbfQijU3eA8ODtpHcN4WmxzqYR78LYSEb+hSrcV3PRZGAsvoJ5s/c
+	 zzG31wRbaA8/AFwP1iGx6rso8ljmQNdQIieibJ1G7ssYDvnl4cGpd+LRfok+hmPw2P6Dm
+	 o+txcDCuge5D2zqqhVHzvE2Vu8Fl84AWyGHv/Y1aWTxshG0hHip9j2qwUoxad//08UlFW
+	 uAslKHxmzpbymqAJ/Qz42Mt5lq5P4cW3ju8cd3+1RwQ4NrDCNuP4e+51+xoPflU/k1/qe
+	 Z5UBmmKiLs1Sv+Vz/1efVFPYhQz13YCWH40iWp6phwN9mwg4hNa56DN3x/M/yfTYzdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996929;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8/6uECHe7nPC6oMP5kT+sIB9VfbFqyG7CpCWIPvk09E=;
+	b=xB3jCw+iR2iaUwTsFBxCm159ZPNnF1VO729UzHaWGRLzEji6zrcRp7DHI220l/sGWs9x
+	 CN8LLWlCiqHa4bwv1EzhTrXmfv7wihTVXQfPp4W1fi7CSKXuBGhlA+dgH3uBYctBZhCwb
+	 VNxFSuYsAp8132pJZARDw///T9dBdWBsN7DwlP79YZy4pzyfsZkDssfpteECKTYsWnT3G
+	 QudQqKULLWPUgrQ2KvHtiHrBRQtfw3iH5PN8gW2it+y4grV9bD8nfd5o38ku3oZNfGcRb
+	 xQbafiP1gVhKYBCVueiquML2A+LYyJAfkwvcCxaMR2xGEs2hrQgN1+YJkkL4qmJTqcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ouxtyGZt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gbmUe94t;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC15606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC15606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D29C606A325
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D29C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDWuyCWQ
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1983851c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:46:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796996787; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fb1hgrGdeg/5MG1d5QgAJwvn44KJpwg/9L9uvnJeBrMXKxrcROJXiznzK9lC64xDFI
-         8MSKzdx5LwZrZGPbMkjTm7wIM5k9OdNlW4p+utLvr3YHQyHJ2RLeinYh46uDOcejF6hw
-         tIOwdPzii+xPg4NXUJSfuT/Zo4sHVDdffxSzi7EtpwaCf4v5G8vo6o0V2RrQ7vGrilDG
-         DLVE1RvweS6uCo5X2htVYHvP+feGgMX5/d0OESKxXyJEI4fDMuNZnpdzUsnRdh7unzBZ
-         fC9XfHeIQ5tfv/Y2taZzjhEUURr8t7pgHl6qsxF7ZUr/n8fUeaksXeq7YL4/bIeWYzR7
-         aKmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
-        fh=p6w3o2N3xotyLrzO5oWmdOyxzEyOWJCzUzDaslobTCs=;
-        b=MxH0zblx/34oYjutyzh1JlOFplcUMQlrXExxSEgA6StAwUQXXQ7rfd0NiN/9Doab2z
-         f+ohj4c7LSiH/KY4w1FapZGrexbfdOhld57J0MG4MjZiURQT0JqhL9C1ZhfexJiip76/
-         5PShQ6kS5yW/j2a8RKXBKDQFr05epMY4hsFxnZfv2SxxTxEa4Ju5LrAZiHkdvb3p5uQO
-         iuCPgsGVaDkpLigX/FHax7l1QI3YO7JqtleOaBr4NKwBXb3wPMjkYhsGRwbJqe4ZSwZb
-         Wob/ZG1DdEnWBmb9yA+aNn1Lor59Zk5lKdM2xvQJw5/pRD62pm9neEtRSZFeQ6fKSEJi
-         jlZA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796996787; x=1797601587; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
-        b=LDWuyCWQcyhYIyU1Jz4x8BF7xLYEE24ceCibIVQaNVmd5cqWmPp+RaVwiUkBqIL6f7
-         uR0ub49rUb+TnzOo7Y672UwCpiUPXYvB6kux1OUyrcnL10WqbkqYqXm8+Nq51tvciNaA
-         kkSyimFCKY9ALUUBrprPlKA4pYee5diKr6y+OyF9XrhU4MSDLJa6ce0SnQl52TPaA5M9
-         aQ18PJE6RpFZoWiBCksR9UyJY1K2/HOgdscZ/Pq2/9xuM7UMmrVh8WCi4gGZMD0hv1P2
-         f6Ma1HlcruOfVMZIrOOwCOXwkrlrUEUKdl106KlioGkMlMdVZo/gDnZrgtOmgR97NU+5
-         wC/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796996787; x=1797601587;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yIBMPyGVGVGAh36kNOaj181NnvBdEYbVsevy5R/kI3I=;
-        b=Tu7wg97ifi2On/L8ceEhailIf580j1+ISdJKSoZmUWrJExf2+IZKBTaT+7PnecMy1A
-         2uKF0lj13qc5zE6JpXZXt6lSiM7VEqKFi6Cml9G6ye3GmSgATksGENxbKJI0qpf8ulTm
-         AflJfomYjUSmsaKrpO9u5R5WG6QZvEgLjrTiEtOuSDD7z7ck4tDPP+J8Onkb9/ggWQBQ
-         0hF7gC0kJs03JZhIIblQyF+0Rtc0uHjfG4uvTrQ39prfhftqty9m3fEA5ZaLPjoXsDP/
-         6PPM+VPZr8ohOjXtCK/MnJ75vwNHbxC1Us7eVtWwWXQ4TRR5sAppI2kxX65p2D6hWZiB
-         F3Xg==
-X-Forwarded-Encrypted: i=1; AL+hErGLIwa/gfacJN+S1ujV8hXC0+R1qHCEnWwj0rKiL5xyaS0YoakNu219YmzI8/OCCVEAkydWP9YrK3LmBok=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gESZrjvjHVPnyoGg4L3SAJzZxoFub4hMXM7uYjeZmEuG8Jbz5
-	WBdCoK2xWjYQ3OcLO5vmjewyxZgVfSX4LQ9YVz7frR2VH2T7d30mHMnZprAs98uh1RJ2WratY5s
-	gwjRg4J5MDSPbv2Wz+X0Bgy805XHLOt0JSxqJhVWK
-X-Gm-Gg: AZFdTZfgFJVg6mSudIUu6GwvTZMkewjios/x0V0R59FJBHJvToGS/IdWgGP0QVM87uM
-	lcYPM5snBeBlASUylB6jrztr7gZuwe7M6uRePvKu0PHZObTaIWgcC0EtGR8u8IDD/5Rb5Gu3hQU
-	QBqTyq8Rx0KRkqCsoaVvNMBTgJSHtargseoRVQKpqj4wWg2jSnofQU4aj+moiZZOR3wS4Yn8Wef
-	kti69bUlJPDs0jM/oqU1rtvco58QZCiwlMgHkcDbqXBPw8KXGbrumhiyiR6KI35PPCmwCdtCbVL
-	JSzDGGlc7AxnesyhkP/KhLRg79HYOl0orIzuUSMCKMIitOIpUkNL/L6VV5V+v4f8oFIAtoqlyZI
-	Idc0CHuTkMJxqfKVPEsuM6+NCO/ucTJmQu05PrOU8tiGr8tCVVQEqX6xw8Cfr0sDQzcpMVs3XaS
-	g5zloj4vJz68fl
-X-Received: by 2002:a05:7022:5f07:b0:1b5:b9a4:803a with SMTP id
- a92af1059eb24-1b614de58b2mr2060042c88.26.1796996785958; Fri, 11 Dec 2026
- 05:46:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ouxtyGZt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gbmUe94t
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id 0CB431D0034C
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 08:48:48 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 08:48:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796996927;
+	 x=1797083327; bh=8/6uECHe7nPC6oMP5kT+sIB9VfbFqyG7CpCWIPvk09E=; b=
+	ouxtyGZtUzAeA3P8T/GJksvW5qD5joGJGpFT80FVKay+3539JxDB2r36wmBOOPGb
+	XhXCkbvXktcW8VapKEnCOVSurGgQRwJbWCxWwcNmuSR1oefiwwDW+7vZIZXsvqn2
+	Pg9Gvcm+xfmJ6MVDKEtE5+1464KJEhIA5RxPh/dJzZuwDK15T3LV1sr6nob0Uime
+	jI3Y9I99wmWeiqftAMgZQqv4e3g6BZmww3Uknpn7whCkB9oX+XFW3A0HpAjLzoFm
+	sAHJ+O6SMTXD+yiLtKCs4r2VKDh2FlnROJEJfWbErtH0Jg9z91jSHWb6of6dBwbA
+	Dje6G7G9E85vbgSv9lLlzQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796996927; x=
+	1797083327; bh=8/6uECHe7nPC6oMP5kT+sIB9VfbFqyG7CpCWIPvk09E=; b=g
+	bmUe94tb8LKqPKC6naJVYnlZwYFET9sJT3Xwtx8igrCXVgwd/GpLhryBliIul8c1
+	ShFbjcWIWFJ6pbUEj0AnnkP0JSseBo6H5YcgrZ3c6ofXbsYr9xLskUQnWkE/wDNl
+	JvMOMCMzWJKq5jVISrhXD8FbbFPU/cVQs9BSRv4lMOXgJRcJcxc3/QBHdN49x5Sv
+	TM4zSSm7oeqte+QWmhPexOil/OWcsFxDRgZCSkMHkkZkBApFZMANlwMEbbaKtBor
+	ifiSiUlEr5cMFQLEOWui/KY2ZsdWgnXp49Pu+bu8sv0jooiMeyTdKy666ePrBTea
+	Bm4YY4ocuO4MHpbzklaCg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796996927; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Li/pVwHgHC0mWxT65VmL01FeXBCkbHjexxPXV0xoZD9bdHe
+	l45cqNrP4rDQLtU7nbLul85lh4k6fHGYeaMcdInuMgIDqAufot8QhDMOY8nyH69u
+	IfCIpletLcUm9Sm8tFRkBtv+i0UXV4AAwuF2fG9AXWrfTAecLZfxQKHUET0PLHzK
+	yyWeFXLEGE+uotKFTTwXdQGordlSCNkkcpNZmDQgk8dvTlx49vW8/V5CE9AAdMCG
+	OIhkh9EdidbW1he66/iUEOAhCe7LU4Rwy0Caz5zPg8TRENs+MMwMo4qtg1ZKO1vs
+	IkliEwC5HRP72nFtaIJOY1hXwRgSW6OggNNg0lw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:/g+WRw8GcO4u3uIMC2ZuBKr9/vGdtVKgl9rR0S0lgOA=:VlZhCOgwsgzuLLEqz7bfxdOhuJP9RJ3T7M2HaxRhROw=;
+X-ME-Sender: <xms:Pv8ba6flBXvzbwLh6mhgtVUk5bipnyMOxCaCaQ83oVLMfCaRnA0pdw>
+    <xme:Pv8bawEhzhFVpOpYG5eQC1PSFxTEVFZMUhC-9YcYotHVdxP5XKfujVJtwjHnX3CA8
+    Cb7eFb7U2PYeNVLCgYJ28w1v1DZul961Ir9g6Xdm_xBeeGb8Az46WRh>
+X-ME-Received: <xmr:Pv8ba3Daaho5qXMoMWgaq03t07aMB4AzGOXoYkujhSdQOjnIsby6ynWIhxWh-n9fbjVjB17aHeb0J4X8-wvItD7Fpvv79urz>
+X-ME-Proxy-Cause: dmFkZTG4kn3rJiMAg/sc3Y+yyBwCVx90C0QFKLJgovacmq56g+kc4maPGjhKWUCZ3nLVXU
+    BlvSikXhDkZNP3hcYw1+P2LDZLJrQaSpaE6+IFKGtk3wvQSf1uIZmjeTrOxxVMJeYoVP70
+    +O4FAqSvPlFT6SsTSP61ZAmWo5n/Yh3jK1G6mrnvvaaHAfNunXvrJfSMBY2ElN+m1ySc3R
+    oUJSiXyGKe3S05ImhXYpd5LOOyAf/UcBZnD8aeTqOuLtnUENJszPDMnCITcMsH/xGjQw/a
+    gEJxFa8GUp4pxEF1gszLzU7d7S05zg6vBXh22AMjDdCZCPaGjEM6Rb0PN3NPCuNQUh42OE
+    PVOcPJ7WslnInDUr9aswJB8J1YO9Oo2KZfRzGZyyk5HPXQg9iOatUG+ZX2PI/Oe8yLgQdo
+    /iil373b+2jzicodIRHsm/9SORXL2GG+3ruw0slr794Y3vFnd493omPPeUI5k4ZRz57cAh
+    7VPrsC65RpjqEzGlisl7VyxTIWrmxK/U6Ic9rAEzRslqFmK8Bxt3CVZFaGjaf2ktc7dNvg
+    /2jkbGsyTewH8iyEhVE06HLKb3v8QQ3pWqnbQAC9o8BsaAOVhP2BsCVR8UoQ6ZImZf611M
+    oRC/lyyz2ISQI3aN1YFuHo7AMZSipxhht+J/7AtLCL7BiQeFD8dZeeDB77UQ
+X-ME-Proxy: <xmx:Pv8ba76LchLIrQd_fnlbb58AL5mUEYHNp2bUd1vP0P3Iq0_Nm1madg>
+    <xmx:Pv8ba-ns5dZz6j4N48tQi1HJ_-igQRJn_cOqshpjyAxvUc-_q9YAUA>
+    <xmx:Pv8ba87L5kd5FEn51O1hXrzAaPxRWDyJ0mDX-5AZHM7PGwBd2uAayA>
+    <xmx:Pv8ba0X8EYiP3H0vStMNVfbjwU7NfpQU0VB9IkiriPnJ8UQzOfzLoA>
+    <xmx:P_8bawgw1xesUOoaVPQePxGQfjBka8RByeBJQU6W7YOW-O1XESMZyX2Y>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 08:48:44 -0500 (EST)
+Message-ID: <11e7218d-94fd-415f-b943-51a2f82599b1@pobox.com>
+Date: Fri, 11 Dec 2026 05:48:43 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,93 +119,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-6-songmuchun@bytedance.com>
-In-Reply-To: <20261119065812.89959-6-songmuchun@bytedance.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Fri, 11 Dec 2026 14:45:48 +0100
-X-Gm-Features: Aa3M54ps5wK_ZCXcahpJFlbo3pbRkjC_CyNthRpN7C7HVWc2HnQMeIEgm1HCyHE
-Message-ID: <CAG_fn=XB=yx4R_Jj5b+MCWjpZUCizRddGKKo9wa2wGj9g58W7Q@mail.gmail.com>
-Subject: Re: [PATCH v3 5/7] mm/page_ext: allocate page extensions early for SPARSEMEM
-To: Muchun Song <songmuchun@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
-	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
-	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
-	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261210134023.226654407@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> --- a/mm/mm_init.c
-> +++ b/mm/mm_init.c
-> @@ -2705,10 +2705,6 @@ void __init mm_core_init(void)
->         build_all_zonelists(NULL);
->         page_alloc_init_cpuhp();
->         alloc_tag_sec_init();
-> -       /*
-> -        * page_ext requires contiguous pages,
-> -        * bigger than MAX_PAGE_ORDER unless SPARSEMEM.
-> -        */
-We probably need a comment here noting that page_ext_alloc() must run
-before kmsan_init_shadow() and memblock_free_all()
-Otherwise KMSAN will silently lose per-page metadata if someone
-reorders this later.
+On 12/10/26 5:32 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.9 release.
+> There are 509 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-This patch also obsoletes some comments:
-https://elixir.bootlin.com/linux/v7.3.4/source/mm/page_ext.c#L55
-(boot-time SPARSEMEM page_ext is now allocated early, before
-memblock_free_all())
-https://elixir.bootlin.com/linux/v7.3.4/source/include/linux/page_ext.h#L14
-(@offset is now computed in page_ext_alloc())
-https://elixir.bootlin.com/linux/v7.3.4/source/mm/mm_init.c#L2683
-(page_ext_init() no longer allocates tables via vmalloc)
+Tested on my Lenovo ThinkPad T14 Gen 1, my amd64 DIY NAS, and an arm64
+virtual machine. No regressions observed on the DIY NAS or the arm64 VM.
+No new regressions observed on the ThinkPad. (The i915 regression from
+7.3.8 is still there, but the decision to not revert the patch that
+caused the regression is reasonable enough, and a fix needs to land in
+mainline first.)
 
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
->
-> -static void *__meminit alloc_page_ext(size_t size, int nid)
-> +static __ref void *alloc_page_ext(size_t size, int nid)
->  {
->         void *addr;
->
-> +       if (!slab_is_available()) {
-> +               addr = memblock_alloc_try_nid(size, PAGE_SIZE, __pa(MAX_DMA_ADDRESS),
-> +                                             MEMBLOCK_ALLOC_ACCESSIBLE, nid);
-
-This now runs before kmemleak_init(), so MEMBLOCK_ALLOC_ACCESSIBLE
-calls kmemleak_alloc_phys() for every 128 MiB section and takes an
-entry from kmemleak's static mem_pool (default 16000 entries).
-
-On a machine with ~2 TiB of RAM, that is enough to exhaust the pool
-and disable kmemleak permanently.
-I think we should use MEMBLOCK_ALLOC_NOLEAKTRACE here (matching
-memmap_alloc() in mm/mm_init.c) and drop kmemleak_free_part_phys() in
-free_page_ext().
-
-
-> +               if (addr)
-> +                       memmap_boot_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
-> +               return addr;
-> +       }
-> +
->         addr = vzalloc_node(size, nid);
->         if (addr)
->                 memmap_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
-> @@ -309,7 +305,7 @@ static int __meminit init_section_page_ext(unsigned long pfn, int nid)
->         if (section->page_ext)
->                 return 0;
->
-> -       table_size = page_ext_size * PAGES_PER_SECTION;
-> +       table_size = PAGE_ALIGN(page_ext_size * PAGES_PER_SECTION);
->         base = alloc_page_ext(table_size, nid);
-
-We are unconditionally calling kmemleak_not_leak(base) right below.
-If we go with MEMBLOCK_ALLOC_NOLEAKTRACE above, we won't need it for
-`base` allocated in alloc_page_ext() on the memblock_alloc_try_nid()
-path - only on the vzalloc_node() path.
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
