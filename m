@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027509;
-	b=bcnW6vnYmMyB+OZtLgp5pmVDO/BSELsl+zZ1PBaCpZt+cSvBCxqNRPsQniU/hQ4EcdNL
-	 jNQ+PnfN6yH6SRix0NjTeyWixL0V+fs9Aov3nJi6M7PsBYQBYvLdjJFYMqhslM1ONbXGg
-	 /4TRFxwQoLV2uVKueEhexbjvxMko2AA2MoPeadTEr2bWbniy8T2u5hkjZFdnhrWSPkROw
-	 qKmDVcyAoOPDNqzHcH3UAI2GLXdv4BzeQa7H96fzGvZ0XEYVNgftHMDmSxLioVOE07U8K
-	 opUFJpIItPKJxDhgiUmt1p+fHWp2qvxZj0Q9yEynBBm31OJPnfl3B0+2FC8wNIosFuA==
+	t=1797027575;
+	b=S4QBXMOAkpGOfSt5dNBhWW7vWGO1CezB1/D3JuWNZe40hu9E2i0r8+hzbkyHT5smdmTY
+	 vPhpWWaAhgex5It2w1MUnuzf5IgNXPn5qTmm4xaf3jl+nNuFxo2KTvP8aNEWlwHZNACvO
+	 gVLhWNp44ruV7lHt7Y49yc4pjgb694u+aoL5V9Qa9qS+sA5gjmmT8nC3Yhyl92yfi/Ny3
+	 T2kB0bF5EzMrpeRNv0nPIxiZTlXp8VNam3UXTZdNt7XF6N1wLf1a3WQarMEYr4RMX7Hhd
+	 5NjYOPJfSvNc0mdWnZGVwKKXIzPJe3204iS4ozPdaheRKJfegTPrHZOicETa+pzyCdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027509;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=VLwcdn/l+DXfm8RJPmFCYkioHExgAFDN3821yi5lsH0=;
-	b=HhnnD0d4bez7u7umEVzJTgE3xTwQxe9ZsZcyQwoCaoQp2fhXLcWd51gSXEzErSEhWbQZ
-	 gGlZt+ZcjpjoyIy10rytHuiUK+aRwvUnVoSKqmyBlZ2YJkwqciWnniNrrGzB3sFelrtT1
-	 tbSslTfEiCArjaDjxOkOVywpDKe0buMEASNFS/aJqAmVmTufMyJgNRMYEPXiVawEasPYW
-	 Hx5Q3cm/b+Zcn2155cepczlJ0fkvk4kuTroBafL+4YG79RipqMsnaII4bgDAhwLEyNSmW
-	 IrFmKz82CcmcOo5g67zDDWNGq4e4ER0+aMZzX8nK6XN4aVGLN6498ZGdFApYYj9idoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027575;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding;
+	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
+	b=GFXGr06siNM0b+npEDP58r7Z9NoJ/qafpe9GpL8jviC9dN/VkIk6KpEBLTAw38/oPd4m
+	 dvjdQz9M/i2f05xqGRHFZW9Mv+vwxcfhEqkXutBCz3oPuBpW6RQ5VWzoFl+Dt9duITVYV
+	 iCpydqO13iryhPJmOOacNkDN8/lSysLn40SEiYF2+FsolIBMn/H2J/fmz9z1+uy4OaWWI
+	 Tc9Fhzga4dEBctf8gG5Q6cQMxOpVm2i0zDCfkW15DU94FqC2VjXZdyaBGue1xLn9M+GKK
+	 VPNvOhjgJzAe34zP1Ceo0KdBoqaU/zHnyw3AkzbEekIc7KqOAo4dKhv1Jfm30TCROYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=az+gEzT5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="kMBH/WYE";
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880FA606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 22:18:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9462606A31A;
+	Fri, 11 Dec 2026 22:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9462606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=az+gEzT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33CC1F01563;
-	Fri, 11 Dec 2026 22:18:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027508;
-	bh=VLwcdn/l+DXfm8RJPmFCYkioHExgAFDN3821yi5lsH0=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=az+gEzT5GW/Voj8mnHE68OS5BdOqPZUh27AGUCpJ/ddJ5OuW0SHGmljGGcJ4Snxz/
-	 12QAI21eVSsPnwsm98KmkQ5oHAIL0jsKBROjLmpdmXnDrjSRI1Tcbulwc62P3S5dOp
-	 nn6AoOO5NTKE/DWdiS5umWobPcU6dzu+7QB8FVHfHjRkGEPXmm7THtm3EXHzTalV3M
-	 5Cpj73rUdab20cAGvUArL72luLsJrchiUx83lY7mxgC5IHZwjLl85pgusy7p/GxMrQ
-	 OEcW7d2bNARV+uQyfh9Y8P9T60QiWs9nLepA/BqsQ8GDXPN83UPzndX1W76esZgnJw
-	 TQ3rg5Sne/Bjw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 6C9DFCE04F5; Fri, 11 Dec 2026 14:18:28 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:18:28 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3] x86/nmi: Enable panic() when NMI handler runs too long
-Message-ID: <8dbd0eb3-8e51-4097-979d-52039a4ce10f@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <12a8439a-c11c-4f18-82b0-f154914c8151@paulmck-laptop>
- <20261210015005.GFaxoFTeSfNEHX_YDb@fat_crate.local>
- <9d803ea9-e251-4af5-88df-251d88493aa5@paulmck-laptop>
- <20261211023816.GEaxtiGMTH0ij_CzXN@fat_crate.local>
- <c0995921-0f1f-466c-a163-3959eed8a978@paulmck-laptop>
- <20261211213013.GCaxxrZRRza8QUy520@fat_crate.local>
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=kMBH/WYE
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 66A94FC2C8;
+	Fri, 11 Dec 2026 22:19:32 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5Q5UBsGgc2Pl; Fri, 11 Dec 2026 22:19:30 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 43517FC227
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797027570;
+	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=kMBH/WYE4t96d2+pGwzj8e6EXSpwB2LxVqZKinF3/ZZepICQt6H2JBbkmIR1IdxFz
+	 naMUE0Us7nzif/zE6Ek6RbCDJfYOe+MTmeB1/zt659616fG1XH712lOg8cSFFKG2zY
+	 y1T1u0jA1+pmd3mHr5qW3g4IYZ7JVGyP0FdWjV9fea6zNMINtu3J/zzUSiK791u3Bz
+	 H/bB5qGxD6YBj1FVO/X7h9T69I34ny9J3/1ZLcuLFH1MHgcSzZgLHGPpGtzsrol5r5
+	 EUlCUE13YkqCYh5zMnreCyK6Mu6I8Zir/+d4fxJZS9uY1LWWIt6srr2aDqejXJ+wbB
+	 1EeAzMK1AqdBg==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
+Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Sat, 12 Dec 2026 01:19:27 +0300
+Message-ID: <20261211221927.111452-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,103 +77,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211213013.GCaxxrZRRza8QUy520@fat_crate.local>
 
-On Fri, Dec 11, 2026 at 09:30:13PM +0000, Borislav Petkov wrote:
-> On Thu, Dec 10, 2026 at 09:18:32PM -0800, Paul E. McKenney wrote:
-> > Yes, you are right.  The *NMI* handlers were just fine.  The reason
-> > that they were running so long is that they were in turn interrupted by
-> > completely insane long-running firmware handlers.  :-(
-> 
-> Lemme guess: RAS...
+Hi Eren,
 
-You know, I didn't find out exactly what aspect of what firmware was
-involved, just that it was a bug.  As I recall it, the firmware developer
-did not intend to consume that much time and immediately understood that
-consuming that much time was a bug, but then again I was not directly
-involved in that discussion.
+Thank you again for pointing out the overlap and for adding Fuwei.
 
-> If this is on AMD machines, I really wanna know. You can send me private mail
-> with stuff.
-> 
-> > And that is what we needed to debug, those firmware handlers.  Catching
-> > them shortly after the enclosing NMI handler completed did allow people
-> > to do that debugging.
-> 
-> Catching them by panicking the machine because there'll be enough breadcrumbs
-> in dmesg/kdump?
+I have read and tested Fuwei's v5 series on DRA-XX. The test module used
+only compatibility adjustments for the older Ubuntu 7.0 WMI length APIs;
+the profile implementation was unchanged for these tests:
 
-Yes, plus correlations.  If we have (say) 1000 systems, and we are getting
-too-long NMI handlers on at least one of those systems every day, then
-after a few days, we can look and see if there is a pattern vs. revisions
-of whatever hardware, firmware, or software components those systems have.
-That can give us a clue that we might be able to dig into dmesg/kdump for.
+- GTUB/STUB registration succeeded with balanced and performance choices;
+- balanced and performance reads/writes worked;
+- battery, Fn Lock, and Huawei WMI input worked;
+- Fn+P switched balanced -> performance -> balanced;
+- performance was preserved across s2idle suspend/resume.
 
-> > I would love firmware handers to not run for even milliseconds, to say
-> > nothing of tens of seconds!  But here we are.
-> 
-> Yap. Ain't never gonna happen because of how people think about this whole
-> crap. We'll talk over beers.
+Fuwei, I also found one robustness issue. With a separate instrumented
+test module I forced firmware mode 3. The DRA-XX EC accepted it and a
+subsequent read returned 3. After reloading the module, v5's initial
+profile read failed with -ENODATA and platform_profile was not
+registered.
 
-Fair enough, and I am buying.  The full-house remodel should be done in
-a few months, at which point I can resume travel.
+This is a non-NVIDIA model, so the test does not show that mode 3 is used
+during normal Fn+P operation. Nevertheless, accepting 3 as performance,
+or otherwise handling it without losing profile registration, would make
+the implementation more robust.
 
-> > Again, the abysmal handler is *not* an NMI handler, but rather a
-> > firmware interrupt interrupting that NMI handler.  The NMI handlers
-> > themselves were way sub-millisecond.
-> 
-> WTF?!? The firmware manages somehow - SMM or whatever - to interrupt the NMI
-> handler but to the OS, the runtime is accounted to the NMI handler because it
-> all happens underneath, or am I completely off here?
+I have now dropped my patch 5 from the upcoming v3. If your series lands
+first, I will rebase my remaining patches onto its WMI bus and reply
+interface changes.
 
-That is what we were seeing.  The firmware was interrupting whatever NMI
-handler was running at the time.  Which was helpful to me in debugging,
-because there was no way that all of those NMI handlers grew an long-loop
-bug at the same time, especially those that didn't have any loops.  ;-)
+Regarding \GFNS, the DRA-XX restriction in my patch is intended only to
+avoid overlapping with honor-fmi on FMI-XX; it is not meant to imply
+that the interface is HONOR-specific. Your MateBook 16 result is useful
+in that regard.
 
-> > From where are you proposing getting the value for max_duration?
-> 
-> I realize that dynamically figuring out some max duration won't fly in all
-> scenarios.
+I have also fixed the Sashiko finding where a transient -EAGAIN during
+probing could permanently hide a working fan channel. The channel now
+remains registered when probing returns -EAGAIN, allowing later reads to
+succeed.
 
-Whew!  ;-)
+The current patch remains DRA-XX-only to avoid the FMI-XX conflict, but
+I agree that the final location should be settled with Guenter and Ilpo
+so that we can consolidate the implementations. Guidance on whether it
+should stay in huawei-wmi or move to drivers/hwmon/ or honor-fmi would be
+welcome.
 
-> > Me, I would use a larger number than 10, and spitball max_duration at a
-> > few tens of milliseconds.  Which gets me to the cutoff in the tens of
-> > seconds.
-> 
-> Sure, let's make it static. Something insane like, NMI above 10 seconds means
-> panic.
-> 
-> > I could replace the kernel boot parameter with a hard-coded five seconds,
-> > if that would be better.  It is some orders of magnitude longer than
-> > the longest legitimate NMI handler execution that I have personally seen.
-> 
-> That's what I am thinking too.
-> 
-> > I am back at offering the current patch, but with the cutoff in seconds,
-> > specified as a boot parameter, defaulting to zero which means "disabled".
-> 
-> Are you really in love with that boot param or can we drop it?
+A MateBook 16 test would be very useful; thank you for offering.
 
-I cannot say I love that boot parameter, but I am forced into a love-hate
-relationship with it.  On the hate side, someone somewhere is going to
-set it too low and report a non-bug.  Maybe we require that it be either
-zero (to disable) or at least 100 (milliseconds)?  On the love side, here
-at Meta we can push a kernel boot parameter change out to 1,000 systems
-(to say nothing of 100,000 of them) *way* faster than we can ship new
-kernels to them.  Of course, making this setting available via sysfs would
-allow even faster changes, but I am not that brave.  Not yet, anyway.
-
-Also on the love side, the too-long NMI handlers can trigger other stall
-warnings and have the not-too-long NMI handlers can have different
-values of max_duration.  The ability to tune the cutoff allows us to
-trade off false positives on the one hand against confusion from the
-other stall-warning mechanisms (CSD lock, RCU, lockup, ...) on the other.
-
-Thoughts?
-
-							Thanx, Paul
+Thanks,
+Denis
