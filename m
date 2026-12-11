@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972551;
-	b=qPTiBhi7i38nhZg4U7+TgzA9DLZJOlm2u3JR6gymXlH1650V3walWCCrg5/9ryZOfwWC
-	 R0eD9odOjnbzYmp+46a08Oh17jwxIr6XwXjTV0tbGs9M5eR2SpY9l2nIlDdAPFCZnurpN
-	 AakkGu24wHCsxPfZv5cR48YaL5HZGbKllmLEGCoPlwq60NTIc+ZkD2Ma+cu+EIV2US1Jm
-	 95lgaM+0O0vPI+51TGiFM2ihs36E9hrhEvP26Wo07BqurExYmsXiwUABHC2u9lO68b/RK
-	 3mRLEwWWUpZx+wKDv9Ydt+G96bNnZWYu1YZujmfOglXUsTIquMiyMZ4Ui3QasmAs1kQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972551;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=IesvpfoQ48LePJlnFkajRELZYixK+oKZCoitmaIbMK4=;
-	b=WL5pW8AhPYndMKES75farJ/gG2ATbZRIJf5lHaH1Yk5Qt/Twe2wBhBuwXE5lVXUbDFhS
-	 qzdvf7SiVugZzafzoJNwnnexwfqagEG19mgN2liU3iOnq1UlD3EGR9rxhiKy9uShN1wmy
-	 f9q/biRNiW11GwoaWuAs0h7DAuuh5ac6Siv3T/tPGDCdekbYK19iSYUQE7NhHqvJ2O3wt
-	 tNsmd5VQOEWqpZViUFGxne8Xklof2YjdyHF9JON/vRy2oZasKrZF1poL8eIa/tzgv1hEB
-	 K365uO9ste2IIsFqVIqRV2uOm080YFWfiY7wDcpWFtCT/RGoydKVXiHb3Pg0hlT7YLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972597;
+	b=s+i7tpoLoVT+ET4ocmtDY7ThEdQqEiWVCozxZSq6YgszTblGQdd4PN3hlr0j7DLH2OsZ
+	 OTTWAaReh9OesR/fmUuyYRudWWxmf/cWi5GVDz0fuXP1qQxhrsARee8X9BJ6pUOvgsAFY
+	 WGiOR9HDnTlijLdmrm/T1B2ZMLG6MqnuGnFw4UAJwT0bb/gOGq/8UsHztOZFxye2dC92M
+	 b+Iz2zp/z6NqVpjAkMJm6GJxFu6KHKQKCsVVSsVFk4kWnPBUKG94kV5njiYr8qgSLBfF2
+	 1pGaMKaxdJDrukctuf2KYvVwdU4L6BmVnDQVJAS6V1TcotxvqrLYyjsm9lsoduDbXkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972597;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=X7emYxroQwmNtHmtYZS3/yPeJq6dX3+YQ50ViOIpjDE=;
+	b=WKREPz3EGQ/558dne6OmqAuu2PAS11BbqkFOZ5s48Dbxr8Sb20hsLkEER8uznj19Ib3E
+	 AMsFl6mbKyUKXFpxOzLW3ribzCka/b8c4JG08ZRk92CFGk3niFYvCDCwe8aBtrAqhuFZJ
+	 I9a2PBFTXeAZUZcKS6v9Yqw/0YBPyHPd2urmR9qoVQl9ZIbUpGLxrrnZ5Z3k58cd8Shcb
+	 R1NG86mUNRjbHEcJPgew2LFjtSpyZjWHjeZS5PmXWD7HTmveBfwy8MpmjuMzbqCvlTX96
+	 A6ubeEQ4iVN+yzBWFZtSrygF2t2Izwn+dmvRyOzFejOlhtr1dBFIBzJmFaSSY5v+pCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld0xZARX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14CD606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14CD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id E1BBC68D0F; Fri, 11 Dec 2026 08:02:23 +0100 (CET)
-Date: Fri, 11 Dec 2026 08:02:23 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	intel-gfx@lists.freedesktop.org, Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	xen-devel@lists.xenproject.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Christoph Hellwig <hch@lst.de>, kernel-team@meta.com
-Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any
- more users
-Message-ID: <20261211070223.GB27360@lst.de>
-References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA74606A329;
+	Fri, 11 Dec 2026 07:03:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld0xZARX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972597;
+	b=nbfST+ijGSTtc3j8yqFLSOoHRjR4jKTR8I/Ii3xycOaILL438Opt1bBfws9wYUUEmdIV
+	 QHiB4EWDsj/Rt2aFlL+unXIVOWi1e0qVmbTolopzfNjV8xO9km7JuqSr5IjgP8umzbF+u
+	 NlJErtZbYP+Th+A8Pa+fQE+l3yJQEhUuupmeYv3h43A8FUgJcGJ5/IguB5Q8XePr2l34C
+	 MGzicKrSJC9MdK/juYpSGjPbPqLtezsDYcqJwYRzvOuRyDvfIB9AJXX/CgB1ZV6gaBVkY
+	 dJTAn1QjPDnYKPJTV7A6A++8aHFFgQExqFNIN/Vn5/NjsLC1tRanKcHHnfeRQcZLz9Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972597;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=X7emYxroQwmNtHmtYZS3/yPeJq6dX3+YQ50ViOIpjDE=;
+	b=r9AuP5mXrVkcLixpQEYadiuc2hUM+kuoZKa9iLSKVyajLpQIxof4VPOH82oiIbssvCuJ
+	 15WZwiiRYxxtCwieIf5H3a8/jY1D5ZpMefBuT/IXAyKloMbBL3Nof3NMZb3mSEcTnX3kX
+	 ZHLn42oHclsZ3Jv7z1vvT2Axb0Gbk21tOen6AS8Ez2QuTqIhiXurEWhisWw4S/0/vgJkU
+	 CBp39EpSx7aowIplBfMjv3xruP1BiZiBq89d0iexkFXI2AX86sfn8OMXxwqmsRp+Iiltn
+	 yz9Va33Qlyu77TU6NXZcdhxOjubVmO+UL5zfNzsTRk5PyGqNAXqdghy2zE3ZUqm9rPw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C429A1F00A10;
+	Fri, 11 Dec 2026 07:03:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972597;
+	bh=X7emYxroQwmNtHmtYZS3/yPeJq6dX3+YQ50ViOIpjDE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ld0xZARXb4HXdV3A/sNfZFxtQRo46P54ij18q4LwFrpeg9mVzDLwHc+geeA4TOGkR
+	 PdTR7R+Gkp+gPjGHNDJkJvsraN3ygMrwnNso3uwuzaZnfaDJ3rPdqPUGATsipJvtgh
+	 N9eflODRtvvq7FqjaCOUxqRqnozHoeqUyVPyBFu/QrBjBNxpfne9zHwtokrXuhsKTo
+	 eI8XSH3lgYL25oDE+lyVu0CCZCDRsqUCKSWaM0IdXzd6lqSYYEUrfZ+KOQMUdPkfyM
+	 fIB0BQzRc7WNTahuZ5VN8wXHPtGZGgaMB0QTVz7/gZ7nRarCOs4JwoUEaBv9YJ6Kfd
+	 uD+Sw1qhI0ixg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 516B6525BD;
+	Fri, 11 Dec 2026 07:03:16 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Fri, 11 Dec 2026 02:03:13 -0500
+Subject: [PATCH 1/2] usb: dwc2: Disable power saving on the SF19A2890
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,24 +82,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-dwc2-suspend-irq-v1-1-f1ef86da4a7d@telaak.dev>
+References: <20261211-dwc2-suspend-irq-v1-0-f1ef86da4a7d@telaak.dev>
+In-Reply-To: <20261211-dwc2-suspend-irq-v1-0-f1ef86da4a7d@telaak.dev>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Chuanhong Guo <gch981213@gmail.com>, linux-usb@vger.kernel.org, 
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972595; l=1761;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=FDCe2CEy058cvw3fVzjRHV1gxbeaId4tSg7SQtKe3cw=;
+ b=85zotmSOiaDUIbDUGnPHBTItYJqg22NCPaR35nnIO8mx/W7MKv1a/NdejKprqqG0a2pm8NExe
+ zpPV9Tv7jeOBBoe5oYP2HbFzEwLK2u6Ke+iNbo/CnHNgt4XObo02WT4
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 11:38:10PM -0500, Chris Down wrote:
-> apply_to_page_range() lets a driver write user PTEs directly without any
-> of the checks which vmf_insert_pfn() and friends do. Drivers should
-> absolutely not be (ab)using it.
-> 
-> Unexporting it needs longer term discussion about what to do with i915,
-> gntdev, and privcmd, but for now let's make sure the tumour cannot grow
-> any further in the interim.
+From: Joseph Telaak <joseph@telaak.dev>
 
-Yeah:
+The SF19A2890's dwc2 reports itself power optimized, so it defaults to
+partial power-down. When the system suspends with a device attached,
+the root hub suspend enters partial power-down, and dwc2_suspend() then
+reads core registers with the core still in it. On the SF19A2890 the
+first of those reads never completes and the SoC hangs.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reading the core in partial power-down is a dwc2_suspend() problem of
+its own, which goes unnoticed on cores where the read returns. Nothing
+else uses partial power-down on the SF19A2890, and it has not been seen
+to work there, so turn it off. Clock gating, the fallback when
+power_down is none, gates the core's AHB clock (PCGCTL GATEHCLK) and
+hangs the same read. Turn both off, as Rockchip, s3c6400 and socfpga
+agilex do. The port then stays as it is until dwc2_suspend() powers the
+PHY off.
 
-IIRC when I tried to remove it only i915 used it, so the two Xen
-callers actually started using it despite the removal attempt.  Sigh.
+On a GL.iNet GL-SFT1200 with a USB stick attached, the system hung on
+the first suspend without this patch. With it, four suspends in a row
+all resumed.
+
+Fixes: 53150bee132c ("usb: dwc2: Add Siflower SF19A2890 support")
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ drivers/usb/dwc2/params.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/dwc2/params.c b/drivers/usb/dwc2/params.c
+index 1668537a31b4..5d66b5d701eb 100644
+--- a/drivers/usb/dwc2/params.c
++++ b/drivers/usb/dwc2/params.c
+@@ -245,6 +245,8 @@ static void dwc2_set_sf19a2890_params(struct dwc2_hsotg *hsotg)
+ 	p->max_transfer_size = 65535;
+ 	p->ahbcfg = GAHBCFG_HBSTLEN_INCR4 << GAHBCFG_HBSTLEN_SHIFT;
+ 	p->otg_int_unflagged = true;
++	p->power_down = DWC2_POWER_DOWN_PARAM_NONE;
++	p->no_clock_gating = true;
+ }
+ 
+ static void dwc2_set_stm32f4x9_fsotg_params(struct dwc2_hsotg *hsotg)
+
+-- 
+Git-155)
+
 
