@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956648;
-	b=jWd3R/lUsDbeJl2BX3ZvrNzyssTeRHGWI3quPzkHrLDD5ZyXu90hIBvPdqE5aATQMwl3
-	 dmKgHarqdx27aomp/8ksqMupcd8G+UjWXax03uZci3UqLhTtRGhqQGMmp9nWlMr9pdTO1
-	 oKx6Yji+JBfdkfbUzQZCUdyJ9Ry6uZSVHmSDkkZw/TXzk88I7xNN+YcQI0yMfT5iGpq/Z
-	 +3gX+jTG/DhCtMnbD+rRk0prgctA5N+6AtPj+I9mPnWtq61/+NIWlhr/KADxljO9ikCfY
-	 eFeaQX4VCCPCTu9znEf1Ssq5joVyEp0E8B4xTAg1tT0+HMEDoyKW4rtVubWRUIyi+SA==
+	t=1796956645;
+	b=TQePjW4Y0Nf8QZUVweHdRkXFsiS4IaNItEg4e84KlusIvvgfPtpQ1SYczSJ8+FZUfPPd
+	 DTUtvZ+3WsGIFKwstbuXc/usPG+9+ueaT7DVcc0YigPCasmVaW06xH4/tb6JEG09jqD60
+	 EiIZ1sGRvU7qYSVhBfN/qrjO5HJ8uZSM8NKwnExBI60ilVVg0tgqlNYLCdxIG0s3/IlLb
+	 z6II3GJaKXecQEjC+vn8VxP12fnpCsQwDkJRU8mfLSAzQ7Mi5aQoYq0MijkrjZ179ShYE
+	 b1gjjNCFT1MIpLAjQGn1m67Bld1eoiG1rNE0ABBQaxdlfKuitFpqqJHPl+f1Ubc3TbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956645;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=zhF7gm3zF5+Kn3v2iwQINyGAK+OuCdrS+cLmKZ1PatY=;
-	b=gHinTk8/BjOTsp6kXumBSRfYJt1S+hu1g2y4L4pl/l0CpCvfVXMrfAR022WgOG6iooaP
-	 5XOB/x81z0h4CmYes3befpobw7RB1MKsM93XP5ALPQZYAdHo0Hz23OqPiKNoPj2D4NewZ
-	 WPqXxDsknIBGnzGnjEu/VUBlvXJpFjMoLNcAHERtvZFF3xuPI6rL3TUvShz1RcjFiyNWe
-	 /pUKQp5y8L2eWo/W7xGKkhtoxXu4Yj5ngHo8naI9ZuYrxjQcQMmPh12X9YGyYCqImiCdc
-	 Oe91ZTrmXY9woPLve9hRjA1BSFdQV95rlCa4aC3vOgxQ39wMkhj51cw81IpNk2rV1xg==
+	bh=U6U9ynnzQktHdJOxjzKaS9E/OdTJb0lw1cvtS3/erwA=;
+	b=cV3ZZxHlYxSuoZn2Jxj4QXlu270p8MHkdSYliCdLLrkA16QCxGwKqSI03Hw+k54i00lt
+	 7Em1WFjdM/qS+BAhgJHXj0/V5pHf4Tkkh6/dBGkmsmEmqFRhhhC4LuJiu2WJFFbweP3if
+	 J0JcphjZ5EgEOxFZaLFA7oXdH0jAbH3w9sXDyvziKyD8VIBKiyOxoUABkaDpbLO3HfD5k
+	 HwrKHHiyN+uJNjQzDbbvyQuBlAFJ3vC+XgPz1CN5F9aGq5MIj/7FAfw8XHFPRzSeKvRqA
+	 vQKdIpFnZv0+28a/71o88pe0aRq1Z0VClvaJ5LiWI0t0OfyFsR15y52wQfTDil9OPuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEhS9n95;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIipZk9a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8644606A32E;
-	Fri, 11 Dec 2026 02:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C53606A31A;
+	Fri, 11 Dec 2026 02:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEhS9n95
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A348B1F00A04;
-	Fri, 11 Dec 2026 02:37:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIipZk9a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269001F00A04;
+	Fri, 11 Dec 2026 02:37:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796956648;
-	bh=zhF7gm3zF5+Kn3v2iwQINyGAK+OuCdrS+cLmKZ1PatY=;
+	s=k20260515; t=1796956645;
+	bh=U6U9ynnzQktHdJOxjzKaS9E/OdTJb0lw1cvtS3/erwA=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=EEhS9n95HeqsBPIHnaxRxUQdLU+X3Y4uL1H2iYruR2dJPk36JsNmwDB1Fzv5oo+a+
-	 4svgbrMmQ8C0ncxSLTFCG/C9K9nP5A+Z6lhdJVAzmbnFAycue3N39FlvbaDnoQ8PWx
-	 Mn21CQDtuc4X0mo9N32a631BXDIp2FuNIM7oWrjF9sMk5f47eZ+ZfJUa+WLsRbP9oi
-	 2DzVObxrUS/xvAAnIlva5feRhd0NdZwTyXRYt65qxTB2ldp5CswkL9WrXmxm3IVt2W
-	 6786UxiOdsOGbM6i+vtB/akgLQURrS8elgR97RlGgC++2TBd957YFgqq8JQ2BwL8jb
-	 NAcXYsyC6j40w==
+	b=HIipZk9avP4lu1JFUK2GAdXHU5tprDQg7fmdSly2ZoQyHIrY7YkysfKPLKSqkJQC7
+	 nj8s6c5VXKe4zofAt2ohosHCgsxqD4JFaIhXDN5bV9mmLcnOSCKjPionrk/3LMZ6nu
+	 aXTmQdS7RtsyEfNoZhUqkx8gqw4TTtyJdgjYQMHCYJiGTC1b4/ndeYBZQcrcQn9Gf3
+	 eQelKKUKSeh+X0F5hI5j70Zx5MOufM3F20RpdPvpIEEMtXLhDImmxRMKEyqLY5oq62
+	 67kcP+N8qZGdkbPdZS/hF8SRE9VQ5Myz68XpchH4WvQfnsXhj7IPh6kxdRGhibZUm+
+	 nRNyRpM4TDx3A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BC2380331C;
-	Fri, 11 Dec 2026 02:37:28 +0000 (UTC)
-Subject: Re: [GIT PULL] Kbuild fixes for 7.4 #3
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBF8380331C;
+	Fri, 11 Dec 2026 02:37:25 +0000 (UTC)
+Subject: Re: [GIT PULL] SCSI fixes for 7.4-rc6+
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261210233204.GA2596880@ax162>
-References: <20261210233204.GA2596880@ax162>
+In-Reply-To: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
+References: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
 X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261210233204.GA2596880@ax162>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git tags/kbuild-fixes-7.4-3
-X-PR-Tracked-Commit-Id: a9690d17841dd050820909073ff2900ffa2b482a
+X-PR-Tracked-Message-Id: <5d17a6d2d54434e8de52150e35a5eaa948756bc0.camel@HansenPartnership.com>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
+X-PR-Tracked-Commit-Id: aa4c3f7f1c683cbe2da332774e439376d651faa0
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: b3b75d4f18c4fe2f2be3cb718095483d46330808
-Message-Id: <179695664726.4018488.1959069012553900371.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 02:37:27 +0000
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+X-PR-Merge-Commit-Id: 4f92b4eb53d9cd3f0ecc51983758621efbae9307
+Message-Id: <179695664378.4018488.912415932465980810.pr-tracker-bot@kernel.org>
+Date: Fri, 11 Dec 2026 02:37:23 +0000
+To: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Linus Torvalds <torvalds@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, linux-kernel <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Thu, 10 Dec 2026 16:32:04 -0700:
+The pull request you sent on Thu, 10 Dec 2026 16:56:51 -0500:
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git tags/kbuild-fixes-7.4-3
+> https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/b3b75d4f18c4fe2f2be3cb718095483d46330808
+https://git.kernel.org/torvalds/c/4f92b4eb53d9cd3f0ecc51983758621efbae9307
 
 Thank you!
 
