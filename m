@@ -1,45 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958385;
-	b=E0lGXyX8QdKkupbMR7G4OBZqHmbWj3NNztfcBo+gowAfb9YWyBwlQ6jeY6z02snCPpe2
-	 oDjQjSWDJ3oXwfvWROe2OIu4ml35TUsyqbKfNP1dQ40zRxIV+JClZNk4lyB7xNDeZljdP
-	 EmY3GjPSTjOl8auDQNX2Wh3C+S7RvD4K29Mbqu/Gvhar1aVIdnV8dygCzuJ23AKSn7Biz
-	 7bZPp0BFNxCcF24/5R/fiwvPaqPmQ7CGV5NsOb80qRrKCh1wv9eoWTith1ONhfxrVPUP8
-	 1hpH+EbSKEVUzCf/QOhzYLPA/G8NsCzgssWjlXbZtytptbfbMD1dvUyG/e+VDTqLAWw==
+	t=1796958569;
+	b=kAqJ0fsYUkGVz28G1MYHPHH3/k/x19BwCv1LqiAo3DSz1gqK6YvZBlDlKX3yI5nc8bmO
+	 ONAOxnsJ5Y1/C4ISqVCHVVdBGQ4UUv4ZXXnqm0vf8NeGNelfY4qaYM7vqcj/GBx4UYm77
+	 meJ8xTPd0qm+nkp51VEFYyRkU6GKHFWHpIpcEQUFekSlCTt3AdOlK5uWBhunggD35M12k
+	 C5InO0ok2i59VCpM71nIy5XcUdDq0vVWVBnERPfUaLmagqDoe8NJFyEr4OVb9h5FZ6NgK
+	 7wgMk27dO/owP2meQapweJ6wdEHrmpnWkodXsCrQEsFSnIeai64z0ClkP5ZygoGmlzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958385;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tCNcpdYzS1h9z75uWV4JWMmPtilPLs2wyFyWlzfH1ro=;
-	b=so3eA9YLxG9M8MzZy/yyPGvbLFMzPV3M8iVASVUGxE9cg3fUuxQXcophYqt8B5X+PN2l
-	 gsoIrpBNBh2VD2dDFjHVU1I+cUQAmFQxj6Dx2uKHLXkEVFTFhitEgWw3bmO8Ki96vQjYV
-	 9K5+zugflM2pyjOtUxfycgi/SSM/p5EbKATLRLuCEH61/xN72WNUxXQHnBcL6fE9kvXR5
-	 MzBLC9nLixI1rCtVGv3zrXU3bcpHxz/QUVkesNPXW+H9IeSF1XqlEtHVOWFPw/DugyWD5
-	 NyZsktFUsDz0dsJ+/BElMPIixik4RnBSrtINNZOdwO67x3dqY3hvIRq/Pmz3KSEdgAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796958569;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UlR96DXnJAl8n5GI0VMRzDlDbdAMOJjOtUWhMtCBUuI=;
+	b=onw7F8kb/uyD9TGZXT3j6l1MthpmvRIr1pBz9TNgOJpSOn3nNsOgymJVb36SU1Cr2Vxl
+	 brCHfKQ2O5ZN/nysXpP9R9OmsmZI/+5WILvzyPn0H54EhkI7veS4ZltELDPGGxZV3vRzU
+	 0pcPRrMt1/ISyCTYhtDOfNhrbr3TqgeNamcPbZkyEQbLa3ENkYEN8UYgOB4aeJT5dl1hC
+	 LTxnNznWf8yuChRYUNqepCmxURJ9cZ19E/SsfklYiIFMkY/iU3fv4BnDfp2BNMa4OtBC3
+	 r+BtqSu6OG8SJt1KNnVOW41L5R94pCbRHQymILrt4Iae0u3+vJ56XF1tFf6lS01xYZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bW70kzbR;
+	arc=none smtp.remote-ip=95.215.58.57
+Received: from mta1.migadu.com (out-57.mta1.migadu.com [95.215.58.57])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8BD60A3807;
-	Fri, 11 Dec 2026 03:06:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF8BD60A3807
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
- 2026 11:06:15 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Fri, 11 Dec 2026 11:06:15 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Fri, 11 Dec 2026 11:06:22 +0800
-Subject: [PATCH v9 10/10] MAINTAINERS: Step down as Aspeed AST2500 EDAC
- driver maintainer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45A0606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 03:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45A0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bW70kzbR
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jqJm6IaRTcLkPlRmCMfJNaGy7oPNG95LS+5YY/VFTH4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796958566; v=1; x=1797563366;
+ b=bW70kzbRxnG237fvCKyjZLsdWrQMjSKbLiGWQhJNq1ejMmAnwhtNz5+I8CPKYFt3xcSrlKfb
+ imbhmX9B18/XkuU2zaQ/wPy28ppWn8+5QprJmCvaz7Fhizo7bLPC4KsJhkq8K2+kJj7SV0ZtSN2
+ WNEPYUYuoHaCCJuXZeBe5I/A=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0ee0d19e47e325c7;
+	Fri, 11 Dec 2026 03:09:26 +0000
+X-Mizu-Trace-ID: 0ee0d19e47e325c7
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <cd6039ed-6357-4d36-8a52-0551ce9be108@linux.dev>
+Date: Fri, 11 Dec 2026 11:09:22 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,107 +58,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] cgroup/cpuset: Limit v2 sibling checks to nonempty
+ exclusive masks
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, longman@redhat.com, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com
+Cc: linux-kernel@vger.kernel.org
+References: <cover.1796886868.git.zhouchuyi@bytedance.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <cover.1796886868.git.zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261211-edac-v9-10-c8fa9101bb42@aspeedtech.com>
-References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
-In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=2944;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=G3PC/QkgRIYDVHFsxEsU/LG3WHjKg5hH8g0SdTPjZw4=;
- b=nJdmvVJDjkKXtgaZkg5yEpCi50w+scjQYeviHBrAMqLn4sWebTGndYIsScs7v6PZWvTRL731L
- 2iCx1SsryKODjwhYJV/uhWer2to6ccealbtzZX7kGXJUK7hLKc497Z5
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-From: Stefan M Schaeckeler <sschaeck@cisco.com>
 
-I am stepping down as a maintainer for drivers/edac/aspeed_edac.c and
-Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
 
-Move my entry from the MAINTAINERS file to CREDITS to reflect my past
-contributions.
+On 12/10/2026 8:39 PM, Chuyi Zhou wrote:
+> Changes in v2:
+>    - Rebase onto cgroup/for-7.5.
+>    - Split the v1 and v2 checks in patch 1, then extend the v2 fast path
+>      to any empty exclusive CPU mask in patch 2 (Ridong).
+> 
+> v1: https://lore.kernel.org/lkml/cover.1796202058.git.zhouchuyi@bytedance.com/
+> 
+> This series follows up on "cgroup/cpuset: Skip sibling checks for v2
+> members without exclusive CPUs" [1]. On cgroup v2, validate_change()
+> skips the sibling walk only for members whose cpuset.cpus.exclusive
+> stays empty.
+> 
+> Ridong pointed out that the walk can be skipped whenever the proposed
+> exclusive CPU mask is empty [2]. An empty mask cannot overlap a
+> sibling's exclusive CPUs or contain a sibling's nonempty allowed CPU
+> mask. Only the top cpuset is memory-exclusive on v2, and it has no
+> siblings.
+> 
+> Patch 1 separates the v1 CPU and memory checks from the v2 CPU checks
+> so the hierarchy is selected once before the sibling walk.
+> 
+> Patch 2 skips the sibling walk for partition roots with an empty
+> explicit exclusive CPU mask and for cpusets that clear their mask.
+> 
+> [1] https://lore.kernel.org/lkml/7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com/
+> [2] https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
+> 
+> Thanks,
+> Chuyi
+> 
+> Chuyi Zhou (2):
+>    cgroup/cpuset: Separate v1 and v2 sibling exclusivity checks
+>    cgroup/cpuset: Skip v2 sibling checks with an empty exclusive CPU mask
+> 
+>   kernel/cgroup/cpuset-internal.h |  6 +--
+>   kernel/cgroup/cpuset-v1.c       | 36 +++++++++----
+>   kernel/cgroup/cpuset.c          | 90 +++++++++++++--------------------
+>   3 files changed, 62 insertions(+), 70 deletions(-)
+> 
+> 
+> base-commit: 13fbbf5706029fbf10c00ca9b85774e88ba8e22c
 
-[ ryan: keep the EDAC-AST2500 entry and list myself as its reviewer
-  rather than removing it, and take over the binding's maintainers
-  field ]
+Thanks for the update, the series looks good to me.
 
-Signed-off-by: Stefan M Schaeckeler <sschaeck@cisco.com>
-Link: https://lore.kernel.org/r/20260920225846.4039017-1-sschaeck@cisco.com
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-Changes in v5:
-- Also hand over the maintainers field inside the binding, which
-  get_maintainer.pl reads directly for .yaml files.
-
-Changes in v4:
-- Merge Stefan's step-down patch into this one, keeping the MAINTAINERS
-  entry alive with a reviewer instead of removing it.
-
-Changes in v3:
-- New patch.
----
- CREDITS                                                           | 8 ++++++++
- .../devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml       | 2 +-
- MAINTAINERS                                                       | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/CREDITS b/CREDITS
-index c6c7b173b064..855062c309fe 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3696,6 +3696,14 @@ D: I2O kernel layer (config, block, core, pci, net). I2O disk support for LILO
- D: XScale (IOP, IXP) porting and other random ARM bits
- S: Portland, OR
- 
-+N: Stefan Schaeckeler
-+E: sschaeck@cisco.com
-+E: schaecsn@gmx.net
-+D: Author and initial maintainer of the Aspeed AST2500 EDAC driver
-+S: 2253 Anna Dr.
-+S: Santa Clara, CA 95050
-+S: USA
-+
- N: Eric Schenk
- E: Eric.Schenk@dna.lth.se
- D: Random kernel debugging.
-diff --git a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-index 685b6815f293..971d4c862fe7 100644
---- a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-+++ b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: Aspeed BMC SoC SDRAM EDAC controller
- 
- maintainers:
--  - Stefan Schaeckeler <sschaeck@cisco.com>
-+  - Ryan Chen <ryan_chen@aspeedtech.com>
- 
- description: >
-   The Aspeed BMC SoCs support DDR memory with and without ECC (error
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..323b2f90536d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9607,7 +9607,7 @@ F:	Documentation/devicetree/bindings/memory-controllers/marvell,mvebu-sdram-cont
- F:	drivers/edac/armada_xp_*
- 
- EDAC-AST2500
--M:	Stefan Schaeckeler <sschaeck@cisco.com>
-+R:	Ryan Chen <ryan_chen@aspeedtech.com>
- S:	Supported
- F:	Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
- F:	drivers/edac/aspeed_edac.c
+For the series:
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
 
 -- 
-2.34.1
+Best regards
+Ridong
 
