@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796999085;
-	b=eaYrE/9h7/khEQUDx+86fe5clg6ao0llpX2QY84cilbL3JVtvA8vVt+YAkBqBbimy0vS
-	 G/KolINq35bT5/g4dVOCfrrXWDAB4CG2vsq2ZmNgSMhjMX/75N+36rkJzJdO7OOm+1u1g
-	 llql0Hkzi/QthiORB8TZlDUTyNDYzSdmXU3x8R7Ze6XCP+gjyIuO394PBPIY1G6p0YanL
-	 j1tQt2dp8K5ogKYT0/fEoX1h7EMzfmkeV0F7coy0UGBkVIjTdwoaaGnieM+5KPe+1sZrB
-	 0OZKcLSz5BFDCgG5sJ+B1ttQMd0BjeB4x7YPlHf9ySHwmYBTF+j4aiv4PDbibB0VnmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999085;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
-	b=m/DMke+BGKGLS1TfNuROlVxtQxahLS2eaQ/jMLi+v5kzVgNiMMsRRauHZk7JMEujoGSQ
-	 OkgzBcYnVCWBfs37KjN78wYp6v7a8mrC3h2qtO0hhGT+DqD8IS/rBlLx/HDbK8pZ8I6zr
-	 UYqTyDWvVAo5YUVHW4GvZJLN3LackQ3hFgMmJW1xYEh//usuApT33MsuatT3JSL5a3weI
-	 DZ7ymmGY99h++cUeIJAotik0YKjAxgIGBiVhsHpDmN1wWcbAi/qhsvZLoJ1SX6im0x4yQ
-	 5rISikMXkJX/FThe3Qiysyd9vYUHLAIzjD1briSfSCMHUqgJh8k8Ph8W5s5CLn3vs0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=037Z98Ei;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796999099;
+	b=fT0aWdPiIE3jn8vFI6PWQFmOwdK8S1Yt333ZbPdhrRkdw13BGhi0rnAiha8y4OafxzFj
+	 y4eNExtJj4v6ExiW3X/hf1C2GKoLxwFONPJyXGW9+biGBsdNu4Kfs9SeGO7pTlD8Of9bo
+	 KafbxrNdRClBC2N+giBAUf0HJ5uG9WhSQAcJBNy9u41RdQWd6TFebvCUEYqdLZBUhyDQj
+	 c0fQvX+dmYFlLumgxgPxEVHiLeP30aPpfNeuwKvfOSPivHgW5uU9KBz6hBO4tdeU4nFZp
+	 4DYJR18ROVWPba+HdEil711UwWnbPuTyfU/CuoyiAqQrFj2zedX7Jxddx8iNa6CkYpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999099;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=byV7JF1k3p+ZI+wXtKBn9074Q5J92NqrBkFN3/ybNCE=;
+	b=A0c7QEd9gKsU1uxk3WTUnFf7lJr4m7GbQNHuWPWTkx6KEETj7ovLK61YG3ToTIhTYOsX
+	 omEB9lb2u9+NdX+L0td6F0cHEoeu3WbVOHa5uitqBFgVCKDiESqZrr0T+ZXir+gj2vxW5
+	 XQr7IkZkvzA6h1E2o0ffk//GAZfTg7HZBsx0iaNSyNSITL8xl2inZqcTsvcnGRAAvRGKK
+	 VeFgECnfvb6ujo19xb61E7bNyK7Hy/2jE8/+hFk1IBj5VbL5Cxr/2pAXSH+4vdR/toCnL
+	 Tg2ONCjZNn0kEzaYm+z1S9AkDmy1sR9YXr7V7cTJi/PmUbUShsvHXhXJLeVALuNWL8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFB6606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 14:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFB6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=037Z98Ei
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-7f421638271so115767a34.3
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 06:24:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796999084; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cMJZGSf+bxSwEWm9+MXycyvLXcfJk11CnykQGUf+vUhjrlwSQPutJvrjlkIet5YnIS
-         gMMSeiJ1+0rweQ4hTJbxk9zMtRANs5UU/eCzgugo826/Im4Q6EVykuxJuaEaQwKBb3xt
-         SJoWQPPvHpJrJGSwbf3IuG3O7FI8rX7VqtdUWEeRmlYjhbAAV5QU6nd2kommGq2Cqgtk
-         LDfZ/YflQhhM/AoidT+sNzI8LawS93CSeFb0iTHm8FZE8zRXpMF7bkA84vNLYG6sZ2gj
-         eTAP3pUCnGRoJP0LOdoiZ+Q7I0Nz/OOzhVGTreINPGzlzpLZtsBHPs+H4EWgbTBb/jdi
-         eIlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
-        fh=73liKK2myZDxrLWgLcjGn/uxeB2RMeGNKyqI1gnzOhI=;
-        b=WetxaaFDBHhZaqAcRHnCwpj03VzB5AqXvED3Clye6n+qhCd4FIGQvwDZvpjxHXCYj5
-         CkL85sjL9nAGiw8M0OCQA7Sb+NydUZlLlzwigOb1Irkji/ItRJPSCxz3N5jxe0kzhI/k
-         0aRIg4dy0NS+7emnpzrXGNJVySLPf6lmKpiTz3E9Y5nSA9mVpTFoYzIapsDNF+L1viQw
-         5EPrVmMt/zwzhkXMYQyWBZf6Zl4JMJM7pDGW6vYNGKdciJI7Psd/eh1e2tYLW6LgBL9z
-         OvNlozXjtwDI3zWasojinmTZSNdUZbNa/DcqZOJAJRIw1RpTr2qE0c5bZ/nVkDOb3usR
-         kA9w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796999084; x=1797603884; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
-        b=037Z98EicFJoxVh6gBh9QcBp09FejgzX8uVwB0Mt+IkGRj1ItMu6e/I4K9eHBiF4f4
-         EpJ6TNxDcEVOHgBgHbiVigMvohp7tD9sfQ6khJyrZBG6MMKtFvB5bl94WMMLIpQwcPeM
-         kSxHdT9KfaEJ92AhNszvyCnAllYGEtqaMWVmcUBrNkwd2wn827ps6HoIaQEHDgER86DX
-         X+atttzLeWq54GoVnCYKjh26jpEhX3FobO0b7932cUWMEgZWNzfq82ZRJs5K6I48eVj8
-         L+SgEfSKD42j1D81bqOJQgeG0gaBK8ywQvazsa740V9HnE94dMeZeJctxej6twAVjc8Z
-         VpTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999084; x=1797603884;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZLfBgWJUVYzuc5h4HxwhXssOa+4T/y0AAoBeFjOsYT8=;
-        b=uUelqXrNneZ/wBROjuyrpC7KpS+nHma65hafYeAEcnwtkDjjDTWDlFd/otYZNauGX0
-         eNZBlWIh77isSjBoW3+V2v6urYOtm08SeKW9ChsLFZlUgBd1kfZU25YEBv1KTrRIXjb/
-         uJkMn3VMdbOAEgSrG5m6JULESPjjnGekFVNbbcjLe2fX9NypjxT3jacHzHxWqnjGZhPK
-         V7SWoBtuKA1P6eKCRiMB4OwfMv7d1IQc0rXb3avKMKZ3SxZTQv1BZ4wsQCGJfHf9/jVY
-         ItGM2kL/iM9EsimsbOlIthZ3AGSWJGzd9ejBV/URHuIilWQ09fMuKAi/vBllAzB9DEjH
-         BT9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGny5SakqihbCd9ZJ6Yu+m60pl/Iio+1VACLnh9crpLOgtGV1hBZINg2t+3zvLkjyi5G+naFOWpI61o4Dw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DpoIVUpgdA1hUvtV8PVwSoJRBgB04CUJ6z+kXjAQ4y3IQs8ym
-	xO1TJ1iefuOHrWumLnfi1T8QVhM8JQhbiFjB7QiKJmMjC4JwyO+osE9pxJ45JxmSy+EURuDsTia
-	pEoIjwe+ZC4/Td8b1X1xwgo2jVgzHBJ8=
-X-Gm-Gg: AZFdTZcQ/Arzl9rY2ZlCAgLH6lJzTWqbaLO+3QklOLWoQ9eJIJgkf4dqYWKQER7rFFH
-	gxBBmZDzDz/QsfVLwnYCNqBCwgzUS/OKLk9zlW5KqlkQ+fGqsAFzdGe4WVHR0jzfYpgYOL75iis
-	QVRRVQUEelskwOggnlwREw+7xF2Y2gGO6xy7U0RDuJCUe+gfjMOJuxvLQxFO7F5EjNzk0QTfnUp
-	qULjfBT8h6K9M3C/VMWc3UcINpkCisGLkhtMp8qLEYwelPGrff6pcZZF4BIQ102t3UUxieKwHk8
-	FBfrqBhFAm2uYYclzbdeXD/XNAc4RyMgDtthhlwj1f2WHr6WyLfIvn+JE46DvJHHE6OKcDNaSOw
-	N6LsMHmZFScifAXfk5KO5fTwTxGuxE/XCG49XihiQ9ofR3MJtjmq9gL/0jSaaE5Sg44JVmyCQ+q
-	0QbSJ9EpYy0UxZ2+TZvUjCKJ8iFsnE+4/wfxSj9+I5iLIihO7tKKMuiebD5nw=
-X-Received: by 2002:a05:6820:c0c9:10b0:6d4:d6ba:c744 with SMTP id
- 006d021491bc7-71c4cc272d1mr2359167eaf.0.1796999084124; Fri, 11 Dec 2026
- 06:24:44 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C2F606A32D;
+	Fri, 11 Dec 2026 14:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C2F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id A66FD100417; Fri, 11 Dec 2026 15:24:56 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 1CBC8C07CF; Fri, 11 Dec 2026 15:21:34 +0100 (CET)
+Date: Fri, 11 Dec 2026 15:21:34 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
+	Gregory CLEMENT <gregory.clement@bootlin.com>,
+	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
+	Fu Chao-Ying <chao-ying.fu@globalfoundries.com>,
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v4 4/6] perf: add MIPS Coherence Manager 3 (CM3) PMU
+ driver
+Message-ID: <axwG7qh4Xn0X22f0@alpha.franken.de>
+References: <20261123-i6500-cm3-pmu-v4-0-5a9f5351688f@mobileye.com>
+ <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,129 +66,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com> <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
- <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org> <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
- <179691164619.136079.9426672205250245524@jlahtine-mobl> <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
- <179697451416.14906.4974993424935964073@jlahtine-mobl>
-In-Reply-To: <179697451416.14906.4974993424935964073@jlahtine-mobl>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Fri, 11 Dec 2026 09:24:32 -0500
-X-Gm-Features: Aa3M54pG0UsfqISctzZ27a9yDSWYnof6YC4v0IQ54FF8dQVETl0vXnHH0hYeRkE
-Message-ID: <CADnq5_Pdj1Drw_r3==SRQmdig4BsZfS+Ax+rW+RTQgvmwE9hng@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: "Lazar, Lijo" <lijo.lazar@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Jani Nikula <jani.nikula@linux.intel.com>, Lyude Paul <lyude@redhat.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Mario Limonciello <mario.limonciello@amd.com>, Mario Limonciello <superm1@kernel.org>, 
-	Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>, 
-	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin <tursulin@ursulin.net>, 
-	amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
-	intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
 
-On Fri, Dec 11, 2026 at 2:51=E2=80=AFAM Joonas Lahtinen
-<joonas.lahtinen@linux.intel.com> wrote:
->
-> Quoting Mario Limonciello (2026-12-10 16:25:43)
-> >
-> >
-> > On 12/10/26 08:07, Joonas Lahtinen wrote:
-> > > Quoting Lazar, Lijo (2026-12-10 08:06:45)
-> > >>
-> > >>
-> > >> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
-> > >>>
-> > >>>
-> > >>> On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> > >>>>
-> > >>>>
-> > >>>> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
-> > >>>>> Userspace has no generic way to tell whether a DRM device is a
-> > >>>>> discrete or an integrated GPU.  A sysfs file can be read directly=
- by
-> > >>>>> scripts and udev rules, while an IOCTL needs a program to open th=
-e
-> > >>>>> device and issue it.
-> > >>>>>
-> > >>>>> Add a gpu_type enum to struct drm_device that drivers can set bef=
-ore
-> > >>>>> registering the device, and expose it as a read-only gpu_type fil=
-e on
-> > >>>>> the card and render nodes.  It reads "integrated" or "discrete".
-> > >>>>>
-> > >>>>> The file is only present when a driver sets the type, so a driver=
- that
-> > >>>>> has not been converted does not report a wrong answer.
-> > >>>>>
-> > >>>>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> > >>>>> ---
-> > >>>>>    Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
-> > >>>>>    drivers/gpu/drm/drm_sysfs.c               | 38 +++++++++++++++=
-+++++
-> > >>>>> + ++++++++++
-> > >>>>>    include/drm/drm_device.h                  | 25 +++++++++++++++=
-+++++
-> > >>>>>    3 files changed, 72 insertions(+)
-> > >>>>>
-> > >>>>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/
-> > >>>>> Documentation/ABI/testing/sysfs-class-drm
-> > >>>>> index d23fed5e29a74..fc28b32357293 100644
-> > >>>>> --- a/Documentation/ABI/testing/sysfs-class-drm
-> > >>>>> +++ b/Documentation/ABI/testing/sysfs-class-drm
-> > >>>>> @@ -6,3 +6,12 @@ Description:
-> > >>>>>            used to display the boot sequence.  If a display conne=
-cted to
-> > >>>>>            the device was used to display the boot sequence the f=
-ile will
-> > >>>>>            be present and contain "1".
-> > >>>>> +
-> > >>>>> +What:        /sys/class/drm/.../gpu_type
-> > >>>>
-> > >>>> Can this be made as a generic dev_type?
-> > >>>>
-> > >>>> Thanks,
-> > >>>> Lijo
-> > >>>>
-> > >>>
-> > >>> Yeah of course.  Where are you going with this?  I wonder is the en=
-um
-> > >>> sufficient enough when making this generic?
-> > >>
-> > >> I thought accel type (+ any variants) could use the same.
-> > >
-> > > dev_type with "iGPU" or "dGPU" returns for integrated and discrete
-> > > GPUs respectively might make this easier to consume, indeed.
-> > >
-> >
-> > As we have other types of accelerators besides GPUs, I'm cautious to us=
-e
-> > GPU in the name.
->
-> But that'd be only returned for the GPU devices? I'd assume you would
-> then return "iNPU", "dTPU" or whatever for other class of devices.
->
-> > That's why I intentionally picked 'integrated' and 'discrete'.
->
-> I'm not sure the classification of integrated vs. discrete is that
-> clear cut outside of GPUs, or even within GPUs.
->
-> Is it memory access over PCIe vs UMA? Is it presence of VRAM? What
-> about accelerator without UMA but no VRAM? Being on same SoC as CPU?
->
-> If it's about UMA or not, then wouldn't it make more sense to call
-> it "is_uma" or something along those lines.
->
+On Mon, Nov 23, 2026 at 01:37:14PM +0200, Vladimir Kondratiev wrote:
+> The CM3 of the MIPS I6500 multiprocessing system serializes the requests
+> of all cores, IOCUs and the hardware prefetcher before they reach the
+> shared L2 and the memory interface. It provides two programmable 32-bit
+> event counters and a 32-bit cycle counter to observe this traffic:
+> coherence manager requests, I/O and memory interface requests, AXI bus
+> utilization and PDTrace statistics. Each event is refined by a 64-bit
+> qualifier split into groups of bits (port, thread, command, CCA, L1/L2
+> state, ...), where a request is counted when it matches a set bit in
+> every group.
+> 
+> Expose the counters as uncore PMUs bound to the coherency-manager DT
+> node, using the GCR block already mapped by mips_cm_probe(). Events are
+> described by 'event' (config:0-8, 0x100 selecting the cycle counter)
+> and 'qual' (config1:0-63); a qualifier of 0 picks a per-event default
+> that counts every occurrence. Named events are provided for the common
+> combinations and double as templates for custom qualifiers.
+> 
+> Every cluster has its own CM3 and its own counters, so one PMU named
+> mips_cm3_pmu_<cluster> is registered per cluster found in GCR_CONFIG.
+> A cluster does not need CPUs, online or at all, for its L2 and memory
+> interface to be busy, so the counters of other clusters are accessed
+> through the GCR redirect block from whichever CPU runs the PMU. This
+> only requires the CM of that cluster to be powered, which is checked
+> in the CPC (CM core STAT_CONF) when an event is opened: the counters
+> of a powered down cluster are initialized lazily on first use and
+> events on it fail with -ENODEV meanwhile. A cluster that Linux booted
+> powers down with the last of its cores (CPC_PWRUP_CTL.CM_PWRUP is
+> left clear), so when the last online CPU of a cluster goes offline
+> its PMU is paused: counts are harvested, running events keep their
+> state but stop counting, new events are refused; it resumes when a
+> CPU of the cluster comes back. The counters are shared by the whole
+> cluster: events are system-wide only, pinned to a single CPU which
+> follows CPU hotplug; sampling, task events and the exclude_*
+> attributes are rejected.
+> 
+> Overflow interrupt not used, counters are polled with 250ms interval,
+> it is sufficient to guarantee no overflow with reasonable CPU
+> frequencies
+> 
+> Document the perf interface, the event numbers and the qualifier layouts
+> in Documentation/admin-guide/perf/mips_cm3_pmu.rst.
+> 
+> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+> ---
+>  Documentation/admin-guide/perf/index.rst        |    1 +
+>  Documentation/admin-guide/perf/mips_cm3_pmu.rst |  317 +++++++
+>  drivers/perf/Kconfig                            |   12 +
+>  drivers/perf/Makefile                           |    1 +
+>  drivers/perf/mips_cm3_pmu.c                     | 1128 +++++++++++++++++++++++
 
-Maybe instead of type, the attribute should be local_memory or
-dev_memory or something like that?  I think the presence of local
-memory is what we are trying to convey here?
+the other parts of this series looks good to me, as this is touching
+drivers/perf I'd like to get a Acked-by before applying it to mips-next.
 
-Alex
+Thomas.
+
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
