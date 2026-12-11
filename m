@@ -1,81 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007449;
-	b=y/VhnfN3rFtpaIeZYhna54nHLAYV9vxYSTcm4aGzIE4hr/uK1KLTWhDfj3g9rFEzfyi4
-	 fJ9JPyRLAzzrepkfeFLTg9xJQvpqD0r2YVeerabiATD/JAfYdRK7gwX9nM8ddK+SoB1PT
-	 5IRHSkHaRX77YGnIkge52tZT5pzk0pS+duRSER1lpuBYht4N2cC72BmV2N94z7EHsaMyr
-	 OIHcRnRSdbVvTdnTRPHMAun66KmUIUoxhGjoLZXNJupV6XAHCqXVT/xEUciaGpmQWvi5e
-	 08JQ1L3qSDqCd/QZzY6+nueNO/WFnIi4IrSvVlGTwIf5YGo7v8gGMuJUKPxPQIpFBQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007449;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=J8oM8jKKNqDcAmr24CBwyD6MXz3+C6vV3zs6cPU7N6Y=;
-	b=WrYtMqv7URGlSy/2xlSdjq5x7FTExly0oKfSXpWKvmKejTQ4S1ZVrtZ/21R+mVSdg2RQ
-	 Kga8NK5D+p+k1J5AsHdQ9LocZYlg8RxX+hctXh+CK3Nffk+UWSsA+XucRHxXYtKMQvcJd
-	 ijToZ10Ea9ASddp0LrnCLenanW7VBnhrOW5RTQJ6C6IxxbOtN6eBdkywyVkl3Dl/mhFNx
-	 ZEmuuELcA59o8EvQYUkhpveSC4dXFhq5Z3vqD9XPGsBD1CjxuT2AMom51Awe3QRvrKsNZ
-	 oc/G4e4OD4CRVbG/FWlCzc4L1khrAGr/TRF5S//YUaKyj/x+p6qNa9zesr7QDuwPI/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBRoiVDe;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797007455;
+	b=K+vc5N11dIaw0D62K2l5OFLBgoRQa8eaDBvMLHMRR5SoTI0Cseqcf7mA1wOkdLi7pxHG
+	 JHH8z+M/KyWamOHE/yBv6LRf1Sa81MvOS+5x6CHzjDgyczr0k2LGX5TQn9oe7ovoCt5ff
+	 ML6vu5ZIPa3XSw3TnvTNHyhD1/gpO8KL0C/VTD53F0A/ijzJlXkeqU274aXRsMgYPXWgC
+	 5n17A8hcoYRnPTDdH6THAVBdWTKtTdG+DyTCPecEBspW2S7GfzBad25wyH3SuJqXyGOZD
+	 SvmyTjEiE/3eenpssbnGyH31DVED2a2ofANqU+5TlRUEiSy42pR4O7Bzqk/CGkR3i4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007455;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=iW+buc0fd8VgOxSqczLlXjrVPkLTnORjMJnrzrpyXyg=;
+	b=bWkrDNXiQHj5fsCyY+0S0S7V4zANuUEGSaGjpyhneKnuLzKOtY2L5kXlSmtkQWiuyMuX
+	 alWJOJFHNYGjl6NotAiTXMiiWC1Fc7cYmcgmKna0zF+i+mzhxjbLfsnlw4WGhQQ84klOi
+	 VvTH0bu/UNxJta9/xxxrWoQaFMbTJOiaf8BTES8HU7Bc4g5tt8sIg/Ecmh3r94T48t351
+	 6CbiSQN4rMeE0S6bYWjVzhsrLvBF3d0Lh9liDyGulirSnZnFBxChzLfGX8rHt+WmSgbBY
+	 EOsbyc6PcVsaH/AZZtLvgKvzWaJmh4aIakdWXMtq9FMaOGWKZVk8Br0Y6kVw6//cWtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ibF7blnS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105E9606A31A;
-	Fri, 11 Dec 2026 16:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467BA606A334;
+	Fri, 11 Dec 2026 16:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 467BA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBRoiVDe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797007448; x=1828543448;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=J8oM8jKKNqDcAmr24CBwyD6MXz3+C6vV3zs6cPU7N6Y=;
-  b=SBRoiVDei1qmYlFbKHWfr7SOsgQCwm0p0m9QbFRpyV5GMpzSLroWwkRj
-   IVWTBoa/VqTbxwt8pmicWnd5ETAdZjzz+EOl1GzOi9U975zY0gjVYWD4g
-   QnQKDu6b+SAWF0l+ppy+yx29hvFsCgIdStUpUDXgKkAfojLuBXlAtjoK9
-   KsybWNp3fT1y+fT/ERC+XbdJcqnH2howm14hvWV+dyiVd0D7Zeew3Wxah
-   +ygnzroqPCnnEgjq87/BG9j3RZkLvepT+Q8721piNrDV3gwyiQAsZfQ2r
-   bx+zfn/+vlmr9Qlu9yA48c7iEw9dt7AuNQ9ccSnRM6S37Gjc8wpEWciY1
-   w==;
-X-CSE-ConnectionGUID: WnPaqsyYRhWN8jMdnE21vw==
-X-CSE-MsgGUID: mljQakTuSUGhjCzFgM6mcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6037107"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6037107"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:44:00 -0800
-X-CSE-ConnectionGUID: MIubiBW6QzaTyT0YaKzlKg==
-X-CSE-MsgGUID: NkfHDOZeRimOA5/MsMyECQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="17552078"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:43:57 -0800
-Date: Fri, 11 Dec 2026 18:43:53 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <axwoSf5fnPYJHDlm@ashevche-desk.local>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ibF7blnS
+ARC-Seal: i=1; a=rsa-sha256; t=1797007445; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Tg4Pc23lq0ssGuCnVrPl+BG2zniuzJn4nshjSidsu1h1iml6o/SGO3L+Pmcr2XBO8MFPmEtTnOEVMM5MVMsqZFjMVKA5IfosMKENY6z9mlEHewdPbkVHhRyw6mzT62Pyko1D6RS+BPcB6S9LTJUF+dzVrwJf8p9OeX6CLpib3Tg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797007445; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=iW+buc0fd8VgOxSqczLlXjrVPkLTnORjMJnrzrpyXyg=; 
+	b=D2fl0K3H5TK27abV1AdNLXT0iSal9SbeVykqmK3xWRJHok5eLgvdoe2fRapXeDkYyx5QMqFs6tztKLHLb2xZqDoFbkvE00xPl1Jvggw8vZMD1t7xkHhfD2lscC+5iH7qRNptjKi527jEodEPCy2E/fbDeinTAcwtRo28+mSxVWg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=ibF7blnSxJKzdpBpozeCsuH11QSe4uhw/MFi0+Flc9RYbn3JPokywZsHUtPqTf+efyNCL49bNPXFAY/9VACPEHtTDQonmVpoTh6DFAjs44yBgVUI9auLQNA1GAGmd0ksOBhRdtg//pMypxG2L0gkvxJVB0TVCb6ivH5ON4Myignw3dAW7m4o1crOds/lqIXrb29jZRKvdLvgnmAy6sNkYZgVxQowmKSvtotZ3wG9RaUS4yfHqX1qx1+h9mZdgv5lBwVivD4WDWGw0xdBJXZdgTUlNPz4AyNuxxRSPz1Wwxj1l60Z4ILK+cNbGl1+QrSJPhpDh0sXCzLcAN7D6KExVw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=iW+buc0fd8VgOxSqczLlXjrVPkLTnORjMJnrzrpyXyg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797007443867521.315472388989;
+	Fri, 11 Dec 2026 08:44:03 -0800 (PST)
+Message-ID: <33b2845f1d3179b041402e8c17c471013e9c4fcd.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Don't hide zero-valued
+ attributes
+From: Rong Zhang <i@rong.moe>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede
+ <hansg@kernel.org>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Mark Pearson
+	 <mpearson-lenovo@squebb.ca>, Kurt Borja <kuurtb@gmail.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261211141448.761440-1-karpenkovladyslav227@gmail.com>
+References: <20261211141448.761440-1-karpenkovladyslav227@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 00:38:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,135 +72,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
+Hi Vladyslav,
 
-...
+Thanks for working on this.
 
-> +config ACD10
-> +	tristate "Aosong ACD10 CO2 gas sensor"
+On Fri, 2026-12-11 at 15:14 +0100, Vladyslav Karpenko wrote:
+> lwmi_attr_01_is_supported() probes LWMI_FEATURE_VALUE_GET for CUSTOM
+> (0xff) and NONE (0x00) modes and rejects any mode whose returned value
+> is 0. Because attribute visibility is determined once at probe from a
+> runtime value, valid attributes whose current value happens to be 0
+> during probe (depending on the active thermal profile or state) are
+> hidden for the lifetime of the binding.
+>=20
+> For example, on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW), runtime
+> LENOVO_CAPABILITY_DATA_01 advertises gpu_nv_cpu_boost (0x020bff00)
+> with supported =3D 0x0407 (includes VALID|GET|SET), default_value =3D 0
+> (20 in Quiet mode, 0 in other modes), min_value =3D 0, and max_value =3D =
+20.
+> WMI Other Mode implements both GetFeatureValue() (reading EC0.GCDB) and
+> SetFeatureValue() (writing EC0.GCDB and notifying \_SB.NPCF). At probe
+> time EC0.GCDB reads 0, so both mode probes return 0 and
+> gpu_nv_cpu_boost is hidden. The same issue affects other zero-minimum
+> attributes such as gpu_nv_ppab (0x0201ff00, range 0..25, reading
+> EC0.CGDB) whenever they read 0 at probe.
 
-Make this text to be the same with top comment in the driver and MODULE_DESCRIPTION().
+A typical LLM-generated paragraph. It's not helpful at all to mention
+ACPI paths when you are not working around a firmware bug.
 
-> +	depends on SERIAL_DEV_BUS
-> +	help
-> +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-> +	  sensor driver.
+In the following paragraphs you've mentioned "all three read real EC
+registers," and that's enough.
+
+>=20
+> Keep preferring a mode that returns a non-zero value, so attributes
+> visible today keep their visibility and cv_mode_id; only currently
+> hidden attributes can become visible. When no mode returns a non-zero
+> value, fall back to a 0-returning mode (preferring cd_mode_id) only if
+> capdata01 reports full VALID|GET|SET support and a valid zero-based
+> range (min_value =3D=3D 0 && max_value > 0).
+>=20
+> Across all eight capability tables (CD01-CD08)=C2=A0in the 82XW BIOS, onl=
+y
+> CPU tau, GPU ppab, and GPU cpu_boost satisfy this predicate and all
+> three read real EC registers, while every stubbed GET has supported =3D=
+=3D 0
+> or no capdata01 entry. Legion 7 16IAX10 (83KY) [1] is likewise
+> unaffected: its zero-minimum capdata01 entries also have max_value =3D=3D=
+ 0,
+> and its stubbed CPU FPPT attribute has no capdata01 entry. Requiring
+> max_value > 0 is a conservative restriction that also excludes entries
+> advertising support with an empty 0..0 range.
+>=20
+> [1] https://lore.kernel.org/r/DG60P3SHXR8H.3NSEHMZ6J7XRC@gmail.com/
+>=20
+> Fixes: 03bb5147da08 ("platform/x86: lenovo-wmi-other: Limit adding attrib=
+utes to supported devices")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+> ---
+> Notes:
+> - Based on pdx86/review-ilpo-next (f5982feac39a), on top of Rong Zhang's
+>   lwmi-no-singleton v2 series (744ec3e964de) which introduces
+>   tunable_attr_01_ctx.
+> - Because earlier/stable trees (7.1-7.4) still use tunable_attr->cv_mode_=
+id
+>   instead of ctx->cv_mode_id, stable backporting will require a trivial
+>   context adaptation; happy to send a rebase onto pdx86/fixes or a stable
+>   backport if preferred.
+> - Live-tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equivale=
+nt
+>   v7.3.6 backport (gpu_nv_cpu_boost exposed with cur=3D0/def=3D0/min=3D0/=
+max=3D20;
+>   write in Balanced returns -EBUSY); compile-tested with W=3D1 on
+>   review-ilpo-next.
+>=20
+>  drivers/platform/x86/lenovo/wmi-other.c | 55 +++++++++++++++++++------
+>  1 file changed, 43 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x=
+86/lenovo/wmi-other.c
+> index 60c8a03f6..3c2860a4f 100644
+> --- a/drivers/platform/x86/lenovo/wmi-other.c
+> +++ b/drivers/platform/x86/lenovo/wmi-other.c
+> @@ -1327,9 +1327,11 @@ static ssize_t attr_current_value_show(struct kobj=
+ect *kobj,
+>   *
+>   * If the attribute capdata shows it is supported, attempt to determine =
+the mode
+>   * for the current value property get/set methods using a similar patter=
+n to the
+> - * capdata table check. If the value returned by either mode is 0 or an =
+error,
+> - * assume that mode is not supported. Otherwise, store the successful mo=
+de in the
+> - * cv_mode_id field of tunable_attr_01_ctx.
+> + * capdata table check. Prefer a mode whose get method returns a non-zer=
+o value.
+> + * If no mode returns a non-zero value, accept a mode returning 0 only w=
+hen
+> + * capdata indicates full VALID|GET|SET support and a valid zero-based r=
+ange
+> + * (min_value =3D=3D 0 && max_value > 0), preferring cd_mode_id. Store t=
+he chosen
+> + * mode in the cv_mode_id field of tunable_attr_01_ctx.
+>   *
+>   * If any of the above checks fail then the attribute is not fully suppo=
+rted.
+>   *
+> @@ -1341,10 +1343,13 @@ static bool lwmi_attr_01_is_supported(struct lwmi=
+_om_priv *priv,
+>  =09struct tunable_attr_01_ctx *ctx =3D tunable_to_ctx(priv, tunable_attr=
+);
+>  =09u8 modes[2] =3D { LWMI_GZ_THERMAL_MODE_CUSTOM, LWMI_GZ_THERMAL_MODE_N=
+ONE };
+>  =09struct wmi_method_args_32 args =3D {};
+> +=09bool zero_mode_found =3D false;
+>  =09bool cd_mode_found =3D false;
+>  =09bool cv_mode_found =3D false;
+>  =09struct capdata01 capdata;
+> +=09u8 zero_mode_id =3D 0;
+>  =09int retval, ret, i;
+> +=09bool zero_allowed;
+> =20
+>  =09if (ctx->initialized)
+>  =09=09return true;
+> @@ -1367,26 +1372,52 @@ static bool lwmi_attr_01_is_supported(struct lwmi=
+_om_priv *priv,
+> =20
+>  =09dev_dbg(&priv->wdev->dev, "cd_mode_id: %#010x\n", args.arg0);
+> =20
+> -=09/* Determine cv_mode_id, returns 1 if supported  */
+> +=09zero_allowed =3D (capdata.supported & LWMI_SUPP_VALID) &&
+> +=09=09       (capdata.supported & LWMI_SUPP_GET) &&
+> +=09=09       (capdata.supported & LWMI_SUPP_SET) &&
+> +=09=09       capdata.min_value =3D=3D 0 && capdata.max_value > 0;
 > +
-> +	  To compile this ACD10 driver as a loadable kernel module,
-> +	  choose M here: the module will be called acd10
-
-...
-
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
-
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
-
-> +#include <linux/iio/types.h>
-
-No need, iio.h guarantees that.
-
-
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/serdev.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-
-...
-
-> +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-> +{
-> +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> +	struct device *dev = &indio_dev->dev;
-> +	int ret;
+> +=09/* Determine cv_mode_id */
+>  =09for (i =3D 0; i < ARRAY_SIZE(modes); i++) {
+>  =09=09args.arg0 =3D tunable_attr_01_id(tunable_attr, modes[i]);
+> =20
+>  =09=09ret =3D lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_=
+GET,
+>  =09=09=09=09=09    (u8 *)&args, sizeof(args),
+>  =09=09=09=09=09    &retval);
+> -=09=09if (ret || !retval)
+> +=09=09if (ret)
+>  =09=09=09continue;
+> =20
+> -=09=09ctx->cv_mode_id =3D modes[i];
+> -=09=09cv_mode_found =3D true;
+> -=09=09break;
+> +=09=09if (retval) {
+> +=09=09=09ctx->cv_mode_id =3D modes[i];
+> +=09=09=09cv_mode_found =3D true;
+> +=09=09=09break;
+> +=09=09}
 > +
-> +	guard(mutex)(&drv_state->lock);
+> +=09=09/*
+> +=09=09 * Some firmware returns 0 for unsupported modes/attributes,
+> +=09=09 * while 0 is also a valid current value when min_value =3D=3D 0.
+
+s/current //
+
+> +=09=09 * Keep checking remaining modes for a non-zero response first,
+> +=09=09 * and only fall back to a 0-returning mode (preferring
+> +=09=09 * cd_mode_id) if none return non-zero.
+> +=09=09 */
+> +=09=09if (zero_allowed &&
+> +=09=09    (!zero_mode_found || modes[i] =3D=3D ctx->cd_mode_id)) {
+
+Lines can go up to 100 characters.
+
+> +=09=09=09zero_mode_id =3D modes[i];
+> +=09=09=09zero_mode_found =3D true;
+> +=09=09}
+>  =09}
+> =20
+> -=09if (!cv_mode_found)
+> -=09=09return cv_mode_found;
+> +=09if (!cv_mode_found) {
+> +=09=09if (!zero_mode_found)
+> +=09=09=09return false;
 > +
-> +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
-> +	if (ret)
-> +		return ret;
+> +=09=09ctx->cv_mode_id =3D zero_mode_id;
+> +=09}
+> =20
+> -=09dev_dbg(&priv->wdev->dev, "cv_mode_id: %#010x, attribute support leve=
+l: %#010x\n",
+> -=09=09args.arg0, capdata.supported);
+> +=09dev_dbg(&priv->wdev->dev,
+> +=09=09"cv_mode_id: %#010x, attribute support level: %#010x\n",
+> +=09=09tunable_attr_01_id(tunable_attr, ctx->cv_mode_id),
+> +=09=09capdata.supported);
 
-> +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> +	drv_state->inst_num[10] = '\0';
-> +
-> +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
+Ditto.
 
-As Jonathan already pointed out, use %.10s.
+With them fixed:
 
-> +	return 0;
-> +}
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-...
+Thanks,
+Rong
 
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *drv_state = iio_priv(indio_dev);
-
-You may make this shorter by calling it simply acd10.
-
-> +	size_t consume = len;
-
-Don't assign variables here that may be altered later on.
-
-> +	int i = 0;
-
-Why signed? Also it can be gotten rid of.
-
-> +	while (drv_state->rx_expected_len && consume > 0 &&
-> +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
-> +		drv_state->buf[drv_state->buf_idx++] = data[i++];
-> +		consume -= 1;
-> +		drv_state->rx_expected_len -= 1;
-> +	}
-
-	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-	for (unsigned int i = 0; i < consume; i++)
-		acd10->buf[acd10->buf_idx++] = data[i];
-
-	acd10->rx_expected_len -= consume;
-
-> +	if (drv_state->rx_expected_len == 0) {
-> +		drv_state->buf_idx = 0;
-> +		complete(&drv_state->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-...
-
-> +	init_completion(&drv_state->buf_ready);
-
-+ blank line.
-
-> +	ret = devm_mutex_init(dev, &drv_state->lock);
-> +	if (ret)
-> +		return ret;
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> =20
+>  =09ctx->initialized =3D true;
+>  =09return true;
+>=20
+> base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
