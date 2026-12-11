@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796991817;
-	b=EXAsit4ATIGjwTqBRr0MTLRvoQDjCHaWR8D2VNKb3yeTQtD+gTccuUZ/+B0Tz1YbecIi
-	 swFKxRgOnCUVgvDW4K5WEmtzkXTP1d7g3UDrpuyi4woD18WYJCeFWRTbSYYkYwPT+5CKG
-	 UuVFHx9w1t/9ekH91m/LhyiPGu5yxT7MJKY1ZDTSwgZrqBQbGEdjG1cmBCH26dsja5t/N
-	 EDRsL9pvbdF6NF9ipBnXzpBKoIDQ+ZF+MpAamE1J3RpK4pobi2SC3i4ievWm7s3U6J7pe
-	 ZXr3C5MvZcthphn7piEvCXLtf2wBahfzdLD8MDF/GwGvdm01eOMGMYbU/kuk0fpbu4A==
+	b=oze2OjH3kPaMXS0X2IVUEDUjlmAfdxlgWzaC4ISwKovm+UOZwwUv/AQfwvcFDDp3uStq
+	 MM0A8l3j0BQN+20yrKZipMV0rpwV0HmRQdPvHNqvJIJCPN0Ot2HrP3ZoDodK9yHNymZ1J
+	 KFZ9mRaQpDsDPSyJTlhSSaEeEihuGFlO2SiNegD1SZkclbznpJ9d8tQdWNrdOfw+0Tm7J
+	 yGBOePmtagueRz/AgM4ro2rcfqxF3pipDwQB5u/2YVKkk73LxJgGN7L1H9KUl93J0VAuF
+	 uWzLD2ZMciA0r94n4CCKeITDXGFGOl1USV1z2gf55bxPAM76IcoHVNTCnGp3NtPi6dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796991817;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L/P9zPFCekV8n4+oFiTNwprkdOOUd3O7bTuUsz/wuRE=;
-	b=gRil1VVftKclWFUH1a24leBYHLWDyQg2EqACwVONVK6Xv4jCtxZTuOMtW/+5GwgYzylL
-	 rNifjY6+kEH2avkhVOd8e0g1QAGdiP1t3GmNlC74b88Lm+KQcENuEsebpz7nNcWZ1UxEP
-	 fjzcCLdmNk/vxxm81uZKMs+fUbz0yUO/nLPOEzWAXN0sghL1pmIPRMlGZCM+eiAw0uUit
-	 Nni/y1nrlABDC8kPfzIq9+S00K0JakTyFQukb+vNeifvynDpvUK39ohJvhhNKMU2/KheR
-	 TDrgVUnpoxtQoeFOVDL1UXOG6xhN7v5ixy7Ot64gHQYaIeh+hiOBOUb1LA+IrGZ5Rxg==
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=+WX2sxWOEQ/seP/wLOBjQG21EHl4H0D4kOfB1PoSyfk=;
+	b=huivqY0OjP0F5d+hmtmkUg/BFykqEa0dgkonxe5tU7KCXFlFBNccXGJ+0WHHwacUIdiW
+	 Q2f5NBsuyKXV8yoCJKSZMExhTX0chO+yEIXsEUERspAcaZh/jLcaStQuHFmvA660xYCa+
+	 NcD3psEvkme6EOxPPq7MyFHV7oCqkf2UraIcYbog8OqTaS+brmBK6VsknjEMIs3IacZAD
+	 AFH0BuHkI+njdWZpSBQM+j08g6rI3j0btjw0nBhjJxoVoeCiG11Rd+oTwQw2IkpmtkMlc
+	 uRj72qVmm4GbRSCMopEMNR4s2vBPWb5Xbw2TCDY8FtzSc9uVjj1opDb2vfVH4UE86Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxluMm6u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YRQ48uQy;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4465F606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:23:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C28606A31A;
+	Fri, 11 Dec 2026 12:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxluMm6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765361F0092B;
-	Fri, 11 Dec 2026 12:23:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991816;
-	bh=L/P9zPFCekV8n4+oFiTNwprkdOOUd3O7bTuUsz/wuRE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AxluMm6u45Rrsxtpg9OpMqu7Ml/7XI94qVKYMiyu/utX4j2rKfYxYpaNSaJCbn5BT
-	 0q6+goMQIA9NysRL05+0mHoHkPTg/o09uHIOrw1iHQHVCd1waWffGprASmOU5AOgmY
-	 L8ftj7vuU2+ZObfeb1GLZKHb1wD7Hi2C2pZq0VMvmD85zDf6pt6R5OlQKmKU/R2QBr
-	 klf4g9O7hQN/3EsQdDxZZ5QIyLNo4UHDlAkS9/ye5w2wJ80uTqllwT4SaEPaWC31/W
-	 vIajUHmdAqieR5FPDx+OXWDBKUCn9RzpzrzX1U37rVI+ncDlaDGNmB36FnbnAx2kR2
-	 qK1und3CUTHCg==
-Date: Fri, 11 Dec 2026 12:23:34 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Sang-Heon Jeon <ekffu200098@gmail.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Christoph Lameter <cl@gentwo.org>, 
-	Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
-Message-ID: <axvmBRqFQdi6CKmu@minisforum>
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
- <20261201165256.1286791-4-ekffu200098@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YRQ48uQy
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bb85f9;
+	Fri, 11 Dec 2026 20:23:30 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	linux-mtd@lists.infradead.org
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] mtd: rawnand: omap_elm: arm the IRQ after the controller is initialized
+Date: Fri, 11 Dec 2026 20:23:27 +0800
+Message-ID: <20261211122329.1163887-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-262919@kernel.org>
+References: <sashiko-outbox-262919@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,104 +58,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201165256.1286791-4-ekffu200098@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2650efcc403a1kunm5a843a79dbb91
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0JKVh4ZTRoeHh9CH01OQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=YRQ48uQyXLoWdzxsvIQtF1AbYYaryame75GgQZ/yGIlIaUKPU4AGiEdG1xqCWlZdXKOMytDqJSSwVYBPLi58sFW4COR7h0i8OQ+mdYgsT37MRtKAXvK/i2YCUeZqBwH9sW1eRqFGLcIRPA/tGiT5Ft50mtPQcMhoilHUiqggqn8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=+WX2sxWOEQ/seP/wLOBjQG21EHl4H0D4kOfB1PoSyfk=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, Dec 02, 2026 at 01:52:51AM +0900, Sang-Heon Jeon wrote:
-> If SLAB_STORE_USER is enabled, the requested size is tracked and
-> kzalloc() zeroes only the requested size.
-> 
-> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> the requested size up to ksize(p), which might be non-zero even if
-> __GFP_ZERO is set.
-> 
-> So copy only the requested size instead, like krealloc() already does.
+A bootloader can leave the page-valid interrupt latched in
+ELM_IRQSTATUS with the page interrupt enabled.  As soon as
+devm_request_irq() has run, elm_isr() completes elm_completion and the
+done count stays set, so the first elm_decode_bch_error_page() returns
+from wait_for_completion() before the ELM has located the errors, and
+every later decode is off by one.
 
-We'd need Cc: stable I think...
+Enable runtime PM, mask the page interrupt and clear any latched
+status before requesting the IRQ, and reinitialize the completion at
+the start of each decode.
 
-But looks like backporting this automatically would cause quite some
-pain though :)
+Fixes: bf22433575ef30a4807f0620498017df0f27df67 ("mtd: devices: elm: Add support for ELM error correction")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/mtd/nand/raw/omap_elm.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
-> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-> ---
+V1 -> V2: Enable runtime PM, mask the page interrupt and clear any
+    latched status before devm_request_irq(), and reinitialize the
+    completion at the start of each decode, so a probe-time interrupt
+    can no longer leave elm_completion completed.  Suggested by the
+    sashiko review of v1.
 
-FWIW,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Link: https://lore.kernel.org/r/20261211084043.434604-1-yuanfuxie@stu.pku.edu.cn
 
-with some comments below.
+The v2 module was rebuilt against the v7.3 forensic source
+(c03c1a14507d).  The shared kernel keeps CONFIG_MTD_NAND_OMAP_BCH
+disabled, so omap_elm.c was built out of tree with the option enabled
+on the compiler command line; default and W=1 builds are warning-free.
+The same stub device that produced the v1 crash (IRQSTATUS reads back
+the page-valid bit; one interrupt injected while
+request_threaded_irq() is held for 4 s) was re-run with this module:
+the handler ran inside the widened window, no KASAN report or Oops was
+produced, the probe resumed and the platform device registered, and
+the guest powered off cleanly.  Writes to the stub register page have
+no write-1-to-clear semantics, so the state of the stale completion is
+covered by the code change only.  Reproducer available on request.
 
->  mm/slub.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 8e6e900fc39b..9742c2825a06 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
->  		if (!n)
->  			return NULL;
->  
-> -		if (p) {
-> +		if (!ZERO_OR_NULL_PTR(p)) {
-
-Ok, this is to skip ZERO_SIZE_PTR as virt_to_slab() doesn't work for it.
-
-> +			struct slab *slab = virt_to_slab(p);
-
-Slab objects and kfence objects will return their slab here.
-(and NULL for large kmalloc)
-
-> +			size_t old_size;
-> +
-> +			if (!slab)
-> +				old_size = ksize(p);
-
-so this is for large kmalloc.
-
-Hmm perhaps page_size() (or large_kmalloc_size()) would be better?
-(It's hard to think about all the things that ksize() do and we don't
- need that)
-
-so what about amending below:
-
-diff --git a/mm/slub.c b/mm/slub.c
-index 947cdc1f6b4f..7f37bb7464e5 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -7305,11 +7305,12 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
- 			return NULL;
+diff --git a/drivers/mtd/nand/raw/omap_elm.c b/drivers/mtd/nand/raw/omap_elm.c
+index 6736dac26b2d..181f8bdd9102 100644
+--- a/drivers/mtd/nand/raw/omap_elm.c
++++ b/drivers/mtd/nand/raw/omap_elm.c
+@@ -340,6 +340,8 @@ void elm_decode_bch_error_page(struct device *dev, u8 *ecc_calc,
+ 	struct elm_info *info = dev_get_drvdata(dev);
+ 	u32 reg_val;
  
- 		if (!ZERO_OR_NULL_PTR(p)) {
--			struct slab *slab = virt_to_slab(p);
-+			struct page *page = virt_to_page(p);
-+			struct slab *slab = page_slab(page);
- 			size_t old_size;
++	reinit_completion(&info->elm_completion);
++
+ 	/* Enable page mode interrupt */
+ 	reg_val = elm_read_reg(info, ELM_IRQSTATUS);
+ 	elm_write_reg(info, ELM_IRQSTATUS, reg_val & INTR_STATUS_PAGE_VALID);
+@@ -399,13 +401,6 @@ static int elm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->elm_base))
+ 		return PTR_ERR(info->elm_base);
  
- 			if (!slab)
--				old_size = ksize(p);
-+				old_size = page_size(page);
- 			else
- 				old_size = get_orig_size(slab->slab_cache, (void *)p);
+-	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
+-			       pdev->name, info);
+-	if (ret) {
+-		dev_err(&pdev->dev, "failure requesting %d\n", irq);
+-		return ret;
+-	}
+-
+ 	pm_runtime_enable(&pdev->dev);
+ 	if (pm_runtime_get_sync(&pdev->dev) < 0) {
+ 		ret = -EINVAL;
+@@ -415,8 +410,21 @@ static int elm_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
  
-
-> +			else
-> +				old_size = get_orig_size(slab->slab_cache, (void *)p);
-
-Slab and kfence objects will return orig_size here.
-(My previous comment was wrong, get_orig_size() handles kfence objects)
-
-> +
->  			/* We already know that `p` is not a vmalloc address. */
->  			kasan_disable_current();
-> -			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
-> +			memcpy(n, kasan_reset_tag(p), min(size, old_size));
->  			kasan_enable_current();
->  
->  			kfree(p);
-> -- 
-
++	elm_write_reg(info, ELM_IRQENABLE, 0);
++	elm_write_reg(info, ELM_IRQSTATUS, INTR_STATUS_PAGE_VALID);
++
+ 	init_completion(&info->elm_completion);
+ 	INIT_LIST_HEAD(&info->list);
++
++	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
++			       pdev->name, info);
++	if (ret) {
++		dev_err(&pdev->dev, "failure requesting %d\n", irq);
++		pm_runtime_put_sync(&pdev->dev);
++		pm_runtime_disable(&pdev->dev);
++		return ret;
++	}
++
+ 	list_add(&info->list, &elm_devices);
+ 	platform_set_drvdata(pdev, info);
+ 	return ret;
 -- 
-Cheers,
-Harry / Hyeonggon
+2.43.0
+
