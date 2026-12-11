@@ -1,53 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983455;
-	b=HrdH/ZUZehFUrqrE/4xiIlsY3bq3tJacWRYKUVpw60Hez4PWCcP/fSuzpJttZRO5u4u3
-	 vJxQZDgGwSgN7Vt9kWiCOgUGWgh1LYCqkffJmhyM/q0+ILFuMtG6FqUZoAokAvYPujURv
-	 NBDoUKtwFHIUaPEBhEUWPexvtxHKcIPAv4lUzZsnwJ0ZuHhds5l6rU1JIfl1DKFnro96B
-	 pItYYTs52iBqkvq8oPpGh9oEtxOJVeL7KS/04S0P5wrIfRoDpUhQ0M/DSCJg4auPiRtxk
-	 mpppyVUp4MdUqquupTaQQoZf7dO6DGH3SR74I/e6357Slp6R6sKo1XqYjoYQO2OvRlw==
+	t=1796983578;
+	b=arfupGl59Boq3nS/vLoG3SzxlUNxCswxygrb1oDZFWaXF6R8AEKTi1Tw0zis8f9t3ThV
+	 /2spxwWN9Vh30Yb6U/1ok5jXFPMAwlHfR11DlGKYvxoilOzOo3cMMx6Mlq2u4tu1COH0Y
+	 sHjk0WuMqMXq1tOzdWLycn7lLkiIuTwqlVDZtB9QvKo5hPeGvcZ/X0guozGqu68HBY9Nz
+	 ee9D2VtVDqAwUhNzsJ1R0YMa6kXjgFqIfzxnRTHfV1Ct86eAZMWoJNxJIEfmb4GMdKi+M
+	 qOctsNCfVguZYc/82DNnsArSA4kJdasi8OSWML9B3BC+50pZ06gAZenCwE7pSaMXYEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983455;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aoW2hk9SIT2ZLj0Pys4Q2tJn3xwvZZzsj7IOiH/oWZg=;
-	b=hCy6wPO3bQcXeUtwi83RvK+fWbGyOh/IRgo+rqD39FZMVoUj1POUBHbn+haW/7G96y8S
-	 qPzhPeuR08TOGXYAU1m0EI/2LueRG9LXtSLSwsHRd1zN2MQtbu8wYsh5sKhXV0X2SyChp
-	 cs+rA0TmFGL08mVLU2sbLkwJBQN3iIehi+rdjgyb63tf+asxL5N//MTosnYuJl/1q+tA2
-	 qZnZWmB5rFzvX9PnAWsqUx4alwc2/86BPQpvbU6xgv91VFaMMki5FIvEBQZ/6WqFMIdiM
-	 ImM4Ej/W2Ils5wL+1NPoJ/3A9dgSLbWOsOTnuUKLaXIudhc8KCQWmJ9lH0BSsBDv/JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983578;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=OlKb5FlFdKWGdnk1EYtil7s68wJwLfs4gLLUCz+TE6s=;
+	b=tSr7oLOZtCQYYWyRXCNjRGDPvkBTTr+xe9EZhB0B8Dcx1IPw3WIk8JR0OXKM8bG6J9bf
+	 97Cu+3jFA6TH4uDcvTq3mFZJ0Wu6gSMDpwMJAqMHNvZnsNcWuVWAjXg135mPDbV7nVJca
+	 /QvK1s+Yicyuv+OcAxRNMEqXZNeAPcz6K5ie1WBvSREegaYlELt7064yYcH86ozSw+A4f
+	 8SzR/Em2typCQZzVSiiG3sAJGGqPkvmmr6gUkXAdlTlTR+TgM8uFjaTlB5u/4d6keaa1G
+	 aysjhvcx7ClKsLy/j77zZSswJonN5CLu1dFAENEbxDjlLFux1IsB4gz/MBUU4yzdumw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JQntV660;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kss6vtrj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A204F606A687;
-	Fri, 11 Dec 2026 10:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86082606A31A;
+	Fri, 11 Dec 2026 10:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JQntV660
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2A7D1F00A04;
-	Fri, 11 Dec 2026 10:04:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796983455;
-	bh=aoW2hk9SIT2ZLj0Pys4Q2tJn3xwvZZzsj7IOiH/oWZg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JQntV6600hwR0Dduf74VVdKIWL5lZmEQtTLjHk2CDBNk5QVLPEHONFtQBjbQlWbnI
-	 X8BgDx8mNXLgGq4flyJlTvBMcEhPDnkOeX2sOaMCI1Qj8AK91+aSE7a7ZunUV79slB
-	 eszKCtpsveFdoGnp9EoRiKfshASLB0t1iZeAXI4k=
-Date: Fri, 11 Dec 2026 11:04:11 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Baoli Zhang <baoli.zhang@linux.intel.com>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	jamie.iles@oss.qualcomm.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v2] bonding: fix use-after-free in
- slave_kobj_release()
-Message-ID: <2026121146-daredevil-snowboard-ce22@gregkh>
-References: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kss6vtrj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E5C1F00A04;
+	Fri, 11 Dec 2026 10:06:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983578;
+	bh=OlKb5FlFdKWGdnk1EYtil7s68wJwLfs4gLLUCz+TE6s=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=kss6vtrjbATFfz3BRoexqK1jUwg1t9jAyHas3Kk/ODvLiS7kJiPnWW4xibN/TrIgJ
+	 VtBWnPtViIAwcAK/6xC+QyPs9VXnugFAQcDfo/x6+8x3h+iDAgcbLsSmbGNpZXkwHg
+	 SdtBc8pEc9wAxcLxZfao4oQ+KvnhF5AgvG/sTBe6dyjW45gsZPAeiNiv0QjxqtlGNN
+	 Vf7ClowhX5DOMQa3WcRLP6WgylOLh4JQZaImt5wvPo0JsdZbnXXWO3ak8JiovCM8vN
+	 nkPHEb+xcobuJM1yEcggtTJ+qTFSOkcXl2AHSPdcrR4zLvgfkEIg0NRb/WWrOuSFiz
+	 vQv9ihjGmIfjw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 00BFE198003A;
+	Fri, 11 Dec 2026 05:06:16 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 05:06:16 -0500
+X-ME-Sender: <xms:Fssba2oz_XBn-YZVuah7h5DVaK5EqndhvaYWGtWmZ-hn8ONECxA89g>
+    <xme:Fssba_fzRsWsQtNBIjgug5RmlUcAXP6TP7dxld1OopSPbOXGXWQ-9ZQPcBDO0r6Y2
+    7KuMAGiGWWGQIbOhm9WTT46TayXAOdIcQwVFvWYX_GYzGb2JVGDZ5bS>
+X-ME-Proxy-Cause: dmFkZTFOXp0ox3NuTcBNPG0PzO4CVcOrQSe4BeeNQ0rjDKdtTDj/yNTwgowJF2VEpT5Vgg
+    wsB4tHymTTauzqMgMdhaYHf53X+mww7AqYX6hxdlKTfZxsc/pSnBSMe/SDenjJVphNfwDL
+    VvrM55zIMpLwlAr7zVL/s4AdOj+GRTJOlLU6p+ueH31yLsCRs3vu14vjbE1XFGzI/LG/yQ
+    yk3YAlr3iUadW3FZeEVf/XUY0xxqJXxaad0fZVK4CMK4AdYOMjC92hMgyfWwqh3JgTkc79
+    CVMQ1ch+LpGEeUc4uiomSeFlLERgWSKJS3Pl7EzUPIzdGkrmVnSAb6avR16JI74vZK51jC
+    2YDWpFIW/md7d1glnVB93Gz2A6XQYjCEcUuej2CqNPMU/CisoEeDIvqBVc+yfg7ttflSFB
+    cJx+abWdoCeVOZanCZHmeu1B+XWXnQ7oL97zcnvInH57eAeX3BlbAq/QcjhAxipZIqZZzz
+    DzYkJoaFjvdxMAOhnle6Vg5fApdmhBuP9jEgXVk4yR7YXvbf5JA7dLdJeL51JdYgZcDADy
+    o1tfkrLF41oPUXH5VDiYy2bqiUDSzo+XhHcxx+Q+2vQyaIOmtD1vRPEdCID6mvDdp7qLYM
+    8dHxE6yuxmgZOdFXkgQQc6qjPhnRWqL95CiI3yPXicGOYX7jWw8Hmr0kWVBw
+X-ME-Proxy: <xmx:F8sba9M0_-M0IpWR4cu-6pAqeu8SWWL_5j9tuPB59asvDdIrvLMJWQ>
+    <xmx:F8sbayMUcQhaUaJFASyIMygBN6a4WnUdA8gE1dT-GRs0S5sB8JX15A>
+    <xmx:F8sba-jgxAX5X37P4e-xk4Yf1bujCPwWRry9KSz9ka7VrSTbvfRkBg>
+    <xmx:F8sba_ugc2skgGd1c4__ZmeTM7H_DU-k-adGLzdNIOx5lgvxAEer0A>
+    <xmx:F8sba0Th9fsE0_wcJqfcka-EptWvwmbsT2o6HXzluqqQI0KYBPCHzwWC>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id DA5D5F800A0; Fri, 11 Dec 2026 05:06:14 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,66 +77,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
+Date: Fri, 11 Dec 2026 11:05:54 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Guo Zihao" <guozh23@xiaopeng.com>, "Liu Chao" <liuc63@xiaopeng.com>,
+ stable@vger.kernel.org
+Message-Id: <9c195e07-4aa8-43b8-a697-d651d7d7b6f5@app.fastmail.com>
+In-Reply-To: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
+References: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] efi: memattr: compare the region sizes without adding the
+ addresses
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 08:33:02AM +0800, Baoli Zhang wrote:
-> slave_kobj_release() dereferences slave->bond to check for 802.3ad mode
-> before freeing ad_info. The slave kobject's parent is the slave device,
-> not the bond, so the bond may already be gone when the release runs.
-> 
-> Normally the last reference is put while the bond is still alive, but
-> with CONFIG_DEBUG_KOBJECT_RELEASE the release is deferred and the bond
-> can be freed first:
-> 
->   BUG: KASAN: slab-use-after-free in slave_kobj_release+0xe8/0x100 [bonding]
->   Read of size 4 at addr ffff888112c99118 by task kworker/9:1/60681
->   Workqueue: events kobject_delayed_cleanup
->   ...
->   Freed by task 60681:
->    kvfree+0x31/0x40
->    netdev_release+0x8b/0xc0
->    device_release+0xdf/0x2a0
->    kobject_delayed_cleanup+0x148/0x520
-> 
-> ad_info is only allocated in 802.3ad mode and is NULL otherwise, since
-> the slave is allocated with kzalloc(), and the mode cannot be changed
-> while the bond has slaves. Drop the mode check and free ad_info
-> unconditionally.
-> 
-> Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
-> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> Reviewed-by: Simon Horman <horms@kernel.org>
-> ---
-> v2:
->   - Collect Reviewed-by tags from Jiayuan Chen and Simon Horman
->   - Cc Greg Kroah-Hartman, who reviewed the commit named in Fixes
->   - No code change
-> v1: https://lore.kernel.org/netdev/20261120130814.2131659-1-baoli.zhang@linux.intel.com/
-> 
->  drivers/net/bonding/bond_main.c | 5 ++---
->  1 file changed, 2 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index 042d7c75548fa..ef4b024fa8611 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-> @@ -1732,11 +1732,10 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
->  static void slave_kobj_release(struct kobject *kobj)
->  {
->  	struct slave *slave = to_slave(kobj);
-> -	struct bonding *bond = bond_get_bond_by_slave(slave);
->  
->  	cancel_delayed_work_sync(&slave->notify_work);
-> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
-> -		kfree(SLAVE_AD_INFO(slave));
-> +	/* ad_info is only allocated in 802.3ad mode, NULL otherwise */
 
-I don't understand this comment, why is it needed, and what does it
-mean?  Who is that going to help in the future?
+On Fri, 11 Dec 2026, at 10:06, Guanglei Zhu wrote:
+> From: Liu Chao <liuc63@xiaopeng.com>
+>
+> entry_is_valid() looks for the EFI memory map region that contains the
+> start of the entry that is being validated, and then checks that the
+> region also contains its end:
+>
+>     if (md_paddr > in_paddr || (in_paddr - md_paddr) >= md_size)
+>             continue;
+>     ...
+>     if (md_paddr + md_size < in_paddr + in_size) {
+>             pr_warn("Entry covers multiple EFI memory map regions\n");
+>             return false;
+>     }
+>
+> Both ends are computed by adding a size to a start address, and either
+> addition wraps around at the top of the physical address space, so the
+> comparison can be wrong in both directions:
+>
+>  - a region that ends at the top, where md_paddr + md_size becomes 0, is
+>    smaller than the end of any entry that stays below the top, so an
+>    entry that the region covers is rejected and the permissions of the
+>    Memory Attributes Table are not applied to it;
+>
+>  - an entry that ends at the top, where in_paddr + in_size becomes small,
+>    is compared with the end of a region that stays below the top, so an
+>    entry that sticks out of its region is accepted and the permissions of
+>    the table are applied to pages outside the region the entry matched.
+>
+> The distance between the two start addresses is known to be smaller than
+> the size of the region at this point, so compare what is left of the
+> region with the size of the entry instead; neither value can wrap.
+>
+> This changes the comparison only.  It is not claimed that firmware
+> produces either layout, nor that a wrong verdict has any consequence
+> beyond the permissions of the affected pages.
+>
 
-thanks,
+Can you give a concrete example of how this wraparound might occur?
 
-greg k-h
