@@ -1,79 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002759;
-	b=1TJil+p+Zetj40QdYJtcvR+ctv5uqdKO13iT5BHAV3sJiUeNlR0MtjbGEqmRaqXcscIe
-	 Y9oeih1vv4QGHe5VXz3KIYMnCAMpdOchlLiXUQhXy4NSGqK9Y/E/IUacsZUKV8MTgtLEx
-	 PPWka8jgM6lHmGJtLnr82Ve0rFjP/v3RKR/mg0SNJCGtajAovNh/V52KtPbGHIKrGE6Jm
-	 ryTsbKMqiIB626BjoZqv+HIUPhkX3kc9h3Legobd/Ec9vIPOwACKNpPkAWcYq9rnpXuk/
-	 9G5+0S8Je4q+AOckK0SxqwayWc1OrVjBndQzdH4eh5/oR/r4Pt0LfSDvbhuinpIMX2g==
+	t=1797002761;
+	b=wLsLGqCxOHVEMpueAU3AowLp65T3++HmoIlBir5Z8hXCQHfSfADb4f57WRf1FpgDSTF4
+	 VuWfOLaK/syJWX5ptor3iHx3GuW6L5F+SYOhNo70B8VuoxJEXTSWGiAtbpbo336oLWCyD
+	 I8v0aaPQtfbnmMtx2vtdZ/kaUlnB2gTi+OTTHR8u8Ugt/8TucfkVus4Qnf4yJNROfPXfi
+	 2VOA4GNeNeEnfh439XT/XoZSN/tf5QeKFV/fKreUgET8WTR/rI0vobSWR1fxzbZ+Uv8ME
+	 G1KlIzFwVcO+/kc9QIreH+oeZLR5bxrdb+Op5NpVx3Tj924gob6HtuUYLfALbXtghTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002761;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=pr5bUkBQS4iZdaQMqMehndgC2yoEujI3bUPsjdVu5LA=;
-	b=42xdUzijQfKbNnC9T0PSCLCxcvkFsdxsNH6AahiWqtgl3JNSli9FMDcaBHc4hrIlzMJB
-	 YNv06LeA1Q7mKHa9WygIWAile15MrNTrgUfpMMC3w87t/quFs+FAKYoroQ96EXNmXRVuA
-	 KAyw3weYN6ScKAZGaQI5G04KJACNEqKVCC7YdShhhEYfdM9u9/S6JkmodBSLG1OyqbAfx
-	 Q9cN+jqpNDLBD5VkxSovfFou/Ku5AbH8Ky0qvlEhzwwg7c7HzVExv9riN22SX39T+3R9X
-	 AICwjcVtu7vp2nUQgrhrFfFdmTwYBBGcgYhpS+it7JeMFfKPzHANJjZt6SEWbp4G+hA==
+	bh=knHiS5LRHHY7Hv26LWScuth49Z0v4C8E5Cx39aRzUkU=;
+	b=A8h8xvSA4GXxmoL/FuZevN/TatnulAvsHpEh5PRhjuz6lP2INRLyGKUmYMXUl3G0vshr
+	 5eXskUc7sVKoWFnpHMtXcZNqcD33eAg4b8IsALoO5iTltMnttpWLmvpc+bblgf14s8n3x
+	 DpHfEnrxCjrpkXJzlYov4KPjyzNyDsEVP07WkUhV2H67Xn0/EXyAM+o112WuReGLUJfJR
+	 tfUk10qJpgrWfBwYzPiHExTZrgM/kQN4T9ra4oy9nt/+kpin2pA1UMHisAZ8ST5fkGg24
+	 5N+2Ekb4xf2ic7MQcLxk5fm2eTHpw7FuoDrZiQLh0gLgZSuAdqIAOEJ23kxjEqL9hig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KYoCNP4Y;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Sx+edXaj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="nus/NL8C";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=nsiJbRgC;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556BE606A32F;
-	Fri, 11 Dec 2026 15:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 556BE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FBD606A6B5;
+	Fri, 11 Dec 2026 15:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80FBD606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KYoCNP4Y;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Sx+edXaj
-Date: Fri, 11 Dec 2026 15:25:56 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nus/NL8C;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=nsiJbRgC
+Date: Fri, 11 Dec 2026 15:25:58 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797002756;
+	s=2020; t=1797002758;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=pr5bUkBQS4iZdaQMqMehndgC2yoEujI3bUPsjdVu5LA=;
-	b=KYoCNP4YEfw0T5VRkjAODpYN6PLhtkiVKbCPXkLv5pQPX9pLosIDVaHZbLwBjCf3GnWLpH
-	Iqygcwu8IoOKINIhNMsVzPS0QrFBzTEkViy2WLGgd5V9BrVVlGEb1M9UomwwrPCIeKTqM1
-	Ln4HVdtpgyFIRvaUyGNaMBdR5Zr9lNLTxZ8iFFLlKu2svbErssRFmH5EUUCxt+iiRHxe0g
-	QuT1IIevLKY2hyTERbgfNeMpeIeamRb2i9Qt+5cVthmWpQiYiHP4IMq2m+Q9PHuWhPC7e9
-	Dx/MXpHH7r75LRvguMCXtZ34vRDJAE02BhzFOR7bpoOF/x/jUXTiNdAiWWC4bw==
+	bh=knHiS5LRHHY7Hv26LWScuth49Z0v4C8E5Cx39aRzUkU=;
+	b=nus/NL8CZMEA6JK/Yaz4nfm+Zk84hWAfHdv8fRTiuzwlE6ILa/SsmKFd1ct5zcoAWoRBSI
+	8gDWsxwT9P2sDgJXc/56rXYhr6CxKLGjeXbAvDnmMXPaAV2HKA+DKGNseRXDBz3OoxhWvu
+	4Kn/bC3s2tuu7wBl/YHR2Y05iOdQr31g5LZboZ7405ivYa9ptCDybjfLSnArZ5scpHkcyS
+	v2ZGdMxdsyPd06tczVxIxsN3WITDeCH0QXyk/WcJHP4uRsJ886HjBchuRAAYY0JITcfi4V
+	7vUMMmkJjpy3xNJWFD7TYw+MossE3rh/4vdTrYgFbfWFx5Gm9SId+qDq+fOy2Q==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797002756;
+	s=2020e; t=1797002758;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=pr5bUkBQS4iZdaQMqMehndgC2yoEujI3bUPsjdVu5LA=;
-	b=Sx+edXajZe+ZVzej3BRVehGZudbSJoE4/mPrmWbOaq+SbNQJvBo4i6SoNxvo6jQApkgvP5
-	8T8LsxGC9DvMj5CQ==
-From: "tip-bot2 for Vishal Verma" <tip-bot2@linutronix.de>
+	bh=knHiS5LRHHY7Hv26LWScuth49Z0v4C8E5Cx39aRzUkU=;
+	b=nsiJbRgCa0vZxMeDpLM8zffV6e3BUmeT06/DOohertNrgG5hlr7J1qpIFi6pfvBc3c0p3A
+	cEoJkFfaJ9cQ6kDA==
+From: "tip-bot2 for Dave Hansen" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: x86/tdx] x86/tdx: Remove the early #VE handler
-Cc: Vishal Verma <vishal.l.verma@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Nikolay Borisov <nik.borisov@suse.com>, x86@kernel.org,
+Subject:
+ [tip: x86/tdx] x86/tdx/seamldr: Add a container structure for module images
+Cc: Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To:
- <20261202-b4-tdx_remove_early_ve_handler-v3-1-54c340e251a7@intel.com>
-References:
- <20261202-b4-tdx_remove_early_ve_handler-v3-1-54c340e251a7@intel.com>
+In-Reply-To: <20261210135704.43196-2-chao.gao@intel.com>
+References: <20261210135704.43196-2-chao.gao@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +78,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179700275657.3159326.15482115056368421723.tip-bot2@tip-bot2>
+Message-ID: <179700275839.3159326.10531770565981172430.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -93,114 +88,137 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the x86/tdx branch of tip:
 
-Commit-ID:     d08f234842259acb454d660e64655a30484b4d7b
-Gitweb:        https://git.kernel.org/tip/d08f234842259acb454d660e64655a30484=
-b4d7b
-Author:        Vishal Verma <vishal.l.verma@intel.com>
-AuthorDate:    Wed, 02 Dec 2026 11:53:34 -07:00
+Commit-ID:     8ccb784382f26f7df487332179037b56eb0ef058
+Gitweb:        https://git.kernel.org/tip/8ccb784382f26f7df487332179037b56eb0=
+ef058
+Author:        Dave Hansen <dave.hansen@linux.intel.com>
+AuthorDate:    Thu, 10 Dec 2026 05:56:46 -08:00
 Committer:     Dave Hansen <dave.hansen@linux.intel.com>
-CommitterDate: Fri, 11 Dec 2026 07:02:21 -08:00
+CommitterDate: Fri, 11 Dec 2026 07:01:34 -08:00
 
-x86/tdx: Remove the early #VE handler
+x86/tdx/seamldr: Add a container structure for module images
 
-tdx_early_handle_ve() emulates port I/O for #VEs taken before
-idt_setup_early_traps() installs the real #VE gate. Per commit
-32e72854fa5f ("x86/tdx: Port I/O: Add early boot support"), it exists to
-support earlyprintk's serial driver.
+The current TDX module ABI only supports modules which are ~2M in
+size.  New modules will be bigger and do not fit in the existing ABI
+structure.
 
-"earlyprintk=3D" and "earlycon=3D" are both early_param() handlers, so no
-console can be registered before parse_early_param(), which runs from
-setup_arch(), after idt_setup_early_traps() has replaced the early IDT.
-Nothing in the window between idt_setup_early_handler() and
-idt_setup_early_traps() does port I/O, so this emulation doesn't ever
-get called.
+Prepare for this by adding a container structure. This currently only
+contains only the old ABI structure. It will be expanded with the new
+parts of the ABI soon.
 
-Remove the handler. Any #VE in the early window now falls through to
-early_fixup_exception().
-
-Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
 Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
-Link: https://patch.msgid.link/20261202-b4-tdx_remove_early_ve_handler-v3-1-5=
-4c340e251a7@intel.com
+Link: https://patch.msgid.link/20261210135704.43196-2-chao.gao@intel.com
 ---
- arch/x86/coco/tdx/tdx.c    | 22 ----------------------
- arch/x86/include/asm/tdx.h |  4 ----
- arch/x86/kernel/head64.c   |  3 ---
- 3 files changed, 29 deletions(-)
+ arch/x86/virt/vmx/tdx/seamldr.c | 48 ++++++++++++++++++++------------
+ 1 file changed, 31 insertions(+), 17 deletions(-)
 
-diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
-index 8bacbef..2881420 100644
---- a/arch/x86/coco/tdx/tdx.c
-+++ b/arch/x86/coco/tdx/tdx.c
-@@ -737,28 +737,6 @@ static int handle_io(struct pt_regs *regs, struct ve_inf=
-o *ve)
- 	return ve_instr_len(ve);
+diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
+index b1137ca..9c04f1b 100644
+--- a/arch/x86/virt/vmx/tdx/seamldr.c
++++ b/arch/x86/virt/vmx/tdx/seamldr.c
+@@ -54,6 +54,15 @@ struct seamldr_params {
+ static_assert(sizeof(struct seamldr_params) =3D=3D 4096);
+=20
+ /*
++ * Linux-defined container for SEAMLDR ABI structures. One of these
++ * structures holds all of the metadata for the P-SEAMLDR to load a
++ * TDX Module. Simplifies allocation during module loading.
++ */
++struct seamldr_alloc {
++	struct seamldr_params	root;
++} __packed;
++
++/*
+  * Serialize P-SEAMLDR calls since the hardware only allows a single CPU to
+  * interact with P-SEAMLDR simultaneously. Use raw version as the calls can
+  * be made with interrupts disabled, where plain spinlocks are prohibited in
+@@ -143,23 +152,26 @@ static void populate_pa_list(u64 *pa_list, const u8 *vm=
+alloc_addr, u32 vmalloc_l
+ 	}
  }
 =20
--/*
-- * Early #VE exception handler. Only handles a subset of port I/O.
-- * Intended only for earlyprintk. If failed, return false.
-- */
--__init bool tdx_early_handle_ve(struct pt_regs *regs)
--{
--	struct ve_info ve;
--	int insn_len;
--
--	tdx_get_ve_info(&ve);
--
--	if (ve.exit_reason !=3D EXIT_REASON_IO_INSTRUCTION)
--		return false;
--
--	insn_len =3D handle_io(regs, &ve);
--	if (insn_len < 0)
--		return false;
--
--	regs->ip +=3D insn_len;
--	return true;
--}
--
- void tdx_get_ve_info(struct ve_info *ve)
+-static void populate_seamldr_params(struct seamldr_params *params,
++static void populate_seamldr_params(struct seamldr_alloc *sl_alloc,
+ 				    const u8 *sig, u32 sig_nr_pages,
+ 				    const u8 *mod, u32 mod_nr_pages)
  {
- 	struct tdx_module_args args =3D {};
-diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-index 1fcfaed..3f7a96b 100644
---- a/arch/x86/include/asm/tdx.h
-+++ b/arch/x86/include/asm/tdx.h
-@@ -76,8 +76,6 @@ bool tdx_handle_virt_exception(struct pt_regs *regs, struct=
- ve_info *ve);
+-	params->version		=3D 0;
+-	params->scenario	=3D SEAMLDR_SCENARIO_UPDATE;
+-	params->module_nr_pages	=3D mod_nr_pages;
++	struct seamldr_params *head =3D &sl_alloc->root;
++
++	head->version		=3D 0;
++	head->scenario		=3D SEAMLDR_SCENARIO_UPDATE;
++	head->module_nr_pages	=3D mod_nr_pages;
 =20
- void tdx_halt(void);
-=20
--bool tdx_early_handle_ve(struct pt_regs *regs);
--
- int tdx_mcall_get_report0(u8 *reportdata, u8 *tdreport);
-=20
- int tdx_mcall_extend_rtmr(u8 index, u8 *data);
-@@ -94,8 +92,6 @@ void __init tdx_dump_td_ctls(u64 td_ctls);
- static inline void tdx_early_init(void) { };
- static inline void tdx_halt(void) { };
-=20
--static inline bool tdx_early_handle_ve(struct pt_regs *regs) { return false;=
- }
--
- #endif /* CONFIG_INTEL_TDX_GUEST */
-=20
- #if defined(CONFIG_KVM_GUEST) && defined(CONFIG_INTEL_TDX_GUEST)
-diff --git a/arch/x86/kernel/head64.c b/arch/x86/kernel/head64.c
-index fd28b53..7b8b13f 100644
---- a/arch/x86/kernel/head64.c
-+++ b/arch/x86/kernel/head64.c
-@@ -166,9 +166,6 @@ void __init do_early_exception(struct pt_regs *regs, int =
-trapnr)
- 	    trapnr =3D=3D X86_TRAP_VC && handle_vc_boot_ghcb(regs))
- 		return;
-=20
--	if (trapnr =3D=3D X86_TRAP_VE && tdx_early_handle_ve(regs))
--		return;
--
- 	early_fixup_exception(regs, trapnr);
+-	populate_pa_list(params->sigstruct_pages_pa_list, sig, sig_nr_pages);
+-	populate_pa_list(params->module_pages_pa_list,	  mod, mod_nr_pages);
++	populate_pa_list(head->sigstruct_pages_pa_list, sig, sig_nr_pages);
++	populate_pa_list(head->module_pages_pa_list,	mod, mod_nr_pages);
  }
 =20
+ /*
+  * @image points to a vmalloc()'d 'struct tdx_image'. Transform
+- * it into @params which is the P-SEAMLDR ABI format.
++ * it into @sl_alloc which contains the ->root of the P-SEAMLDR ABI
++ * format.
+  */
+-static int init_seamldr_params(struct seamldr_params *params,
++static int init_seamldr_params(struct seamldr_alloc *sl_alloc,
+ 			       const struct tdx_image *image,
+ 			       u32 image_len)
+ {
+@@ -194,8 +206,9 @@ static int init_seamldr_params(struct seamldr_params *par=
+ams,
+ 	if (memchr_inv(header->reserved, 0, sizeof(header->reserved)))
+ 		return -EINVAL;
+=20
+-	populate_seamldr_params(params, sigstruct_start, header->sigstruct_nr_pages,
+-					module_start,    header->module_nr_pages);
++	populate_seamldr_params(sl_alloc,
++				sigstruct_start, header->sigstruct_nr_pages,
++				module_start,    header->module_nr_pages);
+ 	return 0;
+ }
+=20
+@@ -316,7 +329,7 @@ static int do_seamldr_install_module(void *seamldr_params)
+  */
+ int seamldr_install_module(const u8 *data, u32 data_len)
+ {
+-	struct seamldr_params *params;
++	struct seamldr_alloc *sl_alloc;
+ 	const struct tdx_image *image;
+ 	int ret;
+=20
+@@ -329,24 +342,25 @@ int seamldr_install_module(const u8 *data, u32 data_len)
+=20
+ 	image =3D (const struct tdx_image *)data;
+=20
+-	params =3D kzalloc_obj(*params);
+-	if (!params)
++	sl_alloc =3D kzalloc_obj(*sl_alloc);
++	if (!sl_alloc)
+ 		return -ENOMEM;
+=20
+-	/* Populate 'params' from 'image'. */
+-	ret =3D init_seamldr_params(params, image, data_len);
++	/* Populate the fresh allocation from 'image': */
++	ret =3D init_seamldr_params(sl_alloc, image, data_len);
+ 	if (ret)
+ 		goto out;
+=20
+ 	/* Ensure a stable set of online CPUs for the update process. */
+ 	cpus_read_lock();
+ 	init_state(&update_ctrl);
+-	ret =3D stop_machine_cpuslocked(do_seamldr_install_module, params,
++	ret =3D stop_machine_cpuslocked(do_seamldr_install_module,
++				      &sl_alloc->root,
+ 				      cpu_online_mask);
+ 	cpus_read_unlock();
+=20
+ out:
+-	kfree(params);
++	kfree(sl_alloc);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_FOR_MODULES(seamldr_install_module, "tdx-host");
