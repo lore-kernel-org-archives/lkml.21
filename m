@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.38
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797024918;
-	b=17MIJPJ8daqPjf/7wRAu6Cxi0k7WDFxKuTfinBesEanm+7W8HtDxV7OQKd2hgmz4s0Fc
-	 +DZ+jAJ8bMKM+BNfqYUwXFEFpfpL+ac/WXqTQxX1j7UV4uYzhpKJ3LM3/+oDBrnkHJOka
-	 Sc3/6p2A7I77vzftIQzEe48iM9OAzzffjpePv3uotUPpVVUiLEEOqdofoHEYjRL6Ip7UB
-	 ektUjlGAkHL4XajCSyQCD0jb4AtyvtTt5/X53kX8T2CwbdquAjnkiVb5Ryvb9u90BbvB4
-	 wR+eIpZoLJY8F+MU5d0ONlQqD7sxaT9d0ZaaVbyIosEXYXV8LwbBBYEURV+z4pZzqEQ==
+	t=1797025025;
+	b=ifj/hO0bFCZEGr/93iLXQ1y52AEPWGN8lZwyie60ltSNd/+8SW4j3w7zHxFEcqTf6Xb5
+	 9eoJ9cqSBRLnYsnUUNq8WIc+LjZwT+rvBOVbdeHIwm+O4+RmqAXbfYZ5SDQ11lm+h8eH0
+	 jLV7Iqitzzy8COMqAugaPQNvYn/RwodlkGLOtYXNrSpyd6kmmjYAh2PIVDbsXvaheLcbI
+	 DJCDQnAiIwt0ZaHtafIUKDpHq1DMNsGi4NVPKDBPeR8X2t7fA4qDkrlIlFTTCMzmzD///
+	 NfkwwbTmIPli391C2XYlmjEWURe0lRdECRWCBFox9YjqbCNRvJw0iMB6Wve6HgqgfEA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024918;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7YLj17Gf4+rpqmon/hPB/8EB2evyU3TCO+1XdVgRkDM=;
-	b=zkhkV4jfc05fVFiMWd7qXWFGKwLCNE4K9whJGk3Njuc7Gzh+unJrTAyykhd74PioMJDe
-	 91l0K4P646Ri0r6sGra/sWbTTpP+tUiGCcooQhsPgXA0fNvdS0lrv0bUPDvFVZ8Z1iUcw
-	 p/rRSkYLlho18HMghg+RlPmj0OV4ay22tZ/PrL0TBGW9QGKL4I4Z4O8l9pyKepZGWN98M
-	 PVMWmpd/bU08g5zqPKbThg6plz5qscI+QAKCLFbAW1g3w9XYXSINMySqHyyuv3do3M37W
-	 1F6mfG/ojnmPaceB8HBZyxP4+iB04RMsKxiGw/h0IYgVkLQ55grMbFMwfZ+UVERb/Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025025;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Gx9xHCFaWK1xZ3nu+f/Oe2ZXX0DvvqBrd+ziKPsSJ2Q=;
+	b=HuSgfnldVw8UrjKPG7yF7RhE0nucC8YBBbbkQ/pwKimWlr257jOPZF+ijYGwuuVZHJh8
+	 ZL2UKrzqJpgGrp85t7zTFs5XYTak6d5Q4R65Xi0mBglVTuRdVW9iBlJfvAx6QKzQl1Jwf
+	 dqY8w8eeuYW9a0TJwIVAPzLZoW4UOMGwj6ozYYm2tYBu018PXZjE0TB+BXVOPprursow9
+	 LfG0RtE9SU4dN/kHQJhvsNrXdc2R1/cM7oFx9/K82sH+y8GYUc22Itaaa2H6Wd4RdqKzE
+	 07TeN+5bjzhZ5qugsgMXqOtMFNWmfQYE4KNW+xL/4SLlpROt7onONrT4qBLvixy1aSg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="VxKPlAc/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.38
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010038.outbound.protection.outlook.com [52.101.84.38])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXhgzy0u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F7E606A31D;
-	Fri, 11 Dec 2026 21:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F7E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D44606A68B;
+	Fri, 11 Dec 2026 21:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VxKPlAc/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ouRv3s9WonRvwXPtopXoHh4JHQvx1yUKjFyAQDVL0GcHIbsa9U9fAsg/p0B8DMXpcW/Sp4z+S41vJ8xe5b/mOr31m92pgn+rf9Aca0XnZ9VPHmTNtgb0sCJ1CSFRBxeyrSeYD2WizvEW5Ti/zCK/fyP+zQemBIb+N3e2OcZNca1rGYjyxWt3JHrEL6zeqhw5XuepzA51jzmr4aMhPUt0d45mBCYD5M3PGud/cxBRsY1cUHVSK2OZqsfBhleVLhZY0JouPdtDkP9KtoAkFaYdT+M9JH75pd4C2604O/Cly3No2DfrQhnO9x8cM9jgn6ffu6VQEe0yrEVlH9vWrE8YpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7YLj17Gf4+rpqmon/hPB/8EB2evyU3TCO+1XdVgRkDM=;
- b=XktlBdmRawV/12PfxftTC5c6dnz/a3ou3A6Cz52qlIl7TgW8T3yIO1hjoLG1e8jj9GXb4Qg3xT/pjGEp5HFuMaXVwcwC+hMmCVeWlxTIBkfOSTbCAVZhhzN4q46LP1W9OShHtSPky9cLeffSj0L99IGzxpeIdAKJLz2SMQC1aigbx2gqRu1CLzSRsUI6+yFaQuIhpS74R/oU75vGeAXHAlXpdZEIJqBKC/6yUjIH5mA4Pia/avm5oFmRFZwzzUVGnCHFUZzPv1lWFYSekQRzQeZ2OScoxtC9AHzRD2hXWsrVAnHTD/c9niorrpISqsJa/hq52VS2jNwFMX1ns7GcQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7YLj17Gf4+rpqmon/hPB/8EB2evyU3TCO+1XdVgRkDM=;
- b=VxKPlAc/itjrl2uUWjvvl3daDUIp+WaNBBthDQAnQ9Z49HcVpLivzmdJLFO4FIed48tSO+rj0xkkOtXLj4yNkhrIdpCrJqTM2wu0bLFiwPQ/jT/Cd2bXLCH1EwXNSlS+NvMQT0xTeeR61ECemfE6Bbb31N/foFbmP3SxCLK7uFGEhZKCZWl+BaOan+eI6nzgV8bGArSPVzTLgOA8q9eKY3WOb8uHdi6jpgVXkd5wgzUATQ+Wep5aLYGgrTqqHneYzizmhMB3jfoTTmBixx4q1P4AyFiKr3XhV0IpDgz+FVwoZqJJwgfxxvmhZA+CexDyhZTkwDdHE1x/7/ikPpgOqA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU2PR04MB8615.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 21:35:13 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 21:35:13 +0000
-Date: Fri, 11 Dec 2026 15:35:00 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	dmaengine@vger.kernel.org, devicetree@vger.kernel.org,
-	Sireesh Kodali <sireeshkodali1@gmail.com>
-Subject: Re: [PATCH v2 04/14] dmaengine: qcom: bam_dma: add a runtime
- configuration API
-Message-ID: <axxshKQcylwmavWI@SMW015318>
-References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
- <20261211-qcom-ipa2-support-v2-4-262afa3b27bc@mainlining.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-qcom-ipa2-support-v2-4-262afa3b27bc@mainlining.org>
-X-ClientProxiedBy: PH0PR07CA0086.namprd07.prod.outlook.com
- (2603:10b6:510:f::31) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXhgzy0u
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797025025;
+	b=Y5PDVNkeXlKMIKhdoFEtq0+38Hc3TW8dPRsv8wEJUkQNjLZmrKzpwaQp6FrRiNLbBCzr
+	 9umD5S2ODtZYuuPvKQ8ToFxPb9Z/aImKlODxuFmno9hW9nxe5Ldv/F6vSiEWy3/v3B6sU
+	 WEzbIJuPlFS9FdOpcuLTHQr0rwBi3vyXumJGRBY0H0TrL8uktk18NTVHRcOdTKyw7/ZXq
+	 wufWdslOaOyNwfKJkB6goKSWDraAz/XDlMd2p+FSh8Q7z6ORTQvyEbFSbR2nbI6fC5FgZ
+	 lXBm53dKxYyJT3JxYWwRLSsGvzJus9Zp6l8AiN/WHzm5oJ470suagRGTJLVjPvl2DIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797025025;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Gx9xHCFaWK1xZ3nu+f/Oe2ZXX0DvvqBrd+ziKPsSJ2Q=;
+	b=KzM6khXAUgf7M9bpNT4wxMdNO07dYWcotIJJpLe05nTcCRCSSkj6Sv+/Utu0D3Yx4p5V
+	 EKMvEO3F1/NHwhlUGxZwcGZqUx3k8IFVOVJ54pseK1KHGkM/o50Lg7rVwXZr4GiOO1Uma
+	 He3NJOzDvW8g3EXwOPNptEv9lmMVnwNNfs1NQq8Su+DKXABu97Nrb4Y23VJhRDApuCbJ6
+	 iHEsNCDrZdVtL9PAnbhCGSQ0GLsMhjWwYzq1oEuySQ+98tdyD9BdZraw3d3WJktoQPmBt
+	 7K1gkRhNcfl+upM3uV26gXzQBR2jlKCb8vXlJNQn9iX1uss/8j3rMh27ZNHiF2/Kn7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A8341F01565;
+	Fri, 11 Dec 2026 21:37:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797025025;
+	bh=Gx9xHCFaWK1xZ3nu+f/Oe2ZXX0DvvqBrd+ziKPsSJ2Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fXhgzy0u3jiJpO7DYaqHKbLE5nwlGpe9OSn39kDTRB2gHe4osPoGYthdM0EL2rD4l
+	 b1lOrVQHHPIOxxBNHxTX8WfPfi4fWlA7hbe7BvSo7g8fg64dV7syGz9P59qaYpPmI8
+	 56TTQagl+wC0KKIBkYUW8yqxeoK1Pswb4pvL2vlEfWw9MLIe6YziZVz6xdL1RO0bnw
+	 syXHWFIVFBUJfg3+qGPaSlRiusbA5IwgUL564HLiZrWZHw0kXI3UOovZjQGlR+sL15
+	 fXWc6zgs2BXI88gRfyIDxvZLk9rNpwuVvwZ4mPV4FPIl1OxXdH4t3c9puI4qMrD1AS
+	 a+bVR+B+iLhKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A49752ACB;
+	Fri, 11 Dec 2026 21:37:03 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 21:37:03 +0000
+Subject: [PATCH RFC net-next v3 3/8] net: ethernet: mtk_eth_soc: carry
+ MT7620 DSA ports in DMA descriptors
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,88 +83,252 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU2PR04MB8615:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5b40c2b2-120c-43d0-b642-e67dab127609
-request-id: f38d1803-2517-48b7-ee38-08df57cea3ac
-X-MS-Office365-Filtering-Correlation-Id: f38d1803-2517-48b7-ee38-08df57cea3ac
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|18002099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261021135927099003|261022075727099003|261022105027099003|261102123227099003|261102130727099003|6133799003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	fH8VogVKIgAC9qREmbudJlg8+tX4Ro0ECGBr8i0LAsTnM6EqQAhhpkmzjzTiIqzta4qwwyz/dhS1/pmLnSQyql7mmN/vlsKsNtykL+T3BacfQobapAw8Ld9MXE9FZWYYk4GX6xdEJrdFGVvzTyIeJhStoPw6J/KPLE7HWPrH6rXXgSIKEqhPq7kORCx3s2bByxAOdqZpAQ358W7ZZa25kJwT20D3GvuGpMLeBQHKbfRLsm95NvQidEhzzJPuO8UJFrVvLHWL4t8ExTvLLwMjzL1SnLCfHB6FYXogI+/PVVvrOSif2l2NiEK6whUqvcv3qCc3fnOhPHIcFfdL6PV6PD2DiO23d6RYuYC9UjjNJe0ZSQQ1s4Fm/m+fW8AVvUTvKEwvIB8t+zJOgSSFTyJRxbVSH6+VFbkwYO5wJgPDYmsY4i/XsebRQpOGCVWdXpCbAFFUP4SL/sUfeRdtt7FW2DIF8lckmi8RkVl3A6JwNLjtjH8iRbPQa359RSvXFnfwMUR3xNoo6oBdp6Url3SKIw0iagZRtNzlSoM9VyPh7myDKcepGW2xZvP521ybzdBFdoW+ZcKHB95gNC4zEPljFkuIUnnPkntz+6vdr4xzU7VBlX38owZ8G4F57g0g708jfnm4grdHYeoMEA8IMFeUWG05EFcd0VfbR4Nc4vdjhMg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021135927099003)(261022075727099003)(261022105027099003)(261102123227099003)(261102130727099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?QNvpS6ITDOMalJ0CyhQ0YvfE2CTBlpI1J3dlik3SaG+YgpMdzGcjTGoVp601?=
- =?us-ascii?Q?2VLKS+ecyUo0uQ7MgO237Nx4/RzhASbigoIGXkg9hV7LQqRvQhYyhILB9+0x?=
- =?us-ascii?Q?//rR8lo15hnG1kmIeNs566GzHcGnqsjDv9Yw37V/x4/CXazyQiySGI24yHVh?=
- =?us-ascii?Q?wLBiTyHKJQbToDYZUDNheYcQi2GzZtMg2W3FwkrYkJF7kn3CIs6pKxeZrEV7?=
- =?us-ascii?Q?/7E0YI8qTfr+zCDLfKrNIF9wTa8SgbE6WyKh0bv1ViuI072hhlo7rBXZE0c6?=
- =?us-ascii?Q?clS/8Bux+mDikIqt/OIJREngygAIuemfUiUzxtKvY0wbtI8iy3pqWqR52sQJ?=
- =?us-ascii?Q?+72evZlDjAGI6kOVRSXtTiBkWpYYmb1fKSWBf6/9sBz8baMY9IlauIXQqrKl?=
- =?us-ascii?Q?9Nq19JfAS48c+07apnsJCdyYN3b9lSNOMdzdvX16fR5y111LcZpT/cDqDQjU?=
- =?us-ascii?Q?fZ8S9boLX0s5ftkqwDh0wX94oTQoEB0UT7ZhInZbF3NjBzn1TGohCUNvJRpz?=
- =?us-ascii?Q?qHMy1GbwaAtKloHnGrdVZhGjBZUAT1pqI+JiyFNu3T2pKvf8TjA+XwwNvr72?=
- =?us-ascii?Q?1jpkhJ/Qv2EB1ZK5A1jFr8IhjUo70v7c6opS1/EUDqWF848mjdybFC7O58oK?=
- =?us-ascii?Q?mNvKJizs1Ckoy77ZFP+fCfKFuRgv055dpTi9N70NaaCbd67h7jc2Ff/zFCif?=
- =?us-ascii?Q?1R5jLFlh6eklTi09CT+CoxS3CA9h1HEBDm3Ulk/zPYsUbtSVOLLjJMlApIPl?=
- =?us-ascii?Q?gge9v5aMhjmNh276+o9PPyzehEiCNfSwYksZQnCYFXNtnI6+uTCuDAh5DaMS?=
- =?us-ascii?Q?1TgEwguigv4j6t5pGpaGa9KHwgWAQj1Ch3Aziwku2VBI7m1NR9An8OMsH4cD?=
- =?us-ascii?Q?QNKnrijvAoPPn/+CPmCapxdxyNNwFkYxt0vx9y9u9bUHbLRfm7psqQTNJJJ2?=
- =?us-ascii?Q?DTmKnkcvW+dXkgTjVAHk8sv1WOwb27FHDOnqu6SlQDTp2C/pPiy+3eNjTO/L?=
- =?us-ascii?Q?5IeLGr8LjM5c/CiEClHJyUylo6ZuG2+QUu+JTAsekmMoRBeb8gh5HCzHlzt0?=
- =?us-ascii?Q?Rq3XGGAoeYutU0J4tuuqCg69fWDrAuVzewvVpULb6qUmpBVOJ3IqDfWS7PU5?=
- =?us-ascii?Q?9tTmWgcsbrgm1+nAJjz7H1t5WMXOiMcjrUpBK77w+9dMtLKq5rqVyc3VqsFZ?=
- =?us-ascii?Q?oGjpFIah2DHl4d/zmdxMsSn3XtcQKQBlqsKWvM1MPr9wZSEKTcUHHhJBTcUk?=
- =?us-ascii?Q?G4tyfnJWab23KJiwGZbIbwEe18uVPibaBTEEleZnKm7vvwpXdCEjUpq/obvd?=
- =?us-ascii?Q?EaRdZdVJZ1Jv53JlorpI3PLGTXsjytunHoqoeWh616aKpWGr9GqEPIuTBCL+?=
- =?us-ascii?Q?Xm0ha50Y2v5YOqygOK3/sL6M0rvWyGW1z3DqTMdwq6EntXv2W+eYNCjG2sAb?=
- =?us-ascii?Q?DKdnSz9aQdmp/68nvkfsIguWcfNEl3QR8NxRoDADb0rMczip+1N/BWj1bIEr?=
- =?us-ascii?Q?A/Ruku0my/PBliyydBq1ULa6bnOk5mCsXHyYnQ/nwV3OBR+A9wmln3WPtoHQ?=
- =?us-ascii?Q?L8W9E336ZMw1e7K2WmDcrOPiLpiZemobfSMstdsq55UQX1/03qKb9hafRbwx?=
- =?us-ascii?Q?X3v34XGCiqyXppBE6n1Zdr9GlPJZbbvXLanvam9BJNykxogyX85sGDeLQW5O?=
- =?us-ascii?Q?fK9qAbn8ooNvs0UfENKr7mZT6Muxj7FHsr5bvxbrrHm7/QxpHv5Lmd9ad1Lm?=
- =?us-ascii?Q?GaRRYLLlI4m9wLKTysIcOmWn6sRrTHt6fSrUudFoqwA8r6feiWSq?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f38d1803-2517-48b7-ee38-08df57cea3ac
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:35:13.3206
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: x2acvLAxGmx3+dPPjNORxSSjRjF2S/VviLog1IW2ujGgGCgObXDkZ0agGxxJ2vm6HjIdQ87Nz728Q2KahxnVeKWg/PabHrtCJph7MpR9cr5buKekasF5i1DOgo0Tfn43
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8615
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-mt7620-dsa-rfc-draft-20261208-v3-3-f01d00695875@gmail.com>
+References: <20261211-mt7620-dsa-rfc-draft-20261208-v3-0-f01d00695875@gmail.com>
+In-Reply-To: <20261211-mt7620-dsa-rfc-draft-20261208-v3-0-f01d00695875@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+ SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797025021; l=6797;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=OUKyXlonbeHyw//TX6s56OnBmxxQXrZQSp424NvO1E8=;
+ b=+XInt6TdvWCRm5WdhxhDaJu7zlyvgtluzeCTYECV+9gX/K0/9jeNinRBMKBx+yS47EA4i7Qd2
+ 53MHSCt1dEMDD1r/ZPDGRIRoXC6xxtOyHJJnmlpXr6VotoLZS0hCMeZ
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 12:25:58AM +0300, Nickolay Goppen wrote:
-> IPA v2.x uses BAM as its DMA transport, and its BAM instance needs a
-> configuration that differs from the BAM instances used by other DMA
-> clients: a reduced set of global workaround bits (no cache-miss error
-> responses, no local clock gating, no cancelled-writeback messages),
-> fixed per-pipe event and global descriptor-count thresholds, and
-> interrupt descriptors rather than end-of-transfer descriptors on RX.
->
-> Let the DMA client provide that configuration at runtime instead of
-> describing it in device tree: add bam_dma_set_config(), which a client
-> calls with the BAM_CTRL workaround bits to clear, the BAM_CNFG_BITS
-> value, the event and descriptor-count thresholds, and whether RX pipes
-> use interrupt descriptors.  The engine programs the registers as given
-> and stays agnostic of which client it serves; an instance that is never
-> configured keeps the previous defaults.  The descriptor-count threshold
-> is global, so once a client has fixed it the per-channel slave maxburst
-> no longer overwrites it.
->
-> Refactor the interrupt handling into bam_chan_process_done(), which
-> retires the descriptors a channel's hardware has finished with, and
-> export it to clients as bam_dma_poll(): some BAM instances never raise
-> their completion interrupt (the IPA BAM on some Qualcomm SoCs is one),
-> so clients can poll periodically to process finished descriptors and
-> complete their cookies.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Please use difference patch to do it.  One patch only one things
+Translate between the mtk-oob tagger's METADATA_HW_PORT_MUX metadata
+and the MT7620 DMA descriptors: write the destination port map to TXD4
+and attach the source port reported in RXD4 on receive.
 
-Frank
+Move the allocation of the per-port metadata destinations into a
+helper and call it before the PHY is connected and DMA is started, so
+that a failed allocation is unwound like any other open failure. The
+condition for the existing NETSYS v1 hardware untagging path is
+unchanged. MT7620 allocates them at probe time, before the conduit is
+registered.
+
+Keep the destination on transmitted skbs so the metadata survives
+until the driver's transmit path.
+
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 95 +++++++++++++++++++++++------
+ 1 file changed, 78 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index cc275c8a706a..e82f33a9b3af 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -33,6 +33,8 @@
+ #include "mtk_eth_soc.h"
+ #include "mtk_wed.h"
+ 
++static bool mtk_uses_mtk_oob(struct net_device *dev);
++
+ static int mtk_msg_level = -1;
+ module_param_named(msg_level, mtk_msg_level, int, 0);
+ MODULE_PARM_DESC(msg_level, "Message level (-1=defaults,0=none,...,16=all)");
+@@ -137,7 +139,10 @@ static const struct mtk_reg_map mt7620_reg_map = {
+ #define MT7620_GDMA_STRPCRC	BIT(16)
+ #define MT7620_GDMA_CSUM_EN	GENMASK(22, 20)
+ #define MT7620_PDMA_BT_16DWORDS	(2 << 4)
++#define MT7620_TX_DMA_FP_BMAP	GENMASK(27, 20)
++#define MT7620_TX_DMA_LAST_PORT	5
+ #define MT7620_RX_DMA_L4_VALID	BIT(23)
++#define MT7620_RX_DMA_SP		GENMASK(21, 19)
+ 
+ static const struct mtk_reg_map mt7986_reg_map = {
+ 	.tx_irq_mask		= 0x461c,
+@@ -1694,6 +1699,17 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+ 	int i, n_desc = 1;
+ 	int queue = skb_get_queue_mapping(skb);
+ 	int k = 0;
++	u32 pdma_txd4 = 0;
++
++	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) &&
++	    mtk_uses_mtk_oob(dev)) {
++		struct metadata_dst *md_dst = skb_metadata_dst(skb);
++
++		if (md_dst && md_dst->type == METADATA_HW_PORT_MUX &&
++		    md_dst->u.port_info.port_id <= MT7620_TX_DMA_LAST_PORT)
++			pdma_txd4 = FIELD_PREP(MT7620_TX_DMA_FP_BMAP,
++					       BIT(md_dst->u.port_info.port_id));
++	}
+ 
+ 	txq = netdev_get_tx_queue(dev, queue);
+ 	itxd = ring->next_free;
+@@ -1710,6 +1726,8 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+ 		return -ENOMEM;
+ 
+ 	mtk_tx_set_dma_desc(dev, itxd, &txd_info);
++	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620))
++		WRITE_ONCE(itxd_pdma->txd4, pdma_txd4);
+ 
+ 	itx_buf->flags |= MTK_TX_FLAGS_SINGLE0;
+ 	itx_buf->mac_id = mac->id;
+@@ -1754,6 +1772,8 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+ 				goto err_dma;
+ 
+ 			mtk_tx_set_dma_desc(dev, txd, &txd_info);
++			if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) && new_desc)
++				WRITE_ONCE(txd_pdma->txd4, pdma_txd4);
+ 
+ 			tx_buf = mtk_desc_to_tx_buf(ring, txd,
+ 						    soc->tx.desc_size);
+@@ -2480,6 +2500,17 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
+ 			dev_sw_netstats_rx_add(netdev, skb->len);
+ 		skb->protocol = eth_type_trans(skb, netdev);
+ 
++		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
++		    mtk_uses_mtk_oob(netdev)) {
++			unsigned int port;
++
++			port = FIELD_GET(MT7620_RX_DMA_SP, trxd.rxd4);
++			if (port < ARRAY_SIZE(eth->dsa_meta) &&
++			    eth->dsa_meta[port])
++				skb_dst_set_noref(skb,
++						  &eth->dsa_meta[port]->dst);
++		}
++
+ 		/* When using VLAN untagging in combination with DSA, the
+ 		 * hardware treats the MTK special tag as a VLAN and untags it.
+ 		 */
+@@ -3727,6 +3758,16 @@ static bool mtk_uses_dsa(struct net_device *dev)
+ #endif
+ }
+ 
++static bool mtk_uses_mtk_oob(struct net_device *dev)
++{
++#if IS_ENABLED(CONFIG_NET_DSA)
++	return netdev_uses_dsa(dev) &&
++	       dev->dsa_ptr->tag_ops->proto == DSA_TAG_PROTO_MTK_OOB;
++#else
++	return false;
++#endif
++}
++
+ static int mtk_device_event(struct notifier_block *n, unsigned long event, void *ptr)
+ {
+ 	struct mtk_mac *mac = container_of(n, struct mtk_mac, device_notifier);
+@@ -3780,15 +3821,44 @@ static int mtk_max_gmac_mtu(struct mtk_eth *eth)
+ 	return max_mtu;
+ }
+ 
++static int mtk_dsa_metadata_init(struct mtk_eth *eth)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
++		struct metadata_dst *md_dst = eth->dsa_meta[i];
++
++		if (md_dst)
++			continue;
++
++		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
++					    GFP_KERNEL);
++		if (!md_dst)
++			return -ENOMEM;
++
++		md_dst->u.port_info.port_id = i;
++		eth->dsa_meta[i] = md_dst;
++	}
++
++	return 0;
++}
++
+ static int mtk_open(struct net_device *dev)
+ {
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 	struct mtk_eth *eth = mac->hw;
+ 	struct mtk_mac *target_mac;
+-	int i, err, ppe_num, mtu;
++	int err, ppe_num, mtu;
+ 
+ 	ppe_num = eth->soc->ppe_num;
+ 
++	if (!mtk_is_netsys_v2_or_greater(eth) &&
++	    (mtk_uses_dsa(dev) || mtk_uses_mtk_oob(dev)) && !eth->prog) {
++		err = mtk_dsa_metadata_init(eth);
++		if (err)
++			return err;
++	}
++
+ 	err = phylink_of_phy_connect(mac->phylink, mac->of_node, 0);
+ 	if (err) {
+ 		netdev_err(dev, "%s: could not attach PHY: %d\n", __func__,
+@@ -3856,22 +3926,7 @@ static int mtk_open(struct net_device *dev)
+ 	if (mtk_is_netsys_v2_or_greater(eth))
+ 		return 0;
+ 
+-	if (mtk_uses_dsa(dev) && !eth->prog) {
+-		for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
+-			struct metadata_dst *md_dst = eth->dsa_meta[i];
+-
+-			if (md_dst)
+-				continue;
+-
+-			md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
+-						    GFP_KERNEL);
+-			if (!md_dst)
+-				return -ENOMEM;
+-
+-			md_dst->u.port_info.port_id = i;
+-			eth->dsa_meta[i] = md_dst;
+-		}
+-	} else {
++	if (!mtk_uses_dsa(dev) || eth->prog) {
+ 		/* Hardware DSA untagging and VLAN RX offloading need to be
+ 		 * disabled if at least one MAC does not use DSA.
+ 		 */
+@@ -5286,6 +5341,9 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
+ 	eth->netdev[id]->netdev_ops = &mtk_netdev_ops;
+ 	eth->netdev[id]->base_addr = (unsigned long)eth->base;
+ 
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++		netif_keep_dst(eth->netdev[id]);
++
+ 	eth->netdev[id]->hw_features = eth->soc->hw_features;
+ 	if (eth->hwlro)
+ 		eth->netdev[id]->hw_features |= NETIF_F_LRO;
+@@ -5664,6 +5722,9 @@ static int mtk_probe(struct platform_device *pdev)
+ 			err = -EINVAL;
+ 			goto err_unreg_netdev;
+ 		}
++		err = mtk_dsa_metadata_init(eth);
++		if (err)
++			goto err_unreg_netdev;
+ 	}
+ 
+ 	for (i = 0; i < MTK_MAX_DEVS; i++) {
+
+-- 
+2.53.0
+
+
