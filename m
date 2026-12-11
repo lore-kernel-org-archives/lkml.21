@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951206;
-	b=gKzbkZOKHOEVt0SEjPJj7eqEgvsAvDxcZiEK+S6HPXI+TAJVsEMaWf4yUqBCkM76D9kv
-	 GBp/+OT6zJH2cRQCHTfpvNl86IY5mFVOclgWyV77kwqr5FRRn208QOI5Fa+vZqnFYUA3t
-	 eR12Zj0utHyWtjdy6Qet5tZ973KPnv09x1jnf4mYBkE0mN0ehL6nTQEjThprOyZBv7LNF
-	 9uQKk6qA9BVmUuxJmHu9BH2/qruDoRyFXS0uM7qgj8nZJ11nYamSFA2mQiEVNsVukmZ1g
-	 1Tx9JbQqDDEYyTsomEdfUt4rw+yMNx+1aImq2b8/RNi7uIc+unWzH8UxPSpiEEV690A==
+	t=1796951214;
+	b=0nOK81Qr1ASGnbuQ+iludww1V3GiPUXuoGjg+0tvCmrGBQiFMjtFg2ejkX8o2W4Uv8go
+	 RyATr2g1lKPvMKGtMtI4LPEOGyEMRwPgJux26v5aptJtIfM5J1SvjkU8EGV7/psLVFeLs
+	 CH9SWsrk34MkIMMz2LoCWn1ocorj5dMzKSY75wvtmGQZEFSUQSWgvUn9Hw5NyiQoNZlvm
+	 aBWNBRK9+QAvnMztltHti22aPFo0J3cJr7kAxR+UVObO2rRu+uZKnvwNq59jBENi2okw3
+	 72/qU+7JF1hgRS0XzTOvtuzTP+2BsLNdkziMAuQKcxiXrPVLEgR9UF3swGyxXD8yxzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
-	b=VEClYhvJTyCrBdVw6JPCNmXiO8NSYab6VZvZM55HaWJjcJxMR0TEzPBDPX/12Cr0PxaQ
-	 OuKQBc2A+AgCupmiS3sP74xv4Cktp3MXp7Mh8+f040YkZMAtWKLmwM+M72+StHwsACltx
-	 F238wBYaJ/JutJDz++RYPPaZcDRw2ur+eprCcN/fobIcWx2EeoVt2VHWbzqtIv4cu5XZ/
-	 nWUrGJfrWnVFahyr83RnDoZiksXDHYwS0rrsW6Mn+o0O9kkzDr2vXqBz7RZBwXF/xZ2Rm
-	 CoEWhEqGuM5Gt60ZKLvEGROr3poQRBnWUwKlG93uDvX5AFdqOn7e4VwRoZ6u9m7UjYg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/8fy+RZzhCRcpbZuuXkAcdOrzJAPKdita2ybi7qnXXk=;
+	b=ufLQJJUCfdqm5VZqyT1RtdP8x4y8fC+0au9DGftF/1DS7pu1kSVszXH+pC+DS7ujeGDB
+	 mg1Jmwa/1wkU2R3tPfpJHshZJu/8h4O3MWOcdg52qiSBgdTGrlSqa3s9BeUd40i737r2H
+	 bWSqhcdRht8UZTy/VEh1b5Ki5XOmj7LbfUhZXVfhGEvFakHFCBIRHB8W2WIENgFswrw8C
+	 p3+eZJRj/xaf/VJZIS6KNuNJwEyCBIf91xRJrQRFdlBFBv4sU1jIpy/BMGPEM2e0TyzkL
+	 cbgGiB6SsRrxcNL8Jew27cuRVavq4bSpFot7Tfi1V4Ad+hlIFg1AU2ByAZAu6PQKd8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qurOzr3o;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hRYfkX5y;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1964B606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1964B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AA0606A6B1
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 01:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48AA0606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qurOzr3o
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b6fc6923f7so1667517b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hRYfkX5y
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4ea3c5afaso2995837b3.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:06:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951205; x=1797556005; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
-        b=qurOzr3oJIFsntY0nAwQ5uM7LfXkx55iEsJ/hPop/GJIuJQWRXA+Y47zi0UbXAoOgu
-         MhKbqABXlvyjRW3aGvMT4IDZhnnS9Y9zneOs7w6Jrm8hZjXvkf/zREdxmppavOVmFfPn
-         81zGO8wLFl6hP23H03CnuezB3Q+OMABifOr7yomN9qd+i4j42fR4+JbWDh5W2n1E3flb
-         /z/SCtz/1WKne0WVcioMxgH2xvRB8Q7d1sDxJB+Jf/ATOlEAX0lN92Ca6e76T8UepIR6
-         mr4xXCq58gd2FGz2TTmhSsi/YCoqhakizYdNYSYQUHQv4Ha+Uumw2+NDhGqk8RGiD1oY
-         AfGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951205; x=1797556005;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796951213; x=1797556013; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CP8ICAwfgBaRHCrr5GKBkCjVIhdU2Ndyxl+qwZc8ZvI=;
-        b=CwY2SZYxLWphvrKLxg6O3F1PQcmVhev9Fqwfoh38QzPfoxypeLkIlruoh8KEhjFxhy
-         dVRoT0fLDo00zMoRrbQMZx2kc9kYZ6f0drNgElLvQs6tEwetuPfoxfk9jDtjDbO+gBSD
-         RInGrE2edJuMYC3RT0uNyiaJlicc6sLIj0+WNpPNnRVhb71aKuiPdlTYlYtSJLKf23/R
-         ZFVzco8rgjkp2f88Y0kTtPNYtd7OlnbsH0qZmSNErjlqbCNOFrJxkO3PodG/BJGIz+x9
-         3aWcTTohGAy7V/ReMm5rgy+xeJQYdruzVbixo42Dw/IIvcW+vqk7aYktpoS/JSgek0Fk
-         FiKA==
-X-Forwarded-Encrypted: i=1; AL+hErEHWFQZjamNXwyFJY2k/u5qD0xLtEsPX8x6rR4o5ccMuUo8NX1xqBZj2OT4chl8ZymclobkKEJh0xyRBlc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8f7R9JKVMo5pKznYZYxUbN76T8N27iz4mhx5yqI76nU+huv6w1
-	dwF62ZNzJp4MWfVVU9v8jVinWhecGD+HGyarTVC282j2Bm1yI+ufpiRXkyE8yY/WPoA=
-X-Gm-Gg: AZFdTZcL2aPk/cQl4sR+wJITEgAxdkE2lnBHEJ3+PudmrVbqUCIq5JYsl46SaVCklEN
-	J0P6rc8p6Ad/SHOF2p+eDfu6mTmWcjJZijWU9O3pPODYUyZIY+BkwwOYD4PoWcrgPHDDbKmiQnf
-	N3lFnPNJdHzNEIzyD8GI2URZw9T63AVDWgadZDomm2bzsGd/MEFOoEyO0/ral1qZzKzoSLFftNR
-	zB4KxqAl7UYkek8FkxWJPLuVrRYTDvT/p2cP5Wf3pBWLxiAlFh8IEh81Dz1k3EUYYqtfyga18nb
-	1Rs/KPciD1gkC2v4VMKFS/ZEf1clKNtEW/dw+LF34Ujv5puUB764WaTdsBulZvavlNWp30ybXlZ
-	det9R/F910uf5CxkpEuo7rZB0cRIfNCdvfgastswiFVVJCispcpbwbiyxZnmmi6TBLeT5++E6+C
-	lAA1Oq9FJk25YxiTi8JZQX9Id4yCXkcVASKqv/kchzelZG+uaHX9mzPNIodzMxKwZ4kUP7HS1YX
-	M9ZML3xIC1Miq8TaeTws+tWG/kX5maWM6xBP/qhGGWxGjdAuqHGSJcDyW3dUGtBIZENT0X9uoG9
-	THrKsPkpNQDGAmYRPzVcgXI8InATmEmgGQRqJOTsDiYD6NplgW7Za06S+EfTngidbOxZE5G9/i+
-	XlAmLwTN1pO0J8TtYX5h8lV5hzUyFfKQXqS4DnckOKlhaZH0HjQeXkTMLN2vcQRJJuxQmzXM=
-X-Received: by 2002:a05:690c:a209:20b0:8ab:4c8f:2844 with SMTP id 00721157ae682-8b75ead046emr3995167b3.39.1796951204809;
-        Thu, 10 Dec 2026 17:06:44 -0800 (PST)
+        bh=/8fy+RZzhCRcpbZuuXkAcdOrzJAPKdita2ybi7qnXXk=;
+        b=hRYfkX5yRIrqraniP49UL0F31AynMXU0CHWryavNofsXHk4Nc9WwYMywMmPbB7FSxF
+         k5pYWzAgYW8MS/+h3R8AyrVgrXb6Rbg9GzQkUKGIvbyzgtSgmYR1wJ5K7dqGWM5Ic+vx
+         I6IIiWWLqkPa5BzbIduh3iQsoW/kzvxE9uy7Y03lauOcNrPbN/z6Ti9uulBf9E4GsvhB
+         Ke7gFJMmsNrkrcwLxJuz6prhsq894cSsjmY+eBNE4nvDM354m91dc12Bzi4VnXfhYjP0
+         RBqKNgNNAYdK/d+MhPwtuv6aEzc68FYgIEWThIzVqq61J5BfFgi2RTmHdumYQudRuDYc
+         lLiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796951213; x=1797556013;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/8fy+RZzhCRcpbZuuXkAcdOrzJAPKdita2ybi7qnXXk=;
+        b=fIpNDNh5Kxxvt3Y4Mcd95/1A69/6pHronC5NTZdzCFZlJ7aSHeqhdpO5ZEluBcDpnf
+         jFJhtYj/Ig9b/H+sedE+rnXbHX/5GTHJwYI481i8qbGmo+DIrUc/s95haZvC7pwWSEXc
+         42qbwxqPUcqQYLXgvj7Ab0WBbYwuLX1xzGYxaEWxiymi3a151BNT0ggJvAGUuPoBtCa6
+         paBaBIkIhaoPCF2UlwGaV9SeLvOLzgs2hXHGhTrPjpzTf4bNgi9cni+Ec9TGlyAN7OVw
+         qnLdhU6mPtnUZLom7aAsNR9T1CAHhF1QQg96z4ra2gnbohxAIP37YD3jEx2rP/FuGN4/
+         KQgA==
+X-Forwarded-Encrypted: i=1; AL+hErHoZc/lYp3PSQmsvMO9ywPAnfL6fkPSTLDopwqcmTy8xZyj1RXcZbP7R64EMjRSZ8VeUMLpk+OiEHPlUZw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Jm2SiFxec1YUwrno8efPXDnAB53jG3UZdS4YuuH9ocAmhKuQm
+	NIca83nG6RUmwHSPA6XoK0I9tl+9bYHW1+5tg5pPaZGhczeWcLQb5g/2HgpxJrvzhsk=
+X-Gm-Gg: AZFdTZdb2mxxeaNIg40fj3EAC0qoRXpyx8dgjO4eM+8QghKym+uRC1iIZ4ELMgxtX3u
+	mR3U/aKtWsov1yN+i32GREv8rq+hVQTI4AgUcEq5toIpbYPDID4PBRYkojL4pT4QgfcivtPLRjE
+	gRd807rxUfTQr8yBDS4K08P4kiH4wcG31IYMqJR9pIjCiT50uMqemFOajAna990Sa7RRxeWwbCt
+	5LCkm2Hqfz+2eDzrbYaUYo403XdmHZfANVBZjHIYJ1ANKk+5AgzN3eyUO7vhso5xb7CIa1t5x+m
+	TVCC5rD8MMpUDiK3AhOSnbLxVYci5xG0UXKb1SYQP+QeIMYHJ0RKYVPYPJAKvcy3B9rrzMitxnW
+	9j2Yt2sCz2s2bVG3FJtug5LOqKEH8nMQXU4IdLQ+vDhJpillTNks05JQBekA9EB7W7lLIFBsIIW
+	j/WDHe4l37pHzjtlsPwOeQ1y/4sIxtp+o41NhVUqA/i8lKD8pACqWBy9NQ+iyV0X/H0Cqi3xukS
+	fHN+lsfex0P28ejDmkSWFYCggrwHg9WvRr1yMpihstU16YHg7PKf/b4DLxRItYMxi5vnmBb0elk
+	RwWQrYW5ZqboVC0WbavUu0A/0BjD5k5rijRb2EFM8cnW8zA10raMuvOiFPyKVYedibemJrAUysL
+	x45QtCD+oOi1fVHk+555jlmjLpIaNGTuxBiHNW+UKTvRZMHXW6nclKzvSYdgfDQmlmOeu4ndzwU
+	aAlDZS9kJqj+oIu3dZ
+X-Received: by 2002:a05:690c:6610:b0:8b5:bc5c:4f8f with SMTP id 00721157ae682-8b75eb08f76mr4534887b3.48.1796951213182;
+        Thu, 10 Dec 2026 17:06:53 -0800 (PST)
 Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:83bb:3d9c:7968:6970])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.43
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm3744427b3.40.2026.12.10.17.06.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:06:44 -0800 (PST)
+        Thu, 10 Dec 2026 17:06:52 -0800 (PST)
 From: Viacheslav Dubeyko <slava@dubeyko.com>
 To: glaubitz@physik.fu-berlin.de,
 	frank.li@vivo.com,
@@ -87,12 +89,13 @@ Cc: linux-fsdevel@vger.kernel.org,
 	vdubeyko@coreweave.com,
 	brauner@kernel.org,
 	linux-xfs@vger.kernel.org,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	"Darrick J . Wong" <djwong@kernel.org>
-Subject: [PATCH v6 00/11] hfsplus/hfs: convert regular file I/O to iomap
-Date: Thu, 10 Dec 2026 17:06:22 -0800
-Message-ID: <20261211010633.502503-1-slava@dubeyko.com>
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Subject: [PATCH v6 05/11] hfsplus: return -EIO from hfsplus_map_extent() if no extent covers the block
+Date: Thu, 10 Dec 2026 17:06:27 -0800
+Message-ID: <20261211010633.502503-6-slava@dubeyko.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211010633.502503-1-slava@dubeyko.com>
+References: <20261211010633.502503-1-slava@dubeyko.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,99 +107,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch the HFS+ and HFS regular file data path from buffer heads and
-blockdev_direct_IO() to iomap.
+hfsplus_ext_find_block() walks one 8-entry extent record and returns
+the number of contiguous allocation blocks starting at the requested
+offset. If the offset lies beyond all entries of the record, it sets
+*dblock to 0 and returns 0. hfsplus_map_extent() ignores this and
+returns success, so the caller gets allocation block 0 as the mapping.
 
-Patches 1-2 add generic iomap helpers. iomap_dio_end_io() is an
-->end_io handler that extends i_size after a direct write.
-iomap_dio_fallback_buffered_write() writes the part of a direct write
-that iomap_dio_rw() could not perform directly through the page cache,
-after waiting for in-flight direct I/O.
+This can only happen on a corrupted volume, for example when the
+extents overflow b-tree lacks a record for a range that is below
+alloc_blocks, or when the found record does not cover the requested
+block. THe hfsplus_get_block() then maps the file block to allocation
+block 0, which holds the boot blocks and the volume header. A read
+returns that metadata as file data, and writeback of a dirty page
+of such a file overwrites the volume header.
 
-Patches 3-6 convert HFS+. The file operations are moved to file.c,
-the extent lookup/allocation logic is split out of hfsplus_get_block()
-into hfsplus_map_extent(), and hfsplus_map_extent() returns -EIO
-instead of mapping allocation block 0 when no extent covers the
-requested block. Patch 6 converts the regular file I/O to iomap. The
-B-tree files keep the buffer_head-based address space operations.
+Return -EIO from hfsplus_map_extent() when hfsplus_ext_find_block()
+finds no extent, for both the fork's first extents and the cached
+extent record. The iomap conversion later in this series relies on
+this too: __hfsplus_iomap_begin() derives the mapping length from
+max_blocks, and a zero max_blocks would produce an invalid zero-length
+mapping instead of an error.
 
-Patches 7-11 convert HFS in the same way. Patch 7 makes
-hfs_file_fsync() commit the MDB directly instead of flushing
-mdb_work: the completion of an asynchronous O_DSYNC direct write runs
-on the WQ_MEM_RECLAIM s_dio_done_wq and calls fsync, which must not
-flush a !WQ_MEM_RECLAIM work (generic/113 triggers the warning after
-the iomap conversion). The differences from HFS+:
-- The HFS allocation block size is a multiple of 512 bytes, but not
-  necessarily a power of two (for example, mkfs.hfs uses 131584 bytes
-  for an 8GB volume). So, the file offset is converted into the
-  allocation block number by division, and the physical offset is
-  calculated from fs_start and fs_div.
-- The allocation block numbers are 16-bit.
-- The B-tree files are S_IFREG too. They keep the buffer_head-based
-  hfs_btree_aops, and hfs_file_truncate() distinguishes them by CNID.
-- HFS has no symlinks, so no separate symlink aops are needed.
-- HFS doesn't support holes, so extending writes and truncates
-  zero-fill the gap up to the new end-of-file.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+cc: Yangtao Li <frank.li@vivo.com>
+cc: linux-fsdevel@vger.kernel.org
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Viacheslav Dubeyko <slava@dubeyko.com>
+---
+ fs/hfsplus/extents.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Testing (KASAN and lockdep enabled):
-- HFS+, xfstests -g auto: 8 failures out of 799 (generic/193, 285,
-  294, 405, 563, 631, 634, 740) vs 14 without the series. These 8 fail
-  without the series too, and generic/091, 263, 363, 617, 760 and 803
-  pass now.
-- HFS, xfstests -g quick (with "hfs: fix next unused CNID correction
-  after catalog record delete" applied for testing): 4 failures out
-  of 650 (generic/452, 563, 634, 740) vs 12 without the series; these
-  4 fail without the series too.
-- HFS smoke tests on volumes with 512-byte and 4K logical blocks:
-  buffered and O_DIRECT writes, writes beyond EOF (zero-fill),
-  truncate up/down, fragmented files, O_DIRECT overwrite, mmap writes,
-  SEEK_HOLE, rollback of a failed truncate up, data check after
-  remount, fsck.hfs.
-- No KASAN, lockdep or WARNING reports.
-
-Viacheslav Dubeyko (11):
-  iomap: add iomap_dio_end_io() helper
-  iomap: add iomap_dio_fallback_buffered_write() helper
-  hfsplus: move file related operations to file.c
-  hfsplus: rework hfsplus_get_block() logic
-  hfsplus: return -EIO from hfsplus_map_extent() if no extent covers the
-    block
-  hfsplus: convert regular file I/O to iomap
-  hfs: don't flush mdb_work from hfs_file_fsync()
-  hfs: move file related operations to file.c
-  hfs: rework hfs_get_block() logic
-  hfs: return -EIO from hfs_map_extent() if no extent covers the block
-  hfs: convert regular file I/O to iomap
-
- fs/hfs/Kconfig          |   2 +-
- fs/hfs/Makefile         |   2 +-
- fs/hfs/btree.c          |   2 +-
- fs/hfs/extent.c         | 158 +++++++++++++++-------
- fs/hfs/file.c           | 240 +++++++++++++++++++++++++++++++++
- fs/hfs/hfs_fs.h         |  28 +++-
- fs/hfs/inode.c          | 161 ++++++++--------------
- fs/hfs/iomap.c          | 265 ++++++++++++++++++++++++++++++++++++
- fs/hfs/iomap.h          |  17 +++
- fs/hfsplus/Kconfig      |   2 +-
- fs/hfsplus/Makefile     |   5 +-
- fs/hfsplus/extents.c    | 180 +++++++++++++++++--------
- fs/hfsplus/file.c       | 288 ++++++++++++++++++++++++++++++++++++++++
- fs/hfsplus/hfsplus_fs.h |  27 +++-
- fs/hfsplus/inode.c      | 274 +++++++++++---------------------------
- fs/hfsplus/iomap.c      | 254 +++++++++++++++++++++++++++++++++++
- fs/hfsplus/iomap.h      |  17 +++
- fs/iomap/direct-io.c    |  96 ++++++++++++++
- include/linux/iomap.h   |   5 +
- 19 files changed, 1615 insertions(+), 408 deletions(-)
- create mode 100644 fs/hfs/file.c
- create mode 100644 fs/hfs/iomap.c
- create mode 100644 fs/hfs/iomap.h
- create mode 100644 fs/hfsplus/file.c
- create mode 100644 fs/hfsplus/iomap.c
- create mode 100644 fs/hfsplus/iomap.h
-
-
-base-commit: a3d51b7e9f42337f0a6e6df61e4961e0ebd5868d
+diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
+index 7410704b9fe3..f2e2a2dfbc31 100644
+--- a/fs/hfsplus/extents.c
++++ b/fs/hfsplus/extents.c
+@@ -67,7 +67,7 @@ static u32 hfsplus_ext_find_block(struct hfsplus_extent *ext, u32 off,
+ 		}
+ 		off -= count;
+ 	}
+-	/* panic? */
++	/* 'off' lies beyond this extent record; callers treat 0 as an error */
+ 	*dblock = 0;
+ 	return 0;
+ }
+@@ -375,6 +375,8 @@ int hfsplus_map_extent(struct inode *inode, u32 ablock, int create,
+ 		*max_blocks = hfsplus_ext_find_block(hip->first_extents,
+ 						     ablock,
+ 						     dblock);
++		if (!*max_blocks)
++			return -EIO;
+ 		return 0;
+ 	}
+ 
+@@ -415,6 +417,9 @@ int hfsplus_map_extent(struct inode *inode, u32 ablock, int create,
+ 	if (was_dirty)
+ 		mark_inode_dirty(inode);
+ 
++	if (!*max_blocks)
++		return -EIO;
++
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
