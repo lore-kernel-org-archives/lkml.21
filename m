@@ -1,105 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995653;
-	b=Yf0zxgUOcwJM/jEknMMdAXE7c/uyYPQ4MOfucpSekH2DoJWOFHPv/j506pXsSKEJlwOn
-	 dBFM9/SA5Sy4A+8LaUHhdVNR6LpSieUcNHCnm+qF06FJKkfzjejeKGvz+ZH+ZDPHgUw9v
-	 uiqYEUTyyGAuyAJhkeG+cwcPaXJeo+TDW+oYrGiC3Hnpnn7lNkntXhvQ9ylEfjpMWH9CR
-	 vXw+oE1iXCPMoV0maLWuMTCL4uiZ2mmc5wHSWYNtyIjXuxgMqZ4CRsAbvaOcW8UmRY5ga
-	 sA5HTuCe5Ib1OMVxlwKKTOhuGMYdhF95Kt63/OpwswPJ6zNKJZQqkvTo4jyE2dInvmg==
+	t=1796995656;
+	b=S/lWSqxedTXe2bDqEdX5fuLX83pe26+wlX//+Z7LJc9agDFR6ud+7y82mSdhqvMyW5cg
+	 hWj3HGCToy01BZVNx6j0uriHBDk8j190m9vllPlWytW8ecfre8ShdI4lTVnFOUCuxZgjS
+	 ThdftIxu9twHGNpkOsxm+MPhbaIdvTuoqtH/tOiMvy8gun7MPR5yHkfgN5UvG2Qxc9Oi0
+	 6AsmV7g+KEb44AbSafwVS7AGRTkF0MItHvOA72EBaJlgwAUMDC+gw495STX5jr9stOhf2
+	 1padV+w4x8Y7dC/d3ek8JOPo418a2PK03i1YtO8ahXq2V7ApbCmIg0pCqZdJ+IFIeAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995656;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G8oWgPOt9Eyp1Vh7b1P1YnsApn+b/n9iDsdJQRTuGpM=;
-	b=Ds8ZwKDIKbi4N6XxPZ/looLD0z8p/CPJgJRmXx/MMXqjw4rn43yyjDVcAv1mlMe16xTK
-	 b8Eoj0+EPnuGeKrxe7IVJzQqbES6CZ05rKTRawg7VLdpkHNJAHfZzjbeVo9z9+eL+oVX3
-	 594tA4yQFDpHDfwt6pOA9vt1dnigxcyawT70Q2HFInin2x8Y72szZADzEW9X9I6sruVVC
-	 uU4139Mr+qsBZo333/PXqZTkgq8GGKAsdpb1Em7uLCb87a1dSOwtGpv4ApaklqwY1jLI6
-	 hav7/Z00rQa6cKoBjqVjnem394ecrVDx3ZQt6ikFM+jyvkEOhvdcG3cy9OdMXg4/5wQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=3WIR5YBXbPqxsqPrjsl9owkYobPoqo08hzorquGfPgY=;
+	b=uDnyeVWhvNXNVw+QHaT+nHqco90eG+jcRkopsLTdIzSgQ8fjr/5kaByqnCSEQL3HdKNx
+	 pKWgIIKXaKYga0tIDpInhTkDgLKuwMDCMKaTqmjHcwBK4QqqBlve0CiCmc3e0k80zuA0T
+	 /zgbrRBeOxL1z+y60FdnqFQuV/HTZgD97DaBG7EF+1gyNF+hsVrWiuWKALiOM8k4tb+ev
+	 7UDN5uKAuez7KC2MdT4XQXygg7Lni4dhw497uN96YmSqq0MHB/XvAXonr86Z30in5jRMk
+	 sZvgAgYOkbSP38st5uWfx/nYK/lrlfbb/cH8vqYdVLouMUYfsQDGF7VW2qgOAvY1qeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8P+cO44;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LckEwSdg;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CE9606A686
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CE9606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0A0606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:27:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0A0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d8P+cO44
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1897021easo787472a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:27:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LckEwSdg
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4a68703d177so530310f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:27:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796995652; x=1797600452; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G8oWgPOt9Eyp1Vh7b1P1YnsApn+b/n9iDsdJQRTuGpM=;
-        b=d8P+cO4428VMYLCnraEb0/iFDcznAjWTFp0xzQz5/Mk844csGxC36vN6TDUdr2sicg
-         GCIViIB96W0mj6fFMLnpLeUgLQC/hMKsvdqrYc0P/8U62envoFq/v8ZzyrINZIVLdcBZ
-         hZpVJcmgal/xlyaQl4P9ySLURsBkavv1gf+w8f6O1n+r/3+GFMXe3GZzvNgcmN0inJ9S
-         /0PGojX+/Yq/QpC4GL/uqJjHWHmfk8z4PDuh5CH5BJZ4dxrLmGaOkJwi3nz1ao3TgSlJ
-         2AY8BAiqWcfP2WZxPm5NbnJQE/SgKjBo1EwD9P6CuWBcESEoS+iemkRMxqCa5v+35kDv
-         OGcQ==
+        d=google.com; s=20260707; t=1796995655; x=1797600455; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3WIR5YBXbPqxsqPrjsl9owkYobPoqo08hzorquGfPgY=;
+        b=LckEwSdgwgv57dBa5gNX1HlIl1al9exvw//9vZCagm5rRR3S/ZZmq+NNmkDNqE69cq
+         nnOYmGjB5OBABnUMFjAOmqvFQCZEbNUzAwlREOvrIDLYElquaSoGoXdZo4v2d1XF5LRG
+         LPu5FPGMscrEFGOxgCdizKKY/gmDb8x+AgrBfvlbbbLple7kNdNT9cF7D6ciH/yn+gRK
+         BIlUq0JM4WudDSAvbI33Fm2UOp7kPKWTVI0i89so5T3oh6tKrxkQAy7z4ad/2Br6+t1u
+         l5sOw8GfHwoUOr3mMf17aN0MqTTnxOnN6IY7tvfzQePgsEEnJwwXWO9kDw7+3TFVdGAS
+         QnSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995652; x=1797600452;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G8oWgPOt9Eyp1Vh7b1P1YnsApn+b/n9iDsdJQRTuGpM=;
-        b=CEw/rpWfyymM0F/rHxQipiLMakA0lBJ4NMkC2iW5GZVp/HU3PXS3hlPH1EoGL1bGnz
-         jzZx+d23XzCVtsxwGwLX5xc1X+WbsaqMaZ3zSBctuxb1x1LC30QwBJzMQF+kdOMBXbMH
-         YDbyBj5/qFL01Mw1HOyP+PNiurzmq6aD416ycRDfeiv0U8mx9ULoB+akR9viPbg+euAb
-         cRSmUWeUefpzXG0dqK0e7QAYUaTNgJWElibJw12fmjWWNp7lvamjki4OkPDaVkJXYdJ2
-         SibLZscpiyJxPAyAo7+iAXJwA8QeyK69RLIHDlHGOKsDbvuA2vptTjgH35WgsTBwuSWr
-         heaA==
-X-Forwarded-Encrypted: i=1; AL+hErHdgsh4uUFa8HsquEJS5Jc3GY1Y5IKFcm21gCTexuWCJiGj+UImfOHC1PmIxXo3wKRVSaCt5w0GwlID+vQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE10E34TMvMTIx7HGXt0wFh44z6DlX8a5yumJra45TAOQsqJKB/
-	hZZL3IntQujbrDAUV4ESl6HoK/MACqh9QqrysV93UUgaAfxMpURkScwE
-X-Gm-Gg: AZFdTZcDQAyqVGPqhr2Qnlynj44Zoec5XLaQO99et/Ze8lFRqFTEAN/rZn+mWFRhULE
-	/soOAh5fqghLRXP0fu7UjVMUfKZ5fYEKLzQPn2jfFgP2HmHnnixr51k3Xd/+PDyY/mxLRodYzqm
-	AKPpR7XeihlmOw133bPjWPVqodW+RTBQJW2Ewy+0FMZHgClv+A44ImoxiXZPCR6kXIBIBSLCQGR
-	7PSI7IwQkvU2QU2fDMseptyYh9mKpRf7lCZqat5pxoxuwfcNRl7fwIghoRxXmF4jzH11KdfRl2V
-	YO1cA19YhboqMB9O8tiPJQ7+jXZNExhek+l9ME2SsJHjkK5hZMZ4Aqg+8VjPNu9NeFkxAQ30n/c
-	536WS0ra19XiMvSIwbGm04IV8gtij+E02rvsthXftCBkHTuVjTf7gy4S4oZpdKC/nVZg8O6G2Us
-	irpx5lUw4GyFM6dfL7vyuc2taDybVy797VtMWuvb9eSlhwYsDMHWUrinhsbFwzcpwyj/bibOR2u
-	5Ykc93/O/j7UYngv39qbBcOHXQ/el+1r9gERy3U9rKSj7qWvzB0XGgooeD0j8q+m2q0QyauCqtg
-	b/mqi2Qt+psDD0BkYt4hu9w2uoAP1DWrfmu1MiAH2kcvG8Iro2rVO2tyWJNSGqcpFlgTqVflfmt
-	5jwLHtOmzL2lvtMTPQbxMkk5sfRTp
-X-Received: by 2002:a17:90b:1847:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b8ba6dafb6mr2099208a91.19.1796995652275;
-        Fri, 11 Dec 2026 05:27:32 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bededf1fsm3921910a91.1.2026.12.11.05.27.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 05:27:31 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	chrome-platform@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/6] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
-Date: Fri, 11 Dec 2026 18:57:13 +0530
-Message-ID: <20261211132721.18564-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
-In-Reply-To: <8575a24ab8b06dcbea69d0920c476eb28b0b4898.camel@collabora.com>
-References: <8575a24ab8b06dcbea69d0920c476eb28b0b4898.camel@collabora.com>
+        d=1e100.net; s=20260707; t=1796995655; x=1797600455;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3WIR5YBXbPqxsqPrjsl9owkYobPoqo08hzorquGfPgY=;
+        b=B3iBXe/6z9+zApvMBJrxyoz1qk+PbFXX1DkH1i0kzT7hl79a8lF0z5i2Ztjhuu1kNS
+         9Z3YJO5TbckA4nTb3fyGGim+Qy9XT/y6H62a5wuN4HdENsEnl6OEYR5RHe62sj13Y04Q
+         /TnUQSZT32Cy4zTMxW0XsY+jPZeyDW2imRsqVXIbLvoppZPr0bGd7k8w3889jVNkoQiB
+         8QqsKV38R9ma4lkML/foJhyfuo9ogdq7sgIiITpqXIpRwYYBRiQMi4Wc7T0pftFp+FWD
+         MTU1FRaTmaOR5+cu2kGSkVivYBaB2ywzsdvxf41mZX+0xX8DCij6vZn8k1irB2jUW6hV
+         jBwA==
+X-Forwarded-Encrypted: i=1; AL+hErEy1DtQEBhotTnTfQZJrExh5tt+BbW54WHQUHar50se5aVTAkoPscP5JGy9qS5vjElCQ3GEr7TutUfNp/I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH045hvU3C+kYUO+NXMex+gX9QflP2pr94RSnhcpZqvmj2KMlQK
+	joeUrEjfD1SnWkdrQySwkyMiS/rfgSnfj+wMr/czYrAzXtYfolV4UC4iwdFD1+vEY7w05LtjFQO
+	oI8OFJwRKO6lBnSDzew==
+X-Received: from wrvb3.prod.google.com ([2002:a5d:5503:0:b0:4be:e4fb:cf53])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a5d:5958:0:b0:4e0:876e:fa18 with SMTP id ffacd0b85a97d-4e33f314ba3mr3249573f8f.19.1796995654561;
+ Fri, 11 Dec 2026 05:27:34 -0800 (PST)
+Date: Fri, 11 Dec 2026 13:27:21 +0000
+In-Reply-To: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,29 +78,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1099; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=AyID5rOi+9DvnCjT+kskW3htI4TIkmooZuVg9KsNw1M=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrG/pAnzJ1DtrovaUdTF7BNPBkwe+SV4hmjic2h
+ nAvG8UraumJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxv6QAAKCRAEWL7uWMY5
+ Rl4/EACgXb7xEL+dLYuBYPNitO+qPg/yzC9P8cp5ZbY5/AZQa0rGRA+iR3fcl/zDBGSwfc5vAI0
+ xnrsBmXJocyfd6gKyuw9H+Uk2qjB+2ziJ+/7iX9IlZ6Fd3JjZHN+4vc8zeShkazZpfpJa04U9VR
+ CuTTXFl+GuzeDCy/eNTxQ78y8ahMrr9Nns9/AqfwZqm4L/yRRKKg486bhi4T2M7CF55+MMtb5il
+ +ehd6aoVuS2rsdOgk8ZSFzpssbrNZE7ib/BD+nxNdLtoekzRFsU/AvSc50esxM1E78ksl9tFSlM
+ HUTwQMEjcZhYgly5rSeVIpw9lh1ZNkiumzNgAd35kbxDVEMWxic9YlaB17gUb7mrMenDqPx+5UE
+ sNBpct8szKcnI0DxJygFIFKKgbMDMM2tfuFtQEbTQRHc6/3VwPsc1Rey9KXuVpz8IYZgSUrVz10
+ m186f4PdqYquz5jfiHjwgArzBjH6qHu2flIKgq6kIiDJy/qJ9SkcObdWFNGC7uCAuoCYo5ZkL7a
+ 1bd43fTRlZ0OkpqDRO8evFsBWIFusvOHDA9C0mgs0/SFBa/3YfQmiKinLAnOeyF2OfzvXswcFzA
+ WlVOtvd3uMZHc4ANu5JKL96nVSZprtPT6tbr8zpdT2CGqChkvh+w6ayHW76O11BKPPw67YuyF2s dgBAsbryq8ED+Fw==
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-rust-workqueue-v5-3-c9f03cb01d5b@google.com>
+Subject: [PATCH v5 3/5] rust: workqueue: create workqueue subdirectory
+From: Alice Ryhl <aliceryhl@google.com>
+To: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+	Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-Hello Mr. Eyraud,
+The following patch will implement a workqueue builder in a separate
+file. To prepare for that, create a rust/kernel/workqueue subdirectory
+and move the existing file.
 
-On Fri, 2026-12-11 at 13:56 +0100, Louis-Alexis Eyraud wrote:
-> But since you've sent yours first, I took into account in v4 [1], that
-> I've sent finally today, some of your mt8189.dtsi changes, so it would
-> also simplify your series on top on my series and only have to deal
-> with adding your board devicetree.
+Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
+Reviewed-by: Philipp Stanner <phasta@kernel.org>
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+---
+ MAINTAINERS                                    | 1 +
+ rust/kernel/{workqueue.rs => workqueue/mod.rs} | 0
+ 2 files changed, 1 insertion(+)
 
-Thanks a lot, that makes it much simpler.
- I will now rebase my change on your v4 and drop the SPI and watchdog label patches from my series, so the v2 will only
-have the Tarkin binding, the board dts and the hw prober changes.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..13c0ef4301e9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30271,6 +30271,7 @@ F:	Documentation/core-api/workqueue.rst
+ F:	include/linux/workqueue.h
+ F:	kernel/workqueue.c
+ F:	kernel/workqueue_internal.h
++F:	rust/kernel/workqueue/
+ 
+ WWAN DRIVERS
+ M:	Loic Poulain <loic.poulain@oss.qualcomm.com>
+diff --git a/rust/kernel/workqueue.rs b/rust/kernel/workqueue/mod.rs
+similarity index 100%
+rename from rust/kernel/workqueue.rs
+rename to rust/kernel/workqueue/mod.rs
 
-> Out of curiosity, what is missing for PCIe so you've could not enabled
-> it on your board?
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-I left it out because, I saw the whole SoC freeze when the PCIe controller was
-built in and probed at boot, with both T-PHY v2 and v3. Later, when the controller was built as a
-module and it loaded after boot, it worked fine and the Wi-Fi came up.
-So it may not be a real problem, tarkin has a MT7925 on PCIe, So I will try it
-on top of your v4 and report back, same for USB with your usb series. Thanks!
-
-Thanks again,
-Aryan
