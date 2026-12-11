@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986100;
-	b=UO4INmetNTOrfBPsW7lY93KibST+zcOhssTLPJz25n2gUF8kw3Vo911N6R2zaP3Owg5h
-	 QWW1WB5utsBWK7RiqQp+ufepet3p/JpfPydJgzbDIwWRpBiiw34o/cliP7JQyWneGLQTo
-	 aDwrmcC0nQx7pRkRoXDAFouF8K1At1sawVPkHa5+t7mD0iOZKtonn+uNvka+bXXpA4vta
-	 VBoyjnozdx7wVA24eWUDL4v9mNLeIaWmrZdmPymLfiCHjgWtlC8BHbmI2mCtg8vzD+VQl
-	 GWXNJbCuW5C0RtinTlxDLrdOqMEOThXPLb5xJerojYu3Ycy/14tBCEZp+hT4XUnWosg==
+	t=1796986108;
+	b=O7SInYXYrxtKtfZjKTtRbBNvHXPSGoxW83sYtyfCiBgvccouhaq2BEhU7xyaAqw8+7fp
+	 zC6nzinun/uHEO2kBe3/+UAZTlShvHczQ/i9nAVzTQvLV0PN4KuSBeLe61vLcrPQNYRmA
+	 +iyfV7KzFdNLyF7yamxsdAxXbeMfP4WYcdsfZICXSSNSNUewRtNCeRxMPnb/RWZBDgCav
+	 73MVZTe0vQqGet8fAfcC0MrpNQJYFf+nzBtqKljpqBpZFSIAZ7ill7DSRVJSdp2kL252+
+	 rmRbSm5t5W8dgHcJQ0fAl8+G5w0KSn/NwR3GuiXNwDrBxhOr6jbAk4gGwvCZDlIIbzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986100;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
-	b=kJ9vPJN8UWvwGp9NVrSKBIm2pJWGD3jg6YH4Lc4AKCXMLUVUpR5JeMWTa+UTF4HD/FiU
-	 aNoMYge4X1RcTaivIaAh7GjcrwDGbGFXvjIk/fpKZciJxXlzGpIwRnxnchmlA8db+6a6O
-	 bOvYjY7kXRHw7pcwvy6y0brmUTp9TROcXl1k0AQvfKfDPAlKNYtZaVCXD6Gkc7hCREoNb
-	 eBJsaGxXg37Z7D53S2KzTAJD7s1aa9Z4gH4jM7JTSwJGySKL5FvEcaxFrne+bdH36MRZj
-	 YzKsoHegAeX4nqyWjhJHU3yUMs01b3yc3ucSkqeL5jYj5+uUgq2h+n/wtS9VyCXHGJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986108;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fJd6BUJQGomk2bXBHXqoCOW08XhU7e5pzNqYdllKSdw=;
+	b=aPtBZpEljnR5O9I9AeBgWyCITzR9Ee4ZvDXeGVnr0JEBVS9kL285PI78jZWMQ5ptdYuO
+	 VtuLjp/20Y+txhlLGyBLu9EKcJKoGKp83Np/hvZC0pE5IKnCoYPuKb4kSs+ciF1CilIrt
+	 ZQPFTQe2UOy5GmAsrO+aTZEQSZ2HUXEm00zy5tebJlfcBlHcph8HcLAFLAcc/4CXEUiBK
+	 EiqwO6j/zMhJ3YPkGpA9MFmPUOFnfpEcazfmUhtfjQT5kCvnkiSRxJNj8woEl7UzPyfDR
+	 829+Yl3S8QzX7AqTclzjg2Ix3dm0OwWlN7H6zt5I5gPZrjnPKzRqp+e59zd8bqW5Btg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/8csavR6";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/8csavR6";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kjwAaX4T;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986C3606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 10:48:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 986C3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0682A606A31D;
+	Fri, 11 Dec 2026 10:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0682A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/8csavR6;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jkNeL7nz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/8csavR6
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kjwAaX4T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796986106;
+	bh=XPRF2e9Di+mgbnODIyqKd6p2z6jR+tBsde6Hv6150AU=;
+	h=From:Subject:Date:To:Cc:From;
+	b=kjwAaX4T+zNlr+fKRHcekcUyyaUmDjKVVe8e4+Be9xk0XPHbh6imwMOPT77udmWRz
+	 eyP3aeIh38Dlhc8EjcM1IpfuXS5peiOZgYTP7ArFYNPvxEBH+ORJEmTsahum+qzvIR
+	 weoz/ld3KYAowkZ5rvOYbxrcBeT1VUYyGyzVh5TLFegQdfXbocZr7A/xDZ4RAVOu03
+	 0BfmFrBU5TuV/NalgqDOFNizEHqpzEqHMgrLneBgU9Os6xj4EhfC2sZUMxapmTxUj/
+	 fv6LYQpQsyPy3OgQXKvWaXRliU3JF4OOD95mZ0eQZNolTsHydFP8K3Mn9E5pkLNkq5
+	 OpMUsJnBrHRuA==
+Received: from yukiji.home (unknown [100.64.0.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1007121D11;
-	Fri, 11 Dec 2026 10:48:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796986097; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
-	b=jkNeL7nzvU3TGt0aK4UxEp4nULZgyezX8kBJRsNXqYxNtYBd2OJu3gH/wNEbjqYMB9JWU0
-	3z0+FowI+Vhz/0CXTMy3o4zHO2GLXq8GiUGyjWL0aBx0ejprY7aLRnBjRM6b7RfyvQNbXs
-	0WetO/Zv0EeqGRkkUAPJ40hVhrOaSas=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796986097;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
-	b=/8csavR62zDEWD0TWTeKuPum010KeUFu3dbcT8I+6Kg9j+1lsiM1IAuElU2jaYgV87uwcb
-	E6qMD14azsAvfvCA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=jkNeL7nz;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="/8csavR6"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796986097; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
-	b=jkNeL7nzvU3TGt0aK4UxEp4nULZgyezX8kBJRsNXqYxNtYBd2OJu3gH/wNEbjqYMB9JWU0
-	3z0+FowI+Vhz/0CXTMy3o4zHO2GLXq8GiUGyjWL0aBx0ejprY7aLRnBjRM6b7RfyvQNbXs
-	0WetO/Zv0EeqGRkkUAPJ40hVhrOaSas=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796986097;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=03QZLZmMDxxL82g1OQgsQylgiy1F4B8YrHDoqIwSVjo=;
-	b=/8csavR62zDEWD0TWTeKuPum010KeUFu3dbcT8I+6Kg9j+1lsiM1IAuElU2jaYgV87uwcb
-	E6qMD14azsAvfvCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AC27F134B2;
-	Fri, 11 Dec 2026 10:48:16 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id lKYNI/DUG2tIFAAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 11 Dec 2026 10:48:16 +0000
-Message-ID: <4025a21a-c22c-4146-9dc8-e8f9e3e4dcf0@suse.de>
-Date: Fri, 11 Dec 2026 11:48:16 +0100
+	(Authenticated sender: laeyraud)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 8EFEA17E0620;
+	Fri, 11 Dec 2026 11:48:25 +0100 (CET)
+From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Subject: [PATCH v4 0/3] Add support for the Mediatek Genio 520-EVK and
+ 720-EVK boards
+Date: Fri, 11 Dec 2026 11:48:09 +0100
+Message-Id: <20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,113 +64,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] nvme-tcp: don't splice the header of a PDU with data
-To: Chris Mason <mason@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Sagi Grimberg <sagi@grimberg.me>, Christoph Hellwig <hch@lst.de>,
- Jens Axboe <axboe@kernel.dk>, linux-nvme@lists.infradead.org
-Cc: David Hildenbrand <david@kernel.org>, Josef Bacik <josef@bacik.io>,
- Hannes Reinecke <hare@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261210192717.31744-1-mason@kernel.org>
- <20261210192717.31744-3-mason@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261210192717.31744-3-mason@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.50
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 1007121D11
-X-Spam-Flag: NO
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WS22rDMAxAf6XkeQryLU7KGP2PMYYTK61pk3SxE
+ 9qV/vucdGVsK3R70IMMOjqSfEo89Y58slyckp5G513XxkQ+LJJqY9o1gbMxTzhyxRjPwVgLDVl
+ nAm1hTa3rQHEEHYPGLWDGMi60LrS0SYTse6rdYW7w/HLJe3obYp9weUxK4wmqrmlcWC5aOgSIv
+ TLGGU71DXlvZovl4nGW4Kgwk0LplAlVMGDQhdfKhM0xPQyrq1oaiU83AZjHEIKJLNUaVax/j4N
+ Oka7pfn00QwZNyFlegA1Quta6du1hMH2AcfKpKynQGswJ1arqdjtTdr35P/Hg95vjBUkqi1NbN
+ KXUf0MyvCKniw2+BD/s993kKAChQiZQizqC2U/gdKeN86Hrj/O/GNl8qM/ti3tfIAoj2FoXsuR
+ GoKHv/Bk/8isyQx2nv4fkEckKq6yRVBe5vIUUX8iCy7vIaQucKlXlmGltfyHP5/MHY/xjVh4DA
+ AA=
+X-Change-ID: 20251128-add-mediatek-genio-520-720-evk-06162377974d
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@mediatek.com>
+Cc: kernel@collabora.com, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986105; l=8944;
+ i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
+ bh=XPRF2e9Di+mgbnODIyqKd6p2z6jR+tBsde6Hv6150AU=;
+ b=ujz54YTJX6Ds0ROmgRvLf8JhwYwV25NwOL4evpRqFVm5CVe1NEJATiScrYVL802UKXN7g2aW/
+ jJircadtgblBtL1Ra02HbhALZtNPA22khD82JoK/UhyG9xbLzYS/BT2
+X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
+ pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 
-On 12/10/26 8:43 PM, Chris Mason wrote:
-> nvme-tcp sends a corrupted PDU header if sending the PDU's data fails.
-> 
-> The header is spliced, so TCP sends it straight from req->pdu. But if
-> sending the data fails, the request gets reused, which overwrites the
-> header before TCP has sent it:
-> 
->      nvme_tcp_try_send()             /* 8 KB write */
->        nvme_tcp_try_send_cmd_pdu()   /* TCP references req->pdu */
->        nvme_tcp_try_send_data()      /* fails after 4 KB */
->        nvme_tcp_fail_request()
->      nvme_tcp_queue_rq()             /* reuses the request for a read */
->        nvme_tcp_setup_cmd_pdu()      /* overwrites req->pdu */
-> 
-> The controller then parses the write's data as PDUs.
-> 
-> The fix used here is to let TCP copy the header if data follows it.
-> 
-> Fixes: 3f2304f8c6d6 ("nvme-tcp: add NVMe over TCP host driver")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
->   drivers/nvme/host/tcp.c | 10 +++++++---
->   1 file changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 0d5b75b992bce..4db4b8040c527 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-> @@ -1315,6 +1315,13 @@ static int nvme_tcp_try_send_cmd_pdu(struct nvme_tcp_request *req)
->   	else
->   		msg.msg_flags |= MSG_EOR;
->   
-> +	/*
-> +	 * If the data can't be sent, another command reuses this memory while
-> +	 * TCP may still hold the header, so let TCP copy it.
-> +	 */
-> +	if (inline_data)
-> +		msg.msg_flags &= ~MSG_SPLICE_PAGES;
-> +
->   	if (queue->hdr_digest && !req->offset)
->   		nvme_tcp_set_hdgst(pdu, sizeof(*pdu));
->   
-> @@ -1353,9 +1360,6 @@ static int nvme_tcp_try_send_data_pdu(struct nvme_tcp_request *req)
->   	if (queue->hdr_digest && !req->offset)
->   		nvme_tcp_set_hdgst(pdu, sizeof(*pdu));
->   
-> -	if (!req->h2cdata_left)
-> -		msg.msg_flags |= MSG_SPLICE_PAGES;
-> -
->   	bvec_set_virt(&bvec, (void *)pdu + req->offset, len);
->   	iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, &bvec, 1, len);
->   	ret = sock_sendmsg(queue->sock, &msg);
-> 
-But that would disable splicing for all data transfers, no?
-Is that what we want?
+This patch series adds the support for the Mediatek Genio 520-EVK (based
+on MT8371 SoC) and Mediatek Genio 720-EVK (based on MT8391 SoC).
 
-Cheers,
+MT8371 and MT8391 SoC are less powerful variants of MT8189 SoC
+with the following differences:
+  - Arm Cortex-A78 CPU core maximum frequency (2.2 Ghz for MT8371, 2.6
+    Ghz for MT8391, 3 Ghz for MT8189).
+  - Arm Mali G57 MC2 GPU core maximum frequency (880 Mhz for MT8371,
+    1.1 Ghz for MT8189 and MT8391)
+  - ISP engine number (1 for MT8371, 2 for MT8189 and MT8391)
+MT8371 and MT8391 SoC hardware register maps are identical to MT8189.
 
-Hannes
+The Genio 520/720-EVK boards have following features:
+  - MT8371 (or MT8391) SoC
+  - MT6365 PMIC
+  - MT6319 Buck IC
+  - MT6375 Charger IC
+  - 8GB LPDDR5 RAM
+  - 64GB eMMC 5.1
+  - 128GB UFS
+  - 20V DC Jack
+  - USB Type-C Power Adapter
+  - Micro SD card slot
+  - Push Button x 4 (Power, Reset, Download and Home Key)
+  - LED x 3 (System Power, Reset, DC-IN Power)
+  - USB Type-C Connector (USB 3.2) x 2
+  - USB Type-C Connector (USB 2.0) x 1
+  - 3.5mm Earphone Jack x 1 (with Microphone Input)
+  - 3.5mm Line Out Audio Jack x 1
+  - Analog Microphone x 1
+  - Digital Microphone x 2
+  - Gigabit Ethernet with RJ45 connector
+  - DP x 1 (Mode over USB Type-C)
+  - LVDS port x 1
+  - eDP port x 1
+  - UART x2 with serial-to-usb converters and USB Type-C connectors
+  - UART Port x 2 on Pin Header
+  - M.2 Slot x 2
+  - I2C Capacitive Touch Pad
+  - 4-Lane DSI x 1
+  - 4-Data Lane CSI x 2
+  - I2S Pin header
+  - 40-Pin 2.54mm Pin Header x 1
+  - CAN Bus x 1 (RS232 Connector)
+
+The series adds two include files for mt8189 (mt8189.dtsi) and common
+board definitions (mt8391-genio-common.dtsi) and a devicetree file for
+each board.
+In regard to the current MT8189 SoC upstream support and this series
+provides the following basic hardware enablement for:
+  - CPU
+  - system and base clocks (including fhctl support) 
+  - spmi and regulators
+  - power domain controller and all domains (excluding multimedia and
+    graphics related ones)
+  - UART 0/1/2/3 with DMA support
+  - eMMC and SD card
+  - watchdog
+  - timer
+  - efuse and socinfo
+  - auxadc
+  - PCIe controller and Wifi PCIe M.2 module
+  - Ethernet controller
+  - SPI controllers
+  - CAN
+  - USB controllers.  
+
+The series is based on linux-next next-20261210 tag, and the
+following patch series are currently required:
+- mt8189: Add pinmux macro header file [1]
+- dt-bindings: timer: mediatek,timer: Add compatible for MT8189 [2]
+- dt-bindings: serial: mediatek,uart: Add compatible for MT8189 SoC [3]
+- dt-bindings: phy: mediatek,xsphy: Add support for MT8189 SoC [4]
+- dt-bindings: usb: mediatek,mtk-xhci: Switch to ports for USB connections [5]
+- Add USB support for Mediatek MT8189 SoC [6]
+
+[1] https://lore.kernel.org/all/20251205064357.13591-1-ot_cathy.xu@mediatek.com/
+[2] https://lore.kernel.org/all/20250825033136.7705-1-zhanzhan.ge@mediatek.com/
+[3] https://lore.kernel.org/all/20261201-mt8189-dt-bindings-uart-v1-1-fc430da08e05@collabora.com/
+[4] https://lore.kernel.org/all/20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com/
+[5] https://lore.kernel.org/all/20260916075745.3549953-11-wenst@chromium.org/
+[6] https://lore.kernel.org/linux-mediatek/20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com/
+
+Note that MTK XHCI bindings fix [5] was not added as prerequisite.
+
+---
+Changes in v4:
+- Rebased onto next-20261210 tag
+- Removed from prerequisites system/base clock controller and MT8189
+  Ethernet GMAC series, now present on linux-next tree
+- Added MT8189 UART, XS-PHY dt-bindings, MT8189 USB support series as
+  new prerequisites.
+  Note that MTK XHCI bindings fix [5] was not added as prerequisite.
+  but is needed by series.
+- Removed "dt-bindings: serial: mediatek,uart: Add compatible for MT8189 SoC"
+  patch from the series, sent in a separate series
+- Patch 2:
+  - mt8189.dtsi:
+    - added all 6 SPI controllers support 
+    - added all XHCI, SSUSB, USB PHY support
+    - Added EL2 virtual timer interrupt and missing clock-frequency
+      property to system timer node
+    - Added watchdog label to allow node override
+    - Fixed various style issues
+  - mt8391-genio-common.dtsi: 
+    - Added OPTEE firmware node and reserved memory in mt8391-genio-common.dtsi
+    - Enabled CAN interface support on SPI 0.
+    - Enabled support for USB Type-C (port 0, 1 and 3) and internal ports (2
+      and 4). Note that USB Type-C port 0 is not enabled, as its fully
+      enablement requires MT6375 PMIC support, that is not yet available
+      in upstream.
+    - Fixed minor regulator related issues
+    - Fixed various style issues
+- Updated copyright dates in patch 2 and 3 
+- Link to v3: https://lore.kernel.org/r/20260924-add-mediatek-genio-520-720-evk-v3-0-2ec5c80677d4@collabora.com
+
+Changes in v3:
+- Rebased on next-20260923 tag
+- Updated series prerequisites with most recent versions and add MT8189
+  Ethernet GMAC driver series as new one.
+- Added Reviewed-by trailers in patchs 1 and 2
+- Patch 3:
+  - Reordered device nodes by base address in mt8189.dtsi (C. Tsai)
+  - Fixed spmi address range in mt8189.dtsi (Sashiko)
+  - Add Ethernet nodes in mt8391-genio-common.dtsi and in mt8189.dtsi
+- Link to v2: https://lore.kernel.org/r/20260701-add-mediatek-genio-520-720-evk-v2-0-19d5da4ef984@collabora.com
+
+Changes in v2:
+- Added Acked-by trailers in patchs 1 and 2
+- Reworded patchs 2, 3 and 4 subjects to remove redundant parts
+- Patch 3:
+  - Moved aliases from mt8189.dtsi to mt8391-genio-common.dtsi
+  - Renamed fixed-clock names in mt8189.dtsi
+  - Removed the multimedia and graphics related clock controller nodes
+    and aligned remaining clock-controller compatibles to match the
+    latest mt8189 clock series revision ([1])
+  - Added missing aud_adc_ext fixed clock (used as parent in
+    clk-mt8189-vlpckgen.c)
+  - Removed _clk suffix from all clock controller aliases
+  - Added UART DMA controller node and use
+  - Added PCIE host controller node and use
+  - Added MT8189 powerdomain controller node and SoC power domain
+    definitions (excluding the multimedia and graphics related ones)
+  - Added ARM DSU PMU support with fail status to handle its optional
+    support in firmware/bootloaders.
+  - Added extra clocks in MMC0 and MMC1 nodes, that are now required
+    with latest mt8189 clock series revisions ([1] and [4])
+  - Replaced mt6359.dtsi include by mt6365.dtsi and added the supply
+    definitions and compatible related to this PMIC
+  - Added the MT6319 PMIC supply definitions
+  - Added the MT6319 PMIC definitions and aliases with two different
+    USID and enabled the expected one in Genio 720-EVK devicetree to
+    fix this PMIC not being properly detected on Genio 520-EVK in v1.
+  - Added the needed definitions, pinctrl and regulator to enable wifi
+    module support
+- Enabled the MT6319 PMIC with correct USID in Genio 520-EVK devicetree
+  in patch 4.
+- Link to v1: https://lore.kernel.org/r/20251203-add-mediatek-genio-520-720-evk-v1-0-df794b2a30ae@collabora.com
+
+---
+Louis-Alexis Eyraud (3):
+      dt-bindings: arm: mediatek: add Mediatek Genio 520/720-EVK boards
+      arm64: dts: mediatek: add Genio 720-EVK board
+      arm64: dts: mediatek: add Genio 520-EVK board
+
+ .../devicetree/bindings/arm/mediatek.yaml          |   10 +
+ arch/arm64/boot/dts/mediatek/Makefile              |    2 +
+ arch/arm64/boot/dts/mediatek/mt8189.dtsi           | 1338 ++++++++++++++++++++
+ .../boot/dts/mediatek/mt8371-genio-520-evk.dts     |   32 +
+ .../boot/dts/mediatek/mt8391-genio-720-evk.dts     |   27 +
+ .../boot/dts/mediatek/mt8391-genio-common.dtsi     | 1123 ++++++++++++++++
+ 6 files changed, 2532 insertions(+)
+---
+base-commit: 9ee9806cc2bca9def4bc3d5c2871330c2ef82f74
+change-id: 20251128-add-mediatek-genio-520-720-evk-06162377974d
+prerequisite-message-id: <20251205064357.13591-1-ot_cathy.xu@mediatek.com>
+prerequisite-patch-id: 7f2d960cde2f0e0a307721150e83b7b05b9a60d7
+prerequisite-message-id: <20250825033136.7705-1-zhanzhan.ge@mediatek.com>
+prerequisite-patch-id: 7aeee7d452186b3bc1c11722b7ddb7dfbae7d396
+prerequisite-message-id: <20261201-mt8189-dt-bindings-uart-v1-1-fc430da08e05@collabora.com>
+prerequisite-patch-id: 29c372cf76fc379b8fbc48a1418ab7be81fc9a72
+prerequisite-message-id: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
+prerequisite-patch-id: 056bc0dad2858fc30824fcaf2bc55c71ecf4a22b
+prerequisite-message-id: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
+prerequisite-patch-id: aa6927c613f8d79a12d16b541882a8cadeaecb65
+prerequisite-patch-id: 0e1357ddfed311cefa45cc0f2aad1da344aa389f
+prerequisite-patch-id: 4333fae81e1192f999a2ab0df2ecf151202385c9
+prerequisite-patch-id: ee7ff7dddcc0e998860ee38cf2da94464efbd5b9
+
+Best regards,
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+
