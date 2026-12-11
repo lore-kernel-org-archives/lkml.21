@@ -1,91 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000746;
-	b=2YMLxvkPD4NSOccdSzuM8ekXg6d2tccOiAXDhiQIOpDIaDbgeI5b4RcrQOhROdB+Z7sa
-	 cgwBDkOEz+gTl3MalmGbYr91TCPYxJwOvLhwtZJWVtlaGQpYIx/yIbmgzqYCWGJVMd1cl
-	 4Kg5Ko9WJKdFC/9LkuNoxcLfGCkYKWlwAauJXqpzQtPqnleKuF9YfdeN7KoS8IA08gfKV
-	 Mg9cLCk0xHpHRJurU2RDLgWhm7yP6xnntYgRS/71StEQVw4LibkszsyrQqD/T+IjMy8F0
-	 AxNRqNagl4l/9U0iQ/ecaFg19zJLkIatwDrN5CdvJjAU+n8YEpHQ0+ZpR6jvL7DqWSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000746;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sEwdDLSk2RuxkttYK0fybrksGES0PIiRqMB9rvGkVtk=;
-	b=Zw/Og4x6P7SOPg7I9gK0najl2TVQSr2dHY4OvmHl9Gx60OoroIvmXi0rPPQWkLfv8ClF
-	 9FHO/AJ8d66iO7KW0ff4QK4lWHpEKeuVubN32E/ec0zz5gtk3RBdBeOfhmZyqaEXC+g79
-	 wqSXX1YtKffySO1uzq3w+3ThOvFI0omRwqhR3+8WJWxBmUdKqdvkB+d/p3SyNPHm9y1SS
-	 mtdmLjjQHisA0QWoUX1bGzFSiA447/GbFcvYiNyoXsatK2AIr6vxv7AgRkT1DbCpSGVU0
-	 yyMo41G0dQE0qawsAcwFMo5+LkLtMXO3PzkdEZ3syGzZnN/gsgZRWW+z+L0bvuvd2vQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=jjACX1rs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.7
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013007.outbound.protection.outlook.com [52.101.83.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797000775;
+	b=2APRP5wA/uPdpxSGL2noEey7HaIO/UAqyJ4CmAwL+Lme1NLwKfjdBqFYKA+wBYY0DyFH
+	 zd0TWhG0UqcWm0Zc3F6Mx0FmtoLMVJalchLqL2Y+5i9mjsbo0JJTk0faxFN3G/44H+mNn
+	 dzpkUkZBmyk8yOHiiTqSFhUQhyKW1rKly1FHIExNYJYbNAj7NnZWZURcOisQ/BjQKQYWh
+	 g2KagFQ4UO7PpSXERtI53zGxJLmEVa4IdQgTAQk07e2Li7mV3rNvBWnwrt9iploHdms9y
+	 oO6kAgoJ6jsx8yH1UIUAiVkl1eyfkCenxhsLhgsgGkUoTLeWF2X9GeBDXoa73RUKYPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000775;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
+	b=XVvkB8YPl03eTnuzlhNlu6N4E6cnXFJIbvhhjOOYTazyWCASKTjx4wUfmJwnuoAYbn3t
+	 3PuPqTP22y33fotaXJuA4cNlUJTaPRC6U6TfX4LDcGTy8Nk46B4eW2PzsnBMte/tIXZO3
+	 9nRKVp/9VH7JduubaqOg+RY84M4G0wVCYKmntFbKiGvBu5Y5e8Priw833oA3ie2KiWb7q
+	 8kyGM5Ps8FTjNCaz15gbsHIXl2dWEHJ0U6RYpoMosG7zT9r4fbLYiAFohgbU57V9widPc
+	 jB/3HrLmIVIi+fI+rva3WqoR92SwKGdJq1ovMZnk0f+xyvb6JsG7RB5bkYS6v0ngQYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="M/QPdzkn";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5C7606A31A;
-	Fri, 11 Dec 2026 14:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD5C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ABA606A327;
+	Fri, 11 Dec 2026 14:52:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ABA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=jjACX1rs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AInLhFApNc3GnLa/IHwYC+vCfCZC1L16KjdBrLuesSv1Up4yT12VrM4pttBYPFEtsxZxH+7eg9KSGrFY+vdUehiCXhj55IDon2gl4gr55RyGN1By9fQgbIY/Wuc3bhD+4wAN0Z+5fu/6+sDT4+XF+hciJd9Ekqr/fLTyvrHO07peT5IHg/OkypVcWBpT5JLW4jZkd3xKvAcPwzAc7J8HX+y1DdC/Mq1CLahip+q3rStsNuygOfoIuAliz6ruT4TaoL5+3X94cUGmLbjMILyNKnY62VtAGGIEASilEIlAllrwmgpmt2IaE2X9ZvXNSz1mu67SEwmfrqWJW1U3U4um9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sEwdDLSk2RuxkttYK0fybrksGES0PIiRqMB9rvGkVtk=;
- b=UwM3Q4cEEidXZ9iOJG0KHygbqBxjZ2kdb6bZbu1kxwldrQfEhi17vpS1fIvfuITAZ4x5SQYLwzlH/DfGvKL5fjTloPU9hWFZ/jfUfhLQF176b9K4uVTajAeRwtjOVcDcgYDiutoABvxk4OxFjyV2aQDJEHhDkNjhOaEX5O8rtX/M1a9L/IPtgJ/Ig5GoXfhTW3h8JGI0kxgW3KW3y1VOgJIJ+UMG6Cmh3j2f0OOIAAN2d3GTi8vn35dYOQbKdnVijvox7e0sHc4s2KOvGAdY8sRBJ/J2r6Cz0oYIIdVSWZF7qAJhTHgdgRA2O1O6z1Qmh3J/Qd0Wuw/DCRJ9LQI3DQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sEwdDLSk2RuxkttYK0fybrksGES0PIiRqMB9rvGkVtk=;
- b=jjACX1rs+iEFC8BlSWxjaoXfXgH8FVH5HdFSqfozIOF2B0MoZ3TOUap+KihJpQWjSuqcJ1qpb3gkWymqUC2W7V5oT+p8cRquq78c1SDuwVAtWb7DYl1Ax9xNKePl0/nt+6FeeC8uOQvpqjlQQ8oLtwZ2Njm8+8wQDmpEBeQdKigYdll4F+ms9Reg/NjQ2W8GIOnwGRN6BcvrOZnO7EdbhK9ooeow0FHl86vV7BH74bgslj/Y946eFg3y/TAOXO6SOqURi10AU2y1TdUDzvaN0ooLHKMeYPNpQH3O/Fy6HEU4mEdArYa+1qIS/50tUq7Wmm/EtNb2l/AyFgtkamgeog==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB785580.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 14:52:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:52:21 +0000
-Date: Fri, 11 Dec 2026 08:52:12 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: ae4dma: initialize queue state before
- requesting IRQs
-Message-ID: <axwOHK0-TYLEPr03@SMW015318>
-References: <20261211091722.553790-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211091722.553790-1-yuanfuxie@stu.pku.edu.cn>
-X-ClientProxiedBy: PH8P220CA0057.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:2d9::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M/QPdzkn
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709e90404;
+	Fri, 11 Dec 2026 22:52:46 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: "Jiangong . Han" <jiangong.han@windriver.com>,
+	Kees Cook <kees@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
+Date: Fri, 11 Dec 2026 22:52:40 +0800
+Message-ID: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,145 +56,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB785580:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3d775136-3b0d-4270-9736-64dc403598a2
-request-id: 46c1e246-6599-4a23-b769-08df57965c6b
-X-MS-Office365-Filtering-Correlation-Id: 46c1e246-6599-4a23-b769-08df57965c6b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|1800799024|376014|23010399003|366016|11063799006|261009223027099003|3023799007|22082099003|18002099003|261022075727099003|261102123227099003|56012099006|261026121527099003|261021121427099003|261021123027099003|261028144727099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	s4xXNjp6D7g8svpsvLbDz74oXoymTUadHCm/NEIaq6f5gBk5Hdcyutuk2is44XVm2ys/w65dE/oDybxb4t+qNinCwwvv1vMKdovAzJlY/OrSfPbSQMKNIeK0noJuuabSCJkKyS3XsoGJxpmvZlxSiTea0plQDyWM9hbnZkRfmgO3MncWsS+WpNmDxkBYPoX1U4vai5XBrm9ewML2LL14MEFbkxbkaH77VcSnGH2ebr50CWfhXFTtn9lYYiGxZC2awY5x0BDq1A2akQqYAO0Q0ScSgY7kk+495Z/QQVlpSAw4/bqa2Sl2iE7s7vGPz/TOw3tD7a8oOGq8cvXLPnZeM+R0vlyZRxZ90e9E0u+GM0tApIwDHYc703opnCapWLmOP0TVFQlr7kv9FuHGHqGgxC6ZVDdXxUvMvwvd8rjWOTuRVEp+tVjh6mCOk7ThXLeaTBjG1PrjauXqZcV4sgiuCsdEf675ZlTWqGGRgQocHDh8EwzKwcRxlCTKYRObyVeEma2ZmTUfQwU9zEPuj1hONeUsPbBlp7z52NFRm4Q29Al986s0ceAjfNx6bK3ESrm3UrtRc/1XaEBSvR7I6w7EwW3Trtl5b604rkgQVVRFWqeuiQEu/wfQL2bmlN+akl/fXT8Icv0F1zFmZGgo7DEOleTzFNyigbEM0ER/3vV9Cbc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(376014)(23010399003)(366016)(11063799006)(261009223027099003)(3023799007)(22082099003)(18002099003)(261022075727099003)(261102123227099003)(56012099006)(261026121527099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?vpc02BQnasQhcAnc7ilDoiF3CIDNMRA4pNIahpJfsaRW6q38jZv9kLsev0NT?=
- =?us-ascii?Q?cKWpLoay0HKaCCSWV9dmy4vJK+df7DWEb1CL92MJsrbTIGY6yxvuvKwhmdsT?=
- =?us-ascii?Q?J6hmiX3tzYxmFvAxhT6NKMEog6hDZ2rwFSp0ct+U9zgICv6BksXKOV6nKcqP?=
- =?us-ascii?Q?dnOK3/DmmFij83U+2rnvVVaYeGLtweIevcFrKryuMTu7bUZY1hq0PS5baA4T?=
- =?us-ascii?Q?cxsp0UqImVKbXl/PbeRZd1/8xPiqV+85ycrWkb5cPcgeeKB6L4G8R1RWMUd0?=
- =?us-ascii?Q?HA3f9aGdCM6pZAcfWN1cV2wfIiqA2szaWpE3ch5xTy44XssPTAVygxG/B2e6?=
- =?us-ascii?Q?zltQilBZDboG6N4oySt0SUZruZb7uGDppIXhSYMMwGqVq9uzZB9f9Gh61vtN?=
- =?us-ascii?Q?YpgwMm+B+retFVuAM71X2o9fZkmk/nLqjOics0o3sFEZriwBw2MpnUA/6K2B?=
- =?us-ascii?Q?yAtRQWpml0fElF9uUg/u+VG3Dx/koJti2ZvTJgX+lOqks0Uh22EEWPl2CIph?=
- =?us-ascii?Q?0MErjhOjl/x6VR5cvh//l1okkrGcDoDcrf3jV5Y9f6dT+i6BAnlQloGjf/o6?=
- =?us-ascii?Q?uSwq+ebDSw/bxEH6sLfrOPc5j2WSJnhWSxhX5/gWL/9YSZk49XNmsS0nKQbZ?=
- =?us-ascii?Q?ypWOlYW3AUl+ZpQJCnMLvkmsES0CsuPGqM9lAYpCtzY6KuH3UJ9e5PFQn95h?=
- =?us-ascii?Q?/CQ79f9RsaSn+ATnxUAvesnhazDCAfuhaqohWvHs+qFysf5zUQhGXfLj2YYr?=
- =?us-ascii?Q?A31xS80TrdG9fE0tFRsg4sqwT2/66khpidJhoefqU8OMqqJSKvuaX8iQv3/l?=
- =?us-ascii?Q?nhJyn2v8oVbBTqOXFZ5alwjUpPysIHiwuGvFyRiSSmSePZXnRKDN8jngifSa?=
- =?us-ascii?Q?A7s6+vHuw/nyO0y4fZMk7lz9QpkHHo5Yb5YkScniSWKeV9QJZ8qph8vyJD/i?=
- =?us-ascii?Q?quwn9iJIn/KcVwRRrj+iCORc+mwf9q7rnK+LU7dNYUI60ofPMZagJ1T7Mr16?=
- =?us-ascii?Q?jrG9KmtWibuEOwbn+CmbiH3JR3PfkK/dG/PsyAUg1urZnr21ujo9FXPyIm4N?=
- =?us-ascii?Q?oD+4yNZXehAgpirFMbd4ZWUwXko6k3Sv6YaYcOshC+9YneFNAzlJDAdo66bl?=
- =?us-ascii?Q?8MfhCdGp4q9vxCxAGHHGWOPEOQbRHeoz4USoDh3YgCJn194Ua/hY9EeyEKyz?=
- =?us-ascii?Q?+z7hXXU40yKcCCOgvD7140YLH0VSRUbaeqq61pWEs0IgOuC+xvgYc5nknNTm?=
- =?us-ascii?Q?uisWxRneMG0inZ0fHekou1796ISspcUp76vtAwe5z/ETDBKlpTNwoNr34YsX?=
- =?us-ascii?Q?ZnSw2a/5JB3Qx3xPl0U6ercnl6YA+7wz35tRv0n4K1dHo0i7N8PJ6ECM52Wl?=
- =?us-ascii?Q?Pl+AdGRRSF1kB726XD4/5x+neQwOpFwsBN4gdX9tOLHfIo+jXPKo7K2koWGl?=
- =?us-ascii?Q?zZntruh5dv3nYdLcdi92kSwhQ7jkls89xoeVS3N9q4luwAMj6LjDrcBsZdfq?=
- =?us-ascii?Q?yva5PxN7GI28NMAaSJFttXeZT8q8if/Yiis+FvJH8tXgDco05ugo976HN/bx?=
- =?us-ascii?Q?CXwLo74ejMCAIp1UvEwMlVQualiPjgvOJCu9SxNcrOMI/s+nipzBeE/Jh/qF?=
- =?us-ascii?Q?kXXblbMVc8Ay8QR7jw34j6pemL9sf0s/jtjZ5m3s4XWEnif4rncbz121HNr7?=
- =?us-ascii?Q?HYuVkxJI2O3nYshGLOhtzLDrPPslCw+6RpNW+nIgik7h2/4X4X4Cgubrqai5?=
- =?us-ascii?Q?B3+5Xg1kBp3fx2tNjMdYCEJ9bA9a/8EmTX4RR8Ii8/kcmbcuv9/O?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 46c1e246-6599-4a23-b769-08df57965c6b
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:52:21.9345
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8EYbyRJB/gFq1lM4Utbf0VDQi8xi+jfMjpYZr5hVBgGkFNMQYujwx8fb2NUMEIVQJTi1cy0TPtbJ7CYVXEACY57NppB0fLsS1m6IoOyf6QRjXLGvxRbBxPck+Y3DJeRZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB785580
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26597a29603a1kunm3ce9783ee2a88
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkgaVklIQk5LSUhDQ0JCSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=M/QPdzknc3zetmszgzmHHMAUaIrRNQ3onO0bVyYwbHRNKQ4vRDyOXAjJW5Iftz/JR0UEJFngVisYKPEoLyBjGI27L69+GBTuSqBu/LsPc0DZ9zxOr9SVKLZ6TreoaWmsWTwxWjVcffZZFpR0b2uFxSkWDJ4V+l+9HoedQmqIelM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=uZZXC+PpjBVUTpyXtTHisR1nOFTykjFtcenPdcco2D0=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 11, 2026 at 05:17:21PM +0800, Yuanfu Xie wrote:
-> [You don't often get email from yuanfuxie@stu.pku.edu.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> ae4_core_init() requests each queue interrupt before the per-queue wait
-> queue, command list and completion are initialized. request_irq() starts
-> the line, and ae4_core_irq_handler() unconditionally calls
-> wake_up(&ae4cmd_q->q_w), so an interrupt delivered in that window walks a
-> zero-initialized wait queue head and dereferences a NULL entry in hardirq
-> context.
->
-> The controller is not reset and its interrupts are not masked before the
-> requests either, so stale status left by kexec or by a previous user of
-> the engine reaches the handler immediately.
->
-> Initialize the queue state before the interrupt is published.
->
-> The crash seen when the injected interrupt arrives during the window:
->
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->  Read of size 8 at addr 0000000000000000 by task sh/304
->  Call Trace:
->   <IRQ>
->   __wake_up_common+0x62/0x110
->   __wake_up+0x36/0x60
->   ae4_core_irq_handler+0x99/0xb0 [ae4dma]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_edge_irq+0x1a1/0x360
->   </IRQ>
->
-> Fixes: 90a30e268d9bd29dac63fece0509f9f8d4835d57 ("dmaengine: ae4dma: Add AMD ae4dma controller driver")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
+mon_init() publishes the usbmon character device before it initializes
+mon_bus0.  mon_bin_init() registers the device region with cdev_add()
+(drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
+while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
+run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
+which mon_init() calls at :350, after mon_bin_init() at :347.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+An open() of minor 0 in that window goes mon_bin_open()
+(mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
+(mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
+links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
+mon_bus0 is a static object (:28) that is still all zero: the lock has
+magic 0, and list_add_tail() adds to a head whose prev is NULL, so
+__list_add() stores through a NULL pointer.
 
->  drivers/dma/amd/ae4dma/ae4dma-dev.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
->
-> Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
-> out-of-tree and bound to a QEMU edu PCI device through driver_override;
-> the MSI vector was injected in the window after devm_request_irq().
-> Before the patch the guest reports "BUG: KASAN: null-ptr-deref in
-> __wake_up_common+0x62/0x110" with ae4_core_irq_handler() on the stack
-> (3/3 runs); with the patch the same injection produces no splat. Builds
-> with W=1 and default options are warning-free.
->
->
-> diff --git a/drivers/dma/amd/ae4dma/ae4dma-dev.c b/drivers/dma/amd/ae4dma/ae4dma-dev.c
-> index 8de3bef41b58..6cf266280805 100644
-> --- a/drivers/dma/amd/ae4dma/ae4dma-dev.c
-> +++ b/drivers/dma/amd/ae4dma/ae4dma-dev.c
-> @@ -106,6 +106,10 @@ int ae4_core_init(struct ae4_device *ae4)
->
->                 cmd_q->reg_control = pt->io_regs + ((i + 1) * AE4_Q_SZ);
->
-> +               INIT_LIST_HEAD(&ae4cmd_q->cmd);
-> +               init_waitqueue_head(&ae4cmd_q->q_w);
-> +               init_completion(&ae4cmd_q->cmp);
-> +
->                 ret = devm_request_irq(dev, ae4->ae4_irq[i], ae4_core_irq_handler, 0,
->                                        dev_name(pt->dev), ae4cmd_q);
->                 if (ret)
-> @@ -133,9 +137,6 @@ int ae4_core_init(struct ae4_device *ae4)
->                 writel(lower_32_bits(cmd_q->qdma_tail), cmd_q->reg_control + AE4_Q_BASE_L_OFF);
->                 writel(upper_32_bits(cmd_q->qdma_tail), cmd_q->reg_control + AE4_Q_BASE_H_OFF);
->
-> -               INIT_LIST_HEAD(&ae4cmd_q->cmd);
-> -               init_waitqueue_head(&ae4cmd_q->q_w);
-> -
->                 ae4cmd_q->pws = alloc_ordered_workqueue("ae4dma_%d", WQ_MEM_RECLAIM, ae4cmd_q->id);
->                 if (!ae4cmd_q->pws) {
->                         ae4_destroy_work(ae4);
-> @@ -143,8 +144,6 @@ int ae4_core_init(struct ae4_device *ae4)
->                 }
->                 INIT_DELAYED_WORK(&ae4cmd_q->p_work, ae4_pending_work);
->                 queue_delayed_work(ae4cmd_q->pws, &ae4cmd_q->p_work,  usecs_to_jiffies(100));
-> -
-> -               init_completion(&ae4cmd_q->cmp);
->         }
->
->         ret = pt_dmaengine_register(pt);
-> --
-> 2.43.0
->
+Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
+unmodified usbmon module, with an open() of minor 0 in that window:
+
+ BUG: spinlock bad magic on CPU#1, dd/87
+  lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+ CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  do_raw_spin_lock+0x160/0x1b0
+  _raw_spin_lock_irqsave+0x48/0x60
+  mon_reader_add+0x29/0x1c0 [usbmon]
+  mon_bin_open+0x1d0/0x270 [usbmon]
+  chrdev_open+0x159/0x370
+  path_openat+0x96d/0xe40
+  __x64_sys_openat+0xd0/0x140
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Move the three initializations to the top of mon_init(), before the
+first call that can expose anything.  They take no resources, so the
+failure paths below them are unchanged.
+
+Fixes: ecb658d387dc ("usbmon: bus zero")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/usb/mon/mon_main.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
+lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
+built as a module from the unmodified v7.3 source.  A test module with a
+kretprobe on cdev_add() held the insmod thread for 2 s after that call
+returned, and opening minor 0 from the other CPU then reported "BUG:
+spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
+NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
+and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
+the same trigger opened minor 0 with no report, in 2/2 runs.
+checkpatch --strict is clean, and the patch applies to master
+07aa4b02beee, where the order is unchanged.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/usb/mon/mon_main.c b/drivers/usb/mon/mon_main.c
+index 600c9de84c7e..c040ed6bec2b 100644
+--- a/drivers/usb/mon/mon_main.c
++++ b/drivers/usb/mon/mon_main.c
+@@ -306,10 +306,6 @@ static void mon_bus0_init(void)
+ {
+ 	struct mon_bus *mbus = &mon_bus0;
+ 
+-	kref_init(&mbus->ref);
+-	spin_lock_init(&mbus->lock);
+-	INIT_LIST_HEAD(&mbus->r_list);
+-
+ 	mbus->text_inited = mon_text_add(mbus, NULL);
+ 	mbus->bin_inited = mon_bin_add(mbus, NULL);
+ }
+@@ -342,6 +338,10 @@ static int __init mon_init(void)
+ 	struct usb_bus *ubus;
+ 	int rc, id;
+ 
++	kref_init(&mon_bus0.ref);
++	spin_lock_init(&mon_bus0.lock);
++	INIT_LIST_HEAD(&mon_bus0.r_list);
++
+ 	if ((rc = mon_text_init()) != 0)
+ 		goto err_text;
+ 	if ((rc = mon_bin_init()) != 0)
+-- 
+2.43.0
+
