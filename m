@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993096;
-	b=L5zOtpgL549of/DGNWpx9P/NRQ7ZMShqiGUb46bkyRRTxN5csZTbTY2NXeADFYGzfikC
-	 Hm0tfeZ5wdKQN7XEFyKOWSx0JTo4KyJ+aSYD+tmmxtjoqop4fKCxQk7WZ6RzlwB/D6Cuc
-	 wLFpFSeTMfmdHlKwxyCxAEPIzbpY93mKY3rYEBGvEsP3gicJeHSKBBcsPMX/o8umxZni5
-	 fLNQF365KRDWNi8QzdU0fZGfLhdeYSOTC9JO3pRhycIhTSbY4HyxzTnUrlmVYq04M7fzI
-	 GJZdIXUqt4KJI8706cAeVI9LomT7YgeYRZxpESpSlDvXKT+yYmEyhey+peGEk94mQow==
+	t=1796993108;
+	b=v4zcw4dv/9em2+TNX+0zuXtzFUHjstBUv9XEYIsNmmr8U94uu+aTKE7C0MzbaTrrpice
+	 vqDVkR0di5bd/HmRY+5dY0rTNoMImnQSu1B9B/JgLJIpH3ASWssub0IB6lhyWrlC9xTLx
+	 WQ34PqxdYATl6/fwBGKlwAJpFvTMrMxQf7baI0l+yxZEn5Aj7xIS7HExP7b+/YxQkfowX
+	 Z351F6QBjTvoBrOO0WrGds/JCzhuWctIey7b9+dpcLUya5u25WAYd1drVCOdWvTqYeS5/
+	 lC4D/G/cYml0IiOW1Es1+KJy3TQ1TDaib3+HyC92b3LNz++OC5fXD1zY4RQNIy+NVBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993096;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zKYo9pcM0ab2JlQq1nfOHu0zRIk3+YwxOdksV72V+18=;
-	b=ZLDM1IDfkaUGTdEcagiKOCWRF9x+aSNRqFyrWLQej9GyAT0xyNciQ1pG3LJ1tQZZ7Cjp
-	 ikShI7nhn181yE7LJGbQhhMLNbDyjiogd5aEz6G0auEQkOyVfX6PvfT6njfcZypupYGEs
-	 DMVZ6nbljinzqwpGEC+xB6NhFr0oWkFg0guyvcc3tGIYrJgBe2VtcJqYBz/PqB5gnpxS+
-	 I4hz0WqrZOsUWvpHv76WLVr7fja1srTc1xDx+PU6Bg1ax2/jXgccxlbYJ0gjj7gPOKGeH
-	 Z3iC+1Dp8e+fY7NUpkdDXssQnbI+pfS1sg6xbNUhjTwYrcS46GCnRA1MExGTfmSrYCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993108;
+	h=Received:DKIM-Signature:Date:From:X-X-Sender:To:cc:Subject:
+	 In-Reply-To:Message-ID:References:User-Agent:MIME-Version:
+	 Content-Type;
+	bh=axMBHqXTndXJm8ntE+JtnujT4aSYR+43LM4+IFcim/w=;
+	b=fFG7Y7UYq7A8RTZkSmCmG8hq0oppYKvVe+QgN7XZUsT/kgXDcxdF/yd1ErkyLXFeYp/7
+	 cZjoFV90skOArfZcydOvieYN2chEatC5w08WiMD5TEUB3IxND7KTVYNYg3H88MepFH5YN
+	 DKa+4uyCmawsS+bhq/LgH5gqJfX46XYhmZMR0ouDt4pT9vaujsUwC6c/KwGUjn4F3FAh7
+	 +csX8u/8JdDhSdsoaRcz2WfRrvj89YU/vY8/c3gfLs5VM+wOM+9tTMi0+qXsOVPAntxEA
+	 cF8dXaFmLCXSxurJXgjOwQiWv7dBR+V1TI+49qQGgcqNkaYFjHZcw3x6T+4FTpNpHoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6klSrev;
-	arc=none smtp.remote-ip=74.125.227.201
-Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5ne36j2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB04606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:44:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB04606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FC2606A325;
+	Fri, 11 Dec 2026 12:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c6klSrev
-Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-cdd9779aac8so208026a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:44:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993095; x=1797597895; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zKYo9pcM0ab2JlQq1nfOHu0zRIk3+YwxOdksV72V+18=;
-        b=c6klSrevqSnSMnzRuXSzekET8qq7LFRd2W2iSJewu9RvGLevyW0Mid1PhjrlOOSNk/
-         dNhejLKlAK4BQbJaog9Q4wKleZtlgqw/hbfuU+6J85VFJboOi2keoIirsLgQAMoGL44C
-         V0FTcnRCjDKGN533riLTRsqParcdpaiAJTp+RzFEqFuy/XK9k2MjU+m3OPln6CcHA4Sy
-         yJ106VKUnN+t5hOxTTZ5yrcyiQIwRHX7b+zqo+jfbK+aPzfyGSKd/a/eENdwYkDp+2i9
-         BCuZrh1Xp1Z0Z6m3+//PwsMqudIGbiOqx/HYd8bDeN/FNke4856KHzCQJA+LU9hP4Orc
-         kucA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993095; x=1797597895;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zKYo9pcM0ab2JlQq1nfOHu0zRIk3+YwxOdksV72V+18=;
-        b=QySOaYpKkpHreRhTffqMQLXlHOaXJ86g0BrzWh8vl0i5T9Ffk486vVPgo98XVta+Wz
-         LSHyHqkOQEHjW2kNw8Q7zN1vi7LjX27tEESfrAp5Q6ZQFeC8AOXIfifPH1nh8W2eeOXL
-         ejar2A/pfij8E2oHfVW6HPoKyKajZ++iOOGvVFbqr5d/n2TIl01wWpXfq+dcDXGT6Frt
-         DMzMK1UsYAlkgH9tEJ30/m1q94ek+JhDutm6YGFgXOPzRHQqlVqZMJu8MWSDAq3iHA9+
-         lYh/5q1WuDXWFDifCv/wlaWFOzwMGfXim5ULJrA5NAuSRjFxYoswebGXP+SxgXnE+MLM
-         SLew==
-X-Forwarded-Encrypted: i=1; AL+hErGwH+3daEQmeM/7zrmRFySeC1B/paw6ILm+Khd4tQ9jIe+Mz6mUNO9IXOZR5aRtJxDiz83vZn7ZTnRve00=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBy9vRwUQo/uoZhTAVEqLvoKVvooFDyK02XBUbJDJSBU7FKYFj
-	+ldXVQO5LDlv3t9uSw7XsBFmELxHgFMIubGaP2Ghtv+uy+ZXDxV/e9LR
-X-Gm-Gg: AZFdTZdlGkaK/PP4lWMa1TBNptHrL+TfS6u2ykUx+Rr/caV1Mzxwcy53RWMcoJTHyG8
-	FVvwebz8mazlMMh3VrngpAO3OOlIGo8kSNaGZXnMN2D5I5ee2mS3OPVNYReaY+sr2V10xhfqRb8
-	4zo2JsfTWuyA8W7cWx0XPBzR+8u6JAvrzBCKOTS2waPkOzjv4/K5DnZGIOatFQbLcYr518yDqa/
-	OEkw+sEh162D4I2N9Ftgm1I4avRmrwUSqH6eJWlimOLExiDln4cQ7kePvDpzEEFIjYSFqWUYpIW
-	iGobvF1Dk0fhBBkyDWIflAU8APh8hGEv8RfgrItvk4Cdc6goyVMcuzQwkr25RMY0W4yc0o0Fryp
-	1NEXLXhydhfYtvI+I+IUpivAcZ2L75+olfJR88gof/mpq59c3bU3tkDcc2ThSKxbWM1S+UXwRe7
-	nghpiM7+yImooFblko0/rsp8VWdk+Lp1iplEFM1U1kUuXOHw3grOda79abCEThB1jSo5bI00jp+
-	4jiOgIVTXK6ZACViQ4wOQEe1xbQsWJzg3gpArQqqpZwtkk99hwSOG6tGvAX7Eyj+S6atz3asWW8
-	1qzbBxBuS5/LZrNeWLfsTBzj2eWTNHYihio14j6PDV84gXOizH27DN4wdl1iQiM=
-X-Received: by 2002:a05:6a00:244d:b0:8e0:5b4b:309c with SMTP id d2e1a72fcca58-8e7c8193599mr2911376b3a.44.1796993094932;
-        Fri, 11 Dec 2026 04:44:54 -0800 (PST)
-Received: from nixos ([2409:8a28:ae4:7f20:beff:ed7c:4321:bbcf])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2841de2sm1703938b3a.50.2026.12.11.04.44.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:44:54 -0800 (PST)
-From: Zixin Wang <w1355457260@gmail.com>
-To: Alex Shi <alexs@kernel.org>,
-	Yanteng Si <si.yanteng@linux.dev>
-Cc: Dongliang Mu <dzm91@hust.edu.cn>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zixin Wang <w1355457260@gmail.com>
-Subject: Re: [PATCH v3] docs/zh_CN: Add core-api/irq managed_irq Chinese translation
-Date: Fri, 11 Dec 2026 12:44:39 +0000
-Message-ID: <20261211124439.3004704-1-w1355457260@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261128091723.983803-1-w1355457260@gmail.com>
-References: <20261120160539.103773-1-w1355457260@gmail.com> <20261128091723.983803-1-w1355457260@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5ne36j2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC79C1F00A04;
+	Fri, 11 Dec 2026 12:45:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796993107;
+	bh=axMBHqXTndXJm8ntE+JtnujT4aSYR+43LM4+IFcim/w=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=a5ne36j2erT6O7hmWqoxosYGacZashbxMP8zb6OCwRViQy4BP3lwvYx/Gq1+wHGLv
+	 Z2dRf0PILU7g851SQYA4StNbZcWi9EQXzDA7fsMbLvOfToxvlHt2/7ulzhVQencFti
+	 Q2ZwXwhU9DjaV3D3Ha/UYX7cwovdr4cyx6bRc0vC5031G6GQRC6xDTBT9eaZzvyuEP
+	 SjlMRg95t1NWH/1Uj/BSzlQ/Z+YZRx5fOJ6ICLfdMdWBj/3wY690zM2OSUWRvUAxQA
+	 crtaSEspaYjENl+VJKJi4GB6Tz3TbWYNAoWE5e2WmTQJDo+UoXugyKUzw0g7KOQasx
+	 uqLdyQ5u6++Ew==
+Date: Fri, 11 Dec 2026 13:45:05 +0100 (CET)
+From: Miroslav Benes <mbenes@kernel.org>
+X-X-Sender: mbenes@pobox.suse.cz
+To: Song Liu <song@kernel.org>
+cc: live-patching@vger.kernel.org, jpoimboe@kernel.org, pmladek@suse.com, 
+    joe.lawrence@redhat.com, Dylan Hatch <dylanbhatch@google.com>, 
+    Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] livepatch: Handle split-off parts of functions
+In-Reply-To: <20261209203906.800579-1-song@kernel.org>
+Message-ID: <alpine.LSU.2.21.2612111337230.16314@pobox.suse.cz>
+References: <20261209203906.800579-1-song@kernel.org>
+User-Agent: Alpine 2.21 (LSU 202 2017-01-01)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,15 +61,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Alex and Yanteng,
+Hi,
 
-A friendly ping on this v3.  It has Dongliang's Reviewed-by and is
-listed in the Dec 2026 #01 What's cooking summary.  Is there anything
-else you would like changed, or should I expect it to be queued for
-docs-next?
+On Wed, 9 Dec 2026, Song Liu wrote:
 
-Thanks,
-Zixin
+> Compilers can move part of a function into a separate symbol, which the
+> function enters with a jump: "<func>.cold" with CONFIG_AUTOFDO_CLANG and
+> with GCC on x86, and "<func>.__part.<N>" and "<func>.cold" with
+> CONFIG_PROPELLER_CLANG.  The livepatch stack check only covers the
+> function's own symbol, so it misses a task sleeping in a call made from
+> one of these parts.  When unpatching, the livepatch module can then be
+> removed while such a task still has a return address into it.
+> 
+> The unwinder reports the right return addresses.  What's missing is
+> that the stack check doesn't know those addresses belong to the
+> function.
+
+...
+
+>  include/linux/kallsyms.h                      |   8 +
+>  include/linux/livepatch.h                     |  26 ++
+>  kernel/kallsyms.c                             |  42 +++
+>  kernel/kallsyms_selftest.c                    |  86 ++++++
+>  kernel/livepatch/core.c                       | 262 +++++++++++++++++-
+>  kernel/livepatch/transition.c                 |  23 ++
+>  tools/testing/selftests/livepatch/Makefile    |   3 +-
+>  tools/testing/selftests/livepatch/README      |   3 +
+>  .../testing/selftests/livepatch/test-cold.sh  | 146 ++++++++++
+>  .../selftests/livepatch/test_modules/Makefile |   2 +
+>  .../test_modules/test_klp_cold_mod.c          |  87 ++++++
+>  .../test_modules/test_klp_cold_patch.c        |  74 +++++
+>  12 files changed, 759 insertions(+), 3 deletions(-)
+>  create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
+>  create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
+>  create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
+
+this is a lot and before we (I) dive into it I have a question about the 
+approach. It reminds me of a patch I submitted 5 years ago (uhm, almost 
+precisely) 
+https://lore.kernel.org/live-patching/20211210124449.21537-1-mbenes@suse.cz/ 
+
+I have never got to finish it because there was no real pressure. Could 
+something like this be used to solve your problem? Moreover, the situation 
+today is much better. We have klp-build which can generate the input 
+automatically. Especially given that objtool has the information about 
+parent/child links already. If everything is wired together properly, it 
+might work and perhaps not so many changes would be needed. Maybe I am 
+missing something though. It is Friday afternoon here after all.
+
+Regards,
+Miroslav
