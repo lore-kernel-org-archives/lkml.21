@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997198;
-	b=fXgG74p7XFSkmtUSmt8E90mZLClkzqkBHl0/2T8jK2wYMZmdzsDBppn8GZZLhteYX+Zp
-	 mHAj4xQ8WFfpCBpQ/riY0EpGTUzJNBnVGu+ScVzC257xkMTx475Jx+iZNwdF0wpY7dAJl
-	 ka8WUrZNWQC40cMRnq2I3X1Z3/opwHRShuFVchg6k51iextzYZRgFrji4D9ImX3Tf75+6
-	 saBIGf3gf0+81VOvomhPKQV3X7IaXyivRhQCKZ2l4abVYaXiVzDCEqJRpLcgNKYbJ6uzs
-	 xEzjXRiS2vOFF3CwzaSdu/uqoQyAxx7NSo/hhgnEEftVuKBGDOqLrkrdPES5V446KHw==
+	t=1796997243;
+	b=HNCu1Mvz2cClDSyVFpj3Rc3re9qxpTckRT78VIrFi+P0R2i8mkO8U56Sc0fi5jk6yHk7
+	 XkRnmpILPz6pcbmRFJ0UjeaF/VC7AV5CftHrp3vCTpg8zgRt4nEZnOzFkbVoqe1gycCLE
+	 FtS4F8TqQ1G7qp467bUDcXBWHiGLXMH5KMgtWyr61WSnQrQnqspEPt7TRiSDelMVivp8L
+	 oZKmvLctITsQUVH3D3GAMqbzuGa9Vf4PvEgmjchOp1nvo+WqN6txq7RUkOSZsfjZX4mrg
+	 1MP72duMmuR250oMgOsArRIoxgZ4m/eOlAbsv8gMwc8xAUK4EbaV8vDwdFBD3IuduXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997198;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=y2OfpnsD0RnSqSORtlGjgL4gsXy4PZxcjcoGDVuQvNY=;
-	b=drGlJ10qFjb71Jh/kTNI+JKtfxDvXVygATXKIJ0HRUAsmmkHPEDjcVUg07c8rPvBjbCF
-	 6yClcxfiftc9tJpqr6bp/2hyxwWmxtr8b0/C9i2hWR3+kMyfvUvXjw9v7KlzW8YIXWisA
-	 lJqm5besXQbiDWQ/rws2uJZhTSibFM9uic2xyNa5fYgngK51mxmwHhmgL5v+VKYTuaoRB
-	 86dOM5gA8JyEDzoAGg00ZNOLigCXzwGnR14RTCXJJZvbXTqAkPhQzQ2/QRzm+mly1o6BF
-	 pTxWnhyIGGZ5LoigPzN0L/n5g5H6DyARUU86xVMbno0rIk5LdgsbJaKZrQeepGVTk5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997243;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kzI/3tSf7REJOHWyzlM+DFIYZOuO8BdgP+SncRGE22Y=;
+	b=cC9IDZAq/o9JJmDi21H6iNqPadI60poQP/sm5Xu7wBhfAjcKbibVqQcONjNW7tPEA8ir
+	 ajkVXyVOxv+IahqrgSCQUCa5awqT1svNr/d51omoCUSRH7eoxy4LklE7zckcZyNwqsbW+
+	 RAO8AXjGDrvufxzX6inbxo1b+2YxIOIxO24Voar8Es9ndiKFNWDNuu2dAZkZjJqm0EgRE
+	 85o4STZyXgNjpzKB76V8cYhCMKPv7TilvpTMdEpbTEd5iGL5zh/nSrDo29gWSXuQ5oq7S
+	 ATrKQCqDJhLbz2+LYcMRrTY4hJo9IemcvfRpN7wz4NjdN/2U0/d74uNeoqaBZswgbjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FQhmMih1;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jkHwF+GF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="H/4vWhDl";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8994D606A31A;
-	Fri, 11 Dec 2026 13:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8994D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC1A606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC1A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FQhmMih1
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709d77b04;
-	Fri, 11 Dec 2026 21:53:10 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Nikita Yushchenko <nikita.yoush@cogentembedded.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rcar-jpu: free the IRQ before releasing m2m_dev
-Date: Fri, 11 Dec 2026 21:51:43 +0800
-Message-Id: <20261211135143.2257865-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jkHwF+GF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H/4vWhDl
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pSuG3405983
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:54:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	kzI/3tSf7REJOHWyzlM+DFIYZOuO8BdgP+SncRGE22Y=; b=jkHwF+GFM2btWiPs
+	UCOf/mGof60Kuy85cc/OZct6r2w7s+GGdP5y/ynw6BfLtfouvZczxk0E7YTA3JJG
+	2FFvY733lplTDwtGdNsShWefhZVrZ/oLDV4nllEg2mKZFI+0XK+yGRVR8YkU8aTI
+	8C9tG5qjk4SCADf6i+j4xQwD4vqwNKSYVCfy4UZWK+dORjdazpj4/FMsdzWkyZhD
+	BUM9U6aFa2X27dpf7RrOljc0zF5Lvq6eatjBvca5RvG/LjIqYeQflqGKp3qqxtZe
+	LxC+NBa2l23Fo83TBLpVKZ7wGPcn3MTAA0glWyn8Obkdqi2/dgd8Uv3xUu0ztKlb
+	z00BZA==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xbaqym-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 13:54:02 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99f15942731so11564241.2
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 05:54:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796997241; x=1797602041; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kzI/3tSf7REJOHWyzlM+DFIYZOuO8BdgP+SncRGE22Y=;
+        b=H/4vWhDliiwJWvX5RhZOacK/Szj5D0+xXnAF7/E6iDEaJWSkdXlDbdy++8qW50gKu1
+         rto/2n0psMnQBYE8HjacYTznoVTa0mZNZdLjHw/do8q6VtDDDTK9bc/6WtAiUdYTacVL
+         qx+yNo0xmPmQlOHFnKEGRHySO70OHxz4r5X/OdAEPhdwopJQS5CWIx6gRR880VUQt5KM
+         vg1qltfxDnkY+J2nCJwYRnp9ZpSI4YUnNnB/PvqAN79z2NH0pSsy/QprUY4XBpiLcSpm
+         qi2NgkdddZhAPsCgUoStg5lZKewmGi1Am9CNR/G+H8ZZWjjOTgcikRSP6betGUYbwgP2
+         g7Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796997241; x=1797602041;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kzI/3tSf7REJOHWyzlM+DFIYZOuO8BdgP+SncRGE22Y=;
+        b=OrFxBnw/mbmVacuAR0GpPLM+e9FHsiHupIlNpAU6q1Qizdx/OaPkSPmHgJpakV6iJH
+         xzUgO+M7wlcpi8csHv4CKSsDl0xI6hy9SvejE1dSjE6suvQJoeMWFGDnXtXSxsvoLLsJ
+         5sIi9IkOzJnb+9OwKIlG+bzj4+nBeracQu8VxrI315X3tvVA55qgiT9z7BYvHYSjjyh6
+         PE30p74XfeAKg2o+Zy/VJuSFaCaAn1hei+GtwGVecyVVRMYwA8YqibK1NbcotiP5iUlH
+         klvGbh41TkH3hSF2poGb9l8KDXsy7bOVjy9BxTE2YWEGImZnl3jTAF4yHBY3TNP8cWFm
+         diSg==
+X-Forwarded-Encrypted: i=1; AL+hErFGblApmEDp2mHgxzN2ioGnkHc1XYTs9wpwH5IwHy0UCnq64lXqa5/MrK6oNPaqaLClcio43yDPDSN2tfo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsE7A9GXiiTNXRcvA5z6jwn9UsMT3cdGQ/0tVqvfhEBncCIGBd
+	m1WLCHM//35/Vl7/y1ldQo1t87/xsyTLxNfiUpfqGB44FM3OKz+jar6ZQwiadThYBS9XPTBCvfG
+	TSNDjFPYF2JBZWUgTqmLFiT1X96ZDZ37GtZNNwPcCrAi/LVDf1dDhbw/07OXRzTqvOlI=
+X-Gm-Gg: AZFdTZd41fTgVY7P3Zhc0rqIEinAKGI1Aqc78pInpepsd2dgaJzlRFUnG0csYbQYEtk
+	ZPGxNkY8d4/K8bl4eFAZPNGCiOO+zCWZU5YSq1Pn80D2lPrwuJSkN05Q0//NXcChLHlU7gRYhTp
+	ZwnH5atsXbfNcVhi5NbBYZhYYwXODUCsMWCuQe/GIgKMslgOY1HN5tALLTVTCHZkUxxjd96949S
+	bucknDPVYagvGgNwxchXJZqrKcEkvdIKnC+IuWxMzItxjB+aswarFbp72ZLeRSEtah+QpyqE8+w
+	Okt+t2CTw7BLGTr7xP2SD3lReJ0p8gORWpvYjpoD/JDj6aSJ1M3hu8ZUqt2+p5f3KHKSU7/EqgW
+	W/aiJX/6wY/mNRbPBD8YJmpicGhIvett4CIRON469dmx077xwYC7evMHvAUIEqnLDn5mINho=
+X-Received: by 2002:a05:6122:a50e:b0:5f0:2e48:e418 with SMTP id 71dfb90a1353d-5f06736e22emr2348406e0c.0.1796997241303;
+        Fri, 11 Dec 2026 05:54:01 -0800 (PST)
+X-Received: by 2002:a05:6122:a50e:b0:5f0:2e48:e418 with SMTP id 71dfb90a1353d-5f06736e22emr2348388e0c.0.1796997240753;
+        Fri, 11 Dec 2026 05:54:00 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d065687csm84295466b.1.2026.12.11.05.53.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 05:53:59 -0800 (PST)
+Message-ID: <82341f93-575f-4d81-ae06-8e6578e32740@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 14:53:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,94 +115,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26561139503a1kunmde540b2de028d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0pKVkkeHkxITxpISUxKQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=FQhmMih1N+ttPB3JtNTCea3taOIjRKM7LVj19gBswfYCfW1d81jd/9EzG2CsvqvNhDY+zxzM6yKGLneeQr3mV2O7UCCRyrdzSHfD8wUC1AoaV51ivsPotGsJbTWTWXo7WwGhY2Z8KA+K0sVR1QNs8ezoc8ZWGv1SaFaS/9ZmcV4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=y2OfpnsD0RnSqSORtlGjgL4gsXy4PZxcjcoGDVuQvNY=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/6] arm64: dts: qcom: add devicetree for the Seca
+ Embedded variant
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com>
+ <20261202-seca-base-dts-v2-5-43d1951f68e7@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261202-seca-base-dts-v2-5-43d1951f68e7@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: Q2xjq4rLLdeD0gzVXhZBI4_YlZZrUrXk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfXz0GiaC6ws1P9
+ UuQYSif2T+cjumxDBnQuNS3nHAsbf60I1JYCXOIIo35LOQo+j1yZhqVYC4rxswd2Obf09a+IVZs
+ UV4JafzD/CTDAX1nIdefbvFbi9X0h2QWbKJBK3ultovK93KujK4h8zsGtLundT77BgOrBZ41nQz
+ paacW7oUWy1z2PJdfxtvgtuSn5TFmROPnlGJuFkPwttI6EgF6FxknweCkRhBlaEZOC5IEQUyvhb
+ DlCTXD/mxG1kaPFapHkd0F7VNbWfzuaAFxB7dHy6hW4OE+iwgLDg3IAvMsA0P7Co4lTVkpSs/jc
+ PVaPjvYJUemMLeIuJkBfNJMU/xRHyryOkDTIuVYkF6K7gSuLcpbA9HZnFv/8RaGzruent7yAYoq
+ rumx6YO9gGCPyWogjOsYUWkz+W8LbVB8ZXKJU4f2tb3o/+2uOwzcmTIIqIUUxZMG8KiFD2mgD5J
+ Qwn+yWRlo0ZkeEi6b7A==
+X-Proofpoint-GUID: Q2xjq4rLLdeD0gzVXhZBI4_YlZZrUrXk
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1c007a cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=Sv0kMCm7tMvieHkFxUEA:9 a=QEXdDO2ut3YA:10
+ a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX5gaC4jcWCgMa
+ EALYFWWdic1AadjGJger/cWaXDqiRlm1mSi9RGvtv1nWg1Cgf1IeMh2PfXJOP4i0CZ3gbwTI4t3
+ O61oxyfgGA5DOFZWN7esSBkZuB3PHqM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110055
 
-jpu_remove() releases the mem2mem device while the interrupt handler is
-still registered.  jpu_probe() requests jpu_irq_handler() with
-devm_request_irq(), so the handler is only released by
-devres_release_all() after jpu_remove() returns, while jpu_remove()
-calls v4l2_m2m_release(jpu->m2m_dev) first; that function just kfree()s
-the struct v4l2_m2m_dev.  The interrupt is not disabled in between and
-the removal path takes no lock shared with the hardirq handler.
+On 12/2/26 4:27 PM, Bartosz Golaszewski wrote:
+> Unlike the GearVM variant, Seca Embedded variant has platform resources
+> (clocks, regulators, powerdomains, pins, etc.) directly controlled by
+> the operating system. Add a separate dtsi file extending the existing
+> top-level seca.dtsi with nodes representing these peripherals as well as
+> describing how they are wired up with the already defined components.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
 
-An interrupt delivered in that window runs jpu_irq_handler() ->
-v4l2_m2m_get_curr_priv(), which locks m2m_dev->job_spinlock and reads
-m2m_dev->curr_ctx.  Both accesses hit the freed allocation; the handler
-then returns after reading a NULL curr_ctx.
+[...]
 
-A KASAN report from Linux 7.4-rc6 (292ac9b693fa) is included below, and
-the same report reproduces on current mainline (07aa4b02beee) with the
-unmodified rcar_jpu module.
+> +&qupv3_0 {
+> +	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_M_AHB_CLK>,
+> +		 <&nwgcc NW_GCC_QUPV3_WRAP0_S_AHB_CLK>;
+> +	clock-names = "m-ahb",
+> +		      "s-ahb";
+> +
+> +	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
+> +			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>;
+> +	interconnect-names = "qup-core";
+> +
+> +	iommus = <&apps_smmu_0 0x1400 0x0>;
+> +	/* SE DMA coherency is not proven with Linux owning the SMMU */
+> +	/delete-property/ dma-coherent;
 
-Free the IRQ before v4l2_m2m_release().  devm_free_irq() removes the
-action registered by probe() and waits for any in-flight handler, so
-once it returns the handler can no longer reach m2m_dev.  It also drops
-the devres entry, so devres_release_all() will not free the IRQ a
-second time.  The arguments mirror probe()'s registration
-(&pdev->dev, platform_get_irq(pdev, 0), jpu), and a successful probe
-guarantees that the IRQ was requested.
+Just see if it kabooms?
 
-Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG codec driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-(07aa4b02beee), with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-CONFIG_PROVE_LOCKING=y, using a stub platform device that supplies MMIO,
-IRQ and clock resources; only the test environment was modified and the
-rcar_jpu module under test was unmodified.  In the test environment only,
-the remove() window was widened with a kretprobe.  Without the patch the
-report reproduces in 3/3 runs on 7.4-rc6 and in 1/1 run on mainline; with
-the patch applied it does not appear in 2/2 runs, although the fake
-interrupt is still delivered inside the same removal window in every run.
-A reproducer is available privately on request.
+[...]
 
-[    8.911100] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[    8.911120] Read of size 1 at addr ffff88800bbb0230 by task rcarjpu_env_kic/80
-[    8.911146] CPU: 1 UID: 0 PID: 80 Comm: rcarjpu_env_kic Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-[    8.911179] Call Trace:
-[    8.911186]  <IRQ>
-[    8.911364]  _raw_spin_lock_irqsave+0x3b/0x60
-[    8.911432]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
-[    8.911477]  jpu_irq_handler+0xc1/0x470 [rcar_jpu]
-[    8.911568]  handle_simple_irq+0xda/0x100
-...
-[    8.912262] Allocated by task 81:
-[    8.912329]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
-[    8.912373]  jpu_probe+0x197/0x810 [rcar_jpu]
-...
-[    8.912592] Freed by task 91:
-[    8.912644]  kfree+0x31f/0x500
-[    8.912655]  jpu_remove+0x4b/0x60 [rcar_jpu]
-...
-[    8.912759] The buggy address belongs to the object at ffff88800bbb0000
-[    8.912759]  which belongs to the cache kmalloc-1k of size 1024
-[    8.912769] The buggy address is located 560 bytes inside of
-[    8.912769]  freed 1024-byte region [ffff88800bbb0000, ffff88800bbb0400)
 
- drivers/media/platform/renesas/rcar_jpu.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/renesas/rcar_jpu.c b/drivers/media/platform/renesas/rcar_jpu.c
---- a/drivers/media/platform/renesas/rcar_jpu.c
-+++ b/drivers/media/platform/renesas/rcar_jpu.c
-@@ -1689,6 +1689,7 @@
- 
- 	video_unregister_device(&jpu->vfd_decoder);
- 	video_unregister_device(&jpu->vfd_encoder);
-+	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), jpu);
- 	v4l2_m2m_release(jpu->m2m_dev);
- 	v4l2_device_unregister(&jpu->v4l2_dev);
- }
--- 
-2.43.0
+> +&tlmm {
+> +	qup_i2c0_default: qup-i2c0-default-state {
+> +		pins = "gpio111", "gpio112";
+
+Please sort by pin idx
+
+Konrad
