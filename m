@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983797;
-	b=YNumQKbMP3Q+FUQT9jEoHnwCOy3zQ5nzUVomHqpDvhgtE7wOiUkK0Ic2aSx+97P68j/8
-	 qVn6Z2Zudfh0bMO2cMG0hkJL72FsHuL0jqcHpfZ/1Zmq6w+dgo0pE1RMgPJTpnCbFph4A
-	 vZ/OMeJcTaR7ZSpNoaaup9C4+f4gXvEjzzJ89z6iTczGwbWpHTNcq/5ga3Yh2HxzoQYoL
-	 DulBJlmHkprtxNb89vIGLL0ibd9WAUZiqYFK+z03qP/MTsGkDUHFme1HMyL3E6bKuBbty
-	 wprQ640hwVO79QIwGZ/yvn2N1fuQmv4rhFnyzF9AZfOZ0Qq0DAjk165WrtF773/e5XQ==
+	t=1796983842;
+	b=487VN45F39khCm/fkfg/9xnEjEYB2O+2NKQpL4IbymyvEQn1GNGPn9b9+Z/heG9EiWwW
+	 2VPbuynNEd8zTTthsT/g7gyQVT2czljUTRQiI1Wxq+CA3mO3q0RiKUIseo75P87P8oZ/s
+	 ddfMwSq4tlSZQvL5HWL8QTFDQeMFmk4uJhqWoPNM72xEm7e24NrtNynOkVzX36z1g0FU6
+	 RgJ1UFN3sVc9GaILb86wlzd4zCZQKquxP7/aRBDtMvm9DIw+dxwWFllryQk2stPy2Zvtn
+	 nEs14LQk0Yx+87SLuGypc62Xiiv+Uq+YuaENTyhmKky+QFwMlyCwZ2jUvrlvRcx7OWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983797;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ycaLvZk88dCGxcaHieTJH0s7nlOJXn4NlCRrXSqeSwc=;
-	b=PszP7aKImbsSKttub1pGLwPOavlnNhAZbxgN9YdbbRofpb77JwIckxQeFlrHRbOnlJ5i
-	 uxtZjzBe7d/r//PD0duhKbEnKoVEev7lwzA14PYsdELxuhx0bvi1JKoe6KpCVjYUPqA8W
-	 S94vWLtxG8dr95u8sOnpHNnPxCS0TxY6Zpwf4fvG9BvaUipE1p6lD6JIBOIceES4k/biH
-	 LACMf/AXCefvdoiDh316+7tIaUWWOXWbbKNHECZACEvZ/e27HWvuRnR9w1zNhJNs4FVDZ
-	 mhS0ssZclGh03uXboTwLUaGznrhsGDK/5I0Zo8cyGFcTDn6sDD8oF2Z7FOr9Gtym58A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983842;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=yB5DfBDR/bFgqsiJe4P8FXm1F8gcficwPX0E1xSPwSU=;
+	b=LKndJ4zCXW10Fjb5vvvKcyg1Y7pXI+RtRhO6aZ8D038WZxvFOWVg7ISgBd6P/UXI+zPM
+	 D85f7osHbE0oipqMci6nHaguXLL+OcMOpwRT82peJQH2U8A7935KYzTvlONKnFT340uff
+	 Q2RioG5qbNoSUZ0Hexag628uu3hPGpZf7Ee6SRIO370K+1Fmqa/Cfkp2d1QiXlWVaOtWf
+	 ln3B0y4Aw0zWwbWSg/kuQ462LnVaWyMy8fguNYl9ix/p7WwQ7scs5jzZmP58GkkQGtb+k
+	 WdcsrFWQKW4Cvu6Oie/bHLAVs7NwwV5YlFMRHEyDlXWkMQTBxKjQt6/G0bK5DPkSoXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=NtamgTyJ;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hynebVme;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C66A606A31D;
-	Fri, 11 Dec 2026 10:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C66A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37297606A31A;
+	Fri, 11 Dec 2026 10:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=NtamgTyJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796983904;
-	bh=ycaLvZk88dCGxcaHieTJH0s7nlOJXn4NlCRrXSqeSwc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=NtamgTyJomqYEFCbqQ/P0nXyfBoszt2f0EoxthfzUZypp5w6KGlCWqy1pUNqjqfkA
-	 cF9nIoRGfGrjgRcgdq775UZwmIeViLNUbFRmrrWSV+yNPyTsyYK/NM3SWl3OI284r5
-	 Ln0oxUtRTPXdn+lTfEv3wWHM8QkjTQ1AGRZ9MVOqr+NVOEwRlCoruWAlqV25YG2/Lf
-	 yXQGaJqfiRgIHbWX4tUBt2jQ7pmohNepoA6Yr2cTGovUgG2Cxdrn2TtPpDviDbq15K
-	 ZAGhovv7W52lgb4Zu8xSYcD0hCQLouF+Iqwfjl/Df6+YDcyN+HypF/w+VoUnuoMa8m
-	 3/BRA30qlHheg==
-Date: Fri, 11 Dec 2026 18:09:39 +0800
-From: Jelly Jia <jelly.jia@cixtech.com>
-To: John Ogness <john.ogness@linutronix.de>
-Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
-	cix-kernel-upstream@cixtech.com,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>, printk@lists.linux.dev,
-	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
- timeouts during resume
-Message-ID: <axvL4679AYEnExLU@ubuntu>
-References: <axkojoXFqfR6LI0f@ubuntu>
- <874iclzceu.fsf@jogness.linutronix.de>
- <axp768dsfhNBI0vf@ubuntu>
- <87y09xxitd.fsf@jogness.linutronix.de>
- <axuZ4Axpj/f2TeIc@ubuntu>
- <87qzfow5ra.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hynebVme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6E01F0092B;
+	Fri, 11 Dec 2026 10:10:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983842;
+	bh=yB5DfBDR/bFgqsiJe4P8FXm1F8gcficwPX0E1xSPwSU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=hynebVmeZ9XSYhqq5npgM2m/2d+TryYkePGwHramsVRFAbwlh4Vmf3L85FCcKJDOW
+	 4oTrmHutioJpqp+qAxwG+tlcBcRwbrXGUdE7VHjyLrVG/1cMEC5ys2uebBrYHpJGV8
+	 qNOeUiO/cLzeqXIvGrjXbPNpuRRinB9InTXWdm85W842P5vlUCruYsAZn0cIgOvLTI
+	 DnpeMss597maYaDEN0gWDmEPeyZu77q4j1SEaYaR4NYcNGZLZcFIKWG9/y/2BoCT5k
+	 XUSVYODpwDQhgUGvQKiiFKLatFbQrv5NYgFfHgRgV5VdyzGTYK3TZPHXOVWj2GFTNJ
+	 n3OEKDI9UvqJA==
+From: Christian Brauner <brauner@kernel.org>
+To: almaz.alexandrovich@paragon-software.com, ntfs3@lists.linux.dev, 
+ Shuai Liu <847807867@qq.com>
+Cc: christian.aurichzm@gmail.com, yun.zhou@windriver.com, 
+ syzbot+5c0ed4f2974a8b100ed4@syzkaller.appspotmail.com, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com>
+References: <tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com>
+Subject: Re: [PATCH v3] fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
+Message-Id: <20261211-messbar-korbdeckel-ungeeignet-6e1855c69026@brauner>
+Date: Fri, 11 Dec 2026 11:10:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,48 +60,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87qzfow5ra.fsf@jogness.linutronix.de>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-Hi John,
+On Thu, 03 Dec 2026 23:45:01 +0800, Shuai Liu wrote:
+> ntfs_readdir() drops ni_lock before each ntfs_read_hdr() call and jumps
+> to out if the call returns non-zero. As posted, the patch that became
+> commit 7a5aa6c45072 ("ntfs3: release ni_lock before dir_emit in
+> ntfs_readdir to fix deadlocks") used out as the label after ni_unlock().
+> It was applied on top of commit fb058ccff579 ("fs/ntfs3: take ni_lock()
+> once in ntfs_readdir()"), which renamed out_unlock to out, so these
+> jumps now unlock a lock that is no longer held.
+> 
+> [...]
 
-On 2026-12-11, John Ogness wrote:
-> but it will not
-> atomic print in the normal state.
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-Thanks. Your change would suppress the reported atomic printing path.
-There is one distinction about the output we still need for debugging.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-The trigger is an ordinary pm_pr_dbg() in pm_system_irq_wakeup(), inside
-a GPIO hardirq and under wakeup_irq_lock, with local IRQs already
-disabled. During PM with no_console_suspend, blocked console irq_work
-causes this normal wakeup message to take the NORMAL-priority atomic
-fallback. Selected captured CPU0 IRQ-stack frames, outer to inner:
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-  cdns_gpio_irq_handler+0xa0/0x138
-  handle_level_irq+0x54/0x17c
-  irq_pm_handle_wakeup+0x44/0x54
-  pm_system_irq_wakeup+0xe0/0xec
-  vprintk_emit+0x1c8/0x2bc
-  nbcon_atomic_flush_pending+0x20/0x2c
-  __nbcon_atomic_flush_pending_con+0xac/0x134
-  nbcon_emit_next_record+0xc8/0x29c
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-The GPIO IRQ was still active after 317 ms, with the SCMI response IRQ
-pending on CPU0. Restoring IRQ flags between records keeps IRQs disabled
-for this caller, so draining the backlog delays the response interrupt.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
 
-Your change also suppresses NORMAL-priority task-context atomic output.
-If STR hangs before console_resume_all() without a WARN or panic, those
-ordinary messages may never reach the serial console. We need that
-diagnostic trail to investigate the hang.
+[1/1] fs/ntfs3: fix double ni_unlock() in ntfs_readdir()
+      https://git.kernel.org/vfs/vfs/c/a373eab19c7c
 
-Could we instead defer ordinary nbcon output only from interrupt or
-already IRQ-disabled callers in this deep STR window, while allowing
-IRQ-enabled tasks to print and restore IRQs between records? We would
-keep the existing syscore and fault-diagnostic policies, including
-emergency backlog flushing.
-
-Thanks,
-Jelly Jia
