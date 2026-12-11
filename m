@@ -1,50 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002417;
-	b=nYVaHPcSPX11m2YfWj8SgInAHWY/jfrDzblaII7p4qDIHOxnSSGwxJ1n5d7j8/6fdRKH
-	 uni19eSwIQYyHGBEWG33g6Z9ks9t0bSMi/kDOjxbWzo/Uq8vRlt8ssBbKNGVX7pCytyWW
-	 2wqYS5AQPz79rGX8Ix0kWLSLiwS5j+N8TP/lKloStNF142qDN9+BWlBTHOWSG6oJN3Azy
-	 yIqCjiPuqSiJNyH9qLceypEGXG59/YNDsBrLHT8eSZ/4yIm79kYv8H+oU6gcN5utCSsXQ
-	 TvKM3Sz4CQ4KowvgR/mkuXwJ1ZZv09INyEZ2XqlysvnpXYMIWGjMv2VvIqJaCj4P3Cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002417;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ue+9gVRnUzZM8RGiyEArxcqi4dkYAbASa/wB1QNHvRk=;
-	b=IKjGIbLxj9uIAQKKQvDKMRt1EZCpy1g4yfT625JwVKbYnrMr/jfqrKJMTR/D1fjx9Rca
-	 VoKAKsnNMPY63c6niUJ5esT//koQoP+es5fVCBoyMtntWCRqSjIWLAr/juCapvjgDg5C2
-	 EW/GLOj9XpGIQe6RSFOLbq7tKWUB8Z86ojUj4kN0GLt5oeROWDOy4Eu2DZE3hdOgc+u8I
-	 UorEfeE1crW04/k/Z9uRUHtL3Pb8XQ5jVvBjT5NJsz3RoNSm7QEVnQbXaxxSncYIksTX5
-	 eLy/inYPVn6PTm4HqXMAAuAV3eQE8pFGrPIbVMR5HnAqWfLcgBY4lPYX+7LHnBQOrDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AUv6Bbhs;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797002450;
+	b=dlYAKSzBsvPc/hFIX95/1ur9Jl9K2Kfwi5Y1v9zJXwH/bufYVUGCkDKtOhFZ5mo6zoAw
+	 QZQtXhJVXbYIWybulhEXmKqtM+P75Sz3FoEoJ7VtvMT79KrKEl9GOtXp/fw+TrBo9DJWw
+	 /y5NajgsI59YC6+O5kK8KFhz5FrRxiRl9Bh1Bh3MnPiKvHa5uanVjCCjNIbFEdYWRI7hQ
+	 Kv4m61MquXsjyxdCORsH9eGOI2N+5xz1s0MbECr51M2l17kFkgJVCPr1qJL8SaSJ7D9up
+	 kxD8yF74MYloQ+hJb3ISYKqU1lf1XTBJK4tbFO4p97NognEWW7lpONMGHJ7I3NujqHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002450;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=v4+UaF+lgM67e8UyZQC5q8sdLpEXYO04pnR2+Zm/5FU=;
+	b=U8rF8uqycvknOmJueO1JYZddsHGFaDLcDP4KYl69QDzPLoDgnz2leeW6Y/TMBJOY78DN
+	 ACfYuD3Z+GI290gI+5aVF73wQv2+U8NsaPeqlOz0/uwQBI8kbLWgCfo3yED1JfhvEZ4ZZ
+	 l0/f9aRZUbIs/lCaTNM6tLbjDNSGG75CRNm+uwHA7/bmHYoME4av4i4dljRxwT5S85QAb
+	 8U/O/Vyb7vwAZepQBpsDro6U2vYZ9D1ZXhswxQg8ecCZ6lC0zkGOq2EbyWQ3lV0vY02+p
+	 OYngve8ch7P2VcqUjWwfzMPZnFv5POUncrzl85ebi3mtlGRPx40fzF6uwRbgWb6palQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SY1B4S4T;
+	arc=fail smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816EF606A33E;
-	Fri, 11 Dec 2026 15:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816EF606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1E7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 15:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF1E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AUv6Bbhs
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f12adf;
-	Fri, 11 Dec 2026 23:20:10 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] misc: apds9802als: init mutex before publishing sysfs attrs
-Date: Fri, 11 Dec 2026 23:20:06 +0800
-Message-ID: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SY1B4S4T
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-99075306daaso570027241.3
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 07:20:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797002449; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AOycGZwPaBdwfy4ICgm/hvqIQx8/LppR9wXVXWZYnHPsVWFjS0H7eanzfpYugWacQ7
+         T14Ey9UgLsPLAZXtGFIilciv8fCE8gazFUxTIJQo0EhHsQQJzWfXFRPzn0NDPXRpWMik
+         v8OACgA7FZCRIZYqiHAqQbkDfDOAjOMIgZRcrOcwmU7JQoh0hyp26FForPxpk6L6dIv/
+         NkU9LMtHypotyTcEA7gTPNbrvcOlsVFeux3LlUqUq2LQgFj63hvyUKUVqSDg41MPaTNE
+         Ca/+IfFb5D6Ruqv2tQvBkaKo6JGC+DBqxXFvKATGh3uA+Wt9O2enofSk1kLGty3B70F5
+         Z0oQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=v4+UaF+lgM67e8UyZQC5q8sdLpEXYO04pnR2+Zm/5FU=;
+        fh=MkmIusoQLCqQHb2xQl8B49gHtmrzY0yIrApS4IrERd8=;
+        b=eccHtpGtWATII6YQqrOoTU9WRuU+uWR33ScG9JYR95QQpqSb4y/oD5H2q30wzeAnnk
+         dLIMZjUJS7yihKR2JnViYlQTPwFlpI0FIZV1BrB8nFp0e/6MNmJCDAXQkXEv8sa0xjhq
+         0Nh8lKFI6chKgHeNXpetth9pLZfnYssR+gvX+V+CbZsqUxSZG7lCDtPz7joCxdQHgPIB
+         2aaXRe5Jw436BcsU1qMhbs77UAZ8vF0JZYD6yaqkoFpUwdSM384o0wzKlvsF+IhnWm8N
+         fd17mT3+MSrQPSFjNpo/0kEkbcZi7e17pXhgkO2oQgC11FaCVd/mi54zfMFPxQ3EWMIQ
+         WIGQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797002448; x=1797607248; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v4+UaF+lgM67e8UyZQC5q8sdLpEXYO04pnR2+Zm/5FU=;
+        b=SY1B4S4TwCwFf2qwJdKb41mp8/jeCghBFkzYY45KFxevEJdzrltiecoupdtPR5pE+y
+         oyuReT0iOpG2Ygg4LOxpXOT1i9ccJS7EFx18Ojp928GHrXsQCfyvSOUOKE1lY8Nw7ukZ
+         BZrxtyzVXPTCYc+tl2HbpzpJlmnHwyNFRDduTkUaCjiTvYWd4jL8PHTwJJDIpAVPVvr1
+         9RsmQxqlCWMRmnOwxAyVt7BJUQoOGsFgW1x6V/oKfr39Dp+o3UI1f/NWGDT4d2oAc1Q9
+         Qcomdu6NphiDDQ4u640OqdWbMkSmxVBA9h3Cquwumogs2/hUU8f07wY3AIvxOQxWDpFO
+         D17Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797002448; x=1797607248;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v4+UaF+lgM67e8UyZQC5q8sdLpEXYO04pnR2+Zm/5FU=;
+        b=WqLvxcaCaMKRyijK8Xo/Gpnv2MLQwsMw/vD+NyTiDw6axWdoNo7fl+KLFdJxTj6+70
+         Oi93ufV+Ey+zRRq8whvheukKEHcBfq696h5oUNYwBVnX7T58QxOn/W1sGP4PfP1Bsl0M
+         lxU3O4//zUqR7KUElFHfUgN+Ds0iK2NLbm7uub4/e6O2gojjb9b9jP+/eLYy6cqiwwz6
+         VTTN5fVTWwF/yBIg1PguvFXBBvRUttiYkHlKiGrOgWD/fO3e4d86ipJlUPtnZAE/lO93
+         Et1plId4yhAsj4d7vhWdmQuZ1ezgDAyvpfZBzmeh/rS+nw2w/YUpVx3fviVKlnY4ST3M
+         ZCGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRhKBhJSFWhOavoK2vAr3tonwdSeCfDBYDzLkEf3Tb9ROx5aGyOkUoM3bSZ2RcqLwaMhu76Azaygtn8Ig=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbKF2KgtYmhicranm7+W91snob+bHcH6ZnAKDGTFVBhjjTPOjO
+	SlDZSk+4bm0lkWlMwjE4gW9QJIc9uXtqoSZ5XbgSZlvE1vabbNipdfFUOzihIENHAC2fiWdfT9e
+	Yf3yIu1iI53KrN+kyGOdBoiMCKCv1Bhb246EHJRwl7H0=
+X-Gm-Gg: AZFdTZe8x1jRINWFdypLF70OJW0QHAHC7rUU52wcrLpb2kb8/FyDnuZGyChqNLat96G
+	MGRTDnQ2sRuyb66MpFw5X54KOfLT9yYaegBxHyuVEG329pYGUGwlojBbOz8DAus5szP3qSMuKMc
+	S0nL5ZYbZihWr8JaIQTVu8U4VSDYIQiNLwksO+e12YLpc/JP+PUTQEtcMNiTk7iPhgHUxAzYwsq
+	JpCT9QkjpSE27w+DYbkrGEpdwP+Cm4suu/eIGh2g3hMbnhmYM+bnXdmfDPFH0v6tTtMx8++pK7g
+	koEg1g4luXpsc/oRO1t+Vg2q7czO143+oOl0SUu6J1n8yX0GSdTm00IaQ1XgBmyaORxLhopQNq3
+	O0ToQc0BLT+P4dAbRuDt0Pnsxp8ndEMcSWezGjYdGblSLhuyKyQI+jYp/ijpwPCcx2Bcc
+X-Received: by 2002:a05:6102:c07:b0:7c3:2f13:d905 with SMTP id
+ ada2fe7eead31-7db72d5f65bmr2670473137.3.1797002447654; Fri, 11 Dec 2026
+ 07:20:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,111 +104,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b0b88003a1kunmbed87cb0e3b9c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTR9DVkgdHhpCTEhLGk4aTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=AUv6Bbhs9LNBR6PLGuKm0aML3bu2BKLFmtPBnp3clQwlyih7U37WqWplFWffjLaKoSl/o93aU1+6+GjLu8nqD7N7hyb8+4y3zDcmP73CEzvnNhxbXBZM1wyeh+W30aK8yjF1Ojlkhn8Cd1Gi1iUHfYx0kO/kI6Q5iaOpp2L8dzQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ue+9gVRnUzZM8RGiyEArxcqi4dkYAbASa/wB1QNHvRk=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261209145227.114323-1-alex@amutable.com> <20261211-exzess-trauben-kritik-10249fb2913e@brauner>
+ <axwS7OPpClBx8yA4@hallyn.com>
+In-Reply-To: <axwS7OPpClBx8yA4@hallyn.com>
+From: Alexander Mikhalitsyn <alex@amutable.com>
+Date: Fri, 11 Dec 2026 16:20:36 +0100
+X-Gm-Features: Aa3M54qlNhaQ2cs5UaA9Ff1Vu6RDZIbUQu84tF8xcD7NIUpWdtodeN8SmoRd81g
+Message-ID: <CAL65ydQ7Z3iQUS9MmcgodG-knQ5JR5pjcffi7EdcBUb4n33ngw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] A few user namespace/idmapping fixes
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Christian Brauner <brauner@kernel.org>, josef@toxicpanda.com, stgraber@stgraber.org, 
+	linux-fsdevel@vger.kernel.org, Seth Forshee <sforshee@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Shuah Khan <shuah@kernel.org>, 
+	"Eric W. Biederman" <ebiederm@xmission.com>, 
+	Natasha Klaus <natalie.klaus@runtimeverification.com>, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-apds9802als_probe() calls sysfs_create_group() to publish the
-lux0_input and lux0_sensor_range attributes before it runs
-mutex_init(&data->mutex).  data comes from kzalloc_obj(), so until
-mutex_init() runs, data->mutex is all zero.  The attributes are
-visible in sysfs as soon as sysfs_create_group() creates the kernfs
-files, so a reader of lux0_input (or a writer of lux0_sensor_range)
-can reach als_lux0_input_data_show() / als_sensing_range_store() and
-call mutex_lock() on the uninitialized mutex while probe() is still
-inside als_set_default_config().
+On Fri, Dec 11, 2026 at 4:12=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
+wrote:
+>
+> On Fri, Dec 11, 2026 at 04:07:40PM +0100, Christian Brauner wrote:
+> > On Wed, 09 Dec 2026 15:52:00 +0100, Alexander Mikhalitsyn wrote:
+> > > In this small patchset I suggest 2 sanity fixes to make sure that we
+> > > prevent objects belonging to the user namespace from being owned by
+> > > foreign IDs (i.e UID/GID which are not mapped to the user namespace).
+> > >
+> > > Examples of this principle include:
+> > > - user namespaces themselves (when user namespace is created we do
+> > >                               k{u,g}id_has_mapping() against ns->pare=
+nt),
+> > > - all filesystems (in generic VFS code we have sanity checks failing
+> > >                with EOVERFLOW if uid/gid is not representable in
+> > >                sb->s_user_ns).
+> > >
+> > > [...]
+> >
+> > Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+> > Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+> >
+> > Please report any outstanding bugs that were missed during review in a
+> > new review to the original patch series allowing us to drop it.
+> >
+> > It's encouraged to provide Acked-bys and Reviewed-bys even though the
+> > patch has now been applied. If possible patch trailers will be updated.
+>
+> Thanks, yeah, I meant to reply yesterday.  I think it's all good, and
+>
+> Acked-by: Serge Hallyn <serge@hallyn.com>
+>
+> though I could imagine there being a user out there who's creating
+> ipc entries as overflowuid and happy with it, and now may have to
+> work around this failure.  But it's probably for the best.
 
-Trace (excerpt; the tail of the trace, including the userspace
-register rows, is omitted) from a v7.3 test kernel with
-CONFIG_DEBUG_MUTEXES=y, with the unmodified apds9802als driver built
-out-of-tree and bound to an i2c-stub device; the reader (cat) read
-lux0_input while probe() was inside als_set_default_config():
-
- ------------[ cut here ]------------
- DEBUG_LOCKS_WARN_ON(lock->magic != lock)
- WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: cat/82
- CPU: 1 UID: 0 PID: 82 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- RIP: 0010:__mutex_lock+0xa49/0x1500
- Call Trace:
-  <TASK>
-  als_lux0_input_data_show+0x3f/0x110 [apds9802als]
-  dev_attr_show+0x3b/0x90
-  sysfs_kf_seq_show+0x129/0x1b0
-  seq_read_iter+0x2a3/0x7d0
-  copy_splice_read+0x2e5/0x590
-  do_sendfile+0x5a2/0x670
-  __x64_sys_sendfile64+0x142/0x160
-  </TASK>
-
-On kernels with CONFIG_DEBUG_MUTEXES this hits the
-MUTEX_WARN_ON(lock->magic != lock) check early in __mutex_lock() and
-raises a DEBUG_LOCKS_WARN_ON warning; the read races with the
-still-running probe.  On non-debug kernels the zeroed mutex happens
-to look like an unlocked mutex, so the lock silently "works" until
-mutex_init() reinitializes it while a holder may exist.
-
-Move mutex_init(&data->mutex) up next to i2c_set_clientdata(), before
-sysfs_create_group().  mutex_init() only needs the data pointer, which
-is already allocated at that point; the probe error paths are
-unchanged (nothing before sysfs_create_group() can fail after the
-allocation, and the original code never calls mutex_destroy()).
-
-Fixes: 22d96aa59cf1 ("drivers/misc/apds9802als.c: ALS drivers for the apds9802als")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/misc/apds9802als.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
-CONFIG_DEBUG_MUTEXES=y, with the apds9802als module built from an
-unmodified v7.3 source and bound to an i2c-stub device via new_device.
-The probe window was widened with a test kretprobe module hooked on
-als_wait_for_data_ready() (the data-ready poll inside
-als_set_default_config()): its return handler busy-waits 2 s on the
-probe CPU.  Reading lux0_input inside that widened window produced the
-DEBUG_LOCKS_WARN_ON above in 2/2 runs; a third unpatched run, from an
-earlier variant of the guest script with a shorter delay before the
-read, triggered in the natural blocking window (the ~330 ms data-ready
-poll, before the kretprobe widened it) and warned as well, 3/3 in
-total.  With this patch applied, the same test (window still widened
-and entered, attributes created, chip init completed) produced no
-warning in 1/1 run.  The patched driver builds with W=1 with no new
-warnings.  On master b3b75d4f18c4 the probe order is unchanged and the
-patch applies; on master I only ran checkpatch --strict (clean apart
-from the missing Signed-off-by, which comes with sending) and verified
-the ordering by inspection.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/misc/apds9802als.c b/drivers/misc/apds9802als.c
-index 1488e28819b7..f5f47c5cab32 100644
---- a/drivers/misc/apds9802als.c
-+++ b/drivers/misc/apds9802als.c
-@@ -223,6 +223,7 @@ static int apds9802als_probe(struct i2c_client *client)
- 		return -ENOMEM;
- 	}
- 	i2c_set_clientdata(client, data);
-+	mutex_init(&data->mutex);
- 	res = sysfs_create_group(&client->dev.kobj, &m_als_gr);
- 	if (res) {
- 		dev_err(&client->dev, "device create file failed\n");
-@@ -230,7 +231,6 @@ static int apds9802als_probe(struct i2c_client *client)
- 	}
- 	dev_info(&client->dev, "ALS chip found\n");
- 	als_set_default_config(client);
--	mutex_init(&data->mutex);
- 
- 	pm_runtime_set_active(&client->dev);
- 	pm_runtime_enable(&client->dev);
--- 
-2.43.0
-
+Thanks for a review, Serge ;-)
