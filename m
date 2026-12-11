@@ -1,57 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019502;
-	b=pG6GmUMFYeK8aK9wmciZ+YMHsZsHfLmLh+xu2HzyEIjn7DfW+jRncgpXsFSXnILR5lrQ
-	 ovtADfrcTbJOKz2Qt5u6cmyN0N/U7Z1zcKnivJGdM5bPG2YBuNSINiSVTGt/og6L7EJJO
-	 HhC8Fvarf0VcadVsrucPQsUQtriizvO/6n7ngJr85pFmUNb5wXYnQ8ESFK5QBx9/unko9
-	 NLA0BWMSBFhfT2flKh2/rO4KMa/as/OPwcKbHYIRb+7dLRsLAzEW4ZB04eDNFtvL/lZvD
-	 p7zvDN9jBDxhuILO5O3N1Dml7w11Tku/AD4T4zTt32R3jO3p1I2Fdu0zmBaWvXZQm2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019502;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=X9YU6v2PKPx68uLf4XM8zBApYza3rKaoQ/PMOLTg7uQ=;
-	b=cwQpjPf+FTGzJV9FxnajX8NXLjv0e69ljLZ5LINwO61RVeM6Sy6vVEek4cW+FWypqhYY
-	 hQTiak1vNIJquve1FSb6NJSic1FnVNEEzsE5TtdsGEF2ZjuIfs6JlGEAn/O9BcpLVafZN
-	 Bo2R7O3u3d5qkIXAZ/ucsIIW/VO1+nwgPpOJdIHuw0pT3B5tq6RFt1nq2n7F69jEQmO/M
-	 U6s4WB6r3ATl7mMpikMgiSQAQUuY3efXNA1fR8s3fCfayDfsvOWrtLL4g9zH40vfzFWHK
-	 QRrozBHPppyJzr5ODMxumMcpXQ0rVg9/f5rw0DYj843pYAgMJUh+NnBr/0pq/8MvxUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ON5VzySj;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797019627;
+	b=3y3bkUghzOeFGVLMhso4pIU9zXDUNaeihqXc5TNATVU6ArUHBQEHVvmYPtrrCnMCGLSk
+	 QnAQvOQ8VHYA9Qgpfu5aMw7AjL9zhuNcJuLASF4ZibqwdkjTWaJaPwem0vZ/tI6Jyc9gY
+	 /ABsY8nKU32HTndUoNQHRvnnI09PBuCYjxcBpjIdnR8gnIdxOxgWpSeGKqCmF8Jt+KKtz
+	 0jhdL3ZRXC658/JHIRXOZqkZNTRiY54zgxnuzeXaRGUqhuzwVCryh51r24Tap469+VQeo
+	 /1XcIQatPtu2pZ70p/lin6GO/G2Xxs/0ekUoiOBpVSNump5di35sHYymIMG6KOywBWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019627;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0yHTRuP/GkB75aS3QKlC8GkgaSytZiL5d27KSyp9Z1c=;
+	b=kfTLK5dD/DiLYW+svTYE/gxfLtAeUEapuwi/+JtWK9fAUiUuJUhYbyKgYnfQTE0vKDR1
+	 HaswxSGJnPD98xYucYtqA97W4m0lcsIQnjljb3wtY91NO/WEQB9NjpYKltT3ViIuVxevr
+	 AlGlWeBvIEaO6pDUTfAmwDmATY+r+QiDmmImGyolOabxldh9oUGGlwKW+HPmZX+VNqTYj
+	 b53TFyO6rYGKVhC8SfODo/OsuWl5LCyzEvoUlfaJreI143KUpqFtiCFSsKWSldZTElbws
+	 2EyeZs5A0D5e+hqEIcS408ZNZ8rZasR+t80KLBZyqHwTVomSuDwqKNrvZIfaD7aThRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YQMPWAXK;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RFa7maFJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F098606A31A;
-	Fri, 11 Dec 2026 20:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F098606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D13606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 20:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D13606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ON5VzySj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797019499;
-	bh=/KKfuLVbim28o13SKyAGbHVBGfRChs+Ni0JX3O6cAl0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ON5VzySjO8hSoOwHb5QYNYJiLkB0ybUYXDf8VGrLvWGweRUDT0xjZr++XsRCbYSX7
-	 FilKEvaId+LJMDeldwXS9ZVHNI1mYtv5VK2q3uLhk3qcBHpkm62YpXX/QIZE9zdCEj
-	 98bHN69YjLwirsRheox/nWMn0pywJUezh0k7DP5Sz8oXo4YC7YtgUAaMHUkHYvLrZf
-	 Gfst+lFhT4FM+QJMm6MfjmOCTbhbpveq7QHtSPiSQVMBiE22vWShlfzEPLHd5fUMK7
-	 qU2scUin5JrSuR/1dclaY4la5cvrpp9HxM4le8wvK2DocepOnhKcYA6r/IYkdwlsVg
-	 VcGPPFopo8T9g==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E7A2E17E0223;
-	Fri, 11 Dec 2026 21:04:58 +0100 (CET)
-Message-ID: <2d87b070-a640-49b1-8fd4-dbc575c45eb0@collabora.com>
-Date: Fri, 11 Dec 2026 22:04:58 +0200
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YQMPWAXK;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RFa7maFJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797019625;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0yHTRuP/GkB75aS3QKlC8GkgaSytZiL5d27KSyp9Z1c=;
+	b=YQMPWAXKghJ4Hne5ockFOvRo0lCipB9fRRkRFoPNjZEZsg8qy4yp3O9dQGnqiY+DZFz5OO
+	CJCbQ1dE5w1foqF9Os9I81cPFcyTChJSVzU2xRN0EFqGZKXujFhDmRWe0hrWPGFHKa9MUx
+	+ZNDk+uNX2FAdnGsI8KA7EC6yfdh6iw=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-611-9olxwuyZPV6z0lsN8siLZg-1; Fri, 11 Dec 2026 20:07:03 +0000
+X-MC-Unique: 9olxwuyZPV6z0lsN8siLZg-1
+X-Mimecast-MFC-AGG-ID: 9olxwuyZPV6z0lsN8siLZg_1797019622
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so2036956eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 12:07:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797019622; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EpQeKrmPXs1Kg6eqNGfFMzqU9YyKG9p8WWiiaeiIKOGeMTCpJ4ZQKNE5hcg7zEWfxM
+         DEJBQ1naM1M1OOBGRiVLlo6MfpZyuPOCu5AEcmMnJQSsmMZG2K1uW4HFlc7JHBzxaukA
+         PQoaIuUGJHQnnRYpYaghAeZ8jsIwKfZ2xd/dLhazGVHaC/ltqLBwgKxHoip1gPhlpcNn
+         IcyfG6eGttAjyCQK63YCzoYAeA0ynUqXHW/fXStRNUUO5VW+m9Y2XM/t/sDWl6tgaxwQ
+         V1FrJmGYlud7xHFMvXkJaqtgc4VFPfmt4xrGZDYGaO9Ie8ETcJF4qfvIiAhRP+3hWjpa
+         atdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0yHTRuP/GkB75aS3QKlC8GkgaSytZiL5d27KSyp9Z1c=;
+        fh=nTk6BsG71iQZF3hY6QXjp5S/fXNm98YiHr3QjMd2HwU=;
+        b=kdq8XWkz6pSLQR8W5YUS23PrBZ4S/ELJj6rK1HVr/1rInUGlF7u96UH/senvbe3xr8
+         9HoFo4SLFJTk7UwlwKc4Li9NTEj9nZFvur7cDWNVe0ahNyx90aWGBcn80pSiu44A8y8a
+         vIQubmwo22LM1LSZ8y8FRwZuonlZygS0T6A1DqIbwtgqg6y2vmohbD2LGcJUUqLg2gCq
+         hUeLe2x8CmQv3dbdNKRcWM1g7auVShLkqO6LLv1ODpzUp0+LioxFxtHsuyglCAlTRJl3
+         A3QgE/PwuVyq/6qmph6awswB7Q4/VS8mdrMY/NJvi4aw8ZGPrT6stRLktt2VGwmZT7Om
+         hNaQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797019622; x=1797624422; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0yHTRuP/GkB75aS3QKlC8GkgaSytZiL5d27KSyp9Z1c=;
+        b=RFa7maFJc/+hH7hx10gEBV+PRNOmVajsQu/PjPoELn85MC7yi7tDFjex24GpGU1aBl
+         9wDXiO/cpQrkN9+GDirgKYb9ZScx8IX/x7FVPpNf+x+fUppeacScGcvWMpWTmUAQt82Y
+         IeERZFWrfk/YDSP9Bj8r0SdiFp+wOmghxeW7dMvx97tedLF7kX+Xyr4ZxKxDBokWPHNT
+         TykS/FbCfboLOMed2/fwxBJm62J7Yg5MEOui8PwvtF+NtjWE+FbDzjMzMBkbe6FYiKbb
+         PdGZ4ee2ifaDXAwBs1cQRRROAlxNsWpqIM/ajbuDjQitOzQnbKOSofChvtO1bYka0396
+         BKbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797019622; x=1797624422;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0yHTRuP/GkB75aS3QKlC8GkgaSytZiL5d27KSyp9Z1c=;
+        b=ScObsqdbvTEJhPB2Ve7NlC//EGw8+zArq3P9YfUwXwwPi7SJkxm9LQJ9D5tJgspsHk
+         kstUY4fW4OR8oyR3xPssmnlz1e7t+dBnoEfCohcHHPItOxJjLlhlRq6sU2cGKOujT5LP
+         fY202cZSjeO3NlNuMtZn0fEF2IFTrmd8EX95MDj9e318vttMyvJB8rrY5w6goCREerHX
+         iqbZb3aP37jjNrFVtQ2uBK1KsEmyWllmKMcTpG4L+jOyNDuJa2SGaxdCeqEtlJ4yGd5U
+         ZCbj06popLbDBJm6OVxsbnimjSmbLUU2DV95nR2fK+M6l0kYedqzZPkvqUW0FLGyWKdV
+         ZR7A==
+X-Forwarded-Encrypted: i=1; AL+hErGbRGQ08eyjsbzq9eTc7gTc2iEMt9IeFxe+dsiiRRoRBG22bLIDzLhVFE93duf76BvC3mhyzgsLTLMpx/I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNRHy9FgUQKGGWA6C2lBjZo4U0p+/0JqINuNrieCBWyO5ir7xW
+	gXQ20n6YFYWK34q7semSpN7QJPEbYae6Wq3cpAl96CPgIIUmR7Zqe6/eDpHkRaPtCQex2S2WyWz
+	zQptQj2HsGlJm/Zy1XqtmU0AouC45cPcq6WWNfaKB6bHKquxEIvXZATxuVKUa53o7esLi0DJ6LP
+	uIYZNkrG0Q5eiWy84f/4Dn2lTioT7tY3Di1HA9rZ5SSf3ijwJKnF0=
+X-Gm-Gg: AZFdTZeP9GHqNYIUHOhF8qamk3z7sKZP407CWOYfQzv7FVQwgKi2JyG1A4KCoHNXeBy
+	YxokaVjzueE/kLQoT7LzP7T6yt0b7WHbH1I/q3hgyEhRqcnPgUbZFKtKsNOvop0d55z4/HFSpkN
+	GF4wl5oEyaZYsk88XZBIp8FaCXdy4GkcnlFCFfZHA3Hkx8lXLqJHQ4/Bnm
+X-Received: by 2002:a05:7300:4355:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389e35d918cmr4458824eec.16.1797019621577;
+        Fri, 11 Dec 2026 12:07:01 -0800 (PST)
+X-Received: by 2002:a05:7300:4355:b0:386:c6f9:b56d with SMTP id
+ 5a478bee46e88-389e35d918cmr4458792eec.16.1797019620916; Fri, 11 Dec 2026
+ 12:07:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,146 +124,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/bridge: synopsys: dw-hdmi-qp: set up DDC before the
- shared IRQ
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, dri-devel@lists.freedesktop.org
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <5C81731F-C3C5-4F56-AB41-DE5F51C0F18A@stu.pku.edu.cn>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <5C81731F-C3C5-4F56-AB41-DE5F51C0F18A@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com> <M1b2AVfimC8OSBbYpkNVSsTW3sntu2Gu3Umd@talkjune.com>
+In-Reply-To: <M1b2AVfimC8OSBbYpkNVSsTW3sntu2Gu3Umd@talkjune.com>
+From: Alexander Aring <aahringo@redhat.com>
+Date: Fri, 11 Dec 2026 15:06:47 -0500
+X-Gm-Features: Aa3M54oGx0tukrPiaLFmqwI6X9Nx6_Fe5G31zK-DU1JOU2uNxpZhUcSFNC7-h94
+Message-ID: <CAK-6q+hpU10ufBFtpVYdD_mqkb-s2AcUDk09FQqsZM0ggs_tiw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dlm: check the slot count of a status reply
+ against its length
+To: Mar Dominguez <mar@talkjune.com>
+Cc: David Teigland <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/8/26 2:25 PM, Yuanfu Xie wrote:
-> dw_hdmi_qp_i2c_adapter() adds the DDC adapter before it stores the
-> driver data: devm_i2c_add_adapter() is at
-> drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c:524 and hdmi->i2c = i2c at
+Hi,
 
-Please drop redundant/useless information from the commit messages.  The path is
-already obvious from the diff itself, while the line numbers are not relevant at
-all, as the code is evolving by a large margin.
-
-> :531 (master 292ac9b693fa).  devm_i2c_add_adapter() registers the
-> adapter with the i2c core and sysfs before it returns, so a transfer can
-> reach dw_hdmi_qp_i2c_xfer() while hdmi->i2c is still NULL.  The same
-> window covers the interrupt path: dw_hdmi_qp_bind() requests
-> dw_hdmi_qp_main_hardirq() with IRQF_SHARED at :1143 but does not create
-> the adapter until :1176, and the handler loads hdmi->i2c (:1052) and
-> stores i2c->stat (:1057) on every interrupt on the shared line.
-> 
-> An i2c transfer in that window runs dw_hdmi_qp_i2c_xfer() with hdmi->i2c
-> NULL: it loads the pointer (:423) and locks &i2c->lock (:445), a read
-> through the NULL pointer, and the transfer task dies in the Oops.  Trace
-> from a v7.3 KASAN test kernel with an unmodified dw_hdmi_qp module built
-> out of tree; the transfer came from a second CPU while the bind thread
-> was held for 1.5 s right after i2c_register_adapter() by a kretprobe
-> test module:
-> 
->  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->  Read of size 8 at addr 00000000000007b0 by task dwqp_trig/79
->  CPU: 1 UID: 0 PID: 79 Comm: dwqp_trig Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   __mutex_lock+0x109/0x1500
->   dw_hdmi_qp_i2c_xfer+0x1a9/0x9c0 [dw_hdmi_qp]
->   __i2c_transfer+0x268/0xcd0
->   i2c_transfer+0xcf/0x160
->   dwqp_trig_fn+0xf4/0x150 [dwqp_trig]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 00000000000007b0
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-I don't think there's any value in providing stack traces for instrumented code,
-at least not in the commit description.  dwqp_trig_fn() is not part of the
-mainline kernel, this is presumably coming from your test module.
-
-Also, DDC traffic from DRM itself cannot happen before the bind completes, since
-the bridge connector gets initialized only afterwards in the platform driver
-(see dw_hdmi_qp_rockchip_bind()).  The only remaining path is userspace via
-i2c-dev within a tiny window, so this is hardening rather than a real-world fix.
-
-> 0x7b0 is the address of the lock-magic word: &i2c->lock sits at offset
-> 0x758, right after the embedded i2c_adapter (its size is in R12 in the
-> Oops), and the magic check reads 0x58 bytes into the mutex.  On a kernel
-> without KASAN the same lock operation faults in __mutex_lock() and the
-> transfer task is killed by the Oops.
-> 
-> Set hdmi->i2c before the adapter is added and clear it again in the
-> failure path of devm_i2c_add_adapter().  Create the DDC adapter before
-> dw_hdmi_qp_bind() requests the shared interrupt, so that neither a
-> transfer nor the hardirq handler can run against a half-set-up adapter;
-> the error handling of the moved call is unchanged.
-> 
-> Fixes: 5bd0d8e687bf ("drm/bridge: synopsys: Add DW HDMI QP TX Controller support library")
+On Wed, Dec 9, 2026 at 6:50=E2=80=AFAM Mar Dominguez <mar@talkjune.com> wro=
+te:
+>
+> dlm_slots_copy_in() takes rf_num_slots from the low nodeid's status
+> reply, which receive_sync_reply() copied into ls_recover_buf, and walks
+> that many struct rcom_slot entries after the rcom_config without
+> checking them against the reply's h_length.  rf_num_slots is a 16-bit
+> value from the wire, while ls_recover_buf is DLM_MAX_SOCKET_BUFSIZE
+> (4096) bytes, room for 251 slots.  When no listed slot matches a member,
+> the search for that member reads every entry: a reply that claims more
+> slots than it carries reads past the message, and one that claims more
+> than 251 reads past the end of ls_recover_buf, up to about 1 MiB with
+> 65535.  If an entry there holds a member's nodeid, the 16 bits after it
+> become that member's slot.
+>
+> In addition, dlm_slots_copy_in() previously read rf_generation and
+> updated ls->ls_generation before checking that h_length covers struct
+> rcom_config or validating num_slots and the slot array length.  Because
+> dlm_recover_members_wait() ignores the -1 return value of
+> dlm_slots_copy_in(), a truncated or malformed reply could overwrite or
+> zero ls->ls_generation even when rejected.
+>
+> receive_rcom_status() sends a struct rcom_config and as many slots as it
+> counts in rf_num_slots, so a reply from a correct node always carries
+> them.  Check that h_length covers struct dlm_rcom + struct rcom_config
+> before reading rf fields, and validate num_slots and the full slot-array
+> length before updating ls->ls_generation.  h_length itself was checked
+> against DLM_MAX_SOCKET_BUFSIZE when the message was received.
+>
+> Found and written with an LLM coding assistant.  Tested with KUnit
+> tests on UML with KASAN that pass crafted status replies to
+> dlm_receive_rcom() and then call dlm_slots_copy_in() as
+> dlm_recover_members_wait() does.  On the unpatched tree a reply that
+> claims 252 slots triggers:
+>
+>   BUG: KASAN: slab-out-of-bounds in dlm_slots_copy_in+0x39f/0x680
+>   Read of size 4 at addr 0000000080417000 by task kunit_try_catch/28
+>   ...
+>   The buggy address belongs to the object at 0000000080416000
+>    which belongs to the cache kmalloc-4k of size 4096
+>   The buggy address is located 0 bytes to the right of
+>    allocated 4096-byte region [0000000080416000, 0000000080417000)
+>
+> With this patch that reply is rejected, as are replies truncated before
+> struct rcom_config, replies with zero slots, and replies that claim a
+> slot more than they carry, leaving ls->ls_generation unchanged; replies
+> that carry their slots, up to the 251 that fill ls_recover_buf, give
+> each member its slot as before.  Not tested on a running cluster.
+>
+> Fixes: 757a42719635 ("dlm: add node slots and generation")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 13 ++++++++-----
->  1 file changed, 8 insertions(+), 5 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> dw_hdmi_qp module built out of tree from unmodified v7.3 source (the
-> test kernel does not build this driver): an i2c transfer to the adapter
-> from a second CPU while the bind thread was held for 1.5 s right after
-> i2c_register_adapter() by a kretprobe test module produced the report
-> above in 3/3 runs.  With this patch applied the same test gave no report
-> in 1/1 run and the adapter registered normally once the bind continued;
-> the negative-control module was built from an earlier copy of this patch
-> whose only difference is two explanatory comments.  checkpatch --strict
-> is clean.  The bind order is the same on master 292ac9b693fa, where the
-> patch applies.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> index cfd1b18c06e6..8242b8096a7c 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> @@ -734,14 +734,16 @@ static struct i2c_adapter
->  
->  	i2c_set_adapdata(adap, hdmi);
->  
-> +	hdmi->i2c = i2c;
-> +
->  	ret = devm_i2c_add_adapter(hdmi->dev, adap);
->  	if (ret) {
->  		dev_warn(hdmi->dev, "cannot add %s I2C adapter\n", adap->name);
-> +		hdmi->i2c = NULL;
->  		devm_kfree(hdmi->dev, i2c);
->  		return ERR_PTR(ret);
->  	}
->  
-> -	hdmi->i2c = i2c;
->  	dev_info(hdmi->dev, "registered %s I2C bus driver\n", adap->name);
->  
->  	return adap;
-> @@ -1311,6 +1313,11 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct
->  	dw_hdmi_qp_init_hw(hdmi);
->  
->  	hdmi->main_irq = plat_data->main_irq;
-> +
-> +	hdmi->bridge.ddc = dw_hdmi_qp_i2c_adapter(hdmi);
-> +	if (IS_ERR(hdmi->bridge.ddc))
-> +		return ERR_CAST(hdmi->bridge.ddc);
-> +
->  	ret = devm_request_threaded_irq(dev, plat_data->main_irq,
->  					dw_hdmi_qp_main_hardirq, NULL,
->  					IRQF_SHARED, dev_name(dev), hdmi);
+> Signed-off-by: Mar Dominguez <mar@talkjune.com>
 
-This is potentially introducing additional issues (see Sashiko's report), i.e.
-the adapter is now live without an IRQ handler both at bind and unbind time.
+Acked-by: Alexander Aring <aahringo@redhat.com>
 
-Cristian
+Thanks!
+
+- Alex
