@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964790;
-	b=USSdjgBxsJ3Jv1TyqNUwna4Kz/K4Xli0oKhHqd1qV3qBWQccEB2xXs2s7+8qod5lXfq4
-	 qvIHnDCXMDs2QYalfH4WHbeZJNwAxmHj1qFy/mitvmp3rZP0jc6v4to2ytFchZ7D1L7zv
-	 yXMumsLfa+OVoZrdGcHf4b8xtGvfI4RpMyrEyYZj6LX7DwxhzdMg8Gtarhgb8P7Q5aUIu
-	 M3GWBsL0KfGnAGkgQlPxalEx7R9Ii2tu/dayV77UmJiE6gz761VB7tSL75XnX55w+OcFE
-	 /5g5ROsFoyaq9B1LcQ8g4zPddN+NohnTRMPKOzdqlqMA0ckzZe4t7RxFeoFn2wadDfA==
+	t=1796964795;
+	b=f2Kob9v4oKaX6QuIeF3iw2IhiXjJAnsLKm4ARXWTsNCbxDncr+j0tuMAgpTqvQXaE4nw
+	 lYPVJmdc4umRDzNlNPKnyidajQXsMqyqqUm3OuyUIOTyaWjvxLa/Cp3T80k4rUySEfAd4
+	 5PoGwGGl6BTHhrSHGFow6sbPGOuZQN0D6IDUAWvmB3sqNrkE61Ob4c8wa3TwvLQpbcMRk
+	 j9TIbIH3p7NnBrGfIcGYHCm/uRlOGqtHlno2HHnMzYKW70HoeUfoHwRHlcyiX4m5nK2xW
+	 NCBAkw7q/yaCOwYlzx9v9JNt0K0azxQlKZmM9zADPrfDImI/dta50ynMlJQowHHsqqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964790;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=k5tqhxNy5ysr70O+D8RQDMJfDr7piwmhYlHv5WakDHs=;
-	b=2hkbkmquyVLWn49rdw54mK3eQKKRHjnRB+kgXX5mNlZRXNPCk4ePzwFtTnGiHeRAznTo
-	 2dSxUvkxGRyoA3hOkZvY37Wu3YKQygHGNe4lxDHCq5yb86AM0ZdcMr/32YkekJ+X9nXfY
-	 aPStRxIbFWhK6zQRV/c1asIkPNqRh4YJi7zLxXCowWrijXzQVHyKETMHn/G6eWDX3z5dJ
-	 XzJbDi183nVedWNsgtHdxjK19sLRE+s2sqcirE9/5Vtle7m9HFDbwYHzYkzt4x6tZ5PYp
-	 1sUOx1mOLERfeRCFy5pnTxuPF2/Nr0p+CttZlPAYtKTXu0ZR4BEfNu6agYoSX9KUFRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964795;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
+	b=GL9hfaXHeBsBAtQ4tbMPo8spurJ+Rr2pW0jKMT/J7pQoM8rirkWEmlWQRLMaOtUxgHb0
+	 7LFCvvI/4gG0hKARQaknH2iu6b/EGRmEnwCEs+a1eFtWOHBGbTaQ2eDiIZ9Xbnl+dJk65
+	 1bU+Vhqj3Pl0DxhiXv7F65sORF7Ed+NoeG2jq0qiVlwdQDVwpgES8NGVCpgb/8Yk4EK+x
+	 pmxAofiVkJvGYKudVYzmdCoSSDISs0BlcVy6ENBejEsbkd6poxKQhYvZib1OAXMDa1XtU
+	 Le85rHVlEI7inJgkCdUUMZGXkcDSCoeXm+WZ7u7pzBDOh3yxMwRTWR04DBRtHRi0DWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=spCjK3fa;
-	arc=none smtp.remote-ip=109.224.244.16
-Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=sAgBU3bd;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21535606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21535606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F785606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 04:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F785606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=spCjK3fa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796964788; x=1797223988;
-	bh=k5tqhxNy5ysr70O+D8RQDMJfDr7piwmhYlHv5WakDHs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=spCjK3fajx62EV4fPYkr7t6LFWLj2kPIAxKXf9UE59n+wfFGH/HTuF7XPbXj1rQ/Z
-	 iIRRTilnTP44vsZMrlsiJfuEBlb1tuB3vkk/qsXsJg0xmJO/+KAIYX0P2wdgBAlB64
-	 UnXDHpzgO/rOHN5qsEIOqE2LTJJN4XCV5cL5s4nVhnd6VuZD4Qw31iPQ22/grYakJl
-	 vuFl/vraW0Su+s5Luo4ypS6Vp1ak9JKToYf5d7dDGWEVK1gI43AD9xU8WkXw08Pzb3
-	 qZ6z4AflhLuhylbhSZFIHA3Axb+7kRlCUN36USb+eNOqzvkdZ7itNJt8AGBZnY6O3F
-	 YVwlxPCK251wg==
-Date: Fri, 11 Dec 2026 04:53:01 +0000
-To: "j@gnu.org" <j@gnu.org>
-From: Scott Wells <gscottwells@protonmail.com>
-Cc: "tzimmermann@suse.de" <tzimmermann@suse.de>, "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>, "mripard@kernel.org" <mripard@kernel.org>, "airlied@gmail.com" <airlied@gmail.com>, "simona@ffwll.ch" <simona@ffwll.ch>, "robin.clark@oss.qualcomm.com" <robin.clark@oss.qualcomm.com>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across restore, hotplug and pan
-Message-ID: <yKgOejz9xMMf4TSFg4JImQjsWZbEaXTD2H6DhBrxN0reUgwPgdG7c5FTt6kfmxbFhK7uNmRKsl7Kc7OavS-LQAxkqv7c6wEpXXpOQ5sb2mM=@protonmail.com>
-In-Reply-To: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com>
-References: <CV2Njm3wqTLeAsIZWEetxayGjYbUTDFRF7lE3IvQHY03GT9XP763niFFa6-N-3YbDrH-Z5i3Vb_eQ-eg4UKhwwWArayW_cenGEs_e_grLQU=@protonmail.com>
-Feedback-ID: 4313314:user:proton
-X-Pm-Message-ID: 264da01cd3507a9ccdf45096c6351cd1eaa750af
+	dkim=pass (1024-bit key) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=sAgBU3bd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1796964734;
+	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=sAgBU3bdDblZNjtkbDJ4z8yBaAVBUm+l4eTp5x2f6GUTDyx8QYPRAZdM0Tc3OI92V
+	 V/Q/SMe2K4BLYlK9bL/97uGJuS1rys8Efk75SOKRX7WmTAT6RvSoTNkL1yF2MF/IsA
+	 2E9xdSd6BT1crPp3jJNMKeKMMxFRjDzniRq+Q89M=
+X-QQ-mid: esmtpsz18t1796964729t8fd577d5
+X-QQ-Originating-IP: fTqulPf5pxTcQqLYZJDUC/y3x/9SC5QCLb/s2KgG+4I=
+Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 12:52:07 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 11983653415504330521
+EX-QQ-RecipientCnt: 12
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	stable@vger.kernel.org,
+	Simona Vetter <simona@ffwll.ch>,
+	nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>
+Subject: [PATCH] drm/nouveau/uvmm: reject OP_MAP_SPARSE overlapping same-job OP_UNMAP
+Date: Fri, 11 Dec 2026 12:51:37 +0800
+Message-ID: <9AFF213AF8BB1CEC+20261211045137.2865420-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,128 +76,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: M5ksmywBLdRIkJXXMa7frjxPtijzDJEWNsmxPfJDDF56Lz6jYZy3G7GV
+	4QDO4guNsjWCSgAdu6yrYoe2MchIWL5+wo9GwsLBPdWBd38orRS7cPNM+rUOLheD+vtP8wo
+	53xbsphgLz7Q9J+PF0X+iX3dOyTQPv7pGeTid1fPxyNpTveb9Y3evuIaAQ4h7F04IQ6zukm
+	9lT/ghLGNBwRrEG0SCAflp7erIJ7LQxXGS033RS/w1MbhyiHAE8b04TVK8V1MsKTWNS6fkZ
+	yMAvrZCe6r/A6rgMyQtAldIB+blQgElzp8uaf4G198Ps/BGrJ+oXCqgrYj74Q7FKhs454ju
+	uK+SVg4Nrmn1LEzAWUmAMnLDu+HgAk7xNhbksF8RVDEeRsSQhYoXIUCiZKLvZmwrhcXo46K
+	Cv1oLbswzqTIpdmKhh2OPSZllrmUJvCYlvXhWWpzdyzG/Cn4BltoyUaWvttvKb0hkviDNG9
+	4qoFhJG4f8XbrO9FeZBHBoE8PzaNAFK/z6pBGcHEgDNRwVyWnQltfFaARlQ3IkOxuW6qY7/
+	EZ0feY2NMmwCe+TyxF3ySI8p7s3GPJOMncfichyBcbfuVhiE8BWUEvs7M2ej61aTZUaCmq8
+	yLLn8IQ3jyrRF2r9Xgt0++im1t9jmBKny2s/9427hHUxKi1D01RfmsSi9e4qECSp6xqxCdk
+	+Cth62s0bg4n0edAgS3pdI+5JuCI1C40jZm07oTC5RpFwbyd5QkIpkgEU5lQmzw+9pwJ4WN
+	+DdJ7eAwvNc4hB/qpyqG2RcQ6r3RAwmGts0p8gEujnO7hiRqapC0uzUbru6JpCFy9mdlore
+	0QtU5AdSZldWefB2C4EolQbBA0qYVd+mZ8TbzqfFRfHGNkdz40T7vAWuEkk2VQn41CFIMRE
+	sAAiV7xxFDGO2diBLBGluMPcAkQlm9dw7+Ily7FyxL3rKaZGqA1KpnSEv4ErIesvokwUxlK
+	6ZMRrK0BlmvMyHHF7xms0IbZC5cM6TVdEE0QvOv3pzqQAH0lmoaxE4gHLU2ftw2z+1h6DBR
+	BOg6qS83wBbhAzs3r6
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-Hello Anush and DRM maintainers,
+In nouveau_uvmm_bind_job_submit(), OP_UNMAP removes the target GPUVA
+from drm_gpuvm immediately, while deferring the raw hardware unmap
+nvif_vmm_raw_unmap() to run() and page table teardown
+nvif_vmm_raw_put() to cleanup(). In contrast, OP_MAP_SPARSE
+synchronously marks the range sparse via nouveau_uvmm_vmm_sparse_ref()
+during submit().
 
-A follow-up to my earlier GTX 1060 reproduction on Pop!_OS
-7.2.15-76070215-generic with NVIDIA 580.178.04: I restored
-modeset=3D1 fbdev=3D1 by reloading nvidia_drm and sampled DRM state
-while the device descriptor remained open, as well as after close.
-The desktop remained on Intel during the test.
+When a single VM_BIND job contains an OP_UNMAP followed by an
+overlapping OP_MAP_SPARSE, drm_gpuvm_interval_empty() already sees an
+empty range, allowing OP_MAP_SPARSE to overwrite a covering PDE with
+NVKM_VMM_PDE_SPARSE (ERR_PTR(-EBUSY)). When run() subsequently executes
+the deferred OP_UNMAP, nvkm_vmm_iter() dereferences that sentinel PDE
+as a struct nvkm_vmm_pt and causes a general protection fault.
 
-After explicit sysfs framebuffer powerdown (blank=3D4), the two
-configured CRTCs remained enable=3D1 active=3D0. Opening card1 with
-os.open(..., os.O_RDWR) did not change that state at the open
-snapshot. After os.close(fd), both were enable=3D1 active=3D1; the
-sysfs blank value remained 4 throughout. No explicit modesetting
-ioctl was issued. The other CRTCs remained disabled/inactive.
-Kernel taint was 12289 throughout.
+Across separate jobs, bind_validate_map_sparse() already prevents this
+by waiting for any in-flight job with an overlapping OP_UNMAP to
+complete. However, it does not check preceding ops in the *current* job,
+which is not yet on sched->job.list.head and cannot wait on itself.
 
-This is consistent with the last-close restore mechanism discussed
-in the thread. It is not a runtime call trace; concurrent events
-have not been excluded. My explicit sysfs blanking procedure is
-still distinct from the automatic fbcon blanking experiment.
+Check preceding ops in the same job inside bind_validate_map_sparse()
+and return -EINVAL if an OP_MAP_SPARSE overlaps an earlier OP_UNMAP.
+This mirrors both the VA-range overlap check already used for cross-job
+OP_UNMAP in bind_validate_map_sparse() and the existing handling of
+dirty sparse regions, which waits across jobs in
+bind_validate_map_common() and returns -EINVAL within the same job in
+nouveau_uvmm_bind_job_submit().
 
-Three ordinary application launch sequences (Proton Mail, Heroic,
-and Noita through Heroic/Proton) also reactivated the outputs after
-explicit blanking. Actual app device access has not been traced.
-Explicit blanking with Proton Mail still running reduced sampled
-NVIDIA power from 27 W/P0 to 9 W/P8 (35 MiB unchanged), and the
-monitor reported no signal.
+Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+Found during fuzzing with a tool built on top of Syzkaller.
+We mannually wrote PoC and tested the bug is still present
+in the latest nouveau code and confirmed the fix is valid.
 
-With nvidia_drm reloaded using modeset=3D1 fbdev=3D0, all CRTCs stayed
-disabled/inactive through the same open/close test and application
-launches. The Intel console, NVIDIA-exclusive dual-monitor desktop
-and a CUDA smoke test worked with this runtime workaround.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+CPU: 0 UID: 0 PID: 9526 Comm: kworker/0:4 Not tainted 7.1.0 #47 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: nouveau_sched_wq_9865 drm_sched_run_job_work
+RIP: 0010:nvkm_vmm_iter+0x7b5/0x21b0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:572
+Code: df e8 3f 1e 38 fc 4c 89 3b eb 0c e8 f5 7a c9 fb eb 0d e8 ee 7a c9 fb 4c 8b b4 24 98 00 00 00 49 8d 5e 20 49 89 df 49 c1 ef 03 <43> 80 3c 2f 00 74 08 48 89 df e8 1c 1d 38 fc 48 8b 84 24 e0 00 00
+RSP: 0018:ffffc9000a82f1e0 EFLAGS: 00010202
+RAX: ffffffff85f8562b RBX: 0000000000000010 RCX: ffff888123d30000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000006
+RBP: ffffc9000a82f428 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffffbfff1f7cc7f R12: ffffc9000a82f324
+R13: dffffc0000000000 R14: fffffffffffffff0 R15: 0000000000000002
+FS:  0000000000000000(0000) GS:ffff88826273e000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f3b78a20d58 CR3: 000000011ccb4000 CR4: 0000000000752ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ nvkm_vmm_ptes_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:710 [inline]
+ nvkm_vmm_raw_unmap+0x12b/0x150 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:1878
+ nvkm_uvmm_mthd_raw_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:444 [inline]
+ nvkm_uvmm_mthd_raw drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:483 [inline]
+ nvkm_uvmm_mthd+0x2fb9/0x43e0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:503
+ nvkm_ioctl_path drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:278 [inline]
+ nvkm_ioctl+0x341/0x810 drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:300
+ nvif_object_ioctl drivers/gpu/drm/nouveau/nvif/object.c:46 [inline]
+ nvif_object_mthd+0x2fb/0x420 drivers/gpu/drm/nouveau/nvif/object.c:127
+ nvif_vmm_raw_unmap+0xf4/0x130 drivers/gpu/drm/nouveau/nvif/vmm.c:172
+ nouveau_uvmm_sm+0x6a6/0x830 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
+ nouveau_uvmm_bind_job_run+0xbf/0x130 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
+ nouveau_job_run drivers/gpu/drm/nouveau/nouveau_sched.c:350 [inline]
+ nouveau_sched_run_job+0x67/0xc0 drivers/gpu/drm/nouveau/nouveau_sched.c:364
+ drm_sched_run_job_work+0x905/0xd00 drivers/gpu/drm/scheduler/sched_main.c:1268
+ process_one_work kernel/workqueue.c:3314 [inline]
+ process_scheduled_works+0xa83/0x14c0 kernel/workqueue.c:3397
+ worker_thread+0x932/0xe20 kernel/workqueue.c:3478
+ kthread+0x38d/0x480 kernel/kthread.c:436
+ ret_from_fork+0x4f9/0xb50 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
 
-The earlier visual corruption did not recur after module reload,
-even with fbdev=3D1; I am treating that symptom separately. There
-has been no intervening fresh boot, candidate kernel runtime test,
-patch test or kernel call tracing. This is corroborating evidence,
-not a Tested-by result.
+ drivers/gpu/drm/nouveau/nouveau_uvmm.c | 32 ++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
 
-System76 issue: https://github.com/pop-os/linux/issues/494
+diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+index 2026fe6b48c6..760a73bb2ee3 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
+@@ -1081,13 +1081,33 @@ bind_validate_op(struct nouveau_job *job,
+ 	return nouveau_uvmm_validate_range(uvmm, op->va.addr, op->va.range);
+ }
+ 
+-static void
+-bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
++static int
++bind_validate_map_sparse(struct nouveau_job *job, struct bind_job_op *cur_op)
+ {
++	struct nouveau_uvmm_bind_job *cur_job = to_uvmm_bind_job(job);
+ 	struct nouveau_sched *sched = job->sched;
+ 	struct nouveau_job *__job;
+ 	struct bind_job_op *op;
+-	u64 end = addr + range;
++	u64 addr = cur_op->va.addr;
++	u64 end = addr + cur_op->va.range;
++
++	/* Reject creating a sparse region overlapping a preceding OP_UNMAP in
++	 * the same job: OP_UNMAP defers raw page table teardown to run() and
++	 * cleanup(), while OP_MAP_SPARSE synchronously marks PDEs/PTEs sparse
++	 * during submit().
++	 */
++	list_for_each_op(op, &cur_job->ops) {
++		if (op == cur_op)
++			break;
++
++		if (op->op == OP_UNMAP) {
++			u64 op_addr = op->va.addr;
++			u64 op_end = op_addr + op->va.range;
++
++			if (!(end <= op_addr || addr >= op_end))
++				return -EINVAL;
++		}
++	}
+ 
+ again:
+ 	spin_lock(&sched->job.list.lock);
+@@ -1110,6 +1130,8 @@ bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
+ 		}
+ 	}
+ 	spin_unlock(&sched->job.list.lock);
++
++	return 0;
+ }
+ 
+ static int
+@@ -1171,7 +1193,9 @@ bind_validate_region(struct nouveau_job *job)
+ 		switch (op->op) {
+ 		case OP_MAP_SPARSE:
+ 			sparse = true;
+-			bind_validate_map_sparse(job, op_addr, op_range);
++			ret = bind_validate_map_sparse(job, op);
++			if (ret)
++				return ret;
+ 			fallthrough;
+ 		case OP_MAP:
+ 			ret = bind_validate_map_common(job, op_addr, op_range,
+-- 
+2.43.0
 
-Thank you,
 
-G. Scott Wells
-
-
-Sent with Proton Mail secure email.
-
-On Thursday, December 10th, 2026 at 2:31 PM, Scott Wells <gscottwells@proto=
-nmail.com> wrote:
-
-> Hello Anush and DRM maintainers,
->=20
-> I reproduced the blanked-output reactivation behavior on physical
-> NVIDIA hardware. This is a corroborating observation on an unpatched
-> kernel, not a test of your proposed correction.
->=20
-> Environment:
-> - Pop!_OS 26.04, kernel 7.2.15-76070215-generic
-> - Proprietary NVIDIA driver 580.178.04, GTX 1060 6GB (10de:1c03)
-> - Intel UHD 770 (8086:a780), Core i7-14700K, MSI MPG Z790 Carbon WiFi
-> - nvidia_drm modeset=3DY, fbdev=3DY
-> - Two NVIDIA DisplayPort outputs, 3840x2160 at approximately 60 Hz
-> - COSMIC exclusively on Intel; all virtual consoles mapped to Intel
-> - No NVIDIA DRM clients or checked device consumers reported before
->   the controlled test
->=20
-> After verifying that fb0 and card1 belonged to the NVIDIA device, I
-> requested framebuffer power-down:
->=20
->     echo 4 | sudo tee /sys/class/graphics/fb0/blank
->=20
-> Both enabled CRTCs became inactive. I then opened and closed the DRM
-> primary device without issuing explicit modesetting requests:
->=20
->     python3 -c 'import os; fd =3D os.open("/dev/dri/card1", os.O_RDWR); o=
-s.close(fd)'
->=20
-> Debugfs state (/sys/kernel/debug/dri/1/state):
->=20
->                         before open/close    after open/close
->     crtc-0 enable              1                    1
->     crtc-0 active              0                    1
->     crtc-1 enable              1                    1
->     crtc-1 active              0                    1
->=20
-> The framebuffer sysfs blank value remained 4. Kernel taint remained
-> 12289. The outputs became active without an explicit unblank request.
-> The sysfs blank value is not an independent TIOCL_BLANKEDSCREEN
-> measurement; my test differs from the automatic fbcon blanking test.
-> State was sampled before and after the open/close pair, not between
-> those operations.
->=20
-> The NVIDIA device had previously been detached and reattached during
-> this boot. I have not yet repeated the test following a fresh boot,
-> traced the kernel call path, or tested the proposed patch.
->=20
-> The available System76 candidate (85665d8) still uses the older
-> DRM helper layout. Its unforced framebuffer restore calls the ordinary
-> modeset commit, which passes active=3Dtrue on atomic drivers, without
-> checking the previous blanking request. The candidate has not been
-> booted or runtime-tested.
->=20
-> I would be interested in testing a revised correction on this hardware.
-> Please let me know if additional measurements would be useful.
->=20
-> Regards,
->=20
-> G. Scott Wells, Security+, A+
-> Senior Systems Engineer =E2=80=94 Enterprise Endpoint & Directory Service=
-s
->=20
-> Savvy Mac Systems, LLC
-> Cross-platform systems engineering (Windows =C2=B7 macOS =C2=B7 Linux)
->=20
-> Website: https://savvymacsystems.com
-> GitHub: https://github.com/SavvyMac
-> LinkedIn: https://linkedin.com/in/scott-wells-7b4b615
->=20
->=20
->=20
-> Sent with Proton Mail secure email.
