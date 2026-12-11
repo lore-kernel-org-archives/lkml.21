@@ -1,71 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023051;
-	b=xAp9VMYrKLbP4TQ8pKh9OKqMWq22sh/jBrWhQ4M+0zcybXbmZ3ij0lED2wfDv4aoA1qQ
-	 3JqqZP1gchGDIjJZslc5VoDy8hRmf/JpUrLMhCN8aBCw5IN2qQMGBd8bZ3HwxV8Q4UFTy
-	 3OKf/yikaZLqKW63CbM0LNDD116Owh4aUw7EhVqG4qcuYm/YdUUQ4Bvxmo0HULzP8QvYA
-	 R1P1hNj7/KXR0o2YhmIEmUJCk3X0Czp4y6m7fg3PRO1pfogBXPI2LEFAGsKwoJ+TAa0jU
-	 Oe1OGGFJ1a+KlzljeA5mv4pIiixF5yPraHI5MJVhuK6WrWfDH3Q6gPxdVQDTMyl1KSA==
+	t=1797023080;
+	b=fNJWU7XVouHwb7mAHCBHl3k8nEGPCOI7LQYBvnGJr42EDOPY9iZROKntDydsHnV/lL5w
+	 kmZdz5E1ADh+NAp73dBXSnv41aRVq/DqdETQMn8k7HGwBE00ZgsXaEusI/5VUu/Yzfx4V
+	 v4jTXwu/Nl/VtsU4i5XDrdOs0RISVQVqZrIij/gJSMd4nkz9P2x3tpD7JEU4IsQjFbeHC
+	 Ha1wTbv6yDdyZbRA5NL57wkjYnu8E5/d8k536Ev8Z4wpz+gco2NGAbL/KB44m8Vu/LlCV
+	 Hz2F5lbSBjD/onqBK/T7smw90JPyhU6WexhGOkoP3EoAIT6kdhxRlfcldBoqPn+hxrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023051;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FMXXYH5aamkS0BBhmhy+ddedsmu51S+vt/eSVG+GW2Y=;
-	b=K2RlssxVqy97xVev8uwMeIKXmQZQlcaYVjRn9O4Vy8Khxhkvxo2cBxUgpvViCKyc8v51
-	 FddQGRQyxqIpa8irXhIeAmBP5Urci3lS2ncp90whDkxNDG9v37UwJK52EX7Rv1CfIdB4h
-	 h4dIDhVtlU+dGpjMOYavbC9pv0TG6hUbb9La/0RSozncOWdDXBBpw7rA1nioc9MRxTzd6
-	 JNq5mXQaag1cLKI9nfTq/JmaGsCHS3TchpBt/BN+GWdqmZ3ZGrv1CQsEYvUxgLABovfr0
-	 Fab++oKyZm9bwm7dcV2XeH+nzvBjRdi1mn7pFXKoJZ1yBzZaAhCgIkENNDKOKK9VjWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023080;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6HylqXMRq+7Cvy3CJMxMTptHeU97JMVI3wXh7+KloI0=;
+	b=oNkczA1p2AR2Ftm0l5M2uNzX4IIwu3Xzv8+J69yEDhtY0V3LkIDDR5sDqgSpvH38ijOn
+	 IBk9rLsrLJNHg3nQeNyG5owabJHnhv9+EYkAZXnzzDu+4BsB5DzYfzS0fiZETeufukNNF
+	 Yzc/7z5575+WOgSM5fkOAdgpdoxkBJXoDYGheoSETEy7nSu/8mf+eSNNITzfXVTdyRaEf
+	 G17s19JMbIeM/GirxMQsRPet7eGJQYoqF1nFoVf5ckOcEjZO3qsQgTFwg29fLvOy5omzb
+	 sjkI1iN6yPrH7tO0/qzpW9KN+6jENuyIQkdqdMDBysMsUnKaRf1btOg5LZdOlJclpvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+hv9vKu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYFXVooX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95530606A31A;
-	Fri, 11 Dec 2026 21:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2912A606A31A;
+	Fri, 11 Dec 2026 21:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+hv9vKu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22671F01563;
-	Fri, 11 Dec 2026 21:04:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYFXVooX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D041F01563;
+	Fri, 11 Dec 2026 21:04:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023051;
-	bh=FMXXYH5aamkS0BBhmhy+ddedsmu51S+vt/eSVG+GW2Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z+hv9vKu+N4o9tI6z6/Qnn1kf/+eUAgnEI1+MNsTCQVTUX+9q07LgEGVXjD6tg1LF
-	 5COsKIx7b0RvXXVieiisNwMyIOUZkpvdmmcsz/Juh6HCBaA41S5rPxZRyYSt7EcrsC
-	 +8HOdJsd1ZsY8QB9we4Y8bjzd3Nv6s/MrOBbYI0x5X8WT1TVzANusXagM09nrENlHp
-	 NEq8VjfwJIUuFxiflzMK96oeHOWabK41qK1poJ7f3yhqu7dBR5qjd4XOvUyWme8z9G
-	 k1lJFe67AEbYCkEb/7jEmJo29RIEuKBsDvfBAMUo9YpQJ4oV1ckhwgQtb7jd4ERugS
-	 gUg/fXC4TR5mQ==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.1 000/436] 6.1.195-rc2 review
-Date: Fri, 11 Dec 2026 22:03:59 +0100
-Message-ID: <20261211210359.83514-1-ojeda@kernel.org>
-In-Reply-To: <20261211105151.464985274@linuxfoundation.org>
-References: <20261211105151.464985274@linuxfoundation.org>
+	s=k20260515; t=1797023080;
+	bh=6HylqXMRq+7Cvy3CJMxMTptHeU97JMVI3wXh7+KloI0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SYFXVooX8mXDrIeXg9lwKQv08zlzdrsKhZoc/PTJypcIfVTBsG18/5ctYPuDsxFM0
+	 3sZXhQuoFQ0ePHr30TDAN8dLpgRXB0KJmcUX9zK5g3Y3xOjnXnHCLT57Ctb2OtoNFt
+	 hi+VEIj2D9FGRI6DT67eXGHHRuGA9USwOxm4NSCLpwewodJanXXczEWwWx3WDozR7x
+	 hUBvR4lzXbD+fqFOXkxkuO6DODeudjdC2BHDMY4o7MDJjG4BnWTwdJniESbgSnNa0m
+	 7lndULOIyKZeCXZD7ZzpwSP2j2k10l7B3lTXo6LPXMl21mNVoog+Iq8R/zgTSxH6vO
+	 Ac66HHH4YQ35g==
+Date: Fri, 11 Dec 2026 15:04:36 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: defconfig: Enable BINFMT_MISC as built-in
+Message-ID: <axxk-VY-RBOPXclw@zenbook>
+References: <20261210-enable_binfmt_misc-v1-1-f4f81c7db2e9@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,23 +55,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-enable_binfmt_misc-v1-1-f4f81c7db2e9@oss.qualcomm.com>
 
-On Fri, 11 Dec 2026 12:05:46 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 436 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Thu, Dec 10, 2026 at 12:51:10PM +0530, Pankaj Patil wrote:
+> Mark binfmt_misc as y to enable plugging in of wrapper-driven binary
+> formats in kernel for arm64, E.g - cross-architecture dockers
+> This config is marked as y in x86 defconfig as well
 > 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
 
-Boot-tested under QEMU for Rust x86_64:
+Are you actually running such use cases on the upstream kernel?
+Typically this kind of adventures happens on systems running e.g. distro
+kernels - and this isn't the only config necessary to run Docker (if
+that's what dockers refers to).
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
+Please help me understand that there's a benefit to have this in the
+upstream kernel defconfig.
 
-Thanks!
+Regards,
+Bjorn
 
-Cheers,
-Miguel
+> Signed-off-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+> ---
+>  arch/arm64/configs/defconfig | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+> index 815d609dcab7..06beb3641bdb 100644
+> --- a/arch/arm64/configs/defconfig
+> +++ b/arch/arm64/configs/defconfig
+> @@ -16,6 +16,7 @@ CONFIG_IKCONFIG=y
+>  CONFIG_IKCONFIG_PROC=y
+>  CONFIG_NUMA_BALANCING=y
+>  CONFIG_MEMCG=y
+> +CONFIG_BINFMT_MISC=y
+>  CONFIG_BLK_CGROUP=y
+>  CONFIG_CGROUP_PIDS=y
+>  CONFIG_CGROUP_FREEZER=y
+> 
+> ---
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+> change-id: 20261210-enable_binfmt_misc-bda118ec1680
+> 
+> Best regards,
+> --  
+> Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+> 
