@@ -1,99 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011521;
-	b=dZdb6KiV1+3UvKEM7zfZ98ar9oIsSoBSLSdRfLqIh5P3AshKCikzOVAs5tCTV5ohIccb
-	 fuvXEHYReJCndg7n9wNk61a1YwI+dSZUtMnmJ5FchcQNqPqD8iPAB8pY6rHeLwwBJOKrh
-	 l9lqzxj6thSFdt6eGJueE5jCAw4I0pASioZaC4E0jshTlgvpDQy+DuY6qT1auAKaK5tb0
-	 MctvM016y5EvigqplhY279l6vXmNkxOfV8oIEzpa1Gukb8d4exyMAaO034n6ulQpEicqS
-	 Ojq0nD4tBLzfQH7HNZUdDtuJ+t98cACTLixDqY3dCoGvVcp6G9vyqv5N+U72YQL5L/A==
+	t=1797011523;
+	b=mWSRpiEZJT4Yr2FuBdRe7DOH36NuD6ABrYE4Kpk5QJDmAn3HhDDLE4OJa+Gbi1258zDR
+	 HoKtU7m1c+21nyeZFFlnFZFWVoW6kNBtv3ptgYU9SwT8S4Pg2ta3l9G8w+mB7wNSb02eR
+	 VT3g9wAQz4n6XOMOsxpXigAJH/WKgxLpXqJHBP7nxwge+Hf9maDHVK9UFbeeh5GCL1/Tp
+	 KnOr+d5KbGrhKb8W2zvxBvkRjzBcQs4Q35DBju58//0Ny3qR9jdwVGx6RjaKjNKX1KbkK
+	 5SuXCEU776a5acMzJ5sSE64FVK84X3O0530KeyNnqmyMmPP9v+9dKahbC54pNSxgJ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=REjAeEspMtDc40GCaEcyl3sGJEztG4QwhqoWl9Djp00=;
-	b=fhzCCBqWk1W5hZHqJD+tiSFgZGcOHaEfNHEF4AmrcmUL8DYveXvLY/2vCkOULawSkWzF
-	 SxGf5J8sOhC3f94+t7j2TgkRaJKSQes3GcGSbA5lw9dTUzrnWiw6DTeronGYv+9FtBaAo
-	 rY+ih4OkVaFbf+9MTz+W94YzjMpAiIgNDDVFZ1fl4S53HtwDJPjybiYaf3arLXqvdiKVn
-	 nOlL0mBoiR+ye5036UqAGyo51NhfjzppdocPv37ww4UiIif5TuGQ1ra9qFiLM6Yaf8AzY
-	 R7PyxD5PPoziPyzRcMM6hrj65lECGCSh6U+2lIroDGnXbldUZS4QlJQxzUSgeu60HsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011523;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=NkMLWcmSilRN+DSJ2ykaynOWubhKPMwhxiE2ajgPH3E=;
+	b=1ahOEIby9zqCKJwBnbvb4BV8BIoQsZDH1/fMqeFIEDMzCXSiecwvBTQZP8wP1tF/Loyz
+	 ZsXK0GmWN7YMGpeFosd982C3wjoUUpVmaGlVxYpp8AHgL8DapjaLuyVsTJ/EpUC8SYi/Q
+	 m5ANjl8wpy4A9hshJGmXszfBQIZHB6MVKOnL1kGAjo98N3Q7rcQAg+CJxWT7BpkChOG5o
+	 EzQWl21oZJVW4sQHFjDI4IOVlMBS/7CyDHz6ajenGGzFp6v0UuQMLaQztlwlVovGxfgCl
+	 ut7pkpZ4Hy2ru/Tcs+dVk/+O2XAKLhpeXIpULMQN8koykFGqrXIqWLCQKB8789FtPxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Gw7QWS1P;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=X81r+AGb;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A39606A6BF
-	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A39606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EE8606A33E
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 17:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69EE8606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Gw7QWS1P
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so9184845e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 09:52:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797011519; x=1797616319; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=REjAeEspMtDc40GCaEcyl3sGJEztG4QwhqoWl9Djp00=;
-        b=Gw7QWS1Pn9LH5r7v8iNV/R+e9FhA6yhZeeS91VqiiYZfIrF05uJ93g1uNxQostwk5/
-         Wbc7Qv/J6Q5DzdbB+xhuFZLre6D5G2WKDXCLOaDG/O6bM1pIqoIPohBCJZWJ04V4F+Yj
-         UZgQvxNSJCxQcaEmRLiA+pH2hbY8oKFlHOtad+VdWVcKkok5iwMpLPc3Z60UqH6n7oqO
-         45V6u9HnyDsOzEQS4k8OSp2dTx+3axMj3htEUqiCmk7icR+D0MTTuR+HMVqd2PjCI57q
-         e2V9rfDnKCb+U+xayDOqjANijAhnp9uZUCI5wMFCDFhmoH+PyvXeyGgLBtBmawj7xGFd
-         /VTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011519; x=1797616319;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=REjAeEspMtDc40GCaEcyl3sGJEztG4QwhqoWl9Djp00=;
-        b=JZpJQ3vlS80AKDO7rYicBnuI7DxieqxP/KBBC8GqWrmUGC3XOPlgcebtcJPF64CMcl
-         3gvOM/0anEtACA8bk7fXWvLduTQOXp9QDFRwrnDEM8C2/vG2MwZKQA0atUsuli6bYBwP
-         ppV+xvdH83BO3tF+pe2GrqQX4+WL4C36avkdKPDD+351vLOayrN2CA2W8lgeCV/TYzJC
-         ZpeeexUyASjDMZj3/zNZxlVitbKb1qfoluYa8yecNAZ+j31bk7lsDTDrpMMkNCFFvFxH
-         /pu2XmsyPsXCq1rIOE4sLAVhfELpE7QKSb76CS122O1zMfAG61ah/z7celbnNFc6oKYf
-         CKTQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2oMympWhK2IT039v/5wjjh4NOS+6AtUXBJCmVlTYxuTna8UI5NTeYCxMLd7XyfOVKjxTIBaN5NWRLHA8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uDBMEWpXk4A5s5N5jXSOLZf63TiP92dQonv+tfftJ81Zz+yZa
-	PX8x3r9OfEKzs6nwq/8+1pqbcCDILw8DBK2wJxY3AFIGUulbrvpR+te1TEZ3/NbpQyQ=
-X-Gm-Gg: AZFdTZcv4WFEwiE4V42eslzGzBg0ELQbBZc0tMxia849kUeunDKj4DgCvyiXA3GKSyx
-	GkTd3eV+MWi1v4HPPg62MTC0czI6/gvrP6+6oEOjuvz6wKv7rIings6yrRdi6uxblrv2pIoE9L4
-	nbe8S9BZ9pXBEBBJJA6KW48s5SQwBwTDdgjaRiV8+BS/BmfdEW1X+Xr6YOTHtivtGz1UK0E4gdL
-	yqBP2MTJ9fTdJyh0PGDJvLWMpT76VxeV4uPr403MrT7uq6+9IvAewC73R3RtG987cLyH+b5R4Vq
-	DyzeNUCYKzNT/3Uy9Z3plq6IJhpb7kSyUPovT8YXGtIIIPY9CGRXSzWbwDr3bgGDf5ueNH4mSmf
-	0W6IbHfezkqnMhSxaDy8Pq6Vxm3X8MkdLxxr92P2IeGK8pB+3l9ZL5KngZp/6mopQikIVSndZjs
-	QG3XOsqawqX/M3oxOy6s/eSHyKJadYDl4fKiD3uR2YNHohV1DnQGQBD1t7BHP665ZZujLlofxok
-	V3hv4u2Azpj/4AJ/sf/NLRouUI7UItudbNUdFJPWeLp/JAKPQV6bulcX7wmTYUC200VOllDAG0h
-	L4yfSF8y2MpP+TeI4XxHQB0leWP8TPejFNpxvyPPCuEjPmICw5kv32prbQxQtRJv/5R1LNGWeg=
-	=
-X-Received: by 2002:a05:600c:354b:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bc27a4e4c5mr68819205e9.29.1797011519431;
-        Fri, 11 Dec 2026 09:51:59 -0800 (PST)
-Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.51.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:51:58 -0800 (PST)
-From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Subject: [PATCH v6 03/21] drbd: introduce DRBD 9 on-disk metadata format
-Date: Fri, 11 Dec 2026 18:51:28 +0100
-Message-ID: <20261211175147.688458-4-christoph.boehmwalder@linbit.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
-References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=X81r+AGb
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2B02740E0244;
+	Fri, 11 Dec 2026 17:52:01 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id yWlfiM-lhz52; Fri, 11 Dec 2026 17:51:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797011517; bh=NkMLWcmSilRN+DSJ2ykaynOWubhKPMwhxiE2ajgPH3E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=X81r+AGbCLjkJDkhZnPqxWJpWimotREmu+9TBbuBh650wDPBTUkLGFu8GAKBEBxCZ
+	 iCT4Mlbg60aeJfnjo2bJBmtxYPceQN100FFhvH8eM53eihgLjbWXnDGSanhrqNrvqu
+	 fZteuRSevpfrgFZ8t5np4WZRY2o0TcVH6uFQQ22BlXjKNNZWG2rDT3hxrbGDQOcBOH
+	 bzVOpEIiz9b9qV88sbzmMxehV8zUv++OdagOBsz4MWQIxE8bUPuEKKvBm2LBKaBVS7
+	 wVRPDuhjEg9WS4usm31TEFCeQ9DD0UZ/Yfycju/f6zT9S/8azvC5hgX/flq15w9bGU
+	 w9RpvtZu7iVWJz/Q0CEY4qgcL14LICToirKaHclnLMvUJ+vYA2P3JRt322VfrwBL6y
+	 f9z0zwHYeORiLn1pH58H9ratxFku52cGwilsfdInc5glCa3taIwWX6eh8QLlpJiDOL
+	 NcHNyr5nJy246o5dlAy/PX/u/93KsQ0zHp6f8mST4DUPoOere136Bh1n9dS8GnEHNG
+	 kKnEmzI4v9Mtijajsjg9TIxZv4e1dx9S1tB0X5FKuxs/g9g9mQeZi5hpaJiW67GXvo
+	 TBWozZTk0YRFf/lG06u3e/5SpeCRQmT6x8myECCaaHR6sOihEjWmF+uIrXUedkjQ5j
+	 MyjbjfyOFljhOdSarqO9dhzw=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 220AF40E00B8;
+	Fri, 11 Dec 2026 17:51:42 +0000 (UTC)
+Date: Fri, 11 Dec 2026 09:51:39 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Peter Newman <peternewman@google.com>,
+	James Morse <james.morse@arm.com>, Babu Moger <babu.moger@amd.com>,
+	Drew Fustini <dfustini@baylibre.com>,
+	Dave Martin <Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>,
+	David E Box <david.e.box@intel.com>, x86@kernel.org,
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v14 00/24] Allow AET to use PMT as loadable module
+Message-ID: <20261211175139.GDaxw4Kyc8bf5z0sac@fat_crate.local>
+References: <20261019205031.16977-1-tony.luck@intel.com>
+ <20261211022127.GHaxteJ3_4F0yF6jeW@fat_crate.local>
+ <e04d4108-7d97-47b5-ad27-ca3758c6f178@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,193 +88,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <e04d4108-7d97-47b5-ad27-ca3758c6f178@intel.com>
 
-Add a new header that captures the DRBD 9 on-disk metadata layout,
-enabling state tracking for multiple peers.
-It includes the per-device superblock and per-peer slot structures
-needed to track bitmap UUIDs and sync state for each peer.
+On Fri, Dec 11, 2026 at 09:20:07AM -0800, Reinette Chatre wrote:
+> No. The functional changes look fine to me. I added some feedback on the
+> non-functional parts with conditional tags.  
 
-Co-developed-by: Philipp Reisner <philipp.reisner@linbit.com>
-Signed-off-by: Philipp Reisner <philipp.reisner@linbit.com>
-Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
-Link: https://patch.msgid.link/20261206233942.344522-4-christoph.boehmwalder@linbit.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- drivers/block/drbd/drbd_meta_data.h | 163 ++++++++++++++++++++++++++++
- 1 file changed, 163 insertions(+)
- create mode 100644 drivers/block/drbd/drbd_meta_data.h
+Lemme work those in while applying.
 
-diff --git a/drivers/block/drbd/drbd_meta_data.h b/drivers/block/drbd/drbd_meta_data.h
-new file mode 100644
-index 000000000000..06014d8c84a7
---- /dev/null
-+++ b/drivers/block/drbd/drbd_meta_data.h
-@@ -0,0 +1,163 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef DRBD_META_DATA_H
-+#define DRBD_META_DATA_H
-+
-+#define be_u64 __be64
-+#define be_s64 __be64
-+#define be_u32 __be32
-+#define be_s32 __be32
-+#define be_u16 __be16
-+
-+/* how I came up with this magic?
-+ * base64 decode "actlog==" ;)
-+ */
-+#define DRBD_AL_MAGIC 0x69cb65a2
-+
-+#define BM_BLOCK_SHIFT_4k	12			 /* 4k per bit */
-+#define BM_BLOCK_SHIFT_MIN	BM_BLOCK_SHIFT_4k
-+#define BM_BLOCK_SHIFT_MAX	20
-+#define BM_BLOCK_SIZE_4k	4096
-+#define BM_BLOCK_SIZE_MIN	(1<<BM_BLOCK_SHIFT_MIN)
-+#define BM_BLOCK_SIZE_MAX	(1<<BM_BLOCK_SHIFT_MAX)
-+
-+struct peer_dev_md_on_disk_9 {
-+	be_u64 bitmap_uuid;
-+	be_u64 bitmap_dagtag;
-+	be_u32 flags;
-+	be_s32 bitmap_index;
-+	be_u32 reserved_u32[2];
-+} __packed;
-+
-+/* Changed block tracking: one bitmap slot, not owned by a peer, records every
-+ * write to the backing device since the bookmark "id". Valid only with
-+ * DRBD_MDFF_CBT in the features.
-+ */
-+struct cbt_bookmark_on_disk_9 {
-+	be_u64 id;		/* the slot records changes since this bookmark */
-+	be_u64 bitmap_uuid;	/* current UUID at cbt-start */
-+	be_u64 bitmap_dagtag;	/* the Primary's dagtag at cbt-start */
-+	be_s64 since;		/* time of cbt-start, seconds since the epoch */
-+	be_u32 flags;		/* CBT_BOOKMARK_* */
-+	be_s32 bitmap_index;
-+} __packed;
-+
-+struct meta_data_on_disk_9 {
-+	be_u64 effective_size;    /* last agreed size */
-+	be_u64 current_uuid;
-+	be_u64 members;		/* only if MDF_HAVE_MEMBERS_MASK is in the flags */
-+	/* Feature flags. Values prefixed with "DRBD_MDFF".
-+	 * Separate from "flags": Unknown features bits are cleared; unknown flags bits are kept.
-+	 */
-+	be_u64 features;
-+	be_u64 reserved_u64[2];   /* to have the magic at the same position as in v07, and v08 */
-+	be_u64 device_uuid;
-+	be_u32 flags;             /* MDF */
-+	be_u32 magic;
-+	be_u32 md_size_sect;
-+	be_u32 al_offset;         /* offset to this block */
-+	be_u32 al_nr_extents;     /* important for restoring the AL */
-+	be_u32 bm_offset;         /* offset to the bitmap, from here */
-+	be_u32 bm_bytes_per_bit;  /* BM_BLOCK_SIZE */
-+	be_u32 la_peer_max_bio_size;   /* last peer max_bio_size */
-+	be_u32 bm_max_peers;
-+	be_s32 node_id;
-+
-+	/* see al_tr_number_to_on_disk_sector() */
-+	be_u32 al_stripes;
-+	be_u32 al_stripe_size_4k;
-+
-+	be_u32 reserved_u32[2];
-+
-+	struct peer_dev_md_on_disk_9 peers[DRBD_PEERS_MAX];
-+	be_u64 history_uuids[HISTORY_UUIDS];
-+	struct cbt_bookmark_on_disk_9 cbt_bookmark;
-+
-+	unsigned char padding_start[0];
-+	unsigned char padding_end[0] __attribute__((aligned(4096)));
-+} __packed;
-+
-+/* Attention, these two are defined in drbd_int.h as well! */
-+#define AL_UPDATES_PER_TRANSACTION 64
-+#define AL_CONTEXT_PER_TRANSACTION 919
-+
-+enum al_transaction_types {
-+	AL_TR_UPDATE = 0,
-+	AL_TR_INITIALIZED = 0xffff
-+};
-+/* all fields on disc in big endian */
-+struct __packed al_transaction_on_disk {
-+	/* don't we all like magic */
-+	be_u32	magic;
-+
-+	/* to identify the most recent transaction block
-+	 * in the on disk ring buffer
-+	 */
-+	be_u32	tr_number;
-+
-+	/* checksum on the full 4k block, with this field set to 0. */
-+	be_u32	crc32c;
-+
-+	/* type of transaction, special transaction types like:
-+	 * purge-all, set-all-idle, set-all-active, ... to-be-defined
-+	 * see also enum al_transaction_types
-+	 */
-+	be_u16	transaction_type;
-+
-+	/* we currently allow only a few thousand extents,
-+	 * so 16bit will be enough for the slot number.
-+	 */
-+
-+	/* how many updates in this transaction */
-+	be_u16	n_updates;
-+
-+	/* maximum slot number, "al-extents" in drbd.conf speak.
-+	 * Having this in each transaction should make reconfiguration
-+	 * of that parameter easier.
-+	 */
-+	be_u16	context_size;
-+
-+	/* slot number the context starts with */
-+	be_u16	context_start_slot_nr;
-+
-+	/* Some reserved bytes.  Expected usage is a 64bit counter of
-+	 * sectors-written since device creation, and other data generation tag
-+	 * supporting usage
-+	 */
-+	be_u32	__reserved[4];
-+
-+	/* --- 36 byte used --- */
-+
-+	/* Reserve space for up to AL_UPDATES_PER_TRANSACTION changes
-+	 * in one transaction, then use the remaining byte in the 4k block for
-+	 * context information.  "Flexible" number of updates per transaction
-+	 * does not help, as we have to account for the case when all update
-+	 * slots are used anyways, so it would only complicate code without
-+	 * additional benefit.
-+	 */
-+	be_u16	update_slot_nr[AL_UPDATES_PER_TRANSACTION];
-+
-+	/* but the extent number is 32bit, which at an extent size of 4 MiB
-+	 * allows to cover device sizes of up to 2**54 Byte (16 PiB)
-+	 */
-+	be_u32	update_extent_nr[AL_UPDATES_PER_TRANSACTION];
-+
-+	/* --- 420 bytes used (36 + 64*6) --- */
-+
-+	/* 4096 - 420 = 3676 = 919 * 4 */
-+	be_u32	context[AL_CONTEXT_PER_TRANSACTION];
-+};
-+
-+#define DRBD_AL_PMEM_MAGIC 0x6aa667a6 /* "al==pmem" */
-+
-+struct __packed al_on_pmem {
-+	be_u32 magic;
-+	be_u32 slots[];
-+};
-+
-+#undef be_u64
-+#undef be_s64
-+#undef be_u32
-+#undef be_s32
-+#undef be_u16
-+
-+#endif
+> > We are cleaning and restructuring the whole X86_FEATURE_ handling in tip and
+> > those 5 do help with the cleanup so if you think they're ready, I'd like to
+> > pick them up now for 7.5 so that I can cross off that area off my list.
+> Thank you very much. Taking the first 5 for 7.5 is fine with me.
+
+Thanks!
+
 -- 
-2.56.0
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
