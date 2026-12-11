@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983429;
-	b=rPodYb8MAd0XD/p3grsZkEI0XvR+VvwBAz29UBXkMD2uSw7NndEA5Jm4qd7eTjGSAMLP
-	 WosFDTujGI7nzOkOa0WN4TNHC/nyekRJDlsJQ/bqnVohkw5QP0DI145C0Ri0iI+hKzj+q
-	 /iBAxOHQFtLquskbejhqf1IiotWlp4sjA4zKxTD0eDZzAHOopzf/llxB5bYOra4/stotC
-	 IYNcd9w5bY/ZVVH/VemHtvyHn7TUyDEpDMQnAco3LFBjQ/aNFq3txgXqes5NtPDzeJqyI
-	 AWajzdgIDLFt05HByCGRi8gMp+yY1dyrZJPKe8hF3pXRoFubZ2bQKWFx/rOBtjPhxvQ==
+	t=1796983445;
+	b=Ze+diNAz2avdFTKa+lMewm+6gVxqOWg4u1CbzzYx1/eev5uknZ2ObDxDxgSgu5ua8TgT
+	 xl2fmmH2sE5X6ek+xkyK7u0uJ2GGPa+hllsnpIaID3Nl0kmy93blpxJPzaRB8T10K5eGw
+	 t51p2u9Ax5Akufmkv+wi38v2bhSCAmQNh5g2kh1MfSi6TzGLYTc2nG8dDzivSbdlPO9YV
+	 KpsmQjo5vvaJ5uOffc7HMDZ6VPtRA7WcfggN033aobTA+xq0nyXf/pBEP6Zg1UUPUaM65
+	 k9DyVMfTCpBrzkSboo1jKQkDqxheUpV373TtElzrrxWi/rifNsIPz7gLx7VCDkfjkxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983429;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=nN+UzmcIuGJFT+sSyAEragyoqbUaS0RSZ3u4Bk6GanI=;
-	b=VJRD444T5WTPSDCdYBU756G9M6nMBpJPap7gx5icyxO4+BUO/WP1laKOVl96iyuoby8Z
-	 cRb8MjmtEE/v/q6MJwWsB+/emlb6xK9mBTKHcFKqVXq2Tb6awaYVCv+1cNJ0G/P/q9IMa
-	 kKGfRY1mrZsDSEKyDttFSdm8omcaL2xmcMKxNYwoSOilaF2tPrkiZSpQvhczh9kNG60No
-	 AWvROeCMj+OSlKY+GYGx2Bp0j05OgDISVHluAR+U+nDASdReV2PyIJ+GQeOiaWutoOnwv
-	 4jXGEu/PALoJp4Fws+qO9emGR5ytNwKYzaHlbowAXxNFdT5tJSoXREh6S+mLft+8fQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983445;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=XkbL5KtnAKehL5JbdYyuxPoOePb4A0M9GzuPc6BH5Ls=;
+	b=d9NiIvcjEwNz7jJphHRVFq2FheSy4b7PiNopW9acxgC1v5/zWyGP/OXIEAzq4U6WpE6b
+	 8UeQo2km9NCvxaNwsfIizLCHPWod1L/KhrKy1RBAHAVUKQmnZ4u7h1speIaxBfQYoe84w
+	 BrKvAzgRGH9Ac6XO3oJB33g3HvH3Aq36uc7mR1T/mxkSTMwB82TogOWXZRRzirBdWcuMQ
+	 wo3BHx00vnSWgJ+gnKhTvauQrbdFI+w3PlEit0FcjdHwifbKXrwR/qekAWH+ZOeTlvyyL
+	 +G0BM3m3k5nGLUx61jPlPB0Fs73vt9IJ9QB6puXhlAFFcBCoeNrAX3J9cRXcKozmbJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=veRFasGq;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MlJRgK/p";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76E760A2609;
-	Fri, 11 Dec 2026 10:03:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A76E760A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9ED606A330;
+	Fri, 11 Dec 2026 10:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=veRFasGq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=nN+UzmcIuGJFT+sSyAEragyoqbUaS0RSZ3u4Bk6GanI=; b=veRFasGqiYPSED+qbpOtDJNepn
-	pId3qTedc0o5mgssxrGlXpUFK3BRFqaSHcy4BayfuWpAdcHk8RB4QKAr3kJnFjdKipoCBapA6CPxk
-	kbfeLBWvQuiyuxrXuWZN1V1aqtOpDfKaua88LqhkgXkta+s87Os+cL5ztbZ2UGEnl+o1U3PIe6mSR
-	7Ce5+csQoNQc5PGwam5D7q/uYQ8y3Z552M9B1tkhZVl8QcKK1/pIeDJpotHhwSWeEw0VHpE7vWy03
-	0z2tjO7qL/qwUQzeVvsDvjLftlaGDCUpKoNZNoDLXgGytX6e1K4WSM0TEaSNBPoz6bv+OdiQgDl0+
-	5yn7FRiA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: devicetree@vger.kernel.org, Aethersailor <me@asailor.org>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Date: Fri, 11 Dec 2026 11:03:30 +0100
-Message-ID: <PfgBS3E0SBGJN_FiGOv9zA@sntech.de>
-In-Reply-To:
- <010001a2639d6d46-765a31b9-8895-488c-af05-1222e187d9e3-000000@email.amazonses.com>
-References:
- <010001a2639c7236-3ae4d8cc-1534-4f3f-b19d-a0ef3c4232f1-000000@email.amazonses.com>
- <010001a2639d6d46-765a31b9-8895-488c-af05-1222e187d9e3-000000@email.amazonses.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlJRgK/p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9CDA1F00A11;
+	Fri, 11 Dec 2026 10:04:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983445;
+	bh=XkbL5KtnAKehL5JbdYyuxPoOePb4A0M9GzuPc6BH5Ls=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=MlJRgK/pM1Z0web7uhsWIl1lul4gac/S0Mi8WHLmbbxyhIhH4r0bMlmpdBNiOqdJk
+	 DekhbIa6SuxZ1rXFrCZr34HCv0MG8DlTCu5gQ3ftsjrDU9NUt0mzUbhRyb2lGHYcst
+	 lrqE3AZV6hnzUOcGeaj93vBj4UqOrTUAwz6oEMzX0xZATqfdaMNajiH5geff3qa121
+	 mHIkob2xJGicN0nkIsCUfF7nFgAgFAPNWnR1AbFjopCDQe9KITWKjZc3n97Uj87BDx
+	 xjCCR/L9VkyWcYVZVu4vQuwzsSVSqVOaHFJA/Ws7HxNzhseJhQrCbz4vS00UUQE+qN
+	 j2GiUDQkq5bnQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 166E2198003A;
+	Fri, 11 Dec 2026 05:04:03 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 05:04:03 -0500
+X-ME-Sender: <xms:kcoba5t4Tpadd7duBRkr7LLCJAaiDK6UYjawRAjgHu7EnpTqJ9ealg>
+    <xme:kcoba9RvN_QLXd3gOG9qqOQQphDkiRPHOFgur8Ag6A8lfVUsM8NWX7BhEH-Rz2NzX
+    Lm_B3OXzxrLsHjcSh40IcICudZSf8V6LsnICdqmNXM9lYqe0KGKMa_B>
+X-ME-Proxy-Cause: dmFkZTGqWCyfcipxEq/6a1u1GUiHQfi9+eZuEAKovPiHDK1wb83xVMwX25aJutrtlBa/0d
+    MuV0HPmeeHfUJA/jJdeIzVfnjnLt5zlM5+K+aSHlRA4xY8lYIWvcY/S/Efh8Y3QhdhzAOq
+    spRGrJ87v/3COXlhOhbQcrp/MVgxETZ1b9VQCmVBPoOzG82O5oZupjlC3aQvEu9oHydsT5
+    EW7vTMiiBiTmU/z2IAEZkKQD8KupXl9Gctie04I53cdL/+lCq6uAmKgY4ELggxnwHAjPd8
+    0XpGpJY5fiR9HClLtE/kXvEqgG5SKmELsrm5FAXwbH46OvwzNA67fEMFPCPwtgIcYVAkV7
+    TyxJeCgNKAnq15phk6QVtTCN3CsoviQB5Vd1G3qBpQkPSzI1cs2nIwvShNcNKtUt/R0HJ8
+    6v6HA4YL4P34fR9D7EAB2c9hdkQHqP6OEpPKE+ZjR+4l9U4eXtGCJP92gj0kuaDWviBuPP
+    eNHVQIeULLQUwxsDnGgpwdUDbyiScgJoMeWAS9qz97TcRXFiehZFKnyBXm2UuYkuCuZOzA
+    W9wgvyMnLpqlFz7pYcSSFN1OpYEb0tSlonE6FacryJmZl3C8zKox1aXIvBvOFAOwzPNROc
+    iyLHCyp7y8W1GDuanaRBNWcsKxvNxPgRZ9KLl5LLgtMDkps2OH4P6rFs47fA
+X-ME-Proxy: <xmx:k8oba7QHcV0O5xbvRQdvsaivNvTyaADtlYHPEvk88A_Bq2kzvL_LRw>
+    <xmx:k8oba_ADyobw8ZCjHOzaf9QdSdYYtdpPu7qGwr5-LPhDNmqGKk-tNA>
+    <xmx:k8obazEpEZAaPrY18rF6YZITYMC4CitilwJO1zU6fxdQninm-pTv_g>
+    <xmx:k8obaxD-K8heeZ_uqQUFA3f8weLw-M4PNumhr3z3nXf2BwvS-UhHRQ>
+    <xmx:k8obazVhch-KvTk2Gp6lImsQzijgyYlVL38sZk9BytPqUCDNnHTGCSzT>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 79CDBF80093; Fri, 11 Dec 2026 05:04:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,33 +77,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-
-Am Freitag, 11. Dezember 2026, 06:39:51 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Aethersailor:
-> From: KCrO <2209352301@qq.com>
->=20
-> Describe the RK3568-based XiGuaPi V3 carrier with onboard eMMC, a
-> microSD slot, two RTL8211F Gigabit Ethernet PHYs, HDMI, USB, a PWM
-> fan and PCIe expansion slots.
->=20
-> Use the common RK3568 device tree. Keep the eMMC and microSD aliases
-> stable and use the SoC's CPU cooling map alongside the board's four
-> fan cooling maps.
->=20
-> GPIO0_D4 controls the PCIe reference-clock, Wi-Fi and WWAN supplies.
-> Model their shared enable and the separate supply inputs as shown
-> in the V3 carrier schematic.
->=20
-> Link: https://github.com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3=
-af2d66606044c3ed8401639
-> Signed-off-by: KCrO <2209352301@qq.com>
-> Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
-> Signed-off-by: Aethersailor <me@asailor.org>
-
-we generally expect real names here please.
+Date: Fri, 11 Dec 2026 11:03:40 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Guo Zihao" <guozh23@xiaopeng.com>, "Liu Chao" <liuc63@xiaopeng.com>,
+ stable@vger.kernel.org
+Message-Id: <3b006bf6-103a-470d-be02-ecc84fdedb58@app.fastmail.com>
+In-Reply-To: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
+References: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] efi: memmap: refuse a memory map without a descriptor size
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
+On Fri, 11 Dec 2026, at 10:06, Guanglei Zhu wrote:
+> From: Liu Chao <liuc63@xiaopeng.com>
+>
+> __efi_memmap_init() takes the size of the memory map and the size of one
+> of its descriptors from the boot stub, from a DT parameter or from the
+> setup data on x86, and computes the number of descriptors with them:
+>
+>     map.phys_map = data->phys_map;
+>     map.nr_map = data->size / data->desc_size;
+>     map.map_end = map.map + data->size;
+>
+> Nothing checks that a descriptor size was provided.  Dividing by a zero
+> desc_size is undefined behaviour: x86 raises a division error, other
+> architectures need not trap at all, and no architecture is required to
+> produce a particular result.  This runs during early boot, before there
+> is any way to report what happened.
+>
+> Refuse to map a memory map whose descriptor size is zero, so that the
+> division is never reached.  Refusing the map is all this change does; it
+> makes no claim about how the caller continues to boot afterwards.
+>
+> Fixes: 9479c7cebfb5 ("efi: Refactor efi_memmap_init_early() into 
+> arch-neutral code")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+>
+> ---
+>  drivers/firmware/efi/memmap.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
 
-
+You forgot to explain why this is needed. Surely, if the memory map
+is corrupted, EFI boot is going to be broken anyway?
