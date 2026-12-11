@@ -1,44 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954988;
-	b=hYlwKUgaVO0rw6uFUq0AM/FENM4aNqIpa6OqONEYtCEEUfGqpTkD7XmU8Rz+qjX3uL0s
-	 q0mlnsTbfPAG28JAjEsGACUGWQ1BBYPMSjcXT7k/t4U1JSkkeEwf9+ECBkpNhsHhCxIqL
-	 d7OPxjvX0drvNfJKuEIxMYIGi0OP4GbwWpzBHBMF6hfNEi7cpbVu5/lSnCnXYXehxMQSR
-	 LoJw6zz1syvNuQBvWHMiFUCGeq+HPTgoQgxmo+N9ouf+YWtv7YMFIJr4M9i2xk6EXFHDW
-	 LXb4ixY6C/yc+Z82spULV0druCj97MaeksutSixEdbEIqR475voMCPpnzH8K2b8kV/g==
+	t=1796955093;
+	b=01aVMfSWdTGfcQUQM9ekC5MZQ2FWH587R2wn4zO6uKlLx6fvHbOJsvs2SaCQEDZomu+f
+	 dK0BJ1IobDqfSawiqt4usxENq6IWMsGrEOL+eAZ9NSVy1HaZ3HOPHy8LrjVYy77q79NXF
+	 oG8m3PlRKP2mJnxP0YgOOkpSM5Hy6GXbbKGMy1b6nUftOoctSDZ7yumC3vzDaz+XczvDQ
+	 0EFyP5fL2N+ErukulMZGJyRDAHSGEozWn6UGfu3p62QIC4EISij/ar8QnlJ2zC5LtjyE/
+	 2FYtmBh7MKHgVvNry4ZrO8GXgxbjvuAQ+LK00/Z5+qZPsTUxaMD5bLfxuuksQo81Rzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954988;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=Tx6UKIMdjZAaSZuv4dO5dTfd7KNEI5G7yiqI9jBrYAE=;
-	b=jzXuN+ONq92ML+qT07NH3EZNBqa82SCFA6GWbZhWN/fwUyLq36ABciFROE8XdUK8QujO
-	 p7hkKjzXbUGOHRxg6V43eIdLviZhrjKoTSRWbmVGwWjWRxUbtenFcBrLd8q8F3UcYusVy
-	 BLfxXbNSIi5KlZcW0I+M8v3NGyHpz5hvL6aAON5t+9SvCpkhvrCfimjmM/MTAZ6zZQR0z
-	 0t8gQQ0xLK8jlfcyHuhLcALC+eKfVCn7hIobT7QH9eExH/k5OJR6IYCz0al0ItPLHlh57
-	 KoVFx/6QBiL8VmM69ZppGFSbxv/+XYYp/iaNXSV0JJRifSOxluO6lqbeSfZfiPAkUWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955093;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=PWRA1gs/VoroAPBsbs6hyzMPAkUvlmzD/fFqQtuGng4=;
+	b=NCx7kdq28fL7hPe19AwRzoQaC2RurNFq2SoZQnaWyJeamYHwGo1mGHHsNegAji5DBWvJ
+	 HQ8l76Sj4h9wNwE9mz4krzZ+2XW2dyhv9Ld9MmnfGzDfRx5WcXofo0RxBu+z89U261NT/
+	 YkifwW4Rooj4E7tIni7KAPSu1jq5sVhE9w8oddSAAuJOS9+95BexklZbUYdaRzzPZ92+6
+	 cbvNJNq56di0oa66ZsRq9IjNHZ4qzkUgY++j22QdL4mGQtmos5HuucChFIp/LdHcVOHja
+	 XR1+AJBa0LzSX0JUl32+ecISARpdNES7J+yonu+OkARRh2My9L7b4Qv/reByKncFSeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RXAc7ntG;
-	arc=none smtp.remote-ip=160.236.53.170
-Received: from mail-m16023653170.xmail.ntesmail.com (mail-m16023653170.xmail.ntesmail.com [160.236.53.170])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d+gSA0h9;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EDE606A31D;
-	Fri, 11 Dec 2026 02:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EDE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A83606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 11 Dec 2026 02:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A83606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RXAc7ntG
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7085d69c5;
-	Fri, 11 Dec 2026 10:09:34 +0800 (GMT+08:00)
-Message-ID: <7c980f0a-a50d-4b4c-bc51-352c02e234f5@rock-chips.com>
-Date: Fri, 11 Dec 2026 10:09:35 +0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d+gSA0h9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796955093;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PWRA1gs/VoroAPBsbs6hyzMPAkUvlmzD/fFqQtuGng4=;
+	b=d+gSA0h9gFs9tyyxvy/R0jfYQwvUtYxKXF8bOlnlRys9tI7xhnKvyiohxx4njg5gCJnPHO
+	n6HwtJ8EmldT2pRWS22OLyb3rQcBEQe1Obqf4ACadBlGkXyqr87iBgX/qOlBiciisA2v77
+	NaK75GNIjeGwSS2tv8ZJ7Mdl4RE+kog=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-553-aTHBfbhuMd2uaqEJSkX6mA-1; Fri,
+ 11 Dec 2026 02:11:28 +0000
+X-MC-Unique: aTHBfbhuMd2uaqEJSkX6mA-1
+X-Mimecast-MFC-AGG-ID: aTHBfbhuMd2uaqEJSkX6mA_1796955087
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 66816180049F;
+	Fri, 11 Dec 2026 02:11:26 +0000 (UTC)
+Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EAB091956086;
+	Fri, 11 Dec 2026 02:11:24 +0000 (UTC)
+Message-ID: <bf3ab743-e282-4cf8-80a1-cad5c1da45ca@redhat.com>
+Date: Thu, 10 Dec 2026 21:11:24 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,281 +72,248 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
-To: Rob Herring <robh@kernel.org>
-Cc: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-2-damon.ding@rock-chips.com>
- <20261211013432.GA1904045-robh@kernel.org>
+Subject: Re: [PATCH v2 1/2] cgroup/cpuset: Separate v1 and v2 sibling
+ exclusivity checks
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, tj@kernel.org, hannes@cmpxchg.org,
+ mkoutny@suse.com, ridong.chen@linux.dev
+Cc: linux-kernel@vger.kernel.org
+References: <cover.1796886868.git.zhouchuyi@bytedance.com>
+ <a0c119bb5efc26662fd0c13116d4834553992278.1796886868.git.zhouchuyi@bytedance.com>
 Content-Language: en-US
-In-Reply-To: <20261211013432.GA1904045-robh@kernel.org>
+From: Waiman Long <longman@redhat.com>
+In-Reply-To: <a0c119bb5efc26662fd0c13116d4834553992278.1796886868.git.zhouchuyi@bytedance.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa262dce9d403a8kunmfe1468ea193152
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB1LVkoaGUoaSk9KGUhOQlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RXAc7ntGzywTf/hZPTIM5ePAzxRTD646r/HJGRaWz90X51swNQY/AyBsUeZz0yllU8ENOqOvB2cmTmstSmyQXh/gs9lwlCkAhAZdjToq3AjdHCHmYm/jAUtcWQXW4OSDFiuV4VMV4IBJjI5x8WZm02jtNJ6kwKXrJ1go+7f3EGo=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=Tx6UKIMdjZAaSZuv4dO5dTfd7KNEI5G7yiqI9jBrYAE=;
-	h=date:mime-version:subject:message-id:from;
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Hi Rob,
-
-On 12/11/2026 9:34 AM, Rob Herring wrote:
-> On Thu, Dec 10, 2026 at 06:01:27PM +0800, Damon Ding wrote:
->> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
->> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
->> several new features, and consequently differs in its bindings.
->>
->> The PWMv4 hardware is a multi-function block: PWM generation, capture
->> and other functions share the same register range, clocks and
->> interrupt. Model the shared resources in the controller node; only one
->> function may be active per channel at a time, selected by the
->> "rockchip,pwm-mode" property.
->>
->> The controller can use the "pwm", "osc" or "rc" clock as its working
->> clock. And the interrupt is used to signal events of the individual
->> functions, such as the end of a capture.
->>
->> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
->> takes over maintainership of the existing pwm-rockchip driver and its
->> binding.
->>
->> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
->> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> ---
->>
->> Changes in v6:
->> - Model the PWMv4 block as a multi-function controller node with
->>    function child nodes instead of a single PWM controller node.
->> - Add child bindings for the PWM generation and capture functions.
->> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->>    "ROCKCHIP PWM".
->> - Describe the clocks as controller working clocks, and select the
->>    source statically via "rockchip,clk-src".
->> - Drop the Reviewed-by tags, as the binding was substantially reworked.
->>
->> Changes in v7:
->> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->>    the channel function out of the six hardware functions (default PWM
->>    generation). "#pwm-cells" is tied to the PWM mode in the schema.
->> - Drop the now unnecessary #address-cells and #size-cells properties.
->>    (Sashiko)
->> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->>    the channel node carries the pinctrl of the active function.
->>    (Sashiko)
->> - Move rockchip,clk-src after the standard properties. (Sashiko)
->> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->>    remaining files to it together with the patches introducing them.
->>    (Sashiko)
->> - Drop Nicolas from the maintainers of the new binding and the
->>    MAINTAINERS entry; he is welcome to be added back if he wants to
->>    continue maintaining Rockchip PWM.
->> ---
->>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
->>   MAINTAINERS                                   |  10 ++
->>   2 files changed, 157 insertions(+)
->>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->>
->> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> new file mode 100644
->> index 000000000000..f972927eabfd
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
->> @@ -0,0 +1,147 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Rockchip PWMv4 controller
->> +
->> +maintainers:
->> +  - Damon Ding <damon.ding@rock-chips.com>
->> +
->> +description: |
->> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
->> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
->> +  signals, capturing PWM signals and several other functions that share the
->> +  same register range, clocks and interrupt.
->> +
->> +  The node describes the shared resources of a single channel. Only one
->> +  function may be enabled per channel at a time. The function is selected
->> +  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
->> +
->> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
->> +  The interrupt is used to signal events of the individual functions, such
->> +  as the end of a capture.
->> +
->> +properties:
->> +  compatible:
->> +    const: rockchip,rk3576-pwm
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  clocks:
->> +    items:
->> +      - description: Working clock of the controller, from a configurable PLL.
->> +      - description: APB bus clock used for register accesses.
->> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
->> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
->> +
->> +  clock-names:
->> +    items:
->> +      - const: pwm
->> +      - const: pclk
->> +      - const: osc
->> +      - const: rc
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +    description: Used by the individual functions to signal events.
->> +
->> +  "#pwm-cells":
->> +    const: 3
->> +    description:
->> +      Makes the channel a PWM provider for consumers to reference. It is
->> +      required when the channel generates PWM output and must not be
->> +      present for any other function.
->> +
->> +  rockchip,clk-src:
->> +    description: |
->> +      Select the clock source of the PWM controller. The "pwm" clock comes
->> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
->> +      RC oscillator.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [pwm, osc, rc]
->> +    default: pwm
->> +
->> +  rockchip,pwm-mode:
->> +    description: |
->> +      Select the function of the channel:
->> +      - "pwm": PWM signal generation (default)
->> +      - "capture": measure the durations of high/low levels of an input signal
->> +      - "freq-meter": measure the frequency of an input signal
->> +      - "ab-counter": count edges of A/B phase signals
->> +      - "ir-tx": infrared transmit
->> +      - "ir-rx": infrared receive
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
->> +    default: pwm
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - interrupts
->> +
->> +allOf:
->> +  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
->> +  - if:
->> +      allOf:
->> +        - required: [rockchip,pwm-mode]
->> +        - properties:
->> +            rockchip,pwm-mode:
->> +              enum: [capture, freq-meter, ab-counter, ir-tx, ir-rx]
->> +    then:
->> +      not:
->> +        required: ["#pwm-cells"]
-> 
-> That's the default, so completely unnecessary. You just need:
-> 
-> if:
->    properties:
->      rockchip,pwm-mode:
->        const: pwm
-> then:
->    required: ["#pwm-cell"]
-> 
-> The if is true also when the property is not present which you want
-> here.
-> 
-
-Thanks for the review. Will update as suggested in the next version.
-
-> 
->> +    else:
->> +      required:
->> +        - "#pwm-cells"
->> +
->> +unevaluatedProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    soc {
->> +        #address-cells = <2>;
->> +        #size-cells = <2>;
->> +
->> +        pwm@2add0000 {
->> +            compatible = "rockchip,rk3576-pwm";
->> +            reg = <0x0 0x2add0000 0x0 0x1000>;
->> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
->> +                     <&cru CLK_RC_PWM1>;
->> +            clock-names = "pwm", "pclk", "osc", "rc";
->> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->> +            #pwm-cells = <3>;
->> +            pinctrl-names = "default";
->> +            pinctrl-0 = <&pwm1m0_ch0>;
->> +        };
->> +    };
->> +
->> +  - |
->> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    soc {
->> +        #address-cells = <2>;
->> +        #size-cells = <2>;
->> +
->> +        pwm@2add0000 {
->> +            compatible = "rockchip,rk3576-pwm";
->> +            reg = <0x0 0x2add0000 0x0 0x1000>;
->> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
->> +                     <&cru CLK_RC_PWM1>;
->> +            clock-names = "pwm", "pclk", "osc", "rc";
->> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->> +            rockchip,pwm-mode = "capture";
->> +            pinctrl-names = "default";
->> +            pinctrl-0 = <&pwm1m0_ch0>;
->> +        };
->> +    };
-> 
-> Just one example please.
+On 12/10/26 7:39 AM, Chuyi Zhou wrote:
+> validate_change() selects the CPU exclusivity rules for each sibling
+> and checks memory exclusivity on both hierarchies. On v1, exclusivity
+> depends on flags and the allowed CPU and memory masks. On v2, the
+> proposed exclusive CPU mask must be disjoint from each sibling's
+> exclusive CPU mask. If the proposed mask changes, it must also leave at
+> least one allowed CPU for each sibling with a nonempty allowed CPU mask.
 >
+> Select the hierarchy once before walking the siblings. Move the v1
+> CPU and memory checks into cpuset-v1.c and keep the v2 CPU checks
+> together in cpuset.c. Use cpuset_v2() so v1 mounts with the
+> cpuset_v2_mode option retain their v1 exclusivity rules.
+>
+> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+> Link: https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
+> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+> ---
+>   kernel/cgroup/cpuset-internal.h |  6 +--
+>   kernel/cgroup/cpuset-v1.c       | 36 +++++++++----
+>   kernel/cgroup/cpuset.c          | 92 +++++++++++++--------------------
+>   3 files changed, 64 insertions(+), 70 deletions(-)
+>
+> diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
+> index b1c8f8fc2edf..84a67bfeae5b 100644
+> --- a/kernel/cgroup/cpuset-internal.h
+> +++ b/kernel/cgroup/cpuset-internal.h
+> @@ -322,7 +322,7 @@ void cpuset1_hotplug_update_tasks(struct cpuset *cs,
+>   			    struct cpumask *new_cpus, nodemask_t *new_mems,
+>   			    bool cpus_updated, bool mems_updated);
+>   int cpuset1_validate_change(struct cpuset *cur, struct cpuset *trial);
+> -bool cpuset1_cpus_excl_conflict(struct cpuset *cs1, struct cpuset *cs2);
+> +bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial);
+>   void cpuset1_init(struct cpuset *cs);
+>   void cpuset1_online_css(struct cgroup_subsys_state *css);
+>   int cpuset1_generate_sched_domains(cpumask_var_t **domains,
+> @@ -337,8 +337,8 @@ static inline void cpuset1_hotplug_update_tasks(struct cpuset *cs,
+>   			    bool cpus_updated, bool mems_updated) {}
+>   static inline int cpuset1_validate_change(struct cpuset *cur,
+>   				struct cpuset *trial) { return 0; }
+> -static inline bool cpuset1_cpus_excl_conflict(struct cpuset *cs1,
+> -					struct cpuset *cs2) { return false; }
+> +static inline bool cpuset1_siblings_excl_conflict(struct cpuset *cur,
+> +						  struct cpuset *trial) { return false; }
+>   static inline void cpuset1_init(struct cpuset *cs) {}
+>   static inline void cpuset1_online_css(struct cgroup_subsys_state *css) {}
+>   static inline int cpuset1_generate_sched_domains(cpumask_var_t **domains,
+> diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
+> index e64bbf181faf..babea80f3927 100644
+> --- a/kernel/cgroup/cpuset-v1.c
+> +++ b/kernel/cgroup/cpuset-v1.c
+> @@ -382,21 +382,35 @@ int cpuset1_validate_change(struct cpuset *cur, struct cpuset *trial)
+>   	return ret;
+>   }
+>   
+> -/*
+> - * cpuset1_cpus_excl_conflict() - Check if two cpusets have exclusive CPU conflicts
+> - *                                to legacy (v1)
+> - * @cs1: first cpuset to check
+> - * @cs2: second cpuset to check
+> +/**
+> + * cpuset1_siblings_excl_conflict - Check v1 sibling CPU and memory exclusivity
+> + * @cur:	Cpuset being updated, which must have a parent
+> + * @trial:	Copy of @cur with the proposed changes
+>    *
+> - * Returns: true if CPU exclusivity conflict exists, false otherwise
+> + * If either cpuset is CPU-exclusive, their allowed CPU masks must be
+> + * disjoint. If either is memory-exclusive, their allowed memory nodes
+> + * must be disjoint.
+>    *
+> - * If either cpuset is CPU exclusive, their allowed CPUs cannot intersect.
+> + * Context: Caller holds cpuset_mutex and rcu_read_lock().
+> + * Return: %true if @trial conflicts with an online sibling, %false otherwise.
+>    */
+> -bool cpuset1_cpus_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
+> +bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
+>   {
+> -	if (is_cpu_exclusive(cs1) || is_cpu_exclusive(cs2))
+> -		return cpumask_intersects(cs1->cpus_allowed,
+> -					  cs2->cpus_allowed);
+> +	struct cgroup_subsys_state *css;
+> +	struct cpuset *sibling;
+> +
+> +	cpuset_for_each_child(sibling, css, parent_cs(cur)) {
+> +		if (sibling == cur)
+> +			continue;
+> +
+> +		if ((is_cpu_exclusive(trial) || is_cpu_exclusive(sibling)) &&
+> +		    cpumask_intersects(trial->cpus_allowed, sibling->cpus_allowed))
+> +			return true;
+> +
+> +		if ((is_mem_exclusive(trial) || is_mem_exclusive(sibling)) &&
+> +		    nodes_intersects(trial->mems_allowed, sibling->mems_allowed))
+> +			return true;
+> +	}
+>   
+>   	return false;
+>   }
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 2a34edc4ae13..8dd92b2be967 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -706,39 +706,49 @@ static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
+>   }
+>   
+>   /**
+> - * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
+> - * @trial:	the trial cpuset to be checked
+> - * @sibling:	a sibling cpuset to be checked against
+> - * @xcpus_changed: set if exclusive_cpus has been set
+> + * siblings_excl_conflict - Check a cpuset change for sibling conflicts
+> + * @cur:	Cpuset being updated, which must have a parent
+> + * @trial:	Copy of @cur with the proposed changes
+>    *
+> - * Returns: true if CPU exclusivity conflict exists, false otherwise
+> + * On v2, siblings' explicit exclusive CPU masks must be disjoint. A change
+> + * to the exclusive mask must also leave at least one allowed CPU for each
+> + * sibling with a nonempty allowed CPU mask.
+>    *
+> - * Conflict detection rules:
+> - *  o cgroup v1
+> - *    See cpuset1_cpus_excl_conflict()
+> - *  o cgroup v2
+> - *    - The exclusive_cpus values cannot overlap.
+> - *    - New exclusive_cpus cannot be a superset of a sibling's cpus_allowed.
+> + * Context: Caller holds cpuset_mutex and rcu_read_lock().
+> + * Return: %true if @trial conflicts with an online sibling, %false otherwise.
+>    */
+> -static inline bool cpus_excl_conflict(struct cpuset *trial, struct cpuset *sibling,
+> -				      bool xcpus_changed)
+> +static bool siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
+>   {
+> +	struct cgroup_subsys_state *css;
+> +	struct cpuset *sibling;
+> +	bool xcpus_changed;
+> +
+>   	if (!cpuset_v2())
+> -		return cpuset1_cpus_excl_conflict(trial, sibling);
+> +		return cpuset1_siblings_excl_conflict(cur, trial);
+>   
+> -	/* The cpus_allowed of a sibling cpuset cannot be a subset of the new exclusive_cpus */
+> -	if (xcpus_changed && !cpumask_empty(sibling->cpus_allowed) &&
+> -	    cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus))
+> -		return true;
+> +	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+>   
+> -	/* Exclusive_cpus cannot intersect */
+> -	return cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus);
+> -}
+> +	/*
+> +	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
+> +	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
+> +	 */
+> +	if (cs_is_member(cur) && !xcpus_changed &&
+> +	    cpumask_empty(trial->exclusive_cpus))
+> +		return false;
+> +
+> +	cpuset_for_each_child(sibling, css, parent_cs(cur)) {
+> +		if (sibling == cur)
+> +			continue;
+> +
+> +		/* New exclusive CPUs must leave siblings with allowed CPUs. */
+> +		if (xcpus_changed && !cpumask_empty(sibling->cpus_allowed) &&
+> +		    cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus))
+> +			return true;
+> +
+> +		if (cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus))
+> +			return true;
+> +	}
+>   
+> -static inline bool mems_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
+> -{
+> -	if ((is_mem_exclusive(cs1) || is_mem_exclusive(cs2)))
+> -		return nodes_intersects(cs1->mems_allowed, cs2->mems_allowed);
+>   	return false;
+>   }
+>   
+> @@ -764,9 +774,6 @@ static inline bool mems_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
+>   
+>   int validate_change(struct cpuset *cur, struct cpuset *trial)
+>   {
+> -	struct cgroup_subsys_state *css;
+> -	struct cpuset *c, *par;
+> -	bool xcpus_changed;
+>   	int ret = 0;
+>   
+>   	rcu_read_lock();
+> @@ -780,8 +787,6 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+>   	if (cur == &top_cpuset)
+>   		goto out;
+>   
+> -	par = parent_cs(cur);
+> -
+>   	/*
+>   	 * We can't shrink if we won't have enough room for SCHED_DEADLINE
+>   	 * tasks. This check is not done when scheduling is disabled as the
+> @@ -805,32 +810,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+>   	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
+>   		goto out;
+>   
+> -	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+> -
+> -	/*
+> -	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
+> -	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
+> -	 */
+> -	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
+> -	    cpumask_empty(trial->exclusive_cpus))
+> -		goto valid;
+> -
+> -	/*
+> -	 * If either I or some sibling (!= me) is exclusive, we can't
+> -	 * overlap. exclusive_cpus cannot overlap with each other if set.
+> -	 */
+> -	ret = -EINVAL;
+> -	cpuset_for_each_child(c, css, par) {
+> -		if (c == cur)
+> -			continue;
+> -		if (cpus_excl_conflict(trial, c, xcpus_changed))
+> -			goto out;
+> -		if (mems_excl_conflict(trial, c))
+> -			goto out;
+> -	}
+> -
+> -valid:
+> -	ret = 0;
+> +	ret = siblings_excl_conflict(cur, trial) ? -EINVAL : 0;
+>   out:
+>   	rcu_read_unlock();
+>   	return ret;
+Reviewed-by: Waiman Long <longman@redhat.com>
 
-I'll keep the first example, as the most common use case is standard
-PWM. Also reorder pinctrl-0 before pinctrl-names as Sashiko reported.
-
-Best regards,
-Damon
